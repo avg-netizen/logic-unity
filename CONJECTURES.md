@@ -133,10 +133,50 @@ node doubles the block from that node; S continues the last step; a limit row ov
 rank the supremum of iterating S — ω from 2 (terms 3, 5, 17), ω·2 from ω+1
 (ω+2, ω+4, ω+16), ω^ω from ω² (ω³, ω⁵, …) — and from ω it is Qi's p_ep (first term ω^ω,
 EXECUTED; supremum ε₀ on Qi's Lemma 3.9 and announcement).
+Status 2026-12-09 (A-R08): all entries now PROVED via Theorems O and R; the supremum ε₀
+for p_ep is Theorem E (LU-A-T6) and no longer rests on an announcement.
 
 **LU-A-Q8** — QUESTION, 2026-12-09 (A-R07).
 Is the rank of a forest listed out of canonical order (a smaller tree before a larger
 one) the ordinal sum with absorption? Needed for the later terms of p_ep.
+Status 2026-12-09 (A-R08): ANSWERED, yes — Theorem O (LU-A-T4).
+
+**LU-A-T4** — PROVED, 2026-12-09 (A-R08). *Theorem O.*
+For every depth-first pointer sequence u, Qi's rank of the pattern p_u is
+o(u) = Σ ω^{o(children)} over the trees in listed order, ordinary ordinal sum. EXECUTED:
+the two finite facts of the proof on all 2,055 forests with ≤ 8 nodes. Also PROVED:
+additivity over pointer-closed tails, and the root lemma
+r = r(head) + r(block)·ω (agrees with the raw recursion on 35 of 35 covered cases).
+
+**LU-A-D6** — DEFINITION, 2026-12-09 (A-R08). *Mixed sequences.*
+Patterns whose rows are node rows N(0), N(a) and continuation rows C(x,y) = (x,y,i,i+1)/1
+with x ≥ 3. Lemma M (PROVED; EXECUTED against the general implementation on 6,515,499
+sequences): Qi's operations reduce to three rules, the third being "copy rows y..i−1 with
+x → y and later references shifted, or delete the row if a reference falls strictly
+between x and y". Conditions NEST (no reference into a continuation row's block from
+outside) and REF; expansion Φ.
+
+**LU-A-T5** — PROVED, 2026-12-09 (A-R08). *Theorem R.*
+For a NEST + REF mixed sequence s, r(s) = r(p_{Φ(s)}) when the right side is defined; it
+is o(Φ(s)) when Φ(s) is depth-first. EXECUTED: preservation of the conditions and
+commutation of Φ with each rule on 915,051 sequences; 915 agreements, no disagreement,
+with the raw recursion.
+
+**LU-A-T6** — PROVED, 2026-12-09 (A-R08). *Theorem E.* CALIBRATION.
+r(p_ep.E(m)) = ω↑↑(2^m + 1) and r(p_ep) = ε₀. The first value of the rank proved outside
+the canonical patterns. Not Qi's announced r(p_ε₀) = ε₀, which concerns a pattern outside
+mixed sequences.
+
+**LU-A-Q9** — QUESTION, 2026-12-09 (A-R08).
+Rank of pointer sequences that are not depth-first, in general. Data: (0,1,0,1) ↦ ω²,
+(0,0,2,1) ↦ ω², (0,1,2,0,1) ↦ ω^(ω+1); by hand (0,1,2,0,2) ↦ ω^(ω²),
+(0,1,2,0,3) ↦ ω^ω^ω. Suggested rule: a pointer past later trees absorbs the smaller of
+them. Matters because 3,349 of 4,961 small NEST + REF sequences expand to such sequences.
+
+**LU-A-Q10** — QUESTION, 2026-12-09 (A-R08).
+The supremum of the ranks of mixed sequences. One reference crossing NEST gives ε₀;
+nested crossings are not analysed. *Falsifier of "the class is small":* a mixed sequence
+of rank ≥ ε_ω, or Γ₀.
 
 **LU-A-L3** — EXECUTED, 2026-12-09 (A-R06).
 On canonical patterns the order of ordinals is the lexicographic order of pattern

@@ -1,7 +1,7 @@
 {
-  "round_id": "C0011-8e363b5e",
+  "round_id": "C0012-2fc5d933",
   "track": "A",
   "advance": true,
-  "summary": "First entries of the level-two dictionary. Proposition S (proved; executed on 198 ordinals): a canonical pattern followed by the short row (n-1,n,n+1,n+2) has M equal to the pattern with one more node placed relative to the last node as that node is to its predecessor (child -> child, sibling -> sibling). Calibration table of canonical patterns plus one short row (block-doubling rows, S, inert rows; rows with critical point at a base cardinal unresolved). Limits over S computed: 3,5,17 -> omega; omega+2,omega+4,omega+16 -> omega*2; omega^3,omega^5 -> omega^omega; from omega this is Qi's p_ep with first term omega^omega, i.e. epsilon_0 arises as the limit of iterating 'deepen'.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R07.md"
+  "summary": "Proved r(p_ep) = epsilon_0 with r(p_ep.E(m)) = omega^^(2^m+1): the first value of Qi's rank established outside the canonical patterns. Ingredients: Theorem O (forest patterns have rank the ordinary ordinal sum in any listing order; answers LU-A-Q8); DEFINITION of mixed sequences (node rows + continuation rows) with Lemma M reducing Qi's operations to three rewriting rules (checked against the general implementation on 6.5M sequences); Theorem R (under the nesting condition NEST, continuation rows can be replaced by what they produce; checked on 915k sequences and cross-checked against the raw recursion). p_ep is the simplest violation of NEST. Open: non-depth-first pointer sequences, the reach of mixed sequences, rows outside the class (p_eps0, p_BO).",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R08.md"
 }

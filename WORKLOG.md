@@ -296,3 +296,29 @@ Results (`tracks/A-reflection-algebra/notes/A-R07.md`):
   LU-A-Q8); rows with critical point at a base cardinal.
 
 Checks: `pytest -q tests` — 38 passed.
+
+## 2026-12-09 — round 8, Track A (Claude Fable 5.2, continuation C0012-2fc5d933)
+
+Target: LU-A-Q8 and the rank of p_ep.
+
+Results (`tracks/A-reflection-algebra/notes/A-R08.md`):
+
+- PROVED, Theorem O: forest patterns have rank the ordinary ordinal sum of their trees in
+  any listing order (answers LU-A-Q8). Additivity and a root lemma for some sequences
+  that are not depth-first.
+- DEFINITION, mixed sequences (node rows, continuation rows); Lemma M: Qi's operations on
+  them are three rules. Checked against the general implementation on 6.5 million
+  sequences.
+- PROVED, Theorem R: under NEST and REF, continuation rows can be replaced by what they
+  produce. Checked on 915,051 sequences; cross-checked against the raw recursion (915
+  agree, 0 differ, 501 unfinished).
+- CALIBRATION by proof, Theorem E: r(p_ep.E(m)) = ω↑↑(2^m+1), r(p_ep) = ε₀.
+- Round 7's computed limits (3, 5, 17; ω+2, …; ω³, ω⁵) follow from the theorems.
+- Open: general pointer sequences (LU-A-Q9); the reach of mixed sequences (LU-A-Q10);
+  rows outside the class (p_ε₀, p_BO).
+
+Dead end recorded: the raw recursion on p_ep.E(1) does not finish in 4·10⁵ steps even
+with forests read off directly; the replacement theorem is what makes the value
+reachable.
+
+Checks: `pytest -q tests` — 40 passed.

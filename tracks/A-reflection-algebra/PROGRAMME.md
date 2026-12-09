@@ -141,6 +141,15 @@ last step (Proposition S, proved). A limit row over S takes the supremum of iter
 p_ep. So ε₀ appears as "iterate *deepen* and take the limit". Rows with critical point at
 a base cardinal, the kind in p_BO, remain unresolved.
 
+**Round 8: r(p_ep) = ε₀, proved; the boundary of level one inside the calculus**
+([notes/A-R08.md](notes/A-R08.md)). Forest patterns have the rank of the ordinary sum of
+their trees in any listing order (Theorem O). Patterns made of node rows and continuation
+rows form a rewriting system with one non-trivial rule — copy the tail from y, redirecting
+x to y (Lemma M). When no reference crosses into a continuation row's block (NEST), the
+continuation rows can be replaced by what they produce (Theorem R). p_ep is the simplest
+pattern violating NEST, its fundamental sequence stays inside, and
+r(p_ep.E(m)) = ω↑↑(2^m+1) (Theorem E).
+
 **The gap that makes K4 the central target.** "F is total" (equivalently, the periods of
 row 1 are unbounded) is provable from I3, is not provable in PA, and no bound between is
 known: it is open whether ZFC proves it (LITERATURE read). The patterns side has exact
@@ -177,20 +186,20 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done so far: Dougherty–Jech and Qi read in full; LU-A-Q3, Q5 (yes/no), Q6 answered; the
-rank identified; short rows on canonical patterns understood.)
+(Done so far: Dougherty–Jech and Qi read in full; LU-A-Q3, Q5 (yes/no), Q6, Q8 answered;
+the rank identified; Theorems O, R, E.)
 
-1. **Forests out of canonical order.** Prove that a forest listed with a smaller tree
-   before a larger one has the rank of the absorbed sum. This is the lemma that blocks the
-   second and third terms of p_ep's fundamental sequence (A-R07 §5).
-2. **Inert S in the middle.** A rule for patterns in which a short row is followed by
-   node rows; with step 1 this gives the ranks of p_ep.E(1), p_ep.E(2) and an executed
-   check of ε₀.
-3. **Rows with critical point at a base cardinal.** The smallest unresolved cases
-   (p_γ with one row beginning 1 or 2) are the door to p_BO. Follow their M chains
-   structurally, not by brute force.
-4. **The reflection side at level two**: Wilken's R₂ core against "limit of deepening =
-   next ε-number".
+1. **How far mixed sequences go** (LU-A-Q10). Nested crossings of NEST: p_ep followed by
+   further rows, a continuation row over a block that already contains one, a limit over
+   that. Find the supremum of the ranks of the class, or show it is unbounded below some
+   named ordinal. This decides whether level two needs the rows outside the class.
+2. **Pointer sequences that are not depth-first** (LU-A-Q9): prove the absorption rule
+   suggested by the data, extending Theorem O to everything Φ produces.
+3. **Enlarge the class**: rows with critical point at a base cardinal (x ∈ {1, 2}) and
+   six-entry rows of step 2, the two ingredients of p_ε₀ and p_BO. Write their rules as
+   in Lemma M.
+4. **The reflection side**: state what "copy the tail from y with x redirected to y"
+   corresponds to in R₁/R₂ (Wilken's description of the R₂ core).
 5. D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q, as before.
 
 ## What would end the track

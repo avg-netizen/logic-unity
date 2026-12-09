@@ -136,3 +136,13 @@ iterated to its limit. On the reflection side ε₀ is the first ordinal α that
 Σ₁-elementary in everything above it — the point where "deepening" has been closed off.
 Both descriptions say the same thing in their own terms (a fixed point of α ↦ ω^α); a
 level-two Theorem D would have to make that an identity of notations, starting here.
+
+**B5, addendum 2026-12-09 (A-R08).** On the application side the passage beyond level one
+is now a single combinatorial event: a reference that reaches into the block of a
+continuation row (violation of NEST), the simplest being a limit taken over the row
+itself; its rank is ε₀ by proof. The rule involved — copy the tail from y, with x
+redirected to y — has the shape of elementarity for an embedding sending x to y. *To
+make the bridge a theorem at this point:* exhibit the corresponding step in R₁⁺/R₂
+(what ≤₂ adds to ≤₁ at the first ordinal where it is non-trivial) and match it with one
+NEST crossing. *To break:* mixed sequences reach far above ε₀ with crossings alone
+(LU-A-Q10), in which case the levels on the two sides do not line up one-to-one.

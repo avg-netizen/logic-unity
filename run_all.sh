@@ -8,7 +8,9 @@ cd "$(dirname "$0")"
   && python3 qi_patterns.py 10 7 > ../results/qi_patterns.json \
   && python3 qi_transfer.py 19 8 300 > ../results/qi_transfer.json \
   && python3 blp_census.py 300 > ../results/blp_census.json \
-  && python3 short_rows.py > ../results/short_rows.json )
+  && python3 short_rows.py > ../results/short_rows.json \
+  && python3 forest_rank.py > ../results/forest_rank.json \
+  && python3 mixed.py 7 > ../results/mixed.json )
 ( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
   && python3 rewriting.py > ../results/rewriting.json \
   && python3 triangular.py > ../results/triangular.json \

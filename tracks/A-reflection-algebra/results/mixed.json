@@ -1,0 +1,198 @@
+{
+ "what": "mixed sequences: rules, NEST, expansion, and the rank of p_ep",
+ "Theorem R facts (<= 7 rows)": {
+  "mixed sequences": 227371,
+  "NEST+REF": 62143,
+  "by last-row rule": {
+   "successor": 4962,
+   "limit": 20589,
+   "M": 24584,
+   "del": 12008
+  }
+ },
+ "Theorem R against the raw recursion (<= 6 rows)": {
+  "agree": 915,
+  "differ": 0,
+  "unresolved within budget": 501
+ },
+ "p_ep: E(m) = W(2^m); rank of W(j) = tower of height j+1": {
+  "1": {
+   "nodes of Phi(W_j)": 3,
+   "o": "w^^2"
+  },
+  "2": {
+   "nodes of Phi(W_j)": 5,
+   "o": "w^^3"
+  },
+  "3": {
+   "nodes of Phi(W_j)": 9,
+   "o": "w^^4"
+  },
+  "4": {
+   "nodes of Phi(W_j)": 17,
+   "o": "w^^5"
+  },
+  "5": {
+   "nodes of Phi(W_j)": 33,
+   "o": "w^^6"
+  },
+  "6": {
+   "nodes of Phi(W_j)": 65,
+   "o": "w^^7"
+  },
+  "7": {
+   "nodes of Phi(W_j)": 129,
+   "o": "w^^8"
+  },
+  "8": {
+   "nodes of Phi(W_j)": 257,
+   "o": "w^^9"
+  },
+  "9": {
+   "nodes of Phi(W_j)": 513,
+   "o": "w^^10"
+  }
+ },
+ "limit over one continuation row": {
+  "2": {
+   "C(3,4)": {
+    "values": [
+     "3",
+     "5",
+     "9",
+     "17",
+     "33"
+    ],
+    "sup": "w"
+   }
+  },
+  "w": {
+   "C(3,4)": {
+    "values": [
+     "w^(w)",
+     "w^^3",
+     "w^^4",
+     "w^^5",
+     "w^^6"
+    ],
+    "sup": "epsilon_0"
+   }
+  },
+  "w+1": {
+   "C(3,4)": {
+    "not depth-first from j": 1
+   },
+   "C(3,5)": {
+    "values": [
+     "w + 2",
+     "w + 4",
+     "w + 8",
+     "w + 16",
+     "w + 32"
+    ],
+    "sup": "w*2"
+   },
+   "C(4,5)": {
+    "values": [
+     "w + 2",
+     "w + 4",
+     "w + 8",
+     "w + 16",
+     "w + 32"
+    ],
+    "sup": "w*2"
+   }
+  },
+  "w*2": {
+   "C(3,4)": {
+    "not depth-first from j": 1
+   },
+   "C(3,5)": {
+    "values": [
+     "w*3",
+     "w*5",
+     "w*9",
+     "w*17",
+     "w*33"
+    ],
+    "sup": "w^(2)"
+   },
+   "C(3,6)": {
+    "inert": true
+   },
+   "C(4,5)": {
+    "values": [
+     "w*3",
+     "w*5",
+     "w*9",
+     "w*17",
+     "w*33"
+    ],
+    "sup": "w^(2)"
+   },
+   "C(4,6)": {
+    "inert": true
+   },
+   "C(5,6)": {
+    "values": [
+     "w^(w)",
+     "w^^3",
+     "w^^4",
+     "w^^5",
+     "w^^6"
+    ],
+    "sup": "epsilon_0"
+   }
+  },
+  "w^2": {
+   "C(3,4)": {
+    "not depth-first from j": 1
+   },
+   "C(3,5)": {
+    "values": [
+     "w^(w)",
+     "w^^3",
+     "w^^4",
+     "w^^5",
+     "w^^6"
+    ],
+    "sup": "epsilon_0"
+   },
+   "C(4,5)": {
+    "values": [
+     "w^(3)",
+     "w^(5)",
+     "w^(9)",
+     "w^(17)",
+     "w^(33)"
+    ],
+    "sup": "w^(w)"
+   }
+  },
+  "w^w": {
+   "C(3,4)": {
+    "values": [
+     "w^^3",
+     "w^^4",
+     "w^^5",
+     "w^^6",
+     "w^^7"
+    ],
+    "sup": "epsilon_0"
+   },
+   "C(3,5)": {
+    "inert": true
+   },
+   "C(4,5)": {
+    "values": [
+     "w^^3",
+     "w^^4",
+     "w^^5",
+     "w^^6",
+     "w^^7"
+    ],
+    "sup": "epsilon_0"
+   }
+  }
+ }
+}

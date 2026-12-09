@@ -1,0 +1,20 @@
+{
+ "what": "Theorem O: rank of forest patterns in any listing order",
+ "facts (forests with <= 8 nodes)": {
+  "forests": 2055,
+  "limit_type": 1429,
+  "E(m) >= o(F)[2^m] for m<=3": 1429
+ },
+ "pointer sequences that are not depth-first (length <= 5)": {
+  "not depth-first": 89,
+  "covered by the root lemma": 35,
+  "also resolved by raw recursion": 35,
+  "agree": 35
+ },
+ "examples": {
+  "(0, 1, 0, 3, 4)": "w^(w)",
+  "(0, 0, 2)": "w",
+  "(0, 1, 0, 3, 3)": "w^(2)",
+  "(0, 1, 1, 0, 4, 5, 6)": "w^(w^(w))"
+ }
+}

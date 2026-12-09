@@ -488,3 +488,49 @@ def test_proposition_S_and_short_rows():
     # p_ep is exactly "p_omega + S + limit row", and its first term is w^w
     assert sr.with_rows(p, (3, 4, 5, 6), 1, (0, 1, 2, 5, 6, 7), 3) == BL.P_EP
     assert rk(BL.E(BL.P_EP, 0)) == r1.power(r1.OMEGA)
+
+
+# ---- Round 8, Track A ------------------------------------------------------------------
+def test_theorem_O_forest_rank_in_any_order():
+    import forest_rank as frk
+    res = frk.theorem_O_facts(6)
+    assert res["forests"] == 1 + 2 + 5 + 14 + 42 + 132
+    assert res["E(m) >= o(F)[2^m] for m<=3"] == res["limit_type"]
+    # out of canonical order: w, then w^w
+    assert frk.o((0, 1, 0, 3, 4)) == r1.power(r1.OMEGA)
+    # canonical order agrees with round 3
+    assert all(frk.o(qp.ps(g)) == g for g in r1.universe(6))
+    # root lemma on sequences that are not depth-first
+    assert frk.value((0, 0, 1)) == r1.OMEGA
+    assert frk.value((0, 1, 0, 1)) == r1.power(r1.nat(2))
+    assert frk.value((0, 1, 2, 0, 1)) == r1.power(r1.add(r1.OMEGA, r1.ONE))
+    assert frk.value((0, 1, 2, 0, 2)) is None
+
+
+def test_mixed_sequences_and_the_rank_of_p_ep():
+    import mixed as mx
+    import forest_rank as frk
+    res = mx.theorem_R_facts(5)
+    assert res["mixed sequences"] > 500 and res["NEST+REF"] > 200
+    assert mx.to_blp(mx.P_EP) == BL.P_EP and mx.from_blp(BL.P_EP) == mx.P_EP
+    assert not mx.nest(mx.P_EP)
+    # the fundamental sequence of p_ep consists of NEST sequences; ranks are towers
+    for m in range(3):
+        assert mx.from_blp(BL.E(BL.P_EP, m)) == mx.W(2 ** m)
+    for j in range(1, 7):
+        u = mx.phi(mx.W(j))
+        assert mx.nest(mx.W(j)) and mx.ref(mx.W(j)) and qp.is_depth_first(u)
+        assert frk.o(u) == mx.tower(j + 1)
+    assert mx.phi(mx.W(2)) == (0, 1, 2, 2, 4)
+    # an inert continuation row, and a redirect
+    s = (("N", 0), ("N", 3), ("N", 0), ("N", 5), ("C", 3, 6))
+    assert mx.step(s)[0] == "del" and BL.case(mx.to_blp(s)) == "del"
+    s = (("N", 0), ("N", 3), ("N", 3), ("C", 3, 5))
+    assert mx.step(s) == ("M", (("N", 0), ("N", 3), ("N", 3), ("N", 5)))
+    # limits over one continuation row
+    t = mx.limit_table()
+    assert t["2"]["C(3,4)"]["values"][:4] == ["3", "5", "9", "17"] and t["2"]["C(3,4)"]["sup"] == "w"
+    assert t["w"]["C(3,4)"]["sup"] == "epsilon_0" and t["w^2"]["C(4,5)"]["sup"] == "w^(w)"
+    # Theorem R against the raw recursion
+    cc = mx.cross_check(5, 1500)
+    assert cc["differ"] == 0 and cc["agree"] > 100
