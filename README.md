@@ -1,0 +1,53 @@
+# logic-unity
+
+Private. Opened 2026-12-09.
+
+**The problem.** `projects/inverse/logic-lineages` has closed 24 of its 70 recorded
+problems, mostly one at a time, while its six programme-defining questions and its
+unifying directions (S1–S6) have not moved. An outside assessment (2026-12-09, quoted in
+[CHARTER.md](CHARTER.md)) put the diagnosis as *calculator without a calculus*: many exact
+answers, no new definition that makes a family of them fall out together. The Paper 19
+P-vs-NP programme is the worked example: 170 rounds of verified special cases after the
+one structural idea had stopped doing any work.
+
+**What this repo is for.** Three definition-hunting tracks. Each one looks for a single
+object or invariant that would turn a pile of separate hard calculations into
+consequences, and each keeps a running list of what any such object must reproduce and
+what is already known to kill candidates.
+
+| Track | The object sought | Where it stands after round 1 |
+|---|---|---|
+| [A — reflection algebra](tracks/A-reflection-algebra/PROGRAMME.md) | One algebraic/categorical notion of self-similarity with Laver tables, patterns of resemblance, dilators and idempotent ultrafilters as instances | A schema (structures whose own structure maps are morphisms of themselves), a calibration target with a known gap (Laver's `F`: above ε₀, below I3), and a first negative: the cheapest arithmetic candidate collapses |
+| [B — finite reflection](tracks/B-finite-reflection/PROGRAMME.md) | A resource-calibrated analogue of reflection rank for proof systems: why checking is cheap and refuting is dear | A dictionary infinite ↔ finite, the observation that finite reflection has two regimes, and a measured miniature of "a system cannot cheaply certify its own lower bounds" |
+| [C — Collatz](tracks/C-collatz/PROGRAMME.md) | A well-founded invariant coupling the 2-adic, 3-adic and real sizes of `n`, or a proof that none of a given kind exists | Two no-go lemmas for natural invariant classes, a discrimination battery (3n+1 against 3n−1, 5n+1), and a correction: Goodstein-style independence is not available for 3n+1 itself |
+
+Nothing here is claimed as a result about P vs NP or Collatz. Round 1 produced
+constraints, test batteries and small exact computations.
+
+## Layout
+
+- [CHARTER.md](CHARTER.md) — aim, the working rule that keeps this from becoming another
+  ticket queue, status grades, provenance.
+- [CONJECTURES.md](CONJECTURES.md) — register of conjectures, questions and refutations.
+- [BRIDGES.md](BRIDGES.md) — links between tracks.
+- [WORKLOG.md](WORKLOG.md) — dated record.
+- `tracks/<track>/PROGRAMME.md` — target, requirements, candidates, next steps.
+- `tracks/<track>/notes/` — round notes with results.
+- `tracks/<track>/code/`, `results/` — executable experiments and their outputs.
+- `lanes/briefs/` — draft briefs for long-running collaborator lanes (none launched).
+- `tests/` — `pytest tests` re-checks the small facts the notes rely on.
+
+## Reproduce
+
+```
+source ~/.local/share/python-env/bin/activate
+./run_all.sh          # regenerates tracks/*/results (B takes a few minutes; needs cadical)
+pytest -q tests
+```
+
+## Relation to other repos
+
+Reads from, and never writes to: `projects/inverse/logic-lineages` (problem register,
+lane results, collected papers), `projects/inverse/paper19-complexity` (postmortem),
+`projects/thesis-catalog/research/millennium-lanes/B15-pnp` (paused). Results inherited
+from those are marked INHERITED with a path.

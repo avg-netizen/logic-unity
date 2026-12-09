@@ -1,0 +1,61 @@
+  chain4       s= 1 UNSAT   conflicts=1 t=0.0
+  chain4       s= 2 UNSAT   conflicts=None t=0.0
+  chain4       s= 3 UNSAT   conflicts=25 t=0.0
+  chain4       s= 4 SAT     conflicts=None t=0.0
+  chain6       s= 1 UNSAT   conflicts=1 t=0.0
+  chain6       s= 2 UNSAT   conflicts=None t=0.0
+  chain6       s= 3 UNSAT   conflicts=34 t=0.0
+  chain6       s= 4 UNSAT   conflicts=220 t=0.0
+  chain6       s= 5 UNSAT   conflicts=1612 t=0.01
+  chain6       s= 6 SAT     conflicts=None t=0.0
+  complete2    s= 1 UNSAT   conflicts=None t=0.0
+  complete2    s= 2 UNSAT   conflicts=None t=0.0
+  complete2    s= 3 SAT     conflicts=3 t=0.0
+  complete3    s= 1 UNSAT   conflicts=1 t=0.0
+  complete3    s= 2 UNSAT   conflicts=None t=0.0
+  complete3    s= 3 UNSAT   conflicts=7 t=0.0
+  complete3    s= 4 UNSAT   conflicts=38 t=0.0
+  complete3    s= 5 UNSAT   conflicts=186 t=0.0
+  complete3    s= 6 UNSAT   conflicts=1228 t=0.01
+  complete3    s= 7 SAT     conflicts=126 t=0.0
+  parity3      s= 1 UNSAT   conflicts=1 t=0.0
+  parity3      s= 2 UNSAT   conflicts=None t=0.0
+  parity3      s= 3 UNSAT   conflicts=9 t=0.0
+  parity3      s= 4 UNSAT   conflicts=54 t=0.0
+  parity3      s= 5 SAT     conflicts=12 t=0.0
+  parity4      s= 1 UNSAT   conflicts=1 t=0.0
+  parity4      s= 2 UNSAT   conflicts=None t=0.0
+  parity4      s= 3 UNSAT   conflicts=14 t=0.0
+  parity4      s= 4 UNSAT   conflicts=74 t=0.0
+  parity4      s= 5 UNSAT   conflicts=526 t=0.01
+  parity4      s= 6 UNSAT   conflicts=3648 t=0.04
+  parity4      s= 7 SAT     conflicts=80 t=0.0
+  parity5      s= 1 UNSAT   conflicts=1 t=0.0
+  parity5      s= 2 UNSAT   conflicts=None t=0.0
+  parity5      s= 3 UNSAT   conflicts=10 t=0.0
+  parity5      s= 4 UNSAT   conflicts=99 t=0.0
+  parity5      s= 5 UNSAT   conflicts=641 t=0.01
+  parity5      s= 6 UNSAT   conflicts=4044 t=0.04
+  parity5      s= 7 UNSAT   conflicts=22240 t=0.34
+  parity5      s= 8 UNSAT   conflicts=222353 t=5.62
+  parity5      s= 9 SAT     conflicts=400 t=0.01
+  php2         s= 1 UNSAT   conflicts=None t=0.0
+  php2         s= 2 UNSAT   conflicts=9 t=0.0
+  php2         s= 3 UNSAT   conflicts=61 t=0.0
+  php2         s= 4 UNSAT   conflicts=332 t=0.0
+  php2         s= 5 UNSAT   conflicts=2573 t=0.03
+  php2         s= 6 UNSAT   conflicts=6805 t=0.09
+  php2         s= 7 UNSAT   conflicts=25206 t=0.38
+  php2         s= 8 UNSAT   conflicts=174273 t=3.66
+  php2         s= 9 UNSAT   conflicts=1877649 t=92.95
+  php2         s=10 SAT     conflicts=20880 t=0.26
+  RFN n=2 m=2 w=2 s=2 UNSAT   conflicts=18 t=0.0
+  RFN n=2 m=3 w=2 s=3 UNSAT   conflicts=361 t=0.0
+  RFN n=3 m=3 w=2 s=3 UNSAT   conflicts=2803 t=0.02
+  RFN n=3 m=4 w=2 s=4 UNSAT   conflicts=9980 t=0.06
+  RFN n=3 m=4 w=3 s=4 UNSAT   conflicts=7916 t=0.05
+  RFN n=3 m=5 w=3 s=5 UNSAT   conflicts=12047 t=0.07
+  RFN n=4 m=4 w=3 s=4 UNSAT   conflicts=36134 t=0.36
+  RFN n=4 m=5 w=3 s=5 UNSAT   conflicts=67920 t=0.6
+  RFN n=4 m=6 w=3 s=6 UNSAT   conflicts=96201 t=0.85
+  RFN n=5 m=6 w=3 s=6 UNSAT   conflicts=285540 t=3.2

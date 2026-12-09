@@ -1,0 +1,24 @@
+LANE LC — Collatz (logic-unity Track C).  DRAFT, not launched.
+
+Read first: CHARTER.md, tracks/C-collatz/PROGRAMME.md and notes/C-R01.md, BRIDGES.md.
+
+Nobody expects this lane to prove the Collatz conjecture.  It is a beacon.  The work is the
+ground around it: which classes of invariants and proofs provably cannot work, and what the
+smallest neighbouring problems are where the lineage's tools do bite.
+
+Settled in round 1 and not to be redone: growth-rate independence is unavailable for 3n+1
+itself (L3); potentials within bounded distance of log n fail (L1); no deterministic finite
+abstraction sees parity (L2).  Every proposed invariant is first run against the
+discrimination battery (3n-1, 3n+5, 5n+1).
+
+Directions worth weighing (not a checklist):
+
+ - C-Q2: a dimension lower bound for matrix interpretations in the Yolcu-Aaronson-Heule
+   rewriting system.  Read their paper in full first.
+ - C-Q3: resolution or bounded-depth Frege lower bounds for the bounded Collatz tautologies
+   DESC_k (shared with Track B).  Extend the pilot to DRAT proof lengths.
+ - C-Q1: the smallest generalized Collatz map whose termination is unprovable in PA.
+ - D1: the two-tree reading (base 2 against base 3/2).
+
+Each round: at least one conjecture of your own; kinds and grades as in the charter; refuted
+conjectures recorded.  Write only under lanes/LC/, .txt/.py/.json/.lean.  Private.

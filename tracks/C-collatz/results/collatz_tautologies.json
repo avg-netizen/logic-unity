@@ -1,0 +1,185 @@
+{
+ "what": "CDCL cost of bounded Collatz descent tautologies DESC_k",
+ "rows": [
+  {
+   "k": 3,
+   "J_k": 7,
+   "slowest_n": 7,
+   "max_value_bits": 5,
+   "width": 7,
+   "result": "unsat",
+   "conflicts": 9,
+   "seconds": 0.02
+  },
+  {
+   "k": 4,
+   "J_k": 7,
+   "slowest_n": 7,
+   "max_value_bits": 7,
+   "width": 9,
+   "result": "unsat",
+   "conflicts": 26,
+   "seconds": 0.01
+  },
+  {
+   "k": 5,
+   "J_k": 59,
+   "slowest_n": 27,
+   "max_value_bits": 13,
+   "width": 15,
+   "result": "unsat",
+   "conflicts": 36,
+   "seconds": 0.06
+  },
+  {
+   "k": 6,
+   "J_k": 59,
+   "slowest_n": 27,
+   "max_value_bits": 13,
+   "width": 15,
+   "result": "unsat",
+   "conflicts": 263,
+   "seconds": 0.11
+  },
+  {
+   "k": 7,
+   "J_k": 59,
+   "slowest_n": 27,
+   "max_value_bits": 13,
+   "width": 15,
+   "result": "unsat",
+   "conflicts": 71,
+   "seconds": 0.08
+  },
+  {
+   "k": 8,
+   "J_k": 59,
+   "slowest_n": 27,
+   "max_value_bits": 13,
+   "width": 15,
+   "result": "unsat",
+   "conflicts": 177,
+   "seconds": 0.08
+  },
+  {
+   "k": 9,
+   "J_k": 59,
+   "slowest_n": 27,
+   "max_value_bits": 15,
+   "width": 17,
+   "result": "unsat",
+   "conflicts": 252,
+   "seconds": 0.12
+  },
+  {
+   "k": 10,
+   "J_k": 81,
+   "slowest_n": 703,
+   "max_value_bits": 17,
+   "width": 19,
+   "result": "unsat",
+   "conflicts": 714,
+   "seconds": 0.27
+  },
+  {
+   "k": 11,
+   "J_k": 81,
+   "slowest_n": 703,
+   "max_value_bits": 20,
+   "width": 22,
+   "result": "unsat",
+   "conflicts": 770,
+   "seconds": 0.35
+  },
+  {
+   "k": 12,
+   "J_k": 81,
+   "slowest_n": 703,
+   "max_value_bits": 20,
+   "width": 22,
+   "result": "unsat",
+   "conflicts": 1440,
+   "seconds": 0.4
+  },
+  {
+   "k": 13,
+   "J_k": 81,
+   "slowest_n": 703,
+   "max_value_bits": 22,
+   "width": 24,
+   "result": "unsat",
+   "conflicts": 2084,
+   "seconds": 0.51
+  },
+  {
+   "k": 14,
+   "J_k": 105,
+   "slowest_n": 10087,
+   "max_value_bits": 24,
+   "width": 26,
+   "result": "unsat",
+   "conflicts": 7130,
+   "seconds": 1.14
+  },
+  {
+   "k": 15,
+   "J_k": 105,
+   "slowest_n": 10087,
+   "max_value_bits": 26,
+   "width": 28,
+   "result": "unsat",
+   "conflicts": 6468,
+   "seconds": 1.31
+  },
+  {
+   "k": 16,
+   "J_k": 135,
+   "slowest_n": 35655,
+   "max_value_bits": 29,
+   "width": 31,
+   "result": "unsat",
+   "conflicts": 10730,
+   "seconds": 2.5
+  },
+  {
+   "k": 17,
+   "J_k": 135,
+   "slowest_n": 35655,
+   "max_value_bits": 31,
+   "width": 33,
+   "result": "unsat",
+   "conflicts": 18271,
+   "seconds": 4.31
+  },
+  {
+   "k": 18,
+   "J_k": 135,
+   "slowest_n": 35655,
+   "max_value_bits": 34,
+   "width": 36,
+   "result": "unsat",
+   "conflicts": 32754,
+   "seconds": 9.16
+  },
+  {
+   "k": 19,
+   "J_k": 173,
+   "slowest_n": 381727,
+   "max_value_bits": 34,
+   "width": 36,
+   "result": "unsat",
+   "conflicts": 112514,
+   "seconds": 37.17
+  },
+  {
+   "k": 20,
+   "J_k": 183,
+   "slowest_n": 1027431,
+   "max_value_bits": 36,
+   "width": 38,
+   "result": "unsat",
+   "conflicts": 112058,
+   "seconds": 35.81
+  }
+ ]
+}

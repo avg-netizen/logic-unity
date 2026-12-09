@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Regenerate every results file.  Needs: python env with z3 + pysat, cadical on PATH.
+set -euo pipefail
+cd "$(dirname "$0")"
+( cd tracks/A-reflection-algebra/code && python3 laver.py > ../results/laver_harness.json \
+  && python3 injection_bracket.py > ../results/injection_bracket.json )
+( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
+  && python3 collatz_tautologies.py 20 400 > ../results/collatz_tautologies.json 2> ../results/collatz_tautologies.log )
+( cd tracks/B-finite-reflection/code && python3 run_ref.py 150 > ../results/ref_profiles.json 2> ../results/ref_profiles.log )
+echo done

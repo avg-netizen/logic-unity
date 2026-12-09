@@ -1,0 +1,28 @@
+LANE LA — reflection algebra (logic-unity Track A).  DRAFT, not launched.
+
+Read first: CHARTER.md (especially section 2, the working rule), tracks/A-reflection-algebra/
+PROGRAMME.md and notes/A-R01.md, BRIDGES.md.  Then, read-only, in projects/inverse/logic-lineages:
+OPEN-PROBLEMS.md Part 2, lanes/L3-embeddings/notes/S4-THEOREMS.txt, and the collected papers on
+Laver tables (Qi; Aguilera-Iannella; Dehornoy; Biane).
+
+Your area: the search for one definition with shelves/Laver tables, patterns of resemblance,
+dilators and idempotent ultrafilters as instances, and for the first theorem that such a
+definition proves.  You choose and order the work.  Directions worth weighing (not a checklist):
+
+ - D1: state Carlson's isominimality theorem and Laver's freeness of Iter(j) as initiality in
+   one category of Gamma-reflexive structures, or find exactly what prevents it.
+ - A-Q2: embedding shelves on well-orders in ZFC.  The room lemma (A-R01 section 3) is the
+   starting tool.  Which Laver-table properties can be had before the problem becomes the open
+   ZFC question?  Read Dougherty-Jech's embedding algebras before building.
+ - A-Q3: does Qi's epsilon_0 lower bound for Laver's F factor through R_1 patterns?
+ - D3: the Stone dual of the tower of Laver tables.
+
+Constraints C1-C6 in the programme are settled; do not re-derive them.  A candidate that
+reproduces none of K1-K7 as a consequence is a relabelling and should be said to be one.
+
+Each round: propose at least one conjecture of your own and try to refute it; file every result
+under DEFINITION / CONSTRAINT / CALIBRATION / INSTANCE; grade it PROVED / EXECUTED / LITERATURE
+(read or memory) / CONJECTURE.  A refuted conjecture is progress.  No originality claims.
+
+Write only under lanes/LA/ and only .txt, .py, .json, .lean.  The coordinator writes the .md.
+Private: nothing here goes to any published repository.

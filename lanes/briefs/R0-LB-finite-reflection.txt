@@ -1,0 +1,27 @@
+LANE LB — finite reflection (logic-unity Track B).  DRAFT, not launched.
+
+Read first: CHARTER.md, tracks/B-finite-reflection/PROGRAMME.md and notes/B-R01.md, BRIDGES.md.
+Then, read-only: projects/inverse/paper19-complexity/notes/ASSESSMENT-2026-12-02.md (why that
+programme was closed) and the Pakhomov-Walsh material in projects/inverse/logic-lineages.
+
+This lane is NOT a continuation of paper19-complexity.  No tractable classes, no special-case
+algorithms.  The object is a definition: a rank on proof systems (or on tautologies relative to
+a system) that is monotone under simulation, raised by a jump with logical meaning, calibrated
+where separations are theorems (below Frege), and not a natural property.
+
+Directions worth weighing (not a checklist):
+
+ - B-Q1: go through the Pakhomov-Walsh no-descent proof marking each use of Pi^1_1-soundness;
+   say what each use becomes for proof systems.  If nothing sensible, say so: that would end
+   the track.
+ - D1 calibration: the position of Res(k), bounded-depth Frege and cutting planes on the
+   reflection ladder, from the literature (Garlik's papers first).
+ - B-C1: put the Reinhardt-Alexander proof beside a proof-complexity lower bound for
+   refutation statements and find a shared step, or show there is none.
+ - D2: definitional rank.  Is it natural in the Razborov-Rudich sense?
+
+Tools already here: tracks/B-finite-reflection/code/ref.py (REF and RFN generators, verified by
+decoding).  Experiments are welcome when they test a candidate definition.
+
+Each round: at least one conjecture of your own; kinds and grades as in the charter; refuted
+conjectures recorded.  Write only under lanes/LB/, .txt/.py/.json/.lean.  Private.

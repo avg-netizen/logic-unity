@@ -1,0 +1,658 @@
+{
+ "timeout_seconds": 150,
+ "lower_bound_statements": [
+  {
+   "formula": "chain4",
+   "vars": 4,
+   "clauses": 5,
+   "conflicts_refuting_F_itself": null,
+   "L_min_derived_lines": 4,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": 1,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 22,
+     "clauses": 97
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 46,
+     "clauses": 220
+    },
+    {
+     "s": 3,
+     "status": "UNSAT",
+     "conflicts": 25,
+     "decisions": 32,
+     "seconds": 0.0,
+     "vars": 72,
+     "clauses": 379
+    },
+    {
+     "s": 4,
+     "status": "SAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 100,
+     "clauses": 576
+    }
+   ]
+  },
+  {
+   "formula": "chain6",
+   "vars": 6,
+   "clauses": 7,
+   "conflicts_refuting_F_itself": null,
+   "L_min_derived_lines": 6,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": 1,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 32,
+     "clauses": 186
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 66,
+     "clauses": 410
+    },
+    {
+     "s": 3,
+     "status": "UNSAT",
+     "conflicts": 34,
+     "decisions": 52,
+     "seconds": 0.0,
+     "vars": 102,
+     "clauses": 686
+    },
+    {
+     "s": 4,
+     "status": "UNSAT",
+     "conflicts": 220,
+     "decisions": 314,
+     "seconds": 0.0,
+     "vars": 140,
+     "clauses": 1016
+    },
+    {
+     "s": 5,
+     "status": "UNSAT",
+     "conflicts": 1612,
+     "decisions": 2156,
+     "seconds": 0.01,
+     "vars": 180,
+     "clauses": 1402
+    },
+    {
+     "s": 6,
+     "status": "SAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 222,
+     "clauses": 1846
+    }
+   ]
+  },
+  {
+   "formula": "complete2",
+   "vars": 2,
+   "clauses": 4,
+   "conflicts_refuting_F_itself": null,
+   "L_min_derived_lines": 3,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 14,
+     "clauses": 54
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 30,
+     "clauses": 124
+    },
+    {
+     "s": 3,
+     "status": "SAT",
+     "conflicts": 3,
+     "decisions": 5,
+     "seconds": 0.0,
+     "vars": 48,
+     "clauses": 216
+    }
+   ]
+  },
+  {
+   "formula": "complete3",
+   "vars": 3,
+   "clauses": 8,
+   "conflicts_refuting_F_itself": 5,
+   "L_min_derived_lines": 7,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": 1,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 25,
+     "clauses": 167
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 52,
+     "clauses": 362
+    },
+    {
+     "s": 3,
+     "status": "UNSAT",
+     "conflicts": 7,
+     "decisions": 6,
+     "seconds": 0.0,
+     "vars": 81,
+     "clauses": 593
+    },
+    {
+     "s": 4,
+     "status": "UNSAT",
+     "conflicts": 38,
+     "decisions": 38,
+     "seconds": 0.0,
+     "vars": 112,
+     "clauses": 862
+    },
+    {
+     "s": 5,
+     "status": "UNSAT",
+     "conflicts": 186,
+     "decisions": 205,
+     "seconds": 0.0,
+     "vars": 145,
+     "clauses": 1171
+    },
+    {
+     "s": 6,
+     "status": "UNSAT",
+     "conflicts": 1228,
+     "decisions": 1921,
+     "seconds": 0.01,
+     "vars": 180,
+     "clauses": 1522
+    },
+    {
+     "s": 7,
+     "status": "SAT",
+     "conflicts": 126,
+     "decisions": 271,
+     "seconds": 0.0,
+     "vars": 217,
+     "clauses": 1917
+    }
+   ]
+  },
+  {
+   "formula": "parity3",
+   "vars": 3,
+   "clauses": 6,
+   "conflicts_refuting_F_itself": null,
+   "L_min_derived_lines": 5,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": 1,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 21,
+     "clauses": 105
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 44,
+     "clauses": 234
+    },
+    {
+     "s": 3,
+     "status": "UNSAT",
+     "conflicts": 9,
+     "decisions": 8,
+     "seconds": 0.0,
+     "vars": 69,
+     "clauses": 395
+    },
+    {
+     "s": 4,
+     "status": "UNSAT",
+     "conflicts": 54,
+     "decisions": 72,
+     "seconds": 0.0,
+     "vars": 96,
+     "clauses": 590
+    },
+    {
+     "s": 5,
+     "status": "SAT",
+     "conflicts": 12,
+     "decisions": 23,
+     "seconds": 0.0,
+     "vars": 125,
+     "clauses": 821
+    }
+   ]
+  },
+  {
+   "formula": "parity4",
+   "vars": 4,
+   "clauses": 8,
+   "conflicts_refuting_F_itself": null,
+   "L_min_derived_lines": 7,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": 1,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 28,
+     "clauses": 173
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 58,
+     "clauses": 378
+    },
+    {
+     "s": 3,
+     "status": "UNSAT",
+     "conflicts": 14,
+     "decisions": 14,
+     "seconds": 0.0,
+     "vars": 90,
+     "clauses": 625
+    },
+    {
+     "s": 4,
+     "status": "UNSAT",
+     "conflicts": 74,
+     "decisions": 111,
+     "seconds": 0.0,
+     "vars": 124,
+     "clauses": 916
+    },
+    {
+     "s": 5,
+     "status": "UNSAT",
+     "conflicts": 526,
+     "decisions": 674,
+     "seconds": 0.01,
+     "vars": 160,
+     "clauses": 1253
+    },
+    {
+     "s": 6,
+     "status": "UNSAT",
+     "conflicts": 3648,
+     "decisions": 5212,
+     "seconds": 0.04,
+     "vars": 198,
+     "clauses": 1638
+    },
+    {
+     "s": 7,
+     "status": "SAT",
+     "conflicts": 80,
+     "decisions": 118,
+     "seconds": 0.0,
+     "vars": 238,
+     "clauses": 2073
+    }
+   ]
+  },
+  {
+   "formula": "parity5",
+   "vars": 5,
+   "clauses": 10,
+   "conflicts_refuting_F_itself": null,
+   "L_min_derived_lines": 9,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": 1,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 35,
+     "clauses": 258
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 72,
+     "clauses": 556
+    },
+    {
+     "s": 3,
+     "status": "UNSAT",
+     "conflicts": 10,
+     "decisions": 10,
+     "seconds": 0.0,
+     "vars": 111,
+     "clauses": 906
+    },
+    {
+     "s": 4,
+     "status": "UNSAT",
+     "conflicts": 99,
+     "decisions": 129,
+     "seconds": 0.0,
+     "vars": 152,
+     "clauses": 1310
+    },
+    {
+     "s": 5,
+     "status": "UNSAT",
+     "conflicts": 641,
+     "decisions": 830,
+     "seconds": 0.01,
+     "vars": 195,
+     "clauses": 1770
+    },
+    {
+     "s": 6,
+     "status": "UNSAT",
+     "conflicts": 4044,
+     "decisions": 6391,
+     "seconds": 0.04,
+     "vars": 240,
+     "clauses": 2288
+    },
+    {
+     "s": 7,
+     "status": "UNSAT",
+     "conflicts": 22240,
+     "decisions": 34378,
+     "seconds": 0.34,
+     "vars": 287,
+     "clauses": 2866
+    },
+    {
+     "s": 8,
+     "status": "UNSAT",
+     "conflicts": 222353,
+     "decisions": 328236,
+     "seconds": 5.62,
+     "vars": 336,
+     "clauses": 3506
+    },
+    {
+     "s": 9,
+     "status": "SAT",
+     "conflicts": 400,
+     "decisions": 2045,
+     "seconds": 0.01,
+     "vars": 387,
+     "clauses": 4210
+    }
+   ]
+  },
+  {
+   "formula": "php2",
+   "vars": 6,
+   "clauses": 9,
+   "conflicts_refuting_F_itself": null,
+   "L_min_derived_lines": 10,
+   "profile": [
+    {
+     "s": 1,
+     "status": "UNSAT",
+     "conflicts": null,
+     "decisions": null,
+     "seconds": 0.0,
+     "vars": 36,
+     "clauses": 252
+    },
+    {
+     "s": 2,
+     "status": "UNSAT",
+     "conflicts": 9,
+     "decisions": 10,
+     "seconds": 0.0,
+     "vars": 74,
+     "clauses": 546
+    },
+    {
+     "s": 3,
+     "status": "UNSAT",
+     "conflicts": 61,
+     "decisions": 93,
+     "seconds": 0.0,
+     "vars": 114,
+     "clauses": 896
+    },
+    {
+     "s": 4,
+     "status": "UNSAT",
+     "conflicts": 332,
+     "decisions": 490,
+     "seconds": 0.0,
+     "vars": 156,
+     "clauses": 1304
+    },
+    {
+     "s": 5,
+     "status": "UNSAT",
+     "conflicts": 2573,
+     "decisions": 4313,
+     "seconds": 0.03,
+     "vars": 200,
+     "clauses": 1772
+    },
+    {
+     "s": 6,
+     "status": "UNSAT",
+     "conflicts": 6805,
+     "decisions": 11891,
+     "seconds": 0.09,
+     "vars": 246,
+     "clauses": 2302
+    },
+    {
+     "s": 7,
+     "status": "UNSAT",
+     "conflicts": 25206,
+     "decisions": 41472,
+     "seconds": 0.38,
+     "vars": 294,
+     "clauses": 2896
+    },
+    {
+     "s": 8,
+     "status": "UNSAT",
+     "conflicts": 174273,
+     "decisions": 275546,
+     "seconds": 3.66,
+     "vars": 344,
+     "clauses": 3556
+    },
+    {
+     "s": 9,
+     "status": "UNSAT",
+     "conflicts": 1877649,
+     "decisions": 2838252,
+     "seconds": 92.95,
+     "vars": 396,
+     "clauses": 4284
+    },
+    {
+     "s": 10,
+     "status": "SAT",
+     "conflicts": 20880,
+     "decisions": 61932,
+     "seconds": 0.26,
+     "vars": 450,
+     "clauses": 5082
+    }
+   ]
+  }
+ ],
+ "reflection": [
+  {
+   "n": 2,
+   "m": 2,
+   "w": 2,
+   "s": 2,
+   "status": "UNSAT",
+   "conflicts": 18,
+   "decisions": 19,
+   "seconds": 0.0,
+   "vars": 40,
+   "clauses": 122
+  },
+  {
+   "n": 2,
+   "m": 3,
+   "w": 2,
+   "s": 3,
+   "status": "UNSAT",
+   "conflicts": 361,
+   "decisions": 439,
+   "seconds": 0.0,
+   "vars": 68,
+   "clauses": 273
+  },
+  {
+   "n": 3,
+   "m": 3,
+   "w": 2,
+   "s": 3,
+   "status": "UNSAT",
+   "conflicts": 2803,
+   "decisions": 3398,
+   "seconds": 0.02,
+   "vars": 90,
+   "clauses": 449
+  },
+  {
+   "n": 3,
+   "m": 4,
+   "w": 2,
+   "s": 4,
+   "status": "UNSAT",
+   "conflicts": 9980,
+   "decisions": 15234,
+   "seconds": 0.06,
+   "vars": 131,
+   "clauses": 782
+  },
+  {
+   "n": 3,
+   "m": 4,
+   "w": 3,
+   "s": 4,
+   "status": "UNSAT",
+   "conflicts": 7916,
+   "decisions": 14061,
+   "seconds": 0.05,
+   "vars": 131,
+   "clauses": 702
+  },
+  {
+   "n": 3,
+   "m": 5,
+   "w": 3,
+   "s": 5,
+   "status": "UNSAT",
+   "conflicts": 12047,
+   "decisions": 23468,
+   "seconds": 0.07,
+   "vars": 178,
+   "clauses": 1131
+  },
+  {
+   "n": 4,
+   "m": 4,
+   "w": 3,
+   "s": 4,
+   "status": "UNSAT",
+   "conflicts": 36134,
+   "decisions": 61755,
+   "seconds": 0.36,
+   "vars": 160,
+   "clauses": 1184
+  },
+  {
+   "n": 4,
+   "m": 5,
+   "w": 3,
+   "s": 5,
+   "status": "UNSAT",
+   "conflicts": 67920,
+   "decisions": 132792,
+   "seconds": 0.6,
+   "vars": 214,
+   "clauses": 1788
+  },
+  {
+   "n": 4,
+   "m": 6,
+   "w": 3,
+   "s": 6,
+   "status": "UNSAT",
+   "conflicts": 96201,
+   "decisions": 215756,
+   "seconds": 0.85,
+   "vars": 274,
+   "clauses": 2544
+  },
+  {
+   "n": 5,
+   "m": 6,
+   "w": 3,
+   "s": 6,
+   "status": "UNSAT",
+   "conflicts": 285540,
+   "decisions": 641834,
+   "seconds": 3.2,
+   "vars": 317,
+   "clauses": 3824
+  }
+ ]
+}

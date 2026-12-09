@@ -1,0 +1,39 @@
+{
+ "what": "Laver tables A_n: periods of row 1, LD and projection checks",
+ "period_of_row_1": {
+  "0": 1,
+  "1": 1,
+  "2": 2,
+  "3": 4,
+  "4": 4,
+  "5": 8,
+  "6": 8,
+  "7": 8,
+  "8": 8,
+  "9": 16,
+  "10": 16,
+  "11": 16
+ },
+ "LD_checked_exhaustively_for_n_le": 6,
+ "LD_ok": true,
+ "projection_hom_ok_for_n_le": 9,
+ "projection_ok": true,
+ "row_periods_A4": [
+  4,
+  4,
+  4,
+  8,
+  4,
+  4,
+  2,
+  8,
+  4,
+  4,
+  2,
+  4,
+  2,
+  2,
+  1,
+  16
+ ]
+}

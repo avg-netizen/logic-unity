@@ -1,0 +1,134 @@
+# Track C — Collatz
+
+T(n) = n/2 for even n, (3n+1)/2 for odd n. σ(n) is the number of steps to reach 1.
+
+## The problem
+
+The assessment offered two routes: a well-founded invariant valued in something coupling
+ℝ, ℤ₂ and ℤ₃ under which 3n+1 visibly descends, or an independence theorem in the
+Paris–Harrington / Goodstein line. The decision for this track is which of these can be
+worked at all, and what a candidate invariant has to look like before effort is spent on
+it. Round 1 settles the first and narrows the second. Details and proofs:
+[notes/C-R01.md](notes/C-R01.md).
+
+## Finding 1: Goodstein-style independence is not available for 3n+1
+
+Paris–Harrington and Goodstein are shown unprovable in PA by growth: PA proves a Π₂
+sentence only if its witness function is bounded by a PA-provably total function, and
+theirs are not. For Collatz the witness function is σ. Every computed orbit and the
+standard stochastic model give σ(n) = O(log n). If that is right, then
+
+- the growth method cannot show Collatz unprovable in any theory that proves the totality
+  of n ↦ C·log n, which is every theory in sight;
+- Collatz is then equivalent, in truth, to the Π₁ sentence "every n reaches 1 within
+  C·log₂ n steps", and that sentence implies Collatz in PA. So if PA does not prove
+  Collatz, PA fails to prove a true Π₁ sentence — the kind of unprovability known
+  naturally only for consistency statements, not for combinatorial growth.
+
+So the suggestion that Collatz might "exceed PA's reflection strength" in the Goodstein
+manner would require σ to outgrow every PA-provably total function, against all evidence.
+PROVED as stated (it is two lines; C-R01 §2). The lineage's independence machinery does
+apply one level out, to *generalized* Collatz maps, where termination is Π₂-complete
+(Kurtz–Simon; LITERATURE memory). That gives a real foothill, question C-Q1 below.
+
+## Finding 2: what an invariant cannot be
+
+- **C-L1 (PROVED).** No V(n) = c·log n + (bounded function of n), c > 0, decreases along
+  orbits. Positive integers n = 2^k·m − 1 climb for k consecutive steps by a factor 3/2
+  each; they shadow the 2-adic fixed point −1. In particular V(n) = log n + φ(n mod M)
+  fails for every M and φ. EXECUTED witnesses for seven moduli.
+- **C-L2 (PROVED).** There is no finite-state abstraction of T that is deterministic and
+  sees parity: no map from the positive integers to a finite set S such that the state of
+  T(n) and the parity of n are functions of the state of n. (It would leave only |S|
+  parity sequences, and distinct integers have distinct ones.)
+
+Together: any nondeterministic finite abstraction (residues mod M) contains the shadows of
+all 2-adic orbits, including the ascending ones, and any potential within bounded distance
+of log n is defeated by them. An invariant has to use unboundedly many low bits (the
+parity future) *and* the high bits (the size) of n, jointly. That is what "coupling ℝ and
+ℤ₂" has to mean, as a requirement, and it rules out the first things one would try.
+
+## Finding 3: the discrimination battery
+
+Any proposed invariant or argument must fail on the neighbours where the statement is
+false. EXECUTED (`results/collatz_round1.json`):
+
+| Map | Mean drift (log₂/step) | Orbits of n ≤ 30000 | Cycles found (least element : length) |
+|---|---|---|---|
+| (3n+1)/2 | −0.2075 | all descend | 1 : 2 |
+| (3n−1)/2 | −0.2075 | 99.99% descend | 1 : 1, 5 : 3, 17 : 11 |
+| (3n+5)/2 | −0.2075 | 99.96% descend | 1 : 3, 5 : 2, 19 : 5, 23 : 5, 187 : 27, 347 : 27 |
+| (5n+1)/2 | +0.1610 | 95% exceed 10³⁰ or run 2000 steps | 1 : 5, 13 : 7, 17 : 7 |
+| (7n+1)/2 | +0.4037 | 99.6% exceed 10³⁰ or run 2000 steps | 1 : 3 |
+
+The first three have identical drift and nearly identical statistics. An argument that
+cannot tell +1 from −1 or +5 proves something false. Since 3n−1 on the positive integers
+is 3n+1 on the negative ones, this is the same as saying the argument must use that n > 0.
+
+## Finding 4: the height is not the difficulty
+
+If Collatz is true its natural rank is σ, with values in ω. Goodstein needs ε₀ and is easy
+once ε₀ is in hand; Collatz needs only ω and is hard. The difficulty is not how *tall* the
+well-order is but how *complicated* the rank function is: σ is not computable from any
+bounded window of n (C-L1, C-L2). This moves Collatz off the ordinal axis that Track A
+measures and onto the axis Track B is about — the cost of describing and verifying a
+certificate. See BRIDGES B2, and the experiment below.
+
+## Requirements on a candidate
+
+- **Q1.** Uses unboundedly many low and high bits jointly (C-L1, C-L2).
+- **Q2.** Fails on 3n−1, 3n+5, 5n+1 (Finding 3).
+- **Q3.** Is checkable locally: V(T(n)) < V(n), or descent within a bounded number of
+  steps, must be verifiable without running the orbit. Otherwise V = σ qualifies and
+  nothing has been done.
+- **Q4.** Names the arithmetic of 2 and 3 it uses. Generalized Collatz maps are
+  undecidable (Conway), so a method that never uses the specific pair is wrong.
+
+## Candidates and seeds
+
+- **D1. Two trees.** An odd step n ↦ (3n+1)/2 is the move to the *unique child* of n in
+  the base-3/2 numeration tree (parent of N is ⌊2N/3⌋); an even step is the move to the
+  *parent* in the binary tree. EXECUTED for n ≤ 10⁵. Depth in either tree is log n up to a
+  bounded error, so by C-L1 depths alone are useless; the information is in digit
+  patterns. Seed: read Collatz as a statement about the pair (binary expansion, 3/2
+  expansion). The 3/2 language is known to be badly behaved (Akiyama–Frougny–Sakarovitch;
+  LITERATURE memory), which may be the same difficulty in other clothes — to be checked.
+- **D2. Interpretations.** Yolcu–Aaronson–Heule encode Collatz as termination of a
+  mixed binary–ternary string rewriting system and search for matrix interpretations by
+  SAT; weakened variants are proved, the full system is not (LITERATURE read: abstract).
+  This is the existing form of "mixed-base well-founded invariant". C-L1 and C-L2 say what
+  any successful interpretation must encode; whether they give an impossibility result for
+  interpretations of bounded dimension is question C-Q2.
+- **D3. Proof complexity of bounded Collatz.** DESC_k: "every n < 2^k drops below itself
+  within J_k steps" is a tautology of polynomial size in k. The residue sieve proves it
+  with about 2^(0.95k) cases asymptotically (EXECUTED: exact counts to k = 60, where the
+  count is 2^(0.85·60); the limiting exponent H(log₃2) = 0.9499 is a hand large-deviation
+  estimate, not a computation). A proof system that could express a genuine invariant would prove
+  DESC_k in polynomial size. So proof-size lower bounds for DESC_k in a system S say "no
+  invariant expressible in S", and this is a place where Tracks B and C are one question.
+  Pilot in C-R01 §5.
+
+## Questions
+
+- **C-Q1.** What is the smallest generalized Collatz map (fewest residue classes, or least
+  modulus) whose termination is unprovable in PA? Kurtz–Simon applied to Goodstein gives
+  some such map; the interest is in how small, and in what happens between it and 3n+1.
+- **C-Q2.** Is there a dimension bound d(k) such that no matrix interpretation of dimension
+  below d(k) proves descent for all n < 2^k?
+- **C-Q3.** What is the resolution (or bounded-depth Frege) proof complexity of DESC_k?
+
+## Next steps
+
+1. Read Yolcu–Aaronson–Heule in full; restate C-L1/C-L2 in their rewriting system; attempt
+   C-Q2 for dimension 1 and 2.
+2. Extend the DESC_k pilot with a proper CNF encoding and proof logging (DRAT size, not
+   conflicts), and compare against the sieve count.
+3. C-Q1: construct the Kurtz–Simon map for the Goodstein function explicitly and count
+   its classes; then try to shrink it.
+4. D1: digit-level statistics of (binary, 3/2) expansions along orbits, against 3n−1.
+
+## What would end the track
+
+Nothing closes Collatz here. The track ends as a contribution if C-Q2 or C-Q3 gets a
+theorem (a class of invariants or proofs provably insufficient), or as a dead end if D1–D3
+produce only restatements.
