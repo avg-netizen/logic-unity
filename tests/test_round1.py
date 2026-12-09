@@ -193,3 +193,45 @@ def test_injection_bracket_fails_at_third_step_for_gapped_generator():
     t = ib.bracket(s1, ib.SH)
     c0, c1 = ib.crit(ib.SH), ib.SH[ib.crit(ib.SH)]
     assert t[c0] > t[c1]
+
+
+# ---- Round 3, Track A ------------------------------------------------------------------
+import r1                          # noqa: E402
+import qi_patterns as qp           # noqa: E402
+
+
+def test_r1_endpoint_small_cases():
+    w = r1.OMEGA
+    assert r1.endpoint(w) == r1.add(w, r1.ONE)                      # lh(w) = w + 1
+    assert r1.resembles(w, r1.add(w, r1.ONE)) and not r1.resembles(w, r1.add(w, r1.nat(2)))
+    ww = r1.power(w)
+    assert r1.endpoint(ww) == r1.add(r1.add(ww, w), r1.ONE)         # lh(w^w) = w^w + w + 1
+    assert not r1.resembles(r1.nat(3), r1.nat(4))                   # successors resemble nothing
+
+
+def test_qi_pattern_sequences():
+    w = r1.OMEGA
+    assert qp.ps(r1.nat(3)) == (0, 0, 0)
+    assert qp.ps(w) == (0, 1)
+    assert qp.ps(r1.add(w, r1.ONE)) == (0, 1, 0)
+    assert qp.ps(r1.power(r1.nat(2))) == (0, 1, 1)
+    assert qp.ps(r1.power(w)) == (0, 1, 2)
+
+
+def test_theorem_D_and_lemma_3_15_on_small_ordinals():
+    U = r1.universe(6)
+    assert all(r1.P(U[i]) < r1.P(U[i + 1]) for i in range(len(U) - 1))
+    assert all(qp.theorem_D_holds(g) for g in U if g)
+    assert all(qp.lemma_3_15_holds(g, 2) for g in r1.universe(5) if g)
+
+
+def test_E_is_the_fundamental_sequence_by_hand():
+    w = r1.OMEGA
+    p = qp.blp_of(qp.ps(w))
+    assert p[0] == ((0, 1, 2), (0, 1, 2, 3), (0, 1, 2, 3, 4), (0, 1, 2, 3, 4, 5))
+    assert qp.E(p, 1) == qp.blp_of((0, 0))            # w[2] = 2
+    pw = qp.blp_of(qp.ps(r1.power(w)))                # w^w
+    assert qp.E(pw, 1) == qp.blp_of(qp.ps(r1.power(r1.nat(2))))   # (w^w)[2] = w^2
+    # Qi's worked example of ap
+    assert qp.ap((1, 2, 3, 7, 8), (2, 3, 6, 8, 9, 10), 2) == (1, 6, 8, 10, 11)
+    assert qp.ap((1, 2, 3, 4), (2, 3, 6, 8, 9, 10), 2) is None

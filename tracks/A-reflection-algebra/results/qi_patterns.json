@@ -1,0 +1,148 @@
+{
+ "what": "Qi's pattern sequences as order-1 patterns in R_1; his Lemma 3.15 re-checked",
+ "ordinals_checked_theorem_D": 3046,
+ "max_unary_tree_size": 10,
+ "P_strictly_increasing_on_universe": true,
+ "e_star_is_least_inverse_of_P": true,
+ "ps_is_depth_first_forest": true,
+ "theorem_D_failures": [],
+ "ordinals_checked_lemma_3_15": 199,
+ "lemma_3_15_failures": [],
+ "examples": {
+  "1": {
+   "ps": [
+    0
+   ],
+   "R1 realization": [
+    "1"
+   ],
+   "top": "1",
+   "P(g)": "1",
+   "lh(w^g)": "w + 1"
+  },
+  "2": {
+   "ps": [
+    0,
+    0
+   ],
+   "R1 realization": [
+    "1",
+    "2"
+   ],
+   "top": "2",
+   "P(g)": "2",
+   "lh(w^g)": "w^(2) + 2"
+  },
+  "w": {
+   "ps": [
+    0,
+    1
+   ],
+   "R1 realization": [
+    "w",
+    "w + 1"
+   ],
+   "top": "w + 1",
+   "P(g)": "w + 1",
+   "lh(w^g)": "w^(w) + w + 1"
+  },
+  "w+1": {
+   "ps": [
+    0,
+    1,
+    0
+   ],
+   "R1 realization": [
+    "w",
+    "w + 1",
+    "w + 2"
+   ],
+   "top": "w + 2",
+   "P(g)": "w + 2",
+   "lh(w^g)": "w^(w + 1) + w + 2"
+  },
+  "w*2": {
+   "ps": [
+    0,
+    1,
+    0,
+    3
+   ],
+   "R1 realization": [
+    "w",
+    "w + 1",
+    "w*2",
+    "w*2 + 1"
+   ],
+   "top": "w*2 + 1",
+   "P(g)": "w*2 + 1",
+   "lh(w^g)": "w^(w*2) + w*2 + 1"
+  },
+  "w^2": {
+   "ps": [
+    0,
+    1,
+    1
+   ],
+   "R1 realization": [
+    "w^(2)",
+    "w^(2) + 1",
+    "w^(2) + 2"
+   ],
+   "top": "w^(2) + 2",
+   "P(g)": "w^(2) + 2",
+   "lh(w^g)": "w^(w^(2)) + w^(2) + 2"
+  },
+  "w^w": {
+   "ps": [
+    0,
+    1,
+    2
+   ],
+   "R1 realization": [
+    "w^(w)",
+    "w^(w) + w",
+    "w^(w) + w + 1"
+   ],
+   "top": "w^(w) + w + 1",
+   "P(g)": "w^(w) + w + 1",
+   "lh(w^g)": "w^(w^(w)) + w^(w) + w + 1"
+  },
+  "w^w + w": {
+   "ps": [
+    0,
+    1,
+    2,
+    0,
+    4
+   ],
+   "R1 realization": [
+    "w^(w)",
+    "w^(w) + w",
+    "w^(w) + w + 1",
+    "w^(w) + w*2",
+    "w^(w) + w*2 + 1"
+   ],
+   "top": "w^(w) + w*2 + 1",
+   "P(g)": "w^(w) + w*2 + 1",
+   "lh(w^g)": "w^(w^(w) + w) + w^(w) + w*2 + 1"
+  },
+  "w^(w^w)": {
+   "ps": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "R1 realization": [
+    "w^(w^(w))",
+    "w^(w^(w)) + w^(w)",
+    "w^(w^(w)) + w^(w) + w",
+    "w^(w^(w)) + w^(w) + w + 1"
+   ],
+   "top": "w^(w^(w)) + w^(w) + w + 1",
+   "P(g)": "w^(w^(w)) + w^(w) + w + 1",
+   "lh(w^g)": "w^(w^(w^(w))) + w^(w^(w)) + w^(w) + w + 1"
+  }
+ }
+}

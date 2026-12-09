@@ -102,6 +102,14 @@ A candidate earns attention by returning one of these as a consequence:
 | K6 | Hindman's theorem from an idempotent | Galvin–Glazer (LITERATURE memory) |
 | K7 | Goodstein ↔ ε₀ through base change as a dilator | Abrusci–Girard–van de Wiele (LITERATURE memory) |
 
+**Round 3: K4 is reached from K1 at the level ε₀** ([notes/A-R03.md](notes/A-R03.md)).
+Qi's notations for ordinals below ε₀ are Carlson's order-1 patterns with the same ordinal
+meaning (Theorem D: the least R₁ copy of Qi's forest for γ has top P(γ), so with ω^γ it
+fills [ω^γ, lh(ω^γ)]; PROVED, EXECUTED on 3,046 ordinals), and Qi's fundamental-sequence
+operation, built from application of embeddings, is γ ↦ γ[2^m] (his Lemma 3.15,
+re-checked on 199 ordinals). The lower bound "F dominates H_ε₀" is thus the statement that
+order-1 patterns have realizations by embeddings low in the critical sequence.
+
 **The gap that makes K4 the central target.** "F is total" (equivalently, the periods of
 row 1 are unbounded) is provable from I3, is not provable in PA, and no bound between is
 known: it is open whether ZFC proves it (LITERATURE read). The patterns side has exact
@@ -120,6 +128,13 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
   supply is the LD row's axiomatization in the same format as patterns: a first-order
   two-sorted theory of embeddings acting on a linear order, with agreement relations ≡_γ.
   Its one open degree of freedom is LU-A-Q4.
+- **D4′. Patterns of embeddings of order 1** (round 3; D4 made definite). A realization
+  of a finite depth-first forest in a two-sorted embedding algebra: critical points for
+  the nodes and, for each node, an embedding carrying a fixed base triple to (parent,
+  node, next). The forests are the order-1 patterns (Theorem D); a realization forces
+  Hardy-many critical points below its top (Qi, LITERATURE read). This is the first
+  candidate in the track with a calibration to its name, and at order 1 it is an instance
+  of Carlson's "patterns of embeddings" (I-1 in logic-lineages).
 - **D4. Order type into growth** (round 2, from C9). The object connecting the rows is a
   hierarchy: an order-preserving assignment of R₁ notations to elements of the canonical
   embedding algebra under which e_a dominates (or equals) the Hardy-type function at its
@@ -131,24 +146,25 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Round 1's steps 1 and 2 are done: A-E3 is withdrawn by C7, and the Dougherty–Jech axioms
-are read.)
+(Done: A-E3 withdrawn by C7; Dougherty–Jech read; Qi read and LU-A-Q3 answered.)
 
-1. **LU-A-Q3 / D4**: read Qi in full. Is his ε₀ bound an order-preserving assignment of
-   notations to embeddings (a hierarchy inside the embedding algebra), or a yardstick
-   applied from outside? This is now the track's main test.
-2. **LU-A-Q4** (Dougherty–Jech §10): is the theory of nontrivial two-sorted embedding
-   algebras consistent outright? Try to define the critical order on the free
-   two-operation algebra syntactically; find where freeness of A_∞ is needed.
-3. **D1**: with both rows now in two-sorted first-order form, write the common signature
-   and test the initiality statement (Carlson's isominimality against uniqueness theorem
-   8.1 of Dougherty–Jech).
-4. **D3**: the dual operators of the tower A_n ← A_{n+1} for n ≤ 6.
+1. **LU-A-Q5, the second rung.** Read Qi's general blps (rows longer than the canonical
+   ones; his p_BO) as patterns. Do they leave order 1 — for R₁⁺ or order 2 — and does a
+   realization then force growth at Bachmann–Howard or |KPl₀|? Method: extend
+   `qi_patterns.py` to evaluate his f on general blps for small parameters and compare
+   with Hardy values at candidate ordinals; read his §4 and §5.
+2. **LU-A-Q6, the base theory.** Does Qi's Theorem 2.25 hold in every Dougherty–Jech
+   embedding algebra? If so PRA + "A_∞ is free" proves F dominates H_ε₀ and the lower
+   bound for the strength of freeness is a theorem about the algebra, not about I3.
+3. **D1**, now concrete: Carlson's isominimality (least copy of a pattern) against
+   Dougherty–Jech's uniqueness (Theorem 8.1). With D4′ both are statements about
+   realizations of the same forests; write the common definition and test initiality.
+4. **LU-A-Q4** (Dougherty–Jech §10) and **D3** as before.
 
 ## What would end the track
 
-If Qi's ε₀ turns out to be a yardstick applied from outside (no hierarchy inside the
-embedding algebra), and the common signature of step 3 shares only the order sort, then
-the kinship is the ind/pro analogy of O1 and nothing more; that goes in the register as a
-negative and the track closes. Round 2 has already removed one hope (a cheap embedding
-shelf) and replaced it with a sharper one (D4).
+Round 3 removed the first way the track could have ended: Qi's ε₀ is not a yardstick from
+outside. The track now ends as a negative if the second rung fails in a specific way —
+general blps turn out to denote nothing beyond order-1 patterns and no extension of D4′ to
+order 2 has realizations — in which case the two rows meet at ε₀ and part company there.
+That would itself be a calibrated statement worth recording.

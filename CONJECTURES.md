@@ -61,6 +61,33 @@ A *hierarchy in the embedding algebra*: an order-preserving map o from elements 
 critical points) of the canonical embedding algebra to R₁ notations below ε₀ such that e_a
 dominates the Hardy function at o(a). *Test:* LU-A-Q3. *Falsifier:* Qi's bound uses no
 such assignment and none can be extracted.
+Status 2026-12-09 (A-R03): survives its first test, in a corrected form. The assignment is
+not from elements but from finite configurations of embeddings; restated as LU-A-D4′.
+
+**LU-A-T2** — PROVED, 2026-12-09 (A-R03). *Theorem D.*
+For 0 < γ < ε₀ with expanded normal form ω^g₁ + … + ω^g_k, the forest coded by Qi's
+pattern sequence ps(γ) has a pointwise least exact realization in pure R₁ by positive
+ordinals; its s-th root is P(ω^g₁ + … + ω^g_(s−1)) + ω^g_s and its top is P(γ). So the
+tree "root over ps(γ)" is realized least with root ω^γ and top lh(ω^γ).
+Given the endpoint formula for R₁ (external; INHERITED via L3). EXECUTED for all 3,046
+ordinals of tree size ≤ 10. No novelty claimed for the R₁ side.
+
+**LU-A-D4′** — DEFINITION (candidate), 2026-12-09 (A-R03).
+A pattern of embeddings of order 1: a realization, in a two-sorted embedding algebra, of a
+finite depth-first forest — ordinals θ₀ < … < θ_(k+3) and for each node i with parent t an
+embedding with critical point θ₀ sending (θ₀, θ₁, θ₂) to (θ_(t+2), θ_(i+2), θ_(i+3)).
+*Calibration held:* ordinal meaning ε₀-exact (LU-A-T2); growth forced by a realization
+(Qi, Thm 2.25). *Falsifier for the programme built on it:* LU-A-Q5 answered "nothing
+beyond order 1".
+
+**LU-A-Q5** — QUESTION, 2026-12-09 (A-R03).
+Do Qi's general basic Laver patterns, read as patterns, go beyond order 1 (R₁⁺, order 2),
+and does a realization force growth at the corresponding ordinal? His pattern p_BO and his
+remark that the intermediate bound "is expected to generalize beyond PA" suggest yes.
+
+**LU-A-Q6** — QUESTION, 2026-12-09 (A-R03).
+Does Qi's Theorem 2.25 hold in every Dougherty–Jech embedding algebra, so that
+PRA + "A_∞ is free" proves that F dominates H_ε₀?
 
 **LU-A-S1** — SPECULATION, 2026-12-09.
 The four families pair off as ind-objects (patterns, dilators) and pro-objects (Laver
@@ -74,6 +101,10 @@ argument factor through an embedding of R₁ patterns into Laver critical-point 
 Status 2026-12-09 (A-R02): sharpened. Since the canonical embedding algebra has ordinal
 sort ω (C9), the question is whether {e_a} carries an ε₀-indexed hierarchy (LU-A-D4), not
 whether patterns embed in its critical points — they cannot.
+Status 2026-12-09 (A-R03): ANSWERED — it is internal. Qi's notations are finite forests of
+embeddings, his fundamental-sequence step is application of an embedding to a block of
+others, and the forests are Carlson's order-1 patterns with the same ordinal meaning
+(LU-A-T2). LITERATURE (read) plus PROVED/EXECUTED here.
 
 ## Track B
 

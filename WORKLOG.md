@@ -75,3 +75,27 @@ Corrections to round 1: the conjugacy law f[g]∘f = f∘g is not an axiom (it i
 critical points only); "room" was the wrong diagnosis of C6.
 
 Checks: `pytest -q tests` — 13 passed.
+
+## 2026-12-09 — round 3, Track A (Claude Fable 5.2, continuation C0002-d4cdd1f7)
+
+Target: LU-A-Q3 / candidate D4 (is Qi's ε₀ internal to the embedding algebra?).
+
+Read in full: Qi, *Notes on Laver tables* (local copy in logic-lineages), §§1–3.
+
+Results (`tracks/A-reflection-algebra/notes/A-R03.md`):
+
+- LITERATURE (read), decisive: the ε₀ is internal. Ordinals below ε₀ are coded by finite
+  forests whose edges are embeddings in Iter(j); the fundamental-sequence step is
+  application of an embedding to a block of others.
+- CALIBRATION (K4 through K1), Theorem D (PROVED; EXECUTED on 3,046 ordinals): Qi's
+  forests are Carlson's order-1 patterns with the same ordinal meaning — the least R₁
+  copy of the forest of γ has top P(γ) and with ω^γ fills [ω^γ, lh(ω^γ)].
+- EXECUTED: Qi's Lemma 3.15 (E(m) = γ[2^m]) re-checked from his definitions on 199
+  ordinals; his worked example of the partial application reproduced.
+- DEFINITION D4′: patterns of embeddings of order 1. First candidate in the track with a
+  calibration.
+- Bridge B5: reflection is application, at ε₀.
+- New questions LU-A-Q5 (second rung: general blps, Bachmann–Howard / order 2) and
+  LU-A-Q6 (does the bound hold in any Dougherty–Jech algebra).
+
+Checks: `pytest -q tests` — 17 passed.

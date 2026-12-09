@@ -1,7 +1,7 @@
 {
-  "round_id": "C0001-aaa6efa9",
+  "round_id": "C0002-d4cdd1f7",
   "track": "A",
   "advance": true,
-  "summary": "Dougherty-Jech read in full: embedding shelves = their embedding algebras (existence on omega <=> A_inf free, PRA). Theorem H (height rigidity, proved from their lemmas): on any well-order a monogenic embedding algebra has omega critical points iff A_inf free, so no cheap version exists at any height and A-E3 is withdrawn; P2: injection bracket fails on every well-order; canonical algebra computed to A_18; new candidate D4 (order type -> growth hierarchy) and question LU-A-Q4.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R02.md"
+  "summary": "LU-A-Q3 answered: Qi's epsilon_0 is internal to the embedding algebra. Theorem D (proved; executed on 3,046 ordinals): Qi's pattern sequences are Carlson's order-1 patterns with the same ordinal meaning (least R_1 copy of the forest of gamma has top P(gamma), filling [w^gamma, lh(w^gamma)]); Qi's Lemma 3.15 (E(m) = gamma[2^m], built from application) re-checked on 199 ordinals. Candidate D4' (patterns of embeddings of order 1) is the first with a calibration; bridge B5 (reflection = application at epsilon_0); next rung LU-A-Q5.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R03.md"
 }

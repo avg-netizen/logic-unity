@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ( cd tracks/A-reflection-algebra/code && python3 laver.py > ../results/laver_harness.json \
   && python3 injection_bracket.py > ../results/injection_bracket.json \
-  && python3 embedding_algebra.py 18 5 6 > ../results/embedding_algebra.json )
+  && python3 embedding_algebra.py 18 5 6 > ../results/embedding_algebra.json \
+  && python3 qi_patterns.py 10 7 > ../results/qi_patterns.json )
 ( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
   && python3 collatz_tautologies.py 20 400 > ../results/collatz_tautologies.json 2> ../results/collatz_tautologies.log )
 ( cd tracks/B-finite-reflection/code && python3 run_ref.py 150 > ../results/ref_profiles.json 2> ../results/ref_profiles.log )

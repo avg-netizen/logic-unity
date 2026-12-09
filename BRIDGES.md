@@ -55,3 +55,14 @@ that is not ω-like.
 Laver tables exact: A_∞ is free iff the critical points cr(j_{2ⁿ}) are cofinal — an
 Archimedean statement about one linear order. Collatz is also an Archimedean statement
 (every orbit of a positive integer comes down). Still only a parallel of form.
+
+**B5. Reflection is application, at ε₀.** (2026-12-09, A-R03; within Track A, recorded
+here because it is the first bridge of the kind the repo was opened to find.)
+In R₁ a limit ordinal's pattern is approximated by repeating a block below it — that is
+what Σ₁-elementarity of an initial segment gives. In the algebra of embeddings the same
+repetition, on the same forests, is produced by applying one embedding to a block of
+others (Qi's copying; left-distributivity used as a construction). The notations agree
+exactly (Theorem D) and the fundamental sequences agree (Qi's Lemma 3.15, re-checked). So
+"α ≤₁ β" and "a∗(b∗c) = (a∗b)∗(a∗c)" are, up to ε₀, two descriptions of one operation on
+finite forests. *To make it a theorem beyond ε₀:* LU-A-Q5. *To break:* general blps
+denote nothing beyond order 1.
