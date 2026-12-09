@@ -248,6 +248,16 @@ it becomes possible only for t▷→2▷, f1→0t, f2→1f — matching their Ta
 **LU-C-Q3** — QUESTION, 2026-12-09.
 Resolution / bounded-depth Frege proof complexity of the bounded Collatz tautologies
 DESC_k. Pilot: CDCL conflicts grow at about the rate of the residue sieve (C-R01 §5).
+Status 2026-12-09 (C-R03): upper-bound side measured properly — plain CNF, DRAT proofs
+checked by drat-trim (k ≤ 12), 6–12 conflicts per survivor for 8 ≤ k ≤ 20, insensitive to
+horizon and width; the sieve tree verified to be a resolution refutation leaf by leaf. The
+lower bound is LU-C-C1.
+
+**LU-C-C1** — CONJECTURE, 2026-12-09 (C-R03).
+Every resolution refutation of the CNF of DESC(k, J) (encoding of `desc_cnf.py`, any
+J ≥ J_k) has size at least S_k^(1−o(1)), S_k the number of sieve survivors mod 2^k
+(exponent 0.9499 per bit in the limit). *Falsifier:* refutations, found by any means,
+whose size grows with exponent clearly below the survivors' over k = 12…24.
 
 **LU-C-D1** — DEFINITION seed, 2026-12-09.
 Two-tree reading: odd step = unique child in the base-3/2 tree, even step = parent in the

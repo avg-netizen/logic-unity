@@ -10,6 +10,8 @@ cd "$(dirname "$0")"
   && python3 blp_census.py 300 > ../results/blp_census.json )
 ( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
   && python3 rewriting.py > ../results/rewriting.json \
+  && python3 desc_cnf.py 20 13 900 > ../results/desc_cnf.json 2> ../results/desc_cnf.log \
+  && python3 desc_leaves.py 11 > ../results/desc_leaves.json \
   && python3 collatz_tautologies.py 20 400 > ../results/collatz_tautologies.json 2> ../results/collatz_tautologies.log )
 ( cd tracks/B-finite-reflection/code && python3 run_ref.py 150 > ../results/ref_profiles.json 2> ../results/ref_profiles.log )
 echo done

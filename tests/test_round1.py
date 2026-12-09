@@ -374,3 +374,35 @@ def test_recursion_on_small_general_patterns():
     rows = BL.P_EP[0]
     pointer = rows[-1][-3]
     assert rows[pointer - 1] == (3, 4, 5, 6) and rows[pointer - 1][0] != 0
+
+
+# ---- Round 3, Track C ------------------------------------------------------------------
+import desc_cnf as dc              # noqa: E402
+import desc_leaves as dl           # noqa: E402
+
+
+def test_desc_cnf_encoding():
+    for k, J_expected in ((4, 7), (5, 59)):
+        J, top = dc.brute(k)
+        assert J == J_expected
+        W = top.bit_length() + 1
+        assert _solve(type("C", (), {"clauses": dc.desc_cnf(k, J, W).cl})()) is None      # unsatisfiable
+        model = _solve(type("C", (), {"clauses": dc.desc_cnf(k, J - 1, W).cl})())
+        assert model is not None
+        n = sum(1 << i for i in range(k) if model.get(2 + i, False))
+        x, steps = n, 0                                   # the model's n really needs J steps
+        while x >= n:
+            x, steps = dc.T(x), steps + 1
+        assert steps == J
+    # safe width never overflows: 2^k * 1.5^J < 2^W
+    assert all(2 ** k * 1.5 ** J < 2 ** dc.safe_width(k, J) for k in (4, 9, 13) for J in (10 * k, 20 * k))
+
+
+def test_sieve_tree_size_and_leaves_are_refuted():
+    S = dc.survivors(9)
+    for k in (4, 5, 6, 7):
+        J, _ = dc.brute(k)
+        assert len(dl.leaves(k, J)) == 1 + 1 + sum(S[j] for j in range(1, k))
+    J, W, ncl, rows = dl.leaf_costs(6)
+    assert not any(sat for (_, _, _, sat, _) in rows)
+    assert sum(1 for r in rows if r[2]) >= len(rows) // 2      # most leaves close by unit propagation

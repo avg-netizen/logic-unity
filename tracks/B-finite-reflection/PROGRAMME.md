@@ -157,8 +157,9 @@ regime by the Pakhomov–Walsh route.)
 
 ## Next steps
 
-1. **Bridge B2 / LU-C-Q3** (under Track C): proof complexity of DESC_k with a plain CNF
-   encoding and proof logging. This is where Track B's question now has a family attached.
+1. **Bridge B2 / LU-C-Q3** (under Track C): done in C-R03 — plain CNF, checked proofs,
+   the sieve verified as a refutation; conjecture LU-C-C1. Next on this family: D3 itself,
+   the cost of certifying "DESC(k, J) has no refutation of size s".
 2. **LU-B-Q2** (recorded, not scheduled): the surviving regime at polynomial scale is
    total search problems. Is there a reflection order on TFNP classes, well-founded by the
    argument of Theorem F with bounded-arithmetic witnessing in place of Σ₁-soundness?

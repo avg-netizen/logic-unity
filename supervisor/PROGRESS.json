@@ -1,7 +1,7 @@
 {
-  "round_id": "C0006-919f7745",
-  "track": "A",
+  "round_id": "C0007-ba50b17a",
+  "track": "C",
   "advance": true,
-  "summary": "LU-A-Q5 answered in yes/no form: general Laver patterns exceed order 1 (Qi's p_ep carries epsilon_0; new ingredient = a limit row pointing at an embedding with critical point at a node), so the track's end condition is refuted. Qi's full pattern calculus implemented from the TeX figure data and validated on every printed pattern (p', p_BO, p_eps0; a discrepancy in the formalization report explained). Constraint LU-A-K1: the recursion cannot be run on general patterns (census of all patterns of length <=4; a four-row pattern with an M chain past 900 rows), so the ordinals of p_BO/p_init need an M-invariant structural assignment (LU-A-D5).",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R05.md"
+  "summary": "Bridge B2 / LU-C-Q3 calibrated. Plain CNF for the bounded Collatz statement DESC(k,J) (validated), CaDiCaL DRAT proofs verified by drat-trim (k<=12): 6-12 conflicts per sieve survivor for k=8..20, exponents 0.81 vs 0.87 per bit, unchanged under relaxed horizons J=10k,20k and safe widths. The sieve tree is itself a resolution refutation: leaves = 1+S_0+..+S_(k-1), most closed by unit propagation, shallow leaves at slowly growing cost. Conjecture LU-C-C1 (resolution size >= S_k^(1-o(1))) registered with a falsifier; no analytic lower bound found.",
+  "checkpoint": "tracks/C-collatz/notes/C-R03.md"
 }

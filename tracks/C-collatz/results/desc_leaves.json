@@ -1,0 +1,342 @@
+{
+ "what": "cost of closing each sieve leaf of DESC(k, exact J)",
+ "rows": [
+  {
+   "k": 4,
+   "J": 7,
+   "W": 8,
+   "clauses": 1276,
+   "leaves": 6,
+   "N_k_formula": 6,
+   "leaves_closed_by_unit_propagation": 5,
+   "total_conflicts_over_leaves": 30,
+   "max_conflicts_at_a_leaf": 16,
+   "mean_conflicts_per_leaf": 5.0,
+   "by_depth (count, total conflicts, max)": {
+    "4": [
+     4,
+     12,
+     3
+    ],
+    "2": [
+     1,
+     16,
+     16
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "k": 5,
+   "J": 59,
+   "W": 14,
+   "clauses": 18882,
+   "leaves": 9,
+   "N_k_formula": 9,
+   "leaves_closed_by_unit_propagation": 8,
+   "total_conflicts_over_leaves": 43,
+   "max_conflicts_at_a_leaf": 19,
+   "mean_conflicts_per_leaf": 4.78,
+   "by_depth (count, total conflicts, max)": {
+    "5": [
+     6,
+     20,
+     4
+    ],
+    "4": [
+     1,
+     2,
+     2
+    ],
+    "2": [
+     1,
+     19,
+     19
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "k": 6,
+   "J": 59,
+   "W": 14,
+   "clauses": 18882,
+   "leaves": 13,
+   "N_k_formula": 13,
+   "leaves_closed_by_unit_propagation": 9,
+   "total_conflicts_over_leaves": 82,
+   "max_conflicts_at_a_leaf": 23,
+   "mean_conflicts_per_leaf": 6.31,
+   "by_depth (count, total conflicts, max)": {
+    "6": [
+     8,
+     24,
+     3
+    ],
+    "5": [
+     2,
+     21,
+     11
+    ],
+    "4": [
+     1,
+     12,
+     12
+    ],
+    "2": [
+     1,
+     23,
+     23
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "k": 7,
+   "J": 59,
+   "W": 14,
+   "clauses": 18882,
+   "leaves": 21,
+   "N_k_formula": 21,
+   "leaves_closed_by_unit_propagation": 17,
+   "total_conflicts_over_leaves": 133,
+   "max_conflicts_at_a_leaf": 32,
+   "mean_conflicts_per_leaf": 6.33,
+   "by_depth (count, total conflicts, max)": {
+    "7": [
+     16,
+     48,
+     3
+    ],
+    "5": [
+     2,
+     35,
+     21
+    ],
+    "4": [
+     1,
+     16,
+     16
+    ],
+    "2": [
+     1,
+     32,
+     32
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "k": 8,
+   "J": 59,
+   "W": 14,
+   "clauses": 18882,
+   "leaves": 34,
+   "N_k_formula": 34,
+   "leaves_closed_by_unit_propagation": 27,
+   "total_conflicts_over_leaves": 258,
+   "max_conflicts_at_a_leaf": 43,
+   "mean_conflicts_per_leaf": 7.59,
+   "by_depth (count, total conflicts, max)": {
+    "8": [
+     26,
+     78,
+     3
+    ],
+    "7": [
+     3,
+     55,
+     31
+    ],
+    "5": [
+     2,
+     68,
+     43
+    ],
+    "4": [
+     1,
+     18,
+     18
+    ],
+    "2": [
+     1,
+     37,
+     37
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "k": 9,
+   "J": 59,
+   "W": 16,
+   "clauses": 21596,
+   "leaves": 53,
+   "N_k_formula": 53,
+   "leaves_closed_by_unit_propagation": 39,
+   "total_conflicts_over_leaves": 393,
+   "max_conflicts_at_a_leaf": 41,
+   "mean_conflicts_per_leaf": 7.42,
+   "by_depth (count, total conflicts, max)": {
+    "9": [
+     38,
+     114,
+     3
+    ],
+    "8": [
+     7,
+     87,
+     19
+    ],
+    "7": [
+     3,
+     56,
+     19
+    ],
+    "5": [
+     2,
+     73,
+     38
+    ],
+    "4": [
+     1,
+     20,
+     20
+    ],
+    "2": [
+     1,
+     41,
+     41
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "k": 10,
+   "J": 81,
+   "W": 18,
+   "clauses": 33374,
+   "leaves": 91,
+   "N_k_formula": 91,
+   "leaves_closed_by_unit_propagation": 77,
+   "total_conflicts_over_leaves": 823,
+   "max_conflicts_at_a_leaf": 74,
+   "mean_conflicts_per_leaf": 9.04,
+   "by_depth (count, total conflicts, max)": {
+    "10": [
+     76,
+     228,
+     3
+    ],
+    "8": [
+     7,
+     315,
+     74
+    ],
+    "7": [
+     3,
+     109,
+     53
+    ],
+    "5": [
+     2,
+     108,
+     66
+    ],
+    "4": [
+     1,
+     25,
+     25
+    ],
+    "2": [
+     1,
+     36,
+     36
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "k": 11,
+   "J": 81,
+   "W": 21,
+   "clauses": 38963,
+   "leaves": 155,
+   "N_k_formula": 155,
+   "leaves_closed_by_unit_propagation": 129,
+   "total_conflicts_over_leaves": 1445,
+   "max_conflicts_at_a_leaf": 130,
+   "mean_conflicts_per_leaf": 9.32,
+   "by_depth (count, total conflicts, max)": {
+    "11": [
+     128,
+     384,
+     3
+    ],
+    "10": [
+     12,
+     178,
+     33
+    ],
+    "8": [
+     7,
+     388,
+     99
+    ],
+    "7": [
+     3,
+     150,
+     63
+    ],
+    "5": [
+     2,
+     239,
+     130
+    ],
+    "4": [
+     1,
+     44,
+     44
+    ],
+    "2": [
+     1,
+     60,
+     60
+    ],
+    "1": [
+     1,
+     2,
+     2
+    ]
+   }
+  }
+ ]
+}

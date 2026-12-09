@@ -100,3 +100,9 @@ one pattern of embeddings (p_ep) carries all of ε₀'s fundamental sequence. Wh
 a forest is an edge whose source is an edge. Whether the reflection side's counterpart is
 Carlson's ≤₂ or the addition of R₁⁺ is the next thing to settle; until then B5 is a
 theorem below ε₀ and a correspondence of shapes above.
+
+**B2, addendum 2026-12-09 (C-R03).** Calibrated. On a plain CNF with checked proofs the
+resolution-style refutations of DESC(k, J) track the sieve (6–12 conflicts per survivor,
+k = 8…20; no dependence on horizon or width), and the sieve tree is itself a refutation.
+The bridge now has a definite conjecture attached (LU-C-C1) and a family on which Track
+B's self-certification gap can be measured. *To break:* see the falsifier of LU-C-C1.

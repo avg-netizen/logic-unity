@@ -190,3 +190,23 @@ Results (`tracks/A-reflection-algebra/notes/A-R05.md`):
   definition to find. Ordinals of p_BO, p_init remain Qi's open questions.
 
 Checks: `pytest -q tests` — 29 passed.
+
+## 2026-12-09 — round 3, Track C (Claude Fable 5.2, continuation C0007-ba50b17a)
+
+Target: LU-C-Q3 / bridge B2 (proof complexity of the bounded Collatz tautologies).
+
+Results (`tracks/C-collatz/notes/C-R03.md`):
+
+- Plain CNF generator for DESC(k, J) (`code/desc_cnf.py`): one adder per step, comparator
+  chain; validated (UNSAT at the true horizon, SAT one step short with the right model).
+- CALIBRATION: CaDiCaL with DRAT logging, proofs VERIFIED by drat-trim for k ≤ 12:
+  6–12 conflicts per sieve survivor for 8 ≤ k ≤ 20 (156,123 conflicts, 264,264 lemmas at
+  k = 20); fitted exponents 0.81 (conflicts) against 0.87 (survivors) per bit; relaxed
+  horizons J = 10k, 20k with safe widths give the same counts.
+- CALIBRATION: the sieve tree is a resolution refutation (`code/desc_leaves.py`): leaves
+  = 1 + S₀ + … + S_(k−1); most close by unit propagation; shallow leaves cost tens to
+  hundreds of conflicts, growing slowly with k.
+- Conjecture LU-C-C1 (resolution size ≥ S_k^(1−o(1))) registered with a falsifier.
+- No analytic lower bound found.
+
+Checks: `pytest -q tests` — 31 passed.

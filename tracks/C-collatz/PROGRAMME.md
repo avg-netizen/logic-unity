@@ -90,6 +90,15 @@ In the Yolcu–Aaronson–Heule rewriting system 𝒯 ([notes/C-R02.md](notes/C-
 - **Open:** dimension ≥ 2 with non-commuting matrices. The paper asks whether no natural
   matrix interpretation exists at all; that is LU-C-Q2 in full.
 
+## Finding 6 (round 3): the sieve is the proof
+
+On a plain CNF of DESC(k, J) with DRAT proofs checked by drat-trim
+([notes/C-R03.md](notes/C-R03.md)): CaDiCaL's refutations have 6 to 12 conflicts per sieve
+survivor for 8 ≤ k ≤ 20, unchanged when the horizon and width are relaxed; and the sieve
+tree is itself a resolution refutation, most leaves closing by unit propagation and the
+rest at a cost that grows slowly with k. Refutations of size about 10·S_k therefore exist
+and are checked. That nothing shorter exists in resolution is conjecture LU-C-C1.
+
 ## Requirements on a candidate
 
 - **Q1.** Uses unboundedly many low and high bits jointly (C-L1, C-L2).
@@ -136,19 +145,17 @@ In the Yolcu–Aaronson–Heule rewriting system 𝒯 ([notes/C-R02.md](notes/C-
 
 ## Next steps
 
-(Done: Yolcu–Aaronson–Heule read; C-L1/C-L2 restated in 𝒯; dimension 1 and all
-position-blind potentials excluded.)
+(Done: Yolcu–Aaronson–Heule read; dimension 1 and position-blind potentials excluded;
+DESC(k, J) measured on a plain CNF with checked proofs.)
 
-1. **LU-C-Q3 / bridge B2**: proof complexity of DESC_k with a plain CNF encoding and proof
-   logging (DRAT length, not conflicts), relaxed horizons (J = 10k, 20k), against the
-   sieve count. Also the next test of Track B's candidate D3.
-2. **LU-C-Q2, dimension 2**: a case analysis on the Jordan types of the five digit
-   matrices, using Theorem P (some pair must not commute) and the growth-rate inequalities
-   of C-R02 §4.
-3. **LU-C-Q2, all dimensions**: pairs of derivation families sharing a matrix, looking
-   for jointly inconsistent ℕ-rational inequalities.
-4. C-Q1 (smallest generalized Collatz map with PA-unprovable termination) and D1 (two
-   trees) as before.
+1. **LU-C-C1**: try to break it — other solvers, added redundant constraints (the
+   3-adic residue of T^i(n), which the parity vector determines), symmetry — or support it
+   with a lower bound in a restricted system (tree-like resolution on this encoding;
+   regular resolution with input variables first).
+2. **Track B's D3 on this family**: cost of certifying "DESC(k, J) has no refutation of
+   size s".
+3. **LU-C-Q2, dimension 2** and **all dimensions**, as in round 2.
+4. C-Q1 and D1 as before.
 
 ## What would end the track
 
