@@ -80,3 +80,11 @@ consumes. Π¹₁-reflection does (height: ordinals). Σ₁-reflection at bounde
 there is nothing to transmit, because a coNP statement has no witness. "Cost at height ω"
 is exactly the case with nothing to carry down the chain — which is why LU-X-C1's second
 parameter cannot be obtained by miniaturizing the first.
+
+**B3, addendum 2026-12-09 (C-R02).** "Height is not the difficulty" is now a theorem for
+one class of rank functions: digit-count potentials for the Collatz rewriting system fail
+with values in ordinals of *any* height (Theorem P). What fails is not the well-order but
+the information the rank reads. The same shape as Theorem H in Track A (raising the
+ordinal buys nothing for embedding algebras) and as LU-B-K1 in Track B (nothing to carry
+down a chain of coNP statements). Three tracks, one negative: in each, the first natural
+generalization "go higher" is provably idle.

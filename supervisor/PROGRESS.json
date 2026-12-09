@@ -1,7 +1,7 @@
 {
-  "round_id": "C0003-25da64f9",
-  "track": "B",
+  "round_id": "C0004-dac24fcb",
+  "track": "C",
   "advance": true,
-  "summary": "Kill-test LU-B-Q1 run on Pakhomov-Walsh (read in full). Anatomy: soundness is used once, to absorb the statement 'the tail descends'; bounding proof length makes that statement Pi_1, so Sigma_1-soundness suffices. Theorem F (proved): no descending recursive sequence for the Sigma_1-reflection jump at elementary proof length (finite Goedel II for that jump as constant case); Theorem F' (finite form of PW 3.5). Constraint LU-B-K1: for the consistency jump on coNP statements the proof breaks at one step, not repaired by Pudlak's conjecture. Reflection-rank line of Track B PARKED; remainder continues via bridge B2 under Track C.",
-  "checkpoint": "tracks/B-finite-reflection/notes/B-R02.md"
+  "summary": "Yolcu-Aaronson-Heule read; their open question (no natural matrix interpretation for the mixed-base Collatz system T?) is LU-C-Q2. Two rungs closed. Theorem P (proved): the rules admit a closed walk in digit counts through every rule, so no position-blind potential works in any dimension or ordinal height (additive/ordinal weights, all commuting interpretations). Theorem L (hand proof + z3 over unbounded integers): dimension one impossible in every proof mode; single-rule deletions that rescue it match the paper's Table 1. Closed-form orbit families in T verified and tested against the paper's dimension-2 interpretation. First open case: dimension 2, non-commuting.",
+  "checkpoint": "tracks/C-collatz/notes/C-R02.md"
 }

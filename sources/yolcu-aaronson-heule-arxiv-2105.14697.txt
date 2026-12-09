@@ -1,0 +1,2698 @@
+                                                  An Automated Approach to the Collatz Conjecture
+                                                 (Explorations with Rewriting Systems, Matrix Interpretations, and SAT)
+
+                                                         Emre Yolcu∗            Scott Aaronson†            Marijn J. H. Heule∗
+
+
+
+
+arXiv:2105.14697v3 [cs.LO] 31 Dec 2022
+                                                                                        Abstract
+                                                   We explore the Collatz conjecture and its variants through the lens of termination of
+                                               string rewriting. We construct a rewriting system that simulates the iterated application of
+                                               the Collatz function on strings corresponding to mixed binary–ternary representations of
+                                               positive integers. We prove that the termination of this rewriting system is equivalent to the
+                                               Collatz conjecture. We also prove that a previously studied rewriting system that simulates
+                                               the Collatz function using unary representations does not admit termination proofs via
+                                               natural matrix interpretations, even when used in conjunction with dependency pairs. To
+                                               show the feasibility of our approach in proving mathematically interesting statements, we
+                                               implement a minimal termination prover that uses natural/arctic matrix interpretations
+                                               and we find automated proofs of nontrivial weakenings of the Collatz conjecture. Although
+                                               we do not succeed in proving the Collatz conjecture, we believe that the ideas here represent
+                                               an interesting new approach.
+
+
+
+
+                                         ∗
+                                             eyolcu@cs.cmu.edu, marijn@cmu.edu. Computer Science Department, Carnegie Mellon University.
+                                         †
+                                             scott@scottaaronson.com. Department of Computer Science, University of Texas at Austin.
+
+
+                                                                                             1
+                                                                                                    ×   2       ×   1       ×   1
+
+                                                                                                ×   2 1 +       ×   1   ×   3+2         ×   1
+
+                                                                                                    ×   2       ×   3       ×   3       ×   2
+
+                                                                                                    ×   2   ×   3+1         ×   3   ×   2+1
+
+                                                                                                    ×   2   ×   3 2 +   ×   3 1 +       ×   2
+
+                                                                                                ×   2+1         ×   3   ×   3+1     ×   2+1
+
+                                                                                                ×   2+1     ×   3+1     ×   3+2         ×   2
+
+                                                                                                ×   2+1     ×   3+2     ×   3+2     ×   2+1
+
+                                                                                                    1           ×   3       1       ×   2+1
+
+                                                                                                    1       ×   3 1 +       1           ×   2       ×   2
+
+                                                                                                    1       ×   3+2         1           ×   2   ×   2+1
+
+
+
+
+        1   ×   3+2         ×   3   ×   3+2         ×   3   ×   3+2         ×   1
+        1       ×   2   ×   2+1         ×   3   ×   3+2         ×   3   ×   3+2     ×   1
+        1       ×   2   ×   3+1     ×   2+1     ×   3+2         ×   3   ×   3+2     ×   1
+        1       ×   2   ×   3+1     ×   3+2     ×   2+1         ×   3   ×   3+2     ×   1
+        1       ×   2   ×   3+1     ×   3+2     ×   3+1     ×   2+1     ×   3+2     ×   1
+        1       ×   2   ×   3+1     ×   3+2     ×   3+1     ×   3+2     ×   2+1     ×   1
+        1       ×   2   ×   3+1     ×   3+2     ×   3+1     ×   3+2     ×   3+2     ×   1
+        1       ×   3   ×   2+1     ×   3+2     ×   3+1     ×   3+2     ×   3+2     ×   1
+        1       ×   3   ×   3+2     ×   2+1     ×   3+1     ×   3+2     ×   3+2     ×   1
+        1       ×   3   ×   3+2     ×   3+2         ×   2   ×   3+2     ×   3+2     ×   1
+        1       ×   3   ×   3+2     ×   3+2     ×   3+1         ×   2   ×   3+2     ×   1
+        1       ×   3   ×   3+2     ×   3+2     ×   3+1     ×   3+1         ×   2   ×   1
+                1           ×   3   ×   3+2     ×   3+2     ×   3+1     ×   3+1     ×   1
+
+
+
+
+Diagrammatic view of the Collatz trajectory of 27. Each row in the cascade is a mixed binary–
+ternary representation of an iterate, with each box corresponding to a digit. Rewrite rules
+are shown at the top right corner. The zoomed-in slice at the bottom left corner highlights
+the intermediate rewrite steps performed to change the least significant digit into binary while
+preserving the numeric value of the representation.
+
+
+
+
+                                                                                            2
+Contents
+1 Introduction                                                                                   4
+
+2 Preliminaries                                                                                  5
+  2.1 String Rewriting Systems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       5
+  2.2 Interpretation Method . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      7
+  2.3 Natural/Arctic Matrix Interpretations . . . . . . . . . . . . . . . . . . . . . . .        9
+       2.3.1 Natural Numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       9
+       2.3.2 Arctic Integers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    10
+  2.4 Generalized Collatz Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . .     12
+
+3 Rewriting the Collatz Function                                                                13
+  3.1 Rewriting in Unary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    13
+      3.1.1 Nonexistence of Proofs via Natural Matrix Interpretations . . . . . . . .           14
+  3.2 Rewriting in Mixed Base . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     17
+  3.3 Rewriting with a Hybrid System . . . . . . . . . . . . . . . . . . . . . . . . . .        22
+
+4 Automated Proofs                                                                              23
+  4.1 A Simple Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      23
+  4.2 Farkas’ Variant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   25
+  4.3 Subsets of the Collatz System . . . . . . . . . . . . . . . . . . . . . . . . . . . .     27
+  4.4 Odd Trajectories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    29
+  4.5 Collatz Trajectories Modulo 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . .     32
+  4.6 SAT Solving Considerations . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      35
+
+5 Related Work                                                                                  37
+
+6 Conclusions                                                                                   38
+
+A Alternative Proof of Lemma 3.16                                                               44
+
+B Remaining Part of the Automated Proof for Farkas’ Variant                                     45
+
+C More Problems to Approach via Rewriting                                                       47
+  C.1 Mahler’s 3/2 Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      47
+  C.2 Halting Problem for Busy Beavers . . . . . . . . . . . . . . . . . . . . . . . . .        47
+  C.3 Ternary Expansions of 2n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      49
+
+
+
+
+                                                3
+1     Introduction
+Let N = {0, 1, 2, . . . } denote the natural numbers and N+ = {1, 2, 3, . . . } denote the positive
+integers. We define the Collatz function C : N+ → N+ as
+                                       (
+                                         n/2     if n ≡ 0 (mod 2)
+                                C(n) =
+                                         3n + 1 if n ≡ 1 (mod 2).
+
+Given a function f and a number k ∈ N, the function f k denotes the kth iterate of f , defined
+as f k := f ◦ f ◦ · · · ◦ f . The well-known Collatz conjecture is the following:
+          |     {z        }
+               k times
+
+Conjecture 1.1. For all n ∈ N+ , there exists some k ∈ N such that C k (n) = 1.
+
+    This is a longstanding open problem and there is a vast literature dedicated to its study. For
+its history and comprehensive surveys on the problem, we refer the reader to Lagarias [Lag10,
+Lag11, Lag12]. See also the work by Tao [Tao20] for dramatic recent progress on the problem.
+
+Definition 1.2 (Convergent function). Consider a function f : X → X and a designated
+element z ∈ X. Given x ∈ X, the sequence of iterates f N (x) := (x, f (x), f 2 (x), . . . ) is called
+the f -trajectory of x. If the trajectory f N (x) reaches a cycle containing z, the trajectory is
+convergent to z for x. If for all x ∈ X the trajectory f N (x) is convergent to z, the function f is
+convergent to z.1
+
+    As of 2020, it has been checked by computation that for all n ≤ 268 the Collatz trajectory
+of n is convergent [Bar21].2 This fact, along with the heuristic argument that on average
+the iterates in a trajectory tend to decrease [Lag85], is often used as evidence to support the
+belief that the conjecture is true. On a different note, Conway proved that a generalization
+of the problem is undecidable [Con72], which Kurtz and Simon later extended to a variant
+even closer to the Collatz conjecture [KS07]. While the prevailing opinion is that the Collatz
+conjecture holds, and the heuristic arguments suggest that an average trajectory is convergent,
+the undecidability results help explain why this seems to be so hard to show.
+    In this paper, we describe an approach based on termination of string rewriting to automati-
+cally search for a proof of the Collatz conjecture. Although trying to prove the Collatz conjecture
+via automated deduction is clearly a moonshot goal, there are two recent technological advances
+that provide reasons for optimism that at least some interesting variants of the problem might
+be solvable. First, the invention of the method of matrix interpretations [HW06, EWZ08] and
+its variants such as arctic interpretations [KW09, ST14] turns the quest of finding a ranking
+function to witness termination into a problem that is suitable for systematic search. Second,
+the progress in satisfiability (SAT) solving makes it possible to solve many seemingly difficult
+combinatorial problems efficiently in practice. Their combination, i.e., using SAT solvers to
+find interpretations, has so far been an effective strategy in solving challenging termination
+problems.
+    We make the following contributions:
+   1
+     For the functions we define throughout this paper, the designated element z is clear from the context, so we
+refer to convergence without explicitly mentioning z. It is also apparent in all cases that z is in a cycle, and we
+simply call a trajectory convergent if it contains z.
+   2
+     See https://pcbarina.fit.vutbr.cz for David Barina’s ongoing verification effort.
+
+
+                                                        4
+    • We show how a generalized Collatz function can be expressed as a rewriting system that
+      is terminating if and only if the function is convergent.
+
+    • We prove that no termination proof via natural matrix interpretations exists for a certain
+      system by Zantema [Zan05] that simulates the Collatz function using unary representations
+      of numbers. This result holds even when natural matrix interpretations are used in
+      conjunction with the dependency pair transformation [AG00].
+
+    • We show that translations into rewriting systems that use non-unary representations of
+      numbers are more amenable to automated methods, compared with the previously and
+      commonly studied unary representations.
+
+    • We automatically prove various weakenings of the Collatz conjecture. We observe that,
+      for some of these weakenings, the only matrix interpretations that our termination tool
+      was able to find involved relatively large matrices (of dimension 5). Existing termination
+      tools often limit their default strategies to search for small interpretations as they are
+      tailored for the setting where the task is to quickly solve a large quantity of relatively
+      easy problems. We make the point that, given more resources, the method of matrix
+      interpretations has the potential to scale.
+
+    • We observe that the phase-saving heuristic used by default in modern SAT solvers can
+      degrade the performance of CDCL (conflict-driven clause learning) solvers [MS99] on
+      formulas encoding the existence of matrix interpretations, whereas using negative branching
+      can improve solver performance.
+
+    In Appendix C, we present adaptations of our rewriting system that allow reformulating
+several more open problems in mathematics as termination problems of small size.
+
+
+2     Preliminaries
+2.1    String Rewriting Systems
+We briefly review the notions related to string rewriting that are used in the rest of the paper.
+We adopt the notation of Zantema [Zan05] and Endrullis et al. [EWZ08]. For a comprehensive
+introduction to string or term rewriting, see Book and Otto [BO93] or Baader and Nipkow [BN98],
+respectively.
+
+Definition 2.1 (String rewriting system). Let Σ be an alphabet, i.e., a set of symbols. A
+string rewriting system (SRS) over Σ is a relation R ⊆ Σ∗ × Σ∗ . Elements (`, r) ∈ R are
+called rewrite rules and are usually written as ` → r. The system R induces a rewrite relation
+→R := {(s`t, srt) | s, t ∈ Σ∗ , ` → r ∈ R} on the set Σ∗ of strings.
+
+Definition 2.2 (Termination). A relation → on A is terminating if there is no infinite sequence
+s0 , s1 , . . . ∈ A such that si → si+1 for all i ≥ 0. A terminating relation is also commonly
+called Noetherian, well-founded, or strongly normalizing. We write SN(→) to denote that → is
+terminating.
+
+    We often conflate an SRS R with the rewrite relation it induces when discussing termination.
+In particular, we write “R is terminating” instead of “→R is terminating”. We also often do not
+
+
+                                                5
+specify the alphabet and take it to be the set of all the symbols that appear in a given rewriting
+system.
+
+Example 2.3.
+
+  1. R1 = {aa → a} is terminating, which is proved easily by observing that each rewrite
+     decreases the length of a string by 1.
+
+  2. R2 = {a → aa} is not terminating, since even a single occurrence of a allows indefinitely
+     producing more of the symbol a.
+
+  3. R3 = {ab → ba} is terminating, since all rewrite sequences eventually convert a given
+     string into the form b∗ a∗ and stop. An example sequence is shown below, with the
+     underlines indicating the substrings that the rules are applied to.
+
+                         abbab →R3 babab →R3 bbaab →R3 bbaba →R3 bbbaa
+
+   A useful generalization of termination is relative termination:
+
+Definition 2.4 (Relative termination). Let →1 , →2 be relations on A. Then →1 is said to be
+terminating relative to →2 if there is no infinite sequence s0 , s1 , . . . ∈ A such that
+
+   • si →1 si+1 for infinitely many values of i,
+
+   • si →2 si+1 for all other values of i.
+
+We write SN(→1 / →2 ) to denote that →1 is terminating relative to →2 .
+
+   Equivalently, R is said to be terminating relative to S if every sequence of rewrites for
+the system R ∪ S applies the rules from R at most finitely many times. Note that we have
+SN(R / ∅) = SN(R) by the definition, so relative termination is indeed a generalization.
+
+Example 2.5. Let R = {aa → aba} and S = {b → bb}. The system R ∪ S is not terminating
+since S gives way to infinite rewrite sequences; however, R is terminating relative to S because
+R by itself is terminating and applying the rule b → bb does not facilitate further applications
+of the rule aa → aba.
+
+    Relative termination allows proofs of termination to be broken into steps as codified by the
+following theorem.
+
+Theorem 2.6 (Rule removal [Zan05, Theorem 1]). Let R be an SRS. If there exists a subset
+T ⊆ R such that SN(T / R) and SN(R \ T ), then SN(R).
+
+   This theorem allows us to “remove rules” in the following way. When proving SN(R), if we
+succeed at finding a subset T satisfying SN(T / R), the proof obligation becomes weakened to
+SN(R \ T ), where the rules of T are no longer present. This removal of rules can be repeated
+until no rules remain, thus producing a stepwise proof of termination.
+   Another useful technique is reversal:
+
+Definition 2.7 (Reversal). Let s = s1 . . . sn ∈ Σ∗ be a string and R be an SRS. Letting
+srev := sn . . . s1 , the reversal of R is defined as Rrev := {`rev → rrev | ` → r ∈ R}.
+
+                                                6
+Lemma 2.8 (Rule reversal [Zan05, Lemma 2]). Let R, S be SRSs. Then, SN(R / S) if and only
+if SN(Rrev / S rev ).
+   Reversal is of interest because methods for proving termination are not necessarily invariant
+under reversal, that is, a given technique may fail to show the termination of a system R while
+succeeding for its reversal Rrev .
+   Yet another important notion is top termination:
+Definition 2.9 (Top termination). Let R be an SRS over Σ. The top rewrite relation induced
+by R is defined as →Rtop := {(`s, rs) | s ∈ Σ∗ , ` → r ∈ R}. If →Rtop is terminating, R is said
+to be top terminating.
+    In plain language, top termination allows rewrites to be performed only at the leftmost end
+of a string, so it requires a condition less strict than that of termination. As we will see in the
+next section (Theorem 2.15), top termination problems can admit proofs of a more relaxed form
+compared with termination.
+    Relative top termination, i.e., proving SN(Rtop / S) for SRSs R and S, is a crucial component
+in the dependency pair approach [AG00], which reduces a termination problem to a relative top
+termination problem that often ends up being easier to solve via automated methods compared
+with the original problem. In order to avoid requiring familiarity with the dependency pair
+approach, we omit its discussion and instead prove a self-contained result (Lemma 3.18) that
+encapsulates dependency pairs in a more elementary manner for the specific rewriting systems
+that we consider in this paper.
+
+2.2   Interpretation Method
+Let R be an SRS over the alphabet Σ. The main idea when proving termination is to show that
+there exists a well-founded (strict) order > on Σ∗ such that, for all strings s, t ∈ Σ∗ , if s →R t
+then s > t. When this is the case, R is terminating since any rewrite causes a “strict decrease”
+with respect to > and by its well-foundedness there cannot exist an infinitely decreasing sequence.
+The condition over infinitely many strings can be replaced by another one that involves only
+the rules of R by employing a reduction order [BN98, Section 5.2; BO93, Section 2.2].
+Definition 2.10 (Reduction order). Let > be a well-founded order on Σ∗ . If for all s, t, p, q ∈ Σ∗ ,
+s > t implies psq > ptq, then > is called a reduction order.
+Theorem 2.11 ([BN98, Theorem 5.2.3; BO93, Theorem 2.2.4]). Let R be an SRS over the
+alphabet Σ. The system R is terminating if and only if there exists a reduction order > on Σ∗
+such that ` > r holds for all ` → r ∈ R.
+    The interpretation method is a particular way of defining a reduction order. Instead of
+considering the strings directly, we interpret each symbol σ ∈ Σ as a function [σ] : A → A,
+where A is some carrier set, for example of natural numbers or vectors, and we extend this
+interpretation from symbols to strings s = s1 . . . sn ∈ Σ∗ as [s] := [s1 ] ◦ · · · ◦ [sn ]. When the
+domain A is already equipped with a well-founded order >, we can define a well-founded order
+>A on Σ∗ by
+                     s >A t if and only if [s](x) > [t](x) for all x ∈ A,                         (1)
+where A = (A, [·]Σ , >) is a structure with [·]Σ := {[σ] | σ ∈ Σ} denoting the collection of
+interpretations. For appropriately chosen interpretations, >A ends up being a reduction order:
+
+                                                 7
+Theorem 2.12 ([BN98, Theorem 5.3.3]). Let Σ be an alphabet and let > be a well-founded
+order on A. If for all symbols σ ∈ Σ the interpretation [σ] : A → A is monotone with respect to
+>, then >A as defined in (1) is a reduction order on Σ∗ .
+
+    Thus, after fixing (A, >), proving termination reduces to finding suitable (monotone) in-
+terpretations of the symbols as functions [for details see BN98, Section 5.3].3 As a concrete
+example, here is a simple proof of termination via the interpretation method.
+
+Example 2.13. Recall R3 = {ab → ba} from Example 2.3 with Σ = {a, b}. Fix (N+ , >) with
+the usual order on positive integers, which is well-founded by the well-ordering principle.
+    Let [a](x) = x2 and [b](x) = x + 1. Denote N = (N+ , {[a], [b]}, >). Both functions are
+monotone with respect to >, so by Theorem 2.12 the relation >N = {(s, t) ∈ Σ∗ × Σ∗ | [s](x) >
+[t](x) for all x ∈ N+ } is a reduction order. For the rule ab → ba, since
+
+                              ([a] ◦ [b])(x) = (x + 1)2 > x2 + 1 = ([b] ◦ [a])(x)
+
+holds for all x ∈ N+ , we have ab >N ba. Thus, by Theorem 2.11 the SRS R3 is terminating.
+
+   In order to use the interpretation method for relative termination (resp. top termination), the
+above ideas can be generalized in the form of extended (resp. weakly) monotone algebras [EWZ08].
+
+
+Definition 2.14 (Extended/weakly monotone algebra). Let
+
+      • Σ be an alphabet,
+
+      • A a set,
+
+      • [σ] : A → A an interpretation for every σ ∈ Σ,
+
+      • > and & order relations over A such that > is well-founded and & satisfies > · & ⊆ >.
+
+Letting [·]Σ = {[σ] | σ ∈ Σ}, the structure (A, [·]Σ , >, &) is a weakly monotone Σ-algebra if for
+every σ ∈ Σ the interpretation [σ] is monotone with respect to &. It is an extended monotone
+Σ-algebra if, additionally, for every σ ∈ Σ the interpretation [σ] is monotone with respect to >.
+
+    Relative termination (resp. top termination) is characterized as the existence of extended
+(resp. weakly) monotone algebras.
+
+Theorem 2.15 ([EWZ08, Theorem 2]). Let R and S be SRSs over the alphabet Σ. We have
+SN(R / S) (resp. SN(Rtop / S)) if and only if there exists an extended (resp. weakly) monotone
+Σ-algebra (A, [·]Σ , >, &) such that
+
+      • for each rule ` → r ∈ R we have [`](x) > [r](x) for all x ∈ A,
+
+      • for each rule ` → r ∈ S we have [`](x) & [r](x) for all x ∈ A.
+  3
+      Termination is in fact equivalent to the existence of such interpretations [Zan94, Proposition 1].
+
+
+
+
+                                                         8
+    An effective way to automatically prove relative termination (or top termination) is to try
+to satisfy the conditions of the above theorem by fixing (A, >, &) and algorithmically searching
+for appropriate interpretations of the symbols. Matrix interpretations is a specific instance
+of this generic method. In the following section we describe (at a high level) the method
+of matrix interpretations. For more details and background, we refer the reader to existing
+work [HW06, EWZ08, KW09, ST14].
+    It may seem an odd choice to focus on matrix interpretations and implement our own
+prover given that there is a wealth of other techniques for proving termination that are already
+implemented in the existing tools (e.g., AProVE [GAB+ 17], Matchbox [Wal04], TTT2 [KSZM09]).
+We did experiment with other methods; however, at least for the rewriting systems of the specific
+form in this paper it appears that the method of matrix interpretations is the most effective.
+For instance, one of the most difficult instances in this paper (in the sense of the smallest proof
+of termination that we could find) appears to require arctic matrix interpretations in all the
+proofs that we (and the authors of AProVE and Matchbox) could find. (There remain some
+versions of matrix interpretations that we have not yet experimented with [CGP10, NM11].)
+    Additionally, we chose to implement our own minimal prover to have finer control over the
+SAT solving aspect of the search for an interpretation. We give a summary of our findings
+regarding this topic in Section 4.6.
+
+2.3     Natural/Arctic Matrix Interpretations
+2.3.1    Natural Numbers
+Let R be an SRS over the alphabet Σ. Fix a dimension d ∈ N+ . In the method of natural
+matrix interpretations [EWZ08] we set A = Nd and define, for vectors x, y ∈ Nd ,
+                      x > y ⇐⇒ x1 > y1 ∧ xi ≥ yi for all i ∈ {2, . . . , d},
+                      x & y ⇐⇒ xi ≥ yi for all i ∈ {1, . . . , d}.
+For interpreting each symbol σ ∈ Σ, we consider an affine function [σ] : Nd → Nd :
+                                         [σ](x) = Mσ x + vσ
+In this way, the structure (Nd , [·]Σ , >, &) satisfies the requirements of Definition 2.14 for a weakly
+monotone algebra. Additionally setting (Mσ )1,1 = 1 satisfies the requirements for an extended
+monotone algebra.
+    Furthermore, since the composition of affine functions is affine, for all s ∈ Σ∗ there exist
+Ms ∈ Nd×d , vs ∈ Nd such that [s](x) = Ms x + vs . As a result, given a collection [·]Σ of natural
+matrix interpretations, the conditions of Theorem 2.15 can be checked by computing for each
+rule ` → r ∈ R the corresponding matrices M` , Mr and vectors v` , vr and comparing them
+elementwise [EWZ08, Lemma 4]. Extend & to matrices M, N ∈ Nd×d as
+                        M & N ⇐⇒ Mi,j ≥ Ni,j for all i, j ∈ {1, . . . , d}.
+Then, we have
+                    M` & Mr ∧ v` > vr ⇐⇒ [`](x) > [r](x) for all x ∈ Nd ,
+                                                                                                    (2)
+                    M` & Mr ∧ v` & vr ⇐⇒ [`](x) & [r](x) for all x ∈ Nd .
+This shows that it is decidable to check whether a given collection of interpretations of the form
+considered here constitutes a proof of termination.
+
+                                                   9
+Example 2.16. Recall R = {aa → aba} and S = {b → bb} from Example 2.5 with Σ = {a, b}.
+The following functions constitute a matrix interpretations proof that shows SN(R / S).
+                                                                
+                                1 1       0                 1 0       0
+                      [a](x) =       x+           [b](x) =      x+
+                                0 0       1                 0 0       0
+
+It is easy to check that the above interpretations give an extended monotone algebra and that
+they satisfy the below relations for all x ∈ N2 , which implies SN(R / S) via Theorem 2.15.
+                                                        
+                                  1 1        1      1 1       0
+                      [aa](x) =        x+       >        x+      = [aba](x)
+                                  0 0        1      0 0       1
+                                                        
+                                  1 0        0      1 0       0
+                        [b](x) =       x+       &        x+      = [bb](x)
+                                  0 0        0      0 0       0
+
+    In order to automate the search for matrix interpretations given a rewriting system R, an
+approach that turns out to be effective is to encode all of the aforementioned constraints as a
+propositional formula in conjunctive normal form and use a SAT solver to look for a satisfying
+assignment. This additionally involves fixing a finite domain for the coefficients that can occur
+in the interpretations and encoding arithmetic over the chosen finite domain using propositional
+variables. (We discuss our choice of encoding in Section 4.6.)
+
+2.3.2      Arctic Integers
+Natural matrix interpretations can also be adapted to the max–plus algebra of arctic4 natural
+numbers AN = N ∪ {−∞} or arctic integers AZ = Z ∪ {−∞} as coefficients. This adaptation
+enables termination proofs in some cases where either there is no other automated method that
+leads to a proof or only relatively complicated proofs are known [KW09].
+    Let R be an SRS over the alphabet Σ, and let A be either one of AN or AZ . In the method
+of arctic matrix interpretations [KW09, ST14] we use the arctic semiring (A, ⊕, ⊗), with the
+following operations:
+
+                                              x ⊕ y = max{x, y}
+                                              x⊗y =x+y
+
+Let >Z and ≥Z denote the usual order relations over integers. Adopting the conventions that
+x >Z −∞ for all x ∈ Z and that −∞ ≥Z −∞, we define, for x, y ∈ A,
+
+                                   x  y ⇐⇒ x >Z y ∨ x = y = −∞,
+                                   x ≥ y ⇐⇒ x ≥Z y.
+
+We fix a dimension d ∈ N+ and we extend both  and ≥ to arctic vectors and arctic matrices
+elementwise. As these definitions allow −∞  −∞, the order  is not well-founded. To ensure
+well-foundedness of  we restrict the domain to N × Ad−1 . Then, for interpreting each symbol
+σ ∈ Σ, we consider an affine function [σ] : Ad → Ad , written as
+
+                                           [σ](x) = Mσ ⊗ x ⊕ vσ ,
+  4
+      The name “arctic” was chosen to contrast with the min–plus algebra of the “tropical” semiring.
+
+
+                                                       10
+where we require (Mσ )1,1 ≥ 0 or (vσ )1 ≥ 0 to ensure that [σ](z) ∈ N × Ad−1 for z ∈ N × Ad−1 .
+In this way, the structure (N × Ad−1 , [·]Σ , , ≥) satisfies the requirements of Definition 2.14 for
+a weakly monotone algebra. Additionally choosing A = AN and setting each vσ to be the −∞
+vector (consequently enforcing (Mσ )1,1 ≥ 0) satisfies the requirements for an extended monotone
+algebra. This means that arctic integers (as opposed to arctic natural numbers) and vectors
+that contain finite elements (i.e., not all −∞) are used only when proving top termination.
+    As the composition of affine functions over arctic vectors is affine, given a collection [·]Σ of
+arctic matrix interpretations we can compute for each rule ` → r ∈ R the corresponding arctic
+matrices M` , Mr and arctic vectors v` , vr . Elementwise comparisons of these matrices and
+vectors give sufficient conditions for the inequalities in Theorem 2.15. In particular, due to
+Koprowski and Waldmann [KW09, Lemma 6.5], we have
+
+                     M`  Mr ∧ v`  vr =⇒ [`](x)  [r](x) for all x ∈ Ad ,
+                      M` ≥ Mr ∧ v` ≥ vr =⇒ [`](x) ≥ [r](x) for all x ∈ Ad .
+
+Thus, the search for arctic matrix interpretations can be automated in a manner similar to
+natural matrix interpretations by encoding the aforementioned constraints as a SAT instance.
+
+Example 2.17. Let P denote the following SRS5 .
+
+                                                  /b → /ax
+                                                 aax → bxa
+                                                  ab → ba
+                                                  xb → ax
+                                                  a. → ax.
+
+As an example of the different capabilities of arctic versus natural matrix interpretations,
+consider trying to prove the relative termination statement SN({/b → /ax} / P). To our
+knowledge, there is no direct proof of this statement via natural matrix interpretations although
+there is one via the 4-dimensional arctic matrix interpretations below. In the interpretations, −
+indicates −∞, and the multiplication operator ⊗ as well as the vectors of all −∞s are omitted.
+
+                   0 − − −                       0 − − −                     0 − − −
+                                                                                  
+                 1 1 − 0                     1 1 − 0                   − − 0 −
+        [a](x) = 
+                 − 0 − −x
+                                    [b](x) =  1 0 1 −x
+                                                                 [x](x) = 
+                                                                           − − − 0 x
+                                                                                       
+
+                   − − 0 −                       − − 0 −                     − 0 − −
+
+                                    0 − 0 −                            0 − − −
+                                                                            
+                                  − − − −                          − − − −
+                         [/](x) = 
+                                  − − − −x
+                                                           [.](x) = 
+                                                                     − − − −x
+                                                                               
+
+                                    − − − −                            − − − −
+
+With the above interpretations, the rules of P satisfy the following relations, which, by Theo-
+rem 2.15, proves that {/b → /ax} is terminating relative to P.
+
+   5
+     This SRS simulates the Abelian sandpile model [BTW87] over an infinite path. The symbols /, x, . represent
+the vertices on the path. At each instant, the weight of a vertex is identified by the number of as and bs to its
+left until the next occurrence of a vertex symbol.
+
+
+                                                       11
+                                1 0 1 −                   0 − 0 −
+                                                               
+                              − − − −                 − − − −
+                              − − − −x
+                    [/b](x) =                        − − − −x = [/ax](x)
+                                                                 
+
+                                − − − −                   − − − −
+
+                                0 − − −                   0 − − −
+                                                               
+                              2 1 2 0                 1 1 − 0
+                   [aax](x) = 
+                               1 0 1 −x
+                                                  ≥     1 0 1 −x = [bxa](x)
+                                                                 
+
+                                − − 0 −                   − − 0 −
+
+                                0 − − −                   0 − − −
+                                                               
+                              2 2 0 1                 2 2 0 1
+                               1 1 − 0 x
+                    [ab](x) =                    ≥     1 1 − 0 x = [ba](x)
+                                                                 
+
+                                1 0 1 −                   − 0 − −
+
+                                0 − − −                   0 − − −
+                                                               
+                               1 0 1 −                 1 0 1 −
+                    [xb](x) = 
+                              − − 0 −x
+                                                  ≥    − − 0 −x = [ax](x)
+                                                                 
+
+                                1 1 − 0                   − − − 0
+
+                                0 − − −                   0 − − −
+                                                               
+                               1 − − −                 1 − − −
+                    [a.](x) = 
+                              − − − −x
+                                                  ≥    − − − −x = [ax.](x)
+                                                                 
+
+                                − − − −                   − − − −
+
+
+2.4    Generalized Collatz Functions
+We consider instances of the following generalization of the Collatz function. Its variants have
+commonly appeared in the literature [Lag85, Raw85, Wag85, BM90, Kaš92, Koh07, Mic15].
+
+Definition 2.18 (Generalized Collatz function). Let X be one of N, N+ , or Z and define
+X⊥ := X ∪ {⊥}. A function f : X⊥ → X⊥ is a generalized Collatz function if f (⊥) = ⊥ and
+there exist an integer d ≥ 2 and rational numbers q0 , . . . , qd−1 , r0 , . . . , rd−1 such that for all
+0 ≤ i ≤ d − 1 and all n ∈ X, we have a definition
+
+                     either of the form f (n) = qi n + ri if n ≡ i (mod d),
+                         or of the form f (n) = ⊥              if n ≡ i (mod d).
+
+    In the above definition, we allow the representation of a partially defined function by mapping
+to ⊥ in the undefined cases. We call a partial f convergent if all f -trajectories contain ⊥.
+    Note that the Collatz function corresponds to the case d = 2, q0 = 1/2, r0 = 0, q1 = 3,
+r1 = 1. Although the Collatz function is by far the most widely studied case, there are several
+other concrete examples of generalized Collatz functions the convergence of which is worth
+studying due to their connections to open problems in number theory and computability theory.
+We discuss these cases in Appendix C.
+
+
+
+                                                   12
+3        Rewriting the Collatz Function
+We start our discussion with systems that use unary representations and then demonstrate
+via examples that mixed-base representations can be more suitable for use with automated
+methods.
+
+3.1       Rewriting in Unary
+The following system of Zantema [Zan05] simulates the iterated application of the Collatz
+function to a number represented in unary, and it terminates upon reaching 1.
+
+Example 3.1. Z denotes the following SRS, consisting of 5 symbols and 7 rules.
+
+                          h11 → 1h         11h → 11s         h1 → t11
+                                             1s → s1            1t → t111
+                                             s → h            t → h
+
+    This system can be seen as encoding the execution of a Turing machine with cells that can be
+contracted/expanded. The symbols 1 and  (blank) form the tape alphabet, while the symbols
+h (half), s (shift), t (triple) indicate the head along with the state of the machine. Through the
+following result, the Collatz conjecture can be reformulated as termination of string rewriting.
+
+Theorem 3.2 ([Zan05, Theorem 16]). Z is terminating if and only if the Collatz conjecture
+holds.
+
+    While the forward direction of the above theorem is easy to see (since h12n  →∗Z h1n 
+for n > 1 and h12n+1  →∗Z h13n+2  for n ≥ 0), the backward direction is far from obvious
+because not every string corresponds to a valid configuration of the underlying machine.
+    As another example, consider the system below, which follows a theme similar to Example 3.1.
+
+
+Example 3.3. W denotes the following SRS, consisting of 4 symbols and 4 rules.
+
+                                             h11 → 1h
+                                             1h → 1t
+                                              1t → t111
+                                              t → h
+
+    Johannes Waldmann shared the above system (originally due to Zantema6 ) with us, men-
+tioning that its termination has yet to be proved via automated methods. Nevertheless, there is
+a simple reason for its termination: It simulates the iterated application of a partial generalized
+Collatz function W : N+ ⊥ → N⊥ defined as follows, which is easily seen to be convergent.
+                              +
+
+                                        (
+                                          3n/2 if n ≡ 0 (mod 2)
+                              W (n) =
+                                          ⊥      if n ≡ 1 (mod 2)
+    6
+        https://www.lri.fr/~marche/tpdb/tpdb-2.0/SRS/Zantema/z079.srs
+
+
+
+
+                                                  13
+3.1.1      Nonexistence of Proofs via Natural Matrix Interpretations
+Natural matrix interpretations cannot be used to directly remove any of the rules from the
+above kind of unary rewriting systems that simulate certain maps, in particular the Collatz
+function.
+
+Definition 3.4 (N-rational sequence). A sequence x1 , x2 , . . . ∈ N is called N-rational if there
+exists a matrix M ∈ Nd×d and vectors v, w ∈ Nd of some dimension d such that, for all n, we
+have xn = vT Mn w.
+
+   The following is a consequence of Berstel’s theorem [RB10, Theorem 8.1.1]. (See also the
+remark by Soittola [Soi76, page 318].)
+
+Theorem 3.5. Let x1 , x2 , . . . be an N-rational sequence. Then there exist m, p ∈ N such that,
+for all j ∈ {0, 1, . . . , p − 1}, each of the subsequences {xm+kp+j }∞
+                                                                      k=0 has its nth element equal to
+                   n
+(1 + o(1))P (n)α for some nonzero polynomial P and a constant α > 0. In particular, each of
+these subsequences is monotonically nondecreasing after some finite point.
+
+Corollary 3.6. There exists no N-rational sequence x1 , x2 , . . . satisfying x8n+1 > x9n+2 for all
+n.
+
+Proof 7 . Let p be as in Theorem 3.5, and consider n of the form qp − 1 for some large enough
+q. Then (9n + 2) − 8n + 1 = n + 1 = qp, so x8n+1 and x9n+2 belong to the same subsequence.
+This means that for all sufficiently large n of this form, we must have x8n+1 ≤ x9n+2 .
+
+    To make use of the above facts in ruling out the existence of natural matrix interpretations
+of the form described in Section 2.3.1, we also need the following result proving that we can
+work with interpretations that are purely linear (instead of affine) by moving up to a higher
+dimension.
+
+Theorem 3.7 ([EWZ08, Theorem 6]). Let R be an SRS over the alphabet Σ, and let [σ](x) =
+Mσ x + vσ denote a d-dimensional affine interpretation for each σ ∈ Σ. Define a (d + 1)-
+dimensional linear interpretation for each σ ∈ Σ as
+                                                         
+                                   +                Mσ vσ
+                                [σ] (x) := Dσ x =           x,
+                                                    0T 1
+
+where 0 denotes the d-dimensional zero vector. For each rule ` → r ∈ R, let M` , Mr , v` , vr ,
+D` , Dr denote the matrices and the vectors occurring in the corresponding interpretations (as
+obtained by composing the interpretations of the symbols). If we have M` & Mr and v` & vr ,
+then D` & Dr . Additionally, if v` > vr , then (D` )1,d+1 > (Dr )1,d+1 .
+
+    In informal terms, the above theorem states that if we have a collection of affine interpretations
+to remove a rule from a system (due to the strict decrease across the first elements of the
+corresponding two vectors), then there is also a collection of purely linear interpretations such
+that the top-right elements decrease strictly across the two matrices corresponding to this rule.
+With this fact at hand, we can prove the following.
+   7
+       We thank Gjergji Zaimi for this argument (see https://mathoverflow.net/a/270372).
+
+
+
+
+                                                     14
+Theorem 3.8. Let Σ = {1, , h, s, t}. There exists no collection [·]Σ of natural matrix inter-
+pretations of any dimension d satisfying the requirements for an extended monotone Σ-algebra
+such that
+
+   • for at least one rule ` → r ∈ Z we have [`](x) > [r](x) for all x ∈ Nd , and
+
+   • for the remaining `0 → r0 ∈ Z we have [`0 ](x) & [r0 ](x) for all x ∈ Nd .
+
+Proof. Assume for a contradiction that such a collection of natural matrix interpretations exists
+for some dimension d − 1, with each symbol σ ∈ Σ interpreted as [σ](x) = Mσ x + vσ and each
+matrix Dσ defined as in Theorem 3.7. Let ` → r ∈ Z be a rule for which [`](x) > [r](x) for all
+x ∈ Nd−1 , and denote ρ = {` → r}. As the interpretations satisfy the requirements for extended
+monotonicity, for all s, t ∈ Σ∗ , if s →ρ t, then [s](x) > [t](x) for all x ∈ Nd−1 . This conclusion
+implies by (2) that Ms & Mt and vs > vt , which, by Theorem 3.7, further imply Ds & Dt and
+(Ds )1,d > (Dt )1,d . Thus, for all s, t ∈ Σ∗ ,
+
+                        s →ρ t     =⇒      Ds & Dt and (Ds )1,d > (Dt )1,d .                      (3)
+
+    In Zantema’s system Z, we can represent an arbitrary integer k by the string h1k ,
+interpreted as                       +
+                               h1k  (x) = D h Dk1 D  x.
+                             
+
+Let ei ∈ Nd denote the ith standard basis vector, i.e., with 1 at the ith position and 0s elsewhere.
+Define
+                                                      +
+                                  f (k) := eT1 h1k  (ed )
+                                              
+
+                                         = eT1 (D h Dk1 D  )ed
+                                                                                                  (4)
+                                         = (eT1 D h )Dk1 (D  ed )
+                                         = vT Dk1 w,
+
+where v = DTh e1 and w = D  ed are fixed, so f (1), f (2), . . . is an N-rational sequence.
+    Now, since the system Z simulates the Collatz function (with the odd case incorporating an
+additional division by 2), for all numbers of the form 8n + 1 it can simulate the sequence of
+mappings 8n + 1 7→ 12n + 2 7→ 6n + 1 7→ 9n + 2 that results from applying the Collatz map
+three times. Thus, for all n, we have
+
+                                    h18n+1  →∗Z h19n+2 ,
+
+which crucially requires the use of every single rule in Z (as it involves applying both m 7→ m/2
+and m 7→ (3m + 1)/2). This implies in particular that the rule ` → r is used in the above
+derivation. Recall also that the interpretations of all rules in Z are at least nonstrictly decreasing
+by assumption. This means along with (3) that, letting s = h18n+1  and t = h19n+2 , we
+have (Ds )1,d > (Dt )1,d . From the definition of f , for all n,
+
+                f (8n + 1) = eT1 Ds ed = (Ds )1,d > (Dt )1,d = eT1 Dt ed = f (9n + 2),
+
+but we already argued in Corollary 3.6 that no N-rational sequence can satisfy this inequality
+for all n, contradiction.
+
+
+                                                 15
+    Natural matrix interpretations fail to be useful for the unary rewriting systems even when
+used in conjunction with dependency pairs. For the reader familiar with dependency pairs, we
+show how to adapt the above proof to go through in the setting where the dependency pair
+transformation is applied before searching for natural matrix interpretations. Recall that, for an
+SRS R over Σ, letting DP(R) denote the SRS consisting of all dependency pairs of R as defined
+by Arts and Giesl [AG00, Definition 3], we have SN(R) if and only if SN(DP(R)top / R) [AG00,
+Theorem 6]. For a defined symbol s ∈ Σ, we write s# to denote the corresponding tuple symbol.
+    Let I = { # s →  # h,  # t →  # h}, and note that I ⊆ DP(Z). With an automated
+termination prover, the following is straightforward to establish for Zantema’s system Z after
+applying the dependency pair transformation and performing several steps of rule removal (e.g.,
+using natural matrix interpretations).
+Lemma 3.9. SN(DP(Z)top / Z) if and only if SN(Itop / Z).
+   We prove below that neither rule in I can be removed using natural matrix interpretations.
+The proof is similar to that of Theorem 3.8, so we keep it relatively brief.
+Theorem 3.10. Let Σ = {1, ,  # , h, s, t}. There exists no collection [·]Σ of natural matrix
+interpretations of any dimension d satisfying the requirements for a weakly monotone Σ-algebra
+such that
+       • for at least one rule ` → r ∈ I we have [`](x) > [r](x) for all x ∈ Nd , and
+       • for every rule `0 → r0 ∈ Z we have [`0 ](x) & [r0 ](x) for all x ∈ Nd .
+Proof. Assume for a contradiction that such a collection of natural matrix interpretations exists
+for some dimension d − 1, with each symbol σ ∈ Σ interpreted as [σ](x) = Mσ x + vσ and each
+matrix Dσ defined as in Theorem 3.7. Let ` → r ∈ I be a rule for which [`](x) > [r](x) for all
+x ∈ Nd−1 , and denote ρ = {` → r}. As the interpretations satisfy the requirements for only
+weak monotonicity, for all s, t ∈ Σ∗ , if s →ρtop t, then [s](x) > [t](x) for all x ∈ Nd−1 . Thus, for
+all s, t ∈ Σ∗ ,
+                     s →ρtop t     =⇒        Ds & Dt and (Ds )1,d > (Dt )1,d .                     (5)
+       We represent an arbitrary integer k by the string  # h1k , interpreted as
+                                             +
+                                     # h1k  (x) = D  #h Dk1 D  x.
+                                  
+
+   Similar to (4), we let ei ∈ Nd denote the ith standard basis vector and define g(k) := uT Dk1 w,
+where u = DT #h e1 and w = D  ed are fixed, so g(1), g(2), . . . is an N-rational sequence.
+   For all n, we have
+                                  # h18n+1  →∗I∪Z  # h19n+2 ,
+which crucially requires the use of both rules in I, and, moreover, these rules are applied only
+at the leftmost end of a string. In particular, the rule ` → r is used in the above derivation to
+perform a top rewrite. Thus, by (5), for all n, we have g(8n + 1) > g(9n + 2), which contradicts
+Corollary 3.6.
+
+  Analogues of Theorems 3.8 and 3.10 also hold for the system Z rev , with its rules reversed.8
+Moreover, by arguments similar to above, we can show that natural matrix interpretations fail
+   8
+    Specifically, Theorem 3.10 holds for Z rev with J = { # h11 →  # s11,  # 1h →  # 11t} in place of I. The
+corresponding version of Lemma 3.9 is again straightforward to establish using an automated termination prover.
+
+
+                                                      16
+to prove the termination of W. It is natural to expect that if a proof of the Collatz conjecture is
+to be produced by some automated method that relies on rewriting, then that method better be
+able to prove a statement as simple as the convergence of W . With this in mind, we describe an
+alternative rewriting system that simulates the Collatz function and terminates upon reaching 1.
+We then provide examples where the alternative system is more suitable for use with termination
+tools (for instance allowing a matrix interpretations proof of the convergence of W ). The
+arguments in this section that prove Theorems 3.8 and 3.10 also appear not to apply to the
+alternative system, because the connection between rewrite sequences and N-rational sequences
+gets lost when not using unary representations. More specifically, the proofs crucially use the
+fact that, since the system Z represents numbers in unary, it is possible to form a sequence
+such that the nth element is represented by some product vT Mn w, where v and w are vectors
+and M is a matrix. There is no single such matrix that one can extract when using mixed
+binary–ternary, or even just binary, representations. Thus, the same kind of analysis, which uses
+the results known about N-rational sequences, does not go through for the alternative system.
+
+3.2    Rewriting in Mixed Base
+In the mixed-base scheme, the overall idea is as follows. Given a number n ∈ N+ , we write a
+mixed binary–ternary representation for it (noting that this representation is not unique). With
+this representation, as long as the least significant digit is binary, the parity of the number can
+be recognized by checking only this digit, as opposed to scanning the entire string when working
+in unary. This allows us to easily determine the correct case when applying the Collatz function.
+If the least significant digit is ternary, then the representation is rewritten (while preserving
+its value) to make this digit binary. Afterwards, since computing n/2 corresponds to erasing a
+trailing binary 0 and computing 3n + 1 corresponds to inserting a trailing ternary 1, applying
+the Collatz function takes a single rewrite step.
+    Intuitively, the rewriting system we present can be seen as applying the Collatz map to
+natural numbers written in binary, with some secondary computation performed using auxiliary
+symbols to facilitate the application of the map n 7→ 3n + 1. However, since termination
+of rewriting is concerned with sequences that arise from any initial string and any possible
+application of the rules, we need to consider the behavior of the system over any string that
+may be encountered, which includes even the strings that could not result from computing in
+binary with a prescribed strategy for rule application. The mixed-base scheme is simply a way
+to give an arithmetical meaning to all strings and all possible rewrite steps.
+    More formally, a mixed-base numeral system [Can69] is a numeral system where the base
+changes across positions, which we define as follows.
+
+Definition 3.11 (Mixed-base representation). Fix B ⊆ N to be a set of bases. Let n1 , . . . , nk ∈
+N and let b1 , . . . , bk ∈ B. If we have for each 2 ≤ i ≤ k that ni < bi , then the matrix
+                                                                
+                                                 n1 n2 . . . n k
+                                          N=
+                                                  b1 b2 . . . bk
+
+is called a mixed B-ary representation. To reduce clutter, we identify the matrix N with a
+string (n1 )(b1 ) (n2 )(b2 ) . . . (nk )(bk ) , where each (ni )(bi ) is viewed as a single symbol denoting the
+bi -ary digit ni .
+
+
+
+                                                      17
+    The string N in the above definition represents the number
+                                                   k
+                                                   X           k
+                                                               Y
+                                      Val(N ) :=         ni           bj .                          (6)
+                                                   i=1        j=i+1
+
+Observing that the addition of leading zeros (symbols 0b for any b) to a string does not change
+its value, we may assume without loss of generality that n1 > 0. Furthermore, b1 does not affect
+the value of the string, so we replace it by zero (noting that by Definition 3.11 no other base is
+zero).
+Example 3.12.
+   1. With B = {2}, we have the binary numeral system. In the notation of Definition 3.11 we
+      write 12 02 12 12 to represent the number 11.
+   2. With B = {2, 3}, we obtain the mixed binary–ternary system that we will use in the rest
+      of this paper. In this system we may write, for instance, 10 23 12 or 20 12 12 or 10 12 23 to
+      represent the number 11.
+   Now, define βbn (x) := bx + n. After rearranging (6), we see that for a mixed B-ary string
+N = (n1 )(b1 ) (n2 )(b2 ) . . . (nk )(bk ) , its value Val(N ) is also given by evaluating the composite
+function
+                                                          nk−1
+                                      ΓN (x) := (βbnkk ◦ βbk−1 ◦ · · · ◦ βbn11 )(x)                  (7)
+at any value (because b1 = 0 implies that the innermost function β0n1 (x) = n1 is constant). This
+gives us a string and a function view of the same representation, and we will switch between
+them as appropriate. In doing so, we also conflate the symbols and the corresponding functions,
+referring to βbn as nb .
+     As the last ingredient before describing the rewriting system, we observe that we can write
+                                                                       0     0
+(βbn ◦ βcm )(x) = bcx + bm + n equivalently as another composition (βcm ◦ βbn )(x) = cbx + cn0 + m0
+for some suitable 0 ≤ n0 < b and 0 ≤ m0 < c. This allows us to swap the bases of adjacent
+positions while preserving the value of the string.
+     From this point on, we constrain ourselves to the mixed {2, 3}-ary (binary–ternary) repre-
+sentations as we shift our focus to simulating the Collatz function (noting that it is possible to
+adapt the resulting rewriting system for other instances of the general case). More precisely, we
+simulate the following redefinition of the Collatz function, where the odd case incorporates an
+additional division by 2.               (
+                                           n
+                                           2      if n ≡ 0 (mod 2)
+                                T (n) = 3n+1
+                                             2    if n ≡ 1 (mod 2)
+    We will describe an SRS T over the symbols {f, t, 0, 1, 2, /, .} that simulates the iterated
+application of the Collatz function and terminates upon reaching 1. The symbols f, t correspond
+to binary digits 02 , 12 ; and 0, 1, 2 to ternary digits 03 , 13 , 23 . The symbol / marks the beginning
+of a string while also standing for the most significant digit (without loss of generality assumed
+to be 10 ) and . marks the end of a string while also standing for the redundant trailing digit 01 .
+Consider the functional view of these symbols:
+                                              0(x) = 3x
+                        f(x) = 2x                                            /(x) = 1
+                                              1(x) = 3x + 1                                         (8)
+                        t(x) = 2x + 1                                        .(x) = x
+                                              2(x) = 3x + 2
+
+                                                   18
+Each positive integer can be expressed as some composition of these functions, which corresponds
+to a string as per our previous discussion.
+
+Example 3.13. Viewing the expression /(x) as the constant 1, we can write
+
+                            19 = Val(/0f1.) = .(1(f(0(/(x))))).
+
+The string representation ends with a ternary symbol, so we will rewrite it.
+   With the function view, we have
+
+                     1(f(x)) = 3(2x) + 1 = 6x + 1 = 2(3x) + 1 = t(0(x)).
+
+This shows that we could also write 19 = Val(/00t.), which now ends with the binary digit
+12 . This gives us the rewrite rule f1 → 0t. We can now apply the Collatz function to this
+representation by rewriting only the rightmost two symbols of the string since
+
+                                 3(2x + 1) + 1   6x + 4
+                 T (.(t(x))) =                 =        = 3x + 2 = (.(2(x))).
+                                       2           2
+This gives us the rewrite rule t. → 2.. After applying this rule to the string /00t., we indeed
+obtain T (19) = 29 = Val(/002.).
+
+   In the manner of the above example, we compute all the necessary transformations and
+obtain the following 11-rule SRS T .
+                                                                              
+                                 f0 → 0f   t0 → 1t               /0 → /t 
+              f. → .
+    DT =                      A = f1 → 0t     t1 → 2f           B = /1 → /ff
+              t. → 2.
+                                     f2 → 1f  t2 → 2t                  /2 → /ft
+                                                                              
+
+This SRS is split into subsystems DT (dynamic rules for T ) and X = A ∪ B (auxiliary rules).
+The two rules in DT encode the application of the Collatz function T , while the rules in X
+serve to push binary symbols towards the rightmost end of the string by swapping the bases of
+adjacent positions without changing the represented value.
+
+Example 3.14 (Rewrite sequence of T ). Consider the string s = /ff0., which represents the
+number 12. Below is a possible rewrite sequence of T that starts from s, with the corresponding
+values (under the interpretations from (8)) displayed above the strings. Underlines indicate the
+parts of the strings where the rules are applied.
+
+         12       12        6       6       3      3       5       5
+       /ff0. →A /f0f. →DT /f0. →A /0f. →DT /0. →B /t. →DT /2. →B /ft.
+
+          8       8       8         4       2      1
+ →DT    /f2. →A /1f. →B /fff. →DT /ff. →DT /f. →DT /.
+
+   The trajectory of T would continue upon reaching 1; however, in order to be able to formulate
+the Collatz conjecture as a termination problem, T is made in such a way that its rewrite
+sequences stop upon reaching the string representation /. of 1 since no rule is applicable.
+   Termination of the subsystems of T with B or DT removed is easily seen. However, since we
+have matrix interpretations at our disposal, let us give a compact and formal proof.
+
+                                               19
+Lemma 3.15. SN(T \ B) and SN(T \ DT ).
+
+Proof. It is easily checked that the interpretations below show SN((T \ B)rev ), which implies
+SN(T \ B) by Lemma 2.8.
+
+             [f](x) = [t](x) = 2x + 1        [.] = x     [0](x) = [1](x) = [2](x) = 2x
+
+   Similarly, the below interpretations show SN((T \ DT )rev ), which implies SN(T \ DT ) by
+Lemma 2.8.
+
+                [f](x) = [t](x) = [/](x) = x + 1       [0](x) = [1](x) = [2](x) = 4x
+
+    When considering the termination of T (on all initial strings), it suffices to limit the discussion
+to initial strings of a specific form that we have been working with so far, e.g., in Examples 3.13
+and 3.14.
+
+Lemma 3.16. If T is terminating on all initial strings of the canonical form /(f|t|0|1|2)∗ .,
+then T is terminating (on all initial strings).
+
+   For the proof of Lemma 3.16, we will use type introduction, which is a technique for proving
+termination by switching to typed rewriting. We refer the reader to Sabel and Zantema [SZ17,
+Section 3.1] for background. We also offer a more elementary proof in Appendix A.
+
+Proof of Lemma 3.16. Let T = {ρ, σ, τ } be a set of types. It is straightforward to see that, with
+respect to the typing
+
+                        / : σ → τ,      f, t, 0, 1, 2 : σ → σ,     . : ρ → σ,
+
+the SRS T is well-typed, so it is terminating (in the untyped setting) if and only if it is
+terminating in the typed setting [SZ17, Corollary 3.4]. Due to Lemma 3.15, a well-typed string
+with σ as its source or target type cannot admit an infinite rewrite sequence for T . Thus, a
+well-typed string admits an infinite rewrite sequence only if it is of type ρ → τ , which implies
+that it is of the canonical form.
+
+   Note that the converse of the above lemma is obvious, since if T is terminating then it is
+terminating on all initial strings of any form, in particular /(f|t|0|1|2)∗ ..
+   As a whole, the rewriting system T simulates the iterated application of T (except at 1).
+
+Theorem 3.17. T is terminating if and only if T is convergent (i.e., the Collatz conjecture
+holds).
+
+Proof. Without loss of generality (due to Lemma 3.16), consider only the strings of the canonical
+form /(f|t|0|1|2)∗ . throughout this proof. We will show that, given such a string N , all rewrite
+sequences for T that start from N simulate the T -trajectory of Val(N ), except when Val(N ) = 1.
+More specifically, we prove the following and use them to deduce the theorem statement.
+Claim 1. For any pair N, N 0 of strings, if N →X N 0 then Val(N 0 ) = Val(N ), and if N →DT N 0
+then Val(N 0 ) = T (Val(N )).
+Claim 2. For any string N with Val(N ) = 1, there exists no string N 0 satisfying N →T N 0 .
+
+
+
+                                                  20
+Claim 3. For any integer ν > 1 and any string N with Val(N ) = ν, there exists a string N 0
+such that N →∗T N 0 and Val(N 0 ) = T (ν).
+
+Proof of Claim 1. Assume N →X N 0 . Then there exist strings X, Y and some rule ` → r ∈ X
+such that N = X`Y and N 0 = XrY . Recalling the definition of Γ from (7), we have Val(N 0 ) =
+Val(N ) if and only if ΓY ◦ Γr ◦ ΓX = ΓY ◦ Γ` ◦ ΓX for all ` → r ∈ X . This holds if and only if
+Γr = Γ` for all ` → r ∈ X . With the functional views of the symbols as in (8), we indeed have:
+
+                       Γ 0f (x) = f(0(x))     = 6x = 0(f(x)) = Γ f0 (x)
+                       Γ 0t (x) = t(0(x))     = 6x + 1 = 1(f(x)) = Γ f1 (x)
+                       Γ 1f (x) = f(1(x))     = 6x + 2 = 2(f(x)) = Γ f2 (x)
+                       Γ 1t (x) = t(1(x))     = 6x + 3 = 0(t(x)) = Γ t0 (x)
+                       Γ 2f (x) = f(2(x))     = 6x + 4 = 1(t(x)) = Γ t1 (x)
+                       Γ 2t (x) = t(2(x))     = 6x + 5 = 2(t(x)) = Γ t2 (x)
+                       Γ /t (x) = t(/(x))     =   3    = 0(/(x)) = Γ /0 (x)
+                       Γ /ff (x) = f(f(/(x))) =   4    = 1(/(x)) = Γ /1 (x)
+                       Γ /ft (x) = t(f(/(x))) =   5    = 2(/(x)) = Γ /2 (x)
+
+This proves the first part of the claim.
+    Now assume N →DT N 0 . Again, there exist a string X and some rule ` → r ∈ DT such that
+N = X` and N 0 = Xr (since the rules in DT can be applied only at the rightmost end of the
+string). We have Val(N 0 ) = T (Val(N )) if and only if Γr ◦ ΓX = T ◦ Γ` ◦ ΓX for all ` → r ∈ DT .
+This holds if and only if Γr = T ◦ Γ` for all ` → r ∈ DT . There are only two rules to check, and
+indeed we have:
+             Γ . (x) = .(x)     =   x    = T (2x) = T (.(f(x))) = T (Γ f. (x))
+             Γ 2. (x) = .(2(x)) = 3x + 2 = T (2x + 1) = T (.(t(x))) = T (Γ t. (x))
+
+This proves the second part of the claim.
+
+Proof of Claim 2. The string /. has Val(/.) = 1, and inserting any symbol from {f, t, 0, 1, 2}
+in between the delimiters increases the value of the string, so /. is the unique string representing
+1. None of the rules in T apply to /., which proves the claim.
+
+Proof of Claim 3. Let ν > 1 be an integer, and let N be a string with Val(N ) = ν. We will
+describe a rewrite sequence N →∗X N 0 →DT N 00 , which implies by Claim 1 that Val(N 00 ) = T (ν).
+For the rest of the proof let bi and ti stand for binary and ternary symbols, respectively. Assume
+that N contains some binary symbol (f or t), since otherwise it is of the form /(0|1|2)∗ . and
+we can apply some rule from B to produce a binary symbol. Then the string contains some
+substring b1 t2 t3 . . . tk .. We rewrite this substring into t01 b2 t3 . . . tk . by applying some rule from
+X . For each 1 < i < k, assuming the current string contains some substring bi ti+1 . . . tk ., we
+rewrite it into t0i bi+1 ti+2 . . . tk .. In the end we obtain a string N 0 with Val(N 0 ) = ν that contains
+some bk ., so we apply some rule from DT to obtain N 00 such that Val(N 00 ) = T (ν).
+
+   Assume that the SRS T is not terminating. Let (Ni )∞   i=0 be an infinite rewrite sequence for T ,
+and consider the sequence (νi )∞
+                               i=0 , where νi = Val(Ni ). By Claim 1, for all i ∈ N, we have either
+νi+1 = νi or νi+1 = T (νi ) depending on the rewrite rule used. Let I = {i ∈ N | νi+1 = T (νi )},
+
+                                                    21
+which is the same as the set of indices at which some rule from DT is applied in the rewrite
+sequence. By Lemma 3.15, the subsystem X = T \ DT is terminating, so the rewrite →DT is
+performed infinitely many times in the sequence. This implies that I is infinite, proving that the
+sequence (νi )i∈I is a Collatz trajectory. Moreover, this trajectory is nonconvergent, i.e., it does
+not contain 1, since otherwise the rewrite sequence could not be infinite (because of Claim 2).
+This proves the backward implication in the theorem statement.
+    Assume that the function T is not convergent. Let (νi )∞   i=0 be a nonconvergent trajectory,
+and note that νi > 1 for all i ∈ N. We will inductively define a sequence (Ni )∞    i=0 such that
+Val(Ni ) = νi for all i ∈ N. Let N0 be any string with Val(N0 ) = ν0 . For each i ∈ N+ , assuming
+Val(Ni−1 ) = νi−1 , let Ni be a string such that Ni−1 →∗T Ni and Val(Ni ) = T (νi−1 ) = νi , which
+exists by Claim 3. Defined in this manner, the sequence (Ni )∞    i=0 satisfies Ni →T Ni+1 for all
+                                                                                    ∗
+
+i ∈ N, meaning that T is not terminating. This proves the forward implication in the theorem
+statement, which concludes the proof.
+    When trying to remove a rule in DT or B it suffices to show relative top termination, allowing
+us to use weakly (instead of extended) monotone algebras when applying Theorem 2.15 and
+take advantage of the more relaxed constraints when searching for matrix interpretations. As
+we mentioned back in Section 2.1, the lemma below encapsulates dependency pairs, and it
+can in fact be automatically proved by the existing termination tools via the dependency pair
+transformation followed by an application of the dependency pair framework [GTSF06].9
+Lemma 3.18.
+  1. For each subset R ⊆ B, if SN(Rtop / T ) then SN(R / T ).
+  2. For each subset Q ⊆ DT , if SN(Qrev
+                                     top / T
+                                             rev ) then SN(Qrev / T rev ).
+
+Proof. Without loss of generality (due to Lemma 3.16), consider only the rewrite sequences
+that start with some string of the canonical form /(f|t|0|1|2)∗ . (resp. its reversal).
+      Let R ⊆ B (resp. Q ⊆ DT ). The rules in R (resp. Qrev ) can be applied only at the leftmost
+end as they are all of the form /s → / t for some s, t not containing / (resp. .s0 → .t0 for some
+s0 , t0 not containing .).
+      Assume ¬ SN(R / T ) (resp. ¬ SN(Qrev / T rev )). Then there exists an infinite rewrite sequence
+for T (resp. T rev ) where the rules from R (resp. Qrev ) are applied infinitely many times. As
+these rules can be applied only at the leftmost end, this implies relative top nontermination,
+i.e., ¬ SN(Rtop / T ) (resp. ¬ SN(Qrev
+                                    top / T
+                                            rev )).
+
+
+
+3.3      Rewriting with a Hybrid System
+As another alternative to the rewriting system Z, instead of fully discarding unary in favor of a
+positional numeral system we may adopt a hybrid between the two approaches and design a
+system to increment/decrement by 1 or multiply/divide by 2 or 3 in a single rewrite. We will
+describe an SRS over the symbols {i, f, 0, /, .} viewed as follows.
+                                              i(x) = x + 1
+                                              f(x) = 2x
+                                              0(x) = 3x
+                                              /(x) = 1
+                                              .(x) = x
+  9
+      We thank an anonymous reviewer of CADE for pointing out this fact.
+
+
+                                                     22
+In essentially the same manner as we did for the system T , we have a set of dynamic rules that
+simulate the application of the Collatz function and a set of auxiliary rules that update the
+string representation so that the parity of the corresponding number can be recognized in a
+single step. We have the following 7-rule SRS L (designed by Luke Schaeffer).
+                                                          
+                                          fii → if                           
+             0       f. → .            0                         0      /i → /f
+           DT =                      A =       i0 → 0iii        B =
+                    fi. → 0ii.                                          /0 → /fi
+                                               f0 → 0f
+                                                          
+
+As long as the string ends with f. or fi., the parity of the represented number is apparent
+without needing to scan the whole string, which allows the Collatz function to be applied in a
+single rewrite. After the application of a dynamic rule, the string may no longer end with f. or
+fi., so the auxiliary rules in X 0 = A0 ∪ B0 push the symbol f towards the rightmost end of the
+string while preserving its value. Thus, L is yet another rewriting system that simulates the
+iterated application of the Collatz function.
+
+Theorem 3.19. L is terminating if and only if T is convergent.
+
+    The proof of the above theorem is essentially the same as that of Theorem 3.17 once it
+is checked that the dynamic rules do indeed apply T and that the auxiliary rules do indeed
+preserve the value of a string under the functional view of the symbols.
+
+
+4     Automated Proofs
+We adapt the rewriting system T for different generalized Collatz functions to explore the
+effectiveness of the mixed-base scheme on weakened variants of the Collatz conjecture.
+    All of the rewriting systems, scripts to reproduce the proofs, and our minimal implementation
+of a termination prover are available at https://github.com/emreyolcu/rewriting-collatz.
+In particular, any omitted relative termination proof that we refer to in this section is available at
+https://github.com/emreyolcu/rewriting-collatz/tree/main/proofs. We ran the large-
+scale experiments in this section on AWS EC2 m5.metal instances.
+
+4.1    A Simple Example
+Earlier we mentioned a generalized Collatz function W as a simple example that could serve
+as a sanity check for an automated method aiming to solve Collatz-like problems. With
+the mixed binary–ternary scheme, this function can be seen to be simulated by the system
+W 0 = {f. → 0.} ∪ X . A small matrix interpretations proof is found for this system in less
+than a second, in contrast to its variant W that uses unary representations for which no
+automated proof is known. Additionally, the function W can be simulated by the rewriting
+system W 00 = {f. → 0.} ∪ X 0 adapted from the hybrid system L, although we were unable to
+find an automated proof of termination for W 00 .
+
+Theorem 4.1. SN(W 0 ).
+
+
+
+
+                                                 23
+Proof. The interpretations below prove SN({.f → .0} / X rev ):
+                                                             
+                               1 0       1               1 0       1
+                     [f](x) =       x+         [t](x) =        x+
+                               0 1       1               0 0       0
+                                                                             
+                                                1 0                          1 2
+                              [/](x) =               x        [.](x) =            x
+                                                0 0                          0 0
+                                                                                        
+                 1 0      2                         1 0     2                            1 0      2
+        [0](x) =      x+                  [1](x) =      x+                      [2](x) =      x+
+                 0 1      0                         1 0     2                            1 0      2
+
+With the above interpretations of the symbols, the rules of W 0 rev satisfy the following relations,
+which, by Theorem 2.15, proves that {.f → .0} is terminating relative to X rev .
+                                                        
+                              1 2        3         1 2        2
+                  [.f](x) =        x+        >           x+        = [.0](x)
+                              0 0        0         0 0        0
+                                                                     
+                                1 0      3                        1 0      3
+                      [0f](x) =      x+                  &             x+     = [f0](x)
+                                0 1      1                        0 1      1
+                                                                     
+                                1 0      3                        1 0      3
+                      [1f](x) =      x+                  &             x+     = [t0](x)
+                                1 0      3                        0 0      0
+                                                                     
+                                1 0      3                        1 0      3
+                      [2f](x) =      x+                  &             x+     = [f1](x)
+                                1 0      3                        1 0      3
+                                                                     
+                                1 0      3                        1 0      3
+                      [0t](x) =      x+                  &             x+     = [t1](x)
+                                0 0      0                        0 0      0
+                                                                     
+                                1 0      3                        1 0      3
+                      [1t](x) =      x+                  &             x+     = [f2](x)
+                                1 0      3                        1 0      3
+                                                                     
+                                1 0      3                        1 0      3
+                      [2t](x) =      x+                  &             x+     = [t2](x)
+                                1 0      3                        0 0      0
+                                                                     
+                                      1 0      2                  1 0      1
+                      [0/](x) =            x+            >             x+     = [t/](x)
+                                      0 0      0                  0 0      0
+                                                                     
+                                      1 0      2                  1 0      2
+                      [1/](x) =            x+            &             x+     = [ff/](x)
+                                      1 0      2                  0 0      2
+                                                                     
+                                      1 0      2                  1 0      2
+                      [2/](x) =            x+            &             x+     = [tf/](x)
+                                      1 0      2                  0 0      0
+
+By Lemmas 2.8 and 3.15, X rev is terminating. As a result, W 0 rev is terminating, which by
+Lemma 2.8 implies that W 0 is terminating.
+
+
+
+                                                         24
+4.2   Farkas’ Variant
+Let 2N + 1 = {1, 3, 5, . . . } denote the odd natural numbers. Farkas [Far05] studied a slight
+modification F 0 : 2N + 1 → 2N + 1 of the Collatz function for which it becomes possible to prove
+convergence via induction. We consider automatically proving the convergence of this function
+as another test case for the mixed-base scheme that is easier than the Collatz conjecture without
+being entirely trivial. Farkas defined this function as
+
+                                       if n ≡ 0 (mod 3)
+                              
+                                n
+                              3
+                              
+                     0
+                    F (n) =     n+1
+                                  2    if n 6≡ 0 (mod 3) and n ≡ 1 (mod 4)
+                                       if n 6≡ 0 (mod 3) and n ≡ 3 (mod 4).
+                              
+                               3n+1
+                                  2
+
+    In this paper, we define another function F : N → N that resembles the Collatz function
+more closely than Farkas’ F 0 (with respect to the definitions of the cases) while being equivalent
+to F 0 in terms of convergence. It is obtained by introducing an additional case in the Collatz
+function for n ≡ 1 (mod 3) and applying T otherwise:
+
+                                           if n ≡ 1 (mod 3)
+                                  
+                                     n−1
+                                   3
+                                  
+                         F (n) = 2   n
+                                           if n ≡ 0 or n ≡ 2 (mod 6)
+                                           if n ≡ 3 or n ≡ 5 (mod 6)
+                                  
+                                   3n+1
+                                       2
+
+Given an F 0 -trajectory, the bijection n 7→ (n − 1)/2 applied to each of its iterates maps the
+trajectory to the corresponding F -trajectory. Thus, an F 0 -trajectory reaches 1 if and only if the
+corresponding F -trajectory reaches 0. Furthermore, an F -trajectory reaches 0 if and only if it
+reaches 1, which is a convenient fact since in our string representations we do not represent 0,
+so in order to prove that F is convergent it suffices to show that for all n ∈ N+ the trajectory
+F N (n) contains 1.
+     Note that F can also be viewed as a generalized Collatz function with 5 cases, which makes
+it straightforward to translate the cases of F into a set DF of dynamic rules (shown below) to
+obtain a rewriting system that simulates the iterated application of F on positive integers.
+
+                                            1. → .
+                                           0f. → 0.
+                                           1f. → 1.
+                                           1t. → 12.
+                                           2t. → 22.
+
+Termination of the rewriting system F = DF ∪ X is equivalent to the convergence of F . The
+proof of the equivalence is essentially the same as that of Theorem 3.17 except for the step
+where we construct a nonterminating rewrite sequence from a nonconvergent trajectory. To
+construct such a rewrite sequence for F, we take any nonconvergent F -trajectory and write the
+first number in the trajectory in ternary (instead of binary). If the leading digit turns out to be
+23 we replace it by 10 02 since the leading digit is always assumed to be 10 in our mixed-base
+representations. Then repeatedly performing the rightmost possible rewrite results in a rewrite
+sequence that simulates the F -trajectory.
+     Farkas gave an inductive proof of convergence for F 0 via case analysis. We found an
+automated proof that F is terminating via arctic matrix interpretations. Below, we present both
+
+                                                25
+a manual proof of convergence for F and the automated proof of SN(F). It is worth mentioning
+that the default configurations of the existing termination tools (e.g., AProVE, Matchbox) are
+too conservative to prove the termination of this system, but after their authors tweaked the
+strategies they were also able to find automated proofs via arctic matrix interpretations. It also
+remains an interesting question whether the automated proof somehow captures the argument
+in the inductive proof.
+
+Theorem 4.2. For all n ∈ N+ , the trajectory F N (n) contains 1.
+
+Proof (in the manner of Farkas [Far05, Theorem 1]). We proceed by induction. For n = 1 the
+result holds since F N (1) = (1, 0, 0, . . . ). Assuming it holds for all positive integers less than n,
+we will show that it holds for n. In particular, we will show that the trajectory of n reaches a
+number strictly smaller than n, which implies by the induction hypothesis that the trajectory
+contains 1. We split into three cases.
+
+  (i) Assume n ≡ 1 (mod 3). Then F (n) = (n − 1)/3 is smaller than n.
+
+ (ii) Assume n ≡ 0 or n ≡ 2 (mod 6). Then F (n) = n/2 is smaller than n.
+
+ (iii) Assume n ≡ 3 or n ≡ 5 (mod 6). Denote n by N1 , and consider the trajectory F N (N1 ) =
+       (N1 , N2 , N3 , . . . ). Let
+                                                                              
+                                                    3Nj−1 + 1
+                               k = sup i ∈ N +
+                                               Nj =           for all 1 < j ≤ i .
+                                                       2
+
+      We cannot have k = ∞, i.e., F cannot apply N 7→ (3N + 1)/2 indefinitely, since for such
+      a sequence we have
+                                                      j−1
+                                       3                3
+                             Nj + 1 =     (Nj−1 + 1) =        (N1 + 1).
+                                       2                2
+
+      As all the elements in the trajectory have to be integers, k − 1 cannot exceed the number
+      of times that N1 + 1 can be divided by 2, so k is finite. Consider
+                                               k
+                                               3
+                                       Nk+1 =      (N1 + 1) − 1.
+                                               2
+
+      It is of the form 3k · L − 1 for some positive integer L, so we know that either Nk+1 ≡ 2
+      (mod 6) or Nk+1 ≡ 5 (mod 6). Due to the way k is defined, Nk+1 cannot be congruent to
+                                                                                     k
+      5 (mod 6), so we have Nk+1 ≡ 2 (mod 6). In particular, Nk+1 is even, so 32 (N1 + 1)
+      is odd, which in turn implies that N21k+1 is odd, i.e., we have N1 = 2k · (2M + 1) − 1 for
+      some natural number M . Then, Nk+1 satisfies
+
+                             Nk+1 = 3k · (2M + 1) − 1 = 3k · 2M + 3k − 1.
+
+      Since Nk+1 ≡ 2 (mod 6), we can deduce that
+
+                                       Nk+1   3k · 2M + 3k − 1
+                         F (Nk+1 ) =        =                  ≡1         (mod 3),
+                                        2             2
+
+
+                                                  26
+      and furthermore,
+                                3k ·2M +3k −1
+                                              −1
+                F 2 (Nk+1 ) =         2
+                                                   = 3k−1 · 2M + 3k−1 − 1 ≡ 2   (mod 6).
+                                       3
+      Repeatedly applying F in the above manner gives F 2k (Nk+1 ) = 2M . Since k ≥ 1, we
+      have 2M < 2k · (2M + 1) − 1 = N1 = n, and so the trajectory F N (n) reaches a number
+      strictly smaller than n.
+Proof (via arctic matrix interpretations). We will show SN(F). By Lemmas 2.8 and 3.15, we
+have SN(X rev ). Consider the arctic matrix interpretations below. Recall that − indicates −∞
+in the matrices. Also recall that arctic addition is max and arctic multiplication is +.
+                    − − − 2 −                                − − − − 2
+                                                                          
+                                          0                                      0
+                  − 2 0 − −           −                0 2 0 − 0         −
+                                                                          
+                   2 − − − −x ⊕ −
+         [f](x) =                                          2 − 2 − −x ⊕ −
+                                                  [t](x) = 
+                                                                            
+                  − − − − −           −                − − − − −         −
+                    − − − − −             −                  − − − − −           −
+
+                                                        0 − − − −
+                                                               
+                                    0
+                                  2                 − − − − −
+                                                                                                (9)
+                                                               
+                                  −
+                         [/](x) =                    − − − − −x
+                                             [.](x) = 
+                                                                 
+                                  −                 − − − − −
+                                    4                   − − − − −
+
+            0 4 0 − −                         1 − − − −                        0 − 0 − −
+                                                                                    
+          − 4 − − −                       − 4 0 − −                      − 4 − − −
+                                                                                    
+          − 4 0 − −x
+ [0](x) =                                  − 4 0 − −x
+                                   [1](x) =                                  0 − 1 − 0 x
+                                                                    [2](x) = 
+                                                                                       
+           0 3 0 − −                       0 − − − −                     − − − − −
+            − − − − −                         0 3 0 − −                        0 − 0 − 0
+Above interpretations prove SN(DF rev  top / X
+                                               rev ) by Theorem 2.15. (See Appendix B for the
+
+corresponding interpretations of the rules of F rev .) We then get SN(DF rev /X rev ) by Lemma 3.18.
+As we know that X rev is terminating, by Theorem 2.6 we can conclude SN(DF rev ∪ X rev ), which
+implies SN(F) via Lemma 2.8.
+
+4.3   Subsets of the Collatz System
+It is also interesting to consider whether we can automatically prove termination of proper
+subsets of T . Specifically, we considered the 11 subsystems obtained by leaving out a single
+rewriting rule from T , and we found termination proofs via matrix interpretations for all of the
+11 subproblems.
+    The reason for our interest in these problems is threefold:
+   1. Termination of T implies termination of all of its subsystems, so proving its termination
+      is at least as difficult a task as proving termination of the 11 subsystems. Therefore, the
+      subproblems serve as additional sanity checks that an automated approach aspiring to
+      succeed for the Collatz conjecture ought to be able to pass. Furthermore, they form an
+      additional source of weakened variants that give us a heuristic idea of the suitable choice
+      of parameters to use when searching for interpretations for the full problem.
+
+                                                   27
+  2. When proving termination in a stepwise manner, we solve a sequence of relative termination
+     problems. Having proved termination of all 11 subsystems is a partial solution to the full
+     problem, since it implies that for any single rule ` → r ∈ T , proving SN({` → r} / T )
+     settles the Collatz conjecture.
+
+  3. After the removal of a rule, the termination of the remaining system still encodes a valid
+     mathematical question about the Collatz trajectories. The question of the termination of
+     a proper subset is equivalent to asking if every corresponding Collatz trajectory that does
+     not require the use of the left-out rule is convergent. For instance, removing {t. → 2.}
+     deletes the odd case of the Collatz function, which gives a clearly convergent function.
+     Removing the auxiliary rules in X lead to potentially more interesting questions: For
+     instance, the termination of T \ {t1 → 2f} implies that the trajectories where the pattern
+     t1 is never encountered during the simulation are all convergent.
+     Note that this type of inquiry is less meaningful for the unary system Z as its simulation
+     of the Collatz function depends crucially on each rule being present. Leaving out some
+     subset of the rules from Z causes the system to become terminating for a trivial reason,
+     i.e., the computation it expresses no longer corresponds to the iterated application of some
+     function.
+
+Example 4.3. As an instance of leaving out a rule, consider the subsystem T \ {f1 → 0t}.
+There is a single-step natural matrix interpretations proof that this system is terminating:
+                                                               
+                                    1 1                  1 3        1
+                          [f](x) =       x     [t](x) =       x+
+                                    1 0                  3 4        1
+                                                                
+                                    1 5                     1 0     1
+                           [/](x) =      x        [.](x) =      x+
+                                    0 0                     1 0     1
+                                                                            
+                7 2      2                         2 1     1                 2 2      0
+       [0](x) =      x+                  [1](x) =      x+           [2](x) =      x+
+                2 5      1                         1 1     0                 2 4      2
+
+It can be checked that under these interpretations the rules of T \ {f1 → 0t} satisfy the
+following relations:
+                                                       
+                             2 0       2          1 0        1
+                 [f.](x) =         x+      >            x+       = [.](x)
+                             1 0       1          1 0        1
+                                                              
+                               4 0       5                4 0       4
+               [t.](x) =             x+          >              x+     = [2.](x)
+                               7 0       8                6 0       8
+                                                              
+                               9 7      3                 9 7       2
+               [f0](x) =            x+           >              x+     = [0f](x)
+                               7 2      2                 7 2       1
+                                                              
+                               4 6      2                 3 2       1
+               [f2](x) =            x+           >              x+     = [1f](x)
+                               2 2      0                 2 1       0
+                                                               
+                               13 17       6              5 10       4
+               [t0](x) =               x+        >               x+     = [1t](x)
+                               29 26       11             4 7        2
+
+                                                 28
+                                                              
+                          5 4        2                    4 2       0
+                [t1](x) =        x+              >              x+     = [2f](x)
+                          10 7       4                    6 2       2
+                                                                
+                          8 14        7                   8 14        4
+                [t2](x) =         x+             >                x+     = [2t](x)
+                          14 22       9                   14 22       8
+                                                                
+                          17 27       7                   16 23       6
+                [/0](x) =         x+             >                x+     = [/t](x)
+                          0 0         0                   0 0         0
+                                                              
+                                7 6       1               7 6       0
+                [/1](x) =             x+         >              x+     = [/ff](x)
+                                0 0       0               0 0       0
+                                                               
+                                12 22       10            9 22       7
+                [/2](x) =               x+       >               x+     = [/ft](x)
+                                0 0         0             0 0        0
+
+   Note that the left-out rule f1 → 0t ends up receiving a nondecreasing interpretation as
+there is no constraint to enforce otherwise:
+                                                       
+                             3 2          1       13 29      11
+                 [f1](x) =          x+       6>          x+     = [0t](x)
+                             2 1          1       17 26       8
+
+    The above interpretations witness for instance that the Collatz trajectory starting at 3
+(represented as /t.) is convergent, because the missing rule is not used in any derivation of 1
+(/.) from 3. Below is an example derivation along with the values each string represents and a
+vector value of each string under the interpretations above (setting x = (0, 0) for the purpose of
+demonstration). We omit the subscripts from the rewrite relations and simply write →.
+
+          3     5      5      8      8       8      4      2    1
+         /t. → /2. → /ft. → /f2. → /1f. → /fff. → /ff. → /f. → /.
+                                                
+          79    78    68     62     41      40     26     14    12
+             >     >      >      >      >       >      >     >
+          0     0      0      0      0      0       0     0     0
+
+    Table 1 shows the parameters of the matrix interpretations proofs that we found for the
+termination of each subsystem. For each rule ` → r that is left out, we searched for a stepwise
+proof to show that B \ {` → r} is terminating relative to T \ {` → r} (freely utilizing weakly
+monotone algebras due to Lemma 3.18). Such a proof requires at most three steps since there
+are at most three rules in B \ {` → r}. In the table, we report the smallest parameters (in
+terms of matrix dimension) that work for all of these steps. As we already know that SN(T \ B)
+holds (by Lemma 3.15), the interpretations found allow us to conclude the termination of each
+subsystem. This is not the only way to prove termination of the subsystems; however, we chose
+this uniform strategy for the sake of comparison. In the experiments we searched for matrices
+of up to 7 dimensions, with the coefficients taking at most 8 different values.
+
+4.4   Odd Trajectories
+In the originally defined Collatz function C, applying 2n + 1 7→ 6n + 4 produces an even number,
+so we incorporate a single division by 2 into the definition of the odd case and obtain the
+
+                                                 29
+Table 1: Smallest proofs found for termination of subsystems of T in under 30 seconds. The
+columns show the matrix dimension D and the maximum number V of distinct coefficients that
+appear in the matrices, along with the median time to find an entire termination proof across
+25 repetitions for the fixed D and V .
+
+                                                 Natural                Arctic
+                         Rule removed       D    V         Time    D    V      Time
+                         f. → .              3    4        1.42s   3    5     15.95s
+                         t. → 2.             1    2        0.27s   1    3      0.28s
+                         f0 → 0f             4    2        0.92s   3    4        2.46s
+                         f1 → 0t             1    3        0.50s   1    4        0.51s
+                         f2 → 1f             1    2        0.38s   1    3        0.39s
+                         t0 → 1t             4    3      1.20s     3    4        0.87s
+                         t1 → 2f             5    2      0.89s     4    3        0.84s
+                         t2 → 2t             4    4     10.00s     2    5        0.62s
+                         /0 → /t             2    2        0.40s   2    3        0.42s
+                         /1 → /ff            3    3        0.53s   3    4        0.57s
+                         /2 → /ft            4    4        7.51s   4    3        4.04s
+
+
+function T with the same overall dynamics as C. Taking this idea further by performing as
+many divisions by 2 as possible leads to the so-called Syracuse function Syr : 2N + 1 → 2N + 1,
+defined as
+                            3n + 1
+                  Syr(n) =         , where k = max{k ∈ N+ | 2k divides 3n + 1}.
+                              2k
+The Syracuse function maps each odd number to the next odd number in its Collatz trajectory.
+In this sense, it has the same overall dynamics as the Collatz functions C or T we have previously
+defined, i.e., Syr is convergent if and only if C or T is convergent. The function T takes fewer
+steps than C to reach 1 and can be thought of as an accelerated Collatz function, making
+the Syracuse function a further accelerated version. Reducing the number of steps towards
+convergence is of interest mainly because the existence of various kinds of termination proofs
+is dependent on the derivational complexity10 of the rewriting system staying below certain
+thresholds [HL89]. For instance, given a rewriting system, if its termination can be proved
+in a single-step via natural matrix interpretations then its derivational complexity is at most
+exponential [EWZ08]. Similarly, a single-step termination proof via arctic matrix interpretations
+implies a linear derivational complexity [KW09]. Thus, it can be preferable to work with
+an alternative rewriting system with smaller derivational complexity that still simulates the
+dynamics of the Collatz function.
+    Expressing the Syracuse function as a generalized Collatz function would require infinitely
+many cases to account for all of the possible appearances of 2k as the denominator with
+different values of k. As a result, we are unable to simulate it with a finite rewriting system.
+Nevertheless, we may compromise and accelerate the Collatz function by a smaller amount.
+  10
+    Derivational complexity is defined as the maximal length of rewrite sequences in the system as a function of
+the length of the initial string in the sequence.
+
+
+
+                                                      30
+We first observe that if n ≡ 1 (mod 8) then Syr(n) = 3n+1     4  and if n ≡ 3 (mod 4) then
+Syr(n) = 3n+12  . Furthermore,   for any  n  ∈  N  we  have Syr(8n + 5) = Syr(2n + 1) since
+3(8n + 5) + 1 = 24n + 16 = 4(6n + 4) = 4(3(2n + 1) + 1). Putting these observations together,
+we can define a generalized Collatz function S : 2N + 1 → 2N + 1 as follows.
+
+                                               if n ≡ 1 (mod 8)
+                                      
+                                        3n+1
+                                       4
+                                      
+                             S(n) =     n−1
+                                         4     if n ≡ 5 (mod 8)
+                                               if n ≡ 3 (mod 4)
+                                      
+                                       3n+1
+                                          2
+
+
+
+Example 4.4. The three trajectories below illustrate how the dynamics of C, Syr, and S
+compare to one another.
+
+   • C N (19) = (19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1, 4, 2, 1, . . . )
+
+   • SyrN (19) = (19, 29, 11, 17, 13, 5, 1, 1, . . . )
+
+   • S N (19) = (19, 29, 7, 11, 17, 13, 3, 5, 1, 1, . . . )
+
+Note that a Syr-trajectory simply consists of the odd numbers in the corresponding C-trajectory;
+however, an S-trajectory is not necessarily contained in the corresponding C-trajectory. This
+is due to the n ≡ 5 (mod 8) case of S that maps n to a number not necessarily contained in
+the C-trajectory (marked in bold above). Once one of the other two cases is encountered, the
+S-trajectory arrives back at the number Syr(n).
+
+    S is convergent if and only if C (or T ) is convergent, and the number of steps that S takes to
+converge is between that of T and Syr. In a manner similar to before, we can translate the cases
+of S into a set DS of dynamic rules (shown below). Since we are working with odd numbers we
+use a new symbol • to mark the end of a string, viewed functionally as •(x) = 2x + 1.
+
+                                                  ff• → 0•
+                                                  tf• → •
+                                                   t• → 2•
+
+Termination of the rewriting system S = DS ∪ X is equivalent to the convergence of S. Similar
+to T , proving the termination of S is currently beyond our reach, although it may potentially
+be an easier path to the Collatz conjecture (compared to proving SN(T )). Failing to prove
+the termination of S itself, we considered the subsystems of S as we did for T in Section 4.3.
+With matrix interpretations, termination of all but two of the 11-rule subsystems of S was
+automatically proved. Despite devoting thousands of CPU hours, we were not able to find
+interpretations to prove that S1 = S \ {ff• → 0•} or S2 = S \ {tf• → •} is terminating. By
+the discussion in Section 4.3, termination of subsystems of S corresponds to questions about
+the trajectories of S. In particular, for S1 and S2 we have the following.
+
+Proposition 4.5.
+
+  1. SN(S1 ) if and only if all nonconvergent S-trajectories contain some n ≡ 1 (mod 8).
+
+  2. SN(S2 ) if and only if all nonconvergent S-trajectories contain some n ≡ 5 (mod 8).
+
+
+                                                         31
+   We can prove automatically via matrix interpretations that S3 = S \ {t• → 2•} is
+terminating, which implies the following through an equivalence of the above form for S3 .
+
+
+Proposition 4.6. All nonconvergent S-trajectories contain some n ≡ 3 (mod 4).
+
+    Leaving out some dynamic rules from a mixed-base rewriting system that simulates a
+generalized Collatz function allows us to phrase the above kinds of questions as termination
+problems. Recall that, although S is equivalent to C in terms of convergence, its trajectories
+are not necessarily contained in the Collatz trajectories, so we cannot substitute C for S in the
+above statements (except for the second item of Proposition 4.5, since the left-out rule is the
+one that maps to a number not contained in the Collatz trajectory). In the next section, we
+perform the same kind of inquiry into the original Collatz trajectories.
+
+4.5   Collatz Trajectories Modulo 8
+
+
+             6         3                   6                7
+                                                                        1            7
+                  7
+                                               2
+        4                   2         4                         3
+                  1                                     1
+                                                                        3            5
+             0         5                   0                5
+
+
+Figure 1: Transition graphs of the iterates in the Collatz trajectories across residue classes
+modulo 8 for the functions C (left), T (middle), S (right). For each function f , the edge u → v
+is part of its transition graph if and only if there exists some n ≡ u (mod 8) such that f (n) ≡ v
+(mod 8). Bold edges indicate transitions where f (n) > n.
+
+    Our initial motivation for the previous section was to find rewriting systems with reduced
+derivational complexity. This inquiry led us to surprisingly difficult Collatz-like problems, which
+we believe may be on the border of the reach of automated methods. In this section we explore
+more problems of a similar form and present the unsolved ones as potentially reachable targets
+for automated termination proving.
+    Let m be a power of 2. Given k ∈ {0, 1, . . . , m − 1}, is it the case that all nonconvergent
+Collatz trajectories contain some n ≡ k (mod m)? For several values of k this can be proved
+by inspecting the transitions of the iterates in the Collatz trajectories across residue classes
+modulo m (shown on Figure 1 for m = 8). As an example, consider the case k = 6.
+
+Proposition 4.7. All nonconvergent C-trajectories contain some n ≡ 6 (mod 8).
+
+Proof. Let t be a C-trajectory. The path that t takes over the transition graph of C in Figure 1
+is a concatenation of the simple cycles of the graph. If t does not contain any n ≡ 6 (mod 8),
+then the cycles containing 6 cannot occur in the path, which leaves eight cycles (listed below).
+By composing the functions applied at each transition in the graph, we can compute the mapping
+(call it c) applied to an iterate after traversing a cycle:
+
+                                                   32
+                                   Cycle                  c(n)
+                                   (0, 4, 2, 5, 0)        (3n + 8)/8
+                                   (0, 0)                 n/2
+                                   (1, 4, 2, 1)           (3n + 1)/4
+                                   (2, 5, 0, 4, 2)        (3n + 2)/8
+                                   (2, 1, 4, 2)           (3n + 2)/4
+                                   (4, 2, 5, 0, 4)        (3n + 4)/8
+                                   (4, 2, 1, 4)           (3n + 4)/4
+                                   (5, 0, 4, 2, 5)        (3n + 1)/8
+
+    For t to be nonconvergent, it needs to contain infinitely many occurrences of cycles that
+increase the values of the iterates. All of the above cycles decrease the values of the iterates, so
+each iterate of t eventually reaches a smaller number, implying t is convergent.
+
+    Propositions of the above kind can also be formulated as termination of some rewriting
+systems. With this approach we found automated proofs for several cases.
+    We start by studying the smallest interesting case m = 4. Consider the following two sets of
+dynamic rules to simulate the Collatz function.
+                                                                         
+                             ff. → f.                       f. → . 
+                   Even/4                            Odd/4
+                 DC       = tf. → t.               DT      = ft. → 1f.
+                               t. → 2f.                        tt. → 2t.
+                                                                         
+
+                                                                 Even/4
+It is straightforward to see that the SRS C Even/4 = DC      ∪ X simulates the function C and
+                      Odd/4                                                        Even/4
+the SRS T   Odd/4 = DT      ∪ X simulates the function T . The first two rules of DC      express
+the application of C to numbers of the form 4n and 4n + 2. Similarly, the last two rules of
+  Odd/4
+DT       express the application of T to numbers of the form 4n + 1 and 4n + 3. Observing that
+a T -trajectory contains the same odd numbers as the corresponding C-trajectory, we have the
+following equivalences.
+
+Proposition 4.8.
+
+  1. SN(C Even/4 \ {ff. → f.}) if and only if all nonconvergent C-trajectories contain some
+     n ≡ 0 (mod 4).
+
+  2. SN(C Even/4 \ {tf. → t.}) if and only if all nonconvergent C-trajectories contain some
+     n ≡ 2 (mod 4).
+
+  3. SN(T Odd/4 \ {ft. → 1f.}) if and only if all nonconvergent C-trajectories contain some
+     n ≡ 1 (mod 4).
+
+  4. SN(T Odd/4 \ {tt. → 2t.}) if and only if all nonconvergent C-trajectories contain some
+     n ≡ 3 (mod 4).
+
+   We were able to prove termination of the above four systems via matrix interpretations,
+thus establishing the following.
+
+
+                                                     33
+Theorem 4.9. If there exists a nonconvergent Collatz trajectory, it cannot avoid any of the
+residue classes modulo 4.
+    Next, we look at the case m = 8. It can be studied via the analogously defined rewriting
+systems:                                                                
+                          
+                           fff. → ff.                  
+                                                              f. → .      
+                                                                           
+                           ftf. → ft.                    fft. → 0tf. 
+                          
+                                        
+                                                         
+                                                                          
+                                                                           
+                Even/8                            Odd/8
+               DC      = tff. → tf.             DT      = ftt. → 1ft.
+                            ttf. → tt.                      tft. → 2ff. 
+                          
+                                                        
+                                                                          
+                          
+                                        
+                                                         
+                                                                          
+                                                                           
+                              t. → 2f.                       ttt. → 2tt.
+                                                                        
+
+                          Even/8                                                                       Odd/8
+The SRS C Even/8 = DC         ∪ X simulates the function C and the SRS T Odd/8 = DT             ∪
+X simulates the function T . We do not formally state the analogue of Proposition 4.8 —
+terminations of the eight subsystems obtained from C Even/8 or T Odd/8 are each equivalent to the
+question of whether all nonconvergent Collatz trajectories have to encounter the corresponding
+residue class modulo 8. Through automated proofs, we were able to establish the following.
+Theorem 4.10. If there exists a nonconvergent Collatz trajectory, it cannot avoid the residue
+classes of 2, 3, 4, 6 modulo 8.
+    Theorems 4.9 and 4.10 are also not difficult to prove by hand; however, it remains open
+whether an analogue of Theorem 4.10 holds for the residue classes of 0, 1, 5, 7 modulo 8, that is,
+we have neither manual nor automated proofs for these cases. They may serve well as easier11
+Collatz-like open problems to test our abilities against, so we offer a $500 reward for a resolution
+of any of the following conjectures.12
+Conjecture 4.11. All nonconvergent C-trajectories contain some n ≡ 1 (mod 8).
+Conjecture 4.12. All nonconvergent C-trajectories contain some n ≡ 5 (mod 8).
+Conjecture 4.13. All nonconvergent C-trajectories contain some n ≡ 7 (mod 8).
+  Even the following easier statement remains unproved, although we were able to prove (both
+manually and automatically) its versions with {1, 5} and {1, 7} as the residue classes.
+Conjecture 4.14. All nonconvergent C-trajectories contain either some n ≡ 5 (mod 8) or
+some n ≡ 7 (mod 8).
+   We can alternatively formulate each of the above conjectures as the convergence problem of
+some partial generalized Collatz function. For instance, Conjecture 4.14 is equivalent to the
+convergence of the function H : N+
+                                 ⊥ → N⊥ defined as follows.
+                                        +
+
+
+                                              if n ≡ 0 (mod 4)
+                                     
+                                       3n
+                                     4
+                                     
+                             H(n) =    9n+1
+                                         8    if n ≡ 7 (mod 8)                           (10)
+                                              otherwise
+                                     
+                                       ⊥
+                                     
+
+
+  11
+     See Denend [Den18, Section 4] for a heuristic prediction of the relative easiness of those cases. Denend
+uses an empirical measure based on the number of odd elements occurring in a trajectory until either a
+certain residue class or 1 is encountered, which resembles the ones-ratio and the stopping time ratio defined by
+Applegate and Lagarias [AL03].
+  12
+     The case 0 is omitted as its answer follows from the case 5 by Figure 1.
+
+
+                                                      34
+Proposition 4.15. H is convergent if and only if all nonconvergent C-trajectories contain
+either some n ≡ 5 (mod 8) or some n ≡ 7 (mod 8).
+
+Proof. Recall from Figure 1 the transition graph of the iterates in C-trajectories across residue
+classes modulo 8. Observe that if a nonconvergent trajectory avoids the residue classes of 5 and
+7 (mod 8), then it has to visit the residue class of 1 (mod 8), so we may assume without loss of
+generality that each nonconvergent trajectory starts with some n ≡ 1 (mod 8).
+    Then a nonconvergent trajectory that avoids the residue classes of 5 and 7 (mod 8) can
+traverse only the cycle of classes (1, 4, 2, 1) or (1, 4, 6, 3, 2, 1). The former, which is traversed
+only if n ≡ 1 (mod 32), effects the map n 7→ (3n + 1)/4. The latter, which is traversed only
+if n ≡ 57 (mod 64), effects the map n 7→ (9n + 7)/8. If n belongs to any other residue class,
+either the trajectory is convergent, or it contains some k ≡ 5 (mod 8) or some k ≡ 7 (mod 8).
+As a result, the function G : N+⊥ \ {1} → N⊥ \ {1} defined as
+                                              +
+
+
+                                                 if n ≡ 1 (mod 32)
+                                       
+                                         3n+1
+                                        4
+                                       
+                              G(n) = 9n+7        if n ≡ 57 (mod 64)
+                                     8
+                                        ⊥        otherwise
+                                       
+
+is nonconvergent if and only if there exists a nonconvergent C-trajectory that avoids the residue
+classes of 5 and 7 (mod 8). Moreover, H as defined in (10) is convergent if and only if G is
+convergent, because the bijection n 7→ (n − 1)/8 maps a G-trajectory to an H-trajectory.
+
+4.6    SAT Solving Considerations
+Phase-saving heuristic. Most top-tier termination tools, such as AProVE, Matchbox, and
+TTT2, use the SAT solver MiniSat [ES04] to search for matrix interpretations. This choice is
+somewhat surprising as MiniSat has not been updated since 2008 and the performance of SAT
+solvers has improved significantly in the last decade. The use of MiniSat in these provers is
+motivated by its observed effectiveness in finding interpretations. We investigated the reason
+for this, which turned out to be a heuristic that MiniSat disables in its default configuration.
+     Most SAT solvers sort variables by the frequency of their occurrences in recent conflict clauses,
+selecting the highest ranked one as the variable to branch on [MMZ+ 01]. This procedure is
+similar in MiniSat and modern SAT solvers. However, once a variable is picked, the solvers differ
+in the truth value assignment that they explore first. MiniSat uses negative branching [ES04],
+which explores the “false” branch first for all decision variables. The empirical effectiveness
+of this heuristic likely stems from its interaction with the common choices of propositional
+encodings used when translating problems into SAT instances. Modern SAT solvers use phase-
+saving [PD07], which first explores the branch corresponding to the truth value to which the
+variable was forced most recently during unit propagation. We offer the following explanation
+for the effectiveness of negative branching.
+     We use the order encoding [TTKB09, PJ11] when translating the integer constraints from
+Section 2.3 into CNF formulas. In this encoding, each variable X that takes values in a finite
+domain A = {0, 1, . . . , n + 1} is represented by a corresponding list of n + 1 Boolean variables
+(x0 , x1 , . . . , xn ). Each Boolean variable xi indicates X > i. As an example, X = 2 has the
+corresponding assignment (1, 1, 0, 0, . . . , 0). This encoding gives a natural way of representing
+inequality constraints. For instance, the constraint a < X ≤ b can be enforced simply by setting
+xa = 1 and xb = 0. As another example, for variables X, Y the inequality X ≤ Y can be
+
+                                                 35
+expressed by the conjunction ni=0 (¬xi ∨ yi ). Consequently, when using the order encoding,
+                                V
+representations that correspond to smaller numbers require setting a larger fraction of the
+Boolean variables to false. For instance, the representation of zero or minus infinity assigns all
+variables to false. Moreover, the matrices and the vectors that occur in the interpretations are
+often sparse and contain relatively few large numbers. As a result, negative branching possibly
+directs the search towards a satisfying assignment more often.
+    Additionally, in contrast to phase-saving, negative branching tends to guide the solver to a
+potentially different part of the search space after a restart (which is performed frequently in
+SAT solvers). The increased diversity of the search space (across restarts) that is explored due
+to negative branching is also possibly helpful for the kinds of the problems discussed in this
+paper.
+    One can enable negative branching in most SAT solvers, which in our case improves solver
+performance for some of the formulas that encode the existence of interpretations.
+
+Heavy-tailed behavior of SAT solvers. Combinatorial search algorithms can have a
+tendency to show a large variance in runtime across different, randomly selected initial conditions
+of the search. For instance, Gomes et al. [GSCK00] observed that DPLL solvers [DP60, DLL62]
+had a substantial fraction of very short runs when dealing with relatively hard instances. This
+suggests that trying to solve such instances using several parallel runs is a reasonable strategy,
+since some of the runs will have a nonnegligible chance of finishing early.
+    Modern SAT solvers incorporate heuristics that alleviate the heavy-tailed behavior to some
+extent; however, the variability in runtime (especially on satisfiable instances) is not completely
+eliminated. In our termination prover, we run multiple instances of the SAT solver (specifically,
+CaDiCaL [Bie19]) in parallel on the formula that encodes the existence of an interpretation. We
+introduce additional randomness to the procedure by running each parallel instance with a
+different shuffling of the clauses in the formula. Ideally, solver performance would be invariant
+to the ordering of the clauses; however, the clause order indirectly affects the variable selection
+heuristic, which ends up influencing runtime.
+
+Experiments with solver configurations. Table 2 shows the difference in runtime for
+both MiniSat and CaDiCaL due to negative branching and parallelism with a few small-scale
+experiments. From all the automated proofs in this paper, we selected the steps where the SAT
+solving phase took longer than 2 seconds, and reran the prover for these specific steps with
+different configurations of those SAT solvers. When running only a single instance of a solver,
+we used the nonshuffled formula. In the parallel case, we ran 8 solver instances with one of the
+instances receiving the nonshuffled formula and the other 7 receiving random shuffles. Running
+multiple instances of a solver in parallel is a considerable improvement in all cases where the
+allotted time is enough to find an interpretation. Negative branching has an adverse effect in
+some cases, although in two of the most difficult instances (F and C Even/8 \ {ttf. → tt.})
+it makes the difference between finding an interpretation relatively quickly and timing out. It
+also appears that, at least for the more difficult cases, replacing MiniSat by CaDiCaL can be
+beneficial. These experiments are not extensive enough to derive broad conclusions; however,
+they suggest that running multiple instances of a modern SAT solver with negative branching
+enabled in some and disabled in others can be a reasonably diverse strategy when searching for
+matrix interpretations.
+
+
+
+                                                36
+Table 2: Difference in runtime due to negative branching and parallelism. Each row corresponds
+to a single step of a relative termination proof occurring in the previous sections of this paper.
+The leftmost columns show the original system being proved as terminating, along with the
+parameters of the interpretations being searched for (D for dimension, V for the number of
+different values each coefficient may take) that remove at least a single rule from the system.
+For each solver, each of the remaining columns shows the median time the experiment takes
+over 25 repetitions. Each run times out after 120 seconds, and runs that time out are counted
+as having taken double the allowed time.
+
+                                                           Phase-saving        Negative branching
+Problem                       Interp. D V Solver          Single    Parallel    Single    Parallel
+F                        Arctic        5 8                240.00s    240.00s     85.60s     5.47s
+T \ {f. → .}             Arctic        3 5                  0.62s     0.09s      67.69s     15.74s
+T \ {f0 → 0f}            Arctic        3 4                  3.18s      0.91s      2.19s      0.91s
+
+                                                MiniSat
+T \ {t2 → 2t}           Natural        4 4                240.00s     63.71s    240.00s     87.85s
+T \ {/2 → /ft}          Natural        4 4                240.00s    240.00s     69.73s      5.25s
+T \ {/2 → /ft}           Arctic        4 3                  1.39s     0.18s       7.65s      1.71s
+C Even/8 \ {ttf. → tt.} Natural        3 11               240.00s    240.00s    240.00s    240.00s
+T Odd/8  \ {ftt. → 1ft.} Arctic        3 12                 2.35s      0.36s    117.37s      0.88s
+F                        Arctic        5 8                240.00s    240.00s     44.45s      9.22s
+T \ {f. → .}             Arctic        3 5                  1.52s      0.13s     29.95s     13.12s
+T \ {f0 → 0f}            Arctic        3 4                  3.75s     0.83s       3.27s      1.71s
+
+
+                                                CaDiCaL
+T \ {t2 → 2t}           Natural        4 4                 75.78s     19.12s     29.62s     8.13s
+T \ {/2 → /ft}          Natural        4 4                 75.05s     5.22s      24.31s      6.43s
+T \ {/2 → /ft}           Arctic        4 3                  3.33s      0.52s     11.55s      3.84s
+C Even/8 \ {ttf. → tt.} Natural        3 11               240.00s    240.00s    240.00s    79.05s
+T Odd/8  \ {ftt. → 1ft.} Arctic        3 12                 1.94s     0.33s       3.28s      0.38s
+
+
+5    Related Work
+There are several previous studies of the Collatz conjecture through alternative models of
+computation.
+
+String rewriting systems. To our knowledge, Zantema [Zan05], with his system Z, which
+we saw in Section 3.1, was the first to attempt using an automated method and string rewriting
+to search for a proof of the Collatz conjecture. In addition, although we independently discovered
+the mixed binary–ternary system described in Section 3.2, Scollo [Sco05] had essentially the
+same idea, the distinction being that he adopted a functional view of the digits that is different
+than in (8). Scollo was not concerned with proving termination, though, and proposed rewriting
+primarily as a formalism that forgoes the arithmetic interpretation of the iterates and instead
+emphasizes the dynamic/computational behavior.
+
+                                               37
+Tag systems. An m-tag system [Pos43] is a computational model described by a set of
+production rules that map symbols to strings (or “tags”). Given an initial string X = x0 x1 . . . xn ,
+the tag system finds the rule x0 * Z whose LHS matches the leftmost symbol of X, appends
+the tag Z to X, and deletes the first m symbols of XZ; resulting in a new string X 0 =
+xm xm+1 . . . xn Z. The tag system repeats this transformation until reaching a string of length
+less than m, at which point it halts.
+    De Mol [DM08] showed the existence of a small 2-tag system with the following rules that
+simulates the iterated application of the Collatz function given a unary representation:
+
+                                             1 * /.
+                                             / * 1
+                                             . * 111
+
+This tag system halts if and only if the Collatz conjecture holds, giving yet another formulation
+of the problem. De Mol further extended this scheme to allow the simulation of an arbitrary
+generalized Collatz function with modulus d by a d-tag system.
+
+Cellular automata. Kari [Kar12] designed 1D cellular automata that perform multiplication
+by 3 and 3/2 in base 6, and reformulated both the Collatz conjecture and Mahler’s 3/2 problem
+as sets of constraints to be satisfied by the space-time diagrams of these cellular automata.
+
+String arithmetic. Kauffman [Kau95] developed a formalism to perform arithmetic, which
+he called string arithmetic, and expressed the Collatz conjecture within it. This formalism
+works with unary representations of numbers, and uses the three symbols 1, /, .. Letting 
+denote the empty string and N be any string representing a number, string arithmetic consists
+of the following bidirectional rewrite rules (or “identities”) to convert between different strings
+representing the same number:
+                                           ./ ← → 
+                                           11 ← → /1.
+                                           1N ← → N1
+Along with the above identities, Kauffman’s encoding of the Collatz function uses the following
+two rules:
+                                       /N. → N
+                                       /N.1 → /N1.N
+The Collatz conjecture becomes the question of whether for strings of 1s of all lengths there
+exists a rewrite sequence using the five rules above to reach the string 1.
+
+
+6    Conclusions
+We presented an approach to prove convergence of instances of generalized Collatz functions
+by translating them into string rewriting systems and applying SAT solving to find matrix
+interpretations that show termination. Important components of our approach include the
+quality of the translation into rewriting, the use of weakly monotone Σ-algebras, and dedicated
+heuristics in the SAT solving phase. We considered some interesting, simpler variants of
+the Collatz conjecture to gauge the feasibility of this approach in proving mathematically
+
+
+                                                 38
+interesting statements. We observed that some variants could be solved only via natural matrix
+interpretations, while others required arctic matrix interpretations.
+     Several extensions to this work can further our understanding of the potential of rewriting
+techniques for answering mathematical questions. For instance, it is of interest to study the
+efficacy of different termination proving techniques on the problems that we considered. In
+particular, we found matrix interpretations to be the most successful for our purposes despite
+the existence of newer techniques developed for automatically proving termination of a few select
+challenging instances. Although matrix interpretations lead to automated proofs of several
+weakened variants discussed in this paper, it might still be the case that there exist no such
+interpretations to establish the termination of the Collatz system T (as we have shown in the
+case of natural matrix interpretations for Zantema’s system Z). This would be an interesting
+result in itself. Another issue is the matter of representation; specifically, it is worth exploring
+whether there exists a suitable translation of the Collatz conjecture into the termination of a
+term, instead of string, rewriting system since many automated termination proving techniques
+are generalized to term rewriting. Finally, injecting problem-specific knowledge into the rewriting
+systems or the termination techniques would be helpful as there exists a wealth of information
+about the Collatz conjecture that could simplify the search for a termination proof.
+
+
+Acknowledgments
+We thank Johannes Waldmann for insightful discussions regarding arctic matrix interpretations,
+for pointing us to [Kar12] and the rewriting system in Example 3.3, for responding to our
+challenge to solve Farkas’ variant with Matchbox, and for feedback on an early draft. We thank
+Carsten Fuhs and Jürgen Giesl for responding to our challenge to solve Farkas’ variant with
+AProVE. We additionally thank Carsten Fuhs for his thorough explanations of the dependency
+pair framework and AProVE’s strategies. We thank Florian Frohn for responding to the challenge
+to solve the subsystems from Section 4.3 with AProVE. We thank Jeffrey Lagarias for discussions
+regarding the problems in Section 4.5. We thank Luke Schaeffer and Chris Lynch for discussions
+on alternative rewriting systems that simulate the Collatz map. We thank Amazon Web Services
+for computing resources. We thank Jeremy Avigad and Jasmin Blanchette for their detailed
+comments on an early draft. Finally, we thank the reviewers of CADE for their comments on
+the preliminary version of this paper and the reviewers of the Journal of Automated Reasoning
+for their comments on the journal version.
+    This material is based upon work supported by the National Science Foundation under grant
+CCF-2006363.
+
+
+References
+   [AG00] Thomas Arts and Jürgen Giesl. Termination of term rewriting using dependency
+          pairs. Theoretical Computer Science, 236(1):133–178, 2000.
+
+    [AL03] David Applegate and Jeffrey C. Lagarias. Lower bounds for the total stopping time
+           of 3x + 1 iterates. Mathematics of Computation, 72(242):1035–1049, 2003.
+
+   [Bar21] David Barina. Convergence verification of the Collatz problem. The Journal of
+           Supercomputing, 77(3):2681–2688, 2021.
+
+
+                                                39
+  [Bie19] Armin Biere. CaDiCaL at the SAT Race 2019. In Proceedings of the SAT Race 2019:
+          Solver and Benchmark Descriptions, number B-2019-1 in Department of Computer
+          Science Series of Publications B, pages 8–9. University of Helsinki, 2019.
+
+ [BM90] Robert N. Buttsworth and Keith R. Matthews. On some Markov matrices arising
+        from the generalized Collatz mapping. Acta Arithmetica, 55(1):43–57, 1990.
+
+  [BN98] Franz Baader and Tobias Nipkow. Term Rewriting and All That. Cambridge
+         University Press, 1998.
+
+  [BO93] Ronald V. Book and Friedrich Otto. String-Rewriting Systems. Springer, 1993.
+
+[BTW87] Per Bak, Chao Tang, and Kurt Wiesenfeld. Self-organized criticality: An explanation
+        of the 1/f noise. Physical Review Letters, 59(4):381–384, 1987.
+
+ [Can69] Georg Cantor. Über einfache zahlensysteme. Zeitschrift für Mathematik und Physik,
+         14:121–128, 1869.
+
+[CGP10] Pierre Courtieu, Gladys Gbedo, and Olivier Pons. Improved matrix interpretation.
+        In Proceedings of the 36th International Conference on Current Trends in Theory
+        and Practice of Computer Science (SOFSEM), number 5901 in Lecture Notes in
+        Computer Science, pages 283–295. Springer, 2010.
+
+ [Con72] John H. Conway. Unpredictable iterations. In Proceedings of the Number Theory
+         Conference (University of Colorado, Boulder, Colorado), pages 49–52, 1972.
+
+ [Den18] Matthew Denend. Challenging variants of the Collatz conjecture. Master’s thesis,
+         University of Texas at Austin, 2018.
+
+[DLL62] Martin Davis, George Logemann, and Donald Loveland. A machine program for
+        theorem-proving. Communications of the ACM, 5(7):394–397, 1962.
+
+ [DM08] Liesbeth De Mol. Tag systems and Collatz-like functions. Theoretical Computer
+        Science, 390(1):92–101, 2008.
+
+  [DP60] Martin Davis and Hilary Putnam. A computing procedure for quantification theory.
+         Journal of the ACM, 7(3):201–215, 1960.
+
+ [Erd79] Paul Erdős. Some unconventional problems in number theory. Mathematics Magazine,
+         52(2):67–70, 1979.
+
+  [ES04] Niklas Eén and Niklas Sörensson. An extensible SAT-solver. In Proceedings of the
+         6th International Conference on Theory and Applications of Satisfiability Testing
+         (SAT), number 2919 in Lecture Notes in Computer Science, pages 502–518. Springer,
+         2004.
+
+[EWZ08] Jörg Endrullis, Johannes Waldmann, and Hans Zantema. Matrix interpretations for
+        proving termination of term rewriting. Journal of Automated Reasoning, 40(2):195–
+        220, 2008.
+
+
+
+
+                                           40
+   [Far05] Hershel M. Farkas. Variants of the 3N + 1 conjecture and multiplicative semigroups.
+           In Geometry, Spectral Theory, Groups, and Dynamics, number 387 in Contemporary
+           Mathematics, pages 121–127. American Mathematical Society, 2005.
+
+[GAB+ 17] Jürgen Giesl, Cornelius Aschermann, Marc Brockschmidt, Fabian Emmes, Florian
+          Frohn, Carsten Fuhs, Jera Hensel, Carsten Otto, Martin Plücker, Peter Schneider-
+          Kamp, Thomas Ströder, Stephanie Swiderski, and René Thiemann. Analyzing
+          program termination and complexity automatically with AProVE. Journal of
+          Automated Reasoning, 58(1):3–31, 2017.
+
+[GSCK00] Carla P. Gomes, Bart Selman, Nuno Crato, and Henry Kautz. Heavy-tailed phe-
+         nomena in satisfiability and constraint satisfaction problems. Journal of Automated
+         Reasoning, 24(1):67–100, 2000.
+
+[GTSF06] Jürgen Giesl, René Thiemann, Peter Schneider-Kamp, and Stephan Falke. Mechaniz-
+         ing and improving dependency pairs. Journal of Automated Reasoning, 37(3):155–203,
+         2006.
+
+   [HL89] Dieter Hofbauer and Clemens Lautemann. Termination proofs and the length
+          of derivations. In Proceedings of the 3rd International Conference on Rewriting
+          Techniques and Applications (RTA), number 355 in Lecture Notes in Computer
+          Science, pages 167–177. Springer, 1989.
+
+  [HW06] Dieter Hofbauer and Johannes Waldmann. Termination of string rewriting with
+         matrix interpretations. In Proceedings of the 17th International Conference on
+         Rewriting Techniques and Applications (RTA), number 4098 in Lecture Notes in
+         Computer Science, pages 328–342. Springer, 2006.
+
+  [Kar12] Jarkko Kari. Cellular automata, the Collatz conjecture and powers of 3/2. In
+          Proceedings of the 16th International Conference on Developments in Language
+          Theory (DLT), number 7410 in Lecture Notes in Computer Science, pages 40–49.
+          Springer, 2012.
+
+  [Kaš92] František Kaščák. Small universal one-state linear operator algorithm. In Proceedings
+          of the 17th International Symposium on Mathematical Foundations of Computer
+          Science (MFCS), number 629 in Lecture Notes in Computer Science, pages 327–335.
+          Springer, 1992.
+
+  [Kau95] Louis H. Kauffman. Arithmetic in the form. Cybernetics and Systems, 26(1):1–57,
+          1995.
+
+  [Koh07] Stefan Kohl. Wildness of iteration of certain residue-class-wise affine mappings.
+          Advances in Applied Mathematics, 39(3):322–328, 2007.
+
+   [KS07] Stuart A. Kurtz and Janos Simon. The undecidability of the generalized Collatz
+          problem. In Proceedings of the 4th International Conference on Theory and Ap-
+          plications of Models of Computation (TAMC), number 4484 in Lecture Notes in
+          Computer Science, pages 542–553. Springer, 2007.
+
+
+
+                                             41
+[KSZM09] Martin Korp, Christian Sternagel, Harald Zankl, and Aart Middeldorp. Tyrolean
+         Termination Tool 2. In Proceedings of the 20th International Conference on Rewriting
+         Techniques and Applications (RTA), number 5595 in Lecture Notes in Computer
+         Science, pages 295–304. Springer, 2009.
+
+  [KW09] Adam Koprowski and Johannes Waldmann. Max/plus tree automata for termination
+         of term rewriting. Acta Cybernetica, 19(2):357–392, 2009.
+
+   [Lag85] Jeffrey C. Lagarias. The 3x + 1 problem and its generalizations. The American
+           Mathematical Monthly, 92(1):3–23, 1985.
+
+   [Lag10] Jeffrey C. Lagarias. The Ultimate Challenge: The 3x + 1 Problem. American
+           Mathematical Society, 2010.
+
+   [Lag11] Jeffrey C. Lagarias. The 3x + 1 problem: An annotated bibliography (1963–1999),
+           2011. arXiv:math/0309224.
+
+   [Lag12] Jeffrey C. Lagarias. The 3x + 1 problem: An annotated bibliography, II (2000–2009),
+           2012. arXiv:math/0608208.
+
+  [Mah68] Kurt Mahler. An unsolved problem on the powers of 3/2. Journal of the Australian
+          Mathematical Society, 8(2):313–321, 1968.
+
+   [Mic15] Pascal Michel. Problems in number theory from busy beaver competition. Logical
+           Methods in Computer Science, 11(4:10), 2015.
+
+[MMZ+ 01] Matthew W. Moskewicz, Conor F. Madigan, Ying Zhao, Lintao Zhang, and Sharad
+          Malik. Chaff: Engineering an efficient SAT solver. In Proceedings of the 38th
+          Design Automation Conference (DAC), pages 530–535. Association for Computing
+          Machinery, 2001.
+
+   [MS99] João P. Marques-Silva and Karem A. Sakallah. GRASP: A search algorithm for
+          propositional satisfiability. IEEE Transactions on Computers, 48(5):506–521, 1999.
+
+   [NM11] Friedrich Neurauter and Aart Middeldorp. Revisiting matrix interpretations for
+          proving termination of term rewriting. In Proceedings of the 22nd International
+          Conference on Rewriting Techniques and Applications (RTA), number 10 in Leibniz
+          International Proceedings in Informatics, pages 251–266. Schloss Dagstuhl, 2011.
+
+   [PD07] Knot Pipatsrisawat and Adnan Darwiche. A lightweight component caching scheme
+          for satisfiability solvers. In Proceedings of the 10th International Conference on
+          Theory and Applications of Satisfiability Testing (SAT), number 4501 in Lecture
+          Notes in Computer Science, pages 294–299. Springer, 2007.
+
+    [PJ11] Justyna Petke and Peter Jeavons. The order encoding: From tractable CSP to
+           tractable SAT. In Proceedings of the 14th International Conference on Theory
+           and Applications of Satisfiability Testing (SAT), number 6695 in Lecture Notes in
+           Computer Science, pages 371–372. Springer, 2011.
+
+   [Pos43] Emil L. Post. Formal reductions of the general combinatorial decision problem.
+           American Journal of Mathematics, 65(2):197–215, 1943.
+
+                                             42
+  [Rad62] Tibor Radó. On non-computable functions. The Bell System Technical Journal,
+          41(3):877–884, 1962.
+
+  [Raw85] Daniel A. Rawsthorne. Imitation of an iteration. Mathematics Magazine, 58(3):172–
+          176, 1985.
+
+   [RB10] Christophe Reutenauer and Jean Berstel. Noncommutative Rational Series with
+          Applications. Cambridge University Press, 2010.
+
+   [Sco05] Giuseppe Scollo. ω-rewriting the Collatz problem. Fundamenta Informaticae,
+           64(1–4):405–416, 2005.
+
+   [Soi76] Matti Soittola. Positive rational sequences. Theoretical Computer Science, 2(3):317–
+           322, 1976.
+
+   [ST14] Christian Sternagel and René Thiemann. Formalizing monotone algebras for certifi-
+          cation of termination and complexity proofs. In Proceedings of the 25th International
+          Conference on Rewriting Techniques and Applications (RTA), number 8560 in Lecture
+          Notes in Computer Science, pages 441–455. Springer, 2014.
+
+   [SZ17] David Sabel and Hans Zantema. Termination of cycle rewriting by transformation
+          and matrix interpretation. Logical Methods in Computer Science, 13(1:11), 2017.
+
+  [Tao20] Terence Tao. Almost all orbits of the Collatz map attain almost bounded values,
+          2020. arXiv:1909.03562.
+
+[TTKB09] Naoyuki Tamura, Akiko Taga, Satoshi Kitagawa, and Mutsunori Banbara. Compiling
+         finite linear CSP into SAT. Constraints, 14(2):254–272, 2009.
+
+  [Wag85] Stan Wagon. The Collatz problem. The Mathematical Intelligencer, 7(1):72–76,
+          1985.
+
+  [Wal04] Johannes Waldmann. Matchbox: A tool for match-bounded string rewriting. In
+          Proceedings of the 15th International Conference on Rewriting Techniques and
+          Applications (RTA), number 3091 in Lecture Notes in Computer Science, pages
+          85–94. Springer, 2004.
+
+ [WdE10] Johannes Waldmann, Roel de Vrijer, and Jörg Endrullis. Local termination: Theory
+         and practice. Logical Methods in Computer Science, 6(3:20), 2010.
+
+  [Zan94] Hans Zantema. Termination of term rewriting: Interpretation and type elimination.
+          Journal of Symbolic Computation, 17(1):23–50, 1994.
+
+  [Zan05] Hans Zantema. Termination of string rewriting proved automatically. Journal of
+          Automated Reasoning, 34(2):105–139, 2005.
+
+
+
+
+                                             43
+A     Alternative Proof of Lemma 3.16
+Let us recall the statement of the result before proceeding with the proof.
+Lemma 3.16. If T is terminating on all initial strings of the canonical form /(f|t|0|1|2)∗ .,
+then T is terminating (on all initial strings).
+Proof. Assume there exists some string X ∈ {f, t, 0, 1, 2, /, .}∗ that admits an infinite rewrite
+sequence for T . View X as split into blocks delimited by / or ., i.e., for some k ∈ N+ , write
+
+                                    X = N1 d1 N2 d2 . . . dk−1 Nk ,
+
+where di ∈ {/, .} for each 1 ≤ i < k, and Ni ∈ {f, t, 0, 1, 2}∗ for each 1 ≤ i ≤ k. Any string
+containing X also admits an infinite rewrite sequence, so instead consider Z = d0 Xdk , written
+as
+                               Z = d0 N1 d1 N2 d2 . . . dk−1 Nk dk ,
+where d0 , dk ∈ {/, .}.
+    As T is not terminating on Z, there exists some rewrite rule applicable to it. Consider an
+arbitrary block of Z along with its neighbors (to which some rewrite rule of T applies), written
+as
+                                         V = P cQdR,
+where c, d ∈ {/, .} and P, Q, R ∈ {f, t, 0, 1, 2}∗ . Due to the shapes of the rules of T , the string
+V can be rewritten only into one of the following:
+
+                          V1 = PecQdR           such that  P c →T Pec
+                          V2 = P cQdR
+                                  e             such that cQd →T cQde
+                          V3 = P cQdR
+                                    e           such that dR →T dR  e
+
+In any case, the delimiters are unchanged, and only a single block is affected by the rewrite.
+This means that any rewrite sequence that starts from Z consists of several sequences that each
+operate entirely on some block of Z. Thus, since Z has finitely many blocks, there exists some
+block that admits an infinite rewrite sequence. In particular, there exists a string cN d, where
+c, d ∈ {/, .} and N ∈ {f, t, 0, 1, 2}∗ , that can be rewritten indefinitely. We claim that this
+requires c = / and d = ., so the string cN d is of the canonical form /(f|t|0|1|2)∗ .. As shown
+below, the other cases are all terminating.
+  (i) .N .: This string does not contain /, so it can be rewritten using only the rules in T \ B,
+      but we know from Lemma 3.15 that SN(T \ B), so there can be no infinite rewrite sequence.
+
+ (ii) /N /: This string does not contain ., so it can be rewritten using only the rules in T \ DT ,
+      but we know from Lemma 3.15 that SN(T \ DT ), so there can be no infinite rewrite
+      sequence.
+
+ (iii) .N /: The SRS T contains no rules of the form s/ → t/ or .s → .t for any s, t, so
+       this string can be rewritten using only the rules in T \ (B ∪ DT ). Since each subset of a
+       terminating SRS is terminating, by Lemma 3.15 we conclude SN(T \ (B ∪ DT )), so there
+       can be no infinite rewrite sequence.
+This proves the contrapositive of the lemma statement.
+
+                                                  44
+B    Remaining Part of the Automated Proof for Farkas’ Variant
+With the interpretations from (9), the rules of F rev satisfy the following relations:
+
+                    1 − − − −           −              0 − − − −            −
+                                                                     
+                  − − − − −         −           − − − − −           −
+                                                                     
+       [.1](x) = − − − − −x ⊕ −  − − − − −x ⊕ − = [.](x)
+                                                                      
+                  − − − − −         −           − − − − −           −
+                    − − − − −           −             − − − − −             −
+
+                   2 5 2 − −                         0 4 0 − −     −
+                                                             
+                                 0
+                 − − − − −    −                − − − − −    −
+                                                             
+                 − − − − −x ⊕ −
+      [.f0](x) =                              − − − − −x ⊕ − = [.0](x)
+                                                                 
+                 − − − − −    −                − − − − −    −
+                   − − − − −     −                   − − − − −     −
+
+                   2 − − − −                         1 − − − −     −
+                                                             
+                                 0
+                 − − − − −    −                − − − − −    −
+                                                             
+                 − − − − −x ⊕ −
+      [.f1](x) =                              − − − − −x ⊕ − = [.1](x)
+                                                                 
+                 − − − − −    −                − − − − −    −
+                   − − − − −     −                   − − − − −     −
+
+                   2 5 2 − −                         1 4 0 − −     −
+                                                             
+                                 0
+                 − − − − −    −                − − − − −    −
+                                                             
+                 − − − − −x ⊕ −
+      [.t1](x) =                              − − − − −x ⊕ − = [.21](x)
+                                                                 
+                 − − − − −    −                − − − − −    −
+                   − − − − −     −                   − − − − −     −
+
+                   2 − 2 − 2                         0 − 1 − 0     −
+                                                             
+                                   0
+                 − − − − −      −              − − − − −    −
+                                                             
+      [.t2](x) = 
+                  − − − − − x ⊕ −
+                                               − − − − −x ⊕ − = [.22](x)
+                                                                 
+                 − − − − −      −              − − − − −    −
+                   − − − − −       −                 − − − − −     −
+
+                    2 6 4 2 −                        2 5 2 − −
+                                                              
+                                   0                                0
+                  − 6 4 − −     −              − 6 0 − −     −
+                                                              
+                   2 6 4 − −x ⊕ −
+        [0f](x) =                         ≥     2 6 2 − −x ⊕ − = [f0](x)
+                                                                  
+                   2 5 3 2 −    0              − − − − −     −
+                    − − − − −      −                 − − − − −      −
+
+                    − − − 3 −                        − − − − −
+                                                              
+                                   1                                0
+                   2 6 4 − −    −               0 6 0 − −    −
+                                                              
+                   2 6 4 − −x ⊕ −
+        [1f](x) =                         ≥     2 6 2 − −x ⊕ − = [t0](x)
+                                                                  
+                  − − − 2 −     0              − − − − −     −
+                    2 5 3 2 −      0                 − − − − −      −
+
+
+
+                                              45
+            2 − − 2 −                     2 − − − −
+                                                   
+                            0                            0
+          − 6 4 − −     −           − 6 2 − −     −
+                                                   
+                                         3 − − − −x ⊕ − = [f1](x)
+           3 − − 2 −x ⊕  0 
+[2f](x) =                         ≥
+                          
+                                                       
+          − − − − −     −           − − − − −     −
+            2 − − 2 −       0             − − − − −      −
+
+            4 6 4 − 4                     2 5 2 − −
+                                                   
+                            0                            0
+          4 6 4 − 4      −           1 6 2 − −    −
+                                                   
+           4 6 4 − 4 x ⊕ −
+[0t](x) =                      ≥     3 6 2 − −x ⊕ − = [t1](x)
+                                                       
+          3 5 3 − 3      0          − − − − −     −
+            − − − − −       −             − − − − −      −
+
+            − − − − 3                     − − − − −
+                                                   
+                            1                            0
+          4 6 4 − 4      −          0 6 1 − 0     −
+                                                   
+[1t](x) =  4 6 4 − 4 x ⊕ −     ≥     2 − 2 − −x ⊕ − = [f2](x)
+                                                   
+          − − − − 2      0          − − − − −     −
+            3 5 3 − 3       0             − − − − −      −
+
+            2 − 2 − 2                     2 − 2 − 2
+                                                    
+                             0                            0
+          4 6 4 − 4      −          0 6 1 − 0      −
+                                                    
+           3 − 3 − 2 x ⊕  0 
+[2t](x) =                      ≥     2 − 3 − 2 x ⊕ − = [t2](x)
+                                                        
+          − − − − −      −          − − − − −      −
+            2 − 2 − 2        0            − − − − −       −
+
+            − − − − −                     − − − − −
+                                                  
+                           6                             6
+          − − − − −    6            − − − − −    4
+                                                  
+          − − − − −x ⊕  6 
+[0/](x) =                      ≥    − − − − −x ⊕  2  = [t/](x)
+                                                      
+          − − − − −    5            − − − − −    −
+            − − − − −     −               − − − − −     −
+
+            − − − − −                     − − − − −
+                                                  
+                             1                           0
+          − − − − −      6          − − − − −    6
+                                                  
+[1/](x) = 
+           − − − − − x ⊕  6 
+                                ≥    − − − − −x ⊕  2  = [ff/](x)
+                                                      
+          − − − − −      0          − − − − −    −
+            − − − − −        5            − − − − −     −
+
+            − − − − −                     − − − − −
+                                                  
+                           0                             0
+          − − − − −    6            − − − − −    6
+                                                  
+          − − − − −x ⊕  4 
+[2/](x) =                      ≥    − − − − −x ⊕  4  = [tf/](x)
+                                                      
+          − − − − −    −            − − − − −    −
+            − − − − −      4              − − − − −     −
+
+
+
+
+                                   46
+C     More Problems to Approach via Rewriting
+We adapt the mixed base scheme for several other open problems and reformulate them as
+termination of relatively small rewriting systems.
+
+C.1    Mahler’s 3/2 Problem
+Definition C.1.
+                Let ξ ∈ R>0 be a positive real number. It is called a Z-number if for all k ∈ N
+                3 k
+we have frac ξ 2      < 21 , where frac(·) denotes the fractional part of the number.
+                 
+
+
+   Mahler [Mah68] conjectured that there are no Z-numbers. Moreover, he considered a
+generalized Collatz function M : N+ → N+ , defined as follows.
+                                     (
+                                       3n
+                                        2     if n ≡ 0 (mod 2)
+                             M (n) = 3n+1
+                                          2   if n ≡ 1 (mod 2)
+
+He related the behaviors of M -trajectories to the existence of Z-numbers:
+Theorem C.2. For n ∈ N+ , if a Z-number exists in the interval [n, n + 1), then there is no
+k ∈ N for which M k (n) ≡ 3 (mod 4).
+   In order to formulate this as a termination problem, we split the odd case of M into two
+and leave one undefined:
+                                              if n ≡ 0 (mod 2)
+                                      
+                                        3n
+                                      2
+                                      
+                               0
+                            M (n) =     3n+1
+                                          2   if n ≡ 1 (mod 4)
+                                              if n ≡ 3 (mod 4)
+                                      
+                                       ⊥
+                                      
+
+Given n ∈ N+ , if the trajectory M 0 N (n) contains ⊥ then by the contrapositive of Theorem C.2
+there is no Z-number in the interval [n, n + 1). When proving nonexistence, we may assume
+without  loss of generality that a Z-number is at least 1, since if ξ ∈ (0, 1) is a Z-number then
+   3 m
+        ∈ [1, ∞) is another one for sufficiently large m ∈ N. Thus, the nonexistence of Z-numbers
+    
+ξ 2
+can be established by proving that M 0 is convergent, which is equivalent to the termination of
+the following rewriting system M. In order to ensure termination at the case n ≡ 3 (mod 4),
+there is no rule with the LHS tt..
+
+                   f. → 0.          f0 → 0f         t0 → 1t        /0 → /t
+                  ft. → 10.         f1 → 0t         t1 → 2f        /1 → /ff
+                                    f2 → 1f         t2 → 2t        /2 → /ft
+
+C.2    Halting Problem for Busy Beavers
+The busy beaver problem [Rad62] concerns finding binary-alphabet Turing machines with n
+states that, when given an input tape of all 0s, write the largest number of 1s on the tape upon
+halting. For each n, a machine that achieves this is called an n-state Busy Beaver (or BB-n for
+short). Note that this definition only requires the machines to halt on all-0 inputs, leaving the
+behavior on other inputs unspecified and allowing them not to halt in general.
+    Michel [Mic15] observed that for n ∈ {2, 3, 4}, the busy beaver machines are all total
+Turing machines, i.e., they halt on all inputs, and moreover proved that they all simulate some
+
+                                               47
+generalized Collatz function. It is an open problem whether all busy beavers are total Turing
+machines. In particular, it is unknown whether the current BB-5 candidate is total. Michel
+showed that the BB-5 candidate simulates the following generalized Collatz function.
+
+                                               if n ≡ 0 (mod 3)
+                                      
+                                        5n+18
+                                       3
+                                      
+                             B(n) = 5n+22 3    if n ≡ 1 (mod 3)
+                                               if n ≡ 2 (mod 3)
+                                      
+                                        ⊥
+                                      
+
+    Convergence of the above function can be studied via the termination of a corresponding
+rewriting system, although the translation is not as straightforward as the other generalized
+Collatz functions we have in this paper. Specifically, the mixed base scheme results in a compact
+rewriting system only when all the mappings an + b 7→ cn + d applied by the generalized Collatz
+function at hand satisfy d < c. This is not the case for the function B above since it requires us
+to express 3n 7→ 5n + 6 and 3n + 1 7→ 5n + 9. These mappings are expressed more easily by
+the help of unary representations, so we can have the following hybrid rewriting system BB 0
+over the alphabet {i, v, 0, /, .} to simulate the function B, where the new symbol v has the
+functional view v(x) = 5x.
+
+                   0. → ivi.              0iii → i0                     /ii → /0
+                  0i. → iviiii.             iv → viiiii                  /v → /0ii
+                                            0v → v0
+We did not succeed in proving the termination of this rewriting system, which is not too
+surprising since the hybrid scheme does not even pass the test of proving the convergence of W .
+Alternatively, we can split the cases of B further for the congruence classes modulo 3k with
+k > 1 until the iterated application of B can either be expressed as an + b 7→ cn + d with d < c,
+or it reaches ⊥. After we perform this procedure while ensuring that the number of newly
+introduced cases are kept to a minimum, we end up with the following mappings to simulate B
+in an accelerated manner (similar to the idea in Section 4.4).
+
+                                  9n           7→          25n + 16
+                                  9n + 1        7→         25n + 21
+                                 27n + 6         7→ 125n + 64
+                                 27n + 7          7→ 125n + 71
+                                                                                             (11)
+                                 27n + 16          7→ 125n + 114
+                                 81n + 51           7→ 625n + 459
+                                243n + 78            7→ 3125n + 1116
+                                243n + 159            7→ 3125n + 2159
+
+Consider the symbols {0, 1, 2, v, w, x, y, z, /, .} with the following functional views.
+
+                                            v(x) = 5x
+                       0(x) = 3x            w(x) = 5x + 1
+                                                                    /(x) = 0
+                       1(x) = 3x + 1        x(x) = 5x + 2
+                                                                    .(x) = x
+                       2(x) = 3x + 2        y(x) = 5x + 3
+                                            z(x) = 5x + 4
+
+With these symbols, we have the following mixed {3, 5}-ary (ternary–quinary) system BB the
+termination of which is equivalent to the convergence of B. The dynamic rules on the left
+
+                                                48
+implement the mappings from (11) and the rest are auxiliary rules that push ternary symbols
+towards the rightmost end of the string while preserving its value. We were unable to prove the
+termination of this system, so we include it as yet another challenge for automated termination
+proving.
+
+          00. → yw.              0v → v0         1v → w2         2v → y1        /v → /0
+          01. → zw.              0w → v1         1w → x0         2w → y2        /w → /1
+         020. → xxz.             0x → v2         1x → x1         2x → z0        /x → /2
+         021. → xzw.             0y → w0         1y → x2         2y → z1        /y → /10
+         121. → zxz.             0z → w1         1z → y0         2z → z2        /z → /11
+        1220. → yywz.
+       02220. → wyzyw.
+       12220. → yxwwz.
+
+C.3    Ternary Expansions of 2n
+Erdős [Erd79] asked: When does the ternary expansion of 2n omit the digit 2? This is the case
+for 20 = (1)3 , 22 = (11)3 , and 28 = (100111)3 . He conjectured that it does not happen for n > 8.
+This conjecture can be reformulated as the statement that the following rewriting system E,
+       ←−
+where X = {r → ` | ` → r ∈ X }, is terminating on all initial strings of the form /f8 f+ ..
+                                                                                  
+                 0. → .                 0f → f0        1t → t0           /t → /0 
+                                ←−    
+                 1. → .          X = 0t → f1           2f → t1         /ff → /1
+                 /. → /.                1f → f2        2t → t2         /ft → /2
+                                                                                  
+
+Given a string that corresponds to the binary representation of a power of 2, the inverted system
+←−
+X essentially rewrites the string into ternary by pushing ternary symbols to the right without
+altering the value that the string represents. The two rules {0. → ., 1. → .} remove the
+occurrences of the ternary digits 0 and 1 (but not 2). If the ternary expansion does not contain
+the digit 2 then all digits will be removed, resulting in the string /. that can then be rewritten
+to itself indefinitely.
+    This problem, as described, is an instance of “local termination” [WdE10] since it is concerned
+with termination on not all possible strings but a subset of them. We have not performed
+experiments with this system or local termination yet and we leave this for future work.
+
+
+
+
+                                                49
+

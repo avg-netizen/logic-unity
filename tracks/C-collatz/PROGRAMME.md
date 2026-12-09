@@ -74,6 +74,22 @@ bounded window of n (C-L1, C-L2). This moves Collatz off the ordinal axis that T
 measures and onto the axis Track B is about — the cost of describing and verifying a
 certificate. See BRIDGES B2, and the experiment below.
 
+## Finding 5 (round 2): what a termination proof by interpretations cannot be
+
+In the Yolcu–Aaronson–Heule rewriting system 𝒯 ([notes/C-R02.md](notes/C-R02.md)):
+
+- **Theorem P (PROVED).** The rules admit a closed walk in digit counts through every
+  rule. So no potential that depends only on how many of each digit a string contains can
+  decrease under any rule without increasing under another — whatever its values (numbers,
+  vectors, ordinals of any height) and whatever its form. This excludes additive weights,
+  ordinal weights under natural sum, and all interpretations with commuting digit maps,
+  in every dimension.
+- **Theorem L (PROVED / EXECUTED).** No dimension-one natural interpretation can be the
+  first step of a proof, in any of the paper's proof modes. The obstruction is carried by
+  the odd step t▷→2▷ and the rules f1→0t, f2→1f, in agreement with the paper's Table 1.
+- **Open:** dimension ≥ 2 with non-commuting matrices. The paper asks whether no natural
+  matrix interpretation exists at all; that is LU-C-Q2 in full.
+
 ## Requirements on a candidate
 
 - **Q1.** Uses unboundedly many low and high bits jointly (C-L1, C-L2).
@@ -81,6 +97,7 @@ certificate. See BRIDGES B2, and the experiment below.
 - **Q3.** Is checkable locally: V(T(n)) < V(n), or descent within a bounded number of
   steps, must be verifiable without running the orbit. Otherwise V = σ qualifies and
   nothing has been done.
+- **Q5.** Reads digit positions, not only digit statistics (Theorem P).
 - **Q4.** Names the arithmetic of 2 and 3 it uses. Generalized Collatz maps are
   undecidable (Conway), so a method that never uses the specific pair is wrong.
 
@@ -119,13 +136,19 @@ certificate. See BRIDGES B2, and the experiment below.
 
 ## Next steps
 
-1. Read Yolcu–Aaronson–Heule in full; restate C-L1/C-L2 in their rewriting system; attempt
-   C-Q2 for dimension 1 and 2.
-2. Extend the DESC_k pilot with a proper CNF encoding and proof logging (DRAT size, not
-   conflicts), and compare against the sieve count.
-3. C-Q1: construct the Kurtz–Simon map for the Goodstein function explicitly and count
-   its classes; then try to shrink it.
-4. D1: digit-level statistics of (binary, 3/2) expansions along orbits, against 3n−1.
+(Done: Yolcu–Aaronson–Heule read; C-L1/C-L2 restated in 𝒯; dimension 1 and all
+position-blind potentials excluded.)
+
+1. **LU-C-Q3 / bridge B2**: proof complexity of DESC_k with a plain CNF encoding and proof
+   logging (DRAT length, not conflicts), relaxed horizons (J = 10k, 20k), against the
+   sieve count. Also the next test of Track B's candidate D3.
+2. **LU-C-Q2, dimension 2**: a case analysis on the Jordan types of the five digit
+   matrices, using Theorem P (some pair must not commute) and the growth-rate inequalities
+   of C-R02 §4.
+3. **LU-C-Q2, all dimensions**: pairs of derivation families sharing a matrix, looking
+   for jointly inconsistent ℕ-rational inequalities.
+4. C-Q1 (smallest generalized Collatz map with PA-unprovable termination) and D1 (two
+   trees) as before.
 
 ## What would end the track
 

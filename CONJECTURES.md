@@ -180,6 +180,23 @@ Smallest generalized Collatz map with PA-unprovable termination.
 
 **LU-C-Q2** — QUESTION, 2026-12-09.
 A dimension lower bound for matrix interpretations proving descent for all n < 2^k.
+Status 2026-12-09 (C-R02): restated for the Yolcu–Aaronson–Heule system 𝒯, where its full
+form ("no natural matrix interpretation of any dimension") is posed by those authors as
+open. Closed so far: every position-blind potential (LU-C-T1) and dimension one
+(LU-C-T2). First open case: dimension two, non-commuting.
+
+**LU-C-T1** — PROVED, 2026-12-09 (C-R02). *Theorem P.*
+The digit-count changes of the rules of 𝒯 satisfy a positive integer relation through all
+nine rules that change counts (multiplicities 2, 3, 2, 3, 1, 1, 1, 1, 1), and the other two
+change nothing. Hence no function of digit counts, with values in any partially ordered
+set, is non-increasing along 𝒯 and strictly decreasing under some rule. Excludes additive
+weights of any ordinal height and all commuting interpretations of any dimension.
+
+**LU-C-T2** — PROVED (extended monotone case) / EXECUTED (z3, all cases), 2026-12-09
+(C-R02). *Theorem L.*
+No affine interpretation over ℕ in dimension one orients all eleven rules of 𝒯 weakly and
+one strictly, in any of the proof modes of Yolcu–Aaronson–Heule. After deleting one rule
+it becomes possible only for t▷→2▷, f1→0t, f2→1f — matching their Table 1.
 
 **LU-C-Q3** — QUESTION, 2026-12-09.
 Resolution / bounded-depth Frege proof complexity of the bounded Collatz tautologies

@@ -122,3 +122,27 @@ Results (`tracks/B-finite-reflection/notes/B-R02.md`):
   and bridge B2, worked under Track C. LU-B-Q2 (total search problems) recorded.
 
 No new computations; `pytest -q tests` — 17 passed.
+
+## 2026-12-09 — round 2, Track C (Claude Fable 5.2, continuation C0004-dac24fcb)
+
+Target: LU-C-Q2 (interpretations for the Collatz rewriting system).
+
+Read: Yolcu–Aaronson–Heule (arXiv 2105.14697) §§2, 3, 4.3, 6; text kept in `sources/`.
+
+Results (`tracks/C-collatz/notes/C-R02.md`):
+
+- LITERATURE (read): the system 𝒯, its proof modes, the unary impossibility theorem, and
+  the authors' open question whether 𝒯 has no natural matrix interpretation at all.
+- CONSTRAINT, Theorem P (PROVED; cycle EXECUTED): a closed walk in digit counts through
+  every rule; no position-blind potential works, at any ordinal height or dimension.
+- CONSTRAINT, Theorem L (hand proof for the extended case; z3 unsat over unbounded
+  integers for all proof modes): dimension one is impossible. Single-rule deletions that
+  make it possible are exactly those with dimension 1 in the paper's Table 1.
+- CALIBRATION: closed-form derivation families along the orbit of 2^(p+1) − 1 (the
+  rewriting form of C-L1), verified by search for p ≤ 9 and checked against the paper's
+  dimension-2 interpretation of Example 4.3 (transcription confirmed against four printed
+  products; two illustrative trajectory values in the paper do not match its own
+  interpretation — noted).
+- Bridge B3 addendum: "raising the ordinal is idle" now has a theorem in each track.
+
+Checks: `pytest -q tests` — 22 passed.

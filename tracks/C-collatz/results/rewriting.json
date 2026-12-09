@@ -1,0 +1,267 @@
+{
+ "what": "constraints on termination proofs for the Yolcu-Aaronson-Heule system T",
+ "rules_respect_values_up_to_length_7": true,
+ "parikh_deltas": {
+  "f>->>": [
+   -1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "t>->2>": [
+   0,
+   -1,
+   0,
+   0,
+   1
+  ],
+  "f0->0f": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "f1->0t": [
+   -1,
+   1,
+   1,
+   -1,
+   0
+  ],
+  "f2->1f": [
+   0,
+   0,
+   0,
+   1,
+   -1
+  ],
+  "t0->1t": [
+   0,
+   0,
+   -1,
+   1,
+   0
+  ],
+  "t1->2f": [
+   1,
+   -1,
+   0,
+   -1,
+   1
+  ],
+  "t2->2t": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "<0-><t": [
+   0,
+   1,
+   -1,
+   0,
+   0
+  ],
+  "<1-><ff": [
+   2,
+   0,
+   0,
+   -1,
+   0
+  ],
+  "<2-><ft": [
+   1,
+   1,
+   0,
+   0,
+   -1
+  ]
+ },
+ "parikh_cycle_multiplicities": {
+  "f>->>": 2,
+  "t>->2>": 3,
+  "f1->0t": 2,
+  "f2->1f": 3,
+  "t0->1t": 1,
+  "t1->2f": 1,
+  "<0-><t": 1,
+  "<1-><ff": 1,
+  "<2-><ft": 1
+ },
+ "parikh_cycle_executed": {
+  "returns_to_start_counts": true,
+  "steps": 15
+ },
+ "dimension_one": {
+  "after_deleting_one_rule_strictly_orientable_rules_extended": {
+   "f>->>": [],
+   "t>->2>": [
+    "f>->>",
+    "f0->0f",
+    "f1->0t",
+    "f2->1f",
+    "t0->1t",
+    "t1->2f",
+    "t2->2t",
+    "<0-><t",
+    "<1-><ff",
+    "<2-><ft"
+   ],
+   "f0->0f": [],
+   "f1->0t": [
+    "f2->1f",
+    "t0->1t",
+    "t1->2f",
+    "<0-><t",
+    "<1-><ff"
+   ],
+   "f2->1f": [
+    "t1->2f",
+    "<0-><t",
+    "<1-><ff"
+   ],
+   "t0->1t": [],
+   "t1->2f": [],
+   "t2->2t": [],
+   "<0-><t": [],
+   "<1-><ff": [],
+   "<2-><ft": []
+  },
+  "extended_monotone_T": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "extended_monotone_T_reversed": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "weakly_monotone_top_T_strict_B_rule": [
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "weakly_monotone_top_T_reversed_strict_D_rule": [
+   "unsat",
+   "unsat"
+  ]
+ },
+ "structured_segments": [
+  {
+   "p": 1,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true,
+   "1^p -> (01)^r (rules <1 -> <ff, f1 -> 0t, t1 -> 2f, f0 -> 0f, f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 2,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 3,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true,
+   "1^p -> (01)^r (rules <1 -> <ff, f1 -> 0t, t1 -> 2f, f0 -> 0f, f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 4,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 5,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true,
+   "1^p -> (01)^r (rules <1 -> <ff, f1 -> 0t, t1 -> 2f, f0 -> 0f, f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 6,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 7,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true,
+   "1^p -> (01)^r (rules <1 -> <ff, f1 -> 0t, t1 -> 2f, f0 -> 0f, f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 8,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true
+  },
+  {
+   "p": 9,
+   "values_ok": true,
+   "t^p -> 2^p (rules t> -> 2>, t2 -> 2t)": true,
+   "2^p -> f2^p (rules <2 -> <ft, t2 -> 2t, t> -> 2>)": true,
+   "f2^p -> 1^p (rules f2 -> 1f, f> -> >)": true,
+   "1^p -> (01)^r (rules <1 -> <ff, f1 -> 0t, t1 -> 2f, f0 -> 0f, f2 -> 1f, f> -> >)": "not run"
+  }
+ ],
+ "published_interpretation_check": {
+  "rules_strict_at_sample_points": {
+   "f>->>": true,
+   "t>->2>": true,
+   "f0->0f": true,
+   "f1->0t": false,
+   "f2->1f": true,
+   "t0->1t": true,
+   "t1->2f": true,
+   "t2->2t": true,
+   "<0-><t": true,
+   "<1-><ff": true,
+   "<2-><ft": true
+  },
+  "chain_t^p > 2^p > f2^p > 1^p_strict_for_p_le_10": true,
+  "first_values_of_the_chain_p=3": [
+   1590,
+   1222,
+   1010,
+   114
+  ],
+  "digit_matrix_pairs_that_commute": [
+   "f0",
+   "f1",
+   "t2",
+   "01"
+  ]
+ }
+}

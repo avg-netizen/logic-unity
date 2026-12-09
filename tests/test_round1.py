@@ -235,3 +235,65 @@ def test_E_is_the_fundamental_sequence_by_hand():
     # Qi's worked example of ap
     assert qp.ap((1, 2, 3, 7, 8), (2, 3, 6, 8, 9, 10), 2) == (1, 6, 8, 10, 11)
     assert qp.ap((1, 2, 3, 4), (2, 3, 6, 8, 9, 10), 2) is None
+
+
+# ---- Round 2, Track C ------------------------------------------------------------------
+import rewriting as rw             # noqa: E402
+
+
+def test_rewriting_rules_respect_values():
+    assert rw.value("<ff0>") == 12 and rw.value("<0f1>") == 19 and rw.value("<>") == 1
+    assert rw.rules_respect_values(5)
+
+
+def test_parikh_cycle_through_every_rule():
+    cyc = rw.parikh_cycle()
+    nonzero = [i for i in range(11) if any(rw.parikh_delta(i))]
+    assert sorted(cyc) == nonzero and len(nonzero) == 9
+    assert all(k >= 1 for k in cyc.values())
+    total = [sum(cyc[i] * rw.parikh_delta(i)[k] for i in cyc) for k in range(5)]
+    assert total == [0, 0, 0, 0, 0]
+    assert rw.parikh_delta(2) == (0, 0, 0, 0, 0) and rw.parikh_delta(7) == (0, 0, 0, 0, 0)
+    assert rw.execute_cycle(cyc)["returns_to_start_counts"]
+
+
+def test_dimension_one_impossible_spot_checks():
+    rev = [(l[::-1], r[::-1]) for l, r in rw.RULES]
+    assert rw.dimension_one(rw.RULES, 1, 1) == "unsat"       # extended, strict t> -> 2>
+    assert rw.dimension_one(rw.RULES, 0, 10) == "unsat"      # weakly monotone, strict <2 -> <ft
+    assert rw.dimension_one(rev, 0, 0) == "unsat"            # reversed, weakly monotone, strict f> -> >
+    # sanity: the solver does find interpretations when one rule is dropped from the constraints
+    sub = [r for r in rw.RULES if r != ("t>", "2>")]
+    assert rw.dimension_one(sub, 1, 0) == "sat"
+    # ... but not when a rule such as <2 -> <ft is dropped: the obstruction is robust
+    sub = [r for r in rw.RULES if r != ("<2", "<ft")]
+    assert rw.dimension_one(sub, 1, 0) == "unsat"
+
+
+def test_structured_segments_small():
+    for p in (1, 2, 3, 4):
+        a, b, c, d = "<" + "t" * p + ">", "<" + "2" * p + ">", "<f" + "2" * p + ">", "<" + "1" * p + ">"
+        assert rw.derives(a, b, {1, 7}) and rw.derives(b, c, {10, 7, 1}) and rw.derives(c, d, {4, 0})
+        assert rw.value(b) == rw.T(rw.value(b)) * 0 + 2 * 3 ** p - 1
+    assert rw.derives("<111>", "<01>", {9, 3, 6, 2, 4, 0})
+
+
+def test_published_interpretation_matches_the_paper():
+    I = rw.YAH_EXAMPLE_4_3
+    # the paper displays [f>](x) = (2 0; 1 0)x + (2;1) and [t>](x) = (4 0; 7 0)x + (5;8)
+    assert rw.interpret("f>", I, (0, 0)) == (2, 1) and rw.interpret("t>", I, (0, 0)) == (5, 8)
+    assert rw.interpret("f>", I, (1, 0)) == (4, 2) and rw.interpret("t>", I, (1, 0)) == (9, 15)
+    # further displayed products: [f0] = (9 7; 7 2)x + (3;2), [t0] = (13 17; 29 26)x + (6;11)
+    assert rw.interpret("f0", I, (0, 0)) == (3, 2) and rw.interpret("t0", I, (0, 0)) == (6, 11)
+    assert rw.interpret("t0", I, (1, 0)) == (19, 40) and rw.interpret("t0", I, (0, 1)) == (23, 37)
+    # the trajectory 3 -> 5 -> 5 -> 8 -> ... -> 1 evaluated at x = (1,1).  The paper prints
+    # 79, 78, 68, 62, 41, 40, 26, 14, 12; seven of the nine agree, and the two strings that
+    # contain t give 84 and 69 with the interpretation as printed (v_t = (1,1), which the
+    # displayed rule inequalities require).
+    traj = ["<t>", "<2>", "<ft>", "<f2>", "<1f>", "<fff>", "<ff>", "<f>", "<>"]
+    vals = [rw.interpret(s, I, (1, 1))[0] for s in traj]
+    assert vals == [84, 78, 69, 62, 41, 40, 26, 14, 12]
+    assert all(a > b for a, b in zip(vals, vals[1:]))
+    chk = rw.published_interpretation_check(6)
+    assert not chk["rules_strict_at_sample_points"]["f1->0t"]
+    assert sum(chk["rules_strict_at_sample_points"].values()) == 10
