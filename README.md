@@ -15,9 +15,9 @@ object or invariant that would turn a pile of separate hard calculations into
 consequences, and each keeps a running list of what any such object must reproduce and
 what is already known to kill candidates.
 
-| Track | The object sought | Where it stands after round 1 |
+| Track | The object sought | Where it stands |
 |---|---|---|
-| [A — reflection algebra](tracks/A-reflection-algebra/PROGRAMME.md) | One algebraic/categorical notion of self-similarity with Laver tables, patterns of resemblance, dilators and idempotent ultrafilters as instances | A schema (structures whose own structure maps are morphisms of themselves), a calibration target with a known gap (Laver's `F`: above ε₀, below I3), and a first negative: the cheapest arithmetic candidate collapses |
+| [A — reflection algebra](tracks/A-reflection-algebra/PROGRAMME.md) | One algebraic/categorical notion of self-similarity with Laver tables, patterns of resemblance, dilators and idempotent ultrafilters as instances | A schema (structures whose own structure maps are morphisms of themselves), a calibration target with a known gap (Laver's `F`: above ε₀, below I3). Round 2: "embedding shelves" are Dougherty–Jech embedding algebras; no cheap version exists at any ordinal height (Theorem H); the two sides keep their strength in different places (order type vs growth) |
 | [B — finite reflection](tracks/B-finite-reflection/PROGRAMME.md) | A resource-calibrated analogue of reflection rank for proof systems: why checking is cheap and refuting is dear | A dictionary infinite ↔ finite, the observation that finite reflection has two regimes, and a measured miniature of "a system cannot cheaply certify its own lower bounds" |
 | [C — Collatz](tracks/C-collatz/PROGRAMME.md) | A well-founded invariant coupling the 2-adic, 3-adic and real sizes of `n`, or a proof that none of a given kind exists | Two no-go lemmas for natural invariant classes, a discrimination battery (3n+1 against 3n−1, 5n+1), and a correction: Goodstein-style independence is not available for 3n+1 itself |
 
@@ -34,6 +34,8 @@ constraints, test batteries and small exact computations.
 - `tracks/<track>/PROGRAMME.md` — target, requirements, candidates, next steps.
 - `tracks/<track>/notes/` — round notes with results.
 - `tracks/<track>/code/`, `results/` — executable experiments and their outputs.
+- `sources/` — extracted text of papers read in full (kept for checking quotations).
+- `supervisor/` — continuation brief and per-round `PROGRESS.json`.
 - `lanes/briefs/` — draft briefs for long-running collaborator lanes (none launched).
 - `tests/` — `pytest tests` re-checks the small facts the notes rely on.
 

@@ -41,3 +41,17 @@ does not have, and both tracks must be calibrated in a regime other than the one
 matters. Only an analogy of method so far. *To test:* express the Res → Res(2) step as
 adding the definitions needed to state reflection, and compare with what the gaps supply
 in the room lemma.
+
+**B3, addendum 2026-12-09 (A-R02).** The height/cost split now shows inside Track A
+itself. The canonical embedding algebra has the least possible height — its ordinals are
+ω, every one critical — and unbounded cost: already the fifth critical point is a horizon
+no table reaches. R₁ is the other way round. So "one scale of self-reflection" in
+logic-lineages is at least two-dimensional even before P vs NP or Collatz are brought in,
+and the object that relates the dimensions (a hierarchy, LU-A-D4) is the thing to look
+for. *To break:* an order-theoretic invariant of the embedding algebra's ordinal sort
+that is not ω-like.
+
+**B1, addendum 2026-12-09 (A-R02).** Theorem H makes the "integer points" reading of
+Laver tables exact: A_∞ is free iff the critical points cr(j_{2ⁿ}) are cofinal — an
+Archimedean statement about one linear order. Collatz is also an Archimedean statement
+(every orbit of a positive integer comes down). Still only a parallel of form.

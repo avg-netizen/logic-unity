@@ -1,0 +1,7 @@
+{
+  "round_id": "C0001-aaa6efa9",
+  "track": "A",
+  "advance": true,
+  "summary": "Dougherty-Jech read in full: embedding shelves = their embedding algebras (existence on omega <=> A_inf free, PRA). Theorem H (height rigidity, proved from their lemmas): on any well-order a monogenic embedding algebra has omega critical points iff A_inf free, so no cheap version exists at any height and A-E3 is withdrawn; P2: injection bracket fails on every well-order; canonical algebra computed to A_18; new candidate D4 (order type -> growth hierarchy) and question LU-A-Q4.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R02.md"
+}

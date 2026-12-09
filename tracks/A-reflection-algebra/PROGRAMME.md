@@ -71,6 +71,23 @@ New in round 1 ([notes/A-R01.md](notes/A-R01.md) §3):
   and no bracket on increasing maps of ω containing the shift can avoid sh[sh] = sh
   (PROVED). Room for a non-degenerate bracket appears only when the generator has gaps.
 
+New in round 2 ([notes/A-R02.md](notes/A-R02.md)):
+
+- **C7. Height rigidity.** An embedding algebra in Dougherty–Jech's sense (increasing
+  maps, left-distributive operation, cr(ab) = a(cr b)) on *any* well-order has exactly ω
+  critical points in each monogenic part if A_∞ is free, and a critical point above all
+  of cr(j_{2ⁿ}) if it is not (Theorem H; PROVED from LITERATURE read). Existence on ω is
+  equivalent in PRA to "A_∞ is free" (their Theorem 5.2). So no weaker version is to be
+  had by raising the ordinal: a long embedding algebra would refute I3.
+- **C8.** The injection bracket fails on every well-order for every generator: f[f] and
+  (f[f])[f] are never both increasing (P2, PROVED). This supersedes the "room" reading
+  of C6.
+- **C9. The LD side's ordinal sort is ω.** In the canonical embedding algebra every
+  natural number is a critical point and nothing else is there; its strength is entirely
+  in the growth of the functions e_a. R₁ has trivial functions and all its strength in the
+  order type. A unification cannot be a map between the two order sorts; it has to turn
+  order type into growth.
+
 ## Calibration battery
 
 A candidate earns attention by returning one of these as a consequence:
@@ -98,29 +115,40 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
   an isominimal copy" and Laver's "Iter(j) is free" are both statements that a canonical
   realization is initial. State them as initiality in one category of Γ-reflexive
   structures, or find what prevents it.
-- **D2. Embedding shelves on a well-order**: a set of increasing self-maps of an ordinal α
-  with a left-distributive bracket satisfying f[g]∘f = f∘g. Dead on ω for the shift (C6).
-  Alive as question A-Q2: does ZFC prove one exists that is not degenerate, and on which α?
-  Under I3 one exists on λ. Dougherty–Jech "embedding algebras" are the axiomatic form
-  (LITERATURE memory — to be read before building on it).
+- **D2. Embedding shelves on a well-order.** Round 2: this is Dougherty–Jech's embedding
+  algebra (LITERATURE read). It is not a cheap candidate at any height (C7). What it does
+  supply is the LD row's axiomatization in the same format as patterns: a first-order
+  two-sorted theory of embeddings acting on a linear order, with agreement relations ≡_γ.
+  Its one open degree of freedom is LU-A-Q4.
+- **D4. Order type into growth** (round 2, from C9). The object connecting the rows is a
+  hierarchy: an order-preserving assignment of R₁ notations to elements of the canonical
+  embedding algebra under which e_a dominates (or equals) the Hardy-type function at its
+  notation. Dilators are the general form of such a conversion, which would make the
+  dilator row the bridge and not a fourth instance. First test: LU-A-Q3.
 - **D3. Duality.** Take O1 literally: compute the Stone dual of the tower A_n ← A_{n+1}
   (a Boolean algebra with operators on clopen subsets of ℤ₂) and ask whether it is the
   Lindenbaum algebra of something pattern-like. Untested.
 
 ## Next steps
 
-1. **A-E3** (computation): search for embedding shelves on ω with a gapped generator and
-   on small ordinals with limit points (ω·k, ω², ω^ω), with the critical-point law
-   crit(f[g]) = f(crit g) imposed. Either a ZFC-level non-degenerate example, or the
-   obstruction that forces height.
-2. **Read** Dougherty–Jech's embedding-algebra axioms against Carlson's pattern axioms and
-   write the common two-sorted signature (D1/D2 as one definition).
-3. **K4 through K1**: extract from Qi's proof the order-embedding of ε₀-descents into
-   Laver critical-point combinatorics and test whether it factors through R₁ patterns.
-4. **D3**: the dual operators for n ≤ 6.
+(Round 1's steps 1 and 2 are done: A-E3 is withdrawn by C7, and the Dougherty–Jech axioms
+are read.)
+
+1. **LU-A-Q3 / D4**: read Qi in full. Is his ε₀ bound an order-preserving assignment of
+   notations to embeddings (a hierarchy inside the embedding algebra), or a yardstick
+   applied from outside? This is now the track's main test.
+2. **LU-A-Q4** (Dougherty–Jech §10): is the theory of nontrivial two-sorted embedding
+   algebras consistent outright? Try to define the critical order on the free
+   two-operation algebra syntactically; find where freeness of A_∞ is needed.
+3. **D1**: with both rows now in two-sorted first-order form, write the common signature
+   and test the initiality statement (Carlson's isominimality against uniqueness theorem
+   8.1 of Dougherty–Jech).
+4. **D3**: the dual operators of the tower A_n ← A_{n+1} for n ≤ 6.
 
 ## What would end the track
 
-If step 2 finds the two axiom systems share only their order sort, and step 3 finds Qi's
-ε₀ unrelated to ≤₁, then the kinship is the ind/pro analogy of O1 and nothing more; that
-goes in the register as a negative and the track closes.
+If Qi's ε₀ turns out to be a yardstick applied from outside (no hierarchy inside the
+embedding algebra), and the common signature of step 3 shares only the order sort, then
+the kinship is the ind/pro analogy of O1 and nothing more; that goes in the register as a
+negative and the track closes. Round 2 has already removed one hope (a cheap embedding
+shelf) and replaced it with a sharper one (D4).

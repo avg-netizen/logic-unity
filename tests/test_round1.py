@@ -146,3 +146,50 @@ def test_two_trees():
 def test_cycles_of_neighbours():
     assert set(collatz.cycles(3, -1, limit=200)["cycles_min_element_to_length"]) == {1, 5, 17}
     assert set(collatz.cycles(3, 1, limit=200)["cycles_min_element_to_length"]) == {1}
+
+
+# ---- Round 2, Track A ------------------------------------------------------------------
+import embedding_algebra as ea    # noqa: E402
+
+
+def test_compressed_laver_tables_agree():
+    for n in range(0, 8):
+        T = laver.table(n)
+        N = 1 << n
+        assert all(ea.mul(n, a, b) == T[a][b] for a in range(1, N + 1) for b in range(1, N + 1))
+
+
+def test_canonical_embedding_algebra_initial_segment():
+    M = 12
+    assert [ea.e("x", k, M) for k in range(4)] == [1, 2, 4, 8]
+    assert ea.e("x", 4, M) is None                      # the horizon: needs period 32
+    assert [ea.cr(ea.left_power(m), M) for m in range(1, 17)] == [0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4]
+    jj = ("x", "x")
+    assert ea.cr(jj, M) == ea.e("x", ea.cr("x", M), M) == 1   # cr(jj) = j(cr j)
+    # e_ab(e_a(k)) = e_a(e_b(k)) with a = j, b = jj, k = 1:  e_j(e_jj(1)) = e_j(2) = 4
+    assert ea.e(("x", jj), ea.e("x", 1, M), M) == ea.e("x", ea.e(jj, 1, M), M) == 4
+
+
+def test_injection_bracket_fails_at_third_step_for_gapped_generator():
+    """P2 on a window, for f(n) = 2n: (f[f])[f] is not increasing."""
+    K = 64
+    f = {n: 2 * n for n in range(K)}
+
+    def br(f, g):
+        inv = {v: k for k, v in f.items()}
+        h = {}
+        for n in range(K // 4):
+            if n in inv:
+                h[n] = f[g[inv[n]]]
+            else:
+                h[n] = n
+        return h
+
+    h = br(f, f)
+    assert [h[n] for n in range(6)] == [0, 1, 4, 3, 8, 5]
+    assert h[2] > h[3]          # already f[f] is not increasing for f = doubling
+    # and for an increasing h the argument of P2 applies; check it on the shift-like case
+    s1 = ib.bracket(ib.SH, ib.SH)
+    t = ib.bracket(s1, ib.SH)
+    c0, c1 = ib.crit(ib.SH), ib.SH[ib.crit(ib.SH)]
+    assert t[c0] > t[c1]

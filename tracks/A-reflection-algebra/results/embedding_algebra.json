@@ -1,0 +1,133 @@
+{
+ "what": "canonical Dougherty-Jech embedding algebra, the part decided by A_m, m <= 18",
+ "M": 18,
+ "period_of_row_1": {
+  "1": 1,
+  "2": 2,
+  "3": 4,
+  "4": 4,
+  "5": 8,
+  "6": 8,
+  "7": 8,
+  "8": 8,
+  "9": 16,
+  "10": 16,
+  "11": 16,
+  "12": 16,
+  "13": 16,
+  "14": 16,
+  "15": 16,
+  "16": 16,
+  "17": 16,
+  "18": 16
+ },
+ "compressed_table_sizes": {
+  "8": {
+   "rows": 255,
+   "stored_entries": 2681
+  },
+  "12": {
+   "rows": 4095,
+   "stored_entries": 75389
+  },
+  "16": {
+   "rows": 65535,
+   "stored_entries": 1730341
+  },
+  "18": {
+   "rows": 262143,
+   "stored_entries": 8041277
+  }
+ },
+ "named_elements": {
+  "j": {
+   "cr": 0,
+   "e": [
+    1,
+    2,
+    4,
+    8,
+    "undecided",
+    "undecided",
+    "undecided"
+   ]
+  },
+  "jj": {
+   "cr": 1,
+   "e": [
+    0,
+    2,
+    4,
+    6,
+    "undecided",
+    "undecided",
+    "undecided"
+   ]
+  },
+  "(jj)j": {
+   "cr": 0,
+   "e": [
+    2,
+    3,
+    4,
+    5,
+    "undecided",
+    "undecided",
+    "undecided"
+   ]
+  },
+  "j(jj)": {
+   "cr": 2,
+   "e": [
+    0,
+    1,
+    4,
+    5,
+    "undecided",
+    "undecided",
+    "undecided"
+   ]
+  },
+  "j_4": {
+   "cr": 2,
+   "e": [
+    0,
+    1,
+    3,
+    4,
+    "undecided",
+    "undecided",
+    "undecided"
+   ]
+  },
+  "j_8": {
+   "cr": 3,
+   "e": [
+    0,
+    1,
+    2,
+    4,
+    "undecided",
+    "undecided",
+    "undecided"
+   ]
+  }
+ },
+ "critical_sequence_of_j": [
+  0,
+  1,
+  2,
+  4,
+  "undecided"
+ ],
+ "prop_8_3_cr(j_m)=v2(m)_for_m_le_64": true,
+ "axiom_checks_counts": {
+  "increasing": 69,
+  "e_ge_id": 92,
+  "crit_is_least_moved": 18,
+  "crit_law": 16,
+  "conjugacy_on_critical_points": 32
+ },
+ "violations": [],
+ "terms_checked": 23
+}
