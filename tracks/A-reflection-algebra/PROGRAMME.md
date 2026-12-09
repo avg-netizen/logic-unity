@@ -133,6 +133,14 @@ of Π¹₁-CA₀, which is the order type of the core of Carlson's R₂ — with
 With round 3 the two calculi agree at ε₀ by proof and at ψ(Ω_ω) by announcement. In p_BO
 the new ingredient is a row whose critical point is the base cardinal θ₂.
 
+**Round 7: what the new rows mean, at the boundary of level one**
+([notes/A-R07.md](notes/A-R07.md)). On canonical patterns a short row acts as an operator
+on notations: (a, n+1, n+2) doubles a block, and S = (n−1, n, n+1, n+2) continues the
+last step (Proposition S, proved). A limit row over S takes the supremum of iterating it:
+·ω when the step is a sibling, and the next ε-number when it is a child — which is Qi's
+p_ep. So ε₀ appears as "iterate *deepen* and take the limit". Rows with critical point at
+a base cardinal, the kind in p_BO, remain unresolved.
+
 **The gap that makes K4 the central target.** "F is total" (equivalently, the periods of
 row 1 are unbounded) is provable from I3, is not provable in PA, and no bound between is
 known: it is open whether ZFC proves it (LITERATURE read). The patterns side has exact
@@ -169,20 +177,21 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done: A-E3 withdrawn; Dougherty–Jech and Qi read in full, including §4; LU-A-Q3, Q6
-answered; LU-A-Q5 answered yes; LU-A-D5 identified with Qi's rank.)
+(Done so far: Dougherty–Jech and Qi read in full; LU-A-Q3, Q5 (yes/no), Q6 answered; the
+rank identified; short rows on canonical patterns understood.)
 
-1. **Level-two dictionary on small cases.** Read Wilken's description of the R₂ core and
-   Qi's marked patterns (`sources/qi-repo-definitions-of-iblp.txt`) with their comparison
-   order; test whether the least patterns above the canonical ones correspond in order to
-   the least ordinals beyond pure R₁. This is Theorem D one level up, on finite evidence.
-2. **Implement the marked patterns and their order**; check it reproduces the
-   lexicographic order on canonical patterns (EXECUTED for the unmarked canonical
-   notation) and the relations among p_ep, p_ε₀, p_BO, p_init.
-3. **What the announced rank would give**: make precise the hypothesis under which
-   F dominates the provably total functions of Π¹₁-CA₀ (A-R06 §4), and what in Qi's
-   Lemma 3.22 would have to generalize.
-4. **D1**, **LU-A-Q7**, **LU-A-Q4**, **D3**, base theory of Theorem Q, as before.
+1. **Forests out of canonical order.** Prove that a forest listed with a smaller tree
+   before a larger one has the rank of the absorbed sum. This is the lemma that blocks the
+   second and third terms of p_ep's fundamental sequence (A-R07 §5).
+2. **Inert S in the middle.** A rule for patterns in which a short row is followed by
+   node rows; with step 1 this gives the ranks of p_ep.E(1), p_ep.E(2) and an executed
+   check of ε₀.
+3. **Rows with critical point at a base cardinal.** The smallest unresolved cases
+   (p_γ with one row beginning 1 or 2) are the door to p_BO. Follow their M chains
+   structurally, not by brute force.
+4. **The reflection side at level two**: Wilken's R₂ core against "limit of deepening =
+   next ε-number".
+5. D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q, as before.
 
 ## What would end the track
 

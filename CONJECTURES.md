@@ -121,6 +121,23 @@ the fundamental sequences given by E, then F dominates every provably total func
 Π¹₁-CA₀ and "A_∞ is free" is not provable in Π¹₁-CA₀. Unconditional part: in the canonical
 embedding algebra F(n+3) > f(p_BO, n) (Qi's Corollary 3.7, via LU-A-T3).
 
+**LU-A-L4** — PROVED, 2026-12-09 (A-R07). *Proposition S.*
+For canonical p_γ with k ≥ 2 nodes and n = k + 2 rows, the pattern p_γ followed by the row
+(n−1, n, n+1, n+2)/1 is transient and its M is the pattern of ps(γ) extended by t′, where
+t′ = k if node k is a child of node k−1 and t′ = t_k otherwise. EXECUTED on 198 ordinals
+(tree size ≤ 7); in 178 the result is canonical and gives the rank.
+
+**LU-A-K3** — CALIBRATION, 2026-12-09 (A-R07).
+Dictionary at the boundary of level one, on canonical patterns: a row (a, n+1, n+2) at a
+node doubles the block from that node; S continues the last step; a limit row over S has
+rank the supremum of iterating S — ω from 2 (terms 3, 5, 17), ω·2 from ω+1
+(ω+2, ω+4, ω+16), ω^ω from ω² (ω³, ω⁵, …) — and from ω it is Qi's p_ep (first term ω^ω,
+EXECUTED; supremum ε₀ on Qi's Lemma 3.9 and announcement).
+
+**LU-A-Q8** — QUESTION, 2026-12-09 (A-R07).
+Is the rank of a forest listed out of canonical order (a smaller tree before a larger
+one) the ordinal sum with absorption? Needed for the later terms of p_ep.
+
 **LU-A-L3** — EXECUTED, 2026-12-09 (A-R06).
 On canonical patterns the order of ordinals is the lexicographic order of pattern
 sequences: γ < γ′ iff ps(γ) precedes ps(γ′), for all 1,205 ordinals of tree size ≤ 9.

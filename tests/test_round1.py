@@ -461,3 +461,30 @@ def test_where_the_named_patterns_leave_the_canonical_form():
     assert crit(BL.P_EPS0_FIG) == [0, 0, 0, 0, 0, 0, 5, 0] and BL.P_EPS0_FIG[0][-1][-3] == 7
     assert crit(BL.P_BO) == [0, 0, 0, 0, 0, 2, 0]            # a row moving the base cardinal
     assert set(crit(BL.P_INIT)) == {0} and max(len(r) for r in BL.P_INIT[0]) == 8
+
+
+# ---- Round 7, Track A ------------------------------------------------------------------
+def test_proposition_S_and_short_rows():
+    import short_rows as sr
+    import blp_rank as brk
+    res = sr.proposition_S(6)
+    assert res["mismatches"] == 0 and res["ordinals"] > 50
+    assert sr.S_continue((0, 1)) == (0, 1, 2) and sr.S_continue((0, 0)) == (0, 0, 0)
+    assert sr.S_continue((0, 1, 1)) == (0, 1, 1, 1) and sr.S_continue((0, 1, 0)) == (0, 1, 0, 0)
+    # canonical recognition
+    assert all(brk.decode_canonical(qp.blp_of(qp.ps(g))) == g for g in r1.universe(6))
+    assert brk.decode_canonical(BL.P_EP) is None
+    # one short row on p_omega: double the tree, double the child, deepen
+    memo = {}
+    p = qp.blp_of(qp.ps(r1.OMEGA))
+    rk = lambda q: brk.rank(q, [5000], memo, [])
+    assert rk(sr.with_rows(p, (3, 5, 6), 1)) == r1.power(r1.ONE, 2)                 # w*2
+    assert rk(sr.with_rows(p, (4, 5, 6), 1)) == r1.power(r1.nat(2))                 # w^2
+    assert rk(sr.with_rows(p, (3, 4, 5, 6), 1)) == r1.power(r1.OMEGA)               # w^w
+    # limit over S from the base 2: 3, 5, 17
+    p2 = qp.blp_of(qp.ps(r1.nat(2)))
+    q = sr.with_rows(p2, (3, 4, 5, 6), 1, (0, 1, 2, 5, 6, 7), 3)
+    assert [rk(BL.E(q, m)) for m in (0, 1, 2)] == [r1.nat(3), r1.nat(5), r1.nat(17)]
+    # p_ep is exactly "p_omega + S + limit row", and its first term is w^w
+    assert sr.with_rows(p, (3, 4, 5, 6), 1, (0, 1, 2, 5, 6, 7), 3) == BL.P_EP
+    assert rk(BL.E(BL.P_EP, 0)) == r1.power(r1.OMEGA)

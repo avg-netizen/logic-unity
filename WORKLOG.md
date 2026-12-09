@@ -274,3 +274,25 @@ Correction to round 5: the assignment "to be found" was already defined in the p
 was reading; I had skimmed that section.
 
 Checks: `pytest -q tests` — 37 passed.
+
+## 2026-12-09 — round 7, Track A (Claude Fable 5.2, continuation C0011-8e363b5e)
+
+Target: first entries of a level-two dictionary — the meaning of the rows that go beyond
+the canonical forests.
+
+Results (`tracks/A-reflection-algebra/notes/A-R07.md`):
+
+- Tool: `code/blp_rank.py`, Qi's rank with canonical patterns recognized directly.
+- PROVED, Proposition S: a canonical pattern followed by the short row
+  (n−1, n, n+1, n+2) has M equal to the pattern with one more node, placed relative to the
+  last node as the last node is to its predecessor. EXECUTED on 198 ordinals.
+- CALIBRATION (LU-A-K3): table of ranks of canonical patterns plus one short row
+  (doubling rows; S; inert rows; unresolved rows with critical point at a base cardinal);
+  limits over S: 3, 5, 17 → ω; ω+2, ω+4, ω+16 → ω·2; ω³, ω⁵ → ω^ω; and from ω (Qi's
+  p_ep) the first term ω^ω.
+- Reading: short rows are operators on notations; a limit row over one is the supremum
+  of iterating it; ε₀ is the limit of iterating "deepen".
+- Not resolved: later terms of p_ep (blocked by forests out of canonical order,
+  LU-A-Q8); rows with critical point at a base cardinal.
+
+Checks: `pytest -q tests` — 38 passed.

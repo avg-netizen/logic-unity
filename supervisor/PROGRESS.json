@@ -1,7 +1,7 @@
 {
-  "round_id": "C0010-74e683a9",
+  "round_id": "C0011-8e363b5e",
   "track": "A",
   "advance": true,
-  "summary": "Decisive literature: the ordinal assignment sought as LU-A-D5 is Qi's rank r(p) (his Def 4.10, section 4, previously only skimmed); he proves p_init has a rank under I2 and announces r(p_eps0)=epsilon_0 and r(p_BO)=psi(Omega_omega) without proof in print. Calibration: psi(Omega_omega)=|Pi^1_1-CA_0| is the order type of Carlson's R_2 core, so the two calculi agree at level one by proof (round 3) and at level two by announcement (LU-A-K2). Executed: lexicographic order of canonical notations equals ordinal order (1,205 ordinals); structural location of each named pattern's departure from canonical form; announced values not checkable by running the recursion. Conditional consequence LU-A-C4 (unprovability in Pi^1_1-CA_0) stated with its hypotheses.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R06.md"
+  "summary": "First entries of the level-two dictionary. Proposition S (proved; executed on 198 ordinals): a canonical pattern followed by the short row (n-1,n,n+1,n+2) has M equal to the pattern with one more node placed relative to the last node as that node is to its predecessor (child -> child, sibling -> sibling). Calibration table of canonical patterns plus one short row (block-doubling rows, S, inert rows; rows with critical point at a base cardinal unresolved). Limits over S computed: 3,5,17 -> omega; omega+2,omega+4,omega+16 -> omega*2; omega^3,omega^5 -> omega^omega; from omega this is Qi's p_ep with first term omega^omega, i.e. epsilon_0 arises as the limit of iterating 'deepen'.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R07.md"
 }

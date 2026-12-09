@@ -129,3 +129,10 @@ hierarchies, with the level raised on the application side by letting an embeddi
 the base cardinal — a collapse — and on the reflection side by adding Σ₂-elementarity.
 *To make it a theorem:* a level-two Theorem D (small cases first). *To break:* the
 announced value fails, or the orders disagree below it.
+
+**B5, addendum 2026-12-09 (A-R07).** The step past ε₀ on the application side is now
+concrete: one embedding with critical point at a node, sending that node to its child,
+iterated to its limit. On the reflection side ε₀ is the first ordinal α that is
+Σ₁-elementary in everything above it — the point where "deepening" has been closed off.
+Both descriptions say the same thing in their own terms (a fixed point of α ↦ ω^α); a
+level-two Theorem D would have to make that an identity of notations, starting here.
