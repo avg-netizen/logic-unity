@@ -432,3 +432,16 @@ def test_vectorized_orbit_scan_agrees():
     for k in (5, 9, 12):
         J, top = dc.brute(k)
         assert ds.brute_np(k) == (J, max(top, (1 << k) - 1))
+
+
+# ---- Round 5, Track C ------------------------------------------------------------------
+def test_triangular_interpretations_are_excluded():
+    import triangular as tr
+    assert tr.unitriangular(2, 0) == "unsat" and tr.unitriangular(2, 8) == "unsat"
+    assert tr.unitriangular(3, 1, timeout_s=60) == "unsat"
+    assert tr.triangular01_dim2(4) == ["unsat"]
+    assert tr.general_dim2_bounded(10, 1) == "unsat"
+    # sanity: without the odd step, additive weights (unitriangular, dimension 1) do work
+    sub = [r for r in rw.RULES if r != ("t>", "2>")]
+    assert tr.unitriangular(1, 0, rules=sub) == "sat"
+    assert tr.unitriangular(1, 0) == "unsat"

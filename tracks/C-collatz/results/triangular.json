@@ -1,0 +1,90 @@
+{
+ "what": "triangular interpretations of T, z3",
+ "strict_rule_order": [
+  "f>->>",
+  "t>->2>",
+  "f0->0f",
+  "f1->0t",
+  "f2->1f",
+  "t0->1t",
+  "t1->2f",
+  "t2->2t",
+  "<0-><t",
+  "<1-><ff",
+  "<2-><ft"
+ ],
+ "unitriangular_dim2_unbounded": [
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat"
+ ],
+ "unitriangular_dim3_unbounded": [
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat"
+ ],
+ "triangular_diag01_dim2_unbounded (set of answers over 128 diagonal patterns)": [
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ],
+  [
+   "unsat"
+  ]
+ ],
+ "general_dim2_entries_le_2": [
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat",
+  "unsat"
+ ]
+}

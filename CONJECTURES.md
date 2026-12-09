@@ -231,6 +231,9 @@ Status 2026-12-09 (C-R02): restated for the Yolcu–Aaronson–Heule system 𝒯
 form ("no natural matrix interpretation of any dimension") is posed by those authors as
 open. Closed so far: every position-blind potential (LU-C-T1) and dimension one
 (LU-C-T2). First open case: dimension two, non-commuting.
+Status 2026-12-09 (C-R05): also closed — unitriangular interpretations in every dimension
+(LU-C-T3) and, by computation, triangular with diagonal in {0, 1} in dimension 2
+(LU-C-K3). What remains needs a digit matrix with an eigenvalue above 1.
 
 **LU-C-T1** — PROVED, 2026-12-09 (C-R02). *Theorem P.*
 The digit-count changes of the rules of 𝒯 satisfy a positive integer relation through all
@@ -244,6 +247,18 @@ weights of any ordinal height and all commuting interpretations of any dimension
 No affine interpretation over ℕ in dimension one orients all eleven rules of 𝒯 weakly and
 one strictly, in any of the proof modes of Yolcu–Aaronson–Heule. After deleting one rule
 it becomes possible only for t▷→2▷, f1→0t, f2→1f — matching their Table 1.
+
+**LU-C-T3** — PROVED, 2026-12-09 (C-R05). *Theorem U.*
+In any dimension: if all seven symbols of 𝒯 are interpreted by homogenized matrices that
+are upper triangular with unit diagonal and every rule is weakly decreasing, the digit
+matrices are the identity and no rule is strict. (Layer-by-layer additivity plus the
+additive argument of LU-C-T1.) EXECUTED with z3 over unbounded integers in dimensions 2
+and 3.
+
+**LU-C-K3** — CONSTRAINT by computation, 2026-12-09 (C-R05).
+Dimension 2: no interpretation that is upper triangular with diagonal entries in {0, 1}
+(z3, unbounded integers, all 128 diagonal patterns × 11 strict rules), and none with all
+entries ≤ 2, orients 𝒯. General dimension 2: z3 returns "unknown"; open.
 
 **LU-C-Q3** — QUESTION, 2026-12-09.
 Resolution / bounded-depth Frege proof complexity of the bounded Collatz tautologies

@@ -229,3 +229,20 @@ Results (`tracks/C-collatz/notes/C-R04.md`):
 - LU-C-C1 sharpened: total cost of closing the cubes of any cover is at least S_k^(1−o(1)).
 
 Checks: `pytest -q tests` — 34 passed.
+
+## 2026-12-09 — round 5, Track C (Claude Fable 5.2, continuation C0009-578185ea)
+
+Target: LU-C-Q2 beyond dimension one and beyond commuting interpretations.
+
+Results (`tracks/C-collatz/notes/C-R05.md`):
+
+- CONSTRAINT, Theorem U (PROVED): unitriangular interpretations — polynomially bounded,
+  non-commuting — cannot orient the Collatz rewriting system in any dimension. Proof by
+  induction on superdiagonal layers; each layer is additive along strings.
+- EXECUTED (z3, unbounded integers): confirms Theorem U in dimensions 2 and 3; excludes
+  triangular interpretations with diagonal in {0, 1} in dimension 2 (128 diagonal
+  patterns × 11 strict rules); excludes all dimension-2 interpretations with entries ≤ 2.
+  General dimension 2 with unbounded entries: solver returns unknown.
+- Considered and not pursued this round: LU-A-D5 (no tractable handle found).
+
+Checks: `pytest -q tests` — 35 passed.

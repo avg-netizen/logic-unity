@@ -113,3 +113,11 @@ few cubes suffice if any violated assertion may be cited — but the cost of *cl
 cases, and the sieve wins because its cases close locally. That is the proof-complexity
 face of Track C's requirement Q3 ("checkable locally"): the same distinction between a
 certificate that exists and one that can be verified without running the orbit.
+
+**B3, addendum 2026-12-09 (C-R05).** A sharper form of the height/cost split for Collatz.
+The derivations of the rewriting system are (conjecturally) polynomially long, yet every
+polynomially bounded interpretation of the unitriangular kind is excluded in every
+dimension (Theorem U). So a termination proof by interpretations would have to assign
+exponentially large potentials to a process that is polynomially short: the certificate
+must be far larger than the thing it certifies. This is the same asymmetry as in bridge
+B2 (a late witness exists cheaply but costs more to verify than the whole sieve).

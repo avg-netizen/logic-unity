@@ -87,8 +87,14 @@ In the Yolcu–Aaronson–Heule rewriting system 𝒯 ([notes/C-R02.md](notes/C-
 - **Theorem L (PROVED / EXECUTED).** No dimension-one natural interpretation can be the
   first step of a proof, in any of the paper's proof modes. The obstruction is carried by
   the odd step t▷→2▷ and the rules f1→0t, f2→1f, in agreement with the paper's Table 1.
-- **Open:** dimension ≥ 2 with non-commuting matrices. The paper asks whether no natural
-  matrix interpretation exists at all; that is LU-C-Q2 in full.
+- **Theorem U (PROVED, round 5; [notes/C-R05.md](notes/C-R05.md)).** No interpretation by
+  upper triangular matrices with unit diagonal works, in any dimension: layer by layer the
+  entries add along a string and are forced to zero. These are the polynomially bounded,
+  non-commuting interpretations. In dimension 2 the wider triangular class with diagonal
+  0 or 1, and all interpretations with entries ≤ 2, are excluded by computation.
+- **Open:** dimension 2 in general; triangular with diagonal in {0, 1} in dimension ≥ 3;
+  all dimensions (the paper's question). What survives must have a digit matrix with an
+  eigenvalue above 1.
 
 ## Finding 6 (round 3): the sieve is the proof
 
@@ -163,7 +169,9 @@ DESC(k, J) measured with checked proofs; LU-C-C1 tested to k = 22 and sharpened.
    and the single late witness (one cube, cost about 6·2^k). Is cost monotone in lateness?
 2. **A lower bound on closing one cube with free low bits** in tree-like resolution: the
    first analytic target, now that it is clear this is where the content is.
-3. **LU-C-Q2, dimension 2** and **all dimensions**, as in round 2.
+3. **LU-C-Q2**: triangular with diagonal in {0, 1} in every dimension (block structure by
+   diagonal pattern, Theorem U inside blocks); then dimension 2 in general via spectral
+   data.
 4. C-Q1 and D1 as before.
 
 ## What would end the track

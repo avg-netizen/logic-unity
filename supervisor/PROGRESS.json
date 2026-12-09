@@ -1,7 +1,7 @@
 {
-  "round_id": "C0008-5ffe270a",
+  "round_id": "C0009-578185ea",
   "track": "C",
   "advance": true,
-  "summary": "Attack on LU-C-C1 (no resolution refutation of bounded Collatz shorter than the sieve): not falsified with CaDiCaL and Kissat to k=22 (5-12 conflicts per survivor, drifting toward the sieve's own 1-2; falsifier restated). Constraint LU-C-K1: survivor orbits do not coalesce (1.07 per distinct value, k=12..24), so sub-proof sharing saves only a constant. Constraint LU-C-K2: counting cases cannot prove the conjecture - exact minimum certified-cube covers are tiny (7 at k=11 vs 155 sieve leaves) - but closing a single late-witness cube costs ~6 conflicts per input, more than the whole sieve. Conjecture sharpened to total closing cost over any cube cover.",
-  "checkpoint": "tracks/C-collatz/notes/C-R04.md"
+  "summary": "Theorem U (proved): no interpretation of the Collatz rewriting system by upper unitriangular matrices - the polynomially bounded, non-commuting class - can orient it, in any dimension (layer-by-layer additivity reduces to the additive argument). Confirmed by z3 over unbounded integers in dimensions 2 and 3. By computation in dimension 2: triangular interpretations with diagonal in {0,1} (unbounded entries, all 128 diagonal patterns x 11 strict rules) and all interpretations with entries <= 2 are excluded; general dimension 2 remains open. What survives must have a digit matrix with an eigenvalue above 1.",
+  "checkpoint": "tracks/C-collatz/notes/C-R05.md"
 }
