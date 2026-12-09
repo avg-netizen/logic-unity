@@ -106,3 +106,10 @@ resolution-style refutations of DESC(k, J) track the sieve (6–12 conflicts per
 k = 8…20; no dependence on horizon or width), and the sieve tree is itself a refutation.
 The bridge now has a definite conjecture attached (LU-C-C1) and a family on which Track
 B's self-certification gap can be measured. *To break:* see the falsifier of LU-C-C1.
+
+**B2, addendum 2026-12-09 (C-R04).** The bridge's conjecture survived its first attack and
+changed shape. Proof size for the bounded Collatz statement is not a count of cases — a
+few cubes suffice if any violated assertion may be cited — but the cost of *closing*
+cases, and the sieve wins because its cases close locally. That is the proof-complexity
+face of Track C's requirement Q3 ("checkable locally"): the same distinction between a
+certificate that exists and one that can be verified without running the orbit.

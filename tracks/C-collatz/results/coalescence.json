@@ -1,0 +1,194 @@
+{
+ "what": "coalescence of survivor orbits",
+ "rows": [
+  {
+   "k": 8,
+   "survivors": 19,
+   "distinct_values_at_step_k": 19,
+   "survivors_per_distinct_value": 1.0,
+   "log2(distinct)/k": 0.531,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     15,
+     15
+    ],
+    "k+10": [
+     14,
+     14
+    ],
+    "k+20": [
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "k": 10,
+   "survivors": 64,
+   "distinct_values_at_step_k": 61,
+   "survivors_per_distinct_value": 1.049,
+   "log2(distinct)/k": 0.593,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     42,
+     41
+    ],
+    "k+10": [
+     31,
+     31
+    ],
+    "k+20": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "k": 12,
+   "survivors": 226,
+   "distinct_values_at_step_k": 211,
+   "survivors_per_distinct_value": 1.071,
+   "log2(distinct)/k": 0.643,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     133,
+     126
+    ],
+    "k+10": [
+     89,
+     85
+    ],
+    "k+20": [
+     42,
+     41
+    ]
+   }
+  },
+  {
+   "k": 14,
+   "survivors": 734,
+   "distinct_values_at_step_k": 687,
+   "survivors_per_distinct_value": 1.068,
+   "log2(distinct)/k": 0.673,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     464,
+     439
+    ],
+    "k+10": [
+     279,
+     264
+    ],
+    "k+20": [
+     149,
+     140
+    ]
+   }
+  },
+  {
+   "k": 16,
+   "survivors": 2114,
+   "distinct_values_at_step_k": 1984,
+   "survivors_per_distinct_value": 1.066,
+   "log2(distinct)/k": 0.685,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     1426,
+     1340
+    ],
+    "k+10": [
+     996,
+     931
+    ],
+    "k+20": [
+     502,
+     470
+    ]
+   }
+  },
+  {
+   "k": 18,
+   "survivors": 7495,
+   "distinct_values_at_step_k": 7026,
+   "survivors_per_distinct_value": 1.067,
+   "log2(distinct)/k": 0.71,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     5250,
+     4933
+    ],
+    "k+10": [
+     3443,
+     3249
+    ],
+    "k+20": [
+     1806,
+     1708
+    ]
+   }
+  },
+  {
+   "k": 20,
+   "survivors": 27328,
+   "distinct_values_at_step_k": 25644,
+   "survivors_per_distinct_value": 1.066,
+   "log2(distinct)/k": 0.732,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     17919,
+     16837
+    ],
+    "k+10": [
+     12428,
+     11699
+    ],
+    "k+20": [
+     5918,
+     5590
+    ]
+   }
+  },
+  {
+   "k": 22,
+   "survivors": 93222,
+   "distinct_values_at_step_k": 87491,
+   "survivors_per_distinct_value": 1.066,
+   "log2(distinct)/k": 0.746,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     55041,
+     51764
+    ],
+    "k+10": [
+     40225,
+     37871
+    ],
+    "k+20": [
+     22161,
+     20916
+    ]
+   }
+  },
+  {
+   "k": 24,
+   "survivors": 286581,
+   "distinct_values_at_step_k": 269145,
+   "survivors_per_distinct_value": 1.065,
+   "log2(distinct)/k": 0.752,
+   "later (still not dropped, distinct values)": {
+    "k+5": [
+     199643,
+     187732
+    ],
+    "k+10": [
+     148363,
+     139650
+    ],
+    "k+20": [
+     79093,
+     74571
+    ]
+   }
+  }
+ ]
+}

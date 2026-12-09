@@ -1,0 +1,113 @@
+{
+ "what": "least number of certified cubes covering [2, 2^k)",
+ "rows": [
+  {
+   "k": 3,
+   "J": 7,
+   "certified_cubes": 27,
+   "maximal_certified_cubes": 1,
+   "min_cover": 1,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 1.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 1,
+   "sieve_leaves_N_k": 4,
+   "survivors_S_k": 2
+  },
+  {
+   "k": 4,
+   "J": 7,
+   "certified_cubes": 73,
+   "maximal_certified_cubes": 5,
+   "min_cover": 2,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 2.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 0,
+   "sieve_leaves_N_k": 6,
+   "survivors_S_k": 3
+  },
+  {
+   "k": 5,
+   "J": 59,
+   "certified_cubes": 227,
+   "maximal_certified_cubes": 6,
+   "min_cover": 2,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 2.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 0,
+   "sieve_leaves_N_k": 9,
+   "survivors_S_k": 4
+  },
+  {
+   "k": 6,
+   "J": 59,
+   "certified_cubes": 689,
+   "maximal_certified_cubes": 8,
+   "min_cover": 3,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 3.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 0,
+   "sieve_leaves_N_k": 13,
+   "survivors_S_k": 8
+  },
+  {
+   "k": 7,
+   "J": 59,
+   "certified_cubes": 2062,
+   "maximal_certified_cubes": 33,
+   "min_cover": 4,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 4.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 0,
+   "sieve_leaves_N_k": 21,
+   "survivors_S_k": 13
+  },
+  {
+   "k": 8,
+   "J": 59,
+   "certified_cubes": 5769,
+   "maximal_certified_cubes": 72,
+   "min_cover": 8,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 8.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 0,
+   "sieve_leaves_N_k": 34,
+   "survivors_S_k": 19
+  },
+  {
+   "k": 9,
+   "J": 59,
+   "certified_cubes": 17049,
+   "maximal_certified_cubes": 241,
+   "min_cover": 11,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 10.5,
+   "cubes_in_optimum_that_fix_a_low_prefix": 1,
+   "sieve_leaves_N_k": 53,
+   "survivors_S_k": 38
+  },
+  {
+   "k": 10,
+   "J": 81,
+   "certified_cubes": 58513,
+   "maximal_certified_cubes": 20,
+   "min_cover": 3,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 3.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 0,
+   "sieve_leaves_N_k": 91,
+   "survivors_S_k": 64
+  },
+  {
+   "k": 11,
+   "J": 81,
+   "certified_cubes": 171807,
+   "maximal_certified_cubes": 254,
+   "min_cover": 7,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "lp_lower_bound": 7.0,
+   "cubes_in_optimum_that_fix_a_low_prefix": 0,
+   "sieve_leaves_N_k": 155,
+   "survivors_S_k": 128
+  }
+ ]
+}

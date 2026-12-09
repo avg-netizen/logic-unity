@@ -99,6 +99,16 @@ tree is itself a resolution refutation, most leaves closing by unit propagation 
 rest at a cost that grows slowly with k. Refutations of size about 10·S_k therefore exist
 and are checked. That nothing shorter exists in resolution is conjecture LU-C-C1.
 
+## Finding 7 (round 4): what a lower bound has to price
+
+Testing LU-C-C1 ([notes/C-R04.md](notes/C-R04.md)): with two solvers and k up to 22 the
+refutations keep 5 to 12 conflicts per survivor, drifting down toward the sieve's own
+one-to-two and not below. Survivor orbits hardly merge (1.07 per distinct value), so
+sharing sub-proofs cannot beat the sieve by more than a constant. And the number of cases
+is not the obstacle: a handful of cubes with a late witness step covers everything (7 at
+k = 11 against 155 sieve leaves) — but closing even one such cube costs about 6·2^k
+conflicts, more than the whole sieve. A lower bound must price the closing of a case.
+
 ## Requirements on a candidate
 
 - **Q1.** Uses unboundedly many low and high bits jointly (C-L1, C-L2).
@@ -146,14 +156,13 @@ and are checked. That nothing shorter exists in resolution is conjecture LU-C-C1
 ## Next steps
 
 (Done: Yolcu–Aaronson–Heule read; dimension 1 and position-blind potentials excluded;
-DESC(k, J) measured on a plain CNF with checked proofs.)
+DESC(k, J) measured with checked proofs; LU-C-C1 tested to k = 22 and sharpened.)
 
-1. **LU-C-C1**: try to break it — other solvers, added redundant constraints (the
-   3-adic residue of T^i(n), which the parity vector determines), symmetry — or support it
-   with a lower bound in a restricted system (tree-like resolution on this encoding;
-   regular resolution with input variables first).
-2. **Track B's D3 on this family**: cost of certifying "DESC(k, J) has no refutation of
-   size s".
+1. **LU-C-C1, sharpened form**: cost of closing a cube as a function of how late its
+   witness is — the intermediate covers between the sieve (early witnesses, many cubes)
+   and the single late witness (one cube, cost about 6·2^k). Is cost monotone in lateness?
+2. **A lower bound on closing one cube with free low bits** in tree-like resolution: the
+   first analytic target, now that it is clear this is where the content is.
 3. **LU-C-Q2, dimension 2** and **all dimensions**, as in round 2.
 4. C-Q1 and D1 as before.
 

@@ -1,0 +1,197 @@
+{
+ "what": "cost of refuting with a single late assertion",
+ "rows": [
+  {
+   "k": 4,
+   "J_late": 13,
+   "W": 8,
+   "survivors": 3,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 1819,
+    "conflicts": 266,
+    "seconds": 0.0,
+    "drat_trim_verified": true
+   },
+   "full_conflicts": 62,
+   "late_over_full": 4.3,
+   "late_conflicts_over_2^k": 16.625
+  },
+  {
+   "k": 5,
+   "J_late": 70,
+   "W": 14,
+   "survivors": 4,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 16747,
+    "conflicts": 840,
+    "seconds": 0.03,
+    "drat_trim_verified": true
+   },
+   "full_conflicts": 62,
+   "late_over_full": 13.5,
+   "late_conflicts_over_2^k": 26.25
+  },
+  {
+   "k": 6,
+   "J_late": 71,
+   "W": 14,
+   "survivors": 8,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 16985,
+    "conflicts": 1362,
+    "seconds": 0.05,
+    "drat_trim_verified": true
+   },
+   "full_conflicts": 110,
+   "late_over_full": 12.4,
+   "late_conflicts_over_2^k": 21.281
+  },
+  {
+   "k": 7,
+   "J_late": 75,
+   "W": 14,
+   "survivors": 13,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 17937,
+    "conflicts": 1605,
+    "seconds": 0.07,
+    "drat_trim_verified": true
+   },
+   "full_conflicts": 156,
+   "late_over_full": 10.3,
+   "late_conflicts_over_2^k": 12.539
+  },
+  {
+   "k": 8,
+   "J_late": 81,
+   "W": 14,
+   "survivors": 19,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 19365,
+    "conflicts": 1403,
+    "seconds": 0.09,
+    "drat_trim_verified": true
+   },
+   "full_conflicts": 203,
+   "late_over_full": 6.9,
+   "late_conflicts_over_2^k": 5.48
+  },
+  {
+   "k": 9,
+   "J_late": 91,
+   "W": 16,
+   "survivors": 38,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 24851,
+    "conflicts": 2519,
+    "seconds": 0.23,
+    "drat_trim_verified": null
+   },
+   "full_conflicts": 366,
+   "late_over_full": 6.9,
+   "late_conflicts_over_2^k": 4.92
+  },
+  {
+   "k": 10,
+   "J_late": 113,
+   "W": 18,
+   "survivors": 64,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 34689,
+    "conflicts": 5620,
+    "seconds": 0.9,
+    "drat_trim_verified": null
+   },
+   "full_conflicts": 603,
+   "late_over_full": 9.3,
+   "late_conflicts_over_2^k": 5.488
+  },
+  {
+   "k": 11,
+   "J_late": 115,
+   "W": 21,
+   "survivors": 128,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 41184,
+    "conflicts": 12271,
+    "seconds": 2.0,
+    "drat_trim_verified": null
+   },
+   "full_conflicts": 1164,
+   "late_over_full": 10.5,
+   "late_conflicts_over_2^k": 5.992
+  },
+  {
+   "k": 12,
+   "J_late": 150,
+   "W": 21,
+   "survivors": 226,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 53679,
+    "conflicts": 21843,
+    "seconds": 4.37,
+    "drat_trim_verified": null
+   },
+   "full_conflicts": 1500,
+   "late_over_full": 14.6,
+   "late_conflicts_over_2^k": 5.333
+  },
+  {
+   "k": 13,
+   "J_late": 165,
+   "W": 23,
+   "survivors": 367,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 64656,
+    "conflicts": 42449,
+    "seconds": 13.23,
+    "drat_trim_verified": null
+   },
+   "full_conflicts": 3795,
+   "late_over_full": 11.2,
+   "late_conflicts_over_2^k": 5.182
+  },
+  {
+   "k": 14,
+   "J_late": 174,
+   "W": 25,
+   "survivors": 734,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 74103,
+    "conflicts": 114287,
+    "seconds": 32.83,
+    "drat_trim_verified": null
+   },
+   "full_conflicts": 8125,
+   "late_over_full": 14.1,
+   "late_conflicts_over_2^k": 6.976
+  },
+  {
+   "k": 15,
+   "J_late": 194,
+   "W": 27,
+   "survivors": 1295,
+   "late": {
+    "status": "UNSAT",
+    "clauses": 89211,
+    "conflicts": 204665,
+    "seconds": 60.9,
+    "drat_trim_verified": null
+   },
+   "full_conflicts": 14275,
+   "late_over_full": 14.3,
+   "late_conflicts_over_2^k": 6.246
+  }
+ ]
+}

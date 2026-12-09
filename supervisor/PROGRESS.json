@@ -1,7 +1,7 @@
 {
-  "round_id": "C0007-ba50b17a",
+  "round_id": "C0008-5ffe270a",
   "track": "C",
   "advance": true,
-  "summary": "Bridge B2 / LU-C-Q3 calibrated. Plain CNF for the bounded Collatz statement DESC(k,J) (validated), CaDiCaL DRAT proofs verified by drat-trim (k<=12): 6-12 conflicts per sieve survivor for k=8..20, exponents 0.81 vs 0.87 per bit, unchanged under relaxed horizons J=10k,20k and safe widths. The sieve tree is itself a resolution refutation: leaves = 1+S_0+..+S_(k-1), most closed by unit propagation, shallow leaves at slowly growing cost. Conjecture LU-C-C1 (resolution size >= S_k^(1-o(1))) registered with a falsifier; no analytic lower bound found.",
-  "checkpoint": "tracks/C-collatz/notes/C-R03.md"
+  "summary": "Attack on LU-C-C1 (no resolution refutation of bounded Collatz shorter than the sieve): not falsified with CaDiCaL and Kissat to k=22 (5-12 conflicts per survivor, drifting toward the sieve's own 1-2; falsifier restated). Constraint LU-C-K1: survivor orbits do not coalesce (1.07 per distinct value, k=12..24), so sub-proof sharing saves only a constant. Constraint LU-C-K2: counting cases cannot prove the conjecture - exact minimum certified-cube covers are tiny (7 at k=11 vs 155 sieve leaves) - but closing a single late-witness cube costs ~6 conflicts per input, more than the whole sieve. Conjecture sharpened to total closing cost over any cube cover.",
+  "checkpoint": "tracks/C-collatz/notes/C-R04.md"
 }

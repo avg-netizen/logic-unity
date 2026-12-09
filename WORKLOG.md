@@ -210,3 +210,22 @@ Results (`tracks/C-collatz/notes/C-R03.md`):
 - No analytic lower bound found.
 
 Checks: `pytest -q tests` — 31 passed.
+
+## 2026-12-09 — round 4, Track C (Claude Fable 5.2, continuation C0008-5ffe270a)
+
+Target: attack conjecture LU-C-C1 (no resolution refutation shorter than the sieve).
+
+Results (`tracks/C-collatz/notes/C-R04.md`):
+
+- CALIBRATION: CaDiCaL and Kissat on the plain CNF to k = 22 (run stopped by hand there):
+  5–12 conflicts per survivor, ratio drifting down toward the sieve's own 1–2; fitted
+  exponents 0.72 / 0.81 against 0.88. Not falsified; falsifier restated as "fewer lemmas
+  than survivors".
+- CONSTRAINT LU-C-K1: survivor orbits hardly coalesce (1.07 per distinct value, k = 12…24).
+  A hypothesis of mine that coalescence explains sub-sieve growth was refuted by this.
+- CONSTRAINT LU-C-K2: exact minimum covers by certified cubes are tiny (7 at k = 11
+  against 155 sieve leaves), so case counting cannot prove the conjecture; and a single
+  late-witness refutation costs about 6 conflicts per input (k = 8…15), more than the sieve.
+- LU-C-C1 sharpened: total cost of closing the cubes of any cover is at least S_k^(1−o(1)).
+
+Checks: `pytest -q tests` — 34 passed.

@@ -406,3 +406,29 @@ def test_sieve_tree_size_and_leaves_are_refuted():
     J, W, ncl, rows = dl.leaf_costs(6)
     assert not any(sat for (_, _, _, sat, _) in rows)
     assert sum(1 for r in rows if r[2]) >= len(rows) // 2      # most leaves close by unit propagation
+
+
+# ---- Round 4, Track C ------------------------------------------------------------------
+def test_survivor_orbits_hardly_coalesce():
+    import coalescence as co
+    c = co.coalescence(12)
+    assert c[0] == (226, 211)                      # survivors at depth 12, distinct values of T^12
+    c = co.coalescence(14)
+    assert c[0][0] == 734 and 1.0 <= c[0][0] / c[0][1] < 1.1
+
+
+def test_certified_cube_cover_is_far_below_the_sieve():
+    import cube_cover as cc
+    r = cc.min_cover(7, time_limit=60)
+    assert r["min_cover"] == 4 and r["lp_lower_bound"] == 4.0
+    S = dc.survivors(7)
+    assert 1 + 1 + sum(S[j] for j in range(1, 7)) == 21      # sieve leaves at k = 7
+    r = cc.min_cover(5, time_limit=60)
+    assert r["min_cover"] == 2
+
+
+def test_vectorized_orbit_scan_agrees():
+    import desc_scale as ds
+    for k in (5, 9, 12):
+        J, top = dc.brute(k)
+        assert ds.brute_np(k) == (J, max(top, (1 << k) - 1))

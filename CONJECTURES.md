@@ -258,6 +258,25 @@ Every resolution refutation of the CNF of DESC(k, J) (encoding of `desc_cnf.py`,
 J ≥ J_k) has size at least S_k^(1−o(1)), S_k the number of sieve survivors mod 2^k
 (exponent 0.9499 per bit in the limit). *Falsifier:* refutations, found by any means,
 whose size grows with exponent clearly below the survivors' over k = 12…24.
+Status 2026-12-09 (C-R04): tested, not falsified. CaDiCaL and Kissat to k = 22: 5–12
+conflicts per survivor; fitted exponents over k = 14…22 are 0.72 and 0.81 against 0.88,
+the gap being a ratio drifting down toward the sieve's own 1–2 conflicts per survivor.
+*Falsifier restated:* a refutation with fewer lemmas than survivors. *Sharpened form:*
+every family of cubes covering [2, 2^k), each closed by a derivation of the falsity of
+one assertion, has total derivation size at least S_k^(1−o(1)).
+
+**LU-C-K1** — CONSTRAINT, 2026-12-09 (C-R04).
+Survivor orbits do not coalesce: among the n < 2^k not dropped within k steps there are
+1.065–1.071 survivors per distinct value of T^k(n) for k = 12…24 (EXECUTED), and the
+ratio persists at later steps. Sharing of sub-proofs between survivors saves at most a
+constant factor.
+
+**LU-C-K2** — CONSTRAINT, 2026-12-09 (C-R04).
+Counting cases cannot prove LU-C-C1. The least number of certified cubes (a subcube of
+the input bits with one step i at which every member is below its start) covering
+[2, 2^k) is 3, 4, 8, 11, 3, 7 for k = 6…11 (EXECUTED, exact), against 13…155 sieve leaves.
+The saving is illusory as proof size: refuting with a single late assertion costs about
+6 conflicts per input (EXECUTED, k = 8…15), more than the full sieve.
 
 **LU-C-D1** — DEFINITION seed, 2026-12-09.
 Two-tree reading: odd step = unique child in the base-3/2 tree, even step = parent in the
