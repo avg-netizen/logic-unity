@@ -99,3 +99,26 @@ Results (`tracks/A-reflection-algebra/notes/A-R03.md`):
   LU-A-Q6 (does the bound hold in any Dougherty–Jech algebra).
 
 Checks: `pytest -q tests` — 17 passed.
+
+## 2026-12-09 — round 2, Track B (Claude Fable 5.2, continuation C0003-25da64f9)
+
+Target: LU-B-Q1, the track's kill-test.
+
+Read in full: Pakhomov–Walsh, *Reflection ranks and ordinal analysis*, §§1 and 3 (arXiv
+1805.02095; text kept in `sources/`).
+
+Results (`tracks/B-finite-reflection/notes/B-R02.md`):
+
+- LITERATURE (read): one proof serves their Theorems 3.2, 3.4, 3.5; soundness is used
+  once, to absorb the true statement "the tail descends".
+- CONSTRAINT (anatomy): the class of that statement fixes the soundness needed. Bounding
+  proof length makes it Π₁, so Σ₁-soundness suffices.
+- PROVED, Theorem F: no descending recursive sequence, Σ₁-sound at the top, for the
+  Σ₁-reflection jump with elementary-length proofs. Constant case: a finite second
+  incompleteness theorem for that jump. Theorem F′: finite form of their 3.5.
+- CONSTRAINT LU-B-K1: for the consistency jump on bounded statements (Pudlák's setting)
+  the proof breaks at one step and assuming Pudlák's conjecture does not repair it.
+- Decision: the reflection-rank line of Track B (D1, R6) is PARKED. Live remainder: D3
+  and bridge B2, worked under Track C. LU-B-Q2 (total search problems) recorded.
+
+No new computations; `pytest -q tests` — 17 passed.

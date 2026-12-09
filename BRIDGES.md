@@ -66,3 +66,17 @@ exactly (Theorem D) and the fundamental sequences agree (Qi's Lemma 3.15, re-che
 "α ≤₁ β" and "a∗(b∗c) = (a∗b)∗(a∗c)" are, up to ε₀, two descriptions of one operation on
 finite forests. *To make it a theorem beyond ε₀:* LU-A-Q5. *To break:* general blps
 denote nothing beyond order 1.
+
+**B2, addendum 2026-12-09 (B-R02).** With the reflection-rank line of Track B parked,
+this bridge carries what is left of Track B's question: not "what is the rank of a proof
+system" but "how hard is it for a given system to prove a given family of true bounded
+statements, and to certify its own lower bounds on them". DESC_k is the family. Worked
+under Track C as LU-C-Q3.
+
+**B3, addendum 2026-12-09 (B-R02).** The height/cost split has a logical form. A
+well-founded reflection order needs the relation to transmit the soundness the proof
+consumes. Π¹₁-reflection does (height: ordinals). Σ₁-reflection at bounded length does
+(witness size: provably total functions). Consistency of bounded statements does not:
+there is nothing to transmit, because a coNP statement has no witness. "Cost at height ω"
+is exactly the case with nothing to carry down the chain — which is why LU-X-C1's second
+parameter cannot be obtained by miniaturizing the first.

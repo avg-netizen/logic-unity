@@ -119,10 +119,40 @@ In the infinite case reflection order is well-founded on Π¹₁-sound theories 
 merely consistent ones. What is the finite counterpart of Π¹₁-soundness: a class of proof
 systems, or of statements, on which a finite reflection order has no infinite descending
 chains?
+Status 2026-12-09 (B-R02): ANSWERED. It is Σ₁-soundness, for the Σ₁-reflection jump at
+bounded proof length (LU-B-T1). For the consistency jump on bounded statements there is
+no counterpart by this route (LU-B-K1).
+
+**LU-B-T1** — PROVED, 2026-12-09 (B-R02). *Theorem F.*
+With J(S) = S + RFN_Σ₁(S) and rfn*_S(n) the Σ₁ sentence "S proves no false Σ₁ sentence by
+a proof of length ≤ n": there are no recursive sequence (Tₓ) of r.e. extensions of EA and
+no c such that T₀ is Σ₁-sound and every Tₓ has a proof of length ≤ (x+n+c)^c of
+rfn*_J(Tₓ₊₁)(n) for all n. Same for any elementary bound. Constant case: no Σ₁-sound T has
+elementary-length proofs of rfn*_J(T)(n).
+By Pakhomov–Walsh's method; no novelty claimed.
+
+**LU-B-T2** — PROVED, 2026-12-09 (B-R02). *Theorem F′.*
+No recursive sequence of r.e. extensions of EA with T₀ consistent for which EA proves that
+each Tₓ has polynomial-length proofs of Con_{Tₓ₊₁+Con(Tₓ₊₁)}(n). Constant case: Pudlák's
+conjecture for a given T cannot fail provably in EA.
+
+**LU-B-K1** — CONSTRAINT, 2026-12-09 (B-R02).
+The Pakhomov–Walsh no-descent proof does not transfer to the finite consistency order
+(short proofs of Con_{S+Con(S)}(n)). It fails at the step that absorbs the true Π₁
+statement "the tail descends": the order relation certifies only consistency of the lower
+theory, and the step needs Σ₁-soundness. Assuming irreflexivity (Pudlák's conjecture)
+does not repair it. Consequence: the reflection-rank line of Track B is PARKED.
+
+**LU-B-Q2** — QUESTION, 2026-12-09 (B-R02). Recorded, not scheduled.
+Is there a reflection order on classes of total NP search problems (via the ∀Σᵇ₁
+consequences of bounded arithmetic theories) that is well-founded by the argument of
+Theorem F?
 
 **LU-B-D1, D2, D3** — DEFINITIONS (candidates), 2026-12-09.
 Reflection ladder; definitional rank; self-certification gap. Statements and standing in
 the Track B programme. D3 has a round-1 pilot (B-R01).
+Status 2026-12-09 (B-R02): D1 PARKED (LU-B-K1); D2 not pursued; D3 live, next test on the
+bounded Collatz tautologies (bridge B2).
 
 **LU-B-F1** — FINDING, 2026-12-09.
 Finite reflection has two regimes. Below Frege the jump P ↦ P + RFN(P) is strict (Garlík;

@@ -1,5 +1,13 @@
 # Track B — finite reflection
 
+> **Status after round 2 (2026-12-09): the reflection-rank line is parked.** The kill-test
+> LU-B-Q1 was run ([notes/B-R02.md](notes/B-R02.md)). A finite counterpart of
+> Pakhomov–Walsh's theorem exists (Theorem F) but only for Σ₁-reflection, where it is the
+> classical analysis at bounded proof length; for coNP statements the proof breaks at one
+> step and is not repaired by assuming Pudlák's conjecture. What stays live is candidate
+> D3 and bridge B2 (worked under Track C). The text below is kept as the record of the
+> programme, with the round-2 findings added.
+
 ## The problem
 
 In the infinite setting the lineage has a working measure of how much a theory can say
@@ -93,7 +101,37 @@ are hard for P" and is close to the Pich–Santhanam line and to non-automatabil
 registered so that it can be compared with the Reinhardt–Alexander proof, not because it
 is new.
 
+## Finding 3 (round 2): where a finite rank exists and where it does not
+
+Pakhomov–Walsh's no-descent proof uses soundness once: the top theory must be consistent
+with the true statement that the tail of the sequence still descends. The class of that
+statement fixes the soundness needed.
+
+| Sequences | "the tail descends" is | Soundness needed | Result |
+|---|---|---|---|
+| sets of theories | Σ¹₁ | Π¹₁ | Pakhomov–Walsh 3.2 |
+| r.e., proofs of any length | Π₂ | Π₃ | 3.4; false one level down (3.8) |
+| r.e., descent provable in the base | — | consistency | 3.5; finite form: Theorem F′ |
+| r.e., proofs of bounded length | Π₁ | Σ₁ | **Theorem F** |
+
+- **Theorem F** (PROVED). With J(S) = S + RFN_Σ₁(S): no recursive sequence of r.e.
+  extensions of EA, Σ₁-sound at the top, in which each theory has polynomial-length (or
+  elementary-length) proofs of the finite Σ₁-reflection statements of J of the next.
+  Constant sequence: a finite second incompleteness theorem for the Σ₁ jump.
+- **The coNP regime.** For K(S) = S + Con(S) and short proofs of Con_K(S)(n), the same
+  proof delivers only *consistency* of the lower theory, and consistency does not absorb a
+  true Π₁ statement. Strengthening the jump gives Theorem F (no coNP content); making
+  descent provable gives Theorem F′ (already covered by the infinite theorem); assuming
+  Pudlák's conjecture does not help.
+
+So requirement R6 below has an answer — the soundness class is Σ₁-soundness — and the
+answer shows the rank lives where truth is carried by witnesses. A coNP statement has
+none.
+
 ## Requirements on a candidate rank
+
+(Kept for the record. R6 is answered by Finding 3; R2 and R3 cannot be met in the coNP
+regime by the Pakhomov–Walsh route.)
 
 - **R1. Monotone** under polynomial simulation.
 - **R2. Jump.** Strictly raised by some operator J with a logical meaning, and J must not
@@ -104,36 +142,30 @@ is new.
   depend on the proof system and on global coherence of the formula.
 - **R5. Says why.** The Paper 19 lesson: a rank that is just "least size of a proof" under
   another name is a reduction, not leverage.
-- **R6. A soundness class.** In the infinite case descending chains exist for consistency
-  (Π₁-reflection) and disappear for Π¹₁-reflection. A finite rank needs the finite
-  counterpart of "Π¹₁-sound". This is question B-Q1 and may be the real content.
+- **R6. A soundness class.** Answered: Σ₁-soundness, with the Σ₁-reflection jump.
 
 ## Candidates
 
-- **D1. Reflection ladder.** ρ(F) = least k such that F has short refutations in J^k(Res),
-  with J(P) = P + RFN(P). Meets R1–R3 by construction below Frege; collapses above it.
-  Useful as the calibration scaffold, not as the answer.
-- **D2. Definitional rank.** The number, or nesting depth, of extension definitions a
-  short refutation needs. This is "definition invention" made a quantity; it is where EF
-  differs from resolution. Unknown whether it is natural; unknown how to bound it below.
-- **D3. Self-certification gap.** g_P(F) = (least size of a P-proof that F has no P-proof
-  shorter than its shortest one) / (that shortest size). Exponential for resolution by
-  Garlík; conjecturally large for every P. Meets R4 and R5; R1 is unclear.
+- **D1. Reflection ladder.** PARKED (round 2). Below Frege it remains a correct
+  description of known separations; it is not a route to a rank above.
+- **D2. Definitional rank.** Not pursued. No test was found that would distinguish it from
+  proof size.
+- **D3. Self-certification gap.** LIVE. g_P(F) = (least size of a P-proof that F has no
+  P-proof shorter than its shortest one) / (that shortest size). A statement about one
+  system, needing no order between systems; exponential for resolution by Garlík. Its
+  next test is on a concrete family: the bounded Collatz tautologies (bridge B2).
 
 ## Next steps
 
-1. **Read** Garlík 2019 and Atserias–Bonet 2004 in full; replace the second-hand
-   statements above; get the exact encodings.
-2. **D1 calibration**: where does Res(k) sit on the ladder — is RFN(Res(k)) short in
-   Res(k+1), and hard in Res(k)? (Literature first: Garlík's later work on Res(k).)
-3. **B-Q1**: write the Pakhomov–Walsh no-descent argument with every use of Π¹₁-soundness
-   marked, and ask what each use becomes at finite scale.
-4. **D2 pilot**: least number of extension variables for small pigeonhole instances
-   against least resolution length, with the encoder from round 1.
-5. Compare B-C1 with the Reinhardt–Alexander proof in `logic-lineages` step by step.
+1. **Bridge B2 / LU-C-Q3** (under Track C): proof complexity of DESC_k with a plain CNF
+   encoding and proof logging. This is where Track B's question now has a family attached.
+2. **LU-B-Q2** (recorded, not scheduled): the surviving regime at polynomial scale is
+   total search problems. Is there a reflection order on TFNP classes, well-founded by the
+   argument of Theorem F with bounded-arithmetic witnessing in place of Σ₁-soundness?
+3. Reading still owed if D3 is taken further: Garlík 2019 and Atserias–Bonet 2004 in full.
 
-## What would end the track
+## What would reopen the rank line
 
-If B-Q1 has no finite counterpart (every candidate soundness class admits descending
-chains for trivial reasons) then "finite reflection rank" is the wrong shape of object and
-the track should say so and stop at the dictionary.
+A proof that short proofs of Con_K(S)(n) in T yield more than the consistency of K(S) —
+some finite form of soundness for S that T's proofs transmit. Or a different jump on
+proof systems for which "descends" is a statement the lower system can itself prove.

@@ -1,0 +1,1906 @@
+                                                     REFLECTION RANKS AND ORDINAL ANALYSIS
+
+                                                                    FEDOR PAKHOMOV AND JAMES WALSH
+
+
+
+
+arXiv:1805.02095v2 [math.LO] 19 Oct 2019
+                                                    Abstract. It is well-known that natural axiomatic theories are well-ordered
+                                                    by consistency strength. However, it is possible to construct descending chains
+                                                    of artiﬁcial theories with respect to consistency strength. We provide an ex-
+                                                    planation of this well-orderedness phenomenon by studying a coarsening of
+                                                    the consistency strength order, namely, the Π11 reﬂection strength order. We
+                                                    prove that there are no descending sequences of Π11 sound extensions of ACA0
+                                                    in this ordering. Accordingly, we can attach a rank in this order, which we
+                                                    call reﬂection rank, to any Π11 sound extension of ACA0 . We prove that for
+                                                    any Π11 sound theory T extending ACA`      0 , the reﬂection rank of T equals the
+                                                    proof-theoretic ordinal of T . We also prove that the proof-theoretic ordinal of
+                                                    α iterated Π11 reﬂection is εα . Finally, we use our results to provide straightfor-
+                                                    ward well-foundedness proofs of ordinal notation systems based on reﬂection
+                                                    principles.
+
+
+
+
+                                                                                  1. Introduction
+                                               It is a well-known empirical phenomenon that natural axiomatic theories are
+                                           well-ordered1 according to many popular metrics of proof-theoretic strength, such
+                                           as consistency strength. This phenomenon is manifest in ordinal analysis, a re-
+                                           search program wherein recursive ordinals are assigned to theories to measure their
+                                           proof-theoretic strength. However, these metrics of proof-theoretic strength do not
+                                           well-order axiomatic theories in general. For instance, there are descending chains
+                                           of sound theories, each of which proves the consistency of the next. However, all
+                                           such examples of ill-foundedness make use of unnatural, artificial theories. Without
+                                           a mathematical definition of “natural,” it is unclear how to provide a general math-
+                                           ematical explanation of the apparent well-orderedness of the hierarchy of natural
+                                           theories.
+                                               In this paper we introduce a metric of proof-theoretic strength and prove that it
+                                           is immune to these pathological instances of ill-foundedness. Recall that a theory
+                                           T is Π11 sound just in case every Π11 theorem of T is true. The Π11 soundness of T
+                                           is expressible in the language of second-order arithmetic by a formula RFNΠ11 pT q.
+                                           The formula RFNΠ11 pT q is also known as the uniform Π11 reflection principle for T .
+                                           Definition 1.1. For theories T and U in the language of second-order arithmetic
+                                           we say that T ăΠ11 U if U proves the Π11 soundness of T .
+                                              This metric of proof-theoretic strength is coarser than consistency strength, but,
+                                           as we noted, it is also more robust. In practice, when one shows that U proves the
+                                           consistency of T , one often also establishes the stronger fact that U proves the Π11
+                                           soundness of T . Our first main theorem is the following.
+                                               Thanks to Lev Beklemishev and Antonio Montalbán for helpful discussion and to an anonymous
+                                           referee for many useful comments and suggestions.
+                                               The ﬁrst author is supported in part by Young Russian Mathematics award.
+                                               1
+                                                 Of course, by well-ordered here we mean pre-well-ordered.
+                                                                                             1
+2                         FEDOR PAKHOMOV AND JAMES WALSH
+
+
+Theorem 1.2. The restriction of ăΠ11 to the Π11 -sound extensions of ACA0 is well-
+founded.
+   Accordingly, we can attach a well-founded rank—reflection rank—to Π11 sound
+extensions of ACA0 in the ăΠ11 ordering.
+Definition 1.3. The reflection rank of T is the rank of T in the ordering ăΠ11
+restricted to Π11 sound extensions of ACA0 . We write |T |ACA0 to denote the reflection
+rank of T .
+   What is the connection between the reflection rank of T and the Π11 proof-
+theoretic ordinal of T ? Recall that the Π11 proof-theoretic ordinal |T |WO of a theory
+T is the supremum of the order-types of T -provably well-founded primitive recursive
+linear orders. We will show that the reflection ranks and proof-theoretic ordinals
+of theories are closely connected. Recall that ACA`   0 is axiomatized over ACA0 by
+the statement “for every X, the ω th jump of X exists.”
+Theorem 1.4. For any Π11 -sound extension T of ACA`
+                                                  0 , |T |ACA0 “ |T |WO .
+
+    In general, if |T |ACA0 “ α then |T |WO ě εα . We provide examples of theories
+such that |T |ACA0 “ α and |T |WO ą εα . Nevertheless for many theories T with
+|T |ACA0 “ α we have |T |WO “ εα .
+    To prove these results, we extend techniques from the proof theory of iterated
+reflection principles to the second-order context. In particular, we focus on iterated
+                                                                            1
+Π11 reflection. Roughly speaking, the theories RΠ   α
+                                                      1 pT q of α-iterated Π1 -reflection
+                                                      1
+over T are defined as follows
+                   0
+                  RΠ 1 pT q :“ T
+                      1
+                                     ď           ` β
+                   α
+                                                           ˘
+                  RΠ 1 pT q :“ T `         RFNΠ11 RΠ 1 pT q  for α ą 0.
+                     1                                1
+                                     βăα
+
+The formalization of this definition in arithmetic requires some additional efforts;
+see §2 for details.
+   Iterated reflection principles have been used previously to calculate proof-theoretic
+ordinals. For instance, Schmerl [22] used iterated reflection principles to establish
+bounds on provable arithmetical transfinite induction principles for fragments of PA.
+Beklemishev [2] has also calculated proof-theoretic ordinals of subsystems of PA via
+iterated reflection. These results differ from ours in two important ways. First,
+these results concern only theories in the language of first-order arithmetic, and
+hence do not engender calculations of Π11 proof-theoretic ordinals. Second, these
+results are notation-dependent, i.e., they involve the calculation of proof-theoretic
+ordinals modulo the choice of a particular (natural) ordinal notation system. We
+are concerned with Π11 reflection. Hence, in light of Theorem 1.2, we are able to
+calculate proof-theoretic ordinals in a manner that is not sensitive to the choice of
+a particular ordinal notation system.
+Theorem 1.5. Let α be an ordinal notation system with the order type |α| “ α.
+       α                           α
+Then |RΠ 1 pACA0 q|ACA 0 “ α and |RΠ1 pACA0 q|WO “ εα .
+          1                              1
+
+   It is possible to prove Theorem 1.4 and Theorem 1.5 by formalizing infinitary
+derivations in ACA0 and appealing to cut-elimination, and in an early draft of
+this paper we did just that. Lev Beklemishev suggested that it might be possible
+to prove these results with methods from the proof theory of iterated reflection
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                           3
+
+
+principles, namely conservation theorems in the style of Schmerl [22]. Though
+these methods have become quite polished for studying subsystems of first-order
+arithmetic, they have not yet been extended to Π11 ordinal analysis. Thus, we devote
+a section of the paper to developing these techniques in the context of second-order
+arithmetic. We thank Lev for encouraging us to pursue this approach. Our main
+result in this respect is the following conservation theorem, where Π11 pΠ03 q denotes
+the complexity class consisting of formulas of the form @X F where F P Π03 .
+              α               1   0                      εα
+Theorem 1.6. RΠ 1 pACA0 q is Π1 pΠ3 q conservative over R 1      pRCA0 q.
+                    1                                    Π pΠ0 q
+                                                               1   3
+
+   To prove this result, we establish connections between Π11 reflection over second-
+order theories and reflection over arithmetical theories with free set variables.
+   Finally, we demonstrate that Theorem 1.2 could be used for straightforward well-
+foundedness proofs for certain ordinal notation systems. A recent development in
+ordinal analysis is the use of ordinal notation systems that are based on reflection
+principles. Roughly, the elements of such notation systems are reflection principles
+and they are ordered by proof-theoretic strength. Such notation systems have been
+extensively studied since Beklemishev [3] endorsed their use as an approach to the
+canonicity problem for ordinal notations. See [12] for a survey of such notation
+systems. We prove the well-foundedness of Beklemishev’s reflection notation sys-
+tem for ε0 using the well-foundedness of the ăΠ11 -order. Previously, Beklemishev
+proved the well-foundedness of this system by constructing the isomorphism with
+Cantor’s ordinal notation system for ε0 . We expect that our techniques—or ex-
+tensions thereof—could be used to prove the well-foundedness of ordinal notation
+systems for stronger axiomatic theories.
+   Here is our plan for the rest of the paper. In §2 we fix our notation and introduce
+some key definitions. In §3 we present our technique for showing that certain classes
+of theories are well-founded (or nearly well-founded) according to various notions of
+proof-theoretic strength. Our first application of this technique establishes Theorem
+1.2. In §3 we prove various conservation results that connect iterated reflection
+principles with transfinite induction. The theorems in §3 extend results of Schmerl
+from first-order theories to pseudo Π11 theories, i.e., to theories axiomatized by
+formulas with at most free set variables, and to second-order theories. We conclude
+with a proof of Theorem 1.6. In §4 we establish connections between the reflection
+ranks and proof-theoretic ordinals of theories, including proofs of Theorem 1.4 and
+Theorem 1.5. In §5 we show how to use our results to prove the well-foundedness of
+ordinal notation systems based on reflection principles. In §6 we present an explicit
+example by proving the well-foundedness of Beklemishev’s notation system for ε0 .
+
+                          2. Definitions and notation
+   In this section we describe and justify our choice of meta-theory. We then fix
+some notation and present some key definitions. Finally, we describe a proof-
+technique that we will use repeatedly throughout the paper, namely, Schmerl’s
+technique of reflexive induction.
+2.1. Treatment of theories. Recall that EA is a finitely axiomatizable theory
+in the language of arithmetic with the exponential function, i.e., in the signature
+p0, 1, `, ˆ, 2x, ďq. EA is characterized by the standard recursive axioms for addi-
+tion, multiplication, and exponentiation as well as the induction schema for ∆0
+formulas. Note that by ∆0 formulas we mean ∆0 formulas in the language with
+4                       FEDOR PAKHOMOV AND JAMES WALSH
+
+
+exponentiation. EA is strong enough to facilitate typical approaches to arithmeti-
+zation of syntax. Moreover, EA proves its own Σ1 completeness.
+    We will also be interested in EA` . EA` is a theory in the language of EA. EA`
+extends EA by the additional axiom “superexponentiation is total.” By superex-
+                                                                             x
+ponentiation, we mean the function 2xx where 2x0 “ x and 2xy`1 “ 22y . EA` is the
+weakest extension of EA in which the cut-elimination theorem is provable. Indeed,
+the cut-elimination theorem is equivalent to the totality of superexponentiation
+over EA. See [4] for details on EA and EA` ; see also [15] for details on EA and EA`
+in a slightly different formalism without an explicit symbol for exponentiation. We
+will use EA` as a meta-theory for proving many of our results.
+    In this paper we will examine theories in three different languages. First the
+language of first-order arithmetic, i.e., the language of EA. Second the language of
+first-order arithmetic extended with one additional free set variable X; we also call
+this the pseudo-Π11 language. And finally the language of second-order arithmetic.
+The language of first-order arithmetic of course is a sublanguage of the other two
+languages. And we consider the pseudo-Π11 language to be a sublanguage of the
+language of second-order arithmetic by identifying each pseudo-Π11 sentence F with
+the second-order sentence @X F.
+    In the first-order context we are interested in the standard arithmetical com-
+plexity classes Πn and Σn . We write Π8 to denote the class of all arithmetical
+formulas. We write Π0n to denote the class of formulas that are just like Πn formu-
+las except that their formulas (potentially) contain a free set variable X. Formulas
+in the complexity class Π0n cannot have set quantifiers, and so contain only free set
+variables. Of course, the class Σ0n is defined dually to the class Π0n . We write Π08
+to denote the class of boldface arithmetical formulas, i.e., the class of arithmetical
+formulas (potentially) with a free set variable.
+    In the second-order context we are mostly interested in the standard analyt-
+ical complexity classes Π11 and Σ11 . However, we will also use other complexity
+classes. Suppose C Ă L2 is one of the following classes of formulas: Π0m or Σ0m ,
+for m ě 1. Then we denote by Π1n pCq the class of all the formulas of the form
+@X1 DX2 . . . QXn F, where F P C. We define Σ1n pCq dually.
+    For a first-order theory T , we use T pXq to denote the pseudo Π11 pendant of T .
+For example, the theory PApXq contains (i) the axioms of PA and (ii) induction
+axioms for all formulas in the language, including those with free set variables. The
+theories EApXq, EA` pXq, and IΣ1 pXq are defined analogously, i.e., their induction
+axioms are extended to include formulas with the free set variable X.
+    Formulas in any of the three languages we are working with can naturally be
+identified with words in a suitable finite alphabet, which, in turn, are naturally one-
+to-one encoded by numbers. Accordingly, we can fix a Gödel numbering of these
+languages. We denote the Gödel number of an expression τ by xτ y. Many natural
+syntactic relations (x is a logical axiom, z the result of applying Modus Ponens to
+x and y, x encodes a Πn formula, etc.) are elementary definable and their simplest
+properties can be verified within EA. We also fix a one-to-one elementary coding
+of finite sequences of natural numbers. xx1 , ..., xn y denotes the code of a sequence
+x1 , ..., xn and, for any fixed n, is an elementary function of x1 , ..., xn .
+    We are concerned with recursively enumerable theories. Officially, a theory T is
+a Σ1 formula Ax T pxq that is understood as a formula defining the (Gödel numbers
+of) axioms of T in the standard model of arithmetic, i.e., the set of axioms of T
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                            5
+
+
+is tϕ : N ( Ax T pϕqu. Thus, we are considering theories intensionally, via their
+axioms, rather than as deductively closed sets of formulas.
+   Since our base theory EA is fairly weak, we have to be careful with our choice
+of formalizations of proof predicates. Namely, we want our provability predicate
+to be Σ1 . And due to this we can’t use the straightforwardly defined predicates
+PrfNatT px, yq: x is a Hilbert-style proof of y, where all axioms are either axioms
+of first-order logic or axioms of T . The predicates PrfNatT px, yq are equivalent to
+@b Σ1 -formulas over EA (@b Σ1 -formulas are the formulas starting with a bounded
+universal quantifier followed by Σ1 -formula). However, EA is too weak to equiv-
+alently transform @b Σ1 -formulas to Σ1 -formulas; for this one needs the collection
+scheme BΣ1 , which isn’t provable in EA. We note that this doesn’t affect most
+natural theories T , in particular, for any T with ∆0 formula Ax T , the predicate
+PrfNatT px, yq is equivalent to a Σ1 formula over EA.
+   Nevertheless, to avoid this issue, we work with proof predicates that are forced to
+be Σ1 in EA, which are sometimes called smooth proof predicates. In the definition
+of the smooth proof predicate, a “proof” is a pair consisting of an actual Hilbert
+style proof and a uniform bound for witnesses to the facts that axioms in the proof
+indeed are axioms. We simply write Prf T px, yq to formalize that x is a “smooth
+proof” of y in theory T . The predicates Prf T px, yq are ∆0 -formulas. The predicate
+PrT pyq is shorthand for DxPrf T px, yq. We use the predicate ConpT q as shorthand
+for PrT pKq, where we fix K to be some contradictory sentence.
+   The closed term 1 ` 1 ` ... ` 1 (n times) is the numeral of n and is denoted n.
+We often omit the bar when no confusion can occur. We also often omit the corner
+quotes from Gödel numbers when no confusion can occur. For instance, we can
+encode the notion of a formula ϕ being provable in a theory T , by saying that there
+is a T -proof (a sequence subject to certain constraints) the last element of which
+is the numeral of the Gödel number of ϕ. However, instead of writing PrT pxϕyq to
+say that ϕ is provable we simply write PrT pϕq.
+   Suppose T and U are recursively enumerable theories in the same language. We
+write T Ď U if T is a subtheory  ` of U ; we can formalize
+                                                     ˘      the claim that T Ď U in
+arithmetic with the formula @ϕ PrT pϕq Ñ PrU pϕq . We write T ” U if T Ě U and
+U Ě T . For a class C of sentences of the language of T we write T ĎC U if the set of
+C-theorems of T is a subset of C-theorems ` of U; this could ˘be naturally formalized
+in arithmetic with the formula @ϕ P C PrT pϕq Ñ PrU pϕq . We write T ”C U if
+T ĎC U and U ĎC T .
+   We will be interested in partial truth-definitions for various classes of formulas
+for which we could prove Tarski’s bi-conditionals. For a class C of formulas we call
+a formula TrC pxq a partial truth definition for C over a theory T , if TrC pxq is from
+the class C and
+                    T $ ϕp~xq Ø TrC pϕp~xqq, for all ϕp~xq from C.
+Moreover, we will work only with truth definitions such that the above property is
+provable in EA.
+   In the book by Hájek and Pudlák [15, §I.1(d)] there is a construction of partial
+truth definitions for classes Πn and Σn , n ě 1, over IΣ1 . However, we will use a
+sharper construction of partial truth definitions for classes Πn and Σn , n ě 1, over
+EA which could be found in [9, Appendix A]. And we will use truth definitions
+for classes Πn and Σn , n ě 1, over EApXq that as well were constructed in [9,
+Appendix A].
+6                       FEDOR PAKHOMOV AND JAMES WALSH
+
+
+    In the case of second-order arithmetic there are partial truth definitions for
+classes Π1n pΠ0m q, Σ1n pΣ0m q, Σ1n pΠ0m q, and Π1n pΣ0m q, where m ě 1, over RCA0 . One
+could easily construct this partial truth definitions from the partial truth definitions
+for classes Πn and Σn over EApXq. However, over ACA0 it is possible to construct
+partial truth definitions for the classes Π1n and Σ1n , n ě 1. Let Σ11 be the class of
+Σ11 -formulas with a set parameter X. It is easy to construct partial truth definitions
+for classes Π1n and Σ1n , n ě 1, from a partial truth definition for Σ11 . Simpson [24,
+Lemma V.1.4] proves that for each Σ11 formula ϕpXq there exists a ∆00 formula
+θpx, yq such that
+                            `                                               ˘
+             ACA0 $ @X ϕpXq Ø pDf : N Ñ Nq @m θϕ pX æ m, f æ mq .
+Here X æ m is the natural number encoding the finite set X X t0, . . . , m ´ 1u and
+f æ m is the code of the finite sequence xf p0q, . . . , f pm ´ 1qy. From Simpson’s proof
+it is easy to extract a Kalmar elementary algorithm for constructing the formula
+θϕ from a formula ϕ. And by the same argument as Simpson we show that the
+Σ11 -formula pDf : N Ñ Nq @m TrΠ01 pθx pX æ m, f æ mqq is a partial truth definition
+TrΣ11 pX, xq for the class Σ11 over ACA0 .
+
+2.2. Ordinal notations. There are many ways of treating ordinal notations in
+arithmetic. We choose one specific method that will be suitable when we work in
+the theory EA` (and its extensions). Our results will be valid for other natural
+choices of treatment of ordinal notations, but some of the proofs would have to be
+tweaked slightly.
+   Often we will use ordinal notation systems within formal theories that couldn’t
+prove (or even express) the well-foundedness of the notation systems. Also, most
+of our results are intensional in nature and don’t require the notation system to
+be well-founded from an external point of view. Due to this, our definition of an
+ordinal notation system does not require it to be well-founded.
+   Officially, an ordinal notation α is a tuple xϕpxq, ψpx, yq, p, ny where ϕ, ψ P ∆0 ,
+ϕpnq is true according to TrΣ1 , and p is an EA proof of the fact that on the set
+tx | ϕpxqu the order
+                                           def
+                                 x ăα y ðñ ψpx, yq
+is a strict linear order. More formally p is an EA proof of the conjunction of the
+following sentences:
+                 `                                                ˘
+     (1) @x,`y, z ϕpxq ^ ϕpyq ^
+                              ˘ ϕpzq ^ ψpx, yq ^ ψpy, zq Ñ ψpx, zq (Transitivity);
+     (2) @x ϕpxq
+               ´ Ñ ψpx, xq (Irreflexivity);
+                                       `                  ˘ `                    ˘¯
+     (3) @x, y ϕpxq ^ ϕpyq ^ x ‰ y Ñ ψpx, yq ^ ψpy, xq _ ψpy, xq ^ ψpx, yq
+         (Antisymmetry).
+  We now define a partial order ă on the set of all notation systems. Any tuples
+α “ xϕ, ψ, p, ny and α1 “ xϕ1 , ψ 1 , p1 , ny are ă-incomparable if either ϕ ‰ ϕ1 , or
+ψ ‰ ψ 1 , or p ‰ p1 .` If α, β are
+                               ˘ of the form
+                                         `     α “ xϕ,
+                                                    ˘ ψ, p, ny and β “ xϕ, ψ, p, my, we
+put α ă β if TrΣ1 ψpn, mq but TrΣ1 ψpm, nq .
+  Clearly the relation ă and the property of being an ordinal notation system are
+expressible by Σ1 -formulas. In EA` we could expand the language by a definable
+superexponentiation function 2xy . Since the superexponentiation function is EA`
+provably monotone, by a standard technique one could show that EA` proves in-
+duction for the class ∆0 p2xy q of formulas with bounded quantifiers in the expanded
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                              7
+
+
+language. It is easy to show that over EA` the truth of ∆0 -formulas according to
+the Σ1 -truth predicate could be expressed by a ∆0 p2xy q formula. Thus, the order
+ă and the property of being an ordinal notation system are expressible by ∆0 p2xy q
+formulas, which allows us to reason about them in EA` is a straightforward manner.
+    Let us show that EA` proves that ă is a disjoint union of linear orders. First
+we note that the theory EA` proves the Π2 soundness of EA (i.e. RFNΠ2 pEAq, see
+section below). And we note that for any α “ xϕpxq, ψpx, yq, p, ny the conclusion
+of p (conjunction of sentences (1)–(3)) is EA-provably equivalent to a Π1 sentence.
+Hence for any notation system α “ xϕpxq, ψpx, yq, p, ny the theory EA` proves that
+the corresponding conjunction of sentences (1)–(3) is true. Using this we easily
+prove in EA` that ă is a linear ordering, when restricted to the tuples that share
+the same first three components.
+    For an ordinal notation α the value of |α| is either an ordinal or 8. If the lower
+cone ptβ | β ă αu, ăq is well-founded, then |α| is the ordinal isomorphic to the
+well-ordering ptβ | β ă αu, ăq. Otherwise, |α| “ 8. In other words, |α| is the
+well-founded rank of α in the ă-order.
+    An alternative (more standard) approach to treating ordinal notations in arith-
+metic is to fix an elementary ordinal notation up to some ordinal α. This is a fixed
+linear order L “ pDL , ăL q, where both DL Ď N and ăL Ď N ˆ N are given by ∆0
+formulas such that (i) L is provably linear in EA, (ii) L is well-founded, and (iii)
+the order type of L is α. It has been empirically observed that the ordinal notation
+systems that arise in ordinal analysis results in proof theory are of this kind; see,
+e.g., [21]. Note that from any L of this sort we could easily form an ordinal notation
+(in our sense) α such that there is a Kalmar elementary isomorphism f between L
+and ptβ | β ă αu, ăq; moreover, the latter is provable in EA` .
+    Further we will work with ordinal notation systems that are given by some
+combinatorially defined system of terms and order on them. The standard example
+of such a system is the Cantor ordinal notation system up to ε0 . For the notations
+that we will consider it will be always possible to formalize in EA the definition
+and proof that the order is linear. Thus, as described above, we will be able to
+form an ordinal notation α such that there will be a natural isomorphism between
+ptβ | β ă αu, ăq and the initial combinatorially defined ordinal notation system. We
+will make transitions from combinatorial definitions of notation systems to ordinal
+notation systems in our sense without any further comments.
+    Moreover, we will use expressions like ω α and εα , where α is some ordinal nota-
+tion system. Let us consider a notation system α “ xϕpxq, ψpx, yq, p, ny and define
+the notation system ω α “ xϕ1 pxq, ψ 1 px, yq, p1 , n1 y. We want the order ăωα to be the
+order on the terms ω a1 ` . . . ` ω ak , where a1 ľα . . . ľα ak . And the order ăωα
+is defined as the usual order on Cantor normal forms, where we compare ai by the
+order ăα . By arithmetizing this definition of ăωα we get ϕ1 , ψ 1 , and p1 . We put n1
+to be the number encoding the term ω n . Note that, according to this definition, α
+and ω α are ă-incomparable. However, if α ă β, then ω α ă ω β .
+    The definition of the notation system εα is similar to that of ω α . The system of
+terms for εα consists of nested Cantor normal forms built up from 0 and elements
+εa , for a P dompăα q. The comparission of nested Cantor normal forms is defined
+in the standard fashion, where we compare elements εa and εb as a ăα b.
+2.3. Reflection principles. Suppose C is some class of formulas in one of the
+languages that we consider and T is a theory in the same language. The uniform
+8                        FEDOR PAKHOMOV AND JAMES WALSH
+
+
+C reflection principle RFNC pT q over T is the schema
+                                  `                   ˘
+                               @~x PrT pϕp~xqq Ñ ϕp~xq
+for all ϕ P C, where ~x are free number variables and ϕp~xq contains no other variables.
+   In those cases for which we have a truth-definition for C in T the scheme RFNC pT q
+can be axiomatized by the single sentence
+                                      `                 ˘
+                                @ϕ P C PrT pϕq Ñ TrC pϕq .
+   Given an ordinal notation system ă, we informally define the operation RC¨ p¨q
+of iterated C reflection along ă as follows.
+                     RC0 pT q :“ T
+                                      ď
+                    RCα pT q :“ T `         RFNC RCβ pT q for α ą 0.
+                                                `        ˘
+                                      βăα
+
+   More formally, we appeal to Gödel’s fixed point lemma in EA. We fix a formula
+RFN-InstC pU, xq, where U and x are first-order variables, that formalizes the fact
+that x is an instance of the scheme RFNC pU q. We now want to define a Σ1 formula
+AxRCα pT q pxq (note that α, T , and x are arguments of the formula) that defines the
+set of axioms of the theories RCα pT q. We define the formula as a fixed point:
+             EA $ Ax RCα pT q pxq Ø Ax T pxq _ Dβ ă α RFN-InstC pRCβ pT q, xqq ,
+                                   `                                          ˘
+
+note that when we substitute RCβ pT q in RFN-InstC we actually substitute (the Gödel
+number of) Ax Rβ pT q .
+                  C
+   Beklemishev introduced this approach to defining progressions of iterated re-
+flection in [1]; the reader can find a more modern version of this approach in [8].
+It is easy to prove that this definition of progressions of iterated reflection pro-
+vides a unique (up to EA provable deductive equivalence) definition of the theories
+RFNα C pT q.
+
+2.4. Reflexive induction. We often employ Schmerl’s technique of reflexive in-
+duction. Reflexive induction is a way of simulating large amounts of transfinite
+induction in weak theories. The technique is facilitated by the following theorem;
+we include the proof of the theorem, which is very short.
+Theorem 2.1 (Schmerl). Let T be a recursively axiomatized theory (in one of the
+languages that we consider) that contains EA. Suppose
+                              ´    `           ˘      ¯
+                      T $ @α PrT @β ă α ϕpβq Ñ ϕpαq .
+
+Then T $ @α ϕpαq.2
+                          ´    `          ˘      ¯
+Proof. Suppose that T $ @α PrT @β ă α ϕpβq Ñ ϕpαq . We infer that
+                              `           ˘
+                     T $ @αPrT @β ă α ϕpβq Ñ @α ϕpαq,
+whence it follows that
+                                   `       ˘
+                            T $ PrT @α ϕpαq Ñ @α ϕpαq.
+Löb’s theorem then yields T $ @α ϕpαq.                                                  ❑
+   2Schmerl proved this result over the base theory PRA. Beklemishev [2] weakened the base
+theory to EA.
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                            9
+
+
+   Accordingly,
+         ´        to prove claims of the¯ form T $ @α ϕpαq, we often prove that
+              `               ˘
+T $ @α PrT @β ă α ϕpβq Ñ ϕpαq and infer the desired claim by Schmerl’s
+                                                                 `            ˘
+Theorem. While working inside T , we refer to the assumption PrT @β ă α ϕpβq
+as the reflexive induction hypothesis.
+
+             3. Well-foundedness and reflection principles
+   In this section we develop a technique for showing that certain orders on ax-
+iomatic theories exhibit a well-foundeness like properties. The coarsest order that
+we will consider is Π11 reflection order for which we will prove that its restriction
+to Π11 sound theories is well-founded. For weaker reflection and consistency orders
+we will prove only some well-foundedness like properties. Also we note that the
+same technique is used in [11, Theorem 3.2] to prove certain facts about axiomatic
+theories of truth and in [18, Theorem 1.1] to prove a recursion-theoretic result
+concerning the hyper-degrees.
+   Our technique is inspired by H. Friedman’s [13] proof of the following result
+originally due to Steel [27]; recall that ďT denotes Turing reducibility.
+Theorem 3.1. Let P Ă R2 be arithmetic. Then there is no sequence pxn qnăω of
+reals such that for every n, both xn ěT x1n`1 and also xn`1 is the unique real y
+such that P pxn , yq.
+   Friedman and Steel were not directly investigating the well-foundedness of ax-
+iomatic systems, but rather an analogous phenomenon from recursion theory, namely,
+the well-foundedness of natural Turing degrees under Turing reducibility. The
+adaptability of Friedman’s proof arguably strengthens the analogy between these
+phenomena.
+   In this section we study both first and second order theories. The first theory
+that we treat with our technique is ACA0 , a subsystem of second-order arithmetic
+that has been widely studied in reverse mathematics. ACA0 is arithmetically con-
+servative over PA. We then turn to other applications of our technique. We consider
+RCA0 , another subsystem of second-order arithmetic and familiar base theory from
+reverse mathematics. RCA0 is conservative over IΣ1 . We then turn to first-order
+theories, and we study elementary arithmetic EA as our object theory.
+3.1. Π11 -Reflection. In this subsection we examine the ordering ăΠ11 on r.e. ex-
+tensions of ACA0 , where
+                                     def
+                          T ăΠ11 U ðñ U $ RFNΠ11 pT q.
+We will show that there are no infinite ăΠ11 descending sequences of Π11 sound
+extensions of ACA0 . We recall that, provably in ACA0 , a theory T is Π11 sound if
+and only if T is consistent with any true Σ11 statement.
+Theorem 3.2. pACA0 q The restriction of the order ăΠ11 to Π11 -sound r.e. exten-
+sions of ACA0 is well-founded.
+Proof. In order to prove the result in ACA0 we show the inconsistency of the the-
+ory ACA0 plus the following statement DS, which says that there is a descending
+sequence of Π11 sound extensions of ACA0 in the ăΠ11 ordering:
+ DS :“ DE : xTi | i P NypRFNΠ11 pT0 q ^ @x PrTx pRFNΠ11 pTx`1 qq ^ @xpTx Ě ACA0 qq
+10                      FEDOR PAKHOMOV AND JAMES WALSH
+
+
+Note that E : xTi | i P Ny is understood to mean that E is a set encoding a sequence
+xT0 , T1 , T2 , . . .y of r.e. theories.
+   If we prove that ACA0 ` DS proves its own consistency, then the inconsistency
+of ACA0 ` DS follows from Gödel’s second incompleteness theorem. We reason in
+ACA0 ` DS to to prove consistency of ACA0 ` DS.
+   Let E : xTi | i P Ny be a sequence of theories witnessing the truth of DS. Let us
+consider the sentence F
+      DU : xSi | i P NypS0 “ T1 ^ @x PrSx pRFNΠ11 pSx`1 qq ^ @xpSx Ě ACA0 qq.
+The sentence F is true since we could take xTi`1 : i P Ny as U . It is easy to observe
+that F is Σ11 .
+  From RFNΠ11 pT0 q we get that T0 is consistent with any true Σ11 statement. Thus,
+we infer that
+                                   ConpT0 ` Fq.
+                             `           ˘
+Now using the fact that PrT0 RFNΠ11 pT1 q and that T0 Ě ACA0 we conclude,
+                            ConpACA0 ` RFNΠ11 pT1 q ` Fq.
+But it is easy to see that RFNΠ11 pT1 q ` F implies DS in ACA0 . In particular, we may
+take xT1 , T2 , ...y as our new witness to DS. Thus, we conclude that ConpACA0 `
+DSq.                                                                                ❑
+   We now observe that a similar result holds over RCA0 . To do so, we consider
+formulas from the complexity class Π11 pΠ03 q (see §2.4). It is easy to see that the
+proof of Theorem 3.3 remains valid if we replace the theory ACA0 with RCA0 , the
+complexity class Π11 with Π11 pΠ03 q, and the complexity class Σ11 with Σ11 pΠ02 q. Thus,
+we also infer the following.
+Theorem 3.3. pRCA0 q The restriction of the order ăΠ11 pΠ03 q to Π11 pΠ03 q-sound r.e.
+extensions of RCA0 theories is well-founded.
+3.2. Π3 soundness. In this subsection we study the complexity of descending se-
+quences of r.e. theories with respect to Π3 soundness. We recall that (provably
+in EA) a theory T is Π3 sound just in case T is 2-consistent, i.e., just in case T is
+consistent with any true Π2 sentence.
+Theorem 3.4. There is no recursively enumerable sequence pTn qnăω of r.e. exten-
+sions of EA such that T0 is Π3 sound and such that for every n, Tn $ RFNΠ3 pTn`1 q.
+Proof. If the theorem fails, then the following sentence is true,
+                                  ´                     `             ˘¯
+           DS :“ De : xTi | i P Ny RFNΠ3 pT0 q ^ @x PrTx RFNΠ3 pTx`1 q
+where De : xTi : i P Ny is understood to mean that e is an index for a Turing
+machine enumerating the sequence xT0 , T1 , ...y.
+    We show that EA ` DS proves its own consistency, whence, by Gödel’s second
+incompleteness theorem, EA ` DS is inconsistent and hence DS is false.
+    Work in EA ` DS. Since DS is true, it has some witness e : xTi | i P Ny. We now
+consider the sequence e1 that results from omitting T0 from e. More formally, we
+consider the sequence e1 : xTi1 | i P Ny, which is numerated by the Turing functional
+te1 u : x ÞÑ teupx ` 1q. That is, for each i, Ti1 “ Ti`1 .
+    From DS we infer that for all x, Tx`1 $ RFNΠ3 pTx`2 q. Thus, for every x,
+                 1
+Tx1 $ RFNΠ3 pTx`1   q by the definition of e1 .
+                   REFLECTION RANKS AND ORDINAL ANALYSIS                          11
+
+
+  From the first conjunct of DS we infer that RFNΠ3 pT0 q. That is, T0 is consistent
+with any Π2 truth. Thus, we infer that
+                                                 1
+                                       `              ˘
+                          T0 ` @x PrTx1 RFNΠ3 pTx`1  q
+is consistent.
+    On the other hand, from DS we infer that T0 proves the Π3 soundness of T01 . So
+it is consistent that e1 witnesses DS.                                            ❑
+
+3.3. Consistency. In this subsection we provide a new proof of a theorem inde-
+pendently due to H. Friedman, Smorynski, and Solovay (see [17, 26]). Before stating
+the theorem we recall that, EA proves the equivalence of, the consistency sentences
+ConpT q and the Π1 -reflection principle RFNΠ1 pT q.
+Theorem 3.5. There is no recursively enumerable sequence pTn qnăω` of r.e. exten-
+                                                                            ˘
+sions of EA such that T0 is consistent and such that EA $ @x PrTx ConpTx`1 q .
+Proof. Suppose, toward a contradiction, that there is a recursively enumerable se-
+quence pTn qnăω of r.e. extensions of EA such that T0 is consistent and such that
+                                          `          ˘
+                            EA $ @x PrTx ConpTx`1 q .
+Since EA is sound, we also infer that for every n, Tn $ ConpTn`1 q. Thus the
+following sentence is true.
+                       ´             `                    ˘        `          ˘¯
+DS :“ De : xTi | i P Ny ConpT0 q^PrEA @x PrTx pConpTx`1 qq ^@x PrTx ConpTx`1 q
+
+where De : xTi : i P Ny is understood to mean that e is an index for a Turing
+machine enumerating the sequence xT0 , T1 , ...y.
+   We show that EA ` DS proves its own consistency, whence, by Gödel’s second
+incompleteness theorem, EA ` DS is inconsistent and hence DS is false.
+   Work in EA ` DS. Since DS is true, it has some witness e : xTi | i P Ny.
+We consider the sequence e1 : xTi1 | i P Ny that results from dropping T0 from
+the sequence produced by e. More formally, we consider the sequence e1 which is
+numerated by the Turing functional te1 u : x ÞÑ teupx ` 1q.
+Claim. e1 is provably a witness to DS in T0 .
+   To see that e1 provably witnesses the third conjunct of DS in T0 , we reason as
+follows.
+           EA $@x PrTx`1 ConpTx`2 q by DS.
+                             1
+           EA $@x PrTx1 ConpTx`1 q since Tx1 “ Tx`1 by definition of e1 .
+                              1
+            T0 $@x PrTx1 ConpTx`1 q since T0 extends EA.
+   To see that e1 provably witnesses the second conjunct of DS in T0 , we reason as
+follows.
+                             1
+          EA $@x PrTx1 ConpTx`1 q as above.
+                                   1
+                  `                    ˘
+          EA $PrEA @x PrTx1 ConpTx`1  q by the Σ1 completeness of EA.
+                                   1
+                  `                    ˘
+          T0 $PrEA @x PrTx1 ConpTx`1  q since T0 extends EA.
+   We now show that e1 provably witnesses the first conjunct of DS in T0 . From
+the first conjunct of DS we infer that ConpT0 q. It follows that T0 is Π1 sound. We
+12                      FEDOR PAKHOMOV AND JAMES WALSH
+
+
+reason as follows.
+                        T0 $ ConpT1 q by DS.
+                        T0 $ ConpT01 q since provably T01 “ T1 .
+We then infer that ConpT01 q by the Π1 soundness of T0 . So e1 is provably a witness
+to DS in a consistent theory. Therefore EA ` DS is consistent.                    ❑
+Remark 3.6. Note that we just proved the non-existence of EA-provably descending
+r.e. sequences. Without the condition of EA provability such descending sequences
+do exist. H. Friedman, Smorynski, and Solovay independently proved that there is
+a recursive sequence xT0 , T1 , ...y of consistent extensions of EA such that for all n,
+Tn $ ConpTn`1 q, answering a question of Gaifman; see [26] for details.
+3.4. Π2 soundness. We now know that there are no recursive descending se-
+quences of Π3 sound theories with respect to the Π3 reflection order, but there are
+recursive descending sequences of consistent theories with respect to consistency
+strength. In this subsection we treat the remaining case, namely, Π2 soundness.
+We prove that there is an infinite sequences xT0 , T1 , ...y of Π2 sound extensions of
+EA such that for all n, Tn $ RFNΠ2 pTn`1 q. In this sense, Theorem 3.4 is best
+possible.
+   In the section, for technical reasons it will be useful for us to impose some natural
+conditions on our proof predicate. We make sure that any proof in our proof system
+has only one conclusion, whence
+                               ´`                              ˘         ¯
+               EA $ @x, y1 , y2 Prf T px, y1 q ^ Prf T px, y2 q Ñ y1 “ y2 .
+Moreover, we arrange the proof system so that indices for statements are less than
+or equal to the indices for their proofs, i.e.,
+(1)                        EA $ @x, ypPrf T px, yq Ñ y ď xq.
+Note that the conclusions of the theorems in our paper are not sensitive to the choice
+of proof predicate as long as the resulting provability predicates are EA-provably
+equivalent. And it is easy to see that even if our initial choice of Prf T px, ϕq didn’t
+satisfied the mentioned conditions, it is easy to modify it to satisfy the conditions,
+while preserving the provability predicate PrT pϕq up to EA-provable equivalence.
+   Before proving the theorem we make a few more remarks preliminary remarks.
+We use the symbol ´ to denote the truncated subtraction function, i.e., n ´ m “
+n ´ m if n ą m and 0 otherwise. We remind the reader that, provably in EA, a
+theory is Σ1 sound if and only if it is Π2 sound. We also pause to make the following
+remark, which will invoke in the proof of the theorem.
+Remark 3.7. For any Π2 sound extension T of EA, the theory T ` RFNΠ2 pT q
+is Π2 sound. This is actually an instance Gödel’s second incompleteness theorem
+that is applied to 1-provability rather than the ordinary provability. Recall that
+1-provability predicate 1-PrT pϕq for a theory T is
+                                 `                      ˘
+(2)                      Dψ P Σ2 TrΣ2 pψq ^ PrT pψ Ñ ϕq .
+The consistency notion that corresponds to 1-provability is precisely Π2 -soundness:
+                             `                                ˘
+(3)                EA $ @ϕ      1-PrT p ϕq Ø RFNΠ2 pT ` ϕq .
+It is easy to see that 1-provability predicate for a theory T satisfies the usual Hilbrt-
+Bernays-Löb derivability conditions. Thus Gödel’s second incompleteness theorem
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                           13
+
+
+for it states that if a theory T Ě EA is Π2 -sound, then RFNΠ2 pT q is not 1-provable
+in T . And the latter is equivalent to Π2 -soundness of T ` RFNΠ2 pT q.
+  We are now ready for the proof of the theorem.
+Theorem 3.8. There is a recursive sequence pϕn qnăω of Π2 -sound sentences such
+that, for each n, EA ` ϕn $ RFNΠ2 pEA ` ϕn`1 q.
+Proof. For each n P N, we define the sentence ϕn as follows:
+                        ´                                    ` p´n     ˘¯
+       ϕn :“ Dψ P Σ1 Dp Prf IΣ2 pp, ψq ^ TrueΣ1 pψq ^ RFNΠ2 RΠ  2
+                                                                   pEAq
+That is, ϕn expresses “IΣ2 proves a false Σ1 sentence via a proof p, and Π2 reflection
+for EA can be iterated up to p ´ n.”
+   The motivation for picking that individual formula is as follows: To find a de-
+scending sequence, we will iterate Π2 reflection up to some non-standard number.
+So we need to make sure that our formula forces a certain number to be non-
+standard but without implying any false Π2 sentences. The way we do that is by
+saying that IΣ2 proves a false Σ1 sentence. This has (we will show) no false Π2
+consequences. However, (the code of) any proof witnessing a failure of Σ1 sound-
+ness in IΣ2 must be non-standard. We find our descending sequence by iterating
+Π2 reflection up to this non-standard number.
+   Now the formal details start. We need to check that ϕn is Π2 sound for each n,
+and that EA ` ϕn $ RFNΠ2 pEA ` ϕn1 q.
+Claim. EA ` ϕn is Π2 sound for each n.
+  The first thing to note is that
+                                          ` x       ˘
+(4)                         IΣ2 $ @x RFNΠ2 RΠ 2
+                                                pEAq ,
+                                                                                 ` x       ˘
+where the IΣ2 -proof is the induction on x. Recall that IΣ2 ” IΠ2 and @x RFNΠ2 RΠ    2
+                                                                                       pEAq
+is a Π2 -formula, hence IΣ2 could formalize the necessary induction. Also it is known
+that IΣ2 Ě IΣ1 ” EA ` RFNΠ3 pEAq and that
+                     EA ` RFNΠ3 pEAq $ ψ Ñ RFNΠ2 pEA ` ψq,
+for any Π2 -formula ψ. This allows us to verify the base and step of the induction
+in IΣ2 .
+   The second thing to note is that, since Π2 reflection is provably equivalent (in
+EA) to Σ1 reflection, it follows that:
+                                           `                           ˘
+(5)        IΣ2 ` RFNΠ2 pIΣ2 q $ Dψ P Σ1 Dp Prf IΣ2 pp, ψq ^ TrueΣ1 pψq
+   Putting these two observations together, we infer that, for each standard n P N,
+(6) IΣ2 ` RFNΠ2 pIΣ2 q $ Dψ P Σ1 Dp Prf IΣ2 pp, ψq ^ TrueΣ1 pψq ^ RFNp´n
+                                     `                                           ˘
+                                                                         Π2 pEAq
+
+which is just to say that for each standard n P N, IΣ2 ` RFNΠ2 pIΣ2 q $ ϕn . Thus,
+to see that EA ` ϕn is Π2 sound, it suffices to observe that IΣ2 ` RFNΠ2 pIΣ2 q is
+Π2 sound. The latter claim follows immediately from Remark 3.7.
+   Before checking that EA`ϕn $ RFNΠ2 pEA`ϕn`1 q, we will establish the following
+lemma:
+Lemma 3.9. For all standard n P N,
+                         ´`                                ˘       ¯
+         EA $ @p@ψ P Σ1 Prf IΣ2 pp, ψq ^         TrueΣ1 pψq Ñ p ą n .
+14                      FEDOR PAKHOMOV AND JAMES WALSH
+
+
+Proof. The first thing to note is that (by the Σ1 soundness of IΣ2 and the Σ1
+completeness of EA) for any ψ P Σ1 , if IΣ2 $ ψ then also EA $ ψ. Now, for any
+standard p P N, EA can check whether p constitutes an IΣ2 proof of a Σ1 sentence
+ψ, and if p does constitute such a proof, then EA will prove ψ as well. That is, for
+each standard p P N:
+                                   ´                         ¯
+                    EA $ @ψ P Σ1 Prf IΣ2 pp, ψq Ñ TrueΣ1 pψq
+It follows that for each standard n P N:
+                                      ´                         ¯
+                  EA $ @p ď n@ψ P Σ1 Prf IΣ2 pp, ψq Ñ TrueΣ1 pψq
+Whence for each standard n P N:
+                           ´`                               ˘        ¯
+            EA $ @p@ψ P Σ1 Prf IΣ2 pp, ψq ^       TrueΣ1 pψq Ñ p ą n
+This completes the proof of the lemma.                                              ❑
+     With the lemma on board, we are now ready to verify the following claim:
+Claim. For each n P N,
+                          EA ` ϕn $ RFNΠ2 pEA ` ϕn`1 q.
+   Let’s fix an n P N and reason in EA ` ϕn :
+                                                                                  p´n
+   According to ϕn , there is an IΣ2 proof p of a false Σ1 sentence ψ and RFNΠ2 pRΠ 2
+                                                                                      pEAqq
+is Π2 -sound. From Lemma 3.9 we infer that p ą n. It follows that p´n ą 0, whence
+p ´ n “ pp ´ pn ` 1qq ` 1. Hence
+             p´n          pp´pn`1qq`1                        ` p´pn`1q      ˘
+(7)        RΠ 2
+                 pEAq ” RΠ2            pEAq ” EA ` RFNΠ2 RΠ2            pEAq .
+Thus                        ´          ` p´pn`1q     ˘¯
+                       RFNΠ2 EA ` RFNΠ2 RΠ2      pEAq
+Since Prf IΣ2 pp, ψq is a true Σ1 sentence and ψ is a false Σ1 sentence we infer that
+                 ´                                           ` p´pn`1q      ˘¯
+       RFNΠ2 EA ` Prf IΣ2 pp, ψq ` TrueΣ1 pψq ` RFNΠ2 RΠ2              pEAq
+
+Which straightforwardly implies RFNΠ2 pEA ` ϕn`1 q. This completes the proof of
+the theorem.                                                                 ❑
+Question 3.10. In Theorem 3.4 and Theorem 3.8 we studied how strong reflection
+principles should be to guarantee that there are no recursive descending sequences
+in the corresponding reflection order. It is natural to ask how this result could be
+generalized to higher Turing degrees.
+   Let n be a natural number. For which m is there a sequence xTi | i P Ny recursive
+in 0pnq such that all Ti are Πm sound extensions of EA and Ti $ RFNΠm pTi`1 q, for
+all i? The same question for Σm ?
+
+                   4. Iterated reflection and conservation
+   In this section we prove a number of conservation theorems relating iterated
+reflection and transfinite induction. These results are inspired by the following
+theorem, which is often known as Schmerl’s formula [22]. For an ordinal notation
+system α, ωnα is the result of n-applications of ω-exponentiation (see §2.2), starting
+                                      α
+with α, i.e., ω0α “ α and ωn`1
+                            α
+                                 “ ω ωn .
+                      REFLECTION RANKS AND ORDINAL ANALYSIS                                15
+
+
+Theorem 4.1 (Schmerl). Let n, m be natural numbers. In EA` , for any notation
+system α,
+                                         ω pαq
+                    RΠ α
+                         0 pEA` q ”Π0n RΠm 0   pEA` q.
+                                 n`m                 n
+
+
+    Schmerl’s formula is a useful tool for calculating the proof-theoretic ordinals of
+first-order theories. In this section we will develop tools in the mold of Schmerl’s for-
+mula for calculating the proof-theoretic ordinals of second-order theories. Through-
+out this section we will rely on the following analogue of Theorem 4.1 that is also
+due to Schmerl [23].
+Theorem 4.2 (Schmerl). Provably in EA` , for any ordinal notation α,
+                            α                εα    `
+                           RΠ 0 pPApXqq ”Π0 R 0 pEA pXqq.
+                              8           n  Π       n
+
+   Note that the versions of Schmerl’s formulas that we give above aren’t exactly
+what Schmerl proved, but rather versions of the formulas that are natural given the
+notation of our paper. And they could be proved by either application of Schmerl’s
+technique or Beklemishev’s technique [2]. In fact in a early preprint of this paper
+[19, §6.2] we provided a proof of Theorem 4.2, however since the technique that we
+used wasn’t new and the result is just a slight variation of [23] we removed it from
+the paper.
+   Here is a roadmap for the rest of this section. In §4.1 we prove Theorem 4.9 that
+states that
+                         α                      1`α     `
+                       RΠ  1 pΠ0 q pRCA0 q ”Π0 R 0 pEA pXqq.
+                             1   3           8  Π    3
+
+In §4.3 we use this result to prove Theorem 1.6, i.e., that
+                           α                      εα
+                          RΠ 1 pACA0 q ”Π1 pΠ0 q R 1      pRCA0 q.
+                             1           1   3    Π pΠ0 q
+                                                     1   3
+
+   In §5 we will combine Theorem 1.6 with the results from §3 (especially Theorem
+3.2 and Theorem 3.3) to establish connections between iterated reflection and or-
+dinal analysis. In particular, we will use iterated reflection principles to calculate
+the proof-theoretic ordinals of a wide range of theories.
+   Before continuing, we alert the reader that many of the proofs in this section
+use Schmerl’s technique of reflexive induction. For a description of this technique,
+please see §2.4.
+4.1. Iterated reflection and recursive comprehension. Recall that there are
+no descending chains in the RFNΠ11 pΠ03 q ordering of Π11 pΠ03 q sound extensions of RCA0
+(this is Theorem 3.3). In this subsection we investigate iterated Π11 pΠ03 q reflection
+                                                                          α
+over the theory RCA0 . The main result of this subsection is that RΠ        1 pΠ0 q pRCA0 q is
+                                                                             1   3
+                         1`α    `
+Π11 conservative over RΠ  0 pEA pXqq. This result will be used in the next section
+                          3
+to calculate proof-theoretic ordinals of subsystems of second-order arithmetic.
+   Before proving the theorem we prove a few lemmas. These lemmas concern
+proof-theoretic properties of theories that are closed under an inference rule that
+we call the ∆01 substitution rule.
+Definition 4.3. Suppose ϕ and θpxq are Π08 formulas that may have other free
+variables. We denote by ϕrθpxqs the result of substituting the formula θpxq in for
+the free set variable X, i.e. to obtain ϕrθpxqs we first rename all the bounded
+variables of ϕ in order to ensure that there are no clashes with free variables of θ
+and then replace each atomic subformula of ϕ of the form t P X with θptq.
+16                      FEDOR PAKHOMOV AND JAMES WALSH
+
+
+Definition 4.4. We write Subst∆01 rϕs to denote the formula
+                     ´ `                                ˘                   ¯
+       @θ1 pxq@θ2 pxq @y TrΠ01 pθ1 pyqq Ø TrΣ01 pθ2 pyqq Ñ ϕrTrΠ01 pθ1 pxqqs .
+
+  A theory T is closed under the ∆01 substitution rule if, for any formula ψpXq,
+whenever T $ ψpXq then T $ Subst∆01 rψs.
+
+   Recall that there is a translation ϕpXq ÞÝÑ @X ϕpXq from the set of Π08 sen-
+tences to the set of sentences of the language of second order arithmetic. Recall also
+that we are regarding the pseudo-Π11 language as a sublanguage of the language of
+second order arithmetic by identifying each pseudo Π11 sentence with its translation.
+
+Lemma 4.5. pEA` q For each Π08 sentence ϕpXq the following are equivalent.
+     (1) RCA0 ` @X ϕpXq is Π08 conservative over IΣ1 pXq ` ϕpXq.
+     (2) IΣ1 pXq ` ϕpXq is closed under the ∆01 substitution rule.
+     (3) IΣ1 pXq ` ϕpXq proves Subst∆01 rϕs.
+
+Proof. We work in EA` and consider a Π08 sentence ϕpXq.
+   p1q Ñ p2q: Suppose that RCA0 `@X ϕpXq is Π11 conservative over IΣ1 pXq`ϕpXq.
+Suppose that IΣ1 pXq ` ϕpXq $ ψpXq. Then RCA0 ` @X ϕpXq $ ψpXq. Applying
+recursive comprehension, we derive RCA0 ` @X ϕpXq $ Subst∆01 rψs. Hence, by Π11
+conservativity, IΣ1 pXq ` ϕpXq $ Subst∆01 rψs.
+   p2q Ñ p3q: By application of the ∆01 substitution rule to ϕ.
+   p3q Ñ p1q: Suppose that IΣ1 pXq ` ϕpXq proves Subst∆01 rϕs. We recall the well-
+known ω-interpretation of RCA0 into IΣ1 pXq wherein we interpret sets by indices for
+X-recursive sets; see, e.g., [24, §IX.1]. The image of the sentence @X ϕpXq under
+this interpretation is the sentence Subst∆01 rϕs. This latter sentence is provable in
+IΣ1 pXq`ϕpXq by assumption. Thus, this interpretation actually interprets RCA0 `
+@X ϕpXq in IΣ1 pXq ` ϕpXq. Therefore, for any sentence ψpXq, if RCA0 ` @X ϕpXq
+proves @X ψpXq, then IΣ1 pXq ` ϕpXq proves Subst∆01 rψs, which is the image of
+@X ψpXq under the interpretation. Obviously, IΣ1 pXq ` ϕpXq $ Subst∆01 rψs Ñ
+ψpXq, for any Π08 formula ψpXq. Therefore, RCA0 ` @X ϕpXq is Π08 conservative
+over IΣ1 pXq ` ϕpXq.                                                               ❑
+
+Question 4.6. Combining Theorem 3.3 and Lemma 4.5 it is easy to observe that
+the restriction of the order ăΠ03 to Π03 -sound r.e. extensions of IΣ1 pXq that are
+closed under the ∆01 -substitution rule is well-founded. Could we drop the condition
+on closure under the ∆01 -substitution rule? For which n is the restriction of the
+order ăΠ0n to Π0n -sound r.e. extensions of IΣ1 pXq well-founded?
+
+Remark 4.7. We recall that IΣ1 ” EA` ` RFNΠ3 pEA` q. See, e.g., [3]. The same
+argument could be used to show that IΣ1 pXq ” EA` pXq ` RFNΠ03 pEA` pXqq.
+
+Lemma 4.8. pEA` q If EA` proves “T Ě IΣ1 pXq is closed under the ∆01 substitution
+rule,” then EA` pXq ` RFNΠ03 pT q is closed under the ∆01 substitution rule.
+
+Proof. Suppose that EA` proves “T Ě IΣ1 pXq is closed under the ∆01 substitution
+rule.” Let us use the name U for the theory EA` pXq ` RFNΠ03 pT q. We want to
+show that U is closed under the ∆01 substitution rule. Note that, by Remark 4.7,
+                   REFLECTION RANKS AND ORDINAL ANALYSIS                                    17
+
+
+U contains IΣ1 pXq. That is, U ” IΣ1 pXq ` RFNΠ03 pT q. Over EApXq, the reflection
+schema RFNΠ03 pT q is equivalent to
+                               ´                         ¯
+                       @ϕ P Π03 PrT TrΠ03 pϕq Ñ TrΠ03 pϕq .
+                                    `        ˘
+
+Thus, by Lemma 4.5, it suffices to show that U proves
+                                   ´                       ¯
+               Subst∆01 r@ϕ P Π03 PrT TrΠ03 pϕq Ñ TrΠ03 pϕq s.
+                                       `        ˘
+
+But since the formula PrT pTrΠ03 pϕqq doesn’t contain occurences of X, we could push
+Subst∆01 under the quantifier, i.e., it will be sufficient to show that
+                             ´                                       ¯
+                U $ @ϕ P Π03 PrT TrΠ03 pϕq Ñ Subst∆01 rTrΠ03 pϕqs .
+                                    `         ˘
+
+   Observe that Subst∆01 rTrΠ03 pϕqs is equivalent to a Π03 formula over EApXq. We
+reason as follows.
+       U $ “T is closed under the ∆01 substitution rule,” by assumption.
+                   ´                                          ¯
+       U $ @ϕ P Π03 PrT TrΠ03 pϕq Ñ PrT pSubst∆01 rTrΠ03 pϕqsq
+                        `        ˘
+                   ´                                    ¯
+       U $ @ϕ P Π03 PrT TrΠ03 pϕq Ñ Subst∆01 rTrΠ03 pϕqs by RFNΠ03 pT q.
+                        `        ˘
+
+This concludes the proof of the lemma.                                                      ❑
+
+   With these lemmas on board we are ready for the proof of the main theorem of
+this subsection.
+Theorem 4.9. pEA` q For any ordinal notation α,
+                       α                      1`α   `
+                      RΠ 1 pΠ0 q pRCA0 q ”Π0 R 0 pEA pXqq.
+                          1   3            8  Π           3
+
+
+Proof. We prove the claim by reflexive induction. We reason in EA` and assume
+the reflexive induction hypothesis: provably in EA` , for any β ă α,
+                       β                      1`β   `
+                      RΠ 1 pΠ0 q pRCA0 q ”Π0 RΠ0 pEA pXqq.
+                          1   3            8              3
+
+                                        `
+Of course, since RCA0 contains EA , this also implies that,
+                            ´
+                               β                      1`β `       ˘¯
+              RCA0 $ @β ă α RΠ   1 pΠ0 q pRCA0 q ”Π0 RΠ0
+                                                   8
+                                                           EA` pXq
+                                    1        3                        3
+
+   If RCA0 proves mutual Γ conservation of two theories T and U , then RFNΓ pT q
+and RFNΓ pU q are equivalent over RCA0 . Thus, we immediately infer
+                      ´        ` β                ˘        ` 1`β ` `    ˘˘¯
+(8)    RCA0 $ @β ă α RFNΠ03 RΠ     1 pΠ0 q pRCA0 q Ø RFNΠ0 RΠ0
+                                                         3
+                                                                  EA pXq
+                                         1       3                            3
+
+  We now reason as follows.
+                                   ď                  ` β
+      α
+                                                                         ˘
+     RΠ 1 pΠ0 q pRCA0 q ” RCA0 `         RFNΠ11 pΠ03 q RΠ 1 pΠ0 q pRCA0 q  by definition.
+        1   3                                                 1   3
+                                   βăα
+                                         ď             ` β                ˘
+                     ”Π08 RCA0 `                 RFNΠ03 RΠ 1 pΠ0 q pRCA0 q
+                                                              1   3
+                                        βăα
+                                   ď                 ´       ˘¯
+                                                 1`β `
+                     ” RCA0 `            RFNΠ03 RΠ0   EA` pXq by (8).
+                                                          3
+                                   βăα
+18                     FEDOR PAKHOMOV AND JAMES WALSH
+
+            1       `
+     Since RΠ 0 pEA pXqq ” IΣ1 pXq, we are able to show that
+              3
+                                          ď          ´             ˘¯
+                    ` `                                1`β `
+                1`α
+                                                            EA` pXq ,
+                           ˘
+             RΠ   0  EA pXq ” IΣ1 pXq `      RFNΠ03 RΠ   0
+                 3                                          3
+                                          βăα
+
+by the following argument:
+    1`α
+        ` `       ˘     1
+                            ` `    ˘    1`α
+                                            ` `       ˘
+  RΠ  0  EA pXq ” RΠ      0 EA pXq ` R 0
+                                        Π3
+                                             EA pXq since 1 ď 1 ` α.
+      3                   3
+                                 1`α
+                                     ` `     ˘          1
+                                                            ` `   ˘
+                    ” IΣ1 pXq ` RΠ0   EA pXq since RΠ     0 EA pXq ” IΣ1 pXq.
+                                  3                       3
+                                         ´                  ˘¯
+                                                   EA` pXq by definition.
+                                ď            1`β `
+                    ” IΣ1 pXq `    RFNΠ03 RΠ   0
+                                                    3
+                                βăα
+
+  Hence in order to finish the proof of the lemma it will be enough to show that
+          ď             1`β
+                                                     ď             1`β
+                               `                                          `
+IΣ1 pXq `    RFNΠ03 pRΠ  0 pEA pXqqq ”Π0   8
+                                              RCA0 `      RFNΠ03 pRΠ0 pEA pXqqq,
+                          3                                               3
+           βăα                                          βăα
+
+     which, by Lemma 4.5, can be achieved by proving that
+                                ď             1`β    `
+                      IΣ1 pXq `     RFNΠ03 pRΠ 0 pEA pXqqq
+                                                    3
+                                 βăα
+
+is closed under the ∆01 substitution rule. We will prove this closedness in the rest
+of the proof.
+   By a usual compactness argument, it will be enough to show that IΣ1 pXq is closed
+under the ∆01 substitution rule and that for each β ă α the theories IΣ1 pXq `
+           1`β    `                                0
+RFNΠ03 pRΠ  0 pEA pXqqq are closed under the ∆1 substitution rule.       Closure of
+             3
+IΣ1 pXq under the ∆01 substitution rule follows directly from Lemma 4.5.
+                                                     1`β    `          `
+  By Lemma 4.5, we infer that, for each β ă α, RΠ      0 pEA pXqq is EA  provably
+                                                        3
+closed under the ∆01 substitution rule. Thus, by Lemma 4.8, we infer that for each
+β ă α,
+                                            1`β
+                       EA` pXq ` RFNΠ03 pRΠ        `
+                                              0 pEA pXqqq
+                                                3
+                                                                  1`β
+is closed under the ∆01 substitution rule. Since EA` pXq`RFNΠ03 pRΠ     `
+                                                                   0 pEA pXqqq Ě
+                                                                      3
+                                        1`β     `                          0
+IΣ1 pXq, the theory IΣ1 pXq ` RFNΠ03 pRΠ  0 pEA pXqqq is closed under the ∆1 sub-
+                                          3
+stitution rule. This concludes the proof of the lemma.                         ❑
+4.2. Iterated reflection and arithmetical comprehension. In this subsection
+we investigate the relationship between iterated Π11 reflection over ACA0 and it-
+erated Π11 pΠ03 q reflection over RCA0 . The main theorem of this subsection is that
+  α                 1   0                     εα
+RΠ  1 pACA0 q is Π1 pΠ3 q conservative over R 1         pRCA0 q. The proof of the main
+    1                                         Π1 pΠ03 q
+theorem of this subsection is similar to the proof of Theorem 4.9. For our first
+step towards this result, we establish a conservation theorem relating extensions of
+ACA0 with extensions of PApXq.
+   There is a standard semantic argument that ACA0 is conservative over PA (see,
+e.g., [24, Section IX.1]). We will present a version of this argument for extensions
+of ACA0 by Π11 sentences. Moreover we ensure that this conservation result is
+provable in ACA0 . Before presenting the argument, we will say a bit about how we
+will formalize model theory within ACA0 for the purposes of our argument.
+   We will reason in ACA0 and use the formalization of model theory from [24,
+Section II.8]. Recall that according to formalization from [24, Section II.8] a model
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                            19
+
+
+M essentially is a set that encodes the domain of M (which is by necessity a
+subset of N) and the full satisfaction relation for M (the latter essentially is the
+elementary diagram of the model M). Note that if one would require M contain
+information only about the satisfaction of atomic formulas, rather then all formulas,
+the resulting notion of a model would be weaker. This is due to the fact that in
+ACA0 , unlike in stronger theories, it is not always possible to recover the elementary
+diagram of a model from its atomic diagram.
+   Due to this limitation, in ACA0 it is sometimes (including in our proof) useful
+to employ weak models [24, Definition II.8.9]. A weak model M of a theory T is a
+set that encodes the domain of M and a partial satisfaction relation for M that is
+defined only on Boolean combinations of subformulas of formulas used in axioms
+of T such that all the axioms of T are according to this satisfaction relation. The
+key fact that we use is that ACA0 proves that any theory that has a weak model is
+consistent [24, Theorem II.8.10].
+Lemma 4.10. pACA0 q Let ϕpXq, ψpXq be Π08 . If ACA0 ` @X ϕpXq $ @X ψpXq
+then PApXq ` tϕrθs : θpxq is Π08 u $ ψpXq, where θ could contain additional vari-
+ables.
+Proof. We reason in ACA0 . We denote by U the theory PApXq ` tϕrθs : θ is Π08 u.
+Let us consider any ψpXq such that U & ψpXq. To prove the lemma we need to
+show that ACA0 ` @X ϕpXq & @X ψpXq.
+    There is a model M of U ` ψpXq. Note that here X is just a unary predicate.
+We enrich M by adding, as the family S of second-order objects, all the sets defined
+in M by Π08 formulas that may contain additional parameters from the model.
+    Let us first show how we could finish the proof without ensuring that our ar-
+gument could be formalized in ACA0 and only then indicate how to carry out the
+formalization. Indeed, it is easy to see that the second-order structure pM, Sq sat-
+isfies ACA0 ` @X ϕpXq: the presence of the full induction schema in U guarantees
+that pM, Sq satisfies set induction, our definition of S guarantees that arithmetical
+comprehension holds in pM, Sq, and the fact that we had axioms tϕrθs : θ is Π08 u
+in U guarantees that @X ϕpXq holds in pM, Sq. And since ψpXq failed in M, the
+sentence @X ψpXq fails in pM, Sq. Therefore, ACA0 ` @X ϕpXq & @X ψpXq.
+    Now let us show how to formalize the latter argument in ACA0 . We want to
+show that we could extend pM, Sq to a weak model of ACA0 ` @X ϕpXq. From the
+satisfaction relation for M we can trivially construct the partial satisfaction relation
+for pM, Sq that covers all Π08 formulas with parameters from pM, Sq. And since
+we are working in ACA0 , using arithmetical comprehension for every (externally)
+fixed n we could expand the latter partial satisfaction relation to all the formulas
+constructed from Π08 formulas by arbitrary use of propositional connectives and
+with introduction of at most n quantifier alternations. For n “ 2 this expanded
+partial satisfaction relation covers all the axioms of ACA0 ` @X ϕpXq ` @X ψpXq.
+Now after we constructed this satisfaction relation we could proceed as in the
+paragraph above and show that in this partial satisfaction realtion all the axioms
+of ACA0 ` @X ϕpXq ` @X ψpXq are true. Hence we have a weak model of
+ACA0 ` @X ϕpXq. Therefore, ACA0 ` @X ϕpXq & @X ψpXq.                                   ❑
+Remark 4.11. Although we don’t provide a proof here, we note that with some
+additional care it is possible to establish Lemma 4.10 in EA` by appealing to the
+Π2 -conservativity of WKL‹0 ` “super-exponentiation is total” over EA` , see [25] for
+20                      FEDOR PAKHOMOV AND JAMES WALSH
+
+
+the Π2 -conservativity of WKL‹0 over EA. But it isn’t possible to prove this result in
+EA since ACA0 enjoys non-elementary speed-up over PA.
+Definition 4.12. We say that a pseudo Π11 theory T pXq is closed under substitution
+if whenever T $ ϕpXq then also T $ ϕrθpxqs for any Π08 formula θ.
+Lemma 4.13. If a theory T proves every substitution variant of its own axioms,
+then T is closed under substitution.
+Proof. Suppose that T proves every substitution variant of its own axioms. Let θ
+be a Π08 formula and let ϕpXq be a theorem of T . Since ϕpXq is a theorem of T ,
+there is some finite conjunction AT pXq of axioms of T such that the sentence
+                                   AT pXq Ñ ϕpXq
+is a theorem of pure logic. Since pure logic is closed under substitution, the sentence
+                                  AT rθpxqs Ñ ϕrθpxqs
+is also a theorem of pure logic. Since T proves every substitution variant of its own
+axioms, T proves AT rθpxqs, whence T proves ϕrθpxqs.                                ❑
+                     α
+Lemma 4.14. PApXq ` RΠ 0 pPApXqq is closed under substitution.
+                              8
+
+
+Proof. We prove the claim by reflexive induction. We reason within EA` and
+assume the reflexive induction hypothesis: provably in EA` , for all β ă α, PApXq `
+  β
+RΠ  0 pPApXqq is closed under substitution. First we note that
+    8
+                                         ď           ´              ˘¯
+                α
+                    `      ˘                             β `
+             RΠ   0
+                  8
+                     PApXq   ” PApXq  `     RFN  Π 0
+                                                   8
+                                                       R Π0 PApXq      .
+                                                           8
+                                          βăα
+
+For β ă α let us denote by Sβ the theory
+                                          ´              ˘¯
+                                               β `
+                         PApXq ` RFNΠ08 RΠ      0 PApXq .
+                                                8
+
+                 α
+                     `       ˘
+To prove that RΠ0 PApXq is closed under substitution it suffices to prove that,
+                   8
+for every β ă α, Sβ is closed under substitution.
+   By Lemma 4.13, to prove that Sβ is closed under substitution, it suffices to
+show that Sβ proves every substitution-variant of its own axioms. Let us use the
+                                 β `          ˘
+name Uβ to denote the theory RΠ    0  PApXq . An axiom of the theory Sβ is either
+                                   8                   `     `       ˘             ˘
+an axiom of PApXq or is a sentence of the form @~y P rUβ ϕpX, ~y q Ñ ϕpX, ~y q .
+Already the theory PApXq proves every substitutional instance of its own axioms.
+By the reflexive
+             ` induction
+                    `      hypothesis,
+                             ˘         U˘β is provably closed under substitution. So
+Sβ proves @~y P rUβ ϕpX, ~y q Ñ ϕpθ, ~y q for any formula θ. This is to say that Sβ
+proves every substitution instance of its axioms.                                  ❑
+                                                                 α
+Remark 4.15. It follows from the lemma that the theories PApXq`tRΠ 0 pPApXqqrθs :
+                                                                   8
+      0                   α
+θ P Π8 u and PApXq ` RΠ0 pPApXqq are equivalent. We will make use of this ob-
+                            8
+servation in the proof of Lemma 4.16.
+   Most of the work towards proving the main theorem of this section is contained
+in the proof of the following key lemma.
+             α               0                    α
+Lemma 4.16. RΠ 1 pACA0 q is Π8 conservative over RΠ0 pPApXqq.
+                    1                                       8
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                                   21
+
+
+Proof. We prove the claim by reflexive induction. We reason within ACA0 and as-
+                                                                            β
+sume the reflexive induction hypothesis: provably in ACA0 , for all β ă α, RΠ 1 pACA0 q
+                                                                                        1
+                          β
+is Π08 conservative over RΠ 0 pPApXqq. This means that, provably in ACA0 , for
+                                      8
+                                β
+any β ă α, Π08 reflection over RΠ                             0
+                                  1 pACA0 q is equivalent to Π8 reflection over
+                                                1
+ β
+RΠ 0 pPApXqq. That is:
+      8
+                       ´      ` β          ˘        ` β          ˘¯
+(9)       ACA0 $ @β ă α RFNΠ08 RΠ 1 pACA0 q Ø RFNΠ0  R Π0 pPApXqq
+                                                1 8                             8
+
+  We reason as follows.
+                      ď                 ` β
+ α
+                                                     ˘
+RΠ 1 pACA0 q ” ACA0 `             RFNΠ11 RΠ 1 pACA0 q  by definition.
+   1                                                1
+                            βăα
+                                ď           ` β          ˘
+             ”Π08 ACA0 `              RFNΠ08 RΠ 1 pACA0 q
+                                                            1
+                                βăα
+                            ď               ´     ˘¯
+                                          β `
+             ” ACA0 `             RFNΠ08 RΠ0 PApXq   by (9).
+                                                        8
+                            βăα
+                            ď               ´             ˘¯
+                                                  β `
+             ” ACA0 `             RFNΠ08 PApXq ` RΠ0 PApXq by definition.
+                                                                    8
+                            βăα
+                                        ď             ´
+                                                                β `     ˘¯
+             ”Π08 PApXq `                       RFNΠ08 PApXq ` RΠ0 PApXq rθs by Lemma 4.10.
+                                                                            8
+                                    βăα θPΠ08
+                                    ď           ´
+                                                          β `     ˘¯
+             ”Π08 PApXq `                 RFNΠ08 PApXq ` RΠ0 PApXq by Remark 4.15.
+                                                                        8
+                                    βăα
+                   α
+             ”Π08 RΠ 0 pPApXqq by definition.
+                     8
+
+This concludes the proof.                                                                   ❑
+  The proof of the the main theorem of this section is now straightforward, given
+Theorem 4.9 and Lemma 4.16.
+               α               1   0                      εα
+Theorem 4.17. RΠ 1 pACA0 q is Π1 pΠ3 q conservative over R 1      pRCA0 q.
+                        1                                 Π pΠ0 q               1   3
+
+Proof. We reason as follows.
+                  α                α
+                 RΠ 1 pACA0 q ”Π0 RΠ0 pPApXqq by Lemma 4.16.
+                    1           8    8
+                                           εα     `
+                                     ”Π03 RΠ 0 pEA pXqq by Theorem 4.2.
+                                                3
+                                           εα
+                                     ”Π03 RΠ 1 pΠ0 q pRCA0 q by Theorem 4.9.
+                                                1       3
+
+Note for each Π11 pΠ03 q sentence ϕ we could find a Π03 sentence ϕ1 such that RCA0
+proves the equivalence of ϕ and (the translation into the second order language of)
+ϕ1 . Thus moreover we have
+                             α                      εα
+                            RΠ 1 pACA0 q ”Π1 pΠ0 q R 1      pRCA0 q.
+                                1          1   3    Π pΠ0 q     1   3
+
+This completes the proof of the theorem.                                                    ❑
+
+             5. Reflection ranks and proof-theoretic ordinals
+   In this section we introduce the notion of reflection rank. We then use the
+results from the previous section to establish connections between reflection ranks
+and proof-theoretic ordinals.
+22                      FEDOR PAKHOMOV AND JAMES WALSH
+
+
+5.1. Reflection ranks. Recall that the reflection order ăΠ11 on r.e. extensions of
+ACA0 is:
+                                       def
+                         T1 ăΠ11 T2 ðñ T2 $ RFNΠ11 pT1 q.
+For a theory T Ě ACA0 we define the reflection rank |T |ACA0 P On Y t8u as the
+rank of T in the order ăΠ11 .
+Remark 5.1. We recall that as usual the rank function ρ : A Ñ On Y t8u for a
+binary relation pA, Ÿq is the only function such that ρpaq “ suptρpbq ` 1 | b Ÿ au.
+Here the linear order ă on ordinals is extended to the class On Y t8u by puting
+α ă 8, for all α P On. The operation α ÞÑ α`1 is extended to the class OnYt8u
+and puting 8 ` 1 “ 8. Note that ρpaq P On iff the cone tb | b Ÿ au is well-founded
+with respect to Ÿ.
+   Recall that Theorem 3.2 states that |T |ACA0 P On, for Π11 -sound T .
+   We will also consider the more general notion of reflection rank with respect to
+some other base theories. For second-order theories U Ě RCA0 we consider the
+reflection order ăΠ11 pΠ03 q :
+                                       def
+                     U1 ăΠ11 pΠ03 q U2 ðñ U2 $ RFNΠ11 pΠ03 q pU1 q.
+Let us consider some base theory T0 Ě RCA0 . We define the set E-T0 of all theories
+U such that EA proves that U Ě T0 . For U P E-T0 we denote by |U |T0 the rank
+of U in the order pE-T0 , ăΠ11 pΠ03 q q. Note that Π11 pΠ03 q-sound extensions of T0 have
+a well-founded rank in this ordering by Theorem 3.3.
+Remark 5.2. For a theory T0 given by a finite list of axioms the set E-T0 coincides
+with the set of all U such that U Ě T0 . Indeed, for any T0 given by a finite list of
+axioms we have a Σ1 formula in EA that expresses U Ě T0 with U as a parameter
+(the Σ1 formula states that there is a U -proof of the conjunction of all the axioms
+of T0 ).
+Remark 5.3. The definition of the rank |T |ACA0 given in the beginning of the section
+coincides with the more general definition of rank, since in ACA0 each Π11 formula
+is equivalent to a Π11 pΠ03 q-formula and hence for any T Ě ACA0 ,
+                        ACA0 $ RFNΠ11 pT q Ø RFNΠ11 pΠ03 q pT q.
+     Straightforwardly from Theorem 3.3 we get the following.
+Corollary 5.4. If U Ě RCA0 is Π11 pΠ03 q-sound, then the rank |U |RCA0 P On. Hence
+for each T0 Ě RCA0 and Π11 pΠ03 q-sound theory U P E-T0 we have |U |T0 P On.
+Remark 5.5. The converse of Corollary 5.4 is not true, there are Π11 pΠ03 q unsound
+theories whose rank is an ordinal. In particular, for each consistent theory T0 Ě
+RCA0 , we have |T0 ` ConpT0 q|T0 “ 0. Indeed, assume T0 ` ConpT0 q $ RFNΠ11 pU q,
+for some U P E-T0 . Then
+                             T0 `   ConpT0 q $ RFNΠ11 pT0 q
+                                             $ ConpT0 q
+                                             $ K.
+But by Gödel’s Second Incompleteness Theorem T0 ` ConpT0 q is consistent. This
+is to say that, though T0 ` ConpT0 q is not Π11 sound, |T0 ` ConpT0 q|T0 P On.
+                       REFLECTION RANKS AND ORDINAL ANALYSIS                                          23
+
+
+  Note that later we will introduce a notion of robust reflection rank that enjoys
+much better behavior and, in particular, satisfies the converse of Corollary 5.4.
+   Recall that for an ordinal notation α we denote by |α| P On Y t8u the rank of
+the ordinal notation α in the order ă.
+   The main proposition proved in this subsection is the following:
+Proposition 5.6. For each Π12 pΠ02 q-sound theory T0 and ordinal notation α:
+                                    α
+                                  |RΠ 1 pΠ0 q pT0 q|T0 “ |α|.
+                                       1   3
+
+   In order to prove the proposition we first prove the following lemma.
+Lemma 5.7. If |U |T0 ą |α| then there is a true Σ11 pΠ02 q sentence ϕ such that
+                                                   α
+(10)                       U ` ϕ $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq.
+                                                          1       3
+
+Proof. We prove the lemma by transfinite induction on |α|. Since |U |T0 ą |α|,
+there is a V P E-T0 such that U $ RFNΠ11 pΠ03 q pV q and |V |T0 ě |α|. By the induction
+hypothesis there are true Σ11 pΠ02 q sentences ϕβ , for all β ă α, such that
+                                                    β
+                           V ` ϕβ $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq.
+                                                          1       3
+
+   We now formalize the latter fact by a single Σ11 pΠ02 q sentence ϕ, which states
+that there is a sequence of Π02 formulas xψβ pY q | β ă αy without free variables
+other that Y and sequence of sets xSβ | β ă αy such that
+      ‚ for all β, the formula ψβ pY q holds on Y “ Sβ ;
+                                                            β
+      ‚ for all β, we have V ` DY ψβ pY q $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq.
+                                                                              1   3
+
+It is easy to see that indeed we could form a Σ11 pΠ02 q sentence ϕ constituting the
+desired formalization.
+   Now let us show that ϕ is true. Without loss of generality, we may assume that
+each ϕβ is of the form DY θβ pY q, where all θβ pY q are Π02 -formulas. We put each ψβ
+to be θβ and for each β ă α we choose Sβ so that θβ pY q holds on Y “ Sβ . Thus
+we see that ϕ is true.
+                                                                            α
+   We establish (10) by reasoning in U `ϕ and showing that the theory RΠ      1 pΠ0 q pT0 q
+                                                                                          1       3
+is Π11 pΠ03 q-sound. It is enough for us to establish the Π11 pΠ03 q-soundness of each finite
+                  α
+subtheory of RΠ     1 pΠ0 q pT0 q, i.e., each theory
+                   1   3
+
+                                                   β
+                              T0 ` RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq,
+                                                      1       3
+
+for β ă α. We know (from U ) that V is Π11 pΠ03 q-sound. And also (from ϕ) we have
+a Π02 -formula ψβ pY q such that
+                                                        β
+                       V ` DY ψβ pY q $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq
+                                                                      1   3
+
+and a set Sβ such that ψβ pSβ q holds. From the Π11 pΠ03 q-soundness of V we infer
+                                                                           β
+the Π11 pΠ03 q-soundness of V ` DY ψβ pY q. Therefore T0 ` RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq
+                                                                                      1       3
+is Π11 pΠ03 q-sound.                                                                                  ❑
+   We are nearly in a position to prove Proposition 5.6. Before doing so, we pause
+to state two lemmas, the truth of which may easily be verified.
+Lemma 5.8 (RCA0 ).
+                                                                            1   0
+If T is Π12 pΠ02 q sound and α is a well-ordering, then RΠ
+                                                         α
+                                                           1 pΠ0 q pT q is Π1 pΠ3 q sound.
+                                                                          1   3
+24                              FEDOR PAKHOMOV AND JAMES WALSH
+
+
+Lemma 5.9 (RCA0 ). If T is Π11 pΠ03 q sound and ϕ is a true Σ11 pΠ02 q formula, then
+T ` ϕ is Π11 pΠ03 q sound.
+                                  α
+Proof. First let us notice that |RΠ 1 pΠ0 q pT0 q|T0 ě |α|. Indeed this inequality holds
+                                         1   3
+                                           β
+since there is a homomorphism β ÞÑ RΠ        1 pΠ0 q pT0 q of the low ă-cone of α (the order
+                                             1   3
+                                                         α
+ptβ | β ĺ αu, ăq) to the low ăΠ11 pΠ03 q -cone of RΠ       1 pΠ0 q pT0 q in E-T0 .
+                                                           1   3
+                                                     α
+   Now assume for a contradiction that |RΠ1 pΠ0 q pT0 q|T0 ą |α|. In this case by
+                                                       1    3
+Lemma 5.7 we have
+                       α                                   α
+                      RΠ 1 pΠ0 q pT0 q ` ϕ $ RFNΠ1 pΠ0 q pRΠ1 pΠ0 q pT0 qq,
+                            1       3            1   3           1       3
+
+for some true Σ11 pΠ02 q sentence ϕ. We derive
+                     α                                   α
+                    RΠ 1 pΠ0 q pT0 q ` ϕ $ RFNΠ1 pΠ0 q pRΠ1 pΠ0 q pT0 q ` ϕq
+                        1       3              1   3         1       3
+                                                α
+                                         $ ConpRΠ 1 pΠ0 q pT0 q ` ϕq.
+                                                     1   3
+     α
+So RΠ  1 pΠ0 q pT0 q ` ϕ is inconsistent by Gödel’s Second Incompleteness Theorem.
+       1   3
+Yet by Lemma 5.8, since T0 is Π12 pΠ02 q sound, RΠ        α                   1   0
+                                                            1 pΠ0 q pT0 q is Π1 pΠ3 q sound. Thus,
+                                                            1   3
+                      α
+by Lemma 5.9, RΠ        1 pΠ0 q pT0 q ` ϕ is consistent. This is a contradiction.               ❑
+                        1   3
+
+5.2. Proof-theoretic ordinals. For a theory T Ě RCA0 we write |T |WO to denote
+the proof-theoretic ordinal of T , which we define as the supremum of the ranks |α|
+of ordinal notations α such that T $ WOpαq. The formula WOpαq is
+              @XppDβ ă αq β P X Ñ pDβ ă αqpβ P X ^ p@γ ă βqγ R Xqq.
+Remark 5.10. One may also define |T |WO for second-order theories in terms of primi-
+tive recursive well-orders (alternatively recursive well-orders), i.e., |T |WO then would
+be defined as the supremum of order types of primitive recursive (T -provably re-
+cursive) binary relations Ź such that T $ WOpŹq. If T proves the well-orderedness
+of an ill-founded relation then this supremum by definition is 8. We note that
+our definition coincides with the definitions above for T Ě RCA0 . The connection
+between presentations of ordinals of various degrees of “niceness” is extensively dis-
+cussed in M. Rathjen’s survey [21], and the equivalence under consideration could
+be proved by a slight extension of the proof of [21, Proposition 2.19(i)].3
+                α
+Theorem 5.11. |RΠ 1 pACA0 q|WO “ |εα |.
+                            1
+
+     In order to prove the theorem we first establish the following lemma:
+Lemma 5.12. For each α
+                                                     α
+  (1) the theory ACA0 proves WOpαq Ñ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pRCA0 qq;
+                                                                             1   3
+      (2) the theory ACA`                         α
+                        0 proves WOpαq Ñ RFNΠ11 pRΠ1 pACA0 qq.       1
+
+   We will derive Lemma 5.12 from the more general Lemma 5.13.
+   We will follow Simpson’s formalization of countable coded models of the language
+of second-order arithmetic [24, Definition VII.2.1]. Under this definition a countable
+coded ω-model M is a code for a countable family W0 , W1 , . . . of subsetes of N, where
+tW0 , W1 , . . .u is the M-domain for sets of naturals. We note that the property “M
+   3The proof of [21, Proposition 2.19(i)] implicitly uses Σ -collection inside the theory T , al-
+                                                             1
+though the claim is stated for all T containing PRA. But this issue doesn’t aﬀect the theories that
+we are interested in since RCA0 $ BΣ1
+                        REFLECTION RANKS AND ORDINAL ANALYSIS                                       25
+
+
+is a countable coded ω-model” is arithmetical. The expression X P M denotes
+the natural Σ02 formula that expresses the fact that the set X is coded in a model
+M (i.e. it is one of X “ Wi , for some i). For each fixed second-order formula
+ϕpX1 , . . . , Xn , x1 , . . . , xn q the expression M |ù ϕpX1 , . . . , Xn , x1 , . . . , xn q denotes
+the natural second-order formula that expresses that M is a countable coded ω-
+model, sets X1 , . . . , Xn are coded in M, and ϕpX1 , . . . , Xn , x1 , . . . , xn q is true in M.
+We express the fact that that ϕpX1 , . . . , Xn , x1 , . . . , xn q is true in M by relativizing
+second-order quatifiers @X and DX to @X P M and DX P M. Note that the latter
+quantifiers are in fact just first-order quantifiers. Hence M |ù ϕpX,          ~ ~xq is equivalent
+       0
+to a Πm -formula, where m depends only on the depth of quantifier alternations in
+ϕ. For a fixed theory T given by a finite list of axioms, by M |ù T we mean the
+formula M |ù ϕ, where ϕ is the conjunction of all the axioms of T .
+   For each theory T0 Ě RCA0 given by a finite list of axioms we denote by T0`
+the theory T0 ` ACA0 ` “every set is contained in an ω-model of T0 .” We use this
+notation by analogy with ACA`             0 . We note that for T0 “ ACA0 the theory T0 is
+                                                                                                   `
+            `                                         `
+just ACA0 and for T0 “ RCA0 the theory T0 is just ACA0 .
+Lemma 5.13. For each T0 given by a finite list of axioms
+                      ´                                         ˘¯
+             T0` $ @α WOpαq Ñ RFNΠ11 pΠ03 q RΠ
+                                               ` α
+                                                   1 pΠ0 q pT0 q   .
+                                                                     1   3
+
+
+Proof. We reason in T0` . We assume WOpαq and claim RFNΠ11 pΠ03 q pRΠ                 α
+                                                                                        1 pΠ0 q pT0 qq.
+                                                                                        1   3
+                                                            α
+   Note that it suffices to show that RFNΠ1 pΠ3 q pRΠ1 pΠ0 q pT0 qq is true in all the ω-
+                                                 1   0
+                                                              1   3
+                                             α                      1    0
+models of T0 . Indeed, since RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq is a Π1 pΠ3 q sentence, if it fails,
+                                               1   3
+                                                                        α
+this fact is witnessed by some set X and hence RFNΠ11 pΠ03 q pRΠ          1 pΠ0 q pT0 qq fails in all
+                                                                          1   3
+the ω-models of T0 containing X.
+                                                                                 α
+   Now let us consider an ω-model M of T0 and show RFNΠ11 pΠ03 q pRΠ               1 pΠ0 q pT0 qq. We
+                                                                                    1   3
+                                                                            β
+note that, for some fixed k, all the facts of the form M |ù RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq
+                                                                                            1   3
+                                                                                β
+are Π0k . In order to finish the proof it suffices to show M |ù RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq,
+                                                                                  1   3
+for all β ĺ α by transfinite induction on β ĺ α. By the induction hypothesis we
+                                  β
+know that M is a model of RΠ        1 pΠ0 q pT0 q. Since M is an ω-model we need to show
+                                       1   3
+                                                                       β
+that for all the (standard) proofs p of a Π11 pΠ03 q-sentence ϕ in RΠ    1 pΠ0 q pT0 q the
+                                                                         1   3
+sentence ϕ is true in M. We consider some proof p of this form and apply the cut-
+elimination theorem for predicate calculus to make sure that all the intermediate
+formulas in the proof are of the complexity Π1n pΠ0m q for some externally fixed n
+and m (depending only on the complexity of the axioms of T0 ). We proceed by
+showing by induction on formulas in the proof that all of them are true in the
+model M; we can do this since the satisfaction relation for Π1n pΠ0m q-formulas in M
+is arithmetical.                                                                        ❑
+
+Lemma 5.14.
+                           ´             ` α                ˘       ¯
+                  RCA0 $ @α RFNΠ11 pΠ03 q RΠ 1 pΠ0 q pRCA0 q Ñ WOpαq
+                                                     1       3
+
+
+Proof. We prove the lemma by reflexive induction on α in RCA0 . We reason in
+RCA0 and assume the reflexive induction hypothesis
+                          ´            ` β                ˘       ¯
+            @β ă α PrRCA0 RFNΠ11 pΠ03 q RΠ 1 pΠ0 q pRCA0 q Ñ WOpβq .
+                                                         1       3
+26                       FEDOR PAKHOMOV AND JAMES WALSH
+
+
+We need to show that:
+                                     ` α                ˘
+(11)                    RFNΠ11 pΠ03 q RΠ 1 pΠ0 q pRCA0 q Ñ WOpαq
+                                           1       3
+
+So assume the antecedent of (11). From the reflexive induction hypothesis we
+                                                α
+see that for each individual β ă α the theory RΠ  1 pΠ0 q pRCA0 q proves WOpβq.
+                                                                       1   3
+Since WOpβq is a Π11 pΠ03 q-formula, we infer from the antecedent of (11) that @β ă
+α WOpβq. Thus WOpαq.                                                              ❑
+     Now we are ready to prove Theorem 5.11
+Proof. From Theorem 4.17 we know that
+                          α                      εα
+                         RΠ 1 pACA0 q ”Π1 pΠ0 q R 1      pRCA0 q.
+                             1          1   3    Π pΠ0 q   1       3
+                                      εα
+   From Lemma 5.14 we see that RΠ       1 pΠ0 q pRCA0 q proves WOpβq for each β ă εα
+                                        1   3
+             α
+and thus |RΠ1 pACA0 q|WO ě |εα |.
+               1
+                       α
+   In order to prove |RΠ 1 pACA0 q| ď |εα | let us assume that for some β the theory
+                         1
+  α
+RΠ1 pACA0 q proves WOpβq and then show that |β| ă |εα |. Indeed, by Lemma 5.12
+     1
+            α                                β
+the theory RΠ 1 pACA0 q proves RFNΠ1 pΠ0 q pR 1      pRCA0 qq. Hence
+               1                   1   3     Π pΠ0 q   1       3
+                            α                    εα
+                    |β| ă |RΠ 1 pACA0 q|RCA0 “ |R 1
+                                                 Π pΠ0 q
+                                                         pRCA0 q|RCA0 .
+                                 1                         1       3
+
+And Proposition 5.6 gives us
+                                     εα
+                           |εα | “ |RΠ 1 pΠ0 q pRCA0 q|RCA0 ą |β|.
+                                       1       3
+
+This completes the proof.                                                             ❑
+5.3. Extensions of ACA`   0 . It is usually attributed to Kreisel that for extensions
+T Ě ACA0 the proof-theoretic ordinal |T |WO “ |T ` ϕ|WO , for any true Σ11 -sentence
+ϕ (see [20, Theorem 6.7.4,6.7.5]). We note that our notion of reflection rank |T |ACA0
+does not enjoy the same property.
+Remark 5.15. Let us consider an ordinal notation system α for some large recursive
+ordinal, for example the Bachmann-Howard ordinal. Now we modify α to define
+pathological ordinal notation α1 . The order ăα1 is the restriction of ăα to numbers
+m such that @x ď m Prf ACA0 px, 0 “ 1q. And α1 corresponds to the same element
+of the domain of ăα as α (note that since ACA0 is consistent this element is in the
+domain of ăα1 as well). We see externally that α1 is isomorphic to α, since ACA0 is
+consistent. Let us denote by Iso the true Σ11 -sentence that expresses the fact that
+α and α1 are isomorphic. Clearly,
+                       ACA0 ` WOpα1 q ` Iso Ě ACA0 ` WOpαq,
+                   |ACA0 ` WOpα1 q ` Iso|ACA0 ě |ACA0 ` WOpαq|ACA0
+and under our choice of α the rank |ACA0 ` WOpαq|ACA0 will be equal to the
+Bachmann-Howard ordinal. At the same time, the theory ACA0 ` ConpACA0 q
+proves that α1 is isomorphic to some finite order and hence
+                            ACA0 `     ConpACA0 q $ WOpα1 q.
+Hence
+              |ACA0 ` WOpα1 q|ACA0 ď |ACA0 `                   ConpACA0 q|ACA0 “ 0,
+                     REFLECTION RANKS AND ORDINAL ANALYSIS                              27
+
+
+the latter equality follows from Remark 5.5. And thus
+                  |ACA0 ` WOpα1 q|WO ă |ACA0 ` WOpα1 q ` Iso|WO .
+Accordingly, Iso is a true Σ11 sentence that alters the reflection rank of the theory
+ACA0 ` WOpα1 q.
+   We address this problem with two different results. First in Theorem 5.16 we
+show that for any extension T Ě ACA`      0 , |T |ACA0 “ |T |WO . Second we introduce the
+notion of robust reflection rank | ¨ |‹ACA0 that enjoys a number of nice properties and
+at the same time coincides with reflection rank | ¨ |ACA0 , for many natural theories
+                                                              α
+T (in particular, for any any T such that T ”Π11 RΠ             1 pACA0 q, for some ordinal
+                                                                1
+notation α).
+Theorem 5.16. Suppose T Ě ACA`
+                             0 then
+                                    |T |WO “ |T |ACA0 .
+   We prove the following general theorem
+Theorem 5.17. Suppose Π12 pΠ02 q-sound theory T0 is given by a finite list of axioms.
+Then for each U Ě T0` we have
+                                     |U |WO “ |U |T0 .
+Proof. Combining Lemma 5.13 and Proposition 5.6 we see that |U |WO ď |U |T0 .
+In order to show that |U |WO ě |U |T0 we prove that for each α ă |U |T0 we have
+α ă |U |WO . We consider α ă |U |T0 . From Lemma 5.7 we see that there is an
+ordinal notation α and a true Σ11 pΠ02 q-sentence ϕ such that |α| “ α and
+                                                  α
+                          U ` ϕ $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pT0 qq.
+                                                           1       3
+
+Since T0 Ě RCA0 , we have
+                                                α
+                        U ` ϕ $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pRCA0 qq.
+                                                       1       3
+
+And hence by Lemma 5.14 we have U ` ϕ $ WOpαq. Thus
+                            α “ |α| ă |U ` ϕ|WO “ |U |WO .
+This completes the proof of the theorem.                                                 ❑
+5.4. Robust reflection rank. The robust reflection rank |U |‹T0 of a theory U P
+E-T0 over a theory T0 Ě RCA0 is defined as follows:
+                |U |‹T0 “ supt|U ` ϕ|T0 : ϕ is a true Σ11 pΠ02 q-sentenceu.
+Proposition 5.18. For theories T0 Ě RCA0 and U P E-T0 the robust reflection
+rank |U |‹T0 is an ordinal iff U is Π11 pΠ03 q-sound.
+Proof. If U is Π11 pΠ03 q-sound then for any true Σ11 pΠ02 q-sentence ϕ the theory U `ϕ is
+Π11 pΠ03 q-sound. Thus, by Corollary 5.4 each rank |U `ϕ|T0 P On and so |U |‹T0 P On.
+    If U is not Π11 pΠ03 q-sound then there is a false Π11 pΠ03 q sentence ϕ that U proves.
+Let ψ be a true Σ11 pΠ02 q-sentence that is RCA0 -provably equivalent to ϕ. Clearly,
+U ` ψ is inconsistent, so U ` ψ ăΠ11 pΠ03 q U ` ψ and hence 8 “ |U ` ψ|T0 “ |U |‹T0 . ❑
+Proposition 5.19. Suppose T0 Ě RCA0 is Π12 pΠ03 q-sound, U P E-T0 , and for some
+                                          α
+ordinal notation α we have U ”Π11 pΠ03 q RΠ 1 pΠ0 q pT0 q. Then
+                                               1   3
+
+                                  |U |‹T0 “ |U |T0 “ |α|.
+28                         FEDOR PAKHOMOV AND JAMES WALSH
+
+
+Proof. We use Proposition 5.6 and see that
+                                     |U |‹T0 ě |U |T0 “ |α|.
+Let us assume for a contradiction that |U |‹T0 ą |α|. In this case from Lemma 5.7
+there is a true Σ11 pΠ02 q sentence ϕ such that
+                                                     α
+                             U ` ϕ $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pU qq.
+                                                          1       3
+
+Of course, this implies that
+                                                     α
+                           U ` $ ϕ Ñ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pU qq.
+                                                              1       3
+                                α                       1  0
+Note that ϕ Ñ RFNΠ11 pΠ03 q pRΠ   1 pΠ0 q pU qq is a Π1 pΠ3 q sentence. Thus, from the
+                                  1   3
+                               α
+assumption that U ”Π11 pΠ03 q RΠ1 pΠ0 q pT0 q, it follows that:
+                                     1   3
+                  α                                            α
+                RΠ   1 pΠ0 q pT0 q $ ϕ Ñ RFNΠ1 pΠ0 q pRΠ1 pΠ0 q pU qq
+                     1   3                         1   3         1   3
+            α                                          α
+           RΠ 1 pΠ0 q pT0 q ` ϕ $ RFNΠ1 pΠ0 q pRΠ1 pΠ0 q pU qq
+              1   3                       1    3         1   3
+                                                       α
+                                   $ RFNΠ11 pΠ03 q pRΠ   1 pΠ0 q pU q ` ϕq by Lemma 5.9.
+                                                         1   3
+                                            α
+                                   $ ConpRΠ   1 pΠ0 q pU q ` ϕqq
+                                              1     3
+         α
+Thus, RΠ   1 pΠ0 q pT0 q ` ϕ is inconsistent by Gödel’s Second Incompleteness Theorem.
+           1   3
+On the other hand, since T0 is Π12 pΠ03 q sound, RΠ           α                   1   0
+                                                                1 pΠ0 q pT0 q is Π1 pΠ3 q sound by
+                                                                1   3
+                           α
+Lemma 5.8. Thus, RΠ          1 pΠ0 q pT0 q ` ϕ is consistent by Lemma 5.9. This is a contra-
+                             1   3
+diction.                                                                                         ❑
+   Finally we connect the notions of robust reflection rank | ¨ |‹ACA0 and proof-
+theoretic ordinal | ¨ |WO :
+Theorem 5.20. For any theory T P E-ACA0 with robust reflection rank |T |‹ACA0 “
+α we have |T |WO “ εα (here by definition we put ε8 “ 8).
+Proof. First let us show that |T |WO ě εα . We break into cases based on whether
+α “ 8 or α P On
+    Assume α “ 8. Then by Proposition 5.18 there is false Π11 sentence ϕ that is
+provable in T . Now we could construct an ordinal notation α such that WOpαq is
+ACA0 -provably equivalent to ϕ: we put ϕ in the tree normal form [24, Lemma V.1.4]
+and take α to be the Kleene-Brouwer order on the tree. Clearly, T $ WOpαq and
+|α| “ 8. Thus |T |WO “ 8 “ εα .
+    Now assume that α P On. Let us consider some β ă εα and show that |T |WO ą
+β. From the definition of robust reflection rank it is easy to see that we could find
+some true Σ11 pΠ02 q sentence ϕ such that β ă ε |T `ϕ|ACA0 . Since |T ` ϕ|ACA0 is the
+rank of a Σ01 binary relation, |T ` ϕ|ACA0 ă ω1CK . Thus we could choose an ordinal
+notation γ such that |γ| ă |T ` ϕ|ACA0 but β ă ε|γ|`1 . From Lemma 5.7 we infer
+                                                                              γ
+that there is a true Σ11 pΠ02 q-sentence ϕ1 such that T ` ϕ ` ϕ1 $ RFNΠ11 pRΠ   1 pACA0 qq.
+                                                                                1
+We find a β ă εγ`1 such that |β| “ β. By the same reasoning as in the proof of
+                                    γ`1                                     1
+Theorem 5.11 we infer that RΠ        1 pACA0 q $ WOpβq. Thus T ` ϕ ` ϕ $ WOpβq.
+                                     1
+Hence |T ` ϕ ` ϕ1 |WO ą β. From Kreisel’s Theorem about proof-theoretic ordinals
+of extensions of ACA0 we infer that |T |WO “ |T ` ϕ ` ϕ1 |WO ą β.
+    Now let us show that |T |WO ď εα . Assume, for the sake of contradiction, that
+|T |WO ą εα . Then there is an ordinal notation β with |β| “ εα such that |T |WO $
+WOpβq. Let us fix some ordinal notation α such that |α| “ α. Clearly, there is an
+                    REFLECTION RANKS AND ORDINAL ANALYSIS                           29
+
+
+isomorphism between β and εα . Let us denote by Iso the natural Σ11 pΠ02 q-sentence
+expressing the latter fact. We see that T ` Iso $ WOpεα q. Thus by Lemma 5.12 we
+see that
+                                                 εα
+                       T ` Iso $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pRCA0 qq.
+                                                    1   3
+
+From Theorem 4.17 we conclude that
+                                                 α
+                       T ` Iso $ RFNΠ11 pΠ03 q pRΠ 1 pΠ0 q pACA0 qq.
+                                                    1   3
+
+Since over ACA0 every Π11 -formula is equivalent to a Π11 pΠ03 q-formula,
+                                              α
+                           T ` Iso $ RFNΠ11 pRΠ 1 pACA0 qq.
+                                                    1
+
+Therefore
+              |T |‹ACA0 ě |T ` Iso|ACA0 ą |RΠ
+                                            α
+                                              1 pACA0 q|ACA 0 “ |α| “ α,
+                                                1
+
+but |T |‹ACA0 “ α, a contradiction.                                                 ❑
+
+      6. Ordinal notation systems based on reflection principles
+   In this section we turn to ordinal notation systems based on reflection principles,
+like the one Beklemishev introduced in [3]. We will formally describe such a nota-
+tion system momentarily, but, roughly, the elements of such notation systems are
+theories axiomatized by reflection principles and the ordering on them is given by
+consistency strength. Beklemishev endorsed the use of such notation systems as an
+approach to the well-known canonicity problem of ordinal notation systems. Since
+then, such notation systems have been intensively studied; see [12] for a survey of
+these notation systems and their properties.
+   We will consider ordinal notation systems based on the calculus RC0 due to
+Beklemishev [6]. In earlier works, e.g. [3] on modal logic based ordinal analysis,
+ordinal notation systems arose from fragments of the polymodal provability logic
+GLP. However, this application of polymodal provability logic didn’t required the
+full expressive power of GLP. Thus, starting from a work of Dashkov [10], strictly
+positive modal logics have been isolated that yield the same ordinal notation system
+as the logic GLP, but are much simpler from a technical point of view.
+   The set of formulas of RC0 is given by the following inductive definition:
+                  F ::“ J | F ^ F | ✸n F , where n ranges over N.
+An RC0 sequent is an expression A $ B, where A and B are RC0 -formulas. The
+axioms and rules of inference of RC0 are:
+    (1) A $ A; A $ J; if A $ B and B $ C then A $ C;
+    (2) A ^ B $ A; A ^ B $ B; if A $ B and A $ C then A $ B ^ C;
+    (3) if A $ B then ✸n A $ ✸n B, for all n P N;
+    (4) ✸n ✸n A $ ✸n A, for every n P N;
+    (5) ✸n A $ ✸m A, for all n ą m;
+    (6) ✸n A ^ ✸m B $ ✸n pA ^ ✸m Bq, for all n ą m.
+   Let us describe the intended interpretation of RC0 -formulas in L1 -sentences. The
+interpretation J˚ of J is 0 “ 0. The interpretation pA ^ Bq˚ is A˚ ^ B ˚ . The
+interpretation p✸n Aq˚ is RFNΣn pA˚ q. A routine check by induction on the length
+of RC0 -derivations shows that if A $ B then EA ` A˚ $ B ˚ , for any RC0 -formulas
+A and B.
+   For a more extensive coverage of positive provability logic see [7].
+30                          FEDOR PAKHOMOV AND JAMES WALSH
+
+
+  We denote by W the set of all RC0 formulas. The binary relation ăn , and the
+natural equivalence relation „ are given by
+                        def                             def
+              A ăn B ðñ B $ ✸n A,             A „ B ðñ B $ A and A $ B.
+The Beklemishev ordinal notation system for ε0 is the structure pW{„, ă0 q.
+  The following result is due to Beklemishev (see [5, 6]):
+Theorem 6.1. pW{„, ă0 q is a well-ordering with the order type ε0 .
+   The transitivity of pW{„, ă0 q is trivial. The linearity of pW{„, ă0 q is provable
+by a purely syntactical argument within the system RC0 . But Beklemishev’s proof of
+the well-foundedness of pW{„, ă0 q was based on the construction of an isomorphism
+with Cantor’s ordinal notation system for ε0 , i.e., Cantor normal forms.
+   Here we will give a proof of the well-foundedness part of Theorem 6.1 by provid-
+ing an alternative interpretation of the ✸n ’s by reflection principles in second-order
+arithmetic and then applying the results of §3 to derive well-foundedness.
+Theorem 6.2. pW, ă0 q is a well-founded relation.
+Proof. We prove that the set W of RC0 -formulas is well-founded with respect to
+ă0 .
+   We give an alternative interpretation of RC0 . According to this interpretation,
+the image J˚ of J is 0 “ 0, pA ^ Bq˚ is A˚ ^ B ˚ , and p✸n Aq˚ is RFNΠ1n`1 pACA0 `
+A˚ q.
+   We note that if A $ B is a derivable RC0 -sequent then ACA0 ` A˚ $ B ˚ . This
+can be checked by a straightforward induction on RC0 -derivations. Also from the
+definition it is clear that for any A the theory ACA0 ` A˚ is Π11 -sound (and in fact
+true A˚ is true).
+   Now assume for a contradiction that there is an infinite descending chain A0 ą0
+A1 ą0 . . . of RC0 -formulas. Then A˚0 , A˚1 , . . . is an infinite sequence of sentences
+such that ACA0 `A˚i $ RFNΠ11 pACA0 `A˚i`1 q. Henceforth we have a ăΠ11 -descending
+chain of Π11 -sound extensions of ACA0 , contradicting Theorem 3.2.                    ❑
+  The key fact that we have used in this proof is that all the theories A˚i are
+Π11 -sound.In fact all the theories under consideration are subtheories of ACA and
+hence the proof is naturally formalizable in ACA0 ` RFNΠ11 pACAq.4
+  Now we show that the same kind of argument could be carried in ACA0 itself.
+Theorem 6.3. For each A P W, the theory ACA0 proves that ptB P W | B ă0
+Au, ă0 q is well-founded.
+Proof. Note that in RC0 any formula A follows from formulas ✸n J such that, for
+all ✸m that occur in A, m ă n; this fact could be proved by a straightforward
+induction on length of A. Clearly, for any such n, the set tB P W | B ă0 Au is a
+subset of tB P W | B ă0 ✸n Ju. Thus, without loss of generality, we may conside
+only the case of A being of the form ✸n J.
+   Now we reason in ACA0 . We assume for a contradiction that there is an infinite
+descending chain ✸n J ą0 A0 ą0 A1 ą0 . . . of RC0 -formulas.
+     4The fact that ACA ”     RFNΠ1 pACA0 q could be proved by a standard technique going back
+                          Π1
+                           8       8
+to Kreisel and Lévy [16]. A study of the exact correspondence between restrictions of the schemes
+of reﬂection and induction in the setting of second order arithmetic has been recently performed
+by Frittaion [14].
+                      REFLECTION RANKS AND ORDINAL ANALYSIS                                   31
+
+
+   We construct a countably-coded ω-model M of RCA0 that contains this chain.
+Note that using arithmetical comprehension we could construct a (set encoding)
+partial satisfaction relation for M that the sentence RCA0 (conjunction of all axioms
+from some natural finite axiomatization of RCA0 ) and all Π1n`1 pΠ03 q formulas. We
+want to show that if RCA0 proves some Π1n`1 pΠ03 q sentence ϕ then ϕ is true in M.
+For this we consider any cut-free proof p of the sequent RCA0 , ϕ. And next by
+induction on subproofs of p show that all sequents in p are valid in M (according
+to the partial satisfaction relation that we constructed above). Hence the principle
+RFNΠ1n`1 pΠ03 q pRCA0 q holds in M.
+   We again define an alternative interpretation of RC0 . The interpretation J˚ is
+0 “ 0, the interpretations pA^Bq˚ are A˚ ^B ˚ , and the intepretations p✸k Ai q˚ are
+RFNΠ1k`1 pΠ03 q pRCA0 ` A˚i q. From the previous paragraph we see that M |ù p✸n Jq˚ .
+And since ✸n J ą0 A0 , we have M |ù p✸0 A0 q˚ , i.e., M |ù RFNΠ11 pΠ03 q pRCA0 ` A˚0 q.
+Thus in M there is an infinite sequence of theories RCA0 ` A˚0 , RCA0 ` A˚1 , . . . such
+that RCA0 ` A˚i $ RFNΠ11 pΠ03 q pRCA0 ` A˚i`1 q and RFNΠ11 pΠ03 q pRCA0 ` A˚0 q. Since M
+is a model of RCA0 , by Theorem 3.3 we reach a contradiction.                          ❑
+
+
+                                        References
+ [1] Lev Beklemishev. Iterated local reﬂection versus iterated consistency. Annals of Pure and
+     Applied Logic, 75(1-2):25–48, 1995.
+ [2] Lev Beklemishev. Proof-theoretic analysis by iterated reﬂection. Archive for Mathematical
+     Logic, 42(6):515–552, 2003.
+ [3] Lev Beklemishev. Provability algebras and proof-theoretic ordinals, I. Annals of Pure and
+     Applied Logic, 128(1-3):103–123, 2004.
+ [4] Lev Beklemishev. Reﬂection principles and provability algebras in formal arithmetic. Russian
+     Mathematical Surveys, 60(2):197, 2005.
+ [5] Lev Beklemishev. Veblen hierarchy in the context of provability algebras. In P. Hájek,
+     L. Valdés-Villanueva, and D. Westerståhl, editors, Logic, Methodology and Philosophy of
+     Science, Proceedings of the Twelfth International Congress, pages 65–78. Kings College Pub-
+     lications, London, 2005. Preprint: Logic Group Preprint Series 232, Utrecht University, June
+     2004.
+ [6] Lev Beklemishev. Calibrating provability logic: From modal logic to reﬂection calculus. Ad-
+     vances in modal logic, 9:89–94, 2012.
+ [7] Lev Beklemishev. Positive provability logic for uniform reﬂection principles. Annals of Pure
+     and Applied Logic, 165(1):82–105, 2014.
+ [8] Lev Beklemishev. Reﬂection calculus and conservativity spectra. arXiv preprint
+     arXiv:1703.09314, 2017.
+ [9] Lev Beklemishev and Fedor Pakhomov. Reﬂection algebras and conservation results for the-
+     ories of iterated truth. arXiv preprint arXiv:1908.10302, 2019.
+[10] Evgenij Dashkov. On the positive fragment of the polymodal provability logic GLP. Mathe-
+     matical Notes, 91(3-4):318–333, 2012.
+[11] Ali Enayat and Fedor Pakhomov. Truth, disjunction, and induction. Archive for Mathematical
+     Logic, 58(5):753–766, Aug 2019.
+[12] David Fernández-Duque. Worms and spiders: Reﬂection calculi and ordinal notation systems.
+     arXiv preprint arXiv:1605.08867, 2016.
+[13] Harvey Friedman. Uniformly deﬁned descending sequences of degrees. The Journal of Sym-
+     bolic Logic, 41(2):363–367, 1976.
+[14] Emanuele Frittaion. Uniform reﬂection in second order arithmetic. 2019.
+[15] Petr Hájek and Pavel Pudlák. Metamathematics of first-order arithmetic, volume 3. Cam-
+     bridge University Press, 2017.
+[16] Georg Kreisel and Azriel Lévy. Reﬂection principles and their use for establishing the com-
+     plexity of axiomatic systems. Mathematical Logic Quarterly, 14(7âĂŘ12):97–142, 1968.
+[17] Per Lindström. Aspects of incompleteness, volume 10. Cambridge University Press, 2017.
+32                        FEDOR PAKHOMOV AND JAMES WALSH
+
+
+[18] Patrick Lutz and James Walsh. Incompleteness and jump hierarchies. arXiv preprint
+     arXiv:1909.10603, 2019.
+[19] Fedor Pakhomov and James Walsh. Reﬂection ranks and ordinal analysis. arXiv preprint
+     arXiv:1805.02095v1, 2018.
+[20] Wolfram Pohlers. Proof theory: The first step into impredicativity. Springer Science, 2008.
+[21] Michael Rathjen. The realm of ordinal analysis. In Sets and Proofs, pages 219–279. Cambridge
+     University Press, 1999.
+[22] Ulf R. Schmerl. A ﬁne structure generated by reﬂection formulas over primitive recursive
+     arithmetic. Studies in Logic and the Foundations of Mathematics, 97:335–350, 1979.
+[23] Ulf R. Schmerl. Iterated reﬂection principles and the ω-rule. The Journal of Symbolic Logic,
+     47(4):721–733, 1982.
+[24] Stephen G. Simpson. Subsystems of second order arithmetic, volume 1. Cambridge University
+     Press, 2009.
+[25] Stephen G. Simpson and Rick L. Smith. Factorization of polynomials and Σ10 induction.
+     Annals of Pure and Applied Logic, 31(2):289–306, 1986.
+[26] Craig Smorynski. Self-reference and modal logic. Springer Science &amp; Business Media,
+     2012.
+[27] John Steel. Descending sequences of degrees. The Journal of Symbolic Logic, 40(1):59–61,
+     1975.
+
+     Steklov Mathematical Institute, Moscow
+     Institute of Mathematics of the Czech Academy of Sciences
+     E-mail address: pakhfn@mi-ras.ru
+
+     Group in Logic and the Methodology of Science, University of California, Berkeley
+     E-mail address: walsh@math.berkeley.edu
+

@@ -1,7 +1,7 @@
 {
-  "round_id": "C0002-d4cdd1f7",
-  "track": "A",
+  "round_id": "C0003-25da64f9",
+  "track": "B",
   "advance": true,
-  "summary": "LU-A-Q3 answered: Qi's epsilon_0 is internal to the embedding algebra. Theorem D (proved; executed on 3,046 ordinals): Qi's pattern sequences are Carlson's order-1 patterns with the same ordinal meaning (least R_1 copy of the forest of gamma has top P(gamma), filling [w^gamma, lh(w^gamma)]); Qi's Lemma 3.15 (E(m) = gamma[2^m], built from application) re-checked on 199 ordinals. Candidate D4' (patterns of embeddings of order 1) is the first with a calibration; bridge B5 (reflection = application at epsilon_0); next rung LU-A-Q5.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R03.md"
+  "summary": "Kill-test LU-B-Q1 run on Pakhomov-Walsh (read in full). Anatomy: soundness is used once, to absorb the statement 'the tail descends'; bounding proof length makes that statement Pi_1, so Sigma_1-soundness suffices. Theorem F (proved): no descending recursive sequence for the Sigma_1-reflection jump at elementary proof length (finite Goedel II for that jump as constant case); Theorem F' (finite form of PW 3.5). Constraint LU-B-K1: for the consistency jump on coNP statements the proof breaks at one step, not repaired by Pudlak's conjecture. Reflection-rank line of Track B PARKED; remainder continues via bridge B2 under Track C.",
+  "checkpoint": "tracks/B-finite-reflection/notes/B-R02.md"
 }
