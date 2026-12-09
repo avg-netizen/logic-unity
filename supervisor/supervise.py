@@ -28,13 +28,13 @@ BRIEF = str(HERE.relative_to(ROOT) / 'BRIEF.md')
 POLL = 15
 STABLE = 20
 
-LIMIT_PHRASES = (
-    'hit your limit',
-    'weekly limit',
-    'usage limit',
-    'out of extra usage',
-    'rate limit',
-    'limit reached',
+LIMIT_PATTERNS = (
+    re.compile(r"\byou(?:'ve| have)\s+hit\s+your\b", re.I),
+    re.compile(r"\b(?:weekly|session|usage)\s+limit\s+(?:reached|exceeded)\b", re.I),
+    re.compile(r"\bout\s+of\s+extra\s+usage\b", re.I),
+    re.compile(r"\brate_limit_error\b", re.I),
+    re.compile(r"\b(?:api|request|anthropic)\s+rate\s+limit\b", re.I),
+    re.compile(r"\b(?:limit|usage)\s+resets\b", re.I),
 )
 
 
@@ -162,13 +162,13 @@ def styled_lines(screen):
 
 
 def detect_usage_limit(screen, assistant_text=''):
-    plain = ANSI.sub('', screen).lower()
-    # Check only the lower portion of the screen (latest output + status bar)
-    recent_screen = '\n'.join(plain.splitlines()[-25:])
-    combined = recent_screen + '\n' + (assistant_text or '').lower()[-800:]
-    for phrase in LIMIT_PHRASES:
-        if phrase in combined:
-            return phrase
+    plain = ANSI.sub('', screen)
+    # Check only actual CLI status/error lines (avoid matching math prose like "degenerate limits").
+    recent_screen = '\n'.join(plain.splitlines()[-15:])
+    for pattern in LIMIT_PATTERNS:
+        m = pattern.search(recent_screen)
+        if m:
+            return m.group(0)
     return None
 
 
