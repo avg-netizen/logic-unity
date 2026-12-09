@@ -1,7 +1,7 @@
 {
-  "round_id": "C0004-dac24fcb",
-  "track": "C",
+  "round_id": "C0005-87bad85d",
+  "track": "A",
   "advance": true,
-  "summary": "Yolcu-Aaronson-Heule read; their open question (no natural matrix interpretation for the mixed-base Collatz system T?) is LU-C-Q2. Two rungs closed. Theorem P (proved): the rules admit a closed walk in digit counts through every rule, so no position-blind potential works in any dimension or ordinal height (additive/ordinal weights, all commuting interpretations). Theorem L (hand proof + z3 over unbounded integers): dimension one impossible in every proof mode; single-rule deletions that rescue it match the paper's Table 1. Closed-form orbit families in T verified and tested against the paper's dimension-2 interpretation. First open case: dimension 2, non-commuting.",
-  "checkpoint": "tracks/C-collatz/notes/C-R02.md"
+  "summary": "LU-A-Q6 answered. Audit of Qi's proof: its only set-theoretic inputs are a Laver-Steel-type well-foundedness and a counting lemma; both proved inside the canonical Dougherty-Jech algebra (FLS via a*b > a in Laver tables; LIN). Theorem Q (from literature read): 'A_inf is free' alone implies F dominates every PA-provably total function, so PA does not prove freeness, with no large-cardinal hypothesis. Calibration in tables up to A_19: Qi's base facts confirmed, zero pattern tight, one-node pattern predicted beyond gamma_256, LIN attained for m<=4; a doubling-homomorphism guess refuted.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R04.md"
 }

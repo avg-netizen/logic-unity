@@ -1,0 +1,225 @@
+{
+ "what": "replacements for the two set-theoretic inputs of Qi's Theorem 2.25, checked",
+ "FLS: a*b > a for non-identity a, exhaustively for n <=": 9,
+ "FLS_ok": true,
+ "longest_application_chain_among_non_identity_classes": {
+  "1": 1,
+  "2": 3,
+  "3": 7,
+  "4": 15,
+  "5": 31,
+  "6": 63,
+  "7": 127,
+  "8": 255,
+  "9": 511
+ },
+ "arrows_found": 36,
+ "lined_triples_found": 43,
+ "LIN: end - c >= 2^m for every lined triple": true,
+ "max_linedness_found": 4,
+ "least_end_for_each_m (c, t_0, t_m)": {
+  "1": [
+   0,
+   1,
+   2
+  ],
+  "2": [
+   0,
+   1,
+   4
+  ],
+  "3": [
+   0,
+   1,
+   8
+  ],
+  "4": [
+   0,
+   1,
+   16
+  ]
+ },
+ "tight_triples (c, t_0, t_m, m) with t_m - c = 2^m": [
+  [
+   0,
+   1,
+   2,
+   1
+  ],
+  [
+   0,
+   1,
+   4,
+   2
+  ],
+  [
+   0,
+   1,
+   8,
+   3
+  ],
+  [
+   0,
+   1,
+   16,
+   4
+  ],
+  [
+   2,
+   3,
+   4,
+   1
+  ],
+  [
+   4,
+   5,
+   6,
+   1
+  ],
+  [
+   4,
+   5,
+   8,
+   2
+  ],
+  [
+   6,
+   7,
+   8,
+   1
+  ],
+  [
+   8,
+   9,
+   10,
+   1
+  ]
+ ],
+ "doubling_x->2^k.x_is_a_homomorphism (n: [k=1..n-1])": {
+  "2": [
+   true
+  ],
+  "3": [
+   true,
+   true
+  ],
+  "4": [
+   false,
+   true,
+   true
+  ],
+  "5": [
+   false,
+   true,
+   true,
+   true
+  ],
+  "6": [
+   false,
+   true,
+   false,
+   true,
+   true
+  ],
+  "7": [
+   false,
+   false,
+   false,
+   true,
+   true,
+   true
+  ],
+  "8": [
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true
+  ],
+  "9": [
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ "sharp_witnesses (k, crit, a(gamma_0), a(gamma_k)) for a = j_(2^k - 1)": [
+  [
+   1,
+   0,
+   1,
+   2
+  ],
+  [
+   2,
+   0,
+   2,
+   4
+  ],
+  [
+   3,
+   0,
+   3,
+   null
+  ],
+  [
+   4,
+   0,
+   4,
+   8
+  ],
+  [
+   5,
+   0,
+   5,
+   null
+  ],
+  [
+   6,
+   0,
+   6,
+   null
+  ],
+  [
+   7,
+   0,
+   7,
+   null
+  ],
+  [
+   8,
+   0,
+   8,
+   16
+  ]
+ ],
+ "base_facts": {
+  "critical_sequence_of_j (kappa_0..kappa_3 as gamma-indices)": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "Lemma 3.4, n=2: j_(2)(j) = j_3 sends kappa_0 -> kappa_2 -> kappa_3": [
+   0,
+   2,
+   4
+  ],
+  "Lemma 3.1: j_11 has crit kappa_0 and sends kappa_0 -> kappa_2, kappa_1 -> kappa_3": [
+   0,
+   2,
+   4
+  ],
+  "Lemma 3.1: j_11(kappa_2) and j_7(kappa_2) (None = undecided by A_19)": [
+   null,
+   null
+  ],
+  "zero pattern: (kappa_0, kappa_1, kappa_3) is 2-lined, witnesses j and j_3": 2
+ }
+}

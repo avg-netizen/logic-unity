@@ -297,3 +297,35 @@ def test_published_interpretation_matches_the_paper():
     chk = rw.published_interpretation_check(6)
     assert not chk["rules_strict_at_sample_points"]["f1->0t"]
     assert sum(chk["rules_strict_at_sample_points"].values()) == 10
+
+
+# ---- Round 4, Track A ------------------------------------------------------------------
+import qi_transfer as qt           # noqa: E402
+
+
+def test_finite_laver_steel():
+    assert all(qt.fls_holds(n) for n in range(0, 8))
+    assert [qt.longest_application_chain(n) for n in range(1, 7)] == [1, 3, 7, 15, 31, 63]
+
+
+def test_linedness_lower_bound_and_sharpness_small():
+    arr = qt.arrows(12, 6, 40)
+    lin = qt.linedness(arr)
+    assert all(end - c >= 2 ** m for (c, start, end), m in lin.items())
+    assert lin[(0, 1, 2)] == 1 and lin[(0, 1, 4)] == 2 and lin[(0, 1, 8)] == 3
+
+
+def test_base_facts_of_qi_in_the_canonical_algebra():
+    M = 12
+    j11, j3 = ea.left_power(11), ea.left_power(3)
+    assert [ea.cr("x", M), ea.e("x", 0, M), ea.e("x", 1, M), ea.e("x", 2, M)] == [0, 1, 2, 4]
+    assert [ea.cr(j3, M), ea.e(j3, 0, M), ea.e(j3, 2, M)] == [0, 2, 4]        # kappa_0 -> kappa_2 -> kappa_3
+    assert [ea.cr(j11, M), ea.e(j11, 0, M), ea.e(j11, 1, M)] == [0, 2, 4]     # Lemma 3.1, first two arrows
+    assert ea.e(j11, 2, M) is None                                           # third arrow is past the horizon
+
+
+def test_refuted_guess_about_powers_of_two_minus_one():
+    M = 12
+    assert ea.e(ea.left_power(3), 2, M) == 4          # k = 2: gamma_2 -> gamma_4
+    assert ea.e(ea.left_power(7), 3, M) is None       # k = 3: not gamma_6
+    assert not qt.doubling_holds(4, 1) and qt.doubling_holds(4, 2)

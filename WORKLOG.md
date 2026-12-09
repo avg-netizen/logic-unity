@@ -146,3 +146,25 @@ Results (`tracks/C-collatz/notes/C-R02.md`):
 - Bridge B3 addendum: "raising the ordinal is idle" now has a theorem in each track.
 
 Checks: `pytest -q tests` — 22 passed.
+
+## 2026-12-09 — round 4, Track A (Claude Fable 5.2, continuation C0005-87bad85d)
+
+Target: LU-A-Q6 (does Qi's lower bound need I3?).
+
+Read for this: Qi §2 in full and §3 again, as an audit of what each step uses; the
+Jiang–Zhang formalization report; Dougherty–Jech §9 again.
+
+Results (`tracks/A-reflection-algebra/notes/A-R04.md`):
+
+- Audit: two inputs of Qi's proof are theorems about V_λ — a Laver–Steel-type
+  well-foundedness (Dougherty II) and a counting lemma (Dougherty I).
+- PROVED: FLS (a∗b > a gives well-foundedness in the canonical algebra) and LIN (the
+  counting lemma, in any embedding algebra).
+- Theorem Q (PROVED from LITERATURE read): "A_∞ is free" alone implies F dominates every
+  PA-provably total function; PA does not prove "A_∞ is free". No large cardinals.
+- CALIBRATION in the canonical algebra up to A₁₉: Qi's starting facts confirmed where the
+  tables decide; the zero pattern is tight (κ₃ = γ₄); the one-node pattern's top is
+  predicted beyond γ₂₅₆ and is indeed undecided; LIN attained for m ≤ 4.
+- REFUTED on the way: a doubling-homomorphism guess (LU-A-C3). Open: LU-A-Q7.
+
+Checks: `pytest -q tests` — 26 passed.

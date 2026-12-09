@@ -5,7 +5,8 @@ cd "$(dirname "$0")"
 ( cd tracks/A-reflection-algebra/code && python3 laver.py > ../results/laver_harness.json \
   && python3 injection_bracket.py > ../results/injection_bracket.json \
   && python3 embedding_algebra.py 18 5 6 > ../results/embedding_algebra.json \
-  && python3 qi_patterns.py 10 7 > ../results/qi_patterns.json )
+  && python3 qi_patterns.py 10 7 > ../results/qi_patterns.json \
+  && python3 qi_transfer.py 19 8 300 > ../results/qi_transfer.json )
 ( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
   && python3 rewriting.py > ../results/rewriting.json \
   && python3 collatz_tautologies.py 20 400 > ../results/collatz_tautologies.json 2> ../results/collatz_tautologies.log )

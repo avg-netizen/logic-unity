@@ -88,3 +88,9 @@ the information the rank reads. The same shape as Theorem H in Track A (raising 
 ordinal buys nothing for embedding algebras) and as LU-B-K1 in Track B (nothing to carry
 down a chain of coNP statements). Three tracks, one negative: in each, the first natural
 generalization "go higher" is provably idle.
+
+**B5, addendum 2026-12-09 (A-R04).** The bridge "reflection is application, at ε₀" no
+longer passes through set theory on either side. The application side is the canonical
+embedding algebra on ω (it exists iff A_∞ is free), and Qi's bound holds there
+(Theorem Q). So the two descriptions of one operation on forests are both arithmetic:
+Σ₁-elementarity among ordinals below ε₀, and application among increasing functions on ω.

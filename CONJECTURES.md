@@ -18,6 +18,8 @@ Status: OPEN. Two exact instances, one after reduction, two not instances (A-R01
 Where on the reflection scale is "Laver's F is total"? Known: not provable in PA (Qi),
 provable from I3, open in ZFC. Any reflection algebra must answer or bound this.
 Status: OPEN (it is a known open problem; listed as the track's calibration target).
+Status 2026-12-09 (A-R04): the lower bound "not provable in PA" holds without any
+large-cardinal assumption (LU-A-T3). The question is about one Π₂ sentence of arithmetic.
 
 **LU-A-Q2** — QUESTION, 2026-12-09.
 Does ZFC prove there is an ordinal α and a set of increasing self-maps of α with a
@@ -88,6 +90,35 @@ remark that the intermediate bound "is expected to generalize beyond PA" suggest
 **LU-A-Q6** — QUESTION, 2026-12-09 (A-R03).
 Does Qi's Theorem 2.25 hold in every Dougherty–Jech embedding algebra, so that
 PRA + "A_∞ is free" proves that F dominates H_ε₀?
+Status 2026-12-09 (A-R04): ANSWERED for truth, open for the base theory. The theorem holds
+in the canonical embedding algebra (LU-A-T3), so "A_∞ is free" implies the domination in
+ZFC without large cardinals. Which weak theory proves the implication was not checked.
+
+**LU-A-L1** — PROVED, 2026-12-09 (A-R04). *FLS, finite Laver–Steel.*
+In the canonical embedding algebra, a chain a₀, a₀·b₀, (a₀·b₀)·b₁, … all of whose members
+have critical point below γₙ has at most 2ⁿ − 1 members, because a∗b > a in Aₙ for
+non-identity a. EXECUTED for n ≤ 9 (bound attained).
+
+**LU-A-L2** — PROVED, 2026-12-09 (A-R04). *LIN.*
+If c < t₀ < … < t_m are critical points and for each i some embedding has critical point
+c and sends c ↦ t_(i−1) ↦ t_i, then [c, t_m) contains at least 2^m critical points. Holds
+in any embedding algebra on any well-order. EXECUTED on 43 triples; attained for m ≤ 4.
+
+**LU-A-T3** — PROVED from LITERATURE (read), 2026-12-09 (A-R04). *Theorem Q.*
+If A_∞ is free then Qi's Theorem 2.25 and his bound F(n+3) > H_ε₀(2ⁿ − 1) hold in the
+canonical embedding algebra; hence F dominates every PA-provably total function, and PA
+does not prove "A_∞ is free". No large-cardinal hypothesis. Rests on Qi's proof as
+written, on Dougherty–Jech's transfer of Dougherty's computations, and on L1, L2.
+
+**LU-A-C3** — REFUTED, 2026-12-09 (A-R04).
+Guess: for every k, j_(2^k − 1) sends γ₀ ↦ γ_k ↦ γ_2k (equivalently x ↦ 2^k·x is always a
+homomorphism A_(n−k) → A_n). True for k = 1, 2, 4, 8; false for k = 3 (second image
+undecided by A₁₉) and the doubling map fails to be a homomorphism for, e.g., (n, k) =
+(4, 1), (7, 2), (6, 3).
+
+**LU-A-Q7** — QUESTION, 2026-12-09 (A-R04).
+Is (γ₀, γ₁, γ_(2^m)) m-lined for every m? True for m ≤ 4 (EXECUTED). Equivalently: is
+Dougherty's counting lemma sharp at every level.
 
 **LU-A-S1** — SPECULATION, 2026-12-09.
 The four families pair off as ind-objects (patterns, dilators) and pro-objects (Laver

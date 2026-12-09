@@ -97,7 +97,7 @@ A candidate earns attention by returning one of these as a consequence:
 | K1 | ε₀ = order type of the core of R₁ | Carlson (LITERATURE, via logic-lineages) |
 | K2 | \|KPl₀\| for the core of R₂ | Wilken 2018 (same) |
 | K3 | The tables A_n, with row periods (row 1: 1,1,2,4,4,8,8,8,8,16,…) | EXECUTED, `results/laver_harness.json` |
-| K4 | Laver's F dominates every PA-provably total function | Qi 2025/26 (LITERATURE read: `collected-papers/text/2025-notes-laver-tables.txt`) |
+| K4 | Laver's F dominates every PA-provably total function | Qi 2025/26 (LITERATURE read); from "A_∞ is free" alone by Theorem Q (round 4) |
 | K5 | Positive braids are well-ordered in type ω^ω^ω, with unprovability thresholds for IΣ₁, IΣ₂ | Laver, Burckel; Carlucci–Dehornoy–Weiermann (LITERATURE read: abstract) |
 | K6 | Hindman's theorem from an idempotent | Galvin–Glazer (LITERATURE memory) |
 | K7 | Goodstein ↔ ε₀ through base change as a dilator | Abrusci–Girard–van de Wiele (LITERATURE memory) |
@@ -109,6 +109,14 @@ fills [ω^γ, lh(ω^γ)]; PROVED, EXECUTED on 3,046 ordinals), and Qi's fundamen
 operation, built from application of embeddings, is γ ↦ γ[2^m] (his Lemma 3.15,
 re-checked on 199 ordinals). The lower bound "F dominates H_ε₀" is thus the statement that
 order-1 patterns have realizations by embeddings low in the critical sequence.
+
+**Round 4: the lower bound needs no large cardinal** ([notes/A-R04.md](notes/A-R04.md)).
+Qi's proof uses two theorems about embeddings of V_λ (a Laver–Steel-type
+well-foundedness, and a counting lemma). Both hold in the canonical Dougherty–Jech
+algebra by short arguments (FLS: a∗b > a in every Laver table; LIN). So "A_∞ is free"
+alone implies F dominates every PA-provably total function, and PA does not prove "A_∞ is
+free" (Theorem Q; PROVED from LITERATURE read). Patterns of embeddings are finite
+configurations in a first-order structure on ω.
 
 **The gap that makes K4 the central target.** "F is total" (equivalently, the periods of
 row 1 are unbounded) is provable from I3, is not provable in PA, and no bound between is
@@ -146,20 +154,19 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done: A-E3 withdrawn by C7; Dougherty–Jech read; Qi read and LU-A-Q3 answered.)
+(Done: A-E3 withdrawn; Dougherty–Jech and Qi read; LU-A-Q3 and LU-A-Q6 answered.)
 
-1. **LU-A-Q5, the second rung.** Read Qi's general blps (rows longer than the canonical
-   ones; his p_BO) as patterns. Do they leave order 1 — for R₁⁺ or order 2 — and does a
-   realization then force growth at Bachmann–Howard or |KPl₀|? Method: extend
-   `qi_patterns.py` to evaluate his f on general blps for small parameters and compare
-   with Hardy values at candidate ordinals; read his §4 and §5.
-2. **LU-A-Q6, the base theory.** Does Qi's Theorem 2.25 hold in every Dougherty–Jech
-   embedding algebra? If so PRA + "A_∞ is free" proves F dominates H_ε₀ and the lower
-   bound for the strength of freeness is a theorem about the algebra, not about I3.
-3. **D1**, now concrete: Carlson's isominimality (least copy of a pattern) against
-   Dougherty–Jech's uniqueness (Theorem 8.1). With D4′ both are statements about
-   realizations of the same forests; write the common definition and test initiality.
-4. **LU-A-Q4** (Dougherty–Jech §10) and **D3** as before.
+1. **LU-A-Q5, the second rung.** What do Qi's general patterns (rows longer than the
+   canonical ones; his p_BO, p_init) denote? Implement his operations M, comp, fullcomp
+   and the recursion for f symbolically — as an ordinal assignment o(p) with o(p.E(m)) a
+   fundamental sequence — and see whether p_init stays below ε₀·k, reaches ε₀^ω-type
+   ordinals, or leaves the Cantor normal form range altogether. His Question 1 asks for
+   exactly this evaluation.
+2. **D1**: Carlson's isominimality against Dougherty–Jech's uniqueness, as one statement
+   about realizations of forests.
+3. **LU-A-Q7**: is LIN attained for every m (is (γ₀, γ₁, γ_(2^m)) always m-lined)?
+4. **LU-A-Q4** (Dougherty–Jech §10) and **D3**.
+5. The base theory of Theorem Q (does IΣ₁ + "A_∞ is free" prove H_ε₀ total?).
 
 ## What would end the track
 
