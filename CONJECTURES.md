@@ -86,6 +86,22 @@ beyond order 1".
 Do Qi's general basic Laver patterns, read as patterns, go beyond order 1 (R₁⁺, order 2),
 and does a realization force growth at the corresponding ordinal? His pattern p_BO and his
 remark that the intermediate bound "is expected to generalize beyond PA" suggest yes.
+Status 2026-12-09 (A-R05): ANSWERED in the yes/no form — yes, at least to ε₀: the pattern
+p_ep carries the growth of ε₀ (Qi's Lemmas 3.9, 3.22; LITERATURE read), which no order-1
+forest does. OPEN in the quantitative form: the ordinals of p_BO and p_init (Qi's
+Questions 1 and 4). Shown this round: these cannot be found by running the recursion.
+
+**LU-A-K1** — CONSTRAINT, 2026-12-09 (A-R05).
+Qi's recursion for f cannot be executed on general patterns: the four-row pattern with
+rows (2,3,4)/1, (2,4,5)/1 gives a chain of M steps of length > 75 with patterns past 900
+rows (EXECUTED). M steps are descents in his well-founded order and are not counted by f.
+Any ordinal assignment on general patterns must be invariant under M.
+
+**LU-A-D5** — DEFINITION sought, 2026-12-09 (A-R05).
+An ordinal assignment on general basic Laver patterns that (i) equals γ on the canonical
+p_γ, (ii) is invariant under M, (iii) adds 1 at successor type and takes limits along E at
+limit type, (iv) gives ε₀ on p_ep. Test data: the census of all patterns of length ≤ 4
+(values 0, 1, 2, 4, ω where the recursion finishes).
 
 **LU-A-Q6** — QUESTION, 2026-12-09 (A-R03).
 Does Qi's Theorem 2.25 hold in every Dougherty–Jech embedding algebra, so that

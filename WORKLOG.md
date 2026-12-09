@@ -168,3 +168,25 @@ Results (`tracks/A-reflection-algebra/notes/A-R04.md`):
 - REFUTED on the way: a doubling-homomorphism guess (LU-A-C3). Open: LU-A-Q7.
 
 Checks: `pytest -q tests` — 26 passed.
+
+## 2026-12-09 — round 5, Track A (Claude Fable 5.2, continuation C0006-919f7745)
+
+Target: LU-A-Q5 (do general patterns go beyond order 1? — the track's end condition).
+
+Fetched: the TeX source of Qi's paper (arXiv e-print), which contains the row data of every
+figure; kept in `sources/`.
+
+Results (`tracks/A-reflection-algebra/notes/A-R05.md`):
+
+- CALIBRATION: `code/blp.py`, Qi's operations on general patterns, reproduces all worked
+  examples and the derived patterns p′, p_BO, p_ε₀ as printed. A discrepancy noted in the
+  Jiang–Zhang report is explained (one further M step; present in the current source).
+- CONSTRAINT LU-A-K1: the recursion for f cannot be run on general patterns — census of
+  all patterns of length 3 and 4 (90 of 112 finish, values 0, 1, 2, 4, ω); a four-row
+  pattern with an M chain past 900 rows. An ordinal assignment must be M-invariant.
+- LITERATURE (read) + round 3: p_ep carries ε₀, so general patterns exceed order 1. The
+  new ingredient is a limit row pointing at an embedding whose critical point is a node.
+- The end condition of the track is refuted; LU-A-D5 (M-invariant assignment) is the next
+  definition to find. Ordinals of p_BO, p_init remain Qi's open questions.
+
+Checks: `pytest -q tests` — 29 passed.

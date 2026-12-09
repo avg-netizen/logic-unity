@@ -118,6 +118,14 @@ alone implies F dominates every PA-provably total function, and PA does not prov
 free" (Theorem Q; PROVED from LITERATURE read). Patterns of embeddings are finite
 configurations in a first-order structure on ω.
 
+**Round 5: there is a second rung** ([notes/A-R05.md](notes/A-R05.md)). Qi's full
+pattern calculus is implemented and reproduces every pattern printed in the paper. His
+six-row pattern p_ep carries the growth of ε₀ itself (his Lemmas 3.9 and 3.22), which no
+order-1 forest does; its new ingredient is a limit row whose pointer is an embedding with
+critical point at a node. The recursion that defines the count cannot be run on general
+patterns (a four-row pattern gives an M chain past 900 rows), so the ordinals of p_BO and
+p_init — Qi's open questions — need a structural, M-invariant assignment.
+
 **The gap that makes K4 the central target.** "F is total" (equivalently, the periods of
 row 1 are unbounded) is provable from I3, is not provable in PA, and no bound between is
 known: it is open whether ZFC proves it (LITERATURE read). The patterns side has exact
@@ -154,24 +162,23 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done: A-E3 withdrawn; Dougherty–Jech and Qi read; LU-A-Q3 and LU-A-Q6 answered.)
+(Done: A-E3 withdrawn; Dougherty–Jech and Qi read; LU-A-Q3, Q6 answered; LU-A-Q5 answered
+in its yes/no form.)
 
-1. **LU-A-Q5, the second rung.** What do Qi's general patterns (rows longer than the
-   canonical ones; his p_BO, p_init) denote? Implement his operations M, comp, fullcomp
-   and the recursion for f symbolically — as an ordinal assignment o(p) with o(p.E(m)) a
-   fundamental sequence — and see whether p_init stays below ε₀·k, reaches ε₀^ω-type
-   ordinals, or leaves the Cantor normal form range altogether. His Question 1 asks for
-   exactly this evaluation.
-2. **D1**: Carlson's isominimality against Dougherty–Jech's uniqueness, as one statement
-   about realizations of forests.
-3. **LU-A-Q7**: is LIN attained for every m (is (γ₀, γ₁, γ_(2^m)) always m-lined)?
-4. **LU-A-Q4** (Dougherty–Jech §10) and **D3**.
-5. The base theory of Theorem Q (does IΣ₁ + "A_∞ is free" prove H_ε₀ total?).
+1. **LU-A-D5: an M-invariant ordinal assignment on general patterns.** Build it first on
+   the census (all patterns of length ≤ 4, where the recursion finishes on 90 of 112 and
+   gives 0, 1, 2, 4, ω), prove invariance under M there, then test it on p_ep (should give
+   ε₀) and read off p_BO, p_init. The feature to read is the critical point of the row a
+   limit row points to.
+2. **Which of Carlson's structures is this?** Compare "an edge whose source is an edge"
+   with the second relation of R₂ and with R₁⁺, on the smallest cases.
+3. **D1**, **LU-A-Q7**, **LU-A-Q4**, **D3**, and the base theory of Theorem Q, as before.
 
 ## What would end the track
 
-Round 3 removed the first way the track could have ended: Qi's ε₀ is not a yardstick from
-outside. The track now ends as a negative if the second rung fails in a specific way —
-general blps turn out to denote nothing beyond order-1 patterns and no extension of D4′ to
-order 2 has realizations — in which case the two rows meet at ε₀ and part company there.
-That would itself be a calibrated statement worth recording.
+Round 3 removed the first way the track could have ended (Qi's ε₀ is not a yardstick from
+outside) and round 5 the second (general patterns do exceed order 1). What remains is a
+quantitative question with no kill condition attached: the track now ends when LU-A-D5 is
+either constructed and identified with one of Carlson's pattern systems, or shown not to
+correspond to any — each a calibrated statement about where the Laver and pattern rows
+meet above ε₀.

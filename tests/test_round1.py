@@ -329,3 +329,48 @@ def test_refuted_guess_about_powers_of_two_minus_one():
     assert ea.e(ea.left_power(3), 2, M) == 4          # k = 2: gamma_2 -> gamma_4
     assert ea.e(ea.left_power(7), 3, M) is None       # k = 3: not gamma_6
     assert not qt.doubling_holds(4, 1) and qt.doubling_holds(4, 2)
+
+
+# ---- Round 5, Track A ------------------------------------------------------------------
+import blp as BL                   # noqa: E402
+
+
+def test_blp_operations_reproduce_the_papers_worked_examples():
+    assert BL.copied(BL.EX_COPY_1[0]) == BL.EX_COPY_1[1]
+    assert BL.copied(BL.EX_COPY_2[0]) == BL.EX_COPY_2[1]
+    assert BL.copied(BL.EX_COPY_2[1]) is None                 # "is not copyable"
+    assert BL.E(BL.EX_E_2[0], 2) == BL.EX_E_2[1]
+    assert BL.fullcomp(BL.EX_FULLCOMP_5[0], 5) == BL.EX_FULLCOMP_5[1]
+    assert BL.E(BL.EX_CASE3[0], 2) == BL.EX_CASE3[1]
+
+
+def test_blp_named_patterns_are_derived_as_the_paper_says():
+    for name in ("P_START", "P_FIG17", "P_FIG18", "P_INIT", "P_PRIME", "P_OMEGA", "P_BO", "P_EPS0_FIG", "P_EP"):
+        assert BL.is_blp(getattr(BL, name)), name
+    assert BL.chain(BL.P_FIG17, "M.M") == BL.P_FIG18
+    assert BL.chain(BL.P_START, "del.M.M.M.M.E(1).E(1).E(1)") == BL.P_PRIME
+    assert BL.chain(BL.P_INIT, "del.del.E(1).M.del.M.del.del.E(1).M.del.del") == BL.P_BO
+    assert BL.chain(BL.P_BO, "del.M.M.del.M") == BL.P_EPS0_FIG
+    # the canonical patterns agree with the general implementation
+    w = r1.OMEGA
+    assert qp.blp_of(qp.ps(w)) == BL.P_OMEGA
+    assert qp.blp_of(qp.ps(r1.add(w, r1.nat(2)))) == BL.P_PRIME
+    assert all(BL.E(qp.blp_of(qp.ps(g)), 2) == qp.E(qp.blp_of(qp.ps(g)), 2)
+               for g in r1.universe(5) if g and g[-1][0] != r1.ZERO)
+
+
+def test_recursion_on_small_general_patterns():
+    import blp_census as bc
+    memo = {}
+    assert bc.ordinal(BL.P_OMEGA, [5000], memo) == r1.OMEGA
+    two = BL.parse([0, 1, 2, -1, 0, 1, 2, 3, -1, 0, 1, 2, 3, 4, -2, 3, 4, 5, -1])
+    four = BL.parse([0, 1, 2, -1, 0, 1, 2, 3, -1, 0, 1, 2, 3, 4, -2, 0, 1, 3, 4, 5, -2])
+    assert bc.ordinal(two, [5000], memo) == r1.nat(2)
+    assert bc.ordinal(four, [5000], memo) == r1.nat(4)
+    assert sum(1 for _ in bc.all_blps(3)) == 7 and sum(1 for _ in bc.all_blps(4)) == 112
+    # the four-row pattern whose M chain does not stop
+    assert bc.m_chain(bc.STUBBORN, 20) == [4, 5, 5, 8, 10, 10, 11, 11, 11, 13, 14, 14, 14, 22, 29, 29, 29, 35, 40, 41]
+    # p_ep: the limit row points at a row whose critical point is a node, not the base
+    rows = BL.P_EP[0]
+    pointer = rows[-1][-3]
+    assert rows[pointer - 1] == (3, 4, 5, 6) and rows[pointer - 1][0] != 0

@@ -94,3 +94,9 @@ longer passes through set theory on either side. The application side is the can
 embedding algebra on ω (it exists iff A_∞ is free), and Qi's bound holds there
 (Theorem Q). So the two descriptions of one operation on forests are both arithmetic:
 Σ₁-elementarity among ordinals below ε₀, and application among increasing functions on ω.
+
+**B5, addendum 2026-12-09 (A-R05).** The bridge extends past ε₀ on the application side:
+one pattern of embeddings (p_ep) carries all of ε₀'s fundamental sequence. What it adds to
+a forest is an edge whose source is an edge. Whether the reflection side's counterpart is
+Carlson's ≤₂ or the addition of R₁⁺ is the next thing to settle; until then B5 is a
+theorem below ε₀ and a correspondence of shapes above.

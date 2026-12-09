@@ -1,7 +1,7 @@
 {
-  "round_id": "C0005-87bad85d",
+  "round_id": "C0006-919f7745",
   "track": "A",
   "advance": true,
-  "summary": "LU-A-Q6 answered. Audit of Qi's proof: its only set-theoretic inputs are a Laver-Steel-type well-foundedness and a counting lemma; both proved inside the canonical Dougherty-Jech algebra (FLS via a*b > a in Laver tables; LIN). Theorem Q (from literature read): 'A_inf is free' alone implies F dominates every PA-provably total function, so PA does not prove freeness, with no large-cardinal hypothesis. Calibration in tables up to A_19: Qi's base facts confirmed, zero pattern tight, one-node pattern predicted beyond gamma_256, LIN attained for m<=4; a doubling-homomorphism guess refuted.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R04.md"
+  "summary": "LU-A-Q5 answered in yes/no form: general Laver patterns exceed order 1 (Qi's p_ep carries epsilon_0; new ingredient = a limit row pointing at an embedding with critical point at a node), so the track's end condition is refuted. Qi's full pattern calculus implemented from the TeX figure data and validated on every printed pattern (p', p_BO, p_eps0; a discrepancy in the formalization report explained). Constraint LU-A-K1: the recursion cannot be run on general patterns (census of all patterns of length <=4; a four-row pattern with an M chain past 900 rows), so the ordinals of p_BO/p_init need an M-invariant structural assignment (LU-A-D5).",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R05.md"
 }
