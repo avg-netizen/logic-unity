@@ -1,0 +1,588 @@
+Well-foundedness of an Original Infinite Basic Laver Pattern
+                        under I3
+                                        GPT-6 Astra, Renrui Qi
+                                           11 September 2026
+
+
+
+
+Abstract
+
+We prove, in ZFC assuming I3, that the original infinite basic Laver pattern tree rooted at
+
+                   𝑅 = (1, 0)1(2, 1, 0)1(3, 2, 1, 0)2(4, 3, 2)1(5, 4, 3, 2)2(6, 5, 4)1
+
+    is well founded. We use the original full-tail copy, mark filter, frozen mark scan, and staircase
+native completion. Successor nodes have their unique cut child. The proof does not calculate the
+ordinal represented by the root. A finite certificate assigns inaccessible point ordinals and bounded
+elementary rank maps to the rows. We prove closure of these certificates, including the marked packet
+rules, and extend each terminal bounded map to an internal ultrapower. A completed child has cap
+strictly below the image of its parent’s cap. Since the certificate predicate is first order, a least bad
+cap then gives a contradiction by elementarity. No infinite iteration strategy, temporal direct-limit
+assumption, or unproved local closure theorem is used.
+
+
+1. Statement and scope
+
+An IBLP expression is finite. The adjective infinite refers to its unbounded family of finite fundamental-
+sequence expansions. We consider the descendant tree whose edges are the operations specified below,
+starting from 𝑅. A branch is a sequence of successive descendants; well-foundedness means that no
+infinite branch exists.
+   Theorem 1. ZFC + I3 proves that this descendant tree is well founded.
+   Here I3 asserts the existence of a nontrivial elementary embedding
+
+                                𝑔 ∶ 𝑉𝜆 ⟶ 𝑉𝜆 ,        𝜆 = sup 𝑔𝑖 (crit(𝑔)).
+                                                          𝑖<𝜔
+
+   The specification in [1] assigns positive-parameter expansions only to nonsuccessors. Accordingly,
+a successor has just its cut child; equivalently, all its parameter labels may denote that same child. This
+convention does not alter any fullcopy or completion rule. Zero has no children. We do not replace
+the original staircase by an all-points packet or replace accurate traces by a branching rule.
+   The proof has two distinct parts. A finite event induction establishes the exact combinatorial and
+semantic closure needed by the algorithm. The global argument uses one finite expansion from a least
+bad certificate. In particular, it never assumes that an arbitrary sequence of rank-to-rank embeddings
+has a well-founded direct limit.
+
+
+2. The precise recursive tree
+
+2.1 Rows, traces, and ordinary shapes
+
+We write rows increasingly, using zero-based positions. A pattern with 𝑛 rows consists of finite in-
+creasing integer sequences 𝐴𝑟 , positive steps 𝐿𝑟 , and sets 𝑀𝑟 ⊆ 𝐴𝑟 , where
+
+
+
+                                                    1
+Well-foundedness of original IBLP                                                              Astra & Qi
+
+
+
+
+                               min 𝐴𝑟 ≥ 0,        |𝐴𝑟 | ≥ 2,      max 𝐴𝑟 = 𝑟.
+
+    The displayed descending notation in the theorem reverses these rows; the integer after a parenthesis
+is its step. Put
+
+                      𝑝(𝑟) = 𝐴𝑟 [−𝐿𝑟 − 1],       𝑒(𝑟) = 𝐴𝑟 [−𝐿𝑟 ],       𝑞(𝑟) = 𝐴𝑟 [−2].
+
+   If a marked point 𝑏 = 𝐴𝑟 [𝑗] has 𝑗 ≥ 𝐿𝑟 , its paired source is 𝛿 = 𝐴𝑟 [𝑗 − 𝐿𝑟 ]. Follow 𝑝 from 𝑏. If
+the resulting strictly decreasing chain reaches 𝛿, its accurate trace is
+
+                       𝑏 = 𝑣0 > 𝑣1 > ⋯ > 𝑣𝑑−1 = 𝑡 > 𝑣𝑑 = 𝛿,               𝑝(𝑣𝑖 ) = 𝑣𝑖+1 .
+
+   Otherwise the trace is undefined. The last nonterminal vertex 𝑡 is its bottom factor.
+   The following row shapes and mark window will be preserved from 𝑅:
+
+                                       Shape      Length and step
+                                       Long       3, with step 1
+                                       Medium     2𝐿, with 𝐿 ≥ 1
+                                       Short      2𝐿 − 1, with 𝐿 ≥ 3
+
+   Every mark has zero-based position
+
+                                          𝐿 + 1 ≤ 𝑗 ≤ |𝐴𝑟 | − 2.                                    (2.1)
+
+   These are invariants of this root’s generated domain, rather than additional tests inserted into the
+expansion algorithm. In particular, long rows and two-column rows have no marks.
+
+2.2 Cut and fullcopy
+
+Cut deletes the last row. A nonzero pattern is a successor precisely when its last row has two columns
+and minimum 0. For a nonsuccessor with last row 𝐶 = 𝐴𝑛 , minimum 𝑎, step 𝐿, and 𝑝 = 𝑝(𝑛), define
+
+                                           ⎧𝑥,              𝑥 < 𝑎,
+                                           {
+                                    𝑓(𝑥) = ⎨𝐶[𝑗 + 𝐿],       𝑥 = 𝐶[𝑗] < 𝑝,                           (2.2)
+                                           {𝑥 + 𝑛 − 𝑝,      𝑥 ≥ 𝑝,
+                                           ⎩
+   and leave all other values undefined. Fullcopy retains rows 1, … , 𝑛 − 1 and appends the images of
+rows 𝑝, … , 𝑛, including the old last row. Thus its new length is 2𝑛 − 𝑝. All required column images
+must exist; otherwise the first copy is undefined. Steps are unchanged. For the ordinary nonsuccessors
+under consideration, 𝑝 ≥ 1.
+   For a source mark 𝑦, first require its old accurate trace. Keep its image 𝑓(𝑦) exactly in one of these
+cases:
+
+ 1. Its bottom factor is at least 𝑝.
+ 2. Its first trace vertex 𝑢 < 𝑝 satisfies 𝑢 < 𝑎.
+ 3. That first vertex is a selected controller column, 𝑓(𝑢) ∈ 𝑀𝑛 , and the following position test holds.
+    If 𝑓(𝑦) has zero-based position 𝑗 in the copied row of step 𝐿𝑟 , then
+
+                                             𝐴′𝑓(𝑟) [𝑗 + 1 − 𝐿𝑟 ] ≤ 𝑎.                              (2.3)
+
+
+                                                      2
+Well-foundedness of original IBLP                                                                Astra & Qi
+
+
+
+   For a mark with an accurate trace the indicated position exists. This is precisely the one-based test
+of [1] translated to zero-based positions. No additional marks are retained.
+
+2.3 A macro expansion and its frozen scan
+
+For 𝑚 = 0, set 𝐸(𝐴, 0) = cut(𝐴). For a nonsuccessor and 𝑚 ≥ 1, if the first fullcopy is undefined,
+also use cut. Otherwise perform 𝑚 fullcopies, cut the final self-row, and scan from the original row
+index 𝑛. We prove below that every later fullcopy is then defined.
+   The temporary map Rec starts empty. At a current old row 𝑟, freeze its current marked candidates
+and process them in increasing order. For a candidate 𝑏, skip it unless its trace is accurate and its
+bottom factor 𝑡 has a nonempty record. For every internal trace edge 𝑝(𝑢) = 𝑣, with 𝑣 still nonterminal,
+additionally require
+
+                                              𝑣 + 1 ∈ 𝐴𝑢 .                                            (2.4)
+
+   If these tests pass, let 𝑆 = Rec(𝑡), ℎ = |𝑆|. Insert 𝑆 and 𝑏 + 1, … , 𝑏 + ℎ into the row, sort and
+deduplicate, increase its step by ℎ, unmark 𝑆, and mark the latter interval. Other marks remain. Newly
+produced marks are not reconsidered during this frozen pass.
+   Next perform native completion. Long rows do nothing. Otherwise start at 𝑒 = 𝑒(𝑟), repeatedly
+replace the current point 𝑢 by 𝑞(𝑢) while 𝑞(𝑢) > 𝑝(𝑟), and record the visited replacement points. Let
+their increasing enumeration be
+
+                                     𝑝(𝑟) < 𝑠1 < ⋯ < 𝑠ℎ < 𝑒(𝑟).
+
+    If ℎ = 0, do nothing. Otherwise store this record at the old base 𝑟, insert ℎ rows immediately after
+it, and shift all later indices and columns accordingly. Form the top family row by adjoining 𝑆 and
+𝑟 + 1, … , 𝑟 + ℎ to the old row and increasing the step by ℎ. Keep old marks, mark 𝑟, … , 𝑟 + ℎ − 1,
+and unmark 𝑆 and the last point.
+   Recover the lower family rows backwards. From row 𝑟 + 𝑖, delete its last explicit point 𝑟 + 𝑖 and its
+current 𝑒-column, decrease the step by one, and remove the mark on 𝑟 + 𝑖 − 1. Both deletion positions
+are selected before deletion. There is exactly one exception: when the original row was medium and
+𝑖 = ℎ, retain the 𝑒-column and the step, deleting only the last explicit point and removing the specified
+mark. Advance the scanner to 𝑟 + ℎ + 1. Hence new family rows are skipped. At the end discard the
+records.
+   This is a recursive finite operation: the scan processes only its finitely many entrance-old rows, and
+each individual record is a strictly decreasing finite chain.
+
+
+3. Finite bounded certificates
+
+Work temporarily in a transitive model 𝑀 ⊧ ZFC, with all ranks interpreted internally. A certificate
+consists of inaccessible ordinals
+
+                                       𝜃0 < ⋯ < 𝜃𝑛 < 𝜃𝑛+1 = Θ
+
+   and set maps
+
+                                       𝐾𝑟 ∶ 𝑉𝜃𝑀
+                                              𝑒(𝑟) +1
+                                                      ⟶ 𝑉𝜃𝑀
+                                                          𝑟+1 +1
+                                                                 .                                    (3.1)
+
+   Each map is elementary, has critical point 𝜃min 𝐴𝑟 , and realizes all step edges, including the implicit
+endpoint. Explicitly, append 𝑎ℓ = 𝑟 + 1 to 𝐴𝑟 = (𝑎0 , … , 𝑎ℓ−1 ); require
+
+
+                                                    3
+Well-foundedness of original IBLP                                                              Astra & Qi
+
+
+
+
+                                     𝐾𝑟 (𝜃𝑎𝑖 ) = 𝜃𝑎𝑖+𝐿           (0 ≤ 𝑖 ≤ ℓ − 𝐿𝑟 ).                (3.2)
+                                                         𝑟
+
+
+  In particular 𝐾𝑟 (𝜃𝑝(𝑟) ) = 𝜃𝑟 and 𝐾𝑟 (𝜃𝑒(𝑟) ) = 𝜃𝑟+1 . Require the shapes and mark window in
+Section 2, accurate traces for every mark, and numerical saturation
+
+                                       𝑞(𝑒(𝑟)) ≤ 𝑝(𝑟)            for every row 𝑟.                  (3.3)
+
+   We next specify the weak-mark clause using these bounded graphs alone. For 𝐾 ∶ 𝑉𝛼+1 → 𝑉𝛽+1 ,
+put
+
+                           𝐾 # (𝑧) = 𝐾(𝑧 ∩ 𝑉𝛼 ),                 𝜌𝐾 (𝜂) = 𝐾(min(𝛼, 𝜂)).            (3.4)
+
+    Both expressions are defined without choosing a full extension. For a finite word 𝑊 = 𝐾1# ∘⋯∘𝐾𝑑# ,
+its rank map is the corresponding composite of the 𝜌’s. Its natural cap is obtained recursively from
+the innermost target, applying those saturated rank maps outwards.
+   For an accurate trace, consecutive factors satisfy 𝜃𝑣+1 ≤ 𝜃𝑒(𝑢) whenever 𝑝(𝑢) = 𝑣. Form its actual
+bounded composition by restricting each outer factor to the rank structure which is the preceding com-
+posite’s image. Relativizing elementarity to that source rank shows that the restriction is elementary
+onto the corresponding image rank; no elementary inclusion between two different rank structures is
+assumed. Denote the resulting composite by 𝑊 . Its source endpoint is 𝛼𝑡 = 𝜃𝑒(𝑡) , and its projection
+operator is the composite of the factors’ # operators. Its natural cap is
+
+                               Δ = 𝜌𝑊 (𝛼𝑡 ) = 𝑊 (𝛼𝑡 ),                 𝜃𝑏 < Δ ≤ 𝜃𝑏+1 .             (3.5)
+
+   The mark clause is
+
+                                    𝐾𝑟# (𝑧) ∩ 𝑉Δ = 𝑊 # (𝑧)            for all 𝑧 ∈ 𝑉Δ .             (3.6)
+
+   Write 𝐹 ≡𝛿 𝐺 when their output intersections with 𝑉𝛿 agree on all inputs from 𝑉𝛿 .
+   Lemma 2 (bounded weak calculus). For every bounded word,
+
+                                       𝑊 # (𝑧 ∩ 𝑉𝜂 ) = 𝑊 # (𝑧) ∩ 𝑉𝜌𝑊 (𝜂) .                         (3.7)
+
+   Cutting its factors down to smaller source ranks replaces its output by its intersection with the new
+natural cap. At a limit cutoff 𝛿, weak equality tested only on 𝑥, 𝑧 ∈ 𝑉𝛿 is equivalent to equality of
+output intersections with 𝑉𝛿 for all inputs 𝑧 ∈ 𝑀 . Right composition preserves such equality; left
+composition by 𝐻 transports its cutoff to 𝜌𝐻 (𝛿).
+    Proof. For one factor, (3.7) is elementarity applied to intersection with 𝑉min(𝛼,𝜂) . In particular a
+restriction at 𝛼′ ≤ 𝛼 has operator 𝐾 # (𝑧) ∩ 𝑉𝐾(𝛼′ ) . Induct through the word; simultaneous restric-
+tions introduce the minimum of the transported restriction caps. Each rank map is nondecreasing and
+𝜌𝑊 (𝜂) ≥ min(𝜂, 𝐷𝑊 ), where 𝐷𝑊 is the natural cap. For 𝑥 ∈ 𝑉𝛿 , choose rank(𝑥) < 𝜂 with 𝜂 +1 < 𝛿.
+Replacing an arbitrary input 𝑧 by 𝑧 ∩ 𝑉𝜂 ∈ 𝑉𝛿 does not change membership of 𝑥 in an output, by (3.7);
+if 𝑥 is above its cap it is absent anyway. This proves the stronger input formulation. The composition
+assertions now follow by applying (3.7) to equal truncated sets. ■
+
+
+4. Extending one bounded row internally
+
+The following elementary extender construction is what permits the model to change without requiring
+a full owner graph in the new model.
+
+
+
+                                                             4
+Well-foundedness of original IBLP                                                              Astra & Qi
+
+
+
+   Lemma 3. Suppose 𝑀 is a transitive proper-class inner model of ZFC, externally closed under
+                                                            𝑀        𝑀
+countable sequences, and 𝐾 ∈ 𝑀 is an elementary map 𝑉𝛼+1        → 𝑉𝛽+1   , where 𝛼, 𝛽 are inaccessible
+in 𝑀 , 𝐾(𝛼) = 𝛽, and its critical point exceeds 𝜔. There is an internal extender ultrapower
+
+                                                𝐼 ∶𝑀 ⟶𝑁
+
+   which is externally well founded and countably closed, and satisfies
+
+                                      𝑉𝛽𝑁 = 𝑉𝛽𝑀 ,              𝑀
+                                                          𝐼 ↾ 𝑉𝛼+1 = 𝐾.                            (4.1)
+
+   Proof. Let 𝑋 = 𝑉𝛼𝑀 . For finite tuples 𝑎 of seeds in 𝑉𝛽𝑀 , derive
+
+                                𝐸𝑎 = {𝐵 ⊆ 𝑋 |𝑎| ∶ 𝐵 ∈ 𝑀 and 𝑎 ∈ 𝐾(𝐵)}.
+
+   Use the usual finite-product coding inside 𝑋. Every test relation is coded by a subset of 𝑋, so
+belongs to the domain of 𝐾. The coherent seed system is a set in 𝑀 , and forms the internal ultrapower
+using all 𝑀 -functions on its source domains.
+   For external well-foundedness, a purported countable descent has representatives [𝑓𝑖 , 𝑎𝑖 ]. Count-
+able closure puts the sequences of functions and seeds in 𝑀 . Regularity of 𝛽 there allows the seeds
+to be combined into one seed 𝑎∗ ∈ 𝑉𝛽𝑀 ; fixed source projection functions recover its coordinates.
+Rewrite every adjacent membership comparison over this common seed, obtaining sets 𝐵𝑖 . The se-
+quence of top-rank subsets need not itself belong to 𝑉𝛼+1 . Instead encode it by the single relation
+
+                                    𝐶 = {(𝑖, 𝑥) ∶ 𝑖 < 𝜔, 𝑥 ∈ 𝐵𝑖 } ⊆ 𝑉𝛼𝑀 .
+
+   Apply 𝐾 to this relation. Since 𝐾 fixes 𝜔, its slices are the 𝐾(𝐵𝑖 ), and it preserves their countable
+intersection as defined from 𝐶. The master seed belongs to every slice, so the source intersection is
+nonempty. A point in it yields an actual infinite membership descent in 𝑀 , contradicting Foundation.
+   After collapse, the elements of 𝐼(𝑋) have representatives with values in 𝑋. Their function graphs
+are subsets of 𝑋, so
+
+                                             [𝑓, 𝑎] ⟼ 𝐾(𝑓)(𝑎)
+
+   defines an ∈-isomorphism onto 𝑉𝛽𝑀 . Derived relations prove well-definedness and injectivity, and
+identity representatives give every seed. Both sets are transitive, so the isomorphism is the identity.
+Hence 𝐼(𝛼) = 𝛽 and 𝐼(𝑋) = 𝑉𝛽𝑀 . For every 𝑥 ⊆ 𝑋, seed membership gives 𝑎 ∈ 𝐼(𝑥) ⟺ 𝑎 ∈
+𝐾(𝑥) for all 𝑎 ∈ 𝑉𝛽𝑀 . Thus agreement extends to the entire 𝑉𝛼+1𝑀
+                                                                    , including its top subsets.
+   The same argument, applied to its own countable sequences, proves well-foundedness internally
+in 𝑀 . The internal collapse is therefore computed in 𝑀 and agrees with the external collapse, so
+𝑁 ⊆ 𝑀 . For countable closure of 𝑁 , combine representatives [𝑓𝑖 , 𝑎𝑖 ] over the master seed and use
+the one function 𝑥 ↦ ⟨𝑓𝑖 (𝜋𝑖 (𝑥)) ∶ 𝑖 < 𝜔⟩ in 𝑀 . Its ultrapower value is the given countable sequence.
+   Finally, choose in 𝑀 a bijection ℎ ∶ 𝛼 → 𝑉𝛼𝑀 . Its coded graph is in 𝑉𝛼+1
+                                                                         𝑀
+                                                                             , and 𝐼(ℎ) = 𝐾(ℎ) ∶
+        𝑀
+𝛽 → 𝑉𝛽 . Every rank seed is generated by an ordinal seed below 𝛽. The corresponding ordinary
+ordinal-seed extender has this same ultrapower and belongs to 𝑀 . ■
+                                                 𝑁        𝑀
+   Notice that (4.1) does not claim equality of 𝑉𝛽+1 and 𝑉𝛽+1 . That stronger assertion is unnecessary.
+
+
+5. Raw fullcopy, including its mark filter
+
+Lemma 4. If the first fullcopy is defined, every prescribed finite number of successive fullcopies is
+defined.
+
+
+                                                      5
+Well-foundedness of original IBLP                                                              Astra & Qi
+
+
+
+    Proof. Its domain is [0, 𝑎) ∪ (𝐶 ∩ [𝑎, 𝑝)) ∪ [𝑝, ∞), on which 𝑓 is strictly increasing and maps its
+domain into itself. Indeed, if 𝑎 < 𝑝, ordinary length ℓ ≤ 2𝐿+1 gives 𝑓(𝑎) = 𝐶[𝐿] ≥ 𝐶[ℓ−𝐿−1] = 𝑝;
+if 𝑎 = 𝑝, then 𝑓(𝑎) = 𝑛 ≥ 𝑝. Thus all nonfixed images lie in the translation interval. Write 𝑑 = 𝑛 − 𝑝.
+The new last row is 𝑓(𝐶), its new 𝑝 is 𝑛, and its next copying map 𝑓 ′ satisfies
+
+                                              𝑓 ′ (𝑓(𝑥)) = 𝑓(𝑓(𝑥))
+
+   on the entire old domain: below 𝑎 both sides are fixed; on selected columns the same positional step
+applies; above 𝑝 both translate by 𝑑. The next source rows are images of already legal rows. Induction
+proves the assertion. ■
+   Apply Lemma 3 to the old last graph, with 𝛼 = 𝜃𝑒(𝑛) , 𝛽 = Θ. Retain prefix graphs in 𝑁 . Their
+targets are at most 𝜃𝑛 < Θ, so their graphs have rank below Θ, and their rank structures are unchanged.
+Give each copied row the graph 𝐼(𝐾𝑟 ). For a copied column 𝑥 ≥ 𝑝 use the point 𝐼(𝜃𝑥 ); selected
+columns below 𝑝 satisfy the same equation by agreement with the last graph, and columns below 𝑎
+are fixed. The glue is 𝐼(𝜃𝑝 ) = 𝜃𝑛 . This constructs the entire new point table and every step edge in
+𝑁.
+  We verify weak marks rather than assuming a full owner exists. Write 𝐼𝐹 for the transported
+bounded word. For every 𝑧 ∈ 𝑀 ,
+
+                          (𝐼𝐹 )# (𝐼(𝑧)) = 𝐼(𝐹 # (𝑧)),         𝐼(𝑧) ∩ 𝑉Θ = 𝐾𝑛# (𝑧).                  (5.1)
+
+  These follow from elementarity and (4.1). If 𝜅 = 𝜃𝑎 = crit(𝐼), then 𝐼(𝑧) ∩ 𝑉𝜅 = 𝑧 ∩ 𝑉𝜅 .
+Consequently, for a bounded word 𝐻 in 𝑁 and 𝑧 ∈ 𝑁 ⊆ 𝑀 ,
+
+                                    𝐻 # (𝐼(𝑧)) ∩ 𝑉𝜌𝐻 (𝜅) = 𝐻 # (𝑧) ∩ 𝑉𝜌𝐻 (𝜅) .                      (5.2)
+
+    For a retained mark there are exactly the three cases in Section 2. In the all-high case every factor
+is transported, so elementarity preserves its weak certificate. In the low case write the old trace as
+𝑈 ∘ 𝑉 , where the retained suffix begins below 𝑎. Its cap 𝐷𝑉 ≤ 𝜅. Elementarity fixes its weak action
+below 𝐷𝑉 , so 𝐼𝑉 ≡𝐷𝑉 𝑉 . Lemma 2 transports this equality through 𝐼𝑈 . The new cap is no larger
+than the transferred old cap, since 𝐼(𝐷𝑉 ) ≥ 𝐷𝑉 . Equality here is not assumed when 𝐷𝑉 = 𝜅.
+   For the mixed case, let 𝑢 ∈ [𝑎, 𝑝) be the first lower trace vertex, 𝑣 = 𝑓(𝑢) ∈ 𝑀𝑛 , and let 𝑇 be the
+controller’s accurate mark trace from 𝑣 to 𝑢, with cap 𝜏 . The old row 𝐹 = 𝐾𝑟 satisfies 𝐹 ≡𝛿 𝑈 ∘ 𝑉 ,
+and 𝐾𝑛 ≡𝜏 𝑇 . The next-source test (2.3), together with strict increase of 𝑓, makes the old paired
+source 𝑑0 satisfy 𝑑0 < 𝑎 and 𝑓(𝑑0 ) = 𝑑0 . The new trace is therefore exactly
+
+                                                 (𝐼𝑈 ) ∘ 𝑇 ∘ 𝑉 ∶                                    (5.3)
+
+   the copied segment reaches 𝑣, the old controller trace reaches 𝑢, and the retained suffix reaches 𝑑0 .
+   Equations (5.1), (5.2), and Lemma 2 identify the new row with (5.3) below
+
+                                         min{𝜌𝐼𝐹 (𝜅), 𝐼(𝛿), 𝜌𝐼𝑈 (𝜏 )}.                              (5.4)
+
+   For completeness, start with (𝐼𝐹 )# (𝑧), insert 𝐼 on its input using (5.2), rewrite as 𝐼(𝐹 # (𝑧)), use
+the old weak equality, move 𝐼 past 𝑈 by (5.1), and replace its action on the remaining argument below
+𝜏 by 𝑇 # .
+   All three bounds cover the new natural cap 𝐷. Indeed weak equality on the ordinal 𝐷𝑉 gives
+
+                                    𝜌𝑇 (𝐷𝑉 ) = min(𝜌𝐾𝑛 (𝐷𝑉 ), 𝜏 ) ≤ 𝐼(𝐷𝑉 ).
+
+
+
+                                                        6
+Well-foundedness of original IBLP                                                              Astra & Qi
+
+
+
+    Thus 𝐷 = 𝜌𝐼𝑈 (𝜌𝑇 (𝐷𝑉 )) ≤ 𝐼(𝛿), and also 𝐷 ≤ 𝜌𝐼𝑈 (𝜏 ). Finally (2.3) places the next source
+column at or below 𝜅. The copied row sends that column to the next target after the mark, which is
+at least the mark’s immediate upper point and hence at least 𝐷. Therefore 𝜌𝐼𝐹 (𝜅) ≥ 𝐷. This proves
+the mixed weak clause using the exact original filter.
+
+
+6. Why every actual mark packet fits
+
+We now prove the needed numerical capacity theorem. No auxiliary tree order or comparison between
+bridge-mark sources is required.
+   Fix a saturated parent of length 𝑛, let 𝑝 = 𝑝(𝑛), 𝑑 = 𝑛 − 𝑝, and perform 𝑚 ≥ 1 fullcopies followed
+by cut. Keep fixed labels for the old vertices present at scan entrance. The scanned rows form blocks
+
+                           𝐵ℎ = [𝑛 + (ℎ − 1)𝑑, 𝑛 + ℎ𝑑 − 1],        1 ≤ ℎ ≤ 𝑚.                       (6.1)
+
+   The ℎ-th block consists of the ℎ-th copies of original rows 𝑝, … , 𝑛−1. Fresh native-family vertices
+are not entrance-old vertices.
+   The subscript 0 always refers to these fixed entrance labels. Expressions such as 𝑣 + 𝑗 below use
+the current numerical position of that old vertex and its fresh family, after all intervening shifts.
+  Lemma 5 (active origins). Every frozen mark that can use a nonempty record has all its nonter-
+minal trace factors in its own block. Moreover, if 𝑢, 𝑝0 (𝑢) ∈ 𝐵ℎ , then 𝑒0 (𝑢) ∈ 𝐵ℎ and
+
+                                          𝑞0 (𝑒0 (𝑢)) ≤ 𝑝0 (𝑢).                                     (6.2)
+
+    Proof. A mark whose original bottom factor is at least 𝑝 always uses the all-high copy alternative.
+Its entire nonterminal trace is translated into its block. A mark with bottom below 𝑝, if retained by
+either other alternative, keeps that bottom: the mixed splice of Section 5 rejoins the same old suffix.
+Every later copy also retains this suffix. Indeed the next controller minimum is at least the preceding
+𝑝, since the ordinary row length is at most 2𝐿 + 1. Such a bottom remains in the unscanned prefix
+and receives no record. This proves the first assertion. For the second, 𝑝0 (𝑢) in its block means that
+its original 𝑝-column was in the copied interval. Its next column 𝑒 and the row at that column were
+therefore copied by the same map. Parent saturation transfers to (6.2). Long and two-column step-1
+rows satisfy it identically. ■
+    Partition each block by descending entrance 𝑝0 -chains. Write 𝜎(𝑢) for the last vertex of that chain
+still in its block; vertices with the same 𝜎 form a component. The term denotes only this finite func-
+tional relation.
+   We use induction in the actual scan order. At a current event, all strictly earlier marked events have
+already been proved to insert fresh paired packets, preserve old 𝑝/𝑒 up to native, preserve old paired
+sources, and place their right packets inside their target’s same-scan family. Native independently
+preserves 𝑝 and 𝑞 of its old lowest row; its new vertices satisfy 𝑞(𝑣 + 𝑗) = 𝑣 + 𝑗 − 1.
+   Lemma 6 (inheritance and component width). If native at 𝑢 ∈ 𝐵ℎ has a nonempty record and
+𝑣 = 𝑝0 (𝑢) ∈ 𝐵ℎ , there was an earlier successful frozen mark 𝑣 at the old row 𝑐 = 𝑒0 (𝑢). If that mark
+used the bottom record at 𝑧, then
+
+                      Rec(𝑢) increasing = [𝑣 + 1, … , 𝑣 + 𝐻],       𝐻 = | Rec(𝑧)|,                  (6.3)
+
+  where 𝑧 lies on 𝑣’s chain in the same block. Consequently every nonempty record at 𝑢 has the
+width of a nonempty record at 𝜎(𝑢); in particular that seed record exists.
+  Proof. Nonempty native excludes the long and two-column cases, so 𝑐 < 𝑢 is already processed.
+By (6.2), 𝑞0 (𝑐) ≤ 𝑣. If the inequality is strict, every old proper target of 𝑐 lies before the old vertex
+
+
+                                                    7
+Well-foundedness of original IBLP                                                                Astra & Qi
+
+
+
+𝑣. Earlier correct packets remain in their own earlier families, and native preserves the old base’s 𝑞;
+hence 𝑞(𝑐) < 𝑣 still holds, making native at 𝑢 empty. Thus 𝑞0 (𝑐) = 𝑣. The only event at 𝑐 capable
+of making 𝑞(𝑐) > 𝑣 is its frozen mark 𝑣, the largest old proper target. If it uses 𝐻 points, it sets
+𝑞(𝑐) = 𝑣 + 𝐻. Native at 𝑐 preserves that value. The consecutive family chain at 𝑣 now gives exactly
+(6.3). Lemma 5 puts its bottom 𝑧 in this block, and accuracy puts 𝑧 on 𝑣’s 𝑝0 -chain.
+   Induct on processed old vertices. If 𝑝0 (𝑢) is outside its block, then 𝑢 = 𝜎(𝑢). Otherwise (6.3)
+reduces its width to the earlier vertex 𝑧, which has the same component seed. This proves the final
+assertion. Only strictly earlier successful mark events were used. ■
+   Corollary 7 (exact capacity). Suppose the current mark has bottom record of width ℎ > 0 and
+passes all guards (2.4). Every nonterminal factor has a nonempty record of exactly width ℎ. For each
+internal edge 𝑝(𝑢) = 𝑣, its increasing record is [𝑣 + 1, … , 𝑣 + ℎ]. Thus the head packet lies in its own
+same-scan native family, and, writing the bottom record increasingly as 𝑠1 , … , 𝑠ℎ , the new traces are
+
+                               𝑏 + 𝑗 ⟶ ⋯ ⟶ 𝑡 + 𝑗 ⟶ 𝑠𝑗 ,               1 ≤ 𝑗 ≤ ℎ.                      (6.4)
+
+    Proof. Start at 𝑡 and move upwards. If 𝑣 has a nonempty record, 𝑣 + 1 is fresh. The guard places
+it in the processed row 𝑢 with 𝑝(𝑢) = 𝑣, so its current 𝑒-column is 𝑣 + 1. Correct previous marks
+preserved its old 𝑒 until native; hence native at 𝑢 was nonempty. Lemmas 5 and 6 put these records
+in one component with equal width. Equation (6.3) gives their exact prefixes, and the native family
+formula gives (6.4). ■
+
+
+7. Completion closes the bounded certificates
+
+7.1 Native restrictions
+
+Let the native row’s graph be 𝐾 ∶ 𝑉𝛼+1 → 𝑉𝛽+1 , and its increasing packet be 𝑠1 , … , 𝑠ℎ . Insert the
+point ordinals
+
+                                    𝜉𝑗 = 𝐾(𝜃𝑠𝑗 ),       𝜃𝑟 < 𝜉1 < ⋯ < 𝜉ℎ < 𝛽.
+
+   These are inaccessible: the bounded source and target rank structures are correct about inaccessi-
+bility of their internal cardinals, and 𝐾 is elementary. The graph on family row 𝑟 + 𝑗 is exactly
+
+                              𝐾 ↾ 𝑉𝛼𝑗 +1 ,          𝛼𝑗 = 𝜃𝑠𝑗+1 (𝑗 < ℎ),   𝛼ℎ = 𝛼.                     (7.1)
+
+   Its target is its required next point. The top row’s old and new step edges follow from the paired
+insertion. In a short row the deleted central column lies after all retained sources and before all targets,
+so removing it decreases the step by one. In the medium exception that column is already the first target
+and must remain. Deleting the last explicit point makes it the lower row’s implicit endpoint. These
+observations prove (7.1) for every reversed family row.
+    Put 𝑠0 = 𝑝. Row 𝑟 + 𝑗 marks 𝑟 + 𝑘, for 𝑘 < 𝑗, directly from 𝑠𝑘 . The factor at 𝑟 + 𝑘 is a restriction
+of the carrier at 𝑟 + 𝑗; Lemma 2 proves its weak equality at its natural target cap. Old marks keep their
+sources and their old 𝑝-traces, while their carrier and previously processed factors are restrictions of
+their scan-entry graphs. Their weak clauses follow by the same cutback lemma.
+    The base preserves its old 𝑝, 𝑞, and has new 𝑒 = 𝑠1 , with 𝑞(𝑠1 ) ≤ 𝑝. Higher family rows have
+𝑝 = 𝑠𝑗 , 𝑒 = 𝑠𝑗+1 , or the old 𝑒 at the top, with the corresponding 𝑞(𝑒) = 𝑝. Thus every family row
+is saturated. The medium exception produces a short step at least 3; other shapes remain ordinary. A
+nonempty medium native has old step at least 2. Its earliest new marked source has positive position
+𝐿 − 1; for a short row it has position 𝐿 − 2 ≥ 1. This proves (2.1) for the native marks.
+
+
+
+                                                          8
+Well-foundedness of original IBLP                                                                Astra & Qi
+
+
+
+7.2 Marked packets and their fresh gaps
+
+Freeze the scan-entry graphs as finite proof data. For a current old mark 𝑏, let 𝑊 be its historical
+trace word, ending in 𝑡, with cap Δ = 𝑊 (𝛼𝑡 ). Earlier correct marks preserve this row’s central
+endpoints, so its graph 𝐾𝑟 is still unchanged. Let 𝜃𝛿+ be the next source column after its paired source
+𝜃𝛿 . Ascending frozen-mark processing leaves its next target at least the historical 𝜃𝑏+1 ≥ Δ. Thus
+
+                                             𝐾𝑟 (𝜃𝛿+ ) ≥ Δ.
+
+   If 𝜃𝛿+ < 𝛼𝑡 , then 𝑊 (𝜃𝛿+ ) < Δ. Use this latter ordinal as a membership test in the historical weak
+equality: it belongs to the former ordinal image but not to itself. This contradiction proves
+
+                                                𝛼𝑡 ≤ 𝜃𝛿+ .                                           (7.2)
+
+   The bottom native record therefore lies strictly in the carrier’s source gap. Corollary 7 and the
+native definitions give actual named point identities
+
+                                          𝑊 (𝜃𝑠𝑗 ) = 𝜃𝑏+𝑗 < Δ.
+
+   Weak equality on these ordinal inputs then gives
+
+                                            𝐾𝑟 (𝜃𝑠𝑗 ) = 𝜃𝑏+𝑗 .                                       (7.3)
+
+   The image packet lies strictly between 𝜃𝑏 and its next old target. Thus both packets are fresh,
+disjoint, and in their correct paired gaps; deduplication removes nothing.
+   For clarity, the array alignment also requires checking. If the old mark position is 𝑞, insert ℎ sources
+after 𝑢 = 𝑞 − 𝐿 and ℎ targets after 𝑞, and use step 𝐿 + ℎ. Sources at or before 𝑢 are unshifted and their
+old targets shift ℎ; later sources shift ℎ and their targets shift 2ℎ. All old edges therefore remain, and
+(7.3) supplies the new ones. Window (2.1) puts the source gap before the central 𝑝/𝑒 and the target
+gap after 𝑒. Those endpoints, the graph 𝐾𝑟 , and every old mark’s paired source are unchanged. New
+paired sources are above a positive old source position, so the window persists.
+   Finally the factors on (6.4) are precisely restrictions of the historical factors of 𝑊 . By Lemma
+2 their word is 𝑊 # (𝑧) ∩ 𝑉Δ𝑗 , where Δ𝑗 ≤ Δ is its new natural cap. The historical row equality
+therefore proves each new mark’s weak clause. The carrier cap exceeds 𝜃𝑏+𝑗+1 ≥ Δ𝑗 . Old marks
+obtain any required smaller cutoff by restriction. Subsequent native is already covered above.
+   This closes the event induction: capacity uses correctness only of earlier events; the current event
+obtains its gap correctness and weak clauses afterwards. Each processed row becomes saturated. Later
+events cannot change its earlier central rows, and the unscanned prefix was already saturated. Hence
+the whole completed child has a certificate with the same cap as the scan entrance.
+
+
+8. The least bad cap and the initial root
+
+Let Good𝑅 (𝑃 , Θ) mean that 𝑃 is finitely reachable from 𝑅 and has the certificate of Section 3 with cap
+Θ. This is a single first-order predicate of set theory. Elementary maps between set rank structures
+are expressed using their set satisfaction relations. Every other clause concerns finitely many sets,
+bounded weak equalities, or an arithmetical computation. Neither external countable closure nor a
+proper-class embedding is included in this predicate.
+   One legal positive macro, performed through the internal ultrapowers of Lemma 3, has finite com-
+posite 𝐼 ∶ 𝑀 → 𝑀 ′ . Every intermediate model remains externally well founded and countably closed.
+After the last copy, cutting its final self-row changes the cap to
+
+
+                                                    9
+Well-foundedness of original IBLP                                                                  Astra & Qi
+
+
+
+
+                                             Θ′ = 𝐼(𝜃𝑛 ) < 𝐼(Θ).                                        (8.1)
+
+   Completion does not change this cap. Retained graphs were carried unchanged in the preserved
+lower rank; copied graphs are internal images; native uses their restrictions. Thus the child’s final
+graph is already in 𝑀 ′ . It is not reintroduced by assuming a fresh full realization. A cut alone gives
+cap 𝜃𝑛 < Θ.
+   To finish, suppose there is a bad certified descendant, where bad means having an infinite branch.
+Choose the least cap Θ of such a descendant in 𝑉 , and fix its certificate and a branch real. A cut
+child immediately contradicts minimality. Otherwise apply the one finite macro above, starting with
+𝑀 = 𝑉 . Elementarity says that 𝑀 ′ regards 𝐼(Θ) as the least cap of a bad Good𝑅 -certificate. All
+embeddings fix every real, so the same branch tail belongs to 𝑀 ′ and still witnesses badness of the
+child; its verification is arithmetical and absolute. The child certificate in 𝑀 ′ has the smaller cap (8.1),
+contradiction.
+   It remains to supply the root certificate. Let 𝑔 witness I3, write 𝜅𝑖 = 𝑔𝑖 (crit(𝑔)), and set 𝜃𝑖 = 𝜅𝑖 for
+0 ≤ 𝑖 ≤ 7. Let ∗ denote application, and let powers denote ordinary composition. Use the following
+owners, restricted to their required source ranks plus one:
+
+                                    Row   Increasing core     Step   Owner
+                                      1   (0, 1)                1    𝑔
+                                      2   (0, 1, 2)             1    𝑔
+                                      3   (0, 1, 2, 3)          2    𝑔2
+                                      4   (2, 3, 4)             1    𝑔2 ∗ 𝑔
+                                      5   (2, 3, 4, 5)          2    𝑔2 ∗ (𝑔2 )
+                                      6   (4, 5, 6)             1    𝑔4 ∗ 𝑔
+
+   Application is the usual union of the images of bounded restrictions. Its elementary maps satisfy
+(𝑗∗𝑘)∘𝑗 = 𝑗∘𝑘 and distribute over composition in the right argument [2, Section 1]. Put 𝑔𝑠 = (𝑔+ )𝑠 (𝑔),
+where 𝑔+ (𝑘) = 𝑔 ∗ 𝑘. Then crit(𝑔𝑠 ) = 𝜅𝑠 and 𝑔𝑠 (𝜅𝑡 ) = 𝜅𝑡+1 for 𝑡 ≥ 𝑠, since 𝑔𝑠 ∘ 𝑔𝑠 = 𝑔𝑠+1 . The
+fourth and sixth owners are 𝑔2 , 𝑔4 , and the fifth is 𝑔22 . These identities verify every row edge, including
+the implicit endpoints 𝜅2 , … , 𝜅7 . All points are inaccessible, marks are empty, and 𝑞(𝑒(𝑟)) = 𝑝(𝑟).
+The root is therefore certified under I3. The contradiction above proves Theorem 1. ■
+   The same model-changing cap inequality can alternatively be organized using the well-founded
+pointed-extender order in Goldberg [3]. The direct least-bad-cap proof given here avoids that ad-
+ditional theorem. The conclusion concerns the specified descendant tree and does not calculate its
+ordinal height or assert a value for it.
+
+
+References
+
+ 1. Renrui Qi, Infinite Basic Laver Patterns (IBLP): a formal specification, supplied four-page
+    manuscript, Definitions 1–15.
+ 2. Randall Dougherty, Critical points in an algebra of elementary embeddings, II, particularly Sec-
+    tion 1, arXiv:math/9503204.
+ 3. Gabriel Goldberg, Rank-to-Rank Embeddings and Steel’s Conjecture, particularly the pointed-
+    extender well-foundedness theorem, author’s manuscript.
+
+
+
+
+                                                         10
+

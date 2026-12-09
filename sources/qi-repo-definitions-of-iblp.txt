@@ -1,0 +1,184 @@
+Infinite Basic Laver Patterns (IBLP): a formal spec-
+ification
+Definition 1 (IBLP). An infinite basic Laver pattern (IBLP) is a quadruple
+
+             A = (n, (A1 , . . . , An ), (l1 , . . . , ln ), (M1 , . . . , Mn )),
+
+where:
+
+ (1) n ∈ N (allowing n = 0).
+
+ (2) For each i ∈ {1, . . . , n}, Ai is a finite strictly increasing sequence of
+     nonnegative integers such that len(Ai ) ≥ 2 and max(Ai ) = i.
+
+ (3) For each i ∈ {1, . . . , n}, li ∈ N is the step length of row i.
+
+ (4) For each i ∈ {1, . . . , n}, Mi ⊆ Ai is the set of marked elements of row
+     i.
+
+All indices start at 1. We write Ai [k] for the k-th element, and Ai [−j] :=
+Ai [len(Ai ) − j + 1] for the j-th element from the end.
+
+Definition 2 (short / medium / long). Row i is long if len(Ai ) > 2li ,
+medium if len(Ai ) = 2li , and short if len(Ai ) < 2li .
+
+Definition 3 (zero / successor / limit). If n = 0, A is the zero pattern. If
+n > 0 and len(An ) = 2 and min(An ) = 0, then A is a successor pattern.
+Otherwise A is a limit pattern.
+
+Definition 4 (row comparison key). Let Ai = (a1 < a2 < · · · < am ) and
+L = li . Define the kept subsequence
+                  
+                  
+                  (a1 , a2 , . . . , am ),         L ≤ 1;
+            Ki := (a1 , aL+1 , aL+2 , . . . , am ), L ≥ 2 and m ≥ L;
+                  
+                  
+                    (a1 , a2 , . . . , am ),        L ≥ 2 and m < L.
+               ←
+               −
+The row key is Ki (i.e. Ki reversed, compared from large to small).
+
+Definition 5 (pattern order). Given two patterns A, B, compare their row
+     ←−−−− ←−−−−               ←−−−− ←−−−−
+keys K1 (A), K2 (A), . . . and K1 (B), K2 (B), . . . row by row in lexicographic
+order; the first difference decides. If all rows up to min(nA , nB ) agree, the
+one with fewer rows is smaller.
+
+
+                                              1
+Definition 6 (p(i)). For i ∈ {1, . . . , n} define
+
+                              p(i) := Ai [−(li + 1)].
+
+Definition 7 (transfer sequence tri (j)). Fix row i. If j = Ai [k] with 1 ≤
+k ≤ len(Ai ) and k > li , define the threshold θ := Ai [k − li ]. Let t0 := j and,
+whenever tm > θ and p(tm ) is defined, set tm+1 := p(tm ). If there exists a
+least m ≥ 0 with tm = θ, define
+
+                            tri (j) := (t0 , t1 , . . . , tm );
+
+otherwise tri (j) is undefined. If k ≤ li , it is also undefined.
+
+Definition 8 (partial function fA ). Assume A is nonzero and has n ≥ 1
+rows. Let a1 := An [1] = min(An ), L := ln , and p := p(n) = An [−(L + 1)].
+Define the partial function fA : N ⇀ N:
+
+ (1) If x < a1 , then fA (x) = x.
+
+ (2) If x = An [k] and x < p and k + L ≤ len(An ), then fA (x) = An [k + L].
+
+ (3) If x ≥ p, then fA (x) = x + (n − p).
+
+ (4) Otherwise fA (x) is undefined.
+
+Definition 9 (rows and step lengths of copy). Let A have n ≥ 1 rows and
+set p := p(n). If any required value fA (x) is undefined during copying, then
+copy(A) is undefined. Otherwise define A′ = copy(A) to have n′ := 2n − p
+rows, satisfying:
+
+ (1) For 1 ≤ i ≤ n − 1: A′i = Ai , li′ = li , Mi′ = Mi .
+
+ (2) For each i ∈ {1, . . . , n − p + 1}, let the source row be σ := p + i − 1
+     and the destination row be τ := n − 1 + i, and define
+
+                    A′τ := sort({ fA (x) | x ∈ Aσ }),             lτ′ := lσ ,
+
+      requiring that fA (x) is defined for all x ∈ Aσ .
+
+Definition 10 (mark filtering in copy). Continue the previous definition.
+For x ∈ A′τ , let y ∈ Aσ be its unique preimage under fA (so fA (y) = x).
+Then x ∈ Mτ′ iff:
+
+ (1) y ∈ Mσ , and one of the following holds:
+
+
+                                            2
+       (a) trσ (y) is defined and trσ (y)[−2] ≥ p; or
+       (b) Let y0 be the first element of trσ (y) that is < p (equivalently
+           the largest element below p, since tr decreases). Either y0 < a1 ;
+           or there exists k such that y0 = An [k] and k + L ≤ len(An )
+           and An [k + L] ∈ Mn , and moreover if x has position q in A′τ
+           (1-indexed), then whenever q + 1 − lσ ≥ 1 we require
+
+                                       A′τ [q + 1 − lσ ] ≤ a1 .
+
+Definition 11 (E(A, 0)). If A is nonzero with n ≥ 1, then E(A, 0) is
+obtained by deleting the last row (row count becomes n − 1), leaving all
+earlier rows, step lengths, and marks unchanged.
+
+Definition 12 (copy stage of E(A, m) for m ≥ 1). Assume A is neither the
+zero pattern nor a successor pattern. Let A(0) := A. If the first copy(A(0) ) is
+undefined, declare A a bad pattern and set E(A, m) := E(A, 0). Otherwise
+define
+
+    A(1) := copy(A(0) ), A(2) := copy(A(1) ), . . . , A(m) := copy(A(m−1) ),
+
+and let
+                                  B := E(A(m) , 0).
+Now perform completion on B, starting at row index r := n (where n is the
+row count of the original A). A temporary record map Rec (row index 7→
+finite sequence) may be used and is discarded at the end.
+
+Definition 13 (mark completion). Fix the current row r. Let
+
+                             B := { b ∈ Mr | b ∈ Ar },
+
+and enumerate b1 < · · · < bk (this set is frozen at the start of this pass;
+newly created marks are not added). For each bi in order:
+
+ (1) If trr (bi ) is undefined, skip.
+
+ (2) Let t := trr (bi )[−2]. If Rec(t) is missing or empty, skip; otherwise set
+     s := Rec(t).
+
+ (3) Check for all j = 3, 4, . . . , len(trr (bi )) that
+
+                            trr (bi )[−j + 1] + 1 ∈ A trr (bi )[−j] .
+
+      If the check fails, skip.
+
+                                            3
+ (4) If it passes, insert s and bi + 1, . . . , bi + len(s) into Ar , then re-sort
+     and deduplicate so the row remains strictly increasing. Update marks:
+     elements of s are unmarked; bi + 1, . . . , bi + len(s) are marked; other
+     marks are preserved (subject to these rules). Update the step length:
+     lr := lr + len(s).
+Definition 14 (native completion). Fix the current row r. If len(Ar ) > 2lr
+(a long row), do nothing and return 0. Otherwise let
+                pr := p(r) = Ar [−(lr + 1)],      a := Ar [−lr ].
+Construct a sequence s as follows: set u0 := a and, while Aum [−2] exists
+and is > pr , set um+1 := Aum [−2] and append um+1 to s. Let t := len(s).
+If t = 0 return 0; if t > 0 set Rec(r) := s and proceed:
+ (1) Insert t new rows immediately after row r, so all original rows with
+     index > r have their row indices increased by t.
+ (2) Only for those original rows with index > r, shift within that row
+     every element > r by adding t; shift marks accordingly; keep step
+     lengths unchanged.
+ (3) Let the old row and step length be Aold     old
+                                          r , lr . Replace it by t + 1 rows:
+                     (                               )
+                       r ∪ s ∪ {r + 1, . . . , r + t} ,
+         Ar+t := sort Aold                               lr+t := lrold + t.
+     Marks on row r + t: old marks are kept; r, r + 1, . . . , r + t − 1 are
+     marked; s is unmarked; r + t is unmarked.
+ (4) For i = t, t − 1, . . . , 1, build Ar+i−1 from Ar+i by deleting the element
+     r + i, deleting the element Ar+i [−lr+i ], removing the mark on r + i − 1,
+     and setting lr+i−1 := lr+i − 1.
+ (5) Medium-row exception: if i = t and Aold                           old
+                                              r is medium (i.e. len(Ar ) =
+       old
+     2lr ), then when constructing Ar+t−1 do not delete Ar+t [−lr+t ] and
+     do not decrement the step length (set lr+t−1 := lr+t ), but still delete
+     r + t and still remove the mark on r + t − 1.
+Native completion returns t.
+Definition 15 (completion loop for E(A, m)). Initialize r := n (where n
+is the row count of the original A). While r does not exceed the current
+number of rows of B, first perform mark completion on row r, then native
+completion on row r obtaining t, and update r := r + t + 1. When r exceeds
+the row count, completion stops, Rec is discarded, and the resulting B is
+E(A, m).
+
+
+                                        4
+

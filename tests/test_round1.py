@@ -445,3 +445,19 @@ def test_triangular_interpretations_are_excluded():
     sub = [r for r in rw.RULES if r != ("t>", "2>")]
     assert tr.unitriangular(1, 0, rules=sub) == "sat"
     assert tr.unitriangular(1, 0) == "unsat"
+
+
+# ---- Round 6, Track A ------------------------------------------------------------------
+def test_canonical_notation_is_ordered_lexicographically():
+    U = r1.universe(7)
+    seqs = [qp.ps(g) for g in U]
+    assert all(seqs[i] < seqs[i + 1] for i in range(len(U) - 1))
+
+
+def test_where_the_named_patterns_leave_the_canonical_form():
+    crit = lambda p: [r[0] for r in p[0]]
+    assert set(crit(BL.P_OMEGA)) == {0}
+    assert crit(BL.P_EP) == [0, 0, 0, 0, 3, 0] and BL.P_EP[0][-1][-3] == 5
+    assert crit(BL.P_EPS0_FIG) == [0, 0, 0, 0, 0, 0, 5, 0] and BL.P_EPS0_FIG[0][-1][-3] == 7
+    assert crit(BL.P_BO) == [0, 0, 0, 0, 0, 2, 0]            # a row moving the base cardinal
+    assert set(crit(BL.P_INIT)) == {0} and max(len(r) for r in BL.P_INIT[0]) == 8

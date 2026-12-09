@@ -246,3 +246,31 @@ Results (`tracks/C-collatz/notes/C-R05.md`):
 - Considered and not pursued this round: LU-A-D5 (no tractable handle found).
 
 Checks: `pytest -q tests` — 35 passed.
+
+## 2026-12-09 — round 6, Track A (Claude Fable 5.2, continuation C0010-74e683a9)
+
+Target: LU-A-D5 (ordinal assignment on general patterns).
+
+Read: Qi §4 in full (previously skimmed); three files from his public repository
+(marked "infinite" patterns: definitions, a well-foundedness note dated 2026-09-11, his
+notes), kept in `sources/`.
+
+Results (`tracks/A-reflection-algebra/notes/A-R06.md`):
+
+- LITERATURE (read), decisive: LU-A-D5 is Qi's rank r(p) (Definition 4.10). p_init has a
+  rank under I2 (his Theorem 4.11). Announced without proof: r(p_ε₀) = ε₀ and
+  r(p_BO) = ψ(Ω_ω).
+- CALIBRATION by announcement (LU-A-K2): ψ(Ω_ω) = |Π¹₁-CA₀| is the order type of the core
+  of R₂ (INHERITED). With round 3, the two calculi agree at level one by proof and at
+  level two by announcement.
+- EXECUTED: lexicographic order of canonical pattern sequences equals ordinal order
+  (1,205 ordinals); where each named pattern leaves the canonical form (p_BO: a row with
+  critical point at the base cardinal); the announced values cannot be checked by running
+  the recursion (budget exhausted on the first fundamental-sequence terms).
+- Conditional consequence registered (LU-A-C4): unprovability of "A_∞ is free" in
+  Π¹₁-CA₀, on two stated hypotheses.
+
+Correction to round 5: the assignment "to be found" was already defined in the paper I
+was reading; I had skimmed that section.
+
+Checks: `pytest -q tests` — 37 passed.

@@ -95,7 +95,7 @@ A candidate earns attention by returning one of these as a consequence:
 | # | Known value | Source |
 |---|---|---|
 | K1 | ε₀ = order type of the core of R₁ | Carlson (LITERATURE, via logic-lineages) |
-| K2 | \|KPl₀\| for the core of R₂ | Wilken 2018 (same) |
+| K2 | \|KPl₀\| for the core of R₂ | Wilken 2018 (same); matched from the Laver side by Qi's announced r(p_BO) = ψ(Ω_ω) (round 6; not proved in print) |
 | K3 | The tables A_n, with row periods (row 1: 1,1,2,4,4,8,8,8,8,16,…) | EXECUTED, `results/laver_harness.json` |
 | K4 | Laver's F dominates every PA-provably total function | Qi 2025/26 (LITERATURE read); from "A_∞ is free" alone by Theorem Q (round 4) |
 | K5 | Positive braids are well-ordered in type ω^ω^ω, with unprovability thresholds for IΣ₁, IΣ₂ | Laver, Burckel; Carlucci–Dehornoy–Weiermann (LITERATURE read: abstract) |
@@ -125,6 +125,13 @@ order-1 forest does; its new ingredient is a limit row whose pointer is an embed
 critical point at a node. The recursion that defines the count cannot be run on general
 patterns (a four-row pattern gives an M chain past 900 rows), so the ordinals of p_BO and
 p_init — Qi's open questions — need a structural, M-invariant assignment.
+
+**Round 6: the second rung has an announced height, and it is R₂'s**
+([notes/A-R06.md](notes/A-R06.md)). The ordinal assignment sought in round 5 is Qi's rank
+r(p) (his Definition 4.10). He announces r(p_ε₀) = ε₀ and r(p_BO) = ψ(Ω_ω) — the ordinal
+of Π¹₁-CA₀, which is the order type of the core of Carlson's R₂ — without proof in print.
+With round 3 the two calculi agree at ε₀ by proof and at ψ(Ω_ω) by announcement. In p_BO
+the new ingredient is a row whose critical point is the base cardinal θ₂.
 
 **The gap that makes K4 the central target.** "F is total" (equivalently, the periods of
 row 1 are unbounded) is provable from I3, is not provable in PA, and no bound between is
@@ -162,17 +169,20 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done: A-E3 withdrawn; Dougherty–Jech and Qi read; LU-A-Q3, Q6 answered; LU-A-Q5 answered
-in its yes/no form.)
+(Done: A-E3 withdrawn; Dougherty–Jech and Qi read in full, including §4; LU-A-Q3, Q6
+answered; LU-A-Q5 answered yes; LU-A-D5 identified with Qi's rank.)
 
-1. **LU-A-D5: an M-invariant ordinal assignment on general patterns.** Build it first on
-   the census (all patterns of length ≤ 4, where the recursion finishes on 90 of 112 and
-   gives 0, 1, 2, 4, ω), prove invariance under M there, then test it on p_ep (should give
-   ε₀) and read off p_BO, p_init. The feature to read is the critical point of the row a
-   limit row points to.
-2. **Which of Carlson's structures is this?** Compare "an edge whose source is an edge"
-   with the second relation of R₂ and with R₁⁺, on the smallest cases.
-3. **D1**, **LU-A-Q7**, **LU-A-Q4**, **D3**, and the base theory of Theorem Q, as before.
+1. **Level-two dictionary on small cases.** Read Wilken's description of the R₂ core and
+   Qi's marked patterns (`sources/qi-repo-definitions-of-iblp.txt`) with their comparison
+   order; test whether the least patterns above the canonical ones correspond in order to
+   the least ordinals beyond pure R₁. This is Theorem D one level up, on finite evidence.
+2. **Implement the marked patterns and their order**; check it reproduces the
+   lexicographic order on canonical patterns (EXECUTED for the unmarked canonical
+   notation) and the relations among p_ep, p_ε₀, p_BO, p_init.
+3. **What the announced rank would give**: make precise the hypothesis under which
+   F dominates the provably total functions of Π¹₁-CA₀ (A-R06 §4), and what in Qi's
+   Lemma 3.22 would have to generalize.
+4. **D1**, **LU-A-Q7**, **LU-A-Q4**, **D3**, base theory of Theorem Q, as before.
 
 ## What would end the track
 

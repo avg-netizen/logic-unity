@@ -90,6 +90,8 @@ Status 2026-12-09 (A-R05): ANSWERED in the yes/no form — yes, at least to ε�
 p_ep carries the growth of ε₀ (Qi's Lemmas 3.9, 3.22; LITERATURE read), which no order-1
 forest does. OPEN in the quantitative form: the ordinals of p_BO and p_init (Qi's
 Questions 1 and 4). Shown this round: these cannot be found by running the recursion.
+Status 2026-12-09 (A-R06): Qi announces r(p_BO) = ψ(Ω_ω) (and r(p_ε₀) = ε₀); r(p_init)
+remains his open question. See LU-A-K2.
 
 **LU-A-K1** — CONSTRAINT, 2026-12-09 (A-R05).
 Qi's recursion for f cannot be executed on general patterns: the four-row pattern with
@@ -102,6 +104,26 @@ An ordinal assignment on general basic Laver patterns that (i) equals γ on the 
 p_γ, (ii) is invariant under M, (iii) adds 1 at successor type and takes limits along E at
 limit type, (iv) gives ε₀ on p_ep. Test data: the census of all patterns of length ≤ 4
 (values 0, 1, 2, 4, ω where the recursion finishes).
+Status 2026-12-09 (A-R06): CLOSED as a search. Items (ii)–(iii) are Qi's rank r(p), his
+Definition 4.10 (LITERATURE read; I had not read his §4 when this entry was written);
+(i) holds (r(p_γ) = γ, from round 3). He proves p_init has a rank under I2 and announces
+r(p_ε₀) = ε₀, r(p_BO) = ψ(Ω_ω) without proof in print.
+
+**LU-A-K2** — CALIBRATION (by announcement), 2026-12-09 (A-R06).
+Level-two match: the core of Carlson's R₂ has order type |Π¹₁-CA₀| (Wilken; INHERITED),
+and Qi announces r(p_BO) = ψ(Ω_ω), the same ordinal. Level one (ε₀) is proved
+(LU-A-T2). Neither source refers to the other. Not established: the announced value; any
+row-by-row dictionary between p_BO and an R₂ pattern.
+
+**LU-A-C4** — CONDITIONAL, 2026-12-09 (A-R06).
+If r(p_BO) = ψ(Ω_ω) and f(p_BO, ·) dominates the Hardy functions below that ordinal along
+the fundamental sequences given by E, then F dominates every provably total function of
+Π¹₁-CA₀ and "A_∞ is free" is not provable in Π¹₁-CA₀. Unconditional part: in the canonical
+embedding algebra F(n+3) > f(p_BO, n) (Qi's Corollary 3.7, via LU-A-T3).
+
+**LU-A-L3** — EXECUTED, 2026-12-09 (A-R06).
+On canonical patterns the order of ordinals is the lexicographic order of pattern
+sequences: γ < γ′ iff ps(γ) precedes ps(γ′), for all 1,205 ordinals of tree size ≤ 9.
 
 **LU-A-Q6** — QUESTION, 2026-12-09 (A-R03).
 Does Qi's Theorem 2.25 hold in every Dougherty–Jech embedding algebra, so that

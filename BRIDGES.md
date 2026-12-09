@@ -121,3 +121,11 @@ dimension (Theorem U). So a termination proof by interpretations would have to a
 exponentially large potentials to a process that is polynomially short: the certificate
 must be far larger than the thing it certifies. This is the same asymmetry as in bridge
 B2 (a late witness exists cheaply but costs more to verify than the whole sieve).
+
+**B5, addendum 2026-12-09 (A-R06).** Above ε₀ the bridge has a second pier, by
+announcement: Qi reports that his pattern p_BO has rank ψ(Ω_ω), the order type of the core
+of R₂. If so, "reflection is application" holds at the first two levels of both
+hierarchies, with the level raised on the application side by letting an embedding move
+the base cardinal — a collapse — and on the reflection side by adding Σ₂-elementarity.
+*To make it a theorem:* a level-two Theorem D (small cases first). *To break:* the
+announced value fails, or the orders disagree below it.
