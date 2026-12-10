@@ -1,0 +1,211 @@
+Lane OpusC5 / C-companion — report (2026-12-10, last update 15:10 CST)
+=====================================================================
+Goal: upper triangular, weakly orienting, first entries >= 1, dimension 3 (then 4): no live
+state of kind (A) or (C), even with a live companion.
+
+OUTCOME (one paragraph)
+-----------------------
+Not settled. PROVED (Lean): the *edge* cases, in every dimension and with any number of live
+companions. Entries (0,i) of a product are clean (dimension-2 formulas) when nothing strictly
+between 0 and i is reachable — in particular for i = 1 — and entries (i,last) are clean when
+nothing strictly between i and last is co-reachable — in particular for i = last-1. The
+dimension-2 entry-only and exit-only arguments then go through unchanged, whatever the companion
+does: state 1 of kind (C) with f_1 > 1 or t_1 > 1 is unreachable; state 1 of kind (A) with
+t_1 > 1 is unreachable; state last-1 of kind (A) with t <= 1 < 2 is not co-reachable. Plus four
+"no direct edge" lemmas between adjacent states of given kinds (kind (A) → kind (B)/(C);
+kind (A) → kind (C); kind (B) with 0_m > 0 → kind (A)/(C); equal diagonal with ζ > 0 →
+kind (C) with a larger binary entry), which make a companion harmless
+on that side, and the exact dimension-3 digit-gap identity (with its new cross terms). The
+remaining cells (small diagonals) need the corner (0,last) entries, which carry the companion's
+own path; that is the exact obstruction (below).
+
+PROVED (Lean 4 + Mathlib; lean/LogicUnity/Lanes/OpusC5/, namespace LogicUnity.Lanes.OpusC5)
+---------------------------------------------------------------------------------------------
+Checked: `lake build LogicUnity.Lanes.OpusC5.EqualEdge` ("Build completed successfully";
+pulls Edge, EdgeNorm, Companion, EntryClean, KindBEdge, EqualEdge) and
+`lake build LogicUnity.Lanes.OpusC5.Identity3` ("Build completed successfully"). Every
+#print axioms: [propext, Classical.choice, Quot.sound]. grep: no sorry / native_decide / admit.
+LogicUnity.lean not touched (modules not in the default target).
+Notation: J any MatrixInterp d (stands for normMarkers I); kind (A) at i: f_i = 0_i = 1_i = 0;
+kind (C) at i: 0_i = 1_i = 2_i = 0, f_i, t_i > 0.
+
+1. Edge.lean
+   entry_mul: hT, i ≠ 0, (∀ m, 0 < m → m < i → ¬ Reach J m) ⊢
+       (J.mat x * J.mat y) 0 i = x00·y0i + x0i·yii.
+   exit_mul: hT, i ≠ last, (∀ m, i < m → m < last → ¬ CoReach J m) ⊢
+       (J.mat x * J.mat y) i last = xii·y(i,last) + x(i,last).
+   reach_letter / coReach_letter: under the same side conditions, Reach J i (CoReach J i)
+       gives a letter σ with σ(0,i) > 0 (σ(i,last) > 0).
+   kindC_entry_core, kindA_entry_core, kindA_exit_core (pure real arithmetic).
+   theorem kindC_entry_dead (J : MatrixInterp d) (hT : J.IsUpperTriangular)
+       (h00 : ∀ σ, 1 ≤ J.mat σ 0 0) (hw : J.WeaklyOrients) (i) (hi0 : i ≠ 0)
+       (hmid : ∀ m, 0 < m → m < i → ¬ Reach J m) (zR : J.mat .rmark 0 i = 0)
+       (het : 0 < J.mat .t i i) (k0 : J.mat .d0 i i = 0) (k1 : J.mat .d1 i i = 0)
+       (k2 : J.mat .d2 i i = 0) (hbig : 1 < J.mat .f i i ∨ 1 < J.mat .t i i) : ¬ Reach J i
+   theorem kindA_entry_dead (… same frame …) (kf : f_i = 0) (k0 : 0_i = 0) (k1 : 1_i = 0)
+       (het : 1 < J.mat .t i i) : ¬ Reach J i
+   theorem kindA_exit_dead (J) (hT) (hw) (i) (hil : i ≠ last)
+       (hmid : ∀ m, i < m → m < last → ¬ CoReach J m) (zL : J.mat .lmark i last = 0)
+       (kf) (k0) (k1) (het : J.mat .t i i ≤ 1) (hz : 1 < J.mat .d2 i i) : ¬ CoReach J i
+   Hand version. Entry side, kind (C) (b = (0,i) entries, A = ◁00, B = ◁(0,i)):
+     f0..t2 give bf + b0 ef ≤ b0, bt + b0 et ≤ b1, bf + b1 ef ≤ b2, bt + b1 et ≤ b0,
+     bf + b2 ef ≤ b1, bt + b2 et ≤ b2; l0 gives A bt + B et ≤ A b0.
+     et > 1: b2 = bt = 0, then b0 et² ≤ b0 so b0 = b1 = 0, bf = 0, B = 0.
+     ef > 1: b0 = bf = 0, b1 ef² ≤ b1 so b1 = b2 = 0, bt = 0, B = 0. Contradicts reach.
+   Kind (A), et > 1: b1 ≥ b0 et, b0 ≥ b1 et ⇒ b0 = b1 = bt = bf = 0, t2 ⇒ b2 = 0, l0 ⇒ B = 0.
+   Kind (A) exit, et ≤ 1 < z (g = (i,last) entries, h = ▷(i,last)): t2 ⇒ gt = 0; t1 + f2 ⇒
+     (z-1) gf + g2 ≤ 0; then f1, f2, fR ⇒ g0 = g1 = h = 0. Contradicts co-reach.
+2. EdgeNorm.lean — for normMarkers I, every dimension d, no hypothesis on other states:
+   theorem state1_kindC_dead (I : MatrixInterp d) (hT) (h00) (hw) (i) (hi : i.val = 1)
+       (hil : i ≠ Fin.last d) (het : 0 < I.mat .t i i) (k0 k1 k2 : digit diagonals 0)
+       (hbig : 1 < I.mat .f i i ∨ 1 < I.mat .t i i) : ¬ Reach (normMarkers I) i
+   theorem state1_kindA_dead (…) (hi : i.val = 1) (hil) (kf k0 k1) (het : 1 < I.mat .t i i) :
+       ¬ Reach (normMarkers I) i
+   theorem penult_kindA_dead (I) (hT) (hw) (i) (hi : i.val + 1 = d) (hi0 : i ≠ 0) (kf k0 k1)
+       (het : I.mat .t i i ≤ 1) (hz : 1 < I.mat .d2 i i) : ¬ CoReach (normMarkers I) i
+   (+ norm_rmark_col, norm_lmark_row, nd: normalization bookkeeping.)
+3. Companion.lean
+   adj_mul: for m.val = i.val + 1, (x·y)(i,m) = xii·yim + xim·ymm (always clean).
+   theorem kindA_kindB_no_edge (J) (hT) (hw) (i m) (hm : m.val = i.val + 1)
+       (kf k0 k1 : kind (A) at i) (hz : 0 < J.mat .d2 i i)
+       (bf : 0 < J.mat .f m m) (b1 : J.mat .d1 m m = 0) (b2 : J.mat .d2 m m = 0) :
+       σ(i,m) = 0 for σ = 0, 1, 2, f, t.
+     (Covers every kind-(B) m and every kind-(C) m.) Hand: f2 ⇒ p1 = 0; t1 ⇒ pf = p2 = 0;
+     t2 ⇒ pt = 0; f0 ⇒ p0 = 0.
+   ExitClean J i := ∀ m, i < m < last → (∀ σ, J.mat σ i m = 0) ∨ ¬ CoReach J m;
+   exit_mul', coReach_letter', kindA_exit_dead' (kindA_exit_dead under ExitClean).
+   theorem dim3_kindA_kindB (I : MatrixInterp 3) (hT) (hw) (kf : f_1 = 0) (k0 : 0_1 = 0)
+       (k1 : 1_1 = 0) (het : t_1 ≤ 1) (hz : 1 < 2_1)
+       (bf : 0 < f_2) (b1 : 1_2 = 0) (b2 : 2_2 = 0) : ¬ CoReach (normMarkers I) 1
+4. EntryClean.lean
+   EntryClean J i := ∀ m, 0 < m < i → (∀ σ, J.mat σ m i = 0) ∨ ¬ Reach J m;
+   entry_mul', reach_letter', kindC_entry_dead', kindA_entry_dead'.
+   theorem kindA_kindC_no_edge (J) (hT) (hw) (m i) (hm : i.val = m.val + 1)
+       (kind (A) at m, 0 < 2_m) (kind (C) at i: 0 < f_i, 0 < t_i, digits 0) : σ(m,i) = 0
+       for σ = 0, 1, 2, f, t.
+   theorem dim3_kindA_kindC_second (I : MatrixInterp 3) (hT) (h00) (hw)
+       (f_1 = 0_1 = 1_1 = 0, 0 < 2_1) (kind (C) at 2) (hbig : 1 < f_2 ∨ 1 < t_2) :
+       ¬ Reach (normMarkers I) 2
+5. Identity3.lean (pure algebra)
+   theorem gap_identity3: with P = f+t, Q = 0+1+2 (4×4 upper triangular, P00 = P33 = 2,
+   Q00 = Q33 = 3), G = PQ − QP (= sum of the six digit gaps, entrywise ≥ 0):
+     G01·Q13 + G02·Q23 + Q01·G13 + Q02·G23 + (3 − Q11)·S1 + (3 − Q22)·S2 = Q12·(P01 Q23 − Q01 P23),
+     G03 = S1 + S2,  S1 = P01 Q13 − Q01 P13,  S2 = P02 Q23 − Q02 P23
+   (G entries written out in the file; also checked in sympy).
+   theorem gap_identity3_equal: Q12 = 0, Q11 = Q22 < 3, all G ≥ 0 and Q ≥ 0 ⇒ G03 = 0 and the
+   four products G01·Q13, G02·Q23, Q01·G13, Q02·G23 vanish.
+
+6. KindBEdge.lean
+   theorem kindB_no_edge (J) (hT) (hw) (m i) (hm : i.val = m.val + 1)
+       (bt : t_m = 0) (b1 : 1_m = 0) (b2 : 2_m = 0) (b0 : 0 < 0_m)
+       (c0 : 0_i = 0) (c1 : 1_i = 0) (ct : 0 < t_i) : σ(m,i) = 0 for σ = 0, 1, 2, f, t.
+     (Covers every kind-(A) and kind-(C) i.) Hand: t0 ⇒ p1 = 0; f1 ⇒ p0 = 0, pt = 0;
+     f0 ⇒ pf = 0; t2 ⇒ p2 = 0.
+   dim3_entryClean2: a no-edge fact 1 → 2 (digits, f, t) gives EntryClean (normMarkers I) 2.
+   theorem dim3_kindB_kindC_second (I : MatrixInterp 3) (hT) (h00) (hw)
+       (t_1 = 1_1 = 2_1 = 0, 0 < 0_1) (kind (C) at 2: 0 < t_2, digits 0)
+       (hbig : 1 < f_2 ∨ 1 < t_2) : ¬ Reach (normMarkers I) 2
+   theorem dim3_kindB_kindA_second (… same state 1 …) (f_2 = 0_2 = 1_2 = 0) (1 < t_2) :
+       ¬ Reach (normMarkers I) 2
+7. EqualEdge.lean
+   theorem equal_kindC_no_edge (J) (hT) (hw) (m i) (hm : i.val = m.val + 1)
+       (f_m = t_m) (0_m = 1_m) (1_m = 2_m) (0 < 0_m) (kind (C) at i)
+       (hbig : t_m < f_i ∨ t_m < t_i) : σ(m,i) = 0 for σ = 0, 1, 2, f, t.
+     Hand (e = f_m = t_m, ζ = digits at m): t_i > e: t0, f1 give p1 t_i ≤ e p0, p0 t_i ≤ e p1,
+     so p0 (t_i² − e²) ≤ 0, p0 = p1 = 0, then pt, p2, pf; f_i > e: f0 ⇒ p0 = pf = 0, f2/t1 ⇒
+     p2 (f_i² − e²) ≤ 0, then p1, pt.
+   theorem dim3_equal_kindC_second (I : MatrixInterp 3) (hT) (h00) (hw)
+       (f_1 = t_1, 0_1 = 1_1 = 2_1 > 0) (kind (C) at 2)
+       (hbigE : t_1 < f_2 ∨ t_1 < t_2) (hbig : 1 < f_2 ∨ 1 < t_2) : ¬ Reach (normMarkers I) 2
+
+WHAT THIS SETTLES IN DIMENSION 3 (states 0,1,2,3; a live kind-(A)/(C) state has a live
+companion by OpusC3.kindAC_not_alone)
+-------------------------------------------------------------------------------------------
+ state 1 kind (C):  dead if f_1 > 1 or t_1 > 1.                OPEN: f_1, t_1 ≤ 1.
+ state 1 kind (A):  dead if t_1 > 1; dead if t_1 ≤ 1 < 2_1 and f_2 > 0, 1_2 = 2_2 = 0
+                    (state 2 of kind (B) or (C), or equal diagonal with 1_2 = 2_2 = 0).
+                    OPEN: t_1 ≤ 1 and 2_1 ≤ 1; t_1 ≤ 1 < 2_1 with state 2 of kind (A) or of
+                    equal diagonal with 1_2 or 2_2 ≠ 0 (or f_2 = 0).
+ state 2 kind (A):  dead if t_2 ≤ 1 < 2_2; dead if t_2 > 1 and state 1 is of kind (B) with
+                    0_1 > 0.
+                    OPEN: t_2, 2_2 ≤ 1 (any companion); t_2 > 1 with state 1 of equal
+                    diagonal, of kind (A)/(C), or of kind (B) with 0_1 = 0.
+ state 2 kind (C):  dead if max(f_2, t_2) > 1 and state 1 is (i) of kind (A) with 2_1 > 0, or
+                    (ii) of kind (B) with 0_1 > 0, or (iii) of equal diagonal e with ternary
+                    diagonal ζ > 0 and max(f_2, t_2) > e.
+                    OPEN: f_2, t_2 ≤ 1 (any companion); max > 1 with state 1 of kind (C), of
+                    kind (B) with 0_1 = 0, or of equal diagonal with ζ = 0 or e ≥ max(f_2,t_2).
+Dimension 4: the EdgeNorm theorems apply verbatim to state 1 (entry side) and state 3 (exit
+side); the middle state 2 only through EntryClean/ExitClean plus a no-edge lemma.
+Neither the dimension-3 nor the dimension-4 statement of the goal is proved.
+
+THE OBSTRUCTION (exact)
+----------------------
+The dimension-2 proof for small diagonals (kind (C): f_i, t_i ≤ 1; kind (A): t_i, 2_i ≤ 1) has
+two steps, both of which read the corner entries (0,last):
+ (1) the identity G01·Q12 + Q01·G12 + (3 − Q11)·G02 = 0 forces collinearity. In dimension 3 it
+     becomes gap_identity3: the corner commutator splits into the two paths, G03 = S1 + S2, with
+     weights 3 − Q11 and 3 − Q22, and a cross term Q12·(P01 Q23 − Q01 P23). Only S1 + S2 has a
+     sign; S1 alone does not. The first step survives when Q12 = 0 and Q11 = Q22 < 3
+     (gap_identity3_equal) — e.g. state 1 of kind (C) with a kind-(C) companion and no ternary
+     edge 1 → 2 — but not in general (a kind-(C) state has Q11 = 0, an equal-diagonal companion
+     with e > 0 has Q22 = 3ζ, ζ free).
+ (2) the corner combinations (kind (C): l1 + 2A·f1 + 2A·tR + 2A·f2 + A·t0; kind (A):
+     l1 + f1 + t0 + f2 + tR) read individual rule gaps at (0,last), which carry the companion's
+     path terms x(0,2)·y(2,3) (and x(0,1)·y(1,2)·z(2,3) in ◁ff, ◁ft). The predecessor's
+     T_m decomposition applies: −A·c0 ≥ T_1 + T_2 with T_2 of unknown sign.
+The edge theorems avoid both steps because the large-diagonal cases die from one side only.
+The no-edge lemmas show the first half of a decoupling (paths 0→1→3 and 0→2→3 share no edge),
+but even fully decoupled paths still meet in the corner entries.
+Next steps: (0) the no-edge lemmas are the cheap lever: each pair (companion kind, kind (A)/(C))
+for which weak orientation forces σ(m,i) = 0 (entry side) or σ(i,m) = 0 (exit side) makes the
+edge theorems apply to the middle state; (a) a corner combination whose companion part T_2 has a provable sign for an
+equal-diagonal or kind-(B) companion (in dimension 2 the predecessor found T_1 ≤ −A·c0 for
+every weakly orienting interpretation, which is the wrong sign — so the combination must be
+changed, e.g. weighted by the companion's own collinearity data); (b) more no-edge lemmas
+(hand: kind (A) → kind (A) leaves p2, pt; kind (B) with 0_m = 0 → kind (A)/(C) leaves pf, pt;
+equal diagonal with ζ = 0, or e ≥ max(f_i, t_i), leaves edges) — only the pairs proved above
+force a full zero.
+
+HAND REMARKS FOR THE NEXT LANE (not verified, not in Lean)
+--------------------------------------------------------
+- The edge arguments do not need a full no-edge condition for the inequalities, only for the
+  reach / co-reach step. Entry side: the lhs cross terms of f0..t2, l0 at (0,i) through a
+  state m < i are x(0,m)·k(m,i) with k a digit, so only the ternary edges m → i must vanish;
+  exit side (kind (A): f1, f2, t1, t2, fR): only the binary edges i → m. The reach step still
+  needs all edges (otherwise i can be entered through m by f or t).
+- Column form of the kind-(A) entry argument: with c_σ = column i of σ above i, rules f1, t0
+  give F·c_1 ≥ t_i·c_0 and T·c_0 ≥ t_i·c_1, so c_0 ≤ (F T / t_i²) c_0. If t_i² exceeds every
+  diagonal entry f_m·t_m of F T above i (m = 0 gives 1), iteration forces c_0 = c_1 = 0 on all
+  states above i, whatever the companions — a multi-state replacement for "t_i > 1". For a
+  kind-(B) companion (t_m = 0) the condition is t_i > 1. The remaining columns (c_2, c_f,
+  c_t) and reach would still need work.
+
+EXECUTED
+--------
+- sympy: gap_identity3 residual 0 (also proved by `ring` in Lean).
+- probe_kindA_small.py — results: i=1, t=0.5: no feasible point found by SLSQP;
+  i=1, t=1: max liveness 0; i=2, t=0.5: no feasible point; i=2, t=2: max liveness 6.9e-9.
+  No live kind-(A) state found. The two t=0.5 cells were effectively NOT probed (SLSQP never
+  returned a feasible point; the search, not the problem, failed there).
+  Script description: (reuses lanes/opus/C-diagonal/live_probe.py: SLSQP, entries in [0,3],
+  30 starts; liveness = min(in, out) through words of length ≤ 2): dimension 3, kind (A) with
+  f_i = 0 and t_i ∈ {0.5, 1} at i = 1 and t_i ∈ {0.5, 2} at i = 2 — the cells left open.
+  Output in probe_kindA_small.out. Local search; not evidence of absence.
+
+CONJECTURE (unchanged, LU-C-C4 kinds (A)/(C) part)
+-------------------------------------------------
+In dimension 3 (every dimension) no state of kind (A) or (C) is live. Falsifier: an upper
+triangular weakly orienting interpretation of dimension 3 with first entries ≥ 1 and, after
+normMarkers, a live state of kind (C) with f_i, t_i ≤ 1 at i = 1 (or at i = 2 outside the dead cells), or of kind
+(A) in one of the OPEN cells above; it must have a live companion, and for kind (A) at i = 1
+with 2_1 > 1 the companion (state 2) has f_2 = 0 or 1_2 + 2_2 > 0.
+
+FILES
+-----
+lean/LogicUnity/Lanes/OpusC5/{Edge,EdgeNorm,Companion,EntryClean,KindBEdge,EqualEdge,Identity3}.lean
+lanes/opus/C-companion/{REPORT.txt, probe_kindA_small.py, probe_kindA_small.out}
+No existing file edited, no git, LogicUnity.lean and supervisor/ untouched.
+Side effect to flag: importing the predecessor's live_probe.py made Python write the bytecode
+cache lanes/opus/C-diagonal/__pycache__/live_probe.cpython-314.pyc (14:51), outside this lane's
+directories. It is a regenerable cache; left in place (not deleted, per the rules).

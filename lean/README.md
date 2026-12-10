@@ -640,3 +640,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `TrackA/StackRows.lean`: `raw_stack`, `stack_one`, `stack_two`. `TrackA/BridgeExact.lean`:
 `bridge_epsilon_zero_exact`, `bridge_epsilon_zero_canon`.
 `Lanes/OpusC4/` (Opus lane `lanes/opus/C-isolate`): `isolate`, `no_strict_of_dead_state`, `dim4_all_live`, `dim4_kindB_one_le`, `dim4_no_strict_of_WS`, `triangular_dim4_of_someWS`, `cxEx`, `cxEx_isolate_one_fails`.
+`Lanes/OpusC5/` (Opus lane `lanes/opus/C-companion`): `entry_mul`, `exit_mul`, `state1_kindC_dead`, `state1_kindA_dead`, `penult_kindA_dead`, no-edge lemmas, `dim3_*` cells, `gap_identity3`.

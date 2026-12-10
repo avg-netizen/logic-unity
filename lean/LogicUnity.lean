@@ -204,3 +204,10 @@ import LogicUnity.TrackA.BridgeExact
 import LogicUnity.Lanes.OpusC4.Isolate
 import LogicUnity.Lanes.OpusC4.DeadState
 import LogicUnity.Lanes.OpusC4.Counterexample
+import LogicUnity.Lanes.OpusC5.Edge
+import LogicUnity.Lanes.OpusC5.EdgeNorm
+import LogicUnity.Lanes.OpusC5.Companion
+import LogicUnity.Lanes.OpusC5.EntryClean
+import LogicUnity.Lanes.OpusC5.KindBEdge
+import LogicUnity.Lanes.OpusC5.EqualEdge
+import LogicUnity.Lanes.OpusC5.Identity3

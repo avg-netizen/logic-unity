@@ -1,0 +1,4 @@
+i=1 t_i=0.5:  no feasible point
+i=1 t_i=1.0:  max liveness 0
+i=2 t_i=0.5:  no feasible point
+i=2 t_i=2.0:  max liveness 6.85e-09

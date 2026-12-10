@@ -1150,7 +1150,7 @@ def test_lean_sources_have_no_placeholders():
 
 def test_lane_modules_are_imported():
     imports = open(os.path.join(ROOT, "lean", "LogicUnity.lean")).read()
-    for lane in ("AstraA", "AstraA2", "AstraA3", "AstraA5", "AstraC", "AstraC2", "AstraC5", "OpusA", "OpusA2", "OpusA3", "OpusA4", "OpusC", "OpusC2", "OpusC3", "OpusC4"):
+    for lane in ("AstraA", "AstraA2", "AstraA3", "AstraA5", "AstraC", "AstraC2", "AstraC5", "OpusA", "OpusA2", "OpusA3", "OpusA4", "OpusC", "OpusC2", "OpusC3", "OpusC4", "OpusC5"):
         d = os.path.join(ROOT, "lean", "LogicUnity", "Lanes", lane)
         for f in os.listdir(d):
             if f.endswith(".lean"):
