@@ -1,0 +1,67 @@
+C-hpath2 (Track C, opus lane, 2026-12-10, 15:42-16:08 CST slot)
+================================================================
+Target: discharge hpath (dimension 3): for all words u,
+  (normMarkers I).eval u (0,1) * f(1,2) = 0  and  ... * t(1,2) = 0.
+
+OUTCOME: PROVED, and under weaker hypotheses than the hand argument. hpath now holds when
+0_1 = 0 and t_2 > 0. No condition on t_1 is needed, so the kind-(B)-with-0_1 = 0 "GAP"
+from C-digitentry is closed too.
+File: lean/LogicUnity/Lanes/OpusC15/HPath.lean (namespace LogicUnity.Lanes.OpusC15).
+Checks: `lake build LogicUnity.Lanes.OpusC15.HPath` reports "Build completed successfully"
+with no warnings from this file. Every #print axioms gives [propext, Classical.choice,
+Quot.sound]. No sorry, no native_decide.
+
+KEY SIMPLIFICATION
+Each per-letter step is context-free. For every letter σ and p ∈ {pf, pt} = {f(1,2), t(1,2)}:
+σ(0,1)·p = 0. Every rule is used only in the EMPTY context. After that the induction is
+trivial:
+  (uσ)(0,1)·p = u(0,0)·(σ(0,1)·p) + (u(0,1)·p)·σ(1,1)   (OpusC11.eval_snoc_01).
+The P part (u(0,2) = 0) is not needed at all.
+Per-letter sources. Throughout, all σ(0,2) = 0 (DigitEntry), p0 = p1 = p2 = 0, and the markers
+are normalized.
+  d0: f0 (·pf), f1 (·pt).  d1: f2 (·pf), t0 (·pt).  d2: t1 (·pf), t2 (·pt).
+      Rule a b → c e with b a digit, at (0,2): the lhs (ab)(0,2) is exactly 0, and the rhs
+      (ce)(0,2) ≥ c(0,1)·e(1,2).
+  f:  l1 (·pf), l2 (·pt) at (0,2): ◁(0,0)·f(0,1)·e(1,2) ≤ (◁ f e)(0,2) ≤ (◁ b)(0,2) = 0, and
+      ◁(0,0) ≥ 1.
+  t:  OpusC11.t01_mul_zero (rule t0 at (0,1), 0_1 = 0), together with the d0 case.
+  ◁:  ·pt from l0 at (0,2). ·pf from l2 at (0,2): ◁(0,1)·f(1,2)·t(2,2) ≤ (◁ f t)(0,2) ≤
+      (◁ 2)(0,2) = 0, and t_2 > 0. (C-digitentry said "no rule has an rhs ending in ◁ f". l2
+      does the job anyway, because (f t)(1,2) ≥ f(1,2)·t(2,2).)
+  ▷:  column 1 of the normalized ▷ is 0.
+
+THEOREMS (all in OpusC15)
+- prod02_zero, term_le, mul_nonneg', rule2_tail, rule3_tail: helper lemmas.
+- col01_mul_zero (J hT h00 hw hz p0 p1 p2 zR z1 ht2) σ :
+    σ(0,1)·f(1,2) = 0 ∧ σ(0,1)·t(1,2) = 0.
+- hpath_core: ∀ u, J.eval u (0,1)·f(1,2) = 0 ∧ ·t(1,2) = 0. Same hypotheses, for any upper
+  triangular J : MatrixInterp 3 with zR : ▷(0,1) = 0.
+- hpath_norm (I hT h00 hw hz p0 p1 p2 (z1 : 0_1 = 0) (ht2 : 0 < t_2)): exactly the hpath
+  hypothesis of OpusC10.dim3_kind{C,A}_second_digit.
+- dim3_kindC_second (I hT h00 hw z1 ct c0 c1 c2 hbig p0 p1 p2) : ¬ Reach (normMarkers I) 2
+- dim3_kindA_second (I hT h00 hw z1 af a0 a1 het p0 p1 p2) : ¬ Reach (normMarkers I) 2
+  These two are the OpusC10 theorems with hpath replaced by 0_1 = 0.
+Cells: the digit edges p0, p1, p2 are discharged by the OpusC7.NoEdge *_digits lemmas.
+Every cell concludes ¬ Reach (normMarkers I) 2 with NO extra hypothesis unless one is listed.
+- dim3_cell_A_C:   kind (A) at 1 (f_1 = 0_1 = 1_1 = 0) → kind (C) at 2 with max(f_2,t_2) > 1.
+- dim3_cell_eq0_C: equal diagonal with ζ = 0 at 1 → (C) at 2, with t_1 < f_2 or t_1 < t_2,
+                   and max > 1.
+- dim3_cell_eq0_A: equal diagonal with ζ = 0 at 1 → (A) at 2, with 2_2 = 0, t_1 < t_2,
+                   t_2 > 1.
+- dim3_cell_B0_C:  kind (B) with 0_1 = 0 at 1 (t_1 = 0_1 = 1_1 = 2_1 = 0) → (C) at 2 with
+                   max > 1. This was the open "residual obstruction" of C-digitentry.
+- dim3_cell_B0_A:  (B), 0_1 = 0 → (A) at 2 with 2_2 = 0 and t_2 > 1.
+- dim3_cell_A_A:   (A) → (A) with t_2 > 1, GIVEN p2 = 2(1,2) = 0. The digit rules give only
+                   p0 = p1 = 0 and (2_1 - 2_2)·pt ≤ (t_1 - t_2)·p2.
+
+WHAT REMAINS
+- (A) → (A): p2 = 0 is not derived in general. Use OpusC7.kindA_kindA_no_edge when
+  t_1 < t_2 and 2_2 < 2_1, or the pinned inequality above.
+- eq0 → (A) and B0 → (A) with 2_2 > 0: the digit lemmas leave p2·(...) ≤ pt·2_2, so p2 is
+  open there.
+- State 1 with 0_1 > 0: the t-letter step (t(0,1)·p = 0) uses 0_1 = 0 through rule t0 at
+  (0,1). That case is not addressed.
+
+FILES: lean/LogicUnity/Lanes/OpusC15/HPath.lean; lanes/opus/C-hpath2/REPORT.txt.
+No existing file was edited. No git. LogicUnity.lean and supervisor/ were not touched.
+(A scratch copy of an intermediate version is in the session scratchpad; it is not needed.)
