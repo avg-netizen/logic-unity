@@ -1,0 +1,77 @@
+Lane OpusC10 / C-digitentry — report (2026-12-10, ~15:40 CST)
+================================================================
+Goal: digit-edge-only entry theorem for kinds (A)/(C); the dimension-3 cells it settles.
+
+OUTCOME
+-------
+(1) PROVED, every dimension: the entry-side inequalities need only the DIGIT edges. Under
+    DigitClean J i (every m strictly between 0 and i is unreachable or has 0(m,i)=1(m,i)=2(m,i)=0;
+    f(m,i), t(m,i) free), kind (C) with max(f_i,t_i) > 1, resp. kind (A) with t_i > 1, forces
+    EVERY first-row entry σ(0,i) = 0. Reason: in every rule used (f0..t2, l0) the lhs ends in a
+    digit, so its (0,i) entry is exactly clean; the rhs (0,i) entry is only bounded BELOW by the
+    clean formula (nonnegativity), which is the right direction.
+(2) PROVED, dimension 3: with all σ(0,2)=0, state 2 is reachable only along 0 ⇝ 1 →(f or t) 2.
+    So kind (C)/(A) at state 2 (max > 1), digit edges (1,2) zero, plus the single residual
+    hypothesis hpath : ∀ u, u(0,1)·f(1,2) = 0 ∧ u(0,1)·t(1,2) = 0 ⇒ state 2 unreachable,
+    with NO hypothesis on state 1's kind. The exact obstruction is hpath.
+(3) Not in Lean (hand argument, see HAND below): hpath follows from the rules applied in context
+    when 0_1 = 0 AND t_1 > 0 — kind (A) at state 1 and equal diagonal ζ = 0 with t_1 > 0. For
+    kind (B) with 0_1 = 0 (t_1 = 0) one case stays open: words ending in ◁ followed by f, i.e.
+    ◁(0,1)·f(1,2) (no rule has rhs ending in "◁ f"; l1 only gives ◁(0,1)·f_1·f(1,2) = 0).
+    Graded CONJECTURE until formalized.
+
+PROVED (Lean 4 + Mathlib; lean/LogicUnity/Lanes/OpusC10/, namespace LogicUnity.Lanes.OpusC10)
+---------------------------------------------------------------------------------------------
+Checked: `lake build LogicUnity.Lanes.OpusC10.DigitEntry` (Build completed successfully) and
+`lake env lean LogicUnity/Lanes/OpusC10/Path.lean`. Every #print axioms:
+[propext, Classical.choice, Quot.sound]. No sorry / native_decide.
+
+DigitEntry.lean
+- DigitClean J i (def above).
+- entry_ge: X(0,0)Y(0,i) + X(0,i)Y(i,i) ≤ (XY)(0,i)   (i ≠ 0, no hypothesis).
+- entry_mul_digit: equality when Y ∈ {d0,d1,d2} and DigitClean J i.
+- rule2: two-letter rule inequality at (0,i).
+- kindC_entry_zero (J hT h00 hw i hi0 (hmid : DigitClean J i) (zR : ▷(0,i)=0) (0<t_i)
+    (0_i=1_i=2_i=0) (1<f_i ∨ 1<t_i)) : ∀ σ, J.mat σ 0 i = 0.
+- kindA_entry_zero (… (f_i=0_i=1_i=0) (1<t_i)) : ∀ σ, J.mat σ 0 i = 0.
+Path.lean (I : MatrixInterp 3, J = normMarkers I)
+- reach2_via1: (∀σ, σ(0,2)=0) → (∀ u σ, eval u (0,1)·σ(1,2) = 0) → ¬ Reach J 2.
+- digitClean2, path_all (markers at (1,2) vanish after normalization).
+- dim3_kindC_second_digit (hT h00 hw) (0<t_2, 0_2=1_2=2_2=0, 1<f_2 ∨ 1<t_2)
+    (0(1,2)=1(1,2)=2(1,2)=0) (hpath) : ¬ Reach (normMarkers I) 2.
+- dim3_kindA_second_digit (f_2=0_2=1_2=0, 1<t_2) (same edge hyps) (hpath) : ¬ Reach … 2.
+Combined with OpusC7.NoEdge's *_digits lemmas (which give p0=p1=p2=0 in the open pairs — for
+A→A only when the pinned inequality forces p2=0, e.g. Z2=0), the open cells now reduce to hpath.
+
+HAND (CONJECTURE: hpath holds when 0_1 = 0 < t_1 and state 2 is of kind (A)/(C); falsifier: a weakly
+orienting upper-triangular I : MatrixInterp 3 with first entries 1, 0_1 = 0, kind (A)/(C) at 2
+with max > 1, 0_1 = 0 < t_1, p0=p1=p2=0, and a word u with u(0,1)·f(1,2) > 0 or u(0,1)·t(1,2) > 0)
+--------------------------------------------------------------------------------------------
+Joint induction on |u| of P: u(0,2)=0 and Q: u(0,1)·pf = u(0,1)·pt = 0 (pf,pt = f(1,2),t(1,2)).
+Rules in context v: eval(v·lhs) ≥ eval(v·rhs). For lhs = a·b with b a digit, all b(0,2)=b(1,2)=0,
+so eval(v a b)(0,2) = eval(v a)(0,2)·Z_b = 0 by P on the shorter word (or Z_b = 0). The rhs
+(0,2) entry is ≥ eval(v y)(0,1)·p for rhs = y·(f|t). So:
+  last letter d0: f0 (pf), f1 (pt); d1: t0 (pt), f2 (pf; uses P since lhs digit d2);
+  d2: t1 (pf), t2 (pt; uses P); lmark: see GAP below; l1/l2 give (lmark f)(0,1)·pf = ·pt = 0;
+  rmark: column 1 of ▷ is 0; empty word: e0(0,1) = 0.
+  GAP, last letter ◁ (v◁)(0,1) = v(0,0)·◁(0,1): l0 gives ◁(0,1)·pt = 0, but ◁(0,1)·pf needs
+  more: l0 at (0,1) reads A·0(0,1) + ◁(0,1)·0_1 ≥ A·t(0,1) + ◁(0,1)·t_1, so with 0_1 = 0 < t_1
+  and pf > 0 (⇒ 0(0,1) = 0 by the [d0] case) ◁(0,1) = 0. With t_1 = 0 (kind (B)) this fails;
+  that is the residual obstruction for B0 → (A)/(C).
+  last letter σ ∈ {f,t}: (vσ)(0,1) = v(0,0)σ(0,1) + v(0,1)σ(1,1); the second term by Q(v); the
+  first needs σ(0,1)·p = 0. f(0,1)·p = 0 from l1/l2 at (0,2) (A = ◁(0,0) > 0). For t(0,1): rule t0
+  at (0,1) gives t(0,1) + 1(0,1)·t_1 ≤ 0(0,1) + t(0,1)·0_1, so with 0_1 = 0, t(0,1) ≤ 0(0,1), and
+  0(0,1)·p = 0 is the word [d0] case above. Hence t(0,1)·p = 0.
+  Then P(u σ): (uσ)(0,2) = u(0,1)σ(1,2) + u(0,2)σ(2,2) = 0 (σ(1,2) ∈ {pf,pt} or 0).
+If this formalizes, it settles: equal diagonal with ζ = 0 and t_1 > 0, and kind (A)
+(0_1 = 0 always; t_1 > 0) at state 1 — all followed by kind (A)/(C) at state 2 with max > 1 — subject to
+p0 = p1 = p2 = 0 (the C7 *_digits lemmas; A→A additionally needs p2 = 0 from its pinned
+inequality). Note it never uses state 1's kind beyond 0_1 = 0 and t_1 > 0. Kind (B) with 0_1 = 0 is NOT
+covered (◁(0,1)·f(1,2)). Simplification found while writing it: the Z_b factors never matter,
+since eval(v a)(0,2) = 0 follows from S(v) := [v(0,2)=0 ∧ v(0,1)·pf = v(0,1)·pt = 0], so a plain
+reverse induction on words suffices (no strong induction). Not formalized: deadline.
+
+FILES
+-----
+lean/LogicUnity/Lanes/OpusC10/{DigitEntry,Path}.lean; lanes/opus/C-digitentry/REPORT.txt.
+No existing file edited, no git, LogicUnity.lean and supervisor/ untouched.

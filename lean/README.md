@@ -652,3 +652,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `TrackA/GadgetAllLevels.lean`: `cal_level`, `raw_gadget_level` (the gadget family at every level).
 `Lanes/OpusA8/` (Opus lane `lanes/opus/A-upper3`): `bridge_omega_add_exact_of_reach`, `veblen_omega_two_le_of_reach_eps`, `principal_above_veblen`.
 `Lanes/OpusA9/` (Opus lane `lanes/opus/A-gamma`): `reach_block_transfer`, `not_row_principal_sharp`, `Clean`, `reach_block_of_clean`, `gadget_kills_clean`, `reach_block_carry`, `gadget_b_side_of_carry`.
+`Lanes/OpusC10/` (Opus lane `lanes/opus/C-digitentry`): `DigitClean`, `entry_mul_digit`, `kindC_entry_zero`, `kindA_entry_zero`, `reach2_via1`, `dim3_kindC_second_digit`, `dim3_kindA_second_digit`.

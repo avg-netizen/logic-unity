@@ -243,3 +243,5 @@ import LogicUnity.Lanes.OpusA9.BlockTransfer
 import LogicUnity.Lanes.OpusA9.CleanReach
 import LogicUnity.Lanes.OpusA9.CleanInstances
 import LogicUnity.Lanes.OpusA9.Carry
+import LogicUnity.Lanes.OpusC10.DigitEntry
+import LogicUnity.Lanes.OpusC10.Path
