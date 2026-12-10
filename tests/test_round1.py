@@ -1163,3 +1163,26 @@ def test_recorded_single_arc_seven_nodes():
     key = "distinct verified single-arc patterns (after the tool's simplification)"
     assert d[key] == 227 and d["equal to the prediction"] == 227 and d["different"] == 0
 
+
+# ---- Round 18, Track C (lane C-degree5, reviewed) -----------------------------------------
+def test_degree5_moment_certificate():
+    import itertools, json
+    d = json.load(open(os.path.join(ROOT, "lanes", "astra", "C-degree5", "positive_k13_small.json")))
+    cert = d["certificate"] if isinstance(d, dict) and "certificate" in d else d
+    edges = [(int(e[0]), int(e[1]), int(e[2])) for e in cert]
+    k = 13
+
+    def first_return(a):
+        n = a
+        while n != 1:
+            n = n // 2 if n % 2 == 0 else (3 * n + 1) // 2
+            if (1 << k) <= n < (2 << k):
+                return n
+        return None
+    assert len(edges) == 2692
+    assert all((1 << k) <= a < (2 << k) and w > 0 and first_return(a) == b for a, b, w in edges)
+    for r in range(6):
+        for sub in itertools.combinations(range(k), r):
+            m = sum(1 << i for i in sub)
+            assert sum(w for a, _, w in edges if a & m == m) == sum(w for _, b, w in edges if b & m == m)
+
