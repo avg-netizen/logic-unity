@@ -143,6 +143,29 @@
    "search_complete": true
   }
  },
+ "self-embedding (Theorem S)": {
+  "from": "<202>",
+  "to": "<20202>",
+  "embeds": true,
+  "values": [
+   47,
+   425
+  ]
+ },
+ "general pumping lemma, random test (tests, failures)": [
+  16601,
+  0
+ ],
+ "natural matrix interpretations: dimension excluded by each certificate": {
+  "<f^n1> -> n=1..2": 2,
+  "<202^n> -> n=1..2": 2,
+  "<t1^n> -> n=2..4": 3,
+  "<tf^n1> -> n=3..6": 2,
+  "<tf^n1> -> n=4..6": 3,
+  "<tf^n2> -> n=5..7": 3,
+  "<f^ntt> -> n=6..9": 2,
+  "<f^ntt> -> n=7..9": 3
+ },
  "narrow search (sides <= 1, single-letter blocks), number of pumped pairs with n = d-1": {
   "2": 5,
   "3": 12,

@@ -349,6 +349,9 @@ Status 2026-12-09 (C-R05): also closed — unitriangular interpretations in ever
 Status 2026-12-09 (C-R06): triangular with diagonal in {0, 1} closed in dimension ≤ 8
 (LU-C-T4), superseding LU-C-K3's first item; in every dimension for digit rules without a
 digit-looping intermediate state (LU-C-T5). Dimension ≥ 9 reduced to LU-C-C2.
+Status 2026-12-09 (C-R07): closed for all natural matrix interpretations of dimension ≤ 3
+(LU-C-T7) and, in every dimension, for interpretations whose digit matrices have no zero
+on the diagonal (LU-C-T6). First open case: natural matrices of dimension 4.
 
 **LU-C-D2** — DEFINITION, 2026-12-09 (C-R06).
 K_d: non-negative combinations of the counts N_m of scattered subwords with restricted
@@ -374,6 +377,24 @@ five digits; of f0→0f, one looping on f and 0; of t2→2t, one looping on t an
 derivations (f1)ᴺ → 0121(f1)^(N−4)fftt etc. force quadratic growth.) Marker rules not
 covered.
 
+**LU-C-T6** — PROVED, 2026-12-09 (C-R07). *Theorem S.*
+𝒯 is self-embedding: ◁202▷ →⁺ ◁20202▷ (47 → 425) using all eleven rules, and the first
+string is a scattered subword of the second. Hence no interpretation by monotone maps in
+which the digits 0 and 2 satisfy σ(x) ≥ x orients 𝒯 with a strict rule; for matrices: no
+zero on the diagonals of D_0, D_2, any dimension, any size of entries. Contains LU-C-T3.
+
+**LU-C-L5** — PROVED, 2026-12-09 (C-R07). *Pumping for natural matrices.*
+For a (d+1)×(d+1) non-negative integer matrix A with A[1][1] ≥ 1 and last row (0,…,0,1):
+A^(n+c) ≥ Aⁿ entrywise for n ≥ d − 1, c = lcm(1..d−1). EXECUTED on 110,149 random
+instances; the period is needed (swap of two states).
+
+**LU-C-T7** — PROVED, with EXECUTED certificates, 2026-12-09 (C-R07). *Theorem N.*
+No natural matrix interpretation of dimension ≤ 3 (unbounded entries, no shape assumption)
+orients all rules of 𝒯 weakly and one strictly. Certificates: 47 → 425 for d ≤ 2,
+31 → 283 and 145 → 577 for d = 3. Closes "dimension 2, general" (LU-C-K3 had "unknown")
+and contains LU-C-T2. Arctic interpretations over ℕ ∪ {−∞}: the same argument appears to
+apply; not claimed (definition from memory).
+
 **LU-C-C2** — CONJECTURE, 2026-12-09 (C-R06).
 For every n there are strings p, x, q and n′ > n such that ◁p xⁿ q▷ derives ◁p x^(n′) q▷
 in 𝒯 on a derivation using a given rule (or a cycle of such pairs through several orbits).
@@ -383,6 +404,10 @@ pairs grows with the side length for fixed n). *Falsifier:* a potential in some 
 never increases and is strict on a rule — which would prove the Collatz conjecture — or,
 short of that, a proof that pumped pairs are absent for some n. Not found for n = 8 in a
 narrow search.
+Status 2026-12-09 (C-R07): the same conjecture with a period governs all natural matrix
+interpretations: dimension d needs n ≥ d − 1 and lcm(1..d−1) | n′ − n. Known for d ≤ 3.
+For d = 4 (difference divisible by 6, n ≥ 3) no single pair with single-letter blocks,
+n ≤ 6 and sides ≤ 2, and no cycle among 18,750 block strings (n ≤ 8, sides ≤ 2).
 
 **LU-C-T1** — PROVED, 2026-12-09 (C-R02). *Theorem P.*
 The digit-count changes of the rules of 𝒯 satisfy a positive integer relation through all

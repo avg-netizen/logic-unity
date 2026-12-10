@@ -591,3 +591,28 @@ def test_unit_forests_and_ranks_below_phi_2_0():
     assert un.parse(P + (("N", 0), ("N", 6))) is None
     # agreement with the proved towers of round 8 on the first term of p_ep
     assert V(("N", 0), ("N", 3), ("C", 3, 4)) == eo.omega_pow(eo.OMEGA)
+
+
+# ---- Round 7, Track C ------------------------------------------------------------------
+def test_self_embedding_and_general_matrix_pumping():
+    import orbit_certificates as ocf
+    # Theorem S: the certificate 47 -> 425 is an embedding
+    assert ocf.embeds("<202>", "<20202>") and not ocf.embeds("<20202>", "<202>")
+    assert ocf.embeds("<f1>", "<ff1>") and not ocf.embeds("<tf1>", "<ff1t>")
+    # general pumping lemma on random natural matrices
+    tests, fails = ocf.matrix_pumping_check(trials=800, seed=2)
+    assert tests > 3000 and fails == 0
+    # the period is needed in dimension 3: swap of states 2 and 3
+    A = [[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]
+    mul = lambda X, Y: [[sum(X[i][k] * Y[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    A2 = mul(A, A); A3 = mul(A2, A); A4 = mul(A2, A2)
+    assert any(A3[i][j] < A2[i][j] for i in range(4) for j in range(4))
+    assert all(A4[i][j] >= A2[i][j] for i in range(4) for j in range(4))
+    # which dimensions each pumped pair excludes for natural matrix interpretations
+    assert ocf.lcm_upto(0) == 1 and ocf.lcm_upto(3) == 6
+    assert ocf.natural_dimension(("2", "02", "", 1, 2)) == 2
+    assert ocf.natural_dimension(("t", "1", "", 2, 4)) == 3
+    assert ocf.natural_dimension(("t", "f", "1", 4, 6)) == 3
+    assert ocf.natural_dimension(("t", "f", "1", 3, 6)) == 2      # difference 3 is odd
+    v = ocf.verify(("t", "f", "1", 4, 6))
+    assert v["values"] == [145, 577] and v["rules_missing"] == []

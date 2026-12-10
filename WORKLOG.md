@@ -378,3 +378,26 @@ Not done: a map between unit forests and order-2 patterns (the "level-two Theore
 The pairing is at the level of kinds of configuration only, and the note says so.
 
 Checks: `pytest -q tests` — 42 passed.
+
+## 2026-12-09 — round 7, Track C (Claude Fable 5.2, continuation C0015-33ea5933)
+
+Steering file unchanged; this round takes its Track C item "general dimension 2".
+
+Results (`tracks/C-collatz/notes/C-R07.md`):
+
+- CONSTRAINT, Theorem S: 𝒯 is self-embedding (◁202▷ derives ◁20202▷); no interpretation
+  in which the digits dominate the identity, in any dimension. Contains Theorem U.
+- PROVED: pumping inequality for all natural matrices with a period,
+  A^(n+c) ≥ Aⁿ for n ≥ d − 1, c = lcm(1..d−1) (walk-insertion argument); random test on
+  110,149 instances.
+- CONSTRAINT, Theorem N: no natural matrix interpretation of dimension ≤ 3. Closes
+  "dimension 2, general", open since round 5.
+- Remark, not claimed: arctic interpretations over ℕ ∪ {−∞} appear covered by the same
+  argument.
+- Negative search: dimension 4 (period 6) — no pair, no cycle in the range searched.
+
+First attempt this round used the period lcm(1..d+1) and block length d + 1; the sharper
+form (loops at the first and last state absorb any shift) brought dimension 3 within
+reach of the pairs already found.
+
+Checks: `pytest -q tests` — 43 passed.

@@ -100,9 +100,17 @@ In the Yolcu–Aaronson–Heule rewriting system 𝒯 ([notes/C-R02.md](notes/C-
   on the longer string (pumping lemma).
 - **Theorem G (PROVED, round 6).** In every dimension, a digit rule can be strict only if
   an intermediate state loops on the digits concerned.
-- **Open:** dimension 2 in general; triangular with diagonal in {0, 1} in dimension ≥ 9,
-  which now is the question whether pumped orbit pairs (or cycles of them) exist for
-  every block length (LU-C-C2); all dimensions (the paper's question).
+- **Theorem S (PROVED, round 7; [notes/C-R07.md](notes/C-R07.md)).** 𝒯 is self-embedding
+  (◁202▷ derives ◁20202▷), so no interpretation in which the digits dominate the identity
+  works, in any dimension and with any growth. Contains Theorem U.
+- **Theorem N (PROVED with executed certificates, round 7).** No natural matrix
+  interpretation of dimension ≤ 3 works, with no assumption on the matrices: powers of a
+  natural matrix with first entry ≥ 1 satisfy A^(n+c) ≥ Aⁿ for n ≥ d − 1 and
+  c = lcm(1..d−1), and orbit pairs with the right period exist (47 → 425, 31 → 283).
+  Contains Theorem L and closes general dimension 2.
+- **Open:** natural matrices in dimension ≥ 4 (needs a pair or cycle with exponent
+  difference divisible by 6); triangular with diagonal in {0, 1} in dimension ≥ 9; all
+  dimensions (the paper's question). All are instances of LU-C-C2.
 
 ## Finding 6 (round 3): the sieve is the proof
 
@@ -169,20 +177,20 @@ conflicts, more than the whole sieve. A lower bound must price the closing of a 
 
 ## Next steps
 
-(Done: Yolcu–Aaronson–Heule read; dimension 1, position-blind, unitriangular (all
-dimensions) and triangular-{0,1} (dimension ≤ 8) potentials excluded; DESC(k, J) measured
-with checked proofs; LU-C-C1 tested to k = 22 and sharpened.)
+(Done: Yolcu–Aaronson–Heule read; excluded: position-blind potentials, interpretations
+with the subterm property on digits (any dimension), natural matrices of dimension ≤ 3,
+triangular-{0,1} of dimension ≤ 8; DESC(k, J) measured with checked proofs; LU-C-C1 tested
+to k = 22.)
 
-1. **LU-C-C2: orbit certificates in every degree.** Either a structural family of pumped
-   pairs (an identity along orbits, as 2^(p+1) − 1 ↦ 2·3^p − 1 is for t-blocks), or a
-   proof that cycles through several orbits always exist, or evidence against: search
-   with long sides for d = 9, 10, …, and measure how the count grows with side length
-   against the heuristic of C-R06 §6.
-2. **The marker rules in every dimension**: Theorem G covers only the six digit rules.
-3. **General dimension 2** via spectral data. The certificate method as stated does not
-   apply once a diagonal entry exceeds 1: the potential is no longer in any K_d.
-4. **LU-C-C1** only with an analytic strategy (tree-like or regular resolution; cost of
-   closing one cube with free low bits), not further solver scaling.
+1. **Dimension 4 and the general pattern** (LU-C-C2 with periods): pairs or cycles with
+   difference divisible by 6 and blocks of ≥ 3 copies; longer sides; two-letter blocks.
+   In parallel, sharpen the lemma: which lengthenings are invisible to a natural matrix
+   interpretation that is known to orient the six digit rules weakly (the digit rules
+   themselves give D_ℓ ≥ D_r and may remove the period).
+2. **Check Theorem N's scope against the paper's proof modes** (arctic, weakly monotone
+   variants): read their definitions and state exactly which are covered.
+3. **The marker rules in every dimension** (Theorem G covers only the digit rules).
+4. **LU-C-C1** only with an analytic strategy, not further solver scaling.
 5. C-Q1 and D1 as before.
 
 ## What would end the track

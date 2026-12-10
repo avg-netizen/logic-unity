@@ -1,7 +1,7 @@
 {
-  "round_id": "C0014-d7f49942",
-  "track": "A",
+  "round_id": "C0015-33ea5933",
+  "track": "C",
   "advance": true,
-  "summary": "Theorem J: ranks above epsilon_0. A continuation row with a forest of limit rows over it (a unit) iterates t -> t + omega^t at its node, omega^lambda times for a limit forest of value lambda; units may be nested inside limit forests; Qi's rank equals this valuation, and the ranks of unit forests are exactly the ordinals below phi(2,0) (proved; class closure and valuation checked on 85,657 patterns). Named values: epsilon_0*omega, epsilon_1, epsilon_omega, epsilon_(epsilon_0). Calibration against Wilken's analysis of R_2 (read this round): epsilon_0 (root of the least <_2 pair) and phi(2,0) (root below the least ordinal with two <_2-successors) are the first two landmarks on both sides, each by proof on its own side. Not established: a pattern-level map (level-two Theorem D); conjecture LU-A-C5 with falsifier registers the next predicted landmarks.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R09.md"
+  "summary": "Theorem N: no natural matrix interpretation of dimension <= 3 (unbounded entries, no shape assumption) orients the Collatz rewriting system; this closes 'general dimension 2', open since round 5. Method: a pumping inequality valid for all natural matrices with first entry >= 1, A^(n+c) >= A^n for n >= d-1 and c = lcm(1..d-1) (walk-insertion proof, tested on 110k random matrices), combined with orbit pairs of the right period (47 -> 425 for d <= 2; 31 -> 283 and 145 -> 577 for d = 3; all eleven rules used). Theorem S: the system is self-embedding (<202> derives <20202>), so no interpretation whose digit maps dominate the identity works in any dimension; contains Theorem U. Dimension 4 (period 6) open: no pair and no multi-orbit cycle among 18,750 block strings searched.",
+  "checkpoint": "tracks/C-collatz/notes/C-R07.md"
 }

@@ -234,6 +234,98 @@ def cycle_search(d, max_side=2, max_x=1, extra=(0, 1), jmax=8, cap=200000, alpha
             "on_cycles": sorted(alive), "edges_among": {s: sorted(edges[s] & alive) for s in sorted(alive)}}
 
 
+def cycle_search_mod(nmin, c, nmax, max_side=2, xs=("f", "t", "0", "1", "2"), kmax=2, cap=200000,
+                     alphabet="ft012", log=None):
+    """As cycle_search, for general natural matrix interpretations: nodes p x^n q with
+    nmin <= n <= nmax; edge s -> s' when p' x'^(n' + c*k) q' (k >= 1) is derivable from s."""
+    sides = [""]
+    for k in range(1, max_side + 1):
+        sides += ["".join(t) for t in itertools.product(alphabet, repeat=k)]
+    nodes, ups = [], defaultdict(set)
+    for x in xs:
+        for p in sides:
+            for q in sides:
+                if p.endswith(x) or q.startswith(x):
+                    continue
+                for n in range(nmin, nmax + 1):
+                    s = (p, x, q, n)
+                    nodes.append(s)
+                    for k in range(1, kmax + 1):
+                        ups["<" + p + x * (n + c * k) + q + ">"].add(s)
+    edges = defaultdict(set)
+    for idx, s in enumerate(nodes):
+        p, x, q, n = s
+        seen, complete = reach("<" + p + x * n + q + ">", cap)
+        for e in seen:
+            if e in ups:
+                edges[s] |= ups[e]
+        if log and idx % 300 == 0:
+            log(idx, len(nodes), sum(len(v) for v in edges.values()))
+    alive = set(edges)
+    changed = True
+    while changed:
+        changed = False
+        incoming = set()
+        for s in alive:
+            incoming |= edges[s] & alive
+        for s in list(alive):
+            if not (edges[s] & alive) or s not in incoming:
+                alive.discard(s)
+                changed = True
+    return {"nodes": len(nodes), "edges": sum(len(v) for v in edges.values()),
+            "loops": sorted(s for s in edges if s in edges[s]),
+            "on_cycles": sorted(alive), "edges_among": {repr(s): sorted(edges[s] & alive) for s in sorted(alive)}}
+
+
+def embeds(s, e):
+    """s is a scattered subword of e."""
+    it = iter(e)
+    return all(ch in it for ch in s)
+
+
+def lcm_upto(k):
+    import math
+    out = 1
+    for i in range(1, k + 1):
+        out = out * i // math.gcd(out, i)
+    return out
+
+
+def natural_dimension(cert):
+    """Largest d for which the pumped pair (p, x, q, n, n2) is a certificate against all
+    natural matrix interpretations of dimension <= d: n >= d - 1 and lcm(1..d-1) | n2 - n
+    (general pumping lemma, notes/C-R07.md)."""
+    p, x, q, n, n2 = cert
+    d = 0
+    while n >= d and (n2 - n) % lcm_upto(d) == 0:      # test d + 1
+        d += 1
+    return d
+
+
+def matrix_pumping_check(trials=3000, seed=5):
+    """A^(n+c) >= A^n entrywise for homogenized natural matrices with first entry >= 1,
+    c = lcm(1..d-1), n >= d-1.  Random test; returns (tests, failures)."""
+    import random
+    random.seed(seed)
+    tests = fails = 0
+    for _ in range(trials):
+        d = random.choice((1, 2, 3, 4))
+        N = d + 1
+        A = [[random.choice((0, 0, 0, 1, 1, 2)) for _ in range(N)] for _ in range(d)] + [[0] * d + [1]]
+        A[0][0] = random.choice((1, 1, 2))
+        c = lcm_upto(d - 1)
+
+        def mul(X, Y):
+            return [[sum(X[i][k] * Y[k][j] for k in range(N)) for j in range(N)] for i in range(N)]
+        P = [[[int(i == j) for j in range(N)] for i in range(N)]]
+        for n in range(1, d + 2 * c + 3):
+            P.append(mul(P[-1], A))
+        for n in range(max(d - 1, 0), d + c + 2):
+            tests += 1
+            fails += any(P[n + c][i][j] < P[n][i][j] for i in range(N) for j in range(N))
+    return tests, fails
+
+
 # ---- certificates found by the searches above (p, x, q, n, n') --------------------------
 CERTS = [
     ("", "f", "1", 1, 2),        # 7 -> 13
@@ -284,6 +376,11 @@ if __name__ == "__main__":
     out = {"what": "orbit certificates against potentials of bounded jump number",
            "certificates": [verify(c, brute_degree=4) for c in CERTS],
            "necklace derivations (Theorem G)": necklace_chains(),
+           "self-embedding (Theorem S)": {"from": "<202>", "to": "<20202>", "embeds": embeds("<202>", "<20202>"),
+                                           "values": [value("<202>"), value("<20202>")]},
+           "general pumping lemma, random test (tests, failures)": matrix_pumping_check(),
+           "natural matrix interpretations: dimension excluded by each certificate":
+               {"<%s%s%s> -> n=%d..%d" % (c[0], c[1] + "^n", c[2], c[3], c[4]): natural_dimension(c) for c in CERTS},
            "narrow search (sides <= 1, single-letter blocks), number of pumped pairs with n = d-1":
                {d: len(pump_search(d, max_side=1, max_x=1, extra=(0,), jmax=12)) for d in range(2, 9)}}
     json.dump(out, sys.stdout, indent=1)

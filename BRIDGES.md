@@ -166,3 +166,12 @@ Between them each side uses one kind of configuration. The bridge is still at th
 of kinds, not of patterns: the number of units does not track the number of <₂-edges.
 *To make it a theorem:* Theorem D's form at γ = ε₀ (the unit forest against the R₂-pattern
 on (ε₀, ε₀·(ω+1)]). *To break:* LU-A-C5's falsifier.
+
+**B3, addendum 2026-12-09 (C-R07).** The "third term" of round 6 is now the general form
+of every exclusion on Track C beyond digit counting: a class of potentials is defeated
+when an orbit joins two strings the class cannot order the right way — any insertion
+(simplification orders), a longer block (polynomially bounded), a block longer by a
+period (all natural matrices of a given dimension). Height never enters, and cost enters
+only as the length of the block the orbit must reproduce. *To break:* a dimension in
+which potentials exist although no pair or cycle does — impossible if LP duality holds in
+the limit, so the real test is whether pairs with large periods exist (dimension ≥ 4).
