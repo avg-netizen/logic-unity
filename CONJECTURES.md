@@ -192,6 +192,10 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-E14** — EXECUTED with the oracle, 2026-12-10 (A-R45). Two nested gadgets with top
+b₂·k notate ϑ(Ω³·k) (seven nodes, k = 2, 3, 4) — the reflection counterpart (reading) of
+`raw_sigma_rows` (k two-copy markers + closing leaf ↦ σ_(k−1)).
+
 **LU-A-K54** — KERNEL-CHECKED, 2026-12-10 (C-R20 note; main thread). `raw_sigma_rows n`:
 n + 1 two-copy markers in one unit with a closing leaf have rank exactly σ_n (least fixed
 point of fam(n+1)).
