@@ -44,3 +44,6 @@ import LogicUnity.TrackA.RawTransferVectors
 import LogicUnity.TrackA.RawRank3
 import LogicUnity.TrackA.RawOmega
 import LogicUnity.TrackA.MarkerHier
+import LogicUnity.TrackA.MarkerOp
+import LogicUnity.TrackA.RankFour
+import LogicUnity.TrackA.MarkerValues

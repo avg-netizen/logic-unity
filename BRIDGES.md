@@ -429,3 +429,9 @@ next value of φ(i,·)" (`DD_main`), and letting the count depend on the value o
 Γ₀ (`iSup_pendSeq`). In the vocabulary of the bridge: *a transfer row is one more level
 of the binary Veblen function; a transfer row that reads its own node is the diagonal
 over the levels.* That the patterns have these ranks is executed, not proved.
+
+**B5, addendum 2026-12-10 (A-R30).** The application side now has a rank theorem up to
+(not yet including) Γ₀: marker forests are a Lean term type whose ranks are their
+valuations and are cofinal in Γ₀ (`theorem_J4`, `tower_cofinal`); the link to Qi's
+patterns is executed on 14,767 patterns. The reflection side at these ordinals remains
+the oracle's.

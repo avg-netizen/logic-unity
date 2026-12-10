@@ -175,6 +175,29 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K23** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R30). *Ranks of
+named marker forests* (`TrackA/MarkerValues.lean`): `rank_thetaOmega4` (φ(ω,0)),
+`rank_omegaOmega4` (φ(ω,ω)), `rank_omegaSucc4` (φ(ω+1,0)), `rank_tower` (φ(ω,0),
+φ(φ(ω,0),0), …), `tower_cofinal` (ranks of well-formed marker forests are cofinal in Γ₀).
+
+**LU-A-K22** — KERNEL-CHECKED, 2026-12-10 (A-R30). *Theorem J for marker forests*
+(`TrackA/MarkerOp.lean`, `RankFour.lean`): `theorem_J4`, `hasRankU4_iff` — for a
+well-formed term of `U4`, Qi's rank over the rules `steps4`, `M4`, `E4` exists, is unique
+and equals the valuation `t4`. Ingredients `MH_add`, `MH_strict`, `MH_iSup`, `E4_facts`.
+
+**LU-A-E8** — EXECUTED, 2026-12-10 (A-R30). The rules of `RankFour.lean` are Qi's
+operations: exact equality of patterns for the case, M and E(0..2) on all 14,767
+patterns with at most 9 rows in which a marker has a child (`code/level4_terms.py`).
+
+**LU-A-D17** — DEFINITION, 2026-12-10 (A-R30). *Marker forests in Lean*: `U4` (a marker
+`tr init kids` carries children), `val4` with `op4 (tr l k) = MH (op4 l) (ω ^ t4 k)`,
+rules `steps4`, `M4`, `E4` (a leaf child of a marker repeats the marker with its other
+children), `Ok`/`OkF`, `HasRankU4`.
+
+**LU-A-C10, status 2026-12-10 (A-R30):** on terms the rank theorem is PROVED (LU-A-K22)
+and the ranks are cofinal in Γ₀ (LU-A-K23); the dictionary to patterns is EXECUTED
+(LU-A-E8). Open: every rank is below Γ₀; every ordinal below Γ₀ is a rank; raw rows.
+
 **LU-A-K21** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R29). *The
 sequence of a pending copy* (`TrackA/MarkerHier.lean`): `pendSeq_succ` (u₀ = 0,
 u_{j+1} = DD (ω^ω^u_j)(u_j) is φ(ω,0), φ(φ(ω,0),0), …), `iSup_pendSeq` (supremum Γ₀,

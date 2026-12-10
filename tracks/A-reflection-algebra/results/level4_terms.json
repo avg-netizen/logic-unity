@@ -1,0 +1,15 @@
+{
+ "what": "the rules of RankFour.lean against Qi's operations",
+ "check": {
+  "patterns in which a marker has a child (<= 9 rows)": 14767,
+  "rule on the term = operation on the pattern": 14767,
+  "failures": {}
+ },
+ "first failures": {},
+ "named terms": {
+  "place4 markerLeaf is the term of Theta_omega": true,
+  "place4 omegaOmega is the term of ... N(6) N(5)": true,
+  "place4 omegaSucc is the term of ... N(6) T(3,4,5) N(5)": true,
+  "place4 (gamTerm n) is the term of tower n+1, n <= 3": true
+ }
+}

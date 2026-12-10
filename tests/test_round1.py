@@ -889,3 +889,11 @@ def test_marker_forests_against_qi():
     assert [t["value"] for t in c9["terms"]] == [
         "phi(w,0)", "phi(phi(w,0),0)", "phi(phi(phi(phi(w,0),0),0),0)"]
     assert all(t["check"] == "ok" for t in c9["terms"])
+
+
+# ---- Round 30, Track A -----------------------------------------------------------------
+def test_marker_forest_rules_are_qi_operations():
+    import level4_terms as LT4
+    out, bad = LT4.facts(8)
+    assert not bad and not out["failures"]
+    assert all(LT4.named_terms_check().values())

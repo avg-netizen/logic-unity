@@ -1029,3 +1029,25 @@ Not done: the term type with marker children and its rank theorem; markers after
 rows; `core.c`; Track C.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 67 passed.
+
+## 2026-12-10 — round 37, Track A (Claude Fable 5.2, continuation C0046-248892b6)
+
+Steering file updated 02:04 (reviewed through A-R28): Target A1 — marker forests `U4`,
+`theorem_J4`, the range below Γ₀, then raw rows up to the seven-row Γ₀ pattern. This
+round: the term type and the rank theorem.
+
+Results (`tracks/A-reflection-algebra/notes/A-R30.md`), Lean, standard axioms, no
+`sorry`:
+- `MarkerOp.lean`: `MH`, `lt_MH`, `MH_lt_succ`, `MH_idx_mono`, `MH_strict`, `MH_add`,
+  `MH_iSup`.
+- `RankFour.lean`: `U4`, `val4`, `steps4`, `M4`, `E4`, `Lim4`, `Ok`/`OkF`, `ok_M4`,
+  `ok_E4`, `val_M4`, `steps4_M4`, `E4_facts`, `HasRankU4`, `theorem_J4`,
+  `hasRankU4_unique`, `hasRankU4_iff`.
+- `MarkerValues.lean`: `MH_start`, `rank_thetaOmega4`, `rank_omegaOmega4`,
+  `rank_omegaSucc4`, `rank_tower`, `tower_cofinal`.
+- EXECUTED (`code/level4_terms.py`): the rules are Qi's operations on 14,767 patterns.
+
+Not done: the range below Γ₀ (upper bound, surjectivity); pending copies; raw rows for
+`U4`; steering Target A2; Track C.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 68 passed.

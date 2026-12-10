@@ -402,3 +402,19 @@ Not formalized: Lemma M″ (generator rows); the relocation rule for every fores
 | `pendSeq`, `gamSeq`, `pendSeq_succ`, `iSup_gamSeq`, `iSup_pendSeq` | the sequence of a pending copy is the tower; its supremum is `Γ₀` |
 
 Not formalized: terms with marker children and their rank theorem (LU-A-C10, LU-A-C11).
+
+## Track A status (round A-R30, 2026-12-10): Theorem J for marker forests
+
+`TrackA/MarkerOp.lean`, `RankFour.lean`, `MarkerValues.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `MH`, `MH_one`, `lt_MH`, `MH_idx_mono`, `MH_strict`, `MH_add`, `MH_iSup` | the marker iterated `i` times over an operator; additivity and continuity in the index |
+| `U4`, `val4`, `t4`, `op4`, `steps4`, `M4`, `E4`, `Lim4`, `Ok`, `OkF` | marker forests: terms, valuation, rules |
+| `val_M4`, `steps4_M4`, `E4_facts` | the rules against the valuation |
+| `HasRankU4`, `theorem_J4`, `hasRankU4_unique`, `hasRankU4_iff` | `Ok x → (HasRankU4 x α ↔ α = t4 x)` |
+| `MH_start`, `rank_thetaOmega4`, `rank_omegaOmega4`, `rank_omegaSucc4` | `veblen ω 0`, `veblen ω ω`, `veblen (ω+1) 0` |
+| `gamTerm`, `rank_tower`, `tower_cofinal` | the tower; ranks cofinal in `Γ₀` |
+
+Not formalized: values below `Γ₀` for every term and surjectivity; pending copies; that
+the rules are Qi's operations (executed, `code/level4_terms.py`).

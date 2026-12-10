@@ -205,12 +205,11 @@ Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.
 be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ at every level —
 [notes/A-R23.md](notes/A-R23.md).)
 
-1. **Marker forests** (A-R28: valuation executed; A-R29: its closed forms over the start
-   operator and the supremum Γ₀ of the pending-copy sequence kernel-checked,
-   [notes/A-R29.md](notes/A-R29.md)): the term type with marker children and pending
-   copies, its rules and rank theorem (LU-A-C10, LU-A-C11); the hierarchy over an
-   arbitrary operator (markers after limit rows); the raw-row link; a proof of the
-   relocation rule LU-A-E6.
+1. **Marker forests** (A-R30: term type `U4` and rank theorem kernel-checked, ranks
+   cofinal in Γ₀, [notes/A-R30.md](notes/A-R30.md)): the range — every value below Γ₀
+   (closed form of `MH` over an arbitrary operator), surjectivity; pending copies as a
+   term constructor and LU-A-C11; the raw-row link for `U4`; a proof of the relocation
+   rule LU-A-E6.
 2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).
