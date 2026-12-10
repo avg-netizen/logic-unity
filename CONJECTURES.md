@@ -521,6 +521,18 @@ string is a scattered subword of the second. Hence no interpretation by monotone
 which the digits 0 and 2 satisfy σ(x) ≥ x orients 𝒯 with a strict rule; for matrices: no
 zero on the diagonals of D_0, D_2, any dimension, any size of entries. Contains LU-C-T3.
 
+**LU-C-K6** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R12).
+*An escape from both end conditions.* `escape_example`: an explicit real interpretation of
+dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1);
+L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
+and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
+
+**LU-C-T10** — KERNEL-CHECKED, 2026-12-09 (C-R12). *Isolated intermediate states.*
+`dim3_no_isolated_col`, `dim3_no_isolated_row`: a real interpretation of dimension 3
+(first entries ≥ 1, weakly orienting) in which an intermediate state receives nothing
+from the other states, or sends nothing to them, has no strict rule — by restriction to
+dimension 2 (`eval_restrict`, `target_dim2General`).
+
 **LU-C-K5** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R11).
 `sq_sq_ge_sq_dim3`, `dim3_natural`: LU-C-T7 for d = 3. With `dim2_natural` and
 `target_dim2General` all of LU-C-T7 is kernel-checked. LU-C-L5 in general and LU-C-L6
@@ -535,6 +547,10 @@ Contain the marker theorems of C-R09. A real interpretation must fail both.
 **LU-C-Q5** — QUESTION, 2026-12-09 (C-R11). In real dimension 3, does weak orientation
 force D₂·K ≥ K, or L·D_f ≥ L and L·D_t ≥ L? (In dimension 2 the segment 5 → 8 forces
 the first.)
+Status 2026-12-09 (C-R12): as posed, NO — LU-C-K6 is a weakly orienting counterexample.
+It is decoupled, and decoupled interpretations have no strict rule (LU-C-T10). Remaining
+(LU-C-Q5′): for interpretations with a strict rule, in which both intermediate states
+receive and send, does an end condition hold on the entries that matter?
 
 **LU-C-L5** — PROVED, 2026-12-09 (C-R07). *Pumping for natural matrices.*
 For a (d+1)×(d+1) non-negative integer matrix A with A[1][1] ≥ 1 and last row (0,…,0,1):

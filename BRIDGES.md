@@ -318,3 +318,10 @@ steps of the reflected part reappear as steps of the reflecting configuration.
 ternary and twisted relatives are the same law on another carrier; (ii) nothing about
 resemblance is visible on single elements of the algebra, on finite tables or in the
 residue tower. Both point the same way as Track A: the content is in patterns.
+
+**B3, addendum 2026-12-09 (C-R12).** In dimension 3 an interpretation can hide a state
+from one end of the string, and then the boundary conditions say nothing. The remedy is
+the usual one for automata — discard states that are not both reachable and
+co-reachable — and it is now a theorem for one isolated state: restriction lowers the
+dimension. So the exclusions on Track C should be read for *trim* interpretations; the
+dimension that matters is the number of states connected to both ends.

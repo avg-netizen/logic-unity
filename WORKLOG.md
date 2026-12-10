@@ -766,3 +766,23 @@ Not done: N = 8 for the ternary law; a proof for all N of the translation-twist
 non-existence; Tracks A and C untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 57 passed.
+
+## 2026-12-09 — round 24, Track C (Claude Fable 5.2, continuation C0033-8abe2572)
+
+Steering file unchanged since 22:33. This round: its Track C item, one focused round on
+real dimension 3 against the end conditions.
+
+Results (`tracks/C-collatz/notes/C-R12.md`), Lean, standard axioms, no `sorry`
+(`TrackC/ProofsDim3.lean`):
+
+- `escape_example`: an explicit weakly orienting real interpretation of dimension 3 that
+  violates both end conditions (LU-C-Q5 as posed: answered no).
+- `dim3_no_isolated_col`, `dim3_no_isolated_row`: an isolated intermediate state forces
+  restriction to dimension 2, hence no strict rule.
+- By hand, not in Lean: in a lower-triangular block family, an escape is necessarily
+  decoupled. A 10-second random LP probe of that family found nothing and is not kept.
+
+Not done: the connected case (LU-C-Q5′); the trim lemma in general dimension; no Python
+added; Track A untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 57 passed.

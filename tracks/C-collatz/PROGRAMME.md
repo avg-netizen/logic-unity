@@ -180,16 +180,20 @@ conflicts, more than the whole sieve. A lower bound must price the closing of a 
 (Done: excluded — position-blind potentials; interpretations in which f, or 1, or both of
 0 and 2 dominate the identity (any dimension, reals); **all real matrix interpretations of
 dimension ≤ 2**; natural matrices of dimension 3; triangular-{0,1} of dimension ≤ 8;
-interpretations meeting either end condition of C-R11 (any dimension, reals).
+interpretations meeting either end condition of C-R11 (any dimension, reals); real
+interpretations of dimension 3 with an isolated intermediate state (C-R12).
 In Lean: four certificates, Theorems S, U, P, N (d ≤ 3), the marker theorems, the end
-conditions and `Target_Dim2General` — see [notes/C-R11.md](notes/C-R11.md) and
-`lean/README.md`.)
+conditions, `Target_Dim2General`, the escape example and the restriction theorem — see
+[notes/C-R12.md](notes/C-R12.md) and `lean/README.md`.)
 
-1. **Dimension 3 over the reals** (LU-C-Q5): from short orbit segments, derive
-   D₂·K ≥ K, or L·D_f ≥ L and L·D_t ≥ L; or describe the K, L that escape both.
-2. **Lean:** the general pumping lemma LU-C-L5; the characters lemma LU-C-L6.
-3. **All dimensions** (LU-C-C2) by a structural family, not by search.
-4. **The marker rules in every dimension** (Theorem G covers only the digit rules).
+1. **Dimension 3 over the reals, connected case** (LU-C-Q5′): both intermediate states
+   receive and send. The end conditions are not forced by weak orientation (C-R12 §1);
+   a proof must use the strict rule and the connection.
+2. **Restriction in every dimension**: the trim lemma for an arbitrary set of states
+   that is closed under successors (C-R12 proves the case of one isolated state in
+   dimension 3).
+3. **Lean:** the general pumping lemma LU-C-L5; the characters lemma LU-C-L6.
+4. **All dimensions** (LU-C-C2) by a structural family, not by search.
 5. **LU-C-C1** only with an analytic strategy.
 
 ### Note on real dimension 3 (2026-12-09, from A-R17 §4; no round)

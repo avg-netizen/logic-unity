@@ -248,3 +248,13 @@ scheme, executed), outside Lean.
 | `IsTernaryLD`, `pairOp`, `ternary_iff_pairs` | ternary left self-distributivity ⟺ the left law for the operation on pairs |
 | `ternary_of_binary_left`, `_right`, `_comp` | `a * c`, `b * c`, `a * (b * c)` are ternary left self-distributive when `*` is |
 | `IsTwistedLD`, `twisted_id`, `twisted_iff_ld` | for a bijective endomorphism `σ`: the twisted law ⟺ the left law for `a * σ b` |
+
+## Track C status (round C-R12, 2026-12-09): dimension 3 against the end conditions
+
+`TrackC/ProofsDim3.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `escapeInterp`, `escape_weak`, `escape_example` | an explicit real interpretation of dimension 3, first entries 1, weakly orienting, violating both end conditions of `ProofsEnds` |
+| `restrict`, `eval_restrict` | the interpretation of dimension 2 on the states other than `m`; evaluation commutes with restriction when nothing passes through `m` |
+| `dim3_no_isolated_col`, `dim3_no_isolated_row` | if an intermediate state receives nothing, or sends nothing, no rule is strict |
