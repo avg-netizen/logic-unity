@@ -806,3 +806,23 @@ Not done: the dictionary as a proof (Qi's raw operations in Lean); Σ₄; `poral
 LU-A-C6 (c). Track C untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 58 passed.
+
+## 2026-12-10 — round 26, Track A (Claude Fable 5.2, continuation C0035-dc163909)
+
+Steering file updated 00:02 (reviewed through D-R04, C-R12; Track D closed, effort on A
+and C). This round: Track A Targets A2 (reflection side with `poral`) and A3 (Σ₄).
+
+Results (`tracks/A-reflection-algebra/notes/A-R20.md`):
+
+- EXECUTED with an external oracle (`code/poral_oracle.mjs`, node, read-only import of
+  `projects/inverse/samuel-allen-alexander/poralUI/web`; 0.3 s; nothing written there):
+  the additive pattern "a <₁ a·k" notates ϑ(Ω₁·(k−1)), k = 2..7; "a <₁ b" notates
+  ϑ(ϑ₁(1)); Γ₀ in four nodes; census of patterns with ≤ 5 nodes.
+- Two-sided match with Σ_k for k = 2, 3; conjecture LU-A-C7 (r(Σ_{n+1}) = φ(n,0)).
+- PROVED on Theorem R″: r(Σ₄) > φ(2,0) (`base_rows.next_term_facts`).
+- No new Lean.
+
+Not done: the rank of Σ₄; `core.c` (reflection-amalgamation) not read; order-2 patterns
+in Lean not used; Track C (triangular dimension 3) untouched.
+
+Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 60 passed.

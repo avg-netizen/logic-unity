@@ -220,5 +220,44 @@
    "rows at the end": 14,
    "largest step": 5
   }
- }
+ },
+ "first terms of Sigma_(k+1)": [
+  {
+   "k": 3,
+   "transient steps": 1,
+   "E(0) of the end of Sigma_(k+1) reduces to the end of Sigma_k plus a root": true,
+   "its fundamental sequence": [
+    {
+     "m": 0,
+     "TG-sequence": true,
+     "rank": "e_0"
+    },
+    {
+     "m": 1,
+     "TG-sequence": true,
+     "rank": "e_(e_0)"
+    },
+    {
+     "m": 2,
+     "TG-sequence": true,
+     "rank": "e_(e_(e_(e_0)))"
+    }
+   ]
+  },
+  {
+   "k": 4,
+   "transient steps": 1,
+   "E(0) of the end of Sigma_(k+1) reduces to the end of Sigma_k plus a root": true
+  },
+  {
+   "k": 5,
+   "transient steps": 1,
+   "E(0) of the end of Sigma_(k+1) reduces to the end of Sigma_k plus a root": true
+  },
+  {
+   "k": 6,
+   "transient steps": 1,
+   "E(0) of the end of Sigma_(k+1) reduces to the end of Sigma_k plus a root": true
+  }
+ ]
 }

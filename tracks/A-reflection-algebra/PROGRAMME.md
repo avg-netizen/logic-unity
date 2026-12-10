@@ -199,13 +199,15 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 (Done so far: the rank identified; Theorems O, R, E, J, R′, R″, Φ. In Lean: LIN,
 Theorem O, Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge,
 the pair-limit step and the ladder lemma, **Theorem J at level two with its exact range
-below φ(3,0)** — [notes/A-R19.md](notes/A-R19.md) — and the suprema for Φ₂ and Σ₃.)
+below φ(3,0)** — [notes/A-R19.md](notes/A-R19.md) — and the suprema for Φ₂ and Σ₃.
+Reflection side above ε₀ by oracle, and the match with Σ_k — [notes/A-R20.md](notes/A-R20.md).)
 
-1. **Σ₄ and repeated transfer rows** (A-R18 §4): what two transfer rows with the same
-   triple do under a limit row; whether the family Σ_k stays below φ(3,0).
-2. **Reflection side with `poral`** (read-only oracle): sizes of additive patterns for
-   ε₀, φ(2,0), φ(3,0), Γ₀ against the row counts here (5, 6, …); whether Carlson's
-   reflection-amalgamation corresponds to copying.
+1. **Σ₄ and repeated transfer rows**: the rank of Σ₄ (known: > φ(2,0); predicted:
+   φ(3,0), LU-A-C7). Needs a valuation for a limit row over "continuation row, transfer
+   rows" when the transfer rows repeat — the analogue of the generator constructor.
+2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
+   Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
+   between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).
 3. **Lean: Qi's raw operations** (ap, Copied, M, E) and the dictionary patterns ↔ terms
    (Lemmas M, M″ and their level-two form), now the only link outside Lean under
    Theorems J, J at level two, Φ.

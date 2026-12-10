@@ -286,9 +286,32 @@ def sigma_facts(kmax=7, mmax=2):
     return out
 
 
+def next_term_facts(kmax=6, mmax=2):
+    """The first term of the fundamental sequence of the end pattern of Sigma_(k+1) reduces,
+    by transient steps, to the end pattern of Sigma_k with one more root in front.  For
+    k = 3 that pattern has rank phi(2,0) (as Sigma_3), so r(Sigma_4) > phi(2,0)."""
+    out = []
+    for k in range(3, kmax + 1):
+        end, _ = chain_end(sigma(k + 1))
+        first, n = chain_end(B.E(end, 0))
+        s = from_blp(first)
+        y = k + 3
+        want = (("N", 0),) * (k + 1) + (("N", y), ("C", y, y + 1)) + (("T", y, y + 1, y + 2),) * (k - 2) + (("N", y + 2),)
+        row = {"k": k, "transient steps": n, "E(0) of the end of Sigma_(k+1) reduces to the end of Sigma_k plus a root": s == want}
+        if k == 3:
+            terms = []
+            for m in range(mmax + 1):
+                e = from_blp(B.E(first, m))
+                terms.append({"m": m, "TG-sequence": in_class(e), "rank": eo.show(value(e))})
+            row["its fundamental sequence"] = terms
+        out.append(row)
+    return out
+
+
 if __name__ == "__main__":
     json.dump({"what": "transfer rows in the middle; a continuation row with critical point at the base",
                "Theorem R''": theorem_R2_facts(9),
                "Sigma_k": sigma_facts(),
-               "steps of rows produced by base-critical rows": step_growth()}, sys.stdout, indent=1)
+               "steps of rows produced by base-critical rows": step_growth(),
+               "first terms of Sigma_(k+1)": next_term_facts()}, sys.stdout, indent=1)
     print()

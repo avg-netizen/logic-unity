@@ -175,6 +175,23 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-E3** — EXECUTED with an external oracle, 2026-12-10 (A-R20). *Reflection side,
+additive patterns.* Alexander's PORAL, read-only (`code/poral_oracle.mjs`): the pattern
+{0, a, …, a·k; a <₁ a·k} notates ϑ(Ω₁·(k−1)) for k = 2..7 (read as φ(k−1,0); k = 2: ε₀);
+{0, a, b; a <₁ b} notates ϑ(ϑ₁(1)) (φ(ω,0)); the four-node pattern of Γ₀ notates
+ϑ(ϑ₁(Ω₁)). All verified by the tool. The reading of ϑ(Ω·α) as φ(α,0) is LITERATURE
+(memory).
+
+**LU-A-T12** — PROVED on LU-A-T10, T11, 2026-12-10 (A-R20). r(Σ₄) > φ(2,0): the first
+term of the fundamental sequence of Σ₄'s end pattern reduces by one transient step to
+Σ₃'s end pattern with one more root, of rank φ(2,0) (EXECUTED; likewise Σ_{k+1} against
+Σ_k, k ≤ 6).
+
+**LU-A-C7** — CONJECTURE, 2026-12-10 (A-R20). *A two-sided match.* r(Σ_{n+1}) = φ(n,0)
+for n ≥ 1 — the ordinal of a in the additive pattern {0, a, …, a·(n+1); a <₁ a·(n+1)};
+dictionary: the roots of Σ_k are the multiples of a, the base-critical continuation row
+is the arc. True for n = 1, 2 (LU-A-T11 against LU-A-E3). *Falsifier:* r(Σ₄) ≠ φ(3,0).
+
 **LU-A-K12** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R19).
 *Theorem J at level two* (`TrackA/RankTwo.lean`). Rules `M2`, `E2`, `steps2` on U2;
 `theorem_J2`: every term has rank t2; `hasRankU2_iff`: the rank is unique and equals t2;
@@ -199,6 +216,7 @@ of Σ_k ends in N(0)^k N(y) C(y,y+1) T(y,y+1,y+2)^(k−2) N(y+2) (EXECUTED, k �
 **LU-A-Q12** — QUESTION, 2026-12-09 (A-R18). The rank of Σ_k for k ≥ 4 (two or more
 transfer rows with the same triple in a row, under a limit row); the least number of
 rows of a pattern of rank ε₀ (≤ 5) and of rank φ(2,0) (≤ 6).
+Status 2026-12-10 (A-R20): r(Σ₄) > φ(2,0) (LU-A-T12); predicted value φ(3,0) (LU-A-C7).
 
 **LU-A-E1** — EXECUTED, 2026-12-09 (A-R17). *The level-two valuation against Qi's
 operations.* On all 73,914 placed patterns with a generator row and ≤ 10 rows: the

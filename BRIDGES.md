@@ -332,3 +332,13 @@ is unique, and its exact range — below φ(2,0) for unit forests, below φ(3,0)
 generator rows. For the bridge this fixes the object to be matched on the reflection
 side at level two: not a single ordinal but the rule "a limit row repeated together with
 its generator row", whose value is the hierarchy over "next fixed point of ε".
+
+**B5, addendum 2026-12-10 (A-R20).** First match of the two sides above ε₀ at the level
+of patterns. Application: Σ_k, k roots and a continuation row with critical point at the
+base. Reflection (additive patterns, PORAL as oracle): P_k, the node a with its
+multiples up to a·k and the arc a <₁ a·k. For k = 2 and 3 both carry ε₀ and φ(2,0), and
+the pieces correspond: roots to multiples, the base-critical row to the arc, the two
+base rows to the node 0. The reflection side continues with φ(k−1,0) for every k and
+φ(ω,0) for an arc to an indecomposable; the application side is proved to continue
+upward (r(Σ₄) > φ(2,0)) and is conjectured to follow (LU-A-C7). If it does, the level of
+a Veblen function is, on both sides, *how many copies of itself a point reaches*.

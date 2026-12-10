@@ -785,3 +785,23 @@ def test_level_two_rules_are_qi_operations():
     assert not out["failures"] and not bad
     assert out["rule on the term = operation on the pattern"] == out["placed patterns (<= 8 rows)"] > 5000
     assert out["of these with a generator row"] == 1272
+
+
+# ---- Round 20, Track A -----------------------------------------------------------------
+def test_sigma4_above_phi20():
+    import base_rows as br
+    rows = br.next_term_facts(4, 2)
+    assert all(r["E(0) of the end of Sigma_(k+1) reduces to the end of Sigma_k plus a root"] for r in rows)
+    terms = rows[0]["its fundamental sequence"]
+    assert [t["rank"] for t in terms] == ["e_0", "e_(e_0)", "e_(e_(e_(e_0)))"] and all(t["TG-sequence"] for t in terms)
+
+
+def test_recorded_poral_results():
+    # the oracle is external (node + a sibling project); this checks the recorded run only
+    import json
+    path = os.path.join(ROOT, "tracks", "A-reflection-algebra", "results", "poral_patterns.json")
+    named = {r["name"]: r for r in json.load(open(path))["named"]}
+    assert named["a <1 a*2"]["value"] == "ϑ(Ω₁)" and named["a <1 a*2"]["nodes"] == 3
+    assert named["a <1 a*3"]["value"] == "ϑ(Ω₁·2)" and named["a <1 a*3"]["nodes"] == 4
+    assert named["a <1 a*4"]["value"] == "ϑ(Ω₁·3)" and named["a <1 b"]["value"] == "ϑ(ϑ₁(1))"
+    assert all(r["verified"] for r in named.values())
