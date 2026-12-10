@@ -1,0 +1,150 @@
+Lane OpusA5 / A-upper2 — report (2026-12-10, 15:22 CST)
+
+Track A, reflection side, upper half beyond ε₀. All three goals PROVED in Lean from the
+definition OriginalProblems.Patterns.presents (no oracle), rows 0 and 1 (hal).
+
+== SUMMARY ==
+
+(1) Conjecture C2 of lane OpusA3 is PROVED for every k: φ(k+1,0) ≤₁ φ(k+1,0)·(k+2), so
+    φ(k+1,0) is the least a > 0 with a ≤₁ a·(k+2). Instance k = 1: φ(2,0) ≤₁ φ(2,0)·3,
+    φ(2,0) least. More generally φ(m,β) ≤₁ φ(m,β)·(m+1) + γ whenever ω^γ ∣ β, β ≠ 0,
+    φ(m,β) < φ(ω,0) (for m = 1 this is the "if" half of OpusA3's conjecture C1).
+(2) Principal top PROVED: φ(ω,0) ≤₁ φ(ω,0)·ω = ω^(φ(ω,0)+1), the least additively
+    principal ordinal above φ(ω,0). Hence φ(ω,0) is the least a > 0 with a <₁ b for some
+    additively principal b > a.
+(3) Exact two-sided theorems (style of TrackA.bridge_epsilon_zero_exact) for every finite
+    shape a ≤₁ a·(m+2) (both sides φ(m+1,0)) and for the principal shape (both sides
+    φ(ω,0)), plus unconditional versions for canon (· ≤ 1) true.
+(4) Exact reaches PROVED (OpusA3's conjecture-style statements; my C4 settled):
+    φ(k+1,0) ≤₁ c  iff  φ(k+1,0) ≤ c ≤ φ(k+1,0)·(k+2)      (every k; k = 0 is OpusA3's
+                                                             reach_epsilon_zero_iff)
+    φ(ω,0)  ≤₁ c  iff  φ(ω,0) ≤ c ≤ φ(ω,0)·ω.
+
+Lean: lean/LogicUnity/Lanes/OpusA5/ (namespace LogicUnity.Lanes.OpusA5, 6 files, 824 lines):
+MultiBlock, ReachVeblenUpper, ReachPrincipalTop, BridgeExactUpper, ReachPrincipalExact,
+ReachVeblenExact.
+Check: cd lean && lake build LogicUnity.Lanes.OpusA5.ReachVeblenExact
+  LogicUnity.Lanes.OpusA5.ReachPrincipalExact LogicUnity.Lanes.OpusA5.BridgeExactUpper
+  (builds all six; "Build completed successfully"). Each file also run with `lake env lean`:
+no errors. All 23 #print axioms lines print exactly [propext, Classical.choice, Quot.sound].
+grep finds no sorry, native_decide or axiom in OpusA5/.
+Imports (read-only): Lanes.OpusA3.UpperBlock, Lanes.OpusA.{ReachVeblen,BridgeReflect}.
+Nothing outside OpusA5/ and lanes/opus/A-upper2/ was written; LogicUnity.lean untouched.
+
+== PROVED ==
+
+Notation: hR : presents allowed true R, h1 : allowed 1, hal : ∀ k, allowed k → k ≤ 1.
+Ord = Ordinal.{0}; φ(m,β) = veblen m β.
+
+-- MultiBlock.lean
+* mmap a Q x := Q * (x / a) + x % a   (the multi-block move a·p + r ↦ Q·p + r)
+* lex_lt, lex_le_iff, lex_eq_iff, absorb, block_add_pos, block_add_zero, not_principal_block
+  (c·p + r, p ≥ 1, is additively principal only when it is c)
+* mmap_le_iff / mmap_eq_iff / mmap_lt_iff / mmap_add_iff / mmap_row_iff / mmap_lt on
+  MDom a Q d m x := ∃ p : ℕ, ∃ r, x = a*p + r ∧ r < Q ∧ p ≤ m ∧ (p = m → r ≤ d)
+* reach_multi (hR h1 hal) (hm : 1 ≤ m) (hP : IsPrincipal (·+·) a) (ha : a ≤ φ(ω,0))
+    (hγ : 0 < γ) (hγa : γ ≤ a) (hA : ∀ d < γ, R 1 a (a*m + d))
+    (hQ : ∀ η < a, ∀ d < γ, ∃ Q, η < Q ∧ Q < a ∧ IsPrincipal (·+·) Q ∧ R 1 Q (Q*m + d)) :
+    R 1 a (a*m + γ)
+  The general reflection step: if a reaches a·m+d for all d < γ, and cofinally many
+  principal Q < a reach Q·m+d, then a ≤₁ a·m+γ.
+
+-- ReachVeblenUpper.lean
+* reach_veblen (hR h1 hal) : ∀ (m : ℕ) (γ β : Ord), ω^γ ∣ β → β ≠ 0 →
+    φ(m,β) < φ(ω,0) → R 1 (φ(m,β)) (φ(m,β) * ((m+1 : ℕ) : Ord) + γ)
+* reach_veblen_zero_mul (hR h1 hal) (k : ℕ) :
+    R 1 (φ(k+1,0)) (φ(k+1,0) * ((k+2 : ℕ) : Ord))
+* isLeast_reach_mul (hR h1 hal) (k : ℕ) :
+    IsLeast {a : Ord | 0 < a ∧ R 1 a (a * ((k+2 : ℕ) : Ord))} (veblen ((k+1 : ℕ) : Ord) 0)
+* canon_isLeast_reach_mul (k) : the same for Proofs.N27.canon (· ≤ 1) true, unconditional
+* isLeast_reach_triple (hR h1 hal) : IsLeast {a : Ord | 0 < a ∧ R 1 a (a * 3)} (veblen 2 0)
+* principal_veblen, omega_opow_veblen_succ (helpers)
+
+-- ReachPrincipalTop.lean
+* reach_of_cofinal (hR h1) : a ≤ b → IsSuccLimit b →
+    (∀ c < b, ∃ c', c ≤ c' ∧ c' < b ∧ R 1 a c') → R 1 a b      (any allowed)
+* exists_Q_top : below φ(ω,0), cofinally Q = φ(K+1,0) reaches Q·M + d
+* reach_veblen_omega_step / reach_veblen_omega_nat (hR h1 hal) :
+    ∀ M : ℕ, 1 ≤ M → R 1 (φ(ω,0)) (φ(ω,0) * M)   (and · + γ for γ ≤ φ(ω,0))
+* reach_veblen_omega_top (hR h1 hal) : R 1 (φ(ω,0)) (φ(ω,0) * ω)
+* principal_top : φ(ω,0) < φ(ω,0)*ω ∧ IsPrincipal (·+·) (φ(ω,0)*ω);
+  veblen_omega_mul_omega : φ(ω,0)*ω = ω^(φ(ω,0)+1)
+* isLeast_reach_principal (hR h1 hal) :
+    IsLeast {a : Ord | 0 < a ∧ ∃ b, a < b ∧ IsPrincipal (·+·) b ∧ R 1 a b} (veblen ω 0)
+* canon_isLeast_reach_principal : the same for canon, unconditional
+
+-- BridgeExactUpper.lean (exact two-sided; application side from lane OpusA)
+* bridge_mul_exact (m : ℕ) :
+    HasRankRaw (pat4 (place4 (arcTermSucc (List.replicate m 0)))) (veblen ((m+1 : ℕ)) 0) ∧
+    ∀ allowed R, presents allowed true R → allowed 1 → (∀ k, allowed k → k ≤ 1) →
+      IsLeast {a | 0 < a ∧ R 1 a (a * ((m+2 : ℕ) : Ordinal))} (veblen ((m+1 : ℕ)) 0)
+* bridge_mul_canon (m) : the same with canon, unconditional (m = 0 recovers
+  TrackA.bridge_epsilon_zero_canon up to a·2 vs a+a)
+* bridge_principal_exact :
+    HasRankRaw (pat4 (place4 (arcTerm [1]))) (veblen ω 0) ∧
+    ∀ allowed R, presents allowed true R → allowed 1 → (∀ k, allowed k → k ≤ 1) →
+      IsLeast {a | 0 < a ∧ ∃ b, a < b ∧ IsPrincipal (·+·) b ∧ R 1 a b} (veblen ω 0)
+* bridge_principal_canon : the same with canon, unconditional
+So every single-arc shape a·k (k ≥ 2) and b-principal now has the same ordinal on both sides,
+both from definitions.
+
+-- ReachVeblenExact.lean
+* not_reach_veblen_mul_succ (hR h1 hal) (k : ℕ) :
+    ¬ R 1 (φ(k+1,0)) (φ(k+1,0) * ((k+2 : ℕ) : Ord) + 1)
+  (formula ∃ w₀…w_{k+1} (chain k ∧ R1(w₀, w_{k+1}) ∧ w₀ ≠ w_{k+1}); lane OpusA's chain)
+* reach_veblen_zero_iff (hR h1 hal) (k : ℕ) (c : Ord) :
+    R 1 (φ(k+1,0)) c ↔ φ(k+1,0) ≤ c ∧ c ≤ φ(k+1,0) * ((k+2 : ℕ) : Ord)
+
+-- ReachPrincipalExact.lean
+* veblen_omega_le_of_reach_absorb (hR h1; any allowed) :
+    0 < u → u < v → u + v = v → R 1 u v → φ(ω,0) ≤ u
+* not_reach_top_succ (hR h1 hal) : ¬ R 1 (φ(ω,0)) (φ(ω,0) * ω + 1)
+  (formula ∃ u v (u < v ∧ R1(u,v) ∧ u + v = v))
+* reach_veblen_omega_iff (hR h1 hal) (c) : R 1 (φ(ω,0)) c ↔ φ(ω,0) ≤ c ∧ c ≤ φ(ω,0) * ω
+
+== HOW THE PROOFS WORK ==
+
+One move covers all levels: x = a·p + r ↦ Q·p + r (p natural ≤ m, r < Q), Q < a both additively
+principal. It keeps =, ≤ (lexicographic in (p, r)), + (the sum is a·(p+q) + s if q ≥ 1, else
+a·p + (r+s) with r+s < Q), and row 1: a point a·p + r with p ≥ 1 other than a itself is not
+principal, so it has no proper ≤₁-successor (principal_of_reach); small points r < Q cannot
+reach a or Q (not_row_principal, needs r < φ(ω,0)); and the atoms R1(a, a·q+s), R1(Q, Q·q+s)
+are both true because all tuple points lie below a·m + d and Q·m + d, which a and Q reach.
+This is the "multi-block move" with the induction carrying R1(Q, Q·m+d) — but it turned out
+that only the atoms from a (resp. Q) itself are needed, not R1(Q·i+δ, Q·j+δ′) for i ≥ 1:
+those are all false on both sides.
+Induction (reach_veblen): on m; inside on γ. m = 0 is reach_block. γ = 0 at level m+1:
+a = φ(m+1,β) = φ(m,a) and ω^a = a, so level m at (γ,β) = (a,a) gives a ≤₁ a·(m+1)+a.
+γ > 0: Q = φ(m+1,β'), β' < β with ω^d ∣ β' above the parameters (normality of φ(m+1,·) at
+the limit β and OpusA3's exists_mid). φ(k+1,0) = φ(k, φ(k+1,0)) gives the C2 instance.
+Principal top: same move at a = φ(ω,0) with Q = φ(K+1,0), K ≥ M, (cofinal by normality of
+φ(·,0) at ω), giving a ≤₁ a·M for all M, then reach_of_cofinal at the limit a·ω.
+
+== LIMITS / OPEN ==
+
+* Rows ≥ 2 (hal) still needed everywhere here, as in OpusA3: the move must keep R2 atoms.
+* Converse half not proved for general β: the exact reach of φ(m,β), β ≠ 0 (is ω^γ ∣ β
+  necessary? C1's "only if" and its level-m analogue C3). For β = 0 the exact reach is
+  proved (reach_veblen_zero_iff), as is that of φ(ω,0).
+* Ceiling: reach_multi needs a ≤ φ(ω,0) (small points must not reach principal points).
+  Above φ(ω,0) (e.g. the gadget / Γ₀ shapes) the move must also carry atoms R1(x, a) for
+  small x — the obstruction recorded by OpusA3 stands.
+
+== CONJECTURE ==
+
+C3 (exact reach at level m, generalizing OpusA3's reach_iff_dvd and C1; untested): for
+  m ≥ 1, β ≠ 0, φ(m,β) < φ(ω,0), 0 < γ ≤ φ(m,β):
+  φ(m,β) ≤₁ φ(m,β)·(m+1) + γ  iff  ω^γ ∣ β.  "If" is reach_veblen (PROVED).
+  Falsifier: R 1 ε₁ (ε₁·2 + 1) (β = 1 successor, γ = 1), or any such reach with ω^γ ∤ β.
+(C4 of an earlier draft of this report — φ(ω,0) does not reach φ(ω,0)·ω+1 — is now PROVED:
+ not_reach_top_succ.)
+
+== FILES ==
+
+lean/LogicUnity/Lanes/OpusA5/MultiBlock.lean
+lean/LogicUnity/Lanes/OpusA5/ReachVeblenUpper.lean
+lean/LogicUnity/Lanes/OpusA5/ReachPrincipalTop.lean
+lean/LogicUnity/Lanes/OpusA5/BridgeExactUpper.lean
+lean/LogicUnity/Lanes/OpusA5/ReachPrincipalExact.lean
+lean/LogicUnity/Lanes/OpusA5/ReachVeblenExact.lean
+lanes/opus/A-upper2/REPORT.txt (this file)

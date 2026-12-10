@@ -219,3 +219,9 @@ import LogicUnity.Lanes.OpusA6.Probe3
 import LogicUnity.Lanes.OpusC6.TopIsolate
 import LogicUnity.Lanes.OpusC6.FRRow
 import LogicUnity.Lanes.OpusC6.RowExample
+import LogicUnity.Lanes.OpusA5.MultiBlock
+import LogicUnity.Lanes.OpusA5.ReachVeblenUpper
+import LogicUnity.Lanes.OpusA5.ReachPrincipalTop
+import LogicUnity.Lanes.OpusA5.BridgeExactUpper
+import LogicUnity.Lanes.OpusA5.ReachPrincipalExact
+import LogicUnity.Lanes.OpusA5.ReachVeblenExact

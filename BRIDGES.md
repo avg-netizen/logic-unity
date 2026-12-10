@@ -553,3 +553,10 @@ definitions alone: the reflection pattern a ≤₁ a·2 has least realization ε
 lower half proved from `presents`), and its translated rows have Qi's rank ε₀
 (`bridge_epsilon_zero_exact`). Also the complete additive ≤₁ below ε₀, and an intrinsic
 fixed-point description of every P_d and of Ξ on the application side.
+
+**B5, addendum 2026-12-10 (A-R44).** The matched rungs below Γ₀ are now exact two-sided
+theorems from definitions alone: for every k, the reflection pattern a ≤₁ a·(k+1) has
+least realization φ(k,0) and its translated rows have Qi's rank φ(k,0)
+(`bridge_mul_exact`); the principal shape gives φ(ω,0) on both sides
+(`bridge_principal_exact`). The bridge B5 is no longer "theorem on one side, computation
+on the other" on these rungs.
