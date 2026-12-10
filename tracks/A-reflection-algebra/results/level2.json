@@ -1,0 +1,27 @@
+{
+ "what": "level-two valuation against Qi's operations",
+ "check": {
+  "placed patterns with a generator row (<= 9 rows)": 9926,
+  "by last-row rule": {
+   "M": 4248,
+   "limit": 4406,
+   "successor": 1272
+  },
+  "consistent": 9926,
+  "failures": {},
+  "first failing pattern per kind": {}
+ },
+ "agreement with the proved ranks": {
+  "patterns that are G-sequences": 8196,
+  "V2 equals the proved rank": 8196,
+  "other patterns": 1730,
+  "of these with V2 >= phi(2,0)": 1730
+ },
+ "named values": {
+  "PHI2": "phi(2,0)",
+  "PSI2 (second pair limit)": "phi(2,1)",
+  "PSI_W (two rows below, after the generator row)": "phi(2,w)",
+  "PHI2, then a row below the pair-limit row": "phi(2,w^(w))",
+  "PHI2 + root": "phi(2,0) + 1"
+ }
+}

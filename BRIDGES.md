@@ -288,3 +288,10 @@ calibrated on its valuation: with generator rows the values run exactly to φ(3,
 with units, φ(3,0) with generator rows — and what the reflection side has to be compared
 with at level two is an interval, not a point. Wilken's φ(2,0)·ω² (two <₂-successors)
 lies inside it.
+
+**B5, addendum 2026-12-09 (A-R17).** The level-two valuation now has the same standing
+that the unit-forest valuation had before Theorem J: consistent with Qi's operations on
+every small pattern (73,914 of them), equal to the proved rank wherever one is proved.
+For the bridge this means the interval [φ(2,0), φ(3,0)) on the application side can be
+treated as mapped, pending the proof, and the comparison with the reflection side can
+use concrete patterns: Φ₂ (8 rows) for φ(2,0), 11 rows for φ(2,1), 9 rows for φ(2,ω).

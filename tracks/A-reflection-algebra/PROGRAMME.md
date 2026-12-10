@@ -199,12 +199,13 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 (Done so far: the rank identified; Theorems O, R, E, J, R′, Φ. In Lean: LIN, Theorem O,
 Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge, Φ₂'s
 supremum, the pair-limit step, the ladder lemma, and the level-two valuation with its
-exact range below φ(3,0) — [notes/A-R16.md](notes/A-R16.md).)
+exact range below φ(3,0) — [notes/A-R16.md](notes/A-R16.md); executed check of rank =
+valuation at level two — [notes/A-R17.md](notes/A-R17.md).)
 
 1. **Rank = valuation at level two** (the remaining content of LU-A-C6 (b)): rules on U2
    terms mirroring Qi's operations (a generator row reads its left context); the analogue
-   of `theorem_J`. First a Python check on all small placed patterns, with ordinal
-   arithmetic up to φ(3,0).
+   of `theorem_J`. The Python check is done (A-R17: 73,914 patterns, no failure); the
+   proof needs only term-level bookkeeping and the continuity facts already in Lean.
 2. **The row of step 3** that diagonalizes level two (7- and 8-entry rows; p_init has
    both): its rule, then a pattern of rank φ(3,0).
 3. **Reflection side with `poral`** (read-only oracle): sizes of additive patterns for

@@ -679,3 +679,27 @@ Not done: rank = valuation for patterns with a pair limit in the middle; step-3 
 `poral`; no Python this round; Tracks C and D untouched.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 52 passed.
+
+## 2026-12-09 — round 20, Track A (Claude Fable 5.2, continuation C0029-2d1f4915)
+
+Steering file unchanged since 21:32. This round: the statement left by A-R16 (rank =
+level-two valuation), tested by execution.
+
+Results (`tracks/A-reflection-algebra/notes/A-R17.md`):
+
+- `code/veb.py`: binary Veblen notations with closed forms of J and H (instances
+  kernel-checked in Lean are reproduced in the tests).
+- `code/level2.py`: parser to placed terms, valuation V2, check against Qi's operations.
+  EXECUTED: 73,914 placed patterns with a generator row and ≤ 10 rows — closure,
+  successor +1, transient equality, limit terms increasing below the value: no failure.
+  Agreement with the proved ranks on 8,196 G-sequences; the other 1,730 (≤ 9 rows) have
+  value ≥ φ(2,0).
+- No new Lean. The 10-row run took 45 s (once); the saved run is 9 rows, 9 s.
+
+Also recorded, without opening a round: why the dimension-2 step of Track C gives only
+one inequality in dimension 3 (`tracks/C-collatz/PROGRAMME.md`).
+
+Not done: the proof of rank = valuation at level two; raw operations in Lean; relocated
+base; `poral`; Track D.
+
+Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 54 passed.

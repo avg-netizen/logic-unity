@@ -712,3 +712,31 @@ def test_laver_rows_zero_and_top():
         t = laver.table(n)
         assert all(t[N][b] == b for b in range(1, N + 1))
         assert all(t[N - 1][b] == N for b in range(1, N + 1))
+
+
+# ---- Round 17, Track A -----------------------------------------------------------------
+def test_veblen_notation():
+    import veb as v
+    Z, w = v.ZERO, v.OMEGA
+    e0, p20 = v.eps(Z), v.phi(2, Z)
+    # instances that are kernel-checked in Lean
+    assert v.J(v.ONE, Z) == e0                                    # J_one_zero
+    assert v.J(v.nat(2), e0) == v.eps(w)                          # J_eps, c = 1
+    assert v.J(w, Z) == v.eps(v.omega_pow(w))                     # J_zero_of_omega_le
+    assert v.J(p20, Z) == p20 and v.eps(p20) == p20 and v.omega_pow(e0) == e0
+    assert v.H(Z, Z, v.ONE) == p20                                # pairLimit_zero
+    assert v.H(p20, Z, v.ONE) == v.phi(2, v.ONE)                  # pairLimit_veblen
+    assert v.H(Z, Z, v.nat(2)) == v.phi(2, w)                     # t2_psiW
+    assert v.H(v.phi(2, w), Z, v.add(v.ONE, w)) == v.phi(2, v.add(w, v.omega_pow(w)))   # ladder_level2
+    assert v.lt(v.add(e0, w), v.eps(v.ONE)) and v.add(w, e0) == e0
+
+
+def test_level_two_valuation_against_qi():
+    import level2 as L
+    out, bad = L.facts(8)
+    assert out["consistent"] == 1272 and not out["failures"] and not bad
+    agree = L.agreement_with_theorem_R_prime(8)
+    assert agree["V2 equals the proved rank"] == agree["patterns that are G-sequences"] > 500
+    assert agree["of these with V2 >= phi(2,0)"] == agree["other patterns"] > 50
+    import veb as v
+    assert v.show(L.V2(L.NAMED["PSI2 (second pair limit)"])) == "phi(2,1)"

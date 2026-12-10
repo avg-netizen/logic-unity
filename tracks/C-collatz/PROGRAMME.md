@@ -192,6 +192,14 @@ conditions and `Target_Dim2General` — see [notes/C-R11.md](notes/C-R11.md) and
 4. **The marker rules in every dimension** (Theorem G covers only the digit rules).
 5. **LU-C-C1** only with an analytic strategy.
 
+### Note on real dimension 3 (2026-12-09, from A-R17 §4; no round)
+
+The dimension-2 step generalizes to one scalar inequality, l·(I − E)·δ ≥ 0 (δ = D₂K − K
+on the intermediate states, E the intermediate block of D_f, l the intermediate part of
+the first row of D_◁), from ◁2▷ → ◁ft▷ → ◁f2▷ and f▷ → ▷. Dimension 3 needs two
+independent ones. Not found. A next attempt should start from the list of all
+derivations of length ≤ 6 from ◁d▷ and ◁dd′▷ and the row vectors they put in place of l.
+
 ## What would end the track
 
 Nothing closes Collatz here. The track ends as a contribution if C-Q2 or C-Q3 gets a

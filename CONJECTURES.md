@@ -175,6 +175,13 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-E1** — EXECUTED, 2026-12-09 (A-R17). *The level-two valuation against Qi's
+operations.* On all 73,914 placed patterns with a generator row and ≤ 10 rows: the
+operation at the last row stays in the class; successor steps change V2 by exactly 1;
+transient steps preserve it; E(0), E(1), E(2) increase and stay below. On the 8,196
+G-sequences (≤ 9 rows) V2 equals the proved rank; the other 1,730 have V2 ≥ φ(2,0).
+No failure (`code/level2.py`, `code/veb.py`).
+
 **LU-A-K11** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R16).
 *Range of the level-two valuation* (`TrackA/LevelTwo.lean`). On the term type U2 (unit
 forests plus `gen init pre post`) with valuation t2 (LU-A-D10 as a Lean definition):
@@ -209,6 +216,10 @@ Status 2026-12-09 (A-R16): the valuation is a Lean definition and its range is e
 the ordinals below φ(3,0) (LU-A-K11). Part (b) is reduced to one statement: Qi's rank of
 a placed pattern equals t2 of its term. The values in (a) for the first two patterns are
 theorems about t2.
+Status 2026-12-09 (A-R17): that statement passes every computable consequence on all
+73,914 placed patterns with ≤ 10 rows (LU-A-E1), and agrees with the proved ranks where
+they exist. Still a conjecture: the limit case is tested only as "increasing and below".
+The proof needs no new ordinal fact (A-R17 §3).
 
 **LU-A-D9** — DEFINITION, 2026-12-09 (A-R14). *Generator rows.*
 G(x, y, c, d) = (x, y, c, d, i, i+1)/2. Lemma M″ (PROVED from the definitions; EXECUTED
