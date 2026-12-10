@@ -627,3 +627,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `flat_rank_iff`, `raw_F3`, `child_exact_iff` (Q′ = Ξ), `local_raw_range` (range below Ξ),
 `raw_markerSeq`, `raw_two_U5`, `two_marker_raw_range`, `first_pair_rank`, `pair_gain`,
 `bo_lower` (p_BO ≥ Ξ·ω); `Term.rank_iff`, `Value.lean`, `Capture.lean`, `Domination.lean`.
+`TrackA/ReflectSucc.lean`: `omega_pow_omega_le_of_reach_succ`.

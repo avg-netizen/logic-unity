@@ -175,6 +175,10 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K44** — KERNEL-CHECKED, 2026-12-10 (A-R39 §8).
+`TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
+half; that ω^ω ≤₁ ω^ω + 1 is open).
+
 **LU-A-C14** — CONJECTURE (reading), 2026-12-10 (A-R39 §6). B_d(g₀)(0) = ϑ(Ω^d·ω) for
 d ≥ 1 in Wilken's/Rathjen's ϑ (d = 1: φ(ω,0); d = 2: Λ, both by the readings of A-R34,
 A-R36), hence Ξ = sup_d B_d(g₀)(0) = ϑ(Ω^ω), the small Veblen ordinal. On the reflection
