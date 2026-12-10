@@ -175,6 +175,29 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K21** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R29). *The
+sequence of a pending copy* (`TrackA/MarkerHier.lean`): `pendSeq_succ` (u₀ = 0,
+u_{j+1} = DD (ω^ω^u_j)(u_j) is φ(ω,0), φ(φ(ω,0),0), …), `iSup_pendSeq` (supremum Γ₀,
+Mathlib's `Γ₀`).
+
+**LU-A-K20** — KERNEL-CHECKED, 2026-12-10 (A-R29). *Values of marker forests over the
+start operator*: `DD_limit_zero`, `marker_children_value` (φ(ω^κ,0)), `Hier_DD_one_zero`
+(φ(1+i,0)), `value_omega_omega` (φ(ω,ω)), `value_omega_succ` (φ(ω+1,0)), `DD_self`,
+`DD_fixed`, `DD_lt_fixed`.
+
+**LU-A-K19** — KERNEL-CHECKED, 2026-12-10 (A-R29). *The transfer step iterated
+transfinitely*: `DD_main` — for a limit i, DD i (t) is the next value of φ(i,·) above t;
+otherwise the iterates of DD i converge to the next common fixed point of φ(j,·),
+j < 1 + i. Ingredients `closed_form`, `lfp_of_bounds`, `step_of_g`, `DD_idx_mono`.
+
+**LU-A-C11, status 2026-12-10 (A-R29):** the analytic half is proved — the sequence of
+values that the valuation assigns to the copies has supremum Γ₀ (LU-A-K21). Open: that
+Qi's ranks of the terms are those values (LU-A-C10).
+
+**LU-A-C10, status 2026-12-10 (A-R29):** the closed forms of the valuation for markers
+standing first in a limit forest are proved (LU-A-K19, K20). Open: the term type with
+marker children, its rank theorem, markers after ordinary limit rows, the raw-row link.
+
 **LU-A-C11** — CONJECTURE, 2026-12-10 (A-R28). r(N(0) N(3) N(0) N(0) C(2,6)) = Γ₀ (seven
 rows). EXECUTED: the terms m = 0, 1, 2 of its end pattern have values φ(ω,0),
 φ(φ(ω,0),0), the 4-fold tower (u₀ = 0, u_{j+1} = next value of φ(ω^ω^(u_j), ·)), each

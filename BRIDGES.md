@@ -421,3 +421,11 @@ children into pending copies, and one pending copy under a repeated unit is the 
 step from φ(ω,·) to Γ₀. Candidate statement for the bridge at this level: *a second
 arc into the same target on the reflection side corresponds to a copy that reads the
 node on the application side.* Untested beyond this one pair.
+
+**B5, addendum 2026-12-10 (A-R29).** The step from φ(ω,·) to Γ₀ on the application side
+now has a kernel-checked analytic form: iterating the transfer step i times gives "the
+next value of φ(i,·)" (`DD_main`), and letting the count depend on the value of the node
+— u ↦ DD(ω^ω^u)(u), the pending copy — produces φ(ω,0), φ(φ(ω,0),0), … with supremum
+Γ₀ (`iSup_pendSeq`). In the vocabulary of the bridge: *a transfer row is one more level
+of the binary Veblen function; a transfer row that reads its own node is the diagonal
+over the levels.* That the patterns have these ranks is executed, not proved.

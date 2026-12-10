@@ -386,3 +386,19 @@ Not formalized: rule 3 of Lemma M and Theorem R (under `theorem_J`); Lemmas M′
 | `raw_rank_sigma2/3/4`, `raw_rank_sigmaOmega` | literal Σ₂, Σ₃, Σ₄, Σ_ω: ε₀, φ(2,0), φ(3,0), φ(ω,0) |
 
 Not formalized: Lemma M″ (generator rows); the relocation rule for every forest.
+
+## Track A status (round A-R29, 2026-12-10): the transfer step iterated transfinitely
+
+`TrackA/MarkerHier.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `Delta`, `DD`, `DD_nat` | one marker over `g`; the marker iterated `i` times over the start operator; `DD k = D k` |
+| `lt_DD`, `DD_idx_mono` | expansive; monotone in the index |
+| `FPc`, `closed_form`, `lfp_of_bounds`, `step_of_g` | common fixed points; `Hier g c x = veblen o (β + ω ^ c)`; the successor step |
+| `DD_main` | limit `i`: `DD i t` is least in `FPc (1 + i) t`; otherwise `Hier (DD i) 1 t` is |
+| `DD_limit_zero`, `marker_children_value`, `Hier_DD_one_zero` | `veblen l 0`; `veblen (ω ^ κ) 0`; `veblen (1 + i) 0` |
+| `value_omega_omega`, `value_omega_succ`, `DD_self`, `DD_fixed`, `DD_lt_fixed` | `veblen ω ω`; `veblen (ω+1) 0`; `DD u u = veblen u 0`; closure at a fixed point |
+| `pendSeq`, `gamSeq`, `pendSeq_succ`, `iSup_gamSeq`, `iSup_pendSeq` | the sequence of a pending copy is the tower; its supremum is `Γ₀` |
+
+Not formalized: terms with marker children and their rank theorem (LU-A-C10, LU-A-C11).

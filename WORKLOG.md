@@ -1010,3 +1010,22 @@ Not done: proofs (rank theorem for marker forests in Lean); the unevaluated patt
 `core.c`; Track C.
 
 Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 67 passed.
+
+## 2026-12-10 — round 36, Track A (Claude Fable 5.2, continuation C0045-a65ee714)
+
+Steering file unchanged (01:34). A first part of the round went to its secondary item,
+Track C (real upper triangular dimension 3): z3 on the full triangular system returned
+"unknown" for each rule in 20 s, and I found no proof by hand; one unformalized
+observation is recorded in A-R29 §5. No Track C advance.
+
+Results (`tracks/A-reflection-algebra/notes/A-R29.md`), Lean, standard axioms, no
+`sorry` (`MarkerHier.lean`): `Delta`, `DD`, `DD_nat`, `lt_DD`, `DD_idx_mono`, `FPc`,
+`closed_form`, `lfp_of_bounds`, `step_of_g`, `DD_main`, `DD_limit_zero`,
+`marker_children_value`, `Hier_DD_one_zero`, `DD_omega_zero`, `value_omega_omega`,
+`value_omega_succ`, `DD_self`, `DD_fixed`, `DD_lt_fixed`, `pendSeq_succ`,
+`iSup_gamSeq`, `iSup_pendSeq`.
+
+Not done: the term type with marker children and its rank theorem; markers after limit
+rows; `core.c`; Track C.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 67 passed.
