@@ -648,3 +648,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `Lanes/OpusA7/` (Opus lane `lanes/opus/A-relblock`): `L2_split`, `case_shifted`, `shifted_leaf_case`, `X5lim_split`, `S7_rank`, `leaf_moves`.
 `Lanes/OpusC8/` (Opus lane `lanes/opus/C-row0`): `throughTop_pair`, `row_m_pair`, `kindB_et_ge_e1`, `kindB_et_ge_e2`, `tR_t2_row0_of_le`, `l0_row0_of_le`, `row0_iff_iso_of_not_strict`.
 `Lanes/AstraC3/` (Astra lane `lanes/astra/C-dim4`; aggregate `Result.lean`): `dim4_no_strict_iff_residual`, `strict_dim4_residual`, `strict_seven_signatures`, `strict_exact_rank_two`, `no_strict_of_regular`, `translation_unipotent`. `TrackA/SigmaRows.lean`: `raw_sigma_rows`.
+`TrackA/SigmaGadget.lean`: `raw_gadget2` (k two-copy markers, x bare markers, a leaf: rank veblenWith (fam k) (1+x) 0).
