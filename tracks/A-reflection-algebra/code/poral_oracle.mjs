@@ -36,6 +36,12 @@ for (let k = 2; k <= 7; k++) {
 }
 named.push({ name: 'a <1 b', ...val('P1;0;2;2') });
 named.push({ name: 'a <1 c, b <1 c, c = b + a', ...val('P1;0;3;3;3=2.1') });
+// A-R25: the neighbours of 'a <1 b' (b, c, d additively indecomposable)
+named.push({ name: 'a <1 b + a', ...val('P1;0;3;2;3=2.1') });
+named.push({ name: 'a <1 b + a + a', ...val('P1;0;4;2;3=2.1;4=2.1.1') });
+named.push({ name: 'a <1 b*2', ...val('P1;0;3;2;3=2.2') });
+named.push({ name: 'a <1 c (b < c)', ...val('P1;0;3;2;3') });
+named.push({ name: 'a <1 d (b < c < d)', ...val('P1;0;4;2;3;4') });
 
 // all patterns with at most five nodes
 function* less1s(n) {

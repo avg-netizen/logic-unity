@@ -388,3 +388,13 @@ is not a multiple of its source. So the candidate statement of the match at this
 is: *transfer rows alone correspond to <₁ with targets a·k, and the first row kind
 beyond them corresponds to a free target.* Which blp row kind that is (generator rows
 over transfer rows, or the relocated base) is Target A2 and is open.
+
+**B5, addendum 2026-12-10 (A-R25).** The match now reaches φ(ω,0) on both sides with
+explicit patterns: three nodes (a <₁ b, oracle) against six rows (Σ_ω = a root with a
+child, a root, and the base-critical continuation row; LU-A-T13). The dictionary of
+A-R20 extends: the forest before the last root is the shape above a (k−1 roots ↔
+multiples a·2 … a·k; a root with a child ↔ one indecomposable b). The row count is no
+longer nodes + 2. Beyond ω the reflection side gives φ(ω+1,0), φ(ω·2,0), φ(ω²,0),
+φ(ω³,0) for the next shapes (oracle), while the application side is only known to exceed
+φ(ω,0) there, and the proposed valuation predicts φ(ω,ω) at the first successor of a
+limit (LU-A-C9). That one rank decides whether the dictionary is shape-for-shape.

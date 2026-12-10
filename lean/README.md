@@ -335,3 +335,18 @@ Not proved: every well-formed term has rank below `veblen ω 0`; the exact range
 | `Mid`, `Top`, `top_surjective`, `rank3_range_top` | the same for the terms of whole patterns |
 
 Not in Lean: that the rules on terms are Qi's operations on patterns (executed).
+
+## Track A status (round A-R25, 2026-12-10): fundamental sequences with supremum φ(ω,0)
+
+`TrackA/OmegaPattern.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `markers`, `t3_markers` | a unit at an empty node with `n ≥ 1` transfer markers has value `veblen n 0` |
+| `omegaSeq`, `rank_omegaSeq` | roots `r` (`t3 r < ω ^ ω`), then a root whose child carries that unit: rank `veblen n 0` |
+| `iSup_veblen_nat` | along any `f` with `m ≤ f m`: `⨆ m, veblen (f m) 0 = veblen ω 0` |
+| `sigmaOmega_limit`, `sigmaOneOmega_limit`, `thetaOmega_limit` | the three sequences of A-R25: ranks `veblen (2^m) 0` (resp. `2^m+1`), supremum `veblen ω 0` |
+
+Not in Lean: that these terms are the terms of the fundamental sequences (executed,
+`code/relocate.py`), and the patterns of limit type themselves (a limit row under a
+transfer row is outside `U3`).

@@ -923,3 +923,24 @@ Not done: Targets A2 (small patterns for φ(ω,0), Γ₀; `core.c`) and A3 (raw 
 Lean); Track C (triangular dimension 3, algebraic push).
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 64 passed.
+
+## 2026-12-10 — round 32, Track A (Claude Fable 5.2, continuation C0041-ab068d3d)
+
+Steering file unchanged (00:34); its Target A1 is complete (A-R22–A-R24). This round:
+Target A2 — a small pattern of rank φ(ω,0) against the reflection side.
+
+Results (`tracks/A-reflection-algebra/notes/A-R25.md`):
+- LU-A-T13: Σ_ω = N(0) N(3) N(0) C(2,5) (six rows), N(0) N(0) N(4) N(0) C(2,6) and
+  Θ_ω = N(0) N(3) C(3,4) T(3,4,5) N(6) have rank φ(ω,0). Lean (`OmegaPattern.lean`,
+  standard axioms, no `sorry`): `rank_omegaSeq`, `iSup_veblen_nat`, `sigmaOmega_limit`,
+  `sigmaOneOmega_limit`, `thetaOmega_limit`. Chains and terms EXECUTED (`relocate.py`).
+- LU-A-E6: the relocated base in general, EXECUTED on 196 forests.
+- LU-A-D13 (proposed): limit rows under a transfer row = marker with children.
+- LU-A-C9, LU-A-Q13: conjecture with a prediction (φ(ω,ω) against the oracle's
+  φ(ω+1,0) for the neighbouring shape); five-row question.
+- Oracle: five more reflection-side patterns (φ(ω+1,0), φ(ω+2,0), φ(ω·2,0), φ(ω²,0),
+  φ(ω³,0) in my reading of the notation).
+
+Not done: rank theorem for marker forests; `core.c`; Target A3; Track C.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 65 passed.

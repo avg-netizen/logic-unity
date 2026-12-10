@@ -56,6 +56,41 @@
    "nodes": 4,
    "value": "ϑ(ϑ₁(Ω₁))",
    "verified": true
+  },
+  {
+   "name": "a <1 b + a",
+   "pattern": "P1;0;3;2;3=2.1",
+   "nodes": 4,
+   "value": "ϑ(ϑ₁(1) + Ω₁)",
+   "verified": true
+  },
+  {
+   "name": "a <1 b + a + a",
+   "pattern": "P1;0;4;2;3=2.1;4=2.1.1",
+   "nodes": 5,
+   "value": "ϑ(ϑ₁(1) + Ω₁·2)",
+   "verified": true
+  },
+  {
+   "name": "a <1 b*2",
+   "pattern": "P1;0;3;2;3=2.2",
+   "nodes": 4,
+   "value": "ϑ(ϑ₁(1)·2)",
+   "verified": true
+  },
+  {
+   "name": "a <1 c (b < c)",
+   "pattern": "P1;0;3;2;3",
+   "nodes": 4,
+   "value": "ϑ(ϑ₁(2))",
+   "verified": true
+  },
+  {
+   "name": "a <1 d (b < c < d)",
+   "pattern": "P1;0;4;2;3;4",
+   "nodes": 5,
+   "value": "ϑ(ϑ₁(3))",
+   "verified": true
   }
  ],
  "census": {

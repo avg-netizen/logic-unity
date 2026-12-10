@@ -845,3 +845,18 @@ def test_placement_bijection():
         assert r["Top terms"] == r["sequences that parse"] == r["terms of sequences"]
         assert r["Top terms whose pattern parses back to them"] == r["Top terms"]
         assert r["every term of a sequence is Top"]
+
+
+# ---- Round 25, Track A -----------------------------------------------------------------
+def test_relocation_and_omega_patterns():
+    import relocate as R
+    for r in R.relocation_facts(6):
+        assert r["forests ending in a root"] == r["three transient steps to the predicted pattern"]
+    for name, rec in R.omega_facts().items():
+        assert rec["end pattern is of limit type"], name
+        for t in rec["terms"]:
+            assert t["term m is prefix + T^n"] and t["its term is the Lean term"], (name, t)
+            assert t.get("value is phi(n, 0)", True), (name, t)
+    assert all(R.marker_kid_facts().values())
+    for rec in R.beyond_facts().values():
+        assert all(rec.values())

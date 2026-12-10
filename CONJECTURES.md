@@ -175,6 +175,33 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-T13** — PROVED on terms + EXECUTED links, 2026-12-10 (A-R25). *Three patterns of
+rank φ(ω,0)*: Σ_ω = N(0) N(3) N(0) C(2,5) (six rows), N(0) N(0) N(4) N(0) C(2,6),
+Θ_ω = N(0) N(3) C(3,4) T(3,4,5) N(6). Their end patterns end in a limit row under a
+transfer row; the m-th term is … C T^(2^m) (resp. 2^m+1), of rank φ(2^m,0); supremum
+kernel-checked (`TrackA/OmegaPattern.lean`: `rank_omegaSeq`, `sigmaOmega_limit`,
+`sigmaOneOmega_limit`, `thetaOmega_limit`). Standing as LU-A-C7: the step from patterns
+to terms is the executed dictionary of A-R22.
+
+**LU-A-E6** — EXECUTED, 2026-12-10 (A-R25). *The relocated base in general*: three
+transient steps turn Σ[X] = X C(2, y) into X N(y) C(y,y+1) μ(X⁻), μ copying the forest
+before the last root onto the unit's triple (roots → transfer rows, children → limit rows
+under a transfer row). All 196 forests X with 2–7 rows (`code/relocate.py`).
+
+**LU-A-D13** — DEFINITION (proposed), 2026-12-10 (A-R25). *Marker forests*: a transfer
+marker carries a forest of children; with children of value κ it stands for the marker
+repeated ω^κ times (operators: Δ(g)(t) = Hier g (ω^t)(t) iterated ω^κ times, suprema at
+limits). Operational evidence: three executed instances. No rank theorem yet.
+
+**LU-A-C9** — CONJECTURE, 2026-12-10 (A-R25). With LU-A-D13, r(Σ[X]) is the value at 0
+of the operator of the marker forest μ(X⁻). Holds for X⁻ finite and X⁻ = ω. Predicts
+r(N(0) N(3) N(0) N(0) C(2,6)) = φ(ω, ω), whereas the reflection-side neighbour
+a <₁ b + a has φ(ω+1, 0) (oracle). *Falsifier / decision:* that rank.
+
+**LU-A-Q13** — QUESTION, 2026-12-10 (A-R25). Is there a five-row blp of rank φ(ω,0)
+(as "rows = nodes + 2" would have it)? None found; a third of the syntactic five-row
+blps not evaluated.
+
 **LU-A-K15** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R24).
 *The range of the transfer-row ranks* (`TrackA/TransferBound.lean`, `TransferRange.lean`).
 `t3_lt_phiOmega`: every well-formed term has value below `veblen ω 0` (via `op3_bound`,

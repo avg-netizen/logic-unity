@@ -1,0 +1,191 @@
+{
+ "what": "the relocated base in general; patterns of rank phi(omega, 0)",
+ "relocation": [
+  {
+   "rows of X": 2,
+   "forests ending in a root": 1,
+   "three transient steps to the predicted pattern": 1
+  },
+  {
+   "rows of X": 3,
+   "forests ending in a root": 2,
+   "three transient steps to the predicted pattern": 2
+  },
+  {
+   "rows of X": 4,
+   "forests ending in a root": 5,
+   "three transient steps to the predicted pattern": 5
+  },
+  {
+   "rows of X": 5,
+   "forests ending in a root": 14,
+   "three transient steps to the predicted pattern": 14
+  },
+  {
+   "rows of X": 6,
+   "forests ending in a root": 42,
+   "three transient steps to the predicted pattern": 42
+  },
+  {
+   "rows of X": 7,
+   "forests ending in a root": 132,
+   "three transient steps to the predicted pattern": 132
+  }
+ ],
+ "phi(omega,0)": {
+  "Sigma_omega = N(0) N(3) N(0) C(2,5)": {
+   "rows": 6,
+   "transient steps": 3,
+   "end pattern is of limit type": true,
+   "terms": [
+    {
+     "m": 0,
+     "term m is prefix + T^n": true,
+     "n": 1,
+     "its term is the Lean term": true,
+     "value": "e_(0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 1,
+     "term m is prefix + T^n": true,
+     "n": 2,
+     "its term is the Lean term": true,
+     "value": "phi(2,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 2,
+     "term m is prefix + T^n": true,
+     "n": 4,
+     "its term is the Lean term": true,
+     "value": "phi(4,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 3,
+     "term m is prefix + T^n": true,
+     "n": 8,
+     "its term is the Lean term": true,
+     "value": "phi(8,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 4,
+     "term m is prefix + T^n": true,
+     "n": 16,
+     "its term is the Lean term": true
+    }
+   ]
+  },
+  "Theta_omega = N(0) N(3) C(3,4) T(3,4,5) N(6)": {
+   "rows": 7,
+   "transient steps": 0,
+   "end pattern is of limit type": true,
+   "terms": [
+    {
+     "m": 0,
+     "term m is prefix + T^n": true,
+     "n": 1,
+     "its term is the Lean term": true,
+     "value": "e_(0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 1,
+     "term m is prefix + T^n": true,
+     "n": 2,
+     "its term is the Lean term": true,
+     "value": "phi(2,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 2,
+     "term m is prefix + T^n": true,
+     "n": 4,
+     "its term is the Lean term": true,
+     "value": "phi(4,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 3,
+     "term m is prefix + T^n": true,
+     "n": 8,
+     "its term is the Lean term": true,
+     "value": "phi(8,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 4,
+     "term m is prefix + T^n": true,
+     "n": 16,
+     "its term is the Lean term": true
+    }
+   ]
+  },
+  "N(0) N(0) N(4) N(0) C(2,6)": {
+   "rows": 7,
+   "transient steps": 3,
+   "end pattern is of limit type": true,
+   "terms": [
+    {
+     "m": 0,
+     "term m is prefix + T^n": true,
+     "n": 2,
+     "its term is the Lean term": true,
+     "value": "phi(2,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 1,
+     "term m is prefix + T^n": true,
+     "n": 3,
+     "its term is the Lean term": true,
+     "value": "phi(3,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 2,
+     "term m is prefix + T^n": true,
+     "n": 5,
+     "its term is the Lean term": true,
+     "value": "phi(5,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 3,
+     "term m is prefix + T^n": true,
+     "n": 9,
+     "its term is the Lean term": true,
+     "value": "phi(9,0)",
+     "value is phi(n, 0)": true
+    },
+    {
+     "m": 4,
+     "term m is prefix + T^n": true,
+     "n": 17,
+     "its term is the Lean term": true
+    }
+   ]
+  }
+ },
+ "limit rows under a transfer row": {
+  "T with one leaf child: term m is T^(2^m)": true,
+  "T with two leaf children: term m is (T with one leaf child)^(2^m)": true,
+  "T with a child with a child: term m is T with 2^m leaf children": true
+ },
+ "above phi(omega,0)": {
+  "X = omega + 2": {
+   "first term ends in a limit row under a transfer row": true,
+   "its terms are ... T^(2^m), of ranks phi(2^m, 0)": true
+  },
+  "X = omega^2 + 1": {
+   "first term ends in a limit row under a transfer row": true,
+   "its terms are ... T^(2^m), of ranks phi(2^m, 0)": true
+  },
+  "X = omega^omega + 1": {
+   "first term ends in a limit row under a transfer row": true,
+   "its terms are ... T^(2^m), of ranks phi(2^m, 0)": true
+  }
+ }
+}
