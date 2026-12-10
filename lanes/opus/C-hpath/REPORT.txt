@@ -1,0 +1,26 @@
+C-hpath (Track C, opus lane, 2026-12-10, 15-minute slot)
+=========================================================
+Target: hpath (∀ u, eval u (0,1)·f(1,2) = 0 ∧ eval u (0,1)·t(1,2) = 0) under 0_1 = 0 < t_1,
+via the reverse induction on S(v) from lanes/opus/C-digitentry/REPORT.txt.
+
+PROVED (lean/LogicUnity/Lanes/OpusC11/HPath.lean, namespace LogicUnity.Lanes.OpusC11)
+Checked: `lake env lean LogicUnity/Lanes/OpusC11/HPath.lean`; every #print axioms =
+[propext, Classical.choice, Quot.sound]; no sorry, no native_decide.
+For J : MatrixInterp 3 with hT : J.IsUpperTriangular:
+- eval_snoc_01 : eval (u++[σ]) (0,1) = u(0,0)·σ(0,1) + u(0,1)·σ(1,1).
+- eval_snoc_02 : eval (u++[σ]) (0,2) = u(0,0)σ(0,2) + u(0,1)σ(1,2) + u(0,2)σ(2,2).
+- snoc_P : σ(0,2)=0 → u(0,2)=0 → u(0,1)·σ(1,2)=0 → eval (u++[σ]) (0,2) = 0  (the P step).
+- t01_le (hw : WeaklyOrients) (0_1 = 0) : 1(0,0)·t(0,1) ≤ t(0,0)·0(0,1)   (rule t0 at (0,1)).
+- t01_mul_zero (hw) (h00 : ∀σ, 1 ≤ σ(0,0)) (0_1 = 0) (p ≥ 0) :
+    0(0,1)·p = 0 → t(0,1)·p = 0   (the "σ = t" sub-step of the hand argument).
+
+NOT PROVED
+- The Q step for each last letter (d0,d1,d2 via rules f0/f1/t0/f2/t1/t2 at (0,2); lmark via
+  l0/l1/l2 incl. the GAP case ◁(0,1)·pf = 0 using 0_1 = 0 < t_1; rmark; f via l1/l2), the
+  word-level fact 0(0,1)·p = 0 that t01_mul_zero consumes, and the assembled
+  List.reverseRecOn induction discharging hpath. hpath remains a CONJECTURE (hand argument in
+  C-digitentry REPORT). Note the hand text writes the t0 inequality as t(0,1) ≤ 0(0,1); in
+  general it is 1(0,0)·t(0,1) ≤ t(0,0)·0(0,1) (t01_le), which suffices for the ·p = 0 use.
+
+FILES: lean/LogicUnity/Lanes/OpusC11/HPath.lean; lanes/opus/C-hpath/REPORT.txt.
+No existing file edited; no git; LogicUnity.lean and supervisor/ untouched.
