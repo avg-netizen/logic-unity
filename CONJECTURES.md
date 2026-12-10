@@ -192,6 +192,11 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-E13** — EXECUTED with the oracle, 2026-12-10 (A-R41). Nested stacks of n Γ₀
+gadgets notate ϑ(Ω^(n+1)) (2n + 2 nodes), with an indecomposable top ϑ(Ω^(n+1)·ω), n ≤ 4;
+supremum ϑ(Ω^ω). Chained stacks pass Bachmann–Howard with five nodes
+(`results/poral_stack.json`). Evidence for LU-A-C14 on the reflection side.
+
 **LU-A-C14** — CONJECTURE (reading), 2026-12-10 (A-R39 §6). B_d(g₀)(0) = ϑ(Ω^d·ω) for
 d ≥ 1 in Wilken's/Rathjen's ϑ (d = 1: φ(ω,0); d = 2: Λ, both by the readings of A-R34,
 A-R36), hence Ξ = sup_d B_d(g₀)(0) = ϑ(Ω^ω), the small Veblen ordinal. On the reflection

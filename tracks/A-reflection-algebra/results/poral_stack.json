@@ -1,0 +1,245 @@
+{
+ "what": "stacked gadgets (PORAL, read-only)",
+ "rows": [
+  {
+   "n": 1,
+   "nested": true,
+   "extra": null,
+   "name": "n=1 nested ",
+   "input": "P1;0;3;3;3=2.1",
+   "pattern": "P1;0;3;3;3=2.1",
+   "nodes": 4,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁))"
+  },
+  {
+   "n": 1,
+   "nested": true,
+   "extra": "plus_a",
+   "name": "n=1 nested plus_a",
+   "input": "P1;0;4;3;3=2.1;4=3.1",
+   "error": "Error: Node 4: summands must be indecomposable."
+  },
+  {
+   "n": 1,
+   "nested": true,
+   "extra": "ind",
+   "name": "n=1 nested ind",
+   "input": "P1;0;4;3;3=2.1;4",
+   "pattern": "P1;0;4;3;3=2.1;4",
+   "nodes": 5,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁ + 1))"
+  },
+  {
+   "n": 1,
+   "nested": false,
+   "extra": null,
+   "name": "n=1 chained ",
+   "input": "P1;0;3;3;3=2.1",
+   "pattern": "P1;0;3;3;3=2.1",
+   "nodes": 4,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁))"
+  },
+  {
+   "n": 1,
+   "nested": false,
+   "extra": "plus_a",
+   "name": "n=1 chained plus_a",
+   "input": "P1;0;4;3;3=2.1;4=3.1",
+   "error": "Error: Node 4: summands must be indecomposable."
+  },
+  {
+   "n": 1,
+   "nested": false,
+   "extra": "ind",
+   "name": "n=1 chained ind",
+   "input": "P1;0;4;3;3=2.1;4",
+   "pattern": "P1;0;4;3;3=2.1;4",
+   "nodes": 5,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁ + 1))"
+  },
+  {
+   "n": 2,
+   "nested": true,
+   "extra": null,
+   "name": "n=2 nested ",
+   "input": "P1;0;5;3;3=2.1;5;5=4.1",
+   "pattern": "P1;0;5;3;3=2.1;5;5=4.1",
+   "nodes": 6,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁·2))"
+  },
+  {
+   "n": 2,
+   "nested": true,
+   "extra": "plus_a",
+   "name": "n=2 nested plus_a",
+   "input": "P1;0;6;3;3=2.1;5;5=4.1;6=5.1",
+   "error": "Error: Node 6: summands must be indecomposable."
+  },
+  {
+   "n": 2,
+   "nested": true,
+   "extra": "ind",
+   "name": "n=2 nested ind",
+   "input": "P1;0;6;3;3=2.1;5;5=4.1;6",
+   "pattern": "P1;0;6;3;3=2.1;5;5=4.1;6",
+   "nodes": 7,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁·2 + 1))"
+  },
+  {
+   "n": 2,
+   "nested": false,
+   "extra": null,
+   "name": "n=2 chained ",
+   "input": "P1;0;5;5;3=2.1;5;5=4.1",
+   "pattern": "P1;0;4;4;4;4=3.1",
+   "nodes": 5,
+   "verified": true,
+   "value": "ϑ(ϑ₁(ϑ₂(Ω₁)))"
+  },
+  {
+   "n": 2,
+   "nested": false,
+   "extra": "plus_a",
+   "name": "n=2 chained plus_a",
+   "input": "P1;0;6;5;3=2.1;5;5=4.1;6=5.1",
+   "error": "Error: Node 6: summands must be indecomposable."
+  },
+  {
+   "n": 2,
+   "nested": false,
+   "extra": "ind",
+   "name": "n=2 chained ind",
+   "input": "P1;0;6;5;3=2.1;5;5=4.1;6",
+   "pattern": "P1;0;5;4;4;4=3.1;5",
+   "nodes": 6,
+   "verified": true,
+   "value": "ϑ(ϑ₁(ϑ₁(ϑ₂(Ω₁)) + Ω₁ + 1))"
+  },
+  {
+   "n": 3,
+   "nested": true,
+   "extra": null,
+   "name": "n=3 nested ",
+   "input": "P1;0;7;3;3=2.1;5;5=4.1;7;7=6.1",
+   "pattern": "P1;0;7;3;3=2.1;5;5=4.1;7;7=6.1",
+   "nodes": 8,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁·3))"
+  },
+  {
+   "n": 3,
+   "nested": true,
+   "extra": "plus_a",
+   "name": "n=3 nested plus_a",
+   "input": "P1;0;8;3;3=2.1;5;5=4.1;7;7=6.1;8=7.1",
+   "error": "Error: Node 8: summands must be indecomposable."
+  },
+  {
+   "n": 3,
+   "nested": true,
+   "extra": "ind",
+   "name": "n=3 nested ind",
+   "input": "P1;0;8;3;3=2.1;5;5=4.1;7;7=6.1;8",
+   "pattern": "P1;0;8;3;3=2.1;5;5=4.1;7;7=6.1;8",
+   "nodes": 9,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁·3 + 1))"
+  },
+  {
+   "n": 3,
+   "nested": false,
+   "extra": null,
+   "name": "n=3 chained ",
+   "input": "P1;0;7;7;3=2.1;7;5=4.1;7;7=6.1",
+   "pattern": "P1;0;5;5;5;5;5=4.1",
+   "nodes": 6,
+   "verified": true,
+   "value": "ϑ(ϑ₁(ϑ₂(ϑ₃(Ω₁))))"
+  },
+  {
+   "n": 3,
+   "nested": false,
+   "extra": "plus_a",
+   "name": "n=3 chained plus_a",
+   "input": "P1;0;8;7;3=2.1;7;5=4.1;7;7=6.1;8=7.1",
+   "error": "Error: Node 8: summands must be indecomposable."
+  },
+  {
+   "n": 3,
+   "nested": false,
+   "extra": "ind",
+   "name": "n=3 chained ind",
+   "input": "P1;0;8;7;3=2.1;7;5=4.1;7;7=6.1;8",
+   "pattern": "P1;0;6;5;5;5;5=4.1;6",
+   "nodes": 7,
+   "verified": true,
+   "value": "ϑ(ϑ₁(ϑ₁(ϑ₂(Ω₁) + ϑ₁(ϑ₂(ϑ₃(Ω₁)))) + Ω₁ + 1))"
+  },
+  {
+   "n": 4,
+   "nested": true,
+   "extra": null,
+   "name": "n=4 nested ",
+   "input": "P1;0;9;3;3=2.1;5;5=4.1;7;7=6.1;9;9=8.1",
+   "pattern": "P1;0;9;3;3=2.1;5;5=4.1;7;7=6.1;9;9=8.1",
+   "nodes": 10,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁·4))"
+  },
+  {
+   "n": 4,
+   "nested": true,
+   "extra": "plus_a",
+   "name": "n=4 nested plus_a",
+   "input": "P1;0;10;3;3=2.1;5;5=4.1;7;7=6.1;9;9=8.1;10=9.1",
+   "error": "Error: Node 10: summands must be indecomposable."
+  },
+  {
+   "n": 4,
+   "nested": true,
+   "extra": "ind",
+   "name": "n=4 nested ind",
+   "input": "P1;0;10;3;3=2.1;5;5=4.1;7;7=6.1;9;9=8.1;10",
+   "pattern": "P1;0;10;3;3=2.1;5;5=4.1;7;7=6.1;9;9=8.1;10",
+   "nodes": 11,
+   "verified": true,
+   "value": "ϑ(ϑ₁(Ω₁·4 + 1))"
+  },
+  {
+   "n": 4,
+   "nested": false,
+   "extra": null,
+   "name": "n=4 chained ",
+   "input": "P1;0;9;9;3=2.1;9;5=4.1;9;7=6.1;9;9=8.1",
+   "pattern": "P1;0;6;6;6;6;6;6=5.1",
+   "nodes": 7,
+   "verified": true,
+   "value": "ϑ(ϑ₁(ϑ₂(ϑ₃(ϑ₄(Ω₁)))))"
+  },
+  {
+   "n": 4,
+   "nested": false,
+   "extra": "plus_a",
+   "name": "n=4 chained plus_a",
+   "input": "P1;0;10;9;3=2.1;9;5=4.1;9;7=6.1;9;9=8.1;10=9.1",
+   "error": "Error: Node 10: summands must be indecomposable."
+  },
+  {
+   "n": 4,
+   "nested": false,
+   "extra": "ind",
+   "name": "n=4 chained ind",
+   "input": "P1;0;10;9;3=2.1;9;5=4.1;9;7=6.1;9;9=8.1;10",
+   "pattern": "P1;0;7;6;6;6;6;6=5.1;7",
+   "nodes": 8,
+   "verified": true,
+   "value": "ϑ(ϑ₁(ϑ₁(ϑ₂(Ω₁) + ϑ₁(ϑ₂(ϑ₃(Ω₁)) + ϑ₁(ϑ₂(ϑ₃(ϑ₄(Ω₁)))))) + Ω₁ + 1))"
+  }
+ ]
+}
