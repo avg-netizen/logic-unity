@@ -175,6 +175,13 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K14** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R23).
+*The transfer family, every level* (`TrackA/TransferValues.lean`). `S_isLeast`: k markers
+followed by a leaf limit row send t to the least fixed point of φ(k,·) above t;
+`rank_theta k`: Θ_{k+1} (p_ep with k transfer rows) has rank `veblen (k+1) 0`;
+`rank_sigma k`: so has the end pattern of Σ_{k+2}; `transfer_ranks_cofinal`: the ranks of
+well-formed terms are cofinal in `veblen ω 0`. Ingredient `Hier_absorb`.
+
 **LU-A-K13** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R22).
 *Theorem J for transfer rows* (`TrackA/RankOp.lean`). Terms U3 with a transfer marker;
 valuation `t3` / operators `op3` (LU-A-D11); rules `steps3`, `M3`, `E3`. `theorem_J3`:
@@ -205,6 +212,9 @@ Status 2026-12-10 (A-R22): "rank = operator valuation" is a THEOREM on terms (LU
 with the dictionary to patterns EXECUTED (LU-A-E5) — the standing of Theorem J. Not yet
 kernel-checked: the evaluation of the operators as Veblen values beyond φ(2,0) (the
 closed forms of `level3.py`), hence "below φ(ω,0) and cofinal" and r(Σ₄) = φ(3,0).
+Status 2026-12-10 (A-R23): r(Σ₄) = φ(3,0) and cofinality in φ(ω,0) are kernel-checked on
+terms (LU-A-K14). Still open: the upper bound (every such rank is below φ(ω,0)) and the
+exact range.
 
 **LU-A-E3** — EXECUTED with an external oracle, 2026-12-10 (A-R20). *Reflection side,
 additive patterns.* Alexander's PORAL, read-only (`code/poral_oracle.mjs`): the pattern
@@ -227,6 +237,9 @@ operations on 47,211 patterns, gives Σ_k the value φ(k−1,0) for k = 3..7. Th
 now follows from LU-A-C8.
 Status 2026-12-10 (A-R22): r(Σ_k) = t3 of its term is at the standing of Theorem J
 (LU-A-K13, LU-A-E5). Missing for k ≥ 4: the kernel-checked evaluation t3 = φ(k−1,0).
+Status 2026-12-10 (A-R23): ESTABLISHED at the standing of Theorem J for every n —
+`rank_sigma`, `rank_theta` (LU-A-K14) on terms, for all k; dictionary and the three
+transient steps EXECUTED. The reflection-side values are the oracle's, k ≤ 7.
 
 **LU-A-K12** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R19).
 *Theorem J at level two* (`TrackA/RankTwo.lean`). Rules `M2`, `E2`, `steps2` on U2;

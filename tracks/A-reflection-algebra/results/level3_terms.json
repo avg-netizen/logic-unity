@@ -4,5 +4,43 @@
   "patterns with a transfer row (<= 9 rows)": 47211,
   "rule on the term = operation on the pattern": 47211,
   "failures": {}
- }
+ },
+ "named terms": [
+  {
+   "k": 0,
+   "theta k is the term of Theta_(k+1)": true,
+   "sigmaEnd k is the term of the end pattern of Sigma_(k+2)": true,
+   "transient steps from Sigma_(k+2)": 3
+  },
+  {
+   "k": 1,
+   "theta k is the term of Theta_(k+1)": true,
+   "sigmaEnd k is the term of the end pattern of Sigma_(k+2)": true,
+   "transient steps from Sigma_(k+2)": 3
+  },
+  {
+   "k": 2,
+   "theta k is the term of Theta_(k+1)": true,
+   "sigmaEnd k is the term of the end pattern of Sigma_(k+2)": true,
+   "transient steps from Sigma_(k+2)": 3
+  },
+  {
+   "k": 3,
+   "theta k is the term of Theta_(k+1)": true,
+   "sigmaEnd k is the term of the end pattern of Sigma_(k+2)": true,
+   "transient steps from Sigma_(k+2)": 3
+  },
+  {
+   "k": 4,
+   "theta k is the term of Theta_(k+1)": true,
+   "sigmaEnd k is the term of the end pattern of Sigma_(k+2)": true,
+   "transient steps from Sigma_(k+2)": 3
+  },
+  {
+   "k": 5,
+   "theta k is the term of Theta_(k+1)": true,
+   "sigmaEnd k is the term of the end pattern of Sigma_(k+2)": true,
+   "transient steps from Sigma_(k+2)": 3
+  }
+ ]
 }

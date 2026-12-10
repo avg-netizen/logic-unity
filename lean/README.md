@@ -304,3 +304,18 @@ Not proved: the triangular real dimension-3 statement.
 
 Outside Lean: the dictionary between patterns and terms (executed on 47,211 patterns),
 and the evaluation of `t3` as Veblen values beyond `veblen 2 0`.
+
+## Track A status (round A-R23, 2026-12-10): the transfer family at every level
+
+`TrackA/TransferValues.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `Hier_one`, `Hier_absorb` | `Hier g 1 x = ⨆ n, g^[n] x`; for `1 ≤ c`, `Hier g c (g x) = Hier g c x` |
+| `D`, `S`, `S_isLeast`, `S_zero` | operators of `k` markers; `S k t` is the least fixed point of `veblen k` above `t`; `S k 0 = veblen (k+1) 0` |
+| `D_succ_eq` | for `x ≥ 1`: `D (k+1) x = veblen (k+1) (β + ω ^ ω ^ x)` with `β ≤ x + 1` |
+| `theta`, `rank_theta` | `p_ep` with `k` transfer rows has rank `veblen (k+1) 0`, every `k` |
+| `sigmaEnd`, `rank_sigma` | the end pattern of Σ_{k+2} has rank `veblen (k+1) 0`, every `k` |
+| `iSup_veblen_succ`, `transfer_ranks_cofinal` | these ranks are cofinal in `veblen ω 0` |
+
+Not proved: every well-formed term has rank below `veblen ω 0`; the exact range.

@@ -369,3 +369,13 @@ at φ(2,0) and rests on executed arithmetic above it. What the theorem adds to t
 is the form of the invariant: on this side a level is an *operator on values*, not a
 value — which is also how the reflection side behaves, where "one more copy of a inside
 the reach of a" changes what the earlier copies mean.
+
+**B5, addendum 2026-12-10 (A-R23).** The application side of the match is now a theorem
+for every level: the family "k roots and a base-critical continuation row" (and p_ep with
+transfer rows) has ranks φ(1,0), φ(2,0), φ(3,0), … and these are cofinal in φ(ω,0), all
+kernel-checked on terms. The proof shows why the count of copies is the Veblen level: k
+transfer rows followed by a limit row send a value to the next fixed point of φ(k,·),
+and each further transfer row turns "next fixed point" into the operator whose own next
+fixed point is one level up. The reflection-side family "a <₁ a·k" has the same values
+by the oracle for k ≤ 7; a proof on that side would be a statement about additive
+patterns, which this repository does not have.

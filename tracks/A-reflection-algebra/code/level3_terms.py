@@ -171,9 +171,48 @@ def facts(max_rows=9):
             "failures": {k: n for k, n in res.items() if k != "ok"}}, bad
 
 
+# ---- the named terms of TransferValues.lean ----------------------------------------------
+def trs(k):
+    t = NIL
+    for _ in range(k):
+        t = ("tr", t)
+    return t
+
+
+def unitK(k):
+    return ("unit", NIL, ("child", trs(k), NIL))
+
+
+def theta_term(k):
+    """Lean: theta k -- p_ep with k transfer rows before its limit row."""
+    return ("child", NIL, ("child", NIL, unitK(k)))
+
+
+def sigma_end_term(k):
+    """Lean: sigmaEnd k -- k+1 leaf roots, then a root whose child carries the unit."""
+    roots = NIL
+    for _ in range(k + 1):
+        roots = ("child", roots, NIL)
+    return ("child", roots, ("child", NIL, unitK(k)))
+
+
+def named_terms_check(kmax=5):
+    """The Lean terms are the terms of the patterns Theta_(k+1) and of the end pattern of
+    Sigma_(k+2) (reached from Sigma_(k+2) by Qi's transient steps)."""
+    out = []
+    for k in range(kmax + 1):
+        end, steps = br.chain_end(br.sigma(k + 2))
+        out.append({"k": k,
+                    "theta k is the term of Theta_(k+1)": term_of(L3.theta(k + 1)) == theta_term(k),
+                    "sigmaEnd k is the term of the end pattern of Sigma_(k+2)":
+                        term_of(br.from_blp(end)) == sigma_end_term(k),
+                    "transient steps from Sigma_(k+2)": steps})
+    return out
+
+
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 9
     out, _ = facts(n)
-    json.dump({"what": "the rules of RankOp.lean against Qi's operations", "check": out},
-              sys.stdout, indent=1)
+    json.dump({"what": "the rules of RankOp.lean against Qi's operations", "check": out,
+               "named terms": named_terms_check()}, sys.stdout, indent=1)
     print()

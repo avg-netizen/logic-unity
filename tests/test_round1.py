@@ -826,3 +826,12 @@ def test_transfer_rules_are_qi_operations():
     out, bad = LT.facts(8)
     assert not out["failures"] and not bad
     assert out["rule on the term = operation on the pattern"] == 6623
+
+
+# ---- Round 23, Track A -----------------------------------------------------------------
+def test_named_transfer_terms():
+    import level3_terms as LT
+    rows = LT.named_terms_check(4)
+    assert all(r["theta k is the term of Theta_(k+1)"] for r in rows)
+    assert all(r["sigmaEnd k is the term of the end pattern of Sigma_(k+2)"] for r in rows)
+    assert all(r["transient steps from Sigma_(k+2)"] == 3 for r in rows)

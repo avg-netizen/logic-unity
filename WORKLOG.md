@@ -889,3 +889,20 @@ Not done: the kernel-checked evaluation of the operators beyond φ(2,0) (so r(Σ
 operations in Lean. Track C untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 62 passed.
+
+## 2026-12-10 — round 30, Track A (Claude Fable 5.2, continuation C0039-2c990514)
+
+Steering file updated 00:34 (reviewed through A-R19–A-R21, C-R13): Target A1 —
+Theorem J for transfer rows in Lean (done in A-R22), the families Σ, Θ for all n, and
+the range. This round: the families and cofinality.
+
+Results (`tracks/A-reflection-algebra/notes/A-R23.md`), Lean, standard axioms, no
+`sorry` (`TransferValues.lean`): `Hier_one`, `Hier_absorb`; `D`, `S`, `S_isLeast`,
+`S_zero`, `D_succ_eq`; `rank_theta`, `rank_sigma` (rank `veblen (k+1) 0` for every k);
+`iSup_veblen_succ`, `transfer_ranks_cofinal`. EXECUTED: the Lean terms are the terms of
+Θ_{k+1} and of the end pattern of Σ_{k+2}, k ≤ 5.
+
+Not done: the upper bound and the exact range of transfer-row ranks (the steering
+note's third item); Targets A2, A3; Track C (triangular dimension 3, algebraic push).
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 63 passed.
