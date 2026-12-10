@@ -1,0 +1,167 @@
+Opus lane A6 / Track A: Qi's p_BO past Xi*omega. Report (2026-12-10, written ~15:07 CST)
+==========================================================================================
+
+Notation: paired n = AstraA2.paired n (uncut prefix of p_BO with n complete pairs);
+Xi = AstraA3.candidate; L n = first limit reached from paired n by M moves.
+Lean files: lean/LogicUnity/Lanes/OpusA6/{FirstLimit,Shifted,Probe,Probe2,Probe3}.lean
+(namespace LogicUnity.Lanes.OpusA6; probes in sub-namespaces .Probe/.Probe2/.Probe3).
+Python: lanes/opus/A-bo/*.py, outputs *.json / *.txt. Lean checked with
+`lake env lean <file>`; `lake build LogicUnity.Lanes.OpusA6.Shifted` (own modules only).
+
+HEADLINE (new structure). The first limit is recursive, and the n = 2 "shifted block" is
+a *relative copy of the whole n = 1 first limit*:
+
+   L 1     = prefix4 ++ childBlock 5                       (10 rows)
+   L (n+1) = head n ++ rel_c (L n),   c = 2n+5,
+   head n  = paired n ++ [nodeRow 0 c, nodeRow c (c+1)]
+           = paired n ++ [(0,1,2,c,c+1)/2, (0,1,2,c,c+1,c+2)/3],
+   rel_c p = drop the first row of p; in every remaining row add c to every entry
+             (so 0,1,2 -> c,c+1,c+2), EXCEPT the final row, whose 0,1,2 stay.
+
+So the three ancestor addresses of the n = 2 block are (7,8,9) = (c,c+1,c+2): row 7 is
+nodeRow 0 7, row 8 is nodeRow 7 8 (a limit-shaped node row), row 9 is the image of
+L1's row 2. The obstruction row (7,8,9,12,13)/2 is rel_7 of L1's row 5 = nodeRow 0 5 =
+(0,1,2,5,6)/2; the n = 2 block is rel_7 of L1's rows 2..10, i.e. the entire first pair
+limit (base row (0,1,2,3)/1, the foreign prefix rows, and Q' at 5) re-rooted under the
+node row 8. Each further pair nests one more relative level: L n contains n-1 nested
+relative copies (e.g. L 4 has nested roots (11,12,13), (20,21,22), (27,28,29):
+c = 11, then 11 + 9, then 11 + 9 + 7).
+
+------------------------------------------------------------------------------------------
+PROVED (Lean, kernel `decide`; axioms only propext, Quot.sound  -- see check log below)
+------------------------------------------------------------------------------------------
+FirstLimit.lean
+  L1_eq_childBlock : L 1 = AstraA.Named.prefix4 ++ childBlock 5
+  first_limit_1 : moves 7  (paired 1) = some (L 1)
+  first_limit_2 : moves 10 (paired 2) = some (L 2)
+  first_limit_3 : moves 13 (paired 3) = some (L 3)
+  first_limit_4 : moves 16 (paired 4) = some (L 4)
+     (moves k p = k consecutive M moves, each with case = .M; AstraA2.Descent.moves)
+     -> i.e. the recursive description L (n+1) = head n ++ rel (2n+5) (L n) is the actual
+        first limit for n+1 = 2,3,4 (L is *defined* by that recursion).
+  L_shape : ∀ n ∈ [1,2,3,4], Raw.case (L n) = .limit ∧ (L n).length = n*(n+4)+5 ∧
+            (L n).drop (n*(n+4)+3) = lastTwo n
+     lastTwo n = [(range' a 6, 3), ([0,1,2,a+4,a+5,a+6], 3)], a = n(n+4)
+     -> the A3 first-limit formula (3n+4 moves; the final two rows) for n ≤ 4.
+  E_children_rel : ∀ m ∈ [0,1,2],
+     ((E (L 1) (m+1)).bind (moves 1)).map (fun q => head 1 ++ rel 7 q)
+        = (E (L 2) (m+1)).bind (moves 2)
+     ∧ ((E (L 1) (m+1)).bind (moves 1)).map Raw.case = some .limit
+     -> first level of the n=1 / n=2 descent correspondence (E(1),E(2),E(3)).
+Probe.lean / Probe2.lean / Probe3.lean (tail form: (case, length, last two rows))
+  Probe.tail_limit_1, Probe2.tail_limit_3, Probe2.tail_limit_4, Probe3.tail_limit_6,
+  Probe3.tail_limit_8:
+     (moves (3n+4) (paired n)).map tail2 = some (.limit, n(n+4)+5, firstLimit n)
+  -> first-limit formula PROVED for n ∈ {1,2,3,4,6,8} (n = 8: 28 moves, 101 rows).
+     (n = 5,7 not run, only for time; same tactic.)
+
+No general-n Lean proof of the first-limit formula (goal 2): it needs the lemma below
+("M commutes with head ++ rel_c"), which is the same lemma the rank question needs.
+
+------------------------------------------------------------------------------------------
+EXECUTED (Python, blp.py; scripts + JSON in lanes/opus/A-bo/)
+------------------------------------------------------------------------------------------
+recursive_limit.py 20 3 4 2  -> recursive_limit.json
+  * L (n+1) = head n ++ rel_{2n+5} (L n) for the actual first limits, n = 1..20 (true).
+  * Descent correspondence D' = head n ++ rel_c(D) along ALL E(m)-paths, m ∈ {1,2},
+    depth 4 (M moves run out, successor rows deleted), n = 1,2,3: 30 nodes each,
+    0 divergences.
+n2_relative.py 8 2 -> n2_relative.json : n = 1 vs 2, all paths m ∈ {1,2}, depth 8:
+    510 node pairs, 0 divergences (depth 5, m ≤ 3: 363 pairs, 0 divergences).
+random_corr.py -> random_corr.json : n = 1,2,3, 30 seeded random paths of depth 25
+    (m ∈ {1,1,2,3}), 244-293 steps each, patterns up to ~5,300 rows, 0 divergences.
+    Also: the all-E(1) path, 400 steps (pattern 5,317 rows), 0 divergences.
+  Caveat: none of these paths ever met a successor/del case (0 successor steps);
+  every node visited was a limit reached by M moves. So the correspondence is untested
+  exactly where it can fail (see obstruction).
+
+------------------------------------------------------------------------------------------
+EXECUTED: where the relative simulation breaks (deletion_probe.py, x_children.py)
+------------------------------------------------------------------------------------------
+The correspondence D -> head n ++ rel_c D can only fail after a deletion, when D's new last
+row is a (0,1,2,...) row that the image carries as a (c,c+1,c+2,...) row. Testing every
+prefix of the first L1 descent nodes that ends in a (0,1,2,...) row (deletion_probe.json):
+  * prefixes ending (0,1,2,3,4,5)/2 [k=4] and (0,1,2,5,6,7)/3 [k=6]: correspondence holds.
+  * prefixes ending (0,1,2,3,4)/2 [k=3] and (0,1,2,5,6)/2 [k=5]: on the n = 1 side these
+    are SUCCESSORS (rank +1); their images are NOT: after one M move each is a LIMIT.
+The k = 5 image is exactly X5 = (L 2).take 12, ending in the obstruction row
+(7,8,9,12,13)/2. Its E(m) children (x_children.txt), m = 1..4: after 10·2^(m-1) M moves a
+limit with 19, 42, 124, 432 rows, containing 6·2^(m-1) rows rooted at the pointer PAIR (7,8)
+-- (7,8,x,x+1)/1, (7,8,x..x+2)/2, (7,8,x..x+3)/2 triples, relative copies of the foreign
+triple (0,1,2,3)/1,(0..4)/2,(0..5)/2 -- followed by further blocks rooted at new pairs
+(20,21), (30,31), ... (k = 3 image: 2^m-1 rows rooted at (7,8), 2^m+1 limit-shaped rows.)
+So the shifted root does not behave as "+1": it opens a new copy level with a two-entry
+root. This is the exact form of the obstruction, located.
+
+------------------------------------------------------------------------------------------
+PROVED (Shifted.lean) -- anchoring that point in Lean
+------------------------------------------------------------------------------------------
+  X5 := (L 2).take 12 ;  X5_last : X5.getLast? = some ([7,8,9,12,13],2)
+  X5_stable : Stable X5                         (stable_of_local, decide)
+  X5_below  : Below X5 (paired 2)               (first_limit_2 + stable cut)
+  X5_not_successor : case ((L 1).take 5) = .successor ∧ case X5 = .M ∧
+                     moves 1 X5 = some X5lim ∧ case X5lim = .limit
+  X5_rank_le : HasRankRaw (paired 2) α → ∃ β ≤ α, HasRankRaw X5lim β
+     X5lim = paired 1 ++ (0,1,2,7,8)/2 (0,1,2,7,8,9)/3 (7,8,9,10)/1 (7,8,9,10,11)/2
+             (7,8,9,10,11,12)/2 (0,1,2,9,12,13)/3.
+  (No value or lower bound for rank X5lim is proved; it is the natural next target.)
+
+------------------------------------------------------------------------------------------
+CONJECTURES
+------------------------------------------------------------------------------------------
+C1 (first limit, all n): moves (3n+4) (paired n) = some (L n), L recursive as above.
+   (Implies the A3 formula.) Falsifier: any n where the first non-M case of paired n is
+   not L n. Executed n ≤ 32 (A3, tail form) and n ≤ 20 (full recursive form, here).
+C2 (relative simulation away from deletions): along E-children and M moves, the node of
+   the (n+1)-tree is head n ++ rel_c of the n-tree node (M-move counts may differ, 1 vs 2
+   at the first level). Falsifier: a divergence on a path with no successor/del step.
+   Executed: 0 divergences in ~2,200 node pairs (n = 1,2,3); proved at the first level.
+REFUTED (as a mechanism): "head n ++ rel_c is a simulation through deletions". At the two
+   successor prefixes k = 3, 5 of L1 the image is a limit, not a successor (EXECUTED, and
+   for k = 5 PROVED: X5_not_successor). So the naive additive picture
+   rank(L (n+1)) = rank(head n) + rank(L n), which would have made Xi·ω the exact value of
+   p_BO, has no support. (Not refuted: the inequality itself -- whether the node X5 is
+   actually reached by the rank descent of L2 is not shown, only that it is a stable cut.)
+C3 (direction, LOW confidence): rank(X5lim) ≥ Xi·ω -- the 2^m relative foreign
+   triples (6·2^(m-1) rows rooted at (7,8)) in its m-th child each look like the root of a relocated first pair. If so,
+   rank(paired 2) ≥ Xi·ω already, and rank(p_BO) > Xi·ω (the nesting would then iterate
+   with n). Falsifier: a proof that rank(X5lim) < Xi·ω, e.g. rank(paired 2) = Xi·2.
+
+------------------------------------------------------------------------------------------
+Goal (3): improved lower bound -- NOT achieved.
+------------------------------------------------------------------------------------------
+Best proved bound is still AstraA3.bo_lower : HasRankRaw Named.bo α → candidate*ω ≤ α.
+What is missing is a rank evaluation of a block whose root is a pointer PAIR / triple
+(c,c+1[,c+2]) under a node row with a parent (nodeRow c (c+1)); rank_childBlock only
+covers roots (0,1,2). Concretely: a lower bound for rank X5lim. A relative version of
+rank_childBlock ("Q' block over a stable prefix, rooted at (c,c+1)") applied to the
+(7,8)-rooted triples in E(X5lim, m) is the next step.
+
+------------------------------------------------------------------------------------------
+Files written
+------------------------------------------------------------------------------------------
+lean/LogicUnity/Lanes/OpusA6/FirstLimit.lean   (main)
+lean/LogicUnity/Lanes/OpusA6/Shifted.lean      (X5 cut, non-successor)
+lean/LogicUnity/Lanes/OpusA6/Probe.lean, Probe2.lean, Probe3.lean (tail-form first limits)
+lanes/opus/A-bo/recursive_limit.py (+ .json), n2_relative.py (+ .json),
+lanes/opus/A-bo/random_corr.py (+ .json), deletion_probe.py (+ .json),
+lanes/opus/A-bo/x_children.py (+ .txt), REPORT.txt
+No existing file edited; no git; LogicUnity.lean / supervisor untouched.
+
+Check log: see section appended below.
+
+------------------------------------------------------------------------------------------
+Check log (15:07-15:09 CST)
+------------------------------------------------------------------------------------------
+`lake build LogicUnity.Lanes.OpusA6.Shifted` (builds FirstLimit + Shifted): success.
+  L1_eq_childBlock: no axioms; first_limit_1..4, L_shape, E_children_rel,
+  X5_not_successor: [propext, Quot.sound]; X5_stable: [propext];
+  X5_below, X5_rank_le: [propext, Classical.choice, Quot.sound].
+`lake env lean` Probe/Probe2/Probe3: tail_limit_{1,3,4,6,8}: [propext, Quot.sound]
+  (Probe3, n = 6 and 8, ~3 min). No sorry, no native_decide in any OpusA6 file.
+
+Extra EXECUTED note (not in a script output file): stable cuts of E(X5lim,1)+10M at its
+(7,8)-rooted rows run in 6 M moves to limits ending in a Q'-like tail at 12/13
+((0,1,2,12,13,14)/3, (12..15)/1, (12..16)/2, (12..17)/3, (0,1,2,16,17,18)/3) whose root
+row is (7,8,12,13)/1 instead of nodeRow 0 12 -- the same shifted-root shape one level
+down, so a relative rank_childBlock is the single missing tool.

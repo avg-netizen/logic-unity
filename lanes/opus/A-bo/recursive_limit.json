@@ -1,0 +1,18 @@
+{
+ "recursive_first_limit_n_le": 20,
+ "recursive_ok": true,
+ "descent_correspondence": {
+  "1": {
+   "checked": 30,
+   "divergent_paths": []
+  },
+  "2": {
+   "checked": 30,
+   "divergent_paths": []
+  },
+  "3": {
+   "checked": 30,
+   "divergent_paths": []
+  }
+ }
+}

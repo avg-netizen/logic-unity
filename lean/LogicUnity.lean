@@ -211,3 +211,8 @@ import LogicUnity.Lanes.OpusC5.EntryClean
 import LogicUnity.Lanes.OpusC5.KindBEdge
 import LogicUnity.Lanes.OpusC5.EqualEdge
 import LogicUnity.Lanes.OpusC5.Identity3
+import LogicUnity.Lanes.OpusA6.FirstLimit
+import LogicUnity.Lanes.OpusA6.Shifted
+import LogicUnity.Lanes.OpusA6.Probe
+import LogicUnity.Lanes.OpusA6.Probe2
+import LogicUnity.Lanes.OpusA6.Probe3

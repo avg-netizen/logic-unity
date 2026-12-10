@@ -1,0 +1,27 @@
+{
+ "n": 1,
+ "samples": 30,
+ "steps": 293,
+ "successor_steps": 0,
+ "max_len": 5226,
+ "divergences": 0,
+ "first": []
+}
+{
+ "n": 2,
+ "samples": 30,
+ "steps": 244,
+ "successor_steps": 0,
+ "max_len": 5305,
+ "divergences": 0,
+ "first": []
+}
+{
+ "n": 3,
+ "samples": 30,
+ "steps": 293,
+ "successor_steps": 0,
+ "max_len": 5314,
+ "divergences": 0,
+ "first": []
+}

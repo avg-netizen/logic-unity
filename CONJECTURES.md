@@ -192,6 +192,12 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K51** — KERNEL-CHECKED, 2026-12-10 (A-R43; Opus lane `lanes/opus/A-bo`). p_BO's
+first limits are recursive (L (n+1) = head n ++ rel_c (L n)), with the A-R39 formula
+proved for n ∈ {1,2,3,4,6,8} (`first_limit_*`, `L_shape`, `tail_limit_*`); the n = 2
+shifted block is a stable cut (`X5_below`, `X5_rank_le`). REFUTED: the relative simulation
+through deletions (so Ξ·ω is not supported as the exact value).
+
 **LU-A-K50** — KERNEL-CHECKED, 2026-12-10 (A-R42 §3). `TrackA.raw_stack d`: one marker
 with d bare pending copies and a closing leaf has rank ω^ω^(Hier (B_d g₀) 1 0);
 `stack_one` (= Γ₀), `stack_two` (= the second gadget).
