@@ -1,0 +1,87 @@
+Lane OpusA11 / A-gamma2 — report (2026-12-10, ~15:45 CST)
+
+Track A, reflection side toward Γ₀: C-A9-1 (bounded reach / Γ₀ clean) and C-A9-2 (two-block move).
+Result: (1) the bounded-reach statement and the "clean" form of C-A9-1 are PROVED one level
+up from OpusA8 — at P = φ(ω^ω, 0) instead of φ(ω·2, 0) — but not at Γ₀; (2) the row-1
+(and =, ≤, <) atom preservation of the two-block move is PROVED, reducing C-A9-2's atom part
+to exactly two hypotheses: the small-point bound and the single gadget atom.
+
+Lean: lean/LogicUnity/Lanes/OpusA11/ (namespace LogicUnity.Lanes.OpusA11, 4 files, 350 lines):
+ReachOmegaOmega, CleanOmegaOmega, TwoBlock, TwoBlockOrder.
+Check: cd lean && lake build LogicUnity.Lanes.OpusA11.TwoBlockOrder (builds all four; "Build
+completed successfully"). Each file also run with `lake env lean`: all 18 #print axioms lines
+print exactly [propext, Classical.choice, Quot.sound]; grep finds no sorry/native_decide/axiom.
+Imports (read-only): OpusA.ReachShape (levelG), OpusA9.{BlockTransfer,CleanReach},
+OpusA3.UpperOmegaOmega. OpusA10.SmallClean is NOT imported (its olean is unbuilt); its three
+lemmas are re-proved here at the higher ceiling. Nothing outside OpusA11/ and A-gamma2/ written.
+
+Standing hypotheses: hR : presents allowed true R, h1 : allowed 1 (any `allowed`; no `hal`).
+
+== PROVED ==
+
+-- ReachOmegaOmega.lean  (generalizes OpusA8.veblen_omega_two_le_of_reach_eps upward)
+* veblen_omega_opow_omega_le_of_reach: 0 < r, R 1 r c, (∀ ξ < ω^ω, r·(1+ξ) ≤ c)
+    ⇒ φ(ω^ω, 0) ≤ r.     [from OpusA.levelG over all 1 ≤ ξ < ω^ω + normality of φ(·,0)]
+* reach_lt_mul (BOUNDED REACH): 0 < x < φ(ω^ω,0), R 1 x c ⇒ c < x·ω^ω.
+* veblen_omega_opow_omega_le_of_reach_eps: 0 < r < Q, ω^Q = Q, R 1 r Q ⇒ φ(ω^ω,0) ≤ r.
+    (OpusA8 had φ(ω·2,0) here.)
+* small_not_reach_ge: ω^Q = Q, Q ≤ a < φ(ω^ω,0), x < Q ⇒ ¬ R 1 x a.
+* small_clean': the `hsm` hypothesis of OpusA9.bmap_row_iff_gen for ε-numbers Q ≤ a < φ(ω^ω,0).
+* bmap_row_iff_below_veblen_omega_opow_omega: one-block atom preservation a+δ ↦ Q+δ for
+    Q < a < φ(ω^ω,0), Q an ε-number (OpusA10's version had ceiling φ(ω·2,0)).
+
+-- CleanOmegaOmega.lean  (C-A9-1, one level down)
+* omega_opow_veblen_omega_opow_omega: ω^φ(ω^ω,0) = φ(ω^ω,0).
+* eps_not_reached: ω^Q = Q, Q ≤ φ(ω^ω,0), x < Q ⇒ ¬ R 1 x Q.
+* clean_veblen_omega_opow_omega: OpusA9.Clean R (φ(ω^ω,0)) — no x < φ(ω^ω,0) reaches it.
+* clean_of_eps_le: ω^β an ε-number ≤ φ(ω^ω,0) ⇒ OpusA9.Clean R β.
+* reach_bounded_below: x < φ(ω^ω,0), R 1 x c ⇒ c < φ(ω^ω,0).
+  This is EXACTLY C-A9-1's statement with Γ₀ replaced by φ(ω^ω,0).
+
+-- TwoBlock.lean  (C-A9-2, atom part, row 1)
+* TB Q a a' b b' D x x' := (x < Q ∧ x' = x) ∨ (∃ δ<D, x = a+δ ∧ x' = a'+δ)
+                           ∨ (∃ δ<D, x = b+δ ∧ x' = b'+δ).
+* block_row_iff: within principal blocks c, c' (D ≤ c, c'; c, c' reach c+ε, c'+ε for ε<D),
+    R 1 (c+δ) (c+ε) ↔ R 1 (c'+δ) (c'+ε).
+* cross_false: c principal, D ≤ c, c + D ≤ d, 0 < δ < D ⇒ ¬ R 1 (c+δ) (d+ε).
+* two_block_row_iff: given layout Q ≤ a, a'; D ≤ a, a', b, b'; a+D ≤ b; a'+D ≤ b';
+    a, a', b, b' additively principal; block reaches hA hA' hB hB' (δ < D);
+    hsm : ∀ x < Q, ¬ R 1 x a ∧ ¬ R 1 x a';
+    hAB : ∀ ε < D, (R 1 a (b+ε) ↔ R 1 a' (b'+ε))      — the gadget atom;
+  then TB x x' → TB y y' → (R 1 x y ↔ R 1 x' y').
+* two_block_row_iff_eps: same with hsm discharged when Q is an ε-number and a, a' < φ(ω^ω,0).
+
+-- TwoBlockOrder.lean
+* two_block_lt_iff / two_block_le_iff / two_block_eq_iff: TB preserves <, ≤, = on its domain
+  (layout hypotheses only). +-atoms are NOT treated.
+
+== WHAT THIS SAYS ==
+
+1. Bounded reach (C-A9-1) holds up to P = φ(ω^ω,0): every x < P has sup{c : x ≤₁ c} ≤ x·ω^ω < P,
+   and P (and every ε-number ≤ P) is clean. The ceiling φ(ω^ω,0) is the ceiling of the level
+   theorem levelG (shapes with FINITE exponents, ξ < ω^ω), not a property of the structure;
+   whether it is sharp is NOT decided.
+2. The two-block move's atom bookkeeping is complete for =, ≤, <, ≤₁: in the cross atoms
+   a+δ ≤₁ b+ε only δ = 0 survives (not_reach_block kills δ > 0), so the move needs exactly
+   (i) the small-point bound hsm and (ii) the single atom family hAB. Nothing else.
+3. At Γ₀ (a = Γ₀) the two-block move therefore reduces to:
+   (i)  hsm for a' < Γ₀: no x < Q reaches a' or Γ₀ — C-A9-1-type bounds for Q ≤ a' < Γ₀
+        (proved here only for a' < φ(ω^ω,0), far below Γ₀);
+   (ii) the "bounded gadget": a' < Γ₀, b' with a' ≤₁ b'+ε ⇔ Γ₀ ≤₁ b+ε for all ε < D.
+   Plus: +-atom preservation and the Σ₁ transfer theorem built from these atoms (the analogue
+   of OpusA9.reach_block_transfer for two blocks) — NOT done.
+
+== OBSTRUCTION TO GOING PAST φ(ω^ω,0) ==
+levelG expresses y·(1+ξ) only for ξ < ω^ω (Σ₁ chains for y·ω^n). The partner-based level theorem
+(OpusA.LevelJ / veblenWith, ReachGammaJ) goes further but needs a partner v ≤₁ v + u, which bare
+reach r ≤₁ Q does not supply. Next lemma needed: a level theorem for transfinite exponents —
+"y > 0, y·ω^ξ ≤ w, y ≤₁ w ⇒ y ∈ range φ(ξ', ·)" for ξ ≥ ω, or a proof that y ≤₁ Q with Q an
+ε-number produces its own partner (e.g. Q' < Q with Q' ≤₁ Q' + y). Either would lift every
+lemma here verbatim (they only use the bound P via veblen_omega_opow_omega_le_of_reach_eps).
+
+== FILES ==
+lean/LogicUnity/Lanes/OpusA11/ReachOmegaOmega.lean
+lean/LogicUnity/Lanes/OpusA11/CleanOmegaOmega.lean
+lean/LogicUnity/Lanes/OpusA11/TwoBlock.lean
+lean/LogicUnity/Lanes/OpusA11/TwoBlockOrder.lean
+lanes/opus/A-gamma2/REPORT.txt (this file)

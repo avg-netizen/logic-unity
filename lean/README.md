@@ -657,3 +657,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `TrackA/GadgetLimit.lean`: `gadget_level_sup`. `Lanes/OpusC11/` (Opus lane `lanes/opus/C-hpath`): `eval_snoc_01`, `eval_snoc_02`, `snoc_P`, `t01_le`, `t01_mul_zero`.
 `Lanes/OpusA10/` (Opus lane `lanes/opus/A-c5`): `small_not_reach_ge`, `small_clean`, `bmap_row_iff_below_veblen_omega_two`, `small_clean_c5`.
 `TrackA/GadgetLimit.lean`: `P_lt_next_stack`. `TrackA/MixedAllLevels.lean`: `raw_mixed_level` (mixed tops at every nesting level).
+`Lanes/OpusC13/` (Opus lane `lanes/opus/C-residual4`): `cross_rank_le`, `strict_exact_refined`. `Lanes/OpusA11/` (Opus lane `lanes/opus/A-gamma2`): `reach_bounded_below`, `clean_veblen_omega_opow_omega`, `two_block_row_iff`.

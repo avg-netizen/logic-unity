@@ -192,6 +192,10 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K63** — KERNEL-CHECKED, 2026-12-10 (A-R44 addendum; Opus lane `lanes/opus/A-gamma2`).
+Bounded reach below φ(ω^ω,0) (`reach_bounded_below`, `clean_veblen_omega_opow_omega`);
+two-block atom preservation for =, ≤, <, ≤₁ (`two_block_row_iff`).
+
 **LU-A-K62** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.raw_mixed_level d es`: markers
 with d + 1 pending copies and e leaves, one per exponent, have rank Lv (Sd d) (ω^·) τ 0
 (τ = shapeOrd es a limit) — the mixed-top translation at every nesting level.
@@ -1131,6 +1135,10 @@ state that receives nothing or sends nothing. Generalizes LU-C-T10.
 dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1);
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
+
+**LU-C-T36** — KERNEL-CHECKED, 2026-12-10 (C-R20 addendum; Opus lane `lanes/opus/C-residual4`).
+`cross_rank_le`, `strict_exact_refined`: the exact-leading 33333 residual of dimension 4
+split into two rank branches.
 
 **LU-C-T35** — KERNEL-CHECKED, 2026-12-10 (C-R19 §10; Opus lane `lanes/opus/C-row0b`).
 `tt2_dim2` (LU-C-row0-tt2 in dimension 2, stronger form), `tR_t2_row0_dim2`.

@@ -1,0 +1,12 @@
+info: LogicUnity/Lanes/AstraC3/Result.lean:112:0: 'LogicUnity.Lanes.AstraC3.strict_seven_signatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Result.lean:113:0: 'LogicUnity.Lanes.AstraC3.strict_exact_two_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Result.lean:114:0: 'LogicUnity.Lanes.AstraC3.strict_exact_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Result.lean:115:0: 'LogicUnity.Lanes.AstraC3.strict_dim4_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Result.lean:116:0: 'LogicUnity.Lanes.AstraC3.dim4_no_strict_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3040/3040] Built LogicUnity.Lanes.OpusC13.CrossRank (1.0s)
+info: LogicUnity/Lanes/OpusC13/CrossRank.lean:106:0: 'LogicUnity.Lanes.OpusC13.cross_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/OpusC13/CrossRank.lean:107:0: 'LogicUnity.Lanes.OpusC13.strict_exact_fc_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/OpusC13/CrossRank.lean:108:0: 'LogicUnity.Lanes.OpusC13.strict_exact_fc_ta_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/OpusC13/CrossRank.lean:109:0: 'LogicUnity.Lanes.OpusC13.strict_exact_ta_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/OpusC13/CrossRank.lean:110:0: 'LogicUnity.Lanes.OpusC13.strict_exact_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3040 jobs).

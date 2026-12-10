@@ -1,0 +1,82 @@
+Track C, dimension four, exact-leading residual (lane opus/C-residual4, Opus 5.5)
+2026-12-10, 15:44 CST
+
+STATUS: PARTIAL. The exact-leading 33333 case is NOT excluded. It is cut down further by
+new rank equalities (Lean, below). No new strictness certificate was found.
+
+LEAN (PROVED). File: lean/LogicUnity/Lanes/OpusC13/CrossRank.lean,
+namespace LogicUnity.Lanes.OpusC13.
+`lake build LogicUnity.Lanes.OpusC13.CrossRank` succeeded (build.log beside this report).
+Every theorem prints only [propext, Classical.choice, Quot.sound]. No sorry, no native_decide.
+
+1. cross_rank_le (pure algebra, any RadixRelations F T A B C on 4x4 blocks):
+     rank(F^2) = rank(F)  ->  rank(TB) <= rank(FC).
+   Proof: im F^2 = im F, so rank(CF) = rank(C F^2). Also C F^2 = (CF)F = (TB)F = T(BF).
+   Hence rank(TB) = rank(CF) = rank(T B F) <= rank(BF) = rank(FC).
+   By digit reversal (T,F,C,B,A): rank(T^2) = rank(T) -> rank(FB) <= rank(TA).
+
+2. strict_exact_fc_branch: suppose the interpretation is strict and exact-leading, and
+   rank(FC) = 2. Then rank(TB) = rank(CF) = 2.
+   (Inputs: the AstraC3 result strict_square_f_rank (rank F^2 >= 3) and product_rank_two.)
+
+3. strict_exact_fc_ta_branch: in addition suppose rank(TA) = 3. Then rank(T^2) = 2, that is,
+   ker T is contained in im T.
+   (rank(TA) = 3 gives im T = im B, so rank(T^2) = rank(TB) = 2.)
+
+4. strict_exact_ta_branch: suppose the interpretation is strict and exact-leading,
+   rank(TA) = 2, and rank(T^2) = 3. Then rank(FB) = rank(AT) = 2.
+
+5. strict_exact_refined (summary). Assume the interpretation is strict and exact-leading.
+   Then the signature is 33333 and at least one of these holds:
+     (i)  rank FC = rank TB = rank CF = 2, and rank TA = 3 implies rank T^2 = 2;
+     (ii) rank TA = 2, and rank T^2 = 3 implies rank FB = rank AT = 2.
+   This refines AstraC3.strict_exact_rank_two. Result.lean is unchanged and remainingFamily
+   is not restated.
+
+HAND DERIVATION (NOT in Lean; checked only by me). Subbranch rank FC = 2, rank TA = 3.
+Notation: k_X = ker X, W = im T = im B.
+  - B is injective on W, and V = W + k_B as a direct sum.
+  - k_A = k_T. This holds because rank TA = 3 forces ker(TA) = ker A, and ker(BT) = ker T.
+  - k_B is contained in im F, because rank BF = 2.
+  - k_T is contained in W (this is Lean item 3), and k_T is F-invariant (from FA = AF).
+  - rank AT = rank FB = 2, hence k_F is contained in W.
+  - rank CF = 2 gives k_C contained in im F. TC = CT makes k_C T-invariant.
+  Case (a), k_T = k_F =: L. Then L is invariant under all five digits. F, T and A kill L.
+  B and C act on L invertibly (B L = L, C L = L). On V/L the induced F and A are invertible.
+  The induced T, B and C each have rank 2. In this case neither existing reduction applies:
+    - AstraC3.quotient_four needs the quotient B to be injective.
+    - endpoint_four_local needs B or C injective on the stable level, which is all of V/L.
+  The obstruction is this exact configuration: regular F and A, singular B and C, on a
+  3-dimensional quotient.
+  A test of one special ansatz (F and A equal to the identity on the quotient, T, B and C a
+  common rank-2 projection Y, everything lower-triangular across L) gave a contradiction.
+  Exact TA = BT forces beta = 1, and TC = CT forces gamma = 0. That contradicts C L = L.
+  The general case (a) was not finished. Inside the quotient, TC = CT and TA = BT force C and
+  A to act on ker(T-bar) by the scalars gamma and beta, and B-bar kills ker(T-bar).
+  Case (b), k_T contained in im F with k_T != k_F. Not analysed.
+
+WHAT BLOCKS A FULL EXCLUSION.
+  - Branch (ii), rank TA = 2: no tool gives rank T^2 >= 3. The report's T^2 order relaxations
+    were satisfiable at bounds 16,384 and 32,768. The leading algebra alone does not exclude
+    branch (ii): the existing diagonal example (lanes/astra/C-dim4) is exact, 33333, with
+    rank FC = rank TA = 2, rank T^2 = 3 and rank FB = 2. It has no strict rule, so any
+    exclusion must use the strict gap and not just the leading blocks.
+  - Branch (i) with rank TA = 3 (only case (a) analysed): this reduces to the quotient
+    configuration above.
+    A route to try: on V/L, run the F,A-regular trace argument
+    (weighted_power_trace / translation_unipotent use F and A, not B). This would need a
+    radix_translation variant built from F and A rather than F and B. No such variant
+    exists in the codebase.
+
+NEXT STEPS (precise).
+  (1) Prove in Lean that rank TA = 3 together with rank FC = 2 implies k_F is contained in W.
+      Hand proof above.
+  (2) Close case (a): extend V/L as in quotient_four using z*P. Then prove four-difference
+      vanishing from regular F and A, i.e. an F,A-version of radix_translation.
+  (3) Case (b).
+  (4) Branch (ii) needs a T^2 rank certificate. The analogue of SquareF failed at the
+      searched bounds, so this is the stronger open item.
+
+Files:
+  lean/LogicUnity/Lanes/OpusC13/CrossRank.lean
+  lanes/opus/C-residual4/REPORT.txt, build.log
