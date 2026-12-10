@@ -209,8 +209,60 @@ def named_terms_check():
     }
 
 
+# ---- placement (MarkerRange.lean: Wf, WfF, Kids, Top4) ---------------------------------------
+import functools
+
+
+@functools.lru_cache(maxsize=None)
+def terms(kind, n):
+    """All terms with n rows: 'wf' (items below the roots), 'wff' (limit forest), 'kids'
+    (children only: the items of a root or of a marker), 'top' (whole pattern)."""
+    if n == 0:
+        return (NIL,)
+    out = []
+    for a in range(n):
+        b = n - 1 - a
+        if kind == "wf":
+            out += [("child", i, k) for i in terms("wf", a) for k in terms("wf", b)]
+            out += [("unit", i, l) for i in terms("wf", a) for l in terms("wff", b)]
+        elif kind == "wff":
+            out += [("child", l, k) for l in terms("wff", a) for k in terms("wf", b)]
+            out += [("tr", l, k) for l in terms("wff", a) for k in terms("kids", b)]
+        elif kind == "kids":
+            out += [("child", i, k) for i in terms("kids", a) for k in terms("wf", b)]
+        else:
+            out += [("child", i, k) for i in terms("top", a) for k in terms("kids", b)]
+    return tuple(out)
+
+
+def all_sequences(n):
+    """All sequences of exactly n rows N, C, T (no K rows) that parse."""
+    level = [()]
+    for _ in range(n):
+        level = [s + (r,) for s in level for r in L4.options(len(s) + 3)
+                 if r[0] != "K" and L4.parse(s + (r,)) is not None]
+    return level
+
+
+def placement_facts(max_rows=7):
+    """Top4 terms with n rows <-> sequences of n rows that parse, one to one."""
+    out = []
+    for n in range(max_rows + 1):
+        tops = terms("top", n)
+        seqs = all_sequences(n)
+        back = sum(1 for t in tops
+                   if L4.parse(pattern_of(t)) is not None and term_of(pattern_of(t)) == t)
+        fwd = set(term_of(q) for q in seqs)
+        out.append({"rows": n, "Top4 terms": len(tops), "sequences that parse": len(seqs),
+                    "Top4 terms whose pattern parses back to them": back,
+                    "terms of sequences": len(fwd),
+                    "every term of a sequence is Top4": fwd <= set(tops)})
+    return out
+
+
 if __name__ == "__main__":
     out, bad = facts(int(sys.argv[1]) if len(sys.argv) > 1 else 9)
     json.dump({"what": "the rules of RankFour.lean against Qi's operations", "check": out,
                "first failures": {k: [list(r) for r in s] for k, s in bad.items()},
-               "named terms": named_terms_check()}, sys.stdout, indent=1)
+               "named terms": named_terms_check(), "placement": placement_facts()},
+              sys.stdout, indent=1)

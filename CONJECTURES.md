@@ -175,6 +175,23 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K25** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R31). *The range
+of marker forests* (`TrackA/MarkerRange.lean`): `marker_forest` (markers with children
+spell any count), `wf_surjective`, `top4_surjective`, `rank4_range`:
+(∃ x, Top4 x ∧ HasRankU4 x α) ↔ α < Γ₀.
+
+**LU-A-K24** — KERNEL-CHECKED, 2026-12-10 (A-R31). *Upper bound for marker forests*
+(`TrackA/MarkerBound.lean`): `t4_lt_gamma`, `rank4_lt_gamma`, `rank4_sup`; ingredients
+`SS`, `Hier_SS_le`, `diag_bound_ord`, `MH_le_of_le`, `MH_SS_le`, `gamma_bound`.
+
+**LU-A-D18** — DEFINITION, 2026-12-10 (A-R31). *Placement for marker forests*: `Top4`,
+`Kids` (children only: items of a root or of a marker), `Wf`, `WfF`. EXECUTED: `Top4`
+terms with n rows ↔ sequences of n rows N, C, T that parse, one to one for n ≤ 7 (4,270).
+
+**LU-A-C10, status 2026-12-10 (A-R31):** PROVED on terms — rank = valuation (LU-A-K22),
+ranks exactly the ordinals below Γ₀ (LU-A-K24, K25). The step from patterns to terms is
+EXECUTED (LU-A-E8, LU-A-D18); raw rows for `U4` are not formalized.
+
 **LU-A-K23** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R30). *Ranks of
 named marker forests* (`TrackA/MarkerValues.lean`): `rank_thetaOmega4` (φ(ω,0)),
 `rank_omegaOmega4` (φ(ω,ω)), `rank_omegaSucc4` (φ(ω+1,0)), `rank_tower` (φ(ω,0),

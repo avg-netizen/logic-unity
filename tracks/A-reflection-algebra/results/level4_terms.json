@@ -11,5 +11,71 @@
   "place4 omegaOmega is the term of ... N(6) N(5)": true,
   "place4 omegaSucc is the term of ... N(6) T(3,4,5) N(5)": true,
   "place4 (gamTerm n) is the term of tower n+1, n <= 3": true
- }
+ },
+ "placement": [
+  {
+   "rows": 0,
+   "Top4 terms": 1,
+   "sequences that parse": 1,
+   "Top4 terms whose pattern parses back to them": 1,
+   "terms of sequences": 1,
+   "every term of a sequence is Top4": true
+  },
+  {
+   "rows": 1,
+   "Top4 terms": 1,
+   "sequences that parse": 1,
+   "Top4 terms whose pattern parses back to them": 1,
+   "terms of sequences": 1,
+   "every term of a sequence is Top4": true
+  },
+  {
+   "rows": 2,
+   "Top4 terms": 2,
+   "sequences that parse": 2,
+   "Top4 terms whose pattern parses back to them": 2,
+   "terms of sequences": 2,
+   "every term of a sequence is Top4": true
+  },
+  {
+   "rows": 3,
+   "Top4 terms": 6,
+   "sequences that parse": 6,
+   "Top4 terms whose pattern parses back to them": 6,
+   "terms of sequences": 6,
+   "every term of a sequence is Top4": true
+  },
+  {
+   "rows": 4,
+   "Top4 terms": 24,
+   "sequences that parse": 24,
+   "Top4 terms whose pattern parses back to them": 24,
+   "terms of sequences": 24,
+   "every term of a sequence is Top4": true
+  },
+  {
+   "rows": 5,
+   "Top4 terms": 115,
+   "sequences that parse": 115,
+   "Top4 terms whose pattern parses back to them": 115,
+   "terms of sequences": 115,
+   "every term of a sequence is Top4": true
+  },
+  {
+   "rows": 6,
+   "Top4 terms": 614,
+   "sequences that parse": 614,
+   "Top4 terms whose pattern parses back to them": 614,
+   "terms of sequences": 614,
+   "every term of a sequence is Top4": true
+  },
+  {
+   "rows": 7,
+   "Top4 terms": 3507,
+   "sequences that parse": 3507,
+   "Top4 terms whose pattern parses back to them": 3507,
+   "terms of sequences": 3507,
+   "every term of a sequence is Top4": true
+  }
+ ]
 }

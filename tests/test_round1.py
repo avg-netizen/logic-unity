@@ -897,3 +897,12 @@ def test_marker_forest_rules_are_qi_operations():
     out, bad = LT4.facts(8)
     assert not bad and not out["failures"]
     assert all(LT4.named_terms_check().values())
+
+
+# ---- Round 31, Track A -----------------------------------------------------------------
+def test_marker_forest_placement_bijection():
+    import level4_terms as LT4
+    for r in LT4.placement_facts(6):
+        assert r["Top4 terms"] == r["sequences that parse"] == r["terms of sequences"]
+        assert r["Top4 terms whose pattern parses back to them"] == r["Top4 terms"]
+        assert r["every term of a sequence is Top4"]

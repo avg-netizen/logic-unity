@@ -1051,3 +1051,22 @@ Not done: the range below Γ₀ (upper bound, surjectivity); pending copies; raw
 `U4`; steering Target A2; Track C.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 68 passed.
+
+## 2026-12-10 — round 38, Track A (Claude Fable 5.2, continuation C0047-8696620b)
+
+Steering file unchanged (02:04). This round: Target A1 item 2 — the range of marker
+forests.
+
+Results (`tracks/A-reflection-algebra/notes/A-R31.md`), Lean, standard axioms, no
+`sorry`:
+- `MarkerBound.lean`: `SS`, `Hier_SS_le`, `Hier_SS_mono`, `diag_bound_ord`, `MH_mono`,
+  `MH_le_of_le`, `MH_SS_le`, `gamma_bound`, `t4_lt_gamma`, `rank4_lt_gamma`, `rank4_sup`.
+- `MarkerRange.lean`: `Wf`/`WfF`/`Kids`/`Top4`, `wf_ok`, `kids_of`, `marker_forest`,
+  `roots_index`, `g_zero`, `lt_veblen_self_of_lt_gam`, `pred_level`, `wf_surjective`,
+  `top4_surjective`, `rank4_range`.
+- EXECUTED: `Top4` terms ↔ parseable sequences, one to one, n ≤ 7 (4,270).
+
+Not done: pending copies and the seven-row Γ₀ pattern; raw rows for `U4`; steering
+Target A2; Track C.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 69 passed.

@@ -418,3 +418,20 @@ Not formalized: terms with marker children and their rank theorem (LU-A-C10, LU-
 
 Not formalized: values below `Γ₀` for every term and surjectivity; pending copies; that
 the rules are Qi's operations (executed, `code/level4_terms.py`).
+
+## Track A status (round A-R31, 2026-12-10): the range of marker forests
+
+`TrackA/MarkerBound.lean`, `TrackA/MarkerRange.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `SS`, `SS_isLeast`, `Hier_SS_le`, `Hier_SS_mono`, `diag_bound_ord` | next common fixed point below level `a + 1`; bounds for its hierarchy |
+| `MH_mono`, `MH_le_of_le`, `MH_SS_le` | `MH (Hier (SS a) c) i t ≤ Hier (SS (a + i)) (c + i) t` |
+| `gamma_bound`, `t4_lt_gamma`, `rank4_lt_gamma`, `rank4_sup` | values and ranks below `Γ₀`; supremum exactly `Γ₀` |
+| `Wf`, `WfF`, `Kids`, `Top4`, `wf_ok` | whole-pattern terms |
+| `kids_of`, `marker_forest`, `roots_index`, `pred_level` | building blocks |
+| `wf_surjective`, `top4_surjective` | every ordinal below `Γ₀` is a value |
+| `rank4_range` | `(∃ x, Top4 x ∧ HasRankU4 x α) ↔ α < Γ₀` |
+
+Not formalized: pending copies (the seven-row pattern conjectured at `Γ₀`); raw rows for
+`U4`; that the rules are Qi's operations (executed).

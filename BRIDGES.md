@@ -435,3 +435,11 @@ over the levels.* That the patterns have these ranks is executed, not proved.
 valuations and are cofinal in Γ₀ (`theorem_J4`, `tower_cofinal`); the link to Qi's
 patterns is executed on 14,767 patterns. The reflection side at these ordinals remains
 the oracle's.
+
+**B5, addendum 2026-12-10 (A-R31).** The application side now has an exact
+proof-theoretic size one level up: the patterns with rows N, C, T in which a transfer
+row may carry children have ranks exactly below Γ₀ (`rank4_range`, on terms). So the
+ladder on this side reads: unit forests φ(2,0) — transfer rows φ(ω,0) — transfer rows
+with children Γ₀, each kernel-checked on terms. Γ₀ itself is conjectured for a
+seven-row pattern with a pending copy (LU-A-C11); on the reflection side it is the
+oracle's four-node pattern.
