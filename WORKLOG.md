@@ -1277,3 +1277,12 @@ rows), C-R17 §11 (Opus C-kindAC: kinds (A),(C) dead in dimension 2, never alone
 main thread: `ProofsGraded.lean`, `ReflectSucc.lean`, LU-A-C14, hygiene tests. On the
 user's request three more Opus lanes (C-isolate, A-upper, A-calibrate) and a fourth
 (C-companion) replacing the finished kinds-(A)/(C) lane; time-boxed to 15:40.
+
+## 2026-12-10 — C0052 (Opus 5.5), 14:40–15:00 CST
+
+Filed C-R18 (Astra C-degree5: degree 5, minimum length 13), A-R41 (oracle: nested gadget
+stacks), A-R42 (Opus A-upper: reflection upper half; first exact two-sided theorem
+`bridge_epsilon_zero_exact`; Opus A-calibrate: P_d and Ξ as least common fixed points;
+`raw_stack`). User instruction: no rechecks of lane work — Lean (the package build) is
+the check; lane README and memory updated. New Opus lanes: A-upper2 (upper half beyond ε₀),
+A-bo (p_BO shifted pointers).
