@@ -175,6 +175,25 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-D9** — DEFINITION, 2026-12-09 (A-R14). *Generator rows.*
+G(x, y, c, d) = (x, y, c, d, i, i+1)/2. Lemma M″ (PROVED from the definitions; EXECUTED
+on 60,241 transient cases): as last row it is replaced by a copy of rows c..d−1 with
+x → c, y → d. On a unit (c = C(x,y), d a limit row over c): d receives a unit whose limit
+forest is a copy of the limit forest c had before d. Qi's (0,1,2,3,4,5)/2 in p_ε₀, p_BO,
+p_init is G(0,1,2,3).
+
+**LU-A-T8** — PROVED by hand (outline for closure), EXECUTED, 2026-12-09 (A-R14).
+*Theorem R′.* For a G-sequence s (WF, GNEST, expansion a unit forest), r(s) = V(X(s)).
+Closure and commutation checked on all 8,196 G-sequences with ≤ 9 rows. Not
+kernel-checked.
+
+**LU-A-T9** — PROVED (on LU-A-T8, Lemma M″, Theorem J); ordinal part KERNEL-CHECKED,
+2026-12-09 (A-R14). *Theorem Φ.* The eight-row pattern
+Φ₂ = N(0) N(3) C(3,4) N(5) G(3,4,5,6) N(6) has r(Φ₂.E(m)) = V(P(2^m)) — ε-towers of
+height 2^m over ω^ω — and r(Φ₂) = φ(2,0). Lean: `phi20_limit`
+(`TrackA/Phi20Limit.lean`): the unit forests P(2^m) have ranks below `veblen 2 0`,
+monotone, with supremum `veblen 2 0`; `J_zero_of_omega_le`: J l 0 = ε_(ω^l) for l ≥ ω.
+
 **LU-A-K8** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R13).
 `target_J_surjective`, `rank_range`: an ordinal is the rank of a unit forest iff it is
 below `veblen 2 0`. With LU-A-K6 this is all of LU-A-T7 on the syntactic type. Also
@@ -229,6 +248,10 @@ landmarks), and the Bachmann–Howard ordinal (first <₂-chain of three) first 
 with critical point at a base cardinal. *Falsifier:* a mixed sequence with all critical
 points at node rows and rank ≥ the Bachmann–Howard ordinal; or a class boundary on the
 application side strictly between Wilken's landmarks with no reflection-side counterpart.
+Status 2026-12-09 (A-R14): the first step is done — "a row that iterates a unit inside
+the limit forest" exists (generator rows), and one limit over it gives exactly φ(2,0)
+(LU-A-T9). Not yet tested above φ(2,0). New observation bearing on the last clause: the
+first five rows of p_init are the same configuration with the base in place of the unit.
 
 **LU-A-Q11** — QUESTION, 2026-12-09 (A-R09).
 The least (or any explicit) pattern of rank φ(2,0).
@@ -242,6 +265,11 @@ third entry and hang sibling copies under one continuation row (LU-A-D8); the pr
 rank of the limit is ε_(ε_(ε₀^ω)) (conditional on a replacement theorem for transfer
 rows), below φ(2,0). Requirement for a pattern of rank φ(2,0): a row whose third entry
 advances to the continuation row created by the previous copy.
+Status 2026-12-09 (A-R14): ANSWERED (explicit pattern; leastness not examined) —
+LU-A-T9: Φ₂ = N(0) N(3) C(3,4) N(5) G(3,4,5,6) N(6), eight rows, rank φ(2,0). The
+requirement above is corrected: the row is a generator row, and what advances under
+repetition is its fourth entry (its own limit row); each copy then contains the earlier
+pairs.
 
 **LU-A-Q9** — QUESTION, 2026-12-09 (A-R08).
 Rank of pointer sequences that are not depth-first, in general. Data: (0,1,0,1) ↦ ω²,

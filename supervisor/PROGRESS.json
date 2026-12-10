@@ -1,7 +1,7 @@
 {
-  "round_id": "C0023-020f48e1",
-  "track": "C",
+  "round_id": "C0024-11104bb4",
+  "track": "A",
   "advance": true,
-  "summary": "Lean 4, standard axioms, no sorry. (1) Theorem N for dimension 3 kernel-checked: sq_sq_ge_sq_dim3 (A^4 >= A^2 for a 4x4 natural matrix with first entry >= 1 and last row (0,0,0,1), by cases on the middle diagonal entries of A^2) and dim3_natural (no natural matrix interpretation of dimension 3 orients all rules weakly and one strictly; certificate 31 -> 283). (2) Two new CONSTRAINTs in every dimension over the reals: theorem_right_col (if D_2 K >= K for K the last column of the right marker, no rule is strict; certificate 27 -> 251) and theorem_left_row (if L D_f >= L and L D_t >= L for L the first row of the left marker, no rule is strict; certificate 47 -> 425). They contain the marker theorems and the last step of the real dimension-2 proof. Question LU-C-Q5: does weak orientation force one of them in real dimension 3. Not done: general pumping lemma LU-C-L5 and characters lemma in Lean.",
-  "checkpoint": "tracks/C-collatz/notes/C-R11.md"
+  "summary": "LU-A-Q11 answered: an explicit eight-row pattern of rank phi(2,0), PHI2 = N(0) N(3) C(3,4) N(5) G(3,4,5,6) N(6) (p_ep plus a generator row and a limit row over the pair). DEFINITION: generator rows G(x,y,c,d) = (x,y,c,d,i,i+1)/2 with Lemma M'': as last row, replaced by a copy of rows c..d-1 with x -> c, y -> d (60,241 transient cases agree with Qi's operations); on a unit this gives the newest limit row a unit whose limit forest is a copy of everything so far. Theorem R' (replacement for generator rows in the middle of a pattern; hand proof on the scheme of Theorem R, closure and commutation checked on all 8,196 sequences of at most 9 rows). The terms of PHI2's fundamental sequence are epsilon-towers of height 2^m over omega^omega. Lean 4 (standard axioms, no sorry): phi20_limit -- the explicit unit forests P(2^m) have ranks below veblen 2 0, monotone, with supremum veblen 2 0; J l 0 = eps_(omega^l) for l >= omega. Observation: Qi's six-entry step-2 row is G(0,1,2,3) and p_init opens with the same configuration at the base. Not kernel-checked: Lemma M'' and Theorem R' (that PHI2.E(m) is P(2^m) under Qi's operations).",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R14.md"
 }

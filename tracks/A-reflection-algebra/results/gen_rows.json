@@ -1,0 +1,61 @@
+{
+ "what": "generator rows (x, y, c, d, i, i+1)/2",
+ "rule as last row (unit forests <= 7 rows)": {
+  "rows tested": 97173,
+  "transient": 60241,
+  "M equals the predicted copy": 60241,
+  "not copyable": 36932
+ },
+ "Theorem R'": {
+  "sequences in the class (<= 9 rows)": 8196,
+  "closed and commuting": 8196,
+  "failures": {}
+ },
+ "GNEST is needed": {
+  "WF sequences violating GNEST (<= 8 rows)": 901,
+  "where X does not commute with the last-row rule": {
+   "continuation": 117,
+   "limit": 117
+  }
+ },
+ "PHI2": {
+  "pattern": "(0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,2,3,4,5)/3 (3,4,5,6)/1 (0,1,2,5,6,7)/3 (3,4,5,6,7,8)/2 (0,1,2,6,8,9)/3",
+  "is a blp": true,
+  "type": "limit",
+  "in the class": false,
+  "terms": [
+   {
+    "m": 0,
+    "E(m) is head + 2^m pairs": true,
+    "in the class": true,
+    "rows after expansion": 5,
+    "expansion is the unit forest P(2^m)": true,
+    "rank": "e_(w^(w))"
+   },
+   {
+    "m": 1,
+    "E(m) is head + 2^m pairs": true,
+    "in the class": true,
+    "rows after expansion": 9,
+    "expansion is the unit forest P(2^m)": true,
+    "rank": "e_(e_(w^(w)))"
+   },
+   {
+    "m": 2,
+    "E(m) is head + 2^m pairs": true,
+    "in the class": true,
+    "rows after expansion": 33,
+    "expansion is the unit forest P(2^m)": true,
+    "rank": "e_(e_(e_(e_(w^(w)))))"
+   },
+   {
+    "m": 3,
+    "E(m) is head + 2^m pairs": true,
+    "in the class": true,
+    "rows after expansion": 513,
+    "expansion is the unit forest P(2^m)": true,
+    "rank": "e_(e_(e_(e_(e_(e_(e_(e_(w^(w)))))))))"
+   }
+  ]
+ }
+}

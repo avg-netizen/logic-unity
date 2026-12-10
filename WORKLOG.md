@@ -567,3 +567,28 @@ Not done: general pumping lemma LU-C-L5 and characters lemma LU-C-L6 in Lean (th
 steering note asks for both); real dimension 3; no Python this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 47 passed.
+
+## 2026-12-09 — round 15, Track A (Claude Fable 5.2, continuation C0024-11104bb4)
+
+Steering file updated 21:01 (reviewed through C-R10 and A-R13; its Track C Lean item was
+done in C-R11). This round: its Target A1, both routes of A-R13 §3.
+
+Results (`tracks/A-reflection-algebra/notes/A-R14.md`):
+
+- DEFINITION: generator rows G(x, y, c, d); Lemma M″ (rule as last row), 60,241
+  transient cases agree with the general implementation.
+- Theorem R′ (replacement for generator rows): hand proof on the scheme of Theorem R;
+  closure and commutation on all 8,196 G-sequences with at most 9 rows.
+- CALIBRATION: Φ₂ = N(0) N(3) C(3,4) N(5) G(3,4,5,6) N(6), eight rows, has rank φ(2,0);
+  terms of its fundamental sequence are ε-towers of height 2^m. LU-A-Q11 answered.
+- Lean, standard axioms, no `sorry` (`Phi20Limit.lean`): `J_zero_eq`,
+  `J_zero_of_omega_le`, `iSup_Lam`, `iSup_P`, `phi20_limit`.
+- Observation: Qi's (0,1,2,3,4,5)/2 is G(0,1,2,3), and the first five rows of p_init are
+  Φ₂'s configuration at the base.
+
+Not done: anything above φ(2,0); Qi's raw operations and Lemma M in Lean (Target A2);
+the R₂ landmarks in Lean (Target A3); real dimension 3 on Track C. A first exploratory
+run of the replacement check found a missing clause in GNEST (the block of the row a
+generator row creates); the condition was corrected before the counts above.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 48 passed.

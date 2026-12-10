@@ -662,3 +662,16 @@ def test_transfer_rows_rule():
     eff = {k: tr.effect(*v) for k, v in tr.EXAMPLES.items()}
     assert eff["p_ep, own triple (3,4,5)"] == ("e_0", "e_w")
     assert eff["rank e_(e_0), crossing triple (3,4,7)"] == ("e_(e_0)", "e_(e_(e_0))")
+
+
+# ---- Round 14, Track A -----------------------------------------------------------------
+def test_generator_rows():
+    import gen_rows as gr
+    res = gr.rule_last_row(6)
+    assert res["transient"] > 5000 and res["M equals the predicted copy"] == res["transient"]
+    facts = gr.theorem_R_prime_facts(8)
+    assert facts["closed and commuting"] > 1000 and not facts["failures"]
+    phi = gr.phi2_facts(2)
+    assert phi["is a blp"] and phi["type"] == "limit" and not phi["in the class"]
+    assert [t["rank"] for t in phi["terms"]] == ["e_(w^(w))", "e_(e_(w^(w)))", "e_(e_(e_(e_(w^(w)))))"]
+    assert all(t["in the class"] and t["expansion is the unit forest P(2^m)"] for t in phi["terms"])

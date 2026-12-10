@@ -196,20 +196,19 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done so far: the rank identified; Theorems O, R, E, J. In Lean: LIN, Theorem O,
-Theorem E, Theorem J with its exact range below φ(2,0), and the level-one bridge joined
-with the verified R₁ package — [notes/A-R13.md](notes/A-R13.md).)
+(Done so far: the rank identified; Theorems O, R, E, J, R′, Φ. In Lean: LIN, Theorem O,
+Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge, and the
+supremum of Φ₂'s fundamental sequence — [notes/A-R14.md](notes/A-R14.md).)
 
-1. **Qi's completion step** on a transfer row that is not last: the rule, then a
-   replacement theorem for transfer rows. This decides the rank of a limit over a
-   transfer row (predicted ε_(ε_(ε₀^ω)) in the first case).
-2. **A row whose third entry advances** (A-R13 §3): a continuation row over a block
-   containing a transfer row; and the six-entry rows of step 2 in p_ε₀, p_BO read with
-   the two rules now known. Target: a pattern of rank φ(2,0), then the fourth constructor
-   of the Lean type.
-3. **The level-two statement in the form of `bridge_level1`**; first case the pattern
-   a <₁ b <₂ c against p_ep.
-4. **Lean: Lemma M** (Qi's patterns and operations as definitions); Theorem R.
+1. **Above φ(2,0)**: the class "unit forests + generator rows + limits over a pair", its
+   valuation (a unit whose limit forest refers to itself), and its range — towards
+   φ(ω,0) and Γ₀ (LU-A-C5). Then the fourth constructor of the Lean type.
+2. **Lean: Qi's raw operations** (ap, Copied, M, E) and Lemmas M, M′, M″; then Theorems
+   R and R′ — the remaining hand-proved links under Theorems J and Φ.
+3. **The relocated base** (A-R14 §4): rows (0,1,y,j,j+1)/2 and their completion; what
+   the first five rows of p_init do; p_BO.
+4. **The level-two statement in the form of `bridge_level1`**; first case the pattern
+   a <₁ b <₂ c against p_ep; then Φ₂ against Wilken's φ(2,0)·ω².
 5. LU-A-Q9, LU-A-Q10 upper bound; D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q.
 
 ## What would end the track

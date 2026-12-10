@@ -135,3 +135,16 @@ Theorem J is thereby complete in Lean on the syntactic type. Still outside: Lemm
 | `theorem_left_row` | same | any dimension, reals: L·D_f ≥ L and L·D_t ≥ L (L first row of D_◁) ⇒ no strict rule |
 
 Not formalized: the general pumping lemma (all d), the characters lemma.
+
+## Track A status (round A-R14, 2026-12-09): φ(2,0) as a limit of unit forests
+
+| Lean name | File | Statement |
+|---|---|---|
+| `J_zero_eq`, `J_zero_of_omega_le` | `TrackA/Phi20Limit.lean` | `2 ≤ l → J l 0 = J l (ε_ 0)`; `ω ≤ l → J l 0 = ε_ (ω ^ l)` |
+| `Lam`, `P` | same | limit forests built by "add a limit row carrying a unit with a copy of everything so far"; the unit forest with that limit forest |
+| `iSup_Lam`, `iSup_P` | same | both suprema equal `veblen 2 0` |
+| `phi20_limit` | same | `P (2^m)` has rank `t (P (2^m))` < `veblen 2 0`, monotone, supremum `veblen 2 0` |
+
+`P (2^m)` is the expansion of the m-th term of the fundamental sequence of the pattern Φ₂
+(notes A-R14). That identification — Lemma M″ and Theorem R′ — is by hand and by
+execution, outside Lean.

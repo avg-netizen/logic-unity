@@ -242,3 +242,15 @@ is the local form of "the orbit embeds a string in a later one": the two certifi
 47 → 425 and 27 → 251 each grow the string by a block next to one marker. For Track B's
 calibration vocabulary: the obstruction is a property of the boundary vectors K and L
 under single-symbol insertion, not of the dimension.
+
+**B5, addendum 2026-12-09 (A-R14).** The application side now has an explicit pattern at
+the landmark: Φ₂, of rank φ(2,0), is p_ep plus two rows — a generator row, which gives
+the newest limit row a unit containing a copy of everything the unit had, and a limit row
+over that. On the ordinal side this is λ ↦ λ + ω^(J_λ(0)) iterated ω times: the index of
+the hierarchy is fed its own value. The reflection-side event at the next landmark
+(φ(2,0)·ω², a second <₂-successor) is not matched yet; what the bridge can now say is
+which *operation* marks the boundary — self-application of a unit — and that Qi's p_init
+opens with the same operation applied to the base. For B2 (finite analogue): the step
+from "iterate" (limit rows over a continuation row, level J_λ) to "iterate with index =
+own value" is a diagonalization over the iteration hierarchy, the shape a finite
+reflection rank would have to reproduce at its own first closure point.
