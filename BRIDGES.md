@@ -506,3 +506,13 @@ cannot prove termination of the Collatz system even for one rule (LU-C-T16). The
 turns on a statement of Track-B flavour: under a strict rule the value of a binary word
 is a low-degree polynomial in its bits, and a moment-balanced family of orbit segments
 refutes that. "Collatz orbits are not low-degree in the bits" is the certificate.
+
+**B2-adjacent, addendum 2026-12-10 (C-R17).** The certificate side of C-R16 is a
+statement about Collatz orbits alone: for D = 1, …, 4 there are positive integer
+combinations of first-return pairs (a, b) of same-length numbers whose bit moments up to
+degree D agree at both ends (lengths 3, 6, 8, 10; none shorter). Through the Lean engine
+each such family refutes every interpretation, of any dimension, of bit degree ≤ D. In
+Track-B terms: matrix interpretations of bounded bit degree are refuted by a
+"pseudorandomness of bits along orbits" certificate whose size grows with the degree
+(93 pairs at D = 3, 386 at D = 4, weights of 16 and 81 digits). Whether every degree has
+one (LU-C-C3) is a statement about the Collatz map that does not mention matrices.
