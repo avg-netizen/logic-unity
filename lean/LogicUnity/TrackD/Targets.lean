@@ -95,7 +95,13 @@ theorem associative_cyclic_table_is_add {N : ℕ} (hpos : 0 < N) (hN : 2 ≤ N)
 
 /-- **Target `LU-D-Q1a` (Two-sided self-distributivity):** Test whether any seeded
 table of size `N ≥ 4` with `a * 0 = a` can be *both* left and right
-self-distributive (expected: collapse / impossibility for `N ≥ 4`). -/
+self-distributive (expected: collapse / impossibility for `N ≥ 4`).
+
+STATUS (D-R01): proved — `ProofsSeeded.target_twoSidedLD_impossible` — but the statement
+does not test two-sidedness: left distributivity with `a * 0 = a` already forces
+idempotence (`ld_rightId_impossible`, `N ≥ 2`). The Laver tables have `a * 0 = 0`, not
+`a * 0 = a`. The statement without the identity hypothesis is `ProofsSeeded.no_two_sided`
+(`N ≥ 2`): right distributivity alone leaves the single table `a * b = a + 1`. -/
 def Target_TwoSidedLD_Impossible : Prop :=
   ∀ (N : ℕ) (hpos : 0 < N), 4 ≤ N →
     ∀ T : SeededTable N hpos,
@@ -104,7 +110,11 @@ def Target_TwoSidedLD_Impossible : Prop :=
 
 /-- **Target `LU-D-Q1b` (Medial / entropic seeded tables):** Test whether every
 medial seeded table with right identity `0` collapses to a flat abelian/affine
-operation (no super-linear period growth). -/
+operation (no super-linear period growth).
+
+STATUS (D-R01): proved — `ProofsSeeded.target_medial_flat`. Without the identity a medial
+seeded table is determined by its column `0` (`medial_determined`) and need not be
+addition. -/
 def Target_Medial_Flat : Prop :=
   ∀ (N : ℕ) (hpos : 0 < N), 2 ≤ N →
     ∀ T : SeededTable N hpos,

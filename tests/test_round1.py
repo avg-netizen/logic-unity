@@ -4,7 +4,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for sub in ("A-reflection-algebra", "B-finite-reflection", "C-collatz"):
+for sub in ("A-reflection-algebra", "B-finite-reflection", "C-collatz", "D-equational-reflection"):
     sys.path.insert(0, os.path.join(ROOT, "tracks", sub, "code"))
 
 import laver                      # noqa: E402
@@ -675,3 +675,15 @@ def test_generator_rows():
     assert phi["is a blp"] and phi["type"] == "limit" and not phi["in the class"]
     assert [t["rank"] for t in phi["terms"]] == ["e_(w^(w))", "e_(e_(w^(w)))", "e_(e_(e_(e_(w^(w)))))"]
     assert all(t["in the class"] and t["expansion is the unit forest P(2^m)"] for t in phi["terms"])
+
+
+# ---- Round 1, Track D -------------------------------------------------------------------
+def test_seeded_census():
+    import seeded_census as sc
+    rows = {r["N"]: r for r in sc.census(8, 6)}
+    assert [rows[n]["LD tables"] for n in range(1, 9)] == [1, 1, 0, 1, 0, 0, 0, 1]
+    assert all(rows[n]["LD flat"] == 0 for n in range(2, 9))
+    assert all(rows[n]["RD tables"] == 1 and rows[n]["RD table is a*b = a+1"] for n in range(1, 9))
+    assert [rows[n]["medial tables"] for n in range(1, 7)] == [1, 2, 3, 6, 5, 11]
+    assert all(rows[n]["medial tables"] == rows[n]["medial tables (solver)"] for n in range(1, 7))
+    assert all(rows[n]["medial with right identity"] == 1 for n in range(1, 7))

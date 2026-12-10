@@ -617,3 +617,33 @@ well-order a self-similarity needs); P vs NP and Collatz need a measure of descr
 cost at height ω. A single "calculus" covering all three would have to be two-parameter:
 (height, cost). *Falsifier:* a height-only invariant that bounds proof size, or a
 cost-only invariant that recovers a proof-theoretic ordinal.
+
+
+## Track D — equational reflection (opened 2026-12-09 by the user; programme in tracks/D-equational-reflection/PROGRAMME.md)
+
+Questions LU-D-Q1, Q2, Q3 and the candidate definition LU-D-D1 are stated in the
+programme. Baseline constraints D-C1, D-C2 are in `lean/LogicUnity/TrackD/Targets.lean`.
+
+**LU-D-K1** — KERNEL-CHECKED (Lean 4; axioms propext, Quot.sound), 2026-12-09 (D-R01).
+*Right self-distributivity is flat.* A seeded table on Z_N (a * 1 = a + 1) satisfying the
+right law is a * b = a + 1 (`rd_seeded_eq_succ`). Hence no seeded table with N ≥ 2 is
+two-sided self-distributive (`no_two_sided`).
+
+**LU-D-K2** — KERNEL-CHECKED, 2026-12-09 (D-R01). *The medial law.* With a right identity
+a medial seeded table is addition (`target_medial_flat`). Without it, the table is
+determined by its column 0 (`medial_determined`). EXECUTED: N, 6 and 11 medial tables at
+prime N ≤ 7, N = 4, N = 6; the 2 and 5 extra ones are not flat.
+
+**LU-D-D2** — DEFINITION, 2026-12-09 (D-R01). *Flat seeded table*: (a + 1) * b = a * b + 1.
+KERNEL-CHECKED: the right, associative-with-identity and medial-with-identity classes are
+flat; no left self-distributive seeded table with N ≥ 2 is flat (`ld_not_flat`); Laver
+tables A₁, A₂ as witnesses.
+
+**LU-D-K3** — KERNEL-CHECKED, 2026-12-09 (D-R01). *Target audit.*
+`Target_TwoSidedLD_Impossible` holds, but its hypothesis a * 0 = a alone contradicts the
+left law for N ≥ 2 (`ld_rightId_impossible`); the Laver tables have a * 0 = 0.
+
+**LU-D-Q4** — QUESTION, 2026-12-09 (D-R01). Is there a law, not a consequence of left
+self-distributivity, with non-flat one-generator seeded tables for infinitely many N?
+First cases: k-ary left self-distributivity; the left law twisted by an automorphism.
+Status of LU-D-Q1 after D-R01: among right, two-sided, associative and medial laws, none.

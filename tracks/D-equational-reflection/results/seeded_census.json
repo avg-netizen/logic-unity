@@ -1,0 +1,95 @@
+{
+ "what": "seeded tables on Z_N under LD, RD and the medial law",
+ "census": [
+  {
+   "N": 1,
+   "LD tables": 1,
+   "LD flat": 1,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true,
+   "medial tables": 1,
+   "medial flat": 1,
+   "medial affine": 1,
+   "medial with right identity": 1,
+   "medial tables (solver)": 1
+  },
+  {
+   "N": 2,
+   "LD tables": 1,
+   "LD flat": 0,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true,
+   "medial tables": 2,
+   "medial flat": 2,
+   "medial affine": 2,
+   "medial with right identity": 1,
+   "medial tables (solver)": 2
+  },
+  {
+   "N": 3,
+   "LD tables": 0,
+   "LD flat": 0,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true,
+   "medial tables": 3,
+   "medial flat": 3,
+   "medial affine": 3,
+   "medial with right identity": 1,
+   "medial tables (solver)": 3
+  },
+  {
+   "N": 4,
+   "LD tables": 1,
+   "LD flat": 0,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true,
+   "medial tables": 6,
+   "medial flat": 4,
+   "medial affine": 4,
+   "medial with right identity": 1,
+   "medial tables (solver)": 6
+  },
+  {
+   "N": 5,
+   "LD tables": 0,
+   "LD flat": 0,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true,
+   "medial tables": 5,
+   "medial flat": 5,
+   "medial affine": 5,
+   "medial with right identity": 1,
+   "medial tables (solver)": 5
+  },
+  {
+   "N": 6,
+   "LD tables": 0,
+   "LD flat": 0,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true,
+   "medial tables": 11,
+   "medial flat": 6,
+   "medial affine": 6,
+   "medial with right identity": 1,
+   "medial tables (solver)": 11
+  },
+  {
+   "N": 7,
+   "LD tables": 0,
+   "LD flat": 0,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true,
+   "medial tables": 7,
+   "medial flat": 7,
+   "medial affine": 7,
+   "medial with right identity": 1
+  },
+  {
+   "N": 8,
+   "LD tables": 1,
+   "LD flat": 0,
+   "RD tables": 1,
+   "RD table is a*b = a+1": true
+  }
+ ]
+}

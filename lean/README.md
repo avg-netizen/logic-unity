@@ -148,3 +148,22 @@ Not formalized: the general pumping lemma (all d), the characters lemma.
 `P (2^m)` is the expansion of the m-th term of the fundamental sequence of the pattern Φ₂
 (notes A-R14). That identification — Lemma M″ and Theorem R′ — is by hand and by
 execution, outside Lean.
+
+## Track D status (round D-R01, 2026-12-09): seeded tables under neighbouring laws
+
+`TrackD/Targets.lean` is the supervisor's file (definitions, two baseline constraints,
+targets). `TrackD/ProofsSeeded.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `rd_seeded_eq_succ` | a right self-distributive seeded table is `a * b = a + 1` |
+| `no_two_sided` | `N ≥ 2`: no seeded table is left and right self-distributive |
+| `ld_rightId_impossible` | `N ≥ 2`: left self-distributivity + `a * 0 = a` is impossible |
+| `target_twoSidedLD_impossible` | the supervisor's target (true for the reason above) |
+| `target_medial_flat` | medial + right identity ⇒ addition mod N |
+| `medial_column_zero`, `medial_determined` | a medial seeded table is determined by its column 0 |
+| `IsFlat`, `flat_of_rd`, `flat_of_medial_rightId`, `flat_of_assoc_rightId` | `(a+1) * b = a * b + 1` holds in the three neighbouring classes |
+| `ld_not_flat` | `N ≥ 2`: no left self-distributive seeded table is flat |
+| `laver2_ld`, `laver4_ld`, `laver4_not_flat` | the Laver tables A₁, A₂ as witnesses |
+
+Axioms: `propext`, `Quot.sound` (no choice).

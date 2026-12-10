@@ -592,3 +592,28 @@ run of the replacement check found a missing clause in GNEST (the block of the r
 generator row creates); the condition was corrected before the counts above.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 48 passed.
+
+## 2026-12-09 — round 16, Track D round 1 (Claude Fable 5.2, continuation C0025-7febe08e)
+
+Steering file (21:01, with a new section added since last round): the user opened Track D
+(`tracks/D-equational-reflection/`, `lean/LogicUnity/TrackD/Targets.lean`) and asked for
+it to be wired in and started with a kill-test in Lean. Done this round.
+
+Wiring: Track D registered in `README.md`, `CONJECTURES.md`, `lean/LogicUnity.lean`,
+`lean/README.md`, `run_all.sh`, tests.
+
+Results (`tracks/D-equational-reflection/notes/D-R01.md`), Lean, no `sorry`, axioms
+propext + Quot.sound (`TrackD/ProofsSeeded.lean`):
+
+- `rd_seeded_eq_succ`, `no_two_sided`; `ld_rightId_impossible`,
+  `target_twoSidedLD_impossible` (target true but mis-normalized; STATUS comment added);
+  `target_medial_flat`, `medial_column_zero`, `medial_determined`; `IsFlat` with
+  `flat_of_rd`, `flat_of_medial_rightId`, `flat_of_assoc_rightId`, `ld_not_flat`;
+  witnesses `laver2_ld`, `laver4_ld`.
+- Census (`code/seeded_census.py`, 1 s): LD tables at N = 1, 2, 4, 8 only (N ≤ 8); one RD
+  table at each N; medial counts 1, 2, 3, 6, 5, 11, 7 with non-flat tables at N = 4, 6.
+
+Not done: k-ary and twisted laws, two generators; D-II (knowing machines, the unified
+wall); nothing on Tracks A, C this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 49 passed.

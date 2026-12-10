@@ -254,3 +254,10 @@ opens with the same operation applied to the base. For B2 (finite analogue): the
 from "iterate" (limit rows over a continuation row, level J_λ) to "iterate with index =
 own value" is a diagonalization over the iteration hierarchy, the shape a finite
 reflection rank would have to reproduce at its own first closure point.
+
+**B5, addendum 2026-12-09 (D-R01, Track D).** A first algebraic reading of why the left
+law carries the bridge and its neighbours do not: with the seed a * 1 = a + 1, every
+neighbouring law tested makes left translation commute with the generator (the table is
+a + h(b)), and the left law never does. In Track A's terms, a flat table has one row up
+to translation — there are no distinct critical points for rows to have, so nothing for a
+pattern of embeddings to record.
