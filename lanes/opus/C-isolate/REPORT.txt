@@ -1,0 +1,172 @@
+Lane OpusC4 / C-isolate — report (2026-12-10, ~15:00 CST)
+=========================================================
+
+Goal: LU-C-C5 (isolating a live kind-(B) state) and, through it, upper triangular
+dimension 4.
+
+OUTCOME IN ONE PARAGRAPH. LU-C-C5 as stated is REFUTED by an exact, kernel-checked
+dimension-3 example. In it states 1 and 2 are both live and both of kind (B). Isolating
+state 1 breaks rule t0 at entry (0,2), because state 1 feeds the live state 2. Isolating
+state 2 keeps weak orientation (exact check). New results, all PROVED:
+(i) In any dimension, a strict rule in dimension n+1 forces every intermediate state to be
+    live (after normalizing the markers), provided dimension n has no strict rule. In
+    dimension 4 this holds unconditionally, triangular or not (`dim4_all_live`). So in
+    dimension 4 trimming is never needed. It also follows that state 1 of kind (B) has
+    f_1 <= 1 under strictness.
+(ii) In dimension 4, an isolation that keeps weak orientation has every top-right gap equal
+    to 0. So the "keeps the strict gap" half of C5 is never independent of its conclusion.
+    The usable split is (W) isolation keeps weak orientation, plus (S) no top-right gap
+    shrinks. Either one state with (W)+(S), or (W)+(S) for every live kind-(B) state, closes
+    triangular dimension 4, given that kinds (A) and (C) are dead (the other lane's target).
+Not proved: (W) or (S) for any state. Searches (about 1,400 feasible targeted runs, d = 3
+and 4) found no failure of isolation of the HIGHEST intermediate state, while lower
+kind-(B) states failed often. This gives the replacement conjecture LU-C-C5'.
+
+PROVED (Lean)
+-------------
+Files (new): lean/LogicUnity/Lanes/OpusC4/{Isolate,DeadState,Counterexample}.lean,
+namespace LogicUnity.Lanes.OpusC4.
+`lake build LogicUnity.Lanes.OpusC4.Isolate LogicUnity.Lanes.OpusC4.DeadState
+LogicUnity.Lanes.OpusC4.Counterexample` succeeds. No sorry, no native_decide. Every
+#print axioms gives [propext, Classical.choice, Quot.sound].
+
+Isolate.lean
+1. isolate (I : MatrixInterp d) (m) (hml : m ≠ Fin.last d) : MatrixInterp d
+   — mat σ a b = if a = m ∨ b = m then 0 else I.mat σ a b. Lemmas isolate_mat, isolate_col,
+   isolate_first (m ≠ 0), isolate_triangular.
+2. no_strict_of_isolate {n} (hprev : NoStrict n) (I : MatrixInterp (n+1)) (m) (hm0) (hml)
+     (h00 : ∀ σ, 1 ≤ I.mat σ 0 0) (hw : (isolate I m hml).WeaklyOrients) (r)
+     (hs : (isolate I m hml).StrictlyOrients r) : False
+   dim4_no_strict_of_isolate: the same with NoStrict 3 (TrackC.noStrict_three).
+3. trimRC_first: 1 ≤ (trimRC I _).mat σ 0 0 under strictness (factored out of
+   OpusC.equalize_dead).
+4. IsolationHolds I r hs i hil : Prop. This is LU-C-C5 for one state: after normMarkers and
+   trimRC, isolating i keeps weak orientation and the strict rule r.
+   triangular_dim4_of_isolation (I : MatrixInterp 4) (hT) (h00) (hw)
+     (hAC : ∀ i, t_ii ≠ f_ii → t_ii ≠ 0 → ¬Reach (normMarkers I) i ∨ ¬CoReach (normMarkers I) i)
+     (hB : ∀ r hs i hil, t_ii ≠ f_ii → t_ii = 0 → Reach .. i → CoReach .. i → IsolationHolds I r hs i hil) :
+     ∀ r, ¬ I.StrictlyOrients r.
+   (By OpusC.unequal_diag_cases: t_ii ≠ f_ii with t_ii ≠ 0 means kinds (A)/(C); with
+   t_ii = 0 it means kind (B), by OpusC2.kindB_of_t_zero.)
+
+DeadState.lean
+5. no_strict_of_dead_state {n} (hprev : NoStrict n) (I : MatrixInterp (n+1)) (h00) (hw)
+     (m) (hm0 : m ≠ 0) (hml : m ≠ last) (hdead : ¬ Reach I m ∨ ¬ CoReach I m) :
+     ∀ r, ¬ I.StrictlyOrients r.
+   No triangularity is needed. Proof: in OpusC.trimRC the dead state gets a zero row
+   (unreachable) or a zero column (not co-reachable, via coReach_mono_trimR). Then
+   TrackC.no_strict_of_isolated_row/col applies.
+   no_strict_of_dead_state' is the same with Reach/CoReach of normMarkers I.
+6. dim4_all_live (I : MatrixInterp 4) (h00) (hw) (hs : I.StrictlyOrients r) (m) (hm0) (hml) :
+     Reach (normMarkers I) m ∧ CoReach (normMarkers I) m.
+   Under strictness, all three intermediate states are live in dimension 4, for any
+   interpretation.
+7. dim4_kindB_one_le (I : MatrixInterp 4) (hT) (h00) (hw) (hs) (t_11 = 1_11 = 2_11 = 0) :
+     I.mat .f 1 1 ≤ 1.   (6 + OpusC2.kindB_first_unreachable)
+8. dim4_isolated_corner_eq (J : MatrixInterp 4) (h00) (m) (hm0) (hml)
+     (hw : (isolate J m hml).WeaklyOrients) (r) :
+     (isolate J m hml).eval r.lhs 0 last = (isolate J m hml).eval r.rhs 0 last.
+   So if an interpretation is strict and (W) holds for some state, the whole strict gap
+   passes through that state.
+9. dim4_no_strict_of_WS (I : MatrixInterp 4) (h00) (i) (hi0) (hil)
+     (hW : (isolate (normMarkers I) i hil).WeaklyOrients)
+     (hS : ∀ r, gap_I(r)(0,last) ≤ gap_{isolate}(r)(0,last)) : ∀ r, ¬ I.StrictlyOrients r.
+   Any interpretation, no triangularity.
+10. triangular_dim4_of_WS: upper triangular, h00, hw, hAC as in 4, plus (W) and (S) for every
+    live state with t_ii ≠ f_ii, t_ii = 0 ⇒ no strict rule. No trimming is needed (by 6).
+11. triangular_dim4_of_someWS: the same with "if some unequal state is live, then SOME
+    intermediate state i (any kind) satisfies (W) and (S)". This is the form that survives
+    the counterexample below.
+
+Counterexample.lean (REFUTED, kernel-checked)
+12. cxEx : MatrixInterp 3, with matrices (rows):
+      0 = [[1,4,0,0],[0,2,1,0],[0,0,0,0],[0,0,0,1]]
+      1 = 2 = t = [[1,4,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,1]]
+      f = identity
+      ◁ = [[1,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,1]]
+      ▷ = [[1,0,0,0],[0,0,0,4],[0,0,0,4],[0,0,0,1]]
+    cxEx_triangular, cxEx_first (all first entries 1), cxEx_kindB (states 1 and 2:
+    t = 1 = 2 = 0, f = 1), cxEx_weak (WeaklyOrients), cxEx_one_live / cxEx_two_live (entered
+    by t from 0, left by ▷ to 3), and
+    cxEx_isolate_one_fails : ¬ (isolate cxEx 1 _).WeaklyOrients.
+    The markers are already normalized and every state is live, so normMarkers and trimRC
+    change nothing. This refutes LU-C-C5 as stated.
+    Mechanism: at (0,2), t0 has lhs (t·0)(0,2) = t(0,1)·0(1,2) = 4·1 and rhs
+    (1·t)(0,2) = 1(0,0)·t(0,2) = 4, a gap of 0. Isolating 1 removes the lhs path 0 →t→ 1 →0→ 2,
+    giving a gap of -4. l0 fails the same way. The example has nonzero gaps only at t0 (0,1)
+    = 8, l0 (0,1) = 8 and l1 (0,2) = 4. Every (0,3) gap is 0, so the example is not strict.
+
+EXECUTED (exact rationals)
+--------------------------
+ex_refute_C5.py: the same example in Fractions. It checks triangularity, bottom row, first
+entries, marker normalization, kind (B) at states 1 and 2, weak orientation and liveness.
+Isolating 1 gives violations t0 (0,2) = -4 and l0 (0,2) = -4. Isolating 2 gives NO
+violations.
+
+EXECUTED (search, floating point; not evidence of absence)
+----------------------------------------------------------
+altlp.py and blocklp.py search by alternating LP. Fix the diagonals and the middle
+entries. Then every rule entry is affine in row 0 given column L, and affine in column L
+given row 0, so each half-step is an exact LP (HiGHS). The objective minimizes a gap of
+the isolated interpretation. check.py / check2.py trim the dead states (as trimRC) and
+re-check. Results:
+- With no liveness forced, every violation found sat in a dead row or column and vanished
+  after trimming. Feasible blocklp runs had only i live.
+- With all intermediate states forced live:
+  - d = 3, isolating i = 1: one violation (the source of cxEx, seed 53) in about 400
+    feasible runs.
+  - d = 3, isolating i = 2 (the highest intermediate state): 0 violations in about 450
+    feasible runs (big_*, big2_*, st_*).
+  - d = 4, with all middle states of kind (B) or equal and sparse integer middle entries
+    (STRUCT): 0 violations in 85 feasible runs (i = 1, 2, 3).
+  Feasibility rates are low (2-10%), so coverage is thin, especially in d = 4.
+- chain_d4.py (d = 4, all three states of kind (B) and live, chain 0(1,2) = 1, 0(2,3) in
+  {0,1}): 150 feasible weakly orienting examples. Isolation failed for state 1 alone in 53,
+  for state 2 alone in 19, and never for state 3. Two states never failed at once. So
+  numerically there are also d = 4 failures of C5 (at states 1 and 2), but the top state
+  always isolated.
+- chain_d4_eq3.py (d = 4, states 1 and 2 of kind (B), state 3 equal-diagonal, all live): only
+  27 feasible examples, with no isolation failure at any state. Thin coverage.
+- Targeted against C5' (top_*.txt: isolate i = d-1 and minimize the isolated gap at
+  (a, L), the only entries that can change): 0 violations in 1330 feasible d = 3 runs and 76
+  feasible d = 4 runs. At (0,L) of a non-strict example this also tests (S), since every
+  (0,L) gap there is 0.
+- lp_d2.py (d = 2, one kind-(B) state): the through-i contribution Q_r to every (0,L) gap
+  was never positive. In d = 2, isolation keeps weak orientation iff Q_r = 0 for all r: the
+  isolated (0,L) block is unitriangular of dimension 1, so by Theorem U its gaps vanish.
+
+Observation (proved by items 6 and 8, in words): in dimension 4 under strictness, every
+intermediate state is live and trimming is the identity. If isolating any state keeps
+weak orientation, the strict gap must pass entirely through that state.
+
+CONJECTURES
+-----------
+LU-C-C5 (as stated: every live kind-(B) state can be isolated): REFUTED (cxEx, d = 3).
+LU-C-C5' (top isolation): in an upper triangular weakly orienting interpretation with first
+  entries >= 1 and all intermediate states live, isolating the highest intermediate state
+  i = d - 1 of kind (B) keeps weak orientation (W) and keeps every (0,L) gap (S).
+  Then the only entries that can change are (a, L) with a < i, and (i, ·).
+  Falsifier: an exact example with a live kind-(B) state d-1 whose isolation makes some
+  entry (a, L) negative or shrinks a (0,L) gap.
+  Use: if state 3 is of kind (B) in dimension 4, `dim4_no_strict_of_WS` closes it.
+  Kind-(B) states at 1 or 2 with an equal-diagonal state 3 still need another route: isolate
+  the state that receives nothing upward? Open.
+LU-C-C5'' (weakest form needed): if some unequal state is live, some intermediate state
+  satisfies (W) and (S). This is exactly the hypothesis of `triangular_dim4_of_someWS`.
+  Falsifier: a weakly orienting example in dimension 4 with a live unequal state where
+  every intermediate state fails (W) or (S). Under strictness it is vacuous iff dimension 4
+  is closed.
+
+WHAT REMAINS FOR TRIANGULAR DIMENSION 4
+---------------------------------------
+- Kinds (A)/(C): the other lane (OpusC3). Assumed as hAC.
+- Kind (B): prove (W)+(S) for one well-chosen state (C5' or C5''), using all three states
+  live (dim4_all_live) and f_1 <= 1 if state 1 is kind (B) (dim4_kindB_one_le).
+
+Files (all new)
+---------------
+lean/LogicUnity/Lanes/OpusC4/Isolate.lean, DeadState.lean, Counterexample.lean
+lanes/opus/C-isolate/: REPORT.txt, ex_refute_C5.py, altlp.py, blocklp.py, check.py, check2.py,
+  lp_d2.py, common_iso.py, chain_d4.py, chain_d4_eq3.py, out_*/outall_*/big_*/big2_*/st_*/blk_*/chain_*/chaineq3_*/top_*.txt,
+  cand_*.npy, blk_*.npy
+No existing file edited. No git. LogicUnity.lean and supervisor/ untouched.

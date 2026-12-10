@@ -201,3 +201,6 @@ import LogicUnity.Lanes.OpusA4.General
 import LogicUnity.Lanes.OpusA4.Xi
 import LogicUnity.TrackA.StackRows
 import LogicUnity.TrackA.BridgeExact
+import LogicUnity.Lanes.OpusC4.Isolate
+import LogicUnity.Lanes.OpusC4.DeadState
+import LogicUnity.Lanes.OpusC4.Counterexample

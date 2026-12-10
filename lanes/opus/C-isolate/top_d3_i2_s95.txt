@@ -1,0 +1,2 @@
+0 viol -0.0 f0 (np.int64(0), 3)
+infeasible-starts 1661 feasible-completed 620 max-violation -0.0

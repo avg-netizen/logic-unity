@@ -1073,6 +1073,19 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-C5′** — CONJECTURE, 2026-12-10 (C-R19). With all intermediate states live and
+the highest one of kind (B), isolating it keeps weak orientation and every (0, last) gap.
+*Falsifier:* an exact example where isolating the top state makes an entry negative or
+shrinks a (0, last) gap.
+
+**LU-C-K9** — KERNEL-CHECKED, 2026-12-10 (C-R19). `Lanes.OpusC4.cxEx`: REFUTES LU-C-C5 —
+isolating a live kind-(B) state (state 1 of two) can break weak orientation.
+
+**LU-C-T28** — KERNEL-CHECKED, 2026-12-10 (C-R19; Opus lane `lanes/opus/C-isolate`).
+`no_strict_of_dead_state` (any dimension); `dim4_all_live` (dimension 4, strict ⇒ every
+intermediate state live); `dim4_kindB_one_le`; `dim4_no_strict_of_WS`; combination
+theorems `triangular_dim4_of_someWS`.
+
 **LU-C-T27** — KERNEL-CHECKED, 2026-12-10 (C-R18 §3). `graded_no_strict6` (any dimension,
 grading with six levels ⇒ no strict rule); `triangular_dim5_dead_unequal`.
 
@@ -1093,7 +1106,7 @@ in every dimension a live kind-(A)/(C) state has a live companion (`kindAC_not_a
 `triangular_dim4_residual`: a strict rule in triangular dimension ≤ 4 needs a live
 unequal state of kind (B) or with a live companion.
 
-**LU-C-C5** — CONJECTURE, 2026-12-10 (C-R17 §10; Opus lane). Zeroing the dead states and
+**LU-C-C5** — REFUTED 2026-12-10 (C-R19, `cxEx`); was: CONJECTURE, 2026-12-10 (C-R17 §10; Opus lane). Zeroing the dead states and
 then the row and column of a live kind-(B) state keeps weak orientation and every
 (0, last) rule gap. *Falsifier:* an exact example where it fails. (With
 `dim4_no_isolated_col` this would settle kind (B) in dimension 4.) Also LU-C-C4a (f_i ≤ 1

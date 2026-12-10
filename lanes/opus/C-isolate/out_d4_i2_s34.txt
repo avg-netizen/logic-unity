@@ -1,0 +1,2 @@
+182 viol -0.0 tR (np.int64(3), np.int64(4))
+infeasible-starts 393

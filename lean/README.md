@@ -639,3 +639,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `P3_least_common`, `P_least_common`, `candidate_eq_iSup_Lv`, `second_lt_P3`, `chain`.
 `TrackA/StackRows.lean`: `raw_stack`, `stack_one`, `stack_two`. `TrackA/BridgeExact.lean`:
 `bridge_epsilon_zero_exact`, `bridge_epsilon_zero_canon`.
+`Lanes/OpusC4/` (Opus lane `lanes/opus/C-isolate`): `isolate`, `no_strict_of_dead_state`, `dim4_all_live`, `dim4_kindB_one_le`, `dim4_no_strict_of_WS`, `triangular_dim4_of_someWS`, `cxEx`, `cxEx_isolate_one_fails`.

@@ -1,0 +1,4 @@
+8 viol -0.0 fR (np.int64(0), np.int64(2))
+23 viol 3.574285148028431 t2 (np.int64(0), np.int64(2))
+131 viol 4.0 t0 (np.int64(0), np.int64(2))
+infeasible-starts 308

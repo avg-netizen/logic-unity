@@ -1,0 +1,2 @@
+8 viol -0.001 t0 (np.int64(0), np.int64(4))
+infeasible 282 of 300

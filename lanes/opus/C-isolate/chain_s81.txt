@@ -1,0 +1,2 @@
+infeasible-starts 0 feasible-completed 0 max-violation -1
+feasible 53 Counter({(): 25, (1,): 20, (2,): 8})

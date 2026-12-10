@@ -1,0 +1,2 @@
+11 viol -0.0 l1 (np.int64(0), np.int64(3))
+infeasible-starts 353
