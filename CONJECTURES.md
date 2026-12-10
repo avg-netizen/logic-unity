@@ -979,6 +979,13 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T23** — KERNEL-CHECKED, 2026-12-10 (C-R17 §9). `graded_bitDegree`: a grading
+with D + 1 levels gives bit degree ≤ D; `graded_no_strict`: an interpretation of any
+dimension with a grading with five levels has no strict rule.
+
+**LU-C-D5** — DEFINITION, 2026-12-10 (C-R17 §9). *Grading with D + 1 levels*: h : states →
+{0, …, D} with D_f(i,j) ≠ 0 ⇒ h(i) ≤ h(j) and D_t(i,j) ≠ D_f(i,j) ⇒ h(i) < h(j).
+
 **LU-C-C4** — CONJECTURE, 2026-12-10 (C-R17 §8; Opus lane). In an upper triangular
 weakly orienting interpretation with markers normalized, a live state with
 D_f(i,i) ≠ D_t(i,i) has t_i = 1_i = 2_i = 0 and f_i = 1. *Falsifier:* a live unequal

@@ -599,3 +599,5 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `equalize_dead`, `no_strict_of_dead_unequal`; `normMarkers`, `no_strict_of_dead_unequal'`;
 `live_unequal_exists`, `patternA_two_free`.
 `TrackC/ProofsTriangular4.lean`: `triangular_dim4_dead_unequal`.
+`TrackC/ProofsGraded.lean`: `raiseCount`, `prod_level_zero`, `graded_bitDegree`,
+`graded_no_strict` (any dimension, a grading with five levels ⇒ no strict rule).
