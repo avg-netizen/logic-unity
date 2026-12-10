@@ -15,7 +15,8 @@ cd "$(dirname "$0")"
   && python3 nest_rows.py > ../results/nest_rows.json \
   && python3 transfer_rows.py > ../results/transfer_rows.json \
   && python3 gen_rows.py > ../results/gen_rows.json \
-  && python3 level2.py 9 > ../results/level2.json )
+  && python3 level2.py 9 > ../results/level2.json \
+  && python3 base_rows.py > ../results/base_rows.json )
 ( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
   && python3 rewriting.py > ../results/rewriting.json \
   && python3 triangular.py > ../results/triangular.json \

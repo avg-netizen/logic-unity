@@ -1,0 +1,224 @@
+{
+ "what": "transfer rows in the middle; a continuation row with critical point at the base",
+ "Theorem R''": {
+  "TG-sequences with a transfer row (<= 9 rows)": 31922,
+  "closed and commuting": 31922,
+  "failures": {}
+ },
+ "Sigma_k": [
+  {
+   "k": 1,
+   "rows": 4,
+   "is a blp": true,
+   "transient steps": 3,
+   "type of the end pattern": "limit",
+   "end pattern is a unit forest of rank": "w^(w)"
+  },
+  {
+   "k": 2,
+   "rows": 5,
+   "is a blp": true,
+   "transient steps": 3,
+   "type of the end pattern": "limit",
+   "end pattern is a unit forest of rank": "e_0"
+  },
+  {
+   "k": 3,
+   "rows": 6,
+   "is a blp": true,
+   "transient steps": 3,
+   "type of the end pattern": "limit",
+   "end pattern as predicted": true,
+   "fundamental sequence": [
+    {
+     "m": 0,
+     "TG-sequence": true,
+     "rank": "e_0",
+     "expansion is the unit forest Q(2^m)": true
+    },
+    {
+     "m": 1,
+     "TG-sequence": true,
+     "rank": "e_(e_0)",
+     "expansion is the unit forest Q(2^m)": true
+    },
+    {
+     "m": 2,
+     "TG-sequence": true,
+     "rank": "e_(e_(e_(e_0)))",
+     "expansion is the unit forest Q(2^m)": true
+    }
+   ]
+  },
+  {
+   "k": 4,
+   "rows": 7,
+   "is a blp": true,
+   "transient steps": 3,
+   "type of the end pattern": "limit",
+   "end pattern as predicted": true,
+   "fundamental sequence": [
+    {
+     "m": 0,
+     "TG-sequence": false,
+     "rank": "e_w",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 1,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_w*2))",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 2,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_(w^(e_(w^(e_w*2))*2))*2))",
+     "expansion is the unit forest Q(2^m)": false
+    }
+   ]
+  },
+  {
+   "k": 5,
+   "rows": 8,
+   "is a blp": true,
+   "transient steps": 3,
+   "type of the end pattern": "limit",
+   "end pattern as predicted": true,
+   "fundamental sequence": [
+    {
+     "m": 0,
+     "TG-sequence": false,
+     "rank": "e_(w^(2))",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 1,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_(w^(2))*3))",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 2,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_(w^(e_(w^(e_(w^(2))*3))*3))*3))",
+     "expansion is the unit forest Q(2^m)": false
+    }
+   ]
+  },
+  {
+   "k": 6,
+   "rows": 9,
+   "is a blp": true,
+   "transient steps": 3,
+   "type of the end pattern": "limit",
+   "end pattern as predicted": true,
+   "fundamental sequence": [
+    {
+     "m": 0,
+     "TG-sequence": false,
+     "rank": "e_(w^(3))",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 1,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_(w^(3))*4))",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 2,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_(w^(e_(w^(e_(w^(3))*4))*4))*4))",
+     "expansion is the unit forest Q(2^m)": false
+    }
+   ]
+  },
+  {
+   "k": 7,
+   "rows": 10,
+   "is a blp": true,
+   "transient steps": 3,
+   "type of the end pattern": "limit",
+   "end pattern as predicted": true,
+   "fundamental sequence": [
+    {
+     "m": 0,
+     "TG-sequence": false,
+     "rank": "e_(w^(4))",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 1,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_(w^(4))*5))",
+     "expansion is the unit forest Q(2^m)": false
+    },
+    {
+     "m": 2,
+     "TG-sequence": false,
+     "rank": "e_(w^(e_(w^(e_(w^(e_(w^(4))*5))*5))*5))",
+     "expansion is the unit forest Q(2^m)": false
+    }
+   ]
+  }
+ ],
+ "steps of rows produced by base-critical rows": {
+  "2 roots + C(2,3)": {
+   "rows at the end": 8,
+   "largest step": 3
+  },
+  "2 roots + G(0,1,2,3)": {
+   "rows at the end": 8,
+   "largest step": 3
+  },
+  "2 roots + C(2,4)": {
+   "rows at the end": 7,
+   "largest step": 3
+  },
+  "2 roots + G(0,1,2,4)": {
+   "rows at the end": 8,
+   "largest step": 4
+  },
+  "3 roots + C(2,3)": {
+   "rows at the end": 11,
+   "largest step": 3
+  },
+  "3 roots + G(0,1,2,3)": {
+   "rows at the end": 11,
+   "largest step": 3
+  },
+  "3 roots + C(2,4)": {
+   "rows at the end": 10,
+   "largest step": 3
+  },
+  "3 roots + G(0,1,2,4)": {
+   "rows at the end": 13,
+   "largest step": 4
+  },
+  "3 roots + C(2,5)": {
+   "rows at the end": 9,
+   "largest step": 3
+  },
+  "3 roots + G(0,1,2,5)": {
+   "rows at the end": 10,
+   "largest step": 4
+  },
+  "w+1 + C(2,3)": {
+   "rows at the end": 10,
+   "largest step": 3
+  },
+  "w+1 + G(0,1,2,3)": {
+   "rows at the end": 10,
+   "largest step": 3
+  },
+  "w+1 + C(2,5)": {
+   "rows at the end": 9,
+   "largest step": 3
+  },
+  "w+1 + G(0,1,2,5)": {
+   "rows at the end": 14,
+   "largest step": 5
+  }
+ }
+}

@@ -227,3 +227,14 @@ term is proved for unit forests and for Φ₂ only (LU-A-C6).
 Axioms: `propext`, `Quot.sound` (plus `Classical.choice` in the two upstream-language
 lemmas, inherited). Not formalized: the identification of the upstream table with a
 `SeededTable`.
+
+## Track A status (round A-R18, 2026-12-09): the six-row pattern Σ₃
+
+| Lean name | File | Statement |
+|---|---|---|
+| `useq`, `iSup_useq` | `TrackA/TransferLimit.lean` | `u₀ = 0`, `u_{j+1} = J (ω ^ u_j) u_j`; supremum `veblen 2 0` |
+| `Items`, `Q`, `t_Items` | same | the unit forests that the fundamental sequence of Σ₃'s end pattern expands to |
+| `sigma3_limit` | same | `Q (2^m)` has rank `t (Q (2^m))` < `veblen 2 0`, monotone, supremum `veblen 2 0` |
+
+That the fundamental sequence expands to `Q (2^m)` is Theorem R″ of the notes (hand
+scheme, executed), outside Lean.

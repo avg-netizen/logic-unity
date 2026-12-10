@@ -175,6 +175,21 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-T10** — hand proof on the scheme of LU-A-T8 (not written out), EXECUTED,
+2026-12-09 (A-R18). *Theorem R″.* For a TG-sequence s (rows N, C, G and own-triple
+transfer rows T; WF, NEST, expansion a unit forest), r(s) = V(X(s)). Closure and
+commutation on all 31,922 TG-sequences with a transfer row and ≤ 9 rows.
+
+**LU-A-T11** — PROVED on LU-A-T10 and Theorem J; ordinal part KERNEL-CHECKED, 2026-12-09
+(A-R18). *Σ_k = k roots followed by (2, y, y+1, y+2)/1, y the last root.*
+r(Σ₁) = ω^ω (4 rows), r(Σ₂) = ε₀ (5 rows), r(Σ₃) = φ(2,0) (6 rows). The transient chain
+of Σ_k ends in N(0)^k N(y) C(y,y+1) T(y,y+1,y+2)^(k−2) N(y+2) (EXECUTED, k ≤ 7). Lean:
+`iSup_useq`, `sigma3_limit` (`TrackA/TransferLimit.lean`). For k ≥ 4 the rank is open.
+
+**LU-A-Q12** — QUESTION, 2026-12-09 (A-R18). The rank of Σ_k for k ≥ 4 (two or more
+transfer rows with the same triple in a row, under a limit row); the least number of
+rows of a pattern of rank ε₀ (≤ 5) and of rank φ(2,0) (≤ 6).
+
 **LU-A-E1** — EXECUTED, 2026-12-09 (A-R17). *The level-two valuation against Qi's
 operations.* On all 73,914 placed patterns with a generator row and ≤ 10 rows: the
 operation at the last row stays in the class; successor steps change V2 by exactly 1;
@@ -318,6 +333,8 @@ LU-A-T9: Φ₂ = N(0) N(3) C(3,4) N(5) G(3,4,5,6) N(6), eight rows, rank φ(2,0)
 requirement above is corrected: the row is a generator row, and what advances under
 repetition is its fourth entry (its own limit row); each copy then contains the earlier
 pairs.
+Status 2026-12-09 (A-R18): a six-row pattern of rank φ(2,0): Σ₃ = N(0)³ followed by
+(2,5,6,7)/1 (LU-A-T11). Leastness still not examined.
 
 **LU-A-Q9** — QUESTION, 2026-12-09 (A-R08).
 Rank of pointer sequences that are not depth-first, in general. Data: (0,1,0,1) ↦ ω²,

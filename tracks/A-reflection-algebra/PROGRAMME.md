@@ -200,7 +200,8 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge, Φ₂'s
 supremum, the pair-limit step, the ladder lemma, and the level-two valuation with its
 exact range below φ(3,0) — [notes/A-R16.md](notes/A-R16.md); executed check of rank =
-valuation at level two — [notes/A-R17.md](notes/A-R17.md).)
+valuation at level two — [notes/A-R17.md](notes/A-R17.md); the relocated base, first
+instance — [notes/A-R18.md](notes/A-R18.md).)
 
 1. **Rank = valuation at level two** (the remaining content of LU-A-C6 (b)): rules on U2
    terms mirroring Qi's operations (a generator row reads its left context); the analogue
@@ -211,7 +212,10 @@ valuation at level two — [notes/A-R17.md](notes/A-R17.md).)
 3. **Reflection side with `poral`** (read-only oracle): sizes of additive patterns for
    ε₀, φ(2,0), φ(3,0), φ(ω,0), Γ₀ against row counts here.
 4. **Lean: Qi's raw operations** and Lemmas M, M′, M″; Theorems R and R′.
-5. **The relocated base** (A-R14 §4), p_init, p_BO; LU-A-Q9, Q10; D1, Q7, Q4, D3.
+5. **The relocated base** beyond its first instance (A-R18): Σ_k for k ≥ 4 (repeated
+   transfer rows under a limit); forests out of depth-first order; the seven-entry rows
+   of step 3 and the rows of step 4, 5 that G(0,1,2,d) produces; then p_init, p_BO.
+6. LU-A-Q9, Q10; D1, Q7, Q4, D3.
 
 ## What would end the track
 

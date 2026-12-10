@@ -304,3 +304,11 @@ below the critical point — the Laver table answers exactly as addition mod 2^n
 and their copies are considered together, as in Qi's patterns. So the object that
 corresponds to an ordinal with its resemblance structure is a *pattern* of embeddings,
 never an embedding.
+
+**B5, addendum 2026-12-09 (A-R18).** First exact instance of the relocated base: a
+continuation row with critical point at base row 2 re-reads the pattern below the last
+root on a new base, and the roots — rows that count +1 — become transfer rows, which
+count "one more limit row carrying a copy". With three roots this alone gives φ(2,0). On
+the reflection side the natural counterpart to look for is a point that reflects the
+*whole* structure below it into a segment (a <₂-type relation), where the successor
+steps of the reflected part reappear as steps of the reflecting configuration.

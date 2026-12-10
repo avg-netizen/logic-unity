@@ -749,3 +749,18 @@ def test_stratified_levels():
     assert all(all(v for k, v in r.items() if k != "n") for r in rows)
     reach = sf.r1_reach()
     assert reach["w"] == "1" and reach["w^2"] == "2" and reach["w^w"] == "w + 1"
+
+
+# ---- Round 18, Track A -----------------------------------------------------------------
+def test_base_critical_rows():
+    import base_rows as br
+    facts = br.theorem_R2_facts(8)
+    assert facts["closed and commuting"] > 2000 and not facts["failures"]
+    sig = {r["k"]: r for r in br.sigma_facts(5, 2)}
+    assert sig[1]["end pattern is a unit forest of rank"] == "w^(w)"
+    assert sig[2]["end pattern is a unit forest of rank"] == "e_0" and sig[2]["rows"] == 5
+    assert sig[3]["rows"] == 6 and sig[3]["end pattern as predicted"]
+    assert [t["rank"] for t in sig[3]["fundamental sequence"]] == ["e_0", "e_(e_0)", "e_(e_(e_(e_0)))"]
+    assert all(t["TG-sequence"] and t["expansion is the unit forest Q(2^m)"]
+               for t in sig[3]["fundamental sequence"])
+    assert sig[4]["end pattern as predicted"] and not sig[4]["fundamental sequence"][0]["TG-sequence"]

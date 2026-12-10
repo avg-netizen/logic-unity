@@ -724,3 +724,24 @@ Not done: formal identification of the upstream table with a `SeededTable`; D-I 
 twisted laws; the epistemic half of LU-D-Q3; Tracks A and C untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 55 passed.
+
+## 2026-12-09 — round 22, Track A (Claude Fable 5.2, continuation C0031-51a981ff)
+
+Steering file unchanged since 22:03. This round: its Track A Target A2, the relocated
+base.
+
+Results (`tracks/A-reflection-algebra/notes/A-R18.md`):
+
+- EXECUTED rule for the simplest base-critical pattern Σ_k (k roots, then
+  (2, y, y+1, y+2)/1): three transient steps; the earlier roots become transfer rows of a
+  new unit (k ≤ 7).
+- Theorem R″ (replacement for own-triple transfer rows, with generator rows): scheme of
+  Theorem R′; closure and commutation on 31,922 sequences (15 s).
+- CALIBRATION: r(Σ₁) = ω^ω, r(Σ₂) = ε₀ (five rows), r(Σ₃) = φ(2,0) (six rows).
+- Lean, standard axioms, no `sorry` (`TransferLimit.lean`): `iSup_useq`, `sigma3_limit`.
+- Observed, not analysed: rows of step 4 and 5 produced by G(0,1,2,d).
+
+Not done: Σ_k for k ≥ 4; C(2,y) at an earlier root; G(0,1,2,d); p_init, p_BO; whether
+the relocated base passes φ(ω,0). Tracks C and D untouched.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 56 passed.
