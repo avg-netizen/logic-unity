@@ -1,0 +1,88 @@
+Lane OpusC8 / C-row0 — report (2026-12-10, 15:19–15:35 CST)
+=============================================================
+
+Goal: LU-C-C5'-row0. Setting: upper triangular, weakly orienting, first entries >= 1, markers
+normalized, top intermediate state m of kind (B), all intermediate states live. Claim:
+throughTop r.lhs 0 <= throughTop r.rhs 0 for every rule r.
+
+OUTCOME. No further row is settled outright, and no row is refuted. PROVED (Lean, any d, any
+top m): the table's nine two-letter rows exactly; two row-m inequalities forced by kind (B);
+and from these, conditional closures of the tR, t2 and l0 rows. With the predecessor's
+fR_through_zero, the rows now stand as follows:
+  fR  settled when fR is not strict (OpusC6.fR_through_zero)
+  tR  settled when t(0,m) <= 2(0,m) or ▷(m,last) = 0 (the row is exactly (t(0,m)-2(0,m))·▷(m,last) <= 0)
+  t2  settled when t(0,m) <= 2(0,m) (needs 2(m,last) <= t(m,last), which is PROVED from t1)
+  l0  settled when 0(m,last) <= t(m,last), or ◁(0,m) = 0
+  f0, f1, f2, t0, t1: exact product form proved, still open
+  l1, l2: open (three-letter rhs, not reformulated in Lean)
+For every rule that is not strict (all of them in d <= 3, all but one in d = 4) the row-0
+condition is equivalent to (W) at (0,last) for the isolated interpretation.
+
+PROVED (Lean)
+-------------
+Files (new): lean/LogicUnity/Lanes/OpusC8/Row0.lean, Row0b.lean, namespace
+LogicUnity.Lanes.OpusC8. `lake build LogicUnity.Lanes.OpusC8.Row0 LogicUnity.Lanes.OpusC8.Row0b`
+succeeds. Zero sorry, no native_decide. Every #print axioms gives [propext, Classical.choice,
+Quot.sound].
+
+1. throughTop_pair (I) (m) (hml : m ≠ last) (x y : Sym) (a) (ha : a ≠ m) :
+     throughTop I m hml [x, y] a = I.mat x a m * I.mat y m (Fin.last d).
+   No hypotheses. This proves the table's two-letter rows exactly (tR, f0, f1, f2, t0, t1,
+   t2, l0, and fR). At row 0 each condition is the product inequality x(0,m)·y(m,last) <=
+   x'(0,m)·y'(m,last).
+2. row_m_pair (I) (hT : upper triangular) (m) (hml)
+     (htop : ∀ b, m < b → b = last) (x y) :
+     I.eval [x, y] m last = x(m,m)·y(m,last) + x(m,last).
+3. kindB_et_ge_e1 (hT) (hw : WeaklyOrients) (htop) (t(m,m) = 0) (1(m,m) = 0) :
+     1(m,last) <= t(m,last).         [from rule t0 at (m,last)]
+   kindB_et_ge_e2 (hT) (hw) (htop) (t(m,m) = 0) (2(m,m) = 0) :
+     2(m,last) <= t(m,last).         [from rule t1 at (m,last)]
+4. tR_t2_row0_of_le (hT) (hw) (hm0 : m ≠ 0) (hml) (htop) (t(m,m) = 0) (2(m,m) = 0)
+     (hle : t(0,m) <= 2(0,m)) :
+     throughTop tR.lhs 0 <= throughTop tR.rhs 0 ∧ throughTop t2.lhs 0 <= throughTop t2.rhs 0.
+5. row0_iff_iso_of_not_strict (I) (hw) (m) (hml) (r) (hns : ¬ I.StrictlyOrients r) :
+     (throughTop r.lhs 0 <= throughTop r.rhs 0) ↔
+       iso.eval r.rhs 0 last <= iso.eval r.lhs 0 last.
+6. l0_row0_of_le (I) (m) (hm0) (hml) (0(m,last) <= t(m,last)) :
+     throughTop l0.lhs 0 <= throughTop l0.rhs 0.
+
+DERIVED BY HAND (not in Lean). Row m at the top state under kind (B), from item 2 with
+bottom-row entries 1: every rule gives "lhs(m,last) >= rhs(m,last)". These are
+  e_t >= e_1, e_t >= e_2 (t0, t1, t2, tR);  s_f e_▷ + e_f >= e_▷ (fR);
+  s_f e_0 + e_f >= s_0 e_f + e_0 (f0);  s_f e_1 + e_f >= s_0 e_t + e_0 (f1);
+  s_f e_2 + e_f >= e_1 (f2).
+With markers normalized, ◁ has row m equal to 0, so l0, l1 and l2 give nothing at row m. In
+particular, nothing at row m compares e_0 with e_t. If ◁'s row m were kept and s_◁ > 0, rule l0
+at row m would give e_0 >= e_t, the opposite of what the l0 row needs. That makes l0 a natural
+place to look for a falsifier: find c_◁ = ◁(0,m) > 0 and e_0 > e_t, with the (0,last) l0 gap
+paid by v_t > v_0. A hand attempt in d = 2 (m = 1; all first entries 1; c_◁ = 1, e_0 = e_f = 1,
+v_t = 1) satisfied l0, fR, f0 and the (0,1) and (1,2) entries, but tR became strict and f1
+failed at (0,2). Repairing f1, f2, t1 and t0 in turn raised c_t, which broke f1 at (0,1). Each
+repair forced the next one, as in the d <= 3 no-strict argument. It was abandoned unfinished,
+so it is no evidence either way.
+A numerical SLSQP search (d = 2, each row as the objective, scratch only) returned no feasible
+optimum in the time. That is a tooling failure, not evidence.
+
+CONJECTURES
+-----------
+LU-C-C5'-row0: stands; not proved and not refuted.
+Sub-conjecture LU-C-row0-tt2 (new, sufficient for the tR and t2 rows by item 4): in the setting,
+  t(0,m) <= 2(0,m) whenever ▷(m,last) > 0 or 2(m,last) > 0.
+  Falsifier: an exact example with t(0,m) > 2(0,m) and ▷(m,last) > 0. That would refute the tR
+  row itself, because the tR row is exactly (t(0,m) - 2(0,m))·▷(m,last) <= 0.
+Sub-conjecture LU-C-row0-l0 (new, sufficient for l0 by item 6): ◁(0,m) > 0 implies
+  0(m,last) <= t(m,last).
+  Falsifier: ◁(0,m) > 0 and 0(m,last) > t(m,last). This is exactly a refutation of the l0
+  row, since the l0 row is ◁(0,m)·(0(m,last) - t(m,last)) <= 0.
+
+NEXT STEP. The rows need the (0,last) and (0,m) rule entries jointly: the cycle or no-strict
+argument restricted to the through-m layer, as the C-top report said. With item 5, for
+non-strict rules this is the same as asking whether the interpretation with state m removed
+still orients weakly at (0,last). In d = 2 that is a finite polynomial system in 35 scalars, a
+reasonable first target for an exact case split or a certified LP/SOS search.
+
+Files (all new)
+---------------
+lean/LogicUnity/Lanes/OpusC8/Row0.lean, lean/LogicUnity/Lanes/OpusC8/Row0b.lean,
+lanes/opus/C-row0/REPORT.txt. No existing file edited. No git. LogicUnity.lean and
+supervisor/ untouched.

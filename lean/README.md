@@ -646,3 +646,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `Lanes/OpusA5/` (Opus lane `lanes/opus/A-upper2`): `reach_multi`, `reach_veblen`, `isLeast_reach_mul`, `isLeast_reach_principal`, `bridge_mul_exact`, `bridge_principal_exact`, `reach_veblen_zero_iff`, `reach_veblen_omega_iff`.
 `Lanes/OpusC7/` (Opus lane `lanes/opus/C-noedge`): digit-edge lemmas, `kindA_kindA_no_edge`, `cex`, `dim3_dead1_*`, `dim3_bigA1_*`, `dim3_bigC1_*`.
 `Lanes/OpusA7/` (Opus lane `lanes/opus/A-relblock`): `L2_split`, `case_shifted`, `shifted_leaf_case`, `X5lim_split`, `S7_rank`, `leaf_moves`.
+`Lanes/OpusC8/` (Opus lane `lanes/opus/C-row0`): `throughTop_pair`, `row_m_pair`, `kindB_et_ge_e1`, `kindB_et_ge_e2`, `tR_t2_row0_of_le`, `l0_row0_of_le`, `row0_iff_iso_of_not_strict`.

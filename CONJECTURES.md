@@ -1090,6 +1090,11 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T32** — KERNEL-CHECKED, 2026-12-10 (C-R19 §8; Opus lane `lanes/opus/C-row0`).
+`throughTop_pair`, `kindB_et_ge_e1/e2`, `tR_t2_row0_of_le`, `l0_row0_of_le`,
+`row0_iff_iso_of_not_strict`. Open: LU-C-row0-tt2, LU-C-row0-l0 (the remaining rows of
+LU-C-C5′-row0).
+
 **LU-C-T31** — KERNEL-CHECKED, 2026-12-10 (C-R19 §7; Opus lane `lanes/opus/C-noedge`).
 Digit-edge lemmas for all open pairs, `kindA_kindA_no_edge`, new dimension-3 cells
 (`dim3_bigA1_*`, `dim3_bigC1_*`, `dim3_dead1_*`); REFUTED by `cex`: the local full
