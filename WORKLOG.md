@@ -1303,3 +1303,24 @@ Filed C-R19 §8 (Opus C-row0), A-R43 addendum (Opus A-relblock), C-R20 (Astra C-
 dimension 4 reduced to a residual family), A-R45 and `SigmaRows.lean` (main thread). All
 16 lanes launched up to 15:20 have finished and are filed. Four new Opus lanes launched
 15:30 (C-row0b, C-digitentry, A-upper3, A-gamma; time box 15:55).
+
+## 2026-12-10 — C0052 (Opus 5.5) close-out, 15:40 CST
+
+Filed since 15:35: A-R45 all levels (`raw_gadget_level`, main thread), A-R44 addenda
+(Opus A-upper3: b + a·(m+1) reduced to one reach, invariant to φ(ω·2,0); Opus A-gamma:
+block move at any height, the gadget needs a joint two-block move), C-R19 §§9–10 (Opus
+C-digitentry; Opus C-row0b: tt2 in dimension 2). One lane (Opus A-c5, the reach C5)
+still running at this write.
+
+Session summary (Opus 5.5, 13:27–16:00 CST): 4 Astra lanes and 21 Opus lanes, all filed on
+the package build. Track C: bit-moment engine (degrees 4, 5 kernel-checked; minimum
+length 13 for degree 5), gradings, triangular dimension ≤ 5 with equal binary diagonals,
+the unequal-diagonal analysis for triangular dimension 4 (remaining: LU-C-C5′-row0 rows,
+hpath, kinds (A)/(C) with companions), general dimension 4 reduced to an explicit
+residual family. Track A: LU-A-C12 proved (exact ranks of all F(d), Q′ = Ξ, p_BO ≥ Ξ·ω),
+the translation extended to mixed tops and to nested gadgets at every depth, P_d and Ξ as
+least common fixed points, and exact two-sided theorems from definitions alone for ε₀,
+every φ(k,0) and φ(ω,0). Open next: the reflection side above φ(ω,0) (two-block move),
+the residual family in dimension 4, LU-C-C3 for degree ≥ 6.
+
+Lean: `lake build LogicUnity` passes (3316 jobs). Checks: `pytest -q tests` — 83 passed.
