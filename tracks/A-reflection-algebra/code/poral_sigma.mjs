@@ -23,4 +23,11 @@ for (let k = 2; k <= 4; k++) {
   run(`b2*${k}+a`, `P1;0;6;3;3=2.1;5;5=4.1;6=${dec}.1`);
 }
 run('b2 + b1', 'P1;0;6;3;3=2.1;5;5=4.1;6=4.2');
+// three nested gadgets (b3 = 6, c3 = 7 = b3 + a), top b3*k and b3*k + a
+for (let k = 1; k <= 3; k++) {
+  const dec = Array(k).fill(6).join('.');
+  if (k === 1) run('three gadgets, top c3', 'P1;0;7;3;3=2.1;5;5=4.1;7;7=6.1');
+  else run(`three gadgets, top b3*${k}`, `P1;0;8;3;3=2.1;5;5=4.1;7;7=6.1;8=${dec}`);
+  run(`three gadgets, top b3*${k}+a`, `P1;0;8;3;3=2.1;5;5=4.1;7;7=6.1;8=${dec}.1`);
+}
 console.log(JSON.stringify({ what: 'two nested gadgets, larger tops (PORAL, read-only)', rows }, null, 1));
