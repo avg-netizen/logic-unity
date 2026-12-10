@@ -101,7 +101,16 @@ theorem raw_mixed_level_succ (d : ℕ) (es : List ℕ) (hn : ¬ IsSuccLimit (sha
     rwa [veblenWith_zero] at H
   rwa [eps, eps] at hr
 
+/-- Every `P_(d+2) = B (d+2) (action 0) 0` is the rank of literal rows: a single marker
+carrying `d + 1` bare pending copies and one ordinary leaf. -/
+theorem raw_P (d : ℕ) : HasRankRaw (openRowsD d [1]) (B (d + 2) (action 0) 0) := by
+  have hs : shapeOrd [1] = ω := by
+    simp only [shapeOrd, Nat.cast_one, opow_one, add_zero]
+  have h := raw_mixed_level d [1] (by rw [hs]; exact isSuccLimit_omega0)
+  rwa [hs, ← P_eq_Lv] at h
+
 end LogicUnity.TrackA
 
 #print axioms LogicUnity.TrackA.raw_mixed_level
 #print axioms LogicUnity.TrackA.raw_mixed_level_succ
+#print axioms LogicUnity.TrackA.raw_P

@@ -198,7 +198,7 @@ two-block atom preservation for =, ≤, <, ≤₁ (`two_block_row_iff`).
 
 **LU-A-K62** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.raw_mixed_level d es` (and `raw_mixed_level_succ`, a-tail x: veblenWith (Lv (Sd d) (ω^·) τ) (1+x) 0): markers
 with d + 1 pending copies and e leaves, one per exponent, have rank Lv (Sd d) (ω^·) τ 0
-(τ = shapeOrd es a limit) — the mixed-top translation at every nesting level.
+(τ = shapeOrd es a limit) — the mixed-top translation at every nesting level. Corollary `raw_P d`: every P_(d+2) is a literal row rank (one marker, d + 1 pending copies, one leaf).
 
 **LU-A-K61** — KERNEL-CHECKED, 2026-12-10 (A-R44 addendum; Opus lane `lanes/opus/A-c5`).
 `small_clean`, `bmap_row_iff_below_veblen_omega_two` (one-block move below φ(ω·2,0) with no
