@@ -3,6 +3,9 @@
 Conjectures, questions, candidate definitions and refutations, all tracks. Append; never
 rewrite an entry's statement — add a dated status line under it. Grades as in CHARTER §3.
 
+Current cross-repository results are recorded in the dated addendum at the end of this
+file (A-R46–A-R48 and C-R21). Historical statements and their earlier grades are retained.
+
 ## Track A
 
 **LU-A-D1** — DEFINITION (candidate), 2026-12-09.
@@ -1616,3 +1619,74 @@ beyond LU-D-K5. D-I: LU-D-Q1 answered — among right, two-sided, associative, m
 twisted and ternary laws, none gives a tower that is not left self-distributivity.
 Residual, not pursued: LU-D-Q4 for the symmetric ternary seed (binary shelves on
 Z_N × Z_N); a proof for all N of the translation-twist non-existence.
+
+## 2026-12-10 — cross-repository structural results (A-R46–A-R48, C-R21)
+
+These are **PROVED by complete hand proofs**, with source dependencies identified.
+They use inherited kernel-checked statements but add no new kernel-checked theorem.
+The original conjecture statements above remain unchanged.
+
+**LU-A-C13, status 2026-12-10 (A-R46): PROVED in its intrinsic Veblen form.**
+For every single-arc shape tau > 1 with finite exponents, the least positive additive
+order-one realization is phi_(-1+tau)(0), equal to the rank of the translated literal
+Qi rows. Explicit witnesses are e_j = a*omega^j. The upper half follows from Wilken
+2006 Theorem 3.9; the existing lower half is `veblen_le_of_single_arc`.
+The historical theta display requires a convention correction: Wilken's
+`theta_W(Omega*n)=phi_(n+1)(0)` for finite n, whereas the recorded PORAL display
+uses a different finite-index normalization. A-R46 section 5 gives the exact dictionary.
+
+**LU-A-T14** — CALIBRATION, PROVED (hand/source), 2026-12-10 (A-R46).
+The complete single-arc bridge, including OpusA5 C3 and OpusA8 C5, C7, C8.
+The refined reach formula holds for phi_xi(beta), beta > 0,
+0 < xi < omega^omega, with the source's logend condition; C3 and C7 no longer
+need their former upper ceilings. No upper claim is made for languages with rows >= 2.
+
+**LU-A-T15** — CALIBRATION + CONSTRAINT, PROVED (hand/source), 2026-12-10 (A-R46).
+A positive a admits a gadget partner b > a with a <=_1 b+a and b <=_1 b+a iff
+phi_a(0)=a. Its least partner is b=a^2. The least gadget is
+(Gamma_0, Gamma_0^2, Gamma_0^2+Gamma_0), matching the already proved raw row rank.
+Every x < Gamma_0 has reach bounded below Gamma_0 (C-A9-1); in particular no positive
+x < Gamma_0 reaches an epsilon number Q > x. The joint two-block transport C-A9-2
+remains a separate formal construction.
+
+**LU-A-C14, status 2026-12-10 (A-R47): PROVED (hand).**
+For every d >= 1, P_d = B_d(g_0)(0) = theta_W(Omega^d*omega), and
+Xi = theta_W(Omega^omega), the small Veblen ordinal. The proof identifies the
+repository's hierarchy with the standard finite-arity Veblen hierarchy, rather than
+assuming the oracle's displayed readings. Its key identity is
+D(Sd_d(f)) = Delta_(d+1)(f), for positive normal f whose fixed points are epsilon
+numbers; D enumerates fixed points. The successor/limit distinction between
+`Lv` and the standard range-intersection hierarchy is explicit.
+
+**LU-A-T16** — CALIBRATION, PROVED (hand), 2026-12-10 (A-R47).
+The operator identity and finite-arity dictionary establish C14, all finite stack/tail
+readings, and the standard readings of A-R45's mixed-top ranks. In particular the
+already proved local raw-rank range is exactly below the small Veblen ordinal, the
+pending copy with one child has that exact rank, and every rank of p_BO is at least
+the small Veblen ordinal times omega. Full p_BO rank existence and its announced
+value remain open here.
+
+**LU-A-T17** — CALIBRATION, PROVED (hand/source), 2026-12-10 (A-R48).
+For every d,x >= 0 and k >= 1, the literal rows of `gadgetLevelRows d k x` and
+the corresponding nested additive-reflection gadget have the same ordinal
+`theta_W(Omega^(d+2)*k+Omega*x)`. The reflection witnesses are b_i=a^(i+1),
+c_i=b_i+a, for i=1,...,d+1. The top is b_(d+1)+a*(1+x) if k=1, and
+b_(d+1)*k+a*x if k>=2. Minimality uses Wilken's coefficient-support comparison,
+not global monotonicity of theta. Theorem 48.2 extends this to every positive
+finite-CNF high coefficient tau<omega^omega in A-R45: the value is
+theta_W(Omega^(d+2)*tau+Omega*x), for finite x at successor tau and x=0 at
+nonzero limit tau. High nodes satisfy the finite absorption equations
+e_(j-1)+e_j=e_j and have canonical values a^(d+2)*omega^j. This includes
+every raw_P rung. Higher ordinal coefficients and a general operation-level
+translation remain open.
+
+**LU-C-T39** — CONSTRAINT, PROVED (hand), 2026-12-10 (C-R21).
+Over any field in finite dimension n, five rank-(n-1) maps F,T,A,B,C satisfying
+FA=AF, FB=AT, FC=BF, TA=BT, TB=CF, TC=CT and rank(F^2)=n-1 satisfy
+rank(FC)=rank(TA). Applied to the inherited strict exact-leading dimension-four
+residual, both mixed ranks are two. Hence FC=BF, TA=BT and TB=CF all have rank two;
+FB=AT has rank two or three, and rank three there forces rank(T^2)=2.
+Both unequal-rank branches are excluded. The common rank-two residual and the
+non-exact-leading signatures remain open. Exact F_2 calibrations cover all 12
+admissible dimension-two tuples and all 1,176 admissible dimension-three tuples;
+the rational weak diagonal model still satisfies all eleven rule equalities.

@@ -232,3 +232,16 @@ derivations of length ≤ 6 from ◁d▷ and ◁dd′▷ and the row vectors the
 Nothing closes Collatz here. The track ends as a contribution if C-Q2 or C-Q3 gets a
 theorem (a class of invariants or proofs provably insufficient), or as a dead end if D1–D3
 produce only restatements.
+
+## Structural update — 2026-12-10 (C-R21)
+
+The corank-one radix theorem proves rank(FC)=rank(TA) in every finite dimension over
+every field, assuming all five digit ranks are n-1, the six exact leading equations,
+and rank(F^2)=n-1. This is a complete hand proof; no new Lean check is claimed.
+
+For strict exact-leading real dimension four, the inherited reduction therefore
+forces rank FC=rank TA=rank TB=rank CF=2, together with their equal products BF and BT.
+Both unequal FC/TA branches are excluded. If rank(FB)=rank(AT)=3, rank(T^2) must be two.
+The common rank-two case, the marked scalar finite-difference question, and the
+non-exact-leading original signatures remain open. The existing weak diagonal model
+satisfies the stronger rank conditions, so strictness must enter any further exclusion.

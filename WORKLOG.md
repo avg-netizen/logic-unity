@@ -1348,3 +1348,39 @@ To pass GitHub's email-privacy check every commit's author/committer email was r
 the account's noreply address, so **all commit hashes quoted above this entry are
 pre-rewrite**; the original history is kept locally under tag
 `archive/pre-noreply-2026-12-10` (not pushed).
+
+## 2026-12-10 — structural cross-repository round
+
+Priority: the unfinished Track A reflection correspondence and Track C's general real
+dimension-four residual; lineages and papers were examined for useful transfers.
+
+- A-R46: full intrinsic LU-A-C13, exact gamma gadget and bounded reach below Gamma_0.
+  Wilken 2006 Theorems 3.5/3.9 supply the reflection upper facts in the correct additive
+  language. OpusA5 C3 and OpusA8 C5/C7/C8 follow. Fixed the finite-index mismatch between
+  PORAL's display and Wilken's epsilon-based theta; historical statements retained.
+- A-R47: LU-A-C14 proved by the operator identity D(Sd_d(f))=Delta_(d+1)(f), with an
+  explicit successor/limit comparison and finite-arity dictionary. Xi is the small
+  Veblen ordinal, and the existing mixed-top raw ranks obtain standard readings.
+- A-R48: exact reflection/raw-row equality for all finite nested gadget depths,
+  positive multiplicities and finite tails, extended to all finite-CNF mixed high
+  coefficients tau<omega^omega in A-R45 (successor tails and nonzero-limit tops).
+  Explicit partners and finite high-node absorption equations prove the minima;
+  the source calculation uses the support-sensitive comparison from Wilken 4.16.
+- C-R21: characteristic-free corank-one mixed-rank equality. Under strictness and
+  ExactLeading in dimension four, FC and TA must both have rank two; both unequal
+  branches are removed. The remaining weak diagonal model is retained.
+
+All new mathematical proofs were read independently in this round. Their grade is
+PROVED (hand), with literature inputs and inherited Lean results distinguished.
+No new Lean source, axiom, or kernel-check claim was added. Lean/Lake were unavailable
+in the current environment, so the pre-existing package build was not rerun.
+
+Executed verification: source_bridge_audit.py passes all 125 shapes represented by the
+227-pattern archived seven-node census and the baseline 68 shapes; all three finite
+index corrections are recorded. corank_one_obstruction.py exhausts the exact F_2
+censuses (12 dimension-two and 1,176 dimension-three admissible tuples), verifies all
+11 equalities of the surviving rational model, and reproduces its saved JSON exactly.
+
+Private companion integration in logic-lineages records the additive-R1/Qi transfer
+without relabeling II6/II7 as solved. No public papers publication is part of this round.
+Base reviewed: logic-unity 82d35f88f1fd07e9a16d3a23a2b0fa635fc333db.

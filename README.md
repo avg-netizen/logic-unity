@@ -2,6 +2,31 @@
 
 Private. Opened 2026-12-09.
 
+## Structural results — 2026-12-10
+
+The source bridge with `logic-lineages` resolves several of Track A's remaining
+calibrations. A separate corank-one theorem narrows Track C's exact-leading residual.
+The new results are **complete hand proofs**, with source dependencies and assumptions
+stated in the notes. They use existing Lean results but have not themselves been
+formalized or checked by Lean.
+
+| Result | Scope and evidence |
+|---|---|
+| [A-R46: exact single-arc bridge](tracks/A-reflection-algebra/notes/A-R46.md) | Every finite-exponent shape tau has least additive-reflection realization phi_(-1+tau)(0), equal to the rank of its translated literal Qi rows. Also the exact Gamma_0 gadget, bounded reach below Gamma_0, and the recorded C3/C5/C7/C8 upper targets. Uses Wilken 2006, Theorems 3.5 and 3.9; corrects the finite-index theta convention. |
+| [A-R47: Xi is the small Veblen ordinal](tracks/A-reflection-algebra/notes/A-R47.md) | LU-A-C14 proved: P_d = theta(Omega^d*omega), d >= 1, and Xi = theta(Omega^omega). The proof compares the repository's operator hierarchy with standard finite-arity Veblen functions and gives standard readings of all existing mixed-top row ranks. |
+| [A-R48: exact nested and mixed-gadget bridges](tracks/A-reflection-algebra/notes/A-R48.md) | Every finite nesting depth and every positive finite-CNF high coefficient tau < omega^omega has the same least reflection realization and raw row rank, theta(Omega^(d+2)*tau+Omega*x), with finite tails at successor coefficients and x=0 at limit coefficients. This covers every mixed-top row in A-R45 and every raw_P rung. Uses A-R47 and Wilken's support-sensitive comparison theorem. |
+| [C-R21: equal mixed ranks](tracks/C-collatz/notes/C-R21.md) | In every finite dimension over every field, five corank-one maps satisfying the six exact radix equations and rank(F^2)=rank(F) satisfy rank(FC)=rank(TA). Under strictness in exact-leading dimension four, both ranks must therefore be two. |
+
+The translation audit passes all 125 shapes in the archived seven-node census and the
+existing 68-shape calibration. The rank theorem's exact finite-field calibrations exhaust
+12 admissible tuples in dimension two and 1,176 in dimension three over F_2; the existing
+weak rational diagonal model still survives. General real dimension four, full p_BO and
+p_init, higher coefficients beyond the finite-CNF family, and a general operation-level
+reflection translation remain open.
+
+The private sibling note is
+[the lineages calibration transfer](https://github.com/avg-netizen/logic-lineages/blob/work/unity-calibration-20261210/notes/unity-additive-r1-and-veblen-calibration-2026-12-10.md).
+
 **The problem.** `projects/inverse/logic-lineages` has closed 24 of its 70 recorded
 problems, mostly one at a time, while its six programme-defining questions and its
 unifying directions (S1–S6) have not moved. An outside assessment (2026-12-09, quoted in

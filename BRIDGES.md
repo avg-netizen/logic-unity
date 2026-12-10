@@ -566,3 +566,43 @@ nested-gadget family at every depth (`raw_gadget_level`): k markers with d + 1 p
 copies, x bare markers, a leaf ↦ veblenWith ((Sd d)^[k] (ω^·)) (1 + x) 0; the reflection side
 (oracle) shows d + 1 nested gadgets with top b_(d+1)·k + a·x notating ϑ(Ω^(d+2)·k + Ω·x)
 for d ≤ 1. Exact two-sided (from definitions) up to φ(ω,0): A-R42, A-R44.
+
+**B5, addendum 2026-12-10 (A-R46–A-R48): exact families and the small Veblen endpoint.**
+The source bank in `logic-lineages` contains Wilken 2006 Theorem 3.9, which supplies the
+missing reflection upper half for every single-arc shape. A-R46 identifies the canonical
+additive order-one language, constructs the least witnesses e_j=a*omega^j, and pairs
+their least a=phi_(-1+tau)(0) with Unity's existing raw-row rank. The gamma gadget also
+has the exact least tuple (Gamma_0,Gamma_0^2,Gamma_0^2+Gamma_0), and reach is bounded
+below Gamma_0 for every smaller source point. These are hand deductions from a read
+source and existing Lean results; the new bridges are not yet Lean theorems.
+
+A-R47 removes the remaining notation guess for P_d and Xi: the derivative of `Sd d`
+is the standard level-(d+1) Veblen diagonalization operator. Thus Xi is the small Veblen
+ordinal, and the complete local pending-copy grammar has exactly the ranks below it.
+A-R48 combines that dictionary with Wilken's Theorem 4.16 to give an exact two-sided
+bridge at every finite gadget depth, every positive finite multiplicity, and every finite
+ordinary tail: theta_W(Omega^(d+2)*k+Omega*x). Explicit partners b_i=a^(i+1) witness the
+upper bounds. Theorem 48.2 extends this to every positive finite-CNF high coefficient
+tau<omega^omega: theta_W(Omega^(d+2)*tau+Omega*x), with finite x at successor tau
+and x=0 at nonzero limit tau. Its finite absorption equations give canonical high nodes
+a^(d+2)*omega^j and prove minimality without an unexpressed principality hypothesis.
+Thus every mixed-top row in A-R45, including every raw_P rung, has an exact reflection
+counterpart. Commutation with all reflection operations outside this translated
+fragment remains open.
+
+The transfer also fixes a source-convention error. Wilken's epsilon-based theta and the
+PORAL display differ at finite single-arc indices: theta_W(0)=epsilon_0, while the
+recorded display for epsilon_0 is theta(Omega_1). The intrinsic Veblen statements are
+unchanged. No identification of the two theta notations is used without its index map.
+
+This serves lineages' additive-reflection analysis and its comparison with the Qi
+calculus. It does not settle the broad II6/II7 originals or papers 18/20's all-ground
+standard-control comparison. The private lineages companion records these boundaries.
+
+**B3, addendum 2026-12-10 (C-R21): stable kernels constrain the mixed-base invariant.**
+The six radix equations themselves force equal mixed ranks for corank-one digits with
+rank-stable F. This is independent of positivity, ordinal height, and field: a direct-sum
+argument with im F and ker F excludes both unequal-rank configurations. It narrows the
+real dimension-four exact-leading Collatz residual to simultaneous rank-two drops.
+The weak diagonal example survives, so the next exclusion still needs the marked
+scalar value or a strict gap; the leading equations alone do not settle it.

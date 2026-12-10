@@ -244,3 +244,28 @@ quantitative question with no kill condition attached: the track now ends when L
 either constructed and identified with one of Carlson's pattern systems, or shown not to
 correspond to any — each a calibrated statement about where the Laver and pattern rows
 meet above ε₀.
+
+## Structural update — 2026-12-10 (A-R46–A-R48)
+
+The source bridge resolves the mathematical upper half for every single-arc shape,
+the Gamma_0 gadget, and every finite nested-gadget stack with a finite ordinary tail.
+It also resolves all mixed-top reflection values in A-R45, for finite-CNF high
+coefficients tau<omega^omega with the stated successor/limit closing rows.
+A-R47 proves the standard reading Xi=theta(Omega^omega), the small Veblen ordinal,
+and identifies every P_d and the existing mixed-top raw ranks. The new proofs are
+complete hand proofs using explicitly read sources and inherited Lean results; they
+are not new kernel-checked theorems.
+
+The remaining high-priority mathematical targets are now:
+
+1. Pending copies with descendants and shifted pointers beyond the complete local
+   grammar: full p_BO and p_init, including rank existence and the announced p_BO value.
+2. Reflection counterparts with higher coefficients beyond the finite-CNF family,
+   and interactions between gadgets, with a general operation-level translation
+   and atom-preservation proofs. All current A-R45 mixed tops and the finite
+   depth/multiplicity/tail family are settled in A-R48.
+3. Formalization of the general source bridge and the new operator comparison, so the
+   hand/source identifications become theorems from the canonical definitions in Lean.
+
+Use the normalized theta dictionary in A-R46 section 5. The finite-index PORAL display
+must not be substituted literally into Wilken's epsilon-based theta convention.

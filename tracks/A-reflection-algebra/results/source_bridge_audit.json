@@ -1,0 +1,49 @@
+{
+  "what": "A-R46 raw translation and source-convention audit; no elementarity decision procedure",
+  "archived census max nodes": 7,
+  "archived verified patterns": 227,
+  "distinct shapes checked": 125,
+  "baseline calibration": {
+    "shapes": 68,
+    "rows are the rows of the Lean term": 68,
+    "rows are a pattern": 68,
+    "executed valuation is phi(level, 0)": 68,
+    "failures": []
+  },
+  "finite convention corrections": [
+    {
+      "shape": [
+        0,
+        0
+      ],
+      "veblen index": 1,
+      "poral display": "ϑ(Ω₁)",
+      "Wilken Omega coefficient": 0,
+      "rank": "e_(0)"
+    },
+    {
+      "shape": [
+        0,
+        0,
+        0
+      ],
+      "veblen index": 2,
+      "poral display": "ϑ(Ω₁·2)",
+      "Wilken Omega coefficient": 1,
+      "rank": "phi(2,0)"
+    },
+    {
+      "shape": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "veblen index": 3,
+      "poral display": "ϑ(Ω₁·3)",
+      "Wilken Omega coefficient": 2,
+      "rank": "phi(3,0)"
+    }
+  ],
+  "failures": []
+}

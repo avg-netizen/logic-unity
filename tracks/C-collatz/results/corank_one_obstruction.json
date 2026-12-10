@@ -1,0 +1,72 @@
+{
+  "finite_field_censuses": [
+    {
+      "corank_one_matrices": 9,
+      "dimension": 2,
+      "field": "F_2",
+      "mixed_rank_counts": [
+        {
+          "count": 6,
+          "rank_FC": 0,
+          "rank_TA": 0
+        },
+        {
+          "count": 6,
+          "rank_FC": 1,
+          "rank_TA": 1
+        }
+      ],
+      "radix_tuples_with_stable_first_rank": 12,
+      "stable_first_matrices": 6,
+      "unequal_mixed_rank_tuples": 0
+    },
+    {
+      "corank_one_matrices": 294,
+      "dimension": 3,
+      "field": "F_2",
+      "mixed_rank_counts": [
+        {
+          "count": 672,
+          "rank_FC": 1,
+          "rank_TA": 1
+        },
+        {
+          "count": 504,
+          "rank_FC": 2,
+          "rank_TA": 2
+        }
+      ],
+      "radix_tuples_with_stable_first_rank": 1176,
+      "stable_first_matrices": 168,
+      "unequal_mixed_rank_tuples": 0
+    }
+  ],
+  "grade": "EXECUTED exact calibrations; proof is in C-R21.md",
+  "surviving_weak_model": {
+    "digit_ranks": {
+      "A": 3,
+      "B": 3,
+      "C": 3,
+      "F": 3,
+      "T": 3
+    },
+    "eleven_rewrite_rule_equalities": true,
+    "field": "Q (hence R)",
+    "product_ranks": {
+      "AT": 2,
+      "BF": 2,
+      "BT": 2,
+      "CF": 2,
+      "FB": 2,
+      "FC": 2,
+      "FF": 3,
+      "TA": 2,
+      "TB": 2,
+      "TT": 3
+    },
+    "role": "The refined rank-two residual remains nonempty under weak orientation.",
+    "six_radix_equations": true,
+    "strict_rules": 0
+  },
+  "theorem": "C-R21 corank-one mixed-rank equality"
+}
