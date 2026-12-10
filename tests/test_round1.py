@@ -805,3 +805,16 @@ def test_recorded_poral_results():
     assert named["a <1 a*3"]["value"] == "ϑ(Ω₁·2)" and named["a <1 a*3"]["nodes"] == 4
     assert named["a <1 a*4"]["value"] == "ϑ(Ω₁·3)" and named["a <1 b"]["value"] == "ϑ(ϑ₁(1))"
     assert all(r["verified"] for r in named.values())
+
+
+# ---- Round 21, Track A -----------------------------------------------------------------
+def test_operator_valuation_for_transfer_rows():
+    import level3 as L3
+    out, bad = L3.facts(8)
+    assert out["consistent"] == 6623 and not out["failures"] and not bad
+    agree = L3.agreement_with_theorem_R2(8)
+    assert agree["V3 equals the proved rank"] == agree["patterns that are TG-sequences"] > 3000
+    assert agree["of these with V3 >= phi(2,0)"] == agree["other patterns"] > 500
+    assert L3.sigma_values(5) == {"Sigma_3": "phi(2,0)", "Sigma_4": "phi(3,0)", "Sigma_5": "phi(4,0)"}
+    th = L3.theta_values(4)
+    assert list(th.values()) == ["e_(0)", "phi(2,0)", "phi(3,0)", "phi(4,0)"]

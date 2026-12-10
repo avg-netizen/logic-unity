@@ -1,0 +1,49 @@
+{
+ "what": "operator valuation for transfer rows, against Qi's operations",
+ "check": {
+  "patterns with a transfer row (<= 9 rows)": 47211,
+  "by last-row rule": {
+   "M": 20453,
+   "limit": 20135,
+   "successor": 6623
+  },
+  "consistent": 47211,
+  "failures": {},
+  "largest value": "phi(6,0)"
+ },
+ "agreement with the proved ranks": {
+  "patterns that are TG-sequences": 29983,
+  "V3 equals the proved rank": 29983,
+  "other patterns": 17228,
+  "of these with V3 >= phi(2,0)": 17228
+ },
+ "descendants of the end patterns": {
+  "Sigma_4": {
+   "patterns visited": 400,
+   "consistent": 400
+  },
+  "Sigma_5": {
+   "patterns visited": 400,
+   "consistent": 400
+  },
+  "Sigma_6": {
+   "patterns visited": 400,
+   "consistent": 400
+  }
+ },
+ "Sigma_k": {
+  "Sigma_3": "phi(2,0)",
+  "Sigma_4": "phi(3,0)",
+  "Sigma_5": "phi(4,0)",
+  "Sigma_6": "phi(5,0)",
+  "Sigma_7": "phi(6,0)"
+ },
+ "Theta_n": {
+  "Theta_1 (6 rows)": "e_(0)",
+  "Theta_2 (7 rows)": "phi(2,0)",
+  "Theta_3 (8 rows)": "phi(3,0)",
+  "Theta_4 (9 rows)": "phi(4,0)",
+  "Theta_5 (10 rows)": "phi(5,0)",
+  "Theta_6 (11 rows)": "phi(6,0)"
+ }
+}

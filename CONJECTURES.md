@@ -175,6 +175,23 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-D11** — DEFINITION, 2026-12-10 (A-R21). *Operator valuation for transfer rows.* A
+unit is evaluated by an operator built from its limit forest, left to right: start
+t ↦ t + ω^t; an ordinary limit row with items of value ρ: Op := Hier Op (ω^ρ); a transfer
+row: Op := (t ↦ Hier Op (ω^t)(t)). Without transfer rows it is Theorem J's valuation.
+
+**LU-A-E4** — EXECUTED, 2026-12-10 (A-R21). LU-A-D11 against Qi's operations
+(`code/level3.py`): on all 47,211 patterns with a transfer row and ≤ 9 rows the operation
+at the last row stays in the class, successor steps add 1, transient steps preserve the
+value, limit terms increase below it; equal to the proved rank on the 29,983
+TG-sequences; 1,200 descendants of the end patterns of Σ₄, Σ₅, Σ₆ consistent. Values:
+Σ_k ↦ φ(k−1,0) for k = 3..7; p_ep with n−1 transfer rows ↦ φ(n,0), n ≤ 6.
+
+**LU-A-C8** — CONJECTURE, 2026-12-10 (A-R21). Qi's rank of a pattern of rows N, C, T
+(own-triple transfer rows in limit forests) is its operator valuation LU-A-D11; such
+ranks are below φ(ω,0) and cofinal in it. Implies LU-A-C7. *Falsifier:* a pattern on
+which a rule changes the valuation wrongly, or r(Σ₄) ≠ φ(3,0).
+
 **LU-A-E3** — EXECUTED with an external oracle, 2026-12-10 (A-R20). *Reflection side,
 additive patterns.* Alexander's PORAL, read-only (`code/poral_oracle.mjs`): the pattern
 {0, a, …, a·k; a <₁ a·k} notates ϑ(Ω₁·(k−1)) for k = 2..7 (read as φ(k−1,0); k = 2: ε₀);
@@ -191,6 +208,9 @@ term of the fundamental sequence of Σ₄'s end pattern reduces by one transient
 for n ≥ 1 — the ordinal of a in the additive pattern {0, a, …, a·(n+1); a <₁ a·(n+1)};
 dictionary: the roots of Σ_k are the multiples of a, the base-critical continuation row
 is the arc. True for n = 1, 2 (LU-A-T11 against LU-A-E3). *Falsifier:* r(Σ₄) ≠ φ(3,0).
+Status 2026-12-10 (A-R21): the operator valuation LU-A-D11, consistent with Qi's
+operations on 47,211 patterns, gives Σ_k the value φ(k−1,0) for k = 3..7. The conjecture
+now follows from LU-A-C8.
 
 **LU-A-K12** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R19).
 *Theorem J at level two* (`TrackA/RankTwo.lean`). Rules `M2`, `E2`, `steps2` on U2;
@@ -267,6 +287,9 @@ Status 2026-12-10 (A-R19): parts (a) and (b) are now THEOREMS on terms (LU-A-K12
 `theorem_J2`, `rank2_range`), with the dictionary between placed patterns and terms
 EXECUTED (LU-A-E2) — the standing of Theorem J. Part (c) (rows of step n, the bound
 φ(ω,0)) remains a conjecture.
+Status 2026-12-10 (A-R21): the first clause of (c) — "a pattern of rank φ(n,0) needs a
+row of step n" — is WITHDRAWN, conditionally on LU-A-C8: p_ep with three transfer rows
+has value φ(4,0) and only rows of step ≤ 3. The bound φ(ω,0) stands.
 
 **LU-A-D9** — DEFINITION, 2026-12-09 (A-R14). *Generator rows.*
 G(x, y, c, d) = (x, y, c, d, i, i+1)/2. Lemma M″ (PROVED from the definitions; EXECUTED

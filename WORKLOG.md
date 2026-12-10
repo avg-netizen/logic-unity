@@ -826,3 +826,24 @@ Not done: the rank of Σ₄; `core.c` (reflection-amalgamation) not read; order-
 in Lean not used; Track C (triangular dimension 3) untouched.
 
 Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 60 passed.
+
+## 2026-12-10 — round 27, Track A (Claude Fable 5.2, continuation C0036-9e465692)
+
+Steering file unchanged since 00:02. This round: the rank of Σ₄ (Target A3) through a
+valuation for repeated transfer rows.
+
+Results (`tracks/A-reflection-algebra/notes/A-R21.md`):
+
+- DEFINITION LU-A-D11: operator valuation for transfer rows in limit forests.
+- EXECUTED (`code/level3.py`, 16 s): consistent with Qi's operations on all 47,211
+  patterns with a transfer row and ≤ 9 rows; equal to the proved rank on the 29,983
+  TG-sequences; 1,200 descendants of the end patterns of Σ₄–Σ₆ consistent.
+- Values: Σ_k ↦ φ(k−1,0), k = 3..7; p_ep with n−1 transfer rows ↦ φ(n,0), n ≤ 6.
+- Conjecture LU-A-C8 (rank = this valuation); LU-A-C7 now follows from it; first clause
+  of LU-A-C6 (c) withdrawn conditionally.
+- No new Lean.
+
+Not done: the proof of LU-A-C8; generator and transfer rows in one valuation; Track C
+(triangular dimension 3) untouched.
+
+Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 61 passed.

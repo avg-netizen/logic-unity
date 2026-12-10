@@ -342,3 +342,13 @@ base rows to the node 0. The reflection side continues with φ(k−1,0) for ever
 φ(ω,0) for an arc to an indecomposable; the application side is proved to continue
 upward (r(Σ₄) > φ(2,0)) and is conjectured to follow (LU-A-C7). If it does, the level of
 a Veblen function is, on both sides, *how many copies of itself a point reaches*.
+
+**B5, addendum 2026-12-10 (A-R21).** The match of A-R20 extends, on executed evidence, to
+every level: with the operator valuation the application-side family has the values
+φ(k−1,0) that the reflection-side family "a <₁ a·k" has, k = 3, …, 7. The mechanism on
+the application side is now explicit: a limit row iterates an operator; a transfer row
+makes the number of iterations the value itself. On the reflection side the
+corresponding step is "one more copy of a inside the reach of a". Both are
+diagonalizations one level up, and both stop at φ(ω,0) — where the reflection side has
+the arc to an indecomposable, and the application side would need unboundedly many
+transfer rows.

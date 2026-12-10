@@ -200,11 +200,13 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 Theorem O, Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge,
 the pair-limit step and the ladder lemma, **Theorem J at level two with its exact range
 below φ(3,0)** — [notes/A-R19.md](notes/A-R19.md) — and the suprema for Φ₂ and Σ₃.
-Reflection side above ε₀ by oracle, and the match with Σ_k — [notes/A-R20.md](notes/A-R20.md).)
+Reflection side above ε₀ by oracle, and the match with Σ_k — [notes/A-R20.md](notes/A-R20.md).
+Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.md).)
 
-1. **Σ₄ and repeated transfer rows**: the rank of Σ₄ (known: > φ(2,0); predicted:
-   φ(3,0), LU-A-C7). Needs a valuation for a limit row over "continuation row, transfer
-   rows" when the transfer rows repeat — the analogue of the generator constructor.
+1. **Rank = operator valuation for transfer rows** (LU-A-C8; A-R21 has the definition
+   and the executed check, 47,211 patterns): rules on terms with a transfer marker that
+   reads the items to the left of its unit; the analogue of `theorem_J2`; values below
+   φ(ω,0). This would prove r(Σ_k) = φ(k−1,0) (LU-A-C7).
 2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).
