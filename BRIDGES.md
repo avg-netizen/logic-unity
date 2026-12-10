@@ -606,3 +606,14 @@ argument with im F and ker F excludes both unequal-rank configurations. It narro
 real dimension-four exact-leading Collatz residual to simultaneous rank-two drops.
 The weak diagonal example survives, so the next exclusion still needs the marked
 scalar value or a strict gap; the leading equations alone do not settle it.
+
+**B3, further addendum 2026-12-10 (C-R22): a finite criterion for the marked scalar.**
+For the first leading row l of the left marker, the d vector equations
+l F^a(T-F)=0, 0<=a<d, force marked bit degree at most one by Cayley–Hamilton
+and homogeneous-row annihilation. The existing moment certificate then excludes
+strictness under the usual first-entry bounds. For diagonal digit blocks, all weak
+radix gaps sum to zero, and the left-marker inequalities force these equations.
+This proves a strictness exclusion in every dimension with arbitrary nonnegative
+affine columns and marker matrices. The non-diagonal residual needs a proof of
+marked annihilation or another scalar bound; an unordered algebraic quotient
+does not automatically carry the strict gap.

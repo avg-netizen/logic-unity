@@ -4,7 +4,7 @@ Conjectures, questions, candidate definitions and refutations, all tracks. Appen
 rewrite an entry's statement — add a dated status line under it. Grades as in CHARTER §3.
 
 Current cross-repository results are recorded in the dated addendum at the end of this
-file (A-R46–A-R48 and C-R21). Historical statements and their earlier grades are retained.
+file (A-R46–A-R48 and C-R21–C-R22). Historical statements and their earlier grades are retained.
 
 ## Track A
 
@@ -1620,7 +1620,7 @@ twisted and ternary laws, none gives a tower that is not left self-distributivit
 Residual, not pursued: LU-D-Q4 for the symmetric ternary seed (binary shelves on
 Z_N × Z_N); a proof for all N of the translation-twist non-existence.
 
-## 2026-12-10 — cross-repository structural results (A-R46–A-R48, C-R21)
+## 2026-12-10 — cross-repository structural results (A-R46–A-R48, C-R21–C-R22)
 
 These are **PROVED by complete hand proofs**, with source dependencies identified.
 They use inherited kernel-checked statements but add no new kernel-checked theorem.
@@ -1690,3 +1690,19 @@ Both unequal-rank branches are excluded. The common rank-two residual and the
 non-exact-leading signatures remain open. Exact F_2 calibrations cover all 12
 admissible dimension-two tuples and all 1,176 admissible dimension-three tuples;
 the rational weak diagonal model still satisfies all eleven rule equalities.
+
+**LU-C-T40** — CONSTRAINT, PROVED (hand), 2026-12-10 (C-R22).
+In every dimension d>=1, a nonnegative affine interpretation with diagonal leading
+blocks for the five digits and weak orientation of all eleven rules has BitDegree I 1.
+The affine columns and marker leading matrices may be arbitrary nonnegative ones.
+If every symbol's first diagonal entry is at least one, the inherited degree-four
+moment obstruction excludes every strict rule. No rank or ExactLeading hypothesis
+is needed. Weak scalar radix equalities and the left-marker inequalities force
+f_j=t_j wherever the left marker's first row has positive weight.
+
+More generally, for arbitrary leading blocks, the finite marked-row condition
+l F^a(T-F)=0 for 0<=a<d implies BitDegree I 1; Cayley–Hamilton extends the condition
+to all a, and every mask containing two differences annihilates the marked row.
+The diagonal-digit part of the C-R21 residual is excluded. The non-diagonal case
+still needs a scalar bound in the original nonnegative coordinates: rank reduction
+alone need not preserve positivity or the strict marked gap.

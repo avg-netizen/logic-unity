@@ -1384,3 +1384,17 @@ censuses (12 dimension-two and 1,176 dimension-three admissible tuples), verifie
 Private companion integration in logic-lineages records the additive-R1/Qi transfer
 without relabeling II6/II7 as solved. No public papers publication is part of this round.
 Base reviewed: logic-unity 82d35f88f1fd07e9a16d3a23a2b0fa635fc333db.
+
+### Follow-up: the diagonal strictness obstruction (C-R22)
+
+The surviving weak diagonal model led to an exact marked-scalar deduction.
+In every dimension, weak orientation and diagonal digit leading blocks imply
+BitDegree I 1, with arbitrary nonnegative affine columns and marker matrices.
+With the standard first-entry bounds, the inherited Moments4 obstruction excludes
+every strict rule. A general finite criterion is l F^a(T-F)=0 for 0<=a<d.
+The proof retains the affine columns and avoids any positivity-losing basis change.
+
+The complete hand proof and exact inherited interfaces were independently reviewed
+against SystemT, BitDegree and no_strict_of_bitDegree4. No new numerical search,
+certificate, Lean source or compiler receipt was needed. The non-diagonal common
+rank-two family remains open; diagonal digits are now excluded at every dimension.

@@ -245,3 +245,18 @@ Both unequal FC/TA branches are excluded. If rank(FB)=rank(AT)=3, rank(T^2) must
 The common rank-two case, the marked scalar finite-difference question, and the
 non-exact-leading original signatures remain open. The existing weak diagonal model
 satisfies the stronger rank conditions, so strictness must enter any further exclusion.
+
+### Marked scalar update — C-R22
+
+The diagonal-digit subcase is now excluded in every dimension: weak orientation
+forces marked bit degree at most one, and the standard first-entry bounds allow
+the inherited moment obstruction to exclude every strict rule. This includes
+arbitrary nonnegative affine columns and arbitrary nonnegative marker matrices;
+it needs neither ranks nor ExactLeading. The new deduction is a complete,
+independently reviewed hand proof.
+
+For arbitrary leading blocks, the finite conditions l F^a(T-F)=0 for 0<=a<d
+already imply that same marked degree bound. The next structural target is a
+marked scalar constraint in the original nonnegative coordinates for the
+non-diagonal common rank-two residual. Rank-two images and corank-one quotients
+alone do not preserve the ordered strictness data.
