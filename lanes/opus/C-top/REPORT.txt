@@ -1,0 +1,138 @@
+Lane OpusC6 / C-top — report (2026-12-10, 15:05–15:45 CST)
+============================================================
+
+Goal: LU-C-C5' — in an upper triangular weakly orienting interpretation (first entries >= 1,
+markers normalized) whose top intermediate state m = d-1 is of kind (B), isolating m keeps
+weak orientation (W) and does not shrink any (0, last) gap (S). Prove for d = 4 (or 3), or
+refute exactly.
+
+OUTCOME IN ONE PARAGRAPH. LU-C-C5' is NOT proved and NOT refuted. PROVED (Lean, any
+dimension, kernel-checked): the exact reduction of (W)+(S) for the top state to the
+(a, last) entries, and through it an exact restatement of LU-C-C5' as a comparison of the
+through-m contributions of each rule's two sides (`top_WS_iff`); a sufficient row-wise form
+(`top_WS_of_through`), and its dimension-4 corollary closing strictness
+(`dim4_no_strict_of_top_through`). PROVED by exact example (`pxEx`): the row-wise form is
+strictly stronger than C5' at rows a >= 1 (it fails at row 1 while (W)+(S) hold), so the
+right target is `top_WS_iff`'s right-hand side, not the row-wise form. The structural point
+the brief asked for is now a theorem: for the top state, isolation changes ONLY the entries
+(a, last) with a < m (plus row/column m, which vanish on both sides of every rule).
+One of the eleven row-0 conditions is proved outright (`fR_through_zero`: fR's row-0
+condition holds whenever fR is not the strict rule); the other ten are open.
+
+PROVED (Lean)
+-------------
+File (new): lean/LogicUnity/Lanes/OpusC6/TopIsolate.lean, namespace LogicUnity.Lanes.OpusC6.
+`lake build LogicUnity.Lanes.OpusC6.TopIsolate` succeeds; every #print axioms gives
+[propext, Classical.choice, Quot.sound]. No sorry, no native_decide.
+
+1. isolate_eval_below (I) (hT : upper triangular) (m) (hml) :
+     ∀ w a b, b < m → (isolate I m hml).eval w a b = I.eval w a b.
+   (Any m, not only the top: paths ending below m never visit m.)
+2. isolate_eval_col / isolate_eval_row : for every nonempty word w, column m and row m of
+   (isolate I m hml).eval w are 0.  Rule.lhs_ne_nil / Rule.rhs_ne_nil.
+3. top_isolate_weak_iff (I) (hT) (hw : I.WeaklyOrients) (m) (hml)
+     (htop : ∀ b, m < b → b = last) :
+     (isolate I m hml).WeaklyOrients ↔
+       ∀ r a, a < m → iso.eval r.rhs a last ≤ iso.eval r.lhs a last.
+   (W) for the top state is exactly the (a, last) inequalities for rows a < m.
+4. eval_pair_through (I) (m) (hml) (x y) (a b) (a ≠ m) (b ≠ m) :
+     I.eval [x,y] a b = iso.eval [x,y] a b + I.mat x a m * I.mat y m b.
+   (No hypotheses: a two-letter word loses exactly one term.)
+5. throughTop I m hml w a := I.eval w a last − iso.eval w a last   (definition).
+   top_WS_of_through (I) (hT) (hw) (m) (hm0 : m ≠ 0) (hml) (htop)
+     (hP : ∀ r a, a < m → throughTop lhs a ≤ throughTop rhs a) :
+     iso.WeaklyOrients ∧ ∀ r, gap_I(r)(0,last) ≤ gap_iso(r)(0,last).
+6. dim4_no_strict_of_top_through (I : MatrixInterp 4) (hT) (h00) (hw)
+     (hP for normMarkers I and m = 3, all a < 3) : ∀ r, ¬ I.StrictlyOrients r.
+   (via OpusC4.dim4_no_strict_of_WS.)
+7. top_WS_iff (I) (hT) (hw) (m) (hml) (htop) :
+     ((W) ∧ (S))  ↔
+     ( (∀ r, throughTop lhs 0 ≤ throughTop rhs 0)
+       ∧ ∀ r a, a < m → throughTop lhs a − throughTop rhs a ≤ I.eval lhs a last − I.eval rhs a last ).
+   This IS LU-C-C5' for one interpretation, in exact form: at row 0 the lhs must lose no more
+   through m than the rhs; at the other rows the excess must be paid by the rule's own slack.
+
+File (new): lean/LogicUnity/Lanes/OpusC6/FRRow.lean (`lake build LogicUnity.Lanes.OpusC6.FRRow` ok)
+9. fR_through_rhs / fR_through_lhs : throughTop fR.rhs 0 = 0,
+     throughTop fR.lhs 0 = f(0,m)·▷(m,last)   (m ≠ 0, m ≠ last; no other hypotheses).
+   fR_through_zero (I : MatrixInterp d) (m) (hm0) (hml) (h00 : 1 ≤ I.mat .f 0 0)
+     (hns : ¬ I.StrictlyOrients .fR) :
+     I.mat .f 0 m * I.mat .rmark m last = 0 ∧ throughTop fR.lhs 0 ≤ throughTop fR.rhs 0.
+   So the fR row of LU-C-C5'-row0 (below) holds whenever fR itself is not the strict rule —
+   in particular always in d ≤ 3, and in d = 4 unless fR is strict. Any m, any d, no
+   triangularity.
+
+File (new): lean/LogicUnity/Lanes/OpusC6/RowExample.lean
+(`lake build LogicUnity.Lanes.OpusC6.RowExample` ok, 170 s; all axioms standard)
+8. pxEx : MatrixInterp 3, rows:
+     0 = [[1,0,0,0],[0,0,0,0],[0,0,1,1],[0,0,0,1]]
+     1 = 2 = t = [[1,0,0,0],[0,0,0,0],[0,0,0,1],[0,0,0,1]]
+     f = [[1,0,0,0],[0,0,1,0],[0,0,1,1],[0,0,0,1]]
+     ◁ = diag(1,0,0,1)
+     ▷ = [[1,0,0,0],[0,0,0,0],[0,0,0,1],[0,0,0,1]]
+   pxEx_triangular, pxEx_first (first entries 1), pxEx_kindB (state 2: t=1=2=0, f=1),
+   pxEx_weak, pxEx_isolate_weak (isolating 2 keeps (W)), pxEx_row1_fails (rule fR at row 1:
+   throughTop lhs = f(1,2)·▷(2,3) = 1 > 0 = throughTop rhs). (S) holds trivially (row 0 is e0
+   for every letter, all (0,3) gaps 0 before and after).
+   CAVEAT: states 1, 2 are not reachable from 0 in pxEx, so this refutes only the row-wise
+   sufficient condition of item 5 at rows a >= 1, not LU-C-C5'.
+
+DERIVATION (by hand, not in Lean; checked against items 4/7): the through-m terms
+------------------------------------------------------------------------------
+Notation for top m, a < m: c_σ(a) = σ(a,m), s_σ = σ(m,m), e_σ = σ(m,last), U_σ = block of
+rows/cols < m. With markers normalized, ▷ has column m zero and ◁ has row m zero; kind (B):
+s_t = s_1 = s_2 = 0. Since m's only exit is last, throughTop w a = Σ_{w=uσv} P(u)(a,m)·e_σ.
+  rule  throughTop lhs    throughTop rhs
+  fR    c_f e_▷           0
+  tR    c_t e_▷           c_2 e_▷
+  f0    c_f e_0           c_0 e_f
+  f1    c_f e_1           c_0 e_t
+  f2    c_f e_2           c_1 e_f
+  t0    c_t e_0           c_1 e_t
+  t1    c_t e_1           c_2 e_f
+  t2    c_t e_2           c_2 e_t
+  l0    c_◁ e_0           c_◁ e_t
+  l1    c_◁ e_1           c_◁ e_f + (U_◁ c_f + c_◁ s_f) e_f
+  l2    c_◁ e_2           c_◁ e_f + (U_◁ c_f + c_◁ s_f) e_t
+So the row-0 half of top_WS_iff asks, e.g. for fR, f(0,m)·▷(m,last) = 0, and for tR,
+(t(0,m) − 2(0,m))·▷(m,last) ≤ 0. In d = 3 (noStrict_three) every (0,last) gap is 0, and the
+fR gap at (0,last) is ≥ (f00 − 1)▷(0,last) + f(0,m)▷(m,last), so f(0,m)▷(m,last) = 0 whenever
+fR is not strict (PROVED, item 9). In d = 4 the fR row is open only when fR itself is the
+strict rule, where it says the strict fR gap does not pass through state 3.
+The tR row needs t(0,m) ≤ 2(0,m) when ▷(m,last) > 0; rule t2 at (0,m) gives it in d = 2
+(no states strictly between 0 and m) but in d ≥ 3 the middle-state terms
+Σ_{0<k<m} (t(0,k)2(k,m) − 2(0,k)t(k,m)) interfere. Not done.
+
+OBSTRUCTION (why not proved in d = 3/4 in the time)
+---------------------------------------------------
+The row-0 conditions are bilinear in (c, e) and are not implied rule by rule by the
+column-m constraints (rows < m, column m: e.g. f2: U_f c_2 ≥ U_1 c_f + c_1 s_f) and the
+row-m constraints (1-dimensional system on (s, e): e_t ≥ e_1, e_t ≥ e_2, φe_2 + e_f ≥ e_1,
+φe_▷ + e_f ≥ e_▷, ...) taken separately: each row-0 inequality needs a mix of both, as the
+d = 2 analysis shows (c_f > 0 forces f_m < 1 via f2+t1: c_2(1−φ²) ≥ c_f(1+φ); then fR at
+row m forces e_f ≥ (1−φ)e_▷ > 0 when e_▷ > 0, and only the (0,last) rule entries rule out
+c_f e_▷ > 0). A proof must use the (0,last) rule entries themselves, i.e. the cycle-type
+argument of Theorem U / ProofsDim3General restricted to the through-m layer. Not attempted
+in Lean.
+
+CONJECTURES
+-----------
+LU-C-C5' (unchanged): stands; restated exactly by top_WS_iff.
+LU-C-C5'-row0 (new, the d = 4 kernel): upper triangular, first entries ≥ 1, markers
+  normalized, weakly orienting, top state m = d−1 of kind (B), all intermediate states live
+  ⇒ ∀ r, throughTop r.lhs 0 ≤ throughTop r.rhs 0  (table above).
+  This is exactly (S) for the top state. Falsifier: an exact example with c_f(0)e_▷ > 0, or
+  (c_t(0) − c_2(0))e_▷ > 0, or any row of the table reversed at row 0.
+  Evidence: predecessor's 1330 d = 3 runs targeting the isolated (a,last) gaps (equivalent to
+  the row-0 condition in d = 3, since all (0,3) gaps vanish there) found none.
+Row-wise form (item 5 hypothesis at rows a ≥ 1): REFUTED as a necessary condition (pxEx),
+  unreachable rows only.
+
+Files (all new)
+---------------
+lean/LogicUnity/Lanes/OpusC6/TopIsolate.lean, RowExample.lean, FRRow.lean
+lanes/opus/C-top/REPORT.txt
+Build: `lake build LogicUnity.Lanes.OpusC6.TopIsolate LogicUnity.Lanes.OpusC6.RowExample
+LogicUnity.Lanes.OpusC6.FRRow` succeeds; zero sorry, no native_decide; every #print axioms
+[propext, Classical.choice, Quot.sound].
+No existing file edited. No git. LogicUnity.lean and supervisor/ untouched.

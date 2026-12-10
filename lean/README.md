@@ -642,3 +642,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `Lanes/OpusC4/` (Opus lane `lanes/opus/C-isolate`): `isolate`, `no_strict_of_dead_state`, `dim4_all_live`, `dim4_kindB_one_le`, `dim4_no_strict_of_WS`, `triangular_dim4_of_someWS`, `cxEx`, `cxEx_isolate_one_fails`.
 `Lanes/OpusC5/` (Opus lane `lanes/opus/C-companion`): `entry_mul`, `exit_mul`, `state1_kindC_dead`, `state1_kindA_dead`, `penult_kindA_dead`, no-edge lemmas, `dim3_*` cells, `gap_identity3`.
 `Lanes/OpusA6/` (Opus lane `lanes/opus/A-bo`): `L`, `first_limit_1`…`_4`, `L_shape`, `tail_limit_*`, `X5_stable`, `X5_below`, `X5_rank_le`.
+`Lanes/OpusC6/` (Opus lane `lanes/opus/C-top`): `isolate_eval_below`, `top_isolate_weak_iff`, `top_WS_iff`, `top_WS_of_through`, `dim4_no_strict_of_top_through`, `fR_through_zero`, `pxEx`.

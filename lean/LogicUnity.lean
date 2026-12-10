@@ -216,3 +216,6 @@ import LogicUnity.Lanes.OpusA6.Shifted
 import LogicUnity.Lanes.OpusA6.Probe
 import LogicUnity.Lanes.OpusA6.Probe2
 import LogicUnity.Lanes.OpusA6.Probe3
+import LogicUnity.Lanes.OpusC6.TopIsolate
+import LogicUnity.Lanes.OpusC6.FRRow
+import LogicUnity.Lanes.OpusC6.RowExample

@@ -1079,6 +1079,11 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T30** — KERNEL-CHECKED, 2026-12-10 (C-R19 §6; Opus lane `lanes/opus/C-top`).
+`top_WS_iff` (LU-C-C5′ in exact per-rule form), `dim4_no_strict_of_top_through`,
+`fR_through_zero`; `pxEx` refutes the row-wise sufficient form at rows ≥ 1. Open:
+LU-C-C5′-row0 (row-0 losses through the top state, rule by rule).
+
 **LU-C-T29** — KERNEL-CHECKED, 2026-12-10 (C-R19 §5; Opus lane `lanes/opus/C-companion`).
 Edge cases of kinds (A)/(C) in every dimension (`state1_kindC_dead`, `state1_kindA_dead`,
 `penult_kindA_dead`), no-edge lemmas between adjacent kinds, dimension-3 cells
