@@ -187,6 +187,13 @@ conditions, `Target_Dim2General`, the escape example, the restriction theorem in
 dimension and the first-entries lemma — see [notes/C-R13.md](notes/C-R13.md) and
 `lean/README.md`.)
 
+0″. **Where triangular dimension 4 stands (2026-12-10, after C-R17 §§8–11 and C-R18).**
+   Settled: equal binary diagonals (d ≤ 5, `triangular_equal_binary_diagonal`), unequal
+   states dead after normalizing (d ≤ 5, `triangular_dim5_dead_unequal`), kind (B) with
+   f_i > 1 at the lowest enterable position, kinds (A)/(C) in dimension 2 and whenever
+   alone. Remaining (`triangular_dim4_residual`): a live unequal state of kind (B) with
+   f_i ≤ 1 or with an enterable state below it, or of kind (A)/(C) with a live
+   companion. Lanes on both (C-isolate, C-companion).
 0′. **Dimension 4** (C-R17, [notes/C-R17.md](notes/C-R17.md)): the combinatorial half is
    done in every dimension and kernel-checked in degree 4 (`no_strict_of_bitDegree4`);
    what remains is the algebraic half, `BitDegree I 4` under strictness. Upper
