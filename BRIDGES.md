@@ -534,3 +534,9 @@ with range exactly below Ξ; Qi's p_BO is ≥ Ξ·ω. On the reflection side the
 territory (ϑ(Ω²·ω²), ϑ(Ω³), … toward ϑ(Ω^ω)) is notated by five- and six-node patterns; a
 translation of the pending-copy transformers B_d to patterns of resemblance is the open
 step (LU-A-Q14).
+
+**B5, addendum 2026-12-10 (A-R40).** The translation extends above the Γ₀ gadget to tops
+with indecomposables: a high summand of exponent e ↦ a transfer row with its pending copy
+and e leaves; rank ternary τ x 0 over a transfinite base hierarchy, kernel-checked; the
+oracle's ϑ-terms match on 523 canonical inputs. The second gadget (reading ϑ(Ω³)) has nine
+rows. Both sides now reach ϑ(Ω³) with patterns of matching size (six nodes, nine rows).

@@ -175,6 +175,19 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K46** — KERNEL-CHECKED, 2026-12-10 (A-R40). The second gadget: nine rows of rank
+the least z with F_j(z) = z for every j < z (`raw_second`, `second_least`; reading
+φ(1,0,0,0) = ϑ(Ω³)); F_{ω²}(0) < it < Ξ.
+
+**LU-A-K45** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R40; Astra lane
+`lanes/astra/A-mixed`, reviewed). The extended translation above the Γ₀ gadget: rows
+T[K,N^e] per high summand, x bare T, closing L have rank `ternary τ x 0`
+(`raw_translated`); nine rows of rank F_{ω²}(0) (`raw_omega_squared`, reading ϑ(Ω²·ω²)).
+
+**LU-A-D25** — DEFINITION, 2026-12-10 (A-R40). The base hierarchy F_a (F₀ = ω^·,
+F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
+`Lanes/AstraA5/Levels.lean`) and the extended translation of tops above G.
+
 **LU-A-K44** — KERNEL-CHECKED, 2026-12-10 (A-R39 §8).
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
@@ -183,6 +196,7 @@ half; that ω^ω ≤₁ ω^ω + 1 is open).
 d ≥ 1 in Wilken's/Rathjen's ϑ (d = 1: φ(ω,0); d = 2: Λ, both by the readings of A-R34,
 A-R36), hence Ξ = sup_d B_d(g₀)(0) = ϑ(Ω^ω), the small Veblen ordinal. On the reflection
 side ϑ(Ω^ω) (tool display ϑ(ϑ₁(ϑ₁(1)))) has no pattern with six nodes or fewer (A-R35).
+Status (A-R40): consistent — the second gadget (reading ϑ(Ω³)) is proved below Ξ.
 *Falsifiers:* B₃(g₀)(0) ≠ the least common fixed point of the three-place-level functions
 of order 3 (intrinsically: the analogue of `sibling_least` one level up); or a
 reflection-side pattern for an ordinal strictly between the F(d) ranks that the
