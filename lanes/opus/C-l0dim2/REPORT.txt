@@ -1,0 +1,44 @@
+Lane OpusC12 / C-l0dim2 — report (2026-12-10, 15:40–15:55 CST)
+================================================================
+Goal: LU-C-row0-l0 in d = 2 (m = 1, kind (B): s_t = s_1 = s_2 = 0), i.e. e_0 <= e_t when c_◁ > 0.
+Notation: a_σ = σ(0,0), c_σ = σ(0,1), v_σ = σ(0,2), s_σ = σ(1,1), e_σ = σ(1,2); A = a_◁, C = c_◁.
+
+OUTCOME: NOT PROVED. No Lean file written (no time for a checked one; nothing under
+lean/LogicUnity/Lanes/OpusC12/). Hand derivation below is a precise reduction, checked by
+hand only. Nothing refuted.
+
+1. (0,0) pattern — CORRECTION to C-row0b. With all first entries >= 1, the chain
+   tR (a_t>=a_2), l2 (a_2>=a_f a_t), t0 (a_0>=a_1), f1 (a_1>=a_0 a_t), f2 (a_2>=a_1)
+   forces a_f = a_t = a_2 = a_0 = a_1 = 1. C-row0b sampled a_0 = a_1 = α free; f2 at (0,0)
+   (a_f a_2 >= a_1 a_f) forces α <= 1, so α = 1. Only a_◁, a_▷ are free.
+2. Since no rule is strict in d = 2 (Dim2General), every rule is an EQUALITY at (0,2).
+   fR at (0,2): v_f + c_f e_▷ = 0, so v_f = 0 and c_f e_▷ = 0.
+   f0: c_f e_0 = c_0 e_f.   t2: c_t e_2 = c_2 e_t.
+   t0: v_0 = v_1 + c_1 e_t − c_t e_0.
+   f1 (with v_f = 0): v_t = c_f e_1 + c_t e_0 − (c_0 + c_1) e_t.
+   t1 + f2: v_t = (c_1 + c_2) e_f − c_f e_2 − c_t e_1.
+   hence (*)  (c_0 + c_1) e_t + (c_1 + c_2) e_f = c_f (e_1 + e_2) + c_t (e_0 + e_1).
+   l0: C (e_t − e_0) = A (v_0 − v_t)   [so goal ⟺ v_0 >= v_t, as C-row0b said].
+   l1 − l0, with t0 and f1:
+   (E)  A [2 c_t e_0 − (c_0 + 2 c_1) e_t + c_f (e_1 − e_f)] = C [(s_f + 1) e_f + e_0 − e_t − e_1].
+   (Matches C-row0b's identity with α = 1, v_t substituted.)
+3. Row-1 inequalities at (1,2) in kind (B): t0 gives e_1 <= e_t; t1 gives e_2 <= e_t;
+   f1: s_f e_1 + e_f >= s_0 e_t + e_0; f2: s_f e_2 + e_f >= e_1; f0: s_f e_0 + e_f >= s_0 e_f + e_0;
+   l0: s_◁ (e_0 − e_t) >= 0.
+   (0,1) inequalities (a = 1): c_1 >= c_t (f1), c_2 >= c_t (t2), c_2 >= c_f + c_1 s_f (f2),
+   c_1 >= c_f + c_2 s_f (t1), A c_0 + C s_0 >= A c_t (l0), A c_1 >= A c_f (1 + s_f) + C s_f^2 (l1).
+
+MISSING STEP (exact). Assume e_0 > e_t for contradiction. Then v_0 < v_t by l0. What is
+needed is a sign for one side of (E): the RHS bracket (s_f+1) e_f + e_0 − e_t − e_1 is
+> 0 whenever (s_f + 1) e_f >= e_1 (e.g. s_f >= 1 with row-1 f1, or e_f >= e_1), so a proof
+needs  A [2 c_t e_0 − (c_0 + 2 c_1) e_t + c_f (e_1 − e_f)] <= 0  under e_0 > e_t, i.e. a
+bound 2 c_t e_0 + c_f e_1 <= (c_0 + 2 c_1) e_t + c_f e_f, to come from (*), f0
+(c_f e_0 = c_0 e_f), c_1 >= c_t and the row-1 inequalities. I did not close it: the
+remaining case split is s_f < 1 with e_f < e_1 / (1 + s_f), where row-1 f1 only gives
+e_f > e_0 − s_f e_1 > e_t − s_f e_1. Suggested next move: an exact LP/Farkas certificate
+in the variables (c, e) for fixed (s_0, s_f, A/C), now using a ≡ 1 and v_f = 0 (both were
+free/unused in the C-row0b search), then transcribe to nlinarith in the style of
+OpusC9/TT2Dim2.lean (hw r i j + mul_apply_three' + triangular zeros).
+
+Files: lanes/opus/C-l0dim2/REPORT.txt only. No existing file edited; no git; LogicUnity.lean
+and supervisor/ untouched.
