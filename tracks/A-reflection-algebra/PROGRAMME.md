@@ -95,6 +95,7 @@ A candidate earns attention by returning one of these as a consequence:
 | # | Known value | Source |
 |---|---|---|
 | K1 | ε₀ = order type of the core of R₁ | Carlson (LITERATURE, via logic-lineages) |
+| K2′ | below \|KPl₀\|: ε₀ (least <₂ pair), φ(2,0) (two <₂-successors), φ(ω,0), Γ₀, Bachmann–Howard (first <₂-chain of three) | Wilken 2021 §3 (read); ε₀ and φ(2,0) matched from the Laver side by Theorems E and J (round 9) |
 | K2 | \|KPl₀\| for the core of R₂ | Wilken 2018 (same); matched from the Laver side by Qi's announced r(p_BO) = ψ(Ω_ω) (round 6; not proved in print) |
 | K3 | The tables A_n, with row periods (row 1: 1,1,2,4,4,8,8,8,8,16,…) | EXECUTED, `results/laver_harness.json` |
 | K4 | Laver's F dominates every PA-provably total function | Qi 2025/26 (LITERATURE read); from "A_∞ is free" alone by Theorem Q (round 4) |
@@ -150,6 +151,15 @@ continuation rows can be replaced by what they produce (Theorem R). p_ep is the 
 pattern violating NEST, its fundamental sequence stays inside, and
 r(p_ep.E(m)) = ω↑↑(2^m+1) (Theorem E).
 
+**Round 9: two landmarks shared with the reflection side**
+([notes/A-R09.md](notes/A-R09.md)). A continuation row with a forest of limit rows over it
+(a *unit*) iterates t ↦ t + ω^t at its node, ω^λ times for a limit forest of value λ;
+units may be nested inside limit forests. Theorem J: the rank is given by this valuation,
+and the ranks of unit forests are exactly the ordinals below φ(2,0). Wilken's analysis of
+R₂ (read this round) has ε₀ as the root of the least <₂ pair and φ(2,0) as the root below
+the least ordinal with two <₂-successors. So the two sides change character at the same
+two ordinals. No map between the patterns yet.
+
 **The gap that makes K4 the central target.** "F is total" (equivalently, the periods of
 row 1 are unbounded) is provable from I3, is not provable in PA, and no bound between is
 known: it is open whether ZFC proves it (LITERATURE read). The patterns side has exact
@@ -186,20 +196,20 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done so far: Dougherty–Jech and Qi read in full; LU-A-Q3, Q5 (yes/no), Q6, Q8 answered;
-the rank identified; Theorems O, R, E.)
+(Done so far: Dougherty–Jech and Qi read in full; Wilken's R₂ landmarks read; LU-A-Q3,
+Q5 (yes/no), Q6, Q8 answered; the rank identified; Theorems O, R, E, J.)
 
-1. **How far mixed sequences go** (LU-A-Q10). Nested crossings of NEST: p_ep followed by
-   further rows, a continuation row over a block that already contains one, a limit over
-   that. Find the supremum of the ranks of the class, or show it is unbounded below some
-   named ordinal. This decides whether level two needs the rows outside the class.
-2. **Pointer sequences that are not depth-first** (LU-A-Q9): prove the absorption rule
-   suggested by the data, extending Theorem O to everything Φ produces.
-3. **Enlarge the class**: rows with critical point at a base cardinal (x ∈ {1, 2}) and
-   six-entry rows of step 2, the two ingredients of p_ε₀ and p_BO. Write their rules as
-   in Lemma M.
-4. **The reflection side**: state what "copy the tail from y with x redirected to y"
-   corresponds to in R₁/R₂ (Wilken's description of the R₂ core).
+1. **The next kind of row** (LU-A-C5, LU-A-Q11): a pattern of rank φ(2,0), and the
+   valuation one level up. Prediction to test: the class stops at φ(ω,0) or Γ₀, Wilken's
+   next landmarks (first α <₂ β <₁ γ; first fall-back onto the main line).
+2. **The map** between unit forests and order-2 patterns, in Theorem D's form: the unit
+   forest of rank γ against the R₂-pattern on (ω^γ, lh(ω^γ)]. First case γ = ε₀, interval
+   ending at ε₀·(ω+1) with the least <₂ pair at its top. Needs Wilken's tracking chains
+   for small ordinals (his 2012/2018 papers, local).
+3. **Where the Bachmann–Howard ordinal sits** on the application side: Wilken's landmark
+   is the first <₂-chain of three; the candidate is rows with critical point at a base
+   cardinal (p_BO). Read Qi's marked patterns against this.
+4. **LU-A-Q9** (pointer sequences that are not depth-first), LU-A-Q10 upper bound.
 5. D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q, as before.
 
 ## What would end the track

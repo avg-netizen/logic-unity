@@ -167,6 +167,37 @@ r(p_ep.E(m)) = ω↑↑(2^m + 1) and r(p_ep) = ε₀. The first value of the ran
 the canonical patterns. Not Qi's announced r(p_ε₀) = ε₀, which concerns a pattern outside
 mixed sequences.
 
+**LU-A-D7** — DEFINITION, 2026-12-09 (A-R09). *Unit forests.*
+Forests whose nodes carry children and units; a unit is a continuation row C(x, y) at a
+node y with parent x, followed by a forest of limit rows over it, which is again a unit
+forest. Valuation: child: t := t + ω^t(c); unit with limit forest of value λ:
+t := g^(ω^λ)(t) for g(t) = t + ω^t.
+
+**LU-A-T7** — PROVED, 2026-12-09 (A-R09). *Theorem J.*
+Qi's rank of a unit forest is its valuation; the ranks of unit forests are exactly the
+ordinals below φ(2,0). EXECUTED: closure of the class under the three rules and the
+behaviour of the valuation on 85,657 unit forests (≤ 9 rows). Values: ε₀·ω, ε₀^ε₀, ε₁,
+ε_ω, ε_(ω^ω), ε_(ε₀) for named small patterns.
+
+**LU-A-K4** — CALIBRATION, 2026-12-09 (A-R09).
+Two landmarks shared by the two sides, each proved on its own side: ε₀ (root of the least
+pair α <₂ β in R₂, Wilken; least rank needing a limit row over a continuation row,
+Theorems E, J) and φ(2,0) (root of the component of the least ordinal with two
+<₂-successors, Wilken; least rank that no unit forest has, Theorem J). Not established: a
+map between unit forests and order-2 patterns; the count of units does not match the
+count of <₂-edges.
+
+**LU-A-C5** — CONJECTURE, 2026-12-09 (A-R09).
+The next kinds of configuration line up as well: patterns with a row that iterates "a
+unit inside the limit forest" have ranks up to exactly φ(ω,0) or Γ₀ (Wilken's next
+landmarks), and the Bachmann–Howard ordinal (first <₂-chain of three) first needs a row
+with critical point at a base cardinal. *Falsifier:* a mixed sequence with all critical
+points at node rows and rank ≥ the Bachmann–Howard ordinal; or a class boundary on the
+application side strictly between Wilken's landmarks with no reflection-side counterpart.
+
+**LU-A-Q11** — QUESTION, 2026-12-09 (A-R09).
+The least (or any explicit) pattern of rank φ(2,0).
+
 **LU-A-Q9** — QUESTION, 2026-12-09 (A-R08).
 Rank of pointer sequences that are not depth-first, in general. Data: (0,1,0,1) ↦ ω²,
 (0,0,2,1) ↦ ω², (0,1,2,0,1) ↦ ω^(ω+1); by hand (0,1,2,0,2) ↦ ω^(ω²),
@@ -177,6 +208,8 @@ them. Matters because 3,349 of 4,961 small NEST + REF sequences expand to such s
 The supremum of the ranks of mixed sequences. One reference crossing NEST gives ε₀;
 nested crossings are not analysed. *Falsifier of "the class is small":* a mixed sequence
 of rank ≥ ε_ω, or Γ₀.
+Status 2026-12-09 (A-R09): the supremum is at least φ(2,0) (Theorem J, LU-A-T7); ε_ω is
+N(0) N(3) C(3,4) N(5) N(5). Upper bound open.
 
 **LU-A-L3** — EXECUTED, 2026-12-09 (A-R06).
 On canonical patterns the order of ordinals is the lexicographic order of pattern

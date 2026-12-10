@@ -10,7 +10,8 @@ cd "$(dirname "$0")"
   && python3 blp_census.py 300 > ../results/blp_census.json \
   && python3 short_rows.py > ../results/short_rows.json \
   && python3 forest_rank.py > ../results/forest_rank.json \
-  && python3 mixed.py 7 > ../results/mixed.json )
+  && python3 mixed.py 7 > ../results/mixed.json \
+  && python3 units.py 9 > ../results/units.json )
 ( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
   && python3 rewriting.py > ../results/rewriting.json \
   && python3 triangular.py > ../results/triangular.json \

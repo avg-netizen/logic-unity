@@ -1,7 +1,7 @@
 {
-  "round_id": "C0013-7c16f8a6",
-  "track": "C",
+  "round_id": "C0014-d7f49942",
+  "track": "A",
   "advance": true,
-  "summary": "Theorem K: upper triangular interpretations with diagonal in {0,1} (the polynomially bounded class) cannot orient the Collatz rewriting system in any dimension <= 8, with real entries and any number of states of jump number <= 8. New method: orbit certificates. The potentials of the class lie in a cone K_d of gap-restricted subword counts (definition + Lemma A); a pumping lemma shows lengthening a block of >= d-1 copies cannot decrease any such count; and <f^7 tt> (515) derives <f^9 tt> (2051) in T using all eleven rules. Smaller certificates for d <= 2..7 (47->425, 31->283, 73->577, 145->577, 290->1154, 259->2051). Theorem G (every dimension): a strict digit rule needs an intermediate state looping on the digits. The all-dimensions statement asked for in the steering note is NOT reached; it is reduced to an orbit-recurrence conjecture (LU-C-C2), with the obstruction to a Theorem-U-style proof recorded.",
-  "checkpoint": "tracks/C-collatz/notes/C-R06.md"
+  "summary": "Theorem J: ranks above epsilon_0. A continuation row with a forest of limit rows over it (a unit) iterates t -> t + omega^t at its node, omega^lambda times for a limit forest of value lambda; units may be nested inside limit forests; Qi's rank equals this valuation, and the ranks of unit forests are exactly the ordinals below phi(2,0) (proved; class closure and valuation checked on 85,657 patterns). Named values: epsilon_0*omega, epsilon_1, epsilon_omega, epsilon_(epsilon_0). Calibration against Wilken's analysis of R_2 (read this round): epsilon_0 (root of the least <_2 pair) and phi(2,0) (root below the least ordinal with two <_2-successors) are the first two landmarks on both sides, each by proof on its own side. Not established: a pattern-level map (level-two Theorem D); conjecture LU-A-C5 with falsifier registers the next predicted landmarks.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R09.md"
 }

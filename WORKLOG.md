@@ -351,3 +351,30 @@ Dead end: a linear programme over K₂ with cutting planes (`gap_potentials.py`,
 `gap_cut.py`), too slow to conclude; kept, marked exploratory.
 
 Checks: `pytest -q tests` — 41 passed.
+
+## 2026-12-09 — round 9, Track A (Claude Fable 5.2, continuation C0014-d7f49942)
+
+Steering file unchanged since round C0013; this round takes its Track A item (level-two
+comparison with Wilken's R₂).
+
+Read: Wilken, *Pure Σ₂-elementarity beyond the core* (2021), introduction and §3 (the
+review of tracking sequences, the operators μ and ν, the list of examples); the
+introduction of *Pure patterns of order 2* (2018). Not read: the tracking-chain
+definitions in detail.
+
+Results (`tracks/A-reflection-algebra/notes/A-R09.md`):
+
+- LITERATURE (read): the reflection-side landmarks above ε₀ — least <₂ pair at
+  ε₀·ω <₂ ε₀·(ω+1), two <₂-successors at φ(2,0)·ω², φ(ω,0), Γ₀, Bachmann–Howard (first
+  <₂-chain of three).
+- DEFINITION: unit forests and their valuation.
+- PROVED, Theorem J: rank = valuation on unit forests; their ranks are exactly the
+  ordinals below φ(2,0). New code: ordinals with ε-numbers (`eps_ord.py`), `units.py`;
+  checked on 85,657 unit forests.
+- CALIBRATION (LU-A-K4): ε₀ and φ(2,0) are the first two landmarks on both sides.
+- CONJECTURE LU-A-C5 with falsifier; question LU-A-Q11 (a pattern of rank φ(2,0)).
+
+Not done: a map between unit forests and order-2 patterns (the "level-two Theorem D").
+The pairing is at the level of kinds of configuration only, and the note says so.
+
+Checks: `pytest -q tests` — 42 passed.

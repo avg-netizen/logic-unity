@@ -156,3 +156,13 @@ termination" is certified by finitely many genuine computations of the map, and 
 all-dimensions question becomes a recurrence property of orbits (LU-C-C2). *To break:* a
 dimension in which no pair or cycle exists although the class still fails for another
 reason — then orbit recurrence is not the right invariant.
+
+**B5, addendum 2026-12-09 (A-R09).** The bridge has a second proved pier and a measured
+span between. On both sides ε₀ and φ(2,0) are the first two ordinals at which a new kind
+of configuration is needed: in R₂ the first <₂ pair and the first point with two
+<₂-successors (Wilken); among patterns of embeddings the first limit taken over a
+continuation row and the first rank beyond all nestings of such units (Theorems E, J).
+Between them each side uses one kind of configuration. The bridge is still at the level
+of kinds, not of patterns: the number of units does not track the number of <₂-edges.
+*To make it a theorem:* Theorem D's form at γ = ε₀ (the unit forest against the R₂-pattern
+on (ε₀, ε₀·(ω+1)]). *To break:* LU-A-C5's falsifier.

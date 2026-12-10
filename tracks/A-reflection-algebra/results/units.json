@@ -1,0 +1,67 @@
+{
+ "what": "unit forests: ranks above epsilon_0 (Theorem J)",
+ "facts (<= 9 rows)": {
+  "unit forests": 92574,
+  "with a continuation row": 85657,
+  "with a unit inside a limit forest": 13062,
+  "by last-row rule": {
+   "successor": 14805,
+   "limit": 44896,
+   "M": 25956
+  }
+ },
+ "examples": {
+  "p_ep": {
+   "rows": "N(0) N(3) C(3,4) N(5)",
+   "rank": "e_0"
+  },
+  "p_ep + root": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(0)",
+   "rank": "e_0 + 1"
+  },
+  "p_ep, then a child of the root": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(3)",
+   "rank": "w^(e_0 + 1)"
+  },
+  "the same, then p_ep again": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(3) N(0) N(8) C(8,9) N(10)",
+   "rank": "w^(e_0 + 1) + e_0"
+  },
+  "p_ep, then a child of node 2": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(4)",
+   "rank": "w^(w^(e_0 + 1))"
+  },
+  "p_ep, then the continuation row again": {
+   "rows": "N(0) N(3) C(3,4) N(5) C(3,4)",
+   "rank": "w^(w^(e_0*2))"
+  },
+  "p_ep, then a second unit": {
+   "rows": "N(0) N(3) C(3,4) N(5) C(3,4) N(7)",
+   "rank": "e_1"
+  },
+  "two limit rows over one continuation row": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(5)",
+   "rank": "e_w"
+  },
+  "three limit rows": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(5) N(5)",
+   "rank": "e_(w^(2))"
+  },
+  "a limit row with a child": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(6)",
+   "rank": "e_(w^(w))"
+  },
+  "a chain of three limit rows": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(6) N(7)",
+   "rank": "e_(w^(w^(w)))"
+  },
+  "a unit inside the limit forest": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(6) C(6,7) N(8)",
+   "rank": "e_(e_0)"
+  },
+  "the same, two levels": {
+   "rows": "N(0) N(3) C(3,4) N(5) N(6) C(6,7) N(8) N(9) C(9,10) N(11)",
+   "rank": "e_(e_(e_0))"
+  }
+ }
+}

@@ -558,3 +558,36 @@ def test_pumping_lemma_and_orbit_certificates():
     # the factor ">t" never increases: no right-hand side starts with t or contains ">t"
     from rewriting import RULES as RR
     assert not any(r.startswith("t") or ">t" in r for _, r in RR)
+
+
+# ---- Round 9, Track A ------------------------------------------------------------------
+def test_unit_forests_and_ranks_below_phi_2_0():
+    import units as un
+    import eps_ord as eo
+    import mixed as mx
+    # ordinal arithmetic with epsilon numbers
+    e0, e1 = eo.eps(eo.ZERO), eo.eps(eo.ONE)
+    assert eo.omega_pow(e0) == e0 and eo.lt(eo.g(eo.g(eo.g(e0))), e1)
+    assert eo.cmp(eo.add(eo.nat(5), e0), e0) == 0 and eo.lt(e0, eo.add(e0, eo.ONE))
+    assert eo.J(eo.ONE, eo.ZERO) == e0 and eo.J(eo.ONE, e0) == e1
+    assert eo.J(eo.nat(2), eo.ZERO) == eo.eps(eo.OMEGA) and eo.J(e0, eo.ZERO) == eo.eps(e0)
+    t = eo.ZERO
+    for _ in range(4):
+        t = eo.g(t)
+    assert eo.show(t) == "w^(w^(w))" and eo.lt(t, e0)
+    # p_ep and its neighbours
+    V = lambda *rows: un.V(un.from_rows(*rows))
+    P = un.P_EP
+    assert mx.to_blp(P) == BL.P_EP and V(*P) == e0
+    assert eo.show(V(*P, ("N", 3))) == "w^(e_0 + 1)"                       # e_0 * w
+    assert V(*P, ("C", 3, 4), ("N", 7)) == e1
+    assert V(("N", 0), ("N", 3), ("C", 3, 4), ("N", 5), ("N", 5)) == eo.eps(eo.OMEGA)
+    assert V(("N", 0), ("N", 3), ("C", 3, 4), ("N", 5), ("N", 6), ("C", 6, 7), ("N", 8)) == eo.eps(e0)
+    # the rules stay inside the class and the valuation follows them
+    res = un.theorem_J_facts(6)
+    assert res["with a continuation row"] == 433 and res["with a unit inside a limit forest"] == 17
+    # not a unit forest: a continuation row at a root, a reference into a closed unit
+    assert un.parse((("N", 0), ("N", 0), ("C", 3, 4))) is None
+    assert un.parse(P + (("N", 0), ("N", 6))) is None
+    # agreement with the proved towers of round 8 on the first term of p_ep
+    assert V(("N", 0), ("N", 3), ("C", 3, 4)) == eo.omega_pow(eo.OMEGA)
