@@ -1,0 +1,11 @@
+{
+ "what": "existence of moment-balanced families of first-return pairs of same-length binary words (C-R17); HiGHS linear program, status 0 = found, 2 = infeasible, 4 = numerical difficulties (inconclusive)",
+ "edges": "a -> first number of the same bit length on the T-orbit of a, for every a in [2^k, 2^(k+1))",
+ "runs": [
+  {"degree": 1, "length": 3, "status": 0},
+  {"degree": 2, "length": 4, "status": 2}, {"degree": 2, "length": 5, "status": 2}, {"degree": 2, "length": 6, "status": 0},
+  {"degree": 3, "length": 6, "status": 2}, {"degree": 3, "length": 7, "status": 2}, {"degree": 3, "length": 8, "status": 0},
+  {"degree": 4, "length": 8, "status": 2}, {"degree": 4, "length": 9, "status": 2}, {"degree": 4, "length": 10, "status": 0},
+  {"degree": 5, "length": 11, "status": 4}, {"degree": 5, "length": 12, "status": 4}
+ ]
+}

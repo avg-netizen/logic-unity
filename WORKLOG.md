@@ -1231,3 +1231,25 @@ Lane files committed under `lanes/astra/{A-beyond,C-residual}/` and
 `lean/LogicUnity/Lanes/{AstraA2,AstraC2}/`, imported by `LogicUnity.lean`.
 
 Lean: `cd lean && lake build` passes (3133 jobs). Checks: `pytest -q tests` — 78 passed.
+
+## 2026-12-10 — continuation C0052 (Opus 5.5 failover): Track C round 17
+
+Model: Fable 5.2 exhausted its weekly quota at 08:12 CST; per the user's authorization
+(and the updated `supervisor/BRIEF.md`), the session continues on Opus 5.5 until 16:00
+CST, with Codex/Astra lanes and, on the user's request, extra Opus subagent lanes.
+
+**Track C (C-R17), own work: steering Target C1.** The bit-moment engine of C-R16 in
+every dimension and degree (`TrackC/ProofsBitMoments.lean`: `value_expand`,
+`moment_balance`, `no_strict_of_moments`, `triangular_bitDegree`), and a kernel-checked
+degree-4 certificate (`ProofsBitMoments4.lean`, generated: 386 derivations between
+11-bit numbers, 11,612 rewrite steps): `no_strict_of_bitDegree4` — any interpretation of
+bit degree ≤ 4, any dimension, has no strict rule; corollary: upper triangular
+interpretations with equal binary diagonals in dimension ≤ 4. Calibration: certificates
+of degree 1–4 at lengths 3, 6, 8, 10; degree 5 inconclusive (numerical). Filed LU-C-D4,
+T18, T19, T20, E2, C3.
+
+Lanes opened (running): Astra `lanes/astra/C-dim4`, `lanes/astra/A-twomarkers`; Opus
+subagents `lanes/opus/C-diagonal`, `lanes/opus/A-reflection`.
+
+Lean: `cd lean && lake build LogicUnity` passes (3135 jobs). Checks: `pytest -q tests` —
+79 passed.

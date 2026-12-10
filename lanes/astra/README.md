@@ -42,3 +42,14 @@ Same integration rule as above.
 Status 2026-12-10 (second pair): both lanes finished (one run each), reviewed and
 integrated — C-residual → `tracks/C-collatz/notes/C-R16.md` (general real dimension 3
 closed); A-beyond → `tracks/A-reflection-algebra/notes/A-R37.md`.
+
+## Third round of lanes (opened 2026-12-10 ~13:35 CST, round C0052, Opus 5.5 session)
+
+| lane | problem | output |
+|---|---|---|
+| astra/C-dim4 | general real dimension 4 (invertibility, spectrum of X in GL₄, bit degree ≤ 4) | `C-dim4/REPORT.md`, `lean/LogicUnity/Lanes/AstraC3/` |
+| astra/A-twomarkers | two double-copy markers in one unit (past Θ = Λ^ω), F(3), Q′ | `A-twomarkers/REPORT.md`, `lean/LogicUnity/Lanes/AstraA3/` |
+| opus/C-diagonal (Opus 5.5 subagent) | triangular interpretations: the unequal binary diagonal case | `lanes/opus/C-diagonal/REPORT.md`, `lean/LogicUnity/Lanes/OpusC/` |
+| opus/A-reflection (Opus 5.5 subagent) | the reflection side of the translation in Lean | `lanes/opus/A-reflection/REPORT.md`, `lean/LogicUnity/Lanes/OpusA/` |
+
+All time-boxed to 15:30 CST. Same integration rule.

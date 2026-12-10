@@ -1104,3 +1104,26 @@ def test_lane_a_beyond_checks_reproduce():
         with open(os.path.join(ROOT, "lanes", "astra", "A-beyond", ref)) as fh:
             assert json.loads(out) == json.load(fh)
 
+
+# ---- Round 17, Track C -----------------------------------------------------------------
+def test_degree4_moment_certificate():
+    import itertools, json
+    d = json.load(open(os.path.join(ROOT, "tracks", "C-collatz", "results", "bit_moments_D4_k10.json")))
+    cert = d["certificate"]
+    assert d["edges"] == len(cert) == 386 and d["rewrite steps"] == 11612
+
+    def orbit(n):
+        seen = set()
+        while n != 1:
+            n = n // 2 if n % 2 == 0 else (3 * n + 1) // 2
+            seen.add(n)
+        return seen
+    assert all(1024 <= a < 2048 and 1024 <= b < 2048 and w > 0 and b in orbit(a) for a, b, w in cert)
+    for r in range(5):
+        for sub in itertools.combinations(range(10), r):
+            mask = sum(1 << i for i in sub)
+            assert (sum(w for a, _, w in cert if a & mask == mask)
+                    == sum(w for _, b, w in cert if b & mask == mask))
+    lean = open(os.path.join(ROOT, "lean", "LogicUnity", "TrackC", "ProofsBitMoments4.lean")).read()
+    assert "theorem no_strict_of_bitDegree4" in lean and "sorry" not in lean
+

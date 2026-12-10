@@ -979,6 +979,32 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-C3** — CONJECTURE, 2026-12-10 (C-R17). For every D a moment certificate of
+degree D exists at length 2D + 2 (first-return pairs suffice). EXECUTED for D ≤ 4
+(infeasible below 2D + 2); degree 5 inconclusive (numerical). Would settle upper
+triangular interpretations with equal binary diagonals in every dimension. *Falsifier:*
+an exact infeasibility certificate for some D at every length.
+
+**LU-C-E2** — EXECUTED, 2026-12-10 (C-R17). Minimal lengths of moment certificates over
+first-return pairs: degree 1, 2, 3, 4 at lengths 3, 6, 8, 10
+(`results/bit_moments_calibration.json`).
+
+**LU-C-T20** — KERNEL-CHECKED, 2026-12-10 (C-R17). *Upper triangular with equal binary
+diagonals*: such interpretations have bit degree ≤ d (`triangular_bitDegree`); in
+dimension ≤ 4 they have no strict rule (`Moments4.triangular_equal_binary_diagonal`).
+
+**LU-C-T19** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R17). *Degree 4,
+every dimension*: an interpretation of any dimension with `BitDegree I 4` has no strict
+rule (`Moments4.no_strict_of_bitDegree4`; 386 weighted derivations between 11-bit
+numbers, 11,612 rewrite steps, moments up to degree 4 balanced, all kernel-checked).
+
+**LU-C-T18** — KERNEL-CHECKED, 2026-12-10 (C-R17). *The bit-moment engine, every
+dimension and degree* (`ProofsBitMoments.lean`): `value_expand`, `moment_balance`,
+`no_strict_of_moments`.
+
+**LU-C-D4** — DEFINITION, 2026-12-10 (C-R17). `BitDegree I D` (coefficients of masks with
+more than D ones vanish); moment certificates of degree D and length k.
+
 **LU-C-T17** — KERNEL-CHECKED, 2026-12-10 (C-R16). *Dimension 4 with an isolated
 state*: a real interpretation of dimension 4 with first diagonal entries ≥ 1 in which an
 intermediate state receives nothing from the others, or sends nothing to them, has no

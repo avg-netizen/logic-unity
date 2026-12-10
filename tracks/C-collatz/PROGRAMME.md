@@ -187,6 +187,10 @@ conditions, `Target_Dim2General`, the escape example, the restriction theorem in
 dimension and the first-entries lemma — see [notes/C-R13.md](notes/C-R13.md) and
 `lean/README.md`.)
 
+0′. **Dimension 4** (C-R17, [notes/C-R17.md](notes/C-R17.md)): the combinatorial half is
+   done in every dimension and kernel-checked in degree 4 (`no_strict_of_bitDegree4`);
+   what remains is the algebraic half, `BitDegree I 4` under strictness. Upper
+   triangular with equal binary diagonals: done for d ≤ 4.
 0. **Dimension 3 over the reals: DONE** (C-R16, [notes/C-R16.md](notes/C-R16.md):
    `dim3_no_strict`; also dimension 4 with an isolated state). Next: general dimension
    4 (which steps of the proof are dimension-specific is listed in C-R16 §5), and the
