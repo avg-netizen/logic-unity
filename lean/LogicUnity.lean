@@ -51,3 +51,7 @@ import LogicUnity.TrackA.MarkerBound
 import LogicUnity.TrackA.MarkerRange
 import LogicUnity.TrackA.RankFive
 import LogicUnity.TrackA.GammaPattern
+import LogicUnity.TrackA.RawMarker
+import LogicUnity.TrackA.RawMarkerVectors
+import LogicUnity.TrackA.RawMarkerM
+import LogicUnity.TrackA.RawRank5

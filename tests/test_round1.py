@@ -871,6 +871,9 @@ def test_lean_vectors_file_is_current():
     text3, n3 = LV.render3()
     assert n3 == 148
     assert open(LV.OUT3).read() == text3
+    text5, n5 = LV.render5()
+    assert n5 == 150
+    assert open(LV.OUT5).read() == text5
 
 
 # ---- Round 28, Track A -----------------------------------------------------------------

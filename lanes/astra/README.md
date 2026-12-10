@@ -1,0 +1,23 @@
+# Astra lanes (opened 2026-12-10, round C0049)
+
+Opened on the user's direct request during round C0049 ("collaborate with two asta 6.2
+xhigh agents; place them on the hardest/blocked problems first"). The model is Codex
+`gpt-6.2-astra`, reasoning effort `xhigh`. When the lanes were launched `supervisor/BRIEF.md` still forbade Codex lanes and
+the user's request took precedence; the brief was updated shortly after (2026-12-10 05:08
+CST) and now authorizes scoped Codex collaboration. The briefs under `lanes/briefs/`
+remain unlaunched.
+
+| lane | problem | brief | output |
+|---|---|---|---|
+| C-triangular | real upper triangular matrix interpretations of dimension 3 (`dim3_upper_triangular_real`, LU-C-Q5′) — blocked since C-R13 | `C-triangular/BRIEF.md` | `C-triangular/REPORT.md`, `lean/LogicUnity/Lanes/AstraC/` |
+| A-pending | pending copies outside the class of `U5` (24,640 patterns; valuation unknown), the calculus past Γ₀, Qi's p_BO | `A-pending/BRIEF.md` | `A-pending/REPORT.md`, `lean/LogicUnity/Lanes/AstraA/` |
+
+Launch (from this repository's root):
+
+    codex exec -s workspace-write --cd . -m gpt-6.2-astra -c model_reasoning_effort=xhigh \
+      "$(cat lanes/astra/<lane>/BRIEF.md)" < /dev/null > lanes/astra/<lane>/run-N.log 2>&1
+
+Rules for whoever integrates: lane output is not a result of this repository until its
+headline claims are re-derived (Lean build with `#print axioms`, or the executed check
+re-run) and filed in the registers with a grade. Lane files are not committed with
+`git add lean`; add them explicitly after review.

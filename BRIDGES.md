@@ -451,3 +451,10 @@ end pattern, the rest executed). On the application side the mechanism is explic
 transfer row whose child is a copy of its own node — the count of markers is the value
 being built. Whether the second arc of the reflection-side pattern is the same
 self-reference is not shown.
+
+**B5, addendum 2026-12-10 (A-R33).** The application side is kernel-checked from Qi's
+integer rows through Γ₀: the patterns of marker forests have ranks exactly below Γ₀
+(`raw_rank4_range`), and seven literal rows have rank Γ₀ (`raw_rank_gamma0`). The
+reflection side above ε₀ remains the oracle's computation; the bridge at φ(ω,0) and Γ₀
+is therefore "theorem on one side, computation on the other", pattern by pattern
+(three nodes ↔ six rows, four nodes ↔ seven rows).

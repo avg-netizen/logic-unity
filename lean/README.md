@@ -450,3 +450,23 @@ Not formalized: pending copies (the seven-row pattern conjectured at `Γ₀`); r
 
 Not formalized: the literal rows of these terms and Qi's operations on them (executed,
 `code/level5_terms.py`); pending copies in other positions.
+
+## Track A status (round A-R33, 2026-12-10): marker forests and Γ₀ from the literal rows
+
+`TrackA/RawMarker.lean`, `RawMarkerM.lean`, `RawRank5.lean` (namespace
+`LogicUnity.TrackA.Raw`), `RawMarkerVectors.lean` (generated):
+
+| Lean name | Statement |
+|---|---|
+| `enc5`, `pat5`, `emb`, `pat4` | rows of a `U5` term; the pattern; marker forests of `U4` as `U5` terms |
+| `Estep_block5`, `Eiter_block5`, `E_enc5`, `E_pat5`, `case_pat5_lim` | limit rule and case |
+| `apEntry_K`, `copied_unit_nil5`, `copied_unit_tr5`, `copied_unit_trc5`, `copied_enc5`, `copied_pat5` | the copies along continuation, transfer and pending-copy rows |
+| `triv_enc5`, `good_pat5`, `M_pat5`, `case_pat5_trans` | completion does nothing; transient rule and case |
+| `Top5`, `Kids5`, `Wf5`, `WfF5`, `wf5_M5`, `wf5_E5` | whole-pattern terms, closed under the rules |
+| `raw_of_U5`, `raw_theorem_J5`, `raw_rank5`, `raw_rank4` | `HasRankRaw (pat5 x) α ↔ α = t5 x` |
+| `raw_rank4_range` | `(∃ x, Top4 x ∧ HasRankRaw (pat4 x) α) ↔ α < Γ₀` |
+| `raw_rank_gammaEnd`, `raw_rank_gamma0` | the seven literal rows of N(0) N(3) N(0) N(0) C(2,6): rank `Γ₀` |
+
+Not formalized: the relocation rule for every forest; generator rows; pending copies in
+other positions. `lean/LogicUnity/Lanes/` holds unreviewed lane files and is not
+imported by `LogicUnity.lean`.

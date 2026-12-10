@@ -205,11 +205,11 @@ Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.
 be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ at every level —
 [notes/A-R23.md](notes/A-R23.md).)
 
-1. **At and beyond Γ₀** (A-R32: the seven-row pattern has rank Γ₀ on terms,
-   [notes/A-R32.md](notes/A-R32.md)): the raw-row link for `U4` and `U5` (rows N(a)
-   under a transfer row, K rows) and `raw_rank_Gamma0`; pending copies in other
-   positions (the hierarchy is no longer additive — 24,640 patterns outside the class);
-   a proof of the relocation rule LU-A-E6.
+1. **Beyond Γ₀** (A-R33: ranks from the literal rows through Γ₀,
+   [notes/A-R33.md](notes/A-R33.md)): pending copies in other positions (the hierarchy
+   is no longer additive — 24,640 patterns outside the class; lane
+   `lanes/astra/A-pending`); Qi's p_BO and p_init; a proof of the relocation rule
+   LU-A-E6 for every forest.
 2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).

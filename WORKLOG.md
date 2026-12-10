@@ -1094,3 +1094,31 @@ Not done: raw rows for `U4`/`U5` (`raw_rank_Gamma0`); pending copies in other po
 steering Target A2; Track C.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 70 passed.
+
+## 2026-12-10 — round 40, Track A (Claude Fable 5.2, continuation C0049-7f66cf55)
+
+Steering file updated 02:34 (reviewed through A-R31): Target A1 — `raw_rank4_range` and
+`raw_rank_Gamma0` from the literal rows. Done this round.
+
+Results (`tracks/A-reflection-algebra/notes/A-R33.md`), Lean, standard axioms, no
+`sorry`:
+- `RawMarker.lean`: `enc5`, `pat5`, `enc5_map`, `Estep_block5`, `Eiter_block5`,
+  `E_enc5`, `E_pat5`, `case_pat5_lim`.
+- `RawMarkerM.lean`: `Wf5`/`WfF5`/`Kids5`/`Top5`, `apEntry_K`, `copied_unit_nil5`,
+  `copied_unit_tr5`, `copied_unit_trc5`, `copied_enc5`, `copied_pat5`, `triv_enc5`,
+  `M_pat5`, `enc5_last_trans`, `case_pat5_trans`.
+- `RawRank5.lean`: `wf5_M5`, `wf5_E5`, `raw_of_U5`, `raw_theorem_J5`, `raw_rank5`,
+  `emb`, `raw_rank4`, `raw_rank4_range`, `raw_rank_gammaEnd`, `raw_rank_gamma0`.
+- `RawMarkerVectors.lean` (generated): `pat5` on 150 terms by `decide`.
+
+Lanes: on the user's request during the round, two Codex `gpt-6.2-astra` (xhigh) agents
+were launched on the blocked problems — `lanes/astra/C-triangular` (real triangular
+dimension 3) and `lanes/astra/A-pending` (pending copies outside `U5`, past Γ₀). `supervisor/BRIEF.md` was updated during the round (05:08 CST) and now authorizes scoped
+Codex collaboration. Their logs are
+`lanes/astra/<lane>/run-1.log`; their output is unreviewed and uncommitted
+(`lean/LogicUnity/Lanes/`, `lanes/astra/<lane>/` apart from the briefs).
+
+Not done: review of lane output (still running at the end of the round); steering
+Target A2 (b), `core.c`; Track C by me.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 70 passed.

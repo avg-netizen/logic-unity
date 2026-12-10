@@ -175,6 +175,28 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K29** — KERNEL-CHECKED end to end (Lean 4, standard axioms), 2026-12-10 (A-R33).
+*Ranks from Qi's literal rows up to Γ₀* (`TrackA/RawRank5.lean`): `raw_rank5`
+(`Top5 x → (HasRankRaw (pat5 x) α ↔ α = t5 x)`), `raw_rank4_range`
+((∃ x, Top4 x ∧ HasRankRaw (pat4 x) α) ↔ α < Γ₀), `raw_rank_gamma0` (the seven literal
+rows of N(0) N(3) N(0) N(0) C(2,6) have rank Γ₀).
+
+**LU-A-K28** — KERNEL-CHECKED, 2026-12-10 (A-R33). *The rules of marker forests with a
+pending copy, from the rows* (`TrackA/RawMarker.lean`, `RawMarkerM.lean`): `E_pat5`,
+`copied_unit_trc5` (the copy along a pending-copy row K), `copied_pat5`, `M_pat5`,
+`case_pat5_lim`, `case_pat5_trans`, `raw_of_U5`.
+
+**LU-A-D20** — DEFINITION, 2026-12-10 (A-R33). *Row encoding of `U5`*: `enc5`, `pat5`,
+`pat4` (limit rows under a transfer row; the row K). KERNEL-CHECKED against
+`level5_terms.pattern_of` on 150 whole-pattern terms with at most 5 rows.
+
+**LU-A-C11, status 2026-12-10 (A-R33):** PROVED from the literal rows —
+`raw_rank_gamma0` (LU-A-K29). No executed step remains under it.
+
+**LU-A-C10, status 2026-12-10 (A-R33):** PROVED from the literal rows —
+`raw_rank4_range` (LU-A-K29); LU-A-E8, LU-A-E9 and the placement checks are superseded
+by proofs for these classes.
+
 **LU-A-K27** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R32). *A term of
 rank Γ₀* (`TrackA/GammaPattern.lean`): `rank_gammaEnd` — the term of the end pattern of
 N(0) N(3) N(0) N(0) C(2,6) has rank exactly Γ₀; `rank_gamma5`, `rank_pendUnits`
