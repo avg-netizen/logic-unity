@@ -175,6 +175,13 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K11** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R16).
+*Range of the level-two valuation* (`TrackA/LevelTwo.lean`). On the term type U2 (unit
+forests plus `gen init pre post`) with valuation t2 (LU-A-D10 as a Lean definition):
+`t2_range`: (∃ placed x, t2 x = α) ↔ α < `veblen 3 0`; `t2_ofU`: extends Theorem J's
+valuation; `t2_phi2`, `t2_psi2`, `t2_psiW`: values φ(2,0), φ(2,1), φ(2,ω) for the terms
+of Φ₂, Ψ₂, Ψ_ω.
+
 **LU-A-K10** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R15).
 *The pair-limit step and the ladder* (`TrackA/PairLimit.lean`). `gseq_isLeast`: the
 value sequence of a pair limit has as supremum the least fixed point of ε above the
@@ -198,6 +205,10 @@ a critical point at a base row all ranks are below φ(ω,0).
 ≥ φ(3,0); rank ≥ φ(ω,0) with no base-critical row.
 Evidence: LU-A-T9 (first rung); fundamental sequences of the patterns in (a) EXECUTED;
 their values kernel-checked (LU-A-K10).
+Status 2026-12-09 (A-R16): the valuation is a Lean definition and its range is exactly
+the ordinals below φ(3,0) (LU-A-K11). Part (b) is reduced to one statement: Qi's rank of
+a placed pattern equals t2 of its term. The values in (a) for the first two patterns are
+theorems about t2.
 
 **LU-A-D9** — DEFINITION, 2026-12-09 (A-R14). *Generator rows.*
 G(x, y, c, d) = (x, y, c, d, i, i+1)/2. Lemma M″ (PROVED from the definitions; EXECUTED

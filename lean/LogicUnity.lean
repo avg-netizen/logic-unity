@@ -24,3 +24,4 @@ import LogicUnity.TrackD.Targets
 import LogicUnity.TrackD.ProofsSeeded
 import LogicUnity.TrackA.PairLimit
 import LogicUnity.TrackD.ProofsFrames
+import LogicUnity.TrackA.LevelTwo

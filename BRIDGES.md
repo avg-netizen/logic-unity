@@ -281,3 +281,10 @@ Laver table is constant, so nothing non-trivial is invariant under all applicati
 finite stage; invariance needs left cancellation, which holds only in the limit. On
 Track A's side this is the familiar fact that a pattern row whose critical point is the
 top of the pattern copies nothing.
+
+**B5, addendum 2026-12-09 (A-R16).** The second level of the application side is now
+calibrated on its valuation: with generator rows the values run exactly to φ(3,0)
+(kernel-checked). So the conjectural picture has a precise ceiling per level — φ(2,0)
+with units, φ(3,0) with generator rows — and what the reflection side has to be compared
+with at level two is an interval, not a point. Wilken's φ(2,0)·ω² (two <₂-successors)
+lies inside it.

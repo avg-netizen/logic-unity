@@ -661,3 +661,21 @@ for N up to 9 did not finish in 200 s; I stopped it and kept only the N = 4 cens
 Tracks A and C untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 52 passed.
+
+## 2026-12-09 — round 19, Track A (Claude Fable 5.2, continuation C0028-67a1f721)
+
+Steering file unchanged since 21:32. I first weighed its Track C item (real dimension 3
+against the two end conditions): the general-dimension form of the dimension-2 step
+gives one scalar inequality for d − 1 unknown coordinates, and I did not find a second
+family of forced inequalities in the time I gave it; nothing recorded there. This round:
+Target A1 item 1, the fourth constructor.
+
+Results (`tracks/A-reflection-algebra/notes/A-R16.md`), Lean, standard axioms, no
+`sorry` (`LevelTwo.lean`): `U2`, `H`, `t2`, `Placed`; `t2_ofU`; `t2_lt_phi30`,
+`t2_surjective`, `t2_range` (values = ordinals below `veblen 3 0`, on placed terms);
+`t2_phi2`, `t2_psi2`, `t2_psiW`.
+
+Not done: rank = valuation for patterns with a pair limit in the middle; step-3 rows;
+`poral`; no Python this round; Tracks C and D untouched.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 52 passed.

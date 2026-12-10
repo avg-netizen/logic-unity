@@ -197,3 +197,16 @@ them is proved for one pair limit (A-R14) and conjectured beyond (LU-A-C6).
 | `self_knowledge_trivial` | there every invariant relation is constant |
 | `ld_not_cancellative` | and for `N ≥ 2` the table is not left cancellative |
 | `eq_invariant_of_cancel`, `add_invariant_eq` | equality is invariant under left cancellation; e.g. on addition |
+
+## Track A status (round A-R16, 2026-12-09): the fourth constructor and its range
+
+| Lean name | File | Statement |
+|---|---|---|
+| `U2`, `H`, `t2` | `TrackA/LevelTwo.lean` | unit forests with `gen init pre post`; the level-two valuation |
+| `Placed`, `PlacedL` | same | terms with `gen` only at the top level of a limit forest |
+| `t2_ofU` | same | `t2` extends the valuation `t` of unit forests |
+| `t2_lt_phi30`, `t2_surjective`, `t2_range` | same | `(∃ x, Placed x ∧ t2 x = α) ↔ α < veblen 3 0` |
+| `t2_phi2`, `t2_psi2`, `t2_psiW` | same | values `veblen 2 0`, `veblen 2 1`, `veblen 2 ω` for the terms of Φ₂, Ψ₂, Ψ_ω |
+
+Statements about the valuation. That Qi's rank of a placed pattern equals `t2` of its
+term is proved for unit forests and for Φ₂ only (LU-A-C6).
