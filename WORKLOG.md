@@ -847,3 +847,24 @@ Not done: the proof of LU-A-C8; generator and transfer rows in one valuation; Tr
 (triangular dimension 3) untouched.
 
 Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 61 passed.
+
+## 2026-12-10 — round 28, Track C (Claude Fable 5.2, continuation C0037-c1c06219)
+
+Steering file unchanged since 00:02. This round: its Track C items (triangular real
+dimension 3 as a Lean theorem; a numerical probe of LU-C-Q5′).
+
+Results (`tracks/C-collatz/notes/C-R13.md`):
+
+- Lean, standard axioms, no `sorry` (`TrackC/ProofsTrim.lean`): `first_entries_one`,
+  `triangular_first_entries_one`; `restrictN`, `eval_restrictN`,
+  `no_strict_of_isolated_col`, `no_strict_of_isolated_row`, `noStrict_two`.
+- Probe (`code/dim3_probe.py`, 13 s, SLSQP from 24 points near the identity
+  interpretation): no strict solution found; best total strictness 3·10⁻⁹. No
+  evidential weight. A first version from random starts never reached the feasible set.
+- NOT obtained: the theorem that no real triangular interpretation of dimension 3 has a
+  strict rule. An intermediate draft of the Lean file contained a placeholder; it was
+  replaced before anything was built into the package.
+
+Not done: LU-C-Q5′; Track A untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 61 passed.

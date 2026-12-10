@@ -274,3 +274,17 @@ scheme, executed), outside Lean.
 
 Outside Lean: that Qi's operations on a placed pattern are these rules on its term
 (executed on 102,500 patterns, `code/level2_terms.py`).
+
+## Track C status (round C-R13, 2026-12-10): first entries; trim in every dimension
+
+`TrackC/ProofsTrim.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `ColZero`, `mul_first`, `eval_first_cons` | if first columns vanish below the top, the first entry of a word is the product of the first entries of its letters |
+| `first_entries_one` | then (first entries ≥ 1, weak orientation) the first entries of `f, t, 0, 1, 2` are 1 |
+| `triangular_first_entries_one` | in particular for upper triangular interpretations |
+| `restrictN`, `eval_restrictN` | restriction of a dimension-`n+1` interpretation to the states other than `m` |
+| `NoStrict`, `no_strict_of_isolated_col`, `no_strict_of_isolated_row` | `NoStrict n` passes to dimension `n+1` interpretations with an intermediate state that receives or sends nothing |
+
+Not proved: the triangular real dimension-3 statement.

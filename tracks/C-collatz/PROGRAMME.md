@@ -183,15 +183,19 @@ dimension ≤ 2**; natural matrices of dimension 3; triangular-{0,1} of dimensio
 interpretations meeting either end condition of C-R11 (any dimension, reals); real
 interpretations of dimension 3 with an isolated intermediate state (C-R12).
 In Lean: four certificates, Theorems S, U, P, N (d ≤ 3), the marker theorems, the end
-conditions, `Target_Dim2General`, the escape example and the restriction theorem — see
-[notes/C-R12.md](notes/C-R12.md) and `lean/README.md`.)
+conditions, `Target_Dim2General`, the escape example, the restriction theorem in every
+dimension and the first-entries lemma — see [notes/C-R13.md](notes/C-R13.md) and
+`lean/README.md`.)
 
 1. **Dimension 3 over the reals, connected case** (LU-C-Q5′): both intermediate states
    receive and send. The end conditions are not forced by weak orientation (C-R12 §1);
    a proof must use the strict rule and the connection.
-2. **Restriction in every dimension**: the trim lemma for an arbitrary set of states
-   that is closed under successors (C-R12 proves the case of one isolated state in
-   dimension 3).
+2. **Triangular real dimension 3** (asked by the supervisor; not proved): known —
+   first entries 1 (C-R13), characters on the intermediate states, Theorem S, no isolated
+   state. Needed — a second inequality besides the one from 5 → 8 for a contracting
+   intermediate state visible from both ends.
+   **Restriction**: one isolated state in any dimension is done (C-R13); a set of
+   states closed under successors is not.
 3. **Lean:** the general pumping lemma LU-C-L5; the characters lemma LU-C-L6.
 4. **All dimensions** (LU-C-C2) by a structural family, not by search.
 5. **LU-C-C1** only with an analytic strategy.

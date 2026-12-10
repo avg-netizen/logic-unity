@@ -576,6 +576,17 @@ string is a scattered subword of the second. Hence no interpretation by monotone
 which the digits 0 and 2 satisfy σ(x) ≥ x orients 𝒯 with a strict rule; for matrices: no
 zero on the diagonals of D_0, D_2, any dimension, any size of entries. Contains LU-C-T3.
 
+**LU-C-T11** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R13).
+*First diagonal entries.* `first_entries_one`: in any dimension, if the first column of
+every matrix vanishes below its top entry (first entries ≥ 1, weak orientation), the
+first diagonal entries of f, t, 0, 1, 2 are exactly 1. `triangular_first_entries_one`:
+in particular for upper triangular interpretations.
+
+**LU-C-T12** — KERNEL-CHECKED, 2026-12-10 (C-R13). *Trim, one state, any dimension.*
+`no_strict_of_isolated_col`, `no_strict_of_isolated_row`: if no interpretation of
+dimension n has a strict rule, neither has one of dimension n + 1 with an intermediate
+state that receives nothing or sends nothing. Generalizes LU-C-T10.
+
 **LU-C-K6** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R12).
 *An escape from both end conditions.* `escape_example`: an explicit real interpretation of
 dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1);
@@ -606,6 +617,10 @@ Status 2026-12-09 (C-R12): as posed, NO — LU-C-K6 is a weakly orienting counte
 It is decoupled, and decoupled interpretations have no strict rule (LU-C-T10). Remaining
 (LU-C-Q5′): for interpretations with a strict rule, in which both intermediate states
 receive and send, does an end condition hold on the entries that matter?
+Status 2026-12-10 (C-R13): open. A 13-second local search for a strict real
+interpretation of dimension 3 found none (no evidential weight). The triangular case
+asked for by the supervisor is not proved; known constraints on it are listed in
+C-R13 §4.
 
 **LU-C-L5** — PROVED, 2026-12-09 (C-R07). *Pumping for natural matrices.*
 For a (d+1)×(d+1) non-negative integer matrix A with A[1][1] ≥ 1 and last row (0,…,0,1):

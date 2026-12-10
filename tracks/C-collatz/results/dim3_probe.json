@@ -1,0 +1,12 @@
+{
+ "what": "local search for a strict real interpretation of dimension 3",
+ "result": {
+  "seconds": 13.5,
+  "starting points": 24,
+  "runs ending feasible (tolerance 1e-7)": 7,
+  "best": {
+   "total strictness": 2.799999933607705e-09,
+   "worst constraint": -6.400000000600004e-09
+  }
+ }
+}

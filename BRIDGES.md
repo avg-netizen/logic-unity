@@ -352,3 +352,11 @@ corresponding step is "one more copy of a inside the reach of a". Both are
 diagonalizations one level up, and both stop at φ(ω,0) — where the reflection side has
 the arc to an indecomposable, and the application side would need unboundedly many
 transfer rows.
+
+**B3, addendum 2026-12-10 (C-R13).** In an interpretation whose first state is never
+re-entered the first state carries a constant weight: the first diagonal entries of the
+five inner symbols are forced to 1. So in the triangular class "height" (what grows) is
+entirely in the intermediate states, and each of them can be removed when it is
+connected on one side only. What is left to exclude is a contracting intermediate state
+that is visible from both ends — the same object, one state at a time, in every
+dimension.
