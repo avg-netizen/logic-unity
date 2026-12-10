@@ -989,3 +989,24 @@ Not done: Lemma M″ and the general relocation rule in Lean; steering Target A2
 (LU-A-C9, marker forests, `core.c`); Track C.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 66 passed.
+
+## 2026-12-10 — round 35, Track A (Claude Fable 5.2, continuation C0044-022d1c69)
+
+Steering file 01:34 (reviewed through A-R26; its Target A1 was completed in A-R27).
+This round: its Target A2 — marker forests against `blp.py`, LU-A-C9.
+
+Results (`tracks/A-reflection-algebra/notes/A-R28.md`), all EXECUTED
+(`code/level4.py`, `code/veb2.py`, `results/level4.json`); no Lean this round:
+- LU-A-D13 validated: markers with children of value κ = the marker repeated ω^κ times;
+  14,767 patterns with at most 9 rows, no failure; values cofinal in Γ₀ (LU-A-C10).
+- LU-A-D16: the rows K of the relocated base are pending copies (transient as last
+  rows); 50,156 patterns, 40,276 consistent, 9,880 not evaluated, no failure.
+- LU-A-C9 refuted in both readings at the executed level; LU-A-C11: the seven-row
+  pattern N(0) N(3) N(0) N(0) C(2,6) has rank Γ₀ (terms: the tower of length 2^m).
+- A search for other small patterns with nested levels (rows critical at base rows 0,
+  1, 2; at most 8 rows) found none; scratch only.
+
+Not done: proofs (rank theorem for marker forests in Lean); the unevaluated patterns;
+`core.c`; Track C.
+
+Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 67 passed.

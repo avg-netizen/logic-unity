@@ -175,6 +175,25 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-C11** — CONJECTURE, 2026-12-10 (A-R28). r(N(0) N(3) N(0) N(0) C(2,6)) = Γ₀ (seven
+rows). EXECUTED: the terms m = 0, 1, 2 of its end pattern have values φ(ω,0),
+φ(φ(ω,0),0), the 4-fold tower (u₀ = 0, u_{j+1} = next value of φ(ω^ω^(u_j), ·)), each
+consistent one step down. Rests on LU-A-C10. *Falsifier:* a term whose rank is not
+u_(2^m).
+
+**LU-A-C10** — CONJECTURE, 2026-12-10 (A-R28). Qi's rank of a pattern with rows N, C, T
+and children of markers is the value of LU-A-D13; the ranks are exactly the ordinals
+below Γ₀. EXECUTED: 14,767 patterns with at most 9 rows, no failure; values cofinal in
+Γ₀ (tower 1–4).
+
+**LU-A-D16** — DEFINITION, 2026-12-10 (A-R28). *Pending copies*: the step-3 rows
+K(x,y,c,a) on a unit's triple (produced by the relocated base) are transient as last
+rows — M replaces them by N(a) with a copy of the node's earlier items — and in the
+middle stand for a child of a whose value is the value of the node at the moment.
+EXECUTED: 50,156 patterns with at most 9 rows, 40,276 consistent, 9,880 not evaluated,
+no failure (2,610 failures with the reading "child", which is hereby WITHDRAWN from
+LU-A-E6's description of μ).
+
 **LU-A-K18** — KERNEL-CHECKED end to end (Lean 4, standard axioms), 2026-12-10 (A-R27).
 *Ranks from Qi's literal rows* (`TrackA/RawRank3.lean`, `RawOmega.lean`). `raw_rank3`:
 for a whole-pattern term x, `HasRankRaw (pat3 x) α ↔ α = t3 x`; `raw_rank3_range`: the
@@ -225,6 +244,12 @@ under a transfer row). All 196 forests X with 2–7 rows (`code/relocate.py`).
 marker carries a forest of children; with children of value κ it stands for the marker
 repeated ω^κ times (operators: Δ(g)(t) = Hier g (ω^t)(t) iterated ω^κ times, suprema at
 limits). Operational evidence: three executed instances. No rank theorem yet.
+
+**LU-A-C9, status 2026-12-10 (A-R28):** REFUTED at the executed level, in both readings:
+the term m = 1 of the fundamental sequence already has value φ(φ(ω,0),0), above φ(ω,ω)
+and φ(ω+1,0). The rows K of the relocated base are pending copies (LU-A-D16), not
+children. Replaced by LU-A-C11. LU-A-D13 itself (markers with children N(a)) stands,
+EXECUTED (LU-A-C10).
 
 **LU-A-C9** — CONJECTURE, 2026-12-10 (A-R25). With LU-A-D13, r(Σ[X]) is the value at 0
 of the operator of the marker forest μ(X⁻). Holds for X⁻ finite and X⁻ = ω. Predicts

@@ -1,0 +1,413 @@
+{
+ "what": "marker forests against Qi's operations",
+ "check, rows N, C, T": {
+  "patterns in which a marker has a child (<= 9 rows)": 14767,
+  "consistent with Qi's operations": 14767,
+  "not evaluated (operator with a level depending on its argument)": 0,
+  "failures": {}
+ },
+ "check, with K rows": {
+  "patterns in which a marker has a child (<= 9 rows)": 50156,
+  "consistent with Qi's operations": 40276,
+  "not evaluated (operator with a level depending on its argument)": 9880,
+  "failures": {}
+ },
+ "first failures": {},
+ "agreement with level3": {
+  "patterns with a transfer row (<= 7 rows)": 903,
+  "V4 differs from V3": 0
+ },
+ "named": {
+  "Theta_omega = N(0) N(3) C(3,4) T(3,4,5) N(6): marker with a leaf child": {
+   "rows": 7,
+   "value": "phi(w,0)",
+   "check": "ok"
+  },
+  "... N(6) N(5): that marker, then a leaf limit row": {
+   "rows": 8,
+   "value": "phi(w,w)",
+   "check": "ok"
+  },
+  "... N(6) T(3,4,5) N(5): that marker, a marker, a leaf limit row": {
+   "rows": 9,
+   "value": "phi(w + 1,0)",
+   "check": "ok"
+  },
+  "... N(6) N(6): marker with two leaf children": {
+   "rows": 8,
+   "value": "phi(w^(2),0)",
+   "check": "ok"
+  },
+  "... N(6) N(7): marker with a child with a child": {
+   "rows": 8,
+   "value": "phi(w^(w),0)",
+   "check": "ok"
+  },
+  "... N(6) C(6,7) N(8): the child of the marker carries p_ep's unit": {
+   "rows": 9,
+   "value": "phi(e_(0),0)",
+   "check": "ok"
+  },
+  "tower 2": {
+   "rows": 10,
+   "value": "phi(phi(w,0),0)",
+   "check": "ok"
+  },
+  "tower 3": {
+   "rows": 13,
+   "value": "phi(phi(phi(w,0),0),0)",
+   "check": "ok"
+  },
+  "tower 4": {
+   "rows": 16,
+   "value": "phi(phi(phi(phi(w,0),0),0),0)",
+   "check": "ok"
+  }
+ },
+ "relocated base": {
+  "X- = omega  (Sigma_omega)": {
+   "value of the forest before the last root": "w",
+   "transient steps": 3,
+   "end pattern": [
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     3
+    ],
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     5
+    ],
+    [
+     "C",
+     5,
+     6
+    ],
+    [
+     "T",
+     5,
+     6,
+     7
+    ],
+    [
+     "N",
+     8
+    ]
+   ],
+   "value of the end pattern": "phi(w,0)",
+   "terms": [
+    {
+     "m": 0,
+     "rows": 8,
+     "value": "e_(0)",
+     "check": "ok"
+    },
+    {
+     "m": 1,
+     "rows": 9,
+     "value": "phi(2,0)",
+     "check": "ok"
+    },
+    {
+     "m": 2,
+     "rows": 11,
+     "value": "phi(4,0)",
+     "check": "ok"
+    }
+   ]
+  },
+  "X- = omega + 1  (LU-A-C9)": {
+   "value of the forest before the last root": "w + 1",
+   "transient steps": 3,
+   "end pattern": [
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     3
+    ],
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     6
+    ],
+    [
+     "C",
+     6,
+     7
+    ],
+    [
+     "T",
+     6,
+     7,
+     8
+    ],
+    [
+     "K",
+     6,
+     7,
+     8,
+     9
+    ],
+    [
+     "N",
+     8
+    ]
+   ],
+   "value of the end pattern": "?",
+   "terms": [
+    {
+     "m": 0,
+     "rows": 10,
+     "value": "phi(w,0)",
+     "check": "ok"
+    },
+    {
+     "m": 1,
+     "rows": 16,
+     "value": "phi(phi(w,0),0)",
+     "check": "ok"
+    },
+    {
+     "m": 2,
+     "rows": 37,
+     "value": "phi(phi(phi(phi(w,0),0),0),0)",
+     "check": "ok"
+    }
+   ]
+  },
+  "X- = omega^2": {
+   "value of the forest before the last root": "w^(2)",
+   "transient steps": 3,
+   "end pattern": [
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     3
+    ],
+    [
+     "N",
+     3
+    ],
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     6
+    ],
+    [
+     "C",
+     6,
+     7
+    ],
+    [
+     "T",
+     6,
+     7,
+     8
+    ],
+    [
+     "K",
+     6,
+     7,
+     8,
+     9
+    ],
+    [
+     "N",
+     9
+    ]
+   ],
+   "value of the end pattern": "phi(w^(2),0)",
+   "terms": [
+    {
+     "m": 0,
+     "rows": 10,
+     "value": "phi(w,0)",
+     "check": "ok"
+    },
+    {
+     "m": 1,
+     "rows": 12,
+     "value": "?",
+     "check": "not evaluated"
+    },
+    {
+     "m": 2,
+     "rows": 16,
+     "value": "?",
+     "check": "not evaluated"
+    }
+   ]
+  },
+  "X- = omega^omega": {
+   "value of the forest before the last root": "w^(w)",
+   "transient steps": 3,
+   "end pattern": [
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     3
+    ],
+    [
+     "N",
+     4
+    ],
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     6
+    ],
+    [
+     "C",
+     6,
+     7
+    ],
+    [
+     "T",
+     6,
+     7,
+     8
+    ],
+    [
+     "K",
+     6,
+     7,
+     8,
+     9
+    ],
+    [
+     "N",
+     10
+    ]
+   ],
+   "value of the end pattern": "phi(w^(w),0)",
+   "terms": [
+    {
+     "m": 0,
+     "rows": 10,
+     "value": "phi(w,0)",
+     "check": "ok"
+    },
+    {
+     "m": 1,
+     "rows": 11,
+     "value": "phi(w^(2),0)",
+     "check": "not evaluated"
+    },
+    {
+     "m": 2,
+     "rows": 13,
+     "value": "phi(w^(4),0)",
+     "check": "not evaluated"
+    }
+   ]
+  },
+  "X- = p_ep (epsilon_0)": {
+   "value of the forest before the last root": "e_(0)",
+   "transient steps": 3,
+   "end pattern": [
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     3
+    ],
+    [
+     "C",
+     3,
+     4
+    ],
+    [
+     "N",
+     5
+    ],
+    [
+     "N",
+     0
+    ],
+    [
+     "N",
+     7
+    ],
+    [
+     "C",
+     7,
+     8
+    ],
+    [
+     "T",
+     7,
+     8,
+     9
+    ],
+    [
+     "K",
+     7,
+     8,
+     9,
+     10
+    ],
+    [
+     "C",
+     10,
+     11
+    ],
+    [
+     "N",
+     12
+    ]
+   ],
+   "value of the end pattern": "phi(e_(0),0)",
+   "terms": [
+    {
+     "m": 0,
+     "rows": 12,
+     "value": "phi(w^(w),0)",
+     "check": "ok"
+    },
+    {
+     "m": 1,
+     "rows": 14,
+     "value": "phi(w^(w^(w)),0)",
+     "check": "ok"
+    },
+    {
+     "m": 2,
+     "rows": 21,
+     "value": "phi(w^(w^(w^(w^(w)))),0)",
+     "check": "ok"
+    }
+   ]
+  }
+ }
+}

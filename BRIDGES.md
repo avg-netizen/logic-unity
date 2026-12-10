@@ -411,3 +411,13 @@ his literal operations, are exactly the ordinals below φ(ω,0) (`raw_rank3_rang
 the six-row Σ_ω has rank φ(ω,0) (`raw_rank_sigmaOmega`). The reflection side above ε₀
 is still the oracle's: the match "Σ_k ↔ a <₁ a·k, Σ_ω ↔ a <₁ b" compares a theorem
 with a computation.
+
+**B5, addendum 2026-12-10 (A-R28).** Executed, not proved: the match continues to Γ₀
+with small patterns on both sides — four nodes (a <₁ b + a and b <₁ b + a, oracle)
+against seven rows (N(0) N(3) N(0) N(0) C(2,6), LU-A-C11), and φ(ω+1,0) = "a <₁ b + a"
+against a nine-row marker forest. The earlier shape-for-shape reading (the forest
+before the last root = the shape above a) does not survive: the relocated base turns
+children into pending copies, and one pending copy under a repeated unit is the whole
+step from φ(ω,·) to Γ₀. Candidate statement for the bridge at this level: *a second
+arc into the same target on the reflection side corresponds to a copy that reads the
+node on the application side.* Untested beyond this one pair.

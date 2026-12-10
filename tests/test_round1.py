@@ -871,3 +871,21 @@ def test_lean_vectors_file_is_current():
     text3, n3 = LV.render3()
     assert n3 == 148
     assert open(LV.OUT3).read() == text3
+
+
+# ---- Round 28, Track A -----------------------------------------------------------------
+def test_marker_forests_against_qi():
+    import level4 as L4
+    f, bad = L4.facts(8, with_k=False)
+    assert not bad and not f["failures"]
+    assert f["not evaluated (operator with a level depending on its argument)"] == 0
+    f, bad = L4.facts(8)
+    assert not bad and not f["failures"]
+    assert L4.agreement_with_level3(6)["V4 differs from V3"] == 0
+    named = L4.named_values()
+    assert all(x["check"] == "ok" for x in named.values())
+    assert named["tower 3"]["value"] == "phi(phi(phi(w,0),0),0)"
+    c9 = L4.relocated(L4.RELOCATED["X- = omega + 1  (LU-A-C9)"])
+    assert [t["value"] for t in c9["terms"]] == [
+        "phi(w,0)", "phi(phi(w,0),0)", "phi(phi(phi(phi(w,0),0),0),0)"]
+    assert all(t["check"] == "ok" for t in c9["terms"])
