@@ -1,7 +1,7 @@
 {
-  "round_id": "C0015-33ea5933",
+  "round_id": "C0016-be7635f9",
   "track": "C",
   "advance": true,
-  "summary": "Theorem N: no natural matrix interpretation of dimension <= 3 (unbounded entries, no shape assumption) orients the Collatz rewriting system; this closes 'general dimension 2', open since round 5. Method: a pumping inequality valid for all natural matrices with first entry >= 1, A^(n+c) >= A^n for n >= d-1 and c = lcm(1..d-1) (walk-insertion proof, tested on 110k random matrices), combined with orbit pairs of the right period (47 -> 425 for d <= 2; 31 -> 283 and 145 -> 577 for d = 3; all eleven rules used). Theorem S: the system is self-embedding (<202> derives <20202>), so no interpretation whose digit maps dominate the identity works in any dimension; contains Theorem U. Dimension 4 (period 6) open: no pair and no multi-orbit cycle among 18,750 block strings searched.",
-  "checkpoint": "tracks/C-collatz/notes/C-R07.md"
+  "summary": "Lean 4 anchoring of Track C (lean/LogicUnity/TrackC, standard axioms, no sorry): the 146-step derivation <202> ->+ <20202> replayed by the kernel; Theorem S in every dimension over the reals; Target_TheoremU as a corollary; general dimension 2 for natural-number matrices; Theorem P (corrected). Two statements changed by formalizing: the supplied Target_TheoremP is FALSE (proved in Lean: the indicator of 'some right marker and some digit' never increases but drops under f> -> >); and Target_Dim2General over the reals is NOT covered by round 7's argument, which needs A*A >= A and fails for a diagonal entry in (0,1) -- real dimension 2 registered as open (LU-C-Q4).",
+  "checkpoint": "tracks/C-collatz/notes/C-R08.md"
 }

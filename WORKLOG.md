@@ -401,3 +401,26 @@ form (loops at the first and last state absorb any shift) brought dimension 3 wi
 reach of the pairs already found.
 
 Checks: `pytest -q tests` — 43 passed.
+
+## 2026-12-09 — round 8, Track C (Claude Fable 5.2, continuation C0016-be7635f9)
+
+Steering file updated 19:21: work in the Lean 4 package `lean/` (built by the
+supervisor), universal statements, Python capped at quick checks.
+
+Results (`tracks/C-collatz/notes/C-R08.md`, `lean/LogicUnity/TrackC/`):
+
+- Lean, standard axioms, no `sorry`: `cert47_runs` (146-step derivation replayed by the
+  kernel), `theorem_S` (every dimension, reals), `target_theoremU`, `dim2_natural`,
+  `theorem_P`, `theorem_P_no_strict`.
+- Falsified: `Target_TheoremP` as supplied (`target_theoremP_false`); the missing
+  hypothesis is the one Theorem P had in C-R02. Register entry LU-C-T1 made precise.
+- Boundary found: `Target_Dim2General` is stated over the reals; round 7's argument holds
+  for natural entries only (a diagonal entry in (0, 1) breaks A·A ≥ A). Real dimension 2
+  registered as open (LU-C-Q4).
+- Python this round: one 0.06 s search for the derivation and a test of the
+  counterexample.
+
+Lean: `cd lean && lake build` — 3,025 jobs, passes. Upstream packages untouched (working
+tree of logic-lineages unchanged before and after).
+
+Checks: `pytest -q tests` — 44 passed.

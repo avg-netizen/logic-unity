@@ -1,0 +1,19 @@
+name = "logicUnity"
+version = "0.1.0"
+defaultTargets = ["LogicUnity"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56"
+
+[[require]]
+name = "r1Calculator"
+path = "../../inverse/logic-lineages-papers/04-pure-r1-calculator/lean"
+
+[[require]]
+name = "originalProblems"
+path = "../../inverse/logic-lineages/lean"
+
+[[lean_lib]]
+name = "LogicUnity"

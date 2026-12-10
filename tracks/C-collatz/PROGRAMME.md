@@ -179,19 +179,19 @@ conflicts, more than the whole sieve. A lower bound must price the closing of a 
 
 (Done: Yolcu–Aaronson–Heule read; excluded: position-blind potentials, interpretations
 with the subterm property on digits (any dimension), natural matrices of dimension ≤ 3,
-triangular-{0,1} of dimension ≤ 8; DESC(k, J) measured with checked proofs; LU-C-C1 tested
-to k = 22.)
+triangular-{0,1} of dimension ≤ 8. Kernel-checked in Lean: the certificate 47 → 425,
+Theorems S, U, P and natural dimension 2 — see [notes/C-R08.md](notes/C-R08.md) and
+`lean/README.md`.)
 
-1. **Dimension 4 and the general pattern** (LU-C-C2 with periods): pairs or cycles with
-   difference divisible by 6 and blocks of ≥ 3 copies; longer sides; two-letter blocks.
-   In parallel, sharpen the lemma: which lengthenings are invisible to a natural matrix
-   interpretation that is known to orient the six digit rules weakly (the digit rules
-   themselves give D_ℓ ≥ D_r and may remove the period).
-2. **Check Theorem N's scope against the paper's proof modes** (arctic, weakly monotone
-   variants): read their definitions and state exactly which are covered.
-3. **The marker rules in every dimension** (Theorem G covers only the digit rules).
-4. **LU-C-C1** only with an analytic strategy, not further solver scaling.
-5. C-Q1 and D1 as before.
+1. **Lean, universal lemmas:** the pumping lemma for gap-restricted counts (LU-C-L4) and
+   for natural matrices (LU-C-L5) in arbitrary dimension; then Theorems K and N follow by
+   replaying certificates as in `Derivation.lean`.
+2. **Real dimension 2** (`Target_Dim2General`): the certificate fails only for block
+   matrices with a diagonal entry in (0, 1). Either a certificate robust to contracting
+   loops, or a real interpretation of a subsystem showing why none exists.
+3. **All dimensions** (LU-C-C2) by a structural family, not by search.
+4. **The marker rules in every dimension** (Theorem G covers only the digit rules).
+5. **LU-C-C1** only with an analytic strategy.
 
 ## What would end the track
 

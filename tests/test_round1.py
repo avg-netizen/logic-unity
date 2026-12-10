@@ -616,3 +616,15 @@ def test_self_embedding_and_general_matrix_pumping():
     assert ocf.natural_dimension(("t", "f", "1", 3, 6)) == 2      # difference 3 is odd
     v = ocf.verify(("t", "f", "1", 4, 6))
     assert v["values"] == [145, 577] and v["rules_missing"] == []
+
+
+# ---- Round 8, Track C ------------------------------------------------------------------
+def test_counterexample_to_the_first_statement_of_theorem_P():
+    """The potential of lean/LogicUnity/TrackC/ProofsParikh.lean, checked on strings."""
+    from rewriting import RULES as RR
+    V = lambda w: int(">" in w and any(ch in "ft012" for ch in w))
+    for l, r in RR:
+        for u in ("", "f", "<", ">", "02", "<t"):
+            for v in ("", ">", "1", "t>"):
+                assert V(u + r + v) <= V(u + l + v)
+    assert V("f>") == 1 and V(">") == 0

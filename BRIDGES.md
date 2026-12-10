@@ -175,3 +175,10 @@ period (all natural matrices of a given dimension). Height never enters, and cos
 only as the length of the block the orbit must reproduce. *To break:* a dimension in
 which potentials exist although no pair or cycle does — impossible if LP duality holds in
 the limit, so the real test is whether pairs with large periods exist (dimension ≥ 4).
+
+**B3, addendum 2026-12-09 (C-R08).** The statement "height is not the difficulty" for
+Collatz now has a kernel-checked instance: in Lean, no matrix interpretation of any
+dimension whose digit matrices dominate the identity orients the system (`theorem_S`).
+The formalization also fixed what "no rule is strict" has to mean on all three tracks'
+shared vocabulary: strict in every context. Potentials that only distinguish small
+strings exist in every class and say nothing.

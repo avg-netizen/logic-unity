@@ -1,0 +1,48 @@
+# Logic Unity — Lean 4 Package
+
+Lean 4 (`leanprover/lean4:v4.32.0-rc1`) formalization package for `projects/logic-unity`, wired directly to the prebuilt local packages from `logic-lineages` and `logic-lineages-papers` (no Mathlib download or rebuild required).
+
+## Prebuilt local imports already wired in
+
+1. **`r1Calculator`** (`projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean`):
+   - `R1Calculator.Ordinal`: `ONote`, `principalSum` ($P(\gamma)$), `endpoint` ($\mathrm{lh}(\alpha)$), `endpoint_nf`, `principalSum_repr`.
+   - `R1Calculator.Patterns`: finite $R_1$ diagrams (`PatternData`, `Covering`, `InducedEmbedding`).
+   - `R1Calculator.Correctness` / `R1Calculator.Carlson`: verified pure $R_1$ semantics (`PureR1.R1_iff_global`, `PureR1.endpoint_semantic`, `PureR1.endpoint_isGreatest`).
+2. **`originalProblems`** (`projects/inverse/logic-lineages/lean`):
+   - `OriginalProblems.Patterns`: multi-order resemblance `presents`, `rows k a b` ($R_1, R_2, R_3, \dots$), `pattern`, `covers`, `valueIs`, `ii3`, `ii6Core`, `ii7Core`.
+   - `Proofs.III25.DyadicLD` & `Proofs.III25.DyadicRecurrence`: verified dyadic Laver tables `value (2^e) a b`, `value_range`, `dyadic_left_distrib`, `dyadicPeriod`, `SourceUnbounded` (the exact Dougherty–Jech hypothesis "$A_\infty$ is free").
+3. **`mathlib`** (`360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56`, symlinked from `projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/`).
+
+## Build
+
+```bash
+cd projects/logic-unity/lean
+lake build
+```
+
+Target a single module for fast iteration:
+```bash
+lake build LogicUnity.TrackA.Foundations
+```
+
+## Conventions
+
+- **Zero `sorry` in `LogicUnity`.** Open universal conjectures are stated as `def ...Target : Prop` in `Targets.lean` files, and proved in separate `Proofs*.lean` modules with `#print axioms`.
+- **Standard axioms only** (`propext`, `Classical.choice`, `Quot.sound`). Do not use `native_decide` on universal claims.
+- **Keep `logic-lineages` and `logic-lineages-papers` read-only**—never edit upstream packages.
+
+## Track C status (round C-R08, 2026-12-09)
+
+Proved, standard axioms only (`#print axioms` at the end of each file):
+
+| Lean name | File | Statement |
+|---|---|---|
+| `cert47_runs` (no axioms) | `TrackC/Derivation.lean` | the 146-step derivation `◁202▷ →⁺ ◁20202▷`, replayed by `decide` |
+| `cert47_uses` | `TrackC/Derivation.lean` | every one of the eleven rules is applied on it |
+| `theorem_S` | `TrackC/ProofsOrbit.lean` | every dimension, real entries: if the matrices of `0` and `2` have all diagonal entries ≥ 1, no rule is strict |
+| `target_theoremU` | `TrackC/ProofsOrbit.lean` | `Target_TheoremU` |
+| `dim2_natural` | `TrackC/ProofsOrbit.lean` | dimension 2, natural entries, no shape assumption: no rule is strict |
+| `target_theoremP_false` | `TrackC/ProofsParikh.lean` | `¬ Target_TheoremP` (the target as first stated) |
+| `theorem_P`, `theorem_P_no_strict` | `TrackC/ProofsParikh.lean` | corrected Theorem P: equality in every context with each symbol ≥ 16 times; no rule strict in every context |
+
+Open targets: `Target_AllTriangular01`, `Target_Dim2General` (real entries).

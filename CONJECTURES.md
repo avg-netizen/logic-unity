@@ -395,6 +395,18 @@ orients all rules of 𝒯 weakly and one strictly. Certificates: 47 → 425 for 
 and contains LU-C-T2. Arctic interpretations over ℕ ∪ {−∞}: the same argument appears to
 apply; not claimed (definition from memory).
 
+**LU-C-K4** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R08).
+`cert47_runs` (◁202▷ →⁺ ◁20202▷, 146 steps, by `decide`); `theorem_S` (LU-C-T6, every
+dimension, real entries); `target_theoremU` (LU-C-T3); `dim2_natural` (LU-C-T7 for d = 2);
+`theorem_P` (LU-C-T1, corrected statement). Not formalized: LU-C-L4, LU-C-L5, LU-C-T4,
+LU-C-T5, LU-C-T7 for d = 3.
+
+**LU-C-Q4** — QUESTION, 2026-12-09 (C-R08).
+Real matrix interpretations of dimension 2 (`Target_Dim2General`). The certificate
+47 → 425 excludes those whose block matrix A for 02 satisfies A₂₁A₁₂ + A₂₂² ≥ A₂₂; the
+rest — a contracting loop at the second state — is open. LU-C-T7 is about natural
+entries, as stated.
+
 **LU-C-C2** — CONJECTURE, 2026-12-09 (C-R06).
 For every n there are strings p, x, q and n′ > n such that ◁p xⁿ q▷ derives ◁p x^(n′) q▷
 in 𝒯 on a derivation using a given rule (or a cycle of such pairs through several orbits).
@@ -415,6 +427,11 @@ nine rules that change counts (multiplicities 2, 3, 2, 3, 1, 1, 1, 1, 1), and th
 change nothing. Hence no function of digit counts, with values in any partially ordered
 set, is non-increasing along 𝒯 and strictly decreasing under some rule. Excludes additive
 weights of any ordinal height and all commuting interpretations of any dimension.
+Status 2026-12-09 (C-R08): precision. "Strictly decreasing under some rule" must read "in
+every context" (or: on strings with enough of each symbol, as in C-R02). Without it the
+statement is false: the indicator of "some ▷ and some digit" never increases and drops
+under f▷ → ▷ on the string f▷. Both facts are proved in Lean
+(`theorem_P`, `target_theoremP_false`).
 
 **LU-C-T2** — PROVED (extended monotone case) / EXECUTED (z3, all cases), 2026-12-09
 (C-R02). *Theorem L.*
