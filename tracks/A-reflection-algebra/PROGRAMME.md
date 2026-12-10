@@ -198,16 +198,15 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 (Done so far: Dougherty–Jech and Qi read in full; Wilken's R₂ landmarks read; LU-A-Q3,
 Q5 (yes/no), Q6, Q8 answered; the rank identified; Theorems O, R, E, J. In Lean: LIN,
-Theorem O, the ordinal part of Theorem E — [notes/A-R10.md](notes/A-R10.md).)
+Theorems O, E, J, and the bound φ(2,0) — [notes/A-R11.md](notes/A-R11.md).)
 
-1. **Lean: unit forests and Theorem J** (third constructor, transient clause, valuation;
-   range below `veblen 2 0`). Then the next kind of row as a fourth constructor — the
-   Lean type is where LU-A-C5 / LU-A-Q11 should be attacked, since the question is which
-   constructor is missing.
+1. **The nesting row** (A-R11 §3): what a row (x, y, c, i, i+1)/2 naming an inner
+   continuation row does when it is not last; then the rank of a limit row over it.
+   Target: a pattern of rank φ(2,0) (LU-A-Q11) and the fourth constructor of the Lean type.
 2. **The map** between unit forests and order-2 patterns, in Theorem D's form, first at
    γ = ε₀; in Lean against `OriginalProblems.Patterns` once there is a candidate.
-3. **Lean: Lemma M and Theorem R**, the interface between Qi's patterns and the forest
-   types. Needs `blp` operations in Lean; large but finite-combinatorial.
+3. **Lean:** `Target_J_surjective`; Lemma M and Theorem R (needs Qi's operations on
+   patterns as Lean definitions); Theorem D against `R1Calculator`.
 4. **Where the Bachmann–Howard ordinal sits** on the application side (p_BO, rows with
    critical point at a base cardinal).
 5. LU-A-Q9, LU-A-Q10 upper bound; D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q.

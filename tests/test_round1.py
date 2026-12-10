@@ -628,3 +628,15 @@ def test_counterexample_to_the_first_statement_of_theorem_P():
             for v in ("", ">", "1", "t>"):
                 assert V(u + r + v) <= V(u + l + v)
     assert V("f>") == 1 and V(">") == 0
+
+
+# ---- Round 11, Track A -----------------------------------------------------------------
+def test_a_row_of_new_shape_adds_a_level_of_nesting():
+    import nest_rows as nr
+    import eps_ord as eo
+    f = nr.nest_row_facts()
+    assert f["rank"] == "e_(e_(e_0))" and f["E(0) rank"] == "e_(e_(e_0))"
+    assert f["limit row over it: type"] == "limit"
+    assert f["E(1) reaches a unit forest by transient steps"] is False
+    v0, rows = nr.new_shape_rows(nr.un.P_EP)
+    assert v0 == "e_0" and {"row": [3, 4, 5, 7, 8], "step": 2, "rank": "e_w"} in rows

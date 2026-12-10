@@ -62,3 +62,15 @@ Proved, standard axioms only:
 
 Not formalized: that Qi's operations on patterns act on forests and mixed sequences as the
 rules used here (Lemma M), the replacement theorem (Theorem R), Theorem J.
+
+## Track A status (round A-R11, 2026-12-09)
+
+| Lean name | File | Statement |
+|---|---|---|
+| `J`, `lt_J`, `J_mono`, `J_strict`, `J_iSup`, `J_add_one_pow` | `TrackA/IterJ.lean` | the iteration hierarchy `J 0 a = a + ω^a`, `J (l+1) a = ⨆ (J l)^[n] a`, suprema at limits; strictly inflationary, strictly increasing and continuous in the index |
+| `theorem_J`, `hasRankU_unique`, `hasRankU_iff` | `TrackA/UnitForest.lean` | Theorem J: on unit forests (children and units, units nested in limit forests) Qi's rank recursion — successor, transient step, supremum of `E(m)` for `m ≥ 1` — has the unique value `t`, the valuation built from `J` |
+| `rank_pEp` | `TrackA/UnitForest.lean` | Theorem E: `HasRankU pEp ε₀` |
+| `rank_lt_phi20` | `TrackA/UnitBound.lean` | every rank of a unit forest is below `veblen 2 0` |
+
+Open target: `Target_J_surjective` (every ordinal below `veblen 2 0` is such a rank).
+Not formalized: Lemma M and Theorem R (Qi's operations act on these types as the rules).

@@ -175,6 +175,12 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K6** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R11).
+`theorem_J`, `hasRankU_unique`, `hasRankU_iff` (LU-A-T7: rank = valuation on unit
+forests, unique); `rank_pEp` (LU-A-T6: p_ep has rank ε₀); `rank_lt_phi20` (ranks of unit
+forests are below `veblen 2 0`). Open Lean target: `Target_J_surjective`. Not formalized:
+Lemma M, Theorem R.
+
 **LU-A-D7** — DEFINITION, 2026-12-09 (A-R09). *Unit forests.*
 Forests whose nodes carry children and units; a unit is a continuation row C(x, y) at a
 node y with parent x, followed by a forest of limit rows over it, which is again a unit
@@ -205,6 +211,11 @@ application side strictly between Wilken's landmarks with no reflection-side cou
 
 **LU-A-Q11** — QUESTION, 2026-12-09 (A-R09).
 The least (or any explicit) pattern of rank φ(2,0).
+Status 2026-12-09 (A-R11): candidate. On the pattern of rank ε_(ε₀) the row
+(3,4,7,9,10)/2 — naming the two nodes of the outer unit and the inner continuation row —
+reduces to the unit forest with one more level of nesting, rank ε_(ε_(ε₀)) (EXECUTED). A
+limit row over it would have rank φ(2,0) if every term nests once more; the second term
+leaves mixed sequences and is not evaluated.
 
 **LU-A-Q9** — QUESTION, 2026-12-09 (A-R08).
 Rank of pointer sequences that are not depth-first, in general. Data: (0,1,0,1) ↦ ω²,

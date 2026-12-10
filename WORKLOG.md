@@ -444,3 +444,25 @@ Not formalized: Lemma M, Theorem R, Theorem J. Next Lean step recorded in the pr
 
 Lean: `cd lean && lake build` — 3,030 jobs, passes; upstream working tree unchanged.
 Checks: `pytest -q tests` — 44 passed.
+
+## 2026-12-09 — round 11, Track A (Claude Fable 5.2, continuation C0018-d39156c7)
+
+Steering file updated 20:04: primary momentum to Track A, Lean-anchored; look past
+φ(2,0).
+
+Results (`tracks/A-reflection-algebra/notes/A-R11.md`, `lean/LogicUnity/TrackA/`):
+
+- Lean, standard axioms, no `sorry`: `IterJ.lean` (the hierarchy J and its properties);
+  `UnitForest.lean` (`theorem_J`, `hasRankU_unique`, `hasRankU_iff`, `rank_pEp`);
+  `UnitBound.lean` (`J_le_eps`, `rank_lt_phi20`).
+- No gap found in the hand proofs of A-R08/A-R09; the Lean proof is simpler in two places
+  (no closed form of J; a structural count of transient steps).
+- EXECUTED (0.07 s): the row (3,4,7,9,10)/2 on the pattern of rank ε_(ε₀) adds one level
+  of nesting (rank ε_(ε_(ε₀))); a limit row over it is not evaluated beyond its first
+  term. Registered as the candidate for LU-A-Q11.
+
+Not done: `Target_J_surjective`; Lemma M and Theorem R in Lean; Theorem D in Lean (asked
+for in the steering note); the map to order-2 patterns.
+
+Lean: `cd lean && lake build` — 3,033 jobs, passes; upstream working tree unchanged.
+Checks: `pytest -q tests` — 45 passed.

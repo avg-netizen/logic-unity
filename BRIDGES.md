@@ -190,3 +190,12 @@ Theorem R) is not. On the reflection side the upstream package already verifies 
 (`PureR1.endpoint_semantic`). So a Lean statement of the level-one bridge (Theorem D) is
 within reach of existing verified pieces; the level-two bridge has no Lean statement yet
 because it has no candidate map (the supplied target was contentless).
+
+**B5, addendum 2026-12-09 (A-R11).** Both landmarks of the level-two calibration are now
+kernel-checked on the application side in the abstract rule system: ε₀ as the exact rank
+of p_ep, φ(2,0) as an upper bound for all unit forests (Lean, Mathlib's `ε₀` and
+`veblen 2 0`). The reflection-side landmarks remain Wilken's theorems, read but not
+formalized here. A first concrete candidate for what crosses φ(2,0) on the application
+side is a row that names an inner continuation row; on the reflection side the
+corresponding event is a second <₂-successor. Whether "naming an inner continuation row"
+and "a second <₂-successor" are the same thing is the next test of the bridge.
