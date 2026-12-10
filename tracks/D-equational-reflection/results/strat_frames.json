@@ -1,0 +1,63 @@
+{
+ "what": "stratified invariance on Laver tables",
+ "levels": [
+  {
+   "n": 1,
+   "a*b = b mod m for m | a": true,
+   "m | y*a for m | a": true,
+   "classes are the residue classes": true,
+   "same classes as for addition": true
+  },
+  {
+   "n": 2,
+   "a*b = b mod m for m | a": true,
+   "m | y*a for m | a": true,
+   "classes are the residue classes": true,
+   "same classes as for addition": true
+  },
+  {
+   "n": 3,
+   "a*b = b mod m for m | a": true,
+   "m | y*a for m | a": true,
+   "classes are the residue classes": true,
+   "same classes as for addition": true
+  },
+  {
+   "n": 4,
+   "a*b = b mod m for m | a": true,
+   "m | y*a for m | a": true,
+   "classes are the residue classes": true,
+   "same classes as for addition": true
+  },
+  {
+   "n": 5,
+   "a*b = b mod m for m | a": true,
+   "m | y*a for m | a": true,
+   "classes are the residue classes": true,
+   "same classes as for addition": true
+  },
+  {
+   "n": 6,
+   "a*b = b mod m for m | a": true,
+   "m | y*a for m | a": true,
+   "classes are the residue classes": true,
+   "same classes as for addition": true
+  },
+  {
+   "n": 7,
+   "a*b = b mod m for m | a": true,
+   "m | y*a for m | a": true,
+   "classes are the residue classes": true,
+   "same classes as for addition": true
+  }
+ ],
+ "reach in R_1 (largest b with a <=_1 b, as b - a)": {
+  "w": "1",
+  "w*2": "1",
+  "w^2": "2",
+  "w^3": "3",
+  "w^w": "w + 1",
+  "w^(w+1)": "w + 2",
+  "w^(w^w)": "w^(w) + w + 1"
+ }
+}

@@ -295,3 +295,12 @@ every small pattern (73,914 of them), equal to the proved rank wherever one is p
 For the bridge this means the interval [φ(2,0), φ(3,0)) on the application side can be
 treated as mapped, pending the proof, and the comparison with the reflection side can
 use concrete patterns: Φ₂ (8 rows) for φ(2,0), 11 rows for φ(2,1), 9 rows for φ(2,ω).
+
+**B5, addendum 2026-12-09 (D-R03, Track D).** A negative that sharpens the bridge: the
+correspondence "reflection = application" does not hold at the level of single elements
+of the algebra. Whatever one asks of single indices — full invariance, or invariance
+below the critical point — the Laver table answers exactly as addition mod 2^n does
+(constant, respectively residue mod 2^k). The ≤₁ pattern appears only when several rows
+and their copies are considered together, as in Qi's patterns. So the object that
+corresponds to an ordinal with its resemblance structure is a *pattern* of embeddings,
+never an embedding.

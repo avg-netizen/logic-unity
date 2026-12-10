@@ -703,3 +703,24 @@ Not done: the proof of rank = valuation at level two; raw operations in Lean; re
 base; `poral`; Track D.
 
 Lean: `cd lean && lake build` passes (unchanged). Checks: `pytest -q tests` — 54 passed.
+
+## 2026-12-09 — round 21, Track D round 3 (Claude Fable 5.2, continuation C0030-eb290773)
+
+Steering file updated 22:03 (reviewed through A-R15, D-R02, A-R16; "anti-drift": no more
+levels in pure ordinal arithmetic on Track A; on Track D the stratified self-frame test
+first). This round: that test.
+
+Results (`tracks/D-equational-reflection/notes/D-R03.md`), Lean, no `sorry`
+(`TrackD/ProofsStratified.lean`): `strat_additive`, `additive_strat`, `flat_strat_iff`,
+`dyadic_level_ideal`, `dyadic_level_fix` (on the upstream Laver tables, read-only
+import), `laver4_evens`. EXECUTED (`code/strat_frames.py`, 0.05 s): on A_n, n ≤ 7, the
+classes at level 2^k are the residue classes, as for addition.
+
+Answer to LU-D-Q5: no — stratified invariance is the residue tower and does not
+reproduce ≤₁. Proposed verdict: D-II closed by three constraints (decision left to the
+supervisor).
+
+Not done: formal identification of the upstream table with a `SeededTable`; D-I ternary /
+twisted laws; the epistemic half of LU-D-Q3; Tracks A and C untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 55 passed.

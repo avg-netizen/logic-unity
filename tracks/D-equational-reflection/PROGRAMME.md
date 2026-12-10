@@ -112,6 +112,23 @@ Next for D-I: k-ary and twisted left self-distributivity; two generators. D-II n
 Next: the stratified self-frame on Laver tables against `bridge_level1`; D-I laws with
 three operations along the dyadic tower; the epistemic half of LU-D-Q3.
 
+## Status after D-R03 (2026-12-09)
+
+[notes/D-R03.md](notes/D-R03.md). Kernel-checked in `lean/LogicUnity/TrackD/ProofsStratified.lean`:
+
+- **LU-D-K6**: on a seeded left self-distributive table, a predicate invariant under
+  application of all elements of a level A is invariant under adding them
+  (`strat_additive`); with the elements of A acting trivially modulo A the converse holds
+  (`additive_strat`); on the flat table the two notions coincide (`flat_strat_iff`). On
+  the Laver tables the multiples of 2^k satisfy both hypotheses (`dyadic_level_ideal`,
+  `dyadic_level_fix`, upstream language).
+- Answer to LU-D-Q5: stratified knowledge = residue mod 2^k, the same for the Laver table
+  and for addition; it does not reproduce ≤₁.
+
+Verdict proposed for D-II (to be decided by the supervisor): closed by LU-D-K4, K5, K6
+for single-element indices; the one positive statement is `ElementaryFrame` with the left
+law as coherence condition. Remaining on the track: D-I (ternary / twisted laws).
+
 ## What would end the track
 
 If every neighboring equational variety either collapses to flat periodicity or reduces

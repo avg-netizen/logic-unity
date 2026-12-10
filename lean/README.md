@@ -210,3 +210,20 @@ them is proved for one pair limit (A-R14) and conjectured beyond (LU-A-C6).
 
 Statements about the valuation. That Qi's rank of a placed pattern equals `t2` of its
 term is proved for unit forests and for Φ₂ only (LU-A-C6).
+
+## Track D status (round D-R03, 2026-12-09): stratified invariance
+
+`TrackD/ProofsStratified.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `StratInvariant`, `AddInvariant` | `P (a * b) ↔ P b` for `a ∈ A`; `P (b + a) ↔ P b` for `a ∈ A` |
+| `strat_additive` | seeded left self-distributive table, `A` kept by applications: the first implies the second |
+| `additive_strat` | if `a * b ∈ b + A` for `a ∈ A`: the second implies the first |
+| `flat_strat_iff` | on the associative seeded table with right identity they coincide |
+| `dyadic_level_ideal`, `dyadic_level_fix` | upstream table `Proofs.III25.value (2^n)`: `2^k ∣ a → 2^k ∣ y ⋆ a` and `a ⋆ b ≡ b mod 2^k` |
+| `laver4_evens` | the instance A₂ with the even indices |
+
+Axioms: `propext`, `Quot.sound` (plus `Classical.choice` in the two upstream-language
+lemmas, inherited). Not formalized: the identification of the upstream table with a
+`SeededTable`.

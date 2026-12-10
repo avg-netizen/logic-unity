@@ -740,3 +740,12 @@ def test_level_two_valuation_against_qi():
     assert agree["of these with V2 >= phi(2,0)"] == agree["other patterns"] > 50
     import veb as v
     assert v.show(L.V2(L.NAMED["PSI2 (second pair limit)"])) == "phi(2,1)"
+
+
+# ---- Round 3, Track D -------------------------------------------------------------------
+def test_stratified_levels():
+    import strat_frames as sf
+    rows = sf.level_facts(6)
+    assert all(all(v for k, v in r.items() if k != "n") for r in rows)
+    reach = sf.r1_reach()
+    assert reach["w"] == "1" and reach["w^2"] == "2" and reach["w^w"] == "w + 1"

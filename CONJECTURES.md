@@ -723,3 +723,20 @@ forests (then D-II is a renaming), or something else?
 Status of LU-D-Q4 after D-R02: EXECUTED census of the 69 laws with ≤ 2 operations per
 side at N = 4 — 11 force flatness, 34 admit non-flat tables (4 of them only one to
 three); not followed along the tower. Not decided.
+
+**LU-D-K6** — KERNEL-CHECKED core (Lean 4), EXECUTED bridge, 2026-12-09 (D-R03).
+*Stratified invariance is additive invariance.* `strat_additive`: seeded left
+self-distributive table, A a level (y*a ∈ A for a ∈ A), P(a*b) ↔ P(b) for a ∈ A ⟹
+P(b + a) ↔ P(b) for a ∈ A. `additive_strat`: converse when a*b ∈ b + A. `flat_strat_iff`:
+on addition the notions coincide. `dyadic_level_ideal`, `dyadic_level_fix`: both
+hypotheses for the multiples of 2^k in the upstream Laver table of size 2^n.
+`laver4_evens`: the instance A₂. EXECUTED n ≤ 7: classes of b ~ a*b (2^k | a) are the
+residue classes mod 2^k, as for addition. Not formalized: that the upstream table is the
+`SeededTable` of size 2^n.
+
+Status of LU-D-Q5, 2026-12-09 (D-R03): ANSWERED, negatively — stratified invariance on
+Laver tables is the residue tower Z_{2^n} → Z_{2^k}; it does not distinguish the Laver
+table from addition and does not reproduce ≤₁ (whose reach varies with the ordinal).
+Status of LU-D-Q2: for indices that are single elements of the algebra, no new engine
+(LU-D-K4, K5, K6). Proposed: close D-II with these constraints; decision left to the
+supervisor.

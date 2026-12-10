@@ -28,6 +28,7 @@ cd "$(dirname "$0")"
   && python3 late_witness.py 15 300 > ../results/late_witness.json \
   && python3 collatz_tautologies.py 20 400 > ../results/collatz_tautologies.json 2> ../results/collatz_tautologies.log )
 ( cd tracks/D-equational-reflection/code && python3 seeded_census.py > ../results/seeded_census.json \
-  && python3 law_census.py > ../results/law_census.json )
+  && python3 law_census.py > ../results/law_census.json \
+  && python3 strat_frames.py > ../results/strat_frames.json )
 ( cd tracks/B-finite-reflection/code && python3 run_ref.py 150 > ../results/ref_profiles.json 2> ../results/ref_profiles.log )
 echo done
