@@ -213,10 +213,10 @@ be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ a
 2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).
-3. **Lean: the raw link above level one** (A-R26 has the raw calculus and Lemma M rules
-   1–2, [notes/A-R26.md](notes/A-R26.md)): rule 3 (continuation rows) and Theorem R,
-   then Lemmas M′, M″ — the link still outside Lean under Theorems J, J at level two,
-   the transfer-row theorems.
+3. **Lean: what is left of the raw link** (A-R27 has rule 3, Lemma M′ and the rank
+   theorems from the rows up to φ(ω,0), [notes/A-R27.md](notes/A-R27.md)): Lemma M″
+   (generator rows, level two); the relocation rule LU-A-E6 for every forest; the type
+   `U` as the marker-free part of `U3`.
 4. **The row of step 3** and LU-A-C6 (c); the relocated base beyond its first instance:
    forests out of depth-first order, the rows of step 4, 5; p_init, p_BO.
 5. LU-A-Q9, Q10; D1, Q7, Q4, D3.

@@ -965,3 +965,27 @@ Not done: rule 3 of Lemma M, Theorem R, Lemmas M′, M″ in Lean; Target A2 (a)
 Track C.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 66 passed.
+
+## 2026-12-10 — round 34, Track A (Claude Fable 5.2, continuation C0043-03b842c0)
+
+Steering file: 01:04 at the start of the round, updated 01:34 during it (reviewed through
+A-R26); both put the raw-row link for continuation and transfer rows first. This round
+does that.
+
+Results (`tracks/A-reflection-algebra/notes/A-R27.md`), Lean, standard axioms, no
+`sorry`:
+- `RawTransfer.lean`: `enc3`, `pat3`, `app3`, `Shift`, `enc3_map`, `Estep_block3`,
+  `Eiter_block3`, `E_enc3`, `E_pat3`, `case_pat3_lim`, `copied_block`, `apEntry_C`,
+  `apEntry_T`, `block_entries`, `block_map`, `copied_unit_nil`, `copied_unit_tr`,
+  `copied_enc3`, `copied_pat3`.
+- `RawRank3.lean`: `triv_root`, `triv_T`, `fullcomp_triv`, `M_of_triv`, `triv_enc3`,
+  `good_pat3`, `M_pat3`, `case_pat3_trans`, `top_M3`, `top_E3`, `raw_of_U3`,
+  `raw_theorem_J3`, `raw_rank3`, `raw_rank3_range`, `raw_rank_theta`, `raw_rank_pEp`.
+- `RawOmega.lean`: `raw_rank_sigmaEnd`, `raw_rank_sigma2`, `raw_rank_sigma3`,
+  `raw_rank_sigma4`, `E_piOmega`, `raw_rank_sigmaOmega`.
+- `RawTransferVectors.lean` (generated): `pat3` on 148 terms by `decide`.
+
+Not done: Lemma M″ and the general relocation rule in Lean; steering Target A2
+(LU-A-C9, marker forests, `core.c`); Track C.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 66 passed.

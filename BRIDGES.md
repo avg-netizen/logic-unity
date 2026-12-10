@@ -404,3 +404,10 @@ statement from Qi's integer rows to Σ₁-elementarity (`bridge_level1_raw`): fo
 ordered forest G, the rank of its pattern under Qi's literal operations (ap, Copied, E,
 Definition 4.10) is G.weight, and σ + P(G.weight) is exactly what a realization of G
 above σ needs. No hand-proved step is left between the two sides below ε₀.
+
+**B5, addendum 2026-12-10 (A-R27).** The application side is now kernel-checked from
+Qi's integer rows up to φ(ω,0): the ranks of the patterns with rows N, C, T, computed by
+his literal operations, are exactly the ordinals below φ(ω,0) (`raw_rank3_range`), and
+the six-row Σ_ω has rank φ(ω,0) (`raw_rank_sigmaOmega`). The reflection side above ε₀
+is still the oracle's: the match "Σ_k ↔ a <₁ a·k, Σ_ω ↔ a <₁ b" compares a theorem
+with a computation.

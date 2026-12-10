@@ -39,3 +39,7 @@ import LogicUnity.TrackA.OmegaPattern
 import LogicUnity.TrackA.RawBLP
 import LogicUnity.TrackA.RawBLPVectors
 import LogicUnity.TrackA.RawBridge
+import LogicUnity.TrackA.RawTransfer
+import LogicUnity.TrackA.RawTransferVectors
+import LogicUnity.TrackA.RawRank3
+import LogicUnity.TrackA.RawOmega

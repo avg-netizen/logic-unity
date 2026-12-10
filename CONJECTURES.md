@@ -175,6 +175,23 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K18** — KERNEL-CHECKED end to end (Lean 4, standard axioms), 2026-12-10 (A-R27).
+*Ranks from Qi's literal rows* (`TrackA/RawRank3.lean`, `RawOmega.lean`). `raw_rank3`:
+for a whole-pattern term x, `HasRankRaw (pat3 x) α ↔ α = t3 x`; `raw_rank3_range`: the
+ranks of the patterns with rows N, C, T are exactly the ordinals below `veblen ω 0`;
+`raw_rank_pEp` (ε₀), `raw_rank_theta`, `raw_rank_sigmaEnd` (every k), `raw_rank_sigma2/3/4`
+(ε₀, φ(2,0), φ(3,0)), `raw_rank_sigmaOmega` (the six-row Σ_ω: φ(ω,0)).
+
+**LU-A-K17** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R27). *Lemma M
+rule 3, Lemma M′ and the limit rule from the rows* (`TrackA/RawTransfer.lean`,
+`RawRank3.lean`): `E_pat3`, `copied_unit_nil`, `copied_unit_tr`, `copied_pat3`,
+`M_of_triv`/`good_pat3` (completion does nothing), `M_pat3`, `case_pat3_lim`,
+`case_pat3_trans`, `raw_of_U3`.
+
+**LU-A-D15** — DEFINITION, 2026-12-10 (A-R27). *The row encoding of transfer terms*:
+`enc3 x a u v i` in a context of three row indices, `pat3`. KERNEL-CHECKED against
+`level3_terms.pattern_of` on the 148 whole-pattern terms with at most 5 rows.
+
 **LU-A-K16** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R26). *Lemma M,
 rules 1–2, and Theorem O from Qi's literal rows* (`TrackA/RawBLP.lean`, `RawBridge.lean`).
 `case_node`, `E_pat` (the raw E on the pattern of a forest is the forest operation),
@@ -187,6 +204,9 @@ longer rests on a hand-proved link.
 Definitions 2.10–2.24, 4.10). KERNEL-CHECKED instances (`RawBLPVectors.lean`, 61
 statements by `decide`): the paper's worked examples and `blp.py` on 51 patterns along
 the derivations of the named patterns.
+
+**LU-A-T13, status 2026-12-10 (A-R27):** for Σ_ω KERNEL-CHECKED end to end from the
+literal rows (`raw_rank_sigmaOmega`); the other two patterns as before.
 
 **LU-A-T13** — PROVED on terms + EXECUTED links, 2026-12-10 (A-R25). *Three patterns of
 rank φ(ω,0)*: Σ_ω = N(0) N(3) N(0) C(2,5) (six rows), N(0) N(0) N(4) N(0) C(2,6),
@@ -243,6 +263,7 @@ one transfer row has rank `veblen 2 0`. Ingredients `Hier_add`, `Hier_iSup`, `E3
 **LU-A-E5** — EXECUTED, 2026-12-10 (A-R22). On all 47,211 patterns with a transfer row and
 ≤ 9 rows, Qi's operations (`blp.py`) agree with `steps3`, `M3`, `E3` on the term
 (`code/level3_terms.py`).
+Status 2026-12-10 (A-R27): superseded by a proof — LU-A-K17 (`E_pat3`, `M_pat3`, the cases).
 
 **LU-A-D11** — DEFINITION, 2026-12-10 (A-R21). *Operator valuation for transfer rows.* A
 unit is evaluated by an operator built from its limit forest, left to right: start
@@ -422,6 +443,10 @@ Lemma M, Theorem R.
 Status 2026-12-10 (A-R26): for forest patterns the link is now inside Lean (LU-A-K16:
 Lemma M rules 1–2, `bridge_level1_raw`). Still outside: rule 3 and Theorem R (under
 Theorem J), Lemmas M′, M″ (under the level-two and transfer-row theorems).
+Status 2026-12-10 (A-R27): rule 3 and Lemma M′ are inside Lean for the patterns of
+`U3` terms (LU-A-K17), with the rank theorems from the rows (LU-A-K18); unit forests are
+the terms without markers. Still outside: Lemma M″ (generator rows, level two), the
+relocation rule LU-A-E6 in general, the identification of the type `U` with those terms.
 
 **LU-A-D7** — DEFINITION, 2026-12-09 (A-R09). *Unit forests.*
 Forests whose nodes carry children and units; a unit is a continuation row C(x, y) at a

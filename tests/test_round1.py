@@ -868,3 +868,6 @@ def test_lean_vectors_file_is_current():
     text, n = LV.render()
     assert n == 61
     assert open(LV.OUT).read() == text
+    text3, n3 = LV.render3()
+    assert n3 == 148
+    assert open(LV.OUT3).read() == text3

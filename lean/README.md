@@ -367,3 +367,22 @@ transfer row is outside `U3`).
 
 Not formalized: rule 3 of Lemma M and Theorem R (under `theorem_J`); Lemmas M′, M″
 (under `theorem_J2`, `theorem_J3`, `rank3_range_top`).
+
+## Track A status (round A-R27, 2026-12-10): transfer rows from the literal rows
+
+`TrackA/RawTransfer.lean`, `RawRank3.lean`, `RawOmega.lean` (namespace
+`LogicUnity.TrackA.Raw`), `RawTransferVectors.lean` (generated):
+
+| Lean name | Statement |
+|---|---|
+| `enc3`, `pat3` | rows of a `U3` term in a context of three row indices; the pattern |
+| `Shift`, `enc3_map`, `Estep_block3`, `Eiter_block3` | a block at the end is doubled by one round of `E` |
+| `E_pat3`, `case_pat3_lim` | limit rule and case |
+| `copied_block`, `apEntry_C`, `apEntry_T`, `copied_unit_nil`, `copied_unit_tr`, `copied_pat3` | the copies along a continuation row and a transfer row |
+| `triv_enc3`, `good_pat3`, `M_of_triv`, `M_pat3`, `case_pat3_trans` | completion does nothing; transient rule and case |
+| `raw_of_U3`, `raw_theorem_J3`, `raw_rank3` | `Top x → (HasRankRaw (pat3 x) α ↔ α = t3 x)` |
+| `raw_rank3_range` | `(∃ x, Top x ∧ HasRankRaw (pat3 x) α) ↔ α < veblen ω 0` |
+| `raw_rank_pEp`, `raw_rank_theta`, `raw_rank_sigmaEnd` | literal p_ep: ε₀; the families at every level |
+| `raw_rank_sigma2/3/4`, `raw_rank_sigmaOmega` | literal Σ₂, Σ₃, Σ₄, Σ_ω: ε₀, φ(2,0), φ(3,0), φ(ω,0) |
+
+Not formalized: Lemma M″ (generator rows); the relocation rule for every forest.
