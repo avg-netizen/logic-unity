@@ -1286,3 +1286,13 @@ stacks), A-R42 (Opus A-upper: reflection upper half; first exact two-sided theor
 `raw_stack`). User instruction: no rechecks of lane work — Lean (the package build) is
 the check; lane README and memory updated. New Opus lanes: A-upper2 (upper half beyond ε₀),
 A-bo (p_BO shifted pointers).
+
+## 2026-12-10 — C0052 (Opus 5.5), 15:00–15:25 CST
+
+Filed C-R19 (Opus C-isolate: dead-state reduction in any dimension, all states live in
+dimension 4 under strictness, LU-C-C5 refuted; §5 C-companion: kinds A/C edge cases and
+`gap_identity3`; §6 C-top: top isolation as a per-rule row-0 comparison; §7 C-noedge:
+digit-edge lemmas, dimension-3 cells), A-R43 (Opus A-bo: p_BO first limits recursive;
+additive mechanism refuted), A-R44 (Opus A-upper2: exact two-sided theorems for every
+a ≤₁ a·k and the principal shape). Running at the time of writing: Opus C-row0,
+A-relblock; Astra C-dim4.
