@@ -1324,3 +1324,14 @@ every φ(k,0) and φ(ω,0). Open next: the reflection side above φ(ω,0) (two-b
 the residual family in dimension 4, LU-C-C3 for degree ≥ 6.
 
 Lean: `lake build LogicUnity` passes (3316 jobs). Checks: `pytest -q tests` — 83 passed.
+
+## 2026-12-10 15:50 CST — usage limit reached; lanes stopped
+
+Main thread since 15:40 (all package-built, committed): `P_lt_next_stack` (LU-A-K60),
+`raw_mixed_level`, `raw_mixed_level_succ`, `raw_P`, `mixed_below_next`, `P_le_mixed`
+(LU-A-K62, `TrackA/MixedAllLevels.lean`). Filed lanes: A-c5 (LU-A-K61), A-gamma2 (LU-A-K63),
+C-residual4 (LU-C-T36), C-hpath2 (LU-C-T37), C-l0cert (LU-C-T38).
+Stopped unfinished on the usage limit (partial files may sit in their dirs, NOT filed, NOT
+imported): Opus A-n1 (Lanes/OpusA12), A-ceiling (OpusA13), C-branch1 (OpusC16), C-cells
+(OpusC17), C-l0dim3 (OpusC18). Astra C-degree6 (Codex) still running in
+lanes/astra/C-degree6/ — file on its REPORT.md next round.
