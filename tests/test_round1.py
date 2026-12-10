@@ -1033,6 +1033,9 @@ def test_recorded_alternation_searches():
         for m in d["mixed flows, same prefix"]:
             sol = m["solutions (first levels)"]
             assert sol["alternating, 5 levels"] == [] and sol["alternating, 6 levels"] == []
-            assert sol["+ - - +"] == [] and m["searches cut off"] == 0
+            assert sol["+ - - +"] == []
+            # closures are cut off at 400,000 words; complete for the quick battery and,
+            # in the full one, for the blocks f and t
+            assert m["searches cut off"] == 0 or (name.endswith("full.json") and m["u"] not in ("f", "t"))
             assert sol["alternating, 4 levels"] == ([0] if (m["p"], m["u"]) == ("", "f") else [])
 

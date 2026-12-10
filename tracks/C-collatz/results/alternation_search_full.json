@@ -1,0 +1,502 @@
+{
+ "what": "alternating chains and flows of derivations between words p u^k x (C-R15)",
+ "binary chains, same prefix": {
+  "bounds (|p|, |u|, |x|, levels)": [
+   4,
+   3,
+   7,
+   11
+  ],
+  "pairs by longest run": {
+   "1": 682638,
+   "2": 2130,
+   "3": 18,
+   "4": 1
+  },
+  "runs of length >= 4": [
+   {
+    "fixed": [
+     "",
+     "0"
+    ],
+    "pair": [
+     "01",
+     "1"
+    ],
+    "from level": 0,
+    "length": 4,
+    "numbers": [
+     [
+      5,
+      3
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      33,
+      17
+     ]
+    ]
+   }
+  ]
+ },
+ "binary chains, same suffix": {
+  "bounds (|p|, |u|, |x|, levels)": [
+   7,
+   3,
+   4,
+   11
+  ],
+  "pairs by longest run": {
+   "1": 708766,
+   "2": 2601,
+   "3": 11,
+   "4": 1
+  },
+  "runs of length >= 4": [
+   {
+    "fixed": [
+     "0",
+     "1"
+    ],
+    "pair": [
+     "",
+     "0"
+    ],
+    "from level": 0,
+    "length": 4,
+    "numbers": [
+     [
+      3,
+      5
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      17,
+      33
+     ]
+    ]
+   }
+  ]
+ },
+ "binary flows, same prefix": {
+  "bounds (|p|, |x|)": [
+   4,
+   8
+  ],
+  "u": [
+   "0",
+   "1",
+   "00",
+   "01",
+   "10",
+   "11",
+   "000",
+   "001",
+   "010",
+   "011",
+   "100",
+   "101",
+   "110",
+   "111",
+   "0000"
+  ],
+  "levels": 6,
+  "solutions (p, u, first levels)": {
+   "alternating, 4 levels": [
+    [
+     "",
+     "0",
+     [
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "binary flows, all prefixes": {
+  "bounds (|p|, |x|)": [
+   3,
+   5
+  ],
+  "levels": 7,
+  "solutions by u (first levels)": {
+   "0": {
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": []
+   },
+   "1": {
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": []
+   },
+   "00": {
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": []
+   },
+   "01": {
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": []
+   },
+   "10": {
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": []
+   },
+   "11": {
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": []
+   },
+   "0000": {
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": []
+   }
+  }
+ },
+ "mixed flows, same prefix": [
+  {
+   "p": "",
+   "u": "f",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    42286,
+    28902,
+    18047,
+    13985,
+    10328
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [
+     0
+    ],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "t",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    32597,
+    19881,
+    11646,
+    5542,
+    3215
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "ff",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    28902,
+    13985,
+    7050,
+    6236,
+    3200
+   ],
+   "searches cut off": 2,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "ft",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    26236,
+    8734,
+    7130,
+    4071,
+    2773
+   ],
+   "searches cut off": 123,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "tf",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    27465,
+    7525,
+    3968,
+    3055,
+    2759
+   ],
+   "searches cut off": 129,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "tt",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    19881,
+    5542,
+    3182,
+    3040,
+    2389
+   ],
+   "searches cut off": 219,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "0",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    32597,
+    16313,
+    11201,
+    5300,
+    3200
+   ],
+   "searches cut off": 1,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "1",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    28902,
+    18874,
+    7691,
+    3782,
+    3258
+   ],
+   "searches cut off": 5,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "",
+   "u": "2",
+   "|x| <=": 4,
+   "suffixes": 781,
+   "levels": 6,
+   "edges per level": [
+    59801,
+    26236,
+    10893,
+    5466,
+    3696,
+    3204
+   ],
+   "searches cut off": 6,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "f",
+   "u": "f",
+   "|x| <=": 3,
+   "suffixes": 156,
+   "levels": 6,
+   "edges per level": [
+    3302,
+    1973,
+    1344,
+    571,
+    1208,
+    644
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "f",
+   "u": "ff",
+   "|x| <=": 3,
+   "suffixes": 156,
+   "levels": 6,
+   "edges per level": [
+    3302,
+    1344,
+    1208,
+    568,
+    632,
+    328
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "f",
+   "u": "t",
+   "|x| <=": 3,
+   "suffixes": 156,
+   "levels": 6,
+   "edges per level": [
+    3302,
+    2080,
+    1048,
+    896,
+    733,
+    328
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "t",
+   "u": "f",
+   "|x| <=": 3,
+   "suffixes": 156,
+   "levels": 6,
+   "edges per level": [
+    2265,
+    1761,
+    923,
+    916,
+    951,
+    784
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "t",
+   "u": "ff",
+   "|x| <=": 3,
+   "suffixes": 156,
+   "levels": 6,
+   "edges per level": [
+    2265,
+    923,
+    951,
+    808,
+    328,
+    328
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  },
+  {
+   "p": "t",
+   "u": "t",
+   "|x| <=": 3,
+   "suffixes": 156,
+   "levels": 6,
+   "edges per level": [
+    2265,
+    1212,
+    1127,
+    760,
+    328,
+    328
+   ],
+   "searches cut off": 0,
+   "solutions (first levels)": {
+    "alternating, 4 levels": [],
+    "alternating, 5 levels": [],
+    "alternating, 6 levels": [],
+    "+ - - +": []
+   }
+  }
+ ],
+ "seconds": 1955.0
+}
