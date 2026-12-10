@@ -136,7 +136,11 @@ with `I.mat σ 0 0 ≥ 1` orients all rules of `𝒯` weakly and any rule strict
 
 STATUS (C-R08): open over the reals. Proved for natural-number entries
 (`ProofsOrbit.dim2_natural`); the argument needs `A * A ≥ A` for the block `02`, which
-fails when the second diagonal entry of `A` lies strictly between 0 and 1. -/
+fails when the second diagonal entry of `A` lies strictly between 0 and 1.
+
+STATUS (C-R09): narrowed — `ProofsReal.dim2_real_residual`: a counterexample must have
+middle diagonal entry below 1 for `f`, for `1` and for one of `0`, `2`, and both markers
+must have a positive entry through the middle state. -/
 def Target_Dim2General : Prop :=
   ∀ (I : MatrixInterp 2),
     (∀ σ, 1 ≤ I.mat σ 0 0) → I.WeaklyOrients → ∀ r : Rule, ¬ I.StrictlyOrients r

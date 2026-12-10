@@ -429,11 +429,32 @@ dimension, real entries); `target_theoremU` (LU-C-T3); `dim2_natural` (LU-C-T7 f
 `theorem_P` (LU-C-T1, corrected statement). Not formalized: LU-C-L4, LU-C-L5, LU-C-T4,
 LU-C-T5, LU-C-T7 for d = 3.
 
+**LU-C-T8** — PROVED and KERNEL-CHECKED (Lean 4), 2026-12-09 (C-R09). *Real entries,
+every dimension.*
+For non-negative real interpretations with first diagonal entries ≥ 1 and all rules weakly
+decreasing, no rule is strict if any of the following holds: D_f has diagonal ≥ 1
+(`theorem_S_f`, certificate 73 → 577); D_1 has diagonal ≥ 1 (`theorem_S_one`, 31 → 283);
+D_0 and D_2 have diagonal ≥ 1 (`theorem_S`); the first row of D_◁ vanishes on
+intermediate states (`theorem_marker_left`); the last column of D_▷ does
+(`theorem_marker_right`); the interpretation is triangular and D_▷ has positive diagonal
+(`triangular_rmark_pos`).
+
+**LU-C-L6** — PROVED (by hand), 2026-12-09 (C-R09). *Characters.*
+In a weakly oriented upper triangular real interpretation, at any state where the five
+digit diagonal entries are positive they form a character: θ_f = θ_t = β,
+θ_0 = θ_1 = θ_2 = δ. If both marker entries are positive there, β = δ = 1. Not yet in
+Lean.
+
 **LU-C-Q4** — QUESTION, 2026-12-09 (C-R08).
 Real matrix interpretations of dimension 2 (`Target_Dim2General`). The certificate
 47 → 425 excludes those whose block matrix A for 02 satisfies A₂₁A₁₂ + A₂₂² ≥ A₂₂; the
 rest — a contracting loop at the second state — is open. LU-C-T7 is about natural
 entries, as stated.
+Status 2026-12-09 (C-R09): narrowed (`dim2_real_residual`, Lean): a counterexample has
+middle diagonal entry < 1 for f, for 1 and for one of 0, 2, and (D_◁)₁₂ > 0, (D_▷)₂₃ > 0;
+in the triangular case also (D_▷)₂₂ = 0, and its potential is a character
+β^(binary)·δ^(ternary) with discounted pair corrections (LU-C-L6). z3 over the reals:
+unknown within 25 s.
 
 **LU-C-C2** — CONJECTURE, 2026-12-09 (C-R06).
 For every n there are strings p, x, q and n′ > n such that ◁p xⁿ q▷ derives ◁p x^(n′) q▷

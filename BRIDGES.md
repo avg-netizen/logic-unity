@@ -209,3 +209,11 @@ forest level outward on both sides, and the embedding-theoretic end is still by 
 *This fixes the form the level-two bridge has to take:* a syntactic type (unit forests,
 then more constructors), a rank recursion on it, an order-2 realization predicate, and an
 equation between the rank and the least extent.
+
+**B3, addendum 2026-12-09 (C-R09).** Over the reals the "orbit joins two strings the
+class cannot tell apart" principle stops exactly where potentials can *discount*: a
+longer string is no longer larger. What survives in dimension 2 is the classical shape of
+a Lyapunov function — a power of the size with corrections — so for the first time on
+this track the residual class is one in which height genuinely enters (the character is
+a real power of the number). Bridge B3's "height is not the difficulty" is therefore a
+statement about integer-weighted classes; for real weights it is open.

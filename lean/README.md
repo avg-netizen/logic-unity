@@ -90,3 +90,15 @@ The reflection-side facts are upstream theorems of `R1Calculator` (`minimum_exte
 application side and the join. Not formalized: Lemma M (Qi's operations on basic Laver
 patterns act on forest patterns by the recursion used), and hence the link to
 `Proofs.III25`.
+
+## Track C status (round C-R09, 2026-12-09): real entries
+
+| Lean name | File | Statement (every dimension, real entries, first diagonal entries ≥ 1, all rules weakly decreasing) |
+|---|---|---|
+| `cert73_runs`, `cert31_runs` (no axioms) | `TrackC/ProofsReal.lean` | `◁tf³1▷ →⁺ ◁tf⁶1▷` (309 steps) and `◁t1²▷ →⁺ ◁t1⁴▷` (144 steps), each using all eleven rules |
+| `theorem_S_f`, `theorem_S_one` | same | if the matrix of `f` (resp. of the digit `1`) has all diagonal entries ≥ 1, no rule is strict |
+| `theorem_marker_left`, `theorem_marker_right` | same | if the first row of `◁` (resp. the last column of `▷`) vanishes on the intermediate states, no rule is strict |
+| `triangular_rmark_pos` | same | upper triangular and `▷` with positive diagonal: no rule is strict |
+| `dim2_real_residual` | same | dimension 2: a strict rule forces middle diagonal entry < 1 for `f`, for `1`, for one of `0`/`2`, and positive entries `◁[0][1]`, `▷[1][2]` |
+
+`Target_Dim2General` remains open inside that residual class.

@@ -1,7 +1,7 @@
 {
-  "round_id": "C0019-72b2baa4",
-  "track": "A",
+  "round_id": "C0020-d972245e",
+  "track": "C",
   "advance": true,
-  "summary": "Bridge B5 at level one is now a single kernel-checked Lean theorem (bridge_level1_semantic; standard axioms, no sorry): for every ordered forest G in any listing order and every normal cut sigma, (application) the pattern of G has rank gamma = weight(G) under Qi's rank recursion, uniquely, and (reflection) G is realized in Sigma_1-elementarity above sigma, every realization below a notation reaches at least sigma + P(gamma), and the greedy one reaches exactly sigma + P(gamma), P = Carlson's principal sum. bridge_canonical is Theorem D for the canonical forest of a normal notation. The reflection half is the upstream verified package R1Calculator; this round adds the application half and the join. Not inside the theorem: Lemma M (Qi's pattern operations act on forests by the recursion), hence no statement about Laver tables.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R12.md"
+  "summary": "Real entries (the frontier isolated in C-R08). Kernel-checked in Lean 4, every dimension, non-negative real matrices: no rule is strict if D_f has diagonal >= 1 (certificate 73 -> 577), or D_1 has diagonal >= 1 (31 -> 283), or D_0 and D_2 do (47 -> 425), or the first row of the left marker / the last column of the right marker vanishes on intermediate states, or the interpretation is triangular and the right marker has positive diagonal. Hence dim2_real_residual: a real dimension-2 counterexample must contract at the middle state under f, 1 and one of 0/2 and both markers must pass through it. Hand-proved characters lemma: in triangular real interpretations the diagonal at a state is a character beta^(binary) delta^(ternary), trivial where both markers are positive; the surviving dimension-2 class is 'a power of the size of the number with discounted pair corrections'. Real dimension 2 itself remains open (z3 over the reals: unknown).",
+  "checkpoint": "tracks/C-collatz/notes/C-R09.md"
 }

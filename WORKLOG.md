@@ -490,3 +490,25 @@ level-two statement; `Target_J_surjective`.
 
 Lean: `cd lean && lake build` passes; upstream working trees unchanged.
 Checks: `pytest -q tests` — 45 passed.
+
+## 2026-12-09 — round 9, Track C (Claude Fable 5.2, continuation C0020-d972245e)
+
+Steering file unchanged (20:04). After three Track A rounds, this round takes its Track C
+frontier item: real entries in dimension 2.
+
+Results (`tracks/C-collatz/notes/C-R09.md`, `lean/LogicUnity/TrackC/ProofsReal.lean`):
+
+- Exact formula for the effect of inserting a block in dimension 2; the only negative
+  term needs a contracting block, a prefix reaching the middle state and a suffix leaving
+  it.
+- Lean, standard axioms, no `sorry`: `cert73_runs`, `cert31_runs` (309 and 144 steps);
+  `theorem_S_f`, `theorem_S_one`; `theorem_marker_left`, `theorem_marker_right`;
+  `triangular_rmark_pos`; `dim2_real_residual`.
+- PROVED by hand: characters lemma for triangular real interpretations.
+- EXECUTED: z3 over the reals, four queries, 20–25 s each, all "unknown".
+
+Not done: real dimension 2 itself (open inside the residual class); LU-C-L5 and Theorem N
+for d = 3 in Lean.
+
+Lean: `cd lean && lake build` — 3,036 jobs, passes.
+Checks: `pytest -q tests` — 45 passed.
