@@ -196,19 +196,20 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done so far: Dougherty–Jech and Qi read in full; Wilken's R₂ landmarks read; LU-A-Q3,
-Q5 (yes/no), Q6, Q8 answered; the rank identified; Theorems O, R, E, J. In Lean: LIN,
-Theorems O, E, J, and the bound φ(2,0) — [notes/A-R11.md](notes/A-R11.md).)
+(Done so far: Dougherty–Jech and Qi read in full; Wilken's R₂ landmarks read; the rank
+identified; Theorems O, R, E, J. In Lean: LIN, Theorems O, E, J, the bound φ(2,0), and the
+level-one bridge joined with the verified R₁ package — [notes/A-R12.md](notes/A-R12.md).)
 
-1. **The nesting row** (A-R11 §3): what a row (x, y, c, i, i+1)/2 naming an inner
-   continuation row does when it is not last; then the rank of a limit row over it.
-   Target: a pattern of rank φ(2,0) (LU-A-Q11) and the fourth constructor of the Lean type.
-2. **The map** between unit forests and order-2 patterns, in Theorem D's form, first at
-   γ = ε₀; in Lean against `OriginalProblems.Patterns` once there is a candidate.
-3. **Lean:** `Target_J_surjective`; Lemma M and Theorem R (needs Qi's operations on
-   patterns as Lean definitions); Theorem D against `R1Calculator`.
-4. **Where the Bachmann–Howard ordinal sits** on the application side (p_BO, rows with
-   critical point at a base cardinal).
+1. **Rows with another base triple** (A-R11 §3, A-R12 §3): rules for rows
+   (b₀, b₁, b₂, …, i, i+1) in the middle of a pattern; then the rank of a limit over the
+   nesting row. Target: a pattern of rank φ(2,0) and the fourth constructor.
+2. **The level-two statement in the form of `bridge_level1`**: unit forests on the
+   application side; on the reflection side the least extent of an order-2 pattern above
+   a cut. Needs Wilken's isominimal realizations for small patterns; first case the
+   pattern a <₁ b <₂ c against p_ep.
+3. **Lean: Lemma M** (Qi's patterns and operations as definitions), which would put the
+   Laver-table side inside `bridge_level1`; `Target_J_surjective`; Theorem R.
+4. **Where the Bachmann–Howard ordinal sits** on the application side.
 5. LU-A-Q9, LU-A-Q10 upper bound; D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q.
 
 ## What would end the track

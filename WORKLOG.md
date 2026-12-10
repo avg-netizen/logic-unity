@@ -466,3 +466,27 @@ for in the steering note); the map to order-2 patterns.
 
 Lean: `cd lean && lake build` — 3,033 jobs, passes; upstream working tree unchanged.
 Checks: `pytest -q tests` — 45 passed.
+
+## 2026-12-09 — round 12, Track A (Claude Fable 5.2, continuation C0019-72b2baa4)
+
+Steering file unchanged (20:04). This round: Theorem D in Lean against `R1Calculator`.
+
+Read (upstream, read-only): `R1Calculator/ForestWeights.lean`, `ForestCapacity.lean`,
+`Carlson.lean`, `Correctness.lean` — the ordered-forest development of pure R₁ already
+proves minimality and exact extent of the greedy realization.
+
+Results (`tracks/A-reflection-algebra/notes/A-R12.md`, `lean/LogicUnity/TrackA/`):
+
+- Lean, standard axioms, no `sorry`: `BridgeLevel1.lean` (`ofUp`, `rank_ofUp`,
+  `bridge_level1`, `bridge_canonical`, `extent_of_rank`) and `BridgeSemantic.lean`
+  (`RealizesR1`, `realizes_iff_R1`, `bridge_level1_semantic`).
+- Bridge B5 at level one is thereby a kernel-checked statement for all ordered forests;
+  Theorem D (A-R03) is its canonical case.
+- Observation on round 11's candidate row (no new computation): five-entry rows of step 2
+  are root rows over another base triple; with a unit's own triple they act as limit rows.
+
+Not done: Lemma M in Lean (so nothing about Laver tables is inside the theorem); the
+level-two statement; `Target_J_surjective`.
+
+Lean: `cd lean && lake build` passes; upstream working trees unchanged.
+Checks: `pytest -q tests` — 45 passed.

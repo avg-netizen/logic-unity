@@ -1,7 +1,7 @@
 {
-  "round_id": "C0018-d39156c7",
+  "round_id": "C0019-72b2baa4",
   "track": "A",
   "advance": true,
-  "summary": "Theorem J kernel-checked in Lean 4 (standard axioms, no sorry): on unit forests (children and units, units nested in limit forests) Qi's rank recursion -- successor, transient step, supremum of E(m) -- has the unique value t built from the iteration hierarchy J (theorem_J, hasRankU_unique, hasRankU_iff). With it: Theorem E, HasRankU pEp epsilon_0 (rank_pEp), and the upper bound of the range, every unit forest has rank below veblen 2 0 (rank_lt_phi20). No gap found in the hand proofs. Open Lean target: every ordinal below phi(2,0) occurs. Lead past phi(2,0) (executed, 0.07 s): the five-entry row (3,4,7,9,10)/2 naming an inner continuation row adds one level of nesting (rank eps_(eps_(eps_0)) from eps_(eps_0)); a limit row over it is the candidate for a pattern of rank phi(2,0), not yet evaluated.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R11.md"
+  "summary": "Bridge B5 at level one is now a single kernel-checked Lean theorem (bridge_level1_semantic; standard axioms, no sorry): for every ordered forest G in any listing order and every normal cut sigma, (application) the pattern of G has rank gamma = weight(G) under Qi's rank recursion, uniquely, and (reflection) G is realized in Sigma_1-elementarity above sigma, every realization below a notation reaches at least sigma + P(gamma), and the greedy one reaches exactly sigma + P(gamma), P = Carlson's principal sum. bridge_canonical is Theorem D for the canonical forest of a normal notation. The reflection half is the upstream verified package R1Calculator; this round adds the application half and the join. Not inside the theorem: Lemma M (Qi's pattern operations act on forests by the recursion), hence no statement about Laver tables.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R12.md"
 }

@@ -175,6 +175,15 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K7** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R12). *Bridge B5
+at level one.*
+`bridge_level1_semantic`: for every ordered forest G (any listing order) and normal cut σ,
+the pattern of G has rank γ = weight(G) under Qi's recursion, uniquely; G is realized in
+Σ₁-elementarity above σ; every realization below a notation reaches at least σ + P(γ); the
+greedy one reaches exactly σ + P(γ). `bridge_canonical` is LU-A-T2 (Theorem D). The
+reflection side is the upstream package `R1Calculator`. Not inside: Lemma M (patterns to
+forests), and so no statement about Laver tables.
+
 **LU-A-K6** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R11).
 `theorem_J`, `hasRankU_unique`, `hasRankU_iff` (LU-A-T7: rank = valuation on unit
 forests, unique); `rank_pEp` (LU-A-T6: p_ep has rank ε₀); `rank_lt_phi20` (ranks of unit

@@ -74,6 +74,8 @@ in `LogicUnity/TrackA/PatternsBridge.lean` and prove the pointwise-least
 realization theorem using `R1Calculator.PureR1.R1_iff_global`.) -/
 --  STATUS (A-R10): met by `psToLeastTop := principalSum` (`TargetAudit.target_theoremD_trivial`);
 --  a real statement needs `ps`, forests and least realizations as definitions.
+--  STATUS (A-R12): Theorem D proper is `BridgeLevel1.bridge_canonical` (and, for the
+--  semantic relation and all ordered forests, `BridgeSemantic.bridge_level1_semantic`).
 def Target_TheoremD_Statement (psToLeastTop : ONote → ONote) : Prop :=
   ∀ γ : ONote, ONote.NF γ →
     (psToLeastTop γ).repr = (R1Calculator.principalSum γ).repr

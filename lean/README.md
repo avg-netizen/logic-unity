@@ -74,3 +74,19 @@ rules used here (Lemma M), the replacement theorem (Theorem R), Theorem J.
 
 Open target: `Target_J_surjective` (every ordinal below `veblen 2 0` is such a rank).
 Not formalized: Lemma M and Theorem R (Qi's operations act on these types as the rules).
+
+## Track A status (round A-R12, 2026-12-09): the level-one bridge
+
+| Lean name | File | Statement |
+|---|---|---|
+| `ofUp`, `o_ofUp`, `rank_ofUp` | `TrackA/BridgeLevel1.lean` | an upstream ordered forest `G`, read as a pattern, has rank `G.weight` under Qi's recursion, uniquely |
+| `bridge_level1` | `TrackA/BridgeLevel1.lean` | for every ordered forest `G` and normal cut `σ`: rank `γ = G.weight`; the greedy labels realize `G` in `R₁` above `σ`; every realization above `σ` reaches at least `σ + P(γ)`; the greedy one reaches exactly `σ + P(γ)` |
+| `bridge_canonical` | `TrackA/BridgeLevel1.lean` | Theorem D: for a normal notation `γ`, the canonical forest has rank `γ` and least extent `σ + P(γ)` |
+| `extent_of_rank` | `TrackA/BridgeLevel1.lean` | a forest pattern of rank `γ` has least extent `σ + P(γ)` |
+| `realizes_iff_R1`, `bridge_level1_semantic` | `TrackA/BridgeSemantic.lean` | the same with the semantic Σ₁-elementarity relation `PureR1.R1`, for realizations below a notation |
+
+The reflection-side facts are upstream theorems of `R1Calculator` (`minimum_extent`,
+`greedy_extent_eq`, `greedy_realizes`, `arithmeticR1_iff_R1_below`); this package adds the
+application side and the join. Not formalized: Lemma M (Qi's operations on basic Laver
+patterns act on forest patterns by the recursion used), and hence the link to
+`Proofs.III25`.

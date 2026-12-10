@@ -199,3 +199,13 @@ formalized here. A first concrete candidate for what crosses φ(2,0) on the appl
 side is a row that names an inner continuation row; on the reflection side the
 corresponding event is a second <₂-successor. Whether "naming an inner continuation row"
 and "a second <₂-successor" are the same thing is the next test of the bridge.
+
+**B5, addendum 2026-12-09 (A-R12).** At level one the bridge is a kernel-checked theorem
+(`bridge_level1_semantic`): one ordered forest, two readings, one ordinal γ — rank γ as a
+pattern of embeddings (Qi's recursion), least extent σ + P(γ) as a pattern of
+Σ₁-elementarity. What the theorem does not contain is the passage from Qi's patterns to
+forests (Lemma M), so the statement "reflection = application" is verified from the
+forest level outward on both sides, and the embedding-theoretic end is still by hand.
+*This fixes the form the level-two bridge has to take:* a syntactic type (unit forests,
+then more constructors), a rank recursion on it, an order-2 realization predicate, and an
+equation between the rank and the least extent.
