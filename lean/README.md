@@ -124,3 +124,14 @@ Open targets: `Target_AllTriangular01`; real or natural interpretations of dimen
 | `rank_range` | same | `(∃ x, HasRankU x α) ↔ α < veblen 2 0` |
 
 Theorem J is thereby complete in Lean on the syntactic type. Still outside: Lemma M.
+
+## Track C status (round C-R11, 2026-12-09): Theorem N for d = 3; end conditions
+
+| Lean name | File | Statement |
+|---|---|---|
+| `sq_sq_ge_sq_dim3` | `TrackC/ProofsNatural3.lean` | 4×4 natural matrix, first entry ≥ 1, last row (0,0,0,1): A⁴ ≥ A² |
+| `dim3_natural` | same | no natural interpretation of dimension 3 orients weakly with a strict rule |
+| `theorem_right_col` | `TrackC/ProofsEnds.lean` | any dimension, reals: D₂·K ≥ K (K last column of D_▷) ⇒ no strict rule |
+| `theorem_left_row` | same | any dimension, reals: L·D_f ≥ L and L·D_t ≥ L (L first row of D_◁) ⇒ no strict rule |
+
+Not formalized: the general pumping lemma (all d), the characters lemma.

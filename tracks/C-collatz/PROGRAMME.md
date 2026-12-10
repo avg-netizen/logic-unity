@@ -179,15 +179,15 @@ conflicts, more than the whole sieve. A lower bound must price the closing of a 
 
 (Done: excluded — position-blind potentials; interpretations in which f, or 1, or both of
 0 and 2 dominate the identity (any dimension, reals); **all real matrix interpretations of
-dimension ≤ 2**; natural matrices of dimension 3; triangular-{0,1} of dimension ≤ 8.
-In Lean: four certificates, Theorems S, U, P, the marker theorems, and
-`Target_Dim2General` — see [notes/C-R10.md](notes/C-R10.md) and `lean/README.md`.)
+dimension ≤ 2**; natural matrices of dimension 3; triangular-{0,1} of dimension ≤ 8;
+interpretations meeting either end condition of C-R11 (any dimension, reals).
+In Lean: four certificates, Theorems S, U, P, N (d ≤ 3), the marker theorems, the end
+conditions and `Target_Dim2General` — see [notes/C-R11.md](notes/C-R11.md) and
+`lean/README.md`.)
 
-1. **Dimension 3 over the reals** by the method of C-R10: short orbit segments as
-   constraints on the unknown matrices (one inequality per segment), enough of them to
-   control two intermediate states, then a certificate. First: which column and row
-   dominations follow from the segments among 1, 2, 4, 5, 8, 16, 3, 10, 7, 11, 17, …
-2. **Lean:** Theorem N for d = 3 (base case A⁴ ≥ A² by cases); the pumping lemmas.
+1. **Dimension 3 over the reals** (LU-C-Q5): from short orbit segments, derive
+   D₂·K ≥ K, or L·D_f ≥ L and L·D_t ≥ L; or describe the K, L that escape both.
+2. **Lean:** the general pumping lemma LU-C-L5; the characters lemma LU-C-L6.
 3. **All dimensions** (LU-C-C2) by a structural family, not by search.
 4. **The marker rules in every dimension** (Theorem G covers only the digit rules).
 5. **LU-C-C1** only with an analytic strategy.

@@ -551,3 +551,19 @@ Not done: transfer rows in the middle of a pattern (Qi's completion step); base-
 rows of p_BO; Lemma M in Lean; level-two statement.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 47 passed.
+
+## 2026-12-09 — round 14, Track C (Claude Fable 5.2, continuation C0023-020f48e1)
+
+Steering file unchanged since 20:35. This round: its Track C Lean item.
+
+Results (`tracks/C-collatz/notes/C-R11.md`):
+
+- Lean, standard axioms, no `sorry`: `sq_sq_ge_sq_dim3`, `dim3_natural`
+  (`ProofsNatural3.lean`) — Theorem N for d = 3; `theorem_right_col`, `theorem_left_row`
+  (`ProofsEnds.lean`) — two CONSTRAINTs in every dimension over the reals.
+- LU-C-Q5 stated: whether weak orientation forces an end condition in real dimension 3.
+
+Not done: general pumping lemma LU-C-L5 and characters lemma LU-C-L6 in Lean (the
+steering note asks for both); real dimension 3; no Python this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 47 passed.

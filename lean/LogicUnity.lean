@@ -17,3 +17,5 @@ import LogicUnity.TrackA.BridgeSemantic
 import LogicUnity.TrackC.ProofsReal
 import LogicUnity.TrackC.ProofsDim2Real
 import LogicUnity.TrackA.UnitRange
+import LogicUnity.TrackC.ProofsNatural3
+import LogicUnity.TrackC.ProofsEnds

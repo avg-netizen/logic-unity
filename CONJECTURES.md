@@ -428,10 +428,27 @@ string is a scattered subword of the second. Hence no interpretation by monotone
 which the digits 0 and 2 satisfy σ(x) ≥ x orients 𝒯 with a strict rule; for matrices: no
 zero on the diagonals of D_0, D_2, any dimension, any size of entries. Contains LU-C-T3.
 
+**LU-C-K5** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R11).
+`sq_sq_ge_sq_dim3`, `dim3_natural`: LU-C-T7 for d = 3. With `dim2_natural` and
+`target_dim2General` all of LU-C-T7 is kernel-checked. LU-C-L5 in general and LU-C-L6
+are not formalized.
+
+**LU-C-T9** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R11). *End
+conditions.* Any dimension, real entries; K = last column of D_▷, L = first row of D_◁.
+(a) `theorem_right_col`: D₂·K ≥ K ⇒ no strict rule (certificate 27 → 251).
+(b) `theorem_left_row`: L·D_f ≥ L and L·D_t ≥ L ⇒ no strict rule (certificate 47 → 425).
+Contain the marker theorems of C-R09. A real interpretation must fail both.
+
+**LU-C-Q5** — QUESTION, 2026-12-09 (C-R11). In real dimension 3, does weak orientation
+force D₂·K ≥ K, or L·D_f ≥ L and L·D_t ≥ L? (In dimension 2 the segment 5 → 8 forces
+the first.)
+
 **LU-C-L5** — PROVED, 2026-12-09 (C-R07). *Pumping for natural matrices.*
 For a (d+1)×(d+1) non-negative integer matrix A with A[1][1] ≥ 1 and last row (0,…,0,1):
 A^(n+c) ≥ Aⁿ entrywise for n ≥ d − 1, c = lcm(1..d−1). EXECUTED on 110,149 random
 instances; the period is needed (swap of two states).
+Status 2026-12-09 (C-R11): the instance d = 3 (A⁴ ≥ A²) is kernel-checked
+(`sq_sq_ge_sq_dim3`); the general statement is not formalized.
 
 **LU-C-T7** — PROVED, with EXECUTED certificates, 2026-12-09 (C-R07). *Theorem N.*
 No natural matrix interpretation of dimension ≤ 3 (unbounded entries, no shape assumption)

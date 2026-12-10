@@ -234,3 +234,11 @@ side the event at φ(2,0) is a *second* <₂-successor of one point; a row that 
 sibling copies under one continuation row is, loosely, "more of the same successor". The
 analogy now predicts what to look for: a row that makes a new continuation row the
 target, as a second <₂-successor is a new target above the same point.
+
+**B3, addendum 2026-12-09 (C-R11).** The exclusions on Track C now have one shape at each
+end of the string: an interpretation fails as soon as one symbol next to a marker can be
+inserted without loss in the vector the marker reads (2 before ▷; f and t after ◁). This
+is the local form of "the orbit embeds a string in a later one": the two certificates
+47 → 425 and 27 → 251 each grow the string by a block next to one marker. For Track B's
+calibration vocabulary: the obstruction is a property of the boundary vectors K and L
+under single-symbol insertion, not of the dimension.

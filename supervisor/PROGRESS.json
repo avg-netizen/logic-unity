@@ -1,7 +1,7 @@
 {
-  "round_id": "C0022-9f391dad",
-  "track": "A",
+  "round_id": "C0023-020f48e1",
+  "track": "C",
   "advance": true,
-  "summary": "Theorem J is complete in Lean 4 (standard axioms, no sorry): target_J_surjective and rank_range -- an ordinal is the rank of a unit forest iff it is below veblen 2 0; with the closed form J (1+c) (eps_zeta) = eps_(zeta + omega^c). DEFINITION of transfer rows T(x,y,c) = (x,y,c,i,i+1)/2 with Lemma M': as last row, replaced by a copy of rows y..c-1 with x -> c (a continuation row copies y..end with x -> y); agrees with Qi's operations on all 60,776 transient cases tried. With a unit's own triple it adds a limit row carrying a copy of the node's items; with a crossing triple it nests once more. Consequence: round 11's candidate for a pattern of rank phi(2,0) is WITHDRAWN -- repetitions under a limit keep the same third entry and widen one limit forest (predicted rank eps_(eps_(eps_0^omega)), conditional); a pattern of rank phi(2,0) needs a row whose third entry advances.",
-  "checkpoint": "tracks/A-reflection-algebra/notes/A-R13.md"
+  "summary": "Lean 4, standard axioms, no sorry. (1) Theorem N for dimension 3 kernel-checked: sq_sq_ge_sq_dim3 (A^4 >= A^2 for a 4x4 natural matrix with first entry >= 1 and last row (0,0,0,1), by cases on the middle diagonal entries of A^2) and dim3_natural (no natural matrix interpretation of dimension 3 orients all rules weakly and one strictly; certificate 31 -> 283). (2) Two new CONSTRAINTs in every dimension over the reals: theorem_right_col (if D_2 K >= K for K the last column of the right marker, no rule is strict; certificate 27 -> 251) and theorem_left_row (if L D_f >= L and L D_t >= L for L the first row of the left marker, no rule is strict; certificate 47 -> 425). They contain the marker theorems and the last step of the real dimension-2 proof. Question LU-C-Q5: does weak orientation force one of them in real dimension 3. Not done: general pumping lemma LU-C-L5 and characters lemma in Lean.",
+  "checkpoint": "tracks/C-collatz/notes/C-R11.md"
 }
