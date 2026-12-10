@@ -997,8 +997,9 @@ reviewed). `Lanes.OpusC.unequal_diag_cases`: the three kinds of unequal-diagonal
 `no_strict_of_dead_unequal'`: dead ones can be removed in the same dimension.
 
 **LU-C-C3** — CONJECTURE, 2026-12-10 (C-R17). For every D a moment certificate of
-degree D exists at length 2D + 2 (first-return pairs suffice). EXECUTED for D ≤ 4
-(infeasible below 2D + 2); degree 5 inconclusive (numerical). Would settle upper
+degree D exists at some length. EXECUTED for D ≤ 4 at lengths 3, 6, 8, 10 (infeasible
+below); degree 5: not found at lengths 11, 12 (interior point reports infeasibility at
+12 — numerical, so the length pattern 2D + 2 is doubtful). Would settle upper
 triangular interpretations with equal binary diagonals in every dimension. *Falsifier:*
 an exact infeasibility certificate for some D at every length.
 

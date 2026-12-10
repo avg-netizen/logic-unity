@@ -53,3 +53,15 @@ closed); A-beyond → `tracks/A-reflection-algebra/notes/A-R37.md`.
 | opus/A-reflection (Opus 5.5 subagent) | the reflection side of the translation in Lean | `lanes/opus/A-reflection/REPORT.md`, `lean/LogicUnity/Lanes/OpusA/` |
 
 All time-boxed to 15:30 CST. Same integration rule.
+
+## Fourth round of lanes (opened 2026-12-10 ~14:05 CST, on the user's request: three more Opus, two more Astra)
+
+| lane | problem | output |
+|---|---|---|
+| astra/C-degree5 | exact degree-5 moment certificates (LU-C-C3); Lean module if found | `C-degree5/REPORT.md`, `lean/LogicUnity/Lanes/AstraC5/` |
+| astra/A-mixed | mixed two-arc tops (LU-A-Q14): rows for ϑ(Ω²·ω²), ϑ(Ω³), … | `A-mixed/REPORT.md`, `lean/LogicUnity/Lanes/AstraA5/` |
+| opus/C-kindB | live kind-(B) unequal-diagonal states under strictness | `lanes/opus/C-kindB/`, `lean/LogicUnity/Lanes/OpusC2/` |
+| opus/C-kindAC | kinds (A), (C) are dead, every dimension | `lanes/opus/C-kindAC/`, `lean/LogicUnity/Lanes/OpusC3/` |
+| opus/A-dynamics | Φ commutes with fundamental sequences (E-steps) in Lean | `lanes/opus/A-dynamics/`, `lean/LogicUnity/Lanes/OpusA2/` |
+
+All time-boxed to 15:30 CST.
