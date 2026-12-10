@@ -192,6 +192,10 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K60** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.P_lt_next_stack d`: P_(d+2) is
+strictly below the first stack of depth d + 2; with LU-A-K59 an interleaved ladder of
+exact row ranks up to Ξ.
+
 **LU-A-K59** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.gadget_level_sup d`: the
 nested-gadget row ranks (x = 0) have supremum exactly P_(d+2) = B_(d+2)(g₀)(0).
 

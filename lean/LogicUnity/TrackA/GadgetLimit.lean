@@ -56,6 +56,32 @@ theorem gadget_level_sup (d : ℕ) :
     · rw [fixd n k h _ (vfix k)]; exact Ordinal.le_iSup v k
     · exact ((hn n).monotone (vmono h)).trans ((vfix n).le.trans (Ordinal.le_iSup v n))
 
+/-- The next level starts above: `P_(d+2) <` the first stack of depth `d + 2` (one marker
+with `d + 2` pending copies and a closing leaf). -/
+theorem P_lt_next_stack (d : ℕ) :
+    B (d + 2) (action 0) 0 < veblenWith (Sd (d + 1) (scale 0)) 1 0 := by
+  set g := Sd (d + 1) (scale 0) with hgdef
+  have c : Calibrates g ((B (d + 2))^[1] (action 0)) := cal_level (d + 1) 1
+  have hg : IsNormal g := c.normal
+  have h1 : g 1 = B (d + 2) (action 0) 0 := by
+    rw [P_eq_Lv]
+    show Lv (Sd d) (scale 0) (ω * 1) 0 = _
+    rw [mul_one]
+  rw [← h1, veblenWith_one hg, deriv_zero_right]
+  set z := nfp g 0
+  have zfix : g z = z := nfp_fp hg 0
+  have zpos : 0 < z := c.positive.trans_le (zfix ▸ hg.monotone (zero_le : (0 : Ordinal.{0}) ≤ z))
+  have zge : g 1 ≤ z := zfix ▸ hg.monotone (Order.one_le_iff_pos.2 zpos)
+  refine lt_of_le_of_ne zge fun e => ?_
+  have z1 : z = 1 := hg.strictMono.injective (show g z = g 1 by rw [zfix, e])
+  have P := P_least_common d
+  have hP : B (d + 2) (action 0) 0 = 1 := by rw [← h1, e, z1]
+  have fix0 := P.1 0
+  rw [hP] at fix0
+  simp [scale] at fix0
+  exact absurd fix0 (ne_of_gt one_lt_omega0)
+
 end LogicUnity.TrackA
 
 #print axioms LogicUnity.TrackA.gadget_level_sup
+#print axioms LogicUnity.TrackA.P_lt_next_stack
