@@ -786,3 +786,23 @@ Not done: the connected case (LU-C-Q5′); the trim lemma in general dimension; 
 added; Track A untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 57 passed.
+
+## 2026-12-10 — round 25, Track A (Claude Fable 5.2, continuation C0034-41264eb0)
+
+Steering file unchanged since 22:33 (9 December). This round: Track A Target A1, second
+option — Theorem J at level two.
+
+Results (`tracks/A-reflection-algebra/notes/A-R19.md`):
+
+- Lean, standard axioms, no `sorry` (`RankTwo.lean`): hierarchy lemmas for an arbitrary
+  inflationary step; `H_succ`, `H_strict`, `H_iSup`; rules `steps2`, `M2`, `E2` on U2;
+  `E2_facts`, `t2_M2`, `steps2_M2`; `HasRankU2`; `theorem_J2`, `hasRankU2_iff`,
+  `rank_phi2`, `rank2_range`.
+- EXECUTED (`code/level2_terms.py`, 15 s): on all 102,500 placed patterns with ≤ 9 rows
+  the rules on the term are Qi's operations on the pattern.
+- LU-A-C6 (a), (b): from conjecture to theorem on terms plus executed dictionary.
+
+Not done: the dictionary as a proof (Qi's raw operations in Lean); Σ₄; `poral`;
+LU-A-C6 (c). Track C untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 58 passed.

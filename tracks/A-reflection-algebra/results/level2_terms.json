@@ -1,0 +1,9 @@
+{
+ "what": "the rules of RankTwo.lean against Qi's operations",
+ "check": {
+  "placed patterns (<= 9 rows)": 102500,
+  "of these with a generator row": 9926,
+  "rule on the term = operation on the pattern": 102500,
+  "failures": {}
+ }
+}

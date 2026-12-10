@@ -325,3 +325,10 @@ the usual one for automata — discard states that are not both reachable and
 co-reachable — and it is now a theorem for one isolated state: restriction lowers the
 dimension. So the exclusions on Track C should be read for *trim* interpretations; the
 dimension that matters is the number of states connected to both ends.
+
+**B5, addendum 2026-12-10 (A-R19).** Level two of the application side is now a theorem
+of the same kind as level one: a syntactic type, rules, a rank that provably exists and
+is unique, and its exact range — below φ(2,0) for unit forests, below φ(3,0) with
+generator rows. For the bridge this fixes the object to be matched on the reflection
+side at level two: not a single ordinal but the rule "a limit row repeated together with
+its generator row", whose value is the hierarchy over "next fixed point of ε".

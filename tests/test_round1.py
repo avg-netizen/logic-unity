@@ -776,3 +776,12 @@ def test_twisted_and_ternary():
     assert one["tables (cap 40)"] == 1 and one["every map c -> f(a,b,c) is a Laver row"] == 1
     sym = tt.ternary(4, "f(a,b,1) = a+b+1")
     assert sym["tables (cap 40)"] == 37 and sym["count complete"]
+
+
+# ---- Round 19, Track A -----------------------------------------------------------------
+def test_level_two_rules_are_qi_operations():
+    import level2_terms as LT
+    out, bad = LT.facts(8)
+    assert not out["failures"] and not bad
+    assert out["rule on the term = operation on the pattern"] == out["placed patterns (<= 8 rows)"] > 5000
+    assert out["of these with a generator row"] == 1272

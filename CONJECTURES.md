@@ -175,6 +175,16 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K12** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R19).
+*Theorem J at level two* (`TrackA/RankTwo.lean`). Rules `M2`, `E2`, `steps2` on U2;
+`theorem_J2`: every term has rank t2; `hasRankU2_iff`: the rank is unique and equals t2;
+`rank2_range`: (∃ placed x, HasRankU2 x α) ↔ α < `veblen 3 0`; `rank_phi2`. Ingredients:
+`H_succ`, `H_strict`, `H_iSup`, `Hier_strict`, `E2_facts`.
+
+**LU-A-E2** — EXECUTED, 2026-12-10 (A-R19). *The level-two rules are Qi's operations.* On
+all 102,500 placed patterns with ≤ 9 rows the type of the last row, M and E(m) (m ≤ 2)
+computed by `blp.py` agree with `steps2`, `M2`, `E2` on the term (`code/level2_terms.py`).
+
 **LU-A-T10** — hand proof on the scheme of LU-A-T8 (not written out), EXECUTED,
 2026-12-09 (A-R18). *Theorem R″.* For a TG-sequence s (rows N, C, G and own-triple
 transfer rows T; WF, NEST, expansion a unit forest), r(s) = V(X(s)). Closure and
@@ -235,6 +245,10 @@ Status 2026-12-09 (A-R17): that statement passes every computable consequence on
 73,914 placed patterns with ≤ 10 rows (LU-A-E1), and agrees with the proved ranks where
 they exist. Still a conjecture: the limit case is tested only as "increasing and below".
 The proof needs no new ordinal fact (A-R17 §3).
+Status 2026-12-10 (A-R19): parts (a) and (b) are now THEOREMS on terms (LU-A-K12:
+`theorem_J2`, `rank2_range`), with the dictionary between placed patterns and terms
+EXECUTED (LU-A-E2) — the standing of Theorem J. Part (c) (rows of step n, the bound
+φ(ω,0)) remains a conjecture.
 
 **LU-A-D9** — DEFINITION, 2026-12-09 (A-R14). *Generator rows.*
 G(x, y, c, d) = (x, y, c, d, i, i+1)/2. Lemma M″ (PROVED from the definitions; EXECUTED

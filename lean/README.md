@@ -258,3 +258,19 @@ scheme, executed), outside Lean.
 | `escapeInterp`, `escape_weak`, `escape_example` | an explicit real interpretation of dimension 3, first entries 1, weakly orienting, violating both end conditions of `ProofsEnds` |
 | `restrict`, `eval_restrict` | the interpretation of dimension 2 on the states other than `m`; evaluation commutes with restriction when nothing passes through `m` |
 | `dim3_no_isolated_col`, `dim3_no_isolated_row` | if an intermediate state receives nothing, or sends nothing, no rule is strict |
+
+## Track A status (round A-R19, 2026-12-10): Theorem J at level two
+
+`TrackA/RankTwo.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `lt_Hier`, `Hier_iter_lt`, `Hier_idx_mono`, `Hier_strict` | the hierarchy over an inflationary step: inflationary, iterates below the next index, monotone and strict in the index |
+| `H_zero`, `H_pos`, `H_succ`, `H_strict`, `H_iSup` | the operator `H` in its third argument: successor clause, strict monotonicity, continuity |
+| `U2.steps2`, `U2.M2`, `U2.E2`, `U2.Lim2` | the operational rules on `U2` |
+| `E2_facts`, `t2_M2`, `steps2_M2` | the valuation along the fundamental sequence and along a transient step |
+| `HasRankU2`, `theorem_J2`, `hasRankU2_unique`, `hasRankU2_iff` | Qi's rank over the rules exists, is unique, and equals `t2` |
+| `rank_phi2`, `rank2_range` | the term of Φ₂ has rank `veblen 2 0`; ranks of placed terms are exactly the ordinals below `veblen 3 0` |
+
+Outside Lean: that Qi's operations on a placed pattern are these rules on its term
+(executed on 102,500 patterns, `code/level2_terms.py`).

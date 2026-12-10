@@ -196,26 +196,22 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done so far: the rank identified; Theorems O, R, E, J, R′, Φ. In Lean: LIN, Theorem O,
-Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge, Φ₂'s
-supremum, the pair-limit step, the ladder lemma, and the level-two valuation with its
-exact range below φ(3,0) — [notes/A-R16.md](notes/A-R16.md); executed check of rank =
-valuation at level two — [notes/A-R17.md](notes/A-R17.md); the relocated base, first
-instance — [notes/A-R18.md](notes/A-R18.md).)
+(Done so far: the rank identified; Theorems O, R, E, J, R′, R″, Φ. In Lean: LIN,
+Theorem O, Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge,
+the pair-limit step and the ladder lemma, **Theorem J at level two with its exact range
+below φ(3,0)** — [notes/A-R19.md](notes/A-R19.md) — and the suprema for Φ₂ and Σ₃.)
 
-1. **Rank = valuation at level two** (the remaining content of LU-A-C6 (b)): rules on U2
-   terms mirroring Qi's operations (a generator row reads its left context); the analogue
-   of `theorem_J`. The Python check is done (A-R17: 73,914 patterns, no failure); the
-   proof needs only term-level bookkeeping and the continuity facts already in Lean.
-2. **The row of step 3** that diagonalizes level two (7- and 8-entry rows; p_init has
-   both): its rule, then a pattern of rank φ(3,0).
-3. **Reflection side with `poral`** (read-only oracle): sizes of additive patterns for
-   ε₀, φ(2,0), φ(3,0), φ(ω,0), Γ₀ against row counts here.
-4. **Lean: Qi's raw operations** and Lemmas M, M′, M″; Theorems R and R′.
-5. **The relocated base** beyond its first instance (A-R18): Σ_k for k ≥ 4 (repeated
-   transfer rows under a limit); forests out of depth-first order; the seven-entry rows
-   of step 3 and the rows of step 4, 5 that G(0,1,2,d) produces; then p_init, p_BO.
-6. LU-A-Q9, Q10; D1, Q7, Q4, D3.
+1. **Σ₄ and repeated transfer rows** (A-R18 §4): what two transfer rows with the same
+   triple do under a limit row; whether the family Σ_k stays below φ(3,0).
+2. **Reflection side with `poral`** (read-only oracle): sizes of additive patterns for
+   ε₀, φ(2,0), φ(3,0), Γ₀ against the row counts here (5, 6, …); whether Carlson's
+   reflection-amalgamation corresponds to copying.
+3. **Lean: Qi's raw operations** (ap, Copied, M, E) and the dictionary patterns ↔ terms
+   (Lemmas M, M″ and their level-two form), now the only link outside Lean under
+   Theorems J, J at level two, Φ.
+4. **The row of step 3** and LU-A-C6 (c); the relocated base beyond its first instance:
+   forests out of depth-first order, the rows of step 4, 5; p_init, p_BO.
+5. LU-A-Q9, Q10; D1, Q7, Q4, D3.
 
 ## What would end the track
 
