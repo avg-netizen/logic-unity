@@ -1046,6 +1046,12 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T25** — KERNEL-CHECKED, 2026-12-10 (C-R17 §11; Opus lane `lanes/opus/C-kindAC`,
+reviewed). Kinds (A), (C) are dead in dimension 2 (`kindA_dim2_dead`, `kindC_dim2_dead`);
+in every dimension a live kind-(A)/(C) state has a live companion (`kindAC_not_alone`);
+`triangular_dim4_residual`: a strict rule in triangular dimension ≤ 4 needs a live
+unequal state of kind (B) or with a live companion.
+
 **LU-C-C5** — CONJECTURE, 2026-12-10 (C-R17 §10; Opus lane). Zeroing the dead states and
 then the row and column of a live kind-(B) state keeps weak orientation and every
 (0, last) rule gap. *Falsifier:* an exact example where it fails. (With

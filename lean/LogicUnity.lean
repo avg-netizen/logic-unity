@@ -168,3 +168,10 @@ import LogicUnity.Lanes.AstraA5.Sequences
 import LogicUnity.Lanes.AstraA5.SecondGadget
 import LogicUnity.Lanes.AstraA5.SecondTails
 import LogicUnity.Lanes.AstraA5.Translation
+import LogicUnity.Lanes.OpusC3.KindCCore
+import LogicUnity.Lanes.OpusC3.KindACore
+import LogicUnity.Lanes.OpusC3.Dim2
+import LogicUnity.Lanes.OpusC3.KindC
+import LogicUnity.Lanes.OpusC3.KindA
+import LogicUnity.Lanes.OpusC3.Restrict
+import LogicUnity.Lanes.OpusC3.Residual

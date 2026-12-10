@@ -1,0 +1,12 @@
+== 3 1 both 0.5
+liveness 1.2675000003930012e-08
+== 3 2 both 0.5
+liveness 0.0
+== 3 1 both2 0.5
+liveness 1.9425000006615017e-08
+== 3 2 both2 0.5
+liveness 2.392500001585502e-08
+== 3 1 both 0.3
+liveness 0.0
+== 3 2 both2 0.3
+no feasible point found
