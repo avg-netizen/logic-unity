@@ -1,0 +1,102 @@
+/-- The only completion in the five moves inserts the unit address a+2.
+The chain under the copied odd row is a+3, a+2, a+1. -/
+theorem odd_completion {P : Pat} {a : ℕ} (hlen : P.length+1 = a) :
+    let S := P ++ flatStart a
+    fullcomp (S ++ [oddRow a]) (S.length+1) = S ++ [K a,longRow a] := by
+  let S := P ++ flatStart a
+  let q := S ++ [oddRow a]
+  have gt : q.getD (a+3-1) ([],0) = T a := by
+    change ((P ++ flatStart a) ++ [oddRow a]).getD _ _ = _
+    have H := getD_len (P ++ [nodeRow 0 a,nodeRow a (a+1),C a]) (T a) [oddRow a]
+      ([],0) (n := a+3-1) (by simp; omega)
+    simpa [flatStart,C,T,List.append_assoc] using H
+  have gc : q.getD (a+2-1) ([],0) = C a := by
+    have H := getD_len (P ++ [nodeRow 0 a,nodeRow a (a+1)]) (C a) [T a,oddRow a]
+      ([],0) (n := a+2-1) (by simp; omega)
+    simpa [q,S,flatStart,C,T,List.append_assoc] using H
+  have chain : chainXs q (a+1) (a+3) (a+3) = [a+3,a+2,a+1] := by
+    rw [chainXs,if_pos (by omega),gt]
+    change a+3 :: chainXs q (a+1) (a+2) (a+2) = _
+    rw [chainXs,if_pos (by omega),gc]
+    change a+3 :: a+2 :: chainXs q (a+1) (a+1) (a+1) = _
+    rw [chainXs_stop _ (lt_irrefl _)]; rfl
+  have last : q[S.length]? = some (oddRow a) := by simp [q]
+  change fullcomp q (S.length+1) = _
+  simp only [fullcomp,Nat.add_sub_cancel,last]
+  change comp q (S.length+1) ((chainXs q (a+1) (a+3) (a+3)).drop 1).dropLast = _
+  rw [chain]
+  change comp q (S.length+1) [a+2] = _
+  simp only [comp,Nat.add_sub_cancel,List.insertionSort,last]
+  have tk : q.take S.length = S := by simp [q]
+  have dr : q.drop (S.length+1) = [] := by simp [q]
+  have len : S.length = a+3 := by simp [S,flatStart]; omega
+  change q.take S.length ++ _ ++ _ ++ (q.drop (S.length+1)).map _ = _
+  rw [tk,dr,len]
+  simp [K,longRow,oddRow,List.range',Nat.add_assoc]
+
+private theorem case_request {P : Pat} {r : Entry} {q : Pat} (hlen : 2 ≤ P.length)
+    (hm : M (P ++ [r]) = some q) (hk : r.1.take 3 ≠ [0,1,2]) :
+    Raw.case (P ++ [r]) = .M := by
+  have hc : copied (P ++ [r]) ≠ none := by intro h; rw [M,h] at hm; contradiction
+  rw [Raw.case,if_neg (by simp; omega),if_neg hc,kind_concat (by omega)]
+  simp [hk]
+
+private theorem no_completion {p q : Pat} (h : copied p = some q) (s : Stable q) : M p = some q :=
+  M_of_triv h (fun r hr hs => by simpa using s [] r hr hs)
+
+/-- The cut at the shifted foreign row evaluates inside every stable prefix,
+with the original index supplied by the prefix length. -/
+theorem foreign_moves {R : Pat} {a : ℕ} (ha : (base ++ R).length+1 = a) (hs : Stable (base ++ R)) :
+    moves 5 (((base ++ R) ++ flatStart a) ++ [foreign a]) = some ((base ++ R) ++ childBlock a) := by
+  let P := base ++ R
+  let S := P ++ flatStart a
+  have plen : P.length+1 = a := ha
+  have pmin : 2 ≤ P.length := by simp [P,base]
+  have h3 : 3 ≤ a := by omega
+  have smin : 2 ≤ S.length := by simp [S,flatStart]
+  have st : Stable S := flat_stable ha hs
+  have sk := stable_append_unsuitable st (r := K a) (by simp [K,suitable])
+  have c₀ : copied (S ++ [foreign a]) = some (S ++ [short₁ a]) := by
+    have H := @single (P ++ [nodeRow 0 a,nodeRow a (a+1)]) [T a] (C a) (foreign a) (short₁ a)
+      (by simp) (by change a+2 = _; simp; omega) (by change a+3 = _; simp; omega)
+      (by decide +revert) (ap_first a h3) rfl
+    simpa [S,flatStart,C,T,List.append_assoc] using H
+  have m₀ := no_completion c₀ (stable_append_unsuitable st (by simp [short₁,C,suitable]))
+  have c₁ : copied (S ++ [short₁ a]) = some (S ++ [oddRow a]) := by
+    have H := @single (P ++ [nodeRow 0 a,nodeRow a (a+1),C a]) [] (T a) (short₁ a) (oddRow a)
+      (by simp) (by change a+3 = _; simp; omega) (by change a+4 = _; simp; omega)
+      (by decide +revert) (ap_second a h3) rfl
+    simpa [S,flatStart,C,T,List.append_assoc] using H
+  have m₁ := complete_last c₁ (by simp [oddRow,suitable]) (odd_completion plen) st
+  have c₂ : copied ((S ++ [K a]) ++ [longRow a]) = some ((S ++ [K a]) ++ [short₂ a]) := by
+    have H := @single (P ++ [nodeRow 0 a,nodeRow a (a+1)]) [T a,K a] (C a) (longRow a) (short₂ a)
+      (by simp) (by change a+2 = _; simp; omega) (by change a+3 = _; simp; omega)
+      (by decide +revert) (ap_third a h3) rfl
+    simpa [S,flatStart,C,T,List.append_assoc] using H
+  have m₂ := no_completion c₂ (stable_append_unsuitable sk (by simp [short₂,C,suitable]))
+  have c₃ : copied ((S ++ [K a]) ++ [short₂ a]) = some ((S ++ [K a]) ++ [outerK a]) := by
+    have H := @single S [] (K a) (short₂ a) (outerK a) smin
+      (by change a+4 = _; simp [S,flatStart]; omega) (by change a+5 = _; simp [S,flatStart]; omega)
+      (by decide +revert) (ap_fourth a h3) rfl
+    simpa only [List.append_nil] using H
+  have m₃ := no_completion c₃ (stable_append_unsuitable sk (by simp [outerK,suitable]))
+  have c₄ : copied ((S ++ [K a]) ++ [outerK a]) =
+      some ((S ++ [K a]) ++ [nodeRow (a+4) (a+5)]) := by
+    have H := @single (P ++ [nodeRow 0 a]) [C a,T a,K a] (nodeRow a (a+1)) (outerK a)
+      (nodeRow (a+4) (a+5)) (by simp; omega) (by change a+1 = _; simp; omega)
+      (by change a+2 = _; simp; omega) (by decide +revert) (ap_fifth a h3)
+      (by simp [nodeRow,show a ≠ 0 by omega])
+    simpa [S,flatStart,C,T,List.append_assoc] using H
+  have m₄ := no_completion c₄ (stable_append_unsuitable sk (by simp [nodeRow,suitable]))
+  have kmin : 2 ≤ (S ++ [K a]).length := by simp; omega
+  have e₀ := case_request smin m₀ (by simp [foreign,show a ≠ 0 by omega])
+  have e₁ := case_request smin m₁ (by simp [short₁,C])
+  have e₂ := case_request kmin m₂ (by simp [longRow,show a ≠ 0 by omega])
+  have e₃ := case_request kmin m₃ (by simp [short₂,C])
+  have e₄ := case_request kmin m₄ (by simp [outerK,show a ≠ 0 by omega])
+  change moves 5 (S ++ [foreign a]) = _
+  have m₁' : M (S ++ [short₁ a]) = some ((S ++ [K a]) ++ [longRow a]) := by
+    simpa only [List.append_assoc,List.singleton_append] using m₁
+  simp only [moves,e₀,m₀,e₁,m₁',e₂,m₂,e₃,m₃,e₄,m₄,if_true,Option.bind_some]
+  simp [P,S,childBlock_rows,CopyChild.heads,K,List.append_assoc]
+

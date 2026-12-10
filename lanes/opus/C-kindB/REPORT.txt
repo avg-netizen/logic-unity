@@ -1,0 +1,155 @@
+Lane OpusC2 / C-kindB — report (2026-12-10, ~14:58 CST)
+==========================================================
+
+Goal: kind-(B) unequal states (t_i = 1_i = 2_i = 0 < f_i, 0_i free) in upper triangular weakly
+orienting interpretations with first entries >= 1, under strictness.
+
+OUTCOME IN ONE PARAGRAPH. No theorem that uses strictness to remove a live kind-(B) state.
+Proved instead, without strictness, half of "f_i = 1" in a restricted position: a kind-(B)
+state with f_i > 1 cannot be entered (after normalizing the markers) when no state strictly
+between the first state and it can be entered; in particular state 1 of kind (B) with f_1 > 1
+is dead in every dimension. This extends triangular_dim4_dead_unequal. Also proved: the left
+marker vanishes on the diagonal at a kind-(B) state. The other half (f_i >= 1), and the
+position restriction, are open. The obstructions are given below. One exact dimension-3 example
+shows that rule gaps at entries ending in a live kind-(B) state need not vanish under weak
+orientation.
+
+PROVED (Lean)
+-------------
+Files: lean/LogicUnity/Lanes/OpusC2/KindB.lean and Dim4.lean, namespace
+LogicUnity.Lanes.OpusC2. `lake build LogicUnity.Lanes.OpusC2.KindB LogicUnity.Lanes.OpusC2.Dim4`
+succeeds. No sorry, no native_decide. Every #print axioms gives [propext, Classical.choice,
+Quot.sound].
+
+1. kindB_lmark_diag (I : MatrixInterp d) (hT : I.IsUpperTriangular) (hw : I.WeaklyOrients) (i)
+   (hf : 0 < I.mat .f i i) (h1 : I.mat .d1 i i = 0) : I.mat .lmark i i = 0.
+   Reason: the diagonal of <1 -> <ff gives 0 >= <_i f_i^2.
+
+2. entry_first_mid: (A*B) 0 i = A 0 0 * B 0 i + A 0 i * B i i, provided i != 0, A 0 k = 0 for
+   0 < k < i, and B k i = 0 for k > i.
+
+3. kindB_unreachable (I : MatrixInterp d) (hT : I.IsUpperTriangular)
+     (h00 : ∀ σ, 1 ≤ I.mat σ 0 0) (hw : I.WeaklyOrients) (i : Fin (d+1)) (hi0 : i ≠ 0)
+     (hil : i ≠ Fin.last d) (ht : I.mat .t i i = 0) (h1 : I.mat .d1 i i = 0)
+     (h2 : I.mat .d2 i i = 0) (hf : 1 < I.mat .f i i)
+     (hbelow : ∀ k, 0 < k → k < i → ¬ Reach (normMarkers I) k) :
+     ¬ Reach (normMarkers I) i.
+   Proof idea. Let J = normMarkers I and a_σ = J σ(0,i). By hbelow and the triangular first
+   entries (= 1), every 2-letter product has (xy)(0,i) = a_y + a_x·y_ii. Rule f2 at (0,i) gives
+   a_2 >= a_f + φ a_1, and t1 gives a_1 >= a_f + φ a_2. With φ = f_i > 1 this forces
+   a_1 = a_2 = a_f = 0. Then f1 gives a_t <= a_1 = 0, f0 gives φ a_0 <= a_0 so a_0 = 0, and
+   <1 -> <ff gives a_< φ^2 <= 0. The right marker's column i is 0 by normalization. So every
+   word has entry (0,i) equal to 0, by induction with entry_first_mid.
+
+4. kindB_first_unreachable: the case (i : ℕ) = 1 (hbelow is vacuous). In every dimension, state
+   1 of kind (B) with f_1 > 1 is dead.
+
+5. kindB_of_t_zero (Dim4.lean): for an upper triangular weakly orienting I, t_i = 0 < f_i
+   implies 1_i = 0 and 2_i = 0, by OpusC.unequal_diag_cases. So t_i = 0 ≠ f_i is exactly kind (B).
+
+6. triangular_dim4_kindB_first {d} (hd : d ≤ 4) (I) (hT) (h00) (hw)
+     (hcase : ∀ i, I.mat .t i i ≠ I.mat .f i i →
+        (¬ Reach (normMarkers I) i ∨ ¬ CoReach (normMarkers I) i) ∨
+        (I.mat .t i i = 0 ∧ 1 < I.mat .f i i ∧ ∀ k, 0 < k → k < i → ¬ Reach (normMarkers I) k)) :
+     ∀ r, ¬ I.StrictlyOrients r.
+   This strictly extends TrackC.triangular_dim4_dead_unequal.
+
+Consequence for LU-C-C4 ("a live unequal state is of kind (B) with f_i = 1"): if the live
+kind-(B) state is the lowest state that can be entered above state 0 (for example state 1),
+then f_i <= 1. This is PROVED.
+
+Dimensions 2 and 3, the complete picture (citations, nothing new)
+-----------------------------------------------------------------
+- Under strictness the question is vacuous for d <= 3. TrackC.target_dim2General and
+  TrackC.noStrict_three show that no interpretation of dimension 2 or 3 with first entries >= 1
+  (triangular or not) has a strict rule. For d <= 1 every state is the first or the last, so
+  no state is unequal.
+- Under weak orientation alone, live kind-(B) states exist:
+  - d = 2: OpusC.live_unequal_exists, with f_1 = 1 and 0_1 = 1.
+  - d = 3: the exact example below, with f_2 = 1 and 0_2 = 3, so 0_i really is free.
+  For d = 2 the only intermediate state is 1, so a live kind-(B) state there has f_1 <= 1 by
+  item 4.
+
+EXECUTED (exact rationals)
+--------------------------
+lanes/opus/C-kindB/ex_kindB_d3.py builds a dimension-3 interpretation (rounded from an SLSQP
+hit, then checked in Fractions). It is upper triangular, has first entries 1 and normalized
+markers, and orients all 11 rules weakly. Its matrices (rows):
+  0 = [[1,0,3,0],[0,0,0,3],[0,0,3,0],[0,0,0,1]]
+  1 = 2 = [[1,0,0,0],[0,0,0,3],[0,0,0,0],[0,0,0,1]]
+  f = diag(1,3,1,1)
+  t = [[1,0,0,0],[0,3,3,0],[0,0,0,0],[0,0,0,1]]
+  < = [[1,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,1]]
+  > = [[1,0,0,3/2],[0,0,0,0],[0,0,0,3],[0,0,0,1]]
+- State 2 is kind (B) (f = 1, t = 1 = 2 = 0, 0 = 3) and live: entered by 0 from state 0, left
+  by > to the last state.
+- The rule gaps at entry (0,2), which ends in the live state, are nonzero (t0: 3, l0: 3).
+  REFUTED: "under weak orientation every rule gap at entries through a live kind-(B) state
+  vanishes", if entries ending at i count.
+- Isolating state 2 directly (zeroing its row and column) breaks weak orientation, but only at
+  entry (1,3) of tR, a row of the dead state 1. After first zeroing the dead state 1, isolating
+  state 2 keeps weak orientation (checked). So the isolation route survives this example. No
+  strict rule here (all (0,3) gaps are 0).
+
+EXECUTED (local search, not evidence of absence)
+------------------------------------------------
+probe_isolate.py, SLSQP, 25 starts:
+- Maximizing f_i at a live kind-(B) state (d = 3, i = 1) stopped at f_i = 1.0000.
+- Minimizing f_i (d = 2, 3) and the d = 3, i = 2 maximization found no feasible live point.
+- probe_isolate2.py (isolation gaps weighted by reach(a)·coreach(b), d = 3, 4) found no
+  feasible points at all. The run is inconclusive: an optimizer failure, not a result.
+
+The predecessor's probe3.out ("3 2 tzero 1.5": liveness ~1e-8) suggests that the position
+restriction hbelow in item 3 is not needed.
+
+OBSTRUCTIONS (why the full statement is not proved)
+---------------------------------------------------
+(a) f_i >= 1 cannot come from one side. Hand check in the d = 2 form, not kernel-checked:
+    - The row-i rules alone, with b_σ = σ(i,L), admit a co-reachable solution with φ < 1:
+      b_> = 1, b_f = 1 - φ, 0_i = 0, all other b = 0.
+    - The column-i rules alone admit a reachable solution with φ < 1:
+      a_t = a_1 = a_2 = a_0 = 1, all other a = 0, 0_i = 0.
+    So excluding a live state with f_i < 1 has to use the (0,L) entries that couple entering
+    and leaving. Item 3 needs only the column side because φ > 1 contradicts the 2-cycle
+    f2/t1.
+(b) The position restriction. With an enterable state k, 0 < k < i, the entering weights
+    depend on the prefix. For the row u of a prefix on the states below i:
+      e_2(uF) >= φ e_1(u) + e_f(uO)  and  e_1(uT) >= φ e_2(u) + e_f(uW),
+    hence e_1(u(FT)^n) >= φ^{2n} e_1(u). A contradiction needs the block below i to grow more
+    slowly than φ^2 along (ft)^n. Equal-diagonal states below i may have diagonal x > 1: only
+    <_k x >= <_k x^2 bounds x, and normalization makes <_k = 0. So the argument does not close.
+(c) Strictness: no mechanism found. Under the general conjecture no strict example exists, so
+    numerics cannot separate "strictness kills kind (B)" from "nothing is strict". A route that
+    remains open: trim the dead states, then isolate the live kind-(B) state i. If that keeps
+    weak orientation and the strict (0,L) gap, then in d = 4 TrackC.dim4_no_isolated_col
+    finishes, since i receives nothing. The exact example is consistent with this route.
+
+CONJECTURES
+-----------
+LU-C-C4a: kindB_unreachable holds without hbelow; that is, a live kind-(B) state has f_i <= 1
+  in any position.
+  Falsifier: an upper triangular weakly orienting interpretation, markers normalized, first
+  entries 1, with a reachable state k < i and a live kind-(B) state i with f_i > 1.
+LU-C-C4b: a live kind-(B) state has f_i >= 1.
+  Falsifier: the same kind of example with f_i < 1.
+LU-C-C5 (isolation): in an upper triangular weakly orienting interpretation with first entries
+  >= 1, zeroing the dead states and then the row and column of a live kind-(B) state keeps weak
+  orientation and every (0,L) rule gap.
+  Falsifier: an exact example where the trimmed-and-isolated interpretation fails some rule
+  entry, or loses part of a (0,L) gap.
+
+WHAT REMAINS FOR TRIANGULAR DIMENSION 4
+---------------------------------------
+Two cases are left, beyond kinds (A)/(C), which are the other lane's:
+- live kind-(B) states with f_i <= 1, in any position;
+- live kind-(B) states with f_i > 1 at positions 2 or 3, with an enterable intermediate state
+  below.
+
+Files (all new)
+---------------
+lean/LogicUnity/Lanes/OpusC2/KindB.lean
+lean/LogicUnity/Lanes/OpusC2/Dim4.lean
+lanes/opus/C-kindB/common.py, ex_isolate.py (the d = 2 live example: isolation keeps all
+equalities), ex_kindB_d3.py, probe_isolate.py, probe_isolate2.py, out_iso2_*.txt, probe_*.npy,
+probe2_*.npy (if any).
+No existing file edited. No git. LogicUnity.lean and supervisor/ untouched.

@@ -205,7 +205,9 @@ Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.
 be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ at every level —
 [notes/A-R23.md](notes/A-R23.md).)
 
-1. **Beyond Λ** (A-R37, [notes/A-R37.md](notes/A-R37.md): exact rank Λ^ω for nine rows
+1. **Beyond Ξ** (A-R39, [notes/A-R39.md](notes/A-R39.md): LU-A-C12 proved; Q′ = Ξ; range
+   below Ξ; p_BO ≥ Ξ·ω; next: a standard reading of Ξ, pending copies with descendants,
+   p_BO's shifted pointers). Earlier: **Beyond Λ** (A-R37, [notes/A-R37.md](notes/A-R37.md): exact rank Λ^ω for nine rows
    and an exact range below it; lower bounds Λ^ω·2 for four pending copies and for the
    child of a pending copy, Λ^ω·2 + ω for p_BO; the obstruction is two double-copy
    markers in one unit. Earlier — A-R34, [notes/A-R34.md](notes/A-R34.md): `U5` has ranks exactly below

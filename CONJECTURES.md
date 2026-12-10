@@ -175,12 +175,34 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-C12, status 2026-12-10 (A-R39): PROVED.** F(d) has rank exactly
+ω^ω^(B_d(g₀)(0)) for every d (`Lanes.AstraA3.flat_rank_iff`).
+
+**LU-A-K43** — KERNEL-CHECKED, 2026-12-10 (A-R39). The first pair of p_BO has rank exactly
+Ξ (`first_pair_rank`); every rank of p_BO is ≥ Ξ·ω (`bo_lower`).
+
+**LU-A-K42** — KERNEL-CHECKED, 2026-12-10 (A-R39). Two two-copy markers in one unit: the
+second applies B₂ to the operator of the first; exact range {B₂(B₂(g₀))(s) : s < Λ} after
+U5 material (`raw_two_U5`, `two_marker_raw_range`, `raw_markerSeq`). REFUTED: the
+"push" (B₁) reading.
+
+**LU-A-K41** — KERNEL-CHECKED, 2026-12-10 (A-R39). The grammar of complete terms with local
+bare pending copies anywhere among a marker's children (containing U5 and OwnerForest)
+has raw ranks exactly below Ξ (`local_raw_range`).
+
+**LU-A-K40** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R39; Astra lane
+`lanes/astra/A-twomarkers`, reviewed). *F(d) and Q′ exactly.*
+`flat_rank_iff d α : HasRankRaw (CopyChild.flat d) α ↔ α = ω^ω^(B_d(g₀)(0))`;
+`child_exact_iff α : HasRankRaw copyWithChild α ↔ α = Ξ`, Ξ = sup_d ω^ω^(B_d(g₀)(0)).
+
 **LU-A-K39** — KERNEL-CHECKED, 2026-12-10 (A-R38 §5; Opus lane `lanes/opus/A-dynamics`,
 reviewed). *Φ commutes with fundamental sequences on the rows*: `arc_E` (E(m) of the rows
 of es ++ [e+1] is the rows of es ++ [e]^(2^m), all es, e, m), `Phi_E_pos`, `Phi_E_one`
 (up to one M step), gadget family `gadget_E`, `gadgetSucc_E`, `gadget_M`,
 `gadget_pending_M`.
 
+**LU-A-C13, status 2026-12-10 (A-R39 §7):** EXECUTED at seven nodes too: 227 of 227
+verified single-arc patterns (125 shapes).
 **LU-A-C13, status 2026-12-10 (A-R38):** the lower half is PROVED in Lean from the
 definition of patterns of resemblance (LU-A-K38): a ≥ φ(−1+τ, 0) for every single-arc
 shape τ < ω^ω. Open: that the least realization attains it.
@@ -996,6 +1018,19 @@ state that receives nothing or sends nothing. Generalizes LU-C-T10.
 dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1);
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
+
+**LU-C-C5** — CONJECTURE, 2026-12-10 (C-R17 §10; Opus lane). Zeroing the dead states and
+then the row and column of a live kind-(B) state keeps weak orientation and every
+(0, last) rule gap. *Falsifier:* an exact example where it fails. (With
+`dim4_no_isolated_col` this would settle kind (B) in dimension 4.) Also LU-C-C4a (f_i ≤ 1
+for a live kind-(B) state in every position) and LU-C-C4b (f_i ≥ 1).
+
+**LU-C-T24** — KERNEL-CHECKED, 2026-12-10 (C-R17 §10; Opus lane `lanes/opus/C-kindB`,
+reviewed). `Lanes.OpusC2.kindB_unreachable`: a kind-(B) state with f_i > 1 and no
+enterable state strictly between the first state and it is not enterable (after
+`normMarkers`); `triangular_dim4_kindB_first` extends `triangular_dim4_dead_unequal`
+accordingly. REFUTED (exact example): rule gaps at entries ending in a live kind-(B) state
+need not vanish under weak orientation.
 
 **LU-C-T23** — KERNEL-CHECKED, 2026-12-10 (C-R17 §9). `graded_bitDegree`: a grading
 with D + 1 levels gives bit degree ≤ D; `graded_no_strict`: an interpretation of any

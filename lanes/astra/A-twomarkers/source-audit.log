@@ -1,0 +1,93 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+Syntax
+'LogicUnity.Lanes.AstraA3.Term.classify' depends on axioms: [propext]
+'LogicUnity.Lanes.AstraA3.Term.Move.decreases' depends on axioms: [propext]
+Encoding
+'LogicUnity.Lanes.AstraA3.Word.layout' depends on axioms: [propext, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Term.word_size' depends on axioms: [propext, Quot.sound]
+Placement
+'LogicUnity.Lanes.AstraA3.Placed.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Placed.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Placed.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limits
+'LogicUnity.Lanes.AstraA3.Term.Lim.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Capture
+'LogicUnity.Lanes.AstraA3.Owner.source_map' depends on axioms: [propext, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Owner.Request.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stability
+'LogicUnity.Lanes.AstraA3.Term.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moves
+'LogicUnity.Lanes.AstraA3.Term.Move.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Iteration
+'LogicUnity.Lanes.AstraA3.iter_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.iter_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Approaches.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Value
+'LogicUnity.Lanes.AstraA3.Term.Move.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Term.Lim.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank
+'LogicUnity.Lanes.AstraA3.rank_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Term.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoMarkers
+'LogicUnity.Lanes.AstraA3.raw_two_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.flat_to_markerSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.flat_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.raw_F3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.child_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Embedding
+'LogicUnity.Lanes.AstraA3.from5_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.raw_two_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+OwnerForest
+'LogicUnity.Lanes.AstraA3.tailLift_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.ownerLift_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.ownerLift_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scale
+'LogicUnity.Lanes.AstraA3.next_lt_double_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.double_lt_flat_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.theta_lt_flat_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Domination
+'LogicUnity.Lanes.AstraA3.Domination.B_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Domination.small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Incoming
+'LogicUnity.Lanes.AstraA3.push_omega_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.B_absorbs_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.push_reading_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChildBlock
+'LogicUnity.Lanes.AstraA3.rank_childBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.first_pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+NormalForm
+'LogicUnity.Lanes.AstraA3.B_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.raw_F3_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.flat_three_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.first_double_outside_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.twoValue_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.twoValue_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.twoValue_sup_lt_flat_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.two_marker_raw_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sites
+'LogicUnity.Lanes.AstraA3.site_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.site_three_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+Foreign
+'LogicUnity.Lanes.AstraA3.Foreign.ap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Foreign.ap_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Foreign.flat_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.Foreign.foreign_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range
+'LogicUnity.Lanes.AstraA3.Domination.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.local_raw_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+BO
+'LogicUnity.Lanes.AstraA3.candidate_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.old_bo_bound_lt_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.first_pair_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.pair_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA3.bo_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 22 source modules, 60 printed declarations.
+Axioms across all printed declarations: Classical.choice, Quot.sound, propext

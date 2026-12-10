@@ -526,3 +526,11 @@ of "the two sides agree" on these families is the upper half on the reflection s
 On the application side the translation also commutes with fundamental sequences
 (A-R38 §5): Qi's E on a translated pattern is the translation of the shape's fundamental
 sequence (`arc_E`, `Phi_E_pos`).
+
+**B5, addendum 2026-12-10 (A-R39).** The application side now has exact ranks up to Ξ =
+sup_d ω^ω^(B_d(g₀)(0)): every pattern with d bare pending copies under one marker, the
+pattern with a child of a pending copy (exactly Ξ), and a grammar of local pending copies
+with range exactly below Ξ; Qi's p_BO is ≥ Ξ·ω. On the reflection side the matching
+territory (ϑ(Ω²·ω²), ϑ(Ω³), … toward ϑ(Ω^ω)) is notated by five- and six-node patterns; a
+translation of the pending-copy transformers B_d to patterns of resemblance is the open
+step (LU-A-Q14).

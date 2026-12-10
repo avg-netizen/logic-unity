@@ -617,3 +617,13 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `gadget_M`, `gadget_pending_M`, `rank_gadgetUnits`, `gadget_pending_rank` (GadgetDynamics);
 `Phi`, `fs`, `iSup_shapeOrd_fs`, `Phi_E_pos`, `Phi_square_pos`, `Phi_E_one`,
 `Phi_E_one_nil` (PhiCommutes).
+`Lanes/OpusC2/` (Opus subagent lane `lanes/opus/C-kindB`, reviewed and imported):
+`kindB_lmark_diag`, `entry_first_mid`, `kindB_unreachable`, `kindB_first_unreachable`,
+`kindB_of_t_zero`, `triangular_dim4_kindB_first`.
+
+## Track A status (round A-R39, 2026-12-10): LU-A-C12 proved; exact ranks up to Ξ
+
+`Lanes/AstraA3/` (Astra lane `lanes/astra/A-twomarkers`, reviewed and imported):
+`flat_rank_iff`, `raw_F3`, `child_exact_iff` (Q′ = Ξ), `local_raw_range` (range below Ξ),
+`raw_markerSeq`, `raw_two_U5`, `two_marker_raw_range`, `first_pair_rank`, `pair_gain`,
+`bo_lower` (p_BO ≥ Ξ·ω); `Term.rank_iff`, `Value.lean`, `Capture.lean`, `Domination.lean`.
