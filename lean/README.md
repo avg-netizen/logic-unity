@@ -601,3 +601,19 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `TrackC/ProofsTriangular4.lean`: `triangular_dim4_dead_unequal`.
 `TrackC/ProofsGraded.lean`: `raiseCount`, `prod_level_zero`, `graded_bitDegree`,
 `graded_no_strict` (any dimension, a grading with five levels ⇒ no strict rule).
+
+## Track A status (round A-R38, 2026-12-10): the reflection side (lower half) and the dynamics of Φ
+
+`Lanes/OpusA/` (Opus subagent lane `lanes/opus/A-reflection`, reviewed and imported):
+`pull`, `reach_closure`, `epsilon_zero_le_of_reach_double`, `veblen_zero_le_of_reach_mul`,
+`veblen_omega_le_of_reach_principal`, `veblen_omega_add_le_of_reach`,
+`veblen_le_of_reach_shape`, `veblen_le_of_single_arc`, `gamma_zero_le_of_gadget`,
+`gamma_eq_self_of_gadget_two`; two-sided: `bridge_shape_limit`, `bridge_shape_zero`,
+`bridge_arc_mul`, `bridge_arc_principal`, `bridge_arc_omega_add`, `bridge_gamma0`,
+`bridge_gamma_fix`, `bridge_gadget_row`; `canon_*` for `Proofs.N27.canon (· ≤ 1) true`.
+
+`Lanes/OpusA2/` (Opus subagent lane `lanes/opus/A-dynamics`, reviewed and imported):
+`arc_E`, `arcSucc_E`, `arc_M`, `rank_arcUnits` (ArcDynamics); `gadget_E`, `gadgetSucc_E`,
+`gadget_M`, `gadget_pending_M`, `rank_gadgetUnits`, `gadget_pending_rank` (GadgetDynamics);
+`Phi`, `fs`, `iSup_shapeOrd_fs`, `Phi_E_pos`, `Phi_square_pos`, `Phi_E_one`,
+`Phi_E_one_nil` (PhiCommutes).

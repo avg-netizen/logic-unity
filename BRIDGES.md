@@ -516,3 +516,13 @@ Track-B terms: matrix interpretations of bounded bit degree are refuted by a
 "pseudorandomness of bits along orbits" certificate whose size grows with the degree
 (93 pairs at D = 3, 386 at D = 4, weights of 16 and 81 digits). Whether every degree has
 one (LU-C-C3) is a statement about the Collatz map that does not mention matrices.
+
+**B5, addendum 2026-12-10 (A-R38).** The bridge is now two-sided in Lean on its first
+families, lower half: from the definition of patterns of resemblance (additive ≤₁), a
+single-arc pattern of shape τ forces a ≥ φ(−1+τ, 0), the Γ₀ gadget forces a ≥ Γ₀, the
+gadget row forces a ≥ veblenWith f₁ (m+1) 0 — and the translated rows have exactly these
+ranks. Same Lean ordinals on both sides, so no reading of notations enters. What remains
+of "the two sides agree" on these families is the upper half on the reflection side.
+On the application side the translation also commutes with fundamental sequences
+(A-R38 §5): Qi's E on a translated pattern is the translation of the shape's fundamental
+sequence (`arc_E`, `Phi_E_pos`).

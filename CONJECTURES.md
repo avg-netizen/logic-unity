@@ -175,6 +175,24 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K39** — KERNEL-CHECKED, 2026-12-10 (A-R38 §5; Opus lane `lanes/opus/A-dynamics`,
+reviewed). *Φ commutes with fundamental sequences on the rows*: `arc_E` (E(m) of the rows
+of es ++ [e+1] is the rows of es ++ [e]^(2^m), all es, e, m), `Phi_E_pos`, `Phi_E_one`
+(up to one M step), gadget family `gadget_E`, `gadgetSucc_E`, `gadget_M`,
+`gadget_pending_M`.
+
+**LU-A-C13, status 2026-12-10 (A-R38):** the lower half is PROVED in Lean from the
+definition of patterns of resemblance (LU-A-K38): a ≥ φ(−1+τ, 0) for every single-arc
+shape τ < ω^ω. Open: that the least realization attains it.
+
+**LU-A-K38** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R38; Opus lane
+`lanes/opus/A-reflection`, reviewed). *The reflection side of Φ, lower half.* From
+`OriginalProblems.Patterns.presents` (additive ≤₁): if a ≤₁ top with top ≥ a·τ then
+a ≥ φ(−1+τ, 0), every single-arc shape τ (`veblen_le_of_reach_shape`,
+`veblen_le_of_single_arc`); the Γ₀ gadget gives a ≥ Γ₀ (`gamma_zero_le_of_gadget`); the
+gadget row top = b + a·(m+1) gives a ≥ veblenWith f₁ (m+1) 0. Two-sided with the row
+ranks: `bridge_shape_limit`, `bridge_shape_zero`, `bridge_gamma0`, `bridge_gadget_row`.
+
 **LU-A-C12, status 2026-12-10 (A-R37):** stands. The operators B_d are defined in Lean
 (`Lanes/AstraA2/Operators.lean`); B₂ gives Λ, B₃(g₀)(0) is at least the next common
 fixed point above Λ, B₄(g₀)(0) > Θ·2; five executed four-copy tests agree. Not proved for
@@ -1006,7 +1024,8 @@ reviewed). `Lanes.OpusC.unequal_diag_cases`: the three kinds of unequal-diagonal
 **LU-C-C3** — CONJECTURE, 2026-12-10 (C-R17). For every D a moment certificate of
 degree D exists at some length. EXECUTED for D ≤ 4 at lengths 3, 6, 8, 10 (infeasible
 below); degree 5: not found at lengths 11, 12 (interior point reports infeasibility at
-12 — numerical, so the length pattern 2D + 2 is doubtful). Would settle upper
+12 — numerical), nominated at length 13 by interior point (support 2,380 pairs; exact
+weights not recovered). Would settle upper
 triangular interpretations with equal binary diagonals in every dimension. *Falsifier:*
 an exact infeasibility certificate for some D at every length.
 

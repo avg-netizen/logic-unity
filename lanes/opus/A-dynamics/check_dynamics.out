@@ -1,0 +1,29 @@
+{
+ "arc E (es++[e+1] -> es++[e]^(2^m))": {
+  "instances": 360,
+  "failures": []
+ },
+ "arcSucc E (-> 2^m units)": {
+  "instances": 120,
+  "failures": []
+ },
+ "arc M (es++[0] no limit row -> es with limit row)": {
+  "instances": 40,
+  "failures": []
+ },
+ "gadget E (n, es++[e+1])": {
+  "instances": 1080,
+  "failures": []
+ },
+ "gadget M (n, es++[0] -> n, es with limit row)": {
+  "instances": 120,
+  "failures": []
+ },
+ "gadgetSucc E": {
+  "instances": 360,
+  "failures": []
+ }
+}
+case of arc es++[0] no limit row: M  with: limit
+gadget pending M (n+1, [] -> n, [1]): 5 instances, failures []
+e=0 composite M.E(m).Phi(es++[1]) = Phi(es++[0]^(2^m-1)): 60 instances, failures [([3], 0), ([2], 0), ([1], 0), ([3, 3], 0), ([3, 2], 0), ([3, 1], 0), ([2, 2], 0), ([2, 1], 0), ([1, 1], 0), ([3, 3, 3], 0), ([3, 3, 2], 0), ([3, 3, 1], 0), ([3, 2, 2], 0), ([3, 2, 1], 0), ([3, 1, 1], 0), ([2, 2, 2], 0), ([2, 2, 1], 0), ([2, 1, 1], 0), ([1, 1, 1], 0)]

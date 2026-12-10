@@ -75,6 +75,13 @@
    "edges": "same",
    "status": "unknown",
    "solver": "highs-ds: model status unknown"
+  },
+  {
+   "degree": 5,
+   "length": 13,
+   "edges": "two same-length returns per source (11553 pairs)",
+   "status": 0,
+   "solver": "highs-ipm optimal, support 2380 (numerical nomination; exact weights not recovered)"
   }
  ]
 }

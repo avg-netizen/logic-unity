@@ -215,7 +215,9 @@ be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ a
    references in general; the ordinal of N(0) N(3) C(3,4) T(3,4,5) K(3,4,5,6) N(7);
    a calculus for first rows of the shape (0,1,2,3,4,5)/2 (p_BO). The scalar valuation
    of `level4.py` must not be used for K rows outside `U5` (A-R34 §3).
-2. **Reflection side** (A-R36, [notes/A-R36.md](notes/A-R36.md): the single-arc
+2. **Reflection side** (A-R38, [notes/A-R38.md](notes/A-R38.md): lower half of Φ's
+   reflection side proved in Lean, and Φ commutes with fundamental sequences on the rows;
+   next the upper half. A-R36, [notes/A-R36.md](notes/A-R36.md): the single-arc
    fragment is translated, with a rank theorem for every shape; next the two-arc
    fragment, LU-A-Q14, and a proof of LU-A-C13 from Wilken's assignment. Earlier:
    A-R20 ran `poral` as an oracle; A-R35 has the census with six

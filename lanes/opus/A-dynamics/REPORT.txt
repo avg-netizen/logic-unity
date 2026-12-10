@@ -1,0 +1,143 @@
+OpusA2 / A-dynamics — Track A: the dynamics of the translation Φ as Lean theorems
+2026-12-10, 14:00–14:15 CST.
+
+Files (all new; nothing existing edited):
+  lean/LogicUnity/Lanes/OpusA2/ArcDynamics.lean    (E and M on the literal rows: single arc + gadget)
+  lean/LogicUnity/Lanes/OpusA2/PhiCommutes.lean    (Φ on shapes, the shape fundamental sequence, the commuting square)
+  lean/LogicUnity/Lanes/OpusA2/GadgetDynamics.lean (ranks along the dynamics; gadget family)
+  lanes/opus/A-dynamics/check_dynamics.py (+ .out)  (Python execution of the same statements on rows)
+Build: `lake build LogicUnity.Lanes.OpusA2.GadgetDynamics` succeeds (it imports the other two).
+Every theorem below: #print axioms = [propext, Classical.choice, Quot.sound]. No sorry, no
+native_decide. Only warnings: two deprecation notes (Ordinal.IsNormal, .map_iSup) in PhiCommutes.
+Namespace LogicUnity.Lanes.OpusA2; `open LogicUnity.TrackA LogicUnity.TrackA.Raw`.
+
+HOW: the route the brief suggested works with no new machinery. pat4 x = pat5 (emb x), and
+E_pat5 / M_pat5 (RawMarker, RawMarkerM) turn Qi's E/M on the rows into the term rules E5/M5.
+On the translated terms E5/M5 reduce by computation to repTr5 / repUnit5 / the closing
+limit row; the only lemmas needed were list bookkeeping (markersOf_append,
+emb_markersOf_replicate). Lim5 and steps5 are discharged by `rfl`.
+
+==========================================================================================
+(1) SINGLE ARC — PROVED
+==========================================================================================
+arc_E (es : List ℕ) (e m : ℕ) :
+  E (pat4 (place4 (arcTerm (es ++ [e + 1])))) m
+    = some (pat4 (place4 (arcTerm (es ++ List.replicate (2 ^ m) e))))
+  -- exactly the statement the brief asked for, for every es, e, m (m = 0 included).
+  -- This upgrades A-R36 §4's last line from EXECUTED (117 instances) to PROVED.
+
+arcSucc_E (es : List ℕ) (m : ℕ) :
+  E (pat4 (place4 (arcTermSucc es))) m = some (pat4 (place4 (arcUnits (2 ^ m) es)))
+  where arcUnits k es = k consecutive copies of the unit C(3,4) carrying the markers es
+  (arcUnits 1 es = arcTerm es, `arcUnits_one`, rfl). So on a closing limit row, E does not
+  stay inside the arcTerm family: it produces 2^m units.
+rank_arcUnits es k :
+  HasRankRaw (pat4 (place4 (arcUnits k es))) (ω ^ ω ^ ((DD (shapeOrd es))^[k] 0))
+  (t4_arcUnits: t4 (arcUnits k es) = (DD (shapeOrd es))^[k] 0.) The ranks of E(m) of a
+  successor-level pattern are iterates of the markers' operator, as φ(ξ+1,0)'s fundamental
+  sequence should be.
+
+arc_M (es : List ℕ) :
+  M (pat4 (place4 (arcTerm (es ++ [0])))) = some (pat4 (place4 (arcTermSucc es)))
+case_arc_zero es : case (pat4 (place4 (arcTerm (es ++ [0])))) = .M
+  -- a bare transfer row at the end is a transient step that becomes the closing limit row.
+
+==========================================================================================
+(2) GADGET FAMILY (n pending markers, then ordinary markers) — PROVED
+==========================================================================================
+gadget_E n es e m :
+  E (pat5 (place5 (gadgetTerm n (es ++ [e + 1])))) m
+    = some (pat5 (place5 (gadgetTerm n (es ++ List.replicate (2 ^ m) e))))
+gadgetSucc_E n es m :
+  E (pat5 (place5 (gadgetTermSucc n es))) m
+    = some (pat5 (place5 (U5.repUnit5 (2 ^ m) .nil (markersOf5 es (AstraA.markers n)))))
+gadget_M n es :
+  M (pat5 (place5 (gadgetTerm n (es ++ [0])))) = some (pat5 (place5 (gadgetTermSucc n es)))
+gadget_pending_M n :
+  M (pat5 (place5 (gadgetTerm (n + 1) []))) = some (pat5 (place5 (gadgetTerm n [1])))
+  -- with no ordinary marker behind it, the last pending marker is the active row, and M
+  -- unfolds it into an ordinary marker with ONE leaf child (b-summand ↦ "a·ω"-marker).
+So the pending markers are inert under E/M as long as an ordinary marker or limit row
+follows; the four cases above (last row = marker with leaf child / bare marker / pending
+marker / limit row) are all the cases of the family.
+
+Ranks (GadgetDynamics.lean):
+rank_gadgetUnits n es k :
+  HasRankRaw (pat5 (place5 (U5.repUnit5 k .nil (markersOf5 es (markers n)))))
+    (ω ^ ω ^ ((MH (action n) (shapeOrd es))^[k] 0))
+gadget_E_one n es m : ∃ p, E (pat5 (place5 (gadgetTerm n (es ++ [1])))) m = some p ∧
+  case p = .M ∧ M p = some (pat5 (place5 (gadgetTermSucc n (es ++ List.replicate (2^m - 1) 0)))) ∧
+  (1 ≤ m → HasRankRaw p (veblenWith (scale n) (1 + shapeOrd (es ++ List.replicate (2^m - 1) 0)) 0))
+gadget_pending_rank n :
+  HasRankRaw (pat5 (place5 (gadgetTerm (n + 1) []))) (veblenWith (scale n) ω 0)
+  -- n+1 pending markers WITHOUT the closing limit row: read φ(n, ω, 0) (cf. Λ remark of
+  -- A-R36 §5: here the leaf appears after M, and its E(m) gives 2^m bare markers).
+gadget_pending_E_rank n m (hm : 1 ≤ m) :
+  ∃ p, E (pat5 (place5 (gadgetTerm n [1]))) m = some p ∧
+    HasRankRaw p (veblenWith (scale n) ((2 ^ m : ℕ) : Ordinal) 0)
+
+==========================================================================================
+(3) "Φ COMMUTES WITH FUNDAMENTAL SEQUENCES" — PROVED (exact form below)
+==========================================================================================
+Definitions (PhiCommutes.lean):
+  Phi sh := if sh.all (· == 0) then place4 (arcTermSucc (sh.drop 2))
+            else if sh.getLast? = some 0 then place4 (arcTermSucc sh) else place4 (arcTerm sh)
+    (= bridge_arc.translate of A-R36 §1, finite / infinite-ending-0 / ending-positive)
+  fs es e m := es ++ List.replicate (2 ^ m) e     (m-th member for the shape es ++ [e+1])
+Shape side:
+  shapeOrd_fs : shapeOrd (fs es e m) = shapeOrd es + ω ^ e * (2 ^ m : ℕ)
+  iSup_shapeOrd_fs : ⨆ m : ℕ, shapeOrd (fs es e m) = shapeOrd (es ++ [e + 1])
+  shapeOrd_fs_lt : shapeOrd (fs es e m) < shapeOrd (es ++ [e + 1])
+
+Phi_E_pos es e m :  (top exponent ≥ 2: exact commutation)
+  E (pat4 (Phi (es ++ [e + 2]))) m = some (pat4 (Phi (fs es (e + 1) m)))
+Phi_square_pos es e :  the commuting square with ranks
+  (∀ m, E (pat4 (Phi (es ++ [e+2]))) m = some (pat4 (Phi (fs es (e+1) m)))) ∧
+  HasRankRaw (pat4 (Phi (es ++ [e+2]))) (veblen (⨆ m, shapeOrd (fs es (e+1) m)) 0) ∧
+  ∀ m, HasRankRaw (pat4 (Phi (fs es (e+1) m))) (veblen (shapeOrd (fs es (e+1) m)) 0) ∧
+       shapeOrd (fs es (e+1) m) < shapeOrd (es ++ [e+2])
+Phi_E_one es (h : ∃ x ∈ es, x ≠ 0) m (hm : 1 ≤ m) :  (top exponent 1: commutes up to ONE M step)
+  ∃ p, E (pat4 (Phi (es ++ [1]))) m = some p ∧ case p = .M ∧
+    M p = some (pat4 (Phi (es ++ List.replicate (2 ^ m - 1) 0))) ∧
+    ∀ α, HasRankRaw (pat4 (Phi (es ++ List.replicate (2 ^ m - 1) 0))) α → HasRankRaw p α
+Phi_E_one_rank es h m hm : ∃ p, E (pat4 (Phi (es ++ [1]))) m = some p ∧
+    HasRankRaw p (veblen (1 + shapeOrd (es ++ List.replicate (2 ^ m - 1) 0)) 0)
+Phi_E_one_nil m :  (shape [1], a <₁ b; every m)
+  ∃ p, E (pat4 (Phi [1])) m = some p ∧ case p = .M ∧
+    M p = some (pat4 (Phi (List.replicate (2 ^ m + 1) 0)))
+
+Reading. For top exponent ≥ 2 the square commutes on the nose: Qi's fundamental sequence of
+Φτ is Φ of the shape's fundamental sequence ω^(e+1) ↦ ω^e·2^m. For top exponent 1 the
+translation's convention for successor levels (−1+τ, closing limit row) shifts by one: E(m)
+yields 2^m bare transfer rows, and Qi's next M folds the last of them into the closing limit
+row, landing on Φ(es ++ [0]^(2^m−1)) — the member ξ + (2^m − 1) of a fundamental sequence of
+ξ + ω, not ξ + 2^m; for es = [] it lands on the finite shape a·(2^m+1). For a shape ending
+in 0 (successor level), E leaves the single-arc image: it produces 2^m stacked units
+(arcSucc_E), whose ranks are the iterates (DD ξ)^[2^m] 0 under ω^ω^·.
+
+==========================================================================================
+EXECUTED (lanes/opus/A-dynamics/check_dynamics.py, output check_dynamics.out; uses
+blp.E/blp.M on the rows of bridge_arc.rows / gadget_rows, read-only)
+==========================================================================================
+  arc E, es ∈ {0,1,2}^≤3 (any order), e ≤ 2, m ≤ 2: 360/360
+  arcSucc E (2^m units): 120/120;  arc M: 40/40
+  gadget E (n ≤ 2): 1080/1080; gadgetSucc E: 360/360; gadget M: 120/120; pending M: 5/5
+  composite M∘E(m)∘Φ(es++[1]) = Φ(es++[0]^(2^m−1)) [finite: Φ(0^(2^m+1))]: 41/60; the 19
+    failures are exactly m = 0 with es ≠ [] (all-positive es, so es is a limit shape):
+    there M(E(0)Φ(es++[1])) = arcTermSucc es ≠ Φ(es) = arcTerm es. REFUTED for m = 0 —
+    which is why Phi_E_one assumes 1 ≤ m (Qi's rank uses only E(m+1)). All executed
+    statements agree with the Lean theorems, which cover them for all parameters.
+
+==========================================================================================
+OPEN / CONJECTURE
+==========================================================================================
+  C1 (reflection side). The tool's own reflection steps on a single-arc pattern of shape
+     es ++ [e+1] produce the patterns of shape es ++ [e]^k (some cofinal k) — i.e. the
+     square also commutes on the reflection side. Not checked against the oracle here (as
+     A-R36 says, it is so far only ordinal arithmetic of shapes). Falsifier: an oracle
+     fundamental-sequence step from such a pattern whose ordinal is not ϑ(Ω·(−1+τ')) for a
+     shape τ' = es ++ [e]^k.
+  C2. The 2^m stacked units of arcSucc_E / gadgetSucc_E translate reflection patterns
+     outside the single-arc fragment (nested arcs: ϑ(Ω·ξ + ϑ(Ω·ξ + …))). No translation of
+     those is defined yet; falsifier would be a stacked-unit row family with no matching
+     reflection pattern of the predicted ordinal.
