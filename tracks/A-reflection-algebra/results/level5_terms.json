@@ -1,0 +1,33 @@
+{
+ "what": "the rules of RankFive.lean against Qi's operations",
+ "check": {
+  "patterns with a K row (<= 9 rows)": 35389,
+  "of these, the K rows are last children of the marker of their unit (class of U5)": 10749,
+  "rule on the term = operation on the pattern": 10749,
+  "other shapes of pending copy (not covered by U5)": 24640,
+  "failures": {}
+ },
+ "first failures": {},
+ "the seven-row pattern": {
+  "transient steps": 3,
+  "the end pattern is the pattern of (roots, then place of gammaUnit)": true,
+  "its case is limit": true,
+  "terms": [
+   {
+    "m": 0,
+    "term m is the pattern of 2^m units with the pending marker": true,
+    "rule check on it": "ok"
+   },
+   {
+    "m": 1,
+    "term m is the pattern of 2^m units with the pending marker": true,
+    "rule check on it": "ok"
+   },
+   {
+    "m": 2,
+    "term m is the pattern of 2^m units with the pending marker": true,
+    "rule check on it": "ok"
+   }
+  ]
+ }
+}

@@ -175,6 +175,29 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K27** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R32). *A term of
+rank Γ₀* (`TrackA/GammaPattern.lean`): `rank_gammaEnd` — the term of the end pattern of
+N(0) N(3) N(0) N(0) C(2,6) has rank exactly Γ₀; `rank_gamma5`, `rank_pendUnits`
+(the terms of its fundamental sequence: φ(ω,0), φ(φ(ω,0),0), …).
+
+**LU-A-K26** — KERNEL-CHECKED, 2026-12-10 (A-R32). *Rank theorem with a pending copy*
+(`TrackA/RankFive.lean`): `theorem_J5`, `hasRankU5_iff` for `U5`.
+
+**LU-A-E9** — EXECUTED, 2026-12-10 (A-R32). The rules of `RankFive.lean` are Qi's
+operations: exact equality of patterns on the 10,749 patterns with at most 9 rows whose
+K rows are last children of the marker of their unit; the seven-row pattern reaches the
+pattern of `gammaEnd` in three transient steps (`code/level5_terms.py`). 24,640 patterns
+with K rows in other positions are outside the class.
+
+**LU-A-D19** — DEFINITION, 2026-12-10 (A-R32). *Terms with a pending copy*: `U5` = `U4` +
+`trc l k`; `op5 (trc l k) s = MH (op5 l) (ω ^ (t5 k + ω ^ s)) s`;
+`M5 (unit i (trc l k)) = unit i (tr l (child k i))`.
+
+**LU-A-C11, status 2026-12-10 (A-R32):** ESTABLISHED at the standing of Theorem J —
+rank exactly Γ₀ kernel-checked on the term of the end pattern (LU-A-K27); the three
+transient steps and the dictionary EXECUTED (LU-A-E9). Open: the version from the
+literal rows.
+
 **LU-A-K25** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R31). *The range
 of marker forests* (`TrackA/MarkerRange.lean`): `marker_forest` (markers with children
 spell any count), `wf_surjective`, `top4_surjective`, `rank4_range`:

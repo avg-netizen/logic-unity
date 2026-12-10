@@ -443,3 +443,11 @@ ladder on this side reads: unit forests φ(2,0) — transfer rows φ(ω,0) — t
 with children Γ₀, each kernel-checked on terms. Γ₀ itself is conjectured for a
 seven-row pattern with a pending copy (LU-A-C11); on the reflection side it is the
 oracle's four-node pattern.
+
+**B5, addendum 2026-12-10 (A-R32).** Γ₀ now stands on both sides with small patterns:
+four nodes on the reflection side (a <₁ b + a and b <₁ b + a; oracle), seven rows on the
+application side (N(0) N(3) N(0) N(0) C(2,6); rank Γ₀ kernel-checked on the term of its
+end pattern, the rest executed). On the application side the mechanism is explicit: a
+transfer row whose child is a copy of its own node — the count of markers is the value
+being built. Whether the second arc of the reflection-side pattern is the same
+self-reference is not shown.

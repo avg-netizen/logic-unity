@@ -435,3 +435,18 @@ the rules are Qi's operations (executed, `code/level4_terms.py`).
 
 Not formalized: pending copies (the seven-row pattern conjectured at `Γ₀`); raw rows for
 `U4`; that the rules are Qi's operations (executed).
+
+## Track A status (round A-R32, 2026-12-10): a pending copy; a term of rank Γ₀
+
+`TrackA/RankFive.lean`, `TrackA/GammaPattern.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `U5`, `val5`, `steps5`, `M5`, `E5`, `Ok`, `OkF` | `U4` plus `trc l k` (a marker whose last child is a pending copy) |
+| `theorem_J5`, `hasRankU5_unique`, `hasRankU5_iff` | `Ok x → (HasRankU5 x α ↔ α = t5 x)` |
+| `op5_pendMarker`, `t5_pendUnits`, `rank_pendUnits` | the marker with only a pending copy is `s ↦ DD (ω ^ ω ^ s) s`; n units: `pendSeq n` |
+| `t5_gammaUnit`, `rank_gamma5` | marker with a pending copy, then a leaf limit row: `Γ₀` |
+| `gammaEnd`, `rank_gammaEnd` | the term of the end pattern of N(0) N(3) N(0) N(0) C(2,6): `HasRankU5 gammaEnd α ↔ α = Γ₀` |
+
+Not formalized: the literal rows of these terms and Qi's operations on them (executed,
+`code/level5_terms.py`); pending copies in other positions.

@@ -50,3 +50,4 @@ import LogicUnity.TrackA.MarkerValues
 import LogicUnity.TrackA.MarkerBound
 import LogicUnity.TrackA.MarkerRange
 import LogicUnity.TrackA.RankFive
+import LogicUnity.TrackA.GammaPattern

@@ -906,3 +906,16 @@ def test_marker_forest_placement_bijection():
         assert r["Top4 terms"] == r["sequences that parse"] == r["terms of sequences"]
         assert r["Top4 terms whose pattern parses back to them"] == r["Top4 terms"]
         assert r["every term of a sequence is Top4"]
+
+
+# ---- Round 32, Track A -----------------------------------------------------------------
+def test_pending_copy_rule_is_qi_operation():
+    import level5_terms as LT5
+    out, bad = LT5.facts(8)
+    assert not bad and not out["failures"]
+    g = LT5.gamma_facts()
+    assert g["transient steps"] == 3 and g["its case is limit"]
+    assert g["the end pattern is the pattern of (roots, then place of gammaUnit)"]
+    for t in g["terms"]:
+        assert t["term m is the pattern of 2^m units with the pending marker"]
+        assert t["rule check on it"] == "ok"

@@ -1078,3 +1078,19 @@ Usage limit reached mid-round. Done: `lean/LogicUnity/TrackA/RankFive.lean` — 
 builds, standard axioms, no `sorry`. Not done: the Γ₀ value of the seven-row pattern's
 term, the Python check of the `trc` rule against `blp.py`, the registers. See
 `tracks/A-reflection-algebra/notes/A-R32.md`.
+
+## 2026-12-10 — round 39 completed (Claude Fable 5.2, continuation C0048-2cf11a17)
+
+The round cut short above was finished after the limit reset.
+
+Results (`tracks/A-reflection-algebra/notes/A-R32.md`), Lean, standard axioms, no
+`sorry`: `RankFive.lean` (`U5`, `theorem_J5`, `hasRankU5_iff`; first commit `a55dcc3`);
+`GammaPattern.lean` — `op5_pendMarker`, `t5_pendUnits`, `rank_pendUnits`,
+`t5_gammaUnit`, `rank_gamma5`, `gammaEnd`, `rank_gammaEnd`. EXECUTED
+(`code/level5_terms.py`): the rules of `U5` are Qi's operations on 10,749 patterns; the
+seven-row pattern reaches the pattern of `gammaEnd` in three transient steps.
+
+Not done: raw rows for `U4`/`U5` (`raw_rank_Gamma0`); pending copies in other positions;
+steering Target A2; Track C.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 70 passed.
