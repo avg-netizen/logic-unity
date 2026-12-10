@@ -1,0 +1,25 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+LogicUnity/Lanes/AstraC3/StableRange.lean:30:21: warning: Variable name `ut` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+LogicUnity/Lanes/AstraC3/StableRange.lean:204:45: error: invalid `▸` notation, failed to compute motive for the substitution
+LogicUnity/Lanes/AstraC3/StableRange.lean:235:2: error: 'change' tactic failed, pattern
+  D i *ᵥ D j *ᵥ D k *ᵥ D l *ᵥ v = 0
+is not definitionally equal to target
+  F ^ i *ᵥ (T - F) *ᵥ F ^ j *ᵥ (T - F) *ᵥ F ^ k *ᵥ (T - F) *ᵥ F ^ l *ᵥ (T - F) *ᵥ v = 0
+'_private.LogicUnity.Lanes.AstraC3.StableRange.0.LogicUnity.Lanes.AstraC3.filtration_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.LogicUnity.Lanes.AstraC3.StableRange.0.LogicUnity.Lanes.AstraC3.projection_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

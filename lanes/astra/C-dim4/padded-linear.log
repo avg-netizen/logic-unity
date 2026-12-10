@@ -1,0 +1,21 @@
+params 3 3 2 0 edges 1472 rows 405 nnz 4670 all-rule 88
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 24
+exact matrix (37, 24)
+verified, maximum weight 2
+params 3 3 2 0 edges 450 rows 135 nnz 1462 all-rule 104
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 2 3 3 0 edges 1595 rows 513 nnz 4941 all-rule 75
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 38
+exact matrix (50, 38)
+verified, maximum weight 5
+params 3 3 3 0 edges 645 rows 138 nnz 2072 all-rule 176
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 4 3 3 0 edges 1795 rows 248 nnz 5798 all-rule 442
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 30
+exact matrix (43, 30)
+verified, maximum weight 2
+params 4 3 3 1 edges 2510 rows 506 nnz 12718 all-rule 488
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)

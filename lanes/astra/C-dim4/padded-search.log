@@ -1,0 +1,11 @@
+params 5 4 4 3 edges 580 rows 148 nnz 4629 all-rule 18
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 5 4 4 3 edges 2832 rows 623 nnz 23889 all-rule 579
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 4 4 4 3 edges 3076 rows 1120 nnz 24975 all-rule 687
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 4 4 3 3 edges 19270 rows 6156 nnz 160381 all-rule 1041
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 2532
+params 3 4 3 3 edges 9622 rows 5508 nnz 72574 all-rule 506
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)

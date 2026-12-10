@@ -1,0 +1,4 @@
+Verified all 11 rule equalities. Ranks F,T,A,B,C = 3,3,3,3,3.
+Ranks FF,FC,TA = 3,2,2. Diagonal of (T-F)^4 = (0,0,1,0).
+Second marker choice gives all 11 equalities and incoming/outgoing edges
+for every intermediate state. Digits and all digit products are unchanged.

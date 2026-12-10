@@ -1,0 +1,181 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+ℹ [2974/2990] Replayed LogicUnity.TrackC.ProofsOrbit
+info: LogicUnity/TrackC/ProofsOrbit.lean:152:0: 'LogicUnity.TrackC.cert47_runs' does not depend on any axioms
+info: LogicUnity/TrackC/ProofsOrbit.lean:153:0: 'LogicUnity.TrackC.theorem_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsOrbit.lean:154:0: 'LogicUnity.TrackC.target_theoremU' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsOrbit.lean:155:0: 'LogicUnity.TrackC.dim2_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2975/2990] Replayed LogicUnity.TrackC.ProofsReal
+info: LogicUnity/TrackC/ProofsReal.lean:368:0: 'LogicUnity.TrackC.dim2_real_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:369:0: 'LogicUnity.TrackC.cert73_runs' does not depend on any axioms
+info: LogicUnity/TrackC/ProofsReal.lean:370:0: 'LogicUnity.TrackC.theorem_S_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:371:0: 'LogicUnity.TrackC.theorem_S_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:372:0: 'LogicUnity.TrackC.theorem_marker_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:373:0: 'LogicUnity.TrackC.theorem_marker_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:374:0: 'LogicUnity.TrackC.triangular_rmark_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2976/2990] Replayed LogicUnity.TrackC.ProofsDim2Real
+info: LogicUnity/TrackC/ProofsDim2Real.lean:197:0: 'LogicUnity.TrackC.cert27_runs' does not depend on any axioms
+info: LogicUnity/TrackC/ProofsDim2Real.lean:198:0: 'LogicUnity.TrackC.target_dim2General' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2977/2990] Replayed LogicUnity.TrackC.ProofsEnds
+info: LogicUnity/TrackC/ProofsEnds.lean:91:0: 'LogicUnity.TrackC.theorem_right_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsEnds.lean:92:0: 'LogicUnity.TrackC.theorem_left_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2978/2990] Replayed LogicUnity.TrackC.ProofsDim3
+info: LogicUnity/TrackC/ProofsDim3.lean:168:0: 'LogicUnity.TrackC.dim3_no_isolated_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsDim3.lean:169:0: 'LogicUnity.TrackC.dim3_no_isolated_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsDim3.lean:170:0: 'LogicUnity.TrackC.escape_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2979/2990] Replayed LogicUnity.TrackC.ProofsTrim
+info: LogicUnity/TrackC/ProofsTrim.lean:221:0: 'LogicUnity.TrackC.first_entries_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsTrim.lean:222:0: 'LogicUnity.TrackC.triangular_first_entries_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsTrim.lean:223:0: 'LogicUnity.TrackC.no_strict_of_isolated_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsTrim.lean:224:0: 'LogicUnity.TrackC.no_strict_of_isolated_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2980/2990] Replayed LogicUnity.TrackC.ProofsNatural3
+info: LogicUnity/TrackC/ProofsNatural3.lean:171:0: 'LogicUnity.TrackC.sq_sq_ge_sq_dim3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsNatural3.lean:172:0: 'LogicUnity.TrackC.dim3_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2981/2990] Replayed LogicUnity.Lanes.AstraC.Tri3
+info: LogicUnity/Lanes/AstraC/Tri3.lean:98:0: 'LogicUnity.Lanes.AstraC.no_strict_of_one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/Tri3.lean:99:0: 'LogicUnity.Lanes.AstraC.one_column_last_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/Tri3.lean:100:0: 'LogicUnity.Lanes.AstraC.positive_marker_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/Tri3.lean:101:0: 'LogicUnity.Lanes.AstraC.no_strict_of_diagonal_marker_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2982/2990] Replayed LogicUnity.Lanes.AstraC.BinaryPaths
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:167:0: 'LogicUnity.Lanes.AstraC.runA0' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:168:0: 'LogicUnity.Lanes.AstraC.runA1' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:169:0: 'LogicUnity.Lanes.AstraC.runA2' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:170:0: 'LogicUnity.Lanes.AstraC.runA3' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:171:0: 'LogicUnity.Lanes.AstraC.memA' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:172:0: 'LogicUnity.Lanes.AstraC.runB0' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:173:0: 'LogicUnity.Lanes.AstraC.runB1' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:174:0: 'LogicUnity.Lanes.AstraC.runB2' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:175:0: 'LogicUnity.Lanes.AstraC.runB3' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/BinaryPaths.lean:176:0: 'LogicUnity.Lanes.AstraC.memB' depends on axioms: [propext, Quot.sound]
+ℹ [2984/3019] Replayed LogicUnity.Lanes.AstraC2.DigitBalance
+info: LogicUnity/Lanes/AstraC2/DigitBalance.lean:89:0: 'LogicUnity.Lanes.AstraC2.digit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC2/DigitBalance.lean:90:0: 'LogicUnity.Lanes.AstraC2.digit_trace_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC2/DigitBalance.lean:91:0: 'LogicUnity.Lanes.AstraC2.digit_eq_of_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC2/DigitBalance.lean:92:0: 'LogicUnity.Lanes.AstraC2.digit_eq_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2985/3019] Replayed LogicUnity.Lanes.AstraC2.Components
+info: LogicUnity/Lanes/AstraC2/Components.lean:176:0: 'LogicUnity.Lanes.AstraC2.component_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC2/Components.lean:177:0: 'LogicUnity.Lanes.AstraC2.componentDigit_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC2/Components.lean:178:0: 'LogicUnity.Lanes.AstraC2.component_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2986/3019] Replayed LogicUnity.Lanes.AstraC.OrbitRecurrence
+info: LogicUnity/Lanes/AstraC/OrbitRecurrence.lean:154:0: 'LogicUnity.Lanes.AstraC.four_runs' does not depend on any axioms
+info: LogicUnity/Lanes/AstraC/OrbitRecurrence.lean:155:0: 'LogicUnity.Lanes.AstraC.path33mem' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/Lanes/AstraC/OrbitRecurrence.lean:156:0: 'LogicUnity.Lanes.AstraC.gap_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/OrbitRecurrence.lean:157:0: 'LogicUnity.Lanes.AstraC.dim3_no_strict_of_f_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/OrbitRecurrence.lean:158:0: 'LogicUnity.Lanes.AstraC.dim3_f_upper_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/OrbitRecurrence.lean:159:0: 'LogicUnity.Lanes.AstraC.dim3_upper_triangular_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2987/3019] Replayed LogicUnity.Lanes.AstraC.SuffixComparisons
+info: LogicUnity/Lanes/AstraC/SuffixComparisons.lean:95:0: 'LogicUnity.Lanes.AstraC.difference_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/SuffixComparisons.lean:96:0: 'LogicUnity.Lanes.AstraC.dim3_no_strict_of_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/SuffixComparisons.lean:97:0: 'LogicUnity.Lanes.AstraC.dim3_no_strict_of_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC/SuffixComparisons.lean:98:0: 'LogicUnity.Lanes.AstraC.dim3_strict_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2988/3019] Replayed LogicUnity.Lanes.AstraC2.Radix
+info: LogicUnity/Lanes/AstraC2/Radix.lean:117:0: 'LogicUnity.Lanes.AstraC2.radix_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC2/Radix.lean:118:0: 'LogicUnity.Lanes.AstraC2.ternary_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC2/Radix.lean:119:0: 'LogicUnity.Lanes.AstraC2.strict_digit_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2989/3019] Replayed LogicUnity.Lanes.AstraC3.Spectrum
+info: LogicUnity/Lanes/AstraC3/Spectrum.lean:183:0: 'LogicUnity.Lanes.AstraC3.weighted_power_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Spectrum.lean:184:0: 'LogicUnity.Lanes.AstraC3.compressed_f_trace_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Spectrum.lean:186:0: 'LogicUnity.Lanes.AstraC3.translation_unipotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2990/3019] Replayed LogicUnity.Lanes.AstraC3.Nilpotence
+info: LogicUnity/Lanes/AstraC3/Nilpotence.lean:255:0: 'LogicUnity.Lanes.AstraC3.regular_four_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Nilpotence.lean:256:0: 'LogicUnity.Lanes.AstraC3.lift_four_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2991/3019] Replayed LogicUnity.Lanes.AstraC3.StableRange
+info: LogicUnity/Lanes/AstraC3/StableRange.lean:300:0: 'LogicUnity.Lanes.AstraC3.endpoint_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2992/3019] Replayed LogicUnity.Lanes.AstraC3.BinaryRange
+info: LogicUnity/Lanes/AstraC3/BinaryRange.lean:133:0: 'LogicUnity.Lanes.AstraC3.ternary_filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/BinaryRange.lean:134:0: 'LogicUnity.Lanes.AstraC3.regular_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/BinaryRange.lean:135:0: 'LogicUnity.Lanes.AstraC3.regular_binary_on_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3019] Replayed LogicUnity.Lanes.AstraC3.RankBound
+info: LogicUnity/Lanes/AstraC3/RankBound.lean:106:0: 'LogicUnity.Lanes.AstraC3.rank_from_three_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3019] Replayed LogicUnity.Lanes.AstraC3.RankF
+info: LogicUnity/Lanes/AstraC3/RankF.lean:244:0: 'LogicUnity.Lanes.AstraC3.rank_three_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3019] Replayed LogicUnity.Lanes.AstraC3.RankT
+info: LogicUnity/Lanes/AstraC3/RankT.lean:276:0: 'LogicUnity.Lanes.AstraC3.rank_three_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3019] Replayed LogicUnity.Lanes.AstraC3.RankA
+info: LogicUnity/Lanes/AstraC3/RankA.lean:246:0: 'LogicUnity.Lanes.AstraC3.rank_three_d0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3019] Replayed LogicUnity.Lanes.AstraC3.RankB
+info: LogicUnity/Lanes/AstraC3/RankB.lean:280:0: 'LogicUnity.Lanes.AstraC3.rank_three_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3019] Replayed LogicUnity.Lanes.AstraC3.RankC
+info: LogicUnity/Lanes/AstraC3/RankC.lean:251:0: 'LogicUnity.Lanes.AstraC3.rank_three_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3004/3019] Replayed LogicUnity.TrackC.ProofsBitMoments
+info: LogicUnity/TrackC/ProofsBitMoments.lean:340:0: 'LogicUnity.TrackC.eval_binWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:341:0: 'LogicUnity.TrackC.value_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:342:0: 'LogicUnity.TrackC.moment_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:343:0: 'LogicUnity.TrackC.no_strict_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:344:0: 'LogicUnity.TrackC.prod_entry_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:345:0: 'LogicUnity.TrackC.triangular_bitDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3005/3019] Replayed LogicUnity.Lanes.AstraC3.BitDegree
+info: LogicUnity/Lanes/AstraC3/BitDegree.lean:117:0: 'LogicUnity.Lanes.AstraC3.regular_five_differences_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/BitDegree.lean:118:0: 'LogicUnity.Lanes.AstraC3.regular_bit_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3006/3019] Replayed LogicUnity.TrackC.ProofsBitMoments4
+info: LogicUnity/TrackC/ProofsBitMoments4.lean:1931:0: 'LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments4.lean:1932:0: 'LogicUnity.TrackC.Moments4.triangular_equal_binary_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3007/3019] Replayed LogicUnity.Lanes.AstraC3.Reduction
+info: LogicUnity/Lanes/AstraC3/Reduction.lean:52:0: 'LogicUnity.Lanes.AstraC3.no_strict_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Reduction.lean:53:0: 'LogicUnity.Lanes.AstraC3.strict_singular_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3008/3019] Replayed LogicUnity.Lanes.AstraC3.Rank
+info: LogicUnity/Lanes/AstraC3/Rank.lean:20:0: 'LogicUnity.Lanes.AstraC3.strict_rank_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3009/3019] Replayed LogicUnity.Lanes.AstraC3.RankRanges
+info: LogicUnity/Lanes/AstraC3/RankRanges.lean:100:0: 'LogicUnity.Lanes.AstraC3.equal_trit_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/RankRanges.lean:101:0: 'LogicUnity.Lanes.AstraC3.aligned_trit_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3010/3019] Replayed LogicUnity.Lanes.AstraC3.LocalBlocks
+warning: LogicUnity/Lanes/AstraC3/LocalBlocks.lean:109:14: Local variable 't' resembles constructor 'LogicUnity.TrackC.Sym.t' - write '.t' (with a dot) or 'LogicUnity.TrackC.Sym.t' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+info: LogicUnity/Lanes/AstraC3/LocalBlocks.lean:130:0: 'LogicUnity.Lanes.AstraC3.rank_localBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/LocalBlocks.lean:131:0: 'LogicUnity.Lanes.AstraC3.local_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/LocalBlocks.lean:132:0: 'LogicUnity.Lanes.AstraC3.local_trace_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3011/3019] Replayed LogicUnity.Lanes.AstraC3.Swap
+warning: LogicUnity/Lanes/AstraC3/Swap.lean:21:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: LogicUnity/Lanes/AstraC3/Swap.lean:89:0: 'LogicUnity.Lanes.AstraC3.change_binary_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Swap.lean:90:0: 'LogicUnity.Lanes.AstraC3.swap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3012/3019] Replayed LogicUnity.Lanes.AstraC3.Endpoints
+info: LogicUnity/Lanes/AstraC3/Endpoints.lean:38:0: 'LogicUnity.Lanes.AstraC3.no_strict_of_ternary_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Endpoints.lean:39:0: 'LogicUnity.Lanes.AstraC3.no_strict_of_two_ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3013/3019] Replayed LogicUnity.Lanes.AstraC3.EqualBinaryRanks
+info: LogicUnity/Lanes/AstraC3/EqualBinaryRanks.lean:61:0: 'LogicUnity.Lanes.AstraC3.endpoint_four_of_equal_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/EqualBinaryRanks.lean:62:0: 'LogicUnity.Lanes.AstraC3.no_strict_of_endpoint_equal_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3014/3019] Replayed LogicUnity.Lanes.AstraC3.MixedRanks
+info: LogicUnity/Lanes/AstraC3/MixedRanks.lean:131:0: 'LogicUnity.Lanes.AstraC3.four_of_binary_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/MixedRanks.lean:132:0: 'LogicUnity.Lanes.AstraC3.no_strict_of_mixed_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3015/3019] Replayed LogicUnity.Lanes.AstraC3.Quotient
+warning: LogicUnity/Lanes/AstraC3/Quotient.lean:36:28: This simp argument is unused:
+  Matrix.zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵E̵,̵M̵a̵t̵r̵i̵x̵.̵a̵d̵d̵_̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵d̵d̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵s̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵s̵m̵u̵l̵_̵m̵u̵l̵,̵←̵[̲E̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲d̲d̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲s̲m̲u̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲s̲m̲u̲l̲_̲m̲u̲l̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲←̲ Matrix.mul_assoc, qmq a̵c̵t̵,̵q̵m̵p̵ ̵a̵c̵t̵,̵p̵q̵,̵p̵p̵,̵M̵a̵t̵r̵i̵x̵.̵z̵e̵r̵o̵_̵m̵u̵l̵,̵s̵m̵u̵l̵_̵z̵e̵r̵o̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵s̵m̵u̵l̵_̵s̵m̵u̵l̵,̵m̵u̵l̵_̵c̵o̵m̵m̵a̲c̲t̲,̲ ̲q̲m̲p̲ ̲a̲c̲t̲,̲ ̲p̲q̲,̲ ̲p̲p̲,̲ ̲s̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲s̲m̲u̲l̲_̲s̲m̲u̲l̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲m̲u̲l̲_̲c̲o̲m̲m̲ s r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: LogicUnity/Lanes/AstraC3/Quotient.lean:100:0: 'LogicUnity.Lanes.AstraC3.quotient_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3016/3019] Replayed LogicUnity.Lanes.AstraC3.Middle
+info: LogicUnity/Lanes/AstraC3/Middle.lean:80:0: 'LogicUnity.Lanes.AstraC3.middle_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC3/Middle.lean:81:0: 'LogicUnity.Lanes.AstraC3.no_strict_of_middle_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3017/3019] Replayed LogicUnity.Lanes.AstraC3.Residual
+info: LogicUnity/Lanes/AstraC3/Residual.lean:63:0: 'LogicUnity.Lanes.AstraC3.strict_rank_signatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [3018/3019] Building LogicUnity.Lanes.AstraC3.LocalLift (18s)
+trace: .> LEAN_PATH=/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean /home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lean /home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/Lanes/AstraC3/LocalLift.lean -o /home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean/LogicUnity/Lanes/AstraC3/LocalLift.olean -i /home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean/LogicUnity/Lanes/AstraC3/LocalLift.ilean -c /home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/ir/LogicUnity/Lanes/AstraC3/LocalLift.c --setup /home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/ir/LogicUnity/Lanes/AstraC3/LocalLift.setup.json --json
+error: LogicUnity/Lanes/AstraC3/LocalLift.lean:71:62: Unknown identifier `o`
+error: LogicUnity/Lanes/AstraC3/LocalLift.lean:71:79: Unknown identifier `o`
+warning: LogicUnity/Lanes/AstraC3/LocalLift.lean:72:12: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵v̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵n̵e̵]̵[̲v̲,̲ ̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: LogicUnity/Lanes/AstraC3/LocalLift.lean:84:0: 'LogicUnity.Lanes.AstraC3.four_of_local' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- LogicUnity.Lanes.AstraC3.LocalLift
+error: build failed

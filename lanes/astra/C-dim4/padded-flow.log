@@ -1,0 +1,20 @@
+params 3 1 3 3 edges 356 rows 204 nnz 2661 all-rule 15
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 103
+exact matrix (138, 103)
+verified, maximum weight 3338354883750613448914920
+params 4 1 4 3 edges 1476 rows 420 nnz 12166 all-rule 65
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 229
+exact matrix (258, 229)
+verified, maximum weight 4149185464540738170892058939163689605268394730511756112614740215703357614816829404485208284160
+params 4 2 3 3 edges 2130 rows 684 nnz 17641 all-rule 101
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 345
+exact matrix (388, 345)
+verified, maximum weight 807817070241544556749375073273395394644595815488997815372095247057748180397573758600106542182423856988853600
+params 3 1 2 2 edges 164 rows 87 nnz 1032 all-rule 9
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 51
+exact matrix (62, 51)
+verified, maximum weight 9360

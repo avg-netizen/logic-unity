@@ -1,0 +1,32 @@
+params 1 3 2 0 edges 365 rows 243 nnz 1154 all-rule 18
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 2 3 2 0 edges 219 rows 99 nnz 701 all-rule 47
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 2 2 2 1 edges 243 rows 162 nnz 1128 all-rule 10
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 2 2 3 1 edges 531 rows 306 nnz 2432 all-rule 24
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 131
+exact matrix (155, 131)
+verified, maximum weight 2529138
+params 2 1 2 2 edges 81 rows 75 nnz 455 all-rule 5
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 3 1 2 2 edges 164 rows 87 nnz 1032 all-rule 9
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 51
+exact matrix (62, 51)
+verified, maximum weight 9360
+params 3 3 3 2 edges 3200 rows 1431 nnz 20199 all-rule 159
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+support 542
+exact matrix (687, 542)
+Traceback (most recent call last):
+  File "/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-dim4/padded_flow.py", line 88, in <module>
+    a=ap.parse_args();run(a.k,a.h,a.j,a.d,a.seconds,a.depth,a.method,a.exact,a.pads)
+                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-dim4/padded_flow.py", line 71, in run
+    assert dim==1,dim
+           ^^^^^^
+AssertionError: 0
+params 4 3 2 3 edges 2953 rows 1188 nnz 24747 all-rule 184
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)

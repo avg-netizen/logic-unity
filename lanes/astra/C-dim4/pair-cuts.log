@@ -1,0 +1,11 @@
+patterns 16
+best 1 prefixes 7 13 31
+best 2 prefixes 7 25 79
+patterns 29
+best 1 prefixes 8 14 26
+best 2 prefixes 8 14 50
+patterns 9
+best 1 prefixes 9 15 21
+patterns 10
+best 1 prefixes 10 16 40
+best 2 prefixes 10 40 94

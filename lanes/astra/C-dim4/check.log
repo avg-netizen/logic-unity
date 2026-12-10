@@ -1,0 +1,62 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+Commute.add_pow.{u_1} {R : Type u_1} [Semiring R] {x y : R} (h : Commute x y) (n : ℕ) :
+  (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * ↑(n.choose m)
+Commute.add_pow'.{u_1} {R : Type u_1} [Semiring R] {x y : R} (h : Commute x y) (n : ℕ) :
+  (x + y) ^ n = ∑ m ∈ Finset.antidiagonal n, n.choose m.1 • (x ^ m.1 * y ^ m.2)
+Nat.cast_smul_eq_nsmul.{u_1, u_3} (R : Type u_1) {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] (n : ℕ)
+  (b : M) : ↑n • b = n • b
+Matrix.smul_mulVec.{v, u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {R : Type u_7} {α : Type v}
+  [NonUnitalNonAssocSemiring α] [Fintype n] [DistribSMul R α] [IsScalarTower R α α] (b : R) (M : Matrix m n α)
+  (v : n → α) : (b • M) *ᵥ v = b • M *ᵥ v
+Matrix.sum_mulVec.{u_2, u_3, u_11, u_14} {m : Type u_2} {n : Type u_3} {α : Type u_11} {ι : Type u_14}
+  [NonUnitalNonAssocSemiring α] [Fintype n] (s : Finset ι) (x : ι → Matrix m n α) (y : n → α) :
+  (∑ i ∈ s, x i) *ᵥ y = ∑ i ∈ s, x i *ᵥ y
+Matrix.mulVec_sum.{u_2, u_3, u_11, u_14} {m : Type u_2} {n : Type u_3} {α : Type u_11} {ι : Type u_14}
+  [NonUnitalNonAssocSemiring α] [Fintype n] (x : Matrix m n α) (s : Finset ι) (y : ι → n → α) :
+  x *ᵥ ∑ i ∈ s, y i = ∑ i ∈ s, x *ᵥ y i
+Matrix.toLin'_pow.{u_1, u_5} {R : Type u_1} [CommSemiring R] {n : Type u_5} [DecidableEq n] [Fintype n]
+  (M : Matrix n n R) (k : ℕ) : toLin' (M ^ k) = toLin' M ^ k
+Matrix.toLin'_apply.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [DecidableEq n]
+  [Fintype n] (M : Matrix m n R) (v : n → R) : (toLin' M) v = M *ᵥ v
+Module.End.pow_restrict.{u_1, u_5} {R : Type u_1} {M : Type u_5} [Semiring R] [AddCommMonoid M] [Module R M]
+  {f' : M →ₗ[R] M} {p : Submodule R M} (n : ℕ) (h : ∀ x ∈ p, f' x ∈ p) (h' : ∀ x ∈ p, (f' ^ n) x ∈ p := ⋯) :
+  f'.restrict h ^ n = (f' ^ n).restrict h'
+Module.End.pow_apply.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  (f : Module.End R M) (n : ℕ) (m : M) : (f ^ n) m = (⇑f)^[n] m
+Module.End.ker_pow_le_ker_pow_finrank.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (f : Module.End K V) (m : ℕ) : LinearMap.ker (f ^ m) ≤ LinearMap.ker (f ^ Module.finrank K V)
+Nat.choose_eq_zero_of_lt {n k : ℕ} : n < k → n.choose k = 0
+Finset.sum_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  (h : s₁ ⊆ s₂) (hf : ∀ x ∈ s₂, x ∉ s₁ → f x = 0) : ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+Finset.sum_subset_zero_on_sdiff.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M]
+  {f g : ι → M} [DecidableEq ι] (h : s₁ ⊆ s₂) (hg : ∀ x ∈ s₂ \ s₁, g x = 0) (hfg : ∀ x ∈ s₁, f x = g x) :
+  ∑ i ∈ s₁, f i = ∑ i ∈ s₂, g i
+Finset.sum_range_add.{u_4} {M : Type u_4} [AddCommMonoid M] (f : ℕ → M) (n m : ℕ) :
+  ∑ x ∈ Finset.range (n + m), f x = ∑ x ∈ Finset.range n, f x + ∑ x ∈ Finset.range m, f (n + x)
+List.sum_toFinset.{u_1, u_5} {ι : Type u_1} {M : Type u_5} [DecidableEq ι] [AddCommMonoid M] (f : ι → M) {l : List ι}
+  (_hl : l.Nodup) : l.toFinset.sum f = (List.map f l).sum
+List.sum_ofFn.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} {f : Fin n → M} : (List.ofFn f).sum = ∑ i, f i
+../lanes/astra/C-dim4/check.lean:20:7: error(lean.unknownIdentifier): Unknown constant `List.sum_finRange`
+../lanes/astra/C-dim4/check.lean:21:7: error(lean.unknownIdentifier): Unknown constant `List.sum_map_toFinset`
+../lanes/astra/C-dim4/check.lean:22:7: error(lean.unknownIdentifier): Unknown constant `List.sum_map_range`
+List.sum_map_hom.{u_1, u_4, u_5, u_8} {ι : Type u_1} {M : Type u_4} {N : Type u_5} [AddMonoid M] [AddMonoid N]
+  (L : List ι) (f : ι → M) {G : Type u_8} [FunLike G M N] [AddMonoidHomClass G M N] (g : G) :
+  (List.map (⇑g ∘ f) L).sum = g (List.map f L).sum
+../lanes/astra/C-dim4/check.lean:24:7: error(lean.unknownIdentifier): Unknown constant `List.range_eq_finRange_map`
+../lanes/astra/C-dim4/check.lean:25:7: error(lean.unknownIdentifier): Unknown constant `List.sum_range`
+../lanes/astra/C-dim4/check.lean:26:7: error(lean.unknownIdentifier): Unknown constant `Matrix.list_prod_mulVec`
+Matrix.mulVecLin_apply.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [Fintype n]
+  (M : Matrix m n R) (v : n → R) : M.mulVecLin v = M *ᵥ v
+Matrix.vecMul_smul.{v, u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {R : Type u_7} {α : Type v}
+  [NonUnitalNonAssocSemiring α] [Fintype m] [DistribSMul R α] [SMulCommClass R α α] (v : m → α) (b : R)
+  (M : Matrix m n α) : v ᵥ* (b • M) = b • v ᵥ* M
+Matrix.dotProduct_mulVec.{u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {R : Type u_7} [Fintype n] [Fintype m]
+  [NonUnitalSemiring R] (v : m → R) (A : Matrix m n R) (w : n → R) : v ⬝ᵥ A *ᵥ w = v ᵥ* A ⬝ᵥ w

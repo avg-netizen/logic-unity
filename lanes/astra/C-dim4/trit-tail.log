@@ -1,0 +1,8 @@
+params 5 1 4 right edges 459 moments 568 nz 11929 strong 45
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 6 1 4 right edges 1389 moments 1288 nz 59454 strong 144
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 7 1 4 right edges 4172 moments 2584 nz 280309 strong 435
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 7 1 4 left edges 4172 moments 2817 nz 300638 strong 433
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)

@@ -192,6 +192,10 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K54** — KERNEL-CHECKED, 2026-12-10 (C-R20 note; main thread). `raw_sigma_rows n`:
+n + 1 two-copy markers in one unit with a closing leaf have rank exactly σ_n (least fixed
+point of fam(n+1)).
+
 **LU-A-K53** — KERNEL-CHECKED, 2026-12-10 (A-R43 addendum; Opus lane
 `lanes/opus/A-relblock`). Shifted leaves are neither successors nor limits
 (`shifted_leaf_case`) — the obstruction to a relative `rank_childBlock`; `S7_rank` (an
@@ -1089,6 +1093,13 @@ state that receives nothing or sends nothing. Generalizes LU-C-T10.
 dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1);
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
+
+**LU-C-T33** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R20; Astra lane
+`lanes/astra/C-dim4`). `dim4_no_strict_iff_residual`: general real dimension 4 is
+equivalent to the residual family (`strict_dim4_residual`): seven rank signatures, B
+singular; with exact leading equations only 3,3,3,3,3 with rank(FC) = 2 or rank(TA) = 2;
+`no_strict_of_regular` (via `no_strict_of_bitDegree4`). REFUTED (exact): the matrix degree
+bound (T − F)⁴ = 0 in the all-rank-three family.
 
 **LU-C-T32** — KERNEL-CHECKED, 2026-12-10 (C-R19 §8; Opus lane `lanes/opus/C-row0`).
 `throughTop_pair`, `kindB_et_ge_e1/e2`, `tR_t2_row0_of_le`, `l0_row0_of_le`,

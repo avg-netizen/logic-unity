@@ -1,0 +1,8 @@
+params 6 3 3 right edges 7221 moments 3816 nz 265442 strong 391
+Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+params 7 2 3 right edges 10004 moments 4621 nz 531903 strong 680
+Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+params 8 1 3 right edges 12207 moments 8049 nz 900169 strong 994
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 8 1 4 right edges 12207 moments 4712 nz 1260445 strong 994
+Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)

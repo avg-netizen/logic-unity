@@ -1,0 +1,8 @@
+params 3 4 3 3 edges 67 rows 60 nnz 449 all-rule 0
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 3 4 3 3 edges 396 rows 272 nnz 2821 all-rule 111
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 3 3 2 3 edges 1472 rows 972 nnz 11162 all-rule 88
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+params 3 4 2 3 edges 4438 rows 2916 nnz 33757 all-rule 287
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
