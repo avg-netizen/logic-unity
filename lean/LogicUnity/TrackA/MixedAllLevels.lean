@@ -68,6 +68,40 @@ theorem raw_mixed_level (d : ℕ) (es : List ℕ) (hl : IsSuccLimit (shapeOrd es
     exact fp
   rwa [eps, eps] at h
 
+/-- The high part, then `x` bare markers, then a leaf limit row. -/
+def closedRowsD (d : ℕ) (es : List ℕ) (x : ℕ) : Pat :=
+  (atUnit .nil .nil (.node (markerSeq 0 x (highMarkersD d es .nil)) .nil)).rows
+
+/-- Successor (non-limit) high part: rank `veblenWith (Lv (Sd d) (ω^·) τ) (1 + x) 0`. -/
+theorem raw_mixed_level_succ (d : ℕ) (es : List ℕ) (hn : ¬ IsSuccLimit (shapeOrd es)) (x : ℕ) :
+    HasRankRaw (closedRowsD d es x)
+      (veblenWith (Lv (Sd d) (scale 0) (shapeOrd es)) (1 + x) 0) := by
+  have C := calibrationG (good_all d) (calibrates 0) (shapeOrd es)
+  have c : Calibrates (Lv (Sd d) (scale 0) (shapeOrd es)) (it (B (d + 1)) (shapeOrd es) (action 0)) := by
+    have := C.1; unfold wrkG at this; rwa [if_neg hn] at this
+  have hr := (atUnit .nil .nil (.node (markerSeq 0 x (highMarkersD d es .nil)) .nil)).rank
+  rw [atUnit_val] at hr
+  change HasRankRaw (closedRowsD d es x)
+    ((0 : Ordinal.{0}) + ω ^ ω ^ (Hier ((markerSeq 0 x (highMarkersD d es .nil)).eval.op)
+      (ω ^ (0 : Ordinal.{0})) 0)) at hr
+  rw [zero_add, markerSeq_op, highD_op, opow_zero, B_zero_iter] at hr
+  change HasRankRaw (closedRowsD d es x)
+    (ω ^ ω ^ (Hier (MH (it (B (d + 1)) (shapeOrd es) (action 0)) x) 1 0)) at hr
+  have hv : Hier (MH (it (B (d + 1)) (shapeOrd es) (action 0)) x) 1 0 =
+      veblenWith (Lv (Sd d) (scale 0) (shapeOrd es)) (1 + x) 0 := by
+    have hl : ¬ IsSuccLimit (x : Ordinal.{0}) := not_isSuccLimit_natCast x
+    exact least_point c.normal c.positive (one_add_ne_zero _)
+      ((Relative.relative_main c.normal c.expansive c.epsilon c.nextFixed _).1 hl 0)
+  rw [hv] at hr
+  have hpos : (0 : Ordinal.{0}) < 1 + x := pos_iff_ne_zero.2 (one_add_ne_zero _)
+  have eps : ω ^ veblenWith (Lv (Sd d) (scale 0) (shapeOrd es)) (1 + x) 0 =
+      veblenWith (Lv (Sd d) (scale 0) (shapeOrd es)) (1 + x) 0 := by
+    apply c.epsilon
+    have H := veblenWith_veblenWith_of_lt c.normal hpos (0 : Ordinal.{0})
+    rwa [veblenWith_zero] at H
+  rwa [eps, eps] at hr
+
 end LogicUnity.TrackA
 
 #print axioms LogicUnity.TrackA.raw_mixed_level
+#print axioms LogicUnity.TrackA.raw_mixed_level_succ

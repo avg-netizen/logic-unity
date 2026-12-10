@@ -196,7 +196,7 @@ half; that ω^ω ≤₁ ω^ω + 1 is open).
 Bounded reach below φ(ω^ω,0) (`reach_bounded_below`, `clean_veblen_omega_opow_omega`);
 two-block atom preservation for =, ≤, <, ≤₁ (`two_block_row_iff`).
 
-**LU-A-K62** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.raw_mixed_level d es`: markers
+**LU-A-K62** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.raw_mixed_level d es` (and `raw_mixed_level_succ`, a-tail x: veblenWith (Lv (Sd d) (ω^·) τ) (1+x) 0): markers
 with d + 1 pending copies and e leaves, one per exponent, have rank Lv (Sd d) (ω^·) τ 0
 (τ = shapeOrd es a limit) — the mixed-top translation at every nesting level.
 
