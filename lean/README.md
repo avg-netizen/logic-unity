@@ -526,3 +526,26 @@ marker; any rank for p_BO or p_init; a three-place Veblen function.
 
 Not formalized: any certificate for d ≥ 4 (none is known); the statement with different
 prefixes (d + 2 terms); the spectral remark for general real dimension 3.
+
+## Track A status (round A-R36, 2026-12-10): the single-arc translation
+
+`TrackA/BridgeArc.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `leavesK`, `markersOf`, `shapeOrd`, `arcTerm`, `arcTermSucc` | one marker with e leaf children per exponent; the ordinal ω^e₁ + ω^e₂ + … |
+| `op_markersOf` | the operator of the markers of es is `MH (op4 l) (shapeOrd es)` |
+| `bridge_limit` | `IsSuccLimit (shapeOrd es) → HasRankRaw (pat4 (place4 (arcTerm es))) (veblen (shapeOrd es) 0)` |
+| `bridge_succ` | `¬ IsSuccLimit (shapeOrd es) → HasRankRaw (pat4 (place4 (arcTermSucc es))) (veblen (1 + shapeOrd es) 0)` |
+| `bridge_append_pos`, `bridge_append_zero`, `bridge_nil` | the cases by the last exponent |
+
+`TrackA/BridgeGadget.lean` (uses `Lanes/AstraA/Pending.lean`, `Relative.lean`):
+
+| Lean name | Statement |
+|---|---|
+| `markersOf5`, `gadgetTerm`, `gadgetTermSucc` | n bare pending markers, then ordinary markers of exponents es (then a limit row) |
+| `bridge_gadget_succ` | `¬ IsSuccLimit (shapeOrd es) → HasRankRaw (pat5 (place5 (gadgetTermSucc n es))) (veblenWith (scale n) (1 + shapeOrd es) 0)` |
+| `bridge_gadget_limit` | `IsSuccLimit (shapeOrd es) → HasRankRaw (pat5 (place5 (gadgetTerm n es))) (veblenWith (scale n) (shapeOrd es) 0)` |
+| `bridge_gadget_zero`, `bridge_gadget_gamma0` | n pending markers and a limit row: `veblenWith (scale n) 1 0`; `Γ₀` for n = 1 |
+
+Not formalized: the reflection side (patterns of resemblance and their ordinals).

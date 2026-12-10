@@ -175,6 +175,57 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-Q14** — QUESTION, 2026-12-10 (A-R36). Beyond the gadget family: tops that mix
+b-summands with further indecomposables (oracle: ϑ(Ω²·ω²), ϑ(Ω³), …; application side
+past Λ, no theorem); one reflection-side rule covering both arcs; a proof from Wilken's
+assignment.
+
+**LU-A-E12** — EXECUTED with the oracle, 2026-12-10 (A-R36). Above the Γ₀ gadget
+(b ≤₁ b + a), a ≤₁ top = b·m + a·j: the ordinal of a is ϑ(ϑ₁(Ω₁)·m + Ω₁·x), x = j − 1 for
+m = 1, x = j for m ≥ 2; 14 patterns, m + j ≤ 5 (`results/poral_gadget.json`); the
+translated rows are the rows of the Lean terms.
+
+**LU-A-K35** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R36). *Ranks of
+the translated gadget family* (`TrackA/BridgeGadget.lean`): n bare pending markers,
+ordinary markers of exponents es, and a limit row have rank
+veblenWith f_n (1 + ξ) 0 for ξ = shapeOrd es not a limit (`bridge_gadget_succ`); for a
+limit ξ, without the limit row, veblenWith f_n ξ 0 (`bridge_gadget_limit`); n = 1,
+es = [] gives Γ₀ (`bridge_gadget_gamma0`). f_n = `scale n` of LU-A-K30.
+
+**LU-A-D23** — DEFINITION, 2026-12-10 (A-R36). *Translation of the gadget family*:
+top = b·m + a·j above G ↦ m bare pending markers, x bare transfer rows (x as in
+LU-A-E12), a limit row. Together with LU-A-D22: b-summands ↦ pending markers,
+a-summands ↦ bare markers, further indecomposables ↦ markers with children.
+
+**LU-A-C13** — CONJECTURE, 2026-12-10 (A-R36). For every single-arc additive pattern of
+resemblance the ordinal of a is ϑ(Ω·(−1+τ)), τ the shape of the node reached. EXECUTED:
+all 111 verified single-arc patterns with at most six nodes (69 shapes). *Falsifier:* a
+verified single-arc pattern with another value.
+
+**LU-A-E11** — EXECUTED, 2026-12-10 (A-R36). Both sides of the translation on 69 shapes:
+oracle ordinal ϑ(Ω₁·ξ) against rows of rank φ(ξ, 0) (`results/bridge_arc.json`); the
+rows are the rows of the Lean terms (68 shapes); E(m) on the rows is the translated
+fundamental sequence (117 instances).
+
+**LU-A-K34** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R36). *Ranks of
+the translated single-arc patterns, from the literal rows* (`TrackA/BridgeArc.lean`):
+for every list of exponents es with ordinal ξ = ω^e₁ + ω^e₂ + …, the rows "unit at an
+empty node, one transfer row with e leaf children per exponent" have rank φ(ξ, 0) if ξ
+is a limit (`bridge_limit`), and with one more limit row rank φ(1 + ξ, 0) otherwise
+(`bridge_succ`).
+
+**LU-A-D22** — DEFINITION, 2026-12-10 (A-R36). *Single-arc patterns and their
+translation.* 0 < a < e₁ < … < e_r ≤ top, one arc a ≤₁ top; shape τ of top (a ↦ 1,
+e_j ↦ ω^j); level ξ = −1 + τ; Φ: one transfer row with e leaf children per summand ω^e
+of the level (for a finite shape k: k − 2 bare transfer rows), closed by a limit row
+when the level is not a limit.
+
+**LU-A-C7, status 2026-12-10 (A-R36):** on the single-arc fragment the match is a map
+with a theorem on the application side (LU-A-D22, K34) and an executed formula on the
+reflection side (LU-A-C13); the rungs ε₀, φ(2,0), φ(ω,0) are instances. Γ₀ and the
+ordinals ϑ(Ω²·m + Ω·x) are covered by the translation of the gadget family (LU-A-D23,
+K35, E12); Λ is its limit case m → ω.
+
 **LU-A-C7, status 2026-12-10 (A-R35):** a fifth matched rung, Λ. Reflection side: the
 Γ₀ pattern G (a <₁ c, b <₁ c, c = b + a) with a further indecomposable d, a <₁ d (five
 nodes) notates ϑ(ϑ₁(Ω₁ + 1)), read ϑ(Ω²·ω); application side: Λ = sup_k φ(k,0,0) in

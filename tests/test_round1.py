@@ -1039,3 +1039,35 @@ def test_recorded_alternation_searches():
             assert m["searches cut off"] == 0 or (name.endswith("full.json") and m["u"] not in ("f", "t"))
             assert sol["alternating, 4 levels"] == ([0] if (m["p"], m["u"]) == ("", "f") else [])
 
+
+# ---- Round 36, Track A -----------------------------------------------------------------
+def test_single_arc_translation():
+    import json, shutil, subprocess
+    import bridge_arc as BA
+    f = BA.facts()
+    assert f["shapes"] == 68 and not f["failures"]
+    assert f["rows are the rows of the Lean term"] == f["executed valuation is phi(level, 0)"] == 68
+    o = BA.oracle_facts()
+    assert o["oracle patterns compared"] == 111 and o["oracle differences"] == 0
+    assert o["shapes"] == 69 and not o["mismatches"]
+    by = {tuple(r["shape"]): r for r in o["table"]}
+    assert by[(0, 0)]["oracle"] == "ϑ(Ω₁)" and by[(0, 0)]["rank"] == "e_(0)" and by[(0, 0)]["rows"] == 6
+    assert by[(1,)]["oracle"] == "ϑ(ϑ₁(1))" and by[(1,)]["rank"] == "phi(w,0)"
+    assert by[(1, 0)]["rank"] == "phi(w + 1,0)" and by[(2,)]["rank"] == "phi(w^(2),0)"
+    assert BA.translate([0, 0, 0]) == ([0], True, [0, 0]) and BA.translate([2, 1]) == ([2, 1], False, [2, 1])
+    # E(m) on the rows is the translated fundamental sequence
+    import blp as B, level4 as L4
+    for es, e, m in (([], 0, 2), ([1], 1, 1), ([2, 0], 2, 2)):
+        assert B.E(L4.to_blp(BA.rows(es + [e + 1], False)), m) == L4.to_blp(BA.rows(es + [e] * 2 ** m, False))
+    g = BA.gadget_facts()
+    assert g["patterns"] == 14 and not g["mismatches"]
+    assert BA.gadget_rows(1, []) == (("N", 0), ("N", 3), ("C", 3, 4), ("T", 3, 4, 5), ("K", 3, 4, 5, 6), ("N", 5))
+    assert BA.gadget_translate(1, 1) == (1, 0) and BA.gadget_translate(2, 1) == (2, 1)
+    res = os.path.join(ROOT, "tracks", "A-reflection-algebra", "results", "poral_single_arc.json")
+    web = os.path.join(ROOT, "..", "inverse", "samuel-allen-alexander", "poralUI", "web", "engine.js")
+    if shutil.which("node") and os.path.exists(web):
+        out = subprocess.run(["node", os.path.join(ROOT, "tracks", "A-reflection-algebra", "code",
+                                                   "poral_single_arc.mjs"), "6"],
+                             capture_output=True, text=True, check=True).stdout
+        assert json.loads(out) == json.load(open(res))
+

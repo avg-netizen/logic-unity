@@ -477,3 +477,18 @@ sides part at this point: one more summand on the reflection side (c = b + a + a
 to the large Veblen ordinal, and nothing on the application side is known between Λ and
 Qi's announced ψ(Ω_ω) for p_BO. Γ₁, which the application side reaches with two copies
 of the Γ₀ unit, has no pattern of resemblance with six nodes or fewer.
+
+**B5, addendum 2026-12-10 (A-R36).** First translation between the two sides. For
+additive patterns of resemblance with a single arc a ≤₁ top, the shape τ of top
+(a ↦ 1, the j-th indecomposable above a ↦ ω^j) determines rows — one transfer row with e
+leaf children per summand ω^e of −1+τ — whose rank is φ(−1+τ, 0), kernel-checked from
+the literal rows for every shape; the oracle's ordinal of a is ϑ(Ω·(−1+τ)) on all 111
+such patterns with at most six nodes. Dictionary: an indecomposable summand of the node
+reached ↔ a transfer row with its children; "e_j is approximated by e_{j−1}·n" ↔ E(m)
+doubling a transfer row with one child fewer. The bridge on this fragment therefore
+rests on one identification of notations (ϑ(Ω·ξ) = φ(ξ,0)), not on pattern-by-pattern
+coincidence. The second arc is covered in its first family: above the Γ₀ gadget, a
+summand b of the node reached ↔ a pending marker (a transfer row with its pending copy);
+top = b·m + a·j ↔ rows of rank veblenWith f_m (1 + x) 0 (kernel-checked), against
+ϑ(Ω²·m + Ω·x) from the oracle (14 patterns). So "ω becomes Ω under a second arc" on the
+reflection side is "a marker gets a pending copy" on the application side.

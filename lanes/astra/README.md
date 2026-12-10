@@ -28,3 +28,13 @@ Both lanes finished (one run each) and were reviewed and integrated:
 C-triangular → `tracks/C-collatz/notes/C-R14.md`; A-pending →
 `tracks/A-reflection-algebra/notes/A-R34.md`. The Lean files stay under
 `lean/LogicUnity/Lanes/` and are imported by `lean/LogicUnity.lean`.
+
+## Second pair (opened 2026-12-10, round C0051)
+
+| lane | problem | brief | output |
+|---|---|---|---|
+| A-beyond | ranks strictly past Λ: LU-A-C12 (several pending copies under one marker), the pattern with a child of the pending copy, scoped terms, p_BO | `A-beyond/BRIEF.md` | `A-beyond/REPORT.md`, `lean/LogicUnity/Lanes/AstraA2/` |
+| C-residual | general real dimension 3 in the residual region (LU-C-Q5′): other letters, structure of the oscillating block, or a counterexample | `C-residual/BRIEF.md` | `C-residual/REPORT.md`, `lean/LogicUnity/Lanes/AstraC2/` |
+
+Authorization: `supervisor/BRIEF.md` item 1 (Codex collaboration authorized, 05:08 CST).
+Same integration rule as above.

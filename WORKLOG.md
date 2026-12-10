@@ -1181,3 +1181,31 @@ operations; the statement with different prefixes in Lean; no Codex lane was ope
 this round.
 
 Lean: `cd lean && lake build` passes (3100 jobs). Checks: `pytest -q tests`.
+
+## 2026-12-10 — continuation C0051: Track A round 36 (translation), two Astra lanes opened
+
+Steering of 07:04 read. On Codex: the round prompt still says "no Codex", but
+`supervisor/BRIEF.md` item 1 authorizes Codex collaboration and the uncommitted
+`supervisor/supervise.py` has the prompt changed to "Codex collaboration allowed"; the
+steering names two lane targets. Opened `lanes/astra/A-beyond` (ranks past Λ) and
+`lanes/astra/C-residual` (general real dimension 3, residual region), Codex
+`gpt-6.2-astra` xhigh, one run each, in the background. Their output is not in this
+round's results.
+
+**Track A (A-R36), own work: steering Target A2.** A translation from additive patterns
+of resemblance to rows on two families, with the application side proved for every
+member. Single arc: shape τ of the node reached ↦ one transfer row with e leaf children
+per summand ω^e of −1+τ; rank φ(−1+τ, 0) (`TrackA/BridgeArc.lean`: `bridge_limit`,
+`bridge_succ`); oracle ϑ(Ω·(−1+τ)) on all 111 single-arc patterns with at most six
+nodes (`code/poral_single_arc.mjs`). Above the Γ₀ gadget: top = b·m + a·j ↦ m pending
+markers, x bare markers, limit row; rank veblenWith f_m (1 + x) 0
+(`TrackA/BridgeGadget.lean`: `bridge_gadget_succ`, `bridge_gadget_limit`,
+`bridge_gadget_gamma0`, on the lane's `calibrates` and `relative_main`); oracle
+ϑ(Ω²·m + Ω·x) on 14 patterns (`code/poral_gadget.mjs`). `code/bridge_arc.py` checks that
+the described rows are the rows of the Lean terms. Filed LU-A-D22, D23, K34, K35, E11,
+E12, C13, Q14; status line on LU-A-C7; B5 addendum.
+
+Not done: the reflection-side formulas are executed, not proved (Wilken's assignment
+unread); tops mixing b with further indecomposables; Track C this round is the lane only.
+
+Lean: `cd lean && lake build` passes (3102 jobs). Checks: `pytest -q tests` — 76 passed.
