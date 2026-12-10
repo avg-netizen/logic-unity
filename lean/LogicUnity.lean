@@ -237,3 +237,5 @@ import LogicUnity.Lanes.AstraC3.Result
 import LogicUnity.TrackA.SigmaRows
 import LogicUnity.TrackA.SigmaGadget
 import LogicUnity.TrackA.GadgetAllLevels
+import LogicUnity.Lanes.OpusA8.BridgeOmegaAddReduce
+import LogicUnity.Lanes.OpusA8.ReachEpsBelow

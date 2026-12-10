@@ -192,6 +192,10 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K57** — KERNEL-CHECKED, 2026-12-10 (A-R44 addendum; Opus lane `lanes/opus/A-upper3`).
+`bridge_omega_add_exact_of_reach` (the shape b + a·(m+1) reduced to one reach, C5);
+`veblen_omega_two_le_of_reach_eps` (below φ(ω·2,0) no point reaches an ε-number above it).
+
 **LU-A-K56** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.raw_gadget_level d k x`: k
 markers with d + 1 pending copies, x bare markers, a leaf: rank
 veblenWith ((Sd d)^[k] (ω^·)) (1 + x) 0, every d — the gadget family at every nesting

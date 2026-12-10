@@ -650,3 +650,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `Lanes/AstraC3/` (Astra lane `lanes/astra/C-dim4`; aggregate `Result.lean`): `dim4_no_strict_iff_residual`, `strict_dim4_residual`, `strict_seven_signatures`, `strict_exact_rank_two`, `no_strict_of_regular`, `translation_unipotent`. `TrackA/SigmaRows.lean`: `raw_sigma_rows`.
 `TrackA/SigmaGadget.lean`: `raw_gadget2` (k two-copy markers, x bare markers, a leaf: rank veblenWith (fam k) (1+x) 0).
 `TrackA/GadgetAllLevels.lean`: `cal_level`, `raw_gadget_level` (the gadget family at every level).
+`Lanes/OpusA8/` (Opus lane `lanes/opus/A-upper3`): `bridge_omega_add_exact_of_reach`, `veblen_omega_two_le_of_reach_eps`, `principal_above_veblen`.

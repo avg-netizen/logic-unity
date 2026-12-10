@@ -1,0 +1,82 @@
+Lane OpusA8 / A-upper3 — report (2026-12-10, ~15:37 CST)
+
+Track A, reflection side, single-arc shape b + a·(m+1) (b additively principal, b > a).
+Short lane. Results: (i) PROVED reduction of the exact two-sided theorem for b + a·(m+1) to
+the single reach a ≤₁ a·ω + a·(m+1), a = φ(ω+m+1,0); (ii) PROVED the obstruction lemma that
+replaces OpusA5's not_row_principal above φ(ω,0): below φ(ω·2,0) no point ≤₁-reaches an
+ε-number above it. The upper-half reach itself is NOT proved (CONJECTURE C5).
+
+Lean: lean/LogicUnity/Lanes/OpusA8/ (namespace LogicUnity.Lanes.OpusA8), 2 files.
+Check: cd lean && lake build LogicUnity.Lanes.OpusA8.BridgeOmegaAddReduce
+  LogicUnity.Lanes.OpusA8.ReachEpsBelow   -> "Build completed successfully".
+All 7 #print axioms lines: exactly [propext, Classical.choice, Quot.sound]. grep: no sorry,
+native_decide or axiom in OpusA8/. Imports (read-only): Lanes.OpusA.{BridgeReflect,ReachOmega,
+ReachEps}, Lanes.OpusA5.ReachPrincipalTop.
+
+== PROVED ==
+
+Notation: hR : presents allowed true R, h1 : allowed 1; φ = veblen; Ord = Ordinal.{0}.
+None of the results below needs hal (rows ≤ 1): they hold for every `allowed` with allowed 1.
+
+-- BridgeOmegaAddReduce.lean
+* omega_opow_veblen_pos : 0 < o → ω^φ(o,0) = φ(o,0)
+* principal_above_veblen : 0 < o →
+    φ(o,0) < φ(o,0)·ω ∧ IsPrincipal (·+·) (φ(o,0)·ω) ∧
+    ∀ b, φ(o,0) < b → IsPrincipal (·+·) b → φ(o,0)·ω ≤ b
+  (φ(o,0)·ω = ω^(φ(o,0)+1) is the least additively principal ordinal above φ(o,0)).
+* least_principal_le : the leastness clause alone.
+* bridge_omega_add_exact_of_reach (m : ℕ) :
+    HasRankRaw (pat4 (place4 (arcTermSucc ([1] ++ List.replicate (m+1) 0)))) φ(ω+m+1, 0) ∧
+    ∀ allowed R, presents allowed true R → allowed 1 →
+      R 1 φ(ω+m+1,0) (φ(ω+m+1,0)·ω + φ(ω+m+1,0)·(m+1)) →
+      IsLeast {a | 0 < a ∧ ∃ b, a < b ∧ IsPrincipal (·+·) b ∧ R 1 a (b + a·(m+1))} φ(ω+m+1,0)
+  The exact two-sided theorem for b + a·(m+1) (both sides φ(ω+m+1,0)) follows from the one
+  reach a ≤₁ a·ω + a·(m+1). b = a·ω is the least admissible b, so this is the weakest
+  hypothesis of its form. The lower half is lane OpusA's bridge_arc_omega_add.
+  (The m = 0 shape "b + a·0 = b" is OpusA5.bridge_principal_exact, already exact.)
+
+-- ReachEpsBelow.lean
+* veblen_omega_add_le_of_reach_le (m) : 0 < r → r < b → IsPrincipal b → R 1 r c →
+    b + r·m ≤ c → φ(ω+m,0) ≤ r            (OpusA's lower bound + downward closure row1_mono)
+* veblen_omega_two_le_of_reach : 0 < r → R 1 r c →
+    (∀ m : ℕ, ∃ b, r < b ∧ IsPrincipal b ∧ b + r·m ≤ c) → φ(ω·2, 0) ≤ r
+  (sup over m by normality of φ(·,0), isNormal_veblen_zero)
+* veblen_omega_two_le_of_reach_eps : 0 < r → r < Q → ω^Q = Q → R 1 r Q → φ(ω·2, 0) ≤ r
+  "Below φ(ω·2,0), no point ≤₁-reaches an ε-number above it." By downward closure, a point
+  r < φ(ω·2,0) therefore reaches nothing at or beyond the least ε-number above r.
+
+== WHY THIS MATTERS FOR THE UPPER HALF (sketch, not in Lean) ==
+
+OpusA5's reach_multi stops at a ≤ φ(ω,0) because its proof needs "small points r < Q cannot
+reach the principal points Q, a" (not_row_principal), which fails above φ(ω,0) (φ(ω,0) ≤₁
+φ(ω,0)·ω). For the shape b + a·(m+1) the move must handle points of the form a·ω + a·p + r and
+send them to Q·ω + Q·p + r, with Q < a an ε-number. The atoms at risk are R1(r, x) with r < Q
+small and x ≥ Q in the image/preimage. veblen_omega_two_le_of_reach_eps shows: for every
+a < φ(ω·2,0) (in particular a = φ(ω+m+1,0), and every ε-number Q < a) no r < Q reaches Q,
+hence none reaches any x ≥ Q on either side, so those atoms are false on both sides. That is
+the missing invariance, valid up to φ(ω·2,0) — exactly the range of goals (1) and (2)
+(the b·2 shape's value is φ(ω·2,0)). The ceiling of the "small points do not reach
+large points" property is thus at least φ(ω·2,0) for ε-number targets, not φ(ω,0).
+What remains for C5 in Lean: (a) a two-level multi-block move (MDom with an extra a·ω block),
+(b) the cofinal Q's reach, see C7, (c) a cofinal/limit step at a·ω + a·m + a via
+OpusA5.reach_of_cofinal.
+
+== CONJECTURES ==
+
+C5 (upper half, goal 1): for every m, with a = φ(ω+m+1,0): R 1 a (a·ω + a·(m+1))
+   (rows 0,1, hal). With bridge_omega_add_exact_of_reach this yields the exact theorem.
+   Falsifier: ¬ R 1 φ(ω+1,0) (φ(ω+1,0)·ω + φ(ω+1,0)).
+C7 (level-ω+m analogue of OpusA5.reach_veblen; the Q-side input for C5): for β ≠ 0,
+   ω^γ ∣ β, a' = φ(ω+m,β) < φ(ω·2,0), 0 < γ ≤ a':  R 1 a' (a'·ω + a'·m + γ).
+   C5 at m is the γ = 0 / β = a fixed-point step (φ(ω+m+1,0) = φ(ω+m, φ(ω+m+1,0))), as in
+   OpusA5's base case. Falsifier: ¬ R 1 φ(ω,ω) (φ(ω,ω)·ω + 1)  (m = 0, β = ω, γ = 1).
+C8 (goal 2, untested): φ(ω·2,0) is the least a with a ≤₁ b·2 (b least principal above a),
+   and the exact two-sided theorem holds there; the obstruction lemma above stops exactly at
+   φ(ω·2,0), so the move would need a new invariant at that point.
+
+== FILES ==
+
+lean/LogicUnity/Lanes/OpusA8/BridgeOmegaAddReduce.lean   (new)
+lean/LogicUnity/Lanes/OpusA8/ReachEpsBelow.lean          (new)
+lanes/opus/A-upper3/REPORT.txt                          (this file)
+Nothing else written; LogicUnity.lean, supervisor/ untouched; no git.
