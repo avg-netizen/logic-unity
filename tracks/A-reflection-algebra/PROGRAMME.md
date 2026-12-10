@@ -197,19 +197,19 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 ## Next steps
 
 (Done so far: the rank identified; Theorems O, R, E, J, R′, Φ. In Lean: LIN, Theorem O,
-Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge, and the
-supremum of Φ₂'s fundamental sequence — [notes/A-R14.md](notes/A-R14.md).)
+Theorem E, Theorem J with its exact range below φ(2,0), the level-one bridge, Φ₂'s
+supremum, the pair-limit step and the ladder lemma — [notes/A-R15.md](notes/A-R15.md).)
 
-1. **Above φ(2,0)**: the class "unit forests + generator rows + limits over a pair", its
-   valuation (a unit whose limit forest refers to itself), and its range — towards
-   φ(ω,0) and Γ₀ (LU-A-C5). Then the fourth constructor of the Lean type.
-2. **Lean: Qi's raw operations** (ap, Copied, M, E) and Lemmas M, M′, M″; then Theorems
-   R and R′ — the remaining hand-proved links under Theorems J and Φ.
-3. **The relocated base** (A-R14 §4): rows (0,1,y,j,j+1)/2 and their completion; what
-   the first five rows of p_init do; p_BO.
-4. **The level-two statement in the form of `bridge_level1`**; first case the pattern
-   a <₁ b <₂ c against p_ep; then Φ₂ against Wilken's φ(2,0)·ω².
-5. LU-A-Q9, LU-A-Q10 upper bound; D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q.
+1. **Theorem J at level two** (LU-A-C6 (b)): terms with a generator constructor whose
+   meaning depends on the left siblings; rules; rank = valuation LU-A-D10; range below
+   φ(3,0). First test: r(Ψ₂) = φ(2,1).
+2. **The row of step 3** that diagonalizes level two (7- and 8-entry rows; p_init has
+   both): its rule, then a pattern of rank φ(3,0).
+3. **Reflection side with `poral`** (read-only oracle): sizes of additive patterns for
+   ε₀, φ(2,0), φ(3,0), φ(ω,0), Γ₀ against row counts here; which configuration is
+   "iterate" and which "feed the index its own value".
+4. **Lean: Qi's raw operations** and Lemmas M, M′, M″; Theorems R and R′.
+5. **The relocated base** (A-R14 §4), p_init, p_BO; LU-A-Q9, Q10; D1, Q7, Q4, D3.
 
 ## What would end the track
 

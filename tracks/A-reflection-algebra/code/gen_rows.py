@@ -258,11 +258,37 @@ def phi2_facts(mmax=3):
     return out
 
 
+# ---- above phi(2,0): pair limits in the middle (structure only; ranks are conjectural) -----
+PSI2 = PHI2 + (("N", 5), ("G", 3, 4, 5, 9), ("N", 9))       # a second pair limit
+PSI_W = PHI2 + (("N", 6),)                                   # a second limit row over the same pair
+
+
+def above_phi2_facts(mmax=2):
+    """What the fundamental sequences of the next two patterns are, by Qi's operations."""
+    p2, pw = to_blp(PSI2), to_blp(PSI_W)
+    head = PHI2[:3]
+    e0 = to_blp(from_blp(B.E(p2, 0)))
+    return {
+        "PSI2": B.show(p2), "PSI2 is a blp of limit type": B.is_blp(p2) and B.case(p2) == "limit",
+        "PSI2.E(m) = PHI2 + 2^m pairs": all(
+            from_blp(B.E(p2, m)) == PHI2 + tuple(r for j in range(2 ** m) for r in (("N", 5), ("G", 3, 4, 5, 9 + 2 * j)))
+            for m in range(mmax + 1)),
+        "the generator row of PSI2.E(0) copies the first pair limit into the new unit":
+            B.case(e0) == "M" and from_blp(B.M(e0)) == PHI2 + (("N", 5), ("C", 5, 9), ("N", 10), ("G", 5, 9, 10, 11), ("N", 11)),
+        "PSI_W": B.show(pw), "PSI_W is a blp of limit type": B.is_blp(pw) and B.case(pw) == "limit",
+        "PSI_W.E(m) = head + 2^m triples [limit row, generator row, pair-limit row]": all(
+            from_blp(B.E(pw, m)) == head + tuple(r for j in range(2 ** m) for r in
+                                                 (("N", 5), ("G", 3, 4, 5, 6 + 3 * j), ("N", 6 + 3 * j)))
+            for m in range(mmax + 1)),
+    }
+
+
 if __name__ == "__main__":
     out = {"what": "generator rows (x, y, c, d, i, i+1)/2",
            "rule as last row (unit forests <= 7 rows)": rule_last_row(7),
            "Theorem R'": theorem_R_prime_facts(9),
            "GNEST is needed": without_gnest(8),
-           "PHI2": phi2_facts(3)}
+           "PHI2": phi2_facts(3),
+           "above phi(2,0) (structure)": above_phi2_facts()}
     json.dump(out, sys.stdout, indent=1)
     print()

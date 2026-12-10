@@ -687,3 +687,10 @@ def test_seeded_census():
     assert [rows[n]["medial tables"] for n in range(1, 7)] == [1, 2, 3, 6, 5, 11]
     assert all(rows[n]["medial tables"] == rows[n]["medial tables (solver)"] for n in range(1, 7))
     assert all(rows[n]["medial with right identity"] == 1 for n in range(1, 7))
+
+
+# ---- Round 15, Track A -----------------------------------------------------------------
+def test_above_phi2_structure():
+    import gen_rows as gr
+    facts = gr.above_phi2_facts(2)
+    assert all(v is True for k, v in facts.items() if k not in ("PSI2", "PSI_W"))

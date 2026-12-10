@@ -617,3 +617,25 @@ Not done: k-ary and twisted laws, two generators; D-II (knowing machines, the un
 wall); nothing on Tracks A, C this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 49 passed.
+
+## 2026-12-09 — round 17, Track A (Claude Fable 5.2, continuation C0026-4fc2af6a)
+
+Steering file changed since last round (two read-only pointers added: Alexander's
+`poral` for Track A3; the arity-3 note of logic-lineages for Track D); header still
+reviewed through A-R13. This round: what lies above Φ₂ (Target A1 / LU-A-C5).
+
+Results (`tracks/A-reflection-algebra/notes/A-R15.md`):
+
+- Lean, standard axioms, no `sorry` (`PairLimit.lean`): `J_mono_right`, `gseq_isLeast`,
+  `pairLimit_zero`, `pairLimit_veblen`, `pl_succ`, `iSup_pl`; `Hier`, `Hier_closed`,
+  `ladder_level1`, `ladder_level2`, `diag_veblen`.
+- DEFINITION LU-A-D10: the level-two valuation (rows below a limit row after its
+  generator row act on the limit forest by pair-limit steps).
+- CONJECTURE LU-A-C6 with three predicted values, a range (below φ(3,0)) and a bound
+  (φ(ω,0) without base-critical rows).
+- EXECUTED (structure only): the fundamental sequences of the next two patterns.
+
+Not done: any rank above φ(2,0) proved on the pattern side (needs Theorem J at level
+two); `poral` read but not run; step-3 rows; Tracks C and D untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 50 passed.

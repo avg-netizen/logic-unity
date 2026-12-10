@@ -175,6 +175,30 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K10** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R15).
+*The pair-limit step and the ladder* (`TrackA/PairLimit.lean`). `gseq_isLeast`: the
+value sequence of a pair limit has as supremum the least fixed point of ε above the
+starting value; `pairLimit_veblen`: φ(2,β) ↦ φ(2,β+1); `pl_succ`, `iSup_pl`.
+`Hier_closed`: if g is the step of a normal f, Hier g c (f β) = f(β + ω^c);
+`ladder_level1`, `ladder_level2`; `diag_veblen`: iterating c ↦ φ(o, ω^c) from 0 gives
+φ(o+1, 0).
+
+**LU-A-D10** — DEFINITION, 2026-12-09 (A-R15). *Level-two valuation.* A limit row d over
+c with items of value a, a generator row, and rows below d after it of value τ acts on
+the value l of c's limit forest: τ = 0: l ↦ l + ω^(J_l(a)); τ ≥ 1:
+l ↦ Hier pairStep (−1+τ) l, i.e. φ(2,β) ↦ φ(2, β + ω^(−1+τ)). Proved to give Qi's rank
+only for one pair limit over a unit forest (LU-A-T9).
+
+**LU-A-C6** — CONJECTURE, 2026-12-09 (A-R15). *The ladder for patterns.*
+(a) r(Φ₂ N(5) G(3,4,5,9) N(9)) = φ(2,1); r(Φ₂ N(6)) = φ(2,ω); r(Φ₂ N(8)) = φ(2,ω^ω).
+(b) Patterns of N, C, G rows with generator rows on limit rows have rank = the valuation
+LU-A-D10, and exactly the ranks below φ(3,0). (c) Rows of step n supply level n; without
+a critical point at a base row all ranks are below φ(ω,0).
+*Falsifiers:* a value in (a) fails; rows of step ≤ 2, no base-critical row, rank
+≥ φ(3,0); rank ≥ φ(ω,0) with no base-critical row.
+Evidence: LU-A-T9 (first rung); fundamental sequences of the patterns in (a) EXECUTED;
+their values kernel-checked (LU-A-K10).
+
 **LU-A-D9** — DEFINITION, 2026-12-09 (A-R14). *Generator rows.*
 G(x, y, c, d) = (x, y, c, d, i, i+1)/2. Lemma M″ (PROVED from the definitions; EXECUTED
 on 60,241 transient cases): as last row it is replaced by a copy of rows c..d−1 with
@@ -252,6 +276,8 @@ Status 2026-12-09 (A-R14): the first step is done — "a row that iterates a uni
 the limit forest" exists (generator rows), and one limit over it gives exactly φ(2,0)
 (LU-A-T9). Not yet tested above φ(2,0). New observation bearing on the last clause: the
 first five rows of p_init are the same configuration with the base in place of the unit.
+Status 2026-12-09 (A-R15): sharpened to LU-A-C6: the prediction is φ(ω,0) for patterns
+without base-critical rows (level n ↔ φ(n,·)), Γ₀ and above only with a relocated base.
 
 **LU-A-Q11** — QUESTION, 2026-12-09 (A-R09).
 The least (or any explicit) pattern of rank φ(2,0).

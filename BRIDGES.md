@@ -261,3 +261,14 @@ neighbouring law tested makes left translation commute with the generator (the t
 a + h(b)), and the left law never does. In Track A's terms, a flat table has one row up
 to translation — there are no distinct critical points for rows to have, so nothing for a
 pattern of embeddings to record.
+
+**B5, addendum 2026-12-09 (A-R15).** The application side now has a uniform mechanism,
+kernel-checked on ordinals: at each level, limit rows count iterations of a step
+(closed form f(β + ω^c)), and one further row feeds the count its own value, which is
+the passage φ(o,·) → φ(o+1,0). Rows of step n would be level n, and φ(ω,0) the bound for
+all finite levels. On the reflection side Wilken's list has φ(2,0)·ω², φ(ω,0), Γ₀ as
+landmarks of R₂. The match to test next is therefore not ordinal by ordinal but
+mechanism by mechanism: which reflection configuration is "iterate" and which is "feed
+the index its own value". (Also relevant to Track D: the ladder is a statement about
+iteration hierarchies over a step, with no reference to embeddings — a candidate for the
+law-independent core.)

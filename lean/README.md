@@ -167,3 +167,18 @@ targets). `TrackD/ProofsSeeded.lean`:
 | `laver2_ld`, `laver4_ld`, `laver4_not_flat` | the Laver tables A₁, A₂ as witnesses |
 
 Axioms: `propext`, `Quot.sound` (no choice).
+
+## Track A status (round A-R15, 2026-12-09): the pair-limit step and the ladder
+
+| Lean name | File | Statement |
+|---|---|---|
+| `J_mono_right` | `TrackA/PairLimit.lean` | `J l` is monotone |
+| `gseq`, `gseq_isLeast` | same | value sequence of a pair limit; its supremum is the least fixed point of `ε` above the start |
+| `pairLimit_zero`, `pairLimit_veblen` | same | supremum is `veblen 2 0` from below it; `veblen 2 β ↦ veblen 2 (β+1)` |
+| `pl_succ`, `iSup_pl` | same | `k+1` successive pair limits give `veblen 2 k`; supremum `veblen 2 ω` |
+| `Hier`, `Hier_closed` | same | hierarchy over a step `g` of a normal `f`: `Hier g c (f β) = f (β + ω ^ c)` |
+| `ladder_level1`, `ladder_level2` | same | instances: `J 1` with `ε`; `pairStep` with `veblen 2` |
+| `diag_veblen` | same | iterates of `c ↦ veblen o (ω ^ c)` from 0 have supremum `veblen (o+1) 0` |
+
+These are statements about ordinals. That Qi's rank of patterns with pair limits follows
+them is proved for one pair limit (A-R14) and conjectured beyond (LU-A-C6).

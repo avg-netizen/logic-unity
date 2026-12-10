@@ -57,5 +57,14 @@
     "rank": "e_(e_(e_(e_(e_(e_(e_(e_(w^(w)))))))))"
    }
   ]
+ },
+ "above phi(2,0) (structure)": {
+  "PSI2": "(0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,2,3,4,5)/3 (3,4,5,6)/1 (0,1,2,5,6,7)/3 (3,4,5,6,7,8)/2 (0,1,2,6,8,9)/3 (0,1,2,5,9,10)/3 (3,4,5,9,10,11)/2 (0,1,2,9,11,12)/3",
+  "PSI2 is a blp of limit type": true,
+  "PSI2.E(m) = PHI2 + 2^m pairs": true,
+  "the generator row of PSI2.E(0) copies the first pair limit into the new unit": true,
+  "PSI_W": "(0,1,2)/1 (0,1,2,3)/1 (0,1,2,3,4)/2 (0,1,2,3,4,5)/3 (3,4,5,6)/1 (0,1,2,5,6,7)/3 (3,4,5,6,7,8)/2 (0,1,2,6,8,9)/3 (0,1,2,6,9,10)/3",
+  "PSI_W is a blp of limit type": true,
+  "PSI_W.E(m) = head + 2^m triples [limit row, generator row, pair-limit row]": true
  }
 }
