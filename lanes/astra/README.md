@@ -17,9 +17,11 @@ Launch (from this repository's root):
     codex exec -s workspace-write --cd . -m gpt-6.2-astra -c model_reasoning_effort=xhigh \
       "$(cat lanes/astra/<lane>/BRIEF.md)" < /dev/null > lanes/astra/<lane>/run-N.log 2>&1
 
-Rules for whoever integrates: lane output is not a result of this repository until its
-headline claims are re-derived (Lean build with `#print axioms`, or the executed check
-re-run) and filed in the registers with a grade. Lane files are not committed with
+Rules for whoever integrates (revised 2026-12-10 on the user's instruction: "no need to
+recheck work; that's what Lean is for"): a lane's Lean result becomes a result of this
+repository when its modules are imported into `lean/LogicUnity.lean` and the package
+builds (`lake build LogicUnity`); no separate re-elaboration, axiom audit or re-run of the
+lane's scripts. Statements are still read, to file them correctly with a grade. Lane files are not committed with
 `git add lean`; add them explicitly after review.
 
 ## Status 2026-12-10
