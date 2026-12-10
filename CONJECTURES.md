@@ -1136,6 +1136,10 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T38** — KERNEL-CHECKED, 2026-12-10 (C-R19 §14; Opus lane `lanes/opus/C-l0cert`).
+LU-C-row0-l0 in dimension 2 (`l0_dim2_le`, `l0_row0_dim2`); in every dimension reduced to the
+row-0 comparison plus a middle-row condition (`l0_row0_of_tt2`).
+
 **LU-C-T37** — KERNEL-CHECKED, 2026-12-10 (C-R19 §13; Opus lane `lanes/opus/C-hpath2`).
 `hpath_norm` (dimension 3: 0₁ = 0, t₂ > 0 ⇒ hpath), six new dimension-3 cells
 (`dim3_cell_*`), including kind (B) with 0₁ = 0 followed by kind (C).

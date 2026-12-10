@@ -1,0 +1,72 @@
+Lane OpusC14 / C-l0cert — report (2026-12-10, 15:41–15:47 CST)
+================================================================
+Goal: LU-C-row0-l0 in dimension 2 (m = 1, kind (B)): e_0 <= e_t when c_◁ > 0.
+Notation: a_σ = σ(0,0), c_σ = σ(0,1), v_σ = σ(0,2), s_σ = σ(1,1), e_σ = σ(1,2).
+
+OUTCOME: PROVED in Lean, in a stronger form: e_0 + s_0·e_t <= e_t. No certificate search
+was needed. The proof is a four-step chain of WEAK rule inequalities. It does not use
+no-strictness (target_dim2General), the (0,2) equalities, identity (*) or (E), s_1 = 0,
+or the marker normalization.
+
+File (new): lean/LogicUnity/Lanes/OpusC14/L0Dim2.lean, namespace LogicUnity.Lanes.OpusC14.
+`lake build LogicUnity.Lanes.OpusC14.L0Dim2` succeeds. Zero sorry, no native_decide. Every
+#print axioms gives [propext, Classical.choice, Quot.sound].
+
+Common hypotheses: (I : MatrixInterp 2) (hT : I.IsUpperTriangular) (hw : I.WeaklyOrients)
+  (h00 : ∀ σ, 1 ≤ I.mat σ 0 0) (ht : I.mat .t 1 1 = 0) (h2 : I.mat .d2 1 1 = 0).
+
+1. v2_le_vt_dim2 : I.mat .d2 0 2 ≤ I.mat .t 0 2.
+   Rule tR at (0,2): a_t v_▷ + c_t e_▷ + v_t >= a_2 v_▷ + c_2 e_▷ + v_2. Then use a_t <= a_2
+   (rule l2 at (0,0)) and c_t <= c_2 (OpusC9.tt2_dim2).
+2. l0_dim2 (hC : 0 < I.mat .lmark 0 1) :
+     I.mat .d0 1 2 + I.mat .d0 1 1 * I.mat .t 1 2 ≤ I.mat .t 1 2.
+3. l0_dim2_le (same) : I.mat .d0 1 2 ≤ I.mat .t 1 2.        [LU-C-row0-l0, d = 2]
+4. l0_row0_dim2 (same) :
+     throughTop I 1 _ Rule.l0.lhs 0 ≤ throughTop I 1 _ Rule.l0.rhs 0
+   (from 3 and OpusC8.l0_row0_of_le).
+
+THE CHAIN (hand proof, which the Lean file checks):
+   e_0 + s_0 e_t  <=  s_f e_1 + e_f      rule f1 at (1,2)
+                  <=  s_f e_t + e_f      rule t0 at (1,2): e_1 <= e_t (s_t = 0), s_f >= 0
+                  <=  e_2                rule l2 at (0,2), see below
+                  <=  e_t                rule t1 at (1,2) (s_t = s_2 = 0)
+ For the l2 step: weak orientation at (0,2) of ◁2 >= ◁ft reads
+   A(a_f v_t + c_f e_t + v_f) + C(s_f e_t + e_f) <= A v_2 + C e_2     (A = a_◁, C = c_◁).
+ With a_f >= 1, c_f e_t >= 0, v_f >= 0 and v_2 <= v_t (item 1), the A-part on the left is
+ >= A v_t >= A v_2. So C(s_f e_t + e_f) <= C e_2. Cancel C > 0.
+ This also gives, as a by-product, s_f e_t + e_f <= e_2 whenever c_◁ > 0.
+
+Why the predecessor's route stalled: it worked from the (0,2) EQUALITY of l0 together with
+t0/f1/l1, which brings in v_0, v_1 and the c's. The step that closes the proof is l2 at
+(0,2) combined with tR at (0,2). This bounds e_f from above by e_2 − s_f e_t, so the case
+"s_f < 1, e_f < e_1/(1+s_f)" never arises.
+
+GENERAL d: REDUCTION (proved in Lean)
+--------------------------------------
+File (new): lean/LogicUnity/Lanes/OpusC14/L0General.lean (imports OpusC8.Row0b only).
+`lake build LogicUnity.Lanes.OpusC14.L0General` succeeds. Zero sorry, no native_decide,
+axioms [propext, Classical.choice, Quot.sound]. Setting: the top intermediate state m is of
+kind (B) (t(m,m) = 1(m,m) = 2(m,m) = 0, no state strictly between m and last), and
+◁(0,m) > 0, with I upper triangular and weakly orienting.
+5. l0_of_rest : if every k ≠ m has ◁(0,k)·2(k,last) <= ◁(0,k)·(f·t)(k,last), then
+     0(m,last) + 0(m,m)·t(m,last) <= t(m,last).
+   This is the same chain as above: l2 at (0,last) isolates the k = m term, then
+   f1, t0 and t1 at (m,last).
+6. l0_row0_of_rest : the l0 row-0 condition, under the same hypotheses.
+7. d2_le_t_last_of_row0 : if t(0,j) <= 2(0,j) for all j ≠ last, then 2(0,last) <= t(0,last)
+   (rule tR at (0,last)).
+8. l0_row0_of_tt2 : assume f(0,0) >= 1, t(0,j) <= 2(0,j) for all j ≠ last, and the
+   middle-row condition ◁(0,k)·2(k,last) <= ◁(0,k)·(f·t)(k,last) for each 0 < k < m with
+   k ≠ last. Then 0(m,last) <= t(m,last) and the l0 row-0 condition holds.
+   The k = 0 and k = last cases are discharged inside the proof.
+So in d >= 3, LU-C-row0-l0 reduces to two things. The first is the row-0 comparison
+t(0,·) <= 2(0,·) off the last column: at j = m this is LU-C-row0-tt2, and j = 0 follows
+from l2 at (0,0). The second is the middle-row condition. In d = 2 both hold
+(tt2_dim2, and there are no middle states), which recovers item 4. Neither is proved for
+d >= 3. Falsifier shape for the reduction's inputs: a middle state k with ◁(0,k) > 0 and
+2(k,last) > (f·t)(k,last), e.g. when f(k,k) < 1. That would block this proof route only;
+it would not refute l0.
+
+Files (all new): lean/LogicUnity/Lanes/OpusC14/L0Dim2.lean, lean/LogicUnity/Lanes/OpusC14/L0General.lean,
+lanes/opus/C-l0cert/REPORT.txt.
+No existing file edited. No git. LogicUnity.lean and supervisor/ untouched.
