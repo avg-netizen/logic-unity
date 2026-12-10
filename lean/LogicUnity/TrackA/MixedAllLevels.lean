@@ -109,8 +109,38 @@ theorem raw_P (d : ℕ) : HasRankRaw (openRowsD d [1]) (B (d + 2) (action 0) 0) 
   have h := raw_mixed_level d [1] (by rw [hs]; exact isSuccLimit_omega0)
   rwa [hs, ← P_eq_Lv] at h
 
+/-- Level-`d` mixed tops (any `τ < ω^ω`) stay strictly below the first stack of level
+`d + 1`. -/
+theorem mixed_below_next (d : ℕ) {τ : Ordinal.{0}} (hτ : τ < ω ^ ω) :
+    Lv (Sd d) (scale 0) τ 0 < veblenWith (Sd (d + 1) (scale 0)) 1 0 := by
+  set g := Sd (d + 1) (scale 0) with hgdef
+  have c : Calibrates g ((B (d + 2))^[1] (action 0)) := cal_level (d + 1) 1
+  have hg : IsNormal g := c.normal
+  rw [veblenWith_one hg, deriv_zero_right]
+  set z := nfp g 0
+  have zfix : g z = z := nfp_fp hg 0
+  have zeps : ω ^ z = z := c.epsilon z zfix
+  have zpos : 0 < z := c.positive.trans_le (zfix ▸ hg.monotone (bot_le : (⊥ : Ordinal.{0}) ≤ z))
+  have hωz : ω ≤ z := by
+    calc ω = ω ^ (1 : Ordinal.{0}) := (opow_one _).symm
+      _ ≤ ω ^ z := opow_le_opow_right omega0_pos (Order.one_le_iff_pos.2 zpos)
+      _ = z := zeps
+  have hτz : τ < z := hτ.trans_le ((opow_le_opow_right omega0_pos hωz).trans_eq zeps)
+  calc Lv (Sd d) (scale 0) τ 0 ≤ Lv (Sd d) (scale 0) (ω * τ) 0 :=
+        Lv_zero_mono (good_all d) (calibrates 0) (Ordinal.le_mul_right τ omega0_pos)
+    _ = g τ := rfl
+    _ < g z := hg.strictMono hτz
+    _ = z := zfix
+
+/-- ... and at or above `P_(d+2)` once `τ ≥ ω`. -/
+theorem P_le_mixed (d : ℕ) {τ : Ordinal.{0}} (hτ : ω ≤ τ) :
+    B (d + 2) (action 0) 0 ≤ Lv (Sd d) (scale 0) τ 0 := by
+  rw [P_eq_Lv]; exact Lv_zero_mono (good_all d) (calibrates 0) hτ
+
 end LogicUnity.TrackA
 
 #print axioms LogicUnity.TrackA.raw_mixed_level
 #print axioms LogicUnity.TrackA.raw_mixed_level_succ
 #print axioms LogicUnity.TrackA.raw_P
+#print axioms LogicUnity.TrackA.mixed_below_next
+#print axioms LogicUnity.TrackA.P_le_mixed
