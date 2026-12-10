@@ -1,0 +1,10 @@
+# compiled binaries and large raw data: kept on disk, not tracked
+*.bin
+*.npz
+factor
+lift
+lift_modes
+lift_short
+free_weights_*.txt
+positive_k16_48.json
+STOP_LIFT

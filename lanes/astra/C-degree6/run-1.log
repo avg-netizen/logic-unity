@@ -1,0 +1,3308 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /home/other/storage/projects/palace2/projects/logic-unity
+model: gpt-6.2-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a261e5-a6b3-7380-bcb0-310ebdc4c7af
+--------
+user
+You are a research collaborator on a private mathematics repository (this directory,
+`projects/logic-unity`). Your lane: Track C, LU-C-C3 at degree 6. TIME LIMIT: leave a
+complete REPORT.md by 16:08 CST today (about 25 minutes); keep it current.
+
+CONTEXT: `lanes/astra/C-degree5/REPORT.md` (your predecessor: degree 5 has a certificate at
+length 13 and exact Farkas separators below; methods `search_positive.py`,
+`search_dual.py`, `verify_positive.py`, `verify_dual.py`, `reduce_weights.py`; lower bound
+k ≥ ⌊3D/2⌋ on acyclic shells), `tracks/C-collatz/notes/C-R17.md`, `C-R18.md`,
+`tracks/C-collatz/results/bit_moments_calibration.json`.
+
+PROBLEM: degree 6. Find the minimum length of a degree-6 moment certificate (first-return
+pairs of same-length binary words, moments of masks with ≤ 6 ones balanced, positive integer
+weights, one derivation using all eleven rules) — exact separators (degree-≤6 polynomials
+strictly decreasing along every same-length return) for the lengths below, and an exact
+positive certificate at the minimum if found in time. A Lean module is NOT required (too
+heavy for the time); EXECUTED exact results with independent verifiers are the deliverable.
+
+RULES. Write ONLY under `lanes/astra/C-degree6/` (and `lean/LogicUnity/Lanes/AstraC6/` if
+you write any Lean). Do not edit, move or delete existing files; never delete data; no git;
+do not touch `supervisor/` or `lean/LogicUnity.lean`. Python:
+`source ~/.local/share/python-env/bin/activate`; bounded runs. Grades: PROVED, EXECUTED
+(exactly what, exact arithmetic), CONJECTURE (falsifier). Deliverable:
+`lanes/astra/C-degree6/REPORT.md`.
+codex
+I’ll read the degree-5 report and verification code, then use them to set up the degree-6 search. I’ll keep `lanes/astra/C-degree6/REPORT.md` current as exact results come in.
+exec
+/usr/bin/bash -lc 'ls -la lanes/astra' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+total 8
+drwxrwsr-x+ 1 other obsidian  182 Dec 10 15:39 .
+drwxrwsr-x+ 1 other obsidian   48 Dec 10 13:34 ..
+drwxrwsr-x+ 1 other obsidian  186 Dec 10 07:55 A-beyond
+drwxrwsr-x+ 1 other obsidian  222 Dec 10 14:20 A-mixed
+drwxrwsr-x+ 1 other obsidian 1210 Dec 10 05:59 A-pending
+drwxrwsr-x+ 1 other obsidian 1172 Dec 10 15:15 A-twomarkers
+drwxrwsr-x+ 1 other obsidian 1504 Dec 10 14:21 C-degree5
+drwxrwsr-x+ 1 other obsidian   34 Dec 10 15:39 C-degree6
+drwxrwsr-x+ 1 other obsidian 5528 Dec 10 15:27 C-dim4
+drwxrwsr-x+ 1 other obsidian  354 Dec 10 07:56 C-residual
+drwxrwsr-x+ 1 other obsidian  206 Dec 10 13:29 C-triangular
+-rw-rw-r--  1 other obsidian 4700 Dec 10 14:48 README.md
+
+exec
+/usr/bin/bash -lc 'ls -la lanes/astra/C-degree5' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+total 2820
+drwxrwsr-x+ 1 other obsidian    1504 Dec 10 14:21 .
+drwxrwsr-x+ 1 other obsidian     182 Dec 10 15:39 ..
+-rw-rw-r--  1 other obsidian    2931 Dec 10 14:00 BRIEF.md
+-rw-rw-r--  1 other obsidian   14482 Dec 10 14:30 REPORT.md
+-rw-rw-r--  1 other obsidian    4191 Dec 10 14:14 build_block1.log
+-rw-rw-r--  1 other obsidian    4191 Dec 10 14:14 build_block2.log
+-rw-rw-r--  1 other obsidian    4191 Dec 10 14:16 build_block3.log
+-rw-rw-r--  1 other obsidian    4191 Dec 10 14:16 build_block4.log
+-rw-rw-r--  1 other obsidian    4191 Dec 10 14:17 build_block5.log
+-rw-rw-r--  1 other obsidian    4191 Dec 10 14:17 build_block6.log
+-rw-rw-r--  1 other obsidian    4191 Dec 10 14:18 build_block7.log
+-rw-rw-r--  1 other obsidian    6578 Dec 10 14:30 build_final.log
+-rw-rw-r--  1 other obsidian    4510 Dec 10 14:09 build_first.log
+-rw-rw-r--  1 other obsidian    4648 Dec 10 14:12 build_moments.log
+-rw-rw-r--  1 other obsidian    4763 Dec 10 14:13 build_moments_retry.log
+-rw-rw-r--  1 other obsidian    6554 Dec 10 14:19 build_original.log
+-rw-rw-r--  1 other obsidian    1378 Dec 10 14:12 build_routes0.log
+-rw-rw-r--  1 other obsidian    4436 Dec 10 14:13 build_routes0_retry.log
+-rw-rw-r--  1 other obsidian   41045 Dec 10 14:21 farkas_monomial_k11_k12.json
+-rw-rw-r--  1 other obsidian    6587 Dec 10 14:20 generate_lean.py
+-rw-rw-r--  1 other obsidian 1670345 Dec 10 14:06 positive_k13.json
+-rw-rw-r--  1 other obsidian   64923 Dec 10 14:17 positive_k13_compact.json
+-rw-rw-r--  1 other obsidian   83767 Dec 10 14:15 positive_k13_short.json
+-rw-rw-r--  1 other obsidian   62231 Dec 10 14:18 positive_k13_small.json
+-rw-rw-r--  1 other obsidian     204 Dec 10 14:17 reduce_compact.log
+-rw-rw-r--  1 other obsidian     214 Dec 10 14:18 reduce_small.log
+-rw-rw-r--  1 other obsidian     220 Dec 10 14:15 reduce_weights.log
+-rw-rw-r--  1 other obsidian    5024 Dec 10 14:16 reduce_weights.py
+-rw-rw-r--  1 other obsidian  674692 Dec 10 14:30 run-1.log
+-rw-rw-r--  1 other obsidian    2500 Dec 10 14:01 search_dual.py
+-rw-rw-r--  1 other obsidian    4638 Dec 10 14:04 search_positive.py
+-rw-rw-r--  1 other obsidian      92 Dec 10 14:05 separator_k1.json
+-rw-rw-r--  1 other obsidian    8459 Dec 10 14:01 separator_k10.json
+-rw-rw-r--  1 other obsidian   14146 Dec 10 14:01 separator_k11.json
+-rw-rw-r--  1 other obsidian   22910 Dec 10 14:01 separator_k12.json
+-rw-rw-r--  1 other obsidian     116 Dec 10 14:05 separator_k2.json
+-rw-rw-r--  1 other obsidian     162 Dec 10 14:05 separator_k3.json
+-rw-rw-r--  1 other obsidian     259 Dec 10 14:05 separator_k4.json
+-rw-rw-r--  1 other obsidian     455 Dec 10 14:05 separator_k5.json
+-rw-rw-r--  1 other obsidian     840 Dec 10 14:05 separator_k6.json
+-rw-rw-r--  1 other obsidian    1591 Dec 10 14:05 separator_k7.json
+-rw-rw-r--  1 other obsidian    2959 Dec 10 14:05 separator_k8.json
+-rw-rw-r--  1 other obsidian    5134 Dec 10 14:05 separator_k9.json
+-rw-rw-r--  1 other obsidian    2470 Dec 10 14:21 verify_dual.py
+-rw-rw-r--  1 other obsidian    2988 Dec 10 14:25 verify_positive.py
+-rw-rw-r--  1 other obsidian    1010 Dec 10 14:19 verify_rank.py
+
+exec
+/usr/bin/bash -lc 'head -c 5000 tracks/C-collatz/results/bit_moments_calibration.json' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+{
+ "what": "existence of moment-balanced families of first-return pairs of same-length binary words (C-R17); HiGHS linear program, status 0 = found, 2 = infeasible, 4 = numerical difficulties (inconclusive)",
+ "edges": "a -> first number of the same bit length on the T-orbit of a, for every a in [2^k, 2^(k+1))",
+ "runs": [
+  {
+   "degree": 1,
+   "length": 3,
+   "status": 0
+  },
+  {
+   "degree": 2,
+   "length": 4,
+   "status": 2
+  },
+  {
+   "degree": 2,
+   "length": 5,
+   "status": 2
+  },
+  {
+   "degree": 2,
+   "length": 6,
+   "status": 0
+  },
+  {
+   "degree": 3,
+   "length": 6,
+   "status": 2
+  },
+  {
+   "degree": 3,
+   "length": 7,
+   "status": 2
+  },
+  {
+   "degree": 3,
+   "length": 8,
+   "status": 0
+  },
+  {
+   "degree": 4,
+   "length": 8,
+   "status": 2
+  },
+  {
+   "degree": 4,
+   "length": 9,
+   "status": 2
+  },
+  {
+   "degree": 4,
+   "length": 10,
+   "status": 0
+  },
+  {
+   "degree": 5,
+   "length": 11,
+   "status": 4
+  },
+  {
+   "degree": 5,
+   "length": 12,
+   "status": 4
+  },
+  {
+   "degree": 5,
+   "length": 12,
+   "edges": "two same-length returns per source (6334 pairs)",
+   "status": 2,
+   "solver": "highs-ipm reports infeasible (numerical, no exact certificate)"
+  },
+  {
+   "degree": 5,
+   "length": 12,
+   "edges": "same",
+   "status": "unknown",
+   "solver": "highs-ds: model status unknown"
+  },
+  {
+   "degree": 5,
+   "length": 13,
+   "edges": "two same-length returns per source (11553 pairs)",
+   "status": 0,
+   "solver": "highs-ipm optimal, support 2380 (numerical nomination; exact weights not recovered)"
+  }
+ ]
+}
+exec
+/usr/bin/bash -lc "date '+%F %T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree5/REPORT.md' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+2026-12-10 15:39:39 CST
+
+ succeeded in 0ms:
+# LU-C-C3 · degree five
+
+**PROVED. The minimum length is 13.** There is a degree-five certificate on first returns among the integers 8192 through 16383. At every smaller positive length an explicit integer Farkas vector excludes every choice of later returns. Here length counts the bits after the leading one, as in C-R17. Lean kernel-checked `no_strict_of_bitDegree5` and its dimension-at-most-five triangular corollary with the compact weighting below. The shorter-length exclusions use exact integer arithmetic. [Lean theorem](../../../lean/LogicUnity/Lanes/AstraC5/ProofsBitMoments5.lean) · [Successful build and axiom audit](build_final.log)
+
+Completed 10 December 2026 at 14:30 CST.
+
+## Positive certificate
+
+| Quantity | Verified value |
+|---|---:|
+| First-return pairs available at length 13 | 6,491 |
+| Pairs of positive weight in the witness | 2,692 |
+| Bit moments, including the empty mask | 2,380 |
+| Smallest weight | 86,884 |
+| Largest weight | 2,001,864,083 |
+| Total weight | 585,266,701,539 |
+| Total rewrite steps | 87,431 |
+| Paths using all eleven rules | 431 |
+| Longest single path, rewrite steps | 870 |
+
+The shortest all-rule path takes 39 rewrites. Its five shortcut Collatz steps are `9916 → 4958 → 2479 → 3719 → 5579 → 8369`. Only its two ends lie in the length-13 shell. The verifier checks positive integer weights with gcd one, the first return of each source, the signed sum of the weights at each of the 2,380 masks, all rule positions and endpoints, and coverage of all eleven rules. The certificate SHA-256 is `31b125eceba3ff176b1dafdcfeabb0083d0e64dc7ed4d58d3558d4835a88dc96`. Every individual weight fits in a signed 32-bit integer and every moment count fits in a signed 64-bit integer. [Integer certificate](positive_k13_small.json) · [Independent verifier](verify_positive.py)
+
+## Exact exclusion of shorter lengths
+
+Let $\delta_e(U)$ be the source indicator minus the target indicator at monomial mask $U$. Each saved coefficient $c_S$ multiplies the Walsh character $\chi_S(x)=\prod_{i\in S}(1-2x_i)$, with bit 0 least significant. All masks $S$ have size at most five. In the original nonconstant monomial basis the Farkas coefficient is
+
+$$y_U=(-2)^{|U|}\sum_{S\supseteq U} c_S.$$
+
+The checker expands the coefficients and evaluates the resulting polynomial $P$ using Python integers. It traces every source to 1 and tests $P(a)>P(b)$ for every later visit $b$ to the shell. Every tested trajectory reached 1 within the explicit iteration bound. [Farkas vectors in the original monomial basis for lengths 11 and 12](farkas_monomial_k11_k12.json)
+
+| Length | First returns | All later returns | Minimum first-return drop |
+|---:|---:|---:|---:|
+| 1 | 1 | 1 | 2,097,152 |
+| 2 | 3 | 5 | 1,398,100 |
+| 3 | 7 | 18 | 1,048,604 |
+| 4 | 13 | 36 | 1,049,862 |
+| 5 | 24 | 76 | 1,048,578 |
+| 6 | 50 | 203 | 1,048,582 |
+| 7 | 100 | 569 | 1,048,574 |
+| 8 | 213 | 1,648 | 1,048,578 |
+| 9 | 428 | 3,019 | 1,048,582 |
+| 10 | 884 | 4,711 | 1,048,568 |
+| 11 | 1,787 | 10,339 | 1,051,178 |
+| 12 | 3,569 | 15,449 | 1,048,592 |
+
+For the C-R17 normalization ∑ₑ hₑwₑ = 1, where hₑ is the all-rule indicator, append −1 to y. The augmented column product is P(a)−P(b)−hₑ ≥ 0, and the product with the right-hand side is −1. This supplies the requested rational Farkas vector, in fact integral, for each full edge set. The files are `separator_k1.json` through `separator_k12.json`. The finite return graph uses the repository convention of stopping at 1. At length zero the word `<>` admits no rewrite. If one continues the numerical orbit around 1 and 2, the extra self-comparison at 2 admits only the empty derivation back to `<f>` and cannot supply an all-rule edge. [Length 11](separator_k11.json) · [Length 12](separator_k12.json) · [Exact verifier](verify_dual.py)
+
+**REFUTED.** The extrapolated bound “degree D has a certificate by length 2D+2” fails at D=5, even with arbitrarily many returns per source. This sharpens the numerical calibration at lengths 11 and 12.
+
+## Search and exact recovery
+
+**EXECUTED.** Write A for the matrix with one column per first return and one row per nonconstant Walsh mask of size at most five. For a real coefficient vector y, form wₑ = max(1−(Aᵀy)ₑ, 0) and minimize ½∑ₑ wₑ². Its gradient is −Aw. At a stationary point with positive objective, w is a nonzero nonnegative balanced flow. A path using every rule must still be exhibited. At zero loss the potential separates all columns by a margin of at least one. Two Walsh transforms and signed endpoint counts suffice for an objective and gradient evaluation. This avoids a dense simplex tableau. The Walsh and monomial bases span exactly the same space in each degree.
+
+Integer rounding followed by exact evaluation produced the shorter-length separators. At length 13 the residual weights nominated a support for a balanced flow. Column-pivoted QR selected a 2,379-column basis there. The procedure scaled the approximate weights by 10⁸ and rounded them, solved the basis correction over the rationals with FLINT, cleared denominators and divided out the gcd. The independent integer checks above establish the result without any assumption on convergence, conditioning, or the numerical support. [Dual search](search_dual.py) · [Positive search](search_positive.py)
+
+**EXECUTED.** The first exact solution had 607-digit weights. Once the support was fixed, its 313 free variables made much smaller solutions possible. Partition the monomial matrix as $[B\ C]$ with $B$ an invertible 2,379-column basis. For a choice $z$ of free weights, the basic weights must be $-B^{-1}Cz$. Solving one transposed system gives an integer test on $z$ modulo a 598-digit denominator. LLL supplies a short basis for the integer vectors satisfying that congruence. Rounding the coordinates of a scaled positive solution in this basis gives new free weights. A final rational solve and a direct exact check settle all coordinates. The one-congruence test is a search aid. For the stored 32-bit weighting the remaining denominator was 2 before clearing and gcd reduction. Four, two, and one lattice blocks gave maximum weight lengths of 18, 11, and 10 digits respectively. [Initial 607-digit weighting](positive_k13.json) · [Lattice reduction](reduce_weights.py) · [One-block run](reduce_small.log)
+
+## Structure of the return graph
+
+**PROVED.** At length 13, **every degree-at-most-five polynomial weakly decreasing on the first returns is constant on the entire shell**. The nonconstant monomial difference matrix of the 2,692 positive edges has rank 2,379 modulo 2 by binary Gaussian elimination. A maximal minor is odd, which proves full row rank over the rationals and reals. A separate FLINT rank calculation modulo 65,521 also gave 2,379. If all its drops are nonnegative, the positive balance forces each drop to vanish. Full row rank then forces every nonconstant coefficient to vanish. More generally, a balanced rational flow can be made strictly positive on *all* 6,491 first returns. Give every missing column weight ε and cancel the resulting moment difference using the spanning support. Its rational correction is linear in ε, so a sufficiently small positive rational ε preserves strict positivity. [Exact modular rank check](verify_rank.py)
+
+**PROVED.** The cone of moment-difference columns from all later returns equals the cone from first returns, for every degree. If a later visit follows consecutive returns v₀,…,vₛ, then δ(v₀,vₛ) = ∑ⱼ δ(vⱼ,vⱼ₊₁) at every mask. Consequently a strictly decreasing polynomial on first returns separates every possible return. For a prescribed concatenated all-rule path, exact coverage can also be retained in the converse direction. Given a balanced first-return flow positive on every segment of that path, subtract a common positive amount per traversal and assign it to the concatenation. Choose the amount at most the original weight divided by traversal multiplicity at each segment. Balance is unchanged and the resulting long edge has positive weight and uses every rule. This coverage criterion applies to the specified concatenated replay.
+
+### A length obstruction in every degree
+
+**PROVED (mathematical argument).** On an acyclic shell, a degree-$D$ certificate requires $k\ge\lfloor 3D/2\rfloor$. More precisely, put $r=\lfloor k/2\rfloor-2^k\pmod 3$ and let $M$ be the number of integers in $[0,k]$ outside the residue class $r$. For $D\ge M$, every nonnegative moment-balanced flow has identical full endpoint histograms. A nonzero such flow forces a directed cycle. This conclusion needs no assumption about untested Collatz trajectories.
+
+1. Let $h(x)$ be source weight minus target weight at vertex $x$. Every shell integer divisible by 3 has no incoming return. An odd shortcut step never reaches a multiple of 3, so all predecessors of a multiple of 3 are its successive doublings, outside the shell. Hence $h\ge0$ on these vertices. Complementing each odd-indexed bit changes coordinates to $y$ with the integer represented modulo 3 by $2^k+|y|-\lfloor k/2\rfloor$. Complementation preserves degree. Thus $h$ is nonnegative on all Hamming layers $|y|\equiv r\pmod 3$ and annihilates every degree-$D$ test polynomial.
+2. The polynomial $P(t)=\prod_{0\le j\le k,\ j\not\equiv r\pmod3}(t-j)$ has degree $M$. On the selected layers it is nonzero with constant sign because there are two roots between each pair of consecutive selected layers. On the Boolean cube $y_i^2=y_i$, so $P(|y|)$ is a valid degree-$M$ bit test. It therefore forces $h$ to vanish pointwise on every selected layer.
+3. For completeness, a function vanishing on one class of Hamming layers modulo 3 and annihilating all tests up to degree $d_0(k)=k-\lfloor(k+1)/3\rfloor$ vanishes identically. Induct on $k$, with $k=0,1$ immediate from all point indicators. For any two coordinates, the function $g(u)=h(1,0,u)-h(0,1,u)$ vanishes on the residue class shifted down by one. It annihilates every test $p(u)$ of degree at most $d_0(k)-1$, by testing $h$ against $(y_i-y_j)p(u)$. Since $d_0(k)-1\ge d_0(k-2)$, induction gives $g=0$. All coordinate swaps therefore preserve $h$, so it is constant on each layer. At most $d_0(k)+1$ layers remain. A univariate Lagrange polynomial in $|y|$ of degree at most $d_0(k)$ isolates any one of them. The moment identity gives zero for its layer value.
+4. We have $M\ge d_0(k)$, so the preceding argument gives $h=0$. A finite nonnegative flow with zero divergence and a positive edge contains a directed cycle. Finally $M\le\lceil 2(k+1)/3\rceil$, which gives the stated lower bound on $k$ for acyclic shells. The exact length-13 result is stronger at $D=5$.
+
+The proof also constructs a rational separator on any finite acyclic shell in this degree range. On the vertices outside the selected layers, prescribe the integer height given by the longest remaining path to a sink. Step 3 shows that the evaluation matrix for degree $d_0(k)$ has full row rank when its rows index those vertices. Otherwise a nonzero left-null vector, extended by zero to the selected layers, would contradict that step. Solve over the rationals to interpolate the prescribed heights. Add a sufficiently large rational multiple of the sign-adjusted $P(|y|)$ to make every outgoing edge from a multiple of 3 drop strictly. All other edge drops already have the prescribed positive values. For example, $k=7$ has selected layers 1, 4, 7, giving $M=5$.
+
+### A sufficient condition for raising the degree
+
+There is also an explicit degree-raising criterion. On two slices of a new bit, suppose directed returns realize signed endpoint histograms μ and −μ respectively, with μ annihilating every monomial of degree ≤D. Their union annihilates degree ≤D+1. A mask omitting the new bit sees μ−μ. A mask containing it sees a moment of −μ of degree ≤D. An all-rule path of positive weight in either slice suffices. Producing such opposite slices for Collatz returns in every degree remains open.
+
+**CONJECTURE (LU-C-C3 beyond this instance).** Every D admits a certificate at some length. A falsifier would be a degree with a proof excluding certificates at every length. The separators here settle finitely many lengths, and the positive result settles D=5.
+
+## Reproduction
+
+The positive, dual, and binary rank verifiers use Python integer arithmetic. The search uses SciPy and python-flint. To repeat the search in the activated environment, the original arguments were `search_positive.py 13 --save <lane-output.json>` with `OPENBLAS_NUM_THREADS=3`. The compact-weight reconstruction reads the archived initial certificate and uses `reduce_weights.py --groups 1 --scale-digits 7 --output <lane-output.json>` with `OPENBLAS_NUM_THREADS=1`. Numerical choices can select different exact witnesses. The commands below verify the specific stored result.
+
+Run from the repository root. The four Python checks read the stored artifacts. The last command builds only the lane theorem and its imports.
+
+```bash
+source ~/.local/share/python-env/bin/activate
+python3 -B lanes/astra/C-degree5/verify_dual.py
+python3 -B lanes/astra/C-degree5/verify_positive.py
+python3 -B lanes/astra/C-degree5/verify_rank.py
+python3 -B lanes/astra/C-degree5/generate_lean.py --check
+cd lean && lake build LogicUnity.Lanes.AstraC5.ProofsBitMoments5
+```
+
+The repository’s independent `tracks/C-collatz/code/bit_moments.py::verify` also passed on the 32-bit weighting.
+
+The generator reads `positive_k13_small.json` and emits one data module, eight cumulative route blocks, a moment check, and the main theorem. The route blocks build in order to limit peak memory. `MomentTrie.lean` proves that a recursively checked signed endpoint histogram implies the repository's `moment` equalities. Each false mask bit adds the two histogram branches, and each true bit selects the right branch and consumes one degree. `no_strict_of_bitDegree5` applies the repository's `no_strict_of_moments` under weak orientation and first diagonal entries ≥1. The accompanying triangular theorem invokes `triangular_bitDegree` in dimension ≤5. Both final theorems report exactly `propext`, `Classical.choice`, and `Quot.sound`. All generated Lean sources reproduced byte for byte. [Generator](generate_lean.py) · [Histogram proof](../../../lean/LogicUnity/Lanes/AstraC5/MomentTrie.lean) · [Main module](../../../lean/LogicUnity/Lanes/AstraC5/ProofsBitMoments5.lean)
+
+exec
+/usr/bin/bash -lc "rg --files --hidden -g 'AGENTS.md' -g '"'!supervisor/**'"' -g '"'!.git/**'"'" in /home/other/storage/projects/palace2/projects/logic-unity
+ exited 1 in 0ms:
+exec
+/usr/bin/bash -lc 'cat tracks/C-collatz/notes/C-R17.md tracks/C-collatz/notes/C-R18.md' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+# C-R17 — round 17 (2026-12-10, continuation C0052-ac77f3bc; Opus 5.5 failover)
+
+Target: steering of 08:36, Track C Target C1 — push the bit-polynomial engine of C-R16 to
+dimension 4. Kinds: §1 DEFINITION (bit degree; moment certificates of degree D), §2
+CONSTRAINT (the engine in every dimension and degree, kernel-checked), §3 CONSTRAINT
+(degree 4: every interpretation of bit degree ≤ 4, any dimension, has no strict rule —
+kernel-checked certificate), §4 CONSTRAINT (upper triangular with equal binary diagonals
+has bit degree ≤ d; hence dimension ≤ 4 settled for that class), §5 CALIBRATION (which
+degrees have certificates), §6 lanes, §7 open.
+
+Lean: `lean/LogicUnity/TrackC/ProofsBitMoments.lean` (engine), `ProofsBitMoments4.lean`
+(certificate, generated). Code: `code/bit_moments.py`, `code/bit_moments_lean.py`;
+results `results/bit_moments_D4_k10.json`, `results/bit_moments_calibration.json`.
+
+**Outcome in one paragraph.** The proof of C-R16 has two halves: an algebraic half
+(under strictness, the value of a binary word is a polynomial of degree ≤ 3 in its bits)
+and a combinatorial half (a family of Collatz orbit segments balanced against all such
+polynomials). The combinatorial half is now a theorem in every dimension and every
+degree, and its degree-4 instance is kernel-checked: **any weakly orienting
+interpretation, of any dimension, in which the value of binary words has bit degree at
+most 4 has no strict rule** (`no_strict_of_bitDegree4`; 386 weighted derivations
+between 11-bit numbers, 11,612 rewrite steps, all replayed). The first class where the
+algebraic half is easy: upper triangular interpretations in which f and t have the same
+diagonal have bit degree ≤ d (`triangular_bitDegree`), so those are settled in
+dimension ≤ 4 (`triangular_equal_binary_diagonal`). What dimension 4 in general needs is
+now only the algebraic half (bit degree ≤ 4 under strictness).
+
+## 1. Definitions (LU-C-D4)
+
+- `binWord w` — the binary word of a bit list (f for 0, t for 1); `I.bval w` — the
+  top-right entry of the matrix of ◁ w ▷.
+- `bitTerm F E m` — the product along a mask m (E where m has a one, F elsewhere), with
+  F = D_f, E = D_t − D_f; `I.coef m` = top-right entry of D_◁ · bitTerm · D_▷.
+- `BitDegree I D` — every mask with more than D ones has coefficient 0.
+- A moment certificate of degree D and length k: weighted pairs (src, dst) of bit lists
+  of length k with derivations ◁src▷ →* ◁dst▷, positive integer weights, equal weighted
+  moments Σ w·[m ≤ src] = Σ w·[m ≤ dst] for every mask m with at most D ones, and one
+  derivation using every rule.
+
+## 2. The engine (LU-C-T18)
+
+`ProofsBitMoments.lean`, every dimension d:
+- `eval_binWord`, `value_expand`: V(w) = Σ_{m ≤ w} coef(m) (sum over sub-masks).
+- `moment_balance`: under `BitDegree I D`, a family balanced up to degree D has equal
+  weighted value sums at both ends.
+- `no_strict_of_moments`: with replayed derivations, one of them using all rules, no rule
+  is strict.
+
+## 3. Degree 4 (LU-C-T19)
+
+`ProofsBitMoments4.lean` (generated by `code/bit_moments_lean.py`):
+`Moments4.no_strict_of_bitDegree4 : BitDegree I 4 → ∀ r, ¬ I.StrictlyOrients r` for
+`I : MatrixInterp d`, every d. Certificate: 386 pairs (a, b) of numbers in [1024, 2047],
+b the first number of the same bit length on the T-orbit of a, integer weights up to
+81 digits, 11,612 rewrite steps (the linear program minimizes the total path length), 72
+of the 386 derivations use all eleven rules; every derivation and all 386 moments up to
+degree 4 are checked by the kernel (`decide`; about 5 minutes).
+
+## 4. Triangular interpretations with equal binary diagonals (LU-C-T20)
+
+`triangular_bitDegree`: if I is upper triangular and D_t, D_f have the same diagonal,
+then E = D_t − D_f is strictly upper triangular, a product with s strictly upper factors
+vanishes below the s-th superdiagonal (`prod_entry_zero`), and since a state path in
+dimension d rises at most d times, `BitDegree I d`. Hence
+`Moments4.triangular_equal_binary_diagonal`: upper triangular, diag(D_t) = diag(D_f),
+first diagonal entries ≥ 1, dimension ≤ 4 ⇒ no strict rule. New against C-R14/C-R15 in
+dimension 4 (triangular dimension 4 had no certificate: the alternating chains stop at
+length 4); it does not need the diagonal entries to be ≥ 1 (unlike `theorem_S_f`).
+
+The remaining triangular case is a state with D_f(i,i) ≠ D_t(i,i); the diagonal digit
+equalities force D_1(i,i) = D_2(i,i) = 0 there and D_t(i,i) = 0 or D_0(i,i) = 0. An Opus
+lane works on it (§6).
+
+## 5. Which degrees have certificates (LU-C-E2, EXECUTED)
+
+Linear program over first-return pairs (`results/bit_moments_calibration.json`):
+
+| degree | infeasible at length | found at length |
+|---|---|---|
+| 1 | — | 3 |
+| 2 | 4, 5 | 6 |
+| 3 | 6, 7 | 8 (C-R16's certificate) |
+| 4 | 8, 9 | 10 (this note) |
+| 5 | 12, by interior point (numerical, 6,334 pairs with two returns per source) | nominated at 13 by interior point (11,553 pairs, support 2,380; exact weights not recovered) |
+
+The weights grow fast (16 digits at degree 3, 81 at degree 4), which is the likely cause
+of the numerical failure at degree 5; an exact method (rational simplex, or a structured
+family) is needed there. The interior-point run at length 12 reports infeasibility, which
+would break the pattern 2D + 2; it is numerical evidence only. CONJECTURE LU-C-C3 (weakened):
+a certificate of degree D exists at some length for every D. With `triangular_bitDegree` it would settle upper triangular
+interpretations with equal binary diagonals in every dimension. Falsifier: a degree D
+with no balanced family at any length (an exact infeasibility certificate).
+
+## 6. Lanes opened this round (running at the time of writing)
+
+Two Codex `gpt-6.2-astra` xhigh lanes (`lanes/astra/C-dim4`: general real dimension 4 —
+invertibility, spectrum of X = F⁻¹T in GL₄, bit degree ≤ 4; `lanes/astra/A-twomarkers`)
+and two Opus 5.5 subagent lanes (`lanes/opus/C-diagonal`: the unequal-diagonal
+triangular case; `lanes/opus/A-reflection`: the reflection side in Lean). Their results
+are filed separately after review.
+
+## 7. Open
+
+1. General dimension 4: `BitDegree I 4` under strictness (then §3 closes it). Known
+   obstruction (C-R16 §5, lane brief): X ~ X² ~ X³ in GL₄(ℝ) allows the spectrum of the
+   primitive 5th roots of unity besides the unipotent case.
+2. Degree ≥ 5 certificates (exact methods), LU-C-C3.
+3. The unequal-diagonal triangular states.
+
+## 8. Addendum: the unequal-diagonal states (Opus lane `lanes/opus/C-diagonal`, reviewed)
+
+Lean `lean/LogicUnity/Lanes/OpusC/` (four files, re-elaborated by me from source,
+standard axioms, no `sorry`; report `lanes/opus/C-diagonal/REPORT.md`, transcribed from
+the subagent's final message because it could not write the file).
+
+- **Case split** (`unequal_diag_cases`, LU-C-T21): in an upper triangular weakly orienting
+  interpretation a state with D_f(i,i) ≠ D_t(i,i) is of one of three kinds: (A)
+  f_i = 0 = 0_i = 1_i; (B) t_i = 0 = 1_i = 2_i; (C) f_i, t_i > 0 and all ternary diagonal
+  entries 0. This corrects §4 above, which claimed 1_i = 2_i = 0 in all cases; case (A)
+  allows 2_i ≠ 0 (`patternA_two_free`).
+- **Dead unequal states are harmless** (`no_strict_of_dead_unequal'`): after normalizing
+  the markers (`normMarkers`), a state that cannot be entered from the first state
+  (`Reach`) or cannot reach the last (`CoReach`) can have its diagonal zeroed without
+  changing weak orientation or the strict rule, in the same dimension.
+- **Combined, my file `TrackC/ProofsTriangular4.lean`** (LU-C-T22):
+  `triangular_dim4_dead_unequal` — an upper triangular interpretation of dimension ≤ 4 in
+  which every state with f_i ≠ t_i is dead after normalizing has no strict rule.
+- **Live unequal states exist under weak orientation** (`live_unequal_exists`, LU-C-K8):
+  an exact upper triangular interpretation of dimension 2, all eleven rules equalities,
+  with a live state of kind (B), f₁ = 1, t₁ = 0. So removing the unequal case needs
+  strictness. EXECUTED (local search, not evidence of absence): live unequal states were
+  found only of kind (B) with f_i = 1; CONJECTURE LU-C-C4 (the lane's): a live unequal
+  state is of kind (B) with f_i = 1.
+
+Remaining for triangular dimension 4: live states of kind (B) with f_i = 1 under a strict
+rule. The ff-free variant of the moment method is infeasible at degrees 2, 3 (lane,
+EXECUTED).
+
+## 9. Graded interpretations, every dimension (LU-C-D5, LU-C-T23)
+
+`TrackC/ProofsGraded.lean`. A *grading with D + 1 levels* of an interpretation of any
+dimension is a map h from the states to {0, …, D} such that D_f(i,j) ≠ 0 ⇒ h(i) ≤ h(j)
+and D_t(i,j) ≠ D_f(i,j) ⇒ h(i) < h(j): f never lowers the level, the binary difference
+strictly raises it.
+
+- `prod_level_zero`: a product of level-respecting matrices with s strictly raising
+  factors vanishes between states whose levels differ by less than s.
+- `graded_bitDegree`: a grading with D + 1 levels gives `BitDegree I D`.
+- `graded_no_strict`: **every weakly orienting interpretation, of any dimension, that
+  admits a grading with five levels has no strict rule** (with
+  `no_strict_of_bitDegree4`).
+
+Inside one level the matrices are unrestricted except D_t = D_f there — the f-block of a
+level may oscillate (negative determinant, as in the residual region of C-R14), and the
+dimension is arbitrary. Upper triangular interpretations with equal binary diagonals are
+the case h = identity (d ≤ 4 states above the first). Block upper triangular
+interpretations whose binary diagonal blocks coincide, with at most five blocks, are
+covered in every dimension.
+
+## 10. Addendum: kind (B) (Opus lane `lanes/opus/C-kindB`, reviewed)
+
+Lean `lean/LogicUnity/Lanes/OpusC2/{KindB,Dim4}.lean` (re-elaborated by me from source,
+standard axioms, no `sorry`; report `lanes/opus/C-kindB/REPORT.txt`). Weak orientation
+only; no use of strictness was found.
+
+- `kindB_lmark_diag`: at a state with f_i > 0 and 1_i = 0, the diagonal of ◁ vanishes
+  (rule ◁1 → ◁ff).
+- `kindB_unreachable` (LU-C-T24): a kind-(B) state with f_i > 1 cannot be entered (after
+  `normMarkers`) when no state strictly between the first state and it can be entered —
+  rules f2 and t1 at (0, i) form a 2-cycle with factor f_i > 1. `kindB_first_unreachable`:
+  state 1 of kind (B) with f_1 > 1 is dead, every dimension.
+- `triangular_dim4_kindB_first`: extends `triangular_dim4_dead_unequal` — dimension ≤ 4,
+  every unequal state dead or of kind (B) with f_i > 1 and nothing enterable below it ⇒ no
+  strict rule.
+- EXECUTED (exact rationals, `ex_kindB_d3.py`): a dimension-3 weakly orienting example with
+  a live kind-(B) state and nonzero rule gaps at entries ending in it (t0, l0: gap 3) —
+  REFUTES "rule gaps through a live kind-(B) state vanish under weak orientation"; after
+  zeroing the dead state, isolating the kind-(B) state keeps weak orientation there.
+- Open (the lane's conjectures): LU-C-C4a (f_i ≤ 1 in every position), LU-C-C4b
+  (f_i ≥ 1), LU-C-C5 (isolation keeps weak orientation and the (0, last) gaps — would
+  finish dimension 4 through `dim4_no_isolated_col`).
+
+Left for triangular dimension 4, kind (B): live states with f_i ≤ 1; live states with
+f_i > 1 at positions 2, 3 with an enterable state below. Kinds (A), (C): another lane.
+
+## 11. Addendum: kinds (A) and (C) (Opus lane `lanes/opus/C-kindAC`, reviewed)
+
+Lean `lean/LogicUnity/Lanes/OpusC3/` (seven files, re-elaborated by me from source, no
+errors, no `sorry`; report `lanes/opus/C-kindAC/REPORT.txt`). Weak orientation only.
+
+- Dimension 2: states of kind (A) or (C) are never live after `normMarkers`
+  (`kindA_dim2_dead`, `kindC_dim2_dead`); `live_unequal_is_kindB_dim2` — LU-C-C4 in
+  dimension 2 apart from f₁ = 1. Proof: the identity
+  G01·Q12 + Q01·G12 + (3 − Q11)·G02 = 0 for the digit-gap sums (`gap_identity`,
+  `gapA_identity`) plus corner combinations of the marker rules.
+- Every dimension (`Restrict.lean`): if all other intermediate states are dead, the
+  interpretation restricts exactly to the 3×3 interpretation on (0, i, last)
+  (`restrict3_eval`); hence a live state of kind (A) or (C) always has a live companion
+  (`kindAC_not_alone`), and a live unequal state without a companion is of kind (B)
+  (`live_unequal_alone_is_kindB`).
+- `triangular_dim4_residual`: in triangular dimension ≤ 4 a strict rule needs a live
+  unequal state that is of kind (B) or has a live companion.
+- Obstruction (lane): with a live companion the scalar identity becomes a block identity
+  with W = 3·Id − Q_X, a multiple of G02 only for one intermediate state.
+# C-R18 — round 18 (2026-12-10, continuation C0052-ac77f3bc; Opus 5.5 session)
+
+Result of the Astra lane `lanes/astra/C-degree5` (Codex `gpt-6.2-astra`, xhigh; brief
+`lanes/astra/C-degree5/BRIEF.md`, report `REPORT.md`) and my corollaries. Kinds: §1
+CONSTRAINT (degree 5, any dimension, kernel-checked), §2 CALIBRATION (the minimum length
+of a degree-5 certificate is exactly 13: exact infeasibility below), §3 CONSTRAINT
+(corollaries: gradings with six levels; triangular dimension ≤ 5 with dead unequal
+states), §4 review, §5 open.
+
+Lean: `lean/LogicUnity/Lanes/AstraC5/` (twelve files; the certificate split into eight
+route blocks and a moment trie), `lean/LogicUnity/TrackC/ProofsGraded5.lean` (mine).
+
+## 1. Degree 5 (LU-C-T26)
+
+`Lanes.AstraC5.no_strict_of_bitDegree5 : BitDegree I 5 → ∀ r, ¬ I.StrictlyOrients r`
+for `I : MatrixInterp d`, every d — through the engine `no_strict_of_moments` of C-R17.
+Certificate (`lanes/astra/C-degree5/positive_k13_small.json`): 2,692 first-return pairs
+among the numbers 8192–16383 (length 13), positive integer weights 86,884 …
+2,001,864,083 (total 585,266,701,539), 87,431 rewrite steps, 431 derivations using all
+eleven rules; all 2,380 moments of masks with at most five ones balance. The moment
+condition is checked in Lean by a signed histogram (`MomentTrie.lean`) that must
+discharge the engine's hypothesis exactly (it does: `no_strict_of_bitDegree5` applies
+`no_strict_of_moments`). `triangular_equal_binary_diagonal` (dimension ≤ 5).
+
+## 2. Minimum length 13 (LU-C-E3; refutes the 2D + 2 pattern)
+
+For each length k = 1, …, 12 the lane gives an explicit polynomial P of degree ≤ 5 in the
+bits (Walsh coefficients, `farkas_monomial_k11_k12.json`, `separator_k*.json`) with
+P(a) > P(b) for every source a and every later visit b of the same bit length on its
+orbit — so no positive combination of such pairs is moment-balanced up to degree 5, for
+any choice of returns (exact integer arithmetic; `verify_dual.py`, re-run by me). With
+§1 the minimum length is exactly 13. Degrees 1–5: lengths 3, 6, 8, 10, 13 — the pattern
+2D + 2 of C-R17 fails at D = 5 (REFUTED). The lane also shows (PROVED, mathematical
+argument in its report) a lower bound k ≥ ⌊3D/2⌋ on acyclic shells and that later
+returns add nothing to the cone of first returns.
+
+## 3. Corollaries (LU-C-T27; mine)
+
+`TrackC/ProofsGraded5.lean`: `graded_no_strict6` — every interpretation of any dimension
+admitting a grading with six levels has no strict rule; `triangular_dim5_dead_unequal`
+— upper triangular, dimension ≤ 5, every unequal-diagonal state dead after normalizing
+the markers ⇒ no strict rule.
+
+## 4. Review
+
+- Independent Python check of the certificate (mine, also a test): 2,692 edges, every
+  target the first same-length return of its source, all 2,380 moments balanced, total
+  weight as stated.
+- The lane's verifiers `verify_positive.py` and `verify_dual.py` re-run.
+- All twelve Lean files re-elaborated from source by me (`lake env lean`, sequentially):
+  no error, no `sorry`; `no_strict_of_bitDegree5` depends on propext, Classical.choice,
+  Quot.sound; the route blocks' validity theorems on propext only.
+
+## 5. Open
+
+Degree 6 (length ≥ 9 by the lane's bound; 13 + ?); a structural family of certificates
+for every degree (LU-C-C3); general dimension 4 needs bit degree ≤ 4 under strictness
+(Astra lane C-dim4).
+
+exec
+/usr/bin/bash -lc 'ls -la lanes/astra/C-degree6' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+total 44
+drwxrwsr-x+ 1 other obsidian    34 Dec 10 15:39 .
+drwxrwsr-x+ 1 other obsidian   182 Dec 10 15:39 ..
+-rw-rw-r--  1 other obsidian  1634 Dec 10 15:39 BRIEF.md
+-rw-rw-r--  1 other obsidian 39638 Dec 10 15:39 run-1.log
+
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/BRIEF.md' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+You are a research collaborator on a private mathematics repository (this directory,
+`projects/logic-unity`). Your lane: Track C, LU-C-C3 at degree 6. TIME LIMIT: leave a
+complete REPORT.md by 16:08 CST today (about 25 minutes); keep it current.
+
+CONTEXT: `lanes/astra/C-degree5/REPORT.md` (your predecessor: degree 5 has a certificate at
+length 13 and exact Farkas separators below; methods `search_positive.py`,
+`search_dual.py`, `verify_positive.py`, `verify_dual.py`, `reduce_weights.py`; lower bound
+k ≥ ⌊3D/2⌋ on acyclic shells), `tracks/C-collatz/notes/C-R17.md`, `C-R18.md`,
+`tracks/C-collatz/results/bit_moments_calibration.json`.
+
+PROBLEM: degree 6. Find the minimum length of a degree-6 moment certificate (first-return
+pairs of same-length binary words, moments of masks with ≤ 6 ones balanced, positive integer
+weights, one derivation using all eleven rules) — exact separators (degree-≤6 polynomials
+strictly decreasing along every same-length return) for the lengths below, and an exact
+positive certificate at the minimum if found in time. A Lean module is NOT required (too
+heavy for the time); EXECUTED exact results with independent verifiers are the deliverable.
+
+RULES. Write ONLY under `lanes/astra/C-degree6/` (and `lean/LogicUnity/Lanes/AstraC6/` if
+you write any Lean). Do not edit, move or delete existing files; never delete data; no git;
+do not touch `supervisor/` or `lean/LogicUnity.lean`. Python:
+`source ~/.local/share/python-env/bin/activate`; bounded runs. Grades: PROVED, EXECUTED
+(exactly what, exact arithmetic), CONJECTURE (falsifier). Deliverable:
+`lanes/astra/C-degree6/REPORT.md`.
+
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree5/search_dual.py lanes/astra/C-degree5/search_positive.py' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat tracks/C-collatz/code/bit_moments.py' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree5/verify_dual.py lanes/astra/C-degree5/verify_positive.py' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+"""Fit a Walsh separator by squared hinge loss and certify the rounded result."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.optimize import minimize
+
+
+def graph(k):
+    base = 1 << k
+    edges = []
+    for a in range(base, 2 * base):
+        b = a
+        for _ in range(10000):
+            b = (3 * b + 1) // 2 if b & 1 else b // 2
+            if base <= b < 2 * base:
+                edges.append((a - base, b - base))
+                break
+            if b == 1:
+                break
+        else:
+            raise ValueError(a)
+    return np.asarray(edges).T
+
+
+def walsh(x):
+    y = x.copy()
+    stride = 1
+    while stride < len(y):
+        blocks = y.reshape(-1, 2 * stride)
+        left = blocks[:, :stride].copy()
+        right = blocks[:, stride:]
+        blocks[:, :stride] = left + right
+        right[:] = left - right
+        stride *= 2
+    return y
+
+
+def run(k, iterations):
+    n = 1 << k
+    src, dst = graph(k)
+    masks = np.array([m for m in range(n) if 0 < m.bit_count() <= 5])
+    def objective(x):
+        coef = np.zeros(n)
+        coef[masks] = x
+        values = walsh(coef)
+        residual = np.minimum(values[src] - values[dst] - 1, 0)
+        gradient = (np.bincount(src, residual, n) - np.bincount(dst, residual, n))
+        return 0.5 * np.dot(residual, residual), walsh(gradient)[masks]
+
+    result = minimize(objective, np.zeros(len(masks)), jac=True, method="L-BFGS-B",
+                      options={"maxiter": iterations, "maxcor": 16, "ftol": 1e-15, "gtol": 1e-12})
+    coef = np.zeros(n, dtype=np.int64)
+    scale = 1 << 20
+    coef[masks] = np.rint(result.x * scale).astype(np.int64)
+    assert sum(abs(int(z)) for z in coef) < 1 << 62
+    values = walsh(coef)
+    gaps = values[src] - values[dst]
+    print(k, len(src), len(masks), result.nit, result.fun, int(gaps.min()), int((gaps <= 0).sum()), flush=True)
+    if gaps.min() > 0:
+        path = Path(__file__).with_name(f"separator_k{k}.json")
+        path.write_text(json.dumps({"k": k, "degree": 5, "basis": "Walsh (-1)^popcount(mask & word)",
+                                    "coefficients": [[int(m), int(coef[m])] for m in masks if coef[m]]},
+                                   separators=(",", ":")) + "\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("length", type=int)
+    parser.add_argument("--iterations", type=int, default=12000)
+    args = parser.parse_args()
+    run(args.length, args.iterations)
+"""Project onto the cone of positive edge flows, then repair a rounded flow exactly."""
+import argparse
+import json
+from math import gcd, lcm
+from pathlib import Path
+from time import monotonic
+
+import numpy as np
+from flint import fmpz_mat
+from scipy.linalg import qr
+from scipy.optimize import minimize
+
+from search_dual import walsh
+
+
+def first_edges(vertices):
+    index = {int(a): i for i, a in enumerate(vertices)}
+    edges, steps = [], []
+    for i, a in enumerate(index):
+        b = a
+        for distance in range(1, 10001):
+            b = (3 * b + 1) // 2 if b & 1 else b // 2
+            if b in index:
+                edges.append((i, index[b]))
+                steps.append(distance)
+                break
+            if b == 1:
+                break
+        else:
+            raise ValueError(a)
+    return np.array(edges, dtype=int).reshape(-1, 2).T, np.array(steps)
+
+
+def face(free, constant):
+    vertices = np.array([constant])
+    for j in free:
+        assert constant & (1 << j) == 0
+        vertices = np.concatenate([vertices, vertices + (1 << j)])
+    return vertices
+
+
+def project(k, edges, iterations, degree=5):
+    n = 1 << k
+    src, dst = edges
+    masks = np.array([m for m in range(n) if 0 < m.bit_count() <= degree])
+    def loss(x, output=False):
+        coef = np.zeros(n)
+        coef[masks] = x
+        p = walsh(coef)
+        w = np.maximum(1 - (p[src] - p[dst]), 0)
+        if output:
+            return w
+        g = np.bincount(dst, w, n) - np.bincount(src, w, n)
+        return .5 * np.dot(w, w), walsh(g)[masks]
+    result = minimize(loss, np.zeros(len(masks)), jac=True, method="L-BFGS-B",
+                      options={"maxiter": iterations, "maxcor": 16, "ftol": 1e-15, "gtol": 1e-12})
+    return masks, loss(result.x, True), result
+
+
+def recover(masks, edges, weights, vertices, outfile):
+    # A well-conditioned basis allows an accurate integer rounding repair.
+    selection = np.flatnonzero(weights > 0.0001)
+    src, dst = edges[:, selection]
+    monomial = lambda ends: (ends[None, :] & masks[:, None]) == masks[:, None]
+    A = monomial(src).astype(np.int8) - monomial(dst).astype(np.int8)
+    w = weights[selection]
+    start = monotonic()
+    q, r, piv = qr(A.T, mode="economic", pivoting=True)
+    rank = (abs(r.diagonal()) > 1e-8).sum()
+    print("row rank", rank, "seconds", monotonic()-start, flush=True)
+    rows = np.sort(piv[:rank])
+    del q, r
+    q, r, piv = qr(A[rows] * w, mode="economic", pivoting=True)
+    cols = np.sort(piv[:rank])
+    del q, r
+    B = A[rows][:, cols]
+    rounded = np.rint(w * 10**8).astype(np.int64)
+    residual = -(A[rows] @ rounded)
+    print("exact solve", B.shape, flush=True)
+    solution = fmpz_mat(B.tolist()).solve(fmpz_mat([[int(x)] for x in residual]))
+    denom = lcm(*(int(z.q) for z in solution.entries()))
+    exact = [int(x)*denom for x in rounded]
+    for i, z in zip(cols, solution.entries()):
+        exact[i] += int(z.p)*(denom//int(z.q))
+    print("exact solved", "positive", min(exact)>0, "seconds", monotonic()-start, flush=True)
+    assert min(exact)>0
+    g = gcd(*exact)
+    exact = [w // g for w in exact]
+    endpoints = [[int(vertices[a]), int(vertices[b]), x] for a,b,x in zip(src,dst,exact)]
+    for m in masks:
+        assert sum(x * (int(a & m == m) - int(b & m == m)) for a,b,x in zip(src,dst,exact)) == 0
+    outfile.write_text(json.dumps({"length": int(vertices[0]).bit_length()-1, "degree": 5,
+                                   "certificate": endpoints}, separators=(",", ":"))+"\n")
+    print("saved", outfile, len(exact), len(str(max(exact))), flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("k", type=int)
+    p.add_argument("--fixed", type=lambda x:int(x,0), default=0)
+    p.add_argument("--ones", type=lambda x:int(x,0), default=0)
+    p.add_argument("--iterations", type=int, default=8000)
+    p.add_argument("--save", type=Path)
+    p.add_argument("--max-steps", type=int)
+    args = p.parse_args()
+    assert (args.ones & args.fixed) == args.ones
+    free = [j for j in range(args.k) if not ((args.fixed >> j) & 1)]
+    v = face(free, (1<<args.k) | args.ones)
+    edges, steps = first_edges(v)
+    if args.max_steps:
+        edges = edges[:, steps <= args.max_steps]
+    masks, w, res = project(len(free), edges, args.iterations)
+    print("k", args.k, "fixed", args.fixed, "ones", args.ones, "E", edges.shape[1],
+          "obj", res.fun, "iterations", res.nit, "active", (w>0.0001).sum(),
+          "grad", np.max(abs(res.jac)), flush=True)
+    if args.save and res.fun>0.1:
+        recover(masks, edges, w, v, args.save)
+
+
+if __name__ == "__main__":
+    main()
+
+ succeeded in 0ms:
+"""C-R17.  Moment-balanced certificates of every degree (the engine of C-R16, general).
+
+A certificate of degree D and length k is a family of derivations between binary words
+◁w▷ with |w| = k (w the binary expansion of a number in [2^k, 2^(k+1)) after its leading
+1; 0 -> f, 1 -> t), with positive integer weights, such that for every set S of at most D
+bit positions the weighted number of sources with ones on S equals that of targets, and
+at least one derivation uses all eleven rules.  Lean
+(`lean/LogicUnity/TrackC/ProofsBitMoments.lean`): if the value of binary words of length
+k is a polynomial of degree <= D in the bits, a certificate of degree D and length k
+excludes a strict rule.
+
+Edges: pairs (a, b) of numbers of the same bit length with b on the T-orbit of a.  The
+derivation is found by the deterministic strategy of `lanes/astra/C-triangular/
+binary_paths.derive`.  A linear program (cost: path length) nominates a support with an
+all-rule edge; exact integer weights are recovered from the nullspace of the support.
+
+    python3 bit_moments.py D k [max edges per source]   # writes ../results/bit_moments_D{D}_k{k}.json
+"""
+import json
+import os
+import sys
+from functools import reduce
+from itertools import combinations
+from math import gcd
+
+import numpy as np
+from scipy.optimize import linprog
+from scipy.sparse import coo_matrix
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "lanes", "astra", "C-triangular"))
+from binary_paths import NAMES, bits, derive  # noqa: E402
+
+
+def orbit_same_length(a, k, limit):
+    out, n = [], a
+    while n != 1 and len(out) < limit:
+        n = n >> 1 if n % 2 == 0 else (3 * n + 1) >> 1
+        if (1 << k) <= n < (2 << k):
+            out.append(n)
+    return out
+
+
+def word(n):
+    return "<" + bits(n) + ">"
+
+
+def masks(k, D):
+    return [sum(1 << i for i in ids) for t in range(1, D + 1) for ids in combinations(range(k), t)]
+
+
+def candidates(k, per_source):
+    edges = []
+    for a in range(1 << k, 2 << k):
+        for b in orbit_same_length(a, k, per_source):
+            path = derive(word(a), word(b))
+            edges.append((a, b, path, set(r for r, _ in path) == set(NAMES)))
+    return edges
+
+
+def nominate(k, D, per_source=2):
+    E = candidates(k, per_source)
+    M = masks(k, D)
+    rows, cols, data = [], [], []
+    for j, (a, b, _, _) in enumerate(E):
+        for i, m in enumerate(M):
+            v = int(a & m == m) - int(b & m == m)
+            if v:
+                rows.append(i); cols.append(j); data.append(float(v))
+        if E[j][3]:
+            rows.append(len(M)); cols.append(j); data.append(1.0)
+    A = coo_matrix((data, (rows, cols)), shape=(len(M) + 1, len(E))).tocsr()
+    rhs = np.zeros(len(M) + 1); rhs[-1] = 1
+    cost = [len(e[2]) for e in E]
+    res = linprog(cost, A_eq=A, b_eq=rhs, bounds=(0, None), method="highs")
+    if res.status != 0:
+        return None, len(E), len(M)
+    return [E[j] for j in range(len(E)) if res.x[j] > 1e-9], len(E), len(M)
+
+
+def exact_weights(support, k, D):
+    from sympy import ZZ
+    from sympy.polys.matrices import DomainMatrix
+    M = masks(k, D)
+    mat = [[int(a & m == m) - int(b & m == m) for a, b, _, _ in support] for m in M]
+    basis = DomainMatrix.from_list(mat, ZZ).nullspace().to_list()
+    if len(basis) != 1:
+        return None
+    w = [int(x) for x in basis[0]]
+    g = reduce(gcd, w)
+    if w[0] < 0:
+        g = -g
+    w = [x // g for x in w]
+    return w if all(x > 0 for x in w) else None
+
+
+def verify(cert, k, D):
+    assert all((1 << k) <= a < (2 << k) and (1 << k) <= b < (2 << k) and w > 0 for a, b, w in cert)
+    for m in [0] + masks(k, D):
+        assert sum(w * ((a & m == m) - (b & m == m)) for a, b, w in cert) == 0
+    for a, b, _ in cert:
+        assert b in orbit_same_length(a, k, 10 ** 6)
+    return True
+
+
+def build(D, k, per_source=2):
+    support, ncand, nmask = nominate(k, D, per_source)
+    if support is None:
+        return {"degree": D, "length": k, "candidates": ncand, "monomials": nmask, "found": False}
+    w = exact_weights(support, k, D)
+    if w is None:
+        return {"degree": D, "length": k, "candidates": ncand, "monomials": nmask, "found": False,
+                "note": "support without a unique positive integer weighting"}
+    cert = [[a, b, x] for (a, b, _, _), x in zip(support, w)]
+    verify(cert, k, D)
+    paths = [p for _, _, p, _ in support]
+    allrule = [i for i, (_, _, _, ok) in enumerate(support) if ok]
+    return {"degree": D, "length": k, "candidates": ncand, "monomials": nmask, "found": True,
+            "edges": len(cert), "rewrite steps": sum(map(len, paths)), "all-rule edges": len(allrule),
+            "max weight digits": len(str(max(x for *_, x in cert))), "certificate": cert,
+            "first all-rule edge": allrule[0]}
+
+
+if __name__ == "__main__":
+    D, k = int(sys.argv[1]), int(sys.argv[2])
+    per = int(sys.argv[3]) if len(sys.argv) > 3 else 2
+    res = build(D, k, per)
+    print({x: y for x, y in res.items() if x != "certificate"})
+    if res.get("found"):
+        with open(os.path.join(HERE, "..", "results", f"bit_moments_D{D}_k{k}.json"), "w") as fh:
+            json.dump(res, fh, indent=1)
+
+ succeeded in 0ms:
+"""Verify the published Farkas vectors with Python integers, independently of NumPy."""
+import json
+import argparse
+from pathlib import Path
+
+
+def verify(path, k):
+    obj = json.loads(path.read_text())
+    assert obj["k"] == k and obj["degree"] == 5
+    assert obj["basis"] == "Walsh (-1)^popcount(mask & word)"
+    coeffs = dict(obj["coefficients"])
+    assert len(coeffs) == len(obj["coefficients"])
+    assert all(type(c) is int and 0 < m < 2**k and m.bit_count() <= 5 for m, c in coeffs.items())
+    # Expand each character as product (1 - 2*x_i) into the repository's bit-monomial basis.
+    monomials = [0] * 2**k
+    for m, c in coeffs.items():
+        s = m
+        while True:
+            monomials[s] += c * (-2)**s.bit_count()
+            if s == 0:
+                break
+            s = (s - 1) & m
+    # The empty mask has zero difference on every edge and is omitted from the LP.
+    monomials[0] = 0
+    values = monomials.copy()
+    for j in range(k):
+        for x in range(2**k):
+            if x & (1 << j):
+                values[x] += values[x ^ (1 << j)]
+    gaps, count, longest = [], 0, 0
+    for a in range(2**k, 2**(k+1)):
+        b = a
+        visits = 0
+        for _ in range(10000):
+            b = (3*b+1)//2 if b % 2 else b//2
+            if b == 1:
+                break
+            if b.bit_length() == k+1:
+                visits += 1
+                gap = values[a - 2**k] - values[b - 2**k]
+                assert gap > 0, (a, b, gap)
+                if visits == 1:
+                    gaps.append(gap)
+        else:
+            raise ValueError(a)
+        count += visits
+        longest = max(longest, visits)
+    print(f"k={k} first={len(gaps)} all={count} min_first_drop={min(gaps)} max_visits={longest}")
+    return {"k": k, "all_rule_row": -1,
+            "monomial_coefficients_by_mask": [[m,c] for m,c in enumerate(monomials) if c]}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--emit-monomials", action="store_true")
+    args = parser.parse_args()
+    central = []
+    for k in range(1, 13):
+        vector = verify(Path(__file__).with_name(f"separator_k{k}.json"), k)
+        if k >= 11:
+            central.append(vector)
+    archive = Path(__file__).with_name("farkas_monomial_k11_k12.json")
+    if args.emit_monomials:
+        archive.write_text(json.dumps(central, separators=(",", ":")) + "\n")
+    assert json.loads(archive.read_text()) == central
+"""Independent integer and rewrite checks for the degree-five witness."""
+from collections import Counter
+from hashlib import sha256
+from itertools import combinations
+import json
+from math import gcd
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "C-triangular"))
+from binary_paths import NAMES, RULES, derive
+
+
+def word(n):
+    return "<" + bin(n)[3:].replace("0", "f").replace("1", "t") + ">"
+
+
+def first_return(a, k):
+    n = a
+    for distance in range(1, 10001):
+        n = n//2 if n%2 == 0 else (3*n+1)//2
+        if n.bit_length() == k+1:
+            return n, distance
+        if n == 1:
+            return None
+    raise ValueError(a)
+
+
+def verify(path):
+    obj = json.loads(path.read_text())
+    k, d, cert = obj["length"], obj["degree"], obj["certificate"]
+    assert d == 5 and k == 13 and len(set(a for a, _, _ in cert)) == len(cert)
+    graph = {a: edge for a in range(1 << k, 2 << k) if (edge := first_return(a,k)) is not None}
+    assert len(graph) == 6491
+    net = Counter()
+    routes, covering = [], []
+    steps = Counter()
+    for i, (a, b, w) in enumerate(cert):
+        assert all(type(x) is int for x in (a,b,w))
+        assert a.bit_length() == b.bit_length() == k+1 and w > 0
+        target, distance = graph[a]
+        assert target == b
+        net[a] += w
+        net[b] -= w
+        steps[distance] += 1
+        text = word(a)
+        route = derive(text, word(b))
+        for rule, pos in route:
+            lhs, rhs = RULES[NAMES.index(rule)]
+            assert 0 <= pos <= len(text)-len(lhs) and text[pos:pos+len(lhs)] == lhs
+            text = text[:pos] + rhs + text[pos+len(lhs):]
+        assert text == word(b)
+        if {rule for rule, _ in route} == set(NAMES):
+            covering.append(i)
+        routes.append(len(route))
+    assert covering and gcd(*(w for _, _, w in cert)) == 1
+    count = 0
+    for size in range(d+1):
+        for bits in combinations(range(k),size):
+            m = sum(1 << j for j in bits)
+            assert sum(w for a, w in net.items() if a & m == m) == 0, m
+            count += 1
+    first = min(covering, key=routes.__getitem__)
+    print("sha256", sha256(path.read_bytes()).hexdigest())
+    print("first returns",len(graph),"edges",len(cert),"masks",count)
+    weights = [w for _,_,w in cert]
+    print("weight min/max/total", min(weights), max(weights), sum(weights))
+    print("rewrite steps", sum(routes), "all-rule edges", len(covering),
+          "longest route", max(routes), "max T steps", max(steps))
+    print("shortest all-rule witness", cert[first][:2], "T/rewrite steps",
+          graph[cert[first][0]][1], routes[first])
+    print("T-step histogram", sorted(steps.items()))
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("certificate", type=Path, nargs="?", default=HERE / "positive_k13_small.json")
+    verify(parser.parse_args().certificate)
+
+exec
+/usr/bin/bash -lc 'cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max /proc/meminfo | head -n 8' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+cat: /sys/fs/cgroup/cpu.max: No such file or directory
+cat: /sys/fs/cgroup/memory.max: No such file or directory
+MemTotal:       48669796 kB
+MemFree:         9529064 kB
+MemAvailable:   27416852 kB
+Buffers:           59092 kB
+Cached:         16376824 kB
+SwapCached:        27900 kB
+Active:         12299428 kB
+Inactive:       18152700 kB
+
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/search.py <<'PY'
+\"\"\"Nominate degree-six separators or positive supports using a Walsh hinge loss.\"\"\"
+import argparse
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+from scipy.optimize import minimize
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / \"C-degree5\"))
+from search_dual import graph, walsh
+
+
+def run(k, iterations):
+    n = 1 << k
+    src, dst = graph(k)
+    masks = np.array([m for m in range(1, n) if m.bit_count() <= 6])
+    def evaluate(x, weights=False):
+        coef = np.zeros(n)
+        coef[masks] = x
+        values = walsh(coef)
+        w = np.maximum(1 - (values[src] - values[dst]), 0)
+        if weights:
+            return w
+        grad = np.bincount(dst, w, n) - np.bincount(src, w, n)
+        return 0.5 * np.dot(w, w), walsh(grad)[masks]
+    fit = minimize(evaluate, np.zeros(len(masks)), jac=True, method=\"L-BFGS-B\",
+                   options={\"maxiter\": iterations, \"maxcor\": 16, \"ftol\": 1e-15, \"gtol\": 1e-12})
+    w = evaluate(fit.x, True)
+    coef = np.zeros(n, dtype=np.int64)
+    coef[masks] = np.rint(fit.x * 2**20).astype(np.int64)
+    assert sum(abs(int(x)) for x in coef) < 2**61
+    values = walsh(coef)
+    gaps = values[src] - values[dst]
+    print(k, \"edges\", len(src), \"masks\", len(masks), \"iterations\", fit.nit,
+          \"loss\", fit.fun, \"min_gap\", gaps.min(), \"active\", (w>0.0001).sum(),
+          \"gradient\", max(abs(fit.jac)), flush=True)
+    if gaps.min() > 0:
+        with (HERE / f\"separator_k{k}.json\").open(\"x\") as f:
+            json.dump({\"k\": k, \"degree\": 6, \"basis\": \"Walsh (-1)"'^popcount(mask & word)",
+                       "coefficients": [[int(m), int(coef[m])] for m in masks if coef[m]]}, f,
+                       separators=(",", ":"))
+    else:
+        with (HERE / f"nomination_k{k}_{iterations}.npz").open("xb") as f:
+            np.savez_compressed(f, src=src, dst=dst, weights=w, masks=masks, dual=fit.x)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("k", type=int)
+    p.add_argument("--iterations", type=int, default=5000)
+    args = p.parse_args()
+    run(args.k, args.iterations)
+PY
+cat > lanes/astra/C-degree6/REPORT.md <<'"'EOF'
+# LU-C-C3 at degree six
+
+**PROVED from the degree-five exclusions.** A degree-six certificate requires length at least 13. Every degree-five separator is also a degree-at-most-six polynomial. Its weighted drop on a nonempty family of positive-weight returns is strictly positive, while balanced moments would give zero. Length counts the bits following the leading one. The empty word has no rewrite. [Degree-five separators and exact verification](../C-degree5/REPORT.md)
+
+The degree-six search and independent verification are in progress. The minimum remains open at this checkpoint.
+EOF" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 300 python3 -B -u lanes/astra/C-degree6/search.py 16 > lanes/astra/C-degree6/search_k16.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 300 python3 -B -u lanes/astra/C-degree6/search.py 15 > lanes/astra/C-degree6/search_k15.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 300 python3 -B -u lanes/astra/C-degree6/search.py 13 > lanes/astra/C-degree6/search_k13.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 300 python3 -B -u lanes/astra/C-degree6/search.py 14 > lanes/astra/C-degree6/search_k14.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 404ms:
+ succeeded in 548ms:
+ succeeded in 1366ms:
+ succeeded in 5909ms:
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:40:52 CST
+
+exec
+/usr/bin/bash -lc 'ls -lh lanes/astra/C-degree6' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/search_k*.log' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-triangular/binary_paths.py | head -n 170' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+total 920K
+-rw-rw-r-- 1 other nobody 1.6K Dec 10 15:39 BRIEF.md
+-rw-rw-r-- 1 other nobody  587 Dec 10 15:40 REPORT.md
+-rw-rw-r-- 1 other nobody 521K Dec 10 15:40 nomination_k16_5000.npz
+-rw-rw-r-- 1 other nobody  64K Dec 10 15:40 run-1.log
+-rw-rw-r-- 1 other nobody 2.1K Dec 10 15:40 search.py
+-rw-rw-r-- 1 other nobody   86 Dec 10 15:40 search_k13.log
+-rw-rw-r-- 1 other nobody   88 Dec 10 15:40 search_k14.log
+-rw-rw-r-- 1 other nobody  125 Dec 10 15:40 search_k15.log
+-rw-rw-r-- 1 other nobody  126 Dec 10 15:40 search_k16.log
+-rw-rw-r-- 1 other nobody  57K Dec 10 15:40 separator_k13.json
+-rw-rw-r-- 1 other nobody  91K Dec 10 15:40 separator_k14.json
+-rw-rw-r-- 1 other nobody 152K Dec 10 15:40 separator_k15.json
+
+ succeeded in 0ms:
+13 edges 6491 masks 4095 iterations 46 loss 0.0 min_gap 1048578 active 0 gradient 0.0
+14 edges 13119 masks 6475 iterations 108 loss 0.0 min_gap 1048520 active 0 gradient 0.0
+15 edges 26302 masks 9948 iterations 299 loss 4.947735597546186e-23 min_gap 1048494 active 0 gradient 1.9895196601282805e-11
+16 edges 52680 masks 14892 iterations 891 loss 7689.754490062518 min_gap -6446090 active 24943 gradient 0.0001598011375376629
+
+ succeeded in 0ms:
+"""Emit the eight binary-word derivations for the two additional coefficient signs.
+
+Run from the repository root with -B. Output goes to stdout. Every rule position
+and endpoint is checked again by runDerivation in the generated Lean module.
+"""
+
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tracks/C-collatz/code"))
+from rewriting import RULES
+
+NAMES = "fR tR f0 f1 f2 t0 t1 t2 l0 l1 l2".split()
+GROUPS = [
+    ("A", 209, 59, [True, True, False, True]),
+    ("B", 155, 63, [False, False, False, True]),
+]
+
+
+def bits(n):
+    return bin(n)[3:].translate(str.maketrans("01", "ft"))
+
+
+def derive(start, end):
+    path = []
+    word = start
+    seen = set()
+    while word != end:
+        if word in seen:
+            raise ValueError((start, end, word))
+        seen.add(word)
+        for i in (*range(2, 11), 0, 1):
+            lhs, rhs = RULES[i]
+            j = word.find(lhs)
+            if j >= 0:
+                path.append((NAMES[i], j))
+                word = word[:j] + rhs + word[j+len(lhs):]
+                break
+        else:
+            raise ValueError((start, end, word))
+    return path
+
+
+def emit_group(group, a, b, directions):
+    for side, n in [('x', a), ('y', b)]:
+        symbols = ", ".join(['.'+c for c in bits(n)] + ['.rmark'])
+        print(f"def {side}{group} : List Sym := [{symbols}]")
+    for k, forward in enumerate(directions):
+        x, y = (a, b) if forward else (b, a)
+        start, end = ['<'+'f'*k+bits(n)+'>' for n in (x, y)]
+        path = derive(start, end)
+        label = group + str(k)
+        print(f"\ndef path{label} : List (Rule × ℕ) := [")
+        entries = [f"(.{name}, {j})" for name, j in path]
+        for i in range(0, len(entries), 8):
+            print("  "+", ".join(entries[i:i+8])+("," if i+8 < len(entries) else "]"))
+        left, right = ("x", "y") if forward else ("y", "x")
+        print(f"theorem run{label} : runDerivation path{label} (frame {k} {left}{group}) = "
+              f"some (frame {k} {right}{group}) := by decide")
+        if k == 3:
+            print(f"def pos{group} : Rule → ℕ")
+            for rule in NAMES:
+                j = next(j for name, j in path if name == rule)
+                print(f"  | .{rule} => {j}")
+            print(f"theorem mem{group} (r : Rule) : (r, pos{group} r) ∈ path{label} := "
+                  "by cases r <;> decide")
+
+
+if __name__ == "__main__":
+    print("import LogicUnity.TrackC.ProofsDim2Real\n")
+    print("namespace LogicUnity.Lanes.AstraC\n\nopen LogicUnity.TrackC")
+    print("\nset_option maxRecDepth 100000\n")
+    print("def repeatF : ℕ → List Sym → List Sym\n"
+          "  | 0, w => w\n  | k+1, w => .f :: repeatF k w\n")
+    print("def frame (k : ℕ) (w : List Sym) : List Sym := .lmark :: repeatF k w\n")
+    for group in GROUPS:
+        emit_group(*group)
+    print("\nend LogicUnity.Lanes.AstraC\n")
+    for group, *_ in GROUPS:
+        for name in [*(f"run{group}{k}" for k in range(4)), f"mem{group}"]:
+            print(f"#print axioms LogicUnity.Lanes.AstraC.{name}")
+
+exec
+/usr/bin/bash -lc 'nproc && lscpu | head -n 27' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+16
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 5700G with Radeon Graphics
+CPU family:                              25
+Model:                                   80
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                0
+Microcode version:                       0xa50000d
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      96%
+CPU max MHz:                             4673.8232
+CPU min MHz:                             422.3340
+BogoMIPS:                                7585.64
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B -c 'import scipy,flint; print(scipy.__version__,flint.__version__)'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 64ms:
+1.17.1 0.9.0
+
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/verify_separators.py <<'PY'
+\"\"\"Expand Walsh characters into bit monomials and check every orbit visit with integers.\"\"\"
+from pathlib import Path
+import json
+
+HERE = Path(__file__).resolve().parent
+
+
+def verify(k):
+    source = HERE.parent / \"C-degree5\" if k <= 12 else HERE
+    data = json.loads((source / f\"separator_k{k}.json\").read_text())
+    assert data[\"k\"] == k and data[\"degree\"] <= 6
+    assert data[\"basis\"] == \"Walsh (-1)"'^popcount(mask & word)"
+    size = 1 << k
+    values = [0] * size
+    seen = set()
+    for mask, coeff in data["coefficients"]:
+        assert type(mask) is int and type(coeff) is int and 0 < mask < size
+        assert mask.bit_count() <= data["degree"] and mask not in seen
+        seen.add(mask)
+        u = mask
+        while True:
+            values[u] += coeff * (-2)**u.bit_count()
+            if u == 0:
+                break
+            u = (u-1) & mask
+    for j in range(k):
+        bit = 1 << j
+        for i in range(size):
+            if i & bit:
+                values[i] += values[i ''^ bit]
+    first = later = longest = 0
+    minimum = None
+    for a in range(size, 2 * size):
+        n = a
+        visits = 0
+        for steps in range(1, 10001):
+            n = (3*n+1)//2 if n % 2 else n//2
+            if n == 1:
+                break
+            if size <= n < 2*size:
+                gap = values[a-size] - values[n-size]
+                assert gap > 0, (k, a, n, gap)
+                visits += 1
+                minimum = gap if minimum is None else min(gap, minimum)
+        else:
+            raise ArithmeticError(("orbit bound exhausted", a))
+        later += visits
+        first += int(visits > 0)
+        longest = max(longest, steps)
+    print(k, first, later, minimum, longest, flush=True)
+
+
+if __name__ == "__main__":
+    print("k first all min_drop max_T_steps_to_1")
+    for length in range(1, 16):
+        verify(length)
+PY
+source ~/.local/share/python-env/bin/activate && timeout 120 python3 -B lanes/astra/C-degree6/verify_separators.py > lanes/astra/C-degree6/verified_separators.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 461ms:
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/verified_separators.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+k first all min_drop max_T_steps_to_1
+1 1 1 2097152 5
+2 3 5 1398100 11
+3 7 18 1048604 13
+4 13 36 1049862 70
+5 24 76 1048578 71
+6 50 203 1048582 75
+7 100 569 1048574 81
+8 213 1648 1048578 91
+9 428 3019 1048582 113
+10 884 4711 1048568 115
+11 1787 10339 1051178 150
+12 3569 15449 1048592 165
+13 6491 30234 1048578 174
+14 13119 61574 1048520 194
+15 26302 124733 1048494 214
+
+exec
+/usr/bin/bash -lc "ls /usr/lib/x86_64-linux-gnu | rg 'm4ri|flint|ntl|iml|openblas'" in /home/other/storage/projects/palace2/projects/logic-unity
+ exited 1 in 0ms:
+ls: cannot access '/usr/lib/x86_64-linux-gnu': No such file or directory
+
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:42:37 CST
+
+exec
+/usr/bin/bash -lc 'ls -d /usr/include/m4ri* /usr/include/flint* /usr/include/eigen3 /usr/include/gmp*' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "ldconfig -p | rg -i 'm4ri|flint|linbox|openblas|fflas|iml|ntl|gmp'" in /home/other/storage/projects/palace2/projects/logic-unity
+ exited 2 in 0ms:
+ls: cannot access '/usr/include/m4ri*': No such file or directory
+ls: cannot access '/usr/include/flint*': No such file or directory
+ls: cannot access '/usr/include/eigen3': No such file or directory
+/usr/include/gmp.h
+/usr/include/gmpxx.h
+
+ succeeded in 0ms:
+	libgmpxx.so.4 (libc6,x86-64) => /usr/lib/libgmpxx.so.4
+	libgmpxx.so (libc6,x86-64) => /usr/lib/libgmpxx.so
+	libgmp.so.10 (libc6,x86-64) => /usr/lib/libgmp.so.10
+	libgmp.so (libc6,x86-64) => /usr/lib/libgmp.so
+	libImlib2.so.1 (libc6,x86-64) => /usr/lib/libImlib2.so.1
+	libImlib2.so (libc6,x86-64) => /usr/lib/libImlib2.so
+	libHSinteger-gmp-1.1-ghc9.6.7.so (libc6,x86-64) => /usr/lib/libHSinteger-gmp-1.1-ghc9.6.7.so
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B -c 'import importlib.util as u; print([(x,u.find_spec(x)) for x in [\"galois\",\"sage\",\"flint\",\"numba\",\"sksparse\"]])'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+[('galois', None), ('sage', None), ('flint', ModuleSpec(name='flint', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7fa6c1889eb0>, origin='/home/other/.local/share/python-env/lib/python3.14/site-packages/flint/__init__.py', submodule_search_locations=['/home/other/.local/share/python-env/lib/python3.14/site-packages/flint'])), ('numba', None), ('sksparse', None)]
+
+codex
+The independent integer check excludes every length through 15, including all later visits to each shell. Length 16 has a numerical candidate. I’m now recovering integer weights and will check them against every moment and the rewrite rules.
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/REPORT.md <<'EOF'
+# LU-C-C3 at degree six
+
+**PROVED. A degree-six certificate requires length at least 16.** Every length from 1 through 15 has an explicit polynomial of degree at most six that strictly decreases along every same-length return. Length counts the bits following the leading one. At length zero the empty framed word has no rewrite.
+
+**EXECUTED, exact integer verification.** The checker expands each Walsh character into bit monomials, evaluates the polynomial with Python integers and traces every orbit until 1. At lengths 13, 14 and 15 it checked respectively 30,234, 61,574 and 124,733 later visits. The minimum drops were respectively 1,048,578, 1,048,520 and 1,048,494. The degree-five certificates cover lengths 1 through 12 and passed the same checker. Moment balance would force a zero weighted sum of these drops, contradicting strict positivity. [Length 13](separator_k13.json) · [Length 14](separator_k14.json) · [Length 15](separator_k15.json) · [Lengths 1–12](../C-degree5/REPORT.md) · [Independent verifier](verify_separators.py) · [Full check log](verified_separators.log)
+
+**Numerical checkpoint.** Of the 52,680 first returns at length 16, a squared-hinge Walsh projection nominated 24,943 edges with weights above 0.0001. Positive integer recovery and rewrite verification are pending. [Search](search.py) · [Length-16 log](search_k16.log)
+EOF
+cat > lanes/astra/C-degree6/prepare_lift.py <<'PY'
+\"\"\"Refine a positive support and prepare the monomial system for binary lifting.\"\"\"
+from pathlib import Path
+import numpy as np
+from scipy.sparse.linalg import LinearOperator, lsmr
+from search import HERE, walsh
+
+k = 16
+n = 1 << k
+f = np.load(HERE / \"nomination_k16_5000.npz\")
+masks = f[\"masks\"].astype(np.int32)
+indices = np.flatnonzero(f[\"weights\"] > 0.002)
+indices = indices[np.argsort(-f[\"weights\"][indices], kind=\"stable\")]
+src, dst, w = (f[key][indices] for key in (\"src\", \"dst\", \"weights\"))
+def matvec(x):
+    endpoint = np.bincount(src, x, n) - np.bincount(dst, x, n)
+    return walsh(endpoint)[masks]
+def rmatvec(y):
+    coef = np.zeros(n)
+    coef[masks] = y
+    val = walsh(coef)
+    return val[src] - val[dst]
+A = LinearOperator((len(masks), len(src)), matvec=matvec, rmatvec=rmatvec, dtype=float)
+for i in range(2):
+    err = matvec(w)
+    z = lsmr(A, err, atol=2e-14, btol=2e-14, maxiter=4000)
+    w -= z[0]
+    print(\"refine\", z[1:5], \"minimum\", min(w), \"max residual\", max(abs(matvec(w))), flush=True)
+assert min(w)>0
+rounded = np.rint(w * 2**44).astype(np.int64)
+with (HERE / \"system.bin\").open(\"xb\") as out:
+    np.array([k,len(masks),len(src)],dtype=\"<i4\").tofile(out)
+    for x in (masks, src, dst):
+        x.astype(\"<i4\").tofile(out)
+    rounded.astype(\"<i8\").tofile(out)
+PY
+source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 120 python3 -B -u lanes/astra/C-degree6/prepare_lift.py > lanes/astra/C-degree6/refine.log 2>&1" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 10030ms:
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/factor.cpp <<'CPP'
+// Select independent columns in descending nominated weight order and invert modulo 2.
+#include <algorithm>
+#include <bit>
+#include <cstdint>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <vector>
+
+using Row = std::vector<uint64_t>;
+
+static void add(uint64_t *a, const uint64_t *b, int width) {
+    for (int j=0; j<width; ++j) a[j] "'^= b[j];
+}
+int main() {
+    std::ifstream input("system.bin", std::ios::binary);
+    int k, r, e;
+    auto read = [&](auto *p, size_t n) {
+        if (!input.read(reinterpret_cast<char*>(p), n*sizeof(*p))) throw std::runtime_error("system read");
+    };
+    read(&k,1); read(&r,1); read(&e,1);
+    std::vector<int> mask(r), src(e), dst(e), piv;
+    read(mask.data(),r); read(src.data(),e); read(dst.data(),e);
+    const int offset=(e+63)/64, iw=(r+63)/64, width=offset+iw;
+    std::vector<Row> mat(r, Row(width));
+    for (int i=0; i<r; ++i) {
+        int m = mask[i];
+        for (int j=0; j<e; ++j) {
+            bool differing = ((src[j]&m)==m) != ((dst[j]&m)==m);
+            mat[i][j/64] |= uint64_t(differing)<<(j%64);
+        }
+        mat[i][offset+i/64] = uint64_t(1)<<(i%64);
+    }
+    std::vector<Row> tab(256, Row(width));
+    std::vector<int> pattern(256);
+    for (int j=0; j<e && int(piv.size())<r; j+=8) {
+        int base=piv.size(), independent=0;
+        auto panel = [&](int i) {return int((mat[i][j/64]>>(j%64)) & 255);};
+        // Choose rows spanning the panel on the unprocessed rows.
+        int echelon[8]={};
+        for (int i=base; i<r && independent<8; ++i) {
+            int b=panel(i);
+            while (b) {
+                int t=std::countr_zero(unsigned(b));
+                if (echelon[t]) {b''^=echelon[t]; continue;}
+                echelon[t]=b;
+                std::swap(mat[base+independent], mat[i]);
+                ++independent;
+                break;
+            }
+        }
+        if (!independent) continue;
+        int count=0, positions[8]={};
+        for (int bit=0; bit<8 && count<independent; ++bit) {
+            int q=count;
+            while (q<independent && !(panel(base+q)&(1<<bit))) ++q;
+            if (q==independent) continue;
+            std::swap(mat[base+q],mat[base+count]);
+            for (int i=0; i<independent; ++i)
+                if (i!=count && (panel(base+i)&(1<<bit)))
+                    add(mat[base+i].data(),mat[base+count].data(),width);
+            positions[count++]=bit;
+            piv.push_back(j+bit);
+        }
+        if (count!=independent) throw std::runtime_error("panel rank");
+        for (int b=1; b<(1<<count); ++b) {
+            int bit=std::countr_zero(unsigned(b));
+            auto &prev=tab[b''^(1<<bit)], &v=mat[base+bit], &out=tab[b];
+            for (int h=0; h<width; ++h) out[h]=prev[h]''^v[h];
+        }
+        for (int b=0; b<256; ++b) {
+            int s=0;
+            for (int h=0; h<count; ++h) s |= ((b>>positions[h])&1)<<h;
+            pattern[b]=s;
+        }
+        for (int i=0; i<r; ++i) if (i<base || i>=base+count) {
+            int s=pattern[panel(i)];
+            if (s) add(mat[i].data(),tab[s].data(),width);
+        }
+    }
+    std::cout<<"rank "<<piv.size()<<" rows "<<r<<" edges "<<e<<std::endl;
+    if (int(piv.size())!=r) return 2;
+    // Check the selected columns of the reduced matrix are exactly the identity.
+    for (int i=0; i<r; ++i) for (int h=0; h<r; ++h) {
+        int j=piv[h];
+        if (((mat[i][j/64]>>(j%64))&1) != (i==h)) throw std::runtime_error("RREF");
+    }
+    std::ofstream out("inverse.bin",std::ios::binary);
+    out.write(reinterpret_cast<char*>(piv.data()),r*sizeof(int));
+    for (auto &row : mat) out.write(reinterpret_cast<char*>(row.data()+offset),iw*8);
+    if (!out) throw std::runtime_error("inverse write");
+    std::cout<<"last pivot "<<piv.back()<<std::endl;
+}
+CPP
+g++ -O3 -march=native -std=c++20 lanes/astra/C-degree6/factor.cpp -o lanes/astra/C-degree6/factor' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 950ms:
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/refine.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:44:16 CST
+
+ succeeded in 0ms:
+refine (1, 1081, 5.262636466636153e-12, np.float64(6.465352883121663e-11)) minimum 0.0020916872366812376 max residual 4.707345624410664e-13
+refine (1, 1099, 1.7277978822559556e-22, np.float64(2.2925478368289278e-21)) minimum 0.002091687236680858 max residual 1.7053025658242404e-13
+
+exec
+/usr/bin/bash -lc 'cd lanes/astra/C-degree6 && timeout 180 ./factor > factor.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 16432ms:
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/factor.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+rank 14892 rows 14892 edges 24877
+last pivot 14893
+
+exec
+/usr/bin/bash -lc 'df -h lanes/astra/C-degree6' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1       3.7T  1.5T  2.2T  41% /home/other/storage/projects/palace2/projects/logic-unity
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B -c 'import flint,importlib.util; print([s for s in dir(flint.fmpq) if \"recon\" in s or \"mod\" in s]); print(importlib.util.find_spec(\"gmpy2\")); print([s for s in dir(flint.fmpz) if \"gcd\" in s])'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+[]
+ModuleSpec(name='gmpy2', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7f167e68a990>, origin='/home/other/.local/share/python-env/lib/python3.14/site-packages/gmpy2/__init__.py', submodule_search_locations=['/home/other/.local/share/python-env/lib/python3.14/site-packages/gmpy2'])
+['gcd']
+
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/lift.cpp <<'CPP'
+// Dixon lifting in base two for the correction B x = -A q.
+// At each step the parity table multiplies by B"'^{-1} mod 2. All carries are checked.
+#include <algorithm>
+#include <bit>
+#include <chrono>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+template<class T> void read(std::ifstream &in, T *p, size_t n) {
+    if (!in.read(reinterpret_cast<char*>(p),n*sizeof(T))) throw std::runtime_error("read");
+}
+template<class T> void upper_zeta(std::vector<T> &a) {
+    int n=a.size();
+    for (int step=1; step<n; step*=2)
+        for (int j=0; j<n; j+=2*step)
+            for (int h=0; h<step; ++h) a[j+h] += a[j+step+h];
+}
+int main(int argc, char **argv) {
+    if (argc!=2) return 1;
+    const int maxbits=std::stoi(argv[1]);
+    if (maxbits<=0 || maxbits%1024) return 1;
+    std::ifstream in("system.bin",std::ios::binary), inv("inverse.bin",std::ios::binary);
+    int k,r,e; read(in,&k,1); read(in,&r,1); read(in,&e,1);
+    int n=1<<k, words=(r+63)/64;
+    std::vector<int> masks(r), src(e), dst(e), piv(r), ps(r), pt(r), rhs(r);
+    std::vector<int64_t> q(e), initial(n);
+    read(in,masks.data(),r); read(in,src.data(),e); read(in,dst.data(),e); read(in,q.data(),e);
+    read(inv,piv.data(),r);
+    for (int i=0; i<e; ++i) {
+        initial[src[i]]-=q[i]; initial[dst[i]]+=q[i];
+    }
+    upper_zeta(initial);
+    for (int i=0;i<r;++i) {
+        if (std::abs(initial[masks[i]])>10000000) throw std::runtime_error("large initial residual");
+        rhs[i]=initial[masks[i]]; ps[i]=src[piv[i]]; pt[i]=dst[piv[i]];
+    }
+    constexpr int block=6, width=1<<block;
+    int groups=(r+block-1)/block;
+    std::vector<uint64_t> table(size_t(groups)*width*words);
+    auto entry = [&](int g,int s) {return table.data()+(size_t(g)*width+s)*words;};
+    std::vector<uint64_t> packed(words);
+    for (int i=0;i<r;++i) {
+        read(inv,packed.data(),words);
+        for (int j=0;j<r;++j) {
+            if ((packed[j/64]>>(j%64))&1)
+                entry(j/block,1<<(j%block))[i/64] |= uint64_t(1)<<(i%64);
+        }
+    }
+    for (int g=0;g<groups;++g) for (int s=1;s<width;++s) {
+        if (std::has_single_bit(unsigned(s))) continue;
+        auto *a=entry(g,s&(s-1)), *b=entry(g,s&-s), *out=entry(g,s);
+        for (int j=0;j<words;++j) out[j]=a[j]''^b[j];
+    }
+    std::ofstream out("digits.bin",std::ios::binary);
+    if (!out) throw std::runtime_error("digits");
+    std::vector<uint8_t> digit_byte(r);
+    std::vector<int> hist(n), padded(groups*block);
+    auto start=std::chrono::steady_clock::now();
+    for (int bit=0;bit<maxbits;++bit) {
+        std::copy(rhs.begin(),rhs.end(),padded.begin());
+        std::fill(packed.begin(),packed.end(),0);
+        for (int g=0;g<groups;++g) {
+            int s=0;
+            for (int h=0;h<block;++h) s|=(padded[g*block+h]&1)<<h;
+            auto *part=entry(g,s);
+            for (int j=0;j<words;++j) packed[j]''^=part[j];
+        }
+        std::fill(hist.begin(),hist.end(),0);
+        for (int i=0;i<r;++i) {
+            int d=(packed[i/64]>>(i%64))&1;
+            digit_byte[i] |= d<<(bit%8);
+            hist[ps[i]]+=d; hist[pt[i]]-=d;
+        }
+        upper_zeta(hist);
+        for (int i=0;i<r;++i) {
+            int v=rhs[i]-hist[masks[i]];
+            if (v%2) throw std::runtime_error("nonintegral carry");
+            rhs[i]=v/2;
+        }
+        if (bit%8==7) {
+            out.write(reinterpret_cast<char*>(digit_byte.data()),r);
+            std::fill(digit_byte.begin(),digit_byte.end(),0);
+        }
+        if (bit%1024==1023) {
+            out.flush();
+            if (!out) throw std::runtime_error("digits write");
+            std::cout<<bit+1<<" bits, seconds "<<std::chrono::duration<double>(
+                std::chrono::steady_clock::now()-start).count()<<std::endl;
+            if (std::ifstream("STOP_LIFT").good()) break;
+        }
+    }
+}
+CPP
+g++ -O3 -march=native -std=c++20 lanes/astra/C-degree6/lift.cpp -o lanes/astra/C-degree6/lift && cd lanes/astra/C-degree6 && timeout 920 ./lift 131072 > lift.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'head -n 90 tracks/C-collatz/code/rewriting.py' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:45:17 CST
+
+ succeeded in 0ms:
+"""C-R02.  The Yolcu-Aaronson-Heule mixed-base rewriting system T for the Collatz map, and
+constraints on termination proofs for it.
+
+Source: E. Yolcu, S. Aaronson, M. Heule, "An automated approach to the Collatz conjecture"
+(arXiv 2105.14697), Section 3.2.  Symbols: f, t binary digits 0, 1; 0, 1, 2 ternary digits;
+'<' the left end marker (standing for the leading digit 1); '>' the right end marker.
+A string < w > has the value obtained by reading w left to right: f: x -> 2x, t: x -> 2x+1,
+0/1/2: x -> 3x + digit, starting from 1.  Termination of T is equivalent to the Collatz
+conjecture (their Theorem 3.17).
+
+What this file establishes, all by exact finite computation:
+
+ 1. every rule either preserves the value (the nine auxiliary rules) or applies the Collatz
+    map T(n) (the two dynamic rules);
+ 2. PARIKH CYCLES: the changes the rules make to the symbol counts satisfy a positive
+    integer relation involving every rule.  Hence no potential depending only on how many
+    of each digit a string contains -- with values in any well-order, of any functional
+    form -- can decrease strictly under any rule while not increasing under the others
+    (Theorem P in notes/C-R02.md);
+ 3. DIMENSION ONE: no affine interpretation x -> m x + v over the naturals orients all
+    eleven rules weakly and one strictly, in any of the proof modes used in the paper
+    (z3, unbounded integers; a hand proof of the main case is in the note);
+ 4. STRUCTURED SEGMENTS: closed-form derivations along the orbit of 2^(p+1) - 1, the
+    rewriting form of the ascending "shadow" orbits of lemma C-L1.
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import sys
+from fractions import Fraction
+
+RULES = [
+    ("f>", ">"), ("t>", "2>"),                                  # dynamic: n/2, (3n+1)/2
+    ("f0", "0f"), ("f1", "0t"), ("f2", "1f"),                   # auxiliary A
+    ("t0", "1t"), ("t1", "2f"), ("t2", "2t"),
+    ("<0", "<t"), ("<1", "<ff"), ("<2", "<ft"),                 # auxiliary B
+]
+DYNAMIC = {0, 1}
+DIGITS = "ft012"
+
+
+def value(s: str) -> int:
+    assert s[0] == "<" and s[-1] == ">"
+    x = 1
+    for ch in s[1:-1]:
+        x = {"f": 2 * x, "t": 2 * x + 1, "0": 3 * x, "1": 3 * x + 1, "2": 3 * x + 2}[ch]
+    return x
+
+
+def T(n: int) -> int:
+    return n // 2 if n % 2 == 0 else (3 * n + 1) // 2
+
+
+def successors(s: str):
+    for i, (l, r) in enumerate(RULES):
+        start = 0
+        while True:
+            k = s.find(l, start)
+            if k < 0:
+                break
+            yield i, s[:k] + r + s[k + len(l):]
+            start = k + 1
+
+
+def rules_respect_values(max_len: int = 7) -> bool:
+    for n in range(0, max_len + 1):
+        for w in itertools.product(DIGITS, repeat=n):
+            s = "<" + "".join(w) + ">"
+            v = value(s)
+            for i, t in successors(s):
+                if value(t) != (T(v) if i in DYNAMIC else v):
+                    return False
+    return True
+
+
+def normalize(s: str, allowed=None, limit: int = 10 ** 6) -> tuple[str, list[int]]:
+    """Rewrite with the first applicable rule (leftmost occurrence) among `allowed` until
+    none applies.  Returns the normal form and the list of rule indices used."""
+    used = []
+    for _ in range(limit):
+        for i, (l, r) in enumerate(RULES):
+            if allowed is not None and i not in allowed:
+                continue
+            k = s.find(l)
+            if k >= 0:
+                s = s[:k] + r + s[k + len(l):]
+                used.append(i)
+                break
+        else:
+
+exec
+/usr/bin/bash -lc 'ls -lh lanes/astra/C-degree6 | tail -n 28' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+total 42M
+-rw-rw-r-- 1 other nobody 1.6K Dec 10 15:39 BRIEF.md
+-rw-rw-r-- 1 other nobody 1.4K Dec 10 15:43 REPORT.md
+-rw-rw-r-- 1 other nobody  14M Dec 10 15:45 digits.bin
+-rwxrwxr-x 1 other nobody  32K Dec 10 15:44 factor
+-rw-rw-r-- 1 other nobody 3.8K Dec 10 15:44 factor.cpp
+-rw-rw-r-- 1 other nobody   51 Dec 10 15:44 factor.log
+-rw-rw-r-- 1 other nobody  27M Dec 10 15:44 inverse.bin
+-rwxrwxr-x 1 other nobody  33K Dec 10 15:45 lift
+-rw-rw-r-- 1 other nobody 3.8K Dec 10 15:45 lift.cpp
+-rw-rw-r-- 1 other nobody  188 Dec 10 15:45 lift.log
+-rw-rw-r-- 1 other nobody 521K Dec 10 15:40 nomination_k16_5000.npz
+-rw-rw-r-- 1 other nobody 1.3K Dec 10 15:43 prepare_lift.py
+-rw-rw-r-- 1 other nobody  282 Dec 10 15:43 refine.log
+-rw-rw-r-- 1 other nobody  89K Dec 10 15:45 run-1.log
+-rw-rw-r-- 1 other nobody 2.1K Dec 10 15:40 search.py
+-rw-rw-r-- 1 other nobody   86 Dec 10 15:40 search_k13.log
+-rw-rw-r-- 1 other nobody   88 Dec 10 15:40 search_k14.log
+-rw-rw-r-- 1 other nobody  125 Dec 10 15:40 search_k15.log
+-rw-rw-r-- 1 other nobody  126 Dec 10 15:40 search_k16.log
+-rw-rw-r-- 1 other nobody  57K Dec 10 15:40 separator_k13.json
+-rw-rw-r-- 1 other nobody  91K Dec 10 15:40 separator_k14.json
+-rw-rw-r-- 1 other nobody 152K Dec 10 15:40 separator_k15.json
+-rw-rw-r-- 1 other nobody 447K Dec 10 15:43 system.bin
+-rw-rw-r-- 1 other nobody  370 Dec 10 15:41 verified_separators.log
+-rw-rw-r-- 1 other nobody 1.9K Dec 10 15:41 verify_separators.py
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B -c 'import flint,gmpy2; from pathlib import Path; print(list(Path(flint.__file__).resolve().parent.parent.glob(\"*flint*\"))); print([x for x in dir(gmpy2) if \"recon\" in x or \"sqrt\" in x or \"gcd\" in x])'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+[PosixPath('/home/other/.local/share/python-env/lib/python3.14/site-packages/python_flint.libs'), PosixPath('/home/other/.local/share/python-env/lib/python3.14/site-packages/python_flint-0.9.0.dist-info'), PosixPath('/home/other/.local/share/python-env/lib/python3.14/site-packages/flint')]
+['gcd', 'gcdext', 'isqrt', 'isqrt_rem', 'rec_sqrt', 'sqrt']
+
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/recover.py <<'PY'
+\"\"\"Rational reconstruction of the binary lifts and writing explicit integer edge weights.\"\"\"
+import argparse
+from math import gcd, lcm
+from pathlib import Path
+import struct
+import numpy as np
+from gmpy2 import mpz
+
+HERE = Path(__file__).resolve().parent
+
+
+def reconstruct(value, bits):
+    modulus = mpz(1) << bits
+    bound = (modulus//2).isqrt() if hasattr(modulus, \"isqrt\") else (mpz(1) << ((bits-2)//2))
+    r0, r1, t0, t1 = modulus, value % modulus, 0, 1
+    while r1 > bound:
+        q, r = divmod(r0, r1)
+        r0, r1, t0, t1 = r1, r, t1, t0-q*t1
+    if t1 < 0:
+        t1, r1 = -t1, -r1
+    if t1 > bound or gcd(t1,r1)"'!=1 or (value*t1-r1)%modulus:
+        return None
+    return r1, t1
+
+
+def recover(bits):
+    with (HERE/"system.bin").open("rb") as f:
+        k, r, e = map(int,np.fromfile(f,"<i4",3))
+        masks, src, dst = [np.fromfile(f,"<i4",n) for n in (r,e,e)]
+        rounded=np.fromfile(f,"<i8",e).tolist()
+    with (HERE/"inverse.bin").open("rb") as f:
+        piv=np.fromfile(f,"<i4",r)
+    digits=np.memmap(HERE/"digits.bin",mode="r",dtype="u1",shape=(bits//8,r))
+    denom=1
+    for i in range(12):
+        val=mpz.from_bytes(digits[:,i].tobytes(), "little")
+        frac=reconstruct(val,bits)
+        if not frac or frac!=reconstruct(val,bits-256):
+            print("insufficient reconstruction precision",bits,i,flush=True)
+            return False
+        denom=lcm(denom,int(frac[1]))
+    print("precision",bits,"common denominator bits",denom.bit_length(),flush=True)
+    mod=mpz(1)<<bits
+    modulo=mod-1
+    D=mpz(denom)
+    corrected=[mpz(q)*D for q in rounded]
+    for base in range(0,r,128):
+        rows=np.ascontiguousarray(digits[:,base:base+128].T)
+        for j, row in enumerate(rows):
+            numerator=(mpz.from_bytes(row.tobytes(),"little")*D)&modulo
+            if numerator>mod//2:
+                numerator-=mod
+            if abs(numerator).bit_length()>bits//2:
+                print("denominator incomplete or precision insufficient at",base+j,flush=True)
+                return False
+            corrected[piv[base+j]]+=numerator
+    assert min(corrected)>0, "negative corrected weight"
+    g=gcd(*corrected)
+    corrected=[int(v)//g for v in corrected]
+    # Check balance before serializing.
+    net=[0]*(1<<k)
+    for a,b,w in zip(src,dst,corrected):
+        net[a]+=w
+        net[b]-=w
+    for j in range(k):
+        step=1<<j
+        for lo in range(0,1<<k,2*step):
+            for i in range(lo,lo+step):
+                net[i]+=net[i+step]
+    assert all(net[m]==0 for m in [0,*masks])
+    with (HERE/"positive_k16.bin").open("xb") as f:
+        f.write(b"LUC6INT1"+struct.pack("<III",k,6,e))
+        for a,b,w in zip(src,dst,corrected):
+            nb=(w.bit_length()+7)//8
+            f.write(struct.pack("<III",(1<<k)+int(a),(1<<k)+int(b),nb))
+            f.write(w.to_bytes(nb,"little"))
+    print("positive certificate",e,"weights, max bits",max(corrected).bit_length(),flush=True)
+    return True
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("bits",type=int)
+    a=p.parse_args()
+    assert a.bits%8==0 and a.bits>256
+    raise SystemExit(0 if recover(a.bits) else 2)
+PY
+cat lanes/astra/C-degree6/lift.log | tail -n 3' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+47104 bits, seconds 32.9229
+48128 bits, seconds 33.6069
+49152 bits, seconds 34.2776
+
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:45:50 CST
+
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 120 python3 -B -u lanes/astra/C-degree6/recover.py 49152 > lanes/astra/C-degree6/recover_49152.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 2198ms:
+exec
+/usr/bin/bash -lc 'tail -n 1 lanes/astra/C-degree6/lift.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+70656 bits, seconds 49.2948
+
+exec
+/usr/bin/bash -lc 'head -n 4 /proc/meminfo' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/recover_49152.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+MemTotal:       48669796 kB
+MemFree:         3177624 kB
+MemAvailable:   26175996 kB
+Buffers:           94488 kB
+
+ succeeded in 0ms:
+precision 49152 common denominator bits 12460
+positive certificate 24877 weights, max bits 12507
+
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree5/reduce_weights.py' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+"""Find short integer flows on the established support using a congruence and LLL."""
+from math import gcd, lcm
+from pathlib import Path
+import argparse
+import json
+
+import numpy as np
+from flint import fmpz_mat
+from scipy.linalg import qr
+
+HERE = Path(__file__).resolve().parent
+
+
+def congruence_basis(residues, modulus):
+    """A row basis for the integer vectors orthogonal to residues modulo modulus."""
+    common = gcd(modulus, *residues)
+    modulus //= common
+    residues = [x // common for x in residues]
+    size = len(residues)
+    if modulus == 1:
+        return fmpz_mat(np.eye(size,dtype=int).tolist())
+    coprime = next((i for i,c in enumerate(residues) if gcd(c,modulus)==1), None)
+    if coprime is None:
+        # A unimodular change of coordinates sends the residue column to (g,0,...,0).
+        from gmpy2 import gcdext
+        rows = np.eye(size,dtype=int).astype(object)
+        for i in range(1,size):
+            a, b = residues[0], residues[i]
+            if not b:
+                continue
+            g,u,v = map(int,gcdext(a,b))
+            left, right = rows[0].copy(), rows[i].copy()
+            rows[0] = u*left+v*right
+            rows[i] = -(b//g)*left+(a//g)*right
+            residues[0], residues[i] = g,0
+        rows[0] *= modulus
+    else:
+        rows = np.eye(size,dtype=int).astype(object)
+        inverse = pow(residues[coprime],-1,modulus)
+        for i in range(size):
+            rows[i,coprime] = (-residues[i]*inverse)%modulus
+        rows[coprime,coprime] = modulus
+    return fmpz_mat(rows.tolist())
+
+
+def nearest(basis, target, scale):
+    """Round real-lattice coordinates exactly, with target recorded as an integer ratio."""
+    columns = basis.transpose()
+    coordinates = columns.solve(fmpz_mat([[z] for z in target]))
+    rounded = []
+    for z in coordinates.entries():
+        n, d = int(z.p), int(z.q)*scale
+        rounded.append([(2*n+d)//(2*d)])
+    return [int(z) for z in (columns*fmpz_mat(rounded)).entries()]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--groups", type=int, default=4)
+    parser.add_argument("--scale-digits", type=int, default=17)
+    parser.add_argument("--output", type=Path, default=HERE/"positive_k13_short.json")
+    args = parser.parse_args()
+    obj = json.loads((HERE / "positive_k13.json").read_text())
+    cert = obj["certificate"]
+    k,d = obj["length"],obj["degree"]
+    src,dst = (np.array([e[i] for e in cert]) for i in (0,1))
+    w = [e[2] for e in cert]
+    largest = max(w)
+    masks = np.array([m for m in range(1<<k) if 0<m.bit_count()<=d])
+    has = lambda ends: (masks[:,None] & ends[None,:]) == masks[:,None]
+    A = has(src).astype(np.int8) - has(dst).astype(np.int8)
+    _, R, piv = qr(A*np.array([z/largest for z in w]), pivoting=True, mode="economic")
+    rank = len(masks)
+    assert min(abs(R.diagonal()))>1e-12
+    base, free = np.sort(piv[:rank]),np.sort(piv[rank:])
+    B = fmpz_mat(A[:,base].tolist())
+    print("basis",len(base),"free",len(free), flush=True)
+    rng = np.random.default_rng(239)
+    probe = fmpz_mat([[int(z)] for z in rng.integers(-100,101,rank)])
+    v = B.transpose().solve(probe).entries()
+    denom = lcm(*(int(z.q) for z in v))
+    lifted = np.array([int(z.p)*(denom//int(z.q)) for z in v], dtype=object)
+    residues = (lifted @ A[:,free]) % denom
+    print("congruence digits",len(str(denom)), flush=True)
+    groups = np.array_split(np.arange(len(free)), args.groups)
+    lattices = []
+    for i,jj in enumerate(groups):
+        basis = congruence_basis(list(residues[jj]), denom).lll(delta=.85)
+        lattices.append(basis)
+        print("LLL",i,len(jj),"maximum entry digits",max(len(str(abs(z))) for z in basis.entries()),flush=True)
+    scale = 10**args.scale_digits
+    for _ in range(8):
+        free_weights = []
+        for basis,jj in zip(lattices,groups):
+            target = [w[free[j]]*scale for j in jj]
+            free_weights.extend(nearest(basis,target,largest))
+        assert sum(c*z for c,z in zip(residues,free_weights))%denom == 0
+        rhs = -A[:,free] @ np.array(free_weights,dtype=object)
+        bw = B.solve(fmpz_mat([[int(z)] for z in rhs])).entries()
+        remaining = lcm(*(int(z.q) for z in bw))
+        exact = [0]*len(w)
+        for i,z in zip(base,bw):
+            exact[i] = int(z.p)*(remaining//int(z.q))
+        for i,z in zip(free,free_weights):
+            exact[i] = z*remaining
+        if min(exact)>0:
+            g = gcd(*exact)
+            for e,z in zip(cert,exact):
+                e[2]=z//g
+            assert not any(A @ np.array([e[2] for e in cert],dtype=object))
+            print("positive; residual denominator",remaining,"weight digits",len(str(max(exact)//g)),flush=True)
+            args.output.write_text(json.dumps(obj,separators=(",",":"))+"\n")
+            return
+        print("retry scale", scale,"minimum weight", min(exact),flush=True)
+        scale *= 10
+    raise ArithmeticError("positive rounding not found")
+
+
+if __name__=="__main__":
+    main()
+
+ succeeded in 92881ms:
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/verify_positive.py <<'PY'
+\"\"\"Independent pure-Python check of explicit integer weights, first returns and rewrites.\"\"\"
+from hashlib import sha256
+from math import gcd
+from pathlib import Path
+import argparse
+import struct
+
+HERE=Path(__file__).resolve().parent
+RULES=((\"f>\",\">\"),(\"t>\",\"2>\"),(\"f0\",\"0f\"),(\"f1\",\"0t\"),(\"f2\",\"1f\"),
+       (\"t0\",\"1t\"),(\"t1\",\"2f\"),(\"t2\",\"2t\"),(\"<0\",\"<t\"),(\"<1\",\"<ff\"),(\"<2\",\"<ft\"))
+
+
+def first_return(a, k):
+    n=a
+    for hops in range(1,10001):
+        n=(3*n+1)//2 if n%2 else n//2
+        if n.bit_length()==k+1:
+            return n,hops
+        if n==1:
+            return None
+    raise ArithmeticError((\"orbit bound\",a))
+
+
+def word(n):
+    return \"<\"+bin(n)[3:].translate(str.maketrans(\"01\",\"ft\"))+\">\"
+
+
+def replay(a,b):
+    s, target=word(a),word(b)
+    used=dynamic=0
+    for count in range(10001):
+        if s==target:
+            return count,used,dynamic
+        for rule in (2,3,4,5,6,7,8,9,10,0,1):
+            lhs,rhs=RULES[rule]
+            pos=s.find(lhs)
+            if pos>=0:
+                assert s[pos:pos+len(lhs)]==lhs
+                s=s[:pos]+rhs+s[pos+len(lhs):]
+                used |= 1<<rule
+                dynamic += rule<=1
+                break
+        else:
+            raise ValueError((\"stuck\",a,b,s))
+    raise ArithmeticError((\"rewrite bound\",a,b))
+
+
+def verify(file):
+    edges=[]
+    with file.open(\"rb\") as f:
+        assert f.read(8)==b\"LUC6INT1\"
+        k,d,n=struct.unpack(\"<III\",f.read(12))
+        assert (k,d)==(16,6) and 0<n<=1<<k
+        for _ in range(n):
+            a,b,size=struct.unpack(\"<III\",f.read(12))
+            digits=f.read(size)
+            assert size>0 and len(digits)==size and digits[-1]>0
+            edges.append((a,b,int.from_bytes(digits,\"little\")))
+        assert f.read(1)==b\"\"
+    assert len({a for a,_,_ in edges})==n
+    base=1<<k
+    graph={a:e for a in range(base,2*base) if (e:=first_return(a,k)) is not None}
+    net=[0]*base
+    total_rewrites=covering=longest=max_T=0
+    shortest=None
+    for a,b,w in edges:
+        assert base<=a<2*base and base<=b<2*base and w>0
+        endpoint,hops=graph[a]
+        assert b==endpoint
+        steps,used,dynamic=replay(a,b)
+        assert dynamic==hops
+        max_T=max(max_T,hops)
+        total_rewrites+=steps
+        longest=max(longest,steps)
+        if used==(1<<len(RULES))-1:
+            covering+=1
+            sample=(steps,a,b,hops)
+            shortest=sample if shortest is None else min(shortest,sample)
+        net[a-base]+=w
+        net[b-base]-=w
+    assert covering>0 and gcd(*(w for _,_,w in edges))==1
+    # Recursively select the one-branch for a required bit, or sum both branches
+    # for an omitted bit. Each leaf is one monomial in the original bit basis.
+    def moments(hist, degree):
+        if len(hist)==1:
+            assert hist[0]==0
+            return 1
+        half=len(hist)//2
+        lower,upper=hist[:half],hist[half:]
+        count=moments([a+b for a,b in zip(lower,upper)],degree)
+        if degree:
+            count+=moments(upper,degree-1)
+        return count
+    checked=moments(net,d)
+    assert checked==14893
+    weights=[w for _,_,w in edges]
+    print(\"sha256\",sha256(file.read_bytes()).hexdigest())
+    print(\"first returns available\",len(graph),\"weighted\",n,\"balanced masks\",checked)
+    print(\"weight bit lengths min/max/total\",min(weights).bit_length(),
+          max(weights).bit_length(),sum(weights).bit_length())
+    if max(weights).bit_length()<=512:
+        print(\"weight min/max/total\",min(weights),max(weights),sum(weights))
+    print(\"rewrite steps\",total_rewrites,\"covering paths\",covering,\"longest\",longest,\"max T steps\",max_T)
+    print(\"shortest covering path (rewrites, source, target, T steps)\",shortest)
+
+
+if __name__==\"__main__\":
+    parser=argparse.ArgumentParser()
+    parser.add_argument(\"file\",type=Path,nargs=\"?\",default=HERE/\"positive_k16.bin\")
+    verify(parser.parse_args().file)
+PY
+touch lanes/astra/C-degree6/STOP_LIFT
+source ~/.local/share/python-env/bin/activate && timeout 120 python3 -B -u lanes/astra/C-degree6/verify_positive.py > lanes/astra/C-degree6/verified_positive.log 2>&1" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 1535ms:
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B - <<'PY'
+from pathlib import Path
+p=Path(\"lanes/astra/C-degree6/lift.cpp\")
+s=p.read_text().replace('#include <iostream>','#include <iostream>\\n#include <cstring>\\n#include <string>')
+s=s.replace('if (argc"'!=2) return 1;'"', '''if (argc<2 || argc>3) return 1;
+    const std::string mode=argc==3 ? argv[2] : \"initial\";
+    bool transpose=mode==\"probe\", direct=mode==\"short\";
+    if (mode"'!="initial" && !transpose && !direct) return 1;'"''')
+s=s.replace('    constexpr int block=6', '''    if (transpose) {
+        uint32_t state=170413;
+        for (int i=0;i<r;++i) {
+            state=state*1664525u+1013904223u;
+            rhs[i]=int(state>>24)-128;
+        }
+    }
+    std::ifstream incoming;
+    if (direct) {
+        incoming.open(\"short_rhs.bin\",std::ios::binary);
+        std::fill(rhs.begin(),rhs.end(),0);
+    }
+    constexpr int block=6''')
+s=s.replace('        for (int j=0;j<r;++j) {\\n            if ((packed', '''        if (transpose) {
+            std::memcpy(entry(i/block,1<<(i%block)),packed.data(),words*8);
+            continue;
+        }
+        for (int j=0;j<r;++j) {
+            if ((packed''')
+s=s.replace('out(\"digits.bin\",','out(transpose ? \"probe_digits.bin\" : direct ? \"short_digits.bin\" : \"digits.bin\",')
+s=s.replace('    for (int bit=0;bit<maxbits;++bit) {','''    std::vector<uint8_t> input_byte(r);
+    for (int bit=0;bit<maxbits;++bit) {
+        if (direct) {
+            if (bit%8==0) read(incoming,input_byte.data(),r);
+            for (int i=0;i<r;++i) rhs[i]+=(input_byte[i]>>(bit%8))&1;
+        }''')
+s=s.replace('            hist[ps[i]]+=d; hist[pt[i]]-=d;', '''            if (transpose) hist[masks[i]]=d;
+            else {hist[ps[i]]+=d; hist[pt[i]]-=d;}''')
+s=s.replace('        upper_zeta(hist);','''        if (transpose) {
+            for (int step=1;step<n;step*=2)
+                for (int j=0;j<n;j+=2*step)
+                    for (int h=0;h<step;++h) hist[j+step+h]+=hist[j+h];
+        } else upper_zeta(hist);''')
+s=s.replace('int v=rhs[i]-hist[masks[i]];','int v=rhs[i]-(transpose ? hist[ps[i]]-hist[pt[i]] : hist[masks[i]]);')
+s=s.replace('if (std::ifstream(\"STOP_LIFT\").good()) break;', 'if (mode==\"initial\" && std::ifstream(\"STOP_LIFT\").good()) break;')
+p.write_text(s)
+PY
+g++ -O3 -march=native -std=c++20 lanes/astra/C-degree6/lift.cpp -o lanes/astra/C-degree6/lift_modes && cd lanes/astra/C-degree6 && timeout 125 ./lift_modes 32768 probe > probe_lift.log 2>&1" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:47:41 CST
+
+exec
+/usr/bin/bash -lc 'ls -lh lanes/astra/C-degree6/positive_k16.bin lanes/astra/C-degree6/digits.bin' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B -c 'import importlib.util; print(importlib.util.find_spec(\"fpylll\"))'" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/verified_positive.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+sha256 7f686b294b8eb518fa4709057e5f76bceda5d97a8d1e292936bc0cd0cdcc7d4f
+first returns available 52680 weighted 24877 balanced masks 14893
+weight bit lengths min/max/total 12495 12507 12518
+rewrite steps 995930 covering paths 3991 longest 1658 max T steps 110
+shortest covering path (rewrites, source, target, T steps) (48, 77820, 65663, 5)
+
+ succeeded in 18ms:
+-rw-rw-r-- 1 other nobody 233M Dec 10 15:46 lanes/astra/C-degree6/digits.bin
+-rw-rw-r-- 1 other nobody  38M Dec 10 15:45 lanes/astra/C-degree6/positive_k16.bin
+
+ succeeded in 123ms:
+None
+
+codex
+The minimum is **16**. The independent verifier checked 24,877 positive integer weights, all 14,893 moments and 995,930 rewrite steps. It found 3,991 paths using all eleven rules. I’ll keep that verified witness and use the remaining time to try for a smaller file.
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/REPORT.md <<'EOF'
+# LU-C-C3 at degree six
+
+**PROVED. The minimum length is 16.** An explicit positive integer certificate exists on the first returns in the shell 65,536 through 131,071. For each smaller positive length an explicit degree-at-most-six polynomial strictly decreases along every same-length return. Length counts the bits after the leading one, as in C-R17. The length-zero framed word has no rewrite. All finite claims below have independently executed integer checks. [Positive certificate](positive_k16.bin) · [Positive verification log](verified_positive.log) · [Separator verification log](verified_separators.log)
+
+## Positive certificate
+
+| Quantity | Exact result |
+|---|---:|
+| Available first returns | 52,680 |
+| Edges with positive integer weight | 24,877 |
+| Balanced masks, including the empty mask | 14,893 |
+| Rewrite steps over the 24,877 paths | 995,930 |
+| Paths that each use all eleven rules | 3,991 |
+| Maximum rewrites on one path | 1,658 |
+| Maximum shortcut Collatz steps on one path | 110 |
+| Bit lengths of smallest and largest weights | 12,495 and 12,507 |
+
+**EXECUTED.** The standalone verifier reads each integer directly from the certificate, reconstructs every first return, replays each path by literal substring replacements, and checks the number of dynamic rewrites against the orbit distance. It evaluates the signed source-minus-target histogram on all masks of size at most six by recursively summing bit slices. Every moment is zero. The weights have gcd one. The shortest all-rule path goes from 77,820 to 65,663 in five shortcut Collatz steps and 48 rewrites. SHA-256 of the certificate is "'`7f686b294b8eb518fa4709057e5f76bceda5d97a8d1e292936bc0cd0cdcc7d4f`. [Independent verifier](verify_positive.py) · [Full log](verified_positive.log)
+
+## Exact separators
+
+**EXECUTED.** For each length the file gives integer coefficients of Walsh characters, with bit 0 least significant. Each character indexed by S equals the product of (1−2xᵢ) over i in S, hence has degree |S|. The checker expands the characters into bit monomials and evaluates all returns using unbounded Python integers. It enumerates every starting integer in the shell, stops at 1, and fails if its step bound is reached. The largest number of steps to 1 in any of the fifteen shells is 214. The new polynomials have degree at most six. The degree-five files already suffice at lengths 1 through 12. [Lengths 1–12](../C-degree5/REPORT.md) · [Length 13](separator_k13.json) · [Length 14](separator_k14.json) · [Length 15](separator_k15.json) · [Independent verifier](verify_separators.py)
+
+| Length | First returns | All later visits | Minimum drop on all visits |
+|---:|---:|---:|---:|
+| 1 | 1 | 1 | 2,097,152 |
+| 2 | 3 | 5 | 1,398,100 |
+| 3 | 7 | 18 | 1,048,604 |
+| 4 | 13 | 36 | 1,049,862 |
+| 5 | 24 | 76 | 1,048,578 |
+| 6 | 50 | 203 | 1,048,582 |
+| 7 | 100 | 569 | 1,048,574 |
+| 8 | 213 | 1,648 | 1,048,578 |
+| 9 | 428 | 3,019 | 1,048,582 |
+| 10 | 884 | 4,711 | 1,048,568 |
+| 11 | 1,787 | 10,339 | 1,051,178 |
+| 12 | 3,569 | 15,449 | 1,048,592 |
+| 13 | 6,491 | 30,234 | 1,048,578 |
+| 14 | 13,119 | 61,574 | 1,048,520 |
+| 15 | 26,302 | 124,733 | 1,048,494 |
+
+**PROVED.** The coefficient at monomial U is (−2) to the power |U| times the sum of all Walsh coefficients whose masks contain U. Degree-six moment balance forces the weighted sum of the polynomial'"'s endpoint differences to vanish. A nonempty family of positive weights makes this sum strictly positive on the fifteen shells above. For the all-rule normalization in C-R17, appending coefficient −1 gives a Farkas vector since every integer drop is at least 1. [All exact drops and orbit bounds](verified_separators.log)
+
+## Exact recovery
+
+The squared-hinge Walsh search nominated the support. After discarding weights at most 0.002, least-squares refinement gave positive values on 24,877 edges. Scale by 2⁴⁴ and round to get the integer vector q. With A the nonconstant monomial-difference matrix, binary row reduction found a 14,892-column square submatrix B invertible modulo 2. This proves B is invertible over the rationals. To correct q on these columns, solve Bx = −Aq by binary lifting. Starting from the integer residual r, the next binary digit d solves Bd ≡ r modulo 2 and the next residual is (r−Bd)/2. Rational reconstruction from 49,152 bits gave a common denominator with 12,460 bits. Clearing the denominator and removing the gcd produced the stored integers. The independent checks require only the certificate and the eleven rules. [Nomination](search.py) · [Refinement](prepare_lift.py) · [Binary elimination](factor.cpp) · [Lifting](lift.cpp) · [Reconstruction](recover.py) · [Recovery log](recover_49152.log)
+
+## Reproduction and format
+
+Run these checks from the repository root. Both use the Python standard library.
+
+"'```bash
+source ~/.local/share/python-env/bin/activate
+timeout 120 python3 -B lanes/astra/C-degree6/verify_separators.py
+timeout 120 python3 -B lanes/astra/C-degree6/verify_positive.py
+```
+
+The binary witness starts with the eight ASCII bytes `LUC6INT1`, followed by three little-endian unsigned 32-bit integers giving length, degree and record count. Each record begins with three more unsigned 32-bit integers giving the full source integer, full target integer and number of weight bytes. The weight bytes encode one positive unsigned integer in little-endian order. No numerical approximation or search files are needed to read the weights.
+
+**CONJECTURE (LU-C-C3).** Every degree admits a certificate at some length. A falsifier would be a degree together with a proof excluding certificates at all lengths. Degree six is settled by the finite witnesses here. [C-R17](../../../tracks/C-collatz/notes/C-R17.md) · [C-R18](../../../tracks/C-collatz/notes/C-R18.md)
+EOF' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 138ms:
+exec
+/usr/bin/bash -lc 'command -v flatter fplll sage gp || true' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'tail -n 3 lanes/astra/C-degree6/probe_lift.log' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B -c 'from flint import fmpz_mat; print(fmpz_mat.lll.__doc__)'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 25ms:
+4096 bits, seconds 29.226
+5120 bits, seconds 34.763
+6144 bits, seconds 42.5422
+
+ succeeded in 34ms:
+15:48:27 CST
+
+ succeeded in 247ms:
+fmpz_mat.lll(self, bool transform=False, double delta=0.99, double eta=0.51, rep='zbasis', gram='approx')
+
+Returns the LLL reduction of *self*, optionally along with
+a transformation matrix.
+
+    >>> M = fmpz_mat([[11,17],[13,19]])
+    >>> M.lll()
+    [ 2, 2]
+    [-3, 3]
+    >>> L, T = M.lll(transform=True)
+    >>> T * M == L
+    True
+
+exec
+/usr/bin/bash -lc 'cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us /sys/fs/cgroup/cpu/cpu.cfs_period_us' in /home/other/storage/projects/palace2/projects/logic-unity
+ exited 1 in 0ms:
+cat: /sys/fs/cgroup/cpu/cpu.cfs_quota_us: No such file or directory
+cat: /sys/fs/cgroup/cpu/cpu.cfs_period_us: No such file or directory
+
+exec
+/usr/bin/bash -lc 'tail -n 4 lanes/astra/C-degree6/lift.log && tail -n 6 lanes/astra/C-degree6/probe_lift.log' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'head -n 8 /proc/meminfo' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+MemTotal:       48669796 kB
+MemFree:         1780608 kB
+MemAvailable:   26729380 kB
+Buffers:           99232 kB
+Cached:         23383556 kB
+SwapCached:        27884 kB
+Active:         13272404 kB
+Inactive:       25153764 kB
+
+ succeeded in 29ms:
+128000 bits, seconds 88.7491
+129024 bits, seconds 89.5253
+130048 bits, seconds 90.2277
+131072 bits, seconds 90.929
+2048 bits, seconds 15.1773
+3072 bits, seconds 22.4593
+4096 bits, seconds 29.226
+5120 bits, seconds 34.763
+6144 bits, seconds 42.5422
+7168 bits, seconds 48.6762
+
+exec
+/usr/bin/bash -lc 'ps -eo pid,pcpu,pmem,comm,args --sort=-pcpu | head -n 13 | cut -c 1-160' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+    PID %CPU %MEM COMMAND         COMMAND
+      1  0.0  0.0 codex           codex-linux-sandbox --sandbox-policy-cwd /home/other/storage/projects/palace2/projects/logic-unity --command-cwd /home/other/s
+      2  0.0  0.0 bash            /usr/bin/bash -c ps -eo pid,pcpu,pmem,comm,args --sort=-pcpu | head -n 13 | cut -c 1-160
+      3  0.0  0.0 ps              ps -eo pid,pcpu,pmem,comm,args --sort=-pcpu
+      4  0.0  0.0 head            head -n 13
+      5  0.0  0.0 cut             cut -c 1-160
+
+ succeeded in 123100ms:
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'tail -n 2 lanes/astra/C-degree6/probe_lift.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:49:55 CST
+
+ succeeded in 0ms:
+31744 bits, seconds 116.507
+32768 bits, seconds 117.148
+
+exec
+/usr/bin/bash -lc 'ls -lh lanes/astra/C-degree6/probe_digits.bin' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+-rw-rw-r-- 1 other nobody 59M Dec 10 15:49 lanes/astra/C-degree6/probe_digits.bin
+
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/congruence.py <<'PY'
+\"\"\"Use an exact transposed solve to obtain one congruence on the free weights.\"\"\"
+from math import gcd, lcm
+from pathlib import Path
+from gmpy2 import mpz
+import numpy as np
+from recover import HERE, reconstruct
+
+def system():
+    with (HERE/\"system.bin\").open(\"rb\") as f:
+        k,r,e=map(int,np.fromfile(f,\"<i4\",3))
+        masks,src,dst=[np.fromfile(f,\"<i4\",n) for n in (r,e,e)]
+        q=np.fromfile(f,\"<i8\",e).tolist()
+    with (HERE/\"inverse.bin\").open(\"rb\") as f:
+        piv=np.fromfile(f,\"<i4\",r)
+    free=np.setdiff1d(np.arange(e),piv)
+    return k,masks,src,dst,q,piv,free
+
+def run(bits=32768):
+    k,masks,src,dst,q,piv,free=system()
+    r=len(masks)
+    data=np.memmap(HERE/\"probe_digits.bin\",mode=\"r\",shape=(bits//8,r),dtype=\"u1\")
+    denom=1
+    for i in range(20):
+        val=mpz.from_bytes(data[:,i].tobytes(),\"little\")
+        frac=reconstruct(val,bits)
+        assert frac and frac==reconstruct(val,bits-256)
+        denom=lcm(denom,int(frac[1]))
+    print(\"transposed denominator bits\",denom.bit_length(),flush=True)
+    mod=mpz(1)<<bits
+    values=[0]*(1<<k)
+    for start in range(0,r,128):
+        for j,row in enumerate(np.ascontiguousarray(data[:,start:start+128].T)):
+            v=(mpz.from_bytes(row.tobytes(),\"little\")*denom)%mod
+            if v>mod//2:
+                v-=mod
+            assert abs(v).bit_length()<bits//2
+            values[masks[start+j]]=int(v)
+    for j in range(k):
+        b=1<<j
+        for x in range(1<<k):
+            if x&b:
+                values[x]+=values[x"'^b]
+    state=170413
+    for i in piv:
+        state=(state*1664525+1013904223)%2**32
+        assert values[src[i]]-values[dst[i]]==denom*((state>>24)-128)
+    residues=[(values[src[i]]-values[dst[i]])%denom for i in free]
+    size=(denom.bit_length()+7)//8
+    with (HERE/"congruence.bin").open("xb") as f:
+        f.write(size.to_bytes(4,"little"))
+        for z in [denom,*residues]:
+            f.write(z.to_bytes(size,"little"))
+    print("free columns",len(free),"gcd",gcd(denom,*residues),flush=True)
+
+def read_residues():
+    with (HERE/"congruence.bin").open("rb") as f:
+        size=int.from_bytes(f.read(4),"little")
+        data=f.read()
+    return [int.from_bytes(data[j:j+size],"little") for j in range(0,len(data),size)]
+
+if __name__=="__main__":
+    run()
+PY
+source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 90 python3 -B -u lanes/astra/C-degree6/congruence.py > lanes/astra/C-degree6/congruence.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 1477ms:
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/shorten.py <<'PY'
+\"\"\"Use a low-dimensional affine lattice to cancel the transposed-solve congruence.\"\"\"
+import argparse
+from math import gcd
+from flint import fmpz_mat
+from congruence import HERE, read_residues, system
+
+
+def nearest_lattice(basis, target):
+    col=basis.transpose()
+    coords=col.solve(fmpz_mat([[v] for v in target]))
+    rounded=[[(2*int(v.p)+int(v.q))//(2*int(v.q))] for v in coords.entries()]
+    return [int(v) for v in (col*fmpz_mat(rounded)).entries()]
+
+
+def shorten(dim):
+    _,_,_,_,q,_,free=system()
+    D,*c=read_residues()
+    assert len(free)==len(c)
+    unit=next(i for i,v in enumerate(c) if gcd(v,D)==1)
+    chosen=[unit]+[i for i in range(len(free)) if i"'!=unit][:dim-1]
+    inv=pow(c[unit],-1,D)
+    rows=[[0]*dim for _ in range(dim)]
+    rows[0][0]=D
+    for j,i in enumerate(chosen[1:],1):
+        rows[j][j]=1
+        rows[j][0]=(-c[i]*inv)%D
+    print("reducing",dim,"dim lattice, modulus bits",D.bit_length(),flush=True)
+    basis=fmpz_mat(rows).lll(delta=.81)
+    height=max(abs(int(v)).bit_length() for v in basis.entries())
+    print("basis max entry bits",height,flush=True)
+    # Use a scale comfortably exceeding the maximum possible rounding error.
+    scale=1<<(height+dim.bit_length()+2)
+    w=[q[i]*scale for i in free]
+    target=(-sum(v*z for v,z in zip(c,w))*inv)%D
+    delta=[target]+[0]*(dim-1)
+    close=nearest_lattice(basis,delta)
+    for j,i in enumerate(chosen):
+        w[i]+=delta[j]-close[j]
+    assert min(w)>0 and sum(v*z for v,z in zip(c,w))%D==0
+    with (HERE/f"free_weights_{dim}.txt").open("x") as out:
+        for z in w:
+            out.write(f"{z:x}'"\\n\")
+    print(\"free weight max bits\",max(w).bit_length(),flush=True)
+
+if __name__==\"__main__\":
+    p=argparse.ArgumentParser()
+    p.add_argument(\"dim\",type=int)
+    shorten(p.parse_args().dim)
+PY
+cat lanes/astra/C-degree6/congruence.log" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+transposed denominator bits 12460
+free columns 9985 gcd 1
+
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 300 python3 -B -u lanes/astra/C-degree6/shorten.py 96 > lanes/astra/C-degree6/shorten_96.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 300 python3 -B -u lanes/astra/C-degree6/shorten.py 48 > lanes/astra/C-degree6/shorten_48.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 6336ms:
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B - <<'PY'
+from pathlib import Path
+p=Path(\"lanes/astra/C-degree6/lift.cpp\")
+s=p.read_text().replace('direct=mode==\"short\"','direct=mode.starts_with(\"short_\")').replace('incoming.open(\"short_rhs.bin\",std::ios::binary);','incoming.open(mode+\"_rhs.bin\",std::ios::binary);').replace('direct ? \"short_digits.bin\"','direct ? mode+\"_digits.bin\"')
+p.write_text(s)
+PY
+g++ -O3 -march=native -std=c++20 lanes/astra/C-degree6/lift.cpp -o lanes/astra/C-degree6/lift_short
+cat > lanes/astra/C-degree6/finish_short.py <<'PY'
+\"\"\"Recover exact basic weights from a chosen free vector and serialize the portable JSON.\"\"\"
+import argparse
+import json
+from math import gcd,lcm
+import numpy as np
+from gmpy2 import mpz
+from congruence import HERE, system
+from recover import reconstruct
+
+
+def finish(dim, action, bits):
+    k,masks,src,dst,_,piv,free=system()
+    r=len(masks)
+    weights=[0]*len(src)
+    w=[int(line,16) for line in (HERE/f\"free_weights_{dim}.txt\").read_text().splitlines()]
+    assert len(w)==len(free)
+    for i,z in zip(free,w):
+        weights[i]=z
+    if action==\"prepare\":
+        net=[0]*(1<<k)
+        for i,z in zip(free,w):
+            net[src[i]]-=z
+            net[dst[i]]+=z
+        for j in range(k):
+            b=1<<j
+            for x in range(1<<k):
+                if not x&b:
+                    net[x]+=net[x+b]
+        mod=1<<bits
+        vals=np.array([list((net[m]%mod).to_bytes(bits//8,\"little\")) for m in masks],dtype=\"u1\")
+        with (HERE/f\"short_{dim}_rhs.bin\").open(\"xb\") as f:
+            np.ascontiguousarray(vals.T).tofile(f)
+        return
+    digits=np.memmap(HERE/f\"short_{dim}_digits.bin\",mode=\"r\",shape=(bits//8,r),dtype=\"u1\")
+    D=1
+    for i in range(30):
+        z=mpz.from_bytes(digits[:,i].tobytes(),\"little\")
+        frac=reconstruct(z,bits)
+        assert frac
+        D=lcm(D,int(frac[1]))
+    mod=1<<bits
+    for i in free:
+        weights[i]*=D
+    for i,record in enumerate(np.ascontiguousarray(digits.T)):
+        residue=(int.from_bytes(record.tobytes(),\"little\")*D)%mod
+        assert residue.bit_length()<bits//2 and residue>0
+        weights[piv[i]]=residue
+    g=gcd(*weights)
+    weights=[z//g for z in weights]
+    net=[0]*(1<<k)
+    for a,b,z in zip(src,dst,weights):
+        net[a]+=z
+        net[b]-=z
+    for j in range(k):
+        b=1<<j
+        for x in range(1<<k):
+            if not x&b:
+                net[x]+=net[x+b]
+    assert all(net[m]==0 for m in [0,*masks])
+    pairs=[[(1<<k)+int(a),(1<<k)+int(b),w] for a,b,w in zip(src,dst,weights)]
+    file=HERE/f\"positive_k16_{dim}.json\"
+    with file.open(\"x\") as out:
+        json.dump({\"length\":k,\"degree\":6,\"certificate\":pairs},out,separators=(\",\",\":\"))
+        out.write(\"\\n\")
+    print(\"remaining denominator\",D,\"max weight bits\",max(weights).bit_length(),\"file\",file.name)
+
+if __name__==\"__main__\":
+    p=argparse.ArgumentParser()
+    p.add_argument(\"dim\",type=int)
+    p.add_argument(\"action\",choices=(\"prepare\",\"finish\"))
+    p.add_argument(\"--bits\",type=int,default=1024)
+    a=p.parse_args()
+    finish(a.dim,a.action,a.bits)
+PY
+cat lanes/astra/C-degree6/shorten_48.log lanes/astra/C-degree6/shorten_96.log" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 3903ms:
+reducing 48 dim lattice, modulus bits 12460
+basis max entry bits 261
+free weight max bits 312
+reducing 96 dim lattice, modulus bits 12460
+
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && cd lanes/astra/C-degree6 && OPENBLAS_NUM_THREADS=1 timeout 60 python3 -B finish_short.py 48 prepare && timeout 60 ./lift_short 1024 short_48 > short_48_lift.log && OPENBLAS_NUM_THREADS=1 timeout 60 python3 -B finish_short.py 48 finish > short_48_finish.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 7636ms:
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/short_48_finish.log lanes/astra/C-degree6/shorten_96.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+remaining denominator 1 max weight bits 316 file positive_k16_48.json
+reducing 96 dim lattice, modulus bits 12460
+
+exec
+/usr/bin/bash -lc 'ls -lh lanes/astra/C-degree6/positive*' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/short_48_lift.log' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+-rw-rw-r-- 1 other nobody  38M Dec 10 15:45 lanes/astra/C-degree6/positive_k16.bin
+-rw-rw-r-- 1 other nobody 2.7M Dec 10 15:51 lanes/astra/C-degree6/positive_k16_48.json
+
+ succeeded in 0ms:
+1024 bits, seconds 2.20982
+
+ succeeded in 0ms:
+15:51:50 CST
+
+ succeeded in 77974ms:
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B - <<'PY'
+from pathlib import Path
+p=Path(\"lanes/astra/C-degree6/verify_positive.py\")
+s=p.read_text().replace('import argparse\\n','import argparse\\nimport json\\n')
+start=s.index('    edges=[]\\n')
+end=s.index('    assert len({',start)
+old=s[start:end]
+old=''.join('    '+s if s.strip() else s for s in old.splitlines(keepends=True))
+new='''    if file.suffix==\".json\":
+        obj=json.loads(file.read_text())
+        k,d,edges=obj[\"length\"],obj[\"degree\"],obj[\"certificate\"]
+        n=len(edges)
+        assert (k,d)==(16,6) and 0<n<=1<<k
+        assert all(len(edge)==3 and all(type(v) is int for v in edge) for edge in edges)
+    else:
+'''+old
+s=s[:start]+new+s[end:]
+p.write_text(s)
+PY
+source ~/.local/share/python-env/bin/activate && timeout 120 python3 -B -u lanes/astra/C-degree6/verify_positive.py lanes/astra/C-degree6/positive_k16_48.json > lanes/astra/C-degree6/verified_positive_48.log 2>&1" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 801ms:
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/shorten_96.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+reducing 96 dim lattice, modulus bits 12460
+basis max entry bits 133
+free weight max bits 185
+
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree5/verify_rank.py' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+"""Certify full rational row rank by binary Gaussian elimination on the support."""
+import json
+from pathlib import Path
+
+def main():
+    path = Path(__file__).with_name("positive_k13_small.json")
+    obj = json.loads(path.read_text())
+    cert = obj["certificate"]
+    k, d = obj["length"], obj["degree"]
+    masks = [m for m in range(1, 1 << k) if m.bit_count() <= d]
+    # Modulo two, a column entry is one precisely when exactly one end fits.
+    # Pack the column-indexed bits into a Python integer, then eliminate by XOR.
+    pivots = {}
+    for m in masks:
+        bits = bytes(48 + ((a & m == m) != (b & m == m)) for a,b,_ in cert)
+        row = int(bits, 2)
+        while row:
+            leading = row.bit_length()
+            if leading not in pivots:
+                pivots[leading] = row
+                break
+            row ^= pivots[leading]
+    assert len(pivots) == len(masks) == 2379
+    print(f"rank modulo 2 = {len(pivots)} on {len(cert)} columns")
+
+
+if __name__ == "__main__":
+    main()
+
+ succeeded in 0ms:
+15:52:39 CST
+
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && cd lanes/astra/C-degree6 && OPENBLAS_NUM_THREADS=1 timeout 60 python3 -B finish_short.py 96 prepare && timeout 60 ./lift_short 1024 short_96 > short_96_lift.log && OPENBLAS_NUM_THREADS=1 timeout 60 python3 -B finish_short.py 96 finish > short_96_finish.log && timeout 120 python3 -B -u verify_positive.py positive_k16_96.json > verified_positive_96.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 2604ms:
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/verify_rank.py <<'PY'
+\"\"\"Certify the rank of the nonconstant moment rows on the published positive support.\"\"\"
+from pathlib import Path
+import argparse
+import json
+
+HERE=Path(__file__).resolve().parent
+
+
+def rank(path):
+    data=json.loads(path.read_text())
+    k,d=data[\"length\"],data[\"degree\"]
+    assert (k,d)==(16,6)
+    masks=[m for m in range(1,1<<k) if m.bit_count()<=d]
+    edges=data[\"certificate\"][:len(masks)+2]
+    assert all(w>0 for a,b,w in edges)
+    width=len(edges)
+    planes=[]
+    for end in (0,1):
+        planes.append([int(bytes(48+((edge[end]>>j)&1) for edge in edges),2)
+                       for j in range(k)])
+    pivots={}
+    for m in masks:
+        a=b=(1<<width)-1
+        remaining=m
+        while remaining:
+            bit=remaining&-remaining
+            j=bit.bit_length()-1
+            a &= planes[0][j]
+            b &= planes[1][j]
+            remaining "'^= bit
+        row=a''^b
+        while row:
+            index=row.bit_length()
+            prev=pivots.get(index)
+            if prev is None:
+                pivots[index]=row
+                break
+            row ''^= prev
+    assert len(pivots)==len(masks)
+    print("rank modulo 2",len(pivots),"on",width,"positive columns")
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("certificate",type=Path,nargs="?",default=HERE/"positive_k16_96.json")
+    rank(p.parse_args().certificate)
+PY
+source ~/.local/share/python-env/bin/activate && timeout 150 python3 -B -u lanes/astra/C-degree6/verify_rank.py > lanes/astra/C-degree6/verified_rank.log 2>&1' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/verified_rank.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+exec
+/usr/bin/bash -lc 'wc -c lanes/astra/C-degree6/positive_k16_96.json' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/short_96_finish.log lanes/astra/C-degree6/verified_positive_96.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+1788398 lanes/astra/C-degree6/positive_k16_96.json
+
+ succeeded in 0ms:
+remaining denominator 1 max weight bits 189 file positive_k16_96.json
+sha256 8e3898a94cbeffa967f40de660f87db28d53e14cc682648773f12cccb025b67e
+first returns available 52680 weighted 24877 balanced masks 14893
+weight bit lengths min/max/total 178 189 200
+weight min/max/total 205152087236026614191810307074313878431881756940435456 701007782391697769876882685418446660246602731128110609635 1508417817175557401639038670264618414166851832523033158320505
+rewrite steps 995930 covering paths 3991 longest 1658 max T steps 110
+shortest covering path (rewrites, source, target, T steps) (48, 77820, 65663, 5)
+
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'head -n 92 lanes/astra/C-degree6/verify_positive.py' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+15:53:27 CST
+
+ succeeded in 0ms:
+"""Independent pure-Python check of explicit integer weights, first returns and rewrites."""
+from hashlib import sha256
+from math import gcd
+from pathlib import Path
+import argparse
+import json
+import struct
+
+HERE=Path(__file__).resolve().parent
+RULES=(("f>",">"),("t>","2>"),("f0","0f"),("f1","0t"),("f2","1f"),
+       ("t0","1t"),("t1","2f"),("t2","2t"),("<0","<t"),("<1","<ff"),("<2","<ft"))
+
+
+def first_return(a, k):
+    n=a
+    for hops in range(1,10001):
+        n=(3*n+1)//2 if n%2 else n//2
+        if n.bit_length()==k+1:
+            return n,hops
+        if n==1:
+            return None
+    raise ArithmeticError(("orbit bound",a))
+
+
+def word(n):
+    return "<"+bin(n)[3:].translate(str.maketrans("01","ft"))+">"
+
+
+def replay(a,b):
+    s, target=word(a),word(b)
+    used=dynamic=0
+    for count in range(10001):
+        if s==target:
+            return count,used,dynamic
+        for rule in (2,3,4,5,6,7,8,9,10,0,1):
+            lhs,rhs=RULES[rule]
+            pos=s.find(lhs)
+            if pos>=0:
+                assert s[pos:pos+len(lhs)]==lhs
+                s=s[:pos]+rhs+s[pos+len(lhs):]
+                used |= 1<<rule
+                dynamic += rule<=1
+                break
+        else:
+            raise ValueError(("stuck",a,b,s))
+    raise ArithmeticError(("rewrite bound",a,b))
+
+
+def verify(file):
+    if file.suffix==".json":
+        obj=json.loads(file.read_text())
+        k,d,edges=obj["length"],obj["degree"],obj["certificate"]
+        n=len(edges)
+        assert (k,d)==(16,6) and 0<n<=1<<k
+        assert all(len(edge)==3 and all(type(v) is int for v in edge) for edge in edges)
+    else:
+        edges=[]
+        with file.open("rb") as f:
+            assert f.read(8)==b"LUC6INT1"
+            k,d,n=struct.unpack("<III",f.read(12))
+            assert (k,d)==(16,6) and 0<n<=1<<k
+            for _ in range(n):
+                a,b,size=struct.unpack("<III",f.read(12))
+                digits=f.read(size)
+                assert size>0 and len(digits)==size and digits[-1]>0
+                edges.append((a,b,int.from_bytes(digits,"little")))
+            assert f.read(1)==b""
+    assert len({a for a,_,_ in edges})==n
+    base=1<<k
+    graph={a:e for a in range(base,2*base) if (e:=first_return(a,k)) is not None}
+    net=[0]*base
+    total_rewrites=covering=longest=max_T=0
+    shortest=None
+    for a,b,w in edges:
+        assert base<=a<2*base and base<=b<2*base and w>0
+        endpoint,hops=graph[a]
+        assert b==endpoint
+        steps,used,dynamic=replay(a,b)
+        assert dynamic==hops
+        max_T=max(max_T,hops)
+        total_rewrites+=steps
+        longest=max(longest,steps)
+        if used==(1<<len(RULES))-1:
+            covering+=1
+            sample=(steps,a,b,hops)
+            shortest=sample if shortest is None else min(shortest,sample)
+        net[a-base]+=w
+        net[b-base]-=w
+    assert covering>0 and gcd(*(w for _,_,w in edges))==1
+    # Recursively select the one-branch for a required bit, or sum both branches
+    # for an omitted bit. Each leaf is one monomial in the original bit basis.
+    def moments(hist, degree):
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && timeout 30 python3 -B - <<'PY'
+import sys
+from collections import Counter
+sys.path.insert(0,\"lanes/astra/C-triangular\")
+from binary_paths import derive,NAMES,bits
+a,b=77820,65663
+path=derive(\"<\"+bits(a)+\">\",\"<\"+bits(b)+\">\")
+print(\"rules\",[(x,Counter(r for r,p in path)[x]) for x in NAMES],path)
+seq=[a]
+while seq[-1]"'!=b:
+    n=seq[-1]
+    seq.append(n//2 if n%2==0 else (3*n+1)//2)
+    assert len(seq)<=20
+print("orbit",seq)
+PY' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+rules [('fR', 2), ('tR', 3), ('f0', 1), ('f1', 2), ('f2', 7), ('t0', 1), ('t1', 5), ('t2', 24), ('l0', 1), ('l1', 1), ('l2', 1)] [('fR', 16), ('fR', 15), ('tR', 14), ('t2', 13), ('t2', 12), ('t2', 11), ('t2', 10), ('t2', 9), ('t2', 8), ('t2', 7), ('t2', 6), ('t2', 5), ('f2', 4), ('t1', 3), ('f2', 2), ('f1', 1), ('l0', 0), ('tR', 14), ('t2', 13), ('t2', 12), ('t2', 11), ('t2', 10), ('t2', 9), ('t2', 8), ('t2', 7), ('t2', 6), ('f2', 5), ('f1', 4), ('f0', 3), ('t0', 2), ('t1', 1), ('l2', 0), ('tR', 15), ('t2', 14), ('t2', 13), ('t2', 12), ('t2', 11), ('t2', 10), ('t2', 9), ('t2', 8), ('f2', 7), ('t1', 6), ('f2', 5), ('t1', 4), ('f2', 3), ('t1', 2), ('f2', 1), ('l1', 0)]
+orbit [77820, 38910, 19455, 29183, 43775, 65663]
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && OPENBLAS_NUM_THREADS=1 timeout 240 python3 -B -u - <<'PY' > lanes/astra/C-degree6/repository_check.log
+from pathlib import Path
+import json,sys
+sys.path.insert(0,\"tracks/C-collatz/code\")
+from bit_moments import verify
+obj=json.loads(Path(\"lanes/astra/C-degree6/positive_k16_96.json\").read_text())
+print(\"tracks/C-collatz/code/bit_moments.py::verify\",verify(obj[\"certificate\"],obj[\"length\"],obj[\"degree\"]))
+PY" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 16415ms:
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/repository_check.log' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/verified_rank.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+ succeeded in 0ms:
+rank modulo 2 14892 on 14894 positive columns
+
+exec
+/usr/bin/bash -lc 'wc -c lanes/astra/C-degree6/positive_k16.bin lanes/astra/C-degree6/positive_k16_48.json lanes/astra/C-degree6/positive_k16_96.json' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "awk 'NR>1 {s+="'$3} END {print s}'"' lanes/astra/C-degree6/verified_separators.log" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+39182431 lanes/astra/C-degree6/positive_k16.bin
+ 2741180 lanes/astra/C-degree6/positive_k16_48.json
+ 1788398 lanes/astra/C-degree6/positive_k16_96.json
+43712009 total
+
+ succeeded in 0ms:
+252615
+
+ succeeded in 0ms:
+15:54:01 CST
+
+codex
+The same 24,877 edges now have a verified 1.79 MB JSON certificate. Its largest weight is 189 bits, down from 12,507 bits in the first witness. A separate exact rank check also shows that every degree-six polynomial weakly decreasing on all length-16 first returns is constant on that shell.
+ succeeded in 40929ms:
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B - <<'PY'
+from pathlib import Path
+lane=Path(\"lanes/astra/C-degree6\")
+p=lane/\"recover.py\"
+s=p.read_text().replace(\"from gmpy2 import mpz\",\"from gmpy2 import isqrt, mpz\").replace('bound = (modulus//2).isqrt() if hasattr(modulus, \"isqrt\") else (mpz(1) << ((bits-2)//2))','bound = isqrt(modulus//2)')
+p.write_text(s)
+p=lane/\"lift.cpp\"
+s=p.read_text().replace('            if (mode==\"initial\" && std::ifstream(\"STOP_LIFT\").good()) break;\\n','')
+p.write_text(s)
+p=lane/\"verify_positive.py\"
+s=p.read_text().replace('default=HERE/\"positive_k16.bin\"','default=HERE/\"positive_k16_96.json\"')
+p.write_text(s)
+p=lane/\"REPORT.md\"
+s=p.read_text().replace('[Positive certificate](positive_k16.bin) · [Positive verification log](verified_positive.log)','[Positive integer certificate, JSON](positive_k16_96.json) · [Positive verification log](verified_positive_96.log)')
+s=s.replace('| Bit lengths of smallest and largest weights | 12,495 and 12,507 |','| Bit lengths of smallest and largest weights | 178 and 189 |\\n| Decimal digits in the largest weight | 57 |\\n| JSON certificate size | 1,788,398 bytes |')
+start=s.index('The shortest all-rule path goes from')
+end=s.index('\\n\\n## Exact separators',start)
+s=s[:start]+'''The checksum of the JSON certificate is SHA-256 "'`8e3898a94cbeffa967f40de660f87db28d53e14cc682648773f12cccb025b67e`. [Independent verifier](verify_positive.py) · [Exact weights and verification totals](verified_positive_96.log)
+
+The shortest all-rule path takes 48 rewrites. Its five shortcut Collatz steps are 77,820 → 38,910 → 19,455 → 29,183 → 43,775 → 65,663. Only the endpoints lie in the length-16 shell. Its rule counts, in the order fR, tR, f0, f1, f2, t0, t1, t2, l0, l1, l2, are 2, 3, 1, 2, 7, 1, 5, 24, 1, 1, 1.'"'''+s[end:]
+s=s.replace('The new polynomials have degree at most six.','In total 252,615 later visits passed the strict inequality. The new polynomials have degree at most six.')
+s=s.replace('Clearing the denominator and removing the gcd produced the stored integers.','Clearing the denominator and removing the gcd produced the initial 12,507-bit weighting.')
+position=s.index('## Reproduction and format')
+s=s[:position]+'''**EXECUTED, smaller weights.** Writing A = [B C], solve the transposed system Bᵀu = Dp over the integers by lifting a probe p, with D a common denominator. Multiplying the free columns by uᵀ gives a single congruence on their weights. A 96-dimensional lattice reduction changed 96 free coordinates of a scaled vector to meet this congruence. Solving for the basic weights and verifying all balances gave remaining denominator 1. The largest weight has 189 bits. The congruence only nominates candidates. Its sufficiency is unnecessary for the proof because the final integers are checked directly. [Congruence](congruence.py) · [Lattice reduction](shorten.py) · [Final reconstruction](finish_short.py) · [Integer check](verified_positive_96.log) · [Initial witness](positive_k16.bin)
+
+## Rank on the positive support
+
+**PROVED.** On the length-16 shell every polynomial of degree at most six that weakly decreases on every first return is constant. The independent verifier packs the source and target bit planes from the JSON file and computes the rank over the field of two elements. The 14,892 nonconstant monomial-difference rows have rank 14,892 on just 14,894 positive columns. Thus some maximal minor is odd and the rows also have full rank over the reals. If all drops are nonnegative, their positively weighted sum is zero, so the drop vanishes on every support edge. Full rank then forces all nonconstant coefficients of the multilinear representation to vanish. [Rank verifier](verify_rank.py) · [Exact rank log](verified_rank.log)
+
+A further consequence is that a rational balanced flow exists which is positive on **all 52,680** first returns. Give every missing edge weight ε. Its moment error is rational and linear in ε, and the invertible support submatrix B can cancel it by a correction linear in ε. A sufficiently small positive rational ε preserves every existing positive weight. Clearing denominators gives an integer flow. The stored witness uses the 24,877 edges in the table.
+
+'''+s[position:]
+s=s.replace('Both use the Python standard library.','All three use the Python standard library.')
+s=s.replace('timeout 120 python3 -B lanes/astra/C-degree6/verify_positive.py\\n','timeout 120 python3 -B lanes/astra/C-degree6/verify_positive.py\\ntimeout 150 python3 -B lanes/astra/C-degree6/verify_rank.py\\n')
+s=s.replace('The binary witness starts with','The primary JSON file carries "'`length`, `degree` and `certificate`. Each certificate record is a triple of full source integer, full target integer and positive integer weight. The trailing bits after the leading one encode the words.'"\\n\\nThe initial binary witness starts with')
+p.write_text(s)
+PY" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/repository_check.log' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "date '+%T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/REPORT.md' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+tracks/C-collatz/code/bit_moments.py::verify True
+
+ succeeded in 0ms:
+15:54:50 CST
+
+ succeeded in 0ms:
+# LU-C-C3 at degree six
+
+**PROVED. The minimum length is 16.** An explicit positive integer certificate exists on the first returns in the shell 65,536 through 131,071. For each smaller positive length an explicit degree-at-most-six polynomial strictly decreases along every same-length return. Length counts the bits after the leading one, as in C-R17. The length-zero framed word has no rewrite. All finite claims below have independently executed integer checks. [Positive integer certificate, JSON](positive_k16_96.json) · [Positive verification log](verified_positive_96.log) · [Separator verification log](verified_separators.log)
+
+## Positive certificate
+
+| Quantity | Exact result |
+|---|---:|
+| Available first returns | 52,680 |
+| Edges with positive integer weight | 24,877 |
+| Balanced masks, including the empty mask | 14,893 |
+| Rewrite steps over the 24,877 paths | 995,930 |
+| Paths that each use all eleven rules | 3,991 |
+| Maximum rewrites on one path | 1,658 |
+| Maximum shortcut Collatz steps on one path | 110 |
+| Bit lengths of smallest and largest weights | 178 and 189 |
+| Decimal digits in the largest weight | 57 |
+| JSON certificate size | 1,788,398 bytes |
+
+**EXECUTED.** The standalone verifier reads each integer directly from the certificate, reconstructs every first return, replays each path by literal substring replacements, and checks the number of dynamic rewrites against the orbit distance. It evaluates the signed source-minus-target histogram on all masks of size at most six by recursively summing bit slices. Every moment is zero. The weights have gcd one. The checksum of the JSON certificate is SHA-256 `8e3898a94cbeffa967f40de660f87db28d53e14cc682648773f12cccb025b67e`. [Independent verifier](verify_positive.py) · [Exact weights and verification totals](verified_positive_96.log)
+
+The shortest all-rule path takes 48 rewrites. Its five shortcut Collatz steps are 77,820 → 38,910 → 19,455 → 29,183 → 43,775 → 65,663. Only the endpoints lie in the length-16 shell. Its rule counts, in the order fR, tR, f0, f1, f2, t0, t1, t2, l0, l1, l2, are 2, 3, 1, 2, 7, 1, 5, 24, 1, 1, 1.
+
+## Exact separators
+
+**EXECUTED.** For each length the file gives integer coefficients of Walsh characters, with bit 0 least significant. Each character indexed by S equals the product of (1−2xᵢ) over i in S, hence has degree |S|. The checker expands the characters into bit monomials and evaluates all returns using unbounded Python integers. It enumerates every starting integer in the shell, stops at 1, and fails if its step bound is reached. The largest number of steps to 1 in any of the fifteen shells is 214. In total 252,615 later visits passed the strict inequality. The new polynomials have degree at most six. The degree-five files already suffice at lengths 1 through 12. [Lengths 1–12](../C-degree5/REPORT.md) · [Length 13](separator_k13.json) · [Length 14](separator_k14.json) · [Length 15](separator_k15.json) · [Independent verifier](verify_separators.py)
+
+| Length | First returns | All later visits | Minimum drop on all visits |
+|---:|---:|---:|---:|
+| 1 | 1 | 1 | 2,097,152 |
+| 2 | 3 | 5 | 1,398,100 |
+| 3 | 7 | 18 | 1,048,604 |
+| 4 | 13 | 36 | 1,049,862 |
+| 5 | 24 | 76 | 1,048,578 |
+| 6 | 50 | 203 | 1,048,582 |
+| 7 | 100 | 569 | 1,048,574 |
+| 8 | 213 | 1,648 | 1,048,578 |
+| 9 | 428 | 3,019 | 1,048,582 |
+| 10 | 884 | 4,711 | 1,048,568 |
+| 11 | 1,787 | 10,339 | 1,051,178 |
+| 12 | 3,569 | 15,449 | 1,048,592 |
+| 13 | 6,491 | 30,234 | 1,048,578 |
+| 14 | 13,119 | 61,574 | 1,048,520 |
+| 15 | 26,302 | 124,733 | 1,048,494 |
+
+**PROVED.** The coefficient at monomial U is (−2) to the power |U| times the sum of all Walsh coefficients whose masks contain U. Degree-six moment balance forces the weighted sum of the polynomial's endpoint differences to vanish. A nonempty family of positive weights makes this sum strictly positive on the fifteen shells above. For the all-rule normalization in C-R17, appending coefficient −1 gives a Farkas vector since every integer drop is at least 1. [All exact drops and orbit bounds](verified_separators.log)
+
+## Exact recovery
+
+The squared-hinge Walsh search nominated the support. After discarding weights at most 0.002, least-squares refinement gave positive values on 24,877 edges. Scale by 2⁴⁴ and round to get the integer vector q. With A the nonconstant monomial-difference matrix, binary row reduction found a 14,892-column square submatrix B invertible modulo 2. This proves B is invertible over the rationals. To correct q on these columns, solve Bx = −Aq by binary lifting. Starting from the integer residual r, the next binary digit d solves Bd ≡ r modulo 2 and the next residual is (r−Bd)/2. Rational reconstruction from 49,152 bits gave a common denominator with 12,460 bits. Clearing the denominator and removing the gcd produced the initial 12,507-bit weighting. The independent checks require only the certificate and the eleven rules. [Nomination](search.py) · [Refinement](prepare_lift.py) · [Binary elimination](factor.cpp) · [Lifting](lift.cpp) · [Reconstruction](recover.py) · [Recovery log](recover_49152.log)
+
+**EXECUTED, smaller weights.** Writing A = [B C], solve the transposed system Bᵀu = Dp over the integers by lifting a probe p, with D a common denominator. Multiplying the free columns by uᵀ gives a single congruence on their weights. A 96-dimensional lattice reduction changed 96 free coordinates of a scaled vector to meet this congruence. Solving for the basic weights and verifying all balances gave remaining denominator 1. The largest weight has 189 bits. The congruence only nominates candidates. Its sufficiency is unnecessary for the proof because the final integers are checked directly. [Congruence](congruence.py) · [Lattice reduction](shorten.py) · [Final reconstruction](finish_short.py) · [Integer check](verified_positive_96.log) · [Initial witness](positive_k16.bin)
+
+## Rank on the positive support
+
+**PROVED.** On the length-16 shell every polynomial of degree at most six that weakly decreases on every first return is constant. The independent verifier packs the source and target bit planes from the JSON file and computes the rank over the field of two elements. The 14,892 nonconstant monomial-difference rows have rank 14,892 on just 14,894 positive columns. Thus some maximal minor is odd and the rows also have full rank over the reals. If all drops are nonnegative, their positively weighted sum is zero, so the drop vanishes on every support edge. Full rank then forces all nonconstant coefficients of the multilinear representation to vanish. [Rank verifier](verify_rank.py) · [Exact rank log](verified_rank.log)
+
+A further consequence is that a rational balanced flow exists which is positive on **all 52,680** first returns. Give every missing edge weight ε. Its moment error is rational and linear in ε, and the invertible support submatrix B can cancel it by a correction linear in ε. A sufficiently small positive rational ε preserves every existing positive weight. Clearing denominators gives an integer flow. The stored witness uses the 24,877 edges in the table.
+
+## Reproduction and format
+
+Run these checks from the repository root. All three use the Python standard library.
+
+```bash
+source ~/.local/share/python-env/bin/activate
+timeout 120 python3 -B lanes/astra/C-degree6/verify_separators.py
+timeout 120 python3 -B lanes/astra/C-degree6/verify_positive.py
+timeout 150 python3 -B lanes/astra/C-degree6/verify_rank.py
+```
+
+The primary JSON file carries `length`, `degree` and `certificate`. Each certificate record is a triple of full source integer, full target integer and positive integer weight. The trailing bits after the leading one encode the words.
+
+The initial binary witness starts with the eight ASCII bytes `LUC6INT1`, followed by three little-endian unsigned 32-bit integers giving length, degree and record count. Each record begins with three more unsigned 32-bit integers giving the full source integer, full target integer and number of weight bytes. The weight bytes encode one positive unsigned integer in little-endian order. No numerical approximation or search files are needed to read the weights.
+
+**CONJECTURE (LU-C-C3).** Every degree admits a certificate at some length. A falsifier would be a degree together with a proof excluding certificates at all lengths. Degree six is settled by the finite witnesses here. [C-R17](../../../tracks/C-collatz/notes/C-R17.md) · [C-R18](../../../tracks/C-collatz/notes/C-R18.md)
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && timeout 30 python3 -B - <<'PY'
+from pathlib import Path
+import re
+p=Path(\"lanes/astra/C-degree6/REPORT.md\")
+links=re.findall(r'\\]\\((["'^)]+)'"\\)',p.read_text())
+assert all((p.parent/url).is_file() for url in links)
+print(len(links),\"working file links,\",p.stat().st_size,\"report bytes\")
+PY" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+26 working file links, 8559 report bytes
+
+exec
+/usr/bin/bash -lc 'source ~/.local/share/python-env/bin/activate && timeout 120 python3 -B lanes/astra/C-degree6/verify_positive.py' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 758ms:
+sha256 8e3898a94cbeffa967f40de660f87db28d53e14cc682648773f12cccb025b67e
+first returns available 52680 weighted 24877 balanced masks 14893
+weight bit lengths min/max/total 178 189 200
+weight min/max/total 205152087236026614191810307074313878431881756940435456 701007782391697769876882685418446660246602731128110609635 1508417817175557401639038670264618414166851832523033158320505
+rewrite steps 995930 covering paths 3991 longest 1658 max T steps 110
+shortest covering path (rewrites, source, target, T steps) (48, 77820, 65663, 5)
+
+exec
+/usr/bin/bash -lc "cat > lanes/astra/C-degree6/export_farkas.py <<'PY'
+\"\"\"Bundle all fifteen Farkas vectors in the original bit-monomial basis.\"\"\"
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def export(k):
+    folder = HERE.parent / \"C-degree5\" if k<=12 else HERE
+    source = json.loads((folder/f\"separator_k{k}.json\").read_text())
+    a = [0]*(1<<k)
+    for m,c in source[\"coefficients\"]:
+        a[m] = c
+    # Walsh coefficients to values on bit strings.
+    for j in range(k):
+        bit=1<<j
+        for x in range(1<<k):
+            if not x&bit:
+                lo,hi=a[x],a[x+bit]
+                a[x],a[x+bit]=lo+hi,lo-hi
+    # Möbius inversion on the subset lattice gives monomial coefficients.
+    for j in range(k):
+        bit=1<<j
+        for x in range(1<<k):
+            if x&bit:
+                a[x]-=a[x"'^bit]
+    pairs=[[m,c] for m,c in enumerate(a) if m and c]
+    assert all(m.bit_count()<=6 for m,c in pairs)
+    return {"k":k,"coefficients":pairs}
+
+
+if __name__=="__main__":
+    vectors={"degree_bound":6,"basis":"bit monomials, bit 0 least significant",
+             "all_rule_coefficient":-1,"lengths":[export(k) for k in range(1,16)]}
+    with (HERE/"farkas_k1_k15.json").open("x") as out:
+        json.dump(vectors,out,separators=(",",":"))
+        out.write("'"\\n\")
+PY
+source ~/.local/share/python-env/bin/activate && timeout 60 python3 -B lanes/astra/C-degree6/export_farkas.py" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 94ms:
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B - <<'PY'
+from pathlib import Path
+p=Path(\"lanes/astra/C-degree6/verify_separators.py\")
+s=p.read_text().replace('import json','import argparse\\nimport json')
+s=s.replace('def verify(k):','def expand_walsh(k):')
+cut=s.index('    for j in range(k):')
+s=s[:cut]+'''    values[0] = 0
+    return values
+
+
+def verify(k, vector, cross_check_walsh):
+    size = 1 << k
+    values = [0] * size
+    assert vector[\"k\"] == k
+    for mask, coeff in vector[\"coefficients\"]:
+        assert type(mask) is int and 0 < mask < size and mask.bit_count() <= 6
+        assert type(coeff) is int and coeff "'!= 0 and values[mask] == 0
+        values[mask] = coeff
+    if cross_check_walsh:
+        assert values == expand_walsh(k)
+'"'''+s[cut:]
+s=s.replace('    print(\"k first all min_drop max_T_steps_to_1\")\\n    for length in range(1, 16):\\n        verify(length)','''    parser = argparse.ArgumentParser()
+    parser.add_argument(\"--cross-check-walsh\", action=\"store_true\")
+    args = parser.parse_args()
+    archive = json.loads((HERE/\"farkas_k1_k15.json\").read_text())
+    assert archive[\"basis\"] == \"bit monomials, bit 0 least significant\"
+    assert archive[\"degree_bound\"] == 6 and archive[\"all_rule_coefficient\"] == -1
+    assert len(archive[\"lengths\"]) == 15
+    print(\"k first all min_drop max_T_steps_to_1\")
+    for length, vector in enumerate(archive[\"lengths\"], 1):
+        verify(length, vector, args.cross_check_walsh)
+    if args.cross_check_walsh:
+        print(\"All fifteen monomial vectors equal the independently expanded Walsh vectors, up to a constant.\")''')
+s=s.replace('\"\"\"Expand Walsh characters into bit monomials and check every orbit visit with integers.\"\"\"','\"\"\"Verify the monomial Farkas archive on every orbit visit, optionally expanding the Walsh inputs.\"\"\"')
+p.write_text(s)
+PY
+source ~/.local/share/python-env/bin/activate && timeout 120 python3 -B lanes/astra/C-degree6/verify_separators.py --cross-check-walsh > lanes/astra/C-degree6/verified_farkas.log" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 504ms:
+exec
+/usr/bin/bash -lc 'wc -c lanes/astra/C-degree6/farkas_k1_k15.json' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc 'tail -n 4 lanes/astra/C-degree6/verified_farkas.log' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "date '+%Y-%m-%d %T %Z'" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+407244 lanes/astra/C-degree6/farkas_k1_k15.json
+
+ succeeded in 0ms:
+13 6491 30234 1048578 174
+14 13119 61574 1048520 194
+15 26302 124733 1048494 214
+All fifteen monomial vectors equal the independently expanded Walsh vectors, up to a constant.
+
+ succeeded in 0ms:
+2026-12-10 15:55:36 CST
+
+exec
+/usr/bin/bash -lc 'sha256sum lanes/astra/C-degree6/farkas_k1_k15.json lanes/astra/C-degree6/positive_k16_96.json' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+8b7c0df25fca454d47de3118c0b942cf4430d7390587ddb8eb19f33001b21be0  lanes/astra/C-degree6/farkas_k1_k15.json
+8e3898a94cbeffa967f40de660f87db28d53e14cc682648773f12cccb025b67e  lanes/astra/C-degree6/positive_k16_96.json
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && python3 -B - <<'PY'
+from pathlib import Path
+p=Path(\"lanes/astra/C-degree6/REPORT.md\")
+s=p.read_text()
+s=s.replace('Length counts the bits after the leading one, as in C-R17. The length-zero framed word has no rewrite. All finite claims below have independently executed integer checks.', 'Length counts the bits after the leading one. As in C-R17, each shortcut Collatz orbit stops at 1. At length zero the framed word has no rewrite and the zero polynomial separates the empty return set vacuously. The positive certificate and all shorter-length exclusions passed independent exact integer checks.')
+s=s.replace('[Positive integer certificate, JSON](positive_k16_96.json) · [Positive verification log](verified_positive_96.log) · [Separator verification log](verified_separators.log)','[Positive integer certificate](positive_k16_96.json) · [All fifteen Farkas vectors](farkas_k1_k15.json)\\n\\nCompleted 10 December 2026 at 15:55 CST.')
+s=s.replace('[Independent verifier](verify_positive.py) · [Exact weights and verification totals](verified_positive_96.log)','The repository’s C-R17 verifier independently recomputed each moment by direct summation and checked orbit membership. [Independent verifier](verify_positive.py) · [Exact weights and verification totals](verified_positive_96.log) · [C-R17 cross-check](repository_check.log)')
+s=s.replace('The shortest all-rule path takes', 'The shortest all-rule path in the witness takes')
+s=s.replace('**EXECUTED.** For each length the file gives integer coefficients of Walsh characters, with bit 0 least significant.', '**EXECUTED.** The single Farkas archive gives the integer coefficient of each nonzero bit monomial for every length from 1 through 15. It omits the irrelevant constant and takes bit 0 to be least significant. The original files give integer coefficients of Walsh characters.')
+s=s.replace('The checker expands the characters into bit monomials and evaluates all returns using unbounded Python integers.', 'The checker evaluated the archived polynomials on all returns using unbounded Python integers and independently expanded the Walsh characters term by term. All coefficients matched. The archive was generated by a Walsh transform followed by Boolean Möbius inversion.')
+s=s.replace('[All exact drops and orbit bounds](verified_separators.log)','[Monomial Farkas archive](farkas_k1_k15.json) · [Archive generator](export_farkas.py) · [Exact drops and Walsh cross-check](verified_farkas.log)')
+s=s.replace('Run these checks from the repository root. All three use the Python standard library.', 'Run these checks from the repository root. All three use the Python standard library. The separator checker can also verify the self-contained monomial archive alone by omitting the Walsh cross-check flag.')
+s=s.replace('timeout 120 python3 -B lanes/astra/C-degree6/verify_separators.py\\n','timeout 120 python3 -B lanes/astra/C-degree6/verify_separators.py --cross-check-walsh\\n')
+p.write_text(s)
+PY" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+exec
+/usr/bin/bash -lc 'cat lanes/astra/C-degree6/verified_rank.log lanes/astra/C-degree6/short_96_finish.log' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+rank modulo 2 14892 on 14894 positive columns
+remaining denominator 1 max weight bits 189 file positive_k16_96.json
+
+exec
+/usr/bin/bash -lc "source ~/.local/share/python-env/bin/activate && timeout 30 python3 -B - <<'PY'
+from pathlib import Path
+from hashlib import sha256
+import re
+lane=Path(\"lanes/astra/C-degree6\")
+report=(lane/\"REPORT.md\").read_text()
+assert all((lane/u).is_file() for u in re.findall(r'\\]\\((["'^)]+)'"\\)',report))
+assert sha256((lane/\"positive_k16_96.json\").read_bytes()).hexdigest() in report
+assert \"True\" in (lane/\"repository_check.log\").read_text()
+assert \"All fifteen\" in (lane/\"verified_farkas.log\").read_text()
+print(\"Verified report links, positive witness hash, bundled separators and repository cross-check.\")
+PY" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+Verified report links, positive witness hash, bundled separators and repository cross-check.
+
+codex
+**PROVED. The minimum length of a degree-6 moment certificate is 16.** The [complete report](/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-degree6/REPORT.md) was finished at 15:55 CST.
+
+- **At length 16**, 24,877 positive integer weights balance all 14,893 required moments. An independent verifier replayed all 995,930 rewrite steps and found 3,991 derivations using every rule. [Positive certificate](/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-degree6/positive_k16_96.json)
+- **At lengths 1 through 15**, exact integer polynomials strictly decrease on all 252,615 same-length returns under the repository’s stop-at-1 convention. Length zero has no rewrite. [Farkas separators](/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-degree6/farkas_k1_k15.json)
+tokens used
+88,500
+**PROVED. The minimum length of a degree-6 moment certificate is 16.** The [complete report](/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-degree6/REPORT.md) was finished at 15:55 CST.
+
+- **At length 16**, 24,877 positive integer weights balance all 14,893 required moments. An independent verifier replayed all 995,930 rewrite steps and found 3,991 derivations using every rule. [Positive certificate](/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-degree6/positive_k16_96.json)
+- **At lengths 1 through 15**, exact integer polynomials strictly decrease on all 252,615 same-length returns under the repository’s stop-at-1 convention. Length zero has no rewrite. [Farkas separators](/home/other/storage/projects/palace2/projects/logic-unity/lanes/astra/C-degree6/farkas_k1_k15.json)

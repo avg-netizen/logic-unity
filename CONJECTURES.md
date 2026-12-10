@@ -1254,7 +1254,7 @@ reviewed). `Lanes.OpusC.unequal_diag_cases`: the three kinds of unequal-diagonal
 `no_strict_of_dead_unequal'`: dead ones can be removed in the same dimension.
 
 **LU-C-C3** — CONJECTURE, 2026-12-10 (C-R17; status C-R18: degree 5 settled, minimum
-length 13). For every D a moment certificate of degree D exists at some length. EXECUTED for D ≤ 4 at lengths 3, 6, 8, 10 (infeasible
+length 13; C0053: degree 6 settled, minimum length 16, EXECUTED — Astra lane `lanes/astra/C-degree6`, exact integer certificate on 24,877 edges + exact separators for lengths 1–15). For every D a moment certificate of degree D exists at some length. EXECUTED for D ≤ 4 at lengths 3, 6, 8, 10 (infeasible
 below); degree 5: not found at lengths 11, 12 (interior point reports infeasibility at
 12 — numerical), nominated at length 13 by interior point (support 2,380 pairs; exact
 weights not recovered). Would settle upper
@@ -1262,7 +1262,7 @@ triangular interpretations with equal binary diagonals in every dimension. *Fals
 an exact infeasibility certificate for some D at every length.
 
 **LU-C-E2** — EXECUTED, 2026-12-10 (C-R17). Minimal lengths of moment certificates over
-first-return pairs: degree 1, 2, 3, 4 at lengths 3, 6, 8, 10
+first-return pairs: degree 1, 2, 3, 4 at lengths 3, 6, 8, 10 (degree 5 at 13, degree 6 at 16 — C-R20 addendum)
 (`results/bit_moments_calibration.json`).
 
 **LU-C-T20** — KERNEL-CHECKED, 2026-12-10 (C-R17). *Upper triangular with equal binary

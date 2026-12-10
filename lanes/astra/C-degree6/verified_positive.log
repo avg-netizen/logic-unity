@@ -1,0 +1,5 @@
+sha256 7f686b294b8eb518fa4709057e5f76bceda5d97a8d1e292936bc0cd0cdcc7d4f
+first returns available 52680 weighted 24877 balanced masks 14893
+weight bit lengths min/max/total 12495 12507 12518
+rewrite steps 995930 covering paths 3991 longest 1658 max T steps 110
+shortest covering path (rewrites, source, target, T steps) (48, 77820, 65663, 5)
