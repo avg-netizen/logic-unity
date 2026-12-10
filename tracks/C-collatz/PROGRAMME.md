@@ -192,10 +192,12 @@ dimension and the first-entries lemma — see [notes/C-R13.md](notes/C-R13.md) a
    leading block of D_f; open exactly there. Route proposed by the lane: a flow of
    several suffix differences with the sign pattern −, +, −, + at exponents of one parity
    (`dim3_no_strict_of_even_comparisons`).
-2. **Triangular real dimension 3**: DONE (C-R14, `dim3_upper_triangular_real`). The
-   method — recurrence of D_f along ◁fᵏx▷ against a few derivations — is the candidate
-   for triangular interpretations of every dimension (degree-d recurrence, d + 1
-   comparisons).
+2. **Triangular real dimension 3**: DONE (C-R14, `dim3_upper_triangular_real`).
+   **Triangular, every dimension** (C-R15, [notes/C-R15.md](notes/C-R15.md)): the
+   method is a theorem in every dimension (`triangular_no_strict_of_chain`: d + 1
+   derivations of alternating direction between p uʲ x and p uʲ y exclude dimension d),
+   and the certificates are missing: three alternations of length 4, none of length 5
+   within the searched bounds. Needed: a structural source of alternation, or another argument.
    **Restriction**: one isolated state in any dimension is done (C-R13); a set of
    states closed under successors is not.
 3. **Lean:** the general pumping lemma LU-C-L5; the characters lemma LU-C-L6.

@@ -467,3 +467,13 @@ N(0) N(3) N(3) N(0) C(2,6) have rank Λ. Nothing new on the reflection side: no 
 of resemblance has been computed at Γ₁ or Λ, so above Γ₀ the bridge has one side only.
 Qi's p_BO (announced ψ(Ω_ω)) is proved to lie outside the row grammar used so far
 (LU-A-K33).
+
+**B5, addendum 2026-12-10 (A-R35).** The reflection side now has its ladder above Γ₀
+(oracle census, six nodes): Γ₀ four nodes; ϑ(Ω²·2), ϑ(Ω²·3) and ϑ(Ω²·ω) five nodes;
+ϑ(Ω³) six; and with four nodes already ϑ(Ω^Ω) and the Bachmann–Howard ordinal.
+Λ of A-R34 reads ϑ(Ω²·ω), so it is matched: five nodes against seven rows, obtained on
+both sides from the Γ₀ configuration by replacing "k copies" with one new item. The two
+sides part at this point: one more summand on the reflection side (c = b + a + a) jumps
+to the large Veblen ordinal, and nothing on the application side is known between Λ and
+Qi's announced ψ(Ω_ω) for p_BO. Γ₁, which the application side reaches with two copies
+of the Γ₀ unit, has no pattern of resemblance with six nodes or fewer.

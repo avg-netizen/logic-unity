@@ -212,7 +212,10 @@ be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ a
    references in general; the ordinal of N(0) N(3) C(3,4) T(3,4,5) K(3,4,5,6) N(7);
    a calculus for first rows of the shape (0,1,2,3,4,5)/2 (p_BO). The scalar valuation
    of `level4.py` must not be used for K rows outside `U5` (A-R34 §3).
-2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
+2. **Reflection side** (A-R20 ran `poral` as an oracle; A-R35 has the census with six
+   nodes and the match at Λ, [notes/A-R35.md](notes/A-R35.md); the application-side
+   counterparts of "c = b + a + a" (large Veblen) and "c = b·2" (Bachmann–Howard) are
+   the next test): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).
 3. **Lean: what is left of the raw link** (A-R27 has rule 3, Lemma M′ and the rank

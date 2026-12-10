@@ -950,3 +950,89 @@ def test_scalar_pending_copy_valuation_is_wrong_outside_u5():
     assert v.show(L4.V4(two)) == "phi(w^(2),0)" and L4.check(two) == "ok"
     assert v.show(L4.V4(child)) == "phi(w^(w),0)" and L4.check(child) == "ok"
     assert v.show(L4.V4(q + (("N", 6),))) == "phi(w^(2),0)"
+
+
+# ---- Round 35, Track A -----------------------------------------------------------------
+def test_recorded_poral_census():
+    # recorded oracle runs (node + a sibling project); the five-node run is repeated if
+    # both are available
+    import json, shutil, subprocess
+    res = os.path.join(ROOT, "tracks", "A-reflection-algebra", "results")
+    c5 = json.load(open(os.path.join(res, "poral_census5.json")))
+    c6 = json.load(open(os.path.join(res, "poral_census6.json")))
+    assert (c5["tried"], c5["accepted and verified"], c5["distinct ordinals"]) == (5839, 964, 258)
+    assert (c6["tried"], c6["accepted and verified"], c6["distinct ordinals"]) == (537055, 24966, 1525)
+    by = {(c["pattern"], c["point"]): c for c in c6["census"]}
+    val = {c["value"]: c for c in c6["census"]}
+    expect = {"P1;0;3;3;3=2.1": ("ϑ(ϑ₁(Ω₁))", 4), "P1;0;4;3;3=2.1;4=2.2": ("ϑ(ϑ₁(Ω₁)·2)", 5),
+              "P1;0;4;3;3=2.1;4=2.2.2": ("ϑ(ϑ₁(Ω₁)·3)", 5), "P1;0;4;3;3=2.1;4": ("ϑ(ϑ₁(Ω₁ + 1))", 5),
+              "P1;0;5;3;3=2.1;4;5": ("ϑ(ϑ₁(Ω₁ + 2))", 6), "P1;0;5;3;3=2.1;5;5=4.1": ("ϑ(ϑ₁(Ω₁·2))", 6),
+              "P1;0;3;3;3=2.1.1": ("ϑ(ϑ₁(ϑ₁(Ω₁)))", 4), "P1;0;3;3;3=2.2": ("ϑ(ϑ₁(Ω₂))", 4)}
+    for pat, (value, nodes) in expect.items():
+        assert by[(pat, 2)]["value"] == value and by[(pat, 2)]["nodes"] == nodes
+    for absent in ("ϑ(ϑ₁(Ω₁) + 1)", "ϑ(ϑ₁(ϑ₁(1)))"):
+        assert absent not in val
+    order = [c["value"] for c in c6["census"]]
+    assert order.index("ϑ(ϑ₁(Ω₁)·3)") < order.index("ϑ(ϑ₁(Ω₁ + 1))") < order.index("ϑ(ϑ₁(Ω₁·2))")
+    web = os.path.join(ROOT, "..", "inverse", "samuel-allen-alexander", "poralUI", "web", "engine.js")
+    if shutil.which("node") and os.path.exists(web):
+        out = subprocess.run(["node", os.path.join(ROOT, "tracks", "A-reflection-algebra", "code",
+                                                   "poral_census.mjs"), "5"],
+                             capture_output=True, text=True, check=True).stdout
+        assert json.loads(out) == c5
+
+
+# ---- Round 15, Track C -----------------------------------------------------------------
+def test_alternating_chains_small_bounds():
+    import alternation_search as AS
+    r = AS.binary_chains(3, 2, 5, 9, same="prefix")
+    runs = r["runs of length >= 4"]
+    assert len(runs) == 1 and runs[0]["length"] == 4
+    assert runs[0]["numbers"] == [[5, 3], [9, 5], [17, 9], [33, 17]]
+    assert max(map(int, r["pairs by longest run"])) == 4
+    r = AS.binary_chains(5, 2, 3, 9, same="suffix")
+    assert [x["numbers"] for x in r["runs of length >= 4"]] == [[[3, 5], [5, 9], [9, 17], [17, 33]]]
+    # exact reachability among mixed suffixes of length <= 3 behind f^k
+    xs = list(AS.strs(3, alphabet="ft012"))
+    lev, capped = AS.mixed_levels("", "f", xs, 7)
+    rep = AS.flow_report(len(xs), lev, list(AS.PATTERNS))
+    assert capped == 0 and rep["alternating, 4 levels"] == [0]
+    assert rep["alternating, 5 levels"] == [] and rep["alternating, 6 levels"] == [] and rep["+ - - +"] == []
+    # the rewriting closure agrees with the T-orbit on binary words
+    assert AS.number("01") == 5 and "ft" in AS.reachable("t") and "" in AS.reachable("fffft")
+
+
+def test_recorded_alternation_searches():
+    import json
+    res = os.path.join(ROOT, "tracks", "C-collatz", "results")
+    L = json.load(open(os.path.join(res, "alternation_levels.json")))
+    sub = L["binary subsequences, u = f"]
+    assert [x["levels"] for x in sub["subsequences of length >= 4"]] == [[0, 1, 2, 3], [0, 1, 2, 9]]
+    assert sub["subsequences of length >= 4"][1]["numbers"] == [[5, 7], [9, 11], [17, 19], [2049, 2051]]
+    assert max(map(int, sub["pairs by longest alternating subsequence"])) == 4
+    assert L["binary subsequences, other u"]["subsequences of length >= 4"] == []
+    by_u = {m["u"]: m for m in L["mixed flows at level subsets"]}
+    assert by_u["f"]["level sets with an alternating flow, size 4"] == [[0, 1, 2, 3], [0, 1, 2, 7]]
+    assert all(m["level sets with an alternating flow, size 5"] == [] for m in by_u.values())
+    assert by_u["ff"]["level sets with an alternating flow, size 4"] == []
+    r = L["general dimension 3, residual region"]
+    assert len(r["patterns"]) == 29 and r["binary hits"] == [] and r["flows found at"] == []
+    assert r["patterns"]["0 1 2 3"] == [1, -1, -1, 1] and r["patterns"]["0 1 3 4"] == [-1, 1, -1, 1]
+    assert r["patterns"]["0 2 4 6"] == [-1, 1, -1, 1]
+    for name in ("alternation_search.json", "alternation_search_full.json"):
+        if not os.path.exists(os.path.join(res, name)):
+            continue
+        d = json.load(open(os.path.join(res, name)))
+        for key in ("binary chains, same prefix", "binary chains, same suffix"):
+            assert max(map(int, d[key]["pairs by longest run"])) == 4
+            assert len(d[key]["runs of length >= 4"]) == 1
+        flows = d["binary flows, same prefix"]["solutions (p, u, first levels)"]
+        assert set(flows) == {"alternating, 4 levels"} and flows["alternating, 4 levels"] == [["", "0", [0]]]
+        for u, rep in d["binary flows, all prefixes"]["solutions by u (first levels)"].items():
+            assert rep == {"alternating, 5 levels": [], "alternating, 6 levels": []}
+        for m in d["mixed flows, same prefix"]:
+            sol = m["solutions (first levels)"]
+            assert sol["alternating, 5 levels"] == [] and sol["alternating, 6 levels"] == []
+            assert sol["+ - - +"] == [] and m["searches cut off"] == 0
+            assert sol["alternating, 4 levels"] == ([0] if (m["p"], m["u"]) == ("", "f") else [])
+

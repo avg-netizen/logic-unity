@@ -175,6 +175,21 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-C7, status 2026-12-10 (A-R35):** a fifth matched rung, Λ. Reflection side: the
+Γ₀ pattern G (a <₁ c, b <₁ c, c = b + a) with a further indecomposable d, a <₁ d (five
+nodes) notates ϑ(ϑ₁(Ω₁ + 1)), read ϑ(Ω²·ω); application side: Λ = sup_k φ(k,0,0) in
+three-place reading, rank of seven literal rows (LU-A-K31). The identification of the
+two ordinals is a reading of two notations, not proved here.
+
+**LU-A-E10** — EXECUTED with the oracle, 2026-12-10 (A-R35). *Census of the reflection
+side.* All additive patterns of resemblance with at most six nodes in the tool's input
+form (537,055 tried, 24,966 verified, 1,525 distinct ordinals;
+`results/poral_census6.json`). Above the Γ₀ pattern G the continuations of the arc from a
+behave as at level one: d = b·k ↦ ϑ(Ω²·k) (k = 2, 3), d indecomposable ↦ ϑ(Ω²·ω),
+d < e ↦ ϑ(Ω²·ω²), a second gadget ↦ ϑ(Ω³). Four nodes notate ϑ(Ω^Ω) (c = b + a + a) and
+the Bachmann–Howard ordinal (c = b·2). Not notated with six nodes or fewer: Γ₁, ϑ(Ω^ω).
+Readings of the display as in A-R35 §1.
+
 **LU-A-C12** — CONJECTURE, 2026-12-10 (A-R34; proposed by the lane `A-pending`). d
 successive bare pending copies under one marker act on operators by B_d:
 B₀(g)(s) = Hier g (ω^s) s, B_{d+1}(g)(s) = (B_d iterated ω^ω^s times from g, suprema at
@@ -890,6 +905,30 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-E1** — EXECUTED, 2026-12-10 (C-R15). *Alternations found by search.* Among
+binary words p uᵏ x (single comparisons with the same prefix or the same suffix; flows
+with the same prefix; flows across prefixes) and among all suffixes over f, t, 0, 1, 2
+of length ≤ 4 behind uᵏ with exact reachability, at consecutive and at arbitrary
+levels: three alternations of four levels (3, 5, 9, 17, 33; the pair 2ᵏ⁺² + 1, 2ᵏ⁺² + 3
+at k = 0, 1, 2, 9; a flow at levels 0, 1, 2, 7), none of five, none of four along ff,
+none with any of 29 four-level patterns impossible in the residual region of LU-C-Q5′.
+Bounds in `tracks/C-collatz/results/alternation_search*.json`, `alternation_levels.json`.
+
+**LU-C-D3** — DEFINITION, 2026-12-10 (C-R15). *Chains and flows.* A chain of length n
+for (p, u, x, y): derivations p uʲ x →* p uʲ y for even j < n and p uʲ y →* p uʲ x for
+odd j < n. A flow of length n: an integer combination of suffixes with sum 0 whose
+sign-alternating multiples at the levels j < n are sums of (source − target) of
+derivations.
+
+**LU-C-T15** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R15). *The
+alternation principle, every dimension.* For an upper triangular interpretation of
+dimension d and words p, u, x, y, the differences g_j = V(p uʲ x) − V(p uʲ y) satisfy:
+(−1)ʲ g_j ≥ 0 for j < d implies (−1)ᵈ g_d ≤ 0 (`triangular_alternation`; for sums with
+coefficients of sum 0, `triangular_alternation_sum`; at arbitrary exponents
+k₀ < … < k_d, `triangular_alternation_levels`, by a discrete Rolle argument). Hence a chain of length d + 1
+whose last derivation uses every rule excludes a strict rule in triangular dimension d
+(`triangular_no_strict_of_chain`); `dim3_upper_triangular_real'` is the instance d = 3.
+
 **LU-C-T14** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R14; lane
 `lanes/astra/C-triangular`, reviewed). *General real dimension 3: residual region.*
 `dim3_strict_residual`: a weakly orienting real interpretation of dimension 3 with first
@@ -930,6 +969,10 @@ Contain the marker theorems of C-R09. A real interpretation must fail both.
 **LU-C-Q5** — QUESTION, 2026-12-09 (C-R11). In real dimension 3, does weak orientation
 force D₂·K ≥ K, or L·D_f ≥ L and L·D_t ≥ L? (In dimension 2 the segment 5 → 8 forces
 the first.)
+Status 2026-12-10 (C-R15): in the residual region the leading block of D_f has real
+eigenvalues, two positive and one negative (by hand), so a chain or flow of length 4
+along ff would close the question (LU-C-T15 with u = ff; the lane's even comparisons).
+The searches of LU-C-E1 contain none.
 Status 2026-12-10 (C-R14): the triangular case is PROVED (LU-C-T13). In general, a strict
 rule forces s < 0 and d < 0 for the leading block of D_f (LU-C-T14); that region is not
 empty for weak orientation (LU-C-K7). LU-C-Q5′ is open exactly there.

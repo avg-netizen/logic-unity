@@ -1148,3 +1148,36 @@ rank Λ), K32 (relocation rule for every forest), K33 (p_BO, p_init outside the
 grammar), D21 (scoped terms, executed), C12 (conjecture). Correction to my own record:
 the valuation half of LU-A-D16 is refuted outside `U5` (two tests added). Lane files
 committed under `lanes/astra/A-pending/` and `lean/LogicUnity/Lanes/AstraA/`.
+
+## 2026-12-10 — continuation C0050: Track C round 15 and Track A round 35
+
+Steering of 05:34 read (item 1, integration of the lanes, was done in C0049: C-R14,
+A-R34; the lane files stay under `lean/LogicUnity/Lanes/` and are imported).
+
+**Track C (C-R15).** Target C1/C2: the recurrence argument in higher dimensions and
+along f². Proved in Lean, every dimension: for an upper triangular interpretation the
+differences V(p uʲ x) − V(p uʲ y) cannot alternate over d + 1 exponents
+(`TrackC/ProofsAlternation.lean`: `alternation`, `triangular_alternation`,
+`triangular_alternation_sum`, `ann_alternation`, `triangular_alternation_levels`,
+`triangular_no_strict_of_chain`, `dim3_upper_triangular_real'`), also at arbitrary
+increasing exponents. Searched for certificates (`code/alternation_search.py`): binary
+chains with the same prefix or suffix, binary flows, exact flows over mixed suffixes,
+at consecutive and arbitrary levels — three alternations of four levels (3, 5, 9, 17,
+33; a second pair at levels 0, 1, 2, 9; a flow at 0, 1, 2, 7), none of five, none of
+four along ff, none with 29 further patterns impossible in the residual region. Filed LU-C-T15, LU-C-D3, LU-C-E1; status line
+on LU-C-Q5. Negative for the hoped-for theorem in all dimensions: the method is general,
+the orbits are missing.
+
+**Track A (A-R35).** Target A2: reflection-side census with six nodes
+(`code/poral_census.mjs`, oracle read-only): the Γ₀ pattern continued by an
+indecomposable node notates ϑ(Ω²·ω), read as Λ — five nodes against seven rows;
+four nodes notate the large Veblen and Bachmann–Howard ordinals; Γ₁ has no pattern with
+six nodes or fewer. `core.c` read at `copy_interval`, `reflect_specialcase`, `lemma711`:
+the same primitive as Qi's `Copied` (copy a block, rebase references), in the opposite
+direction. Filed LU-A-E10, status line on LU-A-C7, B5 addendum.
+
+Not done: a map between patterns realizing the correspondence of the two copy
+operations; the statement with different prefixes in Lean; no Codex lane was opened
+this round.
+
+Lean: `cd lean && lake build` passes (3100 jobs). Checks: `pytest -q tests`.

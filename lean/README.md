@@ -509,3 +509,20 @@ Not formalized: real dimension 3 in the region s < 0, d < 0.
 
 Not formalized: a rank theorem for pending copies with children or several under one
 marker; any rank for p_BO or p_init; a three-place Veblen function.
+
+## Track C status (round C-R15, 2026-12-10): the alternation principle in every dimension
+
+`TrackC/ProofsAlternation.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `alternation` | U upper triangular with non-negative diagonal, v supported on the first m coordinates, g j = l·Uʲ·v: `(∀ j < m, 0 ≤ (-1)^j * g j) → (-1)^m * g m ≤ 0` |
+| `triangular_alternation` | for `I : MatrixInterp d` upper triangular and words p, u, x, y: the same for g j = V(p uʲ x) − V(p uʲ y) and m = d |
+| `triangular_alternation_sum` | the same for combinations Σ cᵢ·V(p uʲ xᵢ) with Σ cᵢ = 0 |
+| `Ann`, `rolle_neg`, `rolle_nonpos`, `ann_alternation`, `ann_sq` | sequences annihilated by n factors E − λ, λ ≥ 0, cannot alternate at n + 1 increasing levels |
+| `triangular_alternation_levels` | the alternation statement at arbitrary exponents k₀ < … < k_d |
+| `triangular_no_strict_of_chain` | d + 1 derivations of alternating direction, the last replayed and using every rule, exclude a strict rule in triangular dimension d |
+| `dim3_upper_triangular_real'` | the instance d = 3 with the four derivations of `Lanes/AstraC` |
+
+Not formalized: any certificate for d ≥ 4 (none is known); the statement with different
+prefixes (d + 2 terms); the spectral remark for general real dimension 3.
