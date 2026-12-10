@@ -46,3 +46,19 @@ Proved, standard axioms only (`#print axioms` at the end of each file):
 | `theorem_P`, `theorem_P_no_strict` | `TrackC/ProofsParikh.lean` | corrected Theorem P: equality in every context with each symbol ≥ 16 times; no rule strict in every context |
 
 Open targets: `Target_AllTriangular01`, `Target_Dim2General` (real entries).
+
+## Track A status (round A-R10, 2026-12-09)
+
+Proved, standard axioms only:
+
+| Lean name | File | Statement |
+|---|---|---|
+| `not_lined_succ`, `target_LIN` | `TrackA/ProofsLIN.lean` | the relation `Lined` of `Targets.lean` is empty for `m ≥ 1`; `Target_LIN` holds vacuously |
+| `lin_nat` | `TrackA/ProofsLIN.lean` | Lemma LIN with the corrected relation `LinedC`, on `ℕ`: `c + 2 ^ m ≤ tₘ` |
+| `lin_crit` | `TrackA/ProofsLIN.lean` | Lemma LIN on any well-order: `2 ^ m` critical points in `[c, tₘ)` |
+| `theorem_O`, `hasRank_unique`, `hasRank_iff` | `TrackA/ForestRank.lean` | Theorem O: on ordered forests in any listing order, Qi's rank recursion (successor / supremum of `E(m)`, `m ≥ 1`) has the unique value `o F = Σ ω ^ o(children)` |
+| `iSup_PhiW`, `iSup_PhiW_fund`, `rank_PhiW` | `TrackA/TowerE.lean` | the expansions of the fundamental sequence of `p_ep` have ranks with supremum `ε₀` (Mathlib's `ε₀`) |
+| `target_theoremD_trivial`, `target_level2_trivial` | `TrackA/TargetAudit.lean` | two targets of `Targets.lean` are met by trivial instances |
+
+Not formalized: that Qi's operations on patterns act on forests and mixed sequences as the
+rules used here (Lemma M), the replacement theorem (Theorem R), Theorem J.

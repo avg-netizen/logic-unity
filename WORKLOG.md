@@ -424,3 +424,23 @@ Lean: `cd lean && lake build` — 3,025 jobs, passes. Upstream packages untouche
 tree of logic-lineages unchanged before and after).
 
 Checks: `pytest -q tests` — 44 passed.
+
+## 2026-12-09 — round 10, Track A (Claude Fable 5.2, continuation C0017-db510ff6)
+
+Steering file unchanged (19:21, Lean anchoring). This round: Track A in Lean.
+
+Results (`tracks/A-reflection-algebra/notes/A-R10.md`, `lean/LogicUnity/TrackA/`):
+
+- Lean, standard axioms, no `sorry`: `lin_nat`, `lin_crit` (LIN, any well-order);
+  `theorem_O`, `hasRank_unique`, `hasRank_iff` (Theorem O on ordered forests);
+  `iSup_PhiW_fund`, `rank_PhiW` (Theorem E, ordinal part, with Mathlib's ε₀).
+- DEFINITION corrected: `LinedC` replaces the supplied `Lined`, which has no instance for
+  m ≥ 1 (`not_lined_succ`); `Target_LIN` was vacuous.
+- Audit: `Target_TheoremD_Statement` and `Target_Level2_R2_Bridge` are met by trivial
+  instances (proved); status comments added to `Targets.lean`.
+- No Python this round beyond the test suite.
+
+Not formalized: Lemma M, Theorem R, Theorem J. Next Lean step recorded in the programme.
+
+Lean: `cd lean && lake build` — 3,030 jobs, passes; upstream working tree unchanged.
+Checks: `pytest -q tests` — 44 passed.

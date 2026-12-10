@@ -182,3 +182,11 @@ dimension whose digit matrices dominate the identity orients the system (`theore
 The formalization also fixed what "no rule is strict" has to mean on all three tracks'
 shared vocabulary: strict in every context. Potentials that only distinguish small
 strings exist in every class and say nothing.
+
+**B5, addendum 2026-12-09 (A-R10).** The application-side pier at ε₀ is now partly
+kernel-checked: Theorem O for all forests and the supremum ε₀ of the expansions of p_ep's
+fundamental sequence are Lean theorems; the step from patterns to forests (Lemma M,
+Theorem R) is not. On the reflection side the upstream package already verifies pure R₁
+(`PureR1.endpoint_semantic`). So a Lean statement of the level-one bridge (Theorem D) is
+within reach of existing verified pieces; the level-two bridge has no Lean statement yet
+because it has no candidate map (the supplied target was contentless).

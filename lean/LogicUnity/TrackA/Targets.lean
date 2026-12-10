@@ -38,7 +38,11 @@ structure EmbeddingAlgebra (α : Type*) [LinearOrder α] [WellFoundedLT α] wher
   crit_app : ∀ a b : A, crit (app a b) = act a (crit b)
   act_app : ∀ a b : A, ∀ x, act (app a b) (act a x) = act a (act b x)
 
-/-- `m`-linedness of a triple `(c, t₀, t_m)` in an embedding algebra (Qi Def. 2.2 / LIN). -/
+/-- `m`-linedness of a triple `(c, t₀, t_m)` in an embedding algebra (Qi Def. 2.2 / LIN).
+
+STATUS (A-R10): this relation is empty for `m ≥ 1` (`ProofsLIN.not_lined_succ`): the step
+clause makes one embedding send `c` to `t₀` and `t₀` to the previous endpoint. The intended
+relation is `ProofsLIN.LinedC`. -/
 def Lined {α : Type*} [LinearOrder α] [WellFoundedLT α]
     (E : EmbeddingAlgebra α) (c : α) : ℕ → α → α → Prop
   | 0, x, y => c < x ∧ x = y
@@ -47,7 +51,10 @@ def Lined {α : Type*} [LinearOrder α] [WellFoundedLT α]
         ∃ a : E.A, E.crit a = c ∧ E.act a c = x ∧ E.act a x = z ∧ E.act a z = y
 
 /-- **Target `LU-A-L2` (Lemma LIN):** if `(c, t₀, tₘ)` is `m`-lined in any
-embedding algebra on `ℕ`, then `tₘ - c ≥ 2^m`. -/
+embedding algebra on `ℕ`, then `tₘ - c ≥ 2^m`.
+
+STATUS (A-R10): holds vacuously (`ProofsLIN.target_LIN`). Lemma LIN itself is
+`ProofsLIN.lin_nat` and, on any well-order, `ProofsLIN.lin_crit`. -/
 def Target_LIN : Prop :=
   ∀ (E : EmbeddingAlgebra.{0, 0} ℕ) (c t₀ tₘ : ℕ) (m : ℕ),
     Lined E c m t₀ tₘ → c + 2 ^ m ≤ tₘ
@@ -65,6 +72,8 @@ for `γ : ONote` (`NF γ`) directly to `R1Calculator.principalSum γ` and
 (Implement the exact `ps : ONote → List ℕ` and forest realization predicate
 in `LogicUnity/TrackA/PatternsBridge.lean` and prove the pointwise-least
 realization theorem using `R1Calculator.PureR1.R1_iff_global`.) -/
+--  STATUS (A-R10): met by `psToLeastTop := principalSum` (`TargetAudit.target_theoremD_trivial`);
+--  a real statement needs `ps`, forests and least realizations as definitions.
 def Target_TheoremD_Statement (psToLeastTop : ONote → ONote) : Prop :=
   ∀ γ : ONote, ONote.NF γ →
     (psToLeastTop γ).repr = (R1Calculator.principalSum γ).repr
@@ -80,6 +89,7 @@ Given any `rows` presenting pure `R₂` (`OriginalProblems.Patterns.presents (·
 there is an order-preserving map from a syntactic class of patterns of embeddings
 (extending unit forests past `φ(2,0)`) into `Ordinal.{0}` matching the `R₂`
 landmark structure (`ε₀`, `φ(2,0)`, and next Wilken landmarks). -/
+--  STATUS (A-R10): met by the one-point class (`TargetAudit.target_level2_trivial`).
 def Target_Level2_R2_Bridge (Syn : Type) (rank : Syn → Ordinal.{0}) : Prop :=
   ∀ rows : OriginalProblems.Patterns.Rows,
     OriginalProblems.Patterns.presents (· ≤ 2) false rows →

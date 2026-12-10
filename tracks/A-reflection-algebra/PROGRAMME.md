@@ -197,20 +197,20 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 ## Next steps
 
 (Done so far: Dougherty–Jech and Qi read in full; Wilken's R₂ landmarks read; LU-A-Q3,
-Q5 (yes/no), Q6, Q8 answered; the rank identified; Theorems O, R, E, J.)
+Q5 (yes/no), Q6, Q8 answered; the rank identified; Theorems O, R, E, J. In Lean: LIN,
+Theorem O, the ordinal part of Theorem E — [notes/A-R10.md](notes/A-R10.md).)
 
-1. **The next kind of row** (LU-A-C5, LU-A-Q11): a pattern of rank φ(2,0), and the
-   valuation one level up. Prediction to test: the class stops at φ(ω,0) or Γ₀, Wilken's
-   next landmarks (first α <₂ β <₁ γ; first fall-back onto the main line).
-2. **The map** between unit forests and order-2 patterns, in Theorem D's form: the unit
-   forest of rank γ against the R₂-pattern on (ω^γ, lh(ω^γ)]. First case γ = ε₀, interval
-   ending at ε₀·(ω+1) with the least <₂ pair at its top. Needs Wilken's tracking chains
-   for small ordinals (his 2012/2018 papers, local).
-3. **Where the Bachmann–Howard ordinal sits** on the application side: Wilken's landmark
-   is the first <₂-chain of three; the candidate is rows with critical point at a base
-   cardinal (p_BO). Read Qi's marked patterns against this.
-4. **LU-A-Q9** (pointer sequences that are not depth-first), LU-A-Q10 upper bound.
-5. D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q, as before.
+1. **Lean: unit forests and Theorem J** (third constructor, transient clause, valuation;
+   range below `veblen 2 0`). Then the next kind of row as a fourth constructor — the
+   Lean type is where LU-A-C5 / LU-A-Q11 should be attacked, since the question is which
+   constructor is missing.
+2. **The map** between unit forests and order-2 patterns, in Theorem D's form, first at
+   γ = ε₀; in Lean against `OriginalProblems.Patterns` once there is a candidate.
+3. **Lean: Lemma M and Theorem R**, the interface between Qi's patterns and the forest
+   types. Needs `blp` operations in Lean; large but finite-combinatorial.
+4. **Where the Bachmann–Howard ordinal sits** on the application side (p_BO, rows with
+   critical point at a base cardinal).
+5. LU-A-Q9, LU-A-Q10 upper bound; D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q.
 
 ## What would end the track
 

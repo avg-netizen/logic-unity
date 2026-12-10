@@ -1,7 +1,7 @@
 {
-  "round_id": "C0016-be7635f9",
-  "track": "C",
+  "round_id": "C0017-db510ff6",
+  "track": "A",
   "advance": true,
-  "summary": "Lean 4 anchoring of Track C (lean/LogicUnity/TrackC, standard axioms, no sorry): the 146-step derivation <202> ->+ <20202> replayed by the kernel; Theorem S in every dimension over the reals; Target_TheoremU as a corollary; general dimension 2 for natural-number matrices; Theorem P (corrected). Two statements changed by formalizing: the supplied Target_TheoremP is FALSE (proved in Lean: the indicator of 'some right marker and some digit' never increases but drops under f> -> >); and Target_Dim2General over the reals is NOT covered by round 7's argument, which needs A*A >= A and fails for a diagonal entry in (0,1) -- real dimension 2 registered as open (LU-C-Q4).",
-  "checkpoint": "tracks/C-collatz/notes/C-R08.md"
+  "summary": "Lean 4 anchoring of Track A (lean/LogicUnity/TrackA, standard axioms, no sorry): Lemma LIN in any embedding algebra on any well-order (lin_nat, lin_crit); Theorem O as a theorem about ordered forests in any listing order -- Qi's rank recursion has the unique value o(F) (theorem_O, hasRank_unique, hasRank_iff); the ordinal part of Theorem E -- the expansions of p_ep's fundamental sequence have ranks with supremum Mathlib's epsilon_0 (iSup_PhiW_fund). Definition corrected: the supplied relation Lined is EMPTY for m >= 1 (proved), so Target_LIN was vacuous; LinedC replaces it. Audit: Target_TheoremD_Statement and Target_Level2_R2_Bridge are met by trivial instances (proved). Not formalized: Lemma M, Theorem R, Theorem J. This round is verification and correction of statements, not new mathematics.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R10.md"
 }

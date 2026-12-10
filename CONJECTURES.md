@@ -167,6 +167,14 @@ r(p_ep.E(m)) = ω↑↑(2^m + 1) and r(p_ep) = ε₀. The first value of the ran
 the canonical patterns. Not Qi's announced r(p_ε₀) = ε₀, which concerns a pattern outside
 mixed sequences.
 
+**LU-A-K5** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R10).
+`lin_nat`, `lin_crit` (LU-A-L2, with the corrected relation `LinedC`); `theorem_O`,
+`hasRank_unique`, `hasRank_iff` (LU-A-T4, as a theorem about ordered forests);
+`iSup_PhiW_fund` (LU-A-T6, ordinal part: supremum ε₀ in Mathlib's sense). Not formalized:
+Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
+Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
+for Theorem D and for the level-two bridge are met by trivial instances.
+
 **LU-A-D7** — DEFINITION, 2026-12-09 (A-R09). *Unit forests.*
 Forests whose nodes carry children and units; a unit is a continuation row C(x, y) at a
 node y with parent x, followed by a forest of limit rows over it, which is again a unit
