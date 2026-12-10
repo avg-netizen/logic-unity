@@ -192,6 +192,10 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K62** — KERNEL-CHECKED, 2026-12-10 (A-R45). `TrackA.raw_mixed_level d es`: markers
+with d + 1 pending copies and e leaves, one per exponent, have rank Lv (Sd d) (ω^·) τ 0
+(τ = shapeOrd es a limit) — the mixed-top translation at every nesting level.
+
 **LU-A-K61** — KERNEL-CHECKED, 2026-12-10 (A-R44 addendum; Opus lane `lanes/opus/A-c5`).
 `small_clean`, `bmap_row_iff_below_veblen_omega_two` (one-block move below φ(ω·2,0) with no
 cleanliness hypothesis), `small_clean_c5`.

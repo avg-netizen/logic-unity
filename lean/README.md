@@ -656,3 +656,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `Lanes/OpusC9/` (Opus lane `lanes/opus/C-row0b`): `tt2_dim2`, `tR_t2_row0_dim2`.
 `TrackA/GadgetLimit.lean`: `gadget_level_sup`. `Lanes/OpusC11/` (Opus lane `lanes/opus/C-hpath`): `eval_snoc_01`, `eval_snoc_02`, `snoc_P`, `t01_le`, `t01_mul_zero`.
 `Lanes/OpusA10/` (Opus lane `lanes/opus/A-c5`): `small_not_reach_ge`, `small_clean`, `bmap_row_iff_below_veblen_omega_two`, `small_clean_c5`.
+`TrackA/GadgetLimit.lean`: `P_lt_next_stack`. `TrackA/MixedAllLevels.lean`: `raw_mixed_level` (mixed tops at every nesting level).
