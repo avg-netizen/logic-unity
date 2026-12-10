@@ -319,3 +319,19 @@ and the evaluation of `t3` as Veblen values beyond `veblen 2 0`.
 | `iSup_veblen_succ`, `transfer_ranks_cofinal` | these ranks are cofinal in `veblen ω 0` |
 
 Not proved: every well-formed term has rank below `veblen ω 0`; the exact range.
+
+## Track A status (round A-R24, 2026-12-10): the range of the transfer-row ranks
+
+`TrackA/TransferBound.lean`, `TrackA/TransferRange.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `Hier_le_of_le` | a hierarchy over a pointwise smaller step is smaller (larger step monotone) |
+| `Hier_S_eq`, `Hier_S_le` | `Hier (S k) c x = veblen (k+1) (β + ω ^ c)` for `1 ≤ c`, some `β ≤ x + 1`; a bound for every `c` |
+| `diag_bound` | `Hier (S k) (c + ω ^ t) t ≤ Hier (S (k+1)) (c + 1) t` |
+| `op3_bound`, `t3_lt_phiOmega`, `rank3_lt_phiOmega` | every well-formed term has value and rank below `veblen ω 0` |
+| `forest_of_index`, `t3_surjective` | every ordinal below `veblen ω 0` is the value of a well-formed term |
+| `rank3_range` | `(∃ x, Ok x ∧ HasRankU3 x α) ↔ α < veblen ω 0` |
+| `Mid`, `Top`, `top_surjective`, `rank3_range_top` | the same for the terms of whole patterns |
+
+Not in Lean: that the rules on terms are Qi's operations on patterns (executed).

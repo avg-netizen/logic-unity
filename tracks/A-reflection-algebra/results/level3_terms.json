@@ -42,5 +42,71 @@
    "sigmaEnd k is the term of the end pattern of Sigma_(k+2)": true,
    "transient steps from Sigma_(k+2)": 3
   }
+ ],
+ "placement": [
+  {
+   "rows": 0,
+   "Top terms": 1,
+   "sequences that parse": 1,
+   "Top terms whose pattern parses back to them": 1,
+   "terms of sequences": 1,
+   "every term of a sequence is Top": true
+  },
+  {
+   "rows": 1,
+   "Top terms": 1,
+   "sequences that parse": 1,
+   "Top terms whose pattern parses back to them": 1,
+   "terms of sequences": 1,
+   "every term of a sequence is Top": true
+  },
+  {
+   "rows": 2,
+   "Top terms": 2,
+   "sequences that parse": 2,
+   "Top terms whose pattern parses back to them": 2,
+   "terms of sequences": 2,
+   "every term of a sequence is Top": true
+  },
+  {
+   "rows": 3,
+   "Top terms": 6,
+   "sequences that parse": 6,
+   "Top terms whose pattern parses back to them": 6,
+   "terms of sequences": 6,
+   "every term of a sequence is Top": true
+  },
+  {
+   "rows": 4,
+   "Top terms": 24,
+   "sequences that parse": 24,
+   "Top terms whose pattern parses back to them": 24,
+   "terms of sequences": 24,
+   "every term of a sequence is Top": true
+  },
+  {
+   "rows": 5,
+   "Top terms": 114,
+   "sequences that parse": 114,
+   "Top terms whose pattern parses back to them": 114,
+   "terms of sequences": 114,
+   "every term of a sequence is Top": true
+  },
+  {
+   "rows": 6,
+   "Top terms": 598,
+   "sequences that parse": 598,
+   "Top terms whose pattern parses back to them": 598,
+   "terms of sequences": 598,
+   "every term of a sequence is Top": true
+  },
+  {
+   "rows": 7,
+   "Top terms": 3336,
+   "sequences that parse": 3336,
+   "Top terms whose pattern parses back to them": 3336,
+   "terms of sequences": 3336,
+   "every term of a sequence is Top": true
+  }
  ]
 }

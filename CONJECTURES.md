@@ -175,6 +175,18 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K15** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R24).
+*The range of the transfer-row ranks* (`TrackA/TransferBound.lean`, `TransferRange.lean`).
+`t3_lt_phiOmega`: every well-formed term has value below `veblen ω 0` (via `op3_bound`,
+`diag_bound`, `Hier_le_of_le`); `t3_surjective`: every ordinal below is a value;
+`rank3_range`, `rank3_range_top`: an ordinal is the rank of (the term of) a pattern with
+rows N, C, T iff it is below `veblen ω 0`.
+
+**LU-A-D12** — DEFINITION, 2026-12-10 (A-R24). *Placement for transfer terms*: `Top`
+(sequence of roots), `Mid` (items of a root: no unit), `Ok` (deeper items), `OkF` (limit
+forests). EXECUTED: `Top` terms with n rows ↔ sequences of n rows N, C, T that parse, one
+to one for n ≤ 7 (4,082 patterns).
+
 **LU-A-K14** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R23).
 *The transfer family, every level* (`TrackA/TransferValues.lean`). `S_isLeast`: k markers
 followed by a leaf limit row send t to the least fixed point of φ(k,·) above t;
@@ -215,6 +227,8 @@ closed forms of `level3.py`), hence "below φ(ω,0) and cofinal" and r(Σ₄) = 
 Status 2026-12-10 (A-R23): r(Σ₄) = φ(3,0) and cofinality in φ(ω,0) are kernel-checked on
 terms (LU-A-K14). Still open: the upper bound (every such rank is below φ(ω,0)) and the
 exact range.
+Status 2026-12-10 (A-R24): CLOSED on terms — the ranks are exactly the ordinals below
+φ(ω,0) (LU-A-K15, `rank3_range_top`). The link from terms to patterns stays EXECUTED.
 
 **LU-A-E3** — EXECUTED with an external oracle, 2026-12-10 (A-R20). *Reflection side,
 additive patterns.* Alexander's PORAL, read-only (`code/poral_oracle.mjs`): the pattern

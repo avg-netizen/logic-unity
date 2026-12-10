@@ -205,9 +205,10 @@ Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.
 be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ at every level —
 [notes/A-R23.md](notes/A-R23.md).)
 
-1. **The range of the transfer-row ranks** (A-R23 proved the family values φ(k+1,0) for
-   all k and cofinality in φ(ω,0)): the upper bound for every well-formed term, and
-   surjectivity onto the ordinals below φ(ω,0).
+1. **Beyond φ(ω,0)** (A-R24 closed the range of rows N, C, T: exactly the ordinals
+   below φ(ω,0), [notes/A-R24.md](notes/A-R24.md)): one type with generator and
+   transfer rows; which row kind first reaches φ(ω,0); Qi's raw operations in Lean so
+   that the term–pattern dictionary becomes a proof.
 2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).

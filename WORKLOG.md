@@ -906,3 +906,20 @@ Not done: the upper bound and the exact range of transfer-row ranks (the steerin
 note's third item); Targets A2, A3; Track C (triangular dimension 3, algebraic push).
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 63 passed.
+
+## 2026-12-10 — round 31, Track A (Claude Fable 5.2, continuation C0040-7c85c57d)
+
+Steering file unchanged (00:34). This round: the remaining item of its Target A1, the
+range of the transfer-row ranks.
+
+Results (`tracks/A-reflection-algebra/notes/A-R24.md`), Lean, standard axioms, no
+`sorry`: `TransferBound.lean` — `Hier_le_of_le`, `S_mono`, `Hier_S_eq`, `Hier_S_le`,
+`diag_bound`, `op3_bound`, `t3_lt_phiOmega`, `rank3_lt_phiOmega`, `rank3_sup`;
+`TransferRange.lean` — `forest_of_index`, `t3_surjective`, `rank3_range`, `Mid`, `Top`,
+`mid_surjective`, `top_surjective`, `rank3_range_top`. EXECUTED: `Top` terms ↔ sequences
+of rows N, C, T that parse, one to one, n ≤ 7 rows (4,082).
+
+Not done: Targets A2 (small patterns for φ(ω,0), Γ₀; `core.c`) and A3 (raw operations in
+Lean); Track C (triangular dimension 3, algebraic push).
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 64 passed.

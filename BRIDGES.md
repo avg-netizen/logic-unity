@@ -379,3 +379,12 @@ and each further transfer row turns "next fixed point" into the operator whose o
 fixed point is one level up. The reflection-side family "a <₁ a·k" has the same values
 by the oracle for k ≤ 7; a proof on that side would be a statement about additive
 patterns, which this repository does not have.
+
+**B5, addendum 2026-12-10 (A-R24).** The class "rows N, C and transfer rows" now has an
+exact proof-theoretic size on the application side: its ranks are the ordinals below
+φ(ω,0), kernel-checked on terms. On the reflection side φ(ω,0) is the oracle's value of
+the three-node pattern {0, a, b; a <₁ b} — the first pattern in which the target of <₁
+is not a multiple of its source. So the candidate statement of the match at this level
+is: *transfer rows alone correspond to <₁ with targets a·k, and the first row kind
+beyond them corresponds to a free target.* Which blp row kind that is (generator rows
+over transfer rows, or the relocated base) is Target A2 and is open.

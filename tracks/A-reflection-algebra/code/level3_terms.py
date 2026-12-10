@@ -210,9 +210,63 @@ def named_terms_check(kmax=5):
     return out
 
 
+# ---- placement (TransferRange.lean: Ok, OkF, Mid, Top) -------------------------------------
+import functools
+import itertools
+
+
+@functools.lru_cache(maxsize=None)
+def terms(kind, n):
+    """All terms with n rows of the given kind: 'ok' (items of a node of depth >= 2), 'okf'
+    (limit forest), 'mid' (items of a root), 'top' (whole pattern)."""
+    if n == 0:
+        return (NIL,)
+    out = []
+    for a in range(n):
+        b = n - 1 - a
+        if kind == "ok":
+            out += [("child", i, k) for i in terms("ok", a) for k in terms("ok", b)]
+            out += [("unit", i, l) for i in terms("ok", a) for l in terms("okf", b)]
+        elif kind == "okf":
+            out += [("child", l, k) for l in terms("okf", a) for k in terms("ok", b)]
+        elif kind == "mid":
+            out += [("child", i, k) for i in terms("mid", a) for k in terms("ok", b)]
+        else:
+            out += [("child", i, k) for i in terms("top", a) for k in terms("mid", b)]
+    if kind == "okf":
+        out += [("tr", l) for l in terms("okf", n - 1)]
+    return tuple(out)
+
+
+def all_sequences(n):
+    """All sequences of exactly n rows N, C, T that parse."""
+    level = [()]
+    for _ in range(n):
+        level = [s + (r,) for s in level for r in L3.options(len(s) + 3)
+                 if L3.parse(s + (r,)) is not None]
+    return level
+
+
+def placement_facts(max_rows=7):
+    """Top terms with n rows <-> sequences of n rows that parse, one to one."""
+    out = []
+    for n in range(max_rows + 1):
+        tops = terms("top", n)
+        seqs = all_sequences(n)
+        back = sum(1 for t in tops
+                   if L3.parse(pattern_of(t)) is not None and term_of(pattern_of(t)) == t)
+        fwd = set(term_of(q) for q in seqs)
+        out.append({"rows": n, "Top terms": len(tops), "sequences that parse": len(seqs),
+                    "Top terms whose pattern parses back to them": back,
+                    "terms of sequences": len(fwd),
+                    "every term of a sequence is Top": fwd <= set(tops)})
+    return out
+
+
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 9
     out, _ = facts(n)
     json.dump({"what": "the rules of RankOp.lean against Qi's operations", "check": out,
-               "named terms": named_terms_check()}, sys.stdout, indent=1)
+               "named terms": named_terms_check(), "placement": placement_facts()},
+              sys.stdout, indent=1)
     print()

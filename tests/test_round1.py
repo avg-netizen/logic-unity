@@ -835,3 +835,13 @@ def test_named_transfer_terms():
     assert all(r["theta k is the term of Theta_(k+1)"] for r in rows)
     assert all(r["sigmaEnd k is the term of the end pattern of Sigma_(k+2)"] for r in rows)
     assert all(r["transient steps from Sigma_(k+2)"] == 3 for r in rows)
+
+
+# ---- Round 24, Track A -----------------------------------------------------------------
+def test_placement_bijection():
+    import level3_terms as LT
+    rows = LT.placement_facts(6)
+    for r in rows:
+        assert r["Top terms"] == r["sequences that parse"] == r["terms of sequences"]
+        assert r["Top terms whose pattern parses back to them"] == r["Top terms"]
+        assert r["every term of a sequence is Top"]
