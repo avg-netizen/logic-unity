@@ -217,3 +217,11 @@ a Lyapunov function — a power of the size with corrections — so for the firs
 this track the residual class is one in which height genuinely enters (the character is
 a real power of the number). Bridge B3's "height is not the difficulty" is therefore a
 statement about integer-weighted classes; for real weights it is open.
+
+**B3, addendum 2026-12-09 (C-R10).** Correction to the previous addendum: in dimension 2
+the discounting potentials — a power of the size with corrections — are excluded as well
+(`target_dim2General`). The method changed in kind: an orbit segment was used as a
+constraint on the unknown potential, not as a certificate against it. So in dimension 2
+no polynomial, exponential or discounted matrix potential, with real weights, proves
+termination; "height" (the character) does not help there either. The open cases are
+dimension ≥ 3.

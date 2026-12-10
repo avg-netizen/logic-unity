@@ -102,3 +102,14 @@ patterns act on forest patterns by the recursion used), and hence the link to
 | `dim2_real_residual` | same | dimension 2: a strict rule forces middle diagonal entry < 1 for `f`, for `1`, for one of `0`/`2`, and positive entries `◁[0][1]`, `▷[1][2]` |
 
 `Target_Dim2General` remains open inside that residual class.
+
+## Track C status (round C-R10, 2026-12-09): real dimension 2 closed
+
+| Lean name | File | Statement |
+|---|---|---|
+| `cert27_runs` (no axioms), `cert27_mem` | `TrackC/ProofsDim2Real.lean` | `◁000▷ →⁺ ◁00022▷` (27 reaches 251), 138 steps, all eleven rules |
+| `col_two_ge`, `col_two_two_ge` | same | in the residual class, the last column of `D₂ D_▷` (and of `D₂ D₂ D_▷`) dominates the last column of `D_▷` |
+| `target_dim2General` | same | **`Target_Dim2General`**: no matrix interpretation of dimension 2 with non-negative real entries and first diagonal entries ≥ 1 orients all rules weakly and any rule strictly |
+
+Open targets: `Target_AllTriangular01`; real or natural interpretations of dimension ≥ 3
+(natural dimension 3 is proved by hand in C-R07, not yet in Lean).

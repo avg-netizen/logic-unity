@@ -455,6 +455,16 @@ middle diagonal entry < 1 for f, for 1 and for one of 0, 2, and (D_◁)₁₂ > 
 in the triangular case also (D_▷)₂₂ = 0, and its potential is a character
 β^(binary)·δ^(ternary) with discounted pair corrections (LU-C-L6). z3 over the reals:
 unknown within 25 s.
+Status 2026-12-09 (C-R10): ANSWERED — impossible (LU-C-T9).
+
+**LU-C-T9** — PROVED and KERNEL-CHECKED (Lean 4), 2026-12-09 (C-R10). *Real dimension 2.*
+`target_dim2General`: no matrix interpretation of dimension 2 with non-negative real
+entries and first diagonal entries ≥ 1 orients all rules of 𝒯 weakly and any rule
+strictly. Proof: in the residual class of LU-C-T8, the orbit segment 5 → 8
+(◁2▷ → ◁ft▷ → ◁f2▷) with the rule f▷ → ▷ forces the last column of D_2 D_▷ to dominate
+that of D_▷; hence appending 2s before ▷ cannot lower the potential; and
+◁000▷ →⁺ ◁00022▷ (27 → 251) uses all eleven rules. Supersedes LU-C-T7 for d ≤ 2 and
+LU-C-K3.
 
 **LU-C-C2** — CONJECTURE, 2026-12-09 (C-R06).
 For every n there are strings p, x, q and n′ > n such that ◁p xⁿ q▷ derives ◁p x^(n′) q▷

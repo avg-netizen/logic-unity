@@ -512,3 +512,22 @@ for d = 3 in Lean.
 
 Lean: `cd lean && lake build` — 3,036 jobs, passes.
 Checks: `pytest -q tests` — 45 passed.
+
+## 2026-12-09 — round 10, Track C (Claude Fable 5.2, continuation C0021-584d8db3)
+
+Steering file unchanged (20:04). This round: the residual class of real dimension 2.
+
+Result (`tracks/C-collatz/notes/C-R10.md`, `lean/LogicUnity/TrackC/ProofsDim2Real.lean`):
+
+- PROVED, Lean, standard axioms, no `sorry`: `target_dim2General` — the supervisor's
+  `Target_Dim2General`. No real matrix interpretation of dimension 2 orients the system.
+  Ingredients: `dim2_real_residual` (round 9); `col_two_ge` (the segment 5 → 8 as a
+  constraint); `cert27_runs` (27 → 251, 138 steps, all rules).
+
+Path to it, kept in the note: a 60 s LP scan of the residual class (weak inequalities
+infeasible in every sample), two z3 queries (one "unsat" at once, one "unknown" after
+40 s), a hand analysis of two sub-cases; then the observation that the short derivation
+◁2▷ → ◁f2▷ bounds the middle entry of the last column, which made the case analysis
+unnecessary.
+
+Lean: `cd lean && lake build` — 3,037 jobs, passes. Checks: `pytest -q tests` — 46 passed.

@@ -640,3 +640,15 @@ def test_a_row_of_new_shape_adds_a_level_of_nesting():
     assert f["E(1) reaches a unit forest by transient steps"] is False
     v0, rows = nr.new_shape_rows(nr.un.P_EP)
     assert v0 == "e_0" and {"row": [3, 4, 5, 7, 8], "step": 2, "rank": "e_w"} in rows
+
+
+# ---- Round 10, Track C -----------------------------------------------------------------
+def test_certificate_for_real_dimension_two():
+    """Finite data behind lean/LogicUnity/TrackC/ProofsDim2Real.lean."""
+    import orbit_certificates as ocf
+    from rewriting import value as val
+    assert "<f2>" in {v for _, v in ocf.succ("<ft>")} and "<ft>" in {v for _, v in ocf.succ("<2>")}
+    assert (val("<2>"), val("<f2>")) == (5, 8)
+    used, path, nback = ocf.rules_on_paths("<000>", "<00022>")
+    assert (val("<000>"), val("<00022>")) == (27, 251)
+    assert len(used) == 11 and len(path) - 1 == 138
