@@ -1070,3 +1070,11 @@ Not done: pending copies and the seven-row Γ₀ pattern; raw rows for `U4`; ste
 Target A2; Track C.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 69 passed.
+
+## 2026-12-10 — round 39, Track A (Claude Fable 5.2, continuation C0048-2cf11a17) — cut short
+
+Usage limit reached mid-round. Done: `lean/LogicUnity/TrackA/RankFive.lean` — `U5`
+(marker forests with a pending-copy marker `trc`), `theorem_J5`, `hasRankU5_iff`;
+builds, standard axioms, no `sorry`. Not done: the Γ₀ value of the seven-row pattern's
+term, the Python check of the `trc` rule against `blp.py`, the registers. See
+`tracks/A-reflection-algebra/notes/A-R32.md`.
