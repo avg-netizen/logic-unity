@@ -225,3 +225,12 @@ constraint on the unknown potential, not as a certificate against it. So in dime
 no polynomial, exponential or discounted matrix potential, with real weights, proves
 termination; "height" (the character) does not help there either. The open cases are
 dimension ≥ 3.
+
+**B5, addendum 2026-12-09 (A-R13).** The application-side landmark φ(2,0) is now exact
+and kernel-checked (`rank_range`): unit forests have precisely the ranks below it. The
+first candidate for crossing it was withdrawn on closer reading: a transfer row repeated
+under a limit widens a limit forest, it does not deepen the nesting. On the reflection
+side the event at φ(2,0) is a *second* <₂-successor of one point; a row that hangs
+sibling copies under one continuation row is, loosely, "more of the same successor". The
+analogy now predicts what to look for: a row that makes a new continuation row the
+target, as a second <₂-successor is a new target above the same point.

@@ -531,3 +531,23 @@ infeasible in every sample), two z3 queries (one "unsat" at once, one "unknown" 
 unnecessary.
 
 Lean: `cd lean && lake build` — 3,037 jobs, passes. Checks: `pytest -q tests` — 46 passed.
+
+## 2026-12-09 — round 13, Track A (Claude Fable 5.2, continuation C0022-9f391dad)
+
+Steering file updated 20:35 (reviewed through A-R12 and C-R09; its Track C lead on real
+triangular dimension 2 was already overtaken by C-R10, which closed real dimension 2).
+This round: its Track A items A2 (range of Theorem J) and A1 (the row of round 11).
+
+Results (`tracks/A-reflection-algebra/notes/A-R13.md`):
+
+- Lean, standard axioms, no `sorry` (`UnitRange.lean`): `J_one_eps`, `J_eps`,
+  `right_decomp`, `eps_index_lt`, `target_J_surjective`, `rank_range`.
+- DEFINITION: transfer rows T(x, y, c); Lemma M′ (rule as last row); checked against the
+  general implementation on 100,233 rows (60,776 transient, all agree), 1.6 s.
+- Round 11's candidate for a pattern of rank φ(2,0) withdrawn, with the reason and the
+  requirement that replaces it.
+
+Not done: transfer rows in the middle of a pattern (Qi's completion step); base-critical
+rows of p_BO; Lemma M in Lean; level-two statement.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 47 passed.

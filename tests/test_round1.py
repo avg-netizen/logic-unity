@@ -652,3 +652,13 @@ def test_certificate_for_real_dimension_two():
     used, path, nback = ocf.rules_on_paths("<000>", "<00022>")
     assert (val("<000>"), val("<00022>")) == (27, 251)
     assert len(used) == 11 and len(path) - 1 == 138
+
+
+# ---- Round 13, Track A -----------------------------------------------------------------
+def test_transfer_rows_rule():
+    import transfer_rows as tr
+    res = tr.rule_check(6)
+    assert res["transient"] > 5000 and res["M equals the predicted copy"] == res["transient"]
+    eff = {k: tr.effect(*v) for k, v in tr.EXAMPLES.items()}
+    assert eff["p_ep, own triple (3,4,5)"] == ("e_0", "e_w")
+    assert eff["rank e_(e_0), crossing triple (3,4,7)"] == ("e_(e_0)", "e_(e_(e_0))")

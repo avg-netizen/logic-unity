@@ -1,7 +1,7 @@
 {
-  "round_id": "C0021-584d8db3",
-  "track": "C",
+  "round_id": "C0022-9f391dad",
+  "track": "A",
   "advance": true,
-  "summary": "Target_Dim2General is PROVED in Lean 4 (target_dim2General; standard axioms, no sorry): no matrix interpretation of dimension 2 with non-negative real entries and first diagonal entries >= 1 orients all eleven rules of the Collatz rewriting system weakly and any rule strictly. This closes the real case left open in C-R08/C-R09, including the 'power of the size with discounted corrections' potentials. Method: in the residual class, the orbit segment 5 -> 8 (<2> -> <ft> -> <f2>) together with the weakly decreasing rule f> -> > forces the last column of D_2 D_> to dominate that of D_>; hence appending 2s before the right marker cannot lower the potential; and <000> ->+ <00022> (27 reaches 251), a 138-step derivation using all rules, replayed by the kernel. The argument is specific to one intermediate state; dimension >= 3 over the reals is open.",
-  "checkpoint": "tracks/C-collatz/notes/C-R10.md"
+  "summary": "Theorem J is complete in Lean 4 (standard axioms, no sorry): target_J_surjective and rank_range -- an ordinal is the rank of a unit forest iff it is below veblen 2 0; with the closed form J (1+c) (eps_zeta) = eps_(zeta + omega^c). DEFINITION of transfer rows T(x,y,c) = (x,y,c,i,i+1)/2 with Lemma M': as last row, replaced by a copy of rows y..c-1 with x -> c (a continuation row copies y..end with x -> y); agrees with Qi's operations on all 60,776 transient cases tried. With a unit's own triple it adds a limit row carrying a copy of the node's items; with a crossing triple it nests once more. Consequence: round 11's candidate for a pattern of rank phi(2,0) is WITHDRAWN -- repetitions under a limit keep the same third entry and widen one limit forest (predicted rank eps_(eps_(eps_0^omega)), conditional); a pattern of rank phi(2,0) needs a row whose third entry advances.",
+  "checkpoint": "tracks/A-reflection-algebra/notes/A-R13.md"
 }

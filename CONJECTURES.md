@@ -175,6 +175,18 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K8** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R13).
+`target_J_surjective`, `rank_range`: an ordinal is the rank of a unit forest iff it is
+below `veblen 2 0`. With LU-A-K6 this is all of LU-A-T7 on the syntactic type. Also
+`J_eps`: J (1+c) (ε_ζ) = ε_(ζ + ω^c).
+
+**LU-A-D8** — DEFINITION, 2026-12-09 (A-R13). *Transfer rows.*
+T(x, y, c) = (x, y, c, i, i+1)/2. Lemma M′ (PROVED from the definitions for the copy;
+EXECUTED on 60,776 transient cases): as last row it is replaced by a copy of rows
+y..c−1 with x → c. With a unit's own triple it adds a limit row carrying a copy of the
+node's earlier items (λ ↦ λ + ω^(t₀)); with a crossing triple it nests once more. Not
+known: its behaviour when not last.
+
 **LU-A-K7** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (A-R12). *Bridge B5
 at level one.*
 `bridge_level1_semantic`: for every ordered forest G (any listing order) and normal cut σ,
@@ -225,6 +237,11 @@ Status 2026-12-09 (A-R11): candidate. On the pattern of rank ε_(ε₀) the row
 reduces to the unit forest with one more level of nesting, rank ε_(ε_(ε₀)) (EXECUTED). A
 limit row over it would have rank φ(2,0) if every term nests once more; the second term
 leaves mixed sequences and is not evaluated.
+Status 2026-12-09 (A-R13): candidate WITHDRAWN. The repetitions of that row keep the same
+third entry and hang sibling copies under one continuation row (LU-A-D8); the predicted
+rank of the limit is ε_(ε_(ε₀^ω)) (conditional on a replacement theorem for transfer
+rows), below φ(2,0). Requirement for a pattern of rank φ(2,0): a row whose third entry
+advances to the continuation row created by the previous copy.
 
 **LU-A-Q9** — QUESTION, 2026-12-09 (A-R08).
 Rank of pointer sequences that are not depth-first, in general. Data: (0,1,0,1) ↦ ω²,

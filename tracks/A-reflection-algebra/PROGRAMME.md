@@ -196,20 +196,20 @@ That is question A-Q1, and it is where S4 of logic-lineages was pointing.
 
 ## Next steps
 
-(Done so far: Dougherty–Jech and Qi read in full; Wilken's R₂ landmarks read; the rank
-identified; Theorems O, R, E, J. In Lean: LIN, Theorems O, E, J, the bound φ(2,0), and the
-level-one bridge joined with the verified R₁ package — [notes/A-R12.md](notes/A-R12.md).)
+(Done so far: the rank identified; Theorems O, R, E, J. In Lean: LIN, Theorem O,
+Theorem E, Theorem J with its exact range below φ(2,0), and the level-one bridge joined
+with the verified R₁ package — [notes/A-R13.md](notes/A-R13.md).)
 
-1. **Rows with another base triple** (A-R11 §3, A-R12 §3): rules for rows
-   (b₀, b₁, b₂, …, i, i+1) in the middle of a pattern; then the rank of a limit over the
-   nesting row. Target: a pattern of rank φ(2,0) and the fourth constructor.
-2. **The level-two statement in the form of `bridge_level1`**: unit forests on the
-   application side; on the reflection side the least extent of an order-2 pattern above
-   a cut. Needs Wilken's isominimal realizations for small patterns; first case the
-   pattern a <₁ b <₂ c against p_ep.
-3. **Lean: Lemma M** (Qi's patterns and operations as definitions), which would put the
-   Laver-table side inside `bridge_level1`; `Target_J_surjective`; Theorem R.
-4. **Where the Bachmann–Howard ordinal sits** on the application side.
+1. **Qi's completion step** on a transfer row that is not last: the rule, then a
+   replacement theorem for transfer rows. This decides the rank of a limit over a
+   transfer row (predicted ε_(ε_(ε₀^ω)) in the first case).
+2. **A row whose third entry advances** (A-R13 §3): a continuation row over a block
+   containing a transfer row; and the six-entry rows of step 2 in p_ε₀, p_BO read with
+   the two rules now known. Target: a pattern of rank φ(2,0), then the fourth constructor
+   of the Lean type.
+3. **The level-two statement in the form of `bridge_level1`**; first case the pattern
+   a <₁ b <₂ c against p_ep.
+4. **Lean: Lemma M** (Qi's patterns and operations as definitions); Theorem R.
 5. LU-A-Q9, LU-A-Q10 upper bound; D1, LU-A-Q7, LU-A-Q4, D3, base theory of Theorem Q.
 
 ## What would end the track

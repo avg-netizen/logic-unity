@@ -1,0 +1,31 @@
+{
+ "what": "transfer rows (x, y, c, i, i+1)/2",
+ "rule against blp.py (unit forests <= 7 rows)": {
+  "rows tested": 100233,
+  "transient": 60776,
+  "M equals the predicted copy": 60776,
+  "not copyable": 39457
+ },
+ "effect on the rank": {
+  "p_ep, own triple (3,4,5)": [
+   "e_0",
+   "e_w"
+  ],
+  "p_ep with a child before the unit, own triple": [
+   "e_0",
+   "e_(w^(w))"
+  ],
+  "rank e_(e_0), own triple of the outer unit (3,4,5)": [
+   "e_(e_0)",
+   "e_(w^(e_0 + 1))"
+  ],
+  "rank e_(e_0), own triple of the inner unit (5,6,7)": [
+   "e_(e_0)",
+   "e_(e_w)"
+  ],
+  "rank e_(e_0), crossing triple (3,4,7)": [
+   "e_(e_0)",
+   "e_(e_(e_0))"
+  ]
+ }
+}

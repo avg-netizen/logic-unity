@@ -108,7 +108,9 @@ theorem rank_lt_phi20 {x : U} {α : Ordinal.{0}} (h : HasRankU x α) : α < phi2
 
 /-- **Open Lean target** (proved by hand in A-R09 §3): every ordinal below `φ(2,0)` is the
 valuation of a unit forest. With `rank_lt_phi20` this says the ranks of unit forests are
-exactly the ordinals below `φ(2,0)`. -/
+exactly the ordinals below `φ(2,0)`.
+
+STATUS (A-R13): proved — `UnitRange.target_J_surjective`; `UnitRange.rank_range`. -/
 def Target_J_surjective : Prop := ∀ α : Ordinal.{0}, α < phi20 → ∃ x : U, t x = α
 
 end LogicUnity.TrackA

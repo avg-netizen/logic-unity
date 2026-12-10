@@ -113,3 +113,14 @@ patterns act on forest patterns by the recursion used), and hence the link to
 
 Open targets: `Target_AllTriangular01`; real or natural interpretations of dimension ≥ 3
 (natural dimension 3 is proved by hand in C-R07, not yet in Lean).
+
+## Track A status (round A-R13, 2026-12-09): Theorem J complete
+
+| Lean name | File | Statement |
+|---|---|---|
+| `J_one_eps`, `J_eps` | `TrackA/UnitRange.lean` | `J 1 (ε_ ζ) = ε_ (ζ + 1)`; closed form `J (1 + c) (ε_ ζ) = ε_ (ζ + ω ^ c)` |
+| `right_decomp`, `eps_index_lt` | same | every positive ordinal is `ζ + ω ^ c` with `ζ` smaller; an epsilon number below `veblen 2 0` has index below itself |
+| `target_J_surjective` | same | every ordinal below `veblen 2 0` is the valuation of a unit forest |
+| `rank_range` | same | `(∃ x, HasRankU x α) ↔ α < veblen 2 0` |
+
+Theorem J is thereby complete in Lean on the syntactic type. Still outside: Lemma M.
