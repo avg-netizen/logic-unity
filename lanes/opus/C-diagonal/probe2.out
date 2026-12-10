@@ -1,0 +1,27 @@
+== 2 1 both 1
+liveness 48.0
+0
+== 2 1 both2 1
+liveness 47.99999999970551
+0
+== 2 1 both 0.5
+liveness 34.24468085959913
+0
+== 2 1 tzero 0.9
+liveness 35.700000013412264
+0
+== 2 1 tzero 1.1
+liveness 27.300000006635468
+0
+== 3 1 tzero 0.7
+liveness 35.10000002655
+0
+== 3 2 tzero 0.7
+liveness 32.1
+0
+== 3 1 both 1
+liveness 39.000000027000006
+0
+== 3 2 both2 1
+liveness 53.99999999964253
+0

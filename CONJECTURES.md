@@ -979,6 +979,23 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-C4** — CONJECTURE, 2026-12-10 (C-R17 §8; Opus lane). In an upper triangular
+weakly orienting interpretation with markers normalized, a live state with
+D_f(i,i) ≠ D_t(i,i) has t_i = 1_i = 2_i = 0 and f_i = 1. *Falsifier:* a live unequal
+state of another kind. Evidence: exact examples and local search in dimensions 2, 3.
+
+**LU-C-K8** — KERNEL-CHECKED, 2026-12-10 (C-R17 §8). `Lanes.OpusC.live_unequal_exists`:
+an upper triangular interpretation of dimension 2, first entries 1, all rules
+equalities, with a live state where f and t have different diagonal entries.
+
+**LU-C-T22** — KERNEL-CHECKED, 2026-12-10 (C-R17 §8). `triangular_dim4_dead_unequal`:
+upper triangular, dimension ≤ 4, every unequal-diagonal state dead after normalizing the
+markers ⇒ no strict rule (LU-C-T20 + the lane's reduction `no_strict_of_dead_unequal'`).
+
+**LU-C-T21** — KERNEL-CHECKED, 2026-12-10 (C-R17 §8; Opus lane `lanes/opus/C-diagonal`,
+reviewed). `Lanes.OpusC.unequal_diag_cases`: the three kinds of unequal-diagonal states;
+`no_strict_of_dead_unequal'`: dead ones can be removed in the same dimension.
+
 **LU-C-C3** — CONJECTURE, 2026-12-10 (C-R17). For every D a moment certificate of
 degree D exists at length 2D + 2 (first-return pairs suffice). EXECUTED for D ≤ 4
 (infeasible below 2D + 2); degree 5 inconclusive (numerical). Would settle upper

@@ -1,0 +1,20 @@
+== 2 1 both 1
+liveness 1.7400000004740017e-08
+== 2 1 both2 1
+liveness 1.7400000004740017e-08
+== 2 1 tzero 0.9
+liveness 2.0883000001242017e-08
+== 2 1 tzero 1.1
+liveness 2.172300000277802e-08
+== 2 1 fzero
+liveness 1.1400000003660012e-08
+== 3 1 tzero 0.7
+liveness 5.785632701815767e-09
+== 3 1 both 1
+liveness 1.7400000004740017e-08
+== 3 2 both2 1
+liveness 3.5400000015990036e-08
+== 3 1 fzero
+liveness 4.517273536886243e-10
+== 3 2 tzero 1.5
+liveness 1.3960404659017585e-08
