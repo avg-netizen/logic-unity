@@ -1398,3 +1398,39 @@ The complete hand proof and exact inherited interfaces were independently review
 against SystemT, BitDegree and no_strict_of_bitDegree4. No new numerical search,
 certificate, Lean source or compiler receipt was needed. The non-diagonal common
 rank-two family remains open; diagonal digits are now excluded at every dimension.
+
+## 2026-12-10 — continued hard-frontier proofs
+
+Continued from Unity draft PR1 at badc00f76fa207ff6235258eeac939d0d46ca770 and
+Lineages draft PR72 at 56858c2681de75e8c657e89dd226bc6917426330.
+
+- A-R49 proves the uniform first-limit recurrence for all paired(n): exactly
+  3n+4 transient moves, quadratic length, stable completion and copy-start>=2.
+  It gives the full p_BO rank-existence equivalence and exact supremum reduction.
+- A-R50 proves the census's big-Veblen and Bachmann–Howard four-node minima,
+  with a uniform finite long-partner family and explicit componentwise witnesses.
+  Their values exclude a translation into the complete local pending grammar.
+  The p_init/IBLP audit records an actual row-shape obstruction to direct transfer.
+- C-R23 proves that exact-leading strictness requires four observable dimensions
+  in any ambient dimension, then classifies the dimension-four rank-two kernels.
+  It excludes the common-kernel branch whenever its generator has one sign.
+- C-R24 proves a finite exact marked-degree criterion and the finite/infinite
+  dichotomy. In affine dimension four every finite degree is at most four, so
+  any strict candidate must expose the stable difference space. A rational weak
+  non-diagonal control disproves one-sided annihilation from the weak/rank data.
+
+Every complete proof received independent exact-text review. New statements remain
+hand proofs; the prior Lean certificate interfaces are distinguished explicitly.
+No new Lean declaration, axiom or compiler receipt is included.
+
+Executed controls: bo_first_limit_uniform.py reproduces the literal first limits
+at n=9 and n=16 (31/52 moves, 122/325 rows), with valid transient intermediates,
+copy-start>=2 and exact recurrence agreement. observable_degree.py passes five
+exact rational controls: degrees one and four, visible infinite degree, a reachable
+unobservable persistent mode, and the full weak non-diagonal rank-three model.
+The JSON receipts include the relevant dimensions, coefficients and pattern hashes.
+
+Full p_BO existence/value, p_init, the remaining non-diagonal dimension-four cases,
+and the full operation-level reflection translator remain open. The private
+Lineages companion receives the new reflection calibrations with original-status
+counts and higher-language scope retained.

@@ -3,8 +3,8 @@
 Conjectures, questions, candidate definitions and refutations, all tracks. Append; never
 rewrite an entry's statement — add a dated status line under it. Grades as in CHARTER §3.
 
-Current cross-repository results are recorded in the dated addendum at the end of this
-file (A-R46–A-R48 and C-R21–C-R22). Historical statements and their earlier grades are retained.
+Current cross-repository results are recorded in the dated addenda at the end of this
+file (A-R46–A-R50 and C-R21–C-R24). Historical statements and their earlier grades are retained.
 
 ## Track A
 
@@ -1706,3 +1706,56 @@ to all a, and every mask containing two differences annihilates the marked row.
 The diagonal-digit part of the C-R21 residual is excluded. The non-diagonal case
 still needs a scalar bound in the original nonnegative coordinates: rank reduction
 alone need not preserve positivity or the strict marked gap.
+
+## 2026-12-10 — continuation (A-R49–A-R50, C-R23–C-R24)
+
+The following results are complete, independently reviewed hand proofs. The finite
+source interfaces remain inherited Lean results; no new kernel check is claimed.
+
+**LU-A-T18** — CONSTRAINT + CALIBRATION, PROVED (hand), 2026-12-10 (A-R49).
+The all-n first-limit conjecture of A-R43 is proved. For every n>=1, exactly 3n+4
+transient M steps send paired(n) to the recursively defined L_n, whose length is
+n(n+4)+5. Completion stability, the last-two-row formula and copy-start>=2 are
+proved simultaneously. Full p_BO has a raw rank iff every L_n does, equivalently
+iff an unbounded subsequence does. When these ranks rho_n exist, rank(p_BO)=sup rho_n,
+rho_1=Xi and rho_n+Xi<=rho_(n+1); the full rank has cofinality omega. The reduction
+does not establish existence or the announced Buchholz value. Literal independent
+checks at n=9 and n=16 pass, with 31/52 moves and 122/325 final rows.
+
+**LU-A-T19** — CALIBRATION + CONSTRAINT, PROVED (hand/source), 2026-12-10 (A-R50).
+For k>=2, the additive-order-one diagram 0<a<b<c, c=b+a*k, a R c and b R c
+has componentwise least realization
+a=A_k=theta_W(Omega^(Omega^(k-1))), b=A_k^(A_k^(k-1)), c=b+A_k*k.
+At k=2 the base is the big Veblen ordinal. The diagram with c=b*2 has least
+a=Bachmann–Howard, b=epsilon_(a+1), c=b*2. Endpoint attainment uses the explicit
+Corollary 4.17 proof, not Theorem 4.16 beyond its strict domain. Both patterns lie
+above the entire complete local pending grammar, so a value-preserving row
+translation must leave that grammar. The stronger source theorem does not supply
+p_init/p_BO ranks or a simultaneous higher-row reflection presentation.
+
+**LU-A-E10, status 2026-12-10 (A-R50):** its big-Veblen and Bachmann–Howard
+four-node readings are now proved at hand/source grade, with exact least tuples.
+The archived census and its other readings retain their recorded EXECUTED status.
+
+**LU-C-T41** — CONSTRAINT, PROVED (hand), 2026-12-10 (C-R23).
+Under exact leading radix equations, weak orientation and all-symbol first entries
+at least one, strictness requires dimension>=4 for R/N, where R is the digit-invariant
+span of e_0 and all marked suffix differences and N is invisible to all marked digit
+prefixes. This holds in any original dimension. In dimension four it forces R=R^4
+and N=0, testable with prefix/column words of length<=3. For strictness in any of
+the six digit rules or two right-marker rules, e_0 can be omitted from R.
+In the common-rank-two residual, either all digits preserve im F=im T, or
+A kills ker F and ker T=ker B=ker C is a common invariant line. Strictness in the
+second branch requires a mixed-sign generator observed by the left marker;
+the same-sign-kernel subcase is excluded.
+
+**LU-C-T42** — CONSTRAINT, PROVED (hand), 2026-12-10 (C-R24).
+For an n-state coefficient representation c(w)=lambda*w(F,E)*rho, let W_0 be
+the F,E-reachable column span and W_(k+1)=sum_(a<n)F^a E W_k. These invariant
+spaces descend and W_n is stationary. Marked bit degree<=D iff lambda annihilates
+W_(D+1). Thus finite degree implies degree<=n-1. In affine dimension four,
+any strict interpretation under the standard hypotheses must have infinite marked
+bit degree and lambda*W_5!=0. The exact rational implementation includes both
+markers and all affine columns. A non-diagonal weak control with all digit ranks3
+and mixed ranks2 has l(T-F)!=0 but marked degree0, showing that weak/rank conditions
+do not force the one-sided sufficient condition of C-R22.

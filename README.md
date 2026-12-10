@@ -30,6 +30,26 @@ reflection translation remain open.
 The private sibling note is
 [the lineages calibration transfer](https://github.com/avg-netizen/logic-lineages/blob/work/unity-calibration-20261210/notes/unity-additive-r1-and-veblen-calibration-2026-12-10.md).
 
+## Continuation — full BO normalization and observable matrix constraints
+
+The continued work closes the uniform first-limit conjecture, proves the strongest
+four-node reflection calibrations, and strengthens the non-diagonal Collatz residual.
+The new proofs are independently reviewed hand proofs using the stated inherited
+interfaces; they carry no new Lean verification.
+
+| Result | Exact advance |
+|---|---|
+| [A-R49: every BO child has an explicit first limit](tracks/A-reflection-algebra/notes/A-R49.md) | For every n>=1, paired(n) reaches the recursive L_n after exactly 3n+4 transient moves; length(L_n)=n(n+4)+5. Full p_BO rank existence is equivalent to ranks for all L_n, or for an unbounded subsequence; when these exist their supremum is exactly the full rank. |
+| [A-R50: long partner reaches](tracks/A-reflection-algebra/notes/A-R50.md) | The diagrams a,b R c with c=b+a*k, k>=2, have least a=theta_W(Omega^(Omega^(k-1))); k=2 gives the big Veblen ordinal. The c=b*2 diagram has least a=Bachmann–Howard and least partner epsilon_(a+1). These values force any rank-preserving row translation outside the complete local grammar. |
+| [C-R23: strictness needs four observable dimensions](tracks/C-collatz/notes/C-R23.md) | In any original dimension, an exact-leading strict interpretation requires an augmented observable quotient of dimension at least four. In dimension four this forces full reachability and observability. The common-rank-two residual splits into a common invariant hyperplane or a common kernel line; strictness excludes a same-sign generator in the latter branch. |
+| [C-R24: a finite exact marked-degree test](tracks/C-collatz/notes/C-R24.md) | A homogeneous representation of affine dimension d has either marked bit degree at most d or infinite degree. Reachable column spaces give an exact finite test including both markers and affine columns. Any strict dimension-four candidate must have a visible stable difference space and infinite marked bit degree. |
+
+Literal BO checks at n=9 and n=16 reach their first limits after 31 and 52 moves,
+with 122 and 325 rows. The exact marked-degree implementation passes five rational
+controls, including a non-diagonal weak model which refutes one-sided annihilation
+under the weak/rank hypotheses. Rank existence and the announced full p_BO value,
+p_init, and the remaining non-diagonal dimension-four cases remain open.
+
 **The problem.** `projects/inverse/logic-lineages` has closed 24 of its 70 recorded
 problems, mostly one at a time, while its six programme-defining questions and its
 unifying directions (S1–S6) have not moved. An outside assessment (2026-12-09, quoted in

@@ -269,3 +269,21 @@ The remaining high-priority mathematical targets are now:
 
 Use the normalized theta dictionary in A-R46 section 5. The finite-index PORAL display
 must not be substituted literally into Wilken's epsilon-based theta convention.
+
+## Continued frontier — A-R49 and A-R50
+
+A-R49 closes the all-n first-limit conjecture: paired(n) reaches L_n after exactly
+3n+4 transient moves, with length n(n+4)+5. The rank-existence problem for full
+p_BO is now exactly that for all L_n, equivalently an unbounded subsequence, and
+the full rank is their supremum if they exist. This does not yet assign ranks to
+the shifted descendants; the successor/deletion obstruction remains decisive.
+
+A-R50 proves exact least realizations for long partner reaches, including the
+big-Veblen and Bachmann–Howard four-node diagrams. Their values exceed the entire
+complete local pending grammar, so a value-preserving translation must leave that
+grammar. The p_init/IBLP source audit finds an explicit row-shape mismatch, not a
+ready simulation of the original system. Full p_init remains a separate target.
+
+The next ordinal proof must control the descent trees below L_n, or provide a
+rank-preserving simulation of shifted/descendant rows into another independently
+well-founded system. More finite first-limit instances cannot establish that step.

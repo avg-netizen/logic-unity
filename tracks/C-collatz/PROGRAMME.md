@@ -260,3 +260,31 @@ already imply that same marked degree bound. The next structural target is a
 marked scalar constraint in the original nonnegative coordinates for the
 non-diagonal common rank-two residual. Rank-two images and corank-one quotients
 alone do not preserve the ordered strictness data.
+
+## Continued frontier — C-R23 and C-R24
+
+C-R23 rules out every exact-leading interpretation whose augmented reachable and
+observable quotient has dimension at most three, in any original dimension. In
+dimension four strictness therefore requires full augmented reachability and full
+observability; digit-prefix and column words of length at most three suffice for
+the finite pairing test. For a digit or right-marker strict rule, suffix-difference
+reachability is already full without e_0 augmentation.
+
+In the common-rank-two family, either all digits preserve U=im F=im T, or
+A kills ker F and T,B,C share an invariant kernel line. Strictness excludes a
+same-sign generator of that common line; a remaining example in this branch must
+have a mixed-sign generator observed by the initial marker row.
+
+C-R24 supplies the exact full-matrix scalar target. With homogeneous F and
+E=T-F, start from the right-marker reachable span W_0 and iterate
+W_(k+1)=sum_(a<5) F^a E W_k. The stationary space W_5 must be visible to the
+left marker under strictness. If it is invisible, marked degree is at most four
+and the existing moment certificate excludes every strict rule. Every finite
+uniform degree bound already suffices; a strict candidate must have infinite
+degree. The rational weak countermodel in C-R24 shows that left annihilation
+alone is too strong to follow from the current weak/rank hypotheses.
+
+The remaining task is to combine positivity, the kernel dichotomy and the full
+affine/marker inequalities to eliminate that visible stationary space, or obtain
+another strict scalar contradiction. The finite span test is a decision procedure
+for a given rational candidate, not a universal exclusion of the residual family.

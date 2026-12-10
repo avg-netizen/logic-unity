@@ -617,3 +617,34 @@ This proves a strictness exclusion in every dimension with arbitrary nonnegative
 affine columns and marker matrices. The non-diagonal residual needs a proof of
 marked annihilation or another scalar bound; an unordered algebraic quotient
 does not automatically carry the strict gap.
+
+**B5, continuation 2026-12-10 (A-R49–A-R50): the next row structures are necessary.**
+A-R49 proves the all-n transient normalization of the complete BO children:
+paired(n) reaches the recursive first limit L_n after 3n+4 moves. Full BO rank
+existence is exactly rank existence for this family, or an unbounded subsequence;
+when it exists, the full rank is their supremum. The shifted-deletion obstruction
+still prevents reading this recurrence as an ordinal assignment.
+
+A-R50 uses the same Lineages source to prove the four-node big-Veblen and
+Bachmann–Howard minima, and the uniform long-partner family
+theta_W(Omega^(Omega^(k-1))), k>=2. These values exceed the complete local
+pending grammar's small-Veblen bound. Hence that grammar cannot receive a
+value-preserving translation of these finite reflection patterns. A different
+row mechanism is mathematically required, rather than merely a larger parameter
+inside the old grammar. The newer IBLP theorem concerns different rows and moves;
+the endpoint-erasure map already fails its row-shape invariant and supplies no
+current rank-existence transfer for original p_init/p_BO.
+
+**B3, continuation 2026-12-10 (C-R23–C-R24): retain the marked comparisons.**
+C-R23 transports the existing scalar comparison certificates to an observable
+quotient without putting a positive cone on it. Exact-leading strictness needs
+at least four observable dimensions; in dimension four all augmented reachable
+directions must be present and visible. This also excludes the same-sign common
+kernel in one branch of the rank-two residual.
+
+C-R24 gives an exact finite calculation of marked degree from full homogeneous
+matrices. Finite degree is automatically at most the affine dimension. A strict
+dimension-four candidate must therefore have a visible persistent difference
+space. Its exact weak non-diagonal model shows why a left-visible difference
+mode alone is insufficient: the right marker and affine columns can make it
+irrelevant to every marked coefficient.
