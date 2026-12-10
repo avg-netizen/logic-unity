@@ -1,0 +1,109 @@
+Lane OpusC7 / C-noedge — report (2026-12-10, 15:25 CST)
+=========================================================
+Goal: the remaining "no direct edge" lemmas between adjacent states m, i = m+1 of an upper
+triangular weakly orienting interpretation (companion lane's Next steps (0)/(b)), and any
+dimension-3 cells that follow.
+
+OUTCOME
+-------
+(1) The digit edges p0 = 0(m,i), p1 = 1(m,i), p2 = 2(m,i) do vanish (or are pinned by one
+inequality) in every open pair; the letter edges pf = f(m,i), pt = t(m,i) do NOT, in general:
+an exact Lean family of weakly orienting interpretations (first entries 1, dimension 3) has
+f(1,2) = t(1,2) = 1 with state 1 of kind (A) (2_1 = 0), kind (B) with 0_1 = 0, or equal diagonal
+with ζ = 0, and state 2 of kind (A) or (C). So in those pairs a full no-edge lemma from local
+data plus first entries is REFUTED; the cell needs another argument (reach step with only digit
+edges zero, see "next").
+(2) One full no-edge lemma: kind (A) → kind (A) with t_m < t_i and 2_i < 2_m.
+(3) A no-edge-free route: EntryClean's second disjunct (¬ Reach m). In dimension 3 the
+OpusC5 EdgeNorm theorems already kill state 1 when it is of kind (C) with max(f_1,t_1) > 1 or of
+kind (A) with t_1 > 1; then state 2 is entry-clean whatever σ(1,2) is. Four new cells.
+
+PROVED (Lean 4 + Mathlib; lean/LogicUnity/Lanes/OpusC7/, namespace LogicUnity.Lanes.OpusC7)
+---------------------------------------------------------------------------------------------
+Checked: `lake build LogicUnity.Lanes.OpusC7.Cex` and `lake build LogicUnity.Lanes.OpusC7.DeadFirst`
+(both "Build completed successfully"; Cex and DeadFirst import NoEdge). Every #print axioms:
+[propext, Classical.choice, Quot.sound]. No sorry / native_decide / admit. Only linter warnings
+(three hypotheses kept for statement fidelity but unused: af in kindB0_kindA_digits and
+equal0_kindA_digits, c2 in kindB0_kindC_digits).
+
+Common hypotheses of the edge lemmas: (J : MatrixInterp d) (hT : J.IsUpperTriangular)
+(hw : J.WeaklyOrients) (m i : Fin (d+1)) (hm : i.val = m.val + 1). Notation at m: f,t,z0,z1,z2;
+at i: F,T,Z0,Z1,Z2; edges p0,p1,p2,pf,pt = σ(m,i).
+
+NoEdge.lean
+- adj_six: the six digit rules at (m,i), expanded via adj_mul (X(m,m)Y(m,i) + X(m,i)Y(i,i)).
+- kindA_kindA_digits: f = z0 = z1 = 0, F = Z0 = Z1 = 0, T > 0 ⇒
+    p0 = 0 ∧ p1 = 0 ∧ z2·pf = 0 ∧ (z2 − Z2)·pt ≤ (t − T)·p2.
+- kindA_kindA_no_edge: f = z0 = z1 = 0, F = Z0 = Z1 = 0, t < T, Z2 < z2 ⇒ p0=p1=p2=pf=pt=0.
+- kindB0_kindA_digits: t = z0 = z1 = z2 = 0, F = Z0 = Z1 = 0, T > 0 ⇒
+    p0 = 0 ∧ p1 = 0 ∧ p2·T ≤ pt·Z2   (so p2 = 0 when Z2 = 0).
+- kindB0_kindC_digits: t = z0 = z1 = z2 = 0, F > 0, T > 0, Z0 = Z1 = Z2 = 0 ⇒ p0 = p1 = p2 = 0.
+- equal0_kindC_digits: f = t, z0 = z1 = z2 = 0, kind (C) at i, (t < F ∨ t < T) ⇒ p0 = p1 = p2 = 0.
+- equal0_kindA_digits: f = t, z0 = z1 = z2 = 0, F = Z0 = Z1 = 0, t < T ⇒
+    p0 = 0 ∧ p1 = 0 ∧ (T − t)·p2 ≤ pt·Z2.
+- kindA_kindC_digits: f = z0 = z1 = 0 (any z2), F > 0, T > 0, Z0 = Z1 = 0 ⇒ p0 = p1 = p2 = 0.
+- dim3_kindA_kindA_second (I : MatrixInterp 3) (hT) (h00 : ∀ σ, 1 ≤ I.mat σ 0 0) (hw)
+    (f_1 = 0_1 = 1_1 = 0) (f_2 = 0_2 = 1_2 = 0) (t_1 < t_2) (2_2 < 2_1) (1 < t_2) :
+    ¬ Reach (normMarkers I) 2.
+
+DeadFirst.lean (all for I : MatrixInterp 3, hT, h00, hw; conclusion ¬ Reach (normMarkers I) 2)
+- dim3_entryClean2_of_dead1: ¬ Reach (normMarkers I) 1 → EntryClean (normMarkers I) 2.
+- dim3_dead1_kindA_second: ¬ Reach (normMarkers I) 1, f_2 = 0_2 = 1_2 = 0, 1 < t_2.
+- dim3_dead1_kindC_second: ¬ Reach (normMarkers I) 1, 0 < t_2, 0_2 = 1_2 = 2_2 = 0,
+    1 < f_2 ∨ 1 < t_2.
+- dim3_bigA1_kindA_second: f_1 = 0_1 = 1_1 = 0, 1 < t_1; f_2 = 0_2 = 1_2 = 0, 1 < t_2.
+- dim3_bigA1_kindC_second: f_1 = 0_1 = 1_1 = 0, 1 < t_1; kind (C) at 2 with max(f_2,t_2) > 1.
+- dim3_bigC1_kindA_second: kind (C) at 1 (0 < t_1, 0_1=1_1=2_1=0) with 1 < f_1 ∨ 1 < t_1;
+    f_2 = 0_2 = 1_2 = 0, 1 < t_2.
+- dim3_bigC1_kindC_second: kind (C) at 1 with max(f_1,t_1) > 1; kind (C) at 2 with max > 1.
+  (via OpusC5.state1_kindA_dead / state1_kindC_dead and kindA_entry_dead' / kindC_entry_dead')
+
+REFUTED (Lean, Cex.lean)
+- cex a b c e (0 ≤ a,b,c,e) : MatrixInterp 3 with all digits and both markers equal to
+  P = E00 + E33, f = [[1,0,0,0],[0,a,1,0],[0,0,c,0],[0,0,0,1]], t = same with b, e.
+  cex_weak (WeaklyOrients; all eleven rules hold as matrix equalities), cex_triangular,
+  cex_first (∀ σ, 1 ≤ mat σ 0 0), cex_entries (f_1 = a, t_1 = b, f_2 = c, t_2 = e, digits and
+  markers 0 on states 1, 2 and on (1,2), f(1,2) = t(1,2) = 1, row 0 zero off the diagonal).
+  Instantiations refute "pf = pt = 0" from the local hypotheses of: kind (A) with 2_m = 0 →
+  kind (A)/(C) (a=0<b, c=0<e resp. c,e>0); kind (B) with 0_m = 0 → kind (A)/(C) (b=0<a);
+  equal diagonal ζ = 0 → kind (C)/(A) even with max(F,T) > e (a=b=1, c=e=2 resp. c=0, e=2).
+  Note: in this family state 0 is decoupled, so state 2 is NOT reachable: it refutes the local
+  lemma, not any dimension-3 cell or the LU-C-C4 conjecture.
+
+Hand remark (not in Lean): for equal diagonal with ζ > 0 and e ≥ max(F,T) → kind (C) not
+attempted (no time); the six inequalities there are the OpusC5 equal_kindC_no_edge system
+without its hbig.
+
+WHAT MOVES IN THE COMPANION LANE'S DIMENSION-3 TABLE
+----------------------------------------------------
+state 2 kind (A), t_2 > 1 — newly dead when state 1 is
+   * of kind (A) with t_1 > 1 (dim3_bigA1_kindA_second), or with 2_2 < 2_1 (then t_1 < t_2 is
+     automatic if t_1 ≤ 1 < t_2; dim3_kindA_kindA_second) — so A→A is settled unless
+     t_1 ≤ 1 and 2_1 ≤ 2_2;
+   * of kind (C) with max(f_1,t_1) > 1 (dim3_bigC1_kindA_second).
+   Still OPEN: state 1 of kind (A) with t_1 ≤ 1, 2_1 ≤ 2_2; of kind (C) with f_1,t_1 ≤ 1; of
+   kind (B) with 0_1 = 0; of equal diagonal. (And t_2, 2_2 ≤ 1, unchanged.)
+state 2 kind (C), max(f_2,t_2) > 1 — newly dead when state 1 is
+   * of kind (C) with max(f_1,t_1) > 1 (dim3_bigC1_kindC_second);
+   * of kind (A) with 2_1 = 0 and t_1 > 1 (dim3_bigA1_kindC_second; 2_1 > 0 was OpusC5).
+   Still OPEN: state 1 of kind (A) with 2_1 = 0, t_1 ≤ 1; kind (C) with f_1,t_1 ≤ 1; kind (B)
+   with 0_1 = 0; equal diagonal with ζ = 0 or e ≥ max(f_2,t_2). (And f_2,t_2 ≤ 1, unchanged.)
+state 1 cells: unchanged (the new lemmas are entry-side for state 2).
+Neither the dimension-3 nor the dimension-4 goal is proved.
+
+NEXT
+----
+In every remaining open pair with max > 1 the digit edges vanish (the *_digits lemmas) and only
+pf, pt survive (Cex shows they can). The hand remark of the companion lane says the entry-side
+inequalities need only the digit edges; what fails is reach_letter' (state 2 could be entered
+via 1 by the letters f, t). A variant of kindA_entry_dead'/kindC_entry_dead' whose EntryClean
+only asks p0 = p1 = p2 = 0 plus a separate handling of the f/t path 0 → 1 → 2 (e.g. via the
+entry-side inequalities at (0,1) for state 1's own kind) would settle the B0 / equal-ζ=0 /
+A(2_1=0) cells at once.
+
+CONJECTURE (unchanged): LU-C-C4 kinds (A)/(C) part, falsifier as in C-companion/REPORT.txt.
+
+FILES
+-----
+lean/LogicUnity/Lanes/OpusC7/{NoEdge,Cex,DeadFirst}.lean; lanes/opus/C-noedge/REPORT.txt.
+No existing file edited, no git, LogicUnity.lean and supervisor/ untouched.

@@ -644,3 +644,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `Lanes/OpusA6/` (Opus lane `lanes/opus/A-bo`): `L`, `first_limit_1`…`_4`, `L_shape`, `tail_limit_*`, `X5_stable`, `X5_below`, `X5_rank_le`.
 `Lanes/OpusC6/` (Opus lane `lanes/opus/C-top`): `isolate_eval_below`, `top_isolate_weak_iff`, `top_WS_iff`, `top_WS_of_through`, `dim4_no_strict_of_top_through`, `fR_through_zero`, `pxEx`.
 `Lanes/OpusA5/` (Opus lane `lanes/opus/A-upper2`): `reach_multi`, `reach_veblen`, `isLeast_reach_mul`, `isLeast_reach_principal`, `bridge_mul_exact`, `bridge_principal_exact`, `reach_veblen_zero_iff`, `reach_veblen_omega_iff`.
+`Lanes/OpusC7/` (Opus lane `lanes/opus/C-noedge`): digit-edge lemmas, `kindA_kindA_no_edge`, `cex`, `dim3_dead1_*`, `dim3_bigA1_*`, `dim3_bigC1_*`.
