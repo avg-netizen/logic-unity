@@ -92,9 +92,17 @@ In the Yolcu–Aaronson–Heule rewriting system 𝒯 ([notes/C-R02.md](notes/C-
   entries add along a string and are forced to zero. These are the polynomially bounded,
   non-commuting interpretations. In dimension 2 the wider triangular class with diagonal
   0 or 1, and all interpretations with entries ≤ 2, are excluded by computation.
-- **Open:** dimension 2 in general; triangular with diagonal in {0, 1} in dimension ≥ 3;
-  all dimensions (the paper's question). What survives must have a digit matrix with an
-  eigenvalue above 1.
+- **Theorem K (PROVED with executed certificates, round 6;
+  [notes/C-R06.md](notes/C-R06.md)).** No triangular interpretation with diagonal in
+  {0, 1} works in dimension ≤ 8, with real entries and any number of states of jump
+  number ≤ 8. The certificate is a Collatz orbit: ◁f⁷tt▷ (515) derives ◁f⁹tt▷ (2051), the
+  same string with a longer block, and every potential of the class is at least as large
+  on the longer string (pumping lemma).
+- **Theorem G (PROVED, round 6).** In every dimension, a digit rule can be strict only if
+  an intermediate state loops on the digits concerned.
+- **Open:** dimension 2 in general; triangular with diagonal in {0, 1} in dimension ≥ 9,
+  which now is the question whether pumped orbit pairs (or cycles of them) exist for
+  every block length (LU-C-C2); all dimensions (the paper's question).
 
 ## Finding 6 (round 3): the sieve is the proof
 
@@ -161,18 +169,21 @@ conflicts, more than the whole sieve. A lower bound must price the closing of a 
 
 ## Next steps
 
-(Done: Yolcu–Aaronson–Heule read; dimension 1 and position-blind potentials excluded;
-DESC(k, J) measured with checked proofs; LU-C-C1 tested to k = 22 and sharpened.)
+(Done: Yolcu–Aaronson–Heule read; dimension 1, position-blind, unitriangular (all
+dimensions) and triangular-{0,1} (dimension ≤ 8) potentials excluded; DESC(k, J) measured
+with checked proofs; LU-C-C1 tested to k = 22 and sharpened.)
 
-1. **LU-C-C1, sharpened form**: cost of closing a cube as a function of how late its
-   witness is — the intermediate covers between the sieve (early witnesses, many cubes)
-   and the single late witness (one cube, cost about 6·2^k). Is cost monotone in lateness?
-2. **A lower bound on closing one cube with free low bits** in tree-like resolution: the
-   first analytic target, now that it is clear this is where the content is.
-3. **LU-C-Q2**: triangular with diagonal in {0, 1} in every dimension (block structure by
-   diagonal pattern, Theorem U inside blocks); then dimension 2 in general via spectral
-   data.
-4. C-Q1 and D1 as before.
+1. **LU-C-C2: orbit certificates in every degree.** Either a structural family of pumped
+   pairs (an identity along orbits, as 2^(p+1) − 1 ↦ 2·3^p − 1 is for t-blocks), or a
+   proof that cycles through several orbits always exist, or evidence against: search
+   with long sides for d = 9, 10, …, and measure how the count grows with side length
+   against the heuristic of C-R06 §6.
+2. **The marker rules in every dimension**: Theorem G covers only the six digit rules.
+3. **General dimension 2** via spectral data. The certificate method as stated does not
+   apply once a diagonal entry exceeds 1: the potential is no longer in any K_d.
+4. **LU-C-C1** only with an analytic strategy (tree-like or regular resolution; cost of
+   closing one cube with free low bits), not further solver scaling.
+5. C-Q1 and D1 as before.
 
 ## What would end the track
 

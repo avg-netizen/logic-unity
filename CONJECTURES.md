@@ -313,6 +313,43 @@ open. Closed so far: every position-blind potential (LU-C-T1) and dimension one
 Status 2026-12-09 (C-R05): also closed — unitriangular interpretations in every dimension
 (LU-C-T3) and, by computation, triangular with diagonal in {0, 1} in dimension 2
 (LU-C-K3). What remains needs a digit matrix with an eigenvalue above 1.
+Status 2026-12-09 (C-R06): triangular with diagonal in {0, 1} closed in dimension ≤ 8
+(LU-C-T4), superseding LU-C-K3's first item; in every dimension for digit rules without a
+digit-looping intermediate state (LU-C-T5). Dimension ≥ 9 reduced to LU-C-C2.
+
+**LU-C-D2** — DEFINITION, 2026-12-09 (C-R06).
+K_d: non-negative combinations of the counts N_m of scattered subwords with restricted
+gaps, at most d letters. Contains the corner entry of every upper triangular
+interpretation of dimension d with non-negative real entries and diagonal in {0, 1}
+(Lemma A, PROVED), for any number of states of jump number ≤ d.
+
+**LU-C-L4** — PROVED, 2026-12-09 (C-R06). *Pumping lemma.*
+For n ≥ d − 1, N_m(p x^(n+1) q) ≥ N_m(p x^n q) for every monomial of degree ≤ d.
+EXECUTED on 400 random instances by enumeration; fails at n = d − 2.
+
+**LU-C-T4** — PROVED, with EXECUTED certificates, 2026-12-09 (C-R06). *Theorem K.*
+For d ≤ 8, every V ∈ K_d that never increases under 𝒯 is constant along all derivations
+from ◁f⁷tt▷ (515) to ◁f⁹tt▷ (2051), on which all eleven rules occur. Hence no triangular
+interpretation with diagonal in {0, 1} of dimension ≤ 8 orients 𝒯 with any rule strict.
+Smaller certificates: 47 → 425 (d ≤ 2), 31 → 283 (d ≤ 3), 73 → 577 (d ≤ 4), 145 → 577
+(d ≤ 5), 290 → 1154 (d ≤ 6), 259 → 2051 (d ≤ 7).
+
+**LU-C-T5** — PROVED, 2026-12-09 (C-R06). *Theorem G.*
+In any dimension, in a weakly oriented triangular interpretation with diagonal in {0, 1}:
+strictness of f1→0t, t0→1t, t1→2f or f2→1f requires an intermediate state looping on all
+five digits; of f0→0f, one looping on f and 0; of t2→2t, one looping on t and 2. (Cyclic
+derivations (f1)ᴺ → 0121(f1)^(N−4)fftt etc. force quadratic growth.) Marker rules not
+covered.
+
+**LU-C-C2** — CONJECTURE, 2026-12-09 (C-R06).
+For every n there are strings p, x, q and n′ > n such that ◁p xⁿ q▷ derives ◁p x^(n′) q▷
+in 𝒯 on a derivation using a given rule (or a cycle of such pairs through several orbits).
+Equivalent consequence: no triangular interpretation with diagonal in {0, 1} of any
+dimension orients 𝒯. Known for n ≤ 7. Support: a counting heuristic (expected number of
+pairs grows with the side length for fixed n). *Falsifier:* a potential in some K_d that
+never increases and is strict on a rule — which would prove the Collatz conjecture — or,
+short of that, a proof that pumped pairs are absent for some n. Not found for n = 8 in a
+narrow search.
 
 **LU-C-T1** — PROVED, 2026-12-09 (C-R02). *Theorem P.*
 The digit-count changes of the rules of 𝒯 satisfy a positive integer relation through all

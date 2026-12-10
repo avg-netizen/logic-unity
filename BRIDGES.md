@@ -146,3 +146,13 @@ make the bridge a theorem at this point:* exhibit the corresponding step in R₁
 (what ≤₂ adds to ≤₁ at the first ordinal where it is non-trivial) and match it with one
 NEST crossing. *To break:* mixed sequences reach far above ε₀ with crossings alone
 (LU-A-Q10), in which case the levels on the two sides do not line up one-to-one.
+
+**B3, addendum 2026-12-09 (C-R06).** The height/cost split acquires a third term. For the
+polynomially bounded interpretations (triangular, diagonal 0 or 1) the obstruction in
+dimension ≤ 8 is neither height nor cost but the orbits themselves: an orbit that returns
+to "the same string with a longer block" defeats every potential that reads strings
+through boundedly many gap-restricted positions. So for this class, "no proof of
+termination" is certified by finitely many genuine computations of the map, and the
+all-dimensions question becomes a recurrence property of orbits (LU-C-C2). *To break:* a
+dimension in which no pair or cycle exists although the class still fails for another
+reason — then orbit recurrence is not the right invariant.

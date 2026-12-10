@@ -1,0 +1,155 @@
+{
+ "what": "orbit certificates against potentials of bounded jump number",
+ "certificates": [
+  {
+   "from": "<f1>",
+   "to": "<ff1>",
+   "values": [
+    7,
+    13
+   ],
+   "degree": 2,
+   "rules_used": 8,
+   "rules_missing": [
+    "f0->0f",
+    "t0->1t",
+    "t1->2f"
+   ],
+   "shortest_derivation_steps": 12,
+   "strings_between": 19,
+   "domination_by_enumeration_degree_2": true,
+   "domination_fails_at_degree_3": true
+  },
+  {
+   "from": "<202>",
+   "to": "<20202>",
+   "values": [
+    47,
+    425
+   ],
+   "degree": 2,
+   "rules_used": 11,
+   "rules_missing": [],
+   "shortest_derivation_steps": 146,
+   "strings_between": 1230,
+   "domination_by_enumeration_degree_2": true,
+   "domination_fails_at_degree_3": true
+  },
+  {
+   "from": "<t11>",
+   "to": "<t1111>",
+   "values": [
+    31,
+    283
+   ],
+   "degree": 3,
+   "rules_used": 11,
+   "rules_missing": [],
+   "shortest_derivation_steps": 144,
+   "strings_between": 1205,
+   "domination_by_enumeration_degree_3": true,
+   "domination_fails_at_degree_4": true
+  },
+  {
+   "from": "<tfff1>",
+   "to": "<tffffff1>",
+   "values": [
+    73,
+    577
+   ],
+   "degree": 4,
+   "rules_used": 11,
+   "rules_missing": [],
+   "shortest_derivation_steps": 309,
+   "strings_between": 4896,
+   "domination_by_enumeration_degree_4": true,
+   "domination_fails_at_degree_5": null
+  },
+  {
+   "from": "<tffff1>",
+   "to": "<tffffff1>",
+   "values": [
+    145,
+    577
+   ],
+   "degree": 5,
+   "rules_used": 11,
+   "rules_missing": [],
+   "shortest_derivation_steps": 310,
+   "strings_between": 4891,
+   "domination_by_enumeration_degree_4": true,
+   "domination_fails_at_degree_6": null
+  },
+  {
+   "from": "<tfffff2>",
+   "to": "<tfffffff2>",
+   "values": [
+    290,
+    1154
+   ],
+   "degree": 6,
+   "rules_used": 11,
+   "rules_missing": [],
+   "shortest_derivation_steps": 310,
+   "strings_between": 4747,
+   "domination_by_enumeration_degree_4": true,
+   "domination_fails_at_degree_7": null
+  },
+  {
+   "from": "<fffffftt>",
+   "to": "<ffffffffftt>",
+   "values": [
+    259,
+    2051
+   ],
+   "degree": 7,
+   "rules_used": 11,
+   "rules_missing": [],
+   "shortest_derivation_steps": 306,
+   "strings_between": 3886,
+   "domination_by_enumeration_degree_4": true,
+   "domination_fails_at_degree_8": null
+  },
+  {
+   "from": "<ffffffftt>",
+   "to": "<ffffffffftt>",
+   "values": [
+    515,
+    2051
+   ],
+   "degree": 8,
+   "rules_used": 11,
+   "rules_missing": [],
+   "shortest_derivation_steps": 308,
+   "strings_between": 3932,
+   "domination_by_enumeration_degree_4": true,
+   "domination_fails_at_degree_9": null
+  }
+ ],
+ "necklace derivations (Theorem G)": {
+  "(f1)^N": {
+   "to": "0121f1f1fftt",
+   "derivable": true,
+   "search_complete": true
+  },
+  "(f0)^N": {
+   "to": "0f0f0f0f0f0f",
+   "derivable": true,
+   "search_complete": true
+  },
+  "(t2)^N": {
+   "to": "2t2t2t2t2t2t",
+   "derivable": true,
+   "search_complete": true
+  }
+ },
+ "narrow search (sides <= 1, single-letter blocks), number of pumped pairs with n = d-1": {
+  "2": 5,
+  "3": 12,
+  "4": 9,
+  "5": 4,
+  "6": 2,
+  "7": 0,
+  "8": 0
+ }
+}

@@ -534,3 +534,27 @@ def test_mixed_sequences_and_the_rank_of_p_ep():
     # Theorem R against the raw recursion
     cc = mx.cross_check(5, 1500)
     assert cc["differ"] == 0 and cc["agree"] > 100
+
+
+# ---- Round 6, Track C ------------------------------------------------------------------
+def test_pumping_lemma_and_orbit_certificates():
+    import orbit_certificates as ocf
+    # pumping lemma on small instances, and its sharpness
+    assert ocf.dominates("<abab" + "ab" + "b>", "<abab" + "b>", 3)
+    assert ocf.dominates("<aaa>", "<aa>", 3) and not ocf.dominates("<aa>", "<a>", 3)
+    assert not ocf.dominates("<aababa>", "<aaba>", 3)          # n = d - 2
+    # the degree-2 and degree-3 certificates, by enumeration
+    assert ocf.dominates("<20202>", "<202>", 2) and not ocf.dominates("<20202>", "<202>", 3)
+    assert ocf.dominates("<t1111>", "<t11>", 3)
+    v = ocf.verify(("2", "02", "", 1, 2))
+    assert v["values"] == [47, 425] and v["rules_used"] == 11
+    v = ocf.verify(("t", "1", "", 2, 4))
+    assert v["values"] == [31, 283] and v["rules_used"] == 11 and v["degree"] == 3
+    # the certificate for dimensions up to 8
+    v = ocf.verify(("", "f", "tt", 7, 9))
+    assert v["values"] == [515, 2051] and v["degree"] == 8 and v["rules_missing"] == []
+    # derivations of Theorem G
+    assert all(c["derivable"] for c in ocf.necklace_chains(5).values())
+    # the factor ">t" never increases: no right-hand side starts with t or contains ">t"
+    from rewriting import RULES as RR
+    assert not any(r.startswith("t") or ">t" in r for _, r in RR)

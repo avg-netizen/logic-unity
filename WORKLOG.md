@@ -322,3 +322,32 @@ with forests read off directly; the replacement theorem is what makes the value
 reachable.
 
 Checks: `pytest -q tests` — 40 passed.
+
+## 2026-12-09 — round 6, Track C (Claude Fable 5.2, continuation C0013-7c16f8a6)
+
+Steering file read (`supervisor/runtime/STEERING.md`, reviewed through A-R07/C-R05). Its
+first Track A item (absorption lemma, terms of p_ep) was done in A-R08; this round takes
+its Track C item: triangular interpretations with diagonal in {0, 1} beyond dimension 2.
+
+Results (`tracks/C-collatz/notes/C-R06.md`):
+
+- DEFINITION: the cone K_d of gap-restricted subword counts; contains the potentials of
+  the class in dimension d (Lemma A).
+- PROVED: pumping lemma (blocks of ≥ d − 1 copies can be lengthened without decreasing
+  any count of degree ≤ d); checked on 400 random instances.
+- CONSTRAINT, Theorem K: the class is impossible in dimension ≤ 8. Certificate: ◁f⁷tt▷
+  (515) derives ◁f⁹tt▷ (2051) using all eleven rules. Smaller certificates for d ≤ 2..7.
+- CONSTRAINT, Theorem G (every dimension): strict digit rules need an intermediate state
+  looping on the digits.
+- CONJECTURE LU-C-C2: such orbit pairs exist for every block length; counting heuristic
+  recorded; narrow search for n = 8 found none.
+
+Not achieved: the theorem for all dimensions asked for in the steering note. Reason
+recorded in §6: Theorem U's conclusion (digit matrices trivial) is false in this class,
+and certificates must come from genuine orbits, so the all-dimensions statement is now an
+orbit-recurrence question.
+
+Dead end: a linear programme over K₂ with cutting planes (`gap_potentials.py`,
+`gap_cut.py`), too slow to conclude; kept, marked exploratory.
+
+Checks: `pytest -q tests` — 41 passed.
