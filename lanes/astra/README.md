@@ -21,3 +21,10 @@ Rules for whoever integrates: lane output is not a result of this repository unt
 headline claims are re-derived (Lean build with `#print axioms`, or the executed check
 re-run) and filed in the registers with a grade. Lane files are not committed with
 `git add lean`; add them explicitly after review.
+
+## Status 2026-12-10
+
+Both lanes finished (one run each) and were reviewed and integrated:
+C-triangular → `tracks/C-collatz/notes/C-R14.md`; A-pending →
+`tracks/A-reflection-algebra/notes/A-R34.md`. The Lean files stay under
+`lean/LogicUnity/Lanes/` and are imported by `lean/LogicUnity.lean`.

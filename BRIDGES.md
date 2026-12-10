@@ -458,3 +458,12 @@ integer rows through Γ₀: the patterns of marker forests have ranks exactly be
 reflection side above ε₀ remains the oracle's computation; the bridge at φ(ω,0) and Γ₀
 is therefore "theorem on one side, computation on the other", pattern by pattern
 (three nodes ↔ six rows, four nodes ↔ seven rows).
+
+**B5, addendum 2026-12-10 (A-R34).** The application side is now kernel-checked past
+Γ₁: the patterns of marker forests with a pending copy have ranks exactly below
+Λ = the least common fixed point of f₀ = ω^·, f_{n+1} = (Veblen levels over f_n)(0)
+(`u5_raw_range`; in three-place notation φ(ω,0,0), a reading), and seven literal rows
+N(0) N(3) N(3) N(0) C(2,6) have rank Λ. Nothing new on the reflection side: no pattern
+of resemblance has been computed at Γ₁ or Λ, so above Γ₀ the bridge has one side only.
+Qi's p_BO (announced ψ(Ω_ω)) is proved to lie outside the row grammar used so far
+(LU-A-K33).

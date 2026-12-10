@@ -175,6 +175,49 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-C12** — CONJECTURE, 2026-12-10 (A-R34; proposed by the lane `A-pending`). d
+successive bare pending copies under one marker act on operators by B_d:
+B₀(g)(s) = Hier g (ω^s) s, B_{d+1}(g)(s) = (B_d iterated ω^ω^s times from g, suprema at
+limits)(s). Known: d = 1 is `push` (LU-A-K30); d = 2 at the empty owner gives Λ.
+*Falsifier:* the four-K pattern or its M image with a different rank.
+
+**LU-A-D21** — DEFINITION, EXECUTED, 2026-12-10 (A-R34). *Scoped terms*
+(`lanes/astra/A-pending/scoped_terms.py`): forests with heads N, C, T, K(d) and a
+one-step rule on the rightmost path that does not use row indices. Equal to Qi's case
+and literal output (M, deletion, E(0..2)) on all 35,389 patterns with a K row and at
+most nine rows after the base (24,640 outside `U5`), on 5,884 second steps, and on
+10,000 seeded inputs of 10–30 rows. Re-run 2026-12-10, identical output. General
+statement: CONJECTURE.
+
+**LU-A-K33** — KERNEL-CHECKED, 2026-12-10 (A-R34). *Qi's named patterns are outside the
+row grammar.* p_BO and p_init contain the row (0,1,2,3,4,5)/2, which has not
+length = step + 3 (`Named.excluded`); E(p_BO, m) = four rows ++ 2^m pairs
+[N(0)@i, (2,i,i+1,i+2)/1] for every m (`Named.E_bo`), so the foreign row persists.
+
+**LU-A-K32** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R34). *The
+relocation rule for every forest* (`Relocation.relocation`): LU-A-E6 as a theorem on
+literal rows — three M steps, each output explicit, final case limit — for every
+non-empty ordinary forest before the last root.
+
+**LU-A-K31** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R34). *A leaf
+after the pending copy.* `TailTerm`: ranks exactly the ordinals ≤ Λ (`tail_raw_range`);
+the new constructor has rank Λ in every placement (`raw_tail_exact`). Literal patterns:
+N(0) N(3) C(3,4) T(3,4,5) K(3,4,5,6) N(6) and N(0) N(3) N(3) N(0) C(2,6) have rank Λ
+(`raw_rank_sibling`, `raw_rank_seven`); n+1 copies of the Γ₀-unit have rank Γ_n
+(`raw_rank_gamma_nat`); Q followed by a forest F has rank Λ + o(F)
+(`raw_beyond_sibling`); an outer-reference family has rank φ(φ(ω^ω^p,0),0)
+(`OuterValue.rank_outer_leaves`); K with a child: rank ≥ Λ, E and M in closed form
+(`child_lower`, `CopyChild.E_child`, `M_flat`).
+
+**LU-A-K30** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R34; lane
+`lanes/astra/A-pending`, reviewed). *The range of `U5`.* With f₀(s) = ω^s,
+f_{n+1}(a) = veblenWith f_n a 0 and Λ the least ordinal fixed by every f_n
+(`siblingOrdinal`, `sibling_least`; Γ₁ < Λ, `gamma_one_lt_sibling`):
+(∃ x : U5, Top5 x ∧ HasRankRaw (pat5 x) α) ↔ α < Λ (`Range.u5_raw_range`). A marker
+with only its pending copy sends the action calibrated by f_n to the one calibrated by
+f_{n+1} (`push_calibrates`, `calibrates`, `op_markers`). (Reading, not formalized:
+Λ = φ(ω,0,0) in three-place Veblen notation.)
+
 **LU-A-K29** — KERNEL-CHECKED end to end (Lean 4, standard axioms), 2026-12-10 (A-R33).
 *Ranks from Qi's literal rows up to Γ₀* (`TrackA/RawRank5.lean`): `raw_rank5`
 (`Top5 x → (HasRankRaw (pat5 x) α ↔ α = t5 x)`), `raw_rank4_range`
@@ -294,6 +337,13 @@ and children of markers is the value of LU-A-D13; the ranks are exactly the ordi
 below Γ₀. EXECUTED: 14,767 patterns with at most 9 rows, no failure; values cofinal in
 Γ₀ (tower 1–4).
 
+**LU-A-D16, status 2026-12-10 (A-R34):** the valuation half is REFUTED outside `U5`.
+"A child whose value is the value of the node at the moment" gives φ(ω²,0) for
+N(0) N(3) C(3,4) T(3,4,5) K(3,4,5,6) K(3,4,5,6), whose rank is Λ > Γ₁ (kernel,
+`raw_rank_twoCopies`); `level4.check` reports "ok" on it. Of the 40,276 "consistent"
+patterns below, 18,254 have a K row outside `U5`: their values are unsupported. The
+operational half (what M does with a last K row) stands and is extended by LU-A-D21.
+
 **LU-A-D16** — DEFINITION, 2026-12-10 (A-R28). *Pending copies*: the step-3 rows
 K(x,y,c,a) on a unit's triple (produced by the relocated base) are transient as last
 rows — M replaces them by N(a) with a copy of the node's earlier items — and in the
@@ -342,6 +392,9 @@ transfer row; the m-th term is … C T^(2^m) (resp. 2^m+1), of rank φ(2^m,0); s
 kernel-checked (`TrackA/OmegaPattern.lean`: `rank_omegaSeq`, `sigmaOmega_limit`,
 `sigmaOneOmega_limit`, `thetaOmega_limit`). Standing as LU-A-C7: the step from patterns
 to terms is the executed dictionary of A-R22.
+
+**LU-A-E6, status 2026-12-10 (A-R34):** KERNEL-CHECKED on literal rows for every
+non-empty forest (LU-A-K32).
 
 **LU-A-E6** — EXECUTED, 2026-12-10 (A-R25). *The relocated base in general*: three
 transient steps turn Σ[X] = X C(2, y) into X N(y) C(y,y+1) μ(X⁻), μ copying the forest

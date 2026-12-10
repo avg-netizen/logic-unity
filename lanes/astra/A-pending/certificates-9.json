@@ -1,0 +1,154 @@
+{
+  "bound on variable rows": 9,
+  "transient chain lengths": {
+    "1": 11725,
+    "2": 4485,
+    "0": 17846,
+    "3": 1134,
+    "4": 184,
+    "5": 15
+  },
+  "old checks m=0,1,2": {
+    "sibling": {
+      "old value": "phi(w^(2),0)",
+      "old check": "not evaluated",
+      "case": "limit",
+      "children": [
+        {
+          "old value": "phi(w,0)",
+          "old check": "ok"
+        },
+        {
+          "old value": "?",
+          "old check": "not evaluated"
+        },
+        {
+          "old value": "?",
+          "old check": "not evaluated"
+        }
+      ]
+    },
+    "double": {
+      "old value": "phi(w^(2),0)",
+      "old check": "ok",
+      "case": "M",
+      "children": [
+        {
+          "old value": "phi(w^(2),0)",
+          "old check": "not evaluated"
+        }
+      ]
+    },
+    "child": {
+      "old value": "phi(w^(w),0)",
+      "old check": "ok",
+      "case": "limit",
+      "children": [
+        {
+          "old value": "phi(w,0)",
+          "old check": "ok"
+        },
+        {
+          "old value": "phi(w^(2),0)",
+          "old check": "ok"
+        },
+        {
+          "old value": "phi(w^(4),0)",
+          "old check": "ok"
+        }
+      ]
+    }
+  },
+  "K-free controls through 7": {
+    "identical normal forms": 4082,
+    "outside implementation fragment": 188
+  },
+  "named": {
+    "outer": {
+      "source": [
+        "K",
+        3,
+        4,
+        6,
+        12
+      ],
+      "M last rows": [
+        [
+          "N",
+          12
+        ],
+        [
+          "N",
+          13
+        ]
+      ],
+      "rank of M, old evaluator": "phi(phi(w^(w),0),0)"
+    },
+    "inner": {
+      "source": [
+        "K",
+        7,
+        8,
+        11,
+        12
+      ],
+      "M last rows": [
+        [
+          "N",
+          12
+        ],
+        [
+          "N",
+          13
+        ],
+        [
+          "N",
+          13
+        ]
+      ],
+      "rank of M, old evaluator": "phi(phi(w^(w^(2)),0),0)"
+    },
+    "BO E prefix": [
+      {
+        "m": 0,
+        "rows": 6,
+        "first four rows and steps unchanged": true
+      },
+      {
+        "m": 1,
+        "rows": 8,
+        "first four rows and steps unchanged": true
+      },
+      {
+        "m": 2,
+        "rows": 12,
+        "first four rows and steps unchanged": true
+      },
+      {
+        "m": 3,
+        "rows": 20,
+        "first four rows and steps unchanged": true
+      },
+      {
+        "m": 4,
+        "rows": 36,
+        "first four rows and steps unchanged": true
+      },
+      {
+        "m": 5,
+        "rows": 68,
+        "first four rows and steps unchanged": true
+      },
+      {
+        "m": 6,
+        "rows": 132,
+        "first four rows and steps unchanged": true
+      },
+      {
+        "m": 7,
+        "rows": 260,
+        "first four rows and steps unchanged": true
+      }
+    ]
+  }
+}

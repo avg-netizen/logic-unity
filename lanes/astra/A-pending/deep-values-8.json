@@ -1,0 +1,28 @@
+{
+  "input bound": 8,
+  "m": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "layers": [
+    {
+      "distinct inputs": 3326,
+      "fully evaluable": 1169,
+      "comparable parent-child edges": 2525
+    },
+    {
+      "distinct inputs": 5713,
+      "fully evaluable": 2230,
+      "comparable parent-child edges": 5134
+    },
+    {
+      "distinct inputs": 11883,
+      "fully evaluable": 4902,
+      "comparable parent-child edges": 11805
+    }
+  ],
+  "initial K patterns": 3326,
+  "roots with every edge fully evaluated for three layers": 1169
+}

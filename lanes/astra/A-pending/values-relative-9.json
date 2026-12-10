@@ -1,0 +1,24 @@
+{
+  "bound": 9,
+  "mmax": 2,
+  "counts": {
+    "U5, old ok, new pass": 5664,
+    "U5, old ok, new unsupported": 1591,
+    "outside U5, old ok, new unsupported": 17556,
+    "U5, old not evaluated, new pass": 2022,
+    "outside U5, old not evaluated, new pass": 315,
+    "outside U5, old ok, new pass": 698,
+    "U5, old not evaluated, new unsupported": 1472,
+    "outside U5, old not evaluated, new unsupported": 6071
+  },
+  "Q": {
+    "old": "phi(w^(2),0)",
+    "old check": "not evaluated",
+    "new": "Lambda",
+    "children": [
+      "V0(w^(1),0)",
+      "V1(w^(1),0)",
+      "V3(w^(1),0)"
+    ]
+  }
+}

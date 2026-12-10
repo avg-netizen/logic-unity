@@ -922,3 +922,31 @@ def test_pending_copy_rule_is_qi_operation():
     for t in g["terms"]:
         assert t["term m is the pattern of 2^m units with the pending marker"]
         assert t["rule check on it"] == "ok"
+
+
+# ---- Round 34, Track A (lane A-pending, reviewed) ---------------------------------------
+def test_scoped_term_rules_reproduce_recorded_results():
+    import json, subprocess, sys
+    root = ROOT
+    out = subprocess.run(
+        [sys.executable, "-B", "lanes/astra/A-pending/check_rules.py", "--bound", "9", "--mmax", "2",
+         "--deep", "8"], cwd=root, capture_output=True, text=True, check=True).stdout
+    got = json.loads(out)
+    with open(os.path.join(root, "lanes/astra/A-pending/rules-9.json")) as fh:
+        assert got == json.load(fh)
+    first = got["first_step_inputs"]
+    assert sum(first.values()) == 35389
+    assert sum(v for k, v in first.items() if k.startswith("outside")) == 24640
+
+
+def test_scalar_pending_copy_valuation_is_wrong_outside_u5():
+    # A-R34 section 3: the kernel rank of these patterns is Lambda > Gamma_1 (or at least
+    # Lambda); the scalar valuation of level4.py stays below Gamma_0 and its one-step check
+    # does not notice.
+    import level4 as L4, veb2 as v
+    q = (("N", 0), ("N", 3), ("C", 3, 4), ("T", 3, 4, 5), ("K", 3, 4, 5, 6))
+    two = q + (("K", 3, 4, 5, 6),)
+    child = q + (("N", 7),)
+    assert v.show(L4.V4(two)) == "phi(w^(2),0)" and L4.check(two) == "ok"
+    assert v.show(L4.V4(child)) == "phi(w^(w),0)" and L4.check(child) == "ok"
+    assert v.show(L4.V4(q + (("N", 6),))) == "phi(w^(2),0)"

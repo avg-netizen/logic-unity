@@ -1,0 +1,124 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+LogicUnity/Lanes/AstraA/Relocation.lean:93:18: warning: This simp argument is unused:
+  start
+
+Hint: Omit it from the simp argument list.
+  simp [root, s̵t̵a̵r̵t̵,̵ ̵oddLast, optMap, ap, apEntry, fromEnd, List.idxOf_cons,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵show 2 < y by omega,
+  ̲  ̲ ̲ ̲ ̲ ̲show 1 < y by omega, show 2 ≠ y by omega, Nat.add_sub_cancel, show y ≠ 0 by omega,
+         ̵ ̵show ¬ ̵y ≤ 1 by omega, show y ̲+ ̲1 ̲+ ̲(y ̲+ ̲1) ̲- ̲y = y ̲+ ̲2 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:93:64: warning: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [root, start, oddLast, optMap, ap, apEntry, fromEnd, L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵,̵show 2 < y by omega,
+  ̲  ̲ ̲ ̲ ̲ ̲show 1 < y by omega, show 2 ≠ y by omega, Nat.add_sub_cancel, show y ≠ 0 by omega,
+  ̲  ̲ ̲ ̲ ̲ ̲show ¬̵ ̵y̵¬̲y̲ ≤ 1 by omega, show y̵+̵1̵+̵(̵y̵+̵1̵)̵-̵y̵y̲ ̲+̲ ̲1̲ ̲+̲ ̲(̲y̲ ̲+̲ ̲1̲)̲ ̲-̲ ̲y̲ = y̵+̵2̵y̲ ̲+̲ ̲2̲ by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:94:29: warning: This simp argument is unused:
+  show 1 < y by omega
+
+Hint: Omit it from the simp argument list.
+  simp [root, start, oddLast, optMap, ap, apEntry, fromEnd, List.idxOf_cons,
+         ̵ ̵show 2 < y by omega, show 1̵ ̵<̵ ̵y̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵2 ≠ y by omega, Nat.add_sub_cancel, show y ≠ 0 by omega,
+         ̵ ̵show ¬ ̵y ≤ 1 by omega, show y ̲+ ̲1 ̲+ ̲(y ̲+ ̲1) ̲- ̲y = y ̲+ ̲2 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:94:71: warning: This simp argument is unused:
+  Nat.add_sub_cancel
+
+Hint: Omit it from the simp argument list.
+  simp [root, start, oddLast, optMap, ap, apEntry, fromEnd, List.idxOf_cons,
+         ̵ ̵show 2 < y by omega, show 1 < y by omega, show 2 ≠ y by omega, N̵a̵t̵.̵a̵d̵d̵_̵su̵b̵_̵c̵a̵n̵c̵e̵l̵,̵ ̵s̵how y ≠ 0 by omega,
+         ̵ ̵show ¬ ̵y ≤ 1 by omega, show y ̲+ ̲1 ̲+ ̲(y ̲+ ̲1) ̲- ̲y = y ̲+ ̲2 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:131:61: warning: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [apEntry, longLast, fromEnd, show ¬̵ ̵y̵¬̲y̲ < 1 by o̵m̵e̵g̵a̵,̵ ̵L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵]̵o̲m̲e̲g̲a̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:196:72: warning: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵,̵show y ≠ 0 by omega,
+  ̲  ̲ ̲ ̲show y ≠ 1 by omega, show y ≠ 2 by omega, show 0 < y by omega, show 1 < y by omega,
+  ̲  ̲ ̲ ̲show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:197:27: warning: This simp argument is unused:
+  show y ≠ 1 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+      show y ≠ 0 by omega, show y ≠ 1̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵y̵ ̵≠̵ ̵2 by omega, show 0 < y by omega, show 1 < y by omega,
+  ̲  ̲ ̲ ̲show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:197:48: warning: This simp argument is unused:
+  show y ≠ 2 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+      show y ≠ 0 by omega, show y ≠ 1 by omega, show y̵ ̵≠̵ ̵2̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵s̵h̵o̵w̵ ̵0 < y by omega, show 1 < y by omega,
+  ̲  ̲ ̲ ̲show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:200:72: warning: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵,̵show a ≠ 0 by omega,
+  ̲  ̲ ̲ ̲show y ≠ 0 by omega, show y ≠ 1 by omega, show y ≠ 2 by omega, show 0 < y by omega,
+  ̲  ̲ ̲ ̲show 1 < y by omega, show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:201:48: warning: This simp argument is unused:
+  show y ≠ 1 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+      show a ≠ 0 by omega, show y ≠ 0 by omega, show y ≠ 1̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵y̵ ̵≠̵ ̵2 by omega, show 0 < y by omega,
+  ̲  ̲ ̲ ̲show 1 < y by omega, show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:201:69: warning: This simp argument is unused:
+  show y ≠ 2 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+       ̵ ̵show a ≠ 0 by omega, show y ≠ 0 by omega, show y ≠ 1 by omega, show 0̲ ̲<̲ ̲y ≠̵ ̵2̵ ̵by omega,
+       ̵ ̵show 0̵ ̵<̵ ̵y̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵1 < y by omega, show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LogicUnity/Lanes/AstraA/Relocation.lean:293:43: error: No goals to be solved
+LogicUnity/Lanes/AstraA/Relocation.lean:294:63: error: No goals to be solved
+LogicUnity/Lanes/AstraA/Relocation.lean:302:33: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 3
+where
+ b := ↑(List.length (base ++ X))
+LogicUnity/Lanes/AstraA/Relocation.lean:302:33: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 3
+  b ≥ 3
+  b + c ≥ 0
+where
+ b := ↑(List.length (base ++ X))
+ c := ↑a
+'LogicUnity.Lanes.AstraA.Relocation.relocation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

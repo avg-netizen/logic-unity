@@ -1,0 +1,172 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+ℹ [2973/2991] Replayed LogicUnity.TrackA.ForestRank
+info: LogicUnity/TrackA/ForestRank.lean:175:0: 'LogicUnity.TrackA.theorem_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/ForestRank.lean:176:0: 'LogicUnity.TrackA.hasRank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2974/2991] Replayed LogicUnity.TrackA.RawBLP
+info: LogicUnity/TrackA/RawBLP.lean:528:0: 'LogicUnity.TrackA.Raw.raw_theorem_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawBLP.lean:529:0: 'LogicUnity.TrackA.Raw.raw_rank_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2977/2991] Replayed LogicUnity.TrackA.UnitForest
+info: LogicUnity/TrackA/UnitForest.lean:392:0: 'LogicUnity.TrackA.theorem_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/UnitForest.lean:393:0: 'LogicUnity.TrackA.hasRankU_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/UnitForest.lean:394:0: 'LogicUnity.TrackA.rank_pEp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2978/2991] Replayed LogicUnity.TrackA.UnitBound
+info: LogicUnity/TrackA/UnitBound.lean:118:0: 'LogicUnity.TrackA.rank_lt_phi20' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2979/2991] Replayed LogicUnity.TrackA.UnitRange
+info: LogicUnity/TrackA/UnitRange.lean:199:0: 'LogicUnity.TrackA.target_J_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/UnitRange.lean:200:0: 'LogicUnity.TrackA.rank_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2980/2991] Replayed LogicUnity.TrackA.Phi20Limit
+info: LogicUnity/TrackA/Phi20Limit.lean:200:0: 'LogicUnity.TrackA.J_zero_of_omega_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/Phi20Limit.lean:201:0: 'LogicUnity.TrackA.phi20_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2981/2991] Replayed LogicUnity.TrackA.PairLimit
+info: LogicUnity/TrackA/PairLimit.lean:307:0: 'LogicUnity.TrackA.gseq_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:308:0: 'LogicUnity.TrackA.pl_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:309:0: 'LogicUnity.TrackA.iSup_pl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:310:0: 'LogicUnity.TrackA.Hier_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:311:0: 'LogicUnity.TrackA.ladder_level2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:312:0: 'LogicUnity.TrackA.diag_veblen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2982/2991] Replayed LogicUnity.TrackA.LevelTwo
+info: LogicUnity/TrackA/LevelTwo.lean:400:0: 'LogicUnity.TrackA.t2_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/LevelTwo.lean:401:0: 'LogicUnity.TrackA.t2_phi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/LevelTwo.lean:402:0: 'LogicUnity.TrackA.t2_psi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/LevelTwo.lean:403:0: 'LogicUnity.TrackA.t2_psiW' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2983/2991] Replayed LogicUnity.TrackA.TransferLimit
+info: LogicUnity/TrackA/TransferLimit.lean:123:0: 'LogicUnity.TrackA.iSup_useq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferLimit.lean:124:0: 'LogicUnity.TrackA.sigma3_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2984/2991] Replayed LogicUnity.TrackA.RankTwo
+info: LogicUnity/TrackA/RankTwo.lean:668:0: 'LogicUnity.TrackA.theorem_J2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankTwo.lean:669:0: 'LogicUnity.TrackA.hasRankU2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankTwo.lean:670:0: 'LogicUnity.TrackA.rank2_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2985/2991] Replayed LogicUnity.TrackA.RankOp
+info: LogicUnity/TrackA/RankOp.lean:632:0: 'LogicUnity.TrackA.theorem_J3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankOp.lean:633:0: 'LogicUnity.TrackA.hasRankU3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankOp.lean:634:0: 'LogicUnity.TrackA.rank_theta2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2986/2991] Replayed LogicUnity.TrackA.TransferValues
+info: LogicUnity/TrackA/TransferValues.lean:377:0: 'LogicUnity.TrackA.S_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferValues.lean:378:0: 'LogicUnity.TrackA.rank_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferValues.lean:379:0: 'LogicUnity.TrackA.rank_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferValues.lean:380:0: 'LogicUnity.TrackA.transfer_ranks_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2987/2991] Replayed LogicUnity.TrackA.TransferBound
+info: LogicUnity/TrackA/TransferBound.lean:201:0: 'LogicUnity.TrackA.t3_lt_phiOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferBound.lean:202:0: 'LogicUnity.TrackA.rank3_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2988/2991] Replayed LogicUnity.TrackA.TransferRange
+info: LogicUnity/TrackA/TransferRange.lean:198:0: 'LogicUnity.TrackA.rank3_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferRange.lean:199:0: 'LogicUnity.TrackA.rank3_range_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2989/2991] Replayed LogicUnity.TrackA.RawTransfer
+info: LogicUnity/TrackA/RawTransfer.lean:695:0: 'LogicUnity.TrackA.Raw.E_pat3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawTransfer.lean:696:0: 'LogicUnity.TrackA.Raw.case_pat3_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawTransfer.lean:697:0: 'LogicUnity.TrackA.Raw.copied_pat3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2990/2991] Replayed LogicUnity.TrackA.RawRank3
+info: LogicUnity/TrackA/RawRank3.lean:423:0: 'LogicUnity.TrackA.Raw.M_pat3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank3.lean:424:0: 'LogicUnity.TrackA.Raw.raw_theorem_J3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank3.lean:425:0: 'LogicUnity.TrackA.Raw.raw_rank3_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank3.lean:426:0: 'LogicUnity.TrackA.Raw.raw_rank_pEp' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2991/2991] Built LogicUnity.Lanes.AstraA.Relocation (3.0s)
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:93:18: This simp argument is unused:
+  start
+
+Hint: Omit it from the simp argument list.
+  simp [root, s̵t̵a̵r̵t̵,̵ ̵oddLast, optMap, ap, apEntry, fromEnd, List.idxOf_cons,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵show 2 < y by omega,
+  ̲  ̲ ̲ ̲ ̲ ̲show 1 < y by omega, show 2 ≠ y by omega, Nat.add_sub_cancel, show y ≠ 0 by omega,
+         ̵ ̵show ¬ ̵y ≤ 1 by omega, show y ̲+ ̲1 ̲+ ̲(y ̲+ ̲1) ̲- ̲y = y ̲+ ̲2 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:93:64: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [root, start, oddLast, optMap, ap, apEntry, fromEnd, L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵,̵show 2 < y by omega,
+  ̲  ̲ ̲ ̲ ̲ ̲show 1 < y by omega, show 2 ≠ y by omega, Nat.add_sub_cancel, show y ≠ 0 by omega,
+  ̲  ̲ ̲ ̲ ̲ ̲show ¬̵ ̵y̵¬̲y̲ ≤ 1 by omega, show y̵+̵1̵+̵(̵y̵+̵1̵)̵-̵y̵y̲ ̲+̲ ̲1̲ ̲+̲ ̲(̲y̲ ̲+̲ ̲1̲)̲ ̲-̲ ̲y̲ = y̵+̵2̵y̲ ̲+̲ ̲2̲ by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:94:29: This simp argument is unused:
+  show 1 < y by omega
+
+Hint: Omit it from the simp argument list.
+  simp [root, start, oddLast, optMap, ap, apEntry, fromEnd, List.idxOf_cons,
+         ̵ ̵show 2 < y by omega, show 1̵ ̵<̵ ̵y̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵2 ≠ y by omega, Nat.add_sub_cancel, show y ≠ 0 by omega,
+         ̵ ̵show ¬ ̵y ≤ 1 by omega, show y ̲+ ̲1 ̲+ ̲(y ̲+ ̲1) ̲- ̲y = y ̲+ ̲2 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:94:71: This simp argument is unused:
+  Nat.add_sub_cancel
+
+Hint: Omit it from the simp argument list.
+  simp [root, start, oddLast, optMap, ap, apEntry, fromEnd, List.idxOf_cons,
+         ̵ ̵show 2 < y by omega, show 1 < y by omega, show 2 ≠ y by omega, N̵a̵t̵.̵a̵d̵d̵_̵su̵b̵_̵c̵a̵n̵c̵e̵l̵,̵ ̵s̵how y ≠ 0 by omega,
+         ̵ ̵show ¬ ̵y ≤ 1 by omega, show y ̲+ ̲1 ̲+ ̲(y ̲+ ̲1) ̲- ̲y = y ̲+ ̲2 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:131:61: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [apEntry, longLast, fromEnd, show ¬̵ ̵y̵¬̲y̲ < 1 by o̵m̵e̵g̵a̵,̵ ̵L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵]̵o̲m̲e̲g̲a̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:196:72: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵,̵show y ≠ 0 by omega,
+  ̲  ̲ ̲ ̲show y ≠ 1 by omega, show y ≠ 2 by omega, show 0 < y by omega, show 1 < y by omega,
+  ̲  ̲ ̲ ̲show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:197:27: This simp argument is unused:
+  show y ≠ 1 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+      show y ≠ 0 by omega, show y ≠ 1̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵y̵ ̵≠̵ ̵2 by omega, show 0 < y by omega, show 1 < y by omega,
+  ̲  ̲ ̲ ̲show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:197:48: This simp argument is unused:
+  show y ≠ 2 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+      show y ≠ 0 by omega, show y ≠ 1 by omega, show y̵ ̵≠̵ ̵2̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵s̵h̵o̵w̵ ̵0 < y by omega, show 1 < y by omega,
+  ̲  ̲ ̲ ̲show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:200:72: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵,̵show a ≠ 0 by omega,
+  ̲  ̲ ̲ ̲show y ≠ 0 by omega, show y ≠ 1 by omega, show y ≠ 2 by omega, show 0 < y by omega,
+  ̲  ̲ ̲ ̲show 1 < y by omega, show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:201:48: This simp argument is unused:
+  show y ≠ 1 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+      show a ≠ 0 by omega, show y ≠ 0 by omega, show y ≠ 1̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵y̵ ̵≠̵ ̵2 by omega, show 0 < y by omega,
+  ̲  ̲ ̲ ̲show 1 < y by omega, show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LogicUnity/Lanes/AstraA/Relocation.lean:201:69: This simp argument is unused:
+  show y ≠ 2 by omega
+
+Hint: Omit it from the simp argument list.
+  simp [child, shift, nodeRow, restore, ap, apEntry, fromEnd, optMap, List.idxOf_cons,
+       ̵ ̵show a ≠ 0 by omega, show y ≠ 0 by omega, show y ≠ 1 by omega, show 0̲ ̲<̲ ̲y ≠̵ ̵2̵ ̵by omega,
+       ̵ ̵show 0̵ ̵<̵ ̵y̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵1 < y by omega, show 2 < y by omega, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: LogicUnity/Lanes/AstraA/Relocation.lean:307:0: 'LogicUnity.Lanes.AstraA.Relocation.relocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2991 jobs).

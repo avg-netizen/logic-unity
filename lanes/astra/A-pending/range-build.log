@@ -1,0 +1,130 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+ℹ [2975/3009] Replayed LogicUnity.TrackA.UnitForest
+info: LogicUnity/TrackA/UnitForest.lean:392:0: 'LogicUnity.TrackA.theorem_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/UnitForest.lean:393:0: 'LogicUnity.TrackA.hasRankU_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/UnitForest.lean:394:0: 'LogicUnity.TrackA.rank_pEp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2976/3009] Replayed LogicUnity.TrackA.UnitBound
+info: LogicUnity/TrackA/UnitBound.lean:118:0: 'LogicUnity.TrackA.rank_lt_phi20' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2977/3009] Replayed LogicUnity.TrackA.UnitRange
+info: LogicUnity/TrackA/UnitRange.lean:199:0: 'LogicUnity.TrackA.target_J_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/UnitRange.lean:200:0: 'LogicUnity.TrackA.rank_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2978/3009] Replayed LogicUnity.TrackA.Phi20Limit
+info: LogicUnity/TrackA/Phi20Limit.lean:200:0: 'LogicUnity.TrackA.J_zero_of_omega_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/Phi20Limit.lean:201:0: 'LogicUnity.TrackA.phi20_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2979/3009] Replayed LogicUnity.TrackA.PairLimit
+info: LogicUnity/TrackA/PairLimit.lean:307:0: 'LogicUnity.TrackA.gseq_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:308:0: 'LogicUnity.TrackA.pl_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:309:0: 'LogicUnity.TrackA.iSup_pl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:310:0: 'LogicUnity.TrackA.Hier_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:311:0: 'LogicUnity.TrackA.ladder_level2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/PairLimit.lean:312:0: 'LogicUnity.TrackA.diag_veblen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2980/3009] Replayed LogicUnity.TrackA.LevelTwo
+info: LogicUnity/TrackA/LevelTwo.lean:400:0: 'LogicUnity.TrackA.t2_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/LevelTwo.lean:401:0: 'LogicUnity.TrackA.t2_phi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/LevelTwo.lean:402:0: 'LogicUnity.TrackA.t2_psi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/LevelTwo.lean:403:0: 'LogicUnity.TrackA.t2_psiW' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2981/3009] Replayed LogicUnity.TrackA.TransferLimit
+info: LogicUnity/TrackA/TransferLimit.lean:123:0: 'LogicUnity.TrackA.iSup_useq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferLimit.lean:124:0: 'LogicUnity.TrackA.sigma3_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2982/3009] Replayed LogicUnity.TrackA.RankTwo
+info: LogicUnity/TrackA/RankTwo.lean:668:0: 'LogicUnity.TrackA.theorem_J2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankTwo.lean:669:0: 'LogicUnity.TrackA.hasRankU2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankTwo.lean:670:0: 'LogicUnity.TrackA.rank2_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2983/3009] Replayed LogicUnity.TrackA.RankOp
+info: LogicUnity/TrackA/RankOp.lean:632:0: 'LogicUnity.TrackA.theorem_J3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankOp.lean:633:0: 'LogicUnity.TrackA.hasRankU3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankOp.lean:634:0: 'LogicUnity.TrackA.rank_theta2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2984/3009] Replayed LogicUnity.TrackA.TransferValues
+info: LogicUnity/TrackA/TransferValues.lean:377:0: 'LogicUnity.TrackA.S_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferValues.lean:378:0: 'LogicUnity.TrackA.rank_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferValues.lean:379:0: 'LogicUnity.TrackA.rank_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferValues.lean:380:0: 'LogicUnity.TrackA.transfer_ranks_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2985/3009] Replayed LogicUnity.TrackA.TransferBound
+info: LogicUnity/TrackA/TransferBound.lean:201:0: 'LogicUnity.TrackA.t3_lt_phiOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferBound.lean:202:0: 'LogicUnity.TrackA.rank3_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2986/3009] Replayed LogicUnity.TrackA.TransferRange
+info: LogicUnity/TrackA/TransferRange.lean:198:0: 'LogicUnity.TrackA.rank3_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/TransferRange.lean:199:0: 'LogicUnity.TrackA.rank3_range_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2987/3009] Replayed LogicUnity.TrackA.MarkerHier
+info: LogicUnity/TrackA/MarkerHier.lean:475:0: 'LogicUnity.TrackA.DD_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/MarkerHier.lean:476:0: 'LogicUnity.TrackA.value_omega_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/MarkerHier.lean:477:0: 'LogicUnity.TrackA.DD_lt_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/MarkerHier.lean:478:0: 'LogicUnity.TrackA.iSup_pendSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2989/3009] Replayed LogicUnity.TrackA.RankFive
+info: LogicUnity/TrackA/RankFive.lean:764:0: 'LogicUnity.TrackA.theorem_J5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankFive.lean:765:0: 'LogicUnity.TrackA.hasRankU5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2990/3009] Replayed LogicUnity.TrackA.RankFour
+info: LogicUnity/TrackA/RankFour.lean:712:0: 'LogicUnity.TrackA.theorem_J4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RankFour.lean:713:0: 'LogicUnity.TrackA.hasRankU4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2991/3009] Replayed LogicUnity.TrackA.MarkerValues
+info: LogicUnity/TrackA/MarkerValues.lean:135:0: 'LogicUnity.TrackA.rank_omegaSucc4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/MarkerValues.lean:136:0: 'LogicUnity.TrackA.tower_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2992/3009] Replayed LogicUnity.TrackA.MarkerBound
+info: LogicUnity/TrackA/MarkerBound.lean:253:0: 'LogicUnity.TrackA.t4_lt_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/MarkerBound.lean:254:0: 'LogicUnity.TrackA.rank4_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2993/3009] Replayed LogicUnity.TrackA.MarkerRange
+info: LogicUnity/TrackA/MarkerRange.lean:271:0: 'LogicUnity.TrackA.wf_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/MarkerRange.lean:272:0: 'LogicUnity.TrackA.rank4_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2994/3009] Replayed LogicUnity.TrackA.GammaPattern
+info: LogicUnity/TrackA/GammaPattern.lean:134:0: 'LogicUnity.TrackA.rank_gamma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/GammaPattern.lean:135:0: 'LogicUnity.TrackA.rank_gammaEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2995/3009] Replayed LogicUnity.Lanes.AstraA.Relative
+info: LogicUnity/Lanes/AstraA/Relative.lean:225:0: 'LogicUnity.Lanes.AstraA.Relative.relative_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2996/3009] Replayed LogicUnity.TrackA.ForestRank
+info: LogicUnity/TrackA/ForestRank.lean:175:0: 'LogicUnity.TrackA.theorem_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/ForestRank.lean:176:0: 'LogicUnity.TrackA.hasRank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2997/3009] Replayed LogicUnity.TrackA.RawBLP
+info: LogicUnity/TrackA/RawBLP.lean:528:0: 'LogicUnity.TrackA.Raw.raw_theorem_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawBLP.lean:529:0: 'LogicUnity.TrackA.Raw.raw_rank_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3009] Replayed LogicUnity.TrackA.RawTransfer
+info: LogicUnity/TrackA/RawTransfer.lean:695:0: 'LogicUnity.TrackA.Raw.E_pat3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawTransfer.lean:696:0: 'LogicUnity.TrackA.Raw.case_pat3_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawTransfer.lean:697:0: 'LogicUnity.TrackA.Raw.copied_pat3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3009] Replayed LogicUnity.TrackA.RawRank3
+info: LogicUnity/TrackA/RawRank3.lean:423:0: 'LogicUnity.TrackA.Raw.M_pat3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank3.lean:424:0: 'LogicUnity.TrackA.Raw.raw_theorem_J3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank3.lean:425:0: 'LogicUnity.TrackA.Raw.raw_rank3_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank3.lean:426:0: 'LogicUnity.TrackA.Raw.raw_rank_pEp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3009] Replayed LogicUnity.TrackA.RawMarker
+info: LogicUnity/TrackA/RawMarker.lean:542:0: 'LogicUnity.TrackA.Raw.E_pat5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawMarker.lean:543:0: 'LogicUnity.TrackA.Raw.case_pat5_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3009] Replayed LogicUnity.TrackA.RawMarkerM
+info: LogicUnity/TrackA/RawMarkerM.lean:634:0: 'LogicUnity.TrackA.Raw.M_pat5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawMarkerM.lean:635:0: 'LogicUnity.TrackA.Raw.case_pat5_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3009] Replayed LogicUnity.TrackA.OmegaPattern
+info: LogicUnity/TrackA/OmegaPattern.lean:128:0: 'LogicUnity.TrackA.sigmaOmega_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/OmegaPattern.lean:129:0: 'LogicUnity.TrackA.thetaOmega_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/OmegaPattern.lean:130:0: 'LogicUnity.TrackA.sigmaOneOmega_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3009] Replayed LogicUnity.TrackA.RawOmega
+info: LogicUnity/TrackA/RawOmega.lean:164:0: 'LogicUnity.TrackA.Raw.raw_rank_sigma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawOmega.lean:165:0: 'LogicUnity.TrackA.Raw.raw_rank_sigmaOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3004/3009] Replayed LogicUnity.TrackA.RawRank5
+info: LogicUnity/TrackA/RawRank5.lean:333:0: 'LogicUnity.TrackA.Raw.raw_rank5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank5.lean:334:0: 'LogicUnity.TrackA.Raw.raw_rank4_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackA/RawRank5.lean:335:0: 'LogicUnity.TrackA.Raw.raw_rank_gamma0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3005/3009] Replayed LogicUnity.Lanes.AstraA.Pending
+info: LogicUnity/Lanes/AstraA/Pending.lean:136:0: 'LogicUnity.Lanes.AstraA.push_calibrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraA/Pending.lean:137:0: 'LogicUnity.Lanes.AstraA.raw_rank_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3006/3009] Replayed LogicUnity.Lanes.AstraA.Sibling
+info: LogicUnity/Lanes/AstraA/Sibling.lean:125:0: 'LogicUnity.Lanes.AstraA.raw_rank_sibling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraA/Sibling.lean:126:0: 'LogicUnity.Lanes.AstraA.sibling_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraA/Sibling.lean:127:0: 'LogicUnity.Lanes.AstraA.gamma_one_lt_sibling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraA/Sibling.lean:128:0: 'LogicUnity.Lanes.AstraA.raw_rank_gamma_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3007/3009] Replayed LogicUnity.Lanes.AstraA.Boundary
+info: LogicUnity/Lanes/AstraA/Boundary.lean:68:0: 'LogicUnity.Lanes.AstraA.sibling_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraA/Boundary.lean:69:0: 'LogicUnity.Lanes.AstraA.raw_rank_twoCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraA/Boundary.lean:70:0: 'LogicUnity.Lanes.AstraA.child_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3008/3009] Replayed LogicUnity.Lanes.AstraA.U5Bound
+info: LogicUnity/Lanes/AstraA/U5Bound.lean:128:0: 'LogicUnity.Lanes.AstraA.u5_raw_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraA/U5Bound.lean:129:0: 'LogicUnity.Lanes.AstraA.u5_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3009/3009] Built LogicUnity.Lanes.AstraA.U5Range (2.5s)
+info: LogicUnity/Lanes/AstraA/U5Range.lean:210:0: 'LogicUnity.Lanes.AstraA.Range.u5_raw_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3009 jobs).

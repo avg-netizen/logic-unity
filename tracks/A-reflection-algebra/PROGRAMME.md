@@ -205,11 +205,13 @@ Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.
 be the rank on terms — [notes/A-R22.md](notes/A-R22.md); the families Θ, Σ at every level —
 [notes/A-R23.md](notes/A-R23.md).)
 
-1. **Beyond Γ₀** (A-R33: ranks from the literal rows through Γ₀,
-   [notes/A-R33.md](notes/A-R33.md)): pending copies in other positions (the hierarchy
-   is no longer additive — 24,640 patterns outside the class; lane
-   `lanes/astra/A-pending`); Qi's p_BO and p_init; a proof of the relocation rule
-   LU-A-E6 for every forest.
+1. **Beyond Λ** (A-R34, [notes/A-R34.md](notes/A-R34.md): `U5` has ranks exactly below
+   Λ; a leaf after the pending copy gives Λ; relocation rule proved for every forest;
+   p_BO, p_init proved outside the grammar): a rank theorem for scoped terms
+   (LU-A-D21) — K with children, several K under one marker (LU-A-C12), outer
+   references in general; the ordinal of N(0) N(3) C(3,4) T(3,4,5) K(3,4,5,6) N(7);
+   a calculus for first rows of the shape (0,1,2,3,4,5)/2 (p_BO). The scalar valuation
+   of `level4.py` must not be used for K rows outside `U5` (A-R34 §3).
 2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).

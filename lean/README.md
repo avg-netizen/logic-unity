@@ -486,3 +486,26 @@ imported by `LogicUnity.lean`.
 | `Tri3.lean` | the marker-row route (partial) |
 
 Not formalized: real dimension 3 in the region s < 0, d < 0.
+
+## Track A status (round A-R34, 2026-12-10): pending copies up to Λ
+
+`Lanes/AstraA/` (written by the lane `lanes/astra/A-pending`, reviewed and imported):
+
+| File | Main statements |
+|---|---|
+| `Relative.lean` | `relative_main`: the induction of `MarkerHier.DD_main` over an arbitrary calibrated base (f, g) |
+| `Pending.lean` | `push`, `diagonal`, `Calibrates`, `push_calibrates`; `scale n` = f_n, `action n` = g_n, `calibrates`; `markers`, `op_markers`, `raw_rank_rung` |
+| `Sibling.lean` | `siblingOrdinal` = Λ, `sibling_formula`; `E_sibling`, `raw_rank_sibling`; `gamma_one_lt_sibling`; `raw_rank_gamma_nat` |
+| `Boundary.lean` | `sibling_least`; `raw_rank_twoCopies`; `child_lower` |
+| `Tail.lean`, `TailRange.lean`, `Saturation.lean` | `E_tail`, `TailTerm.rank_iff`, `tail_raw_range` (ranks exactly ≤ Λ), `raw_tail_exact` |
+| `LimitAction.lean` | `limitAction_next`, `limitAction_step`, `lambda_zero` |
+| `Seven.lean` | `raw_rank_seven`: N(0) N(3) N(3) N(0) C(2,6) has rank Λ |
+| `U5Bound.lean`, `U5Range.lean` | `u5_raw_range`: `(∃ x, Top5 x ∧ HasRankRaw (pat5 x) α) ↔ α < Λ` |
+| `ForestSuffix.lean` | `raw_forest_suffix`, `raw_beyond_sibling` |
+| `Outer.lean`, `OuterValue.lean` | `copied_outer`, `rank_after_outer`, `rank_outer_leaves` |
+| `Relocation.lean` | `relocation`: the relocation rule LU-A-E6 for every non-empty forest |
+| `Named.lean` | `excluded`, `named_cases`, `E_bo`, `excluded_E_bo` |
+| `CopyChild.lean` | `iter_heads`, `E_child`, `M_flat`, `rank_flat_iff` |
+
+Not formalized: a rank theorem for pending copies with children or several under one
+marker; any rank for p_BO or p_init; a three-place Veblen function.
