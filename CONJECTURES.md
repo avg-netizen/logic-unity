@@ -1117,6 +1117,9 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T35** — KERNEL-CHECKED, 2026-12-10 (C-R19 §10; Opus lane `lanes/opus/C-row0b`).
+`tt2_dim2` (LU-C-row0-tt2 in dimension 2, stronger form), `tR_t2_row0_dim2`.
+
 **LU-C-T34** — KERNEL-CHECKED, 2026-12-10 (C-R19 §9; Opus lane `lanes/opus/C-digitentry`).
 Entry inequalities from digit edges only (`entry_mul_digit`, `kindC_entry_zero`,
 `kindA_entry_zero`, every dimension); dimension-3 kind (A)/(C) cells at state 2 reduced to

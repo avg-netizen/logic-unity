@@ -245,3 +245,4 @@ import LogicUnity.Lanes.OpusA9.CleanInstances
 import LogicUnity.Lanes.OpusA9.Carry
 import LogicUnity.Lanes.OpusC10.DigitEntry
 import LogicUnity.Lanes.OpusC10.Path
+import LogicUnity.Lanes.OpusC9.TT2Dim2
