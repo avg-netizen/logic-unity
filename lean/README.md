@@ -630,3 +630,4 @@ about 5 minutes of kernel checking): `Moments4.no_strict_of_bitDegree4`,
 `TrackA/ReflectSucc.lean`: `omega_pow_omega_le_of_reach_succ`.
 `Lanes/AstraA5/` (Astra lane `lanes/astra/A-mixed`, reviewed and imported): `raw_translated`, `raw_omega_squared`, `raw_omega_plus_one`, `raw_omega_then_a`, `raw_second`, `second_least`, base hierarchy `Levels.lean`.
 `Lanes/OpusC3/` (Opus lane `lanes/opus/C-kindAC`, reviewed and imported): `gap_identity`, `kindC_dim2_dead`, `kindA_dim2_dead`, `live_unequal_is_kindB_dim2`, `restrict3_eval`, `kindAC_not_alone`, `live_unequal_alone_is_kindB`, `triangular_dim4_residual`.
+`Lanes/AstraC5/` (Astra lane `lanes/astra/C-degree5`, reviewed and imported; ~10 minutes of kernel checking): `no_strict_of_bitDegree5`, `triangular_equal_binary_diagonal` (d ≤ 5). `TrackC/ProofsGraded5.lean`: `graded_no_strict6`, `triangular_dim5_dead_unequal`.

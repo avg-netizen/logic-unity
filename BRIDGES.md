@@ -540,3 +540,10 @@ with indecomposables: a high summand of exponent e ↦ a transfer row with its p
 and e leaves; rank ternary τ x 0 over a transfinite base hierarchy, kernel-checked; the
 oracle's ϑ-terms match on 523 canonical inputs. The second gadget (reading ϑ(Ω³)) has nine
 rows. Both sides now reach ϑ(Ω³) with patterns of matching size (six nodes, nine rows).
+
+**B2-adjacent, addendum 2026-12-10 (C-R18).** Degree 5 has a moment certificate, and its
+minimum length is exactly 13 (lengths 3, 6, 8, 10, 13 for degrees 1–5): below 13 an
+explicit polynomial of degree ≤ 5 in the bits strictly decreases along every same-length
+Collatz return. So "Collatz returns are not low-degree in the bits" holds at degree 5
+only from 14-bit numbers on; the shortest scale at which orbits look degree-D-random grows
+faster than 2D.

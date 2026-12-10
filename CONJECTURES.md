@@ -1046,6 +1046,20 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T27** — KERNEL-CHECKED, 2026-12-10 (C-R18 §3). `graded_no_strict6` (any dimension,
+grading with six levels ⇒ no strict rule); `triangular_dim5_dead_unequal`.
+
+**LU-C-E3** — PROVED by exact computation, 2026-12-10 (C-R18 §2; lane). The minimum length
+of a degree-5 moment certificate is 13: for each k ≤ 12 an explicit degree-≤5 polynomial
+strictly decreases along every same-length return (`verify_dual.py`). The pattern 2D + 2
+is REFUTED at D = 5.
+
+**LU-C-T26** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R18; Astra lane
+`lanes/astra/C-degree5`, reviewed). `Lanes.AstraC5.no_strict_of_bitDegree5`: any
+interpretation of any dimension with bit degree ≤ 5 has no strict rule (2,692 weighted
+derivations between 14-bit numbers, 87,431 rewrite steps); triangular with equal binary
+diagonals, dimension ≤ 5.
+
 **LU-C-T25** — KERNEL-CHECKED, 2026-12-10 (C-R17 §11; Opus lane `lanes/opus/C-kindAC`,
 reviewed). Kinds (A), (C) are dead in dimension 2 (`kindA_dim2_dead`, `kindC_dim2_dead`);
 in every dimension a live kind-(A)/(C) state has a live companion (`kindAC_not_alone`);
@@ -1089,8 +1103,8 @@ markers ⇒ no strict rule (LU-C-T20 + the lane's reduction `no_strict_of_dead_u
 reviewed). `Lanes.OpusC.unequal_diag_cases`: the three kinds of unequal-diagonal states;
 `no_strict_of_dead_unequal'`: dead ones can be removed in the same dimension.
 
-**LU-C-C3** — CONJECTURE, 2026-12-10 (C-R17). For every D a moment certificate of
-degree D exists at some length. EXECUTED for D ≤ 4 at lengths 3, 6, 8, 10 (infeasible
+**LU-C-C3** — CONJECTURE, 2026-12-10 (C-R17; status C-R18: degree 5 settled, minimum
+length 13). For every D a moment certificate of degree D exists at some length. EXECUTED for D ≤ 4 at lengths 3, 6, 8, 10 (infeasible
 below); degree 5: not found at lengths 11, 12 (interior point reports infeasibility at
 12 — numerical), nominated at length 13 by interior point (support 2,380 pairs; exact
 weights not recovered). Would settle upper
