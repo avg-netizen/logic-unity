@@ -398,3 +398,9 @@ longer nodes + 2. Beyond ω the reflection side gives φ(ω+1,0), φ(ω·2,0), �
 φ(ω³,0) for the next shapes (oracle), while the application side is only known to exceed
 φ(ω,0) there, and the proposed valuation predicts φ(ω,ω) at the first successor of a
 limit (LU-A-C9). That one rank decides whether the dictionary is shape-for-shape.
+
+**B5, addendum 2026-12-10 (A-R26).** At level one the bridge is now one kernel-checked
+statement from Qi's integer rows to Σ₁-elementarity (`bridge_level1_raw`): for every
+ordered forest G, the rank of its pattern under Qi's literal operations (ap, Copied, E,
+Definition 4.10) is G.weight, and σ + P(G.weight) is exactly what a realization of G
+above σ needs. No hand-proved step is left between the two sides below ε₀.

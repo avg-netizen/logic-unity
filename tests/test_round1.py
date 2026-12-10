@@ -860,3 +860,11 @@ def test_relocation_and_omega_patterns():
     assert all(R.marker_kid_facts().values())
     for rec in R.beyond_facts().values():
         assert all(rec.values())
+
+
+# ---- Round 26, Track A -----------------------------------------------------------------
+def test_lean_vectors_file_is_current():
+    import lean_vectors as LV
+    text, n = LV.render()
+    assert n == 61
+    assert open(LV.OUT).read() == text

@@ -175,6 +175,19 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K16** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R26). *Lemma M,
+rules 1–2, and Theorem O from Qi's literal rows* (`TrackA/RawBLP.lean`, `RawBridge.lean`).
+`case_node`, `E_pat` (the raw E on the pattern of a forest is the forest operation),
+`raw_theorem_O`, `raw_rank_forest` (`HasRankRaw (pat x) α ↔ α = x.o`),
+`hasRankRaw_unique` (all raw patterns), `bridge_level1_raw`. The level-one bridge no
+longer rests on a hand-proved link.
+
+**LU-A-D14** — DEFINITION, 2026-12-10 (A-R26). *Qi's raw calculus in Lean*: `Raw.Pat`,
+`ap`, `copied`, `kind`, `case`, `E`, `comp`, `fullcomp`, `M`, `HasRankRaw` (his
+Definitions 2.10–2.24, 4.10). KERNEL-CHECKED instances (`RawBLPVectors.lean`, 61
+statements by `decide`): the paper's worked examples and `blp.py` on 51 patterns along
+the derivations of the named patterns.
+
 **LU-A-T13** — PROVED on terms + EXECUTED links, 2026-12-10 (A-R25). *Three patterns of
 rank φ(ω,0)*: Σ_ω = N(0) N(3) N(0) C(2,5) (six rows), N(0) N(0) N(4) N(0) C(2,6),
 Θ_ω = N(0) N(3) C(3,4) T(3,4,5) N(6). Their end patterns end in a limit row under a
@@ -406,6 +419,9 @@ forests), and so no statement about Laver tables.
 forests, unique); `rank_pEp` (LU-A-T6: p_ep has rank ε₀); `rank_lt_phi20` (ranks of unit
 forests are below `veblen 2 0`). Open Lean target: `Target_J_surjective`. Not formalized:
 Lemma M, Theorem R.
+Status 2026-12-10 (A-R26): for forest patterns the link is now inside Lean (LU-A-K16:
+Lemma M rules 1–2, `bridge_level1_raw`). Still outside: rule 3 and Theorem R (under
+Theorem J), Lemmas M′, M″ (under the level-two and transfer-row theorems).
 
 **LU-A-D7** — DEFINITION, 2026-12-09 (A-R09). *Unit forests.*
 Forests whose nodes carry children and units; a unit is a continuation row C(x, y) at a

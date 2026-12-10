@@ -350,3 +350,20 @@ Not in Lean: that the rules on terms are Qi's operations on patterns (executed).
 Not in Lean: that these terms are the terms of the fundamental sequences (executed,
 `code/relocate.py`), and the patterns of limit type themselves (a limit row under a
 transfer row is outside `U3`).
+
+## Track A status (round A-R26, 2026-12-10): Qi's raw row operations
+
+`TrackA/RawBLP.lean` (namespace `LogicUnity.TrackA.Raw`), `RawBLPVectors.lean`
+(generated: `python tracks/A-reflection-algebra/code/lean_vectors.py`), `RawBridge.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `Pat`, `ap`, `copied`, `kind`, `case`, `E`, `comp`, `fullcomp`, `M` | Qi's Definitions 2.10–2.24 on lists of integer rows |
+| `HasRankRaw`, `hasRankRaw_unique` | his rank (Definition 4.10) as a relation; it is functional |
+| `RawBLPVectors` | 61 `decide` statements: the paper's worked examples; `blp.py` on 51 patterns; `pat` on 23 forests |
+| `pat`, `case_node`, `E_pat` | Lemma M, rules 1–2: on forest patterns the raw operations are the forest operations |
+| `raw_theorem_O`, `raw_rank_forest` | `HasRankRaw (pat x) α ↔ α = x.o` |
+| `raw_rank_ofUp`, `bridge_level1_raw` | the level-one bridge with the rank on literal rows |
+
+Not formalized: rule 3 of Lemma M and Theorem R (under `theorem_J`); Lemmas M′, M″
+(under `theorem_J2`, `theorem_J3`, `rank3_range_top`).
