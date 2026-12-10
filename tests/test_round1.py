@@ -1127,3 +1127,39 @@ def test_degree4_moment_certificate():
     lean = open(os.path.join(ROOT, "lean", "LogicUnity", "TrackC", "ProofsBitMoments4.lean")).read()
     assert "theorem no_strict_of_bitDegree4" in lean and "sorry" not in lean
 
+
+# ---- C0052: hygiene for imported lane files, seven-node oracle record --------------------
+def test_lean_sources_have_no_placeholders():
+    import re
+    base = os.path.join(ROOT, "lean", "LogicUnity")
+    bad = []
+    for dirpath, _, files in os.walk(base):
+        for f in files:
+            if f.endswith(".lean"):
+                text = open(os.path.join(dirpath, f)).read()
+                # strip comments (block and line) before scanning
+                text = re.sub(r"/-.*?-/", "", text, flags=re.S)
+                text = re.sub(r"--.*", "", text)
+                for word in ("sorry", "native_decide", "admit"):
+                    if re.search(r"\b" + word + r"\b", text):
+                        bad.append((f, word))
+                if re.search(r"^\s*axiom\s", text, flags=re.M):
+                    bad.append((f, "axiom"))
+    assert not bad, bad
+
+
+def test_lane_modules_are_imported():
+    imports = open(os.path.join(ROOT, "lean", "LogicUnity.lean")).read()
+    for lane in ("AstraA", "AstraA2", "AstraA3", "AstraC", "AstraC2", "OpusA", "OpusA2", "OpusC", "OpusC2"):
+        d = os.path.join(ROOT, "lean", "LogicUnity", "Lanes", lane)
+        for f in os.listdir(d):
+            if f.endswith(".lean"):
+                assert f"import LogicUnity.Lanes.{lane}.{f[:-5]}" in imports, (lane, f)
+
+
+def test_recorded_single_arc_seven_nodes():
+    import json
+    d = json.load(open(os.path.join(ROOT, "tracks", "A-reflection-algebra", "results", "poral_single_arc_7.json")))
+    key = "distinct verified single-arc patterns (after the tool's simplification)"
+    assert d[key] == 227 and d["equal to the prediction"] == 227 and d["different"] == 0
+
