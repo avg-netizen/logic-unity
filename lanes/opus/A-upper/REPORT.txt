@@ -1,0 +1,128 @@
+Lane OpusA3 / A-upper — report (2026-12-10, ~14:50 CST)
+
+Track A, upper half of the reflection side: first realizations.
+
+== SUMMARY ==
+
+Both targets are PROVED in Lean, from the definition OriginalProblems.Patterns.presents
+(no oracle):
+  (1) ω^ω ≤₁ ω^ω + 1. With the lower bound, ω^ω is the least a > 0 with a ≤₁ a+1.
+      This holds for any allowed with allowed 1 (rows k ≥ 2 may occur in the formulas).
+  (2) ε₀ ≤₁ ε₀·2. With lane OpusA's lower bound, ε₀ is the least a > 0 with a ≤₁ a+a.
+      Assumes rows 0 and 1 only (allowed k → k ≤ 1), e.g. canon (· ≤ 1) true.
+Further, a complete description of ≤₁ (rows 0, 1, additive) from every point below ε₀,
+and the exact reach of every ω^β < φ(ω,0) up to ω^β + ω^β. Reading: a = ω^β ≤₁ ω^β + γ
+iff ω^γ ∣ β, i.e. γ is at most the last Cantor-normal-form exponent of β.
+
+Lean: lean/LogicUnity/Lanes/OpusA3/ (namespace LogicUnity.Lanes.OpusA3, 4 files,
+~1,050 lines): UpperOmegaOmega, UpperPrincipal, UpperBlock, UpperExact.
+Check: cd lean && lake build LogicUnity.Lanes.OpusA3.UpperExact   (builds all four;
+"Build completed successfully"). Each file was also run with `lake env lean`: no errors.
+Every #print axioms prints exactly [propext, Classical.choice, Quot.sound] (24 of 24).
+grep finds no sorry, native_decide or axiom.
+Imports: LogicUnity.Lanes.OpusA.{ReachEps,ReachVeblen} and Proofs.N27.Presents (read-only).
+Nothing outside OpusA3/ and lanes/opus/A-upper/ was written. LogicUnity.lean does not
+import the new files; adding them is the supervisor's call.
+
+== PROVED ==
+
+Notation: hR : presents allowed true R, h1 : allowed 1, hal : ∀ k, allowed k → k ≤ 1.
+Ord = Ordinal.{0}, ε₀ = veblen 1 0, φ(ω,0) = veblen ω 0.
+
+-- UpperOmegaOmega.lean (hR, h1; any allowed)
+* reach_omega_pow_omega_succ : R 1 (ω ^ ω) (ω ^ ω + 1)
+* isLeast_reach_succ : IsLeast {a : Ord | 0 < a ∧ R 1 a (a + 1)} (ω ^ ω)
+* canon_reach_omega_pow_omega_succ :
+    Proofs.N27.canon (· ≤ 1) true 1 (ω ^ ω) (ω ^ ω + 1)
+* omega_pow_omega_le_of_reach_lt : 0 < a → a < c → R 1 a c → ω ^ ω ≤ a
+* not_reach_zero : 0 < c → ¬ R 1 0 c
+* eq_of_reach_small : a < ω ^ ω → R 1 a c → a = c
+* row_iff_eq : 0 < k → allowed k → a ≤ ω^ω → b ≤ ω^ω → (R k a b ↔ a = b)
+* row_le, row_refl, row_one_of_row : R k a b → a ≤ b ; R k a a ; R k ⊆ R 1   (allowed k, k ≥ 1)
+* eval_transfer : a Matrix in scope m has the same truth value under two valuations that
+    agree on the atomic diagram (=, ≤, +, allowed rows) of indices < m.
+    This is the general transfer principle used by every upper-half proof here.
+* shift / shift_le_iff / shift_eq_iff / shift_add_iff / exists_bound / eval_shift
+
+-- UpperPrincipal.lean (hR, h1; any allowed)
+* not_row_principal : 0 < k → allowed k → x < c → IsPrincipal (·+·) c → x < φ(ω,0) → ¬ R k x c
+* reach_succ_of_limit : IsSuccLimit β → ω ^ β < φ(ω,0) → R 1 (ω ^ β) (ω ^ β + 1)
+* limit_exponent_of_reach_succ : 0 < a → R 1 a (a + 1) → ∃ β : Ord, IsSuccLimit β ∧ a = ω ^ β
+    (holds at every height)
+* reach_succ_iff : 0 < a → a < φ(ω,0) →
+    (R 1 a (a + 1) ↔ ∃ β : Ord, IsSuccLimit β ∧ a = ω ^ β)
+* reach_omega_pow_omega_iff (c) : R 1 (ω ^ ω) c ↔ ω ^ ω ≤ c ∧ c ≤ ω ^ ω + 1
+    (so ω^ω does not reach ω^ω+2: the formula ∃x y (x+1 = y ∧ R1 x y) has no witness
+     below ω^ω)
+* gshift_* : the shift a ↦ Q on {a} ∪ [0,Q) preserves =, ≤, + and every allowed row
+
+-- UpperBlock.lean (hR, h1, hal)
+* reach_block (γ) : ∀ β, ω ^ γ ∣ β → β ≠ 0 → ω ^ β < φ(ω,0) → R 1 (ω ^ β) (ω ^ β + γ)
+* reach_epsilon_zero_double : R 1 ε₀ (ε₀ + ε₀)
+* isLeast_reach_double : IsLeast {a : Ord | 0 < a ∧ R 1 a (a + a)} ε₀
+* canon_reach_epsilon_zero_double : Proofs.N27.canon (· ≤ 1) true 1 ε₀ (ε₀ + ε₀)
+* not_reach_block : c principal, 0 < δ < c, c + δ < y → ¬ R 1 (c + δ) y   (any allowed)
+* bmap_le_iff / bmap_eq_iff / bmap_add_iff / bmap_row_iff / exists_data / exists_mid
+
+-- UpperExact.lean
+* dvd_of_reach (hR, h1, any allowed) : γ ≠ 0 → γ ≤ ω^β → R 1 (ω^β) (ω^β + γ) → ω^γ ∣ β
+* reach_iff_dvd (hR,h1,hal) : β ≠ 0 → ω^β < φ(ω,0) → γ ≠ 0 → γ ≤ ω^β →
+    (R 1 (ω^β) (ω^β + γ) ↔ ω^γ ∣ β)
+* canon_reach_iff_dvd : the same statement for canon (· ≤ 1) true
+* reach_iff_dvd_below_eps (hR,h1,hal) : β ≠ 0 → ω^β < ε₀ → γ ≠ 0 →
+    (R 1 (ω^β) (ω^β + γ) ↔ ω^γ ∣ β)
+* reach_below_eps (hR,h1,hal) : a < ε₀ →
+    (R 1 a c ↔ a = c ∨ ∃ β γ : Ord, β ≠ 0 ∧ γ ≠ 0 ∧ a = ω^β ∧ c = ω^β + γ ∧ ω^γ ∣ β)
+    This is the complete additive ≤₁ from every point below ε₀.
+* reach_epsilon_zero_iff (hR,h1,hal) (c) : R 1 ε₀ c ↔ ε₀ ≤ c ∧ c ≤ ε₀ + ε₀
+    (ε₀ does not reach ε₀·2+1: the formula ∃x y (x+x = y ∧ R1 x y ∧ x ≠ y) has no witness
+     below ε₀, by epsilon_zero_le_of_reach_double)
+
+== HOW THE PROOFS WORK ==
+
+An upper bound a ≤₁ b needs: every witness tuple below b with parameters below a can be
+moved below a. The move must keep the quantifier-free type of the tuple, row-1 atoms
+included. eval_transfer reduces this to the atomic diagram. Three moves are used:
+(i) ω^ω ↦ ω^M (M large, finite), fixing everything below ω^M. Below ω^ω, ≤₁ is equality,
+    so row atoms reduce to =.
+(ii) a ↦ Q for a principal and Q = ω^β' < a. Row atoms are kept because, below φ(ω,0),
+    no point is ≤₁ a principal point above it (lane OpusA's
+    veblen_omega_le_of_reach_principal).
+(iii) block move a + δ ↦ Q + δ (δ < d+1 ≤ Q), fixing [0,Q), by induction on γ. The atoms
+    R1(a, a+δ) and R1(Q, Q+δ) are both true by the induction hypothesis at β and at β'.
+    β' is chosen with ω^d ∣ β' and above all parameters (exists_mid). A block point
+    a+δ, δ > 0, is not principal, so it has no proper ≤₁-successor. Points x < Q have
+    x ≤₁ a+δ ⇒ x ≤₁ a, which is excluded.
+The lower half of the exact reach (dvd_of_reach) is lane OpusA's reach_closure read at
+x = ω^β, plus a Cantor-division argument (dvd_of_closed).
+
+== LIMITS / OBSTRUCTIONS ==
+
+* hal (rows ≤ 1 only) is needed in UpperBlock/UpperExact. With row 2 allowed, the atoms
+  R2(a, a+δ) must match R2(Q, Q+δ), which needs Σ₂ knowledge. Not attempted.
+  Results (1) and reach_succ_iff need no such restriction: there every allowed row k ≥ 1
+  either sits inside R1 and is false, or is reflexive.
+* The ceiling φ(ω,0) comes only from not_row_principal. Above φ(ω,0), points x < c with
+  c principal and x ≤₁ c exist (lower bound only), so moves (ii) and (iii) would also have
+  to carry the R1(x, a) atoms.
+* Reach beyond a·2 (a ≤₁ a·k, least φ(k−1,0); a ≤₁ b, b principal, least φ(ω,0); the Γ₀
+  gadget) needs several blocks at once and the ≤₁ structure among ε-numbers. Not done.
+
+== CONJECTURE ==
+
+C1 (reach of ε-numbers, one level up; this is only an analogy with reach_iff_dvd and has
+    not been tested): for ε_β < φ(2,0) and 0 < γ ≤ ε_β,
+    ε_β ≤₁ ε_β·2 + γ  iff  β ≠ 0 and ω^γ ∣ β.  For β = 0 it is proved (reach_epsilon_zero_iff).
+    Falsifier: R 1 ε₁ (ε₁·2+1), or ¬ R 1 ε_ω (ε_ω·2+1). The oracle can settle either cheaply.
+C2 (general a·k): the least a with a ≤₁ a·(k+1) is φ(k,0) — the lane-OpusA bound is
+    attained. Falsifier: ¬ R 1 (φ(k,0)) (φ(k,0)·(k+1)) for some k ≥ 2.
+    Proved here: k = 1. The method would extend: a multi-block move a·j + δ ↦ Q·j + δ,
+    with induction carrying R1(Q·i+δ, Q·j+δ') — this is the second-level structure.
+
+== FILES ==
+
+lean/LogicUnity/Lanes/OpusA3/UpperOmegaOmega.lean
+lean/LogicUnity/Lanes/OpusA3/UpperPrincipal.lean
+lean/LogicUnity/Lanes/OpusA3/UpperBlock.lean
+lean/LogicUnity/Lanes/OpusA3/UpperExact.lean
+lanes/opus/A-upper/REPORT.txt (this file)

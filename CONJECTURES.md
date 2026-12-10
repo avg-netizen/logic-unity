@@ -192,6 +192,26 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K50** — KERNEL-CHECKED, 2026-12-10 (A-R42 §3). `TrackA.raw_stack d`: one marker
+with d bare pending copies and a closing leaf has rank ω^ω^(Hier (B_d g₀) 1 0);
+`stack_one` (= Γ₀), `stack_two` (= the second gadget).
+
+**LU-A-K49** — KERNEL-CHECKED, 2026-12-10 (A-R42 §2; Opus lane `lanes/opus/A-calibrate`).
+`P_least_common d`: P_{d+2} = B_{d+2}(g₀)(0) is the least common fixed point of the
+iterates (Sd d)^[n](ω^·); `P3_least_common`, `second_lt_P3`, `chain`;
+`candidate_eq_iSup_Lv` for Ξ. LU-A-C14 reduces to the reading C14′ (least fixed point of
+(Sd d)^[n](ω^·) = ϑ(Ω^(d+2)·n)).
+
+**LU-A-K48** — KERNEL-CHECKED, 2026-12-10 (A-R42 §1). *First exact two-sided theorem*:
+`TrackA.bridge_epsilon_zero_exact` — rows N(0) N(3) C(3,4) N(5) of rank ε₀, and ε₀ the
+least realization of a ≤₁ a·2 (rows 0, 1); `bridge_epsilon_zero_canon` (canonical
+relation, unconditional).
+
+**LU-A-K47** — KERNEL-CHECKED, 2026-12-10 (A-R42 §1; Opus lane `lanes/opus/A-upper`). The
+reflection side's upper half begins: `isLeast_reach_succ` (ω^ω least with a ≤₁ a + 1),
+`isLeast_reach_double` (ε₀ least with a ≤₁ a·2), `reach_below_eps` (complete additive ≤₁
+below ε₀), `reach_iff_dvd` (exact reach of ω^β up to φ(ω,0)).
+
 **LU-A-E13** — EXECUTED with the oracle, 2026-12-10 (A-R41). Nested stacks of n Γ₀
 gadgets notate ϑ(Ω^(n+1)) (2n + 2 nodes), with an indecomposable top ϑ(Ω^(n+1)·ω), n ≤ 4;
 supremum ϑ(Ω^ω). Chained stacks pass Bachmann–Howard with five nodes
@@ -233,6 +253,8 @@ of es ++ [e+1] is the rows of es ++ [e]^(2^m), all es, e, m), `Phi_E_pos`, `Phi_
 (up to one M step), gadget family `gadget_E`, `gadgetSucc_E`, `gadget_M`,
 `gadget_pending_M`.
 
+**LU-A-C13, status 2026-12-10 (A-R42):** upper half proved for k = 1 (a ≤₁ a·2 attains
+ε₀ exactly, `isLeast_reach_double`); open for the other shapes.
 **LU-A-C13, status 2026-12-10 (A-R39 §7):** EXECUTED at seven nodes too: 227 of 227
 verified single-arc patterns (125 shapes).
 **LU-A-C13, status 2026-12-10 (A-R38):** the lower half is PROVED in Lean from the

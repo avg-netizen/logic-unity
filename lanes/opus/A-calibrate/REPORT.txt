@@ -1,0 +1,156 @@
+LANE OpusA4 / A-calibrate — Track A: unify the two calibrations of the large ranks; test LU-A-C14
+Session 2026-12-10 (Opus 5.5), started 14:32 CST.  Status: see "Progress log" at the end.
+
+Lean files (new, all under lean/LogicUnity/Lanes/OpusA4/, namespace LogicUnity.Lanes.OpusA4):
+  ThirdRank.lean  Generic.lean  Recalib.lean  Chain.lean  Level3.lean  General.lean  Xi.lean
+  (import chain: ThirdRank, Generic -> Recalib -> Chain -> Level3 -> General -> Xi; 1,413 lines)
+Each built with `lake build LogicUnity.Lanes.OpusA4.<File>` / `lake env lean`; every printed
+theorem depends only on [propext, Classical.choice, Quot.sound]; no sorry, no native_decide,
+no axiom declarations. LogicUnity.lean NOT edited (the files are not yet imported by the root;
+supervisor decides).
+
+Notation.  g0 = action 0 (s ↦ s + ω^s).  B d = AstraA2.Operators.B.  P_d = B d g0 0
+(`predicted d` = ω^ω^P_d = P_d by AstraA3.predicted_eq_B).  h n = (B 2)^[n] g0, so h 1 =
+doubleAction = B2(g0), h 2 = twoValue = B2(B2 g0) = H.  F_a = AstraA5.level a.
+Joint z := 0 < z ∧ ∀ j < z, F_j z = z (AstraA5.Joint); secondOrdinal = least Joint point.
+
+======================================================================================
+1. P2 = Λ = F_ω(0)                                                          PROVED
+   ThirdRank.P2_eq_level_omega :
+     B 2 (action 0) 0 = siblingOrdinal ∧ level ω 0 = siblingOrdinal
+   (from AstraA2.two_zero, AstraA5.level_omega, AstraA.lambda_zero.)
+
+2. Where P3 lies                                                             PROVED
+   ThirdRank.P3_eq_iSup        : B 3 (action 0) 0 = ⨆ n, h n 0
+   ThirdRank.P3_joint          : Joint (B 3 (action 0) 0)        -- F_j(P3) = P3 ∀ j < P3
+   ThirdRank.P3_limit_joint    : x < P3 → ∃ z, Joint z ∧ x < z ∧ z < P3
+   ThirdRank.second_lt_P3      : secondOrdinal < B 3 (action 0) 0
+   ThirdRank.P3_ne_jointAbove  : x < P3 → jointAbove x ≠ P3      -- P3 is no "next joint point"
+   ThirdRank.P3_closed         : x < P3 → h n x < P3             (every n)
+   ThirdRank.P3_least_closed   : IsLeast {z | 0 < z ∧ ∀ n, ∀ x < z, h n x < z} P3
+   ThirdRank.hier_joint_lt_P3  : a < P3 → Hier doubleAction a 0 < P3
+       (Hier doubleAction 1 = jointAbove, so every transfinite iterate of the
+        joint-successor indexed below P3 stays below P3.)
+   So: P3 ≠ secondOrdinal; P3 > secondOrdinal; P3 is a joint point, a limit of joint
+   points, and closed under the transfinite joint-successor.
+
+3. The level-d joint-fixed-point hierarchy (intrinsic characterisation of P3)   PROVED
+   Generic.lean relativises the whole A5 calibration to an arbitrary calibrated pair
+   (f, g) (AstraA.Calibrates f g):
+     lev f a            base hierarchy over f (lev f 0 = f, succ = diagonal, limit =
+                        common fixed points); Generic.lev_base : lev (scale 0) = level
+     Generic.calibration_rel  (= transfinite_calibration for any (f,g))
+     Generic.B2_next c s : IsLeast {z | s < z ∧ ∀ j < ω^ω^s, lev f j z = z} (B 2 g s)
+     Generic.B2_zero c   : B 2 g 0 = lev f ω 0
+     JointW f z := 0 < z ∧ ∀ j < z, lev f j z = z
+     Generic.B2_hier_least c s : IsLeast {z | s < z ∧ JointW f z} (Hier (B 2 g) 1 s)
+     Generic.recalibrate : Calibrates f g → IsNormal f' → 0 < f' 0 →
+                           (∀ z, f' z = z ↔ JointW f z) → Calibrates f' (B 2 g)
+   Recalib.lean supplies the f':
+     jcal f a := lev f (ω*a) 0            ("F_{ω·a}(0)")
+     Recalib.jcal_normal c      : IsNormal (jcal f)
+     Recalib.jcal_fixed_iff c z : jcal f z = z ↔ JointW f z
+   and iterates it:  fam 0 = scale 0 (= ω^·),  fam (n+1) = jcal (fam n).
+     Recalib.cal n            : Calibrates (fam n) (h n)          (all n)
+     Recalib.fam_fixed_iff    : fam (n+1) z = z ↔ JointW (fam n) z
+     Recalib.jointW_base      : JointW (fam 0) z ↔ Joint z
+     Recalib.second_least_fam : IsLeast {z | fam 1 z = z} secondOrdinal
+     Recalib.h_succ_zero n    : h (n+1) 0 = lev (fam n) ω 0
+     Recalib.P3_jointW n      : JointW (fam n) P3
+     Recalib.P3_least_common  : IsLeast {z | ∀ n, fam (n+1) z = z} (B 3 (action 0) 0)
+     Recalib.P3_least_jointW  : IsLeast {z | ∀ n, JointW (fam n) z} (B 3 (action 0) 0)
+   This is exactly the "analogue of sibling_least one level up" named in the falsifier
+   of LU-A-C14:
+       d = 2:  Λ  = least common fixed point of scale 1, scale 2, …   (scale(n+1) = diagonal(scale n))
+       d = 3:  P3 = least common fixed point of fam 1, fam 2, …       (fam(n+1)   = jcal(fam n))
+   i.e. the binary step "diagonal" is replaced by the ternary step "jcal" (= the whole
+   transfinite F-hierarchy over f, read at ω·a).
+   Chain.lean (the interleaving below P3, σ_n := Hier (h (n+1)) 1 0):
+     Chain.sigma_least n     : IsLeast {z | fam (n+1) z = z} (sigma n);  sigma 0 = secondOrdinal (rfl)
+     Chain.chain n           : h (n+1) 0 < sigma n ∧ sigma n < h (n+2) 0
+     Chain.P3_eq_iSup_sigma  : P3 = ⨆ n, sigma n
+         Λ = h1(0) < σ0 = secondOrdinal < h2(0) < σ1 < h3(0) < … → P3
+     Chain.twoValue_next s   : IsLeast {z | s < z ∧ ∀ j < ω^ω^s, lev (fam 1) j z = z} (twoValue s)
+     Chain.twoValue_zero     : twoValue 0 = lev (fam 1) ω 0
+   The last two give the two-marker range of LU-A-K42 ({twoValue s : s < Λ}) an
+   intrinsic description: the same "next joint point of the levels below ω^ω^s" as
+   doubleAction (AstraA5.double_next), one hierarchy up (base f1 instead of ω^·).
+
+4. General d: P_{d+2} for EVERY d                                           PROVED
+   General.lean abstracts sections 3 and Level3.lean. A pair (S, T) (S a step on normal
+   functions, T an operator transformer) is `Good` when
+     cal   : Calibrates f g → Calibrates (S f) (T g)
+     delta : Exp g → T (Delta g) = T g          raises : Raises T
+     zero  : S f 0 = f 0                       fixT : Calibrates f g → f (T g s) = T g s
+     down  : Calibrates f g → S f z = z → f z = z.
+   Lv S f a := transfinite S-hierarchy over f (Lv S f 0 = f, succ = S, limits = common
+   fixed points); Tx T g s := it T (ω^ω^s) g s; Sx S f a := Lv S f (ω·a) 0.
+     General.calibrationG G c a : Calibrates (Lv S f a) (wrkG T g a) ∧ (limit a →
+         NextRange (Lv S f a) (it T a g)) ∧ (fixed-down)       -- A5 transfinite_calibration, abstract
+     General.Tx_next G c s : IsLeast {z | s < z ∧ ∀ j < ω^ω^s, Lv S f j z = z} (Tx T g s)
+     General.Tx_hier_least, Sx_normal, Sx_fixed_iff (Sx S f z = z ↔ JointG S f z)
+     General.good_succ : Good S T → Good (Sx S) (Tx T)
+     General.good_base : Good diagonal (B 1)
+     Sd 0 = diagonal, Sd (d+1) = Sx (Sd d);  B (d+2) = Tx (B (d+1)) (rfl)
+     General.good_all d : Good (Sd d) (B (d+1))
+     General.P_eq_Lv d : B (d+2) (action 0) 0 = Lv (Sd d) (scale 0) ω 0
+     General.P_least_common d :
+         IsLeast {z | ∀ n : ℕ, ((Sd d)^[n] (scale 0)) z = z} (B (d+2) (action 0) 0)
+     General.B_next d c s : IsLeast {z | s < z ∧ ∀ j < ω^ω^s, Lv (Sd d) f j z = z} (B (d+2) g s)
+         (for ANY calibrated (f, g))
+     Consistency: Sd_zero_iter : (Sd 0)^[n] (scale 0) = scale n  (d = 0 is sibling_least);
+                  Sd_one : Sd 1 = jcal, Lv_diagonal : Lv diagonal = lev (rfl)  (d = 1 is P3_least_common)
+     Level3.calibration3 / B3_next / B3_zero / B2_delta: the d = 1 instance written out.
+     Xi.candidate_eq_iSup_Lv : candidate = ⨆ d, Lv (Sd d) (scale 0) ω 0
+   In words: P_{d+2} is the least common fixed point of the ω-family obtained by iterating
+   the (d+1)-th step Sd d from ω^·, where each step is "read the transfinite hierarchy of
+   the previous step at ω·a, at 0"; Ξ is the supremum over d. Every P_d and Ξ is now
+   given by an exact intrinsic fixed-point statement on the operator side, in the same
+   vocabulary (lev/level, Joint) as the A5 calibration.
+
+5. Consequences for LU-A-C14                                    READING / CONJECTURE
+   Readings (NOT proved; finitary Veblen φ, Rathjen/Wilken ϑ):
+     F_a(0) ~ φ(a,0,0) (a limit); Joint points ~ φ(1,0,0,α); secondOrdinal ~ φ(1,0,0,0) = ϑ(Ω³);
+     fam 1 (a) = F_{ω·a}(0) ~ φ(ω·a,0,0); Fix(fam (n+1)) ~ {φ(n+1,0,0,α)};
+     h (n+1) 0 = lev (fam n) ω 0 ~ φ(n,ω,0,0)  (n = 0: Λ = φ(ω,0,0) = ϑ(Ω²·ω));
+     sigma n ~ φ(n+1,0,0,0) = ϑ(Ω³·(n+1));  P3 ~ φ(ω,0,0,0) = ϑ(Ω³·ω).
+     General: Sd d ~ the (d+3)-ary Veblen step; least fixed point of (Sd d)^[n+1](ω^·)
+     ~ φ(n+1,0,…,0) (d+3 arguments) = ϑ(Ω^{d+2}·(n+1)); P_{d+2} ~ φ(ω,0,…,0) = ϑ(Ω^{d+2}·ω).
+   Decision on (3): P3 ≠ secondOrdinal is a THEOREM (second_lt_P3; also P3 is a limit of
+   joint points and the least COMMON fixed point of all fam (n+1), while secondOrdinal is
+   the least fixed point of fam 1 alone). Hence the reading "P3 = ϑ(Ω³)" is excluded given
+   secondOrdinal ~ ϑ(Ω³), and there is no conflict with LU-A-C14: C14 predicts
+   P3 = ϑ(Ω³·ω), and secondOrdinal = σ0 is the first of the points σ_n (proved
+   P3 = sup σ_n). The C14 reading survives; the A5 reading of secondOrdinal sits inside it.
+   The intrinsic half of C14's own falsifier ("B₃(g₀)(0) = least common fixed point of the
+   order-3 level functions — the analogue of sibling_least one level up") is now PROVED
+   (P3_least_common), and for all d (P_least_common).
+   Refined conjecture LU-A-C14′ (CONJECTURE, reading only — the ordinal-side content is
+   proved above): for every d ≥ 0 and n ≥ 1 the least fixed point of (Sd d)^[n](ω^·) is
+   φ(n,0,…,0) with d+3 arguments (= ϑ(Ω^{d+2}·n)); consequently P_{d+2} = ϑ(Ω^{d+2}·ω)
+   and Ξ = ϑ(Ω^ω) (via P_least_common, candidate_eq_iSup_Lv).
+   Falsifiers: an ordinal-notation evaluation of
+     (a) sigma 1 = least fixed point of jcal(jcal(ω^·)) different from φ(2,0,0,0) = ϑ(Ω³·2);
+     (b) twoValue 0 = h 2 0 = lev (fam 1) ω 0 different from φ(1,ω,0,0) = ϑ(Ω³+Ω²·ω)
+         (also an oracle display for the two-marker 0-endpoint other than that term);
+     (c) least fixed point of Sd 2 (ω^·) different from φ(1,0,0,0,0) = ϑ(Ω⁴).
+   Any one refutes C14′ at that level; none refutes the proved fixed-point identities.
+
+6. Open / not done
+   - The notation readings themselves (C14′): would need a formal Veblen/ϑ development
+     in Lean matching `veblenWith` iterated over `veblenWith` — not attempted.
+   - Row witnesses for sigma n (n ≥ 1), for h 2 0, and for P_{d+2} as single rows:
+     not attempted (no row grammar in this lane).
+   - Supervisor: `import LogicUnity.Lanes.OpusA4.Xi` (imports all six others) can be
+     added to LogicUnity.lean if accepted; I did not edit it.
+
+Progress log
+  14:36  ThirdRank.lean built (items 1, 2).
+  14:38  Generic.lean built (relativised A5 calibration, recalibrate).
+  14:41  Recalib.lean built (jcal, fam, cal, P3_least_common).
+  14:42  Chain.lean built (sigma chain, twoValue_next).
+  14:45  Level3.lean built (calibration of B 3; B2_delta).
+  14:47  General.lean built (all d: good_all, P_least_common).
+  14:48  Xi.lean built; all seven modules built with `lake build LogicUnity.Lanes.OpusA4.<M>`;
+         every OpusA4 `#print axioms` line = [propext, Classical.choice, Quot.sound];
+         grep: no sorry / admit / native_decide / axiom in OpusA4.

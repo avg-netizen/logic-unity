@@ -547,3 +547,9 @@ explicit polynomial of degree ≤ 5 in the bits strictly decreases along every s
 Collatz return. So "Collatz returns are not low-degree in the bits" holds at degree 5
 only from 14-bit numbers on; the shortest scale at which orbits look degree-D-random grows
 faster than 2D.
+
+**B5, addendum 2026-12-10 (A-R42).** The first exact two-sided identification from
+definitions alone: the reflection pattern a ≤₁ a·2 has least realization ε₀ (upper and
+lower half proved from `presents`), and its translated rows have Qi's rank ε₀
+(`bridge_epsilon_zero_exact`). Also the complete additive ≤₁ below ε₀, and an intrinsic
+fixed-point description of every P_d and of Ξ on the application side.
