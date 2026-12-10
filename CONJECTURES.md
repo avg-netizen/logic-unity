@@ -175,6 +175,15 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-C14** — CONJECTURE (reading), 2026-12-10 (A-R39 §6). B_d(g₀)(0) = ϑ(Ω^d·ω) for
+d ≥ 1 in Wilken's/Rathjen's ϑ (d = 1: φ(ω,0); d = 2: Λ, both by the readings of A-R34,
+A-R36), hence Ξ = sup_d B_d(g₀)(0) = ϑ(Ω^ω), the small Veblen ordinal. On the reflection
+side ϑ(Ω^ω) (tool display ϑ(ϑ₁(ϑ₁(1)))) has no pattern with six nodes or fewer (A-R35).
+*Falsifiers:* B₃(g₀)(0) ≠ the least common fixed point of the three-place-level functions
+of order 3 (intrinsically: the analogue of `sibling_least` one level up); or a
+reflection-side pattern for an ordinal strictly between the F(d) ranks that the
+translation would have to hit and does not.
+
 **LU-A-C12, status 2026-12-10 (A-R39): PROVED.** F(d) has rank exactly
 ω^ω^(B_d(g₀)(0)) for every d (`Lanes.AstraA3.flat_rank_iff`).
 
