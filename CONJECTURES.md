@@ -673,3 +673,31 @@ left law for N ≥ 2 (`ld_rightId_impossible`); the Laver tables have a * 0 = 0.
 self-distributivity, with non-flat one-generator seeded tables for infinitely many N?
 First cases: k-ary left self-distributivity; the left law twisted by an automorphism.
 Status of LU-D-Q1 after D-R01: among right, two-sided, associative and medial laws, none.
+
+**LU-D-K4** — KERNEL-CHECKED (Lean 4; propext, Quot.sound), 2026-12-09 (D-R02).
+*Unconditional collapse is degenerate.* `frame_unconstrained`: the supplied
+`AlgebraicEpistemicFrame` is satisfied by any operation and any knowledge predicate.
+`collapse_right_degenerate`, `collapse_left_degenerate`: on a seeded table,
+K_a φ ↔ K_{a*b} φ for all a, b — or K_b φ ↔ K_{a*b} φ for all a, b — forces all indices to
+know the same. No law used.
+
+**LU-D-D3** — DEFINITION, 2026-12-09 (D-R02). *Elementary frame*: op on indices, action on
+sentences, K_{a*b}(a·φ) ↔ K_b φ. KERNEL-CHECKED `elementary_ld_agree`: with coherent
+action a·(b·ψ) = (a*b)·(a·ψ), the indices a*(b*c) and (a*b)*(a*c) agree on all a·(b·ψ).
+Self-frame: an invariant relation R(a*b, a*c) ↔ R(b, c); coherent exactly by the left law.
+
+**LU-D-K5** — KERNEL-CHECKED, 2026-12-09 (D-R02). *The finite wall.* In a seeded left
+self-distributive table: 0 * b = b and (−1) * b = 0 (`ld_row_zero`, `ld_row_top`); every
+invariant relation is constant (`self_knowledge_trivial`); not left cancellative for
+N ≥ 2 (`ld_not_cancellative`). Contrast: equality is invariant under left cancellation
+(`eq_invariant_of_cancel`), e.g. on addition (`add_invariant_eq`); in the free algebra
+by LITERATURE (memory).
+
+**LU-D-Q5** — QUESTION, 2026-12-09 (D-R02). The stratified self-frame: on the Laver
+table A_n, which relations R satisfy R(a*b, a*c) ↔ R(b, c) for all a and all b, c below
+the critical point of a? Does the answer reproduce the ≤₁ collapse pattern on Track A's
+forests (then D-II is a renaming), or something else?
+
+Status of LU-D-Q4 after D-R02: EXECUTED census of the 69 laws with ≤ 2 operations per
+side at N = 4 — 11 force flatness, 34 admit non-flat tables (4 of them only one to
+three); not followed along the tower. Not decided.

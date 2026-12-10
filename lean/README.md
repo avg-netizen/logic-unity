@@ -182,3 +182,18 @@ Axioms: `propext`, `Quot.sound` (no choice).
 
 These are statements about ordinals. That Qi's rank of patterns with pair limits follows
 them is proved for one pair limit (A-R14) and conjectured beyond (LU-A-C6).
+
+## Track D status (round D-R02, 2026-12-09): knowledge frames
+
+`TrackD/ProofsFrames.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `frame_unconstrained` | the supplied `AlgebraicEpistemicFrame` is satisfied by anything |
+| `collapse_right_degenerate`, `collapse_left_degenerate` | unconditional collapse along application makes all indices of a seeded table agree |
+| `ElementaryFrame`, `elementary_ld_agree` | `K_{a*b}(a·φ) ↔ K_b φ`; with coherent action, both sides of the left law know the same `a·(b·ψ)` |
+| `Invariant`, `selfFrame`, `selfFrame_coherent` | relations with `R (a*b) (a*c) ↔ R b c`; coherence of the self-frame is the left law |
+| `ld_row_zero`, `ld_row_top` | seeded left self-distributive table: `0 * b = b`, `(−1) * b = 0` |
+| `self_knowledge_trivial` | there every invariant relation is constant |
+| `ld_not_cancellative` | and for `N ≥ 2` the table is not left cancellative |
+| `eq_invariant_of_cancel`, `add_invariant_eq` | equality is invariant under left cancellation; e.g. on addition |

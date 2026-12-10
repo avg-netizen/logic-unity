@@ -639,3 +639,25 @@ Not done: any rank above φ(2,0) proved on the pattern side (needs Theorem J at 
 two); `poral` read but not run; step-3 rows; Tracks C and D untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 50 passed.
+
+## 2026-12-09 — round 18, Track D round 2 (Claude Fable 5.2, continuation C0027-ce1fb0b4)
+
+Steering file updated 21:32 (reviewed through C-R11, A-R14, D-R01). This round: its
+Track D items — the D-II kill-test, and a first look at which laws admit non-flat tables.
+
+Results (`tracks/D-equational-reflection/notes/D-R02.md`), Lean, no `sorry`, axioms
+propext + Quot.sound (`TrackD/ProofsFrames.lean`):
+
+- `frame_unconstrained`; `collapse_right_degenerate`, `collapse_left_degenerate`.
+- DEFINITION `ElementaryFrame`; `elementary_ld_agree`; `Invariant`, `selfFrame`.
+- `ld_row_zero`, `ld_row_top`, `self_knowledge_trivial`, `ld_not_cancellative`;
+  `eq_invariant_of_cancel`, `add_invariant_eq`.
+- Census (`code/law_census.py`, 2 s): 69 laws with at most two operations per side at
+  N = 4.
+
+Not done: the stratified self-frame (LU-D-Q5); laws with three operations along the
+tower; the epistemic half of LU-D-Q3; Carlson 2000 not read. A solver run on four laws
+for N up to 9 did not finish in 200 s; I stopped it and kept only the N = 4 census.
+Tracks A and C untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 52 passed.

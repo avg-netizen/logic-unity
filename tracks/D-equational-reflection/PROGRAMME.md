@@ -96,6 +96,22 @@ are **not** encompassed by Tracks A, B, or C.
 
 Next for D-I: k-ary and twisted left self-distributivity; two generators. D-II not begun.
 
+## Status after D-R02 (2026-12-09)
+
+[notes/D-R02.md](notes/D-R02.md). Kernel-checked in `lean/LogicUnity/TrackD/ProofsFrames.lean`:
+
+- `AlgebraicEpistemicFrame` constrains nothing; index collapse along application without
+  a condition on the sentence is degenerate on every seeded table (**LU-D-K4**).
+- **LU-D-D3**: elementary frames, K_{a*b}(a·φ) ↔ K_b φ; with a coherent action the two
+  sides of the left law know the same sentences — the law is the coherence condition.
+- **LU-D-K5** (the finite wall): in a seeded left self-distributive table row 0 is the
+  identity and row −1 is constant; every relation invariant under all left translations
+  is constant; no left cancellation for N ≥ 2. Where left translations are injective
+  (addition) equality is invariant.
+
+Next: the stratified self-frame on Laver tables against `bridge_level1`; D-I laws with
+three operations along the dyadic tower; the epistemic half of LU-D-Q3.
+
 ## What would end the track
 
 If every neighboring equational variety either collapses to flat periodicity or reduces

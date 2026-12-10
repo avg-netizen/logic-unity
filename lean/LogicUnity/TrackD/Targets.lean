@@ -124,7 +124,12 @@ def Target_Medial_Flat : Prop :=
 
 /-- **Target `LU-D-Q2` (Algebraic introspection frame):** A minimal abstract
 interface for a shelf-indexed stratified knowledge system (where algebraic
-self-application `a ↦ op a b` witnesses epistemic collapse `K a φ ↔ K b φ`). -/
+self-application `a ↦ op a b` witnesses epistemic collapse `K a φ ↔ K b φ`).
+
+STATUS (D-R02): as stated the interface constrains nothing
+(`ProofsFrames.frame_unconstrained`), and tying `rel` to `op` without a condition on the
+sentence is degenerate on seeded tables (`collapse_right_degenerate`,
+`collapse_left_degenerate`). Replacement: `ProofsFrames.ElementaryFrame`. -/
 structure AlgebraicEpistemicFrame (Idx Sent : Type) where
   op : Idx → Idx → Idx
   ld : IsLeftDistributive op

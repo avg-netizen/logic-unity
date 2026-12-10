@@ -694,3 +694,21 @@ def test_above_phi2_structure():
     import gen_rows as gr
     facts = gr.above_phi2_facts(2)
     assert all(v is True for k, v in facts.items() if k not in ("PSI2", "PSI_W"))
+
+
+# ---- Round 2, Track D -------------------------------------------------------------------
+def test_law_census():
+    import law_census as lc
+    c = lc.census()
+    assert c["laws"] == 69
+    assert c["classes"]["only flat tables on Z_4"] == 11
+    assert len(c["laws with one to three non-flat tables"]) == 4
+
+
+def test_laver_rows_zero_and_top():
+    # the two rows used by the finite wall (Lean: ld_row_zero, ld_row_top), on Laver tables
+    for n in range(1, 6):
+        N = 2 ** n
+        t = laver.table(n)
+        assert all(t[N][b] == b for b in range(1, N + 1))
+        assert all(t[N - 1][b] == N for b in range(1, N + 1))

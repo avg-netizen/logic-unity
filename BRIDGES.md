@@ -272,3 +272,12 @@ mechanism by mechanism: which reflection configuration is "iterate" and which is
 the index its own value". (Also relevant to Track D: the ladder is a statement about
 iteration hierarchies over a step, with no reference to embeddings — a candidate for the
 law-independent core.)
+
+**B5, addendum 2026-12-09 (D-R02, Track D).** "Reflection = application" has an epistemic
+reading in which the left law is forced rather than assumed: if applying a moves index
+and sentence together (K_{a*b}(a·φ) ↔ K_b φ), the two sides of the left law must know
+the same sentences. And the finite quotients show a wall of their own: one row of every
+Laver table is constant, so nothing non-trivial is invariant under all applications at a
+finite stage; invariance needs left cancellation, which holds only in the limit. On
+Track A's side this is the familiar fact that a pattern row whose critical point is the
+top of the pattern copies nothing.
