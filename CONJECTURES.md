@@ -175,6 +175,29 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-C12, status 2026-12-10 (A-R37):** stands. The operators B_d are defined in Lean
+(`Lanes/AstraA2/Operators.lean`); B₂ gives Λ, B₃(g₀)(0) is at least the next common
+fixed point above Λ, B₄(g₀)(0) > Θ·2; five executed four-copy tests agree. Not proved for
+d ≥ 3.
+
+**LU-A-D24** — DEFINITION, 2026-12-10 (A-R37; lane). The operator transformers B_d
+(`Operators.B`); stable prefixes and descent certificates (`Prefix.lean`,
+`Descent.lean`): `rank_prefix` — a rank of an extension of a stable prefix yields a
+rank of the prefix, not larger.
+
+**LU-A-K37** — KERNEL-CHECKED, 2026-12-10 (A-R37; lane `lanes/astra/A-beyond`,
+reviewed). *Lower bounds from the rows*, each for any rank of the pattern: three bare
+pending copies under one marker ≥ Θ (`flat_three_lower`); four ≥ Θ·2
+(`flat_four_lower`); the child of a pending copy, Q′, ≥ Θ·2 (`child_four_lower`), and
+Q′ has rank α iff all F(d) have ranks with supremum α (`child_rank_iff`); Qi's p_BO
+≥ Θ·2 + ω (`bo_lower_strict`). The four-row prefix of p_BO has rank ω^ω (`raw_fourth`).
+
+**LU-A-K36** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R37; lane,
+reviewed). *First exact ranks above Λ.* With Θ = ω^(Λ·ω) = Λ^ω: the nine-row pattern
+N(0) N(3) C(3,4) T(3,4,5) K(3,4,5,6) K(3,4,5,6) N(4) has rank Θ (`raw_ownerLeaf`,
+`ownerLimit_eq`); with N(3) in place of N(4), Λ·ω (`raw_crown`); the class
+`OwnerForest` has ranks exactly below Θ (`ownerForest_raw_range`), Λ < Θ.
+
 **LU-A-Q14** — QUESTION, 2026-12-10 (A-R36). Beyond the gadget family: tops that mix
 b-summands with further indecomposables (oracle: ϑ(Ω²·ω²), ϑ(Ω³), …; application side
 past Λ, no theorem); one reflection-side rule covering both arcs; a proof from Wilken's
@@ -956,6 +979,24 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T17** — KERNEL-CHECKED, 2026-12-10 (C-R16). *Dimension 4 with an isolated
+state*: a real interpretation of dimension 4 with first diagonal entries ≥ 1 in which an
+intermediate state receives nothing from the others, or sends nothing to them, has no
+strict rule (`dim4_no_isolated_col`, `dim4_no_isolated_row`; from LU-C-T16 and the
+restriction theorem of C-R13).
+
+**LU-C-T16** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R16; lane
+`lanes/astra/C-residual`, reviewed). *General real dimension 3.* No real matrix
+interpretation of dimension 3 with first diagonal entries ≥ 1 orients all rules weakly
+and one strictly (`Lanes.AstraC2.dim3_no_strict`; `TrackC.noStrict_three`,
+`target_dim3General`). Under strictness: the digit blocks are invertible
+(`strict_all_nonsingular`), X = F⁻¹T is unipotent (`translation_unipotent`), three
+binary differences multiply to 0 (`strict_three_differences`), the value of a binary
+word of fixed length has degree ≤ 3 in its bits (`no_strict_of_cubic_moments`); a
+moment-balanced family of 93 derivations between nine-bit numbers contradicts this.
+Holding in every dimension: the digit rules are equalities at returning pairs
+(`digit_eq_of_return`) and the compression to components (`component_relations`).
+
 **LU-C-E1** — EXECUTED, 2026-12-10 (C-R15). *Alternations found by search.* Among
 binary words p uᵏ x (single comparisons with the same prefix or the same suffix; flows
 with the same prefix; flows across prefixes) and among all suffixes over f, t, 0, 1, 2
@@ -1020,6 +1061,8 @@ Contain the marker theorems of C-R09. A real interpretation must fail both.
 **LU-C-Q5** — QUESTION, 2026-12-09 (C-R11). In real dimension 3, does weak orientation
 force D₂·K ≥ K, or L·D_f ≥ L and L·D_t ≥ L? (In dimension 2 the segment 5 → 8 forces
 the first.)
+Status 2026-12-10 (C-R16): ANSWERED. In real dimension 3, weak orientation with first
+diagonal entries ≥ 1 excludes a strict rule (LU-C-T16). LU-C-Q5 and LU-C-Q5′ are closed.
 Status 2026-12-10 (C-R15): in the residual region the leading block of D_f has real
 eigenvalues, two positive and one negative (by hand), so a chain or flow of length 4
 along ff would close the question (LU-C-T15 with u = ff; the lane's even comparisons).

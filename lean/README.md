@@ -549,3 +549,35 @@ prefixes (d + 2 terms); the spectral remark for general real dimension 3.
 | `bridge_gadget_zero`, `bridge_gadget_gamma0` | n pending markers and a limit row: `veblenWith (scale n) 1 0`; `Γ₀` for n = 1 |
 
 Not formalized: the reflection side (patterns of resemblance and their ordinals).
+
+## Track C status (round C-R16, 2026-12-10): general real dimension 3
+
+`TrackC/ProofsDim3General.lean`: `Target_Dim3General`, `noStrict_three : NoStrict 3`,
+`target_dim3General`, `dim4_no_isolated_col`, `dim4_no_isolated_row`.
+
+`Lanes/AstraC2/` (written by the lane `lanes/astra/C-residual`, reviewed and imported):
+
+| File | Main statements |
+|---|---|
+| `DigitBalance.lean` | `digit_balance`, `digit_eq_of_return` (every dimension) |
+| `Components.lean` | `component_mul`, `component_charpoly`, `component_relations` (every dimension) |
+| `RankPaths.lean`, `FullRank.lean` | nine replayed derivations; `strict_two_nonsingular`, `strict_all_nonsingular` |
+| `Radix.lean`, `Unipotent.lean` | `radix_translation`, `translation_unipotent` |
+| `Residual.lean`, `PrefixPaths.lean` | `no_strict_of_linear_radix`, `strict_residual_split` |
+| `Nilpotence.lean` | `strict_three_differences` |
+| `BitPolynomial.lean` | `four_differences_zero`, `no_strict_of_cubic_moments` |
+| `NoStrict.lean` | `dim3_no_strict : (∀ a, 1 ≤ I.mat a 0 0) → I.WeaklyOrients → ∀ r, ¬ I.StrictlyOrients r` for `I : MatrixInterp 3` |
+
+## Track A status (round A-R37, 2026-12-10): above Λ
+
+`Lanes/AstraA2/` (written by the lane `lanes/astra/A-beyond`, reviewed and imported):
+`raw_ownerLeaf`, `ownerLimit_eq` (nine rows of rank Λ^ω); `raw_crown` (Λ·ω);
+`ownerForest_raw_range`, `several_raw_range` (exact ranges); `rank_prefix`,
+`rank_graft` (stable prefixes); `flat_three_lower`, `flat_four_lower`,
+`child_four_lower`, `child_rank_iff`, `bo_lower_strict`, `raw_fourth` (lower bounds);
+`Operators.B`, `strict_B`, `two_zero`, `three_lower`, `four_scale_test`;
+`Flat.Site.M_rows`, `E_empty`, `E_owner_succ`; `PairMoves.pair_moves`;
+`DeepCopy.rank_external`.
+
+Not formalized: any rank for three or more pending copies under one marker, for Q′, or
+for p_BO; general dimension 4 on Track C.

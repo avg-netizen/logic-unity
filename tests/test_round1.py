@@ -1071,3 +1071,36 @@ def test_single_arc_translation():
                              capture_output=True, text=True, check=True).stdout
         assert json.loads(out) == json.load(open(res))
 
+
+# ---- Round 16, Track C / Round 37, Track A (lanes, reviewed) -----------------------------
+def test_dim3_moment_certificate():
+    # independent of the lane's scripts: the integer certificate behind dim3_no_strict
+    import itertools, json
+    edges = [tuple(map(int, e)) for e in
+             json.load(open(os.path.join(ROOT, "lanes", "astra", "C-residual", "bit_moments.json")))]
+
+    def orbit(n):
+        seen = set()
+        while n != 1:
+            n = n // 2 if n % 2 == 0 else (3 * n + 1) // 2
+            seen.add(n)
+        return seen
+    assert len(edges) == 93 and all(256 <= a < 512 and 256 <= b < 512 and w > 0 for a, b, w in edges)
+    assert all(b in orbit(a) for a, b, _ in edges)
+    subsets = [s for r in range(4) for s in itertools.combinations(range(8), r)]
+    assert len(subsets) == 93
+    for sub in subsets:
+        mask = sum(1 << i for i in sub)
+        assert (sum(w for a, _, w in edges if a & mask == mask)
+                == sum(w for _, b, w in edges if b & mask == mask))
+    assert sum(w for *_, w in edges) == 49654641162842149243
+
+
+def test_lane_a_beyond_checks_reproduce():
+    import json, subprocess, sys
+    for script, ref in (("test_flat.py", "four-k.json"), ("test_pairs.py", "pairs-32.json")):
+        out = subprocess.run([sys.executable, "-B", os.path.join("lanes", "astra", "A-beyond", script)],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        with open(os.path.join(ROOT, "lanes", "astra", "A-beyond", ref)) as fh:
+            assert json.loads(out) == json.load(fh)
+

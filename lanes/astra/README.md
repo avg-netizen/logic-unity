@@ -38,3 +38,7 @@ C-triangular → `tracks/C-collatz/notes/C-R14.md`; A-pending →
 
 Authorization: `supervisor/BRIEF.md` item 1 (Codex collaboration authorized, 05:08 CST).
 Same integration rule as above.
+
+Status 2026-12-10 (second pair): both lanes finished (one run each), reviewed and
+integrated — C-residual → `tracks/C-collatz/notes/C-R16.md` (general real dimension 3
+closed); A-beyond → `tracks/A-reflection-algebra/notes/A-R37.md`.

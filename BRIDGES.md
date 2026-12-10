@@ -492,3 +492,17 @@ summand b of the node reached ↔ a pending marker (a transfer row with its pend
 top = b·m + a·j ↔ rows of rank veblenWith f_m (1 + x) 0 (kernel-checked), against
 ϑ(Ω²·m + Ω·x) from the oracle (14 patterns). So "ω becomes Ω under a second arc" on the
 reflection side is "a marker gets a pending copy" on the application side.
+
+**B5, addendum 2026-12-10 (A-R37).** Above Λ the application side has its first exact
+values, and they are small: Λ·ω and Λ^ω for nine rows, exact range below Λ^ω for a class
+of terms; lower bounds Λ^ω·2 for the patterns with four pending copies and with a child
+of a pending copy, Λ^ω·2 + ω for Qi's p_BO. The reflection side's next landmarks
+(ϑ(Ω²·ω²) five nodes, ϑ(Ω³) six, large Veblen and Bachmann–Howard four) are far above
+all of these. The gap between the sides is now located precisely: on the application
+side it is the composition of two double-copy markers inside one unit.
+
+**B2-adjacent, 2026-12-10 (C-R16).** Track C: real matrix interpretations of dimension 3
+cannot prove termination of the Collatz system even for one rule (LU-C-T16). The proof
+turns on a statement of Track-B flavour: under a strict rule the value of a binary word
+is a low-degree polynomial in its bits, and a moment-balanced family of orbit segments
+refutes that. "Collatz orbits are not low-degree in the bits" is the certificate.

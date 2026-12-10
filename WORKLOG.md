@@ -1209,3 +1209,25 @@ Not done: the reflection-side formulas are executed, not proved (Wilken's assign
 unread); tops mixing b with further indecomposables; Track C this round is the lane only.
 
 Lean: `cd lean && lake build` passes (3102 jobs). Checks: `pytest -q tests` — 76 passed.
+
+## 2026-12-10 — C0051, addendum: both Astra lanes finished, reviewed and integrated
+
+**C-residual → C-R16.** The lane proved general real dimension 3: `dim3_no_strict`
+(LU-C-T16; LU-C-Q5′ closed). Review: all eleven Lean files re-elaborated from source,
+standard axioms, no `sorry`; the statement re-proved as `NoStrict 3` in my own file
+`TrackC/ProofsDim3General.lean`, with the corollary for dimension 4 with an isolated
+state (LU-C-T17); the integer certificate (93 weighted orbit segments between nine-bit
+numbers, bit moments up to degree 3 balanced) checked independently in a test; the
+lane's generator reproduces `NoStrict.lean` byte for byte.
+
+**A-beyond → A-R37.** First exact ranks above Λ: nine rows of rank Λ^ω, a class with
+ranks exactly below Λ^ω (LU-A-K36); lower bounds Λ^ω·2 for four pending copies and for
+the child of a pending copy, Λ^ω·2 + ω for p_BO (LU-A-K37); the operators B_d in Lean
+(LU-A-D24); LU-A-C12 stands. Review: all nineteen Lean files re-elaborated from source,
+headline statements and literal rows read, both Python checks re-run with identical
+output.
+
+Lane files committed under `lanes/astra/{A-beyond,C-residual}/` and
+`lean/LogicUnity/Lanes/{AstraA2,AstraC2}/`, imported by `LogicUnity.lean`.
+
+Lean: `cd lean && lake build` passes (3133 jobs). Checks: `pytest -q tests` — 78 passed.

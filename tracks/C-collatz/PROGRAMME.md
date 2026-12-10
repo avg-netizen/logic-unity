@@ -187,7 +187,11 @@ conditions, `Target_Dim2General`, the escape example, the restriction theorem in
 dimension and the first-entries lemma — see [notes/C-R13.md](notes/C-R13.md) and
 `lean/README.md`.)
 
-1. **Dimension 3 over the reals, residual region** (LU-C-Q5′ after C-R14,
+0. **Dimension 3 over the reals: DONE** (C-R16, [notes/C-R16.md](notes/C-R16.md):
+   `dim3_no_strict`; also dimension 4 with an isolated state). Next: general dimension
+   4 (which steps of the proof are dimension-specific is listed in C-R16 §5), and the
+   bit-polynomial certificate as a method (degree ≤ d under which hypotheses?).
+1. **(closed by C-R16)** Dimension 3 over the reals, residual region (LU-C-Q5′ after C-R14,
    [notes/C-R14.md](notes/C-R14.md)): a strict rule forces s < 0 and d < 0 for the
    leading block of D_f; open exactly there. Route proposed by the lane: a flow of
    several suffix differences with the sign pattern −, +, −, + at exponents of one parity

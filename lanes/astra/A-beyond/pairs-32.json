@@ -1,0 +1,16 @@
+{
+  "pair_counts": [
+    1,
+    32
+  ],
+  "checked_M_equalities": 64,
+  "bo_E_child_lengths": {
+    "0": 6,
+    "1": 8,
+    "2": 12,
+    "3": 20,
+    "4": 36,
+    "5": 68
+  },
+  "largest_M2_rows": 133
+}
