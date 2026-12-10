@@ -192,6 +192,12 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K58** — KERNEL-CHECKED, 2026-12-10 (A-R44 addendum; Opus lane `lanes/opus/A-gamma`).
+The block move at any height (`reach_block_transfer`), sharpness of the φ(ω,0) ceiling
+(`not_row_principal_sharp`), the carried-atom form at a gadget (`gadget_b_side_of_carry`,
+`gadget_kills_clean`). Open: the joint two-block move (C-A9-2), bounded reach below Γ₀
+(C-A9-1).
+
 **LU-A-K57** — KERNEL-CHECKED, 2026-12-10 (A-R44 addendum; Opus lane `lanes/opus/A-upper3`).
 `bridge_omega_add_exact_of_reach` (the shape b + a·(m+1) reduced to one reach, C5);
 `veblen_omega_two_le_of_reach_eps` (below φ(ω·2,0) no point reaches an ε-number above it).

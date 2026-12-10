@@ -1,0 +1,103 @@
+Lane OpusA9 / A-gamma — report (2026-12-10, ~15:36 CST)
+
+Track A, reflection side, above φ(ω,0) toward Γ₀ (gadget a ≤₁ b + a, b ≤₁ b + a).
+Result: partial + precise obstruction. The one-block move of OpusA3 is generalized to any
+height with the φ(ω,0) ceiling isolated as an explicit hypothesis; the gadget's b-side is
+reduced to an atom-carrying condition; and it is PROVED that the natural "clean" form of
+that condition is impossible at the gadget, so the a-side and the b-side must be done jointly.
+
+Lean: lean/LogicUnity/Lanes/OpusA9/ (namespace LogicUnity.Lanes.OpusA9, 4 files, 438 lines):
+BlockTransfer, CleanReach, CleanInstances, Carry.
+Check: cd lean && lake build LogicUnity.Lanes.OpusA9.Carry  (builds all four; "Build
+completed successfully"). Each file also run with `lake env lean`: all 16 #print axioms lines
+print exactly [propext, Classical.choice, Quot.sound]; grep finds no sorry/native_decide/axiom.
+Imports (read-only): Lanes.OpusA5.ReachPrincipalExact (→ OpusA3, OpusA). Nothing else written.
+
+Hypotheses as before: hR : presents allowed true R, h1 : allowed 1, hal : rows ≤ 1.
+
+== PROVED ==
+
+-- BlockTransfer.lean
+* bmap_row_iff_gen: OpusA3's bmap_row_iff with `a < φ(ω,0)` replaced by
+    hsm : ∀ x < Q, ¬ R 1 x Q ∧ ¬ R 1 x a.
+  (This was the only use of the ceiling in the block move.)
+* reach_block_transfer (hR h1 hal) {β γ} (hβ : IsSuccLimit β) (hγ : 0 < γ)
+    (hA : ∀ d < γ, R 1 (ω^β) (ω^β + d))
+    (hQ : ∀ η < β, ∀ d < γ, ∃ β', η < β' ∧ β' < β ∧ d < ω^β' ∧ (∀ δ ≤ d, R 1 (ω^β') (ω^β'+δ))
+          ∧ ∀ x < ω^β', ¬ R 1 x (ω^β') ∧ ¬ R 1 x (ω^β)) :
+    R 1 (ω^β) (ω^β + γ)          -- any height, no φ(ω,0) bound
+* row_principal_lower (any allowed): 0 < x < c, c principal, R 1 x c ⇒ φ(ω,0) ≤ x.
+* not_row_principal_sharp: ∃ c > φ(ω,0) principal with R 1 (φ(ω,0)) c (c = φ(ω,0)·ω).
+  Together: the bound x < φ(ω,0) in OpusA3's not_row_principal is exactly optimal.
+
+-- CleanReach.lean
+* Clean R β := ∀ x < ω^β, ¬ R 1 x (ω^β)   ("ω^β is not ≤₁-reached from below").
+* reach_block_of_clean (hR h1 hal) (B) (hden : ∀ β < B, ∀ η < β, ∀ d, ω^(d+1) ∣ β →
+      ∃ β', η < β' ∧ β' < β ∧ ω^d ∣ β' ∧ Clean R β') (γ) :
+    ∀ β < B, ω^γ ∣ β → β ≠ 0 → R 1 (ω^β) (ω^β + γ).
+  OpusA3's reach_block with the ceiling replaced by density of clean exponents; the outer
+  point need not be clean (cleanness of Q suffices, via row1_mono).
+* clean_below: ω^β < φ(ω,0) ⇒ Clean R β.
+* not_clean_top: ¬ Clean R (φ(ω,0)+1)   (ω^(φ(ω,0)+1) = φ(ω,0)·ω is reached by φ(ω,0)).
+* gadget_b_side_of_clean: the instance of reach_block_of_clean at γ = a.
+
+-- CleanInstances.lean
+* opow_veblen_omega: ω^φ(ω,0) = φ(ω,0).
+* hden_below: the density hypothesis holds with B = φ(ω,0).
+* reach_block_recovered: OpusA3's reach_block re-derived from reach_block_of_clean
+  (consistency check of the generalization).
+* gadget_not_clean: a < ω^β, R 1 a (ω^β + a) ⇒ ¬ Clean R β.
+
+-- Carry.lean  (the form actually needed at the gadget)
+* bmap_row_iff_carry: row 1 along the block map under
+    hsm : ∀ x < Q, ∀ ε < D, (R 1 x (a+ε) ↔ R 1 x (Q+ε))   (atoms carried, not killed).
+* reach_block_carry: reach_block_transfer with that hypothesis (any height).
+* gadget_kills_clean: R 1 a (b + a), a < ω^β' ≤ b ⇒ ¬ Clean R β'.
+* gadget_b_side_of_carry (hR h1 hal) {a β} (hβ : IsSuccLimit β) (ha : 0 < a)
+    (hA : ∀ d < a, R 1 (ω^β) (ω^β + d))
+    (hQ : ∀ η < β, ∀ d < a, ∃ β', η < β' ∧ β' < β ∧ d < ω^β' ∧ (∀ δ ≤ d, R 1 (ω^β') (ω^β'+δ))
+          ∧ ∀ x < ω^β', ∀ δ ≤ d, (R 1 x (ω^β + δ) ↔ R 1 x (ω^β' + δ))) :
+    R 1 (ω^β) (ω^β + a)          -- the gadget's b-side, b = ω^β, conditional
+
+== THE OBSTRUCTION, MADE PRECISE ==
+
+1. Above φ(ω,0) the move a+δ ↦ Q+δ is sound iff it carries the atoms
+   x ≤₁ a+ε ↔ x ≤₁ Q+ε for the small points x < Q of the tuple (bmap_row_iff_carry; every
+   other atom is handled as before). Below φ(ω,0) both sides are false (not_row_principal);
+   that is exactly sharp (not_row_principal_sharp + row_principal_lower).
+2. At the gadget the "both false" route is dead, not just unproved: Q must exceed the
+   parameters of the Σ₁ instance, which may include a, and every principal Q in (a, b] is
+   reached by a (gadget_kills_clean). So the b-side move must carry the TRUE atom
+   a ≤₁ Q+δ ↔ a ≤₁ b+δ, i.e. it needs a ≤₁ Q + d for the chosen Q — which is the a-side of the
+   gadget (with Q in place of b). The two halves cannot be proved separately by one-block
+   moves; they need a simultaneous induction: P(b) := "a ≤₁ b + a ∧ b ≤₁ b + a", moving
+   b ↦ Q with P(Q) available for cofinally many Q < b, and a's reach handled by a second
+   move a ↦ a' < a (a' a smaller gadget candidate) — that is the two-block move
+   (blocks [a', a'+·) ∪ [b', b'+·)) that is the next missing lemma.
+3. The other small points x < a are harmless iff their reach is bounded below Q: for all
+   x < a in the tuple, x ≤₁ b+δ ↔ x ≤₁ Q+δ holds as soon as reach(x) < Q (both false). So
+   what is needed from the "row-1 structure below Γ₀" is only a BOUND, not the exact reach.
+
+== CONJECTURES ==
+
+C-A9-1 (bounded reach below Γ₀): for every x < Γ₀, sup{c : x ≤₁ c} < Γ₀ (rows 0,1).
+  Equivalently Γ₀ is clean: Clean R Γ₀ (Γ₀ = ω^Γ₀). Falsifier: some x < Γ₀ with x ≤₁ Γ₀.
+  Supporting evidence: Γ₀ is the least gadget (gamma_zero_le_of_gadget), and below φ(ω,0)
+  every reach is bounded by x·ω-type tops (reach_iff_dvd, reach_veblen_omega_iff).
+C-A9-2 (two-block move): with a ≤ b principal, moving a+δ ↦ a'+δ and b+δ ↦ b'+δ
+  simultaneously (a' < a, b' < b, a' ≤₁ b'+a' when a ≤₁ b+a) preserves =, ≤, +, rows 0/1 on
+  the tuple domain, given C-A9-1-style bounds for the remaining small points. Together with
+  reach_block_carry this would give R 1 Γ₀ (b + Γ₀) ∧ R 1 b (b + Γ₀) for b = ω^β with
+  ω^Γ₀ ∣ β (e.g. b = ω^(Γ₀·ω), since Γ₀·ω = ω^(Γ₀+1)) — the gadget realized at Γ₀. Falsifier: the gadget atom
+  a' ≤₁ b'+a' failing for all a' < Γ₀ cofinal (it must: a' < Γ₀ cannot be a gadget, so the
+  move must also change the pattern — this is the real difficulty; the two-block move must
+  map a to a point a' that reaches b'+δ only for δ ≤ the tuple's bound d, not b'+a').
+  Refined target: for d < Γ₀ there are a' < Γ₀ and b' with a' ≤₁ b' + d — a "bounded gadget"
+  — this is the statement the induction should carry. UNTESTED.
+
+== FILES ==
+lean/LogicUnity/Lanes/OpusA9/BlockTransfer.lean
+lean/LogicUnity/Lanes/OpusA9/CleanReach.lean
+lean/LogicUnity/Lanes/OpusA9/CleanInstances.lean
+lean/LogicUnity/Lanes/OpusA9/Carry.lean
+lanes/opus/A-gamma/REPORT.txt (this file)
