@@ -1,0 +1,64 @@
+Lane OpusA10 / A-c5 — report (2026-12-10, ~15:44 CST, 18-minute lane)
+
+Track A, conjecture C5: R 1 a (a·ω + a·(m+1)), a = φ(ω+m+1,0). C5 itself NOT proved.
+Delivered: the small-point cleanliness lemma that the atom-preservation step of the move needs,
+discharged for all ε-numbers below φ(ω·2,0), plus the one-block atom preservation with that
+hypothesis removed.
+
+Lean: lean/LogicUnity/Lanes/OpusA10/SmallClean.lean (namespace LogicUnity.Lanes.OpusA10).
+Check: cd lean && lake env lean LogicUnity/Lanes/OpusA10/SmallClean.lean  -> no errors;
+all 5 #print axioms = [propext, Classical.choice, Quot.sound]; no sorry / native_decide.
+Imports (read-only): OpusA9.BlockTransfer, OpusA8.ReachEpsBelow, OpusA3.UpperOmegaOmega.
+Holds for every `allowed` with allowed 1 (no hal needed).
+
+== PROVED ==
+
+hR : presents allowed true R, h1 : allowed 1.
+
+* small_not_reach_ge :
+    ω^Q = Q → Q ≤ a → a < φ(ω·2,0) → x < Q → ¬ R 1 x a
+  (x = 0 by OpusA3.not_reach_zero; x > 0: downward closure row1_mono gives R 1 x Q, then
+  OpusA8.veblen_omega_two_le_of_reach_eps forces φ(ω·2,0) ≤ x < Q ≤ a < φ(ω·2,0).)
+* small_clean :
+    ω^Q = Q → Q ≤ a → a < φ(ω·2,0) → ∀ x < Q, ¬ R 1 x Q ∧ ¬ R 1 x a
+  = exactly the `hsm` hypothesis of OpusA9.bmap_row_iff_gen / reach_block_transfer.
+* bmap_row_iff_below_veblen_omega_two :
+    Q < a → a < φ(ω·2,0) → ω^Q = Q → D ≤ Q → IsPrincipal (·+·) a →
+    (∀ δ < D, R 1 a (a+δ)) → (∀ δ < D, R 1 Q (Q+δ)) → BDom a Q D x → BDom a Q D y →
+    (R 1 x y ↔ R 1 (bmap a Q x) (bmap a Q y))
+  One-block atom preservation a + δ ↦ Q + δ, valid at every height below φ(ω·2,0) for
+  ε-number targets Q (OpusA9 had it only with hsm as an open hypothesis).
+* veblen_omega_add_lt_omega_two (m : ℕ) :
+    veblen (ω + ((m + 1 : ℕ) : Ordinal)) 0 < veblen (ω * 2) 0
+  (written the same way as in OpusA8.bridge_omega_add_exact_of_reach)
+* small_clean_c5 (m : ℕ) : ω^Q = Q → Q ≤ φ(ω+m+1,0) →
+    ∀ x < Q, ¬ R 1 x Q ∧ ¬ R 1 x φ(ω+m+1,0)
+  This is the cleanliness hypothesis at exactly the C5 points.
+All 5 #print axioms = [propext, Classical.choice, Quot.sound].
+
+== NEXT STEP (precise, not in Lean) ==
+
+N1 (two-level atom preservation; the analogue requested). Domain
+  TDom a Q p₀ D x := x < Q ∨ ∃ p ≤ p₀ (p : ℕ), ∃ δ < D, x = a·ω + a·p + δ   (δ < a),
+  map  x ↦ Q·ω + Q·p + δ  (identity below Q), Q < a ε-numbers, a < φ(ω·2,0), D ≤ Q.
+  Atoms x < Q vs. image points: false on both sides by small_not_reach_ge (all image/preimage
+  points ≥ Q). Atoms between two moved points with the same (p) reduce to bmap_row_iff_gen-style
+  cases on δ < ε / δ = ε / δ > ε, needing R 1 (a·ω+a·p) (a·ω+a·p+δ) ↔ same at Q, and
+  not_reach_block-type facts at the principal-free point a·ω + a·p (not additively principal
+  when p > 0, so not_reach_block does NOT apply directly — this is the real new content).
+  Atoms with p < p': need R 1 (a·ω+a·p+δ) (a·ω+a·p'+ε) ↔ R 1 (Q·ω+Q·p+δ) (Q·ω+Q·p'+ε).
+  Caution: the a·ω block also contains points a·n + δ for n < ω below a·ω; the domain above
+  excludes them, and the move as in OpusA5.reach_multi must be checked to need only TDom points.
+Then C7 (Q-side reaches) and OpusA5.reach_of_cofinal at the limit a·ω + a·m + a, as in
+A-upper3/REPORT.txt.
+
+(The C5 instance a = φ(ω+m+1,0) < φ(ω·2,0) IS in Lean: see the last two PROVED lemmas above.)
+
+== CONJECTURES (unchanged) ==
+C5, C7, C8 as in lanes/opus/A-upper3/REPORT.txt. Falsifier for C5:
+¬ R 1 φ(ω+1,0) (φ(ω+1,0)·ω + φ(ω+1,0)).
+
+== FILES ==
+lean/LogicUnity/Lanes/OpusA10/SmallClean.lean   (new)
+lanes/opus/A-c5/REPORT.txt                      (this file)
+Nothing else written; LogicUnity.lean, supervisor/ untouched; no git.
