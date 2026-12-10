@@ -1122,3 +1122,16 @@ Not done: review of lane output (still running at the end of the round); steerin
 Target A2 (b), `core.c`; Track C by me.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 70 passed.
+
+## 2026-12-10 — Track C round 14: lane result reviewed and integrated (during C0049)
+
+The lane `lanes/astra/C-triangular` (Codex `gpt-6.2-astra`, xhigh) finished with a Lean
+proof of the theorem blocked since C-R13. Reviewed (each file re-elaborated from source;
+statement, axioms and the hand argument checked) and filed as
+`tracks/C-collatz/notes/C-R14.md`: LU-C-T13 (`dim3_upper_triangular_real`), LU-C-T14
+(`dim3_strict_residual`), LU-C-K7 (`negative_example`). The lane's Lean files stay in
+`lean/LogicUnity/Lanes/AstraC/` and are now imported by `LogicUnity.lean`; its report,
+scripts and log are committed under `lanes/astra/C-triangular/`. The lane's searches
+were not re-run. The lane `A-pending` is still running.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 70 passed.

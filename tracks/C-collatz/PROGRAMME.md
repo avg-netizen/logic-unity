@@ -187,13 +187,15 @@ conditions, `Target_Dim2General`, the escape example, the restriction theorem in
 dimension and the first-entries lemma — see [notes/C-R13.md](notes/C-R13.md) and
 `lean/README.md`.)
 
-1. **Dimension 3 over the reals, connected case** (LU-C-Q5′): both intermediate states
-   receive and send. The end conditions are not forced by weak orientation (C-R12 §1);
-   a proof must use the strict rule and the connection.
-2. **Triangular real dimension 3** (asked by the supervisor; not proved): known —
-   first entries 1 (C-R13), characters on the intermediate states, Theorem S, no isolated
-   state. Needed — a second inequality besides the one from 5 → 8 for a contracting
-   intermediate state visible from both ends.
+1. **Dimension 3 over the reals, residual region** (LU-C-Q5′ after C-R14,
+   [notes/C-R14.md](notes/C-R14.md)): a strict rule forces s < 0 and d < 0 for the
+   leading block of D_f; open exactly there. Route proposed by the lane: a flow of
+   several suffix differences with the sign pattern −, +, −, + at exponents of one parity
+   (`dim3_no_strict_of_even_comparisons`).
+2. **Triangular real dimension 3**: DONE (C-R14, `dim3_upper_triangular_real`). The
+   method — recurrence of D_f along ◁fᵏx▷ against a few derivations — is the candidate
+   for triangular interpretations of every dimension (degree-d recurrence, d + 1
+   comparisons).
    **Restriction**: one isolated state in any dimension is done (C-R13); a set of
    states closed under successors is not.
 3. **Lean:** the general pumping lemma LU-C-L5; the characters lemma LU-C-L6.

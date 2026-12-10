@@ -470,3 +470,19 @@ Not formalized: the literal rows of these terms and Qi's operations on them (exe
 Not formalized: the relocation rule for every forest; generator rows; pending copies in
 other positions. `lean/LogicUnity/Lanes/` holds unreviewed lane files and is not
 imported by `LogicUnity.lean`.
+
+## Track C status (round C-R14, 2026-12-10): real triangular dimension 3
+
+`Lanes/AstraC/` (written by the lane `lanes/astra/C-triangular`, reviewed and imported):
+
+| Lean name | Statement |
+|---|---|
+| `four_runs`, `path33mem` | derivations 3 → 5, 9 → 5, 9 → 17, 33 → 17 on the words ◁fᵏt▷; the last uses every rule |
+| `gap_cubic`, `difference_cubic`, `difference_even_cubic` | the differences along ◁fᵏx▷ obey the cubic recurrence of the leading block of D_f |
+| `dim3_no_strict_of_f_coefficients`, `dim3_f_upper_triangular` | no strict rule if s ≥ 0 and d ≥ 0; in particular if that block is upper triangular |
+| `dim3_upper_triangular_real` | `I.IsUpperTriangular → (∀ σ, 1 ≤ I.mat σ 0 0) → I.WeaklyOrients → ∀ r, ¬ I.StrictlyOrients r` for `I : MatrixInterp 3` |
+| `dim3_no_strict_of_minors`, `dim3_no_strict_of_determinant`, `dim3_strict_residual` | a strict rule forces s < 0 and d < 0 |
+| `negative_example` | a weakly orienting interpretation with s = d = −1 |
+| `Tri3.lean` | the marker-row route (partial) |
+
+Not formalized: real dimension 3 in the region s < 0, d < 0.

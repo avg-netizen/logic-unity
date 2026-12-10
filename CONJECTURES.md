@@ -837,6 +837,26 @@ dimension 3 (digits diagonal (1,½,1,1); f, t diagonal (1,1,½,1); K = (0,1,0,1)
 L = (1,0,1,0)) with first entries 1 that orients all rules weakly and violates D₂K ≥ K
 and L·D_f ≥ L. So LU-C-T9's hypotheses do not follow from weak orientation in dimension 3.
 
+**LU-C-T14** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R14; lane
+`lanes/astra/C-triangular`, reviewed). *General real dimension 3: residual region.*
+`dim3_strict_residual`: a weakly orienting real interpretation of dimension 3 with first
+diagonal entries ≥ 1 and a strict rule has s < 0 and d < 0, where s and d are the sum of
+principal 2×2 minors and the determinant of the leading 3×3 block of D_f
+(`dim3_no_strict_of_minors`, `dim3_no_strict_of_determinant`; two families of derivations
+in `Lanes/AstraC/BinaryPaths.lean`).
+
+**LU-C-T13** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (C-R14; lane
+`lanes/astra/C-triangular`, reviewed). *Real upper triangular dimension 3.*
+`dim3_upper_triangular_real`: no upper triangular real interpretation of dimension 3
+with first diagonal entries ≥ 1 orients all rules weakly and one strictly. By the cubic
+recurrence of D_f on the words ◁fᵏt▷ (3, 5, 9, 17, 33) and four derivations
+(`gap_cubic`, `four_runs`, `dim3_no_strict_of_f_coefficients`); only the leading block
+of D_f needs to be triangular (`dim3_f_upper_triangular`).
+
+**LU-C-K7** — KERNEL-CHECKED, 2026-12-10 (C-R14). `negative_example`: a weakly orienting
+real interpretation of dimension 3 with s = d = −1 and both intermediate states
+accessible from ◁ and exiting to ▷; all eleven rules are equalities in it.
+
 **LU-C-T10** — KERNEL-CHECKED, 2026-12-09 (C-R12). *Isolated intermediate states.*
 `dim3_no_isolated_col`, `dim3_no_isolated_row`: a real interpretation of dimension 3
 (first entries ≥ 1, weakly orienting) in which an intermediate state receives nothing
@@ -857,6 +877,9 @@ Contain the marker theorems of C-R09. A real interpretation must fail both.
 **LU-C-Q5** — QUESTION, 2026-12-09 (C-R11). In real dimension 3, does weak orientation
 force D₂·K ≥ K, or L·D_f ≥ L and L·D_t ≥ L? (In dimension 2 the segment 5 → 8 forces
 the first.)
+Status 2026-12-10 (C-R14): the triangular case is PROVED (LU-C-T13). In general, a strict
+rule forces s < 0 and d < 0 for the leading block of D_f (LU-C-T14); that region is not
+empty for weak orientation (LU-C-K7). LU-C-Q5′ is open exactly there.
 Status 2026-12-09 (C-R12): as posed, NO — LU-C-K6 is a weakly orienting counterexample.
 It is decoupled, and decoupled interpretations have no strict rule (LU-C-T10). Remaining
 (LU-C-Q5′): for interpretations with a strict rule, in which both intermediate states
