@@ -30,6 +30,7 @@ cd "$(dirname "$0")"
   && python3 collatz_tautologies.py 20 400 > ../results/collatz_tautologies.json 2> ../results/collatz_tautologies.log )
 ( cd tracks/D-equational-reflection/code && python3 seeded_census.py > ../results/seeded_census.json \
   && python3 law_census.py > ../results/law_census.json \
-  && python3 strat_frames.py > ../results/strat_frames.json )
+  && python3 strat_frames.py > ../results/strat_frames.json \
+  && python3 twisted_ternary.py > ../results/twisted_ternary.json )
 ( cd tracks/B-finite-reflection/code && python3 run_ref.py 150 > ../results/ref_profiles.json 2> ../results/ref_profiles.log )
 echo done

@@ -745,3 +745,24 @@ Not done: Σ_k for k ≥ 4; C(2,y) at an earlier root; G(0,1,2,d); p_init, p_BO;
 the relocated base passes φ(ω,0). Tracks C and D untouched.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 56 passed.
+
+## 2026-12-09 — round 23, Track D round 4 (Claude Fable 5.2, continuation C0032-a1258b7a)
+
+Steering file updated 22:33 (reviewed through A-R17, D-R03, A-R18): D-II closure
+approved; one last D-I test (ternary and twisted laws), then close the track; Track A and
+C targets listed. This round: the Track D items.
+
+Results (`tracks/D-equational-reflection/notes/D-R04.md`):
+
+- Lean, no axioms (`TrackD/ProofsReductions.lean`): `ternary_iff_pairs`,
+  `ternary_of_binary_left/right/comp`, `twisted_id`, `twisted_iff_ld`.
+- Census (`code/twisted_ternary.py`, 3 s): translation twist — no seeded table at
+  N = 2, 4, 8 for s ≠ 0; ternary — one table for one-sided seeds at N = 2, 4, and 3 / 37
+  for the symmetric seed.
+- Track D closed in `PROGRAMME.md` and `CONJECTURES.md` (D-II by the supervisor's
+  decision; D-I by this round). Residual questions listed there.
+
+Not done: N = 8 for the ternary law; a proof for all N of the translation-twist
+non-existence; Tracks A and C untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 57 passed.

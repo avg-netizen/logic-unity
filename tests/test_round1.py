@@ -764,3 +764,15 @@ def test_base_critical_rows():
     assert all(t["TG-sequence"] and t["expansion is the unit forest Q(2^m)"]
                for t in sig[3]["fundamental sequence"])
     assert sig[4]["end pattern as predicted"] and not sig[4]["fundamental sequence"][0]["TG-sequence"]
+
+
+# ---- Round 4, Track D -------------------------------------------------------------------
+def test_twisted_and_ternary():
+    import twisted_ternary as tt
+    assert tt.twisted(4, 0)["tables (cap 4)"] == 1
+    assert all(tt.twisted(N, s)["tables (cap 4)"] == 0 and tt.twisted(N, s)["count complete"]
+               for N in (2, 4) for s in range(1, N))
+    one = tt.ternary(4, "f(a,b,1) = a+1")
+    assert one["tables (cap 40)"] == 1 and one["every map c -> f(a,b,c) is a Laver row"] == 1
+    sym = tt.ternary(4, "f(a,b,1) = a+b+1")
+    assert sym["tables (cap 40)"] == 37 and sym["count complete"]

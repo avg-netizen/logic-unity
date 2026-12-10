@@ -312,3 +312,9 @@ count "one more limit row carrying a copy". With three roots this alone gives φ
 the reflection side the natural counterpart to look for is a point that reflects the
 *whole* structure below it into a segment (a <₂-type relation), where the successor
 steps of the reflected part reappear as steps of the reflecting configuration.
+
+**B5, addendum 2026-12-09 (D-R04, Track D closed).** What Track D leaves for the bridge:
+(i) the left law is forced — it is the coherence condition of elementarity, and its
+ternary and twisted relatives are the same law on another carrier; (ii) nothing about
+resemblance is visible on single elements of the algebra, on finite tables or in the
+residue tower. Both point the same way as Track A: the content is in patterns.

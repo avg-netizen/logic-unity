@@ -1,0 +1,113 @@
+{
+ "what": "twisted and ternary left self-distributivity on seeded tables",
+ "twisted, sigma(a) = a + s": {
+  "N=2, s=0": {
+   "tables (cap 4)": 1,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=2, s=1": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=4, s=0": {
+   "tables (cap 4)": 1,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=4, s=1": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=4, s=2": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=4, s=3": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=0": {
+   "tables (cap 4)": 1,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=1": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=2": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=3": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=4": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=5": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=6": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  },
+  "N=8, s=7": {
+   "tables (cap 4)": 0,
+   "count complete": true,
+   "flat": 0
+  }
+ },
+ "ternary": {
+  "N=2, f(a,b,1) = a+1": {
+   "tables (cap 40)": 1,
+   "count complete": true,
+   "every map c -> f(a,b,c) is a Laver row": 1,
+   "flat in the first argument": 0
+  },
+  "N=2, f(a,b,1) = b+1": {
+   "tables (cap 40)": 1,
+   "count complete": true,
+   "every map c -> f(a,b,c) is a Laver row": 1,
+   "flat in the first argument": 0
+  },
+  "N=2, f(a,b,1) = a+b+1": {
+   "tables (cap 40)": 3,
+   "count complete": true,
+   "every map c -> f(a,b,c) is a Laver row": 1,
+   "flat in the first argument": 1
+  },
+  "N=4, f(a,b,1) = a+1": {
+   "tables (cap 40)": 1,
+   "count complete": true,
+   "every map c -> f(a,b,c) is a Laver row": 1,
+   "flat in the first argument": 0
+  },
+  "N=4, f(a,b,1) = b+1": {
+   "tables (cap 40)": 1,
+   "count complete": true,
+   "every map c -> f(a,b,c) is a Laver row": 1,
+   "flat in the first argument": 0
+  },
+  "N=4, f(a,b,1) = a+b+1": {
+   "tables (cap 40)": 37,
+   "count complete": true,
+   "every map c -> f(a,b,c) is a Laver row": 1,
+   "flat in the first argument": 1
+  }
+ }
+}

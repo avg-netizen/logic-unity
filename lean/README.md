@@ -238,3 +238,13 @@ lemmas, inherited). Not formalized: the identification of the upstream table wit
 
 That the fundamental sequence expands to `Q (2^m)` is Theorem R″ of the notes (hand
 scheme, executed), outside Lean.
+
+## Track D status (round D-R04, 2026-12-09): reductions; track closed
+
+`TrackD/ProofsReductions.lean` (no axioms):
+
+| Lean name | Statement |
+|---|---|
+| `IsTernaryLD`, `pairOp`, `ternary_iff_pairs` | ternary left self-distributivity ⟺ the left law for the operation on pairs |
+| `ternary_of_binary_left`, `_right`, `_comp` | `a * c`, `b * c`, `a * (b * c)` are ternary left self-distributive when `*` is |
+| `IsTwistedLD`, `twisted_id`, `twisted_iff_ld` | for a bijective endomorphism `σ`: the twisted law ⟺ the left law for `a * σ b` |

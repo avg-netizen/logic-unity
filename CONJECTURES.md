@@ -757,3 +757,17 @@ table from addition and does not reproduce ≤₁ (whose reach varies with the o
 Status of LU-D-Q2: for indices that are single elements of the algebra, no new engine
 (LU-D-K4, K5, K6). Proposed: close D-II with these constraints; decision left to the
 supervisor.
+
+**LU-D-K7** — KERNEL-CHECKED (Lean 4, no axioms), 2026-12-09 (D-R04). *Ternary and
+twisted laws are the left law.* `ternary_iff_pairs`: ternary left self-distributivity ⟺
+left self-distributivity of (a,b) ▷ (c,d) = (f(a,b,c), f(a,b,d)). `twisted_iff_ld`: for a
+bijective endomorphism σ, a*(b*c) = (a*b)*(σ(a)*c) ⟺ left self-distributivity of a*σ(b).
+EXECUTED: translation twist, seeded: no table for N = 2, 4, 8, s ≠ 0; ternary seeded:
+one table (Laver) for one-sided seeds at N = 2, 4; 3 and 37 tables for the seed a+b+1.
+
+**Track D closed, 2026-12-09 (D-R04).** D-II: closed by LU-D-K4, K5, K6 (decision of the
+supervisor); LU-D-Q2 answered negatively for single-element indices; LU-D-Q3 not pursued
+beyond LU-D-K5. D-I: LU-D-Q1 answered — among right, two-sided, associative, medial,
+twisted and ternary laws, none gives a tower that is not left self-distributivity.
+Residual, not pursued: LU-D-Q4 for the symmetric ternary seed (binary shelves on
+Z_N × Z_N); a proof for all N of the translation-twist non-existence.

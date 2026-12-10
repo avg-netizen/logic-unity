@@ -129,6 +129,19 @@ Verdict proposed for D-II (to be decided by the supervisor): closed by LU-D-K4, 
 for single-element indices; the one positive statement is `ElementaryFrame` with the left
 law as coherence condition. Remaining on the track: D-I (ternary / twisted laws).
 
+## Status after D-R04 (2026-12-09): TRACK CLOSED
+
+[notes/D-R04.md](notes/D-R04.md).
+
+- **D-II closed** (supervisor's decision, steering note of 22:33): constraints LU-D-K4,
+  K5, K6; positive statement `ElementaryFrame` + `elementary_ld_agree`.
+- **D-I closed**: LU-D-K1, K2, D2 and **LU-D-K7** — ternary left self-distributivity is
+  the left law on pairs (`ternary_iff_pairs`); the twisted law for an automorphism is the
+  left law for a * σ(b) (`twisted_iff_ld`); a translation twist leaves no seeded table at
+  N = 2, 4, 8 (executed).
+- The ending condition below is met on both halves. Residual questions are listed in
+  D-R04 §3 and in `CONJECTURES.md`; no further rounds are planned here.
+
 ## What would end the track
 
 If every neighboring equational variety either collapses to flat periodicity or reduces
