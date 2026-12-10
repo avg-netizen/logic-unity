@@ -868,3 +868,24 @@ Results (`tracks/C-collatz/notes/C-R13.md`):
 Not done: LU-C-Q5′; Track A untouched this round.
 
 Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 61 passed.
+
+## 2026-12-10 — round 29, Track A (Claude Fable 5.2, continuation C0038-27cae904)
+
+Steering file unchanged since 00:02. This round: the proof of LU-A-C8 (rank = operator
+valuation for transfer rows).
+
+Results (`tracks/A-reflection-algebra/notes/A-R22.md`):
+
+- Lean, standard axioms, no `sorry` (`RankOp.lean`): `Hier_add`, `Hier_iSup`; terms U3,
+  `t3`, `op3`, `Ok`, `OkF`; rules `steps3`, `M3`, `E3`; `E3_facts`, `val_M3`,
+  `steps3_M3`, `ok_M3`, `ok_E3`; `HasRankU3`; `theorem_J3`, `hasRankU3_iff`;
+  `rank_theta2` (p_ep with one transfer row has rank `veblen 2 0`).
+- EXECUTED (`code/level3_terms.py`, 6 s): the rules on the term are Qi's operations on
+  all 47,211 patterns with a transfer row and ≤ 9 rows.
+- LU-A-C8: theorem on terms plus executed dictionary.
+
+Not done: the kernel-checked evaluation of the operators beyond φ(2,0) (so r(Σ₄) =
+φ(3,0) still uses executed closed forms); generator and transfer rows together; raw
+operations in Lean. Track C untouched this round.
+
+Lean: `cd lean && lake build` passes. Checks: `pytest -q tests` — 62 passed.

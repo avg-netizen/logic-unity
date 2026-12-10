@@ -201,12 +201,13 @@ Theorem O, Theorem E, Theorem J with its exact range below φ(2,0), the level-on
 the pair-limit step and the ladder lemma, **Theorem J at level two with its exact range
 below φ(3,0)** — [notes/A-R19.md](notes/A-R19.md) — and the suprema for Φ₂ and Σ₃.
 Reflection side above ε₀ by oracle, and the match with Σ_k — [notes/A-R20.md](notes/A-R20.md).
-Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.md).)
+Operator valuation for transfer rows, executed — [notes/A-R21.md](notes/A-R21.md); proved to
+be the rank on terms — [notes/A-R22.md](notes/A-R22.md).)
 
-1. **Rank = operator valuation for transfer rows** (LU-A-C8; A-R21 has the definition
-   and the executed check, 47,211 patterns): rules on terms with a transfer marker that
-   reads the items to the left of its unit; the analogue of `theorem_J2`; values below
-   φ(ω,0). This would prove r(Σ_k) = φ(k−1,0) (LU-A-C7).
+1. **Evaluate the operators in Lean** (A-R22 proved rank = operator valuation on terms):
+   closed forms for a hierarchy whose count depends on the argument; then
+   t3(Θ₃) = t3(Σ₄-term) = φ(3,0), the range "below φ(ω,0), cofinal", and LU-A-C7 for
+   all k.
 2. **Reflection side** (A-R20 ran `poral` as an oracle): compare the *algorithms* —
    Carlson's reflection-amalgamation (`core.c`) against copying — and the patterns
    between the landmarks (which additive pattern is ε₁? which Qi pattern is Γ₀?).

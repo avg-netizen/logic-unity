@@ -1,0 +1,179 @@
+"""A-R22.  The rules of RankOp.lean are Qi's operations on patterns with transfer rows.
+
+lean/LogicUnity/TrackA/RankOp.lean defines steps3, M3, E3 on the terms U3 (unit forests
+with transfer markers) and proves that Qi's rank recursion over them gives the operator
+valuation (theorem_J3).  This module mirrors the three definitions, translates patterns
+(rows N, C and own-triple transfer rows T in limit forests) to terms and back, and compares
+with the general implementation blp.py on every such pattern up to a size bound.
+
+Terms: ("nil",) | ("child", init, kids) | ("unit", init, lam) | ("tr", init).
+Runs in a few seconds.
+"""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+
+import base_rows as br
+import blp as B
+import level3 as L3
+
+NIL = ("nil",)
+
+
+def items_term(items):
+    t = NIL
+    for it in items:
+        t = ("child", t, items_term(it[1])) if it[0] == "child" else ("unit", t, forest_term(it[1]))
+    return t
+
+
+def forest_term(roots):
+    t = NIL
+    for r in roots:
+        t = ("tr", t) if r == ("tr",) else ("child", t, items_term(r))
+    return t
+
+
+def term_of(seq):
+    roots = L3.parse(seq)
+    if roots is None:
+        return None
+    t = NIL
+    for items in roots:
+        t = ("child", t, items_term(items))
+    return t
+
+
+def pattern_of(term):
+    rows = []
+
+    def items(t, node, parent):
+        if t == NIL:
+            return
+        items(t[1], node, parent)
+        if t[0] == "child":
+            rows.append(("N", node))
+            items(t[2], len(rows) + 2, node)
+        else:
+            assert t[0] == "unit"
+            rows.append(("C", parent, node))
+            forest(t[2], len(rows) + 2, parent, node)
+
+    def forest(t, c, x, y):
+        if t == NIL:
+            return
+        forest(t[1], c, x, y)
+        if t[0] == "child":
+            rows.append(("N", c))
+            items(t[2], len(rows) + 2, c)
+        else:
+            assert t[0] == "tr"
+            rows.append(("T", x, y, c))
+
+    def top(t):
+        if t == NIL:
+            return
+        top(t[1])
+        rows.append(("N", 0))
+        items(t[2], len(rows) + 2, 0)
+    top(term)
+    return tuple(rows)
+
+
+# ---- the rules, as in RankOp.lean ---------------------------------------------------------
+def steps3(t):
+    if t == NIL or t[0] == "tr":
+        return 0
+    if t[0] == "child":
+        return steps3(t[2])
+    i, l = t[1], t[2]
+    if l == NIL or l[0] == "tr":
+        return steps3(i) + 1
+    return steps3(l)
+
+
+def M3(t):
+    if t == NIL or t[0] == "tr":
+        return t
+    if t[0] == "child":
+        return ("child", t[1], M3(t[2]))
+    i, l = t[1], t[2]
+    if l == NIL:
+        return ("child", i, i)
+    if l[0] == "tr":
+        return ("unit", i, ("child", l[1], i))
+    return ("unit", i, M3(l))
+
+
+def leaf_last(k):
+    return k[0] == "child" and k[2] == NIL
+
+
+def E3(m, t):
+    if t == NIL or t[0] == "tr":
+        return t
+    if t[0] == "child":
+        i, k = t[1], t[2]
+        if k == NIL:
+            return i
+        if leaf_last(k):
+            out = i
+            for _ in range(2 ** m):
+                out = ("child", out, k[1])
+            return out
+        return ("child", i, E3(m, k))
+    i, l = t[1], t[2]
+    if l == NIL or l[0] == "tr":
+        return t
+    if leaf_last(l):
+        out = i
+        for _ in range(2 ** m):
+            out = ("unit", out, l[1])
+        return out
+    return ("unit", i, E3(m, l))
+
+
+def compare(s, mmax=2) -> str:
+    t = term_of(s)
+    if pattern_of(t) != s:
+        return "round trip"
+    p = br.to_blp(s)
+    c = B.case(p)
+    n = steps3(t)
+    if c == "successor":
+        return "ok" if n == 0 and t[2] == NIL and pattern_of(t[1]) == s[:-1] else "successor"
+    if c == "M":
+        if n == 0:
+            return "transient: type"
+        return "ok" if pattern_of(M3(t)) == br.from_blp(B.M(p)) else "transient: result"
+    if c == "limit":
+        if n != 0 or t[2] == NIL:
+            return "limit: type"
+        for m in range(mmax + 1):
+            if pattern_of(E3(m, t)) != br.from_blp(B.E(p, m)):
+                return "limit: term %d" % m
+        return "ok"
+    return "other: " + c
+
+
+def facts(max_rows=9):
+    res = collections.Counter()
+    bad = {}
+    for s in L3.patterns(max_rows):
+        tag = compare(s)
+        res[tag] += 1
+        if tag != "ok":
+            bad.setdefault(tag, s)
+    return {"patterns with a transfer row (<= %d rows)" % max_rows: sum(res.values()),
+            "rule on the term = operation on the pattern": res["ok"],
+            "failures": {k: n for k, n in res.items() if k != "ok"}}, bad
+
+
+if __name__ == "__main__":
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 9
+    out, _ = facts(n)
+    json.dump({"what": "the rules of RankOp.lean against Qi's operations", "check": out},
+              sys.stdout, indent=1)
+    print()

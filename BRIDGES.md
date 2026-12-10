@@ -360,3 +360,12 @@ entirely in the intermediate states, and each of them can be removed when it is
 connected on one side only. What is left to exclude is a contracting intermediate state
 that is visible from both ends — the same object, one state at a time, in every
 dimension.
+
+**B5, addendum 2026-12-10 (A-R22).** The application-side family that matches the
+additive patterns "a <₁ a·k" is now evaluated by a theorem: the rank of a pattern with
+transfer rows is the value of an operator built from its limit forest, and the rank
+exists and is unique on the terms (kernel-checked). The match itself is kernel-checked
+at φ(2,0) and rests on executed arithmetic above it. What the theorem adds to the bridge
+is the form of the invariant: on this side a level is an *operator on values*, not a
+value — which is also how the reflection side behaves, where "one more copy of a inside
+the reach of a" changes what the earlier copies mean.

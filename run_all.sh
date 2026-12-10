@@ -18,7 +18,8 @@ cd "$(dirname "$0")"
   && python3 level2.py 9 > ../results/level2.json \
   && python3 base_rows.py > ../results/base_rows.json \
   && python3 level2_terms.py 9 > ../results/level2_terms.json \
-  && python3 level3.py 9 > ../results/level3.json )
+  && python3 level3.py 9 > ../results/level3.json \
+  && python3 level3_terms.py 9 > ../results/level3_terms.json )
 ( cd tracks/C-collatz/code && python3 collatz.py > ../results/collatz_round1.json \
   && python3 rewriting.py > ../results/rewriting.json \
   && python3 triangular.py > ../results/triangular.json \

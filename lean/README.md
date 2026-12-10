@@ -288,3 +288,19 @@ Outside Lean: that Qi's operations on a placed pattern are these rules on its te
 | `NoStrict`, `no_strict_of_isolated_col`, `no_strict_of_isolated_row` | `NoStrict n` passes to dimension `n+1` interpretations with an intermediate state that receives or sends nothing |
 
 Not proved: the triangular real dimension-3 statement.
+
+## Track A status (round A-R22, 2026-12-10): Theorem J for transfer rows
+
+`TrackA/RankOp.lean`:
+
+| Lean name | Statement |
+|---|---|
+| `Hier_add`, `Hier_iSup` | `Hier (Hier g a) b = Hier g (a + b)`; continuity of `Hier g c` in `c` |
+| `U3`, `U3.val3`, `U3.t3`, `U3.op3`, `U3.Ok`, `U3.OkF` | terms with a transfer marker; valuation of items and operator of a limit forest; well-formedness |
+| `U3.steps3`, `U3.M3`, `U3.E3`, `U3.Lim3` | the operational rules |
+| `lt_op3`, `op3_rep3`, `E3_facts`, `val_M3`, `steps3_M3`, `ok_M3`, `ok_E3` | the facts along the rules |
+| `HasRankU3`, `theorem_J3`, `hasRankU3_unique`, `hasRankU3_iff` | for well-formed terms Qi's rank exists, is unique, and equals `t3` |
+| `theta2`, `t3_theta2`, `rank_theta2` | `p_ep` with one transfer row has rank `veblen 2 0` |
+
+Outside Lean: the dictionary between patterns and terms (executed on 47,211 patterns),
+and the evaluation of `t3` as Veblen values beyond `veblen 2 0`.

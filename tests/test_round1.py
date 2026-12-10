@@ -818,3 +818,11 @@ def test_operator_valuation_for_transfer_rows():
     assert L3.sigma_values(5) == {"Sigma_3": "phi(2,0)", "Sigma_4": "phi(3,0)", "Sigma_5": "phi(4,0)"}
     th = L3.theta_values(4)
     assert list(th.values()) == ["e_(0)", "phi(2,0)", "phi(3,0)", "phi(4,0)"]
+
+
+# ---- Round 22, Track A -----------------------------------------------------------------
+def test_transfer_rules_are_qi_operations():
+    import level3_terms as LT
+    out, bad = LT.facts(8)
+    assert not out["failures"] and not bad
+    assert out["rule on the term = operation on the pattern"] == 6623

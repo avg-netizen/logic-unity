@@ -1,0 +1,8 @@
+{
+ "what": "the rules of RankOp.lean against Qi's operations",
+ "check": {
+  "patterns with a transfer row (<= 9 rows)": 47211,
+  "rule on the term = operation on the pattern": 47211,
+  "failures": {}
+ }
+}

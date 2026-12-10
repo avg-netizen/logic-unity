@@ -175,6 +175,16 @@ Lemma M, Theorem R (LU-A-T5), Theorem J (LU-A-T7), Theorems D, H, Q.
 Audit: the supplied `Lined` is empty for m ≥ 1 (`not_lined_succ`); the supplied targets
 for Theorem D and for the level-two bridge are met by trivial instances.
 
+**LU-A-K13** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R22).
+*Theorem J for transfer rows* (`TrackA/RankOp.lean`). Terms U3 with a transfer marker;
+valuation `t3` / operators `op3` (LU-A-D11); rules `steps3`, `M3`, `E3`. `theorem_J3`:
+every well-formed term has rank `t3`; `hasRankU3_iff`: uniquely; `rank_theta2`: p_ep with
+one transfer row has rank `veblen 2 0`. Ingredients `Hier_add`, `Hier_iSup`, `E3_facts`.
+
+**LU-A-E5** — EXECUTED, 2026-12-10 (A-R22). On all 47,211 patterns with a transfer row and
+≤ 9 rows, Qi's operations (`blp.py`) agree with `steps3`, `M3`, `E3` on the term
+(`code/level3_terms.py`).
+
 **LU-A-D11** — DEFINITION, 2026-12-10 (A-R21). *Operator valuation for transfer rows.* A
 unit is evaluated by an operator built from its limit forest, left to right: start
 t ↦ t + ω^t; an ordinary limit row with items of value ρ: Op := Hier Op (ω^ρ); a transfer
@@ -191,6 +201,10 @@ TG-sequences; 1,200 descendants of the end patterns of Σ₄, Σ₅, Σ₆ consi
 (own-triple transfer rows in limit forests) is its operator valuation LU-A-D11; such
 ranks are below φ(ω,0) and cofinal in it. Implies LU-A-C7. *Falsifier:* a pattern on
 which a rule changes the valuation wrongly, or r(Σ₄) ≠ φ(3,0).
+Status 2026-12-10 (A-R22): "rank = operator valuation" is a THEOREM on terms (LU-A-K13)
+with the dictionary to patterns EXECUTED (LU-A-E5) — the standing of Theorem J. Not yet
+kernel-checked: the evaluation of the operators as Veblen values beyond φ(2,0) (the
+closed forms of `level3.py`), hence "below φ(ω,0) and cofinal" and r(Σ₄) = φ(3,0).
 
 **LU-A-E3** — EXECUTED with an external oracle, 2026-12-10 (A-R20). *Reflection side,
 additive patterns.* Alexander's PORAL, read-only (`code/poral_oracle.mjs`): the pattern
@@ -211,6 +225,8 @@ is the arc. True for n = 1, 2 (LU-A-T11 against LU-A-E3). *Falsifier:* r(Σ₄) 
 Status 2026-12-10 (A-R21): the operator valuation LU-A-D11, consistent with Qi's
 operations on 47,211 patterns, gives Σ_k the value φ(k−1,0) for k = 3..7. The conjecture
 now follows from LU-A-C8.
+Status 2026-12-10 (A-R22): r(Σ_k) = t3 of its term is at the standing of Theorem J
+(LU-A-K13, LU-A-E5). Missing for k ≥ 4: the kernel-checked evaluation t3 = φ(k−1,0).
 
 **LU-A-K12** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-10 (A-R19).
 *Theorem J at level two* (`TrackA/RankTwo.lean`). Rules `M2`, `E2`, `steps2` on U2;
