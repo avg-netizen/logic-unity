@@ -192,6 +192,11 @@ F_{a+1} = diagonal of F_a, F_l enumerates the common fixed points of F_j, j < l;
 `TrackA.omega_pow_omega_le_of_reach_succ`: a > 0 with a ≤₁ a + 1 implies ω^ω ≤ a (lower
 half; that ω^ω ≤₁ ω^ω + 1 is open).
 
+**LU-A-K53** — KERNEL-CHECKED, 2026-12-10 (A-R43 addendum; Opus lane
+`lanes/opus/A-relblock`). Shifted leaves are neither successors nor limits
+(`shifted_leaf_case`) — the obstruction to a relative `rank_childBlock`; `S7_rank` (an
+exact rank Ξ·2 inside p_BO's second pair); `X5lim_split`, `L2_split`, `leaf_moves`.
+
 **LU-A-K52** — KERNEL-CHECKED, 2026-12-10 (A-R44; Opus lane `lanes/opus/A-upper2`). Exact
 two-sided theorems from definitions: `bridge_mul_exact m` (rows of a ≤₁ a·(m+2) have rank
 φ(m+1,0), the least realization), `bridge_principal_exact` (φ(ω,0)); `isLeast_reach_mul`,

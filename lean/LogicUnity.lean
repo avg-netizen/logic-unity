@@ -228,3 +228,6 @@ import LogicUnity.Lanes.OpusA5.ReachVeblenExact
 import LogicUnity.Lanes.OpusC7.NoEdge
 import LogicUnity.Lanes.OpusC7.Cex
 import LogicUnity.Lanes.OpusC7.DeadFirst
+import LogicUnity.Lanes.OpusA7.Relative
+import LogicUnity.Lanes.OpusA7.Split
+import LogicUnity.Lanes.OpusA7.Leaf

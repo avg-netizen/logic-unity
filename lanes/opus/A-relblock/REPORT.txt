@@ -1,0 +1,118 @@
+Opus lane A7 / Track A: a relative Q' block rank theorem (for Qi's p_BO). Report (2026-12-10, ~15:26 CST)
+==========================================================================================
+
+Verdict: NOT PROVED. The relative analogue of rank_childBlock does not follow by
+transporting the A3 proof. I located exactly where it breaks (PROVED in Lean, for every
+shift c != 0), reduced the n = 2 question to one stable prefix of exact rank Xi*2 plus a
+single relative leaf, and showed that this leaf opens a limit instead of adding +1.
+No improvement on bo_lower (Xi*omega).
+
+Lean: lean/LogicUnity/Lanes/OpusA7/{Relative,Split,Leaf}.lean, namespace
+LogicUnity.Lanes.OpusA7. `lake build LogicUnity.Lanes.OpusA7.Leaf` (builds all three): success.
+Zero sorry, zero native_decide. Axioms are a subset of {propext, Classical.choice, Quot.sound}
+(L2_split and X5lim_split use none).
+Python (run from ROOT): lanes/opus/A-relblock/probe{,2,3}.py, outputs probe{,2,3}.txt.
+Names used below: Xi = AstraA3/Operators `candidate`; L, X5lim, rel, moves, Below are from OpusA6/AstraA2.
+
+------------------------------------------------------------------------------------------
+PROVED
+------------------------------------------------------------------------------------------
+Relative.lean
+  shiftRoot c r     : replace the entries 0,1,2 of a row with c,c+1,c+2.
+  shiftedBlock c a  := (childBlock a).dropLast.map (shiftRoot c) ++ [nodeRow (a+4) (a+5)]
+  P7                := (L 2).take 11
+  L2_split : L 2 = P7 ++ shiftedBlock 7 12
+     -> the first limit of paired 2 IS the shifted Q' block over a prefix (c = 7, a = 12).
+        So the relative rank_childBlock for c = 7 is literally "rank (L 2) = rank P7 + Xi".
+        The unshifted counterpart is L1_eq_childBlock (L 1 = prefix4 ++ childBlock 5).
+  case_shifted : q.length != 1 -> s.take 3 != [0,1,2] ->
+     case (q ++ [(s,l)]) != .successor  and  case (q ++ [(s,l)]) != .limit
+  shifted_leaf_case (X) (c != 0) (3 <= j) :
+     case (base ++ X ++ [shiftRoot c (nodeRow 0 j)]) is neither .successor nor .limit
+  unshifted_leaf_case : case (base ++ X ++ [nodeRow 0 j]) = .successor
+     -> THE OBSTRUCTION. Qi's type test (Defs 2.15-2.16, `kind`) checks for the literal
+        prefix 0,1,2. AstraA3.rank_append's leaf step (Term.classify leaf case: append
+        nodeRow 0 j, case_node gives a successor, rank +1) has no shifted analogue: for every
+        c != 0 the shifted leaf (c,c+1,c+2,j,j+1)/2 is transient (M) or deleted.
+        So rank_append and rank_childBlock cannot be relativised by re-rooting. Their E-part
+        (childBlock_E / CopyChild.iter_heads) does transport (OpusA6.E_children_rel); only
+        the successor/limit typing fails.
+  Y1_eq : (E X5lim 1).bind (moves 10) = some Y1  and  case Y1 = .limit
+     Y1 (19 rows) = S7 ++ [(7,8,12,13)/1, (7,8,12,13,14)/2, (7,8,12,13,14,15)/3,
+        nodeRow 14 15, (14..17)/1, (14..18)/2, (14..19)/3, nodeRow 18 19]
+  Y1_below : Below Y1 (paired 2)
+Split.lean
+  S7 := (paired 1 ++ flatStart 7) ++ [Foreign.foreign 7]   (11 rows; the prefix pair_gain uses)
+  X5lim_split : X5lim = S7 ++ [nodeRow 9 12]
+  Y1_extends  : S7 <+: Y1
+  S7_stable   : Stable S7
+  S7_rank     : HasRankRaw S7 (candidate + candidate)          (exact: foreign_moves,
+                rank_childBlock, first_pair_rank)
+  X5lim_lower : HasRankRaw X5lim a -> candidate + candidate <= a
+  Y1_lower    : HasRankRaw Y1 a    -> candidate + candidate <= a
+     -> The shifted leaf limit X5lim is a stable prefix of exact rank Xi*2 followed by ONE
+        limit node row (0,1,2,9,12,13)/3. Its parent, row 9 = (7,8,9,10)/1, is the first row
+        of the foreign triple, not a node row. The whole open question for X5 is the gain
+        of this one row over S7. (At n = 1 the corresponding leaf is nodeRow 0 5, gain +1.)
+Leaf.lean
+  leaf := S7 ++ [(7,8,12,13)/1]          (the relative leaf: root is the pointer pair (7,8))
+  Z    := S7 ++ [nodeRow 8 12, (8,12,13,14)/1, (8,12,13,14,15)/2, (8,12,13,14,15,16)/3,
+                 nodeRow 15 16]
+  leaf_prefix : leaf <+: Y1 ;  leaf_stable : Stable leaf
+  leaf_moves  : case leaf = .M  and  moves 6 leaf = some Z  and  case Z = .limit
+  Z_below     : Below Z (paired 2)
+  Z_lower     : HasRankRaw Z a -> candidate + candidate <= a
+     -> The relative leaf is not a successor. After 6 M moves it is a limit: the leaf becomes
+        nodeRow 8 12 (a node under row 8 = nodeRow 7 8), carrying a new foreign-shaped block
+        rooted at the triple (8,12,13). This is the recursion step a relative theorem has to
+        absorb: in the relative setting a leaf adds a limit, never +1.
+
+Consequence for p_BO: the lower bound stays AstraA3.bo_lower
+(HasRankRaw Named.bo a -> Xi*omega <= a). What the new results give for paired 2
+(rank >= Xi*2 through X5lim, Y1 and Z) is no stronger than pairs_lower. The two pieces are
+new: the exact rank of S7, and the fact that X5lim, Y1 and Z all extend S7.
+
+------------------------------------------------------------------------------------------
+EXECUTED (Python, blp.py via lanes/opus/A-bo/recursive_limit.py)
+------------------------------------------------------------------------------------------
+probe.py  : E(X5lim,1)+10M = Y1 (19 rows), E(X5lim,2)+20M (42 rows). The m = 2 child has
+            (7,8,x,x+1)/1 rows at x = 12, 15, 18 and further pair roots (20,21), (30,31) and
+            (37..) blocks.
+probe2.py : the E(m)-tree below Y1, m in {1,2,3}, depth 2 (13 limit nodes, up to 80 rows).
+            Every node has root rows (0,1,2,x,x+1)/2 only at 3, 5, 7, and an exact unshifted
+            Q' head [nodeRow 0 a, nodeRow a (a+1), (a..a+3)/1, (a..a+4)/2] only at a = 7
+            (inside S7). So below X5 no fresh unshifted Q' block ever appears: rank_childBlock
+            in its current form cannot be applied anywhere in this subtree beyond S7. A
+            relative version is necessary, not merely convenient.
+probe3.py : each cut Y1[:k], k = 11..19, run to its next non-M case. k = 11 (S7) goes in 5 M
+            moves to paired 1 ++ childBlock 7 (= foreign_moves). k = 12, 13, 14 (relative
+            rows) each go in 6 M moves to a limit ending in a foreign-shaped tail rooted at
+            (8,12,13), (12,13,14) and (13,14,15) respectively. k = 15 and 19 are already limits.
+            No cut is a successor.
+
+------------------------------------------------------------------------------------------
+CONJECTURES
+------------------------------------------------------------------------------------------
+R1 (the correct relative statement has a limit leaf). The Q'-type block rooted at a pointer
+   pair (c,c+1) over a stable prefix P of rank b does not have rank b + Xi. Its rank is
+   b + Xi', where Xi' is computed from the "leaf opens a limit" recursion (leaf_moves):
+   one relative leaf itself costs a foreign-shaped block, so Xi' >= Xi.
+   The forced next lemma is a rank_append for words whose leaves are (c,c+1,x,x+1)/1 rows.
+   Its leaf case would be leaf_moves generalised (S ++ [(c,c+1,x,x+1)/1] reaches a
+   foreign-type limit in 6 M moves), not case_node.
+   Falsifier: a proof that rank Z = Xi*2 + (a fixed finite or omega^k gain), or that
+   rank(L 2) = rank(P7) + Xi with rank(P7) = Xi*2.
+R2 (low confidence; A6's C3 restated). rank X5lim >= Xi*omega. Equivalently, the
+   one node row (0,1,2,9,12,13)/3 over S7 gains at least Xi*omega. Falsifier: rank X5lim < Xi*3.
+   Evidence is only structural: the number of relative foreign blocks in E(X5lim,m) grows
+   like 2^m. No rank value has been computed.
+
+REFUTED: none.
+
+------------------------------------------------------------------------------------------
+Files written (nothing existing was edited, no git; supervisor/ and LogicUnity.lean untouched)
+------------------------------------------------------------------------------------------
+lean/LogicUnity/Lanes/OpusA7/Relative.lean, Split.lean, Leaf.lean
+lanes/opus/A-relblock/probe.py, probe2.py, probe3.py (+ .txt outputs), REPORT.txt
+Check log: `lake env lean` on each file, then `lake build LogicUnity.Lanes.OpusA7.Relative`,
+`...Split`, `...Leaf`: all success, 15:16-15:25 CST. The #print axioms output matches the above.
