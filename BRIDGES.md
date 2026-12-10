@@ -560,3 +560,9 @@ least realization φ(k,0) and its translated rows have Qi's rank φ(k,0)
 (`bridge_mul_exact`); the principal shape gives φ(ω,0) on both sides
 (`bridge_principal_exact`). The bridge B5 is no longer "theorem on one side, computation
 on the other" on these rungs.
+
+**B5, addendum 2026-12-10 (A-R45).** The row side of the translation now covers the
+nested-gadget family at every depth (`raw_gadget_level`): k markers with d + 1 pending
+copies, x bare markers, a leaf ↦ veblenWith ((Sd d)^[k] (ω^·)) (1 + x) 0; the reflection side
+(oracle) shows d + 1 nested gadgets with top b_(d+1)·k + a·x notating ϑ(Ω^(d+2)·k + Ω·x)
+for d ≤ 1. Exact two-sided (from definitions) up to φ(ω,0): A-R42, A-R44.
