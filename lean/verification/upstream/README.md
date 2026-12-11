@@ -20,3 +20,24 @@ no replacement presentation and no extra axioms.
 SHA-256, and byte count. `check_formalization.py` validates all three content
 checks before building. The axiom audit also checks the transitive dependencies
 of the new original-presentation theorems.
+
+
+## Optional extended Lineages overlay
+
+The original Γ-gadget replay and the later cross-repository IV-6
+targets use more than the two default mirrors. From Logic Unity's
+root, with a local Logic Lineages Git checkout containing commit
+`0b62da0e54fe139b0ad8b82d218b1584aa7837dd`:
+
+```sh
+python3 lean/verification/prepare_lineages_overlay.py --checkout /path/to/logic-lineages
+(cd lean/verification && lake build +LogicUnity.CrossRepo.TripleOmegaSuccessorBoundary)
+```
+
+The script reads the revision's Git objects, independently checks all
+151 manifest entries, adds only missing files, and never changes the
+sibling checkout or an existing destination. Run it without
+`--checkout` to verify an already prepared overlay. The extended
+imports are not needed for the default verification target list.
+The newer named builds do not replace the earlier full verification
+receipt.
