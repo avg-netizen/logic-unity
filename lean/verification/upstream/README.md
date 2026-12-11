@@ -41,3 +41,15 @@ sibling checkout or an existing destination. Run it without
 imports are not needed for the default verification target list.
 The newer named builds do not replace the earlier full verification
 receipt.
+
+The continuation also has independently checked named targets:
+
+```sh
+(cd lean/verification && lake build +LogicUnity.CrossRepo.OriginalAllFiniteNested)
+(cd lean/verification && lake build +LogicUnity.CrossRepo.IV6FiniteDiagramOutsideStrips)
+```
+
+The first checks the original signed nested family at every finite
+depth. The second checks finite transport with auxiliary canonical
+cuts, an arbitrary allowed old context, and additional points outside
+the open cut strips. Neither is the unrestricted comparison theorem.
