@@ -142,7 +142,10 @@ void print_row(const Row& r) {
     std::cout<<"]/"<<r.step;
 }
 int main(int argc,char** argv) {
-    if (argc!=4) throw std::runtime_error("usage: replay first-limit.txt child-index maximum-moves");
+    if (argc!=4 && (argc!=5 || std::string(argv[4])!="--events"))
+        throw std::runtime_error("usage: replay first-limit.txt child-index maximum-moves [--events]");
+    const bool events_enabled=argc==5;
+    std::vector<std::pair<unsigned,std::size_t>> events;
     std::ifstream in(argv[1]); std::size_t rows;
     if (!(in>>rows) || rows!=71) throw std::runtime_error("expected 71 rows");
     Pattern p;
@@ -165,8 +168,23 @@ int main(int argc,char** argv) {
             std::cout<<"child "<<m<<" after "<<j<<" rows "<<p.size()<<" case "<<cls<<" window ["<<a<<","<<b<<")";
             print_row(p.back()); std::cout<<" completions "<<changes<<" last "<<last_change<<" fallback "<<fallback<<std::endl;
         }
-        if (j==cap || cls!="M") return 0;
+        if (j==cap || cls!="M") {
+            std::uint32_t hash=2166136261u;
+            auto feed=[&](std::uint32_t x){ hash=(hash^x)*16777619u; };
+            for (const auto& row:p) {
+                feed(std::uint32_t(row.a.size())); feed(std::uint32_t(row.step));
+                for (Index x:row.a) feed(x);
+            }
+            std::cout<<"checksum "<<std::hex<<hash<<std::dec<<"\n";
+            if (events_enabled) {
+                std::cout<<"events";
+                for (auto [step,count]:events) std::cout<<" "<<step<<":"<<count;
+                std::cout<<"\n";
+            }
+            return 0;
+        }
         auto old=p.size()-1;
+        const auto old_changes=changes;
         if (!stable) ++fallback;
         if (j<256) {
             Pattern q=p; Pattern cc=*c;
@@ -178,6 +196,7 @@ int main(int argc,char** argv) {
             auto n=advance(p,std::move(*c),stable);
             changes+=n;if (n) last_change=j+1;
         }
+        if (events_enabled && old_changes!=changes) events.emplace_back(j+1,changes-old_changes);
         stable=stable_prefix(p,stable?old:0);
     }
 }
