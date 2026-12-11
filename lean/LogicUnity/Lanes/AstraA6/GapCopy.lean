@@ -131,7 +131,7 @@ theorem frame_get {U D B : Pat} {a : ℕ}
       List.getD_append_right U B _ _ (by omega)]
     exact List.getD_map B ([],0) (mapRow (sh (U.length+1) D.length))
 
-private theorem first_three_sh (h d : ℕ) (h3 : 3≤h) (t : Row) :
+theorem first_three_sh (h d : ℕ) (h3 : 3≤h) (t : Row) :
     (t.map (sh h d)).take 3=[0,1,2] ↔ t.take 3=[0,1,2] := by
   have xx (x j : ℕ) (hj : j<h) : sh h d x=j ↔ x=j := by
     have jj : sh h d j=j := if_pos hj

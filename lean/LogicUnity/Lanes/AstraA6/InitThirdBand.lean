@@ -80,7 +80,7 @@ private theorem third_high_entry (n x : ℕ) (lo : 69≤x) (hi : x≤71+n) :
   simp only [apEntry,show 69+1=70 from rfl,show 69+2=71 from rfl,a,b,j,thirdHead,
     if_neg (not_lt_of_ge hi),if_neg (show ¬x<0 by omega),if_neg (not_lt_of_ge lo)]
 
-private def thirdDest (n : ℕ) := 262+2*n
+def thirdDest (n : ℕ) := 262+2*n
 
 private theorem source69 (n : ℕ) :
     ap [64,65,66,68,69,70] (thirdT n) 69 =
@@ -129,7 +129,7 @@ private theorem third_append {α β : Type} (g : α→Option β) {A B : List α}
     subst C
     simp only [List.cons_append,optMap,gx,ih G]
 
-private def thirdCopyHeader (n : ℕ) : Row := [195+2*n,196+2*n,197+2*n,198+2*n,261+2*n,thirdDest n]
+def thirdCopyHeader (n : ℕ) : Row := [195+2*n,196+2*n,197+2*n,198+2*n,261+2*n,thirdDest n]
 
 private theorem third_band_map (n k : ℕ) (hk : k≤n+1) :
     optMap (thirdTransport n) (initGapBand k)=
