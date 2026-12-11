@@ -110,6 +110,59 @@ theorem stable_append_owner_windows {U : Pat} (a p w k : ℕ)
     · simp only [List.length_append,ownerWindows_length]; omega
     · rwa [List.getD_append U _ ([],0) _ inU]
 
+
+/-- All addresses are within the prefix and its single forward slot. -/
+def EndBound (P : Pat) : Prop :=
+  ∀ r∈P, ∀ x∈r.1, x≤P.length+1
+
+theorem ownerWindows_endBound {U : Pat} {p a : ℕ} (hb : EndBound U)
+    (hU : U.length+1=p) (ap : a+2<p) (w k : ℕ) :
+    EndBound (U++ownerWindows a p w k) := by
+  induction k with
+  | zero=>simpa [ownerWindows] using hb
+  | succ k ih=>
+    intro r hr x hx
+    rw [ownerWindows,←List.append_assoc] at hr ⊢
+    simp only [List.length_append,ownerWindow_length,ownerWindows_length]
+    rcases List.mem_append.mp hr with ho|hn
+    · have bound := ih r ho x hx
+      simp only [List.length_append,ownerWindows_length] at bound
+      omega
+    · have bound := ownerWindow_bound a (p+(w+1)*k) w (by omega) r hn x hx
+      simp only [ownerWindow_length] at bound
+      omega
+
+private theorem first_head_endBound (n : ℕ) : EndBound (head n) := by
+  intro r hr x hx
+  have Hlen := head_length n
+  rw [head,List.mem_append] at hr
+  rcases hr with hp|hn
+  · rw [paired_history,List.mem_append] at hp
+    rcases hp with hb|ht
+    · simp only [base,List.mem_cons,List.not_mem_nil,or_false] at hb
+      rcases hb with rfl|rfl <;> simp_all <;> omega
+    · have h := (PairMoves.history_info n).2.2 r ht x hx
+      omega
+  · simp only [List.mem_cons,List.not_mem_nil,or_false] at hn
+    rcases hn with rfl|rfl
+    · simp [nodeRow] at hx; omega
+    · simp [nodeRow,show (2*n+5:ℕ)≠0 by omega] at hx; omega
+
+private theorem shifted_endBound {P : Pat} (hb : EndBound P) {c : ℕ} (n : ℕ)
+    (h : (head n).length=c+1) (pos : 0<P.length) :
+    EndBound (head n++(P.drop 1).map (relRow c false)) := by
+  intro r hr x hx
+  simp only [List.length_append,List.length_map,List.length_drop,h]
+  rcases List.mem_append.mp hr with hR|hP
+  · have H := first_head_endBound n r hR x hx
+    rw [h] at H
+    omega
+  · obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hP
+    rw [relRow_false] at hx
+    obtain ⟨v,hv,rfl⟩ := List.mem_map.mp hx
+    have H := hb s (List.mem_of_mem_drop hs) v hv
+    omega
+
 structure OwnerWindowPrefix (U : Pat) (a p depth : ℕ) : Prop where
   length_eq : U.length+1 = p
   starts : ∃ xs : Pat, U = ([0,1,2],1) :: xs
@@ -117,6 +170,7 @@ structure OwnerWindowPrefix (U : Pat) (a p depth : ℕ) : Prop where
   anchor_in : a+1 < U.length
   anchor : U.getD (a+1) ([],0) = ([a,a+1,a+2,a+3],1)
   chain : TerminalOwnerChain U a depth
+  endBound : EndBound U
 
 /-- The active width decreases by precisely one, independently of the
 positive fundamental index. All earlier blocks and the owner chain
@@ -185,28 +239,40 @@ theorem owner_window_positive_step {U : Pat} {a p depth : ℕ}
       [([0,1,2,q-2+2,j,j+1],3)]) = .limit at lim
     rw [show q-2+2=q by omega] at lim
     simpa [P,vStarts,nodeRow,show q ≠ 0 by omega,List.append_assoc] using lim
-  exact ⟨⟨vLen,⟨_,vStarts⟩,vStable,vIn,vAnchor,vChain⟩,shapeE,move,kindL⟩
+  exact ⟨⟨vLen,⟨_,vStarts⟩,vStable,vIn,vAnchor,vChain,ownerWindows_endBound ctx.endBound plen p0 (w+1) t⟩,shapeE,move,kindL⟩
 
 private theorem L_owner_window_anchor (n : ℕ) :
     let a := (n+1)*(n+1+4)
     ∃ xs : Pat, L (n+1) = base ++ xs ++
-      [([a,a+1,a+2,a+3],1),windowFive a (a+3)] ++ tailPair a := by
+      [([a,a+1,a+2,a+3],1),windowFive a (a+3)] ++ tailPair a ∧
+      EndBound (base ++ xs ++ [([a,a+1,a+2,a+3],1)]) := by
   induction n with
   | zero =>
     refine ⟨[([0,1,2,3,4],2),([0,1,2,3,4,5],2),([0,1,2,5,6],2),
-       ([0,1,2,5,6,7],3)],?_⟩
-    decide
+       ([0,1,2,5,6,7],3)],by decide,?_⟩
+    simp [EndBound,base]
   | succ n ih =>
-    obtain ⟨xs,hxs⟩ := ih
+    obtain ⟨xs,hxs,bd⟩ := ih
     let c := 2*(n+1)+5
     let a := (n+1)*(n+1+4)
-    refine ⟨PairMoves.history (n+1) ++
+    let S := base ++ xs ++ [([a,a+1,a+2,a+3],1)]
+    let Y := PairMoves.history (n+1) ++
       [nodeRow 0 c,nodeRow c (c+1)] ++
-      (([([0,1,2,3],1)] ++ xs).map (relRow c false)),?_⟩
-    change L (n+1) = base ++ (xs ++ [([a,a+1,a+2,a+3],1),windowFive a (a+3)]) ++ tailPair a at hxs
+      (([([0,1,2,3],1)] ++ xs).map (relRow c false))
     have cap : (n+2)*(n+2+4)=a+c := by dsimp [a,c]; ring
-    rw [show n+1+1=n+2 by omega,cap,L_next,hxs,rel_base_tailPair]
-    simp [head,paired_history,c,windowFive,relRow_false,List.append_assoc,Nat.add_right_comm]
+    refine ⟨Y,?_,?_⟩
+    · change L (n+1) = base ++ (xs ++ [([a,a+1,a+2,a+3],1),windowFive a (a+3)]) ++ tailPair a at hxs
+      rw [show n+1+1=n+2 by omega,cap,L_next,hxs,rel_base_tailPair]
+      simp [Y,head,paired_history,c,windowFive,relRow_false,List.append_assoc,Nat.add_right_comm]
+    · rw [show n+1+1=n+2 by omega,cap]
+      have H := shifted_endBound (P:=S) (c:=c) bd (n+1)
+        (by rw [head_length]) (by simp [S,base])
+      have E : head (n+1) ++ (S.drop 1).map (relRow c false) =
+          base ++ Y ++ [([a+c,a+c+1,a+c+2,a+c+3],1)] := by
+        simp [head,paired_history,S,base,Y,c,List.append_assoc,
+          Nat.add_comm,Nat.add_left_comm]
+        exact ⟨by congr 1 <;> omega, by omega, by omega, by omega⟩
+      rwa [E] at H
 
 private theorem TerminalOwnerChain.cut {U S : Pat} {a d : ℕ}
     (h : TerminalOwnerChain (U ++ S) a d) (inU : a < U.length) :
@@ -263,7 +329,7 @@ theorem first_limit_child_opens_window (n m : ℕ) :
   let a := (n+1)*(n+1+4)
   let p := a+3
   let w := 2^(m+1)-1
-  obtain ⟨xs,hxs⟩ := L_owner_window_anchor n
+  obtain ⟨xs,hxs,hbd⟩ := L_owner_window_anchor n
   let anchor : Row × ℕ := ([a,a+1,a+2,a+3],1)
   let U := base ++ xs ++ [anchor]
   have decomp : L (n+1) = U ++ [windowFive a p] ++ tailPair a := by
@@ -308,7 +374,7 @@ theorem first_limit_child_opens_window (n m : ℕ) :
   have stepNorm := (chain.append (ownerWindow a p w)).normalize
     (a := p) (j := p+w+1)
     (stable_append_owner_window a p w stableU (by omega) hAnchor)
-  refine ⟨U,⟨by omega,UStarts,stableU,by omega,hAnchor,chain⟩,Eeq,?_⟩
+  refine ⟨U,⟨by omega,UStarts,stableU,by omega,hAnchor,chain,hbd⟩,Eeq,?_⟩
   change moves (n+1) (U ++ ownerWindow a p (w+1)) =
     some (U ++ ownerWindow a p w ++ [nodeRow p (p+w+1)])
   rw [ownerWindow_succ a p w, ← List.append_assoc]
