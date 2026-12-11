@@ -1,0 +1,29 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "named_builds": {
+    "LogicUnity.Lanes.AstraC4.BothSingularComponent": 3091,
+    "LogicUnity.Lanes.AstraC4.SingularMiddlePads": 3101
+  },
+  "verified_statements": [
+    "no_persistent_twoState_both_binary_singular",
+    "singular_f_middle_zero_one_model",
+    "singular_t_middle_one_two_model"
+  ],
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/Lanes/AstraC4/BothSingularComponent.lean": "5cbe9aeeab9d33fef3e92a8b7584726b87a94830c47cedf9cd621a61a382bb47",
+    "lean/LogicUnity/Lanes/AstraC4/EqualTritPads.lean": "a356ed282809ad2215a56a01a54ff123dcbfdf356e4f60be876583ffe6b8879e",
+    "lean/LogicUnity/Lanes/AstraC4/MiddlePadSubsetModel.lean": "fb9b900f20f652b3781317045b893630e0d8637997fbaea4634327a7e1480505",
+    "lean/LogicUnity/Lanes/AstraC4/NilpotentTernaryComponent.lean": "db6ed1b8a8eec012c32b14c70f96e5da9dbd1e610efb87e0fb9bb830315a2a18",
+    "lean/LogicUnity/Lanes/AstraC4/SingularMiddlePads.lean": "84bb99fdfe453a36dcfdacf4c6d95d0d790a5b2db4f487f48464bff9e0571e2d",
+    "lean/LogicUnity/Lanes/AstraC4/SingularPadAlphabet.lean": "5ed49c143bfb7637ad5c0ac4b918a7dfd43eb59e164b806430ebf26a46fa7e87",
+    "lean/LogicUnity/Lanes/AstraC4/TwoStateSingularClassification.lean": "199a4402bbb69310bfe06b2e9c9636cf05bc37d0464608cc40610e9b0ecb9591",
+    "tracks/C-collatz/code/check_regular_middle_certificate.py": "ac17d0d0e46a743b1cbeef852ebd0c5946b06465b6e5c438b82ebc5a2f3e9a1d",
+    "tracks/C-collatz/evidence/single-singular-middle-01-3-3-tail4.json": "6abd2ad0a245896574a6e172cd2fed7c124a1a499799eae8478e78dd38d02548",
+    "tracks/C-collatz/evidence/single-singular-middle-12-3-3-tail4.json": "de2169d4fe745f1a52365f98f2edb9da8ef537f5c25808d292a4da2a305f347d"
+  },
+  "scope": "Named algebra and support-component targets plus read-only Python certificate replay; not a full Lean verification gate."
+}

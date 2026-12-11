@@ -39,7 +39,7 @@ theorem nonnegative_nilpotent_zero_column {ι : Type*} [Fintype ι] [Nonempty ι
 
 /-- Within a support component, an off-diagonal entry in a column of some
 digit must be nonzero as soon as the component has at least two coordinates. -/
-private theorem component_not_isolated_column (I : MatrixInterp 4) (o : Fin 4)
+theorem component_not_isolated_column (I : MatrixInterp 4) (o : Fin 4)
     {n : ℕ} (e : Fin n ↪ Fin 4) (hc : ∀ i, InClass I o i ↔ i ∈ Set.range e)
     {i j : Fin n} (hij : i ≠ j)
     (hz : ∀ a, IsDigit a → ∀ l, l ≠ j → componentMinor I e a l j = 0) : False := by

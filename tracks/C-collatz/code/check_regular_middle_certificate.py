@@ -2,8 +2,8 @@
 """Read-only verifier for the regular-middle mixed-moment certificate.
 
 Rule indices and offsets in each route are pairs of lowercase base-36
-digits. The word layout is three binary digits, one trit, two binary
-digits, then zero through four binary digits. Markers are literal.
+digits. The layout is three binary digits, one trit, two or three
+binary digits, then zero through four binary digits. Markers are literal.
 """
 import argparse
 from collections import Counter
@@ -20,14 +20,15 @@ RULES = (
 ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 
-def layout(word):
+def layout(word, right_count, alphabet):
     if not (word.startswith("<") and word.endswith(">")):
         raise ValueError(f"bad markers: {word!r}")
     body = word[1:-1]
-    if not (6 <= len(body) <= 10):
+    fixed = 4 + right_count
+    if not (fixed <= len(body) <= fixed + 4):
         raise ValueError(f"bad word length: {word!r}")
-    left, trit, right, tail = body[:3], body[3], body[4:6], body[6:]
-    if trit not in "012" or set(left + right + tail) - {"f", "t"}:
+    left, trit, right, tail = body[:3], body[3], body[4:fixed], body[fixed:]
+    if trit not in alphabet or set(left + right + tail) - {"f", "t"}:
         raise ValueError(f"bad mixed layout: {word!r}")
     return left, trit, right, tail
 
@@ -38,8 +39,8 @@ def masks(bits):
         yield from combinations(ones, n)
 
 
-def features(word):
-    left, trit, right, tail = layout(word)
+def features(word, right_count, alphabet):
+    left, trit, right, tail = layout(word, right_count, alphabet)
     for l in masks(left):
         for r in masks(right):
             p, q = len(l), len(r)
@@ -51,7 +52,13 @@ def features(word):
 
 
 def verify(data):
-    if data.get("schema") != "regular-middle-v1" or data.get("layout") != [3, 1, 2, 4]:
+    if data.get("schema") == "regular-middle-v1" and data.get("layout") == [3, 1, 2, 4]:
+        right_count, alphabet = 2, "012"
+    elif (data.get("schema") == "single-singular-middle-v1"
+          and data.get("layout") == [3, 1, 3, 4]
+          and data.get("trits") in ("01", "12")):
+        right_count, alphabet = 3, data["trits"]
+    else:
         raise ValueError("unsupported certificate")
     total = Counter()
     steps = 0
@@ -61,8 +68,8 @@ def verify(data):
             raise ValueError(f"bad weight at row {row}")
         if not packed or len(packed) % 2 or set(packed) - set(ALPHABET):
             raise ValueError(f"bad route encoding at row {row}")
-        layout(source)
-        layout(target)
+        layout(source,right_count,alphabet)
+        layout(target,right_count,alphabet)
         word, seen = source, set()
         for j in range(0, len(packed), 2):
             rule = ALPHABET.index(packed[j])
@@ -78,9 +85,9 @@ def verify(data):
         if word != target:
             raise ValueError(f"wrong target at row {row}")
         spanning += len(seen) == len(RULES)
-        for key in features(source):
+        for key in features(source,right_count,alphabet):
             total[key] += weight
-        for key in features(target):
+        for key in features(target,right_count,alphabet):
             total[key] -= weight
     if not spanning or any(total.values()):
         raise ValueError("missing all-rule route or nonzero weighted feature balance")

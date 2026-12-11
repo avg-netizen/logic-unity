@@ -202,6 +202,73 @@ theorem LinearRadix.singular_middle_plane_diagonal {V : Type*} [AddCommGroup V] 
     cz', ab', ac', mul_comm] <;> first | assumption | exact wa.symm | exact wz'.symm |
       (first | left; assumption | right; assumption)
 
+set_option maxHeartbeats 800000 in
+/-- If both binary maps are singular, the nonzero difference is a
+nonzero scalar multiple of binary zero. A nonzero two-sided middle
+pad acts on the other coordinate and has nonzero square. -/
+theorem both_singular_plane_difference_scale {V : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] {F T B : Module.End ℝ V}
+    (dim : finrank ℝ V = 2) (rf : finrank ℝ F.range = 1) (split : IsCompl F.range F.ker)
+    (ft : Commute F T) (fb : Commute F B) (bt : ¬ IsUnit T)
+    (bn : B ≠ 0) (tn : T ≠ 0) (en : T ≠ F) (pad : TwoSidedPad (T - F) B) :
+    (∃ c : ℝ, c ≠ 0 ∧ T - F = c • F) ∧ B * B ≠ 0 := by
+  obtain ⟨basis,f,fn,diag⟩ := singular_binary_basis dim rf split
+  let M := LinearMap.toMatrixAlgEquiv basis
+  change M F = _ at diag
+  have entry {X Y : Mat₂} (h : X = Y) (i j : Fin 2) :=
+    congrArg (fun Z : Mat₂ => Z i j) h
+  have off {X : Module.End ℝ V} (comm : Commute F X) :
+      M X 0 1 = 0 ∧ M X 1 0 = 0 := by
+    have h : M F * M X = M X * M F := by rw [← map_mul, comm.eq, map_mul]
+    have u := entry h 0 1
+    have v := entry h 1 0
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, diag, fn] using And.intro u v
+  obtain ⟨t01,t10⟩ := off ft
+  obtain ⟨b01,b10⟩ := off fb
+  have nonzero_digit {X : Module.End ℝ V} (xn : X ≠ 0) (x01 : M X 0 1 = 0)
+      (x10 : M X 1 0 = 0) (x0 : M X 0 0 = 0) : M X 1 1 ≠ 0 := by
+    intro x1
+    apply xn
+    apply M.injective
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [x0,x1,x01,x10]
+  have dp : (M T - M F) * M B = 0 := by
+    have h := congrArg M pad.1
+    simpa only [map_mul,map_sub,map_zero] using h
+  have p0 := entry dp 0 0
+  have p1 := entry dp 1 1
+  simp [Matrix.mul_apply,Fin.sum_univ_two,diag,t01,t10,b01,b10] at p0 p1
+  have t0 : M T 0 0 ≠ 0 := by
+    intro z
+    have b0 : M B 0 0 = 0 := p0.resolve_left (by simpa [z] using fn)
+    have bz := nonzero_digit bn b01 b10 b0
+    exact nonzero_digit tn t01 t10 z (p1.resolve_right bz)
+  have td : (M T).det = 0 := by
+    by_contra hn
+    exact bt ((isUnit_map_iff M T).mp
+      ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hn)))
+  rw [Matrix.det_fin_two,t01,zero_mul,sub_zero] at td
+  have t1 := (mul_eq_zero.mp td).resolve_left t0
+  have diff : M T 0 0 - f ≠ 0 := by
+    intro z
+    apply en
+    apply M.injective
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [diag,t01,t10,t1,sub_eq_zero.mp z]
+  have b0 : M B 0 0 = 0 := p0.resolve_left diff
+  have b1 := nonzero_digit bn b01 b10 b0
+  let c := (M T 0 0 - f) / f
+  refine ⟨⟨c, div_ne_zero diff fn, ?_⟩, ?_⟩
+  · apply M.injective
+    simp only [map_sub, map_smul]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [diag,t01,t10,t1,c,div_mul_cancel₀ _ fn]
+  · intro z
+    have w : M B * M B = 0 := by simpa only [map_mul,map_zero] using congrArg M z
+    have w1 := entry w 1 1
+    exact (mul_ne_zero b1 b1) (by simpa [Matrix.mul_apply,Fin.sum_univ_two,b10] using w1)
+
 /-- The global square-rank lower bound survives on a two-state component as
 nonzero square, even for a component with incoming and outgoing edges. -/
 theorem twoState_strict_f_square_ne_zero (I : MatrixInterp 4)
@@ -432,6 +499,7 @@ end
 end LogicUnity.Lanes.AstraC4
 
 #print axioms LogicUnity.Lanes.AstraC4.LinearRadix.singular_middle_plane_diagonal
+#print axioms LogicUnity.Lanes.AstraC4.both_singular_plane_difference_scale
 #print axioms LogicUnity.Lanes.AstraC4.twoState_strict_f_square_ne_zero
 #print axioms LogicUnity.Lanes.AstraC4.twoState_strict_singular_f_split
 #print axioms LogicUnity.Lanes.AstraC4.twoState_singular_binary_padding
