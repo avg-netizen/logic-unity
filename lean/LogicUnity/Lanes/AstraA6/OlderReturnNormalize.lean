@@ -58,7 +58,7 @@ theorem locally_of_stable_first {P : Pat} (S : Stable P)
     simp only [List.append_nil] at T
     exact triv_next_le (by omega) (by omega) T
 
-private theorem positive_blocks_local {U B : Pat} {h : ℕ} (hu : U.length+1=h)
+theorem positive_blocks_local {U B : Pat} {h : ℕ} (hu : U.length+1=h)
     (pos : 0<B.length) (bound : ∀ r∈B, ∀ x∈r.1, x≤h+B.length)
     (stable : LocallyStable (U++B)) (k : ℕ) :
     LocallyStable (U++(suffixLayout h B pos bound).blocks h (k+1)) := by
@@ -77,7 +77,7 @@ private theorem positive_blocks_local {U B : Pat} {h : ℕ} (hu : U.length+1=h)
     change LocallyStable ((U++L.blocks h (k+1))++B.map (mapRow (sh h (h+B.length*(k+1)-h))))
     simpa only [Nat.add_sub_cancel_left] using W
 
-private theorem copied_stem_first_block {U B : Pat} {h : ℕ}
+theorem copied_stem_first_block {U B : Pat} {h : ℕ}
     (pos : 0<B.length) (bound : ∀ r∈B, ∀ x∈r.1, x≤h+B.length) (k : ℕ) :
     U++B<+:U++(suffixLayout h B pos bound).blocks h (k+1) := by
   let L := suffixLayout h B pos bound
@@ -91,7 +91,7 @@ private theorem copied_stem_first_block {U B : Pat} {h : ℕ}
     rw [Layout.blocks,←List.append_assoc]
     exact ih.trans (List.prefix_append ..)
 
-private theorem entries_shift_append {U D B : Pat} {h : ℕ}
+theorem entries_shift_append {U D B : Pat} {h : ℕ}
     (front : EntriesBounded (U++D)) (old : EntriesBounded (U++B)) :
     EntriesBounded ((U++D)++B.map (mapRow (sh h D.length))) := by
   intro z hz x hx
@@ -107,7 +107,7 @@ private theorem entries_shift_append {U D B : Pat} {h : ℕ}
     unfold sh
     split <;> omega
 
-private theorem positive_blocks_entries {U B : Pat} {h : ℕ}
+theorem positive_blocks_entries {U B : Pat} {h : ℕ}
     (pos : 0<B.length) (bound : ∀ z∈B, ∀ x∈z.1, x≤h+B.length)
     (old : EntriesBounded (U++B)) (k : ℕ) :
     EntriesBounded (U++(suffixLayout h B pos bound).blocks h (k+1)) := by
@@ -126,7 +126,7 @@ private theorem positive_blocks_entries {U B : Pat} {h : ℕ}
     change EntriesBounded ((U++L.blocks h (k+1))++B.map (mapRow (sh h (h+B.length*(k+1)-h))))
     simpa only [Nat.add_sub_cancel_left] using W
 
-private theorem shifted_older_stems {d h v : ℕ} (dh : d+2<h) (hv : h<v) (offset k : ℕ) :
+theorem shifted_older_stems {d h v : ℕ} (dh : d+2<h) (hv : h<v) (offset k : ℕ) :
     (fixedStemRows [d,d+1,d+2,h] 3 v k).map (mapRow (sh h offset))=
       fixedStemRows [d,d+1,d+2,h+offset] 3 (v+offset) k := by
   induction k with
