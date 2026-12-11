@@ -127,30 +127,44 @@ private theorem lower_insert_local (n : ℕ) : LocallyStable (twoGapLow++twoGapL
     (by decide : ∀ z∈twoGapLow, suitable z.1=true → Local twoGapLow z)
     (fun z hz=>init_even_band _ _ _ (by rfl) z hz)
 
-theorem init_three_gap_step (n i : ℕ) (hi : i < 15) :
-    Raw.case (thirdGapState n i)=.M ∧ M (thirdGapState n i)=some (thirdGapState n (i+1)) := by
-  have C := third_gap_cert ⟨i,hi⟩
-  unfold thirdGapCert at C
-  dsimp only at C
-  let t := thirdGapTerm i
-  let s := thirdGapTerm (i+1)
-  let a := fromEnd t.1 (t.2+2)
-  obtain ⟨len,pos,up,adj,app,st,kind,loc,safe⟩ := C
-  let Q0 : SingletonChart (thirdGapRef++[]) t s :=
-    ⟨a,len,pos,up,rfl,adj,app,st,kind,loc⟩
-  have QS (j : ℕ) (hj : j∈([71,135,263] : List ℕ)) : Q0.Safe j :=
-    ⟨(safe j hj).1,(safe j hj).2.1,(safe j hj).2.2⟩
+/-- Insert the same extra width at the three fixed cuts, keeping an
+arbitrary additional reference chart above the highest cut. -/
+def thirdGapFrame (n : ℕ) (X : Pat) : Pat :=
+  twoGapFrame n (twoGapBody++[thirdGapAnchor]++thirdGapBand n++X.map (mapRow (sh 263 n)))
+
+@[simp] theorem thirdGapFrame_nil (n : ℕ) : thirdGapFrame n []=thirdGapBody n := by
+  simp only [thirdGapFrame,thirdGapBody,List.map_nil,List.append_nil]
+
+theorem thirdGapFrame_rows (n : ℕ) (X : Pat) :
+    thirdGapFrame n X=thirdGapBody n++X.map (mapRow (thirdGapMap n)) := by
+  rw [thirdGapFrame,twoGapFrame_append,thirdGapBody]
+  simp only [List.map_map,mapRow,thirdGapMap]
+  congr 2
+  funext r
+  cases r
+  simp only [Function.comp_apply,mapRow,List.map_map,Function.comp_assoc]
+
+/-- Singletons supported by any upper chart are relocated without building
+a new symbolic proof for each width. All three cuts are tested separately. -/
+theorem init_three_frame_move (n : ℕ) {X : Pat} {t s : Row × ℕ}
+    (Q0 : SingletonChart (thirdGapRef++X) t s)
+    (safe : ∀ j∈([71,135,263] : List ℕ), Q0.Safe j) :
+    Raw.case (thirdGapFrame n X++[mapRow (thirdGapMap n) t])=.M ∧
+      M (thirdGapFrame n X++[mapRow (thirdGapMap n) t])=
+        some (thirdGapFrame n X++[mapRow (thirdGapMap n) s]) := by
   have l3 : thirdGapRef.length+1=263 := by simp [thirdGapRef_len]
   have p3 : 2≤thirdGapRef.length := by simp [thirdGapRef_len]
-  have S3 : Q0.Safe (thirdGapRef.length+1) := by rw [l3]; exact QS 263 (by decide)
+  have S3 : Q0.Safe (thirdGapRef.length+1) := by rw [l3]; exact safe 263 (by decide)
   let Q3 := Q0.insert p3 S3 (high_insert_local n)
-  let B2 := twoGapBody++[thirdGapAnchor]++thirdGapBand n
-  have E2 : frame thirdGapRef (thirdGapBand n) []=(twoGapLow++twoGapMiddle)++B2 := by
-    simp only [frame,List.map_nil,List.append_nil,thirdGapRef,B2,List.append_assoc]
+  let B2 := twoGapBody++[thirdGapAnchor]++thirdGapBand n++X.map (mapRow (sh 263 n))
+  have E2 : frame thirdGapRef (thirdGapBand n) X=(twoGapLow++twoGapMiddle)++B2 := by
+    unfold frame
+    rw [l3]
+    simp only [thirdGapBand,fixedStemRows_length,thirdGapRef,B2,List.append_assoc]
   let Q02 := Q3.rebase E2
   have Q2s (j : ℕ) (hj : j≤thirdGapRef.length+1) (mem : j∈([71,135,263] : List ℕ)) :
       Q02.Safe j := (Q3.rebase_safe E2 j).mpr
-    (Q0.insert_safe_below p3 S3 (high_insert_local n) hj (QS j mem))
+    (Q0.insert_safe_below p3 S3 (high_insert_local n) hj (safe j mem))
   have l2 : (twoGapLow++twoGapMiddle).length+1=135 := by rw [twoGapMid_length]
   have p2 : 2≤(twoGapLow++twoGapMiddle).length := by rw [twoGapMid_length]; decide
   have S2 : Q02.Safe ((twoGapLow++twoGapMiddle).length+1) := by
@@ -172,8 +186,8 @@ theorem init_three_gap_step (n i : ℕ) (hi : i < 15) :
     simp only [frame_length,List.length_append]
     omega
   have W := Q1.raw_move len1
-  have E : frame twoGapLow (twoGapLowerBand n) B1=thirdGapBody n := by
-    simp only [thirdGapBody,twoGapFrame,B1,B2]
+  have E : frame twoGapLow (twoGapLowerBand n) B1=thirdGapFrame n X := by
+    simp only [thirdGapFrame,twoGapFrame,B1,B2]
   rw [E] at W
   have S (r : Row × ℕ) : mapRow (sh (twoGapLow.length+1) (twoGapLowerBand n).length)
        (mapRow (sh ((twoGapLow++twoGapMiddle).length+1) (twoGapUpperBand n).length)
@@ -181,7 +195,23 @@ theorem init_three_gap_step (n i : ℕ) (hi : i < 15) :
        mapRow (thirdGapMap n) r := by
     simp only [thirdGapMap,l1,l2,l3,twoGapLowerBand,twoGapUpperBand,thirdGapBand,
       fixedStemRows_length,mapRow,List.map_map]
-  simpa only [thirdGapState,S,t,s] using W
+  simpa only [S] using W
+
+theorem init_three_gap_step (n i : ℕ) (hi : i < 15) :
+    Raw.case (thirdGapState n i)=.M ∧ M (thirdGapState n i)=some (thirdGapState n (i+1)) := by
+  have C := third_gap_cert ⟨i,hi⟩
+  unfold thirdGapCert at C
+  dsimp only at C
+  let t := thirdGapTerm i
+  let s := thirdGapTerm (i+1)
+  let a := fromEnd t.1 (t.2+2)
+  obtain ⟨len,pos,up,adj,app,st,kind,loc,safe⟩ := C
+  let Q0 : SingletonChart (thirdGapRef++[]) t s :=
+    ⟨a,len,pos,up,rfl,adj,app,st,kind,loc⟩
+  have QS (j : ℕ) (hj : j∈([71,135,263] : List ℕ)) : Q0.Safe j :=
+    ⟨(safe j hj).1,(safe j hj).2.1,(safe j hj).2.2⟩
+  have W := init_three_frame_move n Q0 QS
+  simpa only [thirdGapState,thirdGapFrame_nil,t,s] using W
 
 theorem init_three_gap_moves (n i r : ℕ) (b : i+r≤15) :
     moves r (thirdGapState n i)=some (thirdGapState n (i+r)) := by

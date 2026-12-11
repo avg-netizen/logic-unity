@@ -99,7 +99,7 @@ private theorem consecutive_chain (P : Pat) (z : ℕ)
 private def thirdTerminal (n : ℕ) : Row :=
   [0,1,2,3,5,6,7,133+n,134+n,135+2*n,261+2*n,262+2*n,263+3*n,264+3*n]
 
-private def thirdCopyRow (n : ℕ) : Row × ℕ :=
+def thirdCopyRow (n : ℕ) : Row × ℕ :=
   ([133+n,134+n,135+2*n,261+2*n,262+2*n,263+3*n,264+3*n],3)
 
 theorem init_third_exact_terminal (n : ℕ) :
