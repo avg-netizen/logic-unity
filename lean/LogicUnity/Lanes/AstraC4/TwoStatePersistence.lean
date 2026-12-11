@@ -60,14 +60,7 @@ theorem persistent_two_state_component_structure (I : MatrixInterp 4)
   have rl := componentMinor_linearRadix I o e hc hw
   have bf : Function.Bijective (G .f) := twoState_minor_bijective_of_regular I o e hc .f hf
   have bt : Function.Bijective (G .t) := twoState_minor_bijective_of_regular I o e hc .t ht
-  have sing : (localDigit I o .d1).det = 0 := by
-    by_contra hb
-    obtain ⟨w,hcount,hn⟩ := persistent 4
-    apply hn
-    apply Matrix.mulVec_injective
-    funext v
-    rw [← difference_word_apply,local_regular_word_zero I hw h00 o hf hb w hcount]
-    simp
+  have sing := local_middle_singular_of_persistent I hw h00 o hf persistent
   have hB : finrank ℝ (G .d1).range = 1 :=
     twoState_strict_singular_minor_rank_one I o e hc hw h00 hs (a := .d1) trivial sing
   have hA : finrank ℝ (G .d0).range = 1 := by
@@ -75,11 +68,7 @@ theorem persistent_two_state_component_structure (I : MatrixInterp 4)
     exact hB
   have dim : finrank ℝ (Fin 2 → ℝ) = 2 := by simp
   have onMinor : ∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧ word (G .f) (G .t-G .f) w ≠ 0 := by
-    by_contra! hfinit
-    obtain ⟨k,hk⟩ := hfinit
-    obtain ⟨w,hcount,hn⟩ := persistent (max k 1)
-    exact hn (local_bitTerm_zero_of_componentMinor I o e hc (max k 1) (le_max_right _ _)
-      (fun v hv => hk v ((le_max_left _ _).trans hv)) w hcount)
+    exact componentMinor_persistent_of_local I o e hc persistent
   obtain ⟨hl,_,_,_,_,_,_,_,_⟩ := rank_one_ternary_plane_geometry dim rl bf bt hA
   obtain ⟨compl,agree,ba,ca,differ,hDiff⟩ := persistent_rank_one_ternary_plane dim rl bf bt hA onMinor
   have transfer {a b : Sym} (equality : G a = G b) : D a = D b :=

@@ -13,6 +13,12 @@ import LogicUnity.Lanes.AstraC4.SourceBlockDegree
 import LogicUnity.Lanes.AstraC4.PersistentLocalDifference
 import LogicUnity.Lanes.AstraC4.TwoStatePersistence
 import LogicUnity.Lanes.AstraC4.SourceThreeStatePersistence
+import LogicUnity.Lanes.AstraC4.SinkSingleton
+import LogicUnity.Lanes.AstraC4.ThreeStateSingletonPersistence
+import LogicUnity.Lanes.AstraC4.SingularBinaryPlane
+import LogicUnity.Lanes.AstraC4.SourceThreeStateSingularBinary
+import LogicUnity.Lanes.AstraC4.SourceTernaryPaddedDegree
+import LogicUnity.Lanes.AstraC4.SourceRegularExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -156,6 +162,22 @@ example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 
       ∀ w : List Bool, 2 ≤ w.count true → ∀ x ∈ A.range,
         DifferenceSpace.word (D .f) (D .t - D .f) w x = 0 :=
   strict_source_three_state_component_structure I hw h00 hs s o source hc hf ht
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) (o : Fin 4) (e : Fin 2 ↪ Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range e)
+    (hp : ∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0) :
+    (localDigit I o .d1).det = 0 :=
+  strict_persistent_twoState_middle_singular I hw h00 hs o e hc hp
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    (s o : Fin 4) (source : SourceSingleton I s) (hc : ∀ i, InClass I o i ↔ i ≠ s)
+    (hf : (localDigit I o .f).det ≠ 0) (ht : (localDigit I o .t).det ≠ 0) :
+    ∀ r, ¬ I.StrictlyOrients r :=
+  no_strict_of_regular_binary_source_component I hw h00 s o source hc hf ht
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -324,6 +346,7 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.strict_dim4_persistent_component_rank_dichotomy,
     `LogicUnity.Lanes.AstraC4.persistent_two_state_component_structure,
     `LogicUnity.Lanes.AstraC4.threeState_class_range,
+    `LogicUnity.Lanes.AstraC4.source_componentProject_digit,
     `LogicUnity.Lanes.AstraC4.threeStateDigit_bijective,
     `LogicUnity.Lanes.AstraC4.strict_source_three_state_geometry,
     `LogicUnity.Lanes.AstraC4.three_state_incident_two_differences_zero,
@@ -335,6 +358,42 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.three_state_split_persistent_iff_kernel_disagreement,
     `LogicUnity.Lanes.AstraC4.persistent_three_state_component_structure,
     `LogicUnity.Lanes.AstraC4.strict_source_three_state_component_structure,
+    `LogicUnity.Lanes.AstraC4.componentMinor_persistent_of_local,
+    `LogicUnity.Lanes.AstraC4.local_middle_singular_of_persistent,
+    `LogicUnity.Lanes.AstraC4.strict_singular_three_state_rank_two,
+    `LogicUnity.Lanes.AstraC4.strict_persistent_three_state_component_structure,
+    `LogicUnity.Lanes.AstraC4.sinkSingleton_right_marker,
+    `LogicUnity.Lanes.AstraC4.sinkSingleton_of_positive_marker_entry,
+    `LogicUnity.Lanes.AstraC4.sinkSingleton_seen,
+    `LogicUnity.Lanes.AstraC4.sinkSingleton_binary_eq_of_d1_ne_zero,
+    `LogicUnity.Lanes.AstraC4.sinkSingleton_unequal_ternary,
+    `LogicUnity.Lanes.AstraC4.sinkSingleton_zero_binary_eq,
+    `LogicUnity.Lanes.AstraC4.strict_sink_component_middle_rank_two_of_d1_ne_zero,
+    `LogicUnity.Lanes.AstraC4.strict_three_state_persistent_of_matching_singleton,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_component_structure,
+    `LogicUnity.Lanes.AstraC4.singular_binary_plane_two_differences_zero,
+    `LogicUnity.Lanes.AstraC4.strict_twoState_singular_binary_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_persistent_twoState_middle_singular,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_singular_f_split,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_singular_f_regular_t,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_mixed_word_zero,
+    `LogicUnity.Lanes.AstraC4.source_word_zero_of_projected_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_padded_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_trit_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_binary_trit_word_zero,
+    `LogicUnity.Lanes.AstraC3.no_strict_of_pad_features,
+    `LogicUnity.Lanes.AstraC4.pad_bit_model_of_right_pad,
+    `LogicUnity.Lanes.AstraC4.pad_bit_model_of_single_trit,
+    `LogicUnity.Lanes.AstraC4.SparsePadBalance.at_pack_sorted,
+    `LogicUnity.Lanes.AstraC4.SparsePadBalance.balanced,
+    `LogicUnity.Lanes.AstraC4.SparsePadBalance.covers,
+    `LogicUnity.Lanes.AstraC4.SourcePaddedRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.SourcePaddedRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.SourcePaddedRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.SourcePaddedRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_source_padded_bit_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_regular_binary_source_component,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_t_singular_of_zero_scalar,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

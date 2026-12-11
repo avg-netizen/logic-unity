@@ -1896,3 +1896,19 @@ annihilate the plane, even with binary-zero factors interleaved. The
 kernel-line criterion also holds on any persistent three-state component
 with rank-two ternary zero and two invertible binary digits.
 [C-R32](tracks/C-collatz/notes/C-R32.md)
+
+## Lean update X0008-41f359e5
+
+**LU-C-T49** — CONSTRAINT, KERNEL-CHECKED. A strict real dimension-four
+candidate with a source singleton and a complementary three-state
+component must have a singular binary block on that component. A
+single ternary pad gives a marked bit-degree-two model in the regular
+case, and a five-prefix-bit certificate cancels its coefficients and
+its anchored offsets. [C-R33](tracks/C-collatz/notes/C-R33.md)
+
+**LU-C-T50** — CONSTRAINT, KERNEL-CHECKED. Every persistent two-state
+component of a strict real dimension-four candidate has singular
+ternary one. A regular ternary-one block with singular binaries forces
+the two binary maps to have rank one on the component, and every word
+with at least two binary differences then vanishes.
+[C-R33](tracks/C-collatz/notes/C-R33.md)

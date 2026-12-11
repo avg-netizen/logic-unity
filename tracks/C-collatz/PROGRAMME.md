@@ -370,3 +370,13 @@ the kernel line, while two differences annihilate the plane. The
 nilpotent ternary case is excluded by strong connectivity, including
 when the distinguished coordinate is on the singleton.
 [C-R32](notes/C-R32.md)
+
+C-R33 excludes strictness with a source singleton and two regular
+binary digits on its three-state complement. A one-trit pad gives a
+quadratic model in the binary prefix bits, and an exact rewrite
+certificate cancels the model. If binary zero is singular on that
+component, its rank and square rank are both two. On the sink side, a
+nonzero ternary-one scalar forces equal binary diagonals and puts
+persistence on the three-state complement. A persistent two-state
+component must have singular ternary one, regardless of its binary
+ranks. [C-R33](notes/C-R33.md)

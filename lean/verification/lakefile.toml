@@ -16,6 +16,10 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraC4.PersistentLocalDifference",
   "LogicUnity.Lanes.AstraC4.TwoStatePersistence",
   "LogicUnity.Lanes.AstraC4.SourceThreeStatePersistence",
+  "LogicUnity.Lanes.AstraC4.ThreeStateSingletonPersistence",
+  "LogicUnity.Lanes.AstraC4.SingularBinaryPlane",
+  "LogicUnity.Lanes.AstraC4.SourceThreeStateSingularBinary",
+  "LogicUnity.Lanes.AstraC4.SourceRegularExclusion",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
   "LogicUnity.Lanes.OpusA7.Split"

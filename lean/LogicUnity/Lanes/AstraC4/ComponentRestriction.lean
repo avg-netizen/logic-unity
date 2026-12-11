@@ -161,5 +161,18 @@ theorem local_bitTerm_zero_of_componentMinor (k : ℕ) (hk : 1 ≤ k)
     exact congrFun h j
   · exact local_difference_word_outside I o e hc w (hk.trans hw) x hi
 
+/-- Persistent difference words for a padded block also persist on its minor. -/
+theorem componentMinor_persistent_of_local
+    (hp : ∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0) :
+    ∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      word (componentMinor I e .f).mulVecLin
+        ((componentMinor I e .t).mulVecLin - (componentMinor I e .f).mulVecLin) w ≠ 0 := by
+  intro k
+  by_contra! all
+  obtain ⟨w, hw, hnonzero⟩ := hp (max k 1)
+  exact hnonzero (local_bitTerm_zero_of_componentMinor I o e hc (max k 1)
+    (le_max_right _ _) (fun v hv => all v ((le_max_left _ _).trans hv)) w hw)
+
 end
 end LogicUnity.Lanes.AstraC4

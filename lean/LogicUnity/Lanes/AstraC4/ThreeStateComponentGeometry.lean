@@ -24,6 +24,26 @@ abbrev threeStateDigit (I : MatrixInterp 4) (s : Fin 4) (a : Sym) :
     Module.End ℝ (Fin 3 → ℝ) :=
   (componentMinor I (threeStateEmbedding s) a).mulVecLin
 
+/-- Projection drops the source coordinate and intertwines every leading digit. -/
+theorem source_componentProject_digit (I : MatrixInterp 4) (s : Fin 4)
+    (source : SourceSingleton I s) (a : Sym) (ha : IsDigit a) (x : V4) :
+    componentProject (threeStateEmbedding s) ((leading I a).mulVecLin x) =
+      threeStateDigit I s a (componentProject (threeStateEmbedding s) x) := by
+  classical
+  funext i
+  change ∑ j, leading I a (s.succAbove i) j * x j =
+    ∑ j, leading I a (s.succAbove i) (s.succAbove j) * x (s.succAbove j)
+  symm
+  apply Fintype.sum_of_injective (threeStateEmbedding s) (threeStateEmbedding s).injective
+  · intro j hj
+    have eq : j = s := by
+      by_contra ne
+      exact hj (Fin.exists_succAbove_eq ne)
+    subst j
+    rw [source a ha _ (s.succAbove_ne i), zero_mul]
+  · intro j
+    rfl
+
 /-- Regularity of a padded digit gives bijectivity of its actual three-state action. -/
 theorem threeStateDigit_bijective (I : MatrixInterp 4) (s o : Fin 4)
     (hc : ∀ i, InClass I o i ↔ i ≠ s) (a : Sym) (reg : (localDigit I o a).det ≠ 0) :

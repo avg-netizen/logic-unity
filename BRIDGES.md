@@ -715,3 +715,11 @@ that axis by all five digits contradicts strong connectivity.
 Together with the incident-image descent, this puts the persistent
 binary action on a line complementary to the ternary image plane.
 [C-R32](tracks/C-collatz/notes/C-R32.md)
+
+Using the empty binary tail as an anchor keeps the original affine
+contributions and both markers in the padded moment argument. The
+three-state image-plane bound then supplies a quadratic model in
+individual prefix bits, with one extra difference available for the
+source coordinate. Exact rewrite moments cancel this model and close
+the regular-binary source-singleton case.
+[C-R33](tracks/C-collatz/notes/C-R33.md)

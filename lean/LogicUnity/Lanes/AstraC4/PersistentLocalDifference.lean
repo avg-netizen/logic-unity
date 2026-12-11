@@ -55,8 +55,23 @@ theorem strict_dim4_persistent_local_difference (I : MatrixInterp 4)
   refine ⟨4, fun w hw => ?_⟩
   simp [MatrixInterp.coef, five_differences_of_four I four w (by omega)]
 
-/-- In a component witnessing persistent differences, the binary-zero or
-ternary-one digit is singular. -/
+/-- Persistence with regular binary zero forces singular ternary one. -/
+theorem local_middle_singular_of_persistent (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0) (o : Fin 4)
+    (hf : (localDigit I o .f).det ≠ 0)
+    (persistent : ∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0) :
+    (localDigit I o .d1).det = 0 := by
+  by_contra hb
+  obtain ⟨w, hwc, hn⟩ := persistent 4
+  apply hn
+  apply Matrix.mulVec_injective
+  funext v
+  rw [← difference_word_apply, local_regular_word_zero I hw h00 o hf hb w hwc]
+  simp
+
+/-- A strict candidate has a persistent component with singular binary zero
+or ternary one. -/
 theorem strict_dim4_persistent_singular_component (I : MatrixInterp 4)
     (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
     {r : Rule} (hs : I.StrictlyOrients r) :
@@ -67,13 +82,6 @@ theorem strict_dim4_persistent_singular_component (I : MatrixInterp 4)
   refine ⟨o, ?_, persistent⟩
   by_cases hf : (localDigit I o .f).det = 0
   · exact Or.inl hf
-  · apply Or.inr
-    by_contra hb
-    obtain ⟨w, hwc, hn⟩ := persistent 4
-    apply hn
-    apply Matrix.mulVec_injective
-    funext v
-    rw [← difference_word_apply, local_regular_word_zero I hw h00 o hf hb w hwc]
-    simp
+  · exact Or.inr (local_middle_singular_of_persistent I hw h00 o hf persistent)
 
 end LogicUnity.Lanes.AstraC4

@@ -31,20 +31,24 @@ def terms (D : ℕ) (e : PadPoint) : List (PadKey × ℕ) :=
   (.offset e.prefixBits e.trits,1) :: (List.range (D+1)).map
     (fun j => (.term e.trits e.tailBits j,(bitNumber e.prefixBits).choose j))
 
-def valueOfTerms (v : PadKey → ℝ) (l : List (PadKey × ℕ)) : ℝ :=
+def valueOfTerms {κ : Type} (v : κ → ℝ) (l : List (κ × ℕ)) : ℝ :=
   (l.map fun t => (t.2:ℝ) * v t.1).sum
 
-def keyWeight (j : PadKey) (l : List (PadKey × ℕ)) : ℕ :=
+def keyWeight {κ : Type} [DecidableEq κ] (j : κ) (l : List (κ × ℕ)) : ℕ :=
   (l.map fun t => if j = t.1 then t.2 else 0).sum
 
+def PadModelWith {κ : Type} (I : MatrixInterp 4) (k h : ℕ) (allow : PadPoint → Bool)
+    (features : PadPoint → List (κ × ℕ)) : Prop :=
+  ∃ v : κ → ℝ, ∀ e : PadPoint, e.prefixBits.length = k → e.trits.length = h → allow e = true →
+    I.eval e.word 0 4 = valueOfTerms v (features e)
+
 def PadModelWhere (I : MatrixInterp 4) (k h D : ℕ) (allow : PadPoint → Bool) : Prop :=
-  ∃ v : PadKey → ℝ, ∀ e : PadPoint, e.prefixBits.length = k → e.trits.length = h → allow e = true →
-    I.eval e.word 0 4 = valueOfTerms v (terms D e)
+  PadModelWith I k h allow (terms D)
 
 def PadModel (I : MatrixInterp 4) (k h D : ℕ) (allow : List (Fin 3) → Bool := fun _ => true) : Prop :=
   PadModelWhere I k h D (fun e => allow e.trits)
 
-private theorem eval_terms (v : PadKey → ℝ) (K : Finset PadKey) (l : List (PadKey × ℕ))
+private theorem eval_terms {κ : Type} [DecidableEq κ] (v : κ → ℝ) (K : Finset κ) (l : List (κ × ℕ))
     (inc : ∀ t ∈ l, t.1 ∈ K) :
     valueOfTerms v l = ∑ j ∈ K, (keyWeight j l : ℝ) * v j := by
   induction l with
@@ -64,8 +68,11 @@ structure PadEdge where
   weight : ℕ
   path : List (Rule × ℕ)
 
-def tally (D : ℕ) (data : List PadEdge) (side : PadEdge → PadPoint) (j : PadKey) :=
-  (data.map fun e => e.weight * keyWeight j (terms D (side e))).sum
+def featureTally {κ : Type} [DecidableEq κ] (features : PadPoint → List (κ × ℕ))
+    (data : List PadEdge) (side : PadEdge → PadPoint) (j : κ) :=
+  (data.map fun e => e.weight * keyWeight j (features (side e))).sum
+
+def tally (D : ℕ) := featureTally (terms D)
 
 def goodPadEdge (e : PadEdge) : Bool := runDerivation e.path e.src.word == some e.dst.word
 
@@ -73,33 +80,40 @@ def goodShape (k h : ℕ) (e : PadEdge) : Bool :=
   e.src.prefixBits.length == k && e.dst.prefixBits.length == k &&
   e.src.trits.length == h && e.dst.trits.length == h
 
-def usesKeys (D : ℕ) (K : List PadKey) (e : PadEdge) : Bool :=
-  (terms D e.src ++ terms D e.dst).all (fun t => K.contains t.1)
+def usesFeatureKeys {κ : Type} [DecidableEq κ] (features : PadPoint → List (κ × ℕ))
+    (K : List κ) (e : PadEdge) : Bool :=
+  (features e.src ++ features e.dst).all (fun t => K.contains t.1)
 
-private theorem pad_expand (I : MatrixInterp 4) (D : ℕ) (v : PadKey → ℝ)
-    (K : Finset PadKey) (data : List PadEdge) (s : PadEdge → PadPoint)
-    (h : ∀ e ∈ data, I.eval (s e).word 0 4 = valueOfTerms v (terms D (s e)))
-    (inc : ∀ e ∈ data, ∀ t ∈ terms D (s e), t.1 ∈ K) :
+def usesKeys (D : ℕ) := usesFeatureKeys (terms D)
+
+private theorem pad_expand {κ : Type} [DecidableEq κ] (I : MatrixInterp 4)
+    (features : PadPoint → List (κ × ℕ)) (v : κ → ℝ)
+    (K : Finset κ) (data : List PadEdge) (s : PadEdge → PadPoint)
+    (h : ∀ e ∈ data, I.eval (s e).word 0 4 = valueOfTerms v (features (s e)))
+    (inc : ∀ e ∈ data, ∀ t ∈ features (s e), t.1 ∈ K) :
     (data.map fun e => (e.weight:ℝ) * I.eval (s e).word 0 4).sum =
-      ∑ j ∈ K, (tally D data s j : ℝ) * v j := by
+      ∑ j ∈ K, (featureTally features data s j : ℝ) * v j := by
   induction data with
-  | nil => simp [tally]
+  | nil => simp [featureTally]
   | cons e l ih =>
     have ev := (h e (by simp)).trans (eval_terms v K _ (inc e (by simp)))
     have tail := ih (fun e he => h e (by simp [he])) (fun e he => inc e (by simp [he]))
     simp only [List.map_cons,List.sum_cons,ev,tail,Finset.mul_sum]
-    simp only [tally,List.map_cons,List.sum_cons,Nat.cast_add,Nat.cast_mul,add_mul,Finset.sum_add_distrib]
+    simp only [featureTally,List.map_cons,List.sum_cons,Nat.cast_add,Nat.cast_mul,add_mul,Finset.sum_add_distrib]
     congr 1
     apply Finset.sum_congr rfl
     intro j _
     ring
 
-theorem no_strict_of_pad_point_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
-    {k h D : ℕ} (allow : PadPoint → Bool) (model : PadModelWhere I k h D allow) (K : List PadKey) (e0 : PadEdge) (rest : List PadEdge)
+theorem no_strict_of_pad_features {κ : Type} [DecidableEq κ]
+    (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {k h : ℕ} (allow : PadPoint → Bool) (features : PadPoint → List (κ × ℕ))
+    (model : PadModelWith I k h allow features) (K : List κ) (e0 : PadEdge) (rest : List PadEdge)
     (valid : (e0::rest).all goodPadEdge = true) (shape : (e0::rest).all (goodShape k h) = true)
     (admissible : (e0::rest).all (fun e => allow e.src && allow e.dst) = true)
-    (keys : (e0::rest).all (usesKeys D K) = true)
-    (bal : K.all (fun j => tally D (e0::rest) PadEdge.src j == tally D (e0::rest) PadEdge.dst j) = true)
+    (keys : (e0::rest).all (usesFeatureKeys features K) = true)
+    (bal : K.all (fun j => featureTally features (e0::rest) PadEdge.src j ==
+      featureTally features (e0::rest) PadEdge.dst j) = true)
     (pos : Rule → ℕ) (mem : ∀ r, (r,pos r) ∈ e0.path) (weight : 0 < e0.weight) :
     ∀ r, ¬ I.StrictlyOrients r := by
   obtain ⟨v,hv⟩ := model
@@ -111,11 +125,11 @@ theorem no_strict_of_pad_point_where (I : MatrixInterp 4) (hw : I.WeaklyOrients)
   have ok (e) (he : e ∈ L) : allow e.src = true ∧ allow e.dst = true := by
     simpa using List.all_eq_true.mp admissible e he
   have keys' (e) (he : e ∈ L) := List.all_eq_true.mp keys e he
-  simp only [usesKeys,List.all_eq_true,List.contains_iff_mem] at keys'
-  have source := pad_expand I D v K.toFinset L PadEdge.src
+  simp only [usesFeatureKeys,List.all_eq_true,List.contains_iff_mem] at keys'
+  have source := pad_expand I features v K.toFinset L PadEdge.src
     (fun e he => hv e.src (shape' e he).1.1.1 (shape' e he).1.2 (ok e he).1)
     (fun e he t ht => List.mem_toFinset.mpr (keys' e he t (List.mem_append_left _ ht)))
-  have dest := pad_expand I D v K.toFinset L PadEdge.dst
+  have dest := pad_expand I features v K.toFinset L PadEdge.dst
     (fun e he => hv e.dst (shape' e he).1.1.2 (shape' e he).2 (ok e he).2)
     (fun e he t ht => List.mem_toFinset.mpr (keys' e he t (List.mem_append_right _ ht)))
   have equal : (L.map fun e => (e.weight:ℝ) * I.eval e.src.word 0 4).sum =
@@ -123,7 +137,7 @@ theorem no_strict_of_pad_point_where (I : MatrixInterp 4) (hw : I.WeaklyOrients)
     rw [source,dest]
     apply Finset.sum_congr rfl
     intro j hj
-    rw [show tally D L PadEdge.src j = tally D L PadEdge.dst j from
+    rw [show featureTally features L PadEdge.src j = featureTally features L PadEdge.dst j from
       beq_iff_eq.mp (List.all_eq_true.mp bal j (List.mem_toFinset.mp hj))]
   intro r hs
   have we (e) (he : e ∈ rest) : (e.weight:ℝ)*I.eval e.dst.word 0 4 ≤ (e.weight:ℝ)*I.eval e.src.word 0 4 :=
@@ -133,6 +147,16 @@ theorem no_strict_of_pad_point_where (I : MatrixInterp 4) (hw : I.WeaklyOrients)
   have result := add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left strict (show 0 < (e0.weight:ℝ) by exact_mod_cast weight)) (List.sum_le_sum we)
   simp only [L,List.map_cons,List.sum_cons] at equal
   linarith
+
+theorem no_strict_of_pad_point_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {k h D : ℕ} (allow : PadPoint → Bool) (model : PadModelWhere I k h D allow) (K : List PadKey) (e0 : PadEdge) (rest : List PadEdge)
+    (valid : (e0::rest).all goodPadEdge = true) (shape : (e0::rest).all (goodShape k h) = true)
+    (admissible : (e0::rest).all (fun e => allow e.src && allow e.dst) = true)
+    (keys : (e0::rest).all (usesKeys D K) = true)
+    (bal : K.all (fun j => tally D (e0::rest) PadEdge.src j == tally D (e0::rest) PadEdge.dst j) = true)
+    (pos : Rule → ℕ) (mem : ∀ r, (r,pos r) ∈ e0.path) (weight : 0 < e0.weight) :
+    ∀ r, ¬ I.StrictlyOrients r :=
+  no_strict_of_pad_features I hw h00 allow (terms D) model K e0 rest valid shape admissible keys bal pos mem weight
 
 theorem no_strict_of_pad_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
     {k h D : ℕ} (allow : List (Fin 3) → Bool) (model : PadModel I k h D allow) (K : List PadKey) (e0 : PadEdge) (rest : List PadEdge)

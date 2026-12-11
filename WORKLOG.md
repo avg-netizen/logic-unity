@@ -1612,3 +1612,19 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 214 local modules and audited 588 theorems using
   only standard axioms. All 219 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0008-41f359e5
+
+- **C.** Sol derived the ternary-padded degree bound, found the weighted
+  routes, and formalized the anchored bit-moment model. Astra checked the
+  route replay and exact balance. Codex combined them to exclude regular
+  binary blocks on the three-state complement of a source singleton
+  under strictness.
+- Sol showed that regular ternary one forces finite difference degree
+  for rank-one binary digits on a plane. Astra checked the sink
+  singleton scalar and persistence constraints and the singular binary
+  zero geometry on the three-state source complement.
+  [C-R33](tracks/C-collatz/notes/C-R33.md)
+- The serial gate built 224 local modules and audited 650 theorems using
+  only standard axioms. All 229 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

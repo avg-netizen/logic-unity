@@ -2,6 +2,7 @@ import LogicUnity.Lanes.AstraC4.ThreeStateComponentGeometry
 import LogicUnity.Lanes.AstraC4.ThreeStateIncidentDescent
 import LogicUnity.Lanes.AstraC4.ThreeStateSplitPersistence
 import LogicUnity.Lanes.AstraC4.NilpotentTernaryComponent
+import LogicUnity.Lanes.AstraC4.PersistentLocalDifference
 
 /-! Binary difference bounds on the three-state complement of a source singleton. -/
 
@@ -58,6 +59,34 @@ theorem persistent_three_state_component_structure (I : MatrixInterp 4)
   exact ⟨three_state_image_ker_compl_of_nonincident dim hA split,
     (three_state_split_persistent_iff_kernel_disagreement dim rel bf bt hA split).mp persistent,
     three_state_split_two_differences_zero_on_range dim rel bf bt hA split⟩
+
+/-- Any persistent three-state component of a strict candidate with regular
+binary digits has rank-two ternary image and a complementary kernel line.
+The fourth state's position in the support is unrestricted. -/
+theorem strict_persistent_three_state_component_structure (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
+    (s o : Fin 4) (hc : ∀ i, InClass I o i ↔ i ≠ s)
+    (hf : (localDigit I o .f).det ≠ 0) (ht : (localDigit I o .t).det ≠ 0)
+    (persistent : ∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0) :
+    let D := threeStateDigit I s
+    let A := D .d0
+    Module.finrank ℝ A.range = 2 ∧ IsCompl A.range A.ker ∧
+      (∃ x ∈ A.ker, D .t x ≠ D .f x) ∧
+      ∀ w : List Bool, 2 ≤ w.count true → ∀ x ∈ A.range,
+        word (D .f) (D .t - D .f) w x = 0 := by
+  let e := threeStateEmbedding s
+  have hclass := threeState_class_range I s o hc
+  have bf := threeStateDigit_bijective I s o hc .f hf
+  have bt := threeStateDigit_bijective I s o hc .t ht
+  have rel := componentMinor_linearRadix I o e hclass hw
+  have singular := local_middle_singular_of_persistent I hw h00 o hf persistent
+  have hB := strict_singular_three_state_rank_two I hw h00 hs s o hc .d1 trivial singular
+  have hA : Module.finrank ℝ (threeStateDigit I s .d0).range = 2 := by
+    rw [← (rel.common_image bf bt).1]
+    exact hB
+  exact ⟨hA, persistent_three_state_component_structure I hw o e hclass bf bt hA
+    (componentMinor_persistent_of_local I o e hclass persistent)⟩
 
 /-- A strict source-singleton candidate with regular binary digits on the
 three-state component requires a split ternary kernel carrying unequal binary actions. -/

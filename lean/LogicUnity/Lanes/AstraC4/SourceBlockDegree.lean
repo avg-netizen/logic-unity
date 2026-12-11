@@ -131,19 +131,20 @@ theorem strict_source_component_middle_rank_three (I : MatrixInterp 4) (hw : I.W
     ((strict_rank_ge_three I hw h00 hs (s := .d1) trivial).trans
       (rank_localBlock I o _ (leading_supported I (a := .d1) trivial)))
 
-/-- The actual three-state complementary middle digit has rank exactly two. -/
-theorem strict_source_component_middle_rank_two (I : MatrixInterp 4) (hw : I.WeaklyOrients)
+/-- A singular digit on a three-state component of a strict candidate has rank two. -/
+theorem strict_singular_three_state_rank_two (I : MatrixInterp 4) (hw : I.WeaklyOrients)
     (h00 : ∀ a, 1 ≤ I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
-    (s o : Fin 4) (source : SourceSingleton I s) (hclass : ∀ i, InClass I o i ↔ i ≠ s) :
-    ((leading I .d1).submatrix s.succAbove s.succAbove).rank = 2 := by
-  let M := (leading I .d1).submatrix s.succAbove s.succAbove
-  have rank3 := strict_source_component_middle_rank_three I hw h00 hs s o source hclass
-  have rankBound := local_rank_le_minor_add_one I s o hclass .d1
+    (s o : Fin 4) (hclass : ∀ i, InClass I o i ↔ i ≠ s)
+    (a : Sym) (ha : IsDigit a) (singular : (localDigit I o a).det = 0) :
+    ((leading I a).submatrix s.succAbove s.succAbove).rank = 2 := by
+  let M := (leading I a).submatrix s.succAbove s.succAbove
+  have rank3 := rank_three_of_singular singular
+    ((strict_rank_ge_three I hw h00 hs ha).trans (rank_localBlock I o _ (leading_supported I ha)))
+  have rankBound := local_rank_le_minor_add_one I s o hclass a
   rw [rank3] at rankBound
   change 3 ≤ M.rank + 1 at rankBound
-  have singular : M.det = 0 := (local_det_minor I s o hclass .d1).symm.trans
-    (strict_source_component_middle_singular I hw h00 hs s o source hclass)
-  obtain ⟨v,hv,hzero⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr singular
+  have minorSingular : M.det = 0 := (local_det_minor I s o hclass a).symm.trans singular
+  obtain ⟨v,hv,hzero⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr minorSingular
   have kernel_ne : M.mulVecLin.ker ≠ ⊥ := by
     intro he
     have hmem : v ∈ M.mulVecLin.ker := hzero
@@ -155,6 +156,14 @@ theorem strict_source_component_middle_rank_two (I : MatrixInterp 4) (hw : I.Wea
   rw [Module.finrank_fin_fun] at dim
   change M.rank = 2
   omega
+
+/-- The actual three-state complementary middle digit has rank exactly two. -/
+theorem strict_source_component_middle_rank_two (I : MatrixInterp 4) (hw : I.WeaklyOrients)
+    (h00 : ∀ a, 1 ≤ I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
+    (s o : Fin 4) (source : SourceSingleton I s) (hclass : ∀ i, InClass I o i ↔ i ≠ s) :
+    ((leading I .d1).submatrix s.succAbove s.succAbove).rank = 2 :=
+  strict_singular_three_state_rank_two I hw h00 hs s o hclass .d1 trivial
+    (strict_source_component_middle_singular I hw h00 hs s o source hclass)
 
 end
 end LogicUnity.Lanes.AstraC4
