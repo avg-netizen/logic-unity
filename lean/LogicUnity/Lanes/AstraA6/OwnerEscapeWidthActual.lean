@@ -88,10 +88,11 @@ private theorem ownerWindowBoundary_actual_width_word {a n : ℕ} (w : ℕ) {U :
     exact hb
   exact ⟨pre,d,ws,plen,dh,st,ch,starts,B,by rw [same]; exact expand⟩
 
-theorem firstLimitNormalizedEscapeChild_width_site_with_bound (n m : ℕ) (c : WindowChoices (windowWidthIndex m))
+theorem firstLimitNormalizedEscapeChild_width_site_with_provenance (n m : ℕ) (c : WindowChoices (windowWidthIndex m))
     (j : ℕ) : ∃ (d : ℕ) (X : WidthState d n),
       firstLimitNormalizedEscapeChild n m c j=X.1.pattern (widthWord 1 X.2) ∧
-      (0<j → EndBound X.1.pre) := by
+      (0<j → EndBound X.1.pre ∧
+        ∃ u : EscapeSite d n, X.1=u.advance (widthWord 1 X.2) 1) := by
   let a := (n+1)*(n+1+4)
   let w := windowWidthIndex m
   let U := Classical.choose (first_limit_child_opens_window n m)
@@ -117,28 +118,43 @@ theorem firstLimitNormalizedEscapeChild_width_site_with_bound (n m : ℕ) (c : W
   have norm := moves_escape_normalized t fit k s.dh s.hv s.size s.stable s.chain
   refine ⟨d,(s.after t k,ws),(Option.some.inj (move.symm.trans norm)).trans (s.after_eq t k).symm,?_⟩
   intro jp
-  change EndBound (s.after t k).pre
   have kp : 0<k := by
     have H : 2≤(2:ℕ)^j := by
       simpa only [Nat.pow_one] using Nat.pow_le_pow_right (by decide : 0<2) (by omega : 1≤j)
     dsimp [k]
     omega
   obtain ⟨u,uk⟩ := Nat.exists_eq_succ_of_ne_zero kp.ne'
-  have ft := ((templateFits_append 1 t [none]).mp fit).1
-  have sourceCeiling : ∀ z∈s.pre, ∀ x∈z.1, x≤s.v+(t.length+2)+1 := by
+  refine ⟨?_,?_⟩
+  · change EndBound (s.after t k).pre
+    have ft := ((templateFits_append 1 t [none]).mp fit).1
+    have sourceCeiling : ∀ z∈s.pre, ∀ x∈z.1, x≤s.v+(t.length+2)+1 := by
+      intro z hz x hx
+      have W := hb z (List.mem_append_left _ (List.mem_append_left _ hz)) x hx
+      simp only [List.length_append,List.length_singleton,templateBlock_length,plen] at W
+      dsimp [s,t]
+      omega
+    rw [uk,EscapeSite.after]
+    apply (s.advance t (u+1)).after_endBound t u ft
+    apply s.advance_endBound_of_ceiling t (u+1) ft
     intro z hz x hx
-    have W := hb z (List.mem_append_left _ (List.mem_append_left _ hz)) x hx
-    simp only [List.length_append,List.length_singleton,templateBlock_length,plen] at W
-    dsimp [s,t]
+    apply (sourceCeiling z hz x hx).trans
+    change s.v+(t.length+2)+1≤s.v+(t.length+2)*(u+1+1)
+    rw [Nat.mul_succ,Nat.mul_succ]
     omega
-  rw [uk,EscapeSite.after]
-  apply (s.advance t (u+1)).after_endBound t u ft
-  apply s.advance_endBound_of_ceiling t (u+1) ft
-  intro z hz x hx
-  apply (sourceCeiling z hz x hx).trans
-  change s.v+(t.length+2)+1≤s.v+(t.length+2)*(u+1+1)
-  rw [Nat.mul_succ,Nat.mul_succ]
-  omega
+  · change ∃ u : EscapeSite d n, s.after t k=u.advance t 1
+    have final (q : ℕ) (z : EscapeSite d n) : ∃ u : EscapeSite d n, z.after t (q+1)=u.advance t 1 := by
+      induction q generalizing z with
+      | zero=>exact ⟨z,rfl⟩
+      | succ q ih=>exact ih (z.advance t (q+2))
+    rw [uk]
+    exact final u s
+
+theorem firstLimitNormalizedEscapeChild_width_site_with_bound (n m : ℕ) (c : WindowChoices (windowWidthIndex m))
+    (j : ℕ) : ∃ (d : ℕ) (X : WidthState d n),
+      firstLimitNormalizedEscapeChild n m c j=X.1.pattern (widthWord 1 X.2) ∧
+      (0<j → EndBound X.1.pre) := by
+  obtain ⟨d,X,e,P⟩ := firstLimitNormalizedEscapeChild_width_site_with_provenance n m c j
+  exact ⟨d,X,e,fun h=>(P h).1⟩
 
 theorem firstLimitNormalizedEscapeChild_width_site (n m : ℕ) (c : WindowChoices (windowWidthIndex m))
     (j : ℕ) : ∃ (d : ℕ) (X : WidthState d n),
