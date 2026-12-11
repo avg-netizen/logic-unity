@@ -13,6 +13,7 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraA6.OwnerWindowDescent",
   "LogicUnity.Lanes.AstraC4.RegularMiddleExclusion",
   "LogicUnity.Lanes.AstraC4.MiddleDeterminantExclusion",
+  "LogicUnity.Lanes.AstraC4.ActualPairPosition",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
   "LogicUnity.Lanes.AstraC4.ObservableKernelLine",
