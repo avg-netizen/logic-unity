@@ -31,7 +31,7 @@ private theorem next_double_coeff_extend {d D N : ℕ} (C : PowerContext (d+1) D
     (C.extend z).nextDoubleCoeffTop j q c w p a=C.nextDoubleCoeffTop j q c w p a+nestedPower a d*z := by
   simp only [PowerContext.nextDoubleCoeffTop,PowerContext.prefix,add_assoc]
 
-private theorem next_double_tail_room {D N : ℕ} (C : PowerContext 0 D)
+theorem next_double_tail_room {D N : ℕ} (C : PowerContext 0 D)
     (c w : O) (p : OmegaPolynomial N) {a u : O} (ea : (ω:O)^a=a)
     (nonzero : ¬(c=0 ∧ w=0 ∧ p.floor=0 ∧ C.floor=0 ∧ u=0)) :
     a≤doubleOmegaScalar c a+(omegaMultiplePower a 2*w+(p.eval a+(C.prefix a+a*u))) := by
