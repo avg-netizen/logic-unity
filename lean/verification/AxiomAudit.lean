@@ -11,6 +11,7 @@ import LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment
 import LogicUnity.Lanes.AstraA6.FirstChildNormalForm
 import LogicUnity.Lanes.AstraA6.OwnerWindowDescent
 import LogicUnity.Lanes.AstraC4.RegularMiddleExclusion
+import LogicUnity.Lanes.AstraC4.MiddleDeterminantExclusion
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -826,6 +827,8 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.regular_middle_pair_mixed_tail_agree,
     `LogicUnity.Lanes.AstraC4.strict_regular_middle_shared_model,
     `LogicUnity.Lanes.AstraC4.no_strict_of_regular_middle_pair,
+    `LogicUnity.Lanes.AstraC4.no_persistent_twoState_both_binary_singular,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_persistent_matching_middle_pair,
     `LogicUnity.Lanes.AstraC4.fullSplitCoefficient_gap_agrees_of_leading,
     `LogicUnity.Lanes.AstraC4.singleton_affine_model_of_ordered_middle_pad,
     `LogicUnity.Lanes.AstraC4.ordered_singleton_mixed_coefficients,
