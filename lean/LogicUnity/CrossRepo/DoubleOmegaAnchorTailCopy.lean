@@ -96,15 +96,16 @@ theorem higher_omega_end_le_double_anchor {a : O} (ea : (ω:O)^a=a) (N : ℕ) :
 /-- Copy two fixed anchor blocks and an independently protected tail
 using one finite witness. The tail guard is local to q; the older
 nested-power guard is supplied for free. -/
-theorem protected_two_anchor_tail_reflect_with_bands (hR : presents (·≤1) true R)
+theorem protected_anchor_head_trace (hR : presents (·≤1) true R)
     {c : ℕ} (c2 : 2≤c) (D N : ℕ) {G : O→O} {floor a r : O} (ea : (ω:O)^a=a)
-    (faFloor : floor<a) (ra : r<a) (Ga : G a≤doubleOmegaAnchor a)
-    (q : Finset O) (qBound : ∀ x∈q,x≤doubleOmegaAnchor a)
+    (faFloor : floor<a) (ra : r<a)
+    (q : Finset O) (qBound : ∀ x∈q,x≤doubleOmegaCopies c a+G a+r)
     (qLift : ∀ f : O→O, AddCopy R 1 q f → (∀ x∈q,x<a→f x=x) →
       (ω:O)^(f a)=f a → floor<f a →
       (∀ i ≤ D, nestedPower (f a) i≤f (nestedPower a i)) →
       (∀ i ≤ N, higherOmegaPower (f a) i≤f (higherOmegaPower a i)) →
-      omegaMultiplePower (f a) 2≤f (omegaMultiplePower a 2) → G (f a)≤f (G a))
+      omegaMultiplePower (f a) 2≤f (omegaMultiplePower a 2) →
+      doubleOmegaAnchor (f a)≤f (doubleOmegaAnchor a) → G (f a)≤f (G a))
     (reach : R 1 a (doubleOmegaCopies c a+G a+(r+1))) :
     ∀ p<a, ∃ d, p<d ∧ d<a ∧ floor<d ∧ r<d ∧ (ω:O)^d=d ∧
       R 1 d (doubleOmegaCopies c d+G d+r) := by
@@ -155,13 +156,13 @@ theorem protected_two_anchor_tail_reflect_with_bands (hR : presents (·≤1) tru
             · exact faFloor.le.trans at'
             · exact AB.trans Bt
             · exact Bt
-            · exact Ga.trans (AB.trans Bt)
+            · exact le_add_self.trans St
             · exact St
             · rfl
           · rcases Finset.mem_union.mp hx with hx|hx
             · exact (coefficientMarks_le hx).trans Bt
             · rcases Finset.mem_union.mp hx with hq|hN
-              · exact (qBound _ hq).trans (AB.trans Bt)
+              · exact qBound _ hq
               · exact ((higherOmegaCopyMarkers_le ea hN).trans
                   (higher_omega_end_le_double_anchor ea N)).trans (AB.trans Bt)
         · exact (nestedCopyMarkers_le ea hx).trans (sqEnd.trans (AB.trans Bt))
@@ -231,7 +232,7 @@ theorem protected_two_anchor_tail_reflect_with_bands (hR : presents (·≤1) tru
       (fix 1 f1 (one_lt_omega0.trans (omega_lt_of_epsilon ea))) C 2 (by decide)
       (fun i _ i2=>⟨incO (omegaMultiple_mem_markers i2).1,incO (omegaMultiple_mem_markers i2).2⟩)
   have blocks := qLift f (C.restrict mq) (fun x hx xa=>fix x (mq hx) xa)
-    de md sq higher double
+    de md sq higher double one
   have sE := C.add _ fB _ fG _ fS (show B+G a=S from rfl)
   have tE := C.add _ fS _ fr _ ft (show S+r=t from rfl)
   have low : doubleOmegaCopies c (f a)+G (f a)+r≤f t := by
@@ -240,6 +241,23 @@ theorem protected_two_anchor_tail_reflect_with_bands (hR : presents (·≤1) tru
   have reachD := C.row 1 le_rfl _ fa _ ft orig
   exact ⟨f a,dp,hf a fa,md,dr,de,rowOne_between hR le_rfl
     ((source_lt_anchor de).le.trans ((anchor_le_copies de c0).trans (le_self_add.trans le_self_add))) low reachD⟩
+
+theorem protected_two_anchor_tail_reflect_with_bands (hR : presents (·≤1) true R)
+    {c : ℕ} (c2 : 2≤c) (D N : ℕ) {G : O→O} {floor a r : O} (ea : (ω:O)^a=a)
+    (faFloor : floor<a) (ra : r<a) (Ga : G a≤doubleOmegaAnchor a)
+    (q : Finset O) (qBound : ∀ x∈q,x≤doubleOmegaAnchor a)
+    (qLift : ∀ f : O→O, AddCopy R 1 q f → (∀ x∈q,x<a→f x=x) →
+      (ω:O)^(f a)=f a → floor<f a →
+      (∀ i ≤ D, nestedPower (f a) i≤f (nestedPower a i)) →
+      (∀ i ≤ N, higherOmegaPower (f a) i≤f (higherOmegaPower a i)) →
+      omegaMultiplePower (f a) 2≤f (omegaMultiplePower a 2) → G (f a)≤f (G a))
+    (reach : R 1 a (doubleOmegaCopies c a+G a+(r+1))) :
+    ∀ p<a, ∃ d, p<d ∧ d<a ∧ floor<d ∧ r<d ∧ (ω:O)^d=d ∧
+      R 1 d (doubleOmegaCopies c d+G d+r) := by
+  have ab := anchor_le_copies ea (by omega : 0<c)
+  exact protected_anchor_head_trace hR c2 D N ea faFloor ra q
+    (fun x hx=>(qBound x hx).trans (ab.trans (le_self_add.trans le_self_add)))
+    (fun f C fix e fl nested higher second _=>qLift f C fix e fl nested higher second) reach
 
 theorem protected_two_anchor_tail_reflect_with_omega (hR : presents (·≤1) true R)
     {c : ℕ} (c2 : 2≤c) (D N : ℕ) {G : O→O} {floor a r : O} (ea : (ω:O)^a=a)
