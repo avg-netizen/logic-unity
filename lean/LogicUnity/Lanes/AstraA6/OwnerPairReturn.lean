@@ -133,6 +133,32 @@ def EscapeSite.pairLinkAdvance {d n : ℕ} (s : EscapeSite d n) (r k : ℕ) : Es
     exact ⟨Q++(pairLinkLayout d s.h r s.dh).blocks s.v k,by
       rw [hQ]; rfl⟩
 
+/-- Appending any number of whole link/anchor blocks preserves the
+entry ceiling for the recomposed prefix. This does not assume a rank. -/
+theorem EscapeSite.pairLinkAdvance_entry_ceiling {d n : ℕ} (s : EscapeSite d n) (r k : ℕ)
+    (B : ∀ z∈s.pre, ∀ x∈z.1, x≤s.pre.length+1) :
+    ∀ z∈(s.pairLinkAdvance r k).pre, ∀ x∈z.1, x≤(s.pairLinkAdvance r k).pre.length+1 := by
+  let L := pairLinkLayout d s.h r s.dh
+  have cap (k : ℕ) : ∀ z∈L.blocks s.v k, ∀ x∈z.1, x≤s.v+(2+r)*k := by
+    induction k with
+    | zero=>simp [Layout.blocks]
+    | succ k ih=>
+      intro z hz x hx
+      rw [Layout.blocks] at hz
+      rcases List.mem_append.mp hz with old|new
+      · exact (ih z old x hx).trans (by rw [Nat.mul_succ]; omega)
+      · have W := L.bound _ (by have a := s.hv; change s.h+1≤s.v+L.width*k; omega) z new x hx
+        change x≤s.v+(2+r)*k+(2+r) at W
+        simpa only [Nat.mul_succ,Nat.add_assoc] using W
+  intro z hz x hx
+  have eq := (s.pairLinkAdvance r k).size
+  change (s.pairLinkAdvance r k).pre.length+1=s.v+(2+r)*k at eq
+  rw [eq]
+  change z∈s.pre++L.blocks s.v k at hz
+  rcases List.mem_append.mp hz with pre|new
+  · exact (B z pre x hx).trans (by rw [s.size]; omega)
+  · exact cap k z new x hx
+
 theorem EscapeSite.E_pairLinkCut {d n : ℕ} (s : EscapeSite d n) (r m : ℕ) :
     E (s.pairLinkCut r) m=some
       (s.pre++(pairLinkLayout d s.h r s.dh).blocks s.v (2^m)) :=
