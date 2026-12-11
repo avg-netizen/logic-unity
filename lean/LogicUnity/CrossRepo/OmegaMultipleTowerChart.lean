@@ -36,12 +36,12 @@ private theorem stack_source_lt (cs : List O) (i : ℕ) {a : O}
       simpa only [SuccessorTowerStack.eval,nextExponentScalar,mul_zero,zero_add] using ih c
     · exact (nextExponentScalar_low ea wp).trans_le le_self_add
 
-noncomputable def omegaMultipleTowerBand (k : ℕ) (cs : List O) (c w a : O) : O :=
-  omegaMultiplePower a k+SuccessorTowerStack.eval 0 cs a+doubleOmegaScalar c a+omegaMultiplePower a 2*w
+noncomputable def omegaMultipleTowerBand (k : ℕ) (q : O) (cs : List O) (c w a : O) : O :=
+  omegaMultiplePower a k*q+SuccessorTowerStack.eval 0 cs a+doubleOmegaScalar c a+omegaMultiplePower a 2*w
 
-theorem omegaMultipleTowerBand_low {k : ℕ} (kp : 3≤k) (cs : List O) (c w : O)
-    {a : O} (ea : (ω:O)^a=a) : a≤omegaMultipleTowerBand k cs c w a :=
-  (omegaMultiplePower_gt_source ea (by omega : 0<k)).le.trans
+theorem omegaMultipleTowerBand_low {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q) (cs : List O) (c w : O)
+    {a : O} (ea : (ω:O)^a=a) : a≤omegaMultipleTowerBand k q cs c w a :=
+  ((omegaMultiplePower_gt_source ea (by omega : 0<k)).le.trans (scale_multiple_base_le k qp)).trans
     (le_self_add.trans (le_self_add.trans le_self_add))
 
 private theorem omega_multiple_tower_room {cs : List O} {c w a : O} (ea : (ω:O)^a=a)
@@ -59,15 +59,15 @@ private theorem omega_multiple_tower_room {cs : List O} {c w a : O} (ea : (ω:O)
     exact (omegaMultiplePower_gt_source ea (by decide : 0<(2:ℕ))).trans_le
       (A.trans (le_self_add.trans (le_add_self.trans le_add_self)))
 
-theorem omega_multiple_tower_power_chart (hR : presents (·≤1) true R) {k N : ℕ} (kp : 3≤k)
+theorem omega_multiple_tower_power_chart (hR : presents (·≤1) true R) {k N : ℕ} (kp : 3≤k) {q : O} (qp : 0<q)
     (cs : List O) (c w : O) (room : OmegaMultipleTowerHasRoom cs c w) (p : OmegaPolynomial N) :
-    HasRelativePowerChart R (max (max (max (SuccessorTowerStack.floor cs) c) w) p.floor)
-      (fun a=>omegaMultipleTowerBand k cs c w a+p.eval a) := by
+    HasRelativePowerChart R (max (max (max (max q (SuccessorTowerStack.floor cs)) c) w) p.floor)
+      (fun a=>omegaMultipleTowerBand k q cs c w a+p.eval a) := by
   intro D C
-  let A (a : O) := omegaMultipleTowerBand k cs c w a+p.eval a
+  let A (a : O) := omegaMultipleTowerBand k q cs c w a+p.eval a
   let S := C.relativePowerSource A
   have L {a : O} (ea : (ω:O)^a=a) (u : O) : a≤S u a :=
-    (omegaMultipleTowerBand_low kp cs c w ea).trans
+    (omegaMultipleTowerBand_low kp qp cs c w ea).trans
       (le_self_add.trans (le_self_add.trans le_self_add))
   refine ⟨S,?_,fun ea _ u=>L ea u,fun ea _ _=>L ea _,fun _ _ _=>Iff.rfl,?_,?_⟩
   · intro a ea
@@ -83,37 +83,37 @@ theorem omega_multiple_tower_power_chart (hR : presents (·≤1) true R) {k N : 
       rwa [V,C.plug_floor] at P
     have T := (((p.protect hR trace).prepend_second_power hR w).prepend_anchor hR c).toTower
     have T' := SuccessorTowerStack.protect hR cs 0 T
-    have f : max (SuccessorTowerStack.floor cs) (max c (max w (max p.floor (max C.floor u))))<a := by
+    have f : max q (max (SuccessorTowerStack.floor cs) (max c (max w (max p.floor (max C.floor u)))))<a := by
       simpa only [max_assoc] using fa
-    have H := omega_multiple_tower_short_succ hR kp (by omega : 2≤0+cs.length+2) T' ea f ra
+    have H := omega_scaled_multiple_tower_short_succ hR kp (by omega : 2≤0+cs.length+2) qp T' ea f ra
       (omega_multiple_tower_room ea room (p.eval a+(C.prefix a+a*u)))
     simpa only [S,A,PowerContext.relativePowerSource,PowerContext.relativePowerTop,omegaMultipleTowerBand,
       max_assoc,add_assoc] using H
 
-theorem omega_multiple_tower_band_seed (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k)
+theorem omega_multiple_tower_band_seed (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q)
     (cs : List O) (c w : O) (room : OmegaMultipleTowerHasRoom cs c w) :
-    HasRelativeAnchoredUpperCarry R (omegaMultipleTowerBand k cs c w)
-      (max (max (SuccessorTowerStack.floor cs) c) w) 0 := by
+    HasRelativeAnchoredUpperCarry R (omegaMultipleTowerBand k q cs c w)
+      (max (max (max q (SuccessorTowerStack.floor cs)) c) w) 0 := by
   intro bs f hf fe base a ea ca
   let p := UpperBand.polynomial 0 bs
   have F : p.floor=UpperBand.floor bs := UpperBand.polynomial_floor _ _
   have H := relative_power_chart_omega_tail hR
-    (fun {x} ex=>(omegaMultipleTowerBand_low kp cs c w ex).trans le_self_add)
-    (omega_multiple_tower_power_chart hR kp cs c w room p) hf fe
+    (fun {x} ex=>(omegaMultipleTowerBand_low kp qp cs c w ex).trans le_self_add)
+    (omega_multiple_tower_power_chart hR kp qp cs c w room p) hf fe
     (fun {x} ex fx=>base ex (by rwa [←F])) ea (by rwa [F])
   simpa only [omegaMultipleTowerBand,p,UpperBand.eval,higherOmegaPower,Nat.cast_zero,add_zero,
     finiteOmegaCarry,omegaCarryStep_of_epsilonBase hf] using H
 
-theorem omega_multiple_tower_band_whole (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k)
+theorem omega_multiple_tower_band_whole (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q)
     (cs : List O) (c w : O) (room : OmegaMultipleTowerHasRoom cs c w)
     {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
-    (base : ∀ {a : O}, (ω:O)^a=a → max (max (SuccessorTowerStack.floor cs) c) w<a →
-      (R 1 a (omegaMultipleTowerBand k cs c w a) ↔ a∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) (ca : max (max (SuccessorTowerStack.floor cs) c) w<a) :
-    R 1 a (omegaMultipleTowerBand k cs c w a+omegaMultiplePower a 2) ↔
+    (base : ∀ {a : O}, (ω:O)^a=a → max (max (max q (SuccessorTowerStack.floor cs)) c) w<a →
+      (R 1 a (omegaMultipleTowerBand k q cs c w a) ↔ a∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (ca : max (max (max q (SuccessorTowerStack.floor cs)) c) w<a) :
+    R 1 a (omegaMultipleTowerBand k q cs c w a+omegaMultiplePower a 2) ↔
       a∈Set.range (anchoredDoubleOmegaRange f) := by
-  have H := relative_anchored_double_omega_power hR (omegaMultipleTowerBand_low kp cs c w)
-    (omega_multiple_tower_band_seed hR kp cs c w room) hf fe base ea ca
+  have H := relative_anchored_double_omega_power hR (omegaMultipleTowerBand_low kp qp cs c w)
+    (omega_multiple_tower_band_seed hR kp qp cs c w room) hf fe base ea ca
   simpa only [omegaMultiplePower,Nat.cast_two] using H
 
 end LogicUnity.CrossRepo

@@ -11,31 +11,31 @@ open scoped Ordinal Classical
 private abbrev O := Ordinal.{0}
 variable {R : Rows}
 
-theorem omega_multiple_stack_carry (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) (i : ℕ) :
+theorem omega_multiple_stack_carry (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q) (i : ℕ) :
     ∀ cs : List O, 0<SuccessorTowerStack.floor cs →
       ∀ {f : O→O}, EpsilonBase f → (∀ j,(ω:O)^(f j)=f j) →
-      (∀ {x : O}, (ω:O)^x=x → SuccessorTowerStack.floor cs<x →
-        (R 1 x (omegaMultiplePower x k+SuccessorTowerStack.eval i cs x) ↔ x∈Set.range f)) →
-      ∀ {a : O}, (ω:O)^a=a → SuccessorTowerStack.floor cs<a →
-        (R 1 a (omegaMultiplePower a k+SuccessorTowerStack.eval i cs a+multipleSuccessorPower a 2 (i+2)) ↔
+      (∀ {x : O}, (ω:O)^x=x → max q (SuccessorTowerStack.floor cs)<x →
+        (R 1 x (omegaMultiplePower x k*q+SuccessorTowerStack.eval i cs x) ↔ x∈Set.range f)) →
+      ∀ {a : O}, (ω:O)^a=a → max q (SuccessorTowerStack.floor cs)<a →
+        (R 1 a (omegaMultiplePower a k*q+SuccessorTowerStack.eval i cs a+multipleSuccessorPower a 2 (i+2)) ↔
           a∈Set.range (successorTowerCarry i f)) := by
   induction i with
   | zero=>
     intro cs ro f hf fe B a ea fa
-    exact omega_multiple_tower_seed hR kp cs (Or.inl rfl) (fun _=>Or.inl ro) hf fe
+    exact omega_multiple_tower_seed hR kp qp cs (Or.inl rfl) (fun _=>Or.inl ro) hf fe
       (fun {x} ex fx=>by simpa only [doubleOmegaScalar,mul_zero,add_zero] using B ex fx) ea fa
   | succ i ih =>
     intro cs ro f hf fe B a ea fa
-    let G (x : O) := omegaMultiplePower x k+SuccessorTowerStack.eval (i+1) cs x
+    let G (x : O) := omegaMultiplePower x k*q+SuccessorTowerStack.eval (i+1) cs x
     let Y (u x : O) := G x+nextExponentScalar (i+2) u x
-    let M := SuccessorTowerStack.floor cs
+    let M := max q (SuccessorTowerStack.floor cs)
     let S := successorTowerCarry i
     have DS : DiagonalStep S := successorTowerCarry_diagonal i
     have sw (c x : O) :
-        omegaMultiplePower x k+SuccessorTowerStack.eval i (cs++[c]) x=Y c x := by
+        omegaMultiplePower x k*q+SuccessorTowerStack.eval i (cs++[c]) x=Y c x := by
       rw [SuccessorTowerStack.eval_snoc,←add_assoc]
-    have cut (c : O) : SuccessorTowerStack.floor (cs++[c])=max M c :=
-      SuccessorTowerStack.floor_snoc cs c
+    have cut (c : O) : max q (SuccessorTowerStack.floor (cs++[c]))=max M c := by
+      rw [SuccessorTowerStack.floor_snoc,max_assoc]
     have phase (u x : O) (ex : (ω:O)^x=x) (fx : M<x) (U : u≤x) :
         R 1 x (Y u x) ↔ x∈Set.range (rangeHierarchy S f u) := by
       induction u using Ordinal.limitRecOn generalizing x with
@@ -45,7 +45,7 @@ theorem omega_multiple_stack_carry (hR : presents (·≤1) true R) {k : ℕ} (kp
       | add_one u prev=>
         have ux : u<x := (lt_add_one u).trans_le U
         obtain ⟨hu,eu⟩ := epsilon_range_stages_base DS hf fe u
-        have H := ih (cs++[u]) (by rw [cut]; exact ro.trans_le (le_max_left _ _)) hu eu
+        have H := ih (cs++[u]) (by rw [SuccessorTowerStack.floor_snoc]; exact ro.trans_le (le_max_left _ _)) hu eu
           (fun {y} e ycut=>by
             rw [sw]
             rw [cut,max_lt_iff] at ycut
@@ -56,7 +56,7 @@ theorem omega_multiple_stack_carry (hR : presents (·≤1) true R) {k : ℕ} (kp
         simpa only [Y,nextExponentScalar,mul_add,mul_one,add_assoc] using H
       | limit u lu prev=>
         rw [epsilon_range_stages_limit DS hf lu]
-        have alo : x<G x := (omegaMultiplePower_gt_source ex (by omega : 0<k)).trans_le le_self_add
+        have alo : x<G x := (omegaMultiplePower_gt_source ex (by omega : 0<k)).trans_le ((scale_multiple_base_le k qp).trans le_self_add)
         let A := (isNormal_add_right (G x)).comp
           (isNormal_mul_right ((epsilon_pos ex).trans
             (epsilon_lt_multipleSuccessorPower ex (by decide : 0<(2:ℕ)) (i+2))))

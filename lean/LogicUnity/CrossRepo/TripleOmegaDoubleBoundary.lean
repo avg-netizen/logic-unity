@@ -24,24 +24,24 @@ theorem omega_multiple_tail_limit_range {f : O→O} (hf : EpsilonBase f) {a : O}
     obtain ⟨j,rfl⟩ := H (i+1)
     exact omegaMultipleSuccessorTailRange_next_fixes hf i j
 
-theorem omega_multiple_plus_triple (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k)
+theorem omega_multiple_plus_triple (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q)
     {f : O→O} (hf : EpsilonBase f) (fe : ∀ j,(ω:O)^(f j)=f j)
-    (base : ∀ {x : O}, (ω:O)^x=x → (R 1 x (omegaMultiplePower x k) ↔ x∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) :
-    R 1 a (omegaMultiplePower a k+omegaMultiplePower a 3) ↔
+    (base : ∀ {x : O}, (ω:O)^x=x → q<x → (R 1 x (omegaMultiplePower x k*q) ↔ x∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (qa : q<a) :
+    R 1 a (omegaMultiplePower a k*q+omegaMultiplePower a 3) ↔
       a∈Set.range (omegaMultipleTailLimitRange f) := by
   rw [omega_multiple_tail_limit_range hf]
-  let H := omegaMultiplePower a k
+  let H := omegaMultiplePower a k*q
   let M := (isNormal_add_right H).comp ((isNormal_opow (one_lt_omega0.trans (omega_lt_of_epsilon ea))).comp
     (isNormal_add_right ((ω:O)*2)))
   have eq : (ω:O)*3=ω*2+ω := by rw [show (3:O)=2+1 by norm_num,mul_add,mul_one]
-  have L : a<H := omegaMultiplePower_gt_source ea (by omega : 0<k)
+  have L : a<H := (omegaMultiplePower_gt_source ea (by omega : 0<k)).trans_le (scale_multiple_base_le k qp)
   have span (n : ℕ) : H+multipleSuccessorPower a 2 (n+2)<H+omegaMultiplePower a 3 := by
     have H := M.strictMono (natCast_lt_omega0 (n+2))
     simpa only [multipleSuccessorPower,omegaMultiplePower,Nat.cast_two,Nat.cast_ofNat,Function.comp_apply,eq] using H
   constructor
   · intro reach n
-    exact (omega_multiple_plus_successor_exponent hR kp hf fe base n ea).mp
+    exact (omega_multiple_plus_successor_exponent hR kp qp hf fe base n ea qa).mp
       (rowOne_between hR le_rfl (L.le.trans le_self_add) (span n).le reach)
   · intro all
     have re : H+omegaMultiplePower a 3=H+a^(ω*2+ω) := by
@@ -58,14 +58,18 @@ theorem omega_multiple_plus_triple (hR : presents (·≤1) true R) {k : ℕ} (kp
     have Z := yv.le.trans (M.monotone N)
     exact rowOne_between hR le_rfl ay
       (by simpa only [multipleSuccessorPower,Nat.cast_two,Function.comp_apply] using Z)
-      ((omega_multiple_plus_successor_exponent hR kp hf fe base n ea).mpr (all n))
+      ((omega_multiple_plus_successor_exponent hR kp qp hf fe base n ea qa).mpr (all n))
 
 noncomputable def tripleOmegaDoubleRange : O→O := omegaMultipleTailLimitRange tripleOmegaRange
 
 theorem triple_omega_double_iff (hR : presents (·≤1) true R) {a : O} (ea : (ω:O)^a=a) :
     R 1 a (omegaMultiplePower a 3+omegaMultiplePower a 3) ↔ a∈Set.range tripleOmegaDoubleRange :=
-  omega_multiple_plus_triple hR (k:=3) (by decide) (tripleOmegaRange_base hR) (tripleOmegaRange_eps hR)
-    (fun {_} ex=>by simpa only [omegaMultiplePower,Nat.cast_ofNat] using triple_omega_power_iff hR ex) ea
+  by
+    have H := omega_multiple_plus_triple hR (k:=3) (q:=1) (by decide) zero_lt_one
+      (tripleOmegaRange_base hR) (tripleOmegaRange_eps hR)
+      (fun {_} ex _=>by simpa only [mul_one,omegaMultiplePower,Nat.cast_ofNat] using triple_omega_power_iff hR ex)
+      ea (one_lt_omega0.trans (omega_lt_of_epsilon ea))
+    simpa only [mul_one,tripleOmegaDoubleRange] using H
 
 theorem tripleOmegaDoubleRange_eps (hR : presents (·≤1) true R) (i : O) :
     (ω:O)^(tripleOmegaDoubleRange i)=tripleOmegaDoubleRange i := by

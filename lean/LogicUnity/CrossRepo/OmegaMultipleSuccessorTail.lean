@@ -12,29 +12,29 @@ private abbrev O := Ordinal.{0}
 variable {R : Rows}
 
 theorem omega_multiple_add_lower_scalar (hR : presents (·≤1) true R)
-    {i k : ℕ} (kp : 3≤k) {c : O} (cp : 0<c) {f : O→O} (hf : EpsilonBase f)
+    {i k : ℕ} (kp : 3≤k) {q c : O} (qp : 0<q) (cp : 0<c) {f : O→O} (hf : EpsilonBase f)
     (fe : ∀ r,(ω:O)^(f r)=f r)
-    (base : ∀ {x : O}, (ω:O)^x=x → c<x →
-      (R 1 x (omegaMultiplePower x k+nextExponentScalar (i+2) c x) ↔ x∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) (ca : c<a) :
-    R 1 a (omegaMultiplePower a k+nextExponentScalar (i+2) (c+1) a) ↔
+    (base : ∀ {x : O}, (ω:O)^x=x → max q c<x →
+      (R 1 x (omegaMultiplePower x k*q+nextExponentScalar (i+2) c x) ↔ x∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (ca : max q c<a) :
+    R 1 a (omegaMultiplePower a k*q+nextExponentScalar (i+2) (c+1) a) ↔
        a∈Set.range (successorTowerCarry i f) := by
   have E (x : O) : SuccessorTowerStack.eval i [c] x=nextExponentScalar (i+2) c x := by
     simp only [SuccessorTowerStack.eval,List.length_nil,Nat.add_zero,add_zero]
   have F : SuccessorTowerStack.floor [c]=c := by
     simp only [SuccessorTowerStack.floor,SuccessorTowerStack.floor_nil,max_eq_left zero_le]
-  have H := omega_multiple_stack_carry hR kp i [c] (F.symm ▸ cp) hf fe
-    (fun {x} ex fx=>by rw [E]; exact base ex (F ▸ fx)) ea (F.symm ▸ ca)
+  have H := omega_multiple_stack_carry hR kp qp i [c] (F.symm ▸ cp) hf fe
+    (fun {x} ex fx=>by rw [E]; exact base ex (by rwa [F] at fx)) ea (by rwa [F])
   rw [E] at H
   simpa only [nextExponentScalar,mul_add,mul_one,add_assoc] using H
 
 theorem omega_multiple_lower_stages (hR : presents (·≤1) true R)
-    {i k : ℕ} (kp : 3≤k) {f : O→O} (hf : EpsilonBase f)
+    {i k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q) {f : O→O} (hf : EpsilonBase f)
     (fe : ∀ k,(ω:O)^(f k)=f k)
-    (base : ∀ {x : O}, (ω:O)^x=x →
-      (R 1 x (omegaMultiplePower x k+multipleSuccessorPower x 2 (i+2)) ↔ x∈Set.range f))
-    (u a : O) (ea : (ω:O)^a=a) (ua : u≤a) :
-    R 1 a (omegaMultiplePower a k+nextExponentScalar (i+2) (1+u) a) ↔
+    (base : ∀ {x : O}, (ω:O)^x=x → q<x →
+      (R 1 x (omegaMultiplePower x k*q+multipleSuccessorPower x 2 (i+2)) ↔ x∈Set.range f))
+    (u a : O) (ea : (ω:O)^a=a) (qa : q<a) (ua : u≤a) :
+    R 1 a (omegaMultiplePower a k*q+nextExponentScalar (i+2) (1+u) a) ↔
       a∈Set.range (rangeHierarchy (successorTowerCarry i) f u) := by
   have one_lt_at {u l : O} (L : IsSuccLimit l) (U : u<l) : 1+u<l := by
     by_cases W : ω≤u
@@ -47,23 +47,24 @@ theorem omega_multiple_lower_stages (hR : presents (·≤1) true R)
   induction u using Ordinal.limitRecOn generalizing a with
   | zero =>
     rw [add_zero,rangeHierarchy_zero]
-    simpa only [nextExponentScalar,mul_one] using base ea
+    simpa only [nextExponentScalar,mul_one] using base ea qa
   | add_one u ih =>
     have U : u<a := (lt_add_one u).trans_le ua
     have cap := one_lt_at (epsilon_is_limit ea) U
     obtain ⟨hu,eu⟩ := epsilon_range_stages_base S hf fe u
     rw [←add_assoc,rangeHierarchy_succ]
-    exact omega_multiple_add_lower_scalar hR kp (zero_lt_one.trans_le le_self_add) hu eu
-      (fun {x} ex cx=>ih x ex ((le_add_self : u≤1+u).trans cx.le)) ea cap
+    exact omega_multiple_add_lower_scalar hR kp qp (zero_lt_one.trans_le le_self_add) hu eu
+      (fun {x} ex cx=>ih x ex ((le_max_left _ _).trans_lt cx)
+        ((le_add_self : u≤1+u).trans ((le_max_right _ _).trans cx.le))) ea (max_lt qa cap)
   | limit u lu ih =>
     rw [epsilon_range_stages_limit S hf lu,one_add_of_omega0_le (omega0_le_of_isSuccLimit lu)]
-    have alo := omegaMultiplePower_gt_source ea (by omega : 0<k)
-    let M := (isNormal_add_right (omegaMultiplePower a k)).comp
+    have alo := (omegaMultiplePower_gt_source ea (by omega : 0<k)).trans_le (scale_multiple_base_le k qp)
+    let M := (isNormal_add_right (omegaMultiplePower a k*q)).comp
       (isNormal_mul_right ((epsilon_pos ea).trans
         (epsilon_lt_multipleSuccessorPower ea (by decide : 0<(2:ℕ)) (i+2))))
     constructor
     · intro H v vu
-      exact (ih v vu a ea (vu.le.trans ua)).mp
+      exact (ih v vu a ea qa (vu.le.trans ua)).mp
         (rowOne_between hR le_rfl (alo.le.trans le_self_add) (M.monotone (one_lt_at lu vu).le) H)
     · intro H
       have L := M.map_isSuccLimit lu
@@ -72,16 +73,16 @@ theorem omega_multiple_lower_stages (hR : presents (·≤1) true R)
       intro x ax xu
       obtain ⟨v,vu,xv⟩ := (M.lt_iff_exists_lt lu).mp xu
       exact rowOne_between hR le_rfl ax (xv.le.trans (M.monotone le_add_self))
-        ((ih v vu a ea (vu.le.trans ua)).mpr (H v vu))
+        ((ih v vu a ea qa (vu.le.trans ua)).mpr (H v vu))
 
 theorem omega_multiple_lower_diagonal (hR : presents (·≤1) true R)
-    {i k : ℕ} (kp : 3≤k) {f : O→O} (hf : EpsilonBase f) (fe : ∀ k,(ω:O)^(f k)=f k)
-    (base : ∀ {x : O}, (ω:O)^x=x →
-      (R 1 x (omegaMultiplePower x k+multipleSuccessorPower x 2 (i+2)) ↔ x∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) :
-    R 1 a (omegaMultiplePower a k+multipleSuccessorPower a 2 (i+3)) ↔
+    {i k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q) {f : O→O} (hf : EpsilonBase f) (fe : ∀ k,(ω:O)^(f k)=f k)
+    (base : ∀ {x : O}, (ω:O)^x=x → q<x →
+      (R 1 x (omegaMultiplePower x k*q+multipleSuccessorPower x 2 (i+2)) ↔ x∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (qa : q<a) :
+    R 1 a (omegaMultiplePower a k*q+multipleSuccessorPower a 2 (i+3)) ↔
       a∈Set.range (stageDiagonalLift (successorTowerCarry i) f) := by
-  have H := omega_multiple_lower_stages hR kp hf fe base a a ea le_rfl
+  have H := omega_multiple_lower_stages hR kp qp hf fe base a a ea qa le_rfl
   rw [one_add_of_omega0_le (omega_lt_of_epsilon ea).le,nextExponentScalar_diagonal,
     show i+2+1=i+3 by omega] at H
   have S := successorTowerCarry_diagonal i
@@ -110,34 +111,34 @@ theorem lowerOmegaLimitRange_fixes {f : O→O} (hf : EpsilonBase f) (i : O) :
   rwa [e] at h
 
 theorem omega_multiple_plus_double_anchor (hR : presents (·≤1) true R)
-    {k : ℕ} (kp : 3≤k) {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
-    (base : ∀ {x : O}, (ω:O)^x=x → (R 1 x (omegaMultiplePower x k) ↔ x∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) :
-    R 1 a (omegaMultiplePower a k+doubleOmegaAnchor a) ↔
+    {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q) {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
+    (base : ∀ {x : O}, (ω:O)^x=x → q<x → (R 1 x (omegaMultiplePower x k*q) ↔ x∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (qa : q<a) :
+    R 1 a (omegaMultiplePower a k*q+doubleOmegaAnchor a) ↔
       a∈Set.range (anchorCountCarry (lowerOmegaLimitRange f)) := by
   obtain ⟨B,E⟩ := lowerOmegaLimitRange_base hf
-  have H := omega_multiple_tower_anchor_count hR kp [] 0 (s:=1) (Or.inr rfl)
+  have H := omega_multiple_tower_anchor_count hR kp qp [] 0 (s:=1) (Or.inr rfl)
     (Or.inr (Or.inr zero_lt_one)) B E
-    (fun {x} ex _=>by
+    (fun {x} ex fx=>by
       simpa only [omegaMultipleTowerBand,SuccessorTowerStack.eval_nil,doubleOmegaScalar,mul_zero,mul_one,add_zero,
-        omegaMultiplePower,Nat.cast_two] using original_multiple_plus_lower_limit hR (by omega : 2≤k) hf fe base ex)
-    ea (by simpa only [SuccessorTowerStack.floor_nil,max_self] using epsilon_pos ea)
+        omegaMultiplePower,Nat.cast_two] using original_scaled_multiple_plus_lower_limit hR (by omega : 2≤k) qp hf fe base ex (by simpa only [SuccessorTowerStack.floor_nil,max_eq_left zero_le] using fx))
+    ea (by simpa only [SuccessorTowerStack.floor_nil,max_eq_left zero_le] using qa)
   simpa only [SuccessorTowerStack.eval_nil,zero_add,mul_one,doubleOmegaScalar,add_zero] using H
 
 theorem omega_multiple_plus_second_exponent (hR : presents (·≤1) true R)
-    {k : ℕ} (kp : 3≤k) {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
-    (base : ∀ {x : O}, (ω:O)^x=x → (R 1 x (omegaMultiplePower x k) ↔ x∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) :
-    R 1 a (omegaMultiplePower a k+multipleSuccessorPower a 2 2) ↔
+    {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q) {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
+    (base : ∀ {x : O}, (ω:O)^x=x → q<x → (R 1 x (omegaMultiplePower x k*q) ↔ x∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (qa : q<a) :
+    R 1 a (omegaMultiplePower a k*q+multipleSuccessorPower a 2 2) ↔
       a∈Set.range (heldScalarDiagonal (anchorCountCarry (lowerOmegaLimitRange f))) := by
   obtain ⟨B,E⟩ := lowerOmegaLimitRange_base hf
-  have H := omega_multiple_tower_seed hR kp [] (s:=1) (Or.inr rfl)
+  have H := omega_multiple_tower_seed hR kp qp [] (s:=1) (Or.inr rfl)
     (fun u=>Or.inr (Or.inl (zero_lt_one.trans_le le_self_add)))
     (anchorCountCarry_base_of_base B E) (anchorCountCarry_eps_of_base B E)
-    (fun {x} ex _=>by
+    (fun {x} ex fx=>by
       simpa only [SuccessorTowerStack.eval_nil,add_zero,doubleOmegaScalar,mul_one] using
-        omega_multiple_plus_double_anchor hR kp hf fe base ex)
-    ea (by simpa only [SuccessorTowerStack.floor_nil] using epsilon_pos ea)
+        omega_multiple_plus_double_anchor hR kp qp hf fe base ex ((le_max_left _ _).trans_lt fx))
+    ea (by simpa only [SuccessorTowerStack.floor_nil,max_eq_left zero_le] using qa)
   simpa only [SuccessorTowerStack.eval_nil,add_zero] using H
 
 noncomputable def omegaMultipleSuccessorTailRange (f : O→O) : ℕ→O→O
@@ -163,17 +164,17 @@ theorem omegaMultipleSuccessorTailRange_next_fixes {f : O→O} (hf : EpsilonBase
     (omegaMultipleSuccessorTailRange_base hf i).1.normal (omegaMultipleSuccessorTailRange_base hf i).1.positive j
 
 theorem omega_multiple_plus_successor_exponent (hR : presents (·≤1) true R)
-    {k : ℕ} (kp : 3≤k) {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
-    (base : ∀ {x : O}, (ω:O)^x=x → (R 1 x (omegaMultiplePower x k) ↔ x∈Set.range f))
-    (i : ℕ) {a : O} (ea : (ω:O)^a=a) :
-    R 1 a (omegaMultiplePower a k+multipleSuccessorPower a 2 (i+2)) ↔
+    {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q) {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
+    (base : ∀ {x : O}, (ω:O)^x=x → q<x → (R 1 x (omegaMultiplePower x k*q) ↔ x∈Set.range f))
+    (i : ℕ) {a : O} (ea : (ω:O)^a=a) (qa : q<a) :
+    R 1 a (omegaMultiplePower a k*q+multipleSuccessorPower a 2 (i+2)) ↔
       a∈Set.range (omegaMultipleSuccessorTailRange f i) := by
   induction i generalizing a with
-  | zero=>exact omega_multiple_plus_second_exponent hR kp hf fe base ea
+  | zero=>exact omega_multiple_plus_second_exponent hR kp qp hf fe base ea qa
   | succ i ih=>
     have H := omegaMultipleSuccessorTailRange_base hf i
     simpa only [omegaMultipleSuccessorTailRange,show i+1+2=i+3 by omega] using
-      omega_multiple_lower_diagonal hR kp H.1 H.2 (fun {x} ex=>ih ex) ea
+      omega_multiple_lower_diagonal hR kp qp H.1 H.2 (fun {x} ex qx=>ih ex qx) ea qa
 
 end LogicUnity.CrossRepo
 

@@ -38,13 +38,13 @@ private theorem diagonal_from_count {f : O→O} (hf : EpsilonBase f) {a : O} :
   exact le_antisymm (((anchorBandStages_normal hf a).monotone (zero_le : (0:O) ≤ i)).trans_eq e)
     N.strictMono.le_apply
 
-theorem omega_multiple_tower_second_stages (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k)
+theorem omega_multiple_tower_second_stages (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q)
     (cs : List O) (c : O) {s : O} (st : s=0 ∨ s=1) (room : OmegaMultipleTowerHasRoom cs c s)
     {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
-    (base : ∀ {a : O}, (ω:O)^a=a → max (SuccessorTowerStack.floor cs) c<a →
-      (R 1 a (omegaMultipleTowerBand k cs c s a) ↔ a∈Set.range f))
-    (u a : O) (ea : (ω:O)^a=a) (ca : max (SuccessorTowerStack.floor cs) c<a) (ua : u≤a) :
-    R 1 a (omegaMultipleTowerBand k cs c (s+u) a) ↔ a∈Set.range (anchorBandStages f u) := by
+    (base : ∀ {a : O}, (ω:O)^a=a → max (max q (SuccessorTowerStack.floor cs)) c<a →
+      (R 1 a (omegaMultipleTowerBand k q cs c s a) ↔ a∈Set.range f))
+    (u a : O) (ea : (ω:O)^a=a) (ca : max (max q (SuccessorTowerStack.floor cs)) c<a) (ua : u≤a) :
+    R 1 a (omegaMultipleTowerBand k q cs c (s+u) a) ↔ a∈Set.range (anchorBandStages f u) := by
   induction u using Ordinal.limitRecOn generalizing a with
   | zero =>
     rw [add_zero,anchorBandStages,rangeHierarchy_zero]
@@ -53,21 +53,21 @@ theorem omega_multiple_tower_second_stages (hR : presents (·≤1) true R) {k : 
     have U : u<a := (lt_add_one u).trans_le ua
     have rs : OmegaMultipleTowerHasRoom cs c (s+u) :=
       room.imp id (Or.imp id (fun h=>h.trans_le le_self_add))
-    have F : omegaMultipleTowerBand k cs c (s+(u+1)) a=
-        omegaMultipleTowerBand k cs c (s+u) a+omegaMultiplePower a 2 := by
+    have F : omegaMultipleTowerBand k q cs c (s+(u+1)) a=
+        omegaMultipleTowerBand k q cs c (s+u) a+omegaMultiplePower a 2 := by
       rw [←add_assoc]
       simp only [omegaMultipleTowerBand,mul_add,mul_one,add_assoc]
     rw [F,anchorBandStages,rangeHierarchy_succ]
     obtain ⟨hu,eu⟩ := epsilon_range_stages_base anchoredDoubleOmega_diagonal_step hf fe u
-    exact omega_multiple_tower_band_whole hR kp cs c (s+u) rs hu eu
+    exact omega_multiple_tower_band_whole hR kp qp cs c (s+u) rs hu eu
       (fun {x} ex fl=>ih x ex ((le_max_left _ _).trans_lt fl)
         (le_add_self.trans ((le_max_right _ _).trans fl.le))) ea
       (max_lt ca (small_shift st (epsilon_is_limit ea) U))
   | limit u lu ih =>
     rw [anchorBandStages,epsilon_range_stages_limit anchoredDoubleOmega_diagonal_step hf lu,
       small_shift_absorbs st (omega0_le_of_isSuccLimit lu)]
-    have lo : a<omegaMultiplePower a k := omegaMultiplePower_gt_source ea (by omega : 0<k)
-    let M := (isNormal_add_right ((omegaMultiplePower a k+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar c a)).comp
+    have lo : a<omegaMultiplePower a k*q := (omegaMultiplePower_gt_source ea (by omega : 0<k)).trans_le (scale_multiple_base_le k qp)
+    let M := (isNormal_add_right ((omegaMultiplePower a k*q+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar c a)).comp
       (isNormal_mul_right ((epsilon_pos ea).trans (omegaMultiplePower_gt_source ea (by decide : 0<(2:ℕ)))))
     constructor
     · intro H j ju
@@ -83,34 +83,34 @@ theorem omega_multiple_tower_second_stages (hR : presents (·≤1) true R) {k : 
       exact rowOne_between hR le_rfl ax (xj.le.trans (M.monotone le_add_self))
         ((ih j ju a ea ca (ju.le.trans ua)).mpr (H j ju))
 
-theorem omega_multiple_tower_anchor_count (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k)
+theorem omega_multiple_tower_anchor_count (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q)
     (cs : List O) (c : O) {s : O} (st : s=0 ∨ s=1) (room : OmegaMultipleTowerHasRoom cs c s)
     {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
-    (base : ∀ {a : O}, (ω:O)^a=a → max (SuccessorTowerStack.floor cs) c<a →
-      (R 1 a (omegaMultipleTowerBand k cs c s a) ↔ a∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) (ca : max (SuccessorTowerStack.floor cs) c<a) :
-    R 1 a ((omegaMultiplePower a k+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar (c+1) a) ↔
+    (base : ∀ {a : O}, (ω:O)^a=a → max (max q (SuccessorTowerStack.floor cs)) c<a →
+      (R 1 a (omegaMultipleTowerBand k q cs c s a) ↔ a∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (ca : max (max q (SuccessorTowerStack.floor cs)) c<a) :
+    R 1 a ((omegaMultiplePower a k*q+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar (c+1) a) ↔
       a∈Set.range (anchorCountCarry f) := by
-  have H := omega_multiple_tower_second_stages hR kp cs c st room hf fe base a a ea ca le_rfl
+  have H := omega_multiple_tower_second_stages hR kp qp cs c st room hf fe base a a ea ca le_rfl
   rw [small_shift_absorbs st (omega_lt_of_epsilon ea).le] at H
   have W : omegaMultiplePower a 2*a=doubleOmegaAnchor a := by
     rw [doubleOmegaAnchor,show (1:ℕ)=0+1 by rfl,multipleSuccessorPower_step,multipleSuccessorPower_zero]
-  exact (show R 1 a ((omegaMultiplePower a k+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar (c+1) a) ↔
+  exact (show R 1 a ((omegaMultiplePower a k*q+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar (c+1) a) ↔
       a∈Set.range (anchorBandStages f a) from
     by simpa only [omegaMultipleTowerBand,W,doubleOmegaScalar,mul_add,mul_one,add_assoc] using H).trans
       (diagonal_from_count hf)
 
-theorem omega_multiple_tower_seed (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k)
+theorem omega_multiple_tower_seed (hR : presents (·≤1) true R) {k : ℕ} (kp : 3≤k) {q : O} (qp : 0<q)
     (cs : List O) {s : O} (st : s=0 ∨ s=1)
     (room : ∀ u : O, OmegaMultipleTowerHasRoom cs (s+u) 0)
     {f : O→O} (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
-    (base : ∀ {a : O}, (ω:O)^a=a → SuccessorTowerStack.floor cs<a →
-      (R 1 a ((omegaMultiplePower a k+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar s a) ↔ a∈Set.range f))
-    {a : O} (ea : (ω:O)^a=a) (fa : SuccessorTowerStack.floor cs<a) :
-    R 1 a ((omegaMultiplePower a k+SuccessorTowerStack.eval 0 cs a)+multipleSuccessorPower a 2 2) ↔
+    (base : ∀ {a : O}, (ω:O)^a=a → max q (SuccessorTowerStack.floor cs)<a →
+      (R 1 a ((omegaMultiplePower a k*q+SuccessorTowerStack.eval 0 cs a)+doubleOmegaScalar s a) ↔ a∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (fa : max q (SuccessorTowerStack.floor cs)<a) :
+    R 1 a ((omegaMultiplePower a k*q+SuccessorTowerStack.eval 0 cs a)+multipleSuccessorPower a 2 2) ↔
       a∈Set.range (heldScalarDiagonal f) := by
-  have stages (u x : O) (ex : (ω:O)^x=x) (fx : SuccessorTowerStack.floor cs<x) (ux : u≤x) :
-      R 1 x ((omegaMultiplePower x k+SuccessorTowerStack.eval 0 cs x)+doubleOmegaScalar (s+u) x) ↔
+  have stages (u x : O) (ex : (ω:O)^x=x) (fx : max q (SuccessorTowerStack.floor cs)<x) (ux : u≤x) :
+      R 1 x ((omegaMultiplePower x k*q+SuccessorTowerStack.eval 0 cs x)+doubleOmegaScalar (s+u) x) ↔
         x∈Set.range (rangeHierarchy anchorCountCarry f u) := by
     induction u using Ordinal.limitRecOn generalizing x with
     | zero=>simpa only [add_zero,rangeHierarchy_zero] using base ex fx
@@ -118,7 +118,7 @@ theorem omega_multiple_tower_seed (hR : presents (·≤1) true R) {k : ℕ} (kp 
       have U : u<x := (lt_add_one u).trans_le ux
       obtain ⟨hu,eu⟩ := epsilon_range_stages_base anchorCountCarry_diagonal hf fe u
       rw [←add_assoc,rangeHierarchy_succ]
-      exact omega_multiple_tower_anchor_count hR kp cs (s+u) (Or.inl rfl) (room u) hu eu
+      exact omega_multiple_tower_anchor_count hR kp qp cs (s+u) (Or.inl rfl) (room u) hu eu
         (fun {y} ey yf=>by
           simp only [omegaMultipleTowerBand,zero_add,mul_zero,add_zero]
           exact ih y ey ((le_max_left _ _).trans_lt yf) (le_add_self.trans ((le_max_right _ _).trans yf.le)))
@@ -126,8 +126,8 @@ theorem omega_multiple_tower_seed (hR : presents (·≤1) true R) {k : ℕ} (kp 
     | limit u lu ih=>
       rw [epsilon_range_stages_limit anchorCountCarry_diagonal hf lu,
         small_shift_absorbs st (omega0_le_of_isSuccLimit lu)]
-      have alo := omegaMultiplePower_gt_source ex (by omega : 0<k)
-      let M := (isNormal_add_right (omegaMultiplePower x k+SuccessorTowerStack.eval 0 cs x)).comp
+      have alo := (omegaMultiplePower_gt_source ex (by omega : 0<k)).trans_le (scale_multiple_base_le k qp)
+      let M := (isNormal_add_right (omegaMultiplePower x k*q+SuccessorTowerStack.eval 0 cs x)).comp
         (isNormal_mul_right ((epsilon_pos ex).trans
           (epsilon_lt_multipleSuccessorPower ex (by decide : 0<(2:ℕ)) 1)))
       constructor
