@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <unordered_map>
 #include <vector>
 
 using Index = std::uint32_t;
@@ -101,6 +102,22 @@ std::optional<Pattern> copied_rows(const Pattern& p) {
     if (!a) return {};
     Index branch=from_end(t,2);
     Pattern rows;
+    std::unordered_map<Index,std::size_t> first_index;
+    bool make_index=false;
+    if (t.a.size()>=512) {
+        for (std::size_t i=a-1;i<a-1+(b<a?0:b-a) && i<p.size();++i) {
+            if (p[i].a.size()>=128) {make_index=true; break;}
+        }
+    }
+    if (make_index) {
+        first_index.reserve(t.a.size());
+        for (std::size_t j=0;j<t.a.size();++j) first_index.try_emplace(t.a[j],j);
+    }
+    const auto first=[&](Index x) {
+        if (!make_index) return t.a.first(x);
+        auto it=first_index.find(x);
+        return it==first_index.end()?t.a.size():it->second;
+    };
     for (std::size_t i=a-1;i<a-1+(b<a?0:b-a) && i<p.size();++i) {
         Row q;
         q.step=p[i].step;
@@ -110,7 +127,7 @@ std::optional<Pattern> copied_rows(const Pattern& p) {
             if (x>b) return {};
             if (x<t.a.front()) q.a.push_back(x);
             else if (x<a) {
-                auto pos=t.a.first(x);
+                auto pos=first(x);
                 if (pos==t.a.size()) return {};
                 q.a.push_back(get(t,pos+t.step));
             } else {
@@ -174,7 +191,21 @@ bool complete(Pattern& p,std::size_t i) {
     }
     if (chain.size()<=2) return false;
     chain.pop_back(); chain.erase(chain.begin());
+    const bool strictly_descending=std::adjacent_find(chain.begin(),chain.end(),
+        [](Index x,Index y){return x<=y;})==chain.end();
     std::sort(chain.begin(),chain.end());
+    if (verify_slices && chain.size()>=10000) {
+        std::cout<<"large completion "<<chain.size()<<" links"
+                 <<(strictly_descending?" descending":" not descending")
+                 <<" lo "<<lo<<" hi "<<hi<<" spans";
+        for (std::size_t k=0;k<chain.size();) {
+            std::size_t j=k+1;
+            while (j<chain.size() && chain[j]==chain[j-1]+1) ++j;
+            std::cout<<" "<<chain[k]<<":"<<(j-k);
+            k=j;
+        }
+        std::cout<<std::endl;
+    }
     const Row r=rr;
     std::vector<Row> tail;
     auto n=chain.size();

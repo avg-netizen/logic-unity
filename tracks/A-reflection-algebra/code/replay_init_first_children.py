@@ -56,9 +56,12 @@ def check_completion_boundary(binary, data):
     assert before.startswith("child 2 after 6460473 rows 81515 case M window [6,7) "), before
     assert after.startswith("child 2 after 6460474 rows 108574 case M window [81512,81513) "), after[:100]
     assert checksum == "checksum f4425ea1", checksum
+    spans = "large completion 27059 links descending lo 54451 hi 81513 spans 54452:67 54520:66 54587:26926"
+    assert spans in result.splitlines(), "large completion span check failed"
     assert events.split()[-1] == "6460474:1", events[-100:]
     print("E(2) completion at move 6,460,474: 27,059 rows inserted.")
     print("All generated slices matched literal rows; final digest f4425ea1.")
+    print(spans)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
