@@ -18,12 +18,12 @@ private theorem fifth_completion_prefix_exact (n : ℕ) :
   simp only [fifthCompletionPrefix,fourthGapFrame,initFifthBody,thirdGapFrame_rows,fifthRefTail,
     List.map_nil,List.append_nil,List.map_append,List.append_assoc]
 
-private theorem fifth_completion_prefix_length (n : ℕ) : (fifthCompletionPrefix n).length=390+4*n := by
+theorem fifth_completion_prefix_length (n : ℕ) : (fifthCompletionPrefix n).length=390+4*n := by
   simp only [fifth_completion_prefix_exact,init_fifth_body_length,List.length_append,List.length_map,
     List.length_singleton,fifthRefBand,fixedStemRows_length]
   omega
 
-private theorem fifth_completion_prefix_local (n : ℕ) : LocallyStable (fifthCompletionPrefix n) := by
+theorem fifth_completion_prefix_local (n : ℕ) : LocallyStable (fifthCompletionPrefix n) := by
   rw [fifth_completion_prefix_exact,initFifthBody,thirdGapFrame_rows,fourthRefTail,List.map_append,←List.append_assoc]
   have F : (thirdFill 0).map (mapRow (thirdGapMap n))=thirdFill n := by
     have T := init_third_completed_frame n
