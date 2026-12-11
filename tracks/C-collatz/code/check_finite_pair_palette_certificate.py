@@ -13,7 +13,8 @@ PROFILES = {"r": "012", "f": "01f", "t": "12t"}
 def alphabets(branch):
     side, label = branch.split("-")
     profile, trit = PROFILES[label[0]], label[1]
-    return (profile, trit+"ft") if side == "qpn" else (trit+"ft", profile)
+    active = "012ft" if trit == "x" else trit+"ft"
+    return (profile, active) if side == "qpn" else (active, profile)
 
 
 def layout(word, branch, shape):
@@ -33,7 +34,8 @@ def features(word, branch, shape):
     a,b = (1,2) if qpn else (2,1)
     def merged(p):
         i = int(qpn)
-        return p[:i]+"f"+p[i+1:] if p[i]=="t" else p
+        mapped = "f" if p[i] == "t" else ("0" if branch.endswith("x") and p[i] in "012" else p[i])
+        return p[:i]+mapped+p[i+1:]
     for l in masks(left):
         for r in masks(right):
             p,q = len(l),len(r)
@@ -47,7 +49,7 @@ def verify(data):
     if data.get("schema") != SCHEMA:
         raise ValueError("unsupported schema")
     branch = data["branch"]
-    if branch not in {f"{s}-{p}{a}" for s in ("qpn","npq") for p in PROFILES for a in "012"}:
+    if branch not in {f"{s}-{p}{a}" for s in ("qpn","npq") for p in PROFILES for a in "012x"}:
         raise ValueError("unsupported branch")
     shape = data["shape"]
     if shape not in ([2,3,4],[3,2,4]):
