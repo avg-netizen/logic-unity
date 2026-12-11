@@ -1,0 +1,19 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.OriginalCubeBoundary": 3288
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/ProtectedPurePowerTrace.lean": "53a9be6646aaef14b5d27d2304b0748bca2fb8291dd9576dce31d2b1dd467503",
+    "lean/LogicUnity/CrossRepo/OriginalSquareCoefficient.lean": "f963655a2553c73a57298ec5898dc5578d832439afe49658bbb0c3be1575381a",
+    "lean/LogicUnity/CrossRepo/CofinalEndpoint.lean": "2e14a801ba370d1639c2eb2679473a4744addaedf1eda0adfb81e63e194fbd70",
+    "lean/LogicUnity/CrossRepo/OriginalCubeBoundary.lean": "169271f08b9e9ead2e4a1112b6b17dbe3fc4032b6f3c5e769cfad9c76bc91566",
+    "tracks/A-reflection-algebra/notes/A-R68.md": "249f1002c53def4fa8ed858769b44b88dcddf5b996a473ba1c36c72a05f62772"
+  },
+  "scope": "Exact positive ordinal leading square coefficients through the cube, and first signed two-partner case (depth 1, m=x=0) with simultaneous least square/cube partners and literal raw-rank agreement. Not the full gate."
+}
