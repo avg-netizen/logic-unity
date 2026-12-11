@@ -43,12 +43,31 @@ theorem init_third_completed_rows (n : ℕ) :
 theorem third_fill_even (n : ℕ) (z : Row × ℕ) (hz : z∈thirdFill n) :
     suitable z.1=false := by
   obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hz
-  have bound : i<125 := List.mem_range.mp hi
+  have bound : i < 125 := List.mem_range.mp hi
   have L : (fillRow n (i+1)).length=6+2*(i+1) := by
     simp only [fillRow,fillHeader,fillBridge,fillEntries,List.length_append,List.length_take,
       List.length_range',List.length_cons,List.length_nil,min_eq_left (by omega : i+1≤125)]
     omega
   simp [suitable,L]
+
+theorem third_fill_prev (n i : ℕ) (il : 2 ≤ i) (ih : i < 125) :
+    fromEnd ((thirdFill n).getD i ([],0)).1 3=262+3*n+i := by
+  have V : ((thirdFill n).getD i ([],0)).1=fillRow n (i+1) := by
+    unfold thirdFill
+    rw [List.getD_eq_getElem _ _ (by simpa using ih),List.getElem_map,List.getElem_range]
+  rw [V]
+  let U := fillHeader n++(fillEntries n).take (i+1)++fillBridge n
+  change fromEnd (U++List.range' (264+3*n) (i+1)) 3=_
+  unfold fromEnd
+  have UU : U.length≤(U++List.range' (264+3*n) (i+1)).length-3 := by
+    simp only [List.length_append,List.length_range']
+    omega
+  rw [List.getD_append_right _ _ _ _ UU]
+  have idx : (U++List.range' (264+3*n) (i+1)).length-3-U.length=i-2 := by
+    simp only [List.length_append,List.length_range']
+    omega
+  rw [idx,List.getD_eq_getElem _ _ (by simp),List.getElem_range']
+  omega
 
 private theorem map_three_choose_two (n x : ℕ) (lo : 135≤x) (hi : x<263) :
     thirdGapMap n x=x+2*n := by
@@ -56,7 +75,7 @@ private theorem map_three_choose_two (n x : ℕ) (lo : 135≤x) (hi : x<263) :
     if_neg (show ¬x<135 by omega),if_neg (show ¬x+n<71 by omega)]
   omega
 
-private theorem map_three_full (n x : ℕ) (hi : 263≤x) :
+theorem map_three_full (n x : ℕ) (hi : 263≤x) :
     thirdGapMap n x=x+3*n := by
   simp only [thirdGapMap,Function.comp_apply,sh,if_neg (show ¬x<263 by omega),
     if_neg (show ¬x+n<135 by omega),if_neg (show ¬x+n+n<71 by omega)]

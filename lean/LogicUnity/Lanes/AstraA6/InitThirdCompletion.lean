@@ -19,7 +19,7 @@ theorem third_gap_body_length (n : ℕ) : (thirdGapBody n).length=262+3*n := by
     thirdGapBand,twoGapUpperBand,twoGapLowerBand,fixedStemRows_length]
   omega
 
-private theorem third_body_local (n : ℕ) : LocallyStable (thirdGapBody n) := by
+theorem third_body_local (n : ℕ) : LocallyStable (thirdGapBody n) := by
   let U := twoGapLow++twoGapMiddle
   let B := twoGapBody++[thirdGapAnchor]++thirdGapBand n
   have e : U++B=thirdGapRef++thirdGapBand n := by
