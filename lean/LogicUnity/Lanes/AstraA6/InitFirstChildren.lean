@@ -93,7 +93,7 @@ theorem E_firstInitLimit (m : ℕ) :
   rw [Eiter_fixedStemRows (by rw [firstInitPrefix_length]) (by decide) (by decide),one_mul]
   rfl
 
-private theorem init_moves_iff {p q : Pat} {n : ℕ} {α : Ordinal.{0}} (step : moves n p=some q) :
+theorem init_moves_iff {p q : Pat} {n : ℕ} {α : Ordinal.{0}} (step : moves n p=some q) :
     HasRankRaw p α ↔ HasRankRaw q α := by
   induction n generalizing p with
   | zero=>obtain rfl := Option.some.inj step; exact Iff.rfl

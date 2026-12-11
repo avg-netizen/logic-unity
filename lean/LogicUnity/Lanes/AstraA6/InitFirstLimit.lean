@@ -11,7 +11,7 @@ open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
-private theorem moves_append_checked {m n : ℕ} {p q r : Pat}
+theorem moves_append_checked {m n : ℕ} {p q r : Pat}
     (h : moves m p=some q) (k : moves n q=some r) :
     moves (m+n) p=some r := by
   induction m generalizing p with
