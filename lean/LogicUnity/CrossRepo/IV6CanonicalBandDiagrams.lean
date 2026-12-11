@@ -66,7 +66,8 @@ theorem canonical_band_diagrams_with_enrichment_transfer (hR : presents (·≤1)
     (G : Finset O) (hG : ∀ z∈G,z<a ∧ z<d)
     (X : Finset EpsilonAtom) (j : EpsilonAtom→ℕ)
     (K : Finset O)
-    (hK : ∀ z∈K, ∃ x∈X, x.val≤z ∧ z≤multipleSuccessorPower x.val 2 (j x+2))
+    (hK : ∀ z∈K, ∃ x∈X, x.val≤z ∧ z<nextEpsLevel hR x.val 0 ∧
+      (z≤multipleSuccessorPower x.val 2 (j x+2) ∨ multipleSuccessorPower x.val 2 (j x+3)≤z))
     (hKs : ∀ z∈K, ∀ x∈(EpsTerm.code z).support,
       (x.val<a ∧ x.val<d) ∨ x=⟨a,ea⟩ ∨ x∈X)
     (bands : ∀ x∈X,a < x.val ∧ x.val < nextEpsLevel hR a 1)
@@ -81,8 +82,8 @@ theorem canonical_band_diagrams_with_enrichment_transfer (hR : presents (·≤1)
   have E : (ω:O)^b=b := level_epsilon 1 N.1.1
   have hF (t : O) (tf : t∈F) : t<b := by
     rcases Finset.mem_union.mp tf with extra|base
-    · obtain ⟨x,xX,_,tx⟩ := hK t extra
-      exact tx.trans_lt (power_lt_later_epsilon (y:=⟨b,E⟩) (bands x xX).2 _)
+    · obtain ⟨x,xX,_,tx,_⟩ := hK t extra
+      exact tx.trans_le ((nextEpsLevel_isLeast hR x.val 0).2 ⟨E,(bands x xX).2⟩)
     rcases Finset.mem_union.mp base with old|later
     · exact (hG t old).1.trans N.1.2
     rcases Finset.mem_insert.mp later with rfl|rest
@@ -133,10 +134,12 @@ theorem canonical_band_diagrams_with_enrichment_transfer (hR : presents (·≤1)
     · intro z zF _ zc top
       have lz : lo≤z := top lo loF Q.1
       rcases Finset.mem_union.mp zF with extra|base
-      · obtain ⟨y,yX,yz,zy⟩ := hK z extra
+      · obtain ⟨y,_,yz,zy,side⟩ := hK z extra
         rcases lt_trichotomy y x with yx|rfl|xy
-        · exact (((zy.trans_lt (power_lt_later_epsilon yx _)).trans xl).not_ge lz).elim
-        · exact le_antisymm zy lz
+        · have ce := (nextEpsLevel_isLeast hR y.val 0).2 ⟨x.property,yx⟩
+          exact (((zy.trans_le ce).trans xl).not_ge lz).elim
+        · exact side.elim (fun L=>le_antisymm L lz)
+            (fun U=>((Q.2.trans_le U).not_ge zc).elim)
         · have hy : hi<y.val := power_lt_later_epsilon xy _
           exact ((Q.2.trans (hy.trans_le yz)).not_ge zc).elim
       rcases Finset.mem_union.mp base with zold|zlate
@@ -153,13 +156,14 @@ theorem canonical_band_diagrams_with_enrichment_transfer (hR : presents (·≤1)
         · exact (Q.2.not_ge zc).elim
       · have hy : hi<y.val := power_lt_later_epsilon xy _
         exact (Q.2.trans (hy.trans_le (canonicalBlock_above yz))).not_ge zc |>.elim
-    · intro z zF _ cz close _
+    · intro z zF _ cz close first
       rcases Finset.mem_union.mp zF with extra|base
-      · obtain ⟨y,yX,yz,zy⟩ := hK z extra
+      · obtain ⟨y,_,yz,zy,side⟩ := hK z extra
         rcases lt_trichotomy y x with yx|rfl|xy
-        · exact (cz.not_ge ((zy.trans_lt (power_lt_later_epsilon yx _)).le.trans
-            (xl.le.trans Q.1))).elim
-        · exact (cz.not_ge (zy.trans Q.1)).elim
+        · have ce := (nextEpsLevel_isLeast hR y.val 0).2 ⟨x.property,yx⟩
+          exact (cz.not_ge ((zy.trans_le ce).le.trans (xl.le.trans Q.1))).elim
+        · exact side.elim (fun L=>(cz.not_ge (L.trans Q.1)).elim)
+            (fun U=>le_antisymm (first hi hiF Q.2) U)
         · have H : nextEpsLevel hR x.val 0≤y.val :=
             (nextEpsLevel_isLeast hR x.val 0).2 ⟨y.property,xy⟩
           exact (close.not_ge (H.trans yz)).elim

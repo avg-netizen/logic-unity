@@ -1820,7 +1820,7 @@ hash-matched modules from Lineages at
   finite matching is open.
   [Admissible histories](tracks/A-reflection-algebra/notes/A-R199.md);
   [finite canonical words](tracks/A-reflection-algebra/notes/A-R202.md);
-  [old context and bounded new terms](tracks/A-reflection-algebra/notes/A-R205.md).
+  [old context and terms outside the cut strips](tracks/A-reflection-algebra/notes/A-R206.md).
 - **BO.** Both actual earlier-owner returns reduce to exact
   packet tapes. A copy appends whole relocated packets, and
   their raw marker locations append an arithmetic progression.
