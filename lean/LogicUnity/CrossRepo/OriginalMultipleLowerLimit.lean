@@ -15,7 +15,7 @@ variable {R : Rows}
 
 noncomputable def lowerOmegaLimitRange (f : O→O) : O→O := derivFamily (lowerOmegaPowerRange f)
 
-private theorem lowerOmegaLimit_range {f : O→O} (hf : EpsilonBase f) (a : O) :
+theorem lowerOmegaLimit_range {f : O→O} (hf : EpsilonBase f) (a : O) :
     a∈Set.range (lowerOmegaLimitRange f) ↔ ∀ n,a∈Set.range (lowerOmegaPowerRange f n) := by
   rw [lowerOmegaLimitRange,mem_range_derivFamily (fun n=>(lowerOmegaPowerRange_base hf n).normal)]
   constructor
