@@ -47,11 +47,26 @@ def check_wide(binary, data):
     print("Every checked nontrivial-completion move and its multiplicity agree.", flush=True)
 
 
+def check_completion_boundary(binary, data):
+    result = subprocess.check_output(
+        [str(binary), str(data), "2", "6460474", "--events", "--verify-slices"], text=True
+    )
+    before = next(line for line in result.splitlines() if line.startswith("child 2 after 6460473 "))
+    after, checksum, events = result.strip().splitlines()[-3:]
+    assert before.startswith("child 2 after 6460473 rows 81515 case M window [6,7) "), before
+    assert after.startswith("child 2 after 6460474 rows 108574 case M window [81512,81513) "), after[:100]
+    assert checksum == "checksum f4425ea1", checksum
+    assert events.split()[-1] == "6460474:1", events[-100:]
+    print("E(2) completion at move 6,460,474: 27,059 rows inserted.")
+    print("All generated slices matched literal rows; final digest f4425ea1.")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--children", nargs="+", type=int, choices=tuple(CASES), default=[1, 2])
     mode.add_argument("--wide", action="store_true", help="compare events across E(2) through E(6)")
+    mode.add_argument("--completion-boundary", action="store_true",
+                      help="replay and verify the 27,059-row E(2) completion")
     parser.add_argument("--compiler", default="c++")
     args = parser.parse_args()
     raw = LIMIT_SOURCE.read_bytes()
@@ -68,6 +83,9 @@ def main():
         data.write_text(f"{len(rows)}\n" + "\n".join(rows) + "\n", encoding="utf-8")
         subprocess.run([args.compiler, "-std=c++20", "-O3", "-Wall", "-Wextra",
                         str(REPLAY_SOURCE), "-o", str(binary)], check=True)
+        if args.completion_boundary:
+            check_completion_boundary(binary, data)
+            return
         if args.wide:
             check_wide(binary, data)
             return

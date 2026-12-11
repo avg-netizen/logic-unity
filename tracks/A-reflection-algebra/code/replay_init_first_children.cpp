@@ -1,9 +1,10 @@
-// Independent literal integer replay of Lean's RawBLP, not a rank proof.
+// Exact slice-backed replay of Lean's RawBLP, not a rank proof.
 #include <algorithm>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <memory>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -11,7 +12,76 @@
 #include <vector>
 
 using Index = std::uint32_t;
-struct Row { std::vector<Index> a; std::size_t step; bool operator==(const Row&) const = default; };
+// Completion writes a triangular family. All generated rows use
+// slices of one source and one sorted chain, plus their own final run.
+// A slice owns its backing data, so earlier vector reallocations are safe.
+struct CompletionData {
+    std::vector<Index> source, chain;
+    std::size_t split, address;
+    std::size_t source_size() const { return source.size()-(split<source.size()); }
+};
+struct Entries {
+    std::vector<Index> literal;
+    std::shared_ptr<const CompletionData> packed;
+    std::size_t chain_count=0, own_count=0;
+
+    Entries() = default;
+    Entries(std::initializer_list<Index> xs):literal(xs){}
+    Entries(std::shared_ptr<const CompletionData> data,std::size_t count,std::size_t own):
+        packed(std::move(data)),chain_count(count),own_count(own){}
+    std::size_t size() const {
+        if (!packed) return literal.size();
+        return packed->source_size()+chain_count+own_count;
+    }
+    bool empty() const { return size()==0; }
+    Index operator[](std::size_t i) const {
+        if (!packed) return literal[i];
+        if (i<packed->split) return packed->source[i];
+        i-=packed->split;
+        if (i<chain_count) return packed->chain[i];
+        i-=chain_count;
+        std::size_t tail=packed->source_size()-packed->split;
+        if (i<tail) return packed->source[packed->split+i];
+        return Index(packed->address+i-tail);
+    }
+    Index front() const { return (*this)[0]; }
+    void reserve(std::size_t n) { literal.reserve(n); }
+    void push_back(Index x) { literal.push_back(x); }
+    std::size_t first(Index target) const {
+        if (!packed) return std::find(literal.begin(),literal.end(),target)-literal.begin();
+        const auto& src=packed->source;
+        const auto& chain=packed->chain;
+        auto prefix_end=src.begin()+packed->split;
+        auto i=std::find(src.begin(),prefix_end,target);
+        if (i!=prefix_end) return i-src.begin();
+        auto chain_end=chain.begin()+chain_count;
+        auto j=std::lower_bound(chain.begin(),chain_end,target);
+        if (j!=chain_end && *j==target) return packed->split+(j-chain.begin());
+        auto source_end=src.begin()+packed->source_size();
+        i=std::find(prefix_end,source_end,target);
+        if (i!=source_end) return (i-src.begin())+chain_count;
+        if (target>=packed->address && target-packed->address<own_count)
+            return packed->source_size()+chain_count+(target-packed->address);
+        return size();
+    }
+    std::vector<Index> unpack() const {
+        if (!packed) return literal;
+        std::vector<Index> out; out.reserve(size());
+        for (std::size_t i=0;i<size();++i) out.push_back((*this)[i]);
+        return out;
+    }
+    void shift_after(std::size_t cut,Index delta) {
+        if (packed) { literal=unpack(); packed.reset(); }
+        for (auto& x:literal) if (cut<x) x+=delta;
+    }
+    bool operator==(const Entries& rhs) const {
+        if (size()!=rhs.size()) return false;
+        for (std::size_t i=0;i<size();++i) if ((*this)[i]!=rhs[i]) return false;
+        return true;
+    }
+};
+struct Row { Entries a; std::size_t step; bool operator==(const Row&) const = default; };
+
 using Pattern = std::vector<Row>;
 
 Index from_end(const Row& r, std::size_t n) {
@@ -35,13 +105,14 @@ std::optional<Pattern> copied_rows(const Pattern& p) {
         Row q;
         q.step=p[i].step;
         q.a.reserve(p[i].a.size());
-        for (Index x:p[i].a) {
+        for (std::size_t k=0;k<p[i].a.size();++k) {
+            auto x=p[i].a[k];
             if (x>b) return {};
             if (x<t.a.front()) q.a.push_back(x);
             else if (x<a) {
-                auto pos=std::find(t.a.begin(),t.a.end(),x);
-                if (pos==t.a.end()) return {};
-                q.a.push_back(get(t,std::size_t(pos-t.a.begin())+t.step));
+                auto pos=t.a.first(x);
+                if (pos==t.a.size()) return {};
+                q.a.push_back(get(t,pos+t.step));
             } else {
                 auto y=std::uint64_t(branch)+x-a;
                 if (y>std::numeric_limits<Index>::max()) throw std::overflow_error("copy address");
@@ -90,6 +161,7 @@ bool stable_prefix(const Pattern& p,std::size_t from) {
     for (std::size_t i=from;i+1<p.size();++i) if (!stable_row(p,i)) return false;
     return true;
 }
+bool verify_slices=false;
 bool complete(Pattern& p,std::size_t i) {
     const auto& rr=p[i];
     Index lo=get(rr,rr.step?rr.step-1:0),hi=get(rr,rr.step),x=hi;
@@ -108,21 +180,33 @@ bool complete(Pattern& p,std::size_t i) {
     auto n=chain.size();
     for (std::size_t j=i+1;j<p.size();++j) {
         auto q=std::move(p[j]);
-        for (auto& z:q.a) if (i+1<z) z+=Index(n);
+        q.a.shift_after(i+1,Index(n));
         tail.push_back(std::move(q));
     }
     p.resize(i);
-    auto row_at=[&](std::size_t entries,std::size_t own,std::size_t step) {
-        Row q{{},step};
-        auto b=std::min(r.step,r.a.size());
-        q.a.insert(q.a.end(),r.a.begin(),r.a.begin()+b);
-        q.a.insert(q.a.end(),chain.begin(),chain.begin()+entries);
-        if (b<r.a.size()) q.a.insert(q.a.end(),r.a.begin()+b,r.a.end()-1);
-        for (std::size_t j=0;j<own;++j) q.a.push_back(Index(i+2+j));
-        p.push_back(std::move(q));
+    auto input=r.a.unpack();
+    if (input.empty()) throw std::runtime_error("cannot complete empty row");
+    auto split=std::min(r.step,input.size());
+    auto data=std::make_shared<CompletionData>(
+        CompletionData{std::move(input),std::move(chain),split,i+2});
+    auto emit=[&](std::size_t count,std::size_t own,std::size_t step) {
+        Entries e(data,count,own);
+        if (verify_slices) {
+            // Independent materialization of the raw comp formula, one row at a time.
+            const auto& source=data->source;
+            const auto& sorted=data->chain;
+            std::vector<Index> expected;
+            const auto split_at=std::min(r.step,source.size());
+            expected.insert(expected.end(),source.begin(),source.begin()+split_at);
+            expected.insert(expected.end(),sorted.begin(),sorted.begin()+count);
+            if (split_at<source.size()) expected.insert(expected.end(),source.begin()+split_at,source.end()-1);
+            for (std::size_t j=0;j<own;++j) expected.push_back(Index(i+2+j));
+            if (e.unpack()!=expected) throw std::runtime_error("completion slice mismatch");
+        }
+        p.push_back({std::move(e),step});
     };
-    for (std::size_t j=0;j<n;++j) row_at(j+1,j+1,r.step+j+1);
-    row_at(n,n+1,r.step+n);
+    for (std::size_t j=0;j<n;++j) emit(j+1,j+1,r.step+j+1);
+    emit(n,n+1,r.step+n);
     for (auto& q:tail) p.push_back(std::move(q));
     return true;
 }
@@ -142,9 +226,15 @@ void print_row(const Row& r) {
     std::cout<<"]/"<<r.step;
 }
 int main(int argc,char** argv) {
-    if (argc!=4 && (argc!=5 || std::string(argv[4])!="--events"))
-        throw std::runtime_error("usage: replay first-limit.txt child-index maximum-moves [--events]");
-    const bool events_enabled=argc==5;
+    if (argc<4)
+        throw std::runtime_error("usage: replay first-limit.txt child-index maximum-moves [--events] [--verify-slices]");
+    bool events_enabled=false;
+    for (int i=4;i<argc;++i) {
+        std::string opt(argv[i]);
+        if (opt=="--events") events_enabled=true;
+        else if (opt=="--verify-slices") verify_slices=true;
+        else throw std::runtime_error("unknown option: "+opt);
+    }
     std::vector<std::pair<unsigned,std::size_t>> events;
     std::ifstream in(argv[1]); std::size_t rows;
     if (!(in>>rows) || rows!=71) throw std::runtime_error("expected 71 rows");
@@ -163,7 +253,7 @@ int main(int argc,char** argv) {
     for (unsigned j=0;j<=cap;++j) {
         auto c=copied_rows(p);
         auto cls=c?kind(p):(p.size()==2?"zero":"del");
-        if (j==143 || j==231 || j==255 || j==100000 || j==686433 || j==686434 || j==cap || cls!="M") {
+        if (j==143 || j==231 || j==255 || j==100000 || j==686433 || j==686434 || j==6460473 || j==6460474 || j==cap || cls!="M") {
             auto [a,b]=window(p.back());
             std::cout<<"child "<<m<<" after "<<j<<" rows "<<p.size()<<" case "<<cls<<" window ["<<a<<","<<b<<")";
             print_row(p.back()); std::cout<<" completions "<<changes<<" last "<<last_change<<" fallback "<<fallback<<std::endl;
@@ -173,7 +263,7 @@ int main(int argc,char** argv) {
             auto feed=[&](std::uint32_t x){ hash=(hash^x)*16777619u; };
             for (const auto& row:p) {
                 feed(std::uint32_t(row.a.size())); feed(std::uint32_t(row.step));
-                for (Index x:row.a) feed(x);
+                for (std::size_t i=0;i<row.a.size();++i) feed(row.a[i]);
             }
             std::cout<<"checksum "<<std::hex<<hash<<std::dec<<"\n";
             if (events_enabled) {
