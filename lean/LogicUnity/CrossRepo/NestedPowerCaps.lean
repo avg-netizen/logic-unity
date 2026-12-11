@@ -45,17 +45,15 @@ theorem nested_power_mul_inside (hR : presents (· ≤ 1) true R) {a c : O}
   rw [nestedPower_as_pure ea,nxt.1] at inside
   exact step.trans_lt inside
 
-private theorem trailing_short_after_exponent {a e : O} (ea : (ω : O)^a=a)
-    (ep : 0<e) (eA : e<a) (d : ℕ) :
-    trailingPower (nestedExponent a d+e)=trailingPower e := by
-  have pos' : (0:O)<nestedExponent a d+e :=
-    (epsilon_pos ea).trans_le ((nestedExponent_lower d).trans le_self_add)
+private theorem trailing_short_after_exponent {a e k : O} (ea : (ω : O)^a=a)
+    (ep : 0<e) (eA : e<a) (ak : a≤k) (dv : a∣k) :
+    trailingPower (k+e)=trailingPower e := by
+  have pos' : (0:O)<k+e := (epsilon_pos ea).trans_le (ak.trans le_self_add)
   let t := trailingPower e
   have tA : t<a := (trailingPower_le ep).trans_lt eA
   have tS : Order.succ t<a := (epsilon_is_limit ea).isSuccPrelimit.succ_lt tA
-  have divides (r : O) (ra : r≤a) : (ω : O)^r ∣ nestedExponent a d := by
-    obtain ⟨q,hq⟩ := (power_dvd_power ra).trans (show (ω:O)^a∣a from ⟨1,by simpa using ea.symm⟩)
-    exact ⟨q*((d+2:ℕ):O),by rw [nestedExponent,←mul_assoc,←hq]⟩
+  have divides (r : O) (ra : r≤a) : (ω : O)^r ∣ k :=
+    (power_dvd_power ra).trans (show (ω : O)^a ∣ k by rw [ea]; exact dv)
   apply le_antisymm
   · by_contra! notle
     have h := (powOmega_dvd_trailingPower_iff pos' (Order.succ t)).mpr (Order.succ_le_of_lt notle)
@@ -64,33 +62,32 @@ private theorem trailing_short_after_exponent {a e : O} (ea : (ω : O)^a=a)
   · exact (powOmega_dvd_trailingPower_iff pos' _).mp
       ((Ordinal.dvd_add_iff (divides t tA.le)).mpr ((powOmega_dvd_trailingPower_iff ep _).mpr le_rfl))
 
-private theorem pure_nested_mul_iff {a c : O} (ea : (ω : O)^a=a) (cp : 0<c) (d : ℕ) :
-    (∃ p : O, 0<p ∧ nestedPower a d*c=(ω : O)^p) ↔ c=(ω : O)^log ω c := by
-  have ap := epsilon_pos ea
-  have N := isNormal_mul_right (show 0<nestedPower a d from opow_pos _ ap)
+private theorem pure_mul_iff {k c : O} (kp : 0<k) (cp : 0<c) :
+    (∃ p : O, 0<p ∧ (ω : O)^k*c=(ω : O)^p) ↔ c=(ω : O)^log ω c := by
+  let B := (ω : O)^k
+  have N := isNormal_mul_right (opow_pos k omega0_pos)
   constructor
   · rintro ⟨p,_,prod⟩
-    have sq : nestedPower a d ≤ nestedPower a d*c := by
+    have sq : B ≤ B*c := by
       simpa only [mul_one] using N.monotone (Order.one_le_iff_pos.mpr cp)
-    have lp : nestedExponent a d ≤ p := (isNormal_opow one_lt_omega0).strictMono.le_iff_le.mp
-      ((nestedPower_as_pure ea d).trans_le (sq.trans_eq prod))
-    have E : nestedPower a d*c=nestedPower a d*ω^(p-nestedExponent a d) := by
-      rw [prod,←nestedPower_as_pure ea,←opow_add,Ordinal.add_sub_cancel_of_le lp]
+    have lp : k ≤ p := (isNormal_opow one_lt_omega0).strictMono.le_iff_le.mp (sq.trans_eq prod)
+    have E : B*c=B*ω^(p-k) := by
+      change (ω : O)^k*c=ω^k*ω^(p-k)
+      rw [prod,←opow_add,Ordinal.add_sub_cancel_of_le lp]
     have power := N.strictMono.injective E
     rw [power,log_opow one_lt_omega0]
   · intro cnf
-    let p := nestedExponent a d+log ω c
-    have pp : 0<p := ap.trans_le ((nestedExponent_lower d).trans le_self_add)
-    refine ⟨p,pp,?_⟩
-    change nestedPower a d*c=ω^(nestedExponent a d+log ω c)
-    rw [opow_add,nestedPower_as_pure ea]
-    exact congrArg (nestedPower a d*·) cnf
+    refine ⟨k+log ω c,kp.trans_le le_self_add,?_⟩
+    rw [opow_add]
+    exact congrArg (B*·) cnf
 
-theorem nested_coefficient_actual_cap {a c : O} (ea : (ω : O)^a=a)
-    (hc : 1<c) (ca : c<a) (d : ℕ) :
-    nonEpsilonCap (nestedPower a d*c)=nestedPower a d*c+scaleTail c := by
-  let b := nestedPower a d
-  have ap := epsilon_pos ea
+/-- The exact outgoing cap of an old coefficient greater than one,
+above any pure-power start whose exponent is an epsilon multiple. -/
+theorem pure_coefficient_actual_cap {a c k : O} (ea : (ω : O)^a=a)
+    (hc : 1<c) (ca : c<a) (ak : a≤k) (dv : a∣k) :
+    nonEpsilonCap ((ω : O)^k*c)=(ω : O)^k*c+scaleTail c := by
+  let b := (ω : O)^k
+  have kp := (epsilon_pos ea).trans_le ak
   have cp := zero_lt_one.trans hc
   by_cases h : c=(ω : O)^log ω c
   · let e := log ω c
@@ -99,17 +96,23 @@ theorem nested_coefficient_actual_cap {a c : O} (ea : (ω : O)^a=a)
       have ez : e=0 := le_antisymm hn zero_le
       have c1 : c=1 := h.trans (by change ω^e=1; rw [ez,opow_zero])
       exact hc.ne' c1
-    have form : b*c=(ω : O)^(nestedExponent a d+e) := by
-      rw [opow_add,nestedPower_as_pure ea]
+    have form : b*c=(ω : O)^(k+e) := by
+      rw [opow_add]
       exact congrArg (b*·) h
-    have gp := ap.trans_le ((nestedExponent_lower d).trans (le_self_add : nestedExponent a d≤nestedExponent a d+e))
-    have cap := trailing_short_after_exponent ea ep ((log_le_self _ _).trans_lt ca) d
+    have gp := kp.trans_le (le_self_add : k≤k+e)
+    have cap := trailing_short_after_exponent ea ep ((log_le_self _ _).trans_lt ca) ak dv
     change nonEpsilonCap (b*c)=b*c+scaleTail c
     simp only [scaleTail,if_pos (show c=(ω : O)^e from h),powerTail,show log ω c=e from rfl,if_neg ep.ne']
     rw [form,nonEpsilonCap_of_power gp,cap]
-  · have hn : ¬∃ p : O, 0<p ∧ b*c=(ω : O)^p := fun ex=> h ((pure_nested_mul_iff ea cp d).mp ex)
+  · have hn : ¬∃ p : O, 0<p ∧ b*c=(ω : O)^p := fun ex=> h ((pure_mul_iff kp cp).mp ex)
     change nonEpsilonCap (b*c)=b*c+scaleTail c
     simp [nonEpsilonCap,hn,scaleTail,h]
+
+theorem nested_coefficient_actual_cap {a c : O} (ea : (ω : O)^a=a)
+    (hc : 1<c) (ca : c<a) (d : ℕ) :
+    nonEpsilonCap (nestedPower a d*c)=nestedPower a d*c+scaleTail c := by
+  rw [←nestedPower_as_pure ea]
+  exact pure_coefficient_actual_cap ea hc ca (nestedExponent_lower d) ⟨_,rfl⟩
 
 theorem nested_grown_coeff_lower {a c : O} (ea : (ω : O)^a=a) (hc : 1<c) (d : ℕ) :
     nestedPower a d+a ≤ nestedPower a d*c := by

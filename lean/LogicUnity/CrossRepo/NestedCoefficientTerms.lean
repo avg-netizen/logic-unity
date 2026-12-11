@@ -39,14 +39,18 @@ theorem nested_exponent_term (d : ℕ) {a e : O} (ea : (ω : O)^a=a) (eA : e<a) 
 /-- Prepend an old coefficient times a finite power to any uniform
 hereditary term for the lower tail. The construction uses the finite
 Cantor expansion of the coefficient; it is independent of the source. -/
-theorem nested_coefficient_term (d : ℕ) (floor : O) (V : O→O→O)
-    (small : ∀ {a r : O}, (ω : O)^a=a → floor<a → r<a → V a r<nestedPower a d)
+theorem coefficient_term_schema (B : O→O) (H : O→BandTerm)
+    (head : ∀ {a e : O}, (ω : O)^a=a → e<a →
+      (H e).Valid a ∧ a≤(H e).val a ∧ (ω : O)^((H e).val a)=B a*ω^e)
+    (big : ∀ {a : O}, (ω : O)^a=a → a<B a)
+    (floor : O) (V : O→O→O)
+    (small : ∀ {a r : O}, (ω : O)^a=a → floor<a → r<a → V a r<B a)
     (lower : ∃ U : O→BandTerm, ∀ {a r : O}, (ω : O)^a=a → floor<a → r<a →
       (U r).Valid a ∧ (U r).val a=V a r) :
     ∀ c : O, 0<c →
       ∃ T : O→BandTerm, (∀ r,(T r).IsNew) ∧
         ∀ {a r : O}, (ω : O)^a=a → c<a → floor<a → r<a →
-          (T r).Valid a ∧ (T r).val a=nestedPower a d*c+V a r := by
+          (T r).Valid a ∧ (T r).val a=B a*c+V a r := by
   intro c
   induction c using WellFoundedLT.induction with
   | ind c ih =>
@@ -63,39 +67,50 @@ theorem nested_coefficient_term (d : ℕ) (floor : O) (V : O→O→O)
       exact_mod_cast hp
     have eq : b*(n:O)+q=c := by rw [←hn]; exact Ordinal.div_add_mod _ _
     obtain ⟨U,hU⟩ : ∃ U : O→BandTerm, ∀ {a r : O}, (ω : O)^a=a → c<a → floor<a → r<a →
-          (U r).Valid a ∧ (U r).val a=nestedPower a d*q+V a r := by
+          (U r).Valid a ∧ (U r).val a=B a*q+V a r := by
       by_cases qz : q=0
       · obtain ⟨U,hU⟩ := lower
         refine ⟨U,fun ea _ fa ra=>?_⟩
         simpa only [qz,mul_zero,zero_add] using hU ea fa ra
       · obtain ⟨U,_,hU⟩ := ih q qLt (pos_of_ne_zero qz)
         exact ⟨U,fun ea ca fa ra=>hU ea (qLt.trans ca) fa ra⟩
-    let P := BandTerm.node .root (d+2) (.old e)
+    let P := H e
     let T r := BandTerm.node P n (U r)
     refine ⟨T,fun _=>trivial,?_⟩
     intro a r ea ca fa ra
     have eA : e<a := (log_le_self _ _).trans_lt ca
-    obtain ⟨pV,pE⟩ := nested_exponent_term d ea eA
+    obtain ⟨pV,Plo,ex⟩ := head ea eA
     obtain ⟨uV,uE⟩ := hU ea ca fa ra
-    have ex : (ω : O)^(P.val a)=nestedPower a d*b := by
-      change ω^((BandTerm.node .root (d+2) (.old e)).val a)=_
-      rw [pE,opow_add,nestedPower_as_pure ea]
-    have val : (T r).val a=nestedPower a d*c+V a r := by
+    have val : (T r).val a=B a*c+V a r := by
       change ω^(P.val a)*(n:O)+(U r).val a=_
       rw [ex,uE,mul_assoc,←add_assoc,←mul_add,eq]
-    have Plo : a≤P.val a := (nestedExponent_lower d).trans (le_self_add.trans_eq pE.symm)
     have Ulim : (U r).val a < (ω : O)^(P.val a) := by
       rw [uE,ex]
-      calc nestedPower a d*q+V a r < nestedPower a d*q+nestedPower a d :=
+      calc B a*q+V a r < B a*q+B a :=
           (isNormal_add_right _).strictMono (small ea fa ra)
-        _ = nestedPower a d*Order.succ q := by rw [Order.succ_eq_add_one,mul_add,mul_one]
-        _ ≤ nestedPower a d*b := mul_le_mul_right (Order.succ_le_of_lt qb) _
-    have base : nestedPower a d≤nestedPower a d*c := by
-      simpa only [mul_one] using mul_le_mul_right (Order.one_le_iff_pos.mpr cp) (nestedPower a d)
+        _ = B a*Order.succ q := by rw [Order.succ_eq_add_one,mul_add,mul_one]
+        _ ≤ B a*b := mul_le_mul_right (Order.succ_le_of_lt qb) _
+    have base : B a≤B a*c := by
+      simpa only [mul_one] using mul_le_mul_right (Order.one_le_iff_pos.mpr cp) (B a)
     have large : a<(T r).val a := by
       rw [val]
-      exact (epsilon_lt_nestedPower ea d).trans_le (base.trans le_self_add)
+      exact (big ea).trans_le (base.trans le_self_add)
     exact ⟨⟨pV,uV,Plo,np,Ulim,large⟩,val⟩
+
+theorem nested_coefficient_term (d : ℕ) (floor : O) (V : O→O→O)
+    (small : ∀ {a r : O}, (ω : O)^a=a → floor<a → r<a → V a r<nestedPower a d)
+    (lower : ∃ U : O→BandTerm, ∀ {a r : O}, (ω : O)^a=a → floor<a → r<a →
+      (U r).Valid a ∧ (U r).val a=V a r) :
+    ∀ c : O, 0<c →
+      ∃ T : O→BandTerm, (∀ r,(T r).IsNew) ∧
+        ∀ {a r : O}, (ω : O)^a=a → c<a → floor<a → r<a →
+          (T r).Valid a ∧ (T r).val a=nestedPower a d*c+V a r :=
+  coefficient_term_schema (fun a=>nestedPower a d) (fun e=>.node .root (d+2) (.old e))
+    (fun ea eA=>by
+      obtain ⟨hh,eq⟩ := nested_exponent_term d ea eA
+      refine ⟨hh,?_,?_⟩
+      · rw [eq]; exact (nestedExponent_lower d).trans le_self_add
+      · rw [eq,opow_add,nestedPower_as_pure ea]) (fun ea=>epsilon_lt_nestedPower ea d) floor V small lower
 
 end LogicUnity.CrossRepo
 

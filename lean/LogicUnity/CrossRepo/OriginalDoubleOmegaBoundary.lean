@@ -22,7 +22,7 @@ private theorem omega_context_extend {d D : ℕ} (C : PowerContext (d+1) D) (c a
     (C.extend c).omegaTop a=C.omegaTop a+nestedPower a d*c := by
   simp only [PowerContext.omegaTop,PowerContext.prefix,add_assoc]
 
-private theorem prefix_sentinel_room {d D : ℕ} (C : PowerContext d D) {a : O}
+theorem prefix_sentinel_room {d D : ℕ} (C : PowerContext d D) {a : O}
     (ea : (ω : O)^a=a) (nonzero : C.floor≠0) : a+1≤C.prefix a := by
   induction C with
   | hole=>exact (nonzero rfl).elim
@@ -65,7 +65,7 @@ private theorem omega_context_source_chart (hR : presents (· ≤ 1) true R) {D 
     have H := omega_polynomial_succ_iff hR P ea fa (buf:=0) zero_le room ra
     simpa only [omegaPolynomialTop,omegaContextSource,PowerContext.omegaTop,add_zero,add_assoc] using H
 
-private theorem range_self_diagonal {f : O→O} (hf : EpsilonBase f) (a : O) :
+theorem range_self_diagonal {f : O→O} (hf : EpsilonBase f) (a : O) :
     a∈Set.range (veblenWith f a) ↔ diagonal f a=a := by
   constructor
   · rintro ⟨i,eq⟩
@@ -74,7 +74,7 @@ private theorem range_self_diagonal {f : O→O} (hf : EpsilonBase f) (a : O) :
     exact le_antisymm hi lo
   · exact fun h=>⟨0,h⟩
 
-private theorem epsilon_shift {a start : O} (ea : (ω : O)^a=a)
+theorem epsilon_shift {a start : O} (ea : (ω : O)^a=a)
     (st : start=0 ∨ start=1) : start+a=a := by
   rcases st with rfl|rfl
   · exact zero_add a
