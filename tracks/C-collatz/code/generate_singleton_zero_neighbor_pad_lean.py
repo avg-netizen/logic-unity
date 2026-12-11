@@ -37,10 +37,14 @@ def generate(path, out):
     side, label = branch.split("-")
     tag = side.upper() + label.upper()
     profile = {"r": ".regular", "f": ".fZero", "t": ".tZero"}
-    ab = alphabets(branch)
+    zero_trit = data["schema"] == "singleton-zero-trit-neighbor-pad-v1"
+    ab = alphabets(branch, zero_trit)
+    word_fn = "zeroTritNeighborWord" if zero_trit else "zeroNeighborWord"
+    root = "SingletonZeroTritNeighborPad" if zero_trit else "SingletonZeroNeighborPad"
+    theorem_prefix = "no_strict_of_zero_trit_neighbor_pad" if zero_trit else "no_strict_of_zero_neighbor_pad"
     mode = f".{side} {profile[label]}"
-    tests = dict(valid=f"goodPadEdgeFor (zeroNeighborWord {mode})", shape="goodShape 5 2")
-    name = "SingletonZeroNeighborPad" + tag
+    tests = dict(valid=f"goodPadEdgeFor ({word_fn} {mode})", shape="goodShape 5 2")
+    name = root + tag
     routes_ns = f"{BASE}.{name}Routes"
     packed_ns = f"{BASE}.{name}Packed"
 
@@ -61,7 +65,7 @@ def generate(path, out):
         # Emit already decoded constants. Kernel reduction of strings here
         # expands large UTF-8 terms during exact route validation.
         def point(word):
-            left,pad,right,tail = layout(word, branch)
+            left,pad,right,tail = layout(word, branch, zero_trit)
             bits = lambda v: joined("true" if c == "t" else "false" for c in v)
             return f"⟨{bits(left+right)}, {joined(str(alpha.index(c)) for c,alpha in zip(pad,ab))}, {bits(tail)}⟩"
         steps = [f"(.{NAMES[ALPHABET.index(s[i])]}, {ALPHABET.index(s[i+1])})"
@@ -69,7 +73,7 @@ def generate(path, out):
         return f"⟨{point(a)}, {point(b)}, {w}, "+joined(steps)+"⟩"
 
     for g, group in enumerate(groups):
-        dep = f"{name}RoutesPart{g-1}" if g else "SingletonZeroNeighborPad"
+        dep = f"{name}RoutesPart{g-1}" if g else root
         lines = []
         if g == 0:
             lines += [f"def e0 : PadEdge := {edge(head)}"]
@@ -132,9 +136,9 @@ def generate(path, out):
     lines = [f"open SingletonZeroNeighborKernel {name}Routes {name}Packed", "",
              "private theorem bucket_eq (b : Fin 32) : fullSlice b packedSource = fullSlice b packedDest := by",
              "  fin_cases b"] + [f"  · exact bucket{b}" for b in range(32)]
-    lines += ["", f"theorem no_strict_of_zero_neighbor_pad_{side}_{label}_model (I : MatrixInterp 4)",
+    lines += ["", f"theorem {theorem_prefix}_{side}_{label}_model (I : MatrixInterp 4)",
               "    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)",
-              f"    (model : PadModelFor I 5 2 (fun _ => true) (zeroNeighborFeatures .{side}) (zeroNeighborWord {mode})) :",
+              f"    (model : PadModelFor I 5 2 (fun _ => true) (zeroNeighborFeatures .{side}) ({word_fn} {mode})) :",
               "    ∀ r, ¬ I.StrictlyOrients r := by",
               "  apply no_strict_of_pad_layout I hw h00 _ _ _ model _ e0 rest valid shape (by simp)",
               "    (SparsePadBalance.covers _ _) _ pos covers positive",

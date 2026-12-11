@@ -39,7 +39,7 @@ def zeroNeighborFeatures (side : ZeroNeighborSide) (e : PadPoint) : List (ZeroNe
 def zeroNeighborWord (side : ZeroNeighborSide) (a : PadZeroProfile) (e : PadPoint) : List Sym :=
   singletonAffineWord side.leftBits (side.pad a (e.trits.getD 0 0) (e.trits.getD 1 0)) e
 
-private theorem zero_neighbor_leading_zero (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
+theorem zero_neighbor_leading_zero (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
     (ht : DigitUpperIn I e)
     (hl : leading I .t (e 0) (e 0)=leading I .f (e 0) (e 0))
     (hr : leading I .t (e 3) (e 3)=leading I .f (e 3) (e 3))

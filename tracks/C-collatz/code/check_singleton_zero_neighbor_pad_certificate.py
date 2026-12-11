@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify literal tagged pads with a zero-binary matching neighbor."""
+"""Verify literal tagged pads with a zero-binary or zero-trit matching neighbor."""
 import argparse
 from collections import Counter
 import json
@@ -10,14 +10,16 @@ from check_regular_middle_certificate import ALPHABET, RULES, masks
 
 LETTERS = {"r": "012", "f": "01f", "t": "12t"}
 WIDTHS = {"npnn": (2, 3), "nnpn": (3, 2)}
+SCHEMAS = {"singleton-zero-neighbor-pad-v1", "singleton-zero-trit-neighbor-pad-v1"}
 
 
-def alphabets(branch):
+def alphabets(branch, zero_trit=False):
     side, profile = branch.split("-")
-    return (LETTERS[profile], "ft") if side == "npnn" else ("ft", LETTERS[profile])
+    neighbor = "012" if zero_trit else "ft"
+    return (LETTERS[profile], neighbor) if side == "npnn" else (neighbor, LETTERS[profile])
 
 
-def layout(word, branch):
+def layout(word, branch, zero_trit=False):
     if not (word.startswith("<") and word.endswith(">")):
         raise ValueError(f"bad markers: {word!r}")
     body = word[1:-1]
@@ -25,14 +27,14 @@ def layout(word, branch):
     if not (k+2+j) <= len(body) <= (k+2+j+4):
         raise ValueError(f"bad length: {word!r}")
     left, pad, right, tail = body[:k], body[k:k+2], body[k+2:k+2+j], body[k+2+j:]
-    a, b = alphabets(branch)
+    a, b = alphabets(branch, zero_trit)
     if pad[0] not in a or pad[1] not in b or set(left + right + tail) - {"f", "t"}:
         raise ValueError(f"bad zero-neighbor pad: {word!r}")
     return left, pad, right, tail
 
 
-def features(word, branch):
-    left, pad, right, tail = layout(word, branch)
+def features(word, branch, zero_trit=False):
+    left, pad, right, tail = layout(word, branch, zero_trit)
     for l in masks(left):
         for r in masks(right):
             if not l or len(r) < 2:
@@ -46,8 +48,10 @@ def verify(data):
     if not isinstance(branch, str) or branch not in {f"{p}-{q}" for p in WIDTHS for q in LETTERS}:
         raise ValueError("unsupported branch")
     k, j = WIDTHS[branch.split("-")[0]]
-    if data.get("schema") != "singleton-zero-neighbor-pad-v1" or data.get("layout") != [k, 2, j, 4]:
+    schema = data.get("schema")
+    if schema not in SCHEMAS or data.get("layout") != [k, 2, j, 4]:
         raise ValueError("unsupported certificate layout")
+    zero_trit = schema == "singleton-zero-trit-neighbor-pad-v1"
     balance = Counter()
     steps = spanning = 0
     for i, (source, target, weight, route) in enumerate(data["routes"]):
@@ -68,9 +72,9 @@ def verify(data):
             steps += 1
         if word != target:
             raise ValueError(f"wrong endpoint at row {i}")
-        for key in features(source, branch):
+        for key in features(source, branch, zero_trit):
             balance[key] += weight
-        for key in features(target, branch):
+        for key in features(target, branch, zero_trit):
             balance[key] -= weight
         spanning += len(seen) == len(RULES)
     if not spanning or any(balance.values()):
