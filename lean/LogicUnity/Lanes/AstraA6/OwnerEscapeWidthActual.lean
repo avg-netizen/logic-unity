@@ -1,4 +1,4 @@
-import LogicUnity.Lanes.AstraA6.OwnerEscapeWidthReach
+import LogicUnity.Lanes.AstraA6.OwnerEscapeBoundedWidth
 
 /-! For the original BO children, the word is the literal history
 of narrowing windows. Their rank question reduces to the owner
@@ -50,11 +50,12 @@ private theorem ownerWindowBoundary_actual_width_word {a n : ℕ} (w : ℕ) {U :
     ∃ (pre : Pat) (d : ℕ) (ws : List ℕ),
       pre.length=a ∧ d+2<a ∧ Stable pre ∧ TerminalOwnerChain pre d n ∧
       (∃ xs, pre=([0,1,2],1)::xs) ∧
+      EndBound (pre++[escapeLink d a (a+1)]++templateBlock a (a+1) (a+2) (widthWord 1 ws++[none])) ∧
       ∀ m, E (ownerWindowBoundary a w U p c) m=
         some (pre++[escapeLink d a (a+1)]++
           templateBlocks a (a+1) (a+2) (widthWord 1 ws++[none]) (2^m)) := by
   obtain ⟨pre,d,t,plen,dh,st,ch,fit,starts,expand⟩ := ownerWindowBoundary_actual_data w ctx c
-  obtain ⟨V,VS,_,_,_,_,b⟩ := ownerWindowBoundary_parts w ctx c
+  obtain ⟨V,VS,_,_,_,hb,b⟩ := ownerWindowBoundary_parts w ctx c
   obtain ⟨pre0,ws,len0,Veq⟩ := VS.width_word
   have exp0 := expand 0
   rw [b,E_concat] at exp0
@@ -81,17 +82,22 @@ private theorem ownerWindowBoundary_actual_width_word {a n : ℕ} (w : ℕ) {U :
     exact List.drop_left
   have e := H₁.symm.trans (h.trans H₂)
   have same : widthWord 1 ws=t := List.append_cancel_right ((templateBlock_inj a (a+1) (a+2)) e)
-  exact ⟨pre,d,ws,plen,dh,st,ch,starts,by rw [same]; exact expand⟩
+  have B : EndBound (pre++[escapeLink d a (a+1)]++
+      templateBlock a (a+1) (a+2) (widthWord 1 ws++[none])) := by
+    rw [same,←exact0]
+    exact hb
+  exact ⟨pre,d,ws,plen,dh,st,ch,starts,B,by rw [same]; exact expand⟩
 
-theorem firstLimitNormalizedEscapeChild_width_site (n m : ℕ) (c : WindowChoices (windowWidthIndex m))
+theorem firstLimitNormalizedEscapeChild_width_site_with_bound (n m : ℕ) (c : WindowChoices (windowWidthIndex m))
     (j : ℕ) : ∃ (d : ℕ) (X : WidthState d n),
-      firstLimitNormalizedEscapeChild n m c j=X.1.pattern (widthWord 1 X.2) := by
+      firstLimitNormalizedEscapeChild n m c j=X.1.pattern (widthWord 1 X.2) ∧
+      (0<j → EndBound X.1.pre) := by
   let a := (n+1)*(n+1+4)
   let w := windowWidthIndex m
   let U := Classical.choose (first_limit_child_opens_window n m)
   have ctx : OwnerWindowPrefix U a (a+3) (n+1) :=
     (Classical.choose_spec (first_limit_child_opens_window n m)).1
-  obtain ⟨pre,d,ws,plen,dh,st,ch,starts,eq⟩ :=
+  obtain ⟨pre,d,ws,plen,dh,st,ch,starts,hb,eq⟩ :=
     ownerWindowBoundary_actual_width_word w ctx c
   let s : EscapeSite d n := ⟨pre,a,a+1,dh,by omega,by omega,st,ch,starts⟩
   let t := widthWord 1 ws
@@ -109,7 +115,36 @@ theorem firstLimitNormalizedEscapeChild_width_site (n m : ℕ) (c : WindowChoice
   have fit : TemplateFits 1 (t++[none]) :=
     (templateFits_append 1 t [none]).mpr ⟨widthWord_fit (by decide) ws,trivial⟩
   have norm := moves_escape_normalized t fit k s.dh s.hv s.size s.stable s.chain
-  exact ⟨d,(s.after t k,ws),(Option.some.inj (move.symm.trans norm)).trans (s.after_eq t k).symm⟩
+  refine ⟨d,(s.after t k,ws),(Option.some.inj (move.symm.trans norm)).trans (s.after_eq t k).symm,?_⟩
+  intro jp
+  change EndBound (s.after t k).pre
+  have kp : 0<k := by
+    have H : 2≤(2:ℕ)^j := by
+      simpa only [Nat.pow_one] using Nat.pow_le_pow_right (by decide : 0<2) (by omega : 1≤j)
+    dsimp [k]
+    omega
+  obtain ⟨u,uk⟩ := Nat.exists_eq_succ_of_ne_zero kp.ne'
+  have ft := ((templateFits_append 1 t [none]).mp fit).1
+  have sourceCeiling : ∀ z∈s.pre, ∀ x∈z.1, x≤s.v+(t.length+2)+1 := by
+    intro z hz x hx
+    have W := hb z (List.mem_append_left _ (List.mem_append_left _ hz)) x hx
+    simp only [List.length_append,List.length_singleton,templateBlock_length,plen] at W
+    dsimp [s,t]
+    omega
+  rw [uk,EscapeSite.after]
+  apply (s.advance t (u+1)).after_endBound t u ft
+  apply s.advance_endBound_of_ceiling t (u+1) ft
+  intro z hz x hx
+  apply (sourceCeiling z hz x hx).trans
+  change s.v+(t.length+2)+1≤s.v+(t.length+2)*(u+1+1)
+  rw [Nat.mul_succ,Nat.mul_succ]
+  omega
+
+theorem firstLimitNormalizedEscapeChild_width_site (n m : ℕ) (c : WindowChoices (windowWidthIndex m))
+    (j : ℕ) : ∃ (d : ℕ) (X : WidthState d n),
+      firstLimitNormalizedEscapeChild n m c j=X.1.pattern (widthWord 1 X.2) := by
+  obtain ⟨d,X,H,_⟩ := firstLimitNormalizedEscapeChild_width_site_with_bound n m c j
+  exact ⟨d,X,H⟩
 
 /-- The original BO rank exists exactly when the older owner-pivot
 returns of all reachable empty width sites have ranks. -/

@@ -142,8 +142,78 @@ theorem older_literal_limit_rank_iff (P : Pat) {h : ℕ} (h3 : 3≤h) (hi : h≤
     choose f F using every
     exact ⟨_,HasRankRaw.lim f _ lim (fun m=>E_at_older_literal_pivot P h3 hi B (m+1)) F⟩
 
+theorem EscapeSite.positive_afterAnchor_factor_bounded {d n : ℕ} (s : EscapeSite d n)
+    (B : EntriesBounded s.pre) (k : ℕ) :
+    ∃ t : EscapeSite d n, s.afterAnchor (k+1)=t.advanceAnchor 1 ∧ EntriesBounded t.pre := by
+  induction k generalizing s with
+  | zero => exact ⟨s,rfl,B⟩
+  | succ k ih =>
+    simpa only [EscapeSite.afterAnchor] using
+      ih (s.advanceAnchor (k+1+1)) (s.advanceAnchor_endBound (k+1+1) B)
+
+/-- The actual positive BO exits satisfy the literal ceiling. Ranking them
+reduces exactly to ranking the positive copies of their entire older suffix. -/
+theorem bo_rank_iff_reachable_older_suffix_children :
+    (∃ α, HasRankRaw Named.bo α) ↔
+      ∀ n m (c : WindowChoices (windowWidthIndex m)) j,
+        ∃ (d : ℕ) (X : WidthState d n),
+          firstLimitNormalizedEscapeChild n m c (j+1)=X.1.pattern (widthWord 1 X.2) ∧
+          EntriesBounded X.1.pre ∧
+          ∀ Y, WidthPath X Y → Y.2=[] → ∀ k l : ℕ,
+            ∃ t : EscapeSite d n, Y.1.afterAnchor (2^(k+1)-1)=t.advanceAnchor 1 ∧
+              EntriesBounded t.pre ∧
+              ∀ p∈t.pairLinkReturns (2^(l+1)-1),
+                ∃ P : Pat, ∃ hi : t.h≤P.length, ∃ B : EntriesBounded P,
+                  p=P++[nodeRow t.h (P.length+1)] ∧ Raw.case p=.limit ∧
+                  ∀ r : ℕ, ∃ α, HasRankRaw
+                    (P.take (t.h-1)++
+                      (olderSuffixLayout P t.h (by have := t.dh; omega) hi B).blocks
+                        t.h (2^(r+1))) α := by
+  rw [bo_rank_iff_normalized_escape_children]
+  constructor
+  · intro H n m c j
+    obtain ⟨d,X,E,bounded⟩ := firstLimitNormalizedEscapeChild_width_site_with_bound n m c (j+1)
+    have ranked : WidthRanked X := by
+      obtain ⟨α,r⟩ := H n m c j
+      exact ⟨α,E ▸ r⟩
+    have BX := bounded (by omega)
+    refine ⟨d,X,E,BX,fun Y path empty k l=>?_⟩
+    have low : 2≤(2:ℕ)^(k+1) := by
+      rw [pow_succ]
+      have : 0<(2:ℕ)^k := by positivity
+      omega
+    obtain ⟨t,eq,BT⟩ := Y.1.positive_afterAnchor_factor_bounded (path.endBound BX) (2^(k+1)-2)
+    rw [show 2^(k+1)-2+1=2^(k+1)-1 by omega] at eq
+    refine ⟨t,eq,BT,fun p hp=>?_⟩
+    have y := (width_rank_iff_reachable_empty X).mp ranked Y path empty
+    unfold WidthRanked at y
+    rw [empty] at y
+    have live := Y.1.empty_rank_iff_link_returns.mp y k l
+    rw [eq,t.advanceAnchor_one_linkReturn] at live
+    have pr := (t.pairLink_rank_iff_older_returns _).mp live p hp
+    obtain ⟨P,hi,B,e,lim,_⟩ := t.pairLinkReturn_literal_suffix BT _ hp
+    rw [e] at pr lim
+    exact ⟨P,hi,B,e,e ▸ lim,(older_literal_limit_rank_iff P (by have := t.dh; omega) hi B lim).mp pr⟩
+  · intro H n m c j
+    obtain ⟨d,X,E,_,R⟩ := H n m c j
+    have ranked := (width_rank_iff_reachable_empty X).mpr (fun Y path empty=>by
+      unfold WidthRanked
+      rw [empty]
+      apply Y.1.empty_rank_iff_link_returns.mpr
+      intro k l
+      obtain ⟨t,eq,_,F⟩ := R Y path empty k l
+      rw [eq,t.advanceAnchor_one_linkReturn]
+      apply (t.pairLink_rank_iff_older_returns _).mpr
+      intro p hp
+      obtain ⟨P,hi,B,e,lim,all⟩ := F p hp
+      rw [e] at lim ⊢
+      exact (older_literal_limit_rank_iff P (by have := t.dh; omega) hi B lim).mpr all)
+    obtain ⟨α,r⟩ := ranked
+    exact ⟨α,E.symm ▸ r⟩
+
 end LogicUnity.Lanes.AstraA6
 
 #print axioms LogicUnity.Lanes.AstraA6.EscapeSite.older_link_return_children
 #print axioms LogicUnity.Lanes.AstraA6.EscapeSite.pairLinkReturn_literal_suffix
 #print axioms LogicUnity.Lanes.AstraA6.older_literal_limit_rank_iff
+#print axioms LogicUnity.Lanes.AstraA6.bo_rank_iff_reachable_older_suffix_children
