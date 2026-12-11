@@ -2,8 +2,8 @@
 
 This package checks the new Track A and Track C formalizations against the main
 package's exact Lean and mathlib versions. Public dependencies are pinned to
-mathlib. The original-presentation targets also use one unchanged definition
-file from Lineages, mirrored under [`upstream`](upstream/README.md) at an exact
+mathlib. The original-presentation targets also use two unchanged source
+files from Lineages, mirrored under [`upstream`](upstream/README.md) at an exact
 commit. The gate verifies its Git blob SHA, SHA-256 and byte count before
 compilation; it needs no checkout or authentication for the sibling repository.
 
@@ -44,7 +44,7 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 319 local modules and audited 1,248 theorems.
+The inherited aggregate run passed all 319 local modules and audited 1,248 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
 The [source-identity control](results/upstream-source-control.json) confirms
@@ -53,6 +53,12 @@ The main `LogicUnity.lean` root imports the new results as well; this isolated
 gate does not claim a build of the main package's unrelated targets.
 The additional `OpusA7.Split` target checks the existing downstream import
 affected by making `FirstLimit` depend only on the definitions it uses.
+
+The protected-gap and nested-attainment modules can be checked separately:
+
+```sh
+(cd lean/verification && lake build LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment)
+```
 
 ## Proof coverage
 

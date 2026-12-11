@@ -8,6 +8,7 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraA6.SingleArcReflection",
   "LogicUnity.Lanes.AstraA6.NestedGadgetReflection",
   "LogicUnity.Lanes.AstraA6.CanonicalNestedEdges",
+  "LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
   "LogicUnity.Lanes.AstraC4.ObservableKernelLine",
@@ -49,4 +50,8 @@ srcDir = ".."
 
 [[lean_lib]]
 name = "OriginalProblems"
+srcDir = "upstream"
+
+[[lean_lib]]
+name = "Proofs"
 srcDir = "upstream"

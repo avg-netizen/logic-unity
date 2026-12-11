@@ -7,6 +7,7 @@ import LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates
 import LogicUnity.Lanes.AstraA6.SingleArcReflection
 import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
 import LogicUnity.Lanes.AstraA6.CanonicalNestedEdges
+import LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -298,6 +299,13 @@ example {allowed : ℕ → Prop} {R : Rows}
     {a : Ordinal.{0}} (hg : veblen a 0 = a) (i : ℕ) (c : Ordinal.{0}) :
     R 1 (nestedPower a i + a) c ↔ c = nestedPower a i + a :=
   presented_nested_endpoint_row_iff hR h1 hg i c
+
+open OriginalProblems.Patterns LogicUnity.Lanes.AstraA6 Ordinal in
+example {R : Rows} (hR : presents (· ≤ 1) true R)
+    {a : Ordinal.{0}} {d m x : ℕ} :
+    (∃ b, SignedNestedGadgetAt (R 1) d m x a b) ↔
+      veblen a 0 = a ∧ R 1 a (nestedTop a (nestedPower a d) m x) :=
+  presented_signed_nested_realization_iff hR (by decide) (fun _ h => h)
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -818,6 +826,11 @@ run_cmd do
     `LogicUnity.Lanes.AstraA6.presented_nested_endpoint_row_iff,
     `LogicUnity.Lanes.AstraA6.presented_nested_high_row_iff,
     `LogicUnity.Lanes.AstraA6.presented_nested_top_row_iff,
+    `LogicUnity.Lanes.OpusA3.protected_reach_block,
+    `LogicUnity.Lanes.AstraA6.presented_nested_partner_attainment,
+    `LogicUnity.Lanes.AstraA6.presented_nested_attained_row_iff,
+    `LogicUnity.Lanes.AstraA6.presented_signed_nested_realization_iff,
+    `LogicUnity.Lanes.AstraA6.presented_nested_signed_minimizer,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

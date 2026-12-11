@@ -21,12 +21,13 @@ import tomllib
 
 PROJECT = Path(__file__).resolve().parent
 SOURCE = PROJECT.parent
+UPSTREAM_MODULES = ("OriginalProblems.Patterns", "Proofs.N27.Presents")
 
 
 def local_source(module: str) -> Path:
     if module.startswith("LogicUnity."):
         return SOURCE.joinpath(*module.split(".")).with_suffix(".lean")
-    if module == "OriginalProblems.Patterns":
+    if module in UPSTREAM_MODULES:
         return PROJECT.joinpath("upstream", *module.split(".")).with_suffix(".lean")
     raise RuntimeError(f"Unconfigured local module: {module}")
 
@@ -34,7 +35,7 @@ def local_source(module: str) -> Path:
 def verify_upstream_sources() -> list[dict]:
     """Require the verification mirror to match its exact upstream Git blob."""
     entries = json.loads((PROJECT / "upstream/sources.json").read_text())
-    if [entry["module"] for entry in entries] != ["OriginalProblems.Patterns"]:
+    if [entry["module"] for entry in entries] != list(UPSTREAM_MODULES):
         raise RuntimeError("Unexpected upstream mirror modules")
     for entry in entries:
         data = local_source(entry["module"]).read_bytes()
@@ -100,7 +101,7 @@ def import_plan(targets: list[str]) -> tuple[list[str], list[str]]:
             return
         if module in active:
             raise RuntimeError(f"Import cycle at {module}")
-        if not module.startswith("LogicUnity.") and module != "OriginalProblems.Patterns":
+        if not module.startswith("LogicUnity.") and module not in UPSTREAM_MODULES:
             if not module.startswith("Mathlib."):
                 raise RuntimeError(f"Unconfigured external import: {module}")
             external.add(module)

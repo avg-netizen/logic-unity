@@ -1744,3 +1744,15 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The refreshed negative control rejects an injected `sorryAx` proof gap
   with the current audit source. The pinned-source control also rejects
   an altered Lineages definition.
+
+## 2026-12-11 — protected reflection blocks from 5935b699
+
+- **A.** Lineages’ original additive prefix relation now gives the canonical
+  positive and signed nested-gadget realization without the Wilken reach-law
+  interface, for the original two-row language. A single normalized base
+  edge protects the finite block copies, and the power partners have exact
+  outgoing intervals and minimize each coordinate. This does not decide the
+  remaining normalized base reach. [A-R60](tracks/A-reflection-algebra/notes/A-R60.md)
+- The named Lean target passed 3,093 jobs with only the standard axioms on
+  the endpoint theorems. The serial gate now discovers the new module and
+  checks the unchanged N27 mirror from the same Lineages commit as Patterns.
