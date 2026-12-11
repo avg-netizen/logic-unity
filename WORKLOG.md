@@ -1767,3 +1767,17 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
   base, with no base reach premise. [A-R61](tracks/A-reflection-algebra/notes/A-R61.md)
 - The separately named cross-repository target checked 3,280 Lake jobs
   against 151 hash-matched Lineages modules. No Lineages files changed.
+
+## 2026-12-11 — first BO children and the regular middle Collatz pair
+
+- **A.** Every positive fundamental child of every original BO first
+  limit has an exact stable-prefix normal form in Lean. Its owner chain
+  takes exactly as many transient moves as the pair index. A relocated
+  successor produces a genuine limit instead of commuting with the
+  successor rank clause. [A-R62](tracks/A-reflection-algebra/notes/A-R62.md)
+- **C.** The ordered middle two-state residual cannot be strict with
+  both local binary matrices invertible, matching singleton endpoints,
+  and a persistent component. The shared mixed-tail model and 666-route
+  positive integer certificate are both checked in Lean. The singular
+  alternatives and the other layouts remain open.
+  [C-R41](tracks/C-collatz/notes/C-R41.md)

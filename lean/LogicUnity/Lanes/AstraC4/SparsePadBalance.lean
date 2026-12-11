@@ -96,14 +96,32 @@ private theorem at_flatMap {α : Type} (j : κ) (chunks : List α) (f : α → L
   | nil => rfl
   | cons c cs ih => simpa [keyWeight] using congrArg (keyWeight j (f c) + ·) ih
 
+theorem keyWeight_totals (j : κ) (code : κ → ℕ) (features : PadPoint → List (κ × ℕ))
+    (chunks : List (List PadEdge)) (s : PadEdge → PadPoint) :
+    keyWeight j (totals code features chunks s) = featureTally features chunks.flatten s j := by
+  simp only [totals, at_pack_sorted, at_flatMap, at_rows, featureTally]
+  simp [List.map_flatten, Function.comp_def]
+
 theorem balanced {code : κ → ℕ} {features : PadPoint → List (κ × ℕ)} {chunks : List (List PadEdge)}
     (h : totals code features chunks PadEdge.src = totals code features chunks PadEdge.dst) (j : κ) :
     featureTally features chunks.flatten PadEdge.src j = featureTally features chunks.flatten PadEdge.dst j := by
-  have count (s : PadEdge → PadPoint) : keyWeight j (totals code features chunks s) =
-      featureTally features chunks.flatten s j := by
-    simp only [totals, at_pack_sorted, at_flatMap, at_rows, featureTally]
-    simp [List.map_flatten, Function.comp_def]
-  rw [← count, ← count, h]
+  rw [← keyWeight_totals j code, ← keyWeight_totals j code, h]
+
+/-- Filtering out other buckets cannot change the weight of a key in this bucket. -/
+theorem keyWeight_filter_of_true (j : κ) (f : κ → Bool) (hj : f j = true)
+    (rows : List (κ × ℕ)) :
+    keyWeight j (rows.filter (fun p => f p.1)) = keyWeight j rows := by
+  induction rows with
+  | nil => rfl
+  | cons p ps ih =>
+    by_cases h : f p.1 = true
+    · simp only [List.filter_cons, h, if_true]
+      simpa only [keyWeight,List.map_cons,List.sum_cons] using
+        congrArg (fun n => (if j = p.1 then p.2 else 0) + n) ih
+    · have ne : j ≠ p.1 := fun e => h (e ▸ hj)
+      simp only [List.filter_cons, Bool.eq_false_iff.mpr h, Bool.false_eq_true, if_false]
+      rw [ih]
+      simp [keyWeight, ne]
 
 /-- The list of features read from the certificate contains every feature used
 by each of its edges. No separate finite alphabet needs to be trusted. -/

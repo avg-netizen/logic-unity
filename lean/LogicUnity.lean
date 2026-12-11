@@ -269,6 +269,8 @@ import LogicUnity.Lanes.AstraA6.SingleArcReflection
 import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
 import LogicUnity.Lanes.AstraA6.CanonicalNestedEdges
 import LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment
+import LogicUnity.Lanes.AstraA6.FirstChildNormalForm
+import LogicUnity.Lanes.AstraC4.RegularMiddleExclusion
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine

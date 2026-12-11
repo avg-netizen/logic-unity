@@ -9,6 +9,8 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraA6.NestedGadgetReflection",
   "LogicUnity.Lanes.AstraA6.CanonicalNestedEdges",
   "LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment",
+  "LogicUnity.Lanes.AstraA6.FirstChildNormalForm",
+  "LogicUnity.Lanes.AstraC4.RegularMiddleExclusion",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
   "LogicUnity.Lanes.AstraC4.ObservableKernelLine",

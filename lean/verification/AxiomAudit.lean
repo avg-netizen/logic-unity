@@ -8,6 +8,8 @@ import LogicUnity.Lanes.AstraA6.SingleArcReflection
 import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
 import LogicUnity.Lanes.AstraA6.CanonicalNestedEdges
 import LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment
+import LogicUnity.Lanes.AstraA6.FirstChildNormalForm
+import LogicUnity.Lanes.AstraC4.RegularMiddleExclusion
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -817,6 +819,13 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.fullSplitCoefficient_zero_of_leading,
     `LogicUnity.Lanes.AstraC4.fullSplitCoefficient_gap_zero_of_leading,
     `LogicUnity.Lanes.AstraC4.singleton_affine_model_of_leading_split,
+    `LogicUnity.Lanes.AstraC4.singleton_affine_model_of_leading_splits,
+    `LogicUnity.Lanes.AstraC4.regular_middle_pair_joint_affine_eval,
+    `LogicUnity.Lanes.AstraC4.regular_middle_pair_mixed_trits_agree,
+    `LogicUnity.Lanes.AstraC4.regular_middle_pair_mixed_tail_agree,
+    `LogicUnity.Lanes.AstraC4.strict_regular_middle_shared_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_regular_middle_pair,
+    `LogicUnity.Lanes.AstraC4.fullSplitCoefficient_gap_agrees_of_leading,
     `LogicUnity.Lanes.AstraC4.singleton_affine_model_of_ordered_middle_pad,
     `LogicUnity.Lanes.AstraC4.ordered_singleton_mixed_coefficients,
     `LogicUnity.Lanes.AstraA6.nested_partner_reach_iff,
@@ -831,6 +840,9 @@ run_cmd do
     `LogicUnity.Lanes.AstraA6.presented_nested_attained_row_iff,
     `LogicUnity.Lanes.AstraA6.presented_signed_nested_realization_iff,
     `LogicUnity.Lanes.AstraA6.presented_nested_signed_minimizer,
+    `LogicUnity.Lanes.AstraA6.first_limit_child_normal_form,
+    `LogicUnity.Lanes.AstraA6.shifted_successor_boundary,
+    `LogicUnity.Lanes.AstraA6.L_prefix_owner_chain,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

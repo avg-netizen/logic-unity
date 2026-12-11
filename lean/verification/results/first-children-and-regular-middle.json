@@ -1,0 +1,45 @@
+{
+  "result": "passed",
+  "lean": "leanprover/lean4:v4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "targets": {
+    "LogicUnity.Lanes.AstraA6.FirstChildNormalForm": 3037,
+    "LogicUnity.Lanes.AstraC4.RegularMiddleExclusion": 3058
+  },
+  "proof_scope": "Named targets and their dependencies; not a whole-package or sibling repository build.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sources": {
+    "lean/LogicUnity/Lanes/AstraA6/ShiftedSuccessorBoundary.lean": "2b546d584ecf9afa4ec3a04058cb55baf7510d3351b50c402266a6bade0e32f7",
+    "lean/LogicUnity/Lanes/AstraA6/FirstChildNormalForm.lean": "dd5cb7814115f9af9c231f73e9473b2bfb9a7e80c4691586a9d39fcaa0d3f15d",
+    "lean/LogicUnity/Lanes/AstraC4/ThreeComponentCore.lean": "2bf5b360595f8762b5b667a71e2e98ae336fcbfef5b7739a66ce79f240143c03",
+    "lean/LogicUnity/Lanes/AstraC4/MiddlePairCore.lean": "f195a7f011ce3ad1880f0217385b89e9847cd2c8b3eb11a9781c0cad3ee4f958",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonAffineWords.lean": "b17ca496497363f3d2033bdcc7339ddbf3d7653b8dd2ce0f421705863b259a13",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonAffineModel.lean": "52f165e711bd1899bab334b5d3a3a02f7a41dee3d140d25e669932b1b62467b0",
+    "lean/LogicUnity/Lanes/AstraC4/SparsePadBalance.lean": "b8327e6ff2f1551c2d97a7e0c3e81d9bdc6b24c2f6df5d75388a2a5442930f38",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddleSharedData.lean": "59b4d4a65485ed23f48e2583b4209a2103ebfbdc5954e3b7c3a735b96ba2e6db",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddleModel.lean": "7951a6b9be6f836c73ab9865956dec5dc041f1cb334277e694f93defa5fa22ae",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddleRoutes.lean": "dc322460845c71bb362dd2ec94342738b2c381c2f5b8e93c276e29ce65933b3f",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddleBalanceKernel.lean": "15c8ea1aaf8f2cb0dab460e7d9e80541712c53c6d4bff80c79157d3c42535d44",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedAggregate.lean": "3a419a2822a8863db843ecec67203c5d3c6062a28298118aba418e85cd22fdc3",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddleCertificate.lean": "f06033f87ba2b1d16ddb18c086e6e2bcec83c6b575ef35969b17e8eaff04e02d",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddleExclusion.lean": "0f2317c125a6e84d81d1818fe4f7d350e9f153fb50d4318f756bde3ba7878eab",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart0.lean": "3fd24b5ec3edbe613b185e6a14de3afb29dc3ef992c7202cf7f2afa537815c66",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart1.lean": "6cd78278962afa03555f5ed3a5ce4879d92afc0354cb588d1defc0c5ec0d2350",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart2.lean": "032bb1c7c3c5b8251228a1e8fa70bc3c9f9a45ede11b223f5b7f01acea695a93",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart3.lean": "8055c4fceeb86f538942cada7be68be3f17471e7235ff9dcc3554c11ef2c291c",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart4.lean": "8d79677accbee56b4749369c912bb04f095c14bcd057a526f465b0b8ba472a51",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart5.lean": "e886f7fbfa102e2ca0f7c97ba30251d53f5c717fe819cb5730443f10a8848f00",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart6.lean": "276c18a059fd5840e2f372b8e2a927c605c7a34c916791aa2dac1213cb12b2e5",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart7.lean": "ebfe45c7566e3eaa0e7bf8e4a2fbcbe14149c0b73c323fd43ec27b7ae99492b2",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart8.lean": "664e3dea624a7051fee57fe1ec8fcd9ba6e6471c75b537622a67b31de9050f8f",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedPart9.lean": "6f33fcf436bd5ae2e3c2eefbae38ce8acb26a855e110997a3f904641a1e9cacd",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedBuckets0.lean": "6e8fd3f17752dd5ac9d9b27a097c4f7fc02a8b4b54631f360000e8e6ecd36293",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedBuckets1.lean": "d0711c06f1896120d968ee3bc7006f6f204c1a2e6d5999d43a2210bde937e8ae",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedBuckets2.lean": "491c20f2f00349973e95a2ab20adfd4a7f15dcc6b82ac26e60df3f51be04d975",
+    "lean/LogicUnity/Lanes/AstraC4/RegularMiddlePackedBuckets3.lean": "41e482dcc9b04016e8b57343bc4b6fa61c1a7d81083a7171ffda5a344913ea09"
+  }
+}

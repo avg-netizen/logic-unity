@@ -231,6 +231,47 @@ theorem fullSplitCoefficient_gap_zero_of_leading (I : MatrixInterp 4) (middle : 
   simpa only [Matrix.mul_apply, Matrix.mulVec, dotProduct, x,
     mul_sub, Finset.sum_sub_distrib] using scalar
 
+/-- If two middle contexts agree on the relevant leading mixed word,
+their anchored full coefficients agree even with the original affine
+columns and markers. -/
+theorem fullSplitCoefficient_gap_agrees_of_leading (I : MatrixInterp 4) (m n : List Sym)
+    (l r : List Bool)
+    (agree : ∀ x : V4, word (lF I) (lE I) l (splitLeadingEval I m *ᵥ word (lF I) (lE I) r x) =
+      word (lF I) (lE I) l (splitLeadingEval I n *ᵥ word (lF I) (lE I) r x))
+    (u v : List Sym) :
+    fullSplitCoefficient I m u l r - fullSplitCoefficient I m v l r =
+      fullSplitCoefficient I n u l r - fullSplitCoefficient I n v l r := by
+  let x : H := fun i => I.eval u i (Fin.last 4) - I.eval v i (Fin.last 4)
+  have hx : x (Fin.last 4) = 0 := by
+    change I.eval u (Fin.last 4) (Fin.last 4) - I.eval v (Fin.last 4) (Fin.last 4) = 0
+    rw [I.eval_bottom, I.eval_bottom]
+    simp
+  have rw' := homogeneous_difference_on_leading I r x hx
+  have mw := homogeneous_context_on_leading I m _ rw'.1
+  have nw := homogeneous_context_on_leading I n _ rw'.1
+  have ml := homogeneous_difference_on_leading I l _ mw.1
+  have nl := homogeneous_difference_on_leading I l _ nw.1
+  have E :
+      word (hF I) (hE I) l (I.eval m *ᵥ word (hF I) (hE I) r x) =
+        word (hF I) (hE I) l (I.eval n *ᵥ word (hF I) (hE I) r x) := by
+    funext i
+    refine Fin.lastCases (ml.1.trans nl.1.symm) (fun j => ?_) i
+    have eq : splitFirst (word (hF I) (hE I) l (I.eval m *ᵥ word (hF I) (hE I) r x)) =
+        splitFirst (word (hF I) (hE I) l (I.eval n *ᵥ word (hF I) (hE I) r x)) := by
+      rw [ml.2, nl.2, mw.2, nw.2, rw'.2]
+      exact agree (splitFirst x)
+    exact congrFun eq j
+  have observed := congrArg (fun y : H => (I.mat .lmark *ᵥ y) 0) E
+  simp only [split_word_apply] at observed
+  let P (middle : List Sym) := I.mat .lmark * bitTerm (I.mat .f) (I.mat .t - I.mat .f) l *
+    I.eval middle * bitTerm (I.mat .f) (I.mat .t - I.mat .f) r
+  have scalar : (P m *ᵥ x) 0 = (P n *ᵥ x) 0 := by
+    simpa only [P, Matrix.mulVec_mulVec, Matrix.mul_assoc] using observed
+  change (P m * I.eval u) 0 (Fin.last 4) - (P m * I.eval v) 0 (Fin.last 4) =
+    (P n * I.eval u) 0 (Fin.last 4) - (P n * I.eval v) 0 (Fin.last 4)
+  simpa only [Matrix.mul_apply, Matrix.mulVec, dotProduct, x,
+    mul_sub, Finset.sum_sub_distrib] using scalar
+
 end
 end LogicUnity.Lanes.AstraC4
 

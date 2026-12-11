@@ -1,5 +1,6 @@
 import LogicUnity.Lanes.AstraC4.ThreeComponentFiltration
 import LogicUnity.Lanes.AstraC4.SplitPrefixBitModel
+import LogicUnity.Lanes.AstraC4.MiddlePairCore
 
 /-! Necessary conditions and interior padding for the remaining `2+1+1` supports. -/
 
@@ -206,76 +207,6 @@ theorem strict_middle_pair_persistent (I : MatrixInterp 4)
       bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0 := by
   by_contra finite
   exact no_strict_of_middle_pair_nonpersistent I hw h00 first last middle order o hc finite r hs
-
-/-- Two left differences and one right difference kill an interior-padded
-word when the middle block's pad kills its difference on the right. -/
-theorem middle_pair_right_pad_split_zero (I : MatrixInterp 4)
-    (first last : Fin 1 ↪ Fin 4) (middle : Fin 2 ↪ Fin 4)
-    (order : ThreeComponentOrder I first middle last)
-    (hFirst : leading I .t (first 0) (first 0) = leading I .f (first 0) (first 0))
-    (hLast : leading I .t (last 0) (last 0) = leading I .f (last 0) (last 0))
-    (a : Sym) (ha : IsDigit a)
-    (comm : Commute (componentMinor I middle .f).mulVecLin (componentMinor I middle a).mulVecLin)
-    (pad : ((componentMinor I middle .t).mulVecLin - (componentMinor I middle .f).mulVecLin) *
-      (componentMinor I middle a).mulVecLin = 0)
-    (x : V4) (left right : List Bool) (hLeft : 2 ≤ left.count true) (hRight : 1 ≤ right.count true) :
-    word (leading I .f).mulVecLin (leading I .t - leading I .f).mulVecLin left
-      ((leading I a).mulVecLin
-        (word (leading I .f).mulVecLin (leading I .t - leading I .f).mulVecLin right x)) = 0 := by
-  obtain ⟨u, v, rfl, hu, hv⟩ := split_difference_count left 1 1 hLeft
-  let D := fun a => (leading I a).mulVecLin
-  have eqE : (leading I .t - leading I .f).mulVecLin = D .t - D .f := by
-    apply LinearMap.ext
-    intro y
-    exact Matrix.sub_mulVec (leading I .t) (leading I .f) y
-  have z := three_component_product_zero I first middle last order
-    (blockMask right) (blockMask v ++ [some ⟨a, ha⟩]) (blockMask u)
-    (fun y => by simpa only [blockMask_action] using matching_singleton_word_zero I first hFirst y right hRight)
-    (fun y => by
-      simp only [block_action_append, blockMask_action, Module.End.mul_apply]
-      simpa only [threeBlockAction, List.map_cons,
-        List.map_nil, List.prod_cons, List.prod_nil, mul_one, Option.elim_some, Module.End.mul_apply]
-        using word_right_pad_zero _ _ _ comm.eq pad v hv y)
-    (fun y => by simpa only [blockMask_action] using matching_singleton_word_zero I last hLast y u hu) x
-  simp only [block_action_append, blockMask_action, Module.End.mul_apply] at z
-  rw [eqE]
-  simpa only [word_append, threeBlockAction, List.map_cons,
-    List.map_nil, List.prod_cons, List.prod_nil, mul_one, Option.elim_some, Module.End.mul_apply] using z
-
-/-- One left difference and two right differences give the symmetric
-interior bound when the pad kills the middle difference on the left. -/
-theorem middle_pair_left_pad_split_zero (I : MatrixInterp 4)
-    (first last : Fin 1 ↪ Fin 4) (middle : Fin 2 ↪ Fin 4)
-    (order : ThreeComponentOrder I first middle last)
-    (hFirst : leading I .t (first 0) (first 0) = leading I .f (first 0) (first 0))
-    (hLast : leading I .t (last 0) (last 0) = leading I .f (last 0) (last 0))
-    (a : Sym) (ha : IsDigit a)
-    (comm : Commute (componentMinor I middle .f).mulVecLin (componentMinor I middle a).mulVecLin)
-    (pad : (componentMinor I middle a).mulVecLin *
-      ((componentMinor I middle .t).mulVecLin - (componentMinor I middle .f).mulVecLin) = 0)
-    (x : V4) (left right : List Bool) (hLeft : 1 ≤ left.count true) (hRight : 2 ≤ right.count true) :
-    word (leading I .f).mulVecLin (leading I .t - leading I .f).mulVecLin left
-      ((leading I a).mulVecLin
-        (word (leading I .f).mulVecLin (leading I .t - leading I .f).mulVecLin right x)) = 0 := by
-  obtain ⟨u, v, rfl, hu, hv⟩ := split_difference_count right 1 1 hRight
-  let D := fun a => (leading I a).mulVecLin
-  have eqE : (leading I .t - leading I .f).mulVecLin = D .t - D .f := by
-    apply LinearMap.ext
-    intro y
-    exact Matrix.sub_mulVec (leading I .t) (leading I .f) y
-  have z := three_component_product_zero I first middle last order
-    (blockMask v) ([some ⟨a, ha⟩] ++ blockMask u) (blockMask left)
-    (fun y => by simpa only [blockMask_action] using matching_singleton_word_zero I first hFirst y v hv)
-    (fun y => by
-      simp only [block_action_append, blockMask_action, Module.End.mul_apply]
-      simpa only [threeBlockAction, List.map_cons,
-        List.map_nil, List.prod_cons, List.prod_nil, mul_one, Option.elim_some, Module.End.mul_apply]
-        using word_left_pad_zero _ _ _ comm.eq pad u hu y)
-    (fun y => by simpa only [blockMask_action] using matching_singleton_word_zero I last hLast y left hLeft) x
-  simp only [block_action_append, blockMask_action, Module.End.mul_apply] at z
-  rw [eqE]
-  simpa only [word_append, threeBlockAction, List.map_cons,
-    List.map_nil, List.prod_cons, List.prod_nil, mul_one, Option.elim_some, Module.End.mul_apply] using z
 
 /-- The middle trit is always a commuting two-sided pad on a persistent
 two-state component, including both singular-binary alternatives. -/
