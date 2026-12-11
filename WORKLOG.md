@@ -1894,3 +1894,46 @@ Restored the missing `ProtectedBlock` import detected by the existing
 lane test and registered the new BO and dimension-four modules.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## 2026-12-11 — X0014-4e5ed5cb · Track A
+
+Started at `0e2f171` on `work/unity-transfer-20261211`. Concentrated
+on II-6 core membership and the mixed operation translation, together
+with the level-three closure problem in IV-6. Two Astra 6.3 high
+collaborators worked on the reflection tower and unique crossing.
+Sol 6.2 xhigh worked on the original mixed operation.
+
+- [A-R216](tracks/A-reflection-algebra/notes/A-R216.md) proves finite
+  forcing for a grammar of marked powers, anchored constants, sums
+  and right multiplication by ω. It replaces the separate single-limit
+  argument in NestedCore. At every finite depth and every nonzero
+  coefficient below ω^ω, a single sample forces the raw rank and its
+  reflection target. The E children have the prescribed supremum.
+  The exact M move preserves the rank and the minimum.
+- [A-R217](tracks/A-reflection-algebra/notes/A-R217.md) computes
+  the literal E step with a retained prefix and the original
+  reflection minima, including successors of limit coefficients.
+- [A-R218](tracks/A-reflection-algebra/notes/A-R218.md) verifies the
+  previous hand step with the public terminal-profile theorem.
+  A prospective failure fixes a unique crossing source, blocked atom
+  and strictly later last hit in the same gap. All intermediate
+  images can move cofinally. Joint placement at the atom remains open.
+- [A-R219](tracks/A-reflection-algebra/notes/A-R219.md) forces SVO,
+  a strictly increasing sequence through SVO, its supremum at the
+  first level-one point, and every finite level minimum in II-6.
+  It also forces the next point of any finite level above any
+  anchored floor below μ. The intersection minimum μ remains open.
+
+The optional overlay now verifies 181 files at unchanged Lineages
+revision `0b62da0e`. Added only the 30 required pinned manifest entries
+for the terminal-profile and omega-scale proofs. No upstream edits.
+Registered 47 public theorem declarations in the transfer audit and
+the five new modules in the main import list.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 631 local modules and 7,104 Unity theorems. Only
+`propext`, `Classical.choice` and `Quot.sound` were allowed.
+All 639 recorded hashes matched. The [receipt](lean/verification/results/transfer.json)
+covers the transfer targets and their dependencies.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

@@ -814,3 +814,19 @@ equation. This yields cofinally many actual signed-core members below
 SVO. The argument needs a positive lower bound for every copied
 endpoint. A translation giving only a supremum identity would leave
 that step unproved.
+
+## 2026-12-11 — X0014 · From open mixed rows to IV-6 levels
+
+The coefficient c of a finite height list indexes a normal sequence
+of literal ranks at fixed depth. [A-R216](tracks/A-reflection-algebra/notes/A-R216.md)
+and [A-R217](tracks/A-reflection-algebra/notes/A-R217.md) give the least
+reflection source for every nonempty list and a finite signed-core
+witness containing both ends of its edge. Keeping the entire prefix
+when taking E is essential, including when the prefix has limit shape.
+
+[A-R219](tracks/A-reflection-algebra/notes/A-R219.md) connects the
+supremum SVO of the earlier raw family to a further sequence of
+reflection minima by the identity ω^(ω^(a+1)) = a^ω at epsilon a.
+Iterating the double omega power yields core coordinates cofinal
+in the first level-one point. A literal Qi operation generating
+those higher minima would extend the bridge beyond SVO.

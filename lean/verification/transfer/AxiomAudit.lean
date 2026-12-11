@@ -5,6 +5,11 @@ import LogicUnity.CrossRepo.HigherBracketClosure
 import LogicUnity.CrossRepo.TripleOmegaSuccessorLowerBand
 import LogicUnity.Lanes.AstraA6.PacketReturnInvariant
 import LogicUnity.Lanes.AstraC4.ResidualStructure
+import LogicUnity.CrossRepo.PowerTargets
+import LogicUnity.CrossRepo.MixedOperation
+import LogicUnity.CrossRepo.MixedCore
+import LogicUnity.CrossRepo.IntersectionScale
+import LogicUnity.CrossRepo.UniqueCrossing
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -71,12 +76,117 @@ example (I : MatrixInterp 4)
     ∀ r, ¬ I.StrictlyOrients r :=
   no_strict_of_isolated_unequal_binary_dominance I singletons hw h00 p different isolated positive smaller
 
+example (hR : presents (· ≤ n) true R) (hn : 1≤n)
+    (d : ℕ) :
+    Order.IsNormal (mixedOpenValue d) ∧
+    ∀ c : AuditOrdinal, 0 < c → c < ω^ω →
+      mixedOpenValue d c < smallVeblenOrdinal ∧
+      ForcedMinimum R n (mixedTarget d c) (mixedOpenValue d c) ∧
+      ∃ es, shapeOrd es = c ∧ HasRankRaw (openRowsD d es) (mixedOpenValue d c) :=
+  mixed_coefficient_interval hR hn d
+
+example (d : ℕ) (es : List ℕ) (e : ℕ) :
+    let p := openRowsD d (es ++ [e+1])
+    let child := fun m : ℕ => es ++ List.replicate (2^m) e
+    let rank := fun l => mixedOpenValue d (shapeOrd l)
+    (∀ m, Raw.E p m = some (openRowsD d (child m)) ∧
+      HasRankRaw (openRowsD d (child m)) (rank (child m)) ∧
+      rank (child m) ∈ canonicalCore 2 true ∧
+      mixedTarget d (shapeOrd (child m)) (rank (child m)) ∈ canonicalCore 2 true) ∧
+    (⨆ m : ℕ, rank (child (m+1))) = rank (es ++ [e+1]) :=
+  mixed_fundamental_core d es e
+
+example (hR : presents (· ≤ n) true R) (hn : 1≤n)
+    (d : ℕ) (es : List ℕ) :
+    let l := highMarkersD d es .nil
+    let p := openRowsD d (es ++ [0])
+    let q := (atUnit .nil .nil (.mark l (.node (bare d) .nil))).rows
+    let c := shapeOrd es + 1
+    Raw.case p = .M ∧ Raw.M p = some q ∧ Raw.case q = .limit ∧
+    (∀ m, Raw.E q m = some (atUnit .nil .nil (markerSeq d (2^m) l)).rows) ∧
+    HasRankRaw p (mixedOpenValue d c) ∧ HasRankRaw q (mixedOpenValue d c) ∧
+    ForcedMinimum R n (mixedTarget d c) (mixedOpenValue d c) :=
+  mixed_transient_forced hR hn d es
+
+example (hR : presents (·≤1) true R)
+    {a : AuditOrdinal} (ha : a∈level R 2)
+    (cof : ∀ p<a,∃ d<a,p<d ∧ d∈level R 3) (fail : a∉level R 3) :
+    ∃ F : Finset AuditOrdinal, a∈F ∧ (∀ x∈F,x<nextEpsLevel hR a 2) ∧
+      (∀ x∈F,a<x → (ω:AuditOrdinal)^x=x → x∉level R 1 → insideCap hR a 2 x∈F) ∧
+      ∃ i : SelectedAbove a F, let u := i.val.val.val
+        u∉level R 1 ∧ ∃ s∈F, a<s ∧ s<u ∧ s∈level R 1 ∧ R 1 s u ∧
+          (∀ t∈F,a<t → t<u → R 1 t u → t=s) ∧
+          (∃ z∈F, u<z ∧ z<nextEpsLevel hR u 0 ∧ z ≤ insideCap hR a 2 s ∧
+            (u∈F → insideCap hR a 2 u≤z) ∧
+            ∀ t∈F,t ≤ insideCap hR a 2 s → t≤z) ∧
+          ∀ p<a, ∃ d<a,p<d ∧ d∈level R 3 ∧
+            (∀ v∈selectedEpsilonSupport a F,v.val<a → v.val<d) ∧
+            BlockedLevelThreeStage hR a d F i :=
+  level_three_failure_unique_crossing hR ha cof fail
+
+example : smallVeblenOrdinal ∈ canonicalCore 2 true := ii6_smallVeblen_core
+
+example : IsLeast (level (canon (· ≤ 1) true) 1) (⨆ k : ℕ, towerMinimum k) :=
+  towerMinimum_sup_least
+
+example (k : ℕ) :
+    ∃ a ∈ canonicalCore 2 true, IsLeast (level (canon (· ≤ 1) true) k) a ∧
+      a < epsilonIntersectionMin :=
+  ii6_level_minimum k
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let required := #[
+    `LogicUnity.CrossRepo.nested_markers_closed,
+    `LogicUnity.CrossRepo.PowerTarget.finite,
+    `LogicUnity.CrossRepo.PowerTarget.omegaPow,
+    `LogicUnity.CrossRepo.PowerTarget.shape,
+    `LogicUnity.CrossRepo.PowerTarget.small,
+    `LogicUnity.CrossRepo.PowerTarget.anchor_limit,
+    `LogicUnity.CrossRepo.PowerTarget.extend,
+    `LogicUnity.CrossRepo.PowerTarget.intersection_mem,
+    `LogicUnity.CrossRepo.PowerTarget.transfer,
+    `LogicUnity.CrossRepo.PowerTarget.certificate,
+    `LogicUnity.CrossRepo.PowerTarget.core,
+    `LogicUnity.CrossRepo.PowerTarget.exists_core,
+    `LogicUnity.CrossRepo.mixed_fundamental_rows,
+    `LogicUnity.CrossRepo.original_mixed_limit_minimum,
+    `LogicUnity.CrossRepo.original_mixed_positive_fundamental,
+    `LogicUnity.CrossRepo.mixed_successor_rank,
+    `LogicUnity.CrossRepo.original_mixed_successor_minimum,
+    `LogicUnity.CrossRepo.original_mixed_one_fundamental,
+    `LogicUnity.CrossRepo.mixedTarget_succ,
+    `LogicUnity.CrossRepo.ForcedMinimum.core,
+    `LogicUnity.CrossRepo.mixed_open_forced,
+    `LogicUnity.CrossRepo.mixedOpenValue_lt_smallVeblen,
+    `LogicUnity.CrossRepo.mixed_coefficient_interval,
+    `LogicUnity.CrossRepo.ii6_mixed_open,
+    `LogicUnity.CrossRepo.all_open_core,
+    `LogicUnity.CrossRepo.mixed_fundamental_core,
+    `LogicUnity.CrossRepo.mixed_transient_forced,
+    `LogicUnity.CrossRepo.towerMinimum_least,
+    `LogicUnity.CrossRepo.towerMinimum_le_of_level_one,
+    `LogicUnity.CrossRepo.towerMinimum_anchor,
+    `LogicUnity.CrossRepo.towerMinimum_one,
+    `LogicUnity.CrossRepo.smallVeblen_anchor,
+    `LogicUnity.CrossRepo.ii6_smallVeblen_core,
+    `LogicUnity.CrossRepo.towerMinimum_strictMono,
+    `LogicUnity.CrossRepo.level_one_iff_bandTower,
+    `LogicUnity.CrossRepo.towerMinimum_sup_least,
+    `LogicUnity.CrossRepo.towerMinimum_sup_lt_intersection,
+    `LogicUnity.CrossRepo.ii6_tower_cofinal,
+    `LogicUnity.CrossRepo.nextEpsLevel_anchor,
+    `LogicUnity.CrossRepo.ii6_level_minimum,
+    `LogicUnity.CrossRepo.ii6_tower_sup_core,
+    `LogicUnity.CrossRepo.high_ordinary_gap_trial,
+    `LogicUnity.CrossRepo.cofinal_trial_of_no_earlier_last_hit,
+    `LogicUnity.CrossRepo.blocked_stage_requires_last_hit,
+    `LogicUnity.CrossRepo.level_three_failure_unique_crossing,
+    `LogicUnity.CrossRepo.intermediate_stage_free,
+    `LogicUnity.CrossRepo.cofinal_crossing_reassignment,
     `LogicUnity.CrossRepo.incoming_all_levels,
     `LogicUnity.CrossRepo.first_higher_incoming,
     `LogicUnity.CrossRepo.iv6_lt_higher_source,

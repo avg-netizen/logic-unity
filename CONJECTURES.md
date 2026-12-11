@@ -2071,3 +2071,30 @@ positive matching receivers on support covers must bound its binary
 diagonals. If all cover receivers are positive as specified and too
 small, strictness is impossible. The other residuals remain open.
 [C-R84](tracks/C-collatz/notes/C-R84.md)
+
+## 2026-12-11 — X0014 · A-R216 through A-R219
+
+**A-R212 and A-R213 update, CALIBRATION, proved in Lean.**
+At every fixed finite depth, every coefficient 0 < c < ω^ω is realized
+by an open mixed list. Its rank is the least epsilon source reaching
+the full power multiple for limit c, or the predecessor multiple
+plus the lower power times ω for successor c. Both the source and
+the endpoint belong to the signed II-6 core. Literal E and the
+rank-preserving M step are checked, including the first child after a
+limit prefix. A uniform rule for subsequent children of mixed depths
+remains open. [A-R216](tracks/A-reflection-algebra/notes/A-R216.md)
+[A-R217](tracks/A-reflection-algebra/notes/A-R217.md)
+
+**SVO membership, PROVED in Lean.** SVO, the first level-one point
+and the minimum of every finite IV-6 level are signed II-6 coordinates.
+The strictly increasing tower of least sources has SVO at index one
+and supremum the first level-one point. That point lies strictly below
+μ. Membership of μ, initiality through SVO and the exact core order type
+remain open. [A-R219](tracks/A-reflection-algebra/notes/A-R219.md)
+
+**A-R214 update, CONSTRAINT, proved in Lean.** A level-three closure
+failure under cofinality requires exactly one earlier crossing source
+and the last selected hit strictly inside the blocked atom’s gap.
+The crossing source and all intervening images can be moved cofinally
+with the earlier history fixed. Joint placement preserving that last
+hit is unresolved. [A-R218](tracks/A-reflection-algebra/notes/A-R218.md)

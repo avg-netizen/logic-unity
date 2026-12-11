@@ -305,3 +305,8 @@ import LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import LogicUnity.Lanes.AstraC4.ResidualStructure
+import LogicUnity.CrossRepo.PowerTargets
+import LogicUnity.CrossRepo.MixedOperation
+import LogicUnity.CrossRepo.MixedCore
+import LogicUnity.CrossRepo.IntersectionScale
+import LogicUnity.CrossRepo.UniqueCrossing

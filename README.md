@@ -2,6 +2,31 @@
 
 Private. Opened 2026-12-09.
 
+## X0014 — Open mixed rows, SVO and IV-6 · 2026-12-11
+
+**The small Veblen ordinal belongs to the signed additive II-6 core.**
+[A-R219](tracks/A-reflection-algebra/notes/A-R219.md) also proves
+membership for every finite IV-6 level minimum. A strictly increasing
+sequence of core members passes through SVO and has supremum the
+first level-one point, strictly below the intersection minimum μ.
+
+[A-R216](tracks/A-reflection-algebra/notes/A-R216.md) and
+[A-R217](tracks/A-reflection-algebra/notes/A-R217.md) give an exact
+reflection translation for every nonempty finite list of marker heights
+at any common depth. A single finite sample forces both the literal Qi
+rank and its reflection endpoint. The proof handles E children and
+rank preservation under M. The coefficient interval is 0 < c < ω^ω.
+The full II-6 core and its order type remain open.
+
+[A-R218](tracks/A-reflection-algebra/notes/A-R218.md) closes the hand
+step in A-R214. A failure of level-three closure under cofinality
+would require a fixed unique crossing source and a last reachable
+endpoint strictly inside the blocked atom’s epsilon gap. Simultaneous
+placement there remains open.
+
+[Transfer verification](lean/verification/README.md#transfer-profile)
+covers 631 local modules and 7,104 Unity theorems.
+
 ## From raw children to the Lineages core — 2026-12-11
 
 Starting from `9095b2a`, [A-R212](tracks/A-reflection-algebra/notes/A-R212.md)

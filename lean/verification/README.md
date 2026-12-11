@@ -2,7 +2,7 @@
 
 ## Transfer profile
 
-For A-R212 through A-R215 and C-R84, prepare the optional overlay from a
+For A-R212 through A-R219 and C-R84, prepare the optional overlay from a
 Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
 
 ```sh
@@ -11,7 +11,7 @@ python3 lean/verification/check_formalization.py --transfer --plan
 python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json
 ```
 
-Add `--cache` on a cold mathlib cache. The profile verifies the 151 pinned
+Add `--cache` on a cold mathlib cache. The profile verifies the 181 pinned
 files before resolving any expanded Lineages imports. Its targets are
 the explicit Unity imports of [the transfer audit](transfer/AxiomAudit.lean),
 including the previous triple-omega lower band. Lake validates cached
@@ -20,9 +20,11 @@ module needs building. The audit checks example types at the interfaces,
 requires the listed theorem declarations and collects axioms transitively
 for every imported theorem in the LogicUnity namespace.
 
-The [receipt](results/transfer.json) covers the 592 local modules in
-this closure and 6,920 Unity theorems. It does not cover the full
-repository or the hand argument in A-R214. Omitting `--transfer` keeps
+The [receipt](results/transfer.json) covers the 631 local modules in
+this closure and 7,104 Unity theorems. A-R218 verifies the step previously
+given by hand in A-R214. The profile checks the listed imports and
+their dependencies. It does not rebuild the entire historical repository.
+Omitting `--transfer` keeps
 the original profile and its two-file Lineages boundary.
 
 ## Original profile

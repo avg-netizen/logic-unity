@@ -35,7 +35,7 @@ python3 lean/verification/prepare_lineages_overlay.py --checkout /path/to/logic-
 ```
 
 The script reads the revision's Git objects, independently checks all
-151 manifest entries, adds only missing files, and never changes the
+181 manifest entries, adds only missing files, and never changes the
 sibling checkout or an existing destination. Run it without
 `--checkout` to verify an already prepared overlay. The extended
 imports are not needed for the default verification target list.
@@ -53,3 +53,11 @@ The first checks the original signed nested family at every finite
 depth. The second checks finite transport with auxiliary canonical
 cuts, an arbitrary allowed old context, and additional points outside
 the open cut strips. Neither is the unrestricted comparison theorem.
+
+
+X0014 adds the pinned dependency closures of
+`Proofs.Dec8.IV6MovedTerminalProfiles` and `Proofs.N61.OmegaScaleCore`.
+The 30 additional files supply the public terminal-profile realization
+used by A-R218 and the first omega-scale anchor used by A-R216.
+Only the manifest changes in Git. The expanded source overlay remains
+local to the verification package.

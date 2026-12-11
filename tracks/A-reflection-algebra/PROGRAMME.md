@@ -351,3 +351,25 @@ one crossing source together with the current atom. For BO,
 [A-R215](notes/A-R215.md) removes the final pure run. A rank
 argument must now handle the archived tape and nonminimal gap-three
 branches. Full BO and original `p_init` rank existence remain open.
+
+## 2026-12-11 — X0014 · Two remaining operation questions
+
+[A-R216](notes/A-R216.md) and [A-R217](notes/A-R217.md) settle
+the second open coefficient test for arbitrary finite prefixes and
+heights. After the M move on a final zero, its E children can append
+markers of a lower depth to the retained forest. Determine their
+least reflection targets, first with an arbitrary single retained
+depth and then under iterated depth changes. The forcing theorem
+already handles sums and right multiplication by ω across marked powers.
+
+[A-R219](notes/A-R219.md) puts SVO and the minimum of every finite
+IV-6 level in the core. Test whether a literal Qi constructor produces
+the first reflection tower minimum strictly above SVO. The stronger
+membership question at the intersection minimum μ is still open.
+
+[A-R218](notes/A-R218.md) closes the zero-crossing gap. In a prospective
+failure the last hit z is strictly between u and its next epsilon.
+The image of the unique earlier source s can move arbitrarily high,
+as can all images strictly between s and u. The next problem is to
+keep the image of z within the moved cap of s while realizing the
+local tests at u. Raising all the images separately loses that hit.
