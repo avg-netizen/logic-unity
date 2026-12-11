@@ -44,7 +44,7 @@ private theorem coeff_stage_bases (hR : presents (·≤1) true R) (u : O) :
   rangeHierarchy_stages omegaTimesTwoCarry_step (omegaTimesTwoRange_base hR).normal
     (omegaTimesTwoRange_base hR).positive u
 
-private theorem coeff_stage_eps (hR : presents (·≤1) true R) (u i : O) :
+theorem coeff_stage_eps (hR : presents (·≤1) true R) (u i : O) :
     (ω:O)^omegaTimesTwoCoeffRange u i=omegaTimesTwoCoeffRange u i := by
   rcases eq_zero_or_pos u with rfl|up
   · rw [omegaTimesTwoCoeffRange,rangeHierarchy_zero]; exact omegaTimesTwoRange_epsilon hR i
