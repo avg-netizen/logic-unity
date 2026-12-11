@@ -13,8 +13,11 @@ def ZeroNeighborSide.tritPad (side : ZeroNeighborSide) (a : PadZeroProfile) (p q
   | .npnn=>[a.letter p,PadZeroProfile.regular.letter q]
   | .nnpn=>[PadZeroProfile.regular.letter p,a.letter q]
 
+def zeroTritNeighborWordAt (side shape : ZeroNeighborSide) (a : PadZeroProfile) (e : PadPoint) : List Sym :=
+  singletonAffineWord shape.leftBits (side.tritPad a (e.trits.getD 0 0) (e.trits.getD 1 0)) e
+
 def zeroTritNeighborWord (side : ZeroNeighborSide) (a : PadZeroProfile) (e : PadPoint) : List Sym :=
-  singletonAffineWord side.leftBits (side.tritPad a (e.trits.getD 0 0) (e.trits.getD 1 0)) e
+  zeroTritNeighborWordAt side side a e
 
 theorem matching_nonzero_binary_trits_vanish (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
     (ht : DigitUpperIn I e) (hw : I.WeaklyOrients) (i : Fin 4)
@@ -26,23 +29,23 @@ theorem matching_nonzero_binary_trits_vanish (I : MatrixInterp 4) (e : Fin 4 ≃
   intro j
   fin_cases j <;> first | exact p.trans zero | exact zero | exact r.trans zero
 
-theorem zero_trit_neighbor_pad_model (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
+theorem zero_trit_neighbor_pad_model_at (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
     (ht : DigitUpperIn I e)
     (hl : leading I .t (e 0) (e 0)=leading I .f (e 0) (e 0))
     (hr : leading I .t (e 3) (e 3)=leading I .f (e 3) (e 3))
-    (side : ZeroNeighborSide) (a : PadZeroProfile)
+    (side shape : ZeroNeighborSide) (a : PadZeroProfile)
     (zP : ∀ i, leading I (a.letter i) (e (if side=.npnn then 1 else 2))
         (e (if side=.npnn then 1 else 2))=0)
     (zTrit : ∀ i, leading I (PadZeroProfile.regular.letter i) (e (if side=.npnn then 2 else 1))
         (e (if side=.npnn then 2 else 1))=0) :
-    PadModelFor I 5 2 (fun _=>true) (zeroNeighborFeatures side) (zeroTritNeighborWord side a) := by
+    PadModelFor I 5 2 (fun _=>true) (zeroNeighborFeatures shape) (zeroTritNeighborWordAt side shape a) := by
   refine ⟨fun k=>singletonAffineCoeff I (side.tritPad a (k.1.getD 0 0) (k.1.getD 1 0)) k.2,?_⟩
   intro x hx _ _
   let i := x.trits.getD 0 0
   let j := x.trits.getD 1 0
-  have bits : x.prefixBits.length=side.leftBits+side.rightBits := by cases side <;> exact hx
+  have bits : x.prefixBits.length=shape.leftBits+shape.rightBits := by cases shape <;> exact hx
   have eval := singleton_affine_eval_of_leading_splits I (side.tritPad a i j)
-    side.leftBits side.rightBits [(1,1)]
+    shape.leftBits shape.rightBits [(1,1)]
     (fun c d mem v l r cl cr=>by
       have eq : (c,d)=(1,1) := List.mem_singleton.mp mem
       injection eq with hc hd
@@ -59,8 +62,8 @@ theorem zero_trit_neighbor_pad_model (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
           mul_one]
         exact zero_neighbor_leading_zero I e ht hl hr (PadZeroProfile.regular.letter_digit i) (a.letter_digit j)
           (zTrit i) (zP j) v l r cl cr) x bits
-  simpa only [zeroNeighborFeatures,zeroTritNeighborWord,valueOfTerms,List.map_map,Function.comp_def,i,j] using eval
+  simpa only [zeroNeighborFeatures,zeroTritNeighborWordAt,valueOfTerms,List.map_map,Function.comp_def,i,j] using eval
 
 end LogicUnity.Lanes.AstraC4
 
-#print axioms LogicUnity.Lanes.AstraC4.zero_trit_neighbor_pad_model
+#print axioms LogicUnity.Lanes.AstraC4.zero_trit_neighbor_pad_model_at

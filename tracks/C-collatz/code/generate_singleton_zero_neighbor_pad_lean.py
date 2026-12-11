@@ -39,10 +39,12 @@ def generate(path, out):
     profile = {"r": ".regular", "f": ".fZero", "t": ".tZero"}
     zero_trit = data["schema"] == "singleton-zero-trit-neighbor-pad-v1"
     ab = alphabets(branch, zero_trit)
-    word_fn = "zeroTritNeighborWord" if zero_trit else "zeroNeighborWord"
+    shape = (data["layout"][0], data["layout"][2])
+    feature_side = "npnn" if shape == (2, 3) else "nnpn"
+    word_fn = "zeroTritNeighborWordAt" if zero_trit else "zeroNeighborWord"
     root = "SingletonZeroTritNeighborPad" if zero_trit else "SingletonZeroNeighborPad"
     theorem_prefix = "no_strict_of_zero_trit_neighbor_pad" if zero_trit else "no_strict_of_zero_neighbor_pad"
-    mode = f".{side} {profile[label]}"
+    mode = f".{side} .{feature_side} {profile[label]}" if zero_trit else f".{side} {profile[label]}"
     tests = dict(valid=f"goodPadEdgeFor ({word_fn} {mode})", shape="goodShape 5 2")
     name = root + tag
     routes_ns = f"{BASE}.{name}Routes"
@@ -65,7 +67,7 @@ def generate(path, out):
         # Emit already decoded constants. Kernel reduction of strings here
         # expands large UTF-8 terms during exact route validation.
         def point(word):
-            left,pad,right,tail = layout(word, branch, zero_trit)
+            left,pad,right,tail = layout(word, branch, zero_trit, shape)
             bits = lambda v: joined("true" if c == "t" else "false" for c in v)
             return f"⟨{bits(left+right)}, {joined(str(alpha.index(c)) for c,alpha in zip(pad,ab))}, {bits(tail)}⟩"
         steps = [f"(.{NAMES[ALPHABET.index(s[i])]}, {ALPHABET.index(s[i+1])})"
@@ -113,14 +115,14 @@ def generate(path, out):
         lines = [f"open SingletonZeroNeighborKernel {name}Routes"]
         for i in group:
             lines += [f"def packed{i} : {ty} := by",
-                      f"  run_tac reduceChunk (← `(packedChunk .{side} chunks[{i}]!))",
-                      f"theorem packed{i}_eq : packedChunk .{side} chunks[{i}]! = packed{i} := by decide +kernel", ""]
+                      f"  run_tac reduceChunk (← `(packedChunk .{feature_side} chunks[{i}]!))",
+                      f"theorem packed{i}_eq : packedChunk .{feature_side} chunks[{i}]! = packed{i} := by decide +kernel", ""]
         put(f"{name}PackedPart{g}", deps, packed_ns, lines)
 
     lines = [f"open SingletonZeroNeighborKernel {name}Routes",
              f"def packedChunks : List ({ty}) := {joined(f'packed{i}' for i in indices)}",
-             f"theorem packedChunks_eq : chunks.map (packedChunk .{side}) = packedChunks := by",
-             "  change " + joined(f"packedChunk .{side} chunks[{i}]!" for i in indices) + " = packedChunks",
+             f"theorem packedChunks_eq : chunks.map (packedChunk .{feature_side}) = packedChunks := by",
+             "  change " + joined(f"packedChunk .{feature_side} chunks[{i}]!" for i in indices) + " = packedChunks",
              "  simp only [packedChunks, " + ", ".join(f"packed{i}_eq" for i in indices) + "]",
              "def packedSource := packedChunks.flatMap Prod.fst",
              "def packedDest := packedChunks.flatMap Prod.snd"]
@@ -138,13 +140,13 @@ def generate(path, out):
              "  fin_cases b"] + [f"  · exact bucket{b}" for b in range(32)]
     lines += ["", f"theorem {theorem_prefix}_{side}_{label}_model (I : MatrixInterp 4)",
               "    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)",
-              f"    (model : PadModelFor I 5 2 (fun _ => true) (zeroNeighborFeatures .{side}) ({word_fn} {mode})) :",
+              f"    (model : PadModelFor I 5 2 (fun _ => true) (zeroNeighborFeatures .{feature_side}) ({word_fn} {mode})) :",
               "    ∀ r, ¬ I.StrictlyOrients r := by",
               "  apply no_strict_of_pad_layout I hw h00 _ _ _ model _ e0 rest valid shape (by simp)",
               "    (SparsePadBalance.covers _ _) _ pos covers positive",
               "  apply List.all_eq_true.mpr",
               "  intro j _",
-              f"  have h := balanced_of_full_buckets .{side} chunks packedChunks packedChunks_eq bucket_eq j",
+              f"  have h := balanced_of_full_buckets .{feature_side} chunks packedChunks packedChunks_eq bucket_eq j",
               "  exact beq_iff_eq.mpr (by simpa only [flatten_chunks] using h)"]
     put(f"{name}Certificate", [f"{name}PackedBuckets7"], BASE, lines)
 

@@ -19,11 +19,11 @@ def alphabets(branch, zero_trit=False):
     return (LETTERS[profile], neighbor) if side == "npnn" else (neighbor, LETTERS[profile])
 
 
-def layout(word, branch, zero_trit=False):
+def layout(word, branch, zero_trit=False, shape=None):
     if not (word.startswith("<") and word.endswith(">")):
         raise ValueError(f"bad markers: {word!r}")
     body = word[1:-1]
-    k, j = WIDTHS[branch.split("-")[0]]
+    k, j = shape if shape is not None else WIDTHS[branch.split("-")[0]]
     if not (k+2+j) <= len(body) <= (k+2+j+4):
         raise ValueError(f"bad length: {word!r}")
     left, pad, right, tail = body[:k], body[k:k+2], body[k+2:k+2+j], body[k+2+j:]
@@ -33,8 +33,8 @@ def layout(word, branch, zero_trit=False):
     return left, pad, right, tail
 
 
-def features(word, branch, zero_trit=False):
-    left, pad, right, tail = layout(word, branch, zero_trit)
+def features(word, branch, zero_trit=False, shape=None):
+    left, pad, right, tail = layout(word, branch, zero_trit, shape)
     for l in masks(left):
         for r in masks(right):
             if not l or len(r) < 2:
@@ -49,9 +49,14 @@ def verify(data):
         raise ValueError("unsupported branch")
     k, j = WIDTHS[branch.split("-")[0]]
     schema = data.get("schema")
-    if schema not in SCHEMAS or data.get("layout") != [k, 2, j, 4]:
+    if schema not in SCHEMAS:
         raise ValueError("unsupported certificate layout")
     zero_trit = schema == "singleton-zero-trit-neighbor-pad-v1"
+    chart = data.get("layout")
+    if zero_trit and branch == "nnpn-r" and chart == [2, 2, 3, 4]:
+        k, j = 2, 3
+    if chart != [k, 2, j, 4]:
+        raise ValueError("unsupported certificate layout")
     balance = Counter()
     steps = spanning = 0
     for i, (source, target, weight, route) in enumerate(data["routes"]):
@@ -72,9 +77,9 @@ def verify(data):
             steps += 1
         if word != target:
             raise ValueError(f"wrong endpoint at row {i}")
-        for key in features(source, branch, zero_trit):
+        for key in features(source, branch, zero_trit, (k, j)):
             balance[key] += weight
-        for key in features(target, branch, zero_trit):
+        for key in features(target, branch, zero_trit, (k, j)):
             balance[key] -= weight
         spanning += len(seen) == len(RULES)
     if not spanning or any(balance.values()):
