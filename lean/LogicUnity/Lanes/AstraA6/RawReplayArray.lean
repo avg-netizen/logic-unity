@@ -9,7 +9,7 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.
 
 abbrev RawArray := Array (Row × ℕ)
 
-private theorem getD_array_agrees (P : RawArray) (i : ℕ) :
+theorem getD_array_agrees (P : RawArray) (i : ℕ) :
     P.getD i ([],0)=P.toList.getD i ([],0) := by
   rw [List.getD_eq_getElem?_getD,Array.getElem?_toList]
   unfold Array.getD
@@ -24,7 +24,7 @@ private theorem replay_window_agrees (P : RawArray) (t : Row × ℕ) (a b : ℕ)
   rw [←Array.toList_push,←Array.toList_extract,Array.extract_push]
   rfl
 
-private def copiedArraySuffix (P : RawArray) (t : Row × ℕ) : Option RawArray :=
+def copiedArraySuffix (P : RawArray) (t : Row × ℕ) : Option RawArray :=
   if P.size+1=2 then none else
   if t.1.length<t.2+2 ∨ fromEnd t.1 (t.2+2)<1 then none else
     let lo := fromEnd t.1 (t.2+2)
@@ -41,7 +41,7 @@ private theorem mapM_eq_optMap {α β : Type} (f : α→Option β) (xs : List α
     cases h : f x <;> simp [h,ih]
     cases optMap f xs <;> rfl
 
-private theorem copied_array_suffix_agrees (P : RawArray) (t : Row × ℕ) :
+theorem copied_array_suffix_agrees (P : RawArray) (t : Row × ℕ) :
     (copiedArraySuffix P t).map Array.toList=replayCopiedSuffix P.toList t := by
   unfold copiedArraySuffix replayCopiedSuffix
   simp only [Array.length_toList]
@@ -91,8 +91,9 @@ theorem fullcomp_array_agrees (P : RawArray) (i : ℕ) :
     · rfl
 
 def completeSuffixArray (P B : RawArray) : RawArray :=
+  let old := P.size
   ((List.range B.size).reverse.filter (fun k=>suitable (B.getD k ([],0)).1)).foldl
-    (fun q k=>fullcompArray q (P.size+k)) (P++B)
+    (fun q k=>fullcompArray q (old+k)) (P++B)
 
 theorem complete_suffix_array_agrees (P B : RawArray) :
     (completeSuffixArray P B).toList=replayCompleteSuffix P.toList B.toList := by
