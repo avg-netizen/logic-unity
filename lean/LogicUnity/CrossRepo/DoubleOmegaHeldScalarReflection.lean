@@ -30,13 +30,13 @@ private theorem two_anchor_below_held {a : O} (ea : (ω:O)^a=a) {j : ℕ} (ji : 
     simpa only [doubleOmegaCopies,Nat.cast_two] using H).trans_le
       ((doubleOmegaAnchor_mul_source a).trans_le (next_held_power_mono ea ji))
 
-private theorem held_absorbs_two {a : O} (ea : (ω:O)^a=a) {j : ℕ} (ji : 2≤j) :
+theorem held_absorbs_two {a : O} (ea : (ω:O)^a=a) {j : ℕ} (ji : 2≤j) :
     doubleOmegaCopies 2 a+multipleSuccessorPower a 2 j=multipleSuccessorPower a 2 j := by
   have H := two_anchor_below_held ea ji
   rw [multipleSuccessorPower_as_pure ea] at H ⊢
   exact add_omega0_opow H
 
-private theorem protected_held_head (hR : presents (·≤1) true R) {a : O} (ea : (ω:O)^a=a)
+theorem protected_held_head (hR : presents (·≤1) true R) {a : O} (ea : (ω:O)^a=a)
     {j : ℕ} (jp : 0<j) :
     ∃ J : Finset O, multipleSuccessorPower a 2 j∈J ∧
       (∀ x∈J,x≤multipleSuccessorPower a 2 j+a) ∧

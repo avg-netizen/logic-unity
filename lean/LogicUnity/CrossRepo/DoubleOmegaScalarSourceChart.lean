@@ -41,7 +41,7 @@ private theorem scalar_double_coeff_extend {d D N : ℕ} (C : PowerContext (d+1)
     (C.extend q).scalarDoubleCoeffTop c w p a=C.scalarDoubleCoeffTop c w p a+nestedPower a d*q := by
   simp only [PowerContext.scalarDoubleCoeffTop,PowerContext.prefix,add_assoc]
 
-private theorem scalar_double_tail_room {D N : ℕ} (C : PowerContext 0 D)
+theorem scalar_double_tail_room {D N : ℕ} (C : PowerContext 0 D)
     (w : O) (p : OmegaPolynomial N) {a u : O} (ea : (ω:O)^a=a)
     (nonzero : ¬(w=0 ∧ p.floor=0 ∧ C.floor=0 ∧ u=0)) :
     a≤omegaMultiplePower a 2*w+(p.eval a+(C.prefix a+a*u)) := by
