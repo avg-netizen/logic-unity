@@ -2,7 +2,7 @@ import LogicUnity.Lanes.AstraA6.InitThirteenthTransport
 import LogicUnity.Lanes.AstraA6.InitThirteenthRangePart1
 
 namespace LogicUnity.Lanes.AstraA6
-open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA
+open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
 set_option maxHeartbeats 15000000
 
 private theorem thirteenth_run_certs_8 : ∀ i : Fin 8, thirteenthRunCert i.val := by
