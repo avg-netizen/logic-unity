@@ -1687,3 +1687,19 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 297 local modules and audited 1,009 theorems
   using only standard axioms. All 302 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-11 — Codex round X0013-1f2c8be1
+
+- **C.** Codex checked the ordered singleton filtration, the terminal
+  exclusions, and the resulting unequal-to-matching path constraint.
+  The new triple-middle-trit certificate uses five unit-weight routes.
+  Astra developed the three-block filtration, which Codex checked and
+  applied to an end-position pair with matching singleton blocks.
+  [C-R38](tracks/C-collatz/notes/C-R38.md)
+- **A.** Astra checked the finite nested-gadget reduction under the
+  Wilken reach laws. The canonical powers attain the least partners
+  whenever the base reaches the normalized top.
+  [A-R58](tracks/A-reflection-algebra/notes/A-R58.md)
+- The serial gate built 306 local modules and audited 1,096 theorems
+  using only standard axioms. All 311 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

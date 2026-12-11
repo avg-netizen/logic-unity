@@ -4,6 +4,10 @@ Private. Opened 2026-12-09.
 
 ## Continuation from c86e175
 
+- [C-R38](tracks/C-collatz/notes/C-R38.md) excludes every terminal run of
+  unequal diagonals in the singleton partition and both end-position pairs with matching singletons.
+- [A-R58](tracks/A-reflection-algebra/notes/A-R58.md) reduces the finite
+  nested reflection gadget to a single normalized reach under Wilken reach laws.
 - [C-R37](tracks/C-collatz/notes/C-R37.md) excludes the entire `2+2` leading
   support partition in Lean. The remaining partitions are `2+1+1` and
   `1+1+1+1`.
@@ -30,6 +34,7 @@ revision. Their exact coverage and reproducible build command are in
 | [A-R55](tracks/A-reflection-algebra/notes/A-R55.md) | Derivative absorption holds at every positive finite arity of the standard hierarchy. Iteration over a base and over its derivative agrees at every positive ordinal stage. |
 | [A-R56](tracks/A-reflection-algebra/notes/A-R56.md) | The repository operators agree with the finite-coordinate Veblen sections. Ξ equals the small Veblen ordinal in that convention, and any rank of original BO is at least SVO·ω⁴. |
 | [A-R57](tracks/A-reflection-algebra/notes/A-R57.md) | Under Wilken reach laws, finite-exponent single arcs have their predicted least Veblen sources, and the Γ gadget has least source Γ₀ and least partner Γ₀². |
+| [A-R58](tracks/A-reflection-algebra/notes/A-R58.md) | Under the same reach laws, the nested gadget forces a gamma base and the canonical powers minimize all its partners simultaneously. |
 | C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
 | C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
 | [C-R23 / C-R27](tracks/C-collatz/notes/C-R27.md) | Exact-leading strictness requires at least four observable dimensions. A strict digit or right-marker rule forces the same bound using suffix differences alone. In dimension four the corresponding reachability and observability are full. A common invariant ternary-kernel line with nontrivial binary-zero action must have mixed-sign generators. |
@@ -45,6 +50,7 @@ revision. Their exact coverage and reproducible build command are in
 | [C-R35](tracks/C-collatz/notes/C-R35.md) | A strict candidate with a three-state support component must have a sink singleton and a singular binary digit on the component. Every source-singleton case and every regular-binary sink case is excluded. |
 | [C-R36](tracks/C-collatz/notes/C-R36.md) | The remaining singular-binary sinks are excluded. Every leading support component of a strict real dimension-four candidate has at most two states. |
 | [C-R37](tracks/C-collatz/notes/C-R37.md) | One-sided padding for finite components and paired trits for persistent components exclude the entire `2+2` partition in real dimension four. |
+| [C-R38](tracks/C-collatz/notes/C-R38.md) | Every strict all-singleton candidate has a digit-support path from an unequal state to a matching one. A pair at either end of an ordered `2+1+1` support is excluded when both singletons match. |
 
 The inherited degree-four certificate is now assembled from smaller closed
 kernel checks with unchanged route data, weights and theorem statements. Its
@@ -53,7 +59,7 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 297 local modules and 1,009 audited theorems.
+covers 306 local modules and 1,096 audited theorems.
 
 The canonical presentation’s two-sided A-R46 bridge, the remaining ordinal
 calibrations in A-R47–A-R48/A-R50, the finite quotient description in C-R23,

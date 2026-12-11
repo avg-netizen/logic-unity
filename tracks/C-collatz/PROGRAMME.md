@@ -413,3 +413,10 @@ With one finite component a single pad suffices. With two persistent
 components two pads give a linear marked model, which three exact
 route balances exclude. The remaining partitions are `2+1+1` and
 `1+1+1+1`. [C-R37](notes/C-R37.md)
+
+C-R38 excludes terminal runs of persistence in every all-singleton
+ordering. A strict candidate must have a digit-support path from an
+unequal binary diagonal to a matching one. The four remaining
+ordered patterns have split-prefix bounds with two separate
+difference thresholds. For `2+1+1`, three-block filtration excludes
+an end-position pair when both singletons have matching diagonals. [C-R38](notes/C-R38.md)

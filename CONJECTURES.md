@@ -1978,3 +1978,19 @@ REACH LAWS. The finite-exponent single-arc ranks agree with the least
 Veblen sources, and the Γ gadget has least source Γ₀ and least partner
 Γ₀². The original presentation's satisfaction of the reach laws is
 still a formalization obligation. [A-R57](tracks/A-reflection-algebra/notes/A-R57.md)
+
+## Lean update X0013-1f2c8be1
+
+**LU-C-T56** — CONSTRAINT, KERNEL-CHECKED. Strictness in the
+all-singleton dimension-four partition forces an unequal binary
+diagonal to reach a matching one in the leading digit support.
+Separate difference thresholds apply to the four surviving ordered
+patterns. An end-position pair and two matching singletons are excluded
+in the ordered `2+1+1` partition.
+[C-R38](tracks/C-collatz/notes/C-R38.md)
+
+**A-R48 finite partners** — CALIBRATION, KERNEL-CHECKED UNDER EXPLICIT
+REACH LAWS. Every nested realization has a gamma base and partners
+bounded below by the corresponding powers of that base. The diagram
+exists exactly when the gamma base reaches the top of its power tuple.
+[A-R58](tracks/A-reflection-algebra/notes/A-R58.md)

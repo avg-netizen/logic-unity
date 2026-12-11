@@ -771,3 +771,13 @@ The finite-exponent single-arc and Γ-gadget translations now have a
 kernel-checked comparison under Wilken reach laws. The positive-index
 reach law gives the single-arc least sources. Its combination with
 short-offset divisibility gives least partners. [A-R57](tracks/A-reflection-algebra/notes/A-R57.md)
+
+In an ordered singleton support, each difference removes one state
+in a matching interval, and each middle trit removes one state in an
+unequal interval. The same filtration checks separate difference
+thresholds on either side of a trit pad. [C-R38](tracks/C-collatz/notes/C-R38.md)
+
+The short-offset reach law bounds each partner in a nested gadget
+by a power of the base. The endpoint reach then restricts to the
+top of the canonical power tuple, which realizes the other edges.
+[A-R58](tracks/A-reflection-algebra/notes/A-R58.md)

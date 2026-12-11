@@ -5,6 +5,7 @@ import LogicUnity.Lanes.AstraA6.FiniteArityCalibration
 import LogicUnity.Lanes.AstraA6.FiniteArityAbsorption
 import LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates
 import LogicUnity.Lanes.AstraA6.SingleArcReflection
+import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -26,6 +27,9 @@ import LogicUnity.Lanes.AstraC4.SourceRegularExclusion
 import LogicUnity.Lanes.AstraC4.SingletonPaddedExclusion
 import LogicUnity.Lanes.AstraC4.ThreePlusOneResidual
 import LogicUnity.Lanes.AstraC4.TwoPlusTwoExclusion
+import LogicUnity.Lanes.AstraC4.SingletonFiltration
+import LogicUnity.Lanes.AstraC4.ThreeComponentFiltration
+import LogicUnity.Lanes.AstraC4.SplitPrefixBitModel
 import LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne
 import LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
@@ -239,6 +243,14 @@ example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 
     (hs : (leadingComponent I os).card = 2) (ht : (leadingComponent I ot).card = 2) :
     ∀ r, ¬ I.StrictlyOrients r :=
   no_strict_of_two_plus_two I hw h00 os ot distinct hs ht
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (singletons : ∀ i j, InClass I i j → i = j)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) :
+    ∃ i j : Fin 4, returnsTo I i j ∧ leading I .t i i ≠ leading I .f i i ∧
+      leading I .t j j = leading I .f j j :=
+  strict_singleton_partition_unequal_reaches_equal I singletons hw h00 hs
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -700,6 +712,36 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.persistent_two_state_trit_words_zero,
     `LogicUnity.Lanes.AstraC4.no_strict_of_two_persistent_two_state_components,
     `LogicUnity.Lanes.AstraC4.no_strict_of_two_plus_two,
+    `LogicUnity.Lanes.AstraA6.nested_base_gamma,
+    `LogicUnity.Lanes.AstraA6.nested_partner_bounds,
+    `LogicUnity.Lanes.AstraA6.nested_reach_power_top,
+    `LogicUnity.Lanes.AstraA6.nested_power_realization,
+    `LogicUnity.Lanes.AstraA6.nested_realization_iff,
+    `LogicUnity.Lanes.AstraC4.SupportedBefore.mono,
+    `LogicUnity.Lanes.AstraC4.SupportedBefore.all,
+    `LogicUnity.Lanes.AstraC4.SupportedBefore.eq_zero,
+    `LogicUnity.Lanes.AstraC4.SupportedBefore.mulVec,
+    `LogicUnity.Lanes.AstraC4.SupportedBefore.mulVec_drop,
+    `LogicUnity.Lanes.AstraC4.difference_word_supported_before,
+    `LogicUnity.Lanes.AstraC4.ordered_digit_word_enters,
+    `LogicUnity.Lanes.AstraC4.ordered_unequal_diagonal_trits,
+    `LogicUnity.Lanes.AstraC4.digit_upper_of_singleton_support,
+    `LogicUnity.Lanes.AstraC4.ordered_first_binary_eq,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_terminal_single_unequal,
+    `LogicUnity.Lanes.AstraC4.middle_power_supported_before,
+    `LogicUnity.Lanes.AstraC4.ordered_split_middle_word_zero,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_terminal_pair_unequal,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_terminal_triple_unequal,
+    `LogicUnity.Lanes.AstraC4.strict_ordered_unequal_before_matching,
+    `LogicUnity.Lanes.AstraC4.strict_singleton_partition_residual,
+    `LogicUnity.Lanes.AstraC4.strict_singleton_partition_unequal_reaches_equal,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_right111_word_zero,
+    `LogicUnity.Lanes.AstraC4.three_component_product_zero,
+    `LogicUnity.Lanes.AstraC4.three_component_padded_word_zero,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_rightmost_pair_matching_singletons,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_leftmost_pair_matching_singletons,
+    `LogicUnity.Lanes.AstraC4.pad_bit_model_of_split_prefix,
+    `LogicUnity.Lanes.AstraC4.split_prefix_model_of_ordered_middle_pads,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

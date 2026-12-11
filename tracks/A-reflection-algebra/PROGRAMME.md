@@ -321,3 +321,8 @@ single arcs and the least Γ-gadget source and partner in Lean under
 explicit Wilken reach laws. The raw-rank comparisons use the existing
 literal row constructors. Deriving the reach laws from the original
 presentation remains open in Lean.
+
+[A-R58](notes/A-R58.md) checks A-R48's canonical finite partner
+calculation under the same reach laws. At a gamma base the full
+positive diagram is equivalent to the single reach to the top of
+the power tuple. The least base remains a source-proof calibration.

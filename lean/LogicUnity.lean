@@ -266,6 +266,7 @@ import LogicUnity.Lanes.AstraA6.FiniteArityCalibration
 import LogicUnity.Lanes.AstraA6.FiniteArityAbsorption
 import LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates
 import LogicUnity.Lanes.AstraA6.SingleArcReflection
+import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -287,6 +288,9 @@ import LogicUnity.Lanes.AstraC4.SourceRegularExclusion
 import LogicUnity.Lanes.AstraC4.SingletonPaddedExclusion
 import LogicUnity.Lanes.AstraC4.ThreePlusOneResidual
 import LogicUnity.Lanes.AstraC4.TwoPlusTwoExclusion
+import LogicUnity.Lanes.AstraC4.SingletonFiltration
+import LogicUnity.Lanes.AstraC4.ThreeComponentFiltration
+import LogicUnity.Lanes.AstraC4.SplitPrefixBitModel
 import LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne
 import LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
