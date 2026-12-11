@@ -37,28 +37,18 @@ def LocalEpsilonBracketSupply (hR : presents (·≤1) true R) (a d : O) (F : Fin
   ∀ (i : SelectedAbove a F) (prev : {j : SelectedAbove a F // j < i}→O),
     (∀ j,prev j < B) → ∀ q < B, ∃ y,q < y ∧ y < B ∧ (ω:O)^y=y ∧ localTrialBrackets hR a d F i prev y
 
-theorem selected_local_epsilon_brackets_of_supply (hR : presents (·≤1) true R)
+theorem selected_local_epsilon_brackets_of_assignment (hR : presents (·≤1) true R)
     {a d : O} {F : Finset O} (ed : (ω:O)^d=d)
     (hF : ∀ x∈F,x < nextEpsLevel hR a 1)
     (old : ∀ i∈selectedEpsilonSupport a F,i.val < a → i.val < d)
-    (supply : LocalEpsilonBracketSupply hR a d F) :
+    (D : SelectedAbove a F→O) (Dm : StrictMono D)
+    (Db : ∀ j,D j < nextEpsLevel hR d 1)
+    (Dp : ∀ i,d < D i ∧ (ω:O)^(D i)=D i ∧ localTrialBrackets hR a d F i (fun j=>D j.val) (D i)) :
     ∃ move, SelectedLocalEpsilonBrackets hR a d F move := by
   classical
   let E := selectedEpsilonSupport a F
   let I := SelectedAbove a F
-  let B := nextEpsLevel hR d 1
-  have dB : d < B := (nextEpsLevel_isLeast hR d 1).1.2
-  have BP : 0 < B := epsilon_pos (level_epsilon 1 (nextEpsLevel_isLeast hR d 1).1.1)
-  let P (i : I) (prev : {j : I // j < i}→O) (y : O) :=
-    d < y ∧ (ω:O)^y=y ∧ localTrialBrackets hR a d F i prev y
-  have ext (i : I) (prev : {j : I // j < i}→O) (pv : ∀ j,prev j < B) :
-      ∃ y < B,(∀ j,prev j < y) ∧ P i prev y := by
-    let T := Finset.univ.sup prev
-    have Tb : T < B := (Finset.sup_lt_iff BP).mpr (fun j _=>pv j)
-    obtain ⟨y,lt,yb,ye,br⟩ := supply i prev pv (max d T) (max_lt dB Tb)
-    refine ⟨y,yb,fun j=>?_,(le_max_left _ _).trans_lt lt,ye,br⟩
-    exact (Finset.le_sup (f:=prev) (Finset.mem_univ j)).trans_lt ((le_max_right _ _).trans_lt lt)
-  obtain ⟨D,Dm,Db,Dp⟩ := ordered_assignment_of_local_extension B P ext
+  have dB : d < nextEpsLevel hR d 1 := (nextEpsLevel_isLeast hR d 1).1.2
   let move (i : {x : EpsilonAtom // x∈E}) : O :=
     if hi : a < i.val.val then D ⟨i,hi⟩ else if i.val.val=a then d else i.val.val
   have nm (i : {x : EpsilonAtom // x∈E}) (h : a < i.val.val) : move i=D ⟨i,h⟩ := dif_pos h
@@ -145,6 +135,30 @@ theorem selected_local_epsilon_brackets_of_supply (hR : presents (·≤1) true R
     let i : I := ⟨⟨xx,e⟩,ax⟩
     rw [moveByEpsilon_atom (move:=move) ⟨xx,e⟩,nm ⟨xx,e⟩ ax,trial i z zf close]
     exact (Dp i).2.2.2 z zf xf cz close first
+
+theorem selected_local_epsilon_brackets_of_supply (hR : presents (·≤1) true R)
+    {a d : O} {F : Finset O} (ed : (ω:O)^d=d)
+    (hF : ∀ x∈F,x < nextEpsLevel hR a 1)
+    (old : ∀ i∈selectedEpsilonSupport a F,i.val < a → i.val < d)
+    (supply : LocalEpsilonBracketSupply hR a d F) :
+    ∃ move, SelectedLocalEpsilonBrackets hR a d F move := by
+  classical
+  let E := selectedEpsilonSupport a F
+  let I := SelectedAbove a F
+  let B := nextEpsLevel hR d 1
+  have dB : d < B := (nextEpsLevel_isLeast hR d 1).1.2
+  have BP : 0 < B := epsilon_pos (level_epsilon 1 (nextEpsLevel_isLeast hR d 1).1.1)
+  let P (i : I) (prev : {j : I // j < i}→O) (y : O) :=
+    d < y ∧ (ω:O)^y=y ∧ localTrialBrackets hR a d F i prev y
+  have ext (i : I) (prev : {j : I // j < i}→O) (pv : ∀ j,prev j < B) :
+      ∃ y < B,(∀ j,prev j < y) ∧ P i prev y := by
+    let T := Finset.univ.sup prev
+    have Tb : T < B := (Finset.sup_lt_iff BP).mpr (fun j _=>pv j)
+    obtain ⟨y,lt,yb,ye,br⟩ := supply i prev pv (max d T) (max_lt dB Tb)
+    refine ⟨y,yb,fun j=>?_,(le_max_left _ _).trans_lt lt,ye,br⟩
+    exact (Finset.le_sup (f:=prev) (Finset.mem_univ j)).trans_lt ((le_max_right _ _).trans_lt lt)
+  obtain ⟨D,Dm,Db,Dp⟩ := ordered_assignment_of_local_extension B P ext
+  exact selected_local_epsilon_brackets_of_assignment hR ed hF old D Dm Db Dp
 
 theorem level_two_closed_at_of_cofinal_local_supply (hR : presents (·≤1) true R)
     {a : O} (hn : a∈level R 1)
