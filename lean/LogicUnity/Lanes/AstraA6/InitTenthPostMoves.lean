@@ -36,7 +36,7 @@ private theorem old_ninth_frame :
   obtain rfl := List.mem_singleton.mp hr
   decide
 
-private theorem post_local :
+theorem tenth_post_frame_local :
     LocallyStable (seventhGapRef++tenthPostSuffix) := by
   change LocallyStable (seventhGapRef++(eighthFill 0++([initNinthFive 0,ninthFilledEven 0]++(initTenthFilledRows 0).take 4)))
   rw [←List.append_assoc,←List.append_assoc]
@@ -47,7 +47,7 @@ private theorem stable_next (r : Row × ℕ)
     LocallyStable ((seventhGapRef++tenthPostSuffix)++[r]) := by
   intro s hs fit
   rcases List.mem_append.mp hs with old|new
-  · exact local_append (post_local _ old fit) _
+  · exact local_append (tenth_post_frame_local _ old fit) _
   · obtain rfl := List.mem_singleton.mp new
     exact ok fit
 

@@ -1838,7 +1838,7 @@ hash-matched modules from Lineages at
   run does not establish a kernel rank.
   [Move 810](tracks/A-reflection-algebra/notes/A-R191.md);
   [move 950](tracks/A-reflection-algebra/notes/A-R207.md);
-  [local post-completion moves](tracks/A-reflection-algebra/notes/A-R204.md).
+  [nine local post-completion moves](tracks/A-reflection-algebra/notes/A-R209.md).
 - **Ordered dimension-four Collatz.** The kernel excludes the
   actual finite f-zero middle in both end-pair orders and the
   regular middle in NPQ; the matching f-zero profiles are also
