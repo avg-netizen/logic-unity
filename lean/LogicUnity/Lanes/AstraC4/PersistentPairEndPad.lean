@@ -29,7 +29,7 @@ abbrev EndPairPad (I : MatrixInterp 4) (pair : Fin 2 ↪ Fin 4) (a : Sym) : Prop
   let P := (componentMinor I pair a).mulVecLin
   F*P=P*F ∧ E*P=0 ∧ P*E=0
 
-private theorem qpn_two_pad_zero (I : MatrixInterp 4)
+theorem qpn_two_pad_zero (I : MatrixInterp 4)
     {pair : Fin 2 ↪ Fin 4} {middle last : Fin 1 ↪ Fin 4}
     (order : ThreeComponentOrder I pair middle last) {p q : Sym}
     (dp : IsDigit p) (dq : IsDigit q) (zp : leading I p (middle 0) (middle 0)=0)
@@ -54,7 +54,7 @@ private theorem qpn_two_pad_zero (I : MatrixInterp 4)
   simpa only [A,B,threeBlockAction,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,
     mul_one,Option.elim_some,Matrix.mulVecLin_apply] using H
 
-private theorem npq_two_pad_zero (I : MatrixInterp 4)
+theorem npq_two_pad_zero (I : MatrixInterp 4)
     {first middle : Fin 1 ↪ Fin 4} {pair : Fin 2 ↪ Fin 4}
     (order : ThreeComponentOrder I first middle pair) {p q : Sym}
     (dp : IsDigit p) (dq : IsDigit q) (zp : leading I p (middle 0) (middle 0)=0)
@@ -79,7 +79,7 @@ private theorem npq_two_pad_zero (I : MatrixInterp 4)
   simpa only [A,B,threeBlockAction,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,
     mul_one,Option.elim_some,Matrix.mulVecLin_apply] using H
 
-private theorem end_pair_affine_model (I : MatrixInterp 4) (shape : ZeroNeighborSide)
+theorem end_pair_affine_model (I : MatrixInterp 4) (shape : ZeroNeighborSide)
     (pad : Fin 3→Fin 3→List Sym)
     (zero : ∀ i j (x : V4) (l r : List Bool), 1≤l.count true → 1≤r.count true →
       word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin l
