@@ -1,0 +1,23 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.OriginalGammaOffset": 3281
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/OriginalGammaOffset.lean": "760d45f65bd34bfe132b80417edaa42e376c52658c497360cc80d399b8930451",
+    "tracks/A-reflection-algebra/notes/A-R64.md": "2c0fb72541deff7f91f359f20a40d22c2dc8bd9c5e91c31266735c4d727f7c7d"
+  },
+  "selected_upstream_sha256": {
+    "Proofs/Dec8/IV6BandReachContinuity.lean": "6129192c8cf55c181d169b7a5380e7fafd6bf1d42a087958b5a2e9d6f24bceb8",
+    "Proofs/Dec8/IV6SquareBoundary.lean": "cf613abc960b5ab18c12b32fd4082f490cd98609aac2e56b44f97656cfe1f9ac",
+    "Proofs/N61/AdditiveDivision.lean": "b9e16d79942e7a9280c4b5f84682b7d0f242bf2b42f1d11333290cd41a4b7d0e",
+    "Proofs/N61/FiniteSourceBridge.lean": "a2139cda9dce325183bc296a41befa56a26b067801d5e1759bfe228f5df7aa72",
+    "OriginalProblems/Patterns.lean": "a826f5a57fb5fe8d769b5e8dd3030083fc488cfc65884168ee6e9f2027d8b85c"
+  },
+  "scope": "Optional cross-repository Gamma tail and two-offset calibration. Not a full verification gate."
+}
