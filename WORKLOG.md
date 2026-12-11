@@ -1642,3 +1642,18 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 239 local modules and audited 731 theorems using
   only standard axioms. All 244 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0010-3ba7dd49
+
+- **C.** Sol checked certificates for fixed binary one, binary zero
+  followed by a trit, and two middle trits. Astra proved the common binary
+  image and mixed-rank constraints in the both-singular source case
+  and the sink padding bounds. Codex integrated those proofs and
+  reduced every strict `3+1` case to a sink with a singular binary block
+  on its three-state complement. [C-R35](tracks/C-collatz/notes/C-R35.md)
+- **A.** Astra checked derivative absorption at every positive finite
+  arity and propagated it through the ordinal range-intersection
+  stages. [A-R55](tracks/A-reflection-algebra/notes/A-R55.md)
+- The serial gate built 255 local modules and audited 813 theorems using
+  only standard axioms. All 260 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

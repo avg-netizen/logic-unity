@@ -7,7 +7,7 @@ open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 Matrix 
 
 noncomputable section
 
-private theorem sink_digit_coordinate (I : MatrixInterp 4) (s : Fin 4)
+theorem sink_digit_coordinate (I : MatrixInterp 4) (s : Fin 4)
     (sink : SinkSingleton I s) (a : Sym) (ha : IsDigit a) (x : V4) :
     (leading I a).mulVecLin x s = leading I a s s * x s := by
   change ∑ j, leading I a s j * x j = _

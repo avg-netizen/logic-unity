@@ -308,4 +308,7 @@ bound depend on the full shifted descendant trees.
 
 [A-R54](notes/A-R54.md) checks ordinal rebasing for the relative Veblen
 hierarchy and first-arity derivative absorption from A-R47. The higher
-arity and limit arguments remain to be formalized.
+arity and limit arguments for absorption are checked in
+[A-R55](notes/A-R55.md) using the standard range-intersection hierarchy.
+The comparison with `Lv` and `Sd`, and the cofinality and coordinate
+arguments for Ξ, retain their hand-proof grades.

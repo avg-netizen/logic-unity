@@ -1931,3 +1931,20 @@ Its ternary-one diagonal is therefore zero.
 and first-arity derivative absorption are kernel-checked. The full
 calibration of Ξ retains its hand-proof grade.
 [A-R54](tracks/A-reflection-algebra/notes/A-R54.md)
+
+## Lean update X0010-3ba7dd49
+
+**LU-C-T53** — CONSTRAINT, KERNEL-CHECKED. A strict real dimension-four
+candidate with a three-state support component must have a sink singleton
+and a singular binary block on the component. The component must carry
+persistent difference words. The source exclusions use fixed binary one
+and a fixed binary zero followed by a trit. The remaining regular-binary
+sink case is excluded by a linear two-middle-trit certificate.
+[C-R35](tracks/C-collatz/notes/C-R35.md)
+
+**LU-A-C14** — PARTIAL LEAN FORMALIZATION. Derivative absorption holds at
+every positive finite arity of the standard Veblen hierarchy, and the
+two range-intersection iterations agree at each positive ordinal stage.
+The comparison with the repository's operators and the identification
+of Ξ with the small Veblen ordinal retain their hand-proof grade.
+[A-R55](tracks/A-reflection-algebra/notes/A-R55.md)

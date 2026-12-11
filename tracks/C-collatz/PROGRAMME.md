@@ -389,3 +389,11 @@ with equal singleton binary diagonals. When all three trit diagonals
 vanish on the sink, strictness forces persistence on the complement.
 A quadratic two-right-trit model is available when both binary
 blocks on that complement are regular. [C-R34](notes/C-R34.md)
+
+C-R35 excludes every three-state complement of a source singleton.
+When both binaries are singular, they share an image plane and the
+fixed binary-zero and trit pad gives a linear prefix model. It also
+excludes every regular-binary sink, using two middle trits for unequal
+singleton diagonals. Any strict `3+1` candidate therefore has a sink
+singleton and persistent differences on a three-state component with
+a singular binary digit. [C-R35](notes/C-R35.md)

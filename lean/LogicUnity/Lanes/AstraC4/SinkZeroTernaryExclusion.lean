@@ -9,7 +9,7 @@ open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 Matrix 
 
 noncomputable section
 
-private theorem included_of_sink_zero (s : Fin 4) {x : V4} (hx : x s = 0) :
+theorem included_of_sink_zero (s : Fin 4) {x : V4} (hx : x s = 0) :
     ∃ v, componentInclude (threeStateEmbedding s) v = x := by
   refine ⟨componentProject (threeStateEmbedding s) x, ?_⟩
   funext i
@@ -29,7 +29,7 @@ private theorem trit_sink_coordinate (I : MatrixInterp 4) (s : Fin 4)
   · rw [hz, zero_mul]
   · rw [sink _ (by fin_cases c <;> trivial) _ h, zero_mul]
 
-private theorem sink_included_word (I : MatrixInterp 4) (s : Fin 4)
+theorem sink_included_word (I : MatrixInterp 4) (s : Fin 4)
     (sink : SinkSingleton I s) (w : List Bool) (v : Fin 3 → ℝ) :
     let D := threeStateDigit I s
     let J := componentInclude (threeStateEmbedding s)
@@ -45,7 +45,7 @@ private theorem sink_included_word (I : MatrixInterp 4) (s : Fin 4)
     rw [Matrix.sub_mulVec]
     rfl
 
-private theorem finite_minor_word_zero (I : MatrixInterp 4) (s o : Fin 4)
+theorem finite_minor_word_zero (I : MatrixInterp 4) (s o : Fin 4)
     (hc : ∀ i, InClass I o i ↔ i ≠ s) (k : ℕ)
     (finite : ∀ w : List Bool, k ≤ w.count true →
       bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w = 0)

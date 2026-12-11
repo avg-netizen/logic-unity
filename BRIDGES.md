@@ -734,3 +734,16 @@ Rebasing the relative Veblen hierarchy shifts its ordinal indices by
 left addition. At the first diagonal derivative, epsilon fixed points
 absorb the shift by one, giving the first absorption identity needed
 in A-R47. [A-R54](tracks/A-reflection-algebra/notes/A-R54.md)
+
+Adjoining an identity scalar lets the dimension-four rank lemmas
+control the actual singular binary minors on the three-state source
+component. On their common image plane, the rank-one ternary geometry
+gives a fixed binary–trit pad with linear prefix moments. At a sink,
+two copies of the middle trit remove the singleton coordinate and
+enter the ternary image plane. [C-R35](tracks/C-collatz/notes/C-R35.md)
+
+The shared first positive stage of two range-intersection hierarchies
+lies in both initial ranges. That containment makes the initial range
+redundant at every nonzero limit and supports the derivative-absorption
+induction through all positive finite arities.
+[A-R55](tracks/A-reflection-algebra/notes/A-R55.md)
