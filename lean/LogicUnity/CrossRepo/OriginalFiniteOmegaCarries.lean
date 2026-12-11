@@ -32,14 +32,14 @@ private theorem upperCarry_zero (hR : presents (·≤1) true R) : HasUpperCarry 
   rw [UpperBand.eval_cons,show higherOmegaPower a 0=a^ω by simp [higherOmegaPower]]
   simpa only [UpperBand.eval,finiteOmegaCarry,omegaCarryStep_of_epsilonBase hf] using H
 
-private noncomputable def upperStages (S : (O→O)→O→O) (f : O→O) (u : O) : O→O :=
+noncomputable def upperStages (S : (O→O)→O→O) (f : O→O) (u : O) : O→O :=
   rangeHierarchy S (S f) u
 
-private theorem upperStage_normal {S : (O→O)→O→O} (hS : DiagonalStep S)
+theorem upperStage_normal {S : (O→O)→O→O} (hS : DiagonalStep S)
     {f : O→O} (hf : EpsilonBase f) (u : O) : IsNormal (upperStages S f u) :=
   (rangeHierarchy_stages hS (epsilonBase_step hS hf).normal (epsilonBase_step hS hf).positive u).1
 
-private theorem upperStage_eps {S : (O→O)→O→O} (hS : DiagonalStep S)
+theorem upperStage_eps {S : (O→O)→O→O} (hS : DiagonalStep S)
     {f : O→O} (hf : EpsilonBase f) (u i : O) : (ω : O)^(upperStages S f u i)=upperStages S f u i := by
   obtain rfl|up := eq_zero_or_pos u
   · rw [upperStages,rangeHierarchy_zero]
@@ -49,12 +49,12 @@ private theorem upperStage_eps {S : (O→O)→O→O} (hS : DiagonalStep S)
     rw [rangeHierarchy_zero] at E
     exact HB.epsilon _ E
 
-private theorem upperStage_base {S : (O→O)→O→O} (hS : DiagonalStep S)
+theorem upperStage_base {S : (O→O)→O→O} (hS : DiagonalStep S)
     {f : O→O} (hf : EpsilonBase f) (u : O) : EpsilonBase (upperStages S f u) :=
   ⟨upperStage_normal hS hf u,epsilon_pos (upperStage_eps hS hf u 0),
     fun a e=>e ▸ upperStage_eps hS hf u a⟩
 
-private theorem upperStage_limit {S : (O→O)→O→O} (hS : DiagonalStep S)
+theorem upperStage_limit {S : (O→O)→O→O} (hS : DiagonalStep S)
     {f : O→O} (hf : EpsilonBase f) {u a : O} (lim : IsSuccLimit u) :
     a∈Set.range (upperStages S f u) ↔ ∀ j<u, a∈Set.range (upperStages S f j) := by
   have NB := epsilonBase_step hS hf

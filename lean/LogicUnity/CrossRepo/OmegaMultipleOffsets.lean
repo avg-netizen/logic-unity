@@ -12,9 +12,9 @@ open scoped Ordinal
 private abbrev O := Ordinal.{0}
 variable {R : Rows}
 
-private def omegaMultipleExpTerm (k : ℕ) : BandTerm := .node (.node .root 1 (.old 1)) k (.old 0)
+def omegaMultipleExpTerm (k : ℕ) : BandTerm := .node (.node .root 1 (.old 1)) k (.old 0)
 
-private theorem omegaMultiple_exp_term {a : O} (ea : (ω:O)^a=a) {k : ℕ} (kp : 0<k) :
+theorem omegaMultiple_exp_term {a : O} (ea : (ω:O)^a=a) {k : ℕ} (kp : 0<k) :
     (omegaMultipleExpTerm k).Valid a ∧
       (omegaMultipleExpTerm k).val a=(ω:O)^(a+1)*k := by
   let s := BandTerm.node .root 1 (.old 1)

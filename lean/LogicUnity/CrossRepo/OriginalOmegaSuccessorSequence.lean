@@ -12,16 +12,16 @@ open scoped Ordinal Classical
 private abbrev O := Ordinal.{0}
 variable {R : Rows}
 
-private noncomputable def pureStages (d : ℕ) (f : O→O) (u : O) : O→O :=
+noncomputable def pureStages (d : ℕ) (f : O→O) (u : O) : O→O :=
   rangeHierarchy (finiteOmegaCarry d) f u
 
-private noncomputable def pureDiag (d : ℕ) (f : O→O) (u : O) : O := pureStages d f u 0
+noncomputable def pureDiag (d : ℕ) (f : O→O) (u : O) : O := pureStages d f u 0
 
-private theorem pureStage_normal (d : ℕ) {f : O→O} (hf : EpsilonBase f) (u : O) :
+theorem pureStage_normal (d : ℕ) {f : O→O} (hf : EpsilonBase f) (u : O) :
     IsNormal (pureStages d f u) :=
   (rangeHierarchy_stages (finiteOmegaCarry_diagonal d) hf.normal hf.positive u).1
 
-private theorem pureStage_eps (d : ℕ) {f : O→O} (hf : EpsilonBase f)
+theorem pureStage_eps (d : ℕ) {f : O→O} (hf : EpsilonBase f)
     (fe : ∀ i, (ω : O)^f i=f i) (u i : O) :
     (ω : O)^(pureStages d f u i)=pureStages d f u i := by
   rcases eq_zero_or_pos u with rfl|up
@@ -30,15 +30,15 @@ private theorem pureStage_eps (d : ℕ) {f : O→O} (hf : EpsilonBase f)
     rw [rangeHierarchy_zero] at A
     exact hf.epsilon _ A
 
-private theorem pureStage_base (d : ℕ) {f : O→O} (hf : EpsilonBase f)
+theorem pureStage_base (d : ℕ) {f : O→O} (hf : EpsilonBase f)
     (fe : ∀ i, (ω : O)^f i=f i) (u : O) : EpsilonBase (pureStages d f u) :=
   ⟨pureStage_normal d hf u,epsilon_pos (pureStage_eps d hf fe u 0),
     fun a e=>e ▸ pureStage_eps d hf fe u a⟩
 
-private theorem pureDiag_normal (d : ℕ) {f : O→O} (hf : EpsilonBase f) : IsNormal (pureDiag d f) :=
+theorem pureDiag_normal (d : ℕ) {f : O→O} (hf : EpsilonBase f) : IsNormal (pureDiag d f) :=
   rangeHierarchy_diag_normal (finiteOmegaCarry_diagonal d) hf.normal hf.positive
 
-private theorem pureStage_limit (d : ℕ) {f : O→O} (hf : EpsilonBase f) {u a : O} (lim : IsSuccLimit u) :
+theorem pureStage_limit (d : ℕ) {f : O→O} (hf : EpsilonBase f) {u a : O} (lim : IsSuccLimit u) :
     a∈Set.range (pureStages d f u) ↔ ∀ j<u,a∈Set.range (pureStages d f j) := by
   have unbd : ¬BddAbove {z | ∀ j<u,z∈Set.range (pureStages d f j)} := by
     rintro ⟨b,hb⟩
