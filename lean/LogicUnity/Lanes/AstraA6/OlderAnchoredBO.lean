@@ -41,15 +41,12 @@ theorem EscapeSite.earlier_bare_of_capped_rank {d n : ℕ} (s : EscapeSite d n)
   have vu : v=u := EscapeSite.walkPairWord_injective w (eq.symm.trans ueq)
   exact rank z (reach.anchor_cap bv (vu.symm ▸ uc))
 
-theorem EscapeSite.earlier_bare_two_anchor_next {d n : ℕ} (s : EscapeSite d n)
-    (A : s.AnchorCapped 2) :
-    ∃ u : EscapeSite d n, EntriesBounded u.pre ∧ s=u.advanceAnchor 2 ∧
-      ((∃ α, HasRankRaw (s.olderStemCut 0) α) ↔
-        ∀ m : ℕ, ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.h=u.h ∧
-          E (s.olderStemCut 0) (m+1)=some (t.anchorInput 1) ∧
-          ∀ p : ℕ, t.EarlierBareRanks (2^(p+1)-1)) := by
-  obtain ⟨u,bu,rfl⟩ := A
-  refine ⟨u,bu,rfl,?_⟩
+theorem EscapeSite.two_cap_bare_rank_at_base {d n : ℕ} (u : EscapeSite d n)
+    (bu : EntriesBounded u.pre) :
+    (∃ α, HasRankRaw ((u.advanceAnchor 2).olderStemCut 0) α) ↔
+      ∀ m : ℕ, ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.h=u.h ∧
+        E ((u.advanceAnchor 2).olderStemCut 0) (m+1)=some (t.anchorInput 1) ∧
+        ∀ p : ℕ, t.EarlierBareRanks (2^(p+1)-1) := by
   let x := u.advanceAnchor 2
   have XC : Raw.case (x.olderStemCut 0)=.limit := x.olderStemCut_case 0
   have path (t : EscapeSite d n) :
@@ -83,6 +80,16 @@ theorem EscapeSite.earlier_bare_two_anchor_next {d n : ℕ} (s : EscapeSite d n)
       exact ⟨t,a,cp,(moves_rank_iff (path t)).mpr h⟩
     choose t a H using H
     exact ⟨_,HasRankRaw.lim a _ XC (fun m=>(H m).1) (fun m=>(H m).2)⟩
+
+theorem EscapeSite.earlier_bare_two_anchor_next {d n : ℕ} (s : EscapeSite d n)
+    (A : s.AnchorCapped 2) :
+    ∃ u : EscapeSite d n, EntriesBounded u.pre ∧ s=u.advanceAnchor 2 ∧
+      ((∃ α, HasRankRaw (s.olderStemCut 0) α) ↔
+        ∀ m : ℕ, ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.h=u.h ∧
+          E (s.olderStemCut 0) (m+1)=some (t.anchorInput 1) ∧
+          ∀ p : ℕ, t.EarlierBareRanks (2^(p+1)-1)) := by
+  obtain ⟨u,bu,rfl⟩ := A
+  exact ⟨u,bu,rfl,u.two_cap_bare_rank_at_base bu⟩
 
 end LogicUnity.Lanes.AstraA6
 

@@ -11,15 +11,24 @@ open LogicUnity.Lanes.OpusA6 BlockAmplification
 def EscapeSite.AnchorCapped {d n : ℕ} (s : EscapeSite d n) (k : ℕ) : Prop :=
   ∃ u : EscapeSite d n, EntriesBounded u.pre ∧ s=u.advanceAnchor k
 
-theorem EscapeSite.replicate_anchor_capped_tail {d n : ℕ} (s : EscapeSite d n) {k : ℕ}
-    (cap : s.AnchorCapped k) (T : Pat)
+def EscapeSite.AnchorCapOwner {d n : ℕ} (s : EscapeSite d n) (k a : ℕ) : Prop :=
+  ∃ u : EscapeSite d n, EntriesBounded u.pre ∧ u.h=a ∧ s=u.advanceAnchor k
+
+theorem EscapeSite.AnchorCapOwner.older {d n : ℕ} {s : EscapeSite d n} {k a : ℕ}
+    (A : s.AnchorCapOwner k a) : a<s.h := by
+  obtain ⟨u,_,hu,rfl⟩ := A
+  change a<u.v
+  exact hu ▸ u.hv
+
+theorem EscapeSite.replicate_anchor_cap_owner_tail {d n : ℕ} (s : EscapeSite d n) {k a : ℕ}
+    (cap : s.AnchorCapOwner k a) (T : Pat)
     (pt : Stable (s.pre++T)) (bt : EntriesBounded (s.pre++T)) (m : ℕ) :
     let width := (s.pre++T).length-(s.h-1)
     let off := width*(2^(m+1)-1)
-    ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.AnchorCapped k ∧ t.h=s.h+off ∧ t.v=s.v+off ∧
+    ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.AnchorCapOwner k a ∧ t.h=s.h+off ∧ t.v=s.v+off ∧
       E ((s.pre++T)++[nodeRow s.h ((s.pre++T).length+1)]) (m+1)=
         some (t.pre++T.map (mapRow (sh s.h off))) := by
-  obtain ⟨u,bu,rfl⟩ := cap
+  obtain ⟨u,bu,uh,rfl⟩ := cap
   let A := anchorOnlyBlock d u.h u.v k
   let S := A++T
   let P := u.pre++S
@@ -88,9 +97,22 @@ theorem EscapeSite.replicate_anchor_capped_tail {d n : ℕ} (s : EscapeSite d n)
     ←List.append_assoc,shA,tShape] at C
   dsimp only
   rw [pEq,show (u.advanceAnchor k).h=u.v from rfl,wt]
-  exact ⟨t,tBound,⟨v,qBound,rfl⟩,rfl,by
+  exact ⟨t,tBound,⟨v,qBound,uh,rfl⟩,rfl,by
     change u.v+off+k+1=u.v+k+1+off
     omega,C⟩
+
+theorem EscapeSite.replicate_anchor_capped_tail {d n : ℕ} (s : EscapeSite d n) {k : ℕ}
+    (cap : s.AnchorCapped k) (T : Pat)
+    (pt : Stable (s.pre++T)) (bt : EntriesBounded (s.pre++T)) (m : ℕ) :
+    let width := (s.pre++T).length-(s.h-1)
+    let off := width*(2^(m+1)-1)
+    ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.AnchorCapped k ∧ t.h=s.h+off ∧ t.v=s.v+off ∧
+      E ((s.pre++T)++[nodeRow s.h ((s.pre++T).length+1)]) (m+1)=
+        some (t.pre++T.map (mapRow (sh s.h off))) := by
+  obtain ⟨u,bu,E⟩ := cap
+  obtain ⟨t,bt,⟨v,bv,_,V⟩,th,tv,step⟩ :=
+    s.replicate_anchor_cap_owner_tail ⟨u,bu,rfl,E⟩ T pt bt m
+  exact ⟨t,bt,⟨v,bv,V⟩,th,tv,step⟩
 
 theorem EscapeSite.replicate_older_tail_site_unique {d n : ℕ} {s t z : EscapeSite d n}
     {T : Pat} {m off : ℕ} (h : t.h=z.h)
