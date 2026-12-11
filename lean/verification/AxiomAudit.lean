@@ -4,6 +4,7 @@ import LogicUnity.Lanes.AstraA6.BORankAmplification
 import LogicUnity.Lanes.AstraA6.FiniteArityCalibration
 import LogicUnity.Lanes.AstraA6.FiniteArityAbsorption
 import LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates
+import LogicUnity.Lanes.AstraA6.SingleArcReflection
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -24,6 +25,7 @@ import LogicUnity.Lanes.AstraC4.SourceTernaryPaddedDegree
 import LogicUnity.Lanes.AstraC4.SourceRegularExclusion
 import LogicUnity.Lanes.AstraC4.SingletonPaddedExclusion
 import LogicUnity.Lanes.AstraC4.ThreePlusOneResidual
+import LogicUnity.Lanes.AstraC4.TwoPlusTwoExclusion
 import LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne
 import LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
@@ -230,6 +232,13 @@ example (r : ℕ) {f : O → O} (hf : IsNormal f) (hp : 0 < f 0)
 open Ordinal LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA6 in
 example {α : O} (h : HasRankRaw Named.bo α) : smallVeblenOrdinal * ω ^ (4 : O) ≤ α :=
   bo_rank_lower_smallVeblen_omega4 h
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    (os ot : Fin 4) (distinct : ¬ InClass I os ot)
+    (hs : (leadingComponent I os).card = 2) (ht : (leadingComponent I ot).card = 2) :
+    ∀ r, ¬ I.StrictlyOrients r :=
+  no_strict_of_two_plus_two I hw h00 os ot distinct hs ht
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -632,6 +641,65 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.shape,
     `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.uses,
     `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.positive,
+    `LogicUnity.Lanes.AstraA6.singleArc_isLeast,
+    `LogicUnity.Lanes.AstraA6.bridge_positive_shape,
+    `LogicUnity.Lanes.AstraA6.bridge_zero_shape,
+    `LogicUnity.Lanes.AstraA6.square_reach_iff,
+    `LogicUnity.Lanes.AstraA6.reach_bounded_below_gamma,
+    `LogicUnity.Lanes.AstraA6.square_le_of_partner_factor,
+    `LogicUnity.Lanes.AstraA6.square_le_partner,
+    `LogicUnity.Lanes.AstraA6.gamma_gadget_iff,
+    `LogicUnity.Lanes.AstraA6.bridge_gamma_gadget,
+    `LogicUnity.Lanes.AstraA6.singleArc_reach_ceiling,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.singular_middle_plane_diagonal,
+    `LogicUnity.Lanes.AstraC4.twoState_strict_f_square_ne_zero,
+    `LogicUnity.Lanes.AstraC4.twoState_strict_singular_f_split,
+    `LogicUnity.Lanes.AstraC4.twoState_singular_binary_padding,
+    `LogicUnity.Lanes.AstraC4.twoState_singular_binary_difference_powers,
+    `LogicUnity.Lanes.AstraC4.twoState_singular_binary_persistent_iff,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.word_zero_between_pads_of_intertwines,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.word_right_pad_zero,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.word_left_pad_zero,
+    `LogicUnity.Lanes.AstraC4.two_state_components_disjoint,
+    `LogicUnity.Lanes.AstraC4.two_component_order_or_swap,
+    `LogicUnity.Lanes.AstraC4.two_component_word_zero_between_optional_digits,
+    `LogicUnity.Lanes.AstraC4.two_component_word_zero_between_digits,
+    `LogicUnity.Lanes.AstraC4.persistent_two_state_ternary_annihilation,
+    `LogicUnity.Lanes.AstraC4.strict_two_plus_two_regular_word_zero_between_trits,
+    `LogicUnity.Lanes.AstraC4.pad_bit_model_of_two_sided_trits_where,
+    `LogicUnity.Lanes.AstraC4.pad_bit_model_of_two_sided_trits,
+    `LogicUnity.Lanes.AstraC4.two_state_minor_word_zero_of_nonpersistent,
+    `LogicUnity.Lanes.AstraC4.strict_persistent_two_state_trit_or_binary_pad,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_two_plus_two_persistent_source_finite_sink,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_two_plus_two_finite_source_persistent_sink,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_two_plus_two_finite_components,
+    `LogicUnity.Lanes.AstraC4.strict_two_plus_two_components_persistent,
+    `LogicUnity.Lanes.AstraC4.TwoSidedLowerUpperTritRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.TwoSidedLowerUpperTritRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.TwoSidedLowerUpperTritRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.TwoSidedLowerUpperTritRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.TwoSidedLowerUpperTritRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.TwoSidedLowerUpperTritRoutes.admitted,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperLowerTritRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperLowerTritRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperLowerTritRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperLowerTritRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperLowerTritRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperLowerTritRoutes.admitted,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperUpperTritRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperUpperTritRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperUpperTritRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperUpperTritRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperUpperTritRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.TwoSidedUpperUpperTritRoutes.admitted,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_lower_upper_trit_bit_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_upper_upper_trit_bit_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_upper_lower_trit_bit_model,
+    `LogicUnity.Lanes.AstraC4.strict_distinct_components_f_regular_or,
+    `LogicUnity.Lanes.AstraC4.two_sided_word_of_singular_pad,
+    `LogicUnity.Lanes.AstraC4.persistent_two_state_trit_words_zero,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_two_persistent_two_state_components,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_two_plus_two,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

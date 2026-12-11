@@ -1673,3 +1673,17 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 287 local modules and audited 918 theorems using
   only standard axioms. All 292 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-11 — Codex round X0012-4d8e17ba
+
+- **C.** Astra checked the singular-binary classification on actual
+  two-state minors. Sol checked the component filtration, marked
+  two-sided model, and every finite-component case. Codex supplied
+  three exact route balances and combined the cases into the full
+  `2+2` exclusion. [C-R37](tracks/C-collatz/notes/C-R37.md)
+- **A.** Astra formalized the finite-exponent single arcs, the exact
+  Γ-gadget comparison, and the reach ceiling below Γ₀ under explicit
+  Wilken reach laws. [A-R57](tracks/A-reflection-algebra/notes/A-R57.md)
+- The serial gate built 297 local modules and audited 1,009 theorems
+  using only standard axioms. All 302 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

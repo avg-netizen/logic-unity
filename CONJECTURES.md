@@ -1963,3 +1963,18 @@ values with leading one and remaining coordinates zero. Any rank of
 original BO is at least SVO·ω⁴. The identification with Wilken's
 normalized collapsing notation retains its hand-proof grade.
 [A-R56](tracks/A-reflection-algebra/notes/A-R56.md)
+
+## Lean update X0012-4d8e17ba
+
+**LU-C-T55** — CONSTRAINT, KERNEL-CHECKED. Strict real dimension four
+excludes two distinct two-state leading support components. A finite
+two-state component has difference-word vanishing at count two. With
+two persistent components the selected ternary pads lower the marked
+prefix model to degree one. Only `2+1+1` and `1+1+1+1` remain.
+[C-R37](tracks/C-collatz/notes/C-R37.md)
+
+**LU-A-T14 / LU-A-T15** — CALIBRATION, KERNEL-CHECKED UNDER EXPLICIT
+REACH LAWS. The finite-exponent single-arc ranks agree with the least
+Veblen sources, and the Γ gadget has least source Γ₀ and least partner
+Γ₀². The original presentation's satisfaction of the reach laws is
+still a formalization obligation. [A-R57](tracks/A-reflection-algebra/notes/A-R57.md)

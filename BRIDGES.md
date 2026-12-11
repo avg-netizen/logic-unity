@@ -760,3 +760,14 @@ range-intersection hierarchy at the stages needed for the BO bound.
 The independent fixed-point recurrence for finite Veblen coordinates
 identifies its supremum with SVO and transfers the existing Ξ·ω⁴ bound.
 [A-R56](tracks/A-reflection-algebra/notes/A-R56.md)
+
+Two pads can control different parts of a component filtration. In a
+`2+2` support, a right pad makes the first difference enter the sink
+and a left pad kills the next difference there. Anchoring at an empty
+tail then turns this statement about leading matrices into a linear
+model of the full marked values. [C-R37](tracks/C-collatz/notes/C-R37.md)
+
+The finite-exponent single-arc and Γ-gadget translations now have a
+kernel-checked comparison under Wilken reach laws. The positive-index
+reach law gives the single-arc least sources. Its combination with
+short-offset divisibility gives least partners. [A-R57](tracks/A-reflection-algebra/notes/A-R57.md)

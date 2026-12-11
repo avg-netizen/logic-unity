@@ -315,3 +315,9 @@ cofinality inequalities, and the finite-coordinate Veblen identification
 of Ξ. The bound for each existing rank of original BO is SVO·ω⁴.
 Wilken's normalized collapsing-notation identification retains its
 hand-proof grade.
+
+[A-R57](notes/A-R57.md) derives the least sources of finite-exponent
+single arcs and the least Γ-gadget source and partner in Lean under
+explicit Wilken reach laws. The raw-rank comparisons use the existing
+literal row constructors. Deriving the reach laws from the original
+presentation remains open in Lean.

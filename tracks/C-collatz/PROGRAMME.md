@@ -405,3 +405,11 @@ two singular binaries the proof uses the existing trit certificates
 or descends to a common-kernel quotient. Every strict candidate now
 has leading support components of size at most two.
 [C-R36](notes/C-R36.md)
+
+C-R37 excludes the entire `2+2` leading support partition. A
+persistent two-state minor with a singular binary has commuting
+binaries, and suitable trits annihilate the difference on both sides.
+With one finite component a single pad suffices. With two persistent
+components two pads give a linear marked model, which three exact
+route balances exclude. The remaining partitions are `2+1+1` and
+`1+1+1+1`. [C-R37](notes/C-R37.md)

@@ -34,7 +34,7 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 287 local modules and audited 918 theorems.
+The aggregate run passed all 297 local modules and audited 1,009 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
 The main `LogicUnity.lean` root imports the new results as well; this isolated
@@ -51,6 +51,7 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | A-R47 / A-R54 | Veblen rebasing at every ordinal index and derivative absorption in the first arity. | See A-R55 for higher finite arities and their standard limit stages. |
 | A-R55 | Derivative absorption for every positive finite arity of the standard hierarchy, including equality of the range-intersection iterations at all positive ordinal stages. | See A-R56 for the comparison with `Lv` and `Sd`. |
 | A-R56 | The operator and coordinate comparisons identify Ξ with the finite-coordinate small Veblen ordinal. Every existing rank of original BO is at least SVO·ω⁴. | Wilken's collapsing-notation identification, BO rank existence, and its exact value. |
+| A-R57 | Given the stated Wilken reach laws, finite-exponent single arcs have the expected least sources and original raw ranks on the infinite shapes. The Γ gadget has least source Γ₀ and least partner Γ₀². | Derive the reach laws for the original presentation. |
 | C-R21 | Real dimension-four mixed-rank equality under the six radix equations and corank-one/stable-square hypotheses; both mixed ranks are two under strict exact-leading orientation. | The arbitrary-field, arbitrary-finite-dimension version. |
 | C-R22 | The marked-row condition implies `BitDegree I 1`; weak orientation with diagonal digit leading blocks forces that condition; standard first-entry bounds exclude every strict rule, in every dimension. | The separate Cayley–Hamilton reduction of the all-powers marked-row condition to finitely many powers. |
 | C-R23 / C-R27 | Four-dimensional lower bounds for the augmented observable quotient and, for strict digit or right-marker rules, the unaugmented quotient. Full reachability and observability in ambient dimension four. A common invariant ternary-kernel line with nontrivial binary-zero action excludes same-sign generators. | The exact bounded-word description of the finite reachability and observability test. |
@@ -64,9 +65,10 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | C-R33 | A ternary pad and checked quadratic prefix-bit certificate exclude regular binary blocks on the three-state complement of a source singleton under strictness. A persistent two-state component must have singular ternary one. | Source cases with singular binaries, sink cases, and the global contribution of persistent two-state components with singular ternary one. |
 | C-R34 | A fixed-zero certificate forces singular binary one throughout the strict source case. A left-trit certificate excludes matching sink diagonals with both complementary binaries regular. A zero-ternary sink forces persistence on the complement. | See C-R35 for the full source and regular-binary sink exclusions. |
 | C-R35 | All source singletons with a three-state complement and all regular-binary sinks with a three-state complement are excluded. Every strict `3+1` candidate has a sink singleton and a persistent complementary component with a singular binary digit. | See C-R36 for the singular-binary sink exclusion. |
-| C-R36 | Every `3+1` configuration is excluded. Every leading support component of a strict real dimension-four candidate has at most two states. | The partitions `2+2`, `2+1+1`, and `1+1+1+1`. |
+| C-R36 | Every `3+1` configuration is excluded. Every leading support component of a strict real dimension-four candidate has at most two states. | See C-R37 for the `2+2` exclusion. |
+| C-R37 | Singular-binary two-state classification, one-sided and two-sided component padding, and exact marked certificates excluding all `2+2` supports. | The partitions `2+1+1` and `1+1+1+1`. |
 
-The ordinal calibrations in A-R46–A-R48/A-R50 retain their hand-proof grades.
+The original-presentation A-R46 bridge and the remaining calibrations in A-R47–A-R48/A-R50 retain their hand-proof grades.
 The table records the A-R47 identities checked in A-R54 through A-R56.
 
 The full `p_BO` and original `p_init` rank problems and the general real
