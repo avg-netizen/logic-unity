@@ -11,10 +11,11 @@ open scoped Ordinal Classical
 private abbrev O := Ordinal.{0}
 variable {R : Rows}
 
-theorem tower_scalar_short_succ (hR : presents (·≤1) true R)
+theorem tower_scalar_short_succ_of_room (hR : presents (·≤1) true R)
     {N D j : ℕ} (ji : 2≤j) {floor : O} {V : O→O}
-    (tail : ProtectedSuccessorTowerTail R N D j floor V) {c a r : O} (c1 : 1<c)
+    (tail : ProtectedSuccessorTowerTail R N D j floor V) {c a r : O} (cp : 0<c)
     (room : ∀ {x : O}, (ω:O)^x=x → max c floor<x → scaleTail c≤V x)
+    (headRoom : multipleSuccessorPower a 2 j+a≤nextExponentScalar j c a+V a)
     (ea : (ω:O)^a=a) (ca : max c floor<a) (ra : r<a) :
     R 1 a (nextExponentScalar j c a+V a+(r+1)) ↔
       ∀ p<a, ∃ e, p<e ∧ e<a ∧ max c floor<e ∧ r<e ∧ (ω:O)^e=e ∧
@@ -23,7 +24,6 @@ theorem tower_scalar_short_succ (hR : presents (·≤1) true R)
   let K (x : O) := multipleSuccessorPower x 2 j
   let L (x : O) := nextExponentScalar j c x
   let G (x : O) := L x+V x
-  have cp := zero_lt_one.trans c1
   have Ea {x : O} (ex : (ω:O)^x=x) : doubleOmegaCopies 2 x+G x=G x := by
     change doubleOmegaCopies 2 x+(L x+V x)=L x+V x
     rw [←add_assoc,nextExponentScalar_absorbs_two ji ex cp]
@@ -49,14 +49,7 @@ theorem tower_scalar_short_succ (hR : presents (·≤1) true R)
       (Finset.mem_union_right _ (Finset.mem_union_right _ h))
     have mG : G a∈Q := Finset.mem_insert_self _ _
     have KL : K a≤L a := by
-      simpa only [K,L,nextExponentScalar,mul_one] using mul_le_mul_right c1.le (K a)
-    have Jcap : K a+a≤L a := by
-      have two : (1:O)+1≤c := Order.succ_eq_add_one (1:O) ▸ Order.succ_le_of_lt c1
-      calc
-        K a+a≤K a+K a := add_le_add_right
-          (epsilon_lt_multipleSuccessorPower ea (by decide : 0<(2:ℕ)) j).le _
-        _=K a*(1+1) := by rw [mul_add,mul_one]
-        _≤L a := mul_le_mul_right two _
+      simpa only [K,L,nextExponentScalar,mul_one] using mul_le_mul_right (Order.one_le_iff_pos.mpr cp) (K a)
     have cap : ∀ x∈Q,x≤doubleOmegaCopies 2 a+G a+r := by
       rw [Ea ea]
       intro x hx
@@ -66,7 +59,7 @@ theorem tower_scalar_short_succ (hR : presents (·≤1) true R)
       · obtain ⟨i,_,hi⟩ := Finset.mem_biUnion.mp hj
         have le : multipleSuccessorPower a 2 (i.val+1)≤K a :=
           next_held_power_mono ea (Nat.succ_le_of_lt i.isLt)
-        exact (bJ i _ hi).trans ((add_le_add_left le a).trans (Jcap.trans (le_self_add.trans le_self_add)))
+        exact (bJ i _ hi).trans ((add_le_add_left le a).trans (headRoom.trans le_self_add))
       rcases Finset.mem_union.mp hx with hp|ht
       · exact (bP _ hp).trans ((add_le_add_right (room ea ca) _).trans le_self_add)
       · exact (bT _ ht).trans (KL.trans (le_self_add.trans le_self_add))
@@ -106,6 +99,24 @@ theorem tower_scalar_short_succ (hR : presents (·≤1) true R)
       exact ⟨d,da,pd,de,v,(by rw [e,←add_assoc]; exact reach)⟩)
     rw [E,Order.succ_eq_add_one,add_assoc] at J
     simpa only [add_assoc] using J
+
+theorem tower_scalar_short_succ (hR : presents (·≤1) true R)
+    {N D j : ℕ} (ji : 2≤j) {floor : O} {V : O→O}
+    (tail : ProtectedSuccessorTowerTail R N D j floor V) {c a r : O} (c1 : 1<c)
+    (room : ∀ {x : O}, (ω:O)^x=x → max c floor<x → scaleTail c≤V x)
+    (ea : (ω:O)^a=a) (ca : max c floor<a) (ra : r<a) :
+    R 1 a (nextExponentScalar j c a+V a+(r+1)) ↔
+      ∀ p<a, ∃ e, p<e ∧ e<a ∧ max c floor<e ∧ r<e ∧ (ω:O)^e=e ∧
+        R 1 e (nextExponentScalar j c e+V e+r) := by
+  let K := multipleSuccessorPower a 2 j
+  have two : (1:O)+1≤c := Order.succ_eq_add_one (1:O) ▸ Order.succ_le_of_lt c1
+  have head : K+a≤nextExponentScalar j c a := calc
+    K+a≤K+K := add_le_add_right
+      (epsilon_lt_multipleSuccessorPower ea (by decide : 0<(2:ℕ)) j).le _
+    _=K*(1+1) := by rw [mul_add,mul_one]
+    _≤nextExponentScalar j c a := mul_le_mul_right two _
+  exact tower_scalar_short_succ_of_room hR ji tail (zero_lt_one.trans c1) room
+    (head.trans le_self_add) ea ca ra
 
 theorem tower_scalar_buffered_step (hR : presents (·≤1) true R)
     {j : ℕ} (ji : 2≤j) {c a r : O} (c1 : 1<c) (ea : (ω:O)^a=a) (ca : c<a) (ra : r<a) :

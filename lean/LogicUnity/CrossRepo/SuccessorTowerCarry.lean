@@ -65,7 +65,7 @@ theorem successorTowerCarry_eps (i : ℕ) {f : O→O} (hf : EpsilonBase f)
   | succ i=>exact stageDiagonalLift_eps (successorTowerCarry_diagonal i) hf fe r
 
 theorem successor_tower_stack_carry (hR : presents (·≤1) true R) (i : ℕ) :
-    ∀ {j : ℕ} {q : O}, 1<q → ∀ cs : List O, i+cs.length+2≤j →
+    ∀ {j : ℕ} {q : O}, 0<q → ∀ cs : List O, i+cs.length+2≤j → TowerFrontAdmits q cs →
       ∀ {f : O→O}, EpsilonBase f → (∀ k,(ω:O)^(f k)=f k) →
       (∀ {x : O}, (ω:O)^x=x → max q (SuccessorTowerStack.floor cs)<x →
         (R 1 x (nextExponentScalar j q x+SuccessorTowerStack.eval i cs x) ↔ x∈Set.range f)) →
@@ -74,11 +74,11 @@ theorem successor_tower_stack_carry (hR : presents (·≤1) true R) (i : ℕ) :
           a∈Set.range (successorTowerCarry i f)) := by
   induction i with
   | zero=>
-    intro j q qp cs size f hf fe B a ea fa
-    exact tower_outer_seed_carry hR (by omega : 2≤j) qp cs (by simpa only [Nat.zero_add] using size)
+    intro j q qp cs size ad f hf fe B a ea fa
+    exact tower_outer_seed_carry hR (by omega : 2≤j) qp cs (by simpa only [Nat.zero_add] using size) ad
       hf fe B ea fa
   | succ i ih =>
-    intro j q qp cs sz f hf fe B a ea fa
+    intro j q qp cs sz ad f hf fe B a ea fa
     let G (x : O) := nextExponentScalar j q x+SuccessorTowerStack.eval (i+1) cs x
     let Y (u x : O) := G x+nextExponentScalar (i+2) u x
     let M := max q (SuccessorTowerStack.floor cs)
@@ -101,7 +101,7 @@ theorem successor_tower_stack_carry (hR : presents (·≤1) true R) (i : ℕ) :
       | add_one u prev=>
         have ux : u<x := (lt_add_one u).trans_le U
         obtain ⟨hu,eu⟩ := epsilon_range_stages_base DS hf fe u
-        have H := ih qp (cs++[u]) (size u) hu eu
+        have H := ih qp (cs++[u]) (size u) (ad.snoc u) hu eu
           (fun {y} e ycut=>by
             rw [sw]
             rw [cut,max_lt_iff] at ycut
@@ -112,7 +112,7 @@ theorem successor_tower_stack_carry (hR : presents (·≤1) true R) (i : ℕ) :
         simpa only [Y,nextExponentScalar,mul_add,mul_one,add_assoc] using H
       | limit u lu prev=>
         rw [epsilon_range_stages_limit DS hf lu]
-        have alo : x<G x := (nextExponentScalar_low ex (zero_lt_one.trans qp)).trans_le le_self_add
+        have alo : x<G x := (nextExponentScalar_low ex qp).trans_le le_self_add
         let A := (isNormal_add_right (G x)).comp
           (isNormal_mul_right ((epsilon_pos ex).trans
             (epsilon_lt_multipleSuccessorPower ex (by decide : 0<(2:ℕ)) (i+2))))
@@ -145,7 +145,7 @@ theorem successor_tower_scalar_carry (hR : presents (·≤1) true R) (i : ℕ)
       (R 1 x (nextExponentScalar (i+2) q x) ↔ x∈Set.range f))
     {a : O} (ea : (ω:O)^a=a) (qa : q<a) :
     R 1 a (nextExponentScalar (i+2) (q+1) a) ↔ a∈Set.range (successorTowerCarry i f) := by
-  have H := successor_tower_stack_carry hR i (j:=i+2) qp [] (by simp) hf fe
+  have H := successor_tower_stack_carry hR i (j:=i+2) (zero_lt_one.trans qp) [] (by simp) (Or.inl qp) hf fe
     (fun {x} ex Q=>by
       simpa only [SuccessorTowerStack.eval_nil,add_zero] using base ex ((le_max_left _ _).trans_lt Q))
     ea (by simpa only [SuccessorTowerStack.floor_nil,max_eq_left zero_le] using qa)
