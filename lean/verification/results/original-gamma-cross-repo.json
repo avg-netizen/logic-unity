@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "target": "LogicUnity.CrossRepo.OriginalGammaGadget",
+  "lake_jobs": 3280,
+  "lean": "leanprover/lean4:v4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "lineages_revision": "0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "upstream_modules_checked": 151,
+  "patterns_blob": "1845963f6f229ed37aca4763ff2dabfe2b7c688d",
+  "square_boundary_blob": "87b5fc3bd0c1e125090571fa3097b33898f4d1fe",
+  "checked_source_sha256": "fe058698f8d9e41a86b532f262c302fa2476b3a769c95dc315f1f270347f5869",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1756,3 +1756,14 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The named Lean target passed 3,093 jobs with only the standard axioms on
   the endpoint theorems. The serial gate now discovers the new module and
   checks the unchanged N27 mirror from the same Lineages commit as Patterns.
+
+## 2026-12-11 — cross-repository Γ calibration
+
+- **A.** The pinned Lineages square-boundary theorem supplies the last
+  edge for Unity’s depth-zero original-row gadget. Lean now proves the
+  least source `Γ₀`, least partner `Γ₀²`, and literal Unity rank `Γ₀`
+  together without an abstract reach-law package. The same cross-repo
+  target gives the exact row of every finite power above any epsilon
+  base, with no base reach premise. [A-R61](tracks/A-reflection-algebra/notes/A-R61.md)
+- The separately named cross-repository target checked 3,280 Lake jobs
+  against 151 hash-matched Lineages modules. No Lineages files changed.
