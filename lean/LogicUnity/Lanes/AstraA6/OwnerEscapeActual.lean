@@ -85,7 +85,7 @@ theorem escapedBlocks_template (a : ℕ) (t : EscapeTemplate) (k : ℕ) :
   | succ k ih=>
     rw [escapedBlocks,templateBlocks,ih,templateBlock_shift le_rfl,templateBlock_length]
 
-private theorem ownerWindowBoundary_parts {a n : ℕ} (w : ℕ) :
+theorem ownerWindowBoundary_parts {a n : ℕ} (w : ℕ) :
     ∀ {U : Pat} {p : ℕ}, OwnerWindowPrefix U a p (n+1) → ∀ c : WindowChoices w,
       ∃ V : Pat, OwnerSuffix a V ∧ Stable (V.take a) ∧ TerminalOwnerChain V a (n+1) ∧
         (∃ xs, V=([0,1,2],1)::xs) ∧
