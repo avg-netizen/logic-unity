@@ -1832,3 +1832,19 @@ under F and T. The strict real dimension-four case remains open.
   generators if the binary-zero block acts nontrivially there. This applies
   to the common ternary kernel on the binary image described by the hand
   proof of C-R25 §4.
+
+## Lean update X0003-7fa6175f
+
+- **LU-C-T43.** `ternary_kernel_geometry` checks the real dimension-four
+  ternary conclusion of C-R25 §4 on the three-dimensional binary image.
+  `strict_exact_common_ternary_geometry` proves that the common kernel
+  line is also the full ambient kernel of each ternary digit. The common
+  ternary image plane is the image of each restriction to the binary
+  image. Both binary maps carry the line and plane onto themselves.
+  Positivity of the first entry of the leading product A³F excludes
+  A(W) ⊆ L, where A is ternary zero.
+  [C-R28](tracks/C-collatz/notes/C-R28.md)
+- **LU-C-T44.** The common kernel line supplied by C-R28 satisfies the
+  C-R27 observability hypotheses. Every nonzero vector on it has both
+  signs in the original coordinates. Strictness in the residual family
+  remains open. [C-R28](tracks/C-collatz/notes/C-R28.md)

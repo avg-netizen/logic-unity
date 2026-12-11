@@ -1528,3 +1528,21 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 166 local modules and audited 314 theorems using
   only standard axioms. The [receipt](lean/verification/results/formalization.json)
   records the source hashes.
+
+## 2026-12-10 — Codex round X0003-7fa6175f
+
+- **C.** Astra supplied the radix identities on the common ternary image
+  and the restriction to the binary image of `MatrixInterp 4`. Sol proved
+  the invariant-hyperplane cycle obstruction and the real spectral lemma
+  for the two-dimensional restriction. Codex combined the two positions
+  of the kernel relative to the plane and lifted the common line to the
+  ambient kernels. The observable obstruction gives both signs on every
+  generator. [C-R28](tracks/C-collatz/notes/C-R28.md)
+- A positive first entry of the leading product A³F excludes the case
+  where ternary zero carries the common image plane into the common
+  kernel line.
+- The marked scalar comparison needed to exclude strictness in the
+  residual family remains open.
+- The serial gate built 173 local modules and audited 350 theorems using
+  only standard axioms. All 178 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

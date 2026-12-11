@@ -677,3 +677,10 @@ comparisons pass through the reachable and observable quotient. In a strict
 dimension-four candidate no direction can be lost from this quotient. For a
 strict digit or right-marker rule, a positive marked suffix difference
 supplies the seed for this conclusion.
+
+The ternary kernel line is now supplied by the radix equations on the
+common binary image. The observable obstruction applies to this same
+line in the original leading coordinates, where it forces mixed signs.
+The accompanying ternary image plane is also preserved by both binary
+maps. The strictness question still concerns marked scalar coefficients
+with both markers and the affine columns. [C-R28](tracks/C-collatz/notes/C-R28.md)

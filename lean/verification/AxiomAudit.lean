@@ -4,6 +4,7 @@ import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
 import LogicUnity.Lanes.AstraC4.ObservableUnaugmented
+import LogicUnity.Lanes.AstraC4.StrictTernaryGeometry
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -96,6 +97,19 @@ example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
     observableReach I 0 = ⊤ ∧ observableInvisible I 0 = ⊥ :=
   strict_exact_full_unaugmented_observability I hw h00 hs rel hl0 hl1 hl2
 
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    (hw : I.WeaklyOrients) {r} (hs : I.StrictlyOrients r) (rel : ExactLeading I) :
+    ∃ L W : Submodule ℝ (Fin 4 → ℝ), Module.finrank ℝ L = 1 ∧
+      (leading I .d0).mulVecLin.ker = L ∧ (leading I .d1).mulVecLin.ker = L ∧
+      (leading I .d2).mulVecLin.ker = L ∧
+      (leading I .f).mulVecLin.range.map (leading I .d0).mulVecLin = W ∧
+      ¬ (W.map (leading I .d0).mulVecLin ≤ L) ∧
+      ∀ v ∈ L, v ≠ 0 → (∃ i, 0 < v i) ∧ ∃ i, v i < 0 := by
+  obtain ⟨L,W,dl,-,-,-,kA,kB,kC,wA,-,-,-,-,-,-,outside,sign⟩ :=
+    strict_exact_common_ternary_geometry I h00 hw hs rel
+  exact ⟨L,W,dl,kA,kB,kC,wA,outside,sign⟩
+
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
 
@@ -149,6 +163,18 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.strict_exact_unaugmented_observable_dimension,
     `LogicUnity.Lanes.AstraC4.strict_exact_full_unaugmented_observability,
     `LogicUnity.Lanes.AstraC4.no_nonnegative_invariant_ternary_kernel,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.restrict,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.common_image,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.kernel_permutations,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.translation_eq,
+    `LogicUnity.Lanes.AstraC4.ternary_cycle_contradiction,
+    `LogicUnity.Lanes.AstraC4.ternary_cycle_contradiction_of_scalar,
+    `LogicUnity.Lanes.AstraC4.translation_unipotent_dim_two,
+    `LogicUnity.Lanes.AstraC4.eq_one_and_apply_of_cube_scalar,
+    `LogicUnity.Lanes.AstraC4.ternary_kernel_geometry,
+    `LogicUnity.Lanes.AstraC4.strict_exact_restricted_radix,
+    `LogicUnity.Lanes.AstraC4.leading_two_images_not_le_kernel,
+    `LogicUnity.Lanes.AstraC4.strict_exact_common_ternary_geometry,
     `LogicUnity.Lanes.AstraC4.marked_row_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_no_strict,

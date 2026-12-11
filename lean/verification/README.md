@@ -34,7 +34,7 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 166 local modules and audited 314 theorems.
+The aggregate run passed all 173 local modules and audited 350 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
 The main `LogicUnity.lean` root imports the new results as well; this isolated
@@ -51,7 +51,8 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | C-R22 | The marked-row condition implies `BitDegree I 1`; weak orientation with diagonal digit leading blocks forces that condition; standard first-entry bounds exclude every strict rule, in every dimension. | The separate Cayley–Hamilton reduction of the all-powers marked-row condition to finitely many powers. |
 | C-R23 / C-R27 | Four-dimensional lower bounds for the augmented observable quotient and, for strict digit or right-marker rules, the unaugmented quotient. Full reachability and observability in ambient dimension four. A common invariant ternary-kernel line with nontrivial binary-zero action excludes same-sign generators. | The exact bounded-word description of the finite reachability and observability test. |
 | C-R24 | The difference-space recurrence and dimension stabilization; every finite degree is bounded by one less than the state dimension; exact agreement with `MatrixInterp.coef`; finite bit degree excludes strictness in affine dimension at most four. | The finite-power cutoff, bounded-word basis and implementation-correctness proof for the rational decision algorithm; formal verification of its explicit weak countermodel. |
-| C-R25 / C-R26 | Exclusion of `A(ker F)=0`, common invariant binary image, mixed ranks and rank stability of T in the real dimension-four exact-leading residual. | The common ternary kernel and image within `im F`, and the arbitrary-field and dimension version. |
+| C-R25 / C-R26 | Exclusion of `A(ker F)=0`, common invariant binary image, mixed ranks and rank stability of T in the real dimension-four exact-leading residual. | The arbitrary-field and dimension version. |
+| C-R28 | Common ambient ternary kernel line and common ternary image plane for the restrictions to the binary image in strict real dimension four. Both binary maps carry the line and plane onto themselves. Every nonzero kernel vector has a positive and a negative coordinate. The ternary-zero block cannot send the image plane into the kernel. | The marked strictness exclusion in the two remaining cases. |
 
 The ordinal calibrations in A-R46–A-R48/A-R50 and the stronger BO rank
 bound in A-R51 retain their hand-proof grades.

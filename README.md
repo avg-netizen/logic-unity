@@ -29,6 +29,7 @@ revision. Their exact coverage and reproducible build command are in
 | [C-R23 / C-R27](tracks/C-collatz/notes/C-R27.md) | Exact-leading strictness requires at least four observable dimensions. A strict digit or right-marker rule forces the same bound using suffix differences alone. In dimension four the corresponding reachability and observability are full. A common invariant ternary-kernel line with nontrivial binary-zero action must have mixed-sign generators. |
 | C-R24 | The difference-space recurrence and dimension bound over arbitrary fields; the exact `MatrixInterp.coef` adapter; finite marked degree iff degree at most the affine dimension; strict dimension four forces infinite marked bit degree. |
 | [C-R25 / C-R26](tracks/C-collatz/notes/C-R26.md) | Strict real dimension-four exact-leading interpretations require a common invariant hyperplane `im F = im T` with both binary blocks onto it, `rank(FB) = rank(TB) = 2`, and `rank(T²) = 3`. |
+| [C-R28](tracks/C-collatz/notes/C-R28.md) | In the strict real dimension-four exact-leading family, the ternary blocks share an ambient kernel line with mixed-sign generators. Their restrictions to the common binary image share an image plane. Both binary maps preserve the line and plane, and ternary zero cannot send the plane into the line. |
 
 The inherited degree-four certificate is now assembled from smaller closed
 kernel checks with unchanged route data, weights and theorem statements. Its
@@ -37,11 +38,11 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 166 local modules and 314 audited theorems.
+covers 173 local modules and 350 audited theorems.
 
 The ordinal calibrations in A-R46–A-R48/A-R50, the stronger BO lower bound
-in A-R51, the finite description of the quotient in C-R23, and the ternary
-restriction and general-field results in C-R25 retain their hand-proof grades.
+in A-R51, the finite description of the quotient in C-R23, and the general-field
+result in C-R25 retain their hand-proof grades.
 The full BO and original `p_init` rank problems and general real dimension
 four remain open.
 
