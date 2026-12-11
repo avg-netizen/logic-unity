@@ -1,0 +1,16 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.OriginalGammaFiniteOffsets": 3282
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/OriginalGammaFiniteOffsets.lean": "b5b6b5f207359de0277af3daa30a20fbcca8a1db377608f051ab33651523d236",
+    "tracks/A-reflection-algebra/notes/A-R65.md": "f5071093b14a3aa4fb5059c184d8ff66cbd2a216a17faf2efdbdd6df4de05c1c"
+  },
+  "scope": "All finite one-partner source offset counts, full short ordinal tails, and the raw/least-source bridge. Not the full verification gate."
+}
