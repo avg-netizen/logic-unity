@@ -10,6 +10,7 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraA6.CanonicalNestedEdges",
   "LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment",
   "LogicUnity.Lanes.AstraA6.FirstChildNormalForm",
+  "LogicUnity.Lanes.AstraA6.OwnerWindowDescent",
   "LogicUnity.Lanes.AstraC4.RegularMiddleExclusion",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.CommonBinaryImage",

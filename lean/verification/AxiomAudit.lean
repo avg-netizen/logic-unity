@@ -9,6 +9,7 @@ import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
 import LogicUnity.Lanes.AstraA6.CanonicalNestedEdges
 import LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment
 import LogicUnity.Lanes.AstraA6.FirstChildNormalForm
+import LogicUnity.Lanes.AstraA6.OwnerWindowDescent
 import LogicUnity.Lanes.AstraC4.RegularMiddleExclusion
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
@@ -841,6 +842,9 @@ run_cmd do
     `LogicUnity.Lanes.AstraA6.presented_signed_nested_realization_iff,
     `LogicUnity.Lanes.AstraA6.presented_nested_signed_minimizer,
     `LogicUnity.Lanes.AstraA6.first_limit_child_normal_form,
+    `LogicUnity.Lanes.AstraA6.first_limit_child_opens_window,
+    `LogicUnity.Lanes.AstraA6.owner_window_positive_step,
+    `LogicUnity.Lanes.AstraA6.owner_singleton_window_boundary,
     `LogicUnity.Lanes.AstraA6.shifted_successor_boundary,
     `LogicUnity.Lanes.AstraA6.L_prefix_owner_chain,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
