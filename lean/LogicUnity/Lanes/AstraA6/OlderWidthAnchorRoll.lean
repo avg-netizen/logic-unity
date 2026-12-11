@@ -74,10 +74,25 @@ theorem EscapeSite.advance_empty_one_finalWidthAnchor {d n : ℕ} (s : EscapeSit
         (show TemplateFits 1 [none] from trivial) z block x hx
       simpa only [H,templateBlock_length,List.length_singleton,show s.v+1+(1+1)=s.v+3 by omega] using Q
 
-theorem finalWidthAnchor_controlledCopyInvariant {d n : ℕ} :
-    ControlledCopyInvariant (fun s : EscapeSite d n=>s.FinalWidthAnchor) := by
-  intro s S0 _ T fine pt bt m
-  obtain ⟨u,T0,hh,pre,v0,legal⟩ := S0
+def EscapeSite.FinalWidthAnchorLinked {d n : ℕ} (s : EscapeSite d n) : Prop :=
+  ∃ (u : EscapeSite d n) (T : Pat), s.h=u.v+T.length+3 ∧
+    s.pre=u.pre++u.widthAnchorBody T++[escapeAnchor u.h u.v s.h] ∧
+    WidthAnchorEven u.h u.v T ∧ EscapeAdmissible u.h u.v s.h (u.widthAnchorBody T) ∧
+    ∃ V a, T=V++[escapeLink d a (s.h-1)] ∧ u.v≤a ∧ a<s.h-1
+
+def EscapeSite.CopySourceEndsOwnerLink {d n : ℕ} (s : EscapeSite d n) (T : Pat) : Prop :=
+  ∃ R, T=R++[escapeLink d s.h ((s.pre++T).length)]
+
+theorem finalWidthAnchor_controlledCopy_last {d n : ℕ}
+    (s : EscapeSite d n) (A : s.FinalWidthAnchor) (B : EntriesBounded s.pre) (T : Pat)
+    (good : TerminalTail d s.h T) (St : Stable (s.pre++T)) (Bd : EntriesBounded (s.pre++T)) (m : ℕ) :
+    let off := ((s.pre++T).length-(s.h-1))*(2^(m+1)-1)
+    ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.FinalWidthAnchor ∧
+      (s.CopySourceEndsOwnerLink T → t.FinalWidthAnchorLinked) ∧
+      t.h=s.h+off ∧ t.v=s.v+off ∧
+      E ((s.pre++T)++[nodeRow s.h ((s.pre++T).length+1)]) (m+1)=
+        some (t.pre++T.map (mapRow (sh s.h off))) := by
+  obtain ⟨u,T0,hh,pre,v0,legal⟩ := A
   let U := u.pre++u.widthAnchorBody T0
   have hv := u.hv
   have dh := u.dh
@@ -93,8 +108,8 @@ theorem finalWidthAnchor_controlledCopyInvariant {d n : ℕ} :
   let off := S.length*r
   have pEq : s.pre++T=P := by rw [pre]; simp only [P,S,A,U,List.append_assoc]
   have Lw : P.length-(s.h-1)=S.length := by simp only [P,List.length_append]; omega
-  have st : Stable P := pEq ▸ pt
-  have bd : EntriesBounded P := pEq ▸ bt
+  have st : Stable P := pEq ▸ St
+  have bd : EntriesBounded P := pEq ▸ Bd
   have pn : 0<S.length := by simp [S]
   have BF : ∀ z∈S, ∀ x∈z.1, x≤s.h+S.length := by
     intro z hz x hx
@@ -181,7 +196,7 @@ theorem finalWidthAnchor_controlledCopyInvariant {d n : ℕ} :
       simp only [A,escapeAnchor,List.mem_cons,List.not_mem_nil,or_false] at hx
       rcases hx with rfl|rfl|rfl|rfl <;> omega
     · intro z hz
-      obtain ⟨par,win⟩ := fine z hz
+      obtain ⟨par,win⟩ := good z hz
       exact ⟨par,fun x hx=>(win x hx).elim (fun small=>Or.inl (by omega)) (fun big=>Or.inr (by omega))⟩
   have BD (k : ℕ) : WidthAnchorEven u.h u.v (L.blocks s.h k) := by
     induction k with
@@ -191,29 +206,69 @@ theorem finalWidthAnchor_controlledCopyInvariant {d n : ℕ} :
       exact ih.append (SA.shift (by omega) _)
   have qe : Q=u.pre++u.widthAnchorBody (T0++D) := by
     simp only [Q,U,EscapeSite.widthAnchorBody,List.append_assoc]
-  have wc : t.FinalWidthAnchor := by
-    refine ⟨u,T0++D,?_,?_,v0.append (BD r),?_⟩
-    · change s.h+off=u.v+(T0++D).length+3
-      simp only [List.length_append,DL]
+  have th : t.h=u.v+(T0++D).length+3 := by
+    change s.h+off=u.v+(T0++D).length+3
+    simp only [List.length_append,DL]
+    omega
+  have tpre : t.pre=u.pre++u.widthAnchorBody (T0++D)++[escapeAnchor u.h u.v t.h] := by
+    change Q++[Aq]=u.pre++u.widthAnchorBody (T0++D)++[Aq]
+    rw [qe]
+  have teven : WidthAnchorEven u.h u.v (T0++D) := v0.append (BD r)
+  have tlegal : EscapeAdmissible u.h u.v t.h (u.widthAnchorBody (T0++D)) := by
+    intro z hz x hx
+    have Z := qBound z (qe.symm ▸ List.mem_append_right _ hz) x hx
+    rw [qLen] at Z
+    have split : u.widthAnchorBody (T0++D)=u.widthAnchorBody T0++D := by
+      simp only [EscapeSite.widthAnchorBody,List.append_assoc]
+    rw [split] at hz
+    rcases List.mem_append.mp hz with h|h
+    · obtain lo|⟨hi,_⟩ := legal z h x hx
+      · exact Or.inl lo
+      · exact Or.inr ⟨hi,Z⟩
+    · obtain lo|hi := (BD r z h).2 x hx
+      · exact Or.inl lo
+      · exact Or.inr ⟨hi,Z⟩
+  have linked : s.CopySourceEndsOwnerLink T → t.FinalWidthAnchorLinked := by
+    rintro ⟨R,re⟩
+    have ts : T=R++[escapeLink d s.h P.length] := by simpa only [pEq] using re
+    let e := S.length*j
+    let a := s.h+e
+    have tail : S=([A]++R)++[escapeLink d s.h P.length] := by
+      rw [show S=[A]++T from rfl,ts,List.append_assoc]
+    have wide : 1<S.length := by
+      rw [tail]
+      simp
+    have offe : off=e+S.length := by
+      simp only [off,e,rj,Nat.mul_add,Nat.mul_one]
+    have pl : P.length+1=s.h+S.length := by
+      simp only [P,List.length_append]
       omega
-    · change Q++[Aq]=u.pre++u.widthAnchorBody (T0++D)++[Aq]
-      rw [qe]
-    · intro z hz x hx
-      have Z := qBound z (qe.symm ▸ List.mem_append_right _ hz) x hx
-      rw [qLen] at Z
-      have split : u.widthAnchorBody (T0++D)=u.widthAnchorBody T0++D := by
-        simp only [EscapeSite.widthAnchorBody,List.append_assoc]
-      rw [split] at hz
-      rcases List.mem_append.mp hz with h|h
-      · obtain lo|⟨hi,_⟩ := legal z h x hx
-        · exact Or.inl lo
-        · exact Or.inr ⟨hi,Z⟩
-      · obtain lo|hi := (BD r z h).2 x hx
-        · exact Or.inl lo
-        · exact Or.inr ⟨hi,Z⟩
-  refine ⟨t,wBound,wc,rfl,?_,C⟩
+    have head : P.length+e=H-1 := by dsimp only [H]; omega
+    have a0 : u.v≤a := by dsimp only [a]; omega
+    have a1 : a<H-1 := by dsimp only [a,H]; omega
+    have dlast : D=(L.blocks s.h j++([A]++R).map (mapRow (sh s.h e)))++
+        [escapeLink d a (H-1)] := by
+      change L.blocks s.h r=_
+      rw [rj,Layout.blocks]
+      change L.blocks s.h j++S.map (mapRow (sh s.h (s.h+S.length*j-s.h)))=_
+      rw [Nat.add_sub_cancel_left,show S.length*j=e from rfl,tail,List.map_append,
+        List.map_singleton,←List.append_assoc]
+      congr 2
+      simp only [mapRow,escapeLink,List.map_cons,List.map_nil,sh,lt_irrefl,if_false,
+        if_pos (by omega : d<s.h),if_pos (by omega : d+1<s.h),if_pos (by omega : d+2<s.h),
+        if_neg (by omega : ¬P.length<s.h),if_neg (by omega : ¬P.length+1<s.h),
+        a,head,show P.length+1+e=(H-1)+1 by omega]
+    refine ⟨u,T0++D,th,tpre,teven,tlegal,T0++(L.blocks s.h j++([A]++R).map (mapRow (sh s.h e))),a,?_,a0,a1⟩
+    simp only [dlast,List.append_assoc,show t.h=H from rfl]
+  refine ⟨t,wBound,⟨u,T0++D,th,tpre,teven,tlegal⟩,linked,rfl,?_,C⟩
   change s.h+off+1=s.v+off
   omega
+
+theorem finalWidthAnchor_controlledCopyInvariant {d n : ℕ} :
+    ControlledCopyInvariant (fun s : EscapeSite d n=>s.FinalWidthAnchor) := by
+  intro s A B T good S D m
+  obtain ⟨t,b,a,_,h,v,e⟩ := finalWidthAnchor_controlledCopy_last s A B T good S D m
+  exact ⟨t,b,a,h,v,e⟩
 
 theorem EscapeSite.finalWidthAnchor_roll {d n : ℕ} (s : EscapeSite d n) (A : s.FinalWidthAnchor) :
     ∃ (u : EscapeSite d n) (T : Pat),
@@ -267,3 +322,5 @@ theorem EscapeSite.finalWidthAnchor_roll {d n : ℕ} (s : EscapeSite d n) (A : s
 end LogicUnity.Lanes.AstraA6
 
 #print axioms LogicUnity.Lanes.AstraA6.EscapeSite.finalWidthAnchor_roll
+
+#print axioms LogicUnity.Lanes.AstraA6.finalWidthAnchor_controlledCopy_last
