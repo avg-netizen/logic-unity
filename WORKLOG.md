@@ -1628,3 +1628,17 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 224 local modules and audited 650 theorems using
   only standard axioms. All 229 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0009-dc4e3196
+
+- **C.** Sol found and formalized the fixed-binary-zero source certificate
+  and the left-trit sink certificate. Astra checked the affine sink
+  model, the square-rank and reversed binary geometry, and the
+  zero-ternary sink bounds. Codex generalized the word layout, checked
+  fixed-zero padding, and combined the certificates with the original
+  interpretation hypotheses. [C-R34](tracks/C-collatz/notes/C-R34.md)
+- **A.** Astra checked Veblen rebasing and the first-arity absorption
+  identity from A-R47. [A-R54](tracks/A-reflection-algebra/notes/A-R54.md)
+- The serial gate built 239 local modules and audited 731 theorems using
+  only standard axioms. All 244 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

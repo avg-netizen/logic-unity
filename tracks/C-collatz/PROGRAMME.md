@@ -380,3 +380,12 @@ nonzero ternary-one scalar forces equal binary diagonals and puts
 persistence on the three-state complement. A persistent two-state
 component must have singular ternary one, regardless of its binary
 ranks. [C-R33](notes/C-R33.md)
+
+C-R34 excludes singular binary zero with regular binary one on the
+three-state source complement, using a fixed binary-zero pad. Thus
+binary one must be singular throughout the strict source case. On the
+sink side, the left-trit certificate excludes the regular-binary case
+with equal singleton binary diagonals. When all three trit diagonals
+vanish on the sink, strictness forces persistence on the complement.
+A quadratic two-right-trit model is available when both binary
+blocks on that complement are regular. [C-R34](notes/C-R34.md)

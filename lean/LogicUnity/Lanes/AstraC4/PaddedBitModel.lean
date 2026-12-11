@@ -22,7 +22,8 @@ def bitPadTerms (k D : ℕ) (e : PadPoint) : List (PadBitKey × ℕ) :=
 
 noncomputable section
 
-private theorem homogeneous_bitTerm_bottom (I : MatrixInterp 4) (m : List Bool) (j : Fin 4) :
+/-- A binary difference word has zero off-diagonal entries in its bottom row. -/
+theorem homogeneous_bitTerm_bottom (I : MatrixInterp 4) (m : List Bool) (j : Fin 4) :
     bitTerm (I.mat .f) (I.mat .t - I.mat .f) m (Fin.last 4) j.castSucc = 0 := by
   induction m with
   | nil => exact Matrix.one_apply_ne (Ne.symm (Fin.castSucc_ne_last j))
@@ -40,7 +41,8 @@ private theorem homogeneous_bitTerm_bottom (I : MatrixInterp 4) (m : List Bool) 
       · exact sub_eq_zero.mpr ((rowZero .t).trans (rowZero .f).symm)
     rw [row, zero_mul]
 
-private theorem homogeneous_bitTerm_leading (I : MatrixInterp 4) (m : List Bool) :
+/-- Binary difference words commute with taking their homogeneous leading block. -/
+theorem homogeneous_bitTerm_leading (I : MatrixInterp 4) (m : List Bool) :
     (bitTerm (I.mat .f) (I.mat .t - I.mat .f) m).submatrix Fin.castSucc Fin.castSucc =
       bitTerm (leading I .f) (leading I .t - leading I .f) m := by
   induction m with
@@ -74,15 +76,20 @@ private theorem leading_binWord_expansion (I : MatrixInterp 4) (p : List Bool) :
       congrFun (congrFun (homogeneous_bitTerm_leading I m) i) j
   · simp [hm]
 
+/-- A fixed word separates the variable prefix from the binary tail. -/
+def rightContextPadWord (pad : List (Fin 3) → List Sym) (e : PadPoint) : List Sym :=
+  [.lmark] ++ binWord e.prefixBits ++ pad e.trits ++ binWord e.tailBits ++ [.rmark]
+
 /-- A bit-degree bound on the right-padded leading action gives a marked
-padded moment model. The offset is the marked value with an empty binary tail. -/
-theorem pad_bit_model_of_right_pad (I : MatrixInterp 4) (k h D : ℕ)
+model anchored at the empty binary tail. -/
+theorem pad_bit_model_of_right_context (I : MatrixInterp 4) (k h D : ℕ)
+    (pad : List (Fin 3) → List Sym)
     (zero : ∀ (c : List (Fin 3)), c.length = h → ∀ (m : List Bool), D < m.count true → ∀ x : V4,
       bitTerm (leading I .f) (leading I .t - leading I .f) m *ᵥ
-        (linearWord I (c.map tritSym) *ᵥ x) = 0) :
-    PadModelWith I k h (fun _ => true) (bitPadTerms k D) := by
-  let offset (p : List Bool) (c : List (Fin 3)) := I.eval (PadPoint.word ⟨p, c, []⟩) 0 4
-  let z (c : List (Fin 3)) (s : List Bool) := linearWord I (c.map tritSym) *ᵥ
+        (linearWord I (pad c) *ᵥ x) = 0) :
+    PadModelFor I k h (fun _ => true) (bitPadTerms k D) (rightContextPadWord pad) := by
+  let offset (p : List Bool) (c : List (Fin 3)) := I.eval (rightContextPadWord pad ⟨p, c, []⟩) 0 4
+  let z (c : List (Fin 3)) (s : List Bool) := linearWord I (pad c) *ᵥ
     (suffixColumn I (binWord s ++ [.rmark]) - suffixColumn I [.rmark])
   let term (c : List (Fin 3)) (s m : List Bool) := leftMarkerRow I
     (bitTerm (leading I .f) (leading I .t - leading I .f) m *ᵥ z c s)
@@ -92,11 +99,11 @@ theorem pad_bit_model_of_right_pad (I : MatrixInterp 4) (k h D : ℕ)
   refine ⟨value, ?_⟩
   intro e hp hc _
   by_cases ht : e.tailBits = []
-  · simp [bitPadTerms, valueOfTerms, value, offset, PadPoint.word, ht]
-  have gap := marked_gap_eq (d := 3) I (binWord e.prefixBits ++ e.trits.map tritSym)
+  · simp [bitPadTerms, valueOfTerms, value, offset, rightContextPadWord, ht]
+  have gap := marked_gap_eq (d := 3) I (binWord e.prefixBits ++ pad e.trits)
     (binWord e.tailBits ++ [.rmark]) [.rmark]
-  have leading : linearWord I (binWord e.prefixBits ++ e.trits.map tritSym) =
-      ((binWord e.prefixBits ++ e.trits.map tritSym).map (LogicUnity.Lanes.AstraC2.leading I)).prod :=
+  have leading : linearWord I (binWord e.prefixBits ++ pad e.trits) =
+      ((binWord e.prefixBits ++ pad e.trits).map (LogicUnity.Lanes.AstraC2.leading I)).prod :=
     leading_eval I _
   rw [← leading, linearWord_append, ← Matrix.mulVec_mulVec] at gap
   let read : Block →+ ℝ :=
@@ -126,14 +133,36 @@ theorem pad_bit_model_of_right_pad (I : MatrixInterp 4) (k h D : ℕ)
           simp [hm, hd, ih, readTerm, hz]
       · have hf : fitsB m e.prefixBits = false := Bool.eq_false_iff.mpr hm
         simp [hf, ih]
-  have gap' : I.eval e.word 0 4 - offset e.prefixBits e.trits =
+  have gap' : I.eval (rightContextPadWord pad e) 0 4 - offset e.prefixBits e.trits =
       (((allMasks k).filter (fun m => decide (m.count true ≤ D) && fitsB m e.prefixBits)).map
         (fun m => term e.trits e.tailBits m)).sum := by
-    simpa [Function.comp_def, filterSum, PadPoint.word, offset, binWord, List.append_assoc] using gap
+    simpa [Function.comp_def, filterSum, rightContextPadWord, offset, binWord, List.append_assoc] using gap
   have hn : e.tailBits.isEmpty = false := Bool.eq_false_iff.mpr (by simpa using ht)
   simp only [bitPadTerms, hn, Bool.false_eq_true, ↓reduceIte, valueOfTerms, List.map_cons,
     List.sum_cons, List.map_map, Function.comp_def, value, Nat.cast_one, one_mul]
   exact (sub_eq_iff_eq_add.mp gap').trans (add_comm _ _)
+
+/-- Specialization to a right pad of ternary digits. -/
+theorem pad_bit_model_of_right_pad (I : MatrixInterp 4) (k h D : ℕ)
+    (zero : ∀ (c : List (Fin 3)), c.length = h → ∀ (m : List Bool), D < m.count true → ∀ x : V4,
+      bitTerm (leading I .f) (leading I .t - leading I .f) m *ᵥ
+        (linearWord I (c.map tritSym) *ᵥ x) = 0) :
+    PadModelWith I k h (fun _ => true) (bitPadTerms k D) :=
+  pad_bit_model_of_right_context I k h D (List.map tritSym) zero
+
+/-- A marked binary prefix followed by a fixed binary zero and a variable tail. -/
+def fixedBinaryZeroPadWord : PadPoint → List Sym := rightContextPadWord (fun _ => [.f])
+
+/-- Specialization to a fixed binary zero after the variable prefix. -/
+theorem pad_bit_model_of_fixed_binary_zero (I : MatrixInterp 4) (k D : ℕ)
+    (zero : ∀ (x : V4) (m : List Bool), D < m.count true →
+      word (leading I .f).mulVecLin (leading I .t - leading I .f).mulVecLin m
+        ((leading I .f).mulVecLin x) = 0) :
+    PadModelFor I k 0 (fun _ => true) (bitPadTerms k D) fixedBinaryZeroPadWord := by
+  apply pad_bit_model_of_right_context
+  intro c hc m hm x
+  rw [← difference_word_apply]
+  simpa [linearWord, leading, MatrixInterp.eval] using zero x m hm
 
 /-- Specialization to one ternary digit, using a linear difference-word bound. -/
 theorem pad_bit_model_of_single_trit (I : MatrixInterp 4) (k D : ℕ)

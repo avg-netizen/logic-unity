@@ -1,6 +1,7 @@
 import LogicUnity.Lanes.AstraA6.FirstLimitStable
 import LogicUnity.Lanes.AstraA6.FirstLimitTrace
 import LogicUnity.Lanes.AstraA6.BORankAmplification
+import LogicUnity.Lanes.AstraA6.FiniteArityCalibration
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -19,6 +20,9 @@ import LogicUnity.Lanes.AstraC4.SingularBinaryPlane
 import LogicUnity.Lanes.AstraC4.SourceThreeStateSingularBinary
 import LogicUnity.Lanes.AstraC4.SourceTernaryPaddedDegree
 import LogicUnity.Lanes.AstraC4.SourceRegularExclusion
+import LogicUnity.Lanes.AstraC4.SingletonPaddedExclusion
+import LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne
+import LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -178,6 +182,27 @@ example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 
     (hf : (localDigit I o .f).det ≠ 0) (ht : (localDigit I o .t).det ≠ 0) :
     ∀ r, ¬ I.StrictlyOrients r :=
   no_strict_of_regular_binary_source_component I hw h00 s o source hc hf ht
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) (s o : Fin 4) (source : SourceSingleton I s)
+    (hc : ∀ i, InClass I o i ↔ i ≠ s) : (localDigit I o .t).det = 0 :=
+  strict_source_three_state_t_singular I hw h00 hs s o source hc
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3
+  LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    (s o : Fin 4) (sink : SinkSingleton I s) (hc : ∀ i, InClass I o i ↔ i ≠ s)
+    (diag : leading I .t s s = leading I .f s s)
+    (hf : (localDigit I o .f).det ≠ 0) (ht : (localDigit I o .t).det ≠ 0) :
+    ∀ r, ¬ I.StrictlyOrients r :=
+  no_strict_of_regular_binary_sink_component I hw h00 s o sink hc diag hf ht
+
+open Ordinal Order LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA6 in
+example {f : O → O} (hf : IsNormal f) (hp : 0 < f 0)
+    (he : ∀ z, f z = z → ω ^ z = z) :
+    deriv (diagonal (deriv f)) = deriv (diagonal f) :=
+  diagonal_deriv_absorption hf hp he
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -394,6 +419,55 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.no_strict_of_source_padded_bit_model,
     `LogicUnity.Lanes.AstraC4.no_strict_of_regular_binary_source_component,
     `LogicUnity.Lanes.AstraC4.strict_source_three_state_t_singular_of_zero_scalar,
+    `LogicUnity.Lanes.AstraA6.veblenWith_rebase,
+    `LogicUnity.Lanes.AstraA6.diagonal_deriv_absorption,
+    `LogicUnity.Lanes.AstraC3.no_strict_of_pad_layout,
+    `LogicUnity.Lanes.AstraC4.homogeneous_bitTerm_bottom,
+    `LogicUnity.Lanes.AstraC4.homogeneous_bitTerm_leading,
+    `LogicUnity.Lanes.AstraC4.pad_bit_model_of_right_context,
+    `LogicUnity.Lanes.AstraC4.pad_bit_model_of_fixed_binary_zero,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.reverse_digits,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.image_ker_compl_of_regular_binary_one,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.regular_binary_one_geometry,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_singular_t_split,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.two_differences_zero_on_binary_one_range,
+    `LogicUnity.Lanes.AstraC4.strict_source_singular_t_padded_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_source_singular_t_binary_pad_zero,
+    `LogicUnity.Lanes.AstraC4.strict_source_singular_t_trit_pad_zero,
+    `LogicUnity.Lanes.AstraC4.strict_source_regular_f_singular_t_ternary_zero_regular,
+    `LogicUnity.Lanes.AstraC4.strict_source_singular_f_padded_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_source_singular_f_binary_pad_zero,
+    `LogicUnity.Lanes.AstraC4.sink_componentInclude_digit,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_trit_word_zero,
+    `LogicUnity.Lanes.AstraC4.sink_pad_model_of_trit_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_pad_model,
+    `LogicUnity.Lanes.AstraC4.SinkPaddedRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.SinkPaddedRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.SinkPaddedRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.SinkPaddedRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.SinkPaddedRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_padded_bit_model,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.valid0,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.valid1,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.valid2,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.valid3,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.valid4,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.shape0,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.shape1,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.shape2,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.shape3,
+    `LogicUnity.Lanes.AstraC4.SourceBinaryPaddedRoutes.shape4,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_source_binary_padded_bit_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_singular_f_regular_t_source_component,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_t_singular,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_regular_binary_sink_component,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_regular_binary_sink_component_of_middle_ne_zero,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_finite_sink_component_zero_trits,
+    `LogicUnity.Lanes.AstraC4.strict_sink_trit_word_zero_on_complement,
+    `LogicUnity.Lanes.AstraC4.strict_sink_two_trit_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_sink_two_trit_pad_model,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

@@ -1,4 +1,4 @@
-import LogicUnity.Lanes.AstraC4.ThreeStateComponentGeometry
+import LogicUnity.Lanes.AstraC4.OneSingularBinaryStability
 import LogicUnity.Lanes.AstraC4.TernaryPlaneAction
 
 /-! The binary-zero image and kernel on a three-state source complement. -/
@@ -95,64 +95,11 @@ theorem strict_source_three_state_singular_f_regular_t (I : MatrixInterp 4)
   have rel : LinearRadix F T A B C := componentMinor_linearRadix I o (threeStateEmbedding s)
     (threeState_class_range I s o hc) hw
   have bt : Function.Bijective T := threeStateDigit_bijective I s o hc .t ht
-  obtain ⟨_, rf, _, split⟩ := strict_source_three_state_singular_f_split I hw h00 hs s o source hc hf
-  change Module.finrank ℝ F.range = 2 at rf
-  change IsCompl F.range F.ker at split
+  have rf : Module.finrank ℝ F.range = 2 :=
+    strict_singular_three_state_rank_two I hw h00 hs s o hc .f trivial hf
   have rb : Module.finrank ℝ B.range = 2 :=
     strict_source_component_middle_rank_two I hw h00 hs s o source hc
-  have ta : A.range.map T = B.range := by
-    rw [← LinearMap.range_comp, show T.comp A = B.comp T from rel.t0,
-      LinearMap.range_comp_of_range_eq_top B (LinearMap.range_eq_top.mpr bt.2)]
-  have ra := (Submodule.equivMapOfInjective T bt.1 A.range).finrank_eq
-  rw [ta, rb] at ra
-  have ar : A.range = F.range := by
-    apply Submodule.eq_of_le_of_finrank_le _ (rf.trans ra.symm).le
-    rintro _ ⟨x, rfl⟩
-    obtain ⟨y, rfl⟩ := bt.2 x
-    exact ⟨B y, LinearMap.congr_fun rel.f1 y⟩
-  have ak : F.ker ≤ A.ker := by
-    intro x hx
-    apply Submodule.disjoint_def.mp split.disjoint (A x) (ar ▸ LinearMap.mem_range_self A x)
-    change F (A x) = 0
-    rw [show F (A x) = A (F x) from LinearMap.congr_fun rel.f0 x,
-      show F x = 0 from hx, map_zero]
-  have bk : F.ker ≤ B.ker := by
-    intro x hx
-    apply bt.1
-    change T (B x) = T 0
-    rw [show T (B x) = C (F x) from LinearMap.congr_fun rel.t1 x,
-      show F x = 0 from hx, map_zero, map_zero]
-  have br : B.range = F.range := by
-    apply Submodule.eq_of_le_of_finrank_le _ (rf.trans rb.symm).le
-    rintro _ ⟨x, rfl⟩
-    obtain ⟨p, ⟨y, rfl⟩, k, hk, rfl⟩ := Submodule.mem_sup.mp
-      (show x ∈ F.range ⊔ F.ker by rw [split.sup_eq_top]; trivial)
-    rw [map_add, show B k = 0 from bk hk, add_zero]
-    exact ⟨C y, LinearMap.congr_fun rel.f2 y⟩
-  have kernel {M : Module.End ℝ (Fin 3 → ℝ)} (inc : F.ker ≤ M.ker)
-      (same : M.range = F.range) : M.ker = F.ker := by
-    apply Eq.symm
-    apply Submodule.eq_of_le_of_finrank_le inc
-    have a := M.finrank_range_add_finrank_ker
-    rw [same] at a
-    have b := F.finrank_range_add_finrank_ker
-    omega
-  have tp : F.range.map T = F.range := by simpa only [ar, br] using ta
-  have tk : F.ker.map T = F.ker := by
-    apply Submodule.eq_of_le_of_finrank_le _ (Submodule.equivMapOfInjective T bt.1 F.ker).finrank_eq.le
-    rintro _ ⟨x, hx, rfl⟩
-    rw [← kernel ak ar]
-    change A (T x) = 0
-    rw [← show F (B x) = A (T x) from LinearMap.congr_fun rel.f1 x,
-      show B x = 0 from bk hx, map_zero]
-  refine ⟨ar, br, kernel ak ar, kernel bk br, tp, tk, ?_, ?_⟩
-  · change F.range.map C = F.range
-    rw [← LinearMap.range_comp, show C.comp F = T.comp B from rel.t1.symm,
-      LinearMap.range_comp, br, tp]
-  · rintro _ ⟨x, hx, rfl⟩
-    change F (C x) = 0
-    rw [show F (C x) = B (F x) from LinearMap.congr_fun rel.f2 x,
-      show F x = 0 from hx, map_zero]
+  exact rel.regular_binary_one_geometry bt (rf.trans rb.symm)
 
 /-- On the singular-zero, regular-one component, two differences together with
 any occurrence of binary zero annihilate the entire three-state action. -/

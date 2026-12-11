@@ -4,6 +4,7 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraA6.FirstLimitStable",
   "LogicUnity.Lanes.AstraA6.FirstLimitTrace",
   "LogicUnity.Lanes.AstraA6.BORankAmplification",
+  "LogicUnity.Lanes.AstraA6.FiniteArityCalibration",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
   "LogicUnity.Lanes.AstraC4.ObservableKernelLine",
@@ -19,7 +20,9 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraC4.ThreeStateSingletonPersistence",
   "LogicUnity.Lanes.AstraC4.SingularBinaryPlane",
   "LogicUnity.Lanes.AstraC4.SourceThreeStateSingularBinary",
-  "LogicUnity.Lanes.AstraC4.SourceRegularExclusion",
+  "LogicUnity.Lanes.AstraC4.SingletonPaddedExclusion",
+  "LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne",
+  "LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
   "LogicUnity.Lanes.OpusA7.Split"

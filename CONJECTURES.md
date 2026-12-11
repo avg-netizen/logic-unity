@@ -1912,3 +1912,22 @@ ternary one. A regular ternary-one block with singular binaries forces
 the two binary maps to have rank one on the component, and every word
 with at least two binary differences then vanishes.
 [C-R33](tracks/C-collatz/notes/C-R33.md)
+
+## Lean update X0009-dc4e3196
+
+**LU-C-T51** — CONSTRAINT, KERNEL-CHECKED. A strict real dimension-four
+candidate with a source singleton must have singular binary one on the
+complementary three-state component. If binary zero there is regular,
+binary one and its square have rank two and ternary zero is regular.
+[C-R34](tracks/C-collatz/notes/C-R34.md)
+
+**LU-C-T52** — CONSTRAINT, KERNEL-CHECKED. A strict real dimension-four
+candidate with a sink singleton and regular binary digits on its
+three-state complement must have unequal binary diagonals on the sink.
+Its ternary-one diagonal is therefore zero.
+[C-R34](tracks/C-collatz/notes/C-R34.md)
+
+**LU-A-C14** — PARTIAL LEAN FORMALIZATION. Veblen rebasing at any ordinal
+and first-arity derivative absorption are kernel-checked. The full
+calibration of Ξ retains its hand-proof grade.
+[A-R54](tracks/A-reflection-algebra/notes/A-R54.md)

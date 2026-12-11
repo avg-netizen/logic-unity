@@ -305,3 +305,7 @@ from each ranked pair to the next. Copies of one stable five-row block
 in the literal limit expansions supply the gain, raising the conditional
 lower bound for full BO to Ξ·ω⁴. Rank existence and a matching upper
 bound depend on the full shifted descendant trees.
+
+[A-R54](notes/A-R54.md) checks ordinal rebasing for the relative Veblen
+hierarchy and first-arity derivative absorption from A-R47. The higher
+arity and limit arguments remain to be formalized.

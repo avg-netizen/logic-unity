@@ -25,6 +25,7 @@ revision. Their exact coverage and reproducible build command are in
 |---|---|
 | [A-R49 / A-R52](tracks/A-reflection-algebra/notes/A-R52.md) | Every positive `paired n` reaches the original `OpusA6.L n` in `3*n+4` transient moves. The BO rank exists exactly when ranks exist on an unbounded subfamily of these first limits. It is their supremum and has cofinality ω. |
 | [A-R51 / A-R53](tracks/A-reflection-algebra/notes/A-R53.md) | Successive positive BO pairs and first limits gain at least Ξ·ω³ when ranked. Any rank of `X5lim` is at least Ξ·ω³, and any rank of the original `p_BO` is at least Ξ·ω⁴. |
+| [A-R54](tracks/A-reflection-algebra/notes/A-R54.md) | Rebasing the relative Veblen hierarchy at level `a` replaces index `b` by `a + b`. This gives A-R47's first derivative-absorption identity. |
 | C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
 | C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
 | [C-R23 / C-R27](tracks/C-collatz/notes/C-R27.md) | Exact-leading strictness requires at least four observable dimensions. A strict digit or right-marker rule forces the same bound using suffix differences alone. In dimension four the corresponding reachability and observability are full. A common invariant ternary-kernel line with nontrivial binary-zero action must have mixed-sign generators. |
@@ -36,6 +37,7 @@ revision. Their exact coverage and reproducible build command are in
 | [C-R31](tracks/C-collatz/notes/C-R31.md) | In a persistent two-state component with invertible binary digits, the three ternary digits coincide and have rank one. Their image and kernel are complementary lines. The binary digits agree on the image, and their difference has image equal to the kernel. |
 | [C-R32](tracks/C-collatz/notes/C-R32.md) | With a source singleton and a three-state component with invertible binary digits, strictness forces the common ternary kernel line to complement the image plane. The binaries disagree on the line, and every word with two differences annihilates the plane. |
 | [C-R33](tracks/C-collatz/notes/C-R33.md) | A ternary pad and quadratic prefix-bit moments exclude strictness when a source singleton has a three-state complement with two invertible binary blocks. Every persistent two-state component of a strict candidate has singular ternary one. |
+| [C-R34](tracks/C-collatz/notes/C-R34.md) | Strictness forces singular binary one on the three-state complement of a source singleton. A sink singleton with matching binary diagonals and two invertible binary blocks on its complement is excluded. |
 
 The inherited degree-four certificate is now assembled from smaller closed
 kernel checks with unchanged route data, weights and theorem statements. Its
@@ -44,7 +46,7 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 224 local modules and 650 audited theorems.
+covers 239 local modules and 731 audited theorems.
 
 The ordinal calibrations in A-R46–A-R48/A-R50,
 the finite description of the quotient in C-R23, and the general-field

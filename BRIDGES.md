@@ -723,3 +723,14 @@ individual prefix bits, with one extra difference available for the
 source coordinate. Exact rewrite moments cancel this model and close
 the regular-binary source-singleton case.
 [C-R33](tracks/C-collatz/notes/C-R33.md)
+
+The moment checker now takes the endpoint word layout as a parameter.
+It handles a fixed binary zero on the right and a trit on the left
+using the same rewrite replay and feature balance. In the left-padded
+case, the last homogeneous coordinate gives a cubic coefficient shared
+across suffixes. [C-R34](tracks/C-collatz/notes/C-R34.md)
+
+Rebasing the relative Veblen hierarchy shifts its ordinal indices by
+left addition. At the first diagonal derivative, epsilon fixed points
+absorb the shift by one, giving the first absorption identity needed
+in A-R47. [A-R54](tracks/A-reflection-algebra/notes/A-R54.md)
