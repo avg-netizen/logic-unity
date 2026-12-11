@@ -682,5 +682,10 @@ The ternary kernel line is now supplied by the radix equations on the
 common binary image. The observable obstruction applies to this same
 line in the original leading coordinates, where it forces mixed signs.
 The accompanying ternary image plane is also preserved by both binary
-maps. The strictness question still concerns marked scalar coefficients
-with both markers and the affine columns. [C-R28](tracks/C-collatz/notes/C-R28.md)
+maps. [C-R28](tracks/C-collatz/notes/C-R28.md)
+
+The binary-then-ternary products now restrict the marked tail to a plane
+or line on which the earlier binary digits act polynomially in their
+numerical value. The checked rewrite moments cancel that dependence and
+the affine offset while keeping both original markers. The strictness
+exclusion covers exact-leading dimension four. [C-R29](tracks/C-collatz/notes/C-R29.md)

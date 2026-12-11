@@ -1848,3 +1848,13 @@ under F and T. The strict real dimension-four case remains open.
   C-R27 observability hypotheses. Every nonzero vector on it has both
   signs in the original coordinates. Strictness in the residual family
   remains open. [C-R28](tracks/C-collatz/notes/C-R28.md)
+
+## Lean update X0004-60372de3
+
+**LU-C-T45** — CONSTRAINT, KERNEL-CHECKED. Exact leading radix equations
+exclude strict orientation of every rule in a real dimension-four weak
+interpretation with the usual first-entry bounds. The strongly connected
+case inherits exactness. The plane and incident line cases use fixed
+binary-zero pads, with one or two ternary digits respectively. The
+remaining cases are reducible and non-exact-leading.
+[C-R29](tracks/C-collatz/notes/C-R29.md)

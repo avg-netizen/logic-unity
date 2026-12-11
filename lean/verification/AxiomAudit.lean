@@ -5,6 +5,9 @@ import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
 import LogicUnity.Lanes.AstraC4.ObservableUnaugmented
 import LogicUnity.Lanes.AstraC4.StrictTernaryGeometry
+import LogicUnity.Lanes.AstraC4.ExactLeadingExclusion
+import LogicUnity.Lanes.AstraC4.TernaryPlaneAction
+import LogicUnity.Lanes.AstraC4.TernaryDescentDegree
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -110,6 +113,11 @@ example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
     strict_exact_common_ternary_geometry I h00 hw hs rel
   exact ⟨L,W,dl,kA,kB,kC,wA,outside,sign⟩
 
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0) (hw : I.WeaklyOrients)
+    (connected : ∀ i j : Fin 4, returnsTo I i j) : ∀ r, ¬ I.StrictlyOrients r :=
+  strict_connected_leading_dim4_impossible I h00 hw connected
+
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
 
@@ -175,6 +183,26 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.strict_exact_restricted_radix,
     `LogicUnity.Lanes.AstraC4.leading_two_images_not_le_kernel,
     `LogicUnity.Lanes.AstraC4.strict_exact_common_ternary_geometry,
+    `LogicUnity.Lanes.AstraC3.padded_prefix_polynomial,
+    `LogicUnity.Lanes.AstraC3.no_strict_of_pad_point_where,
+    `LogicUnity.Lanes.AstraC4.strict_exact_ternary_flags,
+    `LogicUnity.Lanes.AstraC4.TernaryFlags.binaryTrit,
+    `LogicUnity.Lanes.AstraC4.TernaryFlags.tritTrit,
+    `LogicUnity.Lanes.AstraC4.TernaryFlags.binaryTritTrit,
+    `LogicUnity.Lanes.AstraC4.translation_sq_zero_dim_two,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.two_differences_zero_dim_two,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.binary_affine_dim_two,
+    `LogicUnity.Lanes.AstraC4.ternary_inner_line_geometry,
+    `LogicUnity.Lanes.AstraC4.ternary_inner_binary_descent,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_binary_trit_moments,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_binary_two_trit_moments,
+    `LogicUnity.Lanes.AstraC4.pad_model_of_fixed_false_polynomial,
+    `LogicUnity.Lanes.AstraC4.pad_model_of_fixed_false_gaps,
+    `LogicUnity.Lanes.AstraC4.bitDegree_three_of_binary_flag,
+    `LogicUnity.Lanes.AstraC4.strict_exact_inner_bitDegree_three,
+    `LogicUnity.Lanes.AstraC4.strict_exact_leading_dim4_impossible,
+    `LogicUnity.Lanes.AstraC4.strict_connected_leading_dim4_impossible,
+    `LogicUnity.Lanes.AstraC4.dim4_no_strict_iff_nonexact_residual,
     `LogicUnity.Lanes.AstraC4.marked_row_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_no_strict,

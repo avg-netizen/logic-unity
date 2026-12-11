@@ -1546,3 +1546,16 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 173 local modules and audited 350 theorems using
   only standard axioms. All 178 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0004-60372de3
+
+- **C.** Exact leading radix equations now exclude strictness throughout
+  real dimension four, including strongly connected leading support.
+  Astra proved the ambient image flags and the incident line's binary
+  descent. Sol proved the regular plane's binary action and compiled the
+  fixed-padding rewrite certificates. Codex extended the affine-column
+  decomposition to general pads and connected the geometric cases to the
+  checked moment obstructions. [C-R29](tracks/C-collatz/notes/C-R29.md)
+- The serial gate built 181 local modules and audited 384 theorems using
+  only standard axioms. All 186 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

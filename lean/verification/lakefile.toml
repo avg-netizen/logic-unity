@@ -8,6 +8,9 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraC4.ObservableKernelLine",
   "LogicUnity.Lanes.AstraC4.ObservableUnaugmented",
   "LogicUnity.Lanes.AstraC4.StrictTernaryGeometry",
+  "LogicUnity.Lanes.AstraC4.ExactLeadingExclusion",
+  "LogicUnity.Lanes.AstraC4.TernaryPlaneAction",
+  "LogicUnity.Lanes.AstraC4.TernaryDescentDegree",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
   "LogicUnity.Lanes.OpusA7.Split"

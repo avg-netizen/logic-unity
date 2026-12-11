@@ -20,6 +20,8 @@ structure PadPoint where
 def PadPoint.word (e : PadPoint) : List Sym :=
   [.lmark] ++ binWord e.prefixBits ++ e.trits.map tritSym ++ binWord e.tailBits ++ [.rmark]
 
+def PadPoint.endsInFalse (e : PadPoint) : Bool := e.prefixBits.getLast? == some false
+
 inductive PadKey where
   | offset (p : List Bool) (c : List (Fin 3))
   | term (c : List (Fin 3)) (s : List Bool) (degree : ℕ)
@@ -35,9 +37,12 @@ def valueOfTerms (v : PadKey → ℝ) (l : List (PadKey × ℕ)) : ℝ :=
 def keyWeight (j : PadKey) (l : List (PadKey × ℕ)) : ℕ :=
   (l.map fun t => if j = t.1 then t.2 else 0).sum
 
-def PadModel (I : MatrixInterp 4) (k h D : ℕ) (allow : List (Fin 3) → Bool := fun _ => true) : Prop :=
-  ∃ v : PadKey → ℝ, ∀ e : PadPoint, e.prefixBits.length = k → e.trits.length = h → allow e.trits = true →
+def PadModelWhere (I : MatrixInterp 4) (k h D : ℕ) (allow : PadPoint → Bool) : Prop :=
+  ∃ v : PadKey → ℝ, ∀ e : PadPoint, e.prefixBits.length = k → e.trits.length = h → allow e = true →
     I.eval e.word 0 4 = valueOfTerms v (terms D e)
+
+def PadModel (I : MatrixInterp 4) (k h D : ℕ) (allow : List (Fin 3) → Bool := fun _ => true) : Prop :=
+  PadModelWhere I k h D (fun e => allow e.trits)
 
 private theorem eval_terms (v : PadKey → ℝ) (K : Finset PadKey) (l : List (PadKey × ℕ))
     (inc : ∀ t ∈ l, t.1 ∈ K) :
@@ -89,10 +94,10 @@ private theorem pad_expand (I : MatrixInterp 4) (D : ℕ) (v : PadKey → ℝ)
     intro j _
     ring
 
-theorem no_strict_of_pad_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
-    {k h D : ℕ} (allow : List (Fin 3) → Bool) (model : PadModel I k h D allow) (K : List PadKey) (e0 : PadEdge) (rest : List PadEdge)
+theorem no_strict_of_pad_point_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {k h D : ℕ} (allow : PadPoint → Bool) (model : PadModelWhere I k h D allow) (K : List PadKey) (e0 : PadEdge) (rest : List PadEdge)
     (valid : (e0::rest).all goodPadEdge = true) (shape : (e0::rest).all (goodShape k h) = true)
-    (admissible : (e0::rest).all (fun e => allow e.src.trits && allow e.dst.trits) = true)
+    (admissible : (e0::rest).all (fun e => allow e.src && allow e.dst) = true)
     (keys : (e0::rest).all (usesKeys D K) = true)
     (bal : K.all (fun j => tally D (e0::rest) PadEdge.src j == tally D (e0::rest) PadEdge.dst j) = true)
     (pos : Rule → ℕ) (mem : ∀ r, (r,pos r) ∈ e0.path) (weight : 0 < e0.weight) :
@@ -103,7 +108,7 @@ theorem no_strict_of_pad_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 
     simpa [goodPadEdge] using (List.all_eq_true.mp valid e he)
   have shape' (e) (he : e ∈ L) := List.all_eq_true.mp shape e he
   simp only [goodShape,Bool.and_eq_true,beq_iff_eq] at shape'
-  have ok (e) (he : e ∈ L) : allow e.src.trits = true ∧ allow e.dst.trits = true := by
+  have ok (e) (he : e ∈ L) : allow e.src = true ∧ allow e.dst = true := by
     simpa using List.all_eq_true.mp admissible e he
   have keys' (e) (he : e ∈ L) := List.all_eq_true.mp keys e he
   simp only [usesKeys,List.all_eq_true,List.contains_iff_mem] at keys'
@@ -129,6 +134,17 @@ theorem no_strict_of_pad_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 
   simp only [L,List.map_cons,List.sum_cons] at equal
   linarith
 
+theorem no_strict_of_pad_where (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {k h D : ℕ} (allow : List (Fin 3) → Bool) (model : PadModel I k h D allow) (K : List PadKey) (e0 : PadEdge) (rest : List PadEdge)
+    (valid : (e0::rest).all goodPadEdge = true) (shape : (e0::rest).all (goodShape k h) = true)
+    (admissible : (e0::rest).all (fun e => allow e.src.trits && allow e.dst.trits) = true)
+    (keys : (e0::rest).all (usesKeys D K) = true)
+    (bal : K.all (fun j => tally D (e0::rest) PadEdge.src j == tally D (e0::rest) PadEdge.dst j) = true)
+    (pos : Rule → ℕ) (mem : ∀ r, (r,pos r) ∈ e0.path) (weight : 0 < e0.weight) :
+    ∀ r, ¬ I.StrictlyOrients r :=
+  no_strict_of_pad_point_where I hw h00 (fun e => allow e.trits) model K e0 rest valid shape
+    admissible keys bal pos mem weight
+
 theorem no_strict_of_pad (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
     {k h D : ℕ} (model : PadModel I k h D) (K : List PadKey) (e0 : PadEdge) (rest : List PadEdge)
     (valid : (e0::rest).all goodPadEdge = true) (shape : (e0::rest).all (goodShape k h) = true)
@@ -142,3 +158,4 @@ end
 end LogicUnity.Lanes.AstraC3
 
 #print axioms LogicUnity.Lanes.AstraC3.no_strict_of_pad
+#print axioms LogicUnity.Lanes.AstraC3.no_strict_of_pad_point_where

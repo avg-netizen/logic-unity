@@ -266,5 +266,8 @@ import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
 import LogicUnity.Lanes.AstraC4.ObservableUnaugmented
 import LogicUnity.Lanes.AstraC4.StrictTernaryGeometry
+import LogicUnity.Lanes.AstraC4.ExactLeadingExclusion
+import LogicUnity.Lanes.AstraC4.TernaryPlaneAction
+import LogicUnity.Lanes.AstraC4.TernaryDescentDegree
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite

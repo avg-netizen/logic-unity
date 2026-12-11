@@ -335,5 +335,13 @@ equal a line in U, and the three maps take U onto a common plane in U.
 Both binary maps carry the line and plane onto themselves. The line
 satisfies the mixed-sign conclusion of C-R27. If ternary zero sent the
 common image into the kernel, the leading product A³F would be zero,
-contrary to its positive first entry. The cases L outside W and L inside
-W with A(W) distinct from L remain open. [C-R28](notes/C-R28.md)
+contrary to its positive first entry. [C-R28](notes/C-R28.md)
+
+C-R29 checks a strictness exclusion in the two other geometric cases.
+A fixed binary zero followed by one ternary digit gives a degree-one
+marked prefix model on the plane. A fixed binary zero followed by two
+ternary digits gives a degree-zero model on the incident line. Exact
+rewrite certificates cancel both models, including the affine offsets.
+This excludes every strict exact-leading real dimension-four
+interpretation and therefore every strongly connected one. The reducible
+non-exact-leading cases remain open. [C-R29](notes/C-R29.md)
