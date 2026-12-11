@@ -191,6 +191,7 @@ import LogicUnity.TrackC.ProofsGraded5
 import LogicUnity.Lanes.OpusA3.UpperOmegaOmega
 import LogicUnity.Lanes.OpusA3.UpperPrincipal
 import LogicUnity.Lanes.OpusA3.UpperBlock
+import LogicUnity.Lanes.OpusA3.ProtectedBlock
 import LogicUnity.Lanes.OpusA3.UpperExact
 import LogicUnity.Lanes.OpusA4.ThirdRank
 import LogicUnity.Lanes.OpusA4.Generic
@@ -270,6 +271,7 @@ import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
 import LogicUnity.Lanes.AstraA6.CanonicalNestedEdges
 import LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment
 import LogicUnity.Lanes.AstraA6.FirstChildNormalForm
+import LogicUnity.Lanes.AstraA6.PacketReturnInvariant
 import LogicUnity.Lanes.AstraC4.RegularMiddleExclusion
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
@@ -302,3 +304,4 @@ import LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne
 import LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
+import LogicUnity.Lanes.AstraC4.ResidualStructure

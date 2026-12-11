@@ -2040,3 +2040,34 @@ and minimization are checked under the explicit Wilken reach laws.
 Canonical positive attainment and the least base for the original
 presentation remain open in Lean.
 [A-R59](tracks/A-reflection-algebra/notes/A-R59.md)
+
+## 2026-12-11 — Transfer from the original presentation
+
+**A-R59 update, PROVED for the finite nested family.** The original
+positive attainment and least-base questions for these gadgets have
+now been discharged. In simultaneous additive languages admitting
+rows zero and one, the finite nested ranks at zero are the least
+signed bases and the powers are the least partner tuples. In II-6 the
+bases, partners, endpoints and tops belong to the signed core.
+[A-R212](tracks/A-reflection-algebra/notes/A-R212.md)
+
+**Literal step, PROVED.** At the first limit coefficient the kth
+marker ends with a lower power times ω. Substituting a whole kth block
+strictly overestimates the least source for every positive fundamental
+index. Child ranks in the II-6 core are cofinal below SVO. Initiality,
+the exact core order type and the general translation remain open.
+[A-R213](tracks/A-reflection-algebra/notes/A-R213.md)
+
+**IV-6 and BO, CONSTRAINTS.** A level-three closure failure under
+cofinality forces a fixed obstructed stage with at most one earlier
+crossing. Ruling out zero crossings uses a hand argument.
+A final BO packet run decreases the active span by three per removal.
+Earlier archives and gap-three interruptions still require ranks.
+[A-R214](tracks/A-reflection-algebra/notes/A-R214.md)
+[A-R215](tracks/A-reflection-algebra/notes/A-R215.md)
+
+**C, CONSTRAINT.** In singleton support with one unequal coordinate,
+positive matching receivers on support covers must bound its binary
+diagonals. If all cover receivers are positive as specified and too
+small, strictness is impossible. The other residuals remain open.
+[C-R84](tracks/C-collatz/notes/C-R84.md)

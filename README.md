@@ -2,6 +2,27 @@
 
 Private. Opened 2026-12-09.
 
+## From raw children to the Lineages core — 2026-12-11
+
+Starting from `9095b2a`, [A-R212](tracks/A-reflection-algebra/notes/A-R212.md)
+proves that literal positive Qi children have ranks in the signed
+additive II-6 core cofinal below the small Veblen ordinal. This leaves
+the intervening positions and the core order type open.
+[A-R213](tracks/A-reflection-algebra/notes/A-R213.md) identifies the
+reflection target of each such step, including its final lower-power
+omega multiple.
+
+- [IV-6](tracks/A-reflection-algebra/notes/A-R214.md) localizes a possible
+  level-three closure failure to a fixed finite diagram and stage.
+- [BO](tracks/A-reflection-algebra/notes/A-R215.md) has a decreasing
+  measure for the final run of empty-tail packets.
+- [Real dimension four](tracks/C-collatz/notes/C-R84.md) has a new
+  exclusion for singleton supports with one unequal binary coordinate.
+
+The [transfer verification profile](lean/verification/README.md#transfer-profile)
+checks these results against pinned Lineages sources. The older
+verification tables below describe their respective snapshots.
+
 ## Continuation from f4570aea — 2026-12-11
 
 - [C-R39](tracks/C-collatz/notes/C-R39.md) checks the finite generators of

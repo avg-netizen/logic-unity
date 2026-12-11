@@ -1,5 +1,32 @@
 # Verification of the structural proof additions
 
+## Transfer profile
+
+For A-R212 through A-R215 and C-R84, prepare the optional overlay from a
+Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
+
+```sh
+python3 lean/verification/prepare_lineages_overlay.py --checkout /path/to/logic-lineages
+python3 lean/verification/check_formalization.py --transfer --plan
+python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json
+```
+
+Add `--cache` on a cold mathlib cache. The profile verifies the 151 pinned
+files before resolving any expanded Lineages imports. Its targets are
+the explicit Unity imports of [the transfer audit](transfer/AxiomAudit.lean),
+including the previous triple-omega lower band. Lake validates cached
+modules together. Stale groups split in dependency order until a single
+module needs building. The audit checks example types at the interfaces,
+requires the listed theorem declarations and collects axioms transitively
+for every imported theorem in the LogicUnity namespace.
+
+The [receipt](results/transfer.json) covers the 592 local modules in
+this closure and 6,920 Unity theorems. It does not cover the full
+repository or the hand argument in A-R214. Omitting `--transfer` keeps
+the original profile and its two-file Lineages boundary.
+
+## Original profile
+
 This package checks the new Track A and Track C formalizations against the main
 package's exact Lean and mathlib versions. Public dependencies are pinned to
 mathlib. The original-presentation targets also use two unchanged source

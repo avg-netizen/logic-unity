@@ -1855,3 +1855,42 @@ without committing those additional sources into Unity.
 Verification for this continuation is by named targets and
 theorem axiom checks; the earlier full-gate receipt is not
 a receipt for this expanded branch.
+
+## 2026-12-11 — From 9095b2a to the signed II-6 core
+
+Unity worktree on `work/unity-transfer-20261211`. Lineages was read
+at `0b62da0e` through the pinned overlay. The two Astra assignments
+used 6.3 high and the two Sol assignments used 6.2 xhigh.
+
+- [A-R212](tracks/A-reflection-algebra/notes/A-R212.md) proves strict
+  separation of the IV-6 minimum from all proper higher sources.
+  Signed minimality transfers through any finite walk of next-level
+  points. Finite forcing samples put raw nested ranks and a family
+  of literal child ranks cofinal below SVO into the II-6 signed core.
+- [A-R213](tracks/A-reflection-algebra/notes/A-R213.md) computes the
+  ordinary first-row reflection target of the literal child. The
+  last open marker contributes a lower power times ω.
+- [A-R214](tracks/A-reflection-algebra/notes/A-R214.md) reduces failure
+  of level-three closure under cofinality to a fixed stage with at most
+  one crossing. The zero-crossing exclusion remains a hand proof.
+- [A-R215](tracks/A-reflection-algebra/notes/A-R215.md) eliminates a
+  final pure packet run from the BO rank obligations.
+- [C-R84](tracks/C-collatz/notes/C-R84.md) excludes a family of
+  singleton supports by comparing binary scales on a support cover.
+
+No further initial-child trace enumeration. The main outstanding
+questions are the full core description, a general operation
+translation, level-three closure, global BO rank and the remaining
+dimension-four supports.
+
+The [transfer gate](lean/verification/README.md#transfer-profile)
+checked all eight new Lean modules and the previous triple-omega
+lower band in a closure of 592 local modules. The [receipt](lean/verification/results/transfer.json)
+records 6,920 audited Unity theorems with only the three standard
+axioms allowed. All 600 recorded source hashes matched. This profile
+covers the chosen imports. The whole historical branch was not rebuilt.
+
+Restored the missing `ProtectedBlock` import detected by the existing
+lane test and registered the new BO and dimension-four modules.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

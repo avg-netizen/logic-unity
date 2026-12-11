@@ -1,0 +1,28 @@
+"""Check that the extra Lineages scope is opt-in and the transfer roots are pinned."""
+import unittest
+
+import check_formalization as gate
+
+
+class TransferGateTests(unittest.TestCase):
+    def test_scope(self):
+        roots = gate.transfer_targets()
+        self.assertEqual(len(roots), len(set(roots)))
+        self.assertTrue({
+            "LogicUnity.CrossRepo.SignedCoreTransfer",
+            "LogicUnity.CrossRepo.NestedCore",
+            "LogicUnity.CrossRepo.NestedOperation",
+            "LogicUnity.CrossRepo.HigherBracketClosure",
+            "LogicUnity.CrossRepo.TripleOmegaSuccessorLowerBand",
+            "LogicUnity.Lanes.AstraA6.PacketReturnInvariant",
+            "LogicUnity.Lanes.AstraC4.ResidualStructure",
+        }.issubset(roots))
+        for module in roots:
+            self.assertTrue(gate.local_source(module).is_file(), module)
+
+    def test_import_boundary(self):
+        self.assertIn("Proofs.N61.CoreExtraction", gate.overlay_modules())
+        with self.assertRaisesRegex(RuntimeError, "Unconfigured external import"):
+            gate.import_plan(["Proofs.N61.CoreExtraction"])
+        with self.assertRaisesRegex(RuntimeError, "Unconfigured external import"):
+            gate.import_plan(["Proofs.N61.Unpinned"], transfer=True)

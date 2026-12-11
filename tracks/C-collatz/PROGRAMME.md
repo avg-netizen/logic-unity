@@ -448,3 +448,14 @@ leading thresholds. These are conjunction cutoffs, with both mask counts
 required. Closing rewrite balances for the three ordered pair patterns
 and four singleton patterns remain open, as does the extra-right-pad
 offset refinement for `NPNP`. [C-R40](notes/C-R40.md)
+
+## 2026-12-11 — Constraints on the singleton residual
+
+[C-R84](notes/C-R84.md) isolates a direct support cover from the
+unique unequal binary coordinate to a matching one. If all such
+receivers have positive common binary and middle-trit diagonals, each
+must have binary scale at least that of the larger unequal digit.
+Test equality and zero diagonals separately. The first case forces
+the corresponding digit entry on the cover to vanish. The second
+case evades the positive bound. The general strictness question in
+real dimension four remains open.

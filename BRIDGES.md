@@ -803,3 +803,14 @@ right difference removes the homogeneous coordinate, while suffix
 differences already have that coordinate zero. This converts the leading
 mixed bounds into full affine coefficient bounds and constrains the
 offsets used in the marked rewrite models. [C-R40](tracks/C-collatz/notes/C-R40.md)
+
+## 2026-12-11 — Qi fundamental steps and the Lineages II-6 signed core
+
+[A-R213](tracks/A-reflection-algebra/notes/A-R213.md) computes the
+ordinary row-one minimum for a literal fundamental child. The last
+block changes power and gets coefficient ω. [A-R212](tracks/A-reflection-algebra/notes/A-R212.md)
+transfers the necessary reach and forces the limit using one addition
+equation. This yields cofinally many actual signed-core members below
+SVO. The argument needs a positive lower bound for every copied
+endpoint. A translation giving only a supremum identity would leave
+that step unproved.

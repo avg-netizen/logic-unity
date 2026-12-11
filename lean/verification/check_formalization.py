@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from functools import cache
 import hashlib
 import json
 import os
@@ -18,16 +19,25 @@ import re
 import subprocess
 import tomllib
 
+import prepare_lineages_overlay as overlay
+
 
 PROJECT = Path(__file__).resolve().parent
 SOURCE = PROJECT.parent
 UPSTREAM_MODULES = ("OriginalProblems.Patterns", "Proofs.N27.Presents")
+TRANSFER_AUDIT = "transfer/AxiomAudit.lean"
+
+
+@cache
+def overlay_modules() -> dict[str, dict]:
+    entries = json.loads(overlay.MANIFEST.read_text())["files"]
+    return {".".join(Path(e["path"]).with_suffix("").parts[1:]): e for e in entries}
 
 
 def local_source(module: str) -> Path:
     if module.startswith("LogicUnity."):
         return SOURCE.joinpath(*module.split(".")).with_suffix(".lean")
-    if module in UPSTREAM_MODULES:
+    if module in UPSTREAM_MODULES or module in overlay_modules():
         return PROJECT.joinpath("upstream", *module.split(".")).with_suffix(".lean")
     raise RuntimeError(f"Unconfigured local module: {module}")
 
@@ -90,7 +100,8 @@ def without_comments_and_strings(source: str) -> str:
     return "".join(out)
 
 
-def import_plan(targets: list[str]) -> tuple[list[str], list[str]]:
+def import_plan(targets: list[str], *, transfer: bool = False) -> tuple[list[str], list[str]]:
+    upstream = overlay_modules() if transfer else UPSTREAM_MODULES
     ordered: list[str] = []
     seen: set[str] = set()
     active: set[str] = set()
@@ -101,7 +112,7 @@ def import_plan(targets: list[str]) -> tuple[list[str], list[str]]:
             return
         if module in active:
             raise RuntimeError(f"Import cycle at {module}")
-        if not module.startswith("LogicUnity.") and module not in UPSTREAM_MODULES:
+        if not module.startswith("LogicUnity.") and module not in upstream:
             if not module.startswith("Mathlib."):
                 raise RuntimeError(f"Unconfigured external import: {module}")
             external.add(module)
@@ -122,11 +133,21 @@ def import_plan(targets: list[str]) -> tuple[list[str], list[str]]:
     return ordered, sorted(external)
 
 
+def transfer_targets() -> list[str]:
+    source = without_comments_and_strings((PROJECT / TRANSFER_AUDIT).read_text())
+    targets = re.findall(r"^import (LogicUnity[.][.\w]+)$", source, re.M)
+    if not targets:
+        raise RuntimeError("Empty transfer audit")
+    return targets
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", action="store_true", help="fetch the exact public import cache first")
     parser.add_argument("--plan", action="store_true", help="print the import plan without compiling")
     parser.add_argument("--receipt", type=Path, help="write a successful build and axiom-audit receipt")
+    parser.add_argument("--transfer", action="store_true",
+                        help="verify the cross-repository round with the pinned Lineages overlay")
     args = parser.parse_args()
     upstream_sources = verify_upstream_sources()
     config = tomllib.loads((PROJECT / "lakefile.toml").read_text())
@@ -142,7 +163,16 @@ def main() -> None:
     if manifest_mathlib != main_mathlib:
         raise RuntimeError("The verification manifest does not match the pinned mathlib revision")
     targets = config["defaultTargets"]
-    modules, external = import_plan(targets)
+    audit_file = "AxiomAudit.lean"
+    extra_files = []
+    if args.transfer:
+        audit_file = TRANSFER_AUDIT
+        commit, count, _ = overlay.prepare(PROJECT / "upstream", None)
+        extra_files = ["prepare_lineages_overlay.py", "upstream/lineages-overlay.json"]
+        upstream_sources = [{"commit": commit, "verified_files": count,
+                             "manifest": "upstream/lineages-overlay.json"}]
+        targets = transfer_targets()
+    modules, external = import_plan(targets, transfer=args.transfer)
     if args.plan:
         print(json.dumps({"targets": targets, "local_modules": modules, "mathlib_imports": external}, indent=2))
         return
@@ -161,10 +191,34 @@ def main() -> None:
     print(version, flush=True)
     if args.cache:
         run("lake", "exe", "cache", "get", *external)
-    for index, module in enumerate(modules, 1):
-        print(f"[{index}/{len(modules)}] {module}", flush=True)
-        run("lake", "--quiet", "build", module)
-    audit = run("lake", "env", "lean", "AxiomAudit.lean", capture=True)
+    # Lake can check cached targets together without starting any compiler.
+    # Split a stale group in dependency order down to single-module builds.
+    def build_serial(batch: list[str]) -> None:
+        if len(batch) == 1:
+            print("Building", batch[0], flush=True)
+            run("lake", "--quiet", "build", "+" + batch[0])
+            return
+        probe = subprocess.run(["lake", "--quiet", "--no-build", "build",
+                                *("+" + m for m in batch)], cwd=PROJECT, env=env,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if probe.returncode:
+            mid = len(batch) // 2
+            build_serial(batch[:mid])
+            build_serial(batch[mid:])
+        else:
+            print(f"Lake verified {len(batch)} cached targets through {batch[-1]}", flush=True)
+
+    if args.transfer:
+        build_serial(modules)
+    else:
+        for index, module in enumerate(modules, 1):
+            print(f"[{index}/{len(modules)}] {module}", flush=True)
+            run("lake", "--quiet", "build", module)
+    try:
+        audit = run("lake", "env", "lean", audit_file, capture=True)
+    except subprocess.CalledProcessError as error:
+        print(error.stdout, error.stderr, flush=True)
+        raise
     print(audit.stdout, end="", flush=True)
     if audit.stderr:
         print(audit.stderr, end="", flush=True)
@@ -176,7 +230,7 @@ def main() -> None:
         for module in modules:
             path = local_source(module)
             sources[str(path.relative_to(SOURCE))] = hashlib.sha256(path.read_bytes()).hexdigest()
-        for name in ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "AxiomAudit.lean", "check_formalization.py", "upstream/sources.json"]:
+        for name in ["lean-toolchain", "lakefile.toml", "lake-manifest.json", audit_file, "check_formalization.py", "upstream/sources.json", *extra_files]:
             path = PROJECT / name
             sources[str(path.relative_to(SOURCE))] = hashlib.sha256(path.read_bytes()).hexdigest()
         receipt = {

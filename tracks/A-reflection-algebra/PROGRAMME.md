@@ -336,3 +336,18 @@ ceilings and the exact terminal rows of endpoints, positive high nodes,
 and finite tops. The signed attainment theorem still uses the explicit
 reach laws. Original-presentation positive attainment, least-base
 calibration, and full BO and `p_init` rank existence remain open.
+
+## 2026-12-11 — After the first limit coefficient
+
+[A-R212](notes/A-R212.md) and [A-R213](notes/A-R213.md) settle the
+earlier finite nested attainment and least-base questions. They give
+a cofinal family below SVO in the II-6 core. The next test is a
+nonempty lower tail at a second open coefficient. Calculate the raw
+child, then seek a finite certificate forcing its reflected endpoint.
+
+For IV-6, [A-R214](notes/A-R214.md) isolates a fixed blocked stage.
+Formalize the local cap realization for zero crossings and try moving
+one crossing source together with the current atom. For BO,
+[A-R215](notes/A-R215.md) removes the final pure run. A rank
+argument must now handle the archived tape and nonminimal gap-three
+branches. Full BO and original `p_init` rank existence remain open.
