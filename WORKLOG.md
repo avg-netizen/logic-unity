@@ -1833,11 +1833,11 @@ hash-matched modules from Lineages at
   [completion exits](tracks/A-reflection-algebra/notes/A-R198.md).
 - **Initial pattern.** All positive fundamental children are
   checked through the move-810 one-entry completion and the
-  move-906 fixed archive. Separately, compressed reference replay
+  move-967 completed archive. Separately, compressed reference replay
   crossed the 27,059-row fill in the second child; that numerical
   run does not establish a kernel rank.
   [Move 810](tracks/A-reflection-algebra/notes/A-R191.md);
-  [move 958](tracks/A-reflection-algebra/notes/A-R210.md);
+  [the move-967 endpoint](tracks/A-reflection-algebra/notes/A-R211.md);
   [nine local post-completion moves](tracks/A-reflection-algebra/notes/A-R209.md).
 - **Ordered dimension-four Collatz.** The kernel excludes the
   actual finite f-zero middle in both end-pair orders and the
