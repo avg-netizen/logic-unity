@@ -1,4 +1,5 @@
 import LogicUnity.Lanes.AstraC3.RankBound
+import LogicUnity.Lanes.AstraC3.MarkedCuts
 
 namespace LogicUnity.Lanes.AstraC3
 open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 Matrix
@@ -223,23 +224,41 @@ private def pos22 : Rule → ℕ
   | .l2 => 0
 private theorem mem22 (r : Rule) : (r,pos22 r) ∈ path22 := by cases r <;> decide
 
+theorem observable_cuts_d0 {d : ℕ} (I : MatrixInterp (d+1)) (hw : I.WeaklyOrients)
+    (h00 : ∀ s, 1 ≤ I.mat s 0 0) {r} (hs : I.StrictlyOrients r) :
+    Nonempty (AstraC4.ObservableCutData I .d0) := by
+  refine ⟨⟨p, x, y, ?_, ?_, ?_, ?_⟩⟩
+  · intro i
+    refine ⟨(p i).tail, ?_, ?_⟩
+    · fin_cases i <;> simp [p, IsDigit]
+    · fin_cases i <;> rfl
+  · intro i
+    refine ⟨(x i).dropLast, ?_, ?_⟩
+    · fin_cases i <;> simp [x, IsDigit]
+    · fin_cases i <;> rfl
+  · intro i
+    refine ⟨(y i).dropLast, ?_, ?_⟩
+    · fin_cases i <;> simp [y, IsDigit]
+    · fin_cases i <;> rfl
+  · intro i j
+    change if i=j then 0 < I.eval (word i (x j)) 0 (Fin.last (d+1)) - I.eval (word i (y j)) 0 (Fin.last (d+1))
+      else I.eval (word i (x j)) 0 (Fin.last (d+1)) - I.eval (word i (y j)) 0 (Fin.last (d+1)) ≤ 0
+    fin_cases i <;> fin_cases j
+    · exact sub_pos.mpr (lt_of_not_ge fun hn => no_strict_of_cert I hw h00 path00 _ _ run00 pos00 mem00 hn r hs)
+    · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run01) 0 (Fin.last (d+1)))
+    · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run02) 0 (Fin.last (d+1)))
+    · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run10) 0 (Fin.last (d+1)))
+    · exact sub_pos.mpr (lt_of_not_ge fun hn => no_strict_of_cert I hw h00 path11 _ _ run11 pos11 mem11 hn r hs)
+    · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run12) 0 (Fin.last (d+1)))
+    · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run20) 0 (Fin.last (d+1)))
+    · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run21) 0 (Fin.last (d+1)))
+    · exact sub_pos.mpr (lt_of_not_ge fun hn => no_strict_of_cert I hw h00 path22 _ _ run22 pos22 mem22 hn r hs)
+
 theorem rank_three_d0 (I : MatrixInterp 4) (hw : I.WeaklyOrients)
     (h00 : ∀ s, 1 ≤ I.mat s 0 0) {r} (hs : I.StrictlyOrients r) :
     3 ≤ (leading I .d0).rank := by
-  apply rank_from_three_cuts I h00 .d0 p x y
-  intro i j
-  change if i=j then 0 < I.eval (word i (x j)) 0 4 - I.eval (word i (y j)) 0 4
-    else I.eval (word i (x j)) 0 4 - I.eval (word i (y j)) 0 4 ≤ 0
-  fin_cases i <;> fin_cases j
-  · exact sub_pos.mpr (lt_of_not_ge fun hn => no_strict_of_cert I hw h00 path00 _ _ run00 pos00 mem00 hn r hs)
-  · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run01) 0 4)
-  · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run02) 0 4)
-  · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run10) 0 4)
-  · exact sub_pos.mpr (lt_of_not_ge fun hn => no_strict_of_cert I hw h00 path11 _ _ run11 pos11 mem11 hn r hs)
-  · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run12) 0 4)
-  · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run20) 0 4)
-  · exact sub_nonpos.mpr (I.rewrites_matGE hw (runDerivation_sound _ _ _ run21) 0 4)
-  · exact sub_pos.mpr (lt_of_not_ge fun hn => no_strict_of_cert I hw h00 path22 _ _ run22 pos22 mem22 hn r hs)
+  obtain ⟨cuts⟩ := observable_cuts_d0 I hw h00 hs
+  exact rank_from_three_cuts I h00 .d0 cuts.p cuts.x cuts.y cuts.sep
 
 end LogicUnity.Lanes.AstraC3
 

@@ -2,6 +2,8 @@ import LogicUnity.Lanes.AstraA6.FirstLimitStable
 import LogicUnity.Lanes.AstraA6.FirstLimitTrace
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
+import LogicUnity.Lanes.AstraC4.ObservableKernelLine
+import LogicUnity.Lanes.AstraC4.ObservableUnaugmented
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -81,6 +83,19 @@ example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
     (leading I .t).mulVecLin.range = (leading I .f).mulVecLin.range :=
   (strict_exact_common_binary_image I h00 hw hs rel).2.1
 
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    (hw : I.WeaklyOrients) {r} (hs : I.StrictlyOrients r) (rel : ExactLeading I) :
+    observableReach I (firstCoordinateSeed 3) = ⊤ ∧ observableInvisible I (firstCoordinateSeed 3) = ⊥ :=
+  strict_exact_full_observability I hw h00 hs rel
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    (hw : I.WeaklyOrients) {r} (hs : I.StrictlyOrients r) (rel : ExactLeading I)
+    (hl0 : r ≠ .l0) (hl1 : r ≠ .l1) (hl2 : r ≠ .l2) :
+    observableReach I 0 = ⊤ ∧ observableInvisible I 0 = ⊥ :=
+  strict_exact_full_unaugmented_observability I hw h00 hs rel hl0 hl1 hl2
+
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
 
@@ -117,6 +132,23 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.radix_kernel_action_nonzero,
     `LogicUnity.Lanes.AstraC4.radix_common_binary_image,
     `LogicUnity.Lanes.AstraC4.strict_exact_common_binary_image,
+    `LogicUnity.Lanes.AstraC3.observable_cuts_f,
+    `LogicUnity.Lanes.AstraC3.observable_cuts_t,
+    `LogicUnity.Lanes.AstraC3.observable_cuts_d0,
+    `LogicUnity.Lanes.AstraC3.observable_cuts_d1,
+    `LogicUnity.Lanes.AstraC3.observable_cuts_d2,
+    `LogicUnity.Lanes.AstraC4.observable_cut_data,
+    `LogicUnity.Lanes.AstraC4.observableAction_class,
+    `LogicUnity.Lanes.AstraC4.observableFunctional_class,
+    `LogicUnity.Lanes.AstraC4.rank_from_factored_three_cuts,
+    `LogicUnity.Lanes.AstraC4.observable_digit_rank,
+    `LogicUnity.Lanes.AstraC4.radix_prefix_balance,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_observable_prefixes,
+    `LogicUnity.Lanes.AstraC4.strict_exact_observable_dimension,
+    `LogicUnity.Lanes.AstraC4.strict_exact_full_observability,
+    `LogicUnity.Lanes.AstraC4.strict_exact_unaugmented_observable_dimension,
+    `LogicUnity.Lanes.AstraC4.strict_exact_full_unaugmented_observability,
+    `LogicUnity.Lanes.AstraC4.no_nonnegative_invariant_ternary_kernel,
     `LogicUnity.Lanes.AstraC4.marked_row_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_no_strict,

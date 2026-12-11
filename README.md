@@ -26,6 +26,7 @@ revision. Their exact coverage and reproducible build command are in
 | [A-R49 / A-R52](tracks/A-reflection-algebra/notes/A-R52.md) | Every positive `paired n` reaches the original `OpusA6.L n` in `3*n+4` transient moves. The BO rank exists exactly when ranks exist on an unbounded subfamily of these first limits. It is their supremum and has cofinality ω. |
 | C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
 | C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
+| [C-R23 / C-R27](tracks/C-collatz/notes/C-R27.md) | Exact-leading strictness requires at least four observable dimensions. A strict digit or right-marker rule forces the same bound using suffix differences alone. In dimension four the corresponding reachability and observability are full. A common invariant ternary-kernel line with nontrivial binary-zero action must have mixed-sign generators. |
 | C-R24 | The difference-space recurrence and dimension bound over arbitrary fields; the exact `MatrixInterp.coef` adapter; finite marked degree iff degree at most the affine dimension; strict dimension four forces infinite marked bit degree. |
 | [C-R25 / C-R26](tracks/C-collatz/notes/C-R26.md) | Strict real dimension-four exact-leading interpretations require a common invariant hyperplane `im F = im T` with both binary blocks onto it, `rank(FB) = rank(TB) = 2`, and `rank(T²) = 3`. |
 
@@ -36,12 +37,13 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 156 local modules and 242 audited theorems.
+covers 166 local modules and 314 audited theorems.
 
 The ordinal calibrations in A-R46–A-R48/A-R50, the stronger BO lower bound
-in A-R51, the observable quotient in C-R23, and the ternary restriction and
-general-field results in C-R25 retain their hand-proof grades. The full BO
-and original `p_init` rank problems and general real dimension four remain open.
+in A-R51, the finite description of the quotient in C-R23, and the ternary
+restriction and general-field results in C-R25 retain their hand-proof grades.
+The full BO and original `p_init` rank problems and general real dimension
+four remain open.
 
 ## Structural results — 2026-12-10
 

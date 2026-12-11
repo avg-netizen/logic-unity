@@ -34,7 +34,7 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 156 local modules and audited 242 theorems.
+The aggregate run passed all 166 local modules and audited 314 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
 The main `LogicUnity.lean` root imports the new results as well; this isolated
@@ -49,12 +49,12 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | A-R49 / A-R52 | For every positive `n`, `paired n` reaches the original `OpusA6.L n` in `3*n+4` transient moves. The first limits have the stated quadratic length, terminal pair, literal limit case, and completion stability. The BO rank reduction, supremum, and cofinality ω have no transient-trace premise. | Rank existence below the first limits remains open. |
 | C-R21 | Real dimension-four mixed-rank equality under the six radix equations and corank-one/stable-square hypotheses; both mixed ranks are two under strict exact-leading orientation. | The arbitrary-field, arbitrary-finite-dimension version. |
 | C-R22 | The marked-row condition implies `BitDegree I 1`; weak orientation with diagonal digit leading blocks forces that condition; standard first-entry bounds exclude every strict rule, in every dimension. | The separate Cayley–Hamilton reduction of the all-powers marked-row condition to finitely many powers. |
+| C-R23 / C-R27 | Four-dimensional lower bounds for the augmented observable quotient and, for strict digit or right-marker rules, the unaugmented quotient. Full reachability and observability in ambient dimension four. A common invariant ternary-kernel line with nontrivial binary-zero action excludes same-sign generators. | The exact bounded-word description of the finite reachability and observability test. |
 | C-R24 | The difference-space recurrence and dimension stabilization; every finite degree is bounded by one less than the state dimension; exact agreement with `MatrixInterp.coef`; finite bit degree excludes strictness in affine dimension at most four. | The finite-power cutoff, bounded-word basis and implementation-correctness proof for the rational decision algorithm; formal verification of its explicit weak countermodel. |
 | C-R25 / C-R26 | Exclusion of `A(ker F)=0`, common invariant binary image, mixed ranks and rank stability of T in the real dimension-four exact-leading residual. | The common ternary kernel and image within `im F`, and the arbitrary-field and dimension version. |
 
-The ordinal calibrations in A-R46–A-R48/A-R50, the stronger BO rank bound
-in A-R51, and the observable-quotient result in C-R23 retain their
-hand-proof grades.
+The ordinal calibrations in A-R46–A-R48/A-R50 and the stronger BO rank
+bound in A-R51 retain their hand-proof grades.
 
 The full `p_BO` and original `p_init` rank problems and the general real
 dimension-four strict-interpretation problem remain open.

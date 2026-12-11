@@ -1512,3 +1512,19 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 156 local modules and audited 242 theorems using
   only standard axioms. The [receipt](lean/verification/results/formalization.json)
   records all source hashes.
+
+## 2026-12-10 — Codex round X0002-d682e544
+
+- **C.** [C-R27](tracks/C-collatz/notes/C-R27.md) proves the C-R23 observable
+  dimension bound in Lean. Astra exposed the digit-only contexts and signed
+  gaps of the five inherited cut certificates. The Sol lanes checked the
+  factored three-cut rank bound, the four-prefix balance, and the positive
+  suffix difference for strict digit and right-marker rules. Codex integrated
+  the quotient action, scalar fidelity, and dimension-four consequences.
+- The left-marker comparison also excludes a same-sign generator on an
+  invariant ternary-kernel line with nontrivial binary-zero action. The
+  common ternary kernel in C-R25 §4 retains its hand-proof grade. The
+  general dimension-four exclusion remains open.
+- The serial gate built 166 local modules and audited 314 theorems using
+  only standard axioms. The [receipt](lean/verification/results/formalization.json)
+  records the source hashes.

@@ -1816,3 +1816,19 @@ under F and T. The strict real dimension-four case remains open.
   ranks, and rank stability of T over the reals in dimension four. The
   common ternary kernel and image theorem and the all-field result retain
   their hand-proof grades.
+
+## Lean update X0002-d682e544
+
+- **LU-C-T41 / [C-R27](tracks/C-collatz/notes/C-R27.md).**
+  `strict_exact_observable_dimension` checks the four-dimensional lower bound
+  for the observable quotient in every positive ambient dimension. A strict
+  digit or right-marker rule gives the unaugmented bound through
+  `strict_exact_unaugmented_observable_dimension`. Both reachability and
+  observability are full in dimension four. The bounded-word description
+  of the quotient in C-R23 remains hand-proved.
+- **LU-C-T44** — CONSTRAINT, KERNEL-CHECKED ([C-R27](tracks/C-collatz/notes/C-R27.md)).
+  In a strict exact-leading real dimension-four interpretation, a common
+  digit-invariant line killed by the ternary-one block must have mixed-sign
+  generators if the binary-zero block acts nontrivially there. This applies
+  to the common ternary kernel on the binary image described by the hand
+  proof of C-R25 §4.

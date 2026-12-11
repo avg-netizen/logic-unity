@@ -671,3 +671,9 @@ is a checked constraint on strict real dimension-four exact-leading
 interpretations. A scalar contradiction still has to account for the two
 markers and affine columns. See [A-R52](tracks/A-reflection-algebra/notes/A-R52.md)
 and [C-R26](tracks/C-collatz/notes/C-R26.md).
+
+[C-R27](tracks/C-collatz/notes/C-R27.md) checks that the marked scalar
+comparisons pass through the reachable and observable quotient. In a strict
+dimension-four candidate no direction can be lost from this quotient. For a
+strict digit or right-marker rule, a positive marked suffix difference
+supplies the seed for this conclusion.
