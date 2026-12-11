@@ -10,6 +10,8 @@ import LogicUnity.Lanes.AstraA6.CanonicalNestedEdges
 import LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment
 import LogicUnity.Lanes.AstraA6.FirstChildNormalForm
 import LogicUnity.Lanes.AstraA6.OwnerWindowDescent
+import LogicUnity.Lanes.AstraA6.OwnerEscapeActual
+import LogicUnity.Lanes.AstraA6.InitChildCompletion
 import LogicUnity.Lanes.AstraC4.RegularMiddleExclusion
 import LogicUnity.Lanes.AstraC4.MiddleDeterminantExclusion
 import LogicUnity.Lanes.AstraC4.ActualPairPosition

@@ -11,6 +11,8 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment",
   "LogicUnity.Lanes.AstraA6.FirstChildNormalForm",
   "LogicUnity.Lanes.AstraA6.OwnerWindowDescent",
+  "LogicUnity.Lanes.AstraA6.OwnerEscapeActual",
+  "LogicUnity.Lanes.AstraA6.InitChildCompletion",
   "LogicUnity.Lanes.AstraC4.RegularMiddleExclusion",
   "LogicUnity.Lanes.AstraC4.MiddleDeterminantExclusion",
   "LogicUnity.Lanes.AstraC4.ActualPairPosition",
