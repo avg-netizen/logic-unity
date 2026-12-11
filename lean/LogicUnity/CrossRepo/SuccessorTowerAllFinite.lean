@@ -99,13 +99,13 @@ theorem held_single_lower_diagonal (hR : presents (·≤1) true R)
   have Q := (rangeHierarchy_stages S hf.normal hf.positive a).1
   exact le_antisymm ((Q.monotone (show (0:O) ≤ k from zero_le)).trans_eq E) N.strictMono.le_apply
 
-private theorem anchorCountCarry_eps_of_base {f : O→O} (hf : EpsilonBase f)
+theorem anchorCountCarry_eps_of_base {f : O→O} (hf : EpsilonBase f)
     (fe : ∀ k,(ω:O)^(f k)=f k) (i : O) :
     (ω:O)^(anchorCountCarry f i)=anchorCountCarry f i := by
   have F := anchorCountCarry_diagonal.2 hf.normal hf.positive i
   simpa only [F] using fe (anchorCountCarry f i)
 
-private theorem anchorCountCarry_base_of_base {f : O→O} (hf : EpsilonBase f)
+theorem anchorCountCarry_base_of_base {f : O→O} (hf : EpsilonBase f)
     (fe : ∀ k,(ω:O)^(f k)=f k) : EpsilonBase (anchorCountCarry f) :=
   ⟨isNormal_deriv _,epsilon_pos (anchorCountCarry_eps_of_base hf fe 0),
     fun a h=>h ▸ anchorCountCarry_eps_of_base hf fe a⟩
