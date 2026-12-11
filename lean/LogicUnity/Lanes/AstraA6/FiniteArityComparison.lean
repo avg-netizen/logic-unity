@@ -126,6 +126,20 @@ finite-arity diagonal derivative `Δ_(d+1)`. -/
 theorem deriv_Sd (d : ℕ) {f : O → O} (hf : EpsilonBase f) :
     deriv (Sd d f) = higherDerivative d f := (Sd_compares d hf).2
 
+/-- Every ordinal stage preserves a normal positive epsilon base,
+without requiring a separate raw-action calibration. -/
+theorem epsilonBase_Lv (d : ℕ) {f : O→O} (hf : EpsilonBase f) (a : O) :
+    EpsilonBase (Lv (Sd d) f a) := (compare_stages (Sd_compares d) hf a).1
+
+/-- One transformer step's fixed points already fix its input base. -/
+theorem Sd_fixed_implies_base_fixed (d : ℕ) {f : O→O} (hf : EpsilonBase f)
+    {a : O} (fix : Sd d f a=a) : f a=a := by
+  have M := (Sd_compares d hf).1.normal
+  have h := (mem_range_deriv M).mpr fix
+  rw [deriv_Sd d hf] at h
+  obtain ⟨i,rfl⟩ := h
+  exact (higherDerivative_step d).fixes hf.normal hf.positive i
+
 /-- A-R47 (7), successor clause. -/
 theorem deriv_Lv_succ (d : ℕ) {f : O → O} (hf : EpsilonBase f) (a : O) :
     deriv (Lv (Sd d) f (a+1)) = rangeHierarchy (higherDerivative d) f (a+1) := by

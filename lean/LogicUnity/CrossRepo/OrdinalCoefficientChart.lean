@@ -106,8 +106,10 @@ theorem coefficientTest_succ (S : (O→O)→(O→O)) (f : O→O) (q a : O) :
 
 /-- A parametric carry step and a first boundary are enough to
 identify every ordinal coefficient of a strictly continuous chart. -/
-theorem ordinal_coefficient_chart (hR : presents (· ≤ 1) true R)
-    {S T : (O→O)→(O→O)} {f g : O→O} (G : Good S T) (cal : Calibrates f g)
+theorem ordinal_coefficient_chart_schema (hR : presents (· ≤ 1) true R)
+    {S : (O→O)→(O→O)} {f : O→O}
+    (stageNormal : ∀ c, IsNormal (Lv S f c))
+    (stepFix : ∀ j a, S (Lv S f j) a=a → Lv S f j a=a)
     {floor : O} {Y : O→O→O}
     (normal : ∀ {a : O}, (ω : O)^a=a → IsNormal (fun c=>Y c a))
     (low : ∀ {a : O}, (ω : O)^a=a → floor<a → ∀ {c : O}, 0<c → a≤Y c a)
@@ -134,7 +136,10 @@ theorem ordinal_coefficient_chart (hR : presents (· ≤ 1) true R)
         exact seed ea fa
       · have qp := pos_of_ne_zero qz
         exact step qp (fun {b} eb fb qb=>ih q (Order.lt_succ q) qp b eb fb qb.le) ea fa qa
-    · rw [coefficientTest,if_pos lim,range_Lv_limit G cal lim]
+    · have rangeLimit : a∈Set.range (Lv S f c) ↔ ∀ j<c, Lv S f j a=a := by
+        rw [Lv_limit _ _ lim,mem_range_derivFamily (fun j : Set.Iio c=>stageNormal j.1)]
+        exact Subtype.forall
+      rw [coefficientTest,if_pos lim,rangeLimit]
       let M := normal ea
       constructor
       · intro reach j jc
@@ -142,8 +147,8 @@ theorem ordinal_coefficient_chart (hR : presents (· ≤ 1) true R)
         have reachJ := rowOne_between hR le_rfl (low ea fa (zero_le.trans_lt (Order.lt_succ j))) (M.monotone js.le) reach
         have E := (ih (Order.succ j) js (zero_le.trans_lt (Order.lt_succ j)) a ea fa
           (js.le.trans ca)).mp reachJ
-        rw [coefficientTest,if_neg (coeff_not_limit_succ j)] at E
-        exact (calibrationG G cal (Order.succ j)).2.2 a E j (Order.lt_succ j).le
+        rw [Order.succ_eq_add_one,coefficientTest_succ] at E
+        exact stepFix j a E
       · intro fixed
         have lm := M.map_isSuccLimit lim
         have strict := (low ea fa zero_lt_one).trans_lt (M.strictMono (Ordinal.one_lt_of_isSuccLimit lim))
@@ -161,6 +166,28 @@ theorem ordinal_coefficient_chart (hR : presents (· ≤ 1) true R)
           · rw [coefficientTest,if_neg tl]
             exact fixed t tc)
         exact rowOne_between hR le_rfl ab (bq.le.trans (M.monotone (le_max_right _ _))) r
+
+/-- A parametric carry step and a first boundary are enough to
+identify every ordinal coefficient of a strictly continuous chart. -/
+theorem ordinal_coefficient_chart (hR : presents (· ≤ 1) true R)
+    {S T : (O→O)→(O→O)} {f g : O→O} (G : Good S T) (cal : Calibrates f g)
+    {floor : O} {Y : O→O→O}
+    (normal : ∀ {a : O}, (ω : O)^a=a → IsNormal (fun c=>Y c a))
+    (low : ∀ {a : O}, (ω : O)^a=a → floor<a → ∀ {c : O}, 0<c → a≤Y c a)
+    (seed : ∀ {a : O}, (ω : O)^a=a → floor<a →
+      (R 1 a (Y 1 a) ↔ S f a=a))
+    (step : ∀ {c : O}, 0<c →
+      (∀ {a : O}, (ω : O)^a=a → floor<a → c<a →
+        (R 1 a (Y c a) ↔ coefficientTest S f c a)) →
+      ∀ {a : O}, (ω : O)^a=a → floor<a → c<a →
+        (R 1 a (Y (c+1) a) ↔ S (Lv S f c) a=a)) :
+    ∀ c : O, 0<c → ∀ a : O, (ω : O)^a=a → floor<a → c≤a →
+      (R 1 a (Y c a) ↔ coefficientTest S f c a) := by
+  apply ordinal_coefficient_chart_schema hR (fun c=>(calibrationG G cal c).1.normal) ?_
+    normal low seed step
+  intro j a h
+  have E : Lv S f (j+1) a=a := (Lv_succ S f j).symm ▸ h
+  exact (calibrationG G cal (j+1)).2.2 a E j le_self_add
 
 end LogicUnity.CrossRepo
 
