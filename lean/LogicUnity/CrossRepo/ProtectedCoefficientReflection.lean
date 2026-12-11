@@ -20,15 +20,22 @@ theorem protectedCoeffTop_lower {a c : O} (ea : (ω : O)^a=a) (hc : 1<c)
   ((epsilon_lt_nestedPower ea d).le.trans (le_self_add.trans (nested_grown_coeff_lower ea hc d))).trans
     (le_self_add.trans le_self_add)
 
+theorem protectedCoeffTop_lower_pos {a c : O} (ea : (ω : O)^a=a) (cp : 0<c)
+    (d : ℕ) (V : O→O) (buf : O) : a ≤ protectedCoeffTop d c V buf a := by
+  have B := mul_le_mul_right (Order.one_le_iff_pos.mpr cp) (nestedPower a d)
+  rw [mul_one] at B
+  exact (epsilon_lt_nestedPower ea d).le.trans (B.trans (le_self_add.trans le_self_add))
+
 /-- A protected coefficient needs a growth-marker buffer only if its
 lower tail has not already left enough room. The copy transports the
 entire finite canonical partner diagram and bounds the new terms
 without requiring the image of a power to be a power. -/
-theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
+theorem protected_coefficient_succ_of_room (hR : presents (· ≤ 1) true R)
     {d : ℕ} {floor : O} {V : O→O} (P : ProtectedPowerTail R d floor V)
-    {c buf : O} (hc : 1<c) (bufC : buf≤c)
+    {c buf : O} (cp : 0<c) (bufC : buf≤c)
     (room : ∀ {a : O}, (ω : O)^a=a → max c floor<a → scaleTail c≤V a+buf)
-    {a r : O} (ea : (ω : O)^a=a) (fa : max c floor<a) (ra : r<a) :
+    {a r : O} (ea : (ω : O)^a=a) (fa : max c floor<a) (ra : r<a)
+    (endpoint : nestedPower a d+a≤protectedCoeffTop d c V buf a) :
     R 1 a (protectedCoeffTop d c V buf a+(r+1)) ↔
     ∀ p<a, ∃ e, p<e ∧ e<a ∧ max c floor<e ∧ r<e ∧ (ω : O)^e=e ∧
       R 1 e (protectedCoeffTop d c V buf e+r) := by
@@ -39,7 +46,7 @@ theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
   constructor
   · intro reach p pa
     obtain ⟨S,_,_,cs,capS,_,forceS⟩ := finite_protected_pure_scale_trace hR ea
-      (nestedExponent_lower d) (nestedExponent_inside hR a d) c (zero_lt_one.trans hc) ca
+      (nestedExponent_lower d) (nestedExponent_inside hR a d) c cp ca
     obtain ⟨T,ts,capT,forceT⟩ := P.trace ea ((le_max_right c floor).trans_lt fa)
     let b := nestedPower a d
     let z := b*c
@@ -51,8 +58,11 @@ theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
     have vz : z≤v := le_self_add
     have vt : v≤t := le_self_add
     have zt := vz.trans vt
-    have low : a≤t := (epsilon_lt_nestedPower ea d).le.trans
-      (le_self_add.trans ((nested_grown_coeff_lower ea hc d).trans zt))
+    have endBound : b+a≤t := endpoint.trans (by
+      change z+V a+buf≤z+V a+(buf+r)
+      rw [←add_assoc]
+      exact le_self_add)
+    have low : a≤t := (epsilon_lt_nestedPower ea d).le.trans (le_self_add.trans endBound)
     have boundS : z+scaleTail c≤t := by
       change z+scaleTail c≤z+V a+(buf+r)
       calc z+scaleTail c ≤ z+(V a+buf) := add_le_add_right (room ea fa) z
@@ -79,8 +89,8 @@ theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
           · have B := capS x hx
             rw [nestedPower_as_pure ea] at B
             exact B.trans boundS
-        · exact (capT x hx).le.trans (le_self_add.trans ((nested_grown_coeff_lower ea hc d).trans zt))
-      · exact (nestedCopyMarkers_le ea hx).trans ((nested_grown_coeff_lower ea hc d).trans zt)
+        · exact (capT x hx).le.trans (le_self_add.trans endBound)
+      · exact (nestedCopyMarkers_le ea hx).trans endBound
     obtain ⟨f,hf,fix,ord,row,add⟩ := ((rowOne_iff_finiteCopy hR le_rfl _ _).mp reach).2 F bound
     have f0 : (0:O)∈F := by simp [F]
     have faM : a∈F := by simp [F]
@@ -113,7 +123,6 @@ theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
           exact (lt_irrefl _ hl)
       · exact fun X hx Y hy Z hz h=>(add rfl X hx Y hy Z hz).mp h
       · exact fun j hj X hx Y hy h=>(row j hj X hx Y hy).mp h
-    have endBound : b+a≤t := (nested_grown_coeff_lower ea hc d).trans zt
     have orig := rowOne_between hR le_rfl ((epsilon_lt_nestedPower ea d).le.trans le_self_add)
       (endBound.trans ((bound t ft).le)) reach
     obtain ⟨ee,power⟩ := protected_nested_powers hR ea faM (zero_le.trans_lt pe) incM copy orig
@@ -132,11 +141,10 @@ theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
     have reachT := copy.row 1 le_rfl _ faM _ ft
       (rowOne_between hR le_rfl low (bound t ft).le reach)
     exact ⟨f a,pe,hf a faM,fe,re,ee,rowOne_between hR le_rfl
-      ((protectedCoeffTop_lower ee hc d V buf).trans le_self_add) image reachT⟩
+      ((protectedCoeffTop_lower_pos ee cp d V buf).trans le_self_add) image reachT⟩
   · intro cof
     let q := buf+r
-    obtain ⟨T,new,term⟩ := nested_coefficient_term d floor (fun a r=>V a+r) P.small P.term c
-      (zero_lt_one.trans hc)
+    obtain ⟨T,new,term⟩ := nested_coefficient_term d floor (fun a r=>V a+r) P.small P.term c cp
     have qa : q<a := small ea ca ra
     obtain ⟨tV,tE⟩ := term ea ca ((le_max_right c floor).trans_lt fa) qa
     have Eq (b : O) : nestedPower b d*c+(V b+q)=protectedCoeffTop d c V buf b+r := by
@@ -150,6 +158,21 @@ theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
     rw [tE,Eq a,Order.succ_eq_add_one] at H
     simpa only [add_assoc] using H
 
+/-- A coefficient greater than one automatically has room for the last
+canonical partner's endpoint. -/
+theorem protected_coefficient_succ (hR : presents (· ≤ 1) true R)
+    {d : ℕ} {floor : O} {V : O→O} (P : ProtectedPowerTail R d floor V)
+    {c buf : O} (hc : 1<c) (bufC : buf≤c)
+    (room : ∀ {a : O}, (ω : O)^a=a → max c floor<a → scaleTail c≤V a+buf)
+    {a r : O} (ea : (ω : O)^a=a) (fa : max c floor<a) (ra : r<a) :
+    R 1 a (protectedCoeffTop d c V buf a+(r+1)) ↔
+    ∀ p<a, ∃ e, p<e ∧ e<a ∧ max c floor<e ∧ r<e ∧ (ω : O)^e=e ∧
+      R 1 e (protectedCoeffTop d c V buf e+r) :=
+  protected_coefficient_succ_of_room hR P (zero_lt_one.trans hc) bufC room ea fa ra
+    ((nested_grown_coeff_lower ea hc d).trans (le_self_add.trans le_self_add))
+
 end LogicUnity.CrossRepo
 
 #print axioms LogicUnity.CrossRepo.protected_coefficient_succ
+
+#print axioms LogicUnity.CrossRepo.protected_coefficient_succ_of_room
