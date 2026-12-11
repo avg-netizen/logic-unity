@@ -158,9 +158,30 @@ theorem no_strict_of_persistent_qpn_single_singular_pair_regular_middle (I : Mat
   · exact no_strict_of_qpn_singular_pair_regular_middle I hw h00 pair mid last order matchLast
       z true (persistent_t_singular_end_pair_pads I hw h00 hs o pair hc hf ht persistent) r hs
 
+/-- The original binary-zero corank obstruction applies to any other
+singleton of the actual pair. It is not inferred for binary one. -/
+theorem singleton_binary_zero_regular_of_singular_pair (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a,1≤I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
+    (o x : Fin 4) (different : ¬InClass I x o)
+    (single : ∀ j, InClass I x j→j=x) (singular : (localDigit I o .f).det=0) :
+    leading I .f x x≠0 := by
+  intro Z
+  have zero : (localDigit I x .f).det=0 := by
+    apply Matrix.det_eq_zero_of_row_eq_zero x
+    intro j
+    by_cases eq : j=x
+    · subst j
+      simp only [localDigit,localBlock,show InClass I x x from ⟨returns_refl I x,returns_refl I x⟩,
+        true_and,if_true,Z]
+    · have no : ¬InClass I x j := fun H=>eq (single j H)
+      simp only [localDigit,localBlock,no,and_false,if_false,Matrix.one_apply_ne (Ne.symm eq)]
+  exact ((strict_distinct_components_f_regular_or I hw h00 hs x o different).resolve_left
+    (not_not_intro zero)) singular
+
 end LogicUnity.Lanes.AstraC4
 
 #print axioms LogicUnity.Lanes.AstraC4.persistent_f_singular_end_pair_pads
 #print axioms LogicUnity.Lanes.AstraC4.persistent_t_singular_end_pair_pads
 #print axioms LogicUnity.Lanes.AstraC4.no_strict_of_qpn_singular_pair_regular_middle
 #print axioms LogicUnity.Lanes.AstraC4.no_strict_of_persistent_qpn_single_singular_pair_regular_middle
+#print axioms LogicUnity.Lanes.AstraC4.singleton_binary_zero_regular_of_singular_pair
