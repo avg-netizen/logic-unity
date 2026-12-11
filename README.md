@@ -34,6 +34,7 @@ revision. Their exact coverage and reproducible build command are in
 | [C-R29](tracks/C-collatz/notes/C-R29.md) | Weakly orienting real dimension-four interpretations with the standard first-entry bounds and exact leading radix equations cannot orient any rule strictly. This includes strongly connected leading digit supports. |
 | [C-R30](tracks/C-collatz/notes/C-R30.md) | Any strict real dimension-four candidate has a component with nonzero words of arbitrarily high binary difference count. With a source singleton and one complementary three-state component, the ternary-one block of that component has rank two. |
 | [C-R31](tracks/C-collatz/notes/C-R31.md) | In a persistent two-state component with invertible binary digits, the three ternary digits coincide and have rank one. Their image and kernel are complementary lines. The binary digits agree on the image, and their difference has image equal to the kernel. |
+| [C-R32](tracks/C-collatz/notes/C-R32.md) | With a source singleton and a three-state component with invertible binary digits, strictness forces the common ternary kernel line to complement the image plane. The binaries disagree on the line, and every word with two differences annihilates the plane. |
 
 The inherited degree-four certificate is now assembled from smaller closed
 kernel checks with unchanged route data, weights and theorem statements. Its
@@ -42,7 +43,7 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 209 local modules and 574 audited theorems.
+covers 214 local modules and 588 audited theorems.
 
 The ordinal calibrations in A-R46–A-R48/A-R50,
 the finite description of the quotient in C-R23, and the general-field

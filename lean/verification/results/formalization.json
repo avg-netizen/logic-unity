@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-11T03:41:14.457976+00:00",
+  "checked_at_utc": "2026-12-11T03:57:58.195479+00:00",
   "lean_version": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
   "toolchain": "leanprover/lean4:v4.32.0-rc1",
   "mathlib_revision": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
@@ -18,12 +18,13 @@
     "LogicUnity.Lanes.AstraC4.SourceBlockDegree",
     "LogicUnity.Lanes.AstraC4.PersistentLocalDifference",
     "LogicUnity.Lanes.AstraC4.TwoStatePersistence",
+    "LogicUnity.Lanes.AstraC4.SourceThreeStatePersistence",
     "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
     "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
     "LogicUnity.Lanes.OpusA7.Split"
   ],
-  "local_modules_checked": 209,
-  "theorems_audited": 574,
+  "local_modules_checked": 214,
+  "theorems_audited": 588,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -239,11 +240,16 @@
     "LogicUnity/Lanes/AstraC4/IncidentTernaryPlane.lean": "d920b604e67f52cc41824c29396f5507af9c86f971504a323a0c8a4877246997",
     "LogicUnity/Lanes/AstraC4/SplitTernaryPlane.lean": "c652f732dd189d2cf120c55f22e520b05aa1cdf50f2913ad20b83751f008ee6d",
     "LogicUnity/Lanes/AstraC4/TwoStatePersistence.lean": "680a5834b4f31e84a8118f8d96990fd52bc6dfc5f482bc9ef4de43cc3b2cc6d0",
+    "LogicUnity/Lanes/AstraC4/ThreeStateComponentGeometry.lean": "a0d52ea1867d55330dd396bd40a5f6c802c71d9a3ba4d4bc4cc536db8a328cd8",
+    "LogicUnity/Lanes/AstraC4/ThreeStateIncidentDescent.lean": "6b042792b5c6e6430d4fa3e3208c250acbd1cb53daaf4700b8d8541bee3bf63c",
+    "LogicUnity/Lanes/AstraC4/ThreeStateSplitPersistence.lean": "ee84419b50448f260723d17e49fbe851bfd4255680824dcd534c32bf7e34863c",
+    "LogicUnity/Lanes/AstraC4/NilpotentTernaryComponent.lean": "f742ae7efd0296df53b1389b73cc439bc5471d5a6a6a5a084a0cf9a0e5882f50",
+    "LogicUnity/Lanes/AstraC4/SourceThreeStatePersistence.lean": "22d22b5f4bd7a08316be71c2a54629260c9ab5d0b789d6f46595e215f6b75f5e",
     "LogicUnity/Lanes/AstraC4/MarkedDegreeOne.lean": "afcc5a71fc12d7ca9d7d97274316200f9a20c212c2ea3dcdf33e87859fd8a69f",
     "verification/lean-toolchain": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed",
-    "verification/lakefile.toml": "1a4b91fb8ca4cc6f07d8c297bba9a428a52b6a5da6b6db8c668ab3cf71892cfb",
+    "verification/lakefile.toml": "dd7998dc778c31012f6cee87538b9f99261c616279bb247f95dd59e5f4d5959b",
     "verification/lake-manifest.json": "cde7e038f20bfe8f8afe15c4babe561d38535c9598b94ba73b81b7e48468fc39",
-    "verification/AxiomAudit.lean": "766f65204b5f5e1c79bab944ec0213a0ec848823c098c72ad325e09e20e8ebc6",
+    "verification/AxiomAudit.lean": "e48e6d0b1b4a449d5da5b06412155cf92d0d74fbc4825206a40b5c379b380421",
     "verification/check_formalization.py": "a9127b97811be651e456c12f443431b6390123067f8467790087a4383b35370e"
   }
 }

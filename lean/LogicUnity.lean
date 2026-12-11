@@ -273,5 +273,6 @@ import LogicUnity.Lanes.AstraC4.TernaryDescentDegree
 import LogicUnity.Lanes.AstraC4.SourceBlockDegree
 import LogicUnity.Lanes.AstraC4.PersistentLocalDifference
 import LogicUnity.Lanes.AstraC4.TwoStatePersistence
+import LogicUnity.Lanes.AstraC4.SourceThreeStatePersistence
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite

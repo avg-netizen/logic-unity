@@ -1598,3 +1598,17 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 209 local modules and audited 574 theorems using
   only standard axioms. All 214 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0007-5e67cf54
+
+- **C.** Astra checked the actual three-state digit actions and the word
+  bounds for incident and complementary ternary kernels. Sol proved that
+  a nilpotent rank-two ternary digit would force a coordinate axis
+  incompatible with strong connectivity. Codex transferred the source
+  singleton's local difference bound to the full marked matrices and
+  checked that strictness requires disagreement on the complementary
+  ternary kernel line when both binary blocks are invertible.
+  [C-R32](tracks/C-collatz/notes/C-R32.md)
+- The serial gate built 214 local modules and audited 588 theorems using
+  only standard axioms. All 219 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

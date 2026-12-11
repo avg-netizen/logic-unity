@@ -708,3 +708,10 @@ difference words between the padded matrices and the actual component
 minors. In a regular-binary two-state component, the common ternary
 kernel exactly identifies the line carrying persistent differences.
 [C-R31](tracks/C-collatz/notes/C-R31.md)
+
+A nonnegative nilpotent rank-two ternary digit would make a coordinate
+axis the common ternary kernel on a three-state component. Preservation of
+that axis by all five digits contradicts strong connectivity.
+Together with the incident-image descent, this puts the persistent
+binary action on a line complementary to the ternary image plane.
+[C-R32](tracks/C-collatz/notes/C-R32.md)

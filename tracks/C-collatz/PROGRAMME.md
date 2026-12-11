@@ -362,3 +362,11 @@ the ternary image and kernel are complementary lines. Binary action
 agrees on the image, and persistence comes from disagreement on the
 kernel. In a component of any size, regular ternary one forces the
 binary digits to be singular together. [C-R31](notes/C-R31.md)
+
+C-R32 checks that a regular-binary three-state complement of a source
+singleton can support strictness only when the common ternary kernel
+line complements the common image plane. The binaries must disagree on
+the kernel line, while two differences annihilate the plane. The
+nilpotent ternary case is excluded by strong connectivity, including
+when the distinguished coordinate is on the singleton.
+[C-R32](notes/C-R32.md)

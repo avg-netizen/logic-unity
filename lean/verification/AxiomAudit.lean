@@ -12,6 +12,7 @@ import LogicUnity.Lanes.AstraC4.TernaryDescentDegree
 import LogicUnity.Lanes.AstraC4.SourceBlockDegree
 import LogicUnity.Lanes.AstraC4.PersistentLocalDifference
 import LogicUnity.Lanes.AstraC4.TwoStatePersistence
+import LogicUnity.Lanes.AstraC4.SourceThreeStatePersistence
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -143,6 +144,18 @@ example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 
       bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0) :
     componentMinor I e .d1 = componentMinor I e .d0 :=
   (persistent_two_state_component_structure I hw h00 hs o e hc hf ht hp).2.2.2.1
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) (s o : Fin 4) (source : SourceSingleton I s)
+    (hc : ∀ i, InClass I o i ↔ i ≠ s)
+    (hf : (localDigit I o .f).det ≠ 0) (ht : (localDigit I o .t).det ≠ 0) :
+    let D := threeStateDigit I s
+    let A := D .d0
+    IsCompl A.range A.ker ∧ (∃ x ∈ A.ker, D .t x ≠ D .f x) ∧
+      ∀ w : List Bool, 2 ≤ w.count true → ∀ x ∈ A.range,
+        DifferenceSpace.word (D .f) (D .t - D .f) w x = 0 :=
+  strict_source_three_state_component_structure I hw h00 hs s o source hc hf ht
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -310,6 +323,18 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.binary_singular_iff_of_regular_middle,
     `LogicUnity.Lanes.AstraC4.strict_dim4_persistent_component_rank_dichotomy,
     `LogicUnity.Lanes.AstraC4.persistent_two_state_component_structure,
+    `LogicUnity.Lanes.AstraC4.threeState_class_range,
+    `LogicUnity.Lanes.AstraC4.threeStateDigit_bijective,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_geometry,
+    `LogicUnity.Lanes.AstraC4.three_state_incident_two_differences_zero,
+    `LogicUnity.Lanes.AstraC4.nonnegative_nilpotent_zero_column,
+    `LogicUnity.Lanes.AstraC4.component_ternary_image_not_le_kernel,
+    `LogicUnity.Lanes.AstraC4.three_state_image_ker_compl_of_nonincident,
+    `LogicUnity.Lanes.AstraC4.three_state_split_two_differences_zero_on_range,
+    `LogicUnity.Lanes.AstraC4.three_state_split_two_differences_zero,
+    `LogicUnity.Lanes.AstraC4.three_state_split_persistent_iff_kernel_disagreement,
+    `LogicUnity.Lanes.AstraC4.persistent_three_state_component_structure,
+    `LogicUnity.Lanes.AstraC4.strict_source_three_state_component_structure,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

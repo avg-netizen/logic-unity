@@ -1885,3 +1885,14 @@ invertible binary digits, persistence forces three identical rank-one
 ternary digits. The binary difference has image equal to their common
 kernel, complementary to the common ternary image.
 [C-R31](tracks/C-collatz/notes/C-R31.md)
+
+## Lean update X0007-5e67cf54
+
+**LU-C-T48** — CONSTRAINT, KERNEL-CHECKED. With a source singleton and a
+three-state component with invertible binary digits, strictness forces
+the common ternary kernel line to complement the image plane. Persistence
+comes from unequal binary action on the line. Two binary differences
+annihilate the plane, even with binary-zero factors interleaved. The
+kernel-line criterion also holds on any persistent three-state component
+with rank-two ternary zero and two invertible binary digits.
+[C-R32](tracks/C-collatz/notes/C-R32.md)
