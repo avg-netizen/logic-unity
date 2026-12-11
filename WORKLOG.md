@@ -1781,3 +1781,76 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
   positive integer certificate are both checked in Lean. The singular
   alternatives and the other layouts remain open.
   [C-R41](tracks/C-collatz/notes/C-R41.md)
+
+## 2026-12-11: original additive frontiers and literal replay
+
+This continuation began at `5935b699025938f85684aaa86e7fb10fb782834b`.
+Unity is the destination; the Lineages and Papers repositories
+were not modified. Cross-repository proof builds used 151
+hash-matched modules from Lineages at
+`0b62da0e54fe139b0ad8b82d218b1584aa7837dd`.
+
+- **Unity Γ gadget.** The Lineages square boundary supplies
+  the missing original row edge. The depth-zero Unity gadget
+  has least base Γ₀, least partner Γ₀², and literal rank Γ₀,
+  without an assumed Wilken reach-law package. In fact the
+  least signed source, finite power partners and literal raw
+  rank agree at **every finite nested depth**, leading
+  multiplicity and ordinary offset.
+  [Universal finite family](tracks/A-reflection-algebra/notes/A-R72.md).
+- **IV-6.** The original additive row calibrates every
+  `a^(ω·2+j)` with finite `j≥2`, then the whole third omega band
+  `H = a^(ω·3)`. There are exact cutoffs and strict increases at
+  `H+a^(ω·2)` and `H+H`. The scalar phase reaches
+  `a^(ω·3+1)`, and another lower-band carry gets to
+  `a^(ω·3+1)+a^(ω·2)`.
+  These are unconditional lower bounds on IV-6 sources,
+  not an identification of the IV-6 ordinal.
+  [Finite tower and first limit](tracks/A-reflection-algebra/notes/A-R190.md);
+  [two full third-omega powers](tracks/A-reflection-algebra/notes/A-R192.md);
+  [first successor and lower band](tracks/A-reflection-algebra/notes/A-R197.md).
+- **IV-6 finite matching.** Only the selected lower/upper
+  bracket at each epsilon source needs to be moved. Tests
+  referring to a later atom are automatic; the remaining
+  tests use only the atoms already moved or currently being
+  assigned. Only one continuation per admissible history is
+  required. Arbitrary finite canonical band words now give cofinal
+  families of additive moves. An arbitrary finite old context
+  below both anchors can be carried unchanged; unrestricted
+  finite matching is open.
+  [Admissible histories](tracks/A-reflection-algebra/notes/A-R199.md);
+  [finite canonical words](tracks/A-reflection-algebra/notes/A-R202.md);
+  [fixed old context](tracks/A-reflection-algebra/notes/A-R203.md).
+- **BO.** Both actual earlier-owner returns reduce to exact
+  packet tapes. A copy appends whole relocated packets, and
+  their raw marker locations append an arithmetic progression.
+  Completion predecessors that exit a packet can go only
+  to the head or fossil owner. The packet count increases,
+  so it cannot rank that return.
+  A decreasing rank for the remaining continuations is open.
+  [Exact packet reduction](tracks/A-reflection-algebra/notes/A-R182.md);
+  [exact addresses](tracks/A-reflection-algebra/notes/A-R193.md);
+  [completion exits](tracks/A-reflection-algebra/notes/A-R198.md).
+- **Initial pattern.** All positive fundamental children are
+  checked through the move-810 one-entry completion and the
+  move-906 fixed archive. Separately, compressed reference replay
+  crossed the 27,059-row fill in the second child; that numerical
+  run does not establish a kernel rank.
+  [Move 810](tracks/A-reflection-algebra/notes/A-R191.md);
+  [move 906 and later completion](tracks/A-reflection-algebra/notes/A-R201.md).
+- **Ordered dimension-four Collatz.** The kernel excludes the
+  actual finite f-zero middle in both end-pair orders and the
+  regular middle in NPQ; the matching f-zero profiles are also
+  explicitly checked. A direct theorem reduces strict finite
+  actual end pairs to the QPN regular, QPN t-zero, and NPQ t-zero
+  middle profiles. These are branch exclusions, not the full
+  dimension-four theorem or Collatz conjecture.
+  [Exact finite residual](tracks/C-collatz/notes/C-R83.md).
+
+The [optional overlay loader](lean/verification/upstream/README.md)
+checks all 151 configured Lineages imports against their exact revision
+without committing those additional sources into Unity.
+
+Verification for this continuation is by named targets and
+theorem axiom checks; the earlier full-gate receipt is not
+a receipt for this expanded branch.
