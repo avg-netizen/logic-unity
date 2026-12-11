@@ -112,7 +112,7 @@ theorem frame_append (U D B C : Pat) :
 theorem frame_length (U D B : Pat) :
     (frame U D B).length=(U++B).length+D.length := by simp [frame]; omega
 
-private theorem frame_get {U D B : Pat} {a : ℕ}
+theorem frame_get {U D B : Pat} {a : ℕ}
     (ha : 0<a)
     (low : a<U.length+1 → ∀ x∈((U++B).getD (a-1) ([],0)).1, x<U.length+1) :
     (frame U D B).getD (sh (U.length+1) D.length a-1) ([],0) =

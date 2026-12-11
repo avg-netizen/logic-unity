@@ -64,6 +64,12 @@ def initSecondState (n : ℕ) : Pat :=
   let P := initCrossReturnPrefix n
   comp (P++[initSecondRow (n+1)]) (P.length+1) (initSecondEntries (n+1))
 
+theorem initSecondState_raw (n : ℕ) :
+    initSecondState n =
+      comp (initCrossReturnPrefix n++
+        [([0,1,2,132+(n+1),133+(n+1),133+2*(n+1),134+2*(n+1)],3)])
+        ((initCrossReturnPrefix n).length+1) (initSecondEntries (n+1)) := rfl
+
 private theorem cross_body_prefix (n : ℕ) : initCrossBody (n+1) <+: initCrossReturnPrefix n := by
   unfold initCrossReturnPrefix
   exact (List.prefix_append ..).trans (List.prefix_append ..)
