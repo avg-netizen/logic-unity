@@ -35,7 +35,7 @@ private theorem comp_preserves_prefix {P : Pat} (r : Row × ℕ) (T : List ℕ) 
     rw [len]
     exact (List.prefix_append ..).trans ((List.prefix_append ..).trans (List.prefix_append ..))
 
-private theorem complete_only_last {p P : Pat} {r : Row × ℕ}
+theorem complete_only_last {p P : Pat} {r : Row × ℕ}
     (copy : copied p=some (P++[r])) (st : Stable P) (fit : suitable r.1=true) :
     M p=some (fullcomp (P++[r]) (P.length+1)) := by
   rw [M,copy,Option.map_some]
