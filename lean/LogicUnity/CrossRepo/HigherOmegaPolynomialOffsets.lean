@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.HigherOmegaCoefficientTrace
+import LogicUnity.CrossRepo.ProtectedHigherOmegaTail
 
 /-! Exact short-suffix reflection at any old ordinal coefficient of
 a successor omega-power. Both the omega-power and the coefficient are
@@ -15,10 +15,20 @@ variable {R : Rows}
 noncomputable def higherOmegaPolynomialTop (n : ℕ) (c : O) (V : O→O) (buf a : O) : O :=
   higherOmegaPower a n*c+V a+buf
 
+private theorem higherOmegaMarkers_mono {a : O} {i n : ℕ} (hi : i≤n) :
+    higherOmegaCopyMarkers a i⊆higherOmegaCopyMarkers a n := by
+  classical
+  intro x hx
+  rcases Finset.mem_union.mp hx with x|x
+  · obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp x
+    exact higherOmegaPower_mem_markers ((Nat.le_of_lt_succ (Finset.mem_range.mp hj)).trans hi)
+  · obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp x
+    exact higherOmegaPowerEnd_mem_markers ((Nat.le_of_lt_succ (Finset.mem_range.mp hj)).trans hi)
+
 /-- Reflect a short successor offset by preserving the omega-power
 sentinel, the earlier square partner, and the old source coefficient. -/
-theorem higher_omega_polynomial_succ_iff (hR : presents (· ≤ 1) true R) (n : ℕ)
-    {D : ℕ} {floor : O} {V : O→O} (P : ProtectedPowerTail R D floor V)
+theorem higher_omega_band_succ_iff (hR : presents (· ≤ 1) true R) (n : ℕ)
+    {D : ℕ} {floor : O} {V : O→O} (P : ProtectedHigherOmegaTail R n D floor V)
     {a c buf r : O} (ea : (ω : O)^a=a) (fa0 : max floor c<a)
     (cp : 0<c) (bU : buf≤max floor c)
     (room : higherOmegaPowerEnd a n≤higherOmegaPolynomialTop n c V buf a)
@@ -48,7 +58,6 @@ theorem higher_omega_polynomial_succ_iff (hR : presents (· ≤ 1) true R) (n : 
         (isNormal_opow (one_lt_omega0.trans (omega_lt_of_epsilon ea))).monotone
           ((natCast_lt_omega0 (D+1+2)).le.trans le_self_add)
       exact (epsilon_nestedPower_separated ea (Nat.lt_succ_self D)).le.trans h3
-    have sq : nestedPower a D≤b := le_self_add.trans sqEnd
     have bu : b≤b*c := by simpa only [mul_one] using mul_le_mul_right (Order.one_le_iff_pos.mpr cp) b
     have bw : b≤W := bu.trans le_self_add
     have wt : W≤t := le_self_add
@@ -84,7 +93,7 @@ theorem higher_omega_polynomial_succ_iff (hR : presents (· ≤ 1) true R) (n : 
               · exact qa.le.trans (ab.le.trans bt)
               · exact wt
               · rfl
-            · exact (cap _ hx).le.trans (sq.trans bt)
+            · exact (cap _ hx).le.trans bt
           · exact (nestedCopyMarkers_le ea hx).trans (sqEnd.trans bt)
         · exact (kcap _ hx).trans kt
       · exact (higherOmegaCopyMarkers_le ea hx).trans vt
@@ -133,7 +142,10 @@ theorem higher_omega_polynomial_succ_iff (hR : presents (· ≤ 1) true R) (n : 
       (fix 1 f1 (one_lt_omega0.trans (omega_lt_of_epsilon ea))) C n incL
     have coeffBound := kforce f (C.restrict incK) (fun _ hx=>fix _ (incK hx)) de
       ((le_max_right _ _).trans_lt du) bBound
-    have tail := force f (C.restrict inc) (fun _ hx=>fix _ (inc hx)) de ((le_max_left _ _).trans_lt du) (fun i hi=>power i hi.le)
+    have tail := force f (C.restrict inc) (fun _ hx=>fix _ (inc hx)) de
+      ((le_max_left _ _).trans_lt du) (fun i hi=>power i hi.le)
+      (fun i hi=>protected_higherOmegaPowers hR ea de fa fa1 f1
+        (fix 1 f1 (one_lt_omega0.trans (omega_lt_of_epsilon ea))) C i ((higherOmegaMarkers_mono hi.le).trans incL))
     have wE := C.add _ (incK uK) _ (inc uS) _ fw (show b*c+V a=W from rfl)
     have tE := C.add _ fw _ fq _ ft (show W+q=t from rfl)
     have low : higherOmegaPolynomialTop n c V buf (f a)+r≤f t := by
@@ -148,9 +160,7 @@ theorem higher_omega_polynomial_succ_iff (hR : presents (· ≤ 1) true R) (n : 
           (le_self_add.trans (le_self_add.trans le_self_add)))) low reachD⟩
   · intro cof
     obtain ⟨T,new,term⟩ := higherOmegaPower_coefficient_term n floor (fun b r=>V b+r)
-      (fun {b r} eb fB rB=>(P.small eb fB rB).trans_le
-        ((isNormal_opow (one_lt_omega0.trans (omega_lt_of_epsilon eb))).monotone
-          ((natCast_lt_omega0 (D+2)).le.trans le_self_add))) P.term c cp
+      P.small P.term c cp
     let q := buf+r
     have qa : q<a := small ea fa0 ra
     obtain ⟨tV,tE⟩ := term ea ((le_max_right _ _).trans_lt fa0) ((le_max_left _ _).trans_lt fa0) qa
@@ -164,6 +174,19 @@ theorem higher_omega_polynomial_succ_iff (hR : presents (· ≤ 1) true R) (n : 
     rw [tE,E a,Order.succ_eq_add_one] at H
     simpa only [add_assoc] using H
 
+theorem higher_omega_polynomial_succ_iff (hR : presents (· ≤ 1) true R) (n : ℕ)
+    {D : ℕ} {floor : O} {V : O→O} (P : ProtectedPowerTail R D floor V)
+    {a c buf r : O} (ea : (ω : O)^a=a) (fa0 : max floor c<a)
+    (cp : 0<c) (bU : buf≤max floor c)
+    (room : higherOmegaPowerEnd a n≤higherOmegaPolynomialTop n c V buf a)
+    (capRoom : higherOmegaPower a n*c+scaleTail c≤higherOmegaPolynomialTop n c V buf a) (ra : r<a) :
+    R 1 a (higherOmegaPolynomialTop n c V buf a+(r+1)) ↔
+    ∀ p<a, ∃ d, p<d ∧ d<a ∧ max floor c<d ∧ r<d ∧ (ω : O)^d=d ∧
+      R 1 d (higherOmegaPolynomialTop n c V buf d+r) :=
+  higher_omega_band_succ_iff hR n (P.toHigherOmegaTail n) ea fa0 cp bU room capRoom ra
+
 end LogicUnity.CrossRepo
 
 #print axioms LogicUnity.CrossRepo.higher_omega_polynomial_succ_iff
+
+#print axioms LogicUnity.CrossRepo.higher_omega_band_succ_iff
