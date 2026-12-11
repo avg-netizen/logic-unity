@@ -5,10 +5,12 @@ This is a convenience generator, not a trusted part of the Lean proof.
 The kernel checks each literal derivation, shape, alphabet and balance.
 """
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 
-from check_singleton_zero_neighbor_pad_certificate import ALPHABET, PAIR_SCHEMA, alphabets, layout, verify
+from check_singleton_zero_neighbor_pad_certificate import ALPHABET, PAIR_SCHEMA, alphabets, features, layout, verify
+import check_directional_end_pair_certificate as directional
 
 BASE = "LogicUnity.Lanes.AstraC4"
 NAMES = ("fR", "tR", "f0", "f1", "f2", "t0", "t1", "t2", "l0", "l1", "l2")
@@ -30,23 +32,46 @@ def split(data, size):
     return [data[i:i + size] for i in range(0, len(data), size)]
 
 
-def generate(path, out):
+def generate(path, out, numeric_buckets=False, prebucketed=False):
+    numeric_buckets = numeric_buckets or prebucketed
     data = json.loads(path.read_text())
-    verify(data)
+    is_directional = data["schema"] == directional.SCHEMA
+    (directional.verify if is_directional else verify)(data)
+    if is_directional and not numeric_buckets:
+        raise ValueError("directional certificates require --numeric-buckets")
     branch = data["branch"]
     side, label = branch.split("-")
     tag = side.upper() + label.upper()
     profile = {"r": ".regular", "f": ".fZero", "t": ".tZero"}
     zero_trit = data["schema"] == "singleton-zero-trit-neighbor-pad-v1"
     pair = data["schema"] == PAIR_SCHEMA
-    ab = alphabets(branch, zero_trit, pair)
-    shape = (data["layout"][0], data["layout"][2])
+    if is_directional:
+        a = directional.PROFILES[label]
+        ab = (a, "ft") if side == "qpn" else ("ft", a)
+        shape = tuple(data["shape"][:2])
+        word_layout = lambda w: directional.layout(w, branch, data["shape"])
+        word_features = lambda w: directional.features(w, branch, data["shape"])
+    else:
+        ab = alphabets(branch, zero_trit, pair)
+        shape = (data["layout"][0], data["layout"][2])
+        word_layout = lambda w: layout(w, branch, zero_trit, shape, pair)
+        word_features = lambda w: features(w, branch, zero_trit, shape, pair)
     feature_side = "npnn" if shape == (2, 3) else "nnpn"
+    feature_arg = f".{feature_side}"
+    model_features = f"zeroNeighborFeatures {feature_arg}"
     word_fn = "zeroTritNeighborWordAt" if zero_trit else "zeroNeighborWord"
     root = "SingletonZeroTritNeighborPad" if zero_trit else "SingletonZeroNeighborPad"
     theorem_prefix = "no_strict_of_zero_trit_neighbor_pad" if zero_trit else "no_strict_of_zero_neighbor_pad"
     model_file = root
-    if pair:
+    if is_directional:
+        word_fn = "DirectionalFiniteSide.word"
+        root = "DirectionalFiniteEndPairPad"
+        model_file = "DirectionalFiniteEndPairModel"
+        theorem_prefix = "no_strict_of_directional_finite_end_pair_pad"
+        mode = f".{side} {shape[0]} {profile[label]}"
+        model_features = f"directionalFeatures {shape[0]} {shape[1]}"
+        feature_arg = f"({model_features})"
+    elif pair:
         word_fn = "pairedEndWord"
         root = "PersistentEndPairPad"
         model_file = "SingularPairEndPad"
@@ -60,8 +85,10 @@ def generate(path, out):
         mode = f".{side} {profile[label]}"
     tests = dict(valid=f"goodPadEdgeFor ({word_fn} {mode})", shape="goodShape 5 2")
     name = root + tag
-    routes_ns = f"{BASE}.{name}Routes"
-    packed_ns = f"{BASE}.{name}Packed"
+    route_name = name
+    packed_name = name + ("Prebucketed" if prebucketed else ("Numeric" if numeric_buckets else ""))
+    routes_ns = f"{BASE}.{route_name}Routes"
+    packed_ns = f"{BASE}.{packed_name}Packed"
 
     def put(stem, deps, ns, lines):
         body = [imports(deps), "", HEADER, "namespace " + ns, OPEN, OPTIONS, *lines,
@@ -75,12 +102,43 @@ def generate(path, out):
     chunks = split(tail, 12)
     groups = split(list(enumerate(chunks)), 4)
 
+    def numeric_chunk(index):
+        def tag(digits, radix):
+            n = 0
+            for d in reversed(digits):
+                n = 1 + d + radix * n
+            return n
+
+        def combine(a, b):
+            return b*b + a if a < b else a*a + a + b
+
+        def key_number(key):
+            p, kind, *body = key
+            l, r = body[-2:]
+            m = combine(tag([int(i in l) for i in range(shape[0])], 2),
+                        tag([int(i in r) for i in range(shape[1])], 2))
+            s = 0 if kind == "offset" else 1 + tag([int(x == "t") for x in body[0]], 2)
+            return combine(tag([a.index(x) for a, x in zip(ab, p)], 3), combine(s, m))
+
+        result = []
+        for end in (0, 1):
+            counts = Counter()
+            for row in [head] if index == 0 else chunks[index-1]:
+                for key in word_features(row[end]):
+                    counts[key_number(key)] += row[2]
+            result.append(sorted(counts.items()))
+        return result
+
+    def numeric_literal(rows, bucket=None):
+        return "(" + ", ".join(joined(f"({c}, {w})" for c,w in side
+            if bucket is None or c%64 == bucket) for side in rows) + ")"
+
     def edge(row):
         a,b,w,s = row
         # Emit already decoded constants. Kernel reduction of strings here
         # expands large UTF-8 terms during exact route validation.
         def point(word):
-            left,pad,right,tail = layout(word, branch, zero_trit, shape, pair)
+            left,pad,right,tail = word_layout(word)
             bits = lambda v: joined("true" if c == "t" else "false" for c in v)
             return f"⟨{bits(left+right)}, {joined(str(alpha.index(c)) for c,alpha in zip(pad,ab))}, {bits(tail)}⟩"
         steps = [f"(.{NAMES[ALPHABET.index(s[i])]}, {ALPHABET.index(s[i+1])})"
@@ -121,55 +179,104 @@ def generate(path, out):
 
     indices = range(len(chunks)+1)
     groups = split(list(indices), 4)
-    ty = "List (ZeroNeighborKey × ℕ) × List (ZeroNeighborKey × ℕ)"
+    ty = ("NatRows × NatRows" if numeric_buckets else
+          "List (ZeroNeighborKey × ℕ) × List (ZeroNeighborKey × ℕ)")
+    kernel_name = "SingletonZeroNeighborNumericKernel" if numeric_buckets else "SingletonZeroNeighborKernel"
+    chunk_fn = "packedNumericChunk" if numeric_buckets else "packedChunk"
+    config_open = (f"open SingletonZeroNeighborKernel (reduceChunk)\nopen {kernel_name} {route_name}Routes"
+                   if numeric_buckets else f"open {kernel_name} {route_name}Routes")
+    if is_directional:
+        kernel_name = "GenericNumericPadKernel"
+        chunk_fn = "packedFeatureChunk"
+        config_open = f"open SingletonZeroNeighborNumericKernel {kernel_name} {route_name}Routes"
+    if prebucketed:
+        kernel_name = "PrebucketedNumericPadKernel"
+        chunk_fn = "packedFeatureChunk"
+        feature_arg = f"({model_features})"
+        config_open = f"open SingletonZeroNeighborNumericKernel GenericNumericPadKernel {kernel_name} {route_name}Routes"
     for g,group in enumerate(groups):
-        deps = ([f"{name}PackedPart{g-1}"] if g else
-                ["SingletonZeroNeighborKernel", f"{name}Routes"])
-        lines = [f"open SingletonZeroNeighborKernel {name}Routes"]
+        deps = ([f"{packed_name}PackedPart{g-1}"] if g else
+                [kernel_name, f"{route_name}Routes"])
+        lines = [config_open]
         for i in group:
-            lines += [f"def packed{i} : {ty} := by",
-                      f"  run_tac reduceChunk (← `(packedChunk .{feature_side} chunks[{i}]!))",
-                      f"theorem packed{i}_eq : packedChunk .{feature_side} chunks[{i}]! = packed{i} := by decide +kernel", ""]
-        put(f"{name}PackedPart{g}", deps, packed_ns, lines)
+            if numeric_buckets:
+                rows = numeric_chunk(i)
+                lines += [f"def packed{i} : {ty} := {numeric_literal(rows)}"]
+            else:
+                lines += [f"def packed{i} : {ty} := by",
+                          f"  run_tac reduceChunk (← `({chunk_fn} {feature_arg} chunks[{i}]!))"]
+            lines += [f"theorem packed{i}_eq : {chunk_fn} {feature_arg} chunks[{i}]! = packed{i} := by decide +kernel", ""]
+            if prebucketed:
+                partitions = joined(numeric_literal(rows, b) for b in range(64))
+                lines += [f"def prepared{i} : PreparedBuckets := {partitions}",
+                          f"theorem prepared{i}_eq : prebucketFeatureChunk {feature_arg} chunks[{i}]! = prepared{i} := by",
+                          f"  rw [prebucketFeatureChunk,packed{i}_eq]", "  decide +kernel", ""]
+        put(f"{packed_name}PackedPart{g}", deps, packed_ns, lines)
 
-    lines = [f"open SingletonZeroNeighborKernel {name}Routes",
+    lines = [config_open,
              f"def packedChunks : List ({ty}) := {joined(f'packed{i}' for i in indices)}",
-             f"theorem packedChunks_eq : chunks.map (packedChunk .{feature_side}) = packedChunks := by",
-             "  change " + joined(f"packedChunk .{feature_side} chunks[{i}]!" for i in indices) + " = packedChunks",
+             f"theorem packedChunks_eq : chunks.map ({chunk_fn} {feature_arg}) = packedChunks := by",
+             "  change " + joined(f"{chunk_fn} {feature_arg} chunks[{i}]!" for i in indices) + " = packedChunks",
              "  simp only [packedChunks, " + ", ".join(f"packed{i}_eq" for i in indices) + "]",
              "def packedSource := packedChunks.flatMap Prod.fst",
              "def packedDest := packedChunks.flatMap Prod.snd"]
-    put(f"{name}PackedAggregate", [f"{name}PackedPart{len(groups)-1}"], packed_ns, lines)
+    if prebucketed:
+        lines = [config_open,
+                 f"def preparedChunks : List PreparedBuckets := {joined(f'prepared{i}' for i in indices)}",
+                 f"theorem preparedChunks_eq : chunks.map (prebucketFeatureChunk {feature_arg}) = preparedChunks := by",
+                 "  change " + joined(f"prebucketFeatureChunk {feature_arg} chunks[{i}]!" for i in indices) + " = preparedChunks",
+                 "  simp only [preparedChunks, " + ", ".join(f"prepared{i}_eq" for i in indices) + "]"]
+    put(f"{packed_name}PackedAggregate", [f"{packed_name}PackedPart{len(groups)-1}"], packed_ns, lines)
 
-    for g,group in enumerate(split(list(range(32)), 4)):
-        deps = [f"{name}PackedBuckets{g-1}"] if g else [f"{name}PackedAggregate"]
-        lines = ["open SingletonZeroNeighborKernel"]
+    bucket_import = f"{packed_name}PackedAggregate"
+    bucket_check = "fullSlice b packedSource = fullSlice b packedDest"
+    use_balance = f"balanced_of_full_buckets .{feature_side} chunks packedChunks packedChunks_eq bucket_eq j"
+    if numeric_buckets:
+        bucket_check = "numericSlice b packedSource = numericSlice b packedDest"
+        use_balance = f"balanced_of_numeric_buckets .{feature_side} chunks packedChunks packedChunks_eq bucket_eq j"
+    if is_directional:
+        use_balance = f"balanced_of_numeric_features_buckets {feature_arg} chunks packedChunks packedChunks_eq bucket_eq j"
+    if prebucketed:
+        bucket_check = "mergeFeatureBucket b Prod.fst preparedChunks = mergeFeatureBucket b Prod.snd preparedChunks"
+        use_balance = f"balanced_of_prebucketed_features {feature_arg} chunks preparedChunks preparedChunks_eq bucket_eq j"
+    bucket_count = 64 if prebucketed else 32
+    bucket_groups = split(list(range(bucket_count)), 1 if prebucketed else (2 if numeric_buckets else 4))
+    for g,group in enumerate(bucket_groups):
+        deps = [f"{packed_name}PackedBuckets{g-1}"] if g else [bucket_import]
+        lines = [f"open {kernel_name}" + (" SingletonZeroNeighborNumericKernel" if is_directional else "")]
         for b in group:
-            lines += [f"theorem bucket{b} : fullSlice {b} packedSource = fullSlice {b} packedDest := by decide +kernel", ""]
-        put(f"{name}PackedBuckets{g}", deps, packed_ns, lines)
+            lines += [f"theorem bucket{b} : {bucket_check.replace(' b ', f' {b} ')} := by decide +kernel", ""]
+        put(f"{packed_name}PackedBuckets{g}", deps, packed_ns, lines)
 
-    lines = [f"open SingletonZeroNeighborKernel {name}Routes {name}Packed", "",
-             "private theorem bucket_eq (b : Fin 32) : fullSlice b packedSource = fullSlice b packedDest := by",
-             "  fin_cases b"] + [f"  · exact bucket{b}" for b in range(32)]
-    lines += ["", f"theorem {theorem_prefix}_{side}_{label}_model (I : MatrixInterp 4)",
+    scope = kernel_name + (" SingletonZeroNeighborNumericKernel" if is_directional else "")
+    lines = [f"open {scope} {route_name}Routes {packed_name}Packed", "",
+             f"private theorem bucket_eq (b : Fin {bucket_count}) : {bucket_check} := by",
+             "  fin_cases b"] + [f"  · exact bucket{b}" for b in range(bucket_count)]
+    qualifier = "_prebucketed" if prebucketed else ("_numeric" if numeric_buckets else "")
+    lines += ["", f"theorem {theorem_prefix}_{side}_{label}{qualifier}_model (I : MatrixInterp 4)",
               "    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)",
-              f"    (model : PadModelFor I 5 2 (fun _ => true) (zeroNeighborFeatures .{feature_side}) ({word_fn} {mode})) :",
+              f"    (model : PadModelFor I 5 2 (fun _ => true) ({model_features}) ({word_fn} {mode})) :",
               "    ∀ r, ¬ I.StrictlyOrients r := by",
               "  apply no_strict_of_pad_layout I hw h00 _ _ _ model _ e0 rest valid shape (by simp)",
               "    (SparsePadBalance.covers _ _) _ pos covers positive",
               "  apply List.all_eq_true.mpr",
               "  intro j _",
-              f"  have h := balanced_of_full_buckets .{feature_side} chunks packedChunks packedChunks_eq bucket_eq j",
+              f"  have h := {use_balance}",
               "  exact beq_iff_eq.mpr (by simpa only [flatten_chunks] using h)"]
-    put(f"{name}Certificate", [f"{name}PackedBuckets7"], BASE, lines)
+    put(f"{packed_name}Certificate", [f"{packed_name}PackedBuckets{len(bucket_groups)-1}"], BASE, lines)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("certificate", type=Path)
     parser.add_argument("lean_directory", type=Path)
+    buckets = parser.add_mutually_exclusive_group()
+    buckets.add_argument("--numeric-buckets", action="store_true",
+                         help="use injective numeric keys and two checks per bucket module")
+    buckets.add_argument("--prebucketed", action="store_true",
+                         help="verify numeric bucket partitions per route chunk")
     args = parser.parse_args()
-    generate(args.certificate, args.lean_directory)
+    generate(args.certificate, args.lean_directory, args.numeric_buckets, args.prebucketed)
 
 
 if __name__ == "__main__":

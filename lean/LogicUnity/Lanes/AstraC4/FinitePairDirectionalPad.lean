@@ -77,7 +77,7 @@ theorem npq_directional_two_pad_zero (I : MatrixInterp 4)
   simpa only [A,B,threeBlockAction,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,
     mul_one,Option.elim_some,Matrix.mulVecLin_apply] using H
 
-private theorem right_pad_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem right_pad_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     {F D P : Module.End ℝ V} (df : D*F=0) (dd : D*D=0) (dp : D*P=0)
     (w : List Bool) (h : 1≤w.count true) : word F D w*P=0 := by
   induction w with
@@ -95,7 +95,7 @@ private theorem right_pad_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
         · simp only [Bool.false_eq_true,if_false,df,zero_mul]
         · simp only [if_true,dd,zero_mul]
 
-private theorem left_pad_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem left_pad_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     {F D P : Module.End ℝ V} (fd : F*D=0) (dd : D*D=0) (pd : P*D=0)
     (w : List Bool) (h : 1≤w.count true) : P*word F D w=0 := by
   induction w using List.reverseRecOn with
