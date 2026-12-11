@@ -1948,3 +1948,18 @@ two range-intersection iterations agree at each positive ordinal stage.
 The comparison with the repository's operators and the identification
 of Ξ with the small Veblen ordinal retain their hand-proof grade.
 [A-R55](tracks/A-reflection-algebra/notes/A-R55.md)
+
+## Lean update X0011-64c457c5
+
+**LU-C-T54** — CONSTRAINT, KERNEL-CHECKED. Every leading support
+component of a strict real dimension-four candidate has at most two
+states. The `3+1` exclusion combines the C-R35 source and regular-binary
+sink results with padding and quotient proofs for the singular-binary
+sink cases. [C-R36](tracks/C-collatz/notes/C-R36.md)
+
+**LU-A-C14** — CALIBRATION, KERNEL-CHECKED in the finite-coordinate
+Veblen convention. Ξ equals the supremum of the finite-coordinate
+values with leading one and remaining coordinates zero. Any rank of
+original BO is at least SVO·ω⁴. The identification with Wilken's
+normalized collapsing notation retains its hand-proof grade.
+[A-R56](tracks/A-reflection-algebra/notes/A-R56.md)

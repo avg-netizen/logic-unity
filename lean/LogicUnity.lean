@@ -264,6 +264,7 @@ import LogicUnity.Lanes.AstraA6.FirstLimitTrace
 import LogicUnity.Lanes.AstraA6.BORankAmplification
 import LogicUnity.Lanes.AstraA6.FiniteArityCalibration
 import LogicUnity.Lanes.AstraA6.FiniteArityAbsorption
+import LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine

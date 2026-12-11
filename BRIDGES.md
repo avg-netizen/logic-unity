@@ -747,3 +747,16 @@ lies in both initial ranges. That containment makes the initial range
 redundant at every nonzero limit and supports the derivative-absorption
 induction through all positive finite arities.
 [A-R55](tracks/A-reflection-algebra/notes/A-R55.md)
+
+On a singular-binary sink complement, the fixed left binary kills the
+kernel line after the difference word descends to it. For unequal
+singleton diagonals, the corresponding right binary–trit pad enters
+the image plane. The shared coordinate model retains the contribution
+from the last homogeneous coordinate on the left and anchors the suffix
+gap on the right. [C-R36](tracks/C-collatz/notes/C-R36.md)
+
+The intrinsic `Lv` and `Sd` actions now agree with the
+range-intersection hierarchy at the stages needed for the BO bound.
+The independent fixed-point recurrence for finite Veblen coordinates
+identifies its supremum with SVO and transfers the existing Ξ·ω⁴ bound.
+[A-R56](tracks/A-reflection-algebra/notes/A-R56.md)

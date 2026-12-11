@@ -3,6 +3,7 @@ import LogicUnity.Lanes.AstraA6.FirstLimitTrace
 import LogicUnity.Lanes.AstraA6.BORankAmplification
 import LogicUnity.Lanes.AstraA6.FiniteArityCalibration
 import LogicUnity.Lanes.AstraA6.FiniteArityAbsorption
+import LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -214,11 +215,21 @@ example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 
       ((localDigit I o .f).det = 0 ∨ (localDigit I o .t).det = 0) :=
   strict_dim4_three_plus_one_residual I hw h00 hs s o hc
 
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) (o : Fin 4) :
+    (leadingComponent I o).card ≤ 2 :=
+  strict_dim4_component_card_le_two I hw h00 hs o
+
 open Ordinal Order LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA6 in
 example (r : ℕ) {f : O → O} (hf : IsNormal f) (hp : 0 < f 0)
     (he : ∀ z, f z = z → ω ^ z = z) :
     higherDerivative r (deriv f) = higherDerivative r f :=
   higherDerivative_absorption r hf hp he
+
+open Ordinal LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA6 in
+example {α : O} (h : HasRankRaw Named.bo α) : smallVeblenOrdinal * ω ^ (4 : O) ≤ α :=
+  bo_rank_lower_smallVeblen_omega4 h
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -548,6 +559,79 @@ run_cmd do
     `LogicUnity.Lanes.AstraA6.higherDerivative_step,
     `LogicUnity.Lanes.AstraA6.higherDerivative_absorption,
     `LogicUnity.Lanes.AstraA6.higherDerivative_stages_absorption,
+    `LogicUnity.Lanes.AstraA6.deriv_Sd,
+    `LogicUnity.Lanes.AstraA6.deriv_Lv_succ,
+    `LogicUnity.Lanes.AstraA6.Lv_eq_rangeHierarchy_limit,
+    `LogicUnity.Lanes.AstraA6.Sd_succ_eq_rangeHierarchy,
+    `LogicUnity.Lanes.AstraA6.deriv_Sd_iterate,
+    `LogicUnity.Lanes.AstraA6.P_eq_rangeHierarchy,
+    `LogicUnity.Lanes.AstraA6.rangeHierarchy_omega_interleaves,
+    `LogicUnity.Lanes.AstraA6.candidate_eq_iSup_higherDerivative,
+    `LogicUnity.Lanes.AstraA6.finiteVeblen_eq_rangeHierarchy,
+    `LogicUnity.Lanes.AstraA6.finiteVeblen_block,
+    `LogicUnity.Lanes.AstraA6.mem_range_finiteVeblen_leading,
+    `LogicUnity.Lanes.AstraA6.finiteVeblen_delete_zero,
+    `LogicUnity.Lanes.AstraA6.P_eq_finiteVeblen,
+    `LogicUnity.Lanes.AstraA6.candidate_eq_iSup_finiteVeblen,
+    `LogicUnity.Lanes.AstraA6.candidate_eq_smallVeblenOrdinal,
+    `LogicUnity.Lanes.AstraA6.bo_rank_lower_smallVeblen_omega4,
+    `LogicUnity.Lanes.AstraC4.sink_pad_model_of_left_context,
+    `LogicUnity.Lanes.AstraC4.sink_word_enters_component,
+    `LogicUnity.Lanes.AstraC4.regular_endpoint_images,
+    `LogicUnity.Lanes.AstraC4.binary_plane_word_zero,
+    `LogicUnity.Lanes.AstraC4.singular_component_mixed_ranks,
+    `LogicUnity.Lanes.AstraC4.common_binary_plane_trit_bounds,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_three_state_sink_component,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_three_plus_one,
+    `LogicUnity.Lanes.AstraC4.strict_dim4_component_card_le_two,
+    `LogicUnity.Lanes.AstraC4.LinearRadix.three_differences_zero_of_common_kernel,
+    `LogicUnity.Lanes.AstraC4.strict_sink_not_full_middle_on_common_binary_image,
+    `LogicUnity.Lanes.AstraC4.strict_sink_both_singular_ternary_endpoints,
+    `LogicUnity.Lanes.AstraC4.strict_sink_singular_mixed_ranks,
+    `LogicUnity.Lanes.AstraC4.strict_sink_singular_matched_trit_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_sink_both_singular_two_middle_word_zero,
+    `LogicUnity.Lanes.AstraC4.regular_middle_common_kernel,
+    `LogicUnity.Lanes.AstraC4.strict_sink_both_singular_middle_regular,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_both_singular_binaries,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_singular_f_split,
+    `LogicUnity.Lanes.AstraC4.strict_three_state_middle_rank_two_of_one_singular,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_singular_f_regular_t,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_mixed_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_regular_f_singular_t,
+    `LogicUnity.Lanes.AstraC4.strict_three_state_singular_t_word_zero_on_range,
+    `LogicUnity.Lanes.AstraC4.strict_three_state_singular_t_split,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_singular_f_word_products,
+    `LogicUnity.Lanes.AstraC4.strict_sink_three_state_singular_t_word_products,
+    `LogicUnity.Lanes.AstraC4.strict_sink_singular_f_left_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_sink_singular_f_middle_pad_zero,
+    `LogicUnity.Lanes.AstraC4.strict_sink_singular_t_left_word_zero,
+    `LogicUnity.Lanes.AstraC4.strict_sink_singular_t_middle_pad_zero,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_singular_f_regular_t,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_regular_f_singular_t,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_binary_zero_middle_padded_bit_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_binary_one_middle_padded_bit_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_left_binary_zero_bit_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_sink_left_binary_one_bit_model,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryZeroMiddlePaddedRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryOneMiddlePaddedRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryZeroMiddlePaddedRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryOneMiddlePaddedRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryZeroMiddlePaddedRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryOneMiddlePaddedRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryZeroMiddlePaddedRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryOneMiddlePaddedRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryZeroMiddlePaddedRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.SinkBinaryOneMiddlePaddedRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryOneRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryOneRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryOneRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryOneRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryOneRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.uses,
+    `LogicUnity.Lanes.AstraC4.SinkLeftBinaryZeroRoutes.positive,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

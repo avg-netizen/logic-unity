@@ -9,7 +9,9 @@ open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 Matrix 
 
 noncomputable section
 
-private theorem regular_endpoint_images {V : Type*} [AddCommGroup V] [Module ℝ V]
+/-- A regular endpoint identifies equal-rank binary images and makes the middle trit
+surjective on their common image. -/
+theorem regular_endpoint_images {V : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] {F T A B C : Module.End ℝ V}
     (rel : LinearRadix F T A B C) (ba : Function.Bijective A)
     (rank : finrank ℝ F.range = finrank ℝ T.range) :
@@ -29,7 +31,9 @@ private theorem regular_endpoint_images {V : Type*} [AddCommGroup V] [Module ℝ
   rw [← same, ← LinearMap.range_comp, show B.comp T = T.comp A from rel.t0.symm,
     LinearMap.range_comp_of_range_eq_top T (LinearMap.range_eq_top.mpr ba.2)]
 
-private theorem binary_plane_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
+/-- On a common binary plane filled by binary zero and ternary one, every word
+with two binary differences vanishes. -/
+theorem binary_plane_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] {F T A B C : Module.End ℝ V}
     (rel : LinearRadix F T A B C) (hd : finrank ℝ F.range = 2)
     (fp : F.range.map F = F.range) (tp : T.range = F.range) (bp : F.range.map B = F.range)
@@ -163,6 +167,43 @@ private theorem full_mixed_images {V : Type*} [AddCommGroup V] [Module ℝ V]
   have tr := bt.symm.trans ((left B T rb (rel.t0 ▸ ta)).trans br)
   exact ⟨tr, (LinearMap.range_comp F B).symm.trans bf⟩
 
+/-- Rank balance on five singular three-state digits determines the four mixed ranks
+when the binary-zero square has full image and the middle trit cannot fill a common plane. -/
+theorem singular_component_mixed_ranks (D : Sym → Module.End ℝ (Fin 3 → ℝ))
+    (rel : LinearRadix (D .f) (D .t) (D .d0) (D .d1) (D .d2))
+    (rf : finrank ℝ (D .f).range = 2) (rt : finrank ℝ (D .t).range = 2)
+    (ra : finrank ℝ (D .d0).range = 2) (rb : finrank ℝ (D .d1).range = 2)
+    (rc : finrank ℝ (D .d2).range = 2) (ff : finrank ℝ (D .f * D .f).range = 2)
+    (forbid : ¬ ((D .t).range = (D .f).range ∧ (D .f).range.map (D .d1) = (D .f).range)) :
+    (D .t).range = (D .f).range ∧ finrank ℝ (D .t * D .t).range = 2 ∧
+      finrank ℝ (D .f * D .d1).range = 1 ∧ finrank ℝ (D .f * D .d2).range = 1 ∧
+      finrank ℝ (D .t * D .d0).range = 1 ∧ finrank ℝ (D .t * D .d1).range = 1 := by
+  let G := fun a => padDigit (D a)
+  have padded : RadixRelations (G .f) (G .t) (G .d0) (G .d1) (G .d2) := by
+    constructor <;> dsimp only [G] <;> rw [padDigit_mul, padDigit_mul] <;>
+      first | rw [rel.f0] | rw [rel.f1] | rw [rel.f2] | rw [rel.t0] | rw [rel.t1] | rw [rel.t2]
+  have rankG (a : Sym) (h : finrank ℝ (D a).range = 2) : (G a).rank = 3 := by
+    rw [show G a = padDigit (D a) from rfl, padDigit_rank, h]
+  have prod (a b : Sym) : (G a * G b).rank = finrank ℝ (D a * D b).range + 1 := by
+    rw [show G a * G b = padDigit (D a * D b) from padDigit_mul .., padDigit_rank]
+  have ff' : (G .f * G .f).rank = 3 := by rw [prod, ff]
+  have eq := mixed_rank_balance padded (rankG _ rf) (rankG _ rt) (rankG _ ra) (rankG _ rb) (rankG _ rc) ff'
+  have lo := AstraC3.product_rank_two (rankG _ rf) (rankG _ rc)
+  have hi := Matrix.rank_mul_le_left (G .f) (G .d2)
+  have drop : (G .f * G .d2).rank = 2 := by
+    by_contra h
+    rw [rankG _ rf] at hi
+    have full : (G .f * G .d2).rank = 3 := by omega
+    have other := eq.symm.trans full
+    rw [prod] at full other
+    exact forbid (full_mixed_images rel rf rt rb (Nat.succ.inj full) (Nat.succ.inj other))
+  have drop' := eq.symm.trans drop
+  obtain ⟨same, _, _, _, _, _, fb, tb, tt⟩ := radix_common_binary_image padded
+    (rankG _ rf) (rankG _ rt) (rankG _ ra) (rankG _ rb) (rankG _ rc) ff' drop drop'
+  rw [prod] at drop drop' fb tb tt
+  exact ⟨range_eq_of_padDigit_range_eq same, Nat.succ.inj tt, Nat.succ.inj fb, Nat.succ.inj drop,
+    Nat.succ.inj drop', Nat.succ.inj tb⟩
+
 /-- On the three-state complement with singular binary zero, strictness forces
 a common binary image plane, stable rank for binary one, and rank one for all
 four mixed products. -/
@@ -187,32 +228,8 @@ theorem strict_source_singular_f_common_plane_and_mixed_ranks (I : MatrixInterp 
   have rc := rank .d2 trivial hC
   have rb : finrank ℝ (D .d1).range = 2 :=
     strict_source_component_middle_rank_two I hw h00 hs s o source hc
-  let G := fun a => padDigit (D a)
-  have padded : RadixRelations (G .f) (G .t) (G .d0) (G .d1) (G .d2) := by
-    constructor <;> dsimp only [G] <;> rw [padDigit_mul, padDigit_mul] <;>
-      first | rw [rel.f0] | rw [rel.f1] | rw [rel.f2] | rw [rel.t0] | rw [rel.t1] | rw [rel.t2]
-  have rankG (a : Sym) (h : finrank ℝ (D a).range = 2) : (G a).rank = 3 := by
-    rw [show G a = padDigit (D a) from rfl, padDigit_rank, h]
-  have prod (a b : Sym) : (G a * G b).rank = finrank ℝ (D a * D b).range + 1 := by
-    rw [show G a * G b = padDigit (D a * D b) from padDigit_mul .., padDigit_rank]
-  have ff' : (G .f * G .f).rank = 3 := by rw [prod, ff]
-  have eq := mixed_rank_balance padded (rankG _ rf) (rankG _ rt) (rankG _ ra) (rankG _ rb) (rankG _ rc) ff'
-  have lo := AstraC3.product_rank_two (rankG _ rf) (rankG _ rc)
-  have hi := Matrix.rank_mul_le_left (G .f) (G .d2)
-  have drop : (G .f * G .d2).rank = 2 := by
-    by_contra h
-    rw [rankG _ rf] at hi
-    have full : (G .f * G .d2).rank = 3 := by omega
-    have other := eq.symm.trans full
-    rw [prod] at full other
-    exact strict_source_not_full_middle_on_common_binary_image I hw h00 hs s o source hc hf
-      (full_mixed_images rel rf rt rb (Nat.succ.inj full) (Nat.succ.inj other))
-  have drop' := eq.symm.trans drop
-  obtain ⟨same, _, _, _, _, _, fb, tb, tt⟩ := radix_common_binary_image padded
-    (rankG _ rf) (rankG _ rt) (rankG _ ra) (rankG _ rb) (rankG _ rc) ff' drop drop'
-  rw [prod] at drop drop' fb tb tt
-  exact ⟨range_eq_of_padDigit_range_eq same, Nat.succ.inj tt, Nat.succ.inj fb, Nat.succ.inj drop,
-    Nat.succ.inj drop', Nat.succ.inj tb⟩
+  exact singular_component_mixed_ranks D rel rf rt ra rb rc ff
+    (strict_source_not_full_middle_on_common_binary_image I hw h00 hs s o source hc hf)
 
 private theorem rank_one_image_word_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] {F T A B C : Module.End ℝ V} (rel : LinearRadix F T A B C)
@@ -232,21 +249,18 @@ private theorem rank_one_image_word_zero {V : Type*} [AddCommGroup V] [Module �
   rw [zero, LinearMap.zero_apply, map_zero] at eq
   exact eq.symm
 
-private theorem singular_source_trit_on_binary_plane (I : MatrixInterp 4)
-    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
-    (s o : Fin 4) (source : SourceSingleton I s) (hc : ∀ i, InClass I o i ↔ i ≠ s)
-    (hf : (localDigit I o .f).det = 0)
-    (c : Fin 3) (x : PlaneAmbient) (hx : x ∈ (threeStateDigit I s .f).range)
+/-- In the common binary plane, a trit on either side of a word containing
+a difference annihilates it. -/
+theorem common_binary_plane_trit_bounds (D : Sym → Module.End ℝ (Fin 3 → ℝ))
+    (rel : LinearRadix (D .f) (D .t) (D .d0) (D .d1) (D .d2))
+    (dim : finrank ℝ (D .f).range = 2) (ff : finrank ℝ (D .f * D .f).range = 2)
+    (same : (D .t).range = (D .f).range) (tt : finrank ℝ (D .t * D .t).range = 2)
+    (fb : finrank ℝ (D .f * D .d1).range = 1)
+    (c : Fin 3) (x : Fin 3 → ℝ) (hx : x ∈ (D .f).range)
     (w : List Bool) (hwc : 1 ≤ w.count true) :
-    let D := threeStateDigit I s
-    word (D .f) (D .t - D .f) w (D (tritSym c) x) = 0 := by
-  let D := threeStateDigit I s
+    word (D .f) (D .t - D .f) w (D (tritSym c) x) = 0 ∧
+      D (tritSym c) (word (D .f) (D .t - D .f) w x) = 0 := by
   let P := (D .f).range
-  have rel : LinearRadix (D .f) (D .t) (D .d0) (D .d1) (D .d2) :=
-    componentMinor_linearRadix I o (threeStateEmbedding s) (threeState_class_range I s o hc) hw
-  obtain ⟨same, tt, fb, _, _, _⟩ := strict_source_singular_f_common_plane_and_mixed_ranks
-    I hw h00 hs s o source hc hf
-  obtain ⟨_, dim, ff, _⟩ := strict_source_three_state_singular_f_split I hw h00 hs s o source hc hf
   have fp : P.map (D .f) = P := by
     apply Submodule.eq_of_le_of_finrank_le LinearMap.map_le_range
     rw [show P = (D .f).range from rfl, ← LinearMap.range_comp]
@@ -283,17 +297,59 @@ private theorem singular_source_trit_on_binary_plane (I : MatrixInterp 4)
     change finrank ℝ a.range = finrank ℝ ((D .f).range.map (D .d0)) at e
     rw [← same, ← LinearMap.range_comp, show (D .d0).comp (D .t) = (D .f) * (D .d1) from rel.f1.symm] at e
     exact e.trans fb
-  obtain ⟨br, cr, _, _⟩ := plane.common_image (bij fp) (bij tp)
-  have kill (z : P) (hz : z ∈ a.range) : word (D .f) (D .t - D .f) w (z : PlaneAmbient) = 0 := by
-    have zero := rank_one_image_word_zero plane dim (bij fp) (bij tp) ra w hwc z hz
-    have eq := word_intertwines f (t-f) (D .f) (D .t-D .f) P.subtype
-      (fun _ => rfl) (fun _ => rfl) w z
-    rw [zero, map_zero] at eq
-    exact eq.symm
-  fin_cases c
-  · exact kill (a ⟨x, hx⟩) (LinearMap.mem_range_self _ _)
-  · exact kill (b ⟨x, hx⟩) (br ▸ LinearMap.mem_range_self _ _)
-  · exact kill (d ⟨x, hx⟩) (cr ▸ LinearMap.mem_range_self _ _)
+  constructor
+  · obtain ⟨br, cr, _, _⟩ := plane.common_image (bij fp) (bij tp)
+    have kill (z : P) (hz : z ∈ a.range) : word (D .f) (D .t - D .f) w (z : PlaneAmbient) = 0 := by
+      have zero := rank_one_image_word_zero plane dim (bij fp) (bij tp) ra w hwc z hz
+      have eq := word_intertwines f (t-f) (D .f) (D .t-D .f) P.subtype
+        (fun _ => rfl) (fun _ => rfl) w z
+      rw [zero, map_zero] at eq
+      exact eq.symm
+    fin_cases c
+    · exact kill (a ⟨x, hx⟩) (LinearMap.mem_range_self _ _)
+    · exact kill (b ⟨x, hx⟩) (br ▸ LinearMap.mem_range_self _ _)
+    · exact kill (d ⟨x, hx⟩) (cr ▸ LinearMap.mem_range_self _ _)
+  · obtain ⟨_, kb, kc, kF, _, _⟩ := rank_one_ternary_plane_geometry dim plane (bij fp) (bij tp) ra
+    have diff (v : P) : t v - f v ∈ a.ker := by
+      by_cases eq : a.ker = a.range
+      · rw [eq]
+        exact (incident_plane_binary_descent plane (bij fp) (bij tp) ra eq).1 v
+      · exact (split_rank_one_ternary_plane dim plane (bij fp) (bij tp) ra eq).2.2.2.2 v
+    have inKer (v : P) : word f (t-f) w v ∈ a.ker := by
+      induction w with
+      | nil => simp at hwc
+      | cons b u ih =>
+        cases b
+        · exact kF.le (Submodule.mem_map_of_mem (ih (by simpa using hwc)))
+        · exact diff _
+    have eq := word_intertwines f (t-f) (D .f) (D .t - D .f) P.subtype
+      (fun _ => rfl) (fun _ => rfl) w ⟨x,hx⟩
+    change P.subtype _ = word (D .f) (D .t - D .f) w x at eq
+    rw [← eq]
+    have k := inKer ⟨x,hx⟩
+    have kb' : word f (t-f) w ⟨x,hx⟩ ∈ b.ker := kb.symm ▸ k
+    have kc' : word f (t-f) w ⟨x,hx⟩ ∈ d.ker := kc.symm ▸ k
+    fin_cases c
+    · exact congrArg P.subtype (LinearMap.mem_ker.mp k)
+    · exact congrArg P.subtype (LinearMap.mem_ker.mp kb')
+    · exact congrArg P.subtype (LinearMap.mem_ker.mp kc')
+
+private theorem singular_source_trit_on_binary_plane (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
+    (s o : Fin 4) (source : SourceSingleton I s) (hc : ∀ i, InClass I o i ↔ i ≠ s)
+    (hf : (localDigit I o .f).det = 0)
+    (c : Fin 3) (x : PlaneAmbient) (hx : x ∈ (threeStateDigit I s .f).range)
+    (w : List Bool) (hwc : 1 ≤ w.count true) :
+    let D := threeStateDigit I s
+    word (D .f) (D .t - D .f) w (D (tritSym c) x) = 0 := by
+  let D := threeStateDigit I s
+  let P := (D .f).range
+  have rel : LinearRadix (D .f) (D .t) (D .d0) (D .d1) (D .d2) :=
+    componentMinor_linearRadix I o (threeStateEmbedding s) (threeState_class_range I s o hc) hw
+  obtain ⟨same, tt, fb, _, _, _⟩ := strict_source_singular_f_common_plane_and_mixed_ranks
+    I hw h00 hs s o source hc hf
+  obtain ⟨_, dim, ff, _⟩ := strict_source_three_state_singular_f_split I hw h00 hs s o source hc hf
+  exact (common_binary_plane_trit_bounds D rel dim ff same tt fb c x hx w hwc).1
 
 /-- A fixed trit followed by either binary digit gives a two-difference bound
 on leading columns of the four-state source. -/

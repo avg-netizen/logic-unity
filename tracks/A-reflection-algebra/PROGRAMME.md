@@ -310,5 +310,8 @@ bound depend on the full shifted descendant trees.
 hierarchy and first-arity derivative absorption from A-R47. The higher
 arity and limit arguments for absorption are checked in
 [A-R55](notes/A-R55.md) using the standard range-intersection hierarchy.
-The comparison with `Lv` and `Sd`, and the cofinality and coordinate
-arguments for Ξ, retain their hand-proof grades.
+[A-R56](notes/A-R56.md) checks the comparison with `Lv` and `Sd`, the
+cofinality inequalities, and the finite-coordinate Veblen identification
+of Ξ. The bound for each existing rank of original BO is SVO·ω⁴.
+Wilken's normalized collapsing-notation identification retains its
+hand-proof grade.

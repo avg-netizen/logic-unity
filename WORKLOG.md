@@ -1657,3 +1657,19 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 255 local modules and audited 813 theorems using
   only standard axioms. All 260 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0011-64c457c5
+
+- **C.** Astra checked the singular-binary sink geometry and padding
+  bounds. Sol found and checked four new left and right certificates
+  for the cases with exactly one singular binary. Codex checked the
+  common-kernel quotient bound and combined the exclusions into the
+  two-state maximum for every strict candidate's support components.
+  [C-R36](tracks/C-collatz/notes/C-R36.md)
+- **A.** Astra checked the `Lv` and `Sd` comparison, cofinality, and
+  the independent finite-coordinate Veblen recurrence. Codex transferred
+  the original BO lower bound to the resulting small Veblen ordinal.
+  [A-R56](tracks/A-reflection-algebra/notes/A-R56.md)
+- The serial gate built 287 local modules and audited 918 theorems using
+  only standard axioms. All 292 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

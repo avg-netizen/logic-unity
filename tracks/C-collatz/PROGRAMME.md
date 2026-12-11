@@ -397,3 +397,11 @@ excludes every regular-binary sink, using two middle trits for unequal
 singleton diagonals. Any strict `3+1` candidate therefore has a sink
 singleton and persistent differences on a three-state component with
 a singular binary digit. [C-R35](notes/C-R35.md)
+
+C-R36 excludes the remaining singular-binary sinks, completing the
+`3+1` exclusion. With one singular binary the proof pads on the left
+for matching diagonals and on the right for unequal diagonals. With
+two singular binaries the proof uses the existing trit certificates
+or descends to a common-kernel quotient. Every strict candidate now
+has leading support components of size at most two.
+[C-R36](notes/C-R36.md)

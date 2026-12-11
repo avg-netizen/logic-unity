@@ -34,7 +34,7 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 255 local modules and audited 813 theorems.
+The aggregate run passed all 287 local modules and audited 918 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
 The main `LogicUnity.lean` root imports the new results as well; this isolated
@@ -49,7 +49,8 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | A-R49 / A-R52 | For every positive `n`, `paired n` reaches the original `OpusA6.L n` in `3*n+4` transient moves. The first limits have the stated quadratic length, terminal pair, literal limit case, and completion stability. The BO rank reduction, supremum, and cofinality ω have no transient-trace premise. | Rank existence below the first limits remains open. |
 | A-R51 / A-R53 | Stable-cut amplification for literal repeated blocks, Ξ·ω³ rank gain on successive positive pairs and first limits, Ξ·ω³ lower bound for `X5lim`, and Ξ·ω⁴ lower bound for an existing rank of original BO. | Existence and exact value of the full BO rank remain open. |
 | A-R47 / A-R54 | Veblen rebasing at every ordinal index and derivative absorption in the first arity. | See A-R55 for higher finite arities and their standard limit stages. |
-| A-R55 | Derivative absorption for every positive finite arity of the standard hierarchy, including equality of the range-intersection iterations at all positive ordinal stages. | The comparison with the repository's `Lv` and `Sd` and the identification of Ξ. |
+| A-R55 | Derivative absorption for every positive finite arity of the standard hierarchy, including equality of the range-intersection iterations at all positive ordinal stages. | See A-R56 for the comparison with `Lv` and `Sd`. |
+| A-R56 | The operator and coordinate comparisons identify Ξ with the finite-coordinate small Veblen ordinal. Every existing rank of original BO is at least SVO·ω⁴. | Wilken's collapsing-notation identification, BO rank existence, and its exact value. |
 | C-R21 | Real dimension-four mixed-rank equality under the six radix equations and corank-one/stable-square hypotheses; both mixed ranks are two under strict exact-leading orientation. | The arbitrary-field, arbitrary-finite-dimension version. |
 | C-R22 | The marked-row condition implies `BitDegree I 1`; weak orientation with diagonal digit leading blocks forces that condition; standard first-entry bounds exclude every strict rule, in every dimension. | The separate Cayley–Hamilton reduction of the all-powers marked-row condition to finitely many powers. |
 | C-R23 / C-R27 | Four-dimensional lower bounds for the augmented observable quotient and, for strict digit or right-marker rules, the unaugmented quotient. Full reachability and observability in ambient dimension four. A common invariant ternary-kernel line with nontrivial binary-zero action excludes same-sign generators. | The exact bounded-word description of the finite reachability and observability test. |
@@ -62,10 +63,11 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | C-R32 | Persistence on a rank-two, regular-binary three-state component requires a complementary ternary kernel carrying unequal binary actions. Two differences kill the ternary image plane. Strictness gives persistence in the three-state complement of a source singleton. | See C-R33 for the strictness exclusion in the source case with regular binaries. |
 | C-R33 | A ternary pad and checked quadratic prefix-bit certificate exclude regular binary blocks on the three-state complement of a source singleton under strictness. A persistent two-state component must have singular ternary one. | Source cases with singular binaries, sink cases, and the global contribution of persistent two-state components with singular ternary one. |
 | C-R34 | A fixed-zero certificate forces singular binary one throughout the strict source case. A left-trit certificate excludes matching sink diagonals with both complementary binaries regular. A zero-ternary sink forces persistence on the complement. | See C-R35 for the full source and regular-binary sink exclusions. |
-| C-R35 | All source singletons with a three-state complement and all regular-binary sinks with a three-state complement are excluded. Every strict `3+1` candidate has a sink singleton and a persistent complementary component with a singular binary digit. | The singular-binary sink case and the other reducible component sizes. |
+| C-R35 | All source singletons with a three-state complement and all regular-binary sinks with a three-state complement are excluded. Every strict `3+1` candidate has a sink singleton and a persistent complementary component with a singular binary digit. | See C-R36 for the singular-binary sink exclusion. |
+| C-R36 | Every `3+1` configuration is excluded. Every leading support component of a strict real dimension-four candidate has at most two states. | The partitions `2+2`, `2+1+1`, and `1+1+1+1`. |
 
 The ordinal calibrations in A-R46–A-R48/A-R50 retain their hand-proof grades.
-The table records the A-R47 identities checked in A-R54 and A-R55.
+The table records the A-R47 identities checked in A-R54 through A-R56.
 
 The full `p_BO` and original `p_init` rank problems and the general real
 dimension-four strict-interpretation problem remain open.

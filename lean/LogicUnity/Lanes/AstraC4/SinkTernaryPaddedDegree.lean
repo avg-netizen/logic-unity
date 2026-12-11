@@ -39,7 +39,7 @@ theorem sink_componentInclude_digit (I : MatrixInterp 4) (s : Fin 4)
     · intro j
       rw [componentInclude_at]
 
-private theorem sink_word_enters_component (I : MatrixInterp 4) (s : Fin 4)
+theorem sink_word_enters_component (I : MatrixInterp 4) (s : Fin 4)
     (sink : SinkSingleton I s) (diag : leading I .t s s = leading I .f s s)
     (x : V4) :
     wordSpace (leading I .f).mulVecLin (leading I .t - leading I .f).mulVecLin x 1 ≤
