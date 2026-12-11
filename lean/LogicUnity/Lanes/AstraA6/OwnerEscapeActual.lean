@@ -129,7 +129,7 @@ private theorem ownerWindowBoundary_parts {a n : ℕ} (w : ℕ) :
     intro U p ctx c
     exact ih (owner_window_positive_step ctx w c.1).1 c.2
 
-private theorem ownerWindowBoundary_actual_data {a n : ℕ} (w : ℕ) {U : Pat} {p : ℕ}
+theorem ownerWindowBoundary_actual_data {a n : ℕ} (w : ℕ) {U : Pat} {p : ℕ}
     (ctx : OwnerWindowPrefix U a p (n+1)) (c : WindowChoices w) :
     ∃ (pre : Pat) (d : ℕ) (t : EscapeTemplate),
       pre.length=a ∧ d+2<a ∧ Stable pre ∧ TerminalOwnerChain pre d n ∧
