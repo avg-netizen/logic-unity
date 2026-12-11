@@ -781,3 +781,25 @@ The short-offset reach law bounds each partner in a nested gadget
 by a power of the base. The endpoint reach then restricts to the
 top of the canonical power tuple, which realizes the other edges.
 [A-R58](tracks/A-reflection-algebra/notes/A-R58.md)
+
+Cayley–Hamilton reduces each difference-space step to finitely many
+powers, and dimension bounds the reachable seed words. Their combination
+turns the all-word degree condition into an exact bounded coefficient
+test. The homogeneous adapter preserves the affine column and both
+original markers; it gives a 29-letter coefficient witness for every
+strict real dimension-four candidate. [C-R39](tracks/C-collatz/notes/C-R39.md)
+
+The nested-gadget lower bound now crosses back to the original Lineages
+presentation. Multiplicative closure of a short original reach supplies
+the canonical power bounds, while original order and reflexivity turn
+the endpoint, high-node, and finite-top exclusions into exact terminal
+row classifications. The original-presentation upper half remains open.
+[A-R59](tracks/A-reflection-algebra/notes/A-R59.md)
+
+Adjacent-block swaps now connect missing support entries with strictness
+exclusions. In every remaining ordered pair layout of a strict candidate, removing either
+adjacent connection permits a forbidden ordering. Separately, an extra
+right difference removes the homogeneous coordinate, while suffix
+differences already have that coordinate zero. This converts the leading
+mixed bounds into full affine coefficient bounds and constrains the
+offsets used in the marked rewrite models. [C-R40](tracks/C-collatz/notes/C-R40.md)

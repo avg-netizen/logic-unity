@@ -23,6 +23,28 @@ PROJECT = Path(__file__).resolve().parent
 SOURCE = PROJECT.parent
 
 
+def local_source(module: str) -> Path:
+    if module.startswith("LogicUnity."):
+        return SOURCE.joinpath(*module.split(".")).with_suffix(".lean")
+    if module == "OriginalProblems.Patterns":
+        return PROJECT.joinpath("upstream", *module.split(".")).with_suffix(".lean")
+    raise RuntimeError(f"Unconfigured local module: {module}")
+
+
+def verify_upstream_sources() -> list[dict]:
+    """Require the verification mirror to match its exact upstream Git blob."""
+    entries = json.loads((PROJECT / "upstream/sources.json").read_text())
+    if [entry["module"] for entry in entries] != ["OriginalProblems.Patterns"]:
+        raise RuntimeError("Unexpected upstream mirror modules")
+    for entry in entries:
+        data = local_source(entry["module"]).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if (blob != entry["blob"] or len(data) != entry["bytes"] or
+                hashlib.sha256(data).hexdigest() != entry["sha256"]):
+            raise RuntimeError(f"Upstream source mismatch: {entry['module']}")
+    return entries
+
+
 def without_comments_and_strings(source: str) -> str:
     """Preserve line boundaries while skipping Lean's nested comments and strings."""
     out: list[str] = []
@@ -78,13 +100,13 @@ def import_plan(targets: list[str]) -> tuple[list[str], list[str]]:
             return
         if module in active:
             raise RuntimeError(f"Import cycle at {module}")
-        if not module.startswith("LogicUnity."):
+        if not module.startswith("LogicUnity.") and module != "OriginalProblems.Patterns":
             if not module.startswith("Mathlib."):
                 raise RuntimeError(f"Unconfigured external import: {module}")
             external.add(module)
             return
         active.add(module)
-        path = SOURCE.joinpath(*module.split(".")).with_suffix(".lean")
+        path = local_source(module)
         for line in without_comments_and_strings(path.read_text()).splitlines():
             match = re.match(r"^\s*(?:(?:public|private)\s+)?import\s+(.+)$", line)
             if match:
@@ -105,6 +127,7 @@ def main() -> None:
     parser.add_argument("--plan", action="store_true", help="print the import plan without compiling")
     parser.add_argument("--receipt", type=Path, help="write a successful build and axiom-audit receipt")
     args = parser.parse_args()
+    upstream_sources = verify_upstream_sources()
     config = tomllib.loads((PROJECT / "lakefile.toml").read_text())
     toolchain = (SOURCE / "lean-toolchain").read_text().strip()
     if (PROJECT / "lean-toolchain").read_text().strip() != toolchain:
@@ -150,9 +173,9 @@ def main() -> None:
     if args.receipt:
         sources = {}
         for module in modules:
-            path = SOURCE.joinpath(*module.split(".")).with_suffix(".lean")
+            path = local_source(module)
             sources[str(path.relative_to(SOURCE))] = hashlib.sha256(path.read_bytes()).hexdigest()
-        for name in ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "AxiomAudit.lean", "check_formalization.py"]:
+        for name in ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "AxiomAudit.lean", "check_formalization.py", "upstream/sources.json"]:
             path = PROJECT / name
             sources[str(path.relative_to(SOURCE))] = hashlib.sha256(path.read_bytes()).hexdigest()
         receipt = {
@@ -165,6 +188,7 @@ def main() -> None:
             "theorems_audited": int(match.group(1)),
             "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
             "result": "passed",
+            "upstream_sources": upstream_sources,
             "source_sha256": sources,
         }
         args.receipt.parent.mkdir(parents=True, exist_ok=True)

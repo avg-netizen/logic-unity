@@ -1,8 +1,11 @@
 # Verification of the structural proof additions
 
 This package checks the new Track A and Track C formalizations against the main
-package's exact Lean and mathlib versions. Its imports use only public mathlib
-dependencies; the sibling repositories are not needed for these targets.
+package's exact Lean and mathlib versions. Public dependencies are pinned to
+mathlib. The original-presentation targets also use one unchanged definition
+file from Lineages, mirrored under [`upstream`](upstream/README.md) at an exact
+commit. The gate verifies its Git blob SHA, SHA-256 and byte count before
+compilation; it needs no checkout or authentication for the sibling repository.
 
 From the repository root, with the pinned Lean toolchain on `PATH`:
 
@@ -16,6 +19,13 @@ builds keep the inherited moment certificate from competing for memory with
 other compiler processes. The certificate's route and moment checks are split
 into closed chunks, each checked by Lean's kernel and assembled using a proved
 list lemma. Its data, theorem statements and assumptions are unchanged.
+
+The three later sparse balance aggregates in `SourceBinaryPaddedBitCertificate`,
+`SourceBinaryOnePaddedBitCertificate`, and `SinkPaddedBitCertificate` use
+47, 50, and 31 checked chunk normal forms respectively. A private reducer
+produces only data; ordinary `decide +kernel` proofs certify each normal
+form and the final aggregate equality. The route data, features, original
+balance propositions, and public exclusion theorems are unchanged.
 
 `AxiomAudit.lean` checks typed theorem interfaces, requires the named theorem
 declarations to exist, and audits the transitive axioms of every theorem in the
@@ -34,9 +44,11 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 306 local modules and audited 1,096 theorems.
+The aggregate run passed all 319 local modules and audited 1,248 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
+The [source-identity control](results/upstream-source-control.json) confirms
+that the gate rejects a modified copy of the pinned Lineages definition.
 The main `LogicUnity.lean` root imports the new results as well; this isolated
 gate does not claim a build of the main package's unrelated targets.
 The additional `OpusA7.Split` target checks the existing downstream import
@@ -53,10 +65,11 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | A-R56 | The operator and coordinate comparisons identify Ξ with the finite-coordinate small Veblen ordinal. Every existing rank of original BO is at least SVO·ω⁴. | Wilken's collapsing-notation identification, BO rank existence, and its exact value. |
 | A-R57 | Given the stated Wilken reach laws, finite-exponent single arcs have the expected least sources and original raw ranks on the infinite shapes. The Γ gadget has least source Γ₀ and least partner Γ₀². | Derive the reach laws for the original presentation. |
 | A-R58 | Under the reach laws, any finite nested gadget forces a gamma base. The canonical powers are the coordinatewise least partners and reduce realization to one normalized reach. | Least base in the original presentation. |
+| A-R59 | From the original `presents` definition: the necessary nested normal form, all power-coordinate lower bounds, partner reach ceilings, and exact terminal endpoint/high/top rows. Under the explicit reach laws: ascending signed canonical realization and minimization. | Canonical positive attainment and complete reach laws for the original presentation; the source-proof least-base calibrations. |
 | C-R21 | Real dimension-four mixed-rank equality under the six radix equations and corank-one/stable-square hypotheses; both mixed ranks are two under strict exact-leading orientation. | The arbitrary-field, arbitrary-finite-dimension version. |
 | C-R22 | The marked-row condition implies `BitDegree I 1`; weak orientation with diagonal digit leading blocks forces that condition; standard first-entry bounds exclude every strict rule, in every dimension. | The separate Cayley–Hamilton reduction of the all-powers marked-row condition to finitely many powers. |
 | C-R23 / C-R27 | Four-dimensional lower bounds for the augmented observable quotient and, for strict digit or right-marker rules, the unaugmented quotient. Full reachability and observability in ambient dimension four. A common invariant ternary-kernel line with nontrivial binary-zero action excludes same-sign generators. | The exact bounded-word description of the finite reachability and observability test. |
-| C-R24 | The difference-space recurrence and dimension stabilization; every finite degree is bounded by one less than the state dimension; exact agreement with `MatrixInterp.coef`; finite bit degree excludes strictness in affine dimension at most four. | The finite-power cutoff, bounded-word basis and implementation-correctness proof for the rational decision algorithm; formal verification of its explicit weak countermodel. |
+| C-R24 / C-R39 | The difference-space recurrence and dimension bound; exact finite-power and reachable-word generators; equivalence with the bounded coefficient test; exact agreement with `MatrixInterp.coef`; a strict dimension-four candidate has a nonzero coefficient with at least five differences and mask length at most 29. | Correctness of the Python echelon-basis implementation and formal verification of its explicit weak countermodel. |
 | C-R25 / C-R26 | Exclusion of `A(ker F)=0`, common invariant binary image, mixed ranks and rank stability of T in the real dimension-four exact-leading residual. | The arbitrary-field and dimension version. |
 | C-R28 | Common ambient ternary kernel line and common ternary image plane for the restrictions to the binary image in strict real dimension four. Both binary maps carry the line and plane onto themselves. Every nonzero kernel vector has a positive and a negative coordinate. The ternary-zero block cannot send the image plane into the kernel. | See C-R29 for the marked strictness exclusion. |
 | C-R29 | Strictness is impossible for exact-leading and for strongly connected real dimension-four interpretations under the standard first-entry bounds. The checker verifies both padded moment certificates and their full affine-column and marker interface. | Reducible non-exact-leading real dimension four remains open. |
@@ -69,6 +82,7 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | C-R36 | Every `3+1` configuration is excluded. Every leading support component of a strict real dimension-four candidate has at most two states. | See C-R37 for the `2+2` exclusion. |
 | C-R37 | Singular-binary two-state classification, one-sided and two-sided component padding, and exact marked certificates excluding all `2+2` supports. | The partitions `2+1+1` and `1+1+1+1`. |
 | C-R38 | All terminal persistence patterns for ordered singleton supports are excluded. Strictness forces a path from an unequal to a matching binary diagonal. Separate difference thresholds hold for the remaining split-prefix layouts. Both end-position pairs with matching singleton diagonals are excluded. | Rewrite balances for the remaining split layouts and the remaining ordered `2+1+1` cases. |
+| C-R40 | Strict candidates with a supplied ordered `2+1+1` decomposition and an identified actual two-state support class reduce to three patterns with positive adjacent entries. A pair in the middle is persistent, both singleton endpoints match, and two marked split models hold. Exact full affine expansions and constrained offsets refine the three singleton layouts without a right pad. | Construction of the ordered decomposition from a bare partition, closing balances for the three pair patterns and four singleton patterns, and an offset refinement with the extra right pad. |
 
 The original-presentation A-R46 bridge and the remaining calibrations in A-R47–A-R48/A-R50 retain their hand-proof grades.
 The table records the A-R47 identities checked in A-R54 through A-R56.

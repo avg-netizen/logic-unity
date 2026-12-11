@@ -2,7 +2,21 @@
 
 Private. Opened 2026-12-09.
 
-## Continuation from c86e175
+## Continuation from f4570aea — 2026-12-11
+
+- [C-R39](tracks/C-collatz/notes/C-R39.md) checks the finite generators of
+  the marked-degree test. Every strict dimension-four candidate has a nonzero
+  marked coefficient with at least five differences and mask length at most 29.
+- [C-R40](tracks/C-collatz/notes/C-R40.md) reduces strict candidates with a
+  supplied ordered `2+1+1` decomposition and an identified actual two-state
+  support class to three patterns with positive adjacent block entries.
+  When the pair is in the middle, it must be persistent and both singleton endpoints match.
+  The full affine offset is also constrained in three remaining singleton layouts.
+- [A-R59](tracks/A-reflection-algebra/notes/A-R59.md) derives nested-gadget
+  necessary normalization and canonical terminal rows from the original
+  Lineages presentation. The necessary half no longer assumes Wilken reach laws.
+
+## Results already present at f4570aea
 
 - [C-R38](tracks/C-collatz/notes/C-R38.md) excludes every terminal run of
   unequal diagonals in the singleton partition and both end-position pairs with matching singletons.
@@ -35,10 +49,11 @@ revision. Their exact coverage and reproducible build command are in
 | [A-R56](tracks/A-reflection-algebra/notes/A-R56.md) | The repository operators agree with the finite-coordinate Veblen sections. Ξ equals the small Veblen ordinal in that convention, and any rank of original BO is at least SVO·ω⁴. |
 | [A-R57](tracks/A-reflection-algebra/notes/A-R57.md) | Under Wilken reach laws, finite-exponent single arcs have their predicted least Veblen sources, and the Γ gadget has least source Γ₀ and least partner Γ₀². |
 | [A-R58](tracks/A-reflection-algebra/notes/A-R58.md) | Under the same reach laws, the nested gadget forces a gamma base and the canonical powers minimize all its partners simultaneously. |
+| [A-R59](tracks/A-reflection-algebra/notes/A-R59.md) | The original additive presentation forces the gamma base, every canonical partner bound, and normalized top reach. Canonical endpoints, positive high nodes and finite tops have only reflexive outgoing row-one edges. Signed canonical attainment remains conditional on the explicit Wilken reach laws. |
 | C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
 | C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
 | [C-R23 / C-R27](tracks/C-collatz/notes/C-R27.md) | Exact-leading strictness requires at least four observable dimensions. A strict digit or right-marker rule forces the same bound using suffix differences alone. In dimension four the corresponding reachability and observability are full. A common invariant ternary-kernel line with nontrivial binary-zero action must have mixed-sign generators. |
-| C-R24 | The difference-space recurrence and dimension bound over arbitrary fields; the exact `MatrixInterp.coef` adapter; finite marked degree iff degree at most the affine dimension; strict dimension four forces infinite marked bit degree. |
+| [C-R24 / C-R39](tracks/C-collatz/notes/C-R39.md) | The difference-space recurrence and dimension bound over arbitrary fields; finite-power and bounded-word generators; the exact `MatrixInterp.coef` adapter; a finite coefficient test for each degree; strict dimension four has a nonzero coefficient with at least five differences and mask length at most 29. |
 | [C-R25 / C-R26](tracks/C-collatz/notes/C-R26.md) | Strict real dimension-four exact-leading interpretations require a common invariant hyperplane `im F = im T` with both binary blocks onto it, `rank(FB) = rank(TB) = 2`, and `rank(T²) = 3`. |
 | [C-R28](tracks/C-collatz/notes/C-R28.md) | In the strict real dimension-four exact-leading family, the ternary blocks share an ambient kernel line with mixed-sign generators. Their restrictions to the common binary image share an image plane. Both binary maps preserve the line and plane, and ternary zero cannot send the plane into the line. |
 | [C-R29](tracks/C-collatz/notes/C-R29.md) | Weakly orienting real dimension-four interpretations with the standard first-entry bounds and exact leading radix equations cannot orient any rule strictly. This includes strongly connected leading digit supports. |
@@ -51,6 +66,7 @@ revision. Their exact coverage and reproducible build command are in
 | [C-R36](tracks/C-collatz/notes/C-R36.md) | The remaining singular-binary sinks are excluded. Every leading support component of a strict real dimension-four candidate has at most two states. |
 | [C-R37](tracks/C-collatz/notes/C-R37.md) | One-sided padding for finite components and paired trits for persistent components exclude the entire `2+2` partition in real dimension four. |
 | [C-R38](tracks/C-collatz/notes/C-R38.md) | Every strict all-singleton candidate has a digit-support path from an unequal state to a matching one. A pair at either end of an ordered `2+1+1` support is excluded when both singletons match. |
+| [C-R40](tracks/C-collatz/notes/C-R40.md) | Strict candidates with a supplied ordered `2+1+1` decomposition identifying the actual two-state support class reduce to `Q P N`, `N Q N`, and `N P Q` in application order, with positive adjacent block entries. A pair in the middle is persistent and has two mixed bounds around an interior trit. Exact affine coefficient models constrain offsets and anchored suffix differences in `NPNN`, `NNPN`, and `NPPN`. |
 
 The inherited degree-four certificate is now assembled from smaller closed
 kernel checks with unchanged route data, weights and theorem statements. Its
@@ -59,7 +75,7 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 306 local modules and 1,096 audited theorems.
+covers 319 local modules and 1,248 audited theorems.
 
 The canonical presentation’s two-sided A-R46 bridge, the remaining ordinal
 calibrations in A-R47–A-R48/A-R50, the finite quotient description in C-R23,

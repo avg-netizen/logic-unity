@@ -110,10 +110,10 @@ theorem three_component_product_zero (I : MatrixInterp 4) {n m l : ℕ}
   simpa only [D, Pi.zero_apply, threeBlockAction, List.map_append, List.prod_append, Module.End.mul_apply]
     using t i (by omega)
 
-private def blockMask (w : List Bool) : List ThreeBlockFactor :=
+def blockMask (w : List Bool) : List ThreeBlockFactor :=
   w.map fun b => if b then none else some ⟨.f, trivial⟩
 
-private theorem blockMask_action {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem blockMask_action {V : Type*} [AddCommGroup V] [Module ℝ V]
     (D : Sym → Module.End ℝ V) (w : List Bool) :
     threeBlockAction D (blockMask w) = word (D .f) (D .t - D .f) w := by
   induction w with
@@ -123,7 +123,7 @@ private theorem blockMask_action {V : Type*} [AddCommGroup V] [Module ℝ V]
     · exact congrArg (D .f * ·) ih
     · exact congrArg ((D .t - D .f) * ·) ih
 
-private theorem split_difference_count (w : List Bool) (k l : ℕ) (h : k + l ≤ w.count true) :
+theorem split_difference_count (w : List Bool) (k l : ℕ) (h : k + l ≤ w.count true) :
     ∃ u v, w = u ++ v ∧ k ≤ u.count true ∧ l ≤ v.count true := by
   induction w generalizing k with
   | nil =>
@@ -141,7 +141,7 @@ private theorem split_difference_count (w : List Bool) (k l : ℕ) (h : k + l �
         obtain ⟨u, v, rfl, hu, hv⟩ := ih k (by simp at h; omega)
         exact ⟨true :: u, v, rfl, by simpa using hu, hv⟩
 
-private theorem block_action_append {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem block_action_append {V : Type*} [AddCommGroup V] [Module ℝ V]
     (D : Sym → Module.End ℝ V) (s t : List ThreeBlockFactor) :
     threeBlockAction D (s ++ t) = threeBlockAction D s * threeBlockAction D t := by
   simp [threeBlockAction, List.prod_append]
@@ -178,7 +178,7 @@ theorem three_component_padded_word_zero (I : MatrixInterp 4) {n m l : ℕ}
   rw [eqE]
   simpa only [D, block_action_append, blockMask_action, word_append, Module.End.mul_apply] using H
 
-private theorem matching_singleton_word_zero (I : MatrixInterp 4) (e : Fin 1 ↪ Fin 4)
+theorem matching_singleton_word_zero (I : MatrixInterp 4) (e : Fin 1 ↪ Fin 4)
     (agrees : leading I .t (e 0) (e 0) = leading I .f (e 0) (e 0))
     (x : Fin 1 → ℝ) (w : List Bool) (count : 1 ≤ w.count true) :
     word (componentMinor I e .f).mulVecLin

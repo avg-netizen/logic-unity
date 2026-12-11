@@ -6,6 +6,7 @@ import LogicUnity.Lanes.AstraA6.FiniteArityAbsorption
 import LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates
 import LogicUnity.Lanes.AstraA6.SingleArcReflection
 import LogicUnity.Lanes.AstraA6.NestedGadgetReflection
+import LogicUnity.Lanes.AstraA6.CanonicalNestedEdges
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -30,10 +31,13 @@ import LogicUnity.Lanes.AstraC4.TwoPlusTwoExclusion
 import LogicUnity.Lanes.AstraC4.SingletonFiltration
 import LogicUnity.Lanes.AstraC4.ThreeComponentFiltration
 import LogicUnity.Lanes.AstraC4.SplitPrefixBitModel
+import LogicUnity.Lanes.AstraC4.PairEndFiltration
+import LogicUnity.Lanes.AstraC4.SingletonMixedOffsets
 import LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne
 import LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
+import LogicUnity.Lanes.AstraC4.MarkedDegreeFiniteCheck
 import Lean.Util.CollectAxioms
 
 /-! Typed interface checks keep the recorded conclusions and hypotheses fixed. -/
@@ -251,6 +255,49 @@ example (I : MatrixInterp 4) (singletons : ∀ i j, InClass I i j → i = j)
     ∃ i j : Fin 4, returnsTo I i j ∧ leading I .t i i ≠ leading I .f i i ∧
       leading I .t j j = leading I .f j j :=
   strict_singleton_partition_unequal_reaches_equal I singletons hw h00 hs
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC4 in
+example {d : ℕ} (I : MatrixInterp d) (D : ℕ) :
+    BitDegree I D ↔ ∀ m : List Bool, D < m.count true →
+      m.length ≤ (d + 1) * (D + 2) - 1 → I.coef m = 0 :=
+  bitDegree_iff_bounded_words I D
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) :
+    ∃ m : List Bool, m.length ≤ 29 ∧ 5 ≤ m.count true ∧ I.coef m ≠ 0 :=
+  strict_dim4_short_difference_witness I hw h00 hs
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3
+  LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r)
+    (first last : Fin 1 ↪ Fin 4) (middle : Fin 2 ↪ Fin 4)
+    (order : ThreeComponentOrder I first middle last)
+    (o : Fin 4) (hc : ∀ i, InClass I o i ↔ i ∈ Set.range middle) :
+    leading I .t (first 0) (first 0) = leading I .f (first 0) (first 0) ∧
+      leading I .t (last 0) (last 0) = leading I .f (last 0) (last 0) ∧
+      (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+        bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0) :=
+  ⟨strict_middle_pair_first_matching I hw h00 hs first last middle order o hc,
+    strict_three_component_last_singleton_matching I hw h00 hs first middle last order,
+    strict_middle_pair_persistent I hw h00 hs first last middle order o hc⟩
+
+open OriginalProblems.Patterns LogicUnity.Lanes.AstraA6 Ordinal in
+example {allowed : ℕ → Prop} {R : Rows}
+    (hR : presents allowed true R) (h1 : allowed 1)
+    {d m x : ℕ} {a : Ordinal.{0}} {b : Fin (d + 1) → Ordinal.{0}}
+    (g : NestedGadgetAt (R 1) d m x a b) :
+    veblen a 0 = a ∧ (∀ i : Fin (d + 1), nestedPower a i ≤ b i) ∧
+      R 1 a (nestedTop a (nestedPower a d) m x) :=
+  presented_nested_normalization hR h1 g
+
+open OriginalProblems.Patterns LogicUnity.Lanes.AstraA6 Ordinal in
+example {allowed : ℕ → Prop} {R : Rows}
+    (hR : presents allowed true R) (h1 : allowed 1)
+    {a : Ordinal.{0}} (hg : veblen a 0 = a) (i : ℕ) (c : Ordinal.{0}) :
+    R 1 (nestedPower a i + a) c ↔ c = nestedPower a i + a :=
+  presented_nested_endpoint_row_iff hR h1 hg i c
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -742,6 +789,35 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.no_strict_of_leftmost_pair_matching_singletons,
     `LogicUnity.Lanes.AstraC4.pad_bit_model_of_split_prefix,
     `LogicUnity.Lanes.AstraC4.split_prefix_model_of_ordered_middle_pads,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.next_eq_finiteNext,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.wordSpace_zero_eq_shortSpace,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.finiteSpaces_eq_wordSpace,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.degreeLE_iff_bounded_words,
+    `LogicUnity.Lanes.AstraC4.bitDegree_iff_bounded_words,
+    `LogicUnity.Lanes.AstraC4.finite_bitDegree_iff_bounded_words,
+    `LogicUnity.Lanes.AstraC4.strict_dim4_short_difference_witness,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_middle_pair_nonpersistent,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_middle_pair_unequal_first,
+    `LogicUnity.Lanes.AstraC4.strict_middle_pair_split_models,
+    `LogicUnity.Lanes.AstraC4.strict_leftmost_pair_singleton_pattern,
+    `LogicUnity.Lanes.AstraC4.strict_rightmost_pair_singleton_link,
+    `LogicUnity.Lanes.AstraC4.strict_rightmost_pair_pair_link,
+    `LogicUnity.Lanes.AstraC4.strict_middle_pair_adjacent_links,
+    `LogicUnity.Lanes.AstraC4.strict_leftmost_pair_adjacent_links,
+    `LogicUnity.Lanes.AstraC4.homogeneous_split_zero_of_leading,
+    `LogicUnity.Lanes.AstraC4.fullSplit_value_expand,
+    `LogicUnity.Lanes.AstraC4.fullSplitCoefficient_zero_of_leading,
+    `LogicUnity.Lanes.AstraC4.fullSplitCoefficient_gap_zero_of_leading,
+    `LogicUnity.Lanes.AstraC4.singleton_affine_model_of_leading_split,
+    `LogicUnity.Lanes.AstraC4.singleton_affine_model_of_ordered_middle_pad,
+    `LogicUnity.Lanes.AstraC4.ordered_singleton_mixed_coefficients,
+    `LogicUnity.Lanes.AstraA6.nested_partner_reach_iff,
+    `LogicUnity.Lanes.AstraA6.signed_nested_realization_iff,
+    `LogicUnity.Lanes.AstraA6.presented_nested_normalization,
+    `LogicUnity.Lanes.AstraA6.presented_nested_partner_ceiling,
+    `LogicUnity.Lanes.AstraA6.presented_nested_endpoint_row_iff,
+    `LogicUnity.Lanes.AstraA6.presented_nested_high_row_iff,
+    `LogicUnity.Lanes.AstraA6.presented_nested_top_row_iff,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

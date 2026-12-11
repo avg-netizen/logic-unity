@@ -7,6 +7,7 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates",
   "LogicUnity.Lanes.AstraA6.SingleArcReflection",
   "LogicUnity.Lanes.AstraA6.NestedGadgetReflection",
+  "LogicUnity.Lanes.AstraA6.CanonicalNestedEdges",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
   "LogicUnity.Lanes.AstraC4.ObservableKernelLine",
@@ -27,10 +28,13 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraC4.SingletonFiltration",
   "LogicUnity.Lanes.AstraC4.ThreeComponentFiltration",
   "LogicUnity.Lanes.AstraC4.SplitPrefixBitModel",
+  "LogicUnity.Lanes.AstraC4.PairEndFiltration",
+  "LogicUnity.Lanes.AstraC4.SingletonMixedOffsets",
   "LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne",
   "LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
+  "LogicUnity.Lanes.AstraC4.MarkedDegreeFiniteCheck",
   "LogicUnity.Lanes.OpusA7.Split"
 ]
 
@@ -42,3 +46,7 @@ rev = "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56"
 [[lean_lib]]
 name = "LogicUnity"
 srcDir = ".."
+
+[[lean_lib]]
+name = "OriginalProblems"
+srcDir = "upstream"

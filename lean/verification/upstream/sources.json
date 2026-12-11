@@ -1,0 +1,11 @@
+[
+  {
+    "repo": "avg-netizen/logic-lineages",
+    "commit": "65230c260fca13b3fba2f86e10a072be32b71668",
+    "path": "lean/OriginalProblems/Patterns.lean",
+    "blob": "1845963f6f229ed37aca4763ff2dabfe2b7c688d",
+    "module": "OriginalProblems.Patterns",
+    "sha256": "a826f5a57fb5fe8d769b5e8dd3030083fc488cfc65884168ee6e9f2027d8b85c",
+    "bytes": 7085
+  }
+]

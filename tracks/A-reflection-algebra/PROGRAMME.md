@@ -326,3 +326,13 @@ presentation remains open in Lean.
 calculation under the same reach laws. At a gamma base the full
 positive diagram is equivalent to the single reach to the top of
 the power tuple. The least base remains a source-proof calibration.
+
+[A-R59](notes/A-R59.md) derives the necessary nested-gadget normalization
+directly from the original `OriginalProblems.Patterns.presents` definition
+with addition and row one enabled. It checks the gamma-base equation,
+every canonical power lower bound, and the reach to the normalized top
+without assuming `WilkenReachLaws`. It also checks the canonical partner
+ceilings and the exact terminal rows of endpoints, positive high nodes,
+and finite tops. The signed attainment theorem still uses the explicit
+reach laws. Original-presentation positive attainment, least-base
+calibration, and full BO and `p_init` rank existence remain open.

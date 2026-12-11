@@ -1703,3 +1703,44 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 306 local modules and audited 1,096 theorems
   using only standard axioms. All 311 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-11 — continuation from f4570aea
+
+- The starting point is `f4570aea6c1f42f65d7d172677a3fe74e492a830`,
+  including the existing exact-leading, `3+1`, and `2+2` exclusions.
+- **C.** The finite-power and bounded-word difference-space generators
+  are kernel-checked over arbitrary fields. The original marked coefficient
+  adapter gives an exact finite test for every degree and a nonzero mask
+  of length at most 29 with at least five differences for every strict
+  real dimension-four candidate. [C-R39](tracks/C-collatz/notes/C-R39.md)
+- **C.** The full affine split expansion now constrains the common
+  empty-tail offset as well as the anchored suffix differences, with
+  both original markers. The executable feature extractor has a checked
+  `PadModelFor` interface. [C-R40](tracks/C-collatz/notes/C-R40.md)
+- **C.** Strict candidates with supplied ordered `2+1+1` decompositions reduce to three patterns
+  with positive adjacent block entries. A middle pair must be persistent
+  and both singleton endpoints must match. The same interior trit gives
+  the two mixed thresholds `(2,1)` and `(1,2)`. All three pair patterns
+  and all four singleton patterns remain open.
+- **A.** The original additive Lineages presentation supplies the
+  necessary nested-gadget normal form, every canonical power lower
+  bound, partner ceilings, and exact terminal endpoint/high/top rows.
+  These necessary-half results do not assume `WilkenReachLaws`. Signed
+  ascending attainment and minimization remain explicitly conditional
+  on those laws. [A-R59](tracks/A-reflection-algebra/notes/A-R59.md)
+- The isolated gate uses the unchanged original `Patterns.lean` definition
+  from Lineages commit `65230c260fca13b3fba2f86e10a072be32b71668`.
+  Its Git blob, SHA-256, and byte count are checked before compilation.
+  A modified-source negative control is rejected.
+- Three inherited sparse balance reductions exceeded the available
+  build resources. Their exact balances now assemble 47, 50, and 31
+  separately kernel-checked chunk normal forms. The route data,
+  public statements, and hypotheses are unchanged; all three rebuilt
+  and passed their public theorem axiom checks.
+- The combined serial gate built **319 local modules** and audited **1,248 theorems**,
+  allowing only `propext`, `Classical.choice`, and `Quot.sound`. All **325**
+  recorded source/configuration hashes match this continuation.
+  [Verification receipt](lean/verification/results/formalization.json)
+- The refreshed negative control rejects an injected `sorryAx` proof gap
+  with the current audit source. The pinned-source control also rejects
+  an altered Lineages definition.
