@@ -1585,3 +1585,16 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 203 local modules and audited 535 theorems using
   only standard axioms. All 208 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0006-560a1c80
+
+- **C.** Astra checked the restriction of the padded component to its
+  actual coordinates, including rank and determinant transfer in two
+  states. Sol proved the common rank-one ternary kernel and image and
+  the vanishing bound when the two lines coincide. Codex proved the
+  split action and its persistence criterion, then applied them to the
+  actual two-state components in the strict residual.
+  [C-R31](tracks/C-collatz/notes/C-R31.md)
+- The serial gate built 209 local modules and audited 574 theorems using
+  only standard axioms. All 214 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

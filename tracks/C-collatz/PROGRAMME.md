@@ -355,3 +355,10 @@ with both binary zero and ternary one regular on the three-state block
 is excluded. The rank bounds and scalar constraints force the
 ternary-one block to have rank two throughout the strict `3+1` source
 residual. [C-R30](notes/C-R30.md)
+
+C-R31 checks the structure of a persistent two-state component with
+both binary digits invertible. Its three ternary digits coincide, and
+the ternary image and kernel are complementary lines. Binary action
+agrees on the image, and persistence comes from disagreement on the
+kernel. In a component of any size, regular ternary one forces the
+binary digits to be singular together. [C-R31](notes/C-R31.md)

@@ -11,6 +11,7 @@ import LogicUnity.Lanes.AstraC4.TernaryPlaneAction
 import LogicUnity.Lanes.AstraC4.TernaryDescentDegree
 import LogicUnity.Lanes.AstraC4.SourceBlockDegree
 import LogicUnity.Lanes.AstraC4.PersistentLocalDifference
+import LogicUnity.Lanes.AstraC4.TwoStatePersistence
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -132,6 +133,16 @@ example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 
     (hclass : ∀ i, InClass I o i ↔ i ≠ s) :
     ((LogicUnity.Lanes.AstraC2.leading I .d1).submatrix s.succAbove s.succAbove).rank = 2 :=
   strict_source_component_middle_rank_two I hw h00 hs s o source hclass
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) (o : Fin 4) (e : Fin 2 ↪ Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range e)
+    (hf : (localDigit I o .f).det ≠ 0) (ht : (localDigit I o .t).det ≠ 0)
+    (hp : ∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0) :
+    componentMinor I e .d1 = componentMinor I e .d0 :=
+  (persistent_two_state_component_structure I hw h00 hs o e hc hf ht hp).2.2.2.1
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -273,6 +284,32 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.strict_source_component_middle_rank_two,
     `LogicUnity.Lanes.AstraC4.strict_dim4_persistent_local_difference,
     `LogicUnity.Lanes.AstraC4.strict_dim4_persistent_singular_component,
+    `LogicUnity.Lanes.AstraC4.componentInclude_at,
+    `LogicUnity.Lanes.AstraC4.componentInclude_out,
+    `LogicUnity.Lanes.AstraC4.componentProject_include,
+    `LogicUnity.Lanes.AstraC4.localDigit_at_component,
+    `LogicUnity.Lanes.AstraC4.localDigit_outside,
+    `LogicUnity.Lanes.AstraC4.componentProject_digit,
+    `LogicUnity.Lanes.AstraC4.componentInclude_digit,
+    `LogicUnity.Lanes.AstraC4.componentMinor_linearRadix,
+    `LogicUnity.Lanes.AstraC4.local_difference_outside,
+    `LogicUnity.Lanes.AstraC4.local_difference_word_outside,
+    `LogicUnity.Lanes.AstraC4.componentProject_word,
+    `LogicUnity.Lanes.AstraC4.local_bitTerm_zero_of_componentMinor,
+    `LogicUnity.Lanes.AstraC4.twoState_local_det_minor,
+    `LogicUnity.Lanes.AstraC4.twoState_local_rank_le_minor_add_two,
+    `LogicUnity.Lanes.AstraC4.twoState_strict_minor_rank_ge_one,
+    `LogicUnity.Lanes.AstraC4.twoState_strict_singular_minor_rank_one,
+    `LogicUnity.Lanes.AstraC4.twoState_minor_bijective_of_regular,
+    `LogicUnity.Lanes.AstraC4.rank_one_ternary_plane_geometry,
+    `LogicUnity.Lanes.AstraC4.incident_plane_binary_descent,
+    `LogicUnity.Lanes.AstraC4.incident_plane_two_differences_zero,
+    `LogicUnity.Lanes.AstraC4.split_rank_one_ternary_plane,
+    `LogicUnity.Lanes.AstraC4.persistent_rank_one_ternary_plane,
+    `LogicUnity.Lanes.AstraC4.rank_one_plane_persistent_iff_kernel_disagreement,
+    `LogicUnity.Lanes.AstraC4.binary_singular_iff_of_regular_middle,
+    `LogicUnity.Lanes.AstraC4.strict_dim4_persistent_component_rank_dichotomy,
+    `LogicUnity.Lanes.AstraC4.persistent_two_state_component_structure,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with

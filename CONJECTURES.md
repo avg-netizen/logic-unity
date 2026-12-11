@@ -1875,3 +1875,13 @@ ternary one is singular. For a source singleton and complementary
 three-state component, strictness forces the ternary-one block
 on the three-state component to have rank two.
 [C-R30](tracks/C-collatz/notes/C-R30.md)
+
+## Lean update X0006-560a1c80
+
+**LU-C-T47** — CONSTRAINT, KERNEL-CHECKED. A persistent component of a
+strict real dimension-four interpretation has singular ternary one or
+two singular binary digits. For a two-state component with two
+invertible binary digits, persistence forces three identical rank-one
+ternary digits. The binary difference has image equal to their common
+kernel, complementary to the common ternary image.
+[C-R31](tracks/C-collatz/notes/C-R31.md)

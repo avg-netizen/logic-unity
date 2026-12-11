@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-11T03:24:38.533456+00:00",
+  "checked_at_utc": "2026-12-11T03:41:14.457976+00:00",
   "lean_version": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
   "toolchain": "leanprover/lean4:v4.32.0-rc1",
   "mathlib_revision": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
@@ -17,12 +17,13 @@
     "LogicUnity.Lanes.AstraC4.TernaryDescentDegree",
     "LogicUnity.Lanes.AstraC4.SourceBlockDegree",
     "LogicUnity.Lanes.AstraC4.PersistentLocalDifference",
+    "LogicUnity.Lanes.AstraC4.TwoStatePersistence",
     "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
     "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
     "LogicUnity.Lanes.OpusA7.Split"
   ],
-  "local_modules_checked": 203,
-  "theorems_audited": 535,
+  "local_modules_checked": 209,
+  "theorems_audited": 574,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -232,11 +233,17 @@
     "LogicUnity/Lanes/AstraC4/SourceComponentRanks.lean": "b7f3d2ba2197e9603936c3dd8184a25e840543cc8333144140451da6568d628b",
     "LogicUnity/Lanes/AstraC4/SourceBlockDegree.lean": "1a2f6ae9af6d5bfac1089abcf5c09362d9feb9cc73b4dc1adb26e41e37d654af",
     "LogicUnity/Lanes/AstraC4/PersistentLocalDifference.lean": "715a314790f6ac009663634085b4f9815976f47a1188332fffeb3a79f99f6e8d",
+    "LogicUnity/Lanes/AstraC4/ComponentRestriction.lean": "38a444d4b15d0bb4b01c14ad4029f65005f0ecdcb92e9ac310a8eb305466c500",
+    "LogicUnity/Lanes/AstraC4/TwoStateComponentRank.lean": "220d94b6e94a9c535fc769242930a7975ee7e61c7d02e64339488f375be64d2e",
+    "LogicUnity/Lanes/AstraC4/RankOneTernaryPlane.lean": "dcf2649411db558cbf592d010872c1905e1b0bf886e588e8f4239807d96aa51b",
+    "LogicUnity/Lanes/AstraC4/IncidentTernaryPlane.lean": "d920b604e67f52cc41824c29396f5507af9c86f971504a323a0c8a4877246997",
+    "LogicUnity/Lanes/AstraC4/SplitTernaryPlane.lean": "c652f732dd189d2cf120c55f22e520b05aa1cdf50f2913ad20b83751f008ee6d",
+    "LogicUnity/Lanes/AstraC4/TwoStatePersistence.lean": "680a5834b4f31e84a8118f8d96990fd52bc6dfc5f482bc9ef4de43cc3b2cc6d0",
     "LogicUnity/Lanes/AstraC4/MarkedDegreeOne.lean": "afcc5a71fc12d7ca9d7d97274316200f9a20c212c2ea3dcdf33e87859fd8a69f",
     "verification/lean-toolchain": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed",
-    "verification/lakefile.toml": "13bfe0c0539a911b4f43f755ae4cc9db7acdf278ae49954160f5da48e25e687c",
+    "verification/lakefile.toml": "1a4b91fb8ca4cc6f07d8c297bba9a428a52b6a5da6b6db8c668ab3cf71892cfb",
     "verification/lake-manifest.json": "cde7e038f20bfe8f8afe15c4babe561d38535c9598b94ba73b81b7e48468fc39",
-    "verification/AxiomAudit.lean": "f66b4d511c1a1cad33fb8dc2140d2cd24a6bce7c1cc97467afd487d65968bc8a",
+    "verification/AxiomAudit.lean": "766f65204b5f5e1c79bab944ec0213a0ec848823c098c72ad325e09e20e8ebc6",
     "verification/check_formalization.py": "a9127b97811be651e456c12f443431b6390123067f8467790087a4383b35370e"
   }
 }

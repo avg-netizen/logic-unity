@@ -14,6 +14,7 @@ defaultTargets = [
   "LogicUnity.Lanes.AstraC4.TernaryDescentDegree",
   "LogicUnity.Lanes.AstraC4.SourceBlockDegree",
   "LogicUnity.Lanes.AstraC4.PersistentLocalDifference",
+  "LogicUnity.Lanes.AstraC4.TwoStatePersistence",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
   "LogicUnity.Lanes.OpusA7.Split"

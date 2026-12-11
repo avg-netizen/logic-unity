@@ -702,3 +702,9 @@ along invariant subspaces and from leading to homogeneous coordinates.
 In the reducible source-singleton case this keeps the original affine
 columns and markers while giving a finite marked degree bound from a
 regular complementary component. [C-R30](tracks/C-collatz/notes/C-R30.md)
+
+Coordinate projection now transfers exact radix equations and binary
+difference words between the padded matrices and the actual component
+minors. In a regular-binary two-state component, the common ternary
+kernel exactly identifies the line carrying persistent differences.
+[C-R31](tracks/C-collatz/notes/C-R31.md)

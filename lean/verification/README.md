@@ -34,7 +34,7 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 203 local modules and audited 535 theorems.
+The aggregate run passed all 209 local modules and audited 574 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
 The main `LogicUnity.lean` root imports the new results as well; this isolated
@@ -56,6 +56,7 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | C-R28 | Common ambient ternary kernel line and common ternary image plane for the restrictions to the binary image in strict real dimension four. Both binary maps carry the line and plane onto themselves. Every nonzero kernel vector has a positive and a negative coordinate. The ternary-zero block cannot send the image plane into the kernel. | See C-R29 for the marked strictness exclusion. |
 | C-R29 | Strictness is impossible for exact-leading and for strongly connected real dimension-four interpretations under the standard first-entry bounds. The checker verifies both padded moment certificates and their full affine-column and marker interface. | Reducible non-exact-leading real dimension four remains open. |
 | C-R30 | Component persistence under strictness, finite difference degree across invariant subspaces, and rank two for ternary one on the three-state complement of a source singleton. | The remaining reducible cases. |
+| C-R31 | Exact radix equations on component minors, transport of difference words, and the persistent two-state classification with invertible binary digits. The binary difference image is the common ternary kernel. | Exclusion of strictness for the remaining reducible configurations. |
 
 The ordinal calibrations in A-R46–A-R48/A-R50 retain their hand-proof grades.
 
