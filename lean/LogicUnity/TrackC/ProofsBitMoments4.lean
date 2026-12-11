@@ -1893,13 +1893,381 @@ def position : Rule → ℕ
 
 theorem e0_uses (r : Rule) : (r, position r) ∈ e0.path := by cases r <;> decide
 theorem e0_valid : valid e0 = true := by decide
-theorem rest_valid : rest.all valid = true := by decide
+/-- Assemble separately checked finite slices without re-evaluating their predicates. -/
+private theorem all_tail_of_slices {α : Type} (xs : List α) (p : α → Bool)
+    (a n : ℕ) (hchunk : ((xs.drop a).take n).all p = true)
+    (htail : (xs.drop (a + n)).all p = true) : (xs.drop a).all p = true := by
+  have h := congrArg (fun ys : List α => ys.all p) (List.take_append_drop n (xs.drop a))
+  simp only [List.all_append, List.drop_drop, hchunk, htail, Bool.true_and] at h
+  exact h.symm
+
+private theorem rest_valid_chunk_0 :
+    (((rest).drop 0).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_1 :
+    (((rest).drop 16).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_2 :
+    (((rest).drop 32).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_3 :
+    (((rest).drop 48).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_4 :
+    (((rest).drop 64).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_5 :
+    (((rest).drop 80).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_6 :
+    (((rest).drop 96).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_7 :
+    (((rest).drop 112).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_8 :
+    (((rest).drop 128).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_9 :
+    (((rest).drop 144).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_10 :
+    (((rest).drop 160).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_11 :
+    (((rest).drop 176).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_12 :
+    (((rest).drop 192).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_13 :
+    (((rest).drop 208).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_14 :
+    (((rest).drop 224).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_15 :
+    (((rest).drop 240).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_16 :
+    (((rest).drop 256).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_17 :
+    (((rest).drop 272).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_18 :
+    (((rest).drop 288).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_19 :
+    (((rest).drop 304).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_20 :
+    (((rest).drop 320).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_21 :
+    (((rest).drop 336).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_22 :
+    (((rest).drop 352).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_23 :
+    (((rest).drop 368).take 16).all valid = true := by decide
+private theorem rest_valid_chunk_24 :
+    (((rest).drop 384).take 16).all valid = true := by decide
+theorem rest_valid : rest.all valid = true := by
+  have h25 : ((rest).drop 400).all valid = true := by decide
+  have h24 := all_tail_of_slices (rest) valid 384 16
+    rest_valid_chunk_24 h25
+  have h23 := all_tail_of_slices (rest) valid 368 16
+    rest_valid_chunk_23 h24
+  have h22 := all_tail_of_slices (rest) valid 352 16
+    rest_valid_chunk_22 h23
+  have h21 := all_tail_of_slices (rest) valid 336 16
+    rest_valid_chunk_21 h22
+  have h20 := all_tail_of_slices (rest) valid 320 16
+    rest_valid_chunk_20 h21
+  have h19 := all_tail_of_slices (rest) valid 304 16
+    rest_valid_chunk_19 h20
+  have h18 := all_tail_of_slices (rest) valid 288 16
+    rest_valid_chunk_18 h19
+  have h17 := all_tail_of_slices (rest) valid 272 16
+    rest_valid_chunk_17 h18
+  have h16 := all_tail_of_slices (rest) valid 256 16
+    rest_valid_chunk_16 h17
+  have h15 := all_tail_of_slices (rest) valid 240 16
+    rest_valid_chunk_15 h16
+  have h14 := all_tail_of_slices (rest) valid 224 16
+    rest_valid_chunk_14 h15
+  have h13 := all_tail_of_slices (rest) valid 208 16
+    rest_valid_chunk_13 h14
+  have h12 := all_tail_of_slices (rest) valid 192 16
+    rest_valid_chunk_12 h13
+  have h11 := all_tail_of_slices (rest) valid 176 16
+    rest_valid_chunk_11 h12
+  have h10 := all_tail_of_slices (rest) valid 160 16
+    rest_valid_chunk_10 h11
+  have h9 := all_tail_of_slices (rest) valid 144 16
+    rest_valid_chunk_9 h10
+  have h8 := all_tail_of_slices (rest) valid 128 16
+    rest_valid_chunk_8 h9
+  have h7 := all_tail_of_slices (rest) valid 112 16
+    rest_valid_chunk_7 h8
+  have h6 := all_tail_of_slices (rest) valid 96 16
+    rest_valid_chunk_6 h7
+  have h5 := all_tail_of_slices (rest) valid 80 16
+    rest_valid_chunk_5 h6
+  have h4 := all_tail_of_slices (rest) valid 64 16
+    rest_valid_chunk_4 h5
+  have h3 := all_tail_of_slices (rest) valid 48 16
+    rest_valid_chunk_3 h4
+  have h2 := all_tail_of_slices (rest) valid 32 16
+    rest_valid_chunk_2 h3
+  have h1 := all_tail_of_slices (rest) valid 16 16
+    rest_valid_chunk_1 h2
+  have h0 := all_tail_of_slices (rest) valid 0 16
+    rest_valid_chunk_0 h1
+  simpa only [List.drop_zero] using h0
 theorem lengths : data.all (fun e => e.src.length == 10 && e.dst.length == 10) = true := by decide
 
 def agrees (m : List Bool) : Bool :=
   !(decide (m.count true ≤ 4)) || (moment data MomentEdge.src m == moment data MomentEdge.dst m)
 
-theorem balanced : (allMasks 10).all agrees = true := by decide
+private theorem balanced_chunk_0 :
+    (((allMasks 10).drop 0).take 16).all agrees = true := by decide
+private theorem balanced_chunk_1 :
+    (((allMasks 10).drop 16).take 16).all agrees = true := by decide
+private theorem balanced_chunk_2 :
+    (((allMasks 10).drop 32).take 16).all agrees = true := by decide
+private theorem balanced_chunk_3 :
+    (((allMasks 10).drop 48).take 16).all agrees = true := by decide
+private theorem balanced_chunk_4 :
+    (((allMasks 10).drop 64).take 16).all agrees = true := by decide
+private theorem balanced_chunk_5 :
+    (((allMasks 10).drop 80).take 16).all agrees = true := by decide
+private theorem balanced_chunk_6 :
+    (((allMasks 10).drop 96).take 16).all agrees = true := by decide
+private theorem balanced_chunk_7 :
+    (((allMasks 10).drop 112).take 16).all agrees = true := by decide
+private theorem balanced_chunk_8 :
+    (((allMasks 10).drop 128).take 16).all agrees = true := by decide
+private theorem balanced_chunk_9 :
+    (((allMasks 10).drop 144).take 16).all agrees = true := by decide
+private theorem balanced_chunk_10 :
+    (((allMasks 10).drop 160).take 16).all agrees = true := by decide
+private theorem balanced_chunk_11 :
+    (((allMasks 10).drop 176).take 16).all agrees = true := by decide
+private theorem balanced_chunk_12 :
+    (((allMasks 10).drop 192).take 16).all agrees = true := by decide
+private theorem balanced_chunk_13 :
+    (((allMasks 10).drop 208).take 16).all agrees = true := by decide
+private theorem balanced_chunk_14 :
+    (((allMasks 10).drop 224).take 16).all agrees = true := by decide
+private theorem balanced_chunk_15 :
+    (((allMasks 10).drop 240).take 16).all agrees = true := by decide
+private theorem balanced_chunk_16 :
+    (((allMasks 10).drop 256).take 16).all agrees = true := by decide
+private theorem balanced_chunk_17 :
+    (((allMasks 10).drop 272).take 16).all agrees = true := by decide
+private theorem balanced_chunk_18 :
+    (((allMasks 10).drop 288).take 16).all agrees = true := by decide
+private theorem balanced_chunk_19 :
+    (((allMasks 10).drop 304).take 16).all agrees = true := by decide
+private theorem balanced_chunk_20 :
+    (((allMasks 10).drop 320).take 16).all agrees = true := by decide
+private theorem balanced_chunk_21 :
+    (((allMasks 10).drop 336).take 16).all agrees = true := by decide
+private theorem balanced_chunk_22 :
+    (((allMasks 10).drop 352).take 16).all agrees = true := by decide
+private theorem balanced_chunk_23 :
+    (((allMasks 10).drop 368).take 16).all agrees = true := by decide
+private theorem balanced_chunk_24 :
+    (((allMasks 10).drop 384).take 16).all agrees = true := by decide
+private theorem balanced_chunk_25 :
+    (((allMasks 10).drop 400).take 16).all agrees = true := by decide
+private theorem balanced_chunk_26 :
+    (((allMasks 10).drop 416).take 16).all agrees = true := by decide
+private theorem balanced_chunk_27 :
+    (((allMasks 10).drop 432).take 16).all agrees = true := by decide
+private theorem balanced_chunk_28 :
+    (((allMasks 10).drop 448).take 16).all agrees = true := by decide
+private theorem balanced_chunk_29 :
+    (((allMasks 10).drop 464).take 16).all agrees = true := by decide
+private theorem balanced_chunk_30 :
+    (((allMasks 10).drop 480).take 16).all agrees = true := by decide
+private theorem balanced_chunk_31 :
+    (((allMasks 10).drop 496).take 16).all agrees = true := by decide
+private theorem balanced_chunk_32 :
+    (((allMasks 10).drop 512).take 16).all agrees = true := by decide
+private theorem balanced_chunk_33 :
+    (((allMasks 10).drop 528).take 16).all agrees = true := by decide
+private theorem balanced_chunk_34 :
+    (((allMasks 10).drop 544).take 16).all agrees = true := by decide
+private theorem balanced_chunk_35 :
+    (((allMasks 10).drop 560).take 16).all agrees = true := by decide
+private theorem balanced_chunk_36 :
+    (((allMasks 10).drop 576).take 16).all agrees = true := by decide
+private theorem balanced_chunk_37 :
+    (((allMasks 10).drop 592).take 16).all agrees = true := by decide
+private theorem balanced_chunk_38 :
+    (((allMasks 10).drop 608).take 16).all agrees = true := by decide
+private theorem balanced_chunk_39 :
+    (((allMasks 10).drop 624).take 16).all agrees = true := by decide
+private theorem balanced_chunk_40 :
+    (((allMasks 10).drop 640).take 16).all agrees = true := by decide
+private theorem balanced_chunk_41 :
+    (((allMasks 10).drop 656).take 16).all agrees = true := by decide
+private theorem balanced_chunk_42 :
+    (((allMasks 10).drop 672).take 16).all agrees = true := by decide
+private theorem balanced_chunk_43 :
+    (((allMasks 10).drop 688).take 16).all agrees = true := by decide
+private theorem balanced_chunk_44 :
+    (((allMasks 10).drop 704).take 16).all agrees = true := by decide
+private theorem balanced_chunk_45 :
+    (((allMasks 10).drop 720).take 16).all agrees = true := by decide
+private theorem balanced_chunk_46 :
+    (((allMasks 10).drop 736).take 16).all agrees = true := by decide
+private theorem balanced_chunk_47 :
+    (((allMasks 10).drop 752).take 16).all agrees = true := by decide
+private theorem balanced_chunk_48 :
+    (((allMasks 10).drop 768).take 16).all agrees = true := by decide
+private theorem balanced_chunk_49 :
+    (((allMasks 10).drop 784).take 16).all agrees = true := by decide
+private theorem balanced_chunk_50 :
+    (((allMasks 10).drop 800).take 16).all agrees = true := by decide
+private theorem balanced_chunk_51 :
+    (((allMasks 10).drop 816).take 16).all agrees = true := by decide
+private theorem balanced_chunk_52 :
+    (((allMasks 10).drop 832).take 16).all agrees = true := by decide
+private theorem balanced_chunk_53 :
+    (((allMasks 10).drop 848).take 16).all agrees = true := by decide
+private theorem balanced_chunk_54 :
+    (((allMasks 10).drop 864).take 16).all agrees = true := by decide
+private theorem balanced_chunk_55 :
+    (((allMasks 10).drop 880).take 16).all agrees = true := by decide
+private theorem balanced_chunk_56 :
+    (((allMasks 10).drop 896).take 16).all agrees = true := by decide
+private theorem balanced_chunk_57 :
+    (((allMasks 10).drop 912).take 16).all agrees = true := by decide
+private theorem balanced_chunk_58 :
+    (((allMasks 10).drop 928).take 16).all agrees = true := by decide
+private theorem balanced_chunk_59 :
+    (((allMasks 10).drop 944).take 16).all agrees = true := by decide
+private theorem balanced_chunk_60 :
+    (((allMasks 10).drop 960).take 16).all agrees = true := by decide
+private theorem balanced_chunk_61 :
+    (((allMasks 10).drop 976).take 16).all agrees = true := by decide
+private theorem balanced_chunk_62 :
+    (((allMasks 10).drop 992).take 16).all agrees = true := by decide
+private theorem balanced_chunk_63 :
+    (((allMasks 10).drop 1008).take 16).all agrees = true := by decide
+theorem balanced : (allMasks 10).all agrees = true := by
+  have h64 : ((allMasks 10).drop 1024).all agrees = true := by decide
+  have h63 := all_tail_of_slices (allMasks 10) agrees 1008 16
+    balanced_chunk_63 h64
+  have h62 := all_tail_of_slices (allMasks 10) agrees 992 16
+    balanced_chunk_62 h63
+  have h61 := all_tail_of_slices (allMasks 10) agrees 976 16
+    balanced_chunk_61 h62
+  have h60 := all_tail_of_slices (allMasks 10) agrees 960 16
+    balanced_chunk_60 h61
+  have h59 := all_tail_of_slices (allMasks 10) agrees 944 16
+    balanced_chunk_59 h60
+  have h58 := all_tail_of_slices (allMasks 10) agrees 928 16
+    balanced_chunk_58 h59
+  have h57 := all_tail_of_slices (allMasks 10) agrees 912 16
+    balanced_chunk_57 h58
+  have h56 := all_tail_of_slices (allMasks 10) agrees 896 16
+    balanced_chunk_56 h57
+  have h55 := all_tail_of_slices (allMasks 10) agrees 880 16
+    balanced_chunk_55 h56
+  have h54 := all_tail_of_slices (allMasks 10) agrees 864 16
+    balanced_chunk_54 h55
+  have h53 := all_tail_of_slices (allMasks 10) agrees 848 16
+    balanced_chunk_53 h54
+  have h52 := all_tail_of_slices (allMasks 10) agrees 832 16
+    balanced_chunk_52 h53
+  have h51 := all_tail_of_slices (allMasks 10) agrees 816 16
+    balanced_chunk_51 h52
+  have h50 := all_tail_of_slices (allMasks 10) agrees 800 16
+    balanced_chunk_50 h51
+  have h49 := all_tail_of_slices (allMasks 10) agrees 784 16
+    balanced_chunk_49 h50
+  have h48 := all_tail_of_slices (allMasks 10) agrees 768 16
+    balanced_chunk_48 h49
+  have h47 := all_tail_of_slices (allMasks 10) agrees 752 16
+    balanced_chunk_47 h48
+  have h46 := all_tail_of_slices (allMasks 10) agrees 736 16
+    balanced_chunk_46 h47
+  have h45 := all_tail_of_slices (allMasks 10) agrees 720 16
+    balanced_chunk_45 h46
+  have h44 := all_tail_of_slices (allMasks 10) agrees 704 16
+    balanced_chunk_44 h45
+  have h43 := all_tail_of_slices (allMasks 10) agrees 688 16
+    balanced_chunk_43 h44
+  have h42 := all_tail_of_slices (allMasks 10) agrees 672 16
+    balanced_chunk_42 h43
+  have h41 := all_tail_of_slices (allMasks 10) agrees 656 16
+    balanced_chunk_41 h42
+  have h40 := all_tail_of_slices (allMasks 10) agrees 640 16
+    balanced_chunk_40 h41
+  have h39 := all_tail_of_slices (allMasks 10) agrees 624 16
+    balanced_chunk_39 h40
+  have h38 := all_tail_of_slices (allMasks 10) agrees 608 16
+    balanced_chunk_38 h39
+  have h37 := all_tail_of_slices (allMasks 10) agrees 592 16
+    balanced_chunk_37 h38
+  have h36 := all_tail_of_slices (allMasks 10) agrees 576 16
+    balanced_chunk_36 h37
+  have h35 := all_tail_of_slices (allMasks 10) agrees 560 16
+    balanced_chunk_35 h36
+  have h34 := all_tail_of_slices (allMasks 10) agrees 544 16
+    balanced_chunk_34 h35
+  have h33 := all_tail_of_slices (allMasks 10) agrees 528 16
+    balanced_chunk_33 h34
+  have h32 := all_tail_of_slices (allMasks 10) agrees 512 16
+    balanced_chunk_32 h33
+  have h31 := all_tail_of_slices (allMasks 10) agrees 496 16
+    balanced_chunk_31 h32
+  have h30 := all_tail_of_slices (allMasks 10) agrees 480 16
+    balanced_chunk_30 h31
+  have h29 := all_tail_of_slices (allMasks 10) agrees 464 16
+    balanced_chunk_29 h30
+  have h28 := all_tail_of_slices (allMasks 10) agrees 448 16
+    balanced_chunk_28 h29
+  have h27 := all_tail_of_slices (allMasks 10) agrees 432 16
+    balanced_chunk_27 h28
+  have h26 := all_tail_of_slices (allMasks 10) agrees 416 16
+    balanced_chunk_26 h27
+  have h25 := all_tail_of_slices (allMasks 10) agrees 400 16
+    balanced_chunk_25 h26
+  have h24 := all_tail_of_slices (allMasks 10) agrees 384 16
+    balanced_chunk_24 h25
+  have h23 := all_tail_of_slices (allMasks 10) agrees 368 16
+    balanced_chunk_23 h24
+  have h22 := all_tail_of_slices (allMasks 10) agrees 352 16
+    balanced_chunk_22 h23
+  have h21 := all_tail_of_slices (allMasks 10) agrees 336 16
+    balanced_chunk_21 h22
+  have h20 := all_tail_of_slices (allMasks 10) agrees 320 16
+    balanced_chunk_20 h21
+  have h19 := all_tail_of_slices (allMasks 10) agrees 304 16
+    balanced_chunk_19 h20
+  have h18 := all_tail_of_slices (allMasks 10) agrees 288 16
+    balanced_chunk_18 h19
+  have h17 := all_tail_of_slices (allMasks 10) agrees 272 16
+    balanced_chunk_17 h18
+  have h16 := all_tail_of_slices (allMasks 10) agrees 256 16
+    balanced_chunk_16 h17
+  have h15 := all_tail_of_slices (allMasks 10) agrees 240 16
+    balanced_chunk_15 h16
+  have h14 := all_tail_of_slices (allMasks 10) agrees 224 16
+    balanced_chunk_14 h15
+  have h13 := all_tail_of_slices (allMasks 10) agrees 208 16
+    balanced_chunk_13 h14
+  have h12 := all_tail_of_slices (allMasks 10) agrees 192 16
+    balanced_chunk_12 h13
+  have h11 := all_tail_of_slices (allMasks 10) agrees 176 16
+    balanced_chunk_11 h12
+  have h10 := all_tail_of_slices (allMasks 10) agrees 160 16
+    balanced_chunk_10 h11
+  have h9 := all_tail_of_slices (allMasks 10) agrees 144 16
+    balanced_chunk_9 h10
+  have h8 := all_tail_of_slices (allMasks 10) agrees 128 16
+    balanced_chunk_8 h9
+  have h7 := all_tail_of_slices (allMasks 10) agrees 112 16
+    balanced_chunk_7 h8
+  have h6 := all_tail_of_slices (allMasks 10) agrees 96 16
+    balanced_chunk_6 h7
+  have h5 := all_tail_of_slices (allMasks 10) agrees 80 16
+    balanced_chunk_5 h6
+  have h4 := all_tail_of_slices (allMasks 10) agrees 64 16
+    balanced_chunk_4 h5
+  have h3 := all_tail_of_slices (allMasks 10) agrees 48 16
+    balanced_chunk_3 h4
+  have h2 := all_tail_of_slices (allMasks 10) agrees 32 16
+    balanced_chunk_2 h3
+  have h1 := all_tail_of_slices (allMasks 10) agrees 16 16
+    balanced_chunk_1 h2
+  have h0 := all_tail_of_slices (allMasks 10) agrees 0 16
+    balanced_chunk_0 h1
+  simpa only [List.drop_zero] using h0
 
 /-- **Every interpretation, in every dimension, whose binary words have bit degree at most
 4 has no strict rule.** -/

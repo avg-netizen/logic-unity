@@ -648,3 +648,18 @@ dimension-four candidate must therefore have a visible persistent difference
 space. Its exact weak non-diagonal model shows why a left-visible difference
 mode alone is insufficient: the right marker and affine columns can make it
 irrelevant to every marked coefficient.
+
+## Formal verification update for the structural bridge
+
+The new Lean results certify the matrix-side interfaces of C-R21/C-R22/C-R24
+and the uniform structural/completion part of the BO family in A-R49. In
+particular, `AstraC4.marked_word_eq_coef` proves that the generic linear
+representation's coefficients are exactly the original full homogeneous
+`MatrixInterp.coef`, with both markers and all affine columns. The degree
+dichotomy therefore applies directly to the repository's interpretation
+problem. The BO lemmas use the original `OpusA6.L` literal rows.
+
+The additive-reflection and ordinal-name transfers in A-R46–A-R48/A-R50
+remain source-backed hand proofs. The new compiler receipts do not change
+those grades or the stronger Lineages II-6/II-7 problem statuses. Exact
+coverage is recorded in [lean/verification](lean/verification/README.md).

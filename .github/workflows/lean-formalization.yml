@@ -1,0 +1,47 @@
+name: Lean formalization
+
+on:
+  pull_request:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean-formalization.yml'
+  push:
+    branches:
+      - main
+      - work/unity-structural-bridges-20261210
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean-formalization.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-formalization-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=v4.32.0-rc1
+          test "$(tr -d '\n' < lean/lean-toolchain)" = "leanprover/lean4:$version"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 \
+            "https://github.com/leanprover/lean4/releases/download/$version/lean-${version#v}-linux.tar.zst" \
+            --output "$archive"
+          printf '%s  %s\n' ce6e79dd19ea03c0bc17f9d565c3bac20cd2884561e3b431e5b293c1fbb2b5b3 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-${version#v}-linux/bin" >> "$GITHUB_PATH"
+      - name: Build the complete proof dependency closure and audit axioms
+        env:
+          LEAN_NUM_THREADS: '1'
+        run: python3 lean/verification/check_formalization.py --cache

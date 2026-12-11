@@ -1759,3 +1759,29 @@ bit degree and lambda*W_5!=0. The exact rational implementation includes both
 markers and all affine columns. A non-diagonal weak control with all digit ranks3
 and mixed ranks2 has l(T-F)!=0 but marked degree0, showing that weak/rank conditions
 do not force the one-sided sufficient condition of C-R22.
+
+## Lean formalization update — structural results
+
+No new mathematical conjecture is promoted in this update. The following existing
+claims now have direct Lean declarations, with typed interface checks and a
+transitive axiom audit in `lean/verification/AxiomAudit.lean`.
+
+- **LU-C-T39 / C-R21:** the real dimension-four specialization and strict
+  exact-leading common-rank-two consequence are kernel-checked as
+  `AstraC4.mixed_rank_balance` and `AstraC4.strict_exact_common_rank_two`.
+  The all-field, all-finite-dimension statement remains hand-proved.
+- **LU-C-T40 / C-R22:** the diagonal-digit degree-one and no-strict conclusions
+  are kernel-checked in every dimension, with the original affine/marker
+  interface. The finite-power reduction of the all-powers criterion remains hand-proved.
+- **LU-C-T42 / C-R24:** the difference-space recurrence, stationary-space
+  criterion, finite-degree dimension bound, exact coefficient bridge and
+  strict-dimension-four infinite-degree conclusion are kernel-checked. The
+  finite-power/bounded-word implementation correctness and explicit weak model
+  retain their hand/executed grades.
+- **LU-A-T18 / A-R49:** the recursive original `L n` shape, literal limit case,
+  copyability and completion stability are kernel-checked for every positive
+  index. The all-index normalization and full-BO rank reduction remain hand-proved.
+
+A-R46–A-R48, A-R50 and C-R23 retain their recorded hand-proof grades. Full BO,
+p_init, general real dimension four, and the broader cross-repository problems
+retain their open status. See [the coverage table](lean/verification/README.md).

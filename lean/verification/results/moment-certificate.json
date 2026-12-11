@@ -1,0 +1,22 @@
+{
+  "result": "passed",
+  "base_commit": "8d89637da7baa9c2a4bc71ca9c926e55f22f551a",
+  "original_certificate_blob": "df731af04c214ccb455142d1db0bfa1c1b36ecc5",
+  "certificate_sha256": "7b7c8df103117fc0eab7f7cd2b70ee133f994da9b0980775fe870e5a11ebf397",
+  "generator_sha256": "cddd2622b96c76968743b6cef9500f4fd080ac4fd839e858f6d4a83b77cf4763",
+  "generator_reproduces_exact_source": true,
+  "route_data_weights_and_definitions_unchanged": true,
+  "public_theorem_statements_and_downstream_proofs_unchanged": true,
+  "route_check_chunks": 25,
+  "mask_check_chunks": 64,
+  "maximum_chunk_size": 16,
+  "certificate_build_seconds": 192,
+  "command_elapsed_seconds": 221.15121701600037,
+  "peak_child_rss_kib": 5774896,
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -287,3 +287,15 @@ ready simulation of the original system. Full p_init remains a separate target.
 The next ordinal proof must control the descent trees below L_n, or provide a
 rank-preserving simulation of shifted/descendant rows into another independently
 well-founded system. More finite first-limit instances cannot establish that step.
+
+## Formalization update — original recursive BO limits
+
+`AstraA6.FirstLimitShape` now proves the base prefix, terminal pair, quadratic
+length, copyability and literal limit case of `OpusA6.L n` for every positive
+index. `AstraA6.FirstLimitStable` transports actual earlier four-entry anchors
+for suitable rows and proves stability under every appended suffix.
+
+The next formal obligation is the transient transport and exact `3*n+4`
+normalization in A-R49, followed by its rank-existence reduction. The ordinal
+calibrations and full BO/p_init rank questions retain their recorded scope.
+See [the verification coverage](../../lean/verification/README.md).

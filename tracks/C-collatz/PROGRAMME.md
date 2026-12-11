@@ -288,3 +288,21 @@ The remaining task is to combine positivity, the kernel dichotomy and the full
 affine/marker inequalities to eliminate that visible stationary space, or obtain
 another strict scalar contradiction. The finite span test is a decision procedure
 for a given rational candidate, not a universal exclusion of the residual family.
+
+## Formalization update — mixed ranks and marked degree
+
+C-R21's real dimension-four mixed-rank equality and strict common-rank-two
+consequence are Lean theorems. C-R22's diagonal-digit degree-one and no-strict
+conclusions are Lean theorems in every dimension, with arbitrary affine
+columns and marker matrices. C-R24's generic difference-space recurrence and
+finite-degree dimension bound are Lean theorems over arbitrary fields; the
+exact MatrixInterp adapter gives finite-degree exclusion in dimension at
+most four and infinite marked bit degree for every strict dimension-four
+candidate.
+
+The remaining formal tasks are C-R23's augmented observable quotient and
+kernel dichotomy, C-R21's arbitrary-field/dimension generalization, and the
+finite-power/bounded-word details connecting C-R24's rational implementation
+to its proved dimension dichotomy. These are formalization obligations in
+addition to the open general non-diagonal dimension-four problem.
+See [the verification coverage](../../lean/verification/README.md).

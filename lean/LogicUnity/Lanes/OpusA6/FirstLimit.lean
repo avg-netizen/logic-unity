@@ -1,4 +1,4 @@
-import LogicUnity.Lanes.AstraA3.BO
+import LogicUnity.Lanes.AstraA2.NamedBound
 
 /-!
 # The uncut BO patterns up to their first limit (Opus lane A6)
@@ -73,3 +73,4 @@ end LogicUnity.Lanes.OpusA6
 #print axioms LogicUnity.Lanes.OpusA6.first_limit_2
 #print axioms LogicUnity.Lanes.OpusA6.first_limit_3
 #print axioms LogicUnity.Lanes.OpusA6.E_children_rel
+

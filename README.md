@@ -2,14 +2,41 @@
 
 Private. Opened 2026-12-09.
 
+## Lean formalization of the structural results
+
+The new proof modules use the repository's pinned Lean 4.32.0-rc1 and mathlib
+revision. Their exact coverage and reproducible build command are in
+[`lean/verification`](lean/verification/README.md).
+
+| Result | Kernel-checked scope |
+|---|---|
+| A-R49 | Every positive original `OpusA6.L n` has the exact quadratic length and terminal pair, is copyable and a literal limit, and has completion stability under every appended suffix. |
+| C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
+| C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
+| C-R24 | The difference-space recurrence and dimension bound over arbitrary fields; the exact `MatrixInterp.coef` adapter; finite marked degree iff degree at most the affine dimension; strict dimension four forces infinite marked bit degree. |
+
+The inherited degree-four certificate is now assembled from smaller closed
+kernel checks with unchanged route data, weights and theorem statements. Its
+generator reproduces the checked source exactly. The verification gate checks
+typed interfaces and rejects missing theorem declarations, `sorryAx`, or
+nonstandard axioms. It builds the complete local import closure serially and
+audits the new theorem namespaces.
+The [saved successful run](lean/verification/results/formalization.json)
+covers 147 local modules and 102 audited theorems.
+
+The all-index BO transient normalization and rank reduction, the ordinal
+calibrations in A-R46–A-R48/A-R50, C-R23, and the finite algorithm details of
+C-R24 retain their hand-proof grades. The full BO and original p_init rank
+problems and general real dimension four remain open.
+
 ## Structural results — 2026-12-10
 
 The source bridge with `logic-lineages` resolves several of Track A's remaining
 calibrations. Track C gains a corank-one rank constraint and an exclusion of diagonal
 digit blocks in every dimension.
-The new results are **complete hand proofs**, with source dependencies and assumptions
-stated in the notes. They use existing Lean results but have not themselves been
-formalized or checked by Lean.
+These results were first recorded as **complete hand proofs**, with source dependencies
+and assumptions stated in the notes. The table above records the subsequently
+formalized portions; the remaining claims retain their original grades.
 
 | Result | Scope and evidence |
 |---|---|
@@ -34,8 +61,8 @@ The private sibling note is
 
 The continued work closes the uniform first-limit conjecture, proves the strongest
 four-node reflection calibrations, and strengthens the non-diagonal Collatz residual.
-The new proofs are independently reviewed hand proofs using the stated inherited
-interfaces; they carry no new Lean verification.
+These notes initially supplied independently reviewed hand proofs using the stated
+inherited interfaces. The table above records the portions now formalized in Lean.
 
 | Result | Exact advance |
 |---|---|

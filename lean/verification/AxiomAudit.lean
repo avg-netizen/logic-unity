@@ -1,0 +1,93 @@
+import LogicUnity.Lanes.AstraA6.FirstLimitStable
+import LogicUnity.Lanes.AstraC4.CorankStrict
+import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
+import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
+import Lean.Util.CollectAxioms
+
+/-! Typed interface checks keep the recorded conclusions and hypotheses fixed. -/
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3
+  LogicUnity.Lanes.AstraC4 Matrix in
+example (F T A B C : Matrix (Fin 4) (Fin 4) ℝ)
+    (rel : RadixRelations F T A B C)
+    (rf : F.rank = 3) (rt : T.rank = 3) (ra : A.rank = 3)
+    (rb : B.rank = 3) (rc : C.rank = 3) (ff : (F*F).rank = 3) :
+    (F*C).rank = (T*A).rank :=
+  mixed_rank_balance rel rf rt ra rb rc ff
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3
+  LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    (hw : I.WeaklyOrients) {r} (hs : I.StrictlyOrients r) (rel : ExactLeading I) :
+    digitRanks I = [3,3,3,3,3] ∧
+      (leading I .f * leading I .d2).rank = 2 ∧
+      (leading I .t * leading I .d0).rank = 2 :=
+  strict_exact_common_rank_two I h00 hw hs rel
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC4 in
+example {d : ℕ} (I : MatrixInterp d) (hw : I.WeaklyOrients)
+    (h00 : ∀ s, 1 ≤ I.mat s 0 0) (hd : DiagonalDigitLeading I) :
+    ∀ r : Rule, ¬ I.StrictlyOrients r :=
+  diagonal_digits_no_strict I hw h00 hd
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC4 in
+example {d : ℕ} (I : MatrixInterp d) :
+    (∃ D : ℕ, BitDegree I D) ↔ BitDegree I d := finite_bitDegree_iff I
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC4 in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) : ¬ ∃ D : ℕ, BitDegree I D :=
+  strict_dim4_infinite_bitDegree I hw h00 hs
+
+open LogicUnity.TrackA LogicUnity.Lanes.OpusA6 LogicUnity.Lanes.AstraA6 in
+example {n : ℕ} (hn : 0<n) :
+    Raw.case (L n) = .limit ∧ (L n).length = n*(n+4)+5 ∧
+      (L n).drop (n*(n+4)+3) = lastTwo n := L_shape_all hn
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 LogicUnity.Lanes.AstraA6 in
+example (n : ℕ) : Stable (L (n+1)) := L_stable n
+
+/-! Fail verification if a theorem in the new namespaces transitively uses any
+axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let prefixes := #[`LogicUnity.Lanes.AstraA6, `LogicUnity.Lanes.AstraC4]
+  let required := #[
+    `LogicUnity.Lanes.AstraA6.L_shape_all,
+    `LogicUnity.Lanes.AstraA6.L_copyable,
+    `LogicUnity.Lanes.AstraA6.L_stable,
+    `LogicUnity.Lanes.AstraC4.mixed_rank_balance,
+    `LogicUnity.Lanes.AstraC4.strict_exact_common_rank_two,
+    `LogicUnity.Lanes.AstraC4.marked_row_bitDegree_one,
+    `LogicUnity.Lanes.AstraC4.diagonal_digits_bitDegree_one,
+    `LogicUnity.Lanes.AstraC4.diagonal_digits_no_strict,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.wordSpace_succ,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.stable_at_dimension,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.finite_degree_iff,
+    `LogicUnity.Lanes.AstraC4.finite_bitDegree_iff,
+    `LogicUnity.Lanes.AstraC4.strict_dim4_infinite_bitDegree,
+    `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
+  for name in required do
+    match env.find? name with
+    | some (.thmInfo _) =>
+      let unexpected := (← collectAxioms name).filter (!allowed.contains ·)
+      unless unexpected.isEmpty do
+        throwError "Unexpected axioms in required theorem {name}: {unexpected}"
+    | _ => throwError "Required theorem is missing or is not a theorem declaration: {name}"
+  let mut checked : Nat := 0
+  for (name, info) in env.constants.toList do
+    if prefixes.any (·.isPrefixOf name) then
+      if let .axiomInfo _ := info then
+        throwError "Unexpected axiom declaration in the formalization: {name}"
+      if let .thmInfo _ := info then
+        let axioms ← collectAxioms name
+        let unexpected := axioms.filter (!allowed.contains ·)
+        unless unexpected.isEmpty do
+          throwError "Unexpected axioms in {name}: {unexpected}"
+        checked := checked + 1
+  if checked == 0 then
+    throwError "The formalization audit did not find any target theorems"
+  logInfo m!"Axiom audit passed for {checked} theorems; allowed axioms: propext, Classical.choice, Quot.sound"

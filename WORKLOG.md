@@ -1434,3 +1434,39 @@ Full p_BO existence/value, p_init, the remaining non-diagonal dimension-four cas
 and the full operation-level reflection translator remain open. The private
 Lineages companion receives the new reflection calibrations with original-status
 counts and higher-language scope retained.
+
+## Lean formalization of the structural continuation
+
+Added direct Lean proofs of the real dimension-four mixed-rank obstruction,
+the all-dimension diagonal-digit obstruction, the generic finite-degree
+dichotomy and its exact MatrixInterp adapter, and uniform structural/completion
+invariants for the original recursive BO first limits. No new hand-only
+mathematical result was added in this pass.
+
+Installed and used the repository's pinned Lean 4.32.0-rc1 with mathlib
+360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56. The isolated verification package
+builds all local imports required by the new proofs and the affected Split
+import. The axiom gate checks fixed theorem interfaces, requires the named
+theorems, and permits only propext, Classical.choice and Quot.sound.
+
+The inherited monolithic degree-four certificate exhausted memory in both
+parallel and isolated rebuilds. Its proofs now use 25 route chunks and 64
+mask chunks, each of size at most 16, assembled by a proved take/drop lemma.
+The same theorem compiled in 192 seconds with a measured peak child RSS of
+5,774,896 KiB. All original data, weights and theorem statements are unchanged.
+The updated generator reproduces the 179,460-byte Lean source exactly
+(SHA-256 7b7c8df103117fc0eab7f7cd2b70ee133f994da9b0980775fe870e5a11ebf397).
+
+FirstLimit now imports the definitions it uses through NamedBound; Split
+imports BO explicitly where those results are needed. The main root imports
+the new proof modules. The verification workflow pins the compiler release
+checksum and uses the same serial build and axiom gate as the local receipt.
+
+The remaining formalization boundaries are listed in
+[lean/verification/README.md](lean/verification/README.md). Full rank existence
+and the general dimension-four problem remain open.
+
+The final serial gate passed all 147 local modules and the typed/transitive
+axiom audit for 102 theorems. The exact source manifest is saved in
+`lean/verification/results/formalization.json`; the deliberate proof-gap
+negative control is recorded separately and was rejected as intended.
