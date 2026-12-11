@@ -1837,7 +1837,7 @@ hash-matched modules from Lineages at
   crossed the 27,059-row fill in the second child; that numerical
   run does not establish a kernel rank.
   [Move 810](tracks/A-reflection-algebra/notes/A-R191.md);
-  [move 950](tracks/A-reflection-algebra/notes/A-R207.md);
+  [move 958](tracks/A-reflection-algebra/notes/A-R210.md);
   [nine local post-completion moves](tracks/A-reflection-algebra/notes/A-R209.md).
 - **Ordered dimension-four Collatz.** The kernel excludes the
   actual finite f-zero middle in both end-pair orders and the
