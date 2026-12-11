@@ -190,6 +190,37 @@ theorem init_tenth_completion (n : ℕ) :
     have v1 : z+1=879+7*n := by dsimp [z]; omega
     rw [v4,v3,v2,v1]
 
+def initTenthFilledRows (n : ℕ) : Pat :=
+  let z := 7*n
+  [([877+z,878+z,879+z,883+z,884+z,885+z],3),
+   ([877+z,878+z,879+z,880+z,883+z,884+z,885+z,886+z],4),
+   ([877+z,878+z,879+z,880+z,881+z,883+z,884+z,885+z,886+z,887+z],5),
+   ([877+z,878+z,879+z,880+z,881+z,882+z,883+z,884+z,885+z,886+z,887+z,888+z],6),
+   ([877+z,878+z,879+z,880+z,881+z,882+z,883+z,884+z,885+z,886+z,887+z,888+z,889+z],6)]
+
+theorem init_tenth_completed_literal (n : ℕ) :
+    initTenthCompleted n=initTenthCompletionPrefix n++initTenthFilledRows n := by
+  let P := initTenthCompletionPrefix n
+  let r := initTenthCompletionCopy n
+  let Z : List ℕ := [882+7*n,881+7*n,880+7*n,879+7*n]
+  change comp (P++[r]) (P.length+1) Z=P++initTenthFilledRows n
+  have order : Z.insertionSort (·≤·)=[879+7*n,880+7*n,881+7*n,882+7*n] := by
+    simp (disch := omega) [Z,List.insertionSort,List.orderedInsert]
+  have tp : (P++[r]).take P.length=P := by simp
+  have dr : (P++[r]).drop (P.length+1)=[] := List.drop_eq_nil_of_le (by simp)
+  unfold comp
+  rw [order]
+  simp only [List.length_cons,List.length_nil,Nat.reduceAdd,Nat.reduceEqDiff,if_false,
+    Nat.add_sub_cancel,List.getElem?_append_right le_rfl,Nat.sub_self,List.getElem?_cons_zero,tp,dr,
+    List.map_nil,List.append_nil,tenth_prefix_length n]
+  rw [show List.range 4=[0,1,2,3] by decide]
+  simp (disch := omega) [P,r,tenth_prefix_length,initTenthCompletionCopy,initTenthFilledRows,List.range',
+    show 883+7*n+1+1=885+7*n by omega,show 885+7*n+1=886+7*n by omega,
+    show 886+7*n+1=887+7*n by omega,show 887+7*n+1=888+7*n by omega,
+    show 888+7*n+1=889+7*n by omega]
+
 end LogicUnity.Lanes.AstraA6
 
 #print axioms LogicUnity.Lanes.AstraA6.init_tenth_completion
+
+#print axioms LogicUnity.Lanes.AstraA6.init_tenth_completed_literal
