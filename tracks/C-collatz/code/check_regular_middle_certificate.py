@@ -39,11 +39,17 @@ def masks(bits):
         yield from combinations(ones, n)
 
 
-def features(word, right_count, alphabet):
+def features(word, right_count, alphabet, singleton=False):
     left, trit, right, tail = layout(word, right_count, alphabet)
     for l in masks(left):
         for r in masks(right):
             p, q = len(l), len(r)
+            if singleton:
+                if p < 1 or q < 2:
+                    yield ("offset", l, r)
+                if tail and (p < 1 or q < 1):
+                    yield ("tail", tail, l, r)
+                continue
             if (p < 2 or q < 2) and (p < 1 or q < 3):
                 yield ("offset", trit, l, r)
             if tail and (p < 2 or q < 1) and (p < 1 or q < 2):
@@ -52,12 +58,15 @@ def features(word, right_count, alphabet):
 
 
 def verify(data):
+    singleton = data.get("schema") == "singleton-one-pad-v1"
     if data.get("schema") == "regular-middle-v1" and data.get("layout") == [3, 1, 2, 4]:
         right_count, alphabet = 2, "012"
     elif (data.get("schema") == "single-singular-middle-v1"
           and data.get("layout") == [3, 1, 3, 4]
           and data.get("trits") in ("01", "12")):
         right_count, alphabet = 3, data["trits"]
+    elif singleton and data.get("layout") == [3, 1, 3, 4]:
+        right_count, alphabet = 3, "1"
     else:
         raise ValueError("unsupported certificate")
     total = Counter()
@@ -85,9 +94,9 @@ def verify(data):
         if word != target:
             raise ValueError(f"wrong target at row {row}")
         spanning += len(seen) == len(RULES)
-        for key in features(source,right_count,alphabet):
+        for key in features(source,right_count,alphabet,singleton):
             total[key] += weight
-        for key in features(target,right_count,alphabet):
+        for key in features(target,right_count,alphabet,singleton):
             total[key] -= weight
     if not spanning or any(total.values()):
         raise ValueError("missing all-rule route or nonzero weighted feature balance")

@@ -1,0 +1,48 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "named_builds": {
+    "LogicUnity.Lanes.AstraC4.SingletonOnePadCertificate": 3015,
+    "LogicUnity.Lanes.AstraC4.SingletonOnePadExclusion": 3247,
+    "LogicUnity.Lanes.AstraC4.SingletonLinkResidual": 3249
+  },
+  "standard_axioms_only": true,
+  "literal_route_replay": {
+    "routes": 218,
+    "steps": 7650,
+    "feature_keys": 370,
+    "all_rule_routes": 97,
+    "altered_weight_rejected": true,
+    "byte_identical_generated_modules": 15
+  },
+  "source_sha256": {
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadCertificate.lean": "d56e4fbeaa35b326922feed0eeede32b7a6fa7035f3c31191ccc5a3fab8a7b12",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadExclusion.lean": "f459b3846665e77fb773ff15b1e5c1b01c32aaee260a9c78ec9de007ae5016be",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadKernel.lean": "5a175aed6c47bcbcc4611814ba5604a3fac0f720d6136d0ef3850b3405506b58",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedAggregate.lean": "7cf032897b9c9584ca4ac579438c6b6dec66234f32f7b4331ad0b87e4003028b",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedBuckets0.lean": "3364bd7caafeeb3887729545465f242583b4f84620ad2ce260d09f9697abe0e5",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedBuckets1.lean": "575a59063d003fe27e7d558a8e978aba431fb2457bb4ba8c9e112b229b06d9c3",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedBuckets2.lean": "0ee595d97e22c03d27454c811e5ee39ccf83b1478c1ae724a009881365533199",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedBuckets3.lean": "fcbf24950b49504951bc438305411d8aae1462673af818b44777cb6b3a02068f",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedPart0.lean": "236ff82c0f7946e3e5741339dc8e25d492e3210824d11756a737542b20db6443",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedPart1.lean": "340a116095c7ba3b4bb47108ac9ffea59ae3cc26e0d17c645dff533e6739b75f",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedPart2.lean": "3fea8f77e5a7cfccab636dc521e725148a687ed97358ce6f98abf423c349c397",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadPackedPart3.lean": "bf9452360d87db70875e72ff588ed074c33628e2ad086d5501522089f91e8d15",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadRoutes.lean": "a9e97ee205ccdf56214904e97fcca864826952c62cdc901fc5a040ade9228c7c",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadRoutesPart0.lean": "258247ba220b05b52cb62c5dfbec2330a75577bc14e050327f7e6b57b7f53142",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadRoutesPart1.lean": "ba45b407143ce54ab2d6ad4ba70a2969f8e4f9e519d5b8d703d5ad5927176606",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadRoutesPart2.lean": "052d091fc69579d7b7603a7d0294d41d8afabcc4b7b03029de48ddd4d0cd0f30",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonOnePadRoutesPart3.lean": "3a6e01580660142c60f87a6103200773551b154e3b4954dd19777195b1879031",
+    "lean/LogicUnity/Lanes/AstraC4/AdjacentTritGeometry.lean": "7295c7320ac4425f7d69dcf82b4350456b2ca54be20986f22978d47ed617bf4b",
+    "lean/LogicUnity/Lanes/AstraC4/SingletonLinkResidual.lean": "8598773082f2ecc9f621d604c5b130973c1272908b924cb3d2c5632b850c6c91",
+    "tracks/C-collatz/code/check_regular_middle_certificate.py": "1ed38263e8989073dac7381fbe4b9ebfc5a2e6869018974dc6f68394826e8c2a",
+    "tracks/C-collatz/code/generate_singleton_one_pad_lean.py": "7924265c1832a787a3c9ec91a1929b96486aa6be4154fe50f16ab72836dc0c08",
+    "tracks/C-collatz/evidence/singleton-one-pad-3-3-4.json": "c61b284df77f69981d16b00304dbbfa4d2de0469ce09d6999f31b1e52c27ba74",
+    "tracks/C-collatz/notes/C-R45.md": "b321606d300a76e76963f4bf58a7acc6270323917e6425a74bd0c72411f50287",
+    "lean/verification/lakefile.toml": "c46bd46d9b6c809472ae071ab850f99e7d9d617ee0fae710c7f41b172c7457a5",
+    "lean/verification/AxiomAudit.lean": "20aef6b97c3376afe4120dd7d07b6ad11e8722c0af7f8a6c98613d44a2a52add"
+  },
+  "scope": "Unlinked NPPN four-singleton candidate cannot be strict; linked candidate needs positive lower-index binary diagonals and unequal profiles. Conditional product bounds with positive upper profile. Not all NPPN or all dimension four."
+}
