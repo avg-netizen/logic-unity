@@ -77,14 +77,14 @@ theorem two_anchor_second_band_coefficients (hR : presents (·≤1) true R) (u a
     R 1 a (twoAnchorSecondBand u a) ↔ a∈Set.range (secondBandStage u) := by
   induction u using Ordinal.limitRecOn generalizing a with
   | zero =>
-    rw [secondBandStage,rangeHierarchy_zero,twoAnchorSecondBand,mul_zero,add_zero]
+    rw [secondBandStage,rangeHierarchy_zero,twoAnchorSecondBand,anchorCopiesSecondBand,mul_zero,add_zero]
     simpa [doubleOmegaCopiesSource] using (two_anchor_sources_endpoint hR 0).base ea (epsilon_pos ea)
   | add_one u ih =>
     have uA : u<a := by
       rw [←Order.succ_eq_add_one] at ua
       exact (Order.lt_succ u).trans_le ua
     have E : twoAnchorSecondBand (u+1) a=twoAnchorSecondBand u a+omegaMultiplePower a 2 := by
-      simp only [twoAnchorSecondBand,mul_add,mul_one,add_assoc]
+      simp only [twoAnchorSecondBand,anchorCopiesSecondBand,mul_add,mul_one,add_assoc]
     rw [E,secondBandStage,rangeHierarchy_succ]
     exact two_anchor_second_band_whole hR u (secondBandStage_base hR u) (secondBandStage_eps hR u)
       (fun {x} ex fl=>ih x ex fl.le) ea uA
@@ -121,7 +121,7 @@ theorem third_double_omega_anchor_iff (hR : presents (·≤1) true R) {a : O} (e
   have E : doubleOmegaCopies 3 a=twoAnchorSecondBand a a := by
     have W : omegaMultiplePower a 2*a=doubleOmegaAnchor a := by
       rw [doubleOmegaAnchor,show (1:ℕ)=0+1 by rfl,multipleSuccessorPower_step,multipleSuccessorPower_zero]
-    rw [twoAnchorSecondBand,W]
+    rw [twoAnchorSecondBand,anchorCopiesSecondBand,W]
     change doubleOmegaAnchor a*(3:O)=doubleOmegaAnchor a*(2:O)+doubleOmegaAnchor a
     rw [show (3:O)=2+1 by norm_num,mul_add,mul_one]
   rw [E,two_anchor_second_band_coefficients hR a a ea le_rfl,thirdDoubleOmegaAnchorRange,

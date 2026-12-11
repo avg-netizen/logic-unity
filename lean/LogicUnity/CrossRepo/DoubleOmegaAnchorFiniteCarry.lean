@@ -18,12 +18,12 @@ private theorem two_anchor_low {a : O} (ea : (ω:O)^a=a) : a≤doubleOmegaCopies
   rw [E]
   exact A.le.trans le_self_add
 
-theorem two_anchor_higher_tail_step (hR : presents (·≤1) true R)
-    {N D : ℕ} {floor a r : O} {G : O→O} (P : ProtectedHigherOmegaTail R N D floor G)
+theorem anchor_copies_higher_tail_step (hR : presents (·≤1) true R)
+    {k : ℕ} (hk : 2≤k) {N D : ℕ} {floor a r : O} {G : O→O} (P : ProtectedHigherOmegaTail R N D floor G)
     (ea : (ω:O)^a=a) (fa : floor<a) (ra : r<a) :
-    R 1 a (doubleOmegaCopies 2 a+G a+(r+1)) ↔
+    R 1 a (doubleOmegaCopies k a+G a+(r+1)) ↔
       ∀ p<a, ∃ e, p<e ∧ e<a ∧ floor<e ∧ r<e ∧ (ω:O)^e=e ∧
-        R 1 e (doubleOmegaCopies 2 e+G e+r) := by
+        R 1 e (doubleOmegaCopies k e+G e+r) := by
   constructor
   · intro H
     obtain ⟨q,_,cap,protect⟩ := P.trace ea fa
@@ -35,15 +35,15 @@ theorem two_anchor_higher_tail_step (hR : presents (·≤1) true R)
       have L := P.small ea fa (r:=0) (epsilon_pos ea)
       rw [add_zero] at L
       exact L.le.trans bound
-    exact protected_two_anchor_tail_reflect_with_omega hR (by decide) D N ea fa ra Ga q
+    exact protected_two_anchor_tail_reflect_with_omega hR hk D N ea fa ra Ga q
       (fun x hx=>(cap x hx).le.trans bound)
       (fun f C fix e fl nested omega=>protect f C fix e fl
         (fun i hi=>nested i hi.le) (fun i hi=>omega i hi.le)) H
   · intro H
     obtain ⟨term,TERM⟩ := P.term
     have full {x : O} (e : (ω:O)^x=x) (fl : floor<x) (rt : r<x) :
-        let t := attachDoubleOmegaAnchors 2 (term r)
-        t.IsNew ∧ t.Valid x ∧ t.val x=doubleOmegaCopies 2 x+G x+r := by
+        let t := attachDoubleOmegaAnchors k (term r)
+        t.IsNew ∧ t.Valid x ∧ t.val x=doubleOmegaCopies k x+G x+r := by
       obtain ⟨V,E⟩ := TERM e fl rt
       have L : (term r).val x<doubleOmegaAnchor x := by
         rw [E]
@@ -51,7 +51,7 @@ theorem two_anchor_higher_tail_step (hR : presents (·≤1) true R)
           unfold higherOmegaPowerEnd
           split <;> exact le_self_add
         exact (P.small e fl rt).trans_le (leEnd.trans (higher_omega_end_le_double_anchor e N))
-      obtain ⟨N,W,Eq⟩ := attachDoubleOmegaAnchors_ok e (by decide : 0<(2:ℕ)) V L
+      obtain ⟨N,W,Eq⟩ := attachDoubleOmegaAnchors_ok e (by omega : 0<k) V L
       exact ⟨N,W,by rw [Eq,E,add_assoc]⟩
     obtain ⟨N,V,E⟩ := full ea fa ra
     have j := rowOne_succ_of_cofinal_bandTerms hR ea V N (by
@@ -60,6 +60,14 @@ theorem two_anchor_higher_tail_step (hR : presents (·≤1) true R)
       obtain ⟨_,V',E'⟩ := full ep' fl rt
       exact ⟨e,ea',ep,ep',V',E'.symm ▸ row⟩)
     rwa [E,Order.succ_eq_add_one,add_assoc] at j
+
+theorem two_anchor_higher_tail_step (hR : presents (·≤1) true R)
+    {N D : ℕ} {floor a r : O} {G : O→O} (P : ProtectedHigherOmegaTail R N D floor G)
+    (ea : (ω:O)^a=a) (fa : floor<a) (ra : r<a) :
+    R 1 a (doubleOmegaCopies 2 a+G a+(r+1)) ↔
+      ∀ p<a, ∃ e, p<e ∧ e<a ∧ floor<e ∧ r<e ∧ (ω:O)^e=e ∧
+        R 1 e (doubleOmegaCopies 2 e+G e+r) := by
+  exact anchor_copies_higher_tail_step hR (by decide) P ea fa ra
 
 theorem two_anchor_protected_tail_step (hR : presents (·≤1) true R)
     {D : ℕ} {floor a r : O} {G : O→O} (P : ProtectedPowerTail R D floor G)

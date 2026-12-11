@@ -11,36 +11,37 @@ open scoped Ordinal Classical
 private abbrev O := Ordinal.{0}
 variable {R : Rows}
 
-private theorem two_anchor_low {a : O} (ea : (ω:O)^a=a) : a≤doubleOmegaCopies 2 a := by
+theorem anchor_copies_low {k : ℕ} (hk : 2≤k) {a : O} (ea : (ω:O)^a=a) :
+    a≤doubleOmegaCopies k a := by
   have A := epsilon_lt_multipleSuccessorPower ea (by decide : 0<(2:ℕ)) 1
-  have E : doubleOmegaCopies 2 a=doubleOmegaAnchor a+doubleOmegaAnchor a := by
-    simp only [doubleOmegaCopies,Nat.cast_two,show (2:O)=1+1 by norm_num,mul_add,mul_one]
-  rw [E]
-  exact A.le.trans le_self_add
+  have one : (1:O)≤(k:O) := by exact_mod_cast (show 1≤k by omega)
+  have L : doubleOmegaAnchor a≤doubleOmegaCopies k a := by
+    simpa only [doubleOmegaCopies,mul_one] using mul_le_mul_right one (doubleOmegaAnchor a)
+  exact A.le.trans L
 
-noncomputable def PowerContext.twoAnchorDoubleCoeffTop {d D N : ℕ} (C : PowerContext d D)
-    (c : O) (p : OmegaPolynomial N) (a : O) : O :=
-  doubleOmegaCopies 2 a+omegaMultiplePower a 2*c+p.eval a+C.prefix a
+noncomputable def PowerContext.anchorCopiesDoubleCoeffTop {d D N : ℕ} (C : PowerContext d D)
+    (k : ℕ) (c : O) (p : OmegaPolynomial N) (a : O) : O :=
+  doubleOmegaCopies k a+omegaMultiplePower a 2*c+p.eval a+C.prefix a
 
-private noncomputable def twoAnchorDoubleCoeffSource {D N : ℕ} (C : PowerContext 0 D) (c : O) (p : OmegaPolynomial N) (u a : O) : O :=
-  C.twoAnchorDoubleCoeffTop c p a+a*u
+private noncomputable def anchorCopiesDoubleCoeffSource {D N : ℕ} (C : PowerContext 0 D) (k : ℕ) (c : O) (p : OmegaPolynomial N) (u a : O) : O :=
+  C.anchorCopiesDoubleCoeffTop k c p a+a*u
 
-private theorem two_anchor_double_coeff_extend {d D N : ℕ} (C : PowerContext (d+1) D) (c : O) (p : OmegaPolynomial N) (q a : O) :
-    (C.extend q).twoAnchorDoubleCoeffTop c p a=C.twoAnchorDoubleCoeffTop c p a+nestedPower a d*q := by
-  simp only [PowerContext.twoAnchorDoubleCoeffTop,PowerContext.prefix,add_assoc]
+private theorem anchor_copies_double_coeff_extend {d D N : ℕ} (C : PowerContext (d+1) D) (k : ℕ) (c : O) (p : OmegaPolynomial N) (q a : O) :
+    (C.extend q).anchorCopiesDoubleCoeffTop k c p a=C.anchorCopiesDoubleCoeffTop k c p a+nestedPower a d*q := by
+  simp only [PowerContext.anchorCopiesDoubleCoeffTop,PowerContext.prefix,add_assoc]
 
-private theorem two_anchor_double_coeff_source_chart (hR : presents (·≤1) true R) {D N : ℕ} (C : PowerContext 0 D)
-    (c : O) (p : OmegaPolynomial N) :
-    SourceOffsetChart R (max (max c p.floor) C.floor) (twoAnchorDoubleCoeffSource C c p) (twoAnchorDoubleCoeffSource C c p) := by
+private theorem anchor_copies_double_coeff_source_chart (hR : presents (·≤1) true R) {D N : ℕ} (C : PowerContext 0 D)
+    {k : ℕ} (hk : 2≤k) (c : O) (p : OmegaPolynomial N) :
+    SourceOffsetChart R (max (max c p.floor) C.floor) (anchorCopiesDoubleCoeffSource C k c p) (anchorCopiesDoubleCoeffSource C k c p) := by
   refine ⟨?_,?_,?_,fun _ _ _=>Iff.rfl,?_,?_⟩
   · intro a ea
     exact (isNormal_add_right _).comp (isNormal_mul_right (epsilon_pos ea))
   · intro a ea _ _
-    exact (two_anchor_low ea).trans (le_self_add.trans (le_self_add.trans (le_self_add.trans le_self_add)))
+    exact (anchor_copies_low hk ea).trans (le_self_add.trans (le_self_add.trans (le_self_add.trans le_self_add)))
   · intro a u ea _ _
-    exact (two_anchor_low ea).trans (le_self_add.trans (le_self_add.trans (le_self_add.trans le_self_add)))
+    exact (anchor_copies_low hk ea).trans (le_self_add.trans (le_self_add.trans (le_self_add.trans le_self_add)))
   · intro a u _ _ _
-    simp only [twoAnchorDoubleCoeffSource,mul_add,mul_one,add_assoc]
+    simp only [anchorCopiesDoubleCoeffSource,mul_add,mul_one,add_assoc]
   · intro a u r ea fa ra
     have P := PowerTail.protected hR (C.plug (.source u))
     have trace : ProtectedPowerTail R D (max C.floor u) (fun b=>C.prefix b+b*u) := by
@@ -51,20 +52,20 @@ private theorem two_anchor_double_coeff_source_chart (hR : presents (·≤1) tru
     have higher := p.protect hR trace
     have hfloor : max c (max p.floor (max C.floor u))<a := by
       rwa [←max_assoc,←max_assoc]
-    simpa only [twoAnchorDoubleCoeffSource,PowerContext.twoAnchorDoubleCoeffTop,add_assoc,max_assoc] using
-      two_anchor_double_omega_coefficient_step hR higher ea hfloor ra
+    simpa only [anchorCopiesDoubleCoeffSource,PowerContext.anchorCopiesDoubleCoeffTop,add_assoc,max_assoc] using
+      anchor_copies_double_omega_coefficient_step hR hk higher ea hfloor ra
 
 /-- The whole finite carry above an already described proper
 ordinal coefficient, even if that coefficient is infinite. -/
-theorem PowerContext.twoAnchorDoubleCoeffCarry (hR : presents (·≤1) true R)
-    {N : ℕ} (c : O) (p : OmegaPolynomial N) (n : ℕ) :
+theorem PowerContext.anchorCopiesDoubleCoeffCarry (hR : presents (·≤1) true R)
+    {N k : ℕ} (hk : 2≤k) (c : O) (p : OmegaPolynomial N) (n : ℕ) :
     ∀ {D : ℕ} (C : PowerContext n D) {f : O→O}, EpsilonBase f →
       ∀ {start : O}, (start=0 ∨ start=1) →
       (∀ u i, (ω : O)^(veblenWith f (start+u) i)=veblenWith f (start+u) i) →
       (∀ {a : O}, (ω : O)^a=a → max (max c p.floor) C.floor<a →
-        (R 1 a (C.twoAnchorDoubleCoeffTop c p a) ↔ a∈Set.range (veblenWith f start))) →
+        (R 1 a (C.anchorCopiesDoubleCoeffTop k c p a) ↔ a∈Set.range (veblenWith f start))) →
       ∀ {a : O}, (ω : O)^a=a → max (max c p.floor) C.floor<a →
-        (R 1 a (C.twoAnchorDoubleCoeffTop c p a+nestedPower a n) ↔ Sd n f a=a) := by
+        (R 1 a (C.anchorCopiesDoubleCoeffTop k c p a+nestedPower a n) ↔ Sd n f a=a) := by
   induction n with
   | zero =>
     intro D C f hf start st eps base a ea fa
@@ -72,19 +73,19 @@ theorem PowerContext.twoAnchorDoubleCoeffCarry (hR : presents (·≤1) true R)
       change a^((2:ℕ):O)=a*a
       rw [opow_natCast,pow_two]
     rw [sq]
-    change R 1 a (C.twoAnchorDoubleCoeffTop c p a+a*a) ↔ diagonal f a=a
-    have H := (two_anchor_double_coeff_source_chart hR C c p).phase hR hf.normal st eps
-      (fun {b} eb fb=>by simpa only [twoAnchorDoubleCoeffSource,mul_zero,add_zero] using base eb fb)
+    change R 1 a (C.anchorCopiesDoubleCoeffTop k c p a+a*a) ↔ diagonal f a=a
+    have H := (anchor_copies_double_coeff_source_chart hR C hk c p).phase hR hf.normal st eps
+      (fun {b} eb fb=>by simpa only [anchorCopiesDoubleCoeffSource,mul_zero,add_zero] using base eb fb)
       a a ea fa le_rfl
-    simpa only [twoAnchorDoubleCoeffSource,epsilon_shift ea st,range_self_diagonal hf] using H
+    simpa only [anchorCopiesDoubleCoeffSource,epsilon_shift ea st,range_self_diagonal hf] using H
   | succ n ih =>
     intro D C f hf start st eps base a ea fa
-    let Y (u x : O) := C.twoAnchorDoubleCoeffTop c p x+nestedPower x n*u
+    let Y (u x : O) := C.anchorCopiesDoubleCoeffTop k c p x+nestedPower x n*u
     have seed : ∀ {x : O}, (ω : O)^x=x → max (max c p.floor) C.floor<x → (R 1 x (Y 1 x) ↔ Sd n f x=x) := by
       intro x eb fb
       have F : max (max c p.floor) (C.extend 0).floor=max (max c p.floor) C.floor := by simp [PowerContext.floor]
-      have E (x : O) : (C.extend 0).twoAnchorDoubleCoeffTop c p x=C.twoAnchorDoubleCoeffTop c p x := by
-        rw [two_anchor_double_coeff_extend,mul_zero,add_zero]
+      have E (x : O) : (C.extend 0).anchorCopiesDoubleCoeffTop k c p x=C.anchorCopiesDoubleCoeffTop k c p x := by
+        rw [anchor_copies_double_coeff_extend,mul_zero,add_zero]
       have H := ih (C.extend 0) hf st eps
         (fun {x} ex fx=>by simpa only [E] using base ex (by simpa only [F] using fx))
         eb (by simpa only [F] using fb)
@@ -97,7 +98,7 @@ theorem PowerContext.twoAnchorDoubleCoeffCarry (hR : presents (·≤1) true R)
       intro v _ bv x eb fb vb
       have F : max (max c p.floor) (C.extend v).floor=max (max (max c p.floor) C.floor) v := by
         simp only [PowerContext.floor,max_assoc]
-      have E (x : O) : (C.extend v).twoAnchorDoubleCoeffTop c p x=Y v x := two_anchor_double_coeff_extend C c p v x
+      have E (x : O) : (C.extend v).anchorCopiesDoubleCoeffTop k c p x=Y v x := anchor_copies_double_coeff_extend C k c p v x
       have shift : squarePhaseShift v=0 ∨ squarePhaseShift v=1 := by
         unfold squarePhaseShift
         split <;> simp
@@ -113,18 +114,18 @@ theorem PowerContext.twoAnchorDoubleCoeffCarry (hR : presents (·≤1) true R)
       (fun q _=>Sd_fixed_implies_base_fixed n (epsilonBase_Lv n hf q))
       (floor:=max (max c p.floor) C.floor) (Y:=Y)
       (fun eb=>(isNormal_add_right _).comp (isNormal_mul_right (nestedPower_pos_of_epsilon eb n)))
-      (fun {x} eb _ _ _=>(two_anchor_low eb).trans (le_self_add.trans (le_self_add.trans (le_self_add.trans le_self_add))))
+      (fun {x} eb _ _ _=>(anchor_copies_low hk eb).trans (le_self_add.trans (le_self_add.trans (le_self_add.trans le_self_add))))
       seed step a (epsilon_pos ea) a ea fa le_rfl
     rw [generic_coefficient_self n hf ea] at phase
     simpa only [Y,nestedPower_step] using phase
 
-theorem two_anchor_double_coeff_poly_omega_tail (hR : presents (·≤1) true R) {N : ℕ}
-    (c : O) (p : OmegaPolynomial N) {f : O→O} (hf : EpsilonBase f)
+theorem anchor_copies_double_coeff_poly_omega_tail (hR : presents (·≤1) true R) {N k : ℕ}
+    (hk : 2≤k) (c : O) (p : OmegaPolynomial N) {f : O→O} (hf : EpsilonBase f)
     (fe : ∀ i, (ω:O)^(f i)=f i)
     (baseH : ∀ {a : O}, (ω:O)^a=a → max c p.floor<a →
-      (R 1 a (doubleOmegaCopies 2 a+omegaMultiplePower a 2*c+p.eval a) ↔ a∈Set.range f)) {a : O}
+      (R 1 a (doubleOmegaCopies k a+omegaMultiplePower a 2*c+p.eval a) ↔ a∈Set.range f)) {a : O}
     (ea : (ω:O)^a=a) (pa : max c p.floor<a) :
-    R 1 a (doubleOmegaCopies 2 a+omegaMultiplePower a 2*c+p.eval a+a^ω) ↔ a∈Set.range (omegaCarryRange f) := by
+    R 1 a (doubleOmegaCopies k a+omegaMultiplePower a 2*c+p.eval a+a^ω) ↔ a∈Set.range (omegaCarryRange f) := by
   have eps (u i : O) : (ω:O)^(veblenWith f (0+u) i)=veblenWith f (0+u) i := by
     rw [zero_add]
     obtain rfl|up := eq_zero_or_pos u
@@ -133,44 +134,54 @@ theorem two_anchor_double_coeff_poly_omega_tail (hR : presents (·≤1) true R) 
     · have E := veblenWith_veblenWith_of_lt hf.normal up i
       rw [veblenWith_zero] at E
       exact hf.epsilon _ E
-  have finite (d : ℕ) : R 1 a (doubleOmegaCopies 2 a+omegaMultiplePower a 2*c+p.eval a+nestedPower a d) ↔ Sd d f a=a := by
-    have K := PowerContext.twoAnchorDoubleCoeffCarry hR c p d (PowerContext.hole d) hf
+  have finite (d : ℕ) : R 1 a (doubleOmegaCopies k a+omegaMultiplePower a 2*c+p.eval a+nestedPower a d) ↔ Sd d f a=a := by
+    have K := PowerContext.anchorCopiesDoubleCoeffCarry hR hk c p d (PowerContext.hole d) hf
       (Or.inl (show (0:O)=0 from rfl)) eps
       (fun {x} ex low=>by
         rw [veblenWith_zero]
-        simpa [PowerContext.twoAnchorDoubleCoeffTop,PowerContext.prefix] using baseH ex ((le_max_left _ _).trans_lt low))
+        simpa [PowerContext.anchorCopiesDoubleCoeffTop,PowerContext.prefix] using baseH ex ((le_max_left _ _).trans_lt low))
       ea (by simpa [PowerContext.floor] using pa)
-    simpa [PowerContext.twoAnchorDoubleCoeffTop,PowerContext.prefix] using K
-  have lo := (two_anchor_low ea).trans (le_self_add.trans (le_self_add :
-    doubleOmegaCopies 2 a+omegaMultiplePower a 2*c≤doubleOmegaCopies 2 a+omegaMultiplePower a 2*c+p.eval a))
+    simpa [PowerContext.anchorCopiesDoubleCoeffTop,PowerContext.prefix] using K
+  have lo := (anchor_copies_low hk ea).trans (le_self_add.trans (le_self_add :
+    doubleOmegaCopies k a+omegaMultiplePower a 2*c≤doubleOmegaCopies k a+omegaMultiplePower a 2*c+p.eval a))
   exact (higher_omega_tail_boundary_from_finite hR ea lo finite).trans (omegaCarryRange_iff hf a).symm
 
-noncomputable def twoAnchorSecondBand (c a : O) : O :=
-  doubleOmegaCopies 2 a+omegaMultiplePower a 2*c
+noncomputable def anchorCopiesSecondBand (k : ℕ) (c a : O) : O :=
+  doubleOmegaCopies k a+omegaMultiplePower a 2*c
 
-theorem twoAnchorSecondBand_low (c : O) {a : O} (ea : (ω:O)^a=a) :
-    a≤twoAnchorSecondBand c a := (two_anchor_low ea).trans le_self_add
+theorem anchorCopiesSecondBand_low {k : ℕ} (hk : 2≤k) (c : O) {a : O} (ea : (ω:O)^a=a) :
+    a≤anchorCopiesSecondBand k c a := (anchor_copies_low hk ea).trans le_self_add
 
-theorem two_anchor_second_band_seed (hR : presents (·≤1) true R) (c : O) :
-    HasRelativeAnchoredUpperCarry R (twoAnchorSecondBand c) c 0 := by
+theorem anchor_copies_second_band_seed (hR : presents (·≤1) true R) {k : ℕ} (hk : 2≤k) (c : O) :
+    HasRelativeAnchoredUpperCarry R (anchorCopiesSecondBand k c) c 0 := by
   intro cs f hf fe base a ea ca
   let p := UpperBand.polynomial 0 cs
   have F : p.floor=UpperBand.floor cs := UpperBand.polynomial_floor _ _
-  have H := two_anchor_double_coeff_poly_omega_tail hR c p hf fe
+  have H := anchor_copies_double_coeff_poly_omega_tail hR hk c p hf fe
     (fun {x} ex fx=>base ex (by rwa [←F])) ea (by rwa [F])
-  simpa only [twoAnchorSecondBand,p,UpperBand.eval,higherOmegaPower,Nat.cast_zero,add_zero,
+  simpa only [anchorCopiesSecondBand,p,UpperBand.eval,higherOmegaPower,Nat.cast_zero,add_zero,
     finiteOmegaCarry,omegaCarryStep_of_epsilonBase hf] using H
+
+theorem anchor_copies_second_band_whole (hR : presents (·≤1) true R) {k : ℕ} (hk : 2≤k) (c : O) {f : O→O}
+    (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
+    (base : ∀ {a : O}, (ω:O)^a=a → c<a → (R 1 a (anchorCopiesSecondBand k c a) ↔ a∈Set.range f))
+    {a : O} (ea : (ω:O)^a=a) (ca : c<a) :
+    R 1 a (anchorCopiesSecondBand k c a+omegaMultiplePower a 2) ↔
+      a∈Set.range (anchoredDoubleOmegaRange f) := by
+  have H := relative_anchored_double_omega_power hR (anchorCopiesSecondBand_low hk c)
+    (anchor_copies_second_band_seed hR hk c) hf fe base ea ca
+  simpa only [omegaMultiplePower,Nat.cast_two] using H
+
+noncomputable abbrev twoAnchorSecondBand := anchorCopiesSecondBand 2
 
 theorem two_anchor_second_band_whole (hR : presents (·≤1) true R) (c : O) {f : O→O}
     (hf : EpsilonBase f) (fe : ∀ i,(ω:O)^(f i)=f i)
     (base : ∀ {a : O}, (ω:O)^a=a → c<a → (R 1 a (twoAnchorSecondBand c a) ↔ a∈Set.range f))
     {a : O} (ea : (ω:O)^a=a) (ca : c<a) :
     R 1 a (twoAnchorSecondBand c a+omegaMultiplePower a 2) ↔
-      a∈Set.range (anchoredDoubleOmegaRange f) := by
-  have H := relative_anchored_double_omega_power hR (twoAnchorSecondBand_low c)
-    (two_anchor_second_band_seed hR c) hf fe base ea ca
-  simpa only [omegaMultiplePower,Nat.cast_two] using H
+      a∈Set.range (anchoredDoubleOmegaRange f) :=
+  anchor_copies_second_band_whole hR (by decide) c hf fe base ea ca
 
 end LogicUnity.CrossRepo
 
-#print axioms LogicUnity.CrossRepo.two_anchor_second_band_whole
+#print axioms LogicUnity.CrossRepo.anchor_copies_second_band_whole
