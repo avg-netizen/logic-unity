@@ -8,18 +8,18 @@ namespace LogicUnity.Lanes.AstraC4
 open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 Matrix Module
 noncomputable section
 
-private def firstCoords {d : ℕ} : (Fin (d + 1) → ℝ) →ₗ[ℝ] (Fin d → ℝ) :=
+def firstCoords {d : ℕ} : (Fin (d + 1) → ℝ) →ₗ[ℝ] (Fin d → ℝ) :=
   LinearMap.pi fun i => LinearMap.proj i.castSucc
 
 private def homogeneousLift {d : ℕ} (S : Submodule ℝ (Fin d → ℝ)) :
     Submodule ℝ (Fin (d + 1) → ℝ) :=
   (LinearMap.proj (Fin.last d)).ker ⊓ S.comap firstCoords
 
-private theorem last_mulVec {d : ℕ} (I : MatrixInterp d) (s : Sym) (x : Fin (d+1) → ℝ) :
+theorem last_mulVec {d : ℕ} (I : MatrixInterp d) (s : Sym) (x : Fin (d+1) → ℝ) :
     (I.mat s *ᵥ x) (Fin.last d) = x (Fin.last d) := by
   simp [Matrix.mulVec,dotProduct,I.bottom_row]
 
-private theorem first_mulVec {d : ℕ} (I : MatrixInterp d) (s : Sym) {x : Fin (d+1) → ℝ}
+theorem first_mulVec {d : ℕ} (I : MatrixInterp d) (s : Sym) {x : Fin (d+1) → ℝ}
     (hx : x (Fin.last d) = 0) :
     firstCoords (I.mat s *ᵥ x) = leading I s *ᵥ firstCoords x := by
   funext i

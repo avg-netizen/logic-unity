@@ -696,3 +696,9 @@ successive ranked first limit gains at least Ξ·ω³, and the full supremum
 has lower bound Ξ·ω⁴ whenever the original BO has a rank. The argument
 uses the original copy and completion rules on the shifted rows.
 [A-R53](tracks/A-reflection-algebra/notes/A-R53.md)
+
+The difference-space recurrence also transports local word vanishing
+along invariant subspaces and from leading to homogeneous coordinates.
+In the reducible source-singleton case this keeps the original affine
+columns and markers while giving a finite marked degree bound from a
+regular complementary component. [C-R30](tracks/C-collatz/notes/C-R30.md)

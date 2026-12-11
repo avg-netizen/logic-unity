@@ -34,7 +34,7 @@ local dependency's SHA-256, and the number of audited theorems. The workflow
 `.github/workflows/lean-formalization.yml` runs the same gate on Lean changes.
 The checked [formalization receipt](results/formalization.json) and
 [moment-certificate receipt](results/moment-certificate.json) are saved here.
-The aggregate run passed all 187 local modules and audited 503 theorems.
+The aggregate run passed all 203 local modules and audited 535 theorems.
 The [negative control](results/axiom-audit-control.json) confirms that the
 same audit rejects an intentionally injected proof gap.
 The main `LogicUnity.lean` root imports the new results as well; this isolated
@@ -55,6 +55,7 @@ affected by making `FirstLimit` depend only on the definitions it uses.
 | C-R25 / C-R26 | Exclusion of `A(ker F)=0`, common invariant binary image, mixed ranks and rank stability of T in the real dimension-four exact-leading residual. | The arbitrary-field and dimension version. |
 | C-R28 | Common ambient ternary kernel line and common ternary image plane for the restrictions to the binary image in strict real dimension four. Both binary maps carry the line and plane onto themselves. Every nonzero kernel vector has a positive and a negative coordinate. The ternary-zero block cannot send the image plane into the kernel. | See C-R29 for the marked strictness exclusion. |
 | C-R29 | Strictness is impossible for exact-leading and for strongly connected real dimension-four interpretations under the standard first-entry bounds. The checker verifies both padded moment certificates and their full affine-column and marker interface. | Reducible non-exact-leading real dimension four remains open. |
+| C-R30 | Component persistence under strictness, finite difference degree across invariant subspaces, and rank two for ternary one on the three-state complement of a source singleton. | The remaining reducible cases. |
 
 The ordinal calibrations in A-R46–A-R48/A-R50 retain their hand-proof grades.
 

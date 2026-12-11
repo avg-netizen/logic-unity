@@ -345,3 +345,13 @@ rewrite certificates cancel both models, including the affine offsets.
 This excludes every strict exact-leading real dimension-four
 interpretation and therefore every strongly connected one. The reducible
 non-exact-leading cases remain open. [C-R29](notes/C-R29.md)
+
+C-R30 shows that at least one component of any strict candidate must
+support nonzero words with arbitrarily many binary differences. This
+component has a singular binary-zero or ternary-one block. A source
+singleton contributes at most one extra leading difference when its
+binary scalars agree, as required by strictness. The `3+1` source case
+with both binary zero and ternary one regular on the three-state block
+is excluded. The rank bounds and scalar constraints force the
+ternary-one block to have rank two throughout the strict `3+1` source
+residual. [C-R30](notes/C-R30.md)

@@ -1571,3 +1571,17 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 187 local modules and audited 503 theorems using
   only standard axioms. All 192 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Track C continuation
+
+- A strict real dimension-four candidate must have a component with
+  nonzero binary words at arbitrarily large difference counts. Astra
+  proved the source-singleton scalar and rank constraints. Sol proved
+  the filtered word-space gluing, local vanishing in the regular case,
+  and the persistent-component theorem. Codex connected the leading
+  projections to the original homogeneous matrices and deduced rank
+  two for the three-state ternary-one block in the `3+1` source case.
+  [C-R30](tracks/C-collatz/notes/C-R30.md)
+- The serial gate built 203 local modules and audited 535 theorems using
+  only standard axioms. All 208 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

@@ -1867,3 +1867,11 @@ a relative gain of at least Ξ·ω³. The same gain holds for the ranked
 first limits. Every rank of `X5lim` is at least Ξ·ω³, and every rank of
 the original `p_BO` is at least Ξ·ω⁴. Rank existence and the exact value
 remain open. [A-R53](tracks/A-reflection-algebra/notes/A-R53.md)
+
+**LU-C-T46** — CONSTRAINT, KERNEL-CHECKED. A strict real dimension-four
+candidate must have a support component with nonzero words containing
+arbitrarily many binary differences. In that component binary zero or
+ternary one is singular. For a source singleton and complementary
+three-state component, strictness forces the ternary-one block
+on the three-state component to have rank two.
+[C-R30](tracks/C-collatz/notes/C-R30.md)

@@ -32,6 +32,7 @@ revision. Their exact coverage and reproducible build command are in
 | [C-R25 / C-R26](tracks/C-collatz/notes/C-R26.md) | Strict real dimension-four exact-leading interpretations require a common invariant hyperplane `im F = im T` with both binary blocks onto it, `rank(FB) = rank(TB) = 2`, and `rank(T²) = 3`. |
 | [C-R28](tracks/C-collatz/notes/C-R28.md) | In the strict real dimension-four exact-leading family, the ternary blocks share an ambient kernel line with mixed-sign generators. Their restrictions to the common binary image share an image plane. Both binary maps preserve the line and plane, and ternary zero cannot send the plane into the line. |
 | [C-R29](tracks/C-collatz/notes/C-R29.md) | Weakly orienting real dimension-four interpretations with the standard first-entry bounds and exact leading radix equations cannot orient any rule strictly. This includes strongly connected leading digit supports. |
+| [C-R30](tracks/C-collatz/notes/C-R30.md) | Any strict real dimension-four candidate has a component with nonzero words of arbitrarily high binary difference count. With a source singleton and one complementary three-state component, the ternary-one block of that component has rank two. |
 
 The inherited degree-four certificate is now assembled from smaller closed
 kernel checks with unchanged route data, weights and theorem statements. Its
@@ -40,7 +41,7 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 187 local modules and 503 audited theorems.
+covers 203 local modules and 535 audited theorems.
 
 The ordinal calibrations in A-R46–A-R48/A-R50,
 the finite description of the quotient in C-R23, and the general-field

@@ -9,6 +9,8 @@ import LogicUnity.Lanes.AstraC4.StrictTernaryGeometry
 import LogicUnity.Lanes.AstraC4.ExactLeadingExclusion
 import LogicUnity.Lanes.AstraC4.TernaryPlaneAction
 import LogicUnity.Lanes.AstraC4.TernaryDescentDegree
+import LogicUnity.Lanes.AstraC4.SourceBlockDegree
+import LogicUnity.Lanes.AstraC4.PersistentLocalDifference
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -123,6 +125,13 @@ open Ordinal LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.Astr
 example {α : Ordinal.{0}} (h : HasRankRaw Named.bo α) :
     Operators.candidate * ω ^ (4 : Ordinal.{0}) ≤ α :=
   bo_lower_omega4 h
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r) (s o : Fin 4) (source : SourceSingleton I s)
+    (hclass : ∀ i, InClass I o i ↔ i ≠ s) :
+    ((LogicUnity.Lanes.AstraC2.leading I .d1).submatrix s.succAbove s.succAbove).rank = 2 :=
+  strict_source_component_middle_rank_two I hw h00 hs s o source hclass
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -242,6 +251,28 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.DifferenceSpace.finite_degree_iff,
     `LogicUnity.Lanes.AstraC4.finite_bitDegree_iff,
     `LogicUnity.Lanes.AstraC4.strict_dim4_infinite_bitDegree,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.word_intertwines,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.wordSpace_le_of_filtration,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.word_mem_then_zero,
+    `LogicUnity.Lanes.AstraC4.DifferenceSpace.word_eq_zero_of_invariant_submodule,
+    `LogicUnity.Lanes.AstraC4.last_mulVec,
+    `LogicUnity.Lanes.AstraC4.first_mulVec,
+    `LogicUnity.Lanes.AstraC4.bitDegree_of_leading_word_zero,
+    `LogicUnity.Lanes.AstraC4.sourceSingleton_seen,
+    `LogicUnity.Lanes.AstraC4.sourceSingleton_binary_eq,
+    `LogicUnity.Lanes.AstraC4.sourceSingleton_ternary_of_pos,
+    `LogicUnity.Lanes.AstraC4.local_det_minor,
+    `LogicUnity.Lanes.AstraC4.local_rank_le_minor_add_one,
+    `LogicUnity.Lanes.AstraC4.source_local_f_det_ne_zero_of_zero,
+    `LogicUnity.Lanes.AstraC4.source_local_middle_det_zero_of_pos,
+    `LogicUnity.Lanes.AstraC4.local_regular_word_zero,
+    `LogicUnity.Lanes.AstraC4.leading_word_zero_of_source_component,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_regular_source_component,
+    `LogicUnity.Lanes.AstraC4.strict_source_component_middle_singular,
+    `LogicUnity.Lanes.AstraC4.strict_source_component_middle_rank_three,
+    `LogicUnity.Lanes.AstraC4.strict_source_component_middle_rank_two,
+    `LogicUnity.Lanes.AstraC4.strict_dim4_persistent_local_difference,
+    `LogicUnity.Lanes.AstraC4.strict_dim4_persistent_singular_component,
     `LogicUnity.TrackC.Moments4.no_strict_of_bitDegree4]
   for name in required do
     match env.find? name with
