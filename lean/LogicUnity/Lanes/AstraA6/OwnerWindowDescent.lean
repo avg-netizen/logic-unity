@@ -1,4 +1,5 @@
 import LogicUnity.Lanes.AstraA6.FirstChildNormalForm
+import LogicUnity.Lanes.AstraA6.FirstLimitReady
 
 /-! Reflection on the literal BO active window: a five-entry owner
 followed by six-entry repeats. An arbitrary positive fundamental
@@ -163,6 +164,25 @@ private theorem shifted_endBound {P : Pat} (hb : EndBound P) {c : ℕ} (n : ℕ)
     have H := hb s (List.mem_of_mem_drop hs) v hv
     omega
 
+
+/-- The part of an owner-window prefix at and above the escaped pivot
+is its literal anchor followed by a list of heterogeneous windows. -/
+inductive OwnerSuffix (a : ℕ) : Pat → Prop
+  | anchor {pre : Pat} : pre.length=a+1 →
+      OwnerSuffix a (pre++[([a,a+1,a+2,a+3],1)])
+  | window {P : Pat} : OwnerSuffix a P → (w : ℕ) →
+      OwnerSuffix a (P++ownerWindow a (P.length+1) w)
+
+theorem OwnerSuffix.windows {a p : ℕ} {U : Pat} (S : OwnerSuffix a U) (lu : U.length+1=p)
+    (w k : ℕ) : OwnerSuffix a (U++ownerWindows a p w k) := by
+  induction k with
+  | zero=>simpa [ownerWindows] using S
+  | succ k ih=>
+    have e : (U++ownerWindows a p w k).length+1=p+(w+1)*k := by
+      simp only [List.length_append,ownerWindows_length]
+      omega
+    simpa only [ownerWindows,←List.append_assoc,e] using (OwnerSuffix.window ih w)
+
 structure OwnerWindowPrefix (U : Pat) (a p depth : ℕ) : Prop where
   length_eq : U.length+1 = p
   starts : ∃ xs : Pat, U = ([0,1,2],1) :: xs
@@ -171,6 +191,25 @@ structure OwnerWindowPrefix (U : Pat) (a p depth : ℕ) : Prop where
   anchor : U.getD (a+1) ([],0) = ([a,a+1,a+2,a+3],1)
   chain : TerminalOwnerChain U a depth
   endBound : EndBound U
+  ownerSuffix : OwnerSuffix a U
+  ownerHeadStable : Stable (U.take a)
+
+
+theorem Anchored.stable_prefix_of_ready {P A : Pat} (H : Anchored P)
+    (R : CompletionReady P) (pre : A<+:P) : Stable A := by
+  obtain ⟨S,rfl⟩ := pre
+  intro tail r hr hs
+  obtain ⟨i,hi,ri⟩ := List.mem_iff_getElem.mp hr
+  have get : (A++S)[i]?=some r := by
+    rw [List.getElem?_append_left hi,List.getElem?_eq_getElem hi,ri]
+  obtain ⟨u,v,w,j,req,hvw,_,_,anchor⟩ := H r (List.mem_append_left _ hr) hs
+  have rwk := (R.row get).2.2 hs
+  obtain rfl := req
+  have wlt : w < i + 1 := rwk.2
+  have inA : w-1 < A.length := by omega
+  rw [List.getD_append _ _ _ _ inA] at anchor
+  apply triv_T _ hvw
+  rw [List.getD_append _ _ _ _ inA,anchor]
 
 /-- The active width decreases by precisely one, independently of the
 positive fundamental index. All earlier blocks and the owner chain
@@ -239,7 +278,12 @@ theorem owner_window_positive_step {U : Pat} {a p depth : ℕ}
       [([0,1,2,q-2+2,j,j+1],3)]) = .limit at lim
     rw [show q-2+2=q by omega] at lim
     simpa [P,vStarts,nodeRow,show q ≠ 0 by omega,List.append_assoc] using lim
-  exact ⟨⟨vLen,⟨_,vStarts⟩,vStable,vIn,vAnchor,vChain,ownerWindows_endBound ctx.endBound plen p0 (w+1) t⟩,shapeE,move,kindL⟩
+  have headStable : Stable (V.take a) := by
+    dsimp [V]
+    rw [List.take_append_of_le_length (by omega)]
+    exact ctx.ownerHeadStable
+  exact ⟨⟨vLen,⟨_,vStarts⟩,vStable,vIn,vAnchor,vChain,ownerWindows_endBound ctx.endBound plen p0 (w+1) t,
+    ctx.ownerSuffix.windows plen (w+1) t,headStable⟩,shapeE,move,kindL⟩
 
 private theorem L_owner_window_anchor (n : ℕ) :
     let a := (n+1)*(n+1+4)
@@ -274,7 +318,7 @@ private theorem L_owner_window_anchor (n : ℕ) :
         exact ⟨by congr 1 <;> omega, by omega, by omega, by omega⟩
       rwa [E] at H
 
-private theorem TerminalOwnerChain.cut {U S : Pat} {a d : ℕ}
+theorem TerminalOwnerChain.cut {U S : Pat} {a d : ℕ}
     (h : TerminalOwnerChain (U ++ S) a d) (inU : a < U.length) :
     TerminalOwnerChain U a d := by
   generalize pEq : U ++ S = P at h
@@ -374,7 +418,16 @@ theorem first_limit_child_opens_window (n m : ℕ) :
   have stepNorm := (chain.append (ownerWindow a p w)).normalize
     (a := p) (j := p+w+1)
     (stable_append_owner_window a p w stableU (by omega) hAnchor)
-  refine ⟨U,⟨by omega,UStarts,stableU,by omega,hAnchor,chain,hbd⟩,Eeq,?_⟩
+  have suffix : OwnerSuffix a U := by
+    apply OwnerSuffix.anchor
+    change (base++xs++[anchor]).length=a+2 at lenU
+    rw [List.length_append,List.length_singleton] at lenU
+    omega
+  have headStable : Stable (U.take a) := by
+    apply Anchored.stable_prefix_of_ready (L_anchored n) (L_completionReady n)
+    rw [decomp,List.append_assoc]
+    exact (List.take_prefix _ _).trans (List.prefix_append _ _)
+  refine ⟨U,⟨by omega,UStarts,stableU,by omega,hAnchor,chain,hbd,suffix,headStable⟩,Eeq,?_⟩
   change moves (n+1) (U ++ ownerWindow a p (w+1)) =
     some (U ++ ownerWindow a p w ++ [nodeRow p (p+w+1)])
   rw [ownerWindow_succ a p w, ← List.append_assoc]

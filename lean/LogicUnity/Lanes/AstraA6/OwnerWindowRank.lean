@@ -28,7 +28,7 @@ def ownerWindowBoundary (a : ℕ) : (w : ℕ) → Pat → ℕ → WindowChoices 
   | w+1,U,p,path =>
     ownerWindowBoundary a w (nextWindowPrefix U a p w path.1) (nextWindowPivot p w path.1) path.2
 
-private theorem moves_rank_iff {p q : Pat} {k : ℕ} {α : O}
+theorem moves_rank_iff {p q : Pat} {k : ℕ} {α : O}
     (hm : moves k p = some q) : HasRankRaw p α ↔ HasRankRaw q α := by
   induction k generalizing p with
   | zero => obtain rfl := Option.some.inj hm; exact Iff.rfl
