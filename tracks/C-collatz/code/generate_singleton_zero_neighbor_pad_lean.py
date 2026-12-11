@@ -11,6 +11,7 @@ from pathlib import Path
 
 from check_singleton_zero_neighbor_pad_certificate import ALPHABET, PAIR_SCHEMA, alphabets, features, layout, verify
 import check_directional_end_pair_certificate as directional
+import check_finite_pair_palette_certificate as palette
 
 BASE = "LogicUnity.Lanes.AstraC4"
 NAMES = ("fR", "tR", "f0", "f1", "f2", "t0", "t1", "t2", "l0", "l1", "l2")
@@ -36,16 +37,23 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
     numeric_buckets = numeric_buckets or prebucketed
     data = json.loads(path.read_text())
     is_directional = data["schema"] == directional.SCHEMA
-    (directional.verify if is_directional else verify)(data)
-    if is_directional and not numeric_buckets:
-        raise ValueError("directional certificates require --numeric-buckets")
+    is_palette = data["schema"] == palette.SCHEMA
+    generic_numeric = is_directional or is_palette
+    (palette.verify if is_palette else directional.verify if is_directional else verify)(data)
+    if generic_numeric and not numeric_buckets:
+        raise ValueError("directional and palette certificates require --numeric-buckets")
     branch = data["branch"]
     side, label = branch.split("-")
     tag = side.upper() + label.upper()
     profile = {"r": ".regular", "f": ".fZero", "t": ".tZero"}
     zero_trit = data["schema"] == "singleton-zero-trit-neighbor-pad-v1"
     pair = data["schema"] == PAIR_SCHEMA
-    if is_directional:
+    if is_palette:
+        ab = palette.alphabets(branch)
+        shape = tuple(data["shape"][:2])
+        word_layout = lambda w: palette.layout(w, branch, data["shape"])
+        word_features = lambda w: palette.features(w, branch, data["shape"])
+    elif is_directional:
         a = directional.PROFILES[label]
         ab = (a, "ft") if side == "qpn" else ("ft", a)
         shape = tuple(data["shape"][:2])
@@ -63,7 +71,16 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
     root = "SingletonZeroTritNeighborPad" if zero_trit else "SingletonZeroNeighborPad"
     theorem_prefix = "no_strict_of_zero_trit_neighbor_pad" if zero_trit else "no_strict_of_zero_neighbor_pad"
     model_file = root
-    if is_directional:
+    if is_palette:
+        word_fn = "paletteWord"
+        root = "FinitePairBinaryPalette"
+        model_file = "FiniteEndPadPaletteModel"
+        theorem_prefix = "no_strict_of_finite_pair_binary_palette"
+        pal = f"(binarySharedPalette {label[1]})"
+        mode = f".{side} {pal} {shape[0]} {profile[label[0]]}"
+        model_features = f"paletteFeatures .{side} {pal} {shape[0]} {shape[1]}"
+        feature_arg = f"({model_features})"
+    elif is_directional:
         word_fn = "DirectionalFiniteSide.word"
         root = "DirectionalFiniteEndPairPad"
         model_file = "DirectionalFiniteEndPairModel"
@@ -185,7 +202,7 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
     chunk_fn = "packedNumericChunk" if numeric_buckets else "packedChunk"
     config_open = (f"open SingletonZeroNeighborKernel (reduceChunk)\nopen {kernel_name} {route_name}Routes"
                    if numeric_buckets else f"open {kernel_name} {route_name}Routes")
-    if is_directional:
+    if generic_numeric:
         kernel_name = "GenericNumericPadKernel"
         chunk_fn = "packedFeatureChunk"
         config_open = f"open SingletonZeroNeighborNumericKernel {kernel_name} {route_name}Routes"
@@ -234,7 +251,7 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
     if numeric_buckets:
         bucket_check = "numericSlice b packedSource = numericSlice b packedDest"
         use_balance = f"balanced_of_numeric_buckets .{feature_side} chunks packedChunks packedChunks_eq bucket_eq j"
-    if is_directional:
+    if generic_numeric:
         use_balance = f"balanced_of_numeric_features_buckets {feature_arg} chunks packedChunks packedChunks_eq bucket_eq j"
     if prebucketed:
         bucket_check = "mergeFeatureBucket b Prod.fst preparedChunks = mergeFeatureBucket b Prod.snd preparedChunks"
@@ -243,12 +260,12 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
     bucket_groups = split(list(range(bucket_count)), 1 if prebucketed else (2 if numeric_buckets else 4))
     for g,group in enumerate(bucket_groups):
         deps = [f"{packed_name}PackedBuckets{g-1}"] if g else [bucket_import]
-        lines = [f"open {kernel_name}" + (" SingletonZeroNeighborNumericKernel" if is_directional else "")]
+        lines = [f"open {kernel_name}" + (" SingletonZeroNeighborNumericKernel" if generic_numeric else "")]
         for b in group:
             lines += [f"theorem bucket{b} : {bucket_check.replace(' b ', f' {b} ')} := by decide +kernel", ""]
         put(f"{packed_name}PackedBuckets{g}", deps, packed_ns, lines)
 
-    scope = kernel_name + (" SingletonZeroNeighborNumericKernel" if is_directional else "")
+    scope = kernel_name + (" SingletonZeroNeighborNumericKernel" if generic_numeric else "")
     lines = [f"open {scope} {route_name}Routes {packed_name}Packed", "",
              f"private theorem bucket_eq (b : Fin {bucket_count}) : {bucket_check} := by",
              "  fin_cases b"] + [f"  · exact bucket{b}" for b in range(bucket_count)]
