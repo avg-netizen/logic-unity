@@ -1802,3 +1802,17 @@ for all four mixed pairs. This eliminates the branch of LU-C-T41 in which
 `A(ker F)=0`. In real dimension four, the three ternary maps restricted to this
 hyperplane have one common kernel line and one common image plane, both invariant
 under F and T. The strict real dimension-four case remains open.
+
+## Lean update X0001-5f48ba0b
+
+- **LU-A-T18 / [A-R52](tracks/A-reflection-algebra/notes/A-R52.md).**
+  `uniformTrace` proves the all-index `3*n+4` transient normalization.
+  `bo_rank_iff_ranked_firstLimits`, `bo_rank_of_firstLimits`, and
+  `bo_rank_has_cofinality_omega` discharge the trace premise in the original
+  BO rank reduction. Rank existence and the exact rank remain open.
+- **LU-C-T43 / [C-R26](tracks/C-collatz/notes/C-R26.md).**
+  `radix_kernel_action_nonzero` and `radix_common_binary_image` check the
+  exclusion of `A(ker F) = 0`, the common invariant binary image, the mixed
+  ranks, and rank stability of T over the reals in dimension four. The
+  common ternary kernel and image theorem and the all-field result retain
+  their hand-proof grades.

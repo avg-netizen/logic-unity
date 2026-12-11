@@ -1,6 +1,7 @@
 import LogicUnity.Lanes.AstraA6.FirstLimitStable
-import LogicUnity.Lanes.AstraA6.FirstLimitRanks
+import LogicUnity.Lanes.AstraA6.FirstLimitTrace
 import LogicUnity.Lanes.AstraC4.CorankStrict
+import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
 import Lean.Util.CollectAxioms
@@ -50,19 +51,35 @@ example (n : ℕ) : Stable (L (n+1)) := L_stable n
 
 open LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.OpusA6
   LogicUnity.Lanes.AstraA6 in
-example (trace : UniformTrace) : (∃ α, HasRankRaw Named.bo α) ↔
+example : (∃ α, HasRankRaw Named.bo α) ↔
     (∀ i : ℕ, ∃ n ≥ i, 0 < n ∧ ∃ β, HasRankRaw (L n) β) :=
-  bo_rank_iff_unbounded_firstLimits trace
+  bo_rank_iff_ranked_firstLimits
 
 open LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.OpusA6
   LogicUnity.Lanes.AstraA6 in
-example (trace : UniformTrace) (ρ : ℕ → Ordinal.{0})
+example (ρ : ℕ → Ordinal.{0})
     (hρ : ∀ n, HasRankRaw (L (n+1)) (ρ n)) : HasRankRaw Named.bo (⨆ n, ρ n) :=
-  bo_rank_iSup_firstLimit trace ρ hρ
+  bo_rank_of_firstLimits ρ hρ
 
 open LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA6 in
-example (trace : UniformTrace) {α : Ordinal.{0}} (hα : HasRankRaw Named.bo α) :
-    α.cof = Cardinal.aleph0 := bo_rank_cof trace hα
+example {α : Ordinal.{0}} (hα : HasRankRaw Named.bo α) :
+    α.cof = Cardinal.aleph0 := bo_rank_has_cofinality_omega hα
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 LogicUnity.Lanes.AstraA6 in
+example (n : ℕ) (hn : 0 < n) : moves (3*n+4) (paired n) = some (L n) := uniformTrace n hn
+
+open LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6
+  LogicUnity.Lanes.AstraA6 in
+example {n : ℕ} (hn : 0 < n) {α β : Ordinal.{0}}
+    (hα : HasRankRaw (L n) α) (hβ : HasRankRaw (L (n+1)) β) :
+    α + Operators.candidate ≤ β := ranked_firstLimits_gain hn hα hβ
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3
+  LogicUnity.Lanes.AstraC4 Matrix in
+example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0)
+    (hw : I.WeaklyOrients) {r} (hs : I.StrictlyOrients r) (rel : ExactLeading I) :
+    (leading I .t).mulVecLin.range = (leading I .f).mulVecLin.range :=
+  (strict_exact_common_binary_image I h00 hw hs rel).2.1
 
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
@@ -73,6 +90,8 @@ run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity.Lanes.AstraA6, `LogicUnity.Lanes.AstraC4]
   let required := #[
+    `LogicUnity.Lanes.AstraA2.PairMoves.first_copy,
+    `LogicUnity.Lanes.AstraA2.PairMoves.second_copy,
     `LogicUnity.Lanes.AstraA6.L_shape_all,
     `LogicUnity.Lanes.AstraA6.L_copyable,
     `LogicUnity.Lanes.AstraA6.L_stable,
@@ -84,8 +103,20 @@ run_cmd do
     `LogicUnity.Lanes.AstraA6.firstLimit_rank_gain,
     `LogicUnity.Lanes.AstraA6.firstLimit_one_rank,
     `LogicUnity.Lanes.AstraA6.bo_rank_cof,
+    `LogicUnity.Lanes.AstraA6.copied_headerShift,
+    `LogicUnity.Lanes.AstraA6.completionFold_headerShift,
+    `LogicUnity.Lanes.AstraA6.paired_readyTrace,
+    `LogicUnity.Lanes.AstraA6.uniformTrace,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iff_ranked_firstLimits,
+    `LogicUnity.Lanes.AstraA6.bo_rank_of_firstLimits,
+    `LogicUnity.Lanes.AstraA6.bo_rank_has_cofinality_omega,
+    `LogicUnity.Lanes.AstraA6.ranked_firstLimits_gain,
     `LogicUnity.Lanes.AstraC4.mixed_rank_balance,
     `LogicUnity.Lanes.AstraC4.strict_exact_common_rank_two,
+    `LogicUnity.Lanes.AstraC4.common_binary_image_of_kernel_action,
+    `LogicUnity.Lanes.AstraC4.radix_kernel_action_nonzero,
+    `LogicUnity.Lanes.AstraC4.radix_common_binary_image,
+    `LogicUnity.Lanes.AstraC4.strict_exact_common_binary_image,
     `LogicUnity.Lanes.AstraC4.marked_row_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_bitDegree_one,
     `LogicUnity.Lanes.AstraC4.diagonal_digits_no_strict,

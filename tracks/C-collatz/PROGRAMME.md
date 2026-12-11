@@ -301,7 +301,8 @@ most four and infinite marked bit degree for every strict dimension-four
 candidate.
 
 The remaining formal tasks include C-R23's augmented observable quotient,
-C-R25's common-image theorem, C-R21's arbitrary-field/dimension generalization, and the
+C-R25's common ternary kernel and image, the arbitrary-field and dimension
+generalizations of C-R21 and C-R25, and the
 finite-power/bounded-word details connecting C-R24's rational implementation
 to its proved dimension dichotomy. These are formalization obligations in
 addition to the open general non-diagonal dimension-four problem.
@@ -316,3 +317,7 @@ in dimension four, the three rank-two ternary restrictions have a common
 kernel line and a common image plane, both preserved by the binary maps.
 Control of the marked difference space must also account for the affine
 columns and the original nonnegative comparisons.
+
+[C-R26](notes/C-R26.md) checks the common binary image and all stated mixed
+ranks for strict exact-leading real dimension-four interpretations. The
+theorem applies directly to the leading blocks of `MatrixInterp 4`.

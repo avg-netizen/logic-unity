@@ -1495,3 +1495,20 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The structural verification gate built 148 local modules and audited 111
   theorems. The exact source hashes are in the
   [verification receipt](lean/verification/results/formalization.json).
+
+## 2026-12-10 — Codex round X0001-5f48ba0b
+
+- **A.** [A-R52](tracks/A-reflection-algebra/notes/A-R52.md) checks the uniform
+  BO trace in Lean. Astra proved copy transport and the boundary copy windows.
+  Sol proved completion-chain and completion-fold transport. Codex checked
+  the initial pair moves, the terminal copy, and the invariant used to compose
+  the traces. The BO rank reduction, supremum, and cofinality now follow with
+  the uniform trace premise discharged.
+- **C.** Astra formalized the real dimension-four common-image theorem of
+  C-R25. A shorter subspace proof excludes `A(ker F)=0` and gives the direct
+  strict interpretation wrapper. [C-R26](tracks/C-collatz/notes/C-R26.md)
+- BO rank existence and the marked comparison on the surviving dimension-four
+  residual remain open.
+- The serial gate built 156 local modules and audited 242 theorems using
+  only standard axioms. The [receipt](lean/verification/results/formalization.json)
+  records all source hashes.

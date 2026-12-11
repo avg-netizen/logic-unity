@@ -23,10 +23,11 @@ revision. Their exact coverage and reproducible build command are in
 
 | Result | Kernel-checked scope |
 |---|---|
-| A-R49 | Every positive original `OpusA6.L n` has the exact quadratic length and terminal pair, is copyable and a literal limit, and has completion stability under every appended suffix. Given the uniform transient trace, the original BO rank exists exactly when ranks exist on an unbounded subfamily, and is their supremum with cofinality ω. [Rank formalization](lean/LogicUnity/Lanes/AstraA6/FirstLimitRanks.lean) |
+| [A-R49 / A-R52](tracks/A-reflection-algebra/notes/A-R52.md) | Every positive `paired n` reaches the original `OpusA6.L n` in `3*n+4` transient moves. The BO rank exists exactly when ranks exist on an unbounded subfamily of these first limits. It is their supremum and has cofinality ω. |
 | C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
 | C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
 | C-R24 | The difference-space recurrence and dimension bound over arbitrary fields; the exact `MatrixInterp.coef` adapter; finite marked degree iff degree at most the affine dimension; strict dimension four forces infinite marked bit degree. |
+| [C-R25 / C-R26](tracks/C-collatz/notes/C-R26.md) | Strict real dimension-four exact-leading interpretations require a common invariant hyperplane `im F = im T` with both binary blocks onto it, `rank(FB) = rank(TB) = 2`, and `rank(T²) = 3`. |
 
 The inherited degree-four certificate is now assembled from smaller closed
 kernel checks with unchanged route data, weights and theorem statements. Its
@@ -35,12 +36,12 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 148 local modules and 111 audited theorems.
+covers 156 local modules and 242 audited theorems.
 
-The all-index BO transient normalization, the ordinal
-calibrations in A-R46–A-R48/A-R50, C-R23, and the finite algorithm details of
-C-R24 retain their hand-proof grades. The full BO and original p_init rank
-problems and general real dimension four remain open.
+The ordinal calibrations in A-R46–A-R48/A-R50, the stronger BO lower bound
+in A-R51, the observable quotient in C-R23, and the ternary restriction and
+general-field results in C-R25 retain their hand-proof grades. The full BO
+and original `p_init` rank problems and general real dimension four remain open.
 
 ## Structural results — 2026-12-10
 

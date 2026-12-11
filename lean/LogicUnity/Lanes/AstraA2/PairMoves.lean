@@ -59,21 +59,24 @@ private theorem odd_comp {y : ℕ} (hy : 4 ≤ y) (X : Pat) (hlen : (base ++ X).
   rw [tk, dr]
   simp [anchor,p]
 
+theorem first_copy {y : ℕ} {X : Pat} (hy : 4 ≤ y) (hlen : (base ++ X).length + 1 = y) :
+    copied (owner y X ++ [start y]) = some (owner y X ++ [oddLast y]) := by
+  suffices hc : copied (owner y X ++ [] ++ [start y]) = some (owner y X ++ [] ++ [oddLast y]) by
+    simpa only [List.append_nil] using hc
+  apply copied_block (t := [2,y,y+1,y+2]) (l := 1) (pre := base ++ X) (blk := [root y]) (mid := [])
+    (blk' := [oddLast y]) (by simp) hlen
+  · change 1 = y+1-y; omega
+  · simp [base]
+  · simp [root, oddLast, optMap, ap, apEntry, fromEnd,
+      show 2 < y by omega, show 2 ≠ y by omega, show y ≠ 0 by omega,
+      show ¬ y ≤ 1 by omega, show y+1+(y+1)-y = y+2 by omega]
+
 theorem first {y : ℕ} {X : Pat} (hy : 4 ≤ y) (hlen : (base ++ X).length + 1 = y)
     (hX : RootSuitable X) :
     M (owner y X ++ [start y]) = some (anchor y X ++ [longLast y]) := by
   let p := owner y X
   have hp : p.length = y := by simpa only [p, owner, List.length_append, List.length_singleton] using hlen
-  have cp : copied (p ++ [start y]) = some (p ++ [oddLast y]) := by
-    suffices hc : copied (owner y X ++ [] ++ [start y]) = some (owner y X ++ [] ++ [oddLast y]) by
-      simpa only [List.append_nil] using hc
-    apply copied_block (t := [2,y,y+1,y+2]) (l := 1) (pre := base ++ X) (blk := [root y]) (mid := [])
-      (blk' := [oddLast y]) (by simp) hlen
-    · change 1 = y+1-y; omega
-    · simp [base]
-    · simp [root, oddLast, optMap, ap, apEntry, fromEnd,
-        show 2 < y by omega, show 2 ≠ y by omega, show y ≠ 0 by omega,
-        show ¬ y ≤ 1 by omega, show y+1+(y+1)-y = y+2 by omega]
+  have cp : copied (p ++ [start y]) = some (p ++ [oddLast y]) := first_copy hy hlen
   have hc : fullcomp (p ++ [oddLast y]) (y+1) = anchor y X ++ [longLast y] := odd_comp hy X hlen
   change M (p ++ [start y]) = _
   unfold M
@@ -144,10 +147,9 @@ private theorem shift_suitable {y : ℕ} {X : Pat} (hX : RootSuitable X) :
   obtain ⟨j,rfl⟩ := hX _ hq hs'
   exact ⟨y+j,by simp [shift,root,Nat.add_assoc]⟩
 
-theorem second {y : ℕ} {X : Pat} (hy : 4 ≤ y) (hlen : (base ++ X).length+1 = y)
-    (hX : RootSuitable X) (hb : ∀ r ∈ X, ∀ v ∈ r.1, v ≤ y) :
-    M (anchor y X ++ [longLast y]) = some (copiedPrefix y X ++ X.map (shift y)) := by
-  apply M_of_triv _ (triv_after hlen hX (shift_suitable hX))
+theorem second_copy {y : ℕ} {X : Pat} (hy : 4 ≤ y) (hlen : (base ++ X).length+1 = y)
+    (hb : ∀ r ∈ X, ∀ v ∈ r.1, v ≤ y) :
+    copied (anchor y X ++ [longLast y]) = some (copiedPrefix y X ++ X.map (shift y)) := by
   let pre : Pat := [([0,1,2],1)]
   let B : Pat := ([0,1,2,3],1) :: X
   let mid := [root y, child y (y+1)]
@@ -165,6 +167,11 @@ theorem second {y : ℕ} {X : Pat} (hy : 4 ≤ y) (hlen : (base ++ X).length+1 =
     (by change X.length+1 = y-2; simp [base] at hlen; omega)
     (by simp [pre,B,mid]) hm
   simpa [pre,B,mid,anchor,copiedPrefix,owner,unitRow,longLast,shift,base,List.append_assoc] using hc
+
+theorem second {y : ℕ} {X : Pat} (hy : 4 ≤ y) (hlen : (base ++ X).length+1 = y)
+    (hX : RootSuitable X) (hb : ∀ r ∈ X, ∀ v ∈ r.1, v ≤ y) :
+    M (anchor y X ++ [longLast y]) = some (copiedPrefix y X ++ X.map (shift y)) :=
+  M_of_triv (second_copy hy hlen hb) (triv_after hlen hX (shift_suitable hX))
 
 def history (n : ℕ) : Pat := [nodeRow 0 3,Named.fourth] ++ Named.pairs 5 n
 

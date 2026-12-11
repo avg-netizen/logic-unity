@@ -663,3 +663,11 @@ The additive-reflection and ordinal-name transfers in A-R46–A-R48/A-R50
 remain source-backed hand proofs. The new compiler receipts do not change
 those grades or the stronger Lineages II-6/II-7 problem statuses. Exact
 coverage is recorded in [lean/verification](lean/verification/README.md).
+
+The checked BO trace transports literal copies and completions through a
+stable header. This gives the rank-existence reduction for the original BO
+pattern from its literal rows. On the Collatz side, the common binary image
+is a checked constraint on strict real dimension-four exact-leading
+interpretations. A scalar contradiction still has to account for the two
+markers and affine columns. See [A-R52](tracks/A-reflection-algebra/notes/A-R52.md)
+and [C-R26](tracks/C-collatz/notes/C-R26.md).
