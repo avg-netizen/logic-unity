@@ -83,13 +83,23 @@ def EscapeSite.FinalWidthAnchorLinked {d n : ℕ} (s : EscapeSite d n) : Prop :=
 def EscapeSite.CopySourceEndsOwnerLink {d n : ℕ} (s : EscapeSite d n) (T : Pat) : Prop :=
   ∃ R, T=R++[escapeLink d s.h ((s.pre++T).length)]
 
-theorem finalWidthAnchor_controlledCopy_last {d n : ℕ}
+/-- The earlier archived prefix and its last whole block are both literal. -/
+def EscapeSite.FinalWidthArchive {d n : ℕ} (s t : EscapeSite d n) (T : Pat) : Prop :=
+  ∃ (u : EscapeSite d n) (V : Pat) (e : ℕ),
+    let a := s.h+e
+    let W := V++[escapeAnchor u.h u.v a]++T.map (mapRow (sh s.h e))
+    a=u.v+V.length+3 ∧ t.h=u.v+W.length+3 ∧
+    t.pre=u.pre++u.widthAnchorBody W++[escapeAnchor u.h u.v t.h] ∧
+    WidthAnchorEven u.h u.v V ∧ EscapeAdmissible u.h u.v a (u.widthAnchorBody V) ∧
+    WidthAnchorEven u.h u.v W ∧ EscapeAdmissible u.h u.v t.h (u.widthAnchorBody W)
+
+theorem finalWidthAnchor_controlledCopy_archive {d n : ℕ}
     (s : EscapeSite d n) (A : s.FinalWidthAnchor) (B : EntriesBounded s.pre) (T : Pat)
     (good : TerminalTail d s.h T) (St : Stable (s.pre++T)) (Bd : EntriesBounded (s.pre++T)) (m : ℕ) :
     let off := ((s.pre++T).length-(s.h-1))*(2^(m+1)-1)
     ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.FinalWidthAnchor ∧
       (s.CopySourceEndsOwnerLink T → t.FinalWidthAnchorLinked) ∧
-      t.h=s.h+off ∧ t.v=s.v+off ∧
+      s.FinalWidthArchive t T ∧ t.h=s.h+off ∧ t.v=s.v+off ∧
       E ((s.pre++T)++[nodeRow s.h ((s.pre++T).length+1)]) (m+1)=
         some (t.pre++T.map (mapRow (sh s.h off))) := by
   obtain ⟨u,T0,hh,pre,v0,legal⟩ := A
@@ -260,9 +270,69 @@ theorem finalWidthAnchor_controlledCopy_last {d n : ℕ}
         a,head,show P.length+1+e=(H-1)+1 by omega]
     refine ⟨u,T0++D,th,tpre,teven,tlegal,T0++(L.blocks s.h j++([A]++R).map (mapRow (sh s.h e))),a,?_,a0,a1⟩
     simp only [dlast,List.append_assoc,show t.h=H from rfl]
-  refine ⟨t,wBound,⟨u,T0++D,th,tpre,teven,tlegal⟩,linked,rfl,?_,C⟩
+  have archive : s.FinalWidthArchive t T := by
+    let Dj := L.blocks s.h j
+    let V := T0++Dj
+    let e := S.length*j
+    let a := s.h+e
+    have DJ : Dj.length=e := L.blocks_len le_rfl _
+    have acut : a=u.v+V.length+3 := by
+      simp only [a,V,List.length_append,DJ]
+      omega
+    have aFix : mapRow (sh s.h e) A=escapeAnchor u.h u.v a := by
+      simp only [A,a,escapeAnchor,mapRow,List.map_cons,List.map_nil,sh,
+        if_pos (by omega : u.h<s.h),if_pos vh,lt_irrefl,if_false,
+        if_neg (by omega : ¬s.h+1<s.h)]
+      rw [show s.h+1+e=s.h+e+1 by omega]
+    have W : T0++D=V++[escapeAnchor u.h u.v a]++T.map (mapRow (sh s.h e)) := by
+      change T0++L.blocks s.h r=_
+      rw [rj,Layout.blocks]
+      change T0++(Dj++S.map (mapRow (sh s.h (s.h+S.length*j-s.h))))=_
+      rw [Nat.add_sub_cancel_left,show S.length*j=e from rfl]
+      simp only [S,List.map_append,List.map_singleton,aFix,V,List.append_assoc]
+    have VL : EscapeAdmissible u.h u.v a (u.widthAnchorBody V) := by
+      have split : u.widthAnchorBody V=u.widthAnchorBody T0++Dj := by
+        simp only [V,EscapeSite.widthAnchorBody,List.append_assoc]
+      cases j with
+      | zero=>
+        have ve : V=T0 := by simp [V,Dj,Layout.blocks]
+        have ae : a=s.h := by simp [a,e]
+        rw [ve,ae]
+        exact legal
+      | succ k=>
+        intro z hz x hx
+        have eQ : U++Dj=u.pre++u.widthAnchorBody V := by
+          simp only [U,split,List.append_assoc]
+        have Z : EntriesBounded (U++Dj) := positive_blocks_entries pn BF bd _
+        have LQ : (U++Dj).length+1=a := by
+          simp only [List.length_append,DJ,a]
+          omega
+        have bound := Z z (eQ.symm ▸ List.mem_append_right _ hz) x hx
+        rw [LQ] at bound
+        rw [split] at hz
+        rcases List.mem_append.mp hz with live|old
+        · rcases legal z live x hx with low|⟨hi,_⟩
+          · exact Or.inl low
+          · exact Or.inr ⟨hi,bound⟩
+        · rcases (BD _ z old).2 x hx with low|hi
+          · exact Or.inl low
+          · exact Or.inr ⟨hi,bound⟩
+    exact ⟨u,V,e,acut,W ▸ th,W ▸ tpre,v0.append (BD j),VL,W ▸ teven,W ▸ tlegal⟩
+  refine ⟨t,wBound,⟨u,T0++D,th,tpre,teven,tlegal⟩,linked,archive,rfl,?_,C⟩
   change s.h+off+1=s.v+off
   omega
+
+theorem finalWidthAnchor_controlledCopy_last {d n : ℕ}
+    (s : EscapeSite d n) (A : s.FinalWidthAnchor) (B : EntriesBounded s.pre) (T : Pat)
+    (good : TerminalTail d s.h T) (St : Stable (s.pre++T)) (Bd : EntriesBounded (s.pre++T)) (m : ℕ) :
+    let off := ((s.pre++T).length-(s.h-1))*(2^(m+1)-1)
+    ∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.FinalWidthAnchor ∧
+      (s.CopySourceEndsOwnerLink T → t.FinalWidthAnchorLinked) ∧
+      t.h=s.h+off ∧ t.v=s.v+off ∧
+      E ((s.pre++T)++[nodeRow s.h ((s.pre++T).length+1)]) (m+1)=
+        some (t.pre++T.map (mapRow (sh s.h off))) := by
+  obtain ⟨t,Bt,At,L,_,h,v,E⟩ := finalWidthAnchor_controlledCopy_archive s A B T good St Bd m
+  exact ⟨t,Bt,At,L,h,v,E⟩
 
 theorem finalWidthAnchor_controlledCopyInvariant {d n : ℕ} :
     ControlledCopyInvariant (fun s : EscapeSite d n=>s.FinalWidthAnchor) := by
@@ -324,3 +394,5 @@ end LogicUnity.Lanes.AstraA6
 #print axioms LogicUnity.Lanes.AstraA6.EscapeSite.finalWidthAnchor_roll
 
 #print axioms LogicUnity.Lanes.AstraA6.finalWidthAnchor_controlledCopy_last
+
+#print axioms LogicUnity.Lanes.AstraA6.finalWidthAnchor_controlledCopy_archive
