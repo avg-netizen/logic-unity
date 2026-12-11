@@ -1,0 +1,30 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.NestedPowerCaps": 3295,
+    "LogicUnity.CrossRepo.NestedCoefficientTerms": 3296,
+    "LogicUnity.CrossRepo.ProtectedPowerTail": 3297,
+    "LogicUnity.CrossRepo.ProtectedCoefficientReflection": 3298,
+    "LogicUnity.CrossRepo.OrdinalCoefficientChart": 3299,
+    "LogicUnity.CrossRepo.CubedCoefficientOffsets": 3300,
+    "LogicUnity.CrossRepo.OriginalQuarticBoundary": 3301,
+    "LogicUnity.CrossRepo.OriginalQuarticOffsets": 3302
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/NestedPowerCaps.lean": "72ae2ba26cfb5374ba388be65a1d66e3c27bacb17ef0bc1db34c7566c1e76d3c",
+    "lean/LogicUnity/CrossRepo/NestedCoefficientTerms.lean": "c8befc4ebd0b615565fdf2db21baf1120e7e62100ccfea1dde96ac8f40c48266",
+    "lean/LogicUnity/CrossRepo/ProtectedPowerTail.lean": "29986405d9075ef50b8233941b858fc475e2c826947b46017102ce636a30c3b5",
+    "lean/LogicUnity/CrossRepo/ProtectedCoefficientReflection.lean": "f67b4bf2f10f8323a0c011768da2ed8ced0ecebb4449c0c3a100447fdd33c029",
+    "lean/LogicUnity/CrossRepo/OrdinalCoefficientChart.lean": "e7f5426551d4c4b08130976535fe1166bd5c4916d8f57315e790cf5c01cb3f06",
+    "lean/LogicUnity/CrossRepo/CubedCoefficientOffsets.lean": "32efb9ecc8fb3dbc0d4b280dc552103a724a6677c78903e58e18efbb2c1ec003",
+    "lean/LogicUnity/CrossRepo/OriginalQuarticBoundary.lean": "74d76c143840cea615f1db47e930cbba31694ed47a94d744f04f9614edf65528",
+    "lean/LogicUnity/CrossRepo/OriginalQuarticOffsets.lean": "8011049b2aa261e96fc00644486a98c42069db8613078b036cbb70faf6559038",
+    "tracks/A-reflection-algebra/notes/A-R71.md": "8401fc39d11553843a05c5b02266dd23811d69dd4a65ece78b78010b4bda3e14"
+  },
+  "scope": "Exact transfinite cube coefficients through the quartic; all finite offsets at the first three-partner quartic, simultaneous canonical least partners and literal raw rank. Reusable protected tail/ordinal charts. Not multiple quartics or the full gate."
+}
