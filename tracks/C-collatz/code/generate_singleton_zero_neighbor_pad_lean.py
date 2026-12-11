@@ -8,7 +8,7 @@ import argparse
 import json
 from pathlib import Path
 
-from check_singleton_zero_neighbor_pad_certificate import ALPHABET, alphabets, layout, verify
+from check_singleton_zero_neighbor_pad_certificate import ALPHABET, PAIR_SCHEMA, alphabets, layout, verify
 
 BASE = "LogicUnity.Lanes.AstraC4"
 NAMES = ("fR", "tR", "f0", "f1", "f2", "t0", "t1", "t2", "l0", "l1", "l2")
@@ -38,13 +38,26 @@ def generate(path, out):
     tag = side.upper() + label.upper()
     profile = {"r": ".regular", "f": ".fZero", "t": ".tZero"}
     zero_trit = data["schema"] == "singleton-zero-trit-neighbor-pad-v1"
-    ab = alphabets(branch, zero_trit)
+    pair = data["schema"] == PAIR_SCHEMA
+    ab = alphabets(branch, zero_trit, pair)
     shape = (data["layout"][0], data["layout"][2])
     feature_side = "npnn" if shape == (2, 3) else "nnpn"
     word_fn = "zeroTritNeighborWordAt" if zero_trit else "zeroNeighborWord"
     root = "SingletonZeroTritNeighborPad" if zero_trit else "SingletonZeroNeighborPad"
     theorem_prefix = "no_strict_of_zero_trit_neighbor_pad" if zero_trit else "no_strict_of_zero_neighbor_pad"
-    mode = f".{side} .{feature_side} {profile[label]}" if zero_trit else f".{side} {profile[label]}"
+    model_file = root
+    if pair:
+        word_fn = "pairedEndWord"
+        root = "PersistentEndPairPad"
+        model_file = "SingularPairEndPad"
+        theorem_prefix = "no_strict_of_persistent_end_pair_pad"
+        order = "npnn" if side == "qpn" else "nnpn"
+        q, p = label
+        mode = f".{order} .{feature_side} {profile[p]} {profile[q]}"
+    elif zero_trit:
+        mode = f".{side} .{feature_side} {profile[label]}"
+    else:
+        mode = f".{side} {profile[label]}"
     tests = dict(valid=f"goodPadEdgeFor ({word_fn} {mode})", shape="goodShape 5 2")
     name = root + tag
     routes_ns = f"{BASE}.{name}Routes"
@@ -67,7 +80,7 @@ def generate(path, out):
         # Emit already decoded constants. Kernel reduction of strings here
         # expands large UTF-8 terms during exact route validation.
         def point(word):
-            left,pad,right,tail = layout(word, branch, zero_trit, shape)
+            left,pad,right,tail = layout(word, branch, zero_trit, shape, pair)
             bits = lambda v: joined("true" if c == "t" else "false" for c in v)
             return f"⟨{bits(left+right)}, {joined(str(alpha.index(c)) for c,alpha in zip(pad,ab))}, {bits(tail)}⟩"
         steps = [f"(.{NAMES[ALPHABET.index(s[i])]}, {ALPHABET.index(s[i+1])})"
@@ -75,7 +88,7 @@ def generate(path, out):
         return f"⟨{point(a)}, {point(b)}, {w}, "+joined(steps)+"⟩"
 
     for g, group in enumerate(groups):
-        dep = f"{name}RoutesPart{g-1}" if g else root
+        dep = f"{name}RoutesPart{g-1}" if g else model_file
         lines = []
         if g == 0:
             lines += [f"def e0 : PadEdge := {edge(head)}"]
