@@ -36,7 +36,7 @@ def paletteFeatures (side : FinitePairSide) (pal : EndPadPalette) (k j : ℕ) (e
 def paletteWord (side : FinitePairSide) (pal : EndPadPalette) (k : ℕ) (P : PadZeroProfile) (e : PadPoint) : List Sym :=
   singletonAffineWord k (paletteSymbols side pal P e.trits) e
 
-private theorem two_pad_leading_zero (I : MatrixInterp 4)
+theorem two_pad_leading_zero (I : MatrixInterp 4)
     {n m : ℕ} {first : Fin n ↪ Fin 4} {middle : Fin 1 ↪ Fin 4} {last : Fin m ↪ Fin 4}
     (ord : ThreeComponentOrder I first middle last)
     {a b : Sym} (ad : IsDigit a) (bd : IsDigit b)
