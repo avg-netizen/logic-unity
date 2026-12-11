@@ -31,6 +31,14 @@ private theorem highFrame_split (n : ℕ) (B : Pat) :
   simp only [twoGapHighFrame,GapCopy.frame,twoGapMid_length,twoGapUpperBand,fixedStemRows_length,
     show (134:ℕ)+1=135 from rfl,List.append_assoc]
 
+theorem twoGapFrame_local (n : ℕ) (B : Pat)
+    (hs : LocallyStable (twoGapLow++twoGapMiddle++B)) : LocallyStable (twoGapFrame n B) := by
+  have H := certify_shift_append (U:=twoGapLow++twoGapMiddle) (D:=twoGapUpperBand n) (B:=B)
+    rfl (high_local n) hs
+  change LocallyStable (twoGapHighFrame n B) at H
+  rw [highFrame_split] at H
+  exact certify_shift_append rfl (low_local n) H
+
 private theorem kind_of_case_M {p : Pat} (h : Raw.case p=.M) : Raw.kind p=.M := by
   unfold Raw.case at h
   split at h

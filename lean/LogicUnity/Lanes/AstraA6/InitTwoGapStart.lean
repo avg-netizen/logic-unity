@@ -31,7 +31,7 @@ theorem twoGapLow_length : twoGapLow.length=70 := by decide
 
 theorem twoGapMid_length : (twoGapLow++twoGapMiddle).length=134 := by decide
 
-private theorem init_band_split (n : ℕ) :
+theorem init_band_split (n : ℕ) :
     initGapBand (n+1)=[([64,65,66,67,68,69,70,71],4)]++twoGapLowerBand n := by
   induction n with
   | zero => rfl
