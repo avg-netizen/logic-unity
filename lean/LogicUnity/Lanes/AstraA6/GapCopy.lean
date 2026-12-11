@@ -72,7 +72,7 @@ theorem ap_gap {h d : ℕ} (hp : 0<h) {t : Row} {l : ℕ}
     simp only [List.map_cons,optMap,apEntry_gap hp endHigh adj noCross,ih]
     cases apEntry t l x <;> cases optMap (apEntry t l) xs <;> rfl
 
-private theorem copied_one {P : Pat} {t s : Row} {l a : ℕ}
+theorem copied_one {P : Pat} {t s : Row} {l a : ℕ}
     (len : l+2≤t.length) (ne : P.length≠1)
     (ha : 0<a) (inP : a≤P.length)
     (lo : fromEnd t (l+2)=a) (hi : fromEnd t (l+1)=a+1)
