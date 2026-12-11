@@ -1780,8 +1780,25 @@ transitive axiom audit in `lean/verification/AxiomAudit.lean`.
   retain their hand/executed grades.
 - **LU-A-T18 / A-R49:** the recursive original `L n` shape, literal limit case,
   copyability and completion stability are kernel-checked for every positive
-  index. The all-index normalization and full-BO rank reduction remain hand-proved.
+  index. The all-index normalization remains hand-proved. Given that trace as an
+  explicit hypothesis, `AstraA6.FirstLimitRanks` checks the full-BO rank reduction,
+  supremum, cofinality ω, and the original one-Ξ lower bound on successive gains.
 
 A-R46–A-R48, A-R50 and C-R23 retain their recorded hand-proof grades. Full BO,
 p_init, general real dimension four, and the broader cross-repository problems
 retain their open status. See [the coverage table](lean/verification/README.md).
+
+**LU-A-T20** — CONSTRAINT, PROVED (hand), 2026-12-10 ([A-R51](tracks/A-reflection-algebra/notes/A-R51.md)).
+Every rank of `paired (n+1)`, for `n≥1`, supplies a rank of `paired n` and is at
+least that rank plus Ξ·ω³. The same inequality holds for `L_n` by A-R49. Every
+rank of `X5lim` is at least Ξ·ω³, resolving A-R43's R2. Every rank of the original
+`p_BO` is at least Ξ·ω⁴. Rank existence and the exact value remain open.
+
+**LU-C-T43** — CONSTRAINT, PROVED (hand), 2026-12-10 ([C-R25](tracks/C-collatz/notes/C-R25.md)).
+Over any field, the six radix equations, five corank-one maps, stable rank of F,
+and `rank(FC) = rank(TA) = dim(V)−2` force the common invariant hyperplane
+`im F = im T`, invertibility of both binary maps there, and rank `dim(V)−2`
+for all four mixed pairs. This eliminates the branch of LU-C-T41 in which
+`A(ker F)=0`. In real dimension four, the three ternary maps restricted to this
+hyperplane have one common kernel line and one common image plane, both invariant
+under F and T. The strict real dimension-four case remains open.

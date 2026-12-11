@@ -295,7 +295,13 @@ length, copyability and literal limit case of `OpusA6.L n` for every positive
 index. `AstraA6.FirstLimitStable` transports actual earlier four-entry anchors
 for suitable rows and proves stability under every appended suffix.
 
-The next formal obligation is the transient transport and exact `3*n+4`
-normalization in A-R49, followed by its rank-existence reduction. The ordinal
-calibrations and full BO/p_init rank questions retain their recorded scope.
-See [the verification coverage](../../lean/verification/README.md).
+`AstraA6.FirstLimitRanks` checks the rank-existence reduction, exact supremum,
+and cofinality ω under the all-index transient trace hypothesis. Proving the
+trace in Lean still requires the transient transport and exact `3*n+4`
+normalization. See [the verification coverage](../../lean/verification/README.md).
+
+[A-R51](notes/A-R51.md) proves a uniform conditional gain of Ξ·ω³ from each
+ranked pair to the next. Copies of one stable five-row block in the literal
+limit expansions supply the gain, raising the conditional lower bound for
+full BO to Ξ·ω⁴. Rank existence and a matching upper bound depend on the
+full shifted descendant trees.

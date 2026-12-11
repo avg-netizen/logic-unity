@@ -2,6 +2,7 @@ name = "logicUnityVerification"
 version = "0.1.0"
 defaultTargets = [
   "LogicUnity.Lanes.AstraA6.FirstLimitStable",
+  "LogicUnity.Lanes.AstraA6.FirstLimitRanks",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
   "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",

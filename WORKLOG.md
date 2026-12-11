@@ -1470,3 +1470,28 @@ The final serial gate passed all 147 local modules and the typed/transitive
 axiom audit for 102 theorems. The exact source manifest is saved in
 `lean/verification/results/formalization.json`; the deliberate proof-gap
 negative control is recorded separately and was rejected as intended.
+
+## 2026-12-10 — continuation from c86e175
+
+Fetched the Unity structural branch at `c86e175` and the Lineages calibration
+branch at `68efe47`. The continuation started in a separate Unity worktree.
+
+- Astra 6.2 high supplied [A-R51](tracks/A-reflection-algebra/notes/A-R51.md).
+  Copies of a stable five-row block give a uniform rank gain of Ξ·ω³ per BO
+  pair and the conditional lower bound Ξ·ω⁴ for the original pattern. A
+  literal-operation control at pair indices 1, 2, 3, and 8 checked 312
+  copied block starts through four expansion steps.
+- Sol 6.2 xhigh supplied [C-R25](tracks/C-collatz/notes/C-R25.md). The radix
+  equations exclude the branch with `A(ker F)=0`. On the common binary image
+  of the real dimension-four residual the ternary restrictions share a
+  kernel line and an image plane.
+- Codex reviewed both hand proofs and formalized the rank part of A-R49 in
+  [`FirstLimitRanks.lean`](lean/LogicUnity/Lanes/AstraA6/FirstLimitRanks.lean).
+  Under `UniformTrace` it checks equivalence with an unbounded ranked
+  subfamily, the exact supremum and cofinality ω. The universal trace,
+  the stronger bound in A-R51 and the algebra in C-R25 are hand-proved.
+  All 83 existing Python tests passed. The literal BO normalization and
+  marked-degree controls reproduced their saved JSON results.
+- The structural verification gate built 148 local modules and audited 111
+  theorems. The exact source hashes are in the
+  [verification receipt](lean/verification/results/formalization.json).

@@ -1,4 +1,5 @@
 import LogicUnity.Lanes.AstraA6.FirstLimitStable
+import LogicUnity.Lanes.AstraA6.FirstLimitRanks
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.MarkedDegreeOne
 import LogicUnity.Lanes.AstraC4.MarkedDegreeFinite
@@ -47,6 +48,22 @@ example {n : ℕ} (hn : 0<n) :
 open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 LogicUnity.Lanes.AstraA6 in
 example (n : ℕ) : Stable (L (n+1)) := L_stable n
 
+open LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.OpusA6
+  LogicUnity.Lanes.AstraA6 in
+example (trace : UniformTrace) : (∃ α, HasRankRaw Named.bo α) ↔
+    (∀ i : ℕ, ∃ n ≥ i, 0 < n ∧ ∃ β, HasRankRaw (L n) β) :=
+  bo_rank_iff_unbounded_firstLimits trace
+
+open LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.OpusA6
+  LogicUnity.Lanes.AstraA6 in
+example (trace : UniformTrace) (ρ : ℕ → Ordinal.{0})
+    (hρ : ∀ n, HasRankRaw (L (n+1)) (ρ n)) : HasRankRaw Named.bo (⨆ n, ρ n) :=
+  bo_rank_iSup_firstLimit trace ρ hρ
+
+open LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA6 in
+example (trace : UniformTrace) {α : Ordinal.{0}} (hα : HasRankRaw Named.bo α) :
+    α.cof = Cardinal.aleph0 := bo_rank_cof trace hα
+
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
 
@@ -59,6 +76,14 @@ run_cmd do
     `LogicUnity.Lanes.AstraA6.L_shape_all,
     `LogicUnity.Lanes.AstraA6.L_copyable,
     `LogicUnity.Lanes.AstraA6.L_stable,
+    `LogicUnity.Lanes.AstraA6.paired_rank_iff_firstLimit,
+    `LogicUnity.Lanes.AstraA6.firstLimit_rank_of_bo,
+    `LogicUnity.Lanes.AstraA6.firstLimit_rank_of_unbounded,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iSup_firstLimit,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iff_unbounded_firstLimits,
+    `LogicUnity.Lanes.AstraA6.firstLimit_rank_gain,
+    `LogicUnity.Lanes.AstraA6.firstLimit_one_rank,
+    `LogicUnity.Lanes.AstraA6.bo_rank_cof,
     `LogicUnity.Lanes.AstraC4.mixed_rank_balance,
     `LogicUnity.Lanes.AstraC4.strict_exact_common_rank_two,
     `LogicUnity.Lanes.AstraC4.marked_row_bitDegree_one,

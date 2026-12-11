@@ -300,9 +300,19 @@ exact MatrixInterp adapter gives finite-degree exclusion in dimension at
 most four and infinite marked bit degree for every strict dimension-four
 candidate.
 
-The remaining formal tasks are C-R23's augmented observable quotient and
-kernel dichotomy, C-R21's arbitrary-field/dimension generalization, and the
+The remaining formal tasks include C-R23's augmented observable quotient,
+C-R25's common-image theorem, C-R21's arbitrary-field/dimension generalization, and the
 finite-power/bounded-word details connecting C-R24's rational implementation
 to its proved dimension dichotomy. These are formalization obligations in
 addition to the open general non-diagonal dimension-four problem.
 See [the verification coverage](../../lean/verification/README.md).
+
+[C-R25](notes/C-R25.md) rules out the common-kernel branch with `A(ker F)=0`
+by descending `TB = CF` to a quotient on which the left side is invertible
+and the right side singular. In the surviving exact-leading rank-two family,
+all digits preserve `U = im F = im T`. Both binary maps restrict to
+automorphisms of U and `T − F` maps the leading space into U. Over the reals
+in dimension four, the three rank-two ternary restrictions have a common
+kernel line and a common image plane, both preserved by the binary maps.
+Control of the marked difference space must also account for the affine
+columns and the original nonnegative comparisons.

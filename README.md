@@ -2,6 +2,19 @@
 
 Private. Opened 2026-12-09.
 
+## Continuation from c86e175
+
+- [A-R51](tracks/A-reflection-algebra/notes/A-R51.md) proves that each successive
+  ranked BO pair gains at least Ξ·ω³, where Ξ is the small Veblen ordinal. If the
+  original `p_BO` has a rank, it is at least Ξ·ω⁴. Rank existence and the announced
+  value remain open.
+- [C-R25](tracks/C-collatz/notes/C-R25.md) excludes the common-kernel branch of
+  the exact-leading dimension-four residual over every field. The surviving
+  branch has a common invariant hyperplane `im F = im T`, with both binary
+  matrices invertible on it. Over the reals the ternary restrictions to that
+  hyperplane share a kernel line and an image plane. The dimension-four
+  strictness question remains open.
+
 ## Lean formalization of the structural results
 
 The new proof modules use the repository's pinned Lean 4.32.0-rc1 and mathlib
@@ -10,7 +23,7 @@ revision. Their exact coverage and reproducible build command are in
 
 | Result | Kernel-checked scope |
 |---|---|
-| A-R49 | Every positive original `OpusA6.L n` has the exact quadratic length and terminal pair, is copyable and a literal limit, and has completion stability under every appended suffix. |
+| A-R49 | Every positive original `OpusA6.L n` has the exact quadratic length and terminal pair, is copyable and a literal limit, and has completion stability under every appended suffix. Given the uniform transient trace, the original BO rank exists exactly when ranks exist on an unbounded subfamily, and is their supremum with cofinality ω. [Rank formalization](lean/LogicUnity/Lanes/AstraA6/FirstLimitRanks.lean) |
 | C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
 | C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
 | C-R24 | The difference-space recurrence and dimension bound over arbitrary fields; the exact `MatrixInterp.coef` adapter; finite marked degree iff degree at most the affine dimension; strict dimension four forces infinite marked bit degree. |
@@ -22,9 +35,9 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 147 local modules and 102 audited theorems.
+covers 148 local modules and 111 audited theorems.
 
-The all-index BO transient normalization and rank reduction, the ordinal
+The all-index BO transient normalization, the ordinal
 calibrations in A-R46–A-R48/A-R50, C-R23, and the finite algorithm details of
 C-R24 retain their hand-proof grades. The full BO and original p_init rank
 problems and general real dimension four remain open.
