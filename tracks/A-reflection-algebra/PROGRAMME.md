@@ -373,3 +373,26 @@ The image of the unique earlier source s can move arbitrarily high,
 as can all images strictly between s and u. The next problem is to
 keep the image of z within the moved cap of s while realizing the
 local tests at u. Raising all the images separately loses that hit.
+
+## X0015 — 2026-12-11
+
+[A-R222](notes/A-R222.md), [A-R224](notes/A-R224.md) and
+[A-R225](notes/A-R225.md) settle joint placement and closure at all
+finite levels. The next IV-6 question is the external calibration of
+the least unbounded additive one-row source. The finite-level
+obstruction search can stop.
+
+[A-R223](notes/A-R223.md) and [A-R226](notes/A-R226.md) give a sharper
+test of the II-6 initial-segment problem. Let λ be the first positive
+limit of ordinary unbounded sources, and (a,b) the first proper
+additive second-row pair. Determine whether λ = a. A proof would
+require second-row reflection at λ, since the incoming first-row
+criterion gives only λ ≤ a. If they differ, test whether a finite
+signed copy can lower λ while retaining the first pair. Every earlier
+ordinary unbounded source has the same cap b in the richer language.
+
+[A-R220](notes/A-R220.md) and [A-R221](notes/A-R221.md) handle the
+first depth change. For iteration, make the retained prefix a stack
+of depth blocks. The test is a second depth change with two nonempty
+higher blocks retained, verified for every index including zero and
+with a simultaneous forcing sample for the traversed states.

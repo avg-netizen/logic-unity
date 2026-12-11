@@ -10,6 +10,15 @@ import LogicUnity.CrossRepo.MixedOperation
 import LogicUnity.CrossRepo.MixedCore
 import LogicUnity.CrossRepo.IntersectionScale
 import LogicUnity.CrossRepo.UniqueCrossing
+import LogicUnity.CrossRepo.TerminalTranslation
+import LogicUnity.CrossRepo.DepthOperation
+import LogicUnity.CrossRepo.DepthCore
+import LogicUnity.CrossRepo.MixedTranslation
+import LogicUnity.CrossRepo.CrossingPlacement
+import LogicUnity.CrossRepo.CapCeiling
+import LogicUnity.CrossRepo.CapClosure
+import LogicUnity.CrossRepo.LevelCore
+import LogicUnity.CrossRepo.FirstAdditivePair
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -134,12 +143,118 @@ example (k : ℕ) :
       a < epsilonIntersectionMin :=
   ii6_level_minimum k
 
+example (hR : presents (· ≤ n) true R) (hn : 1 ≤ n)
+    (d : ℕ) (es : List ℕ) (e : ℕ) :
+    let p := translateOpen d (es ++ [e])
+    let q := readyRows d es e
+    let t := translateChild d es e
+    p.Valid R n ∧ (if e=0 then Raw.M p.rows = some q else p.rows=q) ∧
+      Raw.case q = .limit ∧ HasRankRaw q p.value ∧
+      (∀ m, Raw.E q m = some (t m).rows ∧ (t m).Valid R n) ∧
+      (⨆ m : ℕ, (t (m+1)).value) = p.value :=
+  translate_open_step hR hn d es e
+
+example (hR : presents (· ≤ n) true R) (hn : 1 ≤ n)
+    (d : ℕ) (es : List ℕ) (e : ℕ) (I : Finset ℕ) :
+    let p := translateOpen d (es ++ [e])
+    let t := translateChild d es e
+    ∃ S : Finset AuditOrdinal, Forces R n S ∧ p.value ∈ S ∧ p.target p.value ∈ S ∧
+      ∀ m ∈ I, (t m).value ∈ S ∧ (t m).target (t m).value ∈ S :=
+  translate_open_sample hR hn d es e I
+
+example (hR : presents (· ≤ n) true R) (hn : 1≤n)
+    (d : ℕ) (es : List ℕ) (x : ℕ) :
+    ForcedMinimum R n (terminalTarget d (shapeOrd es) x) (terminalValue d (shapeOrd es) x) :=
+  closed_mixed_forced hR hn d es x
+
+example (hR : presents (· ≤ n) true R) (hn : 1≤n)
+    (d : ℕ) (es : List ℕ) (m : ℕ) :
+    let k := 2^m
+    let l := highMarkersD (d+1) es .nil
+    let q := (atUnit .nil .nil (.mark l (.node (bare (d+1)) .nil))).rows
+    let child := (atUnit .nil .nil (markerSeq (d+1) k l)).rows
+    Raw.M (openRowsD (d+1) (es ++ [0])) = some q ∧ Raw.E q m = some child ∧
+      HasRankRaw child (depthChildValue d es k) ∧
+      ForcedMinimum R n (depthChildTarget d es (k-1)) (depthChildValue d es k) :=
+  mixed_depth_fundamental_forced hR hn d es m
+
+example (hR : presents (· ≤ 1) true R) (n : ℕ) : LimitClosedOrd (level R n) :=
+  iv6_level_limit_closed hR n
+
+example (hR : presents (· ≤ 1) true R) : allEpsLevels R = unboundedRowOne R :=
+  iv6_all_levels_eq_unbounded hR
+
+example (a : AuditOrdinal) : iv6 a ↔ IsLeast (unboundedRowOne (canon (· ≤ 1) true)) a :=
+  iv6_iff_least_unbounded a
+
+example : Set.Iio (enumOrd (allEpsLevels (canon (· ≤ 1) true)) ω) ⊆ canonicalCore 2 true := by
+  rw [←firstIncomingLimit_eq_enumOrd]
+  exact signed_core_below_firstIncomingLimit (presents_canon _ _) le_rfl
+
+example : enumOrd (allEpsLevels (canon (· ≤ 1) true)) ω < canonicalCoreType 2 true :=
+  ii6_intersection_omega_lt_coreType
+
+example (hR : presents (· ≤ 2) true R) {a b x : AuditOrdinal}
+    (P : FirstStrictPair R 2 a b) (hx : x ≤ a) :
+    RowOneExactCap R x b ↔ x ∈ allEpsLevels (canon (· ≤ 1) true) :=
+  first_additive_cap_iff hR P hx
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let required := #[
+    `LogicUnity.CrossRepo.PowerTarget.forcedMinimum,
+    `LogicUnity.CrossRepo.raw_closed_mixed,
+    `LogicUnity.CrossRepo.terminal_limit_endpoint,
+    `LogicUnity.CrossRepo.closed_mixed_forced,
+    `LogicUnity.CrossRepo.mixed_terminal_fundamental_forced,
+    `LogicUnity.CrossRepo.mixed_terminal_fundamental_sup,
+    `LogicUnity.CrossRepo.ii6_closed_mixed_core,
+    `LogicUnity.CrossRepo.PowerContext.coefficient_phase,
+    `LogicUnity.CrossRepo.original_depth_child_minimum,
+    `LogicUnity.CrossRepo.original_mixed_depth_fundamental,
+    `LogicUnity.CrossRepo.mixed_depth_fundamental_sup,
+    `LogicUnity.CrossRepo.depth_child_forced_minimum,
+    `LogicUnity.CrossRepo.mixed_depth_fundamental_forced,
+    `LogicUnity.CrossRepo.ii6_mixed_depth_fundamental_core,
+    `LogicUnity.CrossRepo.translate_open_step,
+    `LogicUnity.CrossRepo.translate_open_sample,
+    `LogicUnity.CrossRepo.moved_caps_nested,
+    `LogicUnity.CrossRepo.simultaneous_exact_of_minimal,
+    `LogicUnity.CrossRepo.simultaneous_below,
+    `LogicUnity.CrossRepo.finite_epsilon_assignment_of_simultaneous_caps,
+    `LogicUnity.CrossRepo.level_succ_closed_at_of_simultaneous_caps,
+    `LogicUnity.CrossRepo.iv6_level_limit_closed,
+    `LogicUnity.CrossRepo.level_three_limit_closed,
+    `LogicUnity.CrossRepo.iv6_all_levels_eq_unbounded,
+    `LogicUnity.CrossRepo.CoreCopy.restrict,
+    `LogicUnity.CrossRepo.signed_core_copy,
+    `LogicUnity.CrossRepo.signed_core_add,
+    `LogicUnity.CrossRepo.signed_core_strict_above,
+    `LogicUnity.CrossRepo.signed_core_gap,
+    `LogicUnity.CrossRepo.firstIncomingLimit_least,
+    `LogicUnity.CrossRepo.firstIncomingLimit_le_higher,
+    `LogicUnity.CrossRepo.intersection_cofinal_below_firstIncomingLimit,
+    `LogicUnity.CrossRepo.intersection_lt_firstIncomingLimit,
+    `LogicUnity.CrossRepo.signed_core_below_firstIncomingLimit,
+    `LogicUnity.CrossRepo.signed_core_through_intersection,
+    `LogicUnity.CrossRepo.ii6_core_through_intersection,
+    `LogicUnity.CrossRepo.incomingLimits_iff,
+    `LogicUnity.CrossRepo.firstIncomingLimit_eq_iSup,
+    `LogicUnity.CrossRepo.firstIncomingLimit_mem,
+    `LogicUnity.CrossRepo.firstIncomingLimit_eq_enumOrd,
+    `LogicUnity.CrossRepo.firstIncomingLimit_lt_coreType,
+    `LogicUnity.CrossRepo.ii6_intersection_omega_lt_coreType,
+    `LogicUnity.CrossRepo.iv6_iff_least_unbounded,
+    `LogicUnity.CrossRepo.iv6_iff_strict_unbounded,
+    `LogicUnity.CrossRepo.first_additive_pair,
+    `LogicUnity.CrossRepo.first_additive_pair_core,
+    `LogicUnity.CrossRepo.additive_agreement_to_target,
+    `LogicUnity.CrossRepo.first_additive_source_in_intersection,
+    `LogicUnity.CrossRepo.first_additive_cap_iff,
+    `LogicUnity.CrossRepo.first_additive_target_bounds,
     `LogicUnity.CrossRepo.nested_markers_closed,
     `LogicUnity.CrossRepo.PowerTarget.finite,
     `LogicUnity.CrossRepo.PowerTarget.omegaPow,

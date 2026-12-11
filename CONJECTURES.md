@@ -2098,3 +2098,39 @@ and the last selected hit strictly inside the blocked atom’s gap.
 The crossing source and all intervening images can be moved cofinally
 with the earlier history fixed. Joint placement preserving that last
 hit is unresolved. [A-R218](tracks/A-reflection-algebra/notes/A-R218.md)
+
+## 2026-12-11 — X0015 · Track A
+
+**A-R218 update, PROVED in Lean.** Joint placement follows from
+minimizing positive assignments and bounding each moving prefix by
+induction on the ceiling level. Every finite IV-6 level is closed at
+positive limits. Its all-level intersection J equals unbounded first-row
+reach in the additive one-row language. The remaining IV-6 calibration
+is the comparison of min J with |Π¹₁-CA₀|.
+[A-R222](tracks/A-reflection-algebra/notes/A-R222.md)
+[A-R224](tracks/A-reflection-algebra/notes/A-R224.md)
+[A-R225](tracks/A-reflection-algebra/notes/A-R225.md)
+
+**A-R219 update, PROVED in Lean.** For the increasing enumeration e of
+J, every ordinal below λ = e(ω) belongs to the signed additive II-6 core.
+This includes e(0) = μ. The order type strictly exceeds λ.
+[A-R223](tracks/A-reflection-algebra/notes/A-R223.md)
+
+**First pair, CALIBRATION, proved in Lean.** If (a,b) is the first
+proper additive row-two edge, λ ≤ a, both endpoints are core members
+and the first rows agree up to and including target b. Among sources
+x ≤ a the exact cap b in the two-row language characterizes x ∈ J.
+[A-R226](tracks/A-reflection-algebra/notes/A-R226.md)
+
+**Open.** Is a = λ? Equality would put λ in the core. If λ < a,
+can any finite signed diagram force λ despite all the earlier J
+points having the same exact first-row cap? The full initial-segment
+claim below additiveOrderTwoReach is unresolved.
+
+**A-R216–217 update, CALIBRATION, proved in Lean.** From a nonempty
+common-depth list one normalized fundamental step has a uniform
+translation at all indices. Any finite family of requested children
+and their parent share a forcing sample. Arbitrarily iterated changes
+of depth are open.
+[A-R220](tracks/A-reflection-algebra/notes/A-R220.md)
+[A-R221](tracks/A-reflection-algebra/notes/A-R221.md)

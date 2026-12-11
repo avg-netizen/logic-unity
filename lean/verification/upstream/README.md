@@ -35,7 +35,7 @@ python3 lean/verification/prepare_lineages_overlay.py --checkout /path/to/logic-
 ```
 
 The script reads the revision's Git objects, independently checks all
-181 manifest entries, adds only missing files, and never changes the
+188 manifest entries, adds only missing files, and never changes the
 sibling checkout or an existing destination. Run it without
 `--checkout` to verify an already prepared overlay. The extended
 imports are not needed for the default verification target list.
@@ -61,3 +61,8 @@ The 30 additional files supply the public terminal-profile realization
 used by A-R218 and the first omega-scale anchor used by A-R216.
 Only the manifest changes in Git. The expanded source overlay remains
 local to the verification package.
+
+X0015 adds seven pinned files. The three Dec9 imports supply hereditary
+epsilon terms and transport. The four N61 imports supply the existing
+`FirstStrictPair` definition, the additive order-two reach threshold
+and their dependencies. All seven come from the same revision.

@@ -830,3 +830,21 @@ reflection minima by the identity ω^(ω^(a+1)) = a^ω at epsilon a.
 Iterating the double omega power yields core coordinates cofinal
 in the first level-one point. A literal Qi operation generating
 those higher minima would extend the bridge beyond SVO.
+
+## 2026-12-11 — X0015 · IV-6 as an exact cap test in II-6
+
+[A-R225](tracks/A-reflection-algebra/notes/A-R225.md) identifies J
+with unbounded ordinary first-row reach. In the richer language,
+[A-R226](tracks/A-reflection-algebra/notes/A-R226.md) recovers that
+same class up to the first proper second-row source a by asking
+whether a source reaches the first target b. Every successful source
+fails at b+1 since a copy of the proper pair would have to occur
+strictly below it. Thus the second row changes the answer to an
+ordinary unboundedness test at a specific target.
+
+The two coordinate systems meet in the signed core. It contains the
+entire interval below J's entry at ω and both ends of the proper pair.
+The [Qi translation](tracks/A-reflection-algebra/notes/A-R220.md)
+supplies simultaneous finite tests inside this framework. A further
+bridge would realize a sequence of literal rows whose least sources
+enumerate the first ω members of J. No such constructor is proved here.

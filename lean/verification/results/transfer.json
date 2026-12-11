@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-11T23:30:43.856338+00:00",
+  "checked_at_utc": "2026-12-11T23:48:26.846376+00:00",
   "lean_version": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
   "toolchain": "leanprover/lean4:v4.32.0-rc1",
   "mathlib_revision": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
@@ -15,10 +15,19 @@
     "LogicUnity.CrossRepo.MixedOperation",
     "LogicUnity.CrossRepo.MixedCore",
     "LogicUnity.CrossRepo.IntersectionScale",
-    "LogicUnity.CrossRepo.UniqueCrossing"
+    "LogicUnity.CrossRepo.UniqueCrossing",
+    "LogicUnity.CrossRepo.TerminalTranslation",
+    "LogicUnity.CrossRepo.DepthOperation",
+    "LogicUnity.CrossRepo.DepthCore",
+    "LogicUnity.CrossRepo.MixedTranslation",
+    "LogicUnity.CrossRepo.CrossingPlacement",
+    "LogicUnity.CrossRepo.CapCeiling",
+    "LogicUnity.CrossRepo.CapClosure",
+    "LogicUnity.CrossRepo.LevelCore",
+    "LogicUnity.CrossRepo.FirstAdditivePair"
   ],
-  "local_modules_checked": 631,
-  "theorems_audited": 7104,
+  "local_modules_checked": 647,
+  "theorems_audited": 7175,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -28,7 +37,7 @@
   "upstream_sources": [
     {
       "commit": "0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
-      "verified_files": 181,
+      "verified_files": 188,
       "manifest": "upstream/lineages-overlay.json"
     }
   ],
@@ -642,7 +651,7 @@
     "verification/upstream/Proofs/N61/ZetaCore.lean": "df09375faf46fe7e97f6ccd42ec4409877631c33194d3eba8736bfaf1d5bf518",
     "verification/upstream/Proofs/N61/FiniteScaleAnchors.lean": "4b4055573848059c3d449442e951c3f341cb03679c9c42bd613e1a0801bbd8e4",
     "verification/upstream/Proofs/N61/OmegaScaleCore.lean": "ac07f64aad04e58b71ede68df56fbee0e4ffeb3a7b69e074c679e7745697ca05",
-    "LogicUnity/CrossRepo/MixedCore.lean": "d6f66be7b2dc2f66d987219d9a0a4ccfd1b3c66d00918f8392bcddc1f455c06a",
+    "LogicUnity/CrossRepo/MixedCore.lean": "6f3b973ab8ce5e9b1742f340b8acac243a70f04a599b188fc1c22ada18744b98",
     "LogicUnity/CrossRepo/IntersectionScale.lean": "67c6c823828601f2fa4e77465544453cfd330211edf6f7b8085fafec436d09f4",
     "verification/upstream/Proofs/Dec8/IV6MovingSquareTrace.lean": "07467807e76de6f6000601f084c7556d20490405f507a15845f720520c3e2a16",
     "verification/upstream/Proofs/Dec8/IV6MovingCharts.lean": "c9725e59c3c8d69031b8c031cb7c57e3c2750916fe0f51914617ccb46a5d2ea5",
@@ -664,13 +673,29 @@
     "verification/upstream/Proofs/Dec8/IV6FreezeBandProfile.lean": "8975aefaed63e96d97be47f14065ab732189956079e0df921a474ffee62e0339",
     "verification/upstream/Proofs/Dec8/IV6MovedTerminalProfiles.lean": "3a9def9856273c35a1bf0da87708af29b8a76340011084753b97162cec6783ab",
     "LogicUnity/CrossRepo/UniqueCrossing.lean": "9970a5eb094dcac0cfafb8b8c3d992a1babc1c8b69dd05da6a1b795562c8f360",
+    "LogicUnity/CrossRepo/TerminalTranslation.lean": "e4241aabe826239a37c72ad663fa5efbba5f78fdff099e085d3737d47d4b5d3a",
+    "LogicUnity/CrossRepo/DepthOperation.lean": "d7cec7c2aaebac3598811ae291906141e814446c2047529847476c79e40821f0",
+    "LogicUnity/CrossRepo/DepthCore.lean": "bba1fa12d52d86a7d6aab7cd11bb0a0f7813fa24fd7174808691d5aaa3c1aed5",
+    "LogicUnity/CrossRepo/MixedTranslation.lean": "138897a8fadde18cc61373d7a78300a959781a329dd0ff8e30c19ddd6d0d09b0",
+    "verification/upstream/Proofs/Dec9/IV6EpsilonGrowthPlan.lean": "84c89b8307613ff0f71f46b89d7daab144ce78dabf448d31a5b9551e569d6f52",
+    "verification/upstream/Proofs/Dec9/IV6HereditaryFiniteTraces.lean": "efae39e6c7e0937e88996d136ef9ec2e7e6842877f2c6acbffb06ecfb243a7d6",
+    "verification/upstream/Proofs/Dec9/IV6HereditaryMarkerTransport.lean": "1a0a88f7e071de5336b0d8e8e78d918cb217cc2bc98d65d4b8c607feb646ea43",
+    "LogicUnity/CrossRepo/CrossingPlacement.lean": "a4d984ef8dc3df72460be7e4636a8858f88faa586c72eab24ba79f8de2146ce3",
+    "LogicUnity/CrossRepo/CapCeiling.lean": "3cd7bba641f2315a1d33e9a74d58d54015c257ed816cedd27e0d5b322287f9f8",
+    "LogicUnity/CrossRepo/CapClosure.lean": "ef9ff373fead2459341ae46c8e3edc67874c340f651c277ea473247ddf766b91",
+    "LogicUnity/CrossRepo/LevelCore.lean": "ede6b45c2f8a8bb05a2784501da368b7136e21e4c8a0a6ab6a7341f4b39a909d",
+    "verification/upstream/Proofs/N61/OrderTwoSourceBridge.lean": "20e7ab928743de3faf9bf6d8d5e8067d0b781bcf39b87208173a4893d5530752",
+    "verification/upstream/Proofs/N61/WilkenII3Bridge.lean": "f974d2c3224630f3d051cb3476b4e7f8f6171a80819a86b2b9ef29c69e64bf37",
+    "verification/upstream/Proofs/N61/PureThirdSourceInterval.lean": "62bdab3705df6a5dee6034c5d3feb755d4f90fc994f95d73c6b97af03a53e368",
+    "verification/upstream/Proofs/N61/CarlsonAdditiveCoreBridge.lean": "4d0b893c30eb73d6b25830642b20457cda7c5c5810842066f1a0c8c1a9ff0704",
+    "LogicUnity/CrossRepo/FirstAdditivePair.lean": "d5bf56eabf5e5b5f3b60ba2ecb790572d8b69d4d26266b7578e07477fc119909",
     "verification/lean-toolchain": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed",
     "verification/lakefile.toml": "8f6f250b2f25236dc2be988078c39fad5cbfeb2d675e2ae8209f30e33a3546f2",
     "verification/lake-manifest.json": "cde7e038f20bfe8f8afe15c4babe561d38535c9598b94ba73b81b7e48468fc39",
-    "verification/transfer/AxiomAudit.lean": "fa81c0d9e03ac326a5194cb1dbda6313cc148bcad0dd0276aa49e66c340cce46",
+    "verification/transfer/AxiomAudit.lean": "99e7dc351c492bae6e5d4ad2abf9b2287dc5ace8c48e37eb687d1ef376921d8f",
     "verification/check_formalization.py": "67b8ee9073d7951c2c3d7cc27a51fa67c2a9c2e8d82899d0eab770cd73703da1",
     "verification/upstream/sources.json": "ea860811a595af772ab61df8eb56820251d0539e210dd4afb49bbed6a25fd7a7",
     "verification/prepare_lineages_overlay.py": "8b2231cab20328850722ad1d783b7ca0fafc44f04c34dc684e2c223a24accbe0",
-    "verification/upstream/lineages-overlay.json": "17cb117984fe9ef9f2affbb5fa59fb91b816f0fe463c371fbecd3587b9e96ee5"
+    "verification/upstream/lineages-overlay.json": "02068feded56c2d4af6f795c1248a41a1040e251253383bb1f648123e4d12061"
   }
 }

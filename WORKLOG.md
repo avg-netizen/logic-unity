@@ -1937,3 +1937,34 @@ All 639 recorded hashes matched. The [receipt](lean/verification/results/transfe
 covers the transfer targets and their dependencies.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## 2026-12-11 — X0015-a9069eba · Track A
+
+- [A-R220](tracks/A-reflection-algebra/notes/A-R220.md) and
+  [A-R221](tracks/A-reflection-algebra/notes/A-R221.md) translate a
+  normalized fundamental step from any nonempty common-depth list.
+  The bottom limit-prefix case evaluates at index ω. A single sample
+  forces the parent and any finite set of children with endpoints.
+- [A-R222](tracks/A-reflection-algebra/notes/A-R222.md),
+  [A-R224](tracks/A-reflection-algebra/notes/A-R224.md) and
+  [A-R225](tracks/A-reflection-algebra/notes/A-R225.md) prove simultaneous
+  exact cap placement, a ceiling by induction on level and closure for
+  all finite IV-6 levels. Their intersection J is unbounded reach.
+- [A-R223](tracks/A-reflection-algebra/notes/A-R223.md) puts every
+  ordinal below λ = enumOrd J ω in the signed II-6 core, including μ.
+  [A-R226](tracks/A-reflection-algebra/notes/A-R226.md) characterizes J
+  through the first proper second-row source by the exact cap at
+  its target b. The first disagreement is at b+1.
+
+Added seven manifest entries at pinned Lineages commit `0b62da0e`
+for 188 upstream files. Registered nine modules and 50 public theorems,
+including the newly exposed forcing lemma. Upstream sources unchanged.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 647 local modules and 7,175 Unity theorems with only
+`propext`, `Classical.choice` and `Quot.sound` allowed. All 655
+[receipt](lean/verification/results/transfer.json) hashes matched.
+Lake reported local changes for package checkouts. All nine revisions
+matched their pins with no content changes or untracked files.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

@@ -2,7 +2,35 @@
 
 Private. Opened 2026-12-09.
 
-## X0014 — Open mixed rows, SVO and IV-6 · 2026-12-11
+## X0015 — IV-6 closure and the signed II-6 core · 2026-12-11
+
+**Every finite IV-6 level is closed at positive limits.** In the
+ordinary additive one-row language, the intersection J is exactly
+the class of sources reaching every larger ordinal. The proof moves
+all selected caps simultaneously, including nested crossings.
+[A-R222](tracks/A-reflection-algebra/notes/A-R222.md) ·
+[A-R224](tracks/A-reflection-algebra/notes/A-R224.md) ·
+[A-R225](tracks/A-reflection-algebra/notes/A-R225.md)
+
+Let e enumerate J from zero, μ = e(0), and λ = e(ω).
+[Every ordinal below λ](tracks/A-reflection-algebra/notes/A-R223.md)
+belongs to the signed additive II-6 core, including μ. The core order
+type strictly exceeds λ. For the first proper second-row pair (a,b),
+[the two first rows agree through b](tracks/A-reflection-algebra/notes/A-R226.md).
+In the two-row language the sources in J up to a all stop exactly at b.
+This gives μ < λ ≤ a < b < `additiveOrderTwoReach`.
+
+[The mixed Qi translation](tracks/A-reflection-algebra/notes/A-R220.md)
+now covers a normalized fundamental step from every nonempty list
+at a common depth, including [a drop in depth](tracks/A-reflection-algebra/notes/A-R221.md).
+One finite sample forces the parent and any finite set of requested
+children together with their reflection endpoints.
+
+The proof-theoretic identification of μ, membership of λ and the full
+II-6 core description remain open. [Transfer verification](lean/verification/README.md#transfer-profile)
+covers 647 local modules and 7,175 Unity theorems.
+
+## X0014 — Open mixed rows, SVO and IV-6 · 2026-12-11 (historical)
 
 **The small Veblen ordinal belongs to the signed additive II-6 core.**
 [A-R219](tracks/A-reflection-algebra/notes/A-R219.md) also proves

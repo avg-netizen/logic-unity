@@ -310,3 +310,12 @@ import LogicUnity.CrossRepo.MixedOperation
 import LogicUnity.CrossRepo.MixedCore
 import LogicUnity.CrossRepo.IntersectionScale
 import LogicUnity.CrossRepo.UniqueCrossing
+import LogicUnity.CrossRepo.TerminalTranslation
+import LogicUnity.CrossRepo.DepthOperation
+import LogicUnity.CrossRepo.DepthCore
+import LogicUnity.CrossRepo.MixedTranslation
+import LogicUnity.CrossRepo.CrossingPlacement
+import LogicUnity.CrossRepo.CapCeiling
+import LogicUnity.CrossRepo.CapClosure
+import LogicUnity.CrossRepo.LevelCore
+import LogicUnity.CrossRepo.FirstAdditivePair

@@ -38,7 +38,7 @@ theorem ForcedMinimum.core {b : O} {f : O → O}
   obtain ⟨_,T,hb,ht,F⟩ := h
   exact ⟨anchor_mem_signed_core ⟨T,hb,F⟩,anchor_mem_signed_core ⟨T,ht,F⟩⟩
 
-private theorem force_power {f : O → O} {b : O} (gen : PowerTarget d f)
+theorem PowerTarget.forcedMinimum {f : O → O} {b : O} (gen : PowerTarget d f)
     (wide : PowerTarget.Wide d f) (hR : presents (· ≤ n) true R) (hn : 1≤n)
     (least : IsLeast (PowerTarget.sources Q f) b) : ForcedMinimum R n f b := by
   obtain ⟨T,ma,_,mt,F⟩ := gen.certificate wide hQ hR hn least
@@ -72,7 +72,7 @@ private theorem first_block (hR : presents (· ≤ n) true R) (hn : 1≤n) (d : 
     obtain ⟨T,tb,ft⟩ := B
     exact ⟨min,S∪T,Finset.mem_union_left _ sa,Finset.mem_union_right _ tb,forces_union fs ft⟩
   | succ j =>
-    exact force_power (PowerTarget.power (le_refl j)).limit (wide_limit isSuccLimit_omega0)
+    exact PowerTarget.forcedMinimum (PowerTarget.power (le_refl j)).limit (wide_limit isSuccLimit_omega0)
       hR hn (original_omega_coefficient_minimum hQ j)
 
 private theorem successor_block (hR : presents (· ≤ n) true R) (hn : 1≤n)
@@ -88,7 +88,7 @@ private theorem successor_block (hR : presents (· ≤ n) true R) (hn : 1≤n)
   obtain ⟨es,h⟩ := LogicUnity.Lanes.OpusA.exists_shape c cs
   have high := (PowerTarget.power (le_refl d)).shape es
   rw [h] at high
-  apply force_power (high.add lower.limit) _ hR hn
+  apply PowerTarget.forcedMinimum (high.add lower.limit) _ hR hn
   · rcases (Order.one_le_iff_pos.mpr cp).eq_or_lt with h|h
     · rw [← h]
       have E := original_open_marker_minimum hQ d (k:=1) le_rfl
@@ -135,7 +135,7 @@ theorem mixed_open_forced (hR : presents (· ≤ n) true R) (hn : 1≤n)
     have eq : mixedTarget d (shapeOrd es) = fun a => nestedPower a d * shapeOrd es :=
       funext (fun _ => if_pos hl)
     rw [value,eq]
-    exact ⟨rank,force_power ((PowerTarget.power (le_refl d)).shape es) (wide_limit hl) hR hn least⟩
+    exact ⟨rank,PowerTarget.forcedMinimum ((PowerTarget.power (le_refl d)).shape es) (wide_limit hl) hR hn least⟩
 
 
 /-- The mixed ranks lie strictly below SVO. Appending a positive

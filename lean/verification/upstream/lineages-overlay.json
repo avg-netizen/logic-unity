@@ -339,6 +339,24 @@
       "sha256": "02a053e1d17b860533796bd349c6e0462ec00286b0bb103d2296c0eb333b3b9f"
     },
     {
+      "path": "lean/Proofs/Dec9/IV6EpsilonGrowthPlan.lean",
+      "blob": "438be7934cd53993d0d29dbb8b214e7340e2f0fc",
+      "bytes": 7286,
+      "sha256": "84c89b8307613ff0f71f46b89d7daab144ce78dabf448d31a5b9551e569d6f52"
+    },
+    {
+      "path": "lean/Proofs/Dec9/IV6HereditaryFiniteTraces.lean",
+      "blob": "8ccf846fba8f7c198caf9671e6a3399ba51d038a",
+      "bytes": 14711,
+      "sha256": "efae39e6c7e0937e88996d136ef9ec2e7e6842877f2c6acbffb06ecfb243a7d6"
+    },
+    {
+      "path": "lean/Proofs/Dec9/IV6HereditaryMarkerTransport.lean",
+      "blob": "9d88fa57a3f54c4c08ed38cad74361ac430469e4",
+      "bytes": 5193,
+      "sha256": "1a0a88f7e071de5336b0d8e8e78d918cb217cc2bc98d65d4b8c607feb646ea43"
+    },
+    {
       "path": "lean/Proofs/N25/Columns.lean",
       "blob": "cc6e583fd29271eaaf8b00013a49950d1f2a3edc",
       "bytes": 3926,
@@ -681,6 +699,12 @@
       "sha256": "4139a725e2dcf74e059fec4e3ba3787a4a0ff22ed341c10a404362e7efdd1bb7"
     },
     {
+      "path": "lean/Proofs/N61/CarlsonAdditiveCoreBridge.lean",
+      "blob": "15d19655324dc1e966b6e841dce97e86950bff8e",
+      "bytes": 7229,
+      "sha256": "4d0b893c30eb73d6b25830642b20457cda7c5c5810842066f1a0c8c1a9ff0704"
+    },
+    {
       "path": "lean/Proofs/N61/CarlsonIV6Bridge.lean",
       "blob": "afd0fa224fdffe21e906ecce1daa550c22737bbc",
       "bytes": 6573,
@@ -945,6 +969,12 @@
       "sha256": "ac07f64aad04e58b71ede68df56fbee0e4ffeb3a7b69e074c679e7745697ca05"
     },
     {
+      "path": "lean/Proofs/N61/OrderTwoSourceBridge.lean",
+      "blob": "197682832ef63255237344cd3f5202bd47449e92",
+      "bytes": 6658,
+      "sha256": "20e7ab928743de3faf9bf6d8d5e8067d0b781bcf39b87208173a4893d5530752"
+    },
+    {
       "path": "lean/Proofs/N61/OrdinalGrid.lean",
       "blob": "8b6ecb583600dd5601c73b34407a223ca4478ca9",
       "bytes": 7924,
@@ -973,6 +1003,12 @@
       "blob": "9234c8ccdb8b3ce1444ca24339463cbfdfcad586",
       "bytes": 12323,
       "sha256": "a83f76b95b1e9231e9bceb84726a300d01df6ce2334348656eae4189f55dce2e"
+    },
+    {
+      "path": "lean/Proofs/N61/PureThirdSourceInterval.lean",
+      "blob": "5cb0f2757654bfdb6fdb469087b5cd669184c730",
+      "bytes": 3093,
+      "sha256": "62bdab3705df6a5dee6034c5d3feb755d4f90fc994f95d73c6b97af03a53e368"
     },
     {
       "path": "lean/Proofs/N61/Reflection.lean",
@@ -1075,6 +1111,12 @@
       "blob": "9d230a4e7693246768e4da548358e081eb345d12",
       "bytes": 5076,
       "sha256": "0fca0af533e1f0b00101632f70b789fc5b5e35ac12f9c52a8d5e7838cedf5009"
+    },
+    {
+      "path": "lean/Proofs/N61/WilkenII3Bridge.lean",
+      "blob": "0089b8db72e44ae3d01d38f9c14f9b5ae41c4514",
+      "bytes": 3351,
+      "sha256": "f974d2c3224630f3d051cb3476b4e7f8f6171a80819a86b2b9ef29c69e64bf37"
     },
     {
       "path": "lean/Proofs/N61/ZeroLanguage.lean",
