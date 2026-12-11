@@ -82,16 +82,28 @@ theorem nested_power_end_le_double_anchor {a : O} (ea : (ω:O)^a=a) (D : ℕ) :
 theorem nested_square_end_le_double_anchor {a : O} (ea : (ω:O)^a=a) :
     nestedPower a 0+a≤doubleOmegaAnchor a := nested_power_end_le_double_anchor ea 0
 
+theorem higher_omega_end_le_double_anchor {a : O} (ea : (ω:O)^a=a) (N : ℕ) :
+    higherOmegaPowerEnd a N≤doubleOmegaAnchor a := by
+  have E (i : ℕ) : higherOmegaPower a i=multipleSuccessorPower a 1 i := by
+    simp only [higherOmegaPower,multipleSuccessorPower,Nat.cast_one,mul_one]
+  have pad : higherOmegaPowerEnd a N≤higherOmegaPower a N+(a+1) := by
+    unfold higherOmegaPowerEnd
+    split <;> simp [le_self_add]
+  rw [E] at pad
+  exact pad.trans ((multipleSuccessorPower_separated ea (by decide : 0<(1:ℕ)) N).le.trans
+    ((multipleSuccessorPower_lt_next ea 1 (N+1)).le.trans (omegaMultiple_le_multipleSuccessor ea 2 1)))
+
 /-- Copy two fixed anchor blocks and an independently protected tail
 using one finite witness. The tail guard is local to q; the older
 nested-power guard is supplied for free. -/
-theorem protected_two_anchor_tail_reflect_through (hR : presents (·≤1) true R)
-    {c : ℕ} (c2 : 2≤c) (D : ℕ) {G : O→O} {floor a r : O} (ea : (ω:O)^a=a)
+theorem protected_two_anchor_tail_reflect_with_omega (hR : presents (·≤1) true R)
+    {c : ℕ} (c2 : 2≤c) (D N : ℕ) {G : O→O} {floor a r : O} (ea : (ω:O)^a=a)
     (faFloor : floor<a) (ra : r<a) (Ga : G a≤doubleOmegaAnchor a)
     (q : Finset O) (qBound : ∀ x∈q,x≤doubleOmegaAnchor a)
     (qLift : ∀ f : O→O, AddCopy R 1 q f → (∀ x∈q,x<a→f x=x) →
       (ω:O)^(f a)=f a → floor<f a →
-      (∀ i ≤ D, nestedPower (f a) i≤f (nestedPower a i)) → G (f a)≤f (G a))
+      (∀ i ≤ D, nestedPower (f a) i≤f (nestedPower a i)) →
+      (∀ i ≤ N, higherOmegaPower (f a) i≤f (higherOmegaPower a i)) → G (f a)≤f (G a))
     (reach : R 1 a (doubleOmegaCopies c a+G a+(r+1))) :
     ∀ p<a, ∃ d, p<d ∧ d<a ∧ floor<d ∧ r<d ∧ (ω:O)^d=d ∧
       R 1 d (doubleOmegaCopies c d+G d+r) := by
@@ -103,7 +115,7 @@ theorem protected_two_anchor_tail_reflect_through (hR : presents (·≤1) true R
   let S := B+G a
   let t := S+r
   let ca := coefficientMarks A c
-  let cf := ca∪q
+  let cf := ca∪(q∪higherOmegaCopyMarkers a N)
   let F : Finset O := (((({0,1,p,a,a+1,r,floor,A,B,G a,S,t} : Finset O)∪cf)∪
     nestedCopyMarkers a D)∪omegaMultipleMarkers a 2)∪multipleSuccessorMarkers a 2 1
   have aA : a<A := source_lt_anchor ea
@@ -147,7 +159,10 @@ theorem protected_two_anchor_tail_reflect_through (hR : presents (·≤1) true R
             · rfl
           · rcases Finset.mem_union.mp hx with hx|hx
             · exact (coefficientMarks_le hx).trans Bt
-            · exact (qBound _ hx).trans (AB.trans Bt)
+            · rcases Finset.mem_union.mp hx with hq|hN
+              · exact (qBound _ hq).trans (AB.trans Bt)
+              · exact ((higherOmegaCopyMarkers_le ea hN).trans
+                  (higher_omega_end_le_double_anchor ea N)).trans (AB.trans Bt)
         · exact (nestedCopyMarkers_le ea hx).trans (sqEnd.trans (AB.trans Bt))
       · exact (omegaMultipleMarkers_le ea hx).trans (old.trans (AB.trans Bt))
     · exact (multipleSuccessorMarkers_le ea (by decide) hx).trans (newEnd.trans Bt)
@@ -166,6 +181,7 @@ theorem protected_two_anchor_tail_reflect_through (hR : presents (·≤1) true R
   have ft : t∈F := by simp [F]
   have mc : coefficientMarks A c⊆F := fun _ h=>by simp [F,cf,ca,h]
   have mq : q⊆F := fun _ h=>by simp [F,cf,h]
+  have mH : higherOmegaCopyMarkers a N⊆F := fun _ h=>by simp [F,cf,h]
   have incN : nestedCopyMarkers a D⊆F :=
     fun _ hx=>Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ hx))
   have incO : omegaMultipleMarkers a 2⊆F :=
@@ -199,8 +215,18 @@ theorem protected_two_anchor_tail_reflect_through (hR : presents (·≤1) true R
   have keep0 : f 0=0 := fix 0 f0 (epsilon_pos ea)
   have first := protect_coefficients C keep0 mc one
   have md : floor<f a := (fix floor fl faFloor) ▸ lt fl fa faFloor
+  have higher (i : ℕ) (iN : i≤N) : higherOmegaPower (f a) i≤f (higherOmegaPower a i) := by
+    apply protected_higherOmegaPowers hR ea de fa fa1 f1
+      (fix 1 f1 (one_lt_omega0.trans (omega_lt_of_epsilon ea))) C i
+    intro x hx
+    apply mH
+    rcases Finset.mem_union.mp hx with H|H
+    · obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp H
+      exact higherOmegaPower_mem_markers ((Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)).trans iN)
+    · obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp H
+      exact higherOmegaPowerEnd_mem_markers ((Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)).trans iN)
   have blocks := qLift f (C.restrict mq) (fun x hx xa=>fix x (mq hx) xa)
-    de md sq
+    de md sq higher
   have sE := C.add _ fB _ fG _ fS (show B+G a=S from rfl)
   have tE := C.add _ fS _ fr _ ft (show S+r=t from rfl)
   have low : doubleOmegaCopies c (f a)+G (f a)+r≤f t := by
@@ -209,6 +235,19 @@ theorem protected_two_anchor_tail_reflect_through (hR : presents (·≤1) true R
   have reachD := C.row 1 le_rfl _ fa _ ft orig
   exact ⟨f a,dp,hf a fa,md,dr,de,rowOne_between hR le_rfl
     ((source_lt_anchor de).le.trans ((anchor_le_copies de c0).trans (le_self_add.trans le_self_add))) low reachD⟩
+
+theorem protected_two_anchor_tail_reflect_through (hR : presents (·≤1) true R)
+    {c : ℕ} (c2 : 2≤c) (D : ℕ) {G : O→O} {floor a r : O} (ea : (ω:O)^a=a)
+    (faFloor : floor<a) (ra : r<a) (Ga : G a≤doubleOmegaAnchor a)
+    (q : Finset O) (qBound : ∀ x∈q,x≤doubleOmegaAnchor a)
+    (qLift : ∀ f : O→O, AddCopy R 1 q f → (∀ x∈q,x<a→f x=x) →
+      (ω:O)^(f a)=f a → floor<f a →
+      (∀ i ≤ D, nestedPower (f a) i≤f (nestedPower a i)) → G (f a)≤f (G a))
+    (reach : R 1 a (doubleOmegaCopies c a+G a+(r+1))) :
+    ∀ p<a, ∃ d, p<d ∧ d<a ∧ floor<d ∧ r<d ∧ (ω:O)^d=d ∧
+      R 1 d (doubleOmegaCopies c d+G d+r) := by
+  exact protected_two_anchor_tail_reflect_with_omega hR c2 D 0 ea faFloor ra Ga q qBound
+    (fun f C fix e fl nested _=>qLift f C fix e fl nested) reach
 
 theorem protected_two_anchor_tail_reflect (hR : presents (·≤1) true R)
     {c : ℕ} (c2 : 2≤c) {G : O→O} {floor a r : O} (ea : (ω:O)^a=a)
