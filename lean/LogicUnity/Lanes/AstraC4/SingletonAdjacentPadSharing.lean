@@ -31,6 +31,41 @@ private theorem ordered_pair_front_drop (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 
 
 /-- NPNN: the restricted difference of the second pad letters clears the
 upper matching neighbor, then the fixed first letter clears the unequal one. -/
+theorem npnn_leading_pad_sharing (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
+    (ht : DigitUpperIn I e)
+    (lo : leading I .t (e 0) (e 0)=leading I .f (e 0) (e 0))
+    (hi : leading I .t (e 3) (e 3)=leading I .f (e 3) (e 3))
+    {p q z : Sym} (dp : IsDigit p) (dq : IsDigit q) (dz : IsDigit z)
+    (zp : leading I p (e 1) (e 1)=0)
+    (same : leading I q (e 2) (e 2)=leading I z (e 2) (e 2))
+    (l r : List Bool) (hl : 1≤l.count true) (hr : 1≤r.count true)
+    (x : V4) :
+    word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin l
+      (leading I p *ᵥ leading I q *ᵥ word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin r x)=
+    word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin l
+      (leading I p *ᵥ leading I z *ᵥ word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin r x) := by
+  let F := (leading I .f).mulVecLin
+  let E := (leading I .t-leading I .f).mulVecLin
+  let y := word F E r x
+  have right : SupportedBefore e 3 y := ordered_pair_end_drop I e ht hi x r hr
+  let D := leading I q-leading I z
+  have upper (i j : Fin 4) (h : j < i) : D (e i) (e j)=0 := by
+    simp [D,Matrix.sub_apply,ht q dq i j h,ht z dz i j h]
+  have mid : SupportedBefore e 2 (D *ᵥ y) := right.mulVec_drop upper (fun i h=>by
+    have eq : i=2 := Fin.ext h
+    rw [eq]
+    simp [D,Matrix.sub_apply,same])
+  have fin : SupportedBefore e 1 (leading I p *ᵥ (D *ᵥ y)) := mid.mulVec_drop (ht p dp)
+    (fun i h=>(show i=1 from Fin.ext h) ▸ zp)
+  have W := ordered_pair_front_drop I e ht lo _ fin l hl
+  apply sub_eq_zero.mp
+  have lin (a : Sym) (u v : V4) :
+      leading I a *ᵥ (u-v)=leading I a *ᵥ u-leading I a *ᵥ v :=
+    (leading I a).mulVecLin.map_sub u v
+  simpa only [F,E,D,y,Matrix.sub_mulVec,lin,map_sub] using W
+
+/-- NPNN: the restricted difference of the second pad letters clears the
+upper matching neighbor, then the fixed first letter clears the unequal one. -/
 theorem npnn_anchored_pad_sharing (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
     (ht : DigitUpperIn I e)
     (lo : leading I .t (e 0) (e 0)=leading I .f (e 0) (e 0))
@@ -47,25 +82,42 @@ theorem npnn_anchored_pad_sharing (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
   let F := (leading I .f).mulVecLin
   let E := (leading I .t-leading I .f).mulVecLin
   let y := word F E r x
+  change word F E l ((I.eval [p,q]).submatrix Fin.castSucc Fin.castSucc *ᵥ y)=
+    word F E l ((I.eval [p,z]).submatrix Fin.castSucc Fin.castSucc *ᵥ y)
+  simpa only [F,E,y,leading_eval,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,
+    ←Matrix.mulVec_mulVec] using npnn_leading_pad_sharing I e ht lo hi dp dq dz zp same l r hl hr x
+
+/-- NNPN: the fixed second pad letter clears the unequal singleton,
+then subtraction of the first letters clears its matching neighbor. -/
+theorem nnpn_leading_pad_sharing (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
+    (ht : DigitUpperIn I e)
+    (lo : leading I .t (e 0) (e 0)=leading I .f (e 0) (e 0))
+    (hi : leading I .t (e 3) (e 3)=leading I .f (e 3) (e 3))
+    {p q z : Sym} (dp : IsDigit p) (dq : IsDigit q) (dz : IsDigit z)
+    (zp : leading I p (e 2) (e 2)=0)
+    (same : leading I q (e 1) (e 1)=leading I z (e 1) (e 1))
+    (l r : List Bool) (hl : 1≤l.count true) (hr : 1≤r.count true)
+    (x : V4) :
+    word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin l
+      (leading I q *ᵥ leading I p *ᵥ word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin r x)=
+    word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin l
+      (leading I z *ᵥ leading I p *ᵥ word (leading I .f).mulVecLin (leading I .t-leading I .f).mulVecLin r x) := by
+  let F := (leading I .f).mulVecLin
+  let E := (leading I .t-leading I .f).mulVecLin
+  let y := word F E r x
   have right : SupportedBefore e 3 y := ordered_pair_end_drop I e ht hi x r hr
+  have mid : SupportedBefore e 2 (leading I p *ᵥ y) := right.mulVec_drop (ht p dp)
+    (fun i h=>(show i=2 from Fin.ext h) ▸ zp)
   let D := leading I q-leading I z
   have upper (i j : Fin 4) (h : j < i) : D (e i) (e j)=0 := by
     simp [D,Matrix.sub_apply,ht q dq i j h,ht z dz i j h]
-  have mid : SupportedBefore e 2 (D *ᵥ y) := right.mulVec_drop upper (fun i h=>by
-    have eq : i=2 := Fin.ext h
+  have fin : SupportedBefore e 1 (D *ᵥ (leading I p *ᵥ y)) := mid.mulVec_drop upper (fun i h=>by
+    have eq : i=1 := Fin.ext h
     rw [eq]
     simp [D,Matrix.sub_apply,same])
-  have fin : SupportedBefore e 1 (leading I p *ᵥ (D *ᵥ y)) := mid.mulVec_drop (ht p dp)
-    (fun i h=>(show i=1 from Fin.ext h) ▸ zp)
   have W := ordered_pair_front_drop I e ht lo _ fin l hl
-  change word F E l ((I.eval [p,q]).submatrix Fin.castSucc Fin.castSucc *ᵥ y)=
-    word F E l ((I.eval [p,z]).submatrix Fin.castSucc Fin.castSucc *ᵥ y)
-  simp only [leading_eval,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,←Matrix.mulVec_mulVec]
   apply sub_eq_zero.mp
-  have lin (a : Sym) (u v : V4) :
-      leading I a *ᵥ (u-v)=leading I a *ᵥ u-leading I a *ᵥ v :=
-    (leading I a).mulVecLin.map_sub u v
-  simpa only [F,E,D,Matrix.sub_mulVec,lin,map_sub] using W
+  simpa only [F,E,D,y,Matrix.sub_mulVec,map_sub] using W
 
 /-- NNPN: the fixed second pad letter clears the unequal singleton,
 then subtraction of the first letters clears its matching neighbor. -/
@@ -85,22 +137,10 @@ theorem nnpn_anchored_pad_sharing (I : MatrixInterp 4) (e : Fin 4 ≃ Fin 4)
   let F := (leading I .f).mulVecLin
   let E := (leading I .t-leading I .f).mulVecLin
   let y := word F E r x
-  have right : SupportedBefore e 3 y := ordered_pair_end_drop I e ht hi x r hr
-  have mid : SupportedBefore e 2 (leading I p *ᵥ y) := right.mulVec_drop (ht p dp)
-    (fun i h=>(show i=2 from Fin.ext h) ▸ zp)
-  let D := leading I q-leading I z
-  have upper (i j : Fin 4) (h : j < i) : D (e i) (e j)=0 := by
-    simp [D,Matrix.sub_apply,ht q dq i j h,ht z dz i j h]
-  have fin : SupportedBefore e 1 (D *ᵥ (leading I p *ᵥ y)) := mid.mulVec_drop upper (fun i h=>by
-    have eq : i=1 := Fin.ext h
-    rw [eq]
-    simp [D,Matrix.sub_apply,same])
-  have W := ordered_pair_front_drop I e ht lo _ fin l hl
   change word F E l ((I.eval [q,p]).submatrix Fin.castSucc Fin.castSucc *ᵥ y)=
     word F E l ((I.eval [z,p]).submatrix Fin.castSucc Fin.castSucc *ᵥ y)
-  simp only [leading_eval,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,←Matrix.mulVec_mulVec]
-  apply sub_eq_zero.mp
-  simpa only [F,E,D,Matrix.sub_mulVec,map_sub] using W
+  simpa only [F,E,y,leading_eval,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,
+    ←Matrix.mulVec_mulVec] using nnpn_leading_pad_sharing I e ht lo hi dp dq dz zp same l r hl hr x
 
 end LogicUnity.Lanes.AstraC4
 
