@@ -1,0 +1,20 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.CubeSquareCopies": 3292,
+    "LogicUnity.CrossRepo.CubeOrdinalCoefficients": 3293,
+    "LogicUnity.CrossRepo.OriginalAllTwoPartner": 3294
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/CubeSquareCopies.lean": "08566656b0c9c14cf9aaa4ed24f65be8988646d31deff826b04ae874ae40f4da",
+    "lean/LogicUnity/CrossRepo/CubeOrdinalCoefficients.lean": "f7ebdce0c5e79062641d7f5827ad3726ac7c6cd2cd2879003cc4bbce61898b0f",
+    "lean/LogicUnity/CrossRepo/OriginalAllTwoPartner.lean": "75e05478d76b6d9298671ad11500fa07db4a6a42524f5a34632736d630ff382e",
+    "tracks/A-reflection-algebra/notes/A-R70.md": "349278f035504b3c1a02bb29e869e4255157714bc4f557620812f56b340160d1"
+  },
+  "scope": "Every finite leading cube coefficient, every ordinary offset count, full depth-one signed family, simultaneous least square/cube partners and exact literal raw rank. Not higher nested depth or the full gate."
+}
