@@ -91,6 +91,52 @@ private theorem copied_stem_first_block {U B : Pat} {h : ℕ}
     rw [Layout.blocks,←List.append_assoc]
     exact ih.trans (List.prefix_append ..)
 
+private theorem entries_shift_append {U D B : Pat} {h : ℕ}
+    (front : EntriesBounded (U++D)) (old : EntriesBounded (U++B)) :
+    EntriesBounded ((U++D)++B.map (mapRow (sh h D.length))) := by
+  intro z hz x hx
+  simp only [List.length_append,List.length_map]
+  rcases List.mem_append.mp hz with here|moved
+  · have H := front z here x hx
+    simp only [List.length_append] at H
+    omega
+  · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp moved
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hx
+    have H := old r (List.mem_append_right _ hr) y hy
+    simp only [List.length_append] at H
+    unfold sh
+    split <;> omega
+
+private theorem positive_blocks_entries {U B : Pat} {h : ℕ}
+    (pos : 0<B.length) (bound : ∀ z∈B, ∀ x∈z.1, x≤h+B.length)
+    (old : EntriesBounded (U++B)) (k : ℕ) :
+    EntriesBounded (U++(suffixLayout h B pos bound).blocks h (k+1)) := by
+  let L := suffixLayout h B pos bound
+  change EntriesBounded (U++L.blocks h (k+1))
+  induction k with
+  | zero=>
+    have e : sh h 0=id := by funext x; simp [sh]
+    have f : mapRow (sh h 0)=id := by funext r; simp [mapRow,e]
+    simpa [L,Layout.blocks,suffixLayout,f] using old
+  | succ k ih=>
+    have len : (L.blocks h (k+1)).length=B.length*(k+1) := L.blocks_len le_rfl (k+1)
+    have W := entries_shift_append (h:=h) ih old
+    rw [len] at W
+    rw [Layout.blocks,←List.append_assoc]
+    change EntriesBounded ((U++L.blocks h (k+1))++B.map (mapRow (sh h (h+B.length*(k+1)-h))))
+    simpa only [Nat.add_sub_cancel_left] using W
+
+private theorem shifted_older_stems {d h v : ℕ} (dh : d+2<h) (hv : h<v) (offset k : ℕ) :
+    (fixedStemRows [d,d+1,d+2,h] 3 v k).map (mapRow (sh h offset))=
+      fixedStemRows [d,d+1,d+2,h+offset] 3 (v+offset) k := by
+  induction k with
+  | zero=>rfl
+  | succ k ih=>
+    simp only [fixedStemRows,List.map_append,List.map_singleton,ih,mapRow,List.map_cons,List.map_nil,
+      sh,if_pos (by omega : d<h),if_pos (by omega : d+1<h),if_pos (by omega : d+2<h),
+      lt_irrefl,if_false,if_neg (by omega : ¬v+k<h),if_neg (by omega : ¬v+k+1<h),
+      show v+k+offset=v+offset+k by omega,show v+k+1+offset=v+offset+k+1 by omega]
+
 def EscapeSite.olderStems {d n : ℕ} (s : EscapeSite d n) (k : ℕ) : Pat :=
   s.pre++fixedStemRows [d,d+1,d+2,s.h] 3 s.v k
 
@@ -138,7 +184,7 @@ theorem EscapeSite.olderStems_entries {d n : ℕ} (s : EscapeSite d n)
 /-- At an older link return, copy the whole suffix. The final copy then
 traverses the old owner chain without changing its shifted fourth address.
 The next genuine limit sits at the first position of that final copy. -/
-theorem EscapeSite.normalized_older_stem_child {d n : ℕ} (s : EscapeSite d n)
+theorem EscapeSite.normalized_older_stem_child_recursive {d n : ℕ} (s : EscapeSite d n)
     (b : EntriesBounded s.pre) (k m : ℕ) :
     let P := s.olderStems (k+1)
     let U := P.take (s.h-1)
@@ -148,6 +194,8 @@ theorem EscapeSite.normalized_older_stem_child {d n : ℕ} (s : EscapeSite d n)
     let offset := W*(2^(m+1)-1)
     ∃ Q : Pat, Stable Q ∧ Q.length+1=s.v+k+offset ∧
       Q.length-(s.h+offset-1)=W-1 ∧
+      (∃ t : EscapeSite d n, EntriesBounded t.pre ∧ t.h=s.h+offset ∧ t.v=s.v+offset ∧
+        Q=t.olderStems k) ∧
       ∃ q : Pat, E p (m+1)=some q ∧
         moves n q=some (Q++[nodeRow (s.h+offset) (Q.length+1)]) ∧
         Raw.case (Q++[nodeRow (s.h+offset) (Q.length+1)])=.limit := by
@@ -223,6 +271,51 @@ theorem EscapeSite.normalized_older_stem_child {d n : ℕ} (s : EscapeSite d n)
     change P<+:U++L.blocks s.h r
     rw [hi,←ub]
     exact copied_stem_first_block nB bd _
+  let old := s.pre.drop (s.h-1)
+  let pre := (U++D)++old.map (mapRow (sh s.h offset))
+  have uold : U++old=s.pre := by
+    have e : U=s.pre.take (s.h-1) := by
+      dsimp only [U,P,EscapeSite.olderStems]
+      rw [List.take_append_of_le_length (by have := s.size; omega)]
+    rw [e]
+    exact List.take_append_drop _ _
+  have Ssplit : C=old++fixedStemRows [d,d+1,d+2,s.h] 3 s.v k := by
+    change (s.pre++fixedStemRows [d,d+1,d+2,s.h] 3 s.v k).drop (s.h-1)=_
+    rw [List.drop_append_of_le_length (by have := s.size; omega)]
+  have preStable : Stable pre := by
+    apply stable_of_local
+    change LocallyStable ((U++D)++old.map (mapRow (sh s.h offset)))
+    rw [←dLen]
+    exact certify_shift_append ulen st (uold.symm ▸ locally_of_stable_first s.stable s.starts)
+  have preLen : pre.length+1=s.v+offset := by
+    have W := congrArg List.length uold
+    simp only [List.length_append] at W
+    simp only [pre,List.length_append,List.length_map,dLen]
+    have H := s.size
+    omega
+  have firstCopy : s.pre<+:pre :=
+    ((List.prefix_append s.pre _ : s.pre<+:P).trans preP).trans (List.prefix_append ..)
+  have preChain : TerminalOwnerChain pre d n := by
+    obtain ⟨T,e⟩ := firstCopy
+    exact e.symm ▸ s.chain.append T
+  have preStart : ∃ R, pre=([0,1,2],1)::R := by
+    obtain ⟨T,e⟩ := firstCopy
+    obtain ⟨R,h⟩ := s.starts
+    exact ⟨R++T,by rw [←e,h]; rfl⟩
+  let t : EscapeSite d n :=
+    ⟨pre,s.h+offset,s.v+offset,by omega,by omega,preLen,preStable,preChain,preStart⟩
+  have boundedCopies : EntriesBounded (U++D) := by
+    obtain ⟨i,hi⟩ : ∃ i, r=i+1 := ⟨r-1,by omega⟩
+    change EntriesBounded (U++L.blocks s.h r)
+    rw [hi]
+    exact positive_blocks_entries nB bd (ub.symm ▸ bP) _
+  have bt : EntriesBounded t.pre := by
+    change EntriesBounded ((U++D)++old.map (mapRow (sh s.h offset)))
+    rw [←dLen]
+    exact entries_shift_append boundedCopies (uold.symm ▸ b)
+  have Qt : Q=t.olderStems k := by
+    simp only [Q,Ssplit,List.map_append,shifted_older_stems dh hv,←List.append_assoc]
+    rfl
   have PQ : s.pre<+:Q :=
     ((List.prefix_append s.pre _ : s.pre<+:P).trans preP).trans (List.prefix_append ..)
   obtain ⟨tail,hQ⟩ := PQ
@@ -256,7 +349,7 @@ theorem EscapeSite.normalized_older_stem_child {d n : ℕ} (s : EscapeSite d n)
     rw [bc,List.map_append,List.map_singleton,map_last,←List.append_assoc]
   have e := E_suffix ulen (by omega : 3≤s.h) nB bd (P.length+1) (m+1)
   rw [ub] at e
-  refine ⟨Q,QS,qLen,width,q,e.trans (congrArg some copies),?_,?_⟩
+  refine ⟨Q,QS,qLen,width,⟨t,bt,rfl,rfl,Qt⟩,q,e.trans (congrArg some copies),?_,?_⟩
   · change moves n q=some (Q++[nodeRow h' (Q.length+1)])
     simpa only [q,nodeRow,if_neg (by dsimp [h']; omega : h'≠0),qLen,j] using
       chain.normalize (a:=h') (j:=j) QS
@@ -272,6 +365,20 @@ theorem EscapeSite.normalized_older_stem_child {d n : ℕ} (s : EscapeSite d n)
     change Raw.case (Q++[nodeRow h' (Q.length+1)])=.limit
     simpa only [eq,List.singleton_append,←eQ,nodeRow,
       if_neg (by dsimp [h']; omega : h'≠0)] using C
+
+theorem EscapeSite.normalized_older_stem_child {d n : ℕ} (s : EscapeSite d n)
+    (b : EntriesBounded s.pre) (k m : ℕ) :
+    let P := s.olderStems (k+1)
+    let W := (P.drop (s.h-1)).length
+    let p := P++[nodeRow s.h (P.length+1)]
+    let offset := W*(2^(m+1)-1)
+    ∃ Q : Pat, Stable Q ∧ Q.length+1=s.v+k+offset ∧
+      Q.length-(s.h+offset-1)=W-1 ∧
+      ∃ q : Pat, E p (m+1)=some q ∧
+        moves n q=some (Q++[nodeRow (s.h+offset) (Q.length+1)]) ∧
+        Raw.case (Q++[nodeRow (s.h+offset) (Q.length+1)])=.limit := by
+  obtain ⟨Q,S,L,W,_,rest⟩ := s.normalized_older_stem_child_recursive b k m
+  exact ⟨Q,S,L,W,rest⟩
 
 theorem EscapeSite.pairLinkReturn_normalized_older_child {d n : ℕ} (s : EscapeSite d n)
     (b : EntriesBounded s.pre) (z m : ℕ) {p : Pat} (hp : p∈s.pairLinkReturns z) :
@@ -322,5 +429,6 @@ theorem EscapeSite.pairLinkReturn_normalized_older_child {d n : ℕ} (s : Escape
 end LogicUnity.Lanes.AstraA6
 
 #print axioms LogicUnity.Lanes.AstraA6.locally_of_stable_first
+#print axioms LogicUnity.Lanes.AstraA6.EscapeSite.normalized_older_stem_child_recursive
 #print axioms LogicUnity.Lanes.AstraA6.EscapeSite.normalized_older_stem_child
 #print axioms LogicUnity.Lanes.AstraA6.EscapeSite.pairLinkReturn_normalized_older_child
