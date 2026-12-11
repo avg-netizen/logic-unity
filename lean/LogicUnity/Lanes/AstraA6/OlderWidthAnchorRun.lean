@@ -53,6 +53,19 @@ private theorem body_legal (C : WidthAnchorRun d n) (k : ℕ) :
     have H := templateBlocks_bound C.site.hv cv (show TemplateFits 1 [] from trivial) k z anc x hx
     simpa only [List.length_nil,zero_add,Nat.one_mul] using H
 
+theorem input_bound (C : WidthAnchorRun d n) (B : EntriesBounded C.site.pre) (k : ℕ) :
+    EntriesBounded (C.input k) := by
+  intro z hz x hx
+  rw [C.input_length]
+  have A : C.site.v≤C.cut+k := by dsimp [cut]; omega
+  rcases List.mem_append.mp hz with early|late
+  · have N := B z early x hx
+    rw [C.site.size] at N
+    exact N.trans A
+  · rcases C.body_legal k z late x hx with old|new
+    · exact old.trans (C.site.hv.le.trans A)
+    · exact new.2
+
 private theorem input_stable (C : WidthAnchorRun d n) (k : ℕ) : Stable (C.input k) := by
   let s := C.site
   have L : (s.pre++[escapeLink d s.h s.v]).length+1=s.v+1 := by
@@ -85,6 +98,25 @@ private theorem carried_start (C : WidthAnchorRun d n) (k : ℕ) :
   obtain ⟨R,e⟩ := C.site.starts
   exact ⟨R++C.body k,by simp only [input,e,List.cons_append]⟩
 
+/-- Expose the original width anchor as an actual escape site. -/
+def anchorSite (C : WidthAnchorRun d n) : EscapeSite d n where
+  pre := C.input 1
+  h := C.cut
+  v := C.cut+1
+  dh := by have H := C.site.dh; have V := C.site.hv; dsimp [cut]; omega
+  hv := by omega
+  size := C.input_length 1
+  stable := C.input_stable 1
+  chain := C.carried_chain 1
+  starts := C.carried_start 1
+
+theorem anchorSite_finalWidthAnchor (C : WidthAnchorRun d n) : C.anchorSite.FinalWidthAnchor := by
+  refine ⟨C.site,C.tail,rfl,?_,C.even,C.legal⟩
+  change C.input (0+1)=C.site.pre++(C.site.widthAnchorBody C.tail)++
+    [escapeAnchor C.site.h C.site.v C.cut]
+  rw [C.input_succ]
+  simp only [input,body,anchors,templateBlocks,List.append_nil,Nat.add_zero]
+
 def advancedSite (C : WidthAnchorRun d n) (k : ℕ) : EscapeSite d n where
   pre := C.input k
   h := C.site.v
@@ -95,6 +127,9 @@ def advancedSite (C : WidthAnchorRun d n) (k : ℕ) : EscapeSite d n where
   stable := C.input_stable k
   chain := C.carried_chain k
   starts := C.carried_start k
+
+theorem advanced_site_bound (C : WidthAnchorRun d n) (B : EntriesBounded C.site.pre) (k : ℕ) :
+    EntriesBounded (C.advancedSite k).pre := C.input_bound B k
 
 private def advancedTail (C : WidthAnchorRun d n) (k : ℕ) : Pat :=
   C.tail.map (escapeRollRow C.site.h C.site.v C.site.v (C.cut+k))
