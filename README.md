@@ -4,7 +4,7 @@ Private. Opened 2026-12-09.
 
 ## Continuation from c86e175
 
-- [A-R51](tracks/A-reflection-algebra/notes/A-R51.md) proves that each successive
+- [A-R53](tracks/A-reflection-algebra/notes/A-R53.md) checks in Lean that each successive
   ranked BO pair gains at least Ξ·ω³, where Ξ is the small Veblen ordinal. If the
   original `p_BO` has a rank, it is at least Ξ·ω⁴. Rank existence and the announced
   value remain open.
@@ -24,6 +24,7 @@ revision. Their exact coverage and reproducible build command are in
 | Result | Kernel-checked scope |
 |---|---|
 | [A-R49 / A-R52](tracks/A-reflection-algebra/notes/A-R52.md) | Every positive `paired n` reaches the original `OpusA6.L n` in `3*n+4` transient moves. The BO rank exists exactly when ranks exist on an unbounded subfamily of these first limits. It is their supremum and has cofinality ω. |
+| [A-R51 / A-R53](tracks/A-reflection-algebra/notes/A-R53.md) | Successive positive BO pairs and first limits gain at least Ξ·ω³ when ranked. Any rank of `X5lim` is at least Ξ·ω³, and any rank of the original `p_BO` is at least Ξ·ω⁴. |
 | C-R21 | Real dimension-four mixed-rank equality; under strict exact-leading orientation both mixed ranks are two. |
 | C-R22 | Diagonal digit leading blocks force marked bit degree at most one and exclude every strict rule in every dimension, with arbitrary affine columns and marker blocks. |
 | [C-R23 / C-R27](tracks/C-collatz/notes/C-R27.md) | Exact-leading strictness requires at least four observable dimensions. A strict digit or right-marker rule forces the same bound using suffix differences alone. In dimension four the corresponding reachability and observability are full. A common invariant ternary-kernel line with nontrivial binary-zero action must have mixed-sign generators. |
@@ -39,10 +40,10 @@ typed interfaces and rejects missing theorem declarations, `sorryAx`, or
 nonstandard axioms. It builds the complete local import closure serially and
 audits the new theorem namespaces.
 The [saved successful run](lean/verification/results/formalization.json)
-covers 181 local modules and 384 audited theorems.
+covers 187 local modules and 503 audited theorems.
 
-The ordinal calibrations in A-R46–A-R48/A-R50, the stronger BO lower bound
-in A-R51, the finite description of the quotient in C-R23, and the general-field
+The ordinal calibrations in A-R46–A-R48/A-R50,
+the finite description of the quotient in C-R23, and the general-field
 result in C-R25 retain their hand-proof grades.
 The full BO and original `p_init` rank problems remain open. For real
 dimension four, the remaining cases have reducible, non-exact-leading

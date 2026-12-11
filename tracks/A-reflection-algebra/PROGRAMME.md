@@ -300,8 +300,8 @@ transporting each copy and completion under a stable header. The trace
 discharges the hypothesis in the rank-existence reduction, exact supremum,
 and cofinality ω. See [the verification coverage](../../lean/verification/README.md).
 
-[A-R51](notes/A-R51.md) proves a uniform conditional gain of Ξ·ω³ from each
-ranked pair to the next. Copies of one stable five-row block in the literal
-limit expansions supply the gain, raising the conditional lower bound for
-full BO to Ξ·ω⁴. Rank existence and a matching upper bound depend on the
-full shifted descendant trees.
+[A-R53](notes/A-R53.md) checks A-R51's uniform conditional gain of Ξ·ω³
+from each ranked pair to the next. Copies of one stable five-row block
+in the literal limit expansions supply the gain, raising the conditional
+lower bound for full BO to Ξ·ω⁴. Rank existence and a matching upper
+bound depend on the full shifted descendant trees.

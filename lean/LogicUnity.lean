@@ -261,6 +261,7 @@ import LogicUnity.Lanes.OpusC14.L0General
 import LogicUnity.Lanes.AstraA6.FirstLimitStable
 import LogicUnity.Lanes.AstraA6.FirstLimitRanks
 import LogicUnity.Lanes.AstraA6.FirstLimitTrace
+import LogicUnity.Lanes.AstraA6.BORankAmplification
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine

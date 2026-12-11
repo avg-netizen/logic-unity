@@ -1858,3 +1858,12 @@ case inherits exactness. The plane and incident line cases use fixed
 binary-zero pads, with one or two ternary digits respectively. The
 remaining cases are reducible and non-exact-leading.
 [C-R29](tracks/C-collatz/notes/C-R29.md)
+
+## Lean update X0005-5a7ad0b8
+
+**LU-A-T20** — CONSTRAINT, KERNEL-CHECKED. For every positive index,
+a rank of the next BO pair supplies a rank of the preceding pair, with
+a relative gain of at least Ξ·ω³. The same gain holds for the ranked
+first limits. Every rank of `X5lim` is at least Ξ·ω³, and every rank of
+the original `p_BO` is at least Ξ·ω⁴. Rank existence and the exact value
+remain open. [A-R53](tracks/A-reflection-algebra/notes/A-R53.md)

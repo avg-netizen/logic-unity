@@ -1559,3 +1559,15 @@ branch at `68efe47`. The continuation started in a separate Unity worktree.
 - The serial gate built 181 local modules and audited 384 theorems using
   only standard axioms. All 186 source hashes match the checkout.
   [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0005-5a7ad0b8
+
+- **A.** Lean now checks the A-R51 lower bound Ξ·ω⁴ for any rank of
+  original BO. Astra supplied the repeated-block amplifier and the
+  stable pair cut. Sol checked the transient move across the third
+  gadget row and all three relative gains. Codex proved the row bounds
+  for the repeated cuts and integrated the pair and first-limit rank
+  comparisons into the full BO bound. [A-R53](tracks/A-reflection-algebra/notes/A-R53.md)
+- The serial gate built 187 local modules and audited 503 theorems using
+  only standard axioms. All 192 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)

@@ -689,3 +689,10 @@ or line on which the earlier binary digits act polynomially in their
 numerical value. The checked rewrite moments cancel that dependence and
 the affine offset while keeping both original markers. The strictness
 exclusion covers exact-leading dimension four. [C-R29](tracks/C-collatz/notes/C-R29.md)
+
+The literal BO rank reduction now carries the relative gain from the
+copied five-row gadget through all positive first limits in Lean. Each
+successive ranked first limit gains at least Ξ·ω³, and the full supremum
+has lower bound Ξ·ω⁴ whenever the original BO has a rank. The argument
+uses the original copy and completion rules on the shifted rows.
+[A-R53](tracks/A-reflection-algebra/notes/A-R53.md)

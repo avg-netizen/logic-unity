@@ -3,6 +3,7 @@ version = "0.1.0"
 defaultTargets = [
   "LogicUnity.Lanes.AstraA6.FirstLimitStable",
   "LogicUnity.Lanes.AstraA6.FirstLimitTrace",
+  "LogicUnity.Lanes.AstraA6.BORankAmplification",
   "LogicUnity.Lanes.AstraC4.CorankStrict",
   "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
   "LogicUnity.Lanes.AstraC4.ObservableKernelLine",

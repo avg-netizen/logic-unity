@@ -1,5 +1,6 @@
 import LogicUnity.Lanes.AstraA6.FirstLimitStable
 import LogicUnity.Lanes.AstraA6.FirstLimitTrace
+import LogicUnity.Lanes.AstraA6.BORankAmplification
 import LogicUnity.Lanes.AstraC4.CorankStrict
 import LogicUnity.Lanes.AstraC4.CommonBinaryImage
 import LogicUnity.Lanes.AstraC4.ObservableKernelLine
@@ -118,6 +119,11 @@ example (I : MatrixInterp 4) (h00 : ∀ s, 1 ≤ I.mat s 0 0) (hw : I.WeaklyOrie
     (connected : ∀ i j : Fin 4, returnsTo I i j) : ∀ r, ¬ I.StrictlyOrients r :=
   strict_connected_leading_dim4_impossible I h00 hw connected
 
+open Ordinal LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6 in
+example {α : Ordinal.{0}} (h : HasRankRaw Named.bo α) :
+    Operators.candidate * ω ^ (4 : Ordinal.{0}) ≤ α :=
+  bo_lower_omega4 h
+
 /-! Fail verification if a theorem in the new namespaces transitively uses any
 axiom beyond Lean's standard classical foundations. This includes `sorryAx`. -/
 
@@ -148,6 +154,31 @@ run_cmd do
     `LogicUnity.Lanes.AstraA6.bo_rank_of_firstLimits,
     `LogicUnity.Lanes.AstraA6.bo_rank_has_cofinality_omega,
     `LogicUnity.Lanes.AstraA6.ranked_firstLimits_gain,
+    `LogicUnity.Lanes.AstraA6.BlockAmplification.E_suffix,
+    `LogicUnity.Lanes.AstraA6.BlockAmplification.omega_gain,
+    `LogicUnity.Lanes.AstraA6.BlockAmplification.local_shift,
+    `LogicUnity.Lanes.AstraA6.BlockAmplification.copied_cut_stable,
+    `LogicUnity.Lanes.AstraA6.BlockAmplification.locally_of_stable,
+    `LogicUnity.Lanes.AstraA6.BlockAmplification.locally_prefix,
+    `LogicUnity.Lanes.AstraA6.BlockAmplification.repeated_block_gain,
+    `LogicUnity.Lanes.AstraA6.blockRowsBounded_shift_append,
+    `LogicUnity.Lanes.AstraA6.blockRowsBounded_blocks,
+    `LogicUnity.Lanes.AstraA6.gainMove,
+    `LogicUnity.Lanes.AstraA6.gainMove_below,
+    `LogicUnity.Lanes.AstraA6.rank_gadget,
+    `LogicUnity.Lanes.AstraA6.gain_node_first,
+    `LogicUnity.Lanes.AstraA6.gain_node_second,
+    `LogicUnity.Lanes.AstraA6.gain_node_third,
+    `LogicUnity.Lanes.AstraA6.PairGainCut.cut_prefix,
+    `LogicUnity.Lanes.AstraA6.PairGainCut.cut_move,
+    `LogicUnity.Lanes.AstraA6.PairGainCut.pair_shifted_below,
+    `LogicUnity.Lanes.AstraA6.PairGainCut.gadget_bounded,
+    `LogicUnity.Lanes.AstraA6.PairGainCut.shiftedLimit_one,
+    `LogicUnity.Lanes.AstraA6.bo_rank_lower_of_uniform_gain,
+    `LogicUnity.Lanes.AstraA6.pair_gain_omega3,
+    `LogicUnity.Lanes.AstraA6.x5lim_lower_omega3,
+    `LogicUnity.Lanes.AstraA6.ranked_firstLimits_gain_omega3,
+    `LogicUnity.Lanes.AstraA6.bo_lower_omega4,
     `LogicUnity.Lanes.AstraC4.mixed_rank_balance,
     `LogicUnity.Lanes.AstraC4.strict_exact_common_rank_two,
     `LogicUnity.Lanes.AstraC4.common_binary_image_of_kernel_action,

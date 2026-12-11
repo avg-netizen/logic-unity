@@ -1,11 +1,12 @@
 {
-  "checked_at_utc": "2026-12-11T02:47:21.327258+00:00",
+  "checked_at_utc": "2026-12-11T03:07:44.752292+00:00",
   "lean_version": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
   "toolchain": "leanprover/lean4:v4.32.0-rc1",
   "mathlib_revision": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
   "targets": [
     "LogicUnity.Lanes.AstraA6.FirstLimitStable",
     "LogicUnity.Lanes.AstraA6.FirstLimitTrace",
+    "LogicUnity.Lanes.AstraA6.BORankAmplification",
     "LogicUnity.Lanes.AstraC4.CorankStrict",
     "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
     "LogicUnity.Lanes.AstraC4.ObservableKernelLine",
@@ -18,8 +19,8 @@
     "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
     "LogicUnity.Lanes.OpusA7.Split"
   ],
-  "local_modules_checked": 181,
-  "theorems_audited": 384,
+  "local_modules_checked": 187,
+  "theorems_audited": 503,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -116,6 +117,15 @@
     "LogicUnity/Lanes/AstraA3/BO.lean": "2e59d41732129780e691ceeca95d14d313897901d2d8fe6d0b8340d90187a681",
     "LogicUnity/Lanes/AstraA6/FirstLimitRanks.lean": "c0082195a467637bf5353c1abff8af5e053cab381613628813a4a22c9af6a1d7",
     "LogicUnity/Lanes/AstraA6/FirstLimitTrace.lean": "38e7caa8a60ae0ef87272e95a1210085a56d087402a7996680ebea7a0492a0ca",
+    "LogicUnity/Lanes/AstraA6/BlockGainMove.lean": "3674e659c7ad4d83267f0d2bd0c7c550e34fcb79eab624a57833634a463486d0",
+    "LogicUnity/Lanes/AstraA6/BlockAmplification.lean": "f63d1baf097114bfa9d6069fc5886e414805af973cf4a5ce32ada30d762d35be",
+    "LogicUnity/Lanes/AstraA6/BlockRowBounds.lean": "241cf8ae634681a724f26710910e6835d9d2719e3f3a7cf5d900a2f98e3b1450",
+    "LogicUnity/Lanes/AstraA6/BlockGainSteps.lean": "71f0d16d6d6ab7d1f8fefc5317f5daa5c81765388c39c2a80970930991aea9e2",
+    "LogicUnity/Lanes/OpusA6/Shifted.lean": "38c3fcc463d8379f01f6e673571e209020cb91e550f3e7d32ab5e740d4a0e437",
+    "LogicUnity/Lanes/OpusA7/Relative.lean": "7eddea94fd1c08129628714171e59ef267383b5385d3a0d467efd9ed33014819",
+    "LogicUnity/Lanes/OpusA7/Split.lean": "a53d36f8f55f27be2486ab74656a10d196cf3d4b705128ae104d81922b6045f4",
+    "LogicUnity/Lanes/AstraA6/PairGainCut.lean": "3583872d250f538bcb5f9d4ec01e64f20e512d9b756234bc843f4d258f0b930b",
+    "LogicUnity/Lanes/AstraA6/BORankAmplification.lean": "69b1fb29471de254b508cfc3ffd6bbf0ac2c97998909128905d4c3c4ac67ddb5",
     "LogicUnity/TrackC/SystemT.lean": "210fbd1408ca79f8f8adaab4b18921991f50ac199d95c6e3a56bc5a418055407",
     "LogicUnity/TrackC/Derivation.lean": "7590ccb7ecb02500310ff128d4e04d0806a7feb7fa1801297de49397d65f4a24",
     "LogicUnity/TrackC/ProofsOrbit.lean": "a687957619d40918b63a94915f897764380cf32c2b5324a549c705b597b8a440",
@@ -205,13 +215,10 @@
     "LogicUnity/Lanes/AstraC4/MarkedDegreeFinite.lean": "1acbdb147041bc0cbd54264c243ebc666d1eb2bd0087b0ede8086a8e2c471052",
     "LogicUnity/Lanes/AstraC4/TernaryDescentDegree.lean": "d3b527b8a0b8f6be4de10fcc9241a7854cbc15062031500091fbb74c50e0d89c",
     "LogicUnity/Lanes/AstraC4/MarkedDegreeOne.lean": "afcc5a71fc12d7ca9d7d97274316200f9a20c212c2ea3dcdf33e87859fd8a69f",
-    "LogicUnity/Lanes/OpusA6/Shifted.lean": "38c3fcc463d8379f01f6e673571e209020cb91e550f3e7d32ab5e740d4a0e437",
-    "LogicUnity/Lanes/OpusA7/Relative.lean": "7eddea94fd1c08129628714171e59ef267383b5385d3a0d467efd9ed33014819",
-    "LogicUnity/Lanes/OpusA7/Split.lean": "a53d36f8f55f27be2486ab74656a10d196cf3d4b705128ae104d81922b6045f4",
     "verification/lean-toolchain": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed",
-    "verification/lakefile.toml": "04df0b1086c078f0e9e2a1670a9fac21d3d12e8660dfda35d93e226ee5ad2fb6",
+    "verification/lakefile.toml": "698b01160e7602c4887a8b4a63c9939db193ccbe81410aa9c0766f7fc379a84f",
     "verification/lake-manifest.json": "cde7e038f20bfe8f8afe15c4babe561d38535c9598b94ba73b81b7e48468fc39",
-    "verification/AxiomAudit.lean": "b47792d8794d345208d5cd1438a6fee08b38f9d05fc5f2cced75dc3d7c0db0dd",
+    "verification/AxiomAudit.lean": "793351ebbb69f81a00c8e6b219e93656c230e995d650e6a6b3c107e6a25ba09f",
     "verification/check_formalization.py": "a9127b97811be651e456c12f443431b6390123067f8467790087a4383b35370e"
   }
 }
