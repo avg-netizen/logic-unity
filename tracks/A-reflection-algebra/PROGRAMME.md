@@ -1161,3 +1161,8 @@ exactly, as does the mixed limit before they are copied.
 [A-R352](notes/A-R352.md) checks the numerical supremum
 over bare exits in a successor-free macro grammar and
 the exact supremum for the whole X phase.
+
+[A-R353](notes/A-R353.md) proves the exact numerical
+supremum rule for the packet grammar itself. At the
+last warm pop it skips the entire rank-neutral bare
+X hierarchy and leaves the older head prefix directly.

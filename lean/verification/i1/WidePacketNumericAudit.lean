@@ -1,0 +1,5 @@
+import LogicUnity.CrossRepo.WideFourthBare
+
+#print axioms LogicUnity.CrossRepo.WidePacketMacro.compiled_numeric
+#print axioms LogicUnity.CrossRepo.WidePacketMacro.packet_rank_sup_bare
+#print axioms LogicUnity.CrossRepo.WideFourthBare.seed_rank_iff_bare_reachable

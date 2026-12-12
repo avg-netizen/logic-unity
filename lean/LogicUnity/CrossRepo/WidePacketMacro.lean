@@ -1,6 +1,8 @@
 import LogicUnity.CrossRepo.WidePackedWarmStep
 import LogicUnity.CrossRepo.WideWindowX
-import LogicUnity.CrossRepo.RawMacroLeaves
+import LogicUnity.CrossRepo.RawNumericLeaves
+import LogicUnity.CrossRepo.WideXSup
+import LogicUnity.CrossRepo.WideBareX
 
 /-! Join the literal packet rules into a well-founded macro
 grammar. Its only unsolved leaves are actual older prefixes. -/
@@ -12,6 +14,7 @@ open LogicUnity.CrossRepo.WidePackedChildStep WidePackedX WidePackedWord WidePac
 open LogicUnity.CrossRepo.WidePacketWord WideCoreDeletion WideWarmExit WideWindowX
 open LogicUnity.CrossRepo.WideNormalizationTrace WideXDrain RawMacroLeaves RawOrdinalCover
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
+open LogicUnity.CrossRepo.RawNumericLeaves WideXSup WideBareX
 
 inductive State (k : ℕ) where
   | cold {Q : Pat} {depth : ℕ} (V : ColdWord Q k depth) : State k
@@ -45,18 +48,34 @@ structure Plan {k : ℕ} (s : State k) where
   noNext : ∀ p,bare=some p → ∀ t,¬next t
   atBare : ∀ p,bare=some p → (Ranked s.code ↔ Ranked p)
   atBranch : bare=none → (Ranked s.code ↔ ∀ t,next t→Ranked t.code)
+  valueBare : ∀ p,bare=some p → Ranked s.code → value s.code=value p
+  valueBranch : bare=none → Ranked s.code →
+    value s.code=⨆ t : {t // next t},value t.1.code
 
-def terminal {k : ℕ} (s : State k) (P : Pat) (iffRank : Ranked s.code ↔ Ranked P) : Plan s where
+def terminal {k : ℕ} (s : State k) (P : Pat)
+    (exactRank : ∀ α,HasRankRaw s.code α ↔ HasRankRaw P α) : Plan s where
   bare := some P
   next := fun _=>False
   lower := fun _ f=>f.elim
   noNext := by simp
-  atBare := by intro p e; have := Option.some.inj e; subst p; exact iffRank
+  atBare := by
+    intro p e
+    have := Option.some.inj e
+    subst p
+    exact ⟨fun ⟨a,r⟩=>⟨a,(exactRank a).mp r⟩,fun ⟨a,r⟩=>⟨a,(exactRank a).mpr r⟩⟩
   atBranch := by simp
+  valueBare := by
+    intro p e hr
+    have := Option.some.inj e
+    subst p
+    exact (value_eq ((exactRank _).mp (value_rank hr))).symm
+  valueBranch := by simp
 
 def branch {k : ℕ} (s : State k) {I : Type} (child : I→State k)
     (lower : ∀ i,(child i).budget<s.budget)
-    (rule : Ranked s.code ↔ ∀ i,Ranked (child i).code) : Plan s where
+    (rule : Ranked s.code ↔ ∀ i,Ranked (child i).code)
+    (charge : ∀ f : I→Ordinal.{0},(∀ i,HasRankRaw (child i).code (f i)) →
+      HasRankRaw s.code (⨆ i,f i)) : Plan s where
   bare := none
   next := fun t=>∃ i,child i=t
   lower := by rintro _ ⟨i,rfl⟩; exact lower i
@@ -66,6 +85,17 @@ def branch {k : ℕ} (s : State k) {I : Type} (child : I→State k)
     intro _
     rw [rule]
     exact ⟨fun all _ ⟨i,e⟩=>e ▸ all i,fun all i=>all _ ⟨i,rfl⟩⟩
+  valueBare := by simp
+  valueBranch := by
+    intro _ h
+    have all := rule.mp h
+    rw [value_eq (charge (fun i=>value (child i).code) (fun i=>value_rank (all i)))]
+    apply le_antisymm
+    · exact Ordinal.iSup_le (fun i=>Ordinal.le_iSup
+        (fun t : {t // ∃ i,child i=t}=>value t.1.code) ⟨child i,i,rfl⟩)
+    · apply Ordinal.iSup_le
+      rintro ⟨t,i,rfl⟩
+      exact Ordinal.le_iSup (fun i=>value (child i).code) i
 
 theorem replay_ranked {n : ℕ} {P Q : Pat} (r : Replay n P Q) : Ranked P ↔ Ranked Q :=
   ⟨fun ⟨a,h⟩=>⟨a,r.rank_iff.mp h⟩,fun ⟨a,h⟩=>⟨a,r.rank_iff.mpr h⟩⟩
@@ -87,27 +117,31 @@ theorem limit_ranked {P : Pat} {B : ℕ→Pat} (lim : case P=.limit)
 theorem cold_limit {Q : Pat} {k d : ℕ} (V : ColdWord Q k d) : case Q=.limit :=
   ColdWord.frame_shape V ▸ (ColdWord.frame V).is_limit
 
-theorem cold_bare_ranked {Q : Pat} {k d : ℕ} (V : ColdWord Q k d)
-    (empty : V.packed.word=[]) : Ranked Q ↔ Ranked V.older := by
+theorem cold_bare_value {Q : Pat} {k d : ℕ} (V : ColdWord Q k d)
+    (empty : V.packed.word=[]) (α : Ordinal.{0}) : HasRankRaw Q α ↔ HasRankRaw V.older α := by
   have end_at : V.start=V.owner+1 := by
     have h := V.start_at
     rw [V.packed.empty_word empty,List.length_singleton] at h
     omega
-  constructor
-  · rintro ⟨a,h⟩
-    refine ⟨a,(V.packed.empty_core_rank empty V.owner_at V.base_in_older).mp ?_⟩
-    rwa [←end_at,←V.shape]
-  · rintro ⟨a,h⟩
-    have r := (V.packed.empty_core_rank empty V.owner_at V.base_in_older).mpr h
-    rw [←end_at,←V.shape] at r
-    exact ⟨a,r⟩
+  have eQ := V.shape.trans (congrArg (fun j=>(V.older++V.window)++[nodeRow V.owner j]) end_at)
+  exact (congrArg (fun P=>HasRankRaw P α) eQ).to_iff.trans
+    (V.packed.empty_core_rank empty V.owner_at V.base_in_older)
 
-theorem opened_bare_ranked {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} (S : Opened V)
-    (empty : S.packed.word=[]) : Ranked S.pattern ↔ Ranked S.older := by
+theorem cold_bare_ranked {Q : Pat} {k d : ℕ} (V : ColdWord Q k d)
+    (empty : V.packed.word=[]) : Ranked Q ↔ Ranked V.older :=
+  ⟨fun ⟨a,h⟩=>⟨a,(cold_bare_value V empty a).mp h⟩,fun ⟨a,h⟩=>⟨a,(cold_bare_value V empty a).mpr h⟩⟩
+
+theorem opened_bare_value {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} (S : Opened V)
+    (empty : S.packed.word=[]) (α : Ordinal.{0}) :
+    HasRankRaw S.pattern α ↔ HasRankRaw S.older α := by
   have desc := core_del S.packed.head.read S.packed.head.ordered S.packed.head.older
     S.packed.history.addresses.2 S.packed.before (V.base_in_older.trans S.earlier)
   rw [Opened.pattern,S.packed.empty_word empty]
-  exact replay_ranked (.remove desc (by simpa using Replay.done S.older))
+  exact (Replay.remove desc (by simpa using Replay.done S.older)).rank_iff
+
+theorem opened_bare_ranked {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} (S : Opened V)
+    (empty : S.packed.word=[]) : Ranked S.pattern ↔ Ranked S.older :=
+  ⟨fun ⟨a,h⟩=>⟨a,(opened_bare_value S empty a).mp h⟩,fun ⟨a,h⟩=>⟨a,(opened_bare_value S empty a).mpr h⟩⟩
 
 def repack {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} (S : Opened V)
     (w : List ℕ) (order : w.Pairwise (·≥·)) : Opened V where
@@ -143,20 +177,21 @@ noncomputable def coldPlan {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) :
     Plan (State.cold V) := by
   classical
   by_cases empty : V.packed.word=[]
-  · exact terminal (.cold V) V.older (cold_bare_ranked V empty)
+  · exact terminal (.cold V) V.older (cold_bare_value V empty)
   · have edges (m : ℕ) := ColdWord.outer_E V m
     choose S word step using edges
-    refine branch (.cold V) (fun m=>.opened (S m)) (fun m=>?_ ) ?_
+    refine branch (.cold V) (fun m=>.opened (S m)) (fun m=>?_ ) ?_ ?_
     · change ω*archiveWeight (S m).packed.word+0<ω*archiveWeight V.packed.word+1
       rw [word,add_zero]
       exact Order.lt_succ_iff.mpr le_rfl
     · exact limit_ranked (cold_limit V) step
+    · exact fun f hr=>.lim f (fun m=>(S m).pattern) (cold_limit V) step hr
 
 noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth}
     (even : k=2*r) (S : Opened V) : Plan (State.opened S) := by
   classical
   by_cases empty : S.packed.word=[]
-  · exact terminal (.opened S) S.older (opened_bare_ranked S empty)
+  · exact terminal (.opened S) S.older (opened_bare_value S empty)
   · let last := (snoc_or_empty S.packed.word).resolve_left empty
     let w := Classical.choose last
     let d := Classical.choose (Classical.choose_spec last)
@@ -169,28 +204,35 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
       let T := Classical.choose (Classical.choose_spec popped)
       have info := Classical.choose_spec (Classical.choose_spec popped)
       obtain ⟨read,baseOld,newDepth,ww,low,run,_⟩ := info
-      let targets (i : Σ n : ℕ,Choices (2^(n+1)-1)) : State k :=
-        let F := frameOfWindow T.window read T.older baseOld (2^(i.1+1)-1)
-        let G := xDrain _ F i.2
-        let kept := packDrain _ F T.packing i.2
-        .cold (coldOfFrame G kept)
-      refine branch (.opened S) targets (fun i=>word_budget ?_) ?_
-      · change archiveWeight ((packDrain (2^(i.1+1)-1)
-          (frameOfWindow T.window read T.older baseOld _) T.packing i.2).word)<
-          archiveWeight S.packed.word
-        rw [packDrain_word]
-        exact low
-      · refine (replay_ranked run).trans ?_
-        have hh := mixed_rank_iff_all_cold T.window read T.older baseOld
-        exact hh.trans ⟨fun all i=>all i.1 i.2,fun all n x=>all ⟨n,x⟩⟩
+      by_cases final : w=[]
+      · exact terminal (.opened S) T.window.older (fun α=>
+          run.rank_iff.trans (mixed_bare_rank T.window read T.older baseOld T.packing (ww.trans final) α))
+      · let targets (i : Σ n : ℕ,Choices (2^(n+1)-1)) : State k :=
+          let F := frameOfWindow T.window read T.older baseOld (2^(i.1+1)-1)
+          let G := xDrain _ F i.2
+          let kept := packDrain _ F T.packing i.2
+          .cold (coldOfFrame G kept)
+        refine branch (.opened S) targets (fun i=>word_budget ?_) ?_ ?_
+        · change archiveWeight ((packDrain (2^(i.1+1)-1)
+            (frameOfWindow T.window read T.older baseOld _) T.packing i.2).word)<
+            archiveWeight S.packed.word
+          rw [packDrain_word]
+          exact low
+        · refine (replay_ranked run).trans ?_
+          have hh := mixed_rank_iff_all_cold T.window read T.older baseOld
+          exact hh.trans ⟨fun all i=>all i.1 i.2,fun all n x=>all ⟨n,x⟩⟩
+        · intro f hf
+          exact run.rank_iff.mpr (mixed_sup T.window read T.older baseOld f hf)
     | succ d' =>
       have eq' : S.packed.word=w++[d'+1] := by rw [←hd]; exact eq
       have h := (eq' ▸ S.packed.ordered : (w++[d'+1]).Pairwise (·≥·))
       let child (m : ℕ) := repack S (w++List.replicate (2^(m+1)) d') (repeat_order w d' _ h)
       have move (m : ℕ) := S.child_E w d' m eq'
-      refine branch (.opened S) (fun m=>.opened (child m)) (fun m=>word_budget (move m).2.2) ?_
-      exact limit_ranked (P:=S.pattern) (B:=fun m=>(child m).pattern) (move 0).1 (fun m=>by
-        simpa only [child,repack,Opened.pattern,List.append_assoc] using (move m).2.1)
+      have e (m : ℕ) : E S.pattern (m+1)=some (child m).pattern := by
+        simpa only [child,repack,Opened.pattern,List.append_assoc] using (move m).2.1
+      refine branch (.opened S) (fun m=>.opened (child m)) (fun m=>word_budget (move m).2.2) ?_ ?_
+      · exact limit_ranked (move 0).1 e
+      · exact fun f hr=>.lim f (fun m=>(child m).pattern) (move 0).1 e hr
 
 noncomputable def plan {k r : ℕ} (even : k=2*r) (s : State k) : Plan s :=
   match s with
@@ -207,6 +249,15 @@ noncomputable def compiled {k r : ℕ} (even : k=2*r) : RawMacroLeaves.Grammar (
   atExit := fun {s p}=>(plan even s).atBare p
   atBranch := fun {s}=>(plan even s).atBranch
 
+theorem compiled_numeric {k r : ℕ} (even : k=2*r) : Numeric (compiled even) where
+  atExit := fun {s p}=>(plan even s).valueBare p
+  atBranch := fun {s}=>(plan even s).valueBranch
+
+theorem packet_rank_sup_bare {k r : ℕ} (even : k=2*r) (s : State k) {α : Ordinal.{0}}
+    (rank : HasRankRaw s.code α) :
+    α=⨆ P : Leaves (compiled even) s,value P.1 :=
+  (compiled_numeric even).raw_rank_eq_sup_leaves rank
+
 theorem packet_rank_iff_bare {k r : ℕ} (even : k=2*r) (s : State k) :
     Ranked s.code ↔ ∀ t P,Relation.ReflTransGen (compiled even).next t s →
       (compiled even).exit t=some P → Ranked P :=
@@ -215,3 +266,4 @@ theorem packet_rank_iff_bare {k r : ℕ} (even : k=2*r) (s : State k) :
 end LogicUnity.CrossRepo.WidePacketMacro
 
 #print axioms LogicUnity.CrossRepo.WidePacketMacro.packet_rank_iff_bare
+#print axioms LogicUnity.CrossRepo.WidePacketMacro.packet_rank_sup_bare
