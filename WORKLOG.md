@@ -2302,3 +2302,50 @@ contents apart from mode changes. The existing two unused-variable
 warnings in the typed audit remain.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed 91 tests and two subtests.
+
+### 2026-12-12 · X0027 · I-1 · Protected witnesses and terminal reset separation
+
+Continued from `ca07b85a352cc7ad6fd93720f67e88b7825317fa`, the head of
+`work/unity-transfer-20261211`. It contains the other four work-branch
+heads. Main has the later archival snapshot `7393e452`, including older
+Opus A12/A13 lane work; those additions are not dependencies of this round.
+
+[A-R265](tracks/A-reflection-algebra/notes/A-R265.md) proves that finite
+future spectra yield coherent ordinal labels and window ranks. N61
+finite minimal antichains supply the finite spectra when each source
+coordinate keeps a signed minimal witness. A uniform bound on witness
+size along that coordinate's orbit also suffices. The generic results
+are kernel checked. The canonical-atlas application is given as a hand
+proof from existing atlas lemmas; it does not make minimality decidable.
+
+[A-R266](tracks/A-reflection-algebra/notes/A-R266.md) mixes inclusion and
+dilation on the same signed minimal natural charts. Every positive valid
+cut has a rank exactly when dilation eventually ceases; its exact rank
+is the final scaled natural index. Every finite observed prefix has both
+ranked and unranked continuations, and ranked continuations have no finite
+upper bound across all future dilation budgets. This is an obstruction
+to finite observations, not to finite proofs about a complete supplier.
+
+[A-R267](tracks/A-reflection-algebra/notes/A-R267.md) proves that the
+terminal owner of a full reset has no active reference in the interval
+of width active-span plus three immediately below it. Neither seven-row
+mode can be a terminal target, so all four resumptions are impossible
+and two complete resets cannot compose. A terminal three-row cap must
+separate its two owners by at least seven addresses. Terminal anchor
+ranks, BO rank existence, an effective supplier and a literal L(1)
+realization remain open.
+
+Validation used Lean `4.32.0-rc1` and the pinned mathlib revision. The three
+new modules and their complete 584-module local import closure built.
+The focused `lean/verification/i1/AxiomAudit.lean` checked 6,832 imported
+Unity theorems with only `propext`, `Classical.choice` and `Quot.sound`.
+It requires all 41 new public theorem names plus the newly public
+`scale_exact` theorem. All 208 Lineages overlay files matched their
+pinned byte counts and hashes; all nine public dependency revisions
+and tracked files matched their pins. The full transfer audit registers
+the same new interfaces but its unrelated targets were not rebuilt.
+
+`python3 -m pytest -q tests/test_window_delay.py` passed its one regression,
+covering 9,088 finite cut ranks over all 128 seven-choice schedules.
+A negative control inserting a proof gap was rejected with `sorryAx`.
+The focused receipt is [i1-frontier.json](lean/verification/results/i1-frontier.json).

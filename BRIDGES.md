@@ -1060,3 +1060,26 @@ Qi copies with constant rank increments. The BO resets of
 [A-R264](tracks/A-reflection-algebra/notes/A-R264.md) retain the
 old archive while changing the active owner. Relating these moving
 addresses to the finite reflection maps is still open.
+
+### X0027 · I-1 · Minimal finite witnesses and coherent ranks
+
+[A-R265](tracks/A-reflection-algebra/notes/A-R265.md) uses N61 finite
+minimal antichains to give a sufficient preservation condition for the
+window machine. Every old coordinate has a finite future spectrum when
+its signed minimal witness is preserved. The least recurrent values
+form strictly increasing labels compatible with all placements, which
+the existing five-clause rank theorem turns into rank existence. A
+uniform witness-size bound along each individual orbit is also enough.
+The semantic witnesses still need a syntactic certification mechanism.
+
+[A-R266](tracks/A-reflection-algebra/notes/A-R266.md) shows that signed
+table observations alone cannot supply that mechanism uniformly, even
+after any prescribed finite observation period. Every positive valid
+cut has a rank exactly when the clock's dilations cease; all such
+ranks are finite.
+
+[A-R267](tracks/A-reflection-algebra/notes/A-R267.md) separates the
+source and terminal grammars of a complete BO reset. The preserved
+archive remains available, but a further operation comparison must
+handle terminal owners with a gap of at least active-span plus three.
+There is no nontrivial iteration of the existing seven-row Reset relation.

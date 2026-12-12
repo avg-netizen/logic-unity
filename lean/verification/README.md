@@ -1,8 +1,40 @@
 # Verification of the structural proof additions
 
+## Focused I-1 continuation at X0027
+
+A-R265 through A-R267 add finite-spectrum labels, protected minimal
+witnesses, delayed dilation and separation of terminal BO resets from
+seven-row sources. After preparing the same pinned Lineages overlay,
+run from this verification directory:
+
+```sh
+lake build LogicUnity.CrossRepo.WindowFiniteSpectrum LogicUnity.CrossRepo.WindowDelay LogicUnity.Lanes.AstraA6.ResetSeparation
+lake env lean i1/AxiomAudit.lean
+```
+
+The focused audit checks typed interfaces, requires all 41 newly added
+public theorem names and the newly public `scale_exact` theorem, and
+audits every imported LogicUnity theorem transitively. Only `propext`,
+`Classical.choice` and `Quot.sound` are permitted. The focused
+[receipt](results/i1-frontier.json) records its complete local source
+closure and exact compiler/dependency pins. It supplements the previous
+X0026 full-transfer receipt below; it does not claim that unrelated
+transfer targets were rebuilt in this continuation.
+
+The canonical-atlas application in A-R265 is also explained by a hand
+proof from existing `mem_pool` and coordinate-preservation lemmas. The
+new kernel-checked declarations are the generic finite-spectrum,
+minimal-witness and bounded-witness implications. Signed minimality
+remains semantic and no effective supplier is claimed.
+
+From the Unity root, `python3 -m pytest -q tests/test_window_delay.py`
+checks 9,088 finite cut ranks over all 128 seven-choice clocks followed
+by inclusion. The infinite-tail and finite-prefix statements are Lean
+theorems, not conclusions from that finite regression.
+
 ## Transfer profile
 
-For A-R212 through A-R264 and C-R84 through C-R96, prepare the optional overlay from a
+For A-R212 through A-R267 and C-R84 through C-R96, prepare the optional overlay from a
 Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
 
 ```sh

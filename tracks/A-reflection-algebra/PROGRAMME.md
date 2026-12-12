@@ -620,3 +620,28 @@ transitions can occur between consecutive bounded seven-row
 sources, and whether actual BO requests reach them. If translations
 of the active rows lose the controlling data, use the frozen
 history. The BO rank problem remains open.
+
+### X0027 · Preserve minimal witnesses and enlarge the reset target grammar
+
+[A-R265](notes/A-R265.md) derives coherent ordinal labels from finite
+future coordinate spectra. Preservation of finite signed minimal
+subcharts, or a bound on witness size along each old slot's orbit,
+supplies this condition. The next supplier should certify that invariant
+from finite syntax. The semantic minimality test itself is not yet an
+effective procedure. Canonical windows retain their old witnesses, and
+their existing exact long-partner and Howard ranks remain the calibration.
+
+[A-R266](notes/A-R266.md) proves that no finite observed prefix can
+decide rank existence uniformly in the inclusion/dilation clock family.
+Finite proofs of an invariant for every future move remain possible.
+This directs the search toward a structural supplier certificate,
+not a longer finite census of signed embeddings.
+
+[A-R267](notes/A-R267.md) resolves all four resumption cases negatively.
+Every terminal reset has an owner gap of width active-span plus three,
+so it cannot be a seven-row source and two resets cannot compose.
+If a terminal target is a three-row cap, its two owners are separated
+by at least seven addresses. Determine whether such caps occur and
+develop a rank reduction for the actual separated terminal grammar.
+The surviving anchor obligations, a literal Qi realization of L(1),
+and the effective reflection supplier remain open.

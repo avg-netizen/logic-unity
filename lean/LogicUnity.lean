@@ -453,3 +453,6 @@ import LogicUnity.CrossRepo.WindowDilation
 import LogicUnity.CrossRepo.WindowReplay
 import LogicUnity.Lanes.AstraA6.OwnerReset
 import LogicUnity.Lanes.AstraA6.ResetControl
+import LogicUnity.CrossRepo.WindowFiniteSpectrum
+import LogicUnity.CrossRepo.WindowDelay
+import LogicUnity.Lanes.AstraA6.ResetSeparation

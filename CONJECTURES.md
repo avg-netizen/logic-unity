@@ -2386,3 +2386,35 @@ target is itself a bounded seven-row source? A same-mode return
 or two opposed directions would rule out every translation-invariant
 score of the active suffix on that domain. The archived prefix
 offers additional data for a measure.
+
+### X0027 · I-1 · Protected witnesses and separated terminal owners
+
+**RESOLVED (all four resumption modes impossible).**
+[A-R267](tracks/A-reflection-algebra/notes/A-R267.md) proves that a
+terminal complete reset cannot be any seven-row source. Two resets
+cannot compose, and the active-suffix orientation criterion of A-R264
+is vacuous on this relation. Rank existence for the terminal anchor
+continuations, and therefore BO rank existence, remains open.
+
+**QUESTION (finite certificates for preservation of minimal witnesses).**
+[A-R265](tracks/A-reflection-algebra/notes/A-R265.md) proves that
+preserving each finite signed minimal witness, or bounding witness
+size along every old coordinate's orbit, supplies the missing
+well-foundedness. Can a finite syntactic supplier guarantee this
+invariant while retaining the L(1) and Howard calibrations, and can
+one complete expansion/completion be compiled into literal Qi rows?
+Minimality of ordinal realizations has not become a decidable test.
+
+**CONSTRAINT (finite observations do not decide the supplier).**
+[A-R266](tracks/A-reflection-algebra/notes/A-R266.md) gives ranked
+and unranked continuations of every observed finite prefix in the
+dyadic inclusion/dilation family, with no finite bound on ranks of
+ranked continuations. This is a finite-observation obstruction, not
+an impossibility theorem for finite proofs about a supplier's code.
+
+**QUESTION (the next terminal grammar).**
+Every active reference below a terminal reset owner is at least
+active-span plus four addresses behind it. A three-row cap must
+separate its two owners by at least seven addresses. Which such
+terminal caps occur from actual SevenRequest sources, and what
+archive-dependent reduction ranks their anchor continuations?

@@ -153,6 +153,9 @@ import LogicUnity.CrossRepo.WindowDilation
 import LogicUnity.CrossRepo.WindowReplay
 import LogicUnity.Lanes.AstraA6.OwnerReset
 import LogicUnity.Lanes.AstraA6.ResetControl
+import LogicUnity.CrossRepo.WindowFiniteSpectrum
+import LogicUnity.CrossRepo.WindowDelay
+import LogicUnity.Lanes.AstraA6.ResetSeparation
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -1197,12 +1200,114 @@ example (d n : ℕ) :
     ∃ high : Bool, ∀ x y, Resumes d n x y → x = high ∧ y = !high :=
   score_iff_orientation d n
 
+section I1Continuation
+
+open Ordinal OriginalProblems.Patterns Proofs.N61
+open LogicUnity.CrossRepo.Window LogicUnity.CrossRepo.Window.Machine
+open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6
+open LogicUnity.Lanes.AstraA6 BlockAmplification FossilPacketMode EscapeSite
+
+private abbrev I1AuditOrdinal := Ordinal.{0}
+
+example {D : Machine} {size : ℕ → ℕ} {R : Rows}
+    (C : D.Coherent size) (value : ℕ → ℕ → I1AuditOrdinal)
+    (order : ∀ n i j, j < size n → i < j → value n i < value n j)
+    (witness : D.PreservesMinimalWitnesses size value R) : D.Ranked size :=
+  protected_minima_ranked C value order witness
+
+example {D : Machine} {size : ℕ → ℕ} {R : Rows}
+    (C : D.Coherent size) (value : ℕ → ℕ → I1AuditOrdinal)
+    (order : ∀ n i j, j < size n → i < j → value n i < value n j)
+    (bounded : ∀ n i, i < size n → ∃ b, ∀ k,
+      value (n+k) (D.lift n i k) ∈ pool R b) : D.Ranked size :=
+  bounded_witness_ranked C value order bounded
+
+example (c : Clock) (n i : ℕ) (positive : 0 < i) (valid : i < dyadicSize n) :
+    (∃ a, c.machine.Rank (.cut n i) a) ↔ c.Settles :=
+  c.rank_iff_settles n i positive valid
+
+example (c : Clock) (t k i : ℕ) (valid : i < dyadicSize t) :
+    ((c.restarted t).stopped (t+k)).machine.Rank (.cut t i) ((2^k*i : ℕ) : I1AuditOrdinal) :=
+  c.finite_continuation_rank t k i valid
+
+example (c : Clock) (t : ℕ) :
+    (∀ n i m, n+m ≤ t →
+      (c.stopped t).machine.lift n i m = c.machine.lift n i m ∧
+      (c.restarted t).machine.lift n i m = c.machine.lift n i m) ∧
+    (c.stopped t).machine.Ranked dyadicSize ∧
+    ¬ (c.restarted t).machine.Ranked dyadicSize :=
+  c.finite_prefix_separation t
+
+example {d n : ℕ} {s t : EscapeSite d n} (h : Reset t s) {a : ℕ}
+    (lo : t.h - (t.v-t.h+3) ≤ a) (hi : a < t.h) :
+    ∀ r ∈ t.activeRows, a ∉ r.1 := h.owner_gap lo hi
+
+example (d n : ℕ) (x y : Bool) : ¬ Resumes d n x y :=
+  not_resumes d n x y
+
+example {d n : ℕ} {s t : EscapeSite d n} (h : Reset t s) :
+    ∀ u, ¬ Reset u t := fun _ => h.no_next
+
+example {d n : ℕ} {g : FossilPacketMode} {s v : EscapeSite d n}
+    (h : Reset (g.cap v) s) : v.h+7 ≤ v.v := h.cap_gap
+
+example :
+    (∃ a, HasRankRaw Named.bo a) ↔
+      ∀ {d n : ℕ} {five : Bool} (u t : EscapeSite d n), SevenRequest five u →
+        EndReset t (u.seven five) → anchors.Ranked t :=
+  bo_rank_iff_outside_resets
+
+end I1Continuation
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let mut required := #[
+    `LogicUnity.CrossRepo.Window.Machine.scale_exact,
+    `LogicUnity.CrossRepo.Window.Machine.finite_range_recurrent,
+    `LogicUnity.CrossRepo.Window.Machine.finite_range_tailMinimum,
+    `LogicUnity.CrossRepo.Window.Machine.TailMinimum.unique,
+    `LogicUnity.CrossRepo.Window.Machine.TailMinimum.shift,
+    `LogicUnity.CrossRepo.Window.Machine.TailMinimum.lt,
+    `LogicUnity.CrossRepo.Window.Machine.finite_spectrum_labels,
+    `LogicUnity.CrossRepo.Window.Machine.finite_spectrum_ranked,
+    `LogicUnity.CrossRepo.Window.Machine.minimal_coordinate_spectrum,
+    `LogicUnity.CrossRepo.Window.Machine.minimal_witness_ranked,
+    `LogicUnity.CrossRepo.Window.Machine.protected_minima_ranked,
+    `LogicUnity.CrossRepo.Window.Machine.bounded_witness_ranked,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.coherent,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.exact,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.rank_after,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.finite_rank,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.no_rank_of_growth,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.rank_iff_settles,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.rank_finite,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.rank_lt_omega,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.stopped_ranked,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.finite_continuation_rank,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.restarted_no_rank,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.prefix_agree,
+    `LogicUnity.CrossRepo.Window.Machine.Clock.finite_prefix_separation,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.ActiveShift.omits,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.terminal_packet_direct,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketEnd.owner_gap,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.owner_gap,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.four_owner_gap,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.active_reference,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.cap_previous_owner,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.cap_gap,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.seven_previous_owner,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.not_seven,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.outside,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.no_next,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.reset_wf,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.not_resumes,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.endReset_iff_reset,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.rank_iff_outside_resets,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iff_outside_resets,
     `LogicUnity.CrossRepo.SmallPointer.rank_repeated_suffix,
     `LogicUnity.CrossRepo.SmallPointer.repeated_rank_below_long,
     `LogicUnity.CrossRepo.SmallPointer.rank_sibling_pointer,

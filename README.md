@@ -2,6 +2,25 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Protected witnesses and terminal BO resets · 2026-12-12
+
+[Preserving finite signed minimal witnesses](tracks/A-reflection-algebra/notes/A-R265.md)
+supplies ranks for coherent finite windows. Each old coordinate then has
+only finitely many possible future values; recurrent minima give compatible
+ordinal labels. A bound on minimal-witness size along each orbit also suffices.
+Minimality remains semantic, so an effective supplier is still needed.
+
+[Delayed dilations](tracks/A-reflection-algebra/notes/A-R266.md) preserve
+every signed test on the same minimal natural charts. A positive cut has
+a rank exactly when the dilation clock eventually stops. Every finite
+observed prefix has both ranked and unranked continuations in this family.
+
+[A terminal BO reset](tracks/A-reflection-algebra/notes/A-R267.md) omits
+an interval immediately below its active owner. Both seven-row source
+modes require a reference in that interval, so no two full resets compose.
+The remaining terminal anchor ranks and a literal Qi witness for L(1)
+are open.
+
 ## I-1 · Big Veblen in an extended grammar and the BO reset · 2026-12-11
 
 [Finite queries in an extended row grammar](tracks/A-reflection-algebra/notes/A-R262.md)

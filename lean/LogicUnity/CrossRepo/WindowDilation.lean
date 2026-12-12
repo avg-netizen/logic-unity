@@ -59,7 +59,8 @@ private theorem row_one_nat (hR : presents (· ≤ 1) true R) (a b : ℕ) :
     (natCast_lt_omega0 b).le.trans (right_le_opow _ one_lt_omega0)
   rw [additive_rows_diagonal_at_omegaPower hR le_rfl Nat.one_pos le_rfl hb, Nat.cast_inj]
 
-private theorem scale_exact (hR : presents (· ≤ 1) true R) (n r : ℕ) (hr : 0 < r) :
+/-- Every positive natural dilation preserves the complete signed natural chart. -/
+theorem scale_exact (hR : presents (· ≤ 1) true R) (n r : ℕ) (hr : 0 < r) :
     signedDiagram R 1 true (dyadicChart n) =
     signedDiagram R 1 true (fun i : Fin (dyadicSize n) => ((r * i.val : ℕ) : O)) := by
   apply signedDiagram_exact.mpr
