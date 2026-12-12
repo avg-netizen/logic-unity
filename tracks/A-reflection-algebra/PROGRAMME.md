@@ -792,3 +792,9 @@ independent top type are preserved at each step. Each altered
 API is genuine below its top and cannot extend one arity higher.
 This settles R10's counterexample direction under the stated
 hypothesis, not the literal ordinal-notation problem.
+
+[A-R286](notes/A-R286.md) shows that even preserving **every
+top-arity functional graph** does not repair the finite-arity
+API. At each finite arity it constructs two distinct independent
+types with the same proper marginals, under the same local
+filter extension hypothesis.
