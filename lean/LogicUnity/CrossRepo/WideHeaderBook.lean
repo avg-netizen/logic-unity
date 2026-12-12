@@ -57,9 +57,11 @@ structure Provenance {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) where
   tag : Tag
   book : Book r tag (baseTag B)
   kept : book.kept T.chart.older
+  entryPrefix : Pat
+  entryKept : entryPrefix<+:T.chart.older
 
 def Provenance.initial {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) : Provenance B :=
-  ⟨baseTag B,.root,trivial⟩
+  ⟨baseTag B,.root,trivial,T.chart.older,List.prefix_rfl⟩
 
 theorem Provenance.stop_before {r : ℕ} {T : Tile (2*r)} {B : HeaderBase T} (h : Provenance B) :
     h.tag.stop<T.chart.u :=

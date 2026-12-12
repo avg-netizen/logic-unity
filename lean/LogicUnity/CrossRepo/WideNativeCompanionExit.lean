@@ -52,6 +52,7 @@ structure Launch {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) (m : ℕ) where
   openAt : E T.chart.pattern (m+1)=some opened
   replay : Replay count opened state.code
   retained : T.chart.older<+:state.retained
+  entry : state.entryPrefix=T.chart.older
 
 theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
     Nonempty (Launch B m) := by
@@ -88,8 +89,10 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
     words := q
     oldU := T.chart.u
     oldV := T.chart.v
+    entryPrefix := T.chart.older
+    entryKept := back
     tileOrigin := by
-      change TileOrigin r (P++[_]).dropLast a q T.chart.u T.chart.v (baseTag B).stop
+      change TileOrigin r (P++[_]).dropLast a q T.chart.u T.chart.v (baseTag B) T.chart.older
       rw [List.dropLast_concat]
       have positive : 0<q := by
         unfold q Chart.extra
@@ -103,7 +106,7 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
       rw [List.dropLast_concat]
   }
   obtain ⟨fin,_⟩ := WideBareWarmRead.return_limit T.stamp q e P a c early late st len ac keep
-  refine ⟨⟨.active X,A,7*r+1+(T.stamp.d+3),openAt,?_,back⟩⟩
+  refine ⟨⟨.active X,A,7*r+1+(T.stamp.d+3),openAt,?_,back,rfl⟩⟩
   change Replay _ _ ((returned T P a c st len ac old above).pattern q)
   rw [returned_pattern]
   exact run.append fin
@@ -146,15 +149,28 @@ theorem warmLeaf_native_numeric (i : AllWarm) {α : Ordinal.{0}} :
   rw [←eq]
   exact launch_rank_numeric (leafBase i)
 
-theorem launch_leaf_kept {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) (m : ℕ)
+theorem launch_leaf_entry {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) (m : ℕ)
     (l : Leaves (grammar r (baseTag B)) (launch B m).state) :
     ∃ D : CallData (Book.root : Book r (baseTag B) (baseTag B)),
-      l.1=(packed D).pattern ∧ T.chart.older<+:D.prefixRows := by
+      l.1=(packed D).pattern ∧ T.chart.older<+:D.prefixRows ∧ D.entryPrefix=T.chart.older := by
   obtain ⟨S,path,ex⟩ := l.2
   obtain ⟨D,shape⟩ := terminal_cert ex
   have h := path_keeps path
   rw [D.retained] at h
-  exact ⟨D.caller,shape,(launch B m).retained.trans h⟩
+  have stepped := path_entry path
+  have keepEntry := stepped.trans (launch B m).entry
+  have fixed : D.caller.entryPrefix=T.chart.older := by
+    -- Terminal plans identify a calling state, not an arbitrary equivalent code.
+    have term := D.entry
+    exact term.symm.trans keepEntry
+  exact ⟨D.caller,shape,(launch B m).retained.trans h,fixed⟩
+
+theorem launch_leaf_kept {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) (m : ℕ)
+    (l : Leaves (grammar r (baseTag B)) (launch B m).state) :
+    ∃ D : CallData (Book.root : Book r (baseTag B) (baseTag B)),
+      l.1=(packed D).pattern ∧ T.chart.older<+:D.prefixRows := by
+  obtain ⟨D,shape,keep,_⟩ := launch_leaf_entry B m l
+  exact ⟨D,shape,keep⟩
 
 theorem retained_native {P : Pat} {C : WideReadChart.Chart P}
     {N : Native C.source C.u C.v C.parent} {a : Args} (R : Returned C N a) (m : ℕ)
@@ -166,6 +182,17 @@ theorem retained_native {P : Pat} {C : WideReadChart.Chart P}
     rw [evenInitial_older]
     exact List.prefix_append ..
   exact ⟨D,eq,pr.trans kept⟩
+
+theorem retained_native_entry {P : Pat} {C : WideReadChart.Chart P}
+    {N : Native C.source C.u C.v C.parent} {a : Args} (R : Returned C N a) (m : ℕ)
+    (l : Leaves (grammar (N.index/2) (baseTag (actualBase R))) (launch (actualBase R) m).state) :
+    ∃ D : CallData (Book.root : Book (N.index/2) (baseTag (actualBase R)) (baseTag (actualBase R))),
+      l.1=(packed D).pattern ∧ R.prefixRows<+:D.prefixRows ∧ D.entryPrefix=(evenInitial R).chart.older := by
+  obtain ⟨D,eq,kept,entry⟩ := launch_leaf_entry (actualBase R) m l
+  have pr : R.prefixRows<+:(evenInitial R).chart.older := by
+    rw [evenInitial_older]
+    exact List.prefix_append ..
+  exact ⟨D,eq,pr.trans kept,entry⟩
 
 theorem seed_native_companion_numeric {α : Ordinal.{0}} :
     HasRankRaw LogicUnity.CrossRepo.WideCompletionWord.seed α ↔

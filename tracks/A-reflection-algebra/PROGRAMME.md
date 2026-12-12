@@ -1482,3 +1482,8 @@ one-word frozen band is a single exact rank continuation.
 alternative at a copied late bottom cannot occur in the
 actual family. It also checks a decoder from a retained
 native root source to its original carrier word.
+
+[A-R609–614](notes/A-R614.md) carries the actual native
+source to the reentered root. Its original payload is empty,
+so the seed rank reduces to literal reentered empty carriers.
+The required strict descent within that class is still open.

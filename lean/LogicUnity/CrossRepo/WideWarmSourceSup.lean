@@ -1,9 +1,12 @@
+import LogicUnity.CrossRepo.WideNativeRootSource
 import LogicUnity.CrossRepo.WideWarmSourceBound
 
 /-! The exact rank, when defined, is the supremum of
 the literal reachable bare warm-source ranks. No term
 for the auxiliary recall budget appears in this formula. -/
 namespace LogicUnity.CrossRepo.WideWarmSourceSup
+
+open LogicUnity.CrossRepo.WideNativeRootSource
 
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.CrossRepo.WideEarlyBodyOrigin
@@ -21,7 +24,7 @@ structure WarmBareLeaf where
   adj : carrier.port=carrier.v+1
   blank : carrier.word=[]
   trace : LeadTrace carrier.before carrier.s carrier.t carrier.p h
-  source : IndexedSource r carrier.before carrier.u carrier.v carrier.p
+  source : CertifiedSource r carrier.before carrier.u carrier.v carrier.p carrier.word
   reached : Reaches i.2.2.1 carrier.pattern
   body : Body h carrier.depth
   printed : Printed body carrier

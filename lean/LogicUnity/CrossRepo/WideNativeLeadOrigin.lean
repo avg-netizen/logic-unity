@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.WideNativeRootSource
 import LogicUnity.CrossRepo.WideNativeEmptyDescent
 
 /-! The general carrier interface allows arbitrary older
@@ -5,6 +6,8 @@ stems. The gates reached by the wide seed are stricter:
 their stem is the literal companion row of an actual
 head history, so the empty-lead peel applies. -/
 namespace LogicUnity.CrossRepo.WideNativeLeadOrigin
+
+open LogicUnity.CrossRepo.WideNativeRootSource
 
 open LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
@@ -75,9 +78,9 @@ theorem leaf_has_ancestry_source {P : Pat} {C : Chart P} {N : Native C.source C.
     {i : Args} (R : Returned C N i) (m : ℕ)
     (l : Leaves (grammar (N.index/2) (baseTag (actualBase R))) (launch (actualBase R) m).state) :
     ∃ K : Carrier N.index,K.port=K.v+1 ∧ LeadTrace K.before K.s K.t K.p C.depth ∧
-      WideEarlyBodyOrigin.IndexedSource (N.index/2) K.before K.u K.v K.p ∧
+      CertifiedSource (N.index/2) K.before K.u K.v K.p K.word ∧
       ∃ k,Replay k l.1 K.pattern := by
-  obtain ⟨D,eq,kept⟩ := retained_native R m l
+  obtain ⟨D,eq,kept,entry⟩ := retained_native_entry R m l
   obtain ⟨S⟩ := source_exists C N i R kept
   have baseQ := (returned_base R).trans kept
   have late : C.site+2<D.a := by
@@ -100,8 +103,12 @@ theorem leaf_has_ancestry_source {P : Pat} {C : Chart P} {N : Native C.source C.
     have cap := (cold C N i.1 i.2.1 i.2.2).owner_lo
     have head := C.siteAbove
     omega
+  let rootSrc := Source.initial R
+  have keepRoot : rootSrc.prefix<+:D.entryPrefix := by
+    rw [entry,evenInitial_older]
+    exact List.prefix_append ..
   exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),
-    ⟨D.origin,D.early,⟨D.oldU,D.oldV,_,D.tileOrigin,D.oldRow,bound⟩⟩,_,h.1⟩
+    ⟨D.origin,D.early,⟨D.oldU,D.oldV,_,D.entryPrefix,D.tileOrigin,D.oldRow,bound,rootSrc,rfl,keepRoot⟩⟩,_,h.1⟩
 
 theorem leaf_has_ancestry {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent}
     {i : Args} (R : Returned C N i) (m : ℕ)

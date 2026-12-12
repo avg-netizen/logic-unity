@@ -1,4 +1,5 @@
-import LogicUnity.CrossRepo.WideActualHeaderRoot
+import LogicUnity.CrossRepo.WideNativeRootSource
+import LogicUnity.CrossRepo.WideCallerBookFan
 import LogicUnity.CrossRepo.WideNativeLeadOrigin
 import LogicUnity.CrossRepo.WideNativePortTailReplay
 
@@ -22,19 +23,7 @@ open LogicUnity.CrossRepo.WideHeaderTicket WideCallerBookFan
 open LogicUnity.CrossRepo.WideHeaderRequest (hook)
 open LogicUnity.CrossRepo.WideNormalizationTrace
 
-inductive Source : ℕ→Tag→Type
-  | initial {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent} {i : Args}
-      (R : Returned C N i) : Source (N.index/2) (baseTag (actualBase R))
-  | carrier {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ}
-      (W : Landing C z) (adj : C.port=C.v+1) : Source r (baseTag (header W adj))
-
-def Source.prefix {r : ℕ} {tag : Tag} : Source r tag→Pat
-  | .initial R => R.prefixRows
-  | .carrier W _ => W.chart.older
-
-def Source.word {r : ℕ} {tag : Tag} : Source r tag→List ℕ
-  | @initial _ C N i _ => (actualTape C N i).tape
-  | @carrier _ _ z _ _ => z
+open LogicUnity.CrossRepo.WideNativeRootSource
 
 theorem carrier_cast {n m : ℕ} (e : n=m) (C : Carrier n) :
     let D := (e ▸ C : Carrier m)

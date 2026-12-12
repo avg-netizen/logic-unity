@@ -28,6 +28,10 @@ def State.retained {r : ℕ} {root : Tag} : State r root→Pat
   | .active X => X.base.beforeCompanion
   | .calling X => X.data.prefixRows
 
+def State.entryPrefix {r : ℕ} {root : Tag} : State r root→Pat
+  | .active X => X.entryPrefix
+  | .calling X => X.data.entryPrefix
+
 noncomputable def State.budget {r : ℕ} {root : Tag} (S : State r root) : Ordinal.{0} :=
   stack S.jobs
 
@@ -36,6 +40,7 @@ structure Fan {r : ℕ} {root : Tag} (S : State r root) where
   child : I→State r root
   smaller : ∀ i,Step (child i).jobs S.jobs
   kept : ∀ i,S.retained<+:(child i).retained
+  entry : ∀ i,(child i).entryPrefix=S.entryPrefix
   exactRank : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔
     ∃ f : I→Ordinal.{0},(∀ i,HasRankRaw (child i).code (f i)) ∧ α=⨆ i,f i
   actual : ∀ i,Reaches S.code (child i).code
@@ -44,15 +49,18 @@ structure Terminal {r : ℕ} {root : Tag} (S : State r root) where
   caller : CallData (Book.root : Book r root root)
   same : S.code=(packed caller).pattern
   retained : S.retained=caller.prefixRows
+  entry : S.entryPrefix=caller.entryPrefix
 
 def single {r : ℕ} {root : Tag} {S T : State r root}
     (less : Step T.jobs S.jobs) (kept : S.retained<+:T.retained)
+    (entry : T.entryPrefix=S.entryPrefix)
     (rank : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔ HasRankRaw T.code α)
     (raw : Reaches S.code T.code) : Fan S where
   I := PUnit
   child := fun _=>T
   smaller := fun _=>less
   kept := fun _=>kept
+  entry := fun _=>entry
   actual := fun _=>raw
   exactRank := by
     intro α
@@ -75,10 +83,10 @@ noncomputable def activePlan {r : ℕ} {root : Tag} (X : Active r root) : Fan (.
   | zero =>
     exact single (S:=.active X) (T:=.calling (X.caller h))
       (by change Step X.book.jobs (.active X.words::X.book.jobs); rw [h]; exact .atom _)
-      List.prefix_rfl (fun _=>X.zero_call h) (zero_reaches X h)
+      List.prefix_rfl rfl (fun _=>X.zero_call h) (zero_reaches X h)
   | succ q =>
     let pickChild (m : ℕ) : State r root := .active (spawn X q m (pick X.tile q m))
-    refine ⟨ℕ,pickChild,fun m=>spawn_budget X q m h _,fun m=>spawn_keep X q m _,?_,?_⟩
+    refine ⟨ℕ,pickChild,fun m=>spawn_budget X q m h _,fun m=>spawn_keep X q m _,fun _=>rfl,?_,?_⟩
     · intro α
       have cl : case X.pattern=.limit := X.tile.is_limit X.words
       exact limit_rank_iff_replay cl (fun m=>spawn_open X q m h (pick X.tile q m))
@@ -91,14 +99,14 @@ noncomputable def activePlan {r : ℕ} {root : Tag} (X : Active r root) : Fan (.
 noncomputable def callPlan {r : ℕ} {root tag : Tag} (D : Book r root tag) (F : CallData D) :
     Fan (State.calling (packed F)) ⊕ Terminal (State.calling (packed F)) := by
   cases D with
-  | root => exact .inr ⟨F,rfl,rfl⟩
+  | root => exact .inr ⟨F,rfl,rfl,rfl⟩
   | link T B q t rest =>
     cases t with
     | zero =>
-      exact .inl (single (S:=.calling (packed F)) (T:=.calling (pop F)) (pop_budget F) List.prefix_rfl (fun _=>(pop_replay F).rank_iff) (replay_reaches (pop_replay F)))
+      exact .inl (single (S:=.calling (packed F)) (T:=.calling (pop F)) (pop_budget F) List.prefix_rfl rfl (fun _=>(pop_replay F).rank_iff) (replay_reaches (pop_replay F)))
     | succ t =>
       let U := Classical.choice (answer F)
-      exact .inl (single (S:=.calling (packed F)) (T:=.active U.active) U.smaller U.retained (fun _=>U.replay.rank_iff) (replay_reaches U.replay))
+      exact .inl (single (S:=.calling (packed F)) (T:=.active U.active) U.smaller U.retained U.entry (fun _=>U.replay.rank_iff) (replay_reaches U.replay))
 
 noncomputable def plan {r : ℕ} {root : Tag} : (S : State r root)→Fan S ⊕ Terminal S
   | .active X => .inl (activePlan X)
@@ -171,6 +179,22 @@ theorem path_keeps {r : ℕ} {root : Tag} {S T : State r root}
   induction move with
   | refl => exact List.prefix_rfl
   | tail _ step ih => exact (next_keeps step).trans ih
+
+theorem next_entry {r : ℕ} {root : Tag} {S T : State r root}
+    (move : (grammar r root).next T S) : T.entryPrefix=S.entryPrefix := by
+  change next T S at move
+  cases p : plan S with
+  | inl F =>
+    simp only [next,p] at move
+    obtain ⟨i,rfl⟩ := move
+    exact F.entry i
+  | inr F => simp [next,p] at move
+
+theorem path_entry {r : ℕ} {root : Tag} {S T : State r root}
+    (move : Relation.ReflTransGen (grammar r root).next T S) : T.entryPrefix=S.entryPrefix := by
+  induction move with
+  | refl => rfl
+  | tail _ next ih => exact ih.trans (next_entry next)
 
 theorem next_reaches {r : ℕ} {root : Tag} {S T : State r root}
     (move : (grammar r root).next T S) : Reaches S.code T.code := by

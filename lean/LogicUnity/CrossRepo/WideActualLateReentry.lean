@@ -21,7 +21,8 @@ open LogicUnity.CrossRepo.WideLateChartReentry WideHeadCompletion WideWarmExit W
 open LogicUnity.CrossRepo.WideWarmSourceSup WideWarmReentryFrontier WideEarlyBodyOrigin
 open LogicUnity.CrossRepo.WideHeaderRequest (hook)
 open LogicUnity.CrossRepo.WideProducerStage WideLateTileReturn WideLateProducerRoom
-open LogicUnity.CrossRepo.WideHeaderTicket (Provenance)
+open LogicUnity.CrossRepo.WideHeaderTicket (Provenance Tag)
+open LogicUnity.CrossRepo.WideNativeRootSource
 open LogicUnity.CrossRepo.WideHeadRowTrace (heads_eq)
 open LogicUnity.CrossRepo.WideStemCarrierPrint (Printed)
 open LogicUnity.CrossRepo.RawBLPWellFormed RawLiteralReach
@@ -34,12 +35,13 @@ open LogicUnity.CrossRepo.WideCompletionWord (stable_even_suffix)
 
 inductive Exit (P : Pat) : Pat→Prop
   | returned {r : ℕ} (G : Stage r) (one : G.q=1) (history : Provenance G.base)
+      (native : Source r history.tag) (empty : native.word=[]) (kept : native.prefix<+:history.entryPrefix)
       (R : ProducerRoom G.tile) (n : ℕ) :
       Replay n P ((returnedTile R.room).pattern 0)→Exit P ((returnedTile R.room).pattern 0)
 
 theorem Exit.replay {P Q : Pat} (E : Exit P Q) : ∃ n,Replay n P Q := by
   cases E with
-  | returned _ _ _ _ _ h => exact ⟨_,h⟩
+  | returned _ _ _ _ _ _ _ _ h => exact ⟨_,h⟩
 
 theorem two_even_rows {k : ℕ} (T : HeadSite k) (pack : Packed T) (len : T.spine.length=3) (a c : ℕ) :
     (List.range 2).map (evenHead [T.u,T.v,T.v+1] T.spine a c)=
@@ -56,6 +58,7 @@ theorem producer_three_row {r : ℕ} (C : Chart (2*(r+1))) (w a c : ℕ) :
     selectedSpine,tallRequest,tall,head,step,List.append_assoc]
 
 theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (one : G₀.q=1) (history : Provenance G₀.base)
+    (native : Source (r+1) history.tag) (empty : native.word=[]) (keptRoot : native.prefix<+:history.entryPrefix)
     (fixed : ∀ x∈B.H.fixed,x≤G₀.original.chart.v+1)
     (src : SiteBody B.prefix B.H.a (r+1) (G₀.tile.chart.copy 0).site) (copy : B.reads D) :
     ∃ Q,Exit D.prefix Q := by
@@ -254,11 +257,13 @@ theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (o
     change Replay _ ((rest R.room++result stamp w a' c')++
       [firstRow a' c' (c'+2) (destination c' (2*(r+1)) w)]) _ at announce
     rw [same] at announce
-    exact ⟨_,.returned G₀ one history R _ (finalRun.append announce)⟩
+    exact ⟨_,.returned G₀ one history native empty keptRoot R _ (finalRun.append announce)⟩
 
-theorem source_positive_exit {r h d s t stop : ℕ} {B D : Body h d}
-    (source : TileOrigin r B.prefix B.H.a 0 s t stop) (pos : r≠0) (copy : B.reads D)
-    (firstS : B.H.s=s) (firstT : B.H.t=t) (leadStop : B.H.p<stop) : ∃ Q,Exit D.prefix Q := by
+theorem source_positive_exit {r h d s t : ℕ} {tag : Tag} {imm : Pat} {B D : Body h d}
+    (source : TileOrigin r B.prefix B.H.a 0 s t tag imm)
+    (native : Source r tag) (empty : native.word=[]) (kept : native.prefix<+:imm)
+    (pos : r≠0) (copy : B.reads D)
+    (firstS : B.H.s=s) (firstT : B.H.t=t) (leadStop : B.H.p<tag.stop) : ∃ Q,Exit D.prefix Q := by
   cases r with
   | zero => contradiction
   | succ r =>
@@ -273,17 +278,17 @@ theorem source_positive_exit {r h d s t stop : ℕ} {B D : Body h d}
         have cut := B.H.leadCut
         simp [Head.fixed] at hx
         omega
-      exact copied_chart_exit (.archive T base 1 count) rfl prior fixed e copy
+      exact copied_chart_exit (.archive T base 1 count) rfl prior native empty kept fixed e copy
 
 theorem actual_positive_exit (L : WarmBareLeaf) (pos : L.r≠0) : ∃ Q,Exit L.code Q := by
-  obtain ⟨s,t,stop,source,row,lead⟩ := L.source.tile
+  obtain ⟨s,t,tag,imm,source,row,lead,native,word,kept⟩ := L.source.tile
   rw [←L.prefix_eq,←L.owner_eq] at source
   have same := congrArg List.getLast? (L.printed.first_prefix.symm.trans row)
   have first : firstRow L.body.H.s L.body.H.t L.carrier.u L.carrier.v=
       firstRow s t L.carrier.u L.carrier.v := by
     simpa only [List.getLast?_concat,Option.some.injEq] using same
   obtain ⟨hs,ht⟩ := heads_eq first
-  have cap : L.body.H.p<stop := L.printed.leadP ▸ lead
-  exact source_positive_exit source pos L.copy hs ht cap
+  have cap : L.body.H.p<tag.stop := L.printed.leadP ▸ lead
+  exact source_positive_exit source native (word.trans L.blank) kept pos L.copy hs ht cap
 
 end LogicUnity.CrossRepo.WideActualLateReentry

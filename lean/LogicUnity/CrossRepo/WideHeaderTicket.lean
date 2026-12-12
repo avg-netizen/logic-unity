@@ -46,13 +46,16 @@ structure Active (r : ℕ) (root : Tag) where
   words : ℕ
   oldU : ℕ
   oldV : ℕ
-  tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u words oldU oldV root.stop
+  entryPrefix : Pat
+  entryKept : entryPrefix<+:base.beforeCompanion
+  tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u words oldU oldV root entryPrefix
   oldRow : base.beforeCompanion=base.beforeCompanion.dropLast++[firstRow oldU oldV tile.chart.u tile.chart.v]
 
-def Active.provenance {r : ℕ} {root : Tag} (X : Active r root) : Provenance X.base :=
-  ⟨root,X.book,X.book.extend X.kept (by
+def Active.provenance {r : ℕ} {root : Tag} (X : Active r root) : Provenance X.base := by
+  have keeps : X.base.beforeCompanion<+:X.tile.chart.older := by
     rw [X.tile.stamp.shape,X.base.shape]
-    exact (List.prefix_append ..).trans (List.prefix_append ..))⟩
+    exact (List.prefix_append ..).trans (List.prefix_append ..)
+  exact ⟨root,X.book,X.book.extend X.kept keeps,X.entryPrefix,X.entryKept.trans keeps⟩
 
 def Active.pattern {r : ℕ} {root : Tag} (X : Active r root) : Pat := X.tile.pattern X.words
 def Active.jobs {r : ℕ} {root : Tag} (X : Active r root) : List Job := .active X.words::X.book.jobs
@@ -72,7 +75,9 @@ structure CallData {r : ℕ} {root tag : Tag} (D : Book r root tag) where
   early : r=0→WideEarlyBodyOrigin.EarlySource prefixRows.dropLast a
   oldU : ℕ
   oldV : ℕ
-  tileOrigin : WideEarlyBodyOrigin.TileOrigin r prefixRows.dropLast a 0 oldU oldV root.stop
+  entryPrefix : Pat
+  entryKept : entryPrefix<+:prefixRows
+  tileOrigin : WideEarlyBodyOrigin.TileOrigin r prefixRows.dropLast a 0 oldU oldV root entryPrefix
   oldRow : prefixRows=prefixRows.dropLast++[firstRow oldU oldV a c]
 
 structure Calling (r : ℕ) (root : Tag) where
@@ -111,6 +116,8 @@ def Active.caller {r : ℕ} {root : Tag} (X : Active r root) (zero : X.words=0) 
     early := X.early
     oldU := X.oldU
     oldV := X.oldV
+    entryPrefix := X.entryPrefix
+    entryKept := X.entryKept
     tileOrigin := zero ▸ X.tileOrigin
     oldRow := X.oldRow
   }

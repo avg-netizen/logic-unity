@@ -43,8 +43,15 @@ def spawn {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
   words := q
   oldU := X.tile.chart.u
   oldV := X.tile.chart.v
+  entryPrefix := X.entryPrefix
+  entryKept := by
+    have p : X.base.beforeCompanion<+:X.tile.chart.older := by
+      rw [X.tile.stamp.shape,X.base.shape]
+      exact (List.prefix_append ..).trans (List.prefix_append ..)
+    exact (X.entryKept.trans p).trans (((X.tile.older_retained (q+1) (Chart.extra m)).trans L.earlier).trans
+      (List.prefix_append ..))
   tileOrigin := by
-    change TileOrigin r (L.prefixRows++[_]).dropLast L.a q X.tile.chart.u X.tile.chart.v root.stop
+    change TileOrigin r (L.prefixRows++[_]).dropLast L.a q X.tile.chart.u X.tile.chart.v root X.entryPrefix
     rw [List.dropLast_concat]
     exact .archived X.tile X.base X.provenance (Chart.extra m) L.site
   oldRow := by
@@ -111,6 +118,8 @@ def pop {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q : ℕ}
     early := F.early
     oldU := F.oldU
     oldV := F.oldV
+    entryPrefix := F.entryPrefix
+    entryKept := F.entryKept
     tileOrigin := F.tileOrigin
     oldRow := F.oldRow
     kept := F.kept.2.2
@@ -146,6 +155,7 @@ structure Reply {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t 
   replay : Replay count (packed F).pattern active.pattern
   smaller : Step active.jobs (packed F).jobs
   retained : F.prefixRows<+:active.base.beforeCompanion
+  entry : active.entryPrefix=F.entryPrefix
 
 theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t : ℕ}
     {rest : Book r root (baseTag B)} (F : CallData (.link T B q (t+1) rest)) :
@@ -173,7 +183,8 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
     ((List.prefix_append ..).trans old).trans beforeP
   have callerKeep : F.prefixRows<+:U.chart.older :=
     (List.prefix_append ..).trans (List.prefix_append ..)
-  let oldBook : Provenance B' := ⟨root,rest,rest.extend F.kept.2.2 callerKeep⟩
+  let oldBook : Provenance B' :=
+    ⟨root,rest,rest.extend F.kept.2.2 callerKeep,F.entryPrefix,F.entryKept.trans callerKeep⟩
   let Y : Active r root := {
     tile := W
     base := Wbase
@@ -194,8 +205,10 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
     words := q
     oldU := U.chart.u
     oldV := U.chart.v
+    entryPrefix := F.entryPrefix
+    entryKept := (F.entryKept.trans callerKeep).trans ord
     tileOrigin := by
-      change TileOrigin r (P++[_]).dropLast a q U.chart.u U.chart.v root.stop
+      change TileOrigin r (P++[_]).dropLast a q U.chart.u U.chart.v root F.entryPrefix
       rw [List.dropLast_concat]
       exact .archived U B' oldBook t site
     oldRow := by
@@ -204,7 +217,7 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
       rw [List.dropLast_concat]
   }
   obtain ⟨fin,_⟩ := return_limit V.stamp q e P a c early late st len ac keep
-  refine ⟨⟨Y,1+(7*r+1)+(V.stamp.d+3),?_,.recall q t rest.jobs,callerKeep.trans ord⟩⟩
+  refine ⟨⟨Y,1+(7*r+1)+(V.stamp.d+3),?_,.recall q t rest.jobs,callerKeep.trans ord,rfl⟩⟩
   change Replay _ _ ((returned V P a c st len ac old high).pattern q)
   rw [returned_pattern]
   exact (copy.append sweep).append fin
