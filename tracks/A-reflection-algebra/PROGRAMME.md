@@ -666,3 +666,13 @@ queries; a core-covering enumeration supplies exact ranks. Wilken's
 an alternative supplier exists at source-backed proof grade. Its
 ordinal term algorithms have not been ported here. The exact
 all-minima atlas and literal Qi implementation remain separate.
+
+[A-R270](notes/A-R270.md) implements the smaller 2006 countable term
+atlas for the **actual** first long partner, with both exact caps and
+a negative successor control in the starting window. Its finite
+comparison, enlargement and completion need no ordinal or signed
+table oracle. The first cut's Big Veblen rank follows from the
+published term domain and A-R268–269; Lean checks the seed and
+its actual reflection semantics. This is still an extended window,
+not a literal Qi pattern, and row-one tests away from the seed
+are not supplied by this implementation.
