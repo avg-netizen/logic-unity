@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.CheckedRawCallOrder
+
+#print axioms LogicUnity.CrossRepo.CheckedRawCallOrder.rank_checked_accessible
+#print axioms LogicUnity.CrossRepo.CheckedRawCallOrder.accessible_checked_rank
+#print axioms LogicUnity.CrossRepo.CheckedRawCallOrder.kb_forces_accessible
+#print axioms LogicUnity.CrossRepo.CheckedRawCallOrder.checkedPatternOrder_iff
+#print axioms LogicUnity.CrossRepo.CheckedRawCallOrder.checkedOrder_iff_ranks

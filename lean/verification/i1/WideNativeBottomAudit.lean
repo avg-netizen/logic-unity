@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideNativeBottomReturn
+
+#print axioms LogicUnity.CrossRepo.WideNativeBottomSource.source_present
+#print axioms LogicUnity.CrossRepo.WideNativeBottomCopy.bottom_copy
+#print axioms LogicUnity.CrossRepo.WideNativeBottomReturn.returned
+#print axioms LogicUnity.CrossRepo.WideNativeBottomReturn.native_warm_limit

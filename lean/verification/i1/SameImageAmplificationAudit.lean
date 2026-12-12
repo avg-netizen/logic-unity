@@ -1,0 +1,7 @@
+import LogicUnity.TrackA.SameImageAmplification
+
+#print axioms LogicUnity.TrackA.SameImageAmplification.mask_large
+#print axioms LogicUnity.TrackA.SameImageAmplification.mask_disjoint
+#print axioms LogicUnity.TrackA.SameImageAmplification.no_large_injective_if_two
+#print axioms LogicUnity.TrackA.SameImageAmplification.sum_maps
+#print axioms LogicUnity.TrackA.SameImageAmplification.sum_distinguishes

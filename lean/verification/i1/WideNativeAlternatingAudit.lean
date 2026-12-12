@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.WideNativeAlternating
+
+#print axioms LogicUnity.CrossRepo.WideNativeAlternating.bumped_tape
+#print axioms LogicUnity.CrossRepo.WideNativeAlternating.echo_tape
+#print axioms LogicUnity.CrossRepo.WideNativeAlternating.echo_is_site
+#print axioms LogicUnity.CrossRepo.WideNativeAlternating.alternate_rank_iff
+#print axioms LogicUnity.CrossRepo.WideNativeAlternating.site_sweep

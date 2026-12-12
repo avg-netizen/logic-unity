@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideRenewedBottom
+
+#print axioms LogicUnity.CrossRepo.WideRenewalReplay.Carried.reopen_with_source
+#print axioms LogicUnity.CrossRepo.WideRenewedBottom.Opening.full_sweep
+#print axioms LogicUnity.CrossRepo.WideRenewedBottom.Carried.reopen_through_bottom
+#print axioms LogicUnity.CrossRepo.WideRenewedBottom.actual_cold_next_through_bottom

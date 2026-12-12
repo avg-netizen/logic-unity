@@ -244,3 +244,1340 @@ quantitative question with no kill condition attached: the track now ends when L
 either constructed and identified with one of Carlson's pattern systems, or shown not to
 correspond to any — each a calibrated statement about where the Laver and pattern rows
 meet above ε₀.
+
+## Structural update — 2026-12-10 (A-R46–A-R48)
+
+The source bridge resolves the mathematical upper half for every single-arc shape,
+the Gamma_0 gadget, and every finite nested-gadget stack with a finite ordinary tail.
+It also resolves all mixed-top reflection values in A-R45, for finite-CNF high
+coefficients tau<omega^omega with the stated successor/limit closing rows.
+A-R47 proves the standard reading Xi=theta(Omega^omega), the small Veblen ordinal,
+and identifies every P_d and the existing mixed-top raw ranks. The new proofs are
+complete hand proofs using explicitly read sources and inherited Lean results; they
+are not new kernel-checked theorems.
+
+The remaining high-priority mathematical targets are now:
+
+1. Pending copies with descendants and shifted pointers beyond the complete local
+   grammar: full p_BO and p_init, including rank existence and the announced p_BO value.
+2. Reflection counterparts with higher coefficients beyond the finite-CNF family,
+   and interactions between gadgets, with a general operation-level translation
+   and atom-preservation proofs. All current A-R45 mixed tops and the finite
+   depth/multiplicity/tail family are settled in A-R48.
+3. Formalization of the general source bridge and the new operator comparison, so the
+   hand/source identifications become theorems from the canonical definitions in Lean.
+
+Use the normalized theta dictionary in A-R46 section 5. The finite-index PORAL display
+must not be substituted literally into Wilken's epsilon-based theta convention.
+
+## Continued frontier — A-R49 and A-R50
+
+A-R49 closes the all-n first-limit conjecture: paired(n) reaches L_n after exactly
+3n+4 transient moves, with length n(n+4)+5. The rank-existence problem for full
+p_BO is now exactly that for all L_n, equivalently an unbounded subsequence, and
+the full rank is their supremum if they exist. This does not yet assign ranks to
+the shifted descendants; the successor/deletion obstruction remains decisive.
+
+A-R50 proves exact least realizations for long partner reaches, including the
+big-Veblen and Bachmann–Howard four-node diagrams. Their values exceed the entire
+complete local pending grammar, so a value-preserving translation must leave that
+grammar. The p_init/IBLP source audit finds an explicit row-shape mismatch, not a
+ready simulation of the original system. Full p_init remains a separate target.
+
+The next ordinal proof must control the descent trees below L_n, or provide a
+rank-preserving simulation of shifted/descendant rows into another independently
+well-founded system. More finite first-limit instances cannot establish that step.
+
+## Formalization update — original recursive BO limits
+
+`AstraA6.FirstLimitShape` now proves the base prefix, terminal pair, quadratic
+length, copyability and literal limit case of `OpusA6.L n` for every positive
+index. `AstraA6.FirstLimitStable` transports actual earlier four-entry anchors
+for suitable rows and proves stability under every appended suffix.
+
+[A-R52](notes/A-R52.md) proves the all-index `3*n+4` trace in Lean by
+transporting each copy and completion under a stable header. The trace
+discharges the hypothesis in the rank-existence reduction, exact supremum,
+and cofinality ω. See [the verification coverage](../../lean/verification/README.md).
+
+[A-R53](notes/A-R53.md) checks A-R51's uniform conditional gain of Ξ·ω³
+from each ranked pair to the next. Copies of one stable five-row block
+in the literal limit expansions supply the gain, raising the conditional
+lower bound for full BO to Ξ·ω⁴. Rank existence and a matching upper
+bound depend on the full shifted descendant trees.
+
+[A-R54](notes/A-R54.md) checks ordinal rebasing for the relative Veblen
+hierarchy and first-arity derivative absorption from A-R47. The higher
+arity and limit arguments for absorption are checked in
+[A-R55](notes/A-R55.md) using the standard range-intersection hierarchy.
+[A-R56](notes/A-R56.md) checks the comparison with `Lv` and `Sd`, the
+cofinality inequalities, and the finite-coordinate Veblen identification
+of Ξ. The bound for each existing rank of original BO is SVO·ω⁴.
+Wilken's normalized collapsing-notation identification retains its
+hand-proof grade.
+
+[A-R57](notes/A-R57.md) derives the least sources of finite-exponent
+single arcs and the least Γ-gadget source and partner in Lean under
+explicit Wilken reach laws. The raw-rank comparisons use the existing
+literal row constructors. Deriving the reach laws from the original
+presentation remains open in Lean.
+
+[A-R58](notes/A-R58.md) checks A-R48's canonical finite partner
+calculation under the same reach laws. At a gamma base the full
+positive diagram is equivalent to the single reach to the top of
+the power tuple. The least base remains a source-proof calibration.
+
+[A-R59](notes/A-R59.md) derives the necessary nested-gadget normalization
+directly from the original `OriginalProblems.Patterns.presents` definition
+with addition and row one enabled. It checks the gamma-base equation,
+every canonical power lower bound, and the reach to the normalized top
+without assuming `WilkenReachLaws`. It also checks the canonical partner
+ceilings and the exact terminal rows of endpoints, positive high nodes,
+and finite tops. The signed attainment theorem still uses the explicit
+reach laws. Original-presentation positive attainment, least-base
+calibration, and full BO and `p_init` rank existence remain open.
+
+## 2026-12-11 — After the first limit coefficient
+
+[A-R212](notes/A-R212.md) and [A-R213](notes/A-R213.md) settle the
+earlier finite nested attainment and least-base questions. They give
+a cofinal family below SVO in the II-6 core. The next test is a
+nonempty lower tail at a second open coefficient. Calculate the raw
+child, then seek a finite certificate forcing its reflected endpoint.
+
+For IV-6, [A-R214](notes/A-R214.md) isolates a fixed blocked stage.
+Formalize the local cap realization for zero crossings and try moving
+one crossing source together with the current atom. For BO,
+[A-R215](notes/A-R215.md) removes the final pure run. A rank
+argument must now handle the archived tape and nonminimal gap-three
+branches. Full BO and original `p_init` rank existence remain open.
+
+## 2026-12-11 — X0014 · Two remaining operation questions
+
+[A-R216](notes/A-R216.md) and [A-R217](notes/A-R217.md) settle
+the second open coefficient test for arbitrary finite prefixes and
+heights. After the M move on a final zero, its E children can append
+markers of a lower depth to the retained forest. Determine their
+least reflection targets, first with an arbitrary single retained
+depth and then under iterated depth changes. The forcing theorem
+already handles sums and right multiplication by ω across marked powers.
+
+[A-R219](notes/A-R219.md) puts SVO and the minimum of every finite
+IV-6 level in the core. Test whether a literal Qi constructor produces
+the first reflection tower minimum strictly above SVO. The stronger
+membership question at the intersection minimum μ is still open.
+
+[A-R218](notes/A-R218.md) closes the zero-crossing gap. In a prospective
+failure the last hit z is strictly between u and its next epsilon.
+The image of the unique earlier source s can move arbitrarily high,
+as can all images strictly between s and u. The next problem is to
+keep the image of z within the moved cap of s while realizing the
+local tests at u. Raising all the images separately loses that hit.
+
+## X0015 — 2026-12-11
+
+[A-R222](notes/A-R222.md), [A-R224](notes/A-R224.md) and
+[A-R225](notes/A-R225.md) settle joint placement and closure at all
+finite levels. The next IV-6 question is the external calibration of
+the least unbounded additive one-row source. The finite-level
+obstruction search can stop.
+
+[A-R223](notes/A-R223.md) and [A-R226](notes/A-R226.md) give a sharper
+test of the II-6 initial-segment problem. Let λ be the first positive
+limit of ordinary unbounded sources, and (a,b) the first proper
+additive second-row pair. Determine whether λ = a. A proof would
+require second-row reflection at λ, since the incoming first-row
+criterion gives only λ ≤ a. If they differ, test whether a finite
+signed copy can lower λ while retaining the first pair. Every earlier
+ordinary unbounded source has the same cap b in the richer language.
+
+[A-R220](notes/A-R220.md) and [A-R221](notes/A-R221.md) handle the
+first depth change. For iteration, make the retained prefix a stack
+of depth blocks. The test is a second depth change with two nonempty
+higher blocks retained, verified for every index including zero and
+with a simultaneous forcing sample for the traversed states.
+
+## X0016 — 2026-12-11
+
+[A-R230](notes/A-R230.md) and [A-R231](notes/A-R231.md) identify the
+one-row signed core exactly. [A-R227](notes/A-R227.md) identifies
+the least witness height on [μ,λ) as the first second-row target b.
+The bounded question at λ now has a specific finite test. If λ < a,
+an attempted witness through b must include some proper pair with
+target b. Determine which sources can reach b on row two and whether
+the associated signed tests distinguish λ from earlier members of J.
+If λ = a the first pair already witnesses it. The proof that a is
+at least λ leaves this equality open.
+
+[A-R228](notes/A-R228.md) and [A-R229](notes/A-R229.md) solve the
+two-retained-block test and all further positive-depth changes.
+Next extend the final depth-one marker to the closed state with an
+arbitrary stack. Follow the index-zero case separately when every
+retained count vanishes and the leading shape is a limit. There the
+calibrated prefix begins with its range and the terminal step in
+[A-R220](notes/A-R220.md) needs the extra successor.
+
+## X0017 — 2026-12-11
+
+[A-R232](notes/A-R232.md) resolves the through-b question from
+X0016. The only strict row-two edge there is (a,b). The signed
+witness set below a stops exactly at λ, and [A-R235](notes/A-R235.md)
+identifies b as the next IV-6 intersection point after a.
+
+1. Test `GlobalExtensionTest` at λ and e(ω+1). First isolate the
+   instance with the singleton tuple (λ). A proposed replacement
+   below λ must admit replies to **all** extensions of a given
+   length. Investigate whether [fixed unbounded images](notes/A-R236.md)
+   permit the needed lift over that replacement. The full test also
+   needs simultaneous tuples from the interval above λ.
+2. If λ < a, [A-R237](notes/A-R237.md) excludes even hereditary
+   occurrences in witnesses through b. Any positive construction
+   must handle the first-row change at b+1.
+3. [A-R233](notes/A-R233.md) and [A-R234](notes/A-R234.md) cover
+   the final drop into a closed row for every retained stack. Next
+   determine the literal operation on the closing leaf and whether
+   its children still have least-source reflection targets. Marker
+   depth zero alone gives no proof of termination at ordinal zero.
+
+## X0018 — 2026-12-11
+
+[A-R238](notes/A-R238.md) solves the singleton test proposed in X0017
+and every first tuple below the next epsilon. The upward move can fix
+earlier parameters and lift a replacement chosen before the second
+tuple. Next treat principal tuples containing an epsilon atom strictly
+above λ but below e(ω+1). Such an atom has a bounded cap. The current
+move starts all later atoms at unbounded points and then minimizes.
+It does not guarantee a prescribed final image for a bounded atom.
+Test whether an exact cap and its hereditary support suffice to
+prescribe that image for every extension of a fixed length.
+
+[A-R239](notes/A-R239.md) settles the next-epsilon comparison with μ.
+[A-R240](notes/A-R240.md) places the entire finite long-partner
+sequence strictly below the second tower minimum. A first literal
+translation beyond SVO should realize the shared cap at b+a·2 for
+b = a^a, including the partner arc. External notation identifications
+remain separate from the original-presentation theorems.
+
+## X0019 · 2026-12-11
+
+[A-R242](notes/A-R242.md) recovers arbitrary lists of epsilon atoms
+whose cap tails lie below λ. The first test still undecided involves
+an atom u with Q₁(u,u+u+λ). Test simultaneous substitution on the
+tail itself, including all intermediate indices introduced by a
+challenge. An obstruction must defeat ordinary matrix agreement
+for a fixed extension length. Failure of a particular prescribed
+epsilon map alone would leave the first pair undecided.
+
+## X0020 · 2026-12-11
+
+[A-R244](notes/A-R244.md) reduces the first source equality to
+the ordinary tests below all mₙ(λ). Attack the successor step
+uniformly in n. [A-R243](notes/A-R243.md) settles the first tuples
+without a path to a nonisolated fixed point. Its prescribed map
+misses a required atom below every positive level, so use the
+freedom to assign intermediate atoms after a challenge. A negative
+answer requires an actual failure of ordinary agreement for a fixed
+length. The stronger uniform requirement is sufficient for a
+positive answer.
+
+## X0021 · 2026-12-11 · II-6 parked
+
+[A-R245](notes/A-R245.md) fixes both anchors for the successor step.
+The open step asks for a replacement over p in J, above the old parameters, that maps
+the named boundary mₖ(λ) to mₖ(p) and extends across the remaining
+interval up to mₖ₊₁. A second block of length l needs only levels
+through max(k+1,l). For the ordinary first-source question it would
+also suffice to obtain the bounded tests through arity k at cofinally
+many k. Asking for every arity inside a fixed finite level fails
+already at k+2.
+
+## Broader I-1
+
+The next priority is the [Lineages I-1 programme](https://github.com/avg-netizen/logic-lineages/blob/0b62da0e54fe139b0ad8b82d218b1584aa7837dd/OPEN-PROBLEMS.md)
+on patterns of embeddings. The II-6 games in A-R245 concern
+resemblance. An embedding-pattern constructor still needs operations
+on the embedding side and a proof that translation respects them.
+
+1. Start with the first long partner. In
+   [LongPartner.lean](../../lean/LogicUnity/CrossRepo/LongPartner.lean),
+   the index for L(1) is **k = 0** in `LongPartner R k`. Both arcs
+   reach b + a·2. The least base is `longMinimum 1`. Test a nonlocal
+   row operation against both arcs and the exact outgoing cap of b.
+   Require a well-founded raw rank, preservation at M and strict
+   descent at E, following the [A-R234](notes/A-R234.md) interface.
+   A copied partner with only the shorter arc fails this target.
+2. For BO, [A-R215](notes/A-R215.md) handles the final run of pure
+   packets. The outstanding measure must also control earlier
+   nonempty tails and the extra gap-three children. A local span
+   decrease alone covers only that final run.
+3. On the intrinsic side, the pinned
+   [R10 analysis](https://github.com/avg-netizen/logic-lineages/blob/0b62da0e54fe139b0ad8b82d218b1584aa7837dd/claude-thread/ROUNDS-2026-11-17/A/R10-I-1.md)
+   concerns maps on full powersets. Its reconstruction argument
+   distinguishes projection from preservation of relational
+   composition. Use composition as an explicit test of proposed
+   finite data. The full-powerset top-arity question and the task
+   of obtaining computable finite patterns are distinct. No
+   reconstruction theorem from that report is assumed in this audit.
+
+### X0022 · I-1 after the first structural pass
+
+1. Prioritize the two [four-row anchor continuations](notes/A-R246.md).
+   Prove a descent through the predecessor of the active link that
+   accounts for translation of the carried prefix. A third-row roll
+   five and a third-row anchor give different obligations. Both are
+   unexposed. The conditional result covers arbitrary proper mixed
+   archives over bounded charts with empty tail.
+2. For L(1), check each proposed row operation against the
+   [branching constraint](notes/A-R247.md). A budget strictly below
+   L(1) that drops on all sufficiently late E branches rules it out
+   when the other certificate rules hold. The missing positive result
+   is a ranked pattern with an E/M translation.
+3. [Finite seed tables](notes/A-R248.md) implement composition exactly
+   one depth higher. Demand compatible application on the participating
+   indices as well. Unit shifts fail even for the closure of one
+   generator. The next test should permit more than one action at the
+   same first moved index and exhibit either a coherent extension
+   mechanism or another explicit obstruction.
+
+### After X0022 · Four-row descent and finite actions
+
+[A-R249](notes/A-R249.md) now includes both four-row returns in a
+single well-founded relation. Follow the actual three-row cap back
+to its caller, preserving the old prefix and distinguishing the two
+owners. The other boundary consists of unexposed, longer active
+suffixes beginning with a pure four-row block and containing no
+suitable row. Investigate whether their remaining tails admit the
+marked archive decomposition with the correct owner. The general
+mixed archive lemma needs both classes. Global BO rank is open.
+
+[A-R250](notes/A-R250.md) gives an executable left-distributive model.
+Compare successive finite sizes with an explicit bound on the number
+of generator observations needed to recover a row. A single critical
+action already loses information at 16 rows. The first long partner
+construction remains open under the A-R247 constraint.
+
+### X0023 · Continue from actual seven-row returns
+
+[A-R251](notes/A-R251.md) and [A-R252](notes/A-R252.md) give exact
+tests at seven rows, at completed endpoints and after reopening
+the final unit stem. Next compare a fresh call at the resulting
+raw cut with its caller. The external owner is fixed while the
+predecessor contains the old exit. A measure must account for
+regeneration of packets at that owner.
+
+[A-R253](notes/A-R253.md) determines the full cost of generator
+readings for critical cycles. Test whether both operations respect
+the residue codes, using the pinned III25 results where their
+hypotheses match. The first long partner remains open.
+
+### X0024 · After the four-row packet reduction
+
+[A-R254](notes/A-R254.md) proves strict regeneration of the tape
+score. [A-R255](notes/A-R255.md) reaches the exposed boundary at
+the older owner and eliminates arbitrarily many complete unmarked
+four-row packets. Next analyze the first nonmatching packet at
+`BackLeaf`. Test whether a mixed payload can be recovered by
+following the archive of the original four-row frame, and whether
+consuming it preserves the direct span decrease or the single
+switch to pure.
+
+[A-R256](notes/A-R256.md) constructs dyadic action factors from the
+Lineages III25 table laws. The next comparison should identify
+which operations of the raw and reflection presentations can be
+represented by these factors. The first long partner remains open.
+
+### X0025 · From the tower to raw branching
+
+[A-R257](notes/A-R257.md) consumes mixed packets.
+[A-R258](notes/A-R258.md) supplies the full canonical tower.
+[A-R259](notes/A-R259.md) discharges the Lineages freeness supplier.
+[A-R260](notes/A-R260.md) rules out controlling the necessary cofinal
+limits of BO and long partners with one coherent critical index.
+
+For X0026 prioritize a small nonlocal finite pattern for Big Veblen
+L(1), with raw rank and an E and M comparison to LongPartner R 0.
+If a proposed constructor fails, isolate the exact structural
+restriction or construct an extension with a verified comparison.
+For BO compare ancestor data before and after a complete owner
+release and reset. The local span decrease alone stops at packet
+leaves. Tie further critical action work to the operation comparison.
+
+### X0026 · Isolate the cost of reflection data
+
+[A-R261](notes/A-R261.md) calibrates two small literal pointers.
+[A-R262](notes/A-R262.md) constructs a finite query and interpreter
+for L(k+1) and Howard relative to canonical signed tables and their
+placement lists. [A-R263](notes/A-R263.md) separates local diagram
+preservation from global well-foundedness. Next test a syntactic
+supplier for placements or a literal implementation of one complete
+expansion and completion. In particular, investigate which closure
+requirements on images rule out dilation. Keep the literal L(1)
+witness separate from the relative construction.
+
+[A-R264](notes/A-R264.md) locates the entire released archive in
+every subsequent core. Decide which of the four possible mode
+transitions can occur between consecutive bounded seven-row
+sources, and whether actual BO requests reach them. If translations
+of the active rows lose the controlling data, use the frozen
+history. The BO rank problem remains open.
+
+### X0027 · Preserve minimal witnesses and enlarge the reset target grammar
+
+[A-R265](notes/A-R265.md) derives coherent ordinal labels from finite
+future coordinate spectra. Preservation of finite signed minimal
+subcharts, or a bound on witness size along each old slot's orbit,
+supplies this condition. The next supplier should certify that invariant
+from finite syntax. The semantic minimality test itself is not yet an
+effective procedure. Canonical windows retain their old witnesses, and
+their existing exact long-partner and Howard ranks remain the calibration.
+
+[A-R266](notes/A-R266.md) proves that no finite observed prefix can
+decide rank existence uniformly in the inclusion/dilation clock family.
+Finite proofs of an invariant for every future move remain possible.
+This directs the search toward a structural supplier certificate,
+not a longer finite census of signed embeddings.
+
+[A-R267](notes/A-R267.md) resolves all four resumption cases negatively.
+Every terminal reset has an owner gap of width active-span plus three,
+so it cannot be a seven-row source and two resets cannot compose.
+If a terminal target is a three-row cap, its two owners are separated
+by at least seven addresses. Determine whether such caps occur and
+develop a rank reduction for the actual separated terminal grammar.
+The surviving anchor obligations, a literal Qi realization of L(1),
+and the effective reflection supplier remain open.
+
+### December 12 · Exact local direct-limit ranks
+
+[A-R268](notes/A-R268.md) identifies the rank of a cut from the
+well-founded part of the coherent relocation order. Compare any two old
+slots in their first common width. Each strict predecessor is dominated
+by one actual expansion and successor removal, so the direct-limit
+criterion is exact for individual cuts even when other cuts are
+unranked. Any coherent ordinal realization gives the exact ranks after
+its gaps are removed. The next supplier can therefore certify a
+well-order directly on finite codes. This does not identify the
+effective canonical tables or implement L(1) in literal Qi rows.
+
+[A-R269](notes/A-R269.md) replaces the noncomputable all-minima atlas
+with an executable window compiler for an ordered code enumeration.
+Faithful Boolean atom tests run the same long-partner and Howard
+queries; a core-covering enumeration supplies exact ranks. Wilken's
+2007 effective presentation meets the needed mathematical interface:
+an alternative supplier exists at source-backed proof grade. Its
+ordinal term algorithms have not been ported here. The exact
+all-minima atlas and literal Qi implementation remain separate.
+
+[A-R270](notes/A-R270.md) implements the smaller 2006 countable term
+atlas for the **actual** first long partner, with both exact caps and
+a negative successor control in the starting window. Its finite
+comparison, enlargement and completion need no ordinal or signed
+table oracle. The first cut's Big Veblen rank follows from the
+published term domain and A-R268–269; Lean checks the seed and
+its actual reflection semantics. This is still an extended window,
+not a literal Qi pattern, and row-one tests away from the seed
+are not supplied by this implementation.
+
+[A-R271](notes/A-R271.md) shows that exact signed embeddings of
+individually minimal finite charts impose **no** bound on the
+direct-limit order. Fixed charts of finite powers of omega admit
+every increasing placement, and a named cut can reproduce the
+well-foundedness and exact order type of any enumerated order.
+The general effective decision problem is already Π¹₁-complete.
+A useful positive certificate must use more than local signed
+minimality and exactness, such as protected witnesses or an
+independently justified order on codes.
+
+[A-R272](notes/A-R272.md) traces any terminal BO cap back to the
+actual last release. A whole direct packet episode retains exactly
+a shifted prefix of its entry, so a terminal cap cannot acquire a
+new three-row front along that episode. After a nonzero pure-side
+switch index, the surviving front must be all anchors with the
+same earlier owner as the original final anchor block. The
+shortest side choice and rank of separated terminal anchors
+remain open.
+
+[A-R273](notes/A-R273.md) states the exact reusable literal-rank
+contract after finite M and deletion normalization. Each remaining
+successor or positive E call must be accessible. Labels then give
+the exact rank when each normalized fan is bounded and cofinal;
+the external notation need not use the same branch indices.
+
+[A-R274](notes/A-R274.md) allows the same copied suffix to have a
+different rank increment in each context. A literal pointer over a
+prefix below L(1) reaches that value through positive increments
+exactly when the individual increments lie below it and are
+cofinal there. The Wilken term staircase x ↦ θ(Ω^x) supplies a
+specific cofinal target; the open construction is an actual raw
+suffix that implements that growth and retains both reflection arcs.
+
+[A-R275](notes/A-R275.md) realizes the cofinal staircase's
+individual steps in the original additive order-one reflection
+relation with the earlier epsilon held fixed. Each least base
+and its least partner reach their common exact cap, below the
+next staircase base. Both caps persist in the original higher
+additive presentations. The comparison of the native least
+steps with Wilken's term codes is source-backed, while the
+fixed-parameter reflection and cap proofs are kernel checked.
+
+[A-R276](notes/A-R276.md) joins the successive witnesses into
+complete computable signed finite charts. The joint leastness
+proof keeps the earlier parameter of every step as the same
+point in the previous step. The executable chart now knows all
+first-row bits on these specific charts, including cross-stage
+nonreach, not just the two marked arcs. These sparse witness
+charts do not by themselves compute the Big Veblen rank.
+
+[A-R277](notes/A-R277.md) reconciles the relevant material left
+on Unity main. The two-level OpusA12 transfer holds on a quiet
+lower cut by rigidity, without either positive-base premise.
+For OpusA13, an actual reach to a larger epsilon supplies the
+previously missing internal partner in the additive first-row
+presentation. Neither result supplies a literal long-partner row.
+
+[A-R278](notes/A-R278.md) advances the intrinsic arity route:
+arbitrary finite ordered mixtures of fixed normal measures have
+2-generated pushforwards. A colored equality-pattern argument
+replaces the single-measure canonization, and pair witnesses
+patch into one tuple. It neither settles unrestricted top
+arity nor computes a literal Qi rank.
+
+[A-R279](notes/A-R279.md) extends the intrinsic theorem to
+arbitrarily dependent **finite** normal-measure trees on κ.
+The next measure can depend jointly on all previous generators.
+Simultaneous canonization and two-point filling give
+2-generation for all finite-dimensional pushforwards. In the
+R10C top-arity problem this eliminates counterexamples from
+well-founded internal normal iterations on the successive images
+of κ, even at transfinite length: every finite seed tuple localizes
+to a finite iteration. The unrestricted ZFC question remains open.
+
+[A-R280](notes/A-R280.md) identifies exactly when an affine Qi
+copy entry stops commuting with an inserted band. Internal
+windows of every width commute as literal list operations.
+A descending completion chain, even with its automatically
+increased fuel, cannot see inserted rows if its raw input
+is still a uniform relocation.
+
+[A-R281](notes/A-R281.md) transports the original full M operation
+across a protected earlier band, including nonempty completion
+rows and their descending schedule. This constrains where a
+literal long-partner candidate can get context-dependent growth;
+the E branches and resulting rank still need separate proofs.
+
+[A-R282](notes/A-R282.md) turns full M and E transport into a
+rank obstruction. A protected literal suffix gives one fixed
+increment across every stable earlier band. Repeating it by a
+terminal pointer cannot hit L(1) over a prefix below L(1), even
+if the increment is already at or above L(1). The literal target
+now requires a genuinely unprotected step.
+
+[A-R283](notes/A-R283.md) gives a genuinely backward-reaching
+literal pointer. Every copy adds children under one fixed older
+root; the finite increments grow rather than staying fixed.
+Lean computes the exact outer rank and still bounds this whole
+ordinary-forest family below L(1).
+
+[A-R284](notes/A-R284.md) gives a **ternary counterexample** to
+unrestricted top-arity reconstruction at a strongly compact
+cardinal. Two κ-complete types share all pair marginals, and
+one has an independent seed triple. Its ternary API has no
+arity-four extension. The proof only needs measurability and
+κ-complete filter extension on sets of size κ; the least
+strength is not determined.
+
+[A-R285](notes/A-R285.md) amplifies the strong-compactness
+counterexample to **every finite arity n≥3**, using the same
+single filter extension. The shared proper marginals and an
+independent top type are preserved at each step. Each altered
+API is genuine below its top and cannot extend one arity higher.
+This settles R10's counterexample direction under the stated
+hypothesis, not the literal ordinal-notation problem.
+
+[A-R286](notes/A-R286.md) shows that even preserving **every
+top-arity functional graph** does not repair the finite-arity
+API. At each finite arity it constructs two distinct independent
+types with the same proper marginals, under the same local
+filter extension hypothesis.
+
+[A-R287](notes/A-R287.md) traces zero-side BO terminal caps:
+a long side front is inherited or was explicitly born in
+shifted-five mode; a short side has no residual packet and is
+a translated bare caller. The corresponding residual ranks
+are not yet identified.
+
+[A-R288](notes/A-R288.md) proves a sharp bound of m distinct
+projections to a fixed normal measure from any depth-m
+normal tree. One ordinal seed of a transfinite normal
+iteration still has a finite bound. Gitik's countable family
+passes this finite obstruction but does not yet supply the
+κ-many projections used in the top-arity counterexample.
+
+[A-R289](notes/A-R289.md) extends the 2-generation result to
+dependent normal kernels on different ground measurable
+cardinals. Unequal downward steps can be exchanged by
+completeness, and the sorted tree retains both reconstruction
+invariants. The same finite localization covers the corresponding
+well-founded transfinite iterations.
+
+[A-R290](notes/A-R290.md) checks the binary algebra behind
+finite-arity packing. Relational composition forces unary
+graph lifts, the target pairing, and direct and inverse
+images of coded predicates. A one-sided packing test on all
+top relations suffices to force the genuine candidate.
+
+[A-R291](notes/A-R291.md) compiles every finite coordinate map
+to the binary pairing syntax and checks the canonical all-arity
+Boolean, cylinder and projection laws. This constructs the
+canonical API extension algebraically; it does not replace
+the elementary-ultrapower realization theorem.
+
+[A-R292](notes/A-R292.md) classifies all image degrees of a
+fixed ordered normal product as its ordered subwords, with
+subsequence inclusion. Arbitrarily dependent finite normal
+trees still have at most 2^m image degrees (and at most
+2^m maps to any fixed target modulo the tree).
+
+[A-R293](notes/A-R293.md) ranks a literal older-root word with
+both M and E: copies that genuinely cross the boundary can
+still be too weak. Its alternating backward pointer computes
+β+ω^ω, below L(1) over β<L(1). A wider three-row candidate with
+nonempty completion remains to be proved.
+
+[A-R294](notes/A-R294.md) checks every E branch and the whole
+first M move of the wider three-row seed. The move reads both
+older roots and all preceding copies, then completes both
+copied roots with nonempty payloads. The later alternating
+replay and rank of the seed are still open.
+
+[A-R295](notes/A-R295.md) checks the next relocation and
+its nonempty completion at every width, and reduces the
+seed’s rank exactly to its branches after the first two
+moves. The observed alternating widths and final cleanup
+formula are kept separate from those Lean results.
+
+[A-R296](notes/A-R296.md) identifies the growing completion
+ribbon and gives an exact hand induction through all 2n
+early moves. Lean checks its general one-completion rule,
+and full-row replay checks the finite controls. The residual
+long ribbon still needs an all-width cleanup and rank analysis.
+
+[A-R297](notes/A-R297.md) proves the final cleanup for every
+dyadic width by a hand recurrence through previously retained
+windows. It reaches the exact next genuine limit on every
+positive E branch. Lean checks both general alternating M
+rules and the rank neutrality of mixed M/deletion traces.
+The ranks of the resulting limits still need to be determined.
+
+[A-R298](notes/A-R298.md) kernel-checks the complete first
+2n moves for every width and the exact residual array.
+It also computes the first two E generations of a cleaned
+paired limit, showing precisely which older tape is retained.
+Cleanup and ordinal rank remain separate proof obligations.
+
+[A-R299](notes/A-R299.md) kernel-checks the missing-seam
+deletion rule and the final two cleanup moves. It identifies
+the older width-3n caller and checks exactly how the minimal
+third expansion replays that caller alone, exposing a
+translated ribbon rather than proving its rank.
+
+[A-R300](notes/A-R300.md) checks that the historical windows
+are literal consecutive slices of the early output, spells
+out their relation to the final spine, and checks the
+second long cleanup move at every width. The remaining
+uniform cleanup step is the first long copy from the archive.
+
+[A-R301](notes/A-R301.md) checks both tall read windows,
+the exact low-address relocation and the first long M.
+The only copied odd row has a predecessor witness in the
+actual retained even ribbon. The reverse archive induction
+still needs to compose these local checks.
+
+[A-R302](notes/A-R302.md) kernel-checks full normalization of
+every positive branch to its next genuine limit. It composes
+the two long M moves, the forced deletion, and the reverse
+archive recursion. The ranks of those next limits remain open.
+
+[A-R303](notes/A-R303.md) verifies the exact polynomial size
+and an executable family of next limits. The seed's rank
+exists exactly when those limits all have ranks, with the
+same ordinal supremum as in the original raw definition.
+
+[A-R304](notes/A-R304.md) gives a checked ordinal lower bound
+for the wider seed: any existing rank is at least ω^ω.
+Each remembered literal child of an ordinary root increases
+the power of ω forced by block repetition. Rank existence
+and identification with L(1) are still open.
+
+[A-R305](notes/A-R305.md) checks that the retained caller's
+head reaches a paired limit in three moves. Its copied
+return uses a strictly shorter owner window, while the
+shifted earlier anchor still deletes without adding rank.
+Other return shapes remain to be analyzed.
+
+[A-R306](notes/A-R306.md) checks that every positive E choice
+reduces the remaining ordinary sibling count by one while
+relocating the same older window. This reduces paired-limit
+rank existence to all drained mixed-window endpoints.
+
+[A-R307](notes/A-R307.md) instantiates the sibling-drain
+reduction on the executable next limits. Every drained
+endpoint is the literal translated Y ribbon with one older
+spine entry, n−2 moving words, and its earlier four-row
+window still present in the prefix.
+
+[A-R308](notes/A-R308.md) proves that the older predecessor
+witness survives every sibling choice and checks the first
+actual Y move at every drained endpoint, with its one
+nonempty completion under the translated three-column head.
+
+[A-R309](notes/A-R309.md) checks the translated Z copy and its
+nonempty completion. Together with A-R308, this supplies the
+two local moves of the translated ribbon, with its older head
+fixed and its alternating tape still literal.
+
+[A-R310](notes/A-R310.md) exhausts the entire translated alternating
+tape for every drained branch in 2k+1 raw M moves. The exact rank
+obligation now lies after that replay, at the completed odd ribbons
+with their historical predecessor columns intact.
+
+[A-R311](notes/A-R311.md) records the actual translated archive in
+Lean. Its slice addresses survive the whole warm run, and omission
+of a named earlier seam forces deletion on the corresponding Y
+slice. The long return traversal is not assumed.
+
+[A-R312](notes/A-R312.md) checks the final four raw moves from
+the two short translated rows and identifies a mixed limit,
+not another ordinary pair. The mixed limit keeps the shifted X
+as the actual row that its next E will copy.
+
+[A-R313](notes/A-R313.md) computes every positive E from the
+mixed exit. An exact M turns its final translated X into a native
+node over the older owner; the other translated copies stay in
+the prefix. The rank obligation is now at these explicit limits.
+
+[A-R314](notes/A-R314.md) checks one translated backward cycle:
+two raw M moves at the archived even slice, then one forced
+deletion exposing the earlier request. The proof distinguishes
+the nonzero translated head from the original native head.
+
+[A-R315](notes/A-R315.md) runs the entire translated backward
+sweep in exactly 3r moves for 2r moving words. The remaining
+bottom slice is backed by a source invariant on every actual
+sibling path, including all old low names and odd predecessors.
+
+[A-R316](notes/A-R316.md) closes the whole second normalization:
+for all positive widths and sibling paths, exactly 7·2^m raw
+moves reach the mixed limit, with an executable evaluator.
+The seed ranks exactly when all of these mixed limits rank.
+
+[A-R317](notes/A-R317.md) answers the positive dependent-tuple
+gap in Lineages R10 under the same local filter extension
+hypothesis. All graph outputs coexist over one visible tuple;
+permuting them retains the graph witness in its projection
+fiber and gives at least 2^κ distinct top maps.
+
+[A-R318](notes/A-R318.md) checks a new countdown over mixed
+returns: even though E copies the whole old window, the
+following M uses up one translated X in its active copy.
+Every framed branch reaches a zero-X rank obligation.
+
+[A-R319](notes/A-R319.md) proves a conditional rank-existence
+theorem for every literal basic Laver pattern under I2, including
+the wide seed and BO. One spaced critical sequence supports all
+rows and keeps the original omega-lined base. Lean checks the
+row compiler; the large-cardinal realization invokes Qi's theorem.
+The resulting uniform recursive bound is not an ordinal calibration.
+
+[A-R320](notes/A-R320.md) separates fixed-cap termination
+from full rank existence. Under I3 each finite E cap has a
+finite exhaustive raw call tree, while the omega-lined base
+cannot be obtained inside a single monogenic order-omega
+critical-point set. Lean checks exhaustion and the separation.
+
+[A-R321](notes/A-R321.md) verifies that the actual wide seed
+instantiates the X countdown, including the old copied window
+and its local completions. The new executable endpoints are
+ordinary limits with no active X left.
+
+[A-R322](notes/A-R322.md) checks the common executable
+Kleene–Brouwer order of literal call addresses. If all basic
+patterns rank, the order is well-founded and strictly bounds
+every numeric raw rank. It is not an exact rank comparison.
+
+[A-R323](notes/A-R323.md) classifies graph-preserving top maps
+over a fixed genuine lower skeleton. Dependent types are
+forced; only independent permutation orbits can vary, and
+each may be assigned an independent type with the same marginals.
+
+[A-R324](notes/A-R324.md) shows that even countable top
+completeness need not follow from genuine lower maps and
+graph preservation. Disjoint masks recover the external
+index filter, so its completeness is transferred exactly
+at each level where the sections are complete.
+
+[A-R325](notes/A-R325.md) makes the executable call-address
+criterion exact for rank existence. Required undefined
+operations create a fault branch rather than silently
+counting as leaves; Lean proves both individual and whole
+grammar equivalences.
+
+[A-R326](notes/A-R326.md) gives the exact normal-factor
+multiplicity for dependent finite normal trees. A normal
+limit of at most κ co-bounded sections is almost surely
+constant by diagonal intersection. Thus maps to a normal
+measure, or to a fixed ordered normal word, are exactly
+the matching coordinate selections.
+
+[A-R327](notes/A-R327.md) identifies a full warm archive
+immediately before every active drained block. It survives
+bottom relocation with a potentially nonadjacent parent,
+for which the exact early replay is checked.
+
+[A-R328](notes/A-R328.md) carries the actual renewed warm
+archive and its parent predecessor through every X drain.
+Every explicit zero-X endpoint has the full later chart,
+not only a terminal whose row resembles it.
+
+[A-R329](notes/A-R329.md) verifies that every next E at a
+zero-X endpoint actually reopens the renewed warm chart,
+including the shifted predecessor, and completes all its
+early alternating moves.
+
+[A-R330](notes/A-R330.md) isolates the same-image witness
+for the top-arity constructions: κ distinct maps to one
+uniform κ-complete target suffice without normality.
+Unbounded smaller multiplicities for that same target
+can be assembled by a dependent sum.
+
+[A-R331](notes/A-R331.md) checks the literal two-move bottom
+return for a shifted parent. The source interface records a
+bounded slice, its first predecessor, and its suitable-row
+anchors; the new window retains all three. This local result
+does not assume a native parent address.
+
+[A-R332](notes/A-R332.md) sharpens the bound on the prefix
+before the last archived warm block to that block's own
+start. The allowed names, predecessor and bound survive
+all remaining X-frame shifts to the actual cold endpoints.
+
+[A-R333](notes/A-R333.md) explains the extra returns after
+the head has shifted: each of the two reads follows the
+literal older-head chain. With d translated links the
+bottom exit takes 2d+4 transient moves, and the last X
+takes d+1 to become an ordinary limit.
+
+[A-R334](notes/A-R334.md) instantiates the relocated bottom
+proof for every actual restarted cold branch. On 2r moving
+words it reaches the short-exit pattern in 7r+3 transient
+moves and drops exactly the terminal warm chart from the
+window. This local size decrease is not global rank descent.
+
+[A-R335](notes/A-R335.md) joins the actual restarted
+bottom and the exact one-link exit: every such E child
+reaches a new mixed limit in 7r+9 transient moves.
+Its next X conversion reads the translated pair, not a
+fresh native row.
+
+[A-R336](notes/A-R336.md) removes the coherence requirement
+on the finite linedness witnesses used for rank existence.
+Arbitrarily long finite lines at one fixed triple suffice.
+Lean checks the branchwise ordinal-budget induction; the
+ambient embedding interpretation is a hand argument.
+
+[A-R337](notes/A-R337.md) makes the X drain work with
+any retained head history, at d+1 transient moves per
+branch. The rank-existence question reduces exactly
+to all zero-X descendants of the resulting mixed window.
+
+[A-R338](notes/A-R338.md) retains the exact original
+word count to execute the entire third normalization
+and the following X drain. Every fourth cold endpoint
+is an ordinary limit; ranks of all those endpoints are
+equivalent to rank existence for the literal wide seed.
+
+[A-R339](notes/A-R339.md) locates the split in the actual
+source archive: minimum final E leaves a warm chart with
+an ordinary child, while a larger final E leaves a warm
+chart without a child. Its eventual fourth-window
+transport is tested in finite controls but not yet proved.
+
+[A-R340](notes/A-R340.md) proves the literal E rule
+at a terminal warm packet's own child address: replace
+count d+1 by a dyadic word of count d. This strictly
+decreases the sum of omega powers even as width grows.
+The remaining cases include warm popping and the bare core.
+
+[A-R341](notes/A-R341.md) extracts the entire literal
+native archive as a decreasing word of child counts.
+The exact word before the last warm packet is D;
+none of the earlier sibling choices are discarded.
+
+[A-R342](notes/A-R342.md) proves exact rank equivalence
+between an isolated cold core and its older prefix:
+every E child erases all the copies by the genuine
+missing seam. The older prefix is still a rank obligation.
+
+[A-R343](notes/A-R343.md) proves the archive word and
+its core transport under the exact low-name and affine
+band map used by head relocation.
+
+[A-R344](notes/A-R344.md) transports the actual count
+word through the first bottom and all X copies,
+retaining exactly the original sibling word minus
+its final zero at every first cold endpoint.
+
+[A-R345](notes/A-R345.md) transports the whole actual
+word through the relocated bottom. The missed seam
+survives, and the retained pair extends the head
+history by one link.
+
+[A-R346](notes/A-R346.md) carries the tagged word through
+the second X drain and proves the exact tail at every
+fourth cold endpoint: one ordinary child for minimum
+final E, a bare warm packet otherwise.
+
+[A-R347](notes/A-R347.md) executes the two E operations
+at every actual fourth cold child endpoint and proves
+the strict decrease of its certified packet word.
+
+[A-R348](notes/A-R348.md) proves the local source and
+stability obligations for arbitrary packed prefixes,
+so a future warm pop can use the checked bottom rule.
+
+[A-R349](notes/A-R349.md) proves the other actual fourth
+branch: every bare-warm case removes exactly one final
+zero, reheads the surviving packet word, and reaches a
+mixed limit in 7·2^m+4 transient moves.
+
+[A-R350](notes/A-R350.md) closes the packet-phase descent
+and lifts it to an exact equivalence for the literal wide
+seed. The remaining obligation is to rank every reachable
+bare older prefix, not to bound packet copying.
+
+[A-R351](notes/A-R351.md) removes the X hierarchy above
+a bare core: all its archived X bands preserve rank
+exactly, as does the mixed limit before they are copied.
+
+[A-R352](notes/A-R352.md) checks the numerical supremum
+over bare exits in a successor-free macro grammar and
+the exact supremum for the whole X phase.
+
+[A-R353](notes/A-R353.md) proves the exact numerical
+supremum rule for the packet grammar itself. At the
+last warm pop it skips the entire rank-neutral bare
+X hierarchy and leaves the older head prefix directly.
+
+[A-R354](notes/A-R354.md) checks the literal seed's exact
+ordinal formula: when the older-prefix ranks exist, its
+rank is their supremum. No packet or normalization cost
+is added.
+
+[A-R355](notes/A-R355.md) checks a general exact-value
+presentation: on the ranked domain, compress each call
+to its first actual successor, then take the ordinary
+transfinite height of that relation.
+
+[A-R356](notes/A-R356.md) proves the exact reread rule for
+the older head ribbon, given its literal bounded slice
+and preserved completion witnesses. That read starts
+one address earlier than the bottom copy.
+
+[A-R357](notes/A-R357.md) builds the literal older-band
+certificate from the third even row and transports
+it through arbitrarily many packed and X-layout copies.
+
+[A-R358](notes/A-R358.md) tags every actual fourth cold
+endpoint with its literal older band and records the
+swept prefix that its future bare-head request retains.
+
+[A-R359](notes/A-R359.md) proves that every remaining
+bare exit of the actual wide seed rereads its literal
+older band in one rank-preserving move. The exact
+seed rank is the supremum over these reread targets.
+
+[A-R360](notes/A-R360.md) proves that the source of
+every bare head reread ends in a complete singleton
+warm archive at a strictly earlier owner.
+
+[A-R361](notes/A-R361.md) identifies the exact relocated
+warm packet and proves a strict decrease in the length
+of the read band preceding its owner.
+
+[A-R362](notes/A-R362.md) runs the reactivated warm
+packet all the way down to a new bare head of strictly
+shorter read-band length, with exact rank preservation.
+An induction still needs the other terminal shapes.
+
+[A-R363](notes/A-R363.md) generalizes the relocation
+to arbitrary certified prefix cuts and packed words.
+Clipping the band commutes with copying it.
+
+[A-R364](notes/A-R364.md) proves exact rank-preserving
+reactivation for a copied X collar with a strictly
+older reader. [A-R365](notes/A-R365.md) finds a
+certified last one-X archive at every positive drain.
+
+[A-R366](notes/A-R366.md) certifies the whole finite
+singleton run on every actual bare exit, ending in
+its originating one-X archive. [A-R367](notes/A-R367.md)
+transports that full run through a head read.
+
+[A-R368](notes/A-R368.md) peels all earlier warm
+copies with no rank gain. [A-R369](notes/A-R369.md)
+reawakens their final collar and reduces the wide
+seed's exact rank to a supremum over literal cold
+singletons at earlier certified cuts.
+
+[A-R370](notes/A-R370.md) strengthens the general
+conditional I-1 majorant from below lambda squared
+to strictly below the same common lambda.
+
+[A-R371](notes/A-R371.md) proves the exact two-M
+rollover from a singleton seed ribbon to its
+previous source band, with no rank increment.
+
+[A-R372](notes/A-R372.md) certifies that the older
+source of a ribbon seed survives extending, clipping,
+and reheading its band.
+
+[A-R373](notes/A-R373.md) identifies the native source
+of the first translated seed. [A-R374](notes/A-R374.md)
+checks an abstract archive potential for cell copies
+and wakes. [A-R375](notes/A-R375.md) carries the actual
+native-linked band through the earlier cold drains.
+
+[A-R376](notes/A-R376.md) pins the older source at
+a reopened warm owner. [A-R377](notes/A-R377.md)
+preserves that source through all actual packet
+states. [A-R378](notes/A-R378.md) retains its
+origin at the final cold singleton targets.
+
+[A-R379](notes/A-R379.md) strips every warm run
+over a seed-only band and gives the exact cold
+singleton supremum over its earlier linked reads.
+
+[A-R380](notes/A-R380.md) wakes an arbitrary earlier
+packed word using the actual target head history.
+[A-R381](notes/A-R381.md) gives the exact linked
+packet-rank reduction without singleton provenance.
+
+[A-R382](notes/A-R382.md) types every archived copy.
+[A-R383](notes/A-R383.md) records those copies and
+their actual older seed pointers in a descending
+tape. [A-R384](notes/A-R384.md) constructs the full
+tape for the earlier actual cold branches.
+
+[A-R385](notes/A-R385.md) separates an actual read
+destination from its currently selected source.
+[A-R386](notes/A-R386.md) maps every typed frame under
+that read. [A-R387](notes/A-R387.md) transports the
+complete linked store without changing its tape.
+
+[A-R388](notes/A-R388.md) installs a full-store seed
+link at the actual warm return. [A-R389](notes/A-R389.md)
+transports it through every X choice. [A-R390](notes/A-R390.md)
+supplies a full linked tape at every actual fourth cold
+state.
+
+[A-R391–399](notes/A-R399.md) joins the literal
+cold, X, warm, cell, and seed moves into a
+well-founded controller. No archive cases remain
+at the leaves: the wide seed's exact rank is the
+supremum of the native read ranks, if they exist.
+
+[A-R400–407](notes/A-R407.md) identifies the actual
+native source, checks its complete head peel and X
+fan, then checks the next literal transfer including
+its single nonempty completion. Native rank existence
+remains open. The archive termination budget has a
+separate uniform bound below omega^(omega^omega).
+
+[A-R408–411](notes/A-R411.md) proves the next
+native echo's bounded copy, its one completion,
+and the resulting literal prefix.
+
+[A-R412–415](notes/A-R415.md) checks the echo's next six-entry read. It
+copies the indicated native address interval and adds one completion,
+with the residual word tape preserved exactly.
+
+[A-R416–420](notes/A-R420.md) identifies the whole native echo
+as a warm alternating site. Existing proofs now give a single
+exact replay through the full alternation and, for odd source
+counts, through the reverse sweep to the native bottom read.
+
+[A-R421–423](notes/A-R423.md) follows the native bottom long read
+through both parities and the old head history to a genuine
+warm-only limit. The new band's full rows and the replay length
+are exact; the rank of the new limit remains open.
+
+[A-R424–426](notes/A-R426.md) records the actual odd native stamp
+and composes the full rank equation for the wide seed over the
+returned warm-only limits. It checks the literal next fan,
+including its first completion from an empty moving spine.
+
+[A-R427–430](notes/A-R430.md) checks the next whole warm-only
+round through its empty-spine launch and two-parity sweep.
+It reaches a stamped boundary atom with a finite word of warm
+blocks, and checks rank neutrality of the lone atom's deletion.
+
+[A-R431–432](notes/A-R432.md) gives an exact general rank criterion
+from two accessibility proofs: unpaid blocks and first-paid
+endpoints. Faults remain visible as unpaid loops and the
+numerical rank stays the weighted endpoint supremum.
+
+[A-R433–436](notes/A-R436.md) proves the literal tile count
+decreases in every positive child. Its entire warm-block
+countdown is interpreted by the exact supremum of retained
+header ranks, with no paid step assigned to the sweep.
+
+[A-R437](notes/A-R437.md) composes the warm countdown with the
+actual seed reduction. The exact ordinal equation now ranges over
+retained headers only; their ranks remain to be proved.
+
+[A-R438–442](notes/A-R442.md) checks the passive header read
+and its separate finite countdown through archived one-block
+tiles. The checked last-block landing reduces rank exactly
+to an older companion, not to zero.
+A-R443 composes the active and passive countdowns in a fresh
+tile's full rank equation.
+A-R444 gives the wide seed's exact rank equation over the
+resulting older companions.
+
+[A-R445–451](notes/A-R451.md) supplies the actual descending
+warm-header ancestor stack, including recalls of tiles with
+more than one warm block. The seed's remaining rank obligations
+are the original native companions, not the intermediate headers.
+
+[A-R452–459](notes/A-R459.md) checks the exact source and replay
+of the first original native companion, then identifies the live
+archive word and the positive carrier's moving third port.
+The resulting limit's rank remains open.
+
+[A-R460–462](notes/A-R462.md) checks the transfer at the actual
+moved third port and composes it with every positive carrier launch.
+The sole new completion inserts that port, not the old adjacent one.
+
+[A-R463–465](notes/A-R465.md) checks the literal moved-port
+short echo and the next long request's source and copy. The
+ordinary word is unchanged, while the promoted rows remember the port.
+
+[A-R466–468](notes/A-R468.md) gives a reusable one-row completion
+rule, uses it for the second moved-port transfer, and proves
+the warm Y/Z moves for an arbitrary ordered third head.
+
+[A-R469–472](notes/A-R472.md) runs the complete alternating
+collar from the actual moved-port native body, then checks
+the retained source intervals and the positional long-copy rule.
+
+[A-R473–476](notes/A-R476.md) checks the full reverse archive
+sweep for separated head ports, up to the actual bottom request.
+The older port recall remains a separate read.
+
+[A-R477–483](notes/A-R483.md) checks the bottom and the wide
+port recall. Each round decreases the number of complete
+copies before the active body, while preserving its archive word.
+This terminates the moved-copy phase without a row-height induction.
+
+[A-R484–490](notes/A-R490.md) checks the adjacent warm landing,
+positive-X descent, and final cold fan. The archive payload can
+grow in length, but replacing one count by finitely many lower
+counts strictly decreases its ordinal word measure.
+
+[A-R491–494](notes/A-R494.md) composes the full nonempty native
+carrier descent. The wide seed's remaining rank proof can be
+reduced to the empty adjacent carrier case.
+
+[A-R495–504](notes/A-R504.md) preserves the actual companion stem,
+eliminates the traced empty-carrier copy phase, and narrows the
+remaining target to older single-head limits. The positive-X
+payload choices also realize the exact auxiliary word height.
+
+[A-R510](notes/A-R510.md) shows that the uniform *raw* head
+and empty-carrier premises are false without a validity or
+reachability restriction. The counterexample is not a BLP;
+the wide seed's actual reachable head windows remain open.
+
+[A-R511–513](notes/A-R513.md) gives an exact seed criterion over
+the head windows actually reachable from its native companion
+leaves, with literal raw paths through the warm-header grammar.
+The unrestricted raw premise of A-R510 is no longer needed.
+
+[A-R505–509, 514, 516](notes/A-R516.md) carries the literal
+first-row ancestry through a finite capsule descent and reduces
+the seed exactly to reachable older targets. Ordinary ordered
+copy also preserves strict row order; full validity is separate.
+
+[A-R517–523](notes/A-R523.md) proves validity preservation
+and totality of every required literal call. Ordinary
+Kleene–Brouwer well-foundedness now characterizes the
+general raw rank problem without a separate fault condition.
+
+[A-R524–529](notes/A-R529.md) proves that full, copied
+head capsules descend by an ordinal word measure to bare
+copies of their own body. The transport retains the original
+completion witnesses and literal reachability.
+
+[A-R530–535](notes/A-R535.md) attaches actual paths all the
+way from the wide seed to its valid native companions and
+reduces the seed exactly to the reachable bare-body ranks.
+
+[A-R536–544](notes/A-R544.md) ranks the entire decorated
+recall staircase relative to the reachable bare prefix
+of the incoming empty carrier, using one ordered stem
+forest budget for unary copies and every positive opening.
+
+[A-R545–547](notes/A-R547.md) retains the exact warm-sweep
+source throughout the ticket grammar and the native carrier
+descent. Only bare bodies from the two actual return forms
+remain in the seed rank criterion.
+
+[A-R548–553](notes/A-R553.md) identifies the conditional
+numerical seed rank as the supremum of the actual bare
+warm-source ranks. It also recognizes the late source as
+a literal translated Y/Z site with an exact finite replay.
+
+[A-R554–558](notes/A-R558.md) transports both warm forms
+to every allowed bare copy and moves the numerical rank
+criterion to their actual zero-word and bottom endpoints.
+
+[A-R559–563](notes/A-R563.md) follows the early bare cut into
+its original frozen header, carrying the producer through all
+actual copies. The new exact rank frontier uses the earlier
+companion or the active recall, not the bare cut.
+
+[A-R564–569](notes/A-R569.md) identifies the entire late
+bottom read, with an affine map on its consecutive spine.
+It checks the missing-name deletion and the two raw transfers
+through a supported stable band, including the unshifted case.
+
+[A-R570–573](notes/A-R573.md) follows the transferred late
+ladder through one more actual read, restoring the older
+producer's head. The original unshifted late branch takes
+exactly 7r+4 moves to that request.
+
+[A-R574–581](notes/A-R581.md) extends the late reentry to all
+actual copied gaps. A genuine missing name deletes; otherwise
+the retained archive proves trivial completion and returns
+to the original atom and entire warm word.
+
+[A-R582–589](notes/A-R589.md) reruns the header interpreter
+from the reentered tile and follows its actual dry callbacks
+into the original frozen producer. The seed's conditional
+supremum now ranges over these deeper reachable endpoints.
+
+[A-R590–594](notes/A-R594.md) uses induction on the actual
+saved-copy count to eliminate every frozen recall, under all
+intermediate tile choices. The remaining rank obligations
+are older companions and the missing-name deletion endpoints.
+
+[A-R595–598](notes/A-R598.md) retains and runs the producer's
+entire older ticket book. Actual reentries now reduce to the
+original tagged roots rather than to an intermediate hook.
+
+[A-R599–603](notes/A-R603.md) proves that actual terminal
+caller origins have word zero. Returning through the newest
+one-word frozen band is a single exact rank continuation.
+
+[A-R604–608](notes/A-R608.md) proves that the missing-name
+alternative at a copied late bottom cannot occur in the
+actual family. It also checks a decoder from a retained
+native root source to its original carrier word.
+
+[A-R609–614](notes/A-R614.md) carries the actual native
+source to the reentered root. Its original payload is empty,
+so the seed rank reduces to literal reentered empty carriers.
+The required strict descent within that class is still open.
+
+- [A-R615–618](notes/A-R618.md): early residues call the
+  earlier parent; the exposed atom/first-row pair contracts
+  exactly. The unshifted late residue deletes at the
+  original odd seam and reads the preceding even slot.
+
+[A-R619–624](notes/A-R624.md) checks a stronger actual origin
+invariant: no saved copies remain in any old ticket at
+these terminal returns. Each actual bare leaf has one
+rank-constant continuation to an empty native carrier;
+older branching is not an additional rank obligation.
+
+[A-R625–629](notes/A-R629.md) applies to the full valid
+literal system: protected prefixes stabilize on every
+infinite path. Failure of rank is exactly a reachable
+literal cycle or a growing path with one stable valid
+infinite spine. No large-cardinal hypothesis is used.
+
+[A-R630–633](notes/A-R633.md) shows that finite-cap
+accessibility rules out cycles and requires arbitrarily
+late cap escapes in any growing obstruction. Infinitely
+many M steps force its whole stable spine to be complete.
+
+[A-R634–638](notes/A-R638.md) treats the eventual M-free
+case: every row of its stable spine inherits its whole
+width/step predecessor signature from one finite tape.
+
+[A-R639–645](notes/A-R645.md) excludes literal cycles
+unconditionally for every valid pattern. The normalized
+budget at the least recurrent live row forces all infinite
+raw paths to grow beyond every length bound. General I-1
+is now exactly the remaining constrained-spine obstruction.
+
+[A-R646–651](notes/A-R651.md) gives an I3 rank-existence
+argument for every valid raw BLP, using bounded owners and
+finite model changes. Lean checks that linear self-copy
+reproduces every dyadic E child and checks the abstract
+least-bad-cap implication. The set-theoretic argument
+is external; unconditional well-foundedness and ordinal
+identification still remain open.
+
+[A-R652–659](notes/A-R659.md) makes completeness an
+invariant after the first M, with an exact first-M
+rank frontier. Every proper valid prefix of a ranked
+complete pattern is an actual strict raw descendant.
+
+[A-R660–668](notes/A-R668.md) proves an unconditional
+equivalence: all valid literal patterns have ranks if
+and only if all valid **complete** literal patterns have
+ranks. An E move commutes with finite completion, using
+a reverse sweep through copies of a changed internal row.
+The remaining infinite-path obstruction can be sought
+entirely in the complete component.
+
+[A-R669–673](notes/A-R673.md) proves that completion is
+confluent on valid tapes. Its unique complete form
+commutes literally with the same E index. This is not
+a comparison of ordinal rank values.
+
+[A-R674–679](notes/A-R679.md) proves that the complete
+counterexample must use M infinitely often or return to
+strictly earlier cuts infinitely often on an M-free tail.
+Two consecutive limit openings cannot point into another
+replica; staying in the same replica strictly shrinks width.
+
+[A-R680–686](notes/A-R686.md) separates general I-1 into
+rank existence for pure node charts with unrestricted
+backward links, and exclusion of complete paths with
+infinitely many M calls. Every M-free move is preserved
+by literal projection to the pure node calculus.
+
+[A-R687–692](notes/A-R692.md) expresses the pure-node
+obligation as well-foundedness of an executable word
+rewrite using just root markers and backward pointers.
+The encoding, decoding, and individual raw calls agree
+exactly; recurrent M remains an independent obligation.
+
+[A-R693–701](notes/A-R701.md) computes exact ordinal
+increments for arbitrary one-owner words and a family
+of crossed two-owner bands over any ranked complete
+prefix. It also rules out a descent score based only on
+absolute cut and opened width; resolving the general
+pointer calculus requires richer information.
+
+[A-R702–707](notes/A-R707.md) calculates the exact
+completion cost of M as the original sum of insertion
+lengths. A four-entry step-one terminal on a complete
+tape can create arbitrarily many nonempty chains in one
+copy, so recurring M is not the affine E problem.
+
+[A-R708–712](notes/A-R712.md) proves that the address-only
+calculus can use any cofinal set of copy counts, not only
+powers of two. The equivalence is pointwise for valid
+words and does not change the recurring-M obligation.

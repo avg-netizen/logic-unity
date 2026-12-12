@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.RawStablePrefixAccess
+import LogicUnity.CrossRepo.RawCompletionTransport
+
+#check LogicUnity.CrossRepo.RawStableFrontier.FirstMExit
+#print axioms LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice
+#print axioms LogicUnity.CrossRepo.RawCompletionTransport.inserted_transport
+#print axioms LogicUnity.CrossRepo.RawStableSweep.M_stabilizes
+#print axioms LogicUnity.CrossRepo.RawStableFrontier.raw_stable
+#print axioms LogicUnity.CrossRepo.RawStableFrontier.ranked_iff_early_and_exits
+#print axioms LogicUnity.CrossRepo.RawStablePrefixAccess.complete_proper_prefix_strict

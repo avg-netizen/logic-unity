@@ -121,6 +121,41 @@ private theorem expand_power (X : Block) (v : V4) (n D : ℕ)
     have lt : D < j := by simp at hj;omega
     simp [N,kill j lt]
 
+/-- If a pad sends the suffix column into a regular subspace, the marked value
+is polynomial in a fixed-length binary prefix after subtracting the prefix offset. -/
+theorem padded_prefix_polynomial (I : MatrixInterp 4) (k D : ℕ)
+    (U : Submodule ℝ V4) (uf : acts (leading I .f) U) (ut : acts (leading I .t) U)
+    (wit : ∃ f X : Block, X*f = f*X^2 ∧ (X-1)^4 = 0 ∧ acts (X-1) U ∧
+      (∀ v ∈ U, f *ᵥ v = leading I .f *ᵥ v) ∧ (∀ v ∈ U, (f*X) *ᵥ v = leading I .t *ᵥ v))
+    (dim : Module.finrank ℝ U ≤ D+1) :
+    ∃ coeff : List Sym → List Sym → ℕ → ℝ, ∀ (p : List Bool) (pad tail : List Sym),
+      p.length = k → linearWord I pad *ᵥ wordColumn I tail ∈ U →
+      I.eval ([.lmark] ++ binWord p ++ pad ++ tail) 0 4 =
+        wordColumn I ([.lmark] ++ binWord p ++ pad) 0 +
+          ∑ j ∈ Finset.range (D+1), ((bitNumber p).choose j : ℝ) * coeff pad tail j := by
+  obtain ⟨f,X,hx,hz,un,af,at'⟩ := wit
+  let left := linearWord I [.lmark]
+  refine ⟨fun pad tail j => ((left * f^k) *ᵥ (((X-1)^j) *ᵥ
+    (linearWord I pad *ᵥ wordColumn I tail))) 0, ?_⟩
+  intro p pad tail hp mem
+  let z := linearWord I pad *ᵥ wordColumn I tail
+  have ex := expand_power X z (bitNumber p) D
+    (fun j hj => powers_kill _ _ un hz (dim.trans (by omega)) z mem)
+  have pre := (prefix_normal I U f X hx uf ut af at' p z mem).2
+  let u := [.lmark] ++ binWord p ++ pad
+  change wordColumn I (u ++ tail) 0 = _
+  have sep := congrFun (wordColumn_append I u tail) 0
+  rw [sep]
+  change (linearWord I u *ᵥ wordColumn I tail) 0 + wordColumn I u 0 = _
+  rw [show linearWord I u = (left * linearWord I (binWord p)) * linearWord I pad
+    from (linearWord_append _ _ _).trans (by rw [linearWord_append])]
+  simp only [← mulVec_mulVec]
+  change (left *ᵥ (linearWord I (binWord p) *ᵥ z)) 0 + wordColumn I u 0 = _
+  rw [pre,hp,← mulVec_mulVec,mulVec_mulVec _ left (f^k),ex,Matrix.mulVec_sum,Finset.sum_apply]
+  simp only [Matrix.mulVec_smul,Pi.smul_apply,smul_eq_mul]
+  rw [add_comm]
+  simp only [← mulVec_mulVec, z, u]
+
 /-- A binary model on a subspace gives a polynomial for every permitted pad which lands there. -/
 theorem model_from_range (I : MatrixInterp 4) (k h D : ℕ) (allow : List (Fin 3) → Bool)
     (U : Submodule ℝ V4) (uf : acts (leading I .f) U) (ut : acts (leading I .t) U)
@@ -129,35 +164,15 @@ theorem model_from_range (I : MatrixInterp 4) (k h D : ℕ) (allow : List (Fin 3
     (dim : Module.finrank ℝ U ≤ D+1)
     (inside : ∀ c : List (Fin 3), c.length = h → allow c = true → ∀ v : V4, linearWord I (c.map tritSym) *ᵥ v ∈ U) :
     PadModel I k h D allow := by
-  obtain ⟨f,X,hx,hz,un,af,at'⟩ := wit
-  let left := linearWord I [.lmark]
-  let col := fun (c : List (Fin 3)) (s : List Bool) =>
-    linearWord I (c.map tritSym) *ᵥ wordColumn I (binWord s ++ [.rmark])
-  let coeff : PadKey → ℝ
+  obtain ⟨coeff,hcoeff⟩ := padded_prefix_polynomial I k D U uf ut wit dim
+  refine ⟨fun key => match key with
     | .offset p c => wordColumn I ([.lmark] ++ binWord p ++ c.map tritSym) 0
-    | .term c s j => ((left * f^k) *ᵥ (((X-1)^j) *ᵥ col c s)) 0
-  refine ⟨coeff,?_⟩
+    | .term c s j => coeff (c.map tritSym) (binWord s ++ [.rmark]) j, ?_⟩
   intro e hp hc ok
-  let z := col e.trits e.tailBits
-  have mem : z ∈ U := inside e.trits hc ok _
-  have ex := expand_power X z (bitNumber e.prefixBits) D
-    (fun j hj => powers_kill _ _ un hz (dim.trans (by omega)) z mem)
-  have pre := (prefix_normal I U f X hx uf ut af at' e.prefixBits z mem).2
-  let u := [.lmark] ++ binWord e.prefixBits ++ e.trits.map tritSym
-  let w := binWord e.tailBits ++ [.rmark]
-  rw [show e.word = u++w by simp [PadPoint.word,u,w,List.append_assoc]]
-  change wordColumn I (u++w) 0 = _
-  have sep := congrFun (wordColumn_append I u w) 0
-  rw [sep]
-  change (linearWord I u *ᵥ wordColumn I w) 0 + wordColumn I u 0 = _
-  rw [show linearWord I u = (left * linearWord I (binWord e.prefixBits)) * linearWord I (e.trits.map tritSym)
-    from (linearWord_append _ _ _).trans (by rw [linearWord_append])]
-  simp only [← mulVec_mulVec]
-  change (left *ᵥ (linearWord I (binWord e.prefixBits) *ᵥ z)) 0 + wordColumn I u 0 = _
-  rw [pre,hp,← mulVec_mulVec,mulVec_mulVec _ left (f^k),ex,Matrix.mulVec_sum,Finset.sum_apply]
-  simp only [Matrix.mulVec_smul,Pi.smul_apply,smul_eq_mul]
-  rw [add_comm]
-  simp only [valueOfTerms,terms,List.map_cons,List.sum_cons,List.map_map,Function.comp_apply,Nat.cast_one,one_mul,coeff]
+  have eq : e.word = [.lmark] ++ binWord e.prefixBits ++ e.trits.map tritSym ++
+      (binWord e.tailBits ++ [.rmark]) := by simp [PadPoint.word,List.append_assoc]
+  rw [eq, hcoeff _ _ _ hp (inside _ hc ok _)]
+  simp only [valueOfTerms,terms,List.map_cons,List.sum_cons,List.map_map,Nat.cast_one,one_mul]
   congr 1
 
 

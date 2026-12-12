@@ -1,0 +1,15 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "named_builds": {
+    "LogicUnity.Lanes.AstraA6.OwnerWindowDescent": 3038
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/Lanes/AstraA6/OwnerWindowDescent.lean": "7c20c1921f5ce1b9540fdbe33bdbd8d93f19d65aa9172e842136714078e0a063",
+    "tracks/A-reflection-algebra/notes/A-R63.md": "62eb4b37639a56bb714c19dc2c7e144b82b048ed2e1b059c91c60db4f53e1517"
+  },
+  "scope": "Exact replication, narrowing recurrence and width-one limitation. Not a rank-existence proof or a full verification gate."
+}

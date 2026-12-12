@@ -1,0 +1,9 @@
+import LogicUnity.CrossRepo.WideEarlyAtomResidual
+import LogicUnity.CrossRepo.WideLateResidual
+
+#check LogicUnity.CrossRepo.WideEarlyResidual.early_residue_anchor
+#check LogicUnity.CrossRepo.WideEarlyAtomResidual.original_early_prelude
+#check LogicUnity.CrossRepo.WideLateResidual.late_residual_exact
+#print axioms LogicUnity.CrossRepo.WideEarlyResidual.early_residue_anchor
+#print axioms LogicUnity.CrossRepo.WideEarlyAtomResidual.original_early_prelude
+#print axioms LogicUnity.CrossRepo.WideLateResidual.late_residual_preceding

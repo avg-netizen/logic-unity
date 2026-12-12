@@ -1,0 +1,12 @@
+import LogicUnity.CrossRepo.WideOriginalCompanionFrontier
+
+open LogicUnity.CrossRepo
+#check WideFrozenFan.recall_call
+#check WideFrozenFan.frozen_fan_exists
+#check WideOriginalCompanionFrontier.zero_leaf_calls
+#check WideOriginalCompanionFrontier.all_tile_callbacks
+#check WideOriginalCompanionFrontier.seed_rank_iff_original_companions
+#print axioms WideFrozenFan.frozen_fan_exists
+#print axioms WideOriginalCompanionFrontier.zero_leaf_calls
+#print axioms WideOriginalCompanionFrontier.all_tile_callbacks
+#print axioms WideOriginalCompanionFrontier.seed_rank_iff_original_companions

@@ -1,0 +1,9 @@
+import LogicUnity.CrossRepo.WideFourthEndpoints
+import LogicUnity.CrossRepo.WideCoreDeletion
+
+#print axioms LogicUnity.CrossRepo.WideCoreDeletion.seam_in_initial_site
+#print axioms LogicUnity.CrossRepo.WideCoreDeletion.core_del
+#print axioms LogicUnity.CrossRepo.WideCoreDeletion.lone_core_rank_iff
+#print axioms LogicUnity.CrossRepo.WideNextFrame.nextLimit_frame
+#print axioms LogicUnity.CrossRepo.WideWarmNormalize.actual_to_mixed_exact
+#print axioms LogicUnity.CrossRepo.WideRenewalCarry.actual_cold_carries_exact

@@ -1,0 +1,16 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.OriginalAllOnePartner": 3284
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/OriginalAllOnePartner.lean": "8ecbe265b9fa038cedc02f1954f0699eaac5362f487d26cfb5650977b4ad2d55",
+    "tracks/A-reflection-algebra/notes/A-R67.md": "66980d4dabb54f31c7d605043c14cbab8968b72b468ca9451f5b06b48bc65d24"
+  },
+  "scope": "Every finite leading coefficient and finite source offset count of the depth-zero original signed gadget, simultaneous square partner and literal raw rank. Exact ordinal multiplier and short-tail phases. Not higher nested depths or the full gate."
+}

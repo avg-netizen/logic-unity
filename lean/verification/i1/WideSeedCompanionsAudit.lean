@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideSeedCompanions
+
+#print axioms LogicUnity.CrossRepo.WideHeaderCompanions.tile_companion_numeric
+#print axioms LogicUnity.CrossRepo.WideSeedCompanions.first_landing_exists
+#print axioms LogicUnity.CrossRepo.WideSeedCompanions.warm_companion_numeric
+#print axioms LogicUnity.CrossRepo.WideSeedCompanions.seed_companion_numeric

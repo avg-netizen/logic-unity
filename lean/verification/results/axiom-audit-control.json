@@ -1,0 +1,10 @@
+{
+  "result": "passed",
+  "control": "deliberate proof gap rejected",
+  "injected_dependency": "sorryAx",
+  "lean_exit_code": 1,
+  "checked_at_utc": "2026-12-11T09:07:29.986363+00:00",
+  "audit_sha256": "65324e938800efd39b651561ae045b7ce91950854fdae275c1958f9561017e59",
+  "control_source_sha256": "f4bd7157aa3b49c5f6296888da50ddb72c1f3dac6429de2f19ed4805f9ec86ee",
+  "diagnostic": "Unexpected axioms in LogicUnity.Lanes.AstraC4.auditRejectedGap: [sorryAx]"
+}

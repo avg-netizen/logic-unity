@@ -1,0 +1,15 @@
+import LogicUnity.CrossRepo.RawOrderedCopy
+import LogicUnity.CrossRepo.WideNativeReachableCapsules
+
+open LogicUnity.CrossRepo
+
+#check RawOrderedCopy.ap_ordered
+#check WideNativeHeadCapsule.empty_to_capsule
+#check WideHeadRowTrace.RowTrace.peel
+#check WideNativeCapsulePhase.capsule_fan
+#check WideNativeCapsuleCopies.opens
+#check WideNativeCapsuleCountdown.positive_child
+#check WideNativeCapsuleCountdown.zero_child
+#check WideNativeReachableCapsules.seed_iff_older_targets
+#print axioms RawOrderedCopy.ap_ordered
+#print axioms WideNativeReachableCapsules.seed_iff_older_targets

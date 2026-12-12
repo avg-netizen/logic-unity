@@ -1,0 +1,15 @@
+import LogicUnity.CrossRepo.WideOriginalEmptyCarrierFrontier
+import LogicUnity.CrossRepo.RawPaidSimulation
+
+open LogicUnity.CrossRepo
+#check WideHeaderMachine.path_entry
+#check WideNativeCompanionExit.launch_leaf_entry
+#check WideNativeRootDecode.decode_original
+#check WideOriginalEmptyCarrierFrontier.empty_leaf_frontier
+#check WideOriginalEmptyCarrierFrontier.seed_rank_iff_reentered_empty
+#check RawPaidSimulation.exact_of_two
+#print axioms WideHeaderMachine.path_entry
+#print axioms WideNativeRootDecode.decode_original
+#print axioms WideOriginalEmptyCarrierFrontier.empty_leaf_frontier
+#print axioms WideOriginalEmptyCarrierFrontier.seed_rank_iff_reentered_empty
+#print axioms RawPaidSimulation.exact_of_two

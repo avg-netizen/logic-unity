@@ -13,6 +13,34 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 from bit_moments import NAMES, derive, word  # noqa: E402
 
 
+SLICE_LEMMA = """/-- Assemble separately checked finite slices without re-evaluating their predicates. -/
+private theorem all_tail_of_slices {α : Type} (xs : List α) (p : α → Bool)
+    (a n : ℕ) (hchunk : ((xs.drop a).take n).all p = true)
+    (htail : (xs.drop (a + n)).all p = true) : (xs.drop a).all p = true := by
+  have h := congrArg (fun ys : List α => ys.all p) (List.take_append_drop n (xs.drop a))
+  simp only [List.all_append, List.drop_drop, hchunk, htail, Bool.true_and] at h
+  exact h.symm
+
+"""
+
+
+def sliced_all(name, xs, predicate, count, size=16):
+    """Bound each closed kernel reduction while retaining the original all theorem."""
+    chunks = (count + size - 1) // size
+    out = []
+    for i in range(chunks):
+        out.append(f"private theorem {name}_chunk_{i} :\n"
+                   f"    ((({xs}).drop {i * size}).take {size}).all {predicate} = true := by decide\n")
+    expression = xs if xs.isidentifier() else f"({xs})"
+    out.append(f"theorem {name} : {expression}.all {predicate} = true := by\n")
+    out.append(f"  have h{chunks} : (({xs}).drop {chunks * size}).all {predicate} = true := by decide\n")
+    for i in reversed(range(chunks)):
+        out.append(f"  have h{i} := all_tail_of_slices ({xs}) {predicate} {i * size} {size}\n"
+                   f"    {name}_chunk_{i} h{i + 1}\n")
+    out.append("  simpa only [List.drop_zero] using h0\n")
+    return "".join(out)
+
+
 def emit(D, k):
     res = json.load(open(os.path.join(HERE, "..", "results", f"bit_moments_D{D}_k{k}.json")))
     cert = res["certificate"]
@@ -60,14 +88,12 @@ def valid (e : RoutedMomentEdge) : Bool :=
     out.append(f"""
 theorem e0_uses (r : Rule) : (r, position r) ∈ e0.path := by cases r <;> decide
 theorem e0_valid : valid e0 = true := by decide
-theorem rest_valid : rest.all valid = true := by decide
-theorem lengths : data.all (fun e => e.src.length == {k} && e.dst.length == {k}) = true := by decide
+{SLICE_LEMMA}{sliced_all("rest_valid", "rest", "valid", len(cert) - 1)}theorem lengths : data.all (fun e => e.src.length == {k} && e.dst.length == {k}) = true := by decide
 
 def agrees (m : List Bool) : Bool :=
   !(decide (m.count true ≤ {D})) || (moment data MomentEdge.src m == moment data MomentEdge.dst m)
 
-theorem balanced : (allMasks {k}).all agrees = true := by decide
-
+{sliced_all("balanced", f"allMasks {k}", "agrees", 1 << k)}
 /-- **Every interpretation, in every dimension, whose binary words have bit degree at most
 {D} has no strict rule.** -/
 theorem no_strict_of_bitDegree{D} {{d : ℕ}} (I : MatrixInterp d) (hw : I.WeaklyOrients)

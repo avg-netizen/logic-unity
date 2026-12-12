@@ -566,3 +566,520 @@ nested-gadget family at every depth (`raw_gadget_level`): k markers with d + 1 p
 copies, x bare markers, a leaf ↦ veblenWith ((Sd d)^[k] (ω^·)) (1 + x) 0; the reflection side
 (oracle) shows d + 1 nested gadgets with top b_(d+1)·k + a·x notating ϑ(Ω^(d+2)·k + Ω·x)
 for d ≤ 1. Exact two-sided (from definitions) up to φ(ω,0): A-R42, A-R44.
+
+**B5, addendum 2026-12-10 (A-R46–A-R48): exact families and the small Veblen endpoint.**
+The source bank in `logic-lineages` contains Wilken 2006 Theorem 3.9, which supplies the
+missing reflection upper half for every single-arc shape. A-R46 identifies the canonical
+additive order-one language, constructs the least witnesses e_j=a*omega^j, and pairs
+their least a=phi_(-1+tau)(0) with Unity's existing raw-row rank. The gamma gadget also
+has the exact least tuple (Gamma_0,Gamma_0^2,Gamma_0^2+Gamma_0), and reach is bounded
+below Gamma_0 for every smaller source point. These are hand deductions from a read
+source and existing Lean results; the new bridges are not yet Lean theorems.
+
+A-R47 removes the remaining notation guess for P_d and Xi: the derivative of `Sd d`
+is the standard level-(d+1) Veblen diagonalization operator. Thus Xi is the small Veblen
+ordinal, and the complete local pending-copy grammar has exactly the ranks below it.
+A-R48 combines that dictionary with Wilken's Theorem 4.16 to give an exact two-sided
+bridge at every finite gadget depth, every positive finite multiplicity, and every finite
+ordinary tail: theta_W(Omega^(d+2)*k+Omega*x). Explicit partners b_i=a^(i+1) witness the
+upper bounds. Theorem 48.2 extends this to every positive finite-CNF high coefficient
+tau<omega^omega: theta_W(Omega^(d+2)*tau+Omega*x), with finite x at successor tau
+and x=0 at nonzero limit tau. Its finite absorption equations give canonical high nodes
+a^(d+2)*omega^j and prove minimality without an unexpressed principality hypothesis.
+Thus every mixed-top row in A-R45, including every raw_P rung, has an exact reflection
+counterpart. Commutation with all reflection operations outside this translated
+fragment remains open.
+
+The transfer also fixes a source-convention error. Wilken's epsilon-based theta and the
+PORAL display differ at finite single-arc indices: theta_W(0)=epsilon_0, while the
+recorded display for epsilon_0 is theta(Omega_1). The intrinsic Veblen statements are
+unchanged. No identification of the two theta notations is used without its index map.
+
+This serves lineages' additive-reflection analysis and its comparison with the Qi
+calculus. It does not settle the broad II6/II7 originals or papers 18/20's all-ground
+standard-control comparison. The private lineages companion records these boundaries.
+
+**B3, addendum 2026-12-10 (C-R21): stable kernels constrain the mixed-base invariant.**
+The six radix equations themselves force equal mixed ranks for corank-one digits with
+rank-stable F. This is independent of positivity, ordinal height, and field: a direct-sum
+argument with im F and ker F excludes both unequal-rank configurations. It narrows the
+real dimension-four exact-leading Collatz residual to simultaneous rank-two drops.
+The weak diagonal example survives, so the next exclusion still needs the marked
+scalar value or a strict gap; the leading equations alone do not settle it.
+
+**B3, further addendum 2026-12-10 (C-R22): a finite criterion for the marked scalar.**
+For the first leading row l of the left marker, the d vector equations
+l F^a(T-F)=0, 0<=a<d, force marked bit degree at most one by Cayley–Hamilton
+and homogeneous-row annihilation. The existing moment certificate then excludes
+strictness under the usual first-entry bounds. For diagonal digit blocks, all weak
+radix gaps sum to zero, and the left-marker inequalities force these equations.
+This proves a strictness exclusion in every dimension with arbitrary nonnegative
+affine columns and marker matrices. The non-diagonal residual needs a proof of
+marked annihilation or another scalar bound; an unordered algebraic quotient
+does not automatically carry the strict gap.
+
+**B5, continuation 2026-12-10 (A-R49–A-R50): the next row structures are necessary.**
+A-R49 proves the all-n transient normalization of the complete BO children:
+paired(n) reaches the recursive first limit L_n after 3n+4 moves. Full BO rank
+existence is exactly rank existence for this family, or an unbounded subsequence;
+when it exists, the full rank is their supremum. The shifted-deletion obstruction
+still prevents reading this recurrence as an ordinal assignment.
+
+A-R50 uses the same Lineages source to prove the four-node big-Veblen and
+Bachmann–Howard minima, and the uniform long-partner family
+theta_W(Omega^(Omega^(k-1))), k>=2. These values exceed the complete local
+pending grammar's small-Veblen bound. Hence that grammar cannot receive a
+value-preserving translation of these finite reflection patterns. A different
+row mechanism is mathematically required, rather than merely a larger parameter
+inside the old grammar. The newer IBLP theorem concerns different rows and moves;
+the endpoint-erasure map already fails its row-shape invariant and supplies no
+current rank-existence transfer for original p_init/p_BO.
+
+**B3, continuation 2026-12-10 (C-R23–C-R24): retain the marked comparisons.**
+C-R23 transports the existing scalar comparison certificates to an observable
+quotient without putting a positive cone on it. Exact-leading strictness needs
+at least four observable dimensions; in dimension four all augmented reachable
+directions must be present and visible. This also excludes the same-sign common
+kernel in one branch of the rank-two residual.
+
+C-R24 gives an exact finite calculation of marked degree from full homogeneous
+matrices. Finite degree is automatically at most the affine dimension. A strict
+dimension-four candidate must therefore have a visible persistent difference
+space. Its exact weak non-diagonal model shows why a left-visible difference
+mode alone is insufficient: the right marker and affine columns can make it
+irrelevant to every marked coefficient.
+
+## Formal verification update for the structural bridge
+
+The new Lean results certify the matrix-side interfaces of C-R21/C-R22/C-R24
+and the uniform structural/completion part of the BO family in A-R49. In
+particular, `AstraC4.marked_word_eq_coef` proves that the generic linear
+representation's coefficients are exactly the original full homogeneous
+`MatrixInterp.coef`, with both markers and all affine columns. The degree
+dichotomy therefore applies directly to the repository's interpretation
+problem. The BO lemmas use the original `OpusA6.L` literal rows.
+
+The additive-reflection and ordinal-name transfers in A-R46–A-R48/A-R50
+remain source-backed hand proofs. The new compiler receipts do not change
+those grades or the stronger Lineages II-6/II-7 problem statuses. Exact
+coverage is recorded in [lean/verification](lean/verification/README.md).
+
+The checked BO trace transports literal copies and completions through a
+stable header. This gives the rank-existence reduction for the original BO
+pattern from its literal rows. On the Collatz side, the common binary image
+is a checked constraint on strict real dimension-four exact-leading
+interpretations. A scalar contradiction still has to account for the two
+markers and affine columns. See [A-R52](tracks/A-reflection-algebra/notes/A-R52.md)
+and [C-R26](tracks/C-collatz/notes/C-R26.md).
+
+[C-R27](tracks/C-collatz/notes/C-R27.md) checks that the marked scalar
+comparisons pass through the reachable and observable quotient. In a strict
+dimension-four candidate no direction can be lost from this quotient. For a
+strict digit or right-marker rule, a positive marked suffix difference
+supplies the seed for this conclusion.
+
+The ternary kernel line is now supplied by the radix equations on the
+common binary image. The observable obstruction applies to this same
+line in the original leading coordinates, where it forces mixed signs.
+The accompanying ternary image plane is also preserved by both binary
+maps. [C-R28](tracks/C-collatz/notes/C-R28.md)
+
+The binary-then-ternary products now restrict the marked tail to a plane
+or line on which the earlier binary digits act polynomially in their
+numerical value. The checked rewrite moments cancel that dependence and
+the affine offset while keeping both original markers. The strictness
+exclusion covers exact-leading dimension four. [C-R29](tracks/C-collatz/notes/C-R29.md)
+
+The literal BO rank reduction now carries the relative gain from the
+copied five-row gadget through all positive first limits in Lean. Each
+successive ranked first limit gains at least Ξ·ω³, and the full supremum
+has lower bound Ξ·ω⁴ whenever the original BO has a rank. The argument
+uses the original copy and completion rules on the shifted rows.
+[A-R53](tracks/A-reflection-algebra/notes/A-R53.md)
+
+The difference-space recurrence also transports local word vanishing
+along invariant subspaces and from leading to homogeneous coordinates.
+In the reducible source-singleton case this keeps the original affine
+columns and markers while giving a finite marked degree bound from a
+regular complementary component. [C-R30](tracks/C-collatz/notes/C-R30.md)
+
+Coordinate projection now transfers exact radix equations and binary
+difference words between the padded matrices and the actual component
+minors. In a regular-binary two-state component, the common ternary
+kernel exactly identifies the line carrying persistent differences.
+[C-R31](tracks/C-collatz/notes/C-R31.md)
+
+A nonnegative nilpotent rank-two ternary digit would make a coordinate
+axis the common ternary kernel on a three-state component. Preservation of
+that axis by all five digits contradicts strong connectivity.
+Together with the incident-image descent, this puts the persistent
+binary action on a line complementary to the ternary image plane.
+[C-R32](tracks/C-collatz/notes/C-R32.md)
+
+Using the empty binary tail as an anchor keeps the original affine
+contributions and both markers in the padded moment argument. The
+three-state image-plane bound then supplies a quadratic model in
+individual prefix bits, with one extra difference available for the
+source coordinate. Exact rewrite moments cancel this model and close
+the regular-binary source-singleton case.
+[C-R33](tracks/C-collatz/notes/C-R33.md)
+
+The moment checker now takes the endpoint word layout as a parameter.
+It handles a fixed binary zero on the right and a trit on the left
+using the same rewrite replay and feature balance. In the left-padded
+case, the last homogeneous coordinate gives a cubic coefficient shared
+across suffixes. [C-R34](tracks/C-collatz/notes/C-R34.md)
+
+Rebasing the relative Veblen hierarchy shifts its ordinal indices by
+left addition. At the first diagonal derivative, epsilon fixed points
+absorb the shift by one, giving the first absorption identity needed
+in A-R47. [A-R54](tracks/A-reflection-algebra/notes/A-R54.md)
+
+Adjoining an identity scalar lets the dimension-four rank lemmas
+control the actual singular binary minors on the three-state source
+component. On their common image plane, the rank-one ternary geometry
+gives a fixed binary–trit pad with linear prefix moments. At a sink,
+two copies of the middle trit remove the singleton coordinate and
+enter the ternary image plane. [C-R35](tracks/C-collatz/notes/C-R35.md)
+
+The shared first positive stage of two range-intersection hierarchies
+lies in both initial ranges. That containment makes the initial range
+redundant at every nonzero limit and supports the derivative-absorption
+induction through all positive finite arities.
+[A-R55](tracks/A-reflection-algebra/notes/A-R55.md)
+
+On a singular-binary sink complement, the fixed left binary kills the
+kernel line after the difference word descends to it. For unequal
+singleton diagonals, the corresponding right binary–trit pad enters
+the image plane. The shared coordinate model retains the contribution
+from the last homogeneous coordinate on the left and anchors the suffix
+gap on the right. [C-R36](tracks/C-collatz/notes/C-R36.md)
+
+The intrinsic `Lv` and `Sd` actions now agree with the
+range-intersection hierarchy at the stages needed for the BO bound.
+The independent fixed-point recurrence for finite Veblen coordinates
+identifies its supremum with SVO and transfers the existing Ξ·ω⁴ bound.
+[A-R56](tracks/A-reflection-algebra/notes/A-R56.md)
+
+Two pads can control different parts of a component filtration. In a
+`2+2` support, a right pad makes the first difference enter the sink
+and a left pad kills the next difference there. Anchoring at an empty
+tail then turns this statement about leading matrices into a linear
+model of the full marked values. [C-R37](tracks/C-collatz/notes/C-R37.md)
+
+The finite-exponent single-arc and Γ-gadget translations now have a
+kernel-checked comparison under Wilken reach laws. The positive-index
+reach law gives the single-arc least sources. Its combination with
+short-offset divisibility gives least partners. [A-R57](tracks/A-reflection-algebra/notes/A-R57.md)
+
+In an ordered singleton support, each difference removes one state
+in a matching interval, and each middle trit removes one state in an
+unequal interval. The same filtration checks separate difference
+thresholds on either side of a trit pad. [C-R38](tracks/C-collatz/notes/C-R38.md)
+
+The short-offset reach law bounds each partner in a nested gadget
+by a power of the base. The endpoint reach then restricts to the
+top of the canonical power tuple, which realizes the other edges.
+[A-R58](tracks/A-reflection-algebra/notes/A-R58.md)
+
+Cayley–Hamilton reduces each difference-space step to finitely many
+powers, and dimension bounds the reachable seed words. Their combination
+turns the all-word degree condition into an exact bounded coefficient
+test. The homogeneous adapter preserves the affine column and both
+original markers; it gives a 29-letter coefficient witness for every
+strict real dimension-four candidate. [C-R39](tracks/C-collatz/notes/C-R39.md)
+
+The nested-gadget lower bound now crosses back to the original Lineages
+presentation. Multiplicative closure of a short original reach supplies
+the canonical power bounds, while original order and reflexivity turn
+the endpoint, high-node, and finite-top exclusions into exact terminal
+row classifications. The original-presentation upper half remains open.
+[A-R59](tracks/A-reflection-algebra/notes/A-R59.md)
+
+Adjacent-block swaps now connect missing support entries with strictness
+exclusions. In every remaining ordered pair layout of a strict candidate, removing either
+adjacent connection permits a forbidden ordering. Separately, an extra
+right difference removes the homogeneous coordinate, while suffix
+differences already have that coordinate zero. This converts the leading
+mixed bounds into full affine coefficient bounds and constrains the
+offsets used in the marked rewrite models. [C-R40](tracks/C-collatz/notes/C-R40.md)
+
+## 2026-12-11 — Qi fundamental steps and the Lineages II-6 signed core
+
+[A-R213](tracks/A-reflection-algebra/notes/A-R213.md) computes the
+ordinary row-one minimum for a literal fundamental child. The last
+block changes power and gets coefficient ω. [A-R212](tracks/A-reflection-algebra/notes/A-R212.md)
+transfers the necessary reach and forces the limit using one addition
+equation. This yields cofinally many actual signed-core members below
+SVO. The argument needs a positive lower bound for every copied
+endpoint. A translation giving only a supremum identity would leave
+that step unproved.
+
+## 2026-12-11 — X0014 · From open mixed rows to IV-6 levels
+
+The coefficient c of a finite height list indexes a normal sequence
+of literal ranks at fixed depth. [A-R216](tracks/A-reflection-algebra/notes/A-R216.md)
+and [A-R217](tracks/A-reflection-algebra/notes/A-R217.md) give the least
+reflection source for every nonempty list and a finite signed-core
+witness containing both ends of its edge. Keeping the entire prefix
+when taking E is essential, including when the prefix has limit shape.
+
+[A-R219](tracks/A-reflection-algebra/notes/A-R219.md) connects the
+supremum SVO of the earlier raw family to a further sequence of
+reflection minima by the identity ω^(ω^(a+1)) = a^ω at epsilon a.
+Iterating the double omega power yields core coordinates cofinal
+in the first level-one point. A literal Qi operation generating
+those higher minima would extend the bridge beyond SVO.
+
+## 2026-12-11 — X0015 · IV-6 as an exact cap test in II-6
+
+[A-R225](tracks/A-reflection-algebra/notes/A-R225.md) identifies J
+with unbounded ordinary first-row reach. In the richer language,
+[A-R226](tracks/A-reflection-algebra/notes/A-R226.md) recovers that
+same class up to the first proper second-row source a by asking
+whether a source reaches the first target b. Every successful source
+fails at b+1 since a copy of the proper pair would have to occur
+strictly below it. Thus the second row changes the answer to an
+ordinary unboundedness test at a specific target.
+
+The two coordinate systems meet in the signed core. It contains the
+entire interval below J's entry at ω and both ends of the proper pair.
+The [Qi translation](tracks/A-reflection-algebra/notes/A-R220.md)
+supplies simultaneous finite tests inside this framework. A further
+bridge would realize a sequence of literal rows whose least sources
+enumerate the first ω members of J. No such constructor is proved here.
+
+## 2026-12-11 — X0016 · The one-row core and the first two-row witnesses
+
+[A-R231](tracks/A-reflection-algebra/notes/A-R231.md) gives the identity
+`iv6 x ↔ x = canonicalCoreType 1 true` for the signed additive core.
+Thus the IV-6 candidate has a second description by finite signed
+minimality. [A-R227](tracks/A-reflection-algebra/notes/A-R227.md)
+measures the first change caused by the second row. Throughout [μ,λ)
+the least possible maximum jumps to the first proper second-row
+target b, even for the single coordinate μ. Reaching a bound above
+μ by a family of first-row minimal realizations alone is impossible.
+
+[A-R229](tracks/A-reflection-algebra/notes/A-R229.md) gives finite
+samples for paths with repeated marker-depth changes. Their ranks
+remain below SVO, and the order-one version of the sample forces
+both ends of each translated edge inside [0,μ). A constructor
+intended to force μ itself must go beyond ordinary one-row witnesses.
+
+## 2026-12-11 — X0017 · Recovering a second-row pair from the ordinary language
+
+[A-R232](tracks/A-reflection-algebra/notes/A-R232.md) recovers the
+first proper additive second-row pair as the componentwise least
+proper pair passing a two-block extension test in the ordinary
+one-row language. Its [consecutive IV-6 endpoints](tracks/A-reflection-algebra/notes/A-R235.md)
+let us quantify over arbitrary ordinal tuples in the second block.
+This gives a specific one-row question whose answer decides whether
+the ω-th intersection point has a signed II-6 witness through b.
+
+The [fixed-image cap lemma](tracks/A-reflection-algebra/notes/A-R236.md)
+and [signed transport](tracks/A-reflection-algebra/notes/A-R237.md)
+show how far ordinary placement carries over. It suffices through b
+because the only proper second-row edge there is (a,b), and both
+ends can be held fixed. Beyond b the ordinary and simultaneous
+first rows differ.
+
+[The literal Qi translation](tracks/A-reflection-algebra/notes/A-R234.md)
+places both coordinates of each closed endpoint in the signed II-6
+core. The final rank remains below SVO. This gives an operation
+calibration inside the known region of the core.
+
+## 2026-12-11 — X0018 · Testing the reach thresholds against the signed core
+
+The two long-partner criteria from [A-R50](tracks/A-reflection-algebra/notes/A-R50.md)
+now have least realizations in the original additive presentation.
+The [finite family](tracks/A-reflection-algebra/notes/A-R240.md)
+and the [doubled partner](tracks/A-reflection-algebra/notes/A-R239.md)
+both stop strictly inside the ordinary signed core. The base and partner
+share their exact endpoint even in higher presentations. A translation
+to literal Qi rows still needs an operation realizing these endpoints.
+
+The [upward move](tracks/A-reflection-algebra/notes/A-R238.md)
+transports arbitrary signed extensions over a fixed replacement up
+to the next epsilon. The [matrix proof](tracks/A-reflection-algebra/notes/A-R241.md)
+explains why the assignment may be chosen after the challenge. Only
+its effect on the fixed first tuple has to be known in advance.
+
+In Track C, [the common invariant line](tracks/C-collatz/notes/C-R89.md)
+allows arbitrary binary and ternary factors in the masks on either
+side of a trit-one pad. This extends the leading calculation used in
+the finite binary balances to words with interspersed trits.
+
+## X0019 · 2026-12-11
+
+[A-R242](tracks/A-reflection-algebra/notes/A-R242.md) uses the global
+divisibility theorem in Lineages `Proofs.Dec8.IV6EpsilonDoubleGlobal`
+at `0b62da0e` to match entire intervals of epsilon indices. The
+last exponent of a positive offset determines both exact caps. This
+converts an ordinary row calculation into a simultaneous replacement
+for the II-6 two-block test, including challenges in the gaps.
+
+In dimension four the same pair line controls the action on a masked
+word in [QPN](tracks/C-collatz/notes/C-R90.md) and the kernel of an
+ambient product in [the zero-t case](tracks/C-collatz/notes/C-R92.md).
+Its annihilating row gives the positive weights used to bound the
+[NPQ link](tracks/C-collatz/notes/C-R91.md) when F is invertible.
+
+## X0020 · 2026-12-11
+
+[A-R244](tracks/A-reflection-algebra/notes/A-R244.md) exposes the
+supremum used internally in Lineages' `all_levels_reach_next` and
+uses it to reduce the simultaneous order-two first pair to one
+ordinary test per finite IV-6 level.
+
+[A-R243](tracks/A-reflection-algebra/notes/A-R243.md) combines two
+ordinary Lineages results at the pinned revision. Exact post-double
+reach gives the moving final exponent for nonfixed indices.
+Scale shortening and the necessary condition for reaching the
+triple give the exact cap at an isolated epsilon fixed point.
+The lifting argument carries both kinds of cap into a signed
+two-block replacement, uniformly in the second arity.
+
+The dimension-four rank bound controls links in both orientations.
+In [NPQ](tracks/C-collatz/notes/C-R93.md) the incoming column must
+escape a one-dimensional image. In [QPN](tracks/C-collatz/notes/C-R94.md)
+the middle coordinate must detect a line annihilated on the pair.
+
+## X0021 · 2026-12-11
+
+[A-R245](tracks/A-reflection-algebra/notes/A-R245.md) uses the
+Lineages N61 epsilon certificate twice. Including it in the first
+tuple forces a lower bound on the copied boundary. Playing it in the
+second block forces the reverse bound. Together with exact cap
+placement, this allows the ordinary and uniform games to use the
+same two finite levels over different anchors.
+
+[C-R95](tracks/C-collatz/notes/C-R95.md) connects the C-R75 integer
+routes to the C-R90 affine reduction through verified numeric keys.
+[C-R96](tracks/C-collatz/notes/C-R96.md) carries the quotient of the
+two-state component through both markers to a scalar recurrence
+on affine coefficients.
+
+## X0022 · 2026-12-11 · I-1
+
+[A-R247](tracks/A-reflection-algebra/notes/A-R247.md) translates a
+reflection test below a given raw rank into a reachable cofinal
+E family and, equivalently, the failure of all smaller branching
+budgets. [A-R246](tracks/A-reflection-algebra/notes/A-R246.md)
+uses the literal E and normalization laws to pass from the two
+four-row continuation hypotheses to the original mixed archive.
+The branching result places a necessary condition on any future
+rank construction. It supplies no rank for these continuations.
+
+[A-R248](tracks/A-reflection-algebra/notes/A-R248.md) connects binary
+relational composition to the finite order game on tuples. Its unit
+shift counterexample separates this comparison from coherence under
+application on critical indices. Transferring to actual embedding
+patterns would require the extra action data and their verification.
+
+## 2026-12-11 · Two I-1 comparisons after X0022
+
+[A-R249](tracks/A-reflection-algebra/notes/A-R249.md) uses both
+translations of an archive front to connect raw E copies and
+normalization to the same induction for widths three and four.
+The active span can fall while the internal owner grows. Any
+translation to ordinal labels has to account for the enlarged prefix.
+
+[A-R250](tracks/A-reflection-algebra/notes/A-R250.md) links action
+composition to the A-R248 tuple game at depth zero. In the finite
+model, the action on critical indices preserves composition but
+forgets distinctions needed for application. A comparison based
+solely on these actions cannot supply the desired homomorphism.
+
+### X0023 · I-1 · Two exact interfaces
+
+[A-R251](tracks/A-reflection-algebra/notes/A-R251.md) connects the
+normalized BO escape children and width charts to the four-row
+analysis through the weaker bound on old entries.
+[A-R252](tracks/A-reflection-algebra/notes/A-R252.md) recovers
+literal mixed archive marks from cap returns and verifies the
+E step followed by normalization back to a raw rank question.
+
+[A-R253](tracks/A-reflection-algebra/notes/A-R253.md) gives an
+observational characterization of dyadic residues for critical
+cycles. This supplies a test for a candidate projection from the
+finite action side of LU-A-D1. Lineages III25 studies congruences of
+the operation tables. To combine the two results one must identify
+the operations and prove compatibility on the same representations.
+The bridge to additive reflection remains open.
+
+### X0024 · I-1 · From Lineages III25 to finite critical actions
+
+[A-R256](tracks/A-reflection-algebra/notes/A-R256.md) transfers
+`Proofs.III25.value_unique` and `Proofs.III25.dyadic_projection`
+from pinned Lineages into Unity. Choosing the predecessor of the
+generator as origin identifies application in any critical cycle
+with the literal table. Cancellation of successor gives composition
+on the same quotient. The critical-index action needs an additional
+stability test. Coherent factors now exist at all stable levels.
+The identification with reflection and RawBLP remains open.
+
+[A-R254](tracks/A-reflection-algebra/notes/A-R254.md) and
+[A-R255](tracks/A-reflection-algebra/notes/A-R255.md) connect actual
+bare exits to the mixed archive induction and the older-owner copy
+invariant. They turn the normalized four-row release into a new
+decreasing step for BO.
+
+### X0025 · I-1 and III25 · Transfer in both directions
+
+[A-R258](tracks/A-reflection-algebra/notes/A-R258.md) builds the
+canonical critical tower from Lineages III25. Combining it with
+N32 word comparison in [A-R259](tracks/A-reflection-algebra/notes/A-R259.md)
+proves the exact III25 `DJFreenessSupplier` in Unity.
+`late_plateaus` and `ratio_search` instantiate the existing Lineages
+implications with no freeness premise left. The stronger separation
+of all LD-inequivalent terms on a progression assumes unbounded
+first-row periods. The Lineages checkout is unchanged.
+
+[A-R260](tracks/A-reflection-algebra/notes/A-R260.md) compares the
+limit indices to literal raw branching and the reflection long partner.
+A decreasing label at each cofinal limit, allowing finite initial
+exceptions, cannot use just one coherent index at those thresholds.
+This leaves open an E and M interpretation and the possibility of
+comparing only full owner resets after [A-R257](tracks/A-reflection-algebra/notes/A-R257.md).
+
+### X0026 · I-1 · Finite signed diagrams and the five raw rank clauses
+
+[A-R262](tracks/A-reflection-algebra/notes/A-R262.md) uses pinned
+Lineages N61 finiteness of signed minima and the Unity order-one
+core theorem. In the extended grammar E increases sample width.
+M relocates the selected coordinate and resolves its predecessor.
+The two operations agree with enlarging a reflection sample and
+completing the cut. All literal Qi ranks are preserved and reflected.
+The new states depend on an external sequence of finite maps.
+[A-R263](tracks/A-reflection-algebra/notes/A-R263.md) characterizes
+when coherent maps admit ranks and gives a counterexample to a
+purely local signed test.
+
+[A-R261](tracks/A-reflection-algebra/notes/A-R261.md) tests actual
+Qi copies with constant rank increments. The BO resets of
+[A-R264](tracks/A-reflection-algebra/notes/A-R264.md) retain the
+old archive while changing the active owner. Relating these moving
+addresses to the finite reflection maps is still open.
+
+### X0027 · I-1 · Minimal finite witnesses and coherent ranks
+
+[A-R265](tracks/A-reflection-algebra/notes/A-R265.md) uses N61 finite
+minimal antichains to give a sufficient preservation condition for the
+window machine. Every old coordinate has a finite future spectrum when
+its signed minimal witness is preserved. The least recurrent values
+form strictly increasing labels compatible with all placements, which
+the existing five-clause rank theorem turns into rank existence. A
+uniform witness-size bound along each individual orbit is also enough.
+The semantic witnesses still need a syntactic certification mechanism.
+
+[A-R266](tracks/A-reflection-algebra/notes/A-R266.md) shows that signed
+table observations alone cannot supply that mechanism uniformly, even
+after any prescribed finite observation period. Every positive valid
+cut has a rank exactly when the clock's dilations cease; all such
+ranks are finite.
+
+[A-R267](tracks/A-reflection-algebra/notes/A-R267.md) separates the
+source and terminal grammars of a complete BO reset. The preserved
+archive remains available, but a further operation comparison must
+handle terminal owners with a gap of at least active-span plus three.
+There is no nontrivial iteration of the existing seven-row Reset relation.

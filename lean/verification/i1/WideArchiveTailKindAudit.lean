@@ -1,0 +1,5 @@
+import LogicUnity.CrossRepo.WideArchiveTailKind
+
+#print axioms LogicUnity.CrossRepo.WideArchiveTailKind.blocks_last_shape
+#print axioms LogicUnity.CrossRepo.WideArchiveTailKind.last_two
+#print axioms LogicUnity.CrossRepo.WideArchiveTailKind.drain_last_payload

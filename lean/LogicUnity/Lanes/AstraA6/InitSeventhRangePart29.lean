@@ -1,0 +1,187 @@
+import LogicUnity.Lanes.AstraA6.InitSeventhRangePart28
+
+namespace LogicUnity.Lanes.AstraA6
+open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
+open BlockAmplification GapCopy
+set_option maxRecDepth 100000
+set_option maxHeartbeats 18000000
+
+theorem seventh_run_range_cert_119 : seventhRunCert 119 := by
+  let T := seventhRunTerm 119
+  let S := seventhRunTerm 120
+  let P := fifthGapRef++sixthFill 0
+  let D : Row × ℕ := ((List.range' 389 77++List.range' 515 77),77)
+  have A : fromEnd T.1 (T.2+2)=590 := by decide +kernel
+  have E : P.getD (590-1) ([],0)=D := by decide +kernel
+  have slice0 : optMap (apEntry T.1 T.2) (List.range' 389 77) = some (List.range' 389 77) := by
+    exact apEntry_old_run T.1 T.2 389 77 (by decide +kernel) (by decide +kernel)
+  have slice1 : optMap (apEntry T.1 T.2) (List.range' 515 74) = some (List.range' 515 74) := by
+    exact apEntry_old_run T.1 T.2 515 74 (by decide +kernel) (by decide +kernel)
+  have slice2 : optMap (apEntry T.1 T.2) (List.range' 589 1) = some (List.range' 639 1) := by
+    exact apEntry_lookup_run T.1 T.2 589 639 1
+      ([]) ((List.range' 590 2++List.range' 639 3)) (List.range' 589 3) (List.range' 640 2)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have slice3 : optMap (apEntry T.1 T.2) (List.range' 590 2) = some (List.range' 640 2) := by
+    have H := apEntry_new_run T.1 T.2 590 2 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    rw [show fromEnd T.1 2+590-fromEnd T.1 (T.2+2)=640 by decide +kernel] at H
+    exact H
+
+  have dx : D.1=(List.range' 389 77++(List.range' 515 74++(List.range' 589 1++List.range' 590 2))) := by decide +kernel
+  have sx : S.1=(List.range' 389 77++(List.range' 515 74++(List.range' 639 1++List.range' 640 2))) := by decide +kernel
+  have app : ap D.1 T.1 T.2=some S.1 := by
+    unfold ap
+    rw [if_neg (by decide +kernel),dx,sx]
+    exact optMap_append_some (apEntry T.1 T.2) slice0 (optMap_append_some (apEntry T.1 T.2) slice1 (optMap_append_some (apEntry T.1 T.2) slice2 (slice3)))
+  change T.2+2≤T.1.length ∧ 0<fromEnd T.1 (T.2+2) ∧
+    fromEnd T.1 (T.2+2)≤P.length ∧ fromEnd T.1 (T.2+1)=fromEnd T.1 (T.2+2)+1 ∧
+    ap (P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1 T.1 T.2=some S.1 ∧
+    S.2=(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).2 ∧ Raw.kind (P++[T])=.M ∧
+    (suitable S.1=true → Local (P++[S]) S) ∧
+    (∀ j∈([71,135,263,391,517] : List ℕ), j≤fromEnd T.1 2 ∧
+      fromEnd T.1 (T.2+2)+1≠j ∧ (fromEnd T.1 (T.2+2)<j → ∀ x∈(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1,x<j))
+  rw [A,E]
+  refine ⟨by decide +kernel,by decide,by decide +kernel,by decide +kernel,app,
+    by decide +kernel,?_,by decide +kernel,by decide +kernel⟩
+  rw [kind_concat (by decide +kernel : P.length≠1)]
+  decide +kernel
+
+
+theorem seventh_run_range_cert_120 : seventhRunCert 120 := by
+  let T := seventhRunTerm 120
+  let S := seventhRunTerm 121
+  let P := fifthGapRef++sixthFill 0
+  let D : Row × ℕ := ((List.range' 261 77++List.range' 389 77),77)
+  have A : fromEnd T.1 (T.2+2)=464 := by decide +kernel
+  have E : P.getD (464-1) ([],0)=D := by decide +kernel
+  have slice0 : optMap (apEntry T.1 T.2) (List.range' 261 77) = some (List.range' 261 77) := by
+    exact apEntry_old_run T.1 T.2 261 77 (by decide +kernel) (by decide +kernel)
+  have slice1 : optMap (apEntry T.1 T.2) (List.range' 389 74) = some (List.range' 515 74) := by
+    exact apEntry_lookup_run T.1 T.2 389 515 74
+      ([]) ((List.range' 463 3++(List.range' 515 74++List.range' 639 3))) (List.range' 389 77) (List.range' 639 3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have slice2 : optMap (apEntry T.1 T.2) (List.range' 463 1) = some (List.range' 639 1) := by
+    exact apEntry_lookup_run T.1 T.2 463 639 1
+      (List.range' 389 74) ((List.range' 464 2++(List.range' 515 74++List.range' 639 3))) ((List.range' 389 77++List.range' 515 74)) (List.range' 640 2)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have slice3 : optMap (apEntry T.1 T.2) (List.range' 464 2) = some (List.range' 640 2) := by
+    have H := apEntry_new_run T.1 T.2 464 2 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    rw [show fromEnd T.1 2+464-fromEnd T.1 (T.2+2)=640 by decide +kernel] at H
+    exact H
+
+  have dx : D.1=(List.range' 261 77++(List.range' 389 74++(List.range' 463 1++List.range' 464 2))) := by decide +kernel
+  have sx : S.1=(List.range' 261 77++(List.range' 515 74++(List.range' 639 1++List.range' 640 2))) := by decide +kernel
+  have app : ap D.1 T.1 T.2=some S.1 := by
+    unfold ap
+    rw [if_neg (by decide +kernel),dx,sx]
+    exact optMap_append_some (apEntry T.1 T.2) slice0 (optMap_append_some (apEntry T.1 T.2) slice1 (optMap_append_some (apEntry T.1 T.2) slice2 (slice3)))
+  change T.2+2≤T.1.length ∧ 0<fromEnd T.1 (T.2+2) ∧
+    fromEnd T.1 (T.2+2)≤P.length ∧ fromEnd T.1 (T.2+1)=fromEnd T.1 (T.2+2)+1 ∧
+    ap (P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1 T.1 T.2=some S.1 ∧
+    S.2=(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).2 ∧ Raw.kind (P++[T])=.M ∧
+    (suitable S.1=true → Local (P++[S]) S) ∧
+    (∀ j∈([71,135,263,391,517] : List ℕ), j≤fromEnd T.1 2 ∧
+      fromEnd T.1 (T.2+2)+1≠j ∧ (fromEnd T.1 (T.2+2)<j → ∀ x∈(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1,x<j))
+  rw [A,E]
+  refine ⟨by decide +kernel,by decide,by decide +kernel,by decide +kernel,app,
+    by decide +kernel,?_,by decide +kernel,by decide +kernel⟩
+  rw [kind_concat (by decide +kernel : P.length≠1)]
+  decide +kernel
+
+
+theorem seventh_run_range_cert_121 : seventhRunCert 121 := by
+  let T := seventhRunTerm 121
+  let S := seventhRunTerm 122
+  let P := fifthGapRef++sixthFill 0
+  let D : Row × ℕ := ((List.range' 133 77++List.range' 261 77),77)
+  have A : fromEnd T.1 (T.2+2)=336 := by decide +kernel
+  have E : P.getD (336-1) ([],0)=D := by decide +kernel
+  have slice0 : optMap (apEntry T.1 T.2) (List.range' 133 77) = some (List.range' 133 77) := by
+    exact apEntry_old_run T.1 T.2 133 77 (by decide +kernel) (by decide +kernel)
+  have slice1 : optMap (apEntry T.1 T.2) (List.range' 261 74) = some (List.range' 515 74) := by
+    exact apEntry_lookup_run T.1 T.2 261 515 74
+      ([]) ((List.range' 335 3++(List.range' 515 74++List.range' 639 3))) (List.range' 261 77) (List.range' 639 3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have slice2 : optMap (apEntry T.1 T.2) (List.range' 335 1) = some (List.range' 639 1) := by
+    exact apEntry_lookup_run T.1 T.2 335 639 1
+      (List.range' 261 74) ((List.range' 336 2++(List.range' 515 74++List.range' 639 3))) ((List.range' 261 77++List.range' 515 74)) (List.range' 640 2)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have slice3 : optMap (apEntry T.1 T.2) (List.range' 336 2) = some (List.range' 640 2) := by
+    have H := apEntry_new_run T.1 T.2 336 2 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    rw [show fromEnd T.1 2+336-fromEnd T.1 (T.2+2)=640 by decide +kernel] at H
+    exact H
+
+  have dx : D.1=(List.range' 133 77++(List.range' 261 74++(List.range' 335 1++List.range' 336 2))) := by decide +kernel
+  have sx : S.1=(List.range' 133 77++(List.range' 515 74++(List.range' 639 1++List.range' 640 2))) := by decide +kernel
+  have app : ap D.1 T.1 T.2=some S.1 := by
+    unfold ap
+    rw [if_neg (by decide +kernel),dx,sx]
+    exact optMap_append_some (apEntry T.1 T.2) slice0 (optMap_append_some (apEntry T.1 T.2) slice1 (optMap_append_some (apEntry T.1 T.2) slice2 (slice3)))
+  change T.2+2≤T.1.length ∧ 0<fromEnd T.1 (T.2+2) ∧
+    fromEnd T.1 (T.2+2)≤P.length ∧ fromEnd T.1 (T.2+1)=fromEnd T.1 (T.2+2)+1 ∧
+    ap (P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1 T.1 T.2=some S.1 ∧
+    S.2=(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).2 ∧ Raw.kind (P++[T])=.M ∧
+    (suitable S.1=true → Local (P++[S]) S) ∧
+    (∀ j∈([71,135,263,391,517] : List ℕ), j≤fromEnd T.1 2 ∧
+      fromEnd T.1 (T.2+2)+1≠j ∧ (fromEnd T.1 (T.2+2)<j → ∀ x∈(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1,x<j))
+  rw [A,E]
+  refine ⟨by decide +kernel,by decide,by decide +kernel,by decide +kernel,app,
+    by decide +kernel,?_,by decide +kernel,by decide +kernel⟩
+  rw [kind_concat (by decide +kernel : P.length≠1)]
+  decide +kernel
+
+
+theorem seventh_run_range_cert_122 : seventhRunCert 122 := by
+  let T := seventhRunTerm 122
+  let S := seventhRunTerm 123
+  let P := fifthGapRef++sixthFill 0
+  let D : Row × ℕ := ((List.range' 0 4++(List.range' 5 10++(List.range' 16 54++(List.range' 71 9++List.range' 133 77)))),77)
+  have A : fromEnd T.1 (T.2+2)=208 := by decide +kernel
+  have E : P.getD (208-1) ([],0)=D := by decide +kernel
+  have slice0 : optMap (apEntry T.1 T.2) (List.range' 0 4) = some (List.range' 0 4) := by
+    exact apEntry_old_run T.1 T.2 0 4 (by decide +kernel) (by decide +kernel)
+  have slice1 : optMap (apEntry T.1 T.2) (List.range' 5 10) = some (List.range' 5 10) := by
+    exact apEntry_old_run T.1 T.2 5 10 (by decide +kernel) (by decide +kernel)
+  have slice2 : optMap (apEntry T.1 T.2) (List.range' 16 54) = some (List.range' 16 54) := by
+    exact apEntry_old_run T.1 T.2 16 54 (by decide +kernel) (by decide +kernel)
+  have slice3 : optMap (apEntry T.1 T.2) (List.range' 71 9) = some (List.range' 71 9) := by
+    exact apEntry_old_run T.1 T.2 71 9 (by decide +kernel) (by decide +kernel)
+  have slice4 : optMap (apEntry T.1 T.2) (List.range' 133 74) = some (List.range' 515 74) := by
+    exact apEntry_lookup_run T.1 T.2 133 515 74
+      ([]) ((List.range' 207 3++(List.range' 515 74++List.range' 639 3))) (List.range' 133 77) (List.range' 639 3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have slice5 : optMap (apEntry T.1 T.2) (List.range' 207 1) = some (List.range' 639 1) := by
+    exact apEntry_lookup_run T.1 T.2 207 639 1
+      (List.range' 133 74) ((List.range' 208 2++(List.range' 515 74++List.range' 639 3))) ((List.range' 133 77++List.range' 515 74)) (List.range' 640 2)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have slice6 : optMap (apEntry T.1 T.2) (List.range' 208 2) = some (List.range' 640 2) := by
+    have H := apEntry_new_run T.1 T.2 208 2 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    rw [show fromEnd T.1 2+208-fromEnd T.1 (T.2+2)=640 by decide +kernel] at H
+    exact H
+
+  have dx : D.1=(List.range' 0 4++(List.range' 5 10++(List.range' 16 54++(List.range' 71 9++(List.range' 133 74++(List.range' 207 1++List.range' 208 2)))))) := by decide +kernel
+  have sx : S.1=(List.range' 0 4++(List.range' 5 10++(List.range' 16 54++(List.range' 71 9++(List.range' 515 74++(List.range' 639 1++List.range' 640 2)))))) := by decide +kernel
+  have app : ap D.1 T.1 T.2=some S.1 := by
+    unfold ap
+    rw [if_neg (by decide +kernel),dx,sx]
+    exact optMap_append_some (apEntry T.1 T.2) slice0 (optMap_append_some (apEntry T.1 T.2) slice1 (optMap_append_some (apEntry T.1 T.2) slice2 (optMap_append_some (apEntry T.1 T.2) slice3 (optMap_append_some (apEntry T.1 T.2) slice4 (optMap_append_some (apEntry T.1 T.2) slice5 (slice6))))))
+  change T.2+2≤T.1.length ∧ 0<fromEnd T.1 (T.2+2) ∧
+    fromEnd T.1 (T.2+2)≤P.length ∧ fromEnd T.1 (T.2+1)=fromEnd T.1 (T.2+2)+1 ∧
+    ap (P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1 T.1 T.2=some S.1 ∧
+    S.2=(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).2 ∧ Raw.kind (P++[T])=.M ∧
+    (suitable S.1=true → Local (P++[S]) S) ∧
+    (∀ j∈([71,135,263,391,517] : List ℕ), j≤fromEnd T.1 2 ∧
+      fromEnd T.1 (T.2+2)+1≠j ∧ (fromEnd T.1 (T.2+2)<j → ∀ x∈(P.getD (fromEnd T.1 (T.2+2)-1) ([],0)).1,x<j))
+  rw [A,E]
+  refine ⟨by decide +kernel,by decide,by decide +kernel,by decide +kernel,app,
+    by decide +kernel,?_,by decide +kernel,by decide +kernel⟩
+  rw [kind_concat (by decide +kernel : P.length≠1)]
+  decide +kernel
+
+end LogicUnity.Lanes.AstraA6

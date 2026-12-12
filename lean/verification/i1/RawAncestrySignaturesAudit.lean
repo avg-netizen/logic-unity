@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.RawAncestrySignatures
+
+#check LogicUnity.CrossRepo.RawAncestrySignatures.ConstrainedSpineFrom
+#print axioms LogicUnity.CrossRepo.RawAncestrySignatures.shifted_signature
+#print axioms LogicUnity.CrossRepo.RawAncestrySignatures.no_M_step_from
+#print axioms LogicUnity.CrossRepo.RawAncestrySignatures.eventual_signature
+#print axioms LogicUnity.CrossRepo.RawAncestrySignatures.ranked_iff_no_constrained_spine

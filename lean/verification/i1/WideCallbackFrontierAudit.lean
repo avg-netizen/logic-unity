@@ -1,0 +1,15 @@
+import LogicUnity.CrossRepo.WideCallbackFrontier
+
+open LogicUnity.CrossRepo
+#check WideLateTileReturn.peel_returned
+#check WideHeaderTileEntry.tile_entry_numeric
+#check WideLateProducerRoom.callbacks_return
+#check WideProducerStage.dry_callback_reopens
+#check WideProducerStage.reentered_numeric
+#check WideCallbackFrontier.seed_rank_iff_callback_frontier
+#print axioms WideLateTileReturn.peel_returned
+#print axioms WideHeaderTileEntry.tile_entry_numeric
+#print axioms WideProducerStage.dry_callback_reopens
+#print axioms WideProducerStage.reentered_numeric
+#print axioms RawRankFan.Fan.join
+#print axioms WideCallbackFrontier.seed_rank_iff_callback_frontier

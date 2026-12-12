@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.WideNativeCarrierLink
+
+#print axioms LogicUnity.CrossRepo.WideNativeCompanionSource.source_exists
+#print axioms LogicUnity.CrossRepo.WideNativeCompanionCopy.native_copy
+#print axioms LogicUnity.CrossRepo.WideCompanionRootReturn.first_root_return
+#print axioms LogicUnity.CrossRepo.WideNativeCompanionReplay.actual_companion_replay
+#print axioms LogicUnity.CrossRepo.WideNativeArchiveWord.actualTape_cut
+#print axioms LogicUnity.CrossRepo.WideNativeArchiveCarrier.Carrier.port_strict
+#print axioms LogicUnity.CrossRepo.WideNativeCarrierLink.carrier_pattern
+#print axioms LogicUnity.CrossRepo.WideNativeCarrierLink.carrier_open_last

@@ -1,0 +1,67 @@
+name = "logicUnityVerification"
+version = "0.1.0"
+defaultTargets = [
+  "LogicUnity.Lanes.AstraA6.FirstLimitStable",
+  "LogicUnity.Lanes.AstraA6.FirstLimitTrace",
+  "LogicUnity.Lanes.AstraA6.BORankAmplification",
+  "LogicUnity.Lanes.AstraA6.FiniteVeblenCoordinates",
+  "LogicUnity.Lanes.AstraA6.SingleArcReflection",
+  "LogicUnity.Lanes.AstraA6.NestedGadgetReflection",
+  "LogicUnity.Lanes.AstraA6.CanonicalNestedEdges",
+  "LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment",
+  "LogicUnity.Lanes.AstraA6.FirstChildNormalForm",
+  "LogicUnity.Lanes.AstraA6.OwnerWindowDescent",
+  "LogicUnity.Lanes.AstraA6.OwnerEscapeActual",
+  "LogicUnity.Lanes.AstraA6.OwnerEscapeWidthRank",
+  "LogicUnity.Lanes.AstraA6.InitChildCompletion",
+  "LogicUnity.Lanes.AstraC4.RegularMiddleExclusion",
+  "LogicUnity.Lanes.AstraC4.MiddleDeterminantExclusion",
+  "LogicUnity.Lanes.AstraC4.ActualPairPosition",
+  "LogicUnity.Lanes.AstraC4.SingletonLinkResidual",
+  "LogicUnity.Lanes.AstraC4.SingletonLinkedPositiveExclusion",
+  "LogicUnity.Lanes.AstraC4.CorankStrict",
+  "LogicUnity.Lanes.AstraC4.CommonBinaryImage",
+  "LogicUnity.Lanes.AstraC4.ObservableKernelLine",
+  "LogicUnity.Lanes.AstraC4.ObservableUnaugmented",
+  "LogicUnity.Lanes.AstraC4.StrictTernaryGeometry",
+  "LogicUnity.Lanes.AstraC4.ExactLeadingExclusion",
+  "LogicUnity.Lanes.AstraC4.TernaryPlaneAction",
+  "LogicUnity.Lanes.AstraC4.TernaryDescentDegree",
+  "LogicUnity.Lanes.AstraC4.SourceBlockDegree",
+  "LogicUnity.Lanes.AstraC4.PersistentLocalDifference",
+  "LogicUnity.Lanes.AstraC4.TwoStatePersistence",
+  "LogicUnity.Lanes.AstraC4.SourceThreeStatePersistence",
+  "LogicUnity.Lanes.AstraC4.ThreeStateSingletonPersistence",
+  "LogicUnity.Lanes.AstraC4.SingularBinaryPlane",
+  "LogicUnity.Lanes.AstraC4.SourceThreeStateSingularBinary",
+  "LogicUnity.Lanes.AstraC4.ThreePlusOneResidual",
+  "LogicUnity.Lanes.AstraC4.TwoPlusTwoExclusion",
+  "LogicUnity.Lanes.AstraC4.SingletonFiltration",
+  "LogicUnity.Lanes.AstraC4.ThreeComponentFiltration",
+  "LogicUnity.Lanes.AstraC4.SplitPrefixBitModel",
+  "LogicUnity.Lanes.AstraC4.PairEndFiltration",
+  "LogicUnity.Lanes.AstraC4.SingletonMixedOffsets",
+  "LogicUnity.Lanes.AstraC4.SourceSingularBinaryOne",
+  "LogicUnity.Lanes.AstraC4.SinkZeroTernaryExclusion",
+  "LogicUnity.Lanes.AstraC4.MarkedDegreeOne",
+  "LogicUnity.Lanes.AstraC4.MarkedDegreeFinite",
+  "LogicUnity.Lanes.AstraC4.MarkedDegreeFiniteCheck",
+  "LogicUnity.Lanes.OpusA7.Split"
+]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56"
+
+[[lean_lib]]
+name = "LogicUnity"
+srcDir = ".."
+
+[[lean_lib]]
+name = "OriginalProblems"
+srcDir = "upstream"
+
+[[lean_lib]]
+name = "Proofs"
+srcDir = "upstream"

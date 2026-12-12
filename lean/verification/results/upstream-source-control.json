@@ -1,0 +1,8 @@
+{
+  "result": "passed",
+  "control": "altered upstream source rejected",
+  "mutation": "one extra newline in a temporary copy",
+  "diagnostic": "Upstream source mismatch: OriginalProblems.Patterns",
+  "original_blob": "1845963f6f229ed37aca4763ff2dabfe2b7c688d",
+  "source_commit": "65230c260fca13b3fba2f86e10a072be32b71668"
+}

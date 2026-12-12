@@ -1,0 +1,16 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.OriginalOmegaPowerBoundary": 3334
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/OriginalOmegaPowerBoundary.lean": "08e70619f42be704ea81e591081bd12d9bd003a498e5b29c929cbd71812a0317",
+    "tracks/A-reflection-algebra/notes/A-R74.md": "0dbeb35253bccca9b0c85c6fa14bdb37f7db52bb36d1746a9c304f755f8892fc"
+  },
+  "scope": "Least epsilon source reaching its own omega-th power equals the small Veblen ordinal. This is a lower bound for IV-6, not identification of IV-6."
+}

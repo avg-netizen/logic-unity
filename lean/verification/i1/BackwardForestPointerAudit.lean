@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.BackwardForestPointer
+
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.enc_join
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.Estep_forest
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.Eiter_forest
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.original_forest_over
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.backward_children_rank
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.finite_copy_increment
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.backward_value_below_long
+#print axioms LogicUnity.CrossRepo.BackwardForestPointer.two_sibling_backward_control

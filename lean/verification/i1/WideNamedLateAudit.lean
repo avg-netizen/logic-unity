@@ -1,0 +1,15 @@
+import LogicUnity.CrossRepo.WideOneWordRoot
+import LogicUnity.CrossRepo.WideNativeRootDecode
+import LogicUnity.CrossRepo.WideDryRootBook
+
+open LogicUnity.CrossRepo
+#check WideOuterHeadBody.Body.archiveNames
+#check WideLateNames.missing_from_fixed
+#check WideActualLateReentry.actual_positive_exit
+#check WideNativeRootDecode.decode_original
+#check WideDryRootBook.dry_root
+#print axioms WideLateNames.missing_from_fixed
+#print axioms WideActualLateReentry.actual_positive_exit
+#print axioms WideNativeRootDecode.decode_original
+#print axioms WideDryRootBook.dry_root
+#print axioms WideOneWordRoot.seed_rank_iff_one_word_roots

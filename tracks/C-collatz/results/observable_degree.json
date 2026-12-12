@@ -1,0 +1,134 @@
+{
+  "affine_column_degree_one": {
+    "affine_dimension": 4,
+    "homogeneous_states": 5,
+    "least_degree": 1,
+    "persistent_coefficient_witness": null,
+    "persistent_dimension": 0,
+    "persistent_visible": false,
+    "space_dimensions": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "visible_layers": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "grade": "EXECUTED exact rational controls; universal proof in C-R24.md",
+  "non_diagonal_weak_hidden_mode": {
+    "all_eleven_weak_orientations": true,
+    "all_first_entries_at_least_one": true,
+    "digit_ranks": {
+      "0": 3,
+      "1": 3,
+      "2": 3,
+      "f": 3,
+      "t": 3
+    },
+    "left_difference_row": [
+      "0",
+      "1/4",
+      "-1/4",
+      "0"
+    ],
+    "marked_degree_profile": {
+      "affine_dimension": 4,
+      "homogeneous_states": 5,
+      "least_degree": 0,
+      "persistent_coefficient_witness": null,
+      "persistent_dimension": 0,
+      "persistent_visible": false,
+      "space_dimensions": [
+        1,
+        0,
+        0
+      ],
+      "visible_layers": [
+        false,
+        false,
+        false
+      ]
+    },
+    "product_ranks": {
+      "FB": 2,
+      "FC": 2,
+      "FF": 3,
+      "TA": 2,
+      "TB": 2
+    },
+    "six_digit_equations_exact": true,
+    "strict_rules": 0
+  },
+  "reachable_unobservable_persistent_mode": {
+    "affine_dimension": 2,
+    "homogeneous_states": 3,
+    "least_degree": 1,
+    "persistent_coefficient_witness": null,
+    "persistent_dimension": 1,
+    "persistent_visible": false,
+    "space_dimensions": [
+      3,
+      2,
+      1,
+      1
+    ],
+    "visible_layers": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "sharp_degree_four": {
+    "affine_dimension": 4,
+    "homogeneous_states": 5,
+    "least_degree": 4,
+    "persistent_coefficient_witness": null,
+    "persistent_dimension": 0,
+    "persistent_visible": false,
+    "space_dimensions": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      0
+    ],
+    "visible_layers": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "visible_infinite_degree": {
+    "affine_dimension": 1,
+    "homogeneous_states": 2,
+    "least_degree": "infinite",
+    "persistent_coefficient_witness": {
+      "coefficient": "1",
+      "mask": "EE"
+    },
+    "persistent_dimension": 1,
+    "persistent_visible": true,
+    "space_dimensions": [
+      2,
+      1,
+      1
+    ],
+    "visible_layers": [
+      true,
+      true,
+      true
+    ]
+  }
+}

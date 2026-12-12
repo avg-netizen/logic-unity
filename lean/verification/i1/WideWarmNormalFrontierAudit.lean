@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.WideWarmNormalFrontier
+
+open LogicUnity.CrossRepo
+
+#check WideWarmYShift.tail_shift
+#check WideWarmSourceCopies.copy_source
+#check WideWarmSourceCopies.replay_copied_source
+#check WideWarmNormalFrontier.normal_path
+#check WideWarmNormalFrontier.seed_rank_iff_normal_sup
+#print axioms WideWarmNormalFrontier.seed_rank_iff_normal_sup

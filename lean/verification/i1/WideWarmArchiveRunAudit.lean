@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.WideSeedHeadExit
+import LogicUnity.CrossRepo.WideArchiveTransport
+
+#print axioms LogicUnity.CrossRepo.WideLastXArchive.drain_lastX_pos
+#print axioms LogicUnity.CrossRepo.WideFourthEndpoints.fourthCold_word_withX
+#print axioms LogicUnity.CrossRepo.WideWarmArchiveRun.outer_archive_run
+#print axioms LogicUnity.CrossRepo.WidePacketMacro.archive_head_at_exit
+#print axioms LogicUnity.CrossRepo.WideSeedHeadExit.all_bare_have_archive
+#print axioms LogicUnity.CrossRepo.WideArchiveTransport.copyEndX
+#print axioms LogicUnity.CrossRepo.WideArchiveTransport.copyRun

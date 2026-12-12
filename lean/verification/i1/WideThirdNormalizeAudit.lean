@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideThirdNormalize
+
+#print axioms LogicUnity.CrossRepo.WideHeadHistory.pair_at
+#print axioms LogicUnity.CrossRepo.WideWarmNormalize.actual_to_mixed
+#print axioms LogicUnity.CrossRepo.WideThirdNormalize.Carried.reopen_through_mixed
+#print axioms LogicUnity.CrossRepo.WideThirdNormalize.actual_third_normalization

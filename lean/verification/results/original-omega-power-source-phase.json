@@ -1,0 +1,18 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "named_builds": {
+    "LogicUnity.CrossRepo.OriginalOmegaPowerPhase": 3337
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/OmegaPowerSentinel.lean": "5c82338153c8a800910a9235dbf14ae78a658ddd8b895ca23654e0805c66dbbc",
+    "lean/LogicUnity/CrossRepo/OmegaPowerOffsets.lean": "94896060a376ab2f24419e1d79d317fed8b8ad243584e07ca25b90a9efac686f",
+    "lean/LogicUnity/CrossRepo/OriginalOmegaPowerPhase.lean": "9fb15051c1268c7a7c5583450f8b6686e5df0d453d1e16ff22cb839b56985bf2",
+    "tracks/A-reflection-algebra/notes/A-R75.md": "ad558fe85a77f0ea574604859d0b1714d5543e03c27f1903801b54ecccf67f88"
+  },
+  "scope": "Exact source phase after a^omega, least two-source threshold is the first fixed point of the common-depth enumerator, gives a strict improvement on the small Veblen lower bound for IV-6.",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd"
+}

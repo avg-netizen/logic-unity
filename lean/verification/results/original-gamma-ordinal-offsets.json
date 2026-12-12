@@ -1,0 +1,16 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.OriginalGammaOrdinalOffsets": 3283
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/OriginalGammaOrdinalOffsets.lean": "e08f38934077e45fa12beb17677edb55fbb6cff6488e697243008f000521344d",
+    "tracks/A-reflection-algebra/notes/A-R66.md": "e79513f8978a43b04d91cf3a8065463e24d83689458214bd5111942d0f3413b7"
+  },
+  "scope": "Original ordinal source multipliers through the doubled square and exact leading-two raw/least-source bridge. Not the full gate."
+}

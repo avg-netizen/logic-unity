@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.WideNativeHeadFan
+import LogicUnity.CrossRepo.WideNativeWordHeight
+
+#print axioms LogicUnity.CrossRepo.WideNativeEmptyLead.empty_child
+#print axioms LogicUnity.CrossRepo.WideNativeEmptyDescent.empty_to_head
+#print axioms LogicUnity.CrossRepo.WideNativeLeadOrigin.leaf_has_ancestry
+#print axioms LogicUnity.CrossRepo.WideNativePortReduction.nonempty_ranked_with_stem
+#print axioms LogicUnity.CrossRepo.WideNativeHeadReduction.seed_of_heads
+#print axioms LogicUnity.CrossRepo.WideNativeHeadFan.head_child
+#print axioms LogicUnity.CrossRepo.WideNativeWordHeight.branch_height

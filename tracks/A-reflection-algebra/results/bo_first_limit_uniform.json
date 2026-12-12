@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-10",
+  "note": "A-R49",
+  "grade": "EXECUTED exact integer checks, not a Lean receipt",
+  "literal_engine": "tracks/A-reflection-algebra/code/blp.py: case, M, is_blp",
+  "method": "Apply only literal M operations to paired(n); compare afterward with a separate recursive L constructor. No recurrence is used to compute the actual trace.",
+  "cases": [
+    {
+      "n": 9,
+      "first_limit_steps": 31,
+      "length": 122,
+      "copy_start_min": 2,
+      "copy_start_max": 121,
+      "all_preterminal_cases_transient": true,
+      "all_copy_starts_at_least_two": true,
+      "all_outputs_valid_blp": true,
+      "final_case": "limit",
+      "equals_recursive_L_n": true,
+      "length_formula": true,
+      "last_two_rows_formula": true,
+      "final_pattern_sha256": "e0d0e3d1c79c058c4394029370cca50d747d0057641195167d4d42e7b0b0648a"
+    },
+    {
+      "n": 16,
+      "first_limit_steps": 52,
+      "length": 325,
+      "copy_start_min": 2,
+      "copy_start_max": 324,
+      "all_preterminal_cases_transient": true,
+      "all_copy_starts_at_least_two": true,
+      "all_outputs_valid_blp": true,
+      "final_case": "limit",
+      "equals_recursive_L_n": true,
+      "length_formula": true,
+      "last_two_rows_formula": true,
+      "final_pattern_sha256": "44a0eac149c6a9df57c0f25c5fbb81687da881f53172be9c778bed0d9e67c8b1"
+    }
+  ]
+}

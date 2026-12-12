@@ -1,0 +1,7 @@
+# The optional overlay is populated from a pinned sibling checkout.
+/OriginalProblems/*
+!/OriginalProblems/Patterns.lean
+/Proofs/*
+!/Proofs/N27/
+/Proofs/N27/*
+!/Proofs/N27/Presents.lean

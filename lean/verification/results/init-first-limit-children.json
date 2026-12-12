@@ -1,0 +1,16 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "named_builds": {
+    "LogicUnity.Lanes.AstraA6.InitFirstChildren": 3070
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/Lanes/AstraA6/InitFirstLimit.lean": "37dcefb29595fe5d0d633318ead25e548245d1ce5294906cfc63855ab4a994d6",
+    "lean/LogicUnity/Lanes/AstraA6/InitFirstChildren.lean": "d2b1de33e91af13c8b0f175fdaf240033a23c9c12ff306cefb6442f263f27a6a",
+    "tracks/A-reflection-algebra/notes/A-R76.md": "e4346cc7b468ec296c3466991f039fa9524e4b5bd28791a8cdda7e3f9746606a"
+  },
+  "scope": "Exactly 133 transient M steps to initial limit, all fundamental children given uniformly by 2^m fixed-stem rows, rank iff their supremum. No rank existence/value claimed."
+}

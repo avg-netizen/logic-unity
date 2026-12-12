@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideNativeReachableHeads
+
+#print axioms LogicUnity.CrossRepo.RawLiteralReach.Reaches.ranked
+#print axioms LogicUnity.CrossRepo.WideHeaderMachine.path_reaches
+#print axioms LogicUnity.CrossRepo.WideNativeReachableHeads.warm_leaf_reaches
+#print axioms LogicUnity.CrossRepo.WideNativeReachableHeads.seed_iff_actual_heads

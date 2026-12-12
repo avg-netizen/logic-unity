@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideNativeSecondReplay
+
+#print axioms LogicUnity.CrossRepo.WideNativeSecondSource.second_present
+#print axioms LogicUnity.CrossRepo.WideNativeSecondCopy.second_copied
+#print axioms LogicUnity.CrossRepo.WideNativeSecondComplete.second_chain
+#print axioms LogicUnity.CrossRepo.WideNativeSecondReplay.second_M

@@ -1,0 +1,24 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.ProtectedCoefficientReflection": 3298,
+    "LogicUnity.CrossRepo.PowerTailSyntax": 3300,
+    "LogicUnity.CrossRepo.PowerContextSource": 3301,
+    "LogicUnity.CrossRepo.PowerContextCarry": 3304,
+    "LogicUnity.CrossRepo.OriginalAllFiniteNested": 3305
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/ProtectedCoefficientReflection.lean": "567d4fca960250e02962a0d6480f934e76066532b070c442b0300654205de7ee",
+    "lean/LogicUnity/CrossRepo/PowerTailSyntax.lean": "3c319387377b99931f6ec44016975213babd8343b72436d589500cc2a299a0fb",
+    "lean/LogicUnity/CrossRepo/PowerContextSource.lean": "909af215fd59658ac101b5e552a46a792322889b39fe02dcac5a436fd6a57425",
+    "lean/LogicUnity/CrossRepo/PowerContextCarry.lean": "28eb1152c15e81c741b5a2e58bd60efe70aff200f0cb11f119cfb24f944aecd5",
+    "lean/LogicUnity/CrossRepo/OriginalAllFiniteNested.lean": "5ce6a83b2418469716da097db41cb2bdb4d0bee6fb209dae6e131638df469969",
+    "tracks/A-reflection-algebra/notes/A-R72.md": "61abcc126672abfeeda1a89a5f20362a65981ba8b20eb6b6d9dde75a9683be54"
+  },
+  "scope": "All finite original signed nested partner depths, leading multiplicities, source offsets, simultaneous least tuple, and exact literal raw rank. Exact ordinal power coefficient chart through the next finite power. Not original BO/p_init or arbitrary raw patterns."
+}

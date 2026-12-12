@@ -1348,3 +1348,1004 @@ To pass GitHub's email-privacy check every commit's author/committer email was r
 the account's noreply address, so **all commit hashes quoted above this entry are
 pre-rewrite**; the original history is kept locally under tag
 `archive/pre-noreply-2026-12-10` (not pushed).
+
+## 2026-12-10 — structural cross-repository round
+
+Priority: the unfinished Track A reflection correspondence and Track C's general real
+dimension-four residual; lineages and papers were examined for useful transfers.
+
+- A-R46: full intrinsic LU-A-C13, exact gamma gadget and bounded reach below Gamma_0.
+  Wilken 2006 Theorems 3.5/3.9 supply the reflection upper facts in the correct additive
+  language. OpusA5 C3 and OpusA8 C5/C7/C8 follow. Fixed the finite-index mismatch between
+  PORAL's display and Wilken's epsilon-based theta; historical statements retained.
+- A-R47: LU-A-C14 proved by the operator identity D(Sd_d(f))=Delta_(d+1)(f), with an
+  explicit successor/limit comparison and finite-arity dictionary. Xi is the small
+  Veblen ordinal, and the existing mixed-top raw ranks obtain standard readings.
+- A-R48: exact reflection/raw-row equality for all finite nested gadget depths,
+  positive multiplicities and finite tails, extended to all finite-CNF mixed high
+  coefficients tau<omega^omega in A-R45 (successor tails and nonzero-limit tops).
+  Explicit partners and finite high-node absorption equations prove the minima;
+  the source calculation uses the support-sensitive comparison from Wilken 4.16.
+- C-R21: characteristic-free corank-one mixed-rank equality. Under strictness and
+  ExactLeading in dimension four, FC and TA must both have rank two; both unequal
+  branches are removed. The remaining weak diagonal model is retained.
+
+All new mathematical proofs were read independently in this round. Their grade is
+PROVED (hand), with literature inputs and inherited Lean results distinguished.
+No new Lean source, axiom, or kernel-check claim was added. Lean/Lake were unavailable
+in the current environment, so the pre-existing package build was not rerun.
+
+Executed verification: source_bridge_audit.py passes all 125 shapes represented by the
+227-pattern archived seven-node census and the baseline 68 shapes; all three finite
+index corrections are recorded. corank_one_obstruction.py exhausts the exact F_2
+censuses (12 dimension-two and 1,176 dimension-three admissible tuples), verifies all
+11 equalities of the surviving rational model, and reproduces its saved JSON exactly.
+
+Private companion integration in logic-lineages records the additive-R1/Qi transfer
+without relabeling II6/II7 as solved. No public papers publication is part of this round.
+Base reviewed: logic-unity 82d35f88f1fd07e9a16d3a23a2b0fa635fc333db.
+
+### Follow-up: the diagonal strictness obstruction (C-R22)
+
+The surviving weak diagonal model led to an exact marked-scalar deduction.
+In every dimension, weak orientation and diagonal digit leading blocks imply
+BitDegree I 1, with arbitrary nonnegative affine columns and marker matrices.
+With the standard first-entry bounds, the inherited Moments4 obstruction excludes
+every strict rule. A general finite criterion is l F^a(T-F)=0 for 0<=a<d.
+The proof retains the affine columns and avoids any positivity-losing basis change.
+
+The complete hand proof and exact inherited interfaces were independently reviewed
+against SystemT, BitDegree and no_strict_of_bitDegree4. No new numerical search,
+certificate, Lean source or compiler receipt was needed. The non-diagonal common
+rank-two family remains open; diagonal digits are now excluded at every dimension.
+
+## 2026-12-10 — continued hard-frontier proofs
+
+Continued from Unity draft PR1 at badc00f76fa207ff6235258eeac939d0d46ca770 and
+Lineages draft PR72 at 56858c2681de75e8c657e89dd226bc6917426330.
+
+- A-R49 proves the uniform first-limit recurrence for all paired(n): exactly
+  3n+4 transient moves, quadratic length, stable completion and copy-start>=2.
+  It gives the full p_BO rank-existence equivalence and exact supremum reduction.
+- A-R50 proves the census's big-Veblen and Bachmann–Howard four-node minima,
+  with a uniform finite long-partner family and explicit componentwise witnesses.
+  Their values exclude a translation into the complete local pending grammar.
+  The p_init/IBLP audit records an actual row-shape obstruction to direct transfer.
+- C-R23 proves that exact-leading strictness requires four observable dimensions
+  in any ambient dimension, then classifies the dimension-four rank-two kernels.
+  It excludes the common-kernel branch whenever its generator has one sign.
+- C-R24 proves a finite exact marked-degree criterion and the finite/infinite
+  dichotomy. In affine dimension four every finite degree is at most four, so
+  any strict candidate must expose the stable difference space. A rational weak
+  non-diagonal control disproves one-sided annihilation from the weak/rank data.
+
+Every complete proof received independent exact-text review. New statements remain
+hand proofs; the prior Lean certificate interfaces are distinguished explicitly.
+No new Lean declaration, axiom or compiler receipt is included.
+
+Executed controls: bo_first_limit_uniform.py reproduces the literal first limits
+at n=9 and n=16 (31/52 moves, 122/325 rows), with valid transient intermediates,
+copy-start>=2 and exact recurrence agreement. observable_degree.py passes five
+exact rational controls: degrees one and four, visible infinite degree, a reachable
+unobservable persistent mode, and the full weak non-diagonal rank-three model.
+The JSON receipts include the relevant dimensions, coefficients and pattern hashes.
+
+Full p_BO existence/value, p_init, the remaining non-diagonal dimension-four cases,
+and the full operation-level reflection translator remain open. The private
+Lineages companion receives the new reflection calibrations with original-status
+counts and higher-language scope retained.
+
+## Lean formalization of the structural continuation
+
+Added direct Lean proofs of the real dimension-four mixed-rank obstruction,
+the all-dimension diagonal-digit obstruction, the generic finite-degree
+dichotomy and its exact MatrixInterp adapter, and uniform structural/completion
+invariants for the original recursive BO first limits. No new hand-only
+mathematical result was added in this pass.
+
+Installed and used the repository's pinned Lean 4.32.0-rc1 with mathlib
+360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56. The isolated verification package
+builds all local imports required by the new proofs and the affected Split
+import. The axiom gate checks fixed theorem interfaces, requires the named
+theorems, and permits only propext, Classical.choice and Quot.sound.
+
+The inherited monolithic degree-four certificate exhausted memory in both
+parallel and isolated rebuilds. Its proofs now use 25 route chunks and 64
+mask chunks, each of size at most 16, assembled by a proved take/drop lemma.
+The same theorem compiled in 192 seconds with a measured peak child RSS of
+5,774,896 KiB. All original data, weights and theorem statements are unchanged.
+The updated generator reproduces the 179,460-byte Lean source exactly
+(SHA-256 7b7c8df103117fc0eab7f7cd2b70ee133f994da9b0980775fe870e5a11ebf397).
+
+FirstLimit now imports the definitions it uses through NamedBound; Split
+imports BO explicitly where those results are needed. The main root imports
+the new proof modules. The verification workflow pins the compiler release
+checksum and uses the same serial build and axiom gate as the local receipt.
+
+The remaining formalization boundaries are listed in
+[lean/verification/README.md](lean/verification/README.md). Full rank existence
+and the general dimension-four problem remain open.
+
+The final serial gate passed all 147 local modules and the typed/transitive
+axiom audit for 102 theorems. The exact source manifest is saved in
+`lean/verification/results/formalization.json`; the deliberate proof-gap
+negative control is recorded separately and was rejected as intended.
+
+## 2026-12-10 — continuation from c86e175
+
+Fetched the Unity structural branch at `c86e175` and the Lineages calibration
+branch at `68efe47`. The continuation started in a separate Unity worktree.
+
+- Astra 6.2 high supplied [A-R51](tracks/A-reflection-algebra/notes/A-R51.md).
+  Copies of a stable five-row block give a uniform rank gain of Ξ·ω³ per BO
+  pair and the conditional lower bound Ξ·ω⁴ for the original pattern. A
+  literal-operation control at pair indices 1, 2, 3, and 8 checked 312
+  copied block starts through four expansion steps.
+- Sol 6.2 xhigh supplied [C-R25](tracks/C-collatz/notes/C-R25.md). The radix
+  equations exclude the branch with `A(ker F)=0`. On the common binary image
+  of the real dimension-four residual the ternary restrictions share a
+  kernel line and an image plane.
+- Codex reviewed both hand proofs and formalized the rank part of A-R49 in
+  [`FirstLimitRanks.lean`](lean/LogicUnity/Lanes/AstraA6/FirstLimitRanks.lean).
+  Under `UniformTrace` it checks equivalence with an unbounded ranked
+  subfamily, the exact supremum and cofinality ω. The universal trace,
+  the stronger bound in A-R51 and the algebra in C-R25 are hand-proved.
+  All 83 existing Python tests passed. The literal BO normalization and
+  marked-degree controls reproduced their saved JSON results.
+- The structural verification gate built 148 local modules and audited 111
+  theorems. The exact source hashes are in the
+  [verification receipt](lean/verification/results/formalization.json).
+
+## 2026-12-10 — Codex round X0001-5f48ba0b
+
+- **A.** [A-R52](tracks/A-reflection-algebra/notes/A-R52.md) checks the uniform
+  BO trace in Lean. Astra proved copy transport and the boundary copy windows.
+  Sol proved completion-chain and completion-fold transport. Codex checked
+  the initial pair moves, the terminal copy, and the invariant used to compose
+  the traces. The BO rank reduction, supremum, and cofinality now follow with
+  the uniform trace premise discharged.
+- **C.** Astra formalized the real dimension-four common-image theorem of
+  C-R25. A shorter subspace proof excludes `A(ker F)=0` and gives the direct
+  strict interpretation wrapper. [C-R26](tracks/C-collatz/notes/C-R26.md)
+- BO rank existence and the marked comparison on the surviving dimension-four
+  residual remain open.
+- The serial gate built 156 local modules and audited 242 theorems using
+  only standard axioms. The [receipt](lean/verification/results/formalization.json)
+  records all source hashes.
+
+## 2026-12-10 — Codex round X0002-d682e544
+
+- **C.** [C-R27](tracks/C-collatz/notes/C-R27.md) proves the C-R23 observable
+  dimension bound in Lean. Astra exposed the digit-only contexts and signed
+  gaps of the five inherited cut certificates. The Sol lanes checked the
+  factored three-cut rank bound, the four-prefix balance, and the positive
+  suffix difference for strict digit and right-marker rules. Codex integrated
+  the quotient action, scalar fidelity, and dimension-four consequences.
+- The left-marker comparison also excludes a same-sign generator on an
+  invariant ternary-kernel line with nontrivial binary-zero action. The
+  common ternary kernel in C-R25 §4 retains its hand-proof grade. The
+  general dimension-four exclusion remains open.
+- The serial gate built 166 local modules and audited 314 theorems using
+  only standard axioms. The [receipt](lean/verification/results/formalization.json)
+  records the source hashes.
+
+## 2026-12-10 — Codex round X0003-7fa6175f
+
+- **C.** Astra supplied the radix identities on the common ternary image
+  and the restriction to the binary image of `MatrixInterp 4`. Sol proved
+  the invariant-hyperplane cycle obstruction and the real spectral lemma
+  for the two-dimensional restriction. Codex combined the two positions
+  of the kernel relative to the plane and lifted the common line to the
+  ambient kernels. The observable obstruction gives both signs on every
+  generator. [C-R28](tracks/C-collatz/notes/C-R28.md)
+- A positive first entry of the leading product A³F excludes the case
+  where ternary zero carries the common image plane into the common
+  kernel line.
+- The marked scalar comparison needed to exclude strictness in the
+  residual family remains open.
+- The serial gate built 173 local modules and audited 350 theorems using
+  only standard axioms. All 178 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0004-60372de3
+
+- **C.** Exact leading radix equations now exclude strictness throughout
+  real dimension four, including strongly connected leading support.
+  Astra proved the ambient image flags and the incident line's binary
+  descent. Sol proved the regular plane's binary action and compiled the
+  fixed-padding rewrite certificates. Codex extended the affine-column
+  decomposition to general pads and connected the geometric cases to the
+  checked moment obstructions. [C-R29](tracks/C-collatz/notes/C-R29.md)
+- The serial gate built 181 local modules and audited 384 theorems using
+  only standard axioms. All 186 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0005-5a7ad0b8
+
+- **A.** Lean now checks the A-R51 lower bound Ξ·ω⁴ for any rank of
+  original BO. Astra supplied the repeated-block amplifier and the
+  stable pair cut. Sol checked the transient move across the third
+  gadget row and all three relative gains. Codex proved the row bounds
+  for the repeated cuts and integrated the pair and first-limit rank
+  comparisons into the full BO bound. [A-R53](tracks/A-reflection-algebra/notes/A-R53.md)
+- The serial gate built 187 local modules and audited 503 theorems using
+  only standard axioms. All 192 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Track C continuation
+
+- A strict real dimension-four candidate must have a component with
+  nonzero binary words at arbitrarily large difference counts. Astra
+  proved the source-singleton scalar and rank constraints. Sol proved
+  the filtered word-space gluing, local vanishing in the regular case,
+  and the persistent-component theorem. Codex connected the leading
+  projections to the original homogeneous matrices and deduced rank
+  two for the three-state ternary-one block in the `3+1` source case.
+  [C-R30](tracks/C-collatz/notes/C-R30.md)
+- The serial gate built 203 local modules and audited 535 theorems using
+  only standard axioms. All 208 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0006-560a1c80
+
+- **C.** Astra checked the restriction of the padded component to its
+  actual coordinates, including rank and determinant transfer in two
+  states. Sol proved the common rank-one ternary kernel and image and
+  the vanishing bound when the two lines coincide. Codex proved the
+  split action and its persistence criterion, then applied them to the
+  actual two-state components in the strict residual.
+  [C-R31](tracks/C-collatz/notes/C-R31.md)
+- The serial gate built 209 local modules and audited 574 theorems using
+  only standard axioms. All 214 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0007-5e67cf54
+
+- **C.** Astra checked the actual three-state digit actions and the word
+  bounds for incident and complementary ternary kernels. Sol proved that
+  a nilpotent rank-two ternary digit would force a coordinate axis
+  incompatible with strong connectivity. Codex transferred the source
+  singleton's local difference bound to the full marked matrices and
+  checked that strictness requires disagreement on the complementary
+  ternary kernel line when both binary blocks are invertible.
+  [C-R32](tracks/C-collatz/notes/C-R32.md)
+- The serial gate built 214 local modules and audited 588 theorems using
+  only standard axioms. All 219 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0008-41f359e5
+
+- **C.** Sol derived the ternary-padded degree bound, found the weighted
+  routes, and formalized the anchored bit-moment model. Astra checked the
+  route replay and exact balance. Codex combined them to exclude regular
+  binary blocks on the three-state complement of a source singleton
+  under strictness.
+- Sol showed that regular ternary one forces finite difference degree
+  for rank-one binary digits on a plane. Astra checked the sink
+  singleton scalar and persistence constraints and the singular binary
+  zero geometry on the three-state source complement.
+  [C-R33](tracks/C-collatz/notes/C-R33.md)
+- The serial gate built 224 local modules and audited 650 theorems using
+  only standard axioms. All 229 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0009-dc4e3196
+
+- **C.** Sol found and formalized the fixed-binary-zero source certificate
+  and the left-trit sink certificate. Astra checked the affine sink
+  model, the square-rank and reversed binary geometry, and the
+  zero-ternary sink bounds. Codex generalized the word layout, checked
+  fixed-zero padding, and combined the certificates with the original
+  interpretation hypotheses. [C-R34](tracks/C-collatz/notes/C-R34.md)
+- **A.** Astra checked Veblen rebasing and the first-arity absorption
+  identity from A-R47. [A-R54](tracks/A-reflection-algebra/notes/A-R54.md)
+- The serial gate built 239 local modules and audited 731 theorems using
+  only standard axioms. All 244 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0010-3ba7dd49
+
+- **C.** Sol checked certificates for fixed binary one, binary zero
+  followed by a trit, and two middle trits. Astra proved the common binary
+  image and mixed-rank constraints in the both-singular source case
+  and the sink padding bounds. Codex integrated those proofs and
+  reduced every strict `3+1` case to a sink with a singular binary block
+  on its three-state complement. [C-R35](tracks/C-collatz/notes/C-R35.md)
+- **A.** Astra checked derivative absorption at every positive finite
+  arity and propagated it through the ordinal range-intersection
+  stages. [A-R55](tracks/A-reflection-algebra/notes/A-R55.md)
+- The serial gate built 255 local modules and audited 813 theorems using
+  only standard axioms. All 260 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-10 — Codex round X0011-64c457c5
+
+- **C.** Astra checked the singular-binary sink geometry and padding
+  bounds. Sol found and checked four new left and right certificates
+  for the cases with exactly one singular binary. Codex checked the
+  common-kernel quotient bound and combined the exclusions into the
+  two-state maximum for every strict candidate's support components.
+  [C-R36](tracks/C-collatz/notes/C-R36.md)
+- **A.** Astra checked the `Lv` and `Sd` comparison, cofinality, and
+  the independent finite-coordinate Veblen recurrence. Codex transferred
+  the original BO lower bound to the resulting small Veblen ordinal.
+  [A-R56](tracks/A-reflection-algebra/notes/A-R56.md)
+- The serial gate built 287 local modules and audited 918 theorems using
+  only standard axioms. All 292 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-11 — Codex round X0012-4d8e17ba
+
+- **C.** Astra checked the singular-binary classification on actual
+  two-state minors. Sol checked the component filtration, marked
+  two-sided model, and every finite-component case. Codex supplied
+  three exact route balances and combined the cases into the full
+  `2+2` exclusion. [C-R37](tracks/C-collatz/notes/C-R37.md)
+- **A.** Astra formalized the finite-exponent single arcs, the exact
+  Γ-gadget comparison, and the reach ceiling below Γ₀ under explicit
+  Wilken reach laws. [A-R57](tracks/A-reflection-algebra/notes/A-R57.md)
+- The serial gate built 297 local modules and audited 1,009 theorems
+  using only standard axioms. All 302 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-11 — Codex round X0013-1f2c8be1
+
+- **C.** Codex checked the ordered singleton filtration, the terminal
+  exclusions, and the resulting unequal-to-matching path constraint.
+  The new triple-middle-trit certificate uses five unit-weight routes.
+  Astra developed the three-block filtration, which Codex checked and
+  applied to an end-position pair with matching singleton blocks.
+  [C-R38](tracks/C-collatz/notes/C-R38.md)
+- **A.** Astra checked the finite nested-gadget reduction under the
+  Wilken reach laws. The canonical powers attain the least partners
+  whenever the base reaches the normalized top.
+  [A-R58](tracks/A-reflection-algebra/notes/A-R58.md)
+- The serial gate built 306 local modules and audited 1,096 theorems
+  using only standard axioms. All 311 source hashes match the checkout.
+  [Verification receipt](lean/verification/results/formalization.json)
+
+## 2026-12-11 — continuation from f4570aea
+
+- The starting point is `f4570aea6c1f42f65d7d172677a3fe74e492a830`,
+  including the existing exact-leading, `3+1`, and `2+2` exclusions.
+- **C.** The finite-power and bounded-word difference-space generators
+  are kernel-checked over arbitrary fields. The original marked coefficient
+  adapter gives an exact finite test for every degree and a nonzero mask
+  of length at most 29 with at least five differences for every strict
+  real dimension-four candidate. [C-R39](tracks/C-collatz/notes/C-R39.md)
+- **C.** The full affine split expansion now constrains the common
+  empty-tail offset as well as the anchored suffix differences, with
+  both original markers. The executable feature extractor has a checked
+  `PadModelFor` interface. [C-R40](tracks/C-collatz/notes/C-R40.md)
+- **C.** Strict candidates with supplied ordered `2+1+1` decompositions reduce to three patterns
+  with positive adjacent block entries. A middle pair must be persistent
+  and both singleton endpoints must match. The same interior trit gives
+  the two mixed thresholds `(2,1)` and `(1,2)`. All three pair patterns
+  and all four singleton patterns remain open.
+- **A.** The original additive Lineages presentation supplies the
+  necessary nested-gadget normal form, every canonical power lower
+  bound, partner ceilings, and exact terminal endpoint/high/top rows.
+  These necessary-half results do not assume `WilkenReachLaws`. Signed
+  ascending attainment and minimization remain explicitly conditional
+  on those laws. [A-R59](tracks/A-reflection-algebra/notes/A-R59.md)
+- The isolated gate uses the unchanged original `Patterns.lean` definition
+  from Lineages commit `65230c260fca13b3fba2f86e10a072be32b71668`.
+  Its Git blob, SHA-256, and byte count are checked before compilation.
+  A modified-source negative control is rejected.
+- Three inherited sparse balance reductions exceeded the available
+  build resources. Their exact balances now assemble 47, 50, and 31
+  separately kernel-checked chunk normal forms. The route data,
+  public statements, and hypotheses are unchanged; all three rebuilt
+  and passed their public theorem axiom checks.
+- The combined serial gate built **319 local modules** and audited **1,248 theorems**,
+  allowing only `propext`, `Classical.choice`, and `Quot.sound`. All **325**
+  recorded source/configuration hashes match this continuation.
+  [Verification receipt](lean/verification/results/formalization.json)
+- The refreshed negative control rejects an injected `sorryAx` proof gap
+  with the current audit source. The pinned-source control also rejects
+  an altered Lineages definition.
+
+## 2026-12-11 — protected reflection blocks from 5935b699
+
+- **A.** Lineages’ original additive prefix relation now gives the canonical
+  positive and signed nested-gadget realization without the Wilken reach-law
+  interface, for the original two-row language. A single normalized base
+  edge protects the finite block copies, and the power partners have exact
+  outgoing intervals and minimize each coordinate. This does not decide the
+  remaining normalized base reach. [A-R60](tracks/A-reflection-algebra/notes/A-R60.md)
+- The named Lean target passed 3,093 jobs with only the standard axioms on
+  the endpoint theorems. The serial gate now discovers the new module and
+  checks the unchanged N27 mirror from the same Lineages commit as Patterns.
+
+## 2026-12-11 — cross-repository Γ calibration
+
+- **A.** The pinned Lineages square-boundary theorem supplies the last
+  edge for Unity’s depth-zero original-row gadget. Lean now proves the
+  least source `Γ₀`, least partner `Γ₀²`, and literal Unity rank `Γ₀`
+  together without an abstract reach-law package. The same cross-repo
+  target gives the exact row of every finite power above any epsilon
+  base, with no base reach premise. [A-R61](tracks/A-reflection-algebra/notes/A-R61.md)
+- The separately named cross-repository target checked 3,280 Lake jobs
+  against 151 hash-matched Lineages modules. No Lineages files changed.
+
+## 2026-12-11 — first BO children and the regular middle Collatz pair
+
+- **A.** Every positive fundamental child of every original BO first
+  limit has an exact stable-prefix normal form in Lean. Its owner chain
+  takes exactly as many transient moves as the pair index. A relocated
+  successor produces a genuine limit instead of commuting with the
+  successor rank clause. [A-R62](tracks/A-reflection-algebra/notes/A-R62.md)
+- **C.** The ordered middle two-state residual cannot be strict with
+  both local binary matrices invertible, matching singleton endpoints,
+  and a persistent component. The shared mixed-tail model and 666-route
+  positive integer certificate are both checked in Lean. The singular
+  alternatives and the other layouts remain open.
+  [C-R41](tracks/C-collatz/notes/C-R41.md)
+
+## 2026-12-11: original additive frontiers and literal replay
+
+This continuation began at `5935b699025938f85684aaa86e7fb10fb782834b`.
+Unity is the destination; the Lineages and Papers repositories
+were not modified. Cross-repository proof builds used 151
+hash-matched modules from Lineages at
+`0b62da0e54fe139b0ad8b82d218b1584aa7837dd`.
+
+- **Unity Γ gadget.** The Lineages square boundary supplies
+  the missing original row edge. The depth-zero Unity gadget
+  has least base Γ₀, least partner Γ₀², and literal rank Γ₀,
+  without an assumed Wilken reach-law package. In fact the
+  least signed source, finite power partners and literal raw
+  rank agree at **every finite nested depth**, leading
+  multiplicity and ordinary offset.
+  [Universal finite family](tracks/A-reflection-algebra/notes/A-R72.md).
+- **IV-6.** The original additive row calibrates every
+  `a^(ω·2+j)` with finite `j≥2`, then the whole third omega band
+  `H = a^(ω·3)`. There are exact cutoffs and strict increases at
+  `H+a^(ω·2)` and `H+H`. The scalar phase reaches
+  `a^(ω·3+1)`, and another lower-band carry gets to
+  `a^(ω·3+1)+a^(ω·2)`.
+  These are unconditional lower bounds on IV-6 sources,
+  not an identification of the IV-6 ordinal.
+  [Finite tower and first limit](tracks/A-reflection-algebra/notes/A-R190.md);
+  [two full third-omega powers](tracks/A-reflection-algebra/notes/A-R192.md);
+  [first successor and lower band](tracks/A-reflection-algebra/notes/A-R197.md).
+- **IV-6 finite matching.** Only the selected lower/upper
+  bracket at each epsilon source needs to be moved. Tests
+  referring to a later atom are automatic; the remaining
+  tests use only the atoms already moved or currently being
+  assigned. Only one continuation per admissible history is
+  required. Arbitrary finite canonical band words now give cofinal
+  families of additive moves. An arbitrary finite old context
+  below both anchors can be carried unchanged; unrestricted
+  finite matching is open.
+  [Admissible histories](tracks/A-reflection-algebra/notes/A-R199.md);
+  [finite canonical words](tracks/A-reflection-algebra/notes/A-R202.md);
+  [finite diagrams outside the cut strips](tracks/A-reflection-algebra/notes/A-R208.md).
+- **BO.** Both actual earlier-owner returns reduce to exact
+  packet tapes. A copy appends whole relocated packets, and
+  their raw marker locations append an arithmetic progression.
+  Completion predecessors that exit a packet can go only
+  to the head or fossil owner. The packet count increases,
+  so it cannot rank that return.
+  A decreasing rank for the remaining continuations is open.
+  [Exact packet reduction](tracks/A-reflection-algebra/notes/A-R182.md);
+  [exact addresses](tracks/A-reflection-algebra/notes/A-R193.md);
+  [completion exits](tracks/A-reflection-algebra/notes/A-R198.md).
+- **Initial pattern.** All positive fundamental children are
+  checked through the move-810 one-entry completion and the
+  move-967 completed archive. Separately, compressed reference replay
+  crossed the 27,059-row fill in the second child; that numerical
+  run does not establish a kernel rank.
+  [Move 810](tracks/A-reflection-algebra/notes/A-R191.md);
+  [the move-967 endpoint](tracks/A-reflection-algebra/notes/A-R211.md);
+  [nine local post-completion moves](tracks/A-reflection-algebra/notes/A-R209.md).
+- **Ordered dimension-four Collatz.** The kernel excludes the
+  actual finite f-zero middle in both end-pair orders and the
+  regular middle in NPQ; the matching f-zero profiles are also
+  explicitly checked. A direct theorem reduces strict finite
+  actual end pairs to the QPN regular, QPN t-zero, and NPQ t-zero
+  middle profiles. These are branch exclusions, not the full
+  dimension-four theorem or Collatz conjecture.
+  [Exact finite residual](tracks/C-collatz/notes/C-R83.md).
+
+The [optional overlay loader](lean/verification/upstream/README.md)
+checks all 151 configured Lineages imports against their exact revision
+without committing those additional sources into Unity.
+
+Verification for this continuation is by named targets and
+theorem axiom checks; the earlier full-gate receipt is not
+a receipt for this expanded branch.
+
+## 2026-12-11 — From 9095b2a to the signed II-6 core
+
+Unity worktree on `work/unity-transfer-20261211`. Lineages was read
+at `0b62da0e` through the pinned overlay. The two Astra assignments
+used 6.3 high and the two Sol assignments used 6.2 xhigh.
+
+- [A-R212](tracks/A-reflection-algebra/notes/A-R212.md) proves strict
+  separation of the IV-6 minimum from all proper higher sources.
+  Signed minimality transfers through any finite walk of next-level
+  points. Finite forcing samples put raw nested ranks and a family
+  of literal child ranks cofinal below SVO into the II-6 signed core.
+- [A-R213](tracks/A-reflection-algebra/notes/A-R213.md) computes the
+  ordinary first-row reflection target of the literal child. The
+  last open marker contributes a lower power times ω.
+- [A-R214](tracks/A-reflection-algebra/notes/A-R214.md) reduces failure
+  of level-three closure under cofinality to a fixed stage with at most
+  one crossing. The zero-crossing exclusion remains a hand proof.
+- [A-R215](tracks/A-reflection-algebra/notes/A-R215.md) eliminates a
+  final pure packet run from the BO rank obligations.
+- [C-R84](tracks/C-collatz/notes/C-R84.md) excludes a family of
+  singleton supports by comparing binary scales on a support cover.
+
+No further initial-child trace enumeration. The main outstanding
+questions are the full core description, a general operation
+translation, level-three closure, global BO rank and the remaining
+dimension-four supports.
+
+The [transfer gate](lean/verification/README.md#transfer-profile)
+checked all eight new Lean modules and the previous triple-omega
+lower band in a closure of 592 local modules. The [receipt](lean/verification/results/transfer.json)
+records 6,920 audited Unity theorems with only the three standard
+axioms allowed. All 600 recorded source hashes matched. This profile
+covers the chosen imports. The whole historical branch was not rebuilt.
+
+Restored the missing `ProtectedBlock` import detected by the existing
+lane test and registered the new BO and dimension-four modules.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## 2026-12-11 — X0014-4e5ed5cb · Track A
+
+Started at `0e2f171` on `work/unity-transfer-20261211`. Concentrated
+on II-6 core membership and the mixed operation translation, together
+with the level-three closure problem in IV-6. Two Astra 6.3 high
+collaborators worked on the reflection tower and unique crossing.
+Sol 6.2 xhigh worked on the original mixed operation.
+
+- [A-R216](tracks/A-reflection-algebra/notes/A-R216.md) proves finite
+  forcing for a grammar of marked powers, anchored constants, sums
+  and right multiplication by ω. It replaces the separate single-limit
+  argument in NestedCore. At every finite depth and every nonzero
+  coefficient below ω^ω, a single sample forces the raw rank and its
+  reflection target. The E children have the prescribed supremum.
+  The exact M move preserves the rank and the minimum.
+- [A-R217](tracks/A-reflection-algebra/notes/A-R217.md) computes
+  the literal E step with a retained prefix and the original
+  reflection minima, including successors of limit coefficients.
+- [A-R218](tracks/A-reflection-algebra/notes/A-R218.md) verifies the
+  previous hand step with the public terminal-profile theorem.
+  A prospective failure fixes a unique crossing source, blocked atom
+  and strictly later last hit in the same gap. All intermediate
+  images can move cofinally. Joint placement at the atom remains open.
+- [A-R219](tracks/A-reflection-algebra/notes/A-R219.md) forces SVO,
+  a strictly increasing sequence through SVO, its supremum at the
+  first level-one point, and every finite level minimum in II-6.
+  It also forces the next point of any finite level above any
+  anchored floor below μ. The intersection minimum μ remains open.
+
+The optional overlay now verifies 181 files at unchanged Lineages
+revision `0b62da0e`. Added only the 30 required pinned manifest entries
+for the terminal-profile and omega-scale proofs. No upstream edits.
+Registered 47 public theorem declarations in the transfer audit and
+the five new modules in the main import list.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 631 local modules and 7,104 Unity theorems. Only
+`propext`, `Classical.choice` and `Quot.sound` were allowed.
+All 639 recorded hashes matched. The [receipt](lean/verification/results/transfer.json)
+covers the transfer targets and their dependencies.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## 2026-12-11 — X0015-a9069eba · Track A
+
+- [A-R220](tracks/A-reflection-algebra/notes/A-R220.md) and
+  [A-R221](tracks/A-reflection-algebra/notes/A-R221.md) translate a
+  normalized fundamental step from any nonempty common-depth list.
+  The bottom limit-prefix case evaluates at index ω. A single sample
+  forces the parent and any finite set of children with endpoints.
+- [A-R222](tracks/A-reflection-algebra/notes/A-R222.md),
+  [A-R224](tracks/A-reflection-algebra/notes/A-R224.md) and
+  [A-R225](tracks/A-reflection-algebra/notes/A-R225.md) prove simultaneous
+  exact cap placement, a ceiling by induction on level and closure for
+  all finite IV-6 levels. Their intersection J is unbounded reach.
+- [A-R223](tracks/A-reflection-algebra/notes/A-R223.md) puts every
+  ordinal below λ = enumOrd J ω in the signed II-6 core, including μ.
+  [A-R226](tracks/A-reflection-algebra/notes/A-R226.md) characterizes J
+  through the first proper second-row source by the exact cap at
+  its target b. The first disagreement is at b+1.
+
+Added seven manifest entries at pinned Lineages commit `0b62da0e`
+for 188 upstream files. Registered nine modules and 50 public theorems,
+including the newly exposed forcing lemma. Upstream sources unchanged.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 647 local modules and 7,175 Unity theorems with only
+`propext`, `Classical.choice` and `Quot.sound` allowed. All 655
+[receipt](lean/verification/results/transfer.json) hashes matched.
+Lake reported local changes for package checkouts. All nine revisions
+matched their pins with no content changes or untracked files.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## 2026-12-11 — X0016-761a85b9 · Tracks A and C
+
+- [A-R230](tracks/A-reflection-algebra/notes/A-R230.md) and
+  [A-R231](tracks/A-reflection-algebra/notes/A-R231.md) prove the
+  signed additive one-row core is exactly [0,μ), so its order type
+  is the IV-6 candidate. The positive copy uses a doubled ordinal
+  bound, followed by exact cap placement and signed transport.
+- [A-R227](tracks/A-reflection-algebra/notes/A-R227.md) proves the
+  sharp II-6 witness height b throughout [μ,λ). Any finite selection
+  below λ and both first-pair endpoints share one minimal witness.
+- [A-R228](tracks/A-reflection-algebra/notes/A-R228.md) and
+  [A-R229](tracks/A-reflection-algebra/notes/A-R229.md) give strict
+  descent and joint finite forcing along mixed Qi paths with arbitrary
+  positive-depth drops and zero counts.
+- [C-R85](tracks/C-collatz/notes/C-R85.md) and
+  [C-R86](tracks/C-collatz/notes/C-R86.md) exclude commuting t-zero
+  singleton blocks and prove directed binary-scale restrictions in QPN.
+  The noncommuting cases and the general dimension-four problem are open.
+
+Registered nine new modules and 44 public theorem names including
+newly exposed shared lemmas. The 188-file overlay stays pinned at
+Lineages `0b62da0e`. No new route certificates were generated.
+The pair filtration imports account for most of the increased audit scope.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 863 modules and 8,681 Unity theorems. The only permitted
+axioms were `propext`, `Classical.choice` and `Quot.sound`.
+All 871 [receipt](lean/verification/results/transfer.json) hashes matched.
+The nine dependency checkouts matched their revisions with no content
+changes or untracked files after ignoring file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## 2026-12-11 — X0017-6ddd4a92 · Track A
+
+- [A-R232](tracks/A-reflection-algebra/notes/A-R232.md) characterizes
+  the first additive second-row pair entirely in the ordinary one-row
+  language. [A-R235](tracks/A-reflection-algebra/notes/A-R235.md)
+  identifies consecutive IV-6 intersection points. The ordinary
+  extension test at entries ω and ω+1 is equivalent to a = λ.
+- [A-R236](tracks/A-reflection-algebra/notes/A-R236.md) allows exact
+  bounded caps with prescribed unbounded images. Compression at a
+  positive limit and [A-R237](tracks/A-reflection-algebra/notes/A-R237.md)
+  give the exact signed II-6 witness cut through b below a and exclude
+  every epsilon atom in [λ,a) from such diagrams.
+- [A-R233](tracks/A-reflection-algebra/notes/A-R233.md) and
+  [A-R234](tracks/A-reflection-algebra/notes/A-R234.md) carry mixed
+  Qi paths to the first closed row on a joint finite forcing sample.
+  Subsequent expansions remain open.
+
+The transfer audit includes seven new modules and 42 public theorem
+registrations. The 188-file Lineages overlay remains at `0b62da0e`.
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 870 local modules and 8,769 Unity theorems with only
+`propext`, `Classical.choice` and `Quot.sound` allowed.
+All 878 [receipt](lean/verification/results/transfer.json) hashes matched.
+All nine dependency revisions matched, with no content changes or
+untracked files after ignoring file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## 2026-12-11 — X0018-d0e462e6 · Tracks A and C
+
+- [A-R238](tracks/A-reflection-algebra/notes/A-R238.md) proves the
+  ordinary extension test at λ through the next epsilon. The first
+  replacement works uniformly for all second-block lengths.
+  [A-R241](tracks/A-reflection-algebra/notes/A-R241.md) supplies the
+  signed matrix transport. A least failing maximum in the full test
+  would have to be principal and contain a bounded atom above λ.
+- [A-R239](tracks/A-reflection-algebra/notes/A-R239.md) separates μ
+  from the least next-epsilon reach and its doubled partner.
+  [A-R240](tracks/A-reflection-algebra/notes/A-R240.md) places the
+  supremum of all finite long-partner minima strictly below the second
+  tower minimum. Both arcs have exact caps even in higher orders.
+- [C-R87](tracks/C-collatz/notes/C-R87.md) excludes matching end
+  pairs and one annihilation direction in regular QPN.
+  [C-R88](tracks/C-collatz/notes/C-R88.md) bounds the NPQ scales.
+  [C-R89](tracks/C-collatz/notes/C-R89.md) proves the common
+  invariant line, entrywise binary disagreement and an ambient
+  product identity for arbitrary interspersed digits.
+
+Added 11 modules and 49 public theorem registrations. Existing
+pad certificates and their dependencies account for most of the
+larger verification scope. The 188-file Lineages overlay remains
+pinned at `0b62da0e`.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,185 local modules and 12,459 Unity theorems with only
+`propext`, `Classical.choice` and `Quot.sound` allowed.
+All 1,193 [receipt](lean/verification/results/transfer.json) hashes
+matched. All nine Lake dependencies matched their pinned revisions
+with no content changes or untracked files after ignoring file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## X0019 · 2026-12-11 · Simultaneous short caps and finite end pairs
+
+[A-R242](tracks/A-reflection-algebra/notes/A-R242.md) extends uniform
+recovery at λ to every first tuple below ε_(λ+λ) and to all tuples
+whose new atoms stop before λ past their double. The construction
+prescribes entire intervals between selected preimages. The first
+source is λ iff the principal test with a long atom holds.
+
+[C-R90](tracks/C-collatz/notes/C-R90.md) reduces finite regular QPN
+to the five-digit balance for both singular and invertible pairs.
+The integer replay passed for 4,023 routes. The Lean reduction takes
+the balance as a premise. [C-R91](tracks/C-collatz/notes/C-R91.md)
+bounds the NPQ middle scales via a positive common row and
+[C-R92](tracks/C-collatz/notes/C-R92.md) identifies a rank-one product
+in ambient QPN with zero middle t. Both the full II-6 test and real
+dimension four remain open.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,204 local modules and 12,576 theorems, allowing only
+`propext`, `Classical.choice` and `Quot.sound`. All 1,212
+[receipt](lean/verification/results/transfer.json) hashes matched.
+The 188-file Lineages pin is unchanged. All nine Lake dependencies
+matched their pinned revisions with only file-mode differences.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## X0020 · 2026-12-11 · Moving cap tails and isolated fixed points
+
+[A-R243](tracks/A-reflection-algebra/notes/A-R243.md) proves uniform
+extension at λ strictly below the first nonisolated fixed point
+of epsilon enumeration above λ. Finite descent through the atoms
+of cap tails gives an exact criterion for the prescribed prefix
+and a necessary condition for failure of the full test.
+[A-R244](tracks/A-reflection-algebra/notes/A-R244.md) identifies
+the supremum of the finite level successors with the next member
+of J and reduces the first source equality to all finite tests.
+The prefix construction misses a required atom below every positive
+level. The equality itself remains open.
+
+[C-R93](tracks/C-collatz/notes/C-R93.md) bounds the NPQ middle
+scales including singular pairs, with strictness in the lower form.
+[C-R94](tracks/C-collatz/notes/C-R94.md) proves exact detection
+by the middle coordinate in the QPN left-annihilating case and a
+three-difference identity for arbitrary words. General dimension
+four remains open.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,226 local modules and 12,666 theorems, allowing only
+`propext`, `Classical.choice` and `Quot.sound`. All 1,234
+[receipt](lean/verification/results/transfer.json) hashes matched.
+The 188-file Lineages pin remains at `0b62da0e`. All nine Lake
+dependencies matched their pinned revisions with only file-mode
+differences. The transfer audit registers 62 new public theorem names.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.
+
+## X0021 · 2026-12-11 · Finite-level games and finite regular QPN
+
+[A-R245](tracks/A-reflection-algebra/notes/A-R245.md) proves a
+uniform bound on the level needed for a challenge of given length.
+An explicit k+2 certificate rules out unrestricted arities inside
+a fixed level. The first source equals λ iff arbitrarily large
+levels pass their bounded tests through arity k. In the successor
+game both anchors and the preceding boundary can be matched
+exactly. Existence of the rest of the match remains open.
+
+[C-R95](tracks/C-collatz/notes/C-R95.md) closes all finite regular
+QPN with the C-R75 rx witness. The new generator layout checks
+independent groups along six chains and partitions each numeric
+table before the final 64 comparisons. The Python checker returned
+4,023 routes, 40,376 steps, 6,029 keys and 372 all-rule routes.
+[C-R96](tracks/C-collatz/notes/C-R96.md) proves the mixed marked
+tail recurrence. The remaining t-zero and singleton obligations
+are recorded in the [Track C programme](tracks/C-collatz/PROGRAMME.md).
+
+The pinned transfer command passed for 1,473 modules and 15,659
+theorems with only propext, Classical.choice and Quot.sound. All
+1,481 [receipt](lean/verification/results/transfer.json) hashes
+matched, with 188 files pinned to Lineages at 0b62da0e. All nine
+Lake dependencies matched their pinned revisions and contents,
+with file-mode differences only.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 89 tests, including regeneration of all 235 replay files.
+
+II-6 and Track C are parked. The [broader I-1 programme](tracks/A-reflection-algebra/PROGRAMME.md#broader-i-1)
+is now the primary direction. The first long-partner target uses
+`LongPartner R 0` on the reflection side and still requires a
+ranked constructor with verified E and M operations on the embedding side.
+
+## 2026-12-11 · X0022-1ce35ea6 · Track A · broader I-1
+
+* [A-R246](tracks/A-reflection-algebra/notes/A-R246.md) transports
+  marked fossil tapes through older-owner copies, handles gap choices
+  and preserves the bounded prefix through both mixed archive pops.
+  Two unexposed four-row anchor families suffice for every proper
+  mixed archive over a bounded chart with empty tail. This is a
+  conditional rank theorem. The two families remain to be ranked.
+* [A-R247](tracks/A-reflection-algebra/notes/A-R247.md) proves the
+  exact branching interval, including literal cofinal E families at
+  the long and Howard thresholds. BO has no budget below S·ω⁴ over
+  local terminals, even without assuming a rank in advance.
+* [A-R248](tracks/A-reflection-algebra/notes/A-R248.md) gives a minimal
+  finite seed-order calculus, table composition, the equivalent
+  tuple game and a failure of application closure for unit shifts.
+  Checked the pinned Lineages R10 discussion and N52 order game.
+  No full-powerset or large-cardinal reconstruction claim is made.
+
+The [transfer receipt](lean/verification/results/transfer.json) passed
+for 1,486 modules and 15,940 theorems with only propext, Classical.choice
+and Quot.sound. All 1,494 source hashes matched. The nine Lake packages
+matched their pinned revisions and contents with file-mode differences
+only. The transfer gate ran with the Lineages overlay at 0b62da0e.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 89 tests. II-6 and Track C remain parked.
+
+## 2026-12-11 · Manual continuation after X0022 · Track A
+
+* [A-R249](tracks/A-reflection-algebra/notes/A-R249.md) gives the
+  exact predecessor criterion, two independent counterexamples and
+  the raw return for each BO four-row shape. The variable-width
+  archive proof now covers both three-row modes and the four-row
+  lifts. A new measure handles every gap choice and both four-row
+  returns. The reachable leaf criterion is exact. The uniform
+  sufficient conditions on anchor ranks remain open.
+* [A-R250](tracks/A-reflection-algebra/notes/A-R250.md) proves the
+  action and composition laws and realizes them on 16 Laver rows.
+  An initial action and two successive generator actions recover
+  a row. The first two observations alone can coincide.
+
+The [transfer receipt](lean/verification/results/transfer.json) passed
+for 1,493 modules and 16,127 theorems using only propext, Classical.choice
+and Quot.sound. All 1,501 hashes matched. All nine Lake dependencies
+matched their pins and contents apart from file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 89 tests. No new supervisor round ID was issued for this
+manual continuation.
+
+### 2026-12-11 · X0023-8a39e9ed · I-1
+
+[A-R251](tracks/A-reflection-algebra/notes/A-R251.md) proves the
+equivalence of BO rank with the two matched seven-row families.
+[A-R252](tracks/A-reflection-algebra/notes/A-R252.md) follows all
+returns through a final empty-word unit stem to a raw cut of
+strictly smaller local archive index. The new predecessor carries
+the full old prefix. Global termination remains open.
+[A-R253](tracks/A-reflection-algebra/notes/A-R253.md) proves sharp
+fixed and adaptive generator bounds uniformly for critical cycles
+and instantiates them at 16 rows. Compared with the pinned Lineages
+III25 congruence and projection files at `0b62da0e`.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,503 local modules and 16,275 audited theorems under
+propext, Classical.choice and Quot.sound. All 1,511 source hashes
+matched. All nine Lake checkouts matched their revisions and file
+contents apart from modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 89 tests.
+
+### 2026-12-11 · X0024-d799dcae · I-1
+
+[A-R254](tracks/A-reflection-algebra/notes/A-R254.md) proves strict
+score growth on fresh bare exits and an exact reduction for the
+whole mixed tape. [A-R255](tracks/A-reflection-algebra/notes/A-R255.md)
+follows the recovered four-row block through normalization and a
+second tape reduction. Every released target has a removable packet
+at the older owner. Direct removal loses four active rows, with at
+most one switch to pure. The terminal anchor ranks remain open.
+
+[A-R256](tracks/A-reflection-algebra/notes/A-R256.md) uses eight
+additional pinned III25 files from Lineages at `0b62da0e`. Both row
+operations descend on all critical cycles. Action projection has an
+exact stability criterion, coherent factors, verified 16-row lookup
+and a counterexample with rotated labels and refined indices.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,522 modules and 16,411 audited Unity theorems using
+propext, Classical.choice and Quot.sound. All 1,530 source hashes
+matched. All nine Lake dependencies matched their pinned revisions
+and contents apart from file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 90 tests, including the new III25 import boundary check.
+
+### 2026-12-11 · X0025-219b38bd · I-1 and III25
+
+[A-R257](tracks/A-reflection-algebra/notes/A-R257.md) recovers the
+mixed history of every old terminal anchor and removes arbitrary
+marked four-row packets. The direct span cost includes the full
+word width and stem count. Ranking the new terminal anchors remains open.
+
+[A-R258](tracks/A-reflection-algebra/notes/A-R258.md) builds the
+canonical critical actions for every n and their inverse limit.
+[A-R259](tracks/A-reflection-algebra/notes/A-R259.md) proves the
+equivalence of dyadic completeness for LD with unbounded first-row
+periods. This supplies III25 DJFreenessSupplier, late plateaus and
+ratio search termination. The overlay grew by twelve pinned files
+through III25 DyadicLD and N32 Compare at Lineages 0b62da0e.
+
+[A-R260](tracks/A-reflection-algebra/notes/A-R260.md) characterizes
+when cofinal raw limits admit eventually decreasing ordinal labels.
+One coherent critical index cannot meet the test for any ranked BO
+or a ranked witness to a long partner.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,548 modules and 16,612 audited theorems with only
+propext, Classical.choice and Quot.sound. All 1,556 hashes matched.
+The nine Lake checkouts match their pinned revisions and contents
+apart from file modes. The two existing unused-variable warnings
+in the audit remain.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 91 tests and two subtests.
+
+### 2026-12-11 · X0026-7ce9ec05 · I-1
+
+[A-R261](tracks/A-reflection-algebra/notes/A-R261.md) tests literal
+five- and eight-row pointers and proves the exact β+δ·ω law for
+relocation with a fixed additive effect.
+[A-R262](tracks/A-reflection-algebra/notes/A-R262.md) realizes
+L(k+1) and Howard by finite searches and an extended five-clause
+rank recursion. The Boolean table and adjacent placement lists
+come from reflection semantics. Effective generation and a literal
+Qi realization remain open. [A-R263](tracks/A-reflection-algebra/notes/A-R263.md)
+proves the exact ordinal labeling criterion and separates inclusion
+from dilation on identical minimal charts.
+
+[A-R264](tracks/A-reflection-algebra/notes/A-R264.md) recovers the
+full archive in the growing BO prefix across complete resets and
+characterizes when a score on active rows up to translation suffices
+between seven-row sources. Actual resumptions and BO well-foundedness
+remain open.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,561 modules and 16,828 Unity theorems with only propext,
+Classical.choice and Quot.sound. All 1,569 source hashes matched.
+The nine Lake dependencies matched their pinned revisions and file
+contents apart from mode changes. The existing two unused-variable
+warnings in the typed audit remain.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 91 tests and two subtests.
+
+### 2026-12-12 · X0027 · I-1 · Protected witnesses and terminal reset separation
+
+Continued from `ca07b85a352cc7ad6fd93720f67e88b7825317fa`, the head of
+`work/unity-transfer-20261211`. It contains the other four work-branch
+heads. Main has the later archival snapshot `7393e452`, including older
+Opus A12/A13 lane work; those additions are not dependencies of this round.
+
+[A-R265](tracks/A-reflection-algebra/notes/A-R265.md) proves that finite
+future spectra yield coherent ordinal labels and window ranks. N61
+finite minimal antichains supply the finite spectra when each source
+coordinate keeps a signed minimal witness. A uniform bound on witness
+size along that coordinate's orbit also suffices. The generic results
+are kernel checked. The canonical-atlas application is given as a hand
+proof from existing atlas lemmas; it does not make minimality decidable.
+
+[A-R266](tracks/A-reflection-algebra/notes/A-R266.md) mixes inclusion and
+dilation on the same signed minimal natural charts. Every positive valid
+cut has a rank exactly when dilation eventually ceases; its exact rank
+is the final scaled natural index. Every finite observed prefix has both
+ranked and unranked continuations, and ranked continuations have no finite
+upper bound across all future dilation budgets. This is an obstruction
+to finite observations, not to finite proofs about a complete supplier.
+
+[A-R267](tracks/A-reflection-algebra/notes/A-R267.md) proves that the
+terminal owner of a full reset has no active reference in the interval
+of width active-span plus three immediately below it. Neither seven-row
+mode can be a terminal target, so all four resumptions are impossible
+and two complete resets cannot compose. A terminal three-row cap must
+separate its two owners by at least seven addresses. Terminal anchor
+ranks, BO rank existence, an effective supplier and a literal L(1)
+realization remain open.
+
+Validation used Lean `4.32.0-rc1` and the pinned mathlib revision. The three
+new modules and their complete 584-module local import closure built.
+The focused `lean/verification/i1/AxiomAudit.lean` checked 6,832 imported
+Unity theorems with only `propext`, `Classical.choice` and `Quot.sound`.
+It requires all 41 new public theorem names plus the newly public
+`scale_exact` theorem. All 208 Lineages overlay files matched their
+pinned byte counts and hashes; all nine public dependency revisions
+and tracked files matched their pins. The full transfer audit registers
+the same new interfaces but its unrelated targets were not rebuilt.
+
+`python3 -m pytest -q tests/test_window_delay.py` passed its one regression,
+covering 9,088 finite cut ranks over all 128 seven-choice schedules.
+A negative control inserting a proof gap was rejected with `sorryAx`.
+The focused receipt is [i1-frontier.json](lean/verification/results/i1-frontier.json).

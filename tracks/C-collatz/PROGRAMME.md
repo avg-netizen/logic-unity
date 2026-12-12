@@ -232,3 +232,305 @@ derivations of length ≤ 6 from ◁d▷ and ◁dd′▷ and the row vectors the
 Nothing closes Collatz here. The track ends as a contribution if C-Q2 or C-Q3 gets a
 theorem (a class of invariants or proofs provably insufficient), or as a dead end if D1–D3
 produce only restatements.
+
+## Structural update — 2026-12-10 (C-R21)
+
+The corank-one radix theorem proves rank(FC)=rank(TA) in every finite dimension over
+every field, assuming all five digit ranks are n-1, the six exact leading equations,
+and rank(F^2)=n-1. This is a complete hand proof; no new Lean check is claimed.
+
+For strict exact-leading real dimension four, the inherited reduction therefore
+forces rank FC=rank TA=rank TB=rank CF=2, together with their equal products BF and BT.
+Both unequal FC/TA branches are excluded. If rank(FB)=rank(AT)=3, rank(T^2) must be two.
+The common rank-two case, the marked scalar finite-difference question, and the
+non-exact-leading original signatures remain open. The existing weak diagonal model
+satisfies the stronger rank conditions, so strictness must enter any further exclusion.
+
+### Marked scalar update — C-R22
+
+The diagonal-digit subcase is now excluded in every dimension: weak orientation
+forces marked bit degree at most one, and the standard first-entry bounds allow
+the inherited moment obstruction to exclude every strict rule. This includes
+arbitrary nonnegative affine columns and arbitrary nonnegative marker matrices;
+it needs neither ranks nor ExactLeading. The new deduction is a complete,
+independently reviewed hand proof.
+
+For arbitrary leading blocks, the finite conditions l F^a(T-F)=0 for 0<=a<d
+already imply that same marked degree bound. The next structural target is a
+marked scalar constraint in the original nonnegative coordinates for the
+non-diagonal common rank-two residual. Rank-two images and corank-one quotients
+alone do not preserve the ordered strictness data.
+
+## Continued frontier — C-R23 and C-R24
+
+C-R23 rules out every exact-leading interpretation whose augmented reachable and
+observable quotient has dimension at most three, in any original dimension. In
+dimension four strictness therefore requires full augmented reachability and full
+observability; digit-prefix and column words of length at most three suffice for
+the finite pairing test. For a digit or right-marker strict rule, suffix-difference
+reachability is already full without e_0 augmentation.
+
+In the common-rank-two family, either all digits preserve U=im F=im T, or
+A kills ker F and T,B,C share an invariant kernel line. Strictness excludes a
+same-sign generator of that common line; a remaining example in this branch must
+have a mixed-sign generator observed by the initial marker row.
+
+C-R24 supplies the exact full-matrix scalar target. With homogeneous F and
+E=T-F, start from the right-marker reachable span W_0 and iterate
+W_(k+1)=sum_(a<5) F^a E W_k. The stationary space W_5 must be visible to the
+left marker under strictness. If it is invisible, marked degree is at most four
+and the existing moment certificate excludes every strict rule. Every finite
+uniform degree bound already suffices; a strict candidate must have infinite
+degree. The rational weak countermodel in C-R24 shows that left annihilation
+alone is too strong to follow from the current weak/rank hypotheses.
+
+The remaining task is to combine positivity, the kernel dichotomy and the full
+affine/marker inequalities to eliminate that visible stationary space, or obtain
+another strict scalar contradiction. The finite span test is a decision procedure
+for a given rational candidate, not a universal exclusion of the residual family.
+
+## Formalization update — mixed ranks and marked degree
+
+C-R21's real dimension-four mixed-rank equality and strict common-rank-two
+consequence are Lean theorems. C-R22's diagonal-digit degree-one and no-strict
+conclusions are Lean theorems in every dimension, with arbitrary affine
+columns and marker matrices. C-R24's generic difference-space recurrence and
+finite-degree dimension bound are Lean theorems over arbitrary fields; the
+exact MatrixInterp adapter gives finite-degree exclusion in dimension at
+most four and infinite marked bit degree for every strict dimension-four
+candidate.
+
+The remaining formal tasks include the bounded-word description in C-R23,
+the arbitrary-field and dimension generalizations of C-R21 and C-R25, and the
+finite-power/bounded-word details connecting C-R24's rational implementation
+to its proved dimension dichotomy. These are formalization obligations in
+addition to the open general non-diagonal dimension-four problem.
+See [the verification coverage](../../lean/verification/README.md).
+
+[C-R25](notes/C-R25.md) rules out the common-kernel branch with `A(ker F)=0`
+by descending `TB = CF` to a quotient on which the left side is invertible
+and the right side singular. In the surviving exact-leading rank-two family,
+all digits preserve `U = im F = im T`. Both binary maps restrict to
+automorphisms of U and `T − F` maps the leading space into U. Over the reals
+in dimension four, the three rank-two ternary restrictions have a common
+kernel line and a common image plane, both preserved by the binary maps.
+Control of the marked difference space must also account for the affine
+columns and the original nonnegative comparisons.
+
+[C-R26](notes/C-R26.md) checks the common binary image and all stated mixed
+ranks for strict exact-leading real dimension-four interpretations. The
+theorem applies directly to the leading blocks of `MatrixInterp 4`.
+
+[C-R27](notes/C-R27.md) checks the four-dimensional lower bound for the
+observable quotient and gives full reachability and observability in
+ambient dimension four. When a digit or right-marker rule is strict, the
+reachable subspace is generated by marked suffix differences alone. A
+common invariant ternary-kernel line with nonzero binary-zero action
+must have mixed-sign generators under strictness. The remaining exact-leading
+case requires a marked comparison that also works for such a line.
+
+C-R28 checks the common ternary kernel and image in the strict real
+dimension-four exact-leading family. All three ambient ternary kernels
+equal a line in U, and the three maps take U onto a common plane in U.
+Both binary maps carry the line and plane onto themselves. The line
+satisfies the mixed-sign conclusion of C-R27. If ternary zero sent the
+common image into the kernel, the leading product A³F would be zero,
+contrary to its positive first entry. [C-R28](notes/C-R28.md)
+
+C-R29 checks a strictness exclusion in the two other geometric cases.
+A fixed binary zero followed by one ternary digit gives a degree-one
+marked prefix model on the plane. A fixed binary zero followed by two
+ternary digits gives a degree-zero model on the incident line. Exact
+rewrite certificates cancel both models, including the affine offsets.
+This excludes every strict exact-leading real dimension-four
+interpretation and therefore every strongly connected one. The reducible
+non-exact-leading cases remain open. [C-R29](notes/C-R29.md)
+
+C-R30 shows that at least one component of any strict candidate must
+support nonzero words with arbitrarily many binary differences. This
+component has a singular binary-zero or ternary-one block. A source
+singleton contributes at most one extra leading difference when its
+binary scalars agree, as required by strictness. The `3+1` source case
+with both binary zero and ternary one regular on the three-state block
+is excluded. The rank bounds and scalar constraints force the
+ternary-one block to have rank two throughout the strict `3+1` source
+residual. [C-R30](notes/C-R30.md)
+
+C-R31 checks the structure of a persistent two-state component with
+both binary digits invertible. Its three ternary digits coincide, and
+the ternary image and kernel are complementary lines. Binary action
+agrees on the image, and persistence comes from disagreement on the
+kernel. In a component of any size, regular ternary one forces the
+binary digits to be singular together. [C-R31](notes/C-R31.md)
+
+C-R32 checks that a regular-binary three-state complement of a source
+singleton can support strictness only when the common ternary kernel
+line complements the common image plane. The binaries must disagree on
+the kernel line, while two differences annihilate the plane. The
+nilpotent ternary case is excluded by strong connectivity, including
+when the distinguished coordinate is on the singleton.
+[C-R32](notes/C-R32.md)
+
+C-R33 excludes strictness with a source singleton and two regular
+binary digits on its three-state complement. A one-trit pad gives a
+quadratic model in the binary prefix bits, and an exact rewrite
+certificate cancels the model. If binary zero is singular on that
+component, its rank and square rank are both two. On the sink side, a
+nonzero ternary-one scalar forces equal binary diagonals and puts
+persistence on the three-state complement. A persistent two-state
+component must have singular ternary one, regardless of its binary
+ranks. [C-R33](notes/C-R33.md)
+
+C-R34 excludes singular binary zero with regular binary one on the
+three-state source complement, using a fixed binary-zero pad. Thus
+binary one must be singular throughout the strict source case. On the
+sink side, the left-trit certificate excludes the regular-binary case
+with equal singleton binary diagonals. When all three trit diagonals
+vanish on the sink, strictness forces persistence on the complement.
+A quadratic two-right-trit model is available when both binary
+blocks on that complement are regular. [C-R34](notes/C-R34.md)
+
+C-R35 excludes every three-state complement of a source singleton.
+When both binaries are singular, they share an image plane and the
+fixed binary-zero and trit pad gives a linear prefix model. It also
+excludes every regular-binary sink, using two middle trits for unequal
+singleton diagonals. Any strict `3+1` candidate therefore has a sink
+singleton and persistent differences on a three-state component with
+a singular binary digit. [C-R35](notes/C-R35.md)
+
+C-R36 excludes the remaining singular-binary sinks, completing the
+`3+1` exclusion. With one singular binary the proof pads on the left
+for matching diagonals and on the right for unequal diagonals. With
+two singular binaries the proof uses the existing trit certificates
+or descends to a common-kernel quotient. Every strict candidate now
+has leading support components of size at most two.
+[C-R36](notes/C-R36.md)
+
+C-R37 excludes the entire `2+2` leading support partition. A
+persistent two-state minor with a singular binary has commuting
+binaries, and suitable trits annihilate the difference on both sides.
+With one finite component a single pad suffices. With two persistent
+components two pads give a linear marked model, which three exact
+route balances exclude. The remaining partitions are `2+1+1` and
+`1+1+1+1`. [C-R37](notes/C-R37.md)
+
+C-R38 excludes terminal runs of persistence in every all-singleton
+ordering. A strict candidate must have a digit-support path from an
+unequal binary diagonal to a matching one. The four remaining
+ordered patterns have split-prefix bounds with two separate
+difference thresholds. For `2+1+1`, three-block filtration excludes
+an end-position pair when both singletons have matching diagonals. [C-R38](notes/C-R38.md)
+
+C-R39 supplies a finite version of the difference-space criterion over
+every field. In dimension `n`, the reachable seed space is generated by
+words of length at most `n-1`, and the layer with at least `k` differences
+by such words of length at most `n*(k+1)-1`. For the original homogeneous
+matrix interpretation, bit degree at most `D` is equivalent to vanishing
+of the marked coefficients with more than `D` differences and mask length
+at most `(d+1)*(D+2)-1`. Thus every strict real dimension-four candidate
+has a nonzero original coefficient with at least five differences and
+mask length at most 29. This is a coefficient bound, not an orbit-length
+bound. The Python basis implementation remains separately unverified.
+[C-R39](notes/C-R39.md)
+
+C-R40 reduces a strict candidate with a supplied ordered `2+1+1` decomposition to `Q P N`,
+`N Q N`, or `N P Q` in matrix application order. Here `Q` is the actual
+two-state class, while `N` and `P` are matching and unequal singleton
+binary diagonals. Both adjacent block boundaries must contain positive
+digit entries. A middle pair must be persistent, and one interior trit
+gives both mixed vanishing thresholds `(2,1)` and `(1,2)`. The end-pair
+results impose no persistence condition on the pair.
+
+The full affine split expansion also bounds the offsets in the ordered
+singleton cases `NPNN`, `NNPN`, and `NPPN`, with thresholds `(1,3)`,
+`(2,2)`, and `(1,2)`; anchored suffix differences keep the sharper
+leading thresholds. These are conjunction cutoffs, with both mask counts
+required. Closing rewrite balances for the three ordered pair patterns
+and four singleton patterns remain open, as does the extra-right-pad
+offset refinement for `NPNP`. [C-R40](notes/C-R40.md)
+
+## 2026-12-11 — Constraints on the singleton residual
+
+[C-R84](notes/C-R84.md) isolates a direct support cover from the
+unique unequal binary coordinate to a matching one. If all such
+receivers have positive common binary and middle-trit diagonals, each
+must have binary scale at least that of the larger unequal digit.
+Test equality and zero diagonals separately. The first case forces
+the corresponding digit entry on the cover to vanish. The second
+case evades the positive bound. The general strictness question in
+real dimension four remains open.
+
+## 2026-12-11 — X0016 · Singleton blocks adjoining a two-state component
+
+[C-R85](notes/C-R85.md) removes the commuting singleton block in
+both finite t-zero orders. In QPN the terminal binary scale must
+strictly exceed the middle f diagonal. Target the remaining
+noncommuting cases by using the sign of the off-diagonal commutator
+together with the directed radix inequalities. In NPQ the link
+direction is reversed.
+
+[C-R86](notes/C-R86.md) bounds both positive middle scales in regular
+QPN by the common terminal binary scale. When a bound is attained
+the corresponding binary link vanishes. All three ternary links
+must be positive. Test the equality cases against visibility and
+the strict cases against the quantitative link bounds. The three
+end-pair profiles and isolated singleton residual are still open.
+
+## X0018 — 2026-12-11
+
+[C-R87](notes/C-R87.md) excludes the matching end pairs and the
+finite QPN branch with all middle trits zero and F(T−F) = 0 on
+the pair. [C-R88](notes/C-R88.md) bounds the matching sink and
+the middle trit-zero scale in NPQ. [C-R89](notes/C-R89.md)
+forces entrywise binary disagreement on a finite actual pair and
+a common invariant line for all digits.
+
+For the remaining nonmatching candidates, test affine balances using
+the leading product L B R with B equal to trit one. Arbitrary trits
+may occur among the masks. The vanishing thresholds count binary
+differences only. Track the affine offsets separately and retain
+the split fixed by the order. The three profiles of C-R83 still have
+open cases. General real dimension four remains the target.
+
+## X0019 · 2026-12-11
+
+[C-R90](notes/C-R90.md) reduces the finite regular QPN case to
+kernel replay of the 4,023-route balance of C-R75. The same one-sided
+sharing applies to the nonzero left action with other middle profiles.
+For zero middle t, [C-R92](notes/C-R92.md) reduces the leading cuts
+to a nonzero rank-one product and scalar multipliers. Track those
+scalars in the affine coefficients. In [NPQ](notes/C-R91.md) separate
+the equality case u = 2 tr(F)/3, where six radix comparisons are exact,
+from the strict bound and the singular pair. Real dimension four and
+the singleton cases remain open.
+
+## X0020 · 2026-12-11
+
+[C-R93](notes/C-R93.md) covers singular NPQ. Separate the strict
+bound in the lower form from equality in the upper form, where
+(T−F)F = 0. [C-R94](notes/C-R94.md) fixes the detecting digit in
+the left-annihilating QPN branch. Combine its formula for words
+before a third difference with C-R92's scalar for trailing words
+when testing the affine coefficients. The C-R90 regular balance
+still needs Lean replay. General dimension four remains open.
+
+## X0021 · 2026-12-11 · Track C parked
+
+[C-R95](notes/C-R95.md) discharges the C-R90 premise for finite
+regular QPN. The following gaps remain in the current approach.
+
+* In QPN t-zero the middle d₀ diagonal must now be positive. When
+  F(T−F) ≠ 0 the C-R75 tx witness requires a separate replay.
+  When F(T−F) = 0, [C-R94](notes/C-R94.md) forces middle detection.
+  [C-R96](notes/C-R96.md) reduces mixed marked tails to two bit
+  increments and one multiplier. The offsets still require a balance.
+* In NPQ t-zero the [C-R93](notes/C-R93.md) scale bounds leave
+  strict inequalities and the allowed equality cases. The mixed
+  QPN proof uses the pair as the input component. Reversing the
+  order does not supply that projection argument.
+* The singleton profiles NPNN, NNPN and NPPN remain unresolved.
+  [C-R84](notes/C-R84.md) leaves positive receivers of sufficient
+  scale and zero-diagonal exceptions in the isolated unequal case.
+
+The real dimension-four exclusion remains open. Work is parked
+at this checkpoint while the priority moves to I-1.

@@ -1,0 +1,20 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "upstream_git": "avg-netizen/logic-lineages@0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
+  "named_builds": {
+    "LogicUnity.CrossRepo.NestedPowerCopy": 3289,
+    "LogicUnity.CrossRepo.NestedWeightedOffsets": 3290,
+    "LogicUnity.CrossRepo.OriginalCubeOffsets": 3291
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/NestedPowerCopy.lean": "da5da22399f66ebd10891e1ebce81dae60b7dcfc8a9cf88ed88da8a0a01f0491",
+    "lean/LogicUnity/CrossRepo/NestedWeightedOffsets.lean": "86025de0779c0af59c484c0cee567daacf2eab602c1f8998a8edd3e7782d76bf",
+    "lean/LogicUnity/CrossRepo/OriginalCubeOffsets.lean": "8a292a6c28d6f0ad6148fda1d0d9b482c68ccd8861a1a0fd5165a39ab4d7fca6",
+    "tracks/A-reflection-algebra/notes/A-R69.md": "1e44cfe94c20d3314f17f376019a378854273dfa2ac08e76741370b77a715f6d"
+  },
+  "scope": "All finite source offset counts at one leading cube (depth 1, m=0). Generic finite protected nested-power copy and source phase recurrence. Not multiple leading cubes or the full gate."
+}

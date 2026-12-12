@@ -1,0 +1,18 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "named_builds": {
+    "LogicUnity.Lanes.AstraA6.OwnerWindowRank": 3068,
+    "LogicUnity.Lanes.AstraA6.RelativeFundamentalCopy": 3035
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/Lanes/AstraA6/OwnerWindowRank.lean": "d7ec96e655bbb1f712cae4d18026ba7f2f3887cae64c9c55b8a6275124e2b1e9",
+    "lean/LogicUnity/Lanes/AstraA6/RelativeFundamentalCopy.lean": "bb283fcb3cf48382f290453b5fe0732c5c62c3cdd475933b7154a5df9ca464e7",
+    "tracks/A-reflection-algebra/notes/A-R73.md": "301f835a355d1bbbc6c119f57d98fec8b74d50dd9f8cd19c1aea377b4147ff5b",
+    "lean/verification/results/full-gate-20261211-1218.json": "93948bb2c569b6559a3530bbee9ce8976e9011dae88b2269b64ae3f845cd581c"
+  },
+  "scope": "Exact original BO rank-existence reduction to the terminal finite-window boundary family, and relative raw fundamental copy identity. No rank existence or value asserted at the exposed boundaries."
+}

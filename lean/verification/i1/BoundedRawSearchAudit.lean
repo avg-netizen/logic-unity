@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.BoundedRawSearch
+
+#print axioms LogicUnity.CrossRepo.BoundedRawSearch.accessible_exhausts
+#print axioms LogicUnity.CrossRepo.BoundedRawSearch.bounded_accessible_total
+#print axioms LogicUnity.CrossRepo.BoundedRawSearch.increasing_bounded
+#print axioms LogicUnity.CrossRepo.BoundedRawSearch.increasing_unbounded_no_acc
+#print axioms LogicUnity.CrossRepo.BoundedRawSearch.no_omega_line_below

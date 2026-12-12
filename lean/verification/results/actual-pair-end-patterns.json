@@ -1,0 +1,21 @@
+{
+  "schema": "logic-unity-targeted-check-v1",
+  "date_utc": "2026-12-11",
+  "lean_version": "4.32.0-rc1",
+  "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "named_builds": {
+    "LogicUnity.Lanes.AstraC4.OrderActualThreeComponents": 3035,
+    "LogicUnity.Lanes.AstraC4.OrderedMiddleExclusion": 3325,
+    "LogicUnity.Lanes.AstraC4.ActualPairPosition": 3328
+  },
+  "standard_axioms_only": true,
+  "source_sha256": {
+    "lean/LogicUnity/Lanes/AstraC4/OrderedMiddleExclusion.lean": "9b32d1bbc9e53ab0388e015299cf4e802deb4c1687cf8b8604af3e78e4b8c154",
+    "lean/LogicUnity/Lanes/AstraC4/OrderActualThreeComponents.lean": "609b1511805f2adcacab09d7a67a6d4e963e18fb96adbbd5736093fbda779fb3",
+    "lean/LogicUnity/Lanes/AstraC4/ActualPairPosition.lean": "4633ba14888f62551cf42b8cd66ca697193dda69837a9b6c480c83387b068451",
+    "lean/verification/lakefile.toml": "a564fa282f3dd543bf18ec9769334cd4821236ac5ab3cf327fd59c954bd6d39c",
+    "lean/verification/AxiomAudit.lean": "f68523b666bce21a6f974a3cdbf8d2bf9ac72d7fa08ed0d91f67f4bb7665608c",
+    "tracks/C-collatz/notes/C-R44.md": "c1462e49a81c92021644e05c57b1476636ab28be3e89f2ebb38e4c575294b470"
+  },
+  "scope": "Exact exclusion of ordered middle pair, with matching/persistence derived. Unordered actual pair and singleton complement imply only QPN or NPQ can remain, with adjacent support links. Named checks, not a general dimension-four exclusion."
+}

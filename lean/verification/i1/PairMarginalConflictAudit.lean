@@ -1,0 +1,7 @@
+import LogicUnity.TrackA.PairMarginalConflict
+
+#print axioms LogicUnity.TrackA.PairMarginalConflict.pair_tests_do_not_force_graph
+#print axioms LogicUnity.TrackA.PairMarginalConflict.same_pair_tests
+#print axioms LogicUnity.TrackA.PairMarginalConflict.left_not_function
+#print axioms LogicUnity.TrackA.PairMarginalConflict.middle_not_function
+#print axioms LogicUnity.TrackA.PairMarginalConflict.right_not_function
