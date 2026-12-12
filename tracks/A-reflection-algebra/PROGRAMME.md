@@ -538,3 +538,20 @@ on the embedding side and a proof that translation respects them.
    generator. The next test should permit more than one action at the
    same first moved index and exhibit either a coherent extension
    mechanism or another explicit obstruction.
+
+### After X0022 · Four-row descent and finite actions
+
+[A-R249](notes/A-R249.md) now includes both four-row returns in a
+single well-founded relation. Follow the actual three-row cap back
+to its caller, preserving the old prefix and distinguishing the two
+owners. The other boundary consists of unexposed, longer active
+suffixes beginning with a pure four-row block and containing no
+suitable row. Investigate whether their remaining tails admit the
+marked archive decomposition with the correct owner. The general
+mixed archive lemma needs both classes. Global BO rank is open.
+
+[A-R250](notes/A-R250.md) gives an executable left-distributive model.
+Compare successive finite sizes with an explicit bound on the number
+of generator observations needed to recover a row. A single critical
+action already loses information at 16 rows. The first long partner
+construction remains open under the A-R247 constraint.

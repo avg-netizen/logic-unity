@@ -975,3 +975,17 @@ relational composition to the finite order game on tuples. Its unit
 shift counterexample separates this comparison from coherence under
 application on critical indices. Transferring to actual embedding
 patterns would require the extra action data and their verification.
+
+## 2026-12-11 · Two I-1 comparisons after X0022
+
+[A-R249](tracks/A-reflection-algebra/notes/A-R249.md) uses both
+translations of an archive front to connect raw E copies and
+normalization to the same induction for widths three and four.
+The active span can fall while the internal owner grows. Any
+translation to ordinal labels has to account for the enlarged prefix.
+
+[A-R250](tracks/A-reflection-algebra/notes/A-R250.md) links action
+composition to the A-R248 tuple game at depth zero. In the finite
+model, the action on critical indices preserves composition but
+forgets distinctions needed for application. A comparison based
+solely on these actions cannot supply the desired homomorphism.

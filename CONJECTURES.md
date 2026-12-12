@@ -2301,3 +2301,19 @@ proves exact composition tables and a tuple game at every depth.
 The proposed family of unit shifts fails left distributivity on any
 nonempty closed set of critical indices. The general definition
 specializing to both kinds of pattern remains open.
+
+## 2026-12-11 · I-1 after X0022 · Lean 4
+
+**LU-A-Q1, further reduction.** [A-R249](tracks/A-reflection-algebra/notes/A-R249.md)
+proves well-foundedness and the exact terminal rank test for the
+extended packet and four-row relation. The shifted-five return
+increases the previous measure. A phase bit and weighted active
+span suffice for the larger relation. Anchor ranks at three-row
+caps and longer pure-prefix leaves remain open.
+
+**LU-A-D1, finite positive instance.** [A-R250](tracks/A-reflection-algebra/notes/A-R250.md)
+constructs a critical action from an application and composition
+algebra. The 16-row model realizes both operations and distinguishes
+actions sharing a first moved index. The actions themselves cannot
+support application without additional information. This leaves
+the unification with additive reflection and raw rows open.

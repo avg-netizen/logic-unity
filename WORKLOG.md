@@ -2178,3 +2178,25 @@ matched their pinned revisions and contents with file-mode differences
 only. The transfer gate ran with the Lineages overlay at 0b62da0e.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 89 tests. II-6 and Track C remain parked.
+
+## 2026-12-11 · Manual continuation after X0022 · Track A
+
+* [A-R249](tracks/A-reflection-algebra/notes/A-R249.md) gives the
+  exact predecessor criterion, two independent counterexamples and
+  the raw return for each BO four-row shape. The variable-width
+  archive proof now covers both three-row modes and the four-row
+  lifts. A new measure handles every gap choice and both four-row
+  returns. The reachable leaf criterion is exact. The uniform
+  sufficient conditions on anchor ranks remain open.
+* [A-R250](tracks/A-reflection-algebra/notes/A-R250.md) proves the
+  action and composition laws and realizes them on 16 Laver rows.
+  An initial action and two successive generator actions recover
+  a row. The first two observations alone can coincide.
+
+The [transfer receipt](lean/verification/results/transfer.json) passed
+for 1,493 modules and 16,127 theorems using only propext, Classical.choice
+and Quot.sound. All 1,501 hashes matched. All nine Lake dependencies
+matched their pins and contents apart from file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 89 tests. No new supervisor round ID was issued for this
+manual continuation.

@@ -99,6 +99,13 @@ import LogicUnity.Lanes.AstraA6.ArchiveDescent
 import LogicUnity.Lanes.AstraA6.GapChoice
 import LogicUnity.Lanes.AstraA6.SpineBoundary
 import LogicUnity.Lanes.AstraA6.FourArchive
+import LogicUnity.CrossRepo.SeedLD
+import LogicUnity.Lanes.AstraA6.ArchiveFrame
+import LogicUnity.Lanes.AstraA6.FourCopies
+import LogicUnity.Lanes.AstraA6.FourReturn
+import LogicUnity.Lanes.AstraA6.FourLift
+import LogicUnity.Lanes.AstraA6.FourDescent
+import LogicUnity.Lanes.AstraA6.FourBoundary
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -834,12 +841,146 @@ example (D : ℕ → Prop) (member : ∃ c, D c)
       shiftAt (shiftAt c d) (shiftAt c x) = shiftAt c (shiftAt d x) :=
   no_closed_shifts D member closed
 
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (X : MixedArchiveState d n) (p : X.Proper)
+    (B : EntriesBounded X.base.site.pre) (empty : X.base.tail=[])
+    (caps : ∀ g : FossilPacketMode, ∀ v : EscapeSite d n, EntriesBounded v.pre →
+      anchors.Ranked (g.cap v))
+    (zero : ∀ u : EscapeSite d n, EntriesBounded u.pre → ¬ Exposed u →
+      PureLead u → 4 < u.v-u.h → u.activeSuitable = 0 → anchors.Ranked u) :
+    X.Ranked :=
+  mixed_archive_rank_of_leaves X p B empty caps zero
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} {s t : EscapeSite d n} {five : Bool}
+    (F : s.FourFrom t five) (B : EntriesBounded t.pre) :
+    let g := fourMode five
+    let fuel := if five then 1+(n+1) else 2+n+1
+    anchors.Ranked t ↔ ∀ z, t.BareExit z → ∀ m, ∃ v : EscapeSite d n,
+      EntriesBounded v.pre ∧ v.h = s.h ∧ t.pre <+: v.pre ∧ z.pre <+: v.pre ∧
+      t.h < (g.cap v).h ∧ (g.cap v).h = z.h+4*(2^(m+1)-1) ∧
+      (E (z.olderStemCut 0) (m+1)).bind (moves fuel) = some (g.continuation (g.cap v)) ∧
+      anchors.Ranked (g.cap v) ∧ (five = true → SideLeaves (g.cap v)) :=
+  four_rank_iff_leaves F B
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (g : FossilPacketMode) (s : EscapeSite d n)
+    (b : EntriesBounded s.pre) :
+    g.Ranked s ↔ ∀ t, Relation.ReflTransGen FourStep (.anchors,t) (g,s) →
+      ¬ Exposed t → ¬ t.FourSpine → anchors.Ranked t :=
+  ranked_iff_beyond_four g s b
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (s : EscapeSite d n) (B : EntriesBounded s.pre)
+    (base : ∀ v, EntriesBounded v.pre → s.ActiveShift v → anchors.Ranked v) :
+    anchors.Ranked (s.advanceAnchor 3) :=
+  EscapeSite.pure_four_rank_of_shifts s B base
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} {I : EscapeSite d n → Prop} (C : CopyInvariant I)
+    (base : ∀ v : EscapeSite d n, EntriesBounded v.pre → I v → anchors.Ranked v)
+    (side : EscapeSite.SideBoundary I)
+    (s : EscapeSite d n) (B : EntriesBounded s.pre) (A : I s) :
+    anchors.Ranked ((WidthAnchorRun.emptyChart s).advancedSite 1) :=
+  EscapeSite.shifted_four_rank C base side s B A
+
+open Seed.A4 in
+example {C : Type} (code : Fin 16 → C) (read : C → Fin 5 → Fin 5)
+    (step : C → C) (observe : ∀ a, read (code a) = act a)
+    (next : ∀ a, step (code a) = code (app a 1)) : Function.Injective code :=
+  code_injective code read step observe next
+
+example (a b : Fin 16) (x : Fin 5) :
+    Seed.A4.act (Seed.A4.app a b) (Seed.A4.act a x) = Seed.A4.act a (Seed.A4.act b x) :=
+  Seed.A4.intertwine a b x
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let mut required := #[
+    `LogicUnity.CrossRepo.Seed.CriticalAction.unique,
+    `LogicUnity.CrossRepo.Seed.CriticalAction.ld,
+    `LogicUnity.CrossRepo.Seed.CriticalAction.act_comp,
+    `LogicUnity.CrossRepo.Seed.CriticalAction.intertwine,
+    `LogicUnity.CrossRepo.Seed.A4.successor,
+    `LogicUnity.CrossRepo.Seed.A4.braid,
+    `LogicUnity.CrossRepo.Seed.A4.composition,
+    `LogicUnity.CrossRepo.Seed.A4.critical,
+    `LogicUnity.CrossRepo.Seed.A4.order,
+    `LogicUnity.CrossRepo.Seed.A4.ld,
+    `LogicUnity.CrossRepo.Seed.A4.assoc,
+    `LogicUnity.CrossRepo.Seed.A4.app_comp,
+    `LogicUnity.CrossRepo.Seed.A4.identity,
+    `LogicUnity.CrossRepo.Seed.A4.crit_comp,
+    `LogicUnity.CrossRepo.Seed.A4.first_moved,
+    `LogicUnity.CrossRepo.Seed.A4.monotone,
+    `LogicUnity.CrossRepo.Seed.A4.act_comp,
+    `LogicUnity.CrossRepo.Seed.A4.intertwine,
+    `LogicUnity.CrossRepo.Seed.A4.game_zero_iff,
+    `LogicUnity.CrossRepo.Seed.A4.repair,
+    `LogicUnity.CrossRepo.Seed.A4.two_steps,
+    `LogicUnity.CrossRepo.Seed.A4.one_step_fails,
+    `LogicUnity.CrossRepo.Seed.A4.code_injective,
+    `LogicUnity.CrossRepo.Seed.A4.no_action_application,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.cap_v,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archivePacket_h,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archivePacket_v,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archivePacket_bound,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archivePacket_return,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_append,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_snoc,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_bound,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.tape_copy,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_popStem,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_popOuter,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_h,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_exact_copy,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_pushStem,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_pushOuter,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.archiveTape_cut_rank,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.anchor_cap_rank_of_archive,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCap_pre,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCap_h,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCap_active,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourRows_shift,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCap_from,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourSpine.source,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourFrom.decompose,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourSpine.decompose,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.positive_copy_cut,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourFrom.copy,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.four_copy,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCap_copyInvariant,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourSpine_unbounded_cut,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourSpine_unstable_cut,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.four_pure_normalizes,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.four_shifted_five_normalizes,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourFrom.bareExit,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourFrom.bare_child,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourFrom.rank_iff_bare_children,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.cap_unexposed,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.four_pure_choiceMeasure,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.four_shifted_five_choiceMeasure,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.pure_lifts,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.pure_four_rank,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.pure_four_rank_of_shifts,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.shifted_lifts,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.shifted_four_rank,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.FourStep.decreases,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.fourStep_wf,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.FourStep.bounded,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.FourStep.ranked,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.ranked_iff_beyond_four,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.after_side_four,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.span_after_side,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.cap_stops,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.gap_rank_iff_leaves,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.four_rank_iff_leaves,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.side_path_shape,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.PureLead.long,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.mixed_archive_rank_of_leaves,
     `LogicUnity.Lanes.AstraA6.WidthAnchorRun.appendMixedTape_site,
     `LogicUnity.Lanes.AstraA6.WidthAnchorRun.mixedTape_popStem_origin,
     `LogicUnity.Lanes.AstraA6.WidthAnchorRun.mixedTape_popOuter_origin,

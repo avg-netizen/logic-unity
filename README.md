@@ -2,6 +2,23 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Descent through four-row returns · 2026-12-11
+
+[The new BO measure](tracks/A-reflection-algebra/notes/A-R249.md)
+handles both four-row shapes and every positive gap-three choice.
+After a nonminimal choice each step shortens the active span.
+The remaining anchor rank obligations include three-row caps and
+longer unexposed tails with a pure four-row prefix. Global BO
+termination remains open.
+
+[Finite critical actions](tracks/A-reflection-algebra/notes/A-R250.md)
+now satisfy left distributivity and composition in a 16-row model.
+Observing the initial action and the next two generator actions
+distinguishes every row. One generator step can miss a distinction.
+
+The [transfer audit](lean/verification/README.md#transfer-profile)
+passed for 1,493 modules and 16,127 theorems. All 89 tests passed.
+
 ## X0022 — Two four-row cases for BO · 2026-12-11
 
 **Two families of anchor ranks suffice for all proper mixed archives
