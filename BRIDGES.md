@@ -1114,3 +1114,23 @@ on the same branch adds `lean/Proofs/Dec12/IV6/` and
 `Proofs/Dec12/IV6Closure.lean`, which discharges `hClosed` in four of
 Lineages' own theorems. The one-row core and the II-6 statements are
 still pinned external records; their cones have not been measured.
+
+## 2026-12-12 · openai/math December snapshot: no transfer to Lineages or Unity
+
+Memo: [lanes/claudep/T-transfers/REPORT.md](lanes/claudep/T-transfers/REPORT.md)
+(reading and paper argument, nothing Lean-checked). Upstream commit
+`0a7d702b`, seven families added since October 12 (378–384). Family
+382 claims Schanuel's conjecture over ℂ and its p-adic analogue, with a
+Lean artifact that upstream marks unchecked; decidability of the real
+exponential field is a manuscript corollary, not in Lean.
+
+| Touchpoint | Verdict |
+| --- | --- |
+| Schanuel and the real exponential field, against III-6 and I-5 | No transfer. III-6's open part is a decision problem inside differential algebra; I-5's residual has no o-minimal ingredient. |
+| Effective abc and Collatz cycles, against Track C | No transfer. For 2 and 3, linear forms in logarithms already beat abc; Track C has no statement about cycles of T, and such a bound cannot separate 3n+1 from 3n−1. |
+| Choiceless ZF (family 244), against I-3 | No transfer. I-3's recorded work has no symmetric-system step. |
+
+No openai/math family concerns Laver tables, left-distributive
+algebras, ordinal analysis or Collatz. Leads outside both repositories:
+two catalogue questions (Q988, Q603) whose recorded status is
+"Schanuel-conditional"; not verified.

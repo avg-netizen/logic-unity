@@ -2538,3 +2538,12 @@ Lineages branch `work/unity-transfers-20261212`. The session found that
 compiled file on this machine, so it measured the cone on the ported
 copy. Unity cleanup noted, not done: `CrossingPlacement.lean` imports
 `UniqueCrossing` without using it.
+
+## 2026-12-12 · claudep session T-transfers (Fable 5.2 high, API credits)
+
+One fresh session, 78 turns, $4.10, no fallback. Cloned openai/math at
+`0a7d702b` into `projects/inverse/inquiries_external/openai-math/updates/2026-12-12/upstream`
+(4.2 GB, untracked) and wrote the refresh list there and the memo
+`lanes/claudep/T-transfers/REPORT.md`. Verdict on all three of the
+supervisor's touchpoints: no transfer. Total for the three claudep
+sessions: $9.77.
