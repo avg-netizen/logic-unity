@@ -2461,3 +2461,13 @@ started before it.
 4,032 three-row and 2 of 112 two-row patterns open after adding the
 lanes' classes; no open pattern is clean. Recorded as an addendum to
 A-R752.
+
+## 2026-12-12 · Full Dec12 suite verified
+
+`lake build` of the 183 modules imported by
+`lean/verification/i1/Dec12ResearchSuite.lean`: 3,858 jobs, success, no
+error line and no `sorryAx` in the log. `lean` on the suite file itself:
+no error. Printed axiom sets in the log are `propext`, `Classical.choice`,
+`Quot.sound` or subsets. `pytest`: 93 passed. The root target
+`LogicUnity` (which does not import the recent `Raw*` and Astra A7/A8
+modules) was not rebuilt.
