@@ -1557,3 +1557,9 @@ rank existence for pure node charts with unrestricted
 backward links, and exclusion of complete paths with
 infinitely many M calls. Every M-free move is preserved
 by literal projection to the pure node calculus.
+
+[A-R687–692](notes/A-R692.md) expresses the pure-node
+obligation as well-foundedness of an executable word
+rewrite using just root markers and backward pointers.
+The encoding, decoding, and individual raw calls agree
+exactly; recurrent M remains an independent obligation.

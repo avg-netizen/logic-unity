@@ -165,3 +165,4 @@ import LogicUnity.CrossRepo.RawCompleteReduction
 import LogicUnity.CrossRepo.RawCompletionConfluence
 import LogicUnity.CrossRepo.RawCompleteObstruction
 import LogicUnity.CrossRepo.RawNodeProjection
+import LogicUnity.CrossRepo.RawPointerWords
