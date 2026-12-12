@@ -105,3 +105,25 @@ def test_earlier_parameter_diagrams_are_sorted_and_countable():
         assert w.compare(above, w.OMEGA1) < 0
         assert w.add(a, r) == d
         assert w.add(b, d) == c
+
+
+def test_full_signed_staircase_chart_preserves_old_rows():
+    for n in range(5):
+        stage = w.staircase_chart(n)
+        later = w.staircase_chart(n + 1)
+        assert len(stage) == 5 + 5 * n
+        assert tuple(sorted(set(later), key=w.order_key)) == later
+        assert later[:len(stage)] == stage
+        for x, y in product(stage, repeat=2):
+            assert w.staircase_row_one(n, x, y) == w.staircase_row_one(n + 1, x, y)
+        for x in stage:
+            assert not any(w.staircase_row_one(n + 1, x, t) for t in later[len(stage):])
+        assert w.staircase_row_one(n + 1, later[2], later[3])
+        assert not w.staircase_row_one(n + 1, later[2], later[4])
+        for step in range(n + 1):
+            r, a, d, b, c, nxt = w.staircase_diagram(step)
+            assert r in later and w.add(a, r) == d and w.add(b, d) == c
+            assert w.staircase_row_one(n + 1, a, c)
+            assert w.staircase_row_one(n + 1, b, c)
+            assert not w.staircase_row_one(n + 1, a, nxt)
+            assert not w.staircase_row_one(n + 1, b, nxt)

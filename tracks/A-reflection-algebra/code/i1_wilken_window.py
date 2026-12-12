@@ -131,6 +131,42 @@ def staircase_diagram(n: int) -> tuple[Term, ...]:
 
 
 @cache
+def staircase_chart(stages: int) -> tuple[Term, ...]:
+    """A complete signed finite staircase chart, not all terms below its top."""
+    if stages < 0:
+        raise ValueError("negative stage count")
+    e = staircase(0)
+    d = add(e, e)
+    chart = [ZERO, ONE, e, d, add(d, ONE)]
+    for n in range(stages):
+        _, a, offset, partner, cap, next_point = staircase_diagram(n)
+        chart.extend((a, offset, partner, cap, next_point))
+    return tuple(chart)
+
+
+@cache
+def _staircase_caps(stages: int) -> dict[Term, Term]:
+    chart = staircase_chart(stages)
+    caps = {chart[2]: chart[3]}
+    for n in range(stages):
+        _, a, _, b, c, _ = staircase_diagram(n)
+        caps[a] = c
+        caps[b] = c
+    return caps
+
+
+def staircase_row_one(stages: int, x: Term, y: Term) -> bool:
+    """Complete first-row test on the finite composed witness only."""
+    chart = staircase_chart(stages)
+    if x not in chart or y not in chart:
+        raise ValueError("row-one inputs must belong to this staircase chart")
+    if x == y:
+        return True
+    cap = _staircase_caps(stages).get(x)
+    return cap is not None and compare(x, y) < 0 and compare(y, cap) <= 0
+
+
+@cache
 def expressions(size: int) -> frozenset[Term]:
     """All distinct normal values of expressions of the given size.
 

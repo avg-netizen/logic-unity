@@ -718,3 +718,11 @@ next staircase base. Both caps persist in the original higher
 additive presentations. The comparison of the native least
 steps with Wilken's term codes is source-backed, while the
 fixed-parameter reflection and cap proofs are kernel checked.
+
+[A-R276](notes/A-R276.md) joins the successive witnesses into
+complete computable signed finite charts. The joint leastness
+proof keeps the earlier parameter of every step as the same
+point in the previous step. The executable chart now knows all
+first-row bits on these specific charts, including cross-stage
+nonreach, not just the two marked arcs. These sparse witness
+charts do not by themselves compute the Big Veblen rank.
