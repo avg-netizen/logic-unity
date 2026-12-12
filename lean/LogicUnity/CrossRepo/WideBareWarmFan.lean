@@ -1,5 +1,5 @@
 import LogicUnity.CrossRepo.WideNativeWarmReduce
-import LogicUnity.CrossRepo.WideEmptySpine
+import LogicUnity.CrossRepo.WideWarmSweep
 
 /-! The bare warm limit opens a power-of-two fan of
 literal shifted copies of its own width. The old atom
@@ -229,8 +229,60 @@ theorem actual_pattern {P : Pat} {C : WideReadChart.Chart P} {N : Native C.sourc
   have c : R.caller+3+3*(N.index-1)+5=R.caller+8+3*(N.index-1) := by omega
   simp only [c]
 
+open LogicUnity.CrossRepo.WideWarmRun WideWarmSweep
+
+def Chart.site {k : ℕ} (C : Chart k) : HeadSite k where
+  u := C.u
+  v := C.v
+  head_increases := C.head_order
+  preRows := C.older++[X_head C.u C.v (C.v+1) (C.v+2) C.owner]
+  spine := []
+  parent := C.v+2
+  seam := C.owner
+  start := C.owner+1
+  start_at := by simp [C.owner_at]
+  parent_large := by omega
+  parent_before := C.owner_gap
+  seam_before := Nat.lt_succ_self _
+  older := by simp
+  small := by change C.v+1<C.v+2; omega
+  stable := stable_even_suffix C.stable (by simp [X_head,suitable])
+  pred := by
+    change completionPredecessor (C.older++[_]) (C.v+2)=C.v+1
+    rw [predecessor_append _ _ (by have := C.owner_at; have := C.owner_gap; omega),C.predecessor]
+
+theorem Chart.site_pattern {k : ℕ} (C : Chart k) :
+    C.site.pattern=C.older++C.window := by
+  rw [C.window_shape]
+  unfold HeadSite.pattern HeadSite.cut Chart.site
+  have h : endY [] (C.owner+1) k=C.start-1 := by simp [endY,Chart.start]; omega
+  simp only [h,Chart.cut]
+
+theorem Chart.sweep {r : ℕ} (C : Chart (2*r)) :
+    ∃ e P a c, (e=false → a=C.owner+1) ∧ (e=true → C.owner+1<a) ∧
+      Stable P ∧ P.length+1=c ∧ a<c ∧ C.site.preRows<+:P ∧
+      Replay (7*r+1) (C.older++C.window) (bottom C.site e P a c) := by
+  obtain ⟨e,P,a,c,h,st,len,ac,keep,sweep⟩ :=
+    even_sweep_to_bottom r C.site (by simp [Chart.site]) (by simp [Chart.site])
+  have initial := HeadSite.run (2*r) C.site
+  rw [C.site_pattern] at initial
+  have all := initial.append sweep
+  rw [show 2*(2*r)+1+3*r=7*r+1 by omega] at all
+  exact ⟨e,P,a,c,h.1,h.2,st,len,ac,keep,all⟩
+
+theorem Chart.open_sweep {r : ℕ} (C : Chart (2*r)) (m : ℕ) :
+    let S := C.copy (Chart.extra m)
+    ∃ B e P a c, E C.pattern (m+1)=some B ∧
+      (e=false → a=S.owner+1) ∧ (e=true → S.owner+1<a) ∧
+      Stable P ∧ P.length+1=c ∧ a<c ∧ S.site.preRows<+:P ∧
+      Replay (7*r+1) B (bottom S.site e P a c) := by
+  let S := C.copy (Chart.extra m)
+  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,run⟩ := S.sweep
+  exact ⟨S.older++S.window,e,P,a,c,C.opens m,early,late,st,len,ac,keep,run⟩
+
 end LogicUnity.CrossRepo.WideBareWarmFan
 
 #print axioms LogicUnity.CrossRepo.WideBareWarmFan.Chart.opens
 #print axioms LogicUnity.CrossRepo.WideBareWarmFan.Chart.first_Y
 #print axioms LogicUnity.CrossRepo.WideBareWarmFan.actual_pattern
+#print axioms LogicUnity.CrossRepo.WideBareWarmFan.Chart.open_sweep

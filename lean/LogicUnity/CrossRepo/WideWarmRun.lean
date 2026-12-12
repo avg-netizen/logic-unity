@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.WideHeadOdd
+import LogicUnity.CrossRepo.WideEmptySpine
 
 /-! Finite alternating replay at a translated head. The state tracks
 actual predecessor witnesses and prefix stability through both copies. -/
@@ -7,17 +8,17 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideCompletionWord WideCompletionRibbon WideAlternatingSeam
 open LogicUnity.CrossRepo.WideHeadCompletion WideHeadEven WideHeadOdd
-open LogicUnity.CrossRepo.WideWarmRibbon WideNormalizationTrace
+open LogicUnity.CrossRepo.WideWarmRibbon WideNormalizationTrace WideEmptySpine
 
 theorem low_snoc (w : List ℕ) (p : ℕ) : (w++[p]).getLastD 0=p := by simp
 
 theorem readingY_stable {P : Pat} {w : List ℕ} {u v p b c k : ℕ}
-    (ne : w≠[]) (st : Stable P) (pre : P.length+1=c) (pb : p<c)
-    (pred : completionPredecessor P p=w.getLastD 0) :
+    (st : Stable P) (pre : P.length+1=c) (pb : p<c)
+    (pred : completionPredecessor P p=lowAt v w) :
     Stable (P++WideHeadEven.readY u v w p b c k) := by
   unfold WideHeadEven.readY
   rw [←List.append_assoc]
-  exact stable_even_suffix (stable_head_ribbon P _ w p c rfl ne st pre pb pred)
+  exact stable_even_suffix (ribbon_stable_any P u v w p c st pre pb pred)
     (tape_head_unsuitable u v p b c (c+w.length+2) k)
 
 theorem readingZ_stable {P : Pat} {w : List ℕ} {u v p b k : ℕ}
@@ -56,10 +57,9 @@ structure HeadSite (k : ℕ) where
   parent_before : parent<seam
   seam_before : seam<start
   older : ∀ a∈spine,a<parent
-  nonempty : spine≠[]
-  small : spine.getLastD 0<parent
+  small : lowAt v spine<parent
   stable : Stable preRows
-  pred : completionPredecessor preRows parent=spine.getLastD 0
+  pred : completionPredecessor preRows parent=lowAt v spine
 
 def HeadSite.cut {k : ℕ} (C : HeadSite k) : Pat :=
   WideHeadEven.cutY C.preRows C.u C.v C.spine C.parent C.seam C.start k
@@ -72,10 +72,10 @@ theorem HeadSite.early_step {k : ℕ} (C : HeadSite k) :
     M C.pattern =
       some (C.cut++ribbonHead [C.u,C.v,C.v+1] (C.spine++[C.parent]) C.start L++
         tape_head C.u C.v C.start (L-1) L (L+C.spine.length+3) k) := by
-  apply raw_head_Y _ _ _ _ _ _ _ _ C.start_at C.head_increases C.parent_large C.parent_before
-    C.seam_before C.older C.nonempty
+  apply any_Y _ _ _ _ _ _ _ _ C.start_at C.head_increases C.parent_large C.parent_before
+    C.seam_before C.older
   · exact stable_even_suffix
-      (readingY_stable C.nonempty C.stable C.start_at (by have := C.parent_before; have := C.seam_before; omega) C.pred)
+      (readingY_stable C.stable C.start_at (by have := C.parent_before; have := C.seam_before; omega) C.pred)
       (by simp [X_head,suitable])
   · exact C.small
   · unfold WideHeadEven.cutY
@@ -145,7 +145,7 @@ theorem HeadSite.middle_small {k : ℕ} (C : HeadSite k) : C.middleSpine.getLast
   have := C.parent_before; have := C.seam_before; omega
 
 theorem HeadSite.middle_stable {k : ℕ} (C : HeadSite k) : Stable C.middleRows :=
-  readingY_stable C.nonempty C.stable C.start_at (by
+  readingY_stable C.stable C.start_at (by
     have := C.parent_before; have := C.seam_before; omega) C.pred
 
 theorem HeadSite.middle_pred {k : ℕ} (C : HeadSite k) :
@@ -226,11 +226,10 @@ def HeadSite.next {k : ℕ} (C : HeadSite (k+1)) : HeadSite k where
       omega
     · rw [List.mem_singleton.mp h]
       exact pp
-  nonempty := by simp
-  small := by simpa [low_snoc] using C.parent_before'
+  small := by simpa only [lowAt_snoc] using C.parent_before'
   stable := stable_even_suffix C.middleCut_stable (by simp [X_head,suitable])
   pred := by
-    rw [low_snoc,predecessor_append _ _ (by
+    rw [lowAt_snoc,predecessor_append _ _ (by
       have := C.middleCut_length
       have B := C.parent_before'
       dsimp [HeadSite.endZ,atZ] at *
@@ -335,8 +334,7 @@ def initialSite (P : Pat) (u v a k : ℕ)
   parent_before := va
   seam_before := by omega
   older := by simp
-  nonempty := by simp
-  small := by simp
+  small := by change v+2<v+3; omega
   stable := stable_even_suffix r.stable (by
     simp [retainedHead,LogicUnity.CrossRepo.WideCleanupMiddle.transferRequest,suitable])
   pred := by

@@ -81,6 +81,70 @@ theorem empty_Y (P : Pat) (u v p b c k : ℕ)
   rw [T] at mv
   exact mv
 
+/-- The low endpoint belongs to the fixed head if the moving spine is empty. -/
+def lowAt (v : ℕ) (w : List ℕ) : ℕ := w.getLastD (v+1)
+
+theorem lowAt_snoc (v : ℕ) (w : List ℕ) (p : ℕ) : lowAt v (w++[p])=p := by simp [lowAt]
+
+theorem lowAt_nonempty (v : ℕ) {w : List ℕ} (h : w≠[]) : lowAt v w=w.getLastD 0 := by
+  cases w using List.reverseRecOn with
+  | nil => contradiction
+  | append_singleton w x => simp [lowAt]
+
+theorem empty_ribbon_stable (P : Pat) (u v p c : ℕ)
+    (st : Stable P) (pre : P.length+1=c) (bound : p<c)
+    (pred : completionPredecessor P p=v+1) :
+    Stable (P++ribbonHead [u,v,v+1] [] p c) := by
+  intro D r hr fit
+  rcases List.mem_append.mp hr with old|new
+  · simpa only [List.append_assoc] using st (ribbonHead [u,v,v+1] [] p c++D) r old fit
+  rcases List.mem_append.mp new with h|h
+  · rw [evens_unsuitable _ _ _ _ rfl r h] at fit
+    cases fit
+  · obtain rfl := List.mem_singleton.mp h
+    let Q := P++ribbonHead [u,v,v+1] [] p c++D
+    change (((chainXs Q (v+1) p p).drop 1).dropLast)=[]
+    by_cases h : v+1<p
+    · have qp : completionPredecessor Q p=v+1 := by
+        unfold Q
+        rw [List.append_assoc P,predecessor_append _ _ (by omega)]
+        exact pred
+      have chain : chainXs Q (v+1) p p=[p,v+1] := by
+        conv_lhs => arg 3; rw [show p=p-1+1 by omega]
+        rw [chainXs_follow_gap _ h qp,chainXs_stop _ (by omega)]
+      rw [chain]
+      rfl
+    · rw [chainXs_stop _ h]
+      rfl
+
+theorem ribbon_stable_any (P : Pat) (u v : ℕ) (w : List ℕ) (p c : ℕ)
+    (st : Stable P) (pre : P.length+1=c) (bound : p<c)
+    (pred : completionPredecessor P p=lowAt v w) :
+    Stable (P++ribbonHead [u,v,v+1] w p c) := by
+  by_cases eq : w=[]
+  · subst w
+    exact empty_ribbon_stable P u v p c st pre bound pred
+  · rw [lowAt_nonempty v eq] at pred
+    exact stable_head_ribbon P _ w p c rfl eq st pre bound pred
+
+theorem any_Y (P : Pat) (u v : ℕ) (w : List ℕ) (p b c k : ℕ)
+    (pre : P.length+1=c) (uv : u<v) (vp : v+1<p)
+    (pb : p<b) (bc : b<c) (older : ∀ x∈w,x<p)
+    (stable : Stable (cutY P u v w p b c k))
+    (low : lowAt v w<p)
+    (pred_p : completionPredecessor (cutY P u v w p b c k) p=lowAt v w)
+    (pred_c : completionPredecessor (cutY P u v w p b c k) c=p) :
+    let L := endY w c k
+    let Q := cutY P u v w p b c k
+    M (Q++[Y p b c L]) =
+      some (Q++ribbonHead [u,v,v+1] (w++[p]) c L++
+        tape_head u v c (L-1) L (L+w.length+3) k) := by
+  by_cases eq : w=[]
+  · subst w
+    exact empty_Y P u v p b c k pre uv vp pb bc stable pred_p pred_c
+  · rw [lowAt_nonempty v eq] at low pred_p
+    exact raw_head_Y P u v w p b c k pre uv vp pb bc older eq stable low pred_p pred_c
+
 end LogicUnity.CrossRepo.WideEmptySpine
 
 #print axioms LogicUnity.CrossRepo.WideEmptySpine.empty_Y

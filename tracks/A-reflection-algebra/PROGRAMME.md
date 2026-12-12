@@ -1314,3 +1314,8 @@ are exact; the rank of the new limit remains open.
 and composes the full rank equation for the wide seed over the
 returned warm-only limits. It checks the literal next fan,
 including its first completion from an empty moving spine.
+
+[A-R427–430](notes/A-R430.md) checks the next whole warm-only
+round through its empty-spine launch and two-parity sweep.
+It reaches a stamped boundary atom with a finite word of warm
+blocks, and checks rank neutrality of the lone atom's deletion.

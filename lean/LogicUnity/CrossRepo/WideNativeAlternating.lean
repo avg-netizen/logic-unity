@@ -142,8 +142,7 @@ def site {u v : ℕ} (F : XFrame u v 0) {k : ℕ}
   parent_before := by unfold echoLo echoHi; omega
   seam_before := Nat.lt_succ_self _
   older := by intro a ha; have := List.mem_singleton.mp ha; unfold echoLo; omega
-  nonempty := by simp
-  small := by simp [echoLo]; omega
+  small := by change F.owner+1<echoLo F.owner (k+1); unfold echoLo; omega
   stable := stable_even_suffix (corrected_stable F form (by omega))
     (by simp [firstRow,X_head,suitable])
   pred := by change completionPredecessor (preRows F (k+1)) (echoLo F.owner (k+1))=F.owner+1; exact echo_low_pred F form (by omega) _

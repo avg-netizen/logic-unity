@@ -108,8 +108,7 @@ def initialAt (P : Pat) (u v p a k : ℕ) (atP : P.length+1=a)
   parent_before := pa
   seam_before := by omega
   older := by simpa using vp
-  nonempty := by simp
-  small := by simpa using vp
+  small := vp
   stable := stable_even_suffix st (by simp [hook,transferRequest,suitable])
   pred := by
     rw [predecessor_append _ _ (by omega)]
