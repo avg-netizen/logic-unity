@@ -798,3 +798,9 @@ top-arity functional graph** does not repair the finite-arity
 API. At each finite arity it constructs two distinct independent
 types with the same proper marginals, under the same local
 filter extension hypothesis.
+
+[A-R287](notes/A-R287.md) traces zero-side BO terminal caps:
+a long side front is inherited or was explicitly born in
+shifted-five mode; a short side has no residual packet and is
+a translated bare caller. The corresponding residual ranks
+are not yet identified.
