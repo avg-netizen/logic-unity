@@ -53,7 +53,8 @@ structure XFrame (u v n : ℕ) where
   bounded : ∀ r∈window,∀ x∈r.1,x≤start
   stableOlder : Stable older
   localWindow : ∀ r∈window,suitable r.1=true → Local (older++window) r
-  native : (⟨v,[([0,1,2,u,v,v+1],3)]⟩ : Slice).Present older
+  headDepth : ℕ
+  history : WideHeadHistory.History older u v headDepth
   base_in_older : base<+:older
 
 def XFrame.prefixRows {u v n : ℕ} (F : XFrame u v n) : Pat := F.older++F.window
@@ -161,11 +162,12 @@ def XFrame.next {u v n : ℕ} (F : XFrame u v (n+1)) (m : ℕ) : XFrame u v n wh
     have h := local_shift (D:=F.layout.blocks F.owner (XFrame.cutCount m))
       F.owner_at (F.localWindow old mem (by simpa [mapRow,suitable] using hs))
     rwa [ln] at h
-  native := F.native.extend (List.prefix_append ..)
+  headDepth := F.headDepth
+  history := F.history.extend (List.prefix_append ..)
   base_in_older := F.base_in_older.trans (List.prefix_append ..)
 
 theorem XFrame.E_then_M {u v n : ℕ} (F : XFrame u v (n+1)) (m : ℕ) :
-    ∃ Q, E F.pattern (m+1)=some Q ∧ Replay 1 Q (F.next m).pattern := by
+    ∃ Q, E F.pattern (m+1)=some Q ∧ Replay (F.headDepth+1) Q (F.next m).pattern := by
   let G := F.next m
   have he : E F.pattern (m+1)=some (F.older++F.layout.blocks F.owner (2^(m+1))) := by
     simpa only [XFrame.pattern,XFrame.prefixRows,XFrame.band,XFrame.layout,List.append_assoc] using
@@ -185,9 +187,10 @@ theorem XFrame.E_then_M {u v n : ℕ} (F : XFrame u v (n+1)) (m : ℕ) :
   change E F.pattern (m+1)=some (G.older++F.layout.atRow (F.owner+F.shiftBy m)) at he
   rw [last,←List.append_assoc] at he
   refine ⟨G.prefixRows++xRows u v G.owner G.start (n+1),he,?_⟩
-  exact (mixed_child G.prefixRows u v G.owner G.start n G.head_lo G.head_order G.owner_lo
-    (G.base_in_older.trans (List.prefix_append ..)) G.stablePrefix
-    (G.native.extend (List.prefix_append ..))).1
+  have older : G.older<+:G.prefixRows := List.prefix_append ..
+  have hist := G.history.extend older
+  exact hist.mixed_child G.owner G.start n (by have := G.owner_lo; omega)
+    (G.base_in_older.trans older) G.stablePrefix
 
 def xDrain {u v : ℕ} : (n : ℕ) → XFrame u v n → Choices n → XFrame u v 0
   | 0,F,_ => F

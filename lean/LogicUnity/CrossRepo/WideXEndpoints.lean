@@ -24,7 +24,8 @@ def xFrame {Q : Pat} (K : MixedShape Q) (n : ℕ) : XFrame K.u K.v n where
   bounded := K.windowData.bounded
   stableOlder := K.windowData.stableOlder
   localWindow := K.windowData.localWindow
-  native := K.native_older
+  headDepth := 0
+  history := K.native_history
   base_in_older := K.base_in_older
 
 theorem xFrame_pattern {Q : Pat} (K : MixedShape Q) (n : ℕ) :
@@ -49,17 +50,26 @@ theorem mixed_to_x {Q : Pat} (K : MixedShape Q) (j : ℕ) :
     exact (mixed_child K.prefixRows K.u K.v K.lastOwner K.start n K.lo K.uv high
       K.base_in_prefix K.stable K.native).1
 
-def runX : (n : ℕ) → Choices n → Pat → Option Pat
+def runXAt (depth : ℕ) : (n : ℕ) → Choices n → Pat → Option Pat
   | 0,_,Q => some Q
-  | n+1,x,Q => (((E Q (x.1+1)).bind (normalize 1))).bind (runX n x.2)
+  | n+1,x,Q => (((E Q (x.1+1)).bind (normalize (depth+1)))).bind (runXAt depth n x.2)
 
-theorem runX_eq {u v : ℕ} :
-    ∀ (n : ℕ) (F : XFrame u v n) (x : Choices n),runX n x F.pattern=some (xDrain n F x).pattern
-  | 0,_,_ => rfl
-  | n+1,F,x => by
+theorem runXAt_eq {u v : ℕ} (depth : ℕ) :
+    ∀ (n : ℕ) (F : XFrame u v n) (x : Choices n),F.headDepth=depth →
+      runXAt depth n x F.pattern=some (xDrain n F x).pattern
+  | 0,_,_,_ => rfl
+  | n+1,F,x,hd => by
     obtain ⟨Q,e,hr⟩ := F.E_then_M x.1
-    rw [runX,e,Option.bind_some,normalize_eq hr,Option.bind_some]
-    exact runX_eq n (F.next x.1) x.2
+    have length_eq : F.headDepth+1=depth+1 := congrArg (·+1) hd
+    have replay : Replay (depth+1) Q (F.next x.1).pattern := length_eq ▸ hr
+    rw [runXAt,e,Option.bind_some,normalize_eq replay,Option.bind_some]
+    exact runXAt_eq depth n (F.next x.1) x.2 hd
+
+abbrev runX := runXAt 0
+
+theorem runX_eq {u v n : ℕ} (F : XFrame u v n) (x : Choices n) (hd : F.headDepth=0) :
+    runX n x F.pattern=some (xDrain n F x).pattern :=
+  runXAt_eq 0 n F x hd
 
 def coldNext? (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :
     Option Pat :=
@@ -72,7 +82,7 @@ theorem coldNext_eq (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (
     (K : MixedShape (mixedNext m l x)) :
     coldNext m l x j y=(xDrain (2^(j+1)-1) (xFrame K _) y).pattern := by
   obtain ⟨B,e,r⟩ := mixed_to_x K j
-  rw [coldNext,coldNext?,e,Option.bind_some,normalize_eq r,Option.bind_some,runX_eq]
+  rw [coldNext,coldNext?,e,Option.bind_some,normalize_eq r,Option.bind_some,runX_eq _ _ rfl]
   rfl
 
 theorem coldNext_limit (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :

@@ -1083,3 +1083,8 @@ on the finite linedness witnesses used for rank existence.
 Arbitrarily long finite lines at one fixed triple suffice.
 Lean checks the branchwise ordinal-budget induction; the
 ambient embedding interpretation is a hand argument.
+
+[A-R337](notes/A-R337.md) makes the X drain work with
+any retained head history, at d+1 transient moves per
+branch. The rank-existence question reduces exactly
+to all zero-X descendants of the resulting mixed window.
