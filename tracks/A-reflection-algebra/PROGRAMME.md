@@ -1211,3 +1211,8 @@ An induction still needs the other terminal shapes.
 [A-R363](notes/A-R363.md) generalizes the relocation
 to arbitrary certified prefix cuts and packed words.
 Clipping the band commutes with copying it.
+
+[A-R364](notes/A-R364.md) proves exact rank-preserving
+reactivation for a copied X collar with a strictly
+older reader. [A-R365](notes/A-R365.md) finds a
+certified last one-X archive at every positive drain.
