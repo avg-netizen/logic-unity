@@ -1430,3 +1430,8 @@ forest budget for unary copies and every positive opening.
 source throughout the ticket grammar and the native carrier
 descent. Only bare bodies from the two actual return forms
 remain in the seed rank criterion.
+
+[A-R548–553](notes/A-R553.md) identifies the conditional
+numerical seed rank as the supremum of the actual bare
+warm-source ranks. It also recognizes the late source as
+a literal translated Y/Z site with an exact finite replay.

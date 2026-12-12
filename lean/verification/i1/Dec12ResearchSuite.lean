@@ -135,3 +135,5 @@ import LogicUnity.CrossRepo.WideOuterHeadRank
 import LogicUnity.CrossRepo.WideActualBareSeed
 import LogicUnity.CrossRepo.WideStemSeedFrontier
 import LogicUnity.CrossRepo.WideNativeSourceReach
+import LogicUnity.CrossRepo.WideWarmSourceSup
+import LogicUnity.CrossRepo.WideWarmBareLate
