@@ -1319,3 +1319,8 @@ including its first completion from an empty moving spine.
 round through its empty-spine launch and two-parity sweep.
 It reaches a stamped boundary atom with a finite word of warm
 blocks, and checks rank neutrality of the lone atom's deletion.
+
+[A-R431–432](notes/A-R432.md) gives an exact general rank criterion
+from two accessibility proofs: unpaid blocks and first-paid
+endpoints. Faults remain visible as unpaid loops and the
+numerical rank stays the weighted endpoint supremum.
