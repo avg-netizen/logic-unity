@@ -885,3 +885,9 @@ are literal consecutive slices of the early output, spells
 out their relation to the final spine, and checks the
 second long cleanup move at every width. The remaining
 uniform cleanup step is the first long copy from the archive.
+
+[A-R301](notes/A-R301.md) checks both tall read windows,
+the exact low-address relocation and the first long M.
+The only copied odd row has a predecessor witness in the
+actual retained even ribbon. The reverse archive induction
+still needs to compose these local checks.
