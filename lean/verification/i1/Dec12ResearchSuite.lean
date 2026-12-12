@@ -54,3 +54,4 @@ import LogicUnity.CrossRepo.WideRenewalCarry
 import LogicUnity.CrossRepo.WideRenewalReplay
 import LogicUnity.CrossRepo.WideOffsetBottom
 import LogicUnity.CrossRepo.WideHeadHistory
+import LogicUnity.CrossRepo.WideRenewedBottom

@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.WideRenewalCarry
+import LogicUnity.CrossRepo.WideOffsetBottom
 
 /-! One further actual E from a zero-X limit reopens the
 archived warm chart. Despite the shifted parent, the old
@@ -9,7 +10,9 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6 LogicUnity.Lanes.AstraA6.BlockAmplification
 open LogicUnity.CrossRepo.WideXDrain WideRenewalCarry WideRenewedWarm
 open LogicUnity.CrossRepo.WideWarmRun WideNormalizationTrace WideXEndpoints
-open LogicUnity.CrossRepo.WideAlternatingSeam WideMixedLimit
+open LogicUnity.CrossRepo.WideAlternatingSeam WideMixedLimit WideOffsetBottom
+open LogicUnity.CrossRepo.WideWarmBottomSource (NamedAt named_shift)
+open LogicUnity.CrossRepo.WideArchive (Slice)
 open LogicUnity.CrossRepo.WideCleanupPair (stable_append_local)
 
 theorem Carried.preWarm_at {u v n : ℕ} {F : XFrame u v n} (R : Carried F) :
@@ -49,12 +52,19 @@ theorem XFrame.copy_all {u v n : ℕ} (F : XFrame u v n) (m : ℕ) :
     E_suffix F.owner_at (by have := F.owner_lo; have := F.head_order; omega)
       F.bandPositive F.bandBound (F.start+n) m
 
+structure Opening {k : ℕ} (C : HeadSite k) where
+  source : SourceRows C.u C.v C.parent C.seam
+  read : source.slice.Present C.preRows
+  spine : C.spine=[C.v+2]
+  start : C.start=C.seam+1
+
 /-- At a renewed terminal the incoming tape width has not
 changed. Only its address placement and the predecessor
 witness determine this early replay. -/
-theorem Carried.reopen {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
-    ∃ C : HeadSite R.words,
-      C.u=R.lowU ∧ C.v=R.lowV ∧
+theorem Carried.reopen_with_source {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
+    ∃ (C : HeadSite R.words), Nonempty (Opening C) ∧
+      C.u=R.lowU ∧ C.v=R.lowV ∧ F.older<+:C.preRows ∧
+      C.seam-C.parent=R.preWarm.length ∧
       E F.pattern (m+1)=some C.pattern ∧
       Replay (2*R.words+1) C.pattern (C.final R.words) := by
   let q := 2^(m+1)-1
@@ -96,11 +106,61 @@ theorem Carried.reopen {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) 
       warmAt_shift _ _ _ _ _ _ _ R.ordered R.before le_rfl R.parent_before.le]
   change E F.pattern (m+1)=some (U++F.layout.atRow (F.owner+d)) at out
   rw [read,←List.append_assoc] at out
-  refine ⟨C,rfl,rfl,?_,C.run _⟩
+  let W := R.preWarm.map (mapRow f)
+  have wne : W≠[] := by simp [W,R.pre_nonempty]
+  obtain ⟨r,U',ew⟩ := List.exists_cons_of_ne_nil wne
+  have ln : F.owner+d+U'.length+1=R.site+d := by
+    have hx := atP
+    change (U++W).length+1=R.site+d at hx
+    rw [ew,List.length_append,List.length_cons] at hx
+    omega
+  have first : fromEnd r.1 3=R.lowV+2 := by
+    have hx := pred_at_first U W (F.owner+d) ud
+    change completionPredecessor P (F.owner+d)=_ at hx
+    rw [ew] at hx
+    exact hx.symm.trans pred
+  have names : ∀ r'∈r::U',∀ x∈r'.1,
+      NamedAt R.lowU R.lowV (F.owner+d) x ∧ x≤R.site+d := by
+    intro r' hr x hx
+    have hp : r'∈W := ew.symm ▸ hr
+    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hp
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hx
+    have z := R.pre_names s hs y hy
+    exact named_shift R.ordered R.before z.1 z.2
+  have anchors : ∀ r'∈r::U',suitable r'.1=true →
+      r'.2<r'.1.length ∧ r'.1.getD r'.2 0=F.owner+d ∧ r'.1.getD (r'.2-1) 0=R.lowV+2 := by
+    intro r' hr hs
+    have hp : r'∈W := ew.symm ▸ hr
+    obtain ⟨s,ss,rfl⟩ := List.mem_map.mp hp
+    have inside : s∈F.window := by rw [R.tail]; exact List.mem_append_left _ ss
+    have z := R.anchors s inside (by simpa [mapRow,suitable] using hs)
+    exact ⟨by simpa only [mapRow,List.length_map] using z.1,
+      rowFields_shift s F.owner d (R.lowV+2) (by have := R.before; omega) R.before z.2⟩
+  let J : SourceRows C.u C.v C.parent C.seam := ⟨r,U',ln,first,names,anchors⟩
+  have present : J.slice.Present C.preRows := by
+    refine ⟨U,[],ud,?_⟩
+    change (U++W)++[hook R.lowU R.lowV (F.owner+d) (R.site+d)]=
+        U++((r::U')++[hook R.lowU R.lowV (F.owner+d) (R.site+d)])++[]
+    simp only [ew,List.append_nil,List.append_assoc]
+  have pref : F.older<+:C.preRows :=
+    (List.prefix_append F.older D).trans ((List.prefix_append U W).trans (List.prefix_append ..))
+  have margin : C.seam-C.parent=R.preWarm.length := by
+    change R.site+d-(F.owner+d)=R.preWarm.length
+    have := Carried.preWarm_at R
+    omega
+  refine ⟨C,⟨⟨J,present,rfl,rfl⟩⟩,rfl,rfl,pref,margin,?_,C.run _⟩
   change E F.pattern (m+1)=some ((initialAt P R.lowU R.lowV (F.owner+d) (R.site+d)
     R.words atP R.ordered _ _ stP pred).pattern)
   rw [initialAt_pattern]
   exact out
+
+theorem Carried.reopen {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
+    ∃ C : HeadSite R.words,
+      C.u=R.lowU ∧ C.v=R.lowV ∧
+      E F.pattern (m+1)=some C.pattern ∧
+      Replay (2*R.words+1) C.pattern (C.final R.words) := by
+  obtain ⟨C,_,u',v',_,_,e,replay⟩ := Carried.reopen_with_source R m
+  exact ⟨C,u',v',e,replay⟩
 
 theorem actual_cold_next_reopens (m l : ℕ) (x : WideSiblingDrain.Choices (2^(l+1)))
     (j : ℕ) (y : WideSiblingDrain.Choices (2^(j+1)-1)) (z : ℕ) :
@@ -112,5 +172,6 @@ theorem actual_cold_next_reopens (m l : ℕ) (x : WideSiblingDrain.Choices (2^(l
 
 end LogicUnity.CrossRepo.WideRenewalReplay
 
+#print axioms LogicUnity.CrossRepo.WideRenewalReplay.Carried.reopen_with_source
 #print axioms LogicUnity.CrossRepo.WideRenewalReplay.Carried.reopen
 #print axioms LogicUnity.CrossRepo.WideRenewalReplay.actual_cold_next_reopens

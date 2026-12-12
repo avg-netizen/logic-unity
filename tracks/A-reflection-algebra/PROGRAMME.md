@@ -1065,3 +1065,9 @@ the head has shifted: each of the two reads follows the
 literal older-head chain. With d translated links the
 bottom exit takes 2d+4 transient moves, and the last X
 takes d+1 to become an ordinary limit.
+
+[A-R334](notes/A-R334.md) instantiates the relocated bottom
+proof for every actual restarted cold branch. On 2r moving
+words it reaches the short-exit pattern in 7r+3 transient
+moves and drops exactly the terminal warm chart from the
+window. This local size decrease is not global rank descent.
