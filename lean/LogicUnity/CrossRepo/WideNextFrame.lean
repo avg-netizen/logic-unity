@@ -75,7 +75,8 @@ structure CallerShape (F : WideSiblingDrain.Frame 0) (k : ℕ) : Prop where
   shape : ∃ P : Pat, ∃ u v p₁ p₂ : ℕ,
     3<u ∧ u<v ∧ 3<p₁ ∧ p₁<p₂ ∧ p₂<u ∧ P.length+1=v ∧ Stable P ∧
     F.older=P++evenRows [3,p₁,p₂] u v ∧ F.owner=v+4 ∧
-    F.window=caller 3 p₁ p₂ u v F.owner k ∧ WideCoreDeletion.SeamRead P p₁ p₂
+    F.window=caller 3 p₁ p₂ u v F.owner k ∧ WideCoreDeletion.SeamRead P p₁ p₂ ∧
+    p₁=9+3*(k+1) ∧ WideCompletionSecond.oldPrefix (k+1)<+:P
 
 /-- A frame of width exactly three times the original word
 count, extracted from the actual normalized terminal. -/
@@ -157,9 +158,17 @@ theorem frame_from_advance (r : ℕ) (h : Ready (Frozen r) (InitialSite r))
     cases even
     · rw [hA.1 rfl]; exact h
     · exact h.trans (hA.2 rfl)
+  have seen : C.preRows<+:J.preRows := by
+    have ev := final_preRows (2*r+1) C
+    rw [lastSelected_next] at ev
+    have pf : C.preRows<+:Frozen r := by
+      change C.preRows<+:(lastSelected r C).next.preRows
+      rw [ev]
+      exact List.prefix_append ..
+    exact pf.trans J.retained
   refine ⟨⟨J.preRows,J.anchor,J.start,C.start,C.middleSeam,strong,J.before,
     prior,before,sep,J.start_at,J.stable,?_,beforeLen,rfl,
-    WideCoreDeletion.seam_in_initial_site C J.preRows parent (h.odd.extend J.retained)⟩⟩
+    WideCoreDeletion.seam_in_initial_site C J.preRows parent (h.odd.extend J.retained),rfl,seen⟩⟩
   simp [F,U,currentRows,selectedSpine,empty,parent]
 
 theorem nextLimit_frame (m : ℕ) :

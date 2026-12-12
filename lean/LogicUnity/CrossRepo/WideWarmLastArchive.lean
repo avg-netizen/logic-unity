@@ -129,13 +129,14 @@ theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
       F.older=P++evenRows [3,p,q] u v ∧ F.owner=v+4 ∧ F.window=warm u v F.owner k ∧
       WideCoreDeletion.SeamRead P p q ∧
       T.older=F.older++D++warm u v a k ∧
-      Tail u v a D ∧ Tail u v T.owner (D++warm u v a k) ∧ T.window=warm u v T.owner k := by
+      Tail u v a D ∧ Tail u v T.owner (D++warm u v a k) ∧ T.window=warm u v T.owner k ∧
+      p=9+3*(k+1) ∧ WideCompletionSecond.oldPrefix (k+1)<+:P := by
   let F := nextFrame m
   let G := F.withCount (2^(l+1))
   let T := drain (2^(l+1)) G x
   let k := 2^(m+1)-2
   have info : CallerShape F k := (Classical.choose_spec (nextLimit_frame m)).2.2.2
-  obtain ⟨P,u,v,p,q,u3,uv,p3,pq,qu,pv,st,old,owner,raw,missing⟩ := info.shape
+  obtain ⟨P,u,v,p,q,u3,uv,p3,pq,qu,pv,st,old,owner,raw,missing,id,early⟩ := info.shape
   have a0 : v+3<F.owner := by omega
   have win : F.window=warm u v F.owner k := raw.trans (warm_eq_caller _ _ _ _ (by decide) p3 pq)
   have WT : T.window=warm u v T.owner k := by
@@ -160,7 +161,7 @@ theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
   have upper : a≤T.owner := by change a+(3*k+6)=T.owner at eo; omega
   have block : Tail u v T.owner (warm u v a k) := eo ▸ warm_tail u v a k uv va
   exact ⟨P,D,u,v,p,q,a,u3,uv,p3,pq,qu,pv,va,eo,st,ready,old,owner,win,missing,whole,bounded,
-    (bounded.increase upper).append block,WT⟩
+    (bounded.increase upper).append block,WT,id,early⟩
 
 end LogicUnity.CrossRepo.WideWarmLastArchive
 

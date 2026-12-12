@@ -1284,3 +1284,10 @@ cold, X, warm, cell, and seed moves into a
 well-founded controller. No archive cases remain
 at the leaves: the wide seed's exact rank is the
 supremum of the native read ranks, if they exist.
+
+[A-R400–407](notes/A-R407.md) identifies the actual
+native source, checks its complete head peel and X
+fan, then checks the next literal transfer including
+its single nonempty completion. Native rank existence
+remains open. The archive termination budget has a
+separate uniform bound below omega^(omega^omega).

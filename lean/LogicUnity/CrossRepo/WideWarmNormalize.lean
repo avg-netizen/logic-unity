@@ -59,7 +59,8 @@ structure MixedShape (Q : Pat) where
   renewal_history : History windowData.older renewal.u renewal.v 1
   original_link : ∃ (P F : Pat) (b : ℕ),P.length+1=v ∧ b<u ∧
     (P++WideCompletionRibbon.evenRows [3,b] u v)<+:F ∧ F.length+1=renewal.v ∧
-    v+3<renewal.u ∧ windowData.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v
+    v+3<renewal.u ∧ windowData.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v ∧
+    (∃ n : ℕ,b=9+3*n ∧ WideCompletionSecond.oldPrefix n<+:P)
   shape : Q=mixedLimit prefixRows u v lastOwner start
 
 theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
@@ -71,7 +72,7 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
   have rr : r+1=2^m := by dsimp [r]; have := Nat.two_pow_pos m; omega
   have k : 2*r=2^(m+1)-2 := by rw [pow_succ]; omega
   obtain ⟨P,D,u,v,p,q,ar,ulo,uv,_,pq,qu,pv,vl,oldend,_,ready,old,origOwner,origWin,missing,
-    older_warm,sharpTail,sourceTail,W⟩ := actual_last_archived m l x
+    older_warm,sharpTail,sourceTail,W,nativeId,nativePrefix⟩ := actual_last_archived m l x
   let V := D++warm u v ar (2^(m+1)-2)
   have vb : v+3<T.owner := by
     change ar+3*(2^(m+1)-2)+6=T.owner at oldend
@@ -249,7 +250,8 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     exact .shifted hist above ac pairK
   have originalLink : ∃ (P F : Pat) (b : ℕ),P.length+1=v ∧ b<u ∧
       (P++WideCompletionRibbon.evenRows [3,b] u v)<+:F ∧ F.length+1=renewal.v ∧
-      v+3<renewal.u ∧ K.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v := by
+      v+3<renewal.u ∧ K.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v ∧
+      (∃ n : ℕ,b=9+3*n ∧ WideCompletionSecond.oldPrefix n<+:P) := by
     have extended : WideCompletionRibbon.evenRows [3,p,q] u v=
         WideCompletionRibbon.evenRows [3,p] u v++[row3 u v p q] := by
       simp [WideCompletionRibbon.evenRows,List.range_succ,WideCompletionRibbon.evenRow,WideCompletionRibbon.head,row3]
@@ -257,7 +259,7 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
       refine ⟨[row3 u v p q]++V,?_⟩
       rw [older,extended]
       simp only [List.append_assoc]
-    refine ⟨P,F,p,pv,pq.trans qu,start.trans pt,addr,?_,eqOlder⟩
+    refine ⟨P,F,p,pv,pq.trans qu,start.trans pt,addr,?_,eqOlder,⟨_,nativeId,nativePrefix⟩⟩
     change v+3<a
     cases e
     · rw [begin rfl]; omega

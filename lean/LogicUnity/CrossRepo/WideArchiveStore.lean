@@ -24,6 +24,9 @@ structure Native (P : Pat) (u v p : ℕ) where
   below : left<u
   bound : p=v+3
   shape : P=prefixRows++evenRows [3,left] u v
+  index : ℕ
+  leftAt : left=9+3*index
+  literalSource : WideCompletionSecond.oldPrefix index<+:prefixRows
 
 inductive Store (k : ℕ) : Pat → ℕ → ℕ → ℕ → ℕ → Type
   | native {P u v p d} (B : Band P u v p) (N : Native P u v p) :

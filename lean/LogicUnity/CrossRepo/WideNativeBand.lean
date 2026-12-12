@@ -28,7 +28,7 @@ def nativeBand (P : Pat) (u v b : ℕ) (addr : P.length+1=v) (ulo : 3<u) (uv : u
 theorem starting_origin {Q : Pat} (K : MixedShape Q) :
     ∃ B : Band K.windowData.older K.renewal.u K.renewal.v K.lastOwner,
       B.rows.length=1 ∧ Nonempty (Origin B) := by
-  obtain ⟨P,F,b,addr,low,pre,atF,deep,shape⟩ := K.original_link
+  obtain ⟨P,F,b,addr,low,pre,atF,deep,shape,_⟩ := K.original_link
   let old := nativeBand P K.u K.v b addr K.lo K.uv low
   have high : K.v+2<K.v+3 := by omega
   have next := K.renewal_history.addresses.2

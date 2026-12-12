@@ -43,7 +43,7 @@ def drainBand {s t : ℕ} :
 theorem initial_band {Q : Pat} (K : MixedShape Q) (n : ℕ) :
     Nonempty (CarriedBand (initiallyCarried K n)) := by
   obtain ⟨B,_,⟨O⟩⟩ := starting_origin K
-  obtain ⟨_,_,_,_,_,_,above,_⟩ := K.original_link
+  obtain ⟨_,_,_,_,_,_,above,_,_⟩ := K.original_link
   exact ⟨⟨B,O,by change K.v+1<K.renewal.u; omega⟩⟩
 
 theorem actual_cold_carries_band (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :

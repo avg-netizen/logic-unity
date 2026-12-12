@@ -181,7 +181,7 @@ theorem actual_bottom_source (m l : ℕ) (x : Choices (2^(l+1))) :
   let T := drain (2^(l+1)) G x
   let k := 2^(m+1)-2
   have h : CallerShape F k := (Classical.choose_spec (nextLimit_frame m)).2.2.2
-  obtain ⟨P,u,v,p,q,u3,uv,p3,pq,qu,pv,st,eq,owner,win,_⟩ := h.shape
+  obtain ⟨P,u,v,p,q,u3,uv,p3,pq,qu,pv,st,eq,owner,win,_,_,_⟩ := h.shape
   have va : v+3<F.owner := by omega
   have vaT : v+3<T.owner := va.trans_le (drain_owner_le _ G x)
   have W : F.window=warm u v F.owner k :=

@@ -95,3 +95,5 @@ import LogicUnity.CrossRepo.WideBandedPacket
 import LogicUnity.CrossRepo.WideCarriedStore
 import LogicUnity.CrossRepo.WideStoreRead
 import LogicUnity.CrossRepo.WideSeedNativeExit
+import LogicUnity.CrossRepo.WideNativeTransferReplay
+import LogicUnity.CrossRepo.WideStoreCeiling
