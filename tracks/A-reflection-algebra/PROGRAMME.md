@@ -1420,3 +1420,8 @@ completion witnesses and literal reachability.
 [A-R530–535](notes/A-R535.md) attaches actual paths all the
 way from the wide seed to its valid native companions and
 reduces the seed exactly to the reachable bare-body ranks.
+
+[A-R536–544](notes/A-R544.md) ranks the entire decorated
+recall staircase relative to the reachable bare prefix
+of the incoming empty carrier, using one ordered stem
+forest budget for unary copies and every positive opening.

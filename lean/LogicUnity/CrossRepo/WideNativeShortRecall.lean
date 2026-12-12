@@ -79,6 +79,7 @@ structure ShortImage {n : ℕ} (C : Carrier n) (d : ℕ) (N : Carrier n) where
   before_eq : N.before=(C.copy d).before++[firstRow3 s t (t+1) C.v (C.copy d).port]
   u_eq : N.u=C.v
   v_eq : N.v=(C.copy d).port
+  sameLead : N.s=C.s ∧ N.t=C.t ∧ N.p=C.p
 
 theorem short_recall_with_image {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
     {h : ℕ} (trace : LeadTrace C.before C.s C.t C.p h) :
@@ -111,7 +112,7 @@ theorem short_recall_with_image {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (
   have ca := case_of_copy big cp (by simp [r,shortZ]) (by simp [r,shortZ])
   have nextTrace : LeadTrace N.before N.s N.t N.p h :=
     trace.extend (keep.trans (List.prefix_append ..))
-  exact ⟨N,rfl,rfl,rfl,nextTrace,⟨⟨B.s,B.t,B.order,B.below,B.source,rfl,rfl,rfl⟩⟩,
+  exact ⟨N,rfl,rfl,rfl,nextTrace,⟨⟨B.s,B.t,B.order,B.below,B.source,rfl,rfl,rfl,⟨rfl,rfl,rfl⟩⟩⟩,
     .transient ca move (.done _)⟩
 
 theorem short_recall {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
