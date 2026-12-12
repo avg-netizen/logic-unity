@@ -1042,3 +1042,9 @@ not only a terminal whose row resembles it.
 zero-X endpoint actually reopens the renewed warm chart,
 including the shifted predecessor, and completes all its
 early alternating moves.
+
+[A-R330](notes/A-R330.md) isolates the same-image witness
+for the top-arity constructions: κ distinct maps to one
+uniform κ-complete target suffice without normality.
+Unbounded smaller multiplicities for that same target
+can be assembled by a dependent sum.
