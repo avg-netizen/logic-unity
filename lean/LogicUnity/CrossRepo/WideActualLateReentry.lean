@@ -1,6 +1,7 @@
 import LogicUnity.CrossRepo.WideLateArchiveBand
 import LogicUnity.CrossRepo.WideLateChartReentry
 import LogicUnity.CrossRepo.WideWarmReentryFrontier
+import LogicUnity.CrossRepo.WideProducerStage
 
 /-! Every actual positive-word bare leaf either deletes the
 bottom request for a missing name, or returns to the typed
@@ -19,6 +20,7 @@ open LogicUnity.CrossRepo.WideBareWarmFan WideBareWarmTile WideBareWarmSource Wi
 open LogicUnity.CrossRepo.WideLateChartReentry WideHeadCompletion WideWarmExit WideNormalizationTrace
 open LogicUnity.CrossRepo.WideWarmSourceSup WideWarmReentryFrontier WideEarlyBodyOrigin
 open LogicUnity.CrossRepo.WideHeaderRequest (hook)
+open LogicUnity.CrossRepo.WideProducerStage WideLateTileReturn WideLateProducerRoom
 open LogicUnity.CrossRepo.RawBLPWellFormed RawLiteralReach
 open LogicUnity.CrossRepo.WideWarmYShift (pattern_tail)
 open LogicUnity.CrossRepo.WideCroppedHeadHistory (shorter_prefix)
@@ -31,18 +33,13 @@ inductive Exit (P : Pat) : Pat→Prop
   | deleted {k : ℕ} (T : HeadSite k) (A : Pat) (a c n : ℕ) :
       Replay n P (A++evens [T.u,T.v,T.v+1] (bottomSpine T false) a c)→
       Exit P (A++evens [T.u,T.v,T.v+1] (bottomSpine T false) a c)
-  | returned {k : ℕ} {C : Chart k} (S : Stamp C) (w : ℕ) (K : Pat) (s t a c n : ℕ) :
-      K.length+1=c→s<t→t+2<a→a<c→
-      Stable ((K++[firstRow s t a c,hook s t (t+2) a c])++result S w a c)→
-      Replay n P (((K++[firstRow s t a c,hook s t (t+2) a c])++result S w a c)++
-        [firstRow a c (c+2) (destination c k w)])→
-      Exit P (((K++[firstRow s t a c,hook s t (t+2) a c])++result S w a c)++
-        [firstRow a c (c+2) (destination c k w)])
+  | returned {r : ℕ} (G : Stage r) (R : ProducerRoom G.tile) (w n : ℕ) :
+      Replay n P ((returnedTile R.room).pattern w)→Exit P ((returnedTile R.room).pattern w)
 
 theorem Exit.replay {P Q : Pat} (E : Exit P Q) : ∃ n,Replay n P Q := by
   cases E with
   | deleted _ _ _ _ _ h => exact ⟨_,h⟩
-  | returned _ _ _ _ _ _ _ _ _ _ _ _ _ h => exact ⟨_,h⟩
+  | returned _ _ _ _ h => exact ⟨_,h⟩
 
 theorem two_even_rows {k : ℕ} (T : HeadSite k) (pack : Packed T) (len : T.spine.length=3) (a c : ℕ) :
     (List.range 2).map (evenHead [T.u,T.v,T.v+1] T.spine a c)=
@@ -58,9 +55,12 @@ theorem producer_three_row {r : ℕ} (C : Chart (2*(r+1))) (w a c : ℕ) :
   simp [HeadSite.next,HeadSite.middleSpine,Chart.site,Chart.copy,evenHead,
     selectedSpine,tallRequest,tall,head,step,List.append_assoc]
 
-theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} {C : Chart (2*(r+1))}
-    (stamp : Stamp C) (w : ℕ) (src : SiteBody B.prefix B.H.a (r+1) (C.copy w).site) (copy : B.reads D) :
+theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1))
+    (w : ℕ) (src : SiteBody B.prefix B.H.a (r+1) (G₀.tile.chart.copy w).site) (copy : B.reads D) :
     ∃ Q,Exit D.prefix Q := by
+  let C := G₀.tile.chart
+  let stamp := G₀.tile.stamp
+  change SiteBody B.prefix B.H.a (r+1) (C.copy w).site at src
   cases src with
   | late Root ready parity J ok sourceKept eq a0 =>
     let S := (C.copy w).site.next
@@ -169,9 +169,10 @@ theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} {C : Chart (2*(r+1))}
         have pg := T.parent_large
         have eq : S.parent=Root.middleSeam := rfl
         omega
+      have oldRowsKept : currentRows S J.preRows J.anchor J.start<+:LK :=
+        qKeep.trans (kept.trans ((List.prefix_append ..).trans (List.prefix_append ..)))
       have sourceS : S.preRows<+:LK :=
-        sourceKept.trans ((List.prefix_append ..).trans
-          (qKeep.trans (kept.trans ((List.prefix_append ..).trans (List.prefix_append ..)))))
+        sourceKept.trans ((List.prefix_append ..).trans oldRowsKept)
       have oldOdd : (oddSlice Root).Present S.preRows :=
         ⟨Root.preRows,(evenSlice Root).rows,Root.start_at,archive_append Root⟩
       have Epre : LK<+:E := List.prefix_append ..
@@ -226,9 +227,18 @@ theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} {C : Chart (2*(r+1))}
       have mapEq : E₂=LK++[firstRow T.u T.v a' c',hook T.u T.v (T.v+2) a' c'] := by
         unfold E₂
         rw [two_even_rows T pack len]
-      have stableFinal := moved.2
-      rw [mapEq] at finalRun stableFinal
-      exact ⟨_,.returned stamp w LK T.u T.v a' c' _ rfl T.head_increases (by omega) ac' stableFinal finalRun⟩
+      let R := ofProducer G₀.tile w parity J ok LK a' c' rfl stK ac'
+        (by rw [←tv]; omega) sourceKept oldRowsKept
+      have same : rest R.room=E₂ := by rw [mapEq,tu,tv]; rfl
+      have stand : Stable (rest R.room++result G₀.tile.stamp w R.room.a R.room.c) := by
+        change Stable (rest R.room++result stamp w a' c')
+        rw [same]
+        exact moved.2
+      have announce := peel_returned R.room w stand
+      change Replay _ ((rest R.room++result stamp w a' c')++
+        [firstRow a' c' (c'+2) (destination c' (2*(r+1)) w)]) _ at announce
+      rw [same] at announce
+      exact ⟨_,.returned G₀ R w _ (finalRun.append announce)⟩
     · have witness : ∃ r∈W.rows,∃ x∈r.1,T.u<x ∧ x<T.v := by
         push_neg at names
         obtain ⟨r,hr,x,hx,ns⟩ := names
@@ -242,8 +252,8 @@ theorem source_positive_exit {r h d : ℕ} {B D : Body h d}
   | zero => contradiction
   | succ r =>
     cases source with
-    | initial T B w e => exact copied_chart_exit T.stamp w e copy
-    | archived T B q t w e => exact copied_chart_exit (T.atCopy q t).stamp w e copy
+    | initial T base w e => exact copied_chart_exit (.initial T base) w e copy
+    | archived T base q t w e => exact copied_chart_exit (.archive T base q t) w e copy
 
 theorem actual_positive_exit (L : WarmBareLeaf) (pos : L.r≠0) : ∃ Q,Exit L.code Q := by
   have source := L.source.tile

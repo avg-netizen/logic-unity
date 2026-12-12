@@ -1459,3 +1459,8 @@ exactly 7r+4 moves to that request.
 actual copied gaps. A genuine missing name deletes; otherwise
 the retained archive proves trivial completion and returns
 to the original atom and entire warm word.
+
+[A-R582–589](notes/A-R589.md) reruns the header interpreter
+from the reentered tile and follows its actual dry callbacks
+into the original frozen producer. The seed's conditional
+supremum now ranges over these deeper reachable endpoints.
