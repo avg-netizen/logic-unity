@@ -1372,3 +1372,8 @@ the retained source intervals and the positional long-copy rule.
 [A-R473–476](notes/A-R476.md) checks the full reverse archive
 sweep for separated head ports, up to the actual bottom request.
 The older port recall remains a separate read.
+
+[A-R477–483](notes/A-R483.md) checks the bottom and the wide
+port recall. Each round decreases the number of complete
+copies before the active body, while preserving its archive word.
+This terminates the moved-copy phase without a row-height induction.

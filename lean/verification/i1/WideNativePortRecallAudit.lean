@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.WideNativePortRecallDescent
+
+#print axioms LogicUnity.CrossRepo.WideNativePortBottomSource.source_present
+#print axioms LogicUnity.CrossRepo.WideNativePortBottomCopy.bottom_copy
+#print axioms LogicUnity.CrossRepo.WideNativePortBottomReturn.native_port_bottom
+#print axioms LogicUnity.CrossRepo.WideNativePortRecallNames.blocks_guard
+#print axioms LogicUnity.CrossRepo.WideNativePortRecallCopy.roots_exist
+#print axioms LogicUnity.CrossRepo.WideNativePortRecallReplay.recall_step
+#print axioms LogicUnity.CrossRepo.WideNativePortRecallDescent.recall_decrease
+#print axioms LogicUnity.CrossRepo.WideNativePortRecallDescent.descend_copies
