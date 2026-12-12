@@ -104,6 +104,12 @@ def carryDrain {u v : ℕ} :
   | 0,_,seed,_ => seed
   | n+1,F,R,x => carryDrain n (F.next x.1) (R.next x.1) x.2
 
+theorem carryDrain_words {u v : ℕ} :
+    ∀ (n : ℕ) (F : XFrame u v n) (R : Carried F) (x : Choices n),
+      (carryDrain n F R x).words=R.words
+  | 0,_,_,_ => rfl
+  | n+1,F,R,x => carryDrain_words n (F.next x.1) (R.next x.1) x.2
+
 def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K n) where
   lowU := K.renewal.u
   lowV := K.renewal.v
@@ -125,6 +131,14 @@ def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K 
     intro r hr fit
     have h := K.windowData.anchors r hr fit
     exact ⟨h.1,h.2.1,h.2.2.trans K.renewal.low⟩
+
+theorem actual_cold_carries_exact (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :
+    ∃ (u v : ℕ) (F : XFrame u v 0) (R : Carried F), coldNext m l x j y=F.pattern ∧
+      R.words=2^(m+1)-2 := by
+  obtain ⟨_,_,K,width⟩ := mixedNext_spec_exact m l x
+  let n := 2^(j+1)-1
+  exact ⟨K.u,K.v,xDrain n (xFrame K n) y,carryDrain n (xFrame K n) (initiallyCarried K n) y,
+    coldNext_eq m l x j y K,(carryDrain_words n _ _ y).trans width⟩
 
 theorem actual_cold_carries (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :
     ∃ (u v : ℕ) (F : XFrame u v 0), coldNext m l x j y=F.pattern ∧ Nonempty (Carried F) := by

@@ -1088,3 +1088,9 @@ ambient embedding interpretation is a hand argument.
 any retained head history, at d+1 transient moves per
 branch. The rank-existence question reduces exactly
 to all zero-X descendants of the resulting mixed window.
+
+[A-R338](notes/A-R338.md) retains the exact original
+word count to execute the entire third normalization
+and the following X drain. Every fourth cold endpoint
+is an ordinary limit; ranks of all those endpoints are
+equivalent to rank existence for the literal wide seed.

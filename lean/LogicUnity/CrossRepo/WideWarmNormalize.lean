@@ -51,9 +51,9 @@ structure MixedShape (Q : Pat) where
   renewal_history : History windowData.older renewal.u renewal.v 1
   shape : Q=mixedLimit prefixRows u v lastOwner start
 
-theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
+theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     let T := drain (2^(l+1)) ((nextFrame m).withCount (2^(l+1))) x
-    ∃ Q, Replay (7*2^m) T.pattern Q ∧ case Q=.limit ∧ Nonempty (MixedShape Q) := by
+    ∃ Q, Replay (7*2^m) T.pattern Q ∧ case Q=.limit ∧ (∃ K : MixedShape Q,K.renewal.words=2^(m+1)-2) := by
   let T := drain (2^(l+1)) ((nextFrame m).withCount (2^(l+1))) x
   let r := 2^m-1
   have rr : r+1=2^m := by dsimp [r]; have := Nat.two_pow_pos m; omega
@@ -192,9 +192,15 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
     exact .shifted hist above ac pairK
   refine ⟨mixedLimit G u v a' c',?_,lim,
     ⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,renewal,baseK,readK,
-      hist,childHist,rfl⟩⟩⟩
+      hist,childHist,rfl⟩,rfl⟩⟩
   have full := ((early.append sweep).append pair').append exit
   rwa [show (2*(2*r)+1)+3*r+2+4=7*2^m by omega] at full
+
+theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
+    let T := drain (2^(l+1)) ((nextFrame m).withCount (2^(l+1))) x
+    ∃ Q, Replay (7*2^m) T.pattern Q ∧ case Q=.limit ∧ Nonempty (MixedShape Q) := by
+  obtain ⟨Q,run,lim,K,_⟩ := actual_to_mixed_exact m l x
+  exact ⟨Q,run,lim,⟨K⟩⟩
 
 noncomputable def drained (m l : ℕ) (x : Choices (2^(l+1))) : Pat :=
   (drain (2^(l+1)) ((nextFrame m).withCount (2^(l+1))) x).pattern
@@ -237,15 +243,21 @@ def mixedNext? (m l : ℕ) (x : Choices (2^(l+1))) : Option Pat :=
 def mixedNext (m l : ℕ) (x : Choices (2^(l+1))) : Pat :=
   (mixedNext? m l x).getD base
 
-theorem mixedNext_spec (m l : ℕ) (x : Choices (2^(l+1))) :
+theorem mixedNext_spec_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     Replay (7*2^m) (drained m l x) (mixedNext m l x) ∧
-      case (mixedNext m l x)=.limit ∧ Nonempty (MixedShape (mixedNext m l x)) := by
-  obtain ⟨Q,replay,lim,shape⟩ := actual_to_mixed m l x
+      case (mixedNext m l x)=.limit ∧ (∃ K : MixedShape (mixedNext m l x),K.renewal.words=2^(m+1)-2) := by
+  obtain ⟨Q,replay,lim,K,width⟩ := actual_to_mixed_exact m l x
   have eq : mixedNext m l x=Q := by
     have r : Replay (7*2^m) (drained m l x) Q := replay
     rw [mixedNext,mixedNext?,drained_eq,Option.bind_some,normalize_eq r]
     rfl
-  exact eq.symm ▸ ⟨replay,lim,shape⟩
+  exact eq.symm ▸ ⟨replay,lim,K,width⟩
+
+theorem mixedNext_spec (m l : ℕ) (x : Choices (2^(l+1))) :
+    Replay (7*2^m) (drained m l x) (mixedNext m l x) ∧
+      case (mixedNext m l x)=.limit ∧ Nonempty (MixedShape (mixedNext m l x)) := by
+  obtain ⟨run,lim,K,_⟩ := mixedNext_spec_exact m l x
+  exact ⟨run,lim,⟨K⟩⟩
 
 theorem seed_rank_iff_mixed :
     (∃ α, HasRankRaw seed α) ↔
