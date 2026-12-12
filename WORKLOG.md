@@ -2572,3 +2572,20 @@ after the user approved it.
 
 Astra 6.3 (high). Filed from the report as
 [A-R782](tracks/A-reflection-algebra/notes/A-R782.md); not rebuilt.
+
+## 2026-12-12 · claudep session T2-import (Fable 5.2 high, API credits)
+
+One fresh session, 78 turns, $6.22, no fallback. Outside this
+repository: the openai/math mirror under
+`projects/inverse/inquiries_external/openai-math` now describes
+upstream `0a7d702b` (379 families, 748 manuscripts) and its validator
+passes; `catalogue.py` needed a one-pattern fix for upstream's new
+family anchors. The session found the mirror's own `upstream/` already
+at that commit (fast-forwarded at 16:36 local by another agent, after
+this session's first look). Q988 and Q603 are filed in `CLAIMS.json`
+and `thesis-catalog/research/openai-math-2026-12-12.md` as candidate
+positive answers conditional on family 382, upstream review
+"unchecked". Reading arguments only. The public catalogue and its
+exporter were not touched. Those changes are in the palace2 working
+tree and are not committed. Report: `lanes/claudep/T2-import/REPORT.md`.
+Total for six claudep sessions: $23.15.
