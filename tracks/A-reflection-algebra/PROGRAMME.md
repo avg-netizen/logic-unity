@@ -1532,3 +1532,11 @@ identification still remain open.
 invariant after the first M, with an exact first-M
 rank frontier. Every proper valid prefix of a ranked
 complete pattern is an actual strict raw descendant.
+
+[A-R660–668](notes/A-R668.md) proves an unconditional
+equivalence: all valid literal patterns have ranks if
+and only if all valid **complete** literal patterns have
+ranks. An E move commutes with finite completion, using
+a reverse sweep through copies of a changed internal row.
+The remaining infinite-path obstruction can be sought
+entirely in the complete component.
