@@ -90,11 +90,11 @@ private theorem getD_map_valid (r : Row) (f : ℕ → ℕ) (i : ℕ)
   rw [List.getD_eq_getElem _ _ lt,List.getD_eq_getElem _ _ (by simpa using lt)]
   simp
 
-theorem evenSlice_local {k : ℕ} (C : Site (k+1)) (Q : Pat) (f : ℕ → ℕ)
+theorem evenSlice_local_over {k : ℕ} (C : Site (k+1)) (Q B : Pat) (f : ℕ → ℕ)
     (pre : (f C.start)-1<Q.length)
     (pred : completionPredecessor Q (f C.start)≤f C.parent) :
     ∀ r∈(evenSlice C).rows.map (mapRow f), suitable r.1=true →
-      Local (Q++(evenSlice C).rows.map (mapRow f)) r := by
+      Local (Q++B) r := by
   intro r hr hs
   obtain ⟨r0,hr0,rfl⟩ := List.mem_map.mp hr
   have h0 : suitable r0.1=true := by simpa [suitable,mapRow] using hs
@@ -102,7 +102,7 @@ theorem evenSlice_local {k : ℕ} (C : Site (k+1)) (Q : Pat) (f : ℕ → ℕ)
   let e := oddRow C.middleSpine C.start (C.middleSeam+1)
   have hi : e.2<e.1.length := by simp [e,oddRow,head]
   have lo : e.2-1<e.1.length := by omega
-  change Local (Q++(evenSlice C).rows.map (mapRow f)) (mapRow f e)
+  change Local (Q++B) (mapRow f e)
   unfold Local
   change ((e.1.map f).getD e.2 0 ≤ (e.1.map f).getD (e.2-1) 0) ∨
     ((e.1.map f).getD e.2 0-1 < (Q++_).length ∧
@@ -113,6 +113,13 @@ theorem evenSlice_local {k : ℕ} (C : Site (k+1)) (Q : Pat) (f : ℕ → ℕ)
   rw [predecessor_append _ _ pre]
   simp only [List.length_append]
   exact ⟨by omega,pred⟩
+
+theorem evenSlice_local {k : ℕ} (C : Site (k+1)) (Q : Pat) (f : ℕ → ℕ)
+    (pre : (f C.start)-1<Q.length)
+    (pred : completionPredecessor Q (f C.start)≤f C.parent) :
+    ∀ r∈(evenSlice C).rows.map (mapRow f), suitable r.1=true →
+      Local (Q++(evenSlice C).rows.map (mapRow f)) r :=
+  evenSlice_local_over C Q _ f pre pred
 
 theorem literal_even_archive_M {k : ℕ} (C : Site (k+1))
     (Q : Pat) (w : List ℕ) (a c pad : ℕ)

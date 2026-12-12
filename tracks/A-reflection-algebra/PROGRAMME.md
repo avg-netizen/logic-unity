@@ -891,3 +891,8 @@ the exact low-address relocation and the first long M.
 The only copied odd row has a predecessor witness in the
 actual retained even ribbon. The reverse archive induction
 still needs to compose these local checks.
+
+[A-R302](notes/A-R302.md) kernel-checks full normalization of
+every positive branch to its next genuine limit. It composes
+the two long M moves, the forced deletion, and the reverse
+archive recursion. The ranks of those next limits remain open.

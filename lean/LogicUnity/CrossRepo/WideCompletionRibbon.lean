@@ -86,7 +86,7 @@ theorem getD_odd_lo (w : List ℕ) (p c : ℕ) :
     rw [length,←List.append_assoc [0,1,2] w,List.append_assoc H,List.append_assoc H]
     simp [H]
 
-private theorem evenRows_extend (w : List ℕ) (q p c : ℕ) :
+theorem evenRows_extend (w : List ℕ) (q p c : ℕ) :
     evenRows (w++[q]) p c = evenRows w p c ++ [evenRow (w++[q]) p c (w.length+1)] := by
   unfold evenRows
   rw [List.length_append,List.length_singleton,show w.length+1+1=(w.length+1)+1 by rfl,
