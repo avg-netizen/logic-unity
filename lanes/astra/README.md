@@ -83,3 +83,7 @@ Launch:
 
     codex exec -s workspace-write --cd . -m gpt-6.3-astra -c model_reasoning_effort=high \
       "$(cat lanes/astra/<lane>/BRIEF.md)" < /dev/null > lanes/astra/<lane>/run-N.log 2>&1
+
+Status 2026-12-12: `I1-completion` finished (one run) and is filed as
+`tracks/A-reflection-algebra/notes/A-R742.md`; its modules are registered in
+`lean/verification/i1/Dec12ResearchSuite.lean`, not in `lean/LogicUnity.lean`.

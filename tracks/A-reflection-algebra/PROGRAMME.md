@@ -1620,3 +1620,12 @@ names. The base rows are treated as ordinary letters and the
 attaching lemma is repeated from address 1. Moving a base
 name is harmless by itself; the open part of moving closure
 needs a row of at least five entries.
+
+[A-R738–742](notes/A-R742.md), from the Astra lane on
+completion: a root followed by the pair (2, y, y+1, y+2)/1
+over any history of four-entry rows is ranked, although its
+first M call performs a completion. The completions of any M
+call over a complete prefix are determined by that prefix.
+A literal pair of patterns shows that an insertion chain is
+not transported by the attaching map, so the lemma of A-R732
+does not extend unchanged to rows that need completion.

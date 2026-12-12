@@ -2486,3 +2486,14 @@ Are base, (0,1,2,3,4)/2, (2,4,5)/1 and base, (0,1,2,3,4)/2,
 (0,1,4,5)/1 ranked? They are the only two-row patterns left open
 by A-R737. Their paths use rows of at most five entries and, in
 400 calls, no completion.
+
+**CONSTRAINT (chains are not transported by attaching).**
+[A-R742](tracks/A-reflection-algebra/notes/A-R742.md),
+`attachment_obstruction`: two valid complete transient patterns
+related by the attaching map of A-R732 whose insertion lists are
+[4,3,2] and [5,2].
+
+**CONJECTURE (one root and k base-moving pairs).**
+The pattern base, root at 3, then k rows (2,3,i,i+1)/1 is ranked
+for every k. After k calls its terminal has 2k+5 entries (paper
+argument, checked for k ≤ 32 by the lane's model). Not proved.
