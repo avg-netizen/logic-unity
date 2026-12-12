@@ -1153,3 +1153,7 @@ mixed limit in 7·2^m+4 transient moves.
 and lifts it to an exact equivalence for the literal wide
 seed. The remaining obligation is to rank every reachable
 bare older prefix, not to bound packet copying.
+
+[A-R351](notes/A-R351.md) removes the X hierarchy above
+a bare core: all its archived X bands preserve rank
+exactly, as does the mixed limit before they are copied.
