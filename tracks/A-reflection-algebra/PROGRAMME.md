@@ -776,3 +776,11 @@ literal pointer. Every copy adds children under one fixed older
 root; the finite increments grow rather than staying fixed.
 Lean computes the exact outer rank and still bounds this whole
 ordinary-forest family below L(1).
+
+[A-R284](notes/A-R284.md) gives a **ternary counterexample** to
+unrestricted top-arity reconstruction at a strongly compact
+cardinal. Two κ-complete types share all pair marginals, and
+one has an independent seed triple. Its ternary API has no
+arity-four extension. The proof only needs measurability and
+κ-complete filter extension on sets of size κ; the least
+strength and higher fixed arities remain open.
