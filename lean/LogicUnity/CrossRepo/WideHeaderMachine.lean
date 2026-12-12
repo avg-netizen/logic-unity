@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.WideHeaderTicketMove
+import LogicUnity.CrossRepo.WideHeaderRawPrimitive
 
 /-! The actual tagged header stack is well founded.
 Its only exits are calls of the original older companion;
@@ -8,7 +9,8 @@ namespace LogicUnity.CrossRepo.WideHeaderMachine
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.CrossRepo.WideHeaderTicket WideHeaderTicketMove WideHeaderLanding
 open LogicUnity.CrossRepo.WideHeaderStackBudget WideNormalizationTrace
-open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves
+open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves RawLiteralReach
+open LogicUnity.CrossRepo.WideHeaderRawPrimitive (zero_reaches)
 
 inductive State (r : ℕ) (root : Tag)
   | active (X : Active r root)
@@ -36,6 +38,7 @@ structure Fan {r : ℕ} {root : Tag} (S : State r root) where
   kept : ∀ i,S.retained<+:(child i).retained
   exactRank : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔
     ∃ f : I→Ordinal.{0},(∀ i,HasRankRaw (child i).code (f i)) ∧ α=⨆ i,f i
+  actual : ∀ i,Reaches S.code (child i).code
 
 structure Terminal {r : ℕ} {root : Tag} (S : State r root) where
   caller : CallData (Book.root : Book r root root)
@@ -44,11 +47,13 @@ structure Terminal {r : ℕ} {root : Tag} (S : State r root) where
 
 def single {r : ℕ} {root : Tag} {S T : State r root}
     (less : Step T.jobs S.jobs) (kept : S.retained<+:T.retained)
-    (rank : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔ HasRankRaw T.code α) : Fan S where
+    (rank : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔ HasRankRaw T.code α)
+    (raw : Reaches S.code T.code) : Fan S where
   I := PUnit
   child := fun _=>T
   smaller := fun _=>less
   kept := fun _=>kept
+  actual := fun _=>raw
   exactRank := by
     intro α
     constructor
@@ -70,14 +75,18 @@ noncomputable def activePlan {r : ℕ} {root : Tag} (X : Active r root) : Fan (.
   | zero =>
     exact single (S:=.active X) (T:=.calling X.caller)
       (by change Step X.book.jobs (.active X.words::X.book.jobs); rw [h]; exact .atom _)
-      List.prefix_rfl (fun _=>X.zero_call h)
+      List.prefix_rfl (fun _=>X.zero_call h) (zero_reaches X h)
   | succ q =>
     let pickChild (m : ℕ) : State r root := .active (spawn X q m (pick X.tile q m))
-    refine ⟨ℕ,pickChild,fun m=>spawn_budget X q m h _,fun m=>spawn_keep X q m _,?_⟩
-    intro α
-    have cl : case X.pattern=.limit := X.tile.is_limit X.words
-    exact limit_rank_iff_replay cl (fun m=>spawn_open X q m h (pick X.tile q m))
-      (fun m=>spawn_replay X q m (pick X.tile q m))
+    refine ⟨ℕ,pickChild,fun m=>spawn_budget X q m h _,fun m=>spawn_keep X q m _,?_,?_⟩
+    · intro α
+      have cl : case X.pattern=.limit := X.tile.is_limit X.words
+      exact limit_rank_iff_replay cl (fun m=>spawn_open X q m h (pick X.tile q m))
+        (fun m=>spawn_replay X q m (pick X.tile q m))
+    · intro m
+      have cl : case X.pattern=.limit := X.tile.is_limit X.words
+      exact (Reaches.openAt cl (spawn_open X q m h (pick X.tile q m))).trans
+        (replay_reaches (spawn_replay X q m (pick X.tile q m)))
 
 noncomputable def callPlan {r : ℕ} {root tag : Tag} (D : Book r root tag) (F : CallData D) :
     Fan (State.calling (packed F)) ⊕ Terminal (State.calling (packed F)) := by
@@ -86,10 +95,10 @@ noncomputable def callPlan {r : ℕ} {root tag : Tag} (D : Book r root tag) (F :
   | link T B q t rest =>
     cases t with
     | zero =>
-      exact .inl (single (S:=.calling (packed F)) (T:=.calling (pop F)) (pop_budget F) List.prefix_rfl (fun _=>(pop_replay F).rank_iff))
+      exact .inl (single (S:=.calling (packed F)) (T:=.calling (pop F)) (pop_budget F) List.prefix_rfl (fun _=>(pop_replay F).rank_iff) (replay_reaches (pop_replay F)))
     | succ t =>
       let U := Classical.choice (answer F)
-      exact .inl (single (S:=.calling (packed F)) (T:=.active U.active) U.smaller U.retained (fun _=>U.replay.rank_iff))
+      exact .inl (single (S:=.calling (packed F)) (T:=.active U.active) U.smaller U.retained (fun _=>U.replay.rank_iff) (replay_reaches U.replay))
 
 noncomputable def plan {r : ℕ} {root : Tag} : (S : State r root)→Fan S ⊕ Terminal S
   | .active X => .inl (activePlan X)
@@ -162,6 +171,22 @@ theorem path_keeps {r : ℕ} {root : Tag} {S T : State r root}
   induction move with
   | refl => exact List.prefix_rfl
   | tail _ step ih => exact (next_keeps step).trans ih
+
+theorem next_reaches {r : ℕ} {root : Tag} {S T : State r root}
+    (move : (grammar r root).next T S) : Reaches S.code T.code := by
+  change next T S at move
+  cases h : plan S with
+  | inl F =>
+    simp only [next,h] at move
+    obtain ⟨i,rfl⟩ := move
+    exact F.actual i
+  | inr F => simp [next,h] at move
+
+theorem path_reaches {r : ℕ} {root : Tag} {S T : State r root}
+    (move : Relation.ReflTransGen (grammar r root).next T S) : Reaches S.code T.code := by
+  induction move with
+  | refl => exact .refl _
+  | tail _ step ih => exact (next_reaches step).trans ih
 
 theorem terminal_cert {r : ℕ} {root : Tag} {S : State r root} {P : Pat}
     (h : (grammar r root).exit S=some P) :

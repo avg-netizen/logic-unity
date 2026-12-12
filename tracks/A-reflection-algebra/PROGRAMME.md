@@ -1396,3 +1396,8 @@ payload choices also realize the exact auxiliary word height.
 and empty-carrier premises are false without a validity or
 reachability restriction. The counterexample is not a BLP;
 the wide seed's actual reachable head windows remain open.
+
+[A-R511–513](notes/A-R513.md) gives an exact seed criterion over
+the head windows actually reachable from its native companion
+leaves, with literal raw paths through the warm-header grammar.
+The unrestricted raw premise of A-R510 is no longer needed.
