@@ -873,3 +873,9 @@ The ranks of the resulting limits still need to be determined.
 It also computes the first two E generations of a cleaned
 paired limit, showing precisely which older tape is retained.
 Cleanup and ordinal rank remain separate proof obligations.
+
+[A-R299](notes/A-R299.md) kernel-checks the missing-seam
+deletion rule and the final two cleanup moves. It identifies
+the older width-3n caller and checks exactly how the minimal
+third expansion replays that caller alone, exposing a
+translated ribbon rather than proving its rank.

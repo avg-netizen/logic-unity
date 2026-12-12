@@ -10,7 +10,7 @@ def append_replacing_last(pat, rows):
     return unzip(list(zip(*blp.delete(pat))) + list(rows))
 
 
-def compare_cleanup(m):
+def cleanup_state(m):
     n = 2**m
     pat, parents, c = early_state(n, blp.E(SEED, m))
     i = 2*n-2
@@ -64,7 +64,12 @@ def compare_cleanup(m):
     assert blp.case(pat) == "limit"
     assert steps == 7*n//2+1
     assert blp.length(pat) == 27*n*n//4+7*n//2+6
-    return n, steps, blp.length(pat)
+    return pat, steps, parents, anchor, c, l, s
+
+
+def compare_cleanup(m):
+    pattern, steps, *_ = cleanup_state(m)
+    return 2**m, steps, blp.length(pattern)
 
 
 if __name__ == "__main__":
