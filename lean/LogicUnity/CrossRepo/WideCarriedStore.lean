@@ -35,10 +35,12 @@ def storeDrain {s t : ℕ} :
 
 theorem starting_store {Q : Pat} (K : MixedShape Q) (n : ℕ) :
     Nonempty (CarriedStore (initiallyCarried K n)) := by
-  obtain ⟨P,F,b,addr,low,pre,atF,deep,shape,i,leftAt,literal⟩ := K.original_link
+  obtain ⟨P,F,b,addr,low,pre,atF,deep,shape,leftAt,literal⟩ := K.original_link
   let B := nativeBand P K.u K.v b addr K.lo K.uv low
   let N : Native (P++evenRows [3,b] K.u K.v) K.u K.v (K.v+3) :=
-    ⟨P,b,addr,K.lo,K.uv,low,rfl,rfl,i,leftAt,literal⟩
+    ⟨P,b,addr,K.lo,K.uv,low,rfl,rfl,K.renewal.words+1,leftAt,literal,by
+      obtain ⟨r,eq⟩ := K.renewal.evenWords
+      exact ⟨r,by omega⟩⟩
   let S : Store K.renewal.words (P++evenRows [3,b] K.u K.v) K.u K.v (K.v+3) 0 := .native B N
   have hi : K.v+2<K.v+3 := by omega
   have child := K.renewal_history.addresses.2

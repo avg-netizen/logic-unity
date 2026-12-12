@@ -1309,3 +1309,8 @@ counts, through the reverse sweep to the native bottom read.
 through both parities and the old head history to a genuine
 warm-only limit. The new band's full rows and the replay length
 are exact; the rank of the new limit remains open.
+
+[A-R424–426](notes/A-R426.md) records the actual odd native stamp
+and composes the full rank equation for the wide seed over the
+returned warm-only limits. It checks the literal next fan,
+including its first completion from an empty moving spine.

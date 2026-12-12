@@ -60,7 +60,7 @@ structure MixedShape (Q : Pat) where
   original_link : ∃ (P F : Pat) (b : ℕ),P.length+1=v ∧ b<u ∧
     (P++WideCompletionRibbon.evenRows [3,b] u v)<+:F ∧ F.length+1=renewal.v ∧
     v+3<renewal.u ∧ windowData.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v ∧
-    (∃ n : ℕ,b=9+3*n ∧ WideCompletionSecond.oldPrefix n<+:P)
+    (b=9+3*(renewal.words+1) ∧ WideCompletionSecond.oldPrefix (renewal.words+1)<+:P)
   shape : Q=mixedLimit prefixRows u v lastOwner start
 
 theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
@@ -251,7 +251,7 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
   have originalLink : ∃ (P F : Pat) (b : ℕ),P.length+1=v ∧ b<u ∧
       (P++WideCompletionRibbon.evenRows [3,b] u v)<+:F ∧ F.length+1=renewal.v ∧
       v+3<renewal.u ∧ K.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v ∧
-      (∃ n : ℕ,b=9+3*n ∧ WideCompletionSecond.oldPrefix n<+:P) := by
+      (b=9+3*(renewal.words+1) ∧ WideCompletionSecond.oldPrefix (renewal.words+1)<+:P) := by
     have extended : WideCompletionRibbon.evenRows [3,p,q] u v=
         WideCompletionRibbon.evenRows [3,p] u v++[row3 u v p q] := by
       simp [WideCompletionRibbon.evenRows,List.range_succ,WideCompletionRibbon.evenRow,WideCompletionRibbon.head,row3]
@@ -259,7 +259,7 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
       refine ⟨[row3 u v p q]++V,?_⟩
       rw [older,extended]
       simp only [List.append_assoc]
-    refine ⟨P,F,p,pv,pq.trans qu,start.trans pt,addr,?_,eqOlder,⟨_,nativeId,nativePrefix⟩⟩
+    refine ⟨P,F,p,pv,pq.trans qu,start.trans pt,addr,?_,eqOlder,⟨nativeId,nativePrefix⟩⟩
     change v+3<a
     cases e
     · rw [begin rfl]; omega

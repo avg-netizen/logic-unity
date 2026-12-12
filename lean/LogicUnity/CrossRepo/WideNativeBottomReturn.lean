@@ -86,14 +86,24 @@ theorem native_warm_limit {u v : ℕ} (F : XFrame u v 0) {r : ℕ}
     (form : F.window=bodyAt u v F.owner (2*r+1)) :
     ∃ P a c, let B := limit P u v (F.owner+1) (echoLo F.owner (2*r+1)) a c (2*r)
       Replay (7*r+F.headDepth+6) F.prefixRows B ∧
-      case B=.limit ∧ Stable B.dropLast ∧ P.length+1=c ∧ a<c ∧ preRows F (2*r+1)<+:P := by
+      case B=.limit ∧ Stable B.dropLast ∧ P.length+1=c ∧ a<c ∧
+      preRows F (2*r+1)<+:P ∧ Stable P ∧ v+2<a ∧ echoHi F.owner (2*r+1)+1≤a := by
   obtain ⟨e,P,a,c,h,st,len,ac,keep,replay⟩ := site_sweep F form
   have early : e=false → a=echoHi F.owner (2*r+1)+1 := h.1
   have late : e=true → echoHi F.owner (2*r+1)+1<a := h.2
   obtain ⟨finish,cl,stable⟩ := returned F form e P a c early late len ac st keep
   have all := replay.append finish
   rw [show 7*r+3+(F.headDepth+3)=7*r+F.headDepth+6 by omega] at all
-  exact ⟨P,a,c,all,cl,stable,len,ac,keep⟩
+  have large : echoHi F.owner (2*r+1)+1≤a := by
+    cases e
+    · exact (early rfl).ge
+    · exact (late rfl).le
+  have low : v+2<a := by
+    have old := F.owner_lo
+    have high := large
+    unfold echoHi at high
+    omega
+  exact ⟨P,a,c,all,cl,stable,len,ac,keep,st,low,large⟩
 
 end LogicUnity.CrossRepo.WideNativeBottomReturn
 
