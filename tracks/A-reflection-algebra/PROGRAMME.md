@@ -1008,3 +1008,9 @@ every numeric raw rank. It is not an exact rank comparison.
 over a fixed genuine lower skeleton. Dependent types are
 forced; only independent permutation orbits can vary, and
 each may be assigned an independent type with the same marginals.
+
+[A-R324](notes/A-R324.md) shows that even countable top
+completeness need not follow from genuine lower maps and
+graph preservation. Disjoint masks recover the external
+index filter, so its completeness is transferred exactly
+at each level where the sections are complete.
