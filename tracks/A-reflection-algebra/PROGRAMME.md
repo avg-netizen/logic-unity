@@ -1100,3 +1100,9 @@ source archive: minimum final E leaves a warm chart with
 an ordinary child, while a larger final E leaves a warm
 chart without a child. Its eventual fourth-window
 transport is tested in finite controls but not yet proved.
+
+[A-R340](notes/A-R340.md) proves the literal E rule
+at a terminal warm packet's own child address: replace
+count d+1 by a dyadic word of count d. This strictly
+decreases the sum of omega powers even as width grows.
+The remaining cases include warm popping and the bare core.
