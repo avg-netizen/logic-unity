@@ -1356,3 +1356,7 @@ The resulting limit's rank remains open.
 [A-R460–462](notes/A-R462.md) checks the transfer at the actual
 moved third port and composes it with every positive carrier launch.
 The sole new completion inserts that port, not the old adjacent one.
+
+[A-R463–465](notes/A-R465.md) checks the literal moved-port
+short echo and the next long request's source and copy. The
+ordinary word is unchanged, while the promoted rows remember the port.

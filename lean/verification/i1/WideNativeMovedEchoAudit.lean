@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideNativeMovedSecondSource
+
+#print axioms LogicUnity.CrossRepo.WideNativeMovedEchoSource.rest_eq
+#print axioms LogicUnity.CrossRepo.WideNativeMovedEchoSource.echo_copy
+#print axioms LogicUnity.CrossRepo.WideNativeMovedEcho.echo_step
+#print axioms LogicUnity.CrossRepo.WideNativeMovedSecondSource.second_copy
