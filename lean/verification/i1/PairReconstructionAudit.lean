@@ -1,0 +1,4 @@
+import LogicUnity.TrackA.PairReconstruction
+
+#print axioms LogicUnity.TrackA.PairReconstruction.reconstruct_of_pairs
+#print axioms LogicUnity.TrackA.PairReconstruction.reconstruct_of_distinct_pairs

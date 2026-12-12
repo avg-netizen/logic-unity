@@ -733,3 +733,10 @@ lower cut by rigidity, without either positive-base premise.
 For OpusA13, an actual reach to a larger epsilon supplies the
 previously missing internal partner in the additive first-row
 presentation. Neither result supplies a literal long-partner row.
+
+[A-R278](notes/A-R278.md) advances the intrinsic arity route:
+arbitrary finite ordered mixtures of fixed normal measures have
+2-generated pushforwards. A colored equality-pattern argument
+replaces the single-measure canonization, and pair witnesses
+patch into one tuple. It neither settles unrestricted top
+arity nor computes a literal Qi rank.
