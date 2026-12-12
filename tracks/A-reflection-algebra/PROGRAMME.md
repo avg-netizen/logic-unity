@@ -804,3 +804,10 @@ a long side front is inherited or was explicitly born in
 shifted-five mode; a short side has no residual packet and is
 a translated bare caller. The corresponding residual ranks
 are not yet identified.
+
+[A-R288](notes/A-R288.md) proves a sharp bound of m distinct
+projections to a fixed normal measure from any depth-m
+normal tree. One ordinal seed of a transfinite normal
+iteration still has a finite bound. Gitik's countable family
+passes this finite obstruction but does not yet supply the
+κ-many projections used in the top-arity counterexample.

@@ -1,0 +1,4 @@
+import LogicUnity.TrackA.NormalFactorBound
+
+#print axioms LogicUnity.TrackA.NormalFactorBound.dependent_of_injective_decoder
+#print axioms LogicUnity.TrackA.NormalFactorBound.same_kernel_same_factor
