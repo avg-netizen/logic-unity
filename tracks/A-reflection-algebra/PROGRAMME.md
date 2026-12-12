@@ -939,3 +939,8 @@ fixed and its alternating tape still literal.
 tape for every drained branch in 2k+1 raw M moves. The exact rank
 obligation now lies after that replay, at the completed odd ribbons
 with their historical predecessor columns intact.
+
+[A-R311](notes/A-R311.md) records the actual translated archive in
+Lean. Its slice addresses survive the whole warm run, and omission
+of a named earlier seam forces deletion on the corresponding Y
+slice. The long return traversal is not assumed.
