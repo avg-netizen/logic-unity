@@ -192,3 +192,4 @@ import LogicUnity.Lanes.AstraA8.FiveFrontier
 import LogicUnity.Lanes.AstraA7.Closure
 import LogicUnity.Lanes.AstraA7.Boundary
 import LogicUnity.Lanes.AstraA8.ThreeJump
+import LogicUnity.Lanes.AstraA7.NextLevel

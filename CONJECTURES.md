@@ -2578,3 +2578,13 @@ not cover it.
 Is there one request relation on operators, covering completion,
 whose accessibility implies `FourTest` of A-R772 and `LateClosure`
 at width six of A-R767?
+
+**RESOLVED (the two-copy return).**
+[A-R782](tracks/A-reflection-algebra/notes/A-R782.md): saved frames
+with an argument cover the return V, C(d,a), C(d,a+3) of A-R772.
+
+**QUESTION (levels).**
+A-R782, `Levels.Level` and `hierarchy`: is the nesting level of the
+donors on the paths of base, root, (2,3,4,5)/1, (2,3,5,6)/1 bounded?
+If not, is there one accessibility induction uniform in the level?
+Either answer with a proof would settle rank existence for p_BO.

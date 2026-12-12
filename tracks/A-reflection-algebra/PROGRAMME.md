@@ -1684,3 +1684,11 @@ between operators (`Red o ↔ Acc JumpRequest o`). In the
 minimal pair failure the return copies its own donor and
 forces a further jump. Two unconditional classes follow
 (`move_four`, `three_jump`). Clean width six stays open.
+
+[A-R778–782](notes/A-R782.md), fourth run of the completion
+lane: saved frames that carry an argument close the return
+left open in A-R772 and any stack of children with local
+arguments. `FourTest ↔ HigherTest`. The next donor contains
+a child of the previous donor, which no frame of nesting
+level 0 or 1 represents. Levels are defined uniformly; the
+induction over them is not yet.
