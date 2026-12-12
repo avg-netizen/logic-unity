@@ -1198,3 +1198,7 @@ seed rank is the supremum over these reread targets.
 [A-R360](notes/A-R360.md) proves that the source of
 every bare head reread ends in a complete singleton
 warm archive at a strictly earlier owner.
+
+[A-R361](notes/A-R361.md) identifies the exact relocated
+warm packet and proves a strict decrease in the length
+of the read band preceding its owner.
