@@ -686,3 +686,12 @@ The general effective decision problem is already Π¹₁-complete.
 A useful positive certificate must use more than local signed
 minimality and exactness, such as protected witnesses or an
 independently justified order on codes.
+
+[A-R272](notes/A-R272.md) traces any terminal BO cap back to the
+actual last release. A whole direct packet episode retains exactly
+a shifted prefix of its entry, so a terminal cap cannot acquire a
+new three-row front along that episode. After a nonzero pure-side
+switch index, the surviving front must be all anchors with the
+same earlier owner as the original final anchor block. The
+shortest side choice and rank of separated terminal anchors
+remain open.

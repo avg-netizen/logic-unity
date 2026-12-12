@@ -464,3 +464,4 @@ import LogicUnity.Lanes.AstraA6.ResetControl
 import LogicUnity.CrossRepo.WindowFiniteSpectrum
 import LogicUnity.CrossRepo.WindowDelay
 import LogicUnity.Lanes.AstraA6.ResetSeparation
+import LogicUnity.Lanes.AstraA6.TerminalEpisode
