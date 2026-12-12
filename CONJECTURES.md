@@ -2541,3 +2541,15 @@ with no completion on any path.
 A-R767, `six_iff` and `SixGap`: the clean patterns with rows of at
 most six entries are all ranked exactly when one six-entry transient
 row over a ranked prefix cannot fail in three listed ways.
+
+**DEFINITION (four-row test).**
+[A-R772](tracks/A-reflection-algebra/notes/A-R772.md), `four_iff`:
+base, root, (2,3,4,5)/1, (2,3,5,6)/1 is ranked exactly when every
+generated history followed by L(d), B(d,a), L(a), L(a+2) is ranked.
+Sufficient for p_BO.
+
+**CONJECTURE (saved frames with an argument).**
+A-R772: the return V, C(d,a), C(d,a+3) closes by induction on
+accessibility of saved frame transformations that carry a ranked word
+of L and B rows. Unproved; `outside` shows the present induction does
+not cover it.

@@ -1668,3 +1668,11 @@ class with protected five-entry rows in which base names may
 move. The clean width-six problem is reduced to one
 six-entry transient row over a ranked prefix in three
 explicit cases.
+
+[A-R768–772](notes/A-R772.md), third run of the completion
+lane: the pattern base, root, two pairs with head 2 is ranked
+if and only if an explicit family of four-row endings is
+ranked (`four_iff`). The proof uses a reducibility predicate
+on operators over ranked continuations and a doubly nested
+accessibility induction. It stops at a return that revives an
+earlier limit together with a face.
