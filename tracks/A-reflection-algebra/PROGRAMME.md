@@ -1116,3 +1116,7 @@ none of the earlier sibling choices are discarded.
 between an isolated cold core and its older prefix:
 every E child erases all the copies by the genuine
 missing seam. The older prefix is still a rank obligation.
+
+[A-R343](notes/A-R343.md) proves the archive word and
+its core transport under the exact low-name and affine
+band map used by head relocation.
