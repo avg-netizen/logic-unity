@@ -249,7 +249,7 @@ private theorem repeated_even_map {D : Pat} (f : ℕ → ℕ)
   obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hr
   simpa [mapRow,suitable] using even _ hs
 
-private theorem cut_stable (k : ℕ) : Stable (cut k) := by
+theorem oldPrefix_stable (k : ℕ) : Stable (oldPrefix k) := by
   have h₀ : root3<+:header++body k := (List.prefix_append ..).trans (List.prefix_append ..)
   have s₀ : Stable (header++body k) := by
     apply stable_even_suffix header_stable
@@ -259,9 +259,12 @@ private theorem cut_stable (k : ℕ) : Stable (cut k) := by
     · exact repeatWord_even k _ h
     · simp [nodeRow,suitable]
     · simp [suitable]
-  have s₁ := stable_promoted s₀ h₀ (7+3*k)
+  exact stable_promoted s₀ h₀ (7+3*k)
+
+private theorem cut_stable (k : ℕ) : Stable (cut k) := by
+  have h₀ : root3<+:header++body k := (List.prefix_append ..).trans (List.prefix_append ..)
   have h₁ : root3<+:oldPrefix k := h₀.trans (List.prefix_append ..)
-  have s₂ := stable_promoted s₁ h₁ (9+3*k)
+  have s₂ := stable_promoted (oldPrefix_stable k) h₁ (9+3*k)
   unfold cut readBlock
   rw [←List.append_assoc]
   apply stable_even_suffix

@@ -17,3 +17,5 @@ import LogicUnity.CrossRepo.WideCompletionWord
 import LogicUnity.CrossRepo.WideCompletionSecond
 import LogicUnity.CrossRepo.WideCompletionRibbon
 import LogicUnity.CrossRepo.WideNormalizationTrace
+import LogicUnity.CrossRepo.WideAlternatingRun
+import LogicUnity.CrossRepo.WideLimitPair

@@ -867,3 +867,9 @@ windows. It reaches the exact next genuine limit on every
 positive E branch. Lean checks both general alternating M
 rules and the rank neutrality of mixed M/deletion traces.
 The ranks of the resulting limits still need to be determined.
+
+[A-R298](notes/A-R298.md) kernel-checks the complete first
+2n moves for every width and the exact residual array.
+It also computes the first two E generations of a cleaned
+paired limit, showing precisely which older tape is retained.
+Cleanup and ordinal rank remain separate proof obligations.

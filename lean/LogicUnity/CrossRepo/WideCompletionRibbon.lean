@@ -64,7 +64,7 @@ theorem ribbon_copy {f : ℕ → ℕ} {w : List ℕ} {p p' c c' : ℕ}
   · have h:=head_map f w zero one two keep
     simp only [oddRow,mapRow,List.map_append,List.map_cons,List.map_nil,h,parent,ranges_map _ _ _ _ affine]
 
-private theorem getD_odd_hi (w : List ℕ) (p c : ℕ) :
+theorem getD_odd_hi (w : List ℕ) (p c : ℕ) :
     (oddRow w p c).1.getD (oddRow w p c).2 0 = p := by
   unfold oddRow
   have lh : (head w).length=w.length+3 := by simp [head]
@@ -74,7 +74,7 @@ private theorem getD_odd_hi (w : List ℕ) (p c : ℕ) :
 
 def low (w : List ℕ) : ℕ := w.getLastD 2
 
-private theorem getD_odd_lo (w : List ℕ) (p c : ℕ) :
+theorem getD_odd_lo (w : List ℕ) (p c : ℕ) :
     (oddRow w p c).1.getD ((oddRow w p c).2-1) 0 = low w := by
   cases w using List.reverseRecOn with
   | nil => rfl
