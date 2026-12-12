@@ -1176,3 +1176,8 @@ is added.
 presentation: on the ranked domain, compress each call
 to its first actual successor, then take the ordinary
 transfinite height of that relation.
+
+[A-R356](notes/A-R356.md) proves the exact reread rule for
+the older head ribbon, given its literal bounded slice
+and preserved completion witnesses. That read starts
+one address earlier than the bottom copy.
