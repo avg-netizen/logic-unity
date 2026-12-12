@@ -94,6 +94,137 @@ private theorem gain_repeated {U B C : Pat} {h : ℕ} {δ β α : O}
     rfl
   exact ⟨η, hη, step hQT hT hTRows hη (by rwa [hlen])⟩
 
+/-- A child of an ordinary root gains at least omega above
+any ranked bounded stable prefix containing that root.
+Each expanded block adds a new literal successor root. -/
+theorem gain_over_ordinary_root {U D : Pat} {a : ℕ} {β α : O}
+    (basePre : base<+:U) (atRoot : U.length+1=a) :
+    let Q := U++([nodeRow 0 a]++D)
+    LocallyStable Q → BlockRowsBounded Q → HasRankRaw Q β →
+    HasRankRaw (Q++[nodeRow a (Q.length+1)]) α → β+ω≤α := by
+  intro Q loc bd ranked child
+  have ab : 2≤U.length := basePre.length_le
+  have a3 : 3≤a := by omega
+  have gain := gain_repeated (U:=U) (B:=[nodeRow 0 a]++D) (C:=[nodeRow 0 a])
+    (δ:=1) basePre atRoot (by simp) (List.prefix_append ..) loc bd ranked child
+  simp only [one_mul] at gain
+  apply gain
+  intro T η γ ht _ _ hη hγ
+  have old : U<+:T := (List.prefix_append ..).trans ht
+  have hb : base<+:T := basePre.trans old
+  have address : a+(T.length-U.length)=T.length+1 := by have := old.length_le; omega
+  have shifted : mapRow (sh a (T.length-U.length)) (nodeRow 0 a)=
+      nodeRow 0 (T.length+1) := by
+    simp [nodeRow,mapRow,sh,show 0<a by omega,show 1<a by omega,show 2<a by omega]
+    constructor <;> omega
+  simp only [List.map_singleton,shifted] at hγ
+  have kind : Raw.case (T++[nodeRow 0 (T.length+1)])=.successor := by
+    obtain ⟨R,e⟩ := hb
+    rw [←e,case_node]
+    rfl
+  have H : HasRankRaw (T++[nodeRow 0 (T.length+1)]) (η+1) :=
+    .succ kind (by simpa using hη)
+  exact (hasRankRaw_unique H hγ).le
+
+/-- A rooted block remembers k ordinary children of its own
+root. Other rows may intervene, and need only have stable
+completion and bounded addresses. -/
+inductive OwnerChildren (a : ℕ) : ℕ → Pat → Prop
+  | root (D : Pat) : OwnerChildren a 0 ([nodeRow 0 a]++D)
+  | child {k : ℕ} {B : Pat} (h : OwnerChildren a k B) (D : Pat) :
+      OwnerChildren a (k+1) (B++[nodeRow a (a+B.length)]++D)
+
+theorem owner_root_shift (a d : ℕ) (h : 3≤a) :
+    mapRow (sh a d) (nodeRow 0 a)=nodeRow 0 (a+d) := by
+  simp [mapRow,nodeRow,sh,show 0<a by omega,show 1<a by omega,show 2<a by omega]
+  omega
+
+theorem owner_child_shift (a j d : ℕ) (h : 3≤a) (le : a≤j) :
+    mapRow (sh a d) (nodeRow a j)=nodeRow (a+d) (j+d) := by
+  simp [mapRow,nodeRow,sh,show a≠0 by omega,
+    show 0<a by omega,show 1<a by omega,show 2<a by omega,
+    not_lt.mpr le,show ¬j+1<a by omega]
+  omega
+
+theorem OwnerChildren.shift {a k : ℕ} {B : Pat} (h : OwnerChildren a k B) (a3 : 3≤a)
+    (d : ℕ) : OwnerChildren (a+d) k (B.map (mapRow (sh a d))) := by
+  induction h with
+  | root D =>
+    simp only [List.map_append,List.map_singleton,owner_root_shift _ _ a3]
+    exact .root _
+  | @child k B child D ih =>
+    simp only [List.map_append,List.map_singleton,owner_child_shift _ _ _ a3 (by omega : a≤a+B.length)]
+    rw [show a+B.length+d=a+d+(B.map (mapRow (sh a d))).length by simp; omega]
+    exact .child ih _
+
+/-- Every remembered child adds an exponent level. This is a
+lower bound for an existing raw rank, not a rank existence theorem. -/
+theorem gain_owner_children (k : ℕ) {U B : Pat} {a : ℕ} {β α : O}
+    (chain : OwnerChildren a k B) (basePre : base<+:U) (atRoot : U.length+1=a)
+    (loc : LocallyStable (U++B)) (bd : BlockRowsBounded (U++B))
+    (before : HasRankRaw (U++B) β)
+    (rank : HasRankRaw ((U++B)++[nodeRow a ((U++B).length+1)]) α) :
+    β+ω^(k+1:ℕ)≤α := by
+  induction k generalizing U B a β α with
+  | zero =>
+    cases chain with
+    | root D =>
+      simpa using gain_over_ordinary_root basePre atRoot loc bd before rank
+  | succ k ih =>
+    cases chain with
+    | @child _ D old tail =>
+      let C := D++[nodeRow a (a+D.length)]
+      have a3 : 3≤a := by have H : 2≤U.length := basePre.length_le; omega
+      have dp : U++D<+:U++C++tail := by
+        refine ⟨[nodeRow a (a+D.length)]++tail,?_⟩
+        simp [C,List.append_assoc]
+      change LocallyStable (U++(C++tail)) at loc
+      have dp' : U++D<+:U++(C++tail) := by simpa only [List.append_assoc] using dp
+      have dBound := blockRowsBounded_prefix bd dp'
+      have dLocal := locally_prefix loc dp' (blockRowsBounded_addresses dBound)
+      have amp := gain_repeated (C:=C) (δ:=ω^(k+1:ℕ)) basePre atRoot
+        (by simp [C]) (List.prefix_append ..) loc bd before rank
+      rw [pow_succ]
+      apply amp
+      intro T η γ pT locT boundT hη hγ
+      have uT : U<+:T := (List.prefix_append ..).trans pT
+      have tbase := basePre.trans uT
+      have tmin : 2≤T.length := tbase.length_le
+      let d := T.length-U.length
+      let f := mapRow (sh a d)
+      let V := T++D.map f
+      have ad : a+d=T.length+1 := by have := uT.length_le; omega
+      have vbase := tbase.trans (List.prefix_append T (D.map f))
+      have vmin : 2≤V.length := vbase.length_le
+      have vloc : LocallyStable V := by
+        obtain ⟨S,e⟩ := uT
+        have shift : d=S.length := by simp [d,←e]
+        change LocallyStable (T++D.map f)
+        have res := certify_shift_append atRoot (e.symm ▸ locT) dLocal
+        rw [e,←shift] at res
+        exact res
+      have vbd : BlockRowsBounded V := by
+        obtain ⟨S,e⟩ := uT
+        have shift : d=S.length := by simp [d,←e]
+        change BlockRowsBounded (T++D.map f)
+        have res := blockRowsBounded_shift_append atRoot (e.symm ▸ boundT) dBound
+        rw [e,←shift] at res
+        exact res
+      have endEq : T++C.map f=V++[nodeRow (a+d) (V.length+1)] := by
+        have len : a+D.length+d=V.length+1 := by simp [V]; omega
+        dsimp only [C]
+        rw [List.map_append,List.map_singleton]
+        change (T++(D.map f++[mapRow (sh a d) (nodeRow a (a+D.length))]))=_
+        rw [owner_child_shift _ _ _ a3 (by omega),len,←List.append_assoc]
+      change HasRankRaw (T++C.map f) γ at hγ
+      rw [endEq] at hγ
+      obtain ⟨ν,_,rν⟩ := rank_prefix (stable_of_local vloc) vmin hγ (List.prefix_append ..)
+      obtain ⟨ρ,hρ,rρ⟩ := rank_prefix (stable_of_local locT) tmin rν (List.prefix_append ..)
+      have eta : η≤ν := (hasRankRaw_unique hη rρ).symm ▸ hρ
+      have shifted := old.shift a3 d
+      have child := ih shifted tbase ad.symm vloc vbd rν hγ
+      exact (add_le_add eta le_rfl).trans child
+
 /-- The limit node over the first row of the gadget gains `Ξ · ω`. -/
 theorem gain_node_first {R tail : Pat} {a : ℕ} {β α : O}
     (ha : (base ++ R).length + 1 = a) :

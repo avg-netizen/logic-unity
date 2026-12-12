@@ -901,3 +901,9 @@ archive recursion. The ranks of those next limits remain open.
 and an executable family of next limits. The seed's rank
 exists exactly when those limits all have ranks, with the
 same ordinal supremum as in the original raw definition.
+
+[A-R304](notes/A-R304.md) gives a checked ordinal lower bound
+for the wider seed: any existing rank is at least ω^ω.
+Each remembered literal child of an ordinary root increases
+the power of ω forced by block repetition. Rank existence
+and identification with L(1) are still open.
