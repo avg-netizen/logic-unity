@@ -78,14 +78,19 @@ theorem later_map_commute {a i d h : ℕ} (cut : a ≤ i+1) :
   intro x _
   exact later_commute cut x
 
-theorem replica_source {U B X : Pat} (keep : U <+: X) {j : ℕ} (fit : j < B.length) :
+theorem replica_source {U B X : Pat} {j : ℕ} (fit : j < B.length) :
     let f := sh (U.length+1) (X.length-U.length)
     (X++B.map (mapRow f))[X.length+j]'(by simp; omega)=mapRow f B[j] := by
   intro f
   simp only [List.getElem_append_right (by omega : X.length ≤ X.length+j),List.getElem_map,Nat.add_sub_cancel_left]
 
-theorem replica_step {U B X : Pat} (v : Valid (U++B)) (keep : U <+: X)
-    {j : ℕ} (fit : j < B.length) (awake : suitable B[j].1=true) :
+theorem affine_completion {U B X : Pat} (length_le : U.length≤X.length)
+    {j : ℕ} (fit : j < B.length)
+    (transport :
+      let f := sh (U.length+1) (X.length-U.length)
+      let r := B[j]
+      (inserted (U++B) (gapLo r) (gapHi r)).map f=
+        inserted (X++B.map (mapRow f)) (gapLo (mapRow f r)) (gapHi (mapRow f r))) :
     let d := X.length-U.length
     let f := sh (U.length+1) d
     let B' := (fullcomp (U++B) (U.length+j+1)).drop U.length
@@ -100,18 +105,12 @@ theorem replica_step {U B X : Pat} (v : Valid (U++B)) (keep : U <+: X)
   have kx : k < Q.length := by simp [Q,k]; omega
   have orig : P[i]=r := by
     simp only [P,i,List.getElem_append_right (by omega : U.length ≤ U.length+j),Nat.add_sub_cancel_left,r]
-  have copy : Q[k]=mapRow f r := replica_source keep fit
-  have t : i+d=k := by dsimp [i,d,k]; have := keep.length_le; omega
+  have copy : Q[k]=mapRow f r := replica_source fit
+  have t : i+d=k := by dsimp [i,d,k]; omega
   have d0 : f 0=0 := by simp [f,sh]
   let T := inserted P (gapLo r) (gapHi r)
   let T' := inserted Q (gapLo (mapRow f r)) (gapHi (mapRow f r))
-  have e : T.map f=T' := by
-    have g := (gap_bounds (v.rows i ix) (by rwa [orig])).2.1
-    rw [orig] at g
-    have h : gapHi r≤P.length := by omega
-    have x := copied_insertions v keep (l:=gapLo r) h
-    change T.map f=inserted Q (f (gapLo r)) (f (gapHi r)) at x
-    simpa only [T',gapLo,gapHi,mapRow,mapped_getD _ _ d0] using x
+  have e : T.map f=T' := transport
   have cp : fullcomp P (i+1)=comp P (i+1) T := by
     unfold fullcomp
     rw [Nat.add_sub_cancel,List.getElem?_eq_getElem ix,orig]
@@ -154,5 +153,23 @@ theorem replica_step {U B X : Pat} (v : Valid (U++B)) (keep : U <+: X)
       by simp only [List.append_assoc],List.drop_left]
     simp only [List.map_append,List.append_assoc]
     rfl
+
+theorem replica_step {U B X : Pat} (v : Valid (U++B)) (keep : U <+: X)
+    {j : ℕ} (fit : j < B.length) (awake : suitable B[j].1=true) :
+    let d := X.length-U.length
+    let f := sh (U.length+1) d
+    let B' := (fullcomp (U++B) (U.length+j+1)).drop U.length
+    fullcomp (X++B.map (mapRow f)) (X.length+j+1)=X++B'.map (mapRow f) := by
+  apply affine_completion keep.length_le fit
+  intro f r
+  have inP : U.length+j<(U++B).length := by simp; omega
+  have orig : (U++B)[U.length+j]=r := by
+    simp only [List.getElem_append_right (by omega : U.length≤U.length+j),Nat.add_sub_cancel_left,r]
+  have g := (gap_bounds (v.rows _ inP) (by rwa [orig])).2.1
+  rw [orig] at g
+  have h : gapHi r≤(U++B).length := by omega
+  have z := copied_insertions v keep (l:=gapLo r) h
+  have f0 : f 0=0 := by simp [f,sh]
+  simpa only [gapLo,gapHi,mapRow,mapped_getD _ _ f0] using z
 
 end LogicUnity.CrossRepo.RawReplicaCompletion

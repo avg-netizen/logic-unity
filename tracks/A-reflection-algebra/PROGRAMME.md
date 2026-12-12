@@ -1540,3 +1540,8 @@ ranks. An E move commutes with finite completion, using
 a reverse sweep through copies of a changed internal row.
 The remaining infinite-path obstruction can be sought
 entirely in the complete component.
+
+[A-R669–673](notes/A-R673.md) proves that completion is
+confluent on valid tapes. Its unique complete form
+commutes literally with the same E index. This is not
+a comparison of ordinal rank values.

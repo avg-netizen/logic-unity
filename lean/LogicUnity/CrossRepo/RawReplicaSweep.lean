@@ -155,7 +155,7 @@ theorem normalize_replicas {U B : Pat} (vu : Valid U) (v : Valid (U++B)) {j : â„
       have sy : s< Y.length := by dsimp [s]; omega
       have act : Y[s]=mapRow f r := by
         have dd : X.length-U.length=d := by omega
-        simpa only [Y,s,a,r,f,dd] using replica_source UX fit
+        simpa only [Y,s,a,r,f,dd] using replica_source (U:=U) (X:=X) fit
       have awakeY : suitable Y[s].1=true := by rw [act]; simpa [mapRow,suitable] using awake
       have stepFit : s<(mid (p+1) q).length := sy.trans_le pre.length_le
       have stepAwake : suitable (mid (p+1) q)[s].1=true := by
