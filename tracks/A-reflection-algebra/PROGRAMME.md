@@ -998,3 +998,8 @@ critical-point set. Lean checks exhaustion and the separation.
 instantiates the X countdown, including the old copied window
 and its local completions. The new executable endpoints are
 ordinary limits with no active X left.
+
+[A-R322](notes/A-R322.md) checks the common executable
+Kleene–Brouwer order of literal call addresses. If all basic
+patterns rank, the order is well-founded and strictly bounds
+every numeric raw rank. It is not an exact rank comparison.
