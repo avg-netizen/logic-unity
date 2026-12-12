@@ -1106,3 +1106,8 @@ at a terminal warm packet's own child address: replace
 count d+1 by a dyadic word of count d. This strictly
 decreases the sum of omega powers even as width grows.
 The remaining cases include warm popping and the bare core.
+
+[A-R341](notes/A-R341.md) extracts the entire literal
+native archive as a decreasing word of child counts.
+The exact word before the last warm packet is D;
+none of the earlier sibling choices are discarded.

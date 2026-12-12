@@ -61,3 +61,4 @@ import LogicUnity.CrossRepo.WideWindowX
 import LogicUnity.CrossRepo.WideFourthEndpoints
 import LogicUnity.CrossRepo.WideArchiveTailKind
 import LogicUnity.CrossRepo.WidePacketWord
+import LogicUnity.CrossRepo.WideArchiveWord
