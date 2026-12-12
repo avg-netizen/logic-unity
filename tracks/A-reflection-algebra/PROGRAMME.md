@@ -1551,3 +1551,9 @@ counterexample must use M infinitely often or return to
 strictly earlier cuts infinitely often on an M-free tail.
 Two consecutive limit openings cannot point into another
 replica; staying in the same replica strictly shrinks width.
+
+[A-R680–686](notes/A-R686.md) separates general I-1 into
+rank existence for pure node charts with unrestricted
+backward links, and exclusion of complete paths with
+infinitely many M calls. Every M-free move is preserved
+by literal projection to the pure node calculus.
