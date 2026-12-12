@@ -9,7 +9,7 @@ open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareRibbon WideWarmRibbon WideWarmRun
 open LogicUnity.CrossRepo.WidePackedChildStep WidePackedX WidePackedWord WideRenewedBottom
-open LogicUnity.CrossRepo.WideNormalizationTrace
+open LogicUnity.CrossRepo.WideNormalizationTrace WideHeadHistory
 
 structure HeadExit (P : Pat) where
   earlier : Pat
@@ -28,6 +28,8 @@ structure HeadExit (P : Pat) where
   beforeSite : anchor<site
   atSite : swept.length+1=site
   stable : Stable swept
+  depth : ℕ
+  history : History swept u v depth
   shape : P=swept++evens [u,v,v+1] [v+2,parent] anchor site
 
 def HeadExit.read {P : Pat} (H : HeadExit P) : Pat :=
@@ -62,6 +64,8 @@ def from_warm {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} (S : Opened V)
   beforeSite := T.packing.history.addresses.2
   atSite := T.sweptAt
   stable := T.stableSwept
+  depth := d
+  history := by rw [hu,hv]; exact S.packed.history.extend pre
   shape := T.ribbon
 
 end LogicUnity.CrossRepo.WideBareExit

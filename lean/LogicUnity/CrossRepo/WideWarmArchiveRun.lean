@@ -13,11 +13,16 @@ open LogicUnity.CrossRepo.WideBareExit WideBareRibbon WideLastWarmClone WideLast
 open LogicUnity.CrossRepo.WidePackedWord WidePackedX WidePackedChildStep WideXDrain
 open LogicUnity.CrossRepo.WideBareBandBuild WideMixedLimit
 
-inductive WarmRun (u v k d : ℕ) : Pat → ℕ → ℕ → Type
+inductive WarmStack (u v k d : ℕ) : Pat → ℕ → ℕ → Bool → Type
   | collar {P : Pat} {p : ℕ} (B : Band P u v p) (A : EndX P u v p k d)
-      (single : A.packing.word=[0]) : WarmRun u v k d P p 0
-  | snoc {P : Pat} {p n : ℕ} (T : WarmTail P u v p k d)
-      (rest : WarmRun u v k d T.prefixRows T.owner n) : WarmRun u v k d P p (n+1)
+      (single : A.packing.word=[0]) : WarmStack u v k d P p 0 true
+  | seed {P : Pat} {p : ℕ} (B : Band P u v p) (single : B.rows.length=1) :
+      WarmStack u v k d P p 0 false
+  | snoc {P : Pat} {p n : ℕ} {hasX : Bool} (T : WarmTail P u v p k d)
+      (rest : WarmStack u v k d T.prefixRows T.owner n hasX) : WarmStack u v k d P p (n+1) hasX
+
+abbrev WarmRun (u v k d : ℕ) (P : Pat) (p n : ℕ) := WarmStack u v k d P p n true
+abbrev SeedRun (u v k d : ℕ) (P : Pat) (p n : ℕ) := WarmStack u v k d P p n false
 
 def WarmRun.last {u v k d : ℕ} {P : Pat} {p n : ℕ} :
     WarmRun u v k d P p (n+1) → WarmTail P u v p k d
@@ -60,12 +65,19 @@ def nthClone {Q : Pat} {k d : ℕ} (V : ColdWord Q k d) (B : Band V.older V.u V.
     (mapRow (sh V.owner (a-V.owner))))=_
   rw [xRows,List.append_nil,show a-V.owner=F.layout.width*q by simp [a]]
 
+def cloneStack {Q : Pat} {k d : ℕ} {hasX : Bool}
+    (V : ColdWord Q k d) (B : Band V.older V.u V.v V.owner) (word : V.packed.word=[0])
+    (root : WarmStack V.u V.v k d V.older V.owner 0 hasX) :
+    ∀ q : ℕ, WarmStack V.u V.v k d (V.older++(ColdWord.frame V).layout.blocks V.owner q)
+      (V.owner+(ColdWord.frame V).layout.width*q) q hasX
+  | 0 => by simpa [Layout.blocks] using root
+  | q+1 => .snoc (nthClone V B word q) (cloneStack V B word root q)
+
 def cloneRun {Q : Pat} {k d : ℕ} (V : ColdWord Q k d) (B : Band V.older V.u V.v V.owner)
     (X : EndX V.older V.u V.v V.owner k d) (wX : X.packing.word=[0]) (word : V.packed.word=[0]) :
     ∀ q : ℕ, WarmRun V.u V.v k d (V.older++(ColdWord.frame V).layout.blocks V.owner q)
-      (V.owner+(ColdWord.frame V).layout.width*q) q
-  | 0 => by simpa [Layout.blocks] using WarmRun.collar B X wX
-  | q+1 => .snoc (nthClone V B word q) (cloneRun V B X wX word q)
+      (V.owner+(ColdWord.frame V).layout.width*q) q :=
+  cloneStack V B word (.collar B X wX)
 
 theorem outer_archive_run {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} {S : Opened V}
     (m : ℕ) (B : Band V.older V.u V.v V.owner) (X : EndX V.older V.u V.v V.owner k d)
@@ -78,6 +90,18 @@ theorem outer_archive_run {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} {S : Opened
   refine ⟨n,hn.symm,?_⟩
   rw [shape,endAt,hn]
   exact ⟨cloneRun V B X (oldWord.trans word) word (n+1)⟩
+
+theorem outer_seed_run {Q : Pat} {k d : ℕ} {V : ColdWord Q k d} {S : Opened V}
+    (m : ℕ) (B : Band V.older V.u V.v V.owner) (one : B.rows.length=1)
+    (word : V.packed.word=[0])
+    (shape : S.older=V.older++(ColdWord.frame V).layout.blocks V.owner (2^(m+1)-1))
+    (endAt : S.owner=V.owner+(ColdWord.frame V).layout.width*(2^(m+1)-1)) :
+    ∃ n : ℕ, n+1=2^(m+1)-1 ∧ Nonempty (SeedRun V.u V.v k d S.older S.owner (n+1)) := by
+  have h : 1<2^(m+1) := by rw [pow_succ]; have := Nat.two_pow_pos m; omega
+  obtain ⟨n,hn⟩ := Nat.exists_eq_succ_of_ne_zero (show 2^(m+1)-1≠0 by omega)
+  refine ⟨n,hn.symm,?_⟩
+  rw [shape,endAt,hn]
+  exact ⟨cloneStack V B word (.seed B one) (n+1)⟩
 
 end LogicUnity.CrossRepo.WideWarmArchiveRun
 

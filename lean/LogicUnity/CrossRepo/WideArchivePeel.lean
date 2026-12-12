@@ -13,10 +13,10 @@ open LogicUnity.CrossRepo.WideLastWarmClone WideLastXArchive WideArchiveTranspor
 open LogicUnity.CrossRepo.WideWarmExit WideNormalizationTrace WideBareX WideRenewedBottom
 open LogicUnity.CrossRepo.WideRereadCollar WideXDrain
 
-theorem peel {P : Pat} {k r d n : ℕ} (H : HeadExit P) (even : k=2*r)
+theorem peel {P : Pat} {k r d n : ℕ} {hasX : Bool} (H : HeadExit P) (even : k=2*r)
     (O : Origin H.band) (T : WarmTail H.earlier H.u H.v H.parent k d)
-    (rest : WarmRun H.u H.v k d T.prefixRows T.owner n) :
-    ∃ (Q : Pat) (G : HeadExit Q),Nonempty (Origin G.band) ∧ Nonempty (WarmRun G.u G.v k (d+1) G.earlier G.parent n) ∧
+    (rest : WarmStack H.u H.v k d T.prefixRows T.owner n hasX) :
+    ∃ (Q : Pat) (G : HeadExit Q),Nonempty (Origin G.band) ∧ Nonempty (WarmStack G.u G.v k (d+1) G.earlier G.parent n hasX) ∧
       G.band.rows.length+T.window.length=H.band.rows.length ∧
       (∀ α : Ordinal.{0},HasRankRaw P α ↔ HasRankRaw Q α) := by
   let F : WarmHeadExit P k := ⟨H,d,T⟩
@@ -26,7 +26,7 @@ theorem peel {P : Pat} {k r d n : ℕ} (H : HeadExit P) (even : k=2*r)
   have pre0 : T.prefixRows<+:H.earlier := ⟨T.window,T.split.symm⟩
   have pre1 := pre0.trans H.retained
   have moved := copyRun H T.band pre1 (T.before.trans H.beforeAnchor) rest
-  change Nonempty (WarmRun H.anchor H.site k (d+1) R.prefixRows R.owner n) at moved
+  change Nonempty (WarmStack H.anchor H.site k (d+1) R.prefixRows R.owner n hasX) at moved
   obtain ⟨C,J,h,b,_,none,_,run,_,hu,hv,hp,retains⟩ :=
     WidePackedWarmStep.Opened.warm_step S [] r even one
   let G := from_warm S J R.band hu hv hp retains
@@ -43,7 +43,7 @@ theorem peel {P : Pat} {k r d n : ℕ} (H : HeadExit P) (even : k=2*r)
       exact ⟨R.band,⟨newO⟩⟩
     obtain ⟨B,⟨link⟩⟩ := old
     exact ⟨link.extend G.band (show R.prefixRows<+:R.prefixRows from ⟨[],by simp⟩)⟩
-  · change Nonempty (WarmRun C.u C.v k (d+1) R.prefixRows C.parent n)
+  · change Nonempty (WarmStack C.u C.v k (d+1) R.prefixRows C.parent n hasX)
     rw [hu,hv,hp]
     exact moved
   · rw [length]
@@ -89,6 +89,32 @@ theorem peel_to_collar {k r : ℕ} (even : k=2*r) :
         Eq.mp (congrArg (EndX J.earlier J.u J.v J.parent k) rel) X
       have word : typed.packing.word=[0] := (castEndX_word X rel).trans one
       refine ⟨Z,J,typed,link,word,?_,fun a=>(rank a).trans (tail a)⟩
+      rw [face T] at len
+      rw [Nat.mul_succ]
+      omega
+
+theorem peel_to_seed {k r : ℕ} (even : k=2*r) :
+    ∀ (n : ℕ) {P : Pat} (H : HeadExit P) {d : ℕ},
+      Origin H.band → SeedRun H.u H.v k d H.earlier H.parent n →
+    ∃ (Q : Pat) (G : HeadExit Q), ∃ L : WideRibbonSeedLink.SeedLink G,
+      G.band.rows.length+(3*k+7)*n=H.band.rows.length ∧
+      (∀ α : Ordinal.{0},HasRankRaw P α ↔ HasRankRaw L.reread α) := by
+  intro n
+  induction n with
+  | zero =>
+    intro P H d O A
+    cases A with
+    | seed B one =>
+      have e := (split_payload (W:=[]) B H.band (by simp)).2
+      have h : H.band.rows.length=1 := by simpa only [e,List.append_nil] using one
+      exact ⟨P,H,O.toLink h,by simp,fun _=>(O.toLink h).rank_iff⟩
+  | succ n ih =>
+    intro P H d O A
+    cases A with
+    | snoc T rest =>
+      obtain ⟨Q,G,⟨O'⟩,⟨U⟩,len,rank⟩ := peel H even O T rest
+      obtain ⟨Z,J,L,sl,tail⟩ := ih G O' U
+      refine ⟨Z,J,L,?_,fun a=>(rank a).trans (tail a)⟩
       rw [face T] at len
       rw [Nat.mul_succ]
       omega

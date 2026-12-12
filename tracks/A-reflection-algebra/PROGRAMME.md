@@ -1251,3 +1251,18 @@ a reopened warm owner. [A-R377](notes/A-R377.md)
 preserves that source through all actual packet
 states. [A-R378](notes/A-R378.md) retains its
 origin at the final cold singleton targets.
+
+[A-R379](notes/A-R379.md) strips every warm run
+over a seed-only band and gives the exact cold
+singleton supremum over its earlier linked reads.
+
+[A-R380](notes/A-R380.md) wakes an arbitrary earlier
+packed word using the actual target head history.
+[A-R381](notes/A-R381.md) gives the exact linked
+packet-rank reduction without singleton provenance.
+
+[A-R382](notes/A-R382.md) types every archived copy.
+[A-R383](notes/A-R383.md) records those copies and
+their actual older seed pointers in a descending
+tape. [A-R384](notes/A-R384.md) constructs the full
+tape for the earlier actual cold branches.

@@ -90,3 +90,6 @@ import LogicUnity.CrossRepo.WideBandOrigin
 import LogicUnity.CrossRepo.WideCarriedBand
 import LogicUnity.CrossRepo.WideArchiveBudget
 import LogicUnity.CrossRepo.WideReturnedOrigin
+import LogicUnity.CrossRepo.WideSeedOnlyCold
+import LogicUnity.CrossRepo.WideBandedPacket
+import LogicUnity.CrossRepo.WideCarriedStore

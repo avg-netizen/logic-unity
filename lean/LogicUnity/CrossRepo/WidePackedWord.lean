@@ -52,15 +52,13 @@ def Packed.shift {P Q W : Pat} {u v p k depth : ℕ} (K : Packed P W u v p k dep
         K.history.addresses.1 K.head.p K.head.q k K.head.ordered K.head.older
         (by have := K.before; omega) (by have := K.before; omega) K.word
 
-def Packed.rehead {P Q W : Pat} {u v p k depth u' v' p' : ℕ} {f : ℕ→ℕ}
+def Packed.remap {P Q W : Pat} {u v p k depth u' v' p' depth' : ℕ} {f : ℕ→ℕ}
     (K : Packed P W u v p k depth) (pq : P<+:Q) (M : HeadMap f u v p u' v' p')
-    (newer : v+2<u') (order : u'<v') (gap : v'+2<p')
-    (pair : (⟨v',[WideWarmExit.firstRow u v u' v',WideWarmExit.lastRow u v u' v']⟩ :
-      WideArchive.Slice).Present Q) : Packed Q (W.map (mapRow f)) u' v' p' k (depth+1) where
-  history := .shifted (K.history.extend pq) newer order pair
+    (newer : u<u') (gap : v'+2<p') (H : History Q u' v' depth') :
+    Packed Q (W.map (mapRow f)) u' v' p' k depth' where
+  history := H
   before := gap
-  head := ⟨K.head.p,K.head.q,K.head.ordered,
-    K.head.older.trans (by have := K.history.addresses.2; omega),K.head.read.extend pq⟩
+  head := ⟨K.head.p,K.head.q,K.head.ordered,K.head.older.trans newer,K.head.read.extend pq⟩
   word := K.word
   ordered := K.ordered
   shape := by
@@ -70,6 +68,14 @@ def Packed.rehead {P Q W : Pat} {u v p k depth u' v' p' : ℕ} {f : ℕ→ℕ}
             (mapRow f) := congrArg (List.map (mapRow f)) K.shape
       _ = _ := M.core_and_rows K.history.addresses.1 K.head.p K.head.q k K.head.ordered
         K.head.older (by have := K.before; omega) (by omega) K.word
+
+def Packed.rehead {P Q W : Pat} {u v p k depth u' v' p' : ℕ} {f : ℕ→ℕ}
+    (K : Packed P W u v p k depth) (pq : P<+:Q) (M : HeadMap f u v p u' v' p')
+    (newer : v+2<u') (order : u'<v') (gap : v'+2<p')
+    (pair : (⟨v',[WideWarmExit.firstRow u v u' v',WideWarmExit.lastRow u v u' v']⟩ :
+      WideArchive.Slice).Present Q) : Packed Q (W.map (mapRow f)) u' v' p' k (depth+1) :=
+  K.remap pq M (by have := K.history.addresses.2; omega) gap
+    (.shifted (K.history.extend pq) newer order pair)
 
 theorem Packed.castDepth_word {P W : Pat} {u v p k depth depth' : ℕ}
     (K : Packed P W u v p k depth) (e : depth=depth') :

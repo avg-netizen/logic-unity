@@ -9,7 +9,7 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareExit WideBareRibbon WideWarmReread WideRibbonPrefix
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmExit WideHeadCompletion
 open LogicUnity.CrossRepo.WideLastWarmClone WideLastXArchive WideWarmArchiveRun
-open LogicUnity.CrossRepo.WideRereadCollar WideXDrain
+open LogicUnity.CrossRepo.WideRereadCollar WideXDrain WideBandOrigin
 
 def smallerHead {P U : Pat} (H : HeadExit P) {p : ℕ} (B : Band U H.u H.v p)
     (pre : U<+:H.swept) (low : H.v+2<p) (hi : p<H.anchor) :
@@ -30,6 +30,8 @@ def smallerHead {P U : Pat} (H : HeadExit P) {p : ℕ} (B : Band U H.u H.v p)
   beforeSite := H.beforeSite
   atSite := H.atSite
   stable := H.stable
+  depth := H.depth
+  history := H.history
   shape := rfl
 
 theorem smaller_eq_copy {P U : Pat} (H : HeadExit P) {p : ℕ} (B : Band U H.u H.v p)
@@ -87,14 +89,23 @@ theorem copyEndX {P U : Pat} (H : HeadExit P) {p k d : ℕ} (B : Band U H.u H.v 
   exact ⟨⟨A.s,A.t,old,G,q,W.packing,W.band,shape⟩,W.first⟩
 
 theorem copyRun {P : Pat} (H : HeadExit P) {k d : ℕ} :
-    ∀ {U p n} (B : Band U H.u H.v p) (pre : U<+:H.swept) (hi : p<H.anchor),
-      WarmRun H.u H.v k d U p n →
-        Nonempty (WarmRun H.anchor H.site k (d+1) (copyBand H B) (translatedOwner H p) n) := by
-  intro U p n B pre hi R
+    ∀ {U p n hasX} (B : Band U H.u H.v p) (pre : U<+:H.swept) (hi : p<H.anchor),
+      WarmStack H.u H.v k d U p n hasX →
+        Nonempty (WarmStack H.anchor H.site k (d+1) (copyBand H B) (translatedOwner H p) n hasX) := by
+  intro U p n hasX B pre hi R
   induction R with
   | collar _ A single =>
     obtain ⟨X,e⟩ := copyEndX H B pre hi A
     exact ⟨.collar (copy_cert H B (A.packing.before.trans A.earlierOwner) hi) X (e.trans single)⟩
+  | @seed U p D single =>
+    have row : D.rows=B.rows := by simpa using (split_payload (W:=[]) B D (by simp)).2
+    have lo : H.v+2<p := by have h := D.endAt; omega
+    let copied := copy_cert H B lo hi
+    have shape : copyBand H B=HeadExit.fixedPrefix H++B.rows.map
+        (mapRow (ribbonMap H.u H.v H.parent H.anchor H.site)) := rfl
+    have size := (payload_of_shape copied (fixed_at H) shape).2
+    refine ⟨.seed copied ?_⟩
+    rw [size,List.length_map,←row,single]
   | snoc T rest ih =>
     have pre' : T.prefixRows<+:H.swept := (show T.prefixRows<+:_ from ⟨T.window,T.split.symm⟩).trans pre
     obtain ⟨tail⟩ := ih T.band pre' (T.before.trans hi)
