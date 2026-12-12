@@ -811,3 +811,10 @@ normal tree. One ordinal seed of a transfinite normal
 iteration still has a finite bound. Gitik's countable family
 passes this finite obstruction but does not yet supply the
 κ-many projections used in the top-arity counterexample.
+
+[A-R289](notes/A-R289.md) extends the 2-generation result to
+dependent normal kernels on different ground measurable
+cardinals. Unequal downward steps can be exchanged by
+completeness, and the sorted tree retains both reconstruction
+invariants. The same finite localization covers the corresponding
+well-founded transfinite iterations.
