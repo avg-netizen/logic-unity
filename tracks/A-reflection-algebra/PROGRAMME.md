@@ -854,3 +854,9 @@ its nonempty completion at every width, and reduces the
 seed’s rank exactly to its branches after the first two
 moves. The observed alternating widths and final cleanup
 formula are kept separate from those Lean results.
+
+[A-R296](notes/A-R296.md) identifies the growing completion
+ribbon and gives an exact hand induction through all 2n
+early moves. Lean checks its general one-completion rule,
+and full-row replay checks the finite controls. The residual
+long ribbon still needs an all-width cleanup and rank analysis.
