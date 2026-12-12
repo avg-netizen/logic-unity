@@ -1111,3 +1111,8 @@ The remaining cases include warm popping and the bare core.
 native archive as a decreasing word of child counts.
 The exact word before the last warm packet is D;
 none of the earlier sibling choices are discarded.
+
+[A-R342](notes/A-R342.md) proves exact rank equivalence
+between an isolated cold core and its older prefix:
+every E child erases all the copies by the genuine
+missing seam. The older prefix is still a rank obligation.

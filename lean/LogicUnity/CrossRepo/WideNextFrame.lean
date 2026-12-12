@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.WideSiblingDrain
+import LogicUnity.CrossRepo.WideCoreDeletion
 
 /-! The actual cleaned branches, not only a schematic paired
 limit, instantiate the sibling-drain grammar. Their retained
@@ -74,7 +75,7 @@ structure CallerShape (F : WideSiblingDrain.Frame 0) (k : ℕ) : Prop where
   shape : ∃ P : Pat, ∃ u v p₁ p₂ : ℕ,
     3<u ∧ u<v ∧ 3<p₁ ∧ p₁<p₂ ∧ p₂<u ∧ P.length+1=v ∧ Stable P ∧
     F.older=P++evenRows [3,p₁,p₂] u v ∧ F.owner=v+4 ∧
-    F.window=caller 3 p₁ p₂ u v F.owner k
+    F.window=caller 3 p₁ p₂ u v F.owner k ∧ WideCoreDeletion.SeamRead P p₁ p₂
 
 /-- A frame of width exactly three times the original word
 count, extracted from the actual normalized terminal. -/
@@ -157,7 +158,8 @@ theorem frame_from_advance (r : ℕ) (h : Ready (Frozen r) (InitialSite r))
     · rw [hA.1 rfl]; exact h
     · exact h.trans (hA.2 rfl)
   refine ⟨⟨J.preRows,J.anchor,J.start,C.start,C.middleSeam,strong,J.before,
-    prior,before,sep,J.start_at,J.stable,?_,beforeLen,rfl⟩⟩
+    prior,before,sep,J.start_at,J.stable,?_,beforeLen,rfl,
+    WideCoreDeletion.seam_in_initial_site C J.preRows parent (h.odd.extend J.retained)⟩⟩
   simp [F,U,currentRows,selectedSpine,empty,parent]
 
 theorem nextLimit_frame (m : ℕ) :

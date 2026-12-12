@@ -8,7 +8,7 @@ namespace LogicUnity.CrossRepo.WideRenewalCarry
 open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideRenewedWarm WideWarmNormalize WideXEndpoints WideXDrain
-open LogicUnity.CrossRepo.WideWarmBottom WideSiblingDrain WideHeadHistory
+open LogicUnity.CrossRepo.WideWarmBottom WideSiblingDrain WideHeadHistory WideCoreDeletion
 open LogicUnity.CrossRepo.WideWarmBottomSource (NamedAt named_shift)
 
 structure Carried {u v n : ℕ} (F : XFrame u v n) where
@@ -23,6 +23,8 @@ structure Carried {u v n : ℕ} (F : XFrame u v n) where
   history : History F.older lowU lowV 1
   before : lowV+2<F.owner
   parent_before : F.owner<site
+  coreHead : CoreHead F.older lowU
+  pre_head : ∃ rest : Pat,preWarm=[core coreHead.p coreHead.q lowU lowV F.owner]++rest
   pre_nonempty : preWarm≠[]
   pre_names : ∀ r∈preWarm,∀ x∈r.1,NamedAt lowU lowV F.owner x ∧ x≤site
   tail_at : site+(3*words+6)=F.start
@@ -76,6 +78,13 @@ def Carried.next {u v n : ℕ} {F : XFrame u v (n+1)} (R : Carried F) (m : ℕ) 
   history := R.history.extend (List.prefix_append ..)
   before := by change R.lowV+2<F.owner+_; have := R.before; omega
   parent_before := Nat.add_lt_add_right R.parent_before _
+  coreHead := R.coreHead.extend (List.prefix_append ..)
+  pre_head := by
+    obtain ⟨S,eq⟩ := R.pre_head
+    refine ⟨S.map (mapRow (sh F.owner (F.shiftBy m))),?_⟩
+    rw [eq,List.map_append,List.map_singleton,core_shift _ _ _ _ _ _
+      R.coreHead.ordered R.coreHead.older R.ordered R.before]
+    rfl
   pre_nonempty := by simp [R.pre_nonempty]
   pre_names := by
     intro r hr x hx
@@ -122,6 +131,8 @@ def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K 
   history := K.renewal_history
   before := K.renewal.before
   parent_before := K.renewal.parent_before
+  coreHead := K.renewal.coreHead
+  pre_head := K.renewal.prefix_head
   pre_nonempty := K.renewal.prefix_nonempty
   pre_names := K.renewal.prefix_names
   tail_at := K.renewal.tail_at

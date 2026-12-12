@@ -8,7 +8,7 @@ namespace LogicUnity.CrossRepo.WideWarmNormalize
 open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmRun WideWarmSweep WideWarmBottom
 open LogicUnity.CrossRepo.WideWarmBottomSource WideWarmExit WideMixedLimit WideNormalizationTrace
-open LogicUnity.CrossRepo.WideWarmLastArchive WideRenewedWarm WideHeadHistory
+open LogicUnity.CrossRepo.WideWarmLastArchive WideRenewedWarm WideHeadHistory WideCoreDeletion
 open LogicUnity.CrossRepo.WideSiblingDrain WideNextFrame WideNextLimit WideCompletionWord
 open LogicUnity.CrossRepo.WideArchive (Slice)
 
@@ -24,6 +24,8 @@ structure RenewalShape {G : Pat} {p c : ℕ} (K : BottomWindow G p c) where
   before : v+2<p
   parent_before : p<site
   low : K.low=v+2
+  coreHead : CoreHead K.older u
+  prefix_head : ∃ rest : Pat,prefixRows=[core coreHead.p coreHead.q u v p]++rest
   prefix_nonempty : prefixRows≠[]
   prefix_names : ∀ r∈prefixRows,∀ x∈r.1,NamedAt u v p x ∧ x≤site
   tail_at : site+(3*words+6)=c
@@ -58,7 +60,7 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
   let r := 2^m-1
   have rr : r+1=2^m := by dsimp [r]; have := Nat.two_pow_pos m; omega
   have k : 2*r=2^(m+1)-2 := by rw [pow_succ]; omega
-  obtain ⟨P,D,u,v,p,q,ar,ulo,uv,_,pq,qu,pv,vl,oldend,_,ready,old,
+  obtain ⟨P,D,u,v,p,q,ar,ulo,uv,_,pq,qu,pv,vl,oldend,_,ready,old,_,_,missing,
     older_warm,sharpTail,sourceTail,W⟩ := actual_last_archived m l x
   let V := D++warm u v ar (2^(m+1)-2)
   have vb : v+3<T.owner := by
@@ -158,6 +160,22 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     · rw [fv1]; omega
     · rw [fv2]; omega
     · rw [fband _ large]; omega
+  have pOld : P<+:T.older := by
+    rw [older]
+    exact (List.prefix_append ..).trans (List.prefix_append ..)
+  have coreLess : q<a := by
+    cases e
+    · rw [begin rfl]; omega
+    · have := late rfl; omega
+  let H : CoreHead K.older a := ⟨p,q,pq,coreLess,missing.extend (pOld.trans (pt.trans olderPrefix))⟩
+  have nativeHead : row3 u v p q=core p q u v (v+3) := by
+    simp [row3,WideCompletionRibbon.evenRow,WideCompletionRibbon.head,core,List.range'_succ]
+  have a0image : f (v+3)=a' := by rw [fband _ le_rfl,ap]; omega
+  have a1image : f (v+3+1)=a'+1 := by rw [fband _ (by omega),ap]; omega
+  have newHead : mapRow f (row3 u v p q)=core p q a c a' := by
+    rw [nativeHead]
+    exact core_rehead f p q u v (v+3) a c a' (fun _ hl=>if_pos hl) ulo pq qu
+      fu fv fv1 fv2 a0image a1image
   let renewal : RenewalShape K := {
     u := a
     v := c
@@ -173,6 +191,8 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     before := by rw [ap]; omega
     parent_before := by rw [ap]; dsimp only [a0]; omega
     low := kl
+    coreHead := H
+    prefix_head := ⟨D.map (mapRow f),by simp only [w0,List.map_append,List.map_singleton,newHead,H]⟩
     prefix_nonempty := by simp [w0]
     prefix_names := named
     tail_at := by

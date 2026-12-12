@@ -126,7 +126,8 @@ theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
     ∃ (P D : Pat) (u v p q a : ℕ),
       3<u ∧ u<v ∧ 3<p ∧ p<q ∧ q<u ∧ P.length+1=v ∧
       v+3<a ∧ a+3*k+6=T.owner ∧ Stable P ∧ Ready v T.older ∧
-      F.older=P++evenRows [3,p,q] u v ∧
+      F.older=P++evenRows [3,p,q] u v ∧ F.owner=v+4 ∧ F.window=warm u v F.owner k ∧
+      WideCoreDeletion.SeamRead P p q ∧
       T.older=F.older++D++warm u v a k ∧
       Tail u v a D ∧ Tail u v T.owner (D++warm u v a k) ∧ T.window=warm u v T.owner k := by
   let F := nextFrame m
@@ -134,7 +135,7 @@ theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
   let T := drain (2^(l+1)) G x
   let k := 2^(m+1)-2
   have info : CallerShape F k := (Classical.choose_spec (nextLimit_frame m)).2.2.2
-  obtain ⟨P,u,v,p,q,u3,uv,p3,pq,qu,pv,st,old,owner,raw⟩ := info.shape
+  obtain ⟨P,u,v,p,q,u3,uv,p3,pq,qu,pv,st,old,owner,raw,missing⟩ := info.shape
   have a0 : v+3<F.owner := by omega
   have win : F.window=warm u v F.owner k := raw.trans (warm_eq_caller _ _ _ _ (by decide) p3 pq)
   have WT : T.window=warm u v T.owner k := by
@@ -158,7 +159,7 @@ theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
   have ready := drain_ready _ G x u v k uv a0 win r0
   have upper : a≤T.owner := by change a+(3*k+6)=T.owner at eo; omega
   have block : Tail u v T.owner (warm u v a k) := eo ▸ warm_tail u v a k uv va
-  exact ⟨P,D,u,v,p,q,a,u3,uv,p3,pq,qu,pv,va,eo,st,ready,old,whole,bounded,
+  exact ⟨P,D,u,v,p,q,a,u3,uv,p3,pq,qu,pv,va,eo,st,ready,old,owner,win,missing,whole,bounded,
     (bounded.increase upper).append block,WT⟩
 
 end LogicUnity.CrossRepo.WideWarmLastArchive
