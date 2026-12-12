@@ -1406,3 +1406,8 @@ The unrestricted raw premise of A-R510 is no longer needed.
 first-row ancestry through a finite capsule descent and reduces
 the seed exactly to reachable older targets. Ordinary ordered
 copy also preserves strict row order; full validity is separate.
+
+[A-R517–523](notes/A-R523.md) proves validity preservation
+and totality of every required literal call. Ordinary
+Kleene–Brouwer well-foundedness now characterizes the
+general raw rank problem without a separate fault condition.
