@@ -108,3 +108,6 @@ import LogicUnity.CrossRepo.WideBareWarmAtom
 import LogicUnity.CrossRepo.RawPaidSplit
 import LogicUnity.CrossRepo.WideBareWarmTileRank
 import LogicUnity.CrossRepo.WideBareWarmHeaders
+import LogicUnity.CrossRepo.WideHeaderLanding
+import LogicUnity.CrossRepo.WideHeaderCompanions
+import LogicUnity.CrossRepo.WideSeedCompanions

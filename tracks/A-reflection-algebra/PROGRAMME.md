@@ -1333,3 +1333,12 @@ header ranks, with no paid step assigned to the sweep.
 [A-R437](notes/A-R437.md) composes the warm countdown with the
 actual seed reduction. The exact ordinal equation now ranges over
 retained headers only; their ranks remain to be proved.
+
+[A-R438–442](notes/A-R442.md) checks the passive header read
+and its separate finite countdown through archived one-block
+tiles. The checked last-block landing reduces rank exactly
+to an older companion, not to zero.
+A-R443 composes the active and passive countdowns in a fresh
+tile's full rank equation.
+A-R444 gives the wide seed's exact rank equation over the
+resulting older companions.
