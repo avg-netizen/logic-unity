@@ -987,3 +987,9 @@ the wide seed and BO. One spaced critical sequence supports all
 rows and keeps the original omega-lined base. Lean checks the
 row compiler; the large-cardinal realization invokes Qi's theorem.
 The resulting uniform recursive bound is not an ordinal calibration.
+
+[A-R320](notes/A-R320.md) separates fixed-cap termination
+from full rank existence. Under I3 each finite E cap has a
+finite exhaustive raw call tree, while the omega-lined base
+cannot be obtained inside a single monogenic order-omega
+critical-point set. Lean checks exhaustion and the separation.
