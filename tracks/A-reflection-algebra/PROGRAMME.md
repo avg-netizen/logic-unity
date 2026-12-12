@@ -1143,3 +1143,8 @@ the strict decrease of its certified packet word.
 [A-R348](notes/A-R348.md) proves the local source and
 stability obligations for arbitrary packed prefixes,
 so a future warm pop can use the checked bottom rule.
+
+[A-R349](notes/A-R349.md) proves the other actual fourth
+branch: every bare-warm case removes exactly one final
+zero, reheads the surviving packet word, and reaches a
+mixed limit in 7·2^m+4 transient moves.
