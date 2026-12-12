@@ -86,6 +86,19 @@ import LogicUnity.CrossRepo.LevelLadder
 import LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXPrebucketedCertificate
 import LogicUnity.Lanes.AstraC4.QPNRegularClosed
 import LogicUnity.Lanes.AstraC4.QPNTZero
+import LogicUnity.CrossRepo.BranchRank
+import LogicUnity.CrossRepo.BranchThreshold
+import LogicUnity.CrossRepo.SeedSplit
+import LogicUnity.CrossRepo.SeedColor
+import LogicUnity.CrossRepo.SeedAlgebra
+import LogicUnity.CrossRepo.SeedTables
+import LogicUnity.CrossRepo.SeedComplete
+import LogicUnity.CrossRepo.SeedTuple
+import LogicUnity.CrossRepo.SeedActions
+import LogicUnity.Lanes.AstraA6.ArchiveDescent
+import LogicUnity.Lanes.AstraA6.GapChoice
+import LogicUnity.Lanes.AstraA6.SpineBoundary
+import LogicUnity.Lanes.AstraA6.FourArchive
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -749,12 +762,185 @@ example (I : MatrixInterp 4)
         ∀ w : List Bool, C w = w.foldr (fun b acc => C [b] + s * acc) 0 :=
   finite_qpn_mixed_affine_tail_fold I hw pair mid last ord same o hc ne finite
 
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (C : WidthAnchorRun d n) (B : EntriesBounded C.site.pre)
+    (empty : C.tail=[])
+    (four : ∀ t : EscapeSite d n, EntriesBounded t.pre → t.FourSpine →
+      FossilPacketMode.anchors.Ranked t) (r : ℕ) :
+    ∃ a, HasRankRaw (C.anchorSite.pairLinkCut r) a :=
+  WidthAnchorRun.pairLink_rank_of_four C B empty four r
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (X : MixedArchiveState d n) (p : X.Proper)
+    (B : EntriesBounded X.base.site.pre) (empty : X.base.tail=[])
+    (four : ∀ t : EscapeSite d n, EntriesBounded t.pre → t.FourSpine →
+      FossilPacketMode.anchors.Ranked t) : X.Ranked :=
+  MixedArchiveState.rank_of_four X p B empty four
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (u : EscapeSite d n) (B : EntriesBounded u.pre)
+    {I : EscapeSite d n → Prop} (C : CopyInvariant I) (A : I u)
+    (base : ∀ v, EntriesBounded v.pre → I v → anchors.Ranked v)
+    (spines : ∀ v, EntriesBounded v.pre → I v → ∀ a : EscapeSite d n,
+      EntriesBounded a.pre → v.pre <+: a.pre → anchors.Ranked (a.advanceAnchor 3)) :
+    gapThree.Ranked (gapThree.cap u) :=
+  EscapeSite.gap_cap_rank_of_spines u B C A base spines
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (g : FossilPacketMode) (s : EscapeSite d n)
+    (b : EntriesBounded s.pre) :
+    g.Ranked s ↔ ∀ t, Relation.ReflTransGen ChoiceStep (.anchors,t) (g,s) →
+      ¬ Exposed t → anchors.Ranked t :=
+  ranked_iff_boundary g s b
+
+example {p : Pat} {α : AuditOrdinal} (hR : presents (· ≤ 1) true R) (k : ℕ)
+    (hr : HasRankRaw p α) :
+    ((∃ a≤α, ∃ b, LongPartner R k a b) ↔ BranchFrontier p (longMinimum (k+1))) ∧
+    (BranchFrontier p (longMinimum (k+1)) ↔
+      ¬ ∃ β<longMinimum (k+1), BranchBudget smallVeblenOrdinal p β) :=
+  long_partner_branching hR k hr
+
+example {p : Pat} {α : AuditOrdinal} (hR : presents (· ≤ 1) true R) (hr : HasRankRaw p α) :
+    ((∃ a≤α, R 1 a (ε_ (a+1))) ↔ BranchFrontier p howardThreshold) ∧
+    (BranchFrontier p howardThreshold ↔
+      ¬ ∃ β<howardThreshold, BranchBudget smallVeblenOrdinal p β) :=
+  howard_branching hR hr
+
+example {α : AuditOrdinal} (hr : HasRankRaw Named.bo α) :
+    BranchFrontier Named.bo (smallVeblenOrdinal * ω ^ (4:AuditOrdinal)) ∧
+    ∀ β<smallVeblenOrdinal * ω ^ (4:AuditOrdinal),
+      ∃ (t : Pat) (q : ℕ → Pat), BranchReach Named.bo t ∧
+        HasRankRaw t (smallVeblenOrdinal + ω * (β + 1)) ∧ Raw.case t = .limit ∧
+        (∀ m, E t (m + 1) = some (q m)) ∧
+        (∀ m, BranchBudget smallVeblenOrdinal (q m) β) ∧
+        ∀ n N : ℕ, ∃ m ≥ N, ¬ BranchRun smallVeblenOrdinal (q m) β n :=
+  bo_branch_fans hr
+
+open Seed in
+example (n : ℕ) (P Q : Table n) (a b : ℕ) :
+    compose n P Q (observe (n+1) a b) = true ↔
+      ∃ z, P (observe n a z) = true ∧ Q (observe n z b) = true :=
+  compose_lookup n P Q a b
+
+open Seed in
+example {ι : Type} [Fintype ι] (n : ℕ) (v w : ι → ℕ) :
+    (∀ i j, Agree n (v i) (v j) (w i) (w j)) ↔ BackAndForth n v w :=
+  pair_tests_iff_game n v w
+
+open Seed in
+example (D : ℕ → Prop) (member : ∃ c, D c)
+    (closed : ∀ c d, D c → D d → D (shiftAt c d)) :
+    ¬ ∀ c d x, D c → D d → D x →
+      shiftAt (shiftAt c d) (shiftAt c x) = shiftAt c (shiftAt d x) :=
+  no_closed_shifts D member closed
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let mut required := #[
+    `LogicUnity.Lanes.AstraA6.WidthAnchorRun.appendMixedTape_site,
+    `LogicUnity.Lanes.AstraA6.WidthAnchorRun.mixedTape_popStem_origin,
+    `LogicUnity.Lanes.AstraA6.WidthAnchorRun.mixedTape_popOuter_origin,
+    `LogicUnity.Lanes.AstraA6.MixedArchiveState.ranked_iff_reachable_empty_of_invariant,
+    `LogicUnity.CrossRepo.BranchRun.bound,
+    `LogicUnity.CrossRepo.BranchBudget.bound,
+    `LogicUnity.CrossRepo.branchRun_of_rank,
+    `LogicUnity.CrossRepo.branchBudget_iff,
+    `LogicUnity.CrossRepo.BranchBudget.zero,
+    `LogicUnity.CrossRepo.BranchBudget.terminal,
+    `LogicUnity.CrossRepo.BranchBudget.mono,
+    `LogicUnity.CrossRepo.BranchBudget.del,
+    `LogicUnity.CrossRepo.BranchBudget.succ,
+    `LogicUnity.CrossRepo.BranchBudget.trans,
+    `LogicUnity.CrossRepo.BranchBudget.lim,
+    `LogicUnity.CrossRepo.branchFrontier_of_rank,
+    `LogicUnity.CrossRepo.branchBudget_obstruction,
+    `LogicUnity.CrossRepo.BranchReach.rank_le,
+    `LogicUnity.CrossRepo.branchFrontier_iff,
+    `LogicUnity.CrossRepo.local_terminal_iff,
+    `LogicUnity.CrossRepo.local_boundary,
+    `LogicUnity.CrossRepo.long_partner_branching,
+    `LogicUnity.CrossRepo.howard_branching,
+    `LogicUnity.CrossRepo.bo_no_small_budget,
+    `LogicUnity.CrossRepo.bo_branch_fans,
+    `LogicUnity.CrossRepo.Seed.Same.symm,
+    `LogicUnity.CrossRepo.Seed.Same.flip,
+    `LogicUnity.CrossRepo.Seed.Same.weaken,
+    `LogicUnity.CrossRepo.Seed.same_split,
+    `LogicUnity.CrossRepo.Seed.color_eq_iff,
+    `LogicUnity.CrossRepo.Seed.color_repr,
+    `LogicUnity.CrossRepo.Seed.color_minimal,
+    `LogicUnity.CrossRepo.Seed.Same.agree,
+    `LogicUnity.CrossRepo.Seed.gap_expr,
+    `LogicUnity.CrossRepo.Seed.start_expr,
+    `LogicUnity.CrossRepo.Seed.agree_iff_same,
+    `LogicUnity.CrossRepo.Seed.observe_eq_iff,
+    `LogicUnity.CrossRepo.Seed.table_minimal,
+    `LogicUnity.CrossRepo.Seed.no_fixed_table,
+    `LogicUnity.CrossRepo.Seed.cut_witness,
+    `LogicUnity.CrossRepo.Seed.Expr.check_iff,
+    `LogicUnity.CrossRepo.Seed.lookup,
+    `LogicUnity.CrossRepo.Seed.table_comp,
+    `LogicUnity.CrossRepo.Seed.table_surjective,
+    `LogicUnity.CrossRepo.Seed.compose_lookup,
+    `LogicUnity.CrossRepo.Seed.Match.symm,
+    `LogicUnity.CrossRepo.Seed.Match.extend,
+    `LogicUnity.CrossRepo.Seed.Match.of_extensions,
+    `LogicUnity.CrossRepo.Seed.match_iff_backAndForth,
+    `LogicUnity.CrossRepo.Seed.shift_critical,
+    `LogicUnity.CrossRepo.Seed.shift_match_iff,
+    `LogicUnity.CrossRepo.Seed.pair_tests_iff_game,
+    `LogicUnity.CrossRepo.Seed.shift_intertwine_iff,
+    `LogicUnity.CrossRepo.Seed.shift_sample_law,
+    `LogicUnity.CrossRepo.Seed.strict_depth,
+    `LogicUnity.CrossRepo.Seed.no_closed_shifts,
+    `LogicUnity.CrossRepo.Seed.global_rigidity,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.cap_v,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archivePacket_h,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archivePacket_v,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archivePacket_bound,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archivePacket_return,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_append,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_snoc,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_bound,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_popStem,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_popOuter,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_h,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_exact_copy,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_pushStem,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_pushOuter,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.archiveTape_cut_rank,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.anchor_cap_rank_of_archive,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.anchors_cap_rank_of_archive,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.ActiveShift.refl,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.activeShift_copy,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Peel.lift_base,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Peel.activeShift,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.ActiveShift.count,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.activeRows_push,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.activeSuitable_push,
+    `LogicUnity.Lanes.AstraA6.FossilPackets.anchor_no_suitable,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.SideExit.shape,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.nonminimal_rank_iff_cap,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.anchorPrefix_copy,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.sideRanks_of_spines,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.gap_cap_rank_of_spines,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.nonminimal_rank_iff,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.ChoiceStep.decreases,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.choiceStep_wf,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.after_side,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.ChoiceStep.bounded,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.ChoiceStep.ranked,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.ranked_iff_boundary,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourSpine.unexposed,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.pure_four,
+    `LogicUnity.Lanes.AstraA6.WidthAnchorRun.restart_rank_of_four,
+    `LogicUnity.Lanes.AstraA6.WidthAnchorRun.empty_chart_rank_of_four,
+    `LogicUnity.Lanes.AstraA6.MixedArchiveState.rank_of_four,
+    `LogicUnity.Lanes.AstraA6.WidthAnchorRun.pairLink_rank_of_four,
+    `LogicUnity.Lanes.AstraA6.WidthAnchorRun.anchor_rank_of_four,
     `LogicUnity.CrossRepo.signed_epsilon_placement_of_mem,
     `LogicUnity.CrossRepo.agreeMatrices_of_sample_move,
     `LogicUnity.CrossRepo.project_agreement,

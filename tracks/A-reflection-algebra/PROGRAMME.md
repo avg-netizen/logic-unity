@@ -518,3 +518,23 @@ on the embedding side and a proof that translation respects them.
    finite data. The full-powerset top-arity question and the task
    of obtaining computable finite patterns are distinct. No
    reconstruction theorem from that report is assumed in this audit.
+
+### X0022 · I-1 after the first structural pass
+
+1. Prioritize the two [four-row anchor continuations](notes/A-R246.md).
+   Prove a descent through the predecessor of the active link that
+   accounts for translation of the carried prefix. A third-row roll
+   five and a third-row anchor give different obligations. Both are
+   unexposed. The conditional result covers arbitrary proper mixed
+   archives over bounded charts with empty tail.
+2. For L(1), check each proposed row operation against the
+   [branching constraint](notes/A-R247.md). A budget strictly below
+   L(1) that drops on all sufficiently late E branches rules it out
+   when the other certificate rules hold. The missing positive result
+   is a ranked pattern with an E/M translation.
+3. [Finite seed tables](notes/A-R248.md) implement composition exactly
+   one depth higher. Demand compatible application on the participating
+   indices as well. Unit shifts fail even for the closure of one
+   generator. The next test should permit more than one action at the
+   same first moved index and exhibit either a coherent extension
+   mechanism or another explicit obstruction.

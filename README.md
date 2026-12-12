@@ -2,6 +2,23 @@
 
 Private. Opened 2026-12-09.
 
+## X0022 — Two four-row cases for BO · 2026-12-11
+
+**Two families of anchor ranks suffice for all proper mixed archives
+over bounded width charts with empty tail.** [A-R246](tracks/A-reflection-algebra/notes/A-R246.md)
+handles nonempty stored packets and nonminimal gap-three choices.
+The two active suffixes differ at their third row. Neither admits the
+earlier packet reduction. Their ranks and global BO rank remain open.
+
+[A-R247](tracks/A-reflection-algebra/notes/A-R247.md) characterizes
+the branching required to reach the long-partner and Howard thresholds.
+[A-R248](tracks/A-reflection-algebra/notes/A-R248.md) gives exact finite
+tables for the binary seed-order fragment and shows why matching finite
+samples can still miss failure of the application law.
+
+The [transfer audit](lean/verification/README.md#transfer-profile)
+passed for 1,486 modules and 15,940 theorems. All 89 tests passed.
+
 ## X0021 — Finite QPN regular closed · 2026-12-11
 
 **The Lean kernel has checked the 4,023-route balance.** This

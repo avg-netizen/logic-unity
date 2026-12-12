@@ -958,3 +958,20 @@ routes to the C-R90 affine reduction through verified numeric keys.
 [C-R96](tracks/C-collatz/notes/C-R96.md) carries the quotient of the
 two-state component through both markers to a scalar recurrence
 on affine coefficients.
+
+## X0022 · 2026-12-11 · I-1
+
+[A-R247](tracks/A-reflection-algebra/notes/A-R247.md) translates a
+reflection test below a given raw rank into a reachable cofinal
+E family and, equivalently, the failure of all smaller branching
+budgets. [A-R246](tracks/A-reflection-algebra/notes/A-R246.md)
+uses the literal E and normalization laws to pass from the two
+four-row continuation hypotheses to the original mixed archive.
+The branching result places a necessary condition on any future
+rank construction. It supplies no rank for these continuations.
+
+[A-R248](tracks/A-reflection-algebra/notes/A-R248.md) connects binary
+relational composition to the finite order game on tuples. Its unit
+shift counterexample separates this comparison from coherence under
+application on critical indices. Transferring to actual embedding
+patterns would require the extra action data and their verification.

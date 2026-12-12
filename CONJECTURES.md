@@ -2281,3 +2281,23 @@ orientation and top-left hypotheses. [C-R95](tracks/C-collatz/notes/C-R95.md)
 checks the entire regular balance. For the remaining t-zero case,
 [C-R96](tracks/C-collatz/notes/C-R96.md) gives a common multiplier for
 the marked mixed tail increments. The offsets still need a balance.
+
+## X0022 · 2026-12-11 · I-1 · Lean 4
+
+**LU-A-Q1, partial reduction.** [A-R246](tracks/A-reflection-algebra/notes/A-R246.md)
+proves rank existence for all proper mixed tapes over bounded charts
+with empty tail conditional on the anchor continuation ranks of the
+two translated four-row forms. Both are unexposed. Those ranks,
+global BO well-foundedness and calibration at μ remain open.
+
+**Long-partner and Howard thresholds, constraint.** For ranked raw
+patterns, [A-R247](tracks/A-reflection-algebra/notes/A-R247.md)
+equates reaching the reflection threshold with excluding every
+smaller branching budget above the local terminal segment. Literal
+realizations beyond S at L(1) and H remain open.
+
+**LU-A-D1, finite order fragment.** [A-R248](tracks/A-reflection-algebra/notes/A-R248.md)
+proves exact composition tables and a tuple game at every depth.
+The proposed family of unit shifts fails left distributivity on any
+nonempty closed set of critical indices. The general definition
+specializing to both kinds of pattern remains open.

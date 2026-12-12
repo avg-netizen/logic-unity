@@ -73,28 +73,32 @@ theorem Reach.base_orbit {X Y : MixedArchiveState d n} (h : X.Reach Y) : X.base.
     | stem _ orb _=>exact ih.trans orb
     | outer _ orb _ _ _ _ _ _=>exact ih.trans orb
 
-theorem ranked_iff_reachable_empty (X : MixedArchiveState d n) (p : X.Proper) :
-    X.Ranked ↔ ∀ Y, X.Reach Y → Y.Empty → Y.Ranked := by
+/-- Propagate an invariant of the actual chart through both kinds of
+pop. The coarse orbit relation alone forgets the carried prefix. -/
+theorem ranked_iff_reachable_empty_of_invariant (X : MixedArchiveState d n) (p : X.Proper)
+    {I : EscapeSite d n → Prop} (init : I X.base.site)
+    (advance : ∀ (C : WidthAnchorRun d n) (k : ℕ), I C.site → I (C.after k).site) :
+    X.Ranked ↔ ∀ Y, X.Reach Y → Y.Empty → I Y.base.site → Y.Ranked := by
   constructor
   · intro rank Y reach
-    suffices H : Y.Ranked from fun _=>H
+    suffices H : Y.Ranked from fun _ _=>H
     induction reach with
     | refl=>exact rank
     | tail _ e ih=>exact e.ranked ih
-  · have run (idx : MixedArchiveIndex) : ∀ X : MixedArchiveState d n, X.index=idx → X.Proper →
-        (∀ Y, X.Reach Y → Y.Empty → Y.Ranked) → X.Ranked := by
+  · have run (idx : MixedArchiveIndex) : ∀ X : MixedArchiveState d n, X.index=idx → X.Proper → I X.base.site →
+        (∀ Y, X.Reach Y → Y.Empty → I Y.base.site → Y.Ranked) → X.Ranked := by
       induction idx using MixedArchiveIndex.below_wf.induction with
       | h idx ih=>
-        intro X e positive H
+        intro X e positive inv H
         have go {Y : MixedArchiveState d n} (h : Y.index.Below X.index) (S : X.Edge Y)
-            (pY : Y.Proper) : Y.Ranked :=
-          ih Y.index (e ▸ h) Y rfl pY (fun Z rz zz=>H Z ((Relation.ReflTransGen.single S).trans rz) zz)
+            (pY : Y.Proper) (iy : I Y.base.site) : Y.Ranked :=
+          ih Y.index (e ▸ h) Y rfl pY iy (fun Z rz zz=>H Z ((Relation.ReflTransGen.single S).trans rz) zz)
         rcases X with ⟨C,⟨w,⟨u,k⟩⟩⟩
         cases k with
         | zero=>
           rcases List.eq_nil_or_concat' u with rfl|⟨u,r,rfl⟩
           · rcases List.eq_nil_or_concat' w with rfl|⟨w,b,rfl⟩
-            · exact H _ .refl ⟨rfl,rfl,rfl⟩
+            · exact H _ .refl ⟨rfl,rfl,rfl⟩ inv
             · have bp := positive b (by simp)
               have rest : ∀ z∈w, z.Proper := fun z h=>positive z (List.mem_append_left _ h)
               rcases b with ⟨v,k⟩
@@ -104,15 +108,25 @@ theorem ranked_iff_reachable_empty (X : MixedArchiveState d n) (p : X.Proper) :
               intro m
               cases k with
               | succ k=>
-                obtain ⟨B,orb,mv⟩ := C.mixedTape_popStem w v k m
+                obtain ⟨B,orb,site,mv⟩ := C.mixedTape_popStem_origin w v k m
+                have bi : I B.site := by
+                  rw [←site]
+                  apply advance
+                  rw [WidthAnchorRun.appendMixedTape_site]
+                  exact inv
                 let Y : MixedArchiveState d n := ⟨B,⟨w,⟨v,k⟩⟩⟩
                 have lt : Y.index.Below ⟨w++[⟨v,k+1⟩],⟨[],0⟩⟩ := .popStem w v k
-                obtain ⟨a,rk⟩ := go (Y:=Y) lt (.stem lt orb ⟨pattern_case _,m,2^(m+1)+n,mv⟩) rest
+                obtain ⟨a,rk⟩ := go (Y:=Y) lt (.stem lt orb ⟨pattern_case _,m,2^(m+1)+n,mv⟩) rest bi
                 exact ⟨Y.pattern,2^(m+1)+n,a,mv,rk⟩
               | zero=>
                 have ne : v≠[] := bp.resolve_right (by simp)
                 obtain ⟨v,r,rfl⟩ := (List.eq_nil_or_concat' v).resolve_left ne
-                obtain ⟨B,orb,mv⟩ := C.mixedTape_popOuter w v r m
+                obtain ⟨B,orb,site,mv⟩ := C.mixedTape_popOuter_origin w v r m
+                have bi : I B.site := by
+                  rw [←site]
+                  apply advance
+                  rw [WidthAnchorRun.appendMixedTape_site]
+                  exact inv
                 let t := (B.appendMixedTape w).anchorSite.walkPairWord v
                 have R : ∃ a, HasRankRaw (t.outerPost r) a := by
                   apply (t.outerPost_rank_iff_branches r).mpr
@@ -126,7 +140,7 @@ theorem ranked_iff_reachable_empty (X : MixedArchiveState d n) (p : X.Proper) :
                   have lt : Y.index.Below ⟨w++[⟨v++[r],0⟩],⟨[],0⟩⟩ :=
                     .popOuter w v s r j (EscapeSite.outerBranches_small h)
                   have S := go (Y:=Y) lt
-                    (.outer lt orb t r s j ⟨pattern_case _,m,2^(m+1)+olderWordFuel n r,mv⟩ (eq ▸ h)) rest
+                    (.outer lt orb t r s j ⟨pattern_case _,m,2^(m+1)+olderWordFuel n r,mv⟩ (eq ▸ h)) rest bi
                   exact eq.symm ▸ S
                 obtain ⟨a,rk⟩ := R
                 exact ⟨_,2^(m+1)+olderWordFuel n r,a,mv,rk⟩
@@ -155,7 +169,7 @@ theorem ranked_iff_reachable_empty (X : MixedArchiveState d n) (p : X.Proper) :
               have lt : Y.index.Below ⟨w,⟨u++[r],0⟩⟩ :=
                 .pushOuter w u s r j q (EscapeSite.outerBranches_small h)
               have S := go (Y:=Y) lt
-                (.outer lt .refl t r s j ⟨pattern_case _,m,olderWordFuel n r,mv⟩ (eq ▸ h)) pZ
+                (.outer lt .refl t r s j ⟨pattern_case _,m,olderWordFuel n r,mv⟩ (eq ▸ h)) pZ inv
               exact eq.symm ▸ S
             obtain ⟨a,rk⟩ := R
             exact ⟨_,olderWordFuel n r,a,mv,rk⟩
@@ -174,9 +188,14 @@ theorem ranked_iff_reachable_empty (X : MixedArchiveState d n) (p : X.Proper) :
               exact Or.inr (Nat.succ_pos k)
           have lt : Y.index.Below ⟨w,⟨u,k+1⟩⟩ := .pushStem w u k q
           have mv := C.mixedTape_pushStem w u k m
-          obtain ⟨a,rk⟩ := go (Y:=Y) lt (.stem lt .refl ⟨pattern_case _,m,n,mv⟩) pZ
+          obtain ⟨a,rk⟩ := go (Y:=Y) lt (.stem lt .refl ⟨pattern_case _,m,n,mv⟩) pZ inv
           exact ⟨Y.pattern,n,a,mv,rk⟩
-    exact run X.index X rfl p
+    exact run X.index X rfl p init
+
+theorem ranked_iff_reachable_empty (X : MixedArchiveState d n) (p : X.Proper) :
+    X.Ranked ↔ ∀ Y, X.Reach Y → Y.Empty → Y.Ranked := by
+  simpa using X.ranked_iff_reachable_empty_of_invariant p (I:=fun _=>True)
+    trivial (fun _ _ _=>trivial)
 
 end MixedArchiveState
 end LogicUnity.Lanes.AstraA6

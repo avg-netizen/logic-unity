@@ -2152,3 +2152,29 @@ II-6 and Track C are parked. The [broader I-1 programme](tracks/A-reflection-alg
 is now the primary direction. The first long-partner target uses
 `LongPartner R 0` on the reflection side and still requires a
 ranked constructor with verified E and M operations on the embedding side.
+
+## 2026-12-11 · X0022-1ce35ea6 · Track A · broader I-1
+
+* [A-R246](tracks/A-reflection-algebra/notes/A-R246.md) transports
+  marked fossil tapes through older-owner copies, handles gap choices
+  and preserves the bounded prefix through both mixed archive pops.
+  Two unexposed four-row anchor families suffice for every proper
+  mixed archive over a bounded chart with empty tail. This is a
+  conditional rank theorem. The two families remain to be ranked.
+* [A-R247](tracks/A-reflection-algebra/notes/A-R247.md) proves the
+  exact branching interval, including literal cofinal E families at
+  the long and Howard thresholds. BO has no budget below S·ω⁴ over
+  local terminals, even without assuming a rank in advance.
+* [A-R248](tracks/A-reflection-algebra/notes/A-R248.md) gives a minimal
+  finite seed-order calculus, table composition, the equivalent
+  tuple game and a failure of application closure for unit shifts.
+  Checked the pinned Lineages R10 discussion and N52 order game.
+  No full-powerset or large-cardinal reconstruction claim is made.
+
+The [transfer receipt](lean/verification/results/transfer.json) passed
+for 1,486 modules and 15,940 theorems with only propext, Classical.choice
+and Quot.sound. All 1,494 source hashes matched. The nine Lake packages
+matched their pinned revisions and contents with file-mode differences
+only. The transfer gate ran with the Lineages overlay at 0b62da0e.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 89 tests. II-6 and Track C remain parked.

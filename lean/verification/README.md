@@ -2,7 +2,7 @@
 
 ## Transfer profile
 
-For A-R212 through A-R245 and C-R84 through C-R96, prepare the optional overlay from a
+For A-R212 through A-R248 and C-R84 through C-R96, prepare the optional overlay from a
 Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
 
 ```sh
@@ -20,8 +20,8 @@ module needs building. The audit checks example types at the interfaces,
 requires the listed theorem declarations and collects axioms transitively
 for every imported theorem in the LogicUnity namespace.
 
-The [receipt](results/transfer.json) covers the 1,473 local modules in
-this closure and 15,659 Unity theorems. X0015 includes the mixed-row
+The [receipt](results/transfer.json) covers the 1,486 local modules in
+this closure and 15,940 Unity theorems. X0015 includes the mixed-row
 step and finite sample, all-level IV-6 closure, the initial segment
 of the signed core, and the exact cap at the first additive pair.
 X0016 adds the exact one-row core, bounded II-6 witnesses, mixed-depth
@@ -54,6 +54,13 @@ each generated public theorem by name. To reproduce the sources and
 compare them to the C-R75 JSON, run
 `python3 -m pytest -q tests/test_qpn_replay.py`. The kernel checks the
 literal data without invoking the generator.
+X0022 adds marked archive descent, gap-three choices, the two
+four-row cases for whole archives, branching budgets and the finite
+seed calculus. The audit requires 101 additional public theorems
+by name, including four additions to existing archive modules.
+Typed examples check the rank hypotheses, threshold equivalences,
+table composition, tuple games and failure of closure under application.
+
 The profile checks the listed imports and
 their dependencies. It does not rebuild the entire historical repository.
 Omitting `--transfer` keeps
