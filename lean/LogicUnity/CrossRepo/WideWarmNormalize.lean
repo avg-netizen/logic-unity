@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.WideWarmBottom
+import LogicUnity.CrossRepo.WideRenewedWarm
 
 /-! The complete second literal normalization of the wide
 seed, for every positive sibling path and original width. -/
@@ -7,8 +7,23 @@ namespace LogicUnity.CrossRepo.WideWarmNormalize
 open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmRun WideWarmSweep WideWarmBottom
 open LogicUnity.CrossRepo.WideWarmBottomSource WideWarmExit WideMixedLimit WideNormalizationTrace
+open LogicUnity.CrossRepo.WideWarmLastArchive WideRenewedWarm
 open LogicUnity.CrossRepo.WideSiblingDrain WideNextFrame WideNextLimit WideCompletionWord
 open LogicUnity.CrossRepo.WideArchive (Slice)
+
+structure RenewalShape {G : Pat} {p c : ℕ} (K : BottomWindow G p c) where
+  u : ℕ
+  v : ℕ
+  site : ℕ
+  words : ℕ
+  prefixRows : Pat
+  ordered : u<v
+  before : v+2<p
+  parent_before : p<site
+  low : K.low=v+2
+  prefix_nonempty : prefixRows≠[]
+  tail_at : site+(3*words+6)=c
+  tail : K.window=prefixRows++warmAt u v p site words
 
 structure MixedShape (Q : Pat) where
   prefixRows : Pat
@@ -25,6 +40,7 @@ structure MixedShape (Q : Pat) where
   base_in_prefix : base<+:prefixRows
   native : (⟨v,[([0,1,2,u,v,v+1],3)]⟩ : Slice).Present prefixRows
   windowData : BottomWindow prefixRows lastOwner start
+  renewal : RenewalShape windowData
   base_in_older : base<+:windowData.older
   native_older : (⟨v,[([0,1,2,u,v,v+1],3)]⟩ : Slice).Present windowData.older
   shape : Q=mixedLimit prefixRows u v lastOwner start
@@ -36,8 +52,15 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
   let r := 2^m-1
   have rr : r+1=2^m := by dsimp [r]; have := Nat.two_pow_pos m; omega
   have k : 2*r=2^(m+1)-2 := by rw [pow_succ]; omega
-  obtain ⟨P,D,u,v,p,q,ulo,uv,_,pq,qu,pv,vb,_,ready,older,tail,W⟩ :=
-    actual_bottom_source m l x
+  obtain ⟨P,D,u,v,p,q,ar,ulo,uv,_,pq,qu,pv,vl,oldend,_,ready,old,
+    older_warm,sourceTail,W⟩ := actual_last_archived m l x
+  let V := D++warm u v ar (2^(m+1)-2)
+  have vb : v+3<T.owner := by
+    change ar+3*(2^(m+1)-2)+6=T.owner at oldend
+    omega
+  have older : T.older=P++LogicUnity.CrossRepo.WideCompletionRibbon.evenRows [3,p,q] u v++V := by
+    rw [older_warm,old,List.append_assoc (P++LogicUnity.CrossRepo.WideCompletionRibbon.evenRows [3,p,q] u v)]
+  have tail : Tail u v T.owner V := sourceTail
   let C := initialSite T.older u v T.owner (2*r) T.owner_at uv vb ready
   have shape : C.pattern=T.pattern := by
     rw [initial_pattern,Frame.pattern,WideLimitPair.children,List.append_nil,W,k]
@@ -45,15 +68,15 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
   obtain ⟨e,F,a,c,anchor,st,addr,ac,pf,sweep⟩ :=
     even_sweep_to_bottom r C (by simp [C,initialSite]) (by simp [C,initialSite])
   have pt : T.older<+:F := (List.prefix_append ..).trans pf
-  have sourcep : (P++LogicUnity.CrossRepo.WideCompletionRibbon.evenRows [3,p,q] u v++D)++
+  have sourcep : (P++LogicUnity.CrossRepo.WideCompletionRibbon.evenRows [3,p,q] u v++V)++
       [LogicUnity.CrossRepo.WideCallerRank.retainedHead u v T.owner]<+:F := by
     rw [←older]
     exact pf
-  obtain ⟨carry,stop⟩ := source_in_prefix P D F u v p q T.owner pv (older ▸ T.owner_at) sourcep
+  obtain ⟨carry,stop⟩ := source_in_prefix P V F u v p q T.owner pv (older ▸ T.owner_at) sourcep
   have begin : e=false → a=T.owner+1 := anchor.1
   have late : e=true → T.owner+1<a := anchor.2
-  obtain ⟨G,a',c',K,olderPrefix,st',addr',lo',ac',pair⟩ :=
-    bottom_pair F D u v p q T.owner a c e ulo uv pq qu vb begin late ac addr st tail carry stop
+  obtain ⟨G,a',c',K,ap,cp,kl,windowMap,olderPrefix,st',addr',lo',ac',pair⟩ :=
+    bottom_pair F V u v p q T.owner a c e ulo uv pq qu vb begin late ac addr st tail carry stop
   have E : bottom C e F a c=(F++evens [u,v,v+1] [v+2,v+3] a c)++
       [WideWarmTall.tallRequest u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e)] :=
     bot_of_site C e F a c T.owner rfl rfl rfl
@@ -61,12 +84,44 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
   have baseK := T.base_in_older.trans (pt.trans olderPrefix)
   have ke : K.older<+:G := ⟨K.window,K.shape.symm⟩
   have baseG := baseK.trans ke
-  obtain ⟨old0,old1⟩ := retains_two_rows P D u v p q pv
+  obtain ⟨old0,old1⟩ := retains_two_rows P V u v p q pv
   have readK := (older.symm ▸ old0).extend (pt.trans olderPrefix)
   have read0 := readK.extend ke
   have read1 := (older.symm ▸ old1).extend ((pt.trans olderPrefix).trans ke)
   obtain ⟨exit,lim⟩ := bottom_replay G u v a' c' addr' ulo uv lo' ac' baseG st' read0 read1
-  refine ⟨mixedLimit G u v a' c',?_,lim,⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,baseK,readK,rfl⟩⟩⟩
+  let f := WideWarmTall.relocate u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e)
+  let w0 := ([row3 u v p q]++D).map (mapRow f)
+  let a0 := c+3+ar-(v+3)
+  have ord := bottom_ordered e uv vb begin late ac
+  have warmMap := warmAt_bottom_map u v T.owner a c ar (2^(m+1)-2) e uv vl begin ord
+  have tailEq : K.window=w0++warmAt a c a' a0 (2^(m+1)-2) := by
+    calc
+      K.window=([row3 u v p q]++V).map (mapRow f) := windowMap
+      _ = w0++(warm u v ar (2^(m+1)-2)).map (mapRow f) := by
+        simp [w0,V,List.append_assoc]
+      _ = _ := by
+        rw [warmMap]
+        change w0++warmAt a c (c+3) a0 (2^(m+1)-2)=_
+        exact congrArg (fun p=>w0++warmAt a c p a0 (2^(m+1)-2)) ap.symm
+  have renewal : RenewalShape K := {
+    u := a
+    v := c
+    site := a0
+    words := 2^(m+1)-2
+    prefixRows := w0
+    ordered := ac
+    before := by rw [ap]; omega
+    parent_before := by rw [ap]; dsimp only [a0]; omega
+    low := kl
+    prefix_nonempty := by simp [w0]
+    tail_at := by
+      change ar+3*(2^(m+1)-2)+6=T.owner at oldend
+      dsimp only [a0]
+      rw [cp]
+      omega
+    tail := tailEq
+  }
+  refine ⟨mixedLimit G u v a' c',?_,lim,⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,renewal,baseK,readK,rfl⟩⟩⟩
   have full := ((early.append sweep).append pair').append exit
   rwa [show (2*(2*r)+1)+3*r+2+4=7*2^m by omega] at full
 

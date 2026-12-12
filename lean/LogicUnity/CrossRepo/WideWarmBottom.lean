@@ -171,6 +171,21 @@ theorem source_even_rows {u v p q b : ℕ} (f : ℕ → ℕ) :
   simp [row3,evenRow,LogicUnity.CrossRepo.WideCompletionRibbon.head,mapRow,suitable,
     retainedHead,transferRequest]
 
+theorem odd_tail_map_fields {u v b : ℕ} {D : Pat} (tail : Tail u v b D) (f : ℕ → ℕ) :
+    ∀ r∈D.map (mapRow f), suitable r.1=true →
+      r.2<r.1.length ∧ r.1.getD r.2 0=f (v+3) ∧ r.1.getD (r.2-1) 0=f (v+2) := by
+  intro r hr hs
+  obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hr
+  have ok : suitable q.1=true := by simpa [mapRow,suitable] using hs
+  obtain ⟨pos,hi,lo⟩ := tail.odd q hq ok
+  have g (i : ℕ) (il : i<q.1.length) : (q.1.map f).getD i 0=f (q.1.getD i 0) := by
+    rw [List.getD_eq_getElem _ _ il,List.getD_eq_getElem _ _ (by simpa using il)]
+    simp
+  change q.2<(q.1.map f).length ∧ (q.1.map f).getD q.2 0=f (v+3) ∧
+    (q.1.map f).getD (q.2-1) 0=f (v+2)
+  rw [List.length_map,g _ pos,g _ (by omega),hi,lo]
+  exact ⟨pos,rfl,rfl⟩
+
 /-- The first mapped native row is the actual owner of this
 whole copied window, from which the next ordinary node E reads. -/
 structure BottomWindow (G : Pat) (a c : ℕ) where
@@ -183,6 +198,11 @@ structure BottomWindow (G : Pat) (a c : ℕ) where
   bounded : ∀ r∈window,∀ x∈r.1,x≤c
   stableOlder : Stable older
   localWindow : ∀ r∈window,suitable r.1=true → Local (older++window) r
+  low : ℕ
+  low_before : low<a
+  predecessor : completionPredecessor (older++window) a=low
+  anchors : ∀ r∈window,suitable r.1=true →
+    r.2<r.1.length ∧ r.1.getD r.2 0=a ∧ r.1.getD (r.2-1) 0=low
 
 /-- Both literal M moves at the bottom return. The long copy
 uses the predecessor of its *own first copied row*. -/
@@ -193,6 +213,8 @@ theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
     (tail : Tail u v b D)
     (present : (source u v p q b D).Present P) (stop : (source u v p q b D).stop=b+1) :
     ∃ P' a' c', ∃ K : BottomWindow P' a' c',
+      a'=c+3 ∧ c'=c+3+b-(v+3) ∧ K.low=c+2 ∧
+      K.window=([row3 u v p q]++D).map (mapRow (relocate u v (botSpine v b e) a c (parityPad e))) ∧
       P<+:K.older ∧ Stable P' ∧ P'.length+1=c' ∧ v+2<a' ∧ a'<c' ∧
       Replay 2 ((P++evens [u,v,v+1] [v+2,v+3] a c)++
         [tallRequest u v (botSpine v b e) a c (parityPad e)])
@@ -334,9 +356,25 @@ theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
     bounded := boundR
     stableOlder := stQ
     localWindow := by simpa only [P',List.append_nil] using ld []
+    low := c+2
+    low_before := by dsimp [L]; omega
+    predecessor := by
+      have h := row3_predecessor Q (D.map (mapRow f)) u v p q f
+      simpa only [R,List.append_assoc,qLen,fl] using h
+    anchors := by
+      intro r hr fit
+      rcases List.mem_append.mp hr with first|rest
+      · obtain rfl := List.mem_singleton.mp first
+        exact False.elim (Bool.false_ne_true ((source_even_rows (b:=b) f).1.symm.trans fit))
+      · simpa only [fp,fl] using odd_tail_map_fields tail f r rest fit
   }
-  exact ⟨P',L,S,K,List.prefix_append ..,stm,rfl,by omega,by rw [sLen]; omega,
+  refine ⟨P',L,S,K,rfl,?_,rfl,?_,List.prefix_append ..,stm,rfl,by omega,by rw [sLen]; omega,
     .transient h1 mv1 (.transient h2 hm (.done _))⟩
+  · rw [sLen]
+    dsimp [L]
+    omega
+  · change R=_
+    simp only [R,f,w,pad,List.map_append,List.map_singleton]
 
 end LogicUnity.CrossRepo.WideWarmBottom
 

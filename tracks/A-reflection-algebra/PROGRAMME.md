@@ -1032,3 +1032,8 @@ the matching coordinate selections.
 immediately before every active drained block. It survives
 bottom relocation with a potentially nonadjacent parent,
 for which the exact early replay is checked.
+
+[A-R328](notes/A-R328.md) carries the actual renewed warm
+archive and its parent predecessor through every X drain.
+Every explicit zero-X endpoint has the full later chart,
+not only a terminal whose row resembles it.
