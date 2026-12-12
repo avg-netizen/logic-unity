@@ -2452,3 +2452,12 @@ Filed as [A-R752](tracks/A-reflection-algebra/notes/A-R752.md). The
 steering's nexus and impredicativity guidance is in
 `lanes/astra/I1-common.md` for later runs; the two runs in flight
 started before it.
+
+## 2026-12-12 · Main thread: verification, large indices, residue
+
+`python3 -m pytest -q tests`: 93 passed. `RawLimitCofinal.lean`
+(written in the main thread; direct `lean` check, standard axioms):
+`child_mono`, `limit_cofinal`, `unranked_tail`. `i1_residue.py`: 382 of
+4,032 three-row and 2 of 112 two-row patterns open after adding the
+lanes' classes; no open pattern is clean. Recorded as an addendum to
+A-R752.
