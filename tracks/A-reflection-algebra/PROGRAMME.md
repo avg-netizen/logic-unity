@@ -830,3 +830,9 @@ to the binary pairing syntax and checks the canonical all-arity
 Boolean, cylinder and projection laws. This constructs the
 canonical API extension algebraically; it does not replace
 the elementary-ultrapower realization theorem.
+
+[A-R292](notes/A-R292.md) classifies all image degrees of a
+fixed ordered normal product as its ordered subwords, with
+subsequence inclusion. Arbitrarily dependent finite normal
+trees still have at most 2^m image degrees (and at most
+2^m maps to any fixed target modulo the tree).
