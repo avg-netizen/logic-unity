@@ -1377,3 +1377,8 @@ The older port recall remains a separate read.
 port recall. Each round decreases the number of complete
 copies before the active body, while preserving its archive word.
 This terminates the moved-copy phase without a row-height induction.
+
+[A-R484–490](notes/A-R490.md) checks the adjacent warm landing,
+positive-X descent, and final cold fan. The archive payload can
+grow in length, but replacing one count by finitely many lower
+counts strictly decreases its ordinal word measure.

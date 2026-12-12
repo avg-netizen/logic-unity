@@ -83,10 +83,10 @@ theorem bottom_peel (F : Frame) (k : ℕ) (e : Bool) (P : Pat) (a c : ℕ)
   exact (older_in_pre F (show 0<k+1 by omega)).trans (keep.trans
     ((List.prefix_append ..).trans (List.prefix_append ..)))
 
-theorem native_port_bottom (F : Frame) (r : ℕ) :
+theorem native_port_bottom_detailed (F : Frame) (r : ℕ) :
     ∃ P a c, Replay (7*r+5) (physical F (2*r+1)) (returned F P a c (2*r)) ∧
       Stable (rest F P a c (2*r)) ∧ F.older<+:rest F P a c (2*r) ∧
-      P.length+1=c ∧ a<c ∧ preRows F (2*r+1)<+:P := by
+      P.length+1=c ∧ a<c ∧ preRows F (2*r+1)<+:P ∧ Stable P ∧ echoHi F.owner (2*r+1)+1≤a := by
   let S := site F (2*r)
   have order : S.spine.Pairwise (·<·) := by simp [S,site]
   have above : ∀ x∈S.spine,S.q<x := by
@@ -100,7 +100,17 @@ theorem native_port_bottom (F : Frame) (r : ℕ) :
   have first := carrier_alternate F (2*r)
   have steps := (first.append back).append peel
   rw [show 2*(2*r)+3+3*r+2=7*r+5 by omega] at steps
-  exact ⟨P,a,c,steps,sQ,pref,len,ac,keep⟩
+  refine ⟨P,a,c,steps,sQ,pref,len,ac,keep,st,?_⟩
+  cases e
+  · exact (anchor.1 rfl).ge
+  · exact (anchor.2 rfl).le
+
+theorem native_port_bottom (F : Frame) (r : ℕ) :
+    ∃ P a c, Replay (7*r+5) (physical F (2*r+1)) (returned F P a c (2*r)) ∧
+      Stable (rest F P a c (2*r)) ∧ F.older<+:rest F P a c (2*r) ∧
+      P.length+1=c ∧ a<c ∧ preRows F (2*r+1)<+:P := by
+  obtain ⟨P,a,c,run,stable,retained,len,gap,keep,_,_⟩ := native_port_bottom_detailed F r
+  exact ⟨P,a,c,run,stable,retained,len,gap,keep⟩
 
 end LogicUnity.CrossRepo.WideNativePortBottomReturn
 
