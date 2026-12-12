@@ -18,10 +18,13 @@ structure RenewalShape {G : Pat} {p c : ℕ} (K : BottomWindow G p c) where
   words : ℕ
   prefixRows : Pat
   ordered : u<v
+  positive : 0<u
+  evenWords : ∃ r, words=2*r
   before : v+2<p
   parent_before : p<site
   low : K.low=v+2
   prefix_nonempty : prefixRows≠[]
+  prefix_names : ∀ r∈prefixRows,∀ x∈r.1,NamedAt u v p x ∧ x≤site
   tail_at : site+(3*words+6)=c
   tail : K.window=prefixRows++warmAt u v p site words
 
@@ -53,7 +56,7 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
   have rr : r+1=2^m := by dsimp [r]; have := Nat.two_pow_pos m; omega
   have k : 2*r=2^(m+1)-2 := by rw [pow_succ]; omega
   obtain ⟨P,D,u,v,p,q,ar,ulo,uv,_,pq,qu,pv,vl,oldend,_,ready,old,
-    older_warm,sourceTail,W⟩ := actual_last_archived m l x
+    older_warm,sharpTail,sourceTail,W⟩ := actual_last_archived m l x
   let V := D++warm u v ar (2^(m+1)-2)
   have vb : v+3<T.owner := by
     change ar+3*(2^(m+1)-2)+6=T.owner at oldend
@@ -103,6 +106,54 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
         rw [warmMap]
         change w0++warmAt a c (c+3) a0 (2^(m+1)-2)=_
         exact congrArg (fun p=>w0++warmAt a c p a0 (2^(m+1)-2)) ap.symm
+  obtain ⟨rd,_,own⟩ := bottom_cuts u v T.owner a c e begin
+  obtain ⟨fu,fv,fv1,fv2⟩ := bottom_images e ord
+  have fband (z : ℕ) (hz : v+3≤z) : f z=c+3+z-(v+3) := by
+    change (if z<u then z else if z<fromEnd
+        (WideWarmTall.tall u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e))
+        (WideWarmTall.step (botSpine v T.owner e)+2) then _
+      else fromEnd (WideWarmTall.tall u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e)) 2+z-
+        fromEnd (WideWarmTall.tall u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e))
+          (WideWarmTall.step (botSpine v T.owner e)+2))=_
+    rw [if_neg (by omega : ¬z<u),rd,if_neg (by omega : ¬z<v+3),own]
+  have input (s : Row×ℕ) (hs : s∈[row3 u v p q]++D) (z : ℕ) (hz : z∈s.1) :
+      Names u v z ∧ z≤ar := by
+    rcases List.mem_append.mp hs with h|h
+    · obtain rfl := List.mem_singleton.mp h
+      simp only [row3,WideCompletionRibbon.evenRow,WideCompletionRibbon.head,List.take_of_length_le
+        (by simp : ([3,p,q] : List ℕ).length≤3),List.mem_append,List.mem_cons,List.not_mem_nil,
+        or_false,List.mem_range',Nat.one_mul] at hz
+      unfold Names
+      rcases hz with h|⟨i,hi,rfl⟩ <;> omega
+    · exact sharpTail.entries _ h _ hz
+  have named : ∀ rr∈w0,∀ z∈rr.1,NamedAt a c a' z ∧ z≤a0 := by
+    intro rr hr z hz
+    obtain ⟨t,ht,rfl⟩ := List.mem_map.mp hr
+    obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hz
+    obtain ⟨nm,bd⟩ := input t ht x hx
+    change f u=a at fu
+    change f v=c at fv
+    change f (v+1)=c+1 at fv1
+    change f (v+2)=c+2 at fv2
+    unfold Names at nm
+    unfold NamedAt
+    rw [ap]
+    dsimp only [a0]
+    rcases nm with small|rfl|rfl|rfl|rfl|large
+    · have fx : f x=x := if_pos small
+      rw [fx]
+      have old : v<a := by
+        cases e
+        · rw [begin rfl]
+          omega
+        · have := late rfl
+          omega
+      omega
+    · rw [fu]; omega
+    · rw [fv]; omega
+    · rw [fv1]; omega
+    · rw [fv2]; omega
+    · rw [fband _ large]; omega
   have renewal : RenewalShape K := {
     u := a
     v := c
@@ -110,10 +161,16 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
     words := 2^(m+1)-2
     prefixRows := w0
     ordered := ac
+    positive := by
+      cases e
+      · rw [begin rfl]; omega
+      · have := late rfl; omega
+    evenWords := ⟨r,k.symm⟩
     before := by rw [ap]; omega
     parent_before := by rw [ap]; dsimp only [a0]; omega
     low := kl
     prefix_nonempty := by simp [w0]
+    prefix_names := named
     tail_at := by
       change ar+3*(2^(m+1)-2)+6=T.owner at oldend
       dsimp only [a0]

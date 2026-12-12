@@ -9,6 +9,7 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideRenewedWarm WideWarmNormalize WideXEndpoints WideXDrain
 open LogicUnity.CrossRepo.WideWarmBottom WideSiblingDrain
+open LogicUnity.CrossRepo.WideWarmBottomSource (NamedAt named_shift)
 
 structure Carried {u v n : ℕ} (F : XFrame u v n) where
   lowU : ℕ
@@ -17,14 +18,17 @@ structure Carried {u v n : ℕ} (F : XFrame u v n) where
   words : ℕ
   preWarm : Pat
   ordered : lowU<lowV
+  positive : 0<lowU
+  evenWords : ∃ r, words=2*r
   before : lowV+2<F.owner
   parent_before : F.owner<site
   pre_nonempty : preWarm≠[]
+  pre_names : ∀ r∈preWarm,∀ x∈r.1,NamedAt lowU lowV F.owner x ∧ x≤site
   tail_at : site+(3*words+6)=F.start
   tail : F.window=preWarm++warmAt lowU lowV F.owner site words
   predecessor : completionPredecessor (F.older++F.window) F.owner=lowV+2
   anchors : ∀ r∈F.window,suitable r.1=true →
-    r.1.getD r.2 0=F.owner ∧ r.1.getD (r.2-1) 0=lowV+2
+    r.2<r.1.length ∧ r.1.getD r.2 0=F.owner ∧ r.1.getD (r.2-1) 0=lowV+2
 
 theorem pred_at_first (P W : Pat) (a : ℕ) (own : P.length+1=a) :
     completionPredecessor (P++W) a=fromEnd (W.getD 0 ([],0)).1 3 := by
@@ -66,9 +70,17 @@ def Carried.next {u v n : ℕ} {F : XFrame u v (n+1)} (R : Carried F) (m : ℕ) 
   words := R.words
   preWarm := R.preWarm.map (mapRow (sh F.owner (F.shiftBy m)))
   ordered := R.ordered
+  positive := R.positive
+  evenWords := R.evenWords
   before := by change R.lowV+2<F.owner+_; have := R.before; omega
   parent_before := Nat.add_lt_add_right R.parent_before _
   pre_nonempty := by simp [R.pre_nonempty]
+  pre_names := by
+    intro r hr x hx
+    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hr
+    obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hx
+    have h := R.pre_names s hs z hz
+    exact named_shift R.ordered R.before h.1 h.2
   tail_at := by change R.site+F.shiftBy m+(3*R.words+6)=F.start+F.shiftBy m; have := R.tail_at; omega
   tail := by
     change F.window.map (mapRow (sh F.owner (F.shiftBy m)))=_
@@ -82,7 +94,8 @@ def Carried.next {u v n : ℕ} {F : XFrame u v (n+1)} (R : Carried F) (m : ℕ) 
     intro r hr fit
     obtain ⟨old,ho,rfl⟩ := List.mem_map.mp hr
     have h := R.anchors old ho (by simpa [mapRow,suitable] using fit)
-    exact rowFields_shift old F.owner (F.shiftBy m) (R.lowV+2) (by have := R.before; omega) R.before h
+    exact ⟨by simpa only [mapRow,List.length_map] using h.1,
+      rowFields_shift old F.owner (F.shiftBy m) (R.lowV+2) (by have := R.before; omega) R.before h.2⟩
 
 def carryDrain {u v : ℕ} :
     ∀ (n : ℕ) (F : XFrame u v n) (R : Carried F) (x : Choices n), Carried (xDrain n F x)
@@ -96,16 +109,19 @@ def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K 
   words := K.renewal.words
   preWarm := K.renewal.prefixRows
   ordered := K.renewal.ordered
+  positive := K.renewal.positive
+  evenWords := K.renewal.evenWords
   before := K.renewal.before
   parent_before := K.renewal.parent_before
   pre_nonempty := K.renewal.prefix_nonempty
+  pre_names := K.renewal.prefix_names
   tail_at := K.renewal.tail_at
   tail := K.renewal.tail
   predecessor := K.windowData.predecessor.trans K.renewal.low
   anchors := by
     intro r hr fit
     have h := K.windowData.anchors r hr fit
-    exact ⟨h.2.1,h.2.2.trans K.renewal.low⟩
+    exact ⟨h.1,h.2.1,h.2.2.trans K.renewal.low⟩
 
 theorem actual_cold_carries (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :
     ∃ (u v : ℕ) (F : XFrame u v 0), coldNext m l x j y=F.pattern ∧ Nonempty (Carried F) := by

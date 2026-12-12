@@ -18,6 +18,18 @@ stay fixed; above it the only older names are these four. -/
 def Names (u v : ℕ) (x : ℕ) : Prop :=
   x<u ∨ x=u ∨ x=v ∨ x=v+1 ∨ x=v+2 ∨ v+3≤x
 
+/-- The same interface when a full copy has detached the
+parent address from the old three-column head. -/
+def NamedAt (u v p x : ℕ) : Prop :=
+  x<u ∨ x=u ∨ x=v ∨ x=v+1 ∨ x=v+2 ∨ p≤x
+
+theorem named_shift {u v p x b d : ℕ} (uv : u<v) (vp : v+2<p)
+    (named : NamedAt u v p x) (bound : x≤b) :
+    NamedAt u v (p+d) (sh p d x) ∧ sh p d x≤b+d := by
+  unfold NamedAt at named ⊢
+  unfold sh
+  split <;> omega
+
 structure Tail (u v a : ℕ) (D : Pat) : Prop where
   entries : ∀ r∈D,∀ x∈r.1,Names u v x ∧ x≤a
   odd : ∀ r∈D,suitable r.1=true →
@@ -88,6 +100,39 @@ theorem shifted_children_tail (u v a j k d : ℕ) (ulo : 3<u) (va : v+3<a) (aj :
 
 
 
+/-- A whole number of complete sibling blocks is bounded at
+its own endpoint, even before the next copied warm chart. -/
+theorem blocks_tail {j : ℕ} (F : Frame (j+1)) (u v k : ℕ)
+    (ulo : 3<u) (uv : u<v) (va : v+3<F.owner)
+    (win : F.window=warm u v F.owner k) (n : ℕ) :
+    Tail u v (F.owner+F.layout.width*n) (F.layout.blocks F.owner n) := by
+  let L := F.layout
+  have len : F.childAt=F.owner+3*k+6 := by
+    rw [←F.window_at,win,warm_length]
+    omega
+  have W : L.width=3*k+6+j := by
+    rw [F.layout_width,win,warm_length]
+  induction n with
+  | zero => simpa [Layout.blocks] using Tail.empty u v (F.owner+L.width*0)
+  | succ n ih =>
+    let d := L.width*n
+    have a' : v+3<F.owner+d := by omega
+    have eq : L.atRow (F.owner+L.width*n)=warm u v (F.owner+d) k++
+        (WideLimitPair.children F.owner F.childAt j).map (mapRow (sh F.owner d)) := by
+      change ((F.window++WideLimitPair.children F.owner F.childAt j).map
+        (mapRow (sh F.owner (F.owner+L.width*n-F.owner))))=_
+      rw [show F.owner+L.width*n-F.owner=d by simp [d],
+        List.map_append,win,warm_shift _ _ _ _ _ uv va]
+    rw [Layout.blocks,eq,Nat.mul_succ,←Nat.add_assoc]
+    have upper : F.owner+d+3*k+6≤F.owner+L.width*n+L.width := by dsimp only [d]; rw [W]; omega
+    have bound : F.childAt+j+d≤F.owner+L.width*n+L.width := by
+      dsimp only [d]
+      rw [len,W]
+      omega
+    exact (ih.increase (by omega)).append
+      (((warm_tail u v (F.owner+d) k uv a').increase upper).append
+        ((shifted_children_tail u v F.owner F.childAt j d ulo va F.window_nonempty.le).increase bound))
+
 /-- Each sibling choice contributes already completed rows
 before the new owner, but no new low name or odd test. -/
 theorem next_tail {j : ℕ} (F : Frame (j+1)) (u v k m : ℕ)
@@ -95,38 +140,11 @@ theorem next_tail {j : ℕ} (F : Frame (j+1)) (u v k m : ℕ)
     (win : F.window=warm u v F.owner k) :
     Tail u v (F.next m).owner (F.layout.blocks F.owner (2^m-1)) := by
   let L := F.layout
-  have len : F.childAt=F.owner+3*k+6 := by
-    rw [←F.window_at,win,warm_length]
-    omega
-  have W : L.width=3*k+6+j := by
-    rw [F.layout_width,win,warm_length]
-  have step : ∀ n, Tail u v (F.owner+L.width*n) (L.blocks F.owner n) := by
-    intro n
-    induction n with
-    | zero => simpa [Layout.blocks] using Tail.empty u v (F.owner+L.width*0)
-    | succ n ih =>
-      let d := L.width*n
-      have a' : v+3<F.owner+d := by omega
-      have eq : L.atRow (F.owner+L.width*n)=warm u v (F.owner+d) k++
-          (WideLimitPair.children F.owner F.childAt j).map (mapRow (sh F.owner d)) := by
-        change ((F.window++WideLimitPair.children F.owner F.childAt j).map
-          (mapRow (sh F.owner (F.owner+L.width*n-F.owner))))=_
-        rw [show F.owner+L.width*n-F.owner=d by simp [d],
-          List.map_append,win,warm_shift _ _ _ _ _ uv va]
-      rw [Layout.blocks,eq,Nat.mul_succ,←Nat.add_assoc]
-      have upper : F.owner+d+3*k+6≤F.owner+L.width*n+L.width := by dsimp only [d]; rw [W]; omega
-      have bound : F.childAt+j+d≤F.owner+L.width*n+L.width := by
-        dsimp only [d]
-        rw [len,W]
-        omega
-      exact (ih.increase (by omega)).append
-        (((warm_tail u v (F.owner+d) k uv a').increase upper).append
-          ((shifted_children_tail u v F.owner F.childAt j d ulo va F.window_nonempty.le).increase bound))
   have own : (F.next m).owner=F.owner+L.width*(2^m-1) := by
     change F.owner+F.offset m=_
     rw [F.layout_width]
     rfl
-  exact own.symm ▸ step (2^m-1)
+  exact own.symm ▸ blocks_tail F u v k ulo uv va win (2^m-1)
 
 theorem drain_tail :
     ∀ (j : ℕ) (F : Frame j) (x : Choices j) (u v k : ℕ) (P D : Pat),

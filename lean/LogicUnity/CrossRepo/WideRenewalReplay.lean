@@ -35,7 +35,7 @@ theorem Carried.preWarm_local {u v n : ℕ} {F : XFrame u v n} (R : Carried F) :
     ∀ r∈R.preWarm,suitable r.1=true → Local (F.older++R.preWarm) r := by
   intro r hr fit
   have hw : r∈F.window := by rw [R.tail]; exact List.mem_append_left _ hr
-  obtain ⟨hi,lo⟩ := R.anchors r hw fit
+  obtain ⟨_,hi,lo⟩ := R.anchors r hw fit
   unfold Local
   change _ ∨ (r.1.getD r.2 0-1<(F.older++R.preWarm).length ∧
     completionPredecessor (F.older++R.preWarm) (r.1.getD r.2 0)≤r.1.getD (r.2-1) 0)

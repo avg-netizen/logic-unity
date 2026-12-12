@@ -65,6 +65,58 @@ theorem drain_last_archived :
     have e : F.older<+:G.older := List.prefix_append ..
     exact ⟨D,a,e.trans pr,ln,al,eq,endpt⟩
 
+/-- Sharpen the last archived slice: all rows strictly before
+its warm block already respect that block's starting address. -/
+theorem drain_last_archived_sharp :
+    ∀ (n : ℕ) (F : Frame (n+1)) (x : Choices (n+1)) (u v k : ℕ) (P D : Pat),
+      3<u → u<v → v+3<F.owner → F.window=warm u v F.owner k →
+      F.older=P++D → Tail u v F.owner D →
+      ∃ D' a, v+3<a ∧ Tail u v a D' ∧
+        (drain (n+1) F x).older=P++D'++warm u v a k ∧
+        a+(3*k+6)=(drain (n+1) F x).owner
+  | 0,F,x,u,v,k,P,D,ulo,uv,va,W,ed,old => by
+    let L := F.layout
+    let q := 2^(x.1+1)-2
+    let d := L.width*q
+    let a := F.owner+d
+    let R := L.blocks F.owner q
+    have wr : L.width=3*k+6 := by rw [F.layout_width,W,warm_length]
+    have count : q+1=2^(x.1+1)-1 := by
+      dsimp [q]
+      rw [pow_succ]
+      have := Nat.two_pow_pos x.1
+      omega
+    have one : L.atRow a=warm u v a k := by
+      change ((F.window++WideLimitPair.children F.owner F.childAt 0).map
+        (mapRow (sh F.owner (a-F.owner))))=_
+      rw [WideLimitPair.children,List.append_nil,show a-F.owner=d by simp [a],W,
+        warm_shift _ _ _ _ _ uv va]
+    have rt : Tail u v a R := blocks_tail F u v k ulo uv va W q
+    refine ⟨D++R,a,by dsimp [a]; omega,(old.increase (by dsimp [a]; omega)).append rt,?_,?_⟩
+    · change F.older++L.blocks F.owner (2^(x.1+1)-1)=_
+      rw [←count,Layout.blocks]
+      change F.older++(R++L.atRow a)=_
+      rw [ed,one]
+      simp only [List.append_assoc]
+    · change F.owner+d+(3*k+6)=F.owner+F.offset (x.1+1)
+      rw [Frame.offset,←F.layout_width,←count,Nat.mul_succ,←wr]
+      dsimp only [d,L]
+      omega
+  | n+1,F,x,u,v,k,P,D,ulo,uv,va,W,ed,old => by
+    let G := F.next (x.1+1)
+    let R := F.layout.blocks F.owner (2^(x.1+1)-1)
+    have le : F.owner≤G.owner := by change F.owner≤F.owner+_; omega
+    have win : G.window=warm u v G.owner k := by
+      change F.window.map (mapRow (sh F.owner (F.offset (x.1+1))))=_
+      rw [W,warm_shift _ _ _ _ _ uv va]
+      rfl
+    have rt : Tail u v G.owner R := next_tail F u v k _ ulo uv va W
+    have eq : G.older=P++(D++R) := by
+      change F.older++R=_
+      rw [ed,List.append_assoc]
+    exact drain_last_archived_sharp n G x.2 u v k P (D++R) ulo uv (va.trans_le le) win eq
+      ((old.increase le).append rt)
+
 /-- The archived warm block at the bottom is not just a
 syntactic match: here it is the last exact sibling block. -/
 theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
@@ -76,7 +128,7 @@ theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
       v+3<a ∧ a+3*k+6=T.owner ∧ Stable P ∧ Ready v T.older ∧
       F.older=P++evenRows [3,p,q] u v ∧
       T.older=F.older++D++warm u v a k ∧
-      Tail u v T.owner (D++warm u v a k) ∧ T.window=warm u v T.owner k := by
+      Tail u v a D ∧ Tail u v T.owner (D++warm u v a k) ∧ T.window=warm u v T.owner k := by
   let F := nextFrame m
   let G := F.withCount (2^(l+1))
   let T := drain (2^(l+1)) G x
@@ -94,22 +146,20 @@ theorem actual_last_archived (m l : ℕ) (x : Choices (2^(l+1))) :
   have rp : 0<2^(l+1) := Nat.two_pow_pos _
   have gen (n : ℕ) (pos : 0<n) (xs : Choices n) :
       let R := drain n (F.withCount n) xs
-      ∃ B a, F.older<+:B ∧ B.length+1=a ∧ v+3<a ∧
-        R.older=B++warm u v a k ∧ a+(3*k+6)=R.owner := by
+      ∃ D a, v+3<a ∧ Tail u v a D ∧
+        R.older=F.older++D++warm u v a k ∧ a+(3*k+6)=R.owner := by
     cases n with
     | zero => omega
-    | succ t => exact drain_last_archived t (F.withCount (t+1)) xs u v k uv a0 win
-  have last := gen _ rp x
-  obtain ⟨B,a,pr,as,va,older,eo⟩ := last
-  obtain ⟨D,ed⟩ := pr
-  have whole : T.older=F.older++D++warm u v a k := by rw [older,←ed]
+    | succ t =>
+      exact drain_last_archived_sharp t (F.withCount (t+1)) xs u v k F.older [] u3 uv a0 win
+        (by simp [Frame.withCount]) (Tail.empty ..)
+  obtain ⟨D,a,va,bounded,whole,eo⟩ := gen _ rp x
   have r0 : Ready v F.older := old.symm ▸ initial_ready pv st
   have ready := drain_ready _ G x u v k uv a0 win r0
-  have gOld : G.older=F.older++[] := by simp [G,Frame.withCount]
-  obtain ⟨D',ed',td⟩ := drain_tail _ G x u v k F.older [] u3 uv a0 win gOld (Tail.empty ..)
-  have eds : D'=D++warm u v a k := List.append_right_injective F.older
-    (ed'.symm.trans (by simpa only [List.append_assoc] using whole))
-  exact ⟨P,D,u,v,p,q,a,u3,uv,p3,pq,qu,pv,va,by omega,st,ready,old,whole,eds ▸ td,WT⟩
+  have upper : a≤T.owner := by change a+(3*k+6)=T.owner at eo; omega
+  have block : Tail u v T.owner (warm u v a k) := eo ▸ warm_tail u v a k uv va
+  exact ⟨P,D,u,v,p,q,a,u3,uv,p3,pq,qu,pv,va,eo,st,ready,old,whole,bounded,
+    (bounded.increase upper).append block,WT⟩
 
 end LogicUnity.CrossRepo.WideWarmLastArchive
 

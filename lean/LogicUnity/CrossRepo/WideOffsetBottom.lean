@@ -13,9 +13,7 @@ open LogicUnity.CrossRepo.WideWarmBottom WideRenewedWarm WideWarmSweep
 open LogicUnity.CrossRepo.WideCleanupMiddle WideNormalizationTrace
 open LogicUnity.CrossRepo.WideCleanupPair (stable_append_local)
 open LogicUnity.CrossRepo.WideArchive (Slice)
-
-def NamedAt (u v p x : ℕ) : Prop :=
-  x<u ∨ x=u ∨ x=v ∨ x=v+1 ∨ x=v+2 ∨ p≤x
+open LogicUnity.CrossRepo.WideWarmBottomSource (NamedAt)
 
 structure SourceRows (u v p b : ℕ) where
   headRow : Row×ℕ

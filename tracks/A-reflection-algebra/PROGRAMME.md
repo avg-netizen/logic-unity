@@ -1054,3 +1054,8 @@ return for a shifted parent. The source interface records a
 bounded slice, its first predecessor, and its suitable-row
 anchors; the new window retains all three. This local result
 does not assume a native parent address.
+
+[A-R332](notes/A-R332.md) sharpens the bound on the prefix
+before the last archived warm block to that block's own
+start. The allowed names, predecessor and bound survive
+all remaining X-frame shifts to the actual cold endpoints.
