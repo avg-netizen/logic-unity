@@ -1295,3 +1295,7 @@ separate uniform bound below omega^(omega^omega).
 [A-R408–411](notes/A-R411.md) proves the next
 native echo's bounded copy, its one completion,
 and the resulting literal prefix.
+
+[A-R412–415](notes/A-R415.md) checks the echo's next six-entry read. It
+copies the indicated native address interval and adds one completion,
+with the residual word tape preserved exactly.
