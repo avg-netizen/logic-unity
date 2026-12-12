@@ -1347,3 +1347,8 @@ resulting older companions.
 warm-header ancestor stack, including recalls of tiles with
 more than one warm block. The seed's remaining rank obligations
 are the original native companions, not the intermediate headers.
+
+[A-R452–459](notes/A-R459.md) checks the exact source and replay
+of the first original native companion, then identifies the live
+archive word and the positive carrier's moving third port.
+The resulting limit's rank remains open.
