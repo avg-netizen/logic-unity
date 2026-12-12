@@ -2471,3 +2471,10 @@ no error. Printed axiom sets in the log are `propext`, `Classical.choice`,
 `Quot.sound` or subsets. `pytest`: 93 passed. The root target
 `LogicUnity` (which does not import the recent `Raw*` and Astra A7/A8
 modules) was not rebuilt.
+
+## 2026-12-12 · Audit of the I3 route · A-R753–757
+
+Read A-R651 against the Astra–Qi manuscript (Lemma 3, section 8) and
+Qi's notes (realization remark, notation for steps above 1), and against
+A-R319. Filed as [A-R757](tracks/A-reflection-algebra/notes/A-R757.md).
+A reading audit; nothing was formalized.

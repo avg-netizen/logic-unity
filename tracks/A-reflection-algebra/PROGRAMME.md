@@ -1646,3 +1646,10 @@ limit calls. One arbitrary row over a pattern of short rows is
 ranked. Of 112 two-row patterns two remain open, of 4,032
 three-row patterns 384. The theorem for short rows now has a
 single proof, `AstraA7.thin_ranked`.
+
+[A-R753–757](notes/A-R757.md) audits the I3 route of A-R651
+by reading it against its sources. No gap was found. The
+initial certificates rest on the Lean-checked compiler of
+A-R319, the closure on an unrefereed extension lemma and a
+completion clause that is only sketched. The route handles
+unbounded indices without ω-linedness.
