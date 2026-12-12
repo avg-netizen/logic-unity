@@ -657,3 +657,12 @@ unranked. Any coherent ordinal realization gives the exact ranks after
 its gaps are removed. The next supplier can therefore certify a
 well-order directly on finite codes. This does not identify the
 effective canonical tables or implement L(1) in literal Qi rows.
+
+[A-R269](notes/A-R269.md) replaces the noncomputable all-minima atlas
+with an executable window compiler for an ordered code enumeration.
+Faithful Boolean atom tests run the same long-partner and Howard
+queries; a core-covering enumeration supplies exact ranks. Wilken's
+2007 effective presentation meets the needed mathematical interface:
+an alternative supplier exists at source-backed proof grade. Its
+ordinal term algorithms have not been ported here. The exact
+all-minima atlas and literal Qi implementation remain separate.
