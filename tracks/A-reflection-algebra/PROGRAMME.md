@@ -1519,3 +1519,11 @@ unconditionally for every valid pattern. The normalized
 budget at the least recurrent live row forces all infinite
 raw paths to grow beyond every length bound. General I-1
 is now exactly the remaining constrained-spine obstruction.
+
+[A-R646–651](notes/A-R651.md) gives an I3 rank-existence
+argument for every valid raw BLP, using bounded owners and
+finite model changes. Lean checks that linear self-copy
+reproduces every dyadic E child and checks the abstract
+least-bad-cap implication. The set-theoretic argument
+is external; unconditional well-foundedness and ordinal
+identification still remain open.
