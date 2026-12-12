@@ -1291,3 +1291,7 @@ fan, then checks the next literal transfer including
 its single nonempty completion. Native rank existence
 remains open. The archive termination budget has a
 separate uniform bound below omega^(omega^omega).
+
+[A-R408–411](notes/A-R411.md) proves the next
+native echo's bounded copy, its one completion,
+and the resulting literal prefix.
