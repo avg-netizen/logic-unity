@@ -2497,3 +2497,19 @@ related by the attaching map of A-R732 whose insertion lists are
 The pattern base, root at 3, then k rows (2,3,i,i+1)/1 is ranked
 for every k. After k calls its terminal has 2k+5 entries (paper
 argument, checked for k ≤ 32 by the lane's model). Not proved.
+
+**DEFINITION (clean pattern, late closure).**
+[A-R747](tracks/A-reflection-algebra/notes/A-R747.md). Every valid
+clean pattern is ranked if and only if `LateClosure` holds: no M
+failure over a ranked prefix through a copied row whose source
+jumps strictly past the lower cut.
+
+**CONSTRAINT (deletion is not simulated).**
+A-R747, `deletion_obstruction`: a thin call need not be matched by
+any path of the thick pattern. The deletion lemma of the handoff
+has no proof by simulation; its truth is open.
+
+**CONJECTURE (clean patterns).**
+Every valid clean pattern is ranked. Evidence: the coloured class,
+the preservation of external (source, head) pairs under internal
+calls, and no infinite path found. Not proved.

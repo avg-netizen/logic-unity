@@ -87,3 +87,5 @@ Launch:
 Status 2026-12-12: `I1-completion` finished (one run) and is filed as
 `tracks/A-reflection-algebra/notes/A-R742.md`; its modules are registered in
 `lean/verification/i1/Dec12ResearchSuite.lean`, not in `lean/LogicUnity.lean`.
+`I1-wide` finished (one run) and is filed as `tracks/A-reflection-algebra/notes/A-R747.md`.
+Second runs use `BRIEF-2.md` in each lane directory and write `REPORT-2.md`.

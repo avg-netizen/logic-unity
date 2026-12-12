@@ -65,6 +65,10 @@ distinct difficulties are known, one per lane (see your lane brief).
   In 400 calls neither performs a completion; their five-entry rows move a
   name to a target just after the copied segment. They belong to lane
   I1-wide.
+- A-R747 (lane I1-wide, run 1): `AstraA8.attach`, `attach_exact`,
+  `clean_iff_lateClosure`, `colored_ranked`, `top_ranked`,
+  `closed_attach`, `deletion_obstruction` (the deletion simulation is
+  false). The clean class requires heads at least 3.
 - Avoid duplicated effort: before choosing a target, read the other lane's
   `REPORT.md` (`lanes/astra/I1-completion/`, `lanes/astra/I1-wide/`) and
   the handoff's latest section. If the other lane already owns or has

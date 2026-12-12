@@ -1629,3 +1629,12 @@ call over a complete prefix are determined by that prefix.
 A literal pair of patterns shows that an insertion chain is
 not transported by the attaching map, so the lemma of A-R732
 does not extend unchanged to rows that need completion.
+
+[A-R743–747](notes/A-R747.md), from the Astra lane on wide
+rows: for clean patterns (roots, limit nodes, non-suitable
+rows with head at least 3) rank existence is equivalent to
+excluding one kind of M failure, a copied row whose source
+jumps strictly past the lower cut. A decidable colouring
+condition gives an unconditional ranked class of arbitrary
+width that contains genuine jumps. The simulation behind the
+proposed deletion lemma is false.

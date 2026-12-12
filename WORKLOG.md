@@ -2428,3 +2428,12 @@ and registered in `Dec12ResearchSuite.lean`. The modules are not
 imported by `lean/LogicUnity.lean`; the root package was not rebuilt.
 `thin_ranked` duplicates `short_patterns_ranked`. The run log is not
 committed.
+
+## 2026-12-12 · Lane I1-wide filed · A-R743–747
+
+Astra 6.3 (high), one run, seven Lean files. `lake build` of
+`LogicUnity.Lanes.AstraA8.Controls` and the other AstraA8 modules
+succeeded here (3,609 jobs), no `sorry`, standard axioms. Filed as
+[A-R747](tracks/A-reflection-algebra/notes/A-R747.md) and registered in
+`Dec12ResearchSuite.lean`; not imported by `lean/LogicUnity.lean`. The
+run log and the lane's cached `leanpath.txt` are not committed.
