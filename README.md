@@ -2,6 +2,19 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Seven-row BO returns and finite generator readings · 2026-12-11
+
+[BO rank is equivalent to two families of anchor tests](tracks/A-reflection-algebra/notes/A-R251.md)
+on seven-row suffixes reached from actual BO children. Every return
+ends in [an empty word with one stem](tracks/A-reflection-algebra/notes/A-R252.md).
+Reopening it decreases the local archive index. A fresh call can
+retain a longer prefix, so global BO termination remains open.
+
+[Generator observations](tracks/A-reflection-algebra/notes/A-R253.md)
+identify any row of the 16-row model with four adaptive readings
+or eight consecutive readings. Both bounds are sharp. The proofs
+extend to any critical cycle satisfying the stated height law.
+
 ## I-1 · Descent through four-row returns · 2026-12-11
 
 [The new BO measure](tracks/A-reflection-algebra/notes/A-R249.md)

@@ -989,3 +989,20 @@ composition to the A-R248 tuple game at depth zero. In the finite
 model, the action on critical indices preserves composition but
 forgets distinctions needed for application. A comparison based
 solely on these actions cannot supply the desired homomorphism.
+
+### X0023 · I-1 · Two exact interfaces
+
+[A-R251](tracks/A-reflection-algebra/notes/A-R251.md) connects the
+normalized BO escape children and width charts to the four-row
+analysis through the weaker bound on old entries.
+[A-R252](tracks/A-reflection-algebra/notes/A-R252.md) recovers
+literal mixed archive marks from cap returns and verifies the
+E step followed by normalization back to a raw rank question.
+
+[A-R253](tracks/A-reflection-algebra/notes/A-R253.md) gives an
+observational characterization of dyadic residues for critical
+cycles. This supplies a test for a candidate projection from the
+finite action side of LU-A-D1. Lineages III25 studies congruences of
+the operation tables. To combine the two results one must identify
+the operations and prove compatibility on the same representations.
+The bridge to additive reflection remains open.

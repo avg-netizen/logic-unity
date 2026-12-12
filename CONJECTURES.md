@@ -2317,3 +2317,19 @@ algebra. The 16-row model realizes both operations and distinguishes
 actions sharing a first moved index. The actions themselves cannot
 support application without additional information. This leaves
 the unification with additive reflection and raw rows open.
+
+### X0023 · I-1 · BO rank and finite action codes
+
+[A-R251](tracks/A-reflection-algebra/notes/A-R251.md) and
+[A-R252](tracks/A-reflection-algebra/notes/A-R252.md) reduce BO rank
+in both directions to the raw cuts reached by reopening the last
+unit stem. The remaining problem is to rank successive fresh calls
+with the same external owner and extended carried prefixes. A strict
+decrease for the last mark alone does not compare those calls.
+
+[A-R253](tracks/A-reflection-algebra/notes/A-R253.md) settles the
+generator observation question under the critical cycle hypotheses.
+At precision k the optimal adaptive depth is k. The fixed consecutive
+window has length 2^(k−1) for positive k. It remains to determine
+which hypotheses suffice for both application and composition to
+descend to these minimal residue codes.

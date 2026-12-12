@@ -555,3 +555,17 @@ Compare successive finite sizes with an explicit bound on the number
 of generator observations needed to recover a row. A single critical
 action already loses information at 16 rows. The first long partner
 construction remains open under the A-R247 constraint.
+
+### X0023 · Continue from actual seven-row returns
+
+[A-R251](notes/A-R251.md) and [A-R252](notes/A-R252.md) give exact
+tests at seven rows, at completed endpoints and after reopening
+the final unit stem. Next compare a fresh call at the resulting
+raw cut with its caller. The external owner is fixed while the
+predecessor contains the old exit. A measure must account for
+regeneration of packets at that owner.
+
+[A-R253](notes/A-R253.md) determines the full cost of generator
+readings for critical cycles. Test whether both operations respect
+the residue codes, using the pinned III25 results where their
+hypotheses match. The first long partner remains open.

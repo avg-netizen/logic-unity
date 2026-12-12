@@ -2200,3 +2200,24 @@ matched their pins and contents apart from file modes.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 89 tests. No new supervisor round ID was issued for this
 manual continuation.
+
+### 2026-12-11 · X0023-8a39e9ed · I-1
+
+[A-R251](tracks/A-reflection-algebra/notes/A-R251.md) proves the
+equivalence of BO rank with the two matched seven-row families.
+[A-R252](tracks/A-reflection-algebra/notes/A-R252.md) follows all
+returns through a final empty-word unit stem to a raw cut of
+strictly smaller local archive index. The new predecessor carries
+the full old prefix. Global termination remains open.
+[A-R253](tracks/A-reflection-algebra/notes/A-R253.md) proves sharp
+fixed and adaptive generator bounds uniformly for critical cycles
+and instantiates them at 16 rows. Compared with the pinned Lineages
+III25 congruence and projection files at `0b62da0e`.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,503 local modules and 16,275 audited theorems under
+propext, Classical.choice and Quot.sound. All 1,511 source hashes
+matched. All nine Lake checkouts matched their revisions and file
+contents apart from modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 89 tests.
