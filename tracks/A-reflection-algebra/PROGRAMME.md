@@ -969,3 +969,9 @@ sibling path, including all old low names and odd predecessors.
 for all positive widths and sibling paths, exactly 7·2^m raw
 moves reach the mixed limit, with an executable evaluator.
 The seed ranks exactly when all of these mixed limits rank.
+
+[A-R317](notes/A-R317.md) answers the positive dependent-tuple
+gap in Lineages R10 under the same local filter extension
+hypothesis. All graph outputs coexist over one visible tuple;
+permuting them retains the graph witness in its projection
+fiber and gives at least 2^κ distinct top maps.
