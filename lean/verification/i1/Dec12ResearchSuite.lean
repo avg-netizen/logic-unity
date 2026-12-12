@@ -154,3 +154,5 @@ import LogicUnity.CrossRepo.WideEarlyAtomResidual
 import LogicUnity.CrossRepo.WideLateResidual
 import LogicUnity.CrossRepo.WideActualDryReturn
 import LogicUnity.CrossRepo.RawInfiniteDichotomy
+import LogicUnity.CrossRepo.RawCappedSpine
+import LogicUnity.CrossRepo.RawSpineCompletion

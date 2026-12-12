@@ -1504,3 +1504,8 @@ literal system: protected prefixes stabilize on every
 infinite path. Failure of rank is exactly a reachable
 literal cycle or a growing path with one stable valid
 infinite spine. No large-cardinal hypothesis is used.
+
+[A-R630–633](notes/A-R633.md) shows that finite-cap
+accessibility rules out cycles and requires arbitrarily
+late cap escapes in any growing obstruction. Infinitely
+many M steps force its whole stable spine to be complete.
