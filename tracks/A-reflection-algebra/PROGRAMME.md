@@ -993,3 +993,8 @@ from full rank existence. Under I3 each finite E cap has a
 finite exhaustive raw call tree, while the omega-lined base
 cannot be obtained inside a single monogenic order-omega
 critical-point set. Lean checks exhaustion and the separation.
+
+[A-R321](notes/A-R321.md) verifies that the actual wide seed
+instantiates the X countdown, including the old copied window
+and its local completions. The new executable endpoints are
+ordinary limits with no active X left.

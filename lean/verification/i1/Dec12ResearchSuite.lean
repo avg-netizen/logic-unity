@@ -42,3 +42,4 @@ import LogicUnity.CrossRepo.WideWarmNormalize
 import LogicUnity.CrossRepo.WideXDrain
 import LogicUnity.CrossRepo.OmegaLinedSeeds
 import LogicUnity.CrossRepo.BoundedRawSearch
+import LogicUnity.CrossRepo.WideXEndpoints

@@ -24,6 +24,9 @@ structure MixedShape (Q : Pat) where
   stable : Stable prefixRows
   base_in_prefix : base<+:prefixRows
   native : (⟨v,[([0,1,2,u,v,v+1],3)]⟩ : Slice).Present prefixRows
+  windowData : BottomWindow prefixRows lastOwner start
+  base_in_older : base<+:windowData.older
+  native_older : (⟨v,[([0,1,2,u,v,v+1],3)]⟩ : Slice).Present windowData.older
   shape : Q=mixedLimit prefixRows u v lastOwner start
 
 theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
@@ -49,18 +52,21 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
   obtain ⟨carry,stop⟩ := source_in_prefix P D F u v p q T.owner pv (older ▸ T.owner_at) sourcep
   have begin : e=false → a=T.owner+1 := anchor.1
   have late : e=true → T.owner+1<a := anchor.2
-  obtain ⟨G,a',c',prefix',st',addr',lo',ac',pair⟩ :=
+  obtain ⟨G,a',c',K,olderPrefix,st',addr',lo',ac',pair⟩ :=
     bottom_pair F D u v p q T.owner a c e ulo uv pq qu vb begin late ac addr st tail carry stop
   have E : bottom C e F a c=(F++evens [u,v,v+1] [v+2,v+3] a c)++
       [WideWarmTall.tallRequest u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e)] :=
     bot_of_site C e F a c T.owner rfl rfl rfl
   have pair' := E.symm ▸ pair
-  have baseG := T.base_in_older.trans (pt.trans prefix')
+  have baseK := T.base_in_older.trans (pt.trans olderPrefix)
+  have ke : K.older<+:G := ⟨K.window,K.shape.symm⟩
+  have baseG := baseK.trans ke
   obtain ⟨old0,old1⟩ := retains_two_rows P D u v p q pv
-  have read0 := (older.symm ▸ old0).extend (pt.trans prefix')
-  have read1 := (older.symm ▸ old1).extend (pt.trans prefix')
+  have readK := (older.symm ▸ old0).extend (pt.trans olderPrefix)
+  have read0 := readK.extend ke
+  have read1 := (older.symm ▸ old1).extend ((pt.trans olderPrefix).trans ke)
   obtain ⟨exit,lim⟩ := bottom_replay G u v a' c' addr' ulo uv lo' ac' baseG st' read0 read1
-  refine ⟨mixedLimit G u v a' c',?_,lim,⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,rfl⟩⟩⟩
+  refine ⟨mixedLimit G u v a' c',?_,lim,⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,baseK,readK,rfl⟩⟩⟩
   have full := ((early.append sweep).append pair').append exit
   rwa [show (2*(2*r)+1)+3*r+2+4=7*2^m by omega] at full
 

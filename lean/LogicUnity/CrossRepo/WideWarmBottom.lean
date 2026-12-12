@@ -171,6 +171,19 @@ theorem source_even_rows {u v p q b : ℕ} (f : ℕ → ℕ) :
   simp [row3,evenRow,LogicUnity.CrossRepo.WideCompletionRibbon.head,mapRow,suitable,
     retainedHead,transferRequest]
 
+/-- The first mapped native row is the actual owner of this
+whole copied window, from which the next ordinary node E reads. -/
+structure BottomWindow (G : Pat) (a c : ℕ) where
+  older : Pat
+  window : Pat
+  shape : G=older++window
+  owner_at : older.length+1=a
+  start_at : a+window.length=c
+  nonempty : a<c
+  bounded : ∀ r∈window,∀ x∈r.1,x≤c
+  stableOlder : Stable older
+  localWindow : ∀ r∈window,suitable r.1=true → Local (older++window) r
+
 /-- Both literal M moves at the bottom return. The long copy
 uses the predecessor of its *own first copied row*. -/
 theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
@@ -179,7 +192,8 @@ theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
     (ac : a<c) (addr : P.length+1=c) (stable : Stable P)
     (tail : Tail u v b D)
     (present : (source u v p q b D).Present P) (stop : (source u v p q b D).stop=b+1) :
-    ∃ P' a' c', P<+:P' ∧ Stable P' ∧ P'.length+1=c' ∧ v+2<a' ∧ a'<c' ∧
+    ∃ P' a' c', ∃ K : BottomWindow P' a' c',
+      P<+:K.older ∧ Stable P' ∧ P'.length+1=c' ∧ v+2<a' ∧ a'<c' ∧
       Replay 2 ((P++evens [u,v,v+1] [v+2,v+3] a c)++
         [tallRequest u v (botSpine v b e) a c (parityPad e)])
         (P'++evens [u,v,v+1] [v+2] a' c') := by
@@ -206,14 +220,14 @@ theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
       else fromEnd (tall u v w a c pad) 2+x-fromEnd (tall u v w a c pad) (step w+2))=_
     rw [if_neg (by omega : ¬x<u),rd,if_neg (by omega : ¬x<v+3),own]
   have fp : f (v+3)=L := by rw [fband _ le_rfl]; omega
-  obtain ⟨fu,fv,_,fl⟩ := bottom_images e ord
+  obtain ⟨fu,fv,fv1,fl⟩ := bottom_images e ord
   change f u=a at fu
   change f v=c at fv
+  change f (v+1)=c+1 at fv1
   change f (v+2)=c+2 at fl
   have qLen : Q.length+1=L := by
     simp [Q,evens_length,L]
     omega
-  have plen : P<+:P' := (List.prefix_append ..).trans (List.prefix_append ..)
   have startL : A.start=v+3 := rfl
   have sLen : S=L+(b-(v+3)) := by
     have h := stop
@@ -283,7 +297,45 @@ theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
   have sQ : Q.length≤P'.length := (List.prefix_append Q R).length_le
   have h2 := cOf (by omega : P'.length≠1) (cf hm)
     (by simp [transferRequest,show a≠0 by omega]) (by simp [transferRequest])
-  exact ⟨P',L,S,plen,stm,rfl,by omega,by rw [sLen]; omega,
+  have fBound (x : ℕ) (named : Names u v x) (xb : x≤b) : f x≤S := by
+    unfold Names at named
+    rcases named with lt|rfl|rfl|rfl|rfl|band
+    · have f' : f x=x := if_pos lt
+      rw [f',sLen]
+      omega
+    · rw [fu,sLen]; omega
+    · rw [fv,sLen]; omega
+    · rw [fv1,sLen]; omega
+    · rw [fl,sLen]; omega
+    · rw [fband _ band,sLen]; omega
+  have boundR : ∀ r∈R,∀ x∈r.1,x≤S := by
+    intro r hr x hx
+    have eR : R=([row3 u v p q]++D).map (mapRow f) := by simp [R]
+    rw [eR] at hr
+    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hr
+    obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hx
+    have use : s∈A.rows := List.mem_append_left _ hs
+    have n := (names_source ulo uv pq qu vb tail s use z hz).1
+    apply fBound _ n
+    rcases List.mem_append.mp hs with first|inD
+    · obtain rfl := List.mem_singleton.mp first
+      simp only [row3,evenRow,LogicUnity.CrossRepo.WideCompletionRibbon.head,
+        List.take_of_length_le (by simp : ([3,p,q] : List ℕ).length≤3),
+        List.mem_append,List.mem_cons,List.not_mem_nil,or_false,List.mem_range',Nat.one_mul] at hz
+      rcases hz with h|⟨i,hi,rfl⟩ <;> omega
+    · exact (tail.entries _ inD _ hz).2
+  let K : BottomWindow P' L S := {
+    older := Q
+    window := R
+    shape := rfl
+    owner_at := qLen
+    start_at := by simp only [S,P',List.length_append]; omega
+    nonempty := by rw [sLen]; omega
+    bounded := boundR
+    stableOlder := stQ
+    localWindow := by simpa only [P',List.append_nil] using ld []
+  }
+  exact ⟨P',L,S,K,List.prefix_append ..,stm,rfl,by omega,by rw [sLen]; omega,
     .transient h1 mv1 (.transient h2 hm (.done _))⟩
 
 end LogicUnity.CrossRepo.WideWarmBottom
