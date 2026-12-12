@@ -1576,3 +1576,8 @@ completion cost of M as the original sum of insertion
 lengths. A four-entry step-one terminal on a complete
 tape can create arbitrarily many nonempty chains in one
 copy, so recurring M is not the affine E problem.
+
+[A-R708–712](notes/A-R712.md) proves that the address-only
+calculus can use any cofinal set of copy counts, not only
+powers of two. The equivalence is pointwise for valid
+words and does not change the recurring-M obligation.
