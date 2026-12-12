@@ -1077,3 +1077,9 @@ bottom and the exact one-link exit: every such E child
 reaches a new mixed limit in 7r+9 transient moves.
 Its next X conversion reads the translated pair, not a
 fresh native row.
+
+[A-R336](notes/A-R336.md) removes the coherence requirement
+on the finite linedness witnesses used for rank existence.
+Arbitrarily long finite lines at one fixed triple suffice.
+Lean checks the branchwise ordinal-budget induction; the
+ambient embedding interpretation is a hand argument.
