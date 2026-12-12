@@ -25,7 +25,7 @@ noncomputable def coldFan {Q : Pat} {k d : ℕ} (V : ColdWord Q k d)
       (archive_linked F V.packed D (Or.inr ⟨rfl,rfl⟩) (Or.inl rfl) ok (cnt m))
   have live (m : ℕ) : (S m).packed.word≠[] := fun e=>nonempty ((word m).symm.trans e)
   let child (m : ℕ) : WideStoreControl.State k := .opened (S m) (moved m) (linked m) (live m)
-  refine ⟨ℕ,child,?_,?_,?_⟩
+  refine ⟨ℕ,child,?_,?_,?_,?_⟩
   · intro m
     apply budget_lower
     have tokens : (moved m).tokens=(native m).tokens :=
@@ -43,6 +43,9 @@ noncomputable def coldFan {Q : Pat} {k d : ℕ} (V : ColdWord Q k d)
     change HasRankRaw F.pattern α ↔ _
     have ex (m : ℕ) : E F.pattern (m+1)=some (S m).pattern := by rw [ColdWord.frame_shape]; exact exp m
     exact limit_rank_iff_replay F.is_limit ex (fun m=>Replay.done (S m).pattern)
+  · intro m
+    have ex : E F.pattern (m+1)=some (S m).pattern := by rw [ColdWord.frame_shape]; exact exp m
+    exact RawLiteralReach.Reaches.openAt F.is_limit ex
 
 end LogicUnity.CrossRepo.WideStoreColdStep
 

@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.WideLinkedPacked
 import LogicUnity.CrossRepo.WideBandOrigin
+import LogicUnity.CrossRepo.RawLiteralReach
 
 /-! A read context has an actual stable target head and
 a retained source. Following a seed moves its source
@@ -12,7 +13,7 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareExit WideBareRibbon WideRibbonSeedLink WideRibbonPrefix
 open LogicUnity.CrossRepo.WideRibbonSeedLink WideBandOrigin WideLinkedPacked WideArchiveMap
 open LogicUnity.CrossRepo.WideWarmRibbon WideCompletionWord WideHeadCompletion WideHeadHistory
-open LogicUnity.CrossRepo.WideNormalizationTrace
+open LogicUnity.CrossRepo.WideNormalizationTrace RawLiteralReach
 
 structure Chart (P : Pat) where
   fixed : Pat
@@ -35,6 +36,7 @@ structure Chart (P : Pat) where
   history : History fixed anchor site depth
   exactRank : ∀ α : Ordinal.{0},HasRankRaw P α ↔
     HasRankRaw (fixed++band.rows.map (mapRow (ribbonMap u v parent anchor site))) α
+  reaches : Reaches P (fixed++band.rows.map (mapRow (ribbonMap u v parent anchor site)))
 
 def Chart.read {P : Pat} (C : Chart P) : Pat :=
   C.fixed++C.band.rows.map (mapRow (ribbonMap C.u C.v C.parent C.anchor C.site))
@@ -59,6 +61,7 @@ def ofHead {P : Pat} (H : HeadExit P) : Chart P where
   depth := H.depth+1
   history := target_history
   exactRank := fun _=>H.rank_iff
+  reaches := replay_reaches H.replay
 
 theorem Chart.seed_map {P : Pat} (C : Chart P) (O : Origin C.band) :
     mapRow (ribbonMap C.u C.v C.parent C.anchor C.site)
@@ -97,9 +100,10 @@ def Chart.follow {P : Pat} (C : Chart P) (O : Origin C.band) (single : C.band.ro
     C.siteAbove C.fixedAt C.stable
   refine ⟨C.fixed,O.source,O.oldU,O.oldV,O.oldParent,C.anchor,C.site,
     O.positive,O.order,O.oldAbove,gap,C.siteAbove,O.earlierBand,retained,C.fixedAt,C.stable,
-    C.depth,C.history,?_⟩
-  intro α
-  exact (C.exactRank α).trans ((shape.symm ▸ step).rank_iff)
+    C.depth,C.history,?_,?_⟩
+  · intro α
+    exact (C.exactRank α).trans ((shape.symm ▸ step).rank_iff)
+  · exact C.reaches.trans (replay_reaches (shape.symm ▸ step))
 
 theorem Chart.follow_fixed {P : Pat} (C : Chart P) (O : Origin C.band)
     (single : C.band.rows.length=1) :

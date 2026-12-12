@@ -10,7 +10,7 @@ open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.CrossRepo.WideReadChart WideStoreControl WideArchiveFrame WideArchiveStore WideArchiveBudget
 open LogicUnity.CrossRepo.WideBareRibbon WideBandOrigin WideLastXArchive WideWarmReread WidePackedX WidePackedChildStep
 open LogicUnity.CrossRepo.WideXDrain WideHeadHistory WideMixedLimit WideNormalizationTrace WidePackedWord
-open LogicUnity.CrossRepo.WideCompletionWord
+open LogicUnity.CrossRepo.WideCompletionWord RawLiteralReach
 
 def seedFan {P : Pat} (C : Chart P) {k d g : ℕ} (B : Band C.source C.u C.v C.parent)
     (O : Origin B) (single : B.rows.length=1)
@@ -20,7 +20,7 @@ def seedFan {P : Pat} (C : Chart P) {k d g : ℕ} (B : Band C.source C.u C.v C.p
   have same : C.band.rows=B.rows := by simpa using compare_bands (W:=[]) C.band B (by simp)
   have oneRow : C.band.rows.length=1 := by rw [same]; exact single
   let G := C.follow N oneRow
-  refine one _ (.read G prior) ?_ (fun h=>h) (fun _=>Iff.rfl)
+  refine one _ (.read G prior) ?_ (fun h=>h) (.refl _) (fun _=>Iff.rfl)
   apply pay_link
   exact Or.inr ⟨rfl,Nat.lt_succ_self _⟩
 
@@ -49,7 +49,11 @@ noncomputable def cellFan {P : Pat} (C : Chart P) {k d : ℕ} (B : Band C.source
   · let F := setCount A.frame 0
     let V := coldOfFrame F A.packed
     let S : Opened V := ⟨F.older,F.window,F.owner,F.owner_at,F.stableOlder,⟨[],by simp [V,coldOfFrame]⟩,A.packed⟩
-    refine one _ (.opened S N ok live) ?_ ?_ (fun α=>?_ )
+    have e : C.read=S.pattern := by
+      rw [shape]
+      change A.frame.older++(A.frame.window++xRows A.s A.t A.frame.owner A.frame.start T.n)=_
+      simp [empty,xRows,Opened.pattern,S,F,setCount]
+    refine one _ (.opened S N ok live) ?_ ?_ ?_ (fun α=>?_ )
     · apply budget_lower
       change tape (N.tokens++[⟨A.packed.word,.opened⟩])<
         tape (prior.tokens++[WideArchiveStore.Cell.tag T])
@@ -57,16 +61,22 @@ noncomputable def cellFan {P : Pat} (C : Chart P) {k d : ℕ} (B : Band C.source
       simpa only [WideArchiveStore.Cell.tag,empty,if_true] using wake_warm prior.tokens T.packed.word
     · intro h
       exact (Store.good_cast D e₀ e₁).mpr (old.2.2.2 h.1)
-    · have e : C.read=S.pattern := by
-        rw [shape]
-        change A.frame.older++(A.frame.window++xRows A.s A.t A.frame.owner A.frame.start T.n)=_
-        simp [empty,xRows,Opened.pattern,S,F,setCount]
-      exact (C.exactRank α).trans (show HasRankRaw C.read α ↔ HasRankRaw S.pattern α by rw [e])
+    · change Reaches P S.pattern
+      exact e ▸ C.reaches
+    · exact (C.exactRank α).trans (show HasRankRaw C.read α ↔ HasRankRaw S.pattern α by rw [e])
   · let n := T.n-1
     have num : T.n=n+1 := by dsimp [n]; omega
     have reader : A.t+1<C.anchor := A.reader.resolve_left (show A.n≠0 from empty)
     let F := setCount A.frame n
-    refine one _ (.x F A.packed N ok live (Or.inr reader)) ?_ ?_ (fun α=>?_ )
+    have ep : F.older<+:F.prefixRows := List.prefix_append ..
+    have run := (F.history.extend ep).mixed_child F.owner F.start n
+      (by have := F.owner_lo; omega) (F.base_in_older.trans ep) F.stablePrefix
+    have e : C.read=F.prefixRows++xRows A.s A.t F.owner F.start (n+1) := by
+      rw [shape]
+      change A.frame.older++(A.frame.window++xRows A.s A.t A.frame.owner A.frame.start T.n)=_
+      rw [num,←List.append_assoc]
+      rfl
+    refine one _ (.x F A.packed N ok live (Or.inr reader)) ?_ ?_ ?_ (fun α=>?_ )
     · apply budget_lower
       change tape (N.tokens++[⟨A.packed.word,.liveX n⟩])<
         tape (prior.tokens++[WideArchiveStore.Cell.tag T])
@@ -75,15 +85,8 @@ noncomputable def cellFan {P : Pat} (C : Chart P) {k d : ℕ} (B : Band C.source
         wake_X prior.tokens T.packed.word n
     · intro h
       exact (Store.good_cast D e₀ e₁).mpr (old.2.2.2 h.1)
-    · have ep : F.older<+:F.prefixRows := List.prefix_append ..
-      have run := (F.history.extend ep).mixed_child F.owner F.start n
-        (by have := F.owner_lo; omega) (F.base_in_older.trans ep) F.stablePrefix
-      have e : C.read=F.prefixRows++xRows A.s A.t F.owner F.start (n+1) := by
-        rw [shape]
-        change A.frame.older++(A.frame.window++xRows A.s A.t A.frame.owner A.frame.start T.n)=_
-        rw [num,←List.append_assoc]
-        rfl
-      exact (C.exactRank α).trans ((e.symm ▸ run).rank_iff)
+    · exact C.reaches.trans (replay_reaches (e.symm ▸ run))
+    · exact (C.exactRank α).trans ((e.symm ▸ run).rank_iff)
 
 end LogicUnity.CrossRepo.WideStoreReaderStep
 

@@ -1416,3 +1416,7 @@ general raw rank problem without a separate fault condition.
 head capsules descend by an ordinal word measure to bare
 copies of their own body. The transport retains the original
 completion witnesses and literal reachability.
+
+[A-R530–535](notes/A-R535.md) attaches actual paths all the
+way from the wide seed to its valid native companions and
+reduces the seed exactly to the reachable bare-body ranks.

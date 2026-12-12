@@ -11,18 +11,19 @@ namespace LogicUnity.CrossRepo.WideStoreMachine
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.CrossRepo.WideStoreControl WideStoreColdStep WideStoreWarmStep WideStoreReaderStep
 open LogicUnity.CrossRepo.WideArchiveStore WideReadChart WideXDrain WidePackedX WidePackedChildStep
-open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves
+open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves RawLiteralReach
 
 structure Terminal {k : ℕ} (S : State k) where
   original : Pat
   chart : Chart original
   native : Native chart.source chart.u chart.v chart.parent
   rank : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔ HasRankRaw chart.read α
+  reaches : Reaches S.code chart.read
 
 noncomputable def readPlan {P : Pat} (C : Chart P) {k : ℕ} :
     ∀ {d : ℕ} (D : Store k C.source C.u C.v C.parent d),D.good →
       Fan (State.read C D) ⊕ Terminal (State.read C D)
-  | _,.native _ N,_ => .inr ⟨P,C,N,C.exactRank⟩
+  | _,.native _ N,_ => .inr ⟨P,C,N,C.exactRank,C.reaches⟩
   | _,.seed B O oneRow prior,_ => .inl (seedFan C B O oneRow prior)
   | _,.cell B T prior,ok => .inl (cellFan C B T prior ok.2.1 ok.2.2)
 
@@ -33,14 +34,19 @@ noncomputable def plan {k r : ℕ} (even : k=2*r) :
     | zero =>
       let V := coldOfFrame F K
       let G := coldFan V D linked row
-      refine ⟨G.I,G.child,G.smaller,G.preserves,?_⟩
-      intro α
-      change HasRankRaw F.pattern α ↔ _
-      have eq : (ColdWord.frame V).pattern=F.pattern := ColdWord.frame_shape V
-      have h := G.ranks α
-      change HasRankRaw (ColdWord.frame V).pattern α ↔ _ at h
-      rw [eq] at h
-      exact h
+      refine ⟨G.I,G.child,G.smaller,G.preserves,?_,?_⟩
+      · intro α
+        change HasRankRaw F.pattern α ↔ _
+        have eq : (ColdWord.frame V).pattern=F.pattern := ColdWord.frame_shape V
+        have h := G.ranks α
+        change HasRankRaw (ColdWord.frame V).pattern α ↔ _ at h
+        rw [eq] at h
+        exact h
+      · intro m
+        have h := G.path m
+        change Reaches (ColdWord.frame V).pattern (G.child m).code at h
+        rw [ColdWord.frame_shape] at h
+        exact h
     | succ n =>
       exact xFan F K D linked row (reader.resolve_left (Nat.succ_ne_zero n)))
   | .opened S D ok word,_ => .inl (openedFan S D ok word even)
@@ -112,6 +118,27 @@ theorem terminal_cert {k r : ℕ} (even : k=2*r) {S : GoodState k} {P : Pat}
   | inr T =>
     simp only [exit,br,Option.some.injEq] at e
     exact ⟨T,e.symm⟩
+
+theorem next_path {k r : ℕ} (even : k=2*r) {S T : GoodState k}
+    (move : (grammar even).next T S) : Reaches S.1.code T.1.code := by
+  change step even T S at move
+  cases e : chosen even S with
+  | inl F =>
+    simp only [step,e] at move
+    obtain ⟨i,rfl⟩ := move
+    exact F.path i
+  | inr H => simp [step,e] at move
+
+theorem path_reaches {k r : ℕ} (even : k=2*r) {S T : GoodState k}
+    (path : Relation.ReflTransGen (grammar even).next T S) : Reaches S.1.code T.1.code := by
+  induction path with
+  | refl => exact .refl _
+  | tail _ step ih => exact (next_path even step).trans ih
+
+theorem exit_path {k r : ℕ} (even : k=2*r) {S : GoodState k} {P : Pat}
+    (endAt : (grammar even).exit S=some P) : Reaches S.1.code P := by
+  obtain ⟨T,rfl⟩ := terminal_cert even endAt
+  exact T.reaches
 
 theorem numeric {k r : ℕ} (even : k=2*r) : Numeric (grammar even) where
   atExit := by

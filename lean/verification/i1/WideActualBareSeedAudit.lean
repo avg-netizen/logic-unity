@@ -1,0 +1,14 @@
+import LogicUnity.CrossRepo.WideActualBareSeed
+
+open LogicUnity.CrossRepo
+
+#check WideCroppedHeadHistory.stable_prefix
+#check WideFourthPath.fourth_path
+#check WideStoreBarePath.mixed_bare_reaches
+#check WideStoreMachine.path_reaches
+#check WideActualBareHeads.valid_target_iff_bare
+#check WideActualBareSeed.native_companion_path
+#check WideActualBareSeed.native_companion_valid
+#check WideActualBareSeed.seed_exact_bare_bodies
+#print axioms WideActualBareSeed.native_companion_path
+#print axioms WideActualBareSeed.seed_exact_bare_bodies

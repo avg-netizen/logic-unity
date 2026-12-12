@@ -53,13 +53,15 @@ structure Fan {k : ℕ} (S : State k) where
   preserves : ∀ i,S.good→(child i).good
   ranks : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔
     ∃ f : I→Ordinal.{0},(∀ i,HasRankRaw (child i).code (f i)) ∧ α=⨆ i,f i
+  path : ∀ i,RawLiteralReach.Reaches S.code (child i).code
 
 def one {k : ℕ} (S T : State k) (smaller : T.budget<S.budget)
-    (keep : S.good→T.good) (rule : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔ HasRankRaw T.code α) : Fan S where
+    (keep : S.good→T.good) (reach : RawLiteralReach.Reaches S.code T.code) (rule : ∀ α : Ordinal.{0},HasRankRaw S.code α ↔ HasRankRaw T.code α) : Fan S where
   I := PUnit
   child := fun _=>T
   smaller := fun _=>smaller
   preserves := fun _=>keep
+  path := fun _=>reach
   ranks := by
     intro α
     rw [rule α]
@@ -92,7 +94,7 @@ noncomputable def xFan {s t u v n k d : ℕ} (F : XFrame s t (n+1))
   let N (m : ℕ) := archiveBlocks F K D (Or.inl old) (Or.inr old) (XFrame.cutCount m)
   have link (m : ℕ) := archive_linked F K D (Or.inl old) (Or.inr old) ok (XFrame.cutCount m)
   let child (m : ℕ) : State k := .x (next m) (G m) (N m) (link m) row (Or.inr old)
-  refine ⟨ℕ,child,?_,?_,?_⟩
+  refine ⟨ℕ,child,?_,?_,?_,?_⟩
   · intro m
     apply budget_lower
     change tape ((N m).tokens++[⟨K.word,.liveX n⟩])<tape (D.tokens++[⟨K.word,.liveX (n+1)⟩])
@@ -104,6 +106,9 @@ noncomputable def xFan {s t u v n k d : ℕ} (F : XFrame s t (n+1))
     classical
     choose B exp step using F.E_then_M
     exact limit_rank_iff_replay F.is_limit exp step
+  · intro m
+    obtain ⟨Q,exp,run⟩ := F.E_then_M m
+    exact (RawLiteralReach.Reaches.openAt F.is_limit exp).trans (RawLiteralReach.replay_reaches run)
 
 end LogicUnity.CrossRepo.WideStoreControl
 
