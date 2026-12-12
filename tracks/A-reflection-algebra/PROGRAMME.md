@@ -763,3 +763,10 @@ across a protected earlier band, including nonempty completion
 rows and their descending schedule. This constrains where a
 literal long-partner candidate can get context-dependent growth;
 the E branches and resulting rank still need separate proofs.
+
+[A-R282](notes/A-R282.md) turns full M and E transport into a
+rank obstruction. A protected literal suffix gives one fixed
+increment across every stable earlier band. Repeating it by a
+terminal pointer cannot hit L(1) over a prefix below L(1), even
+if the increment is already at or above L(1). The literal target
+now requires a genuinely unprotected step.
