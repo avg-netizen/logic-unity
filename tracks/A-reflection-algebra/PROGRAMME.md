@@ -1139,3 +1139,7 @@ final E, a bare warm packet otherwise.
 [A-R347](notes/A-R347.md) executes the two E operations
 at every actual fourth cold child endpoint and proves
 the strict decrease of its certified packet word.
+
+[A-R348](notes/A-R348.md) proves the local source and
+stability obligations for arbitrary packed prefixes,
+so a future warm pop can use the checked bottom rule.

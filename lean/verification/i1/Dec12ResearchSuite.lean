@@ -67,3 +67,4 @@ import LogicUnity.CrossRepo.WideArchiveMap
 import LogicUnity.CrossRepo.WidePackedWord
 import LogicUnity.CrossRepo.WidePackedX
 import LogicUnity.CrossRepo.WideActualChildStep
+import LogicUnity.CrossRepo.WidePackedLocal
