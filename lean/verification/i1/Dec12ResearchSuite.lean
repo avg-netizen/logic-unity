@@ -73,3 +73,4 @@ import LogicUnity.CrossRepo.WideFourthBare
 import LogicUnity.CrossRepo.WideBareX
 import LogicUnity.CrossRepo.RawNumericLeaves
 import LogicUnity.CrossRepo.WideXSup
+import LogicUnity.CrossRepo.WideSeedNumeric

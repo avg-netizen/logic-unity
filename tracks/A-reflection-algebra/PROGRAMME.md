@@ -1166,3 +1166,8 @@ the exact supremum for the whole X phase.
 supremum rule for the packet grammar itself. At the
 last warm pop it skips the entire rank-neutral bare
 X hierarchy and leaves the older head prefix directly.
+
+[A-R354](notes/A-R354.md) checks the literal seed's exact
+ordinal formula: when the older-prefix ranks exist, its
+rank is their supremum. No packet or normalization cost
+is added.
