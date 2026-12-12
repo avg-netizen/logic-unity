@@ -2480,3 +2480,9 @@ With rows of at most six entries and no row of five? The first
 asks for completion alone, the second for moved names inside the
 copied block alone. Eight two-row patterns of these kinds do not
 finish their index-0 path within 3,000 steps.
+
+**QUESTION (the two smallest open patterns).**
+Are base, (0,1,2,3,4)/2, (2,4,5)/1 and base, (0,1,2,3,4)/2,
+(0,1,4,5)/1 ranked? They are the only two-row patterns left open
+by A-R737. Their paths use rows of at most five entries and, in
+400 calls, no completion.
