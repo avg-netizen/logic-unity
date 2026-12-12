@@ -43,6 +43,42 @@ theorem ribbon_agree {u v p q a c x : ℕ}
   · rw [F.atV2,G.atV2]
   · exact (by simpa using (F.affine x above 0).trans (G.affine x above 0).symm)
 
+def Band.relocated {U Q : Pat} {u v p a c : ℕ} (B : Band U u v p)
+    (ulo : 3<u) (uv : u<v) (vp : v+2<p) (pa : p<a) (ac : a<c)
+    (atQ : Q.length+1=c+2) :
+    Band (Q++B.rows.map (mapRow (ribbonMap u v p a c))) a c (c+2+(p-(v+2))) := by
+  let f := ribbonMap u v p a c
+  have H := ribbon_map uv vp pa ac (le_refl (v+2))
+  have edge (x : ℕ) (hx : v+2≤x) : f x=c+2+(x-(v+2)) := by
+    simpa using H.affine x hx 0
+  refine ⟨Q,_,rfl,atQ,?_,?_,B.local_map ulo uv vp pa ac atQ,?_⟩
+  · rw [List.length_map]
+    have h := B.endAt
+    omega
+  · intro r hr x hx
+    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hr
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hx
+    obtain ⟨nm,bd⟩ := B.entries s hs y hy
+    unfold NamedAt at nm ⊢
+    rcases nm with lo|rfl|rfl|rfl|rfl|hi
+    · rw [H.fixed _ lo]
+      exact ⟨Or.inl (by omega),by omega⟩
+    · rw [H.atU]; exact ⟨Or.inr (Or.inl rfl),by omega⟩
+    · rw [H.atV]; exact ⟨Or.inr (Or.inr (Or.inl rfl)),by omega⟩
+    · rw [H.atV1]; exact ⟨Or.inr (Or.inr (Or.inr (Or.inl rfl))),by omega⟩
+    · rw [H.atV2]; exact ⟨Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))),by omega⟩
+    · rw [show ribbonMap u v p a c y=c+2+(y-(v+2)) from edge y hi]
+      exact ⟨Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by omega))))),by omega⟩
+  · intro r hr fit
+    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hr
+    have hh := B.high s hs (by simpa [mapRow,suitable] using fit)
+    have f0 : f 0=0 := H.fixed 0 (by omega)
+    change c+2≤(s.1.map f).getD s.2 0
+    rw [show (s.1.map f).getD s.2 0=f (s.1.getD s.2 0) by
+      conv_lhs => enter [3]; rw [←f0]
+      rw [List.getD_map],edge _ hh]
+    omega
+
 def HeadExit.fixedPrefix {P : Pat} (H : HeadExit P) : Pat :=
   H.swept++evens [H.u,H.v,H.v+1] [H.v+2] H.anchor H.site
 
@@ -53,6 +89,7 @@ structure ReadTail {P : Pat} {k : ℕ} (H : WarmHeadExit P k) where
   boundary : prefixRows.length+1=owner
   stable : Stable prefixRows
   baseIn : base<+:prefixRows
+  band : Band prefixRows H.head.anchor H.head.site owner
   packing : Packed prefixRows window H.head.anchor H.head.site owner k (H.depth+1)
   single : packing.word=[0]
   shape : H.head.read=prefixRows++window
@@ -104,10 +141,14 @@ def translate {P : Pat} {k : ℕ} (H : WarmHeadExit P k) : ReadTail H := by
     rw [sameMap]
     exact stable_append_local stQ
       (W.band.local_map G.positive G.order old earlierAnchor G.beforeSite qLen)
+  have translatedBand : Band R G.anchor G.site q := by
+    change Band (Q++W.band.rows.map (mapRow f)) G.anchor G.site q
+    rw [sameMap]
+    exact Band.relocated W.band G.positive G.order old earlierAnchor G.beforeSite qLen
   let K := W.packing.rehead toR hom headGap G.beforeSite new (pairs.extend incR)
   have band : G.band.rows=W.band.rows++W.window := compare_bands G.band W.band W.split
   have qcut : q-(G.site+2)=W.band.rows.length := by dsimp [q]; omega
-  refine ⟨R,_,q,aR,stR,W.baseIn.trans toR,K,W.single,?_,?_,?_⟩
+  refine ⟨R,_,q,aR,stR,W.baseIn.trans toR,translatedBand,K,W.single,?_,?_,?_⟩
   · change Q++G.band.rows.map (mapRow f)=R++W.window.map (mapRow f)
     rw [band,List.map_append,←List.append_assoc]
   · exact qcut

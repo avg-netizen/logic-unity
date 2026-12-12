@@ -1202,3 +1202,8 @@ warm archive at a strictly earlier owner.
 [A-R361](notes/A-R361.md) identifies the exact relocated
 warm packet and proves a strict decrease in the length
 of the read band preceding its owner.
+
+[A-R362](notes/A-R362.md) runs the reactivated warm
+packet all the way down to a new bare head of strictly
+shorter read-band length, with exact rank preservation.
+An induction still needs the other terminal shapes.
