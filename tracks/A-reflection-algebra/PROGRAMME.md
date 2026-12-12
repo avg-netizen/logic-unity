@@ -1299,3 +1299,8 @@ and the resulting literal prefix.
 [A-R412–415](notes/A-R415.md) checks the echo's next six-entry read. It
 copies the indicated native address interval and adds one completion,
 with the residual word tape preserved exactly.
+
+[A-R416–420](notes/A-R420.md) identifies the whole native echo
+as a warm alternating site. Existing proofs now give a single
+exact replay through the full alternation and, for odd source
+counts, through the reverse sweep to the native bottom read.
