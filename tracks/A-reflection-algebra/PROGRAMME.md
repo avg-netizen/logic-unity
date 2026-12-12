@@ -1094,3 +1094,9 @@ word count to execute the entire third normalization
 and the following X drain. Every fourth cold endpoint
 is an ordinary limit; ranks of all those endpoints are
 equivalent to rank existence for the literal wide seed.
+
+[A-R339](notes/A-R339.md) locates the split in the actual
+source archive: minimum final E leaves a warm chart with
+an ordinary child, while a larger final E leaves a warm
+chart without a child. Its eventual fourth-window
+transport is tested in finite controls but not yet proved.

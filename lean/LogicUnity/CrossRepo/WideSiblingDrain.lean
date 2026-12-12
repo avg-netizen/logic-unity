@@ -11,7 +11,7 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6 LogicUnity.Lanes.AstraA6.BlockAmplification
 open LogicUnity.CrossRepo.WideLimitPair
 
-private theorem children_shift (a j k d : ℕ) (a3 : 3≤a) (le : a≤j) :
+theorem children_shift (a j k d : ℕ) (a3 : 3≤a) (le : a≤j) :
     (children a j k).map (mapRow (sh a d))=children (a+d) (j+d) k := by
   induction k with
   | zero => rfl
