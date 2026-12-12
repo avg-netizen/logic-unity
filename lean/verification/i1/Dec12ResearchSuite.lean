@@ -159,3 +159,5 @@ import LogicUnity.CrossRepo.RawSpineCompletion
 import LogicUnity.CrossRepo.RawAncestrySignatures
 import LogicUnity.CrossRepo.RawNoCycles
 import LogicUnity.CrossRepo.RawLeastBadCap
+import LogicUnity.CrossRepo.RawStablePrefixAccess
+import LogicUnity.CrossRepo.RawCompletionTransport

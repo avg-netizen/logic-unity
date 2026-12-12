@@ -1527,3 +1527,8 @@ reproduces every dyadic E child and checks the abstract
 least-bad-cap implication. The set-theoretic argument
 is external; unconditional well-foundedness and ordinal
 identification still remain open.
+
+[A-R652–659](notes/A-R659.md) makes completeness an
+invariant after the first M, with an exact first-M
+rank frontier. Every proper valid prefix of a ranked
+complete pattern is an actual strict raw descendant.
