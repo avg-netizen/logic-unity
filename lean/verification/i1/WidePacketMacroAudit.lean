@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.WideFourthBare
+
+#print axioms LogicUnity.CrossRepo.RawMacroLeaves.Grammar.rank_iff_all_exits
+#print axioms LogicUnity.CrossRepo.WidePacketMacro.cold_bare_ranked
+#print axioms LogicUnity.CrossRepo.WidePacketMacro.opened_bare_ranked
+#print axioms LogicUnity.CrossRepo.WidePacketMacro.packet_rank_iff_bare
+#print axioms LogicUnity.CrossRepo.WideFourthBare.seed_rank_iff_bare_reachable

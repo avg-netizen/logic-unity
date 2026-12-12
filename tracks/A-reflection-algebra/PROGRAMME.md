@@ -1148,3 +1148,8 @@ so a future warm pop can use the checked bottom rule.
 branch: every bare-warm case removes exactly one final
 zero, reheads the surviving packet word, and reaches a
 mixed limit in 7·2^m+4 transient moves.
+
+[A-R350](notes/A-R350.md) closes the packet-phase descent
+and lifts it to an exact equivalence for the literal wide
+seed. The remaining obligation is to rank every reachable
+bare older prefix, not to bound packet copying.
