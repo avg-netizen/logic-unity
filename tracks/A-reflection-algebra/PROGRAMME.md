@@ -944,3 +944,8 @@ with their historical predecessor columns intact.
 Lean. Its slice addresses survive the whole warm run, and omission
 of a named earlier seam forces deletion on the corresponding Y
 slice. The long return traversal is not assumed.
+
+[A-R312](notes/A-R312.md) checks the final four raw moves from
+the two short translated rows and identifies a mixed limit,
+not another ordinary pair. The mixed limit keeps the shifted X
+as the actual row that its next E will copy.
