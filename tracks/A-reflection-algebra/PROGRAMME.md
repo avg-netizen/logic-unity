@@ -1360,3 +1360,7 @@ The sole new completion inserts that port, not the old adjacent one.
 [A-R463–465](notes/A-R465.md) checks the literal moved-port
 short echo and the next long request's source and copy. The
 ordinary word is unchanged, while the promoted rows remember the port.
+
+[A-R466–468](notes/A-R468.md) gives a reusable one-row completion
+rule, uses it for the second moved-port transfer, and proves
+the warm Y/Z moves for an arbitrary ordered third head.
