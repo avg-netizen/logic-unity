@@ -55,6 +55,27 @@ import LogicUnity.CrossRepo.LongExtension
 import LogicUnity.Lanes.AstraC4.QPNLine
 import LogicUnity.Lanes.AstraC4.NPQLine
 import LogicUnity.Lanes.AstraC4.QPNTZeroLine
+import LogicUnity.CrossRepo.TowerBase
+import LogicUnity.CrossRepo.TowerShift
+import LogicUnity.CrossRepo.TowerEval
+import LogicUnity.CrossRepo.TowerCover
+import LogicUnity.CrossRepo.TowerRange
+import LogicUnity.CrossRepo.TowerPrefix
+import LogicUnity.CrossRepo.ZetaBand
+import LogicUnity.CrossRepo.LiftSupport
+import LogicUnity.CrossRepo.GapCap
+import LogicUnity.CrossRepo.GapShift
+import LogicUnity.CrossRepo.GapLimit
+import LogicUnity.CrossRepo.MovingPrefix
+import LogicUnity.CrossRepo.MovingStep
+import LogicUnity.CrossRepo.MovingAppend
+import LogicUnity.CrossRepo.GapAppend
+import LogicUnity.CrossRepo.ZetaExposure
+import LogicUnity.CrossRepo.PrefixCriterion
+import LogicUnity.CrossRepo.ZetaExtension
+import LogicUnity.CrossRepo.FiniteLevelExtension
+import LogicUnity.Lanes.AstraC4.NPQScale
+import LogicUnity.Lanes.AstraC4.QPNScale
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -526,12 +547,191 @@ example (I : MatrixInterp 4)
           Δ * A a * (w.map A).prod * Δ = (w.map c).prod • (Δ * A a * Δ) :=
   strict_finite_qpn_tZero_line I hw h00 hs pair mid last ord o hc finite zt
 
+example (x : AuditOrdinal) :
+    IsLeast {a : AuditOrdinal | x<a ∧ ε_ a=a ∧ ¬IsolatedZeta a} (zetaLimit x) :=
+  zetaLimit_least x
+
+example {R : Rows} (hR : presents (· ≤ 1) true R) {x y : AuditOrdinal}
+    (Y : y ∈ allEpsLevels R) (xy : x<y) : zetaLimit x < y :=
+  zetaLimit_lt_of_levels hR Y xy
+
+example {x : AuditOrdinal} (X : x ∈ incomingLimits) (S : Finset EpsilonAtom) :
+    (∃ p<x, p ∈ allEpsLevels (canon (· ≤ 1) true) ∧
+      ∃ r H, MovingPrefix p x r H ∧ r<x ∧ PrefixCovers r H S) ↔
+    ∀ i ∈ S, ¬ExposesZetaLimit x i.val :=
+  moving_prefix_iff X S
+
+example {x : AuditOrdinal} (X : x ∈ incomingLimits) :
+    UniformExtensionTest x (zetaLimit x) :=
+  uniform_extension_zeta_limit X
+
+example {R : Rows} {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    a = firstIncomingLimit ↔ ZetaExtensionTest firstIncomingLimit
+      (enumOrd (allEpsLevels (canon (· ≤ 1) true)) (succ ω)) :=
+  first_source_iff_zeta hR P
+
+example {x y : AuditOrdinal} (X : x ∈ incomingLimits)
+    (Y : IsLeast (allEpsLevels (canon (· ≤ 1) true) ∩ Set.Ioi x) y)
+    (bad : ¬GlobalExtensionTest x y) :
+    ∃ z < y, GlobalExtensionTest x z ∧ ¬GlobalExtensionTest x (succ z) ∧
+      IsPrincipal (·+·) z ∧ zetaLimit x ≤ z ∧ ¬ZetaExtensionTest x (succ z) :=
+  first_zeta_obstruction X Y bad
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a,1≤I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
+    (first mid : Fin 1 ↪ Fin 4) (pair : Fin 2 ↪ Fin 4)
+    (ord : ThreeComponentOrder I first mid pair)
+    (o : Fin 4) (hc : ∀ i, InClass I o i ↔ i∈Set.range pair)
+    (outside : ∀ i, i∉Set.range pair → ∀ j, InClass I i j → i=j)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (z : leading I .t (mid 0) (mid 0) = 0)
+    (z1 : leading I .d1 (mid 0) (mid 0) = 0)
+    (z2 : leading I .d2 (mid 0) (mid 0) = 0) :
+    let n := leading I .f (first 0) (first 0)
+    let u := leading I .f (mid 0) (mid 0)
+    let v := leading I .d0 (mid 0) (mid 0)
+    let tr := (componentMinor I pair .f).trace
+    let s := if (localDigit I o .f).det = 0 then tr else 2 * tr / 3
+    u ≤ s ∧ n * v ≤ max n s * max 1 n ∧ (1 ≤ n → v ≤ max n s) :=
+  strict_finite_npq_uniform_bound I hw h00 hs first mid pair ord o hc outside finite z z1 z2
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r)
+    (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last) (o : Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (zt : leading I .t (mid 0) (mid 0) = 0)
+    (fd : (componentMinor I pair .f).mulVecLin * ((componentMinor I pair .t).mulVecLin - (componentMinor I pair .f).mulVecLin) = 0) :
+    let U := ((leading I .t).mulVecLin - (leading I .f).mulVecLin) * (leading I .t).mulVecLin * ((leading I .t).mulVecLin - (leading I .f).mulVecLin)
+    let V := (((componentMinor I pair .t).mulVecLin - (componentMinor I pair .f).mulVecLin)).comp (componentProject pair)
+    (∀ x, U x (mid 0) = 0 ↔ V x = 0) ∧ U.ker = V.ker ∧
+      finrank ℝ U.range = 1 ∧
+      ∀ a, IsDigit a → leading I a (mid 0) (mid 0) = 0 → ((leading I .t).mulVecLin - (leading I .f).mulVecLin) * (leading I a).mulVecLin * U = 0 :=
+  strict_finite_qpn_tZero_left_annihilation I hw h00 hs pair mid last ord o hc finite zt fd
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last)
+    (same : leading I .t (last 0) (last 0) = leading I .f (last 0) (last 0))
+    (o : Fin 4) (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (w v : List Sym) (wd : ∀ a ∈ w, IsDigit a) (vd : ∀ a ∈ v, IsDigit a) :
+    let U := ((leading I .t).mulVecLin - (leading I .f).mulVecLin) * (v.map (fun a => (leading I a).mulVecLin)).prod * ((leading I .t).mulVecLin - (leading I .f).mulVecLin)
+    ((leading I .t).mulVecLin - (leading I .f).mulVecLin) * (w.map (fun a => (leading I a).mulVecLin)).prod * U =
+      (w.map (fun a => leading I a (mid 0) (mid 0))).prod • (((leading I .t).mulVecLin - (leading I .f).mulVecLin) * U) :=
+  finite_qpn_three_difference_left_scale I hw pair mid last ord same o hc finite w v wd vd
+
+example :
+    enumOrd (allEpsLevels (canon (· ≤ 1) true)) (succ ω) =
+      ⨆ k, nextEpsLevel (presents_canon (· ≤ 1) true) firstIncomingLimit k :=
+  first_target_iSup
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    a = firstIncomingLimit ↔ ∀ k, GlobalExtensionTest firstIncomingLimit
+      (nextEpsLevel (presents_canon (· ≤ 1) true) firstIncomingLimit k) :=
+  first_source_iff_finite_levels hR P
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    let m := nextEpsLevel (presents_canon (· ≤ 1) true) firstIncomingLimit
+    firstIncomingLimit < a ↔ ∃ k, GlobalExtensionTest firstIncomingLimit (m k) ∧
+      ¬ZetaExtensionTest firstIncomingLimit (m (k+1)) :=
+  first_source_gt_iff_failed_step hR P
+
+example (x : AuditOrdinal) (k : ℕ) :
+    zetaLimit x < nextEpsLevel (presents_canon (· ≤ 1) true) x (k+1) ∧
+    ¬ ∃ p<x, ∃ r H, MovingPrefix p x r H ∧
+      ∃ i : EpsilonAtom, i.val ≤ r ∧ H i.val = zetaLimit x :=
+  prefix_gap_at_positive_level x k
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b)
+    (step : ∀ k, UniformExtensionTest firstIncomingLimit
+        (nextEpsLevel (presents_canon (· ≤ 1) true) firstIncomingLimit k) →
+      UniformExtensionTest firstIncomingLimit
+        (nextEpsLevel (presents_canon (· ≤ 1) true) firstIncomingLimit (k+1))) :
+    a = firstIncomingLimit ∧
+    b = enumOrd (allEpsLevels (canon (· ≤ 1) true)) (succ ω) :=
+  first_pair_of_uniform_step hR P step
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let required := #[
+    `LogicUnity.CrossRepo.uniform_extension_of_prefix,
+    `LogicUnity.CrossRepo.raise_moving_prefix,
+    `LogicUnity.CrossRepo.liftEps_mono,
+    `LogicUnity.CrossRepo.epsStage_lt,
+    `LogicUnity.CrossRepo.epsStage_ge,
+    `LogicUnity.CrossRepo.liftEps_atom,
+    `LogicUnity.CrossRepo.towerShift_succ,
+    `LogicUnity.CrossRepo.towerShift_spec,
+    `LogicUnity.CrossRepo.towerShift_stable,
+    `LogicUnity.CrossRepo.liftEps_trailing,
+    `LogicUnity.CrossRepo.liftEps_eval,
+    `LogicUnity.CrossRepo.liftEps_add,
+    `LogicUnity.CrossRepo.liftEps_one,
+    `LogicUnity.CrossRepo.liftEps_cover,
+    `LogicUnity.CrossRepo.towerShift_top,
+    `LogicUnity.CrossRepo.towerShift_cover,
+    `LogicUnity.CrossRepo.towerMap_atoms,
+    `LogicUnity.CrossRepo.towerMap_prefix,
+    `LogicUnity.CrossRepo.epsStage_lt_nextZeta,
+    `LogicUnity.CrossRepo.nextZeta_least,
+    `LogicUnity.CrossRepo.nextZeta_lt_of_levels,
+    `LogicUnity.CrossRepo.double_index_lt_nextZeta,
+    `LogicUnity.CrossRepo.liftEps_support,
+    `LogicUnity.CrossRepo.IsolatedZeta.exact,
+    `LogicUnity.CrossRepo.nextZeta_lt_zetaLimit,
+    `LogicUnity.CrossRepo.zetaLimit_least,
+    `LogicUnity.CrossRepo.zetaLimit_lt_of_levels,
+    `LogicUnity.CrossRepo.gapShift_succ,
+    `LogicUnity.CrossRepo.gapShift_spec,
+    `LogicUnity.CrossRepo.gapShift_stable,
+    `LogicUnity.CrossRepo.gapShift_stable_le,
+    `LogicUnity.CrossRepo.gapLimit_spec,
+    `LogicUnity.CrossRepo.MovingPrefix.exact_caps,
+    `LogicUnity.CrossRepo.liftEps_opow,
+    `LogicUnity.CrossRepo.moving_step,
+    `LogicUnity.CrossRepo.MovingPrefix.append,
+    `LogicUnity.CrossRepo.MovingPrefix.append_isolated,
+    `LogicUnity.CrossRepo.ExposesZetaLimit.bound,
+    `LogicUnity.CrossRepo.MovingPrefix.invert,
+    `LogicUnity.CrossRepo.prefix_cover_of_no_exposure,
+    `LogicUnity.CrossRepo.MovingPrefix.avoids,
+    `LogicUnity.CrossRepo.moving_prefix_iff,
+    `LogicUnity.CrossRepo.uniform_extension_of_no_exposure,
+    `LogicUnity.CrossRepo.uniform_extension_zeta_limit,
+    `LogicUnity.CrossRepo.zeta_limit_band_iff,
+    `LogicUnity.CrossRepo.zeta_extension_iff,
+    `LogicUnity.CrossRepo.first_source_iff_zeta,
+    `LogicUnity.CrossRepo.first_zeta_obstruction,
+    `LogicUnity.CrossRepo.next_intersection_iSup,
+    `LogicUnity.CrossRepo.first_target_iSup,
+    `LogicUnity.CrossRepo.finite_tuple_level,
+    `LogicUnity.CrossRepo.extension_iSup_iff,
+    `LogicUnity.CrossRepo.first_source_iff_finite_levels,
+    `LogicUnity.CrossRepo.first_source_gt_iff_failed_step,
+    `LogicUnity.CrossRepo.prefix_gap_at_positive_level,
+    `LogicUnity.CrossRepo.first_pair_of_uniform_step,
+    `LogicUnity.Lanes.AstraC4.strict_finite_npq_singular_pair_bound,
+    `LogicUnity.Lanes.AstraC4.strict_finite_npq_uniform_bound,
+    `LogicUnity.Lanes.AstraC4.qpn_zero_middle_digit_detects_annihilated_line,
+    `LogicUnity.Lanes.AstraC4.qpn_left_singleton_scale,
+    `LogicUnity.Lanes.AstraC4.finite_qpn_three_difference_left_scale,
+    `LogicUnity.Lanes.AstraC4.strict_finite_qpn_tZero_left_annihilation,
     `LogicUnity.CrossRepo.finite_substitution,
     `LogicUnity.CrossRepo.tuple_substitution,
     `LogicUnity.CrossRepo.raise_short_prefix,

@@ -2089,3 +2089,33 @@ The 188-file Lineages pin is unchanged. All nine Lake dependencies
 matched their pinned revisions with only file-mode differences.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## X0020 · 2026-12-11 · Moving cap tails and isolated fixed points
+
+[A-R243](tracks/A-reflection-algebra/notes/A-R243.md) proves uniform
+extension at λ strictly below the first nonisolated fixed point
+of epsilon enumeration above λ. Finite descent through the atoms
+of cap tails gives an exact criterion for the prescribed prefix
+and a necessary condition for failure of the full test.
+[A-R244](tracks/A-reflection-algebra/notes/A-R244.md) identifies
+the supremum of the finite level successors with the next member
+of J and reduces the first source equality to all finite tests.
+The prefix construction misses a required atom below every positive
+level. The equality itself remains open.
+
+[C-R93](tracks/C-collatz/notes/C-R93.md) bounds the NPQ middle
+scales including singular pairs, with strictness in the lower form.
+[C-R94](tracks/C-collatz/notes/C-R94.md) proves exact detection
+by the middle coordinate in the QPN left-annihilating case and a
+three-difference identity for arbitrary words. General dimension
+four remains open.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,226 local modules and 12,666 theorems, allowing only
+`propext`, `Classical.choice` and `Quot.sound`. All 1,234
+[receipt](lean/verification/results/transfer.json) hashes matched.
+The 188-file Lineages pin remains at `0b62da0e`. All nine Lake
+dependencies matched their pinned revisions with only file-mode
+differences. The transfer audit registers 62 new public theorem names.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

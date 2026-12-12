@@ -1,6 +1,8 @@
 import LogicUnity.CrossRepo.ShortList
 import LogicUnity.CrossRepo.ShortCaps
 import LogicUnity.CrossRepo.ShortTransport
+import LogicUnity.CrossRepo.MovingPrefix
+import LogicUnity.CrossRepo.TowerEval
 import LogicUnity.CrossRepo.GlobalMove
 
 /-! Raise one unbounded source in arbitrary finite diagrams while
@@ -35,8 +37,8 @@ private theorem bounded_ne_unbounded {a b : O} (c : RowOneExactCap R a b)
 
 /-- Prescribe the entire initial segment of epsilon atoms up to r.
 Only the points above r are free to change during minimization. -/
-theorem raise_short_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true R)
-    (P : p∈unboundedRowOne R) (Q : q∈unboundedRowOne R) (pq : p≤q) (D : ShortShift p q r H)
+theorem raise_moving_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true R)
+    (P : p∈unboundedRowOne R) (Q : q∈unboundedRowOne R) (D : MovingPrefix p q r H)
     (F : Finset O) :
     ∃ (E : Finset EpsilonAtom) (g : {i : EpsilonAtom // i ∈ E} → O),
       StrictMono g ∧ (∀ i, (ω:O)^g i = g i) ∧
@@ -61,7 +63,7 @@ theorem raise_short_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true 
     if_neg h.not_ge
   have below (i : ι) (h : f i ≤ r) : g i ≤ H r := by
     rw [pre i h]
-    exact D.mono.monotoneOn ⟨fe i,h⟩ ⟨D.re,le_rfl⟩ h
+    exact D.mono.monotone (show (⟨f i,fe i⟩ : EpsilonAtom) ≤ ⟨r,D.re⟩ from h)
   have above (i : ι) (h : r < f i) : H r < g i := by
     rw [high i h]
     exact (lt_add_of_pos_right _ (zero_le.trans_lt h)).trans_le (le_enumOrd_self ub)
@@ -70,7 +72,7 @@ theorem raise_short_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true 
     have lt := fm ij
     rcases le_or_gt (f j) r with h|h
     · rw [pre j h,pre i (lt.le.trans h)]
-      exact D.mono ⟨fe i,lt.le.trans h⟩ ⟨fe j,h⟩ lt
+      exact D.mono (show (⟨f i,fe i⟩ : EpsilonAtom) < ⟨f j,fe j⟩ from lt)
     rcases le_or_gt (f i) r with k|k
     · exact (below i k).trans_lt (above j h)
     rw [high i k,high j h]
@@ -80,23 +82,28 @@ theorem raise_short_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true 
     exact enumOrd_mem ub _
   have ge (i : ι) : (ω:O)^g i=g i := by
     rcases le_or_gt (f i) r with h|h
-    · rw [pre i h]; exact D.eps _ (fe i) h
+    · rw [pre i h]; exact D.eps ⟨f i,fe i⟩
     exact unbounded_subset_all_levels hR (fresh i h) 0
-  have middle {k : ι → O} (km : StrictMono k) (ke : ∀ i,(ω:O)^k i=k i)
-      (fixed : ∀ j, f j < p → k j = f j) (i : ι) (si : i∈S) (pi : p < f i) (ir : f i ≤ r) (ki : k i = H (f i)) :
+  have middle {k : ι → O} (fixed : ∀ j, f j ≤ r → k j = H (f j))
+      (i : ι) (si : i∈S) (pi : p < f i) (ir : f i ≤ r) :
       RowOneExactCap R (k i) ((t i).val k) := by
-    obtain ⟨l,lp,src,dst⟩ := D.pairs _ (fe i) pi ir
-    have C := src.exact hR (lp.trans pi)
+    obtain ⟨l,li,C,dst⟩ := D.exact_caps hR (fe i) pi ir
     have A := caps i si
     have eq : f i+f i+l = (t i).val f := le_antisymm
       ((A.2 _ C.1).mp ((C.2 _ C.1).mpr le_rfl))
       ((C.2 _ A.1).mp ((A.2 _ A.1).mpr le_rfl))
     have vf := tv i (Finset.mem_union_left U si)
-    rw [short_cap_transport fm km fe ke vf fixed pi lp eq.symm,ki]
-    have pe := unbounded_subset_all_levels hR P 0
-    have lt := D.mono ⟨pe,D.le⟩ ⟨fe i,ir⟩ pi
-    rw [D.atp] at lt
-    exact dst.exact hR ((lp.trans_le pq).trans lt)
+    have small (j : ι) (hj : j ∈ (t i).support) : f j ≤ r := by
+      by_contra! large
+      have Pj : IsPrincipal (·+·) (f j) := (fe j) ▸ isPrincipal_add_omega0_opow _
+      have ij := ir.trans_lt large
+      exact (Pj (Pj ij ij) (li.trans_lt ij)).not_ge
+        ((EpsTerm.atom_le_val _ vf hj).trans_eq eq.symm)
+    have atom : liftEps (atomMap H) (f i) = H (f i) :=
+      liftEps_atom _ ⟨f i,fe i⟩
+    rw [liftEps_eval D.mono D.eps fm fe vf fixed small,←eq,
+      liftEps_add D.mono D.eps,liftEps_add D.mono D.eps,atom,fixed i ir]
+    exact dst
   have pos (i : ι) (hi : i∈S∪U) : R 1 (g i) ((t i).val g) := by
     have le : g i≤(t i).val g := le_of_not_gt
       ((EpsTerm.lt_transport fm gm fe ge (tv i hi)
@@ -116,9 +123,8 @@ theorem raise_short_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true 
     · rw [pre i h,←eq,D.atp] at le ⊢
       exact Q _ le
     rcases Finset.mem_union.mp hi with si|ui
-    · exact ((middle gm ge low i si pi h (pre i h)).2 _ le).mpr le_rfl
-    obtain ⟨l,lp,src,_⟩ := D.pairs _ (fe i) pi h
-    have C := src.exact hR (lp.trans pi)
+    · exact ((middle pre i si pi h).2 _ le).mpr le_rfl
+    obtain ⟨_,_,C,_⟩ := D.exact_caps hR (fe i) pi h
     exact (bounded_ne_unbounded C (unb i ui)).elim
   obtain ⟨k,km,ke,kp,_,fix,up,minimal⟩ := positive_minimal (p:=H r) (S∪U) t gm ge pos
   have K (i : ι) (h : f i ≤ r) : k i = H (f i) :=
@@ -133,9 +139,53 @@ theorem raise_short_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true 
     exact caps i hi
   · exact (bounded_ne_unbounded (caps i hi) (h.symm ▸ P)).elim
   rcases le_or_gt (f i) r with ir|ir
-  · exact middle km ke L i hi h ir (K i ir)
+  · exact middle K i hi h ir
   exact selected_exact_of_minimal hR (S∪U) t fm fe tv orig km ke kp minimal
     i si (caps i hi) (up i (above i ir))
+
+theorem raise_short_prefix {r : O} {H : O → O} (hR : presents (· ≤ 1) true R)
+    (P : p∈unboundedRowOne R) (Q : q∈unboundedRowOne R) (_pq : p≤q) (D : ShortShift p q r H)
+    (F : Finset O) :
+    ∃ (E : Finset EpsilonAtom) (g : {i : EpsilonAtom // i ∈ E} → O),
+      StrictMono g ∧ (∀ i, (ω:O)^g i = g i) ∧
+      (∀ i, i.val.val ≤ r → g i = H i.val.val) ∧
+      (∀ x ∈ F, (EpsTerm.code x).support ⊆ E) ∧
+      (∀ x ∈ F, ∀ y ∈ F, (ω : O)^x=x →
+        (R 1 x y ↔ R 1 (moveByEpsilon E g x) (moveByEpsilon E g y))) := by
+  let G (i : O) := if i ≤ r then H i else ε_ (H r+i)
+  have pre (i : O) (h : i ≤ r) : G i = H i := if_pos h
+  have L (i : O) (ip : i<p) : G i=i := (pre i (ip.le.trans D.le)).trans (D.low _ ip)
+  have M : MovingPrefix p q r G := by
+    refine ⟨D.le,D.re,L,(pre p D.le).trans D.atp,?_,?_,?_⟩
+    · intro i j ij
+      change G i.val < G j.val
+      change i.val < j.val at ij
+      rcases le_or_gt j.val r with jr|jr
+      · rw [pre _ jr,pre _ (ij.le.trans jr)]
+        exact D.mono ⟨i.property,ij.le.trans jr⟩ ⟨j.property,jr⟩ ij
+      rw [show G j.val = ε_ (H r+j.val) from if_neg jr.not_ge]
+      rcases le_or_gt i.val r with ir|ir
+      · rw [pre _ ir]
+        exact (D.mono.monotoneOn ⟨i.property,ir⟩ ⟨D.re,le_rfl⟩ ir).trans_lt
+          ((lt_add_of_pos_right _ (epsilon_pos j.property)).trans_le (right_le_veblen 1 _))
+      rw [show G i.val = ε_ (H r+i.val) from if_neg ir.not_ge]
+      exact (isNormal_veblen 1).strictMono (add_lt_add_right ij _)
+    · intro i
+      unfold atomMap G
+      split
+      · exact D.eps _ i.property ‹_›
+      · exact omega0_opow_epsilon _
+    intro i ie pi ir
+    obtain ⟨l,lp,src,dst⟩ := D.pairs _ ie pi ir
+    have fix : liftEps (atomMap G) l=l := by
+      refine (EpsTerm.val_congr_support _ ?_).trans (EpsTerm.val_code l)
+      intro j hj
+      have le := EpsTerm.atom_le_val _ (EpsTerm.code_valid _) hj
+      rw [EpsTerm.val_code] at le
+      exact L _ (le.trans_lt lp)
+    exact Or.inl ⟨l,lp.trans pi,src,by rw [fix,pre _ ir]; exact dst⟩
+  obtain ⟨E,g,gm,ge,K,B,V⟩ := raise_moving_prefix hR P Q M F
+  exact ⟨E,g,gm,ge,fun i hi => (K i hi).trans (pre _ hi),B,V⟩
 
 theorem raise_unbounded_anchor (hR : presents (· ≤ 1) true R)
     (P : p∈unboundedRowOne R) (Q : q∈unboundedRowOne R) (pq : p≤q)

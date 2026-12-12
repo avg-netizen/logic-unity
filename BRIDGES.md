@@ -923,3 +923,23 @@ word in [QPN](tracks/C-collatz/notes/C-R90.md) and the kernel of an
 ambient product in [the zero-t case](tracks/C-collatz/notes/C-R92.md).
 Its annihilating row gives the positive weights used to bound the
 [NPQ link](tracks/C-collatz/notes/C-R91.md) when F is invertible.
+
+## X0020 · 2026-12-11
+
+[A-R244](tracks/A-reflection-algebra/notes/A-R244.md) exposes the
+supremum used internally in Lineages' `all_levels_reach_next` and
+uses it to reduce the simultaneous order-two first pair to one
+ordinary test per finite IV-6 level.
+
+[A-R243](tracks/A-reflection-algebra/notes/A-R243.md) combines two
+ordinary Lineages results at the pinned revision. Exact post-double
+reach gives the moving final exponent for nonfixed indices.
+Scale shortening and the necessary condition for reaching the
+triple give the exact cap at an isolated epsilon fixed point.
+The lifting argument carries both kinds of cap into a signed
+two-block replacement, uniformly in the second arity.
+
+The dimension-four rank bound controls links in both orientations.
+In [NPQ](tracks/C-collatz/notes/C-R93.md) the incoming column must
+escape a one-dimensional image. In [QPN](tracks/C-collatz/notes/C-R94.md)
+the middle coordinate must detect a line annihilated on the pair.

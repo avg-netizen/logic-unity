@@ -47,6 +47,73 @@ private theorem extension_forces_limit (X : x ∈ allEpsLevels Q) (xy : x<y)
   have hit := ux (g 0) (L.mp fz)
   exact ((G (.row 1 1 0) ⟨by decide,by decide⟩).mpr ⟨by decide,hit⟩).2
 
+/-- Invert a prescribed prefix on a finite sample before receiving any
+challenge. The signed extension of that prefix may depend on the challenge. -/
+theorem uniform_extension_of_prefix {p r : O} {H : O → O}
+    (xe : (ω:O)^x=x) (pr : p ≤ r) (rx : r<x)
+    (low : ∀ i, i<p → H i=i)
+    (monoH : StrictMonoOn H {i | (ω:O)^i=i ∧ i ≤ r})
+    (place : ∀ F : Finset O,
+      ∃ (E : Finset EpsilonAtom) (g : {i : EpsilonAtom // i ∈ E} → O),
+        StrictMono g ∧ (∀ i, (ω:O)^g i = g i) ∧
+        (∀ i, i.val.val ≤ r → g i = H i.val.val) ∧
+        (∀ x ∈ F, (EpsTerm.code x).support ⊆ E) ∧
+        (∀ x ∈ F, ∀ y ∈ F, (ω : O)^x=x →
+          (Q 1 x y ↔ Q 1 (moveByEpsilon E g x) (moveByEpsilon E g y))))
+    (n m : ℕ) (v : ℕ → O) (w : Fin m → O) (vp : ∀ i<n,v i<p)
+    (cover : ∀ i ∈ tupleSupport w, ∃ j : EpsilonAtom, j.val ≤ r ∧ H j.val=i.val) :
+    ∃ f : Fin m → O, (∀ j,f j<x) ∧
+      ∀ (l : ℕ) (u : Fin l → O), ∃ g : Fin l → O,
+        AgreeMatrices Q 1 true (l+(m+n)) (push l u (push m f v)) (push l g (push m w v)) := by
+  let a (i : EpsilonAtom) := if h : i ∈ tupleSupport w then (cover i h).choose else i
+  have spec (i : EpsilonAtom) (h : i ∈ tupleSupport w) :
+      (a i).val ≤ r ∧ H (a i).val = i.val := by
+    simp only [a,dif_pos h]
+    exact (cover i h).choose_spec
+  have mono : StrictMonoOn a ↑(tupleSupport w) := by
+    intro i hi j hj ij
+    change (a i).val < (a j).val
+    by_contra! le
+    have e := monoH.monotoneOn ⟨(a j).property,(spec j hj).1⟩ ⟨(a i).property,(spec i hi).1⟩ le
+    rw [(spec i hi).2,(spec j hj).2] at e
+    exact ij.not_ge e
+  let L : O → O → Prop := fun i y => i ≤ r → y = H i
+  obtain ⟨f,hf,inv⟩ := tuple_substitution xe w L a mono
+    (fun i hi => (spec i hi).1.trans_lt rx)
+    (fun i hi _ h => (h (spec i hi).1).trans (spec i hi).2)
+  refine ⟨f,hf,?_⟩
+  intro l u
+  let t := push l u (push m f v)
+  let N := l+(m+n)
+  let S := (Finset.range N).image t
+  have mem (i : ℕ) (hi : i<N) : t i ∈ S :=
+    Finset.mem_image_of_mem t (Finset.mem_range.mpr hi)
+  obtain ⟨h,fix,_,agr,E,g,_,_,K,B,eq⟩ := agreeMatrices_of_epsilon_move S
+    L hQ place
+  have left (j : Fin m) : h (f j)=w j := by
+    have fj : f j ∈ S := by
+      have M := mem (l+j.val) (by unfold N; omega)
+      simpa [t,push,j.isLt] using M
+    rw [eq]
+    exact inv j E g K (B _ fj)
+  refine ⟨h ∘ u,fun r hr=>(agr N t mem r hr).trans (matrix_eval_agrees _ _ _ r hr ?_)⟩
+  intro i hi
+  change h (t i) = push l (h ∘ u) (push m w v) i
+  by_cases il : i<l
+  · simp [t,push,il]
+  by_cases im : i-l<m
+  · simp [t,push,il,im,left]
+  have M := mem i hi
+  have e : t i = v (i-l-m) := by simp [t,push,il,im]
+  rw [e] at M
+  simp only [e,push,dif_neg il,dif_neg im]
+  apply fix _ M
+  intro j hj y K
+  have le := EpsTerm.atom_le_val _ (EpsTerm.code_valid _) hj
+  rw [EpsTerm.val_code] at le
+  have jp := le.trans_lt (vp _ (by omega))
+  exact (K (jp.le.trans pr)).trans (low _ jp)
+
 /-- One and the same replacement works at all arities. The tuple can be
 arbitrarily large in ordinal value. Only its hereditary atoms above x
 must stop strictly before x past their double. -/
@@ -87,54 +154,8 @@ theorem uniform_extension_short (X : x ∈ incomingLimits)
       ∃ l<p, ShortAtom l i.val :=
     ⟨t i,(Finset.le_sup (f:=t) hi).trans_lt ((le_max_right _ _).trans_lt zp),specT i hi xi⟩
   obtain ⟨r,H,D,rx,cover⟩ := exists_short_shift (P 0) xe px (tupleSupport w) short gap
-  let a (i : EpsilonAtom) := if h : i ∈ tupleSupport w then (cover i h).choose else i
-  have spec (i : EpsilonAtom) (h : i ∈ tupleSupport w) :
-      (a i).val ≤ r ∧ H (a i).val = i.val := by
-    simp only [a,dif_pos h]
-    exact (cover i h).choose_spec
-  have mono : StrictMonoOn a ↑(tupleSupport w) := by
-    intro i hi j hj ij
-    change (a i).val < (a j).val
-    by_contra! le
-    have e := D.mono.monotoneOn ⟨(a j).property,(spec j hj).1⟩ ⟨(a i).property,(spec i hi).1⟩ le
-    rw [(spec i hi).2,(spec j hj).2] at e
-    exact ij.not_ge e
-  let L : O → O → Prop := fun i y => i ≤ r → y = H i
-  obtain ⟨f,hf,inv⟩ := tuple_substitution (J 0) w L a mono
-    (fun i hi => (spec i hi).1.trans_lt rx)
-    (fun i hi _ h => (h (spec i hi).1).trans (spec i hi).2)
-  refine ⟨f,hf,?_⟩
-  intro l u
-  let t := push l u (push m f v)
-  let N := l+(m+n)
-  let S := (Finset.range N).image t
-  have mem (i : ℕ) (hi : i<N) : t i ∈ S :=
-    Finset.mem_image_of_mem t (Finset.mem_range.mpr hi)
-  obtain ⟨h,fix,_,agr,E,g,_,_,K,B,eq⟩ := agreeMatrices_of_epsilon_move S
-    L hQ (raise_short_prefix hQ up ux px.le D)
-  have left (j : Fin m) : h (f j)=w j := by
-    have fj : f j ∈ S := by
-      have M := mem (l+j.val) (by unfold N; omega)
-      simpa [t,push,j.isLt] using M
-    rw [eq]
-    exact inv j E g K (B _ fj)
-  refine ⟨h ∘ u,fun r hr=>(agr N t mem r hr).trans (matrix_eval_agrees _ _ _ r hr ?_)⟩
-  intro i hi
-  change h (t i) = push l (h ∘ u) (push m w v) i
-  by_cases il : i<l
-  · simp [t,push,il]
-  by_cases im : i-l<m
-  · simp [t,push,il,im,left]
-  have M := mem i hi
-  have e : t i = v (i-l-m) := by simp [t,push,il,im]
-  rw [e] at M
-  simp only [e,push,dif_neg il,dif_neg im]
-  apply fix _ M
-  intro j hj y K
-  have le := EpsTerm.atom_le_val _ (EpsTerm.code_valid _) hj
-  rw [EpsTerm.val_code] at le
-  have jp := le.trans_lt (vp _ (by omega))
-  exact (K (jp.le.trans D.le)).trans (D.low _ jp)
+  exact uniform_extension_of_prefix (J 0) D.le rx D.low D.mono
+    (raise_short_prefix hQ up ux px.le D) n m v w vp cover
 
 /-- All tuples strictly below the first atom with post-double reach x. -/
 theorem uniform_extension_double_index (X : x ∈ incomingLimits) :

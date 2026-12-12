@@ -503,3 +503,13 @@ scalars in the affine coefficients. In [NPQ](notes/C-R91.md) separate
 the equality case u = 2 tr(F)/3, where six radix comparisons are exact,
 from the strict bound and the singular pair. Real dimension four and
 the singleton cases remain open.
+
+## X0020 · 2026-12-11
+
+[C-R93](notes/C-R93.md) covers singular NPQ. Separate the strict
+bound in the lower form from equality in the upper form, where
+(T−F)F = 0. [C-R94](notes/C-R94.md) fixes the detecting digit in
+the left-annihilating QPN branch. Combine its formula for words
+before a third difference with C-R92's scalar for trailing words
+when testing the affine coefficients. The C-R90 regular balance
+still needs Lean replay. General dimension four remains open.

@@ -2,6 +2,30 @@
 
 Private. Opened 2026-12-09.
 
+## X0020 — The first pair reduces to finite IV-6 levels · 2026-12-11
+
+**The next member of J above λ is the supremum of the finite-level
+successors of λ.** Thus a = λ iff the ordinary extension test passes
+at every finite level. [A-R244](tracks/A-reflection-algebra/notes/A-R244.md)
+also proves that the current prefix construction already misses a
+required atom below the level-one ceiling.
+
+The II-6 extension test at λ holds for every first tuple strictly
+below the first accumulation of fixed points of the epsilon enumeration
+above λ. The [proof and exact scope](tracks/A-reflection-algebra/notes/A-R243.md)
+also cover larger tuples. A failure requires a finite path from a
+sampled atom through cap tails to a nonisolated fixed point above λ.
+Whether a = λ remains open.
+
+In real dimension four the [NPQ bound](tracks/C-collatz/notes/C-R93.md)
+now covers both singular forms and regular pairs. The
+[QPN argument](tracks/C-collatz/notes/C-R94.md) identifies a single
+middle coordinate detecting the pair line when F(T−F) = 0, and gives
+a formula for products with three differences. General exclusion remains open.
+
+[Transfer verification](lean/verification/README.md#transfer-profile)
+covers 1,226 local modules and 12,666 Unity theorems.
+
 ## X0019 — A larger interval for the first II-6 pair · 2026-12-11
 
 **At λ, every first tuple below ε_(λ+λ) has one replacement that

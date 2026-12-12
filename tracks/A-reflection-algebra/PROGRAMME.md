@@ -467,3 +467,15 @@ tail itself, including all intermediate indices introduced by a
 challenge. An obstruction must defeat ordinary matrix agreement
 for a fixed extension length. Failure of a particular prescribed
 epsilon map alone would leave the first pair undecided.
+
+## X0020 · 2026-12-11
+
+[A-R244](notes/A-R244.md) reduces the first source equality to
+the ordinary tests below all mₙ(λ). Attack the successor step
+uniformly in n. [A-R243](notes/A-R243.md) settles the first tuples
+without a path to a nonisolated fixed point. Its prescribed map
+misses a required atom below every positive level, so use the
+freedom to assign intermediate atoms after a challenge. A negative
+answer requires an actual failure of ordinary agreement for a fixed
+length. The stronger uniform requirement is sufficient for a
+positive answer.

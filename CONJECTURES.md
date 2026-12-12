@@ -2240,3 +2240,27 @@ most twice the binary-zero trace on the pair divided by three.
 [C-R90](tracks/C-collatz/notes/C-R90.md) ·
 [C-R91](tracks/C-collatz/notes/C-R91.md) ·
 [C-R92](tracks/C-collatz/notes/C-R92.md)
+
+## X0020 · 2026-12-11
+
+**II-6, exact reduction.** The first source equals λ iff the ordinary
+test holds at every finite level successor of λ. The present prefix
+construction cannot by itself establish the first positive level.
+[A-R244](tracks/A-reflection-algebra/notes/A-R244.md)
+
+**II-6, proved restriction.** Write Z(x) for the next fixed point
+of epsilon enumeration. For x in J and x < y ≤ supₙ Zⁿ(x), the
+ordinary and uniform tests are each equivalent to J being cofinal
+below x. A counterexample at λ must involve a principal tuple with a
+path from a hereditary atom through cap tails to a nonisolated fixed
+point above λ. Existence of such a path rules out the prescribed
+prefix construction. Whether other replacements always work remains
+open. [A-R243](tracks/A-reflection-algebra/notes/A-R243.md)
+
+**Real dimension four, proved restrictions.** In the singular NPQ
+t-zero case the middle binary-zero scale cannot exceed tr F.
+Equality forces (T−F)F = 0. In finite QPN with zero middle t and
+F(T−F) = 0, the middle coordinate of the leading product ΔTΔ
+detects the pair difference, with Δ the full binary difference.
+[C-R93](tracks/C-collatz/notes/C-R93.md) ·
+[C-R94](tracks/C-collatz/notes/C-R94.md)
