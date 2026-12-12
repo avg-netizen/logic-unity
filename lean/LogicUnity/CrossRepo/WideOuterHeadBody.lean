@@ -38,10 +38,10 @@ theorem Body.limit {h d : ℕ} (C : Body h d) (w : List Symbol) : case (C.state 
   simp [pos]
 
 def Body.reads {h d : ℕ} (C D : Body h d) : Prop :=
-  ∃ e,D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e))
+  ∃ e,D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧ C.pre<+:D.pre
 
 theorem Body.reads_rfl {h d : ℕ} (C : Body h d) : C.reads C := by
-  refine ⟨0,(Head.shift_zero C.H).symm,?_⟩
+  refine ⟨0,(Head.shift_zero C.H).symm,?_,List.prefix_rfl⟩
   have e : sh C.H.a 0=id := by funext x; simp [sh]
   have e' : mapRow (sh C.H.a 0)=id := by
     funext r
@@ -51,9 +51,9 @@ theorem Body.reads_rfl {h d : ℕ} (C : Body h d) : C.reads C := by
 
 theorem Body.reads_trans {h d : ℕ} {C D F : Body h d} (cd : C.reads D) (df : D.reads F) :
     C.reads F := by
-  obtain ⟨e,a,b⟩ := cd
-  obtain ⟨u,c,f⟩ := df
-  refine ⟨e+u,by rw [c,a,Head.shift_add],?_⟩
+  obtain ⟨e,a,b,p⟩ := cd
+  obtain ⟨u,c,f,q⟩ := df
+  refine ⟨e+u,by rw [c,a,Head.shift_add],?_,p.trans q⟩
   rw [f,b,a,List.map_map]
   apply List.map_congr_left
   intro r _
@@ -195,7 +195,7 @@ theorem outer_open {h d : ℕ} (C : Body h d) (w : List Symbol) (good : Valid (C
   let D : Body h d := ⟨Q,B,C.H.shift e,by have eqA : U.length+1=a := C.addr; change Q.length+1=a+e; omega,
     by simpa [B] using C.nonempty,bodyValid,bodyStable,
     C.first.extend (keep.trans (List.prefix_append Q B)),C.lead.extend (keep.trans (List.prefix_append Q B))⟩
-  refine ⟨D,⟨e,rfl,rfl⟩,?_⟩
+  refine ⟨D,⟨e,rfl,rfl,qu⟩,?_⟩
   have eqLen : D.prefix.length+1=C.prefix.length+1+e := by
     simp only [Body.prefix,D,List.length_append,B,List.length_map,qlen]
     change U.length+e+C.block.length+1=U.length+C.block.length+1+e

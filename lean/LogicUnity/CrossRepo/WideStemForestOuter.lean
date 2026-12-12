@@ -25,7 +25,7 @@ theorem suffixGate_limit {h d : ℕ} (C : Body h d) (T : Pat) : case (suffixGate
 
 theorem open_suffix {h d : ℕ} (C : Body h d) (T : Pat)
     (even : ∀ r∈T,suitable r.1=false) (good : Valid (suffixGate C T)) (m : ℕ) :
-    ∃ (D : Body h d) (e : ℕ),D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧
+    ∃ (D : Body h d) (e : ℕ),D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧ C.pre<+:D.pre ∧
       E (suffixGate C T) (m+1)=some (D.prefix++T.map (mapRow (sh C.H.a e))) := by
   let U := C.pre
   let a := C.H.a
@@ -102,7 +102,7 @@ theorem open_suffix {h d : ℕ} (C : Body h d) (T : Pat)
   let D : Body h d := ⟨Q,B,C.H.shift e,by have eqA : U.length+1=a := C.addr; change Q.length+1=a+e; omega,
     by simpa [B] using C.nonempty,bodyValid,bodyStable,
     C.first.extend (keep.trans (List.prefix_append Q B)),C.lead.extend (keep.trans (List.prefix_append Q B))⟩
-  refine ⟨D,e,rfl,rfl,?_⟩
+  refine ⟨D,e,rfl,rfl,qu,?_⟩
   rw [show W=C.block++T from rfl,List.map_append,←List.append_assoc] at hit'
   exact hit'
 

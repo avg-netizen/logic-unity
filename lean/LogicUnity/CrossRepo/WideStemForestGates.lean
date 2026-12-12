@@ -100,9 +100,9 @@ theorem root_gate {h d : ℕ} (C : Body h d) (W : Wood) (v : Valid (marked C (.r
     unfold marked suffixGate
     change (C.prefix++T)++[nodeRow C.H.a ((C.prefix++T).length+1)]=_
     rw [List.length_append]
-  obtain ⟨D,e,head,body,exp⟩ := open_suffix C T
+  obtain ⟨D,e,head,body,keeps,exp⟩ := open_suffix C T
     (emit_even C.H _ _ _) (shape ▸ v) m
-  refine ⟨D,⟨e,head,body⟩,?_⟩
+  refine ⟨D,⟨e,head,body,keeps⟩,?_⟩
   have addr : D.prefix.length=C.prefix.length+e := by
     have a := D.addr
     rw [head] at a

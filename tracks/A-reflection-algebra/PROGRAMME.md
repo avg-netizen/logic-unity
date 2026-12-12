@@ -1435,3 +1435,7 @@ remain in the seed rank criterion.
 numerical seed rank as the supremum of the actual bare
 warm-source ranks. It also recognizes the late source as
 a literal translated Y/Z site with an exact finite replay.
+
+[A-R554–558](notes/A-R558.md) transports both warm forms
+to every allowed bare copy and moves the numerical rank
+criterion to their actual zero-word and bottom endpoints.

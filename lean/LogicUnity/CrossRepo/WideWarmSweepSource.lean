@@ -18,7 +18,7 @@ open LogicUnity.CrossRepo.WideBareWarmFan
 
 inductive BodySource (P : Pat) (a : ℕ) : Prop
   | early (S : HeadSite 0) : P=S.cut→a=S.start→BodySource P a
-  | late {F : Pat} {k : ℕ} (S : HeadSite (k+1)) (ready : Ready F S)
+  | late {F : Pat} {r : ℕ} (S : HeadSite (2*r+1)) (ready : Ready F S)
       (even : Bool) (J : Frame F) (ok : AnchorOK S even J.anchor) :
       P=(advance S ready even J ok).preRows→a=(advance S ready even J ok).anchor→BodySource P a
 
@@ -68,7 +68,7 @@ theorem even_with_source :
       change C.preRows<+:S.preRows
       rw [←se,final_preRows]
       exact List.prefix_append ..
-    have origin : BodySource K.preRows K.anchor := .late C.next R.next e J' ok
+    have origin : BodySource K.preRows K.anchor := .late (r:=r) C.next R.next e J' ok
       (congrArg Frame.preRows src) (congrArg Frame.anchor src)
     refine ⟨true,K.preRows,K.anchor,K.start,⟨by simp,fun _=>?_⟩,
       K.stable,K.start_at,K.before,p.trans K.retained,?_,origin⟩
