@@ -1354,8 +1354,8 @@ dimension 2 (`eval_restrict`, `target_dim2General`).
 
 **LU-C-K5** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R11).
 `sq_sq_ge_sq_dim3`, `dim3_natural`: LU-C-T7 for d = 3. With `dim2_natural` and
-`target_dim2General` all of LU-C-T7 is kernel-checked. LU-C-L5 in general and LU-C-L6
-are not formalized.
+`target_dim2General` all of LU-C-T7 is kernel-checked. LU-C-L5 in general is not
+formalized (LU-C-L6: see its entry).
 
 **LU-C-T9** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R11). *End
 conditions.* Any dimension, real entries; K = last column of D_▷, L = first row of D_◁.
@@ -1414,11 +1414,17 @@ intermediate states (`theorem_marker_left`); the last column of D_▷ does
 (`theorem_marker_right`); the interpretation is triangular and D_▷ has positive diagonal
 (`triangular_rmark_pos`).
 
-**LU-C-L6** — PROVED (by hand), 2026-12-09 (C-R09). *Characters.*
+**LU-C-L6** — PROVED and KERNEL-CHECKED, 2026-12-09 (C-R09), Lean 2026-12-12. *Characters.*
 In a weakly oriented upper triangular real interpretation, at any state where the five
 digit diagonal entries are positive they form a character: θ_f = θ_t = β,
 θ_0 = θ_1 = θ_2 = δ. If both marker entries are positive there, β = δ = 1. Not yet in
 Lean.
+Status 2026-12-12: KERNEL-CHECKED (Lean 4, standard axioms, as reported by the session
+that wrote it), `Lanes.FableC1` (`lean/LogicUnity/Lanes/FableC1/Characters.lean`).
+`character_L6`, `character_L6_markers`: the entry as stated. Sharper: `character_of_pos`
+needs only f_i, t_i, 1_i > 0; `diag_one_of_markers_pos`: if ◁_i > 0 and ▷_i > 0 then
+f_i = t_i = 0_i = 1_i = 2_i = 1, with no positivity assumed on the digits.
+`marker_diag_ineqs`: the five marker rules on the diagonal.
 
 **LU-C-Q4** — QUESTION, 2026-12-09 (C-R08).
 Real matrix interpretations of dimension 2 (`Target_Dim2General`). The certificate

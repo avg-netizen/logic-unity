@@ -2514,3 +2514,14 @@ at the user's request: `lanes/claudep/L-iv6port`, `U-tracks`,
 
 Astra 6.3 (high). Filed from the report as
 [A-R777](tracks/A-reflection-algebra/notes/A-R777.md); not rebuilt.
+
+## 2026-12-12 · claudep session U-tracks (Fable 5.2 high, API credits)
+
+One fresh session, 18 turns, $2.06, no fallback to the subscription.
+Closed the Lean flag on LU-C-L6 (Track C, characters):
+`lean/LogicUnity/Lanes/FableC1/Characters.lean`, five theorems, with
+the marker half strengthened (no positivity of the digit entries
+assumed). The session reports a successful build and standard axioms;
+filed from its report (`lanes/claudep/U-tracks/REPORT.md`). It calls
+this a bookkeeping closure, not progress on real dimension four, and
+names LU-C-L5 in general as the next formalization.
