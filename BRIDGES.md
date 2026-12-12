@@ -1103,3 +1103,14 @@ and 310 Unity modules. The entries are author-side and unreviewed in
 Lineages' sense. The earlier verification apparatus
 (`lean/verification/`) only checked Unity proofs against a pinned copy
 of Lineages files; it never wrote to Lineages.
+
+Later the same day: the IV-6 level closure is ported after all. A
+`claudep` session measured the true dependency cone of
+`iv6_level_limit_closed` and `iv6_all_levels_eq_unbounded`: three Unity
+modules (`CrossingPlacement`, `CapCeiling`, `CapClosure`, 604 lines).
+The unused import of `UniqueCrossing` in `CrossingPlacement.lean` was
+what made the import closure 265 modules. Lineages commit `1b8a7b76`
+on the same branch adds `lean/Proofs/Dec12/IV6/` and
+`Proofs/Dec12/IV6Closure.lean`, which discharges `hClosed` in four of
+Lineages' own theorems. The one-row core and the II-6 statements are
+still pinned external records; their cones have not been measured.

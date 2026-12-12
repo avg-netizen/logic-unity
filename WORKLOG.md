@@ -2525,3 +2525,16 @@ assumed). The session reports a successful build and standard axioms;
 filed from its report (`lanes/claudep/U-tracks/REPORT.md`). It calls
 this a bookkeeping closure, not progress on real dimension four, and
 names LU-C-L5 in general as the next formalization.
+
+## 2026-12-12 · claudep session L-iv6port (Fable 5.2 high, API credits)
+
+One fresh session, 59 turns, $3.61, no fallback. The IV-6 level-closure
+theorems depend on three Unity modules, not on their 265-module import
+closure. Ported into logic-lineages `lean/Proofs/Dec12/IV6/` and built
+there by the session (1,346 jobs, standard axioms); filed from its
+report (`lanes/claudep/L-iv6port/REPORT.md`) and committed on the
+Lineages branch `work/unity-transfers-20261212`. The session found that
+99 modules of that Unity import closure, `CapClosure` included, have no
+compiled file on this machine, so it measured the cone on the ported
+copy. Unity cleanup noted, not done: `CrossingPlacement.lean` imports
+`UniqueCrossing` without using it.
