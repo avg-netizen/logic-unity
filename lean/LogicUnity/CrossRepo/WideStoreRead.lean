@@ -1,5 +1,5 @@
 import LogicUnity.CrossRepo.WideReadCut
-import LogicUnity.CrossRepo.WideArchiveStore
+import LogicUnity.CrossRepo.WideStoreCoherence
 
 /-! Relocating a full typed store preserves its logical
 archive tape and link count. A native leaf is an exit,
@@ -58,7 +58,7 @@ theorem cast_links {k : ℕ} {P Q : Pat} {u v p q d : ℕ} (D : Store k P u v p 
 theorem Chart.mapStore {P : Pat} (C : Chart P) {k : ℕ} :
     ∀ {U q d} (D : Store k U C.u C.v q d), D.linked → U<+:C.source → q<C.anchor →
       ∃ N : Store k (C.cut D.band) C.anchor C.site (C.offset q) C.depth,
-        N.linked ∧ N.tokens=D.tokens ∧ N.links=D.links
+        N.linked ∧ N.tokens=D.tokens ∧ N.links=D.links ∧ (D.good → N.good)
   | _,_,_,.native _ _,linked,_,_ => False.elim linked
   | U,q,d,.seed B O single older,_,pre,hi => by
     have bottom : C.v+2<q := by have e := B.endAt; omega
@@ -67,10 +67,10 @@ theorem Chart.mapStore {P : Pat} (C : Chart P) {k : ℕ} :
     have size : band.rows.length=1 := by
       rw [(C.cutPayload B bottom hi).2,List.length_map,single]
     let N : Store k (C.cut B) C.anchor C.site (C.offset q) C.depth := .seed band linkedO size older
-    exact ⟨N,trivial,rfl,rfl⟩
+    exact ⟨N,trivial,rfl,rfl,fun h=>h⟩
   | U,q,d,.cell B T prior,linked,pre,hi => by
     have p0 : T.frame.older<+:U := ⟨T.frame.band,T.split.symm⟩
-    obtain ⟨Q,linkedQ,tokens,links⟩ := Chart.mapStore C prior linked (p0.trans pre) (T.earlierOwner.trans hi)
+    obtain ⟨Q,linkedQ,tokens,links,good⟩ := Chart.mapStore C prior linked (p0.trans pre) (T.earlierOwner.trans hi)
     let I := C.mapCell B T pre hi
     have patch : C.cut prior.band=I.cell.frame.older :=
       (C.cut_irrel prior.band T.priorBand).trans I.atPrefix.symm
@@ -78,11 +78,16 @@ theorem Chart.mapStore {P : Pat} (C : Chart P) {k : ℕ} :
     let V := Eq.mp (congrArg₂ (fun S a=>Store k S C.anchor C.site a C.depth) patch bound) Q
     have lo : C.v+2<q := T.packed.before.trans T.earlierOwner
     let N : Store k (C.cut B) C.anchor C.site (C.offset q) C.depth := .cell (C.cutBand B lo hi) I.cell V
-    refine ⟨N,(cast_linked Q patch bound).mpr linkedQ,?_,?_⟩
+    refine ⟨N,(cast_linked Q patch bound).mpr linkedQ,?_,?_,?_⟩
     · change V.tokens++[WideArchiveStore.Cell.tag I.cell]=prior.tokens++[WideArchiveStore.Cell.tag T]
       rw [I.tag]
       exact congrArg (·++[WideArchiveStore.Cell.tag T]) ((Store.tokens_cast Q patch bound).trans tokens)
     · exact (cast_links Q patch bound).trans links
+    · intro complete
+      refine ⟨(Store.good_cast Q patch bound).mpr (good complete.1),
+        (cast_linked Q patch bound).mpr linkedQ,?_⟩
+      intro em
+      exact complete.2.2 ((congrArg WideArchiveBudget.Cell.word I.tag).symm.trans em)
 
 end LogicUnity.CrossRepo.WideReadChart
 

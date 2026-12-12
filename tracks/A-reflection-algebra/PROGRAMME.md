@@ -1278,3 +1278,9 @@ link at the actual warm return. [A-R389](notes/A-R389.md)
 transports it through every X choice. [A-R390](notes/A-R390.md)
 supplies a full linked tape at every actual fourth cold
 state.
+
+[A-R391–399](notes/A-R399.md) joins the literal
+cold, X, warm, cell, and seed moves into a
+well-founded controller. No archive cases remain
+at the leaves: the wide seed's exact rank is the
+supremum of the native read ranks, if they exist.

@@ -37,16 +37,18 @@ theorem reopened_with_store {u v : ℕ} {F : XFrame u v 0} {R : Carried F}
       R.words=2*r ∧ History T.window.older C.u C.v 1 ∧ base<+:T.window.older ∧
       T.packing.word=R.archiveWord ∧ T.newDepth=2 ∧ E F.pattern (z+1)=some C.pattern ∧
       Replay (7*r+9) C.pattern (mixedLimit T.prefixRows C.u C.v T.a T.c) ∧
-      (∃ D : Store R.words T.window.older T.newU T.newV T.a T.newDepth,D.linked) := by
+      (∃ D : Store R.words T.window.older T.newU T.newV T.a T.newDepth,D.linked ∧ D.good) := by
   obtain ⟨r,par⟩ := R.evenWords
   obtain ⟨C,O,words,depth,eu,ev,pref,_,es,first,arch,parent⟩ := Carried.reopen_with_archive R z
   obtain ⟨T,tw,td,run⟩ := Opening.full_sweep O par (eu.symm ▸ R.positive)
   let U := F.older++F.layout.blocks F.owner (2^(z+1)-1)
   have keep : U<+:T.swept := arch.trans T.readOriginal
-  have old : Nonempty (Store R.words U C.u C.v C.parent 1) := by
+  have old : ∃ D : Store R.words U C.u C.v C.parent 1,D.good := by
     rw [eu,ev,parent]
-    exact ⟨archiveBlocks F (Carried.pack R) B.store (Or.inl B.olderReader) (Or.inl rfl) (2^(z+1)-1)⟩
-  obtain ⟨D⟩ := old
+    exact ⟨archiveBlocks F (Carried.pack R) B.store (Or.inl B.olderReader) (Or.inl rfl) (2^(z+1)-1),
+      archive_good F (Carried.pack R) B.store (Or.inl B.olderReader) (Or.inl rfl) B.good B.linked
+        (by change R.archiveWord++[0]≠[]; simp) (2^(z+1)-1)⟩
+  obtain ⟨D,good⟩ := old
   have lo : 3<C.u := eu.symm ▸ R.history.addresses.1
   have gap : C.v+2<C.parent := by rw [ev,parent]; exact R.before.trans_le (by omega)
   have hist : History T.window.older C.u C.v 1 := by
@@ -58,7 +60,7 @@ theorem reopened_with_store {u v : ℕ} {F : XFrame u v 0} {R : Carried F}
     T.increasing (oldBase.trans ep) T.stable
   have len : 2*R.words+1+(3*r+2)+(2*1+4)=7*r+9 := by omega
   exact ⟨r,C,T,par,hist,oldBase,tw.trans words,by rw [td,depth],es,
-    len ▸ ((first.append run).append exit),⟨Returned.install T D keep lo gap,trivial⟩⟩
+    len ▸ ((first.append run).append exit),⟨Returned.install T D keep lo gap,trivial,good⟩⟩
 
 end LogicUnity.CrossRepo.WideReturnedStore
 
