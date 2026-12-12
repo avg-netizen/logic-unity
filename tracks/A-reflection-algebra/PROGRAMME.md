@@ -1194,3 +1194,7 @@ swept prefix that its future bare-head request retains.
 bare exit of the actual wide seed rereads its literal
 older band in one rank-preserving move. The exact
 seed rank is the supremum over these reread targets.
+
+[A-R360](notes/A-R360.md) proves that the source of
+every bare head reread ends in a complete singleton
+warm archive at a strictly earlier owner.

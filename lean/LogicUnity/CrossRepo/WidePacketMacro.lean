@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.WideWindowX
 import LogicUnity.CrossRepo.RawNumericLeaves
 import LogicUnity.CrossRepo.WideXSup
 import LogicUnity.CrossRepo.WideBareX
-import LogicUnity.CrossRepo.WideBareExit
+import LogicUnity.CrossRepo.WideLastWarmClone
 
 /-! Join the literal packet rules into a well-founded macro
 grammar. Its only unsolved leaves are actual older prefixes. -/
@@ -16,7 +16,7 @@ open LogicUnity.CrossRepo.WidePacketWord WideCoreDeletion WideWarmExit WideWindo
 open LogicUnity.CrossRepo.WideNormalizationTrace WideXDrain RawMacroLeaves RawOrdinalCover
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.RawNumericLeaves WideXSup WideBareX
-open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideBareExit
+open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideBareExit WideLastWarmClone
 
 inductive State (k : ℕ) where
   | cold {Q : Pat} {depth : ℕ} (V : ColdWord Q k depth) : State k
@@ -47,7 +47,12 @@ def State.Banded {k : ℕ} : State k → Prop
   | .cold V => Nonempty (Band V.older V.u V.v V.owner)
   | @State.opened _ _ _ V S => Nonempty (Band S.older V.u V.v S.owner)
 
-def State.Ready {k : ℕ} (s : State k) : Prop := s.Banded ∧ s.word≠[]
+def State.LastWarm {k : ℕ} : State k → Prop
+  | .cold _ => True
+  | @State.opened _ _ d V S =>
+    S.packed.word=[0] → Nonempty (WarmTail S.older V.u V.v S.owner k d)
+
+def State.Ready {k : ℕ} (s : State k) : Prop := s.Banded ∧ s.word≠[] ∧ s.LastWarm
 
 structure Plan {k : ℕ} (s : State k) where
   bare : Option Pat
@@ -60,11 +65,11 @@ structure Plan {k : ℕ} (s : State k) where
   valueBranch : bare=none → Ranked s.code →
     value s.code=⨆ t : {t // next t},value t.1.code
   keepsReady : ∀ t,next t → s.Ready → t.Ready
-  headAtBare : ∀ P,bare=some P → s.Ready → Nonempty (HeadExit P)
+  headAtBare : ∀ P,bare=some P → s.Ready → Nonempty (WarmHeadExit P k)
 
 def terminal {k : ℕ} (s : State k) (P : Pat)
     (exactRank : ∀ α,HasRankRaw s.code α ↔ HasRankRaw P α)
-    (head : s.Ready → Nonempty (HeadExit P)) : Plan s where
+    (head : s.Ready → Nonempty (WarmHeadExit P k)) : Plan s where
   bare := some P
   next := fun _=>False
   lower := fun _ f=>f.elim
@@ -194,7 +199,7 @@ noncomputable def coldPlan {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) :
   classical
   by_cases empty : V.packed.word=[]
   · exact terminal (.cold V) V.older (cold_bare_value V empty)
-      (fun h=>False.elim (h.2 empty))
+      (fun h=>False.elim (h.2.1 empty))
   · have edges (m : ℕ) := ColdWord.outer_E_withBand V m
     choose S word step band _archived _shift using edges
     refine branch (.cold V) (fun m=>.opened (S m)) (fun m=>?_ ) ?_ ?_ ?_
@@ -204,16 +209,19 @@ noncomputable def coldPlan {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) :
     · exact limit_ranked (cold_limit V) step
     · exact fun f hr=>.lim f (fun m=>(S m).pattern) (cold_limit V) step hr
     · intro m h
-      refine ⟨band m h.1,?_⟩
-      change (S m).packed.word≠[]
-      rw [word]; exact empty
+      refine ⟨band m h.1,?_,?_⟩
+      · change (S m).packed.word≠[]
+        rw [word]; exact empty
+      · intro one
+        obtain ⟨B⟩ := h.1
+        exact outer_last_warm m B ((word m).symm.trans one) (_archived m) (_shift m)
 
 noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth}
     (even : k=2*r) (S : Opened V) : Plan (State.opened S) := by
   classical
   by_cases empty : S.packed.word=[]
   · exact terminal (.opened S) S.older (opened_bare_value S empty)
-      (fun h=>False.elim (h.2 empty))
+      (fun h=>False.elim (h.2.1 empty))
   · let last := (snoc_or_empty S.packed.word).resolve_left empty
     let w := Classical.choose last
     let d := Classical.choose (Classical.choose_spec last)
@@ -229,8 +237,12 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
       by_cases final : w=[]
       · refine terminal (.opened S) T.window.older (fun α=>
           run.rank_iff.trans (mixed_bare_rank T.window read T.older baseOld T.packing (ww.trans final) α)) ?_
-        rintro ⟨⟨B⟩,_⟩
-        exact ⟨from_warm S T B hu hv hp pre⟩
+        rintro ⟨⟨B⟩,_,last⟩
+        obtain ⟨tail⟩ := last (eq0.trans (by rw [final,List.nil_append]))
+        refine ⟨⟨from_warm S T B hu hv hp pre,depth,?_⟩⟩
+        change WarmTail S.older C.u C.v C.parent k depth
+        rw [hu,hv,hp]
+        exact tail
       · let targets (i : Σ n : ℕ,Choices (2^(n+1)-1)) : State k :=
           let F := frameOfWindow T.window read T.older baseOld (2^(i.1+1)-1)
           let G := xDrain _ F i.2
@@ -250,7 +262,7 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
         · intro i _
           let F := frameOfWindow T.window read T.older baseOld (2^(i.1+1)-1)
           have reader : C.v+1<T.newU := C.parent_large.trans T.aboveParent
-          refine ⟨⟨bandDrain _ F T.packing T.band (Or.inl reader) i.2⟩,?_⟩
+          refine ⟨⟨bandDrain _ F T.packing T.band (Or.inl reader) i.2⟩,?_,trivial⟩
           change (packDrain _ F T.packing i.2).word≠[]
           rw [packDrain_word,ww]
           exact final
@@ -265,13 +277,19 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
       · exact limit_ranked (move 0).1 e
       · exact fun f hr=>.lim f (fun m=>(child m).pattern) (move 0).1 e hr
       · intro m h
-        refine ⟨h.1,?_⟩
-        change w++List.replicate (2^(m+1)) d'≠[]
-        intro e
-        have sz := congrArg List.length e
-        simp only [List.length_append,List.length_replicate,List.length_nil] at sz
-        have := Nat.two_pow_pos (m+1)
-        omega
+        have many : 1<2^(m+1) := by
+          rw [pow_succ]; have := Nat.two_pow_pos m; omega
+        refine ⟨h.1,?_,?_⟩
+        · change w++List.replicate (2^(m+1)) d'≠[]
+          intro e
+          have sz := congrArg List.length e
+          simp only [List.length_append,List.length_replicate,List.length_nil] at sz
+          omega
+        · change (w++List.replicate (2^(m+1)) d'=[0]) → _
+          intro e
+          have sz := congrArg List.length e
+          simp only [List.length_append,List.length_replicate,List.length_singleton] at sz
+          omega
 
 noncomputable def plan {k r : ℕ} (even : k=2*r) (s : State k) : Plan s :=
   match s with
@@ -295,9 +313,13 @@ theorem ready_before {k r : ℕ} (even : k=2*r) {s t : State k}
   | tail _ step ih =>
     exact ih ((plan even _).keepsReady _ step h)
 
+theorem warm_head_at_exit {k r : ℕ} (even : k=2*r) {s : State k} (ready : s.Ready)
+    {P : Pat} (e : (compiled even).exit s=some P) : Nonempty (WarmHeadExit P k) :=
+  (plan even s).headAtBare P e ready
+
 theorem head_at_exit {k r : ℕ} (even : k=2*r) {s : State k} (ready : s.Ready)
     {P : Pat} (e : (compiled even).exit s=some P) : Nonempty (HeadExit P) :=
-  (plan even s).headAtBare P e ready
+  (warm_head_at_exit even ready e).map WarmHeadExit.head
 
 theorem compiled_numeric {k r : ℕ} (even : k=2*r) : Numeric (compiled even) where
   atExit := fun {s p}=>(plan even s).valueBare p
