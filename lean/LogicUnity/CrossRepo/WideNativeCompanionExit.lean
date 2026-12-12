@@ -86,9 +86,14 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
       subst r
       exact .initial T B q info.1 info.2
     tileOrigin := by
-      change TileOrigin r (P++[_]).dropLast a
+      change TileOrigin r (P++[_]).dropLast a q
       rw [List.dropLast_concat]
-      exact .initial T B q site
+      have positive : 0<q := by
+        unfold q Chart.extra
+        rw [pow_succ]
+        have h := Nat.two_pow_pos m
+        omega
+      exact .initial T B q positive site
     words := q
   }
   obtain ⟨fin,_⟩ := WideBareWarmRead.return_limit T.stamp q e P a c early late st len ac keep

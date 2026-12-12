@@ -1,0 +1,12 @@
+import LogicUnity.CrossRepo.WideOneWordRoot
+
+open LogicUnity.CrossRepo
+#check WideHeaderTicket.Active.caller
+#check WideActualLateReentry.source_positive_exit
+#check WideSingleFrozen.unique_frozen
+#check WideOneWordRoot.returned_zero_to_book
+#check WideOneWordRoot.early_leaf_to_book
+#check WideOneWordRoot.seed_rank_iff_one_word_roots
+#print axioms WideSingleFrozen.unique_frozen
+#print axioms WideOneWordRoot.early_leaf_to_book
+#print axioms WideOneWordRoot.seed_rank_iff_one_word_roots

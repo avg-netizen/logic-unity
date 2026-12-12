@@ -34,7 +34,7 @@ theorem fiber_exists (L : WarmBareLeaf) : Nonempty (Fan L.code) := by
   | late _ E =>
     cases E with
     | deleted T A a c n run => exact ⟨single run⟩
-    | returned G _ R w n run => exact ⟨(single run).join (fun _=>after_return G R w)⟩
+    | returned G _ _ R n run => exact ⟨(single run).join (fun _=>after_return G R 0)⟩
 
 def bareFan : Fan seed where
   I := WarmBareLeaf

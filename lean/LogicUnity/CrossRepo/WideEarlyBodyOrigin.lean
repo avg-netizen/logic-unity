@@ -21,18 +21,18 @@ inductive EarlySource (P : Pat) (a : ℕ) : Prop
       a=((T.atCopy q t).chart.copy n).site.start→EarlySource P a
 
 /-- Retain the actual producer even after normalizing, reheading or copying a body. -/
-inductive TileOrigin (r : ℕ) (P : Pat) (a : ℕ) : Prop
+inductive TileOrigin (r : ℕ) (P : Pat) (a : ℕ) : ℕ→Prop
   | initial (T : Tile (2*r)) (B : HeaderBase T) (n : ℕ) :
-      SiteBody P a r (T.chart.copy n).site→TileOrigin r P a
-  | archived (T : Tile (2*r)) (B : HeaderBase T) (prior : Provenance B) (q t n : ℕ) :
-      SiteBody P a r ((T.atCopy q t).chart.copy n).site→TileOrigin r P a
+      0<n→SiteBody P a r (T.chart.copy n).site→TileOrigin r P a n
+  | archived (T : Tile (2*r)) (B : HeaderBase T) (prior : Provenance B) (t : ℕ) {w : ℕ} :
+      SiteBody P a r ((T.atCopy (w+1) t).chart.copy w).site→TileOrigin r P a w
 
 /-- The raw warm index chooses a genuinely earlier tile in the zero case,
 and in the positive case records the same producer's first odd site. -/
 structure IndexedSource (r : ℕ) (P : Pat) (a : ℕ) : Prop where
   body : BodySource P a
   early : r=0→EarlySource P a
-  tile : TileOrigin r P a
+  tile : TileOrigin r P a 0
 
 theorem linked_sweep {r : ℕ} (C : Chart (2*r)) :
     ∃ e P a c, (e=false → a=C.owner+1) ∧ (e=true → C.owner+1<a) ∧

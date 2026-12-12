@@ -42,8 +42,8 @@ structure Active (r : ℕ) (root : Tag) where
   ready : Stable base.beforeCompanion
   origin : WideWarmSweepSource.BodySource base.beforeCompanion.dropLast tile.chart.u
   early : r=0→WideEarlyBodyOrigin.EarlySource base.beforeCompanion.dropLast tile.chart.u
-  tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u
   words : ℕ
+  tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u words
 
 def Active.provenance {r : ℕ} {root : Tag} (X : Active r root) : Provenance X.base :=
   ⟨root,X.book,X.book.extend X.kept (by
@@ -66,7 +66,7 @@ structure CallData {r : ℕ} {root tag : Tag} (D : Book r root tag) where
   prior : tag.v+2<a
   origin : WideWarmSweepSource.BodySource prefixRows.dropLast a
   early : r=0→WideEarlyBodyOrigin.EarlySource prefixRows.dropLast a
-  tileOrigin : WideEarlyBodyOrigin.TileOrigin r prefixRows.dropLast a
+  tileOrigin : WideEarlyBodyOrigin.TileOrigin r prefixRows.dropLast a 0
 
 structure Calling (r : ℕ) (root : Tag) where
   tag : Tag
@@ -78,7 +78,7 @@ def Calling.pattern {r : ℕ} {root : Tag} (X : Calling r root) : Pat :=
 
 def Calling.jobs {r : ℕ} {root : Tag} (X : Calling r root) : List Job := X.book.jobs
 
-def Active.caller {r : ℕ} {root : Tag} (X : Active r root) : Calling r root where
+def Active.caller {r : ℕ} {root : Tag} (X : Active r root) (zero : X.words=0) : Calling r root where
   tag := baseTag X.base
   book := X.book
   data := {
@@ -102,14 +102,14 @@ def Active.caller {r : ℕ} {root : Tag} (X : Active r root) : Calling r root wh
       omega
     origin := X.origin
     early := X.early
-    tileOrigin := X.tileOrigin
+    tileOrigin := zero ▸ X.tileOrigin
   }
 
 theorem Active.zero_call {r : ℕ} {root : Tag} (X : Active r root) (h : X.words=0)
     {α : Ordinal.{0}} :
-    HasRankRaw X.pattern α ↔ HasRankRaw X.caller.pattern α := by
-  unfold Active.pattern
-  rw [h,X.tile.zero_rank,X.base.shape]
+    HasRankRaw X.pattern α ↔ HasRankRaw (X.caller h).pattern α := by
+  have move : X.pattern=X.tile.pattern 0 := congrArg X.tile.pattern h
+  rw [move,X.tile.zero_rank,X.base.shape]
   rfl
 
 end LogicUnity.CrossRepo.WideHeaderTicket

@@ -73,7 +73,7 @@ def single {r : ℕ} {root : Tag} {S T : State r root}
 noncomputable def activePlan {r : ℕ} {root : Tag} (X : Active r root) : Fan (.active X) := by
   cases h : X.words with
   | zero =>
-    exact single (S:=.active X) (T:=.calling X.caller)
+    exact single (S:=.active X) (T:=.calling (X.caller h))
       (by change Step X.book.jobs (.active X.words::X.book.jobs); rw [h]; exact .atom _)
       List.prefix_rfl (fun _=>X.zero_call h) (zero_reaches X h)
   | succ q =>

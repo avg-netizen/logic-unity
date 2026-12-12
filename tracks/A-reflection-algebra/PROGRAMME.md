@@ -1473,3 +1473,7 @@ are older companions and the missing-name deletion endpoints.
 [A-R595–598](notes/A-R598.md) retains and runs the producer's
 entire older ticket book. Actual reentries now reduce to the
 original tagged roots rather than to an intermediate hook.
+
+[A-R599–603](notes/A-R603.md) proves that actual terminal
+caller origins have word zero. Returning through the newest
+one-word frozen band is a single exact rank continuation.

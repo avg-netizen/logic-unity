@@ -45,10 +45,10 @@ theorem tile_zero_reaches {k : ℕ} (T : Tile k) :
         T.chart.parent_gap T.stamp.addr T.baseBefore
 
 theorem zero_reaches {r : ℕ} {root : Tag} (X : Active r root) (h : X.words=0) :
-    Reaches X.pattern X.caller.pattern := by
-  unfold Active.pattern
-  rw [h]
-  have e : X.caller.pattern=X.tile.stamp.atomPrefix := X.base.shape.symm
+    Reaches X.pattern (X.caller h).pattern := by
+  have move : X.pattern=X.tile.pattern 0 := congrArg X.tile.pattern h
+  rw [move]
+  have e : (X.caller h).pattern=X.tile.stamp.atomPrefix := X.base.shape.symm
   rw [e]
   exact tile_zero_reaches X.tile
 

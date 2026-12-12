@@ -34,8 +34,9 @@ inductive Exit (P : Pat) : Pat→Prop
   | deleted {k : ℕ} (T : HeadSite k) (A : Pat) (a c n : ℕ) :
       Replay n P (A++evens [T.u,T.v,T.v+1] (bottomSpine T false) a c)→
       Exit P (A++evens [T.u,T.v,T.v+1] (bottomSpine T false) a c)
-  | returned {r : ℕ} (G : Stage r) (history : Provenance G.base) (R : ProducerRoom G.tile) (w n : ℕ) :
-      Replay n P ((returnedTile R.room).pattern w)→Exit P ((returnedTile R.room).pattern w)
+  | returned {r : ℕ} (G : Stage r) (one : G.q=1) (history : Provenance G.base)
+      (R : ProducerRoom G.tile) (n : ℕ) :
+      Replay n P ((returnedTile R.room).pattern 0)→Exit P ((returnedTile R.room).pattern 0)
 
 theorem Exit.replay {P Q : Pat} (E : Exit P Q) : ∃ n,Replay n P Q := by
   cases E with
@@ -56,9 +57,10 @@ theorem producer_three_row {r : ℕ} (C : Chart (2*(r+1))) (w a c : ℕ) :
   simp [HeadSite.next,HeadSite.middleSpine,Chart.site,Chart.copy,evenHead,
     selectedSpine,tallRequest,tall,head,step,List.append_assoc]
 
-theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (history : Provenance G₀.base)
-    (w : ℕ) (src : SiteBody B.prefix B.H.a (r+1) (G₀.tile.chart.copy w).site) (copy : B.reads D) :
+theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (one : G₀.q=1) (history : Provenance G₀.base)
+    (src : SiteBody B.prefix B.H.a (r+1) (G₀.tile.chart.copy 0).site) (copy : B.reads D) :
     ∃ Q,Exit D.prefix Q := by
+  let w : ℕ := 0
   let C := G₀.tile.chart
   let stamp := G₀.tile.stamp
   change SiteBody B.prefix B.H.a (r+1) (C.copy w).site at src
@@ -239,7 +241,7 @@ theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (h
       change Replay _ ((rest R.room++result stamp w a' c')++
         [firstRow a' c' (c'+2) (destination c' (2*(r+1)) w)]) _ at announce
       rw [same] at announce
-      exact ⟨_,.returned G₀ history R w _ (finalRun.append announce)⟩
+      exact ⟨_,.returned G₀ one history R _ (finalRun.append announce)⟩
     · have witness : ∃ r∈W.rows,∃ x∈r.1,T.u<x ∧ x<T.v := by
         push_neg at names
         obtain ⟨r,hr,x,hx,ns⟩ := names
@@ -248,13 +250,13 @@ theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (h
       exact ⟨_,.deleted T U a c _ (normalize.append deleted)⟩
 
 theorem source_positive_exit {r h d : ℕ} {B D : Body h d}
-    (source : TileOrigin r B.prefix B.H.a) (pos : r≠0) (copy : B.reads D) : ∃ Q,Exit D.prefix Q := by
+    (source : TileOrigin r B.prefix B.H.a 0) (pos : r≠0) (copy : B.reads D) : ∃ Q,Exit D.prefix Q := by
   cases r with
   | zero => contradiction
   | succ r =>
     cases source with
-    | initial T base w e => exact copied_chart_exit (.initial T base) (Provenance.initial base) w e copy
-    | archived T base h q t w e => exact copied_chart_exit (.archive T base q t) h w e copy
+    | initial => omega
+    | archived T base h t e => exact copied_chart_exit (.archive T base 1 t) rfl h e copy
 
 theorem actual_positive_exit (L : WarmBareLeaf) (pos : L.r≠0) : ∃ Q,Exit L.code Q := by
   have source := L.source.tile
