@@ -20,30 +20,27 @@ inductive EarlySource (P : Pat) (a : ℕ) : Prop
       P=((T.atCopy q t).chart.copy n).site.cut→
       a=((T.atCopy q t).chart.copy n).site.start→EarlySource P a
 
-/-- The raw warm index chooses a genuinely earlier tile in the zero case. -/
-def IndexedSource (r : ℕ) (P : Pat) (a : ℕ) : Prop :=
-  BodySource P a ∧ (r=0→EarlySource P a)
+/-- Retain the actual producer even after normalizing, reheading or copying a body. -/
+inductive TileOrigin (r : ℕ) (P : Pat) (a : ℕ) : Prop
+  | initial (T : Tile (2*r)) (B : HeaderBase T) (n : ℕ) :
+      SiteBody P a r (T.chart.copy n).site→TileOrigin r P a
+  | archived (T : Tile (2*r)) (B : HeaderBase T) (q t n : ℕ) :
+      SiteBody P a r ((T.atCopy q t).chart.copy n).site→TileOrigin r P a
+
+/-- The raw warm index chooses a genuinely earlier tile in the zero case,
+and in the positive case records the same producer's first odd site. -/
+structure IndexedSource (r : ℕ) (P : Pat) (a : ℕ) : Prop where
+  body : BodySource P a
+  early : r=0→EarlySource P a
+  tile : TileOrigin r P a
 
 theorem linked_sweep {r : ℕ} (C : Chart (2*r)) :
     ∃ e P a c, (e=false → a=C.owner+1) ∧ (e=true → C.owner+1<a) ∧
       Stable P ∧ P.length+1=c ∧ a<c ∧ C.site.preRows<+:P ∧
       Replay (7*r+1) (C.older++C.window) (bottom C.site e P a c) ∧
-      BodySource P a ∧ (r=0→P=C.site.cut ∧ a=C.site.start) := by
-  cases r with
-  | zero =>
-    let S := C.site
-    obtain ⟨st,len,lt⟩ := last_cut_ready S
-    have p : S.preRows<+:S.cut := (List.prefix_append ..).trans (List.prefix_append ..)
-    have path := HeadSite.run 0 S
-    change Replay 1 S.pattern (S.final 0) at path
-    have eq : S.final 0=bottom S false S.cut S.start S.endY := by
-      simp [HeadSite.final,bottom,bottomSpine,ribbonHead,last_tall,parityPad,List.append_assoc]
-    change Replay 1 C.site.pattern _ at path
-    rw [C.site_pattern,eq] at path
-    exact ⟨false,S.cut,S.start,S.endY,fun _=>rfl,by simp,st,len,lt,p,path,.early S rfl rfl,fun _=>⟨rfl,rfl⟩⟩
-  | succ r =>
-    obtain ⟨e,P,a,c,early,late,st,len,ac,keep,run,src⟩ := sweep_source C
-    exact ⟨e,P,a,c,early,late,st,len,ac,keep,run,src,fun h=>(Nat.succ_ne_zero r h).elim⟩
+      BodySource P a ∧ (r=0→P=C.site.cut ∧ a=C.site.start) ∧ SiteBody P a r C.site := by
+  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,run,src⟩ := sweep_site C
+  exact ⟨e,P,a,c,early,late,st,len,ac,keep,run,src.body,src.zero,src⟩
 
 theorem linked_open {r : ℕ} (C : Chart (2*r)) (m : ℕ) :
     let S := C.copy (Chart.extra m)
@@ -51,9 +48,9 @@ theorem linked_open {r : ℕ} (C : Chart (2*r)) (m : ℕ) :
       (e=false → a=S.owner+1) ∧ (e=true → S.owner+1<a) ∧
       Stable P ∧ P.length+1=c ∧ a<c ∧ S.site.preRows<+:P ∧
       Replay (7*r+1) B (bottom S.site e P a c) ∧
-      BodySource P a ∧ (r=0→P=S.site.cut ∧ a=S.site.start) := by
+      BodySource P a ∧ (r=0→P=S.site.cut ∧ a=S.site.start) ∧ SiteBody P a r S.site := by
   let S := C.copy (Chart.extra m)
-  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,run,src,zero⟩ := linked_sweep S
-  exact ⟨S.older++S.window,e,P,a,c,C.opens m,early,late,st,len,ac,keep,run,src,zero⟩
+  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,run,src,zero,site⟩ := linked_sweep S
+  exact ⟨S.older++S.window,e,P,a,c,C.opens m,early,late,st,len,ac,keep,run,src,zero,site⟩
 
 end LogicUnity.CrossRepo.WideEarlyBodyOrigin

@@ -40,6 +40,10 @@ def spawn {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
     change EarlySource (L.prefixRows++[_]).dropLast L.a
     rw [List.dropLast_concat]
     exact L.early X.base eq
+  tileOrigin := by
+    change TileOrigin r (L.prefixRows++[_]).dropLast L.a
+    rw [List.dropLast_concat]
+    exact .archived X.tile X.base (q+1) (Chart.extra m) q L.site
   words := q
 
 theorem spawn_keep {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
@@ -98,6 +102,7 @@ def pop {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q : ℕ}
     first := F.first
     origin := F.origin
     early := F.early
+    tileOrigin := F.tileOrigin
     kept := F.kept.2.2
     prior := by
       have h := B.old_cut
@@ -142,7 +147,7 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
   have copy : Replay 1 (packed F).pattern (U.frozen (q+1) (t+1)) :=
     read_in_room B (room F) (q+1) (t+1) F.kept.2.1
   rw [recall_last] at copy
-  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,sweep,src,zero⟩ := linked_sweep C
+  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,sweep,src,zero,site⟩ := linked_sweep C
   have old := retained_older V.chart q keep
   have top : C.owner+1≤a := by cases e; exact (early rfl).ge; exact (late rfl).le
   have vp : V.chart.parent<C.owner := C.owner_gap
@@ -175,6 +180,10 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
       have info := zero eq
       subst r
       exact .archived U B' (q+1) t q info.1 info.2
+    tileOrigin := by
+      change TileOrigin r (P++[_]).dropLast a
+      rw [List.dropLast_concat]
+      exact .archived U B' (q+1) t q site
     words := q
   }
   obtain ⟨fin,_⟩ := return_limit V.stamp q e P a c early late st len ac keep

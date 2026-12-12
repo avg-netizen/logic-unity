@@ -1454,3 +1454,8 @@ through a supported stable band, including the unshifted case.
 ladder through one more actual read, restoring the older
 producer's head. The original unshifted late branch takes
 exactly 7r+4 moves to that request.
+
+[A-R574–581](notes/A-R581.md) extends the late reentry to all
+actual copied gaps. A genuine missing name deletes; otherwise
+the retained archive proves trivial completion and returns
+to the original atom and entire warm word.

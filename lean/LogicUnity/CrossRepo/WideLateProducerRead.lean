@@ -64,7 +64,7 @@ theorem selected_below {F : Pat} {k : ℕ} (S : HeadSite (k+1)) (e : Bool) (J : 
   · omega
   · omega
 
-theorem transfer_back {F : Pat} {m k : ℕ} (S : HeadSite (m+1)) (e : Bool) (J : Frame F)
+theorem transfer_back_full {F : Pat} {m k : ℕ} (S : HeadSite (m+1)) (e : Bool) (J : Frame F)
     (anchor : AnchorOK S e J.anchor) (T : HeadSite k) (packed : Packed T)
     (u : T.u=J.anchor) (v : T.v=J.start) (width : T.spine.length=S.spine.length+1)
     (source : currentRows S J.preRows J.anchor J.start<+:T.preRows)
@@ -81,7 +81,8 @@ theorem transfer_back {F : Pat} {m k : ℕ} (S : HeadSite (m+1)) (e : Bool) (J :
     let a' := Q.length+1
     let c' := K.length+1
     let E := K++(List.range i).map (evenHead H T.spine a' c')
-    Replay 3 (bottom T b P a c) (E++[evenHead [S.u,S.v,S.v+1] (selectedSpine S false) a' c' i]) := by
+    Replay 3 (bottom T b P a c) (E++[evenHead [S.u,S.v,S.v+1] (selectedSpine S false) a' c' i]) ∧
+      Stable E ∧ E.length+1=c'+i ∧ P<+:E ∧ a'<c' ∧ c<a' := by
   intro H Q K i aa cc E
   have ne : T.spine≠[] := by intro e; rw [e,List.length_nil] at width; omega
   have path := transfer_tail T packed ne adj B b P a c cap ac addr stable retained finish
@@ -126,7 +127,29 @@ theorem transfer_back {F : Pat} {m k : ℕ} (S : HeadSite (m+1)) (e : Bool) (J :
   have step := earlier_even [S.u,S.v,S.v+1] (selectedSpine S false) (by change 0<T.spine.length; omega)
     T.head_increases later after size eStable
     (by rw [u]; exact old.1) (by rw [u]; exact fun x hx=>old.2 x (List.mem_of_mem_take hx)) original rfl vi
-  exact mid.append step
+  have endAt : E.length+1=cc+i := by simp [E,cc,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+  have allKept : P<+:E := (List.prefix_append ..).trans ((List.prefix_append ..).trans (List.prefix_append ..))
+  exact ⟨mid.append step,eStable,endAt,allKept,after,by omega⟩
+
+theorem transfer_back {F : Pat} {m k : ℕ} (S : HeadSite (m+1)) (e : Bool) (J : Frame F)
+    (anchor : AnchorOK S e J.anchor) (T : HeadSite k) (packed : Packed T)
+    (u : T.u=J.anchor) (v : T.v=J.start) (width : T.spine.length=S.spine.length+1)
+    (source : currentRows S J.preRows J.anchor J.start<+:T.preRows)
+    (adj : T.start=T.seam+1) (B : Band T)
+    (b : Bool) (P : Pat) (a c : ℕ) (cap : AnchorBottom T b a) (ac : a<c)
+    (addr : P.length+1=c) (stable : Stable P) (retained : T.preRows<+:P)
+    (finish : let Q := P++evens [T.u,T.v,T.v+1] (bottomSpine T false) a c
+              let K := Q++B.rows.map (mapRow (bottomMap T.u T.v a c))
+      ∀ r∈B.rows.map (mapRow (bottomMap T.u T.v a c)),suitable r.1=true→Local K r) :
+    let H := [T.u,T.v,T.v+1]
+    let Q := P++evens H (bottomSpine T false) a c
+    let K := Q++B.rows.map (mapRow (bottomMap T.u T.v a c))
+    let i := T.spine.length
+    let a' := Q.length+1
+    let c' := K.length+1
+    let E := K++(List.range i).map (evenHead H T.spine a' c')
+    Replay 3 (bottom T b P a c) (E++[evenHead [S.u,S.v,S.v+1] (selectedSpine S false) a' c' i]) :=
+  (transfer_back_full S e J anchor T packed u v width source adj B b P a c cap ac addr stable retained finish).1
 
 theorem canonical_even {F : Pat} {k : ℕ} (S : HeadSite (k+1)) (J : Frame F) (f : ℕ→ℕ) :
     suitable (mapRow f (lastEven S J)).1=false := by
@@ -154,7 +177,7 @@ theorem canonical_lands {F : Pat} {r : ℕ} (S : HeadSite (2*r+1)) (e : Bool) (J
   have trace : currentRows S J.preRows J.anchor J.start<+:T.preRows := by
     rw [(late_prefix_fields S e J R ok).1]
     exact List.prefix_append ..
-  have move := transfer_back S e J ok T (late_packed S e J R ok) rfl rfl width trace
+  have move := transfer_back_full S e J ok T (late_packed S e J R ok) rfl rfl width trace
     (late_prefix_fields S e J R ok).2.1 B b P a c cap ac addr stable retain (by
       dsimp only
       intro row hr fit
@@ -162,7 +185,7 @@ theorem canonical_lands {F : Pat} {r : ℕ} (S : HeadSite (2*r+1)) (e : Bool) (J
       obtain rfl := List.mem_singleton.mp hr
       rw [canonical_even] at fit
       contradiction)
-  have both := run.append move
+  have both := run.append move.1
   rw [show 7*r+1+3=7*r+4 by omega,width] at both
   exact ⟨⟨_,_,_,both⟩⟩
 

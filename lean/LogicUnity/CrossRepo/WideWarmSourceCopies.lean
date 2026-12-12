@@ -44,7 +44,7 @@ theorem early_copied {h d : ℕ} {B D : Body h d} (S : HeadSite 0)
     ∃ T : HeadSite 0,D.prefix=T.cut ∧ T.u=S.u ∧ T.v=S.v ∧ T.parent=S.parent ∧ T.spine=S.spine ∧ S.preRows<+:T.preRows := by
   rw [cut_tail] at e
   obtain ⟨p,w⟩ := split_body B e (S.start_at.trans a.symm)
-  obtain ⟨δ,n,shape,keep⟩ := move
+  obtain ⟨δ,n,shape,keep,_⟩ := move
   have q := D.addr
   rw [n] at q
   change D.pre.length+1=B.H.a+δ at q
@@ -91,7 +91,8 @@ theorem late_copied_exact {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : 
     ∃ T : HeadSite (2*r),D.prefix=T.pattern ∧
       T.spine.Pairwise (·<·) ∧ (∀ x∈T.spine,T.v+1<x) ∧
       Packed T ∧ T.start=T.seam+1 ∧ T.spine≠[] ∧ T.preRows=D.pre++[leadX T] ∧
-      currentRows S J.preRows J.anchor J.start<+:D.pre := by
+      currentRows S J.preRows J.anchor J.start<+:D.pre ∧
+      T.u=J.anchor ∧ T.v=J.start ∧ T.spine.length=S.spine.length+1 := by
   let L := lateSite S e J ready ok
   let A := currentRows S J.preRows J.anchor J.start
   obtain ⟨lp,ls,top,lseam⟩ := late_prefix_fields S e J ready ok
@@ -100,7 +101,7 @@ theorem late_copied_exact {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : 
     simp only [A,L,List.append_assoc]
   have atL : A.length+1=B.H.a := a.symm
   obtain ⟨bp,bw⟩ := split_body B shape atL
-  obtain ⟨δ,head,block,keep⟩ := move
+  obtain ⟨δ,head,block,keep,_⟩ := move
   have ea : B.H.a=L.seam := a.trans lseam.symm
   have addr := D.addr
   rw [head] at addr
@@ -129,7 +130,7 @@ theorem late_copied_exact {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : 
   have tailMove := tail_shift L L.parent_before L.seam_before.le (T:=T) rfl rfl rfl rfl b rfl
   have yMove := y_shift L L.parent_before L.seam_before.le (T:=T) rfl rfl b rfl
   have lMove : mapRow (sh L.seam δ) (leadX L)=S' := leadX_shift L δ top
-  refine ⟨T,?_,?_,?_,?_,?_,?_,rfl,keepA⟩
+  refine ⟨T,?_,?_,?_,?_,?_,?_,rfl,keepA,rfl,rfl,?_⟩
   · rw [Body.prefix,block,bw,ea,List.map_append,List.map_append,List.map_singleton,
       List.map_singleton,tailMove,yMove,lMove,pattern_tail]
     change D.pre++([S']++tail T++[y T])=(Q++tail T)++[y T]
@@ -157,6 +158,8 @@ theorem late_copied_exact {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : 
     omega
   · change S.middleSpine.map (rename S e J)≠[]
     simp [HeadSite.middleSpine]
+  · change (S.middleSpine.map (rename S e J)).length=_
+    simp [HeadSite.middleSpine]
 
 theorem late_copied {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : HeadSite (2*r+1))
     (e : Bool) (J : Frame F) (ready : Ready F S) (ok : AnchorOK S e J.anchor)
@@ -180,7 +183,7 @@ theorem copy_source {h d : ℕ} {B D : Body h d} (src : BodySource B.prefix B.H.
     obtain ⟨T,shape,_,_,_,_,_⟩ := early_copied S e a move
     exact .early T shape
   | late S ready e J ok eq a =>
-    obtain ⟨T,shape,ordered,above,pack,adj,ne,_,_⟩ := late_copied_exact S e J ready ok eq a move
+    obtain ⟨T,shape,ordered,above,pack,adj,ne,_,_,_⟩ := late_copied_exact S e J ready ok eq a move
     exact .late T ordered above pack adj ne shape
 
 theorem replay_copied_source {P : Pat} (src : CopiedSource P) :

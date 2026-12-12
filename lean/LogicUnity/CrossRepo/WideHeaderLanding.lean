@@ -31,6 +31,7 @@ structure Landing {r : ℕ} (T : Tile (2*r)) (q m : ℕ) where
   before : (previous T q m).chart.parent<a
   origin : BodySource prefixRows a
   early : ∀ B : HeaderBase T,r=0→EarlySource prefixRows a
+  site : SiteBody prefixRows a r (live T q m).site
   replay : Replay (7*r+1+((previous T q m).stamp.d+3))
     ((live T q m).older++(live T q m).window)
     ((returned (previous T q m) prefixRows a c ready addr increasing earlier high).pattern q)
@@ -44,7 +45,7 @@ def Landing.base {r q m : ℕ} {T : Tile (2*r)} (L : Landing T q m) : HeaderBase
 theorem landing_exists {r : ℕ} (T : Tile (2*r)) (q m : ℕ) : Nonempty (Landing T q m) := by
   let R := previous T q m
   let C := live T q m
-  obtain ⟨e,P,a,c,early,late,ready,len,ac,keep,run,src,zero⟩ := linked_sweep C
+  obtain ⟨e,P,a,c,early,late,ready,len,ac,keep,run,src,zero,site⟩ := linked_sweep C
   have ea : C.owner+1≤a := by cases e; exact (early rfl).ge; exact (late rfl).le
   have before : R.chart.parent<a := by
     have pg : R.chart.parent<C.owner := C.owner_gap
@@ -56,7 +57,7 @@ theorem landing_exists {r : ℕ} (T : Tile (2*r)) (q m : ℕ) : Nonempty (Landin
     have info := zero h
     subst r
     exact .archived T B (q+1) (Chart.extra m) q info.1 info.2
-  refine ⟨⟨P,a,c,ready,len,ac,old,high,before,src,earlyBody,?_⟩⟩
+  refine ⟨⟨P,a,c,ready,len,ac,old,high,before,src,earlyBody,site,?_⟩⟩
   rw [returned_pattern]
   exact run.append fin
 

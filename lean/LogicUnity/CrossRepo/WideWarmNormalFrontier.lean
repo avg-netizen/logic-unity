@@ -18,7 +18,7 @@ inductive Normal (P : Pat) : Prop
       AnchorBottom T e a→Q.length+1=c→a<c→P=bottom T e Q a c→Normal P
 
 theorem source_copy {L : WarmBareLeaf} : CopiedSource L.code := by
-  have src := L.source.1
+  have src := L.source.body
   rw [←L.prefix_eq,←L.owner_eq] at src
   exact copy_source src L.copy
 

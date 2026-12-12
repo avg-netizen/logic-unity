@@ -22,11 +22,32 @@ inductive BodySource (P : Pat) (a : ℕ) : Prop
       (even : Bool) (J : Frame F) (ok : AnchorOK S even J.anchor) :
       P=(advance S ready even J ok).preRows→a=(advance S ready even J ok).anchor→BodySource P a
 
-theorem even_with_source :
+/-- A late body comes from the first odd child of this very producer,
+not from an independent chart of the same arity. -/
+inductive SiteBody (P : Pat) (a : ℕ) : (r : ℕ)→HeadSite (2*r)→Prop
+  | early (C : HeadSite 0) : P=C.cut→a=C.start→SiteBody P a 0 C
+  | late {F : Pat} {r : ℕ} (C : HeadSite (2*(r+1))) (ready : Ready F C.next)
+      (even : Bool) (J : Frame F) (ok : AnchorOK C.next even J.anchor) :
+      C.next.preRows<+:J.preRows→P=(advance C.next ready even J ok).preRows→a=(advance C.next ready even J ok).anchor→
+        SiteBody P a (r+1) C
+
+theorem SiteBody.body {P : Pat} {a r : ℕ} {C : HeadSite (2*r)} (h : SiteBody P a r C) :
+    BodySource P a := by
+  cases h with
+  | early C eq ha => exact .early C eq ha
+  | late C ready e J ok _ eq ha => exact .late C.next ready e J ok eq ha
+
+theorem SiteBody.zero {P : Pat} {a r : ℕ} {C : HeadSite (2*r)} (h : SiteBody P a r C) (z : r=0) :
+    P=C.cut ∧ a=C.start := by
+  subst r
+  cases h with
+  | early _ eq ha => exact ⟨eq,ha⟩
+
+theorem even_with_site :
     ∀ (r : ℕ) (C : HeadSite (2*r)), C.spine.Pairwise (·<·) →
       (∀ x∈C.spine,C.v+1<x) →
       ∃ e P a c, AnchorBottom C e a ∧ Stable P ∧ P.length+1=c ∧ a<c ∧
-        C.preRows<+:P ∧ Replay (3*r) (C.final (2*r)) (bottom C e P a c) ∧ BodySource P a
+        C.preRows<+:P ∧ Replay (3*r) (C.final (2*r)) (bottom C e P a c) ∧ SiteBody P a r C
   | 0,C,_,_ => by
     obtain ⟨st,len,lt⟩ := last_cut_ready C
     have pref : C.preRows<+:C.cut := (List.prefix_append ..).trans (List.prefix_append ..)
@@ -68,7 +89,11 @@ theorem even_with_source :
       change C.preRows<+:S.preRows
       rw [←se,final_preRows]
       exact List.prefix_append ..
-    have origin : BodySource K.preRows K.anchor := .late (r:=r) C.next R.next e J' ok
+    have nextKeep : C.next.preRows<+:F := by
+      change C.next.preRows<+:(lastSelected r C.next).next.preRows
+      rw [←lastSelected_next r C.next,final_preRows]
+      exact List.prefix_append ..
+    have origin : SiteBody K.preRows K.anchor (r+1) C := .late (r:=r) C R.next e J' ok (nextKeep.trans J'.retained)
       (congrArg Frame.preRows src) (congrArg Frame.anchor src)
     refine ⟨true,K.preRows,K.anchor,K.start,⟨by simp,fun _=>?_⟩,
       K.stable,K.start_at,K.before,p.trans K.retained,?_,origin⟩
@@ -79,17 +104,24 @@ theorem even_with_source :
     · rw [start,show 3*(r+1)=3*r+2+1 by omega]
       exact run.append pop
 
-theorem sweep_source {r : ℕ} (C : Chart (2*r)) :
+theorem sweep_site {r : ℕ} (C : Chart (2*r)) :
     ∃ e P a c, (e=false → a=C.owner+1) ∧ (e=true → C.owner+1<a) ∧
       Stable P ∧ P.length+1=c ∧ a<c ∧ C.site.preRows<+:P ∧
-      Replay (7*r+1) (C.older++C.window) (bottom C.site e P a c) ∧ BodySource P a := by
+      Replay (7*r+1) (C.older++C.window) (bottom C.site e P a c) ∧ SiteBody P a r C.site := by
   obtain ⟨e,P,a,c,h,st,len,ac,keep,sweep,src⟩ :=
-    even_with_source r C.site (by simp [Chart.site]) (by simp [Chart.site])
+    even_with_site r C.site (by simp [Chart.site]) (by simp [Chart.site])
   have initial := HeadSite.run (2*r) C.site
   rw [C.site_pattern] at initial
   have all := initial.append sweep
   rw [show 2*(2*r)+1+3*r=7*r+1 by omega] at all
   exact ⟨e,P,a,c,h.1,h.2,st,len,ac,keep,all,src⟩
+
+theorem sweep_source {r : ℕ} (C : Chart (2*r)) :
+    ∃ e P a c, (e=false → a=C.owner+1) ∧ (e=true → C.owner+1<a) ∧
+      Stable P ∧ P.length+1=c ∧ a<c ∧ C.site.preRows<+:P ∧
+      Replay (7*r+1) (C.older++C.window) (bottom C.site e P a c) ∧ BodySource P a := by
+  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,run,src⟩ := sweep_site C
+  exact ⟨e,P,a,c,early,late,st,len,ac,keep,run,src.body⟩
 
 theorem open_sweep_source {r : ℕ} (C : Chart (2*r)) (m : ℕ) :
     let S := C.copy (Chart.extra m)

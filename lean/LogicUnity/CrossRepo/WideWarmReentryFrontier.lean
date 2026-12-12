@@ -15,7 +15,7 @@ open LogicUnity.CrossRepo.WideCompletionWord (seed)
 open LogicUnity.CrossRepo.WideNormalizationTrace RawRankBound RawLiteralReach RawMacroLeaves RawNumericLeaves
 
 theorem zero_reader (L : WarmBareLeaf) (zero : L.r=0) : Nonempty (FrozenRead L.code) := by
-  have src := L.source.2 zero
+  have src := L.source.early zero
   rw [←L.prefix_eq,←L.owner_eq] at src
   exact early_reader src L.copy
 

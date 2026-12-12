@@ -93,7 +93,7 @@ theorem leaf_has_ancestry_source {P : Pat} {C : Chart P} {N : Native C.source C.
     exact congrArg (fun x : Tag=>D.prefixRows++[hook x.u x.v x.stop D.a D.c]) (actualBase_tag R)
   rw [←carrier_pattern S D.addr D.stable baseQ D.first late] at h
   rw [eq,shape]
-  exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),⟨D.origin,D.early⟩,_,h.1⟩
+  exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),⟨D.origin,D.early,D.tileOrigin⟩,_,h.1⟩
 
 theorem leaf_has_ancestry {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent}
     {i : Args} (R : Returned C N i) (m : ℕ)

@@ -37,34 +37,85 @@ theorem Body.limit {h d : ℕ} (C : Body h d) (w : List Symbol) : case (C.state 
   rw [←e,case_node]
   simp [pos]
 
+/-- Every suitable row in the retained outer archive is itself a
+translated body row. Stem and capsule decoration adds none. -/
+def Body.archiveSuitable {h d : ℕ} (C D : Body h d) : Prop :=
+  ∀ r∈D.pre.drop C.pre.length,suitable r.1=true→
+    ∃ s∈C.block,∃ e,r=mapRow (sh C.H.a e) s
+
 def Body.reads {h d : ℕ} (C D : Body h d) : Prop :=
-  ∃ e,D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧ C.pre<+:D.pre
+  ∃ e,D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧
+    C.pre<+:D.pre ∧ C.archiveSuitable D
+
+theorem map_shift_twice (a e u : ℕ) (r : Row×ℕ) :
+    mapRow (sh (a+e) u) (mapRow (sh a e) r)=mapRow (sh a (e+u)) r := by
+  rcases r with ⟨s,l⟩
+  simp only [mapRow,List.map_map,Prod.mk.injEq,and_true]
+  apply List.map_congr_left
+  intro x _
+  change sh (a+e) u (sh a e x)=sh a (e+u) x
+  by_cases z : x<a
+  · simp [sh,z,show x<a+e by omega]
+  · simp [sh,z,show ¬x+e<a+e by omega,Nat.add_assoc]
 
 theorem Body.reads_rfl {h d : ℕ} (C : Body h d) : C.reads C := by
-  refine ⟨0,(Head.shift_zero C.H).symm,?_,List.prefix_rfl⟩
-  have e : sh C.H.a 0=id := by funext x; simp [sh]
-  have e' : mapRow (sh C.H.a 0)=id := by
-    funext r
-    rcases r with ⟨s,t⟩
-    simp [e,mapRow]
-  simp [e']
+  refine ⟨0,(Head.shift_zero C.H).symm,?_,List.prefix_rfl,?_⟩
+  · have e : sh C.H.a 0=id := by funext x; simp [sh]
+    have e' : mapRow (sh C.H.a 0)=id := by
+      funext r
+      rcases r with ⟨s,t⟩
+      simp [e,mapRow]
+    simp [e']
+  · simp [Body.archiveSuitable]
 
 theorem Body.reads_trans {h d : ℕ} {C D F : Body h d} (cd : C.reads D) (df : D.reads F) :
     C.reads F := by
-  obtain ⟨e,a,b,p⟩ := cd
-  obtain ⟨u,c,f,q⟩ := df
-  refine ⟨e+u,by rw [c,a,Head.shift_add],?_,p.trans q⟩
-  rw [f,b,a,List.map_map]
-  apply List.map_congr_left
-  intro r _
-  rcases r with ⟨s,l⟩
-  simp only [Function.comp_apply,mapRow,List.map_map,Prod.mk.injEq,and_true]
-  apply List.map_congr_left
-  intro x _
-  change sh (C.H.a+e) u (sh C.H.a e x)=sh C.H.a (e+u) x
-  by_cases z : x<C.H.a
-  · simp [sh,z,show x<C.H.a+e by omega]
-  · simp [sh,z,show ¬x+e<C.H.a+e by omega,Nat.add_assoc]
+  obtain ⟨e,a,b,p,cp⟩ := cd
+  obtain ⟨u,c,f,q,dq⟩ := df
+  refine ⟨e+u,by rw [c,a,Head.shift_add],?_,p.trans q,?_⟩
+  · rw [f,b,a,List.map_map]
+    apply List.map_congr_left
+    intro r _
+    exact map_shift_twice C.H.a e u r
+  · obtain ⟨V,hv⟩ := p
+    obtain ⟨W,hw⟩ := q
+    have chain : F.pre.drop C.pre.length=V++W := by
+      rw [←hw,←hv,List.append_assoc,List.drop_left]
+    have left : D.pre.drop C.pre.length=V := by rw [←hv,List.drop_left]
+    have right : F.pre.drop D.pre.length=W := by rw [←hw,List.drop_left]
+    intro r hr fit
+    rw [chain] at hr
+    rcases List.mem_append.mp hr with old|new
+    · exact cp r (left.symm ▸ old) fit
+    · obtain ⟨t,ht,d,rfl⟩ := dq r (right.symm ▸ new) fit
+      rw [b] at ht
+      obtain ⟨s,hs,rfl⟩ := List.mem_map.mp ht
+      refine ⟨s,hs,e+d,?_⟩
+      rw [a]
+      exact map_shift_twice C.H.a e d s
+
+/-- Copying a body with any even decoration cannot introduce
+another suitable row in its stored replicas. -/
+theorem archive_blocks {h d : ℕ} (C : Body h d) (T : Pat)
+    (even : ∀ r∈T,suitable r.1=false) (pos : 0<(C.block++T).length)
+    (bd : ∀ r∈C.block++T,∀ x∈r.1,x≤C.H.a+(C.block++T).length) :
+    ∀ m r,r∈(suffixLayout C.H.a (C.block++T) pos bd).blocks C.H.a m→suitable r.1=true→
+      ∃ s∈C.block,∃ e,r=mapRow (sh C.H.a e) s := by
+  intro m
+  induction m with
+  | zero => simp [Layout.blocks]
+  | succ m ih =>
+    intro r hr fit
+    rw [Layout.blocks] at hr
+    rcases List.mem_append.mp hr with old|new
+    · exact ih r old fit
+    · obtain ⟨s,hs,rfl⟩ := List.mem_map.mp new
+      rcases List.mem_append.mp hs with body|tape
+      · exact ⟨s,body,_,rfl⟩
+      · have no := even s tape
+        have yes : suitable s.1=true := by simpa only [mapRow,suitable,List.length_map] using fit
+        rw [no] at yes
+        contradiction
 
 theorem row_bound {P : Pat} (v : Valid P) (r : Row×ℕ) (hr : r∈P) (x : ℕ) (hx : x∈r.1) :
     x≤P.length+1 := by
@@ -195,7 +246,12 @@ theorem outer_open {h d : ℕ} (C : Body h d) (w : List Symbol) (good : Valid (C
   let D : Body h d := ⟨Q,B,C.H.shift e,by have eqA : U.length+1=a := C.addr; change Q.length+1=a+e; omega,
     by simpa [B] using C.nonempty,bodyValid,bodyStable,
     C.first.extend (keep.trans (List.prefix_append Q B)),C.lead.extend (keep.trans (List.prefix_append Q B))⟩
-  refine ⟨D,⟨e,rfl,rfl,qu⟩,?_⟩
+  have archive : C.archiveSuitable D := by
+    intro r hr fit
+    change r∈(C.pre++F.blocks a b).drop C.pre.length at hr
+    rw [List.drop_left] at hr
+    exact archive_blocks C T (tape_even C.H _ w) pos bd b r hr fit
+  refine ⟨D,⟨e,rfl,rfl,qu,archive⟩,?_⟩
   have eqLen : D.prefix.length+1=C.prefix.length+1+e := by
     simp only [Body.prefix,D,List.length_append,B,List.length_map,qlen]
     change U.length+e+C.block.length+1=U.length+C.block.length+1+e

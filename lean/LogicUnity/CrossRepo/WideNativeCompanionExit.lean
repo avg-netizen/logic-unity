@@ -57,7 +57,7 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
     Nonempty (Launch B m) := by
   let q := Chart.extra m
   let C := T.chart.copy q
-  obtain ⟨A,e,P,a,c,openAt,early,late,st,len,ac,keep,run,src,zero⟩ := linked_open T.chart m
+  obtain ⟨A,e,P,a,c,openAt,early,late,st,len,ac,keep,run,src,zero,site⟩ := linked_open T.chart m
   have top : C.owner+1≤a := by cases e; exact (early rfl).ge; exact (late rfl).le
   have before : T.chart.parent<a := by have h : T.chart.parent<C.owner := C.owner_gap; omega
   have above : T.chart.v+2<a := by have := T.chart.parent_gap; omega
@@ -85,6 +85,10 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
       have info := zero eq
       subst r
       exact .initial T B q info.1 info.2
+    tileOrigin := by
+      change TileOrigin r (P++[_]).dropLast a
+      rw [List.dropLast_concat]
+      exact .initial T B q site
     words := q
   }
   obtain ⟨fin,_⟩ := WideBareWarmRead.return_limit T.stamp q e P a c early late st len ac keep
