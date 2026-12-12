@@ -115,6 +115,17 @@ import LogicUnity.Lanes.AstraA6.SevenReduction
 import LogicUnity.Lanes.AstraA6.SevenPaths
 import LogicUnity.Lanes.AstraA6.SevenTape
 import LogicUnity.Lanes.AstraA6.SevenActivation
+import LogicUnity.CrossRepo.SeedQuotient
+import LogicUnity.CrossRepo.SeedFactor
+import LogicUnity.Lanes.AstraA6.TapeHistory
+import LogicUnity.Lanes.AstraA6.TapeDrain
+import LogicUnity.Lanes.AstraA6.CapDrain
+import LogicUnity.Lanes.AstraA6.OwnerRelease
+import LogicUnity.Lanes.AstraA6.ReleasedAnchor
+import LogicUnity.Lanes.AstraA6.BORelease
+import LogicUnity.Lanes.AstraA6.FourResidue
+import LogicUnity.Lanes.AstraA6.BackedPop
+import LogicUnity.Lanes.AstraA6.BOBackDescent
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -948,12 +959,167 @@ example (d : ℕ) :
     (∃ q : Query d, ∀ a, A4.cycle.run 4 a q = a % 16) ↔ 4 ≤ d :=
   A4.adaptive d
 
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example :
+    (∃ a, HasRankRaw Named.bo a) ↔
+      ∀ {d n : ℕ} (t : EscapeSite d n), t.ReleaseTarget → anchors.Ranked t :=
+  bo_rank_iff_released
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example :
+    (∃ a, HasRankRaw Named.bo a) ↔
+      ∀ {d n : ℕ} (y : Bool × EscapeSite d n), BackLeaf y → anchors.Ranked y.2 :=
+  bo_rank_iff_back_leaves
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} {x y : Bool × EscapeSite d n} {x y : Bool × EscapeSite d n} (h : BackStep y x) :
+    (y.1 = x.1 ∧ y.2.v-y.2.h+4 = x.2.v-x.2.h) ∨
+    (x.1 = true ∧ y.1 = false ∧ Backing false y.2) :=
+  BackStep.cost h
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} {y : Bool × EscapeSite d n} (h : BackLeaf y) :
+    EntriesBounded y.2.pre ∧ ∃ s : EscapeSite d n,
+      BackStep y (y.1,s) ∧ y.2.v-y.2.h+4 = s.v-s.h :=
+  BackLeaf.last h
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} : WellFounded (@BackStep d n) := backStep_wf
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} (g : FossilPacketMode) (u : EscapeSite d n)
+    (B : EntriesBounded u.pre) (xs : List ArchiveMark) {z : EscapeSite d n}
+    (h : (g.cap (g.archiveTape u xs)).BareExit z) :
+    ∃ ys : List ArchiveMark,
+      (∀ m ∈ ys ++ [⟨[],1⟩], m.Proper) ∧
+      z = g.cap (g.archiveTape u (xs ++ (ys ++ [⟨[],1⟩]))) ∧
+      (MixedArchiveIndex.mk (xs++[⟨[],1⟩]) ⟨[],0⟩).measure <
+        (MixedArchiveIndex.mk (xs++(ys++[⟨[],1⟩])) ⟨[],0⟩).measure :=
+  bareExit_regeneration g u B xs h
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode in
+example {d n : ℕ} {I : EscapeSite d n → Prop} {u : EscapeSite d n} {x : MixedArchiveIndex} {g : FossilPacketMode} (C : CopyInvariant I) (b : EntriesBounded u.pre)
+    (a : I u) (p : ∀ m ∈ x.stored, m.Proper) :
+    (∃ r, HasRankRaw (g.tapeCut u x) r) ↔ ∀ s v, g.Drain I u x s v → LeafRank s v :=
+  tapeCut_rank_iff_drain C b a p
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} {u t : EscapeSite d n} {five : Bool} (h : u.Released five t) (b : u.FourBound) :
+    EntriesBounded t.pre ∧ Stable (t.pre.take (t.h-1)) ∧ EntriesBounded (t.pre.take (t.h-1)) ∧
+      u.pre <+: t.pre.take (t.h-1) ∧ u.v + 14 ≤ t.h ∧ 12 ≤ t.v-t.h ∧
+      (five = false → u.v-u.h+11 ≤ t.v-t.h) :=
+  Released.boundary h b
+
+open Seed.A4 in
+example {k : ℕ} (hk : k ≤ 4) {a b c d : Fin 16}
+    (h : a.val ≡ b.val [MOD 2^k]) (g : c.val ≡ d.val [MOD 2^k]) :
+    (app a c).val ≡ (app b d).val [MOD 2^k] ∧
+    (comp a c).val ≡ (comp b d).val [MOD 2^k] :=
+  quotient hk h g
+
+open Seed.A4 in
+example {k : ℕ} (hk : k ≤ 4) :
+    levelRead hk = (cycle.factor hk (cycle.stable_of_injective Fin.val_injective k)).act :=
+  levelRead_eq hk
+
+open Seed.A4 in
+example :
+    ¬ ∃ f : Fin (2^3) → Fin (3+1) → Fin (3+1),
+      ∀ a x, f (rotated.project 3 a) (rotated.cut 3 x) = rotated.cut 3 (refined.act a x) :=
+  rotated_obstruction
+
+open Seed in
+example {A X : Type} {T : CriticalAction A X} {n k : ℕ}
+    (C : CriticalCycle T n) (hk : k ≤ n) :
+    C.Stable k ↔ ∃ f : Fin (2^k) → Fin (k+1) → Fin (k+1),
+      ∀ a x, f (C.project k a) (C.cut k x) = C.cut k (T.act a x) :=
+  C.stable_iff hk
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let mut required := #[
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.project_row,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.project_lift,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.project_surjective,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.literal_coordinates,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.project_app,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.project_next,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.project_comp,
+    `LogicUnity.CrossRepo.Seed.A4.quotient,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.cut_row,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.cut_power,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.cut_surjective,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.cut_crit_congr,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.project_overflow,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.stable_of_injective,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.cut_act_congr,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.lowerApp_project,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.lowerComp_project,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.lowerCrit_project,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.lower_act,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.factor_act,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.stable_iff,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.factor_stable,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.cut_cut,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.stable_down,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.factor_project,
+    `LogicUnity.CrossRepo.Seed.CriticalCycle.factor_factor,
+    `LogicUnity.CrossRepo.Seed.A4.level_act,
+    `LogicUnity.CrossRepo.Seed.A4.levelRead_eq,
+    `LogicUnity.CrossRepo.Seed.A4.rotated_obstruction,
+    `LogicUnity.Lanes.AstraA6.bareExit_history,
+    `LogicUnity.Lanes.AstraA6.ArchiveOuterRun.final_zero,
+    `LogicUnity.Lanes.AstraA6.bareExit_unit_history,
+    `LogicUnity.Lanes.AstraA6.bareExit_regeneration,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Drain.leaf,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Drain.forward,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.tapeCut_rank_iff_drain,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.anchor_cap_iff_outlet,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Outlet.leaf,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Drain.final_run,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Outlet.last,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCone_copy,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.seven_iff_outlet,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.SevenOutlet.side_case,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.SevenOutlet.four,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Kept.refl,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.kept_copy,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.release_iff,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Release.bound,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Stage.side_case,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.seven_iff_stage,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.PartialRun.carries,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Drain.carries,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCap_injective,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Stage.carries,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Stage.released,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.seven_iff_released,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Released.source,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Released.boundary,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iff_released,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.backed_pre,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.backed_width,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Kept.backing,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Release.backing,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Stage.backing,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Kept.span,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Unpack.bound,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.backed_iff_unpack,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.afterCap_iff,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.AfterCap.side_case,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.backStep_iff,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackStep.cost,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackStep.decreases,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.backStep_wf,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackStep.bounded,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackStep.forward,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.rank_iff_back_leaves,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.ReleaseTarget.backed,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackLeaf.last,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iff_back_leaves,
     `LogicUnity.CrossRepo.Seed.CriticalCycle.probe_iff,
     `LogicUnity.CrossRepo.Seed.CriticalCycle.truncate,
     `LogicUnity.CrossRepo.Seed.CriticalCycle.probe_congr,

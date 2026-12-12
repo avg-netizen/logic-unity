@@ -9,6 +9,17 @@ class TransferGateTests(unittest.TestCase):
         roots = gate.transfer_targets()
         self.assertEqual(len(roots), len(set(roots)))
         self.assertTrue({
+            "LogicUnity.CrossRepo.SeedQuotient",
+            "LogicUnity.CrossRepo.SeedFactor",
+            "LogicUnity.Lanes.AstraA6.TapeHistory",
+            "LogicUnity.Lanes.AstraA6.TapeDrain",
+            "LogicUnity.Lanes.AstraA6.CapDrain",
+            "LogicUnity.Lanes.AstraA6.OwnerRelease",
+            "LogicUnity.Lanes.AstraA6.ReleasedAnchor",
+            "LogicUnity.Lanes.AstraA6.BORelease",
+            "LogicUnity.Lanes.AstraA6.FourResidue",
+            "LogicUnity.Lanes.AstraA6.BackedPop",
+            "LogicUnity.Lanes.AstraA6.BOBackDescent",
             "LogicUnity.CrossRepo.SeedTower",
             "LogicUnity.CrossRepo.SeedAdaptive",
             "LogicUnity.Lanes.AstraA6.CapReturn",
@@ -129,6 +140,13 @@ class TransferGateTests(unittest.TestCase):
         }.issubset(roots))
         for module in roots:
             self.assertTrue(gate.local_source(module).is_file(), module)
+
+    def test_dyadic_transfer_boundary(self):
+        dep = "Proofs.III25.DyadicProjection"
+        self.assertIn(dep, gate.overlay_modules())
+        with self.assertRaisesRegex(RuntimeError, "Unconfigured external import"):
+            gate.import_plan([dep])
+        gate.import_plan([dep], transfer=True)
 
     def test_import_boundary(self):
         self.assertIn("Proofs.N61.CoreExtraction", gate.overlay_modules())

@@ -2,6 +2,20 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Four-row descent and critical action quotients · 2026-12-11
+
+[Fresh archives can exceed the previous score](tracks/A-reflection-algebra/notes/A-R254.md).
+[BO now reduces to terminal anchors](tracks/A-reflection-algebra/notes/A-R255.md)
+after removing complete four-row packets at the older owner. A direct
+step loses four active rows. At most one step can switch from shifted
+to pure and increase the span. Ranking the terminal anchors remains open.
+
+[Dyadic critical action quotients](tracks/A-reflection-algebra/notes/A-R256.md)
+use the pinned Lineages III25 proof. Application and composition
+descend at every precision. A condition on equal heights exactly
+characterizes when the action descends too. All five levels of the
+16-row example have verified executable lookup.
+
 ## I-1 · Seven-row BO returns and finite generator readings · 2026-12-11
 
 [BO rank is equivalent to two families of anchor tests](tracks/A-reflection-algebra/notes/A-R251.md)

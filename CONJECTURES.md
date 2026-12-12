@@ -2333,3 +2333,20 @@ At precision k the optimal adaptive depth is k. The fixed consecutive
 window has length 2^(k−1) for positive k. It remains to determine
 which hypotheses suffice for both application and composition to
 descend to these minimal residue codes.
+
+### X0024 · I-1 · External owner and action quotients
+
+[A-R254](tracks/A-reflection-algebra/notes/A-R254.md) rules out
+monotone decrease of the mixed archive score across fresh exits.
+[A-R255](tracks/A-reflection-algebra/notes/A-R255.md) replaces that
+comparison by a well-founded reduction on complete unmarked four-row
+packets. Every released target admits such a packet. BO rank remains
+equivalent to ranking the reachable anchors with no matching packet.
+Can the remaining suffixes be factored into marked packets and
+eliminated while preserving the same external owner?
+
+[A-R256](tracks/A-reflection-algebra/notes/A-R256.md) settles the
+A-R253 operation question. Both row operations preserve the residue
+partition at every precision in a critical cycle. The separate
+action projection is equivalent to stability at live heights.
+The rotated 16-row example disproves unconditional stability.

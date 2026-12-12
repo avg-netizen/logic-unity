@@ -357,6 +357,54 @@
       "sha256": "1a0a88f7e071de5336b0d8e8e78d918cb217cc2bc98d65d4b8c607feb646ea43"
     },
     {
+      "path": "lean/Proofs/III25/CanonicalTable.lean",
+      "blob": "a610d6f0513ccd9ddb40b6f2794472cfa6191013",
+      "bytes": 4280,
+      "sha256": "e2096654c0e700a0145000076bc5f3c8aed06014b330dc14f3d3671168d145c4"
+    },
+    {
+      "path": "lean/Proofs/III25/DyadicProjection.lean",
+      "blob": "b10c9944f83502dd406243c74a515e43f8310a36",
+      "bytes": 10026,
+      "sha256": "668792eb44b19313749797985a5b23e75df17590512d38a41562a79de19e0671"
+    },
+    {
+      "path": "lean/Proofs/III25/FirstHits.lean",
+      "blob": "9f2844569866ed8ffc4c70e5d2744ac2d49b76da",
+      "bytes": 5581,
+      "sha256": "3eca84c39b16870df7aab9df721e6cdaad8c53a31483a4b26411b3424a6b6623"
+    },
+    {
+      "path": "lean/Proofs/III25/LiteralCertificates.lean",
+      "blob": "5679fae19f9c5f537386259d67803fbdb73a24d2",
+      "bytes": 3163,
+      "sha256": "71e668b6ad2b8adb69aa7f01a171208fdd1cd37af96dd2fba0a6ab3d11311bca"
+    },
+    {
+      "path": "lean/Proofs/III25/MaximalRows.lean",
+      "blob": "ec309f7978efbd5c1123ef3966d4d738c35b04c0",
+      "bytes": 4450,
+      "sha256": "836bfb4ac133e452534e1ffc79be6270b004de152fdec3e5155031bfd70a66e4"
+    },
+    {
+      "path": "lean/Proofs/III25/ModularDepth.lean",
+      "blob": "710aa45fb827eb9f302d388eedcd09871e5f8a9d",
+      "bytes": 7757,
+      "sha256": "dea6ab9dacd63fd266299e7af372703fdec14a425268a7d875fb6ed31785eebf"
+    },
+    {
+      "path": "lean/Proofs/III25/PeriodReplay.lean",
+      "blob": "146ba7fe6079a37566387119646160e16e6dbe8f",
+      "bytes": 3170,
+      "sha256": "550a60c67bb74ea50d77d5efb5efbe291f8ef18fabaab342e9e1ca937d7d43de"
+    },
+    {
+      "path": "lean/Proofs/III25/ResidueQuotients.lean",
+      "blob": "5d382c848a1e7ab73aecc760e05a1a8dfb9b63c0",
+      "bytes": 6510,
+      "sha256": "6297107788289801a6592c874a486cb93734d8a100658b1e34e9d15a37a49754"
+    },
+    {
       "path": "lean/Proofs/N25/Columns.lean",
       "blob": "cc6e583fd29271eaaf8b00013a49950d1f2a3edc",
       "bytes": 3926,

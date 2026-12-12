@@ -1006,3 +1006,20 @@ finite action side of LU-A-D1. Lineages III25 studies congruences of
 the operation tables. To combine the two results one must identify
 the operations and prove compatibility on the same representations.
 The bridge to additive reflection remains open.
+
+### X0024 · I-1 · From Lineages III25 to finite critical actions
+
+[A-R256](tracks/A-reflection-algebra/notes/A-R256.md) transfers
+`Proofs.III25.value_unique` and `Proofs.III25.dyadic_projection`
+from pinned Lineages into Unity. Choosing the predecessor of the
+generator as origin identifies application in any critical cycle
+with the literal table. Cancellation of successor gives composition
+on the same quotient. The critical-index action needs an additional
+stability test. Coherent factors now exist at all stable levels.
+The identification with reflection and RawBLP remains open.
+
+[A-R254](tracks/A-reflection-algebra/notes/A-R254.md) and
+[A-R255](tracks/A-reflection-algebra/notes/A-R255.md) connect actual
+bare exits to the mixed archive induction and the older-owner copy
+invariant. They turn the normalized four-row release into a new
+decreasing step for BO.

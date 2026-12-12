@@ -569,3 +569,19 @@ regeneration of packets at that owner.
 readings for critical cycles. Test whether both operations respect
 the residue codes, using the pinned III25 results where their
 hypotheses match. The first long partner remains open.
+
+### X0024 · After the four-row packet reduction
+
+[A-R254](notes/A-R254.md) proves strict regeneration of the tape
+score. [A-R255](notes/A-R255.md) reaches the exposed boundary at
+the older owner and eliminates arbitrarily many complete unmarked
+four-row packets. Next analyze the first nonmatching packet at
+`BackLeaf`. Test whether a mixed payload can be recovered by
+following the archive of the original four-row frame, and whether
+consuming it preserves the direct span decrease or the single
+switch to pure.
+
+[A-R256](notes/A-R256.md) constructs dyadic action factors from the
+Lineages III25 table laws. The next comparison should identify
+which operations of the raw and reflection presentations can be
+represented by these factors. The first long partner remains open.

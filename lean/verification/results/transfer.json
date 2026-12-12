@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-12T03:37:07.261426+00:00",
+  "checked_at_utc": "2026-12-12T03:52:29.243249+00:00",
   "lean_version": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
   "toolchain": "leanprover/lean4:v4.32.0-rc1",
   "mathlib_revision": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
@@ -120,10 +120,21 @@
     "LogicUnity.Lanes.AstraA6.SevenReduction",
     "LogicUnity.Lanes.AstraA6.SevenPaths",
     "LogicUnity.Lanes.AstraA6.SevenTape",
-    "LogicUnity.Lanes.AstraA6.SevenActivation"
+    "LogicUnity.Lanes.AstraA6.SevenActivation",
+    "LogicUnity.CrossRepo.SeedQuotient",
+    "LogicUnity.CrossRepo.SeedFactor",
+    "LogicUnity.Lanes.AstraA6.TapeHistory",
+    "LogicUnity.Lanes.AstraA6.TapeDrain",
+    "LogicUnity.Lanes.AstraA6.CapDrain",
+    "LogicUnity.Lanes.AstraA6.OwnerRelease",
+    "LogicUnity.Lanes.AstraA6.ReleasedAnchor",
+    "LogicUnity.Lanes.AstraA6.BORelease",
+    "LogicUnity.Lanes.AstraA6.FourResidue",
+    "LogicUnity.Lanes.AstraA6.BackedPop",
+    "LogicUnity.Lanes.AstraA6.BOBackDescent"
   ],
-  "local_modules_checked": 1503,
-  "theorems_audited": 16275,
+  "local_modules_checked": 1522,
+  "theorems_audited": 16411,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -133,7 +144,7 @@
   "upstream_sources": [
     {
       "commit": "0b62da0e54fe139b0ad8b82d218b1584aa7837dd",
-      "verified_files": 188,
+      "verified_files": 196,
       "manifest": "upstream/lineages-overlay.json"
     }
   ],
@@ -1641,13 +1652,32 @@
     "LogicUnity/Lanes/AstraA6/SevenPaths.lean": "ca2b290979f350373e10cbdb79d45b5753c1c5d036b023c2a07f2a8b003d0e3c",
     "LogicUnity/Lanes/AstraA6/SevenTape.lean": "3ca74ff647c4065357de815f1076cc043ffe5fb8df8d6c79831ba0db9bf3b6dc",
     "LogicUnity/Lanes/AstraA6/SevenActivation.lean": "5fb3b7b8efb4cfd3648328ae3763566780a6d74b01cf5749e3346b9bb4e75a09",
+    "verification/upstream/Proofs/III25/LiteralCertificates.lean": "71e668b6ad2b8adb69aa7f01a171208fdd1cd37af96dd2fba0a6ab3d11311bca",
+    "verification/upstream/Proofs/III25/PeriodReplay.lean": "550a60c67bb74ea50d77d5efb5efbe291f8ef18fabaab342e9e1ca937d7d43de",
+    "verification/upstream/Proofs/III25/CanonicalTable.lean": "e2096654c0e700a0145000076bc5f3c8aed06014b330dc14f3d3671168d145c4",
+    "verification/upstream/Proofs/III25/FirstHits.lean": "3eca84c39b16870df7aab9df721e6cdaad8c53a31483a4b26411b3424a6b6623",
+    "verification/upstream/Proofs/III25/ModularDepth.lean": "dea6ab9dacd63fd266299e7af372703fdec14a425268a7d875fb6ed31785eebf",
+    "verification/upstream/Proofs/III25/ResidueQuotients.lean": "6297107788289801a6592c874a486cb93734d8a100658b1e34e9d15a37a49754",
+    "verification/upstream/Proofs/III25/MaximalRows.lean": "836bfb4ac133e452534e1ffc79be6270b004de152fdec3e5155031bfd70a66e4",
+    "verification/upstream/Proofs/III25/DyadicProjection.lean": "668792eb44b19313749797985a5b23e75df17590512d38a41562a79de19e0671",
+    "LogicUnity/CrossRepo/SeedQuotient.lean": "e1d10b3fadd1c3d9de89c5c573cb4c9509f28e0bdcf703717014a05e58ec4e99",
+    "LogicUnity/CrossRepo/SeedFactor.lean": "79ed21ebc6ff4d453b5474ec2f8271ba9a686773b4cf6d3a3c11323972345dab",
+    "LogicUnity/Lanes/AstraA6/TapeHistory.lean": "4963899c4f254e6aa8030ac2757b75b03f291e34ec4cfc142afe74468096b621",
+    "LogicUnity/Lanes/AstraA6/TapeDrain.lean": "6d6f8e69e0eb920f2765b9a82b960deda52fda9cae47b95c7bb6ac438ba3341b",
+    "LogicUnity/Lanes/AstraA6/CapDrain.lean": "a8361e032b5854eb2e7f05f173bf31b835924f148453c9b4f3a7872fdaa0a98a",
+    "LogicUnity/Lanes/AstraA6/OwnerRelease.lean": "d44d8fc44194735a071a6b95882aeebc549a92e9429eec3426762a9efdc91f57",
+    "LogicUnity/Lanes/AstraA6/ReleasedAnchor.lean": "8d325abb0c2f22f5dce5821163b470cdc5ce80830d11d28519f8f44a2286e27b",
+    "LogicUnity/Lanes/AstraA6/BORelease.lean": "c84abe1f9ce85c11f6ac64d5ae740a40dd200b8e1d2c10ddbbec3a0a90eb2a81",
+    "LogicUnity/Lanes/AstraA6/FourResidue.lean": "a764af26b3ed8cdebd9a690b7386e1e2c768aa30616b4f93a947897372910a19",
+    "LogicUnity/Lanes/AstraA6/BackedPop.lean": "0f38360173e250a728ac19f2872157de1c2dfb3646e09e5216969eee3519c5bc",
+    "LogicUnity/Lanes/AstraA6/BOBackDescent.lean": "0ba3068ee339809944f22939ac9f0fdc5ce01909af763643f30c8d73091c6020",
     "verification/lean-toolchain": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed",
     "verification/lakefile.toml": "8f6f250b2f25236dc2be988078c39fad5cbfeb2d675e2ae8209f30e33a3546f2",
     "verification/lake-manifest.json": "cde7e038f20bfe8f8afe15c4babe561d38535c9598b94ba73b81b7e48468fc39",
-    "verification/transfer/AxiomAudit.lean": "734029fe489fefe49434e27b716aca9c308e9573775761b4b4c4f96b8dac8c62",
+    "verification/transfer/AxiomAudit.lean": "98ce0256dfff862cdbcc8b20376cbd8298ed44cf47f7e0ae1ee0f6ab4c08f174",
     "verification/check_formalization.py": "67b8ee9073d7951c2c3d7cc27a51fa67c2a9c2e8d82899d0eab770cd73703da1",
     "verification/upstream/sources.json": "ea860811a595af772ab61df8eb56820251d0539e210dd4afb49bbed6a25fd7a7",
     "verification/prepare_lineages_overlay.py": "8b2231cab20328850722ad1d783b7ca0fafc44f04c34dc684e2c223a24accbe0",
-    "verification/upstream/lineages-overlay.json": "02068feded56c2d4af6f795c1248a41a1040e251253383bb1f648123e4d12061"
+    "verification/upstream/lineages-overlay.json": "f011f7544a204c87dfd38d86bbc2512ced6291a6c8ee5e2b58e5256da958c0f3"
   }
 }

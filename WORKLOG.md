@@ -2221,3 +2221,27 @@ matched. All nine Lake checkouts matched their revisions and file
 contents apart from modes.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 89 tests.
+
+### 2026-12-11 · X0024-d799dcae · I-1
+
+[A-R254](tracks/A-reflection-algebra/notes/A-R254.md) proves strict
+score growth on fresh bare exits and an exact reduction for the
+whole mixed tape. [A-R255](tracks/A-reflection-algebra/notes/A-R255.md)
+follows the recovered four-row block through normalization and a
+second tape reduction. Every released target has a removable packet
+at the older owner. Direct removal loses four active rows, with at
+most one switch to pure. The terminal anchor ranks remain open.
+
+[A-R256](tracks/A-reflection-algebra/notes/A-R256.md) uses eight
+additional pinned III25 files from Lineages at `0b62da0e`. Both row
+operations descend on all critical cycles. Action projection has an
+exact stability criterion, coherent factors, verified 16-row lookup
+and a counterexample with rotated labels and refined indices.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,522 modules and 16,411 audited Unity theorems using
+propext, Classical.choice and Quot.sound. All 1,530 source hashes
+matched. All nine Lake dependencies matched their pinned revisions
+and contents apart from file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 90 tests, including the new III25 import boundary check.
