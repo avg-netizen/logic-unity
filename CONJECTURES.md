@@ -1417,8 +1417,7 @@ intermediate states (`theorem_marker_left`); the last column of D_▷ does
 **LU-C-L6** — PROVED and KERNEL-CHECKED, 2026-12-09 (C-R09), Lean 2026-12-12. *Characters.*
 In a weakly oriented upper triangular real interpretation, at any state where the five
 digit diagonal entries are positive they form a character: θ_f = θ_t = β,
-θ_0 = θ_1 = θ_2 = δ. If both marker entries are positive there, β = δ = 1. Not yet in
-Lean.
+θ_0 = θ_1 = θ_2 = δ. If both marker entries are positive there, β = δ = 1.
 Status 2026-12-12: KERNEL-CHECKED (Lean 4, standard axioms, as reported by the session
 that wrote it), `Lanes.FableC1` (`lean/LogicUnity/Lanes/FableC1/Characters.lean`).
 `character_L6`, `character_L6_markers`: the entry as stated. Sharper: `character_of_pos`
