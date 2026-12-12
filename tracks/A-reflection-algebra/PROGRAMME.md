@@ -1513,3 +1513,9 @@ many M steps force its whole stable spine to be complete.
 [A-R634–638](notes/A-R638.md) treats the eventual M-free
 case: every row of its stable spine inherits its whole
 width/step predecessor signature from one finite tape.
+
+[A-R639–645](notes/A-R645.md) excludes literal cycles
+unconditionally for every valid pattern. The normalized
+budget at the least recurrent live row forces all infinite
+raw paths to grow beyond every length bound. General I-1
+is now exactly the remaining constrained-spine obstruction.
