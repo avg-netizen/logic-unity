@@ -964,3 +964,8 @@ the nonzero translated head from the original native head.
 sweep in exactly 3r moves for 2r moving words. The remaining
 bottom slice is backed by a source invariant on every actual
 sibling path, including all old low names and odd predecessors.
+
+[A-R316](notes/A-R316.md) closes the whole second normalization:
+for all positive widths and sibling paths, exactly 7·2^m raw
+moves reach the mixed limit, with an executable evaluator.
+The seed ranks exactly when all of these mixed limits rank.
