@@ -1014,3 +1014,9 @@ completeness need not follow from genuine lower maps and
 graph preservation. Disjoint masks recover the external
 index filter, so its completeness is transferred exactly
 at each level where the sections are complete.
+
+[A-R325](notes/A-R325.md) makes the executable call-address
+criterion exact for rank existence. Required undefined
+operations create a fault branch rather than silently
+counting as leaves; Lean proves both individual and whole
+grammar equivalences.
