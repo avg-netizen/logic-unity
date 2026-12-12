@@ -1449,3 +1449,8 @@ companion or the active recall, not the bare cut.
 bottom read, with an affine map on its consecutive spine.
 It checks the missing-name deletion and the two raw transfers
 through a supported stable band, including the unshifted case.
+
+[A-R570–573](notes/A-R573.md) follows the transferred late
+ladder through one more actual read, restoring the older
+producer's head. The original unshifted late branch takes
+exactly 7r+4 moves to that request.
