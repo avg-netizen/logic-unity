@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.WideNativePortSeedReduction
+
+#print axioms LogicUnity.CrossRepo.WideNativePortTailSource.source_present
+#print axioms LogicUnity.CrossRepo.WideNativePortTailReplay.replay
+#print axioms LogicUnity.CrossRepo.WideNativePortReduction.nonempty_ranked
+#print axioms LogicUnity.CrossRepo.WideNativePortReduction.ranks_iff_empty
+#print axioms LogicUnity.CrossRepo.WideNativePortSeedReduction.seed_of_empty_carriers

@@ -1382,3 +1382,7 @@ This terminates the moved-copy phase without a row-height induction.
 positive-X descent, and final cold fan. The archive payload can
 grow in length, but replacing one count by finitely many lower
 counts strictly decreases its ordinal word measure.
+
+[A-R491–494](notes/A-R494.md) composes the full nonempty native
+carrier descent. The wide seed's remaining rank proof can be
+reduced to the empty adjacent carrier case.
