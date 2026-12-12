@@ -913,3 +913,8 @@ head reaches a paired limit in three moves. Its copied
 return uses a strictly shorter owner window, while the
 shifted earlier anchor still deletes without adding rank.
 Other return shapes remain to be analyzed.
+
+[A-R306](notes/A-R306.md) checks that every positive E choice
+reduces the remaining ordinary sibling count by one while
+relocating the same older window. This reduces paired-limit
+rank existence to all drained mixed-window endpoints.
