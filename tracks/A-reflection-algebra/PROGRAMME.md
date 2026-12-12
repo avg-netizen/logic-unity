@@ -757,3 +757,9 @@ windows of every width commute as literal list operations.
 A descending completion chain, even with its automatically
 increased fuel, cannot see inserted rows if its raw input
 is still a uniform relocation.
+
+[A-R281](notes/A-R281.md) transports the original full M operation
+across a protected earlier band, including nonempty completion
+rows and their descending schedule. This constrains where a
+literal long-partner candidate can get context-dependent growth;
+the E branches and resulting rank still need separate proofs.
