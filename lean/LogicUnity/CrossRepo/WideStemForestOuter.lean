@@ -24,8 +24,8 @@ theorem suffixGate_limit {h d : ℕ} (C : Body h d) (T : Pat) : case (suffixGate
   simp [pos]
 
 theorem open_suffix {h d : ℕ} (C : Body h d) (T : Pat)
-    (even : ∀ r∈T,suitable r.1=false) (good : Valid (suffixGate C T)) (m : ℕ) :
-    ∃ (D : Body h d) (e : ℕ),D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧ C.pre<+:D.pre ∧ C.archiveSuitable D ∧
+    (even : ∀ r∈T,suitable r.1=false) (named : C.H.names T) (good : Valid (suffixGate C T)) (m : ℕ) :
+    ∃ (D : Body h d) (e : ℕ),D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧ C.pre<+:D.pre ∧ C.archiveSuitable D ∧ C.archiveNames D ∧
       E (suffixGate C T) (m+1)=some (D.prefix++T.map (mapRow (sh C.H.a e))) := by
   let U := C.pre
   let a := C.H.a
@@ -107,7 +107,12 @@ theorem open_suffix {h d : ℕ} (C : Body h d) (T : Pat)
     change r∈(C.pre++F.blocks a b).drop C.pre.length at hr
     rw [List.drop_left] at hr
     exact archive_blocks C T even pos bd b r hr fit
-  refine ⟨D,e,rfl,rfl,qu,archive,?_⟩
+  have named' : C.archiveNames D := by
+    intro r hr x hx
+    change r∈(C.pre++F.blocks a b).drop C.pre.length at hr
+    rw [List.drop_left] at hr
+    exact archive_blocks_names C T named pos bd b r hr x hx
+  refine ⟨D,e,rfl,rfl,qu,archive,named',?_⟩
   rw [show W=C.block++T from rfl,List.map_append,←List.append_assoc] at hit'
   exact hit'
 

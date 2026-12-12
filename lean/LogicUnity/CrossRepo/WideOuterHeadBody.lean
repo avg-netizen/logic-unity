@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.WideOuterHeadShift
+import LogicUnity.CrossRepo.WideHeadTailNames
 import LogicUnity.CrossRepo.RawValidCallOrder
 
 /-! A head body retains its actual rows across outer copies.
@@ -43,9 +43,21 @@ def Body.archiveSuitable {h d : ℕ} (C D : Body h d) : Prop :=
   ∀ r∈D.pre.drop C.pre.length,suitable r.1=true→
     ∃ s∈C.block,∃ e,r=mapRow (sh C.H.a e) s
 
+def Body.named {h d : ℕ} (C : Body h d) (x : ℕ) : Prop :=
+  C.H.named x ∨ ∃ row∈C.block,x∈row.1
+
+def Body.archiveNames {h d : ℕ} (C D : Body h d) : Prop :=
+  ∀ r∈D.pre.drop C.pre.length,∀ x∈r.1,C.named x
+
+theorem Body.shift_named {h d : ℕ} (C : Body h d) {x : ℕ} (known : C.named x) (e : ℕ) :
+    C.named (sh C.H.a e x) := by
+  by_cases old : x<C.H.a
+  · simpa only [sh,if_pos old] using known
+  · exact .inl (.inr (by simp only [sh,if_neg old]; omega))
+
 def Body.reads {h d : ℕ} (C D : Body h d) : Prop :=
   ∃ e,D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e)) ∧
-    C.pre<+:D.pre ∧ C.archiveSuitable D
+    C.pre<+:D.pre ∧ C.archiveSuitable D ∧ C.archiveNames D
 
 theorem map_shift_twice (a e u : ℕ) (r : Row×ℕ) :
     mapRow (sh (a+e) u) (mapRow (sh a e) r)=mapRow (sh a (e+u)) r := by
@@ -59,7 +71,7 @@ theorem map_shift_twice (a e u : ℕ) (r : Row×ℕ) :
   · simp [sh,z,show ¬x+e<a+e by omega,Nat.add_assoc]
 
 theorem Body.reads_rfl {h d : ℕ} (C : Body h d) : C.reads C := by
-  refine ⟨0,(Head.shift_zero C.H).symm,?_,List.prefix_rfl,?_⟩
+  refine ⟨0,(Head.shift_zero C.H).symm,?_,List.prefix_rfl,?_,?_⟩
   · have e : sh C.H.a 0=id := by funext x; simp [sh]
     have e' : mapRow (sh C.H.a 0)=id := by
       funext r
@@ -67,12 +79,13 @@ theorem Body.reads_rfl {h d : ℕ} (C : Body h d) : C.reads C := by
       simp [e,mapRow]
     simp [e']
   · simp [Body.archiveSuitable]
+  · simp [Body.archiveNames]
 
 theorem Body.reads_trans {h d : ℕ} {C D F : Body h d} (cd : C.reads D) (df : D.reads F) :
     C.reads F := by
-  obtain ⟨e,a,b,p,cp⟩ := cd
-  obtain ⟨u,c,f,q,dq⟩ := df
-  refine ⟨e+u,by rw [c,a,Head.shift_add],?_,p.trans q,?_⟩
+  obtain ⟨e,a,b,p,cp,cNames⟩ := cd
+  obtain ⟨u,c,f,q,dq,dNames⟩ := df
+  refine ⟨e+u,by rw [c,a,Head.shift_add],?_,p.trans q,?_,?_⟩
   · rw [f,b,a,List.map_map]
     apply List.map_congr_left
     intro r _
@@ -93,6 +106,47 @@ theorem Body.reads_trans {h d : ℕ} {C D F : Body h d} (cd : C.reads D) (df : D
       refine ⟨s,hs,e+d,?_⟩
       rw [a]
       exact map_shift_twice C.H.a e d s
+
+  · have names (x : ℕ) (hx : D.named x) : C.named x := by
+      rcases hx with fixed|⟨r,hr,xr⟩
+      · left
+        rw [a] at fixed
+        rcases fixed with old|fresh
+        · exact .inl old
+        · exact .inr (by change C.H.a+e≤x at fresh; omega)
+      · rw [b] at hr
+        obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hr
+        obtain ⟨z,hz,rfl⟩ := List.mem_map.mp xr
+        exact C.shift_named (.inr ⟨s,hs,hz⟩) e
+    obtain ⟨V,hv⟩ := p
+    obtain ⟨W,hw⟩ := q
+    have chain : F.pre.drop C.pre.length=V++W := by rw [←hw,←hv,List.append_assoc,List.drop_left]
+    have left : D.pre.drop C.pre.length=V := by rw [←hv,List.drop_left]
+    have right : F.pre.drop D.pre.length=W := by rw [←hw,List.drop_left]
+    intro r hr x hx
+    rw [chain] at hr
+    rcases List.mem_append.mp hr with old|new
+    · exact cNames r (left.symm ▸ old) x hx
+    · exact names x (dNames r (right.symm ▸ new) x hx)
+
+theorem archive_blocks_names {h d : ℕ} (C : Body h d) (T : Pat)
+    (named : C.H.names T) (pos : 0<(C.block++T).length)
+    (bd : ∀ r∈C.block++T,∀ x∈r.1,x≤C.H.a+(C.block++T).length) :
+    ∀ m r,r∈(suffixLayout C.H.a (C.block++T) pos bd).blocks C.H.a m→
+      ∀ x∈r.1,C.named x := by
+  intro m
+  induction m with
+  | zero => simp [Layout.blocks]
+  | succ m ih =>
+    intro r hr x hx
+    rw [Layout.blocks] at hr
+    rcases List.mem_append.mp hr with old|new
+    · exact ih r old x hx
+    · obtain ⟨s,hs,rfl⟩ := List.mem_map.mp new
+      obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hx
+      rcases List.mem_append.mp hs with body|tape
+      · exact C.shift_named (.inr ⟨s,body,hy⟩) _
+      · exact C.shift_named (.inl (named s tape y hy)) _
 
 /-- Copying a body with any even decoration cannot introduce
 another suitable row in its stored replicas. -/
@@ -251,7 +305,13 @@ theorem outer_open {h d : ℕ} (C : Body h d) (w : List Symbol) (good : Valid (C
     change r∈(C.pre++F.blocks a b).drop C.pre.length at hr
     rw [List.drop_left] at hr
     exact archive_blocks C T (tape_even C.H _ w) pos bd b r hr fit
-  refine ⟨D,⟨e,rfl,rfl,qu,archive⟩,?_⟩
+  have named : C.archiveNames D := by
+    intro r hr x hx
+    change r∈(C.pre++F.blocks a b).drop C.pre.length at hr
+    rw [List.drop_left] at hr
+    have start : C.H.a≤C.prefix.length+1 := by rw [←C.addr]; simp [Body.prefix]
+    exact archive_blocks_names C T (C.H.tape_named start w) pos bd b r hr x hx
+  refine ⟨D,⟨e,rfl,rfl,qu,archive,named⟩,?_⟩
   have eqLen : D.prefix.length+1=C.prefix.length+1+e := by
     simp only [Body.prefix,D,List.length_append,B,List.length_map,qlen]
     change U.length+e+C.block.length+1=U.length+C.block.length+1+e

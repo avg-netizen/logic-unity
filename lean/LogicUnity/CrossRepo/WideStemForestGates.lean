@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.WideStemForestOuter
+import LogicUnity.CrossRepo.WideStemEmitNames
 
 /-! At an internal gate the raw E operation copies the
 whole last subtree without its pending terminal marker.
@@ -100,9 +101,10 @@ theorem root_gate {h d : ℕ} (C : Body h d) (W : Wood) (v : Valid (marked C (.r
     unfold marked suffixGate
     change (C.prefix++T)++[nodeRow C.H.a ((C.prefix++T).length+1)]=_
     rw [List.length_append]
-  obtain ⟨D,e,head,body,keeps,archive,exp⟩ := open_suffix C T
-    (emit_even C.H _ _ _) (shape ▸ v) m
-  refine ⟨D,⟨e,head,body,keeps,archive⟩,?_⟩
+  have start : C.H.a≤C.prefix.length+1 := by rw [←C.addr]; simp [Body.prefix]
+  obtain ⟨D,e,head,body,keeps,archive,named,exp⟩ := open_suffix C T
+    (emit_even C.H _ _ _) (emit_named C.H le_rfl start W) (shape ▸ v) m
+  refine ⟨D,⟨e,head,body,keeps,archive,named⟩,?_⟩
   have addr : D.prefix.length=C.prefix.length+e := by
     have a := D.addr
     rw [head] at a

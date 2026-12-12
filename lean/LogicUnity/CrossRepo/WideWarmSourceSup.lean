@@ -21,7 +21,7 @@ structure WarmBareLeaf where
   adj : carrier.port=carrier.v+1
   blank : carrier.word=[]
   trace : LeadTrace carrier.before carrier.s carrier.t carrier.p h
-  source : IndexedSource r carrier.before.dropLast carrier.u
+  source : IndexedSource r carrier.before carrier.u carrier.v carrier.p
   reached : Reaches i.2.2.1 carrier.pattern
   body : Body h carrier.depth
   printed : Printed body carrier

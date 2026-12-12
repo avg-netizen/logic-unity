@@ -37,11 +37,17 @@ noncomputable def launch {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (q m : �
       change EarlySource (L.prefixRows++[_]).dropLast L.a
       rw [List.dropLast_concat]
       exact L.early B eq
+    words := q
+    oldU := T.chart.u
+    oldV := T.chart.v
     tileOrigin := by
-      change TileOrigin r (L.prefixRows++[_]).dropLast L.a q
+      change TileOrigin r (L.prefixRows++[_]).dropLast L.a q T.chart.u T.chart.v (baseTag B).stop
       rw [List.dropLast_concat]
       exact .archived T B (Provenance.initial B) (Chart.extra m) L.site
-    words := q
+    oldRow := by
+      change L.prefixRows++[firstRow T.chart.u T.chart.v L.a L.c]=
+        (L.prefixRows++[firstRow T.chart.u T.chart.v L.a L.c]).dropLast++[firstRow T.chart.u T.chart.v L.a L.c]
+      rw [List.dropLast_concat]
   }
 
 noncomputable def start {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (q m : ℕ) :

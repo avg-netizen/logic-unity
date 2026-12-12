@@ -40,11 +40,18 @@ def spawn {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
     change EarlySource (L.prefixRows++[_]).dropLast L.a
     rw [List.dropLast_concat]
     exact L.early X.base eq
+  words := q
+  oldU := X.tile.chart.u
+  oldV := X.tile.chart.v
   tileOrigin := by
-    change TileOrigin r (L.prefixRows++[_]).dropLast L.a q
+    change TileOrigin r (L.prefixRows++[_]).dropLast L.a q X.tile.chart.u X.tile.chart.v root.stop
     rw [List.dropLast_concat]
     exact .archived X.tile X.base X.provenance (Chart.extra m) L.site
-  words := q
+  oldRow := by
+    change L.prefixRows++[firstRow X.tile.chart.u X.tile.chart.v L.a L.c]=
+      (L.prefixRows++[firstRow X.tile.chart.u X.tile.chart.v L.a L.c]).dropLast++
+        [firstRow X.tile.chart.u X.tile.chart.v L.a L.c]
+    rw [List.dropLast_concat]
 
 theorem spawn_keep {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
     (L : Landing X.tile q m) : X.base.beforeCompanion<+:(spawn X q m L).base.beforeCompanion := by
@@ -102,7 +109,10 @@ def pop {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q : ℕ}
     first := F.first
     origin := F.origin
     early := F.early
+    oldU := F.oldU
+    oldV := F.oldV
     tileOrigin := F.tileOrigin
+    oldRow := F.oldRow
     kept := F.kept.2.2
     prior := by
       have h := B.old_cut
@@ -181,11 +191,17 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
       have info := zero eq
       subst r
       exact .archived U B' (q+1) t q info.1 info.2
+    words := q
+    oldU := U.chart.u
+    oldV := U.chart.v
     tileOrigin := by
-      change TileOrigin r (P++[_]).dropLast a q
+      change TileOrigin r (P++[_]).dropLast a q U.chart.u U.chart.v root.stop
       rw [List.dropLast_concat]
       exact .archived U B' oldBook t site
-    words := q
+    oldRow := by
+      change P++[firstRow U.chart.u U.chart.v a c]=(P++[firstRow U.chart.u U.chart.v a c]).dropLast++
+        [firstRow U.chart.u U.chart.v a c]
+      rw [List.dropLast_concat]
   }
   obtain ⟨fin,_⟩ := return_limit V.stamp q e P a c early late st len ac keep
   refine ⟨⟨Y,1+(7*r+1)+(V.stamp.d+3),?_,.recall q t rest.jobs,callerKeep.trans ord⟩⟩

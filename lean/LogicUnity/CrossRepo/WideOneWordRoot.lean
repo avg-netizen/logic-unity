@@ -66,8 +66,8 @@ theorem early_zero_to_book {h d : ℕ} {B D : Body h d} (G : Stage 0) (one : G.q
   obtain ⟨S⟩ := singleton_reopened G one R
   exact ⟨S.prepend (of_replay run)⟩
 
-theorem early_leaf_to_book {r h d : ℕ} {B D : Body h d}
-    (source : TileOrigin r B.prefix B.H.a 0) (zero : r=0) (read : B.reads D) :
+theorem early_leaf_to_book {r h d s t stop : ℕ} {B D : Body h d}
+    (source : TileOrigin r B.prefix B.H.a 0 s t stop) (zero : r=0) (read : B.reads D) :
     ∃ (G : Stage 0) (proof : Provenance G.base),Nonempty (BeforeBook G D.prefix) := by
   subst r
   cases source with
@@ -84,13 +84,12 @@ noncomputable def end_book {r : ℕ} {G : Stage r} {P : Pat} (F : BeforeBook G P
 
 theorem actual_leaf_via_one (L : WarmBareLeaf) : Nonempty (TerminalFan L.code) := by
   by_cases z : L.r=0
-  · have old := L.source.tile
+  · obtain ⟨s,t,stop,old,_,_⟩ := L.source.tile
     rw [←L.prefix_eq,←L.owner_eq] at old
     obtain ⟨G,prior,⟨F⟩⟩ := early_leaf_to_book old z L.copy
     exact ⟨end_book F prior⟩
   · obtain ⟨_,S⟩ := actual_positive_exit L z
     cases S with
-    | deleted T A a c n run => exact ⟨⟨single run,fun _=>.deleted T A a c rfl⟩⟩
     | returned G one prior R n run =>
       obtain ⟨F⟩ := returned_zero_to_book G one R
       exact ⟨end_book (F.prepend (of_replay run)) prior⟩

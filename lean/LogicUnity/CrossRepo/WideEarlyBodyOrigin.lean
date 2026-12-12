@@ -11,7 +11,7 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareWarmFan WideBareWarmTile WideHeaderTileView
 open LogicUnity.CrossRepo.WideWarmRun WideWarmSweep WideWarmSweepSource
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmEven WideWarmTall
-open LogicUnity.CrossRepo.WideNormalizationTrace WideHeaderTicket
+open LogicUnity.CrossRepo.WideNormalizationTrace WideHeaderTicket WideWarmExit
 
 inductive EarlySource (P : Pat) (a : ℕ) : Prop
   | initial (T : Tile 0) (B : HeaderBase T) (n : ℕ) :
@@ -21,18 +21,25 @@ inductive EarlySource (P : Pat) (a : ℕ) : Prop
       a=((T.atCopy q t).chart.copy n).site.start→EarlySource P a
 
 /-- Retain the actual producer even after normalizing, reheading or copying a body. -/
-inductive TileOrigin (r : ℕ) (P : Pat) (a : ℕ) : ℕ→Prop
+inductive TileOrigin (r : ℕ) (P : Pat) (a : ℕ) : ℕ→ℕ→ℕ→ℕ→Prop
   | initial (T : Tile (2*r)) (B : HeaderBase T) (n : ℕ) :
-      0<n→SiteBody P a r (T.chart.copy n).site→TileOrigin r P a n
+      0<n→SiteBody P a r (T.chart.copy n).site→TileOrigin r P a n T.chart.u T.chart.v (baseTag B).stop
   | archived (T : Tile (2*r)) (B : HeaderBase T) (prior : Provenance B) (t : ℕ) {w : ℕ} :
-      SiteBody P a r ((T.atCopy (w+1) t).chart.copy w).site→TileOrigin r P a w
+      SiteBody P a r ((T.atCopy (w+1) t).chart.copy w).site→TileOrigin r P a w T.chart.u T.chart.v prior.tag.stop
 
-/-- The raw warm index chooses a genuinely earlier tile in the zero case,
-and in the positive case records the same producer's first odd site. -/
-structure IndexedSource (r : ℕ) (P : Pat) (a : ℕ) : Prop where
-  body : BodySource P a
-  early : r=0→EarlySource P a
-  tile : TileOrigin r P a 0
+theorem TileOrigin.older {r w a s t p : ℕ} {P : Pat} (H : TileOrigin r P a w s t p) :
+    p<s ∧ s<t := by
+  cases H with
+  | initial T B n _ _ => exact ⟨B.head_gap,T.chart.head_order⟩
+  | archived T B old t _ => exact ⟨old.stop_before,T.chart.head_order⟩
+
+/-- A native caller carries its nearest warm producer, the exact
+first row, and a bound on the older native lead's last name. -/
+structure IndexedSource (r : ℕ) (Q : Pat) (a c p : ℕ) : Prop where
+  body : BodySource Q.dropLast a
+  early : r=0→EarlySource Q.dropLast a
+  tile : ∃ s t stop, TileOrigin r Q.dropLast a 0 s t stop ∧
+    Q=Q.dropLast++[firstRow s t a c] ∧ p<stop
 
 theorem linked_sweep {r : ℕ} (C : Chart (2*r)) :
     ∃ e P a c, (e=false → a=C.owner+1) ∧ (e=true → C.owner+1<a) ∧

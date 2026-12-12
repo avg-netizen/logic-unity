@@ -59,7 +59,7 @@ theorem early_stage_root {h d : ℕ} {B D : Body h d} (G : Stage 0) (proof : Pro
     (G.older.trans old) (G.frozen_in.trans old) cut a read
   exact ⟨R.prefixRows,roots_from_frozen G proof R run⟩
 
-theorem early_root_of_source {h d : ℕ} {B D : Body h d} (source : TileOrigin 0 B.prefix B.H.a 0)
+theorem early_root_of_source {h d s t stop : ℕ} {B D : Body h d} (source : TileOrigin 0 B.prefix B.H.a 0 s t stop)
     (read : B.reads D) : ∃ tag pre,Nonempty (RootFan 0 tag D.prefix pre) := by
   cases source with
   | initial => omega
@@ -67,15 +67,13 @@ theorem early_root_of_source {h d : ℕ} {B D : Body h d} (source : TileOrigin 0
     obtain ⟨pre,R⟩ := early_stage_root (.archive T B 1 t) proof 0 h read
     exact ⟨_,pre,R⟩
 
-theorem zero_root_of_source {r h d : ℕ} {B D : Body h d} (source : TileOrigin r B.prefix B.H.a 0)
+theorem zero_root_of_source {r h d s t stop : ℕ} {B D : Body h d} (source : TileOrigin r B.prefix B.H.a 0 s t stop)
     (zero : r=0) (read : B.reads D) : ∃ tag pre,Nonempty (RootFan 0 tag D.prefix pre) := by
   subst r
   exact early_root_of_source source read
 
 inductive RootEndpoint (P : Pat) : Prop
   | tagged {r : ℕ} (tag : Tag) : CallFrame (Book.root : Book r tag tag) P→RootEndpoint P
-  | deleted {k : ℕ} (T : WideWarmRun.HeadSite k) (A : Pat) (a c : ℕ) :
-    P=A++WideWarmRibbon.evens [T.u,T.v,T.v+1] (WideWarmSweep.bottomSpine T false) a c→RootEndpoint P
 
 structure TerminalFan (P : Pat) where
   fan : Fan P
@@ -83,13 +81,12 @@ structure TerminalFan (P : Pat) where
 
 theorem original_root_leaf (L : WarmBareLeaf) : Nonempty (TerminalFan L.code) := by
   by_cases zero : L.r=0
-  · have trace := L.source.tile
+  · obtain ⟨s,t,stop,trace,_,_⟩ := L.source.tile
     rw [←L.prefix_eq,←L.owner_eq] at trace
     obtain ⟨tag,_,⟨F⟩⟩ := zero_root_of_source trace zero L.copy
     exact ⟨⟨F.fan,fun i=>by obtain ⟨S,_⟩ := F.calls i; exact .tagged tag S⟩⟩
   · obtain ⟨_,E⟩ := actual_positive_exit L zero
     cases E with
-    | deleted T A a c n run => exact ⟨⟨single run,fun _=>.deleted T A a c rfl⟩⟩
     | returned G _ history R n run =>
       obtain ⟨F⟩ := roots_from_return G history R 0
       exact ⟨⟨(single run).join (fun _=>F.fan),fun i=>by

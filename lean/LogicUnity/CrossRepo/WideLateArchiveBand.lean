@@ -62,7 +62,7 @@ theorem extra_anchors {h d : ℕ} {B D : Body h d} {F : Pat} {k : ℕ}
     rw [eq,←late_site_pattern S e J R ok,pattern_tail,fields.1]
     simp only [A,L,List.append_assoc]
   obtain ⟨pre,body⟩ := split_body B shape atBody.symm
-  obtain ⟨δ,_,_,_,arch⟩ := move
+  obtain ⟨δ,_,_,_,arch,_⟩ := move
   have gap : D.pre.drop B.pre.length=G := by rw [pre,g,List.drop_left]
   have ne : L.spine≠[] := by
     change S.middleSpine.map (rename S e J)≠[]

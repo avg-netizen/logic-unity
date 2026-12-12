@@ -146,3 +146,5 @@ import LogicUnity.CrossRepo.WideCallbackFrontier
 import LogicUnity.CrossRepo.WideOriginalCompanionFrontier
 import LogicUnity.CrossRepo.WideActualHeaderRoot
 import LogicUnity.CrossRepo.WideOneWordRoot
+import LogicUnity.CrossRepo.WideNativeRootDecode
+import LogicUnity.CrossRepo.WideDryRootBook

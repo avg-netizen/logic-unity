@@ -11,6 +11,7 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareWarmTile WideBareWarmFan WideBareWarmTileReturn WideFirstHistory
 open LogicUnity.CrossRepo.WideHeaderRequest WideHeaderTileView WideHeaderRoom WideHeaderLanding
 open LogicUnity.CrossRepo.WideHeaderStackBudget WideNormalizationTrace
+open LogicUnity.CrossRepo.WideWarmExit (firstRow)
 open LogicUnity.CrossRepo.WideArchive (Slice)
 
 theorem slice_trim {S : Slice} {P Q : Pat} (h : S.Present Q)
@@ -43,7 +44,10 @@ structure Active (r : ℕ) (root : Tag) where
   origin : WideWarmSweepSource.BodySource base.beforeCompanion.dropLast tile.chart.u
   early : r=0→WideEarlyBodyOrigin.EarlySource base.beforeCompanion.dropLast tile.chart.u
   words : ℕ
-  tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u words
+  oldU : ℕ
+  oldV : ℕ
+  tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u words oldU oldV root.stop
+  oldRow : base.beforeCompanion=base.beforeCompanion.dropLast++[firstRow oldU oldV tile.chart.u tile.chart.v]
 
 def Active.provenance {r : ℕ} {root : Tag} (X : Active r root) : Provenance X.base :=
   ⟨root,X.book,X.book.extend X.kept (by
@@ -66,7 +70,10 @@ structure CallData {r : ℕ} {root tag : Tag} (D : Book r root tag) where
   prior : tag.v+2<a
   origin : WideWarmSweepSource.BodySource prefixRows.dropLast a
   early : r=0→WideEarlyBodyOrigin.EarlySource prefixRows.dropLast a
-  tileOrigin : WideEarlyBodyOrigin.TileOrigin r prefixRows.dropLast a 0
+  oldU : ℕ
+  oldV : ℕ
+  tileOrigin : WideEarlyBodyOrigin.TileOrigin r prefixRows.dropLast a 0 oldU oldV root.stop
+  oldRow : prefixRows=prefixRows.dropLast++[firstRow oldU oldV a c]
 
 structure Calling (r : ℕ) (root : Tag) where
   tag : Tag
@@ -102,7 +109,10 @@ def Active.caller {r : ℕ} {root : Tag} (X : Active r root) (zero : X.words=0) 
       omega
     origin := X.origin
     early := X.early
+    oldU := X.oldU
+    oldV := X.oldV
     tileOrigin := zero ▸ X.tileOrigin
+    oldRow := X.oldRow
   }
 
 theorem Active.zero_call {r : ℕ} {root : Tag} (X : Active r root) (h : X.words=0)

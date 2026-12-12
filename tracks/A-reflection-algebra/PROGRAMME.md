@@ -1477,3 +1477,8 @@ original tagged roots rather than to an intermediate hook.
 [A-R599–603](notes/A-R603.md) proves that actual terminal
 caller origins have word zero. Returning through the newest
 one-word frozen band is a single exact rank continuation.
+
+[A-R604–608](notes/A-R608.md) proves that the missing-name
+alternative at a copied late bottom cannot occur in the
+actual family. It also checks a decoder from a retained
+native root source to its original carrier word.

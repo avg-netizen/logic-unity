@@ -57,7 +57,6 @@ theorem reduce_leaf (L : WarmBareLeaf) : Nonempty (Fan L.code) := by
     exact ⟨F.fan⟩
   · obtain ⟨_,e⟩ := actual_positive_exit L z
     cases e with
-    | deleted T A a c n run => exact ⟨single run⟩
     | returned G _ _ R n run =>
       obtain ⟨F⟩ := all_tile_callbacks G R 0
       exact ⟨(F.prepend run).fan⟩

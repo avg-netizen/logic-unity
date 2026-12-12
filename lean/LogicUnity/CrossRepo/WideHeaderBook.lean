@@ -42,6 +42,17 @@ def Book.jobs {r : ℕ} {root tag : Tag} (D : Book r root tag) : List Job :=
   | .root => []
   | .link _ _ q t rest => .pending q t::rest.jobs
 
+theorem Book.stop_le {r : ℕ} {root tag : Tag} (D : Book r root tag) : root.stop≤tag.stop := by
+  induction D with
+  | root => exact le_rfl
+  | link T B q t rest ih =>
+    refine ih.trans (le_of_lt ?_)
+    have q₀ := B.head_gap
+    have q₁ := T.chart.head_order
+    have q₂ := T.chart.parent_gap
+    change B.readStop<T.chart.parent+T.offset (q+1) t
+    omega
+
 structure Provenance {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) where
   tag : Tag
   book : Book r tag (baseTag B)
@@ -49,5 +60,9 @@ structure Provenance {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) where
 
 def Provenance.initial {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) : Provenance B :=
   ⟨baseTag B,.root,trivial⟩
+
+theorem Provenance.stop_before {r : ℕ} {T : Tile (2*r)} {B : HeaderBase T} (h : Provenance B) :
+    h.tag.stop<T.chart.u :=
+  h.book.stop_le.trans_lt B.head_gap
 
 end LogicUnity.CrossRepo.WideHeaderTicket
