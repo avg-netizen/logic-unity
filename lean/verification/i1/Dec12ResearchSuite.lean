@@ -76,3 +76,4 @@ import LogicUnity.CrossRepo.WideXSup
 import LogicUnity.CrossRepo.WideSeedNumeric
 import LogicUnity.CrossRepo.RawPaidHeight
 import LogicUnity.CrossRepo.WideBareRibbon
+import LogicUnity.CrossRepo.WideBareBandBuild

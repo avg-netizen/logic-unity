@@ -1181,3 +1181,7 @@ transfinite height of that relation.
 the older head ribbon, given its literal bounded slice
 and preserved completion witnesses. That read starts
 one address earlier than the bottom copy.
+
+[A-R357](notes/A-R357.md) builds the literal older-band
+certificate from the third even row and transports
+it through arbitrarily many packed and X-layout copies.
