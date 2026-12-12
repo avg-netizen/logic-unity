@@ -7,6 +7,7 @@ import LogicUnity.TrackA.GraphOrbitClassification
 import LogicUnity.TrackA.MaskedCompleteness
 import LogicUnity.TrackA.GraphNeutralLimit
 import LogicUnity.TrackA.NormalFactorBound
+import LogicUnity.TrackA.DiagonalKernelCollapse
 import LogicUnity.TrackA.NormalKernelExchange
 import LogicUnity.TrackA.BinaryPacking
 import LogicUnity.TrackA.FiniteTuplePacking

@@ -1,0 +1,5 @@
+import LogicUnity.TrackA.DiagonalKernelCollapse
+
+#print axioms LogicUnity.TrackA.DiagonalKernelCollapse.diagonal_bind_constant
+#print axioms LogicUnity.TrackA.DiagonalKernelCollapse.bind_constant_of_eventually
+#print axioms LogicUnity.TrackA.DiagonalKernelCollapse.diagonal_bind_iff

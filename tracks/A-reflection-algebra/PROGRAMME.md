@@ -1020,3 +1020,10 @@ criterion exact for rank existence. Required undefined
 operations create a fault branch rather than silently
 counting as leaves; Lean proves both individual and whole
 grammar equivalences.
+
+[A-R326](notes/A-R326.md) gives the exact normal-factor
+multiplicity for dependent finite normal trees. A normal
+limit of at most κ co-bounded sections is almost surely
+constant by diagonal intersection. Thus maps to a normal
+measure, or to a fixed ordered normal word, are exactly
+the matching coordinate selections.
