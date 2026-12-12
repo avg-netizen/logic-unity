@@ -15,7 +15,8 @@ import uuid
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SID = 'c9867e27-8c9d-43a2-8fbd-7a851679f869'
-MODEL = 'claude-fable-5-2'
+MODEL = 'claude-opus-5-5'
+ALLOWED_MODELS = {'claude-opus-5-5', 'opus', 'claude-fable-5-2', 'fable'}
 PANE = '%8'
 TTY = '/dev/pts/10'
 TRANSCRIPT = Path('/home/other/.claude/projects/-home-other-storage-projects-palace2') / (SID + '.jsonl')
@@ -25,6 +26,7 @@ STATE = RUNTIME / 'state.json'
 STATUS = RUNTIME / 'status.json'
 PAUSE = RUNTIME / 'PAUSE'
 BRIEF = str(HERE.relative_to(ROOT) / 'BRIEF.md')
+STEERING = str(HERE.relative_to(ROOT) / 'runtime' / 'STEERING.md')
 POLL = 15
 STABLE = 20
 
@@ -114,7 +116,9 @@ class Transcript:
                 elif kind == 'api-request':
                     self.last = {'kind': 'active', 'id': row.get('timestamp')}
                 elif kind == 'assistant':
-                    self.model = message.get('model') or self.model
+                    msg_model = message.get('model')
+                    if msg_model and msg_model != '<synthetic>':
+                        self.model = msg_model
                     self.last_assistant_text = body
                     complete = message.get('stop_reason') == 'end_turn'
                     self.last = {
@@ -161,15 +165,30 @@ def styled_lines(screen):
     return lines
 
 
-def detect_usage_limit(screen, assistant_text=''):
+AUTO_RESET_RE = re.compile(r'(?:continuing|set to continue)\s+automatically\s+at\s+\S+', re.I)
+
+
+def active_limit_tail(screen):
     plain = ANSI.sub('', screen)
     # Check only actual CLI status/error lines (avoid matching math prose like "degenerate limits").
-    recent_screen = '\n'.join(plain.splitlines()[-15:])
+    recent = '\n'.join(plain.splitlines()[-15:])
+    # Ignore limit notices already superseded by a reset or model switch banner.
+    parts = re.split(r'(?:usage\s+limit\s+reset|set\s+model\s+to)', recent, flags=re.I)
+    return parts[-1]
+
+
+def detect_usage_limit(screen, assistant_text=''):
+    recent_screen = active_limit_tail(screen)
     for pattern in LIMIT_PATTERNS:
         m = pattern.search(recent_screen)
         if m:
             return m.group(0)
     return None
+
+
+def detect_auto_reset(screen):
+    m = AUTO_RESET_RE.search(active_limit_tail(screen))
+    return m.group(0) if m else None
 
 
 def empty_prompt(screen):
@@ -264,14 +283,15 @@ def continuation(round_id, switch, first_round):
         )
     else:
         steering = (
-            'Continue substantive research on the next highest-leverage DEFINITION, '
-            'CONSTRAINT, or CALIBRATION step across tracks A, B, or C (any order; '
-            'no Codex, no Opus, no gh repo create). '
+            'Continue substantive Lean 4 research on the next highest-leverage DEFINITION, '
+            'CONSTRAINT, or CALIBRATION step across tracks A or C (any order; '
+            'Opus 5.5 High + Codex/Astra collaboration authorized; no gh repo create). '
         )
     return (
-        f'[Fable continuation {round_id}] Read {BRIEF}. '
+        f'[Opus continuation {round_id}] Read {STEERING} (current steering priorities, '
+        f'if present) and {BRIEF}. '
         f'{steering}Follow CHARTER.md (only DEFINITION/CONSTRAINT/CALIBRATION count). '
-        f'Update notes, CONJECTURES.md, BRIDGES.md, WORKLOG.md, run pytest, commit '
+        f'Update notes, CONJECTURES.md, BRIDGES.md, WORKLOG.md, run lake build + pytest, commit '
         f'locally, and write projects/logic-unity/supervisor/PROGRESS.json with '
         f'round_id={round_id}.'
     )
@@ -319,8 +339,8 @@ class Supervisor:
                 self.stable_key = None
                 self.status('waiting_ack', 'One durable send intent exists; no retry is permitted.')
                 return True
-        if self.transcript.model != MODEL:
-            raise RuntimeError('transcript model differs from the authorized Fable model')
+        if self.transcript.model not in ALLOWED_MODELS:
+            raise RuntimeError(f'transcript model {self.transcript.model!r} differs from authorized models')
         last = self.transcript.last
         if not last or last['kind'] != 'complete':
             self.stable_key = None
@@ -330,7 +350,7 @@ class Supervisor:
             self.status('waiting_ack', 'This completion already received a continuation.')
             return True
         user_text = self.transcript.user_text.strip().lower()
-        if not user_text.startswith('[fable continuation') and re.match(
+        if not (user_text.startswith('[fable continuation') or user_text.startswith('[opus continuation')) and re.match(
             r'^(?:please\s+)?(?:stop|pause|cancel|do not continue|don.t continue)\b', user_text
         ):
             PAUSE.write_text('Human stop instruction detected.\n')
@@ -340,6 +360,11 @@ class Supervisor:
         screen = capture()
         limit_hit = detect_usage_limit(screen, self.transcript.last_assistant_text)
         if limit_hit:
+            auto_reset = detect_auto_reset(screen)
+            if auto_reset:
+                self.stable_key = None
+                self.status('waiting_reset', f'Temporary limit ({limit_hit}); {auto_reset}. Waiting for automatic reset.')
+                return True
             PAUSE.write_text(f'Usage/rate limit detected: {limit_hit}\n')
             self.status('usage_limit', f'Stopped cleanly on detected limit: {limit_hit}')
             return False
@@ -362,6 +387,11 @@ class Supervisor:
         fresh_screen = capture()
         limit_hit = detect_usage_limit(fresh_screen, self.transcript.last_assistant_text)
         if limit_hit:
+            auto_reset = detect_auto_reset(fresh_screen)
+            if auto_reset:
+                self.stable_key = None
+                self.status('waiting_reset', f'Temporary limit ({limit_hit}); {auto_reset}. Waiting for automatic reset.')
+                return True
             PAUSE.write_text(f'Usage/rate limit detected: {limit_hit}\n')
             self.status('usage_limit', f'Stopped cleanly on detected limit: {limit_hit}')
             return False
@@ -373,7 +403,7 @@ class Supervisor:
         first_round = self.state.get('continuations', 0) == 0
         stagnation, switch = (0, False) if first_round else route(self.state, last['hash'])
         round_id = 'C%04d-%s' % (self.state.get('continuations', 0) + 1, uuid.uuid4().hex[:8])
-        marker = '[Fable continuation ' + round_id + ']'
+        marker = '[Opus continuation ' + round_id + ']'
         prompt = continuation(round_id, switch, first_round)
         self.state.update(sent_for=last['id'], last_hash=last['hash'], last_round=round_id,
                           stagnation=0 if switch else stagnation,

@@ -1,0 +1,83 @@
+Lane OpusA12 / A-n1 — report (2026-12-10, 15:44–16:08 CST)
+
+Track A, step N1 toward C5 (two-level atom preservation on the reflection side).
+C5 itself NOT proved. N1's row-1 / = / ≤ / < atom preservation IS proved, modulo two
+base-reach hypotheses hA, hB (see "WHAT REMAINS").
+
+Lean: lean/LogicUnity/Lanes/OpusA12/TwoLevel.lean (namespace LogicUnity.Lanes.OpusA12)
+Check: cd lean && lake env lean LogicUnity/Lanes/OpusA12/TwoLevel.lean -> no errors, no warnings;
+all 13 #print axioms = [propext, Classical.choice, Quot.sound]; no sorry, no native_decide.
+Imports (read-only): OpusA10.SmallClean (hence OpusA9, OpusA8, OpusA3).
+(See ADDENDUM at the end for AddAtom.lean, if present.)
+
+== KEY OBSERVATION (simplifies N1) ==
+
+c := a·ω = ω^(a+1) is additively principal (a ε-number), and every moved point is
+c + η with η = a·p + δ < c. So the "not_reach_block-type fact at a·ω + a·p, p > 0" that the
+A-c5 report flagged as the real new content is NOT new: it is OpusA3.not_reach_block applied
+at the block base c = a·ω (resp. c' = Q·ω) with 0 < η < c. Every moved point other than the
+base a·ω itself (i.e. (p,δ) ≠ (0,0)) reaches nothing above itself, on both levels.
+Consequently the predecessor's required equivalence
+  R 1 (a·ω+a·p) (a·ω+a·p+δ) ↔ R 1 (Q·ω+Q·p) (Q·ω+Q·p+δ)   (p > 0, δ > 0)
+holds because BOTH sides are false. The only row-1 content left is at the bases.
+
+== PROVED (all zero-sorry) ==
+
+Encoding: codes c ∈ Ord ⊕ (ℕ × Ord); val b (inl x) = x, val b (inr (p,δ)) = b·ω + (b·p + δ);
+Valid Q D p₀ (inl x) := x < Q, Valid Q D p₀ (inr (p,δ)) := p ≤ p₀ ∧ δ < D   (= TDom of N1).
+The map is val a c ↦ val Q c (identity below Q).
+
+Arithmetic:
+* lex_lt_iff : δ < b → ε < b → (b·p+δ < b·q+ε ↔ p < q ∨ (p = q ∧ δ < ε))
+* lex_eq_iff : δ < b → ε < b → (b·p+δ = b·q+ε ↔ p = q ∧ δ = ε)
+* moved_lt_iff, moved_eq_iff : the two levels agree on < and = between moved points
+* inner_lt : δ < b → b·p + δ < b·ω
+* eps_mul_omega : ω^a = a → a·ω = ω^(a+1);  principal_eps_mul_omega
+* veblen_omega_two_fix : ω^φ(ω·2,0) = φ(ω·2,0)
+* moved_lt_V : ω^a = a → a < φ(ω·2,0) → δ < a → a·ω + (a·p+δ) < φ(ω·2,0)
+
+Atom cases (hR : presents allowed true R, h1 : allowed 1; any allowed):
+* small_not_reach_moved (small vs moved):
+    ω^Q = Q, ω^a = a, Q < a < φ(ω·2,0), δ < Q, x < Q →
+    ¬ R 1 x (a·ω + (a·p+δ)) ∧ ¬ R 1 x (Q·ω + (Q·p+δ))      (via OpusA10.small_not_reach_ge)
+* moved_not_reach_small (moved vs small): Q < a, y < Q →
+    ¬ R 1 (a·ω + (a·p+δ)) y ∧ ¬ R 1 (Q·ω + (Q·p+δ)) y      (row_le)
+* moved_row_iff (moved vs moved, same p AND different p, all δ, ε):
+    ω^Q = Q, ω^a = a, Q < a, D ≤ Q, p,q ≤ p₀, δ,ε < D,
+    hA : ∀ q ≤ p₀, ∀ ε < D, R 1 (a·ω) (a·ω + (a·q+ε)),
+    hB : ∀ q ≤ p₀, ∀ ε < D, R 1 (Q·ω) (Q·ω + (Q·q+ε))  ⊢
+    R 1 (a·ω+(a·p+δ)) (a·ω+(a·q+ε)) ↔ R 1 (Q·ω+(Q·p+δ)) (Q·ω+(Q·q+ε))
+  Cases: (p,δ) = (0,0): hA/hB. Otherwise by lexicographic trichotomy: source < target →
+  not_reach_block at the principal base a·ω / Q·ω (both false); equal → row_refl;
+  source > target → row_le (both false). (No hypothesis a < φ(ω·2,0) needed here.)
+
+Packaged N1 (on Valid codes):
+* tmap_row_iff : ω^Q = Q → ω^a = a → Q < a → a < φ(ω·2,0) → D ≤ Q → hA → hB →
+    Valid c → Valid d → (R 1 (val a c) (val a d) ↔ R 1 (val Q c) (val Q d))
+* tmap_lt_iff, tmap_le_iff, tmap_eq_iff : Q < a → D ≤ Q → Valid c → Valid d →
+    (val a c ⋈ val a d ↔ val Q c ⋈ val Q d) for ⋈ ∈ {<, ≤, =}.
+
+== WHAT REMAINS ==
+
+1. The + atom (val a c + val a d = val a e ↔ same at Q). Hand proof (arithmetic only;
+   c := b·ω principal, η, θ < c, everything below Q is absorbed):
+   small+small = small (Q principal; a small sum is never a moved point);
+   x + (c+θ) = c+θ (x < c), so reduces to tmap_eq_iff;
+   (c + (b·p+δ)) + y = c + (b·p + (δ+y)) with δ+y < Q, compared by lex_eq_iff;
+   (c+η) + (c+θ) = c·2 + θ > every domain point on both levels → false both.
+   See ADDENDUM below for what was mechanized.
+2. hA, hB — the base reaches a·ω ≤₁ a·ω + a·q + ε (q ≤ p₀, ε < D) and the same at Q·ω.
+   These are now the entire row-1 content of N1. hB is the "Q-side" reach (C7-type) and hA is
+   what the reflection step at the next level would deliver; in the move these come from
+   the inductive hypothesis exactly as hA/hB did in OpusA9.reach_block_transfer.
+   Note the base a·ω = ω^(a+1) is a successor power, NOT a limit power ω^β with β limit, so
+   OpusA9.reach_block_transfer does not apply to it verbatim; the move for C5 must take its
+   cofinal Q's as ε-numbers below a with Q·ω as the moving base (one-level analogue:
+   OpusA5.reach_multi). Plugging tmap_row_iff + tmap_eq/le_iff (+ the + atom) into
+   eval_transfer, as in reach_block_transfer's body, is the next mechanical step.
+3. Then C7 (Q-side reaches) and OpusA5.reach_of_cofinal at the limit, as in A-c5's plan.
+
+== FILES ==
+lean/LogicUnity/Lanes/OpusA12/TwoLevel.lean   (new)
+lanes/opus/A-n1/REPORT.txt                    (this file)
+Nothing else written; LogicUnity.lean, supervisor/ untouched; no git.

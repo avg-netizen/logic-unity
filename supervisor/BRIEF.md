@@ -1,13 +1,14 @@
-# Fable continuation brief — logic-unity (2026-12-09)
+# Opus 5.5 High continuation brief — logic-unity (failover 2026-12-10 08:35 CST)
 
-Authorized session: `c9867e27-8c9d-43a2-8fbd-7a851679f869` (`claude-fable-5-2`, high effort, tmux pane `%8`).
+Authorized session: `c9867e27-8c9d-43a2-8fbd-7a851679f869` (`claude-opus-5-5`, high effort, tmux pane `%8`).
+**Failover note:** Fable 5.2 High exhausted its weekly quota at 08:12 CST (`resets Dec 15, 11pm`). Per explicit user authorization, the session has switched to **Opus 5.5 High** (working primarily in **Lean 4** on `projects/logic-unity/`, with **Codex / Astra 6.2 xhigh** collaboration authorized) through **2026-12-10 16:00 CST**.
 
 ## User constraints (strict)
 
-1. **No Codex lanes.** Do not launch Codex lanes from `lanes/briefs/`. Codex usage is nearly exhausted.
-2. **No Opus usage yet.** Do not spawn Opus 5.5 subagents or switch models. Opus is reserved until Fable weekly usage is exhausted.
-3. **Fable 5.2 High only** (prose, Python, and Lean 4 if/when useful). You may work directly in the main thread or use Fable 5.2 subagents if helpful, staying strictly on Fable 5.2.
-4. **Any track order** across A, B, and C. Continue substantive rounds autonomously without asking routine permission to pick the next track or step.
+1. **Opus 5.5 High + Codex/Astra 6.2 xhigh collaboration AUTHORIZED.** Work in Lean 4 (formalizing, extending, and auditing Track A and Track C theorems) and optionally launch scoped Codex/Astra lanes for parallel Lean formalization or independent verification with disjoint file ownership.
+2. **Track D is closed** (see `tracks/D-equational-reflection/notes/D-R04.md`); Track B is parked. Focus 100% on **Track A** and **Track C**.
+3. **Lean 4 first.** Keep Python to quick (<20–30s) checks; anchor universal theorems in `lean/LogicUnity/` (zero `sorry`, standard axioms `propext`, `Classical.choice`, `Quot.sound`, `lake build` + `pytest`).
+4. **Any track order** across Track A and Track C. Continue substantive rounds autonomously without asking routine permission to pick the next step.
 5. **No `gh repo create` retries.** Local commits only; creating/pushing the GitHub remote is left to the user.
 6. **Stay strictly inside `projects/logic-unity/`.** Read `projects/inverse/logic-lineages/` and `paper19-complexity/` read-only; never edit them.
 7. **Stop cleanly on real limits.** If a real usage limit, login gate, or permission block stops work, leave it visible; do not work around it.
