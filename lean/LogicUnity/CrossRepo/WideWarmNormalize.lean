@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.WideRenewedWarm
 import LogicUnity.CrossRepo.WideHeadHistory
+import LogicUnity.CrossRepo.WideArchiveMap
 
 /-! The complete second literal normalization of the wide
 seed, for every positive sibling path and original width. -/
@@ -11,6 +12,8 @@ open LogicUnity.CrossRepo.WideWarmBottomSource WideWarmExit WideMixedLimit WideN
 open LogicUnity.CrossRepo.WideWarmLastArchive WideRenewedWarm WideHeadHistory WideCoreDeletion
 open LogicUnity.CrossRepo.WideSiblingDrain WideNextFrame WideNextLimit WideCompletionWord
 open LogicUnity.CrossRepo.WideArchive (Slice)
+open LogicUnity.CrossRepo.WideArchiveMap WideArchiveWord
+open LogicUnity.CrossRepo.WidePacketWord (rows span)
 
 structure RenewalShape {G : Pat} {p c : ℕ} (K : BottomWindow G p c) where
   u : ℕ
@@ -25,6 +28,9 @@ structure RenewalShape {G : Pat} {p c : ℕ} (K : BottomWindow G p c) where
   parent_before : p<site
   low : K.low=v+2
   coreHead : CoreHead K.older u
+  archiveWord : List ℕ
+  word_order : archiveWord.Pairwise (·≥·)
+  prefix_word : prefixRows=[core coreHead.p coreHead.q u v p]++rows u v p words (p+1) archiveWord
   prefix_head : ∃ rest : Pat,prefixRows=[core coreHead.p coreHead.q u v p]++rest
   prefix_nonempty : prefixRows≠[]
   prefix_names : ∀ r∈prefixRows,∀ x∈r.1,NamedAt u v p x ∧ x≤site
@@ -55,12 +61,13 @@ structure MixedShape (Q : Pat) where
 
 theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     let T := drain (2^(l+1)) ((nextFrame m).withCount (2^(l+1))) x
-    ∃ Q, Replay (7*2^m) T.pattern Q ∧ case Q=.limit ∧ (∃ K : MixedShape Q,K.renewal.words=2^(m+1)-2) := by
+    ∃ Q, Replay (7*2^m) T.pattern Q ∧ case Q=.limit ∧ (∃ K : MixedShape Q,K.renewal.words=2^(m+1)-2 ∧
+      siblingWord (2^(l+1)) x=K.renewal.archiveWord++[0]) := by
   let T := drain (2^(l+1)) ((nextFrame m).withCount (2^(l+1))) x
   let r := 2^m-1
   have rr : r+1=2^m := by dsimp [r]; have := Nat.two_pow_pos m; omega
   have k : 2*r=2^(m+1)-2 := by rw [pow_succ]; omega
-  obtain ⟨P,D,u,v,p,q,ar,ulo,uv,_,pq,qu,pv,vl,oldend,_,ready,old,_,_,missing,
+  obtain ⟨P,D,u,v,p,q,ar,ulo,uv,_,pq,qu,pv,vl,oldend,_,ready,old,origOwner,origWin,missing,
     older_warm,sharpTail,sourceTail,W⟩ := actual_last_archived m l x
   let V := D++warm u v ar (2^(m+1)-2)
   have vb : v+3<T.owner := by
@@ -176,6 +183,30 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     rw [nativeHead]
     exact core_rehead f p q u v (v+3) a c a' (fun _ hl=>if_pos hl) ulo pq qu
       fu fv fv1 fv2 a0image a1image
+  let F0 := nextFrame m
+  let k0 := 2^(m+1)-2
+  have initialAddress : v+3<F0.owner := by change F0.owner=v+4 at origOwner; omega
+  have gen (n : ℕ) (pos : 0<n) (path : Choices n)
+      (form : (drain n (F0.withCount n) path).older=F0.older++D++warm u v ar k0)
+      (endpos : ar+(3*k0+6)=(drain n (F0.withCount n) path).owner) :
+      ∃ w,siblingWord n path=w++[0] ∧ ar=F0.owner+span k0 w ∧
+        D=rows u v (v+3) k0 F0.owner w := by
+    cases n with
+    | zero => omega
+    | succ n =>
+      exact drained_prefix_word n (F0.withCount (n+1)) path u v k0 ar D
+        uv initialAddress origWin form endpos
+  obtain ⟨ww,wordEq,_,dw⟩ := gen _ (Nat.two_pow_pos _) x older_warm oldend
+  have sorted : ww.Pairwise (·≥·) := by
+    have hs := (siblingWord_ordered (2^(l+1)) x).1
+    rw [wordEq] at hs
+    exact (List.pairwise_append.mp hs).1
+  let HM : HeadMap f u v (v+3) a c a' :=
+    ⟨fun _ h=>if_pos h,fu,fv,fv1,fv2,fun i=>by rw [fband _ (by omega),ap]; omega⟩
+  have preword : w0=[core p q a c a']++rows a c a' k0 (a'+1) ww := by
+    change ([row3 u v p q]++D).map (mapRow f)=_
+    rw [nativeHead,dw,origOwner]
+    exact HM.core_and_rows ulo p q k0 pq qu (by omega) (by rw [ap]; omega) ww
   let renewal : RenewalShape K := {
     u := a
     v := c
@@ -192,6 +223,9 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     parent_before := by rw [ap]; dsimp only [a0]; omega
     low := kl
     coreHead := H
+    archiveWord := ww
+    word_order := sorted
+    prefix_word := preword
     prefix_head := ⟨D.map (mapRow f),by simp only [w0,List.map_append,List.map_singleton,newHead,H]⟩
     prefix_nonempty := by simp [w0]
     prefix_names := named
@@ -212,14 +246,14 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     exact .shifted hist above ac pairK
   refine ⟨mixedLimit G u v a' c',?_,lim,
     ⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,renewal,baseK,readK,
-      hist,childHist,rfl⟩,rfl⟩⟩
+      hist,childHist,rfl⟩,rfl,wordEq⟩⟩
   have full := ((early.append sweep).append pair').append exit
   rwa [show (2*(2*r)+1)+3*r+2+4=7*2^m by omega] at full
 
 theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
     let T := drain (2^(l+1)) ((nextFrame m).withCount (2^(l+1))) x
     ∃ Q, Replay (7*2^m) T.pattern Q ∧ case Q=.limit ∧ Nonempty (MixedShape Q) := by
-  obtain ⟨Q,run,lim,K,_⟩ := actual_to_mixed_exact m l x
+  obtain ⟨Q,run,lim,K,_,_⟩ := actual_to_mixed_exact m l x
   exact ⟨Q,run,lim,⟨K⟩⟩
 
 noncomputable def drained (m l : ℕ) (x : Choices (2^(l+1))) : Pat :=
@@ -265,18 +299,19 @@ def mixedNext (m l : ℕ) (x : Choices (2^(l+1))) : Pat :=
 
 theorem mixedNext_spec_exact (m l : ℕ) (x : Choices (2^(l+1))) :
     Replay (7*2^m) (drained m l x) (mixedNext m l x) ∧
-      case (mixedNext m l x)=.limit ∧ (∃ K : MixedShape (mixedNext m l x),K.renewal.words=2^(m+1)-2) := by
-  obtain ⟨Q,replay,lim,K,width⟩ := actual_to_mixed_exact m l x
+      case (mixedNext m l x)=.limit ∧ (∃ K : MixedShape (mixedNext m l x),K.renewal.words=2^(m+1)-2 ∧
+      siblingWord (2^(l+1)) x=K.renewal.archiveWord++[0]) := by
+  obtain ⟨Q,replay,lim,K,width,word⟩ := actual_to_mixed_exact m l x
   have eq : mixedNext m l x=Q := by
     have r : Replay (7*2^m) (drained m l x) Q := replay
     rw [mixedNext,mixedNext?,drained_eq,Option.bind_some,normalize_eq r]
     rfl
-  exact eq.symm ▸ ⟨replay,lim,K,width⟩
+  exact eq.symm ▸ ⟨replay,lim,K,width,word⟩
 
 theorem mixedNext_spec (m l : ℕ) (x : Choices (2^(l+1))) :
     Replay (7*2^m) (drained m l x) (mixedNext m l x) ∧
       case (mixedNext m l x)=.limit ∧ Nonempty (MixedShape (mixedNext m l x)) := by
-  obtain ⟨run,lim,K,_⟩ := mixedNext_spec_exact m l x
+  obtain ⟨run,lim,K,_,_⟩ := mixedNext_spec_exact m l x
   exact ⟨run,lim,⟨K⟩⟩
 
 theorem seed_rank_iff_mixed :

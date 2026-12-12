@@ -1120,3 +1120,8 @@ missing seam. The older prefix is still a rank obligation.
 [A-R343](notes/A-R343.md) proves the archive word and
 its core transport under the exact low-name and affine
 band map used by head relocation.
+
+[A-R344](notes/A-R344.md) transports the actual count
+word through the first bottom and all X copies,
+retaining exactly the original sibling word minus
+its final zero at every first cold endpoint.

@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideFourthEndpoints
+
+#print axioms LogicUnity.CrossRepo.WideWarmNormalize.actual_to_mixed_exact
+#print axioms LogicUnity.CrossRepo.WideWarmNormalize.mixedNext_spec_exact
+#print axioms LogicUnity.CrossRepo.WideRenewalCarry.carryDrain_archiveWord
+#print axioms LogicUnity.CrossRepo.WideRenewalCarry.actual_cold_carries_exact

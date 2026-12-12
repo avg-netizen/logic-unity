@@ -10,6 +10,8 @@ open LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideRenewedWarm WideWarmNormalize WideXEndpoints WideXDrain
 open LogicUnity.CrossRepo.WideWarmBottom WideSiblingDrain WideHeadHistory WideCoreDeletion
 open LogicUnity.CrossRepo.WideWarmBottomSource (NamedAt named_shift)
+open LogicUnity.CrossRepo.WideArchiveMap WideArchiveWord
+open LogicUnity.CrossRepo.WidePacketWord (rows)
 
 structure Carried {u v n : ℕ} (F : XFrame u v n) where
   lowU : ℕ
@@ -24,6 +26,10 @@ structure Carried {u v n : ℕ} (F : XFrame u v n) where
   before : lowV+2<F.owner
   parent_before : F.owner<site
   coreHead : CoreHead F.older lowU
+  archiveWord : List ℕ
+  word_order : archiveWord.Pairwise (·≥·)
+  pre_word : preWarm=[core coreHead.p coreHead.q lowU lowV F.owner]++
+    rows lowU lowV F.owner words (F.owner+1) archiveWord
   pre_head : ∃ rest : Pat,preWarm=[core coreHead.p coreHead.q lowU lowV F.owner]++rest
   pre_nonempty : preWarm≠[]
   pre_names : ∀ r∈preWarm,∀ x∈r.1,NamedAt lowU lowV F.owner x ∧ x≤site
@@ -79,6 +85,13 @@ def Carried.next {u v n : ℕ} {F : XFrame u v (n+1)} (R : Carried F) (m : ℕ) 
   before := by change R.lowV+2<F.owner+_; have := R.before; omega
   parent_before := Nat.add_lt_add_right R.parent_before _
   coreHead := R.coreHead.extend (List.prefix_append ..)
+  archiveWord := R.archiveWord
+  word_order := R.word_order
+  pre_word := by
+    rw [R.pre_word]
+    exact (shift_map R.lowU R.lowV F.owner (F.shiftBy m) R.ordered R.before).core_and_rows
+      R.history.addresses.1 R.coreHead.p R.coreHead.q R.words R.coreHead.ordered
+      R.coreHead.older (by have := R.before; omega) (by have := R.before; omega) R.archiveWord
   pre_head := by
     obtain ⟨S,eq⟩ := R.pre_head
     refine ⟨S.map (mapRow (sh F.owner (F.shiftBy m))),?_⟩
@@ -119,6 +132,12 @@ theorem carryDrain_words {u v : ℕ} :
   | 0,_,_,_ => rfl
   | n+1,F,R,x => carryDrain_words n (F.next x.1) (R.next x.1) x.2
 
+theorem carryDrain_archiveWord {u v : ℕ} :
+    ∀ (n : ℕ) (F : XFrame u v n) (R : Carried F) (x : Choices n),
+      (carryDrain n F R x).archiveWord=R.archiveWord
+  | 0,_,_,_ => rfl
+  | n+1,F,R,x => carryDrain_archiveWord n (F.next x.1) (R.next x.1) x.2
+
 def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K n) where
   lowU := K.renewal.u
   lowV := K.renewal.v
@@ -132,6 +151,9 @@ def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K 
   before := K.renewal.before
   parent_before := K.renewal.parent_before
   coreHead := K.renewal.coreHead
+  archiveWord := K.renewal.archiveWord
+  word_order := K.renewal.word_order
+  pre_word := K.renewal.prefix_word
   pre_head := K.renewal.prefix_head
   pre_nonempty := K.renewal.prefix_nonempty
   pre_names := K.renewal.prefix_names
@@ -145,11 +167,13 @@ def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K 
 
 theorem actual_cold_carries_exact (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :
     ∃ (u v : ℕ) (F : XFrame u v 0) (R : Carried F), coldNext m l x j y=F.pattern ∧
-      R.words=2^(m+1)-2 := by
-  obtain ⟨_,_,K,width⟩ := mixedNext_spec_exact m l x
+      R.words=2^(m+1)-2 ∧ siblingWord (2^(l+1)) x=R.archiveWord++[0] := by
+  obtain ⟨_,_,K,width,word⟩ := mixedNext_spec_exact m l x
   let n := 2^(j+1)-1
   exact ⟨K.u,K.v,xDrain n (xFrame K n) y,carryDrain n (xFrame K n) (initiallyCarried K n) y,
-    coldNext_eq m l x j y K,(carryDrain_words n _ _ y).trans width⟩
+    coldNext_eq m l x j y K,(carryDrain_words n _ _ y).trans width,by
+      rw [carryDrain_archiveWord]
+      exact word⟩
 
 theorem actual_cold_carries (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :
     ∃ (u v : ℕ) (F : XFrame u v 0), coldNext m l x j y=F.pattern ∧ Nonempty (Carried F) := by
