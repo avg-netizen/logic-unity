@@ -2,7 +2,8 @@ import LogicUnity.CrossRepo.WideWindowX
 import LogicUnity.CrossRepo.WidePackedX
 import LogicUnity.CrossRepo.WideArchiveLastLabel
 import LogicUnity.CrossRepo.WideLastXArchive
-import LogicUnity.CrossRepo.WideReturnedOrigin
+import LogicUnity.CrossRepo.WideReturnedStore
+import LogicUnity.CrossRepo.WideStoreDrain
 
 /-! Keep the actual number of old words, making both the
 third mixed limit and its zero-X descendants executable. -/
@@ -17,6 +18,7 @@ open LogicUnity.CrossRepo.WideNextLimit WideCompletionWord
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.WidePackedX WidePackedWord WideArchiveWord WideArchiveLastLabel
 open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideLastXArchive WideReturnedOrigin WideCarriedBand WideBandOrigin
+open LogicUnity.CrossRepo.WideReturnedStore WideCarriedStore WideStoreDrain WideArchiveStore
 open LogicUnity.CrossRepo.WideArchiveTailKind (lastChoice)
 
 def thirdMixed? (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
@@ -26,16 +28,16 @@ def thirdMixed? (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j
 def thirdMixed (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z : ℕ) : Pat := (thirdMixed? m l x j y z).getD base
 
-theorem thirdMixed_spec_origin (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
+theorem thirdMixed_spec_store (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z : ℕ) :
     ∃ (k : ℕ) (C : HeadSite k) (T : Returned C),
       k=2^(m+1)-2 ∧ History T.window.older C.u C.v 1 ∧ base<+:T.window.older ∧
       T.newDepth=2 ∧ siblingWord (2^(l+1)) x=T.packing.word++[0] ∧ E (coldNext m l x j y) (z+1)=some C.pattern ∧
       Replay (7*2^m+2) C.pattern (thirdMixed m l x j y z) ∧
       thirdMixed? m l x j y z=some (mixedLimit T.prefixRows C.u C.v T.a T.c) ∧
-      Nonempty (Origin T.band) := by
-  obtain ⟨u,v,F,R,eq,exactWidth,originalWord,⟨B⟩⟩ := actual_cold_carries_band m l x j y
-  obtain ⟨r,C,T,split,history,b,word,depth,e,run,O⟩ := reopened_with_origin B z
+      (∃ D : Store k T.window.older T.newU T.newV T.a T.newDepth,D.linked) := by
+  obtain ⟨u,v,F,R,eq,exactWidth,originalWord,⟨B⟩⟩ := actual_cold_with_store m l x j y
+  obtain ⟨r,C,T,split,history,b,word,depth,e,run,O⟩ := reopened_with_store B z
   have count : 7*r+9=7*2^m+2 := by
     rw [pow_succ] at exactWidth
     have := Nat.two_pow_pos m
@@ -48,6 +50,20 @@ theorem thirdMixed_spec_origin (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y 
     rw [thirdMixed,actual]; rfl
   exact ⟨R.words,C,T,exactWidth,history,b,depth,by rw [word]; exact originalWord,
     e',mixedEq.symm ▸ replay,actual,O⟩
+
+theorem thirdMixed_spec_origin (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
+    (z : ℕ) :
+    ∃ (k : ℕ) (C : HeadSite k) (T : Returned C),
+      k=2^(m+1)-2 ∧ History T.window.older C.u C.v 1 ∧ base<+:T.window.older ∧
+      T.newDepth=2 ∧ siblingWord (2^(l+1)) x=T.packing.word++[0] ∧ E (coldNext m l x j y) (z+1)=some C.pattern ∧
+      Replay (7*2^m+2) C.pattern (thirdMixed m l x j y z) ∧
+      thirdMixed? m l x j y z=some (mixedLimit T.prefixRows C.u C.v T.a T.c) ∧
+      Nonempty (Origin T.band) := by
+  obtain ⟨k,C,T,a,b,c,d,e,f,g,h,⟨D,ok⟩⟩ := thirdMixed_spec_store m l x j y z
+  obtain ⟨O⟩ := WideStoreDrain.Store.origin D ok
+  have proof : Nonempty (Origin T.band) :=
+    ⟨O.extend T.band ⟨[],by simp⟩⟩
+  exact ⟨k,C,T,a,b,c,d,e,f,g,h,proof⟩
 
 theorem thirdMixed_spec (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z : ℕ) :
@@ -83,14 +99,14 @@ theorem fourthCold_is_limit (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : C
   rw [fourthCold,fourthCold_eq m l x j y z T h b mix t w]
   exact (xDrain _ _ _).is_limit
 
-theorem fourthCold_word_origin (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
+theorem fourthCold_word_store (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z t : ℕ) (w : Choices (2^(t+1)-1)) :
     ∃ V : ColdWord (fourthCold m l x j y z t w) (2^(m+1)-2) 2,
       siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
       (∃ ws,V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0]) ∧
-      (∃ B : Band V.older V.u V.v V.owner,Nonempty (Origin B)) ∧
+      (∃ D : Store (2^(m+1)-2) V.older V.u V.v V.owner 2,D.linked) ∧
       (∃ X : EndX V.older V.u V.v V.owner (2^(m+1)-2) 2,X.packing.word=V.packed.word) := by
-  obtain ⟨k,C,T,width,h,b,hd,word,_,_,em,⟨O⟩⟩ := thirdMixed_spec_origin m l x j y z
+  obtain ⟨k,C,T,width,h,b,hd,word,_,_,em,⟨D,ok⟩⟩ := thirdMixed_spec_store m l x j y z
   let n := 2^(t+1)-1
   let F := frameOfWindow T.window h T.older b n
   let G := xDrain n F w
@@ -101,7 +117,10 @@ theorem fourthCold_word_origin (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y 
     have := T.aboveParent
     have hp := C.parent_large
     omega
-  let lower : Band V.older V.u V.v V.owner := bandDrain n F W T.band (Or.inl reader) w
+  let D₂ : Store k F.older T.newU T.newV F.owner 2 :=
+    Eq.mp (congrArg (Store k F.older T.newU T.newV F.owner) hd) D
+  have linked : D₂.linked := (WideStoreDrain.Store.depth_cast D hd).mpr ok
+  let lower : Store k V.older V.u V.v V.owner 2 := drainStore n F W D₂ reader w
   have mix : thirdMixed m l x j y z=mixedLimit T.prefixRows C.u C.v T.a T.c := by
     rw [thirdMixed,em]; rfl
   have pat : fourthCold m l x j y z t w=G.pattern := by
@@ -127,12 +146,22 @@ theorem fourthCold_word_origin (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y 
   have wk : ∃ V : ColdWord G.pattern k 2,
       siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
       (∃ ws,V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0]) ∧
-      (∃ B : Band V.older V.u V.v V.owner,Nonempty (Origin B)) ∧
+      (∃ D : Store k V.older V.u V.v V.owner 2,D.linked) ∧
       (∃ X : EndX V.older V.u V.v V.owner k 2,X.packing.word=V.packed.word) := by
     have pos : 0<n := by dsimp [n]; rw [pow_succ]; have := Nat.two_pow_pos t; omega
-    exact ⟨V,words,⟨ws,tail⟩,⟨lower,⟨O.extend lower (drain_preserves_older n F w)⟩⟩,
+    exact ⟨V,words,⟨ws,tail⟩,⟨lower,drain_linked n F W D₂ reader w linked⟩,
       drain_lastX_pos pos F W T.band reader w⟩
   exact pat.symm ▸ (width ▸ wk)
+
+theorem fourthCold_word_origin (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
+    (z t : ℕ) (w : Choices (2^(t+1)-1)) :
+    ∃ V : ColdWord (fourthCold m l x j y z t w) (2^(m+1)-2) 2,
+      siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
+      (∃ ws,V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0]) ∧
+      (∃ B : Band V.older V.u V.v V.owner,Nonempty (Origin B)) ∧
+      (∃ X : EndX V.older V.u V.v V.owner (2^(m+1)-2) 2,X.packing.word=V.packed.word) := by
+  obtain ⟨V,e,w',⟨D,ok⟩,X⟩ := fourthCold_word_store m l x j y z t w
+  exact ⟨V,e,w',⟨D.band,WideStoreDrain.Store.origin D ok⟩,X⟩
 
 theorem fourthCold_word_withX (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z t : ℕ) (w : Choices (2^(t+1)-1)) :

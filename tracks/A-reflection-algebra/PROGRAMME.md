@@ -1266,3 +1266,15 @@ packet-rank reduction without singleton provenance.
 their actual older seed pointers in a descending
 tape. [A-R384](notes/A-R384.md) constructs the full
 tape for the earlier actual cold branches.
+
+[A-R385](notes/A-R385.md) separates an actual read
+destination from its currently selected source.
+[A-R386](notes/A-R386.md) maps every typed frame under
+that read. [A-R387](notes/A-R387.md) transports the
+complete linked store without changing its tape.
+
+[A-R388](notes/A-R388.md) installs a full-store seed
+link at the actual warm return. [A-R389](notes/A-R389.md)
+transports it through every X choice. [A-R390](notes/A-R390.md)
+supplies a full linked tape at every actual fourth cold
+state.

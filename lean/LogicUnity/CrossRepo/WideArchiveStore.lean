@@ -35,6 +35,11 @@ inductive Store (k : ℕ) : Pat → ℕ → ℕ → ℕ → ℕ → Type
       (older : Store k C.frame.older u v C.frame.owner d) :
       Store k P u v p d
 
+def Store.linked {k P u v p d} : Store k P u v p d → Prop
+  | .native _ _ => False
+  | .seed _ _ _ _ => True
+  | .cell _ _ D => Store.linked D
+
 def Store.band {k P u v p d} : Store k P u v p d → Band P u v p
   | .native B _ => B
   | .seed B _ _ _ => B
@@ -92,6 +97,23 @@ theorem Store.tokens_cast {k : ℕ} {P Q : Pat} {u v p q d : ℕ}
   cases hp
   cases hq
   rfl
+
+theorem Store.linked_cast {k : ℕ} {P Q : Pat} {u v p q d : ℕ}
+    (N : Store k P u v p d) (hp : P=Q) (hq : p=q) :
+    (Eq.mp (congrArg₂ (fun T e=>Store k T u v e d) hp hq) N).linked ↔ N.linked := by
+  cases hp
+  cases hq
+  rfl
+
+theorem archive_linked {s t u v n k d : ℕ} (F : XFrame s t n)
+    (K : Packed F.older F.window u v F.owner k d)
+    (D : Store k F.older u v F.owner d)
+    (reader : t+1<u ∨ (s=u ∧ t=v)) (old : n=0 ∨ t+1<u) (linked : D.linked) :
+    ∀ m,(archiveBlocks F K D reader old m).linked
+  | 0 =>
+    (Store.linked_cast (Q:=F.older++F.layout.blocks F.owner 0)
+      (q:=F.owner+F.layout.width*0) D (by simp [Layout.blocks]) (by simp)).mpr linked
+  | m+1 => archive_linked F K D reader old linked m
 
 theorem archive_tokens {s t u v n k d : ℕ} (F : XFrame s t n)
     (K : Packed F.older F.window u v F.owner k d)

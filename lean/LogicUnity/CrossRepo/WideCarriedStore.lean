@@ -15,12 +15,14 @@ open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 
 structure CarriedStore {s t n : ℕ} {F : XFrame s t n} (R : Carried F) where
   store : Store R.words F.older R.lowU R.lowV F.owner 1
+  linked : store.linked
   olderReader : t+1<R.lowU
 
 def CarriedStore.next {s t n : ℕ} {F : XFrame s t (n+1)} {R : Carried F}
     (V : CarriedStore R) (m : ℕ) : CarriedStore (R.next m) :=
   ⟨archiveBlocks F (Carried.pack R) V.store (Or.inl V.olderReader) (Or.inr V.olderReader)
-    (XFrame.cutCount m),V.olderReader⟩
+    (XFrame.cutCount m),archive_linked F (Carried.pack R) V.store (Or.inl V.olderReader)
+      (Or.inr V.olderReader) V.linked (XFrame.cutCount m),V.olderReader⟩
 
 def storeDrain {s t : ℕ} :
     ∀ (n : ℕ) (F : XFrame s t n) (R : Carried F) (V : CarriedStore R) (x : Choices n),
@@ -48,7 +50,8 @@ theorem starting_store {Q : Pat} (K : MixedShape Q) (n : ℕ) :
     omega
   let T := Eq.mp (congrArg₂ (fun U p=>Store K.renewal.words U K.renewal.u K.renewal.v p 1)
     shape.symm cut.symm) D
-  exact ⟨⟨T,by change K.v+1<K.renewal.u; omega⟩⟩
+  have link : T.linked := (Store.linked_cast D shape.symm cut.symm).mpr trivial
+  exact ⟨⟨T,link,by change K.v+1<K.renewal.u; omega⟩⟩
 
 theorem actual_cold_with_store (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1)) :
     ∃ (u v : ℕ) (F : XFrame u v 0) (R : Carried F),
