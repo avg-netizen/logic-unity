@@ -1,0 +1,4 @@
+import LogicUnity.CrossRepo.WideRawHeadObstruction
+
+#print axioms LogicUnity.CrossRepo.WideRawHeadObstruction.not_uniform_heads
+#print axioms LogicUnity.CrossRepo.WideRawHeadObstruction.empty_not_ranked

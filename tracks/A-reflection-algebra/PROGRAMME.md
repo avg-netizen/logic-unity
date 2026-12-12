@@ -1391,3 +1391,8 @@ reduced to the empty adjacent carrier case.
 eliminates the traced empty-carrier copy phase, and narrows the
 remaining target to older single-head limits. The positive-X
 payload choices also realize the exact auxiliary word height.
+
+[A-R510](notes/A-R510.md) shows that the uniform *raw* head
+and empty-carrier premises are false without a validity or
+reachability restriction. The counterexample is not a BLP;
+the wide seed's actual reachable head windows remain open.
