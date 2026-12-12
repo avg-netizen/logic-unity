@@ -2553,3 +2553,12 @@ A-R772: the return V, C(d,a), C(d,a+3) closes by induction on
 accessibility of saved frame transformations that carry a ranked word
 of L and B rows. Unproved; `outside` shows the present induction does
 not cover it.
+
+**DEFINITION (reducible operators).**
+[A-R777](tracks/A-reflection-algebra/notes/A-R777.md):
+`Red o ↔ Acc JumpRequest o` for clean attachment operators.
+
+**QUESTION (joint operator relation).**
+Is there one request relation on operators, covering completion,
+whose accessibility implies `FourTest` of A-R772 and `LateClosure`
+at width six of A-R767?

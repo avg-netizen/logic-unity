@@ -1676,3 +1676,11 @@ ranked (`four_iff`). The proof uses a reducibility predicate
 on operators over ranked continuations and a doubly nested
 accessibility induction. It stops at a return that revives an
 earlier limit together with a face.
+
+[A-R773–777](notes/A-R777.md), third run of the wide lane:
+for clean attachments, an operator ranks all its test outputs
+if and only if it is accessible for a request relation
+between operators (`Red o ↔ Acc JumpRequest o`). In the
+minimal pair failure the return copies its own donor and
+forces a further jump. Two unconditional classes follow
+(`move_four`, `three_jump`). Clean width six stays open.
