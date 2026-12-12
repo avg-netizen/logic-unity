@@ -91,12 +91,12 @@ theorem wide_copy (D : Pat)
   rw [show j+3-3=j by omega,show j+4-3=j+1 by omega]
   simp [Q,j,List.append_assoc]
 
-private theorem header_stable : Stable header := by
+theorem header_stable : Stable header := by
   have st : Stable base := stable_of_local (by simp [base,suitable])
   have a : Stable root3 := CopyLinkWords.packet_stable List.prefix_rfl st 3 (by decide) []
   exact CopyLinkWords.packet_stable (List.prefix_append _ _) a 4 (by decide) []
 
-private theorem stable_even_suffix {P D : Pat} (s : Stable P)
+theorem stable_even_suffix {P D : Pat} (s : Stable P)
     (even : ∀ r∈D,suitable r.1=false) : Stable (P++D) := by
   intro t r hr k
   rcases List.mem_append.mp hr with a | b
@@ -252,7 +252,7 @@ theorem repeatWord_succ (k : ℕ) :
   rw [stage]
   simp [repeatWord,body,List.append_assoc]
 
-private theorem repeatWord_even (k : ℕ) :
+theorem repeatWord_even (k : ℕ) :
     ∀ r∈repeatWord k, suitable r.1=false := by
   induction k with
   | zero => simp [repeatWord,Layout.blocks]
@@ -264,7 +264,7 @@ private theorem repeatWord_even (k : ℕ) :
     · exact ih _ old
     all_goals simp [nodeRow,wideRequest,suitable]
 
-private theorem repeatWord_bound (k : ℕ) :
+theorem repeatWord_bound (k : ℕ) :
     ∀ r∈repeatWord k, ∀ x∈r.1, x≤5+3*k := by
   induction k with
   | zero => simp [repeatWord,Layout.blocks]

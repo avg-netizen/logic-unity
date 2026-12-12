@@ -848,3 +848,9 @@ first M move of the wider three-row seed. The move reads both
 older roots and all preceding copies, then completes both
 copied roots with nonempty payloads. The later alternating
 replay and rank of the seed are still open.
+
+[A-R295](notes/A-R295.md) checks the next relocation and
+its nonempty completion at every width, and reduces the
+seed’s rank exactly to its branches after the first two
+moves. The observed alternating widths and final cleanup
+formula are kept separate from those Lean results.
