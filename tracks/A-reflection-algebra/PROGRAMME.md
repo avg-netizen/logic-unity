@@ -1037,3 +1037,8 @@ for which the exact early replay is checked.
 archive and its parent predecessor through every X drain.
 Every explicit zero-X endpoint has the full later chart,
 not only a terminal whose row resembles it.
+
+[A-R329](notes/A-R329.md) verifies that every next E at a
+zero-X endpoint actually reopens the renewed warm chart,
+including the shifted predecessor, and completes all its
+early alternating moves.
