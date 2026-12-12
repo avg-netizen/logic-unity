@@ -57,6 +57,9 @@ structure MixedShape (Q : Pat) where
   native_older : (⟨v,[([0,1,2,u,v,v+1],3)]⟩ : Slice).Present windowData.older
   native_history : History windowData.older u v 0
   renewal_history : History windowData.older renewal.u renewal.v 1
+  original_link : ∃ (P F : Pat) (b : ℕ),P.length+1=v ∧ b<u ∧
+    (P++WideCompletionRibbon.evenRows [3,b] u v)<+:F ∧ F.length+1=renewal.v ∧
+    v+3<renewal.u ∧ windowData.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v
   shape : Q=mixedLimit prefixRows u v lastOwner start
 
 theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
@@ -244,9 +247,24 @@ theorem actual_to_mixed_exact (m l : ℕ) (x : Choices (2^(l+1))) :
       · rw [begin rfl]; omega
       · have := late rfl; omega
     exact .shifted hist above ac pairK
+  have originalLink : ∃ (P F : Pat) (b : ℕ),P.length+1=v ∧ b<u ∧
+      (P++WideCompletionRibbon.evenRows [3,b] u v)<+:F ∧ F.length+1=renewal.v ∧
+      v+3<renewal.u ∧ K.older=F++evens [u,v,v+1] [v+2,v+3] renewal.u renewal.v := by
+    have extended : WideCompletionRibbon.evenRows [3,p,q] u v=
+        WideCompletionRibbon.evenRows [3,p] u v++[row3 u v p q] := by
+      simp [WideCompletionRibbon.evenRows,List.range_succ,WideCompletionRibbon.evenRow,WideCompletionRibbon.head,row3]
+    have start : (P++WideCompletionRibbon.evenRows [3,p] u v)<+:T.older := by
+      refine ⟨[row3 u v p q]++V,?_⟩
+      rw [older,extended]
+      simp only [List.append_assoc]
+    refine ⟨P,F,p,pv,pq.trans qu,start.trans pt,addr,?_,eqOlder⟩
+    change v+3<a
+    cases e
+    · rw [begin rfl]; omega
+    · have := late rfl; omega
   refine ⟨mixedLimit G u v a' c',?_,lim,
     ⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,renewal,baseK,readK,
-      hist,childHist,rfl⟩,rfl,wordEq⟩⟩
+      hist,childHist,originalLink,rfl⟩,rfl,wordEq⟩⟩
   have full := ((early.append sweep).append pair').append exit
   rwa [show (2*(2*r)+1)+3*r+2+4=7*2^m by omega] at full
 

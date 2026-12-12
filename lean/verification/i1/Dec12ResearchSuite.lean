@@ -86,3 +86,6 @@ import LogicUnity.CrossRepo.WideArchiveTransport
 import LogicUnity.CrossRepo.WideSeedCollarExit
 import LogicUnity.CrossRepo.RawStratifiedBudget
 import LogicUnity.CrossRepo.WideRibbonSeedLink
+import LogicUnity.CrossRepo.WideBandOrigin
+import LogicUnity.CrossRepo.WideCarriedBand
+import LogicUnity.CrossRepo.WideArchiveBudget

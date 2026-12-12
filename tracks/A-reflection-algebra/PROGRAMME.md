@@ -1235,3 +1235,13 @@ to strictly below the same common lambda.
 [A-R371](notes/A-R371.md) proves the exact two-M
 rollover from a singleton seed ribbon to its
 previous source band, with no rank increment.
+
+[A-R372](notes/A-R372.md) certifies that the older
+source of a ribbon seed survives extending, clipping,
+and reheading its band.
+
+[A-R373](notes/A-R373.md) identifies the native source
+of the first translated seed. [A-R374](notes/A-R374.md)
+checks an abstract archive potential for cell copies
+and wakes. [A-R375](notes/A-R375.md) carries the actual
+native-linked band through the earlier cold drains.
