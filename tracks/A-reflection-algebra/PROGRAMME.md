@@ -1464,3 +1464,8 @@ to the original atom and entire warm word.
 from the reentered tile and follows its actual dry callbacks
 into the original frozen producer. The seed's conditional
 supremum now ranges over these deeper reachable endpoints.
+
+[A-R590–594](notes/A-R594.md) uses induction on the actual
+saved-copy count to eliminate every frozen recall, under all
+intermediate tile choices. The remaining rank obligations
+are older companions and the missing-name deletion endpoints.
