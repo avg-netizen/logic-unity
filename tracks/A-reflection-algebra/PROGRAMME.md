@@ -975,3 +975,8 @@ gap in Lineages R10 under the same local filter extension
 hypothesis. All graph outputs coexist over one visible tuple;
 permuting them retains the graph witness in its projection
 fiber and gives at least 2^κ distinct top maps.
+
+[A-R318](notes/A-R318.md) checks a new countdown over mixed
+returns: even though E copies the whole old window, the
+following M uses up one translated X in its active copy.
+Every framed branch reaches a zero-X rank obligation.
