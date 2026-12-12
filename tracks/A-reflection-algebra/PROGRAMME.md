@@ -1509,3 +1509,7 @@ infinite spine. No large-cardinal hypothesis is used.
 accessibility rules out cycles and requires arbitrarily
 late cap escapes in any growing obstruction. Infinitely
 many M steps force its whole stable spine to be complete.
+
+[A-R634–638](notes/A-R638.md) treats the eventual M-free
+case: every row of its stable spine inherits its whole
+width/step predecessor signature from one finite tape.
