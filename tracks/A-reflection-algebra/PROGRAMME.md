@@ -1364,3 +1364,7 @@ ordinary word is unchanged, while the promoted rows remember the port.
 [A-R466–468](notes/A-R468.md) gives a reusable one-row completion
 rule, uses it for the second moved-port transfer, and proves
 the warm Y/Z moves for an arbitrary ordered third head.
+
+[A-R469–472](notes/A-R472.md) runs the complete alternating
+collar from the actual moved-port native body, then checks
+the retained source intervals and the positional long-copy rule.
