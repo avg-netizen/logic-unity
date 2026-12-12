@@ -879,3 +879,9 @@ deletion rule and the final two cleanup moves. It identifies
 the older width-3n caller and checks exactly how the minimal
 third expansion replays that caller alone, exposing a
 translated ribbon rather than proving its rank.
+
+[A-R300](notes/A-R300.md) checks that the historical windows
+are literal consecutive slices of the early output, spells
+out their relation to the final spine, and checks the
+second long cleanup move at every width. The remaining
+uniform cleanup step is the first long copy from the archive.

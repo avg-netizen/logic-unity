@@ -30,7 +30,7 @@ theorem ribbon_length (w : List ℕ) (p c : ℕ) :
     (ribbon w p c).length=w.length+2 := by
   simp [ribbon,evenRows_length,Nat.add_assoc]
 
-private theorem ranges_map (f : ℕ → ℕ) (c d n : ℕ)
+theorem ranges_map (f : ℕ → ℕ) (c d n : ℕ)
     (ok : ∀ i<n, f (c+i)=d+i) :
     (List.range' c n).map f=List.range' d n := by
   induction n with
@@ -40,7 +40,7 @@ private theorem ranges_map (f : ℕ → ℕ) (c d n : ℕ)
       List.map_cons,List.map_nil,show c+1*n=c+n by omega,
       ok n (Nat.lt_succ_self _),show d+1*n=d+n by omega]
 
-private theorem head_map (f : ℕ → ℕ) (w : List ℕ)
+theorem head_map (f : ℕ → ℕ) (w : List ℕ)
     (zero : f 0=0) (one : f 1=1) (two : f 2=2)
     (keep : ∀ a∈w,f a=a) : (head w).map f=head w := by
   have tail : w.map f=w := (List.map_congr_left keep).trans (List.map_id w)

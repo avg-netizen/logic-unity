@@ -118,7 +118,7 @@ private theorem small_second_copy {P : Pat} {a j : ℕ} (pre : P.length+1=j)
     (by have H : 2≤P.length := basePre.length_le; simp only [List.length_nil,List.length_singleton]; omega) opt
   simpa only [List.append_nil,Z,WideLimitPair.paired] using out
 
-private theorem unchanged_completion {Q B : Pat} {t : Row × ℕ}
+theorem unchanged_completion {Q B : Pat} {t : Row × ℕ}
     (hQ : Stable Q) (even : ∀ r∈B,suitable r.1=false)
     (copy : copied (Q++[t])=some (Q++B)) :
     M (Q++[t])=some (Q++B) := by
