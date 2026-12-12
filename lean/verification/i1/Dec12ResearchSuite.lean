@@ -111,3 +111,4 @@ import LogicUnity.CrossRepo.WideBareWarmHeaders
 import LogicUnity.CrossRepo.WideHeaderLanding
 import LogicUnity.CrossRepo.WideHeaderCompanions
 import LogicUnity.CrossRepo.WideSeedCompanions
+import LogicUnity.CrossRepo.WideNativeCompanionExit

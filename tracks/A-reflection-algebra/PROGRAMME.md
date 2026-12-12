@@ -1342,3 +1342,8 @@ A-R443 composes the active and passive countdowns in a fresh
 tile's full rank equation.
 A-R444 gives the wide seed's exact rank equation over the
 resulting older companions.
+
+[A-R445–451](notes/A-R451.md) supplies the actual descending
+warm-header ancestor stack, including recalls of tiles with
+more than one warm block. The seed's remaining rank obligations
+are the original native companions, not the intermediate headers.

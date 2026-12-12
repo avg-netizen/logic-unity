@@ -1,0 +1,8 @@
+import LogicUnity.CrossRepo.WideNativeCompanionExit
+
+#print axioms LogicUnity.CrossRepo.WideHeaderStackBudget.stack_wf
+#print axioms LogicUnity.CrossRepo.WideHeaderTicketMove.answer
+#print axioms LogicUnity.CrossRepo.WideHeaderMachine.path_keeps
+#print axioms LogicUnity.CrossRepo.WideHeaderMachine.state_numeric
+#print axioms LogicUnity.CrossRepo.WideNativeCompanionExit.retained_native
+#print axioms LogicUnity.CrossRepo.WideNativeCompanionExit.seed_native_companion_numeric
