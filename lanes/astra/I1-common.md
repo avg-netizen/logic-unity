@@ -50,6 +50,26 @@ induction hypothesis for a shorter context or a smaller moved name.
 What is open: transient rows that move a reference, beyond item 2. Two
 distinct difficulties are known, one per lane (see your lane brief).
 
+## Update, 2026-12-12 night (read before starting a second run)
+
+- A-R737: every valid pattern whose rows have at most four entries is
+  ranked (`RawShortEncoding.short_patterns_ranked`; independently
+  `AstraA7.thin_ranked`). Moving a base name is harmless by itself. Do not
+  reprove this.
+- A-R742 (lane I1-completion, run 1): `AstraA7.root_pair_ranked`,
+  `AstraA7.tail_ranked`, `Band.copy_schedule`, `Band.mirror_iff`,
+  `Band.attachment_obstruction`.
+- The two smallest open patterns (census,
+  `tracks/A-reflection-algebra/code/i1_small_census.py`):
+  base, (0,1,2,3,4)/2, (2,4,5)/1 and base, (0,1,2,3,4)/2, (0,1,4,5)/1.
+  In 400 calls neither performs a completion; their five-entry rows move a
+  name to a target just after the copied segment. They belong to lane
+  I1-wide.
+- Avoid duplicated effort: before choosing a target, read the other lane's
+  `REPORT.md` (`lanes/astra/I1-completion/`, `lanes/astra/I1-wide/`) and
+  the handoff's latest section. If the other lane already owns or has
+  proved something, build on it.
+
 ## Working rules
 
 - Write only inside your own lane directories: `lanes/astra/<lane>/` and
