@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.RawInfiniteDichotomy
+
+#check LogicUnity.CrossRepo.RawPersistentPrefix.Earlier
+#check LogicUnity.CrossRepo.RawPersistentPrefix.eventual_take
+#check LogicUnity.CrossRepo.RawInfiniteDichotomy.CycleFrom
+#check LogicUnity.CrossRepo.RawInfiniteDichotomy.SpineFrom
+#print axioms LogicUnity.CrossRepo.RawPersistentPrefix.infinite_spine
+#print axioms LogicUnity.CrossRepo.RawInfiniteDichotomy.short_finite
+#print axioms LogicUnity.CrossRepo.RawInfiniteDichotomy.failure_split
+#print axioms LogicUnity.CrossRepo.RawInfiniteDichotomy.ranked_iff_no_obstruction

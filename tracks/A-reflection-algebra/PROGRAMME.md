@@ -1498,3 +1498,9 @@ invariant: no saved copies remain in any old ticket at
 these terminal returns. Each actual bare leaf has one
 rank-constant continuation to an empty native carrier;
 older branching is not an additional rank obligation.
+
+[A-R625–629](notes/A-R629.md) applies to the full valid
+literal system: protected prefixes stabilize on every
+infinite path. Failure of rank is exactly a reachable
+literal cycle or a growing path with one stable valid
+infinite spine. No large-cardinal hypothesis is used.
