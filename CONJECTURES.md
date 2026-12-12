@@ -2169,3 +2169,27 @@ diagonals. All three profiles and the isolated-unequal singleton
 problem retain open cases.
 [C-R85](tracks/C-collatz/notes/C-R85.md)
 [C-R86](tracks/C-collatz/notes/C-R86.md)
+
+## 2026-12-11 — X0017 · Two tests for λ
+
+**CALIBRATION, proved in Lean.** Let J be the IV-6 intersection,
+e its enumeration, λ = e(ω), and (a,b) the first proper additive
+second-row pair. Then b is the least point of J above a.
+Among ordinals below a, the ones witnessed by a signed minimal
+II-6 realization bounded by b form exactly [0,λ).
+[A-R235](tracks/A-reflection-algebra/notes/A-R235.md)
+[A-R237](tracks/A-reflection-algebra/notes/A-R237.md)
+
+**Open.** Does the ordinary additive one-row extension test at
+(λ,e(ω+1)) hold? [A-R232](tracks/A-reflection-algebra/notes/A-R232.md)
+proves this equivalent both to a = λ and to a witness for λ through b.
+A negative answer would leave the question of witnesses above b.
+The conjectured equality of the full signed II-6 core with the
+interval below the order-two reach is still open.
+
+**CALIBRATION, proved in Lean.** The retained-stack Qi translation
+reaches the first closed row for every choice of indices. A common
+finite sample works for every finite selection of paths through
+that step. A recursion for later expansions of closed rows remains open.
+[A-R233](tracks/A-reflection-algebra/notes/A-R233.md)
+[A-R234](tracks/A-reflection-algebra/notes/A-R234.md)

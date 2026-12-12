@@ -416,3 +416,25 @@ arbitrary stack. Follow the index-zero case separately when every
 retained count vanishes and the leading shape is a limit. There the
 calibrated prefix begins with its range and the terminal step in
 [A-R220](notes/A-R220.md) needs the extra successor.
+
+## X0017 — 2026-12-11
+
+[A-R232](notes/A-R232.md) resolves the through-b question from
+X0016. The only strict row-two edge there is (a,b). The signed
+witness set below a stops exactly at λ, and [A-R235](notes/A-R235.md)
+identifies b as the next IV-6 intersection point after a.
+
+1. Test `GlobalExtensionTest` at λ and e(ω+1). First isolate the
+   instance with the singleton tuple (λ). A proposed replacement
+   below λ must admit replies to **all** extensions of a given
+   length. Investigate whether [fixed unbounded images](notes/A-R236.md)
+   permit the needed lift over that replacement. The full test also
+   needs simultaneous tuples from the interval above λ.
+2. If λ < a, [A-R237](notes/A-R237.md) excludes even hereditary
+   occurrences in witnesses through b. Any positive construction
+   must handle the first-row change at b+1.
+3. [A-R233](notes/A-R233.md) and [A-R234](notes/A-R234.md) cover
+   the final drop into a closed row for every retained stack. Next
+   determine the literal operation on the closing leaf and whether
+   its children still have least-source reflection targets. Marker
+   depth zero alone gives no proof of termination at ordinal zero.

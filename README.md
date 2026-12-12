@@ -2,6 +2,28 @@
 
 Private. Opened 2026-12-09.
 
+## X0017 — Which II-6 witnesses fit below the first target? · 2026-12-11
+
+Let (a,b) be the first proper additive second-row pair. Its endpoints
+are [consecutive points](tracks/A-reflection-algebra/notes/A-R235.md)
+of the IV-6 intersection J. Write λ for entry ω of J.
+
+**Among coordinates below a, exactly those below λ have a signed
+minimal witness bounded by b.** The
+[support theorem](tracks/A-reflection-algebra/notes/A-R237.md)
+also excludes atoms in [λ,a) from larger coordinates of such witnesses.
+[An ordinary one-row extension test](tracks/A-reflection-algebra/notes/A-R232.md)
+now characterizes a = λ. Whether it holds and whether λ belongs to the
+unrestricted II-6 core remain open.
+
+[Mixed Qi paths](tracks/A-reflection-algebra/notes/A-R234.md) now
+reach the [first closed row](tracks/A-reflection-algebra/notes/A-R233.md)
+with one forcing sample for any finite family. Further expansion of
+closed rows remains open.
+
+[Transfer verification](lean/verification/README.md#transfer-profile)
+covers 870 local modules and 8,769 Unity theorems.
+
 ## X0016 — The one-row core and the cost of a second row · 2026-12-11
 
 **The signed additive one-row core is exactly [0,μ)**, where μ is

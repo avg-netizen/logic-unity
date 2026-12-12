@@ -2001,3 +2001,31 @@ The nine dependency checkouts matched their revisions with no content
 changes or untracked files after ignoring file modes.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## 2026-12-11 — X0017-6ddd4a92 · Track A
+
+- [A-R232](tracks/A-reflection-algebra/notes/A-R232.md) characterizes
+  the first additive second-row pair entirely in the ordinary one-row
+  language. [A-R235](tracks/A-reflection-algebra/notes/A-R235.md)
+  identifies consecutive IV-6 intersection points. The ordinary
+  extension test at entries ω and ω+1 is equivalent to a = λ.
+- [A-R236](tracks/A-reflection-algebra/notes/A-R236.md) allows exact
+  bounded caps with prescribed unbounded images. Compression at a
+  positive limit and [A-R237](tracks/A-reflection-algebra/notes/A-R237.md)
+  give the exact signed II-6 witness cut through b below a and exclude
+  every epsilon atom in [λ,a) from such diagrams.
+- [A-R233](tracks/A-reflection-algebra/notes/A-R233.md) and
+  [A-R234](tracks/A-reflection-algebra/notes/A-R234.md) carry mixed
+  Qi paths to the first closed row on a joint finite forcing sample.
+  Subsequent expansions remain open.
+
+The transfer audit includes seven new modules and 42 public theorem
+registrations. The 188-file Lineages overlay remains at `0b62da0e`.
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 870 local modules and 8,769 Unity theorems with only
+`propext`, `Classical.choice` and `Quot.sound` allowed.
+All 878 [receipt](lean/verification/results/transfer.json) hashes matched.
+All nine dependency revisions matched, with no content changes or
+untracked files after ignoring file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

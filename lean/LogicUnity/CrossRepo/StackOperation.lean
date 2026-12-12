@@ -42,7 +42,25 @@ theorem floor_lt_omega {d D : ℕ} (s : DepthStack d D) : s.context.floor<ω := 
   | hole => exact omega0_pos
   | extend s k ih => exact max_lt ih (natCast_lt_omega0 k)
 
-private structure CalibratedPrefix (R : Rows) {d D : ℕ} (s : DepthStack d D) (es : List ℕ) where
+/-- Total number of bare markers below the leading mixed block. -/
+def bareCount : {d D : ℕ} → DepthStack d D → ℕ
+  | _, _, .hole _ => 0
+  | _, _, .extend s k => s.bareCount+k
+
+theorem bareCount_eq_zero {d D : ℕ} (s : DepthStack d D) :
+    s.bareCount=0 ↔ s.context.floor=0 := by
+  induction s with
+  | hole => simp [bareCount,context,PowerContext.floor]
+  | extend s k ih =>
+    simp only [bareCount,context,PowerContext.floor,Nat.add_eq_zero_iff,ih]
+    constructor
+    · rintro ⟨h,rfl⟩
+      simp [h]
+    · intro h
+      exact ⟨le_antisymm ((le_max_left _ _).trans_eq h) zero_le,
+        Nat.cast_eq_zero.mp (le_antisymm ((le_max_right _ _).trans_eq h) zero_le)⟩
+
+structure CalibratedPrefix (R : Rows) {d D : ℕ} (s : DepthStack d D) (es : List ℕ) where
   f : O → O
   g : O → O
   start : O
@@ -53,6 +71,7 @@ private structure CalibratedPrefix (R : Rows) {d D : ℕ} (s : DepthStack d D) (
   phase : ∀ {a : O}, (ω:O)^a=a → max (shapeOrd es) s.context.floor<a →
     (R 1 a (s.context.top (shapeOrd es) a) ↔ a∈Set.range (veblenWith f start))
   absorb : ∀ j : ℕ, B (j+1) (s.forest es).eval.op = B (j+1) g
+  settled : s.context.floor ≠ 0 → start = 1 ∧ (s.forest es).eval.op = g
 
 private theorem iterate_calibration (d k : ℕ) {f g : O → O} (cal : Calibrates f g) :
     Calibrates ((Sd d)^[k] f) ((B (d+1))^[k] g) := by
@@ -62,7 +81,7 @@ private theorem iterate_calibration (d k : ℕ) {f g : O → O} (cal : Calibrate
     rw [Function.iterate_succ_apply',Function.iterate_succ_apply']
     exact (good_all d).cal ih
 
-private noncomputable def calibratedPrefix (hR : presents (· ≤ 1) true R)
+noncomputable def calibratedPrefix (hR : presents (· ≤ 1) true R)
     {d D : ℕ} (s : DepthStack d D) (es : List ℕ) (cp : 0<shapeOrd es) :
     CalibratedPrefix R s es := by
   let c := shapeOrd es
@@ -71,7 +90,7 @@ private noncomputable def calibratedPrefix (hR : presents (· ≤ 1) true R)
     let f := Lv (Sd d) (scale 0) c
     let g := wrkG (B (d+1)) (action 0) c
     let cal := (calibrationG (good_all d) (calibrates 0) c).1
-    refine ⟨f,g,squarePhaseShift c,cal,?_,?_,?_,?_,?_⟩
+    refine ⟨f,g,squarePhaseShift c,cal,?_,?_,?_,?_,?_,fun h => (h rfl).elim⟩
     · unfold squarePhaseShift
       split <;> simp
     · exact relative_coefficient_stage_eps (good_all d) (calibrates 0) c
@@ -95,14 +114,19 @@ private noncomputable def calibratedPrefix (hR : presents (· ≤ 1) true R)
       · rfl
   | @extend d D s k p =>
     obtain rfl|k := k
-    · refine ⟨p.f,p.g,p.start,p.cal,p.shift,p.eps,?_,?_,p.absorb⟩
+    · refine ⟨p.f,p.g,p.start,p.cal,p.shift,p.eps,?_,?_,p.absorb,?_⟩
       · simpa only [context,PowerContext.floor,Nat.cast_zero,max_eq_left zero_le] using p.bare
       · simpa only [context,PowerContext.floor,Nat.cast_zero,max_eq_left zero_le,
           PowerContext.top_extend,mul_zero,add_zero] using @p.phase
+      · change max s.context.floor ((0:ℕ):O) ≠ 0 → p.start=1 ∧ (s.forest es).eval.op=p.g
+        simpa only [Nat.cast_zero,max_eq_left zero_le] using p.settled
     · let f := (Sd d)^[k+1] p.f
       let g := (B (d+1))^[k+1] p.g
       have cal : Calibrates f g := iterate_calibration d (k+1) p.cal
-      refine ⟨f,g,1,cal,Or.inr rfl,?_,fun _=>rfl,?_,?_⟩
+      have working : ((markerSeq (d+1) (k+1) (s.forest es)).eval.op) = g := by
+        rw [markerSeq_op,show g=(B (d+1))^[k+1] p.g from rfl]
+        rw [Function.iterate_succ_apply,Function.iterate_succ_apply,p.absorb d]
+      refine ⟨f,g,1,cal,Or.inr rfl,?_,fun _=>rfl,?_,?_,fun _ => ⟨rfl,working⟩⟩
       · intro u i
         apply cal.epsilon
         have pos : (0:O)<1+u := zero_lt_one.trans_le le_self_add
@@ -117,9 +141,7 @@ private noncomputable def calibratedPrefix (hR : presents (· ≤ 1) true R)
         rw [context,PowerContext.top_extend,veblenWith_one cal.normal,mem_range_deriv cal.normal]
         exact H
       · intro j
-        change B (j+1) ((markerSeq (d+1) (k+1) (s.forest es)).eval.op)=B (j+1) g
-        rw [markerSeq_op,show g=(B (d+1))^[k+1] p.g from rfl]
-        rw [Function.iterate_succ_apply,Function.iterate_succ_apply,p.absorb d]
+        exact congrArg (B (j+1)) working
 
 private theorem value_eq_omegaTail (hR : presents (· ≤ 1) true R)
     {d D : ℕ} (s : DepthStack d D) (es : List ℕ) (cp : 0<shapeOrd es) :

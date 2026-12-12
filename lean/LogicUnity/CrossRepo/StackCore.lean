@@ -52,7 +52,7 @@ theorem PowerContext.omega_forced (hR : presents (· ≤ n) true R) (hn : 1≤n)
 
 namespace DepthStack
 
-private theorem small_floor (s : DepthStack d D) : s.context.floor < ω^ω := by
+theorem small_floor (s : DepthStack d D) : s.context.floor < ω^ω := by
   have h : (ω:O) ≤ ω^ω := by
     simpa only [opow_one] using opow_le_opow_right omega0_pos one_lt_omega0.le
   exact s.floor_lt_omega.trans_le h
@@ -71,35 +71,40 @@ private theorem zeros (d k : ℕ) :
 
 /-- Remove zero leading blocks. A first occupied lower level becomes a
 list of zero heights, preserving both the literal forest and the top. -/
-private theorem rebase (s : DepthStack d D) (es : List ℕ) :
-    (s.forest es = .nil ∧ ∀ a, s.context.top (shapeOrd es) a = 0) ∨
+theorem rebase (s : DepthStack d D) (es : List ℕ) :
+    (es = [] ∧ s.bareCount = 0 ∧ s.forest es = .nil ∧ ∀ a, s.context.top (shapeOrd es) a = 0) ∨
     ∃ (D' : ℕ) (t : DepthStack d D') (fs : List ℕ), fs ≠ [] ∧ s.forest es = t.forest fs ∧
+      shapeOrd es+(s.bareCount:O) = shapeOrd fs+(t.bareCount:O) ∧
+      (es = [] → ∃ j : ℕ, shapeOrd fs = (j:O)) ∧
       ∀ a, s.context.top (shapeOrd es) a = t.context.top (shapeOrd fs) a := by
   induction s with
   | hole D =>
     by_cases he : es=[]
     · subst es
-      exact Or.inl ⟨rfl,by simp [context,PowerContext.top,PowerContext.prefix,shapeOrd]⟩
-    exact Or.inr ⟨D,.hole D,es,he,rfl,fun _=>rfl⟩
+      exact Or.inl ⟨rfl,rfl,rfl,by simp [context,PowerContext.top,PowerContext.prefix,shapeOrd]⟩
+    exact Or.inr ⟨D,.hole D,es,he,rfl,rfl,fun h=>(he h).elim,fun _=>rfl⟩
   | @extend d D s k ih =>
-    rcases ih with ⟨empty,top⟩ | ⟨D',t,fs,ne,eq,h⟩
+    rcases ih with ⟨nil,z,empty,top⟩ | ⟨D',t,fs,ne,eq,cnt,nat,h⟩
     · cases k with
       | zero =>
-        exact Or.inl ⟨empty,by intro a; simp only [context,PowerContext.top_extend,top,Nat.cast_zero,mul_zero,add_zero]⟩
+        exact Or.inl ⟨nil,z,empty,by intro a; simp only [context,PowerContext.top_extend,top,Nat.cast_zero,mul_zero,add_zero]⟩
       | succ j =>
-        refine Or.inr ⟨d,.hole d,List.replicate (j+1) 0,by simp,?_,?_⟩
+        refine Or.inr ⟨d,.hole d,List.replicate (j+1) 0,by simp,?_,?_,?_,?_⟩
         · simp only [forest,empty,(zeros d _).2]
+        · simp [nil,bareCount,z,shapeOrd,(zeros d _).1]
+        · exact fun _=>⟨_,(zeros d _).1⟩
         · intro a
           simp only [context,PowerContext.top_extend,top,zero_add,(zeros d _).1]
           simp [PowerContext.top,PowerContext.prefix]
-    · refine Or.inr ⟨D',t.extend k,fs,ne,?_,?_⟩
+    · refine Or.inr ⟨D',t.extend k,fs,ne,?_,?_,nat,?_⟩
       · rw [forest,eq,forest]
+      · simp only [bareCount,Nat.cast_add,←add_assoc,cnt]
       · intro a; simp only [context,PowerContext.top_extend,h]
 
 theorem forced_minimum (hR : presents (· ≤ n) true R) (hn : 1≤n)
     (s : DepthStack d D) (es : List ℕ) :
     ForcedMinimum R n (s.target es) (s.value es) := by
-  rcases s.rebase es with ⟨empty,top⟩ | ⟨D',t,fs,ne,eq,h⟩
+  rcases s.rebase es with ⟨_,_,empty,top⟩ | ⟨D',t,fs,ne,eq,_,_,h⟩
   · have H := (mixed_open_forced hR hn d [0] (by simp)).2
     have shape : shapeOrd [0] = (0:O)+1 := by simp [shapeOrd]
     have T : s.target es = mixedTarget d (0+1) := by
@@ -195,7 +200,7 @@ inductive Run (R : Rows) (S : Finset O) : MixedTranslation → List ℕ → Prop
       (next : Next t m u) (child : Raw.E q m = some u.rows) (decreases : u.value < t.value)
       (tail : Run R S u w) : Run R S t (m :: w)
 
-private theorem Run.mono {S T : Finset O} {t : MixedTranslation} {w : List ℕ}
+theorem Run.mono {S T : Finset O} {t : MixedTranslation} {w : List ℕ}
     (r : Run R S t w) (h : S ⊆ T) : Run R T t w := by
   have up {u} (p : OnSample R S u) : OnSample R T u :=
     ⟨p.1,p.2.1,h p.2.2.1,h p.2.2.2⟩
@@ -203,22 +208,52 @@ private theorem Run.mono {S T : Finset O} {t : MixedTranslation} {w : List ℕ}
   | stop p => exact .stop (up p)
   | step p norm lim rank edge child dec _ ih => exact .step (up p) norm lim rank edge child dec ih
 
-private theorem Valid.sample {t : MixedTranslation} (p : t.Valid R n) :
+/-- A run with an explicit last node, needed to append the closing move. -/
+inductive Path (R : Rows) (S : Finset O) (last : MixedTranslation) : MixedTranslation → List ℕ → Prop where
+  | stop (atNode : OnSample R S last) : Path R S last last []
+  | step {t u : MixedTranslation} {q : Pat} {m : ℕ} {w : List ℕ}
+      (atNode : OnSample R S t)
+      (norm : t.rows = q ∨ Raw.M t.rows = some q)
+      (lim : Raw.case q = .limit) (rank : HasRankRaw q t.value)
+      (next : Next t m u) (child : Raw.E q m = some u.rows) (decreases : u.value < t.value)
+      (tail : Path R S last u w) : Path R S last t (m :: w)
+
+theorem Path.run {S : Finset O} {t last : MixedTranslation} {w : List ℕ}
+    (r : Path R S last t w) : Run R S t w := by
+  induction r with
+  | stop p => exact .stop p
+  | step p norm lim rank edge child dec _ ih => exact .step p norm lim rank edge child dec ih
+
+theorem Path.mono {S T : Finset O} {t last : MixedTranslation} {w : List ℕ}
+    (r : Path R S last t w) (h : S ⊆ T) : Path R T last t w := by
+  have up {u} (p : OnSample R S u) : OnSample R T u :=
+    ⟨p.1,p.2.1,h p.2.2.1,h p.2.2.2⟩
+  induction r with
+  | stop p => exact .stop (up p)
+  | step p norm lim rank edge child dec _ ih => exact .step (up p) norm lim rank edge child dec ih
+
+theorem Valid.sample {t : MixedTranslation} (p : t.Valid R n) :
     ∃ S : Finset O, Forces R n S ∧ OnSample R S t := by
   obtain ⟨S,a,b,F⟩ := p.2.2
   exact ⟨S,F,p.1,p.2.1,a,b⟩
 
-private theorem Valid.prepend {t u : MixedTranslation} {q : Pat} {m : ℕ} {w : List ℕ}
+/-- At the full length the last node is a depth-one marker. -/
+def Span (R : Rows) (n : ℕ) (t : MixedTranslation) (w : List ℕ) (k : ℕ) : Prop :=
+  ∃ (S : Finset O) (last : MixedTranslation), Forces R n S ∧ Path R S last t w ∧
+    (w.length = k → ∃ (D : ℕ) (s : DepthStack 0 D) (es : List ℕ), last = s.translate es)
+
+private theorem Valid.prepend {k : ℕ} {t u : MixedTranslation} {q : Pat} {m : ℕ} {w : List ℕ}
     (p : t.Valid R n) (norm : t.rows = q ∨ Raw.M t.rows = some q)
     (lim : Raw.case q = .limit) (rank : HasRankRaw q t.value)
     (next : Next t m u) (child : Raw.E q m = some u.rows) (decreases : u.value < t.value)
-    (tail : ∃ S : Finset O, Forces R n S ∧ Run R S u w) :
-    ∃ S : Finset O, Forces R n S ∧ Run R S t (m :: w) := by
+    (tail : Span R n u w k) :
+    Span R n t (m :: w) (k+1) := by
   obtain ⟨S,F,H⟩ := p.sample
-  obtain ⟨T,G,U⟩ := tail
-  exact ⟨S∪T,forces_union F G,.step
+  obtain ⟨T,last,G,U,L⟩ := tail
+  exact ⟨S∪T,last,forces_union F G,.step
     ⟨H.1,H.2.1,Finset.mem_union_left _ H.2.2.1,Finset.mem_union_left _ H.2.2.2⟩ norm lim
-    rank next child decreases (U.mono (fun _ h=>Finset.mem_union_right _ h))⟩
+    rank next child decreases (U.mono (fun _ h=>Finset.mem_union_right _ h)),
+    fun h=>L (Nat.succ.inj h)⟩
 
 end MixedTranslation
 
@@ -234,11 +269,13 @@ theorem DepthStack.valid (hR : presents (· ≤ n) true R) (hn : 1≤n)
 
 private theorem DepthStack.single_run (hR : presents (· ≤ n) true R) (hn : 1≤n)
     (s : DepthStack d D) (es : List ℕ) (w : List ℕ) (hw : w.length ≤ d) :
-    ∃ S : Finset O, Forces R n S ∧ MixedTranslation.Run R S (s.translate es) w := by
+    MixedTranslation.Span R n (s.translate es) w d := by
   induction w generalizing d with
   | nil =>
     obtain ⟨S,F,H⟩ := (s.valid hR hn es).sample
-    exact ⟨S,F,.stop H⟩
+    refine ⟨S,_,F,.stop H,?_⟩
+    rintro (rfl : 0 = d)
+    exact ⟨D,s,es,rfl⟩
   | cons m w ih =>
     cases d with
     | zero => simp at hw
@@ -258,9 +295,9 @@ private theorem DepthStack.single_run (hR : presents (· ≤ n) true R) (hn : 1�
         exact (step m).trans (congrArg (fun l=>some (atUnit .nil .nil l).rows) seq)
       exact P.prepend (.inr mv) lim rank (.drop s es m) child (s.extend_lt es _) (ih t (Nat.le_of_succ_le_succ hw))
 
-private theorem open_single_run (hR : presents (· ≤ n) true R) (hn : 1≤n)
+theorem open_single_run (hR : presents (· ≤ n) true R) (hn : 1≤n)
     (d : ℕ) (es : List ℕ) (e : ℕ) (w : List ℕ) (hw : w.length ≤ d+e) :
-    ∃ S : Finset O, Forces R n S ∧ MixedTranslation.Run R S (translateOpen d (es ++ [e])) w := by
+    MixedTranslation.Span R n (translateOpen d (es ++ [e])) w (d+e) := by
   induction e generalizing es w with
   | zero =>
     rw [←DepthStack.translate_hole]
@@ -270,7 +307,7 @@ private theorem open_single_run (hR : presents (· ≤ n) true R) (hn : 1≤n)
     cases w with
     | nil =>
       obtain ⟨S,F,H⟩ := P.sample
-      exact ⟨S,F,.stop H⟩
+      exact ⟨S,_,F,.stop H,by simp⟩
     | cons m w =>
       have step : Raw.E (readyRows d es (e+1)) m =
           some (translateOpen d (es ++ List.replicate (2^m) e)).rows := (H m).1
@@ -303,12 +340,12 @@ theorem translate_open_paths (hR : presents (· ≤ n) true R) (hn : 1≤n)
     exact ⟨S,F,H,by simp⟩
   | @insert w W _ ih =>
     obtain ⟨S,F,H,U⟩ := ih (fun v hv=>hw v (Finset.mem_insert_of_mem hv))
-    obtain ⟨T,G,V⟩ := open_single_run hR hn d es e w (hw w (Finset.mem_insert_self _ _))
+    obtain ⟨T,_,G,V,_⟩ := open_single_run hR hn d es e w (hw w (Finset.mem_insert_self _ _))
     have left : S ⊆ S∪T := fun _ h=>Finset.mem_union_left _ h
     refine ⟨S∪T,forces_union F G,⟨H.1,H.2.1,left H.2.2.1,left H.2.2.2⟩,?_⟩
     intro v hv
     rcases Finset.mem_insert.mp hv with rfl|h
-    · exact V.mono (fun _ h=>Finset.mem_union_right _ h)
+    · exact (V.mono (fun _ h=>Finset.mem_union_right _ h)).run
     · exact (U v h).mono left
 
 end LogicUnity.CrossRepo

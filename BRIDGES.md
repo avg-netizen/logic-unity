@@ -865,3 +865,25 @@ samples for paths with repeated marker-depth changes. Their ranks
 remain below SVO, and the order-one version of the sample forces
 both ends of each translated edge inside [0,μ). A constructor
 intended to force μ itself must go beyond ordinary one-row witnesses.
+
+## 2026-12-11 — X0017 · Recovering a second-row pair from the ordinary language
+
+[A-R232](tracks/A-reflection-algebra/notes/A-R232.md) recovers the
+first proper additive second-row pair as the componentwise least
+proper pair passing a two-block extension test in the ordinary
+one-row language. Its [consecutive IV-6 endpoints](tracks/A-reflection-algebra/notes/A-R235.md)
+let us quantify over arbitrary ordinal tuples in the second block.
+This gives a specific one-row question whose answer decides whether
+the ω-th intersection point has a signed II-6 witness through b.
+
+The [fixed-image cap lemma](tracks/A-reflection-algebra/notes/A-R236.md)
+and [signed transport](tracks/A-reflection-algebra/notes/A-R237.md)
+show how far ordinary placement carries over. It suffices through b
+because the only proper second-row edge there is (a,b), and both
+ends can be held fixed. Beyond b the ordinary and simultaneous
+first rows differ.
+
+[The literal Qi translation](tracks/A-reflection-algebra/notes/A-R234.md)
+places both coordinates of each closed endpoint in the signed II-6
+core. The final rank remains below SVO. This gives an operation
+calibration inside the known region of the core.

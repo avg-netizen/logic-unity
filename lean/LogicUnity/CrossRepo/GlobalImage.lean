@@ -29,6 +29,90 @@ private theorem principal_term_image {ι : Type u} {f g : ι → O}
   simpa only [vg.shape, one, Nat.cast_one, mul_one, gz, add_zero] using
     (isPrincipal_add_omega0_opow (t.head.val g))
 
+theorem moveByEpsilon_le_self_of_down {E : Finset EpsilonAtom}
+    {g : {i : EpsilonAtom // i ∈ E} → O} (down : ∀ i, g i ≤ i.val.val)
+    {x : O} (xs : (EpsTerm.code x).support ⊆ E) : moveByEpsilon E g x ≤ x := by
+  rw [moveByEpsilon_apply xs]
+  have h := ((EpsTerm.code x).restrict E xs).val_mono_atoms down
+  exact h.trans_eq ((EpsTerm.val_restrict Subtype.val _ _ _).trans (EpsTerm.val_code x))
+
+/-- Transport a signed additive diagram by a downward epsilon reassignment.
+The ordinary first row is transported from its epsilon-source tests and arithmetic caps.
+The caller supplies agreement with that first row and preservation of the other rows. -/
+theorem signed_realizes_of_epsilon_move {R S : Rows} {n m : ℕ}
+    {d : SignedDiagram n m} {f : Fin m → O} (hf : RealizesSigned R n true d f)
+    (hS : presents (· ≤ 1) true S)
+    {G : Finset O} (fG : ∀ j, f j ∈ G) (capG : ∀ j, nonEpsilonCap (f j) ∈ G)
+    {E : Finset EpsilonAtom} {g : {i : EpsilonAtom // i ∈ E} → O}
+    (gm : StrictMono g) (ge : ∀ i, (ω : O)^g i = g i)
+    (down : ∀ i, g i ≤ i.val.val) (supports : ∀ x ∈ G, (EpsTerm.code x).support ⊆ E)
+    (epsRow : ∀ x ∈ G, ∀ y ∈ G, (ω : O)^x = x →
+      (S 1 x y ↔ S 1 (moveByEpsilon E g x) (moveByEpsilon E g y)))
+    (one : ∀ j k, R 1 (f j) (f k) ↔ S 1 (f j) (f k))
+    (oneImage : ∀ j k, R 1 (moveByEpsilon E g (f j)) (moveByEpsilon E g (f k)) ↔
+      S 1 (moveByEpsilon E g (f j)) (moveByEpsilon E g (f k)))
+    (rows : ∀ (k : Fin (n + 1)), (k : ℕ) ≠ 1 → ∀ j l,
+      R k (f j) (f l) ↔ R k (moveByEpsilon E g (f j)) (moveByEpsilon E g (f l))) :
+    RealizesSigned R n true d (moveByEpsilon E g ∘ f) ∧ moveByEpsilon E g ∘ f ≤ f := by
+  let src : {i : EpsilonAtom // i ∈ E} → O := fun a => a.val.val
+  have sm : StrictMono src := fun _ _ h => h
+  have se (a : {i : EpsilonAtom // i ∈ E}) : (ω : O)^src a = src a := a.val.property
+  let T (x : O) (hx : x ∈ G) := (EpsTerm.code x).restrict E (supports x hx)
+  have vf (x : O) (hx : x ∈ G) : (T x hx).val src = x :=
+    (EpsTerm.val_restrict Subtype.val _ _ _).trans (EpsTerm.val_code x)
+  have tf (x : O) (hx : x ∈ G) : (T x hx).Valid src :=
+    (EpsTerm.valid_restrict Subtype.val _ _ _).mpr (EpsTerm.code_valid x)
+  have tg (x : O) (hx : x ∈ G) : (T x hx).Valid g :=
+    EpsTerm.transfer_valid sm gm se ge _ (tf x hx)
+  let q := moveByEpsilon E g ∘ f
+  have qval (j : Fin m) : (T (f j) (fG j)).val g = q j :=
+    (moveByEpsilon_apply (supports _ (fG j))).symm
+  have qm : StrictMono q := fun j k h =>
+    (moveByEpsilon_lt_iff_of_support g gm ge (supports _ (fG j)) (supports _ (fG k))).mp (hf.1 h)
+  have qadd (j k l : Fin m) : f j + f k = f l ↔ q j + q k = q l := by
+    simpa only [vf, qval] using EpsTerm.sum_eq_transport sm gm se ge _ _ _
+      (tf _ (fG j)) (tf _ (fG k)) (tf _ (fG l)) (tg _ (fG j)) (tg _ (fG k)) (tg _ (fG l))
+  have qzero (j : Fin m) : f j = 0 ↔ q j = 0 := by
+    rw [← vf _ (fG j), ← qval j, EpsTerm.val_zero_iff se (tf _ (fG j)),
+      EpsTerm.val_zero_iff ge (tg _ (fG j))]
+  have ord (x : O) (hx : x ∈ G) (y : O) (hy : y ∈ G) :
+      x ≤ y ↔ moveByEpsilon E g x ≤ moveByEpsilon E g y :=
+    moveByEpsilon_le_iff_of_support g gm ge (supports x hx) (supports y hy)
+  have qrow (j k : Fin m) : S 1 (f j) (f k) ↔ S 1 (q j) (q k) := by
+    by_cases eps : (ω : O)^(f j) = f j
+    · exact epsRow _ (fG j) _ (fG k) eps
+    have non : ¬ (T (f j) (fG j)).IsAtom := fun a =>
+      eps (by simpa only [vf] using (EpsTerm.isAtom_iff_epsilon se _ (tf _ (fG j))).mp a)
+    have nonq : (ω : O)^(q j) ≠ q j := fun a => non
+      ((EpsTerm.isAtom_iff_epsilon ge _ (tg _ (fG j))).mpr (by simpa only [qval] using a))
+    have cap := (EpsTerm.cap_eq_transport sm gm se ge _ _ (tf _ (fG j)) (tf _ (capG j))
+      (tg _ (fG j)) (tg _ (capG j)) non).mp (by simp only [vf])
+    have capq : moveByEpsilon E g (nonEpsilonCap (f j)) = nonEpsilonCap (q j) := by
+      rw [moveByEpsilon_apply (supports _ (capG j))]
+      simpa only [qval] using cap.symm
+    exact tail_rowOne_of_cap_map hS (fG j) (fG k) (capG j) eps nonq ord capq
+  have realizes : RealizesSigned R n true d q := by
+    refine ⟨qm, ?_, (signedDiagram_exact.mpr ⟨?_, fun _ => ⟨fun j => (qzero j).symm,
+      fun j k l => (qadd j k l).symm⟩⟩).trans hf.2.2⟩
+    · rintro _ _ ⟨j, rfl⟩ hd
+      have prep : IsPrincipal (· + ·) (f j) → IsPrincipal (· + ·) (q j) := by
+        simpa only [vf, qval] using principal_term_image se ge (tf _ (fG j)) (tg _ (fG j))
+      have notPrincipal : ¬ IsPrincipal (· + ·) (f j) := by
+        intro hp
+        obtain ⟨a, b, aj, bj, sum⟩ := hd
+        exact (prep hp aj bj).ne sum
+      obtain ⟨a, aj, b, bj, sum⟩ := exists_lt_add_of_not_isPrincipal_add notPrincipal
+      have reflected : ∃ a b, a < f j ∧ b < f j ∧ a + b = f j := ⟨a, b, aj, bj, sum⟩
+      obtain ⟨_, ⟨k, rfl⟩, _, ⟨l, rfl⟩, hk, hl, sum⟩ := hf.2.1 rfl _ ⟨j, rfl⟩ reflected
+      exact ⟨q k, ⟨k, rfl⟩, q l, ⟨l, rfl⟩, qm (hf.1.lt_iff_lt.mp hk),
+        qm (hf.1.lt_iff_lt.mp hl), (qadd k l j).mp sum⟩
+    · intro k j l
+      by_cases hk : (k : ℕ) = 1
+      · rw [hk]
+        exact ((one j l).trans ((qrow j l).trans (oneImage j l).symm)).symm
+      · exact (rows k hk j l).symm
+  exact ⟨realizes, fun j => moveByEpsilon_le_self_of_down down (supports _ (fG j))⟩
+
 /-- A global downward epsilon reassignment that preserves all epsilon
 source tests confines every signed minimal realization below the first
 point in all IV-6 levels. -/
@@ -48,72 +132,24 @@ theorem sourceCore_one_subset_of_global_epsilon_move {R : Rows}
     Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
   have capG (j : Fin m) : nonEpsilonCap (f j) ∈ G :=
     Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
-  let src : {i : EpsilonAtom // i ∈ E} → O := fun a => a.val.val
-  have sm : StrictMono src := fun _ _ h => h
-  have se (a : {i : EpsilonAtom // i ∈ E}) : (ω : O)^src a = src a := a.val.property
-  let T (x : O) (hx : x ∈ G) := (EpsTerm.code x).restrict E (supports x hx)
-  have vf (x : O) (hx : x ∈ G) : (T x hx).val src = x :=
-    (EpsTerm.val_restrict Subtype.val _ _ _).trans (EpsTerm.val_code x)
-  have tf (x : O) (hx : x ∈ G) : (T x hx).Valid src :=
-    (EpsTerm.valid_restrict Subtype.val _ _ _).mpr (EpsTerm.code_valid x)
-  have tg (x : O) (hx : x ∈ G) : (T x hx).Valid g :=
-    EpsTerm.transfer_valid sm gm se ge _ (tf x hx)
   let q := moveByEpsilon E g ∘ f
-  have qval (j : Fin m) : (T (f j) (fG j)).val g = q j :=
-    (moveByEpsilon_apply (supports _ (fG j))).symm
-  have qm : StrictMono q := fun j k h =>
-    (moveByEpsilon_lt_iff_of_support g gm ge (supports _ (fG j)) (supports _ (fG k))).mp (hf.1.1 h)
-  have qadd (j k l : Fin m) : f j + f k = f l ↔ q j + q k = q l := by
-    simpa only [vf, qval] using EpsTerm.sum_eq_transport sm gm se ge _ _ _
-      (tf _ (fG j)) (tf _ (fG k)) (tf _ (fG l)) (tg _ (fG j)) (tg _ (fG k)) (tg _ (fG l))
-  have qzero (j : Fin m) : f j = 0 ↔ q j = 0 := by
-    rw [← vf _ (fG j), ← qval j, EpsTerm.val_zero_iff se (tf _ (fG j)),
-      EpsTerm.val_zero_iff ge (tg _ (fG j))]
-  have ord (x : O) (hx : x ∈ G) (y : O) (hy : y ∈ G) :
-      x ≤ y ↔ moveByEpsilon E g x ≤ moveByEpsilon E g y :=
-    moveByEpsilon_le_iff_of_support g gm ge (supports x hx) (supports y hy)
-  have qrow (j k : Fin m) : R 1 (f j) (f k) ↔ R 1 (q j) (q k) := by
-    by_cases eps : (ω : O)^(f j) = f j
-    · exact epsRow _ (fG j) _ (fG k) eps
-    have non : ¬ (T (f j) (fG j)).IsAtom := fun a =>
-      eps (by simpa only [vf] using (EpsTerm.isAtom_iff_epsilon se _ (tf _ (fG j))).mp a)
-    have nonq : (ω : O)^(q j) ≠ q j := fun a => non
-      ((EpsTerm.isAtom_iff_epsilon ge _ (tg _ (fG j))).mpr (by simpa only [qval] using a))
-    have cap := (EpsTerm.cap_eq_transport sm gm se ge _ _ (tf _ (fG j)) (tf _ (capG j))
-      (tg _ (fG j)) (tg _ (capG j)) non).mp (by simp only [vf])
-    have capq : moveByEpsilon E g (nonEpsilonCap (f j)) = nonEpsilonCap (q j) := by
-      rw [moveByEpsilon_apply (supports _ (capG j))]
-      simpa only [qval] using cap.symm
-    exact tail_rowOne_of_cap_map hR (fG j) (fG k) (capG j) eps nonq ord capq
-  have realizes : RealizesSigned R 1 true d q := by
-    refine ⟨qm, ?_, (signedDiagram_exact.mpr ⟨?_, fun _ => ⟨fun j => (qzero j).symm,
-      fun j k l => (qadd j k l).symm⟩⟩).trans hf.1.2.2⟩
-    · rintro _ _ ⟨j, rfl⟩ hd
-      have prep : IsPrincipal (· + ·) (f j) → IsPrincipal (· + ·) (q j) := by
-        simpa only [vf, qval] using principal_term_image se ge (tf _ (fG j)) (tg _ (fG j))
-      have notPrincipal : ¬ IsPrincipal (· + ·) (f j) := by
-        intro hp
-        obtain ⟨a, b, aj, bj, sum⟩ := hd
-        exact (prep hp aj bj).ne sum
-      obtain ⟨a, aj, b, bj, sum⟩ := exists_lt_add_of_not_isPrincipal_add notPrincipal
-      have reflected : ∃ a b, a < f j ∧ b < f j ∧ a + b = f j := ⟨a, b, aj, bj, sum⟩
-      obtain ⟨_, ⟨k, rfl⟩, _, ⟨l, rfl⟩, hk, hl, sum⟩ := hf.1.2.1 rfl _ ⟨j, rfl⟩ reflected
-      exact ⟨q k, ⟨k, rfl⟩, q l, ⟨l, rfl⟩, qm (hf.1.1.lt_iff_lt.mp hk),
-        qm (hf.1.1.lt_iff_lt.mp hl), (qadd k l j).mp sum⟩
-    · intro k j l
-      have hk : (k : ℕ) = 0 ∨ (k : ℕ) = 1 := by omega
-      rcases hk with hk | hk
-      · rw [hk, hR.1, hR.1]
-        exact (ord _ (fG j) _ (fG l)).symm
-      · rw [hk]
-        exact (qrow j l).symm
-  have qle (j : Fin m) : q j ≤ f j := by
-    exact (qval j).symm.le.trans (((T (f j) (fG j)).val_mono_atoms down).trans_eq (vf _ (fG j)))
+  obtain ⟨realizes, qle⟩ := signed_realizes_of_epsilon_move hf.1 hR fG capG gm ge down
+    supports epsRow (fun _ _ => Iff.rfl) (fun _ _ => Iff.rfl) (by
+      intro k hk j l
+      have zero : (k : ℕ) = 0 := by omega
+      rw [zero, hR.1, hR.1]
+      exact moveByEpsilon_le_iff_of_support g gm ge (supports _ (fG j)) (supports _ (fG l)))
+  let src : {i : EpsilonAtom // i ∈ E} → O := fun a => a.val.val
+  let T := (EpsTerm.code (f i)).restrict E (supports _ (fG i))
+  have tg : T.Valid g := EpsTerm.transfer_valid (f := src) (fun _ _ h => h) gm
+    (fun a => a.val.property) ge T
+    ((EpsTerm.valid_restrict Subtype.val _ _ _).mpr (EpsTerm.code_valid (f i)))
   have muE : (ω : O)^epsilonIntersectionMin = epsilonIntersectionMin :=
     level_epsilon _ ((iv6_intersection_min (presents_canon (· ≤ 1) true) le_rfl).choose_spec.1 0)
   have qi : q i < epsilonIntersectionMin := by
-    rw [← qval i]
-    exact EpsTerm.val_lt_epsilon_of_support muE _ (tg _ (fG i)) (fun a _ => small a)
+    change moveByEpsilon E g (f i) < _
+    rw [moveByEpsilon_apply (supports _ (fG i))]
+    exact EpsTerm.val_lt_epsilon_of_support muE T tg (fun a _ => small a)
   exact (congrFun (hf.2 q realizes qle) i) ▸ qi
 
 end LogicUnity.CrossRepo

@@ -328,3 +328,10 @@ import LogicUnity.CrossRepo.StackOperation
 import LogicUnity.CrossRepo.StackCore
 import LogicUnity.Lanes.AstraC4.QPNRegular
 import LogicUnity.Lanes.AstraC4.TZeroClosure
+import LogicUnity.CrossRepo.AnchorCaps
+import LogicUnity.CrossRepo.FirstTarget
+import LogicUnity.CrossRepo.CompressAtLimit
+import LogicUnity.CrossRepo.BoundedImage
+import LogicUnity.CrossRepo.OrdinarySpectrum
+import LogicUnity.CrossRepo.StackTerminal
+import LogicUnity.CrossRepo.TerminalPaths

@@ -9,6 +9,13 @@ class TransferGateTests(unittest.TestCase):
         roots = gate.transfer_targets()
         self.assertEqual(len(roots), len(set(roots)))
         self.assertTrue({
+            "LogicUnity.CrossRepo.AnchorCaps",
+            "LogicUnity.CrossRepo.FirstTarget",
+            "LogicUnity.CrossRepo.CompressAtLimit",
+            "LogicUnity.CrossRepo.BoundedImage",
+            "LogicUnity.CrossRepo.OrdinarySpectrum",
+            "LogicUnity.CrossRepo.StackTerminal",
+            "LogicUnity.CrossRepo.TerminalPaths",
             "LogicUnity.CrossRepo.GlobalCaps",
             "LogicUnity.CrossRepo.GlobalMove",
             "LogicUnity.CrossRepo.GlobalImage",

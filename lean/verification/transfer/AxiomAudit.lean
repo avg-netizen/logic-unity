@@ -28,6 +28,13 @@ import LogicUnity.CrossRepo.StackOperation
 import LogicUnity.CrossRepo.StackCore
 import LogicUnity.Lanes.AstraC4.QPNRegular
 import LogicUnity.Lanes.AstraC4.TZeroClosure
+import LogicUnity.CrossRepo.AnchorCaps
+import LogicUnity.CrossRepo.FirstTarget
+import LogicUnity.CrossRepo.CompressAtLimit
+import LogicUnity.CrossRepo.BoundedImage
+import LogicUnity.CrossRepo.OrdinarySpectrum
+import LogicUnity.CrossRepo.StackTerminal
+import LogicUnity.CrossRepo.TerminalPaths
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -266,12 +273,89 @@ example (I : MatrixInterp 4)
     leading I .f (mid 0) (mid 0) < leading I .f (last 0) (last 0) :=
   strict_finite_qpn_tZero_scale I hw h00 hs pair mid last ord o hc finite z z1 z2
 
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    IsLeast (allEpsLevels (canon (· ≤ 1) true) ∩ Set.Ioi a) b :=
+  first_additive_target_isLeast hR P
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    witnessedBelow R b ∩ Set.Iio a = Set.Iio firstIncomingLimit :=
+  first_pair_witness_cut hR P
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    IsLeast {p : AuditOrdinal × AuditOrdinal | p.1 < p.2 ∧ Rewitness₂ (canon (· ≤ 1) true) 1 true p.1 p.2}
+      (a,b) :=
+  first_pair_ordinary_least hR P
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    a = firstIncomingLimit ↔ GlobalExtensionTest firstIncomingLimit
+      (enumOrd (allEpsLevels (canon (· ≤ 1) true)) (succ ω)) :=
+  first_source_eq_limit_iff hR P
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    firstIncomingLimit ∈ witnessedBelow R b ↔ a = firstIncomingLimit :=
+  limit_witness_iff_first_source hR P
+
+example (hR : presents (· ≤ n) true R) (hn : 1≤n)
+    (d : ℕ) (es : List ℕ) (e : ℕ) (W : Finset (List ℕ))
+    (hw : ∀ w ∈ W, w.length ≤ d+e+1) :
+    let p := translateOpen d (es ++ [e])
+    ∃ S : Finset AuditOrdinal, Forces R n S ∧ p.OnSample R S ∧ ∀ w ∈ W,
+      if w.length = d+e+1 then MixedTranslation.ClosedRun R S p w else MixedTranslation.Run R S p w :=
+  translate_full_paths hR hn d es e W hw
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let required := #[
+    `LogicUnity.CrossRepo.lower_one,
+    `LogicUnity.CrossRepo.moveByEpsilon_le_self_of_down,
+    `LogicUnity.CrossRepo.signed_realizes_of_epsilon_move,
+    `LogicUnity.CrossRepo.epsilon_move_of_placement,
+    `LogicUnity.CrossRepo.DepthStack.small_floor,
+    `LogicUnity.CrossRepo.DepthStack.rebase,
+    `LogicUnity.CrossRepo.MixedTranslation.Run.mono,
+    `LogicUnity.CrossRepo.MixedTranslation.Path.run,
+    `LogicUnity.CrossRepo.MixedTranslation.Path.mono,
+    `LogicUnity.CrossRepo.MixedTranslation.Valid.sample,
+    `LogicUnity.CrossRepo.open_single_run,
+    `LogicUnity.CrossRepo.DepthStack.bareCount_eq_zero,
+    `LogicUnity.CrossRepo.exact_of_fixed_unbounded,
+    `LogicUnity.CrossRepo.first_additive_target_in_intersection,
+    `LogicUnity.CrossRepo.first_additive_target_isLeast,
+    `LogicUnity.CrossRepo.first_additive_pair_enumOrd,
+    `LogicUnity.CrossRepo.compress_caps_at_limit,
+    `LogicUnity.CrossRepo.compress_epsilon_at_limit,
+    `LogicUnity.CrossRepo.first_pair_unique_through_target,
+    `LogicUnity.CrossRepo.compress_first_pair,
+    `LogicUnity.CrossRepo.witnessedBelow_support_avoids_gap,
+    `LogicUnity.CrossRepo.witnessedBelow_inter_Iio,
+    `LogicUnity.CrossRepo.first_pair_witness_cut,
+    `LogicUnity.CrossRepo.first_pair_witness_support,
+    `LogicUnity.CrossRepo.ordinary_spectrum_through_target,
+    `LogicUnity.CrossRepo.ordinary_spectrum_truncate,
+    `LogicUnity.CrossRepo.first_pair_ordinary_least,
+    `LogicUnity.CrossRepo.global_extension_test_iff,
+    `LogicUnity.CrossRepo.first_source_eq_limit_iff,
+    `LogicUnity.CrossRepo.limit_witness_iff_first_source,
+    `LogicUnity.CrossRepo.DepthStack.closed_rank,
+    `LogicUnity.CrossRepo.DepthStack.closedValue_of_floor_zero,
+    `LogicUnity.CrossRepo.DepthStack.closedTarget_of_floor_zero,
+    `LogicUnity.CrossRepo.DepthStack.closed_minimum,
+    `LogicUnity.CrossRepo.DepthStack.terminal_fundamental,
+    `LogicUnity.CrossRepo.DepthStack.terminal_lt,
+    `LogicUnity.CrossRepo.DepthStack.terminal_sup,
+    `LogicUnity.CrossRepo.DepthStack.closed_forced_minimum,
+    `LogicUnity.CrossRepo.DepthStack.ii6_closed_core,
+    `LogicUnity.CrossRepo.DepthStack.closed_family,
+    `LogicUnity.CrossRepo.MixedTranslation.ClosedRun.mono,
+    `LogicUnity.CrossRepo.translate_full_paths,
     `LogicUnity.CrossRepo.positive_minimal,
     `LogicUnity.CrossRepo.lower_interval_of_marker_closed,
     `LogicUnity.CrossRepo.selected_exact_of_minimal,

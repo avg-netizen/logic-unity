@@ -31,7 +31,7 @@ theorem positive_minimal {g : ι→O} {p : O} (S : Finset ι) (t : ι→EpsTerm 
     fun i pi=>higher i (high i pi)⟩ kh
 
 omit [Fintype ι] in
-private theorem lower_one (hR : presents (·≤1) true R)
+theorem lower_one (hR : presents (·≤1) true R)
     {f g : ι→O} {p y : O} (S : Finset ι) (t : ι→EpsTerm ι)
     (fm : StrictMono f) (fe : ∀ i,(ω:O)^f i=f i) (tv : ∀ i∈S,(t i).Valid f)
     (caps : ∀ i∈S,RowOneExactCap R (f i) ((t i).val f))
@@ -40,7 +40,7 @@ private theorem lower_one (hR : presents (·≤1) true R)
     (j : ι) (py : p<y) (ye : (ω:O)^y=y) (yj : y≤g j) (before : ∀ i,i<j → g i<y) :
     ∃ h : ι→O, StrictMono h ∧ (∀ i,(ω:O)^h i=h i) ∧
       (∀ i∈S.erase j,R 1 (h i) ((t i).val h)) ∧ h≤g ∧
-      (∀ i,g i≤p → h i=g i) ∧ (∀ i,p<g i → p<h i) ∧ h j=y := by
+      (∀ i,g i≤p → h i=g i) ∧ (∀ i,p<g i → p<h i) ∧ h j=y ∧ ∀ i, i≠j → h i=g i := by
   let h := Function.update g j y
   have hj : h j=y := Function.update_self _ _ _
   have eq (i : ι) (n : i≠j) : h i=g i := Function.update_of_ne n _ _
@@ -61,7 +61,7 @@ private theorem lower_one (hR : presents (·≤1) true R)
     · subst i
       rwa [hj]
     · rw [eq i e,ge]
-  refine ⟨h,hm,he,?_,le,fun i ip=>eq i (fun e=>py.not_ge (yj.trans (e ▸ ip))),?_,hj⟩
+  refine ⟨h,hm,he,?_,le,fun i ip=>eq i (fun e=>py.not_ge (yj.trans (e ▸ ip))),?_,hj,eq⟩
   · intro i hmem
     obtain ⟨ne,is'⟩ := Finset.mem_erase.mp hmem
     have iv := tv i is'
@@ -116,14 +116,14 @@ private theorem minimal_prefix (hR : presents (·≤1) true R)
       have sb : D.sup g<B := (Finset.sup_lt_iff (epsilon_pos (level_epsilon _ b))).mpr
         fun k kd=>before k (Finset.mem_filter.mp kd).2
       obtain ⟨y,yb,hy,yl⟩ := level_succ_cofinal hR b _ (max_lt pB sb)
-      obtain ⟨h,hm,he,hp,le,fix,high,hj⟩ := lower_one hR S t fm fe tv caps gm ge pos j
+      obtain ⟨h,hm,he,hp,le,fix,high,hj,_⟩ := lower_one hR S t fm fe tv caps gm ge pos j
         ((le_max_left _ _).trans_lt hy) (level_epsilon _ yl) (yb.le.trans bj)
         (fun k kj=>(Finset.le_sup (f:=g) (show k∈D from Finset.mem_filter.mpr
           ⟨Finset.mem_univ _,kj⟩)).trans_lt ((le_max_right _ _).trans_lt hy))
       rw [Finset.erase_eq_of_notMem no] at hp
       exact minimal h hm he hp fix high ⟨le,fun gh=>(hj.trans_lt (yb.trans_le bj)).not_ge (gh j)⟩
     -- Place j at B and temporarily omit only its own reach condition.
-    obtain ⟨w,wm,we,wp,wg,wfix,whigh,wj⟩ :=
+    obtain ⟨w,wm,we,wp,wg,wfix,whigh,wj,_⟩ :=
       lower_one hR S t fm fe tv caps gm ge pos j pB (level_epsilon _ b) bj before
     obtain ⟨h,hm,he,hp,hw,hfix,hhigh,hmin⟩ :=
       positive_minimal (p:=B) (S.erase j) t wm we wp
