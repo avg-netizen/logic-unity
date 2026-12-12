@@ -1368,3 +1368,7 @@ the warm Y/Z moves for an arbitrary ordered third head.
 [A-R469–472](notes/A-R472.md) runs the complete alternating
 collar from the actual moved-port native body, then checks
 the retained source intervals and the positional long-copy rule.
+
+[A-R473–476](notes/A-R476.md) checks the full reverse archive
+sweep for separated head ports, up to the actual bottom request.
+The older port recall remains a separate read.
