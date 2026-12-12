@@ -980,3 +980,10 @@ fiber and gives at least 2^κ distinct top maps.
 returns: even though E copies the whole old window, the
 following M uses up one translated X in its active copy.
 Every framed branch reaches a zero-X rank obligation.
+
+[A-R319](notes/A-R319.md) proves a conditional rank-existence
+theorem for every literal basic Laver pattern under I2, including
+the wide seed and BO. One spaced critical sequence supports all
+rows and keeps the original omega-lined base. Lean checks the
+row compiler; the large-cardinal realization invokes Qi's theorem.
+The resulting uniform recursive bound is not an ordinal calibration.
