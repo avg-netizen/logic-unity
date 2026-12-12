@@ -1329,3 +1329,7 @@ numerical rank stays the weighted endpoint supremum.
 decreases in every positive child. Its entire warm-block
 countdown is interpreted by the exact supremum of retained
 header ranks, with no paid step assigned to the sweep.
+
+[A-R437](notes/A-R437.md) composes the warm countdown with the
+actual seed reduction. The exact ordinal equation now ranges over
+retained headers only; their ranks remain to be proved.

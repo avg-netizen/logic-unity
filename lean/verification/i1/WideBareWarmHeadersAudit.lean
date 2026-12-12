@@ -1,0 +1,5 @@
+import LogicUnity.CrossRepo.WideBareWarmHeaders
+
+#print axioms LogicUnity.CrossRepo.WideBareWarmHeaders.first_child
+#print axioms LogicUnity.CrossRepo.WideBareWarmHeaders.warm_header_numeric
+#print axioms LogicUnity.CrossRepo.WideBareWarmHeaders.seed_header_numeric
