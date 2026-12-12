@@ -1207,3 +1207,7 @@ of the read band preceding its owner.
 packet all the way down to a new bare head of strictly
 shorter read-band length, with exact rank preservation.
 An induction still needs the other terminal shapes.
+
+[A-R363](notes/A-R363.md) generalizes the relocation
+to arbitrary certified prefix cuts and packed words.
+Clipping the band commutes with copying it.
