@@ -1231,3 +1231,7 @@ singletons at earlier certified cuts.
 [A-R370](notes/A-R370.md) strengthens the general
 conditional I-1 majorant from below lambda squared
 to strictly below the same common lambda.
+
+[A-R371](notes/A-R371.md) proves the exact two-M
+rollover from a singleton seed ribbon to its
+previous source band, with no rank increment.
