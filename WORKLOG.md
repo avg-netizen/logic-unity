@@ -2558,3 +2558,12 @@ report (`lanes/claudep/U2-L5/REPORT.md`). No hand-only lemma remains
 under Theorem N (LU-C-T7). Its next step: Theorem N in arbitrary
 dimension as a certificate reduction, then a search for the dimension-4
 certificate.
+
+## 2026-12-12 · claudep session L2-cones (Fable 5.2 high, API credits)
+
+One fresh session, 69 turns, $4.65, no fallback. One-row core (five
+theorems) and II-6 (four theorems, one added restatement) ported into
+logic-lineages and built there by the session; filed from its report
+(`lanes/claudep/L2-cones/REPORT.md`), committed and pushed on the
+Lineages transfer branch. Unity `main` and that branch were pushed
+after the user approved it.

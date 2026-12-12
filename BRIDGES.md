@@ -1134,3 +1134,11 @@ No openai/math family concerns Laver tables, left-distributive
 algebras, ordinal analysis or Collatz. Leads outside both repositories:
 two catalogue questions (Q988, Q603) whose recorded status is
 "Schanuel-conditional"; not verified.
+
+Later again: the one-row core and the II-6 statements are ported as
+well. Their cones are seven Unity modules each beyond the first three
+(three shared; eleven new files in Lineages `lean/Proofs/Dec12/IV6Core/`
+and `II6/`). Three of the II-6 support files are declaration subsets of
+the Unity files, flagged in their headers. With this every transfer
+recorded above is Lean inside Lineages. Unity and the Lineages branch
+`work/unity-transfers-20261212` were pushed at the user's request.
