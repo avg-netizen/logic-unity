@@ -645,3 +645,15 @@ by at least seven addresses. Determine whether such caps occur and
 develop a rank reduction for the actual separated terminal grammar.
 The surviving anchor obligations, a literal Qi realization of L(1),
 and the effective reflection supplier remain open.
+
+### December 12 · Exact local direct-limit ranks
+
+[A-R268](notes/A-R268.md) identifies the rank of a cut from the
+well-founded part of the coherent relocation order. Compare any two old
+slots in their first common width. Each strict predecessor is dominated
+by one actual expansion and successor removal, so the direct-limit
+criterion is exact for individual cuts even when other cuts are
+unranked. Any coherent ordinal realization gives the exact ranks after
+its gaps are removed. The next supplier can therefore certify a
+well-order directly on finite codes. This does not identify the
+effective canonical tables or implement L(1) in literal Qi rows.

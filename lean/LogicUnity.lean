@@ -449,6 +449,8 @@ import LogicUnity.CrossRepo.WindowRank
 import LogicUnity.CrossRepo.WindowPartner
 import LogicUnity.CrossRepo.WindowDescent
 import LogicUnity.CrossRepo.WindowOrder
+import LogicUnity.CrossRepo.WindowDirectLimit
+import LogicUnity.CrossRepo.WindowOrderType
 import LogicUnity.CrossRepo.WindowDilation
 import LogicUnity.CrossRepo.WindowReplay
 import LogicUnity.Lanes.AstraA6.OwnerReset
