@@ -2437,3 +2437,18 @@ succeeded here (3,609 jobs), no `sorry`, standard axioms. Filed as
 [A-R747](tracks/A-reflection-algebra/notes/A-R747.md) and registered in
 `Dec12ResearchSuite.lean`; not imported by `lean/LogicUnity.lean`. The
 run log and the lane's cached `leanpath.txt` are not committed.
+
+## 2026-12-12 · Steering of 15:35 CST · A-R748–752
+
+Inspected `supervisor/runtime/STEERING.md`. Deduplication:
+`RawShortRanked.lean` (delegated, rebuilt here, 3,604 jobs, standard
+axioms) restates A-R737 from `AstraA7.thin_ranked` and adds
+`short_prefix_ranked`; the suite and audit now cite it. The duplicate
+files are kept because `AstraA8/Packets.lean` of the running second
+`I1-wide` lane imports `RawShortEncoding`. Falsification:
+`i1_falsification_probe.py`, rows 2 (caps 3,000 calls, length 600) and
+rows 3 (1,500, 300): 2 of 112 and 384 of 4,032 open, no repeated state.
+Filed as [A-R752](tracks/A-reflection-algebra/notes/A-R752.md). The
+steering's nexus and impredicativity guidance is in
+`lanes/astra/I1-common.md` for later runs; the two runs in flight
+started before it.

@@ -2513,3 +2513,11 @@ has no proof by simulation; its truth is open.
 Every valid clean pattern is ranked. Evidence: the coloured class,
 the preservation of external (source, head) pairs under internal
 calls, and no infinite path found. Not proved.
+
+**CALIBRATION (falsification check).**
+[A-R752](tracks/A-reflection-algebra/notes/A-R752.md). No state
+repeats on any index-0 path of a pattern with at most three rows
+above the base. `short_prefix_ranked` settles all but 2 of 112
+two-row and all but 384 of 4,032 three-row patterns. A
+counterexample to `general_i1` compatible with I3 needs limit
+calls with unbounded indices.

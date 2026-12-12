@@ -1638,3 +1638,11 @@ jumps strictly past the lower cut. A decidable colouring
 condition gives an unconditional ranked class of arbitrary
 width that contains genuine jumps. The simulation behind the
 proposed deletion lemma is false.
+
+[A-R748–752](notes/A-R752.md) answers the steering's request
+for a falsification check. No small pattern repeats a state
+and none is a candidate counterexample unless its path makes
+limit calls. One arbitrary row over a pattern of short rows is
+ranked. Of 112 two-row patterns two remain open, of 4,032
+three-row patterns 384. The theorem for short rows now has a
+single proof, `AstraA7.thin_ranked`.

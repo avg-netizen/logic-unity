@@ -74,6 +74,35 @@ distinct difficulties are known, one per lane (see your lane brief).
   the handoff's latest section. If the other lane already owns or has
   proved something, build on it.
 
+## Supervisor steering, 2026-12-12 15:35 CST (applies to every later run)
+
+- Terminology: `general_i1` (`∀ P, Valid P → Ranked P`) is rank existence
+  for the literal calculus. It is a sub-goal of Lineages I-1, not the whole
+  of it: accessibility gives no ordinal values and no effective notation.
+- One canonical module for rows of at most four entries:
+  `AstraA7.thin_ranked`, restated as
+  `RawShortRanked.short_patterns_ranked` (with `short_prefix_ranked`:
+  one arbitrary row over such a pattern). Cite those. Do not build new
+  work on the duplicate proof in `RawShortWords.lean`; the base-inclusive
+  row encoding of `RawShortEncoding.lean` is already used by
+  `AstraA8/Packets.lean` and may be used.
+- Falsification before more proof effort: see
+  `tracks/A-reflection-algebra/notes/A-R752.md` and
+  `tracks/A-reflection-algebra/code/i1_falsification_probe.py`. A pattern
+  whose path has no limit call has a single raw path, and under I3 that
+  path ends (Qi's realization remark). A counterexample to `general_i1`
+  compatible with I3 must use limit calls with unbounded indices.
+- The nexus is `Band.copy_schedule`/`two_schedule` together with
+  `AstraA8.attach`, aimed at the exact p_BO mechanism (translated roots
+  become five-entry transient rows).
+- Proof-theoretic warning: Qi announces rank ψ(Ω_ω) for p_BO. No induction
+  on a finite tuple such as (context length, moved name) can prove rank
+  existence there. Expect to need iterated accessibility: `Acc` over
+  attaching operators or tail transformers, reducibility candidates in
+  `Prop`.
+- No effort on unrolling finite p_init traces or on climbing ordinal
+  sub-bands.
+
 ## Working rules
 
 - Write only inside your own lane directories: `lanes/astra/<lane>/` and

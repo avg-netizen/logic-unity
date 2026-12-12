@@ -175,8 +175,7 @@ import LogicUnity.CrossRepo.RawTransientClosure
 import LogicUnity.CrossRepo.RawAffineTransient
 import LogicUnity.CrossRepo.RawPairWords
 import LogicUnity.CrossRepo.RawPairEncoding
-import LogicUnity.CrossRepo.RawShortWords
-import LogicUnity.CrossRepo.RawShortEncoding
+import LogicUnity.CrossRepo.RawShortRanked
 import LogicUnity.Lanes.AstraA7.Moving
 import LogicUnity.Lanes.AstraA7.Band
 import LogicUnity.Lanes.AstraA8.Controls
