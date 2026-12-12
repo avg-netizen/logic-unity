@@ -783,4 +783,12 @@ cardinal. Two κ-complete types share all pair marginals, and
 one has an independent seed triple. Its ternary API has no
 arity-four extension. The proof only needs measurability and
 κ-complete filter extension on sets of size κ; the least
-strength and higher fixed arities remain open.
+strength is not determined.
+
+[A-R285](notes/A-R285.md) amplifies the strong-compactness
+counterexample to **every finite arity n≥3**, using the same
+single filter extension. The shared proper marginals and an
+independent top type are preserved at each step. Each altered
+API is genuine below its top and cannot extend one arity higher.
+This settles R10's counterexample direction under the stated
+hypothesis, not the literal ordinal-notation problem.
