@@ -1027,3 +1027,8 @@ limit of at most κ co-bounded sections is almost surely
 constant by diagonal intersection. Thus maps to a normal
 measure, or to a fixed ordered normal word, are exactly
 the matching coordinate selections.
+
+[A-R327](notes/A-R327.md) identifies a full warm archive
+immediately before every active drained block. It survives
+bottom relocation with a potentially nonadjacent parent,
+for which the exact early replay is checked.
