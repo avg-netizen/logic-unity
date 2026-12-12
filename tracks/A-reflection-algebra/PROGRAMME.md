@@ -1444,3 +1444,8 @@ criterion to their actual zero-word and bottom endpoints.
 its original frozen header, carrying the producer through all
 actual copies. The new exact rank frontier uses the earlier
 companion or the active recall, not the bare cut.
+
+[A-R564–569](notes/A-R569.md) identifies the entire late
+bottom read, with an affine map on its consecutive spine.
+It checks the missing-name deletion and the two raw transfers
+through a supported stable band, including the unshifted case.

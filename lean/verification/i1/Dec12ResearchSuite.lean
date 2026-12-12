@@ -139,3 +139,4 @@ import LogicUnity.CrossRepo.WideWarmSourceSup
 import LogicUnity.CrossRepo.WideWarmBareLate
 import LogicUnity.CrossRepo.WideWarmNormalFrontier
 import LogicUnity.CrossRepo.WideWarmReentryFrontier
+import LogicUnity.CrossRepo.WideLateCanonicalBand

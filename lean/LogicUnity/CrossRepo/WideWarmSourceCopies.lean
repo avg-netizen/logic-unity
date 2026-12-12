@@ -80,12 +80,18 @@ theorem late_prefix_fields {F : Pat} {k : ℕ} (S : HeadSite (k+1)) (e : Bool) (
   rw [lowAt_nonempty _ ne] at last
   exact ⟨rfl,rfl,last,rfl⟩
 
-theorem late_copied {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : HeadSite (2*r+1))
+/-- The copied parent stays at the end of this consecutive older spine. -/
+def Packed {k : ℕ} (S : HeadSite k) : Prop :=
+  S.spine=List.range' (S.v+2) S.spine.length ∧ S.parent=S.v+2+S.spine.length
+
+theorem late_copied_exact {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : HeadSite (2*r+1))
     (e : Bool) (J : Frame F) (ready : Ready F S) (ok : AnchorOK S e J.anchor)
     (src : B.prefix=shiftedPrefix S e J.preRows J.anchor J.start)
     (a : B.H.a=place S J) (move : B.reads D) :
     ∃ T : HeadSite (2*r),D.prefix=T.pattern ∧
-      T.spine.Pairwise (·<·) ∧ (∀ x∈T.spine,T.v+1<x) := by
+      T.spine.Pairwise (·<·) ∧ (∀ x∈T.spine,T.v+1<x) ∧
+      Packed T ∧ T.start=T.seam+1 ∧ T.spine≠[] ∧ T.preRows=D.pre++[leadX T] ∧
+      currentRows S J.preRows J.anchor J.start<+:D.pre := by
   let L := lateSite S e J ready ok
   let A := currentRows S J.preRows J.anchor J.start
   obtain ⟨lp,ls,top,lseam⟩ := late_prefix_fields S e J ready ok
@@ -123,7 +129,7 @@ theorem late_copied {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : HeadSi
   have tailMove := tail_shift L L.parent_before L.seam_before.le (T:=T) rfl rfl rfl rfl b rfl
   have yMove := y_shift L L.parent_before L.seam_before.le (T:=T) rfl rfl b rfl
   have lMove : mapRow (sh L.seam δ) (leadX L)=S' := leadX_shift L δ top
-  refine ⟨T,?_,?_,?_⟩
+  refine ⟨T,?_,?_,?_,?_,?_,?_,rfl,keepA⟩
   · rw [Body.prefix,block,bw,ea,List.map_append,List.map_append,List.map_singleton,
       List.map_singleton,tailMove,yMove,lMove,pattern_tail]
     change D.pre++([S']++tail T++[y T])=(Q++tail T)++[y T]
@@ -136,11 +142,36 @@ theorem late_copied {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : HeadSi
     intro x hx
     obtain ⟨j,lt,jx⟩ := List.mem_range'.mp hx
     omega
+  · change Packed L
+    constructor
+    · change S.middleSpine.map (rename S e J) =
+          List.range' (J.start+2) (S.middleSpine.map (rename S e J)).length
+      rw [List.length_map]
+      exact spine_images S e J ready ok
+    · change rename S e J S.start=J.start+2+(S.middleSpine.map (rename S e J)).length
+      rw [(images S e J ready ok).start,List.length_map,HeadSite.middleSpine,
+        List.length_append,List.length_singleton]
+      omega
+  · change L.start+δ=L.seam+δ+1
+    rw [show L.start=L.seam+1 from ls]
+    omega
+  · change S.middleSpine.map (rename S e J)≠[]
+    simp [HeadSite.middleSpine]
+
+theorem late_copied {h d : ℕ} {B D : Body h d} {F : Pat} {r : ℕ} (S : HeadSite (2*r+1))
+    (e : Bool) (J : Frame F) (ready : Ready F S) (ok : AnchorOK S e J.anchor)
+    (src : B.prefix=shiftedPrefix S e J.preRows J.anchor J.start)
+    (a : B.H.a=place S J) (move : B.reads D) :
+    ∃ T : HeadSite (2*r),D.prefix=T.pattern ∧
+      T.spine.Pairwise (·<·) ∧ (∀ x∈T.spine,T.v+1<x) := by
+  obtain ⟨T,eq,ord,above,_⟩ := late_copied_exact S e J ready ok src a move
+  exact ⟨T,eq,ord,above⟩
 
 inductive CopiedSource (P : Pat) : Prop
   | early (T : HeadSite 0) : P=T.cut→CopiedSource P
   | late {r : ℕ} (T : HeadSite (2*r)) :
-      T.spine.Pairwise (·<·)→(∀ x∈T.spine,T.v+1<x)→P=T.pattern→CopiedSource P
+      T.spine.Pairwise (·<·)→(∀ x∈T.spine,T.v+1<x)→Packed T→T.start=T.seam+1→
+      T.spine≠[]→P=T.pattern→CopiedSource P
 
 theorem copy_source {h d : ℕ} {B D : Body h d} (src : BodySource B.prefix B.H.a) (move : B.reads D) :
     CopiedSource D.prefix := by
@@ -149,8 +180,8 @@ theorem copy_source {h d : ℕ} {B D : Body h d} (src : BodySource B.prefix B.H.
     obtain ⟨T,shape,_,_,_,_,_⟩ := early_copied S e a move
     exact .early T shape
   | late S ready e J ok eq a =>
-    obtain ⟨T,shape,ordered,above⟩ := late_copied S e J ready ok eq a move
-    exact .late T ordered above shape
+    obtain ⟨T,shape,ordered,above,pack,adj,ne,_,_⟩ := late_copied_exact S e J ready ok eq a move
+    exact .late T ordered above pack adj ne shape
 
 theorem replay_copied_source {P : Pat} (src : CopiedSource P) :
     (∃ T : HeadSite 0,P=T.cut) ∨
@@ -159,7 +190,7 @@ theorem replay_copied_source {P : Pat} (src : CopiedSource P) :
         Replay (7*r+1) P (bottom T e Q a c) := by
   cases src with
   | early T e => exact Or.inl ⟨T,e⟩
-  | @late r T ordered above e =>
+  | @late r T ordered above _ _ _ e =>
     obtain ⟨b,Q,a,c,ok,stable,len,ac,keep,rtn⟩ := even_sweep_to_bottom r T ordered above
     have move := (HeadSite.run (2*r) T).append rtn
     rw [show 2*(2*r)+1+3*r=7*r+1 by omega,←e] at move

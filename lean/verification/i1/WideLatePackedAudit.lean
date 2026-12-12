@@ -1,0 +1,13 @@
+import LogicUnity.CrossRepo.WideLateCanonicalBand
+
+open LogicUnity.CrossRepo
+#check WideWarmSourceCopies.late_copied_exact
+#check WidePackedBottom.mapped_bottom
+#check WidePackedBottom.bottom_missing
+#check WideLateTransfer.transfer_tail
+#check WideLateCanonicalBand.unshifted_bottom_two
+#print axioms WideWarmSourceCopies.late_copied_exact
+#print axioms WidePackedBottom.mapped_bottom
+#print axioms WidePackedBottom.bottom_missing
+#print axioms WideLateTransfer.transfer_tail
+#print axioms WideLateCanonicalBand.unshifted_bottom_two
