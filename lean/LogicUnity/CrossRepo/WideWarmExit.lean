@@ -65,7 +65,7 @@ private theorem lastRow_map {u v a c : ℕ} (lo : 3<u) (uv : u<v) :
   rw [ap,if_neg (by simp [lastRow,fromEnd])]
   simp only [optMap,e 0 (by decide),e 1 (by decide),e 2 (by decide),e 3 le_rfl,eu,ev,ev1,ev2,short]
 
-private theorem stepZ_map {u v a c : ℕ} (uv : u<v) (lo : v+1<a) (hi : a<c) :
+theorem stepZ_map {u v a c : ℕ} (uv : u<v) (lo : v+1<a) (hi : a<c) :
     ap (firstRow u v a c).1 (Z a c (c+1)).1 1=some (firstRow u v c (c+1)).1 := by
   have e (z : ℕ) (hz : z<a) : apEntry (Z a c (c+1)).1 1 z=some z := by
     simp [apEntry,Z,fromEnd,show ¬c+1<z by omega,hz]

@@ -1059,3 +1059,9 @@ does not assume a native parent address.
 before the last archived warm block to that block's own
 start. The allowed names, predecessor and bound survive
 all remaining X-frame shifts to the actual cold endpoints.
+
+[A-R333](notes/A-R333.md) explains the extra returns after
+the head has shifted: each of the two reads follows the
+literal older-head chain. With d translated links the
+bottom exit takes 2d+4 transient moves, and the last X
+takes d+1 to become an ordinary limit.
