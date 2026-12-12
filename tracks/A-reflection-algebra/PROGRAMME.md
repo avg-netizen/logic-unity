@@ -1570,3 +1570,9 @@ of crossed two-owner bands over any ranked complete
 prefix. It also rules out a descent score based only on
 absolute cut and opened width; resolving the general
 pointer calculus requires richer information.
+
+[A-R702–707](notes/A-R707.md) calculates the exact
+completion cost of M as the original sum of insertion
+lengths. A four-entry step-one terminal on a complete
+tape can create arbitrarily many nonempty chains in one
+copy, so recurring M is not the affine E problem.
