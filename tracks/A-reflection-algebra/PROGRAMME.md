@@ -1692,3 +1692,11 @@ arguments. `FourTest ↔ HigherTest`. The next donor contains
 a child of the previous donor, which no frame of nesting
 level 0 or 1 represents. Levels are defined uniformly; the
 induction over them is not yet.
+
+[A-R783–787](notes/A-R787.md), fourth run of the wide lane:
+one request relation on operators, with handover between
+interpretations, whose accessibility goals are equivalent to
+clean width-six closure together with the four-row test for
+p_BO (`combined`). Across two pair returns a failure either
+descends to a smaller ranked source or leaves a six-entry
+exit with a six-entry supplier.

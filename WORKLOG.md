@@ -2589,3 +2589,8 @@ positive answers conditional on family 382, upstream review
 exporter were not touched. Those changes are in the palace2 working
 tree and are not committed. Report: `lanes/claudep/T2-import/REPORT.md`.
 Total for six claudep sessions: $23.15.
+
+## 2026-12-12 · Lane I1-wide, run 4 filed · A-R783–787
+
+Astra 6.3 (high). Filed from the report as
+[A-R787](tracks/A-reflection-algebra/notes/A-R787.md); not rebuilt.
