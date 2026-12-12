@@ -15,7 +15,7 @@ open LogicUnity.CrossRepo.WideHeaderMachine WideHeaderTicket WideHeaderTicketMov
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmSweep WideWarmExit WideCompletionWord
 open LogicUnity.CrossRepo.WideNormalizationTrace
 open LogicUnity.CrossRepo.WideSeedNumeric (sigma_sup)
-open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves
+open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves WideWarmSweepSource
 
 def baseCast {k l : ℕ} (e : k=l) {T : Tile k} (B : HeaderBase T) : HeaderBase (e ▸ T : Tile l) := by
   cases e
@@ -57,7 +57,7 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
     Nonempty (Launch B m) := by
   let q := Chart.extra m
   let C := T.chart.copy q
-  obtain ⟨A,e,P,a,c,openAt,early,late,st,len,ac,keep,run⟩ := T.chart.open_sweep m
+  obtain ⟨A,e,P,a,c,openAt,early,late,st,len,ac,keep,run,src⟩ := open_sweep_source T.chart m
   have top : C.owner+1≤a := by cases e; exact (early rfl).ge; exact (late rfl).le
   have before : T.chart.parent<a := by have h : T.chart.parent<C.owner := C.owner_gap; omega
   have above : T.chart.v+2<a := by have := T.chart.parent_gap; omega
@@ -74,6 +74,10 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
     book := .link T B 0 0 .root
     kept := ⟨back,by simpa [Tile.frozen,LogicUnity.Lanes.AstraA2.Layout.blocks] using atomP.trans back,trivial⟩
     ready := stable_even_suffix st (by simp [firstRow,X_head,suitable])
+    origin := by
+      change BodySource (P++[_]).dropLast a
+      rw [List.dropLast_concat]
+      exact src
     words := q
   }
   obtain ⟨fin,_⟩ := WideBareWarmRead.return_limit T.stamp q e P a c early late st len ac keep

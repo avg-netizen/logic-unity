@@ -1425,3 +1425,8 @@ reduces the seed exactly to the reachable bare-body ranks.
 recall staircase relative to the reachable bare prefix
 of the incoming empty carrier, using one ordered stem
 forest budget for unary copies and every positive opening.
+
+[A-R545–547](notes/A-R547.md) retains the exact warm-sweep
+source throughout the ticket grammar and the native carrier
+descent. Only bare bodies from the two actual return forms
+remain in the seed rank criterion.

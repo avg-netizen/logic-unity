@@ -73,6 +73,7 @@ structure Active (r : ℕ) (root : Tag) where
   book : Book r root (baseTag base)
   kept : book.kept base.beforeCompanion
   ready : Stable base.beforeCompanion
+  origin : WideWarmSweepSource.BodySource base.beforeCompanion.dropLast tile.chart.u
   words : ℕ
 
 def Active.pattern {r : ℕ} {root : Tag} (X : Active r root) : Pat := X.tile.pattern X.words
@@ -89,6 +90,7 @@ structure CallData {r : ℕ} {root tag : Tag} (D : Book r root tag) where
   first : FirstHistory prefixRows a c d
   kept : D.kept prefixRows
   prior : tag.v+2<a
+  origin : WideWarmSweepSource.BodySource prefixRows.dropLast a
 
 structure Calling (r : ℕ) (root : Tag) where
   tag : Tag
@@ -122,6 +124,7 @@ def Active.caller {r : ℕ} {root : Tag} (X : Active r root) : Calling r root wh
       have hi := X.base.head_gap
       change X.base.t+2<X.tile.chart.u
       omega
+    origin := X.origin
   }
 
 theorem Active.zero_call {r : ℕ} {root : Tag} (X : Active r root) (h : X.words=0)

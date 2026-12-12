@@ -24,9 +24,10 @@ open LogicUnity.CrossRepo.WideNativeCompanionExit (launch WarmCalls launch_leaf_
 open LogicUnity.CrossRepo.WideFirstXDrain WideNormalizationTrace
 open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves
 
-theorem leaf_replays_with_stem {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
+theorem leaf_replays_with_source {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
     (adj : C.port=C.v+1) (j : WarmCalls (header W adj)) :
-    ∃ N : Carrier (2*r+1),N.port=N.v+1 ∧ N.word=z ∧ StemExtends C N ∧ ∃ k,Replay k j.2.1 N.pattern := by
+    ∃ N : Carrier (2*r+1),N.port=N.v+1 ∧ N.word=z ∧ StemExtends C N ∧
+      WideWarmSweepSource.BodySource N.before.dropLast N.u ∧ ∃ k,Replay k j.2.1 N.pattern := by
   obtain ⟨D,shape,keep⟩ := launch_leaf_kept (header W adj) j.1 j.2
   change W.chart.older<+:D.prefixRows at keep
   have later : C.u<D.a := by
@@ -41,7 +42,13 @@ theorem leaf_replays_with_stem {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W
   have prior : C.before<+:D.prefixRows := (retained C z).trans
     (W.earlier.trans ((List.prefix_append ..).trans keep))
   let N := rebased C z D.first D.addr D.stable (W.chart.base_in_older.trans keep) later
-  exact ⟨N,rfl,rfl,⟨prior,rfl,rfl,rfl⟩,_,step⟩
+  exact ⟨N,rfl,rfl,⟨prior,rfl,rfl,rfl⟩,D.origin,_,step⟩
+
+theorem leaf_replays_with_stem {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
+    (adj : C.port=C.v+1) (j : WarmCalls (header W adj)) :
+    ∃ N : Carrier (2*r+1),N.port=N.v+1 ∧ N.word=z ∧ StemExtends C N ∧ ∃ k,Replay k j.2.1 N.pattern := by
+  obtain ⟨N,a,w,stem,src,k,run⟩ := leaf_replays_with_source W adj j
+  exact ⟨N,a,w,stem,k,run⟩
 
 theorem leaf_replays {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
     (adj : C.port=C.v+1) (j : WarmCalls (header W adj)) :

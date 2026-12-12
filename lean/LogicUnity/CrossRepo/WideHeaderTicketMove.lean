@@ -12,7 +12,7 @@ open LogicUnity.CrossRepo.WideHeaderTileView WideHeaderRoom WideHeaderRequest Wi
 open LogicUnity.CrossRepo.WideHeaderTicket WideHeaderRecall WideWarmSweep WideNormalizationTrace
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmExit WideCompletionWord
 open LogicUnity.CrossRepo.WideFirstHistory
-open LogicUnity.CrossRepo.WideHeaderStackBudget
+open LogicUnity.CrossRepo.WideHeaderStackBudget WideWarmSweepSource
 
 def spawn {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
     (L : Landing X.tile q m) : Active r root where
@@ -31,6 +31,10 @@ def spawn {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
       exact (List.prefix_append ..).trans (List.prefix_append ..)
     exact ⟨old,fr,X.book.extend X.kept (base.trans old)⟩
   ready := stable_even_suffix L.ready (by simp [firstRow,X_head,suitable])
+  origin := by
+    change BodySource (L.prefixRows++[_]).dropLast L.a
+    rw [List.dropLast_concat]
+    exact L.origin
   words := q
 
 theorem spawn_keep {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
@@ -87,6 +91,7 @@ def pop {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q : ℕ}
     addr := F.addr
     order := F.order
     first := F.first
+    origin := F.origin
     kept := F.kept.2.2
     prior := by
       have h := B.old_cut
@@ -131,7 +136,7 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
   have copy : Replay 1 (packed F).pattern (U.frozen (q+1) (t+1)) :=
     read_in_room B (room F) (q+1) (t+1) F.kept.2.1
   rw [recall_last] at copy
-  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,sweep⟩ := C.sweep
+  obtain ⟨e,P,a,c,early,late,st,len,ac,keep,sweep,src⟩ := sweep_source C
   have old := retained_older V.chart q keep
   have top : C.owner+1≤a := by cases e; exact (early rfl).ge; exact (late rfl).le
   have vp : V.chart.parent<C.owner := C.owner_gap
@@ -153,6 +158,10 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
     book := .link U B' q t rest
     kept := ⟨ord,fr,rest.extend F.kept.2.2 (callerKeep.trans ord)⟩
     ready := stable_even_suffix st (by simp [firstRow,X_head,suitable])
+    origin := by
+      change BodySource (P++[_]).dropLast a
+      rw [List.dropLast_concat]
+      exact src
     words := q
   }
   obtain ⟨fin,_⟩ := return_limit V.stamp q e P a c early late st len ac keep

@@ -71,10 +71,11 @@ theorem source_lead_trace {P Q : Pat} {C : Chart P} {N : Native C.source C.u C.v
     [rootRow C.anchor C.site (cold C N i.1 i.2.1 i.2.2).owner]++D,addr,?_⟩
   simpa only [List.append_assoc] using e
 
-theorem leaf_has_ancestry {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent}
+theorem leaf_has_ancestry_source {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent}
     {i : Args} (R : Returned C N i) (m : ℕ)
     (l : Leaves (grammar (N.index/2) (baseTag (actualBase R))) (launch (actualBase R) m).state) :
     ∃ K : Carrier N.index,K.port=K.v+1 ∧ LeadTrace K.before K.s K.t K.p C.depth ∧
+      WideWarmSweepSource.BodySource K.before.dropLast K.u ∧
       ∃ k,Replay k l.1 K.pattern := by
   obtain ⟨D,eq,kept⟩ := retained_native R m l
   obtain ⟨S⟩ := source_exists C N i R kept
@@ -92,7 +93,15 @@ theorem leaf_has_ancestry {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C
     exact congrArg (fun x : Tag=>D.prefixRows++[hook x.u x.v x.stop D.a D.c]) (actualBase_tag R)
   rw [←carrier_pattern S D.addr D.stable baseQ D.first late] at h
   rw [eq,shape]
-  exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),_,h.1⟩
+  exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),D.origin,_,h.1⟩
+
+theorem leaf_has_ancestry {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent}
+    {i : Args} (R : Returned C N i) (m : ℕ)
+    (l : Leaves (grammar (N.index/2) (baseTag (actualBase R))) (launch (actualBase R) m).state) :
+    ∃ K : Carrier N.index,K.port=K.v+1 ∧ LeadTrace K.before K.s K.t K.p C.depth ∧
+      ∃ k,Replay k l.1 K.pattern := by
+  obtain ⟨K,adj,trace,src,k,run⟩ := leaf_has_ancestry_source R m l
+  exact ⟨K,adj,trace,k,run⟩
 
 end LogicUnity.CrossRepo.WideNativeLeadOrigin
 
