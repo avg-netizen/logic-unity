@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.RawStratifiedBudget
+
+#print axioms LogicUnity.CrossRepo.RawStratifiedBudget.Stratification.budget_lt_next
+#print axioms LogicUnity.CrossRepo.RawStratifiedBudget.Stratification.descends
+#print axioms LogicUnity.CrossRepo.RawStratifiedBudget.Stratification.budget_below
+#print axioms LogicUnity.CrossRepo.RawStratifiedBudget.Stratification.rank_strict

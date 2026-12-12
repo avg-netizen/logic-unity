@@ -1221,3 +1221,13 @@ certified last one-X archive at every positive drain.
 singleton run on every actual bare exit, ending in
 its originating one-X archive. [A-R367](notes/A-R367.md)
 transports that full run through a head read.
+
+[A-R368](notes/A-R368.md) peels all earlier warm
+copies with no rank gain. [A-R369](notes/A-R369.md)
+reawakens their final collar and reduces the wide
+seed's exact rank to a supremum over literal cold
+singletons at earlier certified cuts.
+
+[A-R370](notes/A-R370.md) strengthens the general
+conditional I-1 majorant from below lambda squared
+to strictly below the same common lambda.
