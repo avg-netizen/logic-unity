@@ -740,3 +740,13 @@ arbitrary finite ordered mixtures of fixed normal measures have
 replaces the single-measure canonization, and pair witnesses
 patch into one tuple. It neither settles unrestricted top
 arity nor computes a literal Qi rank.
+
+[A-R279](notes/A-R279.md) extends the intrinsic theorem to
+arbitrarily dependent **finite** normal-measure trees on κ.
+The next measure can depend jointly on all previous generators.
+Simultaneous canonization and two-point filling give
+2-generation for all finite-dimensional pushforwards. In the
+R10C top-arity problem this eliminates counterexamples from
+well-founded internal normal iterations on the successive images
+of κ, even at transfinite length: every finite seed tuple localizes
+to a finite iteration. The unrestricted ZFC question remains open.
