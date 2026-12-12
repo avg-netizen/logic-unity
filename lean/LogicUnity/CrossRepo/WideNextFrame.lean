@@ -72,7 +72,7 @@ abbrev Frozen (r : ℕ) := (lastSelected r (InitialSite r)).next.preRows
 
 structure CallerShape (F : WideSiblingDrain.Frame 0) (k : ℕ) : Prop where
   shape : ∃ P : Pat, ∃ u v p₁ p₂ : ℕ,
-    3<u ∧ u<v ∧ 3<p₁ ∧ p₁<p₂ ∧ P.length+1=v ∧ Stable P ∧
+    3<u ∧ u<v ∧ 3<p₁ ∧ p₁<p₂ ∧ p₂<u ∧ P.length+1=v ∧ Stable P ∧
     F.older=P++evenRows [3,p₁,p₂] u v ∧ F.owner=v+4 ∧
     F.window=caller 3 p₁ p₂ u v F.owner k
 
@@ -150,8 +150,14 @@ theorem frame_from_advance (r : ℕ) (h : Ready (Frozen r) (InitialSite r))
     simp only [List.length_nil,Nat.add_zero]
     have h := J.start_at
     omega
+  have sep : C.middleSeam<J.anchor := by
+    have h := C.next.parent_before.trans C.next.seam_before
+    change C.middleSeam<C.next.start at h
+    cases even
+    · rw [hA.1 rfl]; exact h
+    · exact h.trans (hA.2 rfl)
   refine ⟨⟨J.preRows,J.anchor,J.start,C.start,C.middleSeam,strong,J.before,
-    prior,before,J.start_at,J.stable,?_,beforeLen,rfl⟩⟩
+    prior,before,sep,J.start_at,J.stable,?_,beforeLen,rfl⟩⟩
   simp [F,U,currentRows,selectedSpine,empty,parent]
 
 theorem nextLimit_frame (m : ℕ) :

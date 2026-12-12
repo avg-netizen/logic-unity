@@ -174,7 +174,7 @@ theorem drained_seed_shape (m l : ℕ) (x : Choices (2^(l+1))) :
   let G := F.withCount (2^(l+1))
   let T := drain (2^(l+1)) G x
   have data : CallerShape F (2^(m+1)-2) := (Classical.choose_spec (nextLimit_frame m)).2.2.2
-  obtain ⟨P,u,v,p₁,p₂,ulo,uv,po,pp,pl,stable,rows,own,win⟩ := data.shape
+  obtain ⟨P,u,v,p₁,p₂,ulo,uv,po,pp,_,pl,stable,rows,own,win⟩ := data.shape
   have pref : F.older<+:T.older := drain_prefix _ G x
   obtain ⟨D,e⟩ := pref
   have le : F.owner≤T.owner := drain_owner_le _ G x

@@ -954,3 +954,8 @@ as the actual row that its next E will copy.
 mixed exit. An exact M turns its final translated X into a native
 node over the older owner; the other translated copies stay in
 the prefix. The rank obligation is now at these explicit limits.
+
+[A-R314](notes/A-R314.md) checks one translated backward cycle:
+two raw M moves at the archived even slice, then one forced
+deletion exposing the earlier request. The proof distinguishes
+the nonzero translated head from the original native head.

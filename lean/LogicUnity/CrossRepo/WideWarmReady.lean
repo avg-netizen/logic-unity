@@ -148,7 +148,7 @@ theorem actual_drained_ready (m l : ℕ) (x : Choices (2^(l+1))) :
   let G := F.withCount (2^(l+1))
   let T := drain (2^(l+1)) G x
   have info : CallerShape F (2^(m+1)-2) := (Classical.choose_spec (nextLimit_frame m)).2.2.2
-  obtain ⟨P,u,v,p₁,p₂,ulo,uv,po,pp,pl,st,rows,own,win⟩ := info.shape
+  obtain ⟨P,u,v,p₁,p₂,ulo,uv,po,pp,_,pl,st,rows,own,win⟩ := info.shape
   have ownF : v+3<F.owner := by omega
   have ownT : v+3<T.owner := ownF.trans_le (drain_owner_le _ G x)
   have startR : Ready v F.older := rows.symm ▸ initial_ready pl st
