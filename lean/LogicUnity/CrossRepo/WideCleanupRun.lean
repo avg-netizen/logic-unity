@@ -177,18 +177,20 @@ theorem advance_length {F : Pat} {k : ℕ} (C : Site (k+1)) (h : Ready F C)
     entry,current]
   omega
 
-theorem sweep_exact {F : Pat} :
-    ∀ (r : ℕ) (C : Site (2*r+1)) (_h : Ready F C) (even : Bool) (J : Frame F),
+theorem sweep_detailed {F : Pat} :
+    ∀ (r : ℕ) (C : Site (2*r+1)) (h : Ready F C) (even : Bool) (J : Frame F),
       AnchorOK (lastSelected r C) even J.anchor →
       ∃ K : Frame F, F.length+1<K.anchor ∧
         Replay (3*r+2) (entry (lastSelected r C) even J) (exit C K) ∧
         (exit C K).length+r=(entry (lastSelected r C) even J).length+
-          (r+1)*(2*C.spine.length+7*r+7)
+          (r+1)*(2*C.spine.length+7*r+7) ∧
+        ∃ (e : Bool) (J' : Frame F) (hA : AnchorOK C e J'.anchor), K=advance C h e J' hA
   | 0,C,h,even,J,anchor => by
     exact ⟨advance C h even J anchor,advance_later C h even J anchor,
-      advance_replay C h even J anchor,by simpa [lastSelected,Nat.add_assoc] using advance_length C h even J anchor⟩
+      advance_replay C h even J anchor,by simpa [lastSelected,Nat.add_assoc] using advance_length C h even J anchor,
+      ⟨even,J,anchor,rfl⟩⟩
   | r+1,C,h,even,J,anchor => by
-    obtain ⟨K,Klate,first,count⟩ := sweep_exact r C.next.next h.next.next even J anchor
+    obtain ⟨K,Klate,first,count,_⟩ := sweep_detailed r C.next.next h.next.next even J anchor
     have inside := stop_bound h.next.odd
     rw [odd_stop] at inside
     have pop : Replay 1 (exit C.next.next K) (entry C true K) :=
@@ -200,7 +202,7 @@ theorem sweep_exact {F : Pat} :
       rw [even_stop] at eh
       exact eh.trans_lt Klate
     have last := advance_replay C h true K good
-    refine ⟨advance C h true K good,advance_later C h true K good,?_,?_⟩
+    refine ⟨advance C h true K good,advance_later C h true K good,?_,?_,⟨true,K,good,rfl⟩⟩
     · have out := (first.append pop).append last
       rw [show 3*(r+1)+2=3*r+2+1+2 by omega]
       exact out
@@ -214,6 +216,15 @@ theorem sweep_exact {F : Pat} :
         (entry (lastSelected r C.next.next) even J).length+((r+1)+1)*(2*C.spine.length+7*(r+1)+7)
       ring_nf at lenLast count ⊢
       omega
+
+theorem sweep_exact {F : Pat} (r : ℕ) (C : Site (2*r+1)) (h : Ready F C)
+    (even : Bool) (J : Frame F) (anchor : AnchorOK (lastSelected r C) even J.anchor) :
+    ∃ K : Frame F, F.length+1<K.anchor ∧
+      Replay (3*r+2) (entry (lastSelected r C) even J) (exit C K) ∧
+      (exit C K).length+r=(entry (lastSelected r C) even J).length+
+        (r+1)*(2*C.spine.length+7*r+7) := by
+  obtain ⟨K,late,run,len,_⟩ := sweep_detailed r C h even J anchor
+  exact ⟨K,late,run,len⟩
 
 theorem sweep {F : Pat} (r : ℕ) (C : Site (2*r+1)) (h : Ready F C)
     (even : Bool) (J : Frame F) (anchor : AnchorOK (lastSelected r C) even J.anchor) :
@@ -230,9 +241,14 @@ theorem lastSelected_next : ∀ (r : ℕ) (C : Site (2*r+1)),
 private theorem last_odd_request (w : List ℕ) (a c : ℕ) :
     oddRow w a c=tallRequest w a c 0 := by simp [oddRow,tallRequest,tall,step]
 
-theorem normalize_even_width_exact (r : ℕ) :
-    ∃ Z, Replay (7*r+8) (header++repeatWord (2*r+2)) Z ∧ case Z=.limit ∧
-      Z.length=27*(r+1)*(r+1)+7*(r+1)+6 := by
+theorem normalize_even_width_caller (r : ℕ) :
+    let C := firstSite (2*r+1)
+    let F := (lastSelected r C).next.preRows
+    ∃ (h : Ready F C) (e : Bool) (J : Frame F) (hA : AnchorOK C e J.anchor),
+      let K := advance C h e J hA
+      let Z := WideLimitPair.paired K.preRows K.anchor K.start
+      Replay (7*r+8) (header++repeatWord (2*r+2)) Z ∧ case Z=.limit ∧
+        Z.length=27*(r+1)*(r+1)+7*(r+1)+6 := by
   let k := 2*r+1
   let C := firstSite k
   let D := lastSelected r C
@@ -267,7 +283,7 @@ theorem normalize_even_width_exact (r : ℕ) :
     rw [w,ribbon,last_odd_request]
     simp [entry,current,currentRows,parityPad,J,List.append_assoc]
   have first' : Replay (2*k+2) (header++repeatWord (k+1)) (entry D false J) := H ▸ first
-  obtain ⟨K,_,rest,count⟩ := sweep_exact r C ready false J anchor
+  obtain ⟨K,_,rest,count,e,J',good,eK⟩ := sweep_detailed r C ready false J anchor
   have rootBase : base<+:C.preRows := by
     change base<+:header++body k++promoted (7+3*k)
     have h : base<+:header := ((List.prefix_append ..).trans (List.prefix_append ..))
@@ -280,7 +296,9 @@ theorem normalize_even_width_exact (r : ℕ) :
     exact rootBase.trans (List.prefix_append ..)
   have short := short_end C K.preRows K.anchor K.start (by rfl) (by rfl)
     K.start_at K.anchor_large K.before (fbase.trans K.retained) K.stable
-  refine ⟨_,?_,short.2,?_⟩
+  refine ⟨ready,e,J',good,?_⟩
+  rw [←eK]
+  refine ⟨?_,short.2,?_⟩
   · have whole := (first'.append rest).append short.1
     rw [show 7*r+8=(2*k+2)+(3*r+2)+2 by dsimp [k]; omega]
     exact whole
@@ -295,6 +313,12 @@ theorem normalize_even_width_exact (r : ℕ) :
     rw [h1]
     ring_nf at count ⊢
     omega
+
+theorem normalize_even_width_exact (r : ℕ) :
+    ∃ Z, Replay (7*r+8) (header++repeatWord (2*r+2)) Z ∧ case Z=.limit ∧
+      Z.length=27*(r+1)*(r+1)+7*(r+1)+6 := by
+  obtain ⟨h,e,J,hA,run,lim,len⟩ := normalize_even_width_caller r
+  exact ⟨_,run,lim,len⟩
 
 theorem normalize_even_width (r : ℕ) :
     ∃ Z, Replay (7*r+8) (header++repeatWord (2*r+2)) Z ∧ case Z=.limit := by

@@ -918,3 +918,9 @@ Other return shapes remain to be analyzed.
 reduces the remaining ordinary sibling count by one while
 relocating the same older window. This reduces paired-limit
 rank existence to all drained mixed-window endpoints.
+
+[A-R307](notes/A-R307.md) instantiates the sibling-drain
+reduction on the executable next limits. Every drained
+endpoint is the literal translated Y ribbon with one older
+spine entry, n−2 moving words, and its earlier four-row
+window still present in the prefix.

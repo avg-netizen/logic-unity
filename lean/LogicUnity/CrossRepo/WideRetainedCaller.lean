@@ -34,7 +34,7 @@ theorem caller_length (p₀ p₁ p₂ u v a k : ℕ) :
     (caller p₀ p₁ p₂ u v a k).length=3*(k+2) := by
   simp [caller,archived_length]
 
-private theorem archived_entries {p₀ p₁ p₂ : ℕ} (k : ℕ)
+theorem archived_entries {p₀ p₁ p₂ : ℕ} (k : ℕ)
     (lo : 2<p₀) (lt₀ : p₀<p₁) (lt₁ : p₁<p₂) :
     ∀ r∈archived p₀ p₁ p₂ k, ∀ x∈r.1,
       x=0 ∨ x=1 ∨ x=2 ∨ x=p₀ ∨ x=p₁ ∨ (p₂≤x ∧ x≤p₂+3*(k+2)) := by
