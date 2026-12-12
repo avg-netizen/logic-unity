@@ -19,6 +19,7 @@ open LogicUnity.CrossRepo.WideHeaderMachine
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves RawRankBound
 open LogicUnity.CrossRepo.WideNativeReachableHeads (warm_leaf_reaches drain_reaches)
+open LogicUnity.CrossRepo.WideEarlyBodyOrigin
 open LogicUnity.CrossRepo.WideWarmSweepSource WideNativeSourceReach
 open LogicUnity.CrossRepo.WideStemForest WideStemCarrierPrint WideOuterHeadBody WideOuterHeadRank
 open LogicUnity.CrossRepo.WideNativeRecallStair WideActualBareSeed
@@ -36,7 +37,7 @@ theorem x_drain_bound {u v : ℕ} {β : Ordinal.{0}} :
 theorem warm_bound_from_source {β : Ordinal.{0}} {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
     (adj : C.port=C.v+1)
     (rank : ∀ N : Carrier (2*r+1),N.port=N.v+1→N.word=z→StemExtends C N→
-      BodySource N.before.dropLast N.u→Reaches W.chart.pattern N.pattern→Bounded β N.pattern) :
+      IndexedSource r N.before.dropLast N.u→Reaches W.chart.pattern N.pattern→Bounded β N.pattern) :
     Bounded β W.chart.pattern := by
   have all (j : WarmCalls (header W adj)) : Bounded β j.2.1 := by
     obtain ⟨N,a,w,stem,src,k,run⟩ := leaf_replays_with_source W adj j
@@ -46,7 +47,7 @@ theorem warm_bound_from_source {β : Ordinal.{0}} {r : ℕ} {C : Carrier (2*r+1)
 
 abbrev Previous (β : Ordinal.{0}) {r : ℕ} (C : Carrier (2*r+1)) : Prop :=
   ∀ N : Carrier (2*r+1),N.port=N.v+1→StemExtends C N→Replaces N.word C.word→
-    BodySource N.before.dropLast N.u→Reaches C.pattern N.pattern→Bounded β N.pattern
+    IndexedSource r N.before.dropLast N.u→Reaches C.pattern N.pattern→Bounded β N.pattern
 
 theorem zero_bound_from_source {β : Ordinal.{0}} {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1)
     (z : List ℕ) (eq : C.word=z++[0]) (go : Previous β C) : Bounded β C.pattern := by
@@ -110,13 +111,13 @@ theorem nonempty_bound_from_source {β : Ordinal.{0}} {r : ℕ} (C : Carrier (2*
 def SourceBareBounds (β : Ordinal.{0}) : Prop :=
   ∀ i : AllNativeCompanions,∀ r h (C : Carrier (2*r+1)),
     C.port=C.v+1→C.word=[]→LeadTrace C.before C.s C.t C.p h→
-    BodySource C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→
+    IndexedSource r C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→
     ∀ B : Body h C.depth,Printed B C→B.prefix=C.before.dropLast→B.H.a=C.u→
       ∀ D : Body h C.depth,B.reads D→Reaches C.pattern D.prefix→Bounded β D.prefix
 
 theorem carrier_bound_from_source {i : AllNativeCompanions} {β : Ordinal.{0}} {r h : ℕ} (all : SourceBareBounds β) :
     ∀ C : Carrier (2*r+1),C.port=C.v+1→LeadTrace C.before C.s C.t C.p h→
-      BodySource C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→Bounded β C.pattern := by
+      IndexedSource r C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→Bounded β C.pattern := by
   apply induction_on_word (fun C : Carrier (2*r+1)=>C.word)
   intro C ih adj trace src path
   by_cases blank : C.word=[]
@@ -139,11 +140,11 @@ theorem carrier_bound_from_source {i : AllNativeCompanions} {β : Ordinal.{0}} {
 
 private theorem odd_bound_from_source {i : AllNativeCompanions} {β : Ordinal.{0}} {n h : ℕ} (all : SourceBareBounds β)
     (C : Carrier n) (odd : ∃ r,n=2*r+1) (adj : C.port=C.v+1)
-    (trace : LeadTrace C.before C.s C.t C.p h) (src : BodySource C.before.dropLast C.u)
+    (trace : LeadTrace C.before C.s C.t C.p h) (src : IndexedSource (n/2) C.before.dropLast C.u)
     (path : Reaches i.2.2.1 C.pattern) : Bounded β C.pattern := by
   obtain ⟨r,eq⟩ := odd
   subst n
-  exact carrier_bound_from_source all C adj trace src path
+  exact carrier_bound_from_source all C adj trace (by simpa only [show (2*r+1)/2=r by omega] using src) path
 
 theorem seed_bound {β : Ordinal.{0}} (all : SourceBareBounds β) : Bounded β WideCompletionWord.seed := by
   have companion (i : AllNativeCompanions) : Bounded β i.2.2.1 := by

@@ -19,6 +19,7 @@ open LogicUnity.CrossRepo.WideHeaderMachine
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves
 open LogicUnity.CrossRepo.WideNativeReachableHeads (warm_leaf_reaches drain_reaches)
+open LogicUnity.CrossRepo.WideEarlyBodyOrigin
 open LogicUnity.CrossRepo.WideWarmSweepSource
 open LogicUnity.CrossRepo.WideStemForest WideStemCarrierPrint WideOuterHeadBody WideOuterHeadRank
 open LogicUnity.CrossRepo.WideNativeRecallStair WideActualBareSeed
@@ -26,7 +27,7 @@ open LogicUnity.CrossRepo.WideNativeRecallStair WideActualBareSeed
 theorem warm_ranked_from_source {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
     (adj : C.port=C.v+1)
     (rank : ∀ N : Carrier (2*r+1),N.port=N.v+1→N.word=z→StemExtends C N→
-      BodySource N.before.dropLast N.u→Reaches W.chart.pattern N.pattern→Ranked N.pattern) :
+      IndexedSource r N.before.dropLast N.u→Reaches W.chart.pattern N.pattern→Ranked N.pattern) :
     Ranked W.chart.pattern := by
   have all (j : WarmCalls (header W adj)) : Ranked j.2.1 := by
     obtain ⟨N,a,w,stem,src,k,run⟩ := leaf_replays_with_source W adj j
@@ -35,7 +36,7 @@ theorem warm_ranked_from_source {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (
 
 abbrev Previous {r : ℕ} (C : Carrier (2*r+1)) : Prop :=
   ∀ N : Carrier (2*r+1),N.port=N.v+1→StemExtends C N→Replaces N.word C.word→
-    BodySource N.before.dropLast N.u→Reaches C.pattern N.pattern→Ranked N.pattern
+    IndexedSource r N.before.dropLast N.u→Reaches C.pattern N.pattern→Ranked N.pattern
 
 theorem zero_from_source {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1)
     (z : List ℕ) (eq : C.word=z++[0]) (go : Previous C) : Ranked C.pattern := by
@@ -99,12 +100,12 @@ theorem nonempty_from_source {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1
 def SourceBareTargets : Prop :=
   ∀ i : AllNativeCompanions,∀ r h (C : Carrier (2*r+1)),
     C.port=C.v+1→C.word=[]→LeadTrace C.before C.s C.t C.p h→
-    BodySource C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→
+    IndexedSource r C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→
     ∀ B : Body h C.depth,Printed B C→B.prefix=C.before.dropLast→B.H.a=C.u→BarePrefixes B C.pattern
 
 theorem carrier_from_source {i : AllNativeCompanions} {r h : ℕ} (all : SourceBareTargets) :
     ∀ C : Carrier (2*r+1),C.port=C.v+1→LeadTrace C.before C.s C.t C.p h→
-      BodySource C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→Ranked C.pattern := by
+      IndexedSource r C.before.dropLast C.u→Reaches i.2.2.1 C.pattern→Ranked C.pattern := by
   apply induction_on_word (fun C : Carrier (2*r+1)=>C.word)
   intro C ih adj trace src path
   by_cases blank : C.word=[]
@@ -127,11 +128,11 @@ theorem carrier_from_source {i : AllNativeCompanions} {r h : ℕ} (all : SourceB
 
 private theorem odd_from_source {i : AllNativeCompanions} {n h : ℕ} (all : SourceBareTargets)
     (C : Carrier n) (odd : ∃ r,n=2*r+1) (adj : C.port=C.v+1)
-    (trace : LeadTrace C.before C.s C.t C.p h) (src : BodySource C.before.dropLast C.u)
+    (trace : LeadTrace C.before C.s C.t C.p h) (src : IndexedSource (n/2) C.before.dropLast C.u)
     (path : Reaches i.2.2.1 C.pattern) : Ranked C.pattern := by
   obtain ⟨r,eq⟩ := odd
   subst n
-  exact carrier_from_source all C adj trace src path
+  exact carrier_from_source all C adj trace (by simpa only [show (2*r+1)/2=r by omega] using src) path
 
 theorem seed_exact_warm_sources : Ranked WideCompletionWord.seed ↔ SourceBareTargets := by
   constructor

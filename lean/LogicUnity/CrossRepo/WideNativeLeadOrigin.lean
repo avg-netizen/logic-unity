@@ -75,7 +75,7 @@ theorem leaf_has_ancestry_source {P : Pat} {C : Chart P} {N : Native C.source C.
     {i : Args} (R : Returned C N i) (m : ℕ)
     (l : Leaves (grammar (N.index/2) (baseTag (actualBase R))) (launch (actualBase R) m).state) :
     ∃ K : Carrier N.index,K.port=K.v+1 ∧ LeadTrace K.before K.s K.t K.p C.depth ∧
-      WideWarmSweepSource.BodySource K.before.dropLast K.u ∧
+      WideEarlyBodyOrigin.IndexedSource (N.index/2) K.before.dropLast K.u ∧
       ∃ k,Replay k l.1 K.pattern := by
   obtain ⟨D,eq,kept⟩ := retained_native R m l
   obtain ⟨S⟩ := source_exists C N i R kept
@@ -93,7 +93,7 @@ theorem leaf_has_ancestry_source {P : Pat} {C : Chart P} {N : Native C.source C.
     exact congrArg (fun x : Tag=>D.prefixRows++[hook x.u x.v x.stop D.a D.c]) (actualBase_tag R)
   rw [←carrier_pattern S D.addr D.stable baseQ D.first late] at h
   rw [eq,shape]
-  exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),D.origin,_,h.1⟩
+  exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),⟨D.origin,D.early⟩,_,h.1⟩
 
 theorem leaf_has_ancestry {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent}
     {i : Args} (R : Returned C N i) (m : ℕ)

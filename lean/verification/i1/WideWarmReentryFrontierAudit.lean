@@ -1,0 +1,18 @@
+import LogicUnity.CrossRepo.WideWarmReentryFrontier
+
+open LogicUnity.CrossRepo
+#check WideHeadHeaderRead.head_reads_header
+#check WideEarlyBodyOrigin.linked_open
+#check WideFrozenBareResume.zero_frozen
+#check WideFrozenBareResume.resume
+#check WideEarlyBareRead.copied_early_reader
+#check WideWarmReentryFrontier.zero_reader
+#check WideWarmReentryFrontier.Frontier.replay
+#check WideWarmReentryFrontier.Frontier.path_from_seed
+#check WideWarmReentryFrontier.seed_rank_iff_reentry_sup
+#print axioms WideHeadHeaderRead.head_reads_header
+#print axioms WideFrozenBareResume.resume
+#print axioms WideEarlyBareRead.copied_early_reader
+#print axioms WideWarmReentryFrontier.zero_reader
+#print axioms WideWarmReentryFrontier.Frontier.path_from_seed
+#print axioms WideWarmReentryFrontier.seed_rank_iff_reentry_sup

@@ -1,5 +1,5 @@
 import LogicUnity.CrossRepo.WideHeaderCountdown
-import LogicUnity.CrossRepo.WideWarmSweepSource
+import LogicUnity.CrossRepo.WideEarlyBodyOrigin
 
 /-! A positive tile contraction records which frozen copies a
 terminal header will read. At the last block, the terminal
@@ -11,7 +11,7 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareWarmTile WideBareWarmTileReturn WideBareWarmRead WideBareWarmFan
 open LogicUnity.CrossRepo.WideHeaderTileView WideHeaderCountdown WideWarmSweep WideNormalizationTrace
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
-open LogicUnity.CrossRepo.WideWarmSweepSource
+open LogicUnity.CrossRepo.WideWarmSweepSource WideEarlyBodyOrigin
 
 def previous {r : ℕ} (T : Tile (2*r)) (q m : ℕ) : Tile (2*r) :=
   T.atCopy (q+1) (Chart.extra m)
@@ -30,6 +30,7 @@ structure Landing {r : ℕ} (T : Tile (2*r)) (q m : ℕ) where
   high : (previous T q m).chart.v+2<a
   before : (previous T q m).chart.parent<a
   origin : BodySource prefixRows a
+  early : ∀ B : HeaderBase T,r=0→EarlySource prefixRows a
   replay : Replay (7*r+1+((previous T q m).stamp.d+3))
     ((live T q m).older++(live T q m).window)
     ((returned (previous T q m) prefixRows a c ready addr increasing earlier high).pattern q)
@@ -43,7 +44,7 @@ def Landing.base {r q m : ℕ} {T : Tile (2*r)} (L : Landing T q m) : HeaderBase
 theorem landing_exists {r : ℕ} (T : Tile (2*r)) (q m : ℕ) : Nonempty (Landing T q m) := by
   let R := previous T q m
   let C := live T q m
-  obtain ⟨e,P,a,c,early,late,ready,len,ac,keep,run,src⟩ := sweep_source C
+  obtain ⟨e,P,a,c,early,late,ready,len,ac,keep,run,src,zero⟩ := linked_sweep C
   have ea : C.owner+1≤a := by cases e; exact (early rfl).ge; exact (late rfl).le
   have before : R.chart.parent<a := by
     have pg : R.chart.parent<C.owner := C.owner_gap
@@ -51,7 +52,11 @@ theorem landing_exists {r : ℕ} (T : Tile (2*r)) (q m : ℕ) : Nonempty (Landin
   have high : R.chart.v+2<a := by have := R.chart.parent_gap; omega
   have old := retained_older R.chart q keep
   obtain ⟨fin,_⟩ := return_limit R.stamp q e P a c early late ready len ac keep
-  refine ⟨⟨P,a,c,ready,len,ac,old,high,before,src,?_⟩⟩
+  have earlyBody (B : HeaderBase T) (h : r=0) : EarlySource P a := by
+    have info := zero h
+    subst r
+    exact .archived T B (q+1) (Chart.extra m) q info.1 info.2
+  refine ⟨⟨P,a,c,ready,len,ac,old,high,before,src,earlyBody,?_⟩⟩
   rw [returned_pattern]
   exact run.append fin
 

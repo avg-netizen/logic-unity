@@ -1439,3 +1439,8 @@ a literal translated Y/Z site with an exact finite replay.
 [A-R554–558](notes/A-R558.md) transports both warm forms
 to every allowed bare copy and moves the numerical rank
 criterion to their actual zero-word and bottom endpoints.
+
+[A-R559–563](notes/A-R563.md) follows the early bare cut into
+its original frozen header, carrying the producer through all
+actual copies. The new exact rank frontier uses the earlier
+companion or the active recall, not the bare cut.

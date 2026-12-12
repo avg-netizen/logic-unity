@@ -41,7 +41,7 @@ theorem leadX_shift {k : ℕ} (S : HeadSite k) (e : ℕ) (top : S.spine.getLastD
 
 theorem early_copied {h d : ℕ} {B D : Body h d} (S : HeadSite 0)
     (e : B.prefix=S.cut) (a : B.H.a=S.start) (move : B.reads D) :
-    ∃ T : HeadSite 0,D.prefix=T.cut ∧ T.u=S.u ∧ T.v=S.v ∧ T.parent=S.parent ∧ T.spine=S.spine := by
+    ∃ T : HeadSite 0,D.prefix=T.cut ∧ T.u=S.u ∧ T.v=S.v ∧ T.parent=S.parent ∧ T.spine=S.spine ∧ S.preRows<+:T.preRows := by
   rw [cut_tail] at e
   obtain ⟨p,w⟩ := split_body B e (S.start_at.trans a.symm)
   obtain ⟨δ,n,shape,keep⟩ := move
@@ -60,7 +60,7 @@ theorem early_copied {h d : ℕ} {B D : Body h d} (S : HeadSite 0)
   have retain := linked_predecessor oldKept ps fit
   let T := remade S D.pre S.seam (S.start+δ) stable q S.parent_before
     (S.seam_before.trans_le (Nat.le_add_right ..)) retain
-  refine ⟨T,?_,rfl,rfl,rfl,rfl⟩
+  refine ⟨T,?_,rfl,rfl,rfl,rfl,oldKept⟩
   have seep : T.seam=sh S.start δ S.seam := (if_pos S.seam_before).symm
   have map := tail_shift S (cut:=S.start) (S.parent_before.trans S.seam_before) le_rfl (T:=T)
     rfl rfl rfl rfl seep rfl
@@ -146,7 +146,7 @@ theorem copy_source {h d : ℕ} {B D : Body h d} (src : BodySource B.prefix B.H.
     CopiedSource D.prefix := by
   cases src with
   | early S e a =>
-    obtain ⟨T,shape,_,_,_,_⟩ := early_copied S e a move
+    obtain ⟨T,shape,_,_,_,_,_⟩ := early_copied S e a move
     exact .early T shape
   | late S ready e J ok eq a =>
     obtain ⟨T,shape,ordered,above⟩ := late_copied S e J ready ok eq a move

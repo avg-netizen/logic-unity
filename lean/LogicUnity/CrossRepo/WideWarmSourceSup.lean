@@ -6,6 +6,7 @@ for the auxiliary recall budget appears in this formula. -/
 namespace LogicUnity.CrossRepo.WideWarmSourceSup
 
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.CrossRepo.WideEarlyBodyOrigin
 open LogicUnity.CrossRepo.WideNativeSourceReach WideWarmSourceBound WideWarmSweepSource
 open LogicUnity.CrossRepo.WideNativeArchiveCarrier WideNativeEmptyLead WideNativeCompanionExit
 open LogicUnity.CrossRepo.WideStemCarrierPrint WideOuterHeadBody WideActualBareSeed
@@ -20,7 +21,7 @@ structure WarmBareLeaf where
   adj : carrier.port=carrier.v+1
   blank : carrier.word=[]
   trace : LeadTrace carrier.before carrier.s carrier.t carrier.p h
-  source : BodySource carrier.before.dropLast carrier.u
+  source : IndexedSource r carrier.before.dropLast carrier.u
   reached : Reaches i.2.2.1 carrier.pattern
   body : Body h carrier.depth
   printed : Printed body carrier
