@@ -1411,3 +1411,8 @@ copy also preserves strict row order; full validity is separate.
 and totality of every required literal call. Ordinary
 Kleene–Brouwer well-foundedness now characterizes the
 general raw rank problem without a separate fault condition.
+
+[A-R524–529](notes/A-R529.md) proves that full, copied
+head capsules descend by an ordinal word measure to bare
+copies of their own body. The transport retains the original
+completion witnesses and literal reachability.

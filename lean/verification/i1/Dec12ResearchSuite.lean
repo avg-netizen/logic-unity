@@ -131,3 +131,4 @@ import LogicUnity.CrossRepo.WideNativeReachableHeads
 import LogicUnity.CrossRepo.RawOrderedCopy
 import LogicUnity.CrossRepo.WideNativeReachableCapsules
 import LogicUnity.CrossRepo.RawValidCallOrder
+import LogicUnity.CrossRepo.WideOuterHeadRank

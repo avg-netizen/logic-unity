@@ -1,0 +1,208 @@
+import LogicUnity.CrossRepo.WideOuterHeadShift
+import LogicUnity.CrossRepo.RawValidCallOrder
+
+/-! A head body retains its actual rows across outer copies.
+The old histories remain in the immutable prefix. The new
+body is an affine image of the old one, not a fresh premise. -/
+namespace LogicUnity.CrossRepo.WideOuterHeadBody
+
+open LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6 LogicUnity.Lanes.AstraA6.BlockAmplification
+open LogicUnity.CrossRepo.WideOuterHeadTail WideOuterHeadPhase
+open LogicUnity.CrossRepo.WideHeadRowTrace WideNativeEmptyLead
+open LogicUnity.CrossRepo.WideWarmExit (firstRow)
+open LogicUnity.CrossRepo.WideCompletionWord (stable_even_suffix)
+open LogicUnity.CrossRepo.RawBLPWellFormed RawStableCopy
+
+structure Body (h d : ℕ) where
+  pre : Pat
+  block : Pat
+  H : Head
+  addr : pre.length+1=H.a
+  nonempty : 0<block.length
+  valid : Valid (pre++block)
+  stable : Stable (pre++block)
+  first : RowTrace (pre++block) H.s H.t d
+  lead : LeadTrace (pre++block) H.g H.l H.p h
+
+def Body.prefix {h d : ℕ} (C : Body h d) : Pat := C.pre++C.block
+def Body.state {h d : ℕ} (C : Body h d) (w : List Symbol) : Pat := gate C.H C.prefix w
+
+theorem Body.limit {h d : ℕ} (C : Body h d) (w : List Symbol) : case (C.state w)=.limit := by
+  have init : base<+:(C.prefix++C.H.tape (C.prefix.length+1) w) :=
+    C.valid.starts.trans (List.prefix_append ..)
+  obtain ⟨D,e⟩ := init
+  have pos : C.H.a≠0 := by have := C.H.old; omega
+  unfold Body.state gate
+  rw [←e,case_node]
+  simp [pos]
+
+def Body.reads {h d : ℕ} (C D : Body h d) : Prop :=
+  ∃ e,D.H=C.H.shift e ∧ D.block=C.block.map (mapRow (sh C.H.a e))
+
+theorem Body.reads_rfl {h d : ℕ} (C : Body h d) : C.reads C := by
+  refine ⟨0,(Head.shift_zero C.H).symm,?_⟩
+  have e : sh C.H.a 0=id := by funext x; simp [sh]
+  have e' : mapRow (sh C.H.a 0)=id := by
+    funext r
+    rcases r with ⟨s,t⟩
+    simp [e,mapRow]
+  simp [e']
+
+theorem Body.reads_trans {h d : ℕ} {C D F : Body h d} (cd : C.reads D) (df : D.reads F) :
+    C.reads F := by
+  obtain ⟨e,a,b⟩ := cd
+  obtain ⟨u,c,f⟩ := df
+  refine ⟨e+u,by rw [c,a,Head.shift_add],?_⟩
+  rw [f,b,a,List.map_map]
+  apply List.map_congr_left
+  intro r _
+  rcases r with ⟨s,l⟩
+  simp only [Function.comp_apply,mapRow,List.map_map,Prod.mk.injEq,and_true]
+  apply List.map_congr_left
+  intro x _
+  change sh (C.H.a+e) u (sh C.H.a e x)=sh C.H.a (e+u) x
+  by_cases z : x<C.H.a
+  · simp [sh,z,show x<C.H.a+e by omega]
+  · simp [sh,z,show ¬x+e<C.H.a+e by omega,Nat.add_assoc]
+
+theorem row_bound {P : Pat} (v : Valid P) (r : Row×ℕ) (hr : r∈P) (x : ℕ) (hx : x∈r.1) :
+    x≤P.length+1 := by
+  obtain ⟨i,idx,eq⟩ := List.getElem_of_mem hr
+  have row := v.rows i idx
+  rw [eq] at row
+  have b := row.entry_le hx
+  omega
+
+theorem copy_width {P B : Pat} {a : ℕ} (addr : P.length+1=a) (v : Valid (P++B)) :
+    ∀ r∈B,∀ x∈r.1,x≤a+B.length := by
+  intro r hr x hx
+  have b := row_bound v r (List.mem_append_right _ hr) x hx
+  simpa only [List.length_append,←addr,add_right_comm] using b
+
+theorem layout_first {a : ℕ} {W : Pat} {p : 0<W.length} {bd} :
+    (suffixLayout a W p bd).atRow a=W := by
+  have eq : sh a 0=id := by funext x; simp [sh]
+  have e : mapRow (sh a 0)=id := by
+    funext r
+    rcases r with ⟨s,t⟩
+    simp [mapRow,eq]
+  simp [suffixLayout,e]
+
+theorem first_block_prefix {a : ℕ} {W : Pat} {p : 0<W.length} {bd} (k : ℕ) :
+    W<+:(suffixLayout a W p bd).blocks a (k+1) := by
+  induction k with
+  | zero => simp only [Layout.blocks,Nat.mul_zero,Nat.add_zero,layout_first,List.nil_append]; exact List.prefix_rfl
+  | succ k ih =>
+    rw [Layout.blocks]
+    exact ih.trans (List.prefix_append ..)
+
+theorem stable_blocks {U W : Pat} {a : ℕ} (addr : U.length+1=a) (p : 0<W.length) (bd)
+    (v : Valid (U++W)) (s : Stable (U++W)) (k : ℕ) :
+    Stable (U++(suffixLayout a W p bd).blocks a (k+1)) := by
+  let F := suffixLayout a W p bd
+  induction k with
+  | zero => simpa only [Layout.blocks,Nat.mul_zero,Nat.add_zero,layout_first,List.nil_append] using s
+  | succ k ih =>
+    let Q := U++F.blocks a (k+1)
+    have q := stable_after_copy v s (List.prefix_append U (F.blocks a (k+1))) ih
+    have eq : Q.length-U.length=F.width*(k+1) := by
+      dsimp only [Q]
+      rw [List.length_append,Nat.add_sub_cancel_left,F.blocks_len (show F.floor≤a from le_rfl)]
+    change Stable (U++F.blocks a (k+1+1))
+    rw [Layout.blocks,←List.append_assoc]
+    change Stable (Q++W.map (mapRow (sh a (a+F.width*(k+1)-a))))
+    rw [Nat.add_sub_cancel_left]
+    change Stable (Q++W.map (mapRow (sh (U.length+1) (Q.length-U.length)))) at q
+    rwa [addr,eq] at q
+
+theorem outer_open {h d : ℕ} (C : Body h d) (w : List Symbol) (good : Valid (C.state w)) (m : ℕ) :
+    ∃ D : Body h d,C.reads D ∧
+      E (C.state w) (m+1)=some (D.prefix++D.H.tape (D.prefix.length+1) w) := by
+  let U := C.pre
+  let a := C.H.a
+  let T := C.H.tape (C.prefix.length+1) w
+  let W := C.block++T
+  have v : Valid (U++W) := by
+    apply good.prefix
+    · exact C.valid.starts.trans (by simp only [W,←List.append_assoc]; exact List.prefix_append ..)
+    · change U++(C.block++T)<+:(C.prefix++T)++[_]
+      rw [←List.append_assoc]
+      exact List.prefix_append ..
+  have s : Stable (U++W) := by
+    rw [←List.append_assoc]
+    exact tape_stable C.stable C.H (C.prefix.length+1) w
+  have pos : 0<W.length := by
+    have := C.nonempty
+    simp only [W,List.length_append]
+    omega
+  let bd := copy_width C.addr v
+  let F := suffixLayout a W pos bd
+  let b := WideNativePortWarmLanding.copies m
+  let Q := U++F.blocks a b
+  let e := F.width*b
+  have bp : 0<b := by
+    unfold b WideNativePortWarmLanding.copies
+    rw [pow_succ]
+    have := Nat.two_pow_pos m
+    omega
+  have be : b+1=2^(m+1) := by
+    unfold b WideNativePortWarmLanding.copies
+    have := Nat.two_pow_pos (m+1)
+    omega
+  have hit : E ((U++W)++[nodeRow a (C.prefix.length+width w+1)]) (m+1)=
+      some (U++F.blocks a (2^(m+1))) := E_suffix C.addr (by have := C.H.old; omega) pos bd
+        (C.prefix.length+width w+1) (m+1)
+  have stateEq : C.state w=((U++W)++[nodeRow a (C.prefix.length+width w+1)]) := by
+    unfold Body.state gate
+    simp only [Body.prefix,U,W,T,a,List.append_assoc]
+  rw [←stateEq,←be,Layout.blocks] at hit
+  have hit' : E (C.state w) (m+1)=some (Q++W.map (mapRow (sh a e))) := by
+    apply hit.trans
+    congr 1
+    rw [←List.append_assoc]
+    change Q++W.map (mapRow (sh a (a+e-a)))=Q++W.map (mapRow (sh a e))
+    rw [Nat.add_sub_cancel_left]
+  have qlen : Q.length=U.length+e := by
+    dsimp only [Q]
+    rw [List.length_append,F.blocks_len (show F.floor≤a from le_rfl)]
+  have qu : U<+:Q := List.prefix_append ..
+  obtain ⟨k,eq⟩ := Nat.exists_eq_succ_of_ne_zero bp.ne'
+  have keepW : W<+:F.blocks a b := by rw [eq]; exact first_block_prefix k
+  have keep : C.prefix<+:Q := by
+    obtain ⟨L,Lq⟩ := keepW
+    change W++L=F.blocks a b at Lq
+    refine ⟨T++L,?_⟩
+    change (U++C.block)++(T++L)=U++F.blocks a b
+    rw [←Lq]
+    simp [W,List.append_assoc]
+  have qst : Stable Q := by
+    change Stable (U++F.blocks a b)
+    rw [eq]
+    exact stable_blocks C.addr pos bd v s k
+  have span : Valid (Q++W.map (mapRow (sh a e))) := by
+    obtain ⟨A,ea,va⟩ := limit_E_total good (C.limit w) (m+1)
+    exact (Option.some.inj (ea.symm.trans hit')) ▸ va
+  let B := C.block.map (mapRow (sh a e))
+  have bodyIn : Q++B<+:(Q++W.map (mapRow (sh a e))) := by
+    rw [show W=C.block++T from rfl,List.map_append,←List.append_assoc]
+    exact List.prefix_append ..
+  have bodyValid := span.prefix ((C.valid.starts.trans keep).trans (List.prefix_append Q B)) bodyIn
+  have bodyStable := stable_after_copy C.valid C.stable qu qst
+  have cut : Q.length-U.length=e := by omega
+  change Stable (Q++C.block.map (mapRow (sh (U.length+1) (Q.length-U.length)))) at bodyStable
+  rw [C.addr,cut] at bodyStable
+  let D : Body h d := ⟨Q,B,C.H.shift e,by have eqA : U.length+1=a := C.addr; change Q.length+1=a+e; omega,
+    by simpa [B] using C.nonempty,bodyValid,bodyStable,
+    C.first.extend (keep.trans (List.prefix_append Q B)),C.lead.extend (keep.trans (List.prefix_append Q B))⟩
+  refine ⟨D,⟨e,rfl,rfl⟩,?_⟩
+  have eqLen : D.prefix.length+1=C.prefix.length+1+e := by
+    simp only [Body.prefix,D,List.length_append,B,List.length_map,qlen]
+    change U.length+e+C.block.length+1=U.length+C.block.length+1+e
+    omega
+  rw [show W=C.block++T from rfl,List.map_append,←List.append_assoc] at hit'
+  change E (C.state w) (m+1)=some (D.prefix++T.map (mapRow (sh a e))) at hit'
+  rw [tape_shift C.H (by have := C.addr; unfold Body.prefix; simp only [List.length_append]; omega),←eqLen] at hit'
+  exact hit'
+
+end LogicUnity.CrossRepo.WideOuterHeadBody
