@@ -1563,3 +1563,10 @@ obligation as well-foundedness of an executable word
 rewrite using just root markers and backward pointers.
 The encoding, decoding, and individual raw calls agree
 exactly; recurrent M remains an independent obligation.
+
+[A-R693–701](notes/A-R701.md) computes exact ordinal
+increments for arbitrary one-owner words and a family
+of crossed two-owner bands over any ranked complete
+prefix. It also rules out a descent score based only on
+absolute cut and opened width; resolving the general
+pointer calculus requires richer information.
