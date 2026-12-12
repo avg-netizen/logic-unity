@@ -2594,3 +2594,10 @@ Total for six claudep sessions: $23.15.
 
 Astra 6.3 (high). Filed from the report as
 [A-R787](tracks/A-reflection-algebra/notes/A-R787.md); not rebuilt.
+
+## 2026-12-12 · Lanes stopped at the usage limit
+
+Both Astra 6.3 fifth runs stopped by the parent (17:25 CST) on the
+user's instruction; interim reports and new Lean files committed as
+interrupted work, not rebuilt, not registered in the suite. State and
+resume instructions are in the handoff's last section.
