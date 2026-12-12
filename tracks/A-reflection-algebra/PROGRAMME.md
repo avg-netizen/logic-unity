@@ -750,3 +750,10 @@ R10C top-arity problem this eliminates counterexamples from
 well-founded internal normal iterations on the successive images
 of κ, even at transfinite length: every finite seed tuple localizes
 to a finite iteration. The unrestricted ZFC question remains open.
+
+[A-R280](notes/A-R280.md) identifies exactly when an affine Qi
+copy entry stops commuting with an inserted band. Internal
+windows of every width commute as literal list operations.
+A descending completion chain, even with its automatically
+increased fuel, cannot see inserted rows if its raw input
+is still a uniform relocation.
