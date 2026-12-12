@@ -8,7 +8,9 @@ universe u
 private abbrev O := Ordinal.{0}
 variable {ι : Type u} [LinearOrder ι] [Fintype ι] {R : Rows}
 
-private theorem positive_minimal {g : ι→O} {p : O} (S : Finset ι) (t : ι→EpsTerm ι)
+/-- Minimize a finite family of positive reach constraints below a given
+assignment, respecting its fixed prefix at the floor. -/
+theorem positive_minimal {g : ι→O} {p : O} (S : Finset ι) (t : ι→EpsTerm ι)
     (gm : StrictMono g) (ge : ∀ i,(ω:O)^g i=g i)
     (pos : ∀ i∈S,R 1 (g i) ((t i).val g)) :
     ∃ h : ι→O, StrictMono h ∧ (∀ i,(ω:O)^h i=h i) ∧
@@ -188,4 +190,5 @@ theorem simultaneous_below (hR : presents (·≤1) true R)
 
 end LogicUnity.CrossRepo
 
+#print axioms LogicUnity.CrossRepo.positive_minimal
 #print axioms LogicUnity.CrossRepo.simultaneous_below

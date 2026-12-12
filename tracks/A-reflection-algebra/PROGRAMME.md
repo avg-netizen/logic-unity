@@ -396,3 +396,23 @@ first depth change. For iteration, make the retained prefix a stack
 of depth blocks. The test is a second depth change with two nonempty
 higher blocks retained, verified for every index including zero and
 with a simultaneous forcing sample for the traversed states.
+
+## X0016 — 2026-12-11
+
+[A-R230](notes/A-R230.md) and [A-R231](notes/A-R231.md) identify the
+one-row signed core exactly. [A-R227](notes/A-R227.md) identifies
+the least witness height on [μ,λ) as the first second-row target b.
+The bounded question at λ now has a specific finite test. If λ < a,
+an attempted witness through b must include some proper pair with
+target b. Determine which sources can reach b on row two and whether
+the associated signed tests distinguish λ from earlier members of J.
+If λ = a the first pair already witnesses it. The proof that a is
+at least λ leaves this equality open.
+
+[A-R228](notes/A-R228.md) and [A-R229](notes/A-R229.md) solve the
+two-retained-block test and all further positive-depth changes.
+Next extend the final depth-one marker to the closed state with an
+arbitrary stack. Follow the index-zero case separately when every
+retained count vanishes and the leading shape is a limit. There the
+calibrated prefix begins with its range and the terminal step in
+[A-R220](notes/A-R220.md) needs the extra successor.

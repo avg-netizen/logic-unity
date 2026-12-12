@@ -848,3 +848,20 @@ The [Qi translation](tracks/A-reflection-algebra/notes/A-R220.md)
 supplies simultaneous finite tests inside this framework. A further
 bridge would realize a sequence of literal rows whose least sources
 enumerate the first ω members of J. No such constructor is proved here.
+
+## 2026-12-11 — X0016 · The one-row core and the first two-row witnesses
+
+[A-R231](tracks/A-reflection-algebra/notes/A-R231.md) gives the identity
+`iv6 x ↔ x = canonicalCoreType 1 true` for the signed additive core.
+Thus the IV-6 candidate has a second description by finite signed
+minimality. [A-R227](tracks/A-reflection-algebra/notes/A-R227.md)
+measures the first change caused by the second row. Throughout [μ,λ)
+the least possible maximum jumps to the first proper second-row
+target b, even for the single coordinate μ. Reaching a bound above
+μ by a family of first-row minimal realizations alone is impossible.
+
+[A-R229](tracks/A-reflection-algebra/notes/A-R229.md) gives finite
+samples for paths with repeated marker-depth changes. Their ranks
+remain below SVO, and the order-one version of the sample forces
+both ends of each translated edge inside [0,μ). A constructor
+intended to force μ itself must go beyond ordinary one-row witnesses.

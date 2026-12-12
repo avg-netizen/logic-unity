@@ -2,7 +2,7 @@
 
 ## Transfer profile
 
-For A-R212 through A-R226 and C-R84, prepare the optional overlay from a
+For A-R212 through A-R231 and C-R84 through C-R86, prepare the optional overlay from a
 Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
 
 ```sh
@@ -20,10 +20,14 @@ module needs building. The audit checks example types at the interfaces,
 requires the listed theorem declarations and collects axioms transitively
 for every imported theorem in the LogicUnity namespace.
 
-The [receipt](results/transfer.json) covers the 647 local modules in
-this closure and 7,175 Unity theorems. X0015 includes the mixed-row
+The [receipt](results/transfer.json) covers the 863 local modules in
+this closure and 8,681 Unity theorems. X0015 includes the mixed-row
 step and finite sample, all-level IV-6 closure, the initial segment
-of the signed core, and the exact cap at the first additive pair. The profile checks the listed imports and
+of the signed core, and the exact cap at the first additive pair.
+X0016 adds the exact one-row core, bounded II-6 witnesses, mixed-depth
+paths, and two dimension-four component calculations. The larger
+import closure includes the existing pair filtration proofs.
+The profile checks the listed imports and
 their dependencies. It does not rebuild the entire historical repository.
 Omitting `--transfer` keeps
 the original profile and its two-file Lineages boundary.

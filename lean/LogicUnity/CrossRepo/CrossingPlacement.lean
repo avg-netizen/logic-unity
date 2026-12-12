@@ -13,6 +13,26 @@ variable {ι : Type u} [LinearOrder ι] [Fintype ι] {R : Rows}
 set_option maxHeartbeats 3000000
 
 omit [Fintype ι] in
+/-- Each selected descendant's positive endpoint stays within the ancestor's cap
+under any ordered epsilon valuation. -/
+private theorem moved_reach_nested (hR : presents (·≤1) true R)
+    {f g : ι→O} {i j : ι} {s t : EpsTerm ι}
+    (fm : StrictMono f) (fe : ∀ i,(ω:O)^f i=f i)
+    (gm : StrictMono g) (ge : ∀ i,(ω:O)^g i=g i)
+    (sv : s.Valid f) (tv : t.Valid f)
+    (sc : RowOneExactCap R (f i) (s.val f)) (tc : R 1 (f j) (t.val f))
+    (ij : i≤j) (under : g j≤s.val g) : t.val g≤s.val g := by
+  have sg := EpsTerm.transfer_valid fm gm fe ge _ sv
+  have tg := EpsTerm.transfer_valid fm gm fe ge _ tv
+  have inner := (EpsTerm.lt_transport fm gm fe ge sv
+    (show (EpsTerm.eps j).Valid f from trivial) sg
+    (show (EpsTerm.eps j).Valid g from trivial)).not
+  have hit := (sc.2 _ (fm.monotone ij)).mpr (le_of_not_gt (inner.mpr under.not_gt))
+  have bound := (sc.2 _ ((fm.monotone ij).trans (presented_row_le hR le_rfl tc))).mp
+    (rowOne_transitive hR le_rfl hit tc)
+  exact le_of_not_gt ((EpsTerm.lt_transport fm gm fe ge sv tv sg tg).not.mp bound.not_gt)
+
+omit [Fintype ι] in
 /-- Each selected descendant's cap stays within the ancestor's cap
 under any ordered epsilon valuation. -/
 theorem moved_caps_nested (hR : presents (·≤1) true R)
@@ -22,19 +42,11 @@ theorem moved_caps_nested (hR : presents (·≤1) true R)
     (sv : s.Valid f) (tv : t.Valid f)
     (sc : RowOneExactCap R (f i) (s.val f)) (tc : RowOneExactCap R (f j) (t.val f))
     (ij : i≤j) (under : g j≤s.val g) : t.val g≤s.val g := by
-  have sg := EpsTerm.transfer_valid fm gm fe ge _ sv
-  have tg := EpsTerm.transfer_valid fm gm fe ge _ tv
-  have inner := (EpsTerm.lt_transport fm gm fe ge sv
-    (show (EpsTerm.eps j).Valid f from trivial) sg
-    (show (EpsTerm.eps j).Valid g from trivial)).not
-  have hit := (sc.2 _ (fm.monotone ij)).mpr (le_of_not_gt (inner.mpr under.not_gt))
-  have bound := (sc.2 _ ((fm.monotone ij).trans tc.1)).mp
-    (rowOne_transitive hR le_rfl hit ((tc.2 _ tc.1).mpr le_rfl))
-  exact le_of_not_gt ((EpsTerm.lt_transport fm gm fe ge sv tv sg tg).not.mp bound.not_gt)
+  exact moved_reach_nested hR fm fe gm ge sv tv sc ((tc.2 _ tc.1).mpr le_rfl) ij under
 
 /-- Copy all selected cap endpoints inside a marker-closed interval
 at once. The copy is extended by the identity above the interval. -/
-private theorem lower_interval (hR : presents (·≤1) true R)
+theorem lower_interval_of_marker_closed (hR : presents (·≤1) true R)
     {g : ι→O} {p a c : O} (S : Finset ι) (t : ι→EpsTerm ι)
     (gm : StrictMono g) (ge : ∀ i,(ω:O)^g i=g i)
     (ae : (ω:O)^a=a) (pa : p<a) (double : a+a≤c) (closed : MarkerClosed a c)
@@ -156,18 +168,19 @@ private theorem lower_interval (hR : presents (·≤1) true R)
 one finite copy would lower the full interval of descendants.
 Every other source stays fixed and its required endpoint can only
 decrease. This argument works for arbitrary finite nesting. -/
-theorem simultaneous_exact_of_minimal (hR : presents (·≤1) true R)
+theorem selected_exact_of_minimal (hR : presents (·≤1) true R)
     {f g : ι→O} {p : O} (S : Finset ι) (t : ι→EpsTerm ι)
     (fm : StrictMono f) (fe : ∀ i,(ω:O)^f i=f i)
     (tv : ∀ i∈S,(t i).Valid f)
-    (caps : ∀ i∈S,RowOneExactCap R (f i) ((t i).val f))
+    (orig : ∀ i∈S,R 1 (f i) ((t i).val f))
     (gm : StrictMono g) (ge : ∀ i,(ω:O)^g i=g i)
     (pos : ∀ i∈S,R 1 (g i) ((t i).val g))
     (minimal : ∀ h : ι→O, StrictMono h → (∀ i,(ω:O)^h i=h i) →
       (∀ i∈S,R 1 (h i) ((t i).val h)) → (∀ i,g i≤p → h i=g i) →
       (∀ i,p<g i → p<h i) → ¬h<g) :
-    ∀ i∈S,p<g i → RowOneExactCap R (g i) ((t i).val g) := by
-  intro i si pi
+    ∀ i∈S,RowOneExactCap R (f i) ((t i).val f) → p<g i →
+      RowOneExactCap R (g i) ((t i).val g) := by
+  intro i si cap pi
   let c := (t i).val g
   have valid (j : ι) (js : j∈S) := EpsTerm.transfer_valid fm gm fe ge _ (tv j js)
   have ac : g i≤c := presented_row_le hR le_rfl (pos i si)
@@ -175,13 +188,13 @@ theorem simultaneous_exact_of_minimal (hR : presents (·≤1) true R)
   intro hit
   by_contra! cy
   obtain ⟨double,closed⟩ := EpsTerm.terminal_profile_transport_anywhere hR (t i) i
-    fm gm fe ge (tv i si) (valid i si) (caps i si)
+    fm gm fe ge (tv i si) (valid i si) cap
   have reach := rowOne_between hR le_rfl (ac.trans (Order.le_succ _)) (Order.succ_le_of_lt cy) hit
   have nested (j : ι) (js : j∈S) (ij : g i≤g j) (jc : g j≤c) : (t j).val g≤c :=
-    moved_caps_nested hR fm fe gm ge (tv i si) (tv j js) (caps i si) (caps j js)
+    moved_reach_nested hR fm fe gm ge (tv i si) (tv j js) cap (orig j js)
       (gm.le_iff_le.mp ij) jc
   obtain ⟨h,hm,he,hp,left,right,mid⟩ :=
-    lower_interval hR S t gm ge (ge i) pi double closed reach valid nested pos
+    lower_interval_of_marker_closed hR S t gm ge (ge i) pi double closed reach valid nested pos
   have old (j : ι) (jp : g j≤p) := left j (jp.trans_lt pi)
   have high (j : ι) (pj : p<g j) : p<h j := by
     rcases lt_or_ge (g j) (g i) with before|after
@@ -198,7 +211,26 @@ theorem simultaneous_exact_of_minimal (hR : presents (·≤1) true R)
   · exact (right j past).le
   · exact (mid j after inside).2.le.trans after
 
+/-- When every selected target was originally exact, minimality
+realizes all the caps above the floor at once. -/
+theorem simultaneous_exact_of_minimal (hR : presents (·≤1) true R)
+    {f g : ι→O} {p : O} (S : Finset ι) (t : ι→EpsTerm ι)
+    (fm : StrictMono f) (fe : ∀ i,(ω:O)^f i=f i)
+    (tv : ∀ i∈S,(t i).Valid f)
+    (caps : ∀ i∈S,RowOneExactCap R (f i) ((t i).val f))
+    (gm : StrictMono g) (ge : ∀ i,(ω:O)^g i=g i)
+    (pos : ∀ i∈S,R 1 (g i) ((t i).val g))
+    (minimal : ∀ h : ι→O, StrictMono h → (∀ i,(ω:O)^h i=h i) →
+      (∀ i∈S,R 1 (h i) ((t i).val h)) → (∀ i,g i≤p → h i=g i) →
+      (∀ i,p<g i → p<h i) → ¬h<g) :
+    ∀ i∈S,p<g i → RowOneExactCap R (g i) ((t i).val g) := by
+  intro i si
+  exact selected_exact_of_minimal hR S t fm fe tv
+    (fun j js=>((caps j js).2 _ (caps j js).1).mpr le_rfl) gm ge pos minimal i si (caps i si)
+
 end LogicUnity.CrossRepo
 
 #print axioms LogicUnity.CrossRepo.moved_caps_nested
+#print axioms LogicUnity.CrossRepo.lower_interval_of_marker_closed
+#print axioms LogicUnity.CrossRepo.selected_exact_of_minimal
 #print axioms LogicUnity.CrossRepo.simultaneous_exact_of_minimal

@@ -19,6 +19,15 @@ import LogicUnity.CrossRepo.CapCeiling
 import LogicUnity.CrossRepo.CapClosure
 import LogicUnity.CrossRepo.LevelCore
 import LogicUnity.CrossRepo.FirstAdditivePair
+import LogicUnity.CrossRepo.GlobalCaps
+import LogicUnity.CrossRepo.GlobalMove
+import LogicUnity.CrossRepo.GlobalImage
+import LogicUnity.CrossRepo.OneRowCore
+import LogicUnity.CrossRepo.WitnessHeight
+import LogicUnity.CrossRepo.StackOperation
+import LogicUnity.CrossRepo.StackCore
+import LogicUnity.Lanes.AstraC4.QPNRegular
+import LogicUnity.Lanes.AstraC4.TZeroClosure
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -199,12 +208,114 @@ example (hR : presents (· ≤ 2) true R) {a b x : AuditOrdinal}
     RowOneExactCap R x b ↔ x ∈ allEpsLevels (canon (· ≤ 1) true) :=
   first_additive_cap_iff hR P hx
 
+example (hR : presents (· ≤ 1) true R) :
+    sourceCore 1 true R = Set.Iio epsilonIntersectionMin := one_row_core hR
+
+example (x : AuditOrdinal) : iv6 x ↔ x = canonicalCoreType 1 true :=
+  iv6_iff_one_row_core_type x
+
+example : canonicalCore 1 true ⊂ canonicalCore 2 true := one_row_core_strict_subset
+
+example (hR : presents (· ≤ 2) true R) {a b x : AuditOrdinal}
+    (P : FirstStrictPair R 2 a b) (mx : epsilonIntersectionMin ≤ x) (xl : x < firstIncomingLimit) :
+    IsLeast {B | x ∈ witnessedBelow R B} b := first_pair_least_height hR P mx xl
+
+example (hR : presents (· ≤ 2) true R) {a b : AuditOrdinal}
+    (P : FirstStrictPair R 2 a b) (S : Finset AuditOrdinal) (small : ∀ x∈S, x<firstIncomingLimit) :
+    ∃ m d, ∃ f : Fin m → AuditOrdinal, SignedMinimal R 2 true d f ∧ (∀ j, f j ≤ b) ∧
+      a ∈ Set.range f ∧ b ∈ Set.range f ∧ ∀ x∈S, x∈Set.range f :=
+  first_pair_joint_witness hR P S small
+
+example (hR : presents (· ≤ n) true R) (hn : 1≤n)
+    (d : ℕ) (es : List ℕ) (e : ℕ) (W : Finset (List ℕ))
+    (hw : ∀ w ∈ W, w.length ≤ d+e) :
+    let p := translateOpen d (es ++ [e])
+    ∃ S : Finset AuditOrdinal, Forces R n S ∧ p.OnSample R S ∧ ∀ w ∈ W, MixedTranslation.Run R S p w :=
+  translate_open_paths hR hn d es e W hw
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r)
+    (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last) (o : Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (z : ∀ i, leading I (tritSym i) (mid 0) (mid 0) = 0)
+    (hf : 0 < leading I .f (mid 0) (mid 0)) (ht : 0 < leading I .t (mid 0) (mid 0)) :
+    let s := fun a => leading I a (mid 0) (mid 0)
+    let t := fun a => leading I a (last 0) (last 0)
+    let b := fun a => leading I a (last 0) (mid 0)
+    0 < t .d1 ∧ (∀ i, 0 < b (tritSym i)) ∧
+      t .d1 * b .f ≤ (t .f - s .f) * b .d0 ∧
+      t .d1 * b .t ≤ (t .f - s .t) * b .d2 ∧
+      s .f ≤ t .f ∧ s .t ≤ t .f :=
+  strict_qpn_regular_terminal_links I hw h00 hs pair mid last ord o hc z hf ht
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r)
+    (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last) (o : Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (z : leading I .t (mid 0) (mid 0) = 0)
+    (z1 : leading I .d1 (mid 0) (mid 0) = 0)
+    (z2 : leading I .d2 (mid 0) (mid 0) = 0) :
+    leading I .f (mid 0) (mid 0) < leading I .f (last 0) (last 0) :=
+  strict_finite_qpn_tZero_scale I hw h00 hs pair mid last ord o hc finite z z1 z2
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let required := #[
+    `LogicUnity.CrossRepo.positive_minimal,
+    `LogicUnity.CrossRepo.lower_interval_of_marker_closed,
+    `LogicUnity.CrossRepo.selected_exact_of_minimal,
+    `LogicUnity.CrossRepo.omegaTailEnumeration_normal,
+    `LogicUnity.CrossRepo.omegaTailEnumeration_value,
+    `LogicUnity.CrossRepo.PowerContext.omega_tail,
+    `LogicUnity.CrossRepo.signed_sample_bounded,
+    `LogicUnity.CrossRepo.CoreCopy.fixes,
+    `LogicUnity.CrossRepo.simultaneous_global_caps,
+    `LogicUnity.CrossRepo.one_row_least_unbounded,
+    `LogicUnity.CrossRepo.one_row_initial,
+    `LogicUnity.CrossRepo.positive_below_intersection,
+    `LogicUnity.CrossRepo.global_epsilon_move,
+    `LogicUnity.CrossRepo.sourceCore_one_subset_of_global_epsilon_move,
+    `LogicUnity.CrossRepo.one_row_core,
+    `LogicUnity.CrossRepo.one_row_core_type,
+    `LogicUnity.CrossRepo.iv6_iff_one_row_core_type,
+    `LogicUnity.CrossRepo.one_row_core_strict_subset,
+    `LogicUnity.CrossRepo.minimal_ordinary_iff,
+    `LogicUnity.CrossRepo.minimal_through_target,
+    `LogicUnity.CrossRepo.bounded_core_copy,
+    `LogicUnity.CrossRepo.witnessed_initial,
+    `LogicUnity.CrossRepo.first_pair_joint_witness,
+    `LogicUnity.CrossRepo.first_pair_least_height,
+    `LogicUnity.CrossRepo.DepthStack.floor_lt_omega,
+    `LogicUnity.CrossRepo.DepthStack.minimum,
+    `LogicUnity.CrossRepo.DepthStack.rank,
+    `LogicUnity.CrossRepo.DepthStack.fundamental,
+    `LogicUnity.CrossRepo.DepthStack.fundamental_sup,
+    `LogicUnity.CrossRepo.PowerContext.generated,
+    `LogicUnity.CrossRepo.PowerContext.omega_forced,
+    `LogicUnity.CrossRepo.DepthStack.forced_minimum,
+    `LogicUnity.CrossRepo.DepthStack.translate_hole,
+    `LogicUnity.CrossRepo.DepthStack.extend_lt,
+    `LogicUnity.CrossRepo.DepthStack.value_lt_smallVeblen,
+    `LogicUnity.CrossRepo.DepthStack.ii6_core,
+    `LogicUnity.CrossRepo.DepthStack.valid,
+    `LogicUnity.CrossRepo.translate_open_paths,
+    `LogicUnity.Lanes.AstraC4.last_middle_radix,
+    `LogicUnity.Lanes.AstraC4.strict_qpn_regular_terminal_links,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_qpn_regular_terminal_underscale,
+    `LogicUnity.Lanes.AstraC4.strict_finite_qpn_tZero_link,
+    `LogicUnity.Lanes.AstraC4.strict_finite_npq_tZero_link,
+    `LogicUnity.Lanes.AstraC4.strict_finite_qpn_tZero_scale,
     `LogicUnity.CrossRepo.PowerTarget.forcedMinimum,
     `LogicUnity.CrossRepo.raw_closed_mixed,
     `LogicUnity.CrossRepo.terminal_limit_endpoint,

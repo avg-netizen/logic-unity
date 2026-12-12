@@ -51,9 +51,21 @@ private theorem close_finite (S : Finset O) : ∃ T : Finset O, S ⊆ T ∧ AddC
     exact ⟨A ∪ T,Finset.insert_subset (Finset.mem_union_left _ ma)
       (st.trans Finset.subset_union_right),addClosed_union D C⟩
 
-private theorem coreCopy_exists (R : Rows) (n : ℕ) (S : Finset O) :
-    ∃ g, CoreCopy R n S g := by
-  obtain ⟨T,st,C⟩ := close_finite S
+/-- Closing a sample under summands and minimizing it never requires
+raising its largest coordinate. All copied points occur together. -/
+theorem signed_sample_bounded (R : Rows) (n : ℕ) (S : Finset O) {B : O}
+    (bound : ∀ x∈S, x≤B) :
+    ∃ g, CoreCopy R n S g ∧ ∃ m d, ∃ q : Fin m → O,
+      SignedMinimal R n true d q ∧ (∀ j, q j ≤ B) ∧ ∀ x∈S, g x ∈ Set.range q := by
+  obtain ⟨U,su,C'⟩ := close_finite S
+  let T := U.filter (· ≤ B)
+  have st : S ⊆ T := fun _ hx=>Finset.mem_filter.mpr ⟨su hx,bound _ hx⟩
+  have C : AddClosed (T : Set O) := by
+    intro x hx D
+    obtain ⟨xu,xb⟩ := Finset.mem_filter.mp hx
+    obtain ⟨y,yu,z,zu,yx,zx,e⟩ := C' x xu D
+    exact ⟨y,Finset.mem_filter.mpr ⟨yu,yx.le.trans xb⟩,
+      z,Finset.mem_filter.mpr ⟨zu,zx.le.trans xb⟩,yx,zx,e⟩
   let e := T.orderIsoOfFin rfl
   let f : Fin T.card → O := T.orderEmbOfFin rfl
   have hf : StrictMono f := (T.orderEmbOfFin rfl).strictMono
@@ -68,7 +80,11 @@ private theorem coreCopy_exists (R : Rows) (n : ℕ) (S : Finset O) :
     rw [e.apply_symm_apply]
   obtain ⟨row,aux⟩ := (signedDiagram_exact (R:=R) (n:=n) (f:=q) (g:=f)).mp hq.1.2.2
   obtain ⟨zero,add⟩ := aux rfl
-  refine ⟨g,CoreCopy.restrict (T:=T) ?_ st⟩
+  have small (i : Fin T.card) : q i ≤ B := by
+    have mem : f i ∈ T := show f i ∈ (T : Set O) from hfT ▸ Set.mem_range_self i
+    exact (le i).trans (Finset.mem_filter.mp mem).2
+  refine ⟨g,CoreCopy.restrict (T:=T) ?_ st,_,_,q,hq,small,
+    fun x hx=>⟨_,(gs _ (st hx)).symm⟩⟩
   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩
   · intro x hx y hy h
     rw [gs _ hx,gs _ hy]
@@ -97,7 +113,7 @@ private theorem coreCopy_exists (R : Rows) (n : ℕ) (S : Finset O) :
   · intro x hx
     exact ⟨_,_,q,hq,_,(gs _ hx).symm⟩
 
-private theorem CoreCopy.fixes {g : O → O} (cp : CoreCopy R n S g)
+theorem CoreCopy.fixes {g : O → O} (cp : CoreCopy R n S g)
     {f : Fin m → O} {d : SignedDiagram n m} (hf : SignedMinimal R n true d f)
     (inc : ∀ i, f i ∈ S) : g ∘ f = f := by
   have mono : StrictMono (g ∘ f) := fun i j h => cp.mono (inc i) (inc j) (hf.1.1 h)
@@ -144,7 +160,8 @@ The sample need not be additively closed. -/
 theorem signed_core_copy (R : Rows) (n : ℕ) (S : Finset O) :
     ∃ g, CoreCopy R n S g ∧ ∀ x ∈ S, x ∈ sourceCore n true R → g x=x := by
   obtain ⟨T,st,F⟩ := fixing_support R n S
-  obtain ⟨g,cp⟩ := coreCopy_exists R n T
+  obtain ⟨g,cp,_⟩ := signed_sample_bounded R n T (B:=T.sup id)
+    (fun _ hx=>Finset.le_sup (f:=id) hx)
   exact ⟨g,cp.restrict st,F g cp⟩
 
 theorem signed_core_add (ha : a ∈ sourceCore n true R) (hb : b ∈ sourceCore n true R) :

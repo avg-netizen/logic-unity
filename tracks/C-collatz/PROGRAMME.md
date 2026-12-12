@@ -459,3 +459,19 @@ Test equality and zero diagonals separately. The first case forces
 the corresponding digit entry on the cover to vanish. The second
 case evades the positive bound. The general strictness question in
 real dimension four remains open.
+
+## 2026-12-11 — X0016 · Singleton blocks adjoining a two-state component
+
+[C-R85](notes/C-R85.md) removes the commuting singleton block in
+both finite t-zero orders. In QPN the terminal binary scale must
+strictly exceed the middle f diagonal. Target the remaining
+noncommuting cases by using the sign of the off-diagonal commutator
+together with the directed radix inequalities. In NPQ the link
+direction is reversed.
+
+[C-R86](notes/C-R86.md) bounds both positive middle scales in regular
+QPN by the common terminal binary scale. When a bound is attained
+the corresponding binary link vanishes. All three ternary links
+must be positive. Test the equality cases against visibility and
+the strict cases against the quantitative link bounds. The three
+end-pair profiles and isolated singleton residual are still open.

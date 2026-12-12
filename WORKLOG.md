@@ -1968,3 +1968,36 @@ Lake reported local changes for package checkouts. All nine revisions
 matched their pins with no content changes or untracked files.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## 2026-12-11 — X0016-761a85b9 · Tracks A and C
+
+- [A-R230](tracks/A-reflection-algebra/notes/A-R230.md) and
+  [A-R231](tracks/A-reflection-algebra/notes/A-R231.md) prove the
+  signed additive one-row core is exactly [0,μ), so its order type
+  is the IV-6 candidate. The positive copy uses a doubled ordinal
+  bound, followed by exact cap placement and signed transport.
+- [A-R227](tracks/A-reflection-algebra/notes/A-R227.md) proves the
+  sharp II-6 witness height b throughout [μ,λ). Any finite selection
+  below λ and both first-pair endpoints share one minimal witness.
+- [A-R228](tracks/A-reflection-algebra/notes/A-R228.md) and
+  [A-R229](tracks/A-reflection-algebra/notes/A-R229.md) give strict
+  descent and joint finite forcing along mixed Qi paths with arbitrary
+  positive-depth drops and zero counts.
+- [C-R85](tracks/C-collatz/notes/C-R85.md) and
+  [C-R86](tracks/C-collatz/notes/C-R86.md) exclude commuting t-zero
+  singleton blocks and prove directed binary-scale restrictions in QPN.
+  The noncommuting cases and the general dimension-four problem are open.
+
+Registered nine new modules and 44 public theorem names including
+newly exposed shared lemmas. The 188-file overlay stays pinned at
+Lineages `0b62da0e`. No new route certificates were generated.
+The pair filtration imports account for most of the increased audit scope.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 863 modules and 8,681 Unity theorems. The only permitted
+axioms were `propext`, `Classical.choice` and `Quot.sound`.
+All 871 [receipt](lean/verification/results/transfer.json) hashes matched.
+The nine dependency checkouts matched their revisions with no content
+changes or untracked files after ignoring file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

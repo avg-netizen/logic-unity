@@ -2134,3 +2134,38 @@ and their parent share a forcing sample. Arbitrarily iterated changes
 of depth are open.
 [A-R220](tracks/A-reflection-algebra/notes/A-R220.md)
 [A-R221](tracks/A-reflection-algebra/notes/A-R221.md)
+
+## 2026-12-11 — X0016 · Signed cores, mixed paths and real dimension four
+
+**IV-6 calibration, PROVED in Lean.** The actual signed additive
+one-row core is [0,μ), strictly contained in the II-6 core. Its
+ordinal type is the unique IV-6 candidate. The identification with
+the proof-theoretic ordinal named in IV-6 is open.
+[A-R230](tracks/A-reflection-algebra/notes/A-R230.md)
+[A-R231](tracks/A-reflection-algebra/notes/A-R231.md)
+
+**A-R223 and A-R226 update, PROVED in Lean.** For the first proper
+second-row pair (a,b), every finite subset of [0,λ) occurs in one
+minimal signed realization with largest coordinate b. For each
+x ∈ [μ,λ), b is least possible.
+[A-R227](tracks/A-reflection-algebra/notes/A-R227.md)
+If λ < a, is there a witness for λ with maximum b? Failure at
+that bound would still leave larger witnesses to consider.
+
+**Mixed depth, CALIBRATION, proved in Lean.** Repeated positive-depth
+drops retain the full stack and admit a common forcing sample on any
+finite set of paths of length at most d+e from a common-depth list
+at d ending in height e. Zero indices are included. The next case is
+the final move into a closed row after several retained depths.
+[A-R228](tracks/A-reflection-algebra/notes/A-R228.md)
+[A-R229](tracks/A-reflection-algebra/notes/A-R229.md)
+
+**C-R83 update, CONSTRAINT, proved in Lean.** Both finite t-zero
+end-pair orders require noncommutation on the singleton block. QPN
+t-zero also requires strict increase of the binary-zero diagonal.
+Regular QPN requires all three middle-to-terminal ternary links
+positive and a terminal binary diagonal at least both middle binary
+diagonals. All three profiles and the isolated-unequal singleton
+problem retain open cases.
+[C-R85](tracks/C-collatz/notes/C-R85.md)
+[C-R86](tracks/C-collatz/notes/C-R86.md)

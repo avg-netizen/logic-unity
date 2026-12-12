@@ -95,24 +95,24 @@ private theorem source_omega_range (hR : presents (· ≤ 1) true R) {D : ℕ}
       first_weight_phase_iff hR D cal.normal (fun {b}=>cal.epsilon b) seed ω omega0_pos a ea
         (omega_lt_of_epsilon ea).le
 
-private noncomputable def omegaTailEnumeration (d : ℕ) (f : O → O) : O → O :=
+noncomputable def omegaTailEnumeration (d : ℕ) (f : O → O) : O → O :=
   match d with
   | 0 => veblenWith f ω
   | d+1 => Lv (Sd d) f ω
 
-private theorem omegaTailEnumeration_normal (d : ℕ) {f g : O → O} (cal : Calibrates f g) :
+theorem omegaTailEnumeration_normal (d : ℕ) {f g : O → O} (cal : Calibrates f g) :
     IsNormal (omegaTailEnumeration d f) := by
   cases d with
   | zero => exact isNormal_veblenWith cal.normal ω
   | succ d => exact (calibrationG (good_all d) cal ω).1.normal
 
-private theorem omegaTailEnumeration_value (d : ℕ) {f g : O → O} (cal : Calibrates f g) :
+theorem omegaTailEnumeration_value (d : ℕ) {f g : O → O} (cal : Calibrates f g) :
     B (d+1) g 0 = omegaTailEnumeration d f 0 := by
   cases d with
   | zero => exact push_zero cal
   | succ d => exact Tx_zero (good_all d) cal
 
-private theorem context_omega_tail (hR : presents (· ≤ 1) true R) {d D : ℕ}
+theorem PowerContext.omega_tail (hR : presents (· ≤ 1) true R) {d D : ℕ}
     (C : PowerContext d D) {c : O} (cp : 0 < c) {f g : O → O} (cal : Calibrates f g)
     {start : O} (st : start=0 ∨ start=1)
     (eps : ∀ u i, (ω:O)^(veblenWith f (start+u) i)=veblenWith f (start+u) i)
@@ -246,7 +246,7 @@ theorem original_depth_child_minimum (hR : presents (· ≤ 1) true R)
       R 1 a (nestedPower a (d+1)*c+nestedPower a d*(k:O)+a^((d+1:ℕ):O)*ω) ↔
         a∈Set.range (omegaTailEnumeration d F) := by
     rw [←top]
-    refine context_omega_tail hR C cp cal' st eps ?_ base ea ?_
+    refine C.omega_tail hR cp cal' st eps ?_ base ea ?_
     · intro h
       by_cases hk : k=0
       · exact (if_pos hk).trans (initialBare ⟨h.1,rfl⟩)

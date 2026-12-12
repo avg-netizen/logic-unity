@@ -2,6 +2,34 @@
 
 Private. Opened 2026-12-09.
 
+## X0016 — The one-row core and the cost of a second row · 2026-12-11
+
+**The signed additive one-row core is exactly [0,μ)**, where μ is
+the IV-6 intersection minimum. Its order type is therefore μ.
+[The proof](tracks/A-reflection-algebra/notes/A-R231.md) uses
+[simultaneous cap placement](tracks/A-reflection-algebra/notes/A-R230.md)
+to move every signed one-row sample below μ.
+
+Let λ be entry ω of the IV-6 intersection, counting from zero.
+[Every coordinate in the interval from μ up to but excluding λ](tracks/A-reflection-algebra/notes/A-R227.md)
+has the same least possible maximum in a signed II-6 witness. That
+maximum is the first proper second-row target b. Any finite selection
+below λ can share a single minimal witness containing both ends of
+the first proper pair. The full II-6 core and comparison of μ with
+the proof-theoretic ordinal of Π¹₁-CA₀ remain open.
+
+- [Mixed Qi paths](tracks/A-reflection-algebra/notes/A-R229.md) now
+  permit repeated [positive-depth changes](tracks/A-reflection-algebra/notes/A-R228.md)
+  with a common finite forcing sample and strict rank decrease at E.
+- In real dimension four, [both t-zero orders](tracks/C-collatz/notes/C-R85.md)
+  require noncommuting binary actions on the singleton block.
+  [Regular QPN](tracks/C-collatz/notes/C-R86.md) requires three positive
+  ternary links and lower bounds on the terminal binary diagonal.
+  General dimension four remains open.
+
+[Transfer verification](lean/verification/README.md#transfer-profile)
+covers 863 local modules and 8,681 Unity theorems.
+
 ## X0015 — IV-6 closure and the signed II-6 core · 2026-12-11
 
 **Every finite IV-6 level is closed at positive limits.** In the
