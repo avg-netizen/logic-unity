@@ -124,3 +124,5 @@ import LogicUnity.CrossRepo.WideNativePortRecallDescent
 import LogicUnity.CrossRepo.WideNativePortCold
 import LogicUnity.CrossRepo.WideNativePortTile
 import LogicUnity.CrossRepo.WideNativePortSeedReduction
+import LogicUnity.CrossRepo.WideNativeHeadFan
+import LogicUnity.CrossRepo.WideNativeWordHeight

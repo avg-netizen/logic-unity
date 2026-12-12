@@ -72,11 +72,29 @@ theorem blocks_map {n : ℕ} {C : Carrier n} {Q : Pat} {a c : ℕ}
   | succ d ih =>
     rw [blocks_snoc,blocks_snoc,List.map_append,ih,band_map B keep st later order addr adj]
 
-theorem recall_step {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
+/-- The moving head may change. The older stem and all its
+source rows are retained exactly. -/
+structure StemExtends {n : ℕ} (C N : Carrier n) : Prop where
+  retained : C.before<+:N.before
+  s : N.s=C.s
+  t : N.t=C.t
+  p : N.p=C.p
+
+theorem StemExtends.refl {n : ℕ} (C : Carrier n) : StemExtends C C :=
+  ⟨List.prefix_rfl,rfl,rfl,rfl⟩
+
+theorem StemExtends.trans {n : ℕ} {C D N : Carrier n}
+    (h : StemExtends C D) (k : StemExtends D N) : StemExtends C N :=
+  ⟨h.retained.trans k.retained,k.s.trans h.s,k.t.trans h.t,k.p.trans h.p⟩
+
+theorem StemExtends.atCopy {n : ℕ} (C : Carrier n) (d : ℕ) : StemExtends C (C.copy d) :=
+  ⟨List.prefix_append ..,rfl,rfl,rfl⟩
+
+theorem recall_step_with_stem {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
     {Q : Pat} {a c : ℕ} (keep : (C.copy d).before<+:Q) (st : Stable Q)
     (later : C.u<a) (order : a<c) (addr : Q.length+1=c) :
     ∃ N : Carrier n, N.port=N.v+1 ∧ N.word=C.word ∧
-      N.u=a ∧ N.v=c ∧ N.depth=C.depth ∧
+      N.u=a ∧ N.v=c ∧ N.depth=C.depth ∧ StemExtends C N ∧
       Replay 1 (Q++[firstRow3 C.u C.v (C.copy d).port a c])
         (N.before++N.layout.blocks N.port d) := by
   have old : C.before<+:Q := (List.prefix_append ..).trans keep
@@ -99,7 +117,17 @@ theorem recall_step {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
   have u0 : C.u≠0 := by have := C.history.addresses.1; omega
   have cs := case_of_copy big copied_exact
     (by simp [tag,firstRow3,u0]) (by simp [tag,firstRow3])
-  exact ⟨N,rfl,rfl,rfl,rfl,rfl,.transient cs mv (.done _)⟩
+  exact ⟨N,rfl,rfl,rfl,rfl,rfl,⟨old.trans (List.prefix_append ..),rfl,rfl,rfl⟩,.transient cs mv (.done _)⟩
+
+theorem recall_step {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
+    {Q : Pat} {a c : ℕ} (keep : (C.copy d).before<+:Q) (st : Stable Q)
+    (later : C.u<a) (order : a<c) (addr : Q.length+1=c) :
+    ∃ N : Carrier n, N.port=N.v+1 ∧ N.word=C.word ∧
+      N.u=a ∧ N.v=c ∧ N.depth=C.depth ∧
+      Replay 1 (Q++[firstRow3 C.u C.v (C.copy d).port a c])
+        (N.before++N.layout.blocks N.port d) := by
+  obtain ⟨N,a,w,u,v,d,_,run⟩ := recall_step_with_stem C adj d keep st later order addr
+  exact ⟨N,a,w,u,v,d,run⟩
 
 end LogicUnity.CrossRepo.WideNativePortRecallReplay
 

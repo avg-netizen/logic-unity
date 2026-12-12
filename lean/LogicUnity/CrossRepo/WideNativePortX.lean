@@ -12,7 +12,7 @@ open LogicUnity.CrossRepo.WideNativeThirdPort WideNativeArchiveWord WideNativeAr
 open LogicUnity.CrossRepo.WideNativeCarrierTransfer (frame preRows prefix_stable)
 open LogicUnity.CrossRepo.WideNativeThirdTransfer (Frame)
 open LogicUnity.CrossRepo.WideNativePortBottomSource (firstRow3)
-open LogicUnity.CrossRepo.WideNativePortRecallReplay (recall_step)
+open LogicUnity.CrossRepo.WideNativePortRecallReplay (StemExtends recall_step_with_stem)
 open LogicUnity.CrossRepo.WideNativePortRecallDescent (copy_zero retained)
 open LogicUnity.CrossRepo.WideNativePortWarmLanding (copies)
 open LogicUnity.CrossRepo.WideCleanupPair (stable_append_local)
@@ -69,9 +69,9 @@ theorem physical_child {n : ℕ} (C : Carrier n) (z : List ℕ) (k d : ℕ)
   rw [Carrier.band,eq,tape3_append]
   simp [tape3,word3,x3,active,cut,firstRow3,preRows,start,owner,frame,List.append_assoc]
 
-theorem x_recall_decrease {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1)
+theorem x_recall_decrease_with_stem {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1)
     (z : List ℕ) (k d : ℕ) (h : C.word=z++[k+1]) :
-    ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧
+    ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧ StemExtends C N ∧
       Replay 1 (active (C.copy (d+1)) z k) (active (N.copy d) z k) := by
   let D := C.copy (d+1)
   have pre : D.before<+:cut D z k := cut_keeps D z k
@@ -81,22 +81,22 @@ theorem x_recall_decrease {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1)
     have pos := (frame D z).wa
     exact uv.trans (vp.trans pos)
   have order : owner D z<start D z+k := by simp [start]; omega
-  obtain ⟨N,adjN,wordN,uN,vN,depN,run⟩ :=
-    recall_step C adj (d+1) pre (cut_stable D z k) later order (cut_at D z k)
+  obtain ⟨N,adjN,wordN,uN,vN,depN,stem,run⟩ :=
+    recall_step_with_stem C adj (d+1) pre (cut_stable D z k) later order (cut_at D z k)
   rw [physical_child N z k d (wordN.trans h)] at run
-  exact ⟨N,adjN,wordN,depN,run⟩
+  exact ⟨N,adjN,wordN,depN,stem,run⟩
 
-theorem x_descend {n : ℕ} (z : List ℕ) (k : ℕ) :
+theorem x_descend_with_stem {n : ℕ} (z : List ℕ) (k : ℕ) :
     ∀ (d : ℕ) (C : Carrier n),C.port=C.v+1 → C.word=z++[k+1] →
-      ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧
+      ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧ StemExtends C N ∧
         Replay d (active (C.copy d) z k) (active N z k)
   | 0,C,a,h => by
     rw [copy_zero]
-    exact ⟨C,a,rfl,rfl,.done _⟩
+    exact ⟨C,a,rfl,rfl,.refl _,.done _⟩
   | d+1,C,a,h => by
-    obtain ⟨N,b,w,l,step⟩ := x_recall_decrease C a z k d h
-    obtain ⟨T,c,w',l',rest⟩ := x_descend z k d N b (w.trans h)
-    refine ⟨T,c,w'.trans w,l'.trans l,?_⟩
+    obtain ⟨N,b,w,l,stem,step⟩ := x_recall_decrease_with_stem C a z k d h
+    obtain ⟨T,c,w',l',stem',rest⟩ := x_descend_with_stem z k d N b (w.trans h)
+    refine ⟨T,c,w'.trans w,l'.trans l,stem.trans stem',?_⟩
     simpa only [Nat.add_comm d 1] using step.append rest
 
 theorem adjacent_x {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List ℕ) (k : ℕ) :
@@ -113,20 +113,42 @@ theorem adjacent_x {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List ℕ)
   have run := hist.first_return (owner C z) (start C z+k) pos big (cut_stable C z k)
   simpa only [active,adj,firstRow3,firstRow,WideWarmRibbon.X_head,drainLimit] using run
 
-theorem child_x {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List ℕ) (k m : ℕ)
+theorem child_x_with_stem {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List ℕ) (k m : ℕ)
     (h : C.word=z++[k+1]) :
-    ∃ U : Carrier n, U.port=U.v+1 ∧ U.word=C.word ∧ U.depth=C.depth ∧
+    ∃ U : Carrier n, U.port=U.v+1 ∧ U.word=C.word ∧ U.depth=C.depth ∧ StemExtends C U ∧
       ∃ Q,E C.pattern (m+1)=some Q ∧
         Replay (WideNativePortWarmLanding.copies m+C.depth+1) Q (drainLimit U z k) := by
   let d := WideNativePortWarmLanding.copies m
   have openEq := C.opens m
   change E C.pattern (m+1)=some ((C.copy d).before++(C.copy d).band) at openEq
   rw [←C.copy_snoc d,physical_child C z k d h] at openEq
-  obtain ⟨U,adjU,wordU,dU,replay⟩ := x_descend z k d C adj h
+  obtain ⟨U,adjU,wordU,dU,stem,replay⟩ := x_descend_with_stem z k d C adj h
   have finish := adjacent_x U adjU z k
   rw [dU] at finish
-  refine ⟨U,adjU,wordU,dU,_,openEq,?_⟩
+  refine ⟨U,adjU,wordU,dU,stem,_,openEq,?_⟩
   simpa only [Nat.add_assoc] using replay.append finish
+
+theorem x_recall_decrease {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1)
+    (z : List ℕ) (k d : ℕ) (h : C.word=z++[k+1]) :
+    ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧
+      Replay 1 (active (C.copy (d+1)) z k) (active (N.copy d) z k) := by
+  obtain ⟨N,a,w,e,_,run⟩ := x_recall_decrease_with_stem C adj z k d h
+  exact ⟨N,a,w,e,run⟩
+
+theorem x_descend {n : ℕ} (z : List ℕ) (k d : ℕ) (C : Carrier n)
+    (adj : C.port=C.v+1) (h : C.word=z++[k+1]) :
+    ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧
+      Replay d (active (C.copy d) z k) (active N z k) := by
+  obtain ⟨N,a,w,e,_,run⟩ := x_descend_with_stem z k d C adj h
+  exact ⟨N,a,w,e,run⟩
+
+theorem child_x {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List ℕ) (k m : ℕ)
+    (h : C.word=z++[k+1]) :
+    ∃ U : Carrier n, U.port=U.v+1 ∧ U.word=C.word ∧ U.depth=C.depth ∧
+      ∃ Q,E C.pattern (m+1)=some Q ∧
+        Replay (WideNativePortWarmLanding.copies m+C.depth+1) Q (drainLimit U z k) := by
+  obtain ⟨N,a,w,e,_,Q,openEq,run⟩ := child_x_with_stem C adj z k m h
+  exact ⟨N,a,w,e,Q,openEq,run⟩
 
 end LogicUnity.CrossRepo.WideNativePortX
 

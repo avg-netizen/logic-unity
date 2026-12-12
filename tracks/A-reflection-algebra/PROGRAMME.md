@@ -1386,3 +1386,8 @@ counts strictly decreases its ordinal word measure.
 [A-R491–494](notes/A-R494.md) composes the full nonempty native
 carrier descent. The wide seed's remaining rank proof can be
 reduced to the empty adjacent carrier case.
+
+[A-R495–504](notes/A-R504.md) preserves the actual companion stem,
+eliminates the traced empty-carrier copy phase, and narrows the
+remaining target to older single-head limits. The positive-X
+payload choices also realize the exact auxiliary word height.

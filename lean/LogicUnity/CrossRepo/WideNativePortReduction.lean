@@ -12,7 +12,8 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideNativeArchiveCarrier WideNativeArchiveWord
 open LogicUnity.CrossRepo.WideNativeCarrierTransfer (frame)
 open LogicUnity.CrossRepo.WideNativePortWarmLanding (Landing adjacent_landing carrier_limit)
-open LogicUnity.CrossRepo.WideNativePortRecallDescent (descend_copies open_last)
+open LogicUnity.CrossRepo.WideNativePortRecallDescent (descend_copies_with_stem open_last retained)
+open LogicUnity.CrossRepo.WideNativePortRecallReplay (StemExtends)
 open LogicUnity.CrossRepo.WideNativePortTile (header header_tag warm_numeric)
 open LogicUnity.CrossRepo.WideNativePortTailReplay (rebased)
 open LogicUnity.CrossRepo.WideNativePortXLink WideNativePortCold
@@ -23,9 +24,9 @@ open LogicUnity.CrossRepo.WideNativeCompanionExit (launch WarmCalls launch_leaf_
 open LogicUnity.CrossRepo.WideFirstXDrain WideNormalizationTrace
 open LogicUnity.CrossRepo.RawMacroLeaves RawNumericLeaves
 
-theorem leaf_replays {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
+theorem leaf_replays_with_stem {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
     (adj : C.port=C.v+1) (j : WarmCalls (header W adj)) :
-    ∃ N : Carrier (2*r+1),N.port=N.v+1 ∧ N.word=z ∧ ∃ k,Replay k j.2.1 N.pattern := by
+    ∃ N : Carrier (2*r+1),N.port=N.v+1 ∧ N.word=z ∧ StemExtends C N ∧ ∃ k,Replay k j.2.1 N.pattern := by
   obtain ⟨D,shape,keep⟩ := launch_leaf_kept (header W adj) j.1 j.2
   change W.chart.older<+:D.prefixRows at keep
   have later : C.u<D.a := by
@@ -37,19 +38,33 @@ theorem leaf_replays {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing
       D.prefixRows++[hook C.u C.v ((frame C z).owner+1) D.a D.c] := rfl
   have step := WideNativePortTailReplay.replay W adj D.first D.addr D.stable keep later
   rw [shape,eq]
-  exact ⟨_,rfl,rfl,_,step⟩
+  have prior : C.before<+:D.prefixRows := (retained C z).trans
+    (W.earlier.trans ((List.prefix_append ..).trans keep))
+  let N := rebased C z D.first D.addr D.stable (W.chart.base_in_older.trans keep) later
+  exact ⟨N,rfl,rfl,⟨prior,rfl,rfl,rfl⟩,_,step⟩
+
+theorem leaf_replays {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
+    (adj : C.port=C.v+1) (j : WarmCalls (header W adj)) :
+    ∃ N : Carrier (2*r+1),N.port=N.v+1 ∧ N.word=z ∧ ∃ k,Replay k j.2.1 N.pattern := by
+  obtain ⟨N,a,w,_,k,run⟩ := leaf_replays_with_stem W adj j
+  exact ⟨N,a,w,k,run⟩
 
 theorem replay_ranked {p q : Pat} {k : ℕ} (ev : Replay k p q) (hq : Ranked q) : Ranked p := by
   obtain ⟨α,hα⟩ := hq
   exact ⟨α,ev.rank_iff.mpr hα⟩
 
-theorem warm_ranked_of_tail {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
-    (adj : C.port=C.v+1) (ranks : ∀ N : Carrier (2*r+1),N.port=N.v+1→N.word=z→Ranked N.pattern) :
+theorem warm_ranked_of_tail_with_stem {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
+    (adj : C.port=C.v+1) (ranks : ∀ N : Carrier (2*r+1),N.port=N.v+1→N.word=z→StemExtends C N→Ranked N.pattern) :
     Ranked W.chart.pattern := by
   have all (j : WarmCalls (header W adj)) : Ranked j.2.1 := by
-    obtain ⟨N,a,w,k,run⟩ := leaf_replays W adj j
-    exact replay_ranked run (ranks N a w)
+    obtain ⟨N,a,w,stem,k,run⟩ := leaf_replays_with_stem W adj j
+    exact replay_ranked run (ranks N a w stem)
   exact ⟨_,(warm_numeric W adj).mpr ⟨all,rfl⟩⟩
+
+theorem warm_ranked_of_tail {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
+    (adj : C.port=C.v+1) (ranks : ∀ N : Carrier (2*r+1),N.port=N.v+1→N.word=z→Ranked N.pattern) :
+    Ranked W.chart.pattern :=
+  warm_ranked_of_tail_with_stem W adj (fun N a w _=>ranks N a w)
 
 theorem ranked_openings {p : Pat} (cl : case p=.limit)
     (go : ∀ m : ℕ,∃ q,E p (m+1)=some q ∧ Ranked q) : Ranked p := by
@@ -59,9 +74,9 @@ theorem ranked_openings {p : Pat} (cl : case p=.limit)
   have iffRank := limit_rank_iff_replay (α:=⨆ m,v m) cl openEq (fun m=>Replay.done (Q m))
   exact ⟨_,iffRank.mpr ⟨v,hv,rfl⟩⟩
 
-theorem zero_last {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : List ℕ)
+theorem zero_last_with_stem {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : List ℕ)
     (eq : C.word=z++[0])
-    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→Replaces N.word C.word→Ranked N.pattern) :
+    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→StemExtends C N→Replaces N.word C.word→Ranked N.pattern) :
     Ranked C.pattern := by
   apply ranked_openings (carrier_limit C)
   intro m
@@ -69,21 +84,21 @@ theorem zero_last {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : List
   have e := C.opens m
   change E C.pattern (m+1)=some ((C.copy d).before++(C.copy d).band) at e
   rw [←C.copy_snoc,open_last C z eq] at e
-  obtain ⟨U,a,w,depth,run⟩ := descend_copies (r:=r) z d C adj eq
+  obtain ⟨U,a,w,depth,stem,run⟩ := descend_copies_with_stem (r:=r) z d C adj eq
   obtain ⟨W,finish⟩ := adjacent_landing U z a
-  refine ⟨_,e,replay_ranked (run.append finish) (warm_ranked_of_tail W a ?_)⟩
-  intro N adjN nw
-  apply go N adjN
+  refine ⟨_,e,replay_ranked (run.append finish) (warm_ranked_of_tail_with_stem W a ?_)⟩
+  intro N adjN nw nextStem
+  apply go N adjN (stem.trans nextStem)
   rw [nw,eq]
   simpa only [List.append_nil] using Replaces.last z 0 [] (by simp)
 
-theorem positive_last {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : List ℕ)
+theorem positive_last_with_stem {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : List ℕ)
     (k : ℕ) (eq : C.word=z++[k+1])
-    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→Replaces N.word C.word→Ranked N.pattern) :
+    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→StemExtends C N→Replaces N.word C.word→Ranked N.pattern) :
     Ranked C.pattern := by
   apply ranked_openings (carrier_limit C)
   intro m
-  obtain ⟨U,adjU,eqU,dU,Q,e,replay⟩ := child_frame C adj z k m eq
+  obtain ⟨U,adjU,eqU,dU,stem,Q,e,replay⟩ := child_frame_with_stem C adj z k m eq
   refine ⟨Q,e,replay_ranked replay ?_⟩
   let F := firstFrame U adjU z k
   apply (xDrain_rank_iff k F).mpr
@@ -94,15 +109,15 @@ theorem positive_last {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : 
   let cold := coldTape T l
   have opened := cold_physical T adjU l
   obtain ⟨W,finish⟩ := adjacent_landing U cold.word adjU
-  refine ⟨_,opened,replay_ranked finish (warm_ranked_of_tail W adjU ?_)⟩
-  intro N adjN nw
-  apply go N adjN
+  refine ⟨_,opened,replay_ranked finish (warm_ranked_of_tail_with_stem W adjU ?_)⟩
+  intro N adjN nw nextStem
+  apply go N adjN (stem.trans nextStem)
   rw [nw,←eqU]
   exact cold_smaller U adjU z k (eqU.trans eq) x l
 
-theorem nonempty_ranked {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1)
+theorem nonempty_ranked_with_stem {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1)
     (nonempty : C.word≠[])
-    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→Replaces N.word C.word→Ranked N.pattern) :
+    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→StemExtends C N→Replaces N.word C.word→Ranked N.pattern) :
     Ranked C.pattern := by
   obtain ⟨z,k,e⟩ : ∃ z k,C.word=z++[k] := by
     have fact : ∀ w : List ℕ,w≠[]→∃ z k,w=z++[k] := by
@@ -112,8 +127,26 @@ theorem nonempty_ranked {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1)
       | append_singleton l k _ => intro _; exact ⟨l,k,rfl⟩
     exact fact C.word nonempty
   cases k with
-  | zero => exact zero_last C adj z e go
-  | succ k => exact positive_last C adj z k e go
+  | zero => exact zero_last_with_stem C adj z e go
+  | succ k => exact positive_last_with_stem C adj z k e go
+
+theorem zero_last {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : List ℕ)
+    (eq : C.word=z++[0])
+    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→Replaces N.word C.word→Ranked N.pattern) :
+    Ranked C.pattern :=
+  zero_last_with_stem C adj z eq (fun N a _ lt=>go N a lt)
+
+theorem positive_last {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1) (z : List ℕ)
+    (k : ℕ) (eq : C.word=z++[k+1])
+    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→Replaces N.word C.word→Ranked N.pattern) :
+    Ranked C.pattern :=
+  positive_last_with_stem C adj z k eq (fun N a _ lt=>go N a lt)
+
+theorem nonempty_ranked {r : ℕ} (C : Carrier (2*r+1)) (adj : C.port=C.v+1)
+    (nonempty : C.word≠[])
+    (go : ∀ N : Carrier (2*r+1),N.port=N.v+1→Replaces N.word C.word→Ranked N.pattern) :
+    Ranked C.pattern :=
+  nonempty_ranked_with_stem C adj nonempty (fun N a _ lt=>go N a lt)
 
 theorem ranks_iff_empty (r : ℕ) :
     (∀ C : Carrier (2*r+1),C.port=C.v+1→Ranked C.pattern) ↔

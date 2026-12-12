@@ -14,6 +14,7 @@ open LogicUnity.CrossRepo.WideNativeArchiveWord WideNativeThirdPort WideMixedLim
 open LogicUnity.CrossRepo.WideNativeCarrierTransfer (frame preRows prefix_stable)
 open LogicUnity.CrossRepo.WideNativeColdCopy (bodyAt bodyAt_length bodyAt_shift)
 open LogicUnity.CrossRepo.WideNativePortRecallDescent (retained)
+open LogicUnity.CrossRepo.WideNativePortRecallReplay (StemExtends)
 open LogicUnity.CrossRepo.WideNativePortWarmLanding (carrier_limit)
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.WideNormalizationTrace
@@ -68,13 +69,21 @@ theorem firstFrame_body {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List
   change body3 C.u C.v C.port (owner C z) n=_
   rw [adj,body3_eq]
 
+theorem child_frame_with_stem {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List ℕ) (k m : ℕ)
+    (h : C.word=z++[k+1]) :
+    ∃ (U : Carrier n) (adjU : U.port=U.v+1), U.word=C.word ∧ U.depth=C.depth ∧ StemExtends C U ∧
+      ∃ Q,E C.pattern (m+1)=some Q ∧
+        Replay (WideNativePortWarmLanding.copies m+C.depth+1) Q (firstFrame U adjU z k).pattern := by
+  obtain ⟨U,b,w,d,stem,Q,eq,run⟩ := child_x_with_stem C adj z k m h
+  exact ⟨U,b,w,d,stem,Q,eq,(firstFrame_pattern U b z k).symm ▸ run⟩
+
 theorem child_frame {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (z : List ℕ) (k m : ℕ)
     (h : C.word=z++[k+1]) :
     ∃ (U : Carrier n) (adjU : U.port=U.v+1), U.word=C.word ∧ U.depth=C.depth ∧
       ∃ Q,E C.pattern (m+1)=some Q ∧
         Replay (WideNativePortWarmLanding.copies m+C.depth+1) Q (firstFrame U adjU z k).pattern := by
-  obtain ⟨U,b,w,d,Q,eq,run⟩ := child_x C adj z k m h
-  exact ⟨U,b,w,d,Q,eq,(firstFrame_pattern U b z k).symm ▸ run⟩
+  obtain ⟨U,a,w,e,_,Q,eq,run⟩ := child_frame_with_stem C adj z k m h
+  exact ⟨U,a,w,e,Q,eq,run⟩
 
 structure Tape {n k : ℕ} (C : Carrier n) (F : FirstXFrame C.u C.v k) where
   word : List ℕ
