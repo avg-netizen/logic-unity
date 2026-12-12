@@ -1048,3 +1048,9 @@ for the top-arity constructions: κ distinct maps to one
 uniform κ-complete target suffice without normality.
 Unbounded smaller multiplicities for that same target
 can be assembled by a dependent sum.
+
+[A-R331](notes/A-R331.md) checks the literal two-move bottom
+return for a shifted parent. The source interface records a
+bounded slice, its first predecessor, and its suitable-row
+anchors; the new window retains all three. This local result
+does not assume a native parent address.
