@@ -2029,3 +2029,37 @@ All nine dependency revisions matched, with no content changes or
 untracked files after ignoring file modes.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## 2026-12-11 — X0018-d0e462e6 · Tracks A and C
+
+- [A-R238](tracks/A-reflection-algebra/notes/A-R238.md) proves the
+  ordinary extension test at λ through the next epsilon. The first
+  replacement works uniformly for all second-block lengths.
+  [A-R241](tracks/A-reflection-algebra/notes/A-R241.md) supplies the
+  signed matrix transport. A least failing maximum in the full test
+  would have to be principal and contain a bounded atom above λ.
+- [A-R239](tracks/A-reflection-algebra/notes/A-R239.md) separates μ
+  from the least next-epsilon reach and its doubled partner.
+  [A-R240](tracks/A-reflection-algebra/notes/A-R240.md) places the
+  supremum of all finite long-partner minima strictly below the second
+  tower minimum. Both arcs have exact caps even in higher orders.
+- [C-R87](tracks/C-collatz/notes/C-R87.md) excludes matching end
+  pairs and one annihilation direction in regular QPN.
+  [C-R88](tracks/C-collatz/notes/C-R88.md) bounds the NPQ scales.
+  [C-R89](tracks/C-collatz/notes/C-R89.md) proves the common
+  invariant line, entrywise binary disagreement and an ambient
+  product identity for arbitrary interspersed digits.
+
+Added 11 modules and 49 public theorem registrations. Existing
+pad certificates and their dependencies account for most of the
+larger verification scope. The 188-file Lineages overlay remains
+pinned at `0b62da0e`.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,185 local modules and 12,459 Unity theorems with only
+`propext`, `Classical.choice` and `Quot.sound` allowed.
+All 1,193 [receipt](lean/verification/results/transfer.json) hashes
+matched. All nine Lake dependencies matched their pinned revisions
+with no content changes or untracked files after ignoring file modes.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

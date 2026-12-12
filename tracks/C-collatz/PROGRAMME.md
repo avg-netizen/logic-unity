@@ -475,3 +475,19 @@ the corresponding binary link vanishes. All three ternary links
 must be positive. Test the equality cases against visibility and
 the strict cases against the quantitative link bounds. The three
 end-pair profiles and isolated singleton residual are still open.
+
+## X0018 — 2026-12-11
+
+[C-R87](notes/C-R87.md) excludes the matching end pairs and the
+finite QPN branch with all middle trits zero and F(T−F) = 0 on
+the pair. [C-R88](notes/C-R88.md) bounds the matching sink and
+the middle trit-zero scale in NPQ. [C-R89](notes/C-R89.md)
+forces entrywise binary disagreement on a finite actual pair and
+a common invariant line for all digits.
+
+For the remaining nonmatching candidates, test affine balances using
+the leading product L B R with B equal to trit one. Arbitrary trits
+may occur among the masks. The vanishing thresholds count binary
+differences only. Track the affine offsets separately and retain
+the split fixed by the order. The three profiles of C-R83 still have
+open cases. General real dimension four remains the target.

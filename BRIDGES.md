@@ -887,3 +887,24 @@ first rows differ.
 places both coordinates of each closed endpoint in the signed II-6
 core. The final rank remains below SVO. This gives an operation
 calibration inside the known region of the core.
+
+## 2026-12-11 — X0018 · Testing the reach thresholds against the signed core
+
+The two long-partner criteria from [A-R50](tracks/A-reflection-algebra/notes/A-R50.md)
+now have least realizations in the original additive presentation.
+The [finite family](tracks/A-reflection-algebra/notes/A-R240.md)
+and the [doubled partner](tracks/A-reflection-algebra/notes/A-R239.md)
+both stop strictly inside the ordinary signed core. The base and partner
+share their exact endpoint even in higher presentations. A translation
+to literal Qi rows still needs an operation realizing these endpoints.
+
+The [upward move](tracks/A-reflection-algebra/notes/A-R238.md)
+transports arbitrary signed extensions over a fixed replacement up
+to the next epsilon. The [matrix proof](tracks/A-reflection-algebra/notes/A-R241.md)
+explains why the assignment may be chosen after the challenge. Only
+its effect on the fixed first tuple has to be known in advance.
+
+In Track C, [the common invariant line](tracks/C-collatz/notes/C-R89.md)
+allows arbitrary binary and ternary factors in the masks on either
+side of a trit-one pad. This extends the leading calculation used in
+the finite binary balances to words with interspersed trits.

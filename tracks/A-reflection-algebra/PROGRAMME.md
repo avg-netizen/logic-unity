@@ -438,3 +438,22 @@ identifies b as the next IV-6 intersection point after a.
    determine the literal operation on the closing leaf and whether
    its children still have least-source reflection targets. Marker
    depth zero alone gives no proof of termination at ordinal zero.
+
+## X0018 — 2026-12-11
+
+[A-R238](notes/A-R238.md) solves the singleton test proposed in X0017
+and every first tuple below the next epsilon. The upward move can fix
+earlier parameters and lift a replacement chosen before the second
+tuple. Next treat principal tuples containing an epsilon atom strictly
+above λ but below e(ω+1). Such an atom has a bounded cap. The current
+move starts all later atoms at unbounded points and then minimizes.
+It does not guarantee a prescribed final image for a bounded atom.
+Test whether an exact cap and its hereditary support suffice to
+prescribe that image for every extension of a fixed length.
+
+[A-R239](notes/A-R239.md) settles the next-epsilon comparison with μ.
+[A-R240](notes/A-R240.md) places the entire finite long-partner
+sequence strictly below the second tower minimum. A first literal
+translation beyond SVO should realize the shared cap at b+a·2 for
+b = a^a, including the partner arc. External notation identifications
+remain separate from the original-presentation theorems.

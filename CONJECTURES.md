@@ -2193,3 +2193,32 @@ finite sample works for every finite selection of paths through
 that step. A recursion for later expansions of closed rows remains open.
 [A-R233](tracks/A-reflection-algebra/notes/A-R233.md)
 [A-R234](tracks/A-reflection-algebra/notes/A-R234.md)
+
+## 2026-12-11 — X0018 · Extension tests, first-row thresholds and mixed products
+
+**CALIBRATION, proved in Lean.** Among IV-6 intersection points,
+the first accumulation point λ is exactly the first to pass the
+uniform ordinary extension test up to the next epsilon. At λ the
+replacement works for every extension length simultaneously.
+For the test up to the next intersection point, one may restrict to
+principal first tuples containing a bounded epsilon atom above λ.
+Whether λ equals the first proper second-row source remains open.
+[A-R238](tracks/A-reflection-algebra/notes/A-R238.md)
+
+**CONSTRAINT, proved in Lean.** The conjecture that μ is the least
+x reaching ε_(x+1) is false. The least such x is H = supₖ towerMinimum k.
+Even its doubled partner lies strictly below μ. The least x > 1
+reaching x^x is strictly above SVO and strictly below H.
+The comparisons with external ordinal notation use the source argument
+in A-R50. [A-R239](tracks/A-reflection-algebra/notes/A-R239.md)
+[A-R240](tracks/A-reflection-algebra/notes/A-R240.md)
+
+**CONSTRAINT, proved in Lean.** Matching actual end pairs with singleton
+complement are excluded. In the finite case, the binary minors must
+differ in every entry, the middle trit must be invertible on the pair,
+and a common invariant line forces a zero product across any two
+differences. The full leading product vanishes with the corresponding
+1+2 or 2+1 split around trit one. Finite nonmatching branches remain.
+[C-R87](tracks/C-collatz/notes/C-R87.md)
+[C-R88](tracks/C-collatz/notes/C-R88.md)
+[C-R89](tracks/C-collatz/notes/C-R89.md)

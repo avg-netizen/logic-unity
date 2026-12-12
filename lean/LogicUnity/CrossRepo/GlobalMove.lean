@@ -117,18 +117,18 @@ private theorem choose_endpoints (hR : presents (· ≤ 1) true R) (F : Finset O
 /-- Turn a simultaneous placement rule on finite ordered epsilon atoms
 into a signed move on arbitrary samples. The relation L records the
 desired bound on each image and any fixed atoms. -/
-theorem epsilon_move_of_placement (hR : presents (· ≤ 1) true R) (F : Finset O)
+theorem signed_epsilon_placement (hR : presents (· ≤ 1) true R) (F : Finset O)
     (L : O → O → Prop)
     (place : ∀ {ι : Type 1} [LinearOrder ι] [Fintype ι] (f : ι→O)
       (S U : Finset ι) (t : ι→EpsTerm ι), StrictMono f → (∀ i,(ω:O)^f i=f i) →
       (∀ i∈S ∪ U,(t i).Valid f) → (∀ i∈S,RowOneExactCap R (f i) ((t i).val f)) →
       (∀ i∈U,f i∈unboundedRowOne R) → (∀ i∈S ∪ U,R 1 (f i) ((t i).val f)) →
       ∃ h : ι→O, StrictMono h ∧ (∀ i,(ω:O)^h i=h i) ∧ (∀ i,L (f i) (h i)) ∧
-        h≤f ∧ (∀ i∈S ∪ U,R 1 (h i) ((t i).val h)) ∧
+        (∀ i∈S ∪ U,R 1 (h i) ((t i).val h)) ∧
         ∀ i∈S,RowOneExactCap R (h i) ((t i).val h)) :
     ∃ (E : Finset EpsilonAtom) (g : {i : EpsilonAtom // i ∈ E} → O),
       StrictMono g ∧ (∀ i, (ω:O)^g i = g i) ∧
-      (∀ i, L i.val.val (g i)) ∧ (∀ i, g i ≤ i.val.val) ∧
+      (∀ i, L i.val.val (g i)) ∧
       (∀ x ∈ F, (EpsTerm.code x).support ⊆ E) ∧
       (∀ x ∈ F, ∀ y ∈ F, (ω : O)^x=x →
         (R 1 x y ↔ R 1 (moveByEpsilon E g x) (moveByEpsilon E g y))) := by
@@ -166,9 +166,9 @@ theorem epsilon_move_of_placement (hR : presents (· ≤ 1) true R) (F : Finset 
     obtain ⟨h,k⟩ := (Finset.mem_filter.mp hi).2
     rw [T i h]
     exact (c _ h).2.1 k
-  obtain ⟨h,hm,he,B,hf,H,A⟩ := place f S U t fm fe V exactS
+  obtain ⟨h,hm,he,B,H,A⟩ := place f S U t fm fe V exactS
     (fun _ hi=>(Finset.mem_filter.mp hi).2.2) pos
-  refine ⟨E,h,hm,he,B,hf,base,?_⟩
+  refine ⟨E,h,hm,he,B,base,?_⟩
   intro x hx y hy xe
   let u : EpsilonAtom := ⟨x,xe⟩
   have uE : u∈E := by
@@ -193,6 +193,28 @@ theorem epsilon_move_of_placement (hR : presents (· ≤ 1) true R) (F : Finset 
       exact ((c x hx).2.1 ub).2 y xy |>.trans (M.trans (exactH.2 _ mh).symm)
   · exact iff_of_false (fun e=>xy (presented_row_le hR le_rfl e))
       (fun e=>xy (L.mpr (presented_row_le hR le_rfl e)))
+
+/-- Downward specialization for minimality arguments. -/
+theorem epsilon_move_of_placement (hR : presents (· ≤ 1) true R) (F : Finset O)
+    (L : O → O → Prop)
+    (place : ∀ {ι : Type 1} [LinearOrder ι] [Fintype ι] (f : ι→O)
+      (S U : Finset ι) (t : ι→EpsTerm ι), StrictMono f → (∀ i,(ω:O)^f i=f i) →
+      (∀ i∈S ∪ U,(t i).Valid f) → (∀ i∈S,RowOneExactCap R (f i) ((t i).val f)) →
+      (∀ i∈U,f i∈unboundedRowOne R) → (∀ i∈S ∪ U,R 1 (f i) ((t i).val f)) →
+      ∃ h : ι→O, StrictMono h ∧ (∀ i,(ω:O)^h i=h i) ∧ (∀ i,L (f i) (h i)) ∧
+        h≤f ∧ (∀ i∈S ∪ U,R 1 (h i) ((t i).val h)) ∧
+        ∀ i∈S,RowOneExactCap R (h i) ((t i).val h)) :
+    ∃ (E : Finset EpsilonAtom) (g : {i : EpsilonAtom // i ∈ E} → O),
+      StrictMono g ∧ (∀ i, (ω:O)^g i = g i) ∧
+      (∀ i, L i.val.val (g i)) ∧ (∀ i, g i ≤ i.val.val) ∧
+      (∀ x ∈ F, (EpsTerm.code x).support ⊆ E) ∧
+      (∀ x ∈ F, ∀ y ∈ F, (ω : O)^x=x →
+        (R 1 x y ↔ R 1 (moveByEpsilon E g x) (moveByEpsilon E g y))) := by
+  obtain ⟨E,g,gm,ge,K,S,T⟩ := signed_epsilon_placement hR F (fun x y=>L x y ∧ y≤x) (by
+    intro ι _ _ f S U t fm fe tv caps ub pos
+    obtain ⟨g,gm,ge,K,le,P,A⟩ := place f S U t fm fe tv caps ub pos
+    exact ⟨g,gm,ge,fun i=>⟨K i,le i⟩,P,A⟩)
+  exact ⟨E,g,gm,ge,fun i=>(K i).1,fun i=>(K i).2,S,T⟩
 
 /-- An arbitrary finite sample has a downward assignment into the open
 initial segment below μ. Every epsilon-source test is reflected as well

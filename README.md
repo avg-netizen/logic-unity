@@ -2,6 +2,32 @@
 
 Private. Opened 2026-12-09.
 
+## X0018 — The next-epsilon threshold lies strictly below μ · 2026-12-11
+
+**μ is strictly larger than the least x reaching ε_(x+1).**
+Even the doubled partner of that least source lies below μ.
+The [doubled-partner proof](tracks/A-reflection-algebra/notes/A-R239.md)
+and [long-partner family](tracks/A-reflection-algebra/notes/A-R240.md)
+compute the reflection thresholds in Lean. Identifying them with
+Wilken's external ordinal notation still uses the source argument.
+
+[The first II-6 extension test](tracks/A-reflection-algebra/notes/A-R238.md)
+holds at λ for every first tuple below the next epsilon. A single
+replacement works for every extension length. A counterexample to
+the full test would require a principal first tuple with a bounded
+epsilon atom above λ. Whether λ is the first proper second-row
+source remains open.
+
+In dimension four, [matching end pairs are excluded](tracks/C-collatz/notes/C-R87.md).
+For a finite actual pair with singleton complement, the two binary
+matrices must differ in all four entries. Their difference determines
+[a line preserved by all five digits](tracks/C-collatz/notes/C-R89.md).
+[Further scale bounds](tracks/C-collatz/notes/C-R88.md) constrain NPQ.
+General dimension four remains open.
+
+[Transfer verification](lean/verification/README.md#transfer-profile)
+covers 1,185 local modules and 12,459 Unity theorems.
+
 ## X0017 — Which II-6 witnesses fit below the first target? · 2026-12-11
 
 Let (a,b) be the first proper additive second-row pair. Its endpoints
