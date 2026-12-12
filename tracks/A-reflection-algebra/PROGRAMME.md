@@ -695,3 +695,17 @@ switch index, the surviving front must be all anchors with the
 same earlier owner as the original final anchor block. The
 shortest side choice and rank of separated terminal anchors
 remain open.
+
+[A-R273](notes/A-R273.md) states the exact reusable literal-rank
+contract after finite M and deletion normalization. Each remaining
+successor or positive E call must be accessible. Labels then give
+the exact rank when each normalized fan is bounded and cofinal;
+the external notation need not use the same branch indices.
+
+[A-R274](notes/A-R274.md) allows the same copied suffix to have a
+different rank increment in each context. A literal pointer over a
+prefix below L(1) reaches that value through positive increments
+exactly when the individual increments lie below it and are
+cofinal there. The Wilken term staircase x ↦ θ(Ω^x) supplies a
+specific cofinal target; the open construction is an actual raw
+suffix that implements that growth and retains both reflection arcs.

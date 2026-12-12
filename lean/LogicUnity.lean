@@ -457,6 +457,8 @@ import LogicUnity.CrossRepo.WindowCoreSupplier
 import LogicUnity.CrossRepo.WindowFirstLongSeed
 import LogicUnity.CrossRepo.WindowPowerCharts
 import LogicUnity.CrossRepo.WindowOrderCoding
+import LogicUnity.CrossRepo.RawMacroRank
+import LogicUnity.CrossRepo.VariablePointer
 import LogicUnity.CrossRepo.WindowDilation
 import LogicUnity.CrossRepo.WindowReplay
 import LogicUnity.Lanes.AstraA6.OwnerReset

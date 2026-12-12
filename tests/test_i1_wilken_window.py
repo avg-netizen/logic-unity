@@ -84,3 +84,13 @@ def test_coherent_composition_and_actual_completion():
             closer = w.window(w1)
             assert closer[prev + 1] == code
             assert w.compare(closer[prev], code) < 0
+
+
+def test_big_veblen_staircase_has_strict_growth_and_absorption():
+    assert w.staircase(0) == w.theta(w.ZERO)
+    for n in range(8):
+        a, b = w.staircase(n), w.staircase(n + 1)
+        assert w.support(b.children[0]) == a
+        assert w.compare(a, b) < 0
+        assert w.compare(b, w.A) < 0
+        assert w.add(a, b) == b

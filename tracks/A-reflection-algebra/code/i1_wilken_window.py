@@ -98,6 +98,24 @@ AFTER_CAP = add(CAP, ONE)
 SEED = (ZERO, A, DOUBLE, PARTNER, CAP, AFTER_CAP)
 
 
+def staircase_step(a: Term) -> Term:
+    """theta(Omega^a) on the countable epsilon codes of the staircase."""
+    if a.tag != "theta":
+        raise ValueError("step expects a countable epsilon code")
+    # Omega^a = omega^(Omega*a) = omega^(omega^(Omega+a)).
+    return theta(omega_pow(omega_pow(add(OMEGA1, a))))
+
+
+@cache
+def staircase(n: int) -> Term:
+    """A specific source-backed cofinal sequence below the Big Veblen cut."""
+    if n < 0:
+        raise ValueError("negative staircase index")
+    if not n:
+        return theta(ZERO)
+    return staircase_step(staircase(n - 1))
+
+
 @cache
 def expressions(size: int) -> frozenset[Term]:
     """All distinct normal values of expressions of the given size.
