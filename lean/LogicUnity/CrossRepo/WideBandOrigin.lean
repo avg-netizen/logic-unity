@@ -85,6 +85,11 @@ def Origin.copy {P U : Pat} (H : HeadExit P) {q : ℕ} {B : Band U H.u H.v q}
   · rw [p.2,List.head?_map,O.seed,Option.map_some]
     exact congrArg some (mapped_seed H O.order O.oldAbove O.gap)
 
+def Origin.copyPrefix {P U : Pat} {H : HeadExit P} {q : ℕ}
+    (O : Origin H.band) (B : Band U H.u H.v q) (pre : U<+:H.earlier)
+    (lo : H.v+2<q) (hi : q<H.anchor) : Origin (copy_cert H B lo hi) :=
+  (O.clip B pre lo).copy H (pre.trans H.retained) lo hi
+
 def Origin.toLink {P : Pat} {H : HeadExit P} (O : Origin H.band)
     (single : H.band.rows.length=1) : SeedLink H := by
   have pre : H.band.earlier<+:H.earlier := ⟨H.band.rows,H.band.shape.symm⟩

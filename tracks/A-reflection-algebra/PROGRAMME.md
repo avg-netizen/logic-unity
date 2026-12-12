@@ -1245,3 +1245,9 @@ of the first translated seed. [A-R374](notes/A-R374.md)
 checks an abstract archive potential for cell copies
 and wakes. [A-R375](notes/A-R375.md) carries the actual
 native-linked band through the earlier cold drains.
+
+[A-R376](notes/A-R376.md) pins the older source at
+a reopened warm owner. [A-R377](notes/A-R377.md)
+preserves that source through all actual packet
+states. [A-R378](notes/A-R378.md) retains its
+origin at the final cold singleton targets.

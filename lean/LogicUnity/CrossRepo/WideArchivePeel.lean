@@ -9,14 +9,14 @@ open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareExit WideBareRibbon WideWarmReread WideRereadStep WideRibbonPrefix
 open LogicUnity.CrossRepo.WidePackedWarmStep WidePackedChildStep WidePackedWord WideWarmArchiveRun
-open LogicUnity.CrossRepo.WideLastWarmClone WideLastXArchive WideArchiveTransport
+open LogicUnity.CrossRepo.WideLastWarmClone WideLastXArchive WideArchiveTransport WideBandOrigin
 open LogicUnity.CrossRepo.WideWarmExit WideNormalizationTrace WideBareX WideRenewedBottom
 open LogicUnity.CrossRepo.WideRereadCollar WideXDrain
 
 theorem peel {P : Pat} {k r d n : ℕ} (H : HeadExit P) (even : k=2*r)
-    (T : WarmTail H.earlier H.u H.v H.parent k d)
+    (O : Origin H.band) (T : WarmTail H.earlier H.u H.v H.parent k d)
     (rest : WarmRun H.u H.v k d T.prefixRows T.owner n) :
-    ∃ (Q : Pat) (G : HeadExit Q),Nonempty (WarmRun G.u G.v k (d+1) G.earlier G.parent n) ∧
+    ∃ (Q : Pat) (G : HeadExit Q),Nonempty (Origin G.band) ∧ Nonempty (WarmRun G.u G.v k (d+1) G.earlier G.parent n) ∧
       G.band.rows.length+T.window.length=H.band.rows.length ∧
       (∀ α : Ordinal.{0},HasRankRaw P α ↔ HasRankRaw Q α) := by
   let F : WarmHeadExit P k := ⟨H,d,T⟩
@@ -35,7 +35,14 @@ theorem peel {P : Pat} {k r d n : ℕ} (H : HeadExit P) (even : k=2*r)
     change C.v=H.site at hv
     change C.parent=R.owner at hp
     omega
-  refine ⟨J.window.older,G,?_,?_,?_⟩
+  let mapped := O.copyPrefix T.band pre0 T.packing.before (T.before.trans H.beforeAnchor)
+  have newO : Origin R.band := mapped.extend R.band (show R.prefixRows<+:R.prefixRows from ⟨[],by simp⟩)
+  refine ⟨J.window.older,G,?_,?_,?_,?_⟩
+  · have old : ∃ B : Band R.prefixRows C.u C.v C.parent,Nonempty (Origin B) := by
+      rw [hu,hv,hp]
+      exact ⟨R.band,⟨newO⟩⟩
+    obtain ⟨B,⟨link⟩⟩ := old
+    exact ⟨link.extend G.band (show R.prefixRows<+:R.prefixRows from ⟨[],by simp⟩)⟩
   · change Nonempty (WarmRun C.u C.v k (d+1) R.prefixRows C.parent n)
     rw [hu,hv,hp]
     exact moved
@@ -61,27 +68,27 @@ theorem castEndX_word {P : Pat} {u v p k d d' : ℕ} (X : EndX P u v p k d) (h :
 
 theorem peel_to_collar {k r : ℕ} (even : k=2*r) :
     ∀ (n : ℕ) {P : Pat} (H : HeadExit P) {d : ℕ},
-      WarmRun H.u H.v k d H.earlier H.parent n →
+      Origin H.band → WarmRun H.u H.v k d H.earlier H.parent n →
     ∃ (Q : Pat) (G : HeadExit Q) (D : EndX G.earlier G.u G.v G.parent k (d+n)),
-      D.packing.word=[0] ∧ G.band.rows.length+(3*k+7)*n=H.band.rows.length ∧
+      Nonempty (Origin G.band) ∧ D.packing.word=[0] ∧ G.band.rows.length+(3*k+7)*n=H.band.rows.length ∧
       (∀ α : Ordinal.{0},HasRankRaw P α ↔ HasRankRaw Q α) := by
   intro n
   induction n with
   | zero =>
-    intro P H d A
+    intro P H d O A
     cases A with
-    | collar _ X one => exact ⟨P,H,X,one,by simp,fun _=>Iff.rfl⟩
+    | collar _ X one => exact ⟨P,H,X,⟨O⟩,one,by simp,fun _=>Iff.rfl⟩
   | succ n ih =>
-    intro P H d A
+    intro P H d O A
     cases A with
     | snoc T rest =>
-      obtain ⟨Q,G,⟨U⟩,len,rank⟩ := peel H even T rest
-      obtain ⟨Z,J,X,one,sl,tail⟩ := ih G U
+      obtain ⟨Q,G,⟨O'⟩,⟨U⟩,len,rank⟩ := peel H even O T rest
+      obtain ⟨Z,J,X,link,one,sl,tail⟩ := ih G O' U
       have rel : d+1+n=d+(n+1) := by omega
       let typed : EndX J.earlier J.u J.v J.parent k (d+(n+1)) :=
         Eq.mp (congrArg (EndX J.earlier J.u J.v J.parent k) rel) X
       have word : typed.packing.word=[0] := (castEndX_word X rel).trans one
-      refine ⟨Z,J,typed,word,?_,fun a=>(rank a).trans (tail a)⟩
+      refine ⟨Z,J,typed,link,word,?_,fun a=>(rank a).trans (tail a)⟩
       rw [face T] at len
       rw [Nat.mul_succ]
       omega

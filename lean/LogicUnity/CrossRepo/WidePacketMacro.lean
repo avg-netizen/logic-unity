@@ -4,6 +4,7 @@ import LogicUnity.CrossRepo.RawNumericLeaves
 import LogicUnity.CrossRepo.WideXSup
 import LogicUnity.CrossRepo.WideBareX
 import LogicUnity.CrossRepo.WideWarmArchiveRun
+import LogicUnity.CrossRepo.WideReturnedOrigin
 
 /-! Join the literal packet rules into a well-founded macro
 grammar. Its only unsolved leaves are actual older prefixes. -/
@@ -16,7 +17,7 @@ open LogicUnity.CrossRepo.WidePacketWord WideCoreDeletion WideWarmExit WideWindo
 open LogicUnity.CrossRepo.WideNormalizationTrace WideXDrain RawMacroLeaves RawOrdinalCover
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.RawNumericLeaves WideXSup WideBareX
-open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideBareExit WideLastWarmClone WideLastXArchive WideWarmArchiveRun
+open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideBareExit WideLastWarmClone WideLastXArchive WideWarmArchiveRun WideBandOrigin WideReturnedOrigin
 
 inductive State (k : ℕ) where
   | cold {Q : Pat} {depth : ℕ} (V : ColdWord Q k depth) : State k
@@ -44,8 +45,8 @@ theorem word_budget {k : ℕ} {s t : State k} (less : archiveWeight t.word<archi
     t.budget<s.budget := lex_budget_lt (phase_small t) (Or.inl less)
 
 def State.Banded {k : ℕ} : State k → Prop
-  | .cold V => Nonempty (Band V.older V.u V.v V.owner)
-  | @State.opened _ _ _ V S => Nonempty (Band S.older V.u V.v S.owner)
+  | .cold V => ∃ B : Band V.older V.u V.v V.owner,Nonempty (Origin B)
+  | @State.opened _ _ _ V S => ∃ B : Band S.older V.u V.v S.owner,Nonempty (Origin B)
 
 def State.LastWarm {k : ℕ} : State k → Prop
   | @State.cold _ _ d V =>
@@ -210,11 +211,12 @@ noncomputable def coldPlan {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) :
     · exact limit_ranked (cold_limit V) step
     · exact fun f hr=>.lim f (fun m=>(S m).pattern) (cold_limit V) step hr
     · intro m h
-      refine ⟨band m h.1,?_,?_⟩
+      obtain ⟨B,⟨O⟩⟩ := h.1
+      obtain ⟨B'⟩ := band m ⟨B⟩
+      refine ⟨⟨B',⟨O.extend B' (S m).earlier⟩⟩,?_,?_⟩
       · change (S m).packed.word≠[]
         rw [word]; exact empty
       · intro one
-        obtain ⟨B⟩ := h.1
         obtain ⟨X,oldWord⟩ := h.2.2
         obtain ⟨n,_,archive⟩ := outer_archive_run m B X ((word m).symm.trans one) oldWord
           (_archived m) (_shift m)
@@ -241,9 +243,15 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
       by_cases final : w=[]
       · refine terminal (.opened S) T.window.older (fun α=>
           run.rank_iff.trans (mixed_bare_rank T.window read T.older baseOld T.packing (ww.trans final) α)) ?_
-        rintro ⟨⟨B⟩,_,last⟩
+        rintro ⟨⟨B,⟨O⟩⟩,_,last⟩
         obtain ⟨n,⟨tail⟩⟩ := last (eq0.trans (by rw [final,List.nil_append]))
-        refine ⟨⟨from_warm S T B hu hv hp pre,depth,n,?_⟩⟩
+        let H := from_warm S T B hu hv hp pre
+        have old : ∃ B' : Band S.older C.u C.v C.parent,Nonempty (Origin B') := by
+          rw [hu,hv,hp]
+          exact ⟨B,⟨O⟩⟩
+        obtain ⟨B',⟨O'⟩⟩ := old
+        have origin : Origin H.band := O'.extend H.band ⟨[],by simp [H,from_warm]⟩
+        refine ⟨⟨H,origin,depth,n,?_⟩⟩
         change WarmRun C.u C.v k depth S.older C.parent (n+1)
         rw [hu,hv,hp]
         exact tail
@@ -263,10 +271,16 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
           exact hh.trans ⟨fun all i=>all i.1 i.2,fun all n x=>all ⟨n,x⟩⟩
         · intro f hf
           exact run.rank_iff.mpr (mixed_sup T.window read T.older baseOld f hf)
-        · intro i _
+        · intro i ready
           let F := frameOfWindow T.window read T.older baseOld (2^(i.1+1)-1)
           have reader : C.v+1<T.newU := C.parent_large.trans T.aboveParent
-          refine ⟨⟨bandDrain _ F T.packing T.band (Or.inl reader) i.2⟩,?_,?_⟩
+          obtain ⟨B,_⟩ := ready.1
+          have old : Band S.older C.u C.v C.parent := by rw [hu,hv,hp]; exact B
+          have lo : 3<C.u := hu.symm ▸ S.packed.history.addresses.1
+          have gap : C.v+2<C.parent := by rw [hv,hp]; exact S.packed.before
+          let origin := returned T old pre lo gap
+          let new := bandDrain _ F T.packing T.band (Or.inl reader) i.2
+          refine ⟨⟨new,⟨origin.extend new (drain_preserves_older _ F i.2)⟩⟩,?_,?_⟩
           · change (packDrain _ F T.packing i.2).word≠[]
             rw [packDrain_word,ww]
             exact final

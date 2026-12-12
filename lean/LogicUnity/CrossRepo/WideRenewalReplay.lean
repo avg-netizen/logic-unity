@@ -64,12 +64,14 @@ structure Opening {k : ℕ} (C : HeadSite k) where
 /-- At a renewed terminal the incoming tape width has not
 changed. Only its address placement and the predecessor
 witness determine this early replay. -/
-theorem Carried.reopen_with_source {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
+theorem Carried.reopen_with_archive {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
     ∃ (C : HeadSite R.words) (O : Opening C), O.packed.word=R.archiveWord ∧ O.depth=1 ∧
       C.u=R.lowU ∧ C.v=R.lowV ∧ F.older<+:C.preRows ∧
       C.seam-C.parent=R.preWarm.length ∧
       E F.pattern (m+1)=some C.pattern ∧
-      Replay (2*R.words+1) C.pattern (C.final R.words) := by
+      Replay (2*R.words+1) C.pattern (C.final R.words) ∧
+      let q := 2^(m+1)-1
+      (F.older++F.layout.blocks F.owner q)<+:C.preRows ∧ C.parent=F.owner+F.layout.width*q := by
   let q := 2^(m+1)-1
   let d := F.layout.width*q
   let D := F.layout.blocks F.owner q
@@ -156,11 +158,21 @@ theorem Carried.reopen_with_source {u v : ℕ} {F : XFrame u v 0} (R : Carried F
   let current : Packed C.preRows (J.headRow::J.rest) C.u C.v C.parent R.words 1 :=
     (orig.shift pref d).withRows ew.symm
   let O : Opening C := ⟨J,present,rfl,rfl,1,current⟩
-  refine ⟨C,O,rfl,rfl,rfl,rfl,pref,margin,?_,C.run _⟩
-  change E F.pattern (m+1)=some ((initialAt P R.lowU R.lowV (F.owner+d) (R.site+d)
-    R.words atP R.ordered _ _ stP pred).pattern)
-  rw [initialAt_pattern]
-  exact out
+  refine ⟨C,O,rfl,rfl,rfl,rfl,pref,margin,?_,C.run _,?_⟩
+  · change E F.pattern (m+1)=some ((initialAt P R.lowU R.lowV (F.owner+d) (R.site+d)
+      R.words atP R.ordered _ _ stP pred).pattern)
+    rw [initialAt_pattern]
+    exact out
+  · exact ⟨(List.prefix_append U W).trans (List.prefix_append ..),rfl⟩
+
+theorem Carried.reopen_with_source {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
+    ∃ (C : HeadSite R.words) (O : Opening C), O.packed.word=R.archiveWord ∧ O.depth=1 ∧
+      C.u=R.lowU ∧ C.v=R.lowV ∧ F.older<+:C.preRows ∧
+      C.seam-C.parent=R.preWarm.length ∧
+      E F.pattern (m+1)=some C.pattern ∧
+      Replay (2*R.words+1) C.pattern (C.final R.words) := by
+  obtain ⟨C,O,a,b,c,d,e,f,g,h,_⟩ := Carried.reopen_with_archive R m
+  exact ⟨C,O,a,b,c,d,e,f,g,h⟩
 
 theorem Carried.reopen {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
     ∃ C : HeadSite R.words,

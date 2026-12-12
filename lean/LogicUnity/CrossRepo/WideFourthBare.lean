@@ -17,7 +17,7 @@ theorem width_even (m : ℕ) : 2^(m+1)-2=2*(2^m-1) := by
 noncomputable def fourthState (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ)
     (y : Choices (2^(j+1)-1)) (z t : ℕ) (w : Choices (2^(t+1)-1)) :
     State (2^(m+1)-2) :=
-  .cold (Classical.choose (fourthCold_word_withX m l x j y z t w))
+  .cold (Classical.choose (fourthCold_word_origin m l x j y z t w))
 
 theorem fourthState_code (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ)
     (y : Choices (2^(j+1)-1)) (z t : ℕ) (w : Choices (2^(t+1)-1)) :

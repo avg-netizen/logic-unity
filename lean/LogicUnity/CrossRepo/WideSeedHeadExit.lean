@@ -12,8 +12,8 @@ open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 theorem fourthState_ready (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ)
     (y : Choices (2^(j+1)-1)) (z t : ℕ) (w : Choices (2^(t+1)-1)) :
     (fourthState m l x j y z t w).Ready := by
-  let V := Classical.choose (fourthCold_word_withX m l x j y z t w)
-  obtain ⟨_,⟨ws,tail⟩,band,x⟩ := Classical.choose_spec (fourthCold_word_withX m l x j y z t w)
+  let V := Classical.choose (fourthCold_word_origin m l x j y z t w)
+  obtain ⟨_,⟨ws,tail⟩,band,x⟩ := Classical.choose_spec (fourthCold_word_origin m l x j y z t w)
   refine ⟨band,?_,x⟩
   change V.packed.word≠[]
   intro e

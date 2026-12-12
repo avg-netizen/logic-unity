@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.WideLastXArchive
 import LogicUnity.CrossRepo.WideLastWarmClone
+import LogicUnity.CrossRepo.WideBandOrigin
 
 /-! Carry the full finite run of earlier singleton clones,
 rather than just the most recent one. Its first older cell
@@ -8,7 +9,7 @@ namespace LogicUnity.CrossRepo.WideWarmArchiveRun
 
 open LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6 LogicUnity.Lanes.AstraA6.BlockAmplification
-open LogicUnity.CrossRepo.WideBareExit WideBareRibbon WideLastWarmClone WideLastXArchive
+open LogicUnity.CrossRepo.WideBareExit WideBareRibbon WideLastWarmClone WideLastXArchive WideBandOrigin
 open LogicUnity.CrossRepo.WidePackedWord WidePackedX WidePackedChildStep WideXDrain
 open LogicUnity.CrossRepo.WideBareBandBuild WideMixedLimit
 
@@ -24,6 +25,7 @@ def WarmRun.last {u v k d : ℕ} {P : Pat} {p n : ℕ} :
 
 structure ArchiveHead (P : Pat) (k : ℕ) where
   head : HeadExit P
+  origin : Origin head.band
   depth : ℕ
   count : ℕ
   run : WarmRun head.u head.v k depth head.earlier head.parent (count+1)

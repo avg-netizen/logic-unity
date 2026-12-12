@@ -9,7 +9,7 @@ namespace LogicUnity.CrossRepo.WideSeedCollarExit
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.CrossRepo.WideSeedNumeric WideSeedHeadExit WideFourthBare
 open LogicUnity.CrossRepo.WideBareExit WideBareRibbon WideWarmReread WideRibbonPrefix
-open LogicUnity.CrossRepo.WideWarmArchiveRun WideArchivePeel WideRereadCollar WideLastXArchive
+open LogicUnity.CrossRepo.WideWarmArchiveRun WideArchivePeel WideRereadCollar WideLastXArchive WideBandOrigin
 open LogicUnity.CrossRepo.WidePackedWord WidePackedX WideXDrain
 open LogicUnity.CrossRepo.RawNumericLeaves RawMacroLeaves
 
@@ -18,13 +18,14 @@ structure ColdExit {P : Pat} {k : ℕ} (H : ArchiveHead P k) where
   depth : ℕ
   cold : ColdWord code k depth
   band : Band cold.older cold.u cold.v cold.owner
+  origin : Origin band
   single : cold.packed.word=[0]
   width : band.rows.length+(3*k+7)*(H.count+1)+(3*k+8)=H.head.band.rows.length
   rank : ∀ α : Ordinal.{0},HasRankRaw P α ↔ HasRankRaw code α
 
 theorem toCold {P : Pat} {k r : ℕ} (H : ArchiveHead P k) (even : k=2*r) :
     Nonempty (ColdExit H) := by
-  obtain ⟨Q,G,D,one,measure,equiv⟩ := peel_to_collar even (H.count+1) H.head H.run
+  obtain ⟨Q,G,D,⟨O⟩,one,measure,equiv⟩ := peel_to_collar even (H.count+1) H.head H.origin H.run
   let W := wake (H:=G) D.collar
   let C := coldOfFrame W.frame W.packing
   have translated : W.frame.owner=translatedOwner G D.frame.owner := rfl
@@ -41,7 +42,10 @@ theorem toCold {P : Pat} {k r : ℕ} (H : ArchiveHead P k) (even : k=2*r) :
   have split := compare_bands G.band D.band D.split
   have cells : G.band.rows.length=D.band.rows.length+(3*k+8) := by
     rw [split,List.length_append,span]
-  refine ⟨⟨W.frame.pattern,_,C,W.band,W.first.trans one,?_,?_⟩⟩
+  have pre : D.frame.older<+:G.earlier := ⟨D.frame.band,D.split.symm⟩
+  let link := O.copyPrefix D.band pre D.packing.before (D.earlierOwner.trans G.beforeAnchor)
+  have newO : Origin W.band := link.extend W.band (show W.frame.older<+:W.frame.older from ⟨[],by simp⟩)
+  refine ⟨⟨W.frame.pattern,_,C,W.band,newO,W.first.trans one,?_,?_⟩⟩
   · change W.band.rows.length+(3*k+7)*(H.count+1)+(3*k+8)=H.head.band.rows.length
     rw [length]
     omega
