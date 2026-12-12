@@ -170,3 +170,8 @@ import LogicUnity.CrossRepo.RawCrossedPrefix
 import LogicUnity.CrossRepo.RawCutCoordinateObstruction
 import LogicUnity.CrossRepo.RawCompletionCost
 import LogicUnity.CrossRepo.RawAnyCopyCount
+import LogicUnity.CrossRepo.RawPointerAccessible
+import LogicUnity.CrossRepo.RawTransientClosure
+import LogicUnity.CrossRepo.RawAffineTransient
+import LogicUnity.CrossRepo.RawPairWords
+import LogicUnity.CrossRepo.RawPairEncoding

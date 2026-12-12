@@ -2418,3 +2418,52 @@ active-span plus four addresses behind it. A three-row cap must
 separate its two owners by at least seven addresses. Which such
 terminal caps occur from actual SevenRequest sources, and what
 archive-dependent reduction ranks their anchor continuations?
+
+## 2026-12-12 · General I-1 · A-R713–722
+
+**RESOLVED (pointer-word termination).**
+[A-R717](tracks/A-reflection-algebra/notes/A-R717.md) proves that
+the address-only rewrite of A-R692 is well-founded on every
+allowed word. Every valid pure node chart has a rank and no raw
+path avoids M forever. Ordinal values of pure charts are not
+computed.
+
+**DEFINITION (transient closure).**
+A valid complete pattern whose raw case is M has a rank whenever
+its strict prefix has one.
+[A-R722](tracks/A-reflection-algebra/notes/A-R722.md) proves that
+this is equivalent to general I-1 for literal patterns.
+
+**QUESTION (the moving transient row).**
+Let Z be valid, complete and ranked, and let Z·t be valid and
+complete with t = (b, a, n, n+1)/1. Is Z·t ranked? The M child
+repeats the suffix from a with references to b redirected to a.
+This is the first case of transient closure that concatenation
+does not reach.
+
+**QUESTION (affine transient rows).**
+When no copied row uses a name between the head of t and its
+lower cut, is the M child the translated segment, and does
+concatenation then give closure for these rows without any
+hypothesis? Expected yes; not formalized.
+
+**RESOLVED (affine transient rows).**
+[A-R727](tracks/A-reflection-algebra/notes/A-R727.md) proves the
+expected answer. An affine transient pattern has the translated
+segment as its M child, and general I-1 is equivalent to moving
+closure: closure for transient rows that are not affine.
+
+**RESOLVED IN PART (the moving transient row).**
+[A-R732](tracks/A-reflection-algebra/notes/A-R732.md) proves that
+the word calculus with roots, sources and pairs ⟨b, a⟩ is
+well-founded, and that its step is the raw call. Every valid
+pattern of roots, limit nodes and rows (b, a, n, n+1)/1 with
+b ≥ 3 is ranked. The case b ≤ 2, which moves a base name and
+triggers completion, is open.
+
+**QUESTION (moved sources inside the block).**
+For a transient row wider than four entries, a copied transient
+row can have both its head and its lower cut moved into the copied
+block. The descent of A-R732 (earlier source, or same source and
+smaller moved name) then fails. Is there a well-founded measure
+on such exits that depends only on the pattern and the row?

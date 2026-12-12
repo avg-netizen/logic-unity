@@ -2349,3 +2349,54 @@ the same new interfaces but its unrelated targets were not rebuilt.
 covering 9,088 finite cut ranks over all 128 seven-choice schedules.
 A negative control inserting a proof gap was rejected with `sorryAx`.
 The focused receipt is [i1-frontier.json](lean/verification/results/i1-frontier.json).
+
+## 2026-12-12 · General I-1 · A-R713–722 (direct session, Fable)
+
+Read the general I-1 pass A-R600–712 and its handoff. The reduction to
+two obligations (`I1_word_and_M`: pointer-word termination and no
+recurring M) built locally without change: 3,597 jobs for the closure of
+`RawPointerWords`.
+
+[A-R717](tracks/A-reflection-algebra/notes/A-R717.md) proves the first
+obligation. `pointer_words_accessible` holds for every allowed word. The
+proof is a concatenation lemma by induction on context length and on
+accessibility. `general_i1_iff_noRecurringM` removes the pointer-word
+conjunct from the earlier equivalence.
+
+[A-R722](tracks/A-reflection-algebra/notes/A-R722.md) replaces the second
+obligation by a one-step form. `general_i1_iff_transientClosure` shows
+that general I-1 is equivalent to: a valid complete pattern with raw
+case M has a rank when its strict prefix has one. The proof reuses
+`stable_after_copy`, `E_suffix` and `complete_proper_prefix_strict`.
+
+Validation: `lake build LogicUnity.CrossRepo.RawTransientClosure`
+(3,599 jobs) succeeded. All new theorems report only `propext`,
+`Classical.choice` and `Quot.sound`. The audit
+`lean/verification/i1/RawTransientClosureAudit.lean` pins the six
+statements and checks two crossed-word and two transient controls. Both
+modules are registered in `Dec12ResearchSuite.lean`. The full suite and
+`pytest` were not rerun. Not formalized: the affine transient case and
+the deletion lemma named in the handoff.
+
+## 2026-12-12 · General I-1 · A-R723–732 (direct session, Fable)
+
+[A-R727](tracks/A-reflection-algebra/notes/A-R727.md):
+`general_i1_iff_movingClosure`. Affine transient rows are handled by
+concatenation; the closure hypothesis is needed only for transient
+rows whose copy moves a reference.
+
+[A-R732](tracks/A-reflection-algebra/notes/A-R732.md):
+`RawPairWords.good_accessible` and `RawPairEncoding.pair_patterns_ranked`.
+Pointer words with a pair letter for (b, a, n, n+1)/1 are well-founded
+by an attaching lemma (induction on context length, then on the moved
+name). The word step equals the raw call for allowed words, so these
+raw patterns are ranked; P_EP is one.
+
+`RawAffineTransient.lean` and `RawPairEncoding.lean` were written by
+delegated agents from plans fixed in this session. Both were rebuilt
+here: `lake build LogicUnity.CrossRepo.RawPairEncoding` (3,602 jobs)
+succeeded, no `sorry`, standard axioms only. The audit
+`lean/verification/i1/RawPairWordsAudit.lean` pins the statements and
+checks four literal pair calls. The Python comparison
+`i1_pair_words_check.py` agrees on 20,000 random words. The full Dec12
+suite and `pytest` were not rerun.

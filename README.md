@@ -2,6 +2,25 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Pointer words accessible; general I-1 as transient closure · 2026-12-12
+
+[Every pointer word is accessible](tracks/A-reflection-algebra/notes/A-R717.md).
+Two accessible tails over one context can be placed in sequence, and
+that is enough: no ordinal score is used. Every pure node chart has
+a rank, and general I-1 is equivalent to excluding recurring M.
+
+[The same argument on complete patterns](tracks/A-reflection-algebra/notes/A-R722.md)
+shows that limit rows never obstruct. General I-1 holds exactly when
+appending one transient row to a ranked complete pattern gives a ranked
+pattern. The open step is a transient row that moves a reference.
+
+[Affine transient rows are covered](tracks/A-reflection-algebra/notes/A-R727.md),
+so only rows that move a reference remain in the hypothesis.
+[The first such row terminates](tracks/A-reflection-algebra/notes/A-R732.md):
+every valid pattern of roots, limit nodes and four-entry rows
+(b, a, n, n+1)/1 with b ≥ 3 has a rank, Qi's P_EP included. Rows that
+move a base name and wider rows are open.
+
 ## I-1 · Protected witnesses and terminal BO resets · 2026-12-12
 
 [Preserving finite signed minimal witnesses](tracks/A-reflection-algebra/notes/A-R265.md)

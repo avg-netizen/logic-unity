@@ -1581,3 +1581,35 @@ copy, so recurring M is not the affine E problem.
 calculus can use any cofinal set of copy counts, not only
 powers of two. The equivalence is pointwise for valid
 words and does not change the recurring-M obligation.
+
+[A-R713–717](notes/A-R717.md) proves that the pointer-word
+calculus is well-founded on every allowed word. A
+concatenation lemma for accessible tails over one context
+replaces any ordinal score. Every pure node chart has a
+rank, no raw path avoids M forever, and general I-1 is
+equivalent to the recurring-M obligation alone.
+
+[A-R718–722](notes/A-R722.md) runs the same argument on
+arbitrary complete patterns. General I-1 is equivalent to
+transient closure: a valid complete pattern whose raw case
+is M has a rank once its strict prefix has one. Limit rows
+never obstruct. The open step is one application of a
+transient row that moves a reference, first the four-entry
+row that redirects references onto the head of the copied
+block.
+
+[A-R723–727](notes/A-R727.md) removes affine transient rows
+from the hypothesis. General I-1 is equivalent to moving
+closure, the same statement for transient rows whose copy
+moves at least one reference.
+
+[A-R728–732](notes/A-R732.md) proves termination for the
+first moving row. Pointer words with a pair letter for
+(b, a, n, n+1)/1 are well-founded. An attaching lemma
+redirects one context name to the head of the preceding
+tail; its exits have an earlier source or the same source
+and a smaller moved name. The word step equals the raw
+call, so every valid pattern of roots, limit nodes and
+such rows with b ≥ 3 is ranked. Rows that move a base name, and
+wider rows whose moved sources fall inside the copied
+block, are outside this descent.
