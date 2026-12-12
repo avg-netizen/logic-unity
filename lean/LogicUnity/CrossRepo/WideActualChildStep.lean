@@ -22,7 +22,7 @@ theorem actual_fourth_child_step (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ)
       E S.pattern (b+1)=some ((S.older++[core S.packed.head.p S.packed.head.q V.u V.v S.owner])++
         rows V.u V.v S.owner k (S.owner+1) (ws++List.replicate (2^(b+1)) 0)) ∧
       archiveWeight (ws++List.replicate (2^(b+1)) 0)<archiveWeight V.packed.word := by
-  obtain ⟨V,_,ws,tail⟩ := fourthCold_word m l x j y z t w
+  obtain ⟨V,_,⟨ws,tail⟩,_⟩ := fourthCold_word m l x j y z t w
   obtain ⟨S,word,move⟩ := ColdWord.outer_E V a
   have last : V.packed.word=ws++[1] := by simpa [minimal] using tail
   have child : S.packed.word=ws++[0+1] := word.trans last

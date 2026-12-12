@@ -1185,3 +1185,7 @@ one address earlier than the bottom copy.
 [A-R357](notes/A-R357.md) builds the literal older-band
 certificate from the third even row and transports
 it through arbitrarily many packed and X-layout copies.
+
+[A-R358](notes/A-R358.md) tags every actual fourth cold
+endpoint with its literal older band and records the
+swept prefix that its future bare-head request retains.

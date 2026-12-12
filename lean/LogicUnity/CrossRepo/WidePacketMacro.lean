@@ -203,7 +203,7 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
       let C := Classical.choose popped
       let T := Classical.choose (Classical.choose_spec popped)
       have info := Classical.choose_spec (Classical.choose_spec popped)
-      obtain ⟨read,baseOld,newDepth,ww,low,run,_⟩ := info
+      obtain ⟨read,baseOld,newDepth,ww,low,run,_,_,_,_,_⟩ := info
       by_cases final : w=[]
       · exact terminal (.opened S) T.window.older (fun α=>
           run.rank_iff.trans (mixed_bare_rank T.window read T.older baseOld T.packing (ww.trans final) α))

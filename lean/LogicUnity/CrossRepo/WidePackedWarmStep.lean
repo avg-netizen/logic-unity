@@ -16,7 +16,7 @@ open LogicUnity.CrossRepo.WideNormalizationTrace WideWarmExit WideCompletionWord
 theorem Opened.warm_launch {Q : Pat} {k depth : ℕ} {V : ColdWord Q k depth}
     (S : Opened V) (w : List ℕ) (eq : S.packed.word=w++[0]) :
     ∃ (C : HeadSite k) (O : Opening C),
-      C.u=V.u ∧ C.v=V.v ∧ O.depth=depth ∧ O.packed.word=w ∧ S.older<+:C.preRows ∧
+      C.u=V.u ∧ C.v=V.v ∧ C.parent=S.owner ∧ O.depth=depth ∧ O.packed.word=w ∧ S.older<+:C.preRows ∧
       S.pattern=C.pattern ∧ Replay (2*k+1) C.pattern (C.final k) := by
   let a := S.owner
   let b := a+1+span k w
@@ -52,7 +52,7 @@ theorem Opened.warm_launch {Q : Pat} {k depth : ℕ} {V : ColdWord Q k depth}
     change P++packet V.u V.v a k b 0=_
     rw [initialAt_pattern]
     simp [packet,children]
-  exact ⟨C,O,rfl,rfl,rfl,rfl,pre,branch,C.run k⟩
+  exact ⟨C,O,rfl,rfl,rfl,rfl,rfl,pre,branch,C.run k⟩
 
 theorem Opened.warm_step {Q : Pat} {k depth : ℕ} {V : ColdWord Q k depth}
     (S : Opened V) (w : List ℕ) (r : ℕ) (count : k=2*r) (eq : S.packed.word=w++[0]) :
@@ -60,8 +60,9 @@ theorem Opened.warm_step {Q : Pat} {k depth : ℕ} {V : ColdWord Q k depth}
       base<+:T.window.older ∧ T.newDepth=depth+1 ∧ T.packing.word=w ∧
       archiveWeight T.packing.word<archiveWeight S.packed.word ∧
       Replay (7*r+2*depth+7) S.pattern (mixedLimit T.prefixRows C.u C.v T.a T.c) ∧
-      case (mixedLimit T.prefixRows C.u C.v T.a T.c)=.limit := by
-  obtain ⟨C,O,hu,_,od,ow,pre,patternEq,early⟩ := Opened.warm_launch S w eq
+      case (mixedLimit T.prefixRows C.u C.v T.a T.c)=.limit ∧
+      C.u=V.u ∧ C.v=V.v ∧ C.parent=S.owner ∧ S.older<+:T.swept := by
+  obtain ⟨C,O,hu,hv,hp,od,ow,pre,patternEq,early⟩ := Opened.warm_launch S w eq
   have pos : 0<C.u := by rw [hu]; have := S.packed.history.addresses.1; omega
   obtain ⟨T,word,td,sweep⟩ := Opening.full_sweep O count pos
   have oldP : base<+:T.window.older :=
@@ -75,7 +76,7 @@ theorem Opened.warm_step {Q : Pat} {k depth : ℕ} {V : ColdWord Q k depth}
   have len : 2*k+1+(3*r+2)+(2*depth+4)=7*r+2*depth+7 := by omega
   have ww := word.trans ow
   exact ⟨C,T,hist,oldP,by rw [td,od],ww,by rw [ww,eq]; exact warm_word_descends w,
-    patternEq.symm ▸ (len ▸ replay),lim⟩
+    patternEq.symm ▸ (len ▸ replay),lim,hu,hv,hp,pre.trans T.readOriginal⟩
 
 end LogicUnity.CrossRepo.WidePackedWarmStep
 

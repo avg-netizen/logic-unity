@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.WideRenewalReplay
+import LogicUnity.CrossRepo.WideBareBandBuild
 
 /-! The source obligations of the relocated bottom copy
 hold on all actual reopened cold branches, in both parities. -/
@@ -11,6 +12,7 @@ open LogicUnity.CrossRepo.WideOffsetBottom WideRenewalCarry WideRenewalReplay
 open LogicUnity.CrossRepo.WideXDrain WideXEndpoints WideNormalizationTrace
 open LogicUnity.CrossRepo.WideWarmRibbon WidePackedWord WideArchiveMap WideHeadHistory
 open LogicUnity.CrossRepo.WideWarmTall WideWarmEven
+open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 
 structure Returned {k : ℕ} (C : HeadSite k) where
@@ -28,6 +30,13 @@ structure Returned {k : ℕ} (C : HeadSite k) where
   newV : ℕ
   newDepth : ℕ
   packing : Packed window.older window.window newU newV a k newDepth
+  band : Band window.older newU newV a
+  aboveParent : C.parent<newU
+  swept : Pat
+  sweptAt : swept.length+1=newV
+  stableSwept : Stable swept
+  readOriginal : C.preRows<+:swept
+  ribbon : window.older=swept++evens [C.u,C.v,C.v+1] [C.v+2,C.parent] newU newV
 
 def Returned.exitPattern {k : ℕ} {C : HeadSite k} (T : Returned C) : Pat :=
   T.prefixRows++evens [C.u,C.v,C.v+1] [C.v+2] T.a T.c
@@ -75,12 +84,32 @@ theorem Opening.full_sweep {k r : ℕ} {C : HeadSite k} (O : Opening C)
   have pairRead := olderEq.symm ▸ pair_at P C.u C.v a c C.parent len
   let newPack : Packed K.older K.window a c a' (2*r) (O.depth+1) :=
     (O.packed.rehead keep hom oldHead ac nextHead pairRead).withRows moved
-  let T : Returned C := ⟨G,a',c',by rw [ea]; have := C.parent_before; omega,K.nonempty,
-    by have hp := K.owner_at; have hs := K.start_at; rw [K.shape,List.length_append]; omega,
-    stable,K,keep,by
-      have h := K.start_at
-      have hp := C.parent_before
-      omega,a,c,O.depth+1,newPack⟩
+  have beyond : C.parent<a := C.parent_before.trans pastSeam
+  let B : Band K.older a c a' :=
+    ea.symm ▸ (olderEq.symm ▸ band_seed P C.u C.v C.parent a c len C.head_increases vp beyond ac)
+  let T : Returned C := {
+    prefixRows := G
+    a := a'
+    c := c'
+    older := by rw [ea]; have := C.parent_before; omega
+    increasing := K.nonempty
+    atC := by have hp := K.owner_at; have hs := K.start_at; rw [K.shape,List.length_append]; omega
+    stable := stable
+    window := K
+    retains := keep
+    width := by have h := K.start_at; have hp := C.parent_before; omega
+    newU := a
+    newV := c
+    newDepth := O.depth+1
+    packing := newPack
+    band := B
+    aboveParent := beyond
+    swept := P
+    sweptAt := len
+    stableSwept := st
+    readOriginal := pref
+    ribbon := olderEq
+  }
   exact ⟨T,rfl,rfl,sweep.append (shape.symm ▸ run)⟩
 
 theorem Carried.reopen_through_bottom {u v : ℕ} {F : XFrame u v 0}
