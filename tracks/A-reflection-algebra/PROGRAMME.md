@@ -836,3 +836,9 @@ fixed ordered normal product as its ordered subwords, with
 subsequence inclusion. Arbitrarily dependent finite normal
 trees still have at most 2^m image degrees (and at most
 2^m maps to any fixed target modulo the tree).
+
+[A-R293](notes/A-R293.md) ranks a literal older-root word with
+both M and E: copies that genuinely cross the boundary can
+still be too weak. Its alternating backward pointer computes
+β+ω^ω, below L(1) over β<L(1). A wider three-row candidate with
+nonempty completion remains to be proved.
