@@ -1216,3 +1216,8 @@ Clipping the band commutes with copying it.
 reactivation for a copied X collar with a strictly
 older reader. [A-R365](notes/A-R365.md) finds a
 certified last one-X archive at every positive drain.
+
+[A-R366](notes/A-R366.md) certifies the whole finite
+singleton run on every actual bare exit, ending in
+its originating one-X archive. [A-R367](notes/A-R367.md)
+transports that full run through a head read.

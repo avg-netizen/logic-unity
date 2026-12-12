@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.WideWindowX
 import LogicUnity.CrossRepo.RawNumericLeaves
 import LogicUnity.CrossRepo.WideXSup
 import LogicUnity.CrossRepo.WideBareX
-import LogicUnity.CrossRepo.WideLastWarmClone
+import LogicUnity.CrossRepo.WideWarmArchiveRun
 
 /-! Join the literal packet rules into a well-founded macro
 grammar. Its only unsolved leaves are actual older prefixes. -/
@@ -16,7 +16,7 @@ open LogicUnity.CrossRepo.WidePacketWord WideCoreDeletion WideWarmExit WideWindo
 open LogicUnity.CrossRepo.WideNormalizationTrace WideXDrain RawMacroLeaves RawOrdinalCover
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.RawNumericLeaves WideXSup WideBareX
-open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideBareExit WideLastWarmClone
+open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideBareExit WideLastWarmClone WideLastXArchive WideWarmArchiveRun
 
 inductive State (k : ℕ) where
   | cold {Q : Pat} {depth : ℕ} (V : ColdWord Q k depth) : State k
@@ -48,9 +48,10 @@ def State.Banded {k : ℕ} : State k → Prop
   | @State.opened _ _ _ V S => Nonempty (Band S.older V.u V.v S.owner)
 
 def State.LastWarm {k : ℕ} : State k → Prop
-  | .cold _ => True
+  | @State.cold _ _ d V =>
+    ∃ X : EndX V.older V.u V.v V.owner k d,X.packing.word=V.packed.word
   | @State.opened _ _ d V S =>
-    S.packed.word=[0] → Nonempty (WarmTail S.older V.u V.v S.owner k d)
+    S.packed.word=[0] → ∃ n,Nonempty (WarmRun V.u V.v k d S.older S.owner (n+1))
 
 def State.Ready {k : ℕ} (s : State k) : Prop := s.Banded ∧ s.word≠[] ∧ s.LastWarm
 
@@ -65,11 +66,11 @@ structure Plan {k : ℕ} (s : State k) where
   valueBranch : bare=none → Ranked s.code →
     value s.code=⨆ t : {t // next t},value t.1.code
   keepsReady : ∀ t,next t → s.Ready → t.Ready
-  headAtBare : ∀ P,bare=some P → s.Ready → Nonempty (WarmHeadExit P k)
+  headAtBare : ∀ P,bare=some P → s.Ready → Nonempty (ArchiveHead P k)
 
 def terminal {k : ℕ} (s : State k) (P : Pat)
     (exactRank : ∀ α,HasRankRaw s.code α ↔ HasRankRaw P α)
-    (head : s.Ready → Nonempty (WarmHeadExit P k)) : Plan s where
+    (head : s.Ready → Nonempty (ArchiveHead P k)) : Plan s where
   bare := some P
   next := fun _=>False
   lower := fun _ f=>f.elim
@@ -214,7 +215,10 @@ noncomputable def coldPlan {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) :
         rw [word]; exact empty
       · intro one
         obtain ⟨B⟩ := h.1
-        exact outer_last_warm m B ((word m).symm.trans one) (_archived m) (_shift m)
+        obtain ⟨X,oldWord⟩ := h.2.2
+        obtain ⟨n,_,archive⟩ := outer_archive_run m B X ((word m).symm.trans one) oldWord
+          (_archived m) (_shift m)
+        exact ⟨n,archive⟩
 
 noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth}
     (even : k=2*r) (S : Opened V) : Plan (State.opened S) := by
@@ -238,9 +242,9 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
       · refine terminal (.opened S) T.window.older (fun α=>
           run.rank_iff.trans (mixed_bare_rank T.window read T.older baseOld T.packing (ww.trans final) α)) ?_
         rintro ⟨⟨B⟩,_,last⟩
-        obtain ⟨tail⟩ := last (eq0.trans (by rw [final,List.nil_append]))
-        refine ⟨⟨from_warm S T B hu hv hp pre,depth,?_⟩⟩
-        change WarmTail S.older C.u C.v C.parent k depth
+        obtain ⟨n,⟨tail⟩⟩ := last (eq0.trans (by rw [final,List.nil_append]))
+        refine ⟨⟨from_warm S T B hu hv hp pre,depth,n,?_⟩⟩
+        change WarmRun C.u C.v k depth S.older C.parent (n+1)
         rw [hu,hv,hp]
         exact tail
       · let targets (i : Σ n : ℕ,Choices (2^(n+1)-1)) : State k :=
@@ -262,10 +266,13 @@ noncomputable def openedPlan {Q : Pat} {k depth r : ℕ} {V : ColdWord Q k depth
         · intro i _
           let F := frameOfWindow T.window read T.older baseOld (2^(i.1+1)-1)
           have reader : C.v+1<T.newU := C.parent_large.trans T.aboveParent
-          refine ⟨⟨bandDrain _ F T.packing T.band (Or.inl reader) i.2⟩,?_,trivial⟩
-          change (packDrain _ F T.packing i.2).word≠[]
-          rw [packDrain_word,ww]
-          exact final
+          refine ⟨⟨bandDrain _ F T.packing T.band (Or.inl reader) i.2⟩,?_,?_⟩
+          · change (packDrain _ F T.packing i.2).word≠[]
+            rw [packDrain_word,ww]
+            exact final
+          · have pos : 0<2^(i.1+1)-1 := by
+              rw [pow_succ]; have := Nat.two_pow_pos i.1; omega
+            exact drain_lastX_pos pos F T.packing T.band reader i.2
     | succ d' =>
       have eq' : S.packed.word=w++[d'+1] := by rw [←hd]; exact eq
       have h := (eq' ▸ S.packed.ordered : (w++[d'+1]).Pairwise (·≥·))
@@ -313,9 +320,13 @@ theorem ready_before {k r : ℕ} (even : k=2*r) {s t : State k}
   | tail _ step ih =>
     exact ih ((plan even _).keepsReady _ step h)
 
+theorem archive_head_at_exit {k r : ℕ} (even : k=2*r) {s : State k} (ready : s.Ready)
+    {P : Pat} (e : (compiled even).exit s=some P) : Nonempty (ArchiveHead P k) :=
+  (plan even s).headAtBare P e ready
+
 theorem warm_head_at_exit {k r : ℕ} (even : k=2*r) {s : State k} (ready : s.Ready)
     {P : Pat} (e : (compiled even).exit s=some P) : Nonempty (WarmHeadExit P k) :=
-  (plan even s).headAtBare P e ready
+  (archive_head_at_exit even ready e).map ArchiveHead.oneWarm
 
 theorem head_at_exit {k r : ℕ} (even : k=2*r) {s : State k} (ready : s.Ready)
     {P : Pat} (e : (compiled even).exit s=some P) : Nonempty (HeadExit P) :=

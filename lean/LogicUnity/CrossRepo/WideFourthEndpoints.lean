@@ -1,6 +1,7 @@
 import LogicUnity.CrossRepo.WideWindowX
 import LogicUnity.CrossRepo.WidePackedX
 import LogicUnity.CrossRepo.WideArchiveLastLabel
+import LogicUnity.CrossRepo.WideLastXArchive
 
 /-! Keep the actual number of old words, making both the
 third mixed limit and its zero-X descendants executable. -/
@@ -14,7 +15,7 @@ open LogicUnity.CrossRepo.WideRenewedBottom WideThirdNormalize WideRenewalCarry 
 open LogicUnity.CrossRepo.WideNextLimit WideCompletionWord
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
 open LogicUnity.CrossRepo.WidePackedX WidePackedWord WideArchiveWord WideArchiveLastLabel
-open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild
+open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild WideLastXArchive
 open LogicUnity.CrossRepo.WideArchiveTailKind (lastChoice)
 
 def thirdMixed? (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
@@ -70,12 +71,13 @@ theorem fourthCold_is_limit (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : C
   rw [fourthCold,fourthCold_eq m l x j y z T h b mix t w]
   exact (xDrain _ _ _).is_limit
 
-theorem fourthCold_word (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
+theorem fourthCold_word_withX (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z t : ℕ) (w : Choices (2^(t+1)-1)) :
     ∃ V : ColdWord (fourthCold m l x j y z t w) (2^(m+1)-2) 2,
       siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
       (∃ ws,V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0]) ∧
-      Nonempty (Band V.older V.u V.v V.owner) := by
+      Nonempty (Band V.older V.u V.v V.owner) ∧
+      (∃ X : EndX V.older V.u V.v V.owner (2^(m+1)-2) 2,X.packing.word=V.packed.word) := by
   obtain ⟨k,C,T,width,h,b,hd,word,_,_,em⟩ := thirdMixed_spec m l x j y z
   let n := 2^(t+1)-1
   let F := frameOfWindow T.window h T.older b n
@@ -113,9 +115,20 @@ theorem fourthCold_word (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choic
   have wk : ∃ V : ColdWord G.pattern k 2,
       siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
       (∃ ws,V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0]) ∧
-      Nonempty (Band V.older V.u V.v V.owner) :=
-    ⟨V,words,⟨ws,tail⟩,⟨lower⟩⟩
+      Nonempty (Band V.older V.u V.v V.owner) ∧
+      (∃ X : EndX V.older V.u V.v V.owner k 2,X.packing.word=V.packed.word) := by
+    have pos : 0<n := by dsimp [n]; rw [pow_succ]; have := Nat.two_pow_pos t; omega
+    exact ⟨V,words,⟨ws,tail⟩,⟨lower⟩,drain_lastX_pos pos F W T.band reader w⟩
   exact pat.symm ▸ (width ▸ wk)
+
+theorem fourthCold_word (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
+    (z t : ℕ) (w : Choices (2^(t+1)-1)) :
+    ∃ V : ColdWord (fourthCold m l x j y z t w) (2^(m+1)-2) 2,
+      siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
+      (∃ ws,V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0]) ∧
+      Nonempty (Band V.older V.u V.v V.owner) := by
+  obtain ⟨V,e,last,B,_⟩ := fourthCold_word_withX m l x j y z t w
+  exact ⟨V,e,last,B⟩
 
 theorem thirdMixed_rank_iff (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z : ℕ) :

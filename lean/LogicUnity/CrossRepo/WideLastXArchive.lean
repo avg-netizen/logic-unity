@@ -77,6 +77,17 @@ theorem drain_lastX {s t u v k d : ℕ} :
     drain_lastX n (F.next x.1) (K.shift (List.prefix_append ..) (F.shiftBy x.1))
       (append_layout F B K (Or.inl old) (XFrame.cutCount x.1)) old x.2
 
+theorem drain_lastX_pos {s t u v k d n : ℕ} (pos : 0<n)
+    (F : XFrame s t n) (K : Packed F.older F.window u v F.owner k d)
+    (B : Band F.older u v F.owner) (old : t+1<u) (x : Choices n) :
+    ∃ E : EndX (xDrain n F x).older u v (xDrain n F x).owner k d,
+      E.packing.word=(packDrain n F K x).word := by
+  cases n with
+  | zero => omega
+  | succ n =>
+    obtain ⟨E,eq⟩ := drain_lastX n F K B old x
+    exact ⟨E,eq.trans (packDrain_word (n+1) F K x).symm⟩
+
 end LogicUnity.CrossRepo.WideLastXArchive
 
 #print axioms LogicUnity.CrossRepo.WideLastXArchive.drain_lastX
