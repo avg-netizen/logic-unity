@@ -1003,3 +1003,8 @@ ordinary limits with no active X left.
 Kleene–Brouwer order of literal call addresses. If all basic
 patterns rank, the order is well-founded and strictly bounds
 every numeric raw rank. It is not an exact rank comparison.
+
+[A-R323](notes/A-R323.md) classifies graph-preserving top maps
+over a fixed genuine lower skeleton. Dependent types are
+forced; only independent permutation orbits can vary, and
+each may be assigned an independent type with the same marginals.

@@ -1,0 +1,7 @@
+import LogicUnity.TrackA.GraphOrbitClassification
+
+#print axioms LogicUnity.TrackA.GraphOrbitClassification.graph_support_determines
+#print axioms LogicUnity.TrackA.GraphOrbitClassification.same_marginal_same_supported_graph
+#print axioms LogicUnity.TrackA.GraphOrbitClassification.different_with_graph_agreement
+#print axioms LogicUnity.TrackA.GraphOrbitClassification.independent_graph_agreement
+#print axioms LogicUnity.TrackA.GraphOrbitClassification.projection_of_fixed_selectors
