@@ -116,6 +116,20 @@ def staircase(n: int) -> Term:
     return staircase_step(staircase(n - 1))
 
 
+def staircase_diagram(n: int) -> tuple[Term, ...]:
+    """The earlier parameter, next base, offset, partner, cap and successor.
+
+    Actual additive first-row semantics are supplied by A-R275, not
+    evaluated here. The tuple intentionally does not claim a full row
+    matrix for the earlier parameter or other incidental points.
+    """
+    r, a = staircase(n), staircase(n + 1)
+    d = add(a, r)
+    b = omega_pow(omega_pow(d))
+    c = add(b, d)
+    return r, a, d, b, c, add(c, ONE)
+
+
 @cache
 def expressions(size: int) -> frozenset[Term]:
     """All distinct normal values of expressions of the given size.

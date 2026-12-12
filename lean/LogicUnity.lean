@@ -341,6 +341,7 @@ import LogicUnity.CrossRepo.AtomSubstitution
 import LogicUnity.CrossRepo.LimitExtension
 import LogicUnity.CrossRepo.PrincipalExtension
 import LogicUnity.CrossRepo.LongPartner
+import LogicUnity.CrossRepo.EarlierPartner
 import LogicUnity.CrossRepo.HowardThreshold
 import LogicUnity.Lanes.AstraC4.RadixLine
 import LogicUnity.Lanes.AstraC4.NPQEnd

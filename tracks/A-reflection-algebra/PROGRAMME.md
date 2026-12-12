@@ -709,3 +709,12 @@ exactly when the individual increments lie below it and are
 cofinal there. The Wilken term staircase x ↦ θ(Ω^x) supplies a
 specific cofinal target; the open construction is an actual raw
 suffix that implements that growth and retains both reflection arcs.
+
+[A-R275](notes/A-R275.md) realizes the cofinal staircase's
+individual steps in the original additive order-one reflection
+relation with the earlier epsilon held fixed. Each least base
+and its least partner reach their common exact cap, below the
+next staircase base. Both caps persist in the original higher
+additive presentations. The comparison of the native least
+steps with Wilken's term codes is source-backed, while the
+fixed-parameter reflection and cap proofs are kernel checked.

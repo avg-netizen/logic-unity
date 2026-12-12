@@ -94,3 +94,14 @@ def test_big_veblen_staircase_has_strict_growth_and_absorption():
         assert w.compare(a, b) < 0
         assert w.compare(b, w.A) < 0
         assert w.add(a, b) == b
+
+
+def test_earlier_parameter_diagrams_are_sorted_and_countable():
+    for n in range(8):
+        r, a, d, b, c, above = w.staircase_diagram(n)
+        points = (r, a, d, b, c, above)
+        assert r == w.staircase(n) and a == w.staircase(n + 1)
+        assert tuple(sorted(set(points), key=w.order_key)) == points
+        assert w.compare(above, w.OMEGA1) < 0
+        assert w.add(a, r) == d
+        assert w.add(b, d) == c
