@@ -1041,3 +1041,22 @@ A decreasing label at each cofinal limit, allowing finite initial
 exceptions, cannot use just one coherent index at those thresholds.
 This leaves open an E and M interpretation and the possibility of
 comparing only full owner resets after [A-R257](tracks/A-reflection-algebra/notes/A-R257.md).
+
+### X0026 · I-1 · Finite signed diagrams and the five raw rank clauses
+
+[A-R262](tracks/A-reflection-algebra/notes/A-R262.md) uses pinned
+Lineages N61 finiteness of signed minima and the Unity order-one
+core theorem. In the extended grammar E increases sample width.
+M relocates the selected coordinate and resolves its predecessor.
+The two operations agree with enlarging a reflection sample and
+completing the cut. All literal Qi ranks are preserved and reflected.
+The new states depend on an external sequence of finite maps.
+[A-R263](tracks/A-reflection-algebra/notes/A-R263.md) characterizes
+when coherent maps admit ranks and gives a counterexample to a
+purely local signed test.
+
+[A-R261](tracks/A-reflection-algebra/notes/A-R261.md) tests actual
+Qi copies with constant rank increments. The BO resets of
+[A-R264](tracks/A-reflection-algebra/notes/A-R264.md) retain the
+old archive while changing the active owner. Relating these moving
+addresses to the finite reflection maps is still open.

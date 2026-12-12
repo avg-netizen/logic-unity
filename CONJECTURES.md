@@ -2368,3 +2368,21 @@ same open first-row period question. Even a positive answer leaves
 the critical index order at ω+1. Can a finite nonlocal pattern with
 an explicit E and M interpretation reach the first long partner
 using more than this single index?
+
+### X0026 · I-1 · Big Veblen, LU-A-D1 and LU-A-Q1
+
+[A-R261](tracks/A-reflection-algebra/notes/A-R261.md) excludes
+a fixed additive effect per relocated block below L(1).
+[A-R262](tracks/A-reflection-algebra/notes/A-R262.md) reaches every
+long partner and Howard in an extension with a reflection supplier.
+Can one compute the adjacent relocation lists from finite syntax,
+or compile those moves to literal Qi patterns? A proposed supplier
+must address the [A-R263](tracks/A-reflection-algebra/notes/A-R263.md)
+dilation obstruction even when it preserves all signed tests.
+
+[A-R264](tracks/A-reflection-algebra/notes/A-R264.md) leaves a
+concrete BO question. Which mode pairs actually occur when a reset
+target is itself a bounded seven-row source? A same-mode return
+or two opposed directions would rule out every translation-invariant
+score of the active suffix on that domain. The archived prefix
+offers additional data for a measure.

@@ -140,6 +140,19 @@ import LogicUnity.Lanes.AstraA6.MarkedLeaf
 import LogicUnity.Lanes.AstraA6.FourDrain
 import LogicUnity.Lanes.AstraA6.MarkedPop
 import LogicUnity.Lanes.AstraA6.MarkedDescent
+import LogicUnity.CrossRepo.SmallPointer
+import LogicUnity.CrossRepo.LongSample
+import LogicUnity.CrossRepo.WindowMachine
+import LogicUnity.CrossRepo.WindowAtlas
+import LogicUnity.CrossRepo.WindowSearch
+import LogicUnity.CrossRepo.WindowRank
+import LogicUnity.CrossRepo.WindowPartner
+import LogicUnity.CrossRepo.WindowDescent
+import LogicUnity.CrossRepo.WindowOrder
+import LogicUnity.CrossRepo.WindowDilation
+import LogicUnity.CrossRepo.WindowReplay
+import LogicUnity.Lanes.AstraA6.OwnerReset
+import LogicUnity.Lanes.AstraA6.ResetControl
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -1121,12 +1134,167 @@ example (hu : Proofs.III25.SourceUnbounded) (a b : Proofs.III25.Word)
 open Seed.Literal OriginalProblems.FiniteSyntax in
 example : Proofs.III25.DJFreenessSupplier := dj_supplier
 
+example :
+    (SmallPointer.siblingPointer Raw.base).length < Named.bo.length ∧
+    HasRankRaw (SmallPointer.siblingPointer Raw.base) ω :=
+  SmallPointer.five_row_test.2
+
+example {β δ : AuditOrdinal} (h : β < longMinimum 1) (k : δ < longMinimum 1) :
+    β + δ * ω < longMinimum 1 := SmallPointer.repeated_rank_below_long h k
+
+example (D : Window.Machine) (p : Pat) (a : AuditOrdinal) :
+    D.Rank (.raw p) a ↔ HasRankRaw p a := Window.Machine.rank_raw_iff D p a
+
+example (hR : presents (· ≤ 1) true R) :
+    ∃ s, Window.start R (.long 0) = some s ∧ (Window.machine R).Rank s (longMinimum 1) ∧
+      IsLeast {a : AuditOrdinal | ∃ b, LongPartner R 0 a b} (longMinimum 1) :=
+  Window.long_rank hR 0
+
+example (hR : presents (· ≤ 1) true R) :
+    ∃ s, Window.start R .howard = some s ∧ (Window.machine R).Rank s howardThreshold ∧
+      IsLeast {a : AuditOrdinal | ∃ b, a < b ∧ R 1 a (b+b) ∧ R 1 b (b+b)} howardThreshold :=
+  Window.howard_rank hR
+
+example (hR : presents (· ≤ 1) true R) (q : Window.Query) :
+    ∃ s, Window.compileQuery q q.width (Window.chart R q.width) = some s ∧
+      Acc (Window.replay (Window.lists R)).Step s ∧
+      ∀ a, (Window.replay (Window.lists R)).Rank s a ↔ a = q.target :=
+  Window.replay_query hR q
+
+example (hR : presents (· ≤ 1) true R) (q : Window.Query) (le : q.width ≤ n) (m : ℕ) :
+    ∃ i j, Window.runAt R q n = some (.cut n i) ∧ Window.runAt R q (n+m) = some (.cut (n+m) j) ∧
+      (Window.machine R).E (.cut n i) m = some (.scan n i m) ∧
+      (Window.machine R).M (.scan n i m) = some (Window.Machine.resolve (n+m) j) :=
+  Window.restart hR q le m
+
+example (hR : presents (· ≤ 1) true R) (a : AuditOrdinal) :
+    (∃ n i, i < (Window.pool R n).card ∧ (Window.machine R).Rank (.cut n i) a) ↔
+      a < epsilonIntersectionMin := Window.cut_range hR a
+
+example {D : Window.Machine} {size : ℕ → ℕ} (C : D.Coherent size) :
+    D.Ranked size ↔ ∃ v, D.Labels size v := Window.Machine.ranked_iff_labels C
+
+open Window.Machine in
+example (hR : presents (· ≤ 1) true R) :
+    ExactCharts R inclusion_coherent ∧ ExactCharts R dilation_coherent ∧
+    inclusion.Ranked dyadicSize ∧ ¬ dilation.Ranked dyadicSize :=
+  (dyadic_separation hR).2
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example :
+    (∃ a, HasRankRaw Named.bo a) ↔
+      ∀ {d n : ℕ} {five : Bool} (u t : EscapeSite d n), SevenRequest five u →
+        Reset t (u.seven five) → anchors.Ranked t :=
+  bo_rank_iff_resets
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} {s t : EscapeSite d n} (h : Reset t s) :
+    s.core <+: t.core ∧ s.v+11 ≤ t.h ∧ s.v+12 ≤ t.v := h.growth
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example (d n : ℕ) :
+    (∃ f : Pat → AuditOrdinal, Scores d n f) ↔
+    ∃ high : Bool, ∀ x y, Resumes d n x y → x = high ∧ y = !high :=
+  score_iff_orientation d n
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let mut required := #[
+    `LogicUnity.CrossRepo.SmallPointer.rank_repeated_suffix,
+    `LogicUnity.CrossRepo.SmallPointer.repeated_rank_below_long,
+    `LogicUnity.CrossRepo.SmallPointer.rank_sibling_pointer,
+    `LogicUnity.CrossRepo.SmallPointer.five_row_test,
+    `LogicUnity.CrossRepo.SmallPointer.five_row_no_long_partner,
+    `LogicUnity.CrossRepo.SmallPointer.rank_foreign_pointer,
+    `LogicUnity.CrossRepo.SmallPointer.foreign_pointer_base_rank,
+    `LogicUnity.CrossRepo.SmallPointer.foreign_pointer_no_long_partner,
+    `LogicUnity.CrossRepo.longMinimum_signedSample,
+    `LogicUnity.CrossRepo.Window.Machine.rank_base,
+    `LogicUnity.CrossRepo.Window.Machine.rank_of_raw,
+    `LogicUnity.CrossRepo.Window.Machine.rank_raw_iff,
+    `LogicUnity.CrossRepo.Window.Machine.rank_unique,
+    `LogicUnity.CrossRepo.Window.Machine.rank_acc,
+    `LogicUnity.CrossRepo.Window.finite_layer,
+    `LogicUnity.CrossRepo.Window.mem_pool,
+    `LogicUnity.CrossRepo.Window.pool_mono,
+    `LogicUnity.CrossRepo.Window.pool_cover,
+    `LogicUnity.CrossRepo.Window.range_read,
+    `LogicUnity.CrossRepo.Window.slot_read,
+    `LogicUnity.CrossRepo.Window.slot_ok,
+    `LogicUnity.CrossRepo.Window.read_slot,
+    `LogicUnity.CrossRepo.Window.slot_lt,
+    `LogicUnity.CrossRepo.Window.relocate_slot,
+    `LogicUnity.CrossRepo.Window.relocate_twice,
+    `LogicUnity.CrossRepo.Window.search_iff,
+    `LogicUnity.CrossRepo.Window.multiple_iff,
+    `LogicUnity.CrossRepo.Window.candidate_long_iff,
+    `LogicUnity.CrossRepo.Window.candidate_howard_iff,
+    `LogicUnity.CrossRepo.Window.search_long,
+    `LogicUnity.CrossRepo.Window.search_howard,
+    `LogicUnity.CrossRepo.Window.previous_mem,
+    `LogicUnity.CrossRepo.Window.previous_max,
+    `LogicUnity.CrossRepo.Window.resolve_eq,
+    `LogicUnity.CrossRepo.Window.expand_complete,
+    `LogicUnity.CrossRepo.Window.cost_le,
+    `LogicUnity.CrossRepo.Window.cofinal,
+    `LogicUnity.CrossRepo.Window.sup_cost,
+    `LogicUnity.CrossRepo.Window.rank_cut,
+    `LogicUnity.CrossRepo.Window.include_sample,
+    `LogicUnity.CrossRepo.Window.locate,
+    `LogicUnity.CrossRepo.Window.runAt_eq,
+    `LogicUnity.CrossRepo.Window.restart,
+    `LogicUnity.CrossRepo.Window.start_rank,
+    `LogicUnity.CrossRepo.Window.long_rank,
+    `LogicUnity.CrossRepo.Window.howard_rank,
+    `LogicUnity.CrossRepo.Window.cut_range,
+    `LogicUnity.CrossRepo.Window.Machine.jump_rank,
+    `LogicUnity.CrossRepo.Window.Machine.le_of_jumps,
+    `LogicUnity.CrossRepo.Window.Machine.jump_acc,
+    `LogicUnity.CrossRepo.Window.Machine.rank_of_acc,
+    `LogicUnity.CrossRepo.Window.Machine.rank_iff_acc,
+    `LogicUnity.CrossRepo.Window.Machine.inclusion_rank,
+    `LogicUnity.CrossRepo.Window.Machine.dilation_no_rank,
+    `LogicUnity.CrossRepo.Window.Machine.Labels.ranked,
+    `LogicUnity.CrossRepo.Window.Machine.rank_labels,
+    `LogicUnity.CrossRepo.Window.Machine.ranked_iff_labels,
+    `LogicUnity.CrossRepo.Window.Machine.inclusion_coherent,
+    `LogicUnity.CrossRepo.Window.Machine.dilation_coherent,
+    `LogicUnity.CrossRepo.Window.Machine.dyadic_minimal,
+    `LogicUnity.CrossRepo.Window.Machine.inclusion_exact,
+    `LogicUnity.CrossRepo.Window.Machine.dilation_exact,
+    `LogicUnity.CrossRepo.Window.Machine.dyadic_separation,
+    `LogicUnity.CrossRepo.Window.canonical_coherent,
+    `LogicUnity.CrossRepo.Window.chart_restrict,
+    `LogicUnity.CrossRepo.Window.hop_eq,
+    `LogicUnity.CrossRepo.Window.replay_eq,
+    `LogicUnity.CrossRepo.Window.replay_query,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.frozen_length,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketEnd.caller,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketStep.frozen_caller,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketStep.frozen,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.frozen_path,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.core_seven,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.archive,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.growth,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.reset_path_growth,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.reset_chain,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.reset_chain_history,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackStep.packet,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketLeaf.reset,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Reset.forward,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.rank_iff_resets,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iff_resets,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.seven_active,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.seven_translate,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.LocalScore.same,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Scores.orientation,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.suffixMode_seven,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.score_iff_orientation,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.no_score_of_three,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.endReset_iff,
     `LogicUnity.CrossRepo.Seed.Literal.label_pos,
     `LogicUnity.CrossRepo.Seed.Literal.label_le,
     `LogicUnity.CrossRepo.Seed.Literal.label_mod,

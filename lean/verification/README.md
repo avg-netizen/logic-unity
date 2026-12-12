@@ -2,7 +2,7 @@
 
 ## Transfer profile
 
-For A-R212 through A-R260 and C-R84 through C-R96, prepare the optional overlay from a
+For A-R212 through A-R264 and C-R84 through C-R96, prepare the optional overlay from a
 Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
 
 ```sh
@@ -20,8 +20,8 @@ module needs building. The audit checks example types at the interfaces,
 requires the listed theorem declarations and collects axioms transitively
 for every imported theorem in the LogicUnity namespace.
 
-The [receipt](results/transfer.json) covers the 1,548 local modules in
-this closure and 16,612 Unity theorems. X0015 includes the mixed-row
+The [receipt](results/transfer.json) covers the 1,561 local modules in
+this closure and 16,828 Unity theorems. X0015 includes the mixed-row
 step and finite sample, all-level IV-6 closure, the initial segment
 of the signed core, and the exact cap at the first additive pair.
 X0016 adds the exact one-row core, bounded II-6 witnesses, mixed-depth
@@ -89,6 +89,15 @@ N32 Compare. Typed examples check marked packet history and cost,
 the BO leaf equivalence, the canonical factors at every precision,
 strictness and LD completeness, critical recognition, the III25
 supplier and the limits on decreasing labels for BO and long partners.
+
+X0026 (A-R261 through A-R264) adds thirteen Unity modules and
+requires 92 additional public theorems by name. The typed examples
+cover literal suffix pointers, conservativity of raw ranks, the two
+reflection queries, E and M under a repeated search, adjacent list
+replay, the range of cut ranks, coherent labels and the dilation
+counterexample. BO checks include the full reset equivalence, prefix
+growth and the orientation test. The gate checks the relative rank
+proof with its noncomputable supplier of canonical reflection tables.
 
 The profile checks the listed imports and
 their dependencies. It does not rebuild the entire historical repository.

@@ -2274,3 +2274,31 @@ apart from file modes. The two existing unused-variable warnings
 in the audit remain.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed 91 tests and two subtests.
+
+### 2026-12-11 · X0026-7ce9ec05 · I-1
+
+[A-R261](tracks/A-reflection-algebra/notes/A-R261.md) tests literal
+five- and eight-row pointers and proves the exact β+δ·ω law for
+relocation with a fixed additive effect.
+[A-R262](tracks/A-reflection-algebra/notes/A-R262.md) realizes
+L(k+1) and Howard by finite searches and an extended five-clause
+rank recursion. The Boolean table and adjacent placement lists
+come from reflection semantics. Effective generation and a literal
+Qi realization remain open. [A-R263](tracks/A-reflection-algebra/notes/A-R263.md)
+proves the exact ordinal labeling criterion and separates inclusion
+from dilation on identical minimal charts.
+
+[A-R264](tracks/A-reflection-algebra/notes/A-R264.md) recovers the
+full archive in the growing BO prefix across complete resets and
+characterizes when a score on active rows up to translation suffices
+between seven-row sources. Actual resumptions and BO well-foundedness
+remain open.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,561 modules and 16,828 Unity theorems with only propext,
+Classical.choice and Quot.sound. All 1,569 source hashes matched.
+The nine Lake dependencies matched their pinned revisions and file
+contents apart from mode changes. The existing two unused-variable
+warnings in the typed audit remain.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 91 tests and two subtests.

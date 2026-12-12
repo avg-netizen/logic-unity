@@ -601,3 +601,22 @@ restriction or construct an extension with a verified comparison.
 For BO compare ancestor data before and after a complete owner
 release and reset. The local span decrease alone stops at packet
 leaves. Tie further critical action work to the operation comparison.
+
+### X0026 · Isolate the cost of reflection data
+
+[A-R261](notes/A-R261.md) calibrates two small literal pointers.
+[A-R262](notes/A-R262.md) constructs a finite query and interpreter
+for L(k+1) and Howard relative to canonical signed tables and their
+placement lists. [A-R263](notes/A-R263.md) separates local diagram
+preservation from global well-foundedness. Next test a syntactic
+supplier for placements or a literal implementation of one complete
+expansion and completion. In particular, investigate which closure
+requirements on images rule out dilation. Keep the literal L(1)
+witness separate from the relative construction.
+
+[A-R264](notes/A-R264.md) locates the entire released archive in
+every subsequent core. Decide which of the four possible mode
+transitions can occur between consecutive bounded seven-row
+sources, and whether actual BO requests reach them. If translations
+of the active rows lose the controlling data, use the frozen
+history. The BO rank problem remains open.

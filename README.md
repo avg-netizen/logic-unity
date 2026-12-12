@@ -2,6 +2,22 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Big Veblen in an extended grammar and the BO reset · 2026-12-11
+
+[Finite queries in an extended row grammar](tracks/A-reflection-algebra/notes/A-R262.md)
+reach Big Veblen L(1), every finite long partner L(k+1) and the Howard
+threshold. Lean verifies the rank recursion and its correspondence
+with expansion and completion on finite reflection diagrams. The
+canonical tables and placement lists use noncomputable reflection
+data. [Exact signed embeddings alone](tracks/A-reflection-algebra/notes/A-R263.md)
+do not guarantee well-foundedness.
+
+[Two literal Qi pointer tests](tracks/A-reflection-algebra/notes/A-R261.md)
+give ω and SVO·ω. A literal L(1) witness remains open.
+[Each full BO reset](tracks/A-reflection-algebra/notes/A-R264.md)
+preserves the entire released archive in the growing prefix. The
+new criterion for descent on active suffixes leaves BO rank open.
+
 ## I-1 · Canonical critical actions, freeness and raw limits · 2026-12-11
 
 [The canonical dyadic tower](tracks/A-reflection-algebra/notes/A-R258.md)
