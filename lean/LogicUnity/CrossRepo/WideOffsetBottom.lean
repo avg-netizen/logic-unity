@@ -147,7 +147,7 @@ theorem offset_bottom_pair (P : Pat) (u v p b a c : ℕ) (e : Bool) (J : SourceR
       a'=c+3 ∧ c'=c+3+b-p ∧ K.low=c+2 ∧
       K.window=(J.headRow::J.rest).map
         (mapRow (relocate u v (headSpine v p b e) a c (parityPad e))) ∧
-      (∀ r∈K.window,∀ x∈r.1,NamedAt a c a' x) ∧ P<+:K.older ∧ Stable P' ∧
+      (∀ r∈K.window,∀ x∈r.1,NamedAt a c a' x) ∧ K.older=P++evens [u,v,v+1] [v+2,p] a c ∧ P<+:K.older ∧ Stable P' ∧
       Replay 2 ((P++evens [u,v,v+1] [v+2,p] a c)++
         [tallRequest u v (headSpine v p b e) a c (parityPad e)])
         (P'++evens [u,v,v+1] [v+2] a' c') := by
@@ -280,7 +280,7 @@ theorem offset_bottom_pair (P : Pat) (u v p b a c : ℕ) (e : Bool) (J : SourceR
     anchors := fields
   }
   exact ⟨P',L,S,K,rfl,by rw [sLen]; dsimp [L]; omega,rfl,rfl,
-    fun r hr x hx=>(Rbounds r hr x hx).1,List.prefix_append ..,stm,
+    fun r hr x hx=>(Rbounds r hr x hx).1,rfl,List.prefix_append ..,stm,
     .transient h1 mv1 (.transient h2 mv2 (.done _))⟩
 
 end LogicUnity.CrossRepo.WideOffsetBottom

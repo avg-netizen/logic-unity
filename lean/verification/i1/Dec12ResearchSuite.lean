@@ -64,3 +64,4 @@ import LogicUnity.CrossRepo.WidePacketWord
 import LogicUnity.CrossRepo.WideArchiveWord
 import LogicUnity.CrossRepo.WideCoreDeletion
 import LogicUnity.CrossRepo.WideArchiveMap
+import LogicUnity.CrossRepo.WidePackedWord

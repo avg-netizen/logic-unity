@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.WideRenewalCarry
 import LogicUnity.CrossRepo.WideOffsetBottom
+import LogicUnity.CrossRepo.WidePackedWord
 
 /-! One further actual E from a zero-X limit reopens the
 archived warm chart. Despite the shifted parent, the old
@@ -10,7 +11,7 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6 LogicUnity.Lanes.AstraA6.BlockAmplification
 open LogicUnity.CrossRepo.WideXDrain WideRenewalCarry WideRenewedWarm
 open LogicUnity.CrossRepo.WideWarmRun WideNormalizationTrace WideXEndpoints
-open LogicUnity.CrossRepo.WideAlternatingSeam WideMixedLimit WideOffsetBottom
+open LogicUnity.CrossRepo.WideAlternatingSeam WideMixedLimit WideOffsetBottom WidePackedWord
 open LogicUnity.CrossRepo.WideWarmBottomSource (NamedAt named_shift)
 open LogicUnity.CrossRepo.WideArchive (Slice)
 open LogicUnity.CrossRepo.WideCleanupPair (stable_append_local)
@@ -57,12 +58,14 @@ structure Opening {k : ℕ} (C : HeadSite k) where
   read : source.slice.Present C.preRows
   spine : C.spine=[C.v+2]
   start : C.start=C.seam+1
+  depth : ℕ
+  packed : Packed C.preRows (source.headRow::source.rest) C.u C.v C.parent k depth
 
 /-- At a renewed terminal the incoming tape width has not
 changed. Only its address placement and the predecessor
 witness determine this early replay. -/
 theorem Carried.reopen_with_source {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) :
-    ∃ (C : HeadSite R.words), Nonempty (Opening C) ∧
+    ∃ (C : HeadSite R.words) (O : Opening C), O.packed.word=R.archiveWord ∧ O.depth=1 ∧
       C.u=R.lowU ∧ C.v=R.lowV ∧ F.older<+:C.preRows ∧
       C.seam-C.parent=R.preWarm.length ∧
       E F.pattern (m+1)=some C.pattern ∧
@@ -148,7 +151,12 @@ theorem Carried.reopen_with_source {u v : ℕ} {F : XFrame u v 0} (R : Carried F
     change R.site+d-(F.owner+d)=R.preWarm.length
     have := Carried.preWarm_at R
     omega
-  refine ⟨C,⟨⟨J,present,rfl,rfl⟩⟩,rfl,rfl,pref,margin,?_,C.run _⟩
+  let orig : Packed F.older R.preWarm R.lowU R.lowV F.owner R.words 1 :=
+    ⟨R.history,R.before,R.coreHead,R.archiveWord,R.word_order,R.pre_word⟩
+  let current : Packed C.preRows (J.headRow::J.rest) C.u C.v C.parent R.words 1 :=
+    (orig.shift pref d).withRows ew.symm
+  let O : Opening C := ⟨J,present,rfl,rfl,1,current⟩
+  refine ⟨C,O,rfl,rfl,rfl,rfl,pref,margin,?_,C.run _⟩
   change E F.pattern (m+1)=some ((initialAt P R.lowU R.lowV (F.owner+d) (R.site+d)
     R.words atP R.ordered _ _ stP pred).pattern)
   rw [initialAt_pattern]
@@ -159,7 +167,7 @@ theorem Carried.reopen {u v : ℕ} {F : XFrame u v 0} (R : Carried F) (m : ℕ) 
       C.u=R.lowU ∧ C.v=R.lowV ∧
       E F.pattern (m+1)=some C.pattern ∧
       Replay (2*R.words+1) C.pattern (C.final R.words) := by
-  obtain ⟨C,_,u',v',_,_,e,replay⟩ := Carried.reopen_with_source R m
+  obtain ⟨C,_,_,_,u',v',_,_,e,replay⟩ := Carried.reopen_with_source R m
   exact ⟨C,u',v',e,replay⟩
 
 theorem actual_cold_next_reopens (m l : ℕ) (x : WideSiblingDrain.Choices (2^(l+1)))

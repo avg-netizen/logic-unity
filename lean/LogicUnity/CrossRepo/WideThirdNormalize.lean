@@ -16,11 +16,11 @@ theorem Carried.reopen_through_mixed {u v : ℕ} {F : XFrame u v 0}
     (R : Carried F) (z : ℕ) :
     ∃ (r : ℕ) (C : HeadSite R.words) (T : Returned C),
       R.words=2*r ∧ History T.window.older C.u C.v 1 ∧ base<+:T.window.older ∧
-      T.window.window.length+3*R.words+6=F.window.length ∧
-      E F.pattern (z+1)=some C.pattern ∧
+      T.window.window.length+3*R.words+6=F.window.length ∧ T.packing.word=R.archiveWord ∧
+      T.newDepth=2 ∧ E F.pattern (z+1)=some C.pattern ∧
       Replay (7*r+9) C.pattern (mixedLimit T.prefixRows C.u C.v T.a T.c) ∧
       case (mixedLimit T.prefixRows C.u C.v T.a T.c)=.limit := by
-  obtain ⟨r,C,T,words,eu,ev,pref,size,e,run⟩ := Carried.reopen_through_bottom R z
+  obtain ⟨r,C,T,words,eu,ev,pref,size,pack,depth,e,run⟩ := Carried.reopen_through_bottom R z
   have hist : History T.window.older C.u C.v 1 := by
     rw [eu,ev]
     exact R.history.extend pref
@@ -30,7 +30,7 @@ theorem Carried.reopen_through_mixed {u v : ℕ} {F : XFrame u v 0}
     T.increasing (baseOld.trans ep) T.stable
   have full := run.append exit
   have len : 7*r+3+(2*1+4)=7*r+9 := by omega
-  exact ⟨r,C,T,words,hist,baseOld,size,e,len ▸ full,lim⟩
+  exact ⟨r,C,T,words,hist,baseOld,size,pack,depth,e,len ▸ full,lim⟩
 
 theorem actual_third_normalization (m l : ℕ) (x : Choices (2^(l+1)))
     (j : ℕ) (y : Choices (2^(j+1)-1)) (z : ℕ) :
@@ -40,7 +40,7 @@ theorem actual_third_normalization (m l : ℕ) (x : Choices (2^(l+1)))
       Replay (7*r+9) C.pattern (mixedLimit T.prefixRows C.u C.v T.a T.c) ∧
       case (mixedLimit T.prefixRows C.u C.v T.a T.c)=.limit := by
   obtain ⟨u,v,F,eq,⟨R⟩⟩ := actual_cold_carries m l x j y
-  obtain ⟨r,C,T,words,hist,b,_,e,run,lim⟩ := Carried.reopen_through_mixed R z
+  obtain ⟨r,C,T,words,hist,b,_,_,_,e,run,lim⟩ := Carried.reopen_through_mixed R z
   exact ⟨R.words,r,C,T,words,hist,b,eq.symm ▸ e,run,lim⟩
 
 end LogicUnity.CrossRepo.WideThirdNormalize

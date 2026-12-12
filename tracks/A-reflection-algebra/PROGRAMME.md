@@ -1125,3 +1125,8 @@ band map used by head relocation.
 word through the first bottom and all X copies,
 retaining exactly the original sibling word minus
 its final zero at every first cold endpoint.
+
+[A-R345](notes/A-R345.md) transports the whole actual
+word through the relocated bottom. The missed seam
+survives, and the retained pair extends the head
+history by one link.

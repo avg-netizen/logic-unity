@@ -27,7 +27,7 @@ theorem thirdMixed_spec (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choic
       Replay (7*2^m+2) C.pattern (thirdMixed m l x j y z) ∧
       thirdMixed? m l x j y z=some (mixedLimit T.prefixRows C.u C.v T.a T.c) := by
   obtain ⟨u,v,F,R,eq,exactWidth,_⟩ := actual_cold_carries_exact m l x j y
-  obtain ⟨r,C,T,split,history,b,_,e,run,_⟩ := Carried.reopen_through_mixed R z
+  obtain ⟨r,C,T,split,history,b,_,_,_,e,run,_⟩ := Carried.reopen_through_mixed R z
   have count : 7*r+9=7*2^m+2 := by
     rw [pow_succ] at exactWidth
     have := Nat.two_pow_pos m
