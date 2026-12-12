@@ -1304,3 +1304,8 @@ with the residual word tape preserved exactly.
 as a warm alternating site. Existing proofs now give a single
 exact replay through the full alternation and, for odd source
 counts, through the reverse sweep to the native bottom read.
+
+[A-R421–423](notes/A-R423.md) follows the native bottom long read
+through both parities and the old head history to a genuine
+warm-only limit. The new band's full rows and the replay length
+are exact; the rank of the new limit remains open.
