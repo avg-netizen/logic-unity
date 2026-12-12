@@ -1,6 +1,7 @@
 import LogicUnity.CrossRepo.RawAffineTransient
 import LogicUnity.CrossRepo.RawPairWords
 import LogicUnity.CrossRepo.RawPairEncoding
+import LogicUnity.CrossRepo.RawShortEncoding
 
 /-! Statement pins and literal controls for A-R723–732. -/
 
@@ -46,6 +47,10 @@ example : ∀ w,LogicUnity.CrossRepo.RawPairEncoding.Allowed w→Ranked (LogicUn
 
 end PairControls
 
+example : ∀ P : Pat,Valid P→(∀ r∈P,r.1.length≤ 4)→Ranked P :=
+  LogicUnity.CrossRepo.RawShortEncoding.short_patterns_ranked
+
+#print axioms LogicUnity.CrossRepo.RawShortEncoding.short_patterns_ranked
 #print axioms general_i1_iff_movingClosure
 #print axioms failure_has_moving_frontier
 #print axioms LogicUnity.CrossRepo.RawPairWords.attach_all

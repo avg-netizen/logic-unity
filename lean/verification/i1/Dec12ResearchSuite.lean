@@ -175,3 +175,5 @@ import LogicUnity.CrossRepo.RawTransientClosure
 import LogicUnity.CrossRepo.RawAffineTransient
 import LogicUnity.CrossRepo.RawPairWords
 import LogicUnity.CrossRepo.RawPairEncoding
+import LogicUnity.CrossRepo.RawShortWords
+import LogicUnity.CrossRepo.RawShortEncoding

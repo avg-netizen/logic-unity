@@ -1613,3 +1613,10 @@ call, so every valid pattern of roots, limit nodes and
 such rows with b ≥ 3 is ranked. Rows that move a base name, and
 wider rows whose moved sources fall inside the copied
 block, are outside this descent.
+
+[A-R733–737](notes/A-R737.md) ranks every valid pattern
+whose rows have at most four entries, with no condition on
+names. The base rows are treated as ordinary letters and the
+attaching lemma is repeated from address 1. Moving a base
+name is harmless by itself; the open part of moving closure
+needs a row of at least five entries.

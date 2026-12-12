@@ -2400,3 +2400,21 @@ succeeded, no `sorry`, standard axioms only. The audit
 checks four literal pair calls. The Python comparison
 `i1_pair_words_check.py` agrees on 20,000 random words. The full Dec12
 suite and `pytest` were not rerun.
+
+## 2026-12-12 · General I-1 · A-R733–737 (direct session, Fable)
+
+Census `i1_small_census.py` of all valid patterns with up to three rows
+above the base, index-0 path, caps 3,000 steps and length 300: 7 of 7,
+96 of 112 and 2,964 of 4,032 finish. Eight of the sixteen capped
+two-row patterns have only three- and four-entry rows.
+
+[A-R737](tracks/A-reflection-algebra/notes/A-R737.md):
+`short_patterns_ranked`. Every valid pattern whose rows have at most
+four entries is ranked. `RawShortWords.lean` and `RawShortEncoding.lean`
+were written by a delegated agent and rebuilt here
+(`lake build LogicUnity.CrossRepo.RawShortEncoding`, 3,604 jobs, no
+`sorry`, standard axioms). `i1_short_words_check.py` agrees with
+`blp.py` on 30,000 random words.
+
+Astra 6.3 (high) lanes `I1-completion` (AstraA7) and `I1-wide`
+(AstraA8) were launched on the user's request.

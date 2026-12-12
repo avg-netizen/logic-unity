@@ -1,0 +1,85 @@
+# Common ground for the general I-1 lanes (opened 2026-12-12)
+
+You are a research collaborator on an open problem, working in this
+repository (`projects/logic-unity`, private). Another agent (Claude) works
+in parallel on the same problem and will read your report. Treat this as
+joint mathematics: propose your own conjectures and routes, and say plainly
+when something fails.
+
+## The problem
+
+"General I-1": every valid literal basic Laver pattern (Qi, arXiv
+2501.06733; `sources/qi-notes-on-laver-tables-arxiv-2501.06733-source.tex`)
+has a rank, i.e. the raw call relation `rawStep` is well-founded on every
+`Valid` pattern. `Valid` is the literal row syntax only
+(`lean/LogicUnity/CrossRepo/RawBLPWellFormed.lean`), not realizability.
+Under I3 this is expected; no unconditional proof is known. A literal
+infinite raw path from a valid pattern would refute it, and would be an
+equally definitive result.
+
+## State on 2026-12-12 (read these first)
+
+- `tracks/A-reflection-algebra/notes/I1-HANDOFF-2026-12-12.md` (all three
+  sections), then notes `A-R717`, `A-R722`, `A-R727`, `A-R732` in the same
+  directory.
+- Lean, in `lean/LogicUnity/CrossRepo/`: `RawPointerAccessible.lean`,
+  `RawTransientClosure.lean`, `RawAffineTransient.lean`, `RawPairWords.lean`,
+  `RawPairEncoding.lean`. Definitions of the calculus:
+  `lean/LogicUnity/TrackA/RawBLP.lean`. Executable model:
+  `tracks/A-reflection-algebra/code/blp.py` (and
+  `i1_pair_words_check.py` for a random cross-check pattern).
+
+What is proved (Lean, standard axioms):
+
+1. General I-1 ⇔ **moving closure**: if P is valid, complete (`Stable`),
+   transient (`Raw.case P = .M`), not affine, and `P.dropLast` is ranked,
+   then P is ranked (`general_i1_iff_movingClosure`). Deletion, successor,
+   limit and affine transient rows never obstruct.
+2. Every valid pattern made of roots, limit nodes and four-entry rows
+   `(b, a, n, n+1)/1` with `b ≥ 3` is ranked (`pair_patterns_ranked`).
+
+The method is not an ordinal assignment. It is induction on accessibility:
+a *concatenation lemma* (two accessible tails over one context can be put
+in sequence) and an *attaching lemma* (a tail may be re-attached with one
+context name redirected to the head of the preceding tail), proved by
+induction on the context length and then on the moved name. A call whose
+source lies in the tail is mirrored by the same call of the untransported
+pattern; a call whose source lies in the context is handled by the
+induction hypothesis for a shorter context or a smaller moved name.
+
+What is open: transient rows that move a reference, beyond item 2. Two
+distinct difficulties are known, one per lane (see your lane brief).
+
+## Working rules
+
+- Write only inside your own lane directories: `lanes/astra/<lane>/` and
+  the Lean directory named in your brief. Do not edit any other file. Do
+  not run `git commit`, `git push`, `git checkout`, or anything that
+  deletes files. Do not write outside this repository; `../inverse/*` is
+  read-only upstream.
+- Lean: toolchain and Mathlib are already built. Fast check of one file,
+  from `lean/`:
+  `LEAN_PATH=$(lake env printenv LEAN_PATH) lean LogicUnity/Lanes/<Dir>/<File>.lean`
+  (cache the `lake env` output in a shell variable; it is slow). To make a
+  module importable run `lake build LogicUnity.Lanes.<Dir>.<File>` for that
+  module only. Never run a bare `lake build`. Another lane may be building
+  at the same time; if a build lock blocks you, wait and retry.
+- A statement counts as proved only if its file compiles with no `sorry`,
+  no `native_decide` on universal claims, and `#print axioms` shows only
+  `propext`, `Classical.choice`, `Quot.sound`. Keep exploratory or failed
+  Lean in separate files and say so.
+- Computation is welcome (Python in your lane directory, using `blp.py`).
+  Bounded searches are evidence, not proofs; label them.
+- Prefer a small theorem that is actually closed to a large plan. But do
+  not stop at the first closed lemma: keep going until you have either a
+  real extension of the ranked class, a sharper exact reduction, or a
+  concrete obstruction with a witness.
+
+## Report
+
+Write `lanes/astra/<lane>/REPORT.md` and keep it current as you go (an
+interrupted run should still leave a usable report). Include: the exact
+Lean statements proved (copied), build status and axioms, what you tried
+that failed and why, conjectures you now believe with your evidence, and
+the single most promising next step. Record computations with the command
+that reproduces them.

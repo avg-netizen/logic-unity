@@ -2467,3 +2467,16 @@ row can have both its head and its lower cut moved into the copied
 block. The descent of A-R732 (earlier source, or same source and
 smaller moved name) then fails. Is there a well-founded measure
 on such exits that depends only on the pattern and the row?
+
+**RESOLVED (short rows).**
+[A-R737](tracks/A-reflection-algebra/notes/A-R737.md) proves that
+every valid pattern whose rows have at most four entries is
+ranked, including patterns that copy the base rows and move the
+names 0, 1, 2.
+
+**QUESTION (the first long row).**
+Is every valid pattern with rows of at most five entries ranked?
+With rows of at most six entries and no row of five? The first
+asks for completion alone, the second for moved names inside the
+copied block alone. Eight two-row patterns of these kinds do not
+finish their index-0 path within 3,000 steps.

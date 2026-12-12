@@ -67,3 +67,19 @@ All time-boxed to 15:30 CST. Same integration rule.
 | opus/A-dynamics | Φ commutes with fundamental sequences (E-steps) in Lean | `lanes/opus/A-dynamics/`, `lean/LogicUnity/Lanes/OpusA2/` |
 
 All time-boxed to 15:30 CST.
+
+## General I-1 pair (opened 2026-12-12, direct session)
+
+Opened on the user's request ("collaborate with Astra 6.3 high on the remaining
+obstruction(s) to the fully general I-1"). Model `gpt-6.3-astra`, effort `high`.
+Shared context: `I1-common.md`.
+
+| lane | problem | brief | output |
+|---|---|---|---|
+| I1-completion | moving closure when a base name is moved and completion fires (four-entry row with b ≤ 2, p_BO region) | `I1-completion/BRIEF.md` | `I1-completion/REPORT.md`, `lean/LogicUnity/Lanes/AstraA7/` |
+| I1-wide | general attaching lemma without completion: moved sources inside the copied block | `I1-wide/BRIEF.md` | `I1-wide/REPORT.md`, `lean/LogicUnity/Lanes/AstraA8/` |
+
+Launch:
+
+    codex exec -s workspace-write --cd . -m gpt-6.3-astra -c model_reasoning_effort=high \
+      "$(cat lanes/astra/<lane>/BRIEF.md)" < /dev/null > lanes/astra/<lane>/run-N.log 2>&1

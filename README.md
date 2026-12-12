@@ -18,8 +18,10 @@ pattern. The open step is a transient row that moves a reference.
 so only rows that move a reference remain in the hypothesis.
 [The first such row terminates](tracks/A-reflection-algebra/notes/A-R732.md):
 every valid pattern of roots, limit nodes and four-entry rows
-(b, a, n, n+1)/1 with b ≥ 3 has a rank, Qi's P_EP included. Rows that
-move a base name and wider rows are open.
+(b, a, n, n+1)/1 with b ≥ 3 has a rank, Qi's P_EP included.
+[So does every valid pattern whose rows have at most four entries](tracks/A-reflection-algebra/notes/A-R737.md),
+with no condition on names. The open part needs a row of at least
+five entries whose names are moved.
 
 ## I-1 · Protected witnesses and terminal BO resets · 2026-12-12
 
