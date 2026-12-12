@@ -15,10 +15,8 @@ open LogicUnity.CrossRepo.WideCompletionWord WideXDrain WideNormalizationTrace W
 open LogicUnity.CrossRepo.WideArchive (Slice)
 open LogicUnity.CrossRepo.WideArchiveStore
 
-def atomAt (s t p H u v j : ℕ) : Row×ℕ := ([s,t,t+1,p,H,u,v,v+1,j,j+1],5)
-
 theorem atom_eq (s t p H u v : ℕ) : atom s t p H u v=atomAt s t p H u v (v+2) := by
-  simp [atom,WideWarmRibbon.evenHead,atomAt,List.range',Nat.add_assoc]
+  rfl
 
 structure Fault (P : Pat) (s t p H : ℕ) where
   rows : Pat

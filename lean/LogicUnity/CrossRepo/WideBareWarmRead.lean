@@ -11,7 +11,7 @@ open LogicUnity.CrossRepo.WideBareWarmSource WideBareWarmReadMap WideBareWarmFan
 open LogicUnity.CrossRepo.WideNativeBottomSource WideNativeBottomReturn
 open LogicUnity.CrossRepo.WideWarmRibbon WideHeadCompletion WideWarmRun WideWarmSweep
 open LogicUnity.CrossRepo.WideWarmTall WideWarmEven WideWarmExit WideHeadHistory
-open LogicUnity.CrossRepo.WideNormalizationTrace WideCompletionWord
+open LogicUnity.CrossRepo.WideNormalizationTrace WideCompletionWord WideFirstHistory
 open LogicUnity.CrossRepo.WideArchive (Slice)
 open LogicUnity.CrossRepo.WideCleanupPair (stable_append_local)
 
@@ -29,7 +29,7 @@ theorem blocks_odd (u v p H k q : ℕ) :
     · exact ⟨q,Nat.lt_succ_self _,bareWarm_only_odd _ _ _ _ _ r h suit⟩
 
 def newPrefix {k : ℕ} (C : Chart k) (P : Pat) (a c : ℕ) : Pat :=
-  P++evens [C.u,C.v,C.v+1] [C.v+2] a c
+  P++evens [C.u,C.v,C.v+1] [C.parent] a c
 
 theorem image_predecessor {k : ℕ} {C : Chart k} (S : Stamp C) (P D : Pat) (q a c : ℕ)
     (len : P.length+1=c) :
@@ -51,7 +51,7 @@ theorem result_local {k : ℕ} {C : Chart k} (S : Stamp C) (P D : Pat) (q a c : 
   intro r hr fit
   simp only [result,List.mem_append,List.mem_singleton] at hr
   rcases hr with rfl|arch
-  · simp [atom,evenHead,suitable] at fit
+  · simp [atom,atomAt,suitable] at fit
   · obtain ⟨j,_,rfl⟩ := blocks_odd _ _ _ _ _ _ r arch fit
     change (c+2≤c+1) ∨
       (c+2-1<((newPrefix C P a c++result S q a c)++D).length ∧
@@ -71,7 +71,7 @@ theorem raw_bottom {k : ℕ} {C : Chart k} (S : Stamp C) (q : ℕ)
     Replay 1 (bottom (C.copy q).site e P a c)
       (T++[firstRow a c (c+2) (destination c k q)]) ∧ Stable T := by
   let b := (C.copy q).owner
-  let w := spine C.v b e
+  let w := spine C.parent b e
   let pad := parityPad e
   let f := relocate C.u C.v w a c pad
   let Q := newPrefix C P a c
@@ -80,8 +80,8 @@ theorem raw_bottom {k : ℕ} {C : Chart k} (S : Stamp C) (q : ℕ)
   have shape : bottom (C.copy q).site e P a c=Q++[tallRequest C.u C.v w a c pad] := by
     simp [bottom,bottomSpine,Chart.site,Chart.copy,newPrefix,Q,w,pad,b,spine]
   have small : pad≤1 := by cases e <;> decide
-  have ord := ordered e C.head_order (C.copy q).owner_gap early late ac
-  obtain ⟨lo,hi,own⟩ := cuts C.u C.v b a c e early
+  have ord := ordered e C.head_order C.parent_gap (C.copy q).owner_gap early late ac
+  obtain ⟨lo,hi,own⟩ := cuts C.u C.v C.parent b a c e early
   have size : Q.length≠1 := by simp [Q,newPrefix,evens_length]
   have src : (carried S q).Present Q := (carried_present S q).extend
     (keep.trans (List.prefix_append ..))
@@ -120,7 +120,7 @@ theorem return_limit {k : ℕ} {C : Chart k} (S : Stamp C) (q : ℕ)
     (e : Bool) (P : Pat) (a c : ℕ) (early : e=false → a=(C.copy q).owner+1)
     (late : e=true → (C.copy q).owner+1<a)
     (st : Stable P) (len : P.length+1=c) (ac : a<c) (keep : (C.copy q).site.preRows<+:P) :
-    Replay (S.d+4) (bottom (C.copy q).site e P a c) (nextLimit S P q a c) ∧
+    Replay (S.d+3) (bottom (C.copy q).site e P a c) (nextLimit S P q a c) ∧
       case (nextLimit S P q a c)=.limit := by
   let U := newPrefix C P a c
   let R := result S q a c
@@ -132,39 +132,27 @@ theorem return_limit {k : ℕ} {C : Chart k} (S : Stamp C) (q : ℕ)
   have baseQ := C.base_in_older.trans (cP.trans qPre)
   have big : Q.length≠1 := by have b := baseQ.length_le; simp [base] at b; omega
   have order : C.v+2<a := by
-    have k : C.v+2<(C.copy q).owner := (C.copy q).owner_gap
+    have k : C.parent<(C.copy q).owner := (C.copy q).owner_gap
+    have vp := C.parent_gap
     have al : (C.copy q).owner+1≤a := by cases e; exact (early rfl).ge; exact (late rfl).le
     omega
-  have uPos : C.u≠0 := by have := S.head_older; omega
   have arPos : a≠0 := by omega
   have outer : (⟨c,[firstRow C.u C.v a c]⟩ : Slice).Present Q := by
     have first : (⟨c,[firstRow C.u C.v a c]⟩ : Slice).Present U := by
-      refine ⟨P,[evenHead [C.u,C.v,C.v+1] [C.v+2] a c 1],len,?_⟩
+      refine ⟨P,[evenHead [C.u,C.v,C.v+1] [C.parent] a c 1],len,?_⟩
       simp [U,newPrefix,evens,evenHead,firstRow,X_head,List.range_succ,List.range']
     exact first.extend (List.prefix_append ..)
-  have inner : (⟨C.v,[firstRow S.s S.t C.u C.v]⟩ : Slice).Present Q := by
-    have first := first_ribbon (u:=S.s) (v:=S.t) (p:=S.p) (H:=S.h) (a:=C.u) S.addr
-    exact (S.shape.symm ▸ first).extend (cP.trans qPre)
-  have old : S.preRows<+:Q := by
-    apply List.IsPrefix.trans _ (cP.trans qPre)
-    rw [S.shape]
-    exact List.prefix_append ..
   obtain ⟨launch,stable⟩ := raw_bottom S q e P a c early late st len ac keep
   change Stable Q at stable
   change Replay 1 _ (Q++[firstRow a c h j]) at launch
   have c0 : copied (Q++[firstRow a c h j])=some (Q++[firstRow C.u C.v h j]) :=
     one_copy (i:=c) rfl rfl (by decide : 5≤6) big outer (first_peel C.head_order order ac) rfl
-  have c1 : copied (Q++[firstRow C.u C.v h j])=some (Q++[firstRow S.s S.t h j]) :=
-    one_copy (i:=C.v) rfl rfl (by decide : 5≤6) big inner
-      (first_peel S.headHistory.addresses.2 S.head_older C.head_order) rfl
   have peel0 := step_from_copy big stable c0 (by simp [firstRow,X_head,suitable])
     (by simp [firstRow,X_head,arPos]) (by simp [firstRow,X_head])
-  have peel1 := step_from_copy big stable c1 (by simp [firstRow,X_head,suitable])
-    (by simp [firstRow,X_head,uPos]) (by simp [firstRow,X_head])
-  have finish := (S.headHistory.extend old).first_return h j (by dsimp [h]; omega) big stable
-  have all := ((launch.append peel0).append peel1).append finish
+  have finish := (S.firstHistory.extend (cP.trans qPre)).first_return h j (by dsimp [h]; omega) big stable
+  have all := (launch.append peel0).append finish
   refine ⟨?_,?_⟩
-  · rw [show S.d+4=1+1+1+(S.d+1) by omega]
+  · rw [show S.d+3=1+1+(S.d+1) by omega]
     exact all
   · obtain ⟨T,eq⟩ := baseQ
     change case (Q++[nodeRow h j])=.limit
@@ -173,12 +161,12 @@ theorem return_limit {k : ℕ} {C : Chart k} (S : Stamp C) (q : ℕ)
 
 theorem child_return {r : ℕ} {C : Chart (2*r)} (S : Stamp C) (m : ℕ) :
     ∃ P a c B, E C.pattern (m+1)=some B ∧
-      Replay (7*r+S.d+5) B (nextLimit S P (Chart.extra m) a c) ∧
+      Replay (7*r+S.d+4) B (nextLimit S P (Chart.extra m) a c) ∧
       case (nextLimit S P (Chart.extra m) a c)=.limit := by
   obtain ⟨B,e,P,a,c,child,early,late,st,len,ac,keep,sweep⟩ := C.open_sweep m
   obtain ⟨ret,cl⟩ := return_limit S (Chart.extra m) e P a c early late st len ac keep
   have all := sweep.append ret
-  rw [show 7*r+1+(S.d+4)=7*r+S.d+5 by omega] at all
+  rw [show 7*r+1+(S.d+3)=7*r+S.d+4 by omega] at all
   exact ⟨P,a,c,B,child,all,cl⟩
 
 end LogicUnity.CrossRepo.WideBareWarmRead

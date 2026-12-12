@@ -1324,3 +1324,8 @@ blocks, and checks rank neutrality of the lone atom's deletion.
 from two accessibility proofs: unpaid blocks and first-paid
 endpoints. Faults remain visible as unpaid loops and the
 numerical rank stays the weighted endpoint supremum.
+
+[A-R433–436](notes/A-R436.md) proves the literal tile count
+decreases in every positive child. Its entire warm-block
+countdown is interpreted by the exact supremum of retained
+header ranks, with no paid step assigned to the sweep.

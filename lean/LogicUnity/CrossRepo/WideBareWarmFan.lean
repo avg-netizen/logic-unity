@@ -34,15 +34,17 @@ structure Chart (k : ℕ) where
   older : Pat
   u : ℕ
   v : ℕ
+  parent : ℕ
   owner : ℕ
   head_order : u<v
-  owner_gap : v+2<owner
+  parent_gap : v+1<parent
+  owner_gap : parent<owner
   owner_at : older.length+1=owner
   stable : Stable older
-  predecessor : completionPredecessor older (v+2)=v+1
+  predecessor : completionPredecessor older parent=v+1
   base_in_older : base<+:older
 
-def Chart.window {k : ℕ} (C : Chart k) : Pat := bareWarm C.u C.v (C.v+2) C.owner k
+def Chart.window {k : ℕ} (C : Chart k) : Pat := bareWarm C.u C.v (C.parent) C.owner k
 def Chart.start {k : ℕ} (C : Chart k) : ℕ := C.owner+3*k+5
 def Chart.pattern {k : ℕ} (C : Chart k) : Pat :=
   (C.older++C.window)++[nodeRow C.owner C.start]
@@ -52,9 +54,10 @@ theorem Chart.window_local {k : ℕ} (C : Chart k) :
   intro r hr hs
   obtain rfl := bareWarm_only_odd _ _ _ _ _ r hr hs
   have bound := C.owner_gap
+  have par := C.parent_gap
   have len := C.owner_at
-  change (C.v+2≤C.v+1) ∨ (C.v+2-1<(C.older++C.window).length ∧
-    completionPredecessor (C.older++C.window) (C.v+2)≤C.v+1)
+  change (C.parent≤C.v+1) ∨ (C.parent-1<(C.older++C.window).length ∧
+    completionPredecessor (C.older++C.window) (C.parent)≤C.v+1)
   rw [predecessor_append _ _ (by omega),C.predecessor]
   exact Or.inr ⟨by simp only [List.length_append]; omega,le_rfl⟩
 
@@ -63,6 +66,7 @@ theorem Chart.bound {k : ℕ} (C : Chart k) :
   intro r hr x hx
   have uv := C.head_order
   have vo := C.owner_gap
+  have par := C.parent_gap
   have h := bareWarm_entries _ _ _ _ _ r hr x hx
   simp only [Chart.window,bareWarm_length]
   omega
@@ -95,8 +99,10 @@ def Chart.copy {k : ℕ} (C : Chart k) (q : ℕ) : Chart k where
   older := C.older++C.layout.blocks C.owner q
   u := C.u
   v := C.v
+  parent := C.parent
   owner := C.owner+C.layout.width*q
   head_order := C.head_order
+  parent_gap := C.parent_gap
   owner_gap := C.owner_gap.trans_le (by omega)
   owner_at := by
     have h := C.owner_at
@@ -104,7 +110,7 @@ def Chart.copy {k : ℕ} (C : Chart k) (q : ℕ) : Chart k where
     omega
   stable := C.stableBlocks q
   predecessor := by
-    rw [predecessor_append _ _ (by have := C.owner_at; have := C.owner_gap; omega),C.predecessor]
+    rw [predecessor_append _ _ (by have := C.owner_at; have := C.owner_gap; have := C.parent_gap; omega),C.predecessor]
   base_in_older := C.base_in_older.trans (List.prefix_append ..)
 
 theorem Chart.copy_snoc {k : ℕ} (C : Chart k) (q : ℕ) :
@@ -114,20 +120,20 @@ theorem Chart.copy_snoc {k : ℕ} (C : Chart k) (q : ℕ) :
     (C.owner+C.layout.width*q-C.owner))))=_
   rw [Nat.add_sub_cancel_left]
   unfold Chart.window
-  rw [bareWarm_shift C.head_order (by omega) C.owner_gap]
+  rw [bareWarm_shift C.head_order C.parent_gap.le C.owner_gap]
   rfl
 
 theorem Chart.is_limit {k : ℕ} (C : Chart k) : case C.pattern=.limit := by
   obtain ⟨D,eq⟩ := C.base_in_older.trans (List.prefix_append C.older C.window)
   unfold Chart.pattern
   rw [←eq,case_node]
-  simp [show C.owner≠0 by have := C.owner_gap; omega]
+  simp [show C.owner≠0 by have := C.owner_gap; have := C.parent_gap; omega]
 
 def Chart.extra (m : ℕ) := 2^(m+1)-1
 
 theorem Chart.opens {k : ℕ} (C : Chart k) (m : ℕ) :
     E C.pattern (m+1)=some ((C.copy (Chart.extra m)).older++(C.copy (Chart.extra m)).window) := by
-  have pos : 3≤C.owner := by have := C.owner_gap; omega
+  have pos : 3≤C.owner := by have := C.owner_gap; have := C.parent_gap; omega
   have eq := E_suffix C.owner_at pos C.positive C.bound C.start (m+1)
   have count : Chart.extra m+1=2^(m+1) := by
     unfold Chart.extra
@@ -137,11 +143,11 @@ theorem Chart.opens {k : ℕ} (C : Chart k) (m : ℕ) :
   rwa [←count,C.copy_snoc] at eq
 
 def Chart.cut {k : ℕ} (C : Chart k) : Pat :=
-  cutY (C.older++[X_head C.u C.v (C.v+1) (C.v+2) C.owner])
-    C.u C.v [] (C.v+2) C.owner (C.owner+1) k
+  cutY (C.older++[X_head C.u C.v (C.v+1) (C.parent) C.owner])
+    C.u C.v [] (C.parent) C.owner (C.owner+1) k
 
 theorem Chart.window_shape {k : ℕ} (C : Chart k) :
-    C.older++C.window=C.cut++[Y (C.v+2) C.owner (C.owner+1) (C.start-1)] := by
+    C.older++C.window=C.cut++[Y (C.parent) C.owner (C.owner+1) (C.start-1)] := by
   simp only [Chart.window,bareWarm,Chart.cut,Chart.start,cutY,readY,pair_head,
     List.length_nil,Nat.add_zero,List.append_assoc]
   have e : C.owner+3+3*k+1=C.owner+3*k+5-1 := by omega
@@ -149,9 +155,9 @@ theorem Chart.window_shape {k : ℕ} (C : Chart k) :
   rfl
 
 theorem Chart.first_Y {k : ℕ} (C : Chart k) :
-    Replay 1 (C.older++C.window) (C.cut++ribbonHead [C.u,C.v,C.v+1] [C.v+2] (C.owner+1)
+    Replay 1 (C.older++C.window) (C.cut++ribbonHead [C.u,C.v,C.v+1] [C.parent] (C.owner+1)
       (C.start-1)++tape_head C.u C.v (C.owner+1) (C.start-2) (C.start-1) (C.start+2) k) := by
-  let P := C.older++[X_head C.u C.v (C.v+1) (C.v+2) C.owner]
+  let P := C.older++[X_head C.u C.v (C.v+1) (C.parent) C.owner]
   have pre : P.length+1=C.owner+1 := by simp [P,C.owner_at]
   have eq := C.window_shape
   have cut : C.cut=(C.older++C.window).dropLast := by rw [eq,List.dropLast_concat]
@@ -165,34 +171,35 @@ theorem Chart.first_Y {k : ℕ} (C : Chart k) :
     obtain rfl := bareWarm_only_odd _ _ _ _ _ r mem fit
     have sz := C.owner_at
     have gap := C.owner_gap
-    change (C.v+2≤C.v+1) ∨ (C.v+2-1<(C.older++C.window.dropLast).length ∧
-      completionPredecessor (C.older++C.window.dropLast) (C.v+2)≤C.v+1)
+    have pg := C.parent_gap
+    change (C.parent≤C.v+1) ∨ (C.parent-1<(C.older++C.window.dropLast).length ∧
+      completionPredecessor (C.older++C.window.dropLast) (C.parent)≤C.v+1)
     rw [predecessor_append _ _ (by omega),C.predecessor]
     exact Or.inr ⟨by simp only [List.length_append]; omega,le_rfl⟩
-  have pp : completionPredecessor C.cut (C.v+2)=C.v+1 := by
+  have pp : completionPredecessor C.cut (C.parent)=C.v+1 := by
     unfold Chart.cut cutY
     rw [List.append_assoc C.older,List.append_assoc C.older,predecessor_append _ _
-      (by have := C.owner_gap; have := C.owner_at; omega),C.predecessor]
-  have pc : completionPredecessor C.cut (C.owner+1)=C.v+2 := by
+      (by have := C.owner_gap; have := C.owner_at; have := C.parent_gap; omega),C.predecessor]
+  have pc : completionPredecessor C.cut (C.owner+1)=C.parent := by
     unfold Chart.cut cutY readY
-    rw [←List.append_assoc P,List.append_assoc (P++ribbonHead [C.u,C.v,C.v+1] [] (C.v+2) (C.owner+1))]
+    rw [←List.append_assoc P,List.append_assoc (P++ribbonHead [C.u,C.v,C.v+1] [] (C.parent) (C.owner+1))]
     exact first_head_predecessor _ _ _ _ _ _ pre
-  have go := empty_Y P C.u C.v (C.v+2) C.owner (C.owner+1) k pre C.head_order (by omega)
+  have go := empty_Y P C.u C.v (C.parent) C.owner (C.owner+1) k pre C.head_order C.parent_gap
     C.owner_gap (by omega) st pp pc
   have L : endY [] (C.owner+1) k=C.start-1 := by simp [endY,Chart.start]; omega
   have cL : C.start-1-1=C.start-2 := by omega
   have dL : C.start-1+3=C.start+2 := by unfold Chart.start; omega
-  change M (C.cut++[Y (C.v+2) C.owner (C.owner+1) (endY [] (C.owner+1) k)])=
-    some (C.cut++ribbonHead [C.u,C.v,C.v+1] [C.v+2] (C.owner+1) _++_) at go
+  change M (C.cut++[Y (C.parent) C.owner (C.owner+1) (endY [] (C.owner+1) k)])=
+    some (C.cut++ribbonHead [C.u,C.v,C.v+1] [C.parent] (C.owner+1) _++_) at go
   rw [L,cL,dL] at go
-  have MCase : case (C.cut++[Y (C.v+2) C.owner (C.owner+1) (C.start-1)])=.M := by
+  have MCase : case (C.cut++[Y (C.parent) C.owner (C.owner+1) (C.start-1)])=.M := by
     apply Y_case
     · rw [←eq,List.length_append,Chart.window,bareWarm_length]
       omega
     · intro none
       rw [M,none] at go
       cases go
-    · omega
+    · have := C.parent_gap; omega
   rw [eq]
   exact .transient MCase go (.done _)
 
@@ -204,8 +211,10 @@ def actual {P : Pat} {C : WideReadChart.Chart P} {N : Native C.source C.u C.v C.
     (WideNativeEchoSource.echoLo (cold C N a.1 a.2.1 a.2.2).owner N.index) R.anchor R.caller
   u := R.anchor
   v := R.caller
+  parent := R.caller+2
   owner := R.caller+3
   head_order := R.before
+  parent_gap := by omega
   owner_gap := by omega
   owner_at := by
     have len := R.addr
@@ -235,21 +244,21 @@ def Chart.site {k : ℕ} (C : Chart k) : HeadSite k where
   u := C.u
   v := C.v
   head_increases := C.head_order
-  preRows := C.older++[X_head C.u C.v (C.v+1) (C.v+2) C.owner]
+  preRows := C.older++[X_head C.u C.v (C.v+1) (C.parent) C.owner]
   spine := []
-  parent := C.v+2
+  parent := C.parent
   seam := C.owner
   start := C.owner+1
   start_at := by simp [C.owner_at]
-  parent_large := by omega
+  parent_large := C.parent_gap
   parent_before := C.owner_gap
   seam_before := Nat.lt_succ_self _
   older := by simp
-  small := by change C.v+1<C.v+2; omega
+  small := C.parent_gap
   stable := stable_even_suffix C.stable (by simp [X_head,suitable])
   pred := by
-    change completionPredecessor (C.older++[_]) (C.v+2)=C.v+1
-    rw [predecessor_append _ _ (by have := C.owner_at; have := C.owner_gap; omega),C.predecessor]
+    change completionPredecessor (C.older++[_]) (C.parent)=C.v+1
+    rw [predecessor_append _ _ (by have := C.owner_at; have := C.owner_gap; have := C.parent_gap; omega),C.predecessor]
 
 theorem Chart.site_pattern {k : ℕ} (C : Chart k) :
     C.site.pattern=C.older++C.window := by
