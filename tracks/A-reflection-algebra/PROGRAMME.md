@@ -1135,3 +1135,7 @@ history by one link.
 the second X drain and proves the exact tail at every
 fourth cold endpoint: one ordinary child for minimum
 final E, a bare warm packet otherwise.
+
+[A-R347](notes/A-R347.md) executes the two E operations
+at every actual fourth cold child endpoint and proves
+the strict decrease of its certified packet word.
