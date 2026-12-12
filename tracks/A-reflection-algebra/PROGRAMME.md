@@ -924,3 +924,8 @@ reduction on the executable next limits. Every drained
 endpoint is the literal translated Y ribbon with one older
 spine entry, n−2 moving words, and its earlier four-row
 window still present in the prefix.
+
+[A-R308](notes/A-R308.md) proves that the older predecessor
+witness survives every sibling choice and checks the first
+actual Y move at every drained endpoint, with its one
+nonempty completion under the translated three-column head.
