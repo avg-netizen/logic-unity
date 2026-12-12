@@ -676,3 +676,13 @@ published term domain and A-R268–269; Lean checks the seed and
 its actual reflection semantics. This is still an extended window,
 not a literal Qi pattern, and row-one tests away from the seed
 are not supplied by this implementation.
+
+[A-R271](notes/A-R271.md) shows that exact signed embeddings of
+individually minimal finite charts impose **no** bound on the
+direct-limit order. Fixed charts of finite powers of omega admit
+every increasing placement, and a named cut can reproduce the
+well-foundedness and exact order type of any enumerated order.
+The general effective decision problem is already Π¹₁-complete.
+A useful positive certificate must use more than local signed
+minimality and exactness, such as protected witnesses or an
+independently justified order on codes.
