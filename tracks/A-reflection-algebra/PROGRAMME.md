@@ -1157,3 +1157,7 @@ bare older prefix, not to bound packet copying.
 [A-R351](notes/A-R351.md) removes the X hierarchy above
 a bare core: all its archived X bands preserve rank
 exactly, as does the mixed limit before they are copied.
+
+[A-R352](notes/A-R352.md) checks the numerical supremum
+over bare exits in a successor-free macro grammar and
+the exact supremum for the whole X phase.
