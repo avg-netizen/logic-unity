@@ -68,11 +68,23 @@ theorem short_copied {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
   rw [raw]
   simp [S,f,w,image_root C.u_v B.below B.order,List.append_assoc]
 
-theorem short_recall {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
+/-- Exact first-row provenance of a short recall, in addition
+to its transplanted head and stable image. -/
+structure ShortImage {n : ℕ} (C : Carrier n) (d : ℕ) (N : Carrier n) where
+  s : ℕ
+  t : ℕ
+  order : s<t
+  below : t+2<C.u
+  source : (⟨C.v,[firstRow3 s t (t+1) C.u C.v]⟩ : Slice).Present C.before
+  before_eq : N.before=(C.copy d).before++[firstRow3 s t (t+1) C.v (C.copy d).port]
+  u_eq : N.u=C.v
+  v_eq : N.v=(C.copy d).port
+
+theorem short_recall_with_image {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
     {h : ℕ} (trace : LeadTrace C.before C.s C.t C.p h) :
     let K := C.copy d
     ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧
-      LeadTrace N.before N.s N.t N.p h ∧
+      LeadTrace N.before N.s N.t N.p h ∧ Nonempty (ShortImage C d N) ∧
       Replay 1 (K.before++[shortZ K.u K.v K.port]) (N.before++N.layout.blocks N.port d) := by
   let K := C.copy d
   let Q := K.before
@@ -99,7 +111,17 @@ theorem short_recall {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
   have ca := case_of_copy big cp (by simp [r,shortZ]) (by simp [r,shortZ])
   have nextTrace : LeadTrace N.before N.s N.t N.p h :=
     trace.extend (keep.trans (List.prefix_append ..))
-  exact ⟨N,rfl,rfl,rfl,nextTrace,.transient ca move (.done _)⟩
+  exact ⟨N,rfl,rfl,rfl,nextTrace,⟨⟨B.s,B.t,B.order,B.below,B.source,rfl,rfl,rfl⟩⟩,
+    .transient ca move (.done _)⟩
+
+theorem short_recall {n : ℕ} (C : Carrier n) (adj : C.port=C.v+1) (d : ℕ)
+    {h : ℕ} (trace : LeadTrace C.before C.s C.t C.p h) :
+    let K := C.copy d
+    ∃ N : Carrier n,N.port=N.v+1 ∧ N.word=C.word ∧ N.depth=C.depth ∧
+      LeadTrace N.before N.s N.t N.p h ∧
+      Replay 1 (K.before++[shortZ K.u K.v K.port]) (N.before++N.layout.blocks N.port d) := by
+  obtain ⟨N,a,w,e,h,_,run⟩ := short_recall_with_image C adj d trace
+  exact ⟨N,a,w,e,h,run⟩
 
 end LogicUnity.CrossRepo.WideNativeShortRecall
 

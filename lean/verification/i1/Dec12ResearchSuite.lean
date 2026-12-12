@@ -128,3 +128,5 @@ import LogicUnity.CrossRepo.WideNativeHeadFan
 import LogicUnity.CrossRepo.WideNativeWordHeight
 import LogicUnity.CrossRepo.WideRawHeadObstruction
 import LogicUnity.CrossRepo.WideNativeReachableHeads
+import LogicUnity.CrossRepo.RawOrderedCopy
+import LogicUnity.CrossRepo.WideNativeReachableCapsules

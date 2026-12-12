@@ -1401,3 +1401,8 @@ the wide seed's actual reachable head windows remain open.
 the head windows actually reachable from its native companion
 leaves, with literal raw paths through the warm-header grammar.
 The unrestricted raw premise of A-R510 is no longer needed.
+
+[A-R505–509, 514, 516](notes/A-R516.md) carries the literal
+first-row ancestry through a finite capsule descent and reduces
+the seed exactly to reachable older targets. Ordinary ordered
+copy also preserves strict row order; full validity is separate.
