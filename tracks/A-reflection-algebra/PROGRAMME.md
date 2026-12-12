@@ -1071,3 +1071,9 @@ proof for every actual restarted cold branch. On 2r moving
 words it reaches the short-exit pattern in 7r+3 transient
 moves and drops exactly the terminal warm chart from the
 window. This local size decrease is not global rank descent.
+
+[A-R335](notes/A-R335.md) joins the actual restarted
+bottom and the exact one-link exit: every such E child
+reaches a new mixed limit in 7r+9 transient moves.
+Its next X conversion reads the translated pair, not a
+fresh native row.

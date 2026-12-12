@@ -215,6 +215,7 @@ theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
     ∃ P' a' c', ∃ K : BottomWindow P' a' c',
       a'=c+3 ∧ c'=c+3+b-(v+3) ∧ K.low=c+2 ∧
       K.window=([row3 u v p q]++D).map (mapRow (relocate u v (botSpine v b e) a c (parityPad e))) ∧
+      K.older=P++evens [u,v,v+1] [v+2,v+3] a c ∧
       P<+:K.older ∧ Stable P' ∧ P'.length+1=c' ∧ v+2<a' ∧ a'<c' ∧
       Replay 2 ((P++evens [u,v,v+1] [v+2,v+3] a c)++
         [tallRequest u v (botSpine v b e) a c (parityPad e)])
@@ -368,7 +369,7 @@ theorem bottom_pair (P D : Pat) (u v p q b a c : ℕ) (e : Bool)
         exact False.elim (Bool.false_ne_true ((source_even_rows (b:=b) f).1.symm.trans fit))
       · simpa only [fp,fl] using odd_tail_map_fields tail f r rest fit
   }
-  refine ⟨P',L,S,K,rfl,?_,rfl,?_,List.prefix_append ..,stm,rfl,by omega,by rw [sLen]; omega,
+  refine ⟨P',L,S,K,rfl,?_,rfl,?_,rfl,List.prefix_append ..,stm,rfl,by omega,by rw [sLen]; omega,
     .transient h1 mv1 (.transient h2 hm (.done _))⟩
   · rw [sLen]
     dsimp [L]

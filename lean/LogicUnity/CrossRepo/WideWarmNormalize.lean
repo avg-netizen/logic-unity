@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.WideRenewedWarm
+import LogicUnity.CrossRepo.WideHeadHistory
 
 /-! The complete second literal normalization of the wide
 seed, for every positive sibling path and original width. -/
@@ -7,7 +8,7 @@ namespace LogicUnity.CrossRepo.WideWarmNormalize
 open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmRun WideWarmSweep WideWarmBottom
 open LogicUnity.CrossRepo.WideWarmBottomSource WideWarmExit WideMixedLimit WideNormalizationTrace
-open LogicUnity.CrossRepo.WideWarmLastArchive WideRenewedWarm
+open LogicUnity.CrossRepo.WideWarmLastArchive WideRenewedWarm WideHeadHistory
 open LogicUnity.CrossRepo.WideSiblingDrain WideNextFrame WideNextLimit WideCompletionWord
 open LogicUnity.CrossRepo.WideArchive (Slice)
 
@@ -46,6 +47,8 @@ structure MixedShape (Q : Pat) where
   renewal : RenewalShape windowData
   base_in_older : base<+:windowData.older
   native_older : (⟨v,[([0,1,2,u,v,v+1],3)]⟩ : Slice).Present windowData.older
+  native_history : History windowData.older u v 0
+  renewal_history : History windowData.older renewal.u renewal.v 1
   shape : Q=mixedLimit prefixRows u v lastOwner start
 
 theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
@@ -78,7 +81,7 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
   obtain ⟨carry,stop⟩ := source_in_prefix P V F u v p q T.owner pv (older ▸ T.owner_at) sourcep
   have begin : e=false → a=T.owner+1 := anchor.1
   have late : e=true → T.owner+1<a := anchor.2
-  obtain ⟨G,a',c',K,ap,cp,kl,windowMap,olderPrefix,st',addr',lo',ac',pair⟩ :=
+  obtain ⟨G,a',c',K,ap,cp,kl,windowMap,eqOlder,olderPrefix,st',addr',lo',ac',pair⟩ :=
     bottom_pair F V u v p q T.owner a c e ulo uv pq qu vb begin late ac addr st tail carry stop
   have E : bottom C e F a c=(F++evens [u,v,v+1] [v+2,v+3] a c)++
       [WideWarmTall.tallRequest u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e)] :=
@@ -90,7 +93,8 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
   obtain ⟨old0,old1⟩ := retains_two_rows P V u v p q pv
   have readK := (older.symm ▸ old0).extend (pt.trans olderPrefix)
   have read0 := readK.extend ke
-  have read1 := (older.symm ▸ old1).extend ((pt.trans olderPrefix).trans ke)
+  have readK1 := (older.symm ▸ old1).extend (pt.trans olderPrefix)
+  have read1 := readK1.extend ke
   obtain ⟨exit,lim⟩ := bottom_replay G u v a' c' addr' ulo uv lo' ac' baseG st' read0 read1
   let f := WideWarmTall.relocate u v (botSpine v T.owner e) a c (WideWarmEven.parityPad e)
   let w0 := ([row3 u v p q]++D).map (mapRow f)
@@ -154,7 +158,7 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
     · rw [fv1]; omega
     · rw [fv2]; omega
     · rw [fband _ large]; omega
-  have renewal : RenewalShape K := {
+  let renewal : RenewalShape K := {
     u := a
     v := c
     site := a0
@@ -178,7 +182,17 @@ theorem actual_to_mixed (m l : ℕ) (x : Choices (2^(l+1))) :
       omega
     tail := tailEq
   }
-  refine ⟨mixedLimit G u v a' c',?_,lim,⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,renewal,baseK,readK,rfl⟩⟩⟩
+  have hist : History K.older u v 0 := .native ulo uv readK readK1
+  have childHist : History K.older a c 1 := by
+    have pairK := eqOlder.symm ▸ pair_at F u v a c (v+3) addr
+    have above : v+2<a := by
+      cases e
+      · rw [begin rfl]; omega
+      · have := late rfl; omega
+    exact .shifted hist above ac pairK
+  refine ⟨mixedLimit G u v a' c',?_,lim,
+    ⟨⟨G,u,v,a',c',ulo,uv,lo',ac',addr',st',baseG,read0,K,renewal,baseK,readK,
+      hist,childHist,rfl⟩⟩⟩
   have full := ((early.append sweep).append pair').append exit
   rwa [show (2*(2*r)+1)+3*r+2+4=7*2^m by omega] at full
 

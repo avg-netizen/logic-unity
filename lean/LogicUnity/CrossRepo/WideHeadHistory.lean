@@ -9,7 +9,7 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideWarmExit WideWarmRibbon WideCompletionWord
 open LogicUnity.CrossRepo.WideCleanupLocal WideNormalizationTrace WideAlternatingSeam
-open LogicUnity.CrossRepo.WideMixedLimit
+open LogicUnity.CrossRepo.WideMixedLimit WideHeadCompletion
 open LogicUnity.CrossRepo.WideArchive (Slice)
 
 inductive History (P : Pat) : ℕ → ℕ → ℕ → Prop
@@ -41,6 +41,12 @@ theorem split_pair {P : Pat} {i : ℕ} {f g : Row×ℕ}
   constructor
   · exact ⟨H,[g]++T,atH,by rw [shape]; simp [List.append_assoc]⟩
   · exact ⟨H++[f],T,by simp [atH],by rw [shape]; simp [List.append_assoc]⟩
+
+theorem pair_at (P : Pat) (u v a c p : ℕ) (len : P.length+1=c) :
+    (⟨c,[firstRow u v a c,lastRow u v a c]⟩ : Slice).Present
+      (P++evens [u,v,v+1] [v+2,p] a c) := by
+  refine ⟨P,[evenHead [u,v,v+1] [v+2,p] a c 2],len,?_⟩
+  simp [evens,evenHead,List.range_succ,List.range',firstRow,lastRow,X_head,List.append_assoc]
 
 theorem first_access {u v a c : ℕ} (uv : u<v) :
     (∀ x<u,apEntry (firstRow u v a c).1 3 x=some x) ∧

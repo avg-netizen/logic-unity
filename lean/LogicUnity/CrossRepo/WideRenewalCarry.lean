@@ -8,7 +8,7 @@ namespace LogicUnity.CrossRepo.WideRenewalCarry
 open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideRenewedWarm WideWarmNormalize WideXEndpoints WideXDrain
-open LogicUnity.CrossRepo.WideWarmBottom WideSiblingDrain
+open LogicUnity.CrossRepo.WideWarmBottom WideSiblingDrain WideHeadHistory
 open LogicUnity.CrossRepo.WideWarmBottomSource (NamedAt named_shift)
 
 structure Carried {u v n : ℕ} (F : XFrame u v n) where
@@ -20,6 +20,7 @@ structure Carried {u v n : ℕ} (F : XFrame u v n) where
   ordered : lowU<lowV
   positive : 0<lowU
   evenWords : ∃ r, words=2*r
+  history : History F.older lowU lowV 1
   before : lowV+2<F.owner
   parent_before : F.owner<site
   pre_nonempty : preWarm≠[]
@@ -72,6 +73,7 @@ def Carried.next {u v n : ℕ} {F : XFrame u v (n+1)} (R : Carried F) (m : ℕ) 
   ordered := R.ordered
   positive := R.positive
   evenWords := R.evenWords
+  history := R.history.extend (List.prefix_append ..)
   before := by change R.lowV+2<F.owner+_; have := R.before; omega
   parent_before := Nat.add_lt_add_right R.parent_before _
   pre_nonempty := by simp [R.pre_nonempty]
@@ -111,6 +113,7 @@ def initiallyCarried {Q : Pat} (K : MixedShape Q) (n : ℕ) : Carried (xFrame K 
   ordered := K.renewal.ordered
   positive := K.renewal.positive
   evenWords := K.renewal.evenWords
+  history := K.renewal_history
   before := K.renewal.before
   parent_before := K.renewal.parent_before
   pre_nonempty := K.renewal.prefix_nonempty
