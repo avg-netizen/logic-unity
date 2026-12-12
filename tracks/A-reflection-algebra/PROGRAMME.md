@@ -929,3 +929,8 @@ window still present in the prefix.
 witness survives every sibling choice and checks the first
 actual Y move at every drained endpoint, with its one
 nonempty completion under the translated three-column head.
+
+[A-R309](notes/A-R309.md) checks the translated Z copy and its
+nonempty completion. Together with A-R308, this supplies the
+two local moves of the translated ribbon, with its older head
+fixed and its alternating tape still literal.
