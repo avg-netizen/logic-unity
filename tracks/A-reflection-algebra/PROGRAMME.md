@@ -842,3 +842,9 @@ both M and E: copies that genuinely cross the boundary can
 still be too weak. Its alternating backward pointer computes
 β+ω^ω, below L(1) over β<L(1). A wider three-row candidate with
 nonempty completion remains to be proved.
+
+[A-R294](notes/A-R294.md) checks every E branch and the whole
+first M move of the wider three-row seed. The move reads both
+older roots and all preceding copies, then completes both
+copied roots with nonempty payloads. The later alternating
+replay and rank of the seed are still open.

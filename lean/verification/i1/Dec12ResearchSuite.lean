@@ -13,3 +13,4 @@ import LogicUnity.CrossRepo.ProtectedPointer
 import LogicUnity.CrossRepo.BackwardForestPointer
 import LogicUnity.CrossRepo.StaircaseChain
 import LogicUnity.CrossRepo.CopyLinkWords
+import LogicUnity.CrossRepo.WideCompletionWord
