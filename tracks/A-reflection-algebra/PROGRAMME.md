@@ -824,3 +824,9 @@ finite-arity packing. Relational composition forces unary
 graph lifts, the target pairing, and direct and inverse
 images of coded predicates. A one-sided packing test on all
 top relations suffices to force the genuine candidate.
+
+[A-R291](notes/A-R291.md) compiles every finite coordinate map
+to the binary pairing syntax and checks the canonical all-arity
+Boolean, cylinder and projection laws. This constructs the
+canonical API extension algebraically; it does not replace
+the elementary-ultrapower realization theorem.

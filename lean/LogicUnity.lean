@@ -485,3 +485,4 @@ import LogicUnity.Lanes.AstraA6.SidePacketOrigin
 import LogicUnity.TrackA.NormalFactorBound
 import LogicUnity.TrackA.NormalKernelExchange
 import LogicUnity.TrackA.BinaryPacking
+import LogicUnity.TrackA.FiniteTuplePacking
