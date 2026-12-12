@@ -1,4 +1,6 @@
 import LogicUnity.CrossRepo.WideWindowX
+import LogicUnity.CrossRepo.WidePackedX
+import LogicUnity.CrossRepo.WideArchiveLastLabel
 
 /-! Keep the actual number of old words, making both the
 third mixed limit and its zero-X descendants executable. -/
@@ -11,6 +13,8 @@ open LogicUnity.CrossRepo.WideXDrain WideXEndpoints WideNormalizationTrace
 open LogicUnity.CrossRepo.WideRenewedBottom WideThirdNormalize WideRenewalCarry WideWindowX
 open LogicUnity.CrossRepo.WideNextLimit WideCompletionWord
 open LogicUnity.CrossRepo.WideSiblingDrain (Choices)
+open LogicUnity.CrossRepo.WidePackedX WidePackedWord WideArchiveWord WideArchiveLastLabel
+open LogicUnity.CrossRepo.WideArchiveTailKind (lastChoice)
 
 def thirdMixed? (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z : ℕ) : Option Pat :=
@@ -23,11 +27,11 @@ theorem thirdMixed_spec (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choic
     (z : ℕ) :
     ∃ (k : ℕ) (C : HeadSite k) (T : Returned C),
       k=2^(m+1)-2 ∧ History T.window.older C.u C.v 1 ∧ base<+:T.window.older ∧
-      E (coldNext m l x j y) (z+1)=some C.pattern ∧
+      T.newDepth=2 ∧ siblingWord (2^(l+1)) x=T.packing.word++[0] ∧ E (coldNext m l x j y) (z+1)=some C.pattern ∧
       Replay (7*2^m+2) C.pattern (thirdMixed m l x j y z) ∧
       thirdMixed? m l x j y z=some (mixedLimit T.prefixRows C.u C.v T.a T.c) := by
-  obtain ⟨u,v,F,R,eq,exactWidth,_⟩ := actual_cold_carries_exact m l x j y
-  obtain ⟨r,C,T,split,history,b,_,_,_,e,run,_⟩ := Carried.reopen_through_mixed R z
+  obtain ⟨u,v,F,R,eq,exactWidth,originalWord⟩ := actual_cold_carries_exact m l x j y
+  obtain ⟨r,C,T,split,history,b,_,word,depth,e,run,_⟩ := Carried.reopen_through_mixed R z
   have count : 7*r+9=7*2^m+2 := by
     rw [pow_succ] at exactWidth
     have := Nat.two_pow_pos m
@@ -38,7 +42,8 @@ theorem thirdMixed_spec (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choic
     rw [thirdMixed?,e',Option.bind_some,normalize_eq replay]
   have mixedEq : thirdMixed m l x j y z=mixedLimit T.prefixRows C.u C.v T.a T.c := by
     rw [thirdMixed,actual]; rfl
-  exact ⟨R.words,C,T,exactWidth,history,b,e',mixedEq.symm ▸ replay,actual⟩
+  exact ⟨R.words,C,T,exactWidth,history,b,depth,by rw [word]; exact originalWord,
+    e',mixedEq.symm ▸ replay,actual⟩
 
 def fourthCold? (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z t : ℕ) (w : Choices (2^(t+1)-1)) : Option Pat :=
@@ -58,17 +63,57 @@ theorem fourthCold_eq (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices
 
 theorem fourthCold_is_limit (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z t : ℕ) (w : Choices (2^(t+1)-1)) : case (fourthCold m l x j y z t w)=.limit := by
-  obtain ⟨k,C,T,_,h,b,_,_,em⟩ := thirdMixed_spec m l x j y z
+  obtain ⟨k,C,T,_,h,b,_,_,_,_,em⟩ := thirdMixed_spec m l x j y z
   have mix : thirdMixed m l x j y z=mixedLimit T.prefixRows C.u C.v T.a T.c := by
     rw [thirdMixed,em]; rfl
   rw [fourthCold,fourthCold_eq m l x j y z T h b mix t w]
   exact (xDrain _ _ _).is_limit
 
+theorem fourthCold_word (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
+    (z t : ℕ) (w : Choices (2^(t+1)-1)) :
+    ∃ V : ColdWord (fourthCold m l x j y z t w) (2^(m+1)-2) 2,
+      siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
+      ∃ ws, V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0] := by
+  obtain ⟨k,C,T,width,h,b,hd,word,_,_,em⟩ := thirdMixed_spec m l x j y z
+  let n := 2^(t+1)-1
+  let F := frameOfWindow T.window h T.older b n
+  let G := xDrain n F w
+  let W : Packed F.older F.window T.newU T.newV F.owner k 2 := hd ▸ T.packing
+  let X := packDrain n F W w
+  let V := coldOfFrame G X
+  have mix : thirdMixed m l x j y z=mixedLimit T.prefixRows C.u C.v T.a T.c := by
+    rw [thirdMixed,em]; rfl
+  have pat : fourthCold m l x j y z t w=G.pattern := by
+    rw [fourthCold,fourthCold_eq m l x j y z T h b mix t w]; rfl
+  have sameWord : W.word=T.packing.word := Packed.castDepth_word T.packing hd
+  have words : siblingWord (2^(l+1)) x=V.packed.word++[0] := by
+    change siblingWord (2^(l+1)) x=(packDrain n F W w).word++[0]
+    rw [packDrain_word,sameWord]
+    exact word
+  have last (n : ℕ) (big : 2≤n) (x : Choices n) : ∃ ws,
+      siblingWord n x=ws++[if lastChoice n x=0 then 1 else 0,0] := by
+    cases n with
+    | zero => omega
+    | succ n =>
+      cases n with
+      | zero => omega
+      | succ n => exact siblingWord_last_two n x
+  have big : 2≤2^(l+1) := by rw [pow_succ]; have := Nat.two_pow_pos l; omega
+  obtain ⟨ws,final⟩ := last _ big x
+  have tail : V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0] := by
+    apply List.append_left_injective [0]
+    simpa [List.append_assoc] using words.symm.trans final
+  have wk : ∃ V : ColdWord G.pattern k 2,
+      siblingWord (2^(l+1)) x=V.packed.word++[0] ∧
+      ∃ ws,V.packed.word=ws++[if lastChoice (2^(l+1)) x=0 then 1 else 0] :=
+    ⟨V,words,ws,tail⟩
+  exact pat.symm ▸ (width ▸ wk)
+
 theorem thirdMixed_rank_iff (m l : ℕ) (x : Choices (2^(l+1))) (j : ℕ) (y : Choices (2^(j+1)-1))
     (z : ℕ) :
     (∃ α,HasRankRaw (thirdMixed m l x j y z) α) ↔
       ∀ t : ℕ,∀ w : Choices (2^(t+1)-1), ∃ α,HasRankRaw (fourthCold m l x j y z t w) α := by
-  obtain ⟨k,C,T,_,h,b,_,_,em⟩ := thirdMixed_spec m l x j y z
+  obtain ⟨k,C,T,_,h,b,_,_,_,_,em⟩ := thirdMixed_spec m l x j y z
   have mix : thirdMixed m l x j y z=mixedLimit T.prefixRows C.u C.v T.a T.c := by
     rw [thirdMixed,em]; rfl
   have reveal (t : ℕ) (w : Choices (2^(t+1)-1)) :
@@ -87,7 +132,7 @@ theorem seed_rank_iff_fourth_cold :
     classical
     have data (z : ℕ) : ∃ Q, E (coldNext m l x j y) (z+1)=some Q ∧
         Replay (7*2^m+2) Q (thirdMixed m l x j y z) := by
-      obtain ⟨_,C,_,_,_,_,e,run,_⟩ := thirdMixed_spec m l x j y z
+      obtain ⟨_,C,_,_,_,_,_,_,e,run,_⟩ := thirdMixed_spec m l x j y z
       exact ⟨C.pattern,e,run⟩
     choose Q e run using data
     have exactRank {α : Ordinal.{0}} : HasRankRaw (coldNext m l x j y) α ↔
@@ -109,4 +154,5 @@ end LogicUnity.CrossRepo.WideFourthEndpoints
 
 #print axioms LogicUnity.CrossRepo.WideFourthEndpoints.thirdMixed_spec
 #print axioms LogicUnity.CrossRepo.WideFourthEndpoints.fourthCold_is_limit
+#print axioms LogicUnity.CrossRepo.WideFourthEndpoints.fourthCold_word
 #print axioms LogicUnity.CrossRepo.WideFourthEndpoints.seed_rank_iff_fourth_cold

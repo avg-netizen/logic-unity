@@ -71,6 +71,12 @@ def Packed.rehead {P Q W : Pat} {u v p k depth u' v' p' : ℕ} {f : ℕ→ℕ}
       _ = _ := M.core_and_rows K.history.addresses.1 K.head.p K.head.q k K.head.ordered
         K.head.older (by have := K.before; omega) (by omega) K.word
 
+theorem Packed.castDepth_word {P W : Pat} {u v p k depth depth' : ℕ}
+    (K : Packed P W u v p k depth) (e : depth=depth') :
+    (e ▸ K : Packed P W u v p k depth').word=K.word := by
+  cases e
+  rfl
+
 theorem Packed.nonempty {P W : Pat} {u v p k depth : ℕ} (K : Packed P W u v p k depth) :
     W≠[] := by simp [K.shape]
 

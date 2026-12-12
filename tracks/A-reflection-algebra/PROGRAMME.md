@@ -1130,3 +1130,8 @@ its final zero at every first cold endpoint.
 word through the relocated bottom. The missed seam
 survives, and the retained pair extends the head
 history by one link.
+
+[A-R346](notes/A-R346.md) carries the tagged word through
+the second X drain and proves the exact tail at every
+fourth cold endpoint: one ordinary child for minimum
+final E, a bare warm packet otherwise.

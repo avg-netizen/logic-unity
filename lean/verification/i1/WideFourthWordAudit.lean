@@ -1,0 +1,5 @@
+import LogicUnity.CrossRepo.WideFourthEndpoints
+
+#print axioms LogicUnity.CrossRepo.WidePackedX.packDrain_word
+#print axioms LogicUnity.CrossRepo.WideArchiveLastLabel.siblingWord_last_two
+#print axioms LogicUnity.CrossRepo.WideFourthEndpoints.fourthCold_word
