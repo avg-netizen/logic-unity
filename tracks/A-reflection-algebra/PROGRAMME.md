@@ -818,3 +818,9 @@ cardinals. Unequal downward steps can be exchanged by
 completeness, and the sorted tree retains both reconstruction
 invariants. The same finite localization covers the corresponding
 well-founded transfinite iterations.
+
+[A-R290](notes/A-R290.md) checks the binary algebra behind
+finite-arity packing. Relational composition forces unary
+graph lifts, the target pairing, and direct and inverse
+images of coded predicates. A one-sided packing test on all
+top relations suffices to force the genuine candidate.
