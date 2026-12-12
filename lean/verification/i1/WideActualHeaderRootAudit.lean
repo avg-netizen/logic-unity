@@ -1,0 +1,11 @@
+import LogicUnity.CrossRepo.WideActualHeaderRoot
+
+open LogicUnity.CrossRepo
+#check WideCallerBookFan.original_book_fan
+#check WideActualHeaderRoot.roots_from_frozen
+#check WideActualHeaderRoot.roots_from_return
+#check WideActualHeaderRoot.zero_root_of_source
+#check WideActualHeaderRoot.seed_rank_iff_tagged_roots
+#print axioms WideCallerBookFan.original_book_fan
+#print axioms WideActualHeaderRoot.roots_from_frozen
+#print axioms WideActualHeaderRoot.seed_rank_iff_tagged_roots

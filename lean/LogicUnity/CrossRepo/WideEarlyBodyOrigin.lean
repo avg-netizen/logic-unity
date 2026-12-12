@@ -1,5 +1,5 @@
 import LogicUnity.CrossRepo.WideWarmSweepSource
-import LogicUnity.CrossRepo.WideHeaderTileView
+import LogicUnity.CrossRepo.WideHeaderBook
 
 /-! A zero-word source remembers the earlier header tile
 and the actual frozen copy index, not just an early cut
@@ -11,7 +11,7 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6
 open LogicUnity.CrossRepo.WideBareWarmFan WideBareWarmTile WideHeaderTileView
 open LogicUnity.CrossRepo.WideWarmRun WideWarmSweep WideWarmSweepSource
 open LogicUnity.CrossRepo.WideWarmRibbon WideWarmEven WideWarmTall
-open LogicUnity.CrossRepo.WideNormalizationTrace
+open LogicUnity.CrossRepo.WideNormalizationTrace WideHeaderTicket
 
 inductive EarlySource (P : Pat) (a : ℕ) : Prop
   | initial (T : Tile 0) (B : HeaderBase T) (n : ℕ) :
@@ -24,7 +24,7 @@ inductive EarlySource (P : Pat) (a : ℕ) : Prop
 inductive TileOrigin (r : ℕ) (P : Pat) (a : ℕ) : Prop
   | initial (T : Tile (2*r)) (B : HeaderBase T) (n : ℕ) :
       SiteBody P a r (T.chart.copy n).site→TileOrigin r P a
-  | archived (T : Tile (2*r)) (B : HeaderBase T) (q t n : ℕ) :
+  | archived (T : Tile (2*r)) (B : HeaderBase T) (prior : Provenance B) (q t n : ℕ) :
       SiteBody P a r ((T.atCopy q t).chart.copy n).site→TileOrigin r P a
 
 /-- The raw warm index chooses a genuinely earlier tile in the zero case,

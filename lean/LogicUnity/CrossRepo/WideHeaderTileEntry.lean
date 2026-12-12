@@ -40,7 +40,7 @@ noncomputable def launch {r : â„•} (T : Tile (2*r)) (B : HeaderBase T) (q m : â„
     tileOrigin := by
       change TileOrigin r (L.prefixRows++[_]).dropLast L.a
       rw [List.dropLast_concat]
-      exact .archived T B (q+1) (Chart.extra m) q L.site
+      exact .archived T B (Provenance.initial B) (q+1) (Chart.extra m) q L.site
     words := q
   }
 

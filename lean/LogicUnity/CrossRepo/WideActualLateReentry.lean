@@ -21,6 +21,7 @@ open LogicUnity.CrossRepo.WideLateChartReentry WideHeadCompletion WideWarmExit W
 open LogicUnity.CrossRepo.WideWarmSourceSup WideWarmReentryFrontier WideEarlyBodyOrigin
 open LogicUnity.CrossRepo.WideHeaderRequest (hook)
 open LogicUnity.CrossRepo.WideProducerStage WideLateTileReturn WideLateProducerRoom
+open LogicUnity.CrossRepo.WideHeaderTicket (Provenance)
 open LogicUnity.CrossRepo.RawBLPWellFormed RawLiteralReach
 open LogicUnity.CrossRepo.WideWarmYShift (pattern_tail)
 open LogicUnity.CrossRepo.WideCroppedHeadHistory (shorter_prefix)
@@ -33,13 +34,13 @@ inductive Exit (P : Pat) : Pat→Prop
   | deleted {k : ℕ} (T : HeadSite k) (A : Pat) (a c n : ℕ) :
       Replay n P (A++evens [T.u,T.v,T.v+1] (bottomSpine T false) a c)→
       Exit P (A++evens [T.u,T.v,T.v+1] (bottomSpine T false) a c)
-  | returned {r : ℕ} (G : Stage r) (R : ProducerRoom G.tile) (w n : ℕ) :
+  | returned {r : ℕ} (G : Stage r) (history : Provenance G.base) (R : ProducerRoom G.tile) (w n : ℕ) :
       Replay n P ((returnedTile R.room).pattern w)→Exit P ((returnedTile R.room).pattern w)
 
 theorem Exit.replay {P Q : Pat} (E : Exit P Q) : ∃ n,Replay n P Q := by
   cases E with
   | deleted _ _ _ _ _ h => exact ⟨_,h⟩
-  | returned _ _ _ _ h => exact ⟨_,h⟩
+  | returned _ _ _ _ _ h => exact ⟨_,h⟩
 
 theorem two_even_rows {k : ℕ} (T : HeadSite k) (pack : Packed T) (len : T.spine.length=3) (a c : ℕ) :
     (List.range 2).map (evenHead [T.u,T.v,T.v+1] T.spine a c)=
@@ -55,7 +56,7 @@ theorem producer_three_row {r : ℕ} (C : Chart (2*(r+1))) (w a c : ℕ) :
   simp [HeadSite.next,HeadSite.middleSpine,Chart.site,Chart.copy,evenHead,
     selectedSpine,tallRequest,tall,head,step,List.append_assoc]
 
-theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1))
+theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (history : Provenance G₀.base)
     (w : ℕ) (src : SiteBody B.prefix B.H.a (r+1) (G₀.tile.chart.copy w).site) (copy : B.reads D) :
     ∃ Q,Exit D.prefix Q := by
   let C := G₀.tile.chart
@@ -238,7 +239,7 @@ theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1))
       change Replay _ ((rest R.room++result stamp w a' c')++
         [firstRow a' c' (c'+2) (destination c' (2*(r+1)) w)]) _ at announce
       rw [same] at announce
-      exact ⟨_,.returned G₀ R w _ (finalRun.append announce)⟩
+      exact ⟨_,.returned G₀ history R w _ (finalRun.append announce)⟩
     · have witness : ∃ r∈W.rows,∃ x∈r.1,T.u<x ∧ x<T.v := by
         push_neg at names
         obtain ⟨r,hr,x,hx,ns⟩ := names
@@ -252,8 +253,8 @@ theorem source_positive_exit {r h d : ℕ} {B D : Body h d}
   | zero => contradiction
   | succ r =>
     cases source with
-    | initial T base w e => exact copied_chart_exit (.initial T base) w e copy
-    | archived T base q t w e => exact copied_chart_exit (.archive T base q t) w e copy
+    | initial T base w e => exact copied_chart_exit (.initial T base) (Provenance.initial base) w e copy
+    | archived T base h q t w e => exact copied_chart_exit (.archive T base q t) h w e copy
 
 theorem actual_positive_exit (L : WarmBareLeaf) (pos : L.r≠0) : ∃ Q,Exit L.code Q := by
   have source := L.source.tile

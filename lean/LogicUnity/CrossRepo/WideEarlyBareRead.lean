@@ -24,12 +24,12 @@ structure FrozenRead (P : Pat) where
   room : Room tile
   replay : Replay 1 P ((reheadIn base room).frozen q t)
 
-theorem copied_early_reader {h d : ℕ} {B D : Body h d} {T : Tile 0}
+theorem copied_early_reader_exact {h d : ℕ} {B D : Body h d} {T : Tile 0}
     (baseT : HeaderBase T) (C : Chart 0) (q t : ℕ)
     (u : C.u=T.chart.u) (v : C.v=T.chart.v) (p : C.parent=(T.atCopy q t).chart.parent)
     (older : T.chart.older<+:C.older) (frozen : T.frozen q t<+:C.older)
     (src : B.prefix=C.site.cut) (a : B.H.a=C.site.start) (move : B.reads D) :
-    Nonempty (FrozenRead D.prefix) := by
+    ∃ R : Room T,Replay 1 D.prefix ((reheadIn baseT R).frozen q t) := by
   obtain ⟨S,shape,hu,hv,hp,nil,retained⟩ := early_copied C.site src a move
   change S.u=C.u at hu
   change S.v=C.v at hv
@@ -57,7 +57,16 @@ theorem copied_early_reader {h d : ℕ} {B D : Body h d} {T : Tile 0}
     rw [shape]
     simp only [HeadSite.cut,cutY,readY,nil,List.length_nil,Nat.mul_zero,Nat.add_zero,tape_head,List.append_nil,P,
       hu,hv,hp,u,v,p]
-  exact ⟨⟨T,baseT,q,t,R,exactCut.symm ▸ run⟩⟩
+  exact ⟨R,exactCut.symm ▸ run⟩
+
+theorem copied_early_reader {h d : ℕ} {B D : Body h d} {T : Tile 0}
+    (baseT : HeaderBase T) (C : Chart 0) (q t : ℕ)
+    (u : C.u=T.chart.u) (v : C.v=T.chart.v) (p : C.parent=(T.atCopy q t).chart.parent)
+    (older : T.chart.older<+:C.older) (frozen : T.frozen q t<+:C.older)
+    (src : B.prefix=C.site.cut) (a : B.H.a=C.site.start) (move : B.reads D) :
+    Nonempty (FrozenRead D.prefix) := by
+  obtain ⟨R,run⟩ := copied_early_reader_exact baseT C q t u v p older frozen src a move
+  exact ⟨⟨T,baseT,q,t,R,run⟩⟩
 
 theorem early_reader {h d : ℕ} {B D : Body h d}
     (src : EarlySource B.prefix B.H.a) (move : B.reads D) : Nonempty (FrozenRead D.prefix) := by

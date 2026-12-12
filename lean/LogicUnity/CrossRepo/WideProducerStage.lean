@@ -67,8 +67,9 @@ structure Reopened {r : ℕ} (G : Stage r) (P : Pat) where
   room : Room G.original
   run : Replay 2 P ((reheadIn G.base room).frozen G.q G.t)
 
-theorem dry_callback_reopens {r w : ℕ} (G : Stage r) (R : ProducerRoom G.tile)
-    (J : Callback (returnedBase R.room) w) : Nonempty (Reopened G J.code) := by
+theorem dry_callback_reopens_keeps {r w : ℕ} (G : Stage r) (R : ProducerRoom G.tile)
+    (J : Callback (returnedBase R.room) w) :
+    ∃ W : Reopened G J.code,R.room.before<+:W.room.prefixRows := by
   obtain ⟨S,pop⟩ := callbacks_return R w J
   have has : R.room.before<+:S.before := (List.prefix_append ..).trans S.keep
   have older : G.tile.chart.older<+:S.before := R.room.older.trans has
@@ -87,7 +88,12 @@ theorem dry_callback_reopens {r w : ℕ} (G : Stage r) (R : ProducerRoom G.tile)
     unfold Room.call
     rw [←G.u_eq,←G.v_eq,←G.parent_eq]
   rw [matchCall] at returned
-  exact ⟨⟨F,pop.append returned⟩⟩
+  exact ⟨⟨F,pop.append returned⟩,has⟩
+
+theorem dry_callback_reopens {r w : ℕ} (G : Stage r) (R : ProducerRoom G.tile)
+    (J : Callback (returnedBase R.room) w) : Nonempty (Reopened G J.code) := by
+  obtain ⟨W,_⟩ := dry_callback_reopens_keeps G R J
+  exact ⟨W⟩
 
 inductive AfterFrozen {r : ℕ} (G : Stage r) {P : Pat} (R : Reopened G P) : Pat→Prop
   | companion : G.q=0 ∨ G.t=0 → AfterFrozen G R (reheadIn G.base R.room).stamp.atomPrefix

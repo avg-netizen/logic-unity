@@ -43,7 +43,7 @@ def spawn {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
   tileOrigin := by
     change TileOrigin r (L.prefixRows++[_]).dropLast L.a
     rw [List.dropLast_concat]
-    exact .archived X.tile X.base (q+1) (Chart.extra m) q L.site
+    exact .archived X.tile X.base X.provenance (q+1) (Chart.extra m) q L.site
   words := q
 
 theorem spawn_keep {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
@@ -163,6 +163,7 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
     ((List.prefix_append ..).trans old).trans beforeP
   have callerKeep : F.prefixRows<+:U.chart.older :=
     (List.prefix_append ..).trans (List.prefix_append ..)
+  let oldBook : Provenance B' := ⟨root,rest,rest.extend F.kept.2.2 callerKeep⟩
   let Y : Active r root := {
     tile := W
     base := Wbase
@@ -183,7 +184,7 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
     tileOrigin := by
       change TileOrigin r (P++[_]).dropLast a
       rw [List.dropLast_concat]
-      exact .archived U B' (q+1) t q site
+      exact .archived U B' oldBook (q+1) t q site
     words := q
   }
   obtain ⟨fin,_⟩ := return_limit V.stamp q e P a c early late st len ac keep

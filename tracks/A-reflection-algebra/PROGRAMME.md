@@ -1469,3 +1469,7 @@ supremum now ranges over these deeper reachable endpoints.
 saved-copy count to eliminate every frozen recall, under all
 intermediate tile choices. The remaining rank obligations
 are older companions and the missing-name deletion endpoints.
+
+[A-R595–598](notes/A-R598.md) retains and runs the producer's
+entire older ticket book. Actual reentries now reduce to the
+original tagged roots rather than to an intermediate hook.

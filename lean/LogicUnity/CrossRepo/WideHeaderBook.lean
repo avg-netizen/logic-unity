@@ -1,0 +1,53 @@
+import LogicUnity.CrossRepo.WideHeaderTileView
+import LogicUnity.CrossRepo.WideHeaderStackBudget
+
+/-! Older header ancestry is available before any warm
+body is created. A saved producer can retain the book
+that its native companion actually uses. -/
+namespace LogicUnity.CrossRepo.WideHeaderTicket
+
+open LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.CrossRepo.WideBareWarmTile WideHeaderTileView WideHeaderStackBudget
+
+structure Tag where
+  u : ℕ
+  v : ℕ
+  stop : ℕ
+
+def baseTag {k : ℕ} {T : Tile k} (B : HeaderBase T) : Tag := ⟨B.s,B.t,B.readStop⟩
+
+def copyTag {r : ℕ} (T : Tile (2*r)) (q t : ℕ) : Tag :=
+  ⟨T.chart.u,T.chart.v,(T.atCopy (q+1) t).chart.parent⟩
+
+inductive Book (r : ℕ) (root : Tag) : Tag→Type
+  | root : Book r root root
+  | link (T : Tile (2*r)) (B : HeaderBase T) (q t : ℕ) (rest : Book r root (baseTag B)) :
+    Book r root (copyTag T q t)
+
+def Book.kept {r : ℕ} {root tag : Tag} (D : Book r root tag) (P : Pat) : Prop :=
+  match D with
+  | .root => True
+  | .link T _ q t rest => T.chart.older<+:P ∧ T.frozen (q+1) t<+:P ∧ rest.kept P
+
+theorem Book.extend {r : ℕ} {root tag : Tag} (D : Book r root tag) {P Q : Pat}
+    (kept : D.kept P) (pq : P<+:Q) : D.kept Q := by
+  induction D with
+  | root => trivial
+  | link T B q t rest ih =>
+    obtain ⟨old,frozen,tail⟩ := kept
+    exact ⟨old.trans pq,frozen.trans pq,ih tail⟩
+
+def Book.jobs {r : ℕ} {root tag : Tag} (D : Book r root tag) : List Job :=
+  match D with
+  | .root => []
+  | .link _ _ q t rest => .pending q t::rest.jobs
+
+structure Provenance {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) where
+  tag : Tag
+  book : Book r tag (baseTag B)
+  kept : book.kept T.chart.older
+
+def Provenance.initial {r : ℕ} {T : Tile (2*r)} (B : HeaderBase T) : Provenance B :=
+  ⟨baseTag B,.root,trivial⟩
+
+end LogicUnity.CrossRepo.WideHeaderTicket

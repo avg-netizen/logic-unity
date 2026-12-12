@@ -1,5 +1,5 @@
 import LogicUnity.CrossRepo.WideHeaderRoom
-import LogicUnity.CrossRepo.WideHeaderStackBudget
+import LogicUnity.CrossRepo.WideHeaderBook
 
 /-! A retained header carries a typed ticket to the exact
 older slice. The stack indexes each ticket by the names
@@ -34,39 +34,6 @@ theorem first_trim {P Q : Pat} {u v d : ℕ} (H : FirstHistory Q u v d)
   | shifted prev lo hi read ih =>
     exact .shifted (ih (by omega)) lo hi (slice_trim read pq (by simp [Slice.stop]; omega))
 
-structure Tag where
-  u : ℕ
-  v : ℕ
-  stop : ℕ
-
-def baseTag {k : ℕ} {T : Tile k} (B : HeaderBase T) : Tag := ⟨B.s,B.t,B.readStop⟩
-
-def copyTag {r : ℕ} (T : Tile (2*r)) (q t : ℕ) : Tag :=
-  ⟨T.chart.u,T.chart.v,(T.atCopy (q+1) t).chart.parent⟩
-
-inductive Book (r : ℕ) (root : Tag) : Tag→Type
-  | root : Book r root root
-  | link (T : Tile (2*r)) (B : HeaderBase T) (q t : ℕ) (rest : Book r root (baseTag B)) :
-    Book r root (copyTag T q t)
-
-def Book.kept {r : ℕ} {root tag : Tag} (D : Book r root tag) (P : Pat) : Prop :=
-  match D with
-  | .root => True
-  | .link T _ q t rest => T.chart.older<+:P ∧ T.frozen (q+1) t<+:P ∧ rest.kept P
-
-theorem Book.extend {r : ℕ} {root tag : Tag} (D : Book r root tag) {P Q : Pat}
-    (kept : D.kept P) (pq : P<+:Q) : D.kept Q := by
-  induction D with
-  | root => trivial
-  | link T B q t rest ih =>
-    obtain ⟨old,frozen,tail⟩ := kept
-    exact ⟨old.trans pq,frozen.trans pq,ih tail⟩
-
-def Book.jobs {r : ℕ} {root tag : Tag} (D : Book r root tag) : List Job :=
-  match D with
-  | .root => []
-  | .link _ _ q t rest => .pending q t::rest.jobs
-
 structure Active (r : ℕ) (root : Tag) where
   tile : Tile (2*r)
   base : HeaderBase tile
@@ -77,6 +44,11 @@ structure Active (r : ℕ) (root : Tag) where
   early : r=0→WideEarlyBodyOrigin.EarlySource base.beforeCompanion.dropLast tile.chart.u
   tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u
   words : ℕ
+
+def Active.provenance {r : ℕ} {root : Tag} (X : Active r root) : Provenance X.base :=
+  ⟨root,X.book,X.book.extend X.kept (by
+    rw [X.tile.stamp.shape,X.base.shape]
+    exact (List.prefix_append ..).trans (List.prefix_append ..))⟩
 
 def Active.pattern {r : ℕ} {root : Tag} (X : Active r root) : Pat := X.tile.pattern X.words
 def Active.jobs {r : ℕ} {root : Tag} (X : Active r root) : List Job := .active X.words::X.book.jobs
