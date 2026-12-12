@@ -343,6 +343,8 @@ import LogicUnity.CrossRepo.PrincipalExtension
 import LogicUnity.CrossRepo.LongPartner
 import LogicUnity.CrossRepo.EarlierPartner
 import LogicUnity.CrossRepo.StaircaseChain
+import LogicUnity.Lanes.OpusA12.QuietTransfer
+import LogicUnity.Lanes.OpusA13.CeilingClosure
 import LogicUnity.CrossRepo.HowardThreshold
 import LogicUnity.Lanes.AstraC4.RadixLine
 import LogicUnity.Lanes.AstraC4.NPQEnd

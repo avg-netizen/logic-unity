@@ -726,3 +726,10 @@ point in the previous step. The executable chart now knows all
 first-row bits on these specific charts, including cross-stage
 nonreach, not just the two marked arcs. These sparse witness
 charts do not by themselves compute the Big Veblen rank.
+
+[A-R277](notes/A-R277.md) reconciles the relevant material left
+on Unity main. The two-level OpusA12 transfer holds on a quiet
+lower cut by rigidity, without either positive-base premise.
+For OpusA13, an actual reach to a larger epsilon supplies the
+previously missing internal partner in the additive first-row
+presentation. Neither result supplies a literal long-partner row.

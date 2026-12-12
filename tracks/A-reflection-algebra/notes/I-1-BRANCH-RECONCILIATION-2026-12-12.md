@@ -39,3 +39,11 @@ Relevant open work after reconciliation: an effective signed reflection
 supplier, and an embedding-side realization that preserves both
 long-partner arcs and the partner cap. Ordinal order agreement alone
 does not establish either.
+
+Follow-up: [A-R277](A-R277.md) recovers the relevant arithmetic of
+the divergent main commit and pays the two first-row obligations.
+The two-level chart is rigid rather than positively reflecting
+at its moved bases. The epsilon-ceiling premise supplies a
+witness inside the ceiling by the earlier-parameter theorem.
+These results are on the cumulative working branch, with the
+original main and its unrelated lane/supervisor changes intact.
