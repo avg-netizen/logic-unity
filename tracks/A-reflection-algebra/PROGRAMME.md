@@ -934,3 +934,8 @@ nonempty completion under the translated three-column head.
 nonempty completion. Together with A-R308, this supplies the
 two local moves of the translated ribbon, with its older head
 fixed and its alternating tape still literal.
+
+[A-R310](notes/A-R310.md) exhausts the entire translated alternating
+tape for every drained branch in 2k+1 raw M moves. The exact rank
+obligation now lies after that replay, at the completed odd ribbons
+with their historical predecessor columns intact.
