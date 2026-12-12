@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideNativeCarrierTransfer
+
+#print axioms LogicUnity.CrossRepo.WideNativeThirdTransfer.copied_port
+#print axioms LogicUnity.CrossRepo.WideNativeThirdComplete.transfer_fullcomp
+#print axioms LogicUnity.CrossRepo.WideNativeThirdComplete.transfer_step
+#print axioms LogicUnity.CrossRepo.WideNativeCarrierTransfer.launch_transfer

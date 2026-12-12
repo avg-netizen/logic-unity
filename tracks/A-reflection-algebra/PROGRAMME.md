@@ -1352,3 +1352,7 @@ are the original native companions, not the intermediate headers.
 of the first original native companion, then identifies the live
 archive word and the positive carrier's moving third port.
 The resulting limit's rank remains open.
+
+[A-R460–462](notes/A-R462.md) checks the transfer at the actual
+moved third port and composes it with every positive carrier launch.
+The sole new completion inserts that port, not the old adjacent one.
