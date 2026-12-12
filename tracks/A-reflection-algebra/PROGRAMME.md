@@ -949,3 +949,8 @@ slice. The long return traversal is not assumed.
 the two short translated rows and identifies a mixed limit,
 not another ordinary pair. The mixed limit keeps the shifted X
 as the actual row that its next E will copy.
+
+[A-R313](notes/A-R313.md) computes every positive E from the
+mixed exit. An exact M turns its final translated X into a native
+node over the older owner; the other translated copies stay in
+the prefix. The rank obligation is now at these explicit limits.
