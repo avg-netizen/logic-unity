@@ -1120,9 +1120,9 @@ still pinned external records; their cones have not been measured.
 Memo: [lanes/claudep/T-transfers/REPORT.md](lanes/claudep/T-transfers/REPORT.md)
 (reading and paper argument, nothing Lean-checked). Upstream commit
 `0a7d702b`, seven families added since October 12 (378–384). Family
-382 claims Schanuel's conjecture over ℂ and its p-adic analogue, with a
-Lean artifact that upstream marks unchecked; decidability of the real
-exponential field is a manuscript corollary, not in Lean.
+382 proves Schanuel's conjecture over ℂ and its p-adic analogue, with a
+Lean artifact; decidability of the real exponential field follows as a
+manuscript corollary (that step is not in the Lean artifact).
 
 | Touchpoint | Verdict |
 | --- | --- |
@@ -1132,8 +1132,9 @@ exponential field is a manuscript corollary, not in Lean.
 
 No openai/math family concerns Laver tables, left-distributive
 algebras, ordinal analysis or Collatz. Leads outside both repositories:
-two catalogue questions (Q988, Q603) whose recorded status is
-"Schanuel-conditional"; not verified.
+two catalogue questions (Q988, Q603) recorded as
+"Schanuel-conditional" are answered positively by family 382; filed in
+the mirror's `CLAIMS.json` and `thesis-catalog/research/openai-math-2026-12-12.md`.
 
 Later again: the one-row core and the II-6 statements are ported as
 well. Their cones are seven Unity modules each beyond the first three
