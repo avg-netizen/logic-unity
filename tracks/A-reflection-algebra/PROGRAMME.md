@@ -1171,3 +1171,8 @@ X hierarchy and leaves the older head prefix directly.
 ordinal formula: when the older-prefix ranks exist, its
 rank is their supremum. No packet or normalization cost
 is added.
+
+[A-R355](notes/A-R355.md) checks a general exact-value
+presentation: on the ranked domain, compress each call
+to its first actual successor, then take the ordinary
+transfinite height of that relation.
