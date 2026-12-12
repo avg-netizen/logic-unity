@@ -479,3 +479,42 @@ freedom to assign intermediate atoms after a challenge. A negative
 answer requires an actual failure of ordinary agreement for a fixed
 length. The stronger uniform requirement is sufficient for a
 positive answer.
+
+## X0021 · 2026-12-11 · II-6 parked
+
+[A-R245](notes/A-R245.md) fixes both anchors for the successor step.
+The open step asks for a replacement over p in J, above the old parameters, that maps
+the named boundary mₖ(λ) to mₖ(p) and extends across the remaining
+interval up to mₖ₊₁. A second block of length l needs only levels
+through max(k+1,l). For the ordinary first-source question it would
+also suffice to obtain the bounded tests through arity k at cofinally
+many k. Asking for every arity inside a fixed finite level fails
+already at k+2.
+
+## Broader I-1
+
+The next priority is the [Lineages I-1 programme](https://github.com/avg-netizen/logic-lineages/blob/0b62da0e54fe139b0ad8b82d218b1584aa7837dd/OPEN-PROBLEMS.md)
+on patterns of embeddings. The II-6 games in A-R245 concern
+resemblance. An embedding-pattern constructor still needs operations
+on the embedding side and a proof that translation respects them.
+
+1. Start with the first long partner. In
+   [LongPartner.lean](../../lean/LogicUnity/CrossRepo/LongPartner.lean),
+   the index for L(1) is **k = 0** in `LongPartner R k`. Both arcs
+   reach b + a·2. The least base is `longMinimum 1`. Test a nonlocal
+   row operation against both arcs and the exact outgoing cap of b.
+   Require a well-founded raw rank, preservation at M and strict
+   descent at E, following the [A-R234](notes/A-R234.md) interface.
+   A copied partner with only the shorter arc fails this target.
+2. For BO, [A-R215](notes/A-R215.md) handles the final run of pure
+   packets. The outstanding measure must also control earlier
+   nonempty tails and the extra gap-three children. A local span
+   decrease alone covers only that final run.
+3. On the intrinsic side, the pinned
+   [R10 analysis](https://github.com/avg-netizen/logic-lineages/blob/0b62da0e54fe139b0ad8b82d218b1584aa7837dd/claude-thread/ROUNDS-2026-11-17/A/R10-I-1.md)
+   concerns maps on full powersets. Its reconstruction argument
+   distinguishes projection from preservation of relational
+   composition. Use composition as an explicit test of proposed
+   finite data. The full-powerset top-arity question and the task
+   of obtaining computable finite patterns are distinct. No
+   reconstruction theorem from that report is assumed in this audit.

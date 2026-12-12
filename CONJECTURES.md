@@ -2264,3 +2264,20 @@ F(T−F) = 0, the middle coordinate of the leading product ΔTΔ
 detects the pair difference, with Δ the full binary difference.
 [C-R93](tracks/C-collatz/notes/C-R93.md) ·
 [C-R94](tracks/C-collatz/notes/C-R94.md)
+
+## X0021 · 2026-12-11
+
+**II-6, proved criterion.** The first source equals λ iff arbitrarily
+large k pass the bounded two-block test from λ to mₖ(λ) at every
+second arity through k. The bounded test always fails at k+2. This
+failure does not decide the unrestricted game. In the successor step
+one may fix the corresponding earlier boundaries exactly. The open
+problem is extending the remaining first coordinates with those
+boundaries prescribed. [A-R245](tracks/A-reflection-algebra/notes/A-R245.md)
+
+**Real dimension four, closed branch.** No finite QPN interpretation
+with zero middle trit diagonals can be strict under the usual
+orientation and top-left hypotheses. [C-R95](tracks/C-collatz/notes/C-R95.md)
+checks the entire regular balance. For the remaining t-zero case,
+[C-R96](tracks/C-collatz/notes/C-R96.md) gives a common multiplier for
+the marked mixed tail increments. The offsets still need a balance.

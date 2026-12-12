@@ -198,8 +198,16 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
                  for i in range(0,len(s),2)]
         return f"⟨{point(a)}, {point(b)}, {w}, "+joined(steps)+"⟩"
 
+    # Avoid a serial dependency through every route, partition and bucket.
+    # Route and numeric checks share one group and need only the literal
+    # chunk they certify. Limit the width of a cold parallel Lake build.
+    parallel = full_palette and prebucketed
+    width = 6
+    route_count = len(groups)
     for g, group in enumerate(groups):
         dep = f"{name}RoutesPart{g-1}" if g else model_file
+        if parallel:
+            dep = f"{name}RoutesPart{g-width}" if g >= width else model_file
         lines = []
         if g == 0:
             lines += [f"def e0 : PadEdge := {edge(head)}"]
@@ -228,10 +236,22 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
         lines += [f"  | .{r} => {ALPHABET.index(head[3][2*j+1])}"]
     lines += ["theorem covers (r : Rule) : (r,pos r) ∈ e0.path := by cases r <;> decide +kernel",
               "theorem positive : 0 < e0.weight := by decide +kernel"]
-    put(f"{name}Routes", [f"{name}RoutesPart{len(groups)-1}"], routes_ns, lines)
+    def ends(stem, count):
+        return [f"{stem}{i}" for i in range(max(0, count-(width if parallel else 1)), count)]
+
+    put(f"{name}Routes", ends(name + "RoutesPart", route_count), routes_ns, lines)
 
     indices = range(len(chunks)+1)
     groups = split(list(indices), 4)
+    if parallel:
+        groups = split(list(indices)[1:], 4)
+        groups[0].insert(0, 0)
+
+    def chunk_ref(i):
+        if parallel:
+            return f"chunk{i-1}" if i else "[e0]"
+        return f"chunks[{i}]!"
+
     ty = ("NatRows × NatRows" if numeric_buckets else
           "List (ZeroNeighborKey × ℕ) × List (ZeroNeighborKey × ℕ)")
     kernel_name = "SingletonZeroNeighborNumericKernel" if numeric_buckets else "SingletonZeroNeighborKernel"
@@ -250,6 +270,10 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
     for g,group in enumerate(groups):
         deps = ([f"{packed_name}PackedPart{g-1}"] if g else
                 [kernel_name, f"{route_name}Routes"])
+        if parallel:
+            deps = [kernel_name, f"{name}RoutesPart{g}"]
+            if g >= width:
+                deps.append(f"{packed_name}PackedPart{g-width}")
         lines = [config_open]
         for i in group:
             if numeric_buckets:
@@ -257,19 +281,19 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
                 lines += [f"def packed{i} : {ty} := {numeric_literal(rows)}"]
             else:
                 lines += [f"def packed{i} : {ty} := by",
-                          f"  run_tac reduceChunk (← `({chunk_fn} {feature_arg} chunks[{i}]!))"]
-            lines += [f"theorem packed{i}_eq : {chunk_fn} {feature_arg} chunks[{i}]! = packed{i} := by decide +kernel", ""]
+                          f"  run_tac reduceChunk (← `({chunk_fn} {feature_arg} {chunk_ref(i)}))"]
+            lines += [f"theorem packed{i}_eq : {chunk_fn} {feature_arg} {chunk_ref(i)} = packed{i} := by decide +kernel", ""]
             if prebucketed:
                 partitions = joined(numeric_literal(rows, b) for b in range(64))
                 lines += [f"def prepared{i} : PreparedBuckets := {partitions}",
-                          f"theorem prepared{i}_eq : prebucketFeatureChunk {feature_arg} chunks[{i}]! = prepared{i} := by",
+                          f"theorem prepared{i}_eq : prebucketFeatureChunk {feature_arg} {chunk_ref(i)} = prepared{i} := by",
                           f"  rw [prebucketFeatureChunk,packed{i}_eq]", "  decide +kernel", ""]
         put(f"{packed_name}PackedPart{g}", deps, packed_ns, lines)
 
     lines = [config_open,
              f"def packedChunks : List ({ty}) := {joined(f'packed{i}' for i in indices)}",
              f"theorem packedChunks_eq : chunks.map ({chunk_fn} {feature_arg}) = packedChunks := by",
-             "  change " + joined(f"{chunk_fn} {feature_arg} chunks[{i}]!" for i in indices) + " = packedChunks",
+             "  change " + joined(f"{chunk_fn} {feature_arg} {chunk_ref(i)}" for i in indices) + " = packedChunks",
              "  simp only [packedChunks, " + ", ".join(f"packed{i}_eq" for i in indices) + "]",
              "def packedSource := packedChunks.flatMap Prod.fst",
              "def packedDest := packedChunks.flatMap Prod.snd"]
@@ -277,9 +301,12 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
         lines = [config_open,
                  f"def preparedChunks : List PreparedBuckets := {joined(f'prepared{i}' for i in indices)}",
                  f"theorem preparedChunks_eq : chunks.map (prebucketFeatureChunk {feature_arg}) = preparedChunks := by",
-                 "  change " + joined(f"prebucketFeatureChunk {feature_arg} chunks[{i}]!" for i in indices) + " = preparedChunks",
+                 "  change " + joined(f"prebucketFeatureChunk {feature_arg} {chunk_ref(i)}" for i in indices) + " = preparedChunks",
                  "  simp only [preparedChunks, " + ", ".join(f"prepared{i}_eq" for i in indices) + "]"]
-    put(f"{packed_name}PackedAggregate", [f"{packed_name}PackedPart{len(groups)-1}"], packed_ns, lines)
+    aggregate_deps = ends(packed_name + "PackedPart", len(groups))
+    if parallel:
+        aggregate_deps.append(name + "Routes")
+    put(f"{packed_name}PackedAggregate", aggregate_deps, packed_ns, lines)
 
     bucket_import = f"{packed_name}PackedAggregate"
     bucket_check = "fullSlice b packedSource = fullSlice b packedDest"
@@ -296,6 +323,8 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
     bucket_groups = split(list(range(bucket_count)), 1 if prebucketed else (2 if numeric_buckets else 4))
     for g,group in enumerate(bucket_groups):
         deps = [f"{packed_name}PackedBuckets{g-1}"] if g else [bucket_import]
+        if parallel:
+            deps = [f"{packed_name}PackedBuckets{g-width}"] if g >= width else [bucket_import]
         lines = [f"open {kernel_name}" + (" SingletonZeroNeighborNumericKernel" if generic_numeric else "")]
         for b in group:
             lines += [f"theorem bucket{b} : {bucket_check.replace(' b ', f' {b} ')} := by decide +kernel", ""]
@@ -317,7 +346,7 @@ def generate(path, out, numeric_buckets=False, prebucketed=False):
               "  intro j _",
               f"  have h := {use_balance}",
               "  exact beq_iff_eq.mpr (by simpa only [flatten_chunks] using h)"]
-    put(f"{packed_name}Certificate", [f"{packed_name}PackedBuckets{len(bucket_groups)-1}"], BASE, lines)
+    put(f"{packed_name}Certificate", ends(packed_name + "PackedBuckets", len(bucket_groups)), BASE, lines)
 
 
 def main():

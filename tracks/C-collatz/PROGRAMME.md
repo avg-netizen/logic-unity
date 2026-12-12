@@ -513,3 +513,24 @@ the left-annihilating QPN branch. Combine its formula for words
 before a third difference with C-R92's scalar for trailing words
 when testing the affine coefficients. The C-R90 regular balance
 still needs Lean replay. General dimension four remains open.
+
+## X0021 · 2026-12-11 · Track C parked
+
+[C-R95](notes/C-R95.md) discharges the C-R90 premise for finite
+regular QPN. The following gaps remain in the current approach.
+
+* In QPN t-zero the middle d₀ diagonal must now be positive. When
+  F(T−F) ≠ 0 the C-R75 tx witness requires a separate replay.
+  When F(T−F) = 0, [C-R94](notes/C-R94.md) forces middle detection.
+  [C-R96](notes/C-R96.md) reduces mixed marked tails to two bit
+  increments and one multiplier. The offsets still require a balance.
+* In NPQ t-zero the [C-R93](notes/C-R93.md) scale bounds leave
+  strict inequalities and the allowed equality cases. The mixed
+  QPN proof uses the pair as the input component. Reversing the
+  order does not supply that projection argument.
+* The singleton profiles NPNN, NNPN and NPPN remain unresolved.
+  [C-R84](notes/C-R84.md) leaves positive receivers of sufficient
+  scale and zero-diagonal exceptions in the isolated unequal case.
+
+The real dimension-four exclusion remains open. Work is parked
+at this checkpoint while the priority moves to I-1.

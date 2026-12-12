@@ -116,13 +116,15 @@ private theorem choose_endpoints (hR : presents (· ≤ 1) true R) (F : Finset O
 
 /-- Turn a simultaneous placement rule on finite ordered epsilon atoms
 into a signed move on arbitrary samples. The relation L records the
-desired bound on each image and any fixed atoms. -/
-theorem signed_epsilon_placement (hR : presents (· ≤ 1) true R) (F : Finset O)
+desired bound on each image and any fixed atoms. Only sources with
+a strictly larger test in the sample need a reach constraint. -/
+theorem signed_epsilon_placement_of_mem (hR : presents (· ≤ 1) true R) (F : Finset O)
     (L : O → O → Prop)
     (place : ∀ {ι : Type 1} [LinearOrder ι] [Fintype ι] (f : ι→O)
       (S U : Finset ι) (t : ι→EpsTerm ι), StrictMono f → (∀ i,(ω:O)^f i=f i) →
       (∀ i∈S ∪ U,(t i).Valid f) → (∀ i∈S,RowOneExactCap R (f i) ((t i).val f)) →
       (∀ i∈U,f i∈unboundedRowOne R) → (∀ i∈S ∪ U,R 1 (f i) ((t i).val f)) →
+      (∀ i∈S ∪ U,f i∈F ∧ ∃ z∈F,f i<z) →
       ∃ h : ι→O, StrictMono h ∧ (∀ i,(ω:O)^h i=h i) ∧ (∀ i,L (f i) (h i)) ∧
         (∀ i∈S ∪ U,R 1 (h i) ((t i).val h)) ∧
         ∀ i∈S,RowOneExactCap R (h i) ((t i).val h)) :
@@ -142,9 +144,12 @@ theorem signed_epsilon_placement (hR : presents (· ≤ 1) true R) (F : Finset O
     fun _ h=>Finset.mem_biUnion.mpr ⟨x,Finset.mem_union_left _ hx,h⟩
   have cap (x : O) (hx : x∈F) : (EpsTerm.code (C x)).support ⊆ E :=
     fun _ h=>Finset.mem_biUnion.mpr ⟨C x,Finset.mem_union_right _ (Finset.mem_image_of_mem _ hx),h⟩
-  let S := Finset.univ.filter (fun i : I=>f i∈F ∧ f i∉unboundedRowOne R)
-  let U := Finset.univ.filter (fun i : I=>f i∈F ∧ f i∈unboundedRowOne R)
-  have inside (i : I) : i∈S∪U ↔ f i∈F := by simp [S,U]; tauto
+  let active (i : I) := f i∈F ∧ ∃ z∈F,f i<z
+  let S := Finset.univ.filter (fun i : I=>active i ∧ f i∉unboundedRowOne R)
+  let U := Finset.univ.filter (fun i : I=>active i ∧ f i∈unboundedRowOne R)
+  have inside (i : I) : i∈S∪U ↔ active i := by
+    simp [S,U,←and_or_left]
+    exact fun _ => Classical.em _ |>.symm
   let t (i : I) := if h : f i∈F then
       (EpsTerm.code (C (f i))).restrict E (cap _ h) else .zero
   have eval (i : I) (hi : f i∈F) (g : I→O) :
@@ -153,23 +158,26 @@ theorem signed_epsilon_placement (hR : presents (· ≤ 1) true R) (F : Finset O
     exact congrArg (fun s : EpsTerm I=>s.val g) (dif_pos hi)
   have V (i : I) (hi : i∈S∪U) : (t i).Valid f := by
     dsimp only [t]
-    rw [dif_pos ((inside i).mp hi)]
+    rw [dif_pos ((inside i).mp hi).1]
     exact (EpsTerm.valid_restrict Subtype.val _ E _).mpr (EpsTerm.code_valid _)
   have T (i : I) (hi : f i∈F) : (t i).val f=C (f i) := by
     dsimp only [t]
     rw [dif_pos hi,EpsTerm.val_restrict Subtype.val _ E _,EpsTerm.val_code]
   have pos (i : I) (hi : i∈S∪U) : R 1 (f i) ((t i).val f) := by
-    have h := (inside i).mp hi
+    have h := ((inside i).mp hi).1
     rw [T i h]
     exact (c _ h).1
   have exactS (i : I) (hi : i∈S) : RowOneExactCap R (f i) ((t i).val f) := by
-    obtain ⟨h,k⟩ := (Finset.mem_filter.mp hi).2
+    obtain ⟨⟨h,_⟩,k⟩ := (Finset.mem_filter.mp hi).2
     rw [T i h]
     exact (c _ h).2.1 k
   obtain ⟨h,hm,he,B,H,A⟩ := place f S U t fm fe V exactS
-    (fun _ hi=>(Finset.mem_filter.mp hi).2.2) pos
+    (fun _ hi=>(Finset.mem_filter.mp hi).2.2) pos (fun i=>(inside i).mp)
   refine ⟨E,h,hm,he,B,base,?_⟩
   intro x hx y hy xe
+  by_cases same : x=y
+  · subst y
+    exact iff_of_true (row_reflexive hR Nat.one_pos le_rfl _) (row_reflexive hR Nat.one_pos le_rfl _)
   let u : EpsilonAtom := ⟨x,xe⟩
   have uE : u∈E := by
     apply base x hx
@@ -181,18 +189,40 @@ theorem signed_epsilon_placement (hR : presents (· ≤ 1) true R) (F : Finset O
   have eq : moveByEpsilon E h x = h i := moveByEpsilon_atom i
   rw [eq] at L ⊢
   by_cases xy : x≤y
-  · have mh := L.mp xy
+  · have test : active i := ⟨hx,y,hy,lt_of_le_of_ne xy same⟩
+    have mh := L.mp xy
     have val : (t i).val h = moveByEpsilon E h (C x) := eval i hx h
     by_cases ub : x∈unboundedRowOne R
-    · have reach := H i ((inside i).mpr hx)
+    · have reach := H i ((inside i).mpr test)
       rw [val] at reach
       exact iff_of_true (ub y xy) (rowOne_between hR le_rfl mh
         (M.mp ((c x hx).2.2 ub y hy)) reach)
-    · have exactH := A i (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hx,ub⟩)
+    · have exactH := A i (Finset.mem_filter.mpr ⟨Finset.mem_univ _,test,ub⟩)
       rw [val] at exactH
       exact ((c x hx).2.1 ub).2 y xy |>.trans (M.trans (exactH.2 _ mh).symm)
   · exact iff_of_false (fun e=>xy (presented_row_le hR le_rfl e))
       (fun e=>xy (L.mpr (presented_row_le hR le_rfl e)))
+
+/-- Specialization for placements independent of the sample membership
+of the selected sources. -/
+theorem signed_epsilon_placement (hR : presents (· ≤ 1) true R) (F : Finset O)
+    (L : O → O → Prop)
+    (place : ∀ {ι : Type 1} [LinearOrder ι] [Fintype ι] (f : ι→O)
+      (S U : Finset ι) (t : ι→EpsTerm ι), StrictMono f → (∀ i,(ω:O)^f i=f i) →
+      (∀ i∈S ∪ U,(t i).Valid f) → (∀ i∈S,RowOneExactCap R (f i) ((t i).val f)) →
+      (∀ i∈U,f i∈unboundedRowOne R) → (∀ i∈S ∪ U,R 1 (f i) ((t i).val f)) →
+      ∃ h : ι→O, StrictMono h ∧ (∀ i,(ω:O)^h i=h i) ∧ (∀ i,L (f i) (h i)) ∧
+        (∀ i∈S ∪ U,R 1 (h i) ((t i).val h)) ∧
+        ∀ i∈S,RowOneExactCap R (h i) ((t i).val h)) :
+    ∃ (E : Finset EpsilonAtom) (g : {i : EpsilonAtom // i ∈ E} → O),
+      StrictMono g ∧ (∀ i, (ω:O)^g i = g i) ∧
+      (∀ i, L i.val.val (g i)) ∧
+      (∀ x ∈ F, (EpsTerm.code x).support ⊆ E) ∧
+      (∀ x ∈ F, ∀ y ∈ F, (ω : O)^x=x →
+        (R 1 x y ↔ R 1 (moveByEpsilon E g x) (moveByEpsilon E g y))) := by
+  apply signed_epsilon_placement_of_mem hR F L
+  intro ι _ _ f S U t fm fe tv caps ub pos _
+  exact place f S U t fm fe tv caps ub pos
 
 /-- Downward specialization for minimality arguments. -/
 theorem epsilon_move_of_placement (hR : presents (· ≤ 1) true R) (F : Finset O)

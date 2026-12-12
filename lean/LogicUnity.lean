@@ -376,3 +376,13 @@ import LogicUnity.CrossRepo.ZetaExtension
 import LogicUnity.CrossRepo.FiniteLevelExtension
 import LogicUnity.Lanes.AstraC4.NPQScale
 import LogicUnity.Lanes.AstraC4.QPNScale
+import LogicUnity.CrossRepo.FiniteCeiling
+import LogicUnity.CrossRepo.FiniteMove
+import LogicUnity.CrossRepo.FiniteReply
+import LogicUnity.CrossRepo.FiniteObstruction
+import LogicUnity.CrossRepo.FiniteDiagonal
+import LogicUnity.CrossRepo.LevelBarrier
+import LogicUnity.CrossRepo.LevelLadder
+import LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXPrebucketedCertificate
+import LogicUnity.Lanes.AstraC4.QPNRegularClosed
+import LogicUnity.Lanes.AstraC4.QPNTZero

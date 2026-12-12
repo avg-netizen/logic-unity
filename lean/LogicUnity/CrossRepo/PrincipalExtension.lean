@@ -16,9 +16,9 @@ def ExtensionOn (x : O) (A : Set O) : Prop :=
       ∀ u : Fin l → O, ∃ g : Fin l → O,
         AgreeMatrices Q 1 true (l+(m+n)) (push l u (push m f v)) (push l g (push m w v))
 
-private theorem project {k n : ℕ} {v w r s : ℕ→O}
-    (G : AgreeMatrices Q 1 true k r s)
-    (P : ∀ i<n, ∃ j<k, r j=v i ∧ s j=w i) : AgreeMatrices Q 1 true n v w := by
+theorem project_agreement {R : Rows} {k n : ℕ} {v w r s : ℕ→O}
+    (G : AgreeMatrices R 1 true k r s)
+    (P : ∀ i<n, ∃ j<k, r j=v i ∧ s j=w i) : AgreeMatrices R 1 true n v w := by
   intro p hp
   induction p with
   | eqn i j =>
@@ -78,7 +78,7 @@ theorem ExtensionOn.insert_add (H : ExtensionOn x A) (X : IsPrincipal (·+·) x)
     have e : w' 1=b := Fin.cons_succ _ _ 0
     simpa [s,push] using e
   rw [sa,sb] at sum
-  refine ⟨fun j=>g j.succ,project G ?_⟩
+  refine ⟨fun j=>g j.succ,project_agreement G ?_⟩
   intro i hi
   change ∃ j<_, r j=push l u (push m f v) i ∧ s j=push l (fun j=>g j.succ) (push m w v) i
   by_cases il : i<l

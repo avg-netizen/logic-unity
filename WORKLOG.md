@@ -2119,3 +2119,36 @@ dependencies matched their pinned revisions with only file-mode
 differences. The transfer audit registers 62 new public theorem names.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## X0021 · 2026-12-11 · Finite-level games and finite regular QPN
+
+[A-R245](tracks/A-reflection-algebra/notes/A-R245.md) proves a
+uniform bound on the level needed for a challenge of given length.
+An explicit k+2 certificate rules out unrestricted arities inside
+a fixed level. The first source equals λ iff arbitrarily large
+levels pass their bounded tests through arity k. In the successor
+game both anchors and the preceding boundary can be matched
+exactly. Existence of the rest of the match remains open.
+
+[C-R95](tracks/C-collatz/notes/C-R95.md) closes all finite regular
+QPN with the C-R75 rx witness. The new generator layout checks
+independent groups along six chains and partitions each numeric
+table before the final 64 comparisons. The Python checker returned
+4,023 routes, 40,376 steps, 6,029 keys and 372 all-rule routes.
+[C-R96](tracks/C-collatz/notes/C-R96.md) proves the mixed marked
+tail recurrence. The remaining t-zero and singleton obligations
+are recorded in the [Track C programme](tracks/C-collatz/PROGRAMME.md).
+
+The pinned transfer command passed for 1,473 modules and 15,659
+theorems with only propext, Classical.choice and Quot.sound. All
+1,481 [receipt](lean/verification/results/transfer.json) hashes
+matched, with 188 files pinned to Lineages at 0b62da0e. All nine
+Lake dependencies matched their pinned revisions and contents,
+with file-mode differences only.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 89 tests, including regeneration of all 235 replay files.
+
+II-6 and Track C are parked. The [broader I-1 programme](tracks/A-reflection-algebra/PROGRAMME.md#broader-i-1)
+is now the primary direction. The first long-partner target uses
+`LongPartner R 0` on the reflection side and still requires a
+ranked constructor with verified E and M operations on the embedding side.

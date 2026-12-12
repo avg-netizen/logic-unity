@@ -2,7 +2,7 @@
 
 ## Transfer profile
 
-For A-R212 through A-R244 and C-R84 through C-R94, prepare the optional overlay from a
+For A-R212 through A-R245 and C-R84 through C-R96, prepare the optional overlay from a
 Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
 
 ```sh
@@ -20,8 +20,8 @@ module needs building. The audit checks example types at the interfaces,
 requires the listed theorem declarations and collects axioms transitively
 for every imported theorem in the LogicUnity namespace.
 
-The [receipt](results/transfer.json) covers the 1,226 local modules in
-this closure and 12,666 Unity theorems. X0015 includes the mixed-row
+The [receipt](results/transfer.json) covers the 1,473 local modules in
+this closure and 15,659 Unity theorems. X0015 includes the mixed-row
 step and finite sample, all-level IV-6 closure, the initial segment
 of the signed core, and the exact cap at the first additive pair.
 X0016 adds the exact one-row core, bounded II-6 witnesses, mixed-depth
@@ -40,12 +40,20 @@ dependencies.
 X0019 adds the finite substitution and short-cap transport proofs,
 the ε_(x+x) band, the restricted first-pair test and the three end-pair
 constraints. The QPN regular theorem explicitly assumes the full-palette
-balance. The large integer witness has no Lean replay in this audit.
+balance. X0021 discharges this premise.
 X0020 adds hereditary evaluation of moving cap tails, stabilized
 assignments between epsilon fixed points, the exact prefix criterion,
 the uniform extension band up to the first nonisolated fixed point,
 the finite-level reduction and prefix obstruction, the singular NPQ
 scale bound and the QPN middle-coordinate test.
+X0021 adds finite-level compression, the certificate lower bound,
+the diagonal and rigid successor tests, the QPN regular replay and
+the mixed marked tail recurrence. All 235 generated replay modules
+are in the import closure of the final certificate. The audit requires
+each generated public theorem by name. To reproduce the sources and
+compare them to the C-R75 JSON, run
+`python3 -m pytest -q tests/test_qpn_replay.py`. The kernel checks the
+literal data without invoking the generator.
 The profile checks the listed imports and
 their dependencies. It does not rebuild the entire historical repository.
 Omitting `--transfer` keeps

@@ -2,6 +2,26 @@
 
 Private. Opened 2026-12-09.
 
+## X0021 — Finite QPN regular closed · 2026-12-11
+
+**The Lean kernel has checked the 4,023-route balance.** This
+[excludes finite regular QPN](tracks/C-collatz/notes/C-R95.md)
+including singular binary actions. A [common multiplier](tracks/C-collatz/notes/C-R96.md)
+now controls mixed marked tail coefficients in QPN. The t-zero
+and singleton questions leave real dimension four open.
+
+[II-6](tracks/A-reflection-algebra/notes/A-R245.md) now has an exact
+test using finite IV-6 levels on both sides. The successor step can
+fix the previous boundary exactly. The first source equals λ iff
+arbitrarily large k pass the bounded test through challenge length k.
+Requiring all lengths inside a fixed level always fails at k+2.
+Whether a = λ remains open.
+
+The [transfer audit](lean/verification/README.md#transfer-profile)
+passed for 1,473 modules and 15,659 theorems. II-6 and Track C are
+parked here. The [next priority](tracks/A-reflection-algebra/PROGRAMME.md#broader-i-1)
+is the broader Lineages I-1 programme on patterns of embeddings.
+
 ## X0020 — The first pair reduces to finite IV-6 levels · 2026-12-11
 
 **The next member of J above λ is the supremum of the finite-level

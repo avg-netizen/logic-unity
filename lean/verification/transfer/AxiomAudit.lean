@@ -76,6 +76,16 @@ import LogicUnity.CrossRepo.ZetaExtension
 import LogicUnity.CrossRepo.FiniteLevelExtension
 import LogicUnity.Lanes.AstraC4.NPQScale
 import LogicUnity.Lanes.AstraC4.QPNScale
+import LogicUnity.CrossRepo.FiniteCeiling
+import LogicUnity.CrossRepo.FiniteMove
+import LogicUnity.CrossRepo.FiniteReply
+import LogicUnity.CrossRepo.FiniteObstruction
+import LogicUnity.CrossRepo.FiniteDiagonal
+import LogicUnity.CrossRepo.LevelBarrier
+import LogicUnity.CrossRepo.LevelLadder
+import LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXPrebucketedCertificate
+import LogicUnity.Lanes.AstraC4.QPNRegularClosed
+import LogicUnity.Lanes.AstraC4.QPNTZero
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -664,12 +674,121 @@ example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
     b = enumOrd (allEpsLevels (canon (· ≤ 1) true)) (succ ω) :=
   first_pair_of_uniform_step hR P step
 
+example {x : AuditOrdinal} (hR : presents (· ≤ 1) true R)
+    (X : x∈allEpsLevels R) (k : ℕ) {n l : ℕ} {v : ℕ→AuditOrdinal}
+    (hv : ∀ i<n,v i<nextEpsLevel hR x k) (u : Fin l→AuditOrdinal) :
+    ∃ g : Fin l→AuditOrdinal, (∀ j,g j<nextEpsLevel hR x (max k l)) ∧ g≤u ∧
+      AgreeMatrices R 1 true (l+n) (push l u v) (push l g v) :=
+  level_reply hR X k hv u
+
+example (hR : presents (· ≤ 1) true R) (p : AuditOrdinal) (k : ℕ) :
+    ∃ w : Fin (k+2) → AuditOrdinal, w 0 = nextEpsLevel hR p k ∧
+      (∀ j, w j < nextEpsLevel hR p (k+1)) ∧
+      ∀ (q : AuditOrdinal) (f : Fin (k+2) → AuditOrdinal), AgreeMatrices R 1 true (k+2+1)
+        (push (k+2) w (fun _ => p)) (push (k+2) f (fun _ => q)) →
+        nextEpsLevel hR q k ≤ f 0 :=
+  finite_level_obstruction hR p k
+
+example {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    a = firstIncomingLimit ↔ ∀ i : ℕ, ∃ j≥i, LevelDiagonal firstIncomingLimit j :=
+  first_source_iff_cofinal_diagonal hR P
+
+example {x : AuditOrdinal} (X : x∈allEpsLevels (canon (· ≤ 1) true)) (k : ℕ) :
+    ¬ BoundedRound x (nextEpsLevel (presents_canon (· ≤ 1) true) x k) (k+2) :=
+  bounded_round_fails X k
+
+example (hR : presents (· ≤ 1) true R) {p x : AuditOrdinal} (k : ℕ)
+    {n : ℕ} {v w : ℕ → AuditOrdinal} {i j : ℕ} (hi : i<n) (hj : j<n)
+    (vi : v i=p) (wi : w i=x) (wj : w j ≤ nextEpsLevel hR x k)
+    (H : ∀ u : Fin (k+2) → AuditOrdinal, ∃ g : Fin (k+2) → AuditOrdinal,
+      AgreeMatrices R 1 true (k+2+n) (push (k+2) u v) (push (k+2) g w)) :
+    v j ≤ nextEpsLevel hR p k :=
+  level_barrier_le hR k hi hj vi wi wj H
+
+example {x : AuditOrdinal} (X : x∈allEpsLevels (canon (· ≤ 1) true)) (k : ℕ) :
+    UniformExtensionTest x (nextEpsLevel (presents_canon (· ≤ 1) true) x (k+1)) ↔
+    ∀ (n m : ℕ) (v : ℕ→AuditOrdinal) (w : Fin (m+1)→AuditOrdinal), (∀ i<n,v i<x) →
+      (∀ j,w j<nextEpsLevel (presents_canon (· ≤ 1) true) x (k+1)) → w 0=x → ∃ f : Fin (m+1)→AuditOrdinal,
+        (∀ j,w j=nextEpsLevel (presents_canon (· ≤ 1) true) x k → f j=nextEpsLevel (presents_canon (· ≤ 1) true) (f 0) k) ∧ ∀ l, LevelMatch x (k+1) n v w f l :=
+  uniform_rigid_step_iff X k
+
+example {x : AuditOrdinal} (X : x∈allEpsLevels (canon (· ≤ 1) true)) (k : ℕ) :
+    GlobalExtensionTest x (nextEpsLevel (presents_canon (· ≤ 1) true) x (k+1)) ↔
+    ∀ (n m l : ℕ) (v : ℕ→AuditOrdinal) (w : Fin (m+1)→AuditOrdinal), (∀ i<n,v i<x) →
+      (∀ j,w j<nextEpsLevel (presents_canon (· ≤ 1) true) x (k+1)) → w 0=x → ∃ f : Fin (m+1)→AuditOrdinal,
+        (∀ j,w j=nextEpsLevel (presents_canon (· ≤ 1) true) x k → f j=nextEpsLevel (presents_canon (· ≤ 1) true) (f 0) k) ∧ LevelMatch x (k+1) n v w f l :=
+  ordinary_rigid_step_iff X k
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last) (o : Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (zero : ∀ i, leading I (tritSym i) (mid 0) (mid 0) = 0) :
+    ∀ r, ¬ I.StrictlyOrients r :=
+  no_strict_of_finite_qpn_regular I hw h00 pair mid last ord o hc finite zero
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last)
+    (same : leading I .t (last 0) (last 0) = leading I .f (last 0) (last 0))
+    (o : Fin 4) (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (ne : (componentMinor I pair .t).mulVecLin ≠ (componentMinor I pair .f).mulVecLin)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0)) :
+    ∃ s : ℝ, ∀ (p q : Sym), IsDigit p → IsDigit q → leading I p (mid 0) (mid 0) = 0 →
+      ∀ (l r : List Bool), 1 ≤ l.count true → 1 ≤ r.count true →
+        let C := fun w =>
+          fullSplitCoefficient I [p] (q :: (binWord w ++ [.rmark])) l r -
+            fullSplitCoefficient I [p] [q,.rmark] l r
+        ∀ w : List Bool, C w = w.foldr (fun b acc => C [b] + s * acc) 0 :=
+  finite_qpn_mixed_affine_tail_fold I hw pair mid last ord same o hc ne finite
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
-  let required := #[
+  let mut required := #[
+    `LogicUnity.CrossRepo.signed_epsilon_placement_of_mem,
+    `LogicUnity.CrossRepo.agreeMatrices_of_sample_move,
+    `LogicUnity.CrossRepo.project_agreement,
+    `LogicUnity.CrossRepo.minimal_card_ceiling,
+    `LogicUnity.CrossRepo.finite_epsilon_move_sharp,
+    `LogicUnity.CrossRepo.closedBelow_intersection,
+    `LogicUnity.CrossRepo.closedBelow_level,
+    `LogicUnity.CrossRepo.finite_reply,
+    `LogicUnity.CrossRepo.level_reply,
+    `LogicUnity.CrossRepo.finite_level_obstruction,
+    `LogicUnity.CrossRepo.diagonal_of_extension,
+    `LogicUnity.CrossRepo.extension_of_cofinal_diagonal,
+    `LogicUnity.CrossRepo.first_source_iff_cofinal_diagonal,
+    `LogicUnity.CrossRepo.bounded_round_fails,
+    `LogicUnity.CrossRepo.full_finite_target_fails,
+    `LogicUnity.CrossRepo.level_barrier,
+    `LogicUnity.CrossRepo.level_barrier_le,
+    `LogicUnity.CrossRepo.anchor_intersection,
+    `LogicUnity.CrossRepo.ordinary_level_iff,
+    `LogicUnity.CrossRepo.uniform_level_iff,
+    `LogicUnity.CrossRepo.uniform_rigid_step_iff,
+    `LogicUnity.CrossRepo.ordinary_rigid_step_iff,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_finite_pair_full_palette_qpn_rx_prebucketed_model,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_finite_qpn_regular,
+    `LogicUnity.Lanes.AstraC4.finite_qpn_mixed_marked_tail_recurrence,
+    `LogicUnity.Lanes.AstraC4.finite_qpn_mixed_affine_tail_fold,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes.validHead,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes.shapeHead,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes.flatten_chunks,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes.valid,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes.shape,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes.covers,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes.positive,
+    `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXPrebucketedPacked.preparedChunks_eq,
     `LogicUnity.CrossRepo.uniform_extension_of_prefix,
     `LogicUnity.CrossRepo.raise_moving_prefix,
     `LogicUnity.CrossRepo.liftEps_mono,
@@ -1064,6 +1183,16 @@ run_cmd do
     `LogicUnity.Lanes.AstraC4.strict_singleton_unequal_has_cover,
     `LogicUnity.Lanes.AstraC4.strict_isolated_unequal_binary_bounds,
     `LogicUnity.Lanes.AstraC4.no_strict_of_isolated_unequal_binary_dominance]
+  -- Register every generated C-R95 check, including the singleton head's
+  -- partition at index 0 and all 336 chunks of the remaining routes.
+  let routes := `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXRoutes
+  let packed := `LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXPrebucketedPacked
+  for i in [:336] do
+    required := required.push (routes.str s!"valid{i}") |>.push (routes.str s!"shape{i}")
+  for i in [:337] do
+    required := required.push (packed.str s!"packed{i}_eq") |>.push (packed.str s!"prepared{i}_eq")
+  for i in [:64] do
+    required := required.push (packed.str s!"bucket{i}")
   for name in required do
     match env.find? name with
     | some (.thmInfo _) =>

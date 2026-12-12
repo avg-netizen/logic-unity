@@ -943,3 +943,18 @@ The dimension-four rank bound controls links in both orientations.
 In [NPQ](tracks/C-collatz/notes/C-R93.md) the incoming column must
 escape a one-dimensional image. In [QPN](tracks/C-collatz/notes/C-R94.md)
 the middle coordinate must detect a line annihilated on the pair.
+
+## X0021 · 2026-12-11
+
+[A-R245](tracks/A-reflection-algebra/notes/A-R245.md) uses the
+Lineages N61 epsilon certificate twice. Including it in the first
+tuple forces a lower bound on the copied boundary. Playing it in the
+second block forces the reverse bound. Together with exact cap
+placement, this allows the ordinary and uniform games to use the
+same two finite levels over different anchors.
+
+[C-R95](tracks/C-collatz/notes/C-R95.md) connects the C-R75 integer
+routes to the C-R90 affine reduction through verified numeric keys.
+[C-R96](tracks/C-collatz/notes/C-R96.md) carries the quotient of the
+two-state component through both markers to a scalar recurrence
+on affine coefficients.
