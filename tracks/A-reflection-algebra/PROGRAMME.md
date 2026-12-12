@@ -1653,3 +1653,11 @@ initial certificates rest on the Lean-checked compiler of
 A-R319, the closure on an unrefereed extension lemma and a
 completion clause that is only sketched. The route handles
 unbounded indices without ω-linedness.
+
+[A-R758–762](notes/A-R762.md), second run of the completion
+lane: p_BO has exactly the raw ranks of the five-row limit
+base, root, (2,3,4,5)/1, (0,1,2,3,5,6)/3. Ranking the pattern
+base, root, two rows (2,3,i,i+1)/1 would rank p_BO. Six-entry
+step-2 rows can be erased under a protection condition. The
+stage formula of A-R742 is proved. The obstruction is now a
+wide call that reads one face of a completed packet.

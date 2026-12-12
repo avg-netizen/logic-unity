@@ -2521,3 +2521,13 @@ above the base. `short_prefix_ranked` settles all but 2 of 112
 two-row and all but 384 of 4,032 three-row patterns. A
 counterexample to `general_i1` compatible with I3 needs limit
 calls with unbounded indices.
+
+**CALIBRATION (p_BO as a five-row limit).**
+[A-R762](tracks/A-reflection-algebra/notes/A-R762.md), `floor_bo`:
+base, root at 3, (2,3,4,5)/1, (0,1,2,3,5,6)/3 has raw rank α exactly
+when p_BO does.
+
+**QUESTION (one root, two pairs).**
+Is base, root at 3, (2,3,4,5)/1, (2,3,5,6)/1 ranked? By
+`bo_necessary` a positive answer ranks p_BO. Replaces the conjecture
+for general k as the first target.
