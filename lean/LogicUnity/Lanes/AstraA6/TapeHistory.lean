@@ -51,7 +51,7 @@ private theorem ArchiveOuterChoice.of_branches {s : EscapeSite d n} {r k : ℕ}
     exact .succ r h.1 (s.pairLinkReturns_word_nonempty (h.2.2 ▸ h.2.1))
       (EscapeSite.outerBranches_stems_pos h)
 
-private theorem stemLeaves_history (g : FossilPacketMode) (u : EscapeSite d n)
+private theorem stemLeaves_history (g : ArchiveFrame) (u : EscapeSite d n)
     (B : EntriesBounded u.pre) (w : List ℕ) {k : ℕ} {t : EscapeSite d n}
     (xs : List ArchiveMark)
     (h : t ∈ ((g.cap (g.archiveTape u xs)).walkPairWord w).olderStemLeaves k) :
@@ -72,7 +72,7 @@ private theorem stemLeaves_history (g : FossilPacketMode) (u : EscapeSite d n)
     obtain ⟨ys,hist,eq⟩ := ih (xs++ms) leaf
     exact ⟨ms++ys,.step k j hist,by simpa only [List.append_assoc] using eq⟩
 
-private theorem bareReach_history (g : FossilPacketMode) (u : EscapeSite d n)
+private theorem bareReach_history (g : ArchiveFrame) (u : EscapeSite d n)
     (B : EntriesBounded u.pre) {a z : EscapeSite d n} {w : List ℕ}
     (R : MixedBareReach a w z) (xs : List ArchiveMark) (eq : a = g.cap (g.archiveTape u xs)) :
     ∃ ys, ArchiveOuterRun w ys ∧ z = g.cap (g.archiveTape u (xs++ys)) := by
@@ -96,7 +96,7 @@ private theorem bareReach_history (g : FossilPacketMode) (u : EscapeSite d n)
 
 /-- Recover the complete marked history at the original caller of a
 bare exit, beginning at its nonempty pair-return word. -/
-theorem bareExit_history (g : FossilPacketMode) (u : EscapeSite d n) (B : EntriesBounded u.pre)
+theorem ArchiveFrame.bareExit_history (g : ArchiveFrame) (u : EscapeSite d n) (B : EntriesBounded u.pre)
     {z : EscapeSite d n} (h : (g.cap u).BareExit z) :
     ∃ (w : List ℕ) (k : ℕ) (ss ts : List ArchiveMark),
       w ≠ [] ∧ 0 < k ∧ ArchiveStemRun w k ss ∧ ArchiveOuterRun w ts ∧
@@ -108,6 +108,13 @@ theorem bareExit_history (g : FossilPacketMode) (u : EscapeSite d n) (B : Entrie
     (EscapeSite.walkPairWord_injective w (eq.symm.trans e))
   exact ⟨w,k,ss,ts,(g.cap u).pairLinkReturns_word_nonempty mem,
     (g.cap u).pairLinkReturns_olderStemCut_pos mem,stems,outer,ze⟩
+
+theorem bareExit_history (g : FossilPacketMode) (u : EscapeSite d n) (B : EntriesBounded u.pre)
+    {z : EscapeSite d n} (h : (g.cap u).BareExit z) :
+    ∃ (w : List ℕ) (k : ℕ) (ss ts : List ArchiveMark),
+      w ≠ [] ∧ 0 < k ∧ ArchiveStemRun w k ss ∧ ArchiveOuterRun w ts ∧
+      z = g.cap (g.archiveTape u (ss++ts)) :=
+  g.frame.bareExit_history u B h
 
 private theorem ArchiveStemRun.first {w : List ℕ} {k : ℕ} {xs : List ArchiveMark}
     (h : ArchiveStemRun w k xs) (pos : 0 < k) :
@@ -185,7 +192,7 @@ theorem ArchiveOuterRun.final_zero {w : List ℕ} {xs : List ArchiveMark}
 /-- The pre-unit tape has an initial nonempty-word stem and a last
 outer mark `[0]`. Every packet between that last outer mark and the
 terminal unit has the empty word and a positive stem count. -/
-theorem bareExit_unit_history (g : FossilPacketMode) (u : EscapeSite d n)
+theorem ArchiveFrame.bareExit_unit_history (g : ArchiveFrame) (u : EscapeSite d n)
     (B : EntriesBounded u.pre) {z : EscapeSite d n} (h : (g.cap u).BareExit z) :
     ∃ (xs : List ArchiveMark),
       (∀ m ∈ xs ++ [⟨[],1⟩], m.Proper) ∧
@@ -193,7 +200,7 @@ theorem bareExit_unit_history (g : FossilPacketMode) (u : EscapeSite d n)
         w ≠ [] ∧ 0 < k ∧ xs = (⟨w,k⟩ :: before) ++ ⟨[0],0⟩ :: after ∧
         (∀ m ∈ after, m.word = [] ∧ 0 < m.stems)) ∧
       z = g.cap (g.archiveTape u (xs ++ [⟨[],1⟩])) := by
-  obtain ⟨w,k,ss,ts,ne,pos,stems,outer,ze⟩ := bareExit_history g u B h
+  obtain ⟨w,k,ss,ts,ne,pos,stems,outer,ze⟩ := ArchiveFrame.bareExit_history g u B h
   obtain ⟨s,ds⟩ := stems.first pos
   obtain ⟨p,a,j,i,dt,run⟩ := outer.final_zero ne
   obtain ⟨t,da⟩ := run.last (archive_copies_pos i)
@@ -209,6 +216,16 @@ theorem bareExit_unit_history (g : FossilPacketMode) (u : EscapeSite d n)
     · exact outer.proper m hm
   · intro m hm
     exact run.marks m (da ▸ List.mem_append_left _ hm)
+
+theorem bareExit_unit_history (g : FossilPacketMode) (u : EscapeSite d n)
+    (B : EntriesBounded u.pre) {z : EscapeSite d n} (h : (g.cap u).BareExit z) :
+    ∃ (xs : List ArchiveMark),
+      (∀ m ∈ xs ++ [⟨[],1⟩], m.Proper) ∧
+      (∃ (w : List ℕ) (k : ℕ) (before after : List ArchiveMark),
+        w ≠ [] ∧ 0 < k ∧ xs = (⟨w,k⟩ :: before) ++ ⟨[0],0⟩ :: after ∧
+        (∀ m ∈ after, m.word = [] ∧ 0 < m.stems)) ∧
+      z = g.cap (g.archiveTape u (xs ++ [⟨[],1⟩])) :=
+  g.frame.bareExit_unit_history u B h
 
 private theorem unit_score_lt_word (w : List ℕ) (k : ℕ) (ne : w ≠ []) :
     archiveStateScore [⟨[],1⟩] ⟨[],0⟩ < (ArchiveMark.mk w k).storedWeight := by

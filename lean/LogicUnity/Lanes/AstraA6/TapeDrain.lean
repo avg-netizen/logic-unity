@@ -9,6 +9,9 @@ open LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode
 
 variable {d n : ℕ}
 
+def ArchiveFrame.cutAt (g : ArchiveFrame) (u : EscapeSite d n) (x : MixedArchiveIndex) : Pat :=
+  ((g.cap (g.archiveTape u x.stored)).walkPairWord x.live.word).olderStemCut x.live.stems
+
 namespace FossilPacketMode
 
 def tapeCut (g : FossilPacketMode) (u : EscapeSite d n) (x : MixedArchiveIndex) : Pat :=
@@ -22,7 +25,7 @@ inductive Fall (d n : ℕ) (p : Pat) : Pat → Prop
       (e : (E p (j+1)).bind (moves l) = some (u.outerPost r))
       (b : u.outerBranches r w k q) : Fall d n p q
 
-private theorem Fall.forward {p q : Pat} (h : Fall d n p q) (lim : Raw.case p = .limit)
+theorem Fall.forward {p q : Pat} (h : Fall d n p q) (lim : Raw.case p = .limit)
     (r : ∃ a, HasRankRaw p a) : ∃ a, HasRankRaw q a := by
   have child {z : Pat} {j l : ℕ} (e : (E p (j+1)).bind (moves l) = some z) :
       ∃ a, HasRankRaw z a := by
@@ -102,7 +105,7 @@ theorem Drain.forward (h : g.Drain I u x side v) (b : EntriesBounded u.pre)
     · exact ((gapThree.ranked_split _).mp (rest.1 _ path)).1
     · exact rest.2 i lt _ path
 
-private theorem fromMoves {p : Pat} (lim : Raw.case p = .limit)
+theorem fromMoves {p : Pat} (lim : Raw.case p = .limit)
     (children : ∀ j, ∃ q l, (E p (j+1)).bind (moves l) = some q ∧ ∃ a, HasRankRaw q a) :
     ∃ a, HasRankRaw p a := by
   classical
@@ -122,13 +125,26 @@ private theorem push_proper {xs : List ArchiveMark} (p : ∀ a ∈ xs, a.Proper)
   · obtain ⟨_,rfl⟩ := List.mem_replicate.mp h
     exact ha
 
-theorem tapeCut_rank_iff_drain (C : CopyInvariant I) (b : EntriesBounded u.pre)
-    (a : I u) (p : ∀ m ∈ x.stored, m.Proper) :
-    (∃ r, HasRankRaw (g.tapeCut u x) r) ↔ ∀ s v, g.Drain I u x s v → LeafRank s v := by
-  refine ⟨fun r _ _ h => h.forward b r,?_⟩
+/-- The mixed-index induction needs only a description of the unmarked
+run. The run may change the underlying caller while preserving a tape.
+P records the obligations still being tested at the current cut. -/
+theorem solve_marked (g : ArchiveFrame)
+    (P : EscapeSite d n → MixedArchiveIndex → Prop)
+    (R : EscapeSite d n → EscapeSite d n → Prop)
+    (C : CopyInvariant I)
+    (push : ∀ {u v x y}, P u x → MixedArchiveIndex.Below y x →
+      Fall d n (g.cutAt u x) (g.cutAt v y) → EntriesBounded v.pre → I v → P v y)
+    (pop : ∀ {u v s z xs y}, P u ⟨xs,⟨[],0⟩⟩ → R (g.archiveTape u xs) s → s.BareExit z →
+      MixedArchiveIndex.Below y ⟨xs,⟨[],0⟩⟩ → Fall d n (z.olderStemCut 0) (g.cutAt v y) →
+      EntriesBounded v.pre → I v → P v y)
+    (finish : ∀ u s, EntriesBounded u.pre → I u → P u ⟨[],⟨[],0⟩⟩ → R u s → anchors.Ranked s)
+    (bare : ∀ u xs, EntriesBounded u.pre → I u → P u ⟨xs,⟨[],0⟩⟩ →
+      (∀ s, R (g.archiveTape u xs) s → EntriesBounded s.pre → g.Tape xs I s → anchors.Ranked s) →
+      ∃ a, HasRankRaw ((g.cap (g.archiveTape u xs)).olderStemCut 0) a)
+    (b : EntriesBounded u.pre) (a : I u) (p : ∀ m ∈ x.stored, m.Proper)
+    (all : P u x) : ∃ r, HasRankRaw (g.cutAt u x) r := by
   induction x using MixedArchiveIndex.below_wf.induction generalizing u with
   | h x ih =>
-    rintro all
     rcases x with ⟨xs,⟨w,k⟩⟩
     change ∀ m ∈ xs, m.Proper at p
     cases k with
@@ -137,26 +153,16 @@ theorem tapeCut_rank_iff_drain (C : CopyInvariant I) (b : EntriesBounded u.pre)
       intro j
       obtain ⟨mv,lt⟩ := g.archiveTape_pushStem u xs b w k j
       refine ⟨_,n,mv,ih _ lt b a (push_proper p (.inr (by simp)) _) ?_⟩
-      exact fun _ _ h => all _ _ (.push lt (.stem j n mv) b a h)
+      exact push all lt (.stem j n mv) b a
     | zero =>
       rcases List.eq_nil_or_concat' w with rfl|⟨w,r,rfl⟩
-      · apply (g.cap_rank_iff_remainders _ (g.archiveTape_bound u xs b)).mpr
-        intro m
-        let N := 2^(m+1)-1
-        have sides (i : ℕ) (le : i ≤ N) (s : EscapeSite d n)
-            (path : g.Peel i (g.pushRun (g.archiveTape u xs) N) s) : g.SideRanks s := by
-          cases g with
-          | anchors => trivial
-          | gapThree => exact all true s (.side rfl ⟨m,i,le,path⟩)
-        refine ⟨?_,fun i hi => sides i hi.le⟩
-        intro s path
-        refine (ranked_split g s).mpr ⟨sides _ le_rfl s path,?_⟩
+      · apply bare u xs b a all
+        intro s path bs copy
         rcases List.eq_nil_or_concat' xs with rfl|⟨xs,⟨w,k⟩,rfl⟩
-        · exact all false s (.finish ⟨m,path⟩)
+        · exact finish u s b a all path
         have proper := p ⟨w,k⟩ (by simp)
         have tail : ∀ a ∈ xs, a.Proper := fun a ha => p a (List.mem_append_left _ ha)
-        obtain ⟨bs,v,bv,av,rfl⟩ := path.lift_base (g.archiveTape_bound _ _ b)
-          (g.frame.tape_copy (xs++[⟨w,k⟩]) C) ⟨u,b,a,rfl⟩
+        obtain ⟨v,bv,av,rfl⟩ := copy
         apply (EscapeSite.anchor_continuation_rank_iff_bareExit _ bs).mpr
         intro z ex
         apply fromMoves (z.olderStemCut_case 0)
@@ -165,7 +171,7 @@ theorem tapeCut_rank_iff_drain (C : CopyInvariant I) (b : EntriesBounded u.pre)
         | succ k =>
           obtain ⟨t,bt,at',mv,lt⟩ := g.archiveTape_popStem v xs w k C bv av ex j
           refine ⟨_,n,mv,ih _ lt bt at' tail ?_⟩
-          exact fun _ _ h => all _ _ (.pop ⟨m,path⟩ ex lt (.stem j n mv) bt at' h)
+          exact pop all path ex lt (.stem j n mv) bt at'
         | zero =>
           have ne : w ≠ [] := proper.resolve_right (by simp)
           obtain ⟨w,r,rfl⟩ := (List.eq_nil_or_concat' w).resolve_left ne
@@ -174,7 +180,7 @@ theorem tapeCut_rank_iff_drain (C : CopyInvariant I) (b : EntriesBounded u.pre)
           intro word k q H
           obtain ⟨rfl,lt⟩ := br word k q H
           apply ih _ lt bt at' tail
-          exact fun _ _ h => all _ _ (.pop ⟨m,path⟩ ex lt (.outer j _ _ r word k mv H) bt at' h)
+          exact pop all path ex lt (.outer j _ _ r word k mv H) bt at'
       · apply fromMoves (EscapeSite.olderStemCut_case _ _)
         intro j
         obtain ⟨mv,br⟩ := g.archiveTape_pushOuter u xs b w r j
@@ -182,7 +188,31 @@ theorem tapeCut_rank_iff_drain (C : CopyInvariant I) (b : EntriesBounded u.pre)
         intro word k q H
         obtain ⟨rfl,lt⟩ := br word k q H
         apply ih _ lt b a (push_proper p (.inl (by simp)) _)
-        exact fun _ _ h => all _ _ (.push lt (.outer j _ _ r word k mv H) b a h)
+        exact push all lt (.outer j _ _ r word k mv H) b a
+
+theorem tapeCut_rank_iff_drain (C : CopyInvariant I) (b : EntriesBounded u.pre)
+    (a : I u) (p : ∀ m ∈ x.stored, m.Proper) :
+    (∃ r, HasRankRaw (g.tapeCut u x) r) ↔ ∀ s v, g.Drain I u x s v → LeafRank s v := by
+  refine ⟨fun r _ _ h => h.forward b r,?_⟩
+  intro all
+  refine solve_marked g.frame (fun u x => ∀ s v, g.Drain I u x s v → LeafRank s v)
+    g.Full C (fun h lt e bv av _ _ tail => h _ _ (.push lt e bv av tail))
+    (fun h path ex lt e bv av _ _ tail => h _ _ (.pop path ex lt e bv av tail))
+    (fun _ _ _ _ h path => h _ _ (.finish path)) ?_ b a p all
+  intro u xs b a h full
+  apply (g.cap_rank_iff_remainders _ (g.archiveTape_bound u xs b)).mpr
+  intro m
+  let N := 2^(m+1)-1
+  have sides (i : ℕ) (le : i ≤ N) (s : EscapeSite d n)
+      (path : g.Peel i (g.pushRun (g.archiveTape u xs) N) s) : g.SideRanks s := by
+    cases g with
+    | anchors => trivial
+    | gapThree => exact h true s (.side rfl ⟨m,i,le,path⟩)
+  refine ⟨?_,fun i hi => sides i hi.le⟩
+  intro s path
+  obtain ⟨bs,copy⟩ := path.lift_base (g.archiveTape_bound _ _ b)
+    (g.frame.tape_copy xs C) ⟨u,b,a,rfl⟩
+  exact (ranked_split g s).mpr ⟨sides _ le_rfl s path, full s ⟨m,path⟩ bs copy⟩
 
 end FossilPacketMode
 end LogicUnity.Lanes.AstraA6

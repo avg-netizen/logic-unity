@@ -2,7 +2,7 @@
 
 ## Transfer profile
 
-For A-R212 through A-R256 and C-R84 through C-R96, prepare the optional overlay from a
+For A-R212 through A-R260 and C-R84 through C-R96, prepare the optional overlay from a
 Lineages checkout containing commit `0b62da0e`. Run from the Unity root.
 
 ```sh
@@ -11,7 +11,7 @@ python3 lean/verification/check_formalization.py --transfer --plan
 python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json
 ```
 
-Add `--cache` on a cold mathlib cache. The profile verifies the 196 pinned
+Add `--cache` on a cold mathlib cache. The profile verifies the 208 pinned
 files before resolving any expanded Lineages imports. Its targets are
 the explicit Unity imports of [the transfer audit](transfer/AxiomAudit.lean),
 including the previous triple-omega lower band. Lake validates cached
@@ -20,8 +20,8 @@ module needs building. The audit checks example types at the interfaces,
 requires the listed theorem declarations and collects axioms transitively
 for every imported theorem in the LogicUnity namespace.
 
-The [receipt](results/transfer.json) covers the 1,522 local modules in
-this closure and 16,411 Unity theorems. X0015 includes the mixed-row
+The [receipt](results/transfer.json) covers the 1,548 local modules in
+this closure and 16,612 Unity theorems. X0015 includes the mixed-row
 step and finite sample, all-level IV-6 closure, the initial segment
 of the signed core, and the exact cap at the first additive pair.
 X0016 adds the exact one-row core, bounded II-6 witnesses, mixed-depth
@@ -81,6 +81,14 @@ overlays need another run of the preparation command above. The
 typed checks include the regenerated score, tape and BO equivalences,
 exact four-row cost, well-foundedness, both projected row operations,
 action stability, executable lookup and the rotated counterexample.
+
+X0025 (A-R257 through A-R260) adds fourteen Unity modules and
+requires 130 additional public theorem names. Refresh the overlay
+for twelve more files at the same pin, through III25 DyadicLD and
+N32 Compare. Typed examples check marked packet history and cost,
+the BO leaf equivalence, the canonical factors at every precision,
+strictness and LD completeness, critical recognition, the III25
+supplier and the limits on decreasing labels for BO and long partners.
 
 The profile checks the listed imports and
 their dependencies. It does not rebuild the entire historical repository.

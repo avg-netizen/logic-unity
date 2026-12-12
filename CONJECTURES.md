@@ -2350,3 +2350,21 @@ A-R253 operation question. Both row operations preserve the residue
 partition at every precision in a critical cycle. The separate
 action projection is equivalent to stability at live heights.
 The rotated 16-row example disproves unconditional stability.
+
+### X0025 · I-1 · LU-A-Q1 and LU-A-D1
+
+[A-R257](tracks/A-reflection-algebra/notes/A-R257.md) answers the
+X0024 packet question. All old leaves have a final one-stem packet
+and arbitrary marked packets admit direct or single-switch descent.
+Can a measure on successive external owners decrease across an entire
+release and fresh call? [A-R260](tracks/A-reflection-algebra/notes/A-R260.md)
+excludes any labeling below S·ω⁴ that decreases to all qualifying
+descendants of sufficiently late cofinal branches of a ranked BO.
+
+[A-R258](tracks/A-reflection-algebra/notes/A-R258.md) and
+[A-R259](tracks/A-reflection-algebra/notes/A-R259.md) reduce strict
+action on the generated rows and dyadic completeness for LD to the
+same open first-row period question. Even a positive answer leaves
+the critical index order at ω+1. Can a finite nonlocal pattern with
+an explicit E and M interpretation reach the first long partner
+using more than this single index?

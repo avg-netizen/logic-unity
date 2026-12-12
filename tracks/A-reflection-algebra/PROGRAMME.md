@@ -585,3 +585,19 @@ switch to pure.
 Lineages III25 table laws. The next comparison should identify
 which operations of the raw and reflection presentations can be
 represented by these factors. The first long partner remains open.
+
+### X0025 · From the tower to raw branching
+
+[A-R257](notes/A-R257.md) consumes mixed packets.
+[A-R258](notes/A-R258.md) supplies the full canonical tower.
+[A-R259](notes/A-R259.md) discharges the Lineages freeness supplier.
+[A-R260](notes/A-R260.md) rules out controlling the necessary cofinal
+limits of BO and long partners with one coherent critical index.
+
+For X0026 prioritize a small nonlocal finite pattern for Big Veblen
+L(1), with raw rank and an E and M comparison to LongPartner R 0.
+If a proposed constructor fails, isolate the exact structural
+restriction or construct an extension with a verified comparison.
+For BO compare ancestor data before and after a complete owner
+release and reset. The local span decrease alone stops at packet
+leaves. Tie further critical action work to the operation comparison.

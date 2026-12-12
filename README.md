@@ -2,6 +2,21 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Canonical critical actions, freeness and raw limits · 2026-12-11
+
+[The canonical dyadic tower](tracks/A-reflection-algebra/notes/A-R258.md)
+exists at every finite precision. [Dyadic agreement characterizes
+left distributivity](tracks/A-reflection-algebra/notes/A-R259.md)
+exactly when the first-row periods are unbounded. This proves the
+Lineages III25 freeness implication and yields arbitrarily late
+period plateaus. Unboundedness remains open.
+
+[BO now reduces to anchors without any complete marked or blank
+packet](tracks/A-reflection-algebra/notes/A-R257.md). The outer
+reset remains open. [A restriction on decreasing labels](tracks/A-reflection-algebra/notes/A-R260.md)
+shows why one coherent critical index cannot control all sufficiently
+late branches at the cofinal limits required by BO or Big Veblen.
+
 ## I-1 · Four-row descent and critical action quotients · 2026-12-11
 
 [Fresh archives can exceed the previous score](tracks/A-reflection-algebra/notes/A-R254.md).

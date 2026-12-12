@@ -9,6 +9,19 @@ class TransferGateTests(unittest.TestCase):
         roots = gate.transfer_targets()
         self.assertEqual(len(roots), len(set(roots)))
         self.assertTrue({
+            "LogicUnity.CrossRepo.SeedLiteral",
+            "LogicUnity.CrossRepo.SeedHeight",
+            "LogicUnity.CrossRepo.SeedOrder",
+            "LogicUnity.CrossRepo.SeedTowerMaps",
+            "LogicUnity.CrossRepo.SeedLimit",
+            "LogicUnity.CrossRepo.SeedTotal",
+            "LogicUnity.CrossRepo.SeedFree",
+            "LogicUnity.CrossRepo.SeedRecognition",
+            "LogicUnity.Lanes.AstraA6.BlankRun",
+            "LogicUnity.Lanes.AstraA6.MarkedLeaf",
+            "LogicUnity.Lanes.AstraA6.FourDrain",
+            "LogicUnity.Lanes.AstraA6.MarkedPop",
+            "LogicUnity.Lanes.AstraA6.MarkedDescent",
             "LogicUnity.CrossRepo.SeedQuotient",
             "LogicUnity.CrossRepo.SeedFactor",
             "LogicUnity.Lanes.AstraA6.TapeHistory",
@@ -37,6 +50,7 @@ class TransferGateTests(unittest.TestCase):
             "LogicUnity.Lanes.AstraA6.FourDescent",
             "LogicUnity.Lanes.AstraA6.FourBoundary",
             "LogicUnity.CrossRepo.BranchRank",
+            "LogicUnity.CrossRepo.BranchControl",
             "LogicUnity.CrossRepo.BranchThreshold",
             "LogicUnity.CrossRepo.SeedSplit",
             "LogicUnity.CrossRepo.SeedColor",
@@ -147,6 +161,14 @@ class TransferGateTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Unconfigured external import"):
             gate.import_plan([dep])
         gate.import_plan([dep], transfer=True)
+
+    def test_freeness_imports(self):
+        for dep in ("Proofs.N32.Compare", "Proofs.III25.DyadicLD"):
+            with self.subTest(dep=dep):
+                self.assertIn(dep, gate.overlay_modules())
+                with self.assertRaisesRegex(RuntimeError, "Unconfigured external import"):
+                    gate.import_plan([dep])
+                gate.import_plan([dep], transfer=True)
 
     def test_import_boundary(self):
         self.assertIn("Proofs.N61.CoreExtraction", gate.overlay_modules())

@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.BranchControl
 import LogicUnity.CrossRepo.BranchRank
 import LogicUnity.CrossRepo.LongPartner
 import LogicUnity.CrossRepo.HowardThreshold
@@ -120,5 +121,33 @@ theorem bo_branch_fans (hr : HasRankRaw Named.bo α) :
   ⟨branchFrontier_of_rank hr bo_cut.1 (bo_rank_lower_smallVeblen_omega4 hr),
     fun _ bl=>branchBudget_obstruction hr
       ((cut_below bo_cut.1 bo_cut.2 bl).le.trans (bo_rank_lower_smallVeblen_omega4 hr))⟩
+
+/-- Reaching a long partner is exactly failure of all smaller tail labels.
+In particular, even the whole inverse system of one critical index cannot
+supply a decreasing label on those sites. -/
+theorem long_partner_control (hR : presents (· ≤ 1) true R) (k : ℕ)
+    (hr : HasRankRaw p α) :
+    ((∃ a≤α, ∃ b, LongPartner R k a b) ↔
+      ¬ ∃ c : Pat → O, (∀ t, c t < longMinimum (k+1)) ∧ FanDrop S p c) ∧
+    ((∃ a≤α, ∃ b, LongPartner R k a b) →
+      ∀ c : Pat → Seed.Literal.IndexLimit, ¬ FanDrop S p c) := by
+  have e := ((longPartner_iff hR k).mp (longMinimum_least hR k).1).1
+  have hl := epsilon_is_limit e
+  have fix := fixed_cut e (longMinimum_bounds k).1
+  have eq := (long_partner_branching hR k hr).1.trans (branchFrontier_iff hr hl)
+  rw [eq, fanDrop_iff hr hl fix, not_lt]
+  exact ⟨Iff.rfl,no_criticalIndex_drop hr hl fix (omega_lt_of_epsilon e)⟩
+
+/-- This tests any labeling of the branching recursion, including labels
+computed solely from the active suffix. BO rank existence is a hypothesis. -/
+theorem bo_no_fan_drop (hr : HasRankRaw Named.bo α) :
+    (¬ ∃ c : Pat → O, (∀ t, c t < S * ω ^ (4:O)) ∧ FanDrop S Named.bo c) ∧
+    ∀ c : Pat → Seed.Literal.IndexLimit, ¬ FanDrop S Named.bo c := by
+  have ge := bo_rank_lower_smallVeblen_omega4 hr
+  have e : (ω:O)^S=S := by rw [S,←towerMinimum_one]; exact (towerMinimum_least 1).1.1
+  have big : ω < S * ω ^ (4:O) :=
+    (omega_lt_of_epsilon e).trans_le (le_self_add.trans_eq bo_cut.2)
+  rw [fanDrop_iff hr bo_cut.1 bo_cut.2]
+  exact ⟨ge.not_gt,no_criticalIndex_drop hr bo_cut.1 bo_cut.2 big ge⟩
 
 end LogicUnity.CrossRepo

@@ -1023,3 +1023,21 @@ The identification with reflection and RawBLP remains open.
 bare exits to the mixed archive induction and the older-owner copy
 invariant. They turn the normalized four-row release into a new
 decreasing step for BO.
+
+### X0025 · I-1 and III25 · Transfer in both directions
+
+[A-R258](tracks/A-reflection-algebra/notes/A-R258.md) builds the
+canonical critical tower from Lineages III25. Combining it with
+N32 word comparison in [A-R259](tracks/A-reflection-algebra/notes/A-R259.md)
+proves the exact III25 `DJFreenessSupplier` in Unity.
+`late_plateaus` and `ratio_search` instantiate the existing Lineages
+implications with no freeness premise left. The stronger separation
+of all LD-inequivalent terms on a progression assumes unbounded
+first-row periods. The Lineages checkout is unchanged.
+
+[A-R260](tracks/A-reflection-algebra/notes/A-R260.md) compares the
+limit indices to literal raw branching and the reflection long partner.
+A decreasing label at each cofinal limit, allowing finite initial
+exceptions, cannot use just one coherent index at those thresholds.
+This leaves open an E and M interpretation and the possibility of
+comparing only full owner resets after [A-R257](tracks/A-reflection-algebra/notes/A-R257.md).

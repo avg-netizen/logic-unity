@@ -2245,3 +2245,32 @@ matched. All nine Lake dependencies matched their pinned revisions
 and contents apart from file modes.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed 90 tests, including the new III25 import boundary check.
+
+### 2026-12-11 · X0025-219b38bd · I-1 and III25
+
+[A-R257](tracks/A-reflection-algebra/notes/A-R257.md) recovers the
+mixed history of every old terminal anchor and removes arbitrary
+marked four-row packets. The direct span cost includes the full
+word width and stem count. Ranking the new terminal anchors remains open.
+
+[A-R258](tracks/A-reflection-algebra/notes/A-R258.md) builds the
+canonical critical actions for every n and their inverse limit.
+[A-R259](tracks/A-reflection-algebra/notes/A-R259.md) proves the
+equivalence of dyadic completeness for LD with unbounded first-row
+periods. This supplies III25 DJFreenessSupplier, late plateaus and
+ratio search termination. The overlay grew by twelve pinned files
+through III25 DyadicLD and N32 Compare at Lineages 0b62da0e.
+
+[A-R260](tracks/A-reflection-algebra/notes/A-R260.md) characterizes
+when cofinal raw limits admit eventually decreasing ordinal labels.
+One coherent critical index cannot meet the test for any ranked BO
+or a ranked witness to a long partner.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,548 modules and 16,612 audited theorems with only
+propext, Classical.choice and Quot.sound. All 1,556 hashes matched.
+The nine Lake checkouts match their pinned revisions and contents
+apart from file modes. The two existing unused-variable warnings
+in the audit remain.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed 91 tests and two subtests.

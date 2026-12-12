@@ -87,6 +87,7 @@ import LogicUnity.Lanes.AstraC4.FinitePairFullPaletteQPNRXPrebucketedCertificate
 import LogicUnity.Lanes.AstraC4.QPNRegularClosed
 import LogicUnity.Lanes.AstraC4.QPNTZero
 import LogicUnity.CrossRepo.BranchRank
+import LogicUnity.CrossRepo.BranchControl
 import LogicUnity.CrossRepo.BranchThreshold
 import LogicUnity.CrossRepo.SeedSplit
 import LogicUnity.CrossRepo.SeedColor
@@ -126,6 +127,19 @@ import LogicUnity.Lanes.AstraA6.BORelease
 import LogicUnity.Lanes.AstraA6.FourResidue
 import LogicUnity.Lanes.AstraA6.BackedPop
 import LogicUnity.Lanes.AstraA6.BOBackDescent
+import LogicUnity.CrossRepo.SeedLiteral
+import LogicUnity.CrossRepo.SeedHeight
+import LogicUnity.CrossRepo.SeedOrder
+import LogicUnity.CrossRepo.SeedTowerMaps
+import LogicUnity.CrossRepo.SeedLimit
+import LogicUnity.CrossRepo.SeedTotal
+import LogicUnity.CrossRepo.SeedFree
+import LogicUnity.CrossRepo.SeedRecognition
+import LogicUnity.Lanes.AstraA6.BlankRun
+import LogicUnity.Lanes.AstraA6.MarkedLeaf
+import LogicUnity.Lanes.AstraA6.FourDrain
+import LogicUnity.Lanes.AstraA6.MarkedPop
+import LogicUnity.Lanes.AstraA6.MarkedDescent
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -843,6 +857,16 @@ example {α : AuditOrdinal} (hr : HasRankRaw Named.bo α) :
         ∀ n N : ℕ, ∃ m ≥ N, ¬ BranchRun smallVeblenOrdinal (q m) β n :=
   bo_branch_fans hr
 
+example {p : Pat} {α : AuditOrdinal} (hR : presents (· ≤ 1) true R) (k : ℕ)
+    (hr : HasRankRaw p α) (hit : ∃ a≤α, ∃ b, LongPartner R k a b)
+    (c : Pat → Seed.Literal.IndexLimit) : ¬ FanDrop smallVeblenOrdinal p c :=
+  (long_partner_control hR k hr).2 hit c
+
+example {α : AuditOrdinal} (hr : HasRankRaw Named.bo α) :
+    ¬ ∃ c : Pat → AuditOrdinal, (∀ t, c t < smallVeblenOrdinal * ω ^ (4:AuditOrdinal)) ∧
+      FanDrop smallVeblenOrdinal Named.bo c :=
+  (bo_no_fan_drop hr).1
+
 open Seed in
 example (n : ℕ) (P Q : Table n) (a b : ℕ) :
     compose n P Q (observe (n+1) a b) = true ↔
@@ -1035,12 +1059,197 @@ example {A X : Type} {T : CriticalAction A X} {n k : ℕ}
       ∀ a x, f (C.project k a) (C.cut k x) = C.cut k (T.act a x) :=
   C.stable_iff hk
 
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example :
+    (∃ a, HasRankRaw Named.bo a) ↔
+      ∀ {d n : ℕ} (y : Bool × EscapeSite d n), PacketLeaf y → anchors.Ranked y.2 :=
+  bo_rank_iff_packet_leaves
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} {y : Bool × EscapeSite d n} (h : BackLeaf y) :
+    ∃ (s u : EscapeSite d n) (w : List ℕ) (k : ℕ) (ss ts : List ArchiveMark),
+      EntriesBounded s.pre ∧ EntriesBounded u.pre ∧ s.Kept u ∧
+      w ≠ [] ∧ 0 < k ∧ ArchiveStemRun w k ss ∧ ArchiveOuterRun w ts ∧
+      (s.fourCap y.1).BareExit (((fourFrame y.1).archiveTape s (ss++ts)).fourCap y.1) ∧
+      y.2 = (fourFrame y.1).archiveTape u (ss++ts) :=
+  BackLeaf.history h
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} {five : Bool} {s t : EscapeSite d n} (e : PacketEnd five s false t) :
+    EntriesBounded t.pre ∧ ∃ (u : EscapeSite d n) (m : ArchiveMark),
+      EntriesBounded u.pre ∧ s = (fourFrame five).archivePacket u m ∧ u.Kept t ∧
+      t.v-t.h + (4+pairWordWidth m.word+m.stems) = s.v-s.h :=
+  PacketEnd.direct e
+
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.OpusA6 BlockAmplification FossilPacketMode EscapeSite in
+example {d n : ℕ} : WellFounded (@PacketStep d n) := packetStep_wf
+
+open Seed.Literal in
+example {n : ℕ} (a : Fin (2^n)) {j : ℕ} (hj : j ≤ n) :
+    ∃ i ≤ j, ∀ b, j ≤ (Seed.Literal.height (app a b)).val ↔ i ≤ (Seed.Literal.height b).val :=
+  height_app_threshold a hj
+
+open Seed.Literal in
+example {k n : ℕ} (hk : k ≤ n) :
+    (criticalCycle n).factor hk ((criticalCycle n).stable_of_injective Fin.val_injective k) =
+      criticalAction k :=
+  factor_eq hk _
+
+open Seed.Literal in
+example :
+    (∀ a, Generated a → StrictMono (limitAction.act a)) ↔ Proofs.III25.SourceUnbounded :=
+  generated_strict_iff
+
+open Seed.Literal OriginalProblems.FiniteSyntax in
+example :
+    (∀ a b : OriginalProblems.FiniteSyntax.Word, (∀ n, wordLabel a n = wordLabel b n) ↔ LD a b) ↔
+    Proofs.III25.SourceUnbounded :=
+  dyadic_complete_iff
+
+open Seed.Literal OriginalProblems.FiniteSyntax in
+example (hu : Proofs.III25.SourceUnbounded) (a b : OriginalProblems.FiniteSyntax.Word) :
+    LD a b ↔ ∀ i, limitAction.crit (evalWord (advanceWord a i)) =
+      limitAction.crit (evalWord (advanceWord b i)) :=
+  critical_complete hu a b
+
+open Seed.Literal OriginalProblems.FiniteSyntax in
+example (hu : Proofs.III25.SourceUnbounded) (a b : Proofs.III25.Word)
+    (ne : ¬ LD (ofTableWord a) (ofTableWord b)) :
+    ∃ e, ∀ N, 0 < N → 2^e ∣ N → a.table N ≠ b.table N :=
+  separate_progression hu a b ne
+
+open Seed.Literal OriginalProblems.FiniteSyntax in
+example : Proofs.III25.DJFreenessSupplier := dj_supplier
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let mut required := #[
+    `LogicUnity.CrossRepo.Seed.Literal.label_pos,
+    `LogicUnity.CrossRepo.Seed.Literal.label_le,
+    `LogicUnity.CrossRepo.Seed.Literal.label_mod,
+    `LogicUnity.CrossRepo.Seed.Literal.label_dvd,
+    `LogicUnity.CrossRepo.Seed.Literal.row_label,
+    `LogicUnity.CrossRepo.Seed.Literal.label_row,
+    `LogicUnity.CrossRepo.Seed.Literal.label_app,
+    `LogicUnity.CrossRepo.Seed.Literal.ld,
+    `LogicUnity.CrossRepo.Seed.Literal.successor,
+    `LogicUnity.CrossRepo.Seed.Literal.next,
+    `LogicUnity.CrossRepo.Seed.Literal.pred_gen,
+    `LogicUnity.CrossRepo.Seed.Literal.exchange,
+    `LogicUnity.CrossRepo.Seed.Literal.gen_induction,
+    `LogicUnity.CrossRepo.Seed.Literal.composition,
+    `LogicUnity.CrossRepo.Seed.Literal.height_iff_dvd,
+    `LogicUnity.CrossRepo.Seed.Literal.height_row,
+    `LogicUnity.CrossRepo.Seed.Literal.height_rep,
+    `LogicUnity.CrossRepo.Seed.Literal.height_app_threshold,
+    `LogicUnity.CrossRepo.Seed.Literal.height_app_congr,
+    `LogicUnity.CrossRepo.Seed.Literal.inflationary,
+    `LogicUnity.CrossRepo.Seed.Literal.monotone,
+    `LogicUnity.CrossRepo.Seed.Literal.act_iff_period,
+    `LogicUnity.CrossRepo.Seed.Literal.period_step,
+    `LogicUnity.CrossRepo.Seed.Literal.order,
+    `LogicUnity.CrossRepo.Seed.Literal.first_moved,
+    `LogicUnity.CrossRepo.Seed.Literal.fixed_iff,
+    `LogicUnity.CrossRepo.Seed.Literal.project_self,
+    `LogicUnity.CrossRepo.Seed.Literal.project_row,
+    `LogicUnity.CrossRepo.Seed.Literal.project_gen,
+    `LogicUnity.CrossRepo.Seed.Literal.project_project,
+    `LogicUnity.CrossRepo.Seed.Literal.truncate_self,
+    `LogicUnity.CrossRepo.Seed.Literal.truncate_truncate,
+    `LogicUnity.CrossRepo.Seed.Literal.project_app,
+    `LogicUnity.CrossRepo.Seed.Literal.project_comp,
+    `LogicUnity.CrossRepo.Seed.Literal.truncate_height,
+    `LogicUnity.CrossRepo.Seed.Literal.project_rep,
+    `LogicUnity.CrossRepo.Seed.Literal.truncate_act,
+    `LogicUnity.CrossRepo.Seed.Literal.cycle_project_eq,
+    `LogicUnity.CrossRepo.Seed.Literal.factor_eq,
+    `LogicUnity.CrossRepo.Seed.Literal.RowLimit.ext,
+    `LogicUnity.CrossRepo.Seed.Literal.RowLimit.project_level,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.ext,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.truncate_level,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.eq_top_iff,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.finite_ne_top,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.eq_finite_of_lt,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.classify,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.finite_le_finite,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.finite_lt_finite,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.le_top,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.total,
+    `LogicUnity.CrossRepo.Seed.Literal.IndexLimit.lt_at,
+    `LogicUnity.CrossRepo.Seed.Literal.limit_act_level,
+    `LogicUnity.CrossRepo.Seed.Literal.limit_inflationary,
+    `LogicUnity.CrossRepo.Seed.Literal.limit_monotone,
+    `LogicUnity.CrossRepo.Seed.Literal.limit_order,
+    `LogicUnity.CrossRepo.Seed.Literal.limit_fixed_iff,
+    `LogicUnity.CrossRepo.Seed.Literal.Total.app,
+    `LogicUnity.CrossRepo.Seed.Literal.Total.comp,
+    `LogicUnity.CrossRepo.Seed.Literal.Total.strict,
+    `LogicUnity.CrossRepo.Seed.Literal.period_at_one,
+    `LogicUnity.CrossRepo.Seed.Literal.generator_overflow,
+    `LogicUnity.CrossRepo.Seed.Literal.generator_total_iff,
+    `LogicUnity.CrossRepo.Seed.Literal.generated_strict_iff,
+    `LogicUnity.CrossRepo.Seed.Literal.eval_ld,
+    `LogicUnity.CrossRepo.Seed.Literal.eval_total,
+    `LogicUnity.CrossRepo.Seed.Literal.eval_live,
+    `LogicUnity.CrossRepo.Seed.Literal.eventually_live,
+    `LogicUnity.CrossRepo.Seed.Literal.label_op,
+    `LogicUnity.CrossRepo.Seed.Literal.lsub_strict,
+    `LogicUnity.CrossRepo.Seed.Literal.below_strict,
+    `LogicUnity.CrossRepo.Seed.Literal.dyadic_complete,
+    `LogicUnity.CrossRepo.Seed.Literal.label_table,
+    `LogicUnity.CrossRepo.Seed.Literal.rightLength_ld,
+    `LogicUnity.CrossRepo.Seed.Literal.rightLength_table,
+    `LogicUnity.CrossRepo.Seed.Literal.dj_supplier,
+    `LogicUnity.CrossRepo.Seed.Literal.dyadic_complete_iff,
+    `LogicUnity.CrossRepo.Seed.Literal.advance_level,
+    `LogicUnity.CrossRepo.Seed.Literal.critical_test,
+    `LogicUnity.CrossRepo.Seed.Literal.critical_complete,
+    `LogicUnity.CrossRepo.Seed.Literal.below_iff_eventual,
+    `LogicUnity.CrossRepo.Seed.Literal.separate_progression,
+    `LogicUnity.CrossRepo.Seed.Literal.late_plateaus,
+    `LogicUnity.CrossRepo.Seed.Literal.ratio_search,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BlankRun.leaf,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BlankRun.carries,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.blank_iff,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourCap_pre_inj,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.backed_inj,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.unit_not_backed,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Kept.trans,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.ExitCopy.transport,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.ExitCopy.unit_history,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.ExitCopy.unit,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackHistory.transport,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Release.history,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.Stage.history,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackHistory.pop,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackStep.history,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackLeaf.exitCopy,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackLeaf.unit,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.BackLeaf.history,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourDrain.leaf,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.FourDrain.forward,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.fourDrain_iff,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.MarkReturn.leaf,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.marked_iff_return,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.packet_iff_end,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketEnd.gap,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketEnd.direct,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketEnd.source,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.packetStep_iff,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketStep.cost,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketStep.decreases,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.packetStep_wf,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.rank_iff_packet_leaves,
+    `LogicUnity.Lanes.AstraA6.EscapeSite.PacketLeaf.last,
+    `LogicUnity.Lanes.AstraA6.bo_rank_iff_packet_leaves,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.bareExit_history,
+    `LogicUnity.Lanes.AstraA6.ArchiveFrame.bareExit_unit_history,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.solve_marked,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.Fall.forward,
+    `LogicUnity.Lanes.AstraA6.FossilPacketMode.fromMoves,
     `LogicUnity.CrossRepo.Seed.CriticalCycle.project_row,
     `LogicUnity.CrossRepo.Seed.CriticalCycle.project_lift,
     `LogicUnity.CrossRepo.Seed.CriticalCycle.project_surjective,
@@ -1281,6 +1490,13 @@ run_cmd do
     `LogicUnity.CrossRepo.long_partner_branching,
     `LogicUnity.CrossRepo.howard_branching,
     `LogicUnity.CrossRepo.bo_no_small_budget,
+    `LogicUnity.CrossRepo.BranchReach.append,
+    `LogicUnity.CrossRepo.FanDrop.bound,
+    `LogicUnity.CrossRepo.fanDrop_iff,
+    `LogicUnity.CrossRepo.criticalIndex_labels,
+    `LogicUnity.CrossRepo.no_criticalIndex_drop,
+    `LogicUnity.CrossRepo.long_partner_control,
+    `LogicUnity.CrossRepo.bo_no_fan_drop,
     `LogicUnity.CrossRepo.bo_branch_fans,
     `LogicUnity.CrossRepo.Seed.Same.symm,
     `LogicUnity.CrossRepo.Seed.Same.flip,

@@ -9,6 +9,12 @@
       "sha256": "793048e846c64d8db845944dac02bad63afc23e9ce012301c2c152f4bdc7b3fa"
     },
     {
+      "path": "lean/OriginalProblems/FiniteSyntax.lean",
+      "blob": "5a1859416eaa087bed0e3c2852b15d21e2e1c684",
+      "bytes": 4651,
+      "sha256": "46e0e02833324ed10e66800a1efe75c7470a5ea1b3c929574960b42bd973124f"
+    },
+    {
       "path": "lean/OriginalProblems/Patterns.lean",
       "blob": "1845963f6f229ed37aca4763ff2dabfe2b7c688d",
       "bytes": 7085,
@@ -363,16 +369,46 @@
       "sha256": "e2096654c0e700a0145000076bc5f3c8aed06014b330dc14f3d3671168d145c4"
     },
     {
+      "path": "lean/Proofs/III25/CapacityAt64.lean",
+      "blob": "e1c60ccf31ef44a9b4dc0e6139e353ad05a92bbc",
+      "bytes": 5039,
+      "sha256": "67f32da7146d56ee0e97869fa775409cc4f20356cddf052429f519ceea9e6ae2"
+    },
+    {
+      "path": "lean/Proofs/III25/DyadicLD.lean",
+      "blob": "6eca5d15f1832797810db79c1bbb690ab972f3a1",
+      "bytes": 2517,
+      "sha256": "f1a9cc9cbedf7103929d55947012089d6709fa6240f442641f6506a97a9066f1"
+    },
+    {
       "path": "lean/Proofs/III25/DyadicProjection.lean",
       "blob": "b10c9944f83502dd406243c74a515e43f8310a36",
       "bytes": 10026,
       "sha256": "668792eb44b19313749797985a5b23e75df17590512d38a41562a79de19e0671"
     },
     {
+      "path": "lean/Proofs/III25/DyadicRecurrence.lean",
+      "blob": "48f764d3fc8adaf141a80c3b3bb7a31a3dbca1eb",
+      "bytes": 5030,
+      "sha256": "c5236e56ba210c52b744ae6181ed3e196c7b810791a639015205ec2c9deb1988"
+    },
+    {
+      "path": "lean/Proofs/III25/DyadicSparsity.lean",
+      "blob": "58dddd8dcedd25152a9300c2ba39ba3d12672a06",
+      "bytes": 13879,
+      "sha256": "d0eb8f538064c9e0d3682be1b500966e4aff1eef8771eb6097d9c35eda86f481"
+    },
+    {
       "path": "lean/Proofs/III25/FirstHits.lean",
       "blob": "9f2844569866ed8ffc4c70e5d2744ac2d49b76da",
       "bytes": 5581,
       "sha256": "3eca84c39b16870df7aab9df721e6cdaad8c53a31483a4b26411b3424a6b6623"
+    },
+    {
+      "path": "lean/Proofs/III25/FixedRowEscape.lean",
+      "blob": "91032ae3a04bab76970a3bb98f8f2b672b450103",
+      "bytes": 10053,
+      "sha256": "0df268976cf24a2175738f12102537c2246ed76851a67fbdf8e473f56deaa003"
     },
     {
       "path": "lean/Proofs/III25/LiteralCertificates.lean",
@@ -393,16 +429,40 @@
       "sha256": "dea6ab9dacd63fd266299e7af372703fdec14a425268a7d875fb6ed31785eebf"
     },
     {
+      "path": "lean/Proofs/III25/PeriodCapacity.lean",
+      "blob": "6b84acd8f95aa76c8afc942f7bcc2939426c5812",
+      "bytes": 8889,
+      "sha256": "45e6287338840112cd5492c3d7061d45b056325c92745363fc93ebd3c43d744a"
+    },
+    {
       "path": "lean/Proofs/III25/PeriodReplay.lean",
       "blob": "146ba7fe6079a37566387119646160e16e6dbe8f",
       "bytes": 3170,
       "sha256": "550a60c67bb74ea50d77d5efb5efbe291f8ef18fabaab342e9e1ca937d7d43de"
     },
     {
+      "path": "lean/Proofs/III25/PrefixChecker.lean",
+      "blob": "62640f0927f8d89c34875dc64fa03d163133d4d6",
+      "bytes": 5549,
+      "sha256": "dbaffe9aa1648f03fda84e537256fba4e4918f8a1ad4feef97c8c408039ea526"
+    },
+    {
       "path": "lean/Proofs/III25/ResidueQuotients.lean",
       "blob": "5d382c848a1e7ab73aecc760e05a1a8dfb9b63c0",
       "bytes": 6510,
       "sha256": "6297107788289801a6592c874a486cb93734d8a100658b1e34e9d15a37a49754"
+    },
+    {
+      "path": "lean/Proofs/N24/II15.lean",
+      "blob": "afedf9e3ad5c4699c9cbf549c3dd86d7f67ff733",
+      "bytes": 10674,
+      "sha256": "a3214a3488409d2d5048a19be2622ae018662ff065a074ced19b6d03c96dddf9"
+    },
+    {
+      "path": "lean/Proofs/N24/II15Words.lean",
+      "blob": "1e1aaa2bccbd444396ba4b4de280ad954e571ef2",
+      "bytes": 6341,
+      "sha256": "7e589121a4bef1e99f4a231cb392b2865436004636ff10bbb303a92d6e0e2c54"
     },
     {
       "path": "lean/Proofs/N25/Columns.lean",
@@ -439,6 +499,18 @@
       "blob": "ca97ddcb25063a4daaff4019a0cbb88b36d54f1a",
       "bytes": 7963,
       "sha256": "9e4e0d2cebcf73b6191fb91c4ec85a47ac98c180b700bca337fbf98647bd3124"
+    },
+    {
+      "path": "lean/Proofs/N32/Compare.lean",
+      "blob": "2e38a092fd80d7be7f920cb7cef8aa0a81b657e3",
+      "bytes": 5283,
+      "sha256": "e67fffbfc04886c87ef30edb2f67b06709bcfd399e6c1348e93e20fc2b7b5cb9"
+    },
+    {
+      "path": "lean/Proofs/N32/Expand.lean",
+      "blob": "e2b43a24cbfb5fbb165dedaef0f444537277525a",
+      "bytes": 6786,
+      "sha256": "749781e9525f4e05edca34eba2d32197fbd9f2fb09e3b40fe93bed52bbef3e23"
     },
     {
       "path": "lean/Proofs/N33/Basic.lean",
