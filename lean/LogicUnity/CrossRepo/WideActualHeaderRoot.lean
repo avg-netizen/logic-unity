@@ -85,11 +85,11 @@ theorem original_root_leaf (L : WarmBareLeaf) : Nonempty (TerminalFan L.code) :=
   by_cases zero : L.r=0
   · obtain ⟨s,t,tag,imm,trace,_,_,_⟩ := L.source.tile
     rw [←L.prefix_eq,←L.owner_eq] at trace
-    obtain ⟨tag,_,⟨F⟩⟩ := zero_root_of_source trace zero L.copy
+    obtain ⟨tag,_,⟨F⟩⟩ := zero_root_of_source trace.origin zero L.copy
     exact ⟨⟨F.fan,fun i=>by obtain ⟨S,_⟩ := F.calls i; exact .tagged tag S⟩⟩
   · obtain ⟨_,E⟩ := actual_positive_exit L zero
     cases E with
-    | returned G _ history _ _ _ R n run =>
+    | returned G _ history _ _ _ _ _ R n run =>
       obtain ⟨F⟩ := roots_from_return G history R 0
       exact ⟨⟨(single run).join (fun _=>F.fan),fun i=>by
         obtain ⟨S,_⟩ := F.calls i.2

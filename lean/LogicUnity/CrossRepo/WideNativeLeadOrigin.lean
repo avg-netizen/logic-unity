@@ -108,7 +108,7 @@ theorem leaf_has_ancestry_source {P : Pat} {C : Chart P} {N : Native C.source C.
     rw [entry,evenInitial_older]
     exact List.prefix_append ..
   exact ⟨K,rfl,source_lead_trace S (chart_prefix_retained R kept),
-    ⟨D.origin,D.early,⟨D.oldU,D.oldV,_,D.entryPrefix,D.tileOrigin,D.oldRow,bound,rootSrc,rfl,keepRoot⟩⟩,_,h.1⟩
+    ⟨D.origin,D.early,⟨D.oldU,D.oldV,_,D.entryPrefix,D.cold trivial,D.oldRow,bound,rootSrc,rfl,keepRoot⟩⟩,_,h.1⟩
 
 theorem leaf_has_ancestry {P : Pat} {C : Chart P} {N : Native C.source C.u C.v C.parent}
     {i : Args} (R : Returned C N i) (m : ℕ)

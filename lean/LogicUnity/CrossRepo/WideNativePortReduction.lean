@@ -59,7 +59,7 @@ theorem leaf_replays_with_source {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} 
     rw [entry]
     exact List.prefix_rfl
   exact ⟨N,rfl,rfl,⟨prior,rfl,rfl,rfl⟩,
-    ⟨D.origin,D.early,⟨D.oldU,D.oldV,_,D.entryPrefix,D.tileOrigin,D.oldRow,bound,rootSrc,rfl,keepRoot⟩⟩,_,step⟩
+    ⟨D.origin,D.early,⟨D.oldU,D.oldV,_,D.entryPrefix,D.cold trivial,D.oldRow,bound,rootSrc,rfl,keepRoot⟩⟩,_,step⟩
 
 theorem leaf_replays_with_stem {r : ℕ} {C : Carrier (2*r+1)} {z : List ℕ} (W : Landing C z)
     (adj : C.port=C.v+1) (j : WarmCalls (header W adj)) :

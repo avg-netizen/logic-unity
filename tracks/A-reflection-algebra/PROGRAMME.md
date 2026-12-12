@@ -1492,3 +1492,9 @@ The required strict descent within that class is still open.
   earlier parent; the exposed atom/first-row pair contracts
   exactly. The unshifted late residue deletes at the
   original odd seam and reads the preceding even slot.
+
+[A-R619–624](notes/A-R624.md) checks a stronger actual origin
+invariant: no saved copies remain in any old ticket at
+these terminal returns. Each actual bare leaf has one
+rank-constant continuation to an empty native carrier;
+older branching is not an additional rank obligation.

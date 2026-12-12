@@ -100,6 +100,13 @@ theorem launch_exists {r : ℕ} (T : Tile (2*r)) (B : HeaderBase T) (m : ℕ) :
         have h := Nat.two_pow_pos m
         omega
       exact .initial T B q positive site
+    cold := by
+      intro _ z
+      change q=0 at z
+      dsimp only [q,Chart.extra] at z
+      rw [pow_succ] at z
+      have h := Nat.two_pow_pos m
+      omega
     oldRow := by
       change P++[firstRow T.chart.u T.chart.v a c]=
         (P++[firstRow T.chart.u T.chart.v a c]).dropLast++[firstRow T.chart.u T.chart.v a c]

@@ -27,6 +27,20 @@ inductive TileOrigin (r : ℕ) (P : Pat) (a : ℕ) : ℕ→ℕ→ℕ→Tag→Pat
   | archived (T : Tile (2*r)) (B : HeaderBase T) (prior : Provenance B) (t : ℕ) {w : ℕ} :
       SiteBody P a r ((T.atCopy (w+1) t).chart.copy w).site→TileOrigin r P a w T.chart.u T.chart.v prior.tag prior.entryPrefix
 
+/-- The last birth before the root was an answer to a
+one-word ticket with one live copy. Its remaining saved
+copies are zero, and all older tickets have zero as well. -/
+inductive ColdOrigin (r : ℕ) (P : Pat) (a : ℕ) : ℕ→ℕ→Tag→Pat→Prop
+  | archived (T : Tile (2*r)) (B : HeaderBase T) (prior : Provenance B)
+      (dry : prior.book.Dry) :
+      SiteBody P a r ((T.atCopy 1 0).chart.copy 0).site→
+      ColdOrigin r P a T.chart.u T.chart.v prior.tag prior.entryPrefix
+
+theorem ColdOrigin.origin {r a s t : ℕ} {tag : Tag} {P imm : Pat}
+    (C : ColdOrigin r P a s t tag imm) : TileOrigin r P a 0 s t tag imm := by
+  cases C with
+  | archived T B prior _ body => exact .archived T B prior 0 body
+
 theorem TileOrigin.older {r w a s t : ℕ} {tag : Tag} {P anchor : Pat} (H : TileOrigin r P a w s t tag anchor) :
     tag.stop<s ∧ s<t := by
   cases H with

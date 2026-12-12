@@ -24,6 +24,11 @@ inductive Book (r : ℕ) (root : Tag) : Tag→Type
   | link (T : Tile (2*r)) (B : HeaderBase T) (q t : ℕ) (rest : Book r root (baseTag B)) :
     Book r root (copyTag T q t)
 
+/-- All pending tickets have exhausted their saved copies. -/
+def Book.Dry {r : ℕ} {root tag : Tag} : Book r root tag→Prop
+  | .root => True
+  | .link _ _ _ t tail => t=0 ∧ tail.Dry
+
 def Book.kept {r : ℕ} {root tag : Tag} (D : Book r root tag) (P : Pat) : Prop :=
   match D with
   | .root => True

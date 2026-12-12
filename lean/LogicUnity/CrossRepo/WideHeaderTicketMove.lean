@@ -54,6 +54,13 @@ def spawn {r : ℕ} {root : Tag} (X : Active r root) (q m : ℕ)
     change TileOrigin r (L.prefixRows++[_]).dropLast L.a q X.tile.chart.u X.tile.chart.v root X.entryPrefix
     rw [List.dropLast_concat]
     exact .archived X.tile X.base X.provenance (Chart.extra m) L.site
+  cold := by
+    intro dry _
+    have z : Chart.extra m=0 := dry.1
+    unfold Chart.extra at z
+    rw [pow_succ] at z
+    have h := Nat.two_pow_pos m
+    omega
   oldRow := by
     change L.prefixRows++[firstRow X.tile.chart.u X.tile.chart.v L.a L.c]=
       (L.prefixRows++[firstRow X.tile.chart.u X.tile.chart.v L.a L.c]).dropLast++
@@ -121,6 +128,7 @@ def pop {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q : ℕ}
     entryPrefix := F.entryPrefix
     entryKept := F.entryKept
     tileOrigin := F.tileOrigin
+    cold := fun dry=>F.cold ⟨rfl,dry⟩
     oldRow := F.oldRow
     kept := F.kept.2.2
     prior := by
@@ -157,15 +165,30 @@ structure Reply {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t 
   retained : F.prefixRows<+:active.base.beforeCompanion
   entry : active.entryPrefix=F.entryPrefix
 
-theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t : ℕ}
-    {rest : Book r root (baseTag B)} (F : CallData (.link T B q (t+1) rest)) :
-    Nonempty (Reply F) := by
-  let U := copiedTile F
-  let B' := reheadIn_base B (room F)
+/-- A live saved header can answer any physically certified room.
+No claim that the room was itself made by an active warm sweep
+is needed. The original root, entry prefix and remaining book
+are retained, so the newly produced active state is fully typed. -/
+structure RoomReply {r : ℕ} {root : Tag} {T : Tile (2*r)} (B : HeaderBase T)
+    (q t : ℕ) (rest : Book r root (baseTag B)) (F : Room T) (entryPrefix : Pat) where
+  active : Active r root
+  count : ℕ
+  replay : Replay count (F.call (q+1) (t+1)) active.pattern
+  smaller : Step active.jobs (.pending q (t+1)::rest.jobs)
+  retained : F.prefixRows<+:active.base.beforeCompanion
+  entry : active.entryPrefix=entryPrefix
+
+theorem answer_room {r : ℕ} {root : Tag} {T : Tile (2*r)} (B : HeaderBase T)
+    (q t : ℕ) (rest : Book r root (baseTag B)) (F : Room T)
+    (keptCopies : T.frozen (q+1) (t+1)<+:F.prefixRows)
+    (keptRest : rest.kept F.prefixRows) (entryPrefix : Pat) (entryKept : entryPrefix<+:F.prefixRows) :
+    Nonempty (RoomReply B q t rest F entryPrefix) := by
+  let U := reheadIn B F
+  let B' := reheadIn_base B F
   let V := U.atCopy (q+1) t
   let C := V.chart.copy q
-  have copy : Replay 1 (packed F).pattern (U.frozen (q+1) (t+1)) :=
-    read_in_room B (room F) (q+1) (t+1) F.kept.2.1
+  have copy : Replay 1 (F.call (q+1) (t+1)) (U.frozen (q+1) (t+1)) :=
+    read_in_room B F (q+1) (t+1) keptCopies
   rw [recall_last] at copy
   obtain ⟨e,P,a,c,early,late,st,len,ac,keep,sweep,src,zero,site⟩ := linked_sweep C
   have old := retained_older V.chart q keep
@@ -184,12 +207,12 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
   have callerKeep : F.prefixRows<+:U.chart.older :=
     (List.prefix_append ..).trans (List.prefix_append ..)
   let oldBook : Provenance B' :=
-    ⟨root,rest,rest.extend F.kept.2.2 callerKeep,F.entryPrefix,F.entryKept.trans callerKeep⟩
+    ⟨root,rest,rest.extend keptRest callerKeep,entryPrefix,entryKept.trans callerKeep⟩
   let Y : Active r root := {
     tile := W
     base := Wbase
     book := .link U B' q t rest
-    kept := ⟨ord,fr,rest.extend F.kept.2.2 (callerKeep.trans ord)⟩
+    kept := ⟨ord,fr,rest.extend keptRest (callerKeep.trans ord)⟩
     ready := stable_even_suffix st (by simp [firstRow,X_head,suitable])
     origin := by
       change BodySource (P++[_]).dropLast a
@@ -205,12 +228,21 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
     words := q
     oldU := U.chart.u
     oldV := U.chart.v
-    entryPrefix := F.entryPrefix
-    entryKept := (F.entryKept.trans callerKeep).trans ord
+    entryPrefix := entryPrefix
+    entryKept := (entryKept.trans callerKeep).trans ord
     tileOrigin := by
-      change TileOrigin r (P++[_]).dropLast a q U.chart.u U.chart.v root F.entryPrefix
+      change TileOrigin r (P++[_]).dropLast a q U.chart.u U.chart.v root entryPrefix
       rw [List.dropLast_concat]
       exact .archived U B' oldBook t site
+    cold := by
+      intro dry qw
+      change q=0 at qw
+      have tz : t=0 := dry.1
+      change ColdOrigin r (P++[_]).dropLast a U.chart.u U.chart.v root entryPrefix
+      rw [List.dropLast_concat]
+      change SiteBody P a r ((U.atCopy (q+1) t).chart.copy q).site at site
+      rw [qw,tz,Nat.zero_add] at site
+      exact .archived U B' oldBook dry.2 site
     oldRow := by
       change P++[firstRow U.chart.u U.chart.v a c]=(P++[firstRow U.chart.u U.chart.v a c]).dropLast++
         [firstRow U.chart.u U.chart.v a c]
@@ -221,6 +253,12 @@ theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t :
   change Replay _ _ ((returned V P a c st len ac old high).pattern q)
   rw [returned_pattern]
   exact (copy.append sweep).append fin
+
+theorem answer {r : ℕ} {root : Tag} {T : Tile (2*r)} {B : HeaderBase T} {q t : ℕ}
+    {rest : Book r root (baseTag B)} (F : CallData (.link T B q (t+1) rest)) :
+    Nonempty (Reply F) := by
+  obtain ⟨R⟩ := answer_room B q t rest (room F) F.kept.2.1 F.kept.2.2 F.entryPrefix F.entryKept
+  exact ⟨⟨R.active,R.count,R.replay,R.smaller,R.retained,R.entry⟩⟩
 
 end LogicUnity.CrossRepo.WideHeaderTicketMove
 

@@ -35,7 +35,7 @@ def Source.word {r : ℕ} {tag : Tag} : Source r tag→List ℕ
 structure CertifiedSource (r : ℕ) (Q : Pat) (a c p : ℕ) (word : List ℕ) : Prop where
   body : BodySource Q.dropLast a
   early : r=0→EarlySource Q.dropLast a
-  tile : ∃ s t tag imm,TileOrigin r Q.dropLast a 0 s t tag imm ∧
+  tile : ∃ s t tag imm,ColdOrigin r Q.dropLast a s t tag imm ∧
     Q=Q.dropLast++[firstRow s t a c] ∧ p<tag.stop ∧
     ∃ S : Source r tag,S.word=word ∧ S.prefix<+:imm
 

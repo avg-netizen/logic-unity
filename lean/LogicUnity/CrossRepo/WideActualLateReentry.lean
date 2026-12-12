@@ -35,13 +35,14 @@ open LogicUnity.CrossRepo.WideCompletionWord (stable_even_suffix)
 
 inductive Exit (P : Pat) : Pat→Prop
   | returned {r : ℕ} (G : Stage r) (one : G.q=1) (history : Provenance G.base)
+      (cold : G.t=0) (dry : history.book.Dry)
       (native : Source r history.tag) (empty : native.word=[]) (kept : native.prefix<+:history.entryPrefix)
       (R : ProducerRoom G.tile) (n : ℕ) :
       Replay n P ((returnedTile R.room).pattern 0)→Exit P ((returnedTile R.room).pattern 0)
 
 theorem Exit.replay {P Q : Pat} (E : Exit P Q) : ∃ n,Replay n P Q := by
   cases E with
-  | returned _ _ _ _ _ _ _ _ h => exact ⟨_,h⟩
+  | returned _ _ _ _ _ _ _ _ _ _ h => exact ⟨_,h⟩
 
 theorem two_even_rows {k : ℕ} (T : HeadSite k) (pack : Packed T) (len : T.spine.length=3) (a c : ℕ) :
     (List.range 2).map (evenHead [T.u,T.v,T.v+1] T.spine a c)=
@@ -58,6 +59,7 @@ theorem producer_three_row {r : ℕ} (C : Chart (2*(r+1))) (w a c : ℕ) :
     selectedSpine,tallRequest,tall,head,step,List.append_assoc]
 
 theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (one : G₀.q=1) (history : Provenance G₀.base)
+    (cold : G₀.t=0) (dry : history.book.Dry)
     (native : Source (r+1) history.tag) (empty : native.word=[]) (keptRoot : native.prefix<+:history.entryPrefix)
     (fixed : ∀ x∈B.H.fixed,x≤G₀.original.chart.v+1)
     (src : SiteBody B.prefix B.H.a (r+1) (G₀.tile.chart.copy 0).site) (copy : B.reads D) :
@@ -257,10 +259,10 @@ theorem copied_chart_exit {h d r : ℕ} {B D : Body h d} (G₀ : Stage (r+1)) (o
     change Replay _ ((rest R.room++result stamp w a' c')++
       [firstRow a' c' (c'+2) (destination c' (2*(r+1)) w)]) _ at announce
     rw [same] at announce
-    exact ⟨_,.returned G₀ one history native empty keptRoot R _ (finalRun.append announce)⟩
+    exact ⟨_,.returned G₀ one history cold dry native empty keptRoot R _ (finalRun.append announce)⟩
 
 theorem source_positive_exit {r h d s t : ℕ} {tag : Tag} {imm : Pat} {B D : Body h d}
-    (source : TileOrigin r B.prefix B.H.a 0 s t tag imm)
+    (source : ColdOrigin r B.prefix B.H.a s t tag imm)
     (native : Source r tag) (empty : native.word=[]) (kept : native.prefix<+:imm)
     (pos : r≠0) (copy : B.reads D)
     (firstS : B.H.s=s) (firstT : B.H.t=t) (leadStop : B.H.p<tag.stop) : ∃ Q,Exit D.prefix Q := by
@@ -268,8 +270,7 @@ theorem source_positive_exit {r h d s t : ℕ} {tag : Tag} {imm : Pat} {B D : Bo
   | zero => contradiction
   | succ r =>
     cases source with
-    | initial => omega
-    | archived T base prior count e =>
+    | archived T base prior dry e =>
       have fixed : ∀ x∈B.H.fixed,x≤T.chart.v+1 := by
         intro x hx
         have earlier := prior.stop_before
@@ -278,7 +279,7 @@ theorem source_positive_exit {r h d s t : ℕ} {tag : Tag} {imm : Pat} {B D : Bo
         have cut := B.H.leadCut
         simp [Head.fixed] at hx
         omega
-      exact copied_chart_exit (.archive T base 1 count) rfl prior native empty kept fixed e copy
+      exact copied_chart_exit (.archive T base 1 0) rfl prior rfl dry native empty kept fixed e copy
 
 theorem actual_positive_exit (L : WarmBareLeaf) (pos : L.r≠0) : ∃ Q,Exit L.code Q := by
   obtain ⟨s,t,tag,imm,source,row,lead,native,word,kept⟩ := L.source.tile

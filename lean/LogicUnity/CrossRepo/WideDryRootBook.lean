@@ -11,9 +11,7 @@ open LogicUnity.CrossRepo.WideBareWarmTile WideHeaderTileView WideHeaderRoom
 open LogicUnity.CrossRepo.WideHeaderTicket WideCallerBookFan WideNormalizationTrace
 open LogicUnity.CrossRepo.WideHeaderRequest (hook)
 
-def Dry {r : ℕ} {root tag : Tag} : Book r root tag→Prop
-  | .root => True
-  | .link _ _ _ t tail => t=0 ∧ Dry tail
+abbrev Dry {r : ℕ} {root tag : Tag} (D : Book r root tag) : Prop := D.Dry
 
 theorem dry_root {r : ℕ} {root tag : Tag} (D : Book r root tag) (dry : Dry D) :
     ∀ {P : Pat} (F : CallFrame D P),

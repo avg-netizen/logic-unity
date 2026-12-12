@@ -49,6 +49,8 @@ structure Active (r : ℕ) (root : Tag) where
   entryPrefix : Pat
   entryKept : entryPrefix<+:base.beforeCompanion
   tileOrigin : WideEarlyBodyOrigin.TileOrigin r base.beforeCompanion.dropLast tile.chart.u words oldU oldV root entryPrefix
+  cold : book.Dry→words=0→
+    WideEarlyBodyOrigin.ColdOrigin r base.beforeCompanion.dropLast tile.chart.u oldU oldV root entryPrefix
   oldRow : base.beforeCompanion=base.beforeCompanion.dropLast++[firstRow oldU oldV tile.chart.u tile.chart.v]
 
 def Active.provenance {r : ℕ} {root : Tag} (X : Active r root) : Provenance X.base := by
@@ -78,6 +80,7 @@ structure CallData {r : ℕ} {root tag : Tag} (D : Book r root tag) where
   entryPrefix : Pat
   entryKept : entryPrefix<+:prefixRows
   tileOrigin : WideEarlyBodyOrigin.TileOrigin r prefixRows.dropLast a 0 oldU oldV root entryPrefix
+  cold : D.Dry→WideEarlyBodyOrigin.ColdOrigin r prefixRows.dropLast a oldU oldV root entryPrefix
   oldRow : prefixRows=prefixRows.dropLast++[firstRow oldU oldV a c]
 
 structure Calling (r : ℕ) (root : Tag) where
@@ -119,6 +122,7 @@ def Active.caller {r : ℕ} {root : Tag} (X : Active r root) (zero : X.words=0) 
     entryPrefix := X.entryPrefix
     entryKept := X.entryKept
     tileOrigin := zero ▸ X.tileOrigin
+    cold := fun dry=>X.cold dry zero
     oldRow := X.oldRow
   }
 

@@ -87,11 +87,11 @@ theorem actual_leaf_via_one (L : WarmBareLeaf) : Nonempty (TerminalFan L.code) :
   by_cases z : L.r=0
   · obtain ⟨s,t,tag,imm,old,_,_,_⟩ := L.source.tile
     rw [←L.prefix_eq,←L.owner_eq] at old
-    obtain ⟨G,prior,⟨F⟩⟩ := early_leaf_to_book old z L.copy
+    obtain ⟨G,prior,⟨F⟩⟩ := early_leaf_to_book old.origin z L.copy
     exact ⟨end_book F prior⟩
   · obtain ⟨_,S⟩ := actual_positive_exit L z
     cases S with
-    | returned G one prior _ _ _ R n run =>
+    | returned G one prior _ _ _ _ _ R n run =>
       obtain ⟨F⟩ := returned_zero_to_book G one R
       exact ⟨end_book (F.prepend (of_replay run)) prior⟩
 

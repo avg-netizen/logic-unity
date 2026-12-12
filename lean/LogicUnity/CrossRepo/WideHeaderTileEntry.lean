@@ -46,6 +46,13 @@ noncomputable def launch {r : â„•} (T : Tile (2*r)) (B : HeaderBase T) (q m : â„
       change TileOrigin r (L.prefixRows++[_]).dropLast L.a q T.chart.u T.chart.v (baseTag B) T.chart.older
       rw [List.dropLast_concat]
       exact .archived T B (Provenance.initial B) (Chart.extra m) L.site
+    cold := by
+      intro dry _
+      have z : Chart.extra m=0 := dry.1
+      unfold Chart.extra at z
+      rw [pow_succ] at z
+      have h := Nat.two_pow_pos m
+      omega
     oldRow := by
       change L.prefixRows++[firstRow T.chart.u T.chart.v L.a L.c]=
         (L.prefixRows++[firstRow T.chart.u T.chart.v L.a L.c]).dropLast++[firstRow T.chart.u T.chart.v L.a L.c]

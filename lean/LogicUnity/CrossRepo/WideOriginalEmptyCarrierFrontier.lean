@@ -46,15 +46,14 @@ theorem native_empty_calls {r : ℕ} {G : Stage r} {P : Pat} (F : BeforeBook G P
   exact ⟨Z.prepend F.route⟩
 
 theorem native_empty_early {r h d s t : ℕ} {tag : Tag} {imm : Pat} {B D : Body h d}
-    (source : TileOrigin r B.prefix B.H.a 0 s t tag imm)
+    (source : ColdOrigin r B.prefix B.H.a s t tag imm)
     (N : Source r tag) (empty : N.word=[]) (old : N.prefix<+:imm)
     (zero : r=0) (read : B.reads D) :
     Nonempty (EmptyFan D.prefix) := by
   subst r
   cases source with
-  | initial => omega
-  | archived T B history t h =>
-    obtain ⟨F⟩ := early_zero_to_book (.archive T B 1 t) rfl h read
+  | archived T B history dry h =>
+    obtain ⟨F⟩ := early_zero_to_book (.archive T B 1 0) rfl h read
     exact native_empty_calls F history N empty old
 
 theorem empty_leaf_frontier (L : WarmBareLeaf) : Nonempty (EmptyFan L.code) := by
@@ -64,7 +63,7 @@ theorem empty_leaf_frontier (L : WarmBareLeaf) : Nonempty (EmptyFan L.code) := b
     exact native_empty_early origin native (word.trans L.blank) kept zero L.copy
   · obtain ⟨_,E⟩ := actual_positive_exit L zero
     cases E with
-    | returned G one history native empty kept R n run =>
+    | returned G one history _ _ native empty kept R n run =>
       obtain ⟨F⟩ := returned_zero_to_book G one R
       obtain ⟨Z⟩ := native_empty_calls F history native empty kept
       exact ⟨Z.prepend (of_replay run)⟩
