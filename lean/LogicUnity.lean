@@ -477,3 +477,4 @@ import LogicUnity.Lanes.AstraA6.GapSeam
 import LogicUnity.Lanes.AstraA6.GapCompletion
 import LogicUnity.Lanes.AstraA6.ProtectedExpand
 import LogicUnity.CrossRepo.ProtectedPointer
+import LogicUnity.CrossRepo.BackwardForestPointer

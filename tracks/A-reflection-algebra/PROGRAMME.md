@@ -770,3 +770,9 @@ increment across every stable earlier band. Repeating it by a
 terminal pointer cannot hit L(1) over a prefix below L(1), even
 if the increment is already at or above L(1). The literal target
 now requires a genuinely unprotected step.
+
+[A-R283](notes/A-R283.md) gives a genuinely backward-reaching
+literal pointer. Every copy adds children under one fixed older
+root; the finite increments grow rather than staying fixed.
+Lean computes the exact outer rank and still bounds this whole
+ordinary-forest family below L(1).
