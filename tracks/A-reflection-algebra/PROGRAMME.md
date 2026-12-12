@@ -907,3 +907,9 @@ for the wider seed: any existing rank is at least ω^ω.
 Each remembered literal child of an ordinary root increases
 the power of ω forced by block repetition. Rank existence
 and identification with L(1) are still open.
+
+[A-R305](notes/A-R305.md) checks that the retained caller's
+head reaches a paired limit in three moves. Its copied
+return uses a strictly shorter owner window, while the
+shifted earlier anchor still deletes without adding rank.
+Other return shapes remain to be analyzed.
