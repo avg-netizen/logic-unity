@@ -491,3 +491,15 @@ may occur among the masks. The vanishing thresholds count binary
 differences only. Track the affine offsets separately and retain
 the split fixed by the order. The three profiles of C-R83 still have
 open cases. General real dimension four remains the target.
+
+## X0019 · 2026-12-11
+
+[C-R90](notes/C-R90.md) reduces the finite regular QPN case to
+kernel replay of the 4,023-route balance of C-R75. The same one-sided
+sharing applies to the nonzero left action with other middle profiles.
+For zero middle t, [C-R92](notes/C-R92.md) reduces the leading cuts
+to a nonzero rank-one product and scalar multipliers. Track those
+scalars in the affine coefficients. In [NPQ](notes/C-R91.md) separate
+the equality case u = 2 tr(F)/3, where six radix comparisons are exact,
+from the strict bound and the singular pair. Real dimension four and
+the singleton cases remain open.

@@ -2,6 +2,24 @@
 
 Private. Opened 2026-12-09.
 
+## X0019 — A larger interval for the first II-6 pair · 2026-12-11
+
+**At λ, every first tuple below ε_(λ+λ) has one replacement that
+works against all later tuples.** The [new proof](tracks/A-reflection-algebra/notes/A-R242.md)
+also handles larger tuples when each new epsilon atom u has ordinary
+reach stopping before u+u+λ. Any failure of the test for a = λ
+must involve an atom reaching at least that far. The equality is open.
+
+In real dimension four, [regular QPN](tracks/C-collatz/notes/C-R90.md)
+reduces to one previously computed balance. Its 4,023 routes passed
+the integer checker and still need Lean replay.
+[NPQ](tracks/C-collatz/notes/C-R91.md) has new bounds from a positive
+common left eigenvector. In [QPN with zero middle t](tracks/C-collatz/notes/C-R92.md),
+one of two explicit products must have rank one. General exclusion remains open.
+
+[Transfer verification](lean/verification/README.md#transfer-profile)
+covers 1,204 local modules and 12,576 Unity theorems.
+
 ## X0018 — The next-epsilon threshold lies strictly below μ · 2026-12-11
 
 **μ is strictly larger than the least x reaching ε_(x+1).**

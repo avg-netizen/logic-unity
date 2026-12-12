@@ -47,32 +47,62 @@ private theorem extension_forces_limit (X : x ∈ allEpsLevels Q) (xy : x<y)
   have hit := ux (g 0) (L.mp fz)
   exact ((G (.row 1 1 0) ⟨by decide,by decide⟩).mpr ⟨by decide,hit⟩).2
 
-/-- No additional epsilon atoms are needed to describe the first block.
-There is no support restriction at all on the second block. -/
-theorem uniform_extension_next_epsilon (X : x ∈ incomingLimits) :
-    UniformExtensionTest x (nextEpsLevel (presents_canon (· ≤ 1) true) x 0) := by
+/-- One and the same replacement works at all arities. The tuple can be
+arbitrarily large in ordinal value. Only its hereditary atoms above x
+must stop strictly before x past their double. -/
+theorem uniform_extension_short (X : x ∈ incomingLimits)
+    (n m : ℕ) (v : ℕ → O) (w : Fin m → O) (hv : ∀ i<n,v i<x)
+    (hw : ∀ i ∈ tupleSupport w, x < i.val → ¬ Q 1 i.val (i.val+i.val+x)) :
+    ∃ f : Fin m → O, (∀ j,f j<x) ∧
+      ∀ (l : ℕ) (u : Fin l → O), ∃ g : Fin l → O,
+        AgreeMatrices Q 1 true (l+(m+n)) (push l u (push m f v)) (push l g (push m w v)) := by
   have co := incomingLimits_iff.mp X
   have J := all_levels_limit_closed (iv6_level_limit_closed hQ) x co.1 co.2
   have ux : x ∈ unboundedRowOne Q := iv6_all_levels_eq_unbounded hQ ▸ J
-  intro n m v w hv hw
-  let A := (Finset.univ.biUnion fun j : Fin m => (EpsTerm.code (w j)).support).filter
+  let A := (tupleSupport w).filter
     (fun i => i.val<x)
-  let z := max ((Finset.range n).sup v) (A.sup Subtype.val)
-  have zx : z < x := max_lt
+  have xe := level_one_fixed_index hQ (J 1)
+  have tails (i : EpsilonAtom) : ∃ l<x, i ∈ tupleSupport w → x < i.val → ShortAtom l i.val := by
+    by_cases h : i ∈ tupleSupport w ∧ x < i.val
+    · obtain ⟨l,lx,a⟩ := (short_atom_iff hQ xe i.property h.2).mpr (hw i h.1 h.2)
+      exact ⟨l,lx,fun _ _ => a⟩
+    exact ⟨0,co.1,fun hi xi => (h ⟨hi,xi⟩).elim⟩
+  choose t tx specT using tails
+  let z := max (max ((Finset.range n).sup v) (A.sup Subtype.val)) ((tupleSupport w).sup t)
+  have zx : z < x := max_lt (max_lt
     ((Finset.sup_lt_iff co.1).mpr (fun i hi=>hv i (Finset.mem_range.mp hi)))
-    ((Finset.sup_lt_iff co.1).mpr (fun _ hi=>(Finset.mem_filter.mp hi).2))
+    ((Finset.sup_lt_iff co.1).mpr (fun _ hi=>(Finset.mem_filter.mp hi).2)))
+    ((Finset.sup_lt_iff co.1).mpr (fun i _=>tx i))
   obtain ⟨p,px,zp,P⟩ := co.2 z zx
   have up : p ∈ unboundedRowOne Q := iv6_all_levels_eq_unbounded hQ ▸ P
   have vp (i : ℕ) (hi : i<n) : v i<p :=
-    ((Finset.le_sup (f:=v) (Finset.mem_range.mpr hi)).trans (le_max_left _ _)).trans_lt zp
-  have split (j : Fin m) (i : EpsilonAtom) (hi : i ∈ (EpsTerm.code (w j)).support) :
-      i.val<p ∨ i.val=x := by
-    rcases ((epsilon_support_le_iff_below_next hQ).mpr (hw j) i hi).eq_or_lt with e|l
-    · exact Or.inr e
-    have ia : i∈A := Finset.mem_filter.mpr
-      ⟨Finset.mem_biUnion.mpr ⟨j,Finset.mem_univ _,hi⟩,l⟩
-    exact Or.inl (((Finset.le_sup (f:=Subtype.val) ia).trans (le_max_right _ _)).trans_lt zp)
-  choose f hf inv using fun j=>single_substitution (P 0) (J 0) px (split j)
+    ((Finset.le_sup (f:=v) (Finset.mem_range.mpr hi)).trans (le_max_left _ _)).trans_lt ((le_max_left _ _).trans_lt zp)
+
+  have gap (i : EpsilonAtom) (hi : i ∈ tupleSupport w) : i.val<p ∨ x ≤ i.val := by
+    rcases lt_or_ge i.val x with l|h
+    · have ia : i ∈ A := Finset.mem_filter.mpr ⟨hi,l⟩
+      exact Or.inl (((Finset.le_sup (f:=Subtype.val) ia).trans (le_max_right _ _)).trans_lt ((le_max_left _ _).trans_lt zp))
+    exact Or.inr h
+  have short (i : EpsilonAtom) (hi : i ∈ tupleSupport w) (xi : x < i.val) :
+      ∃ l<p, ShortAtom l i.val :=
+    ⟨t i,(Finset.le_sup (f:=t) hi).trans_lt ((le_max_right _ _).trans_lt zp),specT i hi xi⟩
+  obtain ⟨r,H,D,rx,cover⟩ := exists_short_shift (P 0) xe px (tupleSupport w) short gap
+  let a (i : EpsilonAtom) := if h : i ∈ tupleSupport w then (cover i h).choose else i
+  have spec (i : EpsilonAtom) (h : i ∈ tupleSupport w) :
+      (a i).val ≤ r ∧ H (a i).val = i.val := by
+    simp only [a,dif_pos h]
+    exact (cover i h).choose_spec
+  have mono : StrictMonoOn a ↑(tupleSupport w) := by
+    intro i hi j hj ij
+    change (a i).val < (a j).val
+    by_contra! le
+    have e := D.mono.monotoneOn ⟨(a j).property,(spec j hj).1⟩ ⟨(a i).property,(spec i hi).1⟩ le
+    rw [(spec i hi).2,(spec j hj).2] at e
+    exact ij.not_ge e
+  let L : O → O → Prop := fun i y => i ≤ r → y = H i
+  obtain ⟨f,hf,inv⟩ := tuple_substitution (J 0) w L a mono
+    (fun i hi => (spec i hi).1.trans_lt rx)
+    (fun i hi _ h => (h (spec i hi).1).trans (spec i hi).2)
   refine ⟨f,hf,?_⟩
   intro l u
   let t := push l u (push m f v)
@@ -81,13 +111,13 @@ theorem uniform_extension_next_epsilon (X : x ∈ incomingLimits) :
   have mem (i : ℕ) (hi : i<N) : t i ∈ S :=
     Finset.mem_image_of_mem t (Finset.mem_range.mpr hi)
   obtain ⟨h,fix,_,agr,E,g,_,_,K,B,eq⟩ := agreeMatrices_of_epsilon_move S
-    (RaisesAt p x) hQ (raise_unbounded_anchor hQ up ux px.le)
+    L hQ (raise_short_prefix hQ up ux px.le D)
   have left (j : Fin m) : h (f j)=w j := by
     have fj : f j ∈ S := by
       have M := mem (l+j.val) (by unfold N; omega)
       simpa [t,push,j.isLt] using M
     rw [eq]
-    exact inv j E g (fun i=>(K i).1) (fun i=>(K i).2) (B _ fj)
+    exact inv j E g K (B _ fj)
   refine ⟨h ∘ u,fun r hr=>(agr N t mem r hr).trans (matrix_eval_agrees _ _ _ r hr ?_)⟩
   intro i hi
   change h (t i) = push l (h ∘ u) (push m w v) i
@@ -103,7 +133,32 @@ theorem uniform_extension_next_epsilon (X : x ∈ incomingLimits) :
   intro j hj y K
   have le := EpsTerm.atom_le_val _ (EpsTerm.code_valid _) hj
   rw [EpsTerm.val_code] at le
-  exact K.1 (le.trans_lt (vp _ (by omega)))
+  have jp := le.trans_lt (vp _ (by omega))
+  exact (K (jp.le.trans D.le)).trans (D.low _ jp)
+
+/-- All tuples strictly below the first atom with post-double reach x. -/
+theorem uniform_extension_double_index (X : x ∈ incomingLimits) :
+    UniformExtensionTest x (ε_ (x+x)) := by
+  have co := incomingLimits_iff.mp X
+  have J := all_levels_limit_closed (iv6_level_limit_closed hQ) x co.1 co.2
+  have first := first_long_atom hQ (level_one_fixed_index hQ (J 1))
+  intro n m v w hv hw
+  apply uniform_extension_short X n m v w hv
+  intro i hi xi hit
+  obtain ⟨j,_,hj⟩ := Finset.mem_biUnion.mp hi
+  have le := EpsTerm.atom_le_val _ (EpsTerm.code_valid _) hj
+  rw [EpsTerm.val_code] at le
+  exact (le.trans_lt (hw j)).not_ge (first.2 ⟨xi,i.property,hit⟩)
+
+/-- No additional epsilon atoms are needed to describe the first block.
+There is no support restriction at all on the second block. -/
+theorem uniform_extension_next_epsilon (X : x ∈ incomingLimits) :
+    UniformExtensionTest x (nextEpsLevel (presents_canon (· ≤ 1) true) x 0) := by
+  intro n m v w hv hw
+  apply uniform_extension_short X n m v w hv
+  intro i hi xi
+  obtain ⟨j,_,hj⟩ := Finset.mem_biUnion.mp hi
+  exact (xi.not_ge ((epsilon_support_le_iff_below_next hQ).mpr (hw j) i hj)).elim
 
 /-- At any intersection point, even the shortest nontrivial test detects
 accumulation. In that case the whole band has uniform replacements. -/

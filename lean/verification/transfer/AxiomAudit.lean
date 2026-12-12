@@ -46,6 +46,15 @@ import LogicUnity.Lanes.AstraC4.RadixLine
 import LogicUnity.Lanes.AstraC4.NPQEnd
 import LogicUnity.Lanes.AstraC4.QPNEnd
 import LogicUnity.Lanes.AstraC4.EndPairLine
+import LogicUnity.CrossRepo.ShortArithmetic
+import LogicUnity.CrossRepo.ShortStep
+import LogicUnity.CrossRepo.ShortList
+import LogicUnity.CrossRepo.ShortTransport
+import LogicUnity.CrossRepo.ShortCaps
+import LogicUnity.CrossRepo.LongExtension
+import LogicUnity.Lanes.AstraC4.QPNLine
+import LogicUnity.Lanes.AstraC4.NPQLine
+import LogicUnity.Lanes.AstraC4.QPNTZeroLine
 import Lean.Util.CollectAxioms
 
 /-! Check the types at the interfaces as well as the axiom dependencies. -/
@@ -434,12 +443,124 @@ example (I : MatrixInterp 4)
         (l ++ [some ⟨.d1,trivial⟩] ++ r) x = 0 :=
   strict_finite_actual_pair_mixed_cut I hw h00 hs o pair hc outside finite
 
+example {x : AuditOrdinal} (hR : presents (· ≤ 1) true R) (xe : ε_ x=x) :
+    IsLeast {a : AuditOrdinal | x<a ∧ (ω:AuditOrdinal)^a=a ∧ R 1 a (a+a+x)} (ε_ (x+x)) :=
+  first_long_atom hR xe
+
+example {x : AuditOrdinal} (X : x ∈ incomingLimits) :
+    UniformExtensionTest x (ε_ (x+x)) :=
+  uniform_extension_double_index X
+
+example {R : Rows} {a b : AuditOrdinal} (hR : presents (· ≤ 2) true R)
+    (P : FirstStrictPair R 2 a b) :
+    a = firstIncomingLimit ↔ LongExtensionTest firstIncomingLimit
+      (enumOrd (allEpsLevels (canon (· ≤ 1) true)) (succ ω)) :=
+  first_source_iff_long hR P
+
+example {x y : AuditOrdinal} (X : x ∈ allEpsLevels (canon (· ≤ 1) true))
+    (Y : y ∈ allEpsLevels (canon (· ≤ 1) true)) (xy : x<y) :
+    nextEpsLevel (presents_canon (· ≤ 1) true) x 0 < ε_ (x+x) ∧ ε_ (x+x) < y :=
+  double_index_location X Y xy
+
+example {x y : AuditOrdinal} (X : x ∈ incomingLimits)
+    (Y : IsLeast (allEpsLevels (canon (· ≤ 1) true) ∩ Set.Ioi x) y)
+    (bad : ¬GlobalExtensionTest x y) :
+    ∃ z < y, GlobalExtensionTest x z ∧ ¬GlobalExtensionTest x (succ z) ∧
+      IsPrincipal (·+·) z ∧ ε_ (x+x) ≤ z ∧ ¬LongExtensionTest x (succ z) :=
+  first_long_obstruction X Y bad
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    (balance : PadModelFor I 5 3 (fun _ => true) (QPNFullPalette.features 2 3)
+      (QPNFullPalette.padWord 2 .regular) → ∀ r, ¬ I.StrictlyOrients r)
+    (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last) (o : Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (zero : ∀ i, leading I (tritSym i) (mid 0) (mid 0) = 0) :
+    ∀ r, ¬ I.StrictlyOrients r :=
+  no_strict_of_finite_qpn_regular_of_full_palette_balance I hw h00 balance pair mid last ord o hc finite zero
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a,1≤I.mat a 0 0) {r : Rule} (hs : I.StrictlyOrients r)
+    (first mid : Fin 1 ↪ Fin 4) (pair : Fin 2 ↪ Fin 4)
+    (ord : ThreeComponentOrder I first mid pair)
+    (o : Fin 4) (hc : ∀ i, InClass I o i ↔ i∈Set.range pair)
+    (outside : ∀ i, i∉Set.range pair → ∀ j, InClass I i j → i=j)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (hf : (localDigit I o .f).det ≠ 0)
+    (z : leading I .t (mid 0) (mid 0) = 0)
+    (z1 : leading I .d1 (mid 0) (mid 0) = 0)
+    (z2 : leading I .d2 (mid 0) (mid 0) = 0) :
+    let n := leading I .f (first 0) (first 0)
+    let s := 2 * (componentMinor I pair .f).trace / 3
+    let v := leading I .d0 (mid 0) (mid 0)
+    n * v ≤ max n s * max 1 n ∧ (1 ≤ n → v ≤ max n s) :=
+  strict_finite_npq_two_end_bound I hw h00 hs first mid pair ord o hc outside finite hf z z1 z2
+
+open LogicUnity.TrackC LogicUnity.Lanes.AstraC2 LogicUnity.Lanes.AstraC3 LogicUnity.Lanes.AstraC4 Matrix DifferenceSpace Module in
+example (I : MatrixInterp 4)
+    (hw : I.WeaklyOrients) (h00 : ∀ a, 1 ≤ I.mat a 0 0)
+    {r : Rule} (hs : I.StrictlyOrients r)
+    (pair : Fin 2 ↪ Fin 4) (mid last : Fin 1 ↪ Fin 4)
+    (ord : ThreeComponentOrder I pair mid last) (o : Fin 4)
+    (hc : ∀ i, InClass I o i ↔ i ∈ Set.range pair)
+    (finite : ¬ (∀ k : ℕ, ∃ w : List Bool, k ≤ w.count true ∧
+      bitTerm (localDigit I o .f) (localDigit I o .t - localDigit I o .f) w ≠ 0))
+    (zt : leading I .t (mid 0) (mid 0) = 0) :
+    let A := fun a => (leading I a).mulVecLin
+    let Δ := A .t - A .f
+    let d := (componentMinor I pair .t).mulVecLin - (componentMinor I pair .f).mulVecLin
+    (∃ a : Sym, (a = .t ∨ a = .d1) ∧
+      (Δ * A a * Δ).ker = (d.comp (componentProject pair)).ker ∧
+      finrank ℝ (Δ * A a * Δ).range = 1) ∧
+    ∃ c : Sym → ℝ, c .t = c .f ∧ c .d1 ≠ 0 ∧
+      (c .f ≠ 0 → c .d0 = c .d1 ∧ c .d2 = c .d1) ∧
+      (∀ b, IsDigit b → ∀ x ∈ d.ker, (componentMinor I pair b).mulVecLin x = c b • x) ∧
+      ∀ a, IsDigit a → leading I a (mid 0) (mid 0) = 0 →
+        ∀ w : List Sym, (∀ b ∈ w, IsDigit b) →
+          Δ * A a * (w.map A).prod * Δ = (w.map c).prod • (Δ * A a * Δ) :=
+  strict_finite_qpn_tZero_line I hw h00 hs pair mid last ord o hc finite zt
+
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let prefixes := #[`LogicUnity]
   let required := #[
+    `LogicUnity.CrossRepo.finite_substitution,
+    `LogicUnity.CrossRepo.tuple_substitution,
+    `LogicUnity.CrossRepo.raise_short_prefix,
+    `LogicUnity.CrossRepo.uniform_extension_short,
+    `LogicUnity.CrossRepo.uniform_extension_double_index,
+    `LogicUnity.Lanes.AstraC4.regular_radix_nilpotent_translation,
+    `LogicUnity.CrossRepo.trailing_add_pos,
+    `LogicUnity.CrossRepo.trailing_below,
+    `LogicUnity.CrossRepo.add_power_le_of_trailing,
+    `LogicUnity.CrossRepo.short_step,
+    `LogicUnity.CrossRepo.exists_short_shift,
+    `LogicUnity.CrossRepo.short_cap_transport,
+    `LogicUnity.CrossRepo.ShortAtom.exact,
+    `LogicUnity.CrossRepo.level_one_fixed_index,
+    `LogicUnity.CrossRepo.short_atom_iff,
+    `LogicUnity.CrossRepo.first_long_atom,
+    `LogicUnity.CrossRepo.long_extension_iff,
+    `LogicUnity.CrossRepo.first_source_iff_long,
+    `LogicUnity.CrossRepo.double_index_band_iff,
+    `LogicUnity.CrossRepo.double_index_location,
+    `LogicUnity.CrossRepo.first_long_obstruction,
+    `LogicUnity.Lanes.AstraC4.finite_component_trits_agree_on_difference_line,
+    `LogicUnity.Lanes.AstraC4.finite_component_mixed_word_trit_sharing,
+    `LogicUnity.Lanes.AstraC4.qpn_finite_full_palette_of_nonzero_left_difference,
+    `LogicUnity.Lanes.AstraC4.no_strict_of_finite_qpn_regular_of_full_palette_balance,
+    `LogicUnity.Lanes.AstraC4.strict_regular_finite_pair_positive_row,
+    `LogicUnity.Lanes.AstraC4.strict_finite_npq_regular_pair_bound,
+    `LogicUnity.Lanes.AstraC4.strict_finite_npq_two_end_bound,
+    `LogicUnity.Lanes.AstraC4.strict_finite_qpn_tZero_line,
     `LogicUnity.CrossRepo.signed_epsilon_placement,
     `LogicUnity.CrossRepo.raise_unbounded_anchor,
     `LogicUnity.CrossRepo.agreeMatrices_of_epsilon_move,

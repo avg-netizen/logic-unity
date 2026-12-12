@@ -457,3 +457,13 @@ sequence strictly below the second tower minimum. A first literal
 translation beyond SVO should realize the shared cap at b+a·2 for
 b = a^a, including the partner arc. External notation identifications
 remain separate from the original-presentation theorems.
+
+## X0019 · 2026-12-11
+
+[A-R242](notes/A-R242.md) recovers arbitrary lists of epsilon atoms
+whose cap tails lie below λ. The first test still undecided involves
+an atom u with Q₁(u,u+u+λ). Test simultaneous substitution on the
+tail itself, including all intermediate indices introduced by a
+challenge. An obstruction must defeat ordinary matrix agreement
+for a fixed extension length. Failure of a particular prescribed
+epsilon map alone would leave the first pair undecided.

@@ -2063,3 +2063,29 @@ matched. All nine Lake dependencies matched their pinned revisions
 with no content changes or untracked files after ignoring file modes.
 `python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
 passed all 88 tests.
+
+## X0019 · 2026-12-11 · Simultaneous short caps and finite end pairs
+
+[A-R242](tracks/A-reflection-algebra/notes/A-R242.md) extends uniform
+recovery at λ to every first tuple below ε_(λ+λ) and to all tuples
+whose new atoms stop before λ past their double. The construction
+prescribes entire intervals between selected preimages. The first
+source is λ iff the principal test with a long atom holds.
+
+[C-R90](tracks/C-collatz/notes/C-R90.md) reduces finite regular QPN
+to the five-digit balance for both singular and invertible pairs.
+The integer replay passed for 4,023 routes. The Lean reduction takes
+the balance as a premise. [C-R91](tracks/C-collatz/notes/C-R91.md)
+bounds the NPQ middle scales via a positive common row and
+[C-R92](tracks/C-collatz/notes/C-R92.md) identifies a rank-one product
+in ambient QPN with zero middle t. Both the full II-6 test and real
+dimension four remain open.
+
+`python3 lean/verification/check_formalization.py --transfer --receipt lean/verification/results/transfer.json`
+passed for 1,204 local modules and 12,576 theorems, allowing only
+`propext`, `Classical.choice` and `Quot.sound`. All 1,212
+[receipt](lean/verification/results/transfer.json) hashes matched.
+The 188-file Lineages pin is unchanged. All nine Lake dependencies
+matched their pinned revisions with only file-mode differences.
+`python3 -m pytest -q tests lean/verification/test_lineages_overlay.py lean/verification/test_transfer_gate.py`
+passed all 88 tests.

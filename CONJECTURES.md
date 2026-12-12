@@ -2222,3 +2222,21 @@ differences. The full leading product vanishes with the corresponding
 [C-R87](tracks/C-collatz/notes/C-R87.md)
 [C-R88](tracks/C-collatz/notes/C-R88.md)
 [C-R89](tracks/C-collatz/notes/C-R89.md)
+
+## X0019 · 2026-12-11
+
+**II-6, stronger necessary condition for failure.** A failure of a = λ
+requires a principal tuple below e(ω+1) containing a hereditary epsilon
+atom u above λ with Q₁(u,u+u+λ). The first possible such atom is
+ε_(λ+λ). Every first tuple strictly below it works uniformly for
+all later lengths. This identifies a lower bound on the least failing
+maximum, conditional on failure. [A-R242](tracks/A-reflection-algebra/notes/A-R242.md)
+
+**Real dimension four, constraints.** The finite regular QPN exclusion
+now depends on one unreplayed full-palette balance. With zero middle t,
+finite QPN must have a rank-one DTD or DBD in the full leading action.
+Regular finite NPQ with the t-zero profile has middle binary scale at
+most twice the binary-zero trace on the pair divided by three.
+[C-R90](tracks/C-collatz/notes/C-R90.md) ·
+[C-R91](tracks/C-collatz/notes/C-R91.md) ·
+[C-R92](tracks/C-collatz/notes/C-R92.md)

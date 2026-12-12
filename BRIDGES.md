@@ -908,3 +908,18 @@ In Track C, [the common invariant line](tracks/C-collatz/notes/C-R89.md)
 allows arbitrary binary and ternary factors in the masks on either
 side of a trit-one pad. This extends the leading calculation used in
 the finite binary balances to words with interspersed trits.
+
+## X0019 · 2026-12-11
+
+[A-R242](tracks/A-reflection-algebra/notes/A-R242.md) uses the global
+divisibility theorem in Lineages `Proofs.Dec8.IV6EpsilonDoubleGlobal`
+at `0b62da0e` to match entire intervals of epsilon indices. The
+last exponent of a positive offset determines both exact caps. This
+converts an ordinary row calculation into a simultaneous replacement
+for the II-6 two-block test, including challenges in the gaps.
+
+In dimension four the same pair line controls the action on a masked
+word in [QPN](tracks/C-collatz/notes/C-R90.md) and the kernel of an
+ambient product in [the zero-t case](tracks/C-collatz/notes/C-R92.md).
+Its annihilating row gives the positive weights used to bound the
+[NPQ link](tracks/C-collatz/notes/C-R91.md) when F is invertible.
