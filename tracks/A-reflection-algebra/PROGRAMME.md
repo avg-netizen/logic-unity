@@ -1189,3 +1189,8 @@ it through arbitrarily many packed and X-layout copies.
 [A-R358](notes/A-R358.md) tags every actual fourth cold
 endpoint with its literal older band and records the
 swept prefix that its future bare-head request retains.
+
+[A-R359](notes/A-R359.md) proves that every remaining
+bare exit of the actual wide seed rereads its literal
+older band in one rank-preserving move. The exact
+seed rank is the supremum over these reread targets.

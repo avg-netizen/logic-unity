@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.WidePackedX
 import LogicUnity.CrossRepo.WideRenewalReplay
+import LogicUnity.CrossRepo.WideBareBandBuild
 
 /-! An outer E at the cold owner shifts the entire packed
 word. If the last packet has a child, the next actual E
@@ -11,6 +12,7 @@ open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6 LogicUnity.Lanes.AstraA6.
 open LogicUnity.CrossRepo.WidePackedX WidePackedWord WideCoreDeletion WideHeadHistory
 open LogicUnity.CrossRepo.WideXDrain WideRenewalReplay WideCompletionWord
 open LogicUnity.CrossRepo.WidePacketWord WideMixedLimit WideLimitPair
+open LogicUnity.CrossRepo.WideBareRibbon WideBareBandBuild
 
 def ColdWord.frame {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) : XFrame V.u V.v 0 where
   older := V.older
@@ -48,8 +50,11 @@ structure Opened {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) where
 def Opened.pattern {Q : Pat} {k depth : ℕ} {V : ColdWord Q k depth} (S : Opened V) : Pat :=
   S.older++S.window
 
-theorem ColdWord.outer_E {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) (m : ℕ) :
-    ∃ S : Opened V,S.packed.word=V.packed.word ∧ E Q (m+1)=some S.pattern := by
+theorem ColdWord.outer_E_withBand {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) (m : ℕ) :
+    ∃ S : Opened V,S.packed.word=V.packed.word ∧ E Q (m+1)=some S.pattern ∧
+      (Nonempty (Band V.older V.u V.v V.owner)→Nonempty (Band S.older V.u V.v S.owner)) ∧
+      S.older=V.older++(ColdWord.frame V).layout.blocks V.owner (2^(m+1)-1) ∧
+      S.owner=V.owner+(ColdWord.frame V).layout.width*(2^(m+1)-1) := by
   let F := ColdWord.frame V
   let n := 2^(m+1)-1
   let d := F.layout.width*n
@@ -73,7 +78,14 @@ theorem ColdWord.outer_E {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) (m :
     rfl
   change E F.pattern (m+1)=some (P++F.layout.atRow (F.owner+F.layout.width*n)) at e
   rw [map,ColdWord.frame_shape V] at e
-  exact ⟨S,rfl,e⟩
+  refine ⟨S,rfl,e,?_,rfl,rfl⟩
+  rintro ⟨band⟩
+  exact ⟨append_layout F band V.packed (Or.inr ⟨rfl,rfl⟩) n⟩
+
+theorem ColdWord.outer_E {Q : Pat} {k depth : ℕ} (V : ColdWord Q k depth) (m : ℕ) :
+    ∃ S : Opened V,S.packed.word=V.packed.word ∧ E Q (m+1)=some S.pattern := by
+  obtain ⟨S,word,e,_,_,_⟩ := ColdWord.outer_E_withBand V m
+  exact ⟨S,word,e⟩
 
 def Opened.packetPrefix {Q : Pat} {k depth : ℕ} {V : ColdWord Q k depth}
     (S : Opened V) (w : List ℕ) : Pat :=
