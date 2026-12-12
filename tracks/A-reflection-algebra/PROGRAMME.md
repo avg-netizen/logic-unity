@@ -959,3 +959,8 @@ the prefix. The rank obligation is now at these explicit limits.
 two raw M moves at the archived even slice, then one forced
 deletion exposing the earlier request. The proof distinguishes
 the nonzero translated head from the original native head.
+
+[A-R315](notes/A-R315.md) runs the entire translated backward
+sweep in exactly 3r moves for 2r moving words. The remaining
+bottom slice is backed by a source invariant on every actual
+sibling path, including all old low names and odd predecessors.

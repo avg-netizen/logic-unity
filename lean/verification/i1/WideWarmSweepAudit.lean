@@ -1,0 +1,6 @@
+import LogicUnity.CrossRepo.WideWarmSweep
+import LogicUnity.CrossRepo.WideWarmBottomSource
+
+#print axioms LogicUnity.CrossRepo.WideWarmSweep.sweep_detailed
+#print axioms LogicUnity.CrossRepo.WideWarmSweep.even_sweep_to_bottom
+#print axioms LogicUnity.CrossRepo.WideWarmBottomSource.actual_bottom_source
