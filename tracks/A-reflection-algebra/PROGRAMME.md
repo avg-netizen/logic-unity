@@ -1661,3 +1661,10 @@ base, root, two rows (2,3,i,i+1)/1 would rank p_BO. Six-entry
 step-2 rows can be erased under a protection condition. The
 stage formula of A-R742 is proved. The obstruction is now a
 wide call that reads one face of a completed packet.
+
+[A-R763–767](notes/A-R767.md), second run of the wide lane:
+the two smallest open patterns are ranked, as members of a
+class with protected five-entry rows in which base names may
+move. The clean width-six problem is reduced to one
+six-entry transient row over a ranked prefix in three
+explicit cases.

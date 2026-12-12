@@ -1083,3 +1083,23 @@ source and terminal grammars of a complete BO reset. The preserved
 archive remains available, but a further operation comparison must
 handle terminal owners with a gap of at least active-span plus three.
 There is no nontrivial iteration of the existing seven-row Reset relation.
+
+## 2026-12-12 · Transfers applied in logic-lineages
+
+Earlier entries say that the Lineages checkout is unchanged. That is
+no longer true. On the local branch `work/unity-transfers-20261212`
+of logic-lineages (commit `656488a5`, from `e8d8159c`, not pushed):
+
+| Problem | What was applied | Grade there |
+| --- | --- | --- |
+| III-25 | `Proofs.III25.dj_freeness_supplier : DJFreenessSupplier`, by porting the nineteen `Seed*` modules; seven dependants restated without the premise | Lean in Lineages, built |
+| IV-6 | Note with the six statements of `CapClosure`, `OneRowCore`, `FirstAdditivePair`; discharges `hClosed` of Lineages' `all_levels_eq_unbounded_of_closed` | Lean external, pinned to Unity `37eb2281587e` |
+| II-6 | Note with the five statements of `LevelCore`, `FiniteLevelExtension`, `OneRowCore` | Lean external, pinned, partial |
+
+No status category changed. III-25's recurrence and `SourceUnbounded`,
+IV-6's native ordinal identification and II-6's full core stay open.
+The IV-6 and II-6 proofs are not ported: their import closures are 273
+and 310 Unity modules. The entries are author-side and unreviewed in
+Lineages' sense. The earlier verification apparatus
+(`lean/verification/`) only checked Unity proofs against a pinned copy
+of Lineages files; it never wrote to Lineages.

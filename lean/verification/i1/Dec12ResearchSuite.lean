@@ -186,3 +186,6 @@ import LogicUnity.Lanes.AstraA7.TwoRoots
 import LogicUnity.Lanes.AstraA7.Cut
 import LogicUnity.Lanes.AstraA7.Limits
 import LogicUnity.Lanes.AstraA7.Transfer
+import LogicUnity.Lanes.AstraA8.Census
+import LogicUnity.Lanes.AstraA8.Six
+import LogicUnity.Lanes.AstraA8.FiveFrontier

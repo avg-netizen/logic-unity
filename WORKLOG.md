@@ -2485,3 +2485,19 @@ Astra 6.3 (high). Twelve new modules in `AstraA7`; `lake build` of all
 of them succeeded here (3,616 jobs), no `sorry`. Filed as
 [A-R762](tracks/A-reflection-algebra/notes/A-R762.md); registered in
 `Dec12ResearchSuite.lean`. Run log not committed.
+
+## 2026-12-12 · Lineages transfers applied; lane I1-wide run 2 filed
+
+Transfers, at the user's instruction, on a new local branch of
+logic-lineages, `work/unity-transfers-20261212`, commit `656488a5`,
+not pushed. III-25: nineteen `Seed*` modules ported to
+`lean/Proofs/Dec12/Seed/` (imports renamed only), and
+`Proofs/Dec12/DJSupplier.lean` proves `DJFreenessSupplier` and
+restates seven dependants without the premise;
+`lake build Proofs.Dec12.DJSupplier` succeeded there (1,205 jobs).
+IV-6 and II-6: notes with exact statements and a pin; not ported
+(closures of 273 and 310 modules). Status rows amended in
+`notes/original-problem-status.md` and `.json`; categories unchanged.
+
+Lane `I1-wide` run 2 filed from its report as
+[A-R767](tracks/A-reflection-algebra/notes/A-R767.md); not rebuilt.

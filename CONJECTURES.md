@@ -2531,3 +2531,13 @@ when p_BO does.
 Is base, root at 3, (2,3,4,5)/1, (2,3,5,6)/1 ranked? By
 `bo_necessary` a positive answer ranks p_BO. Replaces the conjecture
 for general k as the first target.
+
+**RESOLVED (the two smallest open patterns).**
+[A-R767](tracks/A-reflection-algebra/notes/A-R767.md):
+base, (0,1,2,3,4)/2 followed by (2,4,5)/1 or (0,1,4,5)/1 is ranked,
+with no completion on any path.
+
+**DEFINITION (the width-six residual).**
+A-R767, `six_iff` and `SixGap`: the clean patterns with rows of at
+most six entries are all ranked exactly when one six-entry transient
+row over a ranked prefix cannot fail in three listed ways.
