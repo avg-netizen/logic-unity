@@ -2547,3 +2547,14 @@ One fresh session, 78 turns, $4.10, no fallback. Cloned openai/math at
 `lanes/claudep/T-transfers/REPORT.md`. Verdict on all three of the
 supervisor's touchpoints: no transfer. Total for the three claudep
 sessions: $9.77.
+
+## 2026-12-12 · claudep session U2-L5 (Fable 5.2 high, API credits)
+
+One fresh session, 20 turns, $2.51, no fallback. LU-C-L5 in general is
+formalized: `lean/LogicUnity/Lanes/FableC1/Pumping.lean`
+(`pumping_nat_lcm`, `pumping_real_lcm` and two general lemmas). The
+session reports a successful build and standard axioms; filed from its
+report (`lanes/claudep/U2-L5/REPORT.md`). No hand-only lemma remains
+under Theorem N (LU-C-T7). Its next step: Theorem N in arbitrary
+dimension as a certificate reduction, then a search for the dimension-4
+certificate.

@@ -1354,8 +1354,8 @@ dimension 2 (`eval_restrict`, `target_dim2General`).
 
 **LU-C-K5** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R11).
 `sq_sq_ge_sq_dim3`, `dim3_natural`: LU-C-T7 for d = 3. With `dim2_natural` and
-`target_dim2General` all of LU-C-T7 is kernel-checked. LU-C-L5 in general is not
-formalized (LU-C-L6: see its entry).
+`target_dim2General` all of LU-C-T7 is kernel-checked. LU-C-L5 in general and
+LU-C-L6: kernel-checked 2026-12-12, see their entries.
 
 **LU-C-T9** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R11). *End
 conditions.* Any dimension, real entries; K = last column of D_▷, L = first row of D_◁.
@@ -1384,12 +1384,20 @@ interpretation of dimension 3 found none (no evidential weight). The triangular 
 asked for by the supervisor is not proved; known constraints on it are listed in
 C-R13 §4.
 
-**LU-C-L5** — PROVED, 2026-12-09 (C-R07). *Pumping for natural matrices.*
+**LU-C-L5** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-12 (claudep U2-L5);
+PROVED by hand 2026-12-09 (C-R07). *Pumping for natural matrices.*
 For a (d+1)×(d+1) non-negative integer matrix A with A[1][1] ≥ 1 and last row (0,…,0,1):
 A^(n+c) ≥ Aⁿ entrywise for n ≥ d − 1, c = lcm(1..d−1). EXECUTED on 110,149 random
 instances; the period is needed (swap of two states).
 Status 2026-12-09 (C-R11): the instance d = 3 (A⁴ ≥ A²) is kernel-checked
 (`sq_sq_ge_sq_dim3`); the general statement is not formalized.
+Status 2026-12-12 (claudep U2-L5, as reported by the session): the general statement is
+kernel-checked: `pumping_nat_lcm` (entries in ℕ), `pumping_real_lcm` (real matrices with
+natural entries, `MatGE`), in `Lanes/FableC1/Pumping.lean`; any `c` divisible by
+1, …, d−1 works (`pumping_nat`, `pumping_real`). The Lean proof is not the walk injection:
+it splits at the first return to the start state (`pump_colRestrict`) and at the first
+visit to states 1 and d+1 (`pow_add_ge_of_monotone_rows`). `sq_sq_ge_sq_dim3` is recovered
+as `sq_sq_ge_sq_dim3'`.
 
 **LU-C-T7** — PROVED, with EXECUTED certificates, 2026-12-09 (C-R07). *Theorem N.*
 No natural matrix interpretation of dimension ≤ 3 (unbounded entries, no shape assumption)
@@ -1397,6 +1405,9 @@ orients all rules of 𝒯 weakly and one strictly. Certificates: 47 → 425 for 
 31 → 283 and 145 → 577 for d = 3. Closes "dimension 2, general" (LU-C-K3 had "unknown")
 and contains LU-C-T2. Arctic interpretations over ℕ ∪ {−∞}: the same argument appears to
 apply; not claimed (definition from memory).
+Status 2026-12-12 (claudep U2-L5): no hand-only lemma remains under Theorem N. LU-C-L5
+is kernel-checked in general (`pumping_real`); the theorem itself was already
+kernel-checked for d ≤ 3, through the instances `A·A ≥ A` and `A⁴ ≥ A²` of L5.
 
 **LU-C-K4** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R08).
 `cert47_runs` (◁202▷ →⁺ ◁20202▷, 146 steps, by `decide`); `theorem_S` (LU-C-T6, every
