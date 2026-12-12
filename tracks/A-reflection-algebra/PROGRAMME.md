@@ -1487,3 +1487,8 @@ native root source to its original carrier word.
 source to the reentered root. Its original payload is empty,
 so the seed rank reduces to literal reentered empty carriers.
 The required strict descent within that class is still open.
+
+- [A-R615–618](notes/A-R618.md): early residues call the
+  earlier parent; the exposed atom/first-row pair contracts
+  exactly. The unshifted late residue deletes at the
+  original odd seam and reads the preceding even slot.
