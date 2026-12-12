@@ -50,7 +50,7 @@ def unzip(rows):
     return tuple(zip(*rows))
 
 
-def compare(n, child):
+def early_state(n, child):
     """Check every row at all 2n steps through the purely alternating phase."""
     assert n >= 1 and blp.length(child) == 4+3*n
     p, b, c, w = 3, 4+3*n, 6+3*n, ()
@@ -85,7 +85,11 @@ def compare(n, child):
     assert blp.length(pattern) == 5*n*n+4*n+5
     assert len(w) == 2*n-1
     assert tuple(zip(*pattern))[c-1:] == tuple(ribbon(w, p, c))
-    return blp.length(pattern)
+    return pattern, (*w, p), c
+
+
+def compare(n, child):
+    return blp.length(early_state(n, child)[0])
 
 
 if __name__ == "__main__":

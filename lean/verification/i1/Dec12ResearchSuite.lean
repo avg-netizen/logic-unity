@@ -16,3 +16,4 @@ import LogicUnity.CrossRepo.CopyLinkWords
 import LogicUnity.CrossRepo.WideCompletionWord
 import LogicUnity.CrossRepo.WideCompletionSecond
 import LogicUnity.CrossRepo.WideCompletionRibbon
+import LogicUnity.CrossRepo.WideNormalizationTrace

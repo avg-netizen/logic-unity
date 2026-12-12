@@ -860,3 +860,10 @@ ribbon and gives an exact hand induction through all 2n
 early moves. Lean checks its general one-completion rule,
 and full-row replay checks the finite controls. The residual
 long ribbon still needs an all-width cleanup and rank analysis.
+
+[A-R297](notes/A-R297.md) proves the final cleanup for every
+dyadic width by a hand recurrence through previously retained
+windows. It reaches the exact next genuine limit on every
+positive E branch. Lean checks both general alternating M
+rules and the rank neutrality of mixed M/deletion traces.
+The ranks of the resulting limits still need to be determined.
