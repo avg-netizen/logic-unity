@@ -163,3 +163,4 @@ import LogicUnity.CrossRepo.RawStablePrefixAccess
 import LogicUnity.CrossRepo.RawCompletionTransport
 import LogicUnity.CrossRepo.RawCompleteReduction
 import LogicUnity.CrossRepo.RawCompletionConfluence
+import LogicUnity.CrossRepo.RawCompleteObstruction

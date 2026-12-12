@@ -1545,3 +1545,9 @@ entirely in the complete component.
 confluent on valid tapes. Its unique complete form
 commutes literally with the same E index. This is not
 a comparison of ordinal rank values.
+
+[A-R674–679](notes/A-R679.md) proves that the complete
+counterexample must use M infinitely often or return to
+strictly earlier cuts infinitely often on an M-free tail.
+Two consecutive limit openings cannot point into another
+replica; staying in the same replica strictly shrinks width.
