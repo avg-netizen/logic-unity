@@ -896,3 +896,8 @@ still needs to compose these local checks.
 every positive branch to its next genuine limit. It composes
 the two long M moves, the forced deletion, and the reverse
 archive recursion. The ranks of those next limits remain open.
+
+[A-R303](notes/A-R303.md) verifies the exact polynomial size
+and an executable family of next limits. The seed's rank
+exists exactly when those limits all have ranks, with the
+same ordinal supremum as in the original raw definition.

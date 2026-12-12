@@ -168,16 +168,27 @@ def lastSelected : (r : ℕ) → Site (2*r+1) → Site 1
   | 0,C => C
   | r+1,C => lastSelected r C.next.next
 
-theorem sweep {F : Pat} :
-    ∀ (r : ℕ) (C : Site (2*r+1)) (h : Ready F C) (even : Bool) (J : Frame F),
+theorem advance_length {F : Pat} {k : ℕ} (C : Site (k+1)) (h : Ready F C)
+    (even : Bool) (J : Frame F) (anchor : AnchorOK C even J.anchor) :
+    (exit C (advance C h even J anchor)).length=(entry C even J).length+2*C.spine.length+3*k+7 := by
+  have len := second_length C even J.preRows J.anchor J.start
+  rw [even_width] at len
+  simp only [exit,advance,List.length_append,evenRows_length,List.length_singleton,
+    entry,current]
+  omega
+
+theorem sweep_exact {F : Pat} :
+    ∀ (r : ℕ) (C : Site (2*r+1)) (_h : Ready F C) (even : Bool) (J : Frame F),
       AnchorOK (lastSelected r C) even J.anchor →
       ∃ K : Frame F, F.length+1<K.anchor ∧
-        Replay (3*r+2) (entry (lastSelected r C) even J) (exit C K)
+        Replay (3*r+2) (entry (lastSelected r C) even J) (exit C K) ∧
+        (exit C K).length+r=(entry (lastSelected r C) even J).length+
+          (r+1)*(2*C.spine.length+7*r+7)
   | 0,C,h,even,J,anchor => by
     exact ⟨advance C h even J anchor,advance_later C h even J anchor,
-      advance_replay C h even J anchor⟩
+      advance_replay C h even J anchor,by simpa [lastSelected,Nat.add_assoc] using advance_length C h even J anchor⟩
   | r+1,C,h,even,J,anchor => by
-    obtain ⟨K,Klate,first⟩ := sweep r C.next.next h.next.next even J anchor
+    obtain ⟨K,Klate,first,count⟩ := sweep_exact r C.next.next h.next.next even J anchor
     have inside := stop_bound h.next.odd
     rw [odd_stop] at inside
     have pop : Replay 1 (exit C.next.next K) (entry C true K) :=
@@ -189,10 +200,27 @@ theorem sweep {F : Pat} :
       rw [even_stop] at eh
       exact eh.trans_lt Klate
     have last := advance_replay C h true K good
-    refine ⟨advance C h true K good,advance_later C h true K good,?_⟩
-    have out := (first.append pop).append last
-    rw [show 3*(r+1)+2=3*r+2+1+2 by omega]
-    exact out
+    refine ⟨advance C h true K good,advance_later C h true K good,?_,?_⟩
+    · have out := (first.append pop).append last
+      rw [show 3*(r+1)+2=3*r+2+1+2 by omega]
+      exact out
+    · have lenPop : (entry C true K).length+1=(exit C.next.next K).length := by
+        unfold entry exit
+        rw [after_pair_rows C]
+        simp
+      have lenLast := advance_length C h true K good
+      rw [Site.next_spine,Site.next_spine] at count
+      change (exit C (advance C h true K good)).length+(r+1)=
+        (entry (lastSelected r C.next.next) even J).length+((r+1)+1)*(2*C.spine.length+7*(r+1)+7)
+      ring_nf at lenLast count ⊢
+      omega
+
+theorem sweep {F : Pat} (r : ℕ) (C : Site (2*r+1)) (h : Ready F C)
+    (even : Bool) (J : Frame F) (anchor : AnchorOK (lastSelected r C) even J.anchor) :
+    ∃ K : Frame F, F.length+1<K.anchor ∧
+      Replay (3*r+2) (entry (lastSelected r C) even J) (exit C K) := by
+  obtain ⟨K,late,run,_⟩ := sweep_exact r C h even J anchor
+  exact ⟨K,late,run⟩
 
 theorem lastSelected_next : ∀ (r : ℕ) (C : Site (2*r+1)),
     finalSite (2*r+1) C=(lastSelected r C).next
@@ -202,8 +230,9 @@ theorem lastSelected_next : ∀ (r : ℕ) (C : Site (2*r+1)),
 private theorem last_odd_request (w : List ℕ) (a c : ℕ) :
     oddRow w a c=tallRequest w a c 0 := by simp [oddRow,tallRequest,tall,step]
 
-theorem normalize_even_width (r : ℕ) :
-    ∃ Z, Replay (7*r+8) (header++repeatWord (2*r+2)) Z ∧ case Z=.limit := by
+theorem normalize_even_width_exact (r : ℕ) :
+    ∃ Z, Replay (7*r+8) (header++repeatWord (2*r+2)) Z ∧ case Z=.limit ∧
+      Z.length=27*(r+1)*(r+1)+7*(r+1)+6 := by
   let k := 2*r+1
   let C := firstSite k
   let D := lastSelected r C
@@ -231,15 +260,14 @@ theorem normalize_even_width (r : ℕ) :
   }
   have anchor : AnchorOK D false J.anchor := ⟨fun _=>rfl,by simp⟩
   have first := candidate_early_run k
-  have first' : Replay (2*k+2) (header++repeatWord (k+1)) (entry D false J) := by
-    have H : C.final k=entry D false J := by
-      rw [final_exact,E]
-      have w : S.spine++[S.parent]=selectedSpine D false := by
-        simp [S,Site.next,Site.middleSpine,selectedSpine,List.append_assoc]
-      rw [w,ribbon,last_odd_request]
-      simp [entry,current,currentRows,parityPad,J,List.append_assoc]
-    exact H ▸ first
-  obtain ⟨K,_,rest⟩ := sweep r C ready false J anchor
+  have H : C.final k=entry D false J := by
+    rw [final_exact,E]
+    have w : S.spine++[S.parent]=selectedSpine D false := by
+      simp [S,Site.next,Site.middleSpine,selectedSpine,List.append_assoc]
+    rw [w,ribbon,last_odd_request]
+    simp [entry,current,currentRows,parityPad,J,List.append_assoc]
+  have first' : Replay (2*k+2) (header++repeatWord (k+1)) (entry D false J) := H ▸ first
+  obtain ⟨K,_,rest,count⟩ := sweep_exact r C ready false J anchor
   have rootBase : base<+:C.preRows := by
     change base<+:header++body k++promoted (7+3*k)
     have h : base<+:header := ((List.prefix_append ..).trans (List.prefix_append ..))
@@ -252,10 +280,26 @@ theorem normalize_even_width (r : ℕ) :
     exact rootBase.trans (List.prefix_append ..)
   have short := short_end C K.preRows K.anchor K.start (by rfl) (by rfl)
     K.start_at K.anchor_large K.before (fbase.trans K.retained) K.stable
-  refine ⟨_,?_,short.2⟩
-  have whole := (first'.append rest).append short.1
-  rw [show 7*r+8=(2*k+2)+(3*r+2)+2 by dsimp [k]; omega]
-  exact whole
+  refine ⟨_,?_,short.2,?_⟩
+  · have whole := (first'.append rest).append short.1
+    rw [show 7*r+8=(2*k+2)+(3*r+2)+2 by dsimp [k]; omega]
+    exact whole
+  · have h0 : (entry D false J).length=5*(2*r+2)*(2*r+2)+4*(2*r+2)+5 := by
+      rw [←H]
+      exact candidate_early_length k
+    have h1 : (WideLimitPair.paired K.preRows K.anchor K.start).length=(exit C K).length := by
+      simp [WideLimitPair.paired,exit,C,firstSite,evenRows_length]
+    change (exit C K).length+r=(entry D false J).length+(r+1)*(2*C.spine.length+7*r+7) at count
+    have hs : C.spine.length=0 := rfl
+    rw [h0,hs] at count
+    rw [h1]
+    ring_nf at count ⊢
+    omega
+
+theorem normalize_even_width (r : ℕ) :
+    ∃ Z, Replay (7*r+8) (header++repeatWord (2*r+2)) Z ∧ case Z=.limit := by
+  obtain ⟨Z,run,lim,_⟩ := normalize_even_width_exact r
+  exact ⟨Z,run,lim⟩
 
 theorem positive_E_normalizes (m : ℕ) :
     ∃ Q Z, E seed (m+1)=some Q ∧ Replay (7*2^m+1) Q Z ∧ case Z=.limit := by
