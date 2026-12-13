@@ -113,6 +113,10 @@ prefix of such an X is then ranked. Use this instead of proving tests with
 no rank premise on the saved history: the target for p_BO is a one-row
 closure over ranked prefixes inside `Under P`.
 
+`RawRelativeMoving.moving_under` is the same with the extra hypothesis
+`¬ Affine X` (`RawAffineTransient.Affine`): transient rows that copy an
+interval without redirecting a reference need no argument.
+
 ## Working rules
 
 - Coordinate edits within the lane directories assigned in the current

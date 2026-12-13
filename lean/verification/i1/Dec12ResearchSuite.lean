@@ -297,3 +297,4 @@ import LogicUnity.Lanes.AstraA8.HistoryStock
 import LogicUnity.Lanes.AstraA8.InnerLight
 import LogicUnity.Lanes.AstraA8.LowReturn
 import LogicUnity.Lanes.AstraA8.SupplierCut
+import LogicUnity.CrossRepo.RawRelativeMoving

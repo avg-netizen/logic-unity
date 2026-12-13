@@ -2720,3 +2720,10 @@ I1-completion run 7: 11 modules, 160 theorems; `four_cofinal`. I1-wide
 run 7: 8 modules, 72 theorems; `alternatives_iff`. Filed from reports;
 `check_i1_lanes.py --sync` only (113 lane modules), gate not run.
 Eighth briefs hand both lanes `ranked_of_under`.
+
+## 2026-12-13 · Relative closure for moving rows (A-R790 addendum)
+
+`RawRelativeMoving.lean`: `relative_moving`, `moving_under`,
+`moving_frontier_under`; compiled once in the main thread, standard
+axioms. Per the user, no further work on the openai/math catalogue
+unless a result bears on Unity.
