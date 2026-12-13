@@ -414,20 +414,19 @@ theorem local_routes_of_mixed_band {S : ℕ→Bool}
 /-- From a ranked native donor, the entire internal test region is
 accessible in the changed context. A single fixed frontier covers all future internal demands even
 with canonical limits interleaved among moving copies. -/
-theorem mixed_test_accessible {S : ℕ→Bool}
-    (F : Ren H.length K.length (fun x=>S x=true) f) (b3 : 3≤b) (bH : b≤H.length)
+theorem mixed_test_accessible_by_guards
+    (F : Ren H.length K.length L f) (b3 : 3≤b) (bH : b≤H.length)
     (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
     (source : Stable (H++B)) (left : Stable H) (right : Stable K)
-    (on : OnRows (fun x=>S x=true) B) (band : MixedBand b B) (mark : ∀ x≥b,S x=true)
-    (frontier : ∀ u, b<u → u≤H.length → ∃ c≤b,safeCut H K S f u=some c)
+    (on : OnRows L B) (band : MixedBand b B) (marked : L b)
+    (guard : ∀ C, OnRows L C → MixedBand b C → LocalRoutes H K L f (K++C.map (mapRow f)))
     (rank : Ranked (H++B)) :
     Acc (TestStep K) (K++B.map (mapRow f)) := by
-  have marked : S b=true := mark b le_rfl
   have flo : f b≤K.length := F.low marked bH
   have fhi : 3≤f b := F.big marked b3
   have go : ∀ X, Acc (TransGen (StepR rawStep)) X →
     ∀ D, X=H++D → Valid X → Stable X → Valid (K++D.map (mapRow f)) →
-    OnRows (fun x=>S x=true) D → MixedBand b D → Acc (TestStep K) (K++D.map (mapRow f)) := by
+    OnRows L D → MixedBand b D → Acc (TestStep K) (K++D.map (mapRow f)) := by
     intro X acc
     induction acc with
     | intro X ax ih =>
@@ -436,9 +435,9 @@ theorem mixed_test_accessible {S : ℕ→Bool}
       have ranked := (ranked_iff_acc valid).mpr (acc_transGen_iff.mp (.intro _ ax))
       refine Acc.intro _ ?_
       intro Y st
-      have paid : DemandedTestStep H K (fun x=>S x=true) f Y (K++D.map (mapRow f)) := by
+      have paid : DemandedTestStep H K L f Y (K++D.map (mapRow f)) := by
         rcases st with inner|pop
-        · exact .inl ⟨inner,local_routes_of_mixed_band F b3 bH cover bd mark frontier⟩
+        · exact .inl ⟨inner,guard D cover bd⟩
         exact .inr pop
       obtain ⟨U,eq,lt,vu,su,wu,markedU⟩ :=
         demanded_test_counterpart F valid out stable left right cover ranked paid
@@ -449,6 +448,17 @@ theorem mixed_test_accessible {S : ℕ→Bool}
       rw [eq]
       exact ih _ lt U rfl vu su (eq ▸ wu) markedU bandU
   exact go _ (acc_transGen_iff.mpr ((ranked_iff_acc v).mp rank)) B rfl v source w on band
+
+theorem mixed_test_accessible {S : ℕ→Bool}
+    (F : Ren H.length K.length (fun x=>S x=true) f) (b3 : 3≤b) (bH : b≤H.length)
+    (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
+    (source : Stable (H++B)) (left : Stable H) (right : Stable K)
+    (on : OnRows (fun x=>S x=true) B) (band : MixedBand b B) (mark : ∀ x≥b,S x=true)
+    (frontier : ∀ u, b<u → u≤H.length → ∃ c≤b,safeCut H K S f u=some c)
+    (rank : Ranked (H++B)) :
+    Acc (TestStep K) (K++B.map (mapRow f)) :=
+  mixed_test_accessible_by_guards F b3 bH v w source left right on band (mark b le_rfl)
+    (fun _ tracked mixed=>local_routes_of_mixed_band F b3 bH tracked mixed mark frontier) rank
 
 theorem mixed_external_failure {S : ℕ→Bool}
     (F : Ren H.length K.length (fun x=>S x=true) f) (b3 : 3≤b) (bH : b≤H.length)
