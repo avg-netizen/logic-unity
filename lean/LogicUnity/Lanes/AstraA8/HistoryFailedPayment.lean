@@ -131,22 +131,26 @@ theorem payment_shift_inherit {C : Pat} (shift : SparseMove Γ p B g)
 single receiving context. Its strict native prefixes then carry
 block certificates, which reestablish all old saves in the actual
 receiving prefix of the first remaining failed call. -/
-theorem failed_clear_payment (pLinked : H.length+1=p) (lo : 3≤p)
+theorem failed_clear_payment_marked {E : ℕ→ℕ→Stamp→Prop} (pLinked : H.length+1=p) (lo : 3≤p)
     (v : Valid (H++D)) (clean : Clean (H++D)) (rank : A (H++D))
-    (older : ∀ x∈Γ,x<p) (clear : Clear Γ p D) (fail : ¬Block Γ p D) :
+    (older : ∀ x∈Γ,x<p) (clear : Clear Γ p D)
+    (origins : ∀ t∈D,src t≤H.length → E (src t) (hd t) (stamp t)) (fail : ¬Block Γ p D) :
     ∃ (g : ℕ→ℕ) (K C : Pat) (t : R),
       SparseMove Γ p (C++[t]) g ∧ K.length+1=g p ∧ Real (Γ.map g) K ∧
       hd t∈Γ ∧ hd t<src t ∧ src t∈Γ ∧ src t≤H.length ∧
       ReflTransGen (StepR rawStep) (H++C++[t]) (H++D) ∧
       TransGen (StepR rawStep) (H++C) (H++D) ∧ A (H++C) ∧ Block Γ p C ∧
       Obstruction (Γ.map g) (K++C.map (mapRow g)) (mapRow g t) ∧
-      Horizon (Γ.map g) (mapRow g t) := by
+      Horizon (Γ.map g) (mapRow g t) ∧ E (src t) (hd t) (stamp t) := by
   have baseH : base<+:H := List.prefix_of_prefix_length_le v.starts (List.prefix_append ..)
     (by change 2≤H.length;omega)
   let S := PaymentNames Γ p D
+  let Fml := fun p a s=>SavedExit Γ p a s ∧ E p a s
   let Bad (X : Pat) :=
-    ∃ V,X=H++V ∧ Valid X ∧ Clean X ∧ Mark H.length S (SavedExit Γ) V ∧ ¬Block Γ p V
-  have init : Bad (H++D) := ⟨D,rfl,v,clean,clear_payment_mark pLinked v clear,fail⟩
+    ∃ V,X=H++V ∧ Valid X ∧ Clean X ∧ Mark H.length S Fml V ∧ ¬Block Γ p V
+  have rawMark := clear_payment_mark pLinked v clear
+  have init : Bad (H++D) := ⟨D,rfl,v,clean,
+    ⟨rawMark.1,fun t mt past=>⟨rawMark.2 t mt past,origins t mt past⟩⟩,fail⟩
   obtain ⟨X,path,ax,⟨V,form,vX,cX,marked,noBlock⟩,minimal⟩ :=
     minimal_trans (R:=TransGen (StepR rawStep)) (fun a b=>a.trans b)
       (acc_transGen_iff.mpr rank) init
@@ -157,11 +161,12 @@ theorem failed_clear_payment (pLinked : H.length+1=p) (lo : 3≤p)
   subst X
   have ra := acc_transGen_iff.mp ax
   have smallerPaid (T : Pat) (below : TransGen (StepR rawStep) (H++T) (H++V))
-      (vT : Valid (H++T)) (cT : Clean (H++T)) (m : Mark H.length S (SavedExit Γ) T) :
+      (vT : Valid (H++T)) (cT : Clean (H++T)) (m : Mark H.length S Fml T) :
       Block Γ p T := by
     by_contra bad
     exact minimal _ below ⟨T,rfl,vT,cT,m,bad⟩
-  have clearV := marked_payment_clear pLinked marked
+  have clearV := marked_payment_clear pLinked
+    ⟨marked.1,fun t mt past=>(marked.2 t mt past).1⟩
   obtain ⟨I,g,K,sub,shift,pin,U,tape,unranked⟩ := ((block_failure_cases).mp noBlock).resolve_left
     (fun no=>no clearV)
   have full : I=V := by
@@ -184,10 +189,10 @@ theorem failed_clear_payment (pLinked : H.length+1=p) (lo : 3≤p)
     ⟨F0.baseLen,F0.le,fun x hx=>⟨⟨.inl hx,.inl hx⟩,F0.small x hx⟩,
       F0.fix,fun x hx=>⟨⟨.inr (.inr (.inl (by omega))),.inr (.inr (.inl (by omega)))⟩,
         F0.high x hx⟩,F0.shift,fun x y=>F0.lt x.2 y.2⟩
-  have paired : Mark H.length Capped (SavedExit Γ) V :=
+  have paired : Mark H.length Capped Fml V :=
     ⟨fun t mt x mx=>⟨marked.1 _ mt _ mx,(clear_payment_mark pLinked vX clearV).1 _ mt _ mx⟩,marked.2⟩
   have ih (T : Pat) (below : TransGen (StepR rawStep) (H++T) (H++V))
-      (vT : Valid (H++T)) (cT : Clean (H++T)) (keep : Mark H.length Capped (SavedExit Γ) T)
+      (vT : Valid (H++T)) (cT : Clean (H++T)) (keep : Mark H.length Capped Fml T)
       (testT : Tape (K++T.map (mapRow g))) : A (K++T.map (mapRow g)) := by
     have paid := smallerPaid T below vT cT ⟨fun _ mr _ mx=>(keep.1 _ mr _ mx).1,keep.2⟩
     have go := payment_shift_inherit shift (fun _ mr _ mx=>(keep.1 _ mr _ mx).2.1)
@@ -204,7 +209,7 @@ theorem failed_clear_payment (pLinked : H.length+1=p) (lo : 3≤p)
   have horizon := payment_horizon shift older (fun u mu x mx=>(paired.1 u mu x mx).2)
     (by simp : t∈C++[t])
   have sourceOld : src t∈Γ := by
-    rcases paired.2 t (by simp) exit with small|saved
+    rcases (paired.2 t (by simp) exit).1 with small|saved
     · have low : src (mapRow g t)≤2 := by rw [source,shift.fix _ small];exact small
       exact (no_base_exit low tt.bad).elim
     exact saved
@@ -242,7 +247,22 @@ theorem failed_clear_payment (pLinked : H.length+1=p) (lo : 3≤p)
     · exact saved
     · omega
     exact (nativeMove.not_ge (free _ sourceOld).le).elim
-  exact ⟨g,K,C,t,shift,pin,U,headOld,nativeMove,sourceOld,exit,route,before,nativeC,paid,obstruction,horizon⟩
+  exact ⟨g,K,C,t,shift,pin,U,headOld,nativeMove,sourceOld,exit,route,before,nativeC,paid,obstruction,horizon,(paired.2 t (by simp) exit).2⟩
+
+theorem failed_clear_payment (pLinked : H.length+1=p) (lo : 3≤p)
+    (v : Valid (H++D)) (clean : Clean (H++D)) (rank : A (H++D))
+    (older : ∀ x∈Γ,x<p) (clear : Clear Γ p D) (fail : ¬Block Γ p D) :
+    ∃ (g : ℕ→ℕ) (K C : Pat) (t : R),
+      SparseMove Γ p (C++[t]) g ∧ K.length+1=g p ∧ Real (Γ.map g) K ∧
+      hd t∈Γ ∧ hd t<src t ∧ src t∈Γ ∧ src t≤H.length ∧
+      ReflTransGen (StepR rawStep) (H++C++[t]) (H++D) ∧
+      TransGen (StepR rawStep) (H++C) (H++D) ∧ A (H++C) ∧ Block Γ p C ∧
+      Obstruction (Γ.map g) (K++C.map (mapRow g)) (mapRow g t) ∧
+      Horizon (Γ.map g) (mapRow g t) := by
+  obtain ⟨g,K,C,t,shift,pin,U,head,move,source,out,route,before,native,paid,bad,hz,_⟩ :=
+    failed_clear_payment_marked pLinked lo v clean rank older clear (E:=fun _ _ _=>True)
+      (fun _ _ _=>trivial) fail
+  exact ⟨g,K,C,t,shift,pin,U,head,move,source,out,route,before,native,paid,bad,hz⟩
 
 /-- A failed clean payment cannot occur with only one distinct
 saved address. This is a block theorem, including actual moving
