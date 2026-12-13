@@ -1,0 +1,216 @@
+Building 690 local modules
+Completed 690 of 690 failed {} blocked 0
+LogicUnity.Lanes.AstraA8.Wide.Excess.init_ranked_of_small_excess
+  (h :
+    ∀ (Q : Pat),
+      Under initChild Q →
+        Valid Q →
+          LogicUnity.Lanes.AstraA2.Stable Q →
+            case Q = Case.M → trace Q ⊆ [(4, 1), (6, 2)] → Ranked (List.dropLast Q) → Ranked Q) :
+  Ranked LogicUnity.Lanes.AstraA.Named.init
+LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_rows_balanced {Q : Pat} {r : Row × ℕ}
+  (u : Under LogicUnity.Lanes.AstraA.Named.init Q) (ne : Q ≠ LogicUnity.Lanes.AstraA.Named.init) (m : r ∈ Q)
+  (large : 8 ≤ List.length r.1) : List.length r.1 ≤ 2 * r.2 + 1
+LogicUnity.Lanes.AstraA8.Wide.Excess.outside805_separate : ¬Under LogicUnity.Lanes.AstraA.Named.init outside805
+LogicUnity.Lanes.AstraA8.Wide.Excess.fan_separate {k : ℕ} (lo : 3 ≤ k) :
+  ¬Under LogicUnity.Lanes.AstraA.Named.init (Wide.history k ++ [Wide.fan k])
+'Dec13I1.fresh_stem_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA8.Transform.History.rankViaSimpleStem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA8.Wide.Excess.init_ranked_of_small_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_rows_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.Lanes.AstraA8.Wide.Excess.outside805_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.Lanes.AstraA8.Wide.Excess.fan_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_relay_ends :
+  Ranked (LogicUnity.Lanes.AstraA7.Stages.startTape 3) ↔
+    ∀ (m : ℕ), Ranked (RawThreePairFirst.relayEnd (2 ^ (m + 1) - 1))
+LogicUnity.Lanes.AstraA8.Transform.History.six_iff_hard : LateClosure Six ↔ HardFresh
+'LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_relay_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_expand: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_copies: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_rows_balanced._simp_1_2: [propext]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_copied._proof_1_5: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.rankViaSimpleStem: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_map: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_step_fewer_slots._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.expanded_snoc: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_ranked_of_small_excess: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_child_valid: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_all_stripes.match_1_1: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_relay_ends._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.result.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_over_spine._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_over_spine._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_all_stripes: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.reclaimAbove: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple._simp_1_6: [propext]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.first_limit_exact: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.six_iff_hard: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_over_spine._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.face_trace._simp_1_2: [propext]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_below._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.fan_separate._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_step_fewer_slots._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple._proof_1_7: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_7: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_rows_balanced: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_under: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS _private.LogicUnity.CrossRepo.RawThreePairFirst.0.LogicUnity.CrossRepo.RawThreePairFirst.mChain.match_1.splitter: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_5: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_expand._simp_1_1: [propext]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_6: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.reclaimAbove._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_prefix_trace: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.restrictRight._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_5: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.mark.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_M: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relayEnd: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain.eq_def: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.first_child: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.fan_separate._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.restrictRight: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.saveAbove: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.face_trace._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.expanded: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_M._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.spine25: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_append: [propext]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.result: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeat_subset: [propext]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_relay_ends.match_1_4: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_7: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.fan_separate._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_call: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_rows_balanced._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain._unsafe_rec: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace.match_1: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.stripe: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.firstLimit: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace._f: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain._f: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_below: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.expanded_snoc._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.rank_mChain: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_rank_iff: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.face_trace: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.saveAbove._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace.eq_2: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.saveAbove._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.stripe.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.fan_separate: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace._sunfold: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_all_stripes.match_1_3: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.initChild: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_empty: [propext]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.rankViaSimpleStem._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace.eq_def: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.loan.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_put: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple._simp_1_1: [propext]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_over_spine: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_child_stable: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.reclaimAbove._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.loan: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain._sunfold: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_relay_ends.match_1_2: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.face_trace._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_finish: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain.match_1: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_valid: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.image.eq_1: [propext]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_iff_hard: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS _private.LogicUnity.CrossRepo.RawThreePairFirst.0.LogicUnity.CrossRepo.RawThreePairFirst.mChain.match_1.eq_2: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_relays: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain.eq_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS _private.LogicUnity.Lanes.AstraA8.WideExcess.0.LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace.match_1.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_copied._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.outside805_separate: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.reclaimAbove._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.first_limit_stable: [propext]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.first_limit_valid: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.three_rank_iff_relay_ends: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_copied._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.expanded_length: [propext]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.rank_M_iff: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_subset: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_6: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.outside805: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.HardFresh: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace._unsafe_rec: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.expanded.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.reclaimAbove._proof_1_5: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.SimpleStem: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.reclaimAbove._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_copied._proof_1_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.fillSimple._proof_1_5: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.mark: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_limit: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_child_trace: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_image._proof_1_8: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.mChain.eq_2: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS _private.LogicUnity.Lanes.AstraA8.WideExcess.0.LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace.match_1.splitter: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_8: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_step: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_M._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS _private.LogicUnity.CrossRepo.RawThreePairFirst.0.LogicUnity.CrossRepo.RawThreePairFirst.mChain.match_1.eq_1: []
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_step_fewer_slots: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_large_rows_balanced._simp_1_1: [propext]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_limit._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.expanded_snoc._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS _private.LogicUnity.Lanes.AstraA8.WideExcess.0.LogicUnity.Lanes.AstraA8.Wide.Excess.repeatTrace.match_1.eq_2: []
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.first_limit_kind: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.init_only: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.trace_under_except: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_copied: [propext, Classical.choice, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_copied._proof_1_4: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.Lanes.AstraA8.Wide.Excess.fan_separate._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_M._proof_1_3: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_ap._proof_1_1: [propext, Quot.sound]
+I1_DEC13_AXIOMS LogicUnity.CrossRepo.RawThreePairFirst.relay_M: [propext, Classical.choice, Quot.sound]
+I1_DEC13_CHECKED 7 162 132
