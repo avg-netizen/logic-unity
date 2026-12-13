@@ -2682,3 +2682,23 @@ the Lineages note now says so. It also found the Dec 6 restatements
 mostly superseded by Dec 7/8 proofs that never used the supplier.
 Lineages `lean/README.md` has no module register, so nothing was
 added there. Committed and pushed on the Lineages transfer branch.
+
+## 2026-12-13 · claudep session T3-screen (Fable 5.2 high, API credits)
+
+One fresh session, 142 turns, $7.89, no fallback. Families 378–384 of
+openai/math screened against the question catalogue: nine questions
+answered (4166, 4170, 5001, 498, 497, 1556, 1815, 2417, 1510) and four
+narrowed (3112, 3511, 354, 4160). Eighteen records appended to the
+mirror's `CLAIMS.json` (70 in all) and a note written at
+`thesis-catalog/research/openai-math-2026-12-13-screen.md`. The
+reductions from questions to upstream theorems are the session's own
+readings unless a published theorem is named; three answers rest on
+manuscript theorems outside the Lean artifact; the answer to 2417
+uses a fact about tori recalled, not checked. Running the December 12
+validator on 70 records marked the mirror as failing; the parent
+restored the archived passing receipts for the 52-record state (the
+failing copies are kept under `updates/2026-12-13/archive/`), and the
+70-record state is validated by `updates/2026-12-13/VALIDATION.json`.
+Vault-side files remain uncommitted. Report:
+`lanes/claudep/T3-screen/REPORT.md`. Total for eight claudep sessions:
+$33.03.

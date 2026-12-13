@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "ended_utc": "2026-12-13T07:22:25.385002+00:00",
+  "observed_fallback": false,
+  "session_id": "949e0125-4889-478a-8a83-56d63259f5e4",
+  "init_model": "claude-fable-5-2",
+  "api_key_source": "ANTHROPIC_API_KEY",
+  "result_type": "success",
+  "is_error": false,
+  "num_turns": 142,
+  "cost_usd": 7.891227599999999
+}
