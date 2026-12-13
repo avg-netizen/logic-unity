@@ -38,10 +38,11 @@ theorem six_plan_iff_paid (u : Worlds.Real Six Γ W) (s : Six W)
   obtain ⟨m,lo,le,no⟩ := due_mem.mp hx
   exact ⟨lo,le.trans pW,h _ m lo no⟩
 
-theorem six_paid_rank_or_native_charged_exit
+theorem six_paid_outcome_of_offer
     (u : Real Γ W) (w : Six W) (tape : Six (W++[q]))
     (big : 3≤hd q) (fit : Fits q (spanRows W q))
-    (strict : hd q < cutLo q) (saved : Saved Γ q) (horizon : Horizon Γ q)
+    (strict : hd q < cutLo q) (saved : Saved Γ q)
+    (off : Admitted Γ (W.take (cutLo q-1)).length (available W q) (act q))
     (paid : ∀ t∈spanRows W q,src t < cutLo q → act q (src t)≤2 ∨ act q (src t)∈Γ) :
     let Y := W++(spanRows W q).map (mapRow (act q))
     (Ranked (W++[q]) ∧ Real Γ Y) ∨ NativeChargedSixExit Γ W q := by
@@ -56,7 +57,6 @@ theorem six_paid_rank_or_native_charged_exit
   have cc : cutLo q∈Γ := by
     have e := saved _ (src_mem row) (by rw [mainSrc];exact c) le_rfl
     rwa [mainSrc] at e
-  have off := offer u cc row big hc strict horizon
   let H := W.take (cutLo q-1)
   let D := spanRows W q
   have hlen : H.length=cutLo q-1 := by
@@ -130,6 +130,19 @@ theorem six_paid_rank_or_native_charged_exit
   rintro Z ⟨i,e⟩
   rw [step_M (high_case tape.1 big fit) run e]
   exact rank.base.2
+
+theorem six_paid_rank_or_native_charged_exit
+    (u : Real Γ W) (w : Six W) (tape : Six (W++[q]))
+    (big : 3≤hd q) (fit : Fits q (spanRows W q))
+    (strict : hd q < cutLo q) (saved : Saved Γ q) (horizon : Horizon Γ q)
+    (paid : ∀ t∈spanRows W q,src t < cutLo q → act q (src t)≤2 ∨ act q (src t)∈Γ) :
+    let Y := W++(spanRows W q).map (mapRow (act q))
+    (Ranked (W++[q]) ∧ Real Γ Y) ∨ NativeChargedSixExit Γ W q := by
+  have row := rowAt_last tape.1
+  have source : src q=cutLo q := if_neg (by omega)
+  have head := saved _ (head_mem row) big (source.symm ▸ strict.le)
+  have cut : cutLo q∈Γ := source ▸ saved _ (src_mem row) (source.symm ▸ big.trans strict.le) le_rfl
+  exact six_paid_outcome_of_offer u w tape big fit strict saved (offer u cut row big head strict horizon) paid
 
 theorem Obstruction.full_paid_native_six_exit (o : Obstruction Γ W q) (h : Horizon Γ q)
     (w : Six W) (plan : Worlds.Plan Six W Γ (Due Γ q W.length)) :
