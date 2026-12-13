@@ -24,6 +24,7 @@ come from a named slot of the caller. The old tape itself need not be a
 literal prefix of this test context. -/
 structure Boundary (Γ : List ℕ) (W : Pat) (q : R) (g : ℕ→ℕ) (Z : Pat) (r : R) : Prop where
   fits : g (W.length+1) ≤ Z.length+1
+  native : ExitTrace (W.take (cutLo q-1)) (spanRows W q) W.length (act q) g Z r
   provenance : ∀ y∈r.1, 3≤y → y<g (W.length+1) →
     y∈Γ.map g ∨ ∃ x∈q.1, x≤W.length ∧ g x=y
 
@@ -63,8 +64,8 @@ theorem Obstruction.descend_traced (o : Obstruction Γ W q) (z : Horizon Γ q) (
     · exact .inl s
     · exact .inr m
     exact .inr (Classical.byContradiction fun k=>no ⟨t,mt,by omega,hi _ top,k⟩)
-  have stop : BoundedExits E Γ W.length H.length (available W q) (act q) := by
-    rintro g a Z r ctx bad fits ext used ⟨p,_,_,paid,eq,_,_⟩
+  have stop : TracedExits E Γ W.length H (spanRows W q) (available W q) (act q) := by
+    rintro g a Z r ctx bad fits trace ext used ⟨p,_,_,paid,eq,_,_⟩
     have hz : Horizon (Γ.map g) r := by
       intro y my ly no x mx
       obtain ⟨b,m,rfl⟩ := List.mem_map.mp mx
@@ -83,7 +84,7 @@ theorem Obstruction.descend_traced (o : Obstruction Γ W q) (z : Horizon Γ q) (
       · rw [a.fix _ l] at le;omega
       exact le.not_gt (hz y my ly miss _ (List.mem_map_of_mem m))
     apply none
-    refine ⟨g,Z,r,a,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_,⟨fits,?_⟩⟩
+    refine ⟨g,Z,r,a,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_,⟨fits,trace,?_⟩⟩
     · intro x m gx hi
       have l := (u.bound m).2
       obtain ⟨y,_,b,eq⟩ := used _ gx (a.mono (by omega : x<W.length+1))
@@ -111,7 +112,7 @@ theorem Obstruction.descend_traced (o : Obstruction Γ W q) (z : Horizon Γ q) (
       omega
     have spec := act_band row d.1 (not_lt.mp fixed)
     exact .inr ⟨_,(act_old row lx (by omega) (by omega)).2,upper,rfl⟩
-  exact (action_bounded fr v.left v.valid v.clean v.ranked mark off (fun _ _ _ e _ _=>e) stop).get rfl u s
+  exact (action_traced fr v.left v.valid v.clean v.ranked mark off (fun _ _ _ e _ _=>e) stop).get rfl u s
 
 theorem Obstruction.descend_map (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
     ∃ g Z r, Move (W.length+1) g ∧ Obstruction (Γ.map g) Z r ∧

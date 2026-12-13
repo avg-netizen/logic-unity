@@ -37,6 +37,21 @@ def BoundedExits (E : ℕ→ℕ→Stamp→Prop) (Γ : List ℕ) (j i : ℕ) (L :
     (∀ y∈r.1, y<g (j+1) → ∃ x, L x ∧ x≤ i ∧ g (f x)=y) →
     (∃ p b σ, E p b σ ∧ src r=g (f p) ∧ hd r=g (f b) ∧ r.1.length=σ.1) → False
 
+/-- The exact new region of a tested exit. Its preimage is a strict
+raw descendant of the original ranked donor. Do not identify the
+arbitrary receiver prefix K with the old donor prefix H. -/
+def ExitTrace (H D : Pat) (n : ℕ) (f g : ℕ→ℕ) (W : Pat) (r : R) :=
+  ∃ K C t, K.length+1=g (n+1) ∧ W=K++C.map (mapRow (g∘f)) ∧
+    r=mapRow (g∘f) t ∧ TransGen (StepR rawStep) (H++C) (H++D) ∧
+    Valid (H++C) ∧ Clean (H++C)
+
+def TracedExits (E : ℕ→ℕ→Stamp→Prop) (Γ : List ℕ) (j : ℕ)
+    (H D : Pat) (L : ℕ→Prop) (f : ℕ→ℕ) :=
+  ∀ g, Move (j+1) g → ∀ W r, Real (Γ.map g) W → Failure W r →
+    g (j+1)≤W.length+1 → ExitTrace H D j f g W r → src r≤g (j+1)-1 →
+    (∀ y∈r.1, y<g (j+1) → ∃ x, L x ∧ x≤H.length ∧ g (f x)=y) →
+    (∃ p b σ, E p b σ ∧ src r=g (f p) ∧ hd r=g (f b) ∧ r.1.length=σ.1) → False
+
 theorem old_names (a : Ren i n L f) (s : OnRows L D) :
     ∀ r∈D.map (mapRow f), ∀ y∈r.1, y≤n → ∃ x, L x ∧ x≤ i ∧ f x=y := by
   intro r m y my le
@@ -50,17 +65,18 @@ theorem old_names (a : Ren i n L f) (s : OnRows L D) :
 
 /-- Turn a ranked source into a block. An external exit is tested with
 the actual transformed prefix certified in the reindexed world. -/
-theorem action_bounded {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : base<+:H)
+theorem action_traced {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : base<+:H)
     (v : Valid (H++D)) (c : Clean (H++D)) (a : A (H++D))
     (s : Mark H.length L E D) (off : Admitted Γ H.length L f)
     (safe : ∀ p b σ, E p b σ → L p → p≤H.length → f p≤2 ∨ f p∈Γ)
-    (stop : BoundedExits E Γ n H.length L f) : Block Γ (n+1) (D.map (mapRow f)) := by
-  have aux : ∀ X, Acc (TransGen (StepR rawStep)) X → ∀ V, X=H++V →
+    (stop : TracedExits E Γ n H D L f) : Block Γ (n+1) (D.map (mapRow f)) := by
+  have aux : ∀ X, Acc (TransGen (StepR rawStep)) X →
+    ReflTransGen (StepR rawStep) X (H++D) → ∀ V, X=H++V →
       Valid X → Clean X → Mark H.length L E V → Block Γ (n+1) (V.map (mapRow f)) := by
     intro X acc
     induction acc with
     | intro X down ih =>
-      rintro V rfl valid clean sup
+      rintro path V rfl valid clean sup
       have rank : A (H++V) := acc_transGen_iff.mp (.intro _ down)
       constructor
       · intro r mr y my
@@ -95,7 +111,7 @@ theorem action_bounded {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (
         obtain ⟨C,t,rfl,ext,_⟩ := terminal fr bh bk u.base.2 valid clean rank
           sup sy no (by
             intro Y lt vy cy mark out
-            have z := ih _ lt Y rfl vy cy mark
+            have z := ih _ lt (lt.to_reflTransGen.trans path) Y rfl vy cy mark
             have z' := z.map mv
             rw [List.map_map,comp] at z'
             exact z'.get len u out)
@@ -104,8 +120,15 @@ theorem action_bounded {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (
         have hc := bh.trans (List.prefix_append H C)
         have low := earlier valid clean rank hc (List.prefix_append ..) (by simp)
         rw [List.append_assoc] at low
-        have z := ih _ low C rfl (valid.prefix hc (List.prefix_append ..))
-          (clean_pre clean (List.prefix_append ..)) (sup.sub (List.subset_append_left ..))
+        have cv := valid.prefix hc (List.prefix_append ..)
+        have cc := clean_pre clean (List.prefix_append ..)
+        have path' : TransGen (StepR rawStep) (H++C) (H++D) := by
+          rcases reflTransGen_iff_eq_or_transGen.mp path with same|edge
+          · rw [same]
+            exact low
+          exact low.trans edge
+        have z := ih _ low path'.to_reflTransGen C rfl cv cc
+          (sup.sub (List.subset_append_left ..))
         have z' := z.map mv
         rw [List.map_map,comp,←len] at z'
         have sc := six_closed.pre sy (List.prefix_append ..) (bk.trans (List.prefix_append ..))
@@ -115,6 +138,7 @@ theorem action_bounded {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (
         apply stop _ mv _ _ ctx fail
         · simpa only [←len,List.length_append,List.length_map] using
             (show K.length+1≤K.length+C.length+1 by omega)
+        · exact ⟨K,C,t,len,rfl,rfl,path',cv,cc⟩
         · have row := rowAt_last valid
           have dt := sup.1 t (by simp)
           rw [fr.src t (dt _ (head_mem row)),←len,Nat.add_sub_cancel]
@@ -129,11 +153,19 @@ theorem action_bounded {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (
         exact h (List.take_of_length_le (by unfold T at ge;rw [List.length_take] at ge;omega))
       have small := earlier valid clean rank (bh.trans (List.prefix_append H T)) pre
         (by simp [lt])
-      have z := ih _ small T rfl (valid.prefix (bh.trans (List.prefix_append ..)) pre)
+      have z := ih _ small (small.to_reflTransGen.trans path) T rfl (valid.prefix (bh.trans (List.prefix_append ..)) pre)
         (clean_pre clean pre) (sup.sub (fun _ m=>List.mem_of_mem_take m))
       rw [b] at sy ⊢
       exact z.2 _ (List.prefix_refl _) g mv K len u sy
-  exact aux _ (acc_transGen_iff.mpr a) D rfl v c s
+  exact aux _ (acc_transGen_iff.mpr a) .refl D rfl v c s
+
+theorem action_bounded {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : base<+:H)
+    (v : Valid (H++D)) (c : Clean (H++D)) (a : A (H++D))
+    (s : Mark H.length L E D) (off : Admitted Γ H.length L f)
+    (safe : ∀ p b σ, E p b σ → L p → p≤H.length → f p≤2 ∨ f p∈Γ)
+    (stop : BoundedExits E Γ n H.length L f) : Block Γ (n+1) (D.map (mapRow f)) :=
+  action_traced F bh v c a s off safe
+    (fun g mv W r u bad bound _ => stop g mv W r u bad bound)
 
 theorem action {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : base<+:H)
     (v : Valid (H++D)) (c : Clean (H++D)) (a : A (H++D))
@@ -145,6 +177,7 @@ theorem action {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : bas
 
 #print axioms Move.ren
 #print axioms old_names
+#print axioms action_traced
 #print axioms action_bounded
 #print axioms action
 end LogicUnity.Lanes.AstraA8.Transform.History
