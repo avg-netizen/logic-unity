@@ -48,5 +48,26 @@ theorem StackMark.root_donor_at_bottom (x : StackMark) (H : List ℕ) {j i : ℕ
   have ij : i < j := (List.pairwise_cons.mp (List.pairwise_append.mp ord).2.1).1 _ (by simp)
   exact ⟨⟨⟨x.site,i,ci⟩,j,ij⟩,rfl,rfl,rfl,StackMark.root_donor_view rfl ⟨H,shape⟩⟩
 
+theorem StackMark.root_mark_view {x : Mark} {y : StackMark}
+    (same : x.site=y.site) (suffix : ∃ H,y.aims=H++[x.aim]) :
+    View anchorMarked x rootStackWorld y := by
+  let rel := fun x : Mark => fun y : StackMark=> x.site=y.site ∧ ∃ H,y.aims=H++[x.aim]
+  refine ⟨rel,⟨?_,?_,?_⟩,same,suffix⟩
+  · rintro x y ⟨same,H,eq⟩
+    exact y.mem_bound (by simp [eq] : x.aim∈y.aims)
+  · rintro x y P ⟨same,H,eq⟩ ⟨V,S,v,sz,lev,pre⟩
+    rw [eq] at lev
+    obtain ⟨Q,p,q⟩ := rooted_drop_newer H lev
+    change rooted 1 y.site [x.aim] Q at q
+    obtain ⟨_,_,A,D,rfl,enter,seed,_,_⟩ := q
+    refine ⟨V,A,by rwa [same],by rwa [same],by rwa [same],by rw [same];exact seed.2,?_⟩
+    exact ((List.prefix_append_right_inj _).mpr ((List.prefix_append A D).trans p)).trans pre
+  rintro x y z f ⟨same,H,eq⟩ a
+  have e : z.aims=H.map f++[f x.aim] := by
+    rw [←a.aims,eq,List.map_append];rfl
+  let u : Mark := ⟨z.site,f x.aim,z.earlier _ (by simp [e])⟩
+  exact ⟨u,⟨same ▸ a.site,rfl⟩,rfl,H.map f,e⟩
+
+#print axioms StackMark.root_mark_view
 #print axioms StackMark.root_donor_at_bottom
 end LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored

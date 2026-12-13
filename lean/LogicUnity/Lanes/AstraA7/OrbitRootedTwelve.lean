@@ -20,7 +20,7 @@ noncomputable def rootStackDeck (x : StackMark) (hh : rootStackWorld.top x < h)
     (hb : h < b) (bc : b < c) : Deck :=
   ⟨sample root_stack_per x,[],h,b,c,hh,hb,bc⟩
 
-private theorem root_stack_prior {hh : rootStackWorld.top X < h} {hb : h < b} {bc : b < c}
+theorem root_stack_prior {hh : rootStackWorld.top X < h} {hb : h < b} {bc : b < c}
     (m : Across (.up (rootStackDeck X hh hb bc)) o f) :
     ∃ x : StackMark, StackMap X x f ∧ rootStackWorld.top x < o.h ∧
       View rootStackWorld x arena o ∧
