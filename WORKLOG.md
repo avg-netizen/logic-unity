@@ -2733,3 +2733,13 @@ unless a result bears on Unity.
 `i1_moving_frontier.py`: below p_BO, the five-row limit and the two-pair
 pattern (to 60 rows) no transient prefix is affine; below p_BO 2,042 of
 2,057 redirect only their own head. Bounded exploration only.
+
+## 2026-12-13 · claudep session L4-i1port (Fable 5.2 high, API credits)
+
+One fresh session, 39 turns, $2.84, no fallback. The exact constant cone
+of the seven general I-1 reductions is 52 Unity modules (limit 45), and
+no sub-target can be copied as whole files (closing under whole files
+gives 212–215 modules), so nothing was ported. Its drafted note is
+filed in Lineages as `I1-GENERAL-REDUCTIONS-UNITY.md`, grade "Lean,
+external". `pointer_words_accessible` alone has a cone of 4 modules,
+261 declaration lines. Total for ten claudep sessions: $40.24.
