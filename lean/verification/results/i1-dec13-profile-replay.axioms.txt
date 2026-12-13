@@ -1,0 +1,178 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile {W : LogicUnity.TrackA.Raw.Pat}
+  {q r : LogicUnity.Lanes.AstraA8.R} (valid : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [q]))
+  (stable : LogicUnity.Lanes.AstraA2.Stable W) (high : 3 ≤ LogicUnity.Lanes.AstraA8.hd q)
+  (fits : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+  (mr : r ∈ LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q) (suit : LogicUnity.TrackA.Raw.suitable r.1 = true) :
+  have C :=
+    W ++
+      List.map (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q))
+        (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q);
+  LogicUnity.Lanes.AstraA8.Wide.names C (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q) r) =
+    if LogicUnity.CrossRepo.RawBLPWellFormed.gapHi r ∈ LogicUnity.Lanes.AstraA8.Wide.inputs q then
+      (List.takeWhile
+          (fun y => decide (LogicUnity.Lanes.AstraA8.act q (LogicUnity.CrossRepo.RawBLPWellFormed.gapLo r) < y))
+          (Profile W (LogicUnity.Lanes.AstraA8.act q (LogicUnity.CrossRepo.RawBLPWellFormed.gapHi r)))).reverse
+    else []
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profile_prefix {P : LogicUnity.TrackA.Raw.Pat} {hi : ℕ} (l1 l2 : ℕ)
+  (ord : l1 ≤ l2) :
+  List.takeWhile (fun y => decide (l2 < y)) (Profile P hi) <+: List.takeWhile (fun y => decide (l1 < y)) (Profile P hi)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileTable_length {q : LogicUnity.Lanes.AstraA8.R} {i : ℕ}
+  (W : LogicUnity.TrackA.Raw.Pat) (row : LogicUnity.CrossRepo.RawBLPWellFormed.RowAt i q) :
+  (profileTable W q).length = LogicUnity.Lanes.AstraA8.Wide.arity q
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_trimmed {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [q]))
+  (st : LogicUnity.Lanes.AstraA2.Stable W) (h : 3 ≤ LogicUnity.Lanes.AstraA8.hd q)
+  (fit : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q)) :
+  LogicUnity.TrackA.Raw.M (W ++ [q]) =
+    some
+      (W ++
+        profileSweep (trimTable W q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+          (LogicUnity.Lanes.AstraA8.act q) (List.length W + 1) (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q) [])
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.same_completed_suffix {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} {V X Y : LogicUnity.TrackA.Raw.Pat}
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [q]))
+  (w : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (V ++ [q])) (sW : LogicUnity.Lanes.AstraA2.Stable W)
+  (sV : LogicUnity.Lanes.AstraA2.Stable V) (h : 3 ≤ LogicUnity.Lanes.AstraA8.hd q)
+  (wFit : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+  (vFit : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows V q))
+  (len : List.length W = List.length V)
+  (same : LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q = LogicUnity.CrossRepo.RawBLPWellFormed.spanRows V q)
+  (data :
+    trimTable W q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q) =
+      trimTable V q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows V q))
+  (runW : LogicUnity.TrackA.Raw.M (W ++ [q]) = some X) (runV : LogicUnity.TrackA.Raw.M (V ++ [q]) = some Y) :
+  List.drop (List.length W) X = List.drop (List.length V) Y
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.trimmed_fixture :
+  (∀ (b : Bool),
+      floor SeamExample.literalTag
+          (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows (SeamExample.literalPrefix b) SeamExample.literalTag) 3 =
+        2) ∧
+    trimTable (SeamExample.literalPrefix false) SeamExample.literalTag
+          (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows (SeamExample.literalPrefix false) SeamExample.literalTag) =
+        [(3, [4])] ∧
+      trimTable (SeamExample.literalPrefix true) SeamExample.literalTag
+            (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows (SeamExample.literalPrefix true) SeamExample.literalTag) =
+          [(3, [4, 3])] ∧
+        ∀ (b : Bool),
+          LogicUnity.TrackA.Raw.M (SeamExample.literalPrefix b ++ [SeamExample.literalTag]) =
+            some
+              (SeamExample.literalPrefix b ++
+                profileSweep
+                  (trimTable (SeamExample.literalPrefix b) SeamExample.literalTag
+                    (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows (SeamExample.literalPrefix b)
+                      SeamExample.literalTag))
+                  (LogicUnity.Lanes.AstraA8.act SeamExample.literalTag) (List.length (SeamExample.literalPrefix b) + 1)
+                  (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows (SeamExample.literalPrefix b) SeamExample.literalTag)
+                  [])
+I1_PROFILE_REPLAY_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryProfileReplay.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep.match_1.eq_1: []
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep_eq: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_8: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.trimProfile: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Profile: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep._f: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.trimTable: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.inputs_between: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.takeWhile_cut_twice: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep._unsafe_rec: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.chain_dropLast_cut: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.cutoffs: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.insertion_profile: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.chain_dropLast_cut._proof_1_3: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileTable: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileTable_lookup: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.trimmed_fixture: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep.match_1: []
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_3: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.insertion_profile._proof_1_1: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileTable_length: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_4: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.chain_dropLast_cut._proof_1_1: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profile_fixture: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.floor_le: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep.eq_2: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.chain_dropLast_cut._proof_1_4: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_trim: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileTable.eq_1: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profile_prefix: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_9: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_trimmed: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.floor: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.insertion_profile._proof_1_2: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_1: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_5: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep._sunfold: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profile_read_prefix: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep.eq_def: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.insertion_profile._proof_1_3: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_2: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.tableNames: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.tableNames.eq_1: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep.eq_1: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.tableNames_eq: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.lookup_index_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_6: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.trimTable.eq_1: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_fits: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.chain_dropLast_cut._proof_1_2: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.trimNames: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep: [propext]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_profile._proof_1_7: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.trimProfile.eq_1: [propext, Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.same_completed_suffix: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryProfileReplay.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep.match_1.eq_2: []
+I1_PROFILE_REPLAY_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryProfileReplay.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.profileSweep.match_1.splitter: []
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_replay: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PROFILE_REPLAY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.inputs_between._proof_1_1: [propext,
+ Quot.sound]
+I1_PROFILE_REPLAY_CHECKED 4 60 47
