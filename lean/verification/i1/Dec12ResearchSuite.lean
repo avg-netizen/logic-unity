@@ -404,3 +404,6 @@ import LogicUnity.Lanes.AstraA8.ReplicaCrossing
 import LogicUnity.Lanes.AstraA8.SplitExample
 import LogicUnity.Lanes.AstraA9.FixedRoot
 import LogicUnity.CrossRepo.RawCaseFaithful
+import LogicUnity.Lanes.AstraA9.Repeated
+import LogicUnity.Lanes.AstraA9.Bridges
+import LogicUnity.Lanes.AstraA9.Interrupted

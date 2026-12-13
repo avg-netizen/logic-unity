@@ -2864,3 +2864,8 @@ within 116 descendants. Twelfth wide brief: rows of arbitrary width.
 Main thread: the definitions (`World`, `Red`, `Moves`, `World.push`) and
 the induction (`bare_acts`, `pair_case`, `frame`) read and written up;
 what the method uses that is special to p_BO.
+
+## 2026-12-13 · Floor lane run 3 filed (A-R803)
+
+13 modules; `repetition`, `firstEntry_terminal`. Filed from the report.
+Fourth run started on the grammar of the two-pair tape.
