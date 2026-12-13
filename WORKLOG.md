@@ -2851,3 +2851,10 @@ Referee memo on A-R800: correction adopted (Qi's printed theorem is for
 p_init under I2, not I3); its faithfulness audit spot-checked; its one
 nuance proved in Lean (`CrossRepo/RawCaseFaithful.lean`:
 `copyable_of_kind`, `del_only_transient`, `case_eq_kind`). Memo archived.
+
+## 2026-12-13 · Wide lane run 11 filed; map of two-pair and p_init (A-R801)
+
+10 modules, 58 theorems, filed from the report without a sync. Bounded
+map by the main thread: two-pair tape has six row shapes plus two faces;
+p_init reaches 25-entry rows, ten moved names and ten-row completions
+within 116 descendants. Twelfth wide brief: rows of arbitrary width.
