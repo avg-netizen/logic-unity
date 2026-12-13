@@ -13,7 +13,7 @@ open RawStableFrontier RawCallOrder RawMacroLeaves RawTransientClosure RawStable
 open LogicUnity.Lanes.AstraA
 variable {l : Site} {D U Z : Pat} {i j k c p h : ℕ}
 
-private theorem launch_mono_on (late : l.c < i) (hj : l.h < h) (hk : h < k) (kc : k < c) (kp : c < p)
+theorem launch_mono_on (late : l.c < i) (hj : l.h < h) (hk : h < k) (kc : k < c) (kp : c < p)
     {x y : ℕ} (a : x < l.h ∨ x=l.h ∨ x=l.b ∨ x=l.c ∨ i≤x)
     (b : y < l.h ∨ y=l.h ∨ y=l.b ∨ y=l.c ∨ i≤y) (xy : x≤y) :
     launch l i h k c p x≤launch l i h k c p y := by
