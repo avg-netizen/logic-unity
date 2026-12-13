@@ -2949,3 +2949,11 @@ are under no native starter; the difference is the single excess shape
 (6,2). Bounded sample of (6,2) terminals below the first child. The
 degree-free stability variant is argued to be vacuous on copies. Stage
 values and the re-basing reading of a BO pair recorded. No rank result.
+
+## 2026-12-13 · Gemini memos G1, G2, G5 processed (A-R965, second addendum)
+
+G1 reproduces the census numbers from an independent implementation and
+finds no failure in the seated-root class; G2's quotations of Qi's TeX
+check at five places; G5 (stable checker on P2) is recorded, not rerun.
+All archived in `_Inbox/gemini/logic-unity/processed/` with dispositions.
+G3, G4, G6 outstanding.
