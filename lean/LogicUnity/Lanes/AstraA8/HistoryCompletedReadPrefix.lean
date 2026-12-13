@@ -165,6 +165,7 @@ theorem Real.relative_completed_prefix_paid
     let U := (finish (H++B)).drop H.length
     TransGen (StepR rawStep) (H++U) (H++(V++[r])) ∧
       Real Complete Γ (H++U) ∧ Real Complete (Γ.map f) (K++U.map (mapRow f)) ∧
+      finish (K++B.map (mapRow f))=K++U.map (mapRow f) ∧
       K++U.map (mapRow f)<+:Q := by
   intro B U
   have F : Ren H.length K.length (Names Γ (H.length+1) (V++[r])) f := by
@@ -236,11 +237,11 @@ theorem Real.relative_completed_prefix_paid
     rw [finish_block partH oldH,List.drop_left]
     exact (sweep_clear_iff (by have := old.base.1;omega) le_rfl rows paidPlain
       (by unfold Clear;simp)).mpr packets
-  obtain ⟨strict,_,nreal,kreal,_,pfx⟩ :=
+  obtain ⟨strict,_,nreal,kreal,form,pfx⟩ :=
     old.pay_completed_read_prefix move pin recv minimum
       (by simpa only [List.append_assoc] using nativeRank) native
       partH fullH partK fullK oldH oldK on routes payment
-  exact ⟨strict,nreal,kreal,actual.symm ▸ pfx⟩
+  exact ⟨strict,nreal,kreal,form,actual.symm ▸ pfx⟩
 
 #print axioms Real.relative_completed_prefix_paid
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds
