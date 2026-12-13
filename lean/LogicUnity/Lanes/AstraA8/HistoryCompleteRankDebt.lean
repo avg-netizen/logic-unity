@@ -69,7 +69,7 @@ def FirstCompleteExit (H K : Pat) (Γ : List ℕ) (p : ℕ) (g : ℕ→ℕ)
     (hd t<3 ∨ (cutLo t∈Γ.map g ∧ ¬Affine X))) ∨
   RouteFailure H K (Names Γ p V) g X ∨
   ∃ B, Y=K++B.map (mapRow g) ∧ TransGen (StepR rawStep) (H++B) (H++V) ∧
-    Complete (H++B) ∧ ∃ t∈B,3≤src t ∧ src t<p ∧ src t∉Γ ∧
+    Complete (H++B) ∧ InternalPacketLoss H V B Γ p ∧ ∃ t∈B,3≤src t ∧ src t<p ∧ src t∉Γ ∧
       (∀ k∈Γ,k<src t) ∧ ∃ r∈V,src t∈r.1 ∧ src t≠src r
 
 /-- If a complete suffix fails a universal rank test after it passes
@@ -158,10 +158,10 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
     exact f.ren
   by_cases inner : FullInternalStep K Y O
   · by_cases guard : LocalRoutes H K (Names Γ p V) g O
-    · obtain ⟨B,e,prior,vB,sB,vY,on⟩ :=
-        demanded_test_counterpart FR v.1 test.1 v.2 left
-          (RawStableFrontier.stable_prefix test.1 test.2 (List.prefix_append ..))
-          (fun t m x mx=>.inr (.inr (.inr ⟨t,m,mx⟩))) vRank (.inl ⟨inner,guard⟩)
+    · obtain ⟨B,e,prior,vB,sB,vY,on,transition⟩ :=
+        full_internal_counterpart_by_routes_with_clear FR v.1 test.1 v.2 left
+          (RawStableFrontier.stable_prefix test.1 test.2 (List.prefix_append ..)) guard
+          (fun t m x mx=>.inr (.inr (.inr ⟨t,m,mx⟩))) vRank inner
       have syn : Complete (H++B) := ⟨vB,sB⟩
       have failure : ¬Clear Γ p B := by
         intro clearB
@@ -169,7 +169,7 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
         have accept : Complete (K++B.map (mapRow g)) :=
           ⟨e ▸ vY,e ▸ RawStableFrontier.raw_stable test.1 test.2 sp⟩
         exact failed (e.symm ▸ (paid B prior syn clearB).2 B List.prefix_rfl g shift K pin recv accept)
-      exact .inr (.inr ⟨B,e,prior,syn,complete_counterpart_promotes_source c on failure⟩)
+      exact .inr (.inr ⟨B,e,prior,syn,(transition Γ p link c).resolve_left failure,complete_counterpart_promotes_source c on failure⟩)
     exact .inr (.inl (route_failure_of_not_local guard))
   have form : O=K++C.map (mapRow g)++[mapRow g r] := by
     simp only [O,V,List.map_append,List.map_singleton,List.append_assoc]

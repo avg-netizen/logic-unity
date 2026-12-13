@@ -1,3 +1,4 @@
+import LogicUnity.Lanes.AstraA8.HistoryInternalClear
 import LogicUnity.Lanes.AstraA8.HistoryProfileInternalAnyM
 
 /-! Iterate internal completion-aware M transport by raw accessibility,
@@ -6,7 +7,7 @@ A sequence staying in this region cannot run forever. -/
 namespace LogicUnity.Lanes.AstraA8.Transform.History.Sparse
 open Relation LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawMacroLeaves RawAffineTransient
-open RawCallOrder
+open RawCallOrder LogicUnity.Lanes.AstraA8.Wide
 variable {H K B Y : Pat} {L : ℕ→Prop} {f : ℕ→ℕ}
 
 /-- Pops in the appended part are allowed. A non-pop must be an internal M or a canonical internal limit. -/
@@ -61,14 +62,23 @@ theorem local_routes_of_archive (F : Ren H.length K.length L f)
   intro B r form cs inner on v U cp u v' support
   exact demanded_of_archive F old u v' support
 
-theorem full_internal_counterpart_by_routes (F : Ren H.length K.length L f)
+/-- The first loss of native Clear through a mirrored internal
+step must have an actual completion packet after the ordinary copy. -/
+def InternalPacketLoss (H V D : Pat) (Γ : List ℕ) (p : ℕ) : Prop :=
+  ∃ U, Raw.case (H++V)=.M ∧ copied (H++V)=some (H++U) ∧
+    Clear Γ p U ∧ M (H++V)=some (H++D) ∧
+    ∃ t∈U, suitable t.1=true ∧ names (H++U) t≠[]
+
+theorem full_internal_counterpart_by_routes_with_clear (F : Ren H.length K.length L f)
     (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
     (source : Stable (H++B)) (left : Stable H) (right : Stable K)
     (checked : LocalRoutes H K L f (K++B.map (mapRow f)))
     (on : OnRows L B) (rank : Ranked (H++B)) (st : FullInternalStep K Y (K++B.map (mapRow f))) :
     ∃ D, Y=K++D.map (mapRow f) ∧
       TransGen (StepR rawStep) (H++D) (H++B) ∧
-      Valid (H++D) ∧ Stable (H++D) ∧ Valid Y ∧ OnRows L D := by
+      Valid (H++D) ∧ Stable (H++D) ∧ Valid Y ∧ OnRows L D ∧
+      ∀ (Γ : List ℕ) (p : ℕ), H.length+1=p → Clear Γ p B →
+        Clear Γ p D ∨ InternalPacketLoss H B D Γ p := by
   obtain ⟨C,t,eq,step,alt⟩ := st
   rcases RawTransientClosure.nil_or_last B with rfl|⟨V,r,rfl⟩
   · have size := congrArg List.length eq
@@ -92,9 +102,10 @@ theorem full_internal_counterpart_by_routes (F : Ren H.length K.length L f)
     have below := RawStablePrefixAccess.complete_proper_prefix_strict v source rank b.length_le
       (by rw [←List.append_assoc,List.length_append];simp)
     rw [←List.append_assoc,List.take_left] at below
-    exact ⟨V,pop,by simpa only [List.append_assoc] using below,v'.prefix b (List.prefix_append ..),
+    refine ⟨V,pop,by simpa only [List.append_assoc] using below,v'.prefix b (List.prefix_append ..),
       RawStableFrontier.stable_prefix v source (by rw [←List.append_assoc];exact List.prefix_append ..),
-      wY,fun q m=>on q (List.mem_append_left _ m)⟩
+      wY,(fun q m=>on q (List.mem_append_left _ m)),?_⟩
+    exact fun Γ p _ old=>.inl (old.pre (List.prefix_append ..))
   · have cs' : Raw.case (K++V.map (mapRow f)++[mapRow f r])=.M := by
       simpa only [List.map_append,List.map_singleton,List.append_assoc] using cs
     have notNone : copied (K++V.map (mapRow f)++[mapRow f r])≠none := by
@@ -133,9 +144,26 @@ theorem full_internal_counterpart_by_routes (F : Ren H.length K.length L f)
     obtain ⟨j,hj⟩ := step
     have raw : rawStep (K++V.map (mapRow f)++[mapRow f r]) j=some Y := by
       simpa only [List.map_append,List.map_singleton,List.append_assoc] using hj
-    refine ⟨D,step_M cs' run' raw,?_,M_valid v' run,RawStableSweep.M_stabilizes v' run,wY,cover⟩
-    rw [←List.append_assoc]
-    exact .single stepN
+    refine ⟨D,step_M cs' run' raw,?_,M_valid v' run,RawStableSweep.M_stabilizes v' run,wY,cover,?_⟩
+    · rw [←List.append_assoc]
+      exact .single stepN
+    intro Γ p pin old
+    let U := V++(spanRows (H++V) r).map (mapRow (act r))
+    have pc : copied (H++V++[r])=some (H++U) := by
+      simpa only [U,List.append_assoc] using cp
+    have clearU : Clear Γ p U := internal_ordinary_clear v' pin old F.baseLen native nfit
+    by_cases ok : Clear Γ p D
+    · exact .inl ok
+    right
+    have diff : finish (H++U)≠H++U := by
+      intro same
+      have out := (finish_copy v' pc).1
+      rw [same,run,Option.some.injEq,List.append_cancel_left_eq] at out
+      exact ok (out.symm ▸ clearU)
+    refine ⟨U,?_,?_,clearU,?_,changed_finish_has_appended_packet (copied_valid v' pc) left diff⟩
+    · simpa only [List.append_assoc] using cn
+    · simpa only [List.append_assoc] using pc
+    · simpa only [List.append_assoc] using run
   · obtain ⟨x,y,z,formNative,fx,fy,fz⟩ := Ren.unmap_limit F (on _ (by simp)) form
     have l : H.length<x := by
       by_contra! notInside
@@ -153,9 +181,29 @@ theorem full_internal_counterpart_by_routes (F : Ren H.length K.length L f)
       exact (Option.some.inj hj).symm
     have go : StepR rawStep (H++D) (H++V++[r]) := ⟨j,nat⟩
     refine ⟨D,e,?_,raw_call_valid v' nat,RawStableFrontier.raw_stable v' (by
-      simpa only [List.append_assoc] using source) go,wY,cover⟩
-    rw [←List.append_assoc]
-    exact .single go
+      simpa only [List.append_assoc] using source) go,wY,cover,?_⟩
+    · rw [←List.append_assoc]
+      exact .single go
+    intro Γ i link old
+    left
+    have jHigh : 3≤x := by have := F.baseLen;omega
+    have iden := (node_run (i:=y) (j:=z) jHigh vN j).2
+    rw [lay l] at iden
+    rw [formNative,iden,Option.some.injEq,List.append_cancel_left_eq] at nat
+    rw [←nat]
+    exact internal_limit_clear vN link l (old.pre (List.prefix_append ..))
+
+theorem full_internal_counterpart_by_routes (F : Ren H.length K.length L f)
+    (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
+    (source : Stable (H++B)) (left : Stable H) (right : Stable K)
+    (checked : LocalRoutes H K L f (K++B.map (mapRow f)))
+    (on : OnRows L B) (rank : Ranked (H++B)) (st : FullInternalStep K Y (K++B.map (mapRow f))) :
+    ∃ D, Y=K++D.map (mapRow f) ∧
+      TransGen (StepR rawStep) (H++D) (H++B) ∧
+      Valid (H++D) ∧ Stable (H++D) ∧ Valid Y ∧ OnRows L D := by
+  obtain ⟨D,e,p,valid,stable,ok,supported,_⟩ :=
+    full_internal_counterpart_by_routes_with_clear F v w source left right checked on rank st
+  exact ⟨D,e,p,valid,stable,ok,supported⟩
 
 theorem full_internal_counterpart (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
     (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
