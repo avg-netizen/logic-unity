@@ -1,0 +1,8 @@
+2026-12-13T10:27:46Z
+ed9bfa1
+Build completed successfully (3859 jobs).
+BUILD_EXIT 0
+'tapeTwo_has_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tapeTwo_has_rank'' depends on axioms: [propext, Classical.choice, Quot.sound]
+PIN_EXIT 0
+2026-12-13T10:29:11Z

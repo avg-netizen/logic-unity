@@ -98,6 +98,12 @@ large-cardinal hypothesis** (`AstraA7/ParamBO.lean`: `bo_ranked : Ranked Named.b
 as `pBO_has_rank : ∃ α, HasRankRaw pBO α` on the literal rows; standard axioms). The value
 of the rank is not identified; the quantitative questions below are unchanged.
 
+Status 2026-12-13 (A-R805): the two-pair start tape (base, a root, two pairs over it) also
+has a rank, in Lean with standard axioms (`AstraA7/OrbitTwo.lean`, `AstraA9/TapeRank.lean`;
+pin `verification/i1/TwoPairPin.lean`). A syntactic class `Covered` is ranked; a seven-row
+pattern with an eight-entry row of step 3 is the first outside it. General I-1, the
+three-pair tape and p_init are open.
+
 Status 2026-12-09 (A-R06): Qi announces r(p_BO) = ψ(Ω_ω) (and r(p_ε₀) = ε₀); r(p_init)
 remains his open question. See LU-A-K2.
 

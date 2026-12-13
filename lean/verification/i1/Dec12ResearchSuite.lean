@@ -407,3 +407,5 @@ import LogicUnity.CrossRepo.RawCaseFaithful
 import LogicUnity.Lanes.AstraA9.Repeated
 import LogicUnity.Lanes.AstraA9.Bridges
 import LogicUnity.Lanes.AstraA9.Interrupted
+import LogicUnity.Lanes.AstraA9.TapeRank
+import LogicUnity.Lanes.AstraA9.TapeWitness
