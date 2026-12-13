@@ -28,17 +28,19 @@ theorem minimize_clean_block (s : Tape (H++V)) (rank : A (H++V))
   minimize_stable_block Unbounded.policy Unbounded.closed
     (fun h=>⟨h.1,clean_stable h.1 h.2⟩) rfl (by have := past.base.1;omega) s rank clear fail past
 
-theorem Real.clean_matched_debt_older_target
+theorem Real.clean_aligned_debt_older_target
     (old : Real Tape Γ H) {Y : Pat} (move : SparseMove Γ (H.length+1) (V++[r]) f)
     (pin : K.length+1=f (H.length+1)) (recv : Real Tape (Γ.map f) K)
     (minimum : NativeMinimalIn Tape H Γ (H.length+1) (V++[r]))
     (v : Tape (H++V++[r])) (w : Tape (K++V.map (mapRow f)++[mapRow f r]))
     (clear : Clear Γ (H.length+1) (V++[r]))
     (head : hd r∈Γ) (cut : cutLo r∈Γ) (moving : hd r<cutLo r) (big : 3≤hd r)
-    (marked : OnRows (Names Γ (H.length+1) (V++[r])) (spanRows (H++V) r))
-    (matched : spanRows (K++V.map (mapRow f)) (mapRow f r)=
-      (spanRows (H++V) r).map (mapRow f))
+    (fit : Fits r (spanRows (H++V) r))
     (targetFits : Fits (mapRow f r) (spanRows (K++V.map (mapRow f)) (mapRow f r)))
+    (align : (spanRows (K++V.map (mapRow f)) (mapRow f r)).map (mapRow (act (mapRow f r)))=
+      ((spanRows (H++V) r).map (mapRow (act r))).map (mapRow f))
+    (support : OnRows (Names Γ (H.length+1) (V++[r]))
+      (V++(spanRows (H++V) r).map (mapRow (act r))))
     (call : StepR rawStep Y (K++V.map (mapRow f)++[mapRow f r])) (bad : ¬A Y) :
     ∃ t∈spanRows (H++V) r, src t<cutLo r ∧ cutLo r<act r (src t) ∧
       act r (src t)≤H.length ∧ act r (src t)∉Γ ∧ ∀ k∈Γ,k<act r (src t) := by
@@ -50,11 +52,9 @@ theorem Real.clean_matched_debt_older_target
   have on : OnRows (Names Γ (H.length+1) (V++[r])) (V++[r]) :=
     fun t m x mx=>.inr (.inr (.inr ⟨t,m,mx⟩))
   have rn := rowAt_last v.1
-  have pos : 0<cutLo r := by omega
   have highK : 3≤hd (mapRow f r) := by
     rw [F.head]
     exact F.big (on r (by simp) _ (head_mem rn)) big
-  obtain ⟨fit,align⟩ := matched_span_copy F v.1 w.1 pos (on r (by simp)) marked matched targetFits
   let U := V++(spanRows (H++V) r).map (mapRow (act r))
   have capW : Clean (H++V) := clean_pre v.2 (List.prefix_append ..)
   have capK : Clean (K++V.map (mapRow f)) := clean_pre w.2 (List.prefix_append ..)
@@ -82,13 +82,6 @@ theorem Real.clean_matched_debt_older_target
     intro yes
     have known := minimum U (.single native) ⟨validU,cleanU⟩
       ((old.external_ordinary_clear_iff v.1 clear head cut moving big fit).mpr yes)
-    have support : OnRows (Names Γ (H.length+1) (V++[r])) U := by
-      intro x mx a ma
-      rcases List.mem_append.mp mx with prior|fresh
-      · exact on _ (List.mem_append_left _ prior) _ ma
-      obtain ⟨t,m,rfl⟩ := List.mem_map.mp fresh
-      obtain ⟨y,my,rfl⟩ := List.mem_map.mp ma
-      exact supported_act_image F v.1 (on r (by simp)) (marked _ m _ my) (fit.dom _ m _ my)
     have prepared := Unbounded.payment_shift_inherit move support
     exact bad (eq.symm ▸ known.2 U List.prefix_rfl f prepared K pin recv ⟨validK,cleanK⟩)
   unfold MovedOldSourcesPaid at guard
@@ -110,6 +103,39 @@ theorem Real.clean_matched_debt_older_target
   · exact (fresh old).elim
   · omega
   exact ⟨t,m,outside,higher,under,fresh,free.1⟩
+
+theorem Real.clean_matched_debt_older_target
+    (old : Real Tape Γ H) {Y : Pat} (move : SparseMove Γ (H.length+1) (V++[r]) f)
+    (pin : K.length+1=f (H.length+1)) (recv : Real Tape (Γ.map f) K)
+    (minimum : NativeMinimalIn Tape H Γ (H.length+1) (V++[r]))
+    (v : Tape (H++V++[r])) (w : Tape (K++V.map (mapRow f)++[mapRow f r]))
+    (clear : Clear Γ (H.length+1) (V++[r]))
+    (head : hd r∈Γ) (cut : cutLo r∈Γ) (moving : hd r<cutLo r) (big : 3≤hd r)
+    (marked : OnRows (Names Γ (H.length+1) (V++[r])) (spanRows (H++V) r))
+    (matched : spanRows (K++V.map (mapRow f)) (mapRow f r)=
+      (spanRows (H++V) r).map (mapRow f))
+    (targetFits : Fits (mapRow f r) (spanRows (K++V.map (mapRow f)) (mapRow f r)))
+    (call : StepR rawStep Y (K++V.map (mapRow f)++[mapRow f r])) (bad : ¬A Y) :
+    ∃ t∈spanRows (H++V) r, src t<cutLo r ∧ cutLo r<act r (src t) ∧
+      act r (src t)≤H.length ∧ act r (src t)∉Γ ∧ ∀ k∈Γ,k<act r (src t) := by
+  have F : Ren H.length K.length (Names Γ (H.length+1) (V++[r])) f := by
+    have h : H.length=(H.length+1)-1 := by omega
+    have k : K.length=f (H.length+1)-1 := by omega
+    rw [h,k]
+    exact move.ren
+  have on : OnRows (Names Γ (H.length+1) (V++[r])) (V++[r]) :=
+    fun t m x mx=>.inr (.inr (.inr ⟨t,m,mx⟩))
+  obtain ⟨fit,align⟩ := matched_span_copy F v.1 w.1 (by omega) (on r (by simp)) marked matched targetFits
+  let U := V++(spanRows (H++V) r).map (mapRow (act r))
+  have support : OnRows (Names Γ (H.length+1) (V++[r])) U := by
+    intro x mx a ma
+    rcases List.mem_append.mp mx with prior|fresh
+    · exact on _ (List.mem_append_left _ prior) _ ma
+    obtain ⟨t,m,rfl⟩ := List.mem_map.mp fresh
+    obtain ⟨y,my,rfl⟩ := List.mem_map.mp ma
+    exact supported_act_image F v.1 (on r (by simp)) (marked _ m _ my) (fit.dom _ m _ my)
+  exact old.clean_aligned_debt_older_target move pin recv minimum v w clear head cut moving big
+    fit targetFits align support call bad
 
 /-- The address that has to be reopened is strictly before the
 entry cut of the tested suffix, not just smaller than the copied
