@@ -15,7 +15,7 @@ variable {l o : Site} {D : Pat} {i j k c p : ℕ}
 def Portable (l : Site) (i : ℕ) (D : Pat) : Prop :=
   ∀ r∈D,∀ x∈r.1,x<l.h ∨ x=l.h ∨ x=l.b ∨ x=l.c ∨ i≤x
 
-private theorem spaced_receiver (l : Site) (i : ℕ) :
+theorem spaced_receiver (l : Site) (i : ℕ) :
     ∃ o : Site,o.h+1<o.b ∧ i≤o.c ∧ ∀ f : ℕ→ℕ,
       (∀ u,u<l.h → f u=u) → f l.h=o.h → f l.b=o.b → f l.c=o.c → Across l o f := by
   cases l with
