@@ -1,0 +1,418 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut_in_world {Γ Δ : List ℕ}
+  {H C K : LogicUnity.TrackA.Raw.Pat} {k : ℕ} {f : ℕ → ℕ} {L : ℕ → Prop}
+  (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f) (save : ∀ x ∈ Γ, L x)
+  (rows : LogicUnity.Lanes.AstraA8.OnRows L C) (cert : Block Γ (List.length H + 1 + k) (List.drop k C))
+  (clear :
+    LogicUnity.Lanes.AstraA8.Transform.History.Clear (Δ ++ List.map f Γ) (List.length K + 1 + k)
+      (LogicUnity.Lanes.AstraA8.Transform.History.Suffix (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) C)
+        (List.length K + 1 + k))) :
+  Block (Δ ++ List.map f Γ) (List.length K + 1 + k)
+    (LogicUnity.Lanes.AstraA8.Transform.History.Suffix (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) C)
+      (List.length K + 1 + k))
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.routes_iff_seams {H K B : LogicUnity.TrackA.Raw.Pat} {L : ℕ → Prop}
+  {f : ℕ → ℕ} (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B)) (on : LogicUnity.Lanes.AstraA8.OnRows L B) :
+  LogicUnity.Lanes.AstraA8.Wide.Routes (H ++ B) (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B) f B ↔
+    ∀ r ∈ B,
+      LogicUnity.TrackA.Raw.suitable r.1 = true →
+        SeamDemand (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B) (List.length H)
+          (LogicUnity.CrossRepo.RawBLPWellFormed.gapLo r) f (LogicUnity.CrossRepo.RawBLPWellFormed.gapHi r)
+          (LogicUnity.Lanes.AstraA8.Wide.names (H ++ B) r).reverse
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.finish_of_internal_gaps {H K B : LogicUnity.TrackA.Raw.Pat}
+  {L : ℕ → Prop} {f : ℕ → ℕ} (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B))
+  (w : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B))
+  (left : LogicUnity.Lanes.AstraA2.Stable H) (right : LogicUnity.Lanes.AstraA2.Stable K)
+  (on : LogicUnity.Lanes.AstraA8.OnRows L B)
+  (all :
+    ∀ r ∈ B,
+      LogicUnity.TrackA.Raw.suitable r.1 = true → List.length H ≤ LogicUnity.CrossRepo.RawBLPWellFormed.gapLo r) :
+  LogicUnity.Lanes.AstraA8.Wide.finish (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B) =
+    K ++
+      List.map (LogicUnity.TrackA.Raw.mapRow f)
+        (List.drop (List.length H) (LogicUnity.Lanes.AstraA8.Wide.finish (H ++ B)))
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent {Accept : LogicUnity.TrackA.Raw.Pat → Prop}
+  (policy : Worlds.PrefixClass Accept) (n : ℕ) : Worlds.Persistent Accept n
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.ranked_completed_M {Γ : List ℕ} {f : ℕ → ℕ}
+  {B H K : LogicUnity.TrackA.Raw.Pat} {L : ℕ → Prop} {q : LogicUnity.Lanes.AstraA8.R}
+  (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B))
+  (vK : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ [q])) (left : LogicUnity.Lanes.AstraA2.Stable H)
+  (right : LogicUnity.Lanes.AstraA2.Stable K) (saved : ∀ x ∈ Γ, L x) (rows : LogicUnity.Lanes.AstraA8.OnRows L B)
+  (all :
+    ∀ r ∈ B, LogicUnity.TrackA.Raw.suitable r.1 = true → List.length H ≤ LogicUnity.CrossRepo.RawBLPWellFormed.gapLo r)
+  (copied_eq : LogicUnity.TrackA.Raw.copied (K ++ [q]) = some (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B))
+  (cs : LogicUnity.TrackA.Raw.case (K ++ [q]) = LogicUnity.TrackA.Raw.Case.M)
+  (real : Worlds.Real Worlds.Complete (List.map f Γ) K)
+  (cert :
+    Worlds.Block Worlds.Complete Γ (List.length H + 1)
+      (List.drop (List.length H) (LogicUnity.Lanes.AstraA8.Wide.finish (H ++ B)))) :
+  LogicUnity.CrossRepo.RawMacroLeaves.Ranked (K ++ [q])
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_seam_cost {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [q]))
+  (st : LogicUnity.Lanes.AstraA2.Stable W) (hi : 3 ≤ LogicUnity.Lanes.AstraA8.hd q)
+  (fit : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q)) :
+  have B := LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q;
+  have C := W ++ List.map (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q)) B;
+  ∃ Q,
+    LogicUnity.TrackA.Raw.M (W ++ [q]) = some Q ∧
+      List.length Q =
+        List.length W + B.length +
+          (List.map
+              (fun r =>
+                (LogicUnity.Lanes.AstraA8.Wide.names C
+                    (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q) r)).length)
+              (List.filter
+                (fun r =>
+                  LogicUnity.TrackA.Raw.suitable r.1 &&
+                    decide
+                      (LogicUnity.CrossRepo.RawBLPWellFormed.gapHi r < LogicUnity.CrossRepo.RawBLPWellFormed.cutLo q))
+                B)).sum
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.stable_literal (long : Bool) :
+  LogicUnity.Lanes.AstraA2.Stable (SeamExample.literalPrefix long)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.literal_completion_changes :
+  (∀ (long : Bool),
+      LogicUnity.TrackA.Raw.case (SeamExample.literalPrefix long ++ [SeamExample.literalTag]) =
+          LogicUnity.TrackA.Raw.Case.M ∧
+        LogicUnity.TrackA.Raw.copied (SeamExample.literalPrefix long ++ [SeamExample.literalTag]) =
+          some (SeamExample.literalPrefix long ++ [SeamExample.literalCopy])) ∧
+    LogicUnity.Lanes.AstraA8.Wide.names (SeamExample.literalPrefix false ++ [SeamExample.literalCopy])
+          SeamExample.literalCopy =
+        [4] ∧
+      LogicUnity.Lanes.AstraA8.Wide.names (SeamExample.literalPrefix true ++ [SeamExample.literalCopy])
+            SeamExample.literalCopy =
+          [3, 4] ∧
+        Option.map List.length (LogicUnity.TrackA.Raw.M (SeamExample.literalPrefix false ++ [SeamExample.literalTag])) =
+            some 10 ∧
+          Option.map List.length
+              (LogicUnity.TrackA.Raw.M (SeamExample.literalPrefix true ++ [SeamExample.literalTag])) =
+            some 11
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.routes_iff_seams._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_length._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Suffix.eq_1: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.finish_seam_cost: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.path_above: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.finish_of_seams._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.OnRows.eq_1: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.literalTag: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Moves.map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.crossing: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent._proof_1_7: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.predecessor_supported._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent._proof_1_5: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block.join._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_8: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.stable_literal: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut._proof_1_4: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage._f: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand.eq_def: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_eq: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.dropNewest: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut._proof_1_7: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block.join._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_6: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.saveAbove: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.badRow: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.restrictRight._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass.recOn: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_seam_cost._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand._sunfold: [propext]
+I1_COMPLETION_SEAM_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseFullWorld.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage.match_1.eq_2: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.saveAbove._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass.mk: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_seam_cost: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.restrictRight: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.open_at_seam._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.dropNewest: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.inside: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.literalPrefix: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip.eq_1: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass.rec: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.pushed: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor._proof_1_4: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.extend: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.base: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.finish_of_internal_gaps: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.faces_support: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand._f: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.eq_1: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.finish_of_seams: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.push.eq_1: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.seam_trivial: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_4: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut_in_world: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass.mk._flat_ctor: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Moves.get: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.clip: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.local_path: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor._proof_1_6: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_length._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.routes_iff_seams: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand.eq_2: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor._proof_1_7: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Stem: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand.match_1: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage.eq_2: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_seam_cost._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.path_iff_seam._proof_1_4: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.recut: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut._proof_1_6: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block.join._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.internal_finish_support: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.addNewest: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.valid_literal: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_seam_cost._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Debt.eq_1: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_length: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.path_iff_seam._proof_1_5: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block.join._proof_1_5: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.cons._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.push: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.open_at_seam._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.tail: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.completed_M._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Moves.eq_1: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage.match_1: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand._unsafe_rec: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.right: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.stable_literal._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_7: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.open_at_seam: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block.join._proof_1_4: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseCompletion.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand.match_1.eq_2: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.routes_of_internal_gaps._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.cons: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.path_iff_seam._proof_1_7: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.ranked_completed_M: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.routes_iff_seams._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseCompletion.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand.match_1.splitter: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.faces_support._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.routes_of_internal_gaps: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.open_at_seam._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_support._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.cons._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage.eq_def: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.finish_of_seams._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_M_seam_cost._proof_1_4: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_predecessor._proof_1_5: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseCompletion.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand.match_1.eq_1: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.left: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.internal_finish_support._simp_1_2: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Moves.get._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass.pre: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass.valid: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.path_iff_seam._proof_1_6: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.PrefixClass.casesOn: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage._sunfold: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block.join._proof_1_6: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.path_iff_seam._proof_1_8: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.literal_completion_changes: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_support: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.completed_M: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.completed_M._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Moves.map_ren: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage.eq_1: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Moves.pre: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.path_iff_seam: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.same_internal: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Layer: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_support._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.internal_finish_support._proof_1_4: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.localRow: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.recut._proof_1_1: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.internal_finish_support._proof_1_3: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block.join: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage._unsafe_rec: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.predecessor_supported._proof_1_1: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.predecessor_supported._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.saveAbove._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.complete_policy: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_native_cut: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Block: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.predecessor_supported._proof_1_4: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.inside_route_invariant: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.persistent._proof_1_6: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Layer.child: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.old_route_changes: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamDemand.eq_1: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SeamExample.literalCopy: []
+I1_COMPLETION_SEAM_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseFullWorld.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage.match_1.splitter: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Debt: [propext]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.clip_placement._proof_1_9: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.finish_length: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Persistent: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseFullWorld.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.stage.match_1.eq_1: []
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.completed_M._proof_1_2: [propext,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.predecessor_supported: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Moves: [propext, Quot.sound]
+I1_COMPLETION_SEAM_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Complete: [propext]
+I1_COMPLETION_SEAM_CHECKED 7 180 143
