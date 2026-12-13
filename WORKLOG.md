@@ -2858,3 +2858,9 @@ nuance proved in Lean (`CrossRepo/RawCaseFaithful.lean`:
 map by the main thread: two-pair tape has six row shapes plus two faces;
 p_init reaches 25-entry rows, ten moved names and ten-row completions
 within 116 descendants. Twelfth wide brief: rows of arbitrary width.
+
+## 2026-12-13 · Reading of the p_BO proof (A-R802)
+
+Main thread: the definitions (`World`, `Red`, `Moves`, `World.push`) and
+the induction (`bare_acts`, `pair_case`, `frame`) read and written up;
+what the method uses that is special to p_BO.
