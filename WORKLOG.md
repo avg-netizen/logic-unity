@@ -2757,3 +2757,14 @@ only, gate not run.
 prefixes below `Floor.F` or p_BO; the two-pair pattern meets eight- and
 nine-entry rows within nine steps. The seven-entry cap occurs below
 `Floor.F`. Bounded exploration only.
+
+## 2026-12-13 · claudep session L5-i1subset (Fable 5.2 high, API credits)
+
+One fresh session, 65 turns, $5.65, no fallback. The 45-module limit of
+the earlier port briefs was my own cost guard, not a requirement, and is
+withdrawn. The seven general I-1 reductions are ported into Lineages as
+a declaration subset: 50 modules under `lean/Proofs/Dec12/I1/`, 414
+declarations, 5,612 declaration lines, verbatim; `I1Reductions.lean`
+builds there (3,025 jobs) with standard axioms for all seven, as the
+session reports. The Lineages note is regraded "Lean, built here".
+Total for eleven claudep sessions: $45.89.
