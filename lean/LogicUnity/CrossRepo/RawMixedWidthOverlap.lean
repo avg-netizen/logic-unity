@@ -96,7 +96,7 @@ private theorem ribbon_last {A : Row} {k : ℕ} (pos : 0<k) (fit : k≤3) :
   simp only [List.length_append,List.length_cons,List.length_nil]
   rw [List.getD_append_right _ _ _ _ (by omega),show A.length+3-k-A.length=3-k by omega]
 
-private theorem ribbon_at (ok : widthOK q w) (head : q<h) (hb : h+1=b) (fit : b+(w-3)<j) :
+theorem ribbon_at (ok : widthOK q w) (head : q<h) (hb : h+1=b) (fit : b+(w-3)<j) :
     RowAt (j+1) (ribbon q w h b j) := by
   have len := ribbon_len (h:=h) (b:=b) (j:=j) ok
   have lower := ok.1
@@ -287,7 +287,7 @@ private theorem wide_ap (ok : widthOK q w) (head : q<h) (hb : h+1=b) (fit : b+(w
   rw [ap,cl,if_neg (by omega)]
   simp [optMap,p0,p2,pq,ph,pb,RawDoubleOverlapPairs.narrowed]
 
-private theorem wide_first (v : Valid (Z++[ribbon q w h b j])) (s : Stable Z)
+theorem wide_first (v : Valid (Z++[ribbon q w h b j])) (s : Stable Z)
     (ok : widthOK q w) (head : q<h) (hb : h+1=b) (fit : b+(w-3)<j) (zlen : Z.length=j)
     (atH : Z.getD (h-1) ([],0)=marker q h) (atJ : Z.getD (j-1) ([],0)=marker q j) :
     Raw.case (Z++[ribbon q w h b j])=.M ∧
@@ -371,7 +371,7 @@ private theorem pair_low {a d : ℕ} (ok : widthOK q w) (hq : q<a) (ah : h<a) (a
     show ¬j<a by omega,show ¬j+1<a by omega,show ¬j+2<a by omega,
     show j+1+d=j+d+1 by omega,show j+2+d=j+d+2 by omega]
 
-private theorem pairs_high {a d : ℕ} {W : List ℕ} (ok : WordOK q W) (hq : q<a)
+theorem pairs_high {a d : ℕ} {W : List ℕ} (ok : WordOK q W) (hq : q<a)
     (ah : a≤h) (ab : a≤b) (aj : a≤j) :
     tr (sh a d) (pairs q h b j W)=pairs q (h+d) (b+d) (j+d) W := by
   induction W generalizing j with
@@ -380,7 +380,7 @@ private theorem pairs_high {a d : ℕ} {W : List ℕ} (ok : WordOK q W) (hq : q<
     rw [pairs,pairs,tr_add,pair_high (ok w (List.mem_cons_self ..)) hq ah ab aj,
       ih (fun x hx=>ok x (List.mem_cons_of_mem _ hx)) (by omega),show j+2+d=j+d+2 by omega]
 
-private theorem pairs_low {a d : ℕ} {W : List ℕ} (ok : WordOK q W) (hq : q<a) (ah : h<a)
+theorem pairs_low {a d : ℕ} {W : List ℕ} (ok : WordOK q W) (hq : q<a) (ah : h<a)
     (ab : b+(q-3)<a) (aj : a≤j) :
     tr (sh a d) (pairs q h b j W)=pairs q h b (j+d) W := by
   induction W generalizing j with
@@ -630,7 +630,7 @@ theorem boundary_rank (a : ready q U) (v : Valid U) (s : Stable U) {β : O} {W :
   exact .lim f (fun m=>run q U (repeatWord W (2^(m+1)))) kind
     (fun m=>by simpa only [rawStep,kind] using boundary_expand a v s r ok nonempty m) proof
 
-private theorem pair_present {W : List ℕ} {k h b : ℕ} (m : w∈W) :
+theorem pair_present {W : List ℕ} {k h b : ℕ} (m : w∈W) :
     ∃ j,ribbon q w h b j∈pairs q h b k W := by
   induction W generalizing k with
   | nil => contradiction

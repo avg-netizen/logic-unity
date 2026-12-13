@@ -93,7 +93,7 @@ private theorem filler_snoc (i n : ℕ) :
   rw [←List.range'_append]
   simp
 
-private theorem fill_exact (v : Valid U) (s : Stable U) {β : O} (r : HasRankRaw U β) (n : ℕ) :
+theorem fill_exact (v : Valid U) (s : Stable U) {β : O} (r : HasRankRaw U β) (n : ℕ) :
     Valid (U++fillers (U.length+1) n) ∧ Stable (U++fillers (U.length+1) n) ∧
       HasRankRaw (U++fillers (U.length+1) n) β := by
   induction n with
@@ -213,7 +213,7 @@ private theorem full_eq (a : ready q U) (n : ℕ) :
   have eq : U.length+1+q+2*n=U.length+q+2*n+1 := by omega
   simp only [run,pairs,List.append_assoc,eq]
 
-private theorem mark_state (v : Valid U) (s : Stable U) (a : ready q U) {β : O} (r : HasRankRaw U β) :
+theorem mark_state (v : Valid U) (s : Stable U) (a : ready q U) {β : O} (r : HasRankRaw U β) :
     Valid (U++[mark q (U.length+1)]) ∧ Stable (U++[mark q (U.length+1)]) ∧
       HasRankRaw (U++[mark q (U.length+1)]) β := by
   exact ⟨valid_snoc v (mark_at a.1 (by have := a.2.1;omega)),mark_keep a s,
