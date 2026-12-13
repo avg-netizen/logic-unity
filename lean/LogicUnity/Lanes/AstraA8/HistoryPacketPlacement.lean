@@ -81,7 +81,7 @@ theorem placed_packet_siblings {Z L U : Pat} {r : R} {T : Row} {f : ℕ→ℕ}
 
 /-- The one-seam guard holds at the actual receiving prefix of a
 placed packet, not only in the unshifted symbolic family. -/
-theorem placed_packet_archive {C Z L U : Pat} {r : R} {f : ℕ→ℕ}
+theorem placed_packet_checks {C Z L U : Pat} {r : R} {f : ℕ→ℕ}
     {i d n j : ℕ} (row : RowAt i r) (su : suitable r.1=true)
     (v : Valid Z) (loc : L.length+1=i+d)
     (jpos : 2≤j) (jfit : j≤(names C r).length) (oldNames : ∀ x∈names C r,x≤n)
@@ -92,8 +92,11 @@ theorem placed_packet_archive {C Z L U : Pat} {r : R} {f : ℕ→ℕ}
     let S := (compBlock r i T).map (mapRow f)
     let K := L++S.take j
     let q := S.getD j ([],0)
-    (∀ k, k+1<j → predecessor K (act q (T.getD k 0))=
-        act q (predecessor C (T.getD k 0))) ↔ act q (predecessor C (T.getD 0 0))=i+d := by
+    (∀ k, k+1<j → T.getD k 0∈inputs q ∧ act q (T.getD k 0)=i+d+1+k) ∧
+    (∀ k, 0<k → k+1<j → predecessor K (act q (T.getD k 0))=
+      act q (predecessor C (T.getD k 0))) ∧
+    ((∀ k, k+1<j → predecessor K (act q (T.getD k 0))=
+        act q (predecessor C (T.getD k 0))) ↔ act q (predecessor C (T.getD 0 0))=i+d) := by
   intro T S K q
   have ll : S.length=T.length+1 := by simp [S,comp_block_length]
   have jT : j≤T.length := jfit
@@ -116,7 +119,8 @@ theorem placed_packet_archive {C Z L U : Pat} {r : R} {f : ℕ→ℕ}
     unfold q S
     rw [List.getD_eq_getElem _ _ jS]
     exact List.getElem_map _
-  have image (k : ℕ) (hk : k+1<j) : act q (T.getD k 0)=i+d+1+k := by
+  have image (k : ℕ) (hk : k+1<j) :
+      T.getD k 0∈inputs q ∧ act q (T.getD k 0)=i+d+1+k := by
     obtain ⟨named,action⟩ := packet_input_image (k:=k) row su ord fit jT hk
     rw [List.getD_eq_getElem _ _ jP] at named action
     have nf : f (T.getD k 0)=T.getD k 0 := by
@@ -125,7 +129,10 @@ theorem placed_packet_archive {C Z L U : Pat} {r : R} {f : ℕ→ℕ}
       exact oldNames _ (List.getElem_mem _)
     have transported := map_named_action orig (tagQ ▸ tagZ) mono named
     rw [←tagQ,nf,action,top _ (by omega)] at transported
-    exact transported.trans (by omega)
+    have mapped : inputs q=(inputs (compBlock r i T)[j]).map f := by
+      rw [tagQ]
+      simp only [inputs,arity,mapRow,List.length_map,List.map_take]
+    exact ⟨by rw [mapped,←nf];exact List.mem_map_of_mem named,transported.trans (by omega)⟩
   have klen : K.length=L.length+j := by
     simp [K,List.length_take,Nat.min_eq_left jS.le]
   have kpre : K<+:Z := by
@@ -146,10 +153,31 @@ theorem placed_packet_archive {C Z L U : Pat} {r : R} {f : ℕ→ℕ}
     rw [RawSpineCompletion.preceding_same same (by omega) old]
     exact placed_packet_siblings row su loc pos (by omega : a≤T.length) (fix 0 (by omega)) top form
   have e := packet_archive_one_seam (C:=C) (Z:=K) (r:=r) (f:=q) (s:=j-1) (i:=i+d) (by omega)
-    (by omega : j-1≤(names C r).length) (fun a h=>image a (by omega)) siblings
+    (by omega : j-1≤(names C r).length) (fun a h=>(image a (by omega)).2) siblings
+  refine ⟨image,?_,?_⟩
+  · intro k pos hk
+    obtain ⟨b,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k≠0)
+    exact preserved_inserted_edge (by omega : b+1<j-1)
+      (by omega : j-1≤(names C r).length) (fun a h=>(image a (by omega)).2) siblings
   exact (show (∀ k, k+1<j → _) ↔ (∀ k<j-1, _) from
     ⟨fun h k ks=>h k (by omega),fun h k ks=>h k (by omega)⟩).trans e
 
+theorem placed_packet_archive {C Z L U : Pat} {r : R} {f : ℕ→ℕ}
+    {i d n j : ℕ} (row : RowAt i r) (su : suitable r.1=true)
+    (v : Valid Z) (loc : L.length+1=i+d)
+    (jpos : 2≤j) (jfit : j≤(names C r).length) (oldNames : ∀ x∈names C r,x≤n)
+    (ord : Increasing (names C r)) (fit : ∀ x∈names C r,gapLo r<x ∧ x<gapHi r)
+    (fix : ∀ x≤n,f x=x) (top : ∀ x≥i,f x=x+d) (mono : StrictMono f)
+    (form : Z=L++(compBlock r i (names C r)).map (mapRow f)++U) :
+    let T := names C r
+    let S := (compBlock r i T).map (mapRow f)
+    let K := L++S.take j
+    let q := S.getD j ([],0)
+    (∀ k, k+1<j → predecessor K (act q (T.getD k 0))=
+        act q (predecessor C (T.getD k 0))) ↔ act q (predecessor C (T.getD 0 0))=i+d :=
+  (placed_packet_checks row su v loc jpos jfit oldNames ord fit fix top mono form).2.2
+
+#print axioms placed_packet_checks
 #print axioms placed_packet_archive
 #print axioms sweep_packet_position
 #print axioms placed_packet_siblings

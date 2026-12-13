@@ -219,6 +219,54 @@ theorem packet_input_image {r : R} {T : Row} {i j k : ℕ} (row : RowAt i r)
     List.getElem_map,List.getElem_range]
   exact even_image row suit ord fit l kj
 
+/-- Beyond the initial even face, the inputs are the original
+first half and the inserted names strictly before the lower cut. -/
+theorem packet_input_list {r : R} {T : Row} {i j : ℕ} (row : RowAt i r)
+    (suit : suitable r.1=true) (jpos : 0<j) (jT : j≤T.length) :
+    inputs ((compBlock r i T).getD j ([],0))=r.1.take r.2++T.take (j-1) := by
+  obtain ⟨sz,step⟩ := suitable_size row suit
+  let L := r.1.take r.2
+  let R := (r.1.drop r.2).dropLast
+  have lL : L.length=r.2 := by simp [L,Nat.min_eq_left (by omega : r.2≤r.1.length)]
+  have lR : R.length=r.2 := by simp only [R,List.length_dropLast,List.length_drop];omega
+  rw [comp_faces]
+  have len : ((List.range T.length).map (evenFace r i T)).length=T.length := by simp
+  rcases jT.eq_or_lt with e|l
+  · subst j
+    rw [List.getD_append_right _ _ _ _ (by rw [len]),len,Nat.sub_self,List.getD_cons_zero]
+    let U := List.range' (i+1) (T.length+1)
+    have lU : U.length=T.length+1 := by simp [U]
+    have e : arity (lastFace r i T)=r.2+T.length-1 := by
+      unfold arity
+      change (L++T++R++U).length-(r.2+T.length+2)=_
+      simp only [List.length_append,lL,lR,lU]
+      omega
+    unfold inputs
+    rw [e]
+    change (L++T++R++U).take (r.2+T.length-1)=L++T.take (T.length-1)
+    rw [List.append_assoc (L++T),List.take_append_of_le_length
+      (by rw [List.length_append,lL];omega),List.take_append,
+      List.take_of_length_le (by omega : L.length≤r.2+T.length-1),lL,
+      show r.2+T.length-1-r.2=T.length-1 by omega]
+  rw [List.getD_append _ _ _ _ (by rwa [len]),List.getD_eq_getElem _ _ (by rwa [len]),
+    List.getElem_map,List.getElem_range]
+  let S := T.take (j+1)
+  let U := List.range' (i+1) (j+1)
+  have lS : S.length=j+1 := by simp [S,Nat.min_eq_left (by omega : j+1≤T.length)]
+  have lU : U.length=j+1 := by simp [U]
+  have a : arity (evenFace r i T j)=r.2+j-1 := by
+    unfold arity
+    change (L++S++R++U).length-(r.2+j+1+2)=_
+    simp only [List.length_append,lL,lS,lR,lU]
+    omega
+  unfold inputs
+  rw [a]
+  change (L++S++R++U).take (r.2+j-1)=L++T.take (j-1)
+  rw [List.append_assoc (L++S),List.take_append_of_le_length
+    (by rw [List.length_append,lL,lS];omega),List.take_append,
+    List.take_of_length_le (by omega : L.length≤r.2+j-1),lL,show r.2+j-1-r.2=j-1 by omega]
+  simp [S,List.take_take,Nat.min_eq_left (by omega : j-1≤j+1)]
+
 /-- A named input is read by row index. Consequently any increasing
 placement of the entire face conjugates its named-input action, even
 when it is not an affine substitution on the old context. -/
@@ -287,6 +335,7 @@ theorem packet_archive_one_seam {C Z : Pat} {r f : R} {s i : ℕ}
   | zero => exact e.trans seam.symm
   | succ k => exact preserved_inserted_edge h support image siblings
 
+#print axioms packet_input_list
 #print axioms packet_input_image
 #print axioms map_named_action
 #print axioms preserved_inserted_edge
