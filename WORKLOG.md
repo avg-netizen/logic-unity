@@ -2941,3 +2941,11 @@ axioms; pin `verification/i1/SeatedRootsPin.lean`. Random test of the
 class (`i1_seated_random.py`, 200,000 members) covers both corner cases
 named in the steering. Per the steering the three-row residue is not
 pursued further.
+
+## 2026-12-13 · Pivot inspection after the seated roots (A-R966)
+
+`CrossRepo/RawNativeMissesInit.lean`: p_init, its first M child and p_BO
+are under no native starter; the difference is the single excess shape
+(6,2). Bounded sample of (6,2) terminals below the first child. The
+degree-free stability variant is argued to be vacuous on copies. Stage
+values and the re-basing reading of a BO pair recorded. No rank result.
