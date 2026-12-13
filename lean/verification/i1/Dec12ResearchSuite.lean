@@ -268,3 +268,10 @@ import LogicUnity.Lanes.AstraA8.Split
 import LogicUnity.Lanes.AstraA8.Supplier
 import LogicUnity.Lanes.AstraA8.Terminal
 import LogicUnity.Lanes.AstraA8.Together
+
+/- Centralized A7/A8 coverage. -/
+import LogicUnity.Lanes.AstraA7.StemReturn
+import LogicUnity.Lanes.AstraA7.UnboundedDepth
+import LogicUnity.Lanes.AstraA8.InheritedPiece
+import LogicUnity.Lanes.AstraA8.ReentryObstruction
+import LogicUnity.Lanes.AstraA8.TreeReentry

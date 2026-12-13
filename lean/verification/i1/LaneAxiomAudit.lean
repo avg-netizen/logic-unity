@@ -32,6 +32,7 @@ import LogicUnity.Lanes.AstraA7.SavedWord
 import LogicUnity.Lanes.AstraA7.Shadow
 import LogicUnity.Lanes.AstraA7.Stacks
 import LogicUnity.Lanes.AstraA7.Stages
+import LogicUnity.Lanes.AstraA7.StemReturn
 import LogicUnity.Lanes.AstraA7.Tower
 import LogicUnity.Lanes.AstraA7.TowerExit
 import LogicUnity.Lanes.AstraA7.Transfer
@@ -40,6 +41,7 @@ import LogicUnity.Lanes.AstraA7.TreeOrder
 import LogicUnity.Lanes.AstraA7.TreeReturn
 import LogicUnity.Lanes.AstraA7.TreeStep
 import LogicUnity.Lanes.AstraA7.TwoRoots
+import LogicUnity.Lanes.AstraA7.UnboundedDepth
 import LogicUnity.Lanes.AstraA8.Active
 import LogicUnity.Lanes.AstraA8.Anchor
 import LogicUnity.Lanes.AstraA8.Attach
@@ -63,6 +65,7 @@ import LogicUnity.Lanes.AstraA8.Fronts
 import LogicUnity.Lanes.AstraA8.Gap
 import LogicUnity.Lanes.AstraA8.Handover
 import LogicUnity.Lanes.AstraA8.Higher
+import LogicUnity.Lanes.AstraA8.InheritedPiece
 import LogicUnity.Lanes.AstraA8.Inner
 import LogicUnity.Lanes.AstraA8.Insert
 import LogicUnity.Lanes.AstraA8.Interpreted
@@ -77,6 +80,7 @@ import LogicUnity.Lanes.AstraA8.Piece
 import LogicUnity.Lanes.AstraA8.Pull
 import LogicUnity.Lanes.AstraA8.Recurring
 import LogicUnity.Lanes.AstraA8.Reentry
+import LogicUnity.Lanes.AstraA8.ReentryObstruction
 import LogicUnity.Lanes.AstraA8.Relay
 import LogicUnity.Lanes.AstraA8.Residual
 import LogicUnity.Lanes.AstraA8.Second
@@ -87,6 +91,7 @@ import LogicUnity.Lanes.AstraA8.Supplier
 import LogicUnity.Lanes.AstraA8.Terminal
 import LogicUnity.Lanes.AstraA8.ThreeJump
 import LogicUnity.Lanes.AstraA8.Together
+import LogicUnity.Lanes.AstraA8.TreeReentry
 
 import Lean
 

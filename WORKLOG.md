@@ -2634,3 +2634,32 @@ passing tests, with one external deprecation warning. The cumulative
 suite explicitly imports all 89 original lane modules. The broader
 suite's fresh elaboration and the reconstructed proofs are a subsequent
 milestone. Details and evidence: [A-R788](tracks/A-reflection-algebra/notes/A-R788.md).
+
+## 2026-12-13 · I1 continuation reconstructed and strengthened · A-R789
+
+Five new proof modules contain 65 kernel-checked named theorems. The
+reconstruction recovers fixed-context unbounded minimum depth, the
+retained-stem terminal reduction, restoration failures of First and Stock,
+finite-tree first-return certificates and evaluator, and crossing-case
+inherited provenance. It strengthens the reported lost continuation in
+three directions: FourTest is equivalent to ranking just the retained
+face with one bare child; every canonical terminal in that family lacks
+TreeStock at its root cut; and provenance extends through an actual inner
+insertion whose extracted suffix starts beyond the preceding context.
+The selected restoration and root witnesses remain distinct.
+
+The cumulative gate passed on all 927 local modules and freshly elaborated
+the suite and audit. Its 94 lane modules own 4,441 audited declarations,
+3,516 theorem declarations and 550 private helpers. Independent review
+checked all 945 input hashes, 23 archived logs, every axiom record, and all
+65 named theorem entries. The only axioms are propext, Classical.choice
+and Quot.sound. All 34 verifier controls and the 93 Python regressions
+pass; original proof sources are unchanged. The baseline was published as
+89460ecbb83445f4bedddd91eb518bd066a71712 on work/i1-recovery-20261212;
+this verified continuation follows on that branch.
+
+The terminal activation comparison, the evaluator's next-cut certificate,
+and the remaining width-six iteration premises are still open. FourTest /
+HigherTest, unconditional Ranked p_BO, clean width six / LateClosure Six,
+and general_i1 are not claimed. Details, exact scope, reports and receipts:
+[A-R789](tracks/A-reflection-algebra/notes/A-R789.md).
