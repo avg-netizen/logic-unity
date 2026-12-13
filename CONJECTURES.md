@@ -93,6 +93,11 @@ Status 2026-12-09 (A-R05): ANSWERED in the yes/no form — yes, at least to ε�
 p_ep carries the growth of ε₀ (Qi's Lemmas 3.9, 3.22; LITERATURE read), which no order-1
 forest does. OPEN in the quantitative form: the ordinals of p_BO and p_init (Qi's
 Questions 1 and 4). Shown this round: these cannot be found by running the recursion.
+Status 2026-12-13 (A-R800): **rank existence for p_BO is proved in Lean without a
+large-cardinal hypothesis** (`AstraA7/ParamBO.lean`: `bo_ranked : Ranked Named.bo`; pinned
+as `pBO_has_rank : ∃ α, HasRankRaw pBO α` on the literal rows; standard axioms). The value
+of the rank is not identified; the quantitative questions below are unchanged.
+
 Status 2026-12-09 (A-R06): Qi announces r(p_BO) = ψ(Ω_ω) (and r(p_ε₀) = ε₀); r(p_init)
 remains his open question. See LU-A-K2.
 

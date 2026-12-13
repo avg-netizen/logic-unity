@@ -1,0 +1,7 @@
+2026-12-13T09:43:19Z
+Build completed successfully (3754 jobs).
+BUILD_EXIT 0
+'pBO_has_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+HasRankRaw : Pat → Ordinal.{0} → Prop
+PIN_EXIT 0
+2026-12-13T09:44:06Z

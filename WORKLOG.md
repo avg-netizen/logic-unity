@@ -2836,3 +2836,11 @@ Hand proof that the dead-cap book is not below `Floor.F`: checked case by
 case, independent bounded search agrees; not Lean. Memo archived to
 `processed/`. At the user's request `CONTINUE.md` was moved out of the
 repository to the vault at `_Inbox/gemini/logic-unity/CONTINUE.md`.
+
+## 2026-12-13 · p_BO has a rank (A-R800)
+
+Completion lane run 11 proves `Ranked Named.bo` in Lean, by induction on
+pair count uniformly over environments of saved receivers. Integrator
+check: from-source `lake build` of the sixteen modules and an
+independent statement pin with axiom print. Filed without an inventory
+sync (wide lane run 11 in progress).
