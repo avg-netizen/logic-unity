@@ -298,3 +298,27 @@ import LogicUnity.Lanes.AstraA8.InnerLight
 import LogicUnity.Lanes.AstraA8.LowReturn
 import LogicUnity.Lanes.AstraA8.SupplierCut
 import LogicUnity.CrossRepo.RawRelativeMoving
+
+/- Centralized A7/A8 coverage. -/
+import LogicUnity.Lanes.AstraA7.UniformArchive
+import LogicUnity.Lanes.AstraA7.UniformBlock
+import LogicUnity.Lanes.AstraA7.UniformClosure
+import LogicUnity.Lanes.AstraA7.UniformFloor
+import LogicUnity.Lanes.AstraA7.UniformHistory
+import LogicUnity.Lanes.AstraA7.UniformLayer
+import LogicUnity.Lanes.AstraA7.UniformPoint
+import LogicUnity.Lanes.AstraA7.UniformRank
+import LogicUnity.Lanes.AstraA7.UniformReplay
+import LogicUnity.Lanes.AstraA7.UniformReturn
+import LogicUnity.Lanes.AstraA7.UniformShift
+import LogicUnity.Lanes.AstraA7.UniformStem
+import LogicUnity.Lanes.AstraA7.UniformTest
+import LogicUnity.Lanes.AstraA8.CutBudget
+import LogicUnity.Lanes.AstraA8.CutRestriction
+import LogicUnity.Lanes.AstraA8.FixedDisagreement
+import LogicUnity.Lanes.AstraA8.FixedProfiles
+import LogicUnity.Lanes.AstraA8.FixedSampling
+import LogicUnity.Lanes.AstraA8.FreshExample
+import LogicUnity.Lanes.AstraA8.HistoryCuts
+import LogicUnity.Lanes.AstraA8.RelativeCuts
+import LogicUnity.Lanes.AstraA8.SeparatedCuts

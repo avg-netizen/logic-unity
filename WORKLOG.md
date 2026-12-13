@@ -2743,3 +2743,10 @@ gives 212–215 modules), so nothing was ported. Its drafted note is
 filed in Lineages as `I1-GENERAL-REDUCTIONS-UNITY.md`, grade "Lean,
 external". `pointer_words_accessible` alone has a cone of 4 modules,
 261 declaration lines. Total for ten claudep sessions: $40.24.
+
+## 2026-12-13 · Eighth Astra runs filed (A-R792)
+
+I1-completion run 8: 13 modules, 128 theorems; `two_frontier`,
+`terminal_ranked`. I1-wide run 8: 9 modules, 59 theorems;
+`separated_iff`, `Disagreement.different`. Filed from reports; sync
+only, gate not run.
