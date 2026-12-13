@@ -59,15 +59,24 @@ private theorem copied_eq_old_frame (_base : 2≤H.length)
 /-- Exact Clear test for a native ordinary external copy. This uses
 the old Real certificates, not a hypothesis that every name in the
 older prefix belongs to the saved family. -/
-theorem Real.external_ordinary_clear_iff (old : Real Accept Γ H)
+theorem Real.external_prefix_clear_iff (old : Real Accept Γ H)
     (v : Valid (H++V++[r])) (clear : Clear Γ (H.length+1) (V++[r]))
     (head : hd r∈Γ) (cut : cutLo r∈Γ) (moving : hd r<cutLo r) (big : 3≤hd r)
-    (fit : Fits r (spanRows (H++V) r)) :
-    let U := V++(spanRows (H++V) r).map (mapRow (act r))
-    Clear Γ (H.length+1) U ↔ MovedOldSourcesPaid Γ H V r := by
+    (fit : Fits r (spanRows (H++V) r))
+    {B : Pat} (pre : B<+:spanRows (H++V) r) :
+    let U := V++B.map (mapRow (act r))
+    Clear Γ (H.length+1) U ↔
+      ∀ t∈B,hd r≤src t → 3≤act r (src t) → act r (src t)≤H.length → act r (src t)∈Γ := by
   intro U
   have cp := copied_eq_old_frame old.base.1 v big fit
-  have cv := copied_valid v cp
+  have full := copied_valid v cp
+  have preU : H++U<+:H++(V++(spanRows (H++V) r).map (mapRow (act r))) := by
+    obtain ⟨D,hD⟩ := pre
+    refine ⟨D.map (mapRow (act r)),?_⟩
+    rw [←hD,List.map_append]
+    simp only [U,List.append_assoc]
+  have cv := full.prefix ((List.prefix_of_prefix_length_le full.starts
+    (List.prefix_append ..) old.base.1).trans (List.prefix_append ..)) preU
   have row := rowAt_last v
   constructor
   · intro paid t m moved named low
@@ -75,7 +84,7 @@ theorem Real.external_ordinary_clear_iff (old : Real Accept Γ H)
     have mem : u∈U := List.mem_append_right _ (List.mem_map_of_mem m)
     obtain ⟨_,uRow⟩ := row_mem cv (List.mem_append_right H mem)
     have how := paid u mem _ (src_mem uRow)
-    have ident := read_mapped_src v big fit m
+    have ident := read_mapped_src v big fit (pre.subset m)
     change src u=act r (src t) at ident
     rcases how with base|slot|internal|free
     · omega
@@ -94,24 +103,32 @@ theorem Real.external_ordinary_clear_iff (old : Real Accept Γ H)
   by_cases same : x<hd r
   · have e := Loose.fix row same
     rw [e]
-    exact .inr (.inl (old.fixed_name_in_old_read_paid head cut moving clear m mx (by omega) same))
-  have nativeName := moved_old_named v (by omega) big (by omega) (fit.dom _ m _ mx)
+    exact .inr (.inl (old.fixed_name_in_old_read_paid head cut moving clear (pre.subset m) mx (by omega) same))
+  have nativeName := moved_old_named v (by omega) big (by omega) (fit.dom _ (pre.subset m) _ mx)
   rcases clear r (List.mem_append_right _ (by simp)) _ nativeName with low|save|high|unused
   · omega
   · exact .inr (.inl save)
   · omega
   refine .inr (.inr (.inr ⟨unused.1,?_⟩))
   intro eq
-  have ident := read_mapped_src v big fit m
+  have ident := read_mapped_src v big fit (pre.subset m)
   have movedSrc : hd r≤src t := by
     by_contra! fixed
-    have a := act_band row (fit.dom _ m _ mx) (by omega)
+    have a := act_band row (fit.dom _ (pre.subset m) _ mx) (by omega)
     have e := Loose.fix row fixed
     rw [ident,e] at eq
     omega
   have same := eq.trans ident
   have payer := paid t m movedSrc (by omega) (by omega)
   exact (lt_irrefl _) (unused.1 _ (same.symm ▸ payer))
+
+theorem Real.external_ordinary_clear_iff (old : Real Accept Γ H)
+    (v : Valid (H++V++[r])) (clear : Clear Γ (H.length+1) (V++[r]))
+    (head : hd r∈Γ) (cut : cutLo r∈Γ) (moving : hd r<cutLo r) (big : 3≤hd r)
+    (fit : Fits r (spanRows (H++V) r)) :
+    let U := V++(spanRows (H++V) r).map (mapRow (act r))
+    Clear Γ (H.length+1) U ↔ MovedOldSourcesPaid Γ H V r := by
+  exact old.external_prefix_clear_iff v clear head cut moving big fit List.prefix_rfl
 
 /-- The ordinary source guard and the packet-name guard together are
 an exact condition for native completed Clear. An opened low-head

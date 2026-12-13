@@ -75,7 +75,7 @@ open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawMacroLeaves RawAffi
 open RawCallOrder LogicUnity.Lanes.AstraA8.Wide
 variable {Γ : List ℕ} {H K V : Pat} {r : R} {f : ℕ→ℕ}
 
-private theorem map_relative_ordinary_output
+theorem map_relative_ordinary_output
     (F : Ren H.length K.length (Names Γ (H.length+1) (V++[r])) f)
     (v : Valid (H++V++[r])) (w : Valid (K++V.map (mapRow f)++[mapRow f r]))
     (fit : Fits r (spanRows (H++V) r))
