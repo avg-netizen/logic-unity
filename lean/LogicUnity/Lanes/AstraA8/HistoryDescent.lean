@@ -19,11 +19,20 @@ theorem Obstruction.moving (o : Obstruction Γ W q) :
     exact no_base_exit (by omega : src q≤2) o.2.2.bad
   exact History.moving o.1 (o.2.1 _ (src_mem (rowAt_last o.2.2.six.1)) l le_rfl) o.2.2
 
+/-- Below the old tape boundary, an unsaved name in the exit row must
+come from a named slot of the caller. The old tape itself need not be a
+literal prefix of this test context. -/
+structure Boundary (Γ : List ℕ) (W : Pat) (q : R) (g : ℕ→ℕ) (Z : Pat) (r : R) : Prop where
+  fits : g (W.length+1) ≤ Z.length+1
+  provenance : ∀ y∈r.1, 3≤y → y<g (W.length+1) →
+    y∈Γ.map g ∨ ∃ x∈q.1, x≤W.length ∧ g x=y
+
 /-- When each external source lands on a saved name or the base, test the copied interval
-against the entire world. Every possible external exit has smaller support. -/
-theorem Obstruction.descend_map (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
+against the entire world. Every possible external exit has smaller support, and
+its old-area names come from the saved family or the actual caller. -/
+theorem Obstruction.descend_traced (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
     ∃ g Z r, Move (W.length+1) g ∧ Obstruction (Γ.map g) Z r ∧
-      Horizon (Γ.map g) r ∧ weight (Γ.map g) r<weight Γ q := by
+      Horizon (Γ.map g) r ∧ weight (Γ.map g) r<weight Γ q ∧ Boundary Γ W q g Z r := by
   obtain ⟨h,lt,_⟩ := o.moving
   obtain ⟨u,save,f⟩ := o
   have row := rowAt_last f.six.1
@@ -54,8 +63,8 @@ theorem Obstruction.descend_map (o : Obstruction Γ W q) (z : Horizon Γ q) (no 
     · exact .inl s
     · exact .inr m
     exact .inr (Classical.byContradiction fun k=>no ⟨t,mt,by omega,hi _ top,k⟩)
-  have stop : Exits E Γ W.length H.length (available W q) (act q) := by
-    rintro g a Z r ctx bad ext used ⟨p,_,_,paid,eq,_,_⟩
+  have stop : BoundedExits E Γ W.length H.length (available W q) (act q) := by
+    rintro g a Z r ctx bad fits ext used ⟨p,_,_,paid,eq,_,_⟩
     have hz : Horizon (Γ.map g) r := by
       intro y my ly no x mx
       obtain ⟨b,m,rfl⟩ := List.mem_map.mp mx
@@ -74,14 +83,41 @@ theorem Obstruction.descend_map (o : Obstruction Γ W q) (z : Horizon Γ q) (no 
       · rw [a.fix _ l] at le;omega
       exact le.not_gt (hz y my ly miss _ (List.mem_map_of_mem m))
     apply none
-    refine ⟨g,Z,r,a,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_⟩
-    intro x m gx hi
-    have l := (u.bound m).2
-    obtain ⟨y,_,b,eq⟩ := used _ gx (a.mono (by omega : x<W.length+1))
-    have e := a.mono.injective eq
-    rw [←e] at hi ⊢
-    exact act_old row (by omega) hi (by omega)
-  exact (action fr v.left v.valid v.clean v.ranked mark off (fun _ _ _ e _ _=>e) stop).get rfl u s
+    refine ⟨g,Z,r,a,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_,⟨fits,?_⟩⟩
+    · intro x m gx hi
+      have l := (u.bound m).2
+      obtain ⟨y,_,b,eq⟩ := used _ gx (a.mono (by omega : x<W.length+1))
+      have e := a.mono.injective eq
+      rw [←e] at hi ⊢
+      exact act_old row (by omega) hi (by omega)
+    intro y my ylo yhi
+    obtain ⟨x,d,b,rfl⟩ := used y my yhi
+    have lx : x<cutLo q := by rw [len] at b; omega
+    have upper : act q x≤W.length := by
+      by_contra! n
+      exact yhi.not_ge (a.mono.monotone (by omega))
+    by_cases fixed : x<hd q
+    · have ex := Loose.fix row fixed
+      have large : 3≤act q x := by
+        by_contra! small
+        rw [a.fix _ (by omega)] at ylo
+        omega
+      rcases d.2 with sm|⟨t,mt,mx⟩|internal
+      · omega
+      · rcases u.exposed top head (cut ▸ lt) (List.mem_of_mem_take mt) mx fixed with sm|p
+        · omega
+        rw [ex]
+        exact .inl (List.mem_map_of_mem p)
+      omega
+    have spec := act_band row d.1 (not_lt.mp fixed)
+    exact .inr ⟨_,(act_old row lx (by omega) (by omega)).2,upper,rfl⟩
+  exact (action_bounded fr v.left v.valid v.clean v.ranked mark off (fun _ _ _ e _ _=>e) stop).get rfl u s
+
+theorem Obstruction.descend_map (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
+    ∃ g Z r, Move (W.length+1) g ∧ Obstruction (Γ.map g) Z r ∧
+      Horizon (Γ.map g) r ∧ weight (Γ.map g) r<weight Γ q := by
+  obtain ⟨g,Z,r,mv,b,h,lt,_⟩ := o.descend_traced z no
+  exact ⟨g,Z,r,mv,b,h,lt⟩
 
 theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
     ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ weight Δ r<weight Γ q := by
@@ -135,6 +171,7 @@ theorem Obstruction.wide (o : Obstruction Γ W q) (m : Missing Γ W q) :
   simp [suitable,show q.1.length=5 by omega] at ns
 
 #print axioms Obstruction.moving
+#print axioms Obstruction.descend_traced
 #print axioms Obstruction.descend_map
 #print axioms Obstruction.descend
 #print axioms Obstruction.escape_map

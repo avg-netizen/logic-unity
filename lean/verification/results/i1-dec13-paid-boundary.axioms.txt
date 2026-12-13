@@ -1,0 +1,224 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.sequential_iff_world {Γ : List ℕ} {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} (o : Obstruction Γ W q) (m : Missing Γ W q) (z : Horizon Γ q) :
+  SequentialReceivers Γ W q ↔ LogicUnity.Lanes.AstraA8.Transform.History.Real (receiverWorld Γ q) W
+LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escalate_boundary {Γ Δ : List ℕ} {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} (o : Obstruction Γ W q) (m : Missing Γ W q) (z₀ : Horizon Γ q)
+  (world : LogicUnity.Lanes.AstraA8.Transform.History.Real Δ W) (incl : receiving q :: Γ ⊆ Δ) (z : Horizon Δ q) :
+  ∃ g Y r,
+    StrictMono g ∧
+      (∀ x ≤ 2, g x = x) ∧
+        Obstruction (List.map g Δ) Y r ∧
+          Horizon (List.map g Δ) r ∧
+            Missing (List.map g Δ) Y r ∧ g (List.length W + 1) ≤ receiving r ∧ weight (List.map g Δ) r < weight Δ q
+'LogicUnity.Lanes.AstraA8.Transform.History.staged_receiver_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.sequential_iff_world: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.reclaim_descent: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_1: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.fits: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Move.ren._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.width_six_old._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Exits: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_7: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_4: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.saved_nodup: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.needs_missing: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.width_six_old._proof_1_6: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves._proof_1_4: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.horizon_paid._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.step_three_upper._proof_1_4: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_traced.match_1_1: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.receiverWorld: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Move.ren._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_8: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.ReceiverCertificates.sequential: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.need_of_missing._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.action_bounded._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.step_three_upper: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.rec: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.mk._flat_ctor: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_8: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_3: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escape_fenced: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.action_bounded._proof_1_3: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.step_three_upper._proof_1_3: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.width_six_old._proof_1_3: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_14: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_18: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_traced._proof_1_3: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escalate: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.width_six_old._proof_1_4: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.canonical_paid: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.paid_fence: [propext, Classical.choice, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_2: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Move.ren: [propext, Classical.choice, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.mk: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.canonical_paid._proof_1_2: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.action: [propext, Classical.choice, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_10: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.moving._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.saved_nodup._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.transport._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.old_names: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.casesOn: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escalate_boundary._proof_1_1: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.width_six_old._proof_1_5: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Offered: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_12: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_6: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_5: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.transport: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Fence: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.wide: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves._proof_1_3: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Tight.extraClear: [propext]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_traced._proof_1_4: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_traced: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.AllAffordable: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.need_of_missing: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_13: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.action_bounded: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.step_three_upper._proof_1_2: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.transport._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_9: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escalate_boundary: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_17: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.need_of_missing._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.horizon_paid: [propext, Classical.choice, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.added_save: [propext, Classical.choice, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_6: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_4: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.action_bounded._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.step_three_upper._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.sequential_of_world: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Move.ren._proof_1_3: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failed_six_has_missing: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.canonical_paid._proof_1_1: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escape_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.wide._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_19: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.recOn: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_5: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.receiverWorld.eq_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.action_bounded._proof_1_4: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Move.ren._proof_1_4: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.action_bounded._proof_1_5: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_15: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.moving: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.old_names._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_receivers: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_3: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_7: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escape: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.ReceiverCertificates: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Admitted: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.BoundedExits: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.horizon_paid._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.affordable_from_certificates: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.width_six_old: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_receivers._proof_1_1: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Block.withExtraSave: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.affordable_of_certificates: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.width_six_old._proof_1_1: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_16: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Boundary.provenance: []
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_traced._proof_1_11: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.SequentialReceivers: [propext, Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves.match_1_1: [propext,
+ Quot.sound]
+I1_PAID_BOUNDARY_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAID_BOUNDARY_CHECKED 5 124 106

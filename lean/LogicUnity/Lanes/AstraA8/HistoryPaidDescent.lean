@@ -60,10 +60,10 @@ theorem horizon_paid (r : RowAt n q) (width : q.1.length=6) (hi : 3≤hd q)
     exact old (b.symm ▸ between a)
   exact z _ m l old _ mem
 
-theorem Obstruction.paid_descent_map (o : Obstruction Γ W q) (h : needsTarget Γ W q)
+theorem Obstruction.paid_descent_traced (o : Obstruction Γ W q) (h : needsTarget Γ W q)
     (world : Real Δ W) (incl : receiving q::Γ ⊆ Δ) (z : Horizon Δ q) :
     ∃ g Y r, Move (W.length+1) g ∧ Obstruction (Δ.map g) Y r ∧
-      Horizon (Δ.map g) r ∧ weight (Δ.map g) r < weight Δ q := by
+      Horizon (Δ.map g) r ∧ weight (Δ.map g) r < weight Δ q ∧ Boundary Δ W q g Y r := by
   have high := o.moving.1
   have ⟨width,cs⟩ := o.wide (needs_missing h)
   have s := o.2.2.six
@@ -71,7 +71,7 @@ theorem Obstruction.paid_descent_map (o : Obstruction Γ W q) (h : needsTarget �
   have save : Saved Δ q :=
     fun x m lo upper=>incl (List.mem_cons_of_mem _ (o.2.1 x m lo upper))
   have obj : Obstruction Δ W q := ⟨world,save,o.2.2⟩
-  apply obj.descend_map z
+  apply obj.descend_traced z
   rintro ⟨t,mt,external,late,unpaid⟩
   obtain ⟨_,row⟩ := row_mem o.2.2.pre (sub_span mt)
   have big : 3≤src t := by
@@ -79,6 +79,13 @@ theorem Obstruction.paid_descent_map (o : Obstruction Γ W q) (h : needsTarget �
     have e := Loose.fix (rowAt_last s.1) (show src t<hd q by omega)
     omega
   exact unpaid (incl (pay _ mt _ (src_mem row) big external))
+
+theorem Obstruction.paid_descent_map (o : Obstruction Γ W q) (h : needsTarget Γ W q)
+    (world : Real Δ W) (incl : receiving q::Γ ⊆ Δ) (z : Horizon Δ q) :
+    ∃ g Y r, Move (W.length+1) g ∧ Obstruction (Δ.map g) Y r ∧
+      Horizon (Δ.map g) r ∧ weight (Δ.map g) r < weight Δ q := by
+  obtain ⟨g,Y,r,mv,b,hz,lt,_⟩ := o.paid_descent_traced h world incl z
+  exact ⟨g,Y,r,mv,b,hz,lt⟩
 
 theorem Obstruction.paid_descent (o : Obstruction Γ W q) (h : needsTarget Γ W q)
     (world : Real Δ W) (incl : receiving q::Γ ⊆ Δ) (z : Horizon Δ q) :

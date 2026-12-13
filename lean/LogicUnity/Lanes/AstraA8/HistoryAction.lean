@@ -31,6 +31,12 @@ def Exits (E : ℕ→ℕ→Stamp→Prop) (Γ : List ℕ) (j i : ℕ) (L : ℕ→
     (∀ y∈r.1, y<g (j+1) → ∃ x, L x ∧ x≤ i ∧ g (f x)=y) →
     (∃ p b σ, E p b σ ∧ src r=g (f p) ∧ hd r=g (f b) ∧ r.1.length=σ.1) → False
 
+def BoundedExits (E : ℕ→ℕ→Stamp→Prop) (Γ : List ℕ) (j i : ℕ) (L : ℕ→Prop) (f : ℕ→ℕ) :=
+  ∀ g, Move (j+1) g → ∀ W r, Real (Γ.map g) W → Failure W r →
+    g (j+1)≤W.length+1 → src r≤g (j+1)-1 →
+    (∀ y∈r.1, y<g (j+1) → ∃ x, L x ∧ x≤ i ∧ g (f x)=y) →
+    (∃ p b σ, E p b σ ∧ src r=g (f p) ∧ hd r=g (f b) ∧ r.1.length=σ.1) → False
+
 theorem old_names (a : Ren i n L f) (s : OnRows L D) :
     ∀ r∈D.map (mapRow f), ∀ y∈r.1, y≤n → ∃ x, L x ∧ x≤ i ∧ f x=y := by
   intro r m y my le
@@ -44,11 +50,11 @@ theorem old_names (a : Ren i n L f) (s : OnRows L D) :
 
 /-- Turn a ranked source into a block. An external exit is tested with
 the actual transformed prefix certified in the reindexed world. -/
-theorem action {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : base<+:H)
+theorem action_bounded {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : base<+:H)
     (v : Valid (H++D)) (c : Clean (H++D)) (a : A (H++D))
     (s : Mark H.length L E D) (off : Admitted Γ H.length L f)
     (safe : ∀ p b σ, E p b σ → L p → p≤H.length → f p≤2 ∨ f p∈Γ)
-    (stop : Exits E Γ n H.length L f) : Block Γ (n+1) (D.map (mapRow f)) := by
+    (stop : BoundedExits E Γ n H.length L f) : Block Γ (n+1) (D.map (mapRow f)) := by
   have aux : ∀ X, Acc (TransGen (StepR rawStep)) X → ∀ V, X=H++V →
       Valid X → Clean X → Mark H.length L E V → Block Γ (n+1) (V.map (mapRow f)) := by
     intro X acc
@@ -107,6 +113,8 @@ theorem action {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : bas
         have fail : Failure (K++C.map (mapRow (g ∘ f))) (mapRow (g ∘ f) t) :=
           ⟨sc.1,sy,ctx.base.2,no⟩
         apply stop _ mv _ _ ctx fail
+        · simpa only [←len,List.length_append,List.length_map] using
+            (show K.length+1≤K.length+C.length+1 by omega)
         · have row := rowAt_last valid
           have dt := sup.1 t (by simp)
           rw [fr.src t (dt _ (head_mem row)),←len,Nat.add_sub_cancel]
@@ -127,7 +135,16 @@ theorem action {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : bas
       exact z.2 _ (List.prefix_refl _) g mv K len u sy
   exact aux _ (acc_transGen_iff.mpr a) D rfl v c s
 
+theorem action {E : ℕ→ℕ→Stamp→Prop} (F : Ren H.length n L f) (bh : base<+:H)
+    (v : Valid (H++D)) (c : Clean (H++D)) (a : A (H++D))
+    (s : Mark H.length L E D) (off : Admitted Γ H.length L f)
+    (safe : ∀ p b σ, E p b σ → L p → p≤H.length → f p≤2 ∨ f p∈Γ)
+    (stop : Exits E Γ n H.length L f) : Block Γ (n+1) (D.map (mapRow f)) :=
+  action_bounded F bh v c a s off safe
+    (fun g mv W r u bad _ => stop g mv W r u bad)
+
 #print axioms Move.ren
 #print axioms old_names
+#print axioms action_bounded
 #print axioms action
 end LogicUnity.Lanes.AstraA8.Transform.History
