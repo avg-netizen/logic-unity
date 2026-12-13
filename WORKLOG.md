@@ -2918,3 +2918,17 @@ with a disposition file.
 build` of 340 lane modules, exhaustive axiom audit (9,724 declarations,
 standard axioms) and suite: all pass. Lanes and claudep paused at the
 user's request.
+
+## 2026-12-13 · Fetch to `47bd8a1`; local audit; smallest open pattern (A-R965)
+
+Fast-forwarded 122 commits (A-R807 to A-R964, another harness). Rebuilt
+the five endpoint modules here (3,999 jobs) and reran
+`verification/i1/Dec13GeneralI1CloseoutAudit.lean`: 23 modules, 1,226
+declarations, standard axioms. Main thread: deep census of small valid
+patterns (`i1_small_census_deep.py`, `i1_small_residue_deep.py`); A-R752
+corrected (one of its two open two-row patterns has rank 1 by complete
+computation). The last open two-row pattern, base, (0,1,2,3,4)/2,
+(2,4,5)/1, is closed by a projection onto short-row patterns
+(`i1_root_projection.py`; hand argument and model check, Lean pending).
+Five work items for Web Gemini placed in
+`_Inbox/gemini/logic-unity/CONTINUE.md`. Lanes and claudep stay paused.
