@@ -2932,3 +2932,12 @@ computation). The last open two-row pattern, base, (0,1,2,3,4)/2,
 (`i1_root_projection.py`; hand argument and model check, Lean pending).
 Five work items for Web Gemini placed in
 `_Inbox/gemini/logic-unity/CONTINUE.md`. Lanes and claudep stay paused.
+
+## 2026-12-13 · `RawSeatedRoots.lean`: seated patterns are ranked, P2 ranked (A-R965 addendum)
+
+`seated_ranked : Valid P → Seated P → Ranked P` and `p2_literal_ranked`
+(base, (0,1,2,3,4)/2, (2,4,5)/1), 747 lines, `lake build` passes, standard
+axioms; pin `verification/i1/SeatedRootsPin.lean`. Random test of the
+class (`i1_seated_random.py`, 200,000 members) covers both corner cases
+named in the steering. Per the steering the three-row residue is not
+pursued further.
