@@ -171,7 +171,7 @@ theorem root_shadow_block_at_owner
   rw [e,seek] at u
   exact root_padded_block mirror (fun _ z=>archive_fixed z) vB w pads u
 
-private theorem prefixes_at_owner
+theorem prefixes_at_owner
     (h : RoleShadow g P Q) (roots : RootPadding g P Q)
     {i : ℕ} (low : 0 < i) (high : i≤P.length) :
     let H := P.take (i-1)
@@ -204,7 +204,7 @@ private theorem prefixes_at_owner
     exact unowned k k0 (by rw [hlen];omega) eq)
   exact ⟨a,b,(preK.getElem hj).trans e⟩
 
-private theorem all_saved_bound (real : Unbounded.Real Γ P) : ∀ a∈Γ,a≤P.length := by
+theorem all_saved_bound (real : Unbounded.Real Γ P) : ∀ a∈Γ,a≤P.length := by
   induction Γ with
   | nil => simp
   | cons i Γ ih =>

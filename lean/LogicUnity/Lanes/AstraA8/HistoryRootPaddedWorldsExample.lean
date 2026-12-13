@@ -20,14 +20,14 @@ private theorem tower_fix {x : ℕ} (l : x≤2) : towerG x=x := by
   unfold towerG
   rw [if_pos (by omega)]
 
-private theorem tower_shadow : RoleShadow towerG P₆ towerTarget := by
+theorem tower_shadow : RoleShadow towerG P₆ towerTarget := by
   refine ⟨tower_strict,fun _ h=>tower_fix h,?_⟩
   intro j hj
   have small : j<6 := hj
   have cases' : j=0 ∨ j=1 ∨ j=2 ∨ j=3 ∨ j=4 ∨ j=5 := by omega
   rcases cases' with rfl|rfl|rfl|rfl|rfl|rfl <;> exact ⟨by decide,rfl⟩
 
-private theorem tower_padding : RootPadding towerG P₆ towerTarget := by
+theorem tower_padding : RootPadding towerG P₆ towerTarget := by
   intro j hj no
   have small : j<9 := hj
   have cases' : j<4 ∨ j=4 ∨ j=5 ∨ j=6 ∨ j=7 ∨ j=8 := by omega
