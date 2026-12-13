@@ -32,10 +32,10 @@ private theorem sorted_two_roles {r : R} {i a b : ℕ} (row : RowAt i r)
 rank debt, strengthened with both literal input roles.
 The eight-wide alternative is retained in the unbounded
 form rather than silently assuming the width-six cap. -/
-theorem one_lower_second_stage_exact_relay
+theorem one_live_lower_second_stage_exact_relay
     (world : Unbounded.Real Γ P) (row : RowAt (P.length+1) q)
-    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ) (cut : cutLo q∈Γ)
-    (recv : History.receiving q∈Γ) (one : OneLowerSave Γ a (hd q))
+    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ)
+    (recv : History.receiving q∈Γ) (one : OneLiveLowerSave Γ P q a)
     (support : OnRows (available P q) V)
     (move : SparseMove Γ (P.length+1) (V.map (mapRow (act q))) g)
     (pin : K.length+1=g (P.length+1)) (start : g (P.length+1)≤p) :
@@ -75,7 +75,7 @@ theorem one_lower_second_stage_exact_relay
       change r∈(K++V.map (mapRow (g∘act q))).drop (p-1) at mr
       rw [List.drop_append,List.drop_of_length_le (by omega : K.length≤p-1),List.nil_append] at mr
       exact List.mem_of_mem_drop mr
-    exact one_lower_mapped_old_alphabet world row width step head cut one support move
+    exact one_live_lower_mapped_old_alphabet world row width step head one support move
       actual (List.mem_of_mem_take rInput) (rBig.trans (inputs_between rTag rInput).1) old
   have order : g a < g (History.receiving q) := by
     apply move.lt (.inr (.inl one.1)) (.inr (.inl recv))
@@ -103,5 +103,23 @@ theorem one_lower_second_stage_exact_relay
   unfold StepAllowed arity at *
   omega
 
+theorem one_lower_second_stage_exact_relay
+    (world : Unbounded.Real Γ P) (row : RowAt (P.length+1) q)
+    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ) (cut : cutLo q∈Γ)
+    (recv : History.receiving q∈Γ) (one : OneLowerSave Γ a (hd q))
+    (support : OnRows (available P q) V)
+    (move : SparseMove Γ (P.length+1) (V.map (mapRow (act q))) g)
+    (pin : K.length+1=g (P.length+1)) (start : g (P.length+1)≤p) :
+    let W := K++V.map (mapRow (g∘act q))
+    let Δ := upper::Γ.map g
+    Unbounded.Real Δ W → Unbounded.Tape W → (∀ x∈Δ,x < p) →
+    Clear Δ p (W.drop (p-1)) →
+    Unbounded.OriginRankDebt Δ W p (fun t=>arity t≤2 ∧ (1<arity t → src t=upper)) →
+    Unbounded.OriginRankDebt Δ W p
+      (fun t=>arity t≤1 ∨ ExactUpperRelay (g a) (g (History.receiving q)) upper t) :=
+  one_live_lower_second_stage_exact_relay world row width step head recv
+    (one.to_live world head cut (head_strict_of_step_three row width step)) support move pin start
+
+#print axioms one_live_lower_second_stage_exact_relay
 #print axioms one_lower_second_stage_exact_relay
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds

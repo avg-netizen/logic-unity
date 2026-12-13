@@ -13,10 +13,29 @@ open RawCallOrder RawTransientClosure LogicUnity.Lanes.AstraA8.Wide
 
 variable {Γ Extra : List ℕ} {P K V : Pat} {q : R} {g : ℕ→ℕ} {a p : ℕ}
 
-theorem one_lower_mapped_old_alphabet
+/-- Only actual observable old names matter for the
+arity budget. Additional lower receipts are permitted
+provided the current native chart cannot use them. -/
+def OneLiveLowerSave (Γ : List ℕ) (P : Pat) (q : R) (a : ℕ) : Prop :=
+  a∈Γ ∧ a < hd q ∧ ∀ x,available P q x → 3≤x → x < hd q → x=a
+
+theorem OneLowerSave.to_live (one : OneLowerSave Γ a (hd q))
+    (world : Unbounded.Real Γ P) (head : hd q∈Γ) (cut : cutLo q∈Γ)
+    (strict : hd q < cutLo q) : OneLiveLowerSave Γ P q a := by
+  refine ⟨one.1,one.2.1,?_⟩
+  intro x used high low
+  exact one.2.2 _ ((saved_of_supported_strict_left world head cut strict used low).resolve_left (by omega)) low
+
+theorem head_strict_of_step_three (row : RowAt (P.length+1) q)
+    (width : q.1.length=6) (step : q.2=3) : hd q < cutLo q := by
+  have pos : 0<arity q := by unfold arity;omega
+  have b := (named row (j:=0) pos).2.1
+  rwa [←head_getD] at b
+
+theorem one_live_lower_mapped_old_alphabet
     (world : Unbounded.Real Γ P) (row : RowAt (P.length+1) q)
-    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ) (cut : cutLo q∈Γ)
-    (one : OneLowerSave Γ a (hd q))
+    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ)
+    (one : OneLiveLowerSave Γ P q a)
     (support : OnRows (available P q) V)
     (move : SparseMove Γ (P.length+1) (V.map (mapRow (act q))) g)
     {r : R} (mr : r∈V.map (mapRow (g∘act q))) {x : ℕ} (mx : x∈r.1)
@@ -35,10 +54,16 @@ theorem one_lower_mapped_old_alphabet
     obtain ⟨j,e⟩ := Nat.exists_eq_add_of_le tail
     rw [e,move.tail] at old
     omega
-  have al := one_lower_saved_old_alphabet world row width step head cut one h below
+  have al := (step_three_old_read row width step below h.1).1
+  have shape : y≤2 ∨ y=a ∨ y=hd q := by
+    rcases al.eq_or_lt with eq|lt
+    · exact .inr (.inr eq)
+    by_cases small : y≤2
+    · exact .inl small
+    exact .inr (.inl (one.2.2 _ h (by omega) lt))
   change 3≤g (act q y) at high
   change g (act q y)=g a ∨ g (act q y)=g (History.receiving q)
-  rcases al with small|rfl|rfl
+  rcases shape with small|rfl|rfl
   · have e := Loose.fix row (by have := (world.bound head).1;omega : y < hd q)
     rw [e,move.fix _ small] at high
     omega
@@ -47,14 +72,26 @@ theorem one_lower_mapped_old_alphabet
   rw [eq,replaceHead,if_pos rfl]
   exact .inr rfl
 
+theorem one_lower_mapped_old_alphabet
+    (world : Unbounded.Real Γ P) (row : RowAt (P.length+1) q)
+    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ) (cut : cutLo q∈Γ)
+    (one : OneLowerSave Γ a (hd q))
+    (support : OnRows (available P q) V)
+    (move : SparseMove Γ (P.length+1) (V.map (mapRow (act q))) g)
+    {r : R} (mr : r∈V.map (mapRow (g∘act q))) {x : ℕ} (mx : x∈r.1)
+    (high : 3≤x) (old : x < g (P.length+1)) :
+    x=g a ∨ x=g (History.receiving q) :=
+  one_live_lower_mapped_old_alphabet world row width step head
+    (one.to_live world head cut (head_strict_of_step_three row width step)) support move mr mx high old
+
 /-- A genuine failed stage has a marked native
 obstruction of arity at most two. Arbitrarily many
 irrelevant paid addresses in either receiving world
 do not count as inputs. -/
-theorem one_lower_generated_stage_arity_bound
+theorem one_live_lower_generated_stage_arity_bound
     (world : Unbounded.Real Γ P) (row : RowAt (P.length+1) q)
-    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ) (cut : cutLo q∈Γ)
-    (recv : History.receiving q∈Γ) (one : OneLowerSave Γ a (hd q))
+    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ)
+    (recv : History.receiving q∈Γ) (one : OneLiveLowerSave Γ P q a)
     (support : OnRows (available P q) V)
     (move : SparseMove Γ (P.length+1) (V.map (mapRow (act q))) g)
     (pin : K.length+1=g (P.length+1)) (start : g (P.length+1)≤p)
@@ -106,15 +143,15 @@ theorem one_lower_generated_stage_arity_bound
             omega
         exact before.trans (old_name _ srcOld)
       exact old_name _ prior
-    have shape := one_lower_mapped_old_alphabet world row width step head cut one support move
+    have shape := one_live_lower_mapped_old_alphabet world row width step head one support move
       actual (List.mem_of_mem_take mx) big low
     unfold J
     by_cases oldSource : src r < g (P.length+1)
     · rw [if_pos oldSource]
       have oldHead : hd r < g (P.length+1) := moving.trans oldSource
-      have hs := one_lower_mapped_old_alphabet world row width step head cut one support move
+      have hs := one_live_lower_mapped_old_alphabet world row width step head one support move
         actual (head_mem tag) high oldHead
-      have ss := one_lower_mapped_old_alphabet world row width step head cut one support move
+      have ss := one_live_lower_mapped_old_alphabet world row width step head one support move
         actual (src_mem tag) (high.trans moving.le) oldSource
       have sEq : src r=g (History.receiving q) := by
         rcases hs with h|h <;> rcases ss with s|s <;> omega
@@ -137,5 +174,24 @@ theorem one_lower_generated_stage_arity_bound
     exact (by simpa only [J,if_neg old] using aSize : arity t≤({g a,g (History.receiving q)}:Finset ℕ).card).trans count
   exact ⟨f,L,C,t,h,s,m,shift,link,ctx,path,desc,rank,saved,bad,hz,origin,ar,small⟩
 
+theorem one_lower_generated_stage_arity_bound
+    (world : Unbounded.Real Γ P) (row : RowAt (P.length+1) q)
+    (width : q.1.length=6) (step : q.2=3) (head : hd q∈Γ) (cut : cutLo q∈Γ)
+    (recv : History.receiving q∈Γ) (one : OneLowerSave Γ a (hd q))
+    (support : OnRows (available P q) V)
+    (move : SparseMove Γ (P.length+1) (V.map (mapRow (act q))) g)
+    (pin : K.length+1=g (P.length+1)) (start : g (P.length+1)≤p)
+    (new : ∀ x∈Extra,g (P.length+1)≤x) (only : Extra.length≤1) :
+    let W := K++V.map (mapRow (g∘act q))
+    let Δ := Extra++Γ.map g
+    Unbounded.Real Δ W → Unbounded.Tape W → p≤W.length →
+      (∀ x∈Δ,x < p) → Clear Δ p (W.drop (p-1)) →
+      ¬Block Unbounded.Tape Δ p (W.drop (p-1)) →
+      Unbounded.OriginRankDebt Δ W p
+        (fun t=>arity t≤2 ∧ (src t < g (P.length+1) → arity t≤1)) :=
+  one_live_lower_generated_stage_arity_bound world row width step head recv
+    (one.to_live world head cut (head_strict_of_step_three row width step)) support move pin start new only
+
+#print axioms one_live_lower_generated_stage_arity_bound
 #print axioms one_lower_generated_stage_arity_bound
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds
