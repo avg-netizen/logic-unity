@@ -40,7 +40,7 @@ theorem uses_shift_old (old : x < i) :
     exact ⟨mapRow (sh i T.length) q,List.mem_map_of_mem h,
       List.mem_map.mpr ⟨x,m,by simp [sh,old]⟩⟩
 
-private theorem mem_face_iff (row : RowAt i r) (old : x < i+1) (j d : ℕ) :
+theorem mem_face_old_iff (row : RowAt i r) (old : x < i+1) (j d : ℕ) :
     x∈r.1.take r.2++T.take j++(r.1.drop r.2).dropLast++List.range' (i+1) d ↔
       x∈r.1 ∨ x∈T.take j := by
   have split : r.1.take r.2++(r.1.drop r.2).dropLast++[i+1]=r.1 := by
@@ -69,13 +69,13 @@ theorem uses_compBlock_old (row : RowAt i r) (old : x < i+1) :
   constructor
   · rintro (⟨t,m,u⟩|⟨t,m,u⟩)
     · obtain ⟨k,_,rfl⟩ := List.mem_map.mp m
-      exact ((mem_face_iff (T:=T) row old (k+1) (k+1)).mp u).imp_right List.mem_of_mem_take
+      exact ((mem_face_old_iff (T:=T) row old (k+1) (k+1)).mp u).imp_right List.mem_of_mem_take
     obtain rfl := List.mem_singleton.mp m
-    exact ((mem_face_iff (T:=T) row old T.length (T.length+1)).mp u).imp_right List.mem_of_mem_take
+    exact ((mem_face_old_iff (T:=T) row old T.length (T.length+1)).mp u).imp_right List.mem_of_mem_take
   · intro q
     right
     refine ⟨_,List.mem_singleton_self _,?_⟩
-    apply (mem_face_iff row old T.length (T.length+1)).mpr
+    apply (mem_face_old_iff row old T.length (T.length+1)).mpr
     rwa [List.take_length]
 
 /-- Across the full right-to-left sweep, low support is
