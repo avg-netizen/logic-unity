@@ -2904,3 +2904,17 @@ both prove `Ranked (Stages.startTape 2)`. Integrator check: from-source
 build of both and a statement pin on the five literal rows, standard
 axioms. Astra lanes paused at the user's request after the rounds in
 flight; no new briefs launched.
+
+## 2026-12-13 · Gemini artifacts on a uniform stability rule (A-R804 addendum 3)
+
+No memo; two scripts and outputs. Candidate rule re-checked with
+`i1_stable_uniform.py`: derives on every sampled floor step, fails at
+eight-entry rows of step 4 below the two-pair tape. Artifacts archived
+with a disposition file.
+
+## 2026-12-13 · Wide lane run 12 filed (A-R806); sweep of runs 10–12; pause
+
+15 modules, filed from the report. Inventory sync (285 modules), `lake
+build` of 340 lane modules, exhaustive axiom audit (9,724 declarations,
+standard axioms) and suite: all pass. Lanes and claudep paused at the
+user's request.
