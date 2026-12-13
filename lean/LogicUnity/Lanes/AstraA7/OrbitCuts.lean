@@ -33,8 +33,8 @@ theorem Double.rule (r : Double l i j k n t) (ci : l.c< i) (jk : j<k) (kn : k<n)
   unfold substAt AstraA9.twoDom
   split_ifs <;> simp_all <;> grind
 
-theorem Double.call (r : Double l i j k n t) (ci : l.c< i) (jk : j<k) (kn : k<n)
-    (q : Rich l S) (ad : V.length+1=l.c) (eq : l.c+S.length=i)
+theorem Double.call_of_high (r : Double l i j k n t) (ci : l.c< i) (jk : j<k) (kn : k<n)
+    (high : ∀ t∈S,suitable t.1=true → l.c≤gapHi t) (ad : V.length+1=l.c) (eq : l.c+S.length=i)
     (u : V++S <+: P) (v : Valid (P++[t])) (s : Stable (P++[t])) (ca : Raw.case (P++[t])=.M) :
     M (P++[t])=some (P++tr (substAt l j k n) S) := by
   have lo : cutLo t=l.c := by rcases r with ⟨_,rfl⟩|⟨_,rfl⟩ <;> rfl
@@ -50,7 +50,13 @@ theorem Double.call (r : Double l i j k n t) (ci : l.c< i) (jk : j<k) (kn : k<n)
   intro e m su mv
   have z : spanRows P t=S := by unfold spanRows;rw [lo,hi];exact sp
   rw [z] at m
-  exact False.elim $ (not_lt.mpr (q.get.high _ m su)) (by rw [←lo];exact mv.2)
+  exact False.elim $ (not_lt.mpr (high _ m su)) (by rw [←lo];exact mv.2)
+
+theorem Double.call (r : Double l i j k n t) (ci : l.c< i) (jk : j<k) (kn : k<n)
+    (q : Rich l S) (ad : V.length+1=l.c) (eq : l.c+S.length=i)
+    (u : V++S <+: P) (v : Valid (P++[t])) (s : Stable (P++[t])) (ca : Raw.case (P++[t])=.M) :
+    M (P++[t])=some (P++tr (substAt l j k n) S) :=
+  r.call_of_high ci jk kn q.get.high ad eq u v s ca
 
 theorem ready_internal (q : Rich l S) (lo : 2≤cutLo t)
     (next : ∀ V : Pat,V.length+1=l.c → Valid (V++S++[t]) → Stable (V++S++[t]) →
@@ -81,3 +87,4 @@ theorem ready_internal (q : Rich l S) (lo : 2≤cutLo t)
 #print axioms Double.call
 #print axioms ready_internal
 end LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit
+
