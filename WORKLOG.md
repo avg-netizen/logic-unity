@@ -2829,3 +2829,10 @@ wide lanes.
 
 14 modules, 66 named theorems; `bo_iff_repetition`. Filed from the
 report. Third run started.
+
+## 2026-12-13 · Second Gemini memo reviewed (A-R796 addendum); CONTINUE.md moved
+
+Hand proof that the dead-cap book is not below `Floor.F`: checked case by
+case, independent bounded search agrees; not Lean. Memo archived to
+`processed/`. At the user's request `CONTINUE.md` was moved out of the
+repository to the vault at `_Inbox/gemini/logic-unity/CONTINUE.md`.
