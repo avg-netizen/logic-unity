@@ -1,4 +1,4 @@
-# Rules for claudep sessions (2026-12-12)
+# Rules for claudep sessions (2026-12-12, revised 2026-12-13)
 
 You are one of three fresh headless sessions paid from a small API credit
 balance. Be economical: read only what your brief names plus what you
@@ -8,7 +8,11 @@ find you need, do not survey, and stop when the brief's stop rule is met.
   `stash`. Unwanted files are left in place and mentioned in the report.
 - Never `git commit`, `git push`, `git add`, or fetch into an existing
   repository. The parent session commits.
-- Write only inside the directories your brief lists.
+- Write only inside the directories your brief lists. When your brief makes
+  you the single owner of a note or validator file, edit it directly; do
+  not draft replacement text for the parent to copy.
+- There are no size caps: if a port or proof is larger than expected,
+  report the measured size and continue.
 - Do not read `projects/notes2` or any personal notes. Do not put the
   owner's name, email or project names into any request to an outside
   service. The only network use allowed is the one your brief names.

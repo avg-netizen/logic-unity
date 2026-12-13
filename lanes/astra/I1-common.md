@@ -147,7 +147,12 @@ may therefore have a smaller frontier than the two-pair route.
   `propext`, `Classical.choice`, `Quot.sound`. Keep exploratory or failed
   Lean in separate files and say so.
 - Computation is welcome (Python in your lane directory, using `blp.py`).
-  Bounded searches are evidence, not proofs; label them.
+  Bounded searches are evidence, not proofs; label them. Quick `blp.py`
+  falsification probes of a lemma before proving it are encouraged. The
+  only computation not wanted is unrolling long `p_init` traces and
+  incremental ordinal sub-band climbing. (Briefs before 2026-12-13 said
+  "no bounded search beyond testing a definition"; that restriction is
+  withdrawn.)
 - Prefer a small theorem that is actually closed to a large plan. But do
   not stop at the first closed lemma: keep going until you have either a
   real extension of the ranked class, a sharper exact reduction, or a
