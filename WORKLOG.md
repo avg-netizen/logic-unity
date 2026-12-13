@@ -2779,3 +2779,12 @@ reported by the session. The cycle search for a single period-6
 certificate was a bounded negative over 2.39 billion nodes. Filed from
 its report. `cycle_validate.json` (433 MB) is left on disk, untracked.
 Total for twelve claudep sessions: $62.17.
+
+## 2026-12-13 · Exactness of the relative frontier; A-R793; third lane
+
+Main thread: `RawUnderExact.lean` (`under_ranked`, `ranked_iff_under`,
+`ranked_iff_moving_under`, `ranked_iff_child`, `under_inv`), compiled
+once, standard axioms. A-R793 records the four row shapes below
+`Floor.F`, where growth happens, and that the shape rule is not
+inductive. Third Astra lane `I1-floor` (AstraA9) started on the grammar
+invariant. Shared lane rules revised per the steering update.
