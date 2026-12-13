@@ -30,26 +30,22 @@ private theorem keep_edge {Z U : Pat} {i j : ℕ} (pr : U<+:Z)
   unfold predecessor at *
   rwa [←eq,List.getD_append _ _ _ _ (by omega)]
 
-theorem rooted_column_replay
+/-- The interpretation accepts the actual table, not a
+particular layout. Only its older-name columns and
+cuts need to be identified. -/
+theorem rooted_table_replay
     (w : rooted n l (H++j::i::B) S) (recv : rooted C.length o C K)
     (pre : V++S<+:U++K) (oldPin : V.length+1=l.c) (newPin : U.length+1=o.c)
-    (size : B.length=C.length) (upper : j=J.headD o.h)
-    (t : Row×ℕ) (layout : t=columns (columnNames l B) (columnNames o C) i J p)
+    (size : B.length=C.length) (t : Row×ℕ)
     (v : Valid (U++K++[t])) (s : Stable (U++K))
+    (wide : 7≤t.1.length) (lo : cutLo t=i) (hi : cutHi t=j) (hdEq : hd t=l.h)
+    (bind : (columnNames l B).map (CapMap t)=columnNames o C)
+    (names : ∀ u∈columnNames l B,u∈t.1)
     (prior : ∀ g : ℕ→ℕ,(∀ u,u < l.h → g u=u) → Prior l o g) :
     ∃ D, spanRows (U++K) t=D ∧ Branch (U++K++[t]) (fun _=>U++K++tr (CapMap t) D) ∧
       rooted (B.length+1) o (CapMap t i::C) (K++tr (CapMap t) D) := by
   let Z := U++K
-  have ln : (columnNames l B).length=(columnNames o C).length := by simp [columnNames,size]
-  have map : (columnNames l B).map (CapMap t)=columnNames o C := by
-    rw [layout]
-    exact columns_image _ _ _ _ _ ln (layout ▸ (rowAt_last v).increasing)
-  obtain ⟨fh,fb,fc,ff⟩ := columnNames_image map
-  have hdEq : hd t=l.h := by rw [layout,columns_head _ _ _ _ _ (by simp [columnNames])];rfl
-  have lo : cutLo t=i := by rw [layout,columns_cutLo _ _ _ _ _ ln]
-  have hi : cutHi t=j := by
-    rw [layout,columns_cutHi _ _ _ _ _ ln (by simp [columnNames]),upper]
-    rfl
+  obtain ⟨fh,fb,fc,ff⟩ := columnNames_image bind
   have Eold := (rooted_edges w oldPin pre).drop H
   have e : Edges Z l.c B := Eold.2.2
   have er : Edges Z o.c C := rooted_edges recv newPin (List.prefix_refl _)
@@ -62,9 +58,8 @@ theorem rooted_column_replay
   have newA : predecessor Z o.c=o.b := ((rooted_usable _).rich recv).get.anchor.predecessor newPin
   have fit : ∀ u∈l.h::l.b::l.c::B,u∈t.1 := by
     intro u hu
-    rw [layout]
-    simp only [columns,columnNames,List.mem_append,List.mem_cons,List.mem_nil_iff,or_false,
-      List.mem_reverse] at hu ⊢
+    apply names
+    simp only [columnNames,List.mem_append,List.mem_cons,List.mem_nil_iff,or_false,List.mem_reverse] at hu ⊢
     tauto
   have oOrd := rooted_order w
   have xOrd := (List.pairwise_append.mp oOrd.2.1).2.1
@@ -86,13 +81,38 @@ theorem rooted_column_replay
   have across : Across l o (CapMap t) :=
     ⟨prior _ (fun _ h=>by rw [CapMap,if_pos (hdEq.symm ▸ h)]),fh,fb,fc⟩
   have seed : rooted B.length o (B.map (CapMap t)) K := by rw [ff,size];exact recv
-  have wide : 7≤t.1.length := by
-    rw [layout,columns_width _ _ _ _ _ ln]
-    simp [columnNames];omega
   obtain ⟨D,ds,branch,next⟩ := reattach_rooted_interval H [] B w pre oldPin
     v s wide lo hi hdEq fit across seed (by simp only [Z,List.length_append];omega) stops
   rw [List.nil_append,List.length_cons,List.map_cons,ff] at next
   exact ⟨D,ds,branch,next⟩
 
+theorem rooted_column_replay
+    (w : rooted n l (H++j::i::B) S) (recv : rooted C.length o C K)
+    (pre : V++S<+:U++K) (oldPin : V.length+1=l.c) (newPin : U.length+1=o.c)
+    (size : B.length=C.length) (upper : j=J.headD o.h)
+    (t : Row×ℕ) (layout : t=columns (columnNames l B) (columnNames o C) i J p)
+    (v : Valid (U++K++[t])) (s : Stable (U++K))
+    (prior : ∀ g : ℕ→ℕ,(∀ u,u < l.h → g u=u) → Prior l o g) :
+    ∃ D, spanRows (U++K) t=D ∧ Branch (U++K++[t]) (fun _=>U++K++tr (CapMap t) D) ∧
+      rooted (B.length+1) o (CapMap t i::C) (K++tr (CapMap t) D) := by
+  have ln : (columnNames l B).length=(columnNames o C).length := by simp [columnNames,size]
+  have map : (columnNames l B).map (CapMap t)=columnNames o C := by
+    rw [layout]
+    exact columns_image _ _ _ _ _ ln (layout ▸ (rowAt_last v).increasing)
+  have hdEq : hd t=l.h := by rw [layout,columns_head _ _ _ _ _ (by simp [columnNames])];rfl
+  have lo : cutLo t=i := by rw [layout,columns_cutLo _ _ _ _ _ ln]
+  have hi : cutHi t=j := by
+    rw [layout,columns_cutHi _ _ _ _ _ ln (by simp [columnNames]),upper]
+    rfl
+  have wide : 7≤t.1.length := by
+    rw [layout,columns_width _ _ _ _ _ ln]
+    simp [columnNames];omega
+  have names : ∀ u∈columnNames l B,u∈t.1 := by
+    intro u m
+    rw [layout,columns]
+    exact List.mem_append_left _ (List.mem_append_left _ (List.mem_append_left _ (List.mem_append_left _ m)))
+  exact rooted_table_replay w recv pre oldPin newPin size t v s wide lo hi hdEq map names prior
+
+#print axioms rooted_table_replay
 #print axioms rooted_column_replay
 end LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored
