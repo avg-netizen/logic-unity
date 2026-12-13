@@ -105,11 +105,15 @@ distinct difficulties are known, one per lane (see your lane brief).
 
 ## Working rules
 
-- Write only inside your own lane directories: `lanes/astra/<lane>/` and
-  the Lean directory named in your brief. Do not edit any other file. Do
-  not run `git commit`, `git push`, `git checkout`, or anything that
-  deletes files. Do not write outside this repository; `../inverse/*` is
-  read-only upstream.
+- Coordinate edits within the lane directories assigned in the current
+  brief. Add new proof modules rather than rewriting filed proofs. The
+  integrating collaborator may update shared verification, handoff, and
+  worklog files. `../inverse/*` remains read-only upstream.
+- Commit and push every verified milestone to `origin`, on a working
+  branch or on `main` as authorized by the current task. One integrating
+  collaborator may publish a coordinated multi-lane milestone. Verify
+  the remote branch SHA after publication; never force-push. This is the
+  current user policy and supersedes earlier local-only lane rules.
 - Lean: toolchain and Mathlib are already built. Fast check of one file,
   from `lean/`:
   `LEAN_PATH=$(lake env printenv LEAN_PATH) lean LogicUnity/Lanes/<Dir>/<File>.lean`

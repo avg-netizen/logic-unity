@@ -2601,3 +2601,19 @@ Both Astra 6.3 fifth runs stopped by the parent (17:25 CST) on the
 user's instruction; interim reports and new Lean files committed as
 interrupted work, not rebuilt, not registered in the suite. State and
 resume instructions are in the handoff's last section.
+
+## 2026-12-12 · I1 continuation recovery begins
+
+The reported local commits e536a6f6d5, 44b1eb06c7, and 45e1f2998b are
+absent from GitHub. The attached handoff bundle contains no patch or Lean
+source, and the user confirmed that the patch cannot be recovered. New
+proofs are being reconstructed from the reported statements against
+ed5b43ce35b2fd421b3939fed42c52fa9016cccf; this does not recover the original
+commit trees or verification receipts.
+
+Replaced the stale local-only rule in I1-common with the user's explicit
+commit-and-push policy. Repaired the verification import parser for
+multiple import commands on one physical line. Five focused parser
+regressions pass, and the reconstructed original-lane dependency plan
+contains 89 A7/A8 modules and 675 local compilation targets. The centralized
+kernel rebuild and exhaustive lane axiom audit are still in progress.

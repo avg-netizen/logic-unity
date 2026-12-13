@@ -100,6 +100,21 @@ def without_comments_and_strings(source: str) -> str:
     return "".join(out)
 
 
+def lean_imports(source: str) -> list[str]:
+    """Read imports, including multiple import commands on one physical line."""
+    imports = []
+    for line in without_comments_and_strings(source).splitlines():
+        match = re.match(r"^\s*(?:(?:public|private)\s+)?import\s+(.+)$", line)
+        if match:
+            for token in match.group(1).split():
+                if token in {"import", "public", "private"}:
+                    continue
+                if not re.fullmatch(r"[\w]+(?:\.[\w]+)*", token):
+                    raise RuntimeError(f"Unsupported import token: {token}")
+                imports.append(token)
+    return imports
+
+
 def import_plan(targets: list[str], *, transfer: bool = False) -> tuple[list[str], list[str]]:
     upstream = overlay_modules() if transfer else UPSTREAM_MODULES
     ordered: list[str] = []
@@ -119,11 +134,8 @@ def import_plan(targets: list[str], *, transfer: bool = False) -> tuple[list[str
             return
         active.add(module)
         path = local_source(module)
-        for line in without_comments_and_strings(path.read_text()).splitlines():
-            match = re.match(r"^\s*(?:(?:public|private)\s+)?import\s+(.+)$", line)
-            if match:
-                for dependency in match.group(1).split("--", 1)[0].split():
-                    visit(dependency)
+        for dependency in lean_imports(path.read_text()):
+            visit(dependency)
         active.remove(module)
         seen.add(module)
         ordered.append(module)
