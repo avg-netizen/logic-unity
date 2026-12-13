@@ -1,0 +1,165 @@
+Building 686 local modules
+Completed 686 of 686 failed {} blocked 0
+LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.strictly_broader :
+  LogicUnity.Lanes.AstraA8.Transform.History.Real [4, 3] PaymentExample.W ∧
+    Saved [4, 3] PaymentExample.top ∧
+      Horizon [4, 3] PaymentExample.top ∧
+        needsTarget [4, 3] PaymentExample.W PaymentExample.top ∧
+          ¬SimpleStem PaymentExample.W PaymentExample.top [4, 3] ∧
+            LogicUnity.CrossRepo.RawMacroLeaves.Ranked (PaymentExample.W ++ [PaymentExample.top])
+LogicUnity.Lanes.AstraA8.Transform.History.six_iff_last :
+  LogicUnity.Lanes.AstraA8.LateClosure LogicUnity.Lanes.AstraA8.Six ↔ LastFresh
+LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escalate {Γ Δ : List ℕ} {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} (o : Obstruction Γ W q) (h : Missing Γ W q) (z₀ : Horizon Γ q)
+  (world : LogicUnity.Lanes.AstraA8.Transform.History.Real Δ W) (incl : receiving q :: Γ ⊆ Δ) (z : Horizon Δ q) :
+  ∃ g Y r,
+    StrictMono g ∧
+      Obstruction (List.map g Δ) Y r ∧
+        Horizon (List.map g Δ) r ∧
+          Missing (List.map g Δ) Y r ∧ g (receiving q) < receiving r ∧ weight (List.map g Δ) r < weight Δ q
+LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves (aff : AllAffordable)
+  (fail : ¬LogicUnity.Lanes.AstraA8.LateClosure LogicUnity.Lanes.AstraA8.Six) (N : ℕ) :
+  ∃ Γ W q, Obstruction Γ W q ∧ Horizon Γ q ∧ Missing Γ W q ∧ N ≤ receiving q ∧ N ≤ Γ.length
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.reclaim_descent: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_9: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.needsTarget: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_4: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.mk._flat_ctor: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.saved_nodup: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.needs_missing: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves._proof_1_4: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_2: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.horizon_paid._proof_1_2: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_8: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.next_ranked: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_map.match_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.built6: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.need_of_missing._proof_1_2: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_paid: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_7: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.target_new: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_8: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.recOn: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_map._proof_1_4: [propext,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_3: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.world: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_3: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_3: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.head_lt: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escalate: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.head_save: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.moving._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Real.saved_nodup._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_8: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.H₅: []
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.right_prefix: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.fresh_iff_last: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_11: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.built4: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.interior: []
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.wide: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves._proof_1_3: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.top: []
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.cut_save: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.AllAffordable: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.need_of_missing: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_5: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.receiving.eq_1: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_2: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.W: []
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targets_paid._proof_1_2: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_6: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.LastFresh: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.need_of_missing._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.horizon_paid: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.added_save: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_6: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.built5: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.not_simple_stem: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failed_six_has_missing: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targets_paid._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.certified_of_internal_moves: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escape_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_7: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.wide._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_5: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.mk: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.target_hi: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targets_paid: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_4: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.moving: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.rec: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.not_simple_stem._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.casesOn: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_receivers: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_4: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_10: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver._proof_1_7: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.escape: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.receiving: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.CertifiedReceiver: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.H₆: []
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_5: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.horizon_paid._proof_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData._proof_1_2: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.TargetData.target_le: [propext]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.paid_descent_map._proof_1_3: [propext,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_receivers._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.H₄: []
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.copyFits: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.targetData: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Obstruction.descend_map._proof_1_6: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.failure_unbounded_saves.match_1_1: [propext, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.six_iff_last: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.PaymentExample.strictly_broader: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.before_receiver: [propext, Classical.choice, Quot.sound]
+I1_PAYMENT_CHECKED 4 103 83

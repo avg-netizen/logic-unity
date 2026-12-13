@@ -21,8 +21,9 @@ theorem Obstruction.moving (o : Obstruction Γ W q) :
 
 /-- When each external source lands on a saved name or the base, test the copied interval
 against the entire world. Every possible external exit has smaller support. -/
-theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
-    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ weight Δ r<weight Γ q := by
+theorem Obstruction.descend_map (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
+    ∃ g Z r, Move (W.length+1) g ∧ Obstruction (Γ.map g) Z r ∧
+      Horizon (Γ.map g) r ∧ weight (Γ.map g) r<weight Γ q := by
   obtain ⟨h,lt,_⟩ := o.moving
   obtain ⟨u,save,f⟩ := o
   have row := rowAt_last f.six.1
@@ -73,7 +74,7 @@ theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬
       · rw [a.fix _ l] at le;omega
       exact le.not_gt (hz y my ly miss _ (List.mem_map_of_mem m))
     apply none
-    refine ⟨_,_,_,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_⟩
+    refine ⟨g,Z,r,a,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_⟩
     intro x m gx hi
     have l := (u.bound m).2
     obtain ⟨y,_,b,eq⟩ := used _ gx (a.mono (by omega : x<W.length+1))
@@ -82,15 +83,35 @@ theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬
     exact act_old row (by omega) hi (by omega)
   exact (action fr v.left v.valid v.clean v.ranked mark off (fun _ _ _ e _ _=>e) stop).get rfl u s
 
-theorem Obstruction.escape (o : Obstruction Γ W q) (hz : Horizon Γ q) :
-    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ Missing Δ Z r := by
+theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
+    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ weight Δ r<weight Γ q := by
+  obtain ⟨g,Z,r,_,x,h,d⟩ := o.descend_map z no
+  exact ⟨Γ.map g,Z,r,x,h,d⟩
+
+/-- Carry the identity of every saved address through the finite search
+for the next missing source, rather than retaining only a cardinality. -/
+theorem Obstruction.escape_map (o : Obstruction Γ W q) (hz : Horizon Γ q) :
+    ∃ g Z r, StrictMono g ∧ (∀ x, x≤2 → g x=x) ∧ Obstruction (Γ.map g) Z r ∧
+      Horizon (Γ.map g) r ∧ Missing (Γ.map g) Z r ∧ weight (Γ.map g) r≤weight Γ q := by
   generalize e : weight Γ q=n
   induction n using Nat.strong_induction_on generalizing Γ W q with
   | h n ih =>
     by_cases m : Missing Γ W q
-    · exact ⟨_,_,_,o,hz,m⟩
-    obtain ⟨Δ,Z,r,b,z,l⟩ := o.descend hz m
-    exact ih _ (l.trans_eq e) b z rfl
+    · refine ⟨id,W,q,strictMono_id,by intros;rfl,?_⟩
+      simp only [List.map_id]
+      exact ⟨o,hz,m,e.le⟩
+    obtain ⟨g,Z,r,mv,b,z,l⟩ := o.descend_map hz m
+    obtain ⟨f,Y,t,mono,fix,d,hy,my,le⟩ := ih _ (l.trans_eq e) b z rfl
+    refine ⟨f∘g,Y,t,mono.comp mv.mono,?_,?_⟩
+    · intro x lx
+      simp only [Function.comp_apply,mv.fix x lx,fix x lx]
+    rw [←List.map_map]
+    exact ⟨d,hy,my,le.trans (l.trans_eq e).le⟩
+
+theorem Obstruction.escape (o : Obstruction Γ W q) (hz : Horizon Γ q) :
+    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ Missing Δ Z r := by
+  obtain ⟨g,Z,r,_,_,k,h,m,_⟩ := o.escape_map hz
+  exact ⟨Γ.map g,Z,r,k,h,m⟩
 
 theorem Obstruction.wide (o : Obstruction Γ W q) (m : Missing Γ W q) :
     q.1.length=6 ∧ Raw.case (W++[q])=.M := by
@@ -114,7 +135,9 @@ theorem Obstruction.wide (o : Obstruction Γ W q) (m : Missing Γ W q) :
   simp [suitable,show q.1.length=5 by omega] at ns
 
 #print axioms Obstruction.moving
+#print axioms Obstruction.descend_map
 #print axioms Obstruction.descend
+#print axioms Obstruction.escape_map
 #print axioms Obstruction.escape
 #print axioms Obstruction.wide
 end LogicUnity.Lanes.AstraA8.Transform.History
