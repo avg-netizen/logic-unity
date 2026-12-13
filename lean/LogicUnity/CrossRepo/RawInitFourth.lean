@@ -1,5 +1,7 @@
 import LogicUnity.CrossRepo.RawNativeMissesInit
 import LogicUnity.CrossRepo.RawUnderExact
+import LogicUnity.Lanes.AstraA7.OrbitPair
+import LogicUnity.Lanes.AstraA7.OrbitReplay
 
 /-! The fourth row of Qi's initial pattern and its relocations (note A-R967).
 
@@ -58,8 +60,42 @@ theorem fbare2_ranked_of_init (r : Ranked Named.init) : Ranked fbare2 :=
   (RawUnderExact.under_ranked init_valid (LogicUnity.Lanes.AstraA2.stable_of_local (by decide)) r
     _ fbare2_under_init).2.2
 
+/-! ### The same call in the interpreter's vocabulary
+
+With `S` the rows 2 to 4 of the prefix of p_init, the child of `fbare2` is
+`firstRow ++ S ++ [rowRoot .start 5] ++ tr (substAt .start 2 5 6) S`: the replay
+form of `Rich.replay` with the pointer `i` equal to the top name `c = 2` of the
+start site, which that theorem excludes (`l.c < i`). After the projection of
+note A-R967 (each fourth row of span one replaced by the four-entry row it
+becomes) the same holds with `S` the tail of the one-pair native tape. -/
+section
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform (tr)
+
+/-- Rows 2 to 4 of the prefix of p_init. -/
+def book4 : Pat := [Stages.pair 0 1 2,rootAt 0 1 2 3,fourthAt 0 1 2 3]
+
+theorem fbare2_book : fbare2=firstRow++book4++[rowRoot .start 5,fourthAt 0 1 2 5] := by decide
+
+theorem fbare2_child_replay :
+    M fbare2=some (firstRow++book4++[rowRoot .start 5]++tr (substAt .start 2 5 6) book4) := by
+  decide
+
+/-- The projected child: the one-pair native tape, a root, and the same tape
+relocated by the boundary substitution. -/
+def projectedChild : Pat :=
+  Floor.bare 2++[([2,5,6,7,8],2),([6,7,8,9],1)]
+
+theorem projected_replay :
+    projectedChild=firstRow++([Stages.pair 0 1 2]++duo .start 3)++[rowRoot .start 5]++
+      tr (substAt .start 2 5 6) ([Stages.pair 0 1 2]++duo .start 3) := by decide
+
+end
+
 end LogicUnity.CrossRepo.RawInitFourth
 
 #print axioms LogicUnity.CrossRepo.RawInitFourth.fbare2_under_init
 #print axioms LogicUnity.CrossRepo.RawInitFourth.fbare2_rank_iff
 #print axioms LogicUnity.CrossRepo.RawInitFourth.fbare2_ranked_of_init
+#print axioms LogicUnity.CrossRepo.RawInitFourth.fbare2_child_replay
+#print axioms LogicUnity.CrossRepo.RawInitFourth.projected_replay
