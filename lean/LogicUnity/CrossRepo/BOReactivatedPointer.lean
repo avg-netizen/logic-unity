@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.BOStageMatchedRanks
+import LogicUnity.CrossRepo.RawReactivationGrowth
 
 /-! Repeating a block is not merely additive if each new
 copy starts with a pointer into the old prefix. The pointer
@@ -40,17 +41,6 @@ theorem shell_shift {r : Row×ℕ} (s : Shell r) {a d : ℕ} (lo : 3≤a) :
   | @mixed z l ll len hi =>
     simp only [mapRow,List.map_append,low]
     exact .mixed ll (by simpa only [List.length_map] using len) (high_shift hi)
-
-private theorem copies_prefix {B : Pat} {n m : ℕ} (le : n≤m) : RawTransientClosure.copies 4 B n<+:RawTransientClosure.copies 4 B m := by
-  induction le with
-  | refl => exact List.prefix_rfl
-  | step _ ih =>
-    exact ih.trans (by rw [RawTransientClosure.copies];exact List.prefix_append ..)
-
-private theorem tape_prefix {B : Pat} {n m : ℕ} (le : n≤m) : tape B n<+:tape B m := by
-  obtain ⟨R,e⟩ := copies_prefix (B:=B) le
-  refine ⟨R,?_⟩
-  simp only [tape, List.append_assoc, e]
 
 private theorem tape_shape {B : Pat} (v : Valid (H++B)) (s : Stable (H++B)) (iso : Isolated B)
     (n : ℕ) : Valid (tape B n) ∧ Stable (tape B n) ∧ Isolated (RawTransientClosure.copies 4 B n) := by
@@ -107,11 +97,6 @@ theorem reactivated_pointer_bound {B D : Pat} {α β : O}
     (baseRank : HasRankRaw (H++B) β) (limitRank : HasRankRaw (p4 B) α) :
     β*ω^ω≤α := by
   have pos : 0<B.length := by rw [e];simp
-  have bounded (n : ℕ) : ∃ ρ ≤ α,HasRankRaw (tape B n) ρ := by
-    have p := tape_prefix (B:=B) (show n≤2^(n+1) by have := Nat.lt_two_pow_self (n:=n+1);omega)
-    have ⟨w,_,_⟩ := tape_shape v s iso n
-    exact Below.comp (below_prefix (tape_shape v s iso n).2.1 w.base_len p)
-      (below_E n (p4_limit B) (e4 v pos (n+1))) limitRank
   have liftRank (n : ℕ) {ρ : O} (rank : HasRankRaw (tape B n) ρ) :
       HasRankRaw (tape B n++[nodeRow 3 ((tape B n).length+1)]) (ρ*ω) := by
     let T := [rt 3]++RawTransientClosure.copies 4 B n
@@ -121,30 +106,17 @@ theorem reactivated_pointer_bound {B D : Pat} {α β : O}
       (fun r m=>by obtain rfl := List.mem_singleton.mp m;exact .root (z:=[3,4]) rfl (by simp [High])) si
     have h := omega_pointer_rank (D:=T) (by simp [T]) (t.symm ▸ vn) (t.symm ▸ sn) iT (t.symm ▸ rank)
     simpa only [omegaPointer,t] using h
-  have growth (n : ℕ) : ∃ ρ ≤ α,HasRankRaw (tape B (n+1)) ρ ∧ β*ω^n≤ρ := by
-    induction n with
-    | zero =>
-      have h : HasRankRaw (tape B 1) β := by simpa only [tape,copies_one] using baseRank
-      obtain ⟨ρ,le,hr⟩ := bounded 1
-      exact ⟨ρ,le,hr,by rw [pow_zero,mul_one,hasRankRaw_unique h hr]⟩
-    | succ n ih =>
-      obtain ⟨ρ,_,hr,h⟩ := ih
-      obtain ⟨σ,le,hs⟩ := bounded (n+1+1)
-      have child := liftRank (n+1) hr
-      have pre := next_has_pointer e (n+1)
-      have st : Stable (tape B (n+1)++[nodeRow 3 ((tape B (n+1)).length+1)]) :=
-        stable_append_unsuitable (tape_shape v s iso (n+1)).2.1 (by simp [nodeRow,suitable])
-      have len := (tape_shape v s iso (n+1)).1.base_len
-      obtain ⟨τ,lt,ww⟩ := below_prefix st (by simp only [List.length_append,List.length_singleton];omega) pre hs
-      rw [hasRankRaw_unique ww child] at lt
-      refine ⟨σ,le,hs,?_⟩
-      rw [pow_succ,←mul_assoc]
-      exact (mul_le_mul_left h ω).trans lt
-  by_cases zero : β=0
-  · simp [zero]
-  have norm := Ordinal.isNormal_mul_right (lt_of_le_of_ne (zero_le : (0:O)≤β) (Ne.symm zero))
-  rw [←Ordinal.iSup_pow_natCast (Ordinal.omega0_pos : (0:O)<ω),norm.map_iSup Ordinal.bddAbove_of_small]
-  exact Ordinal.iSup_le fun n=>let ⟨_,le,_,hx⟩ := growth n;hx.trans le
+  have h : base<+:H := List.prefix_append .. 
+  refine RawReactivationGrowth.multiplier_lower (H:=H) (B:=B) omega0_pos h v s baseRank
+    limitRank (p4_limit B) (fun m=>e4 v pos (m+1)) ?_
+  intro n ρ σ hr hs
+  have child := liftRank (n+1) hr
+  have pre := next_has_pointer e (n+1)
+  have st : Stable (tape B (n+1)++[nodeRow 3 ((tape B (n+1)).length+1)]) :=
+    stable_append_unsuitable (tape_shape v s iso (n+1)).2.1 (by simp [nodeRow,suitable])
+  have len := (tape_shape v s iso (n+1)).1.base_len
+  obtain ⟨τ,le,r⟩ := below_prefix st (by simp only [List.length_append,List.length_singleton];omega) pre hs
+  rwa [hasRankRaw_unique r child] at le
 
 private def body (n : ℕ) : Pat := [pt 3 4,([3,4,5,6],1)]++pairs 6 n
 

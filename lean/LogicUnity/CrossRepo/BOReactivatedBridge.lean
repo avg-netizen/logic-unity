@@ -21,17 +21,6 @@ private def tape (B : Pat) (n : ℕ) := H++RawTransientClosure.copies 5 B n
 private noncomputable def ξ : O := ω^ω
 
 private theorem ξ_pos : 0<ξ := opow_pos _ omega0_pos
-private theorem copies_prefix {B : Pat} {n m : ℕ} (le : n≤m) : RawTransientClosure.copies 5 B n<+:RawTransientClosure.copies 5 B m := by
-  induction le with
-  | refl => exact List.prefix_rfl
-  | step _ ih =>
-    exact ih.trans (by rw [RawTransientClosure.copies];exact List.prefix_append ..)
-
-private theorem tape_prefix {B : Pat} {n m : ℕ} (le : n≤m) : tape B n<+:tape B m := by
-  obtain ⟨R,e⟩ := copies_prefix (B:=B) le
-  refine ⟨R,?_⟩
-  simp only [tape, List.append_assoc, e]
-
 private theorem tape_shape {B : Pat} (v : Valid (H++B)) (s : Stable (H++B)) (iso : Isolated B)
     (n : ℕ) : Valid (tape B n) ∧ Stable (tape B n) ∧ Isolated (RawTransientClosure.copies 5 B n) := by
   induction n with
@@ -116,36 +105,17 @@ theorem reactivated_bridge_bound {B D : Pat} {α β : O}
     (baseRank : HasRankRaw (H++B) β) (limitRank : HasRankRaw (p5 B) α) :
     β*ξ^ω≤α := by
   have pos : 0<B.length := by rw [e];simp
-  have bounded (n : ℕ) : ∃ ρ ≤ α,HasRankRaw (tape B n) ρ := by
-    have p := tape_prefix (B:=B) (show n≤2^(n+1) by have := Nat.lt_two_pow_self (n:=n+1);omega)
-    have ⟨w,_,_⟩ := tape_shape v s iso n
-    exact Below.comp (below_prefix (tape_shape v s iso n).2.1 w.base_len p)
-      (below_E n (p5_limit B) (e5 v pos (n+1))) limitRank
-  have growth (n : ℕ) : ∃ ρ ≤ α,HasRankRaw (tape B (n+1)) ρ ∧ β*ξ^n≤ρ := by
-    induction n with
-    | zero =>
-      have h : HasRankRaw (tape B 1) β := by simpa only [tape,copies_one] using baseRank
-      obtain ⟨ρ,le,hr⟩ := bounded 1
-      exact ⟨ρ,le,hr,by rw [pow_zero,mul_one,hasRankRaw_unique h hr]⟩
-    | succ n ih =>
-      obtain ⟨ρ,_,hr,h⟩ := ih
-      obtain ⟨σ,le,hs⟩ := bounded (n+1+1)
-      have pre := next_has_bridge e (n+1)
-      have st : Stable (tape B (n+1)++[stub ((tape B (n+1)).length+1)]) :=
-        stable_append_unsuitable (tape_shape v s iso (n+1)).2.1 (by simp [stub,suitable])
-      have len := (tape_shape v s iso (n+1)).1.base_len
-      obtain ⟨τ,lt,ww⟩ := below_prefix st (by simp only [List.length_append,List.length_singleton];omega) pre hs
-      obtain ⟨vv,ss,ii⟩ := tape_shape v s iso (n+1)
-      have grow := bridge_factor (T:=RawTransientClosure.copies 5 B (n+1)) vv ss ii hr ww
-      refine ⟨σ,le,hs,?_⟩
-      rw [pow_succ,←mul_assoc]
-      exact (mul_le_mul_left h ξ).trans (grow.trans lt)
-  by_cases zero : β=0
-  · simp [zero]
-  have norm := Ordinal.isNormal_mul_right (lt_of_le_of_ne (zero_le : (0:O)≤β) (Ne.symm zero))
-  rw [←Ordinal.iSup_pow_natCast ξ_pos,norm.map_iSup Ordinal.bddAbove_of_small]
-  exact Ordinal.iSup_le fun n=>let ⟨_,le,_,hx⟩ := growth n;hx.trans le
-
+  have h : base<+:H := List.prefix_append base [rt 3,pt 3 4]
+  refine RawReactivationGrowth.multiplier_lower (H:=H) (B:=B) ξ_pos h v s baseRank
+    limitRank (p5_limit B) (fun m=>e5 v pos (m+1)) ?_
+  intro n ρ σ hr hs
+  have pre := next_has_bridge e (n+1)
+  obtain ⟨vv,ss,ii⟩ := tape_shape v s iso (n+1)
+  have st : Stable (tape B (n+1)++[stub ((tape B (n+1)).length+1)]) :=
+    stable_append_unsuitable ss (by simp [stub,suitable])
+  have len := vv.base_len
+  obtain ⟨τ,le,r⟩ := below_prefix st (by simp only [List.length_append,List.length_singleton];omega) pre hs
+  exact (bridge_factor (T:=RawTransientClosure.copies 5 B (n+1)) vv ss ii hr r).trans le
 
 private def body (n : ℕ) : Pat := [stub 5]++pairs 6 n
 
