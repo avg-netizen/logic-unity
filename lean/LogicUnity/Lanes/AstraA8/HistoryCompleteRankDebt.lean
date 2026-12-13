@@ -63,6 +63,13 @@ theorem complete_counterpart_promotes_source {V B : Pat}
   exact no ⟨t,m,by omega,by omega,fun h=>Nat.lt_irrefl _ (free.1 _ h),
     free.1,r,mr,mem,free.2⟩
 
+/-- Strict ranked native descendants that remain Clear already carry
+universal certificates. A later rebind can use this invariant on
+any newly paired child, not just the first internal comparison. -/
+def NativeMinimalClear (H : Pat) (Γ : List ℕ) (p : ℕ) (V : Pat) : Prop :=
+  ∀ D,TransGen (StepR rawStep) (H++D) (H++V) →
+    Complete (H++D) → Clear Γ p D → Block Complete Γ p D
+
 def FirstCompleteExit (H K : Pat) (Γ : List ℕ) (p : ℕ) (g : ℕ→ℕ)
     (V : Pat) (t : R) (X Y : Pat) : Prop :=
   (Raw.case X=.M ∧ cutLo t≤K.length ∧
@@ -88,7 +95,7 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
       ReflTransGen (StepR rawStep) (H++V) (H++W) ∧
       TransGen (StepR rawStep) (H++C) (H++W) ∧
       Complete (H++V) ∧ Real Complete Γ (H++C) ∧ Block Complete Γ p C ∧
-      SparseMove Γ p V g ∧ K.length+1=g p ∧ Real Complete (Γ.map g) K ∧
+      NativeMinimalClear H Γ p V ∧ SparseMove Γ p V g ∧ K.length+1=g p ∧ Real Complete (Γ.map g) K ∧
       Real Complete (Γ.map g) (K++C.map (mapRow g)) ∧ Complete X ∧ ¬A X ∧
       StepR rawStep Y X ∧ ¬A Y ∧ FirstCompleteExit H K Γ p g V (mapRow g r) X Y := by
   let Bad (X : Pat) := ∃ V,X=H++V ∧ FailureAt H Γ p V
@@ -152,7 +159,7 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
     by_contra failed
     exact no ⟨Y,step,failed⟩
   obtain ⟨Y,sp,failed⟩ := edge
-  refine ⟨C,r,g,K,Y,trail,strict,v,oldWorld,block,f,pin,recv,recvWorld,test,bad,sp,failed,?_⟩
+  refine ⟨C,r,g,K,Y,trail,strict,v,oldWorld,block,paid,f,pin,recv,recvWorld,test,bad,sp,failed,?_⟩
   have FR : Ren H.length K.length (Names Γ p V) g := by
     rw [show H.length=p-1 by omega,show K.length=g p-1 by omega]
     exact f.ren
