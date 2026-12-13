@@ -19,10 +19,18 @@ theorem Obstruction.moving (o : Obstruction Γ W q) :
     exact no_base_exit (by omega : src q≤2) o.2.2.bad
   exact Unbounded.moving o.1 (o.2.1 _ (src_mem (rowAt_last o.2.2.tape.1)) l le_rfl) o.2.2
 
+def Carries (Γ : List ℕ) (g : ℕ→ℕ) :=
+  ∀ x∈Γ, ∀ y∈Γ, x<y → g x<g y
+
+theorem Carries.comp {g f : ℕ→ℕ} (a : Carries Γ g) (b : Carries (Γ.map g) f) :
+    Carries Γ (f∘g) :=
+  fun _ mx _ my lt=>b _ (List.mem_map_of_mem mx) _ (List.mem_map_of_mem my) (a _ mx _ my lt)
+
 /-- Ordinary support descent works with sparse renamings, including
 literal compression of unused gaps. No global map is used. -/
-theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
-    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ weight Δ r<weight Γ q := by
+theorem Obstruction.descend_labeled (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
+    ∃ g Z r, Carries Γ g ∧ Obstruction (Γ.map g) Z r ∧ Horizon (Γ.map g) r ∧
+      weight (Γ.map g) r<weight Γ q := by
   obtain ⟨h,lt,_⟩ := o.moving
   obtain ⟨u,save,f⟩ := o
   have row := rowAt_last f.tape.1
@@ -76,7 +84,8 @@ theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬
       · rw [mv.fix _ l] at le;omega
       exact le.not_gt (hz y my ly miss _ (List.mem_map_of_mem m))
     apply none
-    refine ⟨Γ.map g,_,r,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_⟩
+    have keep : Carries Γ g := fun _ mx _ my lt=>mv.lt (.inr (.inl mx)) (.inr (.inl my)) lt
+    refine ⟨g,_,r,keep,⟨ctx,save,bad⟩,hz,u.decrease head (head_mem row) ?_⟩
     intro x m gx hi
     obtain ⟨y,dy,b,eq⟩ := used _ gx (bound _ m)
     have e : act q y=x := by
@@ -89,15 +98,31 @@ theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬
   exact (action fr v.left v.valid v.clean v.ranked mark off (fun _ _ _ e _ _=>e) stop).get
     rfl u u.base.1 s
 
-theorem Obstruction.escape (o : Obstruction Γ W q) (hz : Horizon Γ q) :
-    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ Missing Δ Z r := by
+theorem Obstruction.descend (o : Obstruction Γ W q) (z : Horizon Γ q) (no : ¬Missing Γ W q) :
+    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ weight Δ r<weight Γ q := by
+  obtain ⟨g,Z,r,_,b,h,lt⟩ := o.descend_labeled z no
+  exact ⟨Γ.map g,Z,r,b,h,lt⟩
+
+theorem Obstruction.escape_labeled (o : Obstruction Γ W q) (hz : Horizon Γ q) :
+    ∃ g Z r, Carries Γ g ∧ Obstruction (Γ.map g) Z r ∧
+      Horizon (Γ.map g) r ∧ Missing (Γ.map g) Z r := by
   generalize e : weight Γ q=n
   induction n using Nat.strong_induction_on generalizing Γ W q with
   | h n ih =>
     by_cases m : Missing Γ W q
-    · exact ⟨_,_,_,o,hz,m⟩
-    obtain ⟨Δ,Z,r,b,z,l⟩ := o.descend hz m
-    exact ih _ (l.trans_eq e) b z rfl
+    · refine ⟨id,W,q,fun _ _ _ _ h=>h,?_⟩
+      rw [List.map_id]
+      exact ⟨o,hz,m⟩
+    obtain ⟨g,Z,r,gc,b,z,l⟩ := o.descend_labeled hz m
+    obtain ⟨f,Y,t,fc,c,h,my⟩ := ih _ (l.trans_eq e) b z rfl
+    refine ⟨f∘g,Y,t,gc.comp fc,?_⟩
+    rw [←List.map_map]
+    exact ⟨c,h,my⟩
+
+theorem Obstruction.escape (o : Obstruction Γ W q) (hz : Horizon Γ q) :
+    ∃ Δ Z r, Obstruction Δ Z r ∧ Horizon Δ r ∧ Missing Δ Z r := by
+  obtain ⟨g,Z,r,_,b,h,m⟩ := o.escape_labeled hz
+  exact ⟨Γ.map g,Z,r,b,h,m⟩
 
 /-- Every genuine fresh source is a named input of a moving copier.
 This classification has no width bound and does not assert uniqueness. -/
@@ -131,7 +156,9 @@ theorem Obstruction.named_missing (o : Obstruction Γ W q) (m : Missing Γ W q) 
   exact ⟨sze,high_case f.tape.1 hi fit,t,mt,ist,late,no⟩
 
 #print axioms Obstruction.moving
+#print axioms Obstruction.descend_labeled
 #print axioms Obstruction.descend
+#print axioms Obstruction.escape_labeled
 #print axioms Obstruction.escape
 #print axioms Obstruction.named_missing
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded

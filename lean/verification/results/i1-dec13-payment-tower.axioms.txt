@@ -1,0 +1,249 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.paid_minimal {Γ Δ : List ℕ} {q : LogicUnity.Lanes.AstraA8.R}
+  {p : ℕ} (incl : Γ ⊆ Δ) (h : LogicUnity.Lanes.AstraA8.Transform.History.Horizon Δ q) (target : p ∈ Δ) : Paid Γ q p ⊆ Δ
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.plan_iff_paid {Γ : List ℕ} {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} {n p : ℕ} (u : LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real Γ W)
+  (s : Tape W) (v : LogicUnity.CrossRepo.RawBLPWellFormed.RowAt n q)
+  (h : LogicUnity.Lanes.AstraA8.Transform.History.Horizon Γ q) (pW : p ≤ List.length W) :
+  LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan Tape W Γ (Due Γ q p) ↔
+    LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real (Paid Γ q p) W
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.PaymentExample.two_receivers_three_saves :
+  Due [5, 4, 3] Example.tag 9 = [7, 8, 9] ∧
+    ¬LogicUnity.Lanes.AstraA8.Transform.History.Horizon [9, 8, 5, 4, 3] Example.tag ∧
+      LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan Tape Example.P₉ [5, 4, 3] [7, 8, 9]
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand {Γ : List ℕ}
+  {W : LogicUnity.TrackA.Raw.Pat} {q : LogicUnity.Lanes.AstraA8.R} (o : Obstruction Γ W q)
+  (hz : LogicUnity.Lanes.AstraA8.Transform.History.Horizon Γ q)
+  (m : LogicUnity.Lanes.AstraA8.Transform.History.Missing Γ W q) : ∃ p, DemandCut Γ W q p
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate_growth (all : UniformPayment) (d : Demand)
+  (n : ℕ) : d.saves.length + n ≤ (Demand.iterate all d n).saves.length
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.failure_payment_alternatives
+  (fail :
+    ¬∀ (P : LogicUnity.TrackA.Raw.Pat),
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+          LogicUnity.Lanes.AstraA8.Clean P → LogicUnity.CrossRepo.RawMacroLeaves.Ranked P) :
+  (∃ d p,
+      DemandCut d.saves d.ctx d.row p ∧
+        ¬LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan Tape d.ctx d.saves (Due d.saves d.row p)) ∨
+    ∃ h, (∀ (n : ℕ), (h (n + 1)).Step (h n)) ∧ ∀ (n : ℕ), (h 0).saves.length + n ≤ (h n).saves.length
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.Step.grows: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing._proof_1_2: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate._sunfold: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.failure_payment_alternatives: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan.eq_1: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.rec: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.pay_and_descend: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.mk: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan.eq_def: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate._proof_1: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.recOn: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.restrictRight: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedPayment.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.PaymentExample.tacticSyntax_tape: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.paid_minimal: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan.eq_2: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.row: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.mk._flat_ctor: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.pay_and_descend_labeled: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.demands_mem: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_2: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.rec: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.mk.inj: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.moving._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand._proof_1_6: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.pay_and_descend_labeled._proof_1_3: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.missing: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedPayment.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.PaymentExample._aux_LogicUnity_Lanes_AstraA8_HistoryUnboundedPayment___macroRules__private_LogicUnity_Lanes_AstraA8_HistoryUnboundedPayment_0_LogicUnity_Lanes_AstraA8_Transform_History_Sparse_Unbounded_PaymentExample_tacticSyntax_tape_1: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_4: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate_growth._proof_1_1: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.PaymentExample.two_receivers_three_saves: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.paid_past: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.due_mem: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.Step: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.paid_horizon: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.plan_iff_paid: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.max_eq: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan._unsafe_rec: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.mk: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_3: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.grows: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.saves: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.failure_has_demand: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_6: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryWorldPayments.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan.match_1.splitter: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.saveAbove._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Due: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.pay_and_descend_labeled._proof_1_2: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.casesOn: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.noConfusionType: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.high: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.grows._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedPayment.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.PaymentExample._aux_LogicUnity_Lanes_AstraA8_HistoryUnboundedPayment___macroRules__private_LogicUnity_Lanes_AstraA8_HistoryUnboundedPayment_0_LogicUnity_Lanes_AstraA8_Transform_History_Sparse_Unbounded_PaymentExample_tacticAdd_node__1: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand._proof_1_5: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_7: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.ctorIdx: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.PaymentExample.dense_middle: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand._proof_1_4: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_8: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing._proof_1_3: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate._f: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand._proof_1_2: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.saveAbove: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Carries: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.bound: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedPayment.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.PaymentExample.tacticAdd_node_: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.demands: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryWorldPayments.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan.match_1.eq_2: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.restrictRight._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.cover: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryWorldPayments.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan.match_1.eq_1: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.UniformPayment: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.moving: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate_growth: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.mk.sizeOf_spec: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.fresh: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand._sizeOf_inst: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.mk.injEq: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.row: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.paid_contains: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.horizon: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand._sizeOf_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_10: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan._sunfold: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.mk._flat_ctor: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.saveAbove._proof_1_2: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.DemandCut.casesOn: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.paid_horizon._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.demands.eq_1: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.ctx: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Carries.comp: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.escape: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate.match_1: []
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.plan_iff: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.iterate_step: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.step_of_payment: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.top_demand._proof_1_3: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.recOn: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.noConfusion: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.mk.noConfusion: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan._f: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.escape_labeled: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_5: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Paid: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Demand.bad: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.pay_and_descend_labeled._proof_1_1: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend_labeled._proof_1_9: [propext,
+ Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Due.eq_1: [propext, Quot.sound]
+I1_PAYMENT_TOWER_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Plan.match_1: []
+I1_PAYMENT_TOWER_CHECKED 4 120 78
