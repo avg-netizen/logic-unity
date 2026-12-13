@@ -2876,3 +2876,16 @@ Hunter-style 3-stable ordinal route for `Floor.F`: Lemma 2.6 checked in
 the PDF, each case of the hand argument checked, the one open invariant
 not refuted by independent searches. Parked; kept for p_init and
 general I-1.
+
+## 2026-12-13 · claudep session L6-boport (Fable 5.2 high, API credits)
+
+One fresh session, 116 turns, $6.54, no fallback. The rank theorem for
+p_BO is ported into Lineages as a declaration subset: cone 100 Unity
+modules (740 declarations, 7,859 lines); `lean/Proofs/Dec12/I1/` now
+holds 113 files for both ports; `Proofs.Dec12.PBORank` builds there
+(3,088 jobs) with `pBO_has_rank` and the three faithfulness lemmas on
+standard axioms, as the session reports; the earlier `I1Reductions`
+still builds. The session wrote the Lineages note
+`I1-PBO-RANK-UNITY.md`; the parent updated the I-1 status row (category
+unchanged) and the stale sentences of the reductions note. Lineages
+commit `2d437f12`. Total for thirteen claudep sessions: $68.71.
