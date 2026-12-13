@@ -281,6 +281,56 @@ theorem Obstruction.pay_clear_augmentation {q : R} {top : ℕ}
   have inRow := (act_old row low (by omega) (by omega)).2
   exact no (coveredPaid (paid_past inRow (by omega) (cover _ m low high)))
 
+/-- A syntactically correct schedule either pays, or supplies an exact
+first rank debt with every earlier save already certified. -/
+theorem clear_schedule_rank_outcomes (world : Real Γ W) (syn : Tape W) {B : List ℕ}
+    (clear : ClearSchedule W Γ B)
+    (bounds : ∀ x∈B,3≤x ∧ x≤W.length ∧ ∀ k∈Γ,k<x) :
+    Worlds.Plan Tape W Γ B ∨ ∃ (P : List ℕ) (p : ℕ) (Q : List ℕ),
+      B=P++p::Q ∧ Real (P.reverse++Γ) W ∧ RankPaymentDebt (P.reverse++Γ) W p := by
+  have sorted := clear.1
+  by_cases rank : Worlds.Plan Tape W Γ B
+  · exact .inl rank
+  right
+  have stable := clean_stable syn.1 syn.2
+  have no : ¬Real (B.reverse++Γ) W := fun paid=>rank ((world.plan_iff syn.1 stable sorted bounds).mpr paid)
+  obtain ⟨P,p,Q,form,paid,failed⟩ := first_failed_receiving_cut world syn sorted bounds no
+  have atP : p∈B := form.symm ▸ List.mem_append_right P (List.mem_cons_self ..)
+  obtain ⟨low,high,old⟩ := bounds p atP
+  have pair := List.pairwise_append.mp (form ▸ sorted)
+  have prev (y : ℕ) (m : y∈P) : y<p := pair.2.2 y m p (List.mem_cons_self ..)
+  have order : ∀ y∈P.reverse++Γ,y<p := by
+    intro y my
+    rcases List.mem_append.mp my with m|m
+    · exact prev _ (List.mem_reverse.mp m)
+    exact old _ m
+  have sameNames (y : ℕ) : y∈B.takeWhile (fun x=>decide (x<p)) ↔ y∈P.reverse := by
+    rw [in_sorted_before sorted,List.mem_reverse]
+    constructor
+    · rintro ⟨mb,before⟩
+      rw [form] at mb
+      rcases List.mem_append.mp mb with prior|late
+      · exact prior
+      rcases List.mem_cons.mp late with rfl|q
+      · omega
+      exact ((List.pairwise_cons.mp pair.2.1).1 _ q).not_ge before.le |>.elim
+    exact fun m=>⟨form.symm ▸ List.mem_append_left _ m,prev _ m⟩
+  have adm : Clear (P.reverse++Γ) p (W.drop (p-1)) := by
+    intro t mt x mx
+    rcases clear.2 p atP t mt x mx with low|saved|internal|ha
+    · exact .inl low
+    · rcases List.mem_append.mp saved with first|last
+      · exact .inr (.inl (List.mem_append_left _ ((sameNames x).mp first)))
+      exact .inr (.inl (List.mem_append_right _ last))
+    · exact .inr (.inr (.inl internal))
+    refine .inr (.inr (.inr ⟨?_,ha.2⟩))
+    intro y m
+    rcases List.mem_append.mp m with first|last
+    · exact ha.1 _ (List.mem_append_left _ ((sameNames y).mpr first))
+    exact ha.1 _ (List.mem_append_right _ last)
+  exact ⟨P,p,Q,form,paid,(failed_payment_debt paid syn low high order failed).resolve_left
+    (fun clash=>clash adm)⟩
+
 /-- Running the least syntactic enlargement gives exactly one of
 three useful outcomes: an older forced name, paid rank tests, or
 a first genuine rank debt with no remaining Clear defect. -/
@@ -304,47 +354,7 @@ theorem clear_plan_outcomes (world : Real Γ W) (syn : Tape W)
       have bb := clearIter_bounds valid x m
       exact ⟨bb.1,bb.2.1,forward _ m⟩
     refine ⟨⟨clear,by rw [same];exact seed,bounds⟩,?_⟩
-    by_cases rank : Worlds.Plan Tape W Γ B
-    · exact .inl rank
-    right
-    have stable := clean_stable syn.1 syn.2
-    have no : ¬Real (B.reverse++Γ) W := fun paid=>rank ((world.plan_iff syn.1 stable sorted bounds).mpr paid)
-    obtain ⟨P,p,Q,form,paid,failed⟩ := first_failed_receiving_cut world syn sorted bounds no
-    have atP : p∈B := form.symm ▸ List.mem_append_right P (List.mem_cons_self ..)
-    obtain ⟨low,high,old⟩ := bounds p atP
-    have pair := List.pairwise_append.mp (form ▸ sorted)
-    have prev (y : ℕ) (m : y∈P) : y<p := pair.2.2 y m p (List.mem_cons_self ..)
-    have order : ∀ y∈P.reverse++Γ,y<p := by
-      intro y my
-      rcases List.mem_append.mp my with m|m
-      · exact prev _ (List.mem_reverse.mp m)
-      exact old _ m
-    have sameNames (y : ℕ) : y∈B.takeWhile (fun x=>decide (x<p)) ↔ y∈P.reverse := by
-      rw [in_sorted_before sorted,List.mem_reverse]
-      constructor
-      · rintro ⟨mb,before⟩
-        rw [form] at mb
-        rcases List.mem_append.mp mb with prior|late
-        · exact prior
-        rcases List.mem_cons.mp late with rfl|q
-        · omega
-        exact ((List.pairwise_cons.mp pair.2.1).1 _ q).not_ge before.le |>.elim
-      exact fun m=>⟨form.symm ▸ List.mem_append_left _ m,prev _ m⟩
-    have adm : Clear (P.reverse++Γ) p (W.drop (p-1)) := by
-      intro t mt x mx
-      rcases clear.2 p atP t mt x mx with low|saved|internal|ha
-      · exact .inl low
-      · rcases List.mem_append.mp saved with first|last
-        · exact .inr (.inl (List.mem_append_left _ ((sameNames x).mp first)))
-        exact .inr (.inl (List.mem_append_right _ last))
-      · exact .inr (.inr (.inl internal))
-      refine .inr (.inr (.inr ⟨?_,ha.2⟩))
-      intro y m
-      rcases List.mem_append.mp m with first|last
-      · exact ha.1 _ (List.mem_append_left _ ((sameNames y).mpr first))
-      exact ha.1 _ (List.mem_append_right _ last)
-    exact ⟨P,p,Q,form,paid,(failed_payment_debt paid syn low high order failed).resolve_left
-      (fun clash=>clash adm)⟩
+    exact clear_schedule_rank_outcomes world syn clear bounds
   left
   push Not at forward
   exact forward
