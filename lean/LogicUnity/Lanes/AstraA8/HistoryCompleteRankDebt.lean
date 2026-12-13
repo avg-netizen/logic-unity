@@ -1,5 +1,6 @@
 import LogicUnity.Lanes.AstraA8.HistoryRewindDemand
 import LogicUnity.Lanes.AstraA8.HistoryPaidMovingReturn
+import LogicUnity.Lanes.AstraA8.HistoryStableClassReturns
 import LogicUnity.Lanes.AstraA8.HistoryDemandedAccess
 
 /-! Minimize a failed *universal stable block*, not a failure in one
@@ -9,14 +10,14 @@ namespace LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds
 open Relation LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawMacroLeaves RawAffineTransient
 open RawCallOrder RawTransientClosure
-variable {Γ : List ℕ} {H W : Pat} {p : ℕ}
+variable {Accept : Pat→Prop} {Γ : List ℕ} {H W : Pat} {p : ℕ}
 
-def CompleteTest (Γ : List ℕ) (p : ℕ) (V : Pat) : Prop :=
+def StableClassTest (Accept : Pat→Prop) (Γ : List ℕ) (p : ℕ) (V : Pat) : Prop :=
   ∃ B g K, B<+:V ∧ SparseMove Γ p B g ∧ K.length+1=g p ∧
-    Real Complete (Γ.map g) K ∧ Complete (K++B.map (mapRow g)) ∧ ¬A (K++B.map (mapRow g))
+    Real Accept (Γ.map g) K ∧ Accept (K++B.map (mapRow g)) ∧ ¬A (K++B.map (mapRow g))
 
-theorem complete_block_failure :
-    ¬Block Complete Γ p W ↔ ¬Clear Γ p W ∨ CompleteTest Γ p W := by
+theorem class_block_failure :
+    ¬Block Accept Γ p W ↔ ¬Clear Γ p W ∨ StableClassTest Accept Γ p W := by
   constructor
   · intro b
     by_cases h : Clear Γ p W
@@ -32,8 +33,13 @@ theorem complete_block_failure :
   · exact u good.1
   exact a (good.2 _ pre _ move _ pin w s)
 
-def FailureAt (H : Pat) (Γ : List ℕ) (p : ℕ) (V : Pat) : Prop :=
-  Complete (H++V) ∧ Clear Γ p V ∧ ¬Block Complete Γ p V
+def FailureIn (Accept : Pat→Prop) (H : Pat) (Γ : List ℕ) (p : ℕ) (V : Pat) : Prop :=
+  Accept (H++V) ∧ Clear Γ p V ∧ ¬Block Accept Γ p V
+
+abbrev CompleteTest := StableClassTest Complete
+
+theorem complete_block_failure :
+    ¬Block Complete Γ p W ↔ ¬Clear Γ p W ∨ CompleteTest Γ p W := class_block_failure
 
 /-- Names in a supported counterpart were already admitted. The only
 possible new Clear defect is that an originally free nonsource has
@@ -66,9 +72,20 @@ theorem complete_counterpart_promotes_source {V B : Pat}
 /-- Strict ranked native descendants that remain Clear already carry
 universal certificates. A later rebind can use this invariant on
 any newly paired child, not just the first internal comparison. -/
-def NativeMinimalClear (H : Pat) (Γ : List ℕ) (p : ℕ) (V : Pat) : Prop :=
+def NativeMinimalIn (Accept : Pat→Prop) (H : Pat) (Γ : List ℕ) (p : ℕ) (V : Pat) : Prop :=
   ∀ D,TransGen (StepR rawStep) (H++D) (H++V) →
-    Complete (H++D) → Clear Γ p D → Block Complete Γ p D
+    Accept (H++D) → Clear Γ p D → Block Accept Γ p D
+
+abbrev NativeMinimalClear := NativeMinimalIn Complete
+
+theorem complete_closed : Closed Complete :=
+  ⟨complete_policy.pre,fun h step=>⟨raw_call_valid h.1 step.choose_spec,RawStableFrontier.raw_stable h.1 h.2 step⟩⟩
+
+private theorem class_call_chain (closed : Closed Accept) {P Q : Pat}
+    (calls : TransGen (StepR rawStep) Q P) (accepted : Accept P) : Accept Q := by
+  induction calls with
+  | single e => exact closed.step accepted e
+  | tail _ edge ih => exact ih (closed.step accepted edge)
 
 def FirstCompleteExit (H K : Pat) (Γ : List ℕ) (p : ℕ) (g : ℕ→ℕ)
     (V : Pat) (t : R) (X Y : Pat) : Prop :=
@@ -85,25 +102,27 @@ paid. Its actual first unranked child either reads below the cut,
 exhibits a mismatched completion route, or promotes a formerly free old name to an external
 source in a strict native counterpart. No finite-depth cap
 or fixed receiving context is used in the minimization. -/
-theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
-    (s : Complete (H++W)) (rank : A (H++W))
-    (clear : Clear Γ p W) (fail : ¬Block Complete Γ p W)
-    (past : Real Complete Γ H) :
+theorem minimize_stable_block (policy : PrefixClass Accept) (closed : Closed Accept)
+    (sound : ∀ {P},Accept P → Complete P) (link : H.length+1=p) (lo : 3≤p)
+    (s : Accept (H++W)) (rank : A (H++W))
+    (clear : Clear Γ p W) (fail : ¬Block Accept Γ p W)
+    (past : Real Accept Γ H) :
     ∃ (C : Pat) (r : R) (g : ℕ→ℕ) (K Y : Pat),
       let V := C++[r]
       let X := K++V.map (mapRow g)
       ReflTransGen (StepR rawStep) (H++V) (H++W) ∧
       TransGen (StepR rawStep) (H++C) (H++W) ∧
-      Complete (H++V) ∧ Real Complete Γ (H++C) ∧ Block Complete Γ p C ∧
-      NativeMinimalClear H Γ p V ∧ SparseMove Γ p V g ∧ K.length+1=g p ∧ Real Complete (Γ.map g) K ∧
-      Real Complete (Γ.map g) (K++C.map (mapRow g)) ∧ Complete X ∧ ¬A X ∧
+      Accept (H++V) ∧ Real Accept Γ (H++C) ∧ Block Accept Γ p C ∧
+      NativeMinimalIn Accept H Γ p V ∧ SparseMove Γ p V g ∧ K.length+1=g p ∧ Real Accept (Γ.map g) K ∧
+      Real Accept (Γ.map g) (K++C.map (mapRow g)) ∧ Accept X ∧ ¬A X ∧
       StepR rawStep Y X ∧ ¬A Y ∧ FirstCompleteExit H K Γ p g V (mapRow g r) X Y := by
-  let Bad (X : Pat) := ∃ V,X=H++V ∧ FailureAt H Γ p V
+  let Bad (X : Pat) := ∃ V,X=H++V ∧ FailureIn Accept H Γ p V
   have existsBad : Bad (H++W) := ⟨W,rfl,s,clear,fail⟩
-  obtain ⟨X,path,acc,⟨V,form,v,c,b⟩,minim⟩ :=
+  obtain ⟨X,path,acc,⟨V,form,native,c,b⟩,minim⟩ :=
     Unbounded.minimal_trans (R:=TransGen (StepR rawStep)) (fun e f=>e.trans f)
       (acc_transGen_iff.mpr rank) existsBad
   subst X
+  have v := sound native
   have trail : ReflTransGen (StepR rawStep) (H++V) (H++W) :=
     path.elim (fun e=> e ▸ .refl) TransGen.to_reflTransGen
   have accessible := acc_transGen_iff.mp acc
@@ -111,26 +130,27 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
   have left := RawStableFrontier.stable_prefix v.1 v.2 (List.prefix_append H V)
   have baseH : base<+:H := List.prefix_of_prefix_length_le v.1.starts (List.prefix_append ..) past.base.1
   have paid (B : Pat) (lt : TransGen (StepR rawStep) (H++B) (H++V))
-      (z : Complete (H++B)) (q : Clear Γ p B) : Block Complete Γ p B := by
+      (z : Accept (H++B)) (q : Clear Γ p B) : Block Accept Γ p B := by
     by_contra unpaid
     exact minim _ lt ⟨B,rfl,z,q,unpaid⟩
   have pre_paid (B : Pat) (pre : B<+:V) (lr : B.length<V.length) :
-      Complete (H++B) ∧ Block Complete Γ p B ∧ TransGen (StepR rawStep) (H++B) (H++V) := by
+      Accept (H++B) ∧ Block Accept Γ p B ∧ TransGen (StepR rawStep) (H++B) (H++V) := by
     have sub := (List.prefix_append_right_inj H).mpr pre
-    have syn := complete_policy.pre v sub (baseH.trans (List.prefix_append ..))
+    have syn := policy.pre native sub (baseH.trans (List.prefix_append ..))
     have lt := RawStablePrefixAccess.complete_proper_prefix_strict (k:=(H++B).length) v.1 v.2 vRank (by
       rw [List.length_append];have := past.base.1;omega) (by simp [lr])
     have e : (H++V).take (H++B).length=H++B := (List.prefix_iff_eq_take.mp sub).symm
     rw [e] at lt
     exact ⟨syn,paid B lt syn (c.pre pre),lt⟩
-  obtain ⟨B,g,K,pre,f,pin,recv,test,bad⟩ := (complete_block_failure.mp b).resolve_left (fun no=>no c)
+  obtain ⟨B,g,K,pre,f,pin,recv,rebound,bad⟩ := (class_block_failure.mp b).resolve_left (fun no=>no c)
+  have test := sound rebound
   have same : B=V := by
     by_contra ne
     have small : B.length<V.length := by
       rcases pre.length_le.eq_or_lt with eq|lt
       · exact (ne (pre.eq_of_length_le eq.ge)).elim
       exact lt
-    exact bad ((pre_paid B pre small).2.1.2 B List.prefix_rfl g f K pin recv test)
+    exact bad ((pre_paid B pre small).2.1.2 B List.prefix_rfl g f K pin recv rebound)
   subst B
   rcases nil_or_last V with rfl|⟨C,r,rfl⟩
   · exact (bad (by simpa using recv.base.2)).elim
@@ -139,14 +159,14 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
   have hC : C<+:V := List.prefix_append ..
   obtain ⟨preS,block,lt⟩ := pre_paid C hC (by simp)
   have fC : SparseMove Γ p C g := f.pre hC
-  have oldWorld : Real Complete Γ (H++C) := past.extend complete_policy (link.symm ▸ block) preS
+  have oldWorld : Real Accept Γ (H++C) := past.extend policy (link.symm ▸ block) preS
   have receivePre : K++C.map (mapRow g)<+:O := by
     unfold O V
     rw [List.map_append,List.map_singleton,←List.append_assoc]
     exact List.prefix_append ..
   have baseK : base<+:K := List.prefix_of_prefix_length_le test.1.starts (List.prefix_append ..) recv.base.1
-  have recvS := complete_policy.pre test receivePre (baseK.trans (List.prefix_append ..))
-  have recvWorld := recv.extend complete_policy (by rw [pin];exact block.map fC) recvS
+  have recvS := policy.pre rebound receivePre (baseK.trans (List.prefix_append ..))
+  have recvWorld := recv.extend policy (by rw [pin];exact block.map fC) recvS
   have strict : TransGen (StepR rawStep) (H++C) (H++W) := by
     rcases reflTransGen_iff_eq_or_transGen.mp trail with same|step
     · rwa [same]
@@ -159,7 +179,7 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
     by_contra failed
     exact no ⟨Y,step,failed⟩
   obtain ⟨Y,sp,failed⟩ := edge
-  refine ⟨C,r,g,K,Y,trail,strict,v,oldWorld,block,paid,f,pin,recv,recvWorld,test,bad,sp,failed,?_⟩
+  refine ⟨C,r,g,K,Y,trail,strict,native,oldWorld,block,paid,f,pin,recv,recvWorld,rebound,bad,sp,failed,?_⟩
   have FR : Ren H.length K.length (Names Γ p V) g := by
     rw [show H.length=p-1 by omega,show K.length=g p-1 by omega]
     exact f.ren
@@ -169,20 +189,20 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
         full_internal_counterpart_by_routes_with_clear FR v.1 test.1 v.2 left
           (RawStableFrontier.stable_prefix test.1 test.2 (List.prefix_append ..)) guard
           (fun t m x mx=>.inr (.inr (.inr ⟨t,m,mx⟩))) vRank inner
-      have syn : Complete (H++B) := ⟨vB,sB⟩
+      have syn : Accept (H++B) := class_call_chain closed prior native
       have failure : ¬Clear Γ p B := by
         intro clearB
         have shift := Unbounded.payment_shift_inherit f on
-        have accept : Complete (K++B.map (mapRow g)) :=
-          ⟨e ▸ vY,e ▸ RawStableFrontier.raw_stable test.1 test.2 sp⟩
+        have accept : Accept (K++B.map (mapRow g)) := e ▸ closed.step rebound sp
         exact failed (e.symm ▸ (paid B prior syn clearB).2 B List.prefix_rfl g shift K pin recv accept)
-      exact .inr (.inr ⟨B,e,prior,syn,(transition Γ p link c).resolve_left failure,complete_counterpart_promotes_source c on failure⟩)
+      exact .inr (.inr ⟨B,e,prior,⟨vB,sB⟩,(transition Γ p link c).resolve_left failure,complete_counterpart_promotes_source c on failure⟩)
     exact .inr (.inl (route_failure_of_not_local guard))
   have form : O=K++C.map (mapRow g)++[mapRow g r] := by
     simp only [O,V,List.map_append,List.map_singleton,List.append_assoc]
   have rightV : Valid (K++C.map (mapRow g)++[mapRow g r]) := form ▸ test.1
   have rightS : Stable (K++C.map (mapRow g)++[mapRow g r]) := form ▸ test.2
   have badO : ¬A O := bad
+  have rightA : Accept (K++C.map (mapRow g)++[mapRow g r]) := form ▸ rebound
   have failureRank : ¬Ranked (K++C.map (mapRow g)++[mapRow g r]) :=
     fun rank=>badO (form.symm ▸ (ranked_iff_acc rightV).mp rank)
   have savedExit (low : src (mapRow g r)≤K.length) (big : 3≤src (mapRow g r)) :
@@ -215,7 +235,7 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
       have mark := savedExit (e.symm ▸ old) (by
         rw [e];exact hi.trans (head_le_cut (rowAt_last rightV).increasing (rowAt_last rightV).step_fits))
       rw [e] at mark
-      exact .inr ⟨mark,(recvWorld.external_failure_moves rightV rightS failureRank (.inl ⟨cs,mark⟩)).2⟩
+      exact .inr ⟨mark,(recvWorld.external_failure_in_class_moves policy closed rightA rightS failureRank (.inl ⟨cs,mark⟩)).2⟩
     exact .inl (by omega)
   have lo' : 3≤src (mapRow g r) := by
     obtain ⟨j,a,b,e⟩ := limit_shape len cs
@@ -226,10 +246,26 @@ theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
     have h : 2<j := ord.2.2.1 j (by simp)
     change 3≤j
     omega
-  have mustM := (recvWorld.external_failure_moves rightV rightS failureRank
+  have mustM := (recvWorld.external_failure_in_class_moves policy closed rightA rightS failureRank
     (.inr ⟨cs,savedExit ex lo'⟩)).1
   rw [cs] at mustM
   contradiction
+
+
+theorem minimize_complete_block (link : H.length+1=p) (lo : 3≤p)
+    (s : Complete (H++W)) (rank : A (H++W))
+    (clear : Clear Γ p W) (fail : ¬Block Complete Γ p W)
+    (past : Real Complete Γ H) :
+    ∃ (C : Pat) (r : R) (g : ℕ→ℕ) (K Y : Pat),
+      let V := C++[r]
+      let X := K++V.map (mapRow g)
+      ReflTransGen (StepR rawStep) (H++V) (H++W) ∧
+      TransGen (StepR rawStep) (H++C) (H++W) ∧
+      Complete (H++V) ∧ Real Complete Γ (H++C) ∧ Block Complete Γ p C ∧
+      NativeMinimalClear H Γ p V ∧ SparseMove Γ p V g ∧ K.length+1=g p ∧ Real Complete (Γ.map g) K ∧
+      Real Complete (Γ.map g) (K++C.map (mapRow g)) ∧ Complete X ∧ ¬A X ∧
+      StepR rawStep Y X ∧ ¬A Y ∧ FirstCompleteExit H K Γ p g V (mapRow g r) X Y :=
+  minimize_stable_block complete_policy complete_closed (fun h=>h) link lo s rank clear fail past
 
 #print axioms minimize_complete_block
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds
