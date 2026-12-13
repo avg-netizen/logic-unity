@@ -2869,3 +2869,10 @@ what the method uses that is special to p_BO.
 
 13 modules; `repetition`, `firstEntry_terminal`. Filed from the report.
 Fourth run started on the grammar of the two-pair tape.
+
+## 2026-12-13 · Fourth Gemini memo refereed (A-R804)
+
+Hunter-style 3-stable ordinal route for `Floor.F`: Lemma 2.6 checked in
+the PDF, each case of the hand argument checked, the one open invariant
+not refuted by independent searches. Parked; kept for p_init and
+general I-1.
