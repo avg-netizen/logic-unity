@@ -2968,3 +2968,11 @@ collapsed onto the top name of the site, and the cap frame assumes a
 pointer strictly above it. `CrossRepo/RawInitFourth.lean`: the smallest
 tape under p_init where a relocated fourth row acts (`fbare2`), its child
 and the rank equivalence. No frame and no rank for p_init.
+
+## 2026-12-13 · What remains for general I-1 (A-R968); Gemini G6(b), G7 filed
+
+Map of the open part in three pieces with no reduction between them:
+`Fresh` (clean rows), completion over an arbitrary prefix, and rows of
+five or more entries that move a base name (including the collapsed
+pointer of A-R967). G7's computations re-checked with `blp.py`. One
+sentence of A-R966 corrected.
