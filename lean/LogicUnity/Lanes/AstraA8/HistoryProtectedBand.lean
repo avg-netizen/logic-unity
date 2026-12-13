@@ -12,7 +12,7 @@ variable {H K B D : Pat} {L : ℕ→Prop} {f : ℕ→ℕ} {b : ℕ} {q : R}
 /-- The suffix uses zero and addresses at or above the protected band. -/
 def Band (b : ℕ) (B : Pat) : Prop := OnRows (fun x=>x=0 ∨ b≤x) B
 
-private theorem band_lower {i : ℕ} (v : RowAt i q) (su : suitable q.1=true)
+theorem band_lower {i : ℕ} (v : RowAt i q) (su : suitable q.1=true)
     (namesInBand : ∀ x∈q.1,x=0 ∨ b≤x) : b≤gapLo q := by
   obtain ⟨sz,step⟩ := suitable_size v su
   have h : q.2-1<q.1.length := by omega
@@ -22,7 +22,7 @@ private theorem band_lower {i : ℕ} (v : RowAt i q) (su : suitable q.1=true)
   rw [List.getD_eq_getElem _ _ h]
   exact (namesInBand _ (List.getElem_mem h)).resolve_left (by omega)
 
-private theorem band_action {n x : ℕ} (v : RowAt n q) (byTags : ∀ z∈q.1,z=0 ∨ b≤z)
+theorem band_action {n x : ℕ} (v : RowAt n q) (byTags : ∀ z∈q.1,z=0 ∨ b≤z)
     (cut : b≤cutLo q) (bx : x=0 ∨ b≤x) (hit : ∃ y,apEntry q.1 q.2 x=some y) :
     act q x=0 ∨ b≤act q x := by
   obtain ⟨y,e⟩ := hit
@@ -117,7 +117,7 @@ theorem band_demands {S : ℕ→Bool} (F : Ren H.length K.length (fun x=>S x=tru
     obtain ⟨c,h,fc⟩ := frontier u (low.trans_lt past) old
     exact ⟨c,h.trans low,fc⟩
 
-private theorem marked_nat_list_inj (F : Ren H.length K.length L f) {A B : Row}
+theorem marked_nat_list_inj (F : Ren H.length K.length L f) {A B : Row}
     (sa : ∀ x∈A,L x) (sb : ∀ x∈B,L x) (same : A.map f=B.map f) : A=B := by
   induction A generalizing B with
   | nil => simpa using same
