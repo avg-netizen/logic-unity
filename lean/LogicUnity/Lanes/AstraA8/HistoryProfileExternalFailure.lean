@@ -69,16 +69,16 @@ theorem test_accessible (F : Ren H.length K.length L f) (old : ArchiveMap H K f 
       exact ih _ lt T rfl v s w sup
   exact go _ (acc_transGen_iff.mpr ((ranked_iff_acc v).mp rank)) B rfl v source w on
 
-theorem external_failure (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
-    (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
-    (source : Stable (H++B)) (left : Stable H) (right : Stable K) (oldRank : A K)
-    (on : OnRows L B) (rank : Ranked (H++B)) (bad : ¬A (K++B.map (mapRow f))) :
-    ∃ D t Y, ReflTransGen (TestStep K) (K++D++[t]) (K++B.map (mapRow f)) ∧
+/-- Independently of the reason the internal test is accessible,
+a remaining bad child must be a literal external read. -/
+theorem external_failure_of_test_acc {X : Pat} (kLen : 2≤K.length)
+    (v : Valid X) (stable : Stable X) (framed : ∃ D,X=K++D)
+    (acc : Acc (TestStep K) X) (oldRank : A K) (bad : ¬A X) :
+    ∃ D t Y, ReflTransGen (TestStep K) (K++D++[t]) X ∧
       Valid (K++D++[t]) ∧ Stable (K++D++[t]) ∧ A (K++D) ∧ ¬A (K++D++[t]) ∧
       StepR rawStep Y (K++D++[t]) ∧ ¬A Y ∧
       ((Raw.case (K++D++[t])=.M ∧ cutLo t≤K.length) ∨
        (Raw.case (K++D++[t])=.limit ∧ src t≤K.length)) := by
-  have kLen : 2≤K.length := by have := F.le;have := F.baseLen;omega
   have stay : ∀ X Y, TestStep K Y X → Valid X → Stable X →
       Valid Y ∧ Stable Y ∧ ∃ D,Y=K++D := by
     intro X Y h valid st
@@ -107,11 +107,8 @@ theorem external_failure (F : Ren H.length K.length L f) (old : ArchiveMap H K f
       obtain ⟨a,b,c⟩ := stay X U edge valid stable
       obtain ⟨T,p,no,tv,ts,frame,done⟩ := ih _ edge a b c off
       exact ⟨T,p.trans (ReflTransGen.single edge),no,tv,ts,frame,done⟩
-  have eq := (archive_completed_append old F v w left right on).1
-  rw [Wide.finish_stable v source,List.drop_left] at eq
-  have sW : Stable (K++B.map (mapRow f)) := eq ▸ (finish_complete w).2
   obtain ⟨T,path,fail,tv,ts,⟨V,rfl⟩,stop⟩ :=
-    minimal _ (test_accessible F old v w source left right on rank) w sW ⟨_,rfl⟩ bad
+    minimal _ acc v stable framed bad
   rcases nil_or_last V with rfl|⟨D,t,rfl⟩
   · simp only [List.append_nil] at fail
     exact (fail oldRank).elim
@@ -124,6 +121,23 @@ theorem external_failure (F : Ren H.length K.length L f) (old : ArchiveMap H K f
   have ext := outside_reads_old kLen edge (fun inside=>no (stop _ (.inl inside)))
   exact ⟨D,t,Y,path,tv,ts,oldA,fail,edge,no,ext⟩
 
+theorem external_failure (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
+    (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
+    (source : Stable (H++B)) (left : Stable H) (right : Stable K) (oldRank : A K)
+    (on : OnRows L B) (rank : Ranked (H++B)) (bad : ¬A (K++B.map (mapRow f))) :
+    ∃ D t Y, ReflTransGen (TestStep K) (K++D++[t]) (K++B.map (mapRow f)) ∧
+      Valid (K++D++[t]) ∧ Stable (K++D++[t]) ∧ A (K++D) ∧ ¬A (K++D++[t]) ∧
+      StepR rawStep Y (K++D++[t]) ∧ ¬A Y ∧
+      ((Raw.case (K++D++[t])=.M ∧ cutLo t≤K.length) ∨
+       (Raw.case (K++D++[t])=.limit ∧ src t≤K.length)) := by
+  have kLen : 2≤K.length := by have := F.le;have := F.baseLen;omega
+  have eq := (archive_completed_append old F v w left right on).1
+  rw [Wide.finish_stable v source,List.drop_left] at eq
+  have sW : Stable (K++B.map (mapRow f)) := eq ▸ (finish_complete w).2
+  exact external_failure_of_test_acc kLen w sW ⟨_,rfl⟩
+    (test_accessible F old v w source left right on rank) oldRank bad
+
+#print axioms external_failure_of_test_acc
 #print axioms test_accessible
 #print axioms external_failure
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse
