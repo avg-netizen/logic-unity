@@ -1,0 +1,246 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent (n : ℕ) : Persistent n
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves.map_ren {Γ : List ℕ}
+  {w : LogicUnity.Lanes.AstraA8.Transform.History.World} {f : ℕ → ℕ} {i : ℕ} {D : LogicUnity.TrackA.Raw.Pat}
+  {L : ℕ → Prop} {n : ℕ} (y : Moves w Γ i D) (a : LogicUnity.Lanes.AstraA8.Ren (i - 1) n L f) (positive : 3 ≤ i)
+  (saved : ∀ x ∈ Γ, L x) (rows : LogicUnity.Lanes.AstraA8.OnRows L D) :
+  Moves w (List.map f Γ) (f i) (List.map (LogicUnity.TrackA.Raw.mapRow f) D)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.action {Γ : List ℕ} {f : ℕ → ℕ} {L : ℕ → Prop} {n : ℕ}
+  {H D : LogicUnity.TrackA.Raw.Pat} {E : ℕ → ℕ → LogicUnity.Lanes.AstraA8.Stamp → Prop}
+  (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) n L f) (bh : LogicUnity.TrackA.Raw.base <+: H)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ D)) (c : LogicUnity.Lanes.AstraA8.Clean (H ++ D))
+  (a : LogicUnity.Lanes.AstraA8.A (H ++ D)) (s : LogicUnity.Lanes.AstraA8.Mark (List.length H) L E D)
+  (off : LogicUnity.Lanes.AstraA8.Transform.History.Admitted Γ (List.length H) L f)
+  (safe : ∀ (p b : ℕ) (σ : LogicUnity.Lanes.AstraA8.Stamp), E p b σ → L p → p ≤ List.length H → f p ≤ 2 ∨ f p ∈ Γ)
+  (stop : Exits E Γ n H D L f) : Block Γ (n + 1) (List.map (LogicUnity.TrackA.Raw.mapRow f) D)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} {Γ : List ℕ} (o : Obstruction Γ W q)
+  (z : LogicUnity.Lanes.AstraA8.Transform.History.Horizon Γ q)
+  (no : ¬LogicUnity.Lanes.AstraA8.Transform.History.Missing Γ W q) :
+  ∃ Δ Z r,
+    Obstruction Δ Z r ∧
+      LogicUnity.Lanes.AstraA8.Transform.History.Horizon Δ r ∧
+        LogicUnity.Lanes.AstraA8.Transform.History.weight Δ r < LogicUnity.Lanes.AstraA8.Transform.History.weight Γ q
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.fresh_iff :
+  LogicUnity.Lanes.AstraA8.LateClosure LogicUnity.Lanes.AstraA8.Six ↔ Fresh
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.compressed_certificate :
+  Block [8] 9 [LogicUnity.TrackA.Raw.nodeRow 8 9]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.join._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage.eq_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.decrease._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_row._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.join._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.rec: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseWorld.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage.match_1.eq_2: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.singleton._proof_1_1: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseWorld.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage.match_1.splitter: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.mk: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Clear.sparse_map._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.wide._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.split: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.tests_iff: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.pushed: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.offer: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.cons._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.cons._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.keep._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.duplicate: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_7: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.compressive_move: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Layer: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.join._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.moving._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren_comp._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.offer._proof_1_6: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.offer._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_action: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.moving: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.after._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.singleton._proof_1_5: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.compressive_move._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.join: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent._proof_1_5: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.positive: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.action._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ofRen._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_6: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.offer._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves.get: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.action._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.extend: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.action._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Keep: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.obstruction_free._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.offer._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Persistent: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Fresh: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.total: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.obstruction_free: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves.get._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_8: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.many._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage.eq_def: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren_comp._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_9: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.exposed._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.identity: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.dense_real._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.tail: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.exposed: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.compressive_move._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.join._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Clear.sparse_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.lt: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves.pre: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ofRen._proof_1_5: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_action._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.base: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.obstruction_free._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage._sunfold: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.singleton._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Layer.child: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_action._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Clear.sparse_map._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_row._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.decrease._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.compressive_move._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.decrease: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistorySparseWorld.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage.match_1.eq_1: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage.match_1: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.wide: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.after._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Clear.sparse_map._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ofRen._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.push: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.slide: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent._proof_1_7: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.GapExample.W.eq_1: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren_comp: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.fresh_iff: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.many._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren_comp._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.decrease._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.comp: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.exposed._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.join._proof_1_5: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.transports._proof_1_1: [propext,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent._proof_1_6: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.many._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.fix: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Names.pre: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.after._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ofRen._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Names: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.cons: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.singleton._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.certified_donor: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_action._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_5: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.exposed._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.offer._proof_1_5: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_row._proof_1_5: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.inherit: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.tail: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves.eq_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.duplicate._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.singleton._proof_1_6: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.pre: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage._unsafe_rec: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.duplicate._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.slide._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage.eq_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.bound: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.action._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Exits: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.dense_real: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.split._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.eq_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_row._proof_1_6: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_row._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_row: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.nonshrinking: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ofRen._proof_1_6: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_action._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.mk._flat_ctor: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend._proof_1_10: [propext,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.keep: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Block.join._proof_1_6: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.after: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.escape: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.many: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.obstruction_free._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.moving._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Stem: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.casesOn: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ofRen: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.singleton._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ofRen._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.transports: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.moving._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.descend: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.push.eq_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves.map: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.compressed_certificate: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Obstruction.moving: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.mapped_keep: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.singleton: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.decrease._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.simple_row._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.persistent._proof_1_3: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.action: [propext, Classical.choice, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Moves.map_ren: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.recOn: []
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Real.many._proof_1_4: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.moving._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.offer._proof_1_2: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.stage._f: [propext, Quot.sound]
+I1_SPARSE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.SparseMove.ren._proof_1_1: [propext, Quot.sound]
+I1_SPARSE_CHECKED 9 187 163
