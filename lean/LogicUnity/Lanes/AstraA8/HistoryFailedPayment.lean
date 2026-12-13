@@ -85,7 +85,7 @@ theorem payment_horizon {V : Pat} {t : R} (test : SparseMove Γ p B g)
   · exact test.lt (.inr (.inl mk)) supp.1 ((old _ mk).trans_le inside)
   exact test.lt (.inr (.inl mk)) supp.1 (free _ mk)
 
-private theorem minimal_trans {α : Type} {R : α→α→Prop} {bad : α→Prop} {x : α}
+theorem minimal_trans {α : Type} {R : α→α→Prop} {bad : α→Prop} {x : α}
     (trans : ∀ {a b c}, R a b → R b c → R a c) (acc : Acc R x) (fail : bad x) :
     ∃ y, (y=x ∨ R y x) ∧ Acc R y ∧ bad y ∧ ∀ z,R z y → ¬bad z := by
   induction acc with
