@@ -1,0 +1,273 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_limit {H K B : LogicUnity.TrackA.Raw.Pat}
+  {L : ℕ → Prop} {f : ℕ → ℕ} {p a b n : ℕ} (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f)
+  (old : ArchiveMap H K f L) (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B ++ [([0, 1, 2, p, a, b], 3)]))
+  (w :
+    LogicUnity.CrossRepo.RawBLPWellFormed.Valid
+      (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B ++ [([0, 1, 2, f p, f a, f b], 3)]))
+  (on : LogicUnity.Lanes.AstraA8.OnRows L B) (inside : List.length H < p) :
+  ∃ D,
+    LogicUnity.CrossRepo.RawCallOrder.rawStep (H ++ B ++ [([0, 1, 2, p, a, b], 3)]) n = some (H ++ D) ∧
+      LogicUnity.CrossRepo.RawCallOrder.rawStep
+            (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B ++ [([0, 1, 2, f p, f a, f b], 3)]) n =
+          some (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) D) ∧
+        ArchiveMap (H ++ D) (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) D) f L ∧ LogicUnity.Lanes.AstraA8.OnRows L D
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos {H K B : LogicUnity.TrackA.Raw.Pat}
+  {L : ℕ → Prop} {f : ℕ → ℕ} {r : LogicUnity.Lanes.AstraA8.R}
+  (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f) (old : ArchiveMap H K f L)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B ++ [r]))
+  (w :
+    LogicUnity.CrossRepo.RawBLPWellFormed.Valid
+      (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B ++ [LogicUnity.TrackA.Raw.mapRow f r]))
+  (left : LogicUnity.Lanes.AstraA2.Stable H) (right : LogicUnity.Lanes.AstraA2.Stable K)
+  (on : LogicUnity.Lanes.AstraA8.OnRows L (B ++ [r]))
+  (inner : List.length H < LogicUnity.CrossRepo.RawBLPWellFormed.cutLo r)
+  (fit :
+    LogicUnity.Lanes.AstraA8.Fits (LogicUnity.TrackA.Raw.mapRow f r)
+      (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B)
+        (LogicUnity.TrackA.Raw.mapRow f r))) :
+  ∃ D,
+    LogicUnity.TrackA.Raw.M (H ++ B ++ [r]) = some (H ++ D) ∧
+      LogicUnity.TrackA.Raw.M (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B ++ [LogicUnity.TrackA.Raw.mapRow f r]) =
+          some (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) D) ∧
+        ArchiveMap (H ++ D) (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) D) f L ∧ LogicUnity.Lanes.AstraA8.OnRows L D
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_accessible {H K B : LogicUnity.TrackA.Raw.Pat}
+  {L : ℕ → Prop} {f : ℕ → ℕ} (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f)
+  (old : ArchiveMap H K f L) (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B))
+  (w : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B))
+  (source : LogicUnity.Lanes.AstraA2.Stable (H ++ B)) (left : LogicUnity.Lanes.AstraA2.Stable H)
+  (right : LogicUnity.Lanes.AstraA2.Stable K) (on : LogicUnity.Lanes.AstraA8.OnRows L B)
+  (rank : LogicUnity.CrossRepo.RawMacroLeaves.Ranked (H ++ B)) :
+  Acc (FullInternalStep K) (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.low_head_mirrors :
+  LogicUnity.TrackA.Raw.case (ArchivedExample.H ++ ArchivedExample.lowBody ++ [ArchivedExample.lowTag]) =
+      LogicUnity.TrackA.Raw.Case.M ∧
+    LogicUnity.Lanes.AstraA8.hd ArchivedExample.lowTag = 0 ∧
+      ∃ D,
+        LogicUnity.TrackA.Raw.M (ArchivedExample.H ++ ArchivedExample.lowBody ++ [ArchivedExample.lowTag]) =
+            some (ArchivedExample.H ++ D) ∧
+          LogicUnity.TrackA.Raw.M
+              (ArchivedExample.K ++ List.map (LogicUnity.TrackA.Raw.mapRow ArchivedExample.f) ArchivedExample.lowBody ++
+                [LogicUnity.TrackA.Raw.mapRow ArchivedExample.f ArchivedExample.lowTag]) =
+            some (ArchivedExample.K ++ List.map (LogicUnity.TrackA.Raw.mapRow ArchivedExample.f) D)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.internal_limit_all_indices (n : ℕ) :
+  ∃ D,
+    LogicUnity.CrossRepo.RawCallOrder.rawStep
+          (ArchivedExample.H ++ ArchivedExample.lowBody ++ [ArchivedExample.limitTag]) n =
+        some (ArchivedExample.H ++ D) ∧
+      LogicUnity.CrossRepo.RawCallOrder.rawStep
+          (ArchivedExample.K ++ List.map (LogicUnity.TrackA.Raw.mapRow ArchivedExample.f) ArchivedExample.lowBody ++
+            [LogicUnity.TrackA.Raw.mapRow ArchivedExample.f ArchivedExample.limitTag])
+          n =
+        some (ArchivedExample.K ++ List.map (LogicUnity.TrackA.Raw.mapRow ArchivedExample.f) D)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_external_read {H K B : LogicUnity.TrackA.Raw.Pat} {L : ℕ → Prop}
+  {f : ℕ → ℕ} (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f) (old : ArchiveMap H K f L)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B))
+  (w : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B))
+  (source : LogicUnity.Lanes.AstraA2.Stable (H ++ B)) (left : LogicUnity.Lanes.AstraA2.Stable H)
+  (right : LogicUnity.Lanes.AstraA2.Stable K) (oldRank : LogicUnity.Lanes.AstraA8.A K)
+  (on : LogicUnity.Lanes.AstraA8.OnRows L B) (rank : LogicUnity.CrossRepo.RawMacroLeaves.Ranked (H ++ B))
+  (bad : ¬LogicUnity.Lanes.AstraA8.A (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B)) :
+  ∃ D t Y,
+    Relation.ReflTransGen (FullInternalStep K) (K ++ D ++ [t]) (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B) ∧
+      LogicUnity.CrossRepo.RawCallOrder.StepR LogicUnity.CrossRepo.RawCallOrder.rawStep Y (K ++ D ++ [t]) ∧
+        ¬LogicUnity.Lanes.AstraA8.A Y ∧
+          (LogicUnity.TrackA.Raw.case (K ++ D ++ [t]) = LogicUnity.TrackA.Raw.Case.M ∧
+              LogicUnity.CrossRepo.RawBLPWellFormed.cutLo t ≤ List.length K ∨
+            LogicUnity.TrackA.Raw.case (K ++ D ++ [t]) = LogicUnity.TrackA.Raw.Case.limit ∧
+              LogicUnity.Lanes.AstraA8.src t ≤ List.length K)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.external_failure {H K B : LogicUnity.TrackA.Raw.Pat} {L : ℕ → Prop}
+  {f : ℕ → ℕ} (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f) (old : ArchiveMap H K f L)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B))
+  (w : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B))
+  (source : LogicUnity.Lanes.AstraA2.Stable (H ++ B)) (left : LogicUnity.Lanes.AstraA2.Stable H)
+  (right : LogicUnity.Lanes.AstraA2.Stable K) (oldRank : LogicUnity.Lanes.AstraA8.A K)
+  (on : LogicUnity.Lanes.AstraA8.OnRows L B) (rank : LogicUnity.CrossRepo.RawMacroLeaves.Ranked (H ++ B))
+  (bad : ¬LogicUnity.Lanes.AstraA8.A (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B)) :
+  ∃ D t Y,
+    Relation.ReflTransGen (TestStep K) (K ++ D ++ [t]) (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B) ∧
+      LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ D ++ [t]) ∧
+        LogicUnity.Lanes.AstraA2.Stable (K ++ D ++ [t]) ∧
+          LogicUnity.Lanes.AstraA8.A (K ++ D) ∧
+            ¬LogicUnity.Lanes.AstraA8.A (K ++ D ++ [t]) ∧
+              LogicUnity.CrossRepo.RawCallOrder.StepR LogicUnity.CrossRepo.RawCallOrder.rawStep Y (K ++ D ++ [t]) ∧
+                ¬LogicUnity.Lanes.AstraA8.A Y ∧
+                  (LogicUnity.TrackA.Raw.case (K ++ D ++ [t]) = LogicUnity.TrackA.Raw.Case.M ∧
+                      LogicUnity.CrossRepo.RawBLPWellFormed.cutLo t ≤ List.length K ∨
+                    LogicUnity.TrackA.Raw.case (K ++ D ++ [t]) = LogicUnity.TrackA.Raw.Case.limit ∧
+                      LogicUnity.Lanes.AstraA8.src t ≤ List.length K)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_transient_boundary {W : LogicUnity.TrackA.Raw.Pat}
+  {r : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [r]))
+  (stable : LogicUnity.Lanes.AstraA2.Stable (W ++ [r])) (pre : LogicUnity.CrossRepo.RawMacroLeaves.Ranked W)
+  (caseM : LogicUnity.TrackA.Raw.case (W ++ [r]) = LogicUnity.TrackA.Raw.Case.M)
+  (fail : ¬LogicUnity.CrossRepo.RawMacroLeaves.Ranked (W ++ [r])) (high : 3 ≤ LogicUnity.Lanes.AstraA8.hd r)
+  (fit : LogicUnity.Lanes.AstraA8.Fits r (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W r))
+  (old :
+    ArchiveMap (List.take (LogicUnity.CrossRepo.RawBLPWellFormed.cutLo r - 1) W) W (LogicUnity.Lanes.AstraA8.act r)
+      (LogicUnity.Lanes.AstraA8.Dom r)) :
+  ∃ X D q Y,
+    LogicUnity.TrackA.Raw.M (W ++ [r]) = some X ∧
+      Relation.ReflTransGen (TestStep W) (W ++ D ++ [q]) X ∧
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ D ++ [q]) ∧
+          LogicUnity.Lanes.AstraA2.Stable (W ++ D ++ [q]) ∧
+            LogicUnity.Lanes.AstraA8.A (W ++ D) ∧
+              ¬LogicUnity.Lanes.AstraA8.A (W ++ D ++ [q]) ∧
+                LogicUnity.CrossRepo.RawCallOrder.StepR LogicUnity.CrossRepo.RawCallOrder.rawStep Y (W ++ D ++ [q]) ∧
+                  ¬LogicUnity.Lanes.AstraA8.A Y ∧
+                    (LogicUnity.TrackA.Raw.case (W ++ D ++ [q]) = LogicUnity.TrackA.Raw.Case.M ∧
+                        LogicUnity.CrossRepo.RawBLPWellFormed.cutLo q ≤ List.length W ∨
+                      LogicUnity.TrackA.Raw.case (W ++ D ++ [q]) = LogicUnity.TrackA.Raw.Case.limit ∧
+                        LogicUnity.Lanes.AstraA8.src q ≤ List.length W)
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_limit._proof_1_3: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.kind_map._proof_1_5: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_transient_boundary: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.external_failure: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_transient_boundary._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.copied_form_pos._proof_1_3: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_9: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.test_counterpart: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos._proof_1_6: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.limit_shape: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.kind_map._simp_1_3: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos._proof_1_4: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos._proof_1_7: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_external_read: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.lowTag: []
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.limit_in_full_region: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.unmap_limit._simp_1_2: [propext]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.test_counterpart._proof_1_4: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.base_preimage._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_3: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.archived_bases: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.copied_form_pos._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.test_counterpart._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_5: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.test_counterpart._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_full_boundary_exit: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.limitTag: []
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.unmap_limit._simp_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.kind_map._proof_1_1: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.kind_map._simp_1_4: [propext]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.external_failure._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.external_failure._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.copied_form_pos._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos._proof_1_5: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.FullInternalStep: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.outside_reads_old: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.kind_map._proof_1_2: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_limit._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.low_head_mirrors: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.base_preimage: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.kind_map._proof_1_6: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.TestStep: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_transient_boundary._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_4: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_accessible: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.test_counterpart._proof_1_3: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.limit_shape._proof_1_1: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.copied_form_pos: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_external_read._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.unmap_limit: [propext, Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.unmap_limit._proof_1_3: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_7: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.fits_of_copy_pos: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_limit._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_path_counterpart: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_external_read._simp_1_1: [propext]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.lowBody: []
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_limit: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.copied_of_fits_pos._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_6: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archived_internal_M_pos._proof_1_3: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.limit_in_full_region._proof_1_1: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.kind_map: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.ArchivedExample.internal_limit_all_indices: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Ren.base_preimage._proof_1_2: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.test_accessible: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.copied_of_fits_pos: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_EXTERNAL_READ_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.full_internal_counterpart._proof_1_8: [propext,
+ Quot.sound]
+I1_EXTERNAL_READ_CHECKED 7 74 69
