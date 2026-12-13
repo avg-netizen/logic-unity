@@ -9,7 +9,7 @@ Authorized session: `c9867e27-8c9d-43a2-8fbd-7a851679f869` (`claude-opus-5-5`, h
 2. **Track D is closed** (see `tracks/D-equational-reflection/notes/D-R04.md`); Track B is parked. Focus 100% on **Track A** and **Track C**.
 3. **Lean 4 first.** Keep Python to quick (<20–30s) checks; anchor universal theorems in `lean/LogicUnity/` (zero `sorry`, standard axioms `propext`, `Classical.choice`, `Quot.sound`, `lake build` + `pytest`).
 4. **Any track order** across Track A and Track C. Continue substantive rounds autonomously without asking routine permission to pick the next step.
-5. **No `gh repo create` retries.** Local commits only; creating/pushing the GitHub remote is left to the user.
+5. **Commit & push verified rounds:** Commit each completed round cleanly on `main` and `git push origin main` (no `gh repo create`, no force-pushes).
 6. **Stay strictly inside `projects/logic-unity/`.** Read `projects/inverse/logic-lineages/` and `paper19-complexity/` read-only; never edit them.
 7. **Stop cleanly on real limits.** If a real usage limit, login gate, or permission block stops work, leave it visible; do not work around it.
 
@@ -40,7 +40,7 @@ If two consecutive rounds on one track yield no concrete DEFINITION, CONSTRAINT,
 
 At the end of each completed round:
 1. Write/update the track round note (`tracks/<track>/notes/<X>-R0n.md`), `CONJECTURES.md`, `BRIDGES.md`, and `WORKLOG.md`.
-2. Run `source ~/.local/share/python-env/bin/activate && pytest -q tests` and commit your round locally on `main`.
+2. Run `source ~/.local/share/python-env/bin/activate && pytest -q tests`, commit your round on `main`, and push to `origin`.
 3. Write `projects/logic-unity/supervisor/PROGRESS.json` with:
    ```json
    {
