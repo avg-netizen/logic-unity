@@ -21,8 +21,9 @@ The shortest exact statement of what is left (notes A-R790 to A-R797):
 - Completion lane run 10: `floor_six` removes W4 and W5; BO is equivalent
   to one insertion of a shifted suffix at a live W6 target
   (`floor_insertions`, `floor_roots`).
-- Wide lane run 9: `Stationary` is well-founded; width six rests on
-  `MovingSide .early`, `MovingSide .split`, `Remote`.
+- Wide lane run 10: `Ranked Named.bo ↔ LongFrame ∧ OverFrame`; clean
+  width six alone does not cover `Floor.F`; unrestricted
+  `LateClosure Six ↔ AllCrossings ∧ WellFounded RemoteCopy`.
 
 All three lanes end at the same statement: inserting a block at a
 boundary when the receiving frame changes. No descent for it is known.
@@ -40,8 +41,8 @@ codex exec -s workspace-write --cd . -m gpt-6.3-astra -c model_reasoning_effort=
 
 | Lane | Lean directory | Last filed run | Running when this was written |
 | --- | --- | --- | --- |
-| `I1-completion` | `AstraA7` | 10 (A-R797) | run 11, if `BRIEF-11.md` and `run-11.log` exist |
-| `I1-wide` | `AstraA8` | 9 (A-R794) | run 10 (`REPORT-10.md` when done) |
+| `I1-completion` | `AstraA7` | 10 (A-R797) | run 11 (`REPORT-11.md` when done) |
+| `I1-wide` | `AstraA8` | 10 (A-R798) | run 11 (`REPORT-11.md` when done) |
 | `I1-floor` | `AstraA9` | 1 (A-R795) | run 2 (`REPORT-2.md` when done) |
 
 A lane cannot be messaged; it ends by itself and leaves `REPORT-N.md`
@@ -55,11 +56,10 @@ filing it, that run is unfiled.
 2. `cd lean/verification && python3 check_i1_lanes.py --sync` registers
    A7/A8 modules in the suite and audit (it does not cover `AstraA9`; add
    an import to `i1/Dec12ResearchSuite.lean` by hand). Run it only when no
-   A7/A8 lane is mid-run, or it registers half-written files. Completion
-   run 10 was committed **without** a sync because the wide lane was
-   running: run the sync when the wide lane's run 10 is filed.
+   A7/A8 lane is mid-run, or it registers half-written files. The
+   inventory is in sync through A7 run 10 and A8 run 10.
 3. Write the next note `tracks/A-reflection-algebra/notes/A-R7xx.md`
-   (next free number: A-R798), add a section to the handoff and an entry
+   (next free number: A-R799), add a section to the handoff and an entry
    to `WORKLOG.md`.
 4. Commit and push to `origin work/i1-recovery-20261212` (never force).
    Lanes share this checkout and leave git to the integrator.
