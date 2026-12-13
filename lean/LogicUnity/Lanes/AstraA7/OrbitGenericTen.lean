@@ -20,26 +20,27 @@ theorem donor_face_anchor (x : DonorMark) (hh : x.stop < h) (hb : h < b) (bc : b
     AnchorRich (.up (donorDeck x hh hb bc)) [faceRow x.mark.site x.mark.aim h b c] :=
   anchor_rich_from_projected_face donor_per x.mark (donor_forget x) hh hb bc
 
-private theorem donor_prior_generic {hh : X.stop < h} {hb : h < b} {bc : b < c}
-    (move : Across (.up (donorDeck X hh hb bc)) o f) :
-    ∃ x : DonorMark, DonorMap X x f ∧ x.stop < o.h ∧ View donorWorld x arena o ∧
+private theorem donor_prior_projected {z : Deck}
+    (saved : View donorWorld X z.M.world z.x) (move : Across (.up z) o f) :
+    ∃ x : DonorMark,DonorMap X x f ∧ x.stop < o.h ∧ View donorWorld x arena o ∧
       ∀ g : ℕ→ℕ,(∀ u,u < x.mark.site.h → g u=u) → Prior x.mark.site o g := by
   cases o with
   | start => exact False.elim move.prev
   | up d =>
     obtain ⟨u,rel,view⟩ := move.prev
-    let x := visit donorWorld X u
-    have projected : View donorWorld x d.M.world d.x := (visit_view donor_per X u).trans view
+    obtain ⟨x,fromX,here⟩ := saved.back (y':=u) (f:=f) (show z.M.world.mor z.x u f from rel)
+    have projected : View donorWorld x d.M.world d.x := here.trans view
     have baseView : View arena x.mark.site d.M.world d.x :=
       (anchor_mark_view x.mark).trans ((donor_forget x).trans projected)
-    refine ⟨x,rel,projected.size.trans_lt d.hh,projected.trans (prior_view d),fun g fixed=>?_⟩
+    refine ⟨x,fromX,projected.size.trans_lt d.hh,projected.trans (prior_view d),fun g fixed=>?_⟩
     exact prior_substitution (f:=id) (s:=g) (Across.fixed x.mark.site (fun _ _=>rfl)) baseView fixed
 
-theorem donor_wide_sound_generic {hh : X.stop < h} {hb : h < b} {bc : b < c}
-    (a : Across (.up (donorDeck X hh hb bc)) o f) (t : Tail p f)
+theorem donor_wide_sound_projected {z : Deck}
+    (saved : View donorWorld X z.M.world z.x)
+    (a : Across (.up z) o f) (t : Tail p f)
     (q : AnchorRich o S) (ad : o.c+S.length=f p) :
-    AnchorSound o (S++tr f [capTen X.mark.site X.mark.aim X.stop h b c p]) := by
-  obtain ⟨x,move,bound,proj,prior⟩ := donor_prior_generic a
+    AnchorSound o (S++tr f [capTen X.mark.site X.mark.aim X.stop z.h z.b z.c p]) := by
+  obtain ⟨x,move,bound,proj,prior⟩ := donor_prior_projected saved a
   let l := x.mark.site
   have e0 : f X.mark.site.h=l.h := move.marked.1.h
   have e1 : f X.mark.site.b=l.b := move.marked.1.b
@@ -52,10 +53,10 @@ theorem donor_wide_sound_generic {hh : X.stop < h} {hb : h < b} {bc : b < c}
   obtain ⟨hb',bc',_⟩ := o.ord
   have pos := q.pos
   let r := capTen l x.mark.aim x.stop o.h o.b o.c (f p)
-  have face : tr f [capTen X.mark.site X.mark.aim X.stop h b c p]=[r] := by
-    have h9 : f h=o.h := a.h
-    have h12 : f b=o.b := a.b
-    have h13 : f c=o.c := a.c
+  have face : tr f [capTen X.mark.site X.mark.aim X.stop z.h z.b z.c p]=[r] := by
+    have h9 : f z.h=o.h := a.h
+    have h12 : f z.b=o.b := a.b
+    have h13 : f z.c=o.c := a.c
     have h15 : f (p+1)=f p+1 := t.add 1
     simp [tr,mapRow,r,capTen,h9,h12,h13,h15,e0,e1,e2,e3,e6]
   rw [face]
@@ -92,8 +93,7 @@ theorem donor_wide_sound_generic {hh : X.stop < h} {hb : h < b} {bc : b < c}
   have m : Across l o g := ⟨prior g (fun _ hu=>if_pos hu),launch_h ..,launch_b ..,launch_c ..⟩
   have gTail : Tail x.mark.aim g := launch_tail start (by omega)
   have act := (d.map m gTail).more (S:=S)
-    (by change o.c+S.length=g x.mark.aim
-        rw [show g x.mark.aim=f p by simp [g,launch_after start le_rfl]]
+    (by rw [show g x.mark.aim=f p by simp [g,launch_after start le_rfl]]
         exact ad) (by simpa using (show levels 0 o [] S from ⟨rfl,q⟩))
   let Q := (V++S)++tr g D
   have step : rawStep ((V++S)++[r]) 0=some Q := by
@@ -108,6 +108,18 @@ theorem donor_wide_sound_generic {hh : X.stop < h} {hb : h < b} {bc : b < c}
   · change (V++S)++tr g D=_
     exact List.append_assoc ..
 
+
+theorem donor_wide_sound_generic {hh : X.stop < h} {hb : h < b} {bc : b < c}
+    (a : Across (.up (donorDeck X hh hb bc)) o f) (t : Tail p f)
+    (q : AnchorRich o S) (ad : o.c+S.length=f p) :
+    AnchorSound o (S++tr f [capTen X.mark.site X.mark.aim X.stop h b c p]) :=
+  donor_wide_sound_projected (visit_view donor_per X []) a t q ad
+
+theorem projected_donor_frame {z : Deck} (x : DonorMark)
+    (view : View donorWorld x z.M.world z.x) (p : ℕ) :
+    Allows (levels 0) (.up z) [] p [capTen x.mark.site x.mark.aim x.stop z.h z.b z.c p] := by
+  refine ⟨by simp,fun o f a t _ _ S ad level=>?_⟩
+  exact donor_wide_sound_projected view a t level.2 ad
 
 theorem donor_wide_frame (x : DonorMark) (hh : x.stop < h) (hb : h < b) (bc : b < c) (p : ℕ) :
     Allows (levels 0) (.up (donorDeck x hh hb bc)) [] p [capTen x.mark.site x.mark.aim x.stop h b c p] := by
