@@ -1415,7 +1415,20 @@ n ≥ d−1, 1,…,d−1 ∣ c, with u a word) gives Theorem N in dimension d. `
 every d ≤ 3 (`theoremN_le_three`); `dim2_natural` and `dim3_natural` are re-derived.
 `theoremN_four_of_run` is the exact shape a dimension-4 certificate must have. Bounded
 negative, computation only: no dimension-4 certificate among 77,611,960 candidates in
-599 s of search (`lanes/claudep/U3-theoremN/pump4_search.py`). Dimension 4 is open.
+599 s of search (`lanes/claudep/U3-theoremN/pump4_search.py`). That family has no
+certificate; dimension 4 was then proved another way (next paragraph).
+
+Status 2026-12-13 (claudep U4-cycles, as reported by the session): **Theorem N holds in
+dimension 4**, kernel-checked in `Lanes/FableC1/TheoremNCycle.lean` (`theoremN_four`,
+`dim4_natural`, `theoremN_le_four`; standard axioms). No `6 ∣ c` certificate is used: the
+period is split. With three middle states either every one lies on a closed walk of length
+3, and pumping by 3 holds from n = 0, or pumping by 2 holds from n = 3
+(`pumping_nat_split4`); a period-2 certificate with n ≥ 3 and a period-3 certificate on
+the same block `f` then suffice. The same file proves the reduction for a cycle of pumped
+pairs of any length (`theoremN_of_pumpCycle`; k = 1 is `PumpCert`). Bounded negative,
+computation only: no cycle with n ≥ 3, 6 ∣ c among 2,392,617,560 candidate nodes.
+LU-C-T7 is proved for d ≤ 4; dimension 5 is open, and the session names the one support
+shape (a single 4-cycle on the middle states) that defeats the split there.
 
 **LU-C-K4** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R08).
 `cert47_runs` (◁202▷ →⁺ ◁20202▷, 146 steps, by `decide`); `theorem_S` (LU-C-T6, every

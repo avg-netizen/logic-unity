@@ -1,0 +1,2407 @@
+{
+ "families": [
+  {
+   "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+   "nodes": 14415,
+   "pairs": 28830,
+   "pairs_below_2^61": 28830,
+   "seconds": 0.0
+  },
+  {
+   "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+   "nodes": 21600,
+   "pairs": 64800,
+   "pairs_below_2^61": 64800,
+   "seconds": 0.0
+  }
+ ],
+ "budget_seconds": 300.0,
+ "nodes": 36015,
+ "pairs": 93630,
+ "pairs_stored": 93630,
+ "distinct_start_values": 5348,
+ "distinct_target_values": 17688,
+ "G": 3,
+ "seconds_collect": 0.0,
+ "trajectory_steps": 304540,
+ "climbing_values_tested": 15302,
+ "max_climbing_value": 4076810,
+ "seconds_sweep": 0.0,
+ "climbing_hits": 7302,
+ "climbing_hits_sample": [
+  [
+   15,
+   80
+  ],
+  [
+   23,
+   80
+  ],
+  [
+   27,
+   121
+  ],
+  [
+   27,
+   161
+  ],
+  [
+   27,
+   175
+  ],
+  [
+   27,
+   242
+  ],
+  [
+   27,
+   244
+  ],
+  [
+   27,
+   251
+  ],
+  [
+   27,
+   263
+  ],
+  [
+   27,
+   283
+  ],
+  [
+   27,
+   319
+  ],
+  [
+   27,
+   325
+  ],
+  [
+   27,
+   334
+  ],
+  [
+   27,
+   350
+  ],
+  [
+   27,
+   377
+  ],
+  [
+   27,
+   395
+  ],
+  [
+   27,
+   425
+  ],
+  [
+   27,
+   433
+  ],
+  [
+   27,
+   445
+  ],
+  [
+   27,
+   479
+  ],
+  [
+   27,
+   488
+  ],
+  [
+   27,
+   566
+  ],
+  [
+   27,
+   577
+  ],
+  [
+   27,
+   593
+  ],
+  [
+   27,
+   638
+  ],
+  [
+   27,
+   650
+  ],
+  [
+   27,
+   668
+  ],
+  [
+   27,
+   719
+  ],
+  [
+   27,
+   866
+  ],
+  [
+   27,
+   890
+  ],
+  [
+   27,
+   911
+  ],
+  [
+   27,
+   1154
+  ],
+  [
+   27,
+   1619
+  ],
+  [
+   27,
+   1822
+  ],
+  [
+   27,
+   2051
+  ],
+  [
+   27,
+   2308
+  ],
+  [
+   27,
+   2429
+  ],
+  [
+   27,
+   3077
+  ],
+  [
+   27,
+   3644
+  ],
+  [
+   27,
+   4616
+  ],
+  [
+   31,
+   121
+  ],
+  [
+   31,
+   161
+  ],
+  [
+   31,
+   175
+  ],
+  [
+   31,
+   242
+  ],
+  [
+   31,
+   244
+  ],
+  [
+   31,
+   251
+  ],
+  [
+   31,
+   263
+  ],
+  [
+   31,
+   283
+  ],
+  [
+   31,
+   319
+  ],
+  [
+   31,
+   325
+  ],
+  [
+   31,
+   334
+  ],
+  [
+   31,
+   350
+  ],
+  [
+   31,
+   377
+  ],
+  [
+   31,
+   395
+  ],
+  [
+   31,
+   425
+  ],
+  [
+   31,
+   433
+  ],
+  [
+   31,
+   445
+  ],
+  [
+   31,
+   479
+  ],
+  [
+   31,
+   488
+  ],
+  [
+   31,
+   566
+  ],
+  [
+   31,
+   577
+  ],
+  [
+   31,
+   593
+  ],
+  [
+   31,
+   638
+  ],
+  [
+   31,
+   650
+  ],
+  [
+   31,
+   668
+  ],
+  [
+   31,
+   719
+  ],
+  [
+   31,
+   866
+  ],
+  [
+   31,
+   890
+  ],
+  [
+   31,
+   911
+  ],
+  [
+   31,
+   1154
+  ],
+  [
+   31,
+   1619
+  ],
+  [
+   31,
+   1822
+  ],
+  [
+   31,
+   2051
+  ],
+  [
+   31,
+   2308
+  ],
+  [
+   31,
+   2429
+  ],
+  [
+   31,
+   3077
+  ],
+  [
+   31,
+   3644
+  ],
+  [
+   31,
+   4616
+  ],
+  [
+   39,
+   134
+  ],
+  [
+   39,
+   152
+  ],
+  [
+   41,
+   161
+  ],
+  [
+   41,
+   175
+  ],
+  [
+   41,
+   242
+  ],
+  [
+   41,
+   244
+  ],
+  [
+   41,
+   251
+  ],
+  [
+   41,
+   263
+  ],
+  [
+   41,
+   283
+  ],
+  [
+   41,
+   319
+  ],
+  [
+   41,
+   325
+  ],
+  [
+   41,
+   334
+  ],
+  [
+   41,
+   350
+  ],
+  [
+   41,
+   377
+  ],
+  [
+   41,
+   395
+  ],
+  [
+   41,
+   425
+  ],
+  [
+   41,
+   433
+  ],
+  [
+   41,
+   445
+  ],
+  [
+   41,
+   479
+  ],
+  [
+   41,
+   488
+  ],
+  [
+   41,
+   566
+  ],
+  [
+   41,
+   577
+  ]
+ ],
+ "value_cycles": [
+  [
+   31
+  ],
+  [
+   41
+  ],
+  [
+   62
+  ],
+  [
+   71
+  ],
+  [
+   82
+  ],
+  [
+   107
+  ],
+  [
+   109
+  ],
+  [
+   121
+  ],
+  [
+   145
+  ],
+  [
+   161
+  ],
+  [
+   164
+  ],
+  [
+   218
+  ],
+  [
+   242
+  ],
+  [
+   290
+  ],
+  [
+   515
+  ],
+  [
+   580
+  ],
+  [
+   671
+  ],
+  [
+   773
+  ],
+  [
+   1007
+  ],
+  [
+   1160
+  ]
+ ],
+ "replay": {
+  "start_values": [
+   31,
+   145
+  ],
+  "nodes": 117,
+  "string_pairs_tested": 475,
+  "string_pairs": {
+   "found": 475,
+   "absent": 0,
+   "undecided": 0
+  },
+  "node_core_size": 41,
+  "cycles": [
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<1ff01>",
+      "tgt": "<1ffff01>",
+      "p": "1",
+      "u": "f",
+      "q": "01",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<ffff01>",
+      "tgt": "<ffffff01>",
+      "p": "ff",
+      "u": "f",
+      "q": "01",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<f0fff1>",
+      "tgt": "<f0fffff1>",
+      "p": "f0",
+      "u": "f",
+      "q": "f1",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<f0ff0t>",
+      "tgt": "<f0ffff0t>",
+      "p": "f0",
+      "u": "f",
+      "q": "0t",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<tffff1>",
+      "tgt": "<tffffff1>",
+      "p": "tf",
+      "u": "f",
+      "q": "f1",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<tfff0t>",
+      "tgt": "<tfffff0t>",
+      "p": "tf",
+      "u": "f",
+      "q": "0t",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<t0ffft>",
+      "tgt": "<t0ffffft>",
+      "p": "t0",
+      "u": "f",
+      "q": "ft",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<0ffff1>",
+      "tgt": "<0ffffff1>",
+      "p": "0f",
+      "u": "f",
+      "q": "f1",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<0fff0t>",
+      "tgt": "<0fffff0t>",
+      "p": "0f",
+      "u": "f",
+      "q": "0t",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<00ffft>",
+      "tgt": "<00ffffft>",
+      "p": "00",
+      "u": "f",
+      "q": "ft",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<1tffft>",
+      "tgt": "<1tffffft>",
+      "p": "1t",
+      "u": "f",
+      "q": "ft",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<10ff1>",
+      "tgt": "<10ffff1>",
+      "p": "10",
+      "u": "f",
+      "q": "1",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<ffff01>",
+      "tgt": "<ffffff01>",
+      "p": "f",
+      "u": "f",
+      "q": "01",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<tffff1>",
+      "tgt": "<tffffff1>",
+      "p": "t",
+      "u": "f",
+      "q": "f1",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<tfff0t>",
+      "tgt": "<tfffff0t>",
+      "p": "t",
+      "u": "f",
+      "q": "0t",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<0ffff1>",
+      "tgt": "<0ffffff1>",
+      "p": "0",
+      "u": "f",
+      "q": "f1",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<0fff0t>",
+      "tgt": "<0fffff0t>",
+      "p": "0",
+      "u": "f",
+      "q": "0t",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<f0fff1>",
+      "tgt": "<f0fffff1>",
+      "p": "f0",
+      "u": "f",
+      "q": "1",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<tffff1>",
+      "tgt": "<tffffff1>",
+      "p": "tf",
+      "u": "f",
+      "q": "1",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<t0ffft>",
+      "tgt": "<t0ffffft>",
+      "p": "t0",
+      "u": "f",
+      "q": "t",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<0ffff1>",
+      "tgt": "<0ffffff1>",
+      "p": "0f",
+      "u": "f",
+      "q": "1",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<00ffft>",
+      "tgt": "<00ffffft>",
+      "p": "00",
+      "u": "f",
+      "q": "t",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<1tffft>",
+      "tgt": "<1tffffft>",
+      "p": "1t",
+      "u": "f",
+      "q": "t",
+      "n": 3,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<ffff01>",
+      "tgt": "<ffffff01>",
+      "p": "",
+      "u": "f",
+      "q": "01",
+      "n": 4,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<tffff1>",
+      "tgt": "<tffffff1>",
+      "p": "t",
+      "u": "f",
+      "q": "1",
+      "n": 4,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<0ffff1>",
+      "tgt": "<0ffffff1>",
+      "p": "0",
+      "u": "f",
+      "q": "1",
+      "n": 4,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<t11>",
+      "tgt": "<t1111>",
+      "p": "t",
+      "u": "1",
+      "q": "",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      31,
+      283
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     144
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v1: |u|=1, sides<=2, n in 2..4, c in {2,4}",
+      "src": "<011>",
+      "tgt": "<01111>",
+      "p": "0",
+      "u": "1",
+      "q": "",
+      "n": 2,
+      "c": 2
+     }
+    ],
+    "values": [
+     [
+      31,
+      283
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     144
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<ff0ff1>",
+      "tgt": "<ff0ffff1>",
+      "p": "",
+      "u": "f",
+      "q": "0",
+      "v": "f",
+      "r": "1",
+      "n": 2,
+      "m": 2,
+      "c": 0,
+      "c2": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<tffff1>",
+      "tgt": "<tffffff1>",
+      "p": "t",
+      "u": "f",
+      "q": "",
+      "v": "f",
+      "r": "1",
+      "n": 2,
+      "m": 2,
+      "c": 0,
+      "c2": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<0ffff1>",
+      "tgt": "<0ffffff1>",
+      "p": "0",
+      "u": "f",
+      "q": "",
+      "v": "f",
+      "r": "1",
+      "n": 2,
+      "m": 2,
+      "c": 0,
+      "c2": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<ff0ff1>",
+      "tgt": "<ffff0ff1>",
+      "p": "",
+      "u": "f",
+      "q": "0",
+      "v": "f",
+      "r": "1",
+      "n": 2,
+      "m": 2,
+      "c": 2,
+      "c2": 0
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<tffff1>",
+      "tgt": "<tffffff1>",
+      "p": "t",
+      "u": "f",
+      "q": "",
+      "v": "f",
+      "r": "1",
+      "n": 2,
+      "m": 2,
+      "c": 2,
+      "c2": 0
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<0ffff1>",
+      "tgt": "<0ffffff1>",
+      "p": "0",
+      "u": "f",
+      "q": "",
+      "v": "f",
+      "r": "1",
+      "n": 2,
+      "m": 2,
+      "c": 2,
+      "c2": 0
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     310
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<fftffft>",
+      "tgt": "<fftffffft>",
+      "p": "",
+      "u": "f",
+      "q": "t",
+      "v": "f",
+      "r": "t",
+      "n": 2,
+      "m": 3,
+      "c": 0,
+      "c2": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<fff00t>",
+      "tgt": "<fffff00t>",
+      "p": "",
+      "u": "f",
+      "q": "f",
+      "v": "0",
+      "r": "t",
+      "n": 2,
+      "m": 2,
+      "c": 2,
+      "c2": 0
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<fff00t>",
+      "tgt": "<fffff00t>",
+      "p": "f",
+      "u": "f",
+      "q": "",
+      "v": "0",
+      "r": "t",
+      "n": 2,
+      "m": 2,
+      "c": 2,
+      "c2": 0
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<fff00t>",
+      "tgt": "<fffff00t>",
+      "p": "",
+      "u": "f",
+      "q": "",
+      "v": "0",
+      "r": "t",
+      "n": 3,
+      "m": 2,
+      "c": 2,
+      "c2": 0
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     308
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<00ffft>",
+      "tgt": "<00ffffft>",
+      "p": "",
+      "u": "0",
+      "q": "f",
+      "v": "f",
+      "r": "t",
+      "n": 2,
+      "m": 2,
+      "c": 0,
+      "c2": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<f00fft>",
+      "tgt": "<f00fffft>",
+      "p": "f",
+      "u": "0",
+      "q": "",
+      "v": "f",
+      "r": "t",
+      "n": 2,
+      "m": 2,
+      "c": 0,
+      "c2": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   },
+   {
+    "nodes": [
+     {
+      "family": "v2: two single-letter blocks, sides<=1, n,m in 2..3, c,c' in {0,2}",
+      "src": "<00ffft>",
+      "tgt": "<00ffffft>",
+      "p": "",
+      "u": "0",
+      "q": "",
+      "v": "f",
+      "r": "t",
+      "n": 2,
+      "m": 3,
+      "c": 0,
+      "c2": 2
+     }
+    ],
+    "values": [
+     [
+      145,
+      577
+     ]
+    ],
+    "rules_used_union": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "all_rules": true,
+    "shortest_path_lengths": [
+     312
+    ]
+   }
+  ]
+ },
+ "stage2": {
+  "seeds": 722,
+  "closure_size": 917,
+  "value_edges_in_closure": 30086,
+  "core_size": 56
+ },
+ "seconds_stage2": 0.1,
+ "core": [
+  31,
+  41,
+  47,
+  62,
+  71,
+  82,
+  94,
+  107,
+  109,
+  121,
+  124,
+  125,
+  145,
+  155,
+  161,
+  164,
+  167,
+  188,
+  191,
+  218,
+  233,
+  239,
+  242,
+  248,
+  251,
+  283,
+  287,
+  290,
+  310,
+  350,
+  359,
+  377,
+  382,
+  431,
+  509,
+  515,
+  566,
+  580,
+  607,
+  647,
+  671,
+  764,
+  773,
+  809,
+  971,
+  1007,
+  1093,
+  1160,
+  1174,
+  1214,
+  1457,
+  1511,
+  2186,
+  2267,
+  3401,
+  5102
+ ],
+ "certificates_found": 41,
+ "seconds_total": 17.0,
+ "naive": {
+  "G": 3,
+  "climbing_hits": 7302,
+  "core_size": 56
+ },
+ "agree_G": true,
+ "agree_hits": true,
+ "agree_core": true,
+ "contains_31_283": true,
+ "contains_145_577": true,
+ "replayed_certificates": [
+  [
+   [
+    "<1ff01>",
+    "<1ffff01>"
+   ]
+  ],
+  [
+   [
+    "<ffff01>",
+    "<ffffff01>"
+   ]
+  ],
+  [
+   [
+    "<f0fff1>",
+    "<f0fffff1>"
+   ]
+  ],
+  [
+   [
+    "<f0ff0t>",
+    "<f0ffff0t>"
+   ]
+  ],
+  [
+   [
+    "<tffff1>",
+    "<tffffff1>"
+   ]
+  ],
+  [
+   [
+    "<tfff0t>",
+    "<tfffff0t>"
+   ]
+  ],
+  [
+   [
+    "<t0ffft>",
+    "<t0ffffft>"
+   ]
+  ],
+  [
+   [
+    "<0ffff1>",
+    "<0ffffff1>"
+   ]
+  ],
+  [
+   [
+    "<0fff0t>",
+    "<0fffff0t>"
+   ]
+  ],
+  [
+   [
+    "<00ffft>",
+    "<00ffffft>"
+   ]
+  ],
+  [
+   [
+    "<1tffft>",
+    "<1tffffft>"
+   ]
+  ],
+  [
+   [
+    "<10ff1>",
+    "<10ffff1>"
+   ]
+  ],
+  [
+   [
+    "<ffff01>",
+    "<ffffff01>"
+   ]
+  ],
+  [
+   [
+    "<tffff1>",
+    "<tffffff1>"
+   ]
+  ],
+  [
+   [
+    "<tfff0t>",
+    "<tfffff0t>"
+   ]
+  ],
+  [
+   [
+    "<0ffff1>",
+    "<0ffffff1>"
+   ]
+  ],
+  [
+   [
+    "<0fff0t>",
+    "<0fffff0t>"
+   ]
+  ],
+  [
+   [
+    "<f0fff1>",
+    "<f0fffff1>"
+   ]
+  ],
+  [
+   [
+    "<tffff1>",
+    "<tffffff1>"
+   ]
+  ],
+  [
+   [
+    "<t0ffft>",
+    "<t0ffffft>"
+   ]
+  ],
+  [
+   [
+    "<0ffff1>",
+    "<0ffffff1>"
+   ]
+  ],
+  [
+   [
+    "<00ffft>",
+    "<00ffffft>"
+   ]
+  ],
+  [
+   [
+    "<1tffft>",
+    "<1tffffft>"
+   ]
+  ],
+  [
+   [
+    "<ffff01>",
+    "<ffffff01>"
+   ]
+  ],
+  [
+   [
+    "<tffff1>",
+    "<tffffff1>"
+   ]
+  ],
+  [
+   [
+    "<0ffff1>",
+    "<0ffffff1>"
+   ]
+  ],
+  [
+   [
+    "<t11>",
+    "<t1111>"
+   ]
+  ],
+  [
+   [
+    "<011>",
+    "<01111>"
+   ]
+  ],
+  [
+   [
+    "<ff0ff1>",
+    "<ff0ffff1>"
+   ]
+  ],
+  [
+   [
+    "<tffff1>",
+    "<tffffff1>"
+   ]
+  ],
+  [
+   [
+    "<0ffff1>",
+    "<0ffffff1>"
+   ]
+  ],
+  [
+   [
+    "<ff0ff1>",
+    "<ffff0ff1>"
+   ]
+  ],
+  [
+   [
+    "<tffff1>",
+    "<tffffff1>"
+   ]
+  ],
+  [
+   [
+    "<0ffff1>",
+    "<0ffffff1>"
+   ]
+  ],
+  [
+   [
+    "<fftffft>",
+    "<fftffffft>"
+   ]
+  ],
+  [
+   [
+    "<fff00t>",
+    "<fffff00t>"
+   ]
+  ],
+  [
+   [
+    "<fff00t>",
+    "<fffff00t>"
+   ]
+  ],
+  [
+   [
+    "<fff00t>",
+    "<fffff00t>"
+   ]
+  ],
+  [
+   [
+    "<00ffft>",
+    "<00ffffft>"
+   ]
+  ],
+  [
+   [
+    "<f00fft>",
+    "<f00fffft>"
+   ]
+  ],
+  [
+   [
+    "<00ffft>",
+    "<00ffffft>"
+   ]
+  ]
+ ],
+ "replays_t11_t1111": true,
+ "replays_tffff1_tffffff1": true
+}

@@ -2768,3 +2768,14 @@ declarations, 5,612 declaration lines, verbatim; `I1Reductions.lean`
 builds there (3,025 jobs) with standard axioms for all seven, as the
 session reports. The Lineages note is regraded "Lean, built here".
 Total for eleven claudep sessions: $45.89.
+
+## 2026-12-13 · claudep session U4-cycles (Fable 5.2 high, API credits)
+
+One fresh session, 99 turns, $16.28, no fallback. Track C:
+`lean/LogicUnity/Lanes/FableC1/TheoremNCycle.lean` proves Theorem N
+(LU-C-T7) in dimension 4 by splitting the period into 2 and 3, and the
+cycle form of the certificate reduction; build and standard axioms as
+reported by the session. The cycle search for a single period-6
+certificate was a bounded negative over 2.39 billion nodes. Filed from
+its report. `cycle_validate.json` (433 MB) is left on disk, untracked.
+Total for twelve claudep sessions: $62.17.
