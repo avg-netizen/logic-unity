@@ -1,0 +1,432 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.arbitrary_clean_ranked_iff :
+  (∀ (P : LogicUnity.TrackA.Raw.Pat),
+      LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+        LogicUnity.Lanes.AstraA8.Clean P → LogicUnity.CrossRepo.RawMacroLeaves.Ranked P) ↔
+    Unbounded.Fresh
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.two_fresh :
+  Unbounded.Real [5, 4, 3] Unbounded.Example.P₉ ∧
+    Unbounded.Tape (Unbounded.Example.P₉ ++ [Unbounded.Example.tag]) ∧
+      LogicUnity.Lanes.AstraA8.Transform.History.Saved [5, 4, 3] Unbounded.Example.tag ∧
+        LogicUnity.Lanes.AstraA8.Transform.History.Horizon [5, 4, 3] Unbounded.Example.tag ∧
+          LogicUnity.TrackA.Raw.case (Unbounded.Example.P₉ ++ [Unbounded.Example.tag]) = LogicUnity.TrackA.Raw.Case.M ∧
+            (∀ (x : ℕ),
+                (∃ t ∈ LogicUnity.CrossRepo.RawBLPWellFormed.spanRows Unbounded.Example.P₉ Unbounded.Example.tag,
+                    LogicUnity.Lanes.AstraA8.src t ∈ LogicUnity.Lanes.AstraA8.Wide.inputs Unbounded.Example.tag ∧
+                      LogicUnity.CrossRepo.RawBLPWellFormed.cutLo Unbounded.Example.tag <
+                          LogicUnity.Lanes.AstraA8.act Unbounded.Example.tag (LogicUnity.Lanes.AstraA8.src t) ∧
+                        LogicUnity.Lanes.AstraA8.act Unbounded.Example.tag (LogicUnity.Lanes.AstraA8.src t) = x) ↔
+                  x = 8 ∨ x = 9) ∧
+              LogicUnity.CrossRepo.RawMacroLeaves.Ranked (Unbounded.Example.P₉ ++ [Unbounded.Example.tag])
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face {W : LogicUnity.TrackA.Raw.Pat}
+  {q r g : LogicUnity.Lanes.AstraA8.R} {j : ℕ} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [q]))
+  (st : LogicUnity.Lanes.AstraA2.Stable W) (hi : 3 ≤ LogicUnity.Lanes.AstraA8.hd q)
+  (fit : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+  (jB : j < (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q).length)
+  (eq : (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q)[j] = r) (suit : LogicUnity.TrackA.Raw.suitable r.1 = true)
+  (opened :
+    LogicUnity.Lanes.AstraA8.Wide.names
+        (W ++
+          List.map (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q))
+            (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+        (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q) r) ≠
+      [])
+  (mf :
+    g ∈
+      LogicUnity.CrossRepo.RawBLPWellFormed.compBlock (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q) r)
+        (List.length W + 1 + j)
+        (LogicUnity.Lanes.AstraA8.Wide.names
+          (W ++
+            List.map (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q))
+              (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+          (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q) r))) :
+  ∃ Y t,
+    LogicUnity.TrackA.Raw.M (W ++ [q]) = some Y ∧
+      t ∈ Y ∧
+        LogicUnity.CrossRepo.RawBLPWellFormed.cutLo t = LogicUnity.CrossRepo.RawBLPWellFormed.cutLo g ∧
+          LogicUnity.CrossRepo.RawBLPWellFormed.cutHi t = LogicUnity.CrossRepo.RawBLPWellFormed.cutHi g ∧
+            LogicUnity.CrossRepo.RawBLPWellFormed.cutHi t ≤ List.length W ∧
+              List.length t.1 = List.length g.1 ∧
+                t.2 = g.2 ∧
+                  ∀ (Z : List (LogicUnity.TrackA.Raw.Row × ℕ)),
+                    W <+: Z →
+                      LogicUnity.CrossRepo.RawBLPWellFormed.spanRows Z t =
+                        LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W t
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.strict_old_donor {W Z : LogicUnity.TrackA.Raw.Pat}
+  {t : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid W)
+  (st : LogicUnity.Lanes.AstraA2.Stable W) (rank : LogicUnity.CrossRepo.RawMacroLeaves.Ranked W) (pre : W <+: Z)
+  (lo : 1 ≤ LogicUnity.CrossRepo.RawBLPWellFormed.cutLo t)
+  (ordered : LogicUnity.CrossRepo.RawBLPWellFormed.cutLo t ≤ LogicUnity.CrossRepo.RawBLPWellFormed.cutHi t)
+  (baseRoom : 3 ≤ LogicUnity.CrossRepo.RawBLPWellFormed.cutHi t)
+  (high : LogicUnity.CrossRepo.RawBLPWellFormed.cutHi t ≤ List.length W) :
+  have H := List.take (LogicUnity.CrossRepo.RawBLPWellFormed.cutLo t - 1) W;
+  Relation.TransGen (LogicUnity.CrossRepo.RawCallOrder.StepR LogicUnity.CrossRepo.RawCallOrder.rawStep)
+    (H ++ LogicUnity.CrossRepo.RawBLPWellFormed.spanRows Z t) W
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_packet_cuts :
+  Option.map
+      (fun Y =>
+        List.map
+          (fun f => (LogicUnity.CrossRepo.RawBLPWellFormed.cutLo f, LogicUnity.CrossRepo.RawBLPWellFormed.cutHi f))
+          (List.drop 8 Y))
+      (LogicUnity.TrackA.Raw.M (SeamExample.literalPrefix true ++ [SeamExample.literalTag])) =
+    some [(2, 3), (3, 4), (4, 7)]
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_packet_predecessors :
+  Option.map
+      (fun Y =>
+        [LogicUnity.CrossRepo.RawBLPWellFormed.predecessor Y 9, LogicUnity.CrossRepo.RawBLPWellFormed.predecessor Y 10,
+          LogicUnity.CrossRepo.RawBLPWellFormed.predecessor Y 11])
+      (LogicUnity.TrackA.Raw.M (SeamExample.literalPrefix true ++ [SeamExample.literalTag])) =
+    some [7, 9, 10]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_14: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.exposed._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_9: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.decrease: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.dense_real: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_packet_cuts: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.moving._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.singleton._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.P₄: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.obstruction_free._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide._proof_1_5: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_5: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.action._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.rec: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_action._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.offer._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_13: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_cuts_bound._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.simple_child: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.nice._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.many._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_16: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.offer: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_7: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.mk: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.recOn: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedExample.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.tacticAdd_node_: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_action._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.span_old_prefix._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.moving._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.action: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.many._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.many._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.many._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.fail: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.shifted_old_cuts: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Block: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.split._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedExample.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example._aux_LogicUnity_Lanes_AstraA8_HistoryUnboundedExample___macroRules__private_LogicUnity_Lanes_AstraA8_HistoryUnboundedExample_0_LogicUnity_Lanes_AstraA8_Transform_History_Sparse_Unbounded_Example_tacticSyntax_tape_1: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.terminal_for._proof_1_1: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.moving._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.terminal_for._proof_1_4: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_action._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.exposed._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.copy: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.closed: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_11: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_cuts_bound._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide._proof_1_6: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.direct: [propext, Classical.choice, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.paid: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.singleton: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_row._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.obstruction_free: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face._proof_1_6: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.tag: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_row._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.slide._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.bad: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.slide: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedExample.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.tacticSyntax_tape: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.singleton._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.dense_real._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.nice: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.strict_old_donor._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.split: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_row._proof_1_5: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.simple_child._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.offer._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_old_face._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.span_old_prefix: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.evenFace: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.decrease._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.comp_faces: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.offer._proof_1_6: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.simple_child._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.last_cuts._proof_1_2: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_5: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_9: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_row: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.policy: [propext]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.last_cuts._proof_1_1: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.arbitrary_clean_ranked_iff: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.lastFace.eq_1: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.obstruction_free._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Fresh: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.exposed._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.terminal_for: [propext, Classical.choice, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_row._proof_1_6: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.mk._flat_ctor: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.start: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.action._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.singleton._proof_1_5: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.tape: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.singleton._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_old_face._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.last_cuts._proof_1_4: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.two_fresh: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.P₈: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_cuts_bound: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_2: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_10: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.moving._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.singleton._proof_1_1: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_action: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_10: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.casesOn: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.simple_child._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.P₅: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_8: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_8: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_action._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.moving: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.P₆: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.many: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.Origin: [propext]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.decrease._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.singleton._proof_1_6: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.lastFace: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.offer._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.strict_old_donor._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_6: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_7: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.span_old_prefix._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_row._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.terminal: [propext, Classical.choice, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.P₉: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_old_face: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.terminal_for._proof_1_3: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.strict_old_donor: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_packet_predecessors: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_4: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_3: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_12: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.action._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.strict_old_donor._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.offer._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.terminal_for._proof_1_2: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.fresh_iff: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.escape: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face._proof_1_5: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.obstruction_free._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide._proof_1_2: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.P₃: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.decrease._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_15: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.bound: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_old_face._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.exposed: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.simple_child._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.wide._proof_1_7: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_old_face._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Exits: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.offer._proof_1_5: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.named_missing: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face._proof_1_1: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Real.decrease._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Tape: [propext]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.simple_row._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.even_cuts._proof_1_1: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Obstruction.descend._proof_1_6: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Path.profile_edges: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.last_cuts._proof_1_3: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.last_cuts: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Failure.pre: [propext, Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS _private.LogicUnity.Lanes.AstraA8.HistoryUnboundedExample.0.LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example._aux_LogicUnity_Lanes_AstraA8_HistoryUnboundedExample___macroRules__private_LogicUnity_Lanes_AstraA8_HistoryUnboundedExample_0_LogicUnity_Lanes_AstraA8_Transform_History_Sparse_Unbounded_Example_tacticAdd_node__1: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.moving: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.Example.P₇: []
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Unbounded.action._proof_1_3: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_old_face._proof_1_4: [propext,
+ Quot.sound]
+I1_UNBOUNDED_FACES_CHECKED 10 189 162

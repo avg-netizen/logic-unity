@@ -11,12 +11,14 @@ variable {P Q H K T V W B : Pat} {r t q : R} {c p d e : ℕ} {o : Op}
 
 /-- One-step version of the internal cases of attach_exact. Minimize
 the marked source first, so the external exit is the actual last row. -/
-theorem terminal {S : ℕ→Prop} {f : ℕ→ℕ} {E : ℕ→ℕ→Stamp→Prop}
+theorem terminal_for {Fml : Pat→Prop} (closed : Closed Fml)
+    (geometry : ∀ {Q}, Fml Q → Valid Q ∧ Clean Q)
+    {S : ℕ→Prop} {f : ℕ→ℕ} {E : ℕ→ℕ→Stamp→Prop}
     (F : Ren H.length K.length S f) (bh : base<+:H) (bk : base<+:K) (ak : A K)
     (v : Valid (H++V)) (c : Clean (H++V)) (ac : A (H++V)) (mark : Mark H.length S E V)
-    (d : Six (K++V.map (mapRow f))) (no : ¬A (K++V.map (mapRow f)))
+    (d : Fml (K++V.map (mapRow f))) (no : ¬A (K++V.map (mapRow f)))
     (ih : ∀ U, TransGen (StepR rawStep) (H++U) (H++V) → Valid (H++U) →
-      Clean (H++U) → Mark H.length S E U → Six (K++U.map (mapRow f)) →
+      Clean (H++U) → Mark H.length S E U → Fml (K++U.map (mapRow f)) →
       A (K++U.map (mapRow f))) :
     ∃ B t, V=B++[t] ∧ src t≤H.length ∧ A (K++B.map (mapRow f)) := by
   rcases nil_or_last V with rfl|⟨B,t,rfl⟩
@@ -29,7 +31,7 @@ theorem terminal {S : ℕ→Prop} {f : ℕ→ℕ} {E : ℕ→ℕ→Stamp→Prop}
   have cp := clean_pre c (List.prefix_append (H++B) [t])
   have mb : Mark H.length S E B := mark.sub (List.subset_append_left ..)
   have pref := earlier v c ac hp (List.prefix_append ..) (by simp)
-  have pre := ih _ pref vp cp mb (six_closed.pre d (List.prefix_append ..) kp)
+  have pre := ih _ pref vp cp mb (closed.pre d (List.prefix_append ..) kp)
   have rt := rowAt_last v
   have st := mark.1 t (by simp)
   have shd := st _ (head_mem rt)
@@ -40,8 +42,8 @@ theorem terminal {S : ℕ→Prop} {f : ℕ→ℕ} {E : ℕ→ℕ→Stamp→Prop}
   have nice := c t (by simp) (by rw [rt.own]; have := vp.base_len; omega)
   refine Acc.intro _ ?_
   rintro Z ⟨k,hz⟩
-  have dz := six_step d ⟨k,hz⟩
-  have w := d.1
+  have dz := closed.step d ⟨k,hz⟩
+  have w := (geometry d).1
   rcases nice with ⟨i,j,rfl⟩|⟨p,i,j,pa,rfl⟩|⟨a,_⟩
   · change ¬ 2≤H.length at out
     exact absurd bh.length_le out
@@ -73,7 +75,7 @@ theorem terminal {S : ℕ→Prop} {f : ℕ→ℕ} {E : ℕ→ℕ→Stamp→Prop}
   have fit := fits_of_copy w ha fail
   obtain ⟨orig,same⟩ := F.mirror v mark.1 l fit
   have e := step_M (high_case w ha fit)
-    (m_run w (clean_pre d.2.1 (List.prefix_append ..)) ha fit) hz
+    (m_run w (clean_pre (geometry d).2 (List.prefix_append ..)) ha fit) hz
   rw [same,List.append_assoc,←List.map_append] at e
   subst Z
   have run : rawStep (H++B++[t]) 0=
@@ -83,6 +85,15 @@ theorem terminal {S : ℕ→Prop} {f : ℕ→ℕ} {E : ℕ→ℕ→Stamp→Prop}
   have sub : spanRows (H++B) t ⊆ B := fun _ h=>tail_drop l B (List.mem_of_mem_take h)
   exact mb.app ((mb.sub sub).move F (act_ren rt a) orig.dom
     (fun _ h=>row_mem vp (sub_span h)) (fun _ dx z=>(external rt l dx z).1))
+
+theorem terminal {S : ℕ→Prop} {f : ℕ→ℕ} {E : ℕ→ℕ→Stamp→Prop}
+    (F : Ren H.length K.length S f) (bh : base<+:H) (bk : base<+:K) (ak : A K)
+    (v : Valid (H++V)) (c : Clean (H++V)) (ac : A (H++V)) (mark : Mark H.length S E V)
+    (d : Six (K++V.map (mapRow f))) (no : ¬A (K++V.map (mapRow f)))
+    (ih : ∀ U, TransGen (StepR rawStep) (H++U) (H++V) → Valid (H++U) →
+      Clean (H++U) → Mark H.length S E U → Six (K++U.map (mapRow f)) → A (K++U.map (mapRow f))) :
+    ∃ B t, V=B++[t] ∧ src t≤H.length ∧ A (K++B.map (mapRow f)) :=
+  terminal_for six_closed (fun s=>⟨s.1,s.2.1⟩) F bh bk ak v c ac mark d no ih
 
 def Origin (V : Pat) (t : R) := ∃ y∈V, src y=src t ∧ hd y=hd t ∧ stamp y=stamp t
 
@@ -105,5 +116,6 @@ theorem direct {E : ℕ→ℕ→Stamp→Prop} (a : Test o V) (s : Six (o.out V))
     v,g,ax,rfl,rfl,a.ren.src t (m.1 _ (by simp) _ (head_mem (rowAt_last v))),a.ren.head _,
     w,s.1,s.2.1,by rw [eq];exact .self,pre⟩,w,s,pre,bad⟩
 
+#print axioms terminal_for
 #print axioms direct
 end LogicUnity.Lanes.AstraA8.Transform
