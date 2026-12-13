@@ -241,7 +241,7 @@ theorem matched_external_debt_has_native_clear_loss {Γ : List ℕ} {p : ℕ} {Y
     (step : StepR rawStep Y (K++V.map (mapRow f)++[mapRow f r])) (bad : ¬A Y) :
     ∃ D,Y=K++D.map (mapRow f) ∧
       TransGen (StepR rawStep) (H++D) (H++(V++[r])) ∧
-      Worlds.Complete (H++D) ∧ ¬Clear Γ p D := by
+      Worlds.Complete (H++D) ∧ M (H++V++[r])=some (H++D) ∧ ¬Clear Γ p D := by
   have F : Ren H.length K.length (Names Γ p (V++[r])) f := by
     rw [show H.length=p-1 by omega,show K.length=f p-1 by omega]
     exact move.ren
@@ -268,7 +268,7 @@ theorem matched_external_debt_has_native_clear_loss {Γ : List ℕ} {p : ℕ} {Y
     exact ⟨0,by rw [rawStep,actual];simpa using runH⟩
   have recStep := step_M phys runK step.choose_spec
   have goodH : Worlds.Complete (H++D) := ⟨M_valid v runH,RawStableSweep.M_stabilizes v runH⟩
-  refine ⟨D,recStep,.single nativeStep,goodH,?_⟩
+  refine ⟨D,recStep,.single nativeStep,goodH,runH,?_⟩
   intro clear
   have block := minimum D (.single nativeStep) goodH clear
   have rebind := Unbounded.payment_shift_inherit move body
