@@ -1,0 +1,88 @@
+{
+ "mode": "dim4",
+ "stages": [
+  {
+   "stage": "A: |u|=1, sides<=3, n in 3..8, c in {6,12,18}",
+   "blocks": 5,
+   "n": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "c": [
+    6,
+    12,
+    18
+   ],
+   "candidates": 468750,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 3.0
+  },
+  {
+   "stage": "B: |u|=2, sides<=3, n in 3..6, c in {6,12,18}",
+   "blocks": 20,
+   "n": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "c": [
+    6,
+    12,
+    18
+   ],
+   "candidates": 1800000,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 16.2
+  },
+  {
+   "stage": "D: |u|=3, sides<=2, n in 3..5, c in {6,12,18}",
+   "blocks": 120,
+   "n": [
+    3,
+    4,
+    5
+   ],
+   "c": [
+    6,
+    12,
+    18
+   ],
+   "candidates": 345960,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 3.4
+  },
+  {
+   "stage": "C: |u|=1, sides<=4 with a side of length 4, n in 3..5, c in {6,12,18}",
+   "blocks": 5,
+   "n": [
+    3,
+    4,
+    5
+   ],
+   "c": [
+    6,
+    12,
+    18
+   ],
+   "candidates": 5625000,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 36.7
+  }
+ ],
+ "budget_seconds": 600.0,
+ "seconds_total": 59.2,
+ "certificates": []
+}

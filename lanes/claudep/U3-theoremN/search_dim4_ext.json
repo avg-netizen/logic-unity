@@ -1,0 +1,164 @@
+{
+ "mode": "ext",
+ "stages": [
+  {
+   "stage": "E: |u|=1, sides<=2, n in 3..40, c in {6,..,36}",
+   "blocks": 5,
+   "n": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "c": [
+    6,
+    12,
+    18,
+    24,
+    30,
+    36
+   ],
+   "candidates": 118750,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 2.3
+  },
+  {
+   "stage": "G: |u|=1, sides<=3, n in 9..20, c in {6,12,18}",
+   "blocks": 5,
+   "n": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "c": [
+    6,
+    12,
+    18
+   ],
+   "candidates": 937500,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 12.3
+  },
+  {
+   "stage": "F: |u|=2, sides<=2, n in 3..14, c in {6,..,36}",
+   "blocks": 20,
+   "n": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "c": [
+    6,
+    12,
+    18,
+    24,
+    30,
+    36
+   ],
+   "candidates": 216000,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 3.0
+  },
+  {
+   "stage": "I: |u|=2, sides<=4 with a side of length 4, n in 3..4, c in {6,12,18}",
+   "blocks": 20,
+   "n": [
+    3,
+    4
+   ],
+   "c": [
+    6,
+    12,
+    18
+   ],
+   "candidates": 21600000,
+   "value_hits": 0,
+   "complete": true,
+   "survivors": [],
+   "seconds": 193.1
+  },
+  {
+   "stage": "H: |u|=1, sides<=5 with a side of length 5, n in 3..4, c in {6,12,18}",
+   "blocks": 5,
+   "n": [
+    3,
+    4
+   ],
+   "c": [
+    6,
+    12,
+    18
+   ],
+   "candidates": 46500000,
+   "value_hits": 0,
+   "complete": false,
+   "survivors": [],
+   "stopped_at": {
+    "x": "0",
+    "p": "t20ff"
+   },
+   "seconds": 329.3
+  }
+ ],
+ "budget_seconds": 540.0,
+ "seconds_total": 540.0,
+ "certificates": []
+}

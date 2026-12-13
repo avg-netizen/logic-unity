@@ -1408,6 +1408,14 @@ apply; not claimed (definition from memory).
 Status 2026-12-12 (claudep U2-L5): no hand-only lemma remains under Theorem N. LU-C-L5
 is kernel-checked in general (`pumping_real`); the theorem itself was already
 kernel-checked for d ≤ 3, through the instances `A·A ≥ A` and `A⁴ ≥ A²` of L5.
+Status 2026-12-13 (claudep U3-theoremN, as reported by the session): the general reduction
+is kernel-checked in `Lanes/FableC1/TheoremN.lean`. `theoremN_of_pumpCert`: a pumping
+certificate for dimension d (a derivation `p uⁿ q →⁺ p u^(n+c) q` using all eleven rules,
+n ≥ d−1, 1,…,d−1 ∣ c, with u a word) gives Theorem N in dimension d. `cert31` alone gives
+every d ≤ 3 (`theoremN_le_three`); `dim2_natural` and `dim3_natural` are re-derived.
+`theoremN_four_of_run` is the exact shape a dimension-4 certificate must have. Bounded
+negative, computation only: no dimension-4 certificate among 77,611,960 candidates in
+599 s of search (`lanes/claudep/U3-theoremN/pump4_search.py`). Dimension 4 is open.
 
 **LU-C-K4** — KERNEL-CHECKED (Lean 4, standard axioms), 2026-12-09 (C-R08).
 `cert47_runs` (◁202▷ →⁺ ◁20202▷, 146 steps, by `decide`); `theorem_S` (LU-C-T6, every

@@ -2702,3 +2702,14 @@ failing copies are kept under `updates/2026-12-13/archive/`), and the
 Vault-side files remain uncommitted. Report:
 `lanes/claudep/T3-screen/REPORT.md`. Total for eight claudep sessions:
 $33.03.
+
+## 2026-12-13 · claudep session U3-theoremN (Fable 5.2 high, API credits)
+
+One fresh session, 36 turns, $4.37, no fallback. Track C:
+`lean/LogicUnity/Lanes/FableC1/TheoremN.lean` proves the reduction of
+Theorem N in dimension d to a pumping certificate and re-derives the
+dimension 2 and 3 theorems from it; the session reports a successful
+build and standard axioms. A ten-minute search over 77.6 million
+candidates found no dimension-4 certificate (bounded negative, not
+Lean). Filed from its report; `search_validate.json` (18.6 MB) is left
+on disk and not committed. Total for nine claudep sessions: $37.40.
