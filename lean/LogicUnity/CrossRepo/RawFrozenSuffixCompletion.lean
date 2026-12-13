@@ -76,6 +76,49 @@ private theorem compBlock_high {r : Row×ℕ} {S : Row} {i : ℕ}
   · obtain rfl := List.mem_singleton.mp last
     exact .high (h S hs _)
 
+private theorem compBlock_active {r : Row×ℕ} {S : Row} {i : ℕ}
+    (hr : Active r) (hs : High S) (hi : 3 ≤ i) : Isolated (compBlock r i S) := by
+  rcases hr with h|⟨z,step,fit,h,eq⟩
+  · exact compBlock_high h hs hi
+  obtain ⟨row,l⟩ := r
+  change row=[0,1,2]++z at eq
+  subst row
+  change 3 ≤ l at step
+  change l+2 ≤ z.length at fit
+  have shape (T : Row) (ht : High T) (k m : ℕ) (cover : m+1 ≤ T.length+k) :
+      Shell (completedCore ([0,1,2]++z,l) T++List.range' (i+1) k,l+m) := by
+    let Z := z.take (l-3)++T++(z.drop (l-3)).dropLast++List.range' (i+1) k
+    have e : completedCore ([0,1,2]++z,l) T++List.range' (i+1) k=[0,1,2]++Z := by
+      have hlen : ([0,1,2] : Row).length ≤ l := step
+      simp only [Z,completedCore,List.take_append,List.drop_append,
+        List.take_of_length_le hlen,List.drop_of_length_le hlen,List.nil_append,
+        show ([0,1,2] : Row).length=3 from rfl]
+      simp only [List.append_assoc]
+    rw [e]
+    apply Shell.mixed (by omega : 3 ≤ l+m)
+    · simp only [Z,List.length_append,List.length_take,List.length_dropLast,List.length_drop,List.length_range']
+      rw [Nat.min_eq_left (by omega)]
+      omega
+    · apply high_append
+      · apply high_append
+        · apply high_append
+          · exact fun x m=>h x (List.mem_of_mem_take m)
+          · exact ht
+        · exact fun x m=>h x (List.mem_of_mem_drop (List.mem_of_mem_dropLast m))
+      · intro x hx
+        obtain ⟨j,_,rfl⟩ := List.mem_range'.mp hx
+        omega
+  intro t m
+  unfold compBlock at m
+  rcases List.mem_append.mp m with drawn|last
+  · obtain ⟨j,mj,rfl⟩ := List.mem_map.mp drawn
+    have ht : High (S.take (j+1)) := fun x m=>hs x (List.mem_of_mem_take m)
+    have jS := List.mem_range.mp mj
+    have length : (S.take (j+1)).length=j+1 := by simp [List.length_take,show j+1≤S.length by omega]
+    simpa only [Nat.add_assoc] using shape (S.take (j+1)) ht (j+1) (j+1) (by omega)
+  · obtain rfl := List.mem_singleton.mp last
+    exact shape S hs (S.length+1) S.length (by omega)
+
 private theorem later_shell {r : Row×ℕ} (h : Shell r) (i n : ℕ) (hi : 3  ≤  i) :
     Shell (laterRow i n r) := by
   have b {s : Row} (hs : High s) : High (s.map (bump i n)) := by
@@ -97,15 +140,20 @@ private theorem later_shell {r : Row×ℕ} (h : Shell r) (i n : ℕ) (hi : 3  �
       Shell.node (by simpa only [List.length_map] using len) (b ht)
     simpa only [laterRow,List.map_append,low] using out
 
+  | @mixed z l step fit ht =>
+    have out : Shell ([0,1,2]++z.map (bump i n),l) :=
+      Shell.mixed step (by simpa only [List.length_map] using fit) (b ht)
+    simpa only [laterRow,List.map_append,low] using out
+
 private def suffixSplice (D : Pat) (k : ℕ) (r : Row×ℕ) (S : Row) :=
   D.take k++compBlock r (k+3) S++(D.drop (k+1)).map (laterRow (k+3) S.length)
 
 private theorem suffix_splice_iso {D : Pat} {k : ℕ} {r : Row×ℕ} {S : Row}
-    (iso : Isolated D) (hi : High r.1) (hs : High S) : Isolated (suffixSplice D k r S) := by
+    (iso : Isolated D) (hi : Active r) (hs : High S) : Isolated (suffixSplice D k r S) := by
   apply isolated_append
   · apply isolated_append
     · exact fun r h=>iso _ (List.mem_of_mem_take h)
-    · exact compBlock_high hi hs (by omega)
+    · exact compBlock_active hi hs (by omega)
   · intro p m
     obtain ⟨q,mq,rfl⟩ := List.mem_map.mp m
     exact later_shell (iso _ (List.mem_of_mem_drop mq)) _ _ (by omega)
@@ -194,10 +242,11 @@ theorem completion_at_cut {U D : Pat} {k : ℕ} (u : Valid U) (v : Valid (base++
       Nat.add_sub_cancel_left,List.getElem?_map,List.getElem?_eq_getElem hk,Option.map_some,f,d,r]
   have vu := inflate_valid u v
   have view {r : Row×ℕ} (h : Shell r) :
-      High r.1 ∨ (∃ z : Row,z.length=2 ∧ r=([0,1,2]++z,2)) ∨
+      Active r ∨ (∃ z : Row,z.length=2 ∧ r=([0,1,2]++z,2)) ∨
         (∃ z : Row,z.length=3 ∧ r=([0,1,2]++z,3)) := by
     cases h with
-    | high hi => exact .inl hi
+    | high hi => exact .inl (.inl hi)
+    | mixed step fit hi => exact .inl (.inr ⟨_,step,fit,hi,rfl⟩)
     | root len _ => exact .inr (.inl ⟨_,len,rfl⟩)
     | node len _ => exact .inr (.inr ⟨_,len,rfl⟩)
   change suitable r.1=true at good
@@ -229,7 +278,11 @@ theorem completion_at_cut {U D : Pat} {k : ℕ} (u : Valid U) (v : Valid (base++
     rw [sort] at g2
     have highS : High S := by
       intro x hx
-      have lb : 3 ≤ gapLo r := high_getD rh (by have := rr.step_fits;omega)
+      have g : gapLo r=cutLo r := by
+        obtain ⟨len,_⟩ := suitable_size rr good
+        unfold gapLo cutLo fromEnd
+        rw [len,show 2*r.2+1-(r.2+2)=r.2-1 by omega]
+      have lb : 3 ≤ gapLo r := g ▸ active_cut rr rh
       exact lb.trans ((inserted_sort v (lo:=gapLo r) fit).2 x hx).1.le
     refine ⟨suffixSplice D k r S,?_,?_,suffix_splice_iso iso rh highS⟩
     · rw [fullcomp_at rr₁]

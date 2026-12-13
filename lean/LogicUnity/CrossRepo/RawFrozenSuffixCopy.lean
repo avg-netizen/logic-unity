@@ -24,6 +24,12 @@ inductive Shell : Row×ℕ → Prop
   | high {r : Row×ℕ} : High r.1 → Shell r
   | root {z : Row} : z.length=2 → High z → Shell ([0,1,2]++z,2)
   | node {z : Row} : z.length=3 → High z → Shell ([0,1,2]++z,3)
+  | mixed {z : Row} {l : ℕ} : 3 ≤ l → l+2 ≤ z.length → High z → Shell ([0,1,2]++z,l)
+
+-- Transient rows may either stay entirely above the seam or use
+-- all three base names as a left header above a positive active cut.
+def Active (r : Row×ℕ) : Prop :=
+  High r.1 ∨ ∃ z : Row, 3 ≤ r.2 ∧ r.2+2 ≤ z.length ∧ High z ∧ r.1=[0,1,2]++z
 
 def Isolated (D : Pat) : Prop := ∀ r∈D,Shell r
 
@@ -136,36 +142,45 @@ theorem deflate_valid {U D : Pat} (u : Valid U) (v : Valid (inflate U D)) :
   rw [List.getElem_append_right (Nat.le_of_not_gt old)]
   exact got
 
-theorem ap_entry_transport {t : Row×ℕ} {i : ℕ} (u : RowAt i t) (hi : High t.1) (d x : ℕ) :
+theorem active_cut {t : Row×ℕ} {i : ℕ} (u : RowAt i t) (a : Active t) : 3 ≤ cutLo t := by
+  rcases a with h|⟨z,_,fit,h,eq⟩
+  · exact high_fromEnd h (by omega) u.step_fits
+  · unfold cutLo fromEnd
+    rw [eq,List.length_append,List.getD_append_right _ _ _ _ (by simp;omega)]
+    have ix : 3+z.length-(t.2+2)-3<z.length := by omega
+    simpa only [show ([0,1,2] : Row).length=3 by decide] using high_getD h ix
+
+theorem ap_entry_transport {t : Row×ℕ} {i : ℕ} (u : RowAt i t) (lo : 3 ≤ cutLo t) (d x : ℕ) :
     apEntry (t.1.map (sh 3 d)) t.2 (sh 3 d x)=(apEntry t.1 t.2 x).map (sh 3 d) := by
-  have big := high_fromEnd hi (k:=2) (by decide) (by have := u.nontrivial;omega)
-  rw [u.own] at big
-  by_cases small : x<3
-  · have f : sh 3 d x=x := if_pos small
-    have h := keep_low u hi small
-    have h' := keep_low (row_shift (d:=d) u big) (map_high hi d) small
-    change apEntry (t.1.map (sh 3 d)) t.2 (sh 3 d x)=(apEntry t.1 t.2 x).map (sh 3 d)
-    change apEntry (t.1.map (sh 3 d)) t.2 x=some x at h'
-    rw [f,h,h']
-    simp [f]
-  have a : Assignment d (sh 2 d) := ⟨shift_mono _ _,fun z hz=>if_neg (not_lt.mpr hz)⟩
-  have lo : 2 ≤ cutLo t := (by
-    change 2 ≤ fromEnd t.1 (t.2+2)
-    exact (by decide : 2 ≤ 3).trans (high_fromEnd hi (by omega) u.step_fits))
-  have e := a.entry u lo x
-  have ts : t.1.map (sh 2 d)=t.1.map (sh 3 d) := by
-    apply List.map_congr_left
-    intro y hy
-    have := hi _ hy
-    simp [sh,show ¬y<2 by omega,show ¬y<3 by omega]
-  have xs : sh 2 d x=sh 3 d x := by simp [sh,show ¬x<2 by omega,small]
-  rw [ts,xs] at e
-  rw [e]
-  cases h : apEntry t.1 t.2 x with
-  | none => rfl
-  | some y =>
-    have yh := sends_high u hi (Nat.le_of_not_gt small) h
-    simp [sh,show ¬y<2 by omega,show ¬y<3 by omega]
+  let f := sh 3 d
+  have up (x : ℕ) (hi : 3 ≤ x) : f x=x+d := if_neg (by omega)
+  have sz := u.step_fits
+  have inc : StrictMono f := shift_mono 3 d
+  have bd := cuts u
+  have mem : f x ∈ t.1.map f ↔ x∈t.1 := by simp [inc.injective.eq_iff]
+  have head : (t.1.map f).headD 0=f (t.1.headD 0) := by
+    rw [head_getD,head_getD,mapped _ _ (by omega)]
+  unfold cutLo at lo
+  unfold cutLo cutHi at bd
+  change apEntry (t.1.map f) t.2 (f x)=(apEntry t.1 t.2 x).map f
+  unfold apEntry
+  rw [ending _ _ (by omega) (by omega),head,ending _ _ (by omega) sz,
+    ending _ _ (by omega) (by omega)]
+  simp only [inc.lt_iff_lt,mem,index_map _ inc.injective]
+  split_ifs <;> try rfl
+  · have l : t.1.idxOf x<t.1.length-(t.2+2) := by
+      have e := List.idxOf_lt_length_of_mem (show x∈t.1 by assumption)
+      have q : x<fromEnd t.1 (t.2+2) := by assumption
+      rw [fromEnd,List.getD_eq_getElem _ _ (by omega)] at q
+      by_contra! le
+      rcases le.eq_or_lt with eq|lt
+      · simp only [eq,List.getElem_idxOf] at q;omega
+      have w := List.pairwise_iff_getElem.mp u.increasing _ _ (by omega) e lt
+      rw [List.getElem_idxOf] at w
+      omega
+    rw [mapped _ _ (by omega)];rfl
+  · rw [u.own,up i (by omega),up x (by omega),up _ lo,Option.map_some,up _ (by omega)]
+    congr 1;omega
 
 private theorem map_opt {α β α' β' : Type} (f : α→α') (g : β→β')
     (q : α→Option β) (p : α'→Option β')
@@ -179,41 +194,57 @@ private theorem map_opt {α β α' β' : Type} (f : α→α') (g : β→β')
     simp only [List.map_cons,optMap,h,tail]
     cases q x <;> cases optMap q xs <;> rfl
 
-theorem ap_transport {i : ℕ} {t : Row×ℕ} (u : RowAt i t) (hi : High t.1) (d : ℕ) (s : Row) :
+theorem ap_transport {i : ℕ} {t : Row×ℕ} (u : RowAt i t) (lo : 3 ≤ cutLo t) (d : ℕ) (s : Row) :
     ap (s.map (sh 3 d)) (t.1.map (sh 3 d)) t.2=(ap s t.1 t.2).map (List.map (sh 3 d)) := by
   let f := sh 3 d
-  have a := high_fromEnd hi (k:=t.2+2) (by omega) u.step_fits
-  have b := high_fromEnd (map_high hi d) (k:=t.2+2) (by omega) (by simpa using u.step_fits)
+  have a : 3 ≤ fromEnd t.1 (t.2+2) := lo
+  have b : 3 ≤ fromEnd (t.1.map f) (t.2+2) := by
+    rw [fromEnd_map f t.1 (by omega) u.step_fits]
+    change 3 ≤ sh 3 d _
+    rw [sh,if_neg (by omega)]
+    omega
   have sz (l : Row) (pass : t.2+2 ≤ l.length) (lo : 3 ≤ fromEnd l (t.2+2)) :
       ¬(l.length<t.2+2 ∨ fromEnd l (t.2+2)=0) := by omega
   unfold ap
   rw [if_neg (sz _ (by simpa using u.step_fits) b),if_neg (sz _ u.step_fits a)]
-  exact map_opt f f _ _ s (fun x _=>ap_entry_transport u hi d x)
+  exact map_opt f f _ _ s (fun x _=>ap_entry_transport u lo d x)
 
-theorem remap_transport {i : ℕ} {t : Row×ℕ} (u : RowAt i t) (hi : High t.1) (d : ℕ)
+theorem remap_transport {i : ℕ} {t : Row×ℕ} (u : RowAt i t) (lo : 3 ≤ cutLo t) (d : ℕ)
     (s : Row×ℕ) :
     remap (mapRow (sh 3 d) t) (mapRow (sh 3 d) s)=(remap t s).map (mapRow (sh 3 d)) := by
   unfold remap
   rw [show (mapRow (sh 3 d) s).1=s.1.map (sh 3 d) from rfl,
     show (mapRow (sh 3 d) t).1=t.1.map (sh 3 d) from rfl,
-    show (mapRow (sh 3 d) t).2=t.2 from rfl,ap_transport u hi d]
+    show (mapRow (sh 3 d) t).2=t.2 from rfl,ap_transport u lo d]
   cases ap s.1 t.1 t.2 <;> rfl
 
 def copiedBody (D : Pat) (t : Row×ℕ) : Option Pat :=
   optMap (remap t) (spanRows (base++D) t)
 
-theorem copy_at_base {D : Pat} {t : Row×ℕ} (v : Valid (base++D++[t])) (hi : High t.1) :
+private theorem copy_positive {Z : Pat} {t : Row×ℕ} (v : Valid (Z++[t]))
+    (h : 0<cutLo t) (len : 2≤Z.length) :
+    copied (Z++[t])=(optMap (remap t) (spanRows Z t)).map (Z++·) := by
+  have u := rowAt_last v
+  have b := cuts u
+  have fit := u.step_fits
+  obtain ⟨a,l⟩ := t
+  rw [copied_concat (by omega)]
+  change (if a.length<l+2 ∨ cutLo (a,l)<1 then none else
+    (optMap (remap (a,l)) (spanRows (Z++[(a,l)]) (a,l))).map ((Z++[(a,l)]).dropLast++·))=_
+  change l+2≤a.length at fit
+  rw [if_neg (by omega),span_snoc (by omega) b.1 b.2,List.dropLast_concat]
+
+theorem copy_at_base {D : Pat} {t : Row×ℕ} (v : Valid (base++D++[t])) (lo : 3 ≤ cutLo t) :
     copied (base++D++[t])=(copiedBody D t).map (base++D++·) :=
-  copied_form v (high_head hi (by have := (rowAt_last v).nontrivial;omega))
+  copy_positive v (by omega) (by simp [base])
 
 theorem copy_at_inflation {U D : Pat} {t : Row×ℕ} (u : Valid U)
-    (v : Valid (base++D++[t])) (hi : High t.1) :
+    (v : Valid (base++D++[t])) (lo : 3 ≤ cutLo t) :
     copied (inflate U D++[mapRow (sh 3 (U.length-2)) t])=
       (copiedBody D t).map (fun W=>inflate U (D++W)) := by
   let d := U.length-2
   let f := sh 3 d
   have z := rowAt_last v
-  have lo : 3 ≤ cutLo t := high_fromEnd hi (by omega) z.step_fits
   have cd := (cuts z).1.le
   obtain ⟨S,eq⟩ := u.starts
   have de : S.length=d := by simp [d,←eq,base]
@@ -222,11 +253,15 @@ theorem copy_at_inflation {U D : Pat} {t : Row×ℕ} (u : Valid U)
       (span_transport (H:=base) (U:=S) (V:=D) z.step_fits lo cd)
   have mv := inflate_valid u (by simpa only [List.append_assoc] using v)
   rw [inflate_snoc] at mv
-  have nz : 0<t.1.length := by have := z.nontrivial;omega
-  have hh : 3 ≤ hd (mapRow f t) := by
-    change 3 ≤ (t.1.map f).headD 0
-    exact high_head (map_high hi d) (by simpa only [List.length_map] using nz)
-  rw [copied_form mv hh,sp,map_opt (mapRow f) (mapRow f) _ _ _ (fun s _=>remap_transport z hi d s)]
+  have hh : 0 < cutLo (mapRow f t) := by
+    change 0 < fromEnd (t.1.map f) (t.2+2)
+    rw [fromEnd_map f t.1 (by omega) z.step_fits]
+    change 0 < sh 3 d (cutLo t)
+    rw [sh,if_neg (by omega)]
+    change 0<cutLo t+d
+    omega
+  have len : 2≤(inflate U D).length := by have := u.base_len; simp [inflate];omega
+  rw [copy_positive mv hh len,sp,map_opt (mapRow f) (mapRow f) _ _ _ (fun s _=>remap_transport z lo d s)]
   unfold copiedBody
   rw [Option.map_map]
   simp only [Function.comp_def,inflate,Lift,List.map_append,List.append_assoc,f,d]

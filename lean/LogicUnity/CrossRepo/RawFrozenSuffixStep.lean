@@ -10,9 +10,10 @@ open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawStableCopy RawAffin
 open RawStableFrontier RawCallOrder RawTransientClosure
 
 private theorem classify_shell {i : ℕ} {t : Row×ℕ} (u : RowAt i t) (s : Shell t) :
-    High t.1 ∨ t=nodeRow 0 i ∨ ∃ a,3 ≤ a ∧ a < i ∧ t=nodeRow a i := by
+    Active t ∨ t=nodeRow 0 i ∨ ∃ a,3 ≤ a ∧ a < i ∧ t=nodeRow a i := by
   cases s with
-  | high h=>exact .inl h
+  | high h=>exact .inl (.inl h)
+  | mixed step fit h=>exact .inl (.inr ⟨_,step,fit,h,rfl⟩)
   | @root z len hi =>
     obtain ⟨a,b,rfl⟩ := List.length_eq_two.mp len
     have x : a=i := u.own
@@ -49,16 +50,31 @@ private theorem high_kind {P : Pat} {t : Row×ℕ} (len : 2 ≤ P.length) (ht : 
     omega
   simp [e]
 
-private theorem high_tags {U D : Pat} {t : Row×ℕ} (u : Valid U)
-    (v : Valid (base++D++[t])) (hi : High t.1) :
+private theorem active_kind {P : Pat} {t : Row×ℕ} (len : 2 ≤ P.length) (ht : Active t) :
+    Raw.kind (P++[t])=.M := by
+  rcases ht with hi|⟨z,step,fit,_,eq⟩
+  · exact high_kind len hi
+  obtain ⟨s,l⟩ := t
+  change s=[0,1,2]++z at eq
+  subst s
+  rw [kind_concat (by omega)]
+  change l+2 ≤ z.length at fit
+  change 3 ≤ l at step
+  simp [show z.length ≠ 2 by omega,show z.length ≠ 3 by omega]
+
+private theorem active_tags {U D : Pat} {t : Row×ℕ} (u : Valid U)
+    (v : Valid (base++D++[t])) (hi : Active t) :
     Raw.case (base++D++[t])=(if (copiedBody D t).isNone then .del else .M) ∧
       Raw.case (inflate U (D++[t]))=(if (copiedBody D t).isNone then .del else .M) := by
   have lu := u.base_len
   have nd : 2 ≤ (base++D).length := by simp [base]
   have nd' : 2 ≤ (inflate U D).length := by simp [inflate];omega
-  have c1 := copy_at_base v hi
-  have c2 := copy_at_inflation u v hi
-  have ht : High (mapRow (sh 3 (U.length-2)) t).1 := map_high hi _
+  have lo := active_cut (rowAt_last v) hi
+  have c1 := copy_at_base v lo
+  have c2 := copy_at_inflation u v lo
+  have kd := active_kind nd hi
+  have kv : Raw.kind (inflate U D++[mapRow (sh 3 (U.length-2)) t])=.M :=
+    (kind_transport (Q:=inflate U D) (Q':=base++D) (by decide) t (by omega) (by omega)).trans kd
   have le1 : (base++D++[t]).length≠2 := by
     rw [List.length_append,List.length_singleton]
     omega
@@ -68,10 +84,10 @@ private theorem high_tags {U D : Pat} {t : Row×ℕ} (u : Valid U)
   constructor
   · rw [Raw.case,if_neg le1,c1]
     cases copiedBody D t<;> simp only [Option.map_none,Option.map_some,Option.isNone,
-      reduceCtorEq,if_true,if_false,high_kind nd hi]
+      reduceCtorEq,if_true,if_false,kd]
   · rw [inflate_snoc,Raw.case,if_neg le2,c2]
     cases copiedBody D t<;> simp only [Option.map_none,Option.map_some,Option.isNone,
-      reduceCtorEq,if_true,if_false,high_kind nd' ht]
+      reduceCtorEq,if_true,if_false,kv]
 
 private theorem root_tags {U D : Pat} (u : Valid U) {i : ℕ} (big : 3 ≤ i) :
     Raw.case (base++D++[nodeRow 0 i])=.successor ∧
@@ -99,7 +115,7 @@ theorem same_case_above {U D : Pat} (u : Valid U) (v : Valid (base++D))
   have r := rowAt_last vv
   have big : 3 ≤ (base++D).length+1 := by simp [base]
   rcases classify_shell r (iso t (by simp)) with h|e|⟨a,lo,fit,e⟩
-  · have k := high_tags u vv h
+  · have k := active_tags u vv h
     rw [←List.append_assoc,k.1,k.2]
   · rw [e]
     have k := root_tags (D:=D) u big
@@ -125,7 +141,7 @@ theorem raw_step_at_cut {U D : Pat} (u : Valid U) (st : Stable U)
     rwa [List.dropLast_concat] at e
   rw [←List.append_assoc]
   rcases classify_shell r (iso t (by simp)) with h|e|⟨a,lo,fit,e⟩
-  · obtain ⟨c1,c2⟩ := high_tags u vv h
+  · obtain ⟨c1,c2⟩ := active_tags u vv h
     cases cp : copiedBody D t with
     | none =>
       refine ⟨if m=0 then some D else none,?_,?_,?_⟩
@@ -138,7 +154,7 @@ theorem raw_step_at_cut {U D : Pat} (u : Valid U) (st : Stable U)
         · exact Option.some.inj eq ▸ pref
         · contradiction
     | some W =>
-      obtain ⟨out,l1,l2,done⟩ := high_moves_at_cut u st vv pref h
+      obtain ⟨out,l1,l2,done⟩ := active_moves_at_cut u st vv pref h
       refine ⟨if m=0 then out else none,?_,?_,?_⟩
       · rw [rawStep,c1,cp]
         by_cases z : m=0

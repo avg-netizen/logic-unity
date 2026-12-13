@@ -6,7 +6,7 @@ even after every insertion in the suffix. -/
 namespace LogicUnity.CrossRepo.RawFrozenSuffixCopy
 open LogicUnity.TrackA LogicUnity.TrackA.Raw LogicUnity.Lanes.AstraA2
 open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawReplicaSweep RawStableFrontier
-open RawCallOrder RawLiteralReach
+open RawCallOrder RawLiteralReach RawAffineTransient
 
 def schedule (P : Pat) : List ℕ :=
   (List.range P.length).reverse.filter (fun k=>suitable (P.getD k ([],0)).1)
@@ -115,12 +115,13 @@ theorem finish_whole {U D : Pat} (u : Valid U) (s : Stable U)
   rw [b]
   exact finish_before_cut s (fun _=>schedule_hit)
 
-theorem high_moves_at_cut {U D : Pat} {t : Row×ℕ} (u : Valid U) (s : Stable U)
-    (v : Valid (base++D++[t])) (iso : Isolated D) (ht : High t.1) :
+theorem active_moves_at_cut {U D : Pat} {t : Row×ℕ} (u : Valid U) (s : Stable U)
+    (v : Valid (base++D++[t])) (iso : Isolated D) (ht : Active t) :
     ∃ out : Option Pat, M (base++D++[t])=out.map (base++·) ∧
       M (inflate U (D++[t]))=out.map (inflate U) ∧ ∀ Y,out=some Y→Isolated Y := by
-  have c1 := copy_at_base v ht
-  have c2 := (inflate_snoc U D t) ▸ copy_at_inflation u v ht
+  have lo := active_cut (rowAt_last v) ht
+  have c1 := copy_at_base v lo
+  have c2 := (inflate_snoc U D t) ▸ copy_at_inflation u v lo
   cases e : copiedBody D t with
   | none =>
     rw [e] at c1 c2
@@ -143,5 +144,5 @@ theorem high_moves_at_cut {U D : Pat} {t : Row×ℕ} (u : Valid U) (s : Stable U
       change some (finish (inflate U (D++W)) (schedule (inflate U (D++W))))=some (inflate U Y)
       rw [q]
 
-#print axioms high_moves_at_cut
+#print axioms active_moves_at_cut
 end LogicUnity.CrossRepo.RawFrozenSuffixCopy
