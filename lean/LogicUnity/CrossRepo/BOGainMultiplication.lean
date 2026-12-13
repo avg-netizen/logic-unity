@@ -20,12 +20,12 @@ open scoped Ordinal
 
 private abbrev O := Ordinal.{0}
 
-private def atCut (n : ℕ) := (compact n).length+1
-private def stub (j : ℕ) : Row×ℕ := ([3,4,j,j+1],1)
-private def part (n a : ℕ) := compact n++[nodeRow a (atCut n)]
+def atCut (n : ℕ) := (compact n).length+1
+def stub (j : ℕ) : Row×ℕ := ([3,4,j,j+1],1)
+def part (n a : ℕ) := compact n++[nodeRow a (atCut n)]
 private def rootPart (n : ℕ) := compact n++[rooted (atCut n)]
 private def stem3 : Pat := base++[rt 3]
-private def stem4 : Pat := stem3++[pt 3 4]
+def stem4 : Pat := stem3++[pt 3 4]
 
 private theorem compact_seam (n : ℕ) :
     compact n=stem4++[stub 5]++pairs 6 n := by
@@ -122,26 +122,26 @@ private theorem first_open_prefix (n : ℕ) :
 private def bridgeMap (j x : ℕ) : ℕ :=
   if x<3 then x else if x=3 then 4 else x+(j-4)
 
-private theorem bridge_entry {j x : ℕ} (lo : 6≤j) (hi : x≤j) :
+private theorem bridge_entry {j x : ℕ} (lo : 5≤j) (hi : x≤j) :
     apEntry (stub j).1 1 x=some (bridgeMap j x) := by
   unfold apEntry stub fromEnd bridgeMap
   simp only [List.getD_cons_zero,List.length_cons,List.length_nil,List.getD_cons_succ,
     show 4-(1+1)=2 by decide,show 4-(1+2)=1 by decide,show 4-2=2 by decide,List.headD_cons]
   split_ifs <;> (try simp_all) <;> omega
 
-private theorem bridge_copy (n : ℕ) :
-    copied (compact n++[stub (atCut n)])=
-      some (compact n++tr (bridgeMap (atCut n)) ((compact n).drop 3)) := by
-  let j := atCut n
-  let D := [pt 3 4]++[stub 5]++pairs 6 n
-  have ge : 6≤j := cut_ge n
-  have de : compact n=stem3++D := by
-    rw [compact_seam]
-    simp only [D,stem4,List.append_assoc]
+private theorem bridge_copy_at {T : Pat} (v : Valid (stem4++T)) :
+    let P := stem4++T
+    let j := P.length+1
+    copied (P++[stub j])=some (P++tr (bridgeMap j) (P.drop 3)) := by
+  let P := stem4++T
+  let j := P.length+1
+  let D := [pt 3 4]++T
+  have ge : 5≤j := by simp [j,P,stem4,stem3,base]
+  have de : P=stem3++D := by simp only [P,stem4,D,List.append_assoc]
   have pre : stem3.length+1=4 := rfl
-  have vd : Valid (stem3++D) := de ▸ compact_valid n
+  have vd : Valid (stem3++D) := de ▸ v
   have bound := valid_suffix_bounds vd rfl pre
-  have tail : (compact n).drop 3=D := by rw [de];change (stem3++D).drop stem3.length=D;exact List.drop_left
+  have tail : P.drop 3=D := by rw [de];change (stem3++D).drop stem3.length=D;exact List.drop_left
   have endD : D.length=j-4 := by
     have e := congrArg List.length de
     simp only [List.length_append,show stem3.length=3 from rfl] at e
@@ -154,6 +154,7 @@ private theorem bridge_copy (n : ℕ) :
     rw [ap_of_entries (g:=bridgeMap j) (t:=(stub j).1) (l:=1) (by change ¬(4<3 ∨ 4=0);decide)
       (fun x hx=>bridge_entry ge (by have := bound t m x hx;omega))]
     rfl
+  change copied (P++[stub j])=some (P++tr (bridgeMap j) (P.drop 3))
   rw [tail,de]
   have out := copied_block (pre:=stem3) (blk:=D) (mid:=[]) (t:=(stub j).1) (l:=1)
     (by change 3≤4;decide) rfl endD (by simp [stem3,base];omega) opt
@@ -172,26 +173,30 @@ private theorem stable_of_copy_prefix {P C U : Pat}
   rw [List.getD_eq_getElem _ _ inside,keep.getElem inside]
   exact good
 
-private theorem bridge_move (n : ℕ) :
-    ∃ Q,Raw.case (compact n++[stub (atCut n)])=.M ∧
-      M (compact n++[stub (atCut n)])=some Q ∧ part n 4<+:Q := by
-  let P := compact n
-  let j := atCut n
-  have ge := cut_ge n
-  have cp := bridge_copy n
-  have dc : P.drop 3=[pt 3 4]++[stub 5]++pairs 6 n := by
-    simp only [P,compact_seam,stem4,List.append_assoc]
-    change (stem3++([pt 3 4]++([stub 5]++pairs 6 n))).drop stem3.length=_
+theorem bridge_move_at {T : Pat} (v : Valid (stem4++T)) (s : Stable (stem4++T)) :
+    let P := stem4++T
+    let j := P.length+1
+    ∃ Q,Raw.case (P++[stub j])=.M ∧
+      M (P++[stub j])=some Q ∧ P++[nodeRow 4 j]<+:Q := by
+  let P := stem4++T
+  let j := P.length+1
+  have ge : 5≤j := by simp [j,P,stem4,stem3,base]
+  have cp := bridge_copy_at v
+  have dc : P.drop 3=[pt 3 4]++T := by
+    simp only [P,stem4,List.append_assoc]
+    change (stem3++([pt 3 4]++T)).drop stem3.length=_
     exact List.drop_left
   have fx : tr (bridgeMap j) [pt 3 4]=[pt 4 j] := by
     simp [tr,pt,mapRow,bridgeMap]
     omega
-  have keep : part n 4<+:P++tr (bridgeMap j) (P.drop 3) := by
-    rw [dc,tr_add,tr_add,fx]
-    change P++[pt 4 j]<+:P++([pt 4 j]++tr (bridgeMap j) [stub 5]++tr (bridgeMap j) (pairs 6 n))
-    simpa only [List.append_assoc] using
-      (List.prefix_append (P++[pt 4 j]) (tr (bridgeMap j) [stub 5]++tr (bridgeMap j) (pairs 6 n)))
-  obtain ⟨Q,m,q⟩ := stable_of_copy_prefix cp keep (part_stable n 4 (by decide))
+  have keep : P++[nodeRow 4 j]<+:P++tr (bridgeMap j) (P.drop 3) := by
+    rw [dc,tr_add,fx]
+    change P++[pt 4 j]<+:P++([pt 4 j]++tr (bridgeMap j) T)
+    rw [←List.append_assoc]
+    exact List.prefix_append ..
+  have stable : Stable (P++[nodeRow 4 j]) :=
+    stable_append_unsuitable s (by simp [nodeRow,suitable])
+  obtain ⟨Q,m,q⟩ := stable_of_copy_prefix cp keep stable
   have kind : Raw.case (P++[stub j])=.M := by
     rw [Raw.case,if_neg (by simp only [List.length_append,List.length_singleton];have e : P.length+1=j := rfl;omega),
       cp,if_neg (by simp)]
@@ -199,6 +204,14 @@ private theorem bridge_move (n : ℕ) :
     rw [kind_concat (by have e : P.length+1=j := rfl;omega)]
     simp
   exact ⟨Q,kind,m,q⟩
+
+private theorem bridge_move (n : ℕ) :
+    ∃ Q,Raw.case (compact n++[stub (atCut n)])=.M ∧
+      M (compact n++[stub (atCut n)])=some Q ∧ part n 4<+:Q := by
+  have e : compact n=stem4++([stub 5]++pairs 6 n) := by rw [compact_seam,List.append_assoc]
+  have f := bridge_move_at (T:=[stub 5]++pairs 6 n) (e ▸ compact_valid n) (e ▸ compact_stable n)
+  dsimp only at f
+  simpa only [part,atCut,←e] using f
 
 private theorem second_open_prefix (n : ℕ) :
     ∃ Q,E (part n 4) 1=some Q ∧ part n 3<+:Q := by
@@ -227,7 +240,7 @@ private theorem part3_rank (n : ℕ) :
   exact omega_pointer_rank pos (e.symm ▸ compact_valid _) (e.symm ▸ compact_stable _)
     (BOErasedGain.transplanted_isolated _) (e.symm ▸ BOGainLimit.compact_rank n)
 
-private theorem below_ribbon (n : ℕ) : Below (part n 3) (compact (n+1)) := by
+theorem below_fifth (n : ℕ) : Below (part n 5) (compact (n+1)) := by
   let P := compact n
   let j := atCut n
   have lo : ∀ {D : Pat},2≤(P++D).length := by have := (compact_valid n).base_len; simp only [List.length_append,P];omega
@@ -237,6 +250,13 @@ private theorem below_ribbon (n : ℕ) : Below (part n 3) (compact (n+1)) := by
       (lo (D:=[rooted j])) rootKeep
   have one : Below (part n 5) (rootPart n) :=
     below_M (root_move n).1 (root_move n).2
+  intro α hr
+  exact (Below.comp one root) hr
+
+theorem below_fourth (n : ℕ) : Below (part n 4) (compact (n+1)) := by
+  let P := compact n
+  let j := atCut n
+  have lo : ∀ {D : Pat},2≤(P++D).length := by have := (compact_valid n).base_len; simp only [List.length_append,P];omega
   obtain ⟨Q,e,pre⟩ := first_open_prefix n
   have two : Below (P++[stub j]) (part n 5) := Below.comp
     (below_prefix (stable_append_unsuitable (compact_stable n) (by change suitable [3,4,j,j+1]=false;simp [suitable])) lo pre)
@@ -244,12 +264,20 @@ private theorem below_ribbon (n : ℕ) : Below (part n 3) (compact (n+1)) := by
   obtain ⟨S,c,m,keep⟩ := bridge_move n
   have three : Below (part n 4) (P++[stub j]) := Below.comp
     (below_prefix (part_stable n 4 (by decide)) lo keep) (below_M c m)
-  obtain ⟨T,f,keep'⟩ := second_open_prefix n
+  intro α hr
+  exact (Below.comp three (Below.comp two (below_fifth n))) hr
+
+private theorem below_ribbon (n : ℕ) : Below (part n 3) (compact (n+1)) := by
+  obtain ⟨T,f,keep⟩ := second_open_prefix n
+  have lo : 2≤(part n 3).length := by
+    have v := (compact_valid n).base_len
+    simp only [part,List.length_append,List.length_singleton]
+    omega
   have four : Below (part n 3) (part n 4) := Below.comp
-    (below_prefix (part_stable n 3 (by decide)) lo keep')
+    (below_prefix (part_stable n 3 (by decide)) lo keep)
     (below_E 0 (part_case n (by decide : 0<4)) f)
   intro α hr
-  exact (Below.comp four (Below.comp three (Below.comp two (Below.comp one root)))) hr
+  exact (Below.comp four (below_fourth n)) hr
 
 theorem gain_mul_omega_le_next (n : ℕ) :
     BOCutSeries.gain (n+1)*ω ≤ BOCutSeries.gain (n+2) := by
