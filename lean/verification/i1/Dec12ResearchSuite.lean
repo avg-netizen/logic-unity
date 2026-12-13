@@ -276,3 +276,24 @@ import LogicUnity.Lanes.AstraA8.InheritedPiece
 import LogicUnity.Lanes.AstraA8.ReentryObstruction
 import LogicUnity.Lanes.AstraA8.TreeReentry
 import LogicUnity.CrossRepo.RawRelativeClosure
+
+/- Centralized A7/A8 coverage. -/
+import LogicUnity.Lanes.AstraA7.ActivationCofinal
+import LogicUnity.Lanes.AstraA7.ActivationCopy
+import LogicUnity.Lanes.AstraA7.ActivationCut
+import LogicUnity.Lanes.AstraA7.ActivationNarrow
+import LogicUnity.Lanes.AstraA7.ActivationOrder
+import LogicUnity.Lanes.AstraA7.ActivationRestore
+import LogicUnity.Lanes.AstraA7.ActivationReturn
+import LogicUnity.Lanes.AstraA7.ActivationRow
+import LogicUnity.Lanes.AstraA7.ActivationStep
+import LogicUnity.Lanes.AstraA7.ActivationWord
+import LogicUnity.Lanes.AstraA7.TwinCut
+import LogicUnity.Lanes.AstraA8.ContextCut
+import LogicUnity.Lanes.AstraA8.CutAlternatives
+import LogicUnity.Lanes.AstraA8.CutIteration
+import LogicUnity.Lanes.AstraA8.GrowingCuts
+import LogicUnity.Lanes.AstraA8.HistoryStock
+import LogicUnity.Lanes.AstraA8.InnerLight
+import LogicUnity.Lanes.AstraA8.LowReturn
+import LogicUnity.Lanes.AstraA8.SupplierCut
