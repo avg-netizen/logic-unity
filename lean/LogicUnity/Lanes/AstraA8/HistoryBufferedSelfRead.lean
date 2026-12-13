@@ -10,7 +10,7 @@ open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawMacroLeaves RawAffi
 open RawCallOrder RawTransientClosure LogicUnity.Lanes.AstraA8.Wide
 variable {Γ Δ Extra : List ℕ} {W I X : Pat} {q : R} {f : ℕ→ℕ}
 
-private theorem padded_append_roots
+theorem padded_append_roots
     (v : Valid W) (root : ∀ t∈I, ∃ a b,t=([0,1,2,a,b],2)) :
     RootPadding (insertShift W (W++I)) (W++X) ((W++I)++X.map (mapRow (insertShift W (W++I)))) := by
   intro j hj no

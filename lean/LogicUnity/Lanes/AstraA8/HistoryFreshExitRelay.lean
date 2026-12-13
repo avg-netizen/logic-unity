@@ -12,7 +12,7 @@ variable {Γ : List ℕ} {W : Pat} {q : R}
 
 def secondInput (q : R) : ℕ := q.1.getD 1 0
 
-private theorem step_two_exact {n : ℕ} (row : RowAt n q) (width : q.1.length=6) (step : q.2=2) :
+theorem step_two_exact {n : ℕ} (row : RowAt n q) (width : q.1.length=6) (step : q.2=2) :
     arity q=2 ∧ act q (hd q)=cutLo q ∧
       act q (secondInput q)=History.receiving q ∧
       hd q<secondInput q ∧ secondInput q<cutLo q := by
@@ -34,7 +34,7 @@ private theorem step_two_exact {n : ℕ} (row : RowAt n q) (width : q.1.length=6
     simpa only [step,secondInput,History.receiving,Nat.reduceAdd] using b
   exact ⟨two,act_eq row aa,act_eq row bb,left,(named row jb).2.1⟩
 
-private theorem step_two_inputs_all {n x : ℕ} (row : RowAt n q)
+theorem step_two_inputs_all {n x : ℕ} (row : RowAt n q)
     (width : q.1.length=6) (step : q.2=2) (lo : hd q≤x) (hi : x<cutLo q)
     (dom : Dom q x) : x=hd q ∨ x=secondInput q := by
   obtain ⟨y,e⟩ := dom hi

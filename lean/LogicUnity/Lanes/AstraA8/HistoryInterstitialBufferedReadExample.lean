@@ -36,7 +36,7 @@ private theorem interior_donor : Unbounded.Real [9,8,7,6,5,4,3] interiorOld := b
   exact Worlds.Real.extend Unbounded.policy u10
     (Unbounded.simple_row (Or.inl (by decide)) (by unfold Clear;decide)) v11
 
-private theorem interior_receiving : Unbounded.Real [12,11,10,9,8,5] interiorContext := by
+theorem interior_receiving : Unbounded.Real [12,11,10,9,8,5] interiorContext := by
   have b : Unbounded.Tape base := ⟨valid_iff_syntax.mpr (by decide),by decide⟩
   have root : Unbounded.Real [] base :=
     ⟨by decide,(ranked_iff_acc b.1).mp ⟨_,.zero (by decide)⟩⟩
