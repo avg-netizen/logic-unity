@@ -2844,3 +2844,10 @@ pair count uniformly over environments of saved receivers. Integrator
 check: from-source `lake build` of the sixteen modules and an
 independent statement pin with axiom print. Filed without an inventory
 sync (wide lane run 11 in progress).
+
+## 2026-12-13 · Third Gemini memo reviewed (A-R800 addendum); RawCaseFaithful
+
+Referee memo on A-R800: correction adopted (Qi's printed theorem is for
+p_init under I2, not I3); its faithfulness audit spot-checked; its one
+nuance proved in Lean (`CrossRepo/RawCaseFaithful.lean`:
+`copyable_of_kind`, `del_only_transient`, `case_eq_kind`). Memo archived.
