@@ -2824,3 +2824,8 @@ written at the repository root.
 20 modules, 86 theorems, filed from the report; inventory synchronised
 for A7 run 10 and A8 run 10. Eleventh runs started for completion and
 wide lanes.
+
+## 2026-12-13 · Floor lane run 2 filed (A-R799)
+
+14 modules, 66 named theorems; `bo_iff_repetition`. Filed from the
+report. Third run started.

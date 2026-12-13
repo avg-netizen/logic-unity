@@ -402,3 +402,4 @@ import LogicUnity.Lanes.AstraA8.PointerBands
 import LogicUnity.Lanes.AstraA8.RemoteCopy
 import LogicUnity.Lanes.AstraA8.ReplicaCrossing
 import LogicUnity.Lanes.AstraA8.SplitExample
+import LogicUnity.Lanes.AstraA9.FixedRoot
