@@ -30,14 +30,14 @@ theorem Ren.unmap_limit (F : Ren H.length K.length L f)
   have w2 := lifted w (by rw [es];simp) 2 (by decide) ew
   exact ⟨x,y,z,by rw [es,u0,v1,w2,step],ex,ey,ez⟩
 
-theorem archived_internal_limit (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
+theorem internal_limit_pair (F : Ren H.length K.length L f)
     (v : Valid (H++B++[([0,1,2,p,a,b],3)]))
     (w : Valid (K++B.map (mapRow f)++[([0,1,2,f p,f a,f b],3)]))
     (on : OnRows L B) (inside : H.length<p) :
     ∃ D, rawStep (H++B++[([0,1,2,p,a,b],3)]) n=some (H++D) ∧
       rawStep (K++B.map (mapRow f)++[([0,1,2,f p,f a,f b],3)]) n=
         some (K++D.map (mapRow f)) ∧
-      ArchiveMap (H++D) (K++D.map (mapRow f)) f L ∧ OnRows L D := by
+      OnRows L D := by
   have high : 3≤p := by have := F.baseLen;omega
   have high' := F.big (F.high _ inside) high
   let E := B.take (p-1-H.length)
@@ -64,9 +64,20 @@ theorem archived_internal_limit (F : Ren H.length K.length L f) (old : ArchiveMa
     rcases List.mem_append.mp m with m|m
     · exact on _ (List.mem_of_mem_take m) _ hx
     exact copies _ m _ hx
-  have cv := raw_call_valid v src
-  exact ⟨D,src,dst,old.append F cv keep,keep⟩
+  exact ⟨D,src,dst,keep⟩
 
+theorem archived_internal_limit (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
+    (v : Valid (H++B++[([0,1,2,p,a,b],3)]))
+    (w : Valid (K++B.map (mapRow f)++[([0,1,2,f p,f a,f b],3)]))
+    (on : OnRows L B) (inside : H.length<p) :
+    ∃ D, rawStep (H++B++[([0,1,2,p,a,b],3)]) n=some (H++D) ∧
+      rawStep (K++B.map (mapRow f)++[([0,1,2,f p,f a,f b],3)]) n=
+        some (K++D.map (mapRow f)) ∧
+      ArchiveMap (H++D) (K++D.map (mapRow f)) f L ∧ OnRows L D := by
+  obtain ⟨D,src,dst,keep⟩ := internal_limit_pair F v w on inside (n:=n)
+  exact ⟨D,src,dst,old.append F (raw_call_valid v src) keep,keep⟩
+
+#print axioms internal_limit_pair
 #print axioms Ren.unmap_limit
 #print axioms archived_internal_limit
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse

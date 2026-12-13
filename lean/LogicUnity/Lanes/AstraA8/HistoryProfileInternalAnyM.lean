@@ -1,4 +1,5 @@
 import LogicUnity.Lanes.AstraA8.HistoryProfileInternalLimit
+import LogicUnity.Lanes.AstraA8.HistoryDemandedRoutes
 
 /-! The archived internal M transport uses a positive cut, not a
 high head. Thus base-moving transient callers are included. -/
@@ -84,14 +85,16 @@ theorem kind_map (F : Ren H.length K.length L f) (on : ∀ x∈r.1,L x) :
     kind_concat (show (H++B).length≠1 by omega)]
   simp only [mapRow,List.length_map,test]
 
-theorem archived_internal_M_pos (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
+theorem internal_M_by_routes (F : Ren H.length K.length L f)
     (v : Valid (H++B++[r])) (w : Valid (K++B.map (mapRow f)++[mapRow f r]))
     (left : Stable H) (right : Stable K) (on : OnRows L (B++[r]))
     (inner : H.length<cutLo r)
-    (fit : Fits (mapRow f r) (spanRows (K++B.map (mapRow f)) (mapRow f r))) :
+    (fit : Fits (mapRow f r) (spanRows (K++B.map (mapRow f)) (mapRow f r)))
+    (tested : ∀ U, copied (H++B++[r])=some (H++U) → Valid (H++U) →
+      Valid (K++U.map (mapRow f)) → OnRows L U → DemandedRoutes H K L f U) :
     ∃ D, M (H++B++[r])=some (H++D) ∧
       M (K++B.map (mapRow f)++[mapRow f r])=some (K++D.map (mapRow f)) ∧
-      ArchiveMap (H++D) (K++D.map (mapRow f)) f L ∧ OnRows L D := by
+      OnRows L D := by
   obtain ⟨native,align⟩ := F.mirror v on inner fit
   have hLen : 2≤(H++B).length := by rw [List.length_append];have := F.baseLen;omega
   have kLen : 2≤(K++B.map (mapRow f)).length := by
@@ -124,19 +127,33 @@ theorem archived_internal_M_pos (F : Ren H.length K.length L f) (old : ArchiveMa
         exact List.mem_of_mem_drop (List.mem_of_mem_take mu)
       exact eq.symm ▸ on _ (List.mem_append_left _ mb) _ my
     exact F.high _ (by omega)
-  obtain ⟨eq,arc,body⟩ := archive_completed_append old F (copied_valid v cp) (copied_valid w cq)
-    left right sup
+  obtain ⟨eq,body⟩ := finish_of_demanded_routes F (copied_valid v cp) (copied_valid w cq)
+    left right sup (tested _ cp (copied_valid v cp) (copied_valid w cq) sup)
   let D := (finish (H++V)).drop H.length
   have nat : finish (H++V)=H++D := by
     unfold D
     rw [finish_block (copied_valid v cp) left,List.drop_left]
   have pa := (finish_copy v cp).1
   have pb := (finish_copy w cq).1
-  rw [eq] at pb arc
+  rw [eq] at pb
   rw [nat] at pa
-  rw [nat,List.drop_left] at arc
-  exact ⟨D,pa,pb,arc,body⟩
+  exact ⟨D,pa,pb,body⟩
 
+/-- A full predecessor archive is one sufficient way to pay the
+demanded routes. This wrapper retains the persistent-archive API. -/
+theorem archived_internal_M_pos (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
+    (v : Valid (H++B++[r])) (w : Valid (K++B.map (mapRow f)++[mapRow f r]))
+    (left : Stable H) (right : Stable K) (on : OnRows L (B++[r]))
+    (inner : H.length<cutLo r)
+    (fit : Fits (mapRow f r) (spanRows (K++B.map (mapRow f)) (mapRow f r))) :
+    ∃ D, M (H++B++[r])=some (H++D) ∧
+      M (K++B.map (mapRow f)++[mapRow f r])=some (K++D.map (mapRow f)) ∧
+      ArchiveMap (H++D) (K++D.map (mapRow f)) f L ∧ OnRows L D := by
+  obtain ⟨D,e,g,sup⟩ := internal_M_by_routes F v w left right on inner fit
+    (fun _ _ a b c=>demanded_of_archive F old a b c)
+  exact ⟨D,e,g,old.append F (M_valid v e) sup,sup⟩
+
+#print axioms internal_M_by_routes
 #print axioms copied_of_fits_pos
 #print axioms kind_map
 #print axioms archived_internal_M_pos

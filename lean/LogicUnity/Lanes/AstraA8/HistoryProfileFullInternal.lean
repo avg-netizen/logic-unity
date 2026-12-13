@@ -47,9 +47,24 @@ theorem limit_in_full_region {C : Pat} {t : R} (len : 2≤K.length)
   obtain ⟨p,a,b,rfl⟩ := limit_shape (Z:=K++C) (by rw [List.length_append];omega) cs
   exact ⟨C,_,rfl,step,.inr (.inr ⟨p,a,b,inner,rfl⟩)⟩
 
-theorem full_internal_counterpart (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
+/-- For this target tape, only an internal M continuation checks
+the exact routes in its ordinary copy. Pops and internal E require
+no predecessor certificates. -/
+def LocalRoutes (H K : Pat) (L : ℕ→Prop) (f : ℕ→ℕ) (X : Pat) : Prop :=
+  ∀ B r, X=K++B.map (mapRow f)++[mapRow f r] → Raw.case X=.M →
+    K.length<cutLo (mapRow f r) → OnRows L (B++[r]) → Valid (H++B++[r]) →
+    ∀ U, copied (H++B++[r])=some (H++U) → Valid (H++U) →
+      Valid (K++U.map (mapRow f)) → OnRows L U → DemandedRoutes H K L f U
+
+theorem local_routes_of_archive (F : Ren H.length K.length L f)
+    (old : ArchiveMap H K f L) (X : Pat) : LocalRoutes H K L f X := by
+  intro B r form cs inner on v U cp u v' support
+  exact demanded_of_archive F old u v' support
+
+theorem full_internal_counterpart_by_routes (F : Ren H.length K.length L f)
     (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
     (source : Stable (H++B)) (left : Stable H) (right : Stable K)
+    (checked : LocalRoutes H K L f (K++B.map (mapRow f)))
     (on : OnRows L B) (rank : Ranked (H++B)) (st : FullInternalStep K Y (K++B.map (mapRow f))) :
     ∃ D, Y=K++D.map (mapRow f) ∧
       TransGen (StepR rawStep) (H++D) (H++B) ∧
@@ -97,7 +112,9 @@ theorem full_internal_counterpart (F : Ren H.length K.length L f) (old : Archive
       change K.length<fromEnd (r.1.map f) (r.2+2) at inside
       rw [F.last] at inside
       exact inside.not_ge (F.low support low)
-    obtain ⟨D,run,run',_,cover⟩ := archived_internal_M_pos F old v' w' left right on native fit
+    have guard := checked V r (by simp only [List.map_append,List.map_singleton,List.append_assoc])
+      (by simpa only [List.map_append,List.map_singleton,List.append_assoc] using cs') inside on v'
+    obtain ⟨D,run,run',cover⟩ := internal_M_by_routes F v' w' left right on native fit guard
     have nfit := (F.mirror v' on native fit).1
     have cp := copied_of_fits_pos v' (by have := F.baseLen;omega)
       (by rw [List.length_append];have := F.baseLen;omega) nfit
@@ -127,7 +144,7 @@ theorem full_internal_counterpart (F : Ren H.length K.length L f) (old : Archive
     obtain ⟨j,hj⟩ := step
     have vN : Valid (H++V++[([0,1,2,x,y,z],3)]) := by rwa [←formNative]
     have vT : Valid (K++V.map (mapRow f)++[([0,1,2,f x,f y,f z],3)]) := by rwa [fx,fy,fz,←form]
-    obtain ⟨D,nat,seen,_,cover⟩ := archived_internal_limit F old vN vT
+    obtain ⟨D,nat,seen,cover⟩ := internal_limit_pair F vN vT
       (fun t mt=>on _ (List.mem_append_left _ mt)) l (n:=j)
     rw [fx,fy,fz,←form] at seen
     rw [←formNative] at nat
@@ -139,6 +156,16 @@ theorem full_internal_counterpart (F : Ren H.length K.length L f) (old : Archive
       simpa only [List.append_assoc] using source) go,wY,cover⟩
     rw [←List.append_assoc]
     exact .single go
+
+theorem full_internal_counterpart (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
+    (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
+    (source : Stable (H++B)) (left : Stable H) (right : Stable K)
+    (on : OnRows L B) (rank : Ranked (H++B)) (st : FullInternalStep K Y (K++B.map (mapRow f))) :
+    ∃ D, Y=K++D.map (mapRow f) ∧
+      TransGen (StepR rawStep) (H++D) (H++B) ∧
+      Valid (H++D) ∧ Stable (H++D) ∧ Valid Y ∧ OnRows L D :=
+  full_internal_counterpart_by_routes F v w source left right (local_routes_of_archive F old _)
+    on rank st
 
 /-- Well-foundedness of the whole internal region relative to an
 accessible native donor. This permits any number of transported
@@ -165,6 +192,7 @@ theorem full_internal_accessible (F : Ren H.length K.length L f) (old : ArchiveM
 
 #print axioms limit_shape
 #print axioms limit_in_full_region
+#print axioms full_internal_counterpart_by_routes
 #print axioms full_internal_counterpart
 #print axioms full_internal_accessible
 end LogicUnity.Lanes.AstraA8.Transform.History.Sparse
