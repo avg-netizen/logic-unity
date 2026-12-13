@@ -30,7 +30,7 @@ private theorem parking_ren :
   unfold parkingMap
   split_ifs <;> omega
 
-private theorem park_donor : Unbounded.Real [5,4,3] parkedTape := by
+theorem park_donor : Unbounded.Real [5,4,3] parkedTape := by
   have v6 : Unbounded.Tape parked₆ := ⟨valid_iff_syntax.mpr (by decide),by decide⟩
   have v7 : Unbounded.Tape parked₇ := ⟨valid_iff_syntax.mpr (by decide),by decide⟩
   have v8 : Unbounded.Tape parkedTape := ⟨valid_iff_syntax.mpr (by decide),by decide⟩
