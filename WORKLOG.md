@@ -2750,3 +2750,10 @@ I1-completion run 8: 13 modules, 128 theorems; `two_frontier`,
 `terminal_ranked`. I1-wide run 8: 9 modules, 59 theorems;
 `separated_iff`, `Disagreement.different`. Filed from reports; sync
 only, gate not run.
+
+## 2026-12-13 · Row types below Floor.F and p_BO (A-R790, bounded)
+
+`i1_row_types.py`, `i1_deep_path.py`: no eight-entry row among 126,000
+prefixes below `Floor.F` or p_BO; the two-pair pattern meets eight- and
+nine-entry rows within nine steps. The seven-entry cap occurs below
+`Floor.F`. Bounded exploration only.

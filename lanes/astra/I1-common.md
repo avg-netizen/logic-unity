@@ -117,6 +117,13 @@ closure over ranked prefixes inside `Under P`.
 `¬ Affine X` (`RawAffineTransient.Affine`): transient rows that copy an
 interval without redirecting a reference need no argument.
 
+Bounded map (A-R790, last section; not Lean): among 126,000 prefixes of
+raw descendants of `Floor.F`, and the same for p_BO, no row has more than
+seven entries and all but a handful of transient rows move one name; the
+seven-entry cap occurs and moves two. Eight- and nine-entry rows appear
+only below the two-pair pattern. `ranked_of_under` applied to `Floor.F`
+may therefore have a smaller frontier than the two-pair route.
+
 ## Working rules
 
 - Coordinate edits within the lane directories assigned in the current
