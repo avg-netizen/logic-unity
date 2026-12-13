@@ -1,0 +1,10 @@
+Read `lanes/claudep/RULES.md` first and follow it.
+
+# Task: Theorem N from a cycle of pumped pairs; dimension-4 search (Track C)
+
+You are in `projects/logic-unity`. Read `lanes/claudep/U3-theoremN/REPORT.md` (whole) and the statements in `lean/LogicUnity/Lanes/FableC1/TheoremN.lean`. That session proved `theoremN_of_pumpCert` (one pumped pair `p uⁿ q →⁺ p u^(n+c) q` using all eleven rules gives Theorem N in dimension d) and found no dimension-4 certificate of that shape among 77.6 million candidates.
+
+1. Generalize the reduction to a cycle of pumped pairs: words `s₀,…,s_{k−1}` of the form `pᵢ uᵢ^{nᵢ} qᵢ`, with derivations `sᵢ →⁺ pᵢ₊₁ uᵢ₊₁^{nᵢ₊₁+cᵢ₊₁} qᵢ₊₁` (indices mod k), `nᵢ ≥ d−1`, `1,…,d−1 ∣ cᵢ`, the derivations together using all eleven rules. `pump_corner` gives each edge's inequality; the cycle composes them. State it so that `theoremN_of_pumpCert` is the case k = 1, and prove it. New file `lean/LogicUnity/Lanes/FableC1/TheoremNCycle.lean`; do not edit `TheoremN.lean`. Check first on paper that the cycle really yields the contradiction (weak orientation along every edge, one strict step somewhere, pumping inequality closing each edge); if the argument needs an extra hypothesis, state it and say why.
+2. Search for a dimension-4 cycle (`nᵢ ≥ 3`, `6 ∣ cᵢ`). Reuse `lanes/claudep/U3-theoremN/pump4_search.py` and its trajectory test and value filter; C-R07 §3 (`tracks/C-collatz/notes/`) describes the 50,512 cross-orbit edges found earlier with no cycle. Budget: twenty minutes of compute in total. A found cycle must be replayed in Lean through the theorem of step 1 to count; a failed search is a bounded negative with the candidate count.
+
+Stop rule: stop after the twenty-minute search, or after step 1 if step 1 does not compile within the session. Write `lanes/claudep/U4-cycles/REPORT.md`: exact statements, build command and axioms, search family and counts, register text for LU-C-T7, single next step. Write only in `lanes/claudep/U4-cycles/` and the one new Lean file. Do not store search output larger than 1 MB.
