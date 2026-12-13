@@ -2670,3 +2670,15 @@ Fetched and switched to `work/i1-recovery-20261212` (three commits past
 `main`). Seventh Astra runs and a third round of three claudep sessions
 started. Main thread: `RawRelativeClosure.lean`, compiled once, standard
 axioms: `relative_ranked`, `ranked_of_under`, `frontier_under`.
+
+## 2026-12-13 · claudep session L3-iii25 (Fable 5.2 high, API credits)
+
+One fresh session, 42 turns, $1.99, no fallback. Lineages
+`lean/Proofs/Dec12/DJSupplierDec6.lean`: seven premise-free
+restatements of the remaining Dec 6 theorems, built by the session.
+It found that six of them, and `q10_counterexample_of_source` filed
+yesterday, inherit `native_decide` facts from the Dec 6 certificates;
+the Lineages note now says so. It also found the Dec 6 restatements
+mostly superseded by Dec 7/8 proofs that never used the supplier.
+Lineages `lean/README.md` has no module register, so nothing was
+added there. Committed and pushed on the Lineages transfer branch.
