@@ -15,12 +15,15 @@ def DemandedRoutes (H K : Pat) (L : ℕ→Prop) (f : ℕ→ℕ) (B : Pat) : Prop
     (∀ x∈names (H++B) r,L x) ∧
     names (K++B.map (mapRow f)) (mapRow f r)=(names (H++B) r).map f
 
-theorem finish_of_demanded_routes (F : Ren H.length K.length L f)
+/-- Transport the previously paid sweep in front of a
+new tail whose names are already supported. The tail can be
+a strict fragment of the next completion packet. -/
+theorem map_demanded_sweep_tail {D : Pat} (F : Ren H.length K.length L f)
     (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
-    (left : Stable H) (right : Stable K)
-    (on : OnRows L B) (demand : DemandedRoutes H K L f B) :
-    finish (K++B.map (mapRow f))=K++((finish (H++B)).drop H.length).map (mapRow f) ∧
-    OnRows L ((finish (H++B)).drop H.length) := by
+    (on : OnRows L B) (demand : DemandedRoutes H K L f B) (tail : OnRows L D) :
+    (sweep (H++B) (H.length+1) B D).map (mapRow f)=
+      sweep (K++B.map (mapRow f)) (K.length+1) (B.map (mapRow f)) (D.map (mapRow f)) ∧
+    OnRows L (sweep (H++B) (H.length+1) B D) := by
   let g := clip L (H.length+1) f
   have same : B.map (mapRow g)=B.map (mapRow f) := clip_map on
   have validG : Valid (K++B.map (mapRow g)) := same.symm ▸ w
@@ -39,19 +42,30 @@ theorem finish_of_demanded_routes (F : Ren H.length K.length L f)
     apply (names_iff validG bounds.1 (by omega)).mp
     rw [same,rmap,(demand r mr awake).2]
     exact List.map_congr_left (fun x m=>(clip_eq ((demand r mr awake).1 x m)).symm)
-  have fg := Ren.clip F
+  have fg := clip_placement F
   have a : g (H.length+1)=K.length+1 := by
     change clip L (H.length+1) f (H.length+1)=K.length+1
-    rw [fg.shift _ (by omega)]
+    rw [(Ren.clip F).shift _ (by omega)]
     have := F.le
     omega
-  have scan := transport v validG left right (clip_placement F) a routes
-  have marked : OnRows L ((finish (H++B)).drop H.length) := by
-    rw [finish_block v left,List.drop_left]
-    exact sweep_support on (by simp [OnRows]) (fun r m h=>(demand r m h).1)
+  have marked : OnRows L (sweep (H++B) (H.length+1) B D) := by
+    exact sweep_support on tail (fun r m h=>(demand r m h).1)
       (fun x hx=>F.high _ (by omega))
-  rw [same,show g=clip L (H.length+1) f from rfl,clip_map marked] at scan
+  have scan := map_sweep (D:=D) validG (List.subset_append_right ..) fg routes
+  rw [a,same,show g=clip L (H.length+1) f from rfl,clip_map marked,clip_map tail] at scan
   exact ⟨scan,marked⟩
+
+theorem finish_of_demanded_routes (F : Ren H.length K.length L f)
+    (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f)))
+    (left : Stable H) (right : Stable K)
+    (on : OnRows L B) (demand : DemandedRoutes H K L f B) :
+    finish (K++B.map (mapRow f))=K++((finish (H++B)).drop H.length).map (mapRow f) ∧
+    OnRows L ((finish (H++B)).drop H.length) := by
+  obtain ⟨scan,onOut⟩ := map_demanded_sweep_tail (D:=[]) F v w on demand
+    (by simp [OnRows])
+  rw [List.map_nil] at scan
+  rw [finish_block w right,finish_block v left,List.drop_left]
+  exact ⟨congrArg (K++·) scan.symm,onOut⟩
 
 theorem demanded_of_archive (F : Ren H.length K.length L f) (old : ArchiveMap H K f L)
     (v : Valid (H++B)) (w : Valid (K++B.map (mapRow f))) (on : OnRows L B) :
