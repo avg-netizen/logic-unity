@@ -2795,3 +2795,11 @@ I1-completion run 9: 23 modules, 118 theorems; two-name copies
 eliminated, `two_remainder`, `floor_suffix`. I1-wide run 9: 12 modules,
 78 theorems; `Stationary.paid`. Filed from reports; inventory
 synchronised (170 modules).
+
+## 2026-12-13 · Centralized sweep of lane runs 7–9
+
+`lake build` of all 170 A7/A8 modules in the main project, then the
+exhaustive axiom audit (6,995 declarations, standard axioms only) and
+the cumulative suite, all exit 0 at `881a38b`. Not a
+`check_i1_lanes.py` receipt (the verification project is not populated
+here). Results under `lean/verification/results/i1-lanes-runs7-9.*`.

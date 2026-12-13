@@ -1,0 +1,31 @@
+2026-12-13T08:46:52Z
+881a38bc9c95c5c7981650a38c673a295c01dd28
+ Quot.sound]
+info: LogicUnity/Lanes/AstraA7/TwoTests.lean:100:0: 'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.restart_requests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3775/3776] Built LogicUnity.Lanes.AstraA7.TwoActual (2.5s)
+info: LogicUnity/Lanes/AstraA7/TwoActual.lean:106:0: 'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Assignment.forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/Lanes/AstraA7/TwoActual.lean:107:0: 'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Need.actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3776/3776] Built LogicUnity.Lanes.AstraA7.TwoSuffix (2.0s)
+info: LogicUnity/Lanes/AstraA7/TwoSuffix.lean:83:0: 'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Need.location' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/Lanes/AstraA7/TwoSuffix.lean:84:0: 'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.suffix_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/Lanes/AstraA7/TwoSuffix.lean:85:0: 'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.bo_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/Lanes/AstraA7/TwoSuffix.lean:86:0: 'LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.floor_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3776 jobs).
+BUILD_EXIT 0
+AUDIT_EXIT 0
+SUITE_EXIT 0
+2026-12-13T08:49:08Z
