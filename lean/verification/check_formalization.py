@@ -101,17 +101,45 @@ def without_comments_and_strings(source: str) -> str:
 
 
 def lean_imports(source: str) -> list[str]:
-    """Read imports, including multiple import commands on one physical line."""
-    imports = []
-    for line in without_comments_and_strings(source).splitlines():
-        match = re.match(r"^\s*(?:(?:public|private)\s+)?import\s+(.+)$", line)
-        if match:
-            for token in match.group(1).split():
-                if token in {"import", "public", "private"}:
-                    continue
-                if not re.fullmatch(r"[\w]+(?:\.[\w]+)*", token):
-                    raise RuntimeError(f"Unsupported import token: {token}")
-                imports.append(token)
+    """Read Lean's module header independently of physical line boundaries.
+
+    Lean 4.32 accepts ``[public] [meta] import [all] Module`` after
+    optional ``module`` and ``prelude`` directives. Each import command
+    names one module. Stop at the first body command, so quotations or
+    strings in declarations cannot invent dependencies. Unsupported import
+    modifiers and module identifiers fail closed instead of being omitted.
+    """
+    tokens = re.findall(r"\S+", without_comments_and_strings(source.lstrip("\ufeff")))
+    index = 0
+    if index < len(tokens) and tokens[index] == "module":
+        index += 1
+    if index < len(tokens) and tokens[index] == "prelude":
+        index += 1
+    imports: list[str] = []
+    modifiers = {"public", "meta", "private", "protected", "unsafe", "noncomputable"}
+    reserved = modifiers | {"module", "prelude", "import", "all"}
+    allowed_modifiers = {(), ("public",), ("meta",), ("public", "meta")}
+    while index < len(tokens):
+        prefix: list[str] = []
+        while index < len(tokens) and tokens[index] in modifiers:
+            prefix.append(tokens[index])
+            index += 1
+        if index >= len(tokens) or tokens[index] != "import":
+            if index < len(tokens) and tokens[index] in {"module", "prelude", "all"}:
+                raise RuntimeError(f"Unexpected Lean header token: {tokens[index]}")
+            break
+        if tuple(prefix) not in allowed_modifiers:
+            raise RuntimeError(f"Unsupported import modifiers: {' '.join(prefix)}")
+        index += 1
+        if index < len(tokens) and tokens[index] == "all":
+            index += 1
+        if index >= len(tokens):
+            raise RuntimeError("Missing module name after import")
+        module = tokens[index]
+        if module in reserved or not re.fullmatch(r"[\w]+(?:\.[\w]+)*", module):
+            raise RuntimeError(f"Unsupported import token: {module}")
+        imports.append(module)
+        index += 1
     return imports
 
 

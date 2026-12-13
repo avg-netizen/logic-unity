@@ -1,0 +1,28 @@
+test_bad_token_is_rejected (test_i1_imports.Imports.test_bad_token_is_rejected) ... ok
+test_body_boundary (test_i1_imports.Imports.test_body_boundary) ... ok
+test_comment_is_a_token_separator (test_i1_imports.Imports.test_comment_is_a_token_separator) ... ok
+test_import_all (test_i1_imports.Imports.test_import_all) ... ok
+test_imports_after_body_are_not_header_dependencies (test_i1_imports.Imports.test_imports_after_body_are_not_header_dependencies) ... ok
+test_meta_import (test_i1_imports.Imports.test_meta_import) ... ok
+test_misplaced_prelude_is_rejected (test_i1_imports.Imports.test_misplaced_prelude_is_rejected) ... ok
+test_missing_module_is_rejected (test_i1_imports.Imports.test_missing_module_is_rejected) ... ok
+test_module_and_prelude_directives (test_i1_imports.Imports.test_module_and_prelude_directives) ... ok
+test_multiline_comment_inside_import (test_i1_imports.Imports.test_multiline_comment_inside_import) ... ok
+test_multiline_import (test_i1_imports.Imports.test_multiline_import) ... ok
+test_nested_comments_do_not_add_dependencies (test_i1_imports.Imports.test_nested_comments_do_not_add_dependencies) ... ok
+test_private_import_is_rejected (test_i1_imports.Imports.test_private_import_is_rejected) ... ok
+test_public_import (test_i1_imports.Imports.test_public_import) ... ok
+test_public_meta_import (test_i1_imports.Imports.test_public_meta_import) ... ok
+test_quoted_module_identifier_is_rejected (test_i1_imports.Imports.test_quoted_module_identifier_is_rejected) ... ok
+test_repeated_command_on_one_line (test_i1_imports.Imports.test_repeated_command_on_one_line) ... ok
+test_reversed_modifiers_are_rejected (test_i1_imports.Imports.test_reversed_modifiers_are_rejected) ... ok
+test_strings_in_body_do_not_add_dependencies (test_i1_imports.Imports.test_strings_in_body_do_not_add_dependencies) ... ok
+test_unsupported_modifiers_are_rejected (test_i1_imports.Imports.test_unsupported_modifiers_are_rejected) ... ok
+test_utf8_bom (test_i1_imports.Imports.test_utf8_bom) ... ok
+test_private_helper_and_proof_definition_are_owned (test_i1_axioms.AxiomOwnership.test_private_helper_and_proof_definition_are_owned) ... ok
+test_private_nonstandard_axiom_is_rejected (test_i1_axioms.AxiomOwnership.test_private_nonstandard_axiom_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 6.223s
+
+OK

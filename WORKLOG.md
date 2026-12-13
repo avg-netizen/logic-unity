@@ -2617,3 +2617,20 @@ multiple import commands on one physical line. Five focused parser
 regressions pass, and the reconstructed original-lane dependency plan
 contains 89 A7/A8 modules and 675 local compilation targets. The centralized
 kernel rebuild and exhaustive lane axiom audit are still in progress.
+
+## 2026-12-13 · I1 original baseline centrally verified · A-R788
+
+All 89 original A7/A8 modules and their 675-module local dependency
+closure compiled. DeepCopy, TreeDepth, Inner, Marked, and Piece passed
+unchanged. The compiled-module audit checked 4,244 owned declarations,
+3,357 theorem declarations, and 546 private helpers, allowing only
+propext, Classical.choice, and Quot.sound. The fixed-input receipt
+records 693 source hashes and complete archived command outputs.
+
+The parser now handles Lean's supported header modifiers and multiline
+forms; 21 parser controls, two real axiom-ownership controls, and 11
+receipt integrity controls pass. The repository Python suite has 93
+passing tests, with one external deprecation warning. The cumulative
+suite explicitly imports all 89 original lane modules. The broader
+suite's fresh elaboration and the reconstructed proofs are a subsequent
+milestone. Details and evidence: [A-R788](tracks/A-reflection-algebra/notes/A-R788.md).

@@ -233,3 +233,54 @@ The table records the A-R47 identities checked in A-R54 through A-R56.
 
 The full `p_BO` and original `p_init` rank problems and the general real
 dimension-four strict-interpretation problem remain open.
+
+
+## I1 A7/A8 centralized verification (recovery, 2026-12-12)
+
+The I1 research gate is separate from the default formalization targets above.
+It checks every current A7/A8 module and the complete dependency closure of
+`i1/Dec12ResearchSuite.lean`. The compiled-module axiom audit includes private
+helpers, generated declarations, and definitions containing proofs. Only
+`propext`, `Classical.choice`, and `Quot.sound` are allowed.
+
+Use the Lean release in `lean-toolchain` and the exact dependency manifest.
+The optional Lineages overlay is needed by this closure. Populate it from a
+checkout containing the exact revision recorded in
+`upstream/lineages-overlay.json`; the preparation command verifies every
+upstream blob and does not modify that checkout.
+
+```sh
+cd lean/verification
+python3 prepare_lineages_overlay.py --checkout /path/to/logic-lineages
+python3 check_i1_lanes.py --cache --jobs 2 --receipt results/i1-lanes-recovery.json
+python3 verify_i1_receipt.py results/i1-lanes-recovery.json
+python3 -m unittest test_i1_imports.py
+python3 -m unittest test_i1_axioms.py
+I1_RECEIPT=results/i1-lanes-recovery.json python3 -m unittest test_i1_receipt.py
+```
+
+`--baseline` selects the original 89 modules recorded in
+`i1/lane-baseline.json`; the default selects the full current inventory and
+freshly elaborates the cumulative suite. `--lanes-only` checks every current
+lane module and its complete closure, without claiming cumulative-suite
+elaboration; it supports publishing a verified proof milestone before the
+broader suite finishes. When deliberately adding a module,
+run `check_i1_lanes.py --sync` to update the suite and the deterministic audit
+imports before verification. For the original-only baseline, pair `--baseline`
+with `--sync`, then with the verification invocation. Ordinary verification
+does not rewrite these inputs.
+
+Each successful receipt records all local input hashes, compiler/dependency
+pins, command exit statuses, and command-log hashes. It is written only after
+the source hashes and lane inventory agree before and after checking, and the
+dependency revisions still match. Complete command outputs are archived in
+`.logs.zip`; the exhaustive axiom transcript is also readable as `.axioms.txt`.
+The integrity checker verifies sources, archive membership, command output
+hashes, and the separate transcript. Check a historical receipt at the commit
+that recorded it; later suite or audit changes intentionally change its inputs.
+The integrity checker supplements the Lean gate and is not a proof checker.
+Its controls use an actual successful receipt and reject altered source
+inventories, counts, hashes, command statuses, and missing build targets.
+
+Python regressions remain `pytest -q tests` from the repository root. Their
+external tools include the CaDiCaL executable, `python-sat`, and `z3-solver`.

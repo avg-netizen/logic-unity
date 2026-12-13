@@ -1,0 +1,16 @@
+test_changed_command_hash_is_rejected (test_i1_receipt.ReceiptIntegrity.test_changed_command_hash_is_rejected) ... ok
+test_changed_source_hash_is_rejected (test_i1_receipt.ReceiptIntegrity.test_changed_source_hash_is_rejected) ... ok
+test_empty_source_inventory_is_rejected (test_i1_receipt.ReceiptIntegrity.test_empty_source_inventory_is_rejected) ... ok
+test_failed_command_is_rejected (test_i1_receipt.ReceiptIntegrity.test_failed_command_is_rejected) ... ok
+test_false_audit_count_is_rejected (test_i1_receipt.ReceiptIntegrity.test_false_audit_count_is_rejected) ... ok
+test_false_closure_size_is_rejected (test_i1_receipt.ReceiptIntegrity.test_false_closure_size_is_rejected) ... ok
+test_missing_audit_command_is_rejected (test_i1_receipt.ReceiptIntegrity.test_missing_audit_command_is_rejected) ... ok
+test_missing_build_target_is_rejected (test_i1_receipt.ReceiptIntegrity.test_missing_build_target_is_rejected) ... ok
+test_missing_lane_is_rejected (test_i1_receipt.ReceiptIntegrity.test_missing_lane_is_rejected) ... ok
+test_missing_source_is_rejected (test_i1_receipt.ReceiptIntegrity.test_missing_source_is_rejected) ... ok
+test_real_receipt_passes (test_i1_receipt.ReceiptIntegrity.test_real_receipt_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 11.255s
+
+OK
