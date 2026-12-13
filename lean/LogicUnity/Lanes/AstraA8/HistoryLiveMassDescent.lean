@@ -112,7 +112,9 @@ theorem a_copied_field_uses_earlier_palette
     exact lo.not_gt (move.lt on (.inr (.inl head)) early)
   exact List.mem_map_of_mem (Worlds.palette_anchor row high aQ (support r rs x mx) highX before)
 
-theorem native_charged_live_mass_for {Accept Receive : Pat→Prop}
+/-- The forward half of live-mass accounting is
+independent of the receiving arity cap. -/
+theorem native_forward_strict_mass_for {Accept Receive : Pat→Prop}
     (u : Worlds.Real Accept Γ W) (row : RowAt (W.length+1) q) (high : 3≤hd q)
     (moving : hd q < cutLo q) (saved : Saved Γ q)
     (move : SparseMove Γ (W.length+1) ((C++[t]).map (mapRow (act q))) g)
@@ -120,44 +122,24 @@ theorem native_charged_live_mass_for {Accept Receive : Pat→Prop}
     (oldSrc : src t < cutLo q) :
     let r := mapRow (g∘act q) t
     let Z := K++C.map (mapRow (g∘act q))
-    Worlds.Real Receive (Γ.map g) Z → Valid (Z++[r]) → 3≤hd r → hd r < src r →
-    ((lowerReceipts (Γ.map g) (hd r)).card < (lowerReceipts Γ (hd q)).card ∨ arity r < arity q) →
-    arity r≤2 →
+    Worlds.Real Receive (Γ.map g) Z → Valid (Z++[r]) → hd r < src r → g (hd q)≤hd r →
     (∀ y∈liveLowerReceipts (Γ.map g) Z r,y∉(liveLowerReceipts Γ W q).image g →
       ∃ z∈C.map (mapRow (g∘act q)),y∈z.1) →
-    LiveMassDescends Γ W q (Γ.map g) Z r := by
-  intro r Z ur vr nextHigh nextMoving charge cap internal
+    liveMass (Γ.map g) Z r < liveMass Γ W q := by
+  intro r Z ur vr nextMoving forward internal
   have s : src q=cutLo q := if_neg (by omega)
   have head := saved _ (head_mem row) high (s.symm ▸ moving.le)
   have cut : cutLo q∈Γ := by
     have h := saved _ (src_mem row) (s.symm ▸ high.trans moving.le) le_rfl
     rwa [s] at h
-  have parent := moving_arity_pos row high (s.symm ▸ moving)
   have order : Carries Γ g := fun _ mx _ my=>move.lt (.inr (.inl mx)) (.inr (.inl my))
   let A := liveLowerReceipts Γ W q
   let D := liveLowerReceipts (Γ.map g) Z r
   have count := liveLower_image_card (W:=W) (q:=q) order
-  by_cases early : hd r < g (hd q)
-  · have grade := live_grade_or_innovation_for u row high moving saved move pin used vr nextHigh charge
-    change LiveInputGrade Γ W q (Γ.map g) Z r ∨
-      (∃ y∈liveLowerReceipts (Γ.map g) Z r,y∉(liveLowerReceipts Γ W q).image g) at grade
-    rcases grade with grade|⟨y,my,absent⟩
-    · rcases grade with lives|⟨lives,arity⟩
-      · have le : liveMass (Γ.map g) Z r≤liveMass Γ W q := by
-          unfold liveMass
-          omega
-        exact .inr ⟨le,lives⟩
-      · left
-        unfold liveMass
-        omega
-    obtain ⟨z,mz,yz⟩ := internal y my absent
-    have high := (ur.receipt_bound (liveLowerReceipts_mem.mp my).1).1
-    have below := (liveLowerReceipts_mem.mp my).2.1.trans early
-    exact (absent (earlier_name_in_copied_tile_for u row moving head cut move used high below mz yz)).elim
   have tag := rowAt_last vr
   have dom : OnRows (Dom q) (C++[t]) := fun r mr x mx=>(used r mr x mx).1
   obtain ⟨i,j,ij,top,hh,actualHead,shared⟩ := sparse_forward_interval_budget row high head move pin dom
-    tag (le_of_not_gt early) nextMoving oldSrc
+    tag forward nextMoving oldSrc
   have tf := tag.step_fits
   change t.2+2≤(t.1.map (g∘act q)).length at tf
   rw [List.length_map] at tf
@@ -183,9 +165,49 @@ theorem native_charged_live_mass_for {Accept Receive : Pat→Prop}
   rw [count] at d
   change D.card≤A.card+(Worlds.earlierHeadPalette q i g).toFinset.card at d
   change arity r+(Worlds.earlierHeadPalette q i g).toFinset.card≤j at shared
-  left
   change D.card+arity r < A.card+arity q
   omega
+
+theorem native_charged_live_mass_for {Accept Receive : Pat→Prop}
+    (u : Worlds.Real Accept Γ W) (row : RowAt (W.length+1) q) (high : 3≤hd q)
+    (moving : hd q < cutLo q) (saved : Saved Γ q)
+    (move : SparseMove Γ (W.length+1) ((C++[t]).map (mapRow (act q))) g)
+    (pin : K.length+1=g (W.length+1)) (used : OnRows (available W q) (C++[t]))
+    (oldSrc : src t < cutLo q) :
+    let r := mapRow (g∘act q) t
+    let Z := K++C.map (mapRow (g∘act q))
+    Worlds.Real Receive (Γ.map g) Z → Valid (Z++[r]) → 3≤hd r → hd r < src r →
+    ((lowerReceipts (Γ.map g) (hd r)).card < (lowerReceipts Γ (hd q)).card ∨ arity r < arity q) →
+    arity r≤2 →
+    (∀ y∈liveLowerReceipts (Γ.map g) Z r,y∉(liveLowerReceipts Γ W q).image g →
+      ∃ z∈C.map (mapRow (g∘act q)),y∈z.1) →
+    LiveMassDescends Γ W q (Γ.map g) Z r := by
+  intro r Z ur vr nextHigh nextMoving charge cap internal
+  have s : src q=cutLo q := if_neg (by omega)
+  have head := saved _ (head_mem row) high (s.symm ▸ moving.le)
+  have cut : cutLo q∈Γ := by
+    have h := saved _ (src_mem row) (s.symm ▸ high.trans moving.le) le_rfl
+    rwa [s] at h
+  have parent := moving_arity_pos row high (s.symm ▸ moving)
+  by_cases early : hd r < g (hd q)
+  · have grade := live_grade_or_innovation_for u row high moving saved move pin used vr nextHigh charge
+    change LiveInputGrade Γ W q (Γ.map g) Z r ∨
+      (∃ y∈liveLowerReceipts (Γ.map g) Z r,y∉(liveLowerReceipts Γ W q).image g) at grade
+    rcases grade with grade|⟨y,my,absent⟩
+    · rcases grade with lives|⟨lives,arity⟩
+      · have le : liveMass (Γ.map g) Z r≤liveMass Γ W q := by
+          unfold liveMass
+          omega
+        exact .inr ⟨le,lives⟩
+      · left
+        unfold liveMass
+        omega
+    obtain ⟨z,mz,yz⟩ := internal y my absent
+    have high := (ur.receipt_bound (liveLowerReceipts_mem.mp my).1).1
+    have below := (liveLowerReceipts_mem.mp my).2.1.trans early
+    exact (absent (earlier_name_in_copied_tile_for u row moving head cut move used high below mz yz)).elim
+  exact .inl (native_forward_strict_mass_for u row high moving saved move pin used oldSrc
+    ur vr nextMoving (le_of_not_gt early) internal)
 
 theorem native_charged_live_mass
     (u : Real Γ W) (row : RowAt (W.length+1) q) (high : 3≤hd q)
