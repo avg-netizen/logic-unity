@@ -65,19 +65,38 @@ def ChargedWideExit (Γ : List ℕ) (W : Pat) (q : R) : Prop :=
     Obstruction (Γ.map g) Y T ∧ Horizon (Γ.map g) T ∧
     ((lowerReceipts (Γ.map g) (hd T)).card < (lowerReceipts Γ (hd q)).card ∨ arity T < arity q)
 
+def NativeChargedWideExit (Γ : List ℕ) (W : Pat) (q : R) : Prop :=
+  ∃ (g : ℕ→ℕ) (K C : Pat) (t : R),
+    let T := mapRow (g∘act q) t
+    let Y := K++C.map (mapRow (g∘act q))
+    SparseMove Γ (W.length+1) ((C++[t]).map (mapRow (act q))) g ∧
+    K.length+1=g (W.length+1) ∧
+    TransGen (StepR rawStep) (W.take (cutLo q-1)++C)
+      (W.take (cutLo q-1)++spanRows W q) ∧
+    ActualDonorOrigin W q (src t) (hd t) (stamp t) ∧
+    OnRows (available W q) (C++[t]) ∧
+    Obstruction (Γ.map g) Y T ∧ Horizon (Γ.map g) T ∧
+    ((lowerReceipts (Γ.map g) (hd T)).card < (lowerReceipts Γ (hd q)).card ∨ arity T < arity q) ∧
+    src t < cutLo q
+
+theorem NativeChargedWideExit.to_charged (h : NativeChargedWideExit Γ W q) :
+    ChargedWideExit Γ W q := by
+  obtain ⟨g,K,C,t,m,p,d,o,u,b,hz,c,_⟩ := h
+  exact ⟨g,K,C,t,m,p,d,o,u,b,hz,c⟩
+
 /-- If all old source images of a moving arbitrary-
 width read are paid, the parent ranks and supplies
 a reusable block unless an actual semantic exit pays
 one of the two invariant charges. -/
-theorem wide_paid_rank_or_charged_exit
+theorem wide_paid_rank_or_native_charged_exit
     (u : Real Γ W) (w : Tape W) (tape : Tape (W++[q]))
     (big : 3≤hd q) (fit : Fits q (spanRows W q))
     (strict : hd q < cutLo q) (saved : Saved Γ q) (horizon : Horizon Γ q)
     (paid : ∀ t∈spanRows W q,src t < cutLo q → act q (src t)≤2 ∨ act q (src t)∈Γ) :
     let Y := W++(spanRows W q).map (mapRow (act q))
-    (Ranked (W++[q]) ∧ Real Γ Y) ∨ ChargedWideExit Γ W q := by
+    (Ranked (W++[q]) ∧ Real Γ Y) ∨ NativeChargedWideExit Γ W q := by
   intro Y
-  by_cases debt : ChargedWideExit Γ W q
+  by_cases debt : NativeChargedWideExit Γ W q
   · exact .inr debt
   left
   have row := rowAt_last tape.1
@@ -138,7 +157,8 @@ theorem wide_paid_rank_or_charged_exit
         have cut := lowerReceipts_strict hMem older
         rwa [lowerReceipts_card_map order hc] at cut
       exact .inr less
-    exact debt ⟨g,K,C,t,move,len,path,orig.2,on,⟨ctx,keep,bad⟩,hz,cost⟩
+    exact debt ⟨g,K,C,t,move,len,path,orig.2,on,⟨ctx,keep,bad⟩,hz,cost,
+      by rw [hlen] at ext;omega⟩
   have pre : H++D<+:W := by
     unfold H D spanRows
     rw [←List.take_add]
@@ -156,6 +176,16 @@ theorem wide_paid_rank_or_charged_exit
   rintro Z ⟨i,e⟩
   rw [step_M (high_case tape.1 big fit) run e]
   exact rank.base.2
+
+theorem wide_paid_rank_or_charged_exit
+    (u : Real Γ W) (w : Tape W) (tape : Tape (W++[q]))
+    (big : 3≤hd q) (fit : Fits q (spanRows W q))
+    (strict : hd q < cutLo q) (saved : Saved Γ q) (horizon : Horizon Γ q)
+    (paid : ∀ t∈spanRows W q,src t < cutLo q → act q (src t)≤2 ∨ act q (src t)∈Γ) :
+    let Y := W++(spanRows W q).map (mapRow (act q))
+    (Ranked (W++[q]) ∧ Real Γ Y) ∨ ChargedWideExit Γ W q :=
+  (wide_paid_rank_or_native_charged_exit u w tape big fit strict saved horizon paid).imp_right
+    NativeChargedWideExit.to_charged
 
 /-- Full payment adds receipts only above the old
 head. Counting earlier saved roles is insensitive to
@@ -175,9 +205,9 @@ theorem lowerReceipts_after_payment {limit : ℕ} (h : Horizon Γ q) (head : hd 
 /-- Full old-frontier payment exposes the same
 charged literal exit, with its sparse donor chart
 still available for further argument. -/
-theorem Obstruction.full_paid_actual_exit (o : Obstruction Γ W q) (h : Horizon Γ q)
+theorem Obstruction.full_paid_native_actual_exit (o : Obstruction Γ W q) (h : Horizon Γ q)
     (w : Tape W) (plan : Worlds.Plan Tape W Γ (Due Γ q W.length)) :
-    ChargedWideExit (Paid Γ q W.length) W q := by
+    NativeChargedWideExit (Paid Γ q W.length) W q := by
   let Δ := Paid Γ q W.length
   obtain ⟨high,moving,_⟩ := o.moving
   have t := o.2.2.tape
@@ -203,9 +233,14 @@ theorem Obstruction.full_paid_actual_exit (o : Obstruction Γ W q) (h : Horizon 
     have band := act_band row dom (by omega)
     have low := (act_ren row high).low dom (by omega : src r≤cutLo q-1)
     exact .inr (paid_past ((act_old row old (strict.le.trans band) (by omega)).2) (by omega) low)
-  have big := wide_paid_rank_or_charged_exit ctx w t high fit strict
+  have big := wide_paid_rank_or_native_charged_exit ctx w t high fit strict
     (fun x m a b=>paid_contains (o.2.1 x m a b)) (paid_horizon h) paid
   exact big.resolve_left (fun h=>o.2.2.fail ((ranked_iff_acc t.1).mp h.1))
+
+theorem Obstruction.full_paid_actual_exit (o : Obstruction Γ W q) (h : Horizon Γ q)
+    (w : Tape W) (plan : Worlds.Plan Tape W Γ (Due Γ q W.length)) :
+    ChargedWideExit (Paid Γ q W.length) W q :=
+  (o.full_paid_native_actual_exit h w plan).to_charged
 
 /-- Charged descent immediately after a genuine plan
 for the whole old caller frontier. It yields the next

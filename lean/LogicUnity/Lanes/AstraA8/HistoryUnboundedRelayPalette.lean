@@ -19,7 +19,8 @@ private theorem named_index_dom (rq : RowAt n q) (h : i<arity q) :
     Dom q (q.1.getD i 0) :=
   fun _=>⟨_,(named rq h).2.2.2.2.2.2⟩
 
-private theorem palette_anchor {x : ℕ} (row : RowAt n q)
+/-- A supported named source below a named image belongs to the earlier input palette. -/
+theorem palette_anchor {x : ℕ} (row : RowAt n q)
     (h : 3≤hd q) (inc : i<arity q) (dx : Dom q x) (hx : hd q≤x)
     (before : act q x<act q (q.1.getD i 0)) :
     x∈(inputs q).take i := by
