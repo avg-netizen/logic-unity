@@ -2788,3 +2788,10 @@ once, standard axioms. A-R793 records the four row shapes below
 `Floor.F`, where growth happens, and that the shape rule is not
 inductive. Third Astra lane `I1-floor` (AstraA9) started on the grammar
 invariant. Shared lane rules revised per the steering update.
+
+## 2026-12-13 · Ninth Astra runs filed (A-R794)
+
+I1-completion run 9: 23 modules, 118 theorems; two-name copies
+eliminated, `two_remainder`, `floor_suffix`. I1-wide run 9: 12 modules,
+78 theorems; `Stationary.paid`. Filed from reports; inventory
+synchronised (170 modules).
