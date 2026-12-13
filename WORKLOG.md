@@ -2727,3 +2727,9 @@ Eighth briefs hand both lanes `ranked_of_under`.
 `moving_frontier_under`; compiled once in the main thread, standard
 axioms. Per the user, no further work on the openai/math catalogue
 unless a result bears on Unity.
+
+## 2026-12-13 · Map of transient rows below p_BO (A-R790, bounded)
+
+`i1_moving_frontier.py`: below p_BO, the five-row limit and the two-pair
+pattern (to 60 rows) no transient prefix is affine; below p_BO 2,042 of
+2,057 redirect only their own head. Bounded exploration only.
