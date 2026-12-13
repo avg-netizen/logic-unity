@@ -2663,3 +2663,10 @@ and the remaining width-six iteration premises are still open. FourTest /
 HigherTest, unconditional Ranked p_BO, clean width six / LateClosure Six,
 and general_i1 are not claimed. Details, exact scope, reports and receipts:
 [A-R789](tracks/A-reflection-algebra/notes/A-R789.md).
+
+## 2026-12-13 · Recovery branch; relative closure (A-R790)
+
+Fetched and switched to `work/i1-recovery-20261212` (three commits past
+`main`). Seventh Astra runs and a third round of three claudep sessions
+started. Main thread: `RawRelativeClosure.lean`, compiled once, standard
+axioms: `relative_ranked`, `ranked_of_under`, `frontier_under`.

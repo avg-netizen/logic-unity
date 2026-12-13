@@ -103,6 +103,16 @@ distinct difficulties are known, one per lane (see your lane brief).
 - No effort on unrolling finite p_init traces or on climbing ordinal
   sub-bands.
 
+## Update, 2026-12-13: ranked histories may be assumed
+
+`RawRelativeClosure.ranked_of_under` (note A-R790): to rank a valid
+complete pattern P it suffices to rank every transient X in `Under P`
+(descendants of P and their prefixes; same constructors as
+`AstraA8.Below`) under the hypothesis `Ranked X.dropLast`. Every proper
+prefix of such an X is then ranked. Use this instead of proving tests with
+no rank premise on the saved history: the target for p_BO is a one-row
+closure over ranked prefixes inside `Under P`.
+
 ## Working rules
 
 - Coordinate edits within the lane directories assigned in the current
