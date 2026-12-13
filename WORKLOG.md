@@ -2889,3 +2889,10 @@ still builds. The session wrote the Lineages note
 `I1-PBO-RANK-UNITY.md`; the parent updated the I-1 status row (category
 unchanged) and the stale sentences of the reductions note. Lineages
 commit `2d437f12`. Total for thirteen claudep sessions: $68.71.
+
+## 2026-12-13 · Mechanical check of the stable-ordinal conditions (A-R804 addendum 2)
+
+`i1_stable_check.py`: every sampled limit, entry, root, node and
+pair-and-cap step below `Floor.F` derives (4,000 and 131); mutation
+tests fail as they should. Two-pair tape: floor step kinds derive, new
+row forms are outside the table. claudep paused at the user's request.
