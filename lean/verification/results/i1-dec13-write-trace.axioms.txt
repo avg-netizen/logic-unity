@@ -1,0 +1,96 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_trace {C B D : LogicUnity.TrackA.Raw.Pat}
+  {t : LogicUnity.Lanes.AstraA8.R} {i n : ℕ} (start : n < i)
+  (loc : ∀ (j : ℕ) (hj : j < List.length B), LogicUnity.CrossRepo.RawBLPWellFormed.RowAt (i + j) B[j])
+  (m : t ∈ LogicUnity.Lanes.AstraA8.Wide.sweep C i B D) : RowOrigin C B n i t ∨ ∃ z ∈ D, Realizes n t z
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [q]))
+  (st : LogicUnity.Lanes.AstraA2.Stable W) (rank : LogicUnity.CrossRepo.RawMacroLeaves.Ranked W)
+  (hi : 3 ≤ LogicUnity.Lanes.AstraA8.hd q)
+  (fit : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+  (cs : LogicUnity.TrackA.Raw.case (W ++ [q]) = LogicUnity.TrackA.Raw.Case.M)
+  (bad : ¬LogicUnity.CrossRepo.RawMacroLeaves.Ranked (W ++ [q])) :
+  ∃ D t E,
+    LogicUnity.TrackA.Raw.M (W ++ [q]) = some (W ++ D ++ [t] ++ E) ∧
+      LogicUnity.Lanes.AstraA8.A (W ++ D) ∧
+        ¬LogicUnity.Lanes.AstraA8.A (W ++ D ++ [t]) ∧
+          ((∃ r ∈ LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q,
+              Realizes (List.length W) t (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q) r)) ∨
+            LogicUnity.CrossRepo.RawBLPWellFormed.cutLo t ≤ List.length W ∧
+              LogicUnity.CrossRepo.RawBLPWellFormed.cutHi t ≤ List.length W ∧
+                (LogicUnity.TrackA.Raw.case (W ++ D ++ [t]) = LogicUnity.TrackA.Raw.Case.limit →
+                  LogicUnity.Lanes.AstraA8.src t ≤ List.length W))
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_literal_failed_return {W : LogicUnity.TrackA.Raw.Pat}
+  {q : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [q]))
+  (st : LogicUnity.Lanes.AstraA2.Stable W) (rank : LogicUnity.CrossRepo.RawMacroLeaves.Ranked W)
+  (hi : 3 ≤ LogicUnity.Lanes.AstraA8.hd q)
+  (fit : LogicUnity.Lanes.AstraA8.Fits q (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q))
+  (cs : LogicUnity.TrackA.Raw.case (W ++ [q]) = LogicUnity.TrackA.Raw.Case.M)
+  (bad : ¬LogicUnity.CrossRepo.RawMacroLeaves.Ranked (W ++ [q])) :
+  ∃ D t E Y,
+    LogicUnity.TrackA.Raw.M (W ++ [q]) = some (W ++ D ++ [t] ++ E) ∧
+      LogicUnity.Lanes.AstraA8.A (W ++ D) ∧
+        LogicUnity.CrossRepo.RawCallOrder.StepR LogicUnity.CrossRepo.RawCallOrder.rawStep Y (W ++ D ++ [t]) ∧
+          ¬LogicUnity.Lanes.AstraA8.A Y ∧
+            ((∃ r ∈ LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W q,
+                Realizes (List.length W) t (LogicUnity.TrackA.Raw.mapRow (LogicUnity.Lanes.AstraA8.act q) r)) ∨
+              LogicUnity.TrackA.Raw.case (W ++ D ++ [t]) = LogicUnity.TrackA.Raw.Case.M ∧
+                  LogicUnity.CrossRepo.RawBLPWellFormed.cutHi t ≤ List.length W ∨
+                LogicUnity.TrackA.Raw.case (W ++ D ++ [t]) = LogicUnity.TrackA.Raw.Case.limit ∧
+                  LogicUnity.Lanes.AstraA8.src t ≤ List.length W)
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_trace: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure._proof_1_7: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure._proof_1_1: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_2: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes.identity: [propext, Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure._proof_1_2: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_4: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure._proof_1_6: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_7: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes.shift: [propext, Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_9: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.evenFace.eq_1: []
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes.cuts._proof_1_1: [propext, Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure._proof_1_4: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.RowOrigin: [propext]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_bad_append: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.sweep_trace._proof_1_1: [propext, Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes.size_step: [propext]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure._proof_1_5: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.first_literal_failed_return: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_8: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes: []
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes.cuts: [propext, Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_1: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_write_failure._proof_1_3: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_6: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes.third._proof_1_1: [propext, Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.packet_limit_parent._proof_1_3: [propext,
+ Quot.sound]
+I1_WRITE_TRACE_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Realizes.third: [propext, Quot.sound]
+I1_WRITE_TRACE_CHECKED 1 31 29
