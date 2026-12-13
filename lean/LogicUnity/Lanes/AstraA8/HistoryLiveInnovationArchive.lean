@@ -12,8 +12,8 @@ open RawCallOrder RawTransientClosure LogicUnity.Lanes.AstraA8.Wide
 
 variable {Γ : List ℕ} {W K C : Pat} {q t : R} {g : ℕ→ℕ} {y : ℕ}
 
-theorem earlier_name_in_copied_tile_already_live
-    (u : Real Γ W) (row : RowAt (W.length+1) q)
+theorem earlier_name_in_copied_tile_for {Accept : Pat→Prop}
+    (u : Worlds.Real Accept Γ W) (row : RowAt (W.length+1) q)
     (moving : hd q < cutLo q) (head : hd q∈Γ) (cut : cutLo q∈Γ)
     (move : SparseMove Γ (W.length+1) ((C++[t]).map (mapRow (act q))) g)
     (on : OnRows (available W q) (C++[t])) (big : 3≤y) (before : y < g (hd q))
@@ -36,13 +36,22 @@ theorem earlier_name_in_copied_tile_already_live
     by_contra! small
     rw [fix,move.fix _ (by omega)] at big
     omega
-  have save := (Worlds.saved_of_supported_strict_left u head cut moving domain xEarlier).resolve_left (by omega)
+  have save := (Worlds.saved_of_supported_left_for u head cut moving domain xEarlier).resolve_left (by omega)
   have used : ∃ r∈spanRows W q,x∈r.1 := by
     rcases domain.2 with small|seen|late
     · omega
     · exact seen
     omega
   exact Finset.mem_image.mpr ⟨x,liveLowerReceipts_mem.mpr ⟨save,xEarlier,used⟩,congrArg g fix.symm⟩
+
+theorem earlier_name_in_copied_tile_already_live
+    (u : Real Γ W) (row : RowAt (W.length+1) q)
+    (moving : hd q < cutLo q) (head : hd q∈Γ) (cut : cutLo q∈Γ)
+    (move : SparseMove Γ (W.length+1) ((C++[t]).map (mapRow (act q))) g)
+    (on : OnRows (available W q) (C++[t])) (big : 3≤y) (before : y < g (hd q))
+    {r : R} (found : r∈C.map (mapRow (g∘act q))) (read : y∈r.1) :
+    y∈(liveLowerReceipts Γ W q).image g :=
+  earlier_name_in_copied_tile_for u row moving head cut move on big before found read
 
 theorem earlier_live_innovation_reads_replacement
     (u : Real Γ W) (row : RowAt (W.length+1) q)

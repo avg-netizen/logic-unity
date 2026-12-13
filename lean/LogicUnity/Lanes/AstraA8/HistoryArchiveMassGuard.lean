@@ -45,7 +45,7 @@ theorem archiveDormantWitness_complete
 /-- Exact guard for the already-defined internal
 activation assertion. It does not require the old
 and replacement arches to agree on any unused row. -/
-theorem archiveMassGuard_iff (u : Real Δ (K++D)) (v : Valid (K++D)) :
+theorem archiveMassGuard_iff_bound (bound : ∀ x∈Δ,3≤x) (v : Valid (K++D)) :
     archiveMassGuard Δ L K D r=true ↔
       ∀ y∈liveLowerReceipts Δ (K++D) r,y∉L → ∃ z∈D,y∈z.1 := by
   rw [archiveMassGuard,archiveDormantGuard_iff]
@@ -53,7 +53,7 @@ theorem archiveMassGuard_iff (u : Real Δ (K++D)) (v : Valid (K++D)) :
   · intro pass y my no
     by_contra! outside
     obtain ⟨paid,lt,s,ms,used⟩ := liveLowerReceipts_mem.mp my
-    have earlier : 3≤y := (u.bound paid).1
+    have earlier : 3≤y := bound _ paid
     have old : s∈K := by
       rcases List.mem_append.mp (sub_span ms) with old|new
       · exact old
@@ -69,6 +69,11 @@ theorem archiveMassGuard_iff (u : Real Δ (K++D)) (v : Valid (K++D)) :
   have live := liveLowerReceipts_mem.mpr ⟨paid,lt,s,sr.2,used⟩
   obtain ⟨z,mz,p⟩ := inside y live (fun x=>excl (Finset.mem_union_left _ x))
   exact excl (Finset.mem_union_right _ (tileFields_mem.mpr ⟨z,mz,p⟩))
+
+theorem archiveMassGuard_iff (u : Real Δ (K++D)) (v : Valid (K++D)) :
+    archiveMassGuard Δ L K D r=true ↔
+      ∀ y∈liveLowerReceipts Δ (K++D) r,y∉L → ∃ z∈D,y∈z.1 :=
+  archiveMassGuard_iff_bound (fun _ m=>(u.bound m).1) v
 
 theorem archiveMassWitness_sound (v : Valid (K++D)) {s : R}
     (hit : archiveMassWitness Δ L K D r=some (y,s)) :

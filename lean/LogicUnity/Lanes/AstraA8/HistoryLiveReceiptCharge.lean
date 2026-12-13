@@ -1,3 +1,4 @@
+import LogicUnity.Lanes.AstraA8.HistoryReceiptExposureCore
 import LogicUnity.Lanes.AstraA8.HistoryWideReceiptQuota
 import LogicUnity.Lanes.AstraA8.HistoryOneLowerExactDebtRelay
 
@@ -27,7 +28,7 @@ theorem liveLowerReceipts_after_payment {limit : ℕ} (h : Horizon Γ q) (head :
   unfold liveLowerReceipts
   rw [lowerReceipts_after_payment h head]
 
-private theorem liveLower_image_card (order : Carries Γ g) :
+theorem liveLower_image_card (order : Carries Γ g) :
     ((liveLowerReceipts Γ W q).image g).card=(liveLowerReceipts Γ W q).card := by
   apply Finset.card_image_of_injOn
   intro x mx y my eq
@@ -46,12 +47,13 @@ def LiveInputGrade (Γ : List ℕ) (W : Pat) (q : R)
 /-- Compare the before/after active palettes of this
 specific charged witness, without choosing another
 receiving test. -/
-theorem live_grade_or_innovation_of_charged {K C : Pat} {t : R}
-    (u : Real Γ W) (row : RowAt (W.length+1) q) (high : 3≤hd q)
+theorem live_grade_or_innovation_for {K C : Pat} {t : R} {Accept : Pat→Prop}
+    (u : Worlds.Real Accept Γ W) (row : RowAt (W.length+1) q) (high : 3≤hd q)
     (moving : hd q < cutLo q) (saved : Saved Γ q)
     (move : SparseMove Γ (W.length+1) ((C++[t]).map (mapRow (act q))) g)
     (pin : K.length+1=g (W.length+1)) (used : OnRows (available W q) (C++[t]))
-    (bad : Obstruction (Γ.map g) (K++C.map (mapRow (g∘act q))) (mapRow (g∘act q) t))
+    (v : Valid (K++C.map (mapRow (g∘act q))++[mapRow (g∘act q) t]))
+    (nextHigh : 3≤hd (mapRow (g∘act q) t))
     (charge : (lowerReceipts (Γ.map g) (hd (mapRow (g∘act q) t))).card <
       (lowerReceipts Γ (hd q)).card ∨ arity (mapRow (g∘act q) t) < arity q) :
     let r := mapRow (g∘act q) t
@@ -79,7 +81,7 @@ theorem live_grade_or_innovation_of_charged {K C : Pat} {t : R}
       have c := lowerReceipts_card_mono (Γ:=Γ.map g) le
       rw [lowerReceipts_card_map order head] at c
       exact drops.not_ge c
-    have rTag := rowAt_last bad.2.2.tape.1
+    have rTag := rowAt_last v
     have hMem : hd t∈t.1 := by
       have len := rTag.nontrivial
       simp only [mapRow,List.length_map] at len
@@ -99,13 +101,13 @@ theorem live_grade_or_innovation_of_charged {K C : Pat} {t : R}
       omega
     have fix := Loose.fix row prior
     rw [fix] at hr
-    have actualHigh := bad.moving.1
+    have actualHigh := nextHigh
     have nativeHigh : 3≤hd t := by
       by_contra! small
       rw [hr,move.fix _ (by omega)] at actualHigh
       omega
     have tagged := used t (by simp) _ hMem
-    have save := (Worlds.saved_of_supported_strict_left u head top moving tagged prior).resolve_left (by omega)
+    have save := (Worlds.saved_of_supported_left_for u head top moving tagged prior).resolve_left (by omega)
     have occurs : ∃ t0∈spanRows W q,hd t∈t0.1 := by
       rcases tagged.2 with low|seen|high
       · omega
@@ -122,6 +124,20 @@ theorem live_grade_or_innovation_of_charged {K C : Pat} {t : R}
     rwa [lens] at strict
   right
   exact ⟨(Finset.card_le_card sub).trans_eq lens,arityDrop⟩
+
+theorem live_grade_or_innovation_of_charged {K C : Pat} {t : R}
+    (u : Real Γ W) (row : RowAt (W.length+1) q) (high : 3≤hd q)
+    (moving : hd q < cutLo q) (saved : Saved Γ q)
+    (move : SparseMove Γ (W.length+1) ((C++[t]).map (mapRow (act q))) g)
+    (pin : K.length+1=g (W.length+1)) (used : OnRows (available W q) (C++[t]))
+    (bad : Obstruction (Γ.map g) (K++C.map (mapRow (g∘act q))) (mapRow (g∘act q) t))
+    (charge : (lowerReceipts (Γ.map g) (hd (mapRow (g∘act q) t))).card <
+      (lowerReceipts Γ (hd q)).card ∨ arity (mapRow (g∘act q) t) < arity q) :
+    let r := mapRow (g∘act q) t
+    let Z := K++C.map (mapRow (g∘act q))
+    LiveInputGrade Γ W q (Γ.map g) Z r ∨
+      ∃ x∈liveLowerReceipts (Γ.map g) Z r,x∉(liveLowerReceipts Γ W q).image g :=
+  live_grade_or_innovation_for u row high moving saved move pin used bad.2.2.tape.1 bad.moving.1 charge
 
 /-- Either existing live receipts suffice, in which
 case the lexicographic grade strictly falls, or the
