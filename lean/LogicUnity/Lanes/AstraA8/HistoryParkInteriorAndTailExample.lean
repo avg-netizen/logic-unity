@@ -14,7 +14,7 @@ def bothOld := both₁₁++[nodeRow 0 12]
 def bothCall : R := ([5,8,10,12,13,14],2)
 def bothLive (x : ℕ) : ℕ := if x≤2 then x else if x=3 then 5 else if x=4 then 8 else 10
 
-private theorem both_old_live {x : ℕ}
+theorem both_old_live {x : ℕ}
     (m : Worlds.beforeSecondNames [5,4,3] bothOld bothCall x) (low : x < Worlds.secondInput bothCall) :
     x≤5 := by
   rcases m with a|b|⟨t,mt,mx⟩
@@ -33,7 +33,7 @@ private theorem both_old_live {x : ℕ}
       simp only [List.mem_cons,List.not_mem_nil,or_false] at mx
       omega
 
-private theorem both_live_placement : Worlds.InteriorLive [5,4,3] bothOld bothCall bothLive := by
+theorem both_live_placement : Worlds.InteriorLive [5,4,3] bothOld bothCall bothLive := by
   refine ⟨?_,by decide,?_,?_,?_⟩
   · intro x l;unfold bothLive;rw [if_pos l]
   · intro x m l
@@ -62,7 +62,7 @@ private theorem both_live_placement : Worlds.InteriorLive [5,4,3] bothOld bothCa
       rcases mt with rfl|rfl <;> contradiction
     · decide
 
-private theorem both_donor : Unbounded.Real [10,9,8,7,6,5,4,3] bothOld := by
+theorem both_donor : Unbounded.Real [10,9,8,7,6,5,4,3] bothOld := by
   have b : Unbounded.Tape base := ⟨valid_iff_syntax.mpr (by decide),by decide⟩
   have b0 : Unbounded.Real [] base :=
     ⟨by decide,(ranked_iff_acc b.1).mp ⟨_,.zero (by decide)⟩⟩
@@ -79,7 +79,7 @@ private theorem both_donor : Unbounded.Real [10,9,8,7,6,5,4,3] bothOld := by
   exact Worlds.Real.extend Unbounded.policy u11
     (Unbounded.simple_row (Or.inl (by decide)) (by unfold Clear;decide)) v12
 
-private theorem both_active_context : Unbounded.Real [12,10,8,5] bothOld := by
+theorem both_active_context : Unbounded.Real [12,10,8,5] bothOld := by
   have v : Unbounded.Tape interiorContext := ⟨valid_iff_syntax.mpr (by decide),by decide⟩
   have earlier : Unbounded.Real [8,5] interior₈ :=
     interior_receiving.tail.tail.tail.tail.restrictRight v.1 (clean_stable v.1 v.2)

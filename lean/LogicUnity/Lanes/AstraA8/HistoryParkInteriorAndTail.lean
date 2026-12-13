@@ -10,7 +10,7 @@ open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawMacroLeaves RawAffi
 open RawCallOrder RawTransientClosure LogicUnity.Lanes.AstraA8.Wide
 variable {Top Mid Λ : List ℕ} {W K J : Pat} {q : R} {ψ : ℕ→ℕ}
 
-private theorem append_unowned_roots {g : ℕ→ℕ}
+theorem append_unowned_roots {g : ℕ→ℕ}
     (h : RoleShadow g W K) (pad : RootPadding g W K)
     (r : ∀ t∈J,∃ a b,t=([0,1,2,a,b],2)) :
     RoleShadow g W (K++J) ∧ RootPadding g W (K++J) := by
@@ -51,7 +51,7 @@ def interiorParking (Top Mid : List ℕ) (W : Pat) (q : R) (ψ : ℕ→ℕ) (x :
 
 variable {n : ℕ}
 
-private theorem parked_ge {D : List ℕ} {x n : ℕ} (mem : x∈D) :
+theorem parked_ge {D : List ℕ} {x n : ℕ} (mem : x∈D) :
     n+1≤parkedSlot n D x ∧ parkedSlot n D x≤n+D.length := by
   have b := List.idxOf_lt_length_iff.mpr mem
   unfold parkedSlot
