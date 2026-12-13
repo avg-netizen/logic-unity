@@ -2957,3 +2957,14 @@ finds no failure in the seated-root class; G2's quotations of Qi's TeX
 check at five places; G5 (stable checker on P2) is recorded, not rerun.
 All archived in `_Inbox/gemini/logic-unity/processed/` with dispositions.
 G3, G4, G6 outstanding.
+
+## 2026-12-13 · The (6,2) rows below p_init (A-R967); Gemini G3, G4, G6(a) filed
+
+G6(a) re-checked and confirmed with `i1_init_six_two_under.py`. Bounded
+invariant: every (6,2) row under the first child of p_init is a fourth
+row seated on its root (`i1_init_fourth_seated.py`). Read against
+`OrbitReplay`/`OrbitCuts`: a fourth row is a cap row with the pointer
+collapsed onto the top name of the site, and the cap frame assumes a
+pointer strictly above it. `CrossRepo/RawInitFourth.lean`: the smallest
+tape under p_init where a relocated fourth row acts (`fbare2`), its child
+and the rank equivalence. No frame and no rank for p_init.
