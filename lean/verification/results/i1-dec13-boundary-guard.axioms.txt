@@ -1,0 +1,197 @@
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_guard_eq_inputs {W : LogicUnity.TrackA.Raw.Pat}
+  {r : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid W)
+  (row : LogicUnity.CrossRepo.RawBLPWellFormed.RowAt (List.length W + 1) r) (hi : 3 ≤ LogicUnity.Lanes.AstraA8.hd r) :
+  archiveGuard (List.take (LogicUnity.CrossRepo.RawBLPWellFormed.cutLo r - 1) W) W (admitted_name r)
+      (LogicUnity.Lanes.AstraA8.act r) =
+    inputArchiveGuard W r
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.named_moving_failure_split {W : LogicUnity.TrackA.Raw.Pat}
+  {r : LogicUnity.Lanes.AstraA8.R} (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [r]))
+  (s : LogicUnity.Lanes.AstraA2.Stable (W ++ [r])) (rk : LogicUnity.CrossRepo.RawMacroLeaves.Ranked W)
+  (c : LogicUnity.TrackA.Raw.case (W ++ [r]) = LogicUnity.TrackA.Raw.Case.M)
+  (fail : ¬LogicUnity.CrossRepo.RawMacroLeaves.Ranked (W ++ [r])) (hi : 3 ≤ LogicUnity.Lanes.AstraA8.hd r)
+  (fit : LogicUnity.Lanes.AstraA8.Fits r (LogicUnity.CrossRepo.RawBLPWellFormed.spanRows W r)) :
+  (∃ x ∈ LogicUnity.Lanes.AstraA8.Wide.inputs r,
+      ¬LogicUnity.Lanes.AstraA8.Dom r (LogicUnity.CrossRepo.RawBLPWellFormed.predecessor W x) ∨
+        LogicUnity.CrossRepo.RawBLPWellFormed.predecessor W (LogicUnity.Lanes.AstraA8.act r x) ≠
+          LogicUnity.Lanes.AstraA8.act r (LogicUnity.CrossRepo.RawBLPWellFormed.predecessor W x)) ∨
+    ∃ X D q Y,
+      LogicUnity.TrackA.Raw.M (W ++ [r]) = some X ∧
+        Relation.ReflTransGen (TestStep W) (W ++ D ++ [q]) X ∧
+          LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ D ++ [q]) ∧
+            LogicUnity.Lanes.AstraA2.Stable (W ++ D ++ [q]) ∧
+              LogicUnity.Lanes.AstraA8.A (W ++ D) ∧
+                ¬LogicUnity.Lanes.AstraA8.A (W ++ D ++ [q]) ∧
+                  LogicUnity.CrossRepo.RawCallOrder.StepR LogicUnity.CrossRepo.RawCallOrder.rawStep Y (W ++ D ++ [q]) ∧
+                    ¬LogicUnity.Lanes.AstraA8.A Y ∧
+                      (LogicUnity.TrackA.Raw.case (W ++ D ++ [q]) = LogicUnity.TrackA.Raw.Case.M ∧
+                          LogicUnity.CrossRepo.RawBLPWellFormed.cutLo q ≤ List.length W ∨
+                        LogicUnity.TrackA.Raw.case (W ++ D ++ [q]) = LogicUnity.TrackA.Raw.Case.limit ∧
+                          LogicUnity.Lanes.AstraA8.src q ≤ List.length W)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.input_guard_fixture :
+  have W₀ := LogicUnity.Lanes.AstraA8.Transform.History.GapExample.W;
+  LogicUnity.Lanes.AstraA8.Wide.inputs LogicUnity.Lanes.AstraA8.Transform.History.GapExample.tag = [3] ∧
+    inputArchiveGuard W₀ LogicUnity.Lanes.AstraA8.Transform.History.GapExample.tag = true ∧
+      inputArchiveGuard (List.take 7 W₀ ++ [LogicUnity.TrackA.Raw.nodeRow 7 8])
+          LogicUnity.Lanes.AstraA8.Transform.History.GapExample.tag =
+        false
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.paid_limit {Γ : List ℕ} {W : LogicUnity.TrackA.Raw.Pat}
+  {a b p : ℕ} (u : Worlds.Real Worlds.Complete Γ W) (m : p ∈ Γ)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [([0, 1, 2, p, a, b], 3)]))
+  (stable : LogicUnity.Lanes.AstraA2.Stable (W ++ [([0, 1, 2, p, a, b], 3)])) :
+  LogicUnity.CrossRepo.RawMacroLeaves.Ranked (W ++ [([0, 1, 2, p, a, b], 3)])
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.external_failure_moves {Γ : List ℕ}
+  {W : LogicUnity.TrackA.Raw.Pat} {r : LogicUnity.Lanes.AstraA8.R} (u : Worlds.Real Worlds.Complete Γ W)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (W ++ [r])) (stable : LogicUnity.Lanes.AstraA2.Stable (W ++ [r]))
+  (fail : ¬LogicUnity.CrossRepo.RawMacroLeaves.Ranked (W ++ [r]))
+  (ext :
+    LogicUnity.TrackA.Raw.case (W ++ [r]) = LogicUnity.TrackA.Raw.Case.M ∧
+        LogicUnity.CrossRepo.RawBLPWellFormed.cutLo r ∈ Γ ∨
+      LogicUnity.TrackA.Raw.case (W ++ [r]) = LogicUnity.TrackA.Raw.Case.limit ∧ LogicUnity.Lanes.AstraA8.src r ∈ Γ) :
+  LogicUnity.TrackA.Raw.case (W ++ [r]) = LogicUnity.TrackA.Raw.Case.M ∧
+    ¬LogicUnity.CrossRepo.RawAffineTransient.Affine (W ++ [r])
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.archived_M {Γ : List ℕ}
+  {H K B : LogicUnity.TrackA.Raw.Pat} {q : LogicUnity.Lanes.AstraA8.R} {L : ℕ → Prop} {f : ℕ → ℕ}
+  (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f) (old : ArchiveMap H K f L)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B))
+  (vK : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ [q])) (left : LogicUnity.Lanes.AstraA2.Stable H)
+  (right : LogicUnity.Lanes.AstraA2.Stable K) (saved : ∀ x ∈ Γ, L x) (rows : LogicUnity.Lanes.AstraA8.OnRows L B)
+  (copied_eq : LogicUnity.TrackA.Raw.copied (K ++ [q]) = some (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B))
+  (real : Worlds.Real Worlds.Complete (List.map f Γ) K)
+  (cert :
+    Worlds.Block Worlds.Complete Γ (List.length H + 1)
+      (List.drop (List.length H) (LogicUnity.Lanes.AstraA8.Wide.finish (H ++ B)))) :
+  have Q :=
+    K ++
+      List.map (LogicUnity.TrackA.Raw.mapRow f)
+        (List.drop (List.length H) (LogicUnity.Lanes.AstraA8.Wide.finish (H ++ B)));
+  LogicUnity.TrackA.Raw.M (K ++ [q]) = some Q ∧
+    Worlds.Complete Q ∧
+      Worlds.Real Worlds.Complete (List.map f Γ) Q ∧ Receipts Q (List.map f Γ) = Receipts K (List.map f Γ)
+LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.rank_archived_M {Γ : List ℕ}
+  {H K B : LogicUnity.TrackA.Raw.Pat} {q : LogicUnity.Lanes.AstraA8.R} {L : ℕ → Prop} {f : ℕ → ℕ}
+  (F : LogicUnity.Lanes.AstraA8.Ren (List.length H) (List.length K) L f) (old : ArchiveMap H K f L)
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (H ++ B))
+  (vK : LogicUnity.CrossRepo.RawBLPWellFormed.Valid (K ++ [q])) (left : LogicUnity.Lanes.AstraA2.Stable H)
+  (right : LogicUnity.Lanes.AstraA2.Stable K) (saved : ∀ x ∈ Γ, L x) (rows : LogicUnity.Lanes.AstraA8.OnRows L B)
+  (copied_eq : LogicUnity.TrackA.Raw.copied (K ++ [q]) = some (K ++ List.map (LogicUnity.TrackA.Raw.mapRow f) B))
+  (caseM : LogicUnity.TrackA.Raw.case (K ++ [q]) = LogicUnity.TrackA.Raw.Case.M)
+  (real : Worlds.Real Worlds.Complete (List.map f Γ) K)
+  (cert :
+    Worlds.Block Worlds.Complete Γ (List.length H + 1)
+      (List.drop (List.length H) (LogicUnity.Lanes.AstraA8.Wide.finish (H ++ B)))) :
+  LogicUnity.CrossRepo.RawMacroLeaves.Ranked (K ++ [q])
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.paid_limit: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.archived_M._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archive_guard_iff._proof_1_3: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.repeat_saved._proof_1_3: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.repeat_saved._proof_1_4: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_2: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.slide_saved._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.moving_failure_split: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.rank_archived_M: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.paid_affine: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.input_guard_defect: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.split_saved._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archive_guard_defect: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.repeat_saved._proof_1_2: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_archive_guard_iff: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.archived_M: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.admitted_name: [propext, Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.inputArchiveGuard.eq_1: [propext, Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.inputArchiveGuard: [propext, Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.named_moving_failure_split._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.moving_failure_split.h_false: []
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_5: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.paid_affine._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.dom_of_before_head._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_8: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_6: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_guard_eq_inputs: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.exact_guard_control: [propext, Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.paid_limit._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archive_guard_defect._proof_1_2: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_10: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archiveGuard.eq_1: [propext]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archive_guard_iff: [propext, Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.named_moving_failure_split: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.external_failure_moves: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_guard_eq_inputs._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.repeat_saved._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.dom_of_before_head: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.slide_saved: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.admitted_name_iff: [propext, Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.moving_failure_split._proof_1_1: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.archived_M._proof_1_3: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_9: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.repeat_saved: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_7: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.literal_input_guard_iff._proof_1_3: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archive_guard_iff._proof_1_2: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.input_guard_fixture: [propext, Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.archiveGuard: [propext]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.archived_M._proof_1_2: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.predecessor_in_old_prefix: [propext,
+ Classical.choice,
+ Quot.sound]
+I1_BOUNDARY_GUARD_AXIOMS LogicUnity.Lanes.AstraA8.Transform.History.Sparse.Worlds.Real.split_saved: [propext,
+ Quot.sound]
+I1_BOUNDARY_GUARD_CHECKED 4 54 51
