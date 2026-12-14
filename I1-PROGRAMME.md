@@ -24,7 +24,9 @@ Primary source context:
 
 ## Priority (user, 2026-12-14)
 
-**Candidate A (Qi's basic Laver patterns, with the reflection certificates built on them) is the primary target.** The Laver-table similarity is what all of this repository's I-1 work is built on. The other regimes in section 3 are context for what the programme means, not work lanes: they have no development here, and **translating existing results into a new formalism is not wanted** unless it is clearly likely to break a block that Candidate A is stuck on (state the block and why the translation would break it, and get the user's go-ahead first). Advance the programme's components *through* Candidate A: its core, comparison, coverings/WQO, calibration (both sides), categoricity, and the bridge to Laver's F.
+**Candidate A (Qi's basic Laver patterns, with the reflection certificates built on them) is the focus, as long as it keeps making progress.** The Laver-table similarity is what all of this repository's I-1 work is built on; advance the programme's components *through* Candidate A where possible (its core, comparison, coverings/WQO, calibration on both sides, categoricity, the bridge to Laver's F).
+
+**Broad sweeps of the other regimes (section 3) are welcome** as a source of fresh ideas and connections: short surveys, known results, analogies that suggest a lemma or a construction for Candidate A. **Translating existing Candidate A work into a new formalism is not wanted** unless it is clearly likely to break a block Candidate A is stuck on; then name the block, say why the translation would break it, and get the user's go-ahead first. If Candidate A stops making progress, say so to the user rather than switching focus silently.
 
 ## 3. The ladder of regimes
 
