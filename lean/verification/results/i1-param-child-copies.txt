@@ -1,0 +1,223 @@
+# A-R976 verification receipt
+
+Date: 2026-12-13 (America/Chicago)
+Base: 164296787caf5b07df6089ae09180795212c643d
+Branch: work/i1-recovery-20261212
+Lean: 4.32.0-rc1, x86_64-unknown-linux-gnu
+Compiler commit: b4812ae53eea93439ad5dce5a5c26591c31cb697
+
+Scope: both new source modules compiled and every declaration in them audited.
+Dependencies came from the existing read-only compiled checkout at the base
+commit and its installed packages. No full-project or independent dependency
+rebuild is claimed. No existing project file was changed through the desktop
+connection. All compiler outputs were written under:
+/srv/vault/_Inbox/gemini/chatgpt/logic-unity-i1-20261213
+
+Actual commands, with the inbox run_lean.py wrapper setting LEAN_PATH to the
+inbox overlay plus the existing dependency artifacts:
+
+python3 run_lean.py -o LogicUnity/CrossRepo/ParamChildBlockCopies.olean LogicUnity/CrossRepo/ParamChildBlockCopies.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ParamChildBlockCofinality.olean LogicUnity/CrossRepo/ParamChildBlockCofinality.lean
+python3 run_lean.py verification/i1/ParamChildBlockCopiesAudit.lean
+
+Portable commands from lean/ in a writable development checkout:
+
+lake build LogicUnity.CrossRepo.ParamChildBlockCopies LogicUnity.CrossRepo.ParamChildBlockCofinality
+lake env lean verification/i1/ParamChildBlockCopiesAudit.lean
+
+SHA-256 of the exact compiled source bytes (matched against the commit inputs):
+7f64e32e86060405b3ac38ce48ada63edf7c1d4390a1c3a5482128f4f22e6d85  LogicUnity/CrossRepo/ParamChildBlockCopies.lean
+f96036dfee3c49298f4942b1fa78dd35cd2020161d93059cedfb533d1a47a252  LogicUnity/CrossRepo/ParamChildBlockCofinality.lean
+2e208d6b00b01a5e86807da148c734a43bc35681b34081349bb1e5142f9cd5d3  verification/i1/ParamChildBlockCopiesAudit.lean
+
+Result: 151 declarations, including 140 theorems, passed the exhaustive audit.
+Allowed axioms: propext, Classical.choice, Quot.sound.
+Source scan found no sorry, admit, new axiom declaration, or native_decide.
+FiniteDepthKicks remains a defined unproved proposition; the stronger gain
+statement explicitly takes it as a hypothesis.
+
+## ParamChildBlockCopies
+
+'LogicUnity.CrossRepo.ParamChildBlockCopies.root_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.node_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.predecessor_redirect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.redirected_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.root_M_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.node_M_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.body_replay_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.node_body_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.leaf_child_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.root_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCopies.node_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ParamChildBlockCofinality
+
+'LogicUnity.CrossRepo.ParamChildBlockCofinality.pointer_rank_eq_iSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCofinality.copyRank_lt_pointer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCofinality.fixed_iff_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCofinality.epsilon_iff_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCofinality.depth_omega_range_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ParamChildBlockCofinality.gain_two_depth_omega_of_kicks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_CODE=0
+
+## ParamChildBlockCopiesAudit
+
+LogicUnity.CrossRepo.ParamChildBlockCopies.root_copies {B : LogicUnity.TrackA.Raw.Pat}
+  (v : RawBLPWellFormed.Valid (BOGainMultiplication.stem4 ++ B))
+  (st : LogicUnity.Lanes.AstraA2.Stable (BOGainMultiplication.stem4 ++ B)) (n : ℕ) (D : LogicUnity.TrackA.Raw.Pat)
+  {j : ℕ} (hj : 5 ≤ j) :
+  have T := RawTransientClosure.copies 5 B n;
+  have d := List.length B * n;
+  LogicUnity.TrackA.Raw.copied
+      (BOGainMultiplication.stem4 ++ T ++ D ++
+        [LogicUnity.TrackA.Raw.mapRow (LogicUnity.TrackA.Raw.sh 5 d) (ParamChildBlock.header 0 j)]) =
+    some
+      (BOGainMultiplication.stem4 ++ T ++ D ++
+        List.map (LogicUnity.TrackA.Raw.mapRow (redirect (5 + d) (j + d))) (window T))
+LogicUnity.CrossRepo.ParamChildBlockCopies.node_copies {B : LogicUnity.TrackA.Raw.Pat}
+  (v : RawBLPWellFormed.Valid (BOGainMultiplication.stem4 ++ B))
+  (st : LogicUnity.Lanes.AstraA2.Stable (BOGainMultiplication.stem4 ++ B)) (n : ℕ) (D : LogicUnity.TrackA.Raw.Pat)
+  {p j : ℕ} (hp : 5 ≤ p) (hj : 5 ≤ j) :
+  have T := RawTransientClosure.copies 5 B n;
+  have d := List.length B * n;
+  LogicUnity.TrackA.Raw.copied
+      (BOGainMultiplication.stem4 ++ T ++ D ++
+        [LogicUnity.TrackA.Raw.mapRow (LogicUnity.TrackA.Raw.sh 5 d) (ParamChildBlock.header p j)]) =
+    some
+      (BOGainMultiplication.stem4 ++ T ++ D ++
+        List.map (LogicUnity.TrackA.Raw.mapRow (redirect (p + d) (j + d))) (window T))
+LogicUnity.CrossRepo.ParamChildBlockCopies.predecessor_redirect {T P D : LogicUnity.TrackA.Raw.Pat}
+  (old : RawBLPWellFormed.Valid (BOGainMultiplication.stem4 ++ T)) (large : 3 ≤ List.length P) (p : ℕ) {x : ℕ}
+  (lo : 4 ≤ x) (bound : x ≤ List.length (BOGainMultiplication.stem4 ++ T)) :
+  have f := redirect p (List.length P + 1);
+  RawBLPWellFormed.predecessor (P ++ List.map (LogicUnity.TrackA.Raw.mapRow f) (window T) ++ D) (f x) =
+    f (RawBLPWellFormed.predecessor (BOGainMultiplication.stem4 ++ T) x)
+LogicUnity.CrossRepo.ParamChildBlockCopies.redirected_stable {T P : LogicUnity.TrackA.Raw.Pat}
+  (old : RawBLPWellFormed.Valid (BOGainMultiplication.stem4 ++ T))
+  (st : LogicUnity.Lanes.AstraA2.Stable (BOGainMultiplication.stem4 ++ T)) (high : HighTail T)
+  (dest : LogicUnity.Lanes.AstraA2.Stable P) {p : ℕ} (hp : 3 ≤ p) (pj : p < List.length P + 1) :
+  LogicUnity.Lanes.AstraA2.Stable
+    (P ++ List.map (LogicUnity.TrackA.Raw.mapRow (redirect p (List.length P + 1))) (window T))
+LogicUnity.CrossRepo.ParamChildBlockCopies.root_M_exact {T D : LogicUnity.TrackA.Raw.Pat}
+  (old : RawBLPWellFormed.Valid (BOGainMultiplication.stem4 ++ T))
+  (st : LogicUnity.Lanes.AstraA2.Stable (BOGainMultiplication.stem4 ++ T)) (high : HighTail T)
+  (dest : LogicUnity.Lanes.AstraA2.Stable (BOGainMultiplication.stem4 ++ T ++ D)) (pos : 0 < List.length D) :
+  have j := List.length (BOGainMultiplication.stem4 ++ T ++ D) + 1;
+  LogicUnity.TrackA.Raw.M (BOGainMultiplication.stem4 ++ T ++ D ++ [rootHeader (5 + List.length T) j]) =
+    some
+      (BOGainMultiplication.stem4 ++ T ++ D ++
+        List.map (LogicUnity.TrackA.Raw.mapRow (redirect (5 + List.length T) j)) (window T))
+LogicUnity.CrossRepo.ParamChildBlockCopies.node_M_exact {T D : LogicUnity.TrackA.Raw.Pat}
+  (old : RawBLPWellFormed.Valid (BOGainMultiplication.stem4 ++ T))
+  (st : LogicUnity.Lanes.AstraA2.Stable (BOGainMultiplication.stem4 ++ T)) (high : HighTail T)
+  (dest : LogicUnity.Lanes.AstraA2.Stable (BOGainMultiplication.stem4 ++ T ++ D)) {p : ℕ} (hp : 3 ≤ p)
+  (pj : p < List.length (BOGainMultiplication.stem4 ++ T ++ D) + 1) :
+  have j := List.length (BOGainMultiplication.stem4 ++ T ++ D) + 1;
+  LogicUnity.TrackA.Raw.M (BOGainMultiplication.stem4 ++ T ++ D ++ [nodeHeader (5 + List.length T) p j]) =
+    some (BOGainMultiplication.stem4 ++ T ++ D ++ List.map (LogicUnity.TrackA.Raw.mapRow (redirect p j)) (window T))
+LogicUnity.CrossRepo.ParamChildBlockCopies.body_replay_root (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) (n : ℕ) :
+  have B := ParamChildBlock.body i;
+  have T := RawTransientClosure.copies 5 B n;
+  have P := BOGainMultiplication.stem4 ++ RawTransientClosure.copies 5 B (n + 1);
+  have a := 5 + B.length * n;
+  have j := List.length P + 1;
+  LogicUnity.TrackA.Raw.M (P ++ [rootHeader a j]) =
+    some (P ++ [LogicUnity.TrackA.Raw.nodeRow a j] ++ List.map (LogicUnity.TrackA.Raw.mapRow (redirect a j)) T)
+LogicUnity.CrossRepo.ParamChildBlockCopies.node_body_case (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v :
+    RawBLPWellFormed.Valid
+      (ParamChildBlock.read (LogicUnity.Lanes.AstraA3.Term.node i LogicUnity.Lanes.AstraA3.Term.nil)))
+  (n : ℕ) :
+  LogicUnity.TrackA.Raw.case
+      (BOGainMultiplication.stem4 ++
+        RawTransientClosure.copies 5
+          (ParamChildBlock.body (LogicUnity.Lanes.AstraA3.Term.node i LogicUnity.Lanes.AstraA3.Term.nil)) (n + 1)) =
+    LogicUnity.TrackA.Raw.Case.M
+LogicUnity.CrossRepo.ParamChildBlockCopies.node_body_M (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v :
+    RawBLPWellFormed.Valid
+      (ParamChildBlock.read (LogicUnity.Lanes.AstraA3.Term.node i LogicUnity.Lanes.AstraA3.Term.nil)))
+  (n : ℕ) :
+  have B := ParamChildBlock.body (LogicUnity.Lanes.AstraA3.Term.node i LogicUnity.Lanes.AstraA3.Term.nil);
+  have T := RawTransientClosure.copies 5 B n;
+  have d := B.length * n;
+  have P :=
+    BOGainMultiplication.stem4 ++ T ++
+      List.map (LogicUnity.TrackA.Raw.mapRow (LogicUnity.TrackA.Raw.sh 5 d)) (ParamChildBlock.body i);
+  have a := 5 + d;
+  have j := List.length P + 1;
+  LogicUnity.TrackA.Raw.M (BOGainMultiplication.stem4 ++ RawTransientClosure.copies 5 B (n + 1)) =
+    some (P ++ [LogicUnity.TrackA.Raw.nodeRow a j] ++ List.map (LogicUnity.TrackA.Raw.mapRow (redirect a j)) T)
+LogicUnity.CrossRepo.ParamChildBlockCopies.leaf_child_M (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v :
+    RawBLPWellFormed.Valid
+      (ParamChildBlock.read (LogicUnity.Lanes.AstraA3.Term.node i LogicUnity.Lanes.AstraA3.Term.nil)))
+  (m : ℕ) :
+  have B := ParamChildBlock.body (LogicUnity.Lanes.AstraA3.Term.node i LogicUnity.Lanes.AstraA3.Term.nil);
+  have n := 2 ^ (m + 1) - 1;
+  have T := RawTransientClosure.copies 5 B n;
+  have d := B.length * n;
+  have P :=
+    BOGainMultiplication.stem4 ++ T ++
+      List.map (LogicUnity.TrackA.Raw.mapRow (LogicUnity.TrackA.Raw.sh 5 d)) (ParamChildBlock.body i);
+  have a := 5 + d;
+  have j := List.length P + 1;
+  have C := BOGainMultiplication.stem4 ++ RawTransientClosure.copies 5 B (n + 1);
+  LogicUnity.TrackA.Raw.E (BOReactivatedBridge.p5 B) (m + 1) = some C ∧
+    LogicUnity.TrackA.Raw.case C = LogicUnity.TrackA.Raw.Case.M ∧
+      LogicUnity.TrackA.Raw.M C =
+        some (P ++ [LogicUnity.TrackA.Raw.nodeRow a j] ++ List.map (LogicUnity.TrackA.Raw.mapRow (redirect a j)) T)
+LogicUnity.CrossRepo.ParamChildBlockCofinality.pointer_rank_eq_iSup (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) {σ : LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body i)) σ) : σ = ⨆ n, copyRank i n
+LogicUnity.CrossRepo.ParamChildBlockCofinality.copy_growth (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) {σ : LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body i)) σ) (n : ℕ) :
+  copyRank i n * Ordinal.omega0 ^ Ordinal.omega0 ≤ copyRank i (n + 1)
+LogicUnity.CrossRepo.ParamChildBlockCofinality.copyRank_lt_pointer (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) {σ : LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body i)) σ) (n : ℕ) :
+  copyRank i n < σ
+LogicUnity.CrossRepo.ParamChildBlockCofinality.fixed_iff_eventual (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) {σ : LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body i)) σ)
+  {F : LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝ → LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝}
+  (nf : Order.IsNormal F) : F σ = σ ↔ ∀ (n : ℕ), ∃ k, F (copyRank i n) ≤ copyRank i k
+LogicUnity.CrossRepo.ParamChildBlockCofinality.epsilon_iff_eventual (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) {σ : LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body i)) σ) :
+  Ordinal.omega0 ^ σ = σ ↔ ∀ (n : ℕ), ∃ k, Ordinal.omega0 ^ copyRank i n ≤ copyRank i k
+LogicUnity.CrossRepo.ParamChildBlockCofinality.depth_omega_range_iff (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) {σ : LogicUnity.CrossRepo.ParamChildBlockCofinality.O✝}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body i)) σ) :
+  σ ∈ Set.range (DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0)) ↔
+    ∀ (d n : ℕ), ∃ k, LogicUnity.Lanes.OpusA4.Sd d (LogicUnity.Lanes.AstraA.scale 0) (copyRank i n) ≤ copyRank i k
+LogicUnity.CrossRepo.ParamChildBlockCofinality.leafStep_of_finiteDepthKicks (kicks : FiniteDepthKicks) :
+  ParamChildBlock.LeafStep (DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0))
+LogicUnity.CrossRepo.ParamChildBlockCofinality.gain_two_depth_omega_of_kicks (kicks : FiniteDepthKicks) :
+  DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) LogicUnity.Lanes.AstraA6.smallVeblenOrdinal ≤
+    BOCutSeries.gain 2
+Checked LogicUnity.CrossRepo.ParamChildBlockCopies (123 declarations, 116 theorems)
+Checked LogicUnity.CrossRepo.ParamChildBlockCofinality (28 declarations, 24 theorems)
+
+EXIT_CODE=0

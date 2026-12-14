@@ -2,6 +2,17 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Whole-copy replay at moved BO headers · 2026-12-13
+
+[The literal replay and rank criterion](tracks/A-reflection-algebra/notes/A-R976.md)
+prove that shifted headers replay the entire earlier source, with completion
+preserving the sibling word, including in genuine positive E-children.
+The exposed pointer rank is exactly the supremum of its finite whole-copy ranks.
+Closure under a normal operator is equivalent to eventual domination on those
+copies. Finite-depth closure remains an unproved sufficient route to the
+proposed depth-omega bound; the unconditional bound is still S·S ≤ gain 2.
+
+
 ## I-1 · The first BO child reaches the square of the small Veblen ordinal · 2026-12-13
 
 [The literal calculation and its limits](tracks/A-reflection-algebra/notes/A-R975.md)

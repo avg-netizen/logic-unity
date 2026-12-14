@@ -3056,3 +3056,18 @@ L(1) by this route. A step must skip a common fixed point for each
 bounded initial segment of depths. No transfinite depth follows from
 the finite traces alone. See [A-R975](tracks/A-reflection-algebra/notes/A-R975.md)
 for the scope, proofs and next test.
+
+## 2026-12-13 · Option 1, round 7 · Whole-prefix replay and cofinality (A-R976)
+
+**DEFINITION and CONSTRAINT · PROVED in Lean.** Continued from `1642967`.
+`ParamChildBlockCopies` proves the full moving-anchor source map and transports
+completion on actual high child bodies. `leaf_child_M` gives a genuine positive
+E-child, its M classification, and its exact next M output, retaining all earlier
+copies and their sibling words. `ParamChildBlockCofinality` proves the exact
+supremum of finite copy ranks, their strict gap below the pointer, and normal
+closure iff eventual domination on those copies. `FiniteDepthKicks` is an
+unproved sufficient condition for `LeafStep Dω`; the conditional gain theorem
+does not improve the unconditional S² bound. See [A-R976](tracks/A-reflection-algebra/notes/A-R976.md)
+for the exact statements, the contextual foreign-block obstacle, and the
+source-compilation / exhaustive-axiom-audit receipt. All desktop writes stayed
+in the authorized inbox; the repository changes were committed through GitHub.
