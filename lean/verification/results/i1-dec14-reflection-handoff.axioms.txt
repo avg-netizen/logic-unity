@@ -169,3 +169,18 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.first_step_two' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.Clipping.restrictView' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.cert_of_finite_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.ranked_of_finite_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.general_i1_of_diagram_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_finite_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

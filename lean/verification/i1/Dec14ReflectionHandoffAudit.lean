@@ -13,6 +13,7 @@ import LogicUnity.CrossRepo.ReflectionPortConstruction
 import LogicUnity.CrossRepo.ReflectionCondensation
 import LogicUnity.CrossRepo.ReflectionPortFusion
 import LogicUnity.CrossRepo.ReflectionDiagramFirstFact
+import LogicUnity.CrossRepo.ReflectionDiagramOrbit
 
 open LogicUnity.CrossRepo
 
@@ -94,3 +95,9 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.singleton
 #print axioms ReflectionCertificates.DiagramRecursion.imageSystem
 #print axioms ReflectionCertificates.DiagramRecursion.first_step_two
+
+#print axioms ReflectionCertificates.DiagramRecursion.Clipping.restrictView
+#print axioms ReflectionCertificates.DiagramRecursion.cert_of_finite_orbit
+#print axioms ReflectionCertificates.DiagramRecursion.ranked_of_finite_orbit
+#print axioms ReflectionCertificates.DiagramRecursion.general_i1_of_diagram_orbits
+#print axioms ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_finite_orbit

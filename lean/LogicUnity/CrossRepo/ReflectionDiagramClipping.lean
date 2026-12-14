@@ -26,45 +26,45 @@ private def capGuard {α : Type*} {n k : ℕ} (ts : Fin k → language.Term (Arg
 
 /-- Relativize quantifiers to the smaller initial segment and encode
 its high-view mask for every higher-step relation. -/
-def translate {α : Type*} :
+def translate {α : Type*} (high : Bool) :
     ∀ {n}, language.BoundedFormula α n → language.BoundedFormula (α ⊕ Unit) n
   | _, .falsum => .falsum
   | _, .equal u v => .equal (widened u) (widened v)
   | _, .rel (.lt) ts => .rel Symbol.lt (widened ∘ ts)
   | _, .rel (.row k l) ts =>
-    if l = 1 then .rel (.row k l) (widened ∘ ts)
+    if high = true ∧ l = 1 then .rel (.row k l) (widened ∘ ts)
     else .rel (.row k l) (widened ∘ ts) ⊓ capGuard ts
-  | _, .imp φ ψ => (translate φ).imp (translate ψ)
+  | _, .imp φ ψ => (translate high φ).imp (translate high ψ)
   | n, .all φ =>
     ((Relations.boundedFormula₂ Symbol.lt capTerm (.var (.inr (Fin.last n)))).not.imp
-      (translate φ)).all
+      (translate high φ)).all
 
 def liftPoint {e : Ω} (t : Point e) (x : Point t.val) : Point e :=
   ⟨x.val,x.prop.trans t.prop⟩
 
 private theorem realize_widened {α : Type*} {n : ℕ}
-    (R : Data Ω) {e : Ω} (t : Point e) (v : α → Point t.val) (xs : Fin n → Point t.val)
+    (R : Data Ω) (high : Bool) {e : Ω} (t : Point e) (v : α → Point t.val) (xs : Fin n → Point t.val)
     (τ : language.Term (Arg α n)) :
     letI := structureOf (view R e true)
-    letI := structureOf (view R t.val true)
+    letI := structureOf (view R t.val high)
     (widened τ).realize
       (Sum.elim (Sum.elim (liftPoint t ∘ v) (fun _ => t)) (liftPoint t ∘ xs)) =
       liftPoint t (τ.realize (Sum.elim v xs)) := by
   letI := structureOf (view R e true)
-  letI := structureOf (view R t.val true)
+  letI := structureOf (view R t.val high)
   cases τ with
   | var a => cases a <;> rfl
   | func f => exact Empty.elim f
 
 private theorem realizes_capGuard {α : Type*} {n k : ℕ}
-    (R : Data Ω) {e : Ω} (t : Point e) (v : α → Point t.val) (xs : Fin n → Point t.val)
+    (R : Data Ω) (high : Bool) {e : Ω} (t : Point e) (v : α → Point t.val) (xs : Fin n → Point t.val)
     (ts : Fin k → language.Term (Arg α n)) :
     letI := structureOf (view R e true)
-    letI := structureOf (view R t.val true)
+    letI := structureOf (view R t.val high)
     (capGuard ts).Realize (Sum.elim (liftPoint t ∘ v) (fun _ => t)) (liftPoint t ∘ xs) ↔
       ∀ i, ((ts i).realize (Sum.elim v xs)).val < t.val := by
   letI := structureOf (view R e true)
-  letI := structureOf (view R t.val true)
+  letI := structureOf (view R t.val high)
   rw [capGuard, BoundedFormula.realize_foldr_inf]
   constructor
   · intro h i
@@ -72,29 +72,29 @@ private theorem realizes_capGuard {α : Type*} {n k : ℕ}
         List.ofFn (fun j => Relations.boundedFormula₂ Symbol.lt (widened (ts j)) capTerm) :=
       List.mem_ofFn.mpr ⟨i,rfl⟩
     have fact := h _ mem
-    rw [BoundedFormula.realize_rel₂, realize_widened R t v xs (ts i)] at fact
+    rw [BoundedFormula.realize_rel₂, realize_widened R high t v xs (ts i)] at fact
     exact fact
   · intro h p mem
     obtain ⟨i,rfl⟩ := List.mem_ofFn.mp mem
-    rw [BoundedFormula.realize_rel₂, realize_widened R t v xs (ts i)]
+    rw [BoundedFormula.realize_rel₂, realize_widened R high t v xs (ts i)]
     exact h i
 
 /-- Both the interval cut and the interpretation cut are first-order
 definable in the older high view. -/
-theorem realize_translate {α : Type*} (R : Data Ω) {e : Ω} (t : Point e)
-    (lt : t.val < e) {n : ℕ} (φ : language.BoundedFormula α n)
+theorem realize_translate {α : Type*} (R : Data Ω) (high : Bool) {e : Ω} (t : Point e)
+    {n : ℕ} (φ : language.BoundedFormula α n)
     (v : α → Point t.val) (xs : Fin n → Point t.val) :
     letI := structureOf (view R e true)
-    letI := structureOf (view R t.val true)
-    (translate φ).Realize (Sum.elim (liftPoint t ∘ v) (fun _ => t)) (liftPoint t ∘ xs) ↔
+    letI := structureOf (view R t.val high)
+    (translate high φ).Realize (Sum.elim (liftPoint t ∘ v) (fun _ => t)) (liftPoint t ∘ xs) ↔
       φ.Realize v xs := by
   letI := structureOf (view R e true)
-  letI := structureOf (view R t.val true)
+  letI := structureOf (view R t.val high)
   induction φ with
   | falsum => rfl
   | equal u w =>
     change _ = _ ↔ _ = _
-    rw [realize_widened R t v xs u,realize_widened R t v xs w]
+    rw [realize_widened R high t v xs u,realize_widened R high t v xs w]
     exact ⟨fun h => Subtype.ext (congrArg (fun x : Point e => x.val) h),congrArg (liftPoint t)⟩
   | rel sym ts =>
     cases sym with
@@ -102,21 +102,17 @@ theorem realize_translate {α : Type*} (R : Data Ω) {e : Ω} (t : Point e)
       simp only [translate]
       change (widened (ts 0)).realize _ < (widened (ts 1)).realize _ ↔
         (ts 0).realize _ < (ts 1).realize _
-      rw [realize_widened R t v xs (ts 0),realize_widened R t v xs (ts 1)]
+      rw [realize_widened R high t v xs (ts 0),realize_widened R high t v xs (ts 1)]
       rfl
     | row k l =>
       let a i : Point t.val := (ts i).realize (Sum.elim v xs)
       have values i : (widened (ts i)).realize
           (Sum.elim (Sum.elim (liftPoint t ∘ v) (fun _ => t)) (liftPoint t ∘ xs)) =
-          liftPoint t (a i) := realize_widened R t v xs _
-      have older : (∀ x ∈ List.ofFn (liftPoint t ∘ a), x.val < e) := by
-        intro x hx
-        obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hx
-        exact (a i).prop.trans_lt lt
+          liftPoint t (a i) := realize_widened R high t v xs _
       have oldAtom :
           (BoundedFormula.rel (Symbol.row _ l) (widened ∘ ts)).Realize
               (Sum.elim (liftPoint t ∘ v) (fun _ => t)) (liftPoint t ∘ xs) ↔
-            R (List.ofFn (Subtype.val ∘ a)) l := by
+            R (List.ofFn (Subtype.val ∘ a)) l ∧ ((∀ i, (a i).val < e) ∨ l = 1) := by
         change view R e true (List.ofFn _) l ↔ _
         have eq : (fun i => (widened (ts i)).realize
             (Sum.elim (Sum.elim (liftPoint t ∘ v) (fun _ => t)) (liftPoint t ∘ xs))) =
@@ -124,31 +120,22 @@ theorem realize_translate {α : Type*} (R : Data Ω) {e : Ω} (t : Point e)
         simp only [Function.comp_apply]
         rw [eq]
         unfold view
-        rw [List.map_ofFn]
-        simp [Function.comp_def, liftPoint]
-        intro _
-        exact Or.inl (fun i => (a i).prop.trans_lt lt)
+        simp [Function.comp_def,liftPoint,List.map_ofFn, List.mem_ofFn, forall_exists_index]
       have newAtom :
           (BoundedFormula.rel (Symbol.row _ l) ts).Realize v xs ↔
-            R (List.ofFn (Subtype.val ∘ a)) l ∧ ((∀ i, (a i).val < t.val) ∨ l = 1) := by
-        change view R t.val true (List.ofFn a) l ↔ _
+            R (List.ofFn (Subtype.val ∘ a)) l ∧
+              ((∀ i, (a i).val < t.val) ∨ (high = true ∧ l = 1)) := by
+        change view R t.val high (List.ofFn a) l ↔ _
         unfold view
-        simp only [List.map_ofFn,true_and]
-        apply and_congr_right
-        intro _
-        apply or_congr_left
-        constructor
-        · intro h i
-          exact h (a i) (List.mem_ofFn.mpr ⟨i,rfl⟩)
-        · intro h z hz
-          obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hz
-          exact h i
-      by_cases one : l = 1
+        simp [List.map_ofFn, List.mem_ofFn, forall_exists_index]
+      by_cases one : high = true ∧ l = 1
       · rw [translate, if_pos one, oldAtom,newAtom]
         simp [one]
       · rw [translate, if_neg one, BoundedFormula.realize_inf,oldAtom,newAtom,
           realizes_capGuard]
-        simp [one,a]
+        simp only [one,or_false]
+        exact ⟨fun h => ⟨h.1.1,h.2⟩, fun h =>
+          ⟨⟨h.1,Or.inl (fun i => (h.2 i).trans_le t.prop)⟩,h.2⟩⟩
   | imp φ ψ iφ iψ =>
     simp only [translate, BoundedFormula.realize_imp, iφ, iψ]
   | all φ ih =>
@@ -188,13 +175,12 @@ def cutFn {R : Data Ω} {e c : Ω} (f : Map R e c true) (t : Point e)
 
 /-- The map between the older high views restricts to an elementary
 map between the two high views at the marked interior points. -/
-noncomputable def restrictHigh {R : Data Ω} {e c : Ω} (f : Map R e c true)
-    (t : Point e) (te : t.val < e) (tc : (f.fn t).val < c) :
-    Map R t.val (f.fn t).val true := by
+noncomputable def restrictView {R : Data Ω} {e c : Ω} (f : Map R e c true)
+    (t : Point e) (high : Bool) : Map R t.val (f.fn t).val high := by
   letI : language.Structure (Point e) := structureOf (view R e true)
   letI : language.Structure (Point c) := structureOf (view R c true)
-  letI : language.Structure (Point t.val) := structureOf (view R t.val true)
-  letI : language.Structure (Point (f.fn t).val) := structureOf (view R (f.fn t).val true)
+  letI : language.Structure (Point t.val) := structureOf (view R t.val high)
+  letI : language.Structure (Point (f.fn t).val) := structureOf (view R (f.fn t).val high)
   refine ⟨cutFn f t,?_⟩
   intro n φ xs
   let src := Sum.elim (liftPoint t ∘ xs) (fun _ : Unit => t)
@@ -202,19 +188,29 @@ noncomputable def restrictHigh {R : Data Ω} {e c : Ω} (f : Map R e c true)
   have assn : f.fn ∘ src = dst := by
     funext i
     cases i <;> rfl
-  have transport := f.map_formula (translate φ) src
-  change Formula.Realize (translate φ) (f.fn ∘ src) ↔ Formula.Realize (translate φ) src at transport
+  have transport := f.map_formula (translate high φ) src
+  change Formula.Realize (translate high φ) (f.fn ∘ src) ↔
+    Formula.Realize (translate high φ) src at transport
   rw [assn] at transport
-  have src_result : Formula.Realize (translate φ) src ↔ φ.Realize xs := by
+  have src_result : Formula.Realize (translate high φ) src ↔ φ.Realize xs := by
     have eq : liftPoint t ∘ (default : Fin 0 → Point t.val) = default := Unique.eq_default _
     simpa only [Formula.Realize,src,eq] using
-      (realize_translate R t te φ xs (default : Fin 0 → Point t.val))
-  have dst_result : Formula.Realize (translate φ) dst ↔ φ.Realize (cutFn f t ∘ xs) := by
+      (realize_translate R high t φ xs (default : Fin 0 → Point t.val))
+  have dst_result : Formula.Realize (translate high φ) dst ↔ φ.Realize (cutFn f t ∘ xs) := by
     have eq : liftPoint (f.fn t) ∘ (default : Fin 0 → Point (f.fn t).val) = default :=
       Unique.eq_default _
     simpa only [Formula.Realize,dst,eq,Function.comp_assoc] using
-      (realize_translate R (f.fn t) tc φ (cutFn f t ∘ xs) (default : Fin 0 → Point (f.fn t).val))
+      (realize_translate R high (f.fn t) φ (cutFn f t ∘ xs) (default : Fin 0 → Point (f.fn t).val))
   exact dst_result.symm.trans (transport.trans src_result)
+
+@[simp] theorem restrictView_apply {R : Data Ω} {e c : Ω} (f : Map R e c true)
+    (t : Point e) (high : Bool) (x : Point t.val) :
+    (Map.fn (restrictView f t high) x).val = (f.fn (liftPoint t x)).val := rfl
+
+/-- The strict high-to-high clip used in a completion request. -/
+noncomputable abbrev restrictHigh {R : Data Ω} {e c : Ω} (f : Map R e c true)
+    (t : Point e) (_ : t.val < e) (_ : (f.fn t).val < c) :
+    Map R t.val (f.fn t).val true := restrictView f t true
 
 @[simp] theorem restrictHigh_apply {R : Data Ω} {e c : Ω} (f : Map R e c true)
     (t : Point e) (te : t.val < e) (tc : (f.fn t).val < c) (x : Point t.val) :
@@ -225,3 +221,5 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.Clipping
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.Clipping.realize_translate
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.Clipping.restrictHigh
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.Clipping.restrictView

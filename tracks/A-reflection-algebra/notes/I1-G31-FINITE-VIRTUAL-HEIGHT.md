@@ -1,5 +1,9 @@
 # G31: only finite virtual height is needed for each input pattern
 
+**Later refinement:** [interleaved ceilings](I1-G31-INTERLEAVED-CEILINGS.md)
+reduce the sufficient height to L+1. The original L+3 argument is
+retained here for use as an independent bound.
+
 **Set-theoretic proof on paper.** A pattern of length L is ranked if
 there is a virtually (L+3)-huge* cardinal, in the terminology of
 [Gitman–Schindler, Definition 2.3][GS]. Therefore virtual n-huge*

@@ -1,7 +1,9 @@
 # G32 / general I-1: a finite orbit target in the canonical ordinal language
 
-This is a sufficient criterion on the pure-ZFC diagram system, not
-an existence theorem for the required maps. It replaces membership
+This is a Lean-checked sufficient criterion on the pure-ZFC diagram
+system, not an existence theorem for the required maps. The public
+results are cert_of_finite_orbit, full_twoLeaf_of_finite_orbit, and
+general_i1_of_diagram_orbits in ReflectionDiagramOrbit. It replaces membership
 structures by the concrete ordinal language of the checked full
 system. It does not assume that order elementarity alone preserves
 the row predicates.
@@ -13,15 +15,18 @@ the syntactic restriction proof, for the low target add the
 strict new-cap mask to every relation symbol, not just the
 higher-step symbols. The old high view already has all fact
 data strictly below its cap. Thus this change uses the same
-relativization proof as the high-to-high clip.
+relativization proof as the high-to-high clip. Clipping.restrictView
+checks both modes, including the change from high to low at the
+very same caps.
 
 ## A finite orbit is enough for each input
 
 For a valid tape P of length L let B=L+1. Suppose a high-view
 elementary map J between canonical ordinal diagrams at caps
 e<c fixes the ordinals below κ₀ and has a strictly increasing
-finite orbit κ₀,…,κ_(B+1) strictly below e, with
-J(κᵢ)=κ_(i+1) for 0≤i≤B. This is a hypothesis about a
+finite orbit κ₀,…,κ_(B+1) with κ₀,…,κ_B strictly below e and
+J(κᵢ)=κ_(i+1) for 0≤i≤B. The extra ceiling κ_(B+1) need only lie
+below the target cap c, not in the source. This is a hypothesis about a
 first-order relational language with order and the actual
 canonical fact predicates, not the language of membership.
 
@@ -70,4 +75,8 @@ obtained here. In particular the bare-order jump producing the
 first nonempty high fact is not a map preserving arbitrary
 later row predicates. The five facts for the FullStars two-edge
 seed require only a small finite instance, not an infinite
-canonical orbit. This remains an honest construction target.
+canonical orbit. In the checked small instance the orbit indices
+are 0 through 7, with the map acting on the first seven points.
+This remains an honest construction target. See also
+I1-G32-VIRTUAL-ORDINAL-DIAGRAMS for collapsing the carrier
+without losing the ground reflection system.
