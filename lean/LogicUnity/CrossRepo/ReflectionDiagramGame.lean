@@ -161,6 +161,22 @@ noncomputable def losing_obstruction (G : Arena S Q R) : Obstruction G where
       obtain ⟨b,bs,h⟩ := H r
       exact ⟨losing_of_rank h,(stage_le h).trans_lt bs⟩
 
+/-- Both outcomes have existential certificates: a closed family
+of live positions or a rank-labelled obstruction. Incompatible
+certificates cannot coexist even if issued in different models
+sharing the actual arena and the indicated moves. -/
+theorem losing_iff_obstructed (G : Arena S Q R) (s : S) :
+    Losing G s ↔ ∃ O : Obstruction G, s ∈ O.marked := by
+  constructor
+  · intro h
+    exact ⟨losing_obstruction G,h⟩
+  · rintro ⟨O,h⟩
+    exact O.losing s h
+
+theorem supports_iff_no_obstruction (G : Arena S Q R) (s : S) :
+    (∃ W, Supports G W ∧ s ∈ W) ↔ ¬ ∃ O : Obstruction G, s ∈ O.marked := by
+  rw [← not_losing_iff_supported,losing_iff_obstructed]
+
 /-- Substructures retain some positions and requests. The finite
 move operation is inherited, not reinterpreted. -/
 structure Cut (G : Arena S Q R) where

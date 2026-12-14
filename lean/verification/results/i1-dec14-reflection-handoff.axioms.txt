@@ -306,3 +306,9 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.EvenRibbon.ranked_of_tailMap' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame.losing_iff_obstructed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame.supports_iff_no_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

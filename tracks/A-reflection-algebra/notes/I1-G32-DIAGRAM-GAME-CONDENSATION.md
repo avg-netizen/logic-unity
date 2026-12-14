@@ -161,3 +161,29 @@ It does not give the overlapping cap of an odd suitable row,
 or place any of these rows in a full certificate for a valid
 tape. In particular the unconditional width result is distinct
 from the earlier conditional wide literal calls.
+
+## Exact remaining common-tail condition
+
+There is an explicit sufficient inequality rather than a
+requirement to guess individual wide rows. Let the retained
+tail have order type τ with a last point high enough for
+the intended cutoff, and take two elementary cuts u<v
+for that same tail. Write v=u+ξ with ξ>0. Their induced map
+fixes below u and sends u+η to v+η whenever η is in the
+retained tail. Hence on the chart X_i=u+ξ·i it sends X_i
+to X_(i+1). For the finite-orbit interface through index B,
+it suffices that the retained tail contain ξ·B and a
+strictly later offset as the source cap; the final image
+is available at the corresponding target offset. A pattern
+of length L uses B=L+1.
+
+In particular, retaining a tail of additively indecomposable
+length τ with an extra endpoint, and finding two elementary
+cuts with 0<ξ<τ, would supply all the finite orbits at once:
+ξ·n<τ for every finite n. The full rank result would then
+follow by the existing checked orbit construction and
+forcing descent. This is a concrete ZFC construction target,
+not a proved consequence of the club of Skolem cuts.
+The club property alone gives no upper bound on the gap
+between its members; the unconditional disjoint-tail
+construction deliberately does not require such a bound.

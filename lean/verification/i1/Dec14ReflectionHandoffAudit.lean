@@ -156,3 +156,5 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.EvenRibbon.ribbon_clean
 #print axioms ReflectionCertificates.DiagramRecursion.EvenRibbon.cert_of_tailMap
 #print axioms ReflectionCertificates.DiagramRecursion.EvenRibbon.ranked_of_tailMap
+#print axioms ReflectionCertificates.DiagramGame.losing_iff_obstructed
+#print axioms ReflectionCertificates.DiagramGame.supports_iff_no_obstruction
