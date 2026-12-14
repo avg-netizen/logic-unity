@@ -1,0 +1,21 @@
+== ReflectionTernaryHull ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.exists_ternary_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.countable_ternary_operations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionTernaryTallHull ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.capPullback_of_tall_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.clique_of_tall_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.clique_of_gapped_tall_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionTernaryCardinalHull ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.clique_of_cardinal_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

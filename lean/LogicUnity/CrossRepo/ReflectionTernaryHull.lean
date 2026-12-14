@@ -97,10 +97,13 @@ private theorem closed_of_operations {A : Set Ω} (ok : ClosedList A operation) 
     rw [eq]
     exact no.choose_spec.2
 
-private theorem samples_of_operations {A : Set Ω} (ok : ClosedList A operation)
-    {b : Ω} (hb : b ∈ A) (cap : Ω) : Samples A cap := by
+private theorem samplesAll_of_operations {A : Set Ω} (ok : ClosedList A operation)
+    {b : Ω} (hb : b ∈ A) :
+    ∀ (F G : Finset Ω), G ⊆ F → (∀ x∈G,x∈A) →
+      ∃ h : Ω → Ω, (∀ x∈F,h x∈A) ∧ (∀ x∈F,∀ y∈F,x<y → h x<h y) ∧
+        (∀ x∈G,h x=x) ∧ ∀ x∈F,∀ y∈F,∀ z∈F,T x y z → T (h x) (h y) (h z) := by
   classical
-  intro F G _ incl pin
+  intro F G incl pin
   let e := F.orderIsoOfFin rfl
   let v (i : Fin F.card) := (e i).val
   let V := Finset.univ.filter (fun t : Fin F.card × Fin F.card × Fin F.card =>
@@ -156,6 +159,29 @@ private theorem samples_of_operations {A : Set Ω} (ok : ClosedList A operation)
     have ans := good.2.2 t vt
     simpa only [eh _ hx,eh _ hy,eh _ hz,t] using ans
 
+private theorem samples_of_operations {A : Set Ω} (ok : ClosedList A operation)
+    {b : Ω} (hb : b ∈ A) (cap : Ω) : Samples A cap :=
+  fun F G _ incl pin => samplesAll_of_operations ok hb F G incl pin
+
+/-- A countable finitary algebra suffices for exact ternary truth and
+cap-inclusive positive sampling. Cardinal bounds for a closed set
+are not used; this also applies to a tall Chang-shaped hull. -/
+theorem countable_ternary_operations :
+    ∃ f : ℕ → List Ω → Finset Ω, ∀ A : Set Ω, A.Nonempty →
+      (∀ i L,(∀ x∈L,x∈A) → ∀ y∈f i L,y∈A) →
+      Closed A ∧
+      ∀ (F G : Finset Ω), G ⊆ F → (∀ x∈G,x∈A) →
+        ∃ h : Ω → Ω, (∀ x∈F,h x∈A) ∧ (∀ x∈F,∀ y∈F,x<y → h x<h y) ∧
+          (∀ x∈G,h x=x) ∧ ∀ x∈F,∀ y∈F,∀ z∈F,T x y z → T (h x) (h y) (h z) := by
+  obtain ⟨enumerate,surj⟩ := exists_surjective_nat Op
+  refine ⟨operation ∘ enumerate,?_⟩
+  rintro A ⟨b,hb⟩ closed
+  have pos : ClosedList A operation := by
+    intro o L all y response
+    obtain ⟨k,rfl⟩ := surj o
+    exact closed k L all _ response
+  exact ⟨closed_of_operations pos,samplesAll_of_operations pos hb⟩
+
 /-- Small ternary suborder containing any small seed and seated below a regular cut.
 It retains exact finite-reflection truth and all pinned positive tests. -/
 theorem exists_ternary_hull {b : Ω} {B : Set Ω} {c : Cardinal.{u}}
@@ -173,3 +199,4 @@ theorem exists_ternary_hull {b : Ω} {B : Set Ω} {c : Cardinal.{u}}
 end LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.exists_ternary_hull
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.countable_ternary_operations
