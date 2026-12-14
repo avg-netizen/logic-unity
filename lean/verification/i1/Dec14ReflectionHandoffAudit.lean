@@ -16,6 +16,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramFirstFact
 import LogicUnity.CrossRepo.ReflectionDiagramOrbit
 import LogicUnity.CrossRepo.ReflectionBaseCanonical
 import LogicUnity.CrossRepo.ReflectionBaseDiagramExtraction
+import LogicUnity.CrossRepo.ReflectionPortTrace
 
 open LogicUnity.CrossRepo
 
@@ -117,3 +118,7 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.reflect_fact_bounded
 #print axioms ReflectionCertificates.BaseConstruction.markedCuts_of_longPairs
 #print axioms ReflectionCertificates.BaseConstruction.canonical_base_of_triangles
+#print axioms ReflectionCertificates.PortTrace.extend
+#print axioms ReflectionCertificates.PortTrace.clique
+#print axioms ReflectionCertificates.PortTrace.ordinal_base_of_triangle_sequence
+#print axioms ReflectionCertificates.PortTrace.ordinal_base_of_port_trace

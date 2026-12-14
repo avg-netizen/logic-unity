@@ -219,3 +219,13 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.BaseConstruction.canonical_base_of_triangles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortTrace.extend' depends on axioms: [propext]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortTrace.clique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortTrace.ordinal_base_of_triangle_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortTrace.ordinal_base_of_port_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
