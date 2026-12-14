@@ -1,0 +1,15 @@
+Lean 4.32.0-rc1; mathlib 360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.stable_of_locked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.ranked_of_locked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.lockedSingle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.suitableProbe_not_clean' depends on axioms: [propext,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.suitableProbe_ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
