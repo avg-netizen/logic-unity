@@ -39,3 +39,9 @@ gap amplification, and the endpoint
 suitable row has exactly the required cap map by the earlier
 five-core theorem. No separate membership-model assumption
 enters this ordinal theorem.
+
+Any first image v inside the source can be made the exact source
+cap by clipping at v. Strict monotonicity then gives f(v)>v, so
+the iterated bound applies even if the original caps coincide.
+Lean `translated_overlap_iterated_cutoff` therefore strengthens
+the common-tail requirement to ξ≥ω^(ω·ω) and τ>ω^(ω·ω).

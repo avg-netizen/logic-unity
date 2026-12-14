@@ -84,3 +84,24 @@ recursion. These rank/Chang instantiations remain paper set
 theory. They use **no second nested hull**. Neither supplies
 all-row certificates for the forests, unconditional general
 I-1, or a consistency lower bound for the clique.
+
+## The full diagram has its own clique from the same overlap shape
+
+Independently of the canonical ternary predicate T, a high map
+of the **full** canonical diagram with the same a→e→c shape
+first gives the actual step-one triple [a,e,c]/1 by restriction
+to the low views. Step-one facts at the cap are visible in
+the high view. Pull back the same finite ladder test, now
+using only actual full-diagram step-one triples, and obtain
+an infinite clique of those triples. Consequently **any genuine
+canonical suitable odd fact, of any width, already yields every
+Clean forest certificate in the same full canonical diagram**.
+This does not identify the two ternary relations, claim the
+padded full base inside that diagram, or give certificates
+for arbitrary Clean non-forest tapes. Lean checks
+`DiagramRecursion.all_clean_forests_of_suitable`.
+
+The newer [powerset-free supplier](I1-G31-POWERSET-FREE-SUPPLIER.md)
+gives both overlap hypotheses from a 2-iterable cardinal by
+using the shifted second ultrapower directly (paper set theory,
+with the same checked ordinal adapters).

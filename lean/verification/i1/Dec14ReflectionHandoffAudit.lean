@@ -29,6 +29,8 @@ import LogicUnity.CrossRepo.QiEvaluatorTotality
 import LogicUnity.CrossRepo.ReflectionDiagramCriticalGap
 import LogicUnity.CrossRepo.ReflectionDiagramSuitableCore
 import LogicUnity.CrossRepo.ReflectionTernaryOverlap
+import LogicUnity.CrossRepo.ReflectionDiagramOverlapClique
+import LogicUnity.CrossRepo.ReflectionGameCertificateMerge
 
 open LogicUnity.CrossRepo
 
@@ -193,3 +195,10 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.clique_of_overlap
 #print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.full_base_of_clique
 #print axioms ReflectionCertificates.DiagramRecursion.exact_overlap_iterated_gaps
+#print axioms ReflectionCertificates.DiagramRecursion.first_stepOne_of_overlap
+#print axioms ReflectionCertificates.DiagramRecursion.stepOne_clique_of_overlap
+#print axioms ReflectionCertificates.DiagramRecursion.all_clean_forests_of_overlap
+#print axioms ReflectionCertificates.DiagramRecursion.all_clean_forests_of_suitable
+#print axioms ReflectionCertificates.DiagramGame.ordinalTrap_merge
+#print axioms ReflectionCertificates.DiagramGame.support_of_no_ordinalTrap
+#print axioms ReflectionCertificates.DiagramRecursion.translated_overlap_iterated_cutoff

@@ -772,6 +772,34 @@ theorem exact_overlap_iterated_gaps {a e c : Ordinal.{0}}
   obtain ⟨y,qy,yc,sy⟩ := cofC q qc
   exact ((series_gap n sy) q qy).trans yc.le
 
+/-- Any genuine overlap clips to the exact case, so a translated
+overlap needs the full iterated displacement even with coincident caps. -/
+theorem translated_overlap_iterated_cutoff {u v τ ξ : Ordinal.{0}}
+    (f : Map Fact (u+τ) (v+τ) true) (gap : v = u+ξ)
+    (pos : 0 < ξ) (room : ξ < τ)
+    (fixed : ∀ x : Point (u+τ), x.val < u → (f.fn x).val = x.val)
+    (first : ∀ h : u ≤ u+τ, (f.fn ⟨u,h⟩).val = v) :
+    ω ^ ((ω : Ordinal)*ω) ≤ ξ := by
+  have uv : u < v := by rw [gap]; simpa using (isNormal_add_right u).strictMono pos
+  have ve : v ≤ u+τ := gap ▸ (isNormal_add_right u).monotone room.le
+  let t : Point (u+τ) := ⟨v,ve⟩
+  let w := (f.fn t).val
+  let g : Map Fact v w true := Clipping.restrictView f t true
+  have hit : (g.fn ⟨u,uv.le⟩).val = v := by
+    rw [show (g.fn ⟨u,uv.le⟩).val = (f.fn (Clipping.liftPoint t ⟨u,uv.le⟩)).val from
+      Clipping.restrictView_apply f t true _]
+    exact first _
+  have cap : (g.fn ⟨v,show v ≤ v from le_rfl⟩).val = w := Clipping.restrictView_apply f t true _
+  have vw : v < w := by
+    have h := (Clipping.map_lt g ⟨u,uv.le⟩ ⟨v,show v ≤ v from le_rfl⟩).2 uv
+    change (g.fn ⟨u,uv.le⟩).val < (g.fn ⟨v,show v ≤ v from le_rfl⟩).val at h
+    rwa [hit,cap] at h
+  have f' (p : Point v) (pu : p.val < u) : (g.fn p).val = p.val :=
+    (Clipping.restrictView_apply f t true p).trans (fixed (Clipping.liftPoint t p) pu)
+  have bound : u + ω ^ ((ω : Ordinal)*ω) ≤ u+ξ :=
+    gap ▸ (exact_overlap_iterated_gaps uv vw g f' hit cap).2.1 u uv
+  exact (isNormal_add_right u).strictMono.le_iff_le.mp bound
+
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.critical_image_gap
@@ -784,3 +812,4 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.translated_overlap_requires_long_displacement
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.exact_overlap_iterated_gaps
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.translated_overlap_iterated_cutoff
