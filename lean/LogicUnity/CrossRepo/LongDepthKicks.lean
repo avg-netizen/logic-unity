@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.ForeignItemsCalibration
+import LogicUnity.CrossRepo.DepthLimits
 
 /-! The comparison of `longMinimum 1` with the second literal gain, reduced to one
 family of inequalities on the whole-copy tapes (note A-R978).
@@ -27,6 +28,18 @@ private abbrev O := Ordinal.{0}
 dominated by the rank of a later whole-copy tape. -/
 def DepthKicks (i : Roots) : Prop :=
   ∀ n,∀ δ ≤ copyRank i n,∃ k,D δ (scale 0) (copyRank i n) ≤ copyRank i k
+
+/-- The same with the action in place of the depth: the body of depth `δ+1`, over the
+base forest operator, applied to the rank of a whole-copy tape. This is the form a
+literal rank computation produces (compare `ForeignItemsCalibration.contextual_rank`
+at finite depth). -/
+def ActionKicks (i : Roots) : Prop :=
+  ∀ n,∀ δ ≤ copyRank i n,∃ k,E (δ+1) (action 0) (copyRank i n) ≤ copyRank i k
+
+theorem depthKicks_of_action {i : Roots} (h : ActionKicks i) : DepthKicks i := by
+  intro n δ hδ
+  obtain ⟨k,hk⟩ := h n δ hδ
+  exact ⟨k,(DepthLimits.depth_lt_next (calibrates 0) δ _).le.trans hk⟩
 
 /-- Under the kicks the pointer rank is fixed by every depth below itself. -/
 theorem pointer_fixed (i : Roots) (v : RawBLPWellFormed.Valid (read i)) {σ : O}
@@ -78,6 +91,7 @@ theorem long_lt_gain_three (kicks : DepthKicks (.nil : Roots)) :
   exact (long_le_gain_two kicks).trans_lt
     (grow.trans_le (BOGainMultiplication.gain_mul_omega_le_next 1))
 
+#print axioms depthKicks_of_action
 #print axioms pointer_fixed
 #print axioms long_le_pointer
 #print axioms long_le_gain_two

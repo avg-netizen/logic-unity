@@ -1,0 +1,16 @@
+ℹ [4021/4022] Built LogicUnity.CrossRepo.DepthLimits (2.4s)
+info: LogicUnity/CrossRepo/DepthLimits.lean:281:0: 'LogicUnity.CrossRepo.DepthLimits.fixed_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DepthLimits.lean:282:0: 'LogicUnity.CrossRepo.DepthLimits.depth_lt_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DepthLimits.lean:283:0: 'LogicUnity.CrossRepo.DepthLimits.supE_least_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DepthLimits.lean:284:0: 'LogicUnity.CrossRepo.DepthLimits.E_limit_supE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DepthLimits.lean:285:0: 'LogicUnity.CrossRepo.DepthLimits.supE_at_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DepthLimits.lean:286:0: 'LogicUnity.CrossRepo.DepthLimits.supE_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DepthLimits.lean:287:0: 'LogicUnity.CrossRepo.DepthLimits.Tx_supE' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4022/4022] Built LogicUnity.CrossRepo.LongDepthKicks (1.9s)
+info: LogicUnity/CrossRepo/LongDepthKicks.lean:94:0: 'LogicUnity.CrossRepo.LongDepthKicks.depthKicks_of_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/LongDepthKicks.lean:95:0: 'LogicUnity.CrossRepo.LongDepthKicks.pointer_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/LongDepthKicks.lean:96:0: 'LogicUnity.CrossRepo.LongDepthKicks.long_le_pointer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/LongDepthKicks.lean:97:0: 'LogicUnity.CrossRepo.LongDepthKicks.long_le_gain_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/LongDepthKicks.lean:98:0: 'LogicUnity.CrossRepo.LongDepthKicks.long_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/LongDepthKicks.lean:99:0: 'LogicUnity.CrossRepo.LongDepthKicks.long_lt_gain_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4022 jobs).

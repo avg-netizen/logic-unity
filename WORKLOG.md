@@ -3105,3 +3105,13 @@ children are the tape of n pairs; nodes under a head repeat head blocks
 (h;N;N gives (h;N)^(2^m)) and a leaf child gives 2^m sibling nodes.
 Read as depth, the second whole copy already has a body of transfinite
 depth; that reading is not proved.
+
+## 2026-12-13 · Option 1, round 10: limit depths of the action hierarchy (A-R979)
+
+`CrossRepo/DepthLimits.lean` (standard axioms): at every limit depth l
+the supremum of `E j g s`, j < l, is the next common fixed point of the
+lower depths, equals the function `E l` is built from, and is the
+next-range function of `D l f`; `Tx_supE`: a copy head over that
+supremum gives `E (l+1)`. `LongDepthKicks.ActionKicks` implies
+`DepthKicks`. Operator facts only; the rank theorem for a node under a
+copy head is still to be built.
