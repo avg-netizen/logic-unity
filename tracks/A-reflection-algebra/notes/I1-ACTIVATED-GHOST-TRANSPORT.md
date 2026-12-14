@@ -122,3 +122,138 @@ The example is a control for failure of literal transport, not a
 claim of numerical rank decrease or a counterexample to I-1.
 It separates initial spacer activation from subsequent blocking,
 and pins the missing obligation for any monotonic padding proof.
+
+## 4. A persistent bound on reachable extra heads
+
+Initially every zero spacer is bounded above by the head of its
+nearest matched row on the left. This property propagates, even
+after activation. A successful copy interval starts at a matched
+owner. Hence any extra triangle in the copied interval carries
+its nearest left matched owner into the same write. The two
+heads are compared by the same increasing partial action and
+their order is preserved. Right-to-left completion can replace
+the matched row by several faces, but the last such face has the
+same head up to the same increasing address change; it remains
+the nearest matched row on the left. Prefix cuts cannot remove
+that preceding matched row without removing the triangle.
+Thus after every successful paired move and trimming, the extra
+head is at most that of its left neighbor in the matched chart.
+
+Consequently a propagated blocking head lies **strictly below**
+its nearest matched left head in the donor interval. The
+matched left head is a successful donor read, and equality would
+make the extra read successful as well. In the actual obstruction
+above these heads are 7 and 9 respectively. Dominance is necessary
+for a propagated tracker but does not by itself prevent blocking.
+
+There is a numerical warning about lifting this invariant. Take
+the base, five native roots at owners 3 through 7, and the
+terminal [3,5,8,9]/1. Its M adds three roots: the rank is 8.
+Insert one extra triangle [4,6,7]/1 at owner 6, shifting later
+rows. The extra read of 4 is between the terminal's head and
+lower cut, unpinned; the terminal deletes instead. On the
+resulting unary trace the extra triangle later adds only two
+roots, giving rank 7. This example starts with an **arbitrary
+positive extra head against a preceding head of zero**. It is
+not reachable as a propagated tracker from ordinary zero
+spacers by the rules above. It refutes unconditional monotonicity
+for arbitrary extra triangles, but not for genuinely propagated
+ones. The executable audit verifies both unary ranks and the
+failure of left-neighbor dominance in this second control.
+
+## 5. An unconditional reflection theorem for shared left reads
+
+A stronger condition *is* closed and eliminates all false blocking.
+Require the head of every extra triangle to be an actual entry,
+other than the final next-address entry, of its nearest preceding
+matched row. This condition is about equality of the selected
+address, not just the inequality proved in section 4.
+
+Whenever a donor interval contains the triangle it also contains
+that preceding matched row: the interval starts at a matched owner,
+and the preceding matched row is between that start and the
+triangle. The native copy already has to read the shared address
+successfully in the preceding row. So the extra triangle cannot
+introduce a missing-pin failure. Both occurrences are mapped by
+the same actual entry function, preserving the witness. No
+assumption about whether the active terminal has head zero is used.
+
+The witness survives the sweep too. The last completion face of
+the preceding matched row keeps all its old entries except its
+old next-address entry, and stays the nearest matched row on the
+left. Its subsequent shifts apply to both occurrences of the
+witness. Without a completion that row is unchanged except for
+the same global relabeling. Cutting a right suffix cannot remove
+the preceding matched row while retaining its associated triangle.
+Thus the condition is preserved by every propagated literal
+call and by the trims used in the rank-reflection proof.
+
+**Unconditional consequence.** For any valid complete native tape,
+insert arbitrary zero spacers only after native rows whose head
+is zero. Then *if the resulting spaced tape is ranked, so is the
+native tape, with rank no greater*. More generally the same
+conclusion permits an arbitrary initial extra head selected from
+the preceding native row's entries other than its final next
+address, transported to the spaced chart. This is a sufficient
+syntactic condition on the **initial** tape and spacing, not a
+hypothesis about all its future copy traces. Indeed every initial
+extra head is zero and shares the preceding row's first entry.
+The propagated extra triangles can acquire positive heads and can
+cross later donor intervals; the invariant still supplies their
+reads. The higher rank 2→4 example from the first spacer note
+already satisfies the initial condition, so reflection here does
+not imply numerical rank equality in the other direction.
+
+Mere left-neighbor inequality is not enough, even for numerical
+rank reflection on an arbitrary tracker satisfying it. For
+example, take the base, native roots at owners 3, 4, 5, 7, 8,
+the triangle [5,6,7]/1 at owner 6, and the terminal [3,5,9,10]/1
+at owner 9. Insert [4,7,8]/1 as an extra immediately after the
+native owner 6, re-spacing the later native rows. The extra's
+head 4 is below the preceding head 5 but is not a read of that
+row. It blocks the terminal M, and the two unary traces give
+native rank 10 and tracked rank 9. This is an arbitrary
+initialized extra, not a counterexample to the shared-read
+theorem or a claim that this tracker is reachable from zero
+spacers.
+
+The companion audit tests the shared-read invariant through
+more than twenty thousand actual matched calls including
+head-zero writes crossing ghosts, limit openings, and states
+with active extra triangles. These are source-faithful executable
+checks of the paper transport, not Lean verification.
+
+## 6. Shared-read gaps can amplify the rank exponentially
+
+The one-way inequality is sharp even with the new invariant.
+On the rank-2 unary tape in the spacer note, put k successive
+spacers after owner 3. All share its literal zero. The exact
+padded rank is **2^(k+1)**, so no finite additive correction
+uniform in the gap widths can restore equality.
+
+Here is a reusable doubling calculation. Over a stable ranked
+prefix H, let B be a nonempty block of zero triangles and native
+successors, starting at owner a ≥ 3, with r native successors.
+Append k pointer triangles, each pointing to a. The rank is
+rank(H) + r·2^k, with ordinary ordinal addition on the left.
+
+For k=0, B peels off by its deletion/successor clauses. For k+1,
+the last triangle performs an affine M. It is replaced by an
+ordinary copy of B and the preceding k pointer triangles.
+The copied pointers are rebased to the first owner of the
+copied B. Completion is trivial: H is stable and its gap
+tests are unchanged, the triangles are unsuitable, and the
+native successor gaps stop at the base. The earlier block
+with k pointers has rank rank(H) + r·2^k by induction. The new
+attached block with k rebased pointers contributes another
+r·2^k by the same induction over that stable ranked prefix.
+The M itself does not add to the rank.
+
+In the displayed k-spacer tape the first head-zero M copies
+the interval from owner 3 through the k spacers inclusive,
+right before the native successor. Its copy map sends zero
+to owner 3. Hence its child is the doubling calculation with
+H the two base rows, B the k+1 zero triangles followed by one
+native successor and one zero triangle, and k+1 appended
+pointers to owner 3. Here r=1 and rank(H)=0. The tests verify
+the unary widths and ranks for k from 0 through 9.

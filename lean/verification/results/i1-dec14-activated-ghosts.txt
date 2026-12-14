@@ -3,3 +3,8 @@ Literal replay (native/padded length and case):
 12 14 M M
 14 16 M del
 Blocking donor/entry: padded owner 13, name 7 in [5,12) unpinned.
+Left-neighbor dominance survives both writes (blocking 7 is below preceding head 9).
+Arbitrary-extra control: ranks 8 and 7, outside the propagated spacing invariant.
+Dominated but unshared extra: literal ranks 10 and 9.
+Shared-left-read audit: {'seeds': 2605, 'edges': 21291, 'zero_head_writes_across_ghosts': 1450, 'positive_ghost_states': 3125, 'including_after_a_limit': 778}
+Guarded k-spacer family, k=0..9, exact rank: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]

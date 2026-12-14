@@ -194,11 +194,11 @@ def paired_expand(p, phi, m):
     assert delete_trailing(Q, f)[0] == inflate(q, delete_trailing(Q, f)[1])
 
 
-def unary_rank_trace(p):
+def unary_rank_trace(p, max_steps=50):
     """Exact rank on these controls: no limit cases occur on the trace."""
     rank = 0
     lengths = [len(p)]
-    for _ in range(50):
+    for _ in range(max_steps):
         assert valid(p)
         case = classify(p)
         if case == "zero":

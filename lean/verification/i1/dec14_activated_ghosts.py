@@ -5,8 +5,8 @@ Uses the source-faithful RawBLP mirror from the spacer transport audit,
 not an assumed pure pointer rewriting rule.
 """
 from dec14_spacer_transport import (
-    BASE, ap_entry, classify, complete, copied_phi, copy, inflate,
-    insert_phi, materialize, plan, suitable, valid,
+    BASE, Random, combinations, ap_entry, classify, complete, copied_phi, copy, expand, inflate,
+    insert_phi, materialize, plan, root, suitable, unary_rank_trace, valid,
 )
 
 
@@ -25,6 +25,25 @@ def check_matched(native, padded, f):
             assert len(s) == 3 and l == 1 and s[0] in ptrs
             ghosts[j] = s[0]
     return ghosts
+
+
+def left_dominated(native, padded, f):
+    """A retained extra head is bounded by the actual immediately preceding image row's head."""
+    ghosts = check_matched(native, padded, f)
+    for j,y in ghosts.items():
+        owner = max(i for i in f[1:-1] if i < j)
+        if y > padded[owner-1][0][0]:
+            return False
+    return True
+
+
+def has_left_read(native, padded, f):
+    ghosts = check_matched(native,padded,f)
+    for j,y in ghosts.items():
+        owner = max(i for i in f[1:-1] if i < j)
+        if y not in padded[owner-1][0][:-1]:
+            return False
+    return True
 
 
 def transport_m(native, padded, f):
@@ -55,12 +74,12 @@ def test():
     )
     f = (0,1,2,3,5,6,7,8,9,10,11,12)
     P = inflate(p,f)
-    assert check_matched(p,P,f) == {4:0}
+    assert check_matched(p,P,f) == {4:0} and left_dominated(p,P,f)
     q,Q,g = transport_m(p,P,f)
     assert all(not suitable(row) or plan(w,i)==() for w in (q,Q) for i,row in enumerate(w,1))
-    assert check_matched(q,Q,g) == {4:0,13:7}
+    assert check_matched(q,Q,g) == {4:0,13:7} and left_dominated(q,Q,g)
     r,R,h = transport_m(q,Q,g)
-    assert check_matched(r,R,h) == {4:0,13:7}
+    assert check_matched(r,R,h) == {4:0,13:7} and left_dominated(r,R,h)
     assert h[-2] == len(R)
     assert classify(r) == "M" and classify(R) == "del"
 
@@ -75,6 +94,113 @@ def test():
     for x,y in ((p,P),(q,Q),(r,R)):
         print(len(x), len(y), classify(x), classify(y))
     print("Blocking donor/entry: padded owner 13, name 7 in [5,12) unpinned.")
+    print("Left-neighbor dominance survives both writes (blocking 7 is below preceding head 9).")
+
+    # This triangle is not asserted to have arisen from an initially
+    # zero spacer. In fact it violates left-neighbor dominance.
+    p = BASE + tuple(((0,1,2,j,j+1),2) for j in range(3,8)) + (((3,5,8,9),1),)
+    f = tuple(x + (x >= 6) for x in range(len(p)+2))
+    padded = inflate(p,f)
+    forged = padded[:5] + (((4,6,7),1),) + padded[6:]
+    assert check_matched(p,forged,f) == {6:4}
+    assert not left_dominated(p,forged,f)
+    assert classify(p) == "M" and classify(forged) == "del"
+    assert unary_rank_trace(p) == (8,(8,10,9,8,7,6,5,4,3,2))
+    assert unary_rank_trace(forged) == (7,(9,8,7,6,7,6,5,4,3,2))
+    print("Arbitrary-extra control: ranks 8 and 7, outside the propagated spacing invariant.")
+
+    # Inequality alone does not give rank reflection either.
+    r = BASE + tuple(((5,j,j+1),1) if j==6 else ((0,1,2,j,j+1),2)
+                     for j in range(3,9)) + (((3,5,9,10),1),)
+    g = tuple(x+(x>=7) for x in range(len(r)+2))
+    spaced = inflate(r,g)
+    extra = spaced[:6] + (((4,7,8),1),) + spaced[7:]
+    assert left_dominated(r,extra,g)
+    assert not has_left_read(r,extra,g)
+    assert classify(r) == "M" and classify(extra) == "del"
+    assert unary_rank_trace(r)[0] == 10 and unary_rank_trace(extra)[0] == 9
+    print("Dominated but unshared extra: literal ranks 10 and 9.")
+
+def transport_e(p,P,f,m):
+    a = p[-1][0][-3]
+    q,Q,g = p[:-1],P[:-1],f[:-1]
+    assert has_left_read(q,Q,g)
+    for _ in range(m):
+        n,N = len(q)+1,len(Q)+1
+        t,T = q+(((a,n,n+1),1),), Q+(((g[a],N,N+1),1),)
+        g = copied_phi(t,g+(N+1,))
+        q,Q = copy(t),copy(T)
+        assert has_left_read(q,Q,g)
+    assert q==expand(p,m) and Q==expand(P,m)
+    return q,Q,g
+
+
+def test_left_read_rank_reflection():
+    rng = Random(4310)
+    pools = {}
+    for n in range(3,10):
+        pool = []
+        for w in range(3,min(n+2,9)+1):
+            steps = ((w-1)//2,) if w % 2 else (1,) if w==4 else (w//2,w//2-1)
+            pool.extend((r+(n,n+1),l) for r in combinations(range(n),w-2) for l in steps)
+        pools[n]=pool
+    totals = dict(seeds=0,edges=0,zero_head_writes_across_ghosts=0,
+                  positive_ghost_states=0,including_after_a_limit=0)
+    for _ in range(3000):
+        n=rng.randrange(4,10)
+        p=BASE+tuple((((0,1,2,j,j+1),2) if rng.random()<.3 else rng.choice(pools[j]))
+                     for j in range(3,n+1))
+        if any(suitable(r) and plan(p,i) for i,r in enumerate(p,1)):
+            continue
+        f=[0,1,2]
+        for i in range(3,n+1):
+            f.append(f[-1]+1+(rng.randrange(3) if p[i-2][0][0]==0 else 0))
+        f=tuple(f+[f[-1]+1])
+        P=inflate(p,f)
+        assert has_left_read(p,P,f)
+        totals["seeds"] += 1
+        for k in range(10):
+            if len(p)>65 or len(P)>100:
+                break
+            assert has_left_read(p,P,f)
+            if any(h>0 for h in check_matched(p,P,f).values()):
+                totals["positive_ghost_states"] += 1
+            c=classify(p)
+            assert c==classify(P)
+            if c=="zero":
+                break
+            totals["edges"] += 1
+            if c=="M":
+                t,l=p[-1]
+                a,b=t[-l-2],t[-l-1]
+                if t[0]==0 and f[b]-f[a]>b-a:
+                    totals["zero_head_writes_across_ghosts"]+=1
+                p,P,f=transport_m(p,P,f)
+            elif c=="E":
+                p,P,f=transport_e(p,P,f,rng.randrange(1,3))
+                totals["including_after_a_limit"]+=1
+            else:
+                p,P,f=p[:-1],P[:-1],f[:-1]
+            assert has_left_read(p,P,f)
+            P,f=P[:f[-2]],f[:-1]+(f[-2]+1,)
+    assert all(totals.values())
+    print("Shared-left-read audit:", totals)
+
+
+def test_exact_doubling():
+    p = BASE+(root(3),((0,1,2,4,5),2),root(5),((0,1,3,4,6,7),2))
+    checked = []
+    for k in range(10):
+        f = tuple(x + k*(x>=4) for x in range(len(p)+2))
+        spaced = inflate(p,f)
+        assert has_left_read(p,spaced,f)
+        rank, lengths = unary_rank_trace(spaced,max_steps=20000)
+        assert rank == 2**(k+1)
+        checked.append(rank)
+    print("Guarded k-spacer family, k=0..9, exact rank:", checked)
+
 
 if __name__ == "__main__":
     test()
+    test_left_read_rank_reflection()
+    test_exact_doubling()
