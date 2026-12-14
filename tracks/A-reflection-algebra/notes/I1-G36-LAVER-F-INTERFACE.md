@@ -61,7 +61,36 @@ bounded certificate inside those models. It does not establish
 amenability for application graphs. Simply substituting the
 virtual or shifted maps into the cited theorem is unjustified.
 
-This is a missing bridge, not an impossibility result. For a
+### The graph obstruction is real in the ground L
+
+In the virtual rank setting some small graphs really are ground.
+As in [Gitman–Schindler, Proposition 4.3][GS], if a set X has
+a ground enumeration f:κ→X in the source and ranks fit, then the
+restriction of j to X can be reconstructed from the two ground
+sets f and j(f): it sends f(ξ) to j(f)(ξ), since each ξ<κ is
+fixed. This argument does not apply to the full powerset of κ.
+
+In fact when the ground satisfies V=L, the restriction to
+its entire P(κ) is **not ground**, provided the source rank
+contains the sequences of subsets of κ of length less than κ
+(as it does at the finite virtual heights used here).
+Otherwise in L separate
+
+    U = { A ⊆ κ : κ ∈ j(A) }
+
+using that graph as a parameter. Elementarity proves this is a
+nonprincipal κ-complete ultrafilter in the ground: complements
+and intersections of ground families of length less than κ
+commute with the embedding, and singleton points below κ are
+fixed. This would make κ measurable in L itself, contrary to
+[Scott's theorem][Scott]. The same observation excludes the
+ground graph on any larger rank containing all these subsets.
+Increasing the virtual rank margin alone never repairs this
+specific failure. This is compatible with the finite virtual
+hypotheses, which can hold in L; the ordinal-diagram proof
+correctly does not need the missing restriction.
+
+This is a missing bridge for totality, not an impossibility result for other proofs. For a
 genuine weakening one can try to isolate exactly the finite
 applications used in the nonvirtual proof and give acceptable
 codes for those graphs, or bypass application and obtain the
@@ -70,3 +99,6 @@ totality of the separate Laver-table-yarn functions follows.
 
 [DJ]: https://arxiv.org/pdf/math/9209202
 [Qi]: https://arxiv.org/html/2501.06733v5
+
+[GS]: https://victoriagitman.github.io/files/virtualLargeCardinalsEdited.pdf
+[Scott]: https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/dana-scott-measurable-cardinals-and-constructible-sets-bulletin-de-l-academie-polonaise-des-sciences-serie-des-sciences-mathematiques-astronomiques-et-physiques-vol-9-1961-pp-521524/1233D0DF8130A702644E83D5B1C1B776

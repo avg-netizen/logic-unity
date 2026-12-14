@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.ReflectionTernaryFirstSource
 import LogicUnity.CrossRepo.ReflectionDiagramEvenHull
 import LogicUnity.CrossRepo.ReflectionDiagramVirtualHullExists
 import LogicUnity.CrossRepo.ReflectionInterpolation
@@ -234,3 +235,8 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramVirtual.exists_even_hulls
 #print axioms ReflectionCertificates.DiagramVirtual.exists_even_fact
 #print axioms ReflectionCertificates.DiagramVirtual.ranked_evenRibbon
+
+#print axioms ReflectionCertificates.RecursiveTriples.source_samples
+#print axioms ReflectionCertificates.RecursiveTriples.first_source_iff_joint
+#print axioms ReflectionCertificates.RecursiveTriples.stable_of_uncountable_initial
+#print axioms ReflectionCertificates.RecursiveTriples.earlier_global_ports_of_initial_source

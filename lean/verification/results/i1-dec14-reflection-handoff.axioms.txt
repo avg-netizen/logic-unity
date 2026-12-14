@@ -484,3 +484,12 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.ranked_evenRibbon' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.source_samples' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.first_source_iff_joint' depends on axioms: [propext,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.stable_of_uncountable_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.earlier_global_ports_of_initial_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

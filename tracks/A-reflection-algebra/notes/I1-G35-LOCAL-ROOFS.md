@@ -62,3 +62,8 @@ valid in V. Thus L has an infinite clique as well, and the
 same compression within L moves it below its own ω₁. This is
 an absoluteness criterion, not a proof that such a branch exists
 or a lower bound on its consistency strength.
+
+[First sources and absoluteness](I1-G35-FIRST-SOURCE-AND-ABSOLUTENESS.md)
+records the exact simultaneous test for a regular middle to
+start a new row, and why set forcing cannot change either
+canonical G35 existence statement.
