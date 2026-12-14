@@ -574,3 +574,15 @@ Reads from, and never writes to: `projects/inverse/logic-lineages` (problem regi
 lane results, collected papers), `projects/inverse/paper19-complexity` (postmortem),
 `projects/thesis-catalog/research/millennium-lanes/B15-pnp` (paused). Results inherited
 from those are marked INHERITED with a path.
+
+### General I-1: certificates by reflection (A-R988, 2026-12-14)
+
+A conditional route to the full statement that uses no embedding and no
+change of model. A *system* is a set of lists of points of a linear order
+that reflects finite configurations downward; a *certificate* of a
+pattern assigns increasing points to its names so that its calling rows
+and the pointer triples of its limit rows are in the system. In Lean
+(`lean/LogicUnity/CrossRepo/ReflectionCertificatesClean.lean`, standard
+axioms): a valid clean pattern with a certificate over a well-order has
+a rank. Whether every valid clean pattern has a certificate is open;
+completion is not covered. Note: `tracks/A-reflection-algebra/notes/A-R988.md`.

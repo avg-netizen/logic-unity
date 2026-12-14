@@ -1,0 +1,28 @@
+# python3 tracks/A-reflection-algebra/code/i1_reflection_certificates.py ROWS, for ROWS = 1, 2, 3 (2026-12-14, main thread, A-R988)
+rows above the base: 1
+M                      4
+case M                 4
+case del               2
+case successor         1
+copy checked           5
+patterns               7
+rows above the base: 2
+E checked              7
+M                      67
+M with completion      1
+case M                 67
+case del               31
+case limit             7
+case successor         7
+copy checked           81
+patterns               112
+rows above the base: 3
+E checked              224
+M                      2389
+M with completion      132
+case M                 2389
+case del               1307
+case limit             224
+case successor         112
+copy checked           2725
+patterns               4032

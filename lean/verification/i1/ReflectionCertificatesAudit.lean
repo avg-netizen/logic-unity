@@ -1,0 +1,23 @@
+import LogicUnity.CrossRepo.ReflectionCertificatesClean
+
+/-! Axiom audit for the certificate theorems (A-R988). -/
+
+open LogicUnity.CrossRepo.ReflectionCertificates
+
+#print axioms cert_dropLast
+#print axioms cert_copiedWith
+#print axioms cert_copied
+#print axioms cert_copies
+#print axioms acc_of_cert
+#print axioms clean_ranked_of_cert
+#print axioms CleanRows.holds_image
+#print axioms CleanRows.holds_copy
+#print axioms CleanRows.holds_shift
+#print axioms CleanRows.cert_copied
+#print axioms CleanRows.cert_copies
+#print axioms CleanRows.clean_ranked_of_cert
+#print axioms CleanRows.single
+#print axioms CleanRows.omega_cert
+#print axioms CleanRows.caller_cert
+#print axioms CleanRows.omega_ranked
+#print axioms CleanRows.caller_ranked

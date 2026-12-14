@@ -3200,3 +3200,15 @@ least closed ordinal above x), `OM_lt_closed`, `closed_from`. G23's
 values for the one-leaf block agree with the grammar's formula; its
 Veblen-over-F_0 identifications and its conjecture on gain 2 are not
 checked.
+
+## 2026-12-14 · General I-1: certificates by reflection (A-R988)
+
+At the user's direction the main thread turned from the calibration of
+p_BO to the full statement. `ReflectionCertificates.lean` and
+`ReflectionCertificatesClean.lean` (standard axioms, 3,606 jobs):
+a clean valid pattern with a certificate in a reflecting system over a
+well-order has a rank (`CleanRows.clean_ranked_of_cert`). The copy,
+the limit expansion and the deletion each lower the top point in the
+same system; no model change. A one-fact system on the ordinals
+certifies two small patterns. Executed check on 4,151 patterns.
+Not proved: that certificates exist (`Fresh` stays open); completion.

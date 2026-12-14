@@ -1,0 +1,41 @@
+# lake build LogicUnity.CrossRepo.ReflectionCertificatesClean; lake env lean verification/i1/ReflectionCertificatesAudit.lean (2026-12-14, main thread, A-R988)
+Build completed successfully (3606 jobs).
+'LogicUnity.CrossRepo.ReflectionCertificates.cert_dropLast' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.cert_copiedWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.cert_copied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.cert_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.acc_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.clean_ranked_of_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.holds_image' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.holds_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.holds_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.cert_copied' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.cert_copies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.clean_ranked_of_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.omega_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.caller_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.omega_ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.caller_ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
