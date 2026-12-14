@@ -201,3 +201,15 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.BaseConstruction.canonical_base' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseExtraction.extractedMiddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseExtraction.diagram_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseExtraction.diagram_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.reflect_fact_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

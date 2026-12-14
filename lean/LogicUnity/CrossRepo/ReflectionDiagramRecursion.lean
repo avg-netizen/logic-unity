@@ -203,11 +203,11 @@ theorem fact_iff_candidate {xs : List Ω} {c : Ω} {l : ℕ}
     rfl
 
 /-- All lower test facts are visible in both modes. -/
-theorem reflect_with_map {a e c : Ω} {xs : List Ω} {l : ℕ} {high : Bool}
+theorem reflect_with_map_bounded {a e c : Ω} {xs : List Ω} {l : ℕ} {high : Bool}
     (f : Map Fact e c high) (P : Pins f.fn a (xs ++ [c]) l) (ae : a ≤ e)
     (F : Finset Ω) (below : ∀ x ∈ F, x < c)
     (source_le : ∀ i x y, xs[i]? = some x → xs[i+l]? = some y → x ≤ e) :
-    ∃ h : Ω → Ω, (∀ x ∈ F, ∀ y ∈ F, x < y → h x < h y) ∧
+    ∃ h : Ω → Ω, (∀ x ∈ F, h x ≤ e) ∧ (∀ x ∈ F, ∀ y ∈ F, x < y → h x < h y) ∧
       (∀ x ∈ F, x < a → h x = x) ∧
       (∀ i x y, xs[i]? = some x → xs[i+l]? = some y → y ∈ F → h y = x) ∧
       (∀ ys m, Fact ys m → (∀ y ∈ ys, y ∈ F) → Fact (ys.map h) m) := by
@@ -227,7 +227,10 @@ theorem reflect_with_map {a e c : Ω} {xs : List Ω} {l : ℕ} {high : Bool}
     rw [eh x hx]
     have pair : v ⟨x,hx⟩ = f.fn p := Subtype.ext eq.symm
     exact congrArg Subtype.val (gp ⟨x,hx⟩ p pair)
-  refine ⟨h,?_,?_,?_,?_⟩
+  refine ⟨h,?_,?_,?_,?_,?_⟩
+  · intro x hx
+    rw [eh x hx]
+    exact (g ⟨x,hx⟩).prop
   · intro x hx y hy xy
     rw [eh x hx,eh y hy]
     exact gm ⟨x,hx⟩ ⟨y,hy⟩ xy
@@ -262,9 +265,20 @@ theorem reflect_with_map {a e c : Ω} {xs : List Ω} {l : ℕ} {high : Bool}
         _ = _ := by rw [← List.map_map, List.attach_map_subtype_val]
     rwa [map_eq] at moved
 
-theorem reflect_fact (xs : List Ω) (c : Ω) (l : ℕ) (A : Fact (xs ++ [c]) l)
-    (F : Finset Ω) (before : ∀ x ∈ F, x < c) :
+theorem reflect_with_map {a e c : Ω} {xs : List Ω} {l : ℕ} {high : Bool}
+    (f : Map Fact e c high) (P : Pins f.fn a (xs ++ [c]) l) (ae : a ≤ e)
+    (F : Finset Ω) (below : ∀ x ∈ F, x < c)
+    (source_le : ∀ i x y, xs[i]? = some x → xs[i+l]? = some y → x ≤ e) :
     ∃ h : Ω → Ω, (∀ x ∈ F, ∀ y ∈ F, x < y → h x < h y) ∧
+      (∀ x ∈ F, x < a → h x = x) ∧
+      (∀ i x y, xs[i]? = some x → xs[i+l]? = some y → y ∈ F → h y = x) ∧
+      (∀ ys m, Fact ys m → (∀ y ∈ ys, y ∈ F) → Fact (ys.map h) m) := by
+  obtain ⟨h,_,good⟩ := reflect_with_map_bounded f P ae F below source_le
+  exact ⟨h,good⟩
+
+theorem reflect_fact_bounded (xs : List Ω) (c : Ω) (l : ℕ) (A : Fact (xs ++ [c]) l)
+    (F : Finset Ω) (before : ∀ x ∈ F, x < c) :
+    ∃ h : Ω → Ω, (∀ x ∈ F, h x < c) ∧ (∀ x ∈ F, ∀ y ∈ F, x < y → h x < h y) ∧
       (∀ x ∈ F, (∀ z ∈ xs, x < z) → h x = x) ∧
       (∀ i x y, xs[i]? = some x → xs[i+l]? = some y → y ∈ F → h y = x) ∧
       (∀ ys m, Fact ys m → (∀ y ∈ ys, y ∈ F) → Fact (ys.map h) m) := by
@@ -290,14 +304,23 @@ theorem reflect_fact (xs : List Ω) (c : Ω) (l : ℕ) (A : Fact (xs ++ [c]) l)
     apply le_idx i x lift
     simp only [dist,List.length_append,List.length_singleton]
     omega
-  obtain ⟨h,hm,hf,hp,hr⟩ := reflect_with_map f pins ae F before source_le
-  refine ⟨h,hm,?_,hp,hr⟩
+  obtain ⟨h,hb,hm,hf,hp,hr⟩ := reflect_with_map_bounded f pins ae F before source_le
+  refine ⟨h,fun x hx => (hb x hx).trans_lt ec,hm,?_,hp,hr⟩
   intro x hx cut
   apply hf x hx
   apply cut a
   have nonempty : xs ≠ [] := by intro eq; simp [eq] at enough
   have hda : xs.head? = some a := by simpa only [List.head?_append_of_ne_nil _ nonempty] using hd
   exact List.mem_of_head? hda
+
+theorem reflect_fact (xs : List Ω) (c : Ω) (l : ℕ) (A : Fact (xs ++ [c]) l)
+    (F : Finset Ω) (before : ∀ x ∈ F, x < c) :
+    ∃ h : Ω → Ω, (∀ x ∈ F, ∀ y ∈ F, x < y → h x < h y) ∧
+      (∀ x ∈ F, (∀ z ∈ xs, x < z) → h x = x) ∧
+      (∀ i x y, xs[i]? = some x → xs[i+l]? = some y → y ∈ F → h y = x) ∧
+      (∀ ys m, Fact ys m → (∀ y ∈ ys, y ∈ F) → Fact (ys.map h) m) := by
+  obtain ⟨h,_,good⟩ := reflect_fact_bounded xs c l A F before
+  exact ⟨h,good⟩
 
 theorem pointer_fact (x₀ x₁ x₂ a b c : Ω)
     (prior : Fact [x₀,x₁,x₂] 1) (A : Fact [x₀,x₁,x₂,a,b,c] 3) : Fact [a,b,c] 1 := by
