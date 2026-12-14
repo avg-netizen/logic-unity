@@ -16,6 +16,7 @@ def Term.word : Term z → Word
   | .copy b k => b.word.join (.headed .copy k.word)
   | .omega => .headed .unit (.headed .mark (.headed .unit .empty))
   | .om i => i.word.join LogicUnity.CrossRepo.ForeignItemAtom.word
+  | .kf => .headed .mark (.headed .unit .empty)
 
 def Term.rows (t : Roots) := base ++ t.word.emit emptyRegs 3
 
@@ -86,6 +87,16 @@ theorem read_om (c : Cursor) (i : Items) :
       [([c.addr i.word,c.addr i.word+1,c.addr i.word+2,c.addr i.word+3],1)] := by
   simp [read_eq,Term.word,Word.join,Word.headed,Word.empty,addr,Tag.row,Tag.down,
     LogicUnity.CrossRepo.ForeignItemAtom.word,List.append_assoc,Nat.add_assoc]
+/-- The forest element after a unit gives the rows of the pair after the list. -/
+theorem read_unit_kf (c : Cursor) (i : Items) : c.read (.unit i .kf) = c.read (.om i) := by
+  simp [read_eq,Term.word,Word.join,Word.headed,Word.empty,addr,Tag.row,Tag.down,
+    LogicUnity.CrossRepo.ForeignItemAtom.word,List.append_assoc,Nat.add_assoc]
+/-- The forest element is the marker row of an empty marker followed by one short row. -/
+theorem read_kf (c : Cursor) :
+    c.read .kf = (c.enter .mark (Term.nil : Forest).word).front ++
+      [([c.e.p,c.start,c.start+1,c.start+2],1)] := by
+  simp [read_eq,enter,Term.word,Word.join,Word.headed,Word.empty,extra,addr,front,
+    Tag.row,Tag.down,List.append_assoc,Nat.add_assoc]
 def Bounded (c : Cursor) := c.e.All (· < c.start)
 
 theorem bounded_enter (c : Cursor) (h : Tag) (w : Word) (hc : c.Bounded) : (c.enter h w).Bounded := by

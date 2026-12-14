@@ -3157,3 +3157,17 @@ all below `longMinimum 1`, so the exposed pointer `part 1 5`
 `longMinimum 1` (`part_rank`). With that rank as the first leaf step and
 A-R975's multiplier afterwards, `long_lt_gain_two : longMinimum 1 < gain 2`.
 Standard axioms; audit extended (29 theorems).
+
+## 2026-12-13 · Option 1, round 15: the pair as a forest element; pointers over forests (A-R985)
+
+Statement pin `verification/i1/BigVeblenWitnessPin.lean`. Grammar: forest
+atom `kf` (the pair's marker and short row), with the four-call move at
+the forest cursor (`four_moves_forest`); the rank theorem stays exact.
+`DeepForestPointer.lean`: an operator that dominates OM has a closed
+supremum of iterates (`closed_of_dominates`); the pointer over any forest
+dominating OM has a closed value; the read of the one-leaf child block
+has rank exactly `longMinimum 1` and its pointer a closed rank strictly
+above it. Computed: reads, pointers and whole-copy tapes of six child
+blocks of depth at most two are terms; deeper nodes are copy requests
+with other destinations, and the children of `block` need units under a
+copy head. Those two extensions are what an exact gain 2 needs.

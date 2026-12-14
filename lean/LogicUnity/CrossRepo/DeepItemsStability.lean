@@ -66,6 +66,10 @@ theorem Term.stable (t : Term z) {s : Items} {c : Cursor} (hc : Placed z s c) (h
   | copy b k hb hk =>
     rw [Cursor.read_copy]; exact hk (hc.copy b) (stable_enter_copy (hb hc hp))
 
+  | kf =>
+    rw [Cursor.read_kf]
+    exact stable_append_unsuitable
+      (stable_enter_mark hc (by rw [Cursor.read_nil]; exact hp)) (by simp [suitable])
   | om i hi =>
     rw [Cursor.read_om]
     exact stable_append_unsuitable (stable_stem hc (hi hc hp)) (by simp [suitable])

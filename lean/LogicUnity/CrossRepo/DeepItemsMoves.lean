@@ -87,6 +87,11 @@ theorem Term.Move.raw {z} {s : Items} {t u : Term z} (h : Term.Move s t u) {c : 
   | @om s i =>
     obtain ⟨o,rfl⟩ := hc.owner rfl
     exact ⟨4,Pair.four_moves o i hp⟩
+  | @kf s =>
+    obtain ⟨o,rfl⟩ := hc.forest rfl
+    refine ⟨4,?_⟩
+    have h := Pair.four_moves_forest o s hp
+    rwa [← Cursor.read_unit_kf,Cursor.read_unit,Cursor.read_unit] at h
 end LogicUnity.CrossRepo.DeepItems
 
 #print axioms LogicUnity.CrossRepo.DeepItems.Term.Move.raw

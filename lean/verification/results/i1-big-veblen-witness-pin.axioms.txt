@@ -1,0 +1,9 @@
+# lake env lean verification/i1/BigVeblenWitnessPin.lean (2026-12-13, main thread)
+'long_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'long_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pLong_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pBO_child_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'long_below_second_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+HasRankRaw : Pat → Ordinal.{0} → Prop
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([3, 4, 5, 8, 9], 2), ([5, 8, 9, 10], 1)]

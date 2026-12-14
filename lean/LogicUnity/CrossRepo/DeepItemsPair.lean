@@ -164,8 +164,10 @@ theorem target_eq (o : Owner) (i : Items) :
     List.append_assoc,Nat.add_assoc]
   rfl
 
-/-- The four M calls of a pair placed after the list `i`. -/
-theorem four_moves (o : Owner) (i : Items) (hs : Stable o.cursor.front) :
+/-- The four M calls of a pair placed after the list `i`, from stability of the tape up
+to the unit row of the pair. -/
+theorem four_moves_forest (o : Owner) (i : Items)
+    (hU : Stable (o.cursor.enter .unit i.word).front) :
     moves 4 (o.cursor.read (.om i)) =
       some (o.cursor.read (.unit i (.mark .nil (.copy .nil (.node .nil i))))) := by
   let p := o.parent
@@ -183,7 +185,9 @@ theorem four_moves (o : Owner) (i : Items) (hs : Stable o.cursor.front) :
   have slen : S.length=a+1 := by simp [S]; omega
   have smin : 2≤S.length := by omega
   have st : Stable S := by
-    have h := stable_stem (placed o) (i.stable (placed o) hs)
+    have h : Stable (o.cursor.read (.unit i (.mark .nil .nil))) := by
+      rw [Cursor.read_unit,Cursor.read_mark,Cursor.read_nil]
+      exact stable_enter_mark ((placed o).unit i) (by rw [Cursor.read_nil]; exact hU)
     rwa [stem_eq] at h
   have sk : Stable (S++[copyRow p j a]) :=
     stable_append_unsuitable st (by simp [copyRow,suitable])
@@ -218,8 +222,8 @@ theorem four_moves (o : Owner) (i : Items) (hs : Stable o.cursor.front) :
   have c₃ : copied ((S++[copyRow p j a])++[outerRow p j a]) =
       some ((S++[copyRow p j a])++material i (a+2) (a+3)) := h₃.2
   have st₃ : Stable ((S++[copyRow p j a])++material i (a+2) (a+3)) := by
-    rw [tgt]
-    exact Term.stable _ (placed o) hs
+    rw [tgt,Cursor.read_unit]
+    exact Term.stable _ ((placed o).unit i) hU
   have m₃ := no_completion c₃ st₃
   have kmin : 2≤(S++[copyRow p j a]).length := by simp;omega
   have e₀ := case_request smin m₀ (by simp [shortOne]; omega)
@@ -233,6 +237,12 @@ theorem four_moves (o : Owner) (i : Items) (hs : Stable o.cursor.front) :
     rfl
   rw [start,← tgt]
   simp only [moves,e₀,m₀',e₁,m₁,e₂,m₂,e₃,m₃,if_true,Option.bind_some]
+
+/-- The four M calls of a pair placed after the list `i`. -/
+theorem four_moves (o : Owner) (i : Items) (hs : Stable o.cursor.front) :
+    moves 4 (o.cursor.read (.om i)) =
+      some (o.cursor.read (.unit i (.mark .nil (.copy .nil (.node .nil i))))) :=
+  four_moves_forest o i (stable_enter_unit (i.stable (placed o) hs))
 
 #print axioms odd_completion
 #print axioms four_moves

@@ -1,4 +1,4 @@
-# lake build LogicUnity.CrossRepo.DeepPairsExact; lake env lean verification/i1/DeepPairsAudit.lean (2026-12-13, main thread, A-R982, A-R983)
+# lake build LogicUnity.CrossRepo.DeepForestPointer; lake env lean verification/i1/DeepPairsAudit.lean (2026-12-13, main thread, A-R982 to A-R985)
 'LogicUnity.CrossRepo.DepthLimits.supE_least_common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DepthLimits.Tx_supE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepStem.approaches_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -28,6 +28,13 @@
 'LogicUnity.CrossRepo.DeepPairsExact.pointer_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepPairsExact.part_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepPairsExact.long_lt_gain_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DeepForestPointer.closed_of_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DeepForestPointer.pointer_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DeepForestPointer.leaf_read_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DeepForestPointer.leaf_pointer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepForestPointer.leaf_pointer : ∃ σ,
+  LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body DeepForestPointer.leafBlock)) σ ∧
+    Ordinal.omega0 ^ σ = σ ∧ (∀ δ < σ, DepthHierarchy.D δ (LogicUnity.Lanes.AstraA.scale 0) σ = σ) ∧ longMinimum 1 < σ
 DeepPairsExact.part_rank : LogicUnity.TrackA.Raw.HasRankRaw (BOGainMultiplication.part 1 5) (longMinimum 1)
 DeepPairsExact.long_lt_gain_two : longMinimum 1 < BOCutSeries.gain 2
 [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
