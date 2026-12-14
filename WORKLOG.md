@@ -3126,3 +3126,13 @@ value `deepStem`; `DeepItems.Term.rank` is exact. The tape of two pairs
 after its four M calls is a term of this grammar, so its rank is exact:
 ω^ω^(deepStem (ω^S) Delta 0 (action 0) S). Calibration of `deepStem`
 against `D`/`E` is next.
+
+## 2026-12-13 · Option 1, round 12: D_S(0) < gain 2 (A-R981)
+
+`DeepCalibration.lean`: nodes of value a under a copy head add ω^a to
+the literal depth (`deepStem_lit`); the literal depths are the depths of
+the hierarchy (`lit_E`). `DeepSecondValue.lean`: the tape of two pairs
+has rank exactly `D S (scale 0) 0`, S the small Veblen ordinal; hence
+`D S (scale 0) 0 < gain 2`, between A-R977's bound and `longMinimum 1`.
+Unconditional, standard axioms. Next: the pair after an arbitrary Items
+list, for the tapes of n pairs.

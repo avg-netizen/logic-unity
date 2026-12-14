@@ -197,7 +197,7 @@ theorem delta_le_supE {l : O} (lb : IsSuccLimit l) {h : Op} (hh : Exp h) (s : O)
   rw [← E_zero] at lt
   exact lt.le.trans (E_le_supE (pos_iff_ne_zero.2 lb.ne_bot) h s)
 
-private theorem le_delta {h : Op} (hh : Exp h) (s : O) : h s ≤ Delta h s := by
+theorem le_delta {h : Op} (hh : Exp h) (s : O) : h s ≤ Delta h s := by
   have H := Hier_idx_mono hh s (zero_le : (0:O) ≤ ω^s)
   rwa [Hier_zero] at H
 
