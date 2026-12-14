@@ -1,0 +1,11 @@
+== ReflectionTernaryHullOverlap ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.top_between_hulls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionTernaryFixedTails ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.canonical_fixed_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.canonical_fixed_lim_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
