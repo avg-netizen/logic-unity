@@ -1,0 +1,12 @@
+'LogicUnity.CrossRepo.RawCompletionRankShift.rank_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawCompletionRankShift.no_literal_simulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawCompletionRankShift.normalized_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawCompletionRankShift.rank_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawCompletionRankShift.exact_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawCompletionRankShift.double_seed_ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
