@@ -1,0 +1,13 @@
+Lean 4.32.0-rc1; mathlib 360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame.Cut.outcome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame.ordinalTrap_merge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame.support_of_no_ordinalTrap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.erase_holds' does not depend on any axioms
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.transfer' does not depend on any axioms
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.truthSet_eq' depends on axioms: [propext, Quot.sound]
