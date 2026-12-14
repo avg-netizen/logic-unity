@@ -3006,3 +3006,13 @@ in `OpusA4/General.lean` (its one use needs no more) and the dependents
 rebuilt. `DepthOmega.lean`: depth ω over the scale starts at the small
 Veblen ordinal and its range is the set of sources of a^ω. G9 (build a
 `Presentation` before attacking `TotalCaps`) and G11 (literature) filed.
+
+## 2026-12-13 · Option 1, round 3: row side at every depth, conditional on the depth-zero carry (A-R972)
+
+`CrossRepo/TransfiniteCarry.lean` (built, standard axioms): given a class
+of contexts closed under extension with the depth-zero carry
+(`Contexts R`), `carry_all`, `power_all`, `self_power`
+(`R 1 a (a^a) ↔ ∀ δ<a, D δ (scale 0) a = a`) and
+`longMinimum_one_diagonal`. The class itself is not constructed. Also
+found: lanes had already proved row thresholds at a^(ω+n), a^(ω·2),
+a^(ω·2+j) one exponent at a time (A-R971, corrected A-R970).
