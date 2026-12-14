@@ -45,6 +45,30 @@ ordinal satisfies its stable-roof premise
 (`stable_of_uncountable_initial`), and the general necessary
 condition (`earlier_global_ports_of_initial_source`).
 
+## Countable roofs already decide global ports
+
+An initial cut q can reflect **every finite signed T-profile** from
+anywhere in the ambient ordinal diagram, fixing any designated
+parameters below q. Such cuts form a club below every uncountable
+regular initial ordinal, in particular below the first uncountable.
+Use the earlier signed-compression theorem to put every finite
+witness with bounded lower parameters below the regular initial
+ordinal. The least responses to the countably many profile shapes
+are now finitary operations there. Close under them and fill in
+the initial segment below retained points. The first omitted point
+is a signed cut above the seed. At a limit of cuts only finitely
+many pins need to be seated, giving closure at that limit.
+
+At such a cut, an ambient false top for an old pair would reflect a
+false top below the cut. Thus q itself decides P(x,y) whenever
+x<y<q, even if q is countable and far below the uniform cardinal
+cutoff. The first-source characterization above applies also at
+these countable stable roofs. The exact test and the cofinal supply
+are checked in `ReflectionTernaryStableCuts`. This avoids requiring
+that the prospective middle of a four-clique be a regular
+cardinal, but still does not arrange a common incoming and
+outgoing positive edge.
+
 ## Absolute tests, even for least bounds
 
 Let W be a transitive inner model of ZFC with the same ordinals as

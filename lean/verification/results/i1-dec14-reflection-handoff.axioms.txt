@@ -493,3 +493,15 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.earlier_global_ports_of_initial_source' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.stable_of_signedInitial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.signedInitial_cofinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.SignedInitial.of_cofinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.stableRoof_cofinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

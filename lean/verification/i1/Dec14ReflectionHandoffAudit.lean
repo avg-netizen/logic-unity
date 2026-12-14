@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.ReflectionTernaryStableCuts
 import LogicUnity.CrossRepo.ReflectionTernaryFirstSource
 import LogicUnity.CrossRepo.ReflectionDiagramEvenHull
 import LogicUnity.CrossRepo.ReflectionDiagramVirtualHullExists
@@ -240,3 +241,8 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.RecursiveTriples.first_source_iff_joint
 #print axioms ReflectionCertificates.RecursiveTriples.stable_of_uncountable_initial
 #print axioms ReflectionCertificates.RecursiveTriples.earlier_global_ports_of_initial_source
+
+#print axioms ReflectionCertificates.RecursiveTriples.stable_of_signedInitial
+#print axioms ReflectionCertificates.RecursiveTriples.signedInitial_cofinal
+#print axioms ReflectionCertificates.RecursiveTriples.SignedInitial.of_cofinal
+#print axioms ReflectionCertificates.RecursiveTriples.stableRoof_cofinal
