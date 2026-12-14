@@ -238,3 +238,9 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_windows' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.root_wide_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.root_unbounded_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

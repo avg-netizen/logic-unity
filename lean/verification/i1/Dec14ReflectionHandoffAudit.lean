@@ -17,6 +17,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramOrbit
 import LogicUnity.CrossRepo.ReflectionBaseCanonical
 import LogicUnity.CrossRepo.ReflectionBaseDiagramExtraction
 import LogicUnity.CrossRepo.ReflectionPortTrace
+import LogicUnity.CrossRepo.ReflectionDiagramWideRoot
 
 open LogicUnity.CrossRepo
 
@@ -125,3 +126,5 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.fact_of_three_windows
 #print axioms ReflectionCertificates.DiagramRecursion.full_forest_of_windows
 #print axioms ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_windows
+#print axioms ReflectionCertificates.DiagramRecursion.root_wide_images
+#print axioms ReflectionCertificates.DiagramRecursion.root_unbounded_width
