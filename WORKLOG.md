@@ -3071,3 +3071,24 @@ does not improve the unconditional S² bound. See [A-R976](tracks/A-reflection-a
 for the exact statements, the contextual foreign-block obstacle, and the
 source-compilation / exhaustive-axiom-audit receipt. All desktop writes stayed
 in the authorized inbox; the repository changes were committed through GitHub.
+
+## 2026-12-13 · Option 1, round 8 · Contextual foreign Items and strict Dω(1) bound (A-R977)
+
+**PROVED in Lean.** Continued from `7933b56`. `ForeignItemAtom` proves the
+relocatable three-row atom's four actual M calls and all dyadic children under
+an arbitrary ordinary owner with a stable outer prefix. The extended
+`ForeignItems` grammar preserves old terms exactly and ranks every admitted
+root term, including captured and relocated foreign atoms. `ForeignItemValue`
+identifies the finite-depth action supremum with the next depth-omega range
+element; at S this is Dω(1), and the next-range operation is not normal.
+`ForeignSecondCopy` exposes the actual eleven-row limit prefix after four M
+calls on the second whole-copy tape. `ForeignItemsCalibration` proves its exact
+rank Dω(1), hence **S² < Dω(1) < gain 2**, with every rank through Dω(1)
+realized below E(p_BO,1). Separately Dω(1) < L(1). Neither `FiniteDepthKicks`
+nor `LeafStep Dω` is proved; the next obstruction is uniform nonlinear
+domination on complete earlier owner words and their retained replay tails.
+All twelve new modules compiled; the exhaustive audit checked 575 declarations
+(364 theorem declarations) on standard axioms. See [A-R977](tracks/A-reflection-algebra/notes/A-R977.md)
+and its exact-source verification receipt. Desktop writes stayed in the inbox;
+the project checkout remained at `1642967`, and the changes were committed
+through GitHub.

@@ -2,6 +2,17 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · Contextual foreign Items give a strict depth-omega BO bound · 2026-12-13
+
+[The contextual compiler and literal witness](tracks/A-reflection-algebra/notes/A-R977.md)
+prove S² < Dω(1) < gain 2, where S is the small Veblen ordinal and
+Dω(a) = `D ω (scale 0) a`. Four actual M calls on the second whole copy
+expose an eleven-row stable limit of exact rank Dω(1). The first positive
+BO child realizes every rank through this new bound. The foreign Items
+atom now has checked semantics under owner capture and relocation.
+Separately Dω(1) < L(1); the comparison of gain 2 with L(1), the general
+depth-omega leaf inequality, and general I1 remain open.
+
 ## I-1 · Whole-copy replay at moved BO headers · 2026-12-13
 
 [The literal replay and rank criterion](tracks/A-reflection-algebra/notes/A-R976.md)

@@ -1,0 +1,306 @@
+# A-R977 verification receipt
+
+Date: 2026-12-13 (America/Chicago)
+Base: 7933b56cc7fb0f13406ddc1ddbe853fe87769eb3
+Branch: work/i1-recovery-20261212
+Lean: 4.32.0-rc1, x86_64-unknown-linux-gnu
+Compiler commit: b4812ae53eea93439ad5dce5a5c26591c31cb697
+
+Scope: all twelve new source modules compiled; every declaration in them
+passed the exhaustive transitive-axiom audit. The audit itself was compiled
+from verification/i1/ForeignItemsAudit.lean, matching its committed location.
+Dependencies came from the existing read-only checkout at 1642967 plus
+the verified A-R976 inbox artifacts matching GitHub 7933b56. No full-project
+or independent dependency rebuild is claimed.
+
+The desktop project HEAD remains 164296787caf5b07df6089ae09180795212c643d.
+All desktop staging and compiler outputs stayed under:
+/srv/vault/_Inbox/gemini/chatgpt/logic-unity-i1-20261213
+
+Actual commands, with run_lean.py setting LEAN_PATH to the inbox overlay
+plus the existing compiled dependencies:
+
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemAtom.olean LogicUnity/CrossRepo/ForeignItemAtom.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemValue.olean LogicUnity/CrossRepo/ForeignItemValue.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsSyntax.olean LogicUnity/CrossRepo/ForeignItemsSyntax.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsValue.olean LogicUnity/CrossRepo/ForeignItemsValue.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsEncoding.olean LogicUnity/CrossRepo/ForeignItemsEncoding.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsCapture.olean LogicUnity/CrossRepo/ForeignItemsCapture.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsStability.olean LogicUnity/CrossRepo/ForeignItemsStability.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsMoves.olean LogicUnity/CrossRepo/ForeignItemsMoves.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsLimits.olean LogicUnity/CrossRepo/ForeignItemsLimits.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsRank.olean LogicUnity/CrossRepo/ForeignItemsRank.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignSecondCopy.olean LogicUnity/CrossRepo/ForeignSecondCopy.lean
+python3 run_lean.py -o LogicUnity/CrossRepo/ForeignItemsCalibration.olean LogicUnity/CrossRepo/ForeignItemsCalibration.lean
+python3 run_lean.py verification/i1/ForeignItemsAudit.lean
+
+Portable commands from lean/ in a writable development checkout:
+
+lake build LogicUnity.CrossRepo.ForeignItemsCalibration
+lake env lean verification/i1/ForeignItemsAudit.lean
+
+SHA-256 of the exact compiled source bytes:
+(All thirteen matched the scratch source bytes used as GitHub commit inputs.)
+
+8f6617fa48979a8156edf6c83ccda22debc7a000a0f191941c35d15b7537f475  LogicUnity/CrossRepo/ForeignItemAtom.lean
+079abcb7060b0f745e379abcb2422a9ea9b9b0a6772e2c37d1379afcb8a020fe  LogicUnity/CrossRepo/ForeignItemValue.lean
+8f949d3581ba66e40eee9acbc1a090a949d33beed09de09e8d6e69d21f1fc884  LogicUnity/CrossRepo/ForeignItemsSyntax.lean
+42d7b9567d1e20e1d0185182ac0b1d16a3b61d93e68535d06bc46b3859104f0c  LogicUnity/CrossRepo/ForeignItemsValue.lean
+e3c40219802e1fd23a2ac9d174bc01667a7c3e680093450e4aa89319d2984738  LogicUnity/CrossRepo/ForeignItemsEncoding.lean
+e53c29170c8f82816799da74213c1712f2d583db71b47f43d10c2ebb629fd9f5  LogicUnity/CrossRepo/ForeignItemsCapture.lean
+cb7c069631e805da4e41fbc4d88c34a343eb657bfa063c89814c7ed759db0d80  LogicUnity/CrossRepo/ForeignItemsStability.lean
+60beb934736265a48797a4c179f42d3c44e19c5ffc25dbf340bba958adb43516  LogicUnity/CrossRepo/ForeignItemsMoves.lean
+549d60af35b285760987208324a0aa3d894907b96c8c80b41bfc690a2ece1ff4  LogicUnity/CrossRepo/ForeignItemsLimits.lean
+84419e3c5552da30429848f7200cd5fda7533535ffce9ba910922be3683368cc  LogicUnity/CrossRepo/ForeignItemsRank.lean
+35f99978ba2b9df3f77b9da49cd189686723e31dd9d6a40732918296f74928d4  LogicUnity/CrossRepo/ForeignSecondCopy.lean
+eebe71cf467f36bb7b6b8373bceeae94dcb435e96371552f03c0adc154a208da  LogicUnity/CrossRepo/ForeignItemsCalibration.lean
+945e3057fa195c81522cb7f1f9027a92e40c4faa0cdc629eeba76716c6cfd24a  verification/i1/ForeignItemsAudit.lean
+
+Result: 575 declarations, including 364 theorem declarations, audited.
+Allowed axioms: propext, Classical.choice, Quot.sound.
+Source scan: no sorry, admit, new axiom declaration, or native_decide.
+Kernel decide is used for closed finite literal calculations; the atom
+placement, expansion parameter, compiler and rank bounds are universal proofs.
+
+Principal unconditional endpoints:
+  HasRankRaw ForeignSecondCopy.limit (D omega (scale 0) 1)
+  smallVeblenOrdinal * smallVeblenOrdinal < D omega (scale 0) 1
+  D omega (scale 0) 1 < BOCutSeries.gain 2
+  D omega (scale 0) 1 < longMinimum 1
+  Every rank through D omega (scale 0) 1 occurs below E Named.bo 1.
+
+General I1, FiniteDepthKicks, LeafStep(D omega (scale 0)), and the
+comparison between gain 2 and longMinimum 1 remain open.
+
+## ForeignItemAtom
+
+'LogicUnity.CrossRepo.ForeignItemAtom.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemAtom.odd_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemAtom.four_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemAtom.limit_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemAtom.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemValue
+
+'LogicUnity.CrossRepo.ForeignItemValue.atom_approaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemValue.supB_least_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemValue.supB_svo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemValue.supB_iterate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemValue.supB_not_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsSyntax
+
+'LogicUnity.CrossRepo.ForeignItems.Term.classify' depends on axioms: [propext]
+'LogicUnity.CrossRepo.ForeignItems.Term.Move.decreases' depends on axioms: [propext]
+
+EXIT_CODE=0
+
+## ForeignItemsValue
+
+'LogicUnity.CrossRepo.ForeignItems.Term.Move.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItems.Term.Lim.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsEncoding
+
+'LogicUnity.CrossRepo.ForeignItems.Term.word_size' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItems.Term.word_ofOld' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItems.Placed.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItems.Placed.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItems.Placed.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsCapture
+
+'LogicUnity.CrossRepo.ForeignItems.Owner.source_map' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItems.Owner.Request.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsStability
+
+'LogicUnity.CrossRepo.ForeignItems.Term.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsMoves
+
+'LogicUnity.CrossRepo.ForeignItems.Term.Move.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsLimits
+
+'LogicUnity.CrossRepo.ForeignItems.Term.Lim.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsRank
+
+'LogicUnity.CrossRepo.ForeignItems.rank_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItems.Term.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignSecondCopy
+
+'LogicUnity.CrossRepo.ForeignSecondCopy.opening' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ForeignSecondCopy.limit_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignSecondCopy.limit_below_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsCalibration
+
+'LogicUnity.CrossRepo.ForeignItemsCalibration.contextual_rows' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.contextual_approaches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.contextual_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.limit_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.pointer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.depth_omega_one_lt_gain_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.first_child_depth_omega_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.square_lt_depth_omega_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ForeignItemsCalibration.depth_omega_one_lt_long' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_CODE=0
+
+## ForeignItemsAudit
+
+LogicUnity.CrossRepo.ForeignItemAtom.runs (o : LogicUnity.Lanes.AstraA3.Owner)
+  (hs : LogicUnity.Lanes.AstraA2.Stable o.cursor.front) :
+  ∃ Q,
+    LogicUnity.Lanes.AstraA2.moves 4 (o.cursor.front ++ ForeignItemAtom.word.emit o.cursor.e o.cursor.start) = some Q ∧
+      LogicUnity.TrackA.Raw.case Q = LogicUnity.TrackA.Raw.Case.limit ∧
+        ∀ (m : ℕ), LogicUnity.TrackA.Raw.E Q m = some (o.cursor.read (ForeignItemAtom.approx (2 ^ m)))
+LogicUnity.CrossRepo.ForeignItemAtom.stable (o : LogicUnity.Lanes.AstraA3.Owner)
+  (hs : LogicUnity.Lanes.AstraA2.Stable o.cursor.front) : LogicUnity.Lanes.AstraA2.Stable (ForeignItemAtom.rows o)
+LogicUnity.CrossRepo.ForeignItemValue.atom_approaches :
+  LogicUnity.Lanes.AstraA3.Approaches
+    (fun m => LogicUnity.Lanes.AstraA2.Operators.B (2 ^ m) (LogicUnity.Lanes.AstraA.action 0) 0)
+    LogicUnity.Lanes.AstraA6.smallVeblenOrdinal
+LogicUnity.CrossRepo.ForeignItemValue.supB_nextRange {f g : LogicUnity.Lanes.AstraA2.Operators.Op}
+  (c : LogicUnity.Lanes.AstraA.Calibrates f g) :
+  LogicUnity.Lanes.AstraA5.NextRange (DepthHierarchy.D Ordinal.omega0 f) (ForeignItemValue.supB g)
+LogicUnity.CrossRepo.ForeignItemValue.supB_svo :
+  ForeignItemValue.supB (LogicUnity.Lanes.AstraA.action 0) LogicUnity.Lanes.AstraA6.smallVeblenOrdinal =
+    DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1
+LogicUnity.CrossRepo.ForeignItems.Term.ofOld_width {z : LogicUnity.Lanes.AstraA3.Zone}
+  (t : LogicUnity.Lanes.AstraA3.Term z) : (ForeignItems.Term.ofOld t).width = t.width
+LogicUnity.CrossRepo.ForeignItems.Term.word_ofOld {z : LogicUnity.Lanes.AstraA3.Zone}
+  (t : LogicUnity.Lanes.AstraA3.Term z) : (ForeignItems.Term.ofOld t).word = t.word
+LogicUnity.CrossRepo.ForeignItems.Cursor.read_ofOld {z : LogicUnity.Lanes.AstraA3.Zone} (c : ForeignItems.Cursor)
+  (t : LogicUnity.Lanes.AstraA3.Term z) : c.read (ForeignItems.Term.ofOld t) = c.toOld.read t
+LogicUnity.CrossRepo.ForeignItems.Term.ofOld_eval {z : LogicUnity.Lanes.AstraA3.Zone}
+  (t : LogicUnity.Lanes.AstraA3.Term z) : (ForeignItems.Term.ofOld t).eval = t.eval
+LogicUnity.CrossRepo.ForeignItems.Term.classify {z : LogicUnity.Lanes.AstraA3.Zone} (s : ForeignItems.Items)
+  (t : ForeignItems.Term z) :
+  t = ForeignItems.Term.nil ∨
+    (∃ i, t = i.node ForeignItems.Term.nil) ∨ (∃ u, ForeignItems.Term.Move s t u) ∨ ∃ f, t.Lim f
+LogicUnity.CrossRepo.ForeignItems.Term.Move.decreases {z : LogicUnity.Lanes.AstraA3.Zone} {s : ForeignItems.Items}
+  {t u : ForeignItems.Term z} (h : ForeignItems.Term.Move s t u) :
+  u.delay (ForeignItems.Term.delay s 0) + 1 = t.delay (ForeignItems.Term.delay s 0)
+LogicUnity.CrossRepo.ForeignItems.Owner.source_map (o : ForeignItems.Owner) (i : ForeignItems.Items) {p j : ℕ}
+  (hp : p ≠ 0) (hj : o.idx ≤ j) :
+  List.map (LogicUnity.TrackA.Raw.mapRow (LogicUnity.TrackA.Raw.sub o.parent p (j - o.idx)))
+      (ForeignItems.material i o.parent o.idx) =
+    ForeignItems.material i p j
+LogicUnity.CrossRepo.ForeignItems.Owner.Request.raw {o : ForeignItems.Owner} {i : ForeignItems.Items} (r : o.Request i)
+  {P : LogicUnity.TrackA.Raw.Pat} (mid : LogicUnity.TrackA.Raw.Pat)
+  (hP : P = LogicUnity.TrackA.Raw.base ++ o.before ++ ForeignItems.material i o.parent o.idx ++ mid) :
+  ForeignItems.CopyStep (P ++ [r.row]) (P ++ ForeignItems.material i r.dst r.index)
+LogicUnity.CrossRepo.ForeignItems.Term.stable {z : LogicUnity.Lanes.AstraA3.Zone} (t : ForeignItems.Term z)
+  {s : ForeignItems.Items} {c : ForeignItems.Cursor} (hc : ForeignItems.Placed z s c)
+  (hp : LogicUnity.Lanes.AstraA2.Stable c.front) : LogicUnity.Lanes.AstraA2.Stable (c.read t)
+LogicUnity.CrossRepo.ForeignItems.Term.Move.raw {z : LogicUnity.Lanes.AstraA3.Zone} {s : ForeignItems.Items}
+  {t u : ForeignItems.Term z} (h : ForeignItems.Term.Move s t u) {c : ForeignItems.Cursor}
+  (hc : ForeignItems.Placed z s c) (hp : LogicUnity.Lanes.AstraA2.Stable c.front) :
+  LogicUnity.TrackA.Raw.case (c.read t) = LogicUnity.TrackA.Raw.Case.M ∧
+    LogicUnity.TrackA.Raw.M (c.read t) = some (c.read u)
+LogicUnity.CrossRepo.ForeignItems.Term.Move.agree {z : LogicUnity.Lanes.AstraA3.Zone} {s : ForeignItems.Items}
+  {t u : ForeignItems.Term z} (h : ForeignItems.Term.Move s t u) : ForeignItems.Term.Agree s t u
+LogicUnity.CrossRepo.ForeignItems.Term.Lim.raw {z : LogicUnity.Lanes.AstraA3.Zone} {t : ForeignItems.Term z}
+  {f : ℕ → ForeignItems.Term z} (h : t.Lim f) (c : ForeignItems.Cursor) {s : ForeignItems.Items}
+  (hc : ForeignItems.Placed z s c) (hp : LogicUnity.Lanes.AstraA2.Stable c.front) :
+  ∃ n Q,
+    LogicUnity.Lanes.AstraA2.moves n (c.read t) = some Q ∧
+      LogicUnity.TrackA.Raw.case Q = LogicUnity.TrackA.Raw.Case.limit ∧
+        ∀ (m : ℕ), LogicUnity.TrackA.Raw.E Q m = some (c.read (f m))
+LogicUnity.CrossRepo.ForeignItems.Term.Lim.converges {z : LogicUnity.Lanes.AstraA3.Zone} {t : ForeignItems.Term z}
+  {f : ℕ → ForeignItems.Term z} (h : t.Lim f) : t.Converges f
+LogicUnity.CrossRepo.ForeignItems.rank_append {R : LogicUnity.TrackA.Raw.Pat} {β : LogicUnity.Lanes.AstraA.O}
+  (hs : LogicUnity.Lanes.AstraA2.Stable (LogicUnity.TrackA.Raw.base ++ R))
+  (hr : LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.TrackA.Raw.base ++ R) β) (t : ForeignItems.Roots) :
+  LogicUnity.TrackA.Raw.HasRankRaw ({ pre := R, e := LogicUnity.Lanes.AstraA3.emptyRegs }.read t)
+    (β + (ForeignItems.Term.eval t).val)
+LogicUnity.CrossRepo.ForeignItems.Term.rank (t : ForeignItems.Roots) :
+  LogicUnity.TrackA.Raw.HasRankRaw (ForeignItems.Term.rows t) (ForeignItems.Term.eval t).val
+LogicUnity.CrossRepo.ForeignItems.Term.rank_iff (t : ForeignItems.Roots) (α : LogicUnity.Lanes.AstraA.O) :
+  LogicUnity.TrackA.Raw.HasRankRaw (ForeignItems.Term.rows t) α ↔ α = (ForeignItems.Term.eval t).val
+LogicUnity.CrossRepo.ForeignSecondCopy.opening :
+  LogicUnity.Lanes.AstraA2.moves 4 ForeignSecondCopy.twoCopies = some ForeignSecondCopy.afterFour
+LogicUnity.CrossRepo.ForeignSecondCopy.limit_E (m : ℕ) :
+  LogicUnity.TrackA.Raw.E ForeignSecondCopy.limit m = some (ForeignSecondCopy.approximant (2 ^ m))
+LogicUnity.CrossRepo.ForeignSecondCopy.limit_below_compact :
+  LogicUnity.Lanes.AstraA2.Below ForeignSecondCopy.limit (BOGainLimit.compact 2)
+LogicUnity.CrossRepo.ForeignItemsCalibration.contextual_rank (d : ℕ) :
+  LogicUnity.TrackA.Raw.HasRankRaw (ForeignItemsCalibration.contextualRows d)
+    (Ordinal.omega0 ^
+      Ordinal.omega0 ^
+        LogicUnity.Lanes.AstraA2.Operators.B d (LogicUnity.Lanes.AstraA.action 0)
+          LogicUnity.Lanes.AstraA6.smallVeblenOrdinal)
+LogicUnity.CrossRepo.ForeignItemsCalibration.limit_rank :
+  LogicUnity.TrackA.Raw.HasRankRaw ForeignSecondCopy.limit
+    (DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1)
+LogicUnity.CrossRepo.ForeignItemsCalibration.second_copy_lower {ρ : LogicUnity.Lanes.AstraA.O}
+  (rank : LogicUnity.TrackA.Raw.HasRankRaw ForeignSecondCopy.twoCopies ρ) :
+  DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1 ≤ ρ
+LogicUnity.CrossRepo.ForeignItemsCalibration.pointer_lower {σ : LogicUnity.Lanes.AstraA.O}
+  (rank :
+    LogicUnity.TrackA.Raw.HasRankRaw (BOReactivatedBridge.p5 (ParamChildBlock.body LogicUnity.Lanes.AstraA3.Term.nil))
+      σ) :
+  DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1 < σ
+LogicUnity.CrossRepo.ForeignItemsCalibration.depth_omega_one_lt_gain_two :
+  DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1 < BOCutSeries.gain 2
+LogicUnity.CrossRepo.ForeignItemsCalibration.first_child_depth_omega_one :
+  ∃ P,
+    LogicUnity.TrackA.Raw.E LogicUnity.Lanes.AstraA.Named.bo 1 = some P ∧
+      ∀ a ≤ DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1,
+        ∃ Q, RawLiteralReach.Reaches P Q ∧ LogicUnity.TrackA.Raw.HasRankRaw Q a
+LogicUnity.CrossRepo.ForeignItemsCalibration.square_lt_depth_omega_one :
+  LogicUnity.Lanes.AstraA6.smallVeblenOrdinal * LogicUnity.Lanes.AstraA6.smallVeblenOrdinal <
+    DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1
+LogicUnity.CrossRepo.ForeignItemsCalibration.depth_omega_one_lt_long :
+  DepthHierarchy.D Ordinal.omega0 (LogicUnity.Lanes.AstraA.scale 0) 1 < longMinimum 1
+Checked LogicUnity.CrossRepo.ForeignItemAtom (85 declarations, 72 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemValue (27 declarations, 26 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsSyntax (166 declarations, 64 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsValue (35 declarations, 27 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsEncoding (116 declarations, 63 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsCapture (83 declarations, 56 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsStability (6 declarations, 6 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsMoves (8 declarations, 8 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsLimits (10 declarations, 10 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsRank (6 declarations, 6 theorems)
+Checked LogicUnity.CrossRepo.ForeignSecondCopy (18 declarations, 13 theorems)
+Checked LogicUnity.CrossRepo.ForeignItemsCalibration (15 declarations, 13 theorems)
+Total: 575 declarations, 364 theorems; standard axioms only
+
+EXIT_CODE=0
