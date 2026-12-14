@@ -28,3 +28,20 @@ The family's final caller is affine. Also, its post-completion
 even faces use a fixed passive copy span. This is not closure under
 an arbitrary moving M, does not handle cross-context archive reuse,
 and leaves general I-1 open.
+
+## One actual limit whose children insert arbitrarily many high rows
+
+`RawCompletionStripLimit.limit_seed_ranked` gives a single literal limit
+tape of exact rank γ+ω+1. Its genuine `E(m+1)` duplicates the awake row
+2^(m+1) times. The next actual M completes all the older awake replicas
+while the last one copies a fixed five-row suffix. The verification keeps
+every shifted address as it occurs in the raw schedule. That suffix
+then opens its own ordinary limit over two passive roots and has one
+last successor; this is why the numerical rank of the E children is
+constant at γ+ω+1 even as the number of genuine high insertions grows.
+
+`limit_insertions_unbounded` proves that for every N there is a literal
+E child P whose actual M result has at least N more rows than its
+actual Copy result. This is unbounded branching and unbounded real
+completion on one ranked input, not a sequence of tests with bounded
+choice budgets.

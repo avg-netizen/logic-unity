@@ -43,18 +43,18 @@ private theorem lenClosed (i n : ℕ) : (closedStrip i n).length=2*n := by
   | succ n ih => simp [closedStrip,faces,ih,Nat.mul_succ]
 
 private theorem faces_get (i : ℕ) : faces i = [evenFace i,oddFace i] := rfl
-private theorem ctx_len : context.length=9 := by decide
-private theorem ctx_valid : Valid context := valid_iff_syntax.mpr (by decide)
+theorem ctx_len : context.length=9 := by decide
+theorem ctx_valid : Valid context := valid_iff_syntax.mpr (by decide)
 private theorem ctx_prev : predecessor context 9 = 6 := by decide
-private theorem ctx_inserted : inserted context 4 9=[6] := by decide
+theorem ctx_inserted : inserted context 4 9=[6] := by decide
 
-private theorem opened_snoc (n : ℕ) : opened (n+1)=opened n++[awake (10+n)] := by
+theorem opened_snoc (n : ℕ) : opened (n+1)=opened n++[awake (10+n)] := by
   simp [opened,openStrip,List.append_assoc]
 
-private theorem opened_len (n : ℕ) : (opened n).length=9+n := by
+theorem opened_len (n : ℕ) : (opened n).length=9+n := by
   simp [opened,ctx_len,lenOpen]
 
-private theorem opened_valid (n : ℕ) : Valid (opened n) := by
+theorem opened_valid (n : ℕ) : Valid (opened n) := by
   induction n with
   | zero => exact ctx_valid
   | succ n ih =>
@@ -78,7 +78,7 @@ private theorem bump_faces {j i : ℕ} (above : j < i) (small : 9 ≤ j) :
     (faces i).map (laterRow j 1)=faces (i+1) := by
   simp [faces,evenFace,oddFace,laterRow,bump] <;> omega
 
-private theorem bump_closed {j i : ℕ} (above : j < i) (small : 9 ≤ j) (n : ℕ) :
+theorem bump_closed {j i : ℕ} (above : j < i) (small : 9 ≤ j) (n : ℕ) :
     (closedStrip i n).map (laterRow j 1)=closedStrip (i+1) n := by
   induction n with
   | zero => rfl
@@ -86,7 +86,7 @@ private theorem bump_closed {j i : ℕ} (above : j < i) (small : 9 ≤ j) (n : �
     rw [closedStrip,List.map_append,ih,bump_faces (show j < i+2*n by omega) small,closedStrip]
     rw [show i+2*n+1=i+1+2*n by omega]
 
-private theorem closed_cons (i n : ℕ) :
+theorem closed_cons (i n : ℕ) :
     closedStrip i (n+1)=faces i++closedStrip (i+2) n := by
   induction n with
   | zero => simp [closedStrip]
@@ -101,7 +101,7 @@ private theorem selected (n : ℕ) :
   simp only [e,List.getElem_append_right (by omega : (opened n).length≤9+n),len,Nat.sub_self]
   rfl
 
-private theorem complete_last (n : ℕ) :
+theorem complete_last (n : ℕ) :
     fullcomp (opened (n+1)) (10+n)=opened n++faces (10+n) := by
   have idx : 9+n<(opened (n+1)).length := by rw [opened_len]; omega
   have lookup : (opened (n+1))[10+n-1]?=some (awake (10+n)) := by
@@ -131,7 +131,7 @@ private theorem complete_last (n : ℕ) :
       rw [take,drop,List.map_nil,List.append_nil,← i]
       simp [compBlock,completedCore,awake,faces,evenFace,oddFace,List.range'_succ,Nat.add_assoc]
 
-private def middle (p q : ℕ) : Pat := opened p++closedStrip (10+p) q
+def middle (p q : ℕ) : Pat := opened p++closedStrip (10+p) q
 
 theorem finish_one (p q : ℕ) :
     fullcomp (middle (p+1) q) (10+p)=middle p (q+1) := by
@@ -171,7 +171,7 @@ private theorem ctx_idle (D : Pat) {i : ℕ} (hi : i<context.length) :
   interval_cases i <;> simp [context,RawCompletionRankShift.uncompleted,
     fullcomp,comp,chainXs,fromEnd] <;> rfl
 
-private theorem schedule_opened_small (n : ℕ) :
+theorem schedule_opened_small (n : ℕ) :
     schedule (opened n) 9=schedule context 9 := by
   unfold schedule
   apply List.filter_congr
@@ -181,7 +181,7 @@ private theorem schedule_opened_small (n : ℕ) :
   rw [List.getD_eq_getElem?_getD,List.getElem?_append_left (show i<context.length by rwa [ctx_len]),
     List.getD_eq_getElem?_getD]
 
-private theorem schedule_opened (n : ℕ) :
+theorem schedule_opened (n : ℕ) :
     schedule (opened n) (9+n) = (List.range' 9 n).reverse++schedule context 9 := by
   induction n with
   | zero => simpa using schedule_opened_small 0
@@ -201,7 +201,7 @@ private theorem schedule_opened (n : ℕ) :
     rw [small,ih,List.range'_concat,List.reverse_append,List.reverse_singleton]
     simp [suitable,awake,List.append_assoc]
 
-private theorem fold_ctx (D : Pat) (L : List ℕ) (h : ∀ i∈L,i<context.length) :
+theorem fold_ctx (D : Pat) (L : List ℕ) (h : ∀ i∈L,i<context.length) :
     L.foldl (fun X i => fullcomp X (i+1)) (context++D)=context++D := by
   induction L with
   | nil => rfl
@@ -291,20 +291,20 @@ theorem seed_completion_count (n : ℕ) :
   simp [closed,ctx_len,lenClosed]
   omega
 
-private def root (i : ℕ) : Row × ℕ := ([0,1,2,i,i+1],2)
-private def leaf (p i : ℕ) : Row × ℕ := ([0,1,2,p,i,i+1],3)
+def root (i : ℕ) : Row × ℕ := ([0,1,2,i,i+1],2)
+def leaf (p i : ℕ) : Row × ℕ := ([0,1,2,p,i,i+1],3)
 
-private theorem closed_len (n : ℕ) : (closed n).length=9+2*n := by
+theorem closed_len (n : ℕ) : (closed n).length=9+2*n := by
   simp [closed,ctx_len,lenClosed]
 
 private theorem closed_succ (n : ℕ) : closed (n+1)=closed n++faces (10+2*n) := by
   simp [closed,closedStrip,List.append_assoc]
 
-private theorem closed_normalizes (n : ℕ) : Normalizes (opened n) (closed n) := by
+theorem closed_normalizes (n : ℕ) : Normalizes (opened n) (closed n) := by
   have h := sweep_normalizes (opened n) (opened n).length le_rfl rfl
   simpa only [sweep_opened] using h
 
-private theorem closed_stable (n : ℕ) : Stable (closed n) := by
+theorem closed_stable (n : ℕ) : Stable (closed n) := by
   apply to_stable (completes_valid (closed_normalizes n) (opened_valid n))
   rw [← sweep_opened]
   exact sweep_ready (opened n) (opened n).length (opened_valid n) le_rfl rfl
@@ -334,7 +334,7 @@ private theorem even_case (n : ℕ) :
   have length : (closed n).length≠1 := by rw [closed_len]; omega
   simp [evenFace,length]
 
-private theorem add_root_stable {D : Pat} (st : Stable (context++D)) (i : ℕ) :
+theorem add_root_stable {D : Pat} (st : Stable (context++D)) (i : ℕ) :
     Stable ((context++D)++[root i]) := by
   intro E r mem awake
   rcases List.mem_append.mp mem with old | last

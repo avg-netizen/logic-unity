@@ -171,13 +171,13 @@ theorem rank_rise :
   have s2 : HasRankRaw riseChild ((α+1)+1) := .succ (by decide) s1
   exact ⟨α,raw,.trans (by decide) (by decide) s2⟩
 
-private def roots (i n : ℕ) : Pat := (List.range' i n).map root
+def roots (i n : ℕ) : Pat := (List.range' i n).map root
 
-private theorem roots_append (i n k : ℕ) :
+theorem roots_append (i n k : ℕ) :
     roots i (n+k) = roots i n ++ roots (i+n) k := by
   rw [roots,roots,roots,← List.map_append,List.range'_append_1]
 
-private theorem roots_rank {P : Pat} (baseP : base<+:P) {α : Ordinal.{0}}
+theorem roots_rank {P : Pat} (baseP : base<+:P) {α : Ordinal.{0}}
     (rank : HasRankRaw P α) (start n : ℕ) :
     HasRankRaw (P++roots start n) (α+(n : Ordinal)) := by
   induction n with
@@ -212,7 +212,7 @@ private theorem beforeLast_E (m : ℕ) :
   rw [same,rawStep,lim,low,clip,root_copies] at go
   exact go
 
-private theorem dyadic_sup (α : Ordinal.{0}) :
+theorem dyadic_sup (α : Ordinal.{0}) :
     (⨆ m : ℕ, (α+1)+((2*2^(m+1):ℕ) : Ordinal)) = α+ω := by
   have cofinal : (⨆ m : ℕ, ((2*2^(m+1):ℕ) : Ordinal)) = ω := by
     apply le_antisymm (Ordinal.iSup_le (fun _ => (natCast_lt_omega0 _).le))
