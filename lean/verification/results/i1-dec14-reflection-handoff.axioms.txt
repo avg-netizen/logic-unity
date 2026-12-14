@@ -596,3 +596,15 @@
 'LogicUnity.CrossRepo.RawAffineProjection.infinitely_many_failed_cut_shadow_tests' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.RawFixedShadowBarrier.pure_forcing_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawFixedShadowBarrier.pure_rebinding_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawFixedShadowBarrier.probes_are_literal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawFixedShadowBarrier.no_fixed_one_pointer_simulates_all_M' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

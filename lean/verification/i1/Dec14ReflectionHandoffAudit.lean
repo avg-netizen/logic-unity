@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.RawFixedShadowBarrier
 import LogicUnity.CrossRepo.RawAffineProjection
 import LogicUnity.CrossRepo.RawMinimalBadSpine
 import LogicUnity.CrossRepo.ReflectionDiagramUnmaskedOverlap
@@ -296,3 +297,8 @@ open LogicUnity.CrossRepo
 #print axioms RawAffineProjection.hiddenMove_nonaffine
 
 #print axioms RawAffineProjection.infinitely_many_failed_cut_shadow_tests
+
+#print axioms RawFixedShadowBarrier.pure_forcing_probe
+#print axioms RawFixedShadowBarrier.pure_rebinding_probe
+#print axioms RawFixedShadowBarrier.probes_are_literal
+#print axioms RawFixedShadowBarrier.no_fixed_one_pointer_simulates_all_M
