@@ -1,0 +1,14 @@
+Lean 4.32.0-rc1; mathlib 360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56
+'_private.LogicUnity.CrossRepo.ReflectionSeparatedWindows.0.LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Separated.move_inc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Separated.separatedSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Separated.ranked_of_separated_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Separated.before_rename_iff' depends on axioms: [propext,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Separated.separated_reflects_rename' depends on axioms: [propext,
+ Quot.sound]
