@@ -126,7 +126,8 @@ private theorem interval_end (X : ℕ → Ω) (a n : ℕ) :
   rw [List.getLast?_eq_getElem?, interval_len, show n + 1 - 1 = n by omega]
   exact interval_get (by omega)
 
-private theorem interval_fact {X : ℕ → Ω} {B : ℕ} (O : FiniteOrbit X B)
+private theorem interval_fact_ordered {X : ℕ → Ω} {B : ℕ}
+    (ordered : ∀ i j, i < j → j ≤ B+1 → X i < X j)
     {a n l : ℕ} (pos : 0 < l) (fit : l < n+1) (len : 3 ≤ n+1) (bd : a+n ≤ B+1)
     (G : Strip X a l (a+n-l) true) : Fact (interval X a n) l := by
   have eidx : a+(n-l) = a+n-l := by omega
@@ -138,12 +139,12 @@ private theorem interval_fact {X : ℕ → Ω} {B : ℕ} (O : FiniteOrbit X B)
     simp [f]
   apply (fact_iff_candidate (interval_end X a n)).2
   refine ⟨⟨?_,pos,by simpa using fit⟩,by simpa using len,X a,X (a+n-l),?_,?_,
-    O.ordered _ _ (by omega) bd, f,?_⟩
+    ordered _ _ (by omega) bd, f,?_⟩
   · apply List.pairwise_iff_getElem.mpr
     intro i j hi hj ij
     have ji : j < n+1 := by simpa using hj
     simp only [interval, List.getElem_map, List.getElem_range', Nat.one_mul]
-    exact O.ordered _ _ (by omega) (by omega)
+    exact ordered _ _ (by omega) (by omega)
   · rw [List.head?_eq_getElem?]
     simp
   · simp only [interval_len]
@@ -166,6 +167,11 @@ private theorem interval_fact {X : ℕ → Ω} {B : ℕ} (O : FiniteOrbit X B)
       omega
     · change (f.fn ⟨X (a+n-l),le_rfl⟩).val = X (a+n)
       rw [f_eq, G.cap, ceq]
+
+private theorem interval_fact {X : ℕ → Ω} {B : ℕ} (O : FiniteOrbit X B)
+    {a n l : ℕ} (pos : 0 < l) (fit : l < n+1) (len : 3 ≤ n+1) (bd : a+n ≤ B+1)
+    (G : Strip X a l (a+n-l) true) : Fact (interval X a n) l :=
+  interval_fact_ordered O.ordered pos fit len bd G
 
 private theorem carry_rows {e c : Ω} {high : Bool}
     (f : Map Fact e c high) (X : ℕ → Ω) (g : ℕ → ℕ)
@@ -341,6 +347,189 @@ theorem full_twoLeaf_of_finite_orbit {X : ℕ → Ω} (O : FiniteOrbit X 6) :
   apply cert_of_finite_orbit ReflectionCertificates.Converse.twoLeaf_valid
   exact O
 
+
+/-- The chart alternates actual names at even indices and spare ceilings
+at odd indices. The map advances by two chart entries. -/
+structure TwoStrideOrbit (Z : ℕ → Ω) (L : ℕ) where
+  e : Ω
+  c : Ω
+  map : Map Fact e c true
+  ordered : ∀ i j, i < j → j ≤ 2*L+3 → Z i < Z j
+  bounded : ∀ i ≤ 2*L+1, Z i < e
+  fixed : ∀ x : Point e, x.val < Z 0 → (map.fn x).val = x.val
+  moves : ∀ i, i ≤ 2*L+1 → ∀ h : Z i ≤ e, (map.fn ⟨Z i,h⟩).val = Z (i+2)
+
+namespace TwoStrideOrbit
+
+variable {Z : ℕ → Ω} {L : ℕ} (O : TwoStrideOrbit Z L)
+
+private noncomputable def evenOrbit : FiniteOrbit (fun i => Z (2*i)) L where
+  e := O.e
+  c := O.c
+  map := O.map
+  ordered := by
+    intro i j ij jb
+    exact O.ordered _ _ (by omega) (by omega)
+  bounded := fun i hi => O.bounded _ (by omega)
+  fixed := fun x hx => O.fixed x hx
+  moves := by
+    intro i hi h
+    simpa only [Nat.mul_add, Nat.mul_one] using O.moves (2*i) (by omega) h
+
+private noncomputable def step {r : ℕ} (hr : r ≤ 2*L+1) : Strip Z 0 2 r true := by
+  let t : Point O.e := ⟨Z r,(O.bounded r hr).le⟩
+  have eq : (O.map.fn t).val = Z (r+2) := O.moves r hr t.prop
+  refine ⟨castTarget (restrictView O.map t true) eq,?_,?_,?_⟩
+  · intro x hx
+    rw [castTarget_val,restrictView_apply]
+    exact O.fixed _ hx
+  · intro i _ cont ir
+    rw [castTarget_val,restrictView_apply]
+    exact O.moves i (ir.trans hr) _
+  · exact (castTarget_val ..).trans (restrictView_apply ..) |>.trans eq
+
+private noncomputable def root {r : ℕ} (d : ℕ) (h : r+2*d ≤ 2*L+3) :
+    Strip Z 0 (2*d) r true := by
+  induction d with
+  | zero =>
+    exact ⟨identity Fact (Z r) true,fun _ _ => rfl,fun _ _ _ _ => rfl,rfl⟩
+  | succ d ih =>
+    let f := ih (by omega)
+    let g := O.step (r := r+2*d) (by omega)
+    let comp := compose g.map f.map
+    have eq : Z ((r+2*d)+2) = Z (r+2*(d+1)) := by congr 1
+    refine ⟨castTarget comp eq,?_,?_,?_⟩
+    · intro x hx
+      rw [castTarget_val]
+      change (g.map.fn (f.map.fn x)).val = x.val
+      rw [g.fixed _ (by simpa [f.fixed x hx] using hx), f.fixed x hx]
+    · intro i _ hi ir
+      rw [castTarget_val]
+      change (g.map.fn (f.map.fn ⟨Z i,hi⟩)).val = Z (i+2*(d+1))
+      have ep := f.moves i (Nat.zero_le i) hi ir
+      have eqx : f.map.fn ⟨Z i,hi⟩ = ⟨Z (i+2*d),ep ▸ (f.map.fn ⟨Z i,hi⟩).prop⟩ :=
+        Subtype.ext ep
+      rw [eqx,g.moves _ (Nat.zero_le _) _ (by omega)]
+      congr 1
+    · rw [castTarget_val]
+      change (g.map.fn (f.map.fn ⟨Z r,le_rfl⟩)).val = Z (r+2*(d+1))
+      have cap : f.map.fn ⟨Z r,le_rfl⟩ = ⟨Z (r+2*d),le_rfl⟩ := Subtype.ext f.cap
+      rw [cap,g.cap,eq]
+
+include O
+
+/-- Move a whole interval by an even number of chart entries, retaining
+the same raw step. The last output can be above the map's source cap. -/
+private theorem translate (n l : ℕ) : ∀ a, 2*a+n ≤ 2*L+3 →
+    Fact (interval Z 0 n) l → Fact (interval Z (2*a) n) l := by
+  intro a
+  induction a with
+  | zero => exact fun _ f => f
+  | succ a ih =>
+    intro bd initial
+    have old := ih (by omega) initial
+    let xs := List.range' (2*a) (n+1)
+    have maxidx (i : ℕ) (hi : i ∈ xs) : i ≤ 2*L+1 := by
+      obtain ⟨j,hj,eq⟩ := List.mem_range'.mp hi
+      omega
+    have out := carry_rows O.map Z (fun i => i+2) xs l
+      (fun i hi => O.bounded i (maxidx i hi))
+      (fun i hi => O.moves i (maxidx i hi) _) old
+    have eq : xs.map (fun i => i+2) = List.range' (2*(a+1)) (n+1) := by
+      apply List.ext_getElem
+      · simp [xs]
+      · intro i _ _
+        simp only [xs,List.getElem_map,List.getElem_range',Nat.one_mul]
+        omega
+    rwa [eq] at out
+
+private theorem rangeTwo {a n d : ℕ} (pos : 0 < d) (fit : 2*d < n+1)
+    (len : 3 ≤ n+1) (bd : 2*a+n ≤ 2*L+3) : Fact (interval Z (2*a) n) (2*d) := by
+  let G := O.root (r := n-2*d) d (by omega)
+  have init : Fact (interval Z 0 n) (2*d) :=
+    interval_fact_ordered (B := 2*L+2) O.ordered (by omega) fit len (by omega)
+      (by simpa using G)
+  exact O.translate n (2*d) a bd init
+
+/-- A cap at 2R+1 exposes every row on the even names through 2R.
+In particular the transported fact may be higher-step and end at the
+last even name 2L+2. -/
+theorem suffix (xs : List ℕ) (l a d : ℕ) (dp : 0 < d)
+    (bounded : ∀ y ∈ xs.map (push a d), y ≤ L+1)
+    (old : Fact (xs.map (fun i => Z (2*i))) l) :
+    Fact ((xs.map (push a d)).map (fun i => Z (2*i))) l := by
+  classical
+  have ne : xs ≠ [] := by
+    intro eq
+    have h := (fact_shape old).2
+    simp [eq] at h
+  have tn : xs.toFinset.Nonempty := by
+    obtain ⟨i,hi⟩ := List.exists_mem_of_ne_nil xs ne
+    exact ⟨i,List.mem_toFinset.mpr hi⟩
+  let R := xs.toFinset.max' tn
+  have inR : R ∈ xs := List.mem_toFinset.mp (Finset.max'_mem _ _)
+  have leR (i : ℕ) (hi : i ∈ xs) : i ≤ R := Finset.le_max' _ _ (List.mem_toFinset.mpr hi)
+  by_cases ar : a ≤ R
+  · have bd := bounded (R+d) (List.mem_map.mpr ⟨R,inR,if_neg (not_lt.mpr ar)⟩)
+    let n := 2*(R+d-a)+1
+    have f : Fact (interval Z (2*a) n) (2*d) :=
+      O.rangeTwo dp (by dsimp [n]; omega) (by dsimp [n]; omega) (by dsimp [n]; omega)
+    obtain ⟨G⟩ := strip_of_range (by dsimp [n]; omega) f
+    have capIndex : 2*a+n-2*d = 2*R+1 := by dsimp [n]; omega
+    rw [capIndex] at G
+    let ys := xs.map (fun i => 2*i)
+    let k (j : ℕ) := push (2*a) (2*d) j
+    have low (j : ℕ) (hj : j ∈ ys) : Z j < Z (2*R+1) := by
+      obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hj
+      exact O.ordered _ _ (by have := leR i hi; omega) (by omega)
+    have pin (j : ℕ) (hj : j ∈ ys) :
+        (G.map.fn ⟨Z j,(low j hj).le⟩).val = Z (k j) := by
+      obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hj
+      by_cases ia : i < a
+      · have q : 2*i < 2*a := by omega
+        simp only [k,push,if_pos q]
+        exact G.fixed _ (O.ordered _ _ q (by omega))
+      · have q : 2*a ≤ 2*i := by omega
+        simp only [k,push,if_neg (not_lt.mpr q)]
+        exact G.moves _ q _ (by have := leR i hi; omega)
+    have known : Fact (ys.map Z) l := by simpa [ys,List.map_map,Function.comp_def] using old
+    have r := carry_rows G.map Z k ys l low pin known
+    have ek (i : ℕ) : k (2*i) = 2*(push a d i) := by
+      unfold k push
+      split_ifs <;> omega
+    simpa [ys,List.map_map,Function.comp_def,ek] using r
+  · rwa [map_push_below (fun i hi => by have := leR i hi; omega)]
+
+/-- The last chart point can be target-only. One extra tagged ceiling
+above the last source point is enough even for higher-step facts. -/
+theorem cert {P : Pat} (v : Valid P) (length : P.length = L) :
+    Cert system P (fun i => Z (2*i)) := by
+  refine ⟨fun i j lt bd => O.ordered _ _ (by omega) (by omega),?_⟩
+  intro r hr
+  obtain ⟨i,hi,rfl⟩ := List.getElem_of_mem hr
+  have row := v.rows i hi
+  let F := fun (xs : List ℕ) (l : ℕ) => xs.length < 3 ∨ Fact (xs.map (fun i => Z (2*i))) l
+  have ranges : ∀ a n l, a+n ≤ L+1 → 0 < l → l < n+1 → F (List.range' a (n+1)) l := by
+    intro a n l bd pos fit
+    by_cases h : n+1 < 3
+    · exact Or.inl (by simpa using h)
+    · exact Or.inr (range_from_orbit O.evenOrbit pos fit (by omega) bd)
+  have steps : ∀ xs l a d, 0 < d → (∀ y ∈ xs.map (push a d), y ≤ L+1) →
+      F xs l → F (xs.map (push a d)) l := by
+    intro xs l a d dp bd h
+    rcases h with short | fact
+    · exact Or.inl (by simpa using short)
+    · exact Or.inr (O.suffix xs l a d dp bd fact)
+  have bound (x : ℕ) (hx : x ∈ P[i].1) : x ≤ L+1 := by
+    have := row.entry_le hx
+    omega
+  exact (all_lists_bounded (L+1) F ranges steps row.increasing bound
+    row.step_pos (by have := row.step_fits; omega)).resolve_left (by have := row.nontrivial; omega)
+
+theorem ranked {P : Pat} (v : Valid P) (length : P.length = L) : Ranked P :=
+  ranked_of_imageCert imageSystem v (O.cert v length)
+
+end TwoStrideOrbit
 
 /-! Three-point windows can be supplied by different maps. This is
 enough for every full forest row: all its source pins are in the
@@ -617,3 +806,5 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.fact_of_three_windows
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_forest_of_windows
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_windows
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.ranked

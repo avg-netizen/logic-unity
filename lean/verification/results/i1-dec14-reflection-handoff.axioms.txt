@@ -360,3 +360,12 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.suitable_five_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

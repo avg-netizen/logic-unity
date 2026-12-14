@@ -1,5 +1,10 @@
 # G31: a finite virtual-height bound for all raw ranks and Qi's evaluator
 
+**Later refinement.** [Flat rank cuts](I1-G31-FLAT-RANK-CUTS.md)
+lower the sufficient per-input height from L+1 to L, using the
+canonical ordinal diagram rather than the two-pad membership fact
+system below. The previous proof is retained as an independent route.
+
 **Theorem.** Fix a valid basic Laver pattern P of length L. If a
 virtually (L+1)-huge* cardinal exists, P has a raw ordinal rank
 and Qi's numeric f(P,m) terminates for each m>0. Hence ZFC plus

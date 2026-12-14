@@ -183,3 +183,6 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.translated_overlap_requires_long_displacement
 #print axioms ReflectionCertificates.DiagramRecursion.suitable_five_of_one_overlap
 #print axioms ReflectionCertificates.DiagramRecursion.suitable_five_core
+#print axioms ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.suffix
+#print axioms ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.cert
+#print axioms ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.ranked
