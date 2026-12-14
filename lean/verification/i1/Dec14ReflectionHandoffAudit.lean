@@ -20,6 +20,8 @@ import LogicUnity.CrossRepo.ReflectionPortTrace
 import LogicUnity.CrossRepo.ReflectionDiagramWideRoot
 import LogicUnity.CrossRepo.ReflectionDiagramWindowCall
 import LogicUnity.CrossRepo.ReflectionDiagramBranchedSpine
+import LogicUnity.CrossRepo.ReflectionDiagramGame
+import LogicUnity.CrossRepo.ReflectionDiagramDisjointTail
 
 open LogicUnity.CrossRepo
 
@@ -144,3 +146,8 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.movingSpine_certified
 #print axioms ReflectionCertificates.DiagramRecursion.movingSpine_seed_of_branches
 #print axioms ReflectionCertificates.DiagramRecursion.movingSpine_wide_images_of_branches
+#print axioms ReflectionCertificates.DiagramGame.not_losing_iff_supported
+#print axioms ReflectionCertificates.DiagramGame.Supports.play
+#print axioms ReflectionCertificates.DiagramGame.losing_obstruction
+#print axioms ReflectionCertificates.DiagramGame.Cut.outcome
+#print axioms ReflectionCertificates.DiagramRecursion.even_fact_of_common_tail
