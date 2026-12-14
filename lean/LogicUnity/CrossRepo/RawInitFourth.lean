@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.RawNativeMissesInit
 import LogicUnity.CrossRepo.RawUnderExact
+import LogicUnity.CrossRepo.RawSeatedRoots
 import LogicUnity.Lanes.AstraA7.OrbitPair
 import LogicUnity.Lanes.AstraA7.OrbitReplay
 
@@ -60,6 +61,82 @@ theorem fbare2_ranked_of_init (r : Ranked Named.init) : Ranked fbare2 :=
   (RawUnderExact.under_ranked init_valid (LogicUnity.Lanes.AstraA2.stable_of_local (by decide)) r
     _ fbare2_under_init).2.2
 
+/-! ### The call of a fourth row, in general
+
+A fourth row `(h,b,c,k,k+1,k+2)/2` at row `k+1` that copies makes the rows
+`c … k-1` again, with every name `u` replaced by `sub h b c k u`: names below
+`h` stay, `h` goes to `c`, `b` goes to `k`, names from `c` on are translated
+to the top. This is `substAt l l.c k (k+1)` at a site with `(h,b,c)`. -/
+
+def sub (h b c k u : ℕ) : ℕ := if u<h then u else if u=b then k else if u<c then c else k+1+u-c
+
+theorem fourth_entry {h b c k x y : ℕ} (hb : h<b) (bc : b<c) (ck : c<k)
+    (e : apEntry [h,b,c,k,k+1,k+2] 2 x=some y) : y=sub h b c k x := by
+  unfold sub
+  simp [apEntry,fromEnd] at e
+  obtain ⟨_,e⟩ := e
+  by_cases x1 : x<h
+  · rw [if_pos x1] at e ⊢
+    exact (Option.some.inj e).symm
+  rw [if_neg x1] at e ⊢
+  by_cases x2 : x<c
+  · rw [if_pos x2] at e
+    by_cases xh : x=h
+    · subst xh
+      simp at e
+      rw [if_neg (by omega),if_pos x2]
+      omega
+    by_cases xb : x=b
+    · subst xb
+      have : List.idxOf x [h,x,c,k,k+1,k+2]=1 := by
+        simp [Ne.symm xh]
+      simp [this] at e
+      rw [if_pos rfl]
+      omega
+    · rw [if_neg (by omega)] at e
+      cases e
+  · rw [if_neg x2] at e
+    rw [if_neg (by omega),if_neg x2]
+    exact (Option.some.inj e).symm
+
+theorem map_of_rel {f : ℕ→ℕ} {g : ℕ→Option ℕ} (sound : ∀ x y,g x=some y → y=f x) :
+    ∀ {s r : Row},List.Forall₂ (fun x y=>g x=some y) s r → r=s.map f
+  | [],_,h => by cases h; rfl
+  | x::s,_,h => by
+    obtain ⟨y,u,gx,rest,rfl⟩ := List.forall₂_cons_left_iff.mp h
+    rw [List.map_cons,sound x y gx,map_of_rel sound rest]
+
+/-- The copy made by a fourth row in last position. -/
+theorem fourth_copy {A C : Pat} {h b c k : ℕ} (v : Valid (A++[fourthAt h b c k]))
+    (len : A.length=k) (hc : copied (A++[fourthAt h b c k])=some C) :
+    C=A++((A.drop (c-1)).take (k-c)).map (fun r=>(r.1.map (sub h b c k),r.2)) := by
+  have tag : RowAt (A.length+1) (fourthAt h b c k) := by simpa using v.rows A.length (by simp)
+  have inc := tag.increasing
+  simp [fourthAt,RawOrderedCopy.Increasing] at inc
+  have big : 2≤A.length := by have := v.base_len; simp at this; omega
+  obtain ⟨pos,D,rfl,lenD,desc⟩ := RawSeatedRoots.copied_desc big tag hc
+  have lo : cutLo (fourthAt h b c k)=c := by simp [fourthAt,cutLo,fromEnd]
+  have hi : cutHi (fourthAt h b c k)=k := by simp [fourthAt,cutHi,fromEnd]
+  rw [lo,hi] at lenD
+  congr 1
+  apply List.ext_getElem
+  · simp [lenD]; omega
+  intro j h1 h2
+  obtain ⟨inA,row,img,eq⟩ := desc j h1
+  simp only [lo] at inA img eq
+  rw [eq,List.getElem_map,List.getElem_take,List.getElem_drop]
+  have e := map_of_rel (f:=sub h b c k) (fun x y=>fourth_entry (by omega) (by omega) (by omega))
+    (ap_rel img)
+  rw [e]
+
+/-- Its case is M. -/
+theorem fourth_case {A C : Pat} {h b c k : ℕ} (big : 2≤A.length)
+    (hc : copied (A++[fourthAt h b c k])=some C) : Raw.case (A++[fourthAt h b c k])=.M := by
+  unfold Raw.case
+  rw [if_neg (by simp; omega),hc,if_neg (by simp),
+    show A++[fourthAt h b c k]=A++[([h,b,c,k,k+1,k+2],2)] from rfl,kind_concat (by omega)]
+  simp
+
 /-! ### The same call in the interpreter's vocabulary
 
 With `S` the rows 2 to 4 of the prefix of p_init, the child of `fbare2` is
@@ -81,6 +158,12 @@ theorem fbare2_child_replay :
     M fbare2=some (firstRow++book4++[rowRoot .start 5]++tr (substAt .start 2 5 6) book4) := by
   decide
 
+/-- At a site, the substitution is the replay substitution with the pointer on
+the top name. -/
+theorem sub_eq_substAt (l : Site) (k : ℕ) : sub l.h l.b l.c k=substAt l l.c k (k+1) := by
+  funext u
+  simp [sub,substAt]
+
 /-- The projected child: the one-pair native tape, a root, and the same tape
 relocated by the boundary substitution. -/
 def projectedChild : Pat :=
@@ -99,3 +182,5 @@ end LogicUnity.CrossRepo.RawInitFourth
 #print axioms LogicUnity.CrossRepo.RawInitFourth.fbare2_ranked_of_init
 #print axioms LogicUnity.CrossRepo.RawInitFourth.fbare2_child_replay
 #print axioms LogicUnity.CrossRepo.RawInitFourth.projected_replay
+#print axioms LogicUnity.CrossRepo.RawInitFourth.fourth_copy
+#print axioms LogicUnity.CrossRepo.RawInitFourth.sub_eq_substAt

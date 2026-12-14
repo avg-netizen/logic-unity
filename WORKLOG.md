@@ -2976,3 +2976,12 @@ Map of the open part in three pieces with no reduction between them:
 five or more entries that move a base name (including the collapsed
 pointer of A-R967). G7's computations re-checked with `blp.py`. One
 sentence of A-R966 corrected.
+
+## 2026-12-13 · Fourth-row call lemma; plan for boundary replay (A-R969)
+
+`RawInitFourth.fourth_copy`, `fourth_case`, `sub_eq_substAt` (built,
+standard axioms). Reading of `OrbitWorld`/`OrbitChild`: at an upper site
+the result of the call is a block of the parent context aimed at the
+start of the book; a generalization of `ParentTest` is planned, not
+written. At the start site there is no parent context (`World.high`),
+so `fbare2` needs an explicit computation instead.
