@@ -101,3 +101,18 @@
  Classical.choice,
  Quot.sound]
 'LogicUnity.CrossRepo.ReflectionPinnedType.all_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestTerminalTops.lower_with_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestTerminalTops.ordinal_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestTerminalTops.exists_isolated_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestTerminalTops.no_cert_of_uniform_prolongation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestTerminalTops.canonical_terminal_immediate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

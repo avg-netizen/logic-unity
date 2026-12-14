@@ -8,6 +8,7 @@ import LogicUnity.CrossRepo.ReflectionFiniteSuffix
 import LogicUnity.CrossRepo.ReflectionRecursiveTriples
 import LogicUnity.CrossRepo.ReflectionBlockSum
 import LogicUnity.CrossRepo.ReflectionPinnedType
+import LogicUnity.CrossRepo.ReflectionForestTerminalTops
 
 open LogicUnity.CrossRepo
 
@@ -59,3 +60,9 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionPinnedType.cofinal_below_pin
 #print axioms ReflectionPinnedType.finite_type_cofinal
 #print axioms ReflectionPinnedType.all_derivatives
+
+#print axioms ReflectionCertificates.ForestTerminalTops.lower_with_terminal
+#print axioms ReflectionCertificates.ForestTerminalTops.ordinal_gap
+#print axioms ReflectionCertificates.ForestTerminalTops.exists_isolated_head
+#print axioms ReflectionCertificates.ForestTerminalTops.no_cert_of_uniform_prolongation
+#print axioms ReflectionCertificates.ForestTerminalTops.canonical_terminal_immediate
