@@ -331,3 +331,8 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.exists_zfc_clean_twoLeaf_cert' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.Computes.functional' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.computes_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.Computes.eventual_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.eval_total_of_general_i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.eval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -25,6 +25,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramDisjointTail
 import LogicUnity.CrossRepo.ReflectionDiagramEvenRibbon
 import LogicUnity.CrossRepo.ReflectionDiagramTailOrbit
 import LogicUnity.CrossRepo.ReflectionCleanTwoLeafZFC
+import LogicUnity.CrossRepo.QiEvaluatorTotality
 
 open LogicUnity.CrossRepo
 
@@ -167,3 +168,8 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.CleanTwoLeafZFC.long_pairs_at_regular
 #print axioms ReflectionCertificates.CleanTwoLeafZFC.canonical_supply
 #print axioms ReflectionCertificates.CleanTwoLeafZFC.exists_zfc_clean_twoLeaf_cert
+#print axioms QiEvaluator.Computes.functional
+#print axioms QiEvaluator.computes_of_rank
+#print axioms QiEvaluator.Computes.eventual_eval
+#print axioms QiEvaluator.eval_total_of_general_i1
+#print axioms QiEvaluator.eval_sound
