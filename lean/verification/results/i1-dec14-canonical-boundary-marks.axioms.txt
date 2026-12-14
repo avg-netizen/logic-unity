@@ -1,0 +1,34 @@
+== ReflectionTernaryBoundaryMarks ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.boundary_mark_of_portInitial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.markProfile_of_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.boundary_mark_iff_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionTernaryProfileCuts ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.profileInitial_cofinal_of_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.ProfileInitial.stable' depends on axioms: [propext,
+ Quot.sound]
+== ReflectionTernaryTwoSuccessors ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.two_successor_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionTernaryMarkedLadder ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.canonical_marked_ladder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.countable_marked_ladder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionTernaryTerminalTapes ==
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.terminalTriples_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.ranked_of_terminalTriples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
