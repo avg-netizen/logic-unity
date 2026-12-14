@@ -12,6 +12,7 @@ import LogicUnity.CrossRepo.ReflectionForestTerminalTops
 import LogicUnity.CrossRepo.ReflectionPortConstruction
 import LogicUnity.CrossRepo.ReflectionCondensation
 import LogicUnity.CrossRepo.ReflectionPortFusion
+import LogicUnity.CrossRepo.ReflectionDiagramFirstFact
 
 open LogicUnity.CrossRepo
 
@@ -85,3 +86,11 @@ open LogicUnity.CrossRepo
 
 #print axioms ReflectionCertificates.RecursiveTriples.LongPair.fuse
 #print axioms ReflectionCertificates.RecursiveTriples.LongPair.trans
+
+#print axioms ReflectionCertificates.DiagramLanguage.reflect_shaped_diagram
+#print axioms ReflectionCertificates.DiagramRecursion.fact_iff_candidate
+#print axioms ReflectionCertificates.DiagramRecursion.system
+#print axioms ReflectionCertificates.DiagramRecursion.Clipping.restrictHigh
+#print axioms ReflectionCertificates.DiagramRecursion.singleton
+#print axioms ReflectionCertificates.DiagramRecursion.imageSystem
+#print axioms ReflectionCertificates.DiagramRecursion.first_step_two

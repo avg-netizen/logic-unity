@@ -1,12 +1,20 @@
 # G32: a nonempty full reflection system from ordinary ordinal diagrams
 
-**Status: proved on paper in ZFC.** This constructs a nonempty
+**Status: Lean-checked closure, with the pure-order calculation on paper.** This constructs a nonempty
 instance of the full Sys and its singleton interpolation axiom,
 on a countable well-order. It does **not** exhibit a seed with all
 rows certified. In particular it does not lift the separate ZFC
 Clean twoLeaf certificate to an all-row certificate. The point is
 that the full closure laws themselves can be obtained without a
 rank-into-rank or virtual membership embedding.
+
+The Lean modules ReflectionDiagramLanguage, ReflectionDiagramRecursion,
+ReflectionDiagramClipping and ReflectionDiagramInterpolation check the
+finite pullback, the recursion, reflection, pointer, clipping and the
+singleton axiom, and produce an ImageSys. ReflectionDiagramFirstFact
+checks the first nonempty fact from the two pure-order premises
+used in §3; the ordinal elementary-equivalence calculation actually
+providing those premises remains on paper.
 
 ## 1. Two views of one ordinal diagram
 
