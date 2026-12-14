@@ -460,3 +460,27 @@
  Classical.choice,
  Quot.sound]
 'LogicUnity.CrossRepo.ReflectionSmallHull.exists_typed_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame.Reindex.outcome_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.closed_downward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.fact_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.nestedView' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.isoView' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.exists_even_hulls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.exists_even_fact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual.ranked_evenRibbon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

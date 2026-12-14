@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.ReflectionDiagramEvenHull
 import LogicUnity.CrossRepo.ReflectionDiagramVirtualHullExists
 import LogicUnity.CrossRepo.ReflectionInterpolation
 import LogicUnity.CrossRepo.ReflectionForestHeight
@@ -224,3 +225,12 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramVirtual.exists_closed_hull
 #print axioms ReflectionCertificates.DiagramVirtual.exists_countable_exact
 #print axioms ReflectionSmallHull.exists_typed_hull
+
+#print axioms ReflectionCertificates.DiagramGame.Reindex.outcome_of_surjective
+#print axioms ReflectionCertificates.DiagramVirtual.closed_downward
+#print axioms ReflectionCertificates.DiagramVirtual.fact_iso
+#print axioms ReflectionCertificates.DiagramVirtual.nestedView
+#print axioms ReflectionCertificates.DiagramVirtual.isoView
+#print axioms ReflectionCertificates.DiagramVirtual.exists_even_hulls
+#print axioms ReflectionCertificates.DiagramVirtual.exists_even_fact
+#print axioms ReflectionCertificates.DiagramVirtual.ranked_evenRibbon
