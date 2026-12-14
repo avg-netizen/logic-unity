@@ -11,7 +11,7 @@ open LogicUnity.TrackA LogicUnity.TrackA.Raw
 open LogicUnity.Lanes.AstraA8
 open LogicUnity.CrossRepo.ReflectionOrbitIndex
 
-private theorem enc_at : ∀ (f : F) {p i : ℕ}, p < i → (p = 0 ∨ 3 ≤ p) → 3 ≤ i →
+theorem enc_at : ∀ (f : F) {p i : ℕ}, p < i → (p = 0 ∨ 3 ≤ p) → 3 ≤ i →
     ∀ (k : ℕ) (h : k < (enc f p i).length), ∃ q, q < i + k ∧ (q = 0 ∨ 3 ≤ q) ∧
       (enc f p i)[k] = nodeRow q (i + k)
   | .nil, _, _, _, _, _, _, h => by simp [enc] at h

@@ -122,3 +122,6 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.PortTrace.clique
 #print axioms ReflectionCertificates.PortTrace.ordinal_base_of_triangle_sequence
 #print axioms ReflectionCertificates.PortTrace.ordinal_base_of_port_trace
+#print axioms ReflectionCertificates.DiagramRecursion.fact_of_three_windows
+#print axioms ReflectionCertificates.DiagramRecursion.full_forest_of_windows
+#print axioms ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_windows

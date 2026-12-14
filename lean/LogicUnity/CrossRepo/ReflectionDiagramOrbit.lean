@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.ReflectionForestOrbit
 import LogicUnity.CrossRepo.ReflectionDiagramInterpolation
 import LogicUnity.CrossRepo.ReflectionFiniteSuffix
 import LogicUnity.CrossRepo.ReflectionConverse
@@ -340,6 +341,271 @@ theorem full_twoLeaf_of_finite_orbit {X : ℕ → Ω} (O : FiniteOrbit X 6) :
   apply cert_of_finite_orbit ReflectionCertificates.Converse.twoLeaf_valid
   exact O
 
+
+/-! Three-point windows can be supplied by different maps. This is
+enough for every full forest row: all its source pins are in the
+same initial triple, and a separate clipped window can stretch
+the second and third images without disturbing the first. -/
+
+private noncomputable def clipWindow {X : ℕ → Ω} (inc : StrictMono X)
+    {a r : ℕ} (W : Strip X a 1 (a+2) true) (ar : a ≤ r) (rr : r ≤ a+2) :
+    Strip X a 1 r true := by
+  let t : Point (X (a+2)) := ⟨X r,inc.monotone rr⟩
+  have eq : (W.map.fn t).val = X (r+1) := W.moves r ar t.prop rr
+  refine ⟨castTarget (restrictView W.map t true) eq,?_,?_,?_⟩
+  · intro x hx
+    rw [castTarget_val,restrictView_apply]
+    exact W.fixed _ hx
+  · intro i ai hi ir
+    rw [castTarget_val,restrictView_apply]
+    exact W.moves i ai _ (ir.trans rr)
+  · exact (castTarget_val ..).trans (restrictView_apply ..) |>.trans eq
+
+private noncomputable def shiftWindows {X : ℕ → Ω} {N : ℕ} (inc : StrictMono X)
+    (W : ∀ i ≤ N, Strip X i 1 (i+2) true) (a r d : ℕ)
+    (ar : a ≤ r) (rr : r ≤ a+2) (nd : r+d ≤ N) :
+    Strip X a d r true := by
+  induction d with
+  | zero => exact ⟨identity Fact (X r) true,fun _ _ => rfl,fun _ _ _ _ => rfl,rfl⟩
+  | succ d ih =>
+    let f := ih (by omega)
+    let g := clipWindow inc (W (a+d) (by omega))
+      (r := r+d) (by omega) (by omega)
+    refine ⟨compose g.map f.map,?_,?_,?_⟩
+    · intro x hx
+      change (g.map.fn (f.map.fn x)).val = x.val
+      have lower : (f.map.fn x).val < X (a+d) := by
+        rw [f.fixed x hx]
+        exact hx.trans_le (inc.monotone (by omega))
+      rw [g.fixed _ lower, f.fixed x hx]
+    · intro i ai hi ir
+      change (g.map.fn (f.map.fn ⟨X i,hi⟩)).val = X (i+(d+1))
+      have ep := f.moves i ai hi ir
+      have same : f.map.fn ⟨X i,hi⟩ = ⟨X (i+d),ep ▸ (f.map.fn ⟨X i,hi⟩).prop⟩ :=
+        Subtype.ext ep
+      rw [same]
+      exact g.moves _ (by omega) _ (by omega)
+    · change (g.map.fn (f.map.fn ⟨X r,le_rfl⟩)).val = X (r+(d+1))
+      have same : f.map.fn ⟨X r,le_rfl⟩ = ⟨X (r+d),le_rfl⟩ := Subtype.ext f.cap
+      rw [same]
+      exact g.cap
+
+private structure ThreePins (X : ℕ → Ω) (a p q r : ℕ) where
+  map : Map Fact (X (a+2)) (X r) true
+  fixed : ∀ x : Point (X (a+2)), x.val < X a → (map.fn x).val = x.val
+  first : ∀ h : X a ≤ X (a+2), (map.fn ⟨X a,h⟩).val = X p
+  second : ∀ h : X (a+1) ≤ X (a+2), (map.fn ⟨X (a+1),h⟩).val = X q
+  cap : (map.fn ⟨X (a+2),le_rfl⟩).val = X r
+
+private noncomputable def threePins {X : ℕ → Ω} {N : ℕ}
+    (inc : StrictMono X) (W : ∀ i ≤ N, Strip X i 1 (i+2) true)
+    {a p q r : ℕ} (ap : a ≤ p) (pq : p < q) (qr : q < r) (rn : r ≤ N) :
+    ThreePins X a p q r := by
+  let f := shiftWindows inc W a (a+2) (p-a) (by omega) (by omega) (by omega)
+  let g := shiftWindows inc W (p+1) (p+2) (q-(p+1)) (by omega) (by omega) (by omega)
+  let h := shiftWindows inc W (q+1) (q+1) (r-(q+1)) le_rfl (by omega) (by omega)
+  have af : a+2+(p-a) = p+2 := by omega
+  have ag : p+2+(q-(p+1)) = q+1 := by omega
+  have ah : q+1+(r-(q+1)) = r := by omega
+  let f' := castTarget f.map (congrArg X af)
+  let g' := castTarget g.map (congrArg X ag)
+  let h' := castTarget h.map (congrArg X ah)
+  have ef (x : Point (X (a+2))) : (f'.fn x).val = (f.map.fn x).val := castTarget_val ..
+  have eg (x : Point (X (p+2))) : (g'.fn x).val = (g.map.fn x).val := castTarget_val ..
+  have eh (x : Point (X (q+1))) : (h'.fn x).val = (h.map.fn x).val := castTarget_val ..
+  have eqf (k : ℕ) (hi : a+k ≤ a+2) :
+      f'.fn ⟨X (a+k),inc.monotone hi⟩ =
+        ⟨X (p+k),inc.monotone (by omega)⟩ := by
+    apply Subtype.ext
+    rw [ef, f.moves _ (by omega) _ hi]
+    congr 1
+    omega
+  have eqg1 : g'.fn ⟨X p,inc.monotone (by omega)⟩ =
+      ⟨X p,inc.monotone (by omega)⟩ := by
+    apply Subtype.ext
+    rw [eg]
+    exact g.fixed _ (inc (by omega))
+  have eqg2 : g'.fn ⟨X (p+1),inc.monotone (by omega)⟩ =
+      ⟨X q,inc.monotone (by omega)⟩ := by
+    apply Subtype.ext
+    rw [eg, g.moves _ le_rfl _ (by omega)]
+    congr 1
+    omega
+  have eqg3 : g'.fn ⟨X (p+2),le_rfl⟩ = ⟨X (q+1),le_rfl⟩ := by
+    apply Subtype.ext
+    rw [eg,g.cap,ag]
+  let combined := compose h' (compose g' f')
+  refine ⟨combined,?_,?_,?_,?_⟩
+  · intro x hx
+    change (h'.fn (g'.fn (f'.fn x))).val = x.val
+    have pf : (f'.fn x).val = x.val := (ef x).trans (f.fixed x hx)
+    have pg : (g'.fn (f'.fn x)).val = x.val := by
+      rw [eg, g.fixed _,pf]
+      rw [pf]
+      exact hx.trans_le (inc.monotone (by omega))
+    rw [eh, h.fixed _,pg]
+    rw [pg]
+    exact hx.trans_le (inc.monotone (by omega))
+  · intro hl
+    change (h'.fn (g'.fn (f'.fn ⟨X (a+0),hl⟩))).val = X p
+    rw [eqf 0 (by omega)]
+    change (h'.fn (g'.fn ⟨X p,_⟩)).val = X p
+    rw [eqg1,eh]
+    exact h.fixed _ (inc (by omega))
+  · intro hl
+    change (h'.fn (g'.fn (f'.fn ⟨X (a+1),hl⟩))).val = X q
+    rw [eqf 1 (by omega),eqg2,eh]
+    exact h.fixed _ (inc (by omega))
+  · change (h'.fn (g'.fn (f'.fn ⟨X (a+2),le_rfl⟩))).val = X r
+    rw [eqf 2 (by omega),eqg3,eh,h.cap,ah]
+
+/-- An exact row with three consecutive source pins can use an
+arbitrary integer spacing of its three target pins. -/
+theorem fact_of_three_windows {X : ℕ → Ω} {N : ℕ}
+    (inc : StrictMono X) (W : ∀ i ≤ N, Strip X i 1 (i+2) true)
+    {xs : List ℕ} {l a p q r : ℕ} (sorted : xs.Pairwise (· < ·))
+    (pos : 0 < l) (len : xs.length = l+3)
+    (src : xs.take 3 = [a,a+1,a+2]) (dst : xs.drop l = [p,q,r])
+    (ap : a < p) (pq : p < q) (qr : q < r) (rn : r ≤ N) :
+    Fact (xs.map X) l := by
+  let H := threePins inc W ap.le pq qr rn
+  have srcAt : ∀ i < 3, xs[i]? = [a,a+1,a+2][i]? := by
+    intro i ii
+    rw [← src, List.getElem?_take]
+    simp [ii]
+  have dstAt (i : ℕ) : xs[l+i]? = [p,q,r][i]? := by
+    rw [← dst,List.getElem?_drop]
+  have endAt : xs.getLast? = some r := by
+    rw [List.getLast?_eq_getElem?,len,show l+3-1=l+2 by omega,dstAt]
+    rfl
+  have endMapped : (xs.map X).getLast? = some (X r) := by simp [List.getLast?_map,endAt]
+  have capAt : xs[xs.length-1-l]? = some (a+2) := by
+    rw [len,show l+3-1-l=2 by omega,srcAt 2 (by decide)]
+    rfl
+  have ap' : a+2 < r := by omega
+  let map := remask H.map H.cap (l != 1)
+  apply (fact_iff_candidate endMapped).2
+  refine ⟨⟨List.pairwise_map.mpr (sorted.imp (fun h => inc h)),pos,by simp [len]⟩,
+    by simp [len],X a,X (a+2),?_,?_,inc ap',map,?_⟩
+  · rw [List.head?_eq_getElem?,List.getElem?_map,srcAt 0 (by decide)]
+    rfl
+  · rw [List.length_map,List.getElem?_map,capAt]
+    rfl
+  · refine ⟨?_,?_,?_⟩
+    · intro x hx
+      exact (remask_val ..).trans (H.fixed x hx)
+    · intro i x y ix iy
+      have ib : i < 3 := by
+        have bound := (List.getElem?_eq_some_iff.mp iy).1
+        simp only [List.length_map,len] at bound
+        omega
+      have eq1 := srcAt i ib
+      have eq2 := dstAt i
+      rw [List.getElem?_map,eq1] at ix
+      rw [List.getElem?_map, Nat.add_comm i l,eq2] at iy
+      have eqMap : (map.fn x).val = (H.map.fn x).val := remask_val ..
+      change (map.fn x).val = y
+      rw [eqMap]
+      interval_cases i
+      · have ex : x.val = X a := Option.some.inj ix.symm
+        have ey : X p = y := Option.some.inj iy
+        have xx : x = ⟨X a,ex ▸ x.prop⟩ := Subtype.ext ex
+        rw [xx,H.first,ey]
+      · have ex : x.val = X (a+1) := Option.some.inj ix.symm
+        have ey : X q = y := Option.some.inj iy
+        have xx : x = ⟨X (a+1),ex ▸ x.prop⟩ := Subtype.ext ex
+        rw [xx,H.second,ey]
+      · have ex : x.val = X (a+2) := Option.some.inj ix.symm
+        have ey : X r = y := Option.some.inj iy
+        have xx : x = ⟨X (a+2),le_rfl⟩ := Subtype.ext ex
+        rw [xx,H.cap,ey]
+    · exact (remask_val ..).trans H.cap
+
+
+private theorem firstBase_of_windows {X : ℕ → Ω} {N : ℕ}
+    (inc : StrictMono X) (W : ∀ i ≤ N, Strip X i 1 (i+2) true) :
+    Fact [X 0,X 1,X 2] 1 := by
+  let G := clipWindow inc (W 0 (Nat.zero_le N)) (r := 1) (by decide) (by decide)
+  let f := remask G.map G.cap false
+  apply (fact_iff_candidate (show ([X 0,X 1,X 2] : List Ω).getLast? = some (X 2) by rfl)).2
+  refine ⟨⟨?_,by decide,by simp⟩,by simp,X 0,X 1,rfl,rfl,inc (by decide),f,?_⟩
+  · apply List.pairwise_iff_getElem.mpr
+    intro i j hi hj ij
+    have ib : i < 3 := by simpa using hi
+    have jb : j < 3 := by simpa using hj
+    interval_cases i <;> interval_cases j <;> first | contradiction | exact inc (by decide)
+  · refine ⟨?_,?_,?_⟩
+    · intro x hx
+      exact (remask_val ..).trans (G.fixed _ hx)
+    · intro i x y ix iy
+      have ib := (List.getElem?_eq_some_iff.mp iy).1
+      simp only [List.length_cons,List.length_nil] at ib
+      have i2 : i < 2 := by omega
+      have eqMap : (f.fn x).val = (G.map.fn x).val := remask_val ..
+      change (f.fn x).val = y
+      rw [eqMap]
+      interval_cases i
+      · have ex : x.val = X 0 := Option.some.inj ix.symm
+        have ey : X 1 = y := Option.some.inj iy
+        have xx : x = ⟨X 0,ex ▸ x.prop⟩ := Subtype.ext ex
+        rw [xx,G.moves _ (by decide) _ (by decide),ey]
+      · have ex : x.val = X 1 := Option.some.inj ix.symm
+        have ey : X 2 = y := Option.some.inj iy
+        have xx : x = ⟨X 1,le_rfl⟩ := Subtype.ext ex
+        rw [xx,G.cap,ey]
+    · exact (remask_val ..).trans G.cap
+
+private theorem secondBase_of_windows {X : ℕ → Ω} {N : ℕ}
+    (inc : StrictMono X) (W : ∀ i ≤ N, Strip X i 1 (i+2) true) (N3 : 3 ≤ N) :
+    Fact [X 0,X 1,X 2,X 3] 1 :=
+  fact_of_three_windows inc W (xs := [0,1,2,3]) (a := 0) (p := 1) (q := 2) (r := 3)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) N3
+
+/-- Separate three-pin windows give a full certificate, including the
+root and two padded rows, of **every** literal depth-first forest. -/
+theorem full_forest_of_windows {X : ℕ → Ω} (inc : StrictMono X) (f : LogicUnity.TrackA.F)
+    (W : ∀ i ≤ (pat f).length+1, Strip X i 1 (i+2) true) :
+    Cert system (pat f) X := by
+  have N3 : 3 ≤ (pat f).length+1 := by simp [pat,base]
+  refine ⟨fun i j ij _ => inc ij,?_⟩
+  intro r hr
+  rw [pat] at hr
+  rcases List.mem_append.mp hr with hb | he
+  · simp only [base,List.mem_cons,List.not_mem_nil,or_false] at hb
+    rcases hb with rfl | rfl
+    · exact firstBase_of_windows inc W
+    · exact secondBase_of_windows inc W N3
+  · obtain ⟨k,hk,rfl⟩ := List.getElem_of_mem he
+    obtain ⟨p,pj,pr,shape⟩ :=
+      ReflectionCertificates.ForestOrbit.enc_at f (p := 0) (i := 3) (by decide)
+        (Or.inl rfl) le_rfl k hk
+    rw [shape]
+    let j := 3+k
+    have j3 : 3 ≤ j := by dsimp [j]; omega
+    have jb : j+1 ≤ (pat f).length+1 := by
+      simp only [pat,base,List.length_append,List.length_cons,List.length_nil]
+      dsimp [j]
+      omega
+    rcases pr with root | positive
+    · subst p
+      change Fact ([0,1,2,j,j+1].map X) 2
+      refine fact_of_three_windows inc W (a := 0) (p := 2) (q := j) (r := j+1)
+        ?_ (by decide) rfl rfl rfl (by decide) (by omega) (by omega) jb
+      simp [List.pairwise_cons]; omega
+    · have nzero : p ≠ 0 := by omega
+      simp only [nodeRow, if_neg nzero]
+      change Fact ([0,1,2,p,j,j+1].map X) 3
+      refine fact_of_three_windows inc W (a := 0) (p := p) (q := j) (r := j+1)
+        ?_ (by decide) rfl rfl rfl (by omega) (by exact pj) (by omega) jb
+      simp [List.pairwise_cons]; omega
+
+theorem full_twoLeaf_of_windows {X : ℕ → Ω} (inc : StrictMono X)
+    (W : ∀ i ≤ 6, Strip X i 1 (i+2) true) :
+    Cert system ReflectionCertificates.Converse.twoLeaf X := by
+  rw [← ReflectionCertificates.Converse.twoLeaf_eq]
+  exact full_forest_of_windows inc _ W
+
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.cert_of_finite_orbit
@@ -347,3 +613,7 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.general_i1_of_diagram_orbits
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_finite_orbit
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.fact_of_three_windows
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_forest_of_windows
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_windows

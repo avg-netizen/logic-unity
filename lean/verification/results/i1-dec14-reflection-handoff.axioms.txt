@@ -229,3 +229,12 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.PortTrace.ordinal_base_of_port_trace' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.fact_of_three_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_forest_of_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
