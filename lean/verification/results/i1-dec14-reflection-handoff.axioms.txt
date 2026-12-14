@@ -608,3 +608,14 @@
 'LogicUnity.CrossRepo.RawFixedShadowBarrier.no_fixed_one_pointer_simulates_all_M' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.every_cut_path_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.clip_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.cap_reaches_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.mem_cappedSuccessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.capQuery_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.rankFreeReachQuery_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.rankedReachQuery_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

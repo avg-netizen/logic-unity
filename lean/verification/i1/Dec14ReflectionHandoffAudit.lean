@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.RawFixedShadowBarrier
+import LogicUnity.CrossRepo.RawFiniteReach
 import LogicUnity.CrossRepo.RawAffineProjection
 import LogicUnity.CrossRepo.RawMinimalBadSpine
 import LogicUnity.CrossRepo.ReflectionDiagramUnmaskedOverlap
@@ -302,3 +303,11 @@ open LogicUnity.CrossRepo
 #print axioms RawFixedShadowBarrier.pure_rebinding_probe
 #print axioms RawFixedShadowBarrier.probes_are_literal
 #print axioms RawFixedShadowBarrier.no_fixed_one_pointer_simulates_all_M
+
+#print axioms RawFiniteReach.every_cut_path_grows
+#print axioms RawFiniteReach.clip_step
+#print axioms RawFiniteReach.cap_reaches_exact
+#print axioms RawFiniteReach.mem_cappedSuccessors
+#print axioms RawFiniteReach.capQuery_correct
+#print axioms RawFiniteReach.rankFreeReachQuery_necessary
+#print axioms RawFiniteReach.rankedReachQuery_correct
