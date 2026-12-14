@@ -1,0 +1,96 @@
+i1-reflect-check -- bounded refutation of candidate reflection systems on ordinals
+2026-12-14, Track A (A-R988 follow-up).  Tool: tracks/A-reflection-algebra/code/i1_reflect_check.py
+
+    python3 i1_reflect_check.py selftest
+    python3 i1_reflect_check.py list
+    python3 i1_reflect_check.py run NAME ... [--k K] [--lists M] [--extras E] [--tmax S]
+
+Axiom tested: Sys.reflect of lean/LogicUnity/CrossRepo/ReflectionCertificatesClean.lean
+(step-1 triples only in every candidate below).
+
+STATUS WORDS.  EXECUTED = output of this tool.  PROVED = hand argument written out below
+(not in Lean).  CONJECTURE = neither.
+
+WHAT PASS AND FAIL MEAN.  PASS is bounded evidence only: every active list of a finite
+universe U was checked against finitely many F (|F| <= k, built from up to M other active
+lists of U, the list's non-top points, and "pressure" points just below/above them), with
+images h drawn from the points of a larger box U'.  FAIL: a pair (L, F) for which no h
+exists with images in U'; every such pair is retried with an enlarged box and then with a
+dense local candidate pool (all points of the enlarged box plus z + w^e.n and
+trunc(z) + w^e.n, n <= 3, around every point z of F, images checked directly with Act);
+only pairs that survive both retries are printed.  A printed failure can in principle still
+be an artefact of U'; each one quoted in the summary was also checked by hand (PROVED).
+Controls: CTL1 (S0 + [w^2, w^2+w, w^2+w+1], which A-R988 says breaks
+[w^2+w, w^2+w+1, w^2+w+2]) and CTL2 (the single triple [w+1, w+2, w+3]) both FAIL as
+they must; the failure found for CTL1 is exactly the A-R988 one.
+
+Notation: lev(a) = exponent of the last CNF term of a; trunc(a) = a minus that term,
+so a = trunc(a) + w^lev(a); lead(a) = first exponent.  w = omega.
+
+HAND RESULTS (PROVED unless marked)
+H1  First points of active step-1 triples are limits: for [a, b, c] with a = a'+1 take
+    F = {a', a, b}: h(a) must lie strictly between a' and h(b) = a.
+H2  (chain) If [p,q,r] and [q,r,s] are active, then (reflect [q,r,s], F = {m,p,q,r},
+    m in (p,q)) [p, x, q] is active for x cofinal below q, and (reflect [p,q,r],
+    F = {m', p, x, q}, m' < p) [u, v, p] is active for u cofinal below p.
+    (twoLeaf, Lean per the main thread) facts [u, w, x] exist with u cofinal below x.
+H3  SPAN OBSTRUCTION.  If u in (trunc(x), x) then x - u = w^lev(x) and lev(u) < lev(x).
+    Hence a system all of whose facts [a,b,c] satisfy lead(c - a) <= lev(a)
+    (equivalently c < a + w^(lev(a)+1)) has no fact [u, ., x] with u in (trunc(x), x), so
+    by H2 it contains neither a twoLeaf pair nor a chain pair.  This kills, independently
+    of the machine runs: INT-lam, INT-lam1, the coordinator's family
+    {[a, a+d, c] : lev(a) >= g(d, c-a)} for EVERY g with g(d, s) >= lead(s) (CT1, CT2,
+    CT3, LVw are instances).
+    Corollary: reach must be measured by something that grows faster than w^(lev(a)+1):
+    a point u of level mu < lambda = lev(x) has to reach past x.
+H4  CARLSON <=_1 (closed form a <=_1 b iff a <= b <= endpoint(a), below epsilon_0).  For
+    u in (trunc(x), x): endpoint(u) = u + P(lev u) < x, because P(mu) < w^(mu+1) <= w^lev(x).
+    So no x is a limit of its <=_1-predecessors.  R1a, R1b, R1c all imply first <=_1 last
+    for every fact (R1a by transitivity of <=_1), so by H2 none of them contains a twoLeaf
+    or a chain configuration in any system (for R1b the chain dies at the second step of H2).
+    R1d is EMPTY below epsilon_0: it needs y - x = d <= P(lev d), but P(e) < w^e <= d for
+    e >= 1.  (R1a/b/c are moreover not systems: EXECUTED counterexamples below, e.g.
+    [w^(w^2), w^(w^2)+w^2, w^(w^2)+w^2+2] with F = {x, x+w^2, x+w^2+1} needs h(x) <=_1 x.)
+H4b T+ (system T on a larger box) printed 8 "failures"; they are ARTEFACTS of U'.  E.g.
+    L = [w^(w^2), w^(w^2)+w, w^(w^2)+w.2], F = {w^(w.3).2, x, x+1, x+2, x+w}: the inner
+    fact [x, x+1, x+2] goes to [w^(w.4), w^(w.4)+1, w^(w.4)+2], which is a T fact above
+    w^(w.3).2; w.4 is not in the exponent box of U' (coefficients <= 3).  So T is NOT
+    refuted; its PASS on the small box stands as bounded evidence.  (Tool weakness, see
+    the handoff file.)
+H5  EP counterexample: [w^(w^w), w^(w^w+w), w^(w^w+w.2)], F = {w^(w^w), w^(w^w+1),
+    w^(w^w+2), w^(w^w+w)}: the inner fact [w^(w^w), w^(w^w+1), w^(w^w+2)] must go to an EP
+    fact with first point w^(w^mu') < w^(w^w), mu' a limit < w: none.  EP needs mu to be a
+    limit of limits, which regresses (first points mu would have to form a set S with
+    S contained in its own derived set).
+H6  LEAD counterexample: [w^(w+1)+w, w^(w+1)+w^2, w^(w+1)+w^w], F = {a, a+1, a+w^2}
+    (a = w^(w+1)+w): the inner fact [a, a+1, a+w^2] must go to [h(a), ., a] with h(a) a
+    limit in (w^(w+1), a): none.  LEADw fails the same way one level up (lev(a) = w).
+    CONJECTURE (regress): in any system where activity of [a,b,c] depends only on (a, c)
+    with c ranging over an initial segment above a, the first points carrying facts of a
+    given kind would have to form a set contained in its own derived set; so "b free"
+    systems need an explicitly graded reach, and the ungraded ones above all fail.
+
+H7  INT-wlam (reach w^(w^lev a), the only ungraded candidate whose bounded run showed no
+    surviving counterexample) is NOT a system: L = [w^2+w, w^2+w.3, w^2+w.4],
+    F = {w^2+1, w^2+w, w^2+w.2, w^2+w.3}.  The inner fact [w^2+w, w^2+w.2, w^2+w.3] must
+    go to a fact whose first point is a limit in (w^2+1, w^2+w): none.  (Found by hand:
+    the enumerator does not build this F because w^2+w.2 is not a point of the U box;
+    confirmed by `cases`, exhaustive over a dense pool.)  Every first point of level 1
+    with a fact of span >= w.3 fails this way; this is the regress of H6.
+H8  SPAN OBSTRUCTION, MIDDLE GAP.  In H2's forced fact [u, w, x] we may take
+    u in (trunc(x), x), hence also w in (trunc(x), x), so BOTH gaps x - u and x - w equal
+    w^lev(x) while lev(u), lev(w) < lev(x).  So no condition of the form
+    "cost(c - b) <= lev(a)" or "cost(c - a) <= lev(a)" with cost(w^lam) >= lam can admit
+    twoLeaf or the chain.  INT-wlamG (w + otp(limits in [b, c)) <= lev(a)) is an instance.
+    Read with H6: first points need graded room for NESTING (coordinator: depth k needs
+    lev >= w + k), but the grading cannot be paid for by distances; it has to be measured
+    by which facts lie inside, i.e. a recursive (Carlson-style) definition of Act, not an
+    arithmetic one.  CONJECTURE: no system whose Act is a Boolean combination of
+    conditions on lev/lead of the points and of their differences certifies twoLeaf.
+
+TARGET STATUS
+  twoLeaf ([x,y,z], [x,z,w]) and chain ([p,q,r], [q,r,s]): NO candidate tried both
+  contains such a configuration and passes.  Every candidate that contains one fails
+  (EXECUTED, with the quoted counterexamples PROVED by hand); the systems that pass
+  (S0, S0b, T) contain neither (and cannot, by A-R988 / ReflectionConverse for T).
+

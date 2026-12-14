@@ -1,0 +1,10 @@
+CTL1      list [w^2+w, w^2+w+1, w^2+w+2]  F [w^2, w^2+w, w^2+w+1]  -> fail (enlarged U' 4575 points)
+          active lists inside F: [w^2, w^2+w, w^2+w+1]
+EP        list [w^w^w, w^(w^w+w), w^(w^w+w.2)]  F [w^w^w, w^(w^w+1), w^(w^w+2), w^(w^w+w)]  -> fail (enlarged U' 1029 points)
+          active lists inside F: [w^w^w, w^(w^w+1), w^(w^w+2)]
+R1a       list [w^w^2, w^w^2+w^2, w^w^2+w^2+2]  F [w^w^2, w^w^2+w^2, w^w^2+w^2+1]  -> fail (enlarged U' 3516 points)
+          active lists inside F: [w^w^2, w^w^2+w^2, w^w^2+w^2+1]
+INT-wlam  list [w^2+w, w^2+w.3, w^2+w.4]  F [w^2+1, w^2+w, w^2+w.2, w^2+w.3]  -> fail (dense pool 335 points)
+          active lists inside F: [w^2+w, w^2+w.2, w^2+w.3]
+LEAD      list [w^(w+1)+w, w^(w+1)+w^2, w^(w+1)+w^w]  F [w^(w+1)+w, w^(w+1)+w+1, w^(w+1)+w^2]  -> fail (dense pool 346 points)
+          active lists inside F: [w^(w+1)+w, w^(w+1)+w+1, w^(w+1)+w^2]

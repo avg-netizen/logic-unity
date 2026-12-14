@@ -1,0 +1,104 @@
+Bounds: |F| <= 7, up to 3 other active lists + the non-top points of the list + up to 1 pressure points per F. PASS = no counterexample within these bounds and the image set U' (bounded evidence, not a proof). A failure is reported only if it survives an enlarged U'; it may still be an artefact of U' being too small.
+== CTL1: control: S0 + [w^2,w^2+w,w^2+w+1] (A-R988: must fail at [w^2+w,..])
+   FAIL (EXECUTED counterexample, bounded)
+   active lists checked: 16; image candidate points |U'| = 372 (enlarged to 4575 for retries); F tried: 41; search budget hits: 0; 0.2s
+   (L,F) failing with U': 5 (on 2 distinct lists); retried with enlarged U': 5; still failing: 4
+   chain pairs [p,q,r],[q,r,s] in U: 1 e.g. p,q,r,s = [w^2, w^2+w, w^2+w+1, w^2+w+2]
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 0
+   counterexample: list [w^2+w, w^2+w+1, w^2+w+2] /1, F = [w^2, w^2+w, w^2+w+1]
+     active lists inside F: [w^2, w^2+w, w^2+w+1]
+     forced: w^2->w^2, w^2+w+1->w^2+w
+     list whose image most often failed: [w^2, w^2+w, w^2+w+1]
+   counterexample: list [w^2+w, w^2+w+1, w^2+w+2] /1, F = [w.4, w^2, w^2+w, w^2+w+1]
+     active lists inside F: [w^2, w^2+w, w^2+w+1]
+     forced: w.4->w.4, w^2->w^2, w^2+w+1->w^2+w
+     list whose image most often failed: [w^2, w^2+w, w^2+w+1]
+   counterexample: list [w^2+w, w^2+w+1, w^2+w+2] /1, F = [w^2, w^2+1, w^2+w, w^2+w+1]
+     active lists inside F: [w^2, w^2+w, w^2+w+1]
+     forced: w^2->w^2, w^2+1->w^2+1, w^2+w+1->w^2+w
+     list whose image most often failed: [w^2, w^2+w, w^2+w+1]
+   counterexample: list [w^2+w, w^2+w+1, w^2+w+2] /1, F = [w^2, w^2+3, w^2+w, w^2+w+1]
+     active lists inside F: [w^2, w^2+w, w^2+w+1]
+     forced: w^2->w^2, w^2+3->w^2+3, w^2+w+1->w^2+w
+     list whose image most often failed: [w^2, w^2+w, w^2+w+1]
+== CTL2: control: the single triple [w+1,w+2,w+3] (must fail)
+   FAIL (EXECUTED counterexample, bounded)
+   active lists checked: 1; image candidate points |U'| = 3 (enlarged to 3 for retries); F tried: 2; search budget hits: 0; 0.0s
+   (L,F) failing with U': 1 (on 1 distinct lists); retried with enlarged U': 1; still failing: 1
+   chain pairs [p,q,r],[q,r,s] in U: 0
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 0
+   counterexample: list [w+1, w+2, w+3] /1, F = [w, w+1, w+2]
+     active lists inside F: 
+     forced: w->w, w+2->w+1
+== S0: [lam, lam+1, lam+2], lam a limit
+   PASS (EXECUTED, bounded evidence only)
+   active lists checked: 15; image candidate points |U'| = 372; F tried: 30; search budget hits: 0; 0.0s
+   (L,F) failing with U': 0 (on 0 distinct lists); retried with enlarged U': 0; still failing: 0
+   chain pairs [p,q,r],[q,r,s] in U: 0
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 0
+== S0b: S0 + [w^2,w^2+w,w^2+w+1] - [w^2+w,w^2+w+1,w^2+w+2]
+   PASS (EXECUTED, bounded evidence only)
+   active lists checked: 15; image candidate points |U'| = 371 (enlarged to 4574 for retries); F tried: 35; search budget hits: 0; 0.1s
+   (L,F) failing with U': 1 (on 1 distinct lists); retried with enlarged U': 1; still failing: 0
+   chain pairs [p,q,r],[q,r,s] in U: 0
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 0
+== T: [x, x+d, x+d.2], x=w^a, d=w^g, g<a, w^(1+g) | a
+   PASS (EXECUTED, bounded evidence only)
+   active lists checked: 10; image candidate points |U'| = 144; F tried: 38; search budget hits: 0; 0.0s
+   (L,F) failing with U': 0 (on 0 distinct lists); retried with enlarged U': 0; still failing: 0
+   chain pairs [p,q,r],[q,r,s] in U: 0
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 0
+== T+: system T on a larger box (exponents with 2 terms, coefficients <= 3)
+   FAIL (EXECUTED counterexample, bounded)
+   active lists checked: 54; image candidate points |U'| = 690 (enlarged to 3477 for retries); F tried: 330; search budget hits: 0; 50.3s
+   (L,F) failing with U': 12 (on 10 distinct lists); retried with enlarged U': 8; still failing: 8
+   chain pairs [p,q,r],[q,r,s] in U: 0
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 0
+   counterexample: list [w^w^2, w^w^2+w, w^w^2+w.2] /1, F = [w^(w.3).2, w^w^2, w^w^2+1, w^w^2+2, w^w^2+w]
+     active lists inside F: [w^w^2, w^w^2+1, w^w^2+2]
+     forced: w^(w.3).2->w^(w.3).2, w^w^2+w->w^w^2
+     list whose image most often failed: [w^w^2, w^w^2+1, w^w^2+2]
+   counterexample: list [w^(w^2.2), w^(w^2.2)+w, w^(w^2.2)+w.2] /1, F = [w^(w^2+w.3).2, w^(w^2.2), w^(w^2.2)+1, w^(w^2.2)+2, w^(w^2.2)+w]
+     active lists inside F: [w^(w^2.2), w^(w^2.2)+1, w^(w^2.2)+2]
+     forced: w^(w^2+w.3).2->w^(w^2+w.3).2, w^(w^2.2)+w->w^(w^2.2)
+     list whose image most often failed: [w^(w^2.2), w^(w^2.2)+1, w^(w^2.2)+2]
+   counterexample: list [w^(w^2.3), w^(w^2.3)+w, w^(w^2.3)+w.2] /1, F = [w^(w^2.2+w.3).2, w^(w^2.3), w^(w^2.3)+1, w^(w^2.3)+2, w^(w^2.3)+w]
+     active lists inside F: [w^(w^2.3), w^(w^2.3)+1, w^(w^2.3)+2]
+     forced: w^(w^2.2+w.3).2->w^(w^2.2+w.3).2, w^(w^2.3)+w->w^(w^2.3)
+     list whose image most often failed: [w^(w^2.3), w^(w^2.3)+1, w^(w^2.3)+2]
+   counterexample: list [w^w^3, w^w^3+w, w^w^3+w.2] /1, F = [w^(w^2.3+w.3).2, w^w^3, w^w^3+1, w^w^3+2, w^w^3+w]
+     active lists inside F: [w^w^3, w^w^3+1, w^w^3+2]
+     forced: w^(w^2.3+w.3).2->w^(w^2.3+w.3).2, w^w^3+w->w^w^3
+     list whose image most often failed: [w^w^3, w^w^3+1, w^w^3+2]
+   counterexample: list [w^w^3, w^w^3+w^2, w^w^3+w^2.2] /1, F = [w^(w^2.3+w.3).2, w^w^3, w^w^3+1, w^w^3+2, w^w^3+w^2]
+     active lists inside F: [w^w^3, w^w^3+1, w^w^3+2]
+     forced: w^(w^2.3+w.3).2->w^(w^2.3+w.3).2, w^w^3+w^2->w^w^3
+     list whose image most often failed: [w^w^3, w^w^3+1, w^w^3+2]
+   ... 3 more counterexamples
+== EP: [w^a, w^(a+d), w^(a+2d)], a=w^mu, mu limit, d=w^g<a
+   FAIL (EXECUTED counterexample, bounded)
+   active lists checked: 18; image candidate points |U'| = 260 (enlarged to 1029 for retries); F tried: 2259; search budget hits: 0; 22.4s
+   (L,F) failing with U': 79 (on 7 distinct lists); retried with enlarged U': 8; still failing: 8
+   chain pairs [p,q,r],[q,r,s] in U: 0
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 0
+   counterexample: list [w^w^w, w^(w^w+w), w^(w^w+w.2)] /1, F = [w^w^w, w^(w^w+1), w^(w^w+2), w^(w^w+w)]
+     active lists inside F: [w^w^w, w^(w^w+1), w^(w^w+2)]
+     forced: w^(w^w+w)->w^w^w
+     list whose image most often failed: [w^w^w, w^(w^w+1), w^(w^w+2)]
+   counterexample: list [w^w^w, w^(w^w+w^2), w^(w^w+w^2.2)] /1, F = [w^w^w, w^(w^w+1), w^(w^w+2), w^(w^w+w^2)]
+     active lists inside F: [w^w^w, w^(w^w+1), w^(w^w+2)]
+     forced: w^(w^w+w^2)->w^w^w
+     list whose image most often failed: [w^w^w, w^(w^w+1), w^(w^w+2)]
+   counterexample: list [w^w^w, w^(w^w+w^2), w^(w^w+w^2.2)] /1, F = [w^w^w, w^(w^w+w), w^(w^w+w.2), w^(w^w+w^2)]
+     active lists inside F: [w^w^w, w^(w^w+w), w^(w^w+w.2)]
+     forced: w^(w^w+w^2)->w^w^w
+     list whose image most often failed: [w^w^w, w^(w^w+w), w^(w^w+w.2)]
+   counterexample: list [w^w^w, w^(w^w+w), w^(w^w+w.2)] /1, F = [w^w.2, w^w^w, w^(w^w+1), w^(w^w+2), w^(w^w+w)]
+     active lists inside F: [w^w^w, w^(w^w+1), w^(w^w+2)]
+     forced: w^w.2->w^w.2, w^(w^w+w)->w^w^w
+     list whose image most often failed: [w^w^w, w^(w^w+1), w^(w^w+2)]
+   counterexample: list [w^w^w, w^(w^w+w), w^(w^w+w.2)] /1, F = [w^w^w, w^w^w+1, w^(w^w+1), w^(w^w+2), w^(w^w+w)]
+     active lists inside F: [w^w^w, w^(w^w+1), w^(w^w+2)]
+     forced: w^(w^w+w)->w^w^w
+     list whose image most often failed: [w^w^w, w^(w^w+1), w^(w^w+2)]
+   ... 3 more counterexamples

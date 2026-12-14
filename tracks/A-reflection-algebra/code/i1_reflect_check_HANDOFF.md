@@ -128,3 +128,10 @@ It took about one second.
   obstructions H3, H4, H6, H8 in the results file rule out
   distance-graded and Carlson-≤₁ families, and suggest active lists
   defined recursively by the facts they contain.
+
+**Update (main thread, after the runs ended):** all runs have ended. The
+scratch outputs are now copied to `lean/verification/results/i1-reflect-check-runs/`
+(A, B, B2, C, E, G, cases, header_final). The G0–G3 batch (`B2.txt`)
+recorded G0 = FAIL and was then stopped by its 1700 s cap, so **G0p, G1,
+G2, G3 have no result** and remain to be run. The verdicts of the other
+files have not yet been merged into `lean/verification/results/i1-reflect-check.txt`.

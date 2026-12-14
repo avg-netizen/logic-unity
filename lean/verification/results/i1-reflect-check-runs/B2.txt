@@ -1,0 +1,23 @@
+Bounds: |F| <= 6, up to 2 other active lists + the non-top points of the list + up to 1 pressure points per F. PASS = no counterexample within these bounds and the image set U' (bounded evidence, not a proof). A failure is reported only if it survives an enlarged U'; it may still be an artefact of U' being too small.
+== G0: [a,b,c] with c-a a power of w
+   FAIL (EXECUTED counterexample, bounded)
+   active lists checked: 330; image candidate points |U'| = 1336 (enlarged to 30224 for retries); F tried: 5101 (list-combos sampled); search budget hits: 58; 699.3s
+   (L,F) failing with U': 1752 (on 5 distinct lists); retried with enlarged U': 8; still failing: 8; RUN TRUNCATED by time limit
+   chain pairs [p,q,r],[q,r,s] in U: 85 e.g. p,q,r,s = [w^w.2+2, w^w.2+w, w^w.2+w^2, w^w.3]
+   twoLeaf pairs [x,y,z],[x,z,w] in U: 198 e.g. x,y,z,w = [w^w.2+2, w^w.2+w, w^w.2+w^2, w^w.3]
+   counterexample: list [0, 1, w] /1, F = [0, 1]
+     active lists inside F: 
+     forced: 1->0
+   counterexample: list [0, 1, w^2] /1, F = [0, 1]
+     active lists inside F: 
+     forced: 1->0
+   counterexample: list [0, 1, w^w] /1, F = [0, 1]
+     active lists inside F: 
+     forced: 1->0
+   counterexample: list [0, w, w^2] /1, F = [0, w]
+     active lists inside F: 
+     forced: w->0
+   counterexample: list [0, w, w^w] /1, F = [0, w]
+     active lists inside F: 
+     forced: w->0
+   ... 3 more counterexamples
