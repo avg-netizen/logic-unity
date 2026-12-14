@@ -1,0 +1,32 @@
+ℹ [3042/3079] Replayed LogicUnity.CrossRepo.DeepItemsSyntax
+info: LogicUnity/CrossRepo/DeepItemsSyntax.lean:161:0: 'LogicUnity.CrossRepo.DeepItems.Term.classify' depends on axioms: [propext]
+info: LogicUnity/CrossRepo/DeepItemsSyntax.lean:162:0: 'LogicUnity.CrossRepo.DeepItems.Term.Move.decreases' depends on axioms: [propext]
+ℹ [3043/3079] Replayed LogicUnity.CrossRepo.DeepItemsEncoding
+info: LogicUnity/CrossRepo/DeepItemsEncoding.lean:171:0: 'LogicUnity.CrossRepo.DeepItems.Term.word_size' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/DeepItemsEncoding.lean:172:0: 'LogicUnity.CrossRepo.DeepItems.Term.word_ofOld' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/DeepItemsEncoding.lean:173:0: 'LogicUnity.CrossRepo.DeepItems.Placed.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DeepItemsEncoding.lean:174:0: 'LogicUnity.CrossRepo.DeepItems.Placed.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DeepItemsEncoding.lean:175:0: 'LogicUnity.CrossRepo.DeepItems.Placed.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3050/3079] Replayed LogicUnity.CrossRepo.DeepItemsStability
+info: LogicUnity/CrossRepo/DeepItemsStability.lean:72:0: 'LogicUnity.CrossRepo.DeepItems.Term.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3051/3079] Replayed LogicUnity.CrossRepo.DeepItemsLimits
+info: LogicUnity/CrossRepo/DeepItemsLimits.lean:106:0: 'LogicUnity.CrossRepo.DeepItems.Term.Lim.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3052/3079] Replayed LogicUnity.CrossRepo.DeepItemsCapture
+info: LogicUnity/CrossRepo/DeepItemsCapture.lean:124:0: 'LogicUnity.CrossRepo.DeepItems.Owner.source_map' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/DeepItemsCapture.lean:125:0: 'LogicUnity.CrossRepo.DeepItems.Owner.Request.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3053/3079] Replayed LogicUnity.CrossRepo.DeepItemsMoves
+info: LogicUnity/CrossRepo/DeepItemsMoves.lean:71:0: 'LogicUnity.CrossRepo.DeepItems.Term.Move.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3345/3772] Replayed LogicUnity.CrossRepo.DeepStem
+info: LogicUnity/CrossRepo/DeepStem.lean:168:0: 'LogicUnity.CrossRepo.DeepStem.deepStem_raises' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DeepStem.lean:169:0: 'LogicUnity.CrossRepo.DeepStem.approaches_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DeepStem.lean:170:0: 'LogicUnity.CrossRepo.DeepStem.approaches_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3346/3772] Replayed LogicUnity.CrossRepo.DeepItemsValue
+info: LogicUnity/CrossRepo/DeepItemsValue.lean:207:0: 'LogicUnity.CrossRepo.DeepItems.Term.Move.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DeepItemsValue.lean:208:0: 'LogicUnity.CrossRepo.DeepItems.Term.Lim.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3347/3772] Replayed LogicUnity.CrossRepo.DeepItemsRank
+info: LogicUnity/CrossRepo/DeepItemsRank.lean:61:0: 'LogicUnity.CrossRepo.DeepItems.rank_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DeepItemsRank.lean:62:0: 'LogicUnity.CrossRepo.DeepItems.Term.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3849/3849] Built LogicUnity.CrossRepo.DeepSecondCopy (1.8s)
+info: LogicUnity/CrossRepo/DeepSecondCopy.lean:49:0: 'LogicUnity.CrossRepo.DeepSecondCopy.twoCopies_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/DeepSecondCopy.lean:50:0: 'LogicUnity.CrossRepo.DeepSecondCopy.second_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3849 jobs).

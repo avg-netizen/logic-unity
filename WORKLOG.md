@@ -3115,3 +3115,14 @@ next-range function of `D l f`; `Tx_supE`: a copy head over that
 supremum gives `E (l+1)`. `LongDepthKicks.ActionKicks` implies
 `DepthKicks`. Operator facts only; the rank theorem for a node under a
 copy head is still to be built.
+
+## 2026-12-13 · Option 1, round 11: exact ranks with nodes under a copy head (A-R980)
+
+`CrossRepo/DeepStem.lean`, `DeepItems{Syntax,Value,Encoding,Capture,
+Stability,Moves,Limits,Rank}.lean`, `DeepSecondCopy.lean` (standard
+axioms). The copy head takes the list of nodes under it; one new leaf
+rule (a last node without children repeats the head block) and its
+value `deepStem`; `DeepItems.Term.rank` is exact. The tape of two pairs
+after its four M calls is a term of this grammar, so its rank is exact:
+ω^ω^(deepStem (ω^S) Delta 0 (action 0) S). Calibration of `deepStem`
+against `D`/`E` is next.
