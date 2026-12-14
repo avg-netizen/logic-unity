@@ -4,6 +4,8 @@ import LogicUnity.CrossRepo.ReflectionForestOrbit
 import LogicUnity.CrossRepo.ReflectionInitWidth
 import LogicUnity.CrossRepo.ReflectionReachClosure
 import LogicUnity.CrossRepo.ReflectionSuffixTransport
+import LogicUnity.CrossRepo.ReflectionFiniteSuffix
+import LogicUnity.CrossRepo.ReflectionRecursiveTriples
 
 open LogicUnity.CrossRepo
 
@@ -32,3 +34,12 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCompletion.SuffixTransport.all_lists
 #print axioms ReflectionCompletion.SuffixTransport.all_cert
 #print axioms ReflectionCompletion.SuffixTransport.general_i1_of_suffix
+
+#print axioms ReflectionCompletion.SuffixTransport.all_lists_bounded
+#print axioms ReflectionCompletion.SuffixTransport.seed_cert_bounded
+#print axioms ReflectionCompletion.SuffixTransport.ranked_of_bounded_suffix
+#print axioms ReflectionCertificates.RecursiveTriples.system
+#print axioms ReflectionCertificates.RecursiveTriples.unique
+#print axioms ReflectionCertificates.RecursiveTriples.first_fact
+#print axioms ReflectionCertificates.RecursiveTriples.top_down
+#print axioms ReflectionCertificates.RecursiveTriples.top_cofinal
