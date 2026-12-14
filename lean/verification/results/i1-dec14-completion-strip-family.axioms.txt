@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.RawCompletionStripFamily.complete_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawCompletionStripFamily.seed_completion_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawCompletionStripFamily.seed_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
