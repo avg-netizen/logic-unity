@@ -9,6 +9,7 @@ import LogicUnity.CrossRepo.ReflectionRecursiveTriples
 import LogicUnity.CrossRepo.ReflectionBlockSum
 import LogicUnity.CrossRepo.ReflectionPinnedType
 import LogicUnity.CrossRepo.ReflectionForestTerminalTops
+import LogicUnity.CrossRepo.ReflectionPortConstruction
 
 open LogicUnity.CrossRepo
 
@@ -66,3 +67,10 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.ForestTerminalTops.exists_isolated_head
 #print axioms ReflectionCertificates.ForestTerminalTops.no_cert_of_uniform_prolongation
 #print axioms ReflectionCertificates.ForestTerminalTops.canonical_terminal_immediate
+
+#print axioms ReflectionCertificates.PortConstruction.Reservoir.of_cofinal
+#print axioms ReflectionCertificates.PortConstruction.edge_reflect
+#print axioms ReflectionCertificates.PortConstruction.twoLeaf_of_reservoir
+
+#print axioms ReflectionCertificates.PortConstruction.world_wellFounded
+#print axioms ReflectionCertificates.PortConstruction.twoLeaf_of_canonical_supply

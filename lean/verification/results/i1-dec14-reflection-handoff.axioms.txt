@@ -116,3 +116,17 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.ForestTerminalTops.canonical_terminal_immediate' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortConstruction.Reservoir.of_cofinal' depends on axioms: [propext,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortConstruction.edge_reflect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortConstruction.twoLeaf_of_reservoir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortConstruction.world_wellFounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.PortConstruction.twoLeaf_of_canonical_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
