@@ -3171,3 +3171,13 @@ above it. Computed: reads, pointers and whole-copy tapes of six child
 blocks of depth at most two are terms; deeper nodes are copy requests
 with other destinations, and the children of `block` need units under a
 copy head. Those two extensions are what an exact gain 2 needs.
+
+## 2026-12-13 · Referee pass and corrections (A-R986)
+
+Gemini G22 refereed A-R979 to A-R983: pass, three wording points, all
+applied (`Term.Move.raw` now states `0 < n`; A-R983's "below compact 2"
+is rank dominance; redundant spellings of the first pair noted). G19
+confirmed. G16/G24 (classical names) parked unchecked: their collapsing
+function is not pinned. G15: the supplier structure `Primitive` has no
+instance at the alephs; the supplier theorems stay conditional on
+unconstructed premises.

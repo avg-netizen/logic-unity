@@ -55,13 +55,14 @@ private theorem one_step {P Q : Pat} (hk : Raw.case P = .M) (hM : M P = some Q) 
   simp [moves,hk,hM]
 private theorem of_copyStep {z} {s : Items} {u : Term z} {c : Cursor} {P : Pat}
     (cs : CopyStep P (c.read u)) (hc : Placed z s c) (hp : Stable c.front) :
-    ∃ n, moves n P = some (c.read u) :=
-  ⟨1,one_step cs.1 (M_of_triv cs.2 (fun r hr hs => by simpa using u.stable hc hp [] _ hr hs))⟩
+    ∃ n, 0 < n ∧ moves n P = some (c.read u) :=
+  ⟨1,Nat.one_pos,
+    one_step cs.1 (M_of_triv cs.2 (fun r hr hs => by simpa using u.stable hc hp [] _ hr hs))⟩
 /-- A move of the grammar is a positive number of actual M calls: one for the three
 copy requests, four for the pair placed after a list. -/
 theorem Term.Move.raw {z} {s : Items} {t u : Term z} (h : Term.Move s t u) {c : Cursor}
     (hc : Placed z s c) (hp : Stable c.front) :
-    ∃ n, moves n (c.read t) = some (c.read u) := by
+    ∃ n, 0 < n ∧ moves n (c.read t) = some (c.read u) := by
   induction h generalizing c with
   | @node z s i k k' h ih =>
     simp only [Cursor.read_node]
@@ -86,10 +87,10 @@ theorem Term.Move.raw {z} {s : Items} {t u : Term z} (h : Term.Move s t u) {c : 
     exact of_copyStep (copy_last o s l b) hc hp
   | @om s i =>
     obtain ⟨o,rfl⟩ := hc.owner rfl
-    exact ⟨4,Pair.four_moves o i hp⟩
+    exact ⟨4,by decide,Pair.four_moves o i hp⟩
   | @kf s =>
     obtain ⟨o,rfl⟩ := hc.forest rfl
-    refine ⟨4,?_⟩
+    refine ⟨4,by decide,?_⟩
     have h := Pair.four_moves_forest o s hp
     rwa [← Cursor.read_unit_kf,Cursor.read_unit,Cursor.read_unit] at h
 end LogicUnity.CrossRepo.DeepItems
