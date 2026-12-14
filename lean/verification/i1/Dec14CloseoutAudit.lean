@@ -1,0 +1,64 @@
+import LogicUnity.CrossRepo.ReflectionFirstWaveCoverings
+import LogicUnity.CrossRepo.ReflectionArithmeticBase
+import LogicUnity.CrossRepo.ReflectionFirstWaveCharts
+import LogicUnity.CrossRepo.RawCompletionStripCompare
+import LogicUnity.CrossRepo.ReflectionSeparatedWindows
+import LogicUnity.CrossRepo.ReflectionLockedSingleton
+import LogicUnity.CrossRepo.ReflectionActiveHeadObstruction
+import LogicUnity.CrossRepo.ReflectionTernaryTerminalTapes
+import LogicUnity.CrossRepo.ReflectionLayeredFamilies
+import LogicUnity.CrossRepo.ReflectionLayeredWitness
+import LogicUnity.CrossRepo.ReflectionTernaryCardinalHull
+import LogicUnity.CrossRepo.RawCompletionRankShift
+
+open LogicUnity.CrossRepo.ReflectionCertificates
+open CleanRows Locked
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.countable_ternary_operations
+
+#print axioms Separated.ranked_of_separated_cert
+#print axioms Locked.ranked_of_locked
+#print axioms Locked.suitableProbe_ranked
+#print axioms Locked.ranked_of_native_separated_locked
+#print axioms CleanRows.least_head_roof_unique
+#print axioms RecursiveTriples.boundary_mark_iff_profile
+#print axioms RecursiveTriples.profileInitial_cofinal_of_cut
+#print axioms RecursiveTriples.two_successor_mark
+#print axioms RecursiveTriples.canonical_marked_ladder
+#print axioms RecursiveTriples.ranked_of_terminalTriples
+#print axioms RecursiveTriples.Condensation.top_between_hulls
+#print axioms RecursiveTriples.Condensation.canonical_fixed_tail
+#print axioms Layered.system
+#print axioms Layered.ranked_of_layered_native
+#print axioms Layered.nested_ranked
+#print axioms RecursiveTriples.Condensation.capPullback_of_tall_hull
+#print axioms RecursiveTriples.Condensation.clique_of_gapped_tall_hull
+#print axioms RecursiveTriples.Condensation.clique_of_cardinal_hull
+#print axioms LogicUnity.CrossRepo.RawCompletionRankShift.normalized_complete
+#print axioms LogicUnity.CrossRepo.RawCompletionRankShift.exact_fall
+#print axioms LogicUnity.CrossRepo.RawCompletionRankShift.rank_rise
+#print axioms LogicUnity.CrossRepo.RawCompletionRankShift.no_literal_simulation
+#print axioms LogicUnity.CrossRepo.RawCompletionRankShift.double_seed_ranked
+
+open LogicUnity.CrossRepo
+open ReflectionCertificates.DiagramRecursion
+#print axioms RawCompletionStripFamily.rank_closed
+#print axioms RawCompletionStripFamily.seed_ranked
+#print axioms RawCompletionStripLimit.limit_seed_ranked
+#print axioms RawCompletionStripLimit.limit_insertions_unbounded
+#print axioms RawCompletionStripCompare.compare_sound
+#print axioms RawCompletionStripCompare.compare_defined_iff
+#print axioms RawCompletionStripCompare.offset_surjective
+#print axioms fact_at_first_cap_iff
+#print axioms critical_two_gaps
+#print axioms nonterminal_first_slots
+#print axioms nonterminal_roof_bound
+#print axioms step_one_roof_bound
+#print axioms FirstWaveCharts.chart_increasing
+#print axioms FirstWaveCharts.solve_sound
+#print axioms FirstWaveCharts.least_of_forced_anchors
+#print axioms ArithmeticBase.principal_iff
+#print axioms ArithmeticBase.critical_principal
+#print axioms ArithmeticBase.no_first_pure_order_jump
+#print axioms FirstWaveCoverings.token_wqo
+#print axioms FirstWaveCoverings.fragment_wqo
+#print axioms FirstWaveCoverings.cover_iff
