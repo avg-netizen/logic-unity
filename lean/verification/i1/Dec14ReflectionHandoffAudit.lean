@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.RawMinimalBadSpine
 import LogicUnity.CrossRepo.ReflectionDiagramUnmaskedOverlap
 import LogicUnity.CrossRepo.ReflectionDiagramExcessObstruction
 import LogicUnity.CrossRepo.ReflectionTernaryStableCuts
@@ -266,3 +267,18 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.no_extension_of_first_suitable
 #print axioms ReflectionCertificates.DiagramRecursion.longer_spare_at_earlier_successors
 #print axioms ReflectionCertificates.DiagramRecursion.no_spare_at_first_suitable
+
+#print axioms RawLimitCofinal.children_nested
+#print axioms RawMinimalBadSpine.first_bad_prefix
+#print axioms RawMinimalBadSpine.first_bad_unique
+#print axioms RawMinimalBadSpine.first_bad_next_unique
+#print axioms RawMinimalBadSpine.first_bad_limit_tail
+#print axioms RawMinimalBadSpine.cut_refines_ranked
+#print axioms RawMinimalBadSpine.ranked_iff_cut_accessible
+#print axioms RawMinimalBadSpine.cut_frame
+#print axioms RawMinimalBadSpine.cut_at_same_length
+#print axioms RawMinimalBadSpine.cut_grows
+#print axioms RawMinimalBadSpine.infinitely_many_M
+#print axioms RawMinimalBadSpine.first_bad_active
+#print axioms RawMinimalBadSpine.first_bad_frame_rank
+#print axioms RawMinimalBadSpine.failure_iff_permanently_ranked_frames

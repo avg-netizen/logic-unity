@@ -551,3 +551,27 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.no_spare_at_first_suitable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.RawLimitCofinal.children_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.first_bad_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.first_bad_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.first_bad_next_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.first_bad_limit_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.cut_refines_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.ranked_iff_cut_accessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.cut_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.cut_at_same_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.cut_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.infinitely_many_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.first_bad_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.first_bad_frame_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawMinimalBadSpine.failure_iff_permanently_ranked_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

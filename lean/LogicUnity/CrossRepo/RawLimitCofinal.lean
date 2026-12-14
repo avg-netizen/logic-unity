@@ -19,10 +19,10 @@ theorem copies_prefix (a : ℕ) (B : Pat) {k k' : ℕ} (le : k≤ k') :
   | refl => exact List.prefix_rfl
   | step _ ih => exact ih.trans (List.prefix_append ..)
 
-/-- The child at a smaller index is ranked when the child at a larger index is. -/
-theorem child_mono {P Q Q' : Pat} (v : Valid P) (s : Stable P) (lim : Raw.case P=.limit)
-    {j j' : ℕ} (le : j≤ j') (e : rawStep P j=some Q) (e' : rawStep P j'=some Q')
-    (r : Ranked Q') : Ranked Q := by
+/-- The literal children are nested before any rank assumptions. -/
+theorem children_nested {P Q Q' : Pat} (v : Valid P) (lim : Raw.case P=.limit)
+    {j j' : ℕ} (le : j≤ j') (e : rawStep P j=some Q) (e' : rawStep P j'=some Q') :
+    Q <+: Q' := by
   obtain ⟨Y,a,rfl,a3,aY⟩ := limit_node v lim
   have run := node_step v a3 aY j
   have run' := node_step v a3 aY j'
@@ -30,13 +30,17 @@ theorem child_mono {P Q Q' : Pat} (v : Valid P) (s : Stable P) (lim : Raw.case P
   rw [e'] at run'
   obtain rfl := Option.some.inj run
   obtain rfl := Option.some.inj run'
+  exact (List.prefix_append_right_inj _).mpr
+    (copies_prefix a _ (Nat.pow_le_pow_right (by norm_num) (by omega)))
+
+/-- The child at a smaller index is ranked when the child at a larger one is. -/
+theorem child_mono {P Q Q' : Pat} (v : Valid P) (s : Stable P) (lim : Raw.case P=.limit)
+    {j j' : ℕ} (le : j≤ j') (e : rawStep P j=some Q) (e' : rawStep P j'=some Q')
+    (r : Ranked Q') : Ranked Q := by
+  have pre := children_nested v lim le e e'
   have vQ' := raw_call_valid v e'
   have sQ' := raw_stable v s ⟨j',e'⟩
   have vQ := raw_call_valid v e
-  have pre : Y.take (a-1)++copies a (Y.drop (a-1)) (2^(j+1))<+:
-      Y.take (a-1)++copies a (Y.drop (a-1)) (2^(j'+1)) :=
-    (List.prefix_append_right_inj _).mpr
-      (copies_prefix a _ (Nat.pow_le_pow_right (by norm_num) (by omega)))
   rcases Nat.eq_or_lt_of_le pre.length_le with same|short
   · exact (pre.eq_of_length same) ▸ r
   · have strict := complete_proper_prefix_strict vQ' sQ' r (k:=_) vQ.base_len short
