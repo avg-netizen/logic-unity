@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.ReflectionDiagramExcessObstruction
 import LogicUnity.CrossRepo.ReflectionTernaryStableCuts
 import LogicUnity.CrossRepo.ReflectionTernaryFirstSource
 import LogicUnity.CrossRepo.ReflectionDiagramEvenHull
@@ -246,3 +247,14 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.RecursiveTriples.signedInitial_cofinal
 #print axioms ReflectionCertificates.RecursiveTriples.SignedInitial.of_cofinal
 #print axioms ReflectionCertificates.RecursiveTriples.stableRoof_cofinal
+
+#print axioms ReflectionCertificates.DiagramRecursion.Clipping.restrictView_of_room
+#print axioms ReflectionCertificates.DiagramRecursion.high_excess_map
+#print axioms ReflectionCertificates.DiagramRecursion.excess_six_of_spare
+#print axioms ReflectionCertificates.DiagramRecursion.high_excess_six_core
+#print axioms ReflectionCertificates.DiagramRecursion.low_excess_implies_spare
+#print axioms ReflectionCertificates.DiagramRecursion.low_excess_implies_suitable
+#print axioms ReflectionCertificates.DiagramRecursion.cleanExcessProbe_valid
+#print axioms ReflectionCertificates.DiagramRecursion.cleanExcessProbe_clean
+#print axioms ReflectionCertificates.DiagramRecursion.cleanExcessProbe_rank
+#print axioms ReflectionCertificates.DiagramRecursion.cleanExcessProbe_cert_iff_spare
