@@ -1,0 +1,31 @@
+# lake build LogicUnity.CrossRepo.TransfiniteContexts (2026-12-13, main thread, A-R973)
+# Lines for the four modules of the round only; the full log also replays their imports.
+ℹ [3310/3510] Replayed LogicUnity.CrossRepo.ScaleReflection
+info: LogicUnity/CrossRepo/ScaleReflection.lean:223:0: 'LogicUnity.CrossRepo.ScaleReflection.scale_coefficient_succ_of_room' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3311/3510] Replayed LogicUnity.CrossRepo.TransfinitePowers
+info: LogicUnity/CrossRepo/TransfinitePowers.lean:466:0: 'LogicUnity.CrossRepo.TransfinitePowers.power_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfinitePowers.lean:467:0: 'LogicUnity.CrossRepo.TransfinitePowers.powScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfinitePowers.lean:468:0: 'LogicUnity.CrossRepo.TransfinitePowers.PTail.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfinitePowers.lean:469:0: 'LogicUnity.CrossRepo.TransfinitePowers.PTail.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3509/3510] Replayed LogicUnity.CrossRepo.TransfiniteCarry
+warning: LogicUnity/CrossRepo/TransfiniteCarry.lean:378:12: `Ordinal.add_absorp` has been deprecated: Use `Ordinal.add_of_omega0_opow_le` instead
+info: LogicUnity/CrossRepo/TransfiniteCarry.lean:418:0: 'LogicUnity.CrossRepo.TransfiniteCarry.carry_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteCarry.lean:419:0: 'LogicUnity.CrossRepo.TransfiniteCarry.power_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteCarry.lean:420:0: 'LogicUnity.CrossRepo.TransfiniteCarry.self_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteCarry.lean:421:0: 'LogicUnity.CrossRepo.TransfiniteCarry.longMinimum_one_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3510/3510] Built LogicUnity.CrossRepo.TransfiniteContexts (4.0s)
+info: LogicUnity/CrossRepo/TransfiniteContexts.lean:381:0: 'LogicUnity.CrossRepo.TransfiniteContexts.base_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteContexts.lean:382:0: 'LogicUnity.CrossRepo.TransfiniteContexts.contexts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteContexts.lean:383:0: 'LogicUnity.CrossRepo.TransfiniteContexts.power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteContexts.lean:384:0: 'LogicUnity.CrossRepo.TransfiniteContexts.self_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteContexts.lean:385:0: 'LogicUnity.CrossRepo.TransfiniteContexts.longMinimum_one_isLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/TransfiniteContexts.lean:386:0: 'LogicUnity.CrossRepo.TransfiniteContexts.longMinimum_one_depths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3510 jobs).

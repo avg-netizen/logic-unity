@@ -3016,3 +3016,16 @@ of contexts closed under extension with the depth-zero carry
 `longMinimum_one_diagonal`. The class itself is not constructed. Also
 found: lanes had already proved row thresholds at a^(ω+n), a^(ω·2),
 a^(ω·2+j) one exponent at a time (A-R971, corrected A-R970).
+
+## 2026-12-13 · Option 1, round 4: the row side below a^a is unconditional (A-R973)
+
+`CrossRepo/ScaleReflection.lean`, `TransfinitePowers.lean`,
+`TransfiniteContexts.lean` (1,081 lines, built, standard axioms). The
+reflection step is proved over an abstract scale; a power a^(1+e) with
+any exponent below the source is transported by finitely many markers
+through its exact outgoing edges (`power_trace`); the contexts with
+ordinal exponents are an instance of `Contexts R`. Hence
+`power_iff`, `self_power_iff` and `longMinimum_one_depths`:
+`longMinimum 1` is the least epsilon number a with
+`D δ (scale 0) a = a` for all δ < a. `Contexts.ext` and `Contexts.init`
+were restated. Literal side untouched; L(1) < gain 2 open.

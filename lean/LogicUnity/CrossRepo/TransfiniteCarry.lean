@@ -18,9 +18,9 @@ the hierarchy `D` of `DepthHierarchy`:
 * at a limit depth the statement follows by continuity.
 
 `Contexts R` packages what is assumed: a class of contexts closed under
-extension, with the depth-zero carry as the field `base`. Nothing in this
-file proves that such a class exists beyond finite exponents; that is the
-remaining part of the row side. -/
+extension, with the depth-zero carry as the field `base`. This file does
+not construct such a class; `TransfiniteContexts.contexts` does (note
+A-R973), which makes the theorems below unconditional. -/
 namespace LogicUnity.CrossRepo.TransfiniteCarry
 
 open Ordinal Order OriginalProblems.Patterns Proofs.Dec8 Proofs.N61
@@ -48,7 +48,7 @@ theorem test_of_fixed {δ : O} {F : O→O} {a : O} (h : D δ F a=a) : Test δ F 
   · exact (test_fixed l F a).2 h
 
 /-- A class of contexts. `Adm X φ e` reads: `X` is a context with floor `φ` all of
-whose exponents are at least `e`. `Corner X` marks a bare power with coefficient one
+whose exponents are at least `e`; the floor bounds the coefficients and the exponents. `Corner X` marks a bare power with coefficient one
 and a non-limit exponent, whose own test is a fixed-point test. -/
 structure Contexts (R : Rows) where
   Adm : (O→O)→O→O→Prop
@@ -56,9 +56,9 @@ structure Contexts (R : Rows) where
   mono : ∀ {X φ e e'},Adm X φ e→e'≤e→Adm X φ e'
   weaken : ∀ {X φ φ' e},Adm X φ e→φ≤φ'→Adm X φ' e
   low : ∀ {X φ e},Adm X φ e→∀ {a : O},(ω:O)^a=a→φ<a→a≤X a
-  ext : ∀ {X φ e v},Adm X φ e→0<v→Adm (fun b=>X b+b^(2+e)*v) (max φ v) e
+  ext : ∀ {X φ e v},Adm X φ (e+1)→0<v→Adm (fun b=>X b+b^(2+e)*v) (max φ v) e
   ext_corner : ∀ {X φ e v},Adm X φ e→0<v→¬Corner (fun b=>X b+b^(2+e)*v)
-  init : ∀ {e c : O},0<c→Adm (fun b=>b^(2+e)*c) c e
+  init : ∀ {e c : O},0<c→Adm (fun b=>b^(2+e)*c) (max c e) e
   init_corner : ∀ {e c : O},Corner (fun b=>b^(2+e)*c)→c=1 ∧ ¬IsSuccLimit e
   base : ∀ {X φ},Adm X φ 0→∀ {F G : O→O},Calibrates F G→∀ {start : O},(start=0 ∨ start=1)→
     (∀ u i,(ω:O)^(veblenWith F (start+u) i)=veblenWith F (start+u) i)→
@@ -255,7 +255,7 @@ theorem carry_all (hR : presents (· ≤ 1) true R) (K : Contexts R) : ∀ j : O
         (fun v b=>by simp only [Y,mul_add,mul_one,add_assoc])
         (fun {b} eb=>(isNormal_add_right (X b)).comp (power_normal eb i))
         (fun {b} eb fb {c} _=>(K.low admi eb ((le_max_left _ _).trans_lt fb)).trans le_self_add)
-        (fun {v} vp=>K.weaken (K.ext admi vp) (max_le_max (le_max_left _ _) le_rfl))
+        (fun {v} vp=>K.weaken (K.ext adm vp) (max_le_max (le_max_left _ _) le_rfl))
         (fun {v} vp c=>(K.ext_corner admi vp c).elim)
         (fun {b} eb fb=>by
           have := Ci admi cal st eps corner base eb ((le_max_left _ _).trans_lt fb)
@@ -324,7 +324,8 @@ theorem power_all (hR : presents (· ≤ 1) true R) (K : Contexts R) :
           exact h1.trans (by
             simpa only [mul_one] using
               mul_le_mul_right (Order.one_le_iff_pos.mpr cp) (b^(2+i))))
-        (fun {v} vp=>K.weaken (K.init vp) (le_max_right _ _))
+        (fun {v} vp=>K.weaken (K.init vp) (max_le (le_max_right _ _)
+          ((le_max_right _ _).trans (le_max_left _ _))))
         (fun {v} _ c=>K.init_corner c)
         (fun {b} eb fb=>by
           have := ih i (lt_add_one i) eb ((le_max_right _ _).trans_lt fb)
