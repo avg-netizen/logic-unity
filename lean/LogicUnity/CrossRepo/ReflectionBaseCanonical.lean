@@ -24,6 +24,70 @@ def LongPairs (a : Ω) (U : Set (Low a)) : Prop :=
 def MarkedCuts (a : Ω) (U : Set (Low a)) : Prop :=
   ∀ u ∈ U, ∃ t, a < t ∧ T u.val a t
 
+/-- At a successor top the mark is automatic: temporarily replace
+the limiting boundary by a later point of the cofinal chart. Every
+tested boundary fact can be clipped to that point before reflection. -/
+theorem markedCuts_of_longPairs {a t : Ω} {U : Set (Low a)}
+    (C : Cofinal a U) (L : LongPairs a U) (at' : a < t)
+    (adj : ∀ x < t, x ≤ a) : MarkedCuts a U := by
+  classical
+  intro u hu
+  refine ⟨t,at',(unfold_T _ _ _).2 ⟨u.prop,at',?_⟩⟩
+  intro F before
+  let E : Low a ↪ Ω := ⟨Subtype.val,Subtype.val_injective⟩
+  let G : Finset (Low a) := F.preimage E E.injective.injOn
+  obtain ⟨v,hv,above⟩ := C (insert u G)
+  have uv : u < v := above u (by simp)
+  have old (x : Ω) (hx : x ∈ F) (xa : x < a) : x < v.val :=
+    above ⟨x,xa⟩ (Finset.mem_insert_of_mem (Finset.mem_preimage.mpr hx))
+  obtain ⟨w,_,wv'⟩ := C {v}
+  have vw : v < w := wv' v (by simp)
+  obtain ⟨_,_,reflect⟩ := (unfold_T _ _ _).1 (L u hu v hv uv w vw)
+  let shift (x : Ω) : Ω := if x = a then v.val else x
+  have small (x : Ω) (hx : x ∈ F) (xa : x ≠ a) : x < a :=
+    lt_of_le_of_ne (adj x (before x hx)) xa
+  have shifted (x : Ω) (hx : x ∈ F) : shift x ≤ v.val := by
+    by_cases xa : x = a
+    · simp [shift,xa]
+    · simpa [shift,xa] using (old x hx (small x hx xa)).le
+  have inc (x : Ω) (hx : x ∈ F) (y : Ω) (hy : y ∈ F) (xy : x < y) :
+      shift x < shift y := by
+    have xa : x < a := xy.trans_le (adj y (before y hy))
+    by_cases ya : y = a
+    · simpa [shift,ne_of_lt xa,ya] using old x hx xa
+    · simpa [shift,ne_of_lt xa,ya] using xy
+  obtain ⟨h,hm,hf,hp,hb,hk⟩ := reflect (F.image shift) (by
+    intro x hx
+    obtain ⟨z,hz,rfl⟩ := Finset.mem_image.mp hx
+    exact (shifted z hz).trans_lt vw)
+  have mem (x : Ω) (hx : x ∈ F) : shift x ∈ F.image shift :=
+    Finset.mem_image.mpr ⟨x,hx,rfl⟩
+  refine ⟨h ∘ shift,?_,?_,?_,?_,?_⟩
+  · intro x hx y hy xy
+    exact hm _ (mem x hx) _ (mem y hy) (inc x hx y hy xy)
+  · intro x hx xu
+    have eq : shift x = x := if_neg (ne_of_lt (xu.trans u.prop))
+    simpa only [Function.comp_apply,eq] using
+      hf _ (mem x hx) (by rwa [eq])
+  · intro ha
+    have eq : shift a = v.val := if_pos rfl
+    simpa only [Function.comp_apply,eq] using hp (eq ▸ mem a ha)
+  · intro x hx
+    exact (hb _ (mem x hx)).trans v.prop
+  · intro x hx y hy z hz f
+    have shape := (unfold_T _ _ _).1 f.2
+    have za := adj z (before z hz)
+    have ya := shape.2.1.trans_le za
+    have xa := shape.1.trans ya
+    have tf : T (shift x) (shift y) (shift z) := by
+      by_cases e : z = a
+      · subst z
+        simpa [shift,ne_of_lt xa,ne_of_lt ya] using top_down f.2 (old y hy ya) v.prop
+      · simpa [shift,ne_of_lt xa,ne_of_lt ya,e] using f.2
+    have out := hk _ (mem x hx) _ (mem y hy) _ (mem z hz)
+      ⟨(shifted z hz).trans_lt vw,tf⟩
+    exact ⟨(out.1.trans (show w.val < a from w.prop)).trans at',out.2⟩
+
 private theorem triple_iff {a : Ω} {x y z : Low a} :
     Triple (lowSystem a) x y z ↔ T x.val y.val z.val :=
   (act_triple x y z).trans (Condensation.initial_agrees a x y z).symm
@@ -125,6 +189,25 @@ theorem canonical_base {a : Ω} {U : Set (Low a)} (C : Cofinal a U)
     (L : LongPairs a U) (K : MarkedCuts a U) :
     ∃ S : Sys (World (Low a)), ∃ θ, Cert S base θ :=
   ⟨baseSystem (canonicalMiddle C L K),base_cert (canonicalMiddle C L K)⟩
+
+theorem canonical_base_of_longPairs {a t : Ω} {U : Set (Low a)}
+    (C : Cofinal a U) (L : LongPairs a U) (at' : a < t) (adj : ∀ x < t, x ≤ a) :
+    ∃ S : Sys (World (Low a)), ∃ θ, Cert S base θ :=
+  canonical_base C L (markedCuts_of_longPairs C L at' adj)
+
+/-- Even tops restricted to the cofinal chart suffice: clip a later
+chart top to any intermediate point before using the long-pair lemma. -/
+theorem canonical_base_of_triangles {a t : Ω} {U : Set (Low a)}
+    (C : Cofinal a U)
+    (tri : ∀ u ∈ U, ∀ v ∈ U, ∀ w ∈ U, u < v → v < w → T u.val v.val w.val)
+    (at' : a < t) (adj : ∀ x < t, x ≤ a) :
+    ∃ S : Sys (World (Low a)), ∃ θ, Cert S base θ := by
+  classical
+  apply canonical_base_of_longPairs C _ at' adj
+  intro u hu v hv uv z vz
+  obtain ⟨w,hw,above⟩ := C {z}
+  have zw : z < w := above z (by simp)
+  exact top_down (tri u hu v hv w hw uv (vz.trans zw)) vz zw
 
 end LogicUnity.CrossRepo.ReflectionCertificates.BaseConstruction
 

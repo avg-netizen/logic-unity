@@ -115,3 +115,5 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.BaseExtraction.diagram_ordered
 #print axioms ReflectionCertificates.BaseExtraction.diagram_bounded
 #print axioms ReflectionCertificates.DiagramRecursion.reflect_fact_bounded
+#print axioms ReflectionCertificates.BaseConstruction.markedCuts_of_longPairs
+#print axioms ReflectionCertificates.BaseConstruction.canonical_base_of_triangles
