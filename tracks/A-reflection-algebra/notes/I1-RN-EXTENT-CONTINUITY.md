@@ -1,5 +1,11 @@
 # R_n extent correspondence: a forced jump at the first unit limit
 
+**Continuation (2026-12-14, `0f581e1`):** The [proved gap reduction](I1-RN-GAP-REDUCTION.md)
+discharges the separate low-realization supplier through a semantic pure-R₁
+bridge, finite low chains, and initial reduct agreement. The numerical
+first-target bound remains explicit. The interfaces below record the original
+first milestone.
+
 2026-12-14. Candidate A. Completed general-law task; checked in Lean.
 Module: `lean/LogicUnity/CrossRepo/RnExtentContinuity.lean`.
 Companions: `I1-RN-EXTENT-GAP.md`, `I1-RN-EXTENT-SUCCESSOR.md`.

@@ -4,15 +4,19 @@
 
 Private. Opened 2026-12-09.
 
-## I-1 · R_n correspondence: extent laws and the first gap · 2026-12-14
+## I-1 · R_n correspondence: semantic reduct and finite unit wrapping · 2026-12-14
 
-The [R_n correspondence checkpoint](tracks/A-reflection-algebra/notes/I1-RN-CORRESPONDENCE-CHECKPOINT.md)
-records finite signed-diagram and chain caps, the exact isolated-top successor
-law, the least-extent gap under explicit pure-R₂ suppliers, and the ε₀
-cofinality test for the actual forest approximants. Four new Lean modules
-and 76 audited theorems are published at `d951d70`. A-R1006's order-only
-correspondence remains open; the memos state its remaining limit-constructor
-obligation and distinguish least maxima from marked core coordinates.
+The [continuation checkpoint](tracks/A-reflection-algebra/notes/I1-RN-REDUCT-CHECKPOINT.md)
+proves agreement of the two pure-R₁ semantics and initial pure-R₂ reduction
+through the first strict second-row target. The least-extent gap now needs
+only the first-target bound; the separate low-realization supplier is proved.
+When the first target is attained, each earlier source retains exactly its
+pure-R₁ reach restricted to targets at most that threshold. Finite ordinary wrappers preserve rank and least top, including
+exact finite target signatures under explicit pair and ancestor suppliers.
+Five new Lean modules, five task memos, and a 143-theorem audit are published
+at `0f581e1`. This continues the [four earlier extent laws](tracks/A-reflection-algebra/notes/I1-RN-CORRESPONDENCE-CHECKPOINT.md)
+at `d951d70`. A-R1006's general order-only encoding and limit-row constructor
+remain open.
 
 ## I-1 · A literal pattern of rank exactly L(1) below the first BO child · 2026-12-13
 

@@ -4,10 +4,17 @@
 Verified proof milestone: [`d951d70`](https://github.com/avg-netizen/logic-unity/commit/d951d70ac19b867517939111c91e74fe1d564b3b).
 Built on A-R1006 at `bfb28824af9024aa48ca6c2cbbedd90f8d1efbc7`.
 
+**Completed continuation:** [`0f581e1`](https://github.com/avg-netizen/logic-unity/commit/0f581e10779b2cb8fb33daa21cd053f860d7322e)
+proves the pure-R₁ semantic bridge and initial reduct, discharges the
+low-realization supplier, and verifies finite ordinary wrapping with exact
+target signatures. See the [continuation checkpoint](I1-RN-REDUCT-CHECKPOINT.md)
+for five further modules, their memos, and the 143-theorem audit. The numerical
+first-pair bound remains explicit.
+
 ## 1. Result
 
-The current correspondence question now has four general Lean laws and a
-corrected specification of its open part. There is still no map on a natural
+This first milestone established four general Lean laws and a corrected
+specification of the correspondence's open part. There is still no map on a natural
 class of Candidate A terms that transfers Carlson's core, coverings/WQO,
 categoricity, or a full ordinal notation system.
 
@@ -75,17 +82,18 @@ Let e=ε₀ and T=e·(ω+1). The suppliers are:
 2. Every coverable positive diagram with only diagonal row-2 constraints
    has a cover below e.
 
-The second follows on paper from finite row-1 chains below e. A concrete
-supplier uses towers θ₀=1, θ_(n+1)=ω^θ_n and their descending-exponent
-partial sums. The pure-R₁ reach recursion makes every partial sum reach
-the common final sum. Initial R₁/R₂ agreement transfers these chains.
+At this first milestone the second supplier was a paper deduction from
+finite row-1 chains below e and initial R₁/R₂ agreement. The continuation
+now proves it in Lean using actual greedy chain-forest realizations, a syntax
+bridge between the two pure-R₁ semantics, and the closed-endpoint initial
+reduct. See [the discharged supplier](I1-RN-GAP-REDUCTION.md).
 
 A diagram with a proper row-2 edge has every maximum at least T. A
 diagram without one has a cover below e. These two cases prove the gap.
 
-The Lean specialization keeps both suppliers as hypotheses. It does not
-claim that either literature fact has been proved from the canonical
-pure-R₂ presentation in this session.
+The original `RnExtentGap` interface retains both suppliers. The stronger
+`RnGapReduction.epsilon_gap_of_pairTargets` derives the second from the
+first, leaving only the numerical first-target bound explicit.
 
 The core is a different object. In the familiar least unit configuration,
 
@@ -153,11 +161,12 @@ For TP-ord on unit forests, the unresolved constructor is the limit-row
 image. A-R1006 already explains why putting it blindly below the unit's
 pair target causes trouble.
 
-A bounded next formalization is to instantiate the two pure-R₂ suppliers
-in Lean, using the existing pure-R₁ calculator and an explicit initial
-agreement theorem. A separate constructive task is to define the limit
+The continuation completes the pure-R₁ calculator and initial-agreement
+route to the low-realization supplier. The numerical first-pair theorem
+remains to be formalized. A separate constructive task is to define the limit
 constructor of the proposed unit-forest encoder and prove one exact
-comparison theorem for it. Neither task requires an open-ended census.
+comparison theorem for it; finite ordinary wrapping now supplies a proved
+consistency constraint. Neither task requires an open-ended census.
 
 ## 8. Verification and publication record
 

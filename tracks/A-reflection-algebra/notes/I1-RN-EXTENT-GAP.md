@@ -1,5 +1,11 @@
 # I1-RN-EXTENT-GAP — the first gap in pure R₂ least extents
 
+**Continuation (2026-12-14, `0f581e1`):** The [proved gap reduction](I1-RN-GAP-REDUCTION.md)
+discharges the separate low-realization supplier through a semantic pure-R₁
+bridge, finite low chains, and initial reduct agreement. The numerical
+first-target bound remains explicit. The interfaces below record the original
+first milestone.
+
 2026-12-14. Candidate A / Rₙ correspondence. Completed task: determine whether
 the top-point probes `p_ep·N(0)` and `p_ep·N(3)` can have exact
 rank-equals-extent images, and isolate the general obstruction. This follows

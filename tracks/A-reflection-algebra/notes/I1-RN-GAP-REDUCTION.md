@@ -71,8 +71,9 @@ When a strict pair actually ends at the threshold, the module also proves
 rows 1 a b ↔ b ≤ T ∧ PureR1.R1 a b.
 ```
 
-The endpoint `T` is included in the old pure-R₁ reach. Every larger bound
-contains the completed strict pair. The earlier general pair cap would then
+Agreement with pure R₁ includes targets `b ≤ T`, with `b = T` permitted.
+A source reaches `T` in the expanded language exactly when it reaches `T`
+in pure R₁. Every larger bound contains the completed strict pair. The earlier general pair cap would then
 force a smaller strict pair below `a`, contradicting the first-target bound.
 Thus the initial agreement and cap together determine the whole first-row
 reach of every source at most `T`: it is exactly its pure-R₁ reach cut off
