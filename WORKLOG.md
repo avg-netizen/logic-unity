@@ -3092,3 +3092,16 @@ All twelve new modules compiled; the exhaustive audit checked 575 declarations
 and its exact-source verification receipt. Desktop writes stayed in the inbox;
 the project checkout remained at `1642967`, and the changes were committed
 through GitHub.
+
+## 2026-12-13 · Option 1, round 9: depth kicks (A-R978)
+
+Fetched `4ffc6b9` (A-R975 to A-R977 by another harness); its modules
+build here (4,020 jobs). `CrossRepo/LongDepthKicks.lean` (standard
+axioms): `DepthKicks nil` implies `longMinimum 1 ≤ gain 2`, a literal
+witness of that exact rank below E(p_BO,1), and `longMinimum 1 < gain 3`.
+The hypothesis is open. Computed (`code/i1_depth_under_head.py`): after
+its M calls the tape of n+1 pairs has a node under the copy head whose
+children are the tape of n pairs; nodes under a head repeat head blocks
+(h;N;N gives (h;N)^(2^m)) and a leaf child gives 2^m sibling nodes.
+Read as depth, the second whole copy already has a body of transfinite
+depth; that reading is not proved.
