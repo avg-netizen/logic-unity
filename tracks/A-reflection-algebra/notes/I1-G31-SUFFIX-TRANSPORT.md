@@ -63,8 +63,11 @@ fact of the same step in V. At equality no shift is needed.
 After finitely many such transports the exact requested list is a
 ground fact.
 
-Now take θ(j)=κ_j for **any valid raw BLP**. The strictly increasing
-entries and positive step of each row satisfy the preceding claim.
+For **any valid raw BLP** of length L, take θ(j)=κ_j for j≤L+1
+and use the constant κ_0 beyond L+1. This chart belongs to V:
+only the displayed finite tuple is taken from the extension, and all
+its entries are ground ordinals. The strictly increasing entries
+and positive step of each row satisfy the preceding claim.
 This is a full all-row certificate in the **same** ground system,
 including the named p_BO and p_init. The carrier is the full spaced
 well-order Ω, not just the orbit; downward reflection can and does

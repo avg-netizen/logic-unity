@@ -74,3 +74,25 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.top_cofinal' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.CountableHull.hull_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.CountableHull.restricted_interp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.CountableHull.countable_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.ShapedFacts.shaped_singleInterp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.ShapedFacts.countable_shaped_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.BlockSum.system_singleInterp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.BlockSum.cert_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.BlockSum.countable_shaped_join' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

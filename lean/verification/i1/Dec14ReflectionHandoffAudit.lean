@@ -6,6 +6,7 @@ import LogicUnity.CrossRepo.ReflectionReachClosure
 import LogicUnity.CrossRepo.ReflectionSuffixTransport
 import LogicUnity.CrossRepo.ReflectionFiniteSuffix
 import LogicUnity.CrossRepo.ReflectionRecursiveTriples
+import LogicUnity.CrossRepo.ReflectionBlockSum
 
 open LogicUnity.CrossRepo
 
@@ -43,3 +44,13 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.RecursiveTriples.first_fact
 #print axioms ReflectionCertificates.RecursiveTriples.top_down
 #print axioms ReflectionCertificates.RecursiveTriples.top_cofinal
+
+
+#print axioms ReflectionCompletion.CountableHull.hull_closed
+#print axioms ReflectionCompletion.CountableHull.restricted_interp
+#print axioms ReflectionCompletion.CountableHull.countable_family
+#print axioms ReflectionCompletion.ShapedFacts.shaped_singleInterp
+#print axioms ReflectionCompletion.ShapedFacts.countable_shaped_family
+#print axioms ReflectionCompletion.BlockSum.system_singleInterp
+#print axioms ReflectionCompletion.BlockSum.cert_tag
+#print axioms ReflectionCompletion.BlockSum.countable_shaped_join
