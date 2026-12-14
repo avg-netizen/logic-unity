@@ -72,8 +72,24 @@ theorem fixes_named (R : α → α → Prop) (A B : Set α) (j : A → B)
   obtain ⟨n,p,local_name,unique⟩ := named
   exact unique _ ((preserve n p x local_name).upward downB)
 
+/-- A negative source point at the last gap of a positive test
+cannot cross into a segment on which the target certifies the test.
+Unlike `fixes_named`, this uses reflection of positive formulas
+(target to source), not only preservation in the forward direction. -/
+theorem cannot_cross_positive_gap [Preorder α]
+    (R : α → α → Prop) (A B : Set α) (j : A → B)
+    (n : ℕ) (p : Formula) (x : A)
+    (no : ¬ Positive (fun y z : A => R y.val z.val) n p x)
+    (reflect : Positive (fun y z : B => R y.val z.val) n p (j x) →
+      Positive (fun y z : A => R y.val z.val) n p x)
+    (beyond : x.val < (j x).val → Positive (fun y z : B => R y.val z.val) n p (j x)) :
+    ¬ x.val < (j x).val :=
+  fun moved => no (reflect (beyond moved))
+
 end LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.bounded_absolute
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.Positive.upward
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.fixes_named
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.cannot_cross_positive_gap

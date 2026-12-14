@@ -1,0 +1,45 @@
+import LogicUnity.CrossRepo.ReflectionBoundedOracle
+import LogicUnity.CrossRepo.ReflectionFlatCodeRanks
+import LogicUnity.CrossRepo.ReflectionRankAnchor
+import LogicUnity.CrossRepo.ReflectionPositiveRigidity
+import LogicUnity.CrossRepo.ReflectionNoncanonicalExcess
+import LogicUnity.CrossRepo.QiEvaluatorPrefixControl
+import LogicUnity.CrossRepo.QiEvaluatorBoundedCuts
+import LogicUnity.CrossRepo.ReflectionCapUndefinability
+import LogicUnity.CrossRepo.ReflectionTernaryFirstInfiniteRoof
+
+open LogicUnity.CrossRepo
+open ReflectionCertificates
+
+#print axioms BoundedOracle.erase_holds
+#print axioms BoundedOracle.transfer
+#print axioms BoundedOracle.truthSet_eq
+#print axioms FlatCode.point_injective
+#print axioms FlatCode.point_below
+#print axioms FlatCode.graph_rank_below
+#print axioms FlatCode.flat_table_rank
+#print axioms FlatCode.nestedPair_rank
+#print axioms RankAnchor.Certificate.exact
+#print axioms RankAnchor.mem_hierarchy_iff_certificate
+#print axioms RankAnchor.hierarchy_graph_rank_bound
+#print axioms RankAnchor.hierarchy_graph_at_limit
+#print axioms BoundedOracle.bounded_absolute
+#print axioms BoundedOracle.Positive.upward
+#print axioms BoundedOracle.fixes_named
+#print axioms BoundedOracle.cannot_cross_positive_gap
+#print axioms CleanRows.SingleChain.system
+#print axioms CleanRows.SingleChain.probe_cert
+#print axioms CleanRows.SingleChain.probe_ranked_from_system
+#print axioms CleanRows.SingleChain.not_canonical_at_chart
+#print axioms QiEvaluator.Computes.input_lt_output
+#print axioms QiEvaluator.Computes.prefix_input_down
+#print axioms QiEvaluator.Computes.input_strictMono
+#print axioms QiEvaluator.eval_prefix_input
+#print axioms QiEvaluator.eval_boundedCut_descends
+#print axioms QiEvaluator.eval_boundedCut_accessible
+#print axioms QiEvaluator.badSpine_has_late_limit_with_ranked_initial_children
+#print axioms DiagramRecursion.least_cap_countermodel
+#print axioms DiagramRecursion.suitable_capTheory_invariant_iff_empty
+#print axioms DiagramRecursion.suitable_firstOrder_detectable_iff_empty
+#print axioms RecursiveTriples.reflect_finite_between
+#print axioms RecursiveTriples.first_infinite_roof_finite_intervals

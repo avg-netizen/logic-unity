@@ -72,3 +72,37 @@ for the weaker ordinal languages open.
 
 [CS]: https://www.math.uni-bonn.de/people/schlicht/CiE2017CarlSchlicht1.pdf#page=5
 [CSW]: https://arxiv.org/pdf/1512.06101#page=6
+
+## The first stable ordinal itself cannot be the critical ordinal
+
+There is a second test, now using reflection of positive formulas
+from target to source, rather than only preservation. For an ordinal
+parameter `t`, let P(t) state that there is a `b < t` for which
+`L_b` is Sigma-1 elementary in the **set structure** `L_t`. This is
+a Sigma-1 formula: existentially provide the two constructible
+levels, their satisfaction tables and finite assignment sets, and
+check agreement for every Sigma-1 formula code and assignment from
+L_b. The syntax, assignments, and both satisfaction checks are
+set-bounded after the tables are supplied. At any transitive
+admissible set containing t, the two levels and tables exist and
+the test has its actual value. No truth predicate for the ambient
+class L is being quantified over.
+
+P(σ) is false: an earlier L_b which was Sigma-1 elementary in
+L_σ would also be Sigma-1 elementary in L, contradicting minimality.
+P(t) is true for *every* t > σ: use b=σ, since
+L_σ is Sigma-1 elementary in L_t by transitivity and upward
+absoluteness. Thus a Sigma-1-elementary membership map whose source
+contains σ as an element and whose target is transitive admissible
+cannot send σ above itself. Combining with the names below σ,
+its critical point, if it has one, cannot be at or below σ.
+This also excludes moving σ to the very next stable cut.
+The test is unchanged in forcing extensions.
+
+The same local test with a named lower cutoff s, requiring
+`s < b < t`, rules out moving the next globally stable ordinal
+above s, provided the map fixes s and has a transitive admissible
+target. The generic `BoundedOracle.cannot_cross_positive_gap`
+checks the logical reflection used here. This is a statement about
+membership maps; the masked canonical diagram does not have those
+satisfaction tables or that named lower-cut test in its language.

@@ -1,0 +1,71 @@
+Lean 4.32.0-rc1; mathlib 360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.erase_holds' does not depend on any axioms
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.transfer' does not depend on any axioms
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.truthSet_eq' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.FlatCode.point_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.FlatCode.point_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.FlatCode.graph_rank_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.FlatCode.flat_table_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.FlatCode.nestedPair_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RankAnchor.Certificate.exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RankAnchor.mem_hierarchy_iff_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RankAnchor.hierarchy_graph_rank_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RankAnchor.hierarchy_graph_at_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.bounded_absolute' depends on axioms: [Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.Positive.upward' depends on axioms: [Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.fixes_named' depends on axioms: [Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.cannot_cross_positive_gap' does not depend on any axioms
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.probe_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.probe_ranked_from_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.not_canonical_at_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.Computes.input_lt_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.Computes.prefix_input_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.Computes.input_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.eval_prefix_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.eval_boundedCut_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.eval_boundedCut_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.QiEvaluator.badSpine_has_late_limit_with_ranked_initial_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.least_cap_countermodel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.suitable_capTheory_invariant_iff_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.suitable_firstOrder_detectable_iff_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.reflect_finite_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.first_infinite_roof_finite_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
