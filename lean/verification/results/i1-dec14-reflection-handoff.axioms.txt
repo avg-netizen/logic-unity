@@ -384,3 +384,6 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.TernaryOverlap.full_base_of_clique' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.exact_overlap_iterated_gaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

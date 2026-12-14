@@ -192,3 +192,4 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.first_triangle
 #print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.clique_of_overlap
 #print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.full_base_of_clique
+#print axioms ReflectionCertificates.DiagramRecursion.exact_overlap_iterated_gaps

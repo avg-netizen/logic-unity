@@ -96,28 +96,25 @@ theorem finite_type_cofinal (e : M ↪ₑ[L] N)
     cofinal_below_pin e r _ v a b jump left onto ((join b).2 pin) q hq
   exact ⟨x, lo, hi, (join (e x)).1 px⟩
 
-/-- The derived unary formula requires both the original property and
-cofinal occurrences of that property strictly below the tested point. -/
-def thick (r : L.Relations 2) (p : L.BoundedFormula α 1) : L.BoundedFormula α 1 :=
+/-- Only points strictly below the marked point are tested. -/
+def cofinalBelow (r : L.Relations 2) (p : L.BoundedFormula α 1) : L.BoundedFormula α 1 :=
   let test : L.BoundedFormula α 3 :=
     r.boundedFormula₂ (.var (.inr 1)) (.var (.inr 2)) ⊓
     r.boundedFormula₂ (.var (.inr 2)) (.var (.inr 0)) ⊓
     p.relabel (n := 2) Sum.inl
   let lower : L.BoundedFormula α 2 :=
     r.boundedFormula₂ (.var (.inr 1)) (.var (.inr 0))
-  p ⊓ (lower.imp test.ex).all
+  (lower.imp test.ex).all
 
-theorem holds_thick {X : Type*} [L.Structure X]
+theorem holds_cofinalBelow {X : Type*} [L.Structure X]
     (r : L.Relations 2) (p : L.BoundedFormula α 1) (v : α → X) (x : X) :
-    Holds (thick r p) v x ↔
-      Holds p v x ∧ ∀ q, Rel r q x → ∃ y, Rel r q y ∧ Rel r y x ∧ Holds p v y := by
-  unfold Holds thick Rel
+    Holds (cofinalBelow r p) v x ↔
+      ∀ q, Rel r q x → ∃ y, Rel r q y ∧ Rel r y x ∧ Holds p v y := by
+  unfold Holds cofinalBelow Rel
   simp only [BoundedFormula.realize_inf, BoundedFormula.realize_all,
     BoundedFormula.realize_imp, BoundedFormula.realize_ex, BoundedFormula.realize_rel₂,
     Term.realize_var, Sum.elim_inr, BoundedFormula.realize_relabel,
     Function.comp_def, Sum.elim_inl, and_assoc]
-  apply and_congr_right
-  intro _
   apply forall_congr'
   intro q
   apply imp_congr
@@ -133,6 +130,19 @@ theorem holds_thick {X : Type*} [L.Structure X]
     dsimp only [tail] at eq
     rw [eq]
     rfl
+
+/-- The derived unary formula also tests the original property at the
+marked point itself. -/
+def thick (r : L.Relations 2) (p : L.BoundedFormula α 1) : L.BoundedFormula α 1 :=
+  p ⊓ cofinalBelow r p
+
+theorem holds_thick {X : Type*} [L.Structure X]
+    (r : L.Relations 2) (p : L.BoundedFormula α 1) (v : α → X) (x : X) :
+    Holds (thick r p) v x ↔
+      Holds p v x ∧ ∀ q, Rel r q x → ∃ y, Rel r q y ∧ Rel r y x ∧ Holds p v y := by
+  have eq : Holds (thick r p) v x ↔ Holds p v x ∧ Holds (cofinalBelow r p) v x :=
+    BoundedFormula.realize_inf
+  exact eq.trans (and_congr_right (fun _ => holds_cofinalBelow r p v x))
 
 /-- The original pinned point satisfies each finite derivative, not merely
 the first cofinality condition. The base test can express internal regularity. -/

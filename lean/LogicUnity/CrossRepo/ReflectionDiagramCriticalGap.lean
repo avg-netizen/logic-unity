@@ -153,6 +153,38 @@ theorem short_translated_tail_disjoint {u v τ : Ordinal.{0}}
   have inf : u ≤ u+τ := le_self_add
   exact (first inf) ▸ no_short_overlap f inf close ((first inf).symm ▸ uv) fixed
 
+private theorem singleton_first_image {e c u : Ordinal.{0}}
+    (f : Map Fact e c true) (ue : u ≤ e)
+    (move : u < (f.fn ⟨u,ue⟩).val)
+    (fixed : ∀ x : Point e, x.val < u → (f.fn x).val = x.val) :
+    Fact [u,u+1,(f.fn ⟨u,ue⟩).val] 2 := by
+  let a : Point e := ⟨u,ue⟩
+  let v := (f.fn a).val
+  let w := u+1
+  have uw : u < w := lt_add_one _
+  have wv : w < v := by
+    have gap := critical_image_gap f ue move fixed
+    exact ((isNormal_add_right u).strictMono (show (1 : Ordinal) < ω ^ (ω : Ordinal) from
+      one_lt_omega0.trans_le (Ordinal.right_le_opow ω one_lt_omega0))).trans_le gap
+  let g : Map Fact u v true := Clipping.restrictView f a true
+  have cap : (g.fn ⟨u,show u ≤ u from le_rfl⟩).val = v := Clipping.restrictView_apply f a true _
+  apply (fact_iff_candidate (show ([u,w,v] : List Ordinal).getLast? = some v from rfl)).2
+  change candidate Fact v [u,w,v] 2 true
+  refine ⟨⟨by simp [uw,wv,uw.trans wv],by decide,by simp⟩,by simp,u,u,rfl,rfl,move,g,
+    ⟨?_ ,?_ ,cap⟩⟩
+  · intro x xu
+    change (g.fn x).val = x.val
+    simpa [g,Clipping.liftPoint] using (fixed (Clipping.liftPoint a x) xu)
+  · intro i x y hx hy
+    have hi := (List.getElem?_eq_some_iff.mp hy).1
+    have iz : i = 0 := by simp only [List.length_cons,List.length_nil] at hi; omega
+    subst i
+    have e₀ : u = x.val := Option.some.inj hx
+    have e₁ : v = y := Option.some.inj hy
+    have xx : x = ⟨u,show u ≤ u from le_rfl⟩ := Subtype.ext e₀.symm
+    change (g.fn x).val = y
+    exact (congrArg (fun t : Point u => (g.fn t).val) xx).trans (cap.trans e₁)
+
 /-- A high map with an interior first image cannot be the first nonempty stage for
 one-source step-two facts. At its actual critical point it forces such
 facts with heads cofinal below that point, and with that point as top. -/
@@ -171,25 +203,7 @@ theorem earlier_singletons_of_visible_image {e c u : Ordinal.{0}}
     have gap := critical_image_gap f ue move fixed
     exact ((isNormal_add_right u).strictMono (show (1 : Ordinal) < ω ^ (ω : Ordinal) from
       one_lt_omega0.trans_le (Ordinal.right_le_opow ω one_lt_omega0))).trans_le gap
-  let g : Map Fact u v true := Clipping.restrictView f a true
-  have cap : (g.fn ⟨u,show u ≤ u from le_rfl⟩).val = v := Clipping.restrictView_apply f a true _
-  have base : Fact [u,w,v] 2 := by
-    apply (fact_iff_candidate (show ([u,w,v] : List Ordinal).getLast? = some v from rfl)).2
-    change candidate Fact v [u,w,v] 2 true
-    refine ⟨⟨by simp [uw,wv,uw.trans wv],by decide,by simp⟩,by simp,u,u,rfl,rfl,move,g,
-      ⟨?_ ,?_ ,cap⟩⟩
-    · intro x xu
-      change (g.fn x).val = x.val
-      simpa [g,Clipping.liftPoint] using (fixed (Clipping.liftPoint a x) xu)
-    · intro i x y hx hy
-      have hi := (List.getElem?_eq_some_iff.mp hy).1
-      have iz : i = 0 := by simp only [List.length_cons,List.length_nil] at hi; omega
-      subst i
-      have e₀ : u = x.val := Option.some.inj hx
-      have e₁ : v = y := Option.some.inj hy
-      have xx : x = ⟨u,show u ≤ u from le_rfl⟩ := Subtype.ext e₀.symm
-      change (g.fn x).val = y
-      exact (congrArg (fun t : Point u => (g.fn t).val) xx).trans (cap.trans e₁)
+  have base : Fact [u,w,v] 2 := singleton_first_image f ue move fixed
   have vc : v < c := room
   let A : Point c := ⟨u,move.le.trans (f.fn a).prop⟩
   let W : Point c := ⟨w,wv.le.trans (f.fn a).prop⟩
@@ -480,6 +494,284 @@ theorem translated_overlap_requires_long_displacement {u v τ ξ : Ordinal.{0}}
   have bound : u + ω ^ ((ω : Ordinal)+ω) ≤ u+ξ := gap ▸ ((first ue ▸ G) u mv)
   exact (isNormal_add_right u).strictMono.le_iff_le.mp bound
 
+/-! ### Iterated exact singleton tops
+
+The cofinality test deliberately does not ask for the inner predicate
+at the marked cap itself. All its predicate tests are strictly below
+that cap, even when the marked-cap fact would be masked. -/
+
+private abbrev Unary := language.BoundedFormula Empty 1
+
+private abbrev rootFree (p : Unary) : Unary := cofinalBelow Symbol.lt p
+
+private def Local (p : Unary) (P : Ordinal.{0} → Prop) : Prop :=
+  ∀ {c z : Ordinal.{0}} (zc : z < c),
+    @Holds language Empty (Point c) (structureOf (view Fact c true))
+      p Empty.elim ⟨z,zc.le⟩ ↔ P z
+
+private def CofBelow (P : Ordinal.{0} → Prop) (z : Ordinal.{0}) : Prop :=
+  ∀ q < z, ∃ y, q < y ∧ y < z ∧ P y
+
+private theorem rootFree_iff {p : Unary} {P : Ordinal.{0} → Prop} (loc : Local p P)
+    {c z : Ordinal.{0}} (zc : z ≤ c) :
+    @Holds language Empty (Point c) (structureOf (view Fact c true))
+      (rootFree p) Empty.elim ⟨z,zc⟩ ↔ CofBelow P z := by
+  letI := structureOf (view Fact c true)
+  rw [holds_cofinalBelow]
+  constructor
+  · intro h q qz
+    obtain ⟨y,qy,yz,v⟩ := h ⟨q,qz.le.trans zc⟩ qz
+    have yz' : y.val < z := yz
+    exact ⟨y.val,qy,yz',(loc (c := c) (z := y.val) (yz'.trans_le zc)).1 v⟩
+  · intro h q (qz : q.val < z)
+    obtain ⟨y,qy,yz,v⟩ := h q.val qz
+    exact ⟨⟨y,yz.le.trans zc⟩,qy,yz,(loc (c := c) (z := y) (yz.trans_le zc)).2 v⟩
+
+private def Derive (P : Ordinal.{0} → Prop) (z : Ordinal.{0}) :=
+  P z ∧ CofBelow P z
+
+private theorem local_thick {p : Unary} {P : Ordinal.{0} → Prop} (loc : Local p P) :
+    Local (thick Symbol.lt p) (Derive P) := by
+  intro c z zc
+  letI := structureOf (view Fact c true)
+  change Holds (p ⊓ rootFree p) (Empty.elim : Empty → Point c) ⟨z,zc.le⟩ ↔ _
+  have eq : Holds (p ⊓ rootFree p) (Empty.elim : Empty → Point c) ⟨z,zc.le⟩ ↔
+      Holds p (Empty.elim : Empty → Point c) ⟨z,zc.le⟩ ∧
+        Holds (rootFree p) (Empty.elim : Empty → Point c) ⟨z,zc.le⟩ :=
+    BoundedFormula.realize_inf
+  exact eq.trans (and_congr (loc zc) (rootFree_iff loc zc.le))
+
+private theorem local_iterate {p : Unary} {P : Ordinal.{0} → Prop} (loc : Local p P)
+    (n : ℕ) : Local ((thick Symbol.lt)^[n] p) (Derive^[n] P) := by
+  induction n with
+  | zero => exact loc
+  | succ n ih =>
+    rw [Function.iterate_succ_apply',Function.iterate_succ_apply']
+    exact local_thick ih
+
+private def nextTest (p : Unary) : Unary :=
+  ((BoundedFormula.rel (Symbol.row 3 2) ![
+      .var (.inr 2), .var (.inr 1), .var (.inr 0)] : language.BoundedFormula Empty 3) ⊓
+    p.relabel (n := 2) Sum.inl).ex.ex
+
+private def NextProp (P : Ordinal.{0} → Prop) (z : Ordinal.{0}) :=
+  ∃ x y, Fact [x,y,z] 2 ∧ P x
+
+private theorem nextTest_realize {c : Ordinal.{0}} (R : List (Point c) → ℕ → Prop)
+    (p : Unary) (z : Point c) :
+    letI := structureOf R
+    Holds (nextTest p) (Empty.elim : Empty → Point c) z ↔
+      ∃ y x, R [x,y,z] 2 ∧ Holds p Empty.elim x := by
+  letI := structureOf R
+  unfold Holds nextTest
+  rw [BoundedFormula.realize_ex]
+  apply exists_congr
+  intro y
+  rw [BoundedFormula.realize_ex]
+  apply exists_congr
+  intro x
+  rw [BoundedFormula.realize_inf]
+  apply and_congr Iff.rfl
+  rw [BoundedFormula.realize_relabel]
+  let tail : Fin 3 → Point c := Fin.snoc (Fin.snoc (fun _ : Fin 1 => z) y) x
+  have e : tail ∘ Fin.natAdd 2 = (fun _ : Fin 1 => x) := by
+    funext i
+    have ii : i = 0 := Fin.eq_zero i
+    subst i
+    rfl
+  have em : (Sum.elim Empty.elim (tail ∘ Fin.castAdd 1) ∘ Sum.inl : Empty → Point c)
+      = Empty.elim := funext (fun u => nomatch u)
+  dsimp only [tail] at e em
+  rw [e,em]
+
+private theorem local_next {p : Unary} {P : Ordinal.{0} → Prop} (loc : Local p P) :
+    Local (nextTest p) (NextProp P) := by
+  intro c z zc
+  letI := structureOf (view Fact c true)
+  rw [nextTest_realize]
+  constructor
+  · rintro ⟨y,x,h,hp⟩
+    have sorted := (fact_shape h.1).1.1
+    have xz := (List.pairwise_cons.mp sorted).1 z (by simp)
+    exact ⟨x.val,y.val,h.1,(loc (xz.trans zc)).1 hp⟩
+  · rintro ⟨x,y,h,hp⟩
+    have sorted := (fact_shape h).1.1
+    have xz := (List.pairwise_cons.mp sorted).1 z (by simp)
+    have yz := (List.pairwise_cons.mp sorted.of_cons).1 z (by simp)
+    let X : Point c := ⟨x,(xz.trans zc).le⟩
+    let Y : Point c := ⟨y,(yz.trans zc).le⟩
+    refine ⟨Y,X,⟨h,Or.inl ?_⟩,(loc (xz.trans zc)).2 hp⟩
+    intro v hv
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hv
+    rcases hv with rfl | rfl | rfl
+    exacts [xz.trans zc,yz.trans zc,zc]
+
+private def Series (n : ℕ) : Ordinal.{0} → Prop := NextProp^[n] (fun _ => True)
+private def seriesTest (n : ℕ) : Unary := nextTest^[n] ⊤
+
+private theorem local_series (n : ℕ) : Local (seriesTest n) (Series n) := by
+  induction n with
+  | zero =>
+    intro c z zc
+    simp [seriesTest,Series,Holds,BoundedFormula.realize_top]
+  | succ n ih =>
+    unfold seriesTest Series
+    rw [Function.iterate_succ_apply',Function.iterate_succ_apply']
+    exact local_next ih
+
+private theorem map_unary {e c : Ordinal.{0}} (f : Map Fact e c true) (p : Unary)
+    (a : Point e) :
+    @Holds language Empty (Point c) (structureOf (view Fact c true))
+        p Empty.elim (f.fn a) ↔
+    @Holds language Empty (Point e) (structureOf (view Fact e true)) p Empty.elim a := by
+  letI E := structureOf (view Fact e true)
+  letI C := structureOf (view Fact c true)
+  have eq : f ∘ (Empty.elim : Empty → Point e) = (Empty.elim : Empty → Point c) :=
+    funext (fun z => nomatch z)
+  have H := @ElementaryEmbedding.map_boundedFormula DiagramLanguage.language _ _ E C f _ _
+    p Empty.elim (fun _ => a)
+  rwa [eq] at H
+
+/-- A root-local type at an omitted head yields every cofinal derivative
+at the image. The predicate itself need not be visible at the source cap. -/
+private theorem mapped_cofinal_derivatives {e c a : Ordinal.{0}}
+    (f : Map Fact e c true) (ae : a ≤ e)
+    (move : a < (f.fn ⟨a,ae⟩).val)
+    (fixed : ∀ x : Point e, x.val < a → (f.fn x).val = x.val)
+    {p : Unary} {P : Ordinal.{0} → Prop} (loc : Local p P) (pa : P a) (n : ℕ) :
+    CofBelow (Derive^[n] P) (f.fn ⟨a,ae⟩).val := by
+  letI E := structureOf (view Fact e true)
+  letI C := structureOf (view Fact c true)
+  let x : Point e := ⟨a,ae⟩
+  let y : Point c := ⟨a,move.le.trans (f.fn x).prop⟩
+  have tr : f ∘ (Empty.elim : Empty → Point e) = (Empty.elim : Empty → Point c) :=
+    funext (fun z => nomatch z)
+  have H := @all_derivatives language (Point e) (Point c) Empty E C f Symbol.lt p
+    Empty.elim x y move
+    (by
+      intro w (wa : w.val < a)
+      change (f.fn w).val < a
+      rwa [fixed w wa])
+    (by
+      intro q (qa : q.val < a)
+      let q' : Point e := ⟨q.val,qa.le.trans ae⟩
+      exact ⟨q',Subtype.ext (fixed q' qa)⟩)
+    (tr.symm ▸ (loc (move.trans_le (f.fn x).prop)).2 pa)
+  let inner := (thick Symbol.lt)^[n] p
+  have root : Holds (rootFree inner) (Empty.elim : Empty → Point c) y := by
+    have proof' := H (n+1)
+    rw [tr,Function.iterate_succ_apply'] at proof'
+    have eq : Holds (thick Symbol.lt inner) (Empty.elim : Empty → Point c) y ↔
+        Holds inner Empty.elim y ∧ Holds (rootFree inner) Empty.elim y :=
+      BoundedFormula.realize_inf
+    exact (eq.1 proof').2
+  have target := (rootFree_iff (local_iterate loc n) (c := c) (z := a) y.prop).1 root
+  have source := (rootFree_iff (local_iterate loc n) (c := e) (z := a) ae).2 target
+  exact (rootFree_iff (local_iterate loc n) (f.fn x).prop).1
+    ((map_unary f (rootFree inner) x).2 source)
+
+private theorem series_gap (n : ℕ) {z : Ordinal.{0}} (h : Series n z) :
+    Gap z (ω ^ ((ω : Ordinal)*n)) := by
+  induction n generalizing z with
+  | zero =>
+    rw [Nat.cast_zero,mul_zero,opow_zero]
+    exact fun q hq => add_one_le_iff.mpr hq
+  | succ n ih =>
+    have h' : NextProp (Series n) z := by
+      simpa only [Series,Function.iterate_succ_apply'] using h
+    obtain ⟨x,y,F,px⟩ := h'
+    obtain ⟨_,_,a,e,ae,ee,ec,f,pins⟩ := (fact_iff_candidate (show
+      ([x,y,z] : List Ordinal).getLast? = some z from rfl)).1 F
+    have ex : x = a := Option.some.inj ae
+    have ey : x = e := Option.some.inj ee
+    subst a
+    subst e
+    change Map Fact x z true at f
+    have cap : (f.fn ⟨x,show x ≤ x from le_rfl⟩).val = z := pins.cap
+    have move : x < (f.fn ⟨x,show x ≤ x from le_rfl⟩).val := cap.symm ▸ ec
+    intro q qz
+    letI : Nonempty (Set.Iio (ω : Ordinal.{0})) := ⟨⟨0,omega0_pos⟩⟩
+    rw [Nat.cast_succ,mul_add_one,opow_add]
+    rw [opow_limit omega0_ne_zero isSuccLimit_omega0, Ordinal.mul_iSup,Ordinal.add_iSup]
+    apply Ordinal.iSup_le
+    intro i
+    obtain ⟨k,ik⟩ := lt_omega0.mp i.prop
+    have cofinal : CofBelow (Derive^[k] (Series n)) z :=
+      cap ▸ mapped_cofinal_derivatives f le_rfl move pins.fixed (local_series n) px k
+    obtain ⟨w,qw,wz,W⟩ := cofinal q qz
+    let wp : Point z := ⟨w,wz.le⟩
+    let R := view Fact z true
+    have hp := (local_iterate (local_series n) k (c := z) (z := w) wz).2 W
+    have base (p : Point z)
+        (s : @Holds language Empty (Point z) (structureOf R) (seriesTest n) Empty.elim p) :
+        Gap p.val (ω ^ ((ω : Ordinal)*n)) := by
+      -- The root may equal the ambient cap for the formula implication.
+      -- At that cap a nonzero series test is false.
+      by_cases bel : p.val < z
+      · exact ih ((local_series n (c := z) (z := p.val) bel).1 s)
+      · have eq : p.val = z := p.prop.antisymm (le_of_not_gt bel)
+        cases n with
+        | zero =>
+          rw [Nat.cast_zero,mul_zero,opow_zero]
+          exact fun u hu => add_one_le_iff.mpr hu
+        | succ n =>
+          have ss : @Holds language Empty (Point z) (structureOf R)
+              (nextTest (seriesTest n)) Empty.elim p := by
+            simpa only [seriesTest,Function.iterate_succ_apply'] using s
+          obtain ⟨_,_,Rxy,_⟩ := (nextTest_realize R (seriesTest n) p).1 ss
+          exact False.elim (by
+            rcases Rxy.2 with lt | ⟨_,wrong⟩
+            · exact (not_lt_of_ge eq.ge) (lt p (by simp))
+            · contradiction)
+    have G := gap_of_thick R (seriesTest n) base k wp hp q qw
+    rw [ik]
+    exact G.trans wz.le
+
+private theorem series_total_gap {z : Ordinal.{0}}
+    (H : ∀ n : ℕ, Gap z (ω ^ ((ω : Ordinal)*n))) :
+    Gap z (ω ^ ((ω : Ordinal)*ω)) := by
+  intro q qz
+  have repr : (ω : Ordinal.{0})*ω = ⨆ n : ℕ, (ω : Ordinal.{0})*(n : Ordinal) := by
+    rw [← Ordinal.mul_iSup,iSup_natCast]
+  rw [repr,(isNormal_opow one_lt_omega0).map_iSup,Ordinal.add_iSup] <;> try exact Ordinal.bddAbove_of_small
+  exact Ordinal.iSup_le (fun n => H n q qz)
+
+/-- The exact one-overlap map enforces arbitrarily many nested
+singleton-top derivatives at its first two pins. At the top cap use
+only the root-free cofinality formulas, which are not masked there. -/
+theorem exact_overlap_iterated_gaps {a e c : Ordinal.{0}}
+    (ae : a < e) (ec : e < c) (f : Map Fact e c true)
+    (fixed : ∀ x : Point e, x.val < a → (f.fn x).val = x.val)
+    (hit : (f.fn ⟨a,ae.le⟩).val = e)
+    (cap : (f.fn ⟨e,show e ≤ e from le_rfl⟩).val = c) :
+    Gap a (ω ^ ((ω : Ordinal)*ω)) ∧ Gap e (ω ^ ((ω : Ordinal)*ω)) ∧
+      Gap c (ω ^ ((ω : Ordinal)*ω)) := by
+  have move : a < (f.fn ⟨a,ae.le⟩).val := hit.symm ▸ ae
+  have first : Fact [a,a+1,e] 2 := hit ▸ singleton_first_image f ae.le move fixed
+  have both (n : ℕ) : Series n a ∧ Series n e := by
+    induction n with
+    | zero => exact ⟨trivial,trivial⟩
+    | succ n prev =>
+      have next : Series (n+1) e := by
+        simpa only [Series,Function.iterate_succ_apply'] using
+          (show NextProp (Series n) e from ⟨a,a+1,first,prev.1⟩)
+      have typeE := (local_series (n+1) ec).2 next
+      have pt : f.fn ⟨a,ae.le⟩ = (⟨e,ec.le⟩ : Point c) := Subtype.ext hit
+      have typeA := (map_unary f (seriesTest (n+1)) ⟨a,ae.le⟩).1 (pt.symm ▸ typeE)
+      exact ⟨(local_series (n+1) ae).1 typeA,next⟩
+  refine ⟨series_total_gap (fun n => series_gap n (both n).1),
+    series_total_gap (fun n => series_gap n (both n).2),series_total_gap ?_⟩
+  intro n q qc
+  have cofE : CofBelow (Series n) e := by
+    simpa only [Function.iterate_zero_apply] using
+      (hit ▸ mapped_cofinal_derivatives f ae.le move fixed (local_series n) (both n).1 0)
+  have pt : f.fn ⟨e,show e ≤ e from le_rfl⟩ = (⟨c,show c ≤ c from le_rfl⟩ : Point c) := Subtype.ext cap
+  have old := (rootFree_iff (local_series n) (c := e) (z := e) le_rfl).2 cofE
+  have new := (map_unary f (rootFree (seriesTest n)) ⟨e,show e ≤ e from le_rfl⟩).2 old
+  have cofC := (rootFree_iff (local_series n) (c := c) (z := c) le_rfl).1 (pt ▸ new)
+  obtain ⟨y,qy,yc,sy⟩ := cofC q qc
+  exact ((series_gap n sy) q qy).trans yc.le
+
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.critical_image_gap
@@ -490,3 +782,5 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.suitable_gap
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.interior_strong_gaps
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.translated_overlap_requires_long_displacement
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.exact_overlap_iterated_gaps
