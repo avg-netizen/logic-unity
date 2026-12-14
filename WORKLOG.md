@@ -3249,3 +3249,7 @@ containing a twoLeaf pair or a chain passes; obstructions proved by hand
 H6: first points must be graded). Remaining runs and tasks are handed to
 Codex: `tracks/A-reflection-algebra/code/i1_reflect_check_HANDOFF.md`.
 Main thread paused at the user's request.
+
+## 2026-12-14 · Gemini G26–G30 filed; brute-force checker retired; re-prioritized (A-R992)
+
+Filed Gemini memos `G26`–`G30` with dispositions into `_Inbox/gemini/logic-unity/processed/` (`A-R992.md`), archived the finished `/tmp/.../i1rc/` runs into `lean/verification/results/i1-reflect-check-runs/`, and terminated the three leftover polling sleep loops (`pids 664349, 665130, 671365`). Retired brute-force CNF/distance searching (`i1_reflect_check.py`) per `H3/H4/H6/H8` + `G27`. Re-prioritized general `I-1` to: (1) single-point `Sys.interp` (`G29`) + refereeing/testing `Act_virt` under virtually I3 (`G30`, compatible with `V = L`, below ω-Erdős), and (2) pure-ZFC Σ₁-reflection / recursive `Sys` certifying `twoLeaf` and forests (`G31`–`G33` in `CONTINUE.md`).
