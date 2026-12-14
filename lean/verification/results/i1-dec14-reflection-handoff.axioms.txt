@@ -31,3 +31,26 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.ForestHeight.no_twoLeaf_below' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.cert_call_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.cert_reaches_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.cert_below_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.certified_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.InitPrefix.init_dropLast_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.InitWidth.no_affine_ancestor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.SuffixTransport.all_lists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.SuffixTransport.all_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.SuffixTransport.general_i1_of_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

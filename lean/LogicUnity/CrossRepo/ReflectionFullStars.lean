@@ -41,7 +41,7 @@ theorem cert_of_affine (S : Sys Ω) {X : ℕ → Ω} (ord : StrictMono X) (facts
     have lt := List.pairwise_iff_getElem.mp tag.increasing 0 r.2 h0 h1 pos
     have ne := mono lt
     have eq := delta 0 r.1[0] r.1[r.2]
-      (List.getElem?_eq_getElem h0) (by simp [List.getElem?_eq_getElem, h1])
+      (List.getElem?_eq_getElem h0) (by simp [h1])
     omega
   have sorted : (r.1.map n).Pairwise (· < ·) := List.pairwise_map.mpr (tag.increasing.imp (fun h => mono h))
   have lens : ((r.1.map n).take ((r.1.map n).length-r.2)).length =

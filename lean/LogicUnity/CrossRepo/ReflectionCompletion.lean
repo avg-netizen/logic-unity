@@ -367,8 +367,52 @@ theorem cert_M_chain (S : Sys Ω) (supply : ChainImage S) {P Q : Pat} (v : Valid
     c₁
   exact ⟨θ₂, c₂, eq ▸ lt⟩
 
-/-- **Every valid certified pattern is accessible**, over a well-order and under the
-image axiom.  No restriction on the class of patterns and no `calm` hypothesis. -/
+/-- An actual raw call carries a certificate to a strictly smaller top.
+This is valid independently of well-foundedness of the carrier. -/
+theorem cert_call_chain (S : Sys Ω) (supply : ChainImage S) {P Q : Pat} {θ : ℕ → Ω}
+    (v : Valid P) (c : Cert S P θ) (step : StepR rawStep Q P) :
+    ∃ θ', Cert S Q θ' ∧ θ' (Q.length + 1) < θ (P.length + 1) := by
+  obtain ⟨m, hm⟩ := step
+  have size : 2 < P.length := by
+    have := v.base_len
+    by_contra! no
+    exact step_zero (by simp [Raw.case, show P.length = 2 by omega]) hm
+  cases e : Raw.case P with
+  | zero => exact (step_zero e hm).elim
+  | del =>
+    rw [step_del e hm]
+    exact ⟨θ, cert_dropLast c (by omega)⟩
+  | successor =>
+    rw [step_succ e hm]
+    exact ⟨θ, cert_dropLast c (by omega)⟩
+  | limit =>
+    obtain ⟨Y, a, rfl, pa, le⟩ := limit_node v e
+    rw [node_step v pa le] at hm
+    cases hm
+    have two : 2 ^ (m + 1) = (2 ^ (m + 1) - 1) + 1 := by
+      have := Nat.one_le_two_pow (n := m + 1)
+      omega
+    obtain ⟨θ', c', inv⟩ := cert_copies S v pa le c (2 ^ (m + 1) - 1)
+    rw [← two] at c'
+    refine ⟨θ', c', ?_⟩
+    have lenQ : (Y.take (a - 1) ++ copies a (Y.drop (a - 1)) (2 ^ (m + 1))).length + 1 =
+        a + (Y.length + 1 - a) * (2 ^ (m + 1) - 1) + (Y.length + 1 - a) := by
+      simp only [List.length_append, List.length_take, copies_len, List.length_drop]
+      have e1 : min (a - 1) Y.length = a - 1 := by omega
+      rw [e1]
+      have e2 : Y.length - (a - 1) = Y.length + 1 - a := by omega
+      rw [e2]
+      conv_lhs => rw [two, Nat.mul_succ]
+      omega
+    rw [lenQ, inv _ le_rfl]
+    exact c.mono _ _ (by simp; omega) (by simp)
+  | M =>
+    have run : M P = some Q :=
+      (show m = 0 ∧ M P = some Q by simpa [rawStep, e] using hm).2
+    exact cert_M_chain S supply v run c
+
+/-- **Every valid certified pattern is accessible**, over a well-order and with
+chain image supply. No restriction on the class of patterns. -/
 theorem acc_of_chainCert [WellFoundedLT Ω] (S : Sys Ω) (supply : ChainImage S) {P : Pat} {θ : ℕ → Ω}
     (v : Valid P) (c : Cert S P θ) : Acc (StepR rawStep) P := by
   suffices H : ∀ cap : Ω, ∀ P θ, θ (P.length + 1) = cap → Valid P → Cert S P θ →
@@ -378,48 +422,10 @@ theorem acc_of_chainCert [WellFoundedLT Ω] (S : Sys Ω) (supply : ChainImage S)
   | ind cap ih =>
     intro P θ top v c
     refine .intro P ?_
-    rintro Q ⟨m, hm⟩
-    have vQ := raw_call_valid v hm
-    have size : 2 < P.length := by
-      have := v.base_len
-      by_contra! no
-      exact step_zero (by simp [Raw.case, show P.length = 2 by omega]) hm
-    suffices goal : ∃ θ', Cert S Q θ' ∧ θ' (Q.length + 1) < θ (P.length + 1) by
-      obtain ⟨θ', c', lt⟩ := goal
-      exact ih _ (top ▸ lt) Q θ' rfl vQ c'
-    cases e : Raw.case P with
-    | zero => exact (step_zero e hm).elim
-    | del =>
-      rw [step_del e hm]
-      exact ⟨θ, cert_dropLast c (by omega)⟩
-    | successor =>
-      rw [step_succ e hm]
-      exact ⟨θ, cert_dropLast c (by omega)⟩
-    | limit =>
-      obtain ⟨Y, a, rfl, pa, le⟩ := limit_node v e
-      rw [node_step v pa le] at hm
-      cases hm
-      have two : 2 ^ (m + 1) = (2 ^ (m + 1) - 1) + 1 := by
-        have := Nat.one_le_two_pow (n := m + 1)
-        omega
-      obtain ⟨θ', c', inv⟩ := cert_copies S v pa le c (2 ^ (m + 1) - 1)
-      rw [← two] at c'
-      refine ⟨θ', c', ?_⟩
-      have lenQ : (Y.take (a - 1) ++ copies a (Y.drop (a - 1)) (2 ^ (m + 1))).length + 1 =
-          a + (Y.length + 1 - a) * (2 ^ (m + 1) - 1) + (Y.length + 1 - a) := by
-        simp only [List.length_append, List.length_take, copies_len, List.length_drop]
-        have e1 : min (a - 1) Y.length = a - 1 := by omega
-        rw [e1]
-        have e2 : Y.length - (a - 1) = Y.length + 1 - a := by omega
-        rw [e2]
-        conv_lhs => rw [two, Nat.mul_succ]
-        omega
-      rw [lenQ, inv _ le_rfl]
-      exact c.mono _ _ (by simp; omega) (by simp)
-    | M =>
-      have run : M P = some Q :=
-        (show m = 0 ∧ M P = some Q by simpa [rawStep, e] using hm).2
-      exact cert_M_chain S supply v run c
+    intro Q step
+    obtain ⟨θ', c', lt⟩ := cert_call_chain S supply v c step
+    obtain ⟨_, hm⟩ := step
+    exact ih _ (top ▸ lt) Q θ' rfl (raw_call_valid v hm) c'
 
 /-- **General I-1 from certificates.**  A valid pattern with a certificate in a system
 with the image axiom over a well-order has a rank. -/

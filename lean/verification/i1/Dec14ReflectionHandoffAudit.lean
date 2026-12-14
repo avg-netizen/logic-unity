@@ -1,6 +1,9 @@
 import LogicUnity.CrossRepo.ReflectionInterpolation
 import LogicUnity.CrossRepo.ReflectionForestHeight
 import LogicUnity.CrossRepo.ReflectionForestOrbit
+import LogicUnity.CrossRepo.ReflectionInitWidth
+import LogicUnity.CrossRepo.ReflectionReachClosure
+import LogicUnity.CrossRepo.ReflectionSuffixTransport
 
 open LogicUnity.CrossRepo
 
@@ -19,3 +22,13 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.ForestHeight.stack_gap
 #print axioms ReflectionCertificates.ForestHeight.twoLeaf_gap
 #print axioms ReflectionCertificates.ForestHeight.no_twoLeaf_below
+
+#print axioms ReflectionCompletion.cert_call_chain
+#print axioms ReflectionCompletion.cert_reaches_chain
+#print axioms ReflectionCompletion.cert_below_affine
+#print axioms ReflectionCompletion.certified_spectrum
+#print axioms ReflectionCompletion.InitPrefix.init_dropLast_cert
+#print axioms ReflectionCompletion.InitWidth.no_affine_ancestor
+#print axioms ReflectionCompletion.SuffixTransport.all_lists
+#print axioms ReflectionCompletion.SuffixTransport.all_cert
+#print axioms ReflectionCompletion.SuffixTransport.general_i1_of_suffix
