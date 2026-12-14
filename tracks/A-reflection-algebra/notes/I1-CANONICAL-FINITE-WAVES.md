@@ -92,3 +92,58 @@ Thus θ≤a, a+θ≤b, and b<c, giving **θ+θ<c**. This larger bound
 does not classify the intervening terminal-only waves.
 `nonterminal_first_slots`, `nonterminal_roof_bound`, and
 `step_one_roof_bound` check the statements in Lean.
+
+## Exact decision and pointwise least realizations on this segment
+
+Now take an arbitrary finite ordered tuple of variables, and any
+finite list of required positive and negative row atoms on it.
+Repeated or unsorted row entries are allowed in the input, but
+their atoms are false. Compare realizations on the same variables
+coordinatewise. The following procedure decides realizability
+**within [0,ρ·ω]** and, when it answers yes, returns the unique
+pointwise least realization there. This applies equally to a
+complete signed diagram and to partial signed information.
+
+Mark exactly the endpoint variables of required positive rows.
+In order, place the marked variables at ρ, 2ρ, 3ρ, … with ordinal
+multiplication on the right (ρ·1, ρ·2, ρ·3, …). Each other
+variable gets 0 if first, or the successor of the previous
+coordinate. Then evaluate every atom with the finite-wave
+formula above, and reject upon any discrepancy. At each marked
+variable the finite offset is reset to zero. There is no search
+over extenders, ordinals, or certificates.
+
+**Completeness.** In any realization in the segment, every positive
+atom has endpoints (sⱼ,dⱼ) for a unique finite wave j. Two endpoint
+pairs must therefore either coincide or have disjoint ordered
+intervals, and cannot share just one endpoint. The distinct required
+pairs, in order, have wave indices j₁<⋯<jₖ. Hence the variables
+marked by the algorithm are precisely an alternating sequence of
+required heads and roofs, and sending these pairs to waves
+1,…,k keeps every required positive atom. Passive variables
+are never heads or roofs of a wave: they are 0 or finite positive
+offsets from anchors. A newly true atom must thus have one of the
+same required pairs as endpoints, with the exact increasing-list
+shape and step. Those atoms were true in the proposed
+realization too, since the middle entries are entirely passive
+for the row relation. So the algorithm cannot turn a required
+negative atom true. A range error indicates no diagram on the
+declared variables.
+
+**Leastness.** In any alternative realization jᵢ≥i, so every
+marked variable is bounded below by its assigned coordinate.
+At a passive first variable the lower bound is 0. At any later
+passive variable strict increase forces at least the successor
+of the preceding coordinate. This inductively bounds all
+coordinates. In particular there are no incomparable minimal
+charts for one input within this segment. This does not assert
+a Carlson covering theorem or global categoricity.
+
+`ReflectionFirstWaveCharts.lean` implements the solver on pairs
+of natural-number block and offset, checks strictly increasing
+ordinal interpretation and the coordinatewise leastness step
+from the anchor bounds, and verifies signed acceptance. The
+bridge to the actual full diagram and the completeness proof
+are the paper arguments here. Lean examples cover two disjoint
+waves, crossed positive requirements, and a forced negative
+whose alternate middle point does not change the row fact.
