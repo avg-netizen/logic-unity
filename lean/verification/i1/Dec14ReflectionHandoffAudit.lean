@@ -26,6 +26,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramEvenRibbon
 import LogicUnity.CrossRepo.ReflectionDiagramTailOrbit
 import LogicUnity.CrossRepo.ReflectionCleanTwoLeafZFC
 import LogicUnity.CrossRepo.QiEvaluatorTotality
+import LogicUnity.CrossRepo.ReflectionDiagramCriticalGap
 
 open LogicUnity.CrossRepo
 
@@ -173,3 +174,9 @@ open LogicUnity.CrossRepo
 #print axioms QiEvaluator.Computes.eventual_eval
 #print axioms QiEvaluator.eval_total_of_general_i1
 #print axioms QiEvaluator.eval_sound
+#print axioms ReflectionCertificates.DiagramRecursion.critical_image_gap
+#print axioms ReflectionCertificates.DiagramRecursion.no_short_overlap
+#print axioms ReflectionCertificates.DiagramRecursion.earlier_singletons_of_visible_image
+#print axioms ReflectionCertificates.DiagramRecursion.interior_strong_gaps
+#print axioms ReflectionCertificates.DiagramRecursion.suitable_gap
+#print axioms ReflectionCertificates.DiagramRecursion.translated_overlap_requires_long_displacement

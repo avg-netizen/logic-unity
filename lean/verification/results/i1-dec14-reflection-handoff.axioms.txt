@@ -336,3 +336,21 @@
 'LogicUnity.CrossRepo.QiEvaluator.Computes.eventual_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.QiEvaluator.eval_total_of_general_i1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.QiEvaluator.eval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.critical_image_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.no_short_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.earlier_singletons_of_visible_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.interior_strong_gaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.suitable_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.translated_overlap_requires_long_displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
