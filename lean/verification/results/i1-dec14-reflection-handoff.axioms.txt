@@ -96,3 +96,8 @@
 'LogicUnity.CrossRepo.ReflectionCompletion.BlockSum.countable_shaped_join' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionPinnedType.cofinal_below_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionPinnedType.finite_type_cofinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionPinnedType.all_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]

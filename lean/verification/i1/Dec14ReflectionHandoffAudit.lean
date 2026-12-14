@@ -7,6 +7,7 @@ import LogicUnity.CrossRepo.ReflectionSuffixTransport
 import LogicUnity.CrossRepo.ReflectionFiniteSuffix
 import LogicUnity.CrossRepo.ReflectionRecursiveTriples
 import LogicUnity.CrossRepo.ReflectionBlockSum
+import LogicUnity.CrossRepo.ReflectionPinnedType
 
 open LogicUnity.CrossRepo
 
@@ -54,3 +55,7 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCompletion.BlockSum.system_singleInterp
 #print axioms ReflectionCompletion.BlockSum.cert_tag
 #print axioms ReflectionCompletion.BlockSum.countable_shaped_join
+
+#print axioms ReflectionPinnedType.cofinal_below_pin
+#print axioms ReflectionPinnedType.finite_type_cofinal
+#print axioms ReflectionPinnedType.all_derivatives
