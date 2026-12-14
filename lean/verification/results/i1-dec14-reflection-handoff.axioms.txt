@@ -318,3 +318,16 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.general_i1_of_translated_principal_tail' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionSmallHull.exists_small_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.exists_ternary_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.long_pairs_at_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.canonical_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.exists_zfc_clean_twoLeaf_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

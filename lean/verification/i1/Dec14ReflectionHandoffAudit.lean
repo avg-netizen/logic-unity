@@ -24,6 +24,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramGame
 import LogicUnity.CrossRepo.ReflectionDiagramDisjointTail
 import LogicUnity.CrossRepo.ReflectionDiagramEvenRibbon
 import LogicUnity.CrossRepo.ReflectionDiagramTailOrbit
+import LogicUnity.CrossRepo.ReflectionCleanTwoLeafZFC
 
 open LogicUnity.CrossRepo
 
@@ -161,3 +162,8 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramGame.supports_iff_no_obstruction
 #print axioms ReflectionCertificates.DiagramRecursion.finiteOrbit_of_translated_tail
 #print axioms ReflectionCertificates.DiagramRecursion.general_i1_of_translated_principal_tail
+#print axioms ReflectionSmallHull.exists_small_hull
+#print axioms ReflectionCertificates.RecursiveTriples.Condensation.exists_ternary_hull
+#print axioms ReflectionCertificates.CleanTwoLeafZFC.long_pairs_at_regular
+#print axioms ReflectionCertificates.CleanTwoLeafZFC.canonical_supply
+#print axioms ReflectionCertificates.CleanTwoLeafZFC.exists_zfc_clean_twoLeaf_cert
