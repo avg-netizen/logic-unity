@@ -1,3 +1,5 @@
+import LogicUnity.CrossRepo.RawFiniteReachMemo
+import LogicUnity.CrossRepo.RawAdaptiveShadow
 import LogicUnity.CrossRepo.RawFixedShadowBarrier
 import LogicUnity.CrossRepo.RawFiniteReach
 import LogicUnity.CrossRepo.RawAffineProjection
@@ -311,3 +313,22 @@ open LogicUnity.CrossRepo
 #print axioms RawFiniteReach.capQuery_correct
 #print axioms RawFiniteReach.rankFreeReachQuery_necessary
 #print axioms RawFiniteReach.rankedReachQuery_correct
+
+#print axioms RawAdaptiveShadow.infinite_lift_of_all_windows
+#print axioms RawAdaptiveShadow.lifts_finite
+#print axioms RawAdaptiveShadow.finite_window_obstruction
+#print axioms RawAdaptiveShadow.window_edge_query
+#print axioms RawAdaptiveShadow.adaptive_beats_fixed
+#print axioms RawAdaptiveShadow.adaptive_also_has_barrier
+#print axioms RawAdaptiveShadow.mem_candidateTapes
+#print axioms RawAdaptiveShadow.reachableLifts_correct
+#print axioms RawAdaptiveShadow.windowFeasible_correct
+#print axioms RawAdaptiveShadow.eventually_infeasible_window
+#print axioms RawAdaptiveShadow.twoWindow_actual
+#print axioms RawAdaptiveShadow.cardinal_materializations
+#print axioms RawAdaptiveShadow.no_length_preserving_strict_two_M
+#print axioms RawFixedShadowBarrier.four_words_no_two_growths
+#print axioms RawAdaptiveShadow.growth_materializations
+#print axioms RawAdaptiveShadow.no_length_preserving_weak_two_M
+#print axioms RawFiniteReach.capClosureMemo_correct
+#print axioms RawFiniteReach.mem_cappedClosure_reaches

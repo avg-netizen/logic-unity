@@ -241,9 +241,9 @@ structure CapState (L : ℕ) where
   complete : Stable tape
   within : tape.length≤L
 
-private def capRel {L : ℕ} (Q P : CapState L) : Prop := CutMove Q.tape P.tape
+def capRel {L : ℕ} (Q P : CapState L) : Prop := CutMove Q.tape P.tape
 
-private theorem capRel_wf (L : ℕ) : WellFounded (@capRel L) := by
+theorem capRel_wf (L : ℕ) : WellFounded (@capRel L) := by
   constructor
   intro P
   by_contra bad
@@ -253,10 +253,10 @@ private theorem capRel_wf (L : ℕ) : WellFounded (@capRel L) := by
   obtain ⟨N,wide⟩ := grows L
   exact (Nat.not_lt.mpr (w N).within) (wide N le_rfl)
 
-private instance (L : ℕ) : WellFoundedRelation (CapState L) :=
+instance (L : ℕ) : WellFoundedRelation (CapState L) :=
   ⟨capRel,capRel_wf L⟩
 
-private def nextState {L : ℕ} (P : CapState L)
+def nextState {L : ℕ} (P : CapState L)
     (Q : {q : Pat // q∈cappedSuccessors L P.tape}) : CapState L :=
   let go := (mem_cappedSuccessors P.valid).1 Q.prop
   ⟨Q.val,valid_on_cut P.valid go.1,stable_on_cut P.valid P.complete go.1,go.2⟩
@@ -289,7 +289,7 @@ theorem capQuery_correct {L : ℕ} (P : CapState L) (Q : Pat) :
         refine .inr ⟨⟨R,Rm⟩,by simp,?_⟩
         exact (ih (nextState P ⟨R,Rm⟩) last.1).2 earlier
 
-private def boundedStart {L : ℕ} {P : Pat} (v : Valid P) (st : Stable P)
+def boundedStart {L : ℕ} {P : Pat} (v : Valid P) (st : Stable P)
     (cap : 2≤L) : CapState L :=
   let pre : P.take L <+: P := List.take_prefix ..
   let keep : base <+: P.take L := List.prefix_of_prefix_length_le v.starts pre (by

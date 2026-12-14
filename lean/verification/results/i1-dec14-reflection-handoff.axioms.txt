@@ -619,3 +619,45 @@
 'LogicUnity.CrossRepo.RawFiniteReach.rankedReachQuery_correct' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.infinite_lift_of_all_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.lifts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.finite_window_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.window_edge_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.adaptive_beats_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.adaptive_also_has_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.mem_candidateTapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.reachableLifts_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.windowFeasible_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.eventually_infeasible_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.twoWindow_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.cardinal_materializations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.no_length_preserving_strict_two_M' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawFixedShadowBarrier.four_words_no_two_growths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.growth_materializations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawAdaptiveShadow.no_length_preserving_weak_two_M' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.capClosureMemo_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RawFiniteReach.mem_cappedClosure_reaches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

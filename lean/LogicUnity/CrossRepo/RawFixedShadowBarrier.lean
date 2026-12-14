@@ -529,9 +529,65 @@ theorem no_fixed_one_pointer_simulates_all_M :
   rw [ass,out] at path'
   exact pure_rebinding_probe (by omega) aOK path'
 
+private theorem roots_step_length {w t : W} (old : ∀ x∈w,x=0)
+    (move : StepR wordStep t w) : t.length≤w.length := by
+  obtain ⟨m,run⟩ := move
+  rcases nil_or_snoc w with rfl|⟨u,p,rfl⟩
+  · simp [wordStep,step_nil] at run
+  · have zero := old p (by simp)
+    subst p
+    change RawPointerWords.step (u++[0]) m=some t at run
+    rw [step_snoc_zero] at run
+    split at run
+    · obtain rfl := Option.some.inj run
+      simp
+    · contradiction
+
+private theorem roots_03_step {t : W} (move : StepR wordStep t [0,3]) :
+    ∀ x∈t,x=0 := by
+  obtain ⟨k,_,rfl⟩ := nonzero_word_tail (U:=[0]) (by decide : 0<3) move
+  intro x mem
+  rcases List.mem_append.mp mem with old|fresh
+  · exact List.mem_singleton.mp old
+  · exact extra_fixed_single (by decide : 0<3) x fresh
+
+/-- From the only two length-four pure tapes, the first growth
+exhausts all nonzero pointers. A second growth is impossible even
+when each pure transition is an arbitrary finite literal run. -/
+theorem four_words_no_two_growths {B C : Pat} {u : Word}
+    (initial : u=[0,0] ∨ u=[0,3])
+    (larger : 4<B.length) (again : B.length<C.length)
+    (first : Reaches (encode u) B) (second : Reaches B C) : False := by
+  have v : Allowed u := by
+    rcases initial with rfl|rfl <;> exact encode_valid_iff.1 (valid_iff_syntax.2 (by decide))
+  obtain ⟨b,bOK,bEq,bPath⟩ := encoded_word_reach first v rfl
+  obtain ⟨c,_,cEq,cPath⟩ := encoded_word_reach second bOK bEq
+  let I (w : W) := w=[0,3] ∨ ∀ x∈w,x=0
+  have start : I u := by
+    rcases initial with rfl|rfl
+    · exact .inr (by simp)
+    · exact .inl rfl
+  have bI := word_inv_on_path bPath start
+    (fun h go => by
+      rcases h with eq|all
+      · exact .inr (roots_03_step (eq ▸ go))
+      · exact .inr (roots_closed all go))
+  have bRoots : ∀ x∈b,x=0 := by
+    rcases bI with rfl|all
+    · rw [←bEq,enc_len] at larger
+      simp at larger
+    · exact all
+  let J (w : W) := (∀ x∈w,x=0) ∧ w.length≤b.length
+  have jc : J c := word_inv_on_path cPath (show J b from ⟨bRoots,le_rfl⟩)
+    (fun h go=>⟨roots_closed h.1 go,(roots_step_length h.1 go).trans h.2⟩)
+  rw [←bEq,←cEq,enc_len,enc_len] at again
+  exact (Nat.not_lt.mpr jc.2) (Nat.add_lt_add_iff_right.1 again)
+
 end LogicUnity.CrossRepo.RawFixedShadowBarrier
 
 #print axioms LogicUnity.CrossRepo.RawFixedShadowBarrier.pure_forcing_probe
 #print axioms LogicUnity.CrossRepo.RawFixedShadowBarrier.pure_rebinding_probe
 #print axioms LogicUnity.CrossRepo.RawFixedShadowBarrier.probes_are_literal
 #print axioms LogicUnity.CrossRepo.RawFixedShadowBarrier.no_fixed_one_pointer_simulates_all_M
+
+#print axioms LogicUnity.CrossRepo.RawFixedShadowBarrier.four_words_no_two_growths
