@@ -1,0 +1,13 @@
+Lean 4.32.0-rc1; mathlib 360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.probe_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.probe_ranked_from_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.SingleChain.not_canonical_at_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
