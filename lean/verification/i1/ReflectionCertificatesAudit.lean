@@ -1,8 +1,9 @@
 import LogicUnity.CrossRepo.ReflectionCertificatesClean
 import LogicUnity.CrossRepo.ReflectionRankBound
 import LogicUnity.CrossRepo.ReflectionCompletion
+import LogicUnity.CrossRepo.ReflectionConverse
 
-/-! Axiom audit for the certificate theorems (A-R988 to A-R990). -/
+/-! Axiom audit for the certificate theorems (A-R988 to A-R991). -/
 
 open LogicUnity.CrossRepo.ReflectionCertificates
 
@@ -31,3 +32,9 @@ open LogicUnity.CrossRepo.ReflectionCertificates
 #print axioms LogicUnity.CrossRepo.ReflectionCompletion.cert_M
 #print axioms LogicUnity.CrossRepo.ReflectionCompletion.acc_of_imageCert
 #print axioms LogicUnity.CrossRepo.ReflectionCompletion.ranked_of_imageCert
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.Converse.dense_cert
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.Converse.fact_head_room
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.Converse.twoLeaf_rank
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.Converse.twoLeaf_forced
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.Converse.twoLeaf_no_floor
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.Converse.twoLeaf_no_translation

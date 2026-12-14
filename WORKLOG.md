@@ -3231,3 +3231,11 @@ keeps the certificate and its top point, so `M` lowers the top, and
 every valid pattern with a certificate in an `ImageSys` over a well-order
 has a rank (`ranked_of_imageCert`). General I-1 is reduced to the
 existence of such certificates; none is constructed.
+
+## 2026-12-14 · The converse: obstructions at rank ω² (A-R991)
+
+Subagent, filed and built by the main thread. `ReflectionConverse.lean`:
+over ℚ every valid pattern is certified (so the force is all in the
+well-order); the two-leaf tree (rank ω²) forces a fact topped at the root
+point, which rules out floor-type and translation systems; correction to
+A-R988 §6 (addendum there). No system for rank ω² is known.
