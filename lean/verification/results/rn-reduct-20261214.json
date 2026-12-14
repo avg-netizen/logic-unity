@@ -1,0 +1,77 @@
+{
+  "date_utc": "2026-12-14T23:45:18.438892+00:00",
+  "base_commit": "b243a16bb08c3e1b9b3aefa387ebbe79c5930387",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "compiler_release": "https://github.com/leanprover/lean4/releases/tag/v4.32.0-rc1",
+  "verification_scope": "Rebuilt five new modules from the recorded sources using the existing verified dependency caches, then checked the stated interfaces and transitively collected axioms for every theorem in the five new namespaces. The audit includes generated theorem declarations. This is a focused rebuild, not a full-project rebuild. The numerical first-pair bound and wrapping ancestor supplier remain explicit theorem hypotheses.",
+  "reproduce_configured_checkout": [
+    "lake build LogicUnity.CrossRepo.RnLowChains LogicUnity.CrossRepo.RnInitialReduct LogicUnity.CrossRepo.RnSemanticPresentation LogicUnity.CrossRepo.RnUnitWrapping LogicUnity.CrossRepo.RnGapReduction",
+    "lake env lean verification/i1/RnReductAudit.lean"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "builds": [
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnLowChains.lean",
+      "exit_code": 0,
+      "seconds": 3.53,
+      "output": "'LogicUnity.CrossRepo.RnLowChains.note_repr_lt_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLowChains.pureR1_low_chains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLowChains.lowFirstChains_of_pureR1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLowChains.lowWithoutSecond_of_pureR1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLowChains.epsilon_gap_of_pureR1_transfer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "module": "LogicUnity.CrossRepo.RnLowChains"
+    },
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnInitialReduct.lean",
+      "exit_code": 0,
+      "seconds": 2.61,
+      "output": "",
+      "module": "LogicUnity.CrossRepo.RnInitialReduct"
+    },
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnSemanticPresentation.lean",
+      "exit_code": 0,
+      "seconds": 1.28,
+      "output": "'LogicUnity.CrossRepo.RnSemanticPresentation.oneElementary_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnSemanticPresentation.first_eq_pureR1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnSemanticPresentation.first_iff_pureR1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnSemanticPresentation.canonical_first_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "module": "LogicUnity.CrossRepo.RnSemanticPresentation"
+    },
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnUnitWrapping.lean",
+      "exit_code": 0,
+      "seconds": 2.88,
+      "output": "'LogicUnity.CrossRepo.RnUnitWrapping.t_wrap_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnUnitWrapping.wrap_pEp_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnUnitWrapping.pairWithRoots_leastTop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnUnitWrapping.ancestorSupply_of_multiples' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnUnitWrapping.unit_wrapping_consistent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnUnitWrapping.exactWrapped_isLeast_top' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "module": "LogicUnity.CrossRepo.RnUnitWrapping"
+    },
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnGapReduction.lean",
+      "exit_code": 0,
+      "seconds": 2.19,
+      "output": "",
+      "module": "LogicUnity.CrossRepo.RnGapReduction"
+    }
+  ],
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/RnLowChains.lean": "c371badb104c48be31a4ef44b99e5796daa7747633e4d0630a82f057164acac4",
+    "lean/LogicUnity/CrossRepo/RnInitialReduct.lean": "bc0da34c3648b422d689daee837b6e531a567382f878c3c6a5f3d65907cd22ee",
+    "lean/LogicUnity/CrossRepo/RnSemanticPresentation.lean": "9fc58d5029e05dc6b01e28d28c58c9fe242a227a3e01e5936b1611fd8425497a",
+    "lean/LogicUnity/CrossRepo/RnUnitWrapping.lean": "c3d7314fea47b644046485b76625d1edc0a0490eadb0f9b681ffa368c2805f0b",
+    "lean/LogicUnity/CrossRepo/RnGapReduction.lean": "50632369208c26084e756d39f3de9e476f4055e038e70acf344e19054b47cf6a",
+    "lean/verification/i1/RnReductAudit.lean": "a81b3b8773e46e9d45c9535958050dea56ef12b9395bb0556c198054f5760b87"
+  },
+  "status": "passed",
+  "audit": {
+    "file": "lean/verification/i1/RnReductAudit.lean",
+    "exit_code": 0,
+    "seconds": 3.84,
+    "output": "R_n reduct audit: 13 theorems in LogicUnity.CrossRepo.RnLowChains\nR_n reduct audit: 30 theorems in LogicUnity.CrossRepo.RnInitialReduct\nR_n reduct audit: 59 theorems in LogicUnity.CrossRepo.RnSemanticPresentation\nR_n reduct audit: 32 theorems in LogicUnity.CrossRepo.RnUnitWrapping\nR_n reduct audit: 9 theorems in LogicUnity.CrossRepo.RnGapReduction\nR_n reduct axiom audit passed for 143 theorems, including 59 required interfaces; allowed axioms: propext, Classical.choice, Quot.sound\n",
+    "theorems_checked": 143,
+    "required_interfaces": 59,
+    "namespace_counts": {
+      "RnLowChains": 13,
+      "RnInitialReduct": 30,
+      "RnSemanticPresentation": 59,
+      "RnUnitWrapping": 32,
+      "RnGapReduction": 9
+    }
+  }
+}
