@@ -8,6 +8,10 @@ ReflectionCertificates.Sys with all row facts, pointer, and singleton
 interpolation, nor a certificate for every forest. The elementary-hull
 argument is on paper; the port extension and the extraction of the
 literal twoLeaf chart are formalized in ReflectionPortConstruction.
+ReflectionCondensation checks the canonical relation on the collapse
+from its finite closure properties and checks the top-fact pullback
+from joint finite-diagram sampling. Existence of the hull with these
+properties and the countable collapse are still set-theoretic proofs.
 
 ## 1. A lower supply from ordinary elementary hulls
 

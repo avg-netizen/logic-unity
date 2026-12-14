@@ -10,6 +10,8 @@ import LogicUnity.CrossRepo.ReflectionBlockSum
 import LogicUnity.CrossRepo.ReflectionPinnedType
 import LogicUnity.CrossRepo.ReflectionForestTerminalTops
 import LogicUnity.CrossRepo.ReflectionPortConstruction
+import LogicUnity.CrossRepo.ReflectionCondensation
+import LogicUnity.CrossRepo.ReflectionPortFusion
 
 open LogicUnity.CrossRepo
 
@@ -74,3 +76,12 @@ open LogicUnity.CrossRepo
 
 #print axioms ReflectionCertificates.PortConstruction.world_wellFounded
 #print axioms ReflectionCertificates.PortConstruction.twoLeaf_of_canonical_supply
+
+#print axioms ReflectionCertificates.RecursiveTriples.Condensation.induced_canonical
+#print axioms ReflectionCertificates.RecursiveTriples.Condensation.initial_agrees
+#print axioms ReflectionCertificates.RecursiveTriples.Condensation.orderIso_agrees
+#print axioms ReflectionCertificates.RecursiveTriples.Condensation.top_of_closed_samples
+#print axioms ReflectionCertificates.ForestOrbit.cert_of_triangles
+
+#print axioms ReflectionCertificates.RecursiveTriples.LongPair.fuse
+#print axioms ReflectionCertificates.RecursiveTriples.LongPair.trans

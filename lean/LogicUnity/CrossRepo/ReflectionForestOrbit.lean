@@ -88,6 +88,33 @@ theorem cert_of_orbit (S : CleanRows.Sys Ω) (X : ℕ → Ω) (ord : StrictMono 
       rw [d] at e1 e2
       simpa only [θ, Function.comp_apply, e1, e2] using tri (orbitIndex parent q) v vp
 
+/-- A finite chart carrying all ordered triples certifies an arbitrary
+forest, without the often much longer equal-jump orbit expansion. -/
+theorem cert_of_triangles (S : CleanRows.Sys Ω) (f : F) (θ : ℕ → Ω)
+    (inc : ∀ i j, i < j → j ≤ (pat f).length + 1 → θ i < θ j)
+    (tri : ∀ i j k, i < j → j < k → k ≤ (pat f).length + 1 →
+      S.Act [θ i, θ j, θ k] 1) : CleanRows.Cert S (pat f) θ := by
+  refine ⟨inc,?_⟩
+  intro r hr
+  rw [pat] at hr
+  rcases List.mem_append.mp hr with hb | he
+  · simp only [base, List.mem_cons, List.not_mem_nil, or_false] at hb
+    rcases hb with rfl | rfl <;> simp [CleanRows.Holds, hd]
+  · obtain ⟨k, hk, rfl⟩ := List.getElem_of_mem he
+    obtain ⟨q, less, _, row⟩ := enc_at f (p := 0) (i := 3) (by decide)
+      (Or.inl rfl) le_rfl k hk
+    rw [row]
+    by_cases nq : q = 0
+    · subst q
+      exact holds_root _
+    · apply holds_pointer nq
+      apply tri
+      · exact less
+      · omega
+      · simp only [pat, base, List.length_append, List.length_cons, List.length_nil]
+        omega
+
 end LogicUnity.CrossRepo.ReflectionCertificates.ForestOrbit
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.ForestOrbit.cert_of_orbit
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.ForestOrbit.cert_of_triangles

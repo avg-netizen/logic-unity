@@ -130,3 +130,21 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.PortConstruction.twoLeaf_of_canonical_supply' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.induced_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.initial_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.orderIso_agrees' depends on axioms: [propext,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Condensation.top_of_closed_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestOrbit.cert_of_triangles' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.LongPair.fuse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.LongPair.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
