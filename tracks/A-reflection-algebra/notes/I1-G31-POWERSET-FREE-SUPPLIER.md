@@ -163,3 +163,34 @@ general I-1 itself is claimed.
 
 [GS]: https://victoriagitman.github.io/files/virtualLargeCardinalsEdited.pdf
 [GHJ]: https://arxiv.org/abs/1110.2430
+
+## 4. Why the ordinary first ultrapower cannot give the overlap directly
+
+Here is a limitation of the unshifted weak-model argument, not a
+consistency lower bound on G35. Let `j:M→N` be an elementary
+embedding of the transitive powerset-free models used above, with
+critical point κ, an infinite cardinal in M. Suppose M sees every ordinal it contains as
+of size at most κ, and M and N have the same subsets of κ (the
+powerset preservation supplied by a weakly amenable measure).
+Then `j(κ) ≥ Ord(M)`.
+
+Indeed, for each ordinal α of M, choose in M a well-order on
+a subset of κ of type α. Code it as a subset of κ by the absolute
+ordinal pairing on κ (order pairs by maximum coordinate, then
+lexicographically, and use positions in this order). With κ an
+infinite cardinal in M, all these positions are below κ. The
+same well-order code belongs to N, where decoding and the
+well-order collapse are absolute by transitivity. Thus N
+has a bijection from a subset of κ onto α. But `j(κ)>κ` is a
+cardinal of N, so α is strictly below `j(κ)`. This holds
+for every α of M.
+
+For the ordinary first ultrapower in the hereditary-size weak
+κ-model presentation, the conclusion means the first image
+`j(κ)` cannot be a point of the domain. Moving more bounded
+ordinal diagrams with this very same first arrow cannot produce
+an exact cap overlap. The two-stage supplier uses the shifted
+arrow `h₁`, whose critical point is still κ but whose
+source already contains κ₁. This argument neither rules out
+another use of 1-iterability nor shows that the canonical
+overlap itself requires any large cardinal.
