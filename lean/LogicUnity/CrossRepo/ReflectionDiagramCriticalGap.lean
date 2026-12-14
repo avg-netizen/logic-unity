@@ -88,6 +88,15 @@ private theorem critical_deriv {e c u : Ordinal.{0}} {high : Bool}
   intro n
   exact (derivative_iff (view Fact c high) n b).1 (he ▸ H n)
 
+/-- The critical source, not just its image, has all the finite
+order derivatives and hence a left gap of size omega^omega. -/
+theorem critical_source_has_gap {e c u : Ordinal.{0}} {high : Bool}
+    (f : Map Fact e c high) (ue : u ≤ e)
+    (move : u < (f.fn ⟨u,ue⟩).val)
+    (fixed : ∀ x : Point e, x.val < u → (f.fn x).val = x.val) :
+    Gap u (ω ^ (ω : Ordinal)) :=
+  all_gap (critical_deriv f ue move fixed)
+
 /-- Any elementary capped diagram map that moves u and fixes everything
 below u moves it by at least ω^ω. This does not use any row facts. -/
 theorem critical_image_has_gap {e c u : Ordinal.{0}} {high : Bool}
