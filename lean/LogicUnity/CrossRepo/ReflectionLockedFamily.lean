@@ -18,7 +18,7 @@ private theorem Packable.first_in_points {w : Window} (p : Packable w) :
   rw [List.getD_eq_getElem _ _ (by have := p.fits; omega)]
   exact List.mem_append_left _ (List.getElem_mem _)
 
-private theorem Packable.points_bounds {w : Window} (p : Packable w) {x : ℕ} (hx : x ∈ w.points) :
+theorem Packable.points_bounds {w : Window} (p : Packable w) {x : ℕ} (hx : x ∈ w.points) :
     w.first ≤ x ∧ x ≤ w.top := by
   rw [Window.points,List.mem_append,List.mem_singleton] at hx
   rcases hx with h | rfl
@@ -195,7 +195,7 @@ theorem ofRow_points {r : Row × ℕ} (ne : r.1 ≠ []) :
     change (s.concat a).dropLast ++ [(s.concat a).getLastD 0] = s.concat a
     simp
 
-private theorem ofRow_packable {r : Row × ℕ} {i : ℕ} (row : RowAt i r)
+theorem ofRow_packable {r : Row × ℕ} {i : ℕ} (row : RowAt i r)
     (adj : suitable r.1 = true → gapHi r = gapLo r+1) :
     Packable (ofRow r) := by
   have length := row.nontrivial

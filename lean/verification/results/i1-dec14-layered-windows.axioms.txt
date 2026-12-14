@@ -1,0 +1,15 @@
+== ReflectionLayeredLocked ==
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.Layered.system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionLayeredFamilies ==
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.Layered.ranked_of_nested_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.Layered.ranked_of_layered_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionLayeredWitness ==
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.Layered.nested_ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
