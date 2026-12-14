@@ -354,3 +354,9 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.translated_overlap_requires_long_displacement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.suitable_five_of_one_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.suitable_five_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

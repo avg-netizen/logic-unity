@@ -27,6 +27,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramTailOrbit
 import LogicUnity.CrossRepo.ReflectionCleanTwoLeafZFC
 import LogicUnity.CrossRepo.QiEvaluatorTotality
 import LogicUnity.CrossRepo.ReflectionDiagramCriticalGap
+import LogicUnity.CrossRepo.ReflectionDiagramSuitableCore
 
 open LogicUnity.CrossRepo
 
@@ -180,3 +181,5 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.interior_strong_gaps
 #print axioms ReflectionCertificates.DiagramRecursion.suitable_gap
 #print axioms ReflectionCertificates.DiagramRecursion.translated_overlap_requires_long_displacement
+#print axioms ReflectionCertificates.DiagramRecursion.suitable_five_of_one_overlap
+#print axioms ReflectionCertificates.DiagramRecursion.suitable_five_core
