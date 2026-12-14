@@ -1,0 +1,46 @@
+{
+  "date_utc": "2026-12-14T23:19:01.398131+00:00",
+  "base_commit": "bfb28824af9024aa48ca6c2cbbedd90f8d1efbc7",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "compiler_release": "https://github.com/leanprover/lean4/releases/tag/v4.32.0-rc1",
+  "verification_scope": "Rebuilt four new modules from recorded sources using existing dependency caches, then checked typed interfaces and transitively collected axioms for every theorem in the four new namespaces. No full-project rebuild or formalization of the literature suppliers is claimed.",
+  "reproduce_configured_checkout": [
+    "lake build LogicUnity.CrossRepo.RnFiniteDiagramCap LogicUnity.CrossRepo.RnExtentSuccessor LogicUnity.CrossRepo.RnExtentGap LogicUnity.CrossRepo.RnExtentContinuity",
+    "lake env lean verification/i1/RnCorrespondenceAudit.lean"
+  ],
+  "builds": [
+    {
+      "module": "LogicUnity.CrossRepo.RnFiniteDiagramCap",
+      "exit_code": 0,
+      "output": "'LogicUnity.CrossRepo.RnFiniteDiagramCap.finite_diagram_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFiniteDiagramCap.threshold_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFiniteDiagramCap.chain_cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFiniteDiagramCap.chain_threshold_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFiniteDiagramCap.no_reach_across_chain' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LogicUnity.CrossRepo.RnExtentSuccessor",
+      "exit_code": 0,
+      "output": "'LogicUnity.CrossRepo.RnExtentSuccessor.leastVal_attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentSuccessor.leastVal_isLeast_extent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnExtentSuccessor.leastVal_append_old' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentSuccessor.leastVal_append_top' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentSuccessor.root_append_calibration' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LogicUnity.CrossRepo.RnExtentGap",
+      "exit_code": 0,
+      "output": "LogicUnity/CrossRepo/RnExtentGap.lean:153:2: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'LogicUnity.CrossRepo.RnExtentGap.lowWithoutSecond_of_chains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentGap.leastExtent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentGap.leastExtent_ne_of_mem_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentGap.no_extent_at_gap_sup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentGap.epsilon_extent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnExtentGap.epsilon_probe_extents_excluded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LogicUnity.CrossRepo.RnExtentContinuity",
+      "exit_code": 0,
+      "output": "LogicUnity/CrossRepo/RnExtentContinuity.lean:55:46: warning: This simp argument is unused:\n  ONote.repr\n\nHint: Omit it from the simp argument list.\n  simp [appendForest, Forest.weight,̵ ̵O̵N̵o̵t̵e̵.̵r̵e̵p̵r̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLogicUnity/CrossRepo/RnExtentContinuity.lean:70:32: warning: This simp argument is unused:\n  ONote.repr\n\nHint: Omit it from the simp argument list.\n  simp [F.o, Forest.weight,̵ ̵O̵N̵o̵t̵e̵.̵r̵e̵p̵r̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'LogicUnity.CrossRepo.RnExtentContinuity.iSup_principalSum_eq_epsilon' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnExtentContinuity.forestExtent_eq_greedy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnExtentContinuity.iSup_forestExtent_PhiW_fund' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnExtentContinuity.strict_unit_extent_jump' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnExtentContinuity.no_epsilon_extent_limit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ],
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/RnFiniteDiagramCap.lean": "321ba075c3817d31ec0d79f412e09956b0e5a7d3c3eae24db720f29b9b6e1588",
+    "lean/LogicUnity/CrossRepo/RnExtentSuccessor.lean": "52998e1478bb034c4c49a4e58c60695280ce84a4ac8b359f65ec611d9a79c32f",
+    "lean/LogicUnity/CrossRepo/RnExtentGap.lean": "565ab62e388322d45270389458f3e6f719da77ec20c3d734a06f1bbbc137afb1",
+    "lean/LogicUnity/CrossRepo/RnExtentContinuity.lean": "7ac29cce4d8244838f2a93905a30f017243b18cc53b84c7712871edb61bf11ee",
+    "lean/verification/i1/RnCorrespondenceAudit.lean": "73d008d311399aa5ab85122df3a709a21349a6f8686829850fad65cdb2f31879"
+  },
+  "audit": {
+    "file": "lean/verification/i1/RnCorrespondenceAudit.lean",
+    "exit_code": 0,
+    "output": "R_n axiom audit passed for 76 theorems, including 21 required interfaces; allowed axioms: propext, Classical.choice, Quot.sound\n"
+  },
+  "status": "passed"
+}
