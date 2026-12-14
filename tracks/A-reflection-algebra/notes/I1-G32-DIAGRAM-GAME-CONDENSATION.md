@@ -187,3 +187,14 @@ not a proved consequence of the club of Skolem cuts.
 The club property alone gives no upper bound on the gap
 between its members; the unconditional disjoint-tail
 construction deliberately does not require such a bound.
+
+Lean checks this reduction as finiteOrbit_of_translated_tail and
+general_i1_of_translated_principal_tail. There is a useful control
+on attempts to choose close cuts by an argument about arbitrary
+countable-language structures: adding the single unary function
+x ↦ x+τ on the lower regular cardinal forces v>u+τ for any two
+closed cuts u<v, since u belongs to the larger cut and so must its
+image. Thus the overlap cannot follow from the club or Skolem-hull
+argument for arbitrary expansions alone. The specific ordinal
+diagram expansion would have to supply more, or one must choose
+different elementary suborders with a controlled common tail.
