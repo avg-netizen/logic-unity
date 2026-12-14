@@ -414,3 +414,15 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.exists_countable_clean_twoLeaf_cert' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.fuse_at_roof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.clique_at_roof_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.four_clique_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.countable_signed_diagram_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

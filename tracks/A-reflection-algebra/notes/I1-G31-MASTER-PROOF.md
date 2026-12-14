@@ -240,7 +240,12 @@ certifies its completeness nor constructs rank-preserving
 simulations of the application algebra. Totality of f therefore
 does not by this argument imply totality of F or Qi's more
 structured Laver-table-yarn functions. The full Carlson/Lineages
-ordinal calibration is likewise separate.
+ordinal calibration is likewise separate. The
+[finite-table interface](I1-G36-LAVER-F-INTERFACE.md) records
+the precise nonzero-word target for F and Dougherty–Jech's
+previously known nonvirtual finite n-huge upper bound. The
+virtual/finite-iterability hypothesis of this article has not
+been shown to give those finite separations.
 
 [GS]: https://victoriagitman.github.io/files/virtualLargeCardinalsEdited.pdf
 [Qi]: https://arxiv.org/html/2501.06733v5

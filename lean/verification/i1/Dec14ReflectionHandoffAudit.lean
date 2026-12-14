@@ -205,3 +205,8 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.translated_overlap_iterated_cutoff
 #print axioms ReflectionCertificates.countable_clean_stepOne
 #print axioms ReflectionCertificates.exists_countable_clean_twoLeaf_cert
+
+#print axioms ReflectionCertificates.RecursiveTriples.fuse_at_roof
+#print axioms ReflectionCertificates.RecursiveTriples.clique_at_roof_iff
+#print axioms ReflectionCertificates.RecursiveTriples.four_clique_iff
+#print axioms ReflectionCertificates.CleanTwoLeafZFC.countable_signed_diagram_below

@@ -181,6 +181,66 @@ theorem port_test_at_cardinal_cut {κ : Ordinal.{0}} {a b c : Pt κ}
     apply all c
     exact ((Cardinal.lt_ord.mpr ((le_max_right _ _).trans_lt (Order.lt_succ _))).trans_le large)
 
+/-- Every countable signed ternary diagram can be lowered below the successor
+of the infinite cardinality of its protected parameters. The ordinal cut
+need not be a regular cardinal; only the auxiliary successor bound is. -/
+theorem countable_signed_diagram_below {κ : Ordinal.{0}} {q b : Pt κ} {ι : Type} [Countable ι]
+    (cut : (Order.succ (max ℵ₀ q.val.card)).ord ≤ b.val) (g : ι → Pt κ) :
+    ∃ h : ι → Pt κ, (∀ i, h i < b) ∧
+      (∀ i, g i ≤ q → h i = g i) ∧
+      (∀ i j, h i < h j ↔ g i < g j) ∧
+      (∀ i j, h i = h j ↔ g i = g j) ∧
+      (∀ i j k, RecursiveTriples.T (h i) (h j) (h k) ↔
+        RecursiveTriples.T (g i) (g j) (g k)) := by
+  classical
+  let c := Order.succ (max ℵ₀ q.val.card)
+  let C := Cardinal.lift.{1} c
+  have reg : c.IsRegular := Cardinal.isRegular_succ (le_max_left _ _)
+  have baseC : q.val.card < c := (le_max_right _ _).trans_lt (Order.lt_succ _)
+  have unc : ℵ₀ < c := (le_max_left _ _).trans_lt (Order.lt_succ _)
+  have unc' : ℵ₀ < C := by
+    have h : Cardinal.lift.{1} (ℵ₀ : Cardinal.{0}) < Cardinal.lift.{1} c :=
+      Cardinal.lift_lt.mpr unc
+    rwa [Cardinal.lift_aleph0] at h
+  have loc (x : Pt κ) (xq : x < q) : #(Set.Iio x) < C := by
+    rw [segment_size,show C = Cardinal.lift.{1} c from rfl,Cardinal.lift_lt]
+    exact (Ordinal.card_le_card xq.le).trans_lt baseC
+  let B : Set (Pt κ) := (Set.Iio q ∪ {q}) ∪ Set.range g
+  have single : #({q} : Set (Pt κ)) < C := by
+    rw [Cardinal.mk_singleton]
+    exact Cardinal.one_lt_aleph0.trans unc'
+  have prev : #(Set.Iio q) < C := by
+    rw [segment_size,show C = Cardinal.lift.{1} c from rfl,Cardinal.lift_lt]
+    exact baseC
+  have smallRange : #(Set.range g) < C := (mk_le_aleph0_iff.mpr (Set.countable_range g)).trans_lt unc'
+  have seed : #B < C := (mk_union_le _ _).trans_lt (add_lt_of_lt unc'.le
+    ((mk_union_le _ _).trans_lt (add_lt_of_lt unc'.le prev single)) smallRange)
+  obtain ⟨A,bin,small,clo,-,-⟩ := exists_ternary_hull reg.lift unc' loc seed (by simp [B])
+  have smalltype : Ordinal.type (α := A) LT.lt < Ordinal.lift.{1} c.ord := by
+    rw [Cardinal.lift_ord, Cardinal.lt_ord,Ordinal.card_type]
+    exact small
+  obtain ⟨d',dc,e⟩ := Ordinal.lt_lift_iff.mp smalltype
+  let d : Pt κ := ⟨d',(dc.trans_le cut).trans b.prop⟩
+  have etype : Ordinal.type (α := A) LT.lt = Ordinal.type (α := Set.Iio d) LT.lt :=
+    e.symm.trans (segment_type d).symm
+  let φ : A ≃o Set.Iio d := OrderIso.ofRelIsoLT (Ordinal.type_eq.mp etype).some
+  let u (i : ι) : A := ⟨g i,bin (Or.inr (Set.mem_range_self i))⟩
+  refine ⟨fun i => (φ (u i)).val,fun i => (φ (u i)).prop.trans (dc.trans_le cut),?_ ,?_ ,?_ ,?_⟩
+  · intro i hi
+    apply collapse_fixed φ (u i).prop
+    exact fun x hx => bin (Or.inl (Or.inl (hx.trans_le hi)))
+  · intro i j
+    exact φ.lt_iff_lt
+  · intro i j
+    constructor
+    · intro h
+      exact congrArg Subtype.val (φ.injective (Subtype.ext h))
+    · intro h
+      exact congrArg (fun z : A => (φ z).val) (Subtype.ext h)
+  · intro i j k
+    exact (initial_agrees d _ _ _).trans
+      ((orderIso_agrees φ (u i) (u j) (u k)).trans (induced_canonical clo _ _ _).symm)
+
 private noncomputable def β (n : ℕ) : Ordinal.{0} := (ℵ_ ((n : Ordinal)+1)).ord
 private noncomputable def κ : Ordinal.{0} := ⨆ n, β n
 
@@ -249,3 +309,5 @@ end LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.long_pairs_at_regular
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.canonical_supply
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.exists_zfc_clean_twoLeaf_cert
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.countable_signed_diagram_below
