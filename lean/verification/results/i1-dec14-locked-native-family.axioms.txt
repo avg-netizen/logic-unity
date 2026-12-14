@@ -1,0 +1,25 @@
+== ReflectionLockedBlockSum ==
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.orderedSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionLockedWindow ==
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.localSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionLockedFamily ==
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.familyFact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.ranked_of_packable_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Locked.ranked_of_native_separated_locked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ReflectionActiveHeadObstruction ==
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.earlier_same_head_moves_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.least_head_roof_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
