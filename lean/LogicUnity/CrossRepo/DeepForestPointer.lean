@@ -51,18 +51,20 @@ private theorem le_tower (x : O) : x ≤ ω^ω^x :=
   (right_le_opow _ one_lt_omega0).trans
     ((isNormal_opow one_lt_omega0).monotone (right_le_opow _ one_lt_omega0))
 
-/-- The supremum of the iterates of an operator that dominates `OM` is an epsilon number
-fixed by every depth below itself. -/
-theorem closed_of_dominates {g : O → O} (hg : ∀ x,OM x ≤ g x) :
-    (ω:O)^(⨆ n : ℕ,g^[n] 0) = ⨆ n : ℕ,g^[n] 0 ∧
-      ∀ δ<⨆ n : ℕ,g^[n] 0,D δ (scale 0) (⨆ n : ℕ,g^[n] 0) = ⨆ n : ℕ,g^[n] 0 := by
+/-- An epsilon number fixed by every depth below itself. `longMinimum 1` is the least. -/
+def Closed (z : O) : Prop := (ω:O)^z = z ∧ ∀ δ<z,D δ (scale 0) z = z
+
+/-- The supremum of the iterates, from any start, of an operator that dominates `OM` is
+closed. -/
+theorem closed_from (x : O) {g : O → O} (hg : ∀ y,OM y ≤ g y) :
+    Closed (⨆ n : ℕ,g^[n] x) := by
   have c := calibrates 0
-  have step (n : ℕ) : g^[n] 0<g^[n+1] 0 := by
+  have step (n : ℕ) : g^[n] x<g^[n+1] x := by
     rw [Function.iterate_succ_apply']
     exact (lt_OM _).trans_le (hg _)
-  have mono : Monotone (fun n : ℕ => g^[n] 0) := (strictMono_nat_of_lt_succ step).monotone
-  have le (n : ℕ) : g^[n] 0 ≤ ⨆ k : ℕ,g^[k] 0 := Ordinal.le_iSup (fun k : ℕ => g^[k] 0) n
-  have fixed : ∀ δ<⨆ n : ℕ,g^[n] 0,D δ (scale 0) (⨆ n : ℕ,g^[n] 0) = ⨆ n : ℕ,g^[n] 0 := by
+  have mono : Monotone (fun n : ℕ => g^[n] x) := (strictMono_nat_of_lt_succ step).monotone
+  have le (n : ℕ) : g^[n] x ≤ ⨆ k : ℕ,g^[k] x := Ordinal.le_iSup (fun k : ℕ => g^[k] x) n
+  have fixed : ∀ δ<⨆ n : ℕ,g^[n] x,D δ (scale 0) (⨆ n : ℕ,g^[n] x) = ⨆ n : ℕ,g^[n] x := by
     intro δ hδ
     obtain ⟨n,hn⟩ := (Ordinal.lt_iSup_iff).mp hδ
     have nf := ((good_depth δ).cal c).normal
@@ -71,15 +73,55 @@ theorem closed_of_dominates {g : O → O} (hg : ∀ x,OM x ≤ g x) :
     apply Ordinal.iSup_le
     intro m
     let k := max m n
-    have dk : δ<ω^ω^(g^[k] 0) := hn.trans_le ((mono (le_max_right m n)).trans (le_tower _))
-    have fx := (OM_least (g^[k] 0)).1.2 δ dk
-    have up : g^[m] 0 ≤ OM (g^[k] 0) := (mono (le_max_left m n)).trans (lt_OM _).le
-    have next : OM (g^[k] 0) ≤ g^[k+1] 0 := by
+    have dk : δ<ω^ω^(g^[k] x) := hn.trans_le ((mono (le_max_right m n)).trans (le_tower _))
+    have fx := (OM_least (g^[k] x)).1.2 δ dk
+    have up : g^[m] x ≤ OM (g^[k] x) := (mono (le_max_left m n)).trans (lt_OM _).le
+    have next : OM (g^[k] x) ≤ g^[k+1] x := by
       rw [Function.iterate_succ_apply']
       exact hg _
     exact (nf.monotone up).trans (fx.le.trans (next.trans (le (k+1))))
-  have pos : (0:O)<⨆ n : ℕ,g^[n] 0 := (zero_le.trans_lt (step 0)).trans_le (le 1)
+  have pos : (0:O)<⨆ n : ℕ,g^[n] x := (zero_le.trans_lt (step 0)).trans_le (le 1)
   exact ⟨((good_depth 0).cal c).epsilon _ (fixed 0 pos),fixed⟩
+
+/-- The supremum of the iterates of an operator that dominates `OM` is an epsilon number
+fixed by every depth below itself. -/
+theorem closed_of_dominates {g : O → O} (hg : ∀ x,OM x ≤ g x) :
+    (ω:O)^(⨆ n : ℕ,g^[n] 0) = ⨆ n : ℕ,g^[n] 0 ∧
+      ∀ δ<⨆ n : ℕ,g^[n] 0,D δ (scale 0) (⨆ n : ℕ,g^[n] 0) = ⨆ n : ℕ,g^[n] 0 :=
+  closed_from 0 hg
+
+/-- The pair's operator stays below every closed ordinal. -/
+theorem OM_lt_closed {y z : O} (hz : Closed z) (yz : y<z) : OM y<z := by
+  have c := calibrates 0
+  have uz : ω^ω^y<z := by
+    have s := ((isNormal_opow one_lt_omega0).comp (isNormal_opow one_lt_omega0)).strictMono yz
+    have e : ((fun x : O => ω^x) ∘ fun x : O => ω^x) z = z := by
+      change ω^ω^z = z
+      rw [hz.1,hz.1]
+    rw [e] at s
+    exact s
+  have nf := ((good_depth (ω^ω^y)).cal c).normal
+  have fz := hz.2 _ uz
+  have zl : IsSuccLimit z := epsilon_is_limit hz.1
+  have yD : y<D (ω^ω^y) (scale 0) z := yz.trans_eq fz.symm
+  obtain ⟨b,bz,yb⟩ := (nf.lt_iff_exists_lt zl).mp yD
+  have fixed := (range_limit (lim y) c (D (ω^ω^y) (scale 0) b)).mp ⟨b,rfl⟩
+  exact ((OM_least y).2 ⟨yb,fixed⟩).trans_lt ((nf.strictMono bz).trans_eq fz)
+
+/-- ω iterations of the pair's operator from x reach the least closed ordinal above x.
+In the notation of the grammar this is `Hier OM 1 x`. -/
+theorem closed_next (x : O) : IsLeast {z : O | x<z ∧ Closed z} (Hier OM 1 x) := by
+  rw [Hier_one]
+  refine ⟨⟨?_,closed_from x (fun _ => le_rfl)⟩,?_⟩
+  · exact (lt_OM x).trans_le (Ordinal.le_iSup (fun n : ℕ => OM^[n] x) 1)
+  · rintro z ⟨xz,hz⟩
+    apply Ordinal.iSup_le
+    intro n
+    have lt : OM^[n] x<z := by
+      induction n with
+      | zero => exact xz
+      | succ n ih => rw [Function.iterate_succ_apply']; exact OM_lt_closed hz ih
+    exact lt.le
 
 /-- A marker over a forest dominates the forest. -/
 theorem mark_dominates (l : DeepItems.Forest) (b : DeepItems.Body) (x : O) :
@@ -167,6 +209,7 @@ theorem leaf_pointer :
   exact one.trans_le grow
 
 #print axioms closed_of_dominates
+#print axioms closed_next
 #print axioms pointer_closed
 #print axioms leaf_read_rank
 #print axioms leaf_pointer

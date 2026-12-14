@@ -1,4 +1,4 @@
-# lake build LogicUnity.CrossRepo.DeepForestPointer; lake env lean verification/i1/DeepPairsAudit.lean (2026-12-13, main thread, A-R982 to A-R985)
+# lake build LogicUnity.CrossRepo.DeepForestPointer; lake env lean verification/i1/DeepPairsAudit.lean (2026-12-14, main thread, A-R982 to A-R987)
 'LogicUnity.CrossRepo.DepthLimits.supE_least_common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DepthLimits.Tx_supE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepStem.approaches_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,6 +29,8 @@
 'LogicUnity.CrossRepo.DeepPairsExact.part_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepPairsExact.long_lt_gain_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepForestPointer.closed_of_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DeepForestPointer.OM_lt_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.DeepForestPointer.closed_next' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepForestPointer.pointer_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepForestPointer.leaf_read_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.DeepForestPointer.leaf_pointer' depends on axioms: [propext, Classical.choice, Quot.sound]

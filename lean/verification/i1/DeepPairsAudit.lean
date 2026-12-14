@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.DeepSecondValue
 import LogicUnity.CrossRepo.DeepPairsExact
 import LogicUnity.CrossRepo.DeepForestPointer
 
-/-! Axiom audit for the round of A-R980 to A-R985: every theorem listed must depend only on
+/-! Axiom audit for the round of A-R980 to A-R987: every theorem listed must depend only on
 `propext`, `Classical.choice`, `Quot.sound`. -/
 open LogicUnity.CrossRepo
 
@@ -37,6 +37,8 @@ open LogicUnity.CrossRepo
 #print axioms DeepPairsExact.part_rank
 #print axioms DeepPairsExact.long_lt_gain_two
 #print axioms DeepForestPointer.closed_of_dominates
+#print axioms DeepForestPointer.OM_lt_closed
+#print axioms DeepForestPointer.closed_next
 #print axioms DeepForestPointer.pointer_closed
 #print axioms DeepForestPointer.leaf_read_rank
 #print axioms DeepForestPointer.leaf_pointer

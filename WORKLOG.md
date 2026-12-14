@@ -3190,3 +3190,13 @@ compared with the sources, built there (3,554 jobs, standard axioms);
 wrapper `Proofs/Dec12/I1Calibration.lean`, record
 `I1-CALIBRATION-UNITY.md`, status line. Lineages commit `e4071741`,
 pushed. Tooling in `lanes/main/L7-dec13port/`.
+
+## 2026-12-14 · Gemini uploads filed; next closed ordinal (A-R987)
+
+Nine uploaded Gemini files filed (G23 new; G17 full; G18 truncated;
+shorter duplicates of G15, G16, G22, G24). `DeepForestPointer`:
+`closed_next` (ω iterations of the pair's operator from x reach the
+least closed ordinal above x), `OM_lt_closed`, `closed_from`. G23's
+values for the one-leaf block agree with the grammar's formula; its
+Veblen-over-F_0 identifications and its conjecture on gain 2 are not
+checked.
