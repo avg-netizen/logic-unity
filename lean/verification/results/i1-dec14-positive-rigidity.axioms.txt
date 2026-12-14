@@ -1,0 +1,4 @@
+Lean 4.32.0-rc1; mathlib 360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.bounded_absolute' depends on axioms: [Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.Positive.upward' depends on axioms: [Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BoundedOracle.fixes_named' depends on axioms: [Quot.sound]
