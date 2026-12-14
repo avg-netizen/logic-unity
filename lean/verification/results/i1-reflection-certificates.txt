@@ -1,5 +1,5 @@
-# lake build LogicUnity.CrossRepo.ReflectionCertificatesClean; lake env lean verification/i1/ReflectionCertificatesAudit.lean (2026-12-14, main thread, A-R988)
-Build completed successfully (3606 jobs).
+# lake build LogicUnity.CrossRepo.ReflectionRankBound; lake env lean verification/i1/ReflectionCertificatesAudit.lean (2026-12-14, main thread, A-R988 and A-R989)
+Build completed successfully (3607 jobs).
 'LogicUnity.CrossRepo.ReflectionCertificates.cert_dropLast' depends on axioms: [propext, Quot.sound]
 'LogicUnity.CrossRepo.ReflectionCertificates.cert_copiedWith' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.ReflectionCertificates.cert_copied' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -37,5 +37,11 @@ Build completed successfully (3606 jobs).
  Classical.choice,
  Quot.sound]
 'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.caller_ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.cert_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.rank_lt_top' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

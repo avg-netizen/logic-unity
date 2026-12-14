@@ -3212,3 +3212,12 @@ the limit expansion and the deletion each lower the top point in the
 same system; no model change. A one-fact system on the ordinals
 certifies two small patterns. Executed check on 4,151 patterns.
 Not proved: that certificates exist (`Fresh` stays open); completion.
+
+## 2026-12-14 · Certificates bound ranks (A-R989)
+
+`ReflectionRankBound.lean`: `cert_step` (one call from a certified clean
+pattern lands on a certified pattern with smaller top) and `rank_lt_top`
+(over the ordinals the rank is below the certificate's top point).
+Three subagents launched at the user's request: a brute-force checker of
+candidate systems, completion under an image axiom (Lean), and the
+converse (ranked ⟹ certified).

@@ -1,6 +1,7 @@
 import LogicUnity.CrossRepo.ReflectionCertificatesClean
+import LogicUnity.CrossRepo.ReflectionRankBound
 
-/-! Axiom audit for the certificate theorems (A-R988). -/
+/-! Axiom audit for the certificate theorems (A-R988, A-R989). -/
 
 open LogicUnity.CrossRepo.ReflectionCertificates
 
@@ -21,3 +22,5 @@ open LogicUnity.CrossRepo.ReflectionCertificates
 #print axioms CleanRows.caller_cert
 #print axioms CleanRows.omega_ranked
 #print axioms CleanRows.caller_ranked
+#print axioms CleanRows.cert_step
+#print axioms CleanRows.rank_lt_top
