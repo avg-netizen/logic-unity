@@ -14,6 +14,7 @@ import LogicUnity.CrossRepo.ReflectionCondensation
 import LogicUnity.CrossRepo.ReflectionPortFusion
 import LogicUnity.CrossRepo.ReflectionDiagramFirstFact
 import LogicUnity.CrossRepo.ReflectionDiagramOrbit
+import LogicUnity.CrossRepo.ReflectionBaseCanonical
 
 open LogicUnity.CrossRepo
 
@@ -101,3 +102,11 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.ranked_of_finite_orbit
 #print axioms ReflectionCertificates.DiagramRecursion.general_i1_of_diagram_orbits
 #print axioms ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_finite_orbit
+
+#print axioms ReflectionCertificates.BaseLadder.clone_boundary
+#print axioms ReflectionCertificates.BaseLadder.extend
+#print axioms ReflectionCertificates.BaseLadder.ladder
+#print axioms ReflectionCertificates.BaseLadder.base_ladder
+#print axioms ReflectionCertificates.BaseLadder.all_clean_forests_of_any_cert
+#print axioms ReflectionCertificates.BaseConstruction.base_cert
+#print axioms ReflectionCertificates.BaseConstruction.canonical_base

@@ -184,3 +184,20 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.full_twoLeaf_of_finite_orbit' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseLadder.clone_boundary' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseLadder.extend' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseLadder.ladder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseLadder.base_ladder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseLadder.all_clean_forests_of_any_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseConstruction.base_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.BaseConstruction.canonical_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
