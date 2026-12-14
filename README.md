@@ -2,6 +2,16 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · The first BO child reaches the square of the small Veblen ordinal · 2026-12-13
+
+[The literal calculation and its limits](tracks/A-reflection-algebra/notes/A-R975.md)
+give S·S ≤ gain 2, where S is the small Veblen ordinal. The first positive
+expansion of p_BO already realizes every rank through S·S. This lower
+bound is strictly below L(1). Comparing gain 2 with L(1) and proving
+rank existence for every valid pattern remain open.
+The [general problem map](tracks/A-reflection-algebra/notes/A-R968.md)
+separates rank existence from this calibration.
+
 ## I-1 · Pointer words accessible; general I-1 as transient closure · 2026-12-12
 
 [Every pointer word is accessible](tracks/A-reflection-algebra/notes/A-R717.md).

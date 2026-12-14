@@ -1,0 +1,68 @@
+# A-R975, 2026-12-13. Lean commands from lean/. Only the two new build entries are shown.
+lake build LogicUnity.CrossRepo.BOTransferCeilings
+ℹ [4006/4007] Built LogicUnity.CrossRepo.ParamChildBlock (15s)
+ℹ [4007/4007] Built LogicUnity.CrossRepo.BOTransferCeilings (2.8s)
+Build completed successfully (4007 jobs).
+lake env lean verification/i1/ParamChildBlockAudit.lean
+LogicUnity.CrossRepo.ParamChildBlock.leaf_expansion (i : LogicUnity.Lanes.AstraA3.Roots)
+  (v : RawBLPWellFormed.Valid (ParamChildBlock.read i)) (m : ℕ) :
+  LogicUnity.TrackA.Raw.E (BOReactivatedBridge.p5 (body i)) m =
+    some (BOGainMultiplication.stem4 ++ RawTransientClosure.copies 5 (body i) (2 ^ m))
+LogicUnity.CrossRepo.ParamChildBlock.rank_append_normal
+  {F : LogicUnity.CrossRepo.ParamChildBlock.O✝ → LogicUnity.CrossRepo.ParamChildBlock.O✝} (nf : Order.IsNormal F)
+  (zero : F 0 ≤ BOCutSeries.gain 1) (step : LeafStep F) (t : LogicUnity.Lanes.AstraA3.Roots)
+  {σ : LogicUnity.CrossRepo.ParamChildBlock.O✝} (v : RawBLPWellFormed.Valid (ParamChildBlock.read t))
+  (h : LogicUnity.TrackA.Raw.HasRankRaw (ParamChildBlock.read t) σ) : F (LogicUnity.Lanes.AstraA3.Term.eval t).val ≤ σ
+LogicUnity.CrossRepo.ParamChildBlock.gain_two_normal
+  {F : LogicUnity.CrossRepo.ParamChildBlock.O✝ → LogicUnity.CrossRepo.ParamChildBlock.O✝} (nf : Order.IsNormal F)
+  (zero : F 0 ≤ BOCutSeries.gain 1) (step : LeafStep F) :
+  F LogicUnity.Lanes.AstraA6.smallVeblenOrdinal ≤ BOCutSeries.gain 2
+LogicUnity.CrossRepo.ParamChildBlock.gain_two_square :
+  LogicUnity.Lanes.AstraA6.smallVeblenOrdinal * LogicUnity.Lanes.AstraA6.smallVeblenOrdinal ≤ BOCutSeries.gain 2
+LogicUnity.CrossRepo.ParamChildBlock.beats_bridge :
+  BOCutSeries.gain 1 * (Ordinal.omega0 ^ Ordinal.omega0) ^ Ordinal.omega0 < BOCutSeries.gain 2
+LogicUnity.CrossRepo.ParamChildBlock.first_child_square :
+  ∃ P,
+    LogicUnity.TrackA.Raw.E LogicUnity.Lanes.AstraA.Named.bo 1 = some P ∧
+      ∀ a ≤ LogicUnity.Lanes.AstraA6.smallVeblenOrdinal * LogicUnity.Lanes.AstraA6.smallVeblenOrdinal,
+        ∃ Q, RawLiteralReach.Reaches P Q ∧ LogicUnity.TrackA.Raw.HasRankRaw Q a
+LogicUnity.CrossRepo.ParamChildBlock.multiplier_ceiling
+  {F : LogicUnity.CrossRepo.ParamChildBlock.O✝ → LogicUnity.CrossRepo.ParamChildBlock.O✝} (nf : Order.IsNormal F)
+  (zero : F 0 ≤ LogicUnity.Lanes.AstraA6.smallVeblenOrdinal) {c : LogicUnity.CrossRepo.ParamChildBlock.O✝} (one : 1 < c)
+  (small : c < LogicUnity.Lanes.AstraA6.smallVeblenOrdinal)
+  (step : ∀ a < LogicUnity.Lanes.AstraA6.smallVeblenOrdinal, F (a + 1) ≤ F a * c) :
+  F LogicUnity.Lanes.AstraA6.smallVeblenOrdinal ≤
+    LogicUnity.Lanes.AstraA6.smallVeblenOrdinal * LogicUnity.Lanes.AstraA6.smallVeblenOrdinal
+LogicUnity.CrossRepo.BOTransferCeilings.square_lt_long :
+  LogicUnity.Lanes.AstraA6.smallVeblenOrdinal * LogicUnity.Lanes.AstraA6.smallVeblenOrdinal < longMinimum 1
+LogicUnity.CrossRepo.BOTransferCeilings.common_ceiling {F : LogicUnity.Lanes.AstraA.O → LogicUnity.Lanes.AstraA.O}
+  (nf : Order.IsNormal F) (start : F 0 ≤ LogicUnity.Lanes.AstraA6.smallVeblenOrdinal) {l : LogicUnity.Lanes.AstraA.O}
+  (lim : Order.IsSuccLimit l) (step : StopsAtCommon F l) :
+  F LogicUnity.Lanes.AstraA6.smallVeblenOrdinal ≤
+    DepthHierarchy.D l (LogicUnity.Lanes.AstraA.scale 0) LogicUnity.Lanes.AstraA6.smallVeblenOrdinal
+LogicUnity.CrossRepo.BOTransferCeilings.bounded_depth_ceiling
+  {F : LogicUnity.Lanes.AstraA.O → LogicUnity.Lanes.AstraA.O} (nf : Order.IsNormal F)
+  (start : F 0 ≤ LogicUnity.Lanes.AstraA6.smallVeblenOrdinal) {b : LogicUnity.Lanes.AstraA.O}
+  (small : b < longMinimum 1) (step : StopsAtCommon F b) : F LogicUnity.Lanes.AstraA6.smallVeblenOrdinal < longMinimum 1
+LogicUnity.CrossRepo.BOTransferCeilings.must_skip {F : LogicUnity.Lanes.AstraA.O → LogicUnity.Lanes.AstraA.O}
+  (nf : Order.IsNormal F) (start : F 0 ≤ LogicUnity.Lanes.AstraA6.smallVeblenOrdinal)
+  (target : longMinimum 1 ≤ F LogicUnity.Lanes.AstraA6.smallVeblenOrdinal) {b : LogicUnity.Lanes.AstraA.O}
+  (small : b < longMinimum 1) :
+  ∃ a < LogicUnity.Lanes.AstraA6.smallVeblenOrdinal,
+    ∃ z, F a < z ∧ (∀ d < b, DepthHierarchy.D d (LogicUnity.Lanes.AstraA.scale 0) z = z) ∧ z < F (a + 1)
+Checked LogicUnity.CrossRepo.ParamChildBlock (150 declarations, 127 theorems)
+Checked LogicUnity.CrossRepo.BOTransferCeilings (6 declarations, 5 theorems)
+
+# Bounded checks from the repo root
+python3 tracks/A-reflection-algebra/code/i1_header_replay.py
+compact 2 matches the recoloured child block after six M calls
+header m donor_rows child_rows M_calls normal_rows limit_indices
+8 0 3 7 4 8 [4, 8]
+8 1 3 10 8 15 [4, 11, 15]
+8 2 3 16 16 38 [4, 17, 27, 34, 38]
+8 3 3 28 32 120 [4, 29, 51, 70, 86, 99, 109, 116, 120]
+10 1 5 14 2 19 [4, 14, 19]
+10 2 5 24 4 54 [4, 24, 39, 49, 54]
+13 1 8 20 4 28 [4, 20, 28]
+P10 inner header opens pointer 15
+compact 3 reaches a 20-row limit after ten M calls

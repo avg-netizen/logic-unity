@@ -3042,3 +3042,17 @@ expansions re-create the outer pair. So the literal side is the
 calculus only has finite body depths, and `longMinimum 1` needs every
 depth below itself; whether the header step supplies them is not known.
 G12 (blueprint for the contexts instance) agreed with what was built.
+
+## 2026-12-13 · Option 1, round 6 · The first BO child reaches S² (A-R975)
+
+Integrated Gemini Web G14 and the verified part of G13.
+`ParamChildBlock` transports the existing AstraA3 suffix and proves
+the leaf expansion repeats the whole accumulated body. A normal
+transfer gives S·S ≤ gain 2 for S the small Veblen ordinal. All ranks
+through S·S occur below E(p_BO,1). Every constant multiplier strictly
+between 1 and S gives the same endpoint in this iteration.
+`BOTransferCeilings` proves S·S < L(1) and a necessary test for reaching
+L(1) by this route. A step must skip a common fixed point for each
+bounded initial segment of depths. No transfinite depth follows from
+the finite traces alone. See [A-R975](tracks/A-reflection-algebra/notes/A-R975.md)
+for the scope, proofs and next test.
