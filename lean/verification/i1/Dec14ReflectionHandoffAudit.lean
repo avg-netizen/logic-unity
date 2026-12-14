@@ -19,6 +19,7 @@ import LogicUnity.CrossRepo.ReflectionBaseDiagramExtraction
 import LogicUnity.CrossRepo.ReflectionPortTrace
 import LogicUnity.CrossRepo.ReflectionDiagramWideRoot
 import LogicUnity.CrossRepo.ReflectionDiagramWindowCall
+import LogicUnity.CrossRepo.ReflectionDiagramBranchedSpine
 
 open LogicUnity.CrossRepo
 
@@ -135,3 +136,11 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.windowCaller_moves
 #print axioms ReflectionCertificates.DiagramRecursion.windowCaller_cert
 #print axioms ReflectionCertificates.DiagramRecursion.windowCompleted_cert
+#print axioms ReflectionCertificates.DiagramRecursion.movingSpine_copied
+#print axioms ReflectionCertificates.DiagramRecursion.spine_chain
+#print axioms ReflectionCertificates.DiagramRecursion.movingSpine_move
+#print axioms ReflectionCertificates.DiagramRecursion.movingSpine_valid
+#print axioms ReflectionCertificates.DiagramRecursion.movingSpine_wideRow
+#print axioms ReflectionCertificates.DiagramRecursion.movingSpine_certified
+#print axioms ReflectionCertificates.DiagramRecursion.movingSpine_seed_of_branches
+#print axioms ReflectionCertificates.DiagramRecursion.movingSpine_wide_images_of_branches

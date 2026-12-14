@@ -522,7 +522,7 @@ theorem fact_of_three_windows {X : ℕ → Ω} {N : ℕ}
     · exact (remask_val ..).trans H.cap
 
 
-private theorem firstBase_of_windows {X : ℕ → Ω} {N : ℕ}
+theorem firstBase_of_windows {X : ℕ → Ω} {N : ℕ}
     (inc : StrictMono X) (W : ∀ i ≤ N, Strip X i 1 (i+2) true) :
     Fact [X 0,X 1,X 2] 1 := by
   let G := clipWindow inc (W 0 (Nat.zero_le N)) (r := 1) (by decide) (by decide)
@@ -555,7 +555,7 @@ private theorem firstBase_of_windows {X : ℕ → Ω} {N : ℕ}
         rw [xx,G.cap,ey]
     · exact (remask_val ..).trans G.cap
 
-private theorem secondBase_of_windows {X : ℕ → Ω} {N : ℕ}
+theorem secondBase_of_windows {X : ℕ → Ω} {N : ℕ}
     (inc : StrictMono X) (W : ∀ i ≤ N, Strip X i 1 (i+2) true) (N3 : 3 ≤ N) :
     Fact [X 0,X 1,X 2,X 3] 1 :=
   fact_of_three_windows inc W (xs := [0,1,2,3]) (a := 0) (p := 1) (q := 2) (r := 3)

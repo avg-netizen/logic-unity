@@ -91,3 +91,21 @@ by certified M, the entire completed tape. This proves
 conditionally unbounded widths **on literal call paths**
 from these short-window seeds, not certification of arbitrary
 wide inputs or general I-1.
+
+## Parametric Lean verification
+
+ReflectionDiagramParametricCall now checks the full copy, the
+old prefix's trivial completion, the only newly suitable position,
+the exact reverse predecessor chain, and the single M call.
+For every k≥4 its completion block ends at index 2k−1 (one-based)
+with the consecutive row [0,…,2k]/k. This statement is no longer a
+finite sweep.
+
+ReflectionDiagramBranchedSpine checks the chart proof too.
+Its branch maps explicitly have a cap strictly beyond the last of
+the three source pins. The checked pullback transports a **whole**
+higher-step fact through those maps while keeping the main-chart
+prefix fixed. It certifies the starter for every branch length
+and then the entire result, with strictly smaller top.
+Only the set-theoretic supply of the main and branch charts
+(by the finite nested CC₃ hulls above) remains on paper.
