@@ -3148,3 +3148,12 @@ above v_n fixed by every depth below the rank reached; the depth kicks
 hold. Hence `long_le_gain_two`, `long_lt_gain_three`, `long_literal`
 (a literal descendant of E(p_BO,1) of rank exactly `longMinimum 1`).
 Unconditional; audit `verification/i1/DeepPairsAudit.lean`.
+
+## 2026-12-13 · Option 1, round 14: an explicit pattern of rank L(1); strictness (A-R983)
+
+`CrossRepo/DeepPairsExact.lean`: the ranks of the tapes of n pairs are
+all below `longMinimum 1`, so the exposed pointer `part 1 5`
+(`compact 1` followed by (0,1,2,5,8,9)/3) has rank exactly
+`longMinimum 1` (`part_rank`). With that rank as the first leaf step and
+A-R975's multiplier afterwards, `long_lt_gain_two : longMinimum 1 < gain 2`.
+Standard axioms; audit extended (29 theorems).

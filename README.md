@@ -7,7 +7,9 @@ Private. Opened 2026-12-09.
 [The pair rule, the tapes of n pairs and the comparison](tracks/A-reflection-algebra/notes/A-R982.md)
 prove L(1) ≤ gain 2 and L(1) < gain 3, where L(1) = `longMinimum 1` is the
 least x reaching x^x in row one. A literal descendant of E(p_BO, 1) has rank
-exactly L(1). The route: an exact rank theorem for copy heads carrying nodes
+exactly L(1). [A-R983](tracks/A-reflection-algebra/notes/A-R983.md) makes the
+pattern explicit (`compact 1` followed by (0,1,2,5,8,9)/3 has rank exactly
+L(1)) and the inequality strict: L(1) < gain 2. The route: an exact rank theorem for copy heads carrying nodes
 ([A-R980](tracks/A-reflection-algebra/notes/A-R980.md)), its calibration
 against the depth hierarchy ([A-R979](tracks/A-reflection-algebra/notes/A-R979.md),
 [A-R981](tracks/A-reflection-algebra/notes/A-R981.md): the tape of two pairs

@@ -1,7 +1,8 @@
 import LogicUnity.CrossRepo.DeepPairs
 import LogicUnity.CrossRepo.DeepSecondValue
+import LogicUnity.CrossRepo.DeepPairsExact
 
-/-! Axiom audit for the round of A-R980 to A-R982: every theorem listed must depend only on
+/-! Axiom audit for the round of A-R980 to A-R983: every theorem listed must depend only on
 `propext`, `Classical.choice`, `Quot.sound`. -/
 open LogicUnity.CrossRepo
 
@@ -30,6 +31,13 @@ open LogicUnity.CrossRepo
 #print axioms DeepPairs.long_le_gain_two
 #print axioms DeepPairs.long_literal
 #print axioms DeepPairs.long_lt_gain_three
+#print axioms DeepPairsExact.v_lt_long
+#print axioms DeepPairsExact.pointer_exact
+#print axioms DeepPairsExact.part_rank
+#print axioms DeepPairsExact.long_lt_gain_two
+#check @DeepPairsExact.part_rank
+#check @DeepPairsExact.long_lt_gain_two
+#eval BOGainMultiplication.part 1 5
 #check @DeepPairs.long_le_gain_two
 #check @DeepPairs.long_literal
 #check @DeepPairs.long_lt_gain_three
