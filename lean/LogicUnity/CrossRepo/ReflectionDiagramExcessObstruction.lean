@@ -70,9 +70,12 @@ private theorem outputCast_val {s t v : Ordinal.{0}} (f : Map Fact s t true) (h 
 
 /-- One extra readable point past the first image realizes the
 canonical six-entry high excess. -/
-theorem excess_six_of_spare {a e d c : Ordinal.{0}} (H : SpareOverlap a e d c) :
-    ∃ z, Fact [a,a+1,e,e+1,z,z+1] 2 := by
-  obtain ⟨ae,ed,f,fix,hit,_⟩ := H
+theorem excess_six_exact {a e d c : Ordinal.{0}} (ae : a < e) (ed : e < d)
+    (f : Map Fact d c true) (fix : ∀ x : Point d, x.val < a → (f.fn x).val = x.val)
+    (hit : (f.fn ⟨a,ae.le.trans ed.le⟩).val = e) :
+    let z := (f.fn ⟨e,ed.le⟩).val
+    Fact [a,a+1,e,e+1,z,z+1] 2 := by
+  dsimp only
   have ad : a ≤ d := ae.le.trans ed.le
   have room := critical_image_gap f ad (hit.symm ▸ ae) fix
   have one : (1 : Ordinal) < ω ^ (ω : Ordinal) :=
@@ -99,7 +102,6 @@ theorem excess_six_of_spare {a e d c : Ordinal.{0}} (H : SpareOverlap a e d c) :
       (ae'.trans (lt_add_one e)).trans (ez.trans (lt_add_one z)),
       (lt_add_one e).trans ez,(lt_add_one e).trans (ez.trans (lt_add_one z)),
       ez.trans (lt_add_one z)]
-  refine ⟨z,?_⟩
   change Fact points 2
   apply (fact_iff_candidate (show points.getLast? = some (z+1) from rfl)).mpr
   change candidate Fact (z+1) points 2 true
@@ -129,6 +131,12 @@ theorem excess_six_of_spare {a e d c : Ordinal.{0}} (H : SpareOverlap a e d c) :
       have ey : z+1 = y := Option.some.inj hy
       exact (congrArg (fun p => (f.fn p).val) ex).trans (top.trans ey)
   · exact (values _).trans top
+
+/-- Existential form of the six-entry core, forgetting the image of e. -/
+theorem excess_six_of_spare {a e d c : Ordinal.{0}} (H : SpareOverlap a e d c) :
+    ∃ z, Fact [a,a+1,e,e+1,z,z+1] 2 := by
+  obtain ⟨ae,ed,f,fix,hit,_⟩ := H
+  exact ⟨_,excess_six_exact ae ed f fix hit⟩
 
 /-- Every even high excess has this same six-point core. -/
 theorem high_excess_six_core {xs : List Ordinal.{0}} {l : ℕ} (fact : Fact xs l)

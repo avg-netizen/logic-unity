@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.ReflectionDiagramUnmaskedOverlap
 import LogicUnity.CrossRepo.ReflectionDiagramExcessObstruction
 import LogicUnity.CrossRepo.ReflectionTernaryStableCuts
 import LogicUnity.CrossRepo.ReflectionTernaryFirstSource
@@ -258,3 +259,10 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.cleanExcessProbe_clean
 #print axioms ReflectionCertificates.DiagramRecursion.cleanExcessProbe_rank
 #print axioms ReflectionCertificates.DiagramRecursion.cleanExcessProbe_cert_iff_spare
+
+#print axioms ReflectionCertificates.DiagramRecursion.excess_six_exact
+#print axioms ReflectionCertificates.DiagramRecursion.pullback_unmasked_row
+#print axioms ReflectionCertificates.DiagramRecursion.spare_suitable_at_all_anchors
+#print axioms ReflectionCertificates.DiagramRecursion.no_extension_of_first_suitable
+#print axioms ReflectionCertificates.DiagramRecursion.longer_spare_at_earlier_successors
+#print axioms ReflectionCertificates.DiagramRecursion.no_spare_at_first_suitable
