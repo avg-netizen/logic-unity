@@ -257,3 +257,43 @@ H the two base rows, B the k+1 zero triangles followed by one
 native successor and one zero triangle, and k+1 appended
 pointers to owner 3. Here r=1 and rank(H)=0. The tests verify
 the unary widths and ranks for k from 0 through 9.
+
+## 7. Sharpness against arbitrary future terminal tests
+
+For a positive extra head, sharing the previous row's read is
+not just a convenient sufficient rule. If it is unshared, some
+valid extension exposes it as the sole cause of a missing pin
+in its two physical donor rows (the native donor and that
+extra). Thus no invariant based only on the two current rows
+can declare every positive unshared read harmless against all
+future raw terminals.
+
+Let the nearest preceding native owner be i, and let the extra
+head be the image of h, with 0 < h < i. Assume the native row
+at i does not read h. Let A be the increasing list consisting
+of 0 and all the distinct body addresses of that native row,
+so h is not in A. Put l = |A| + 2. In a later slot n, choose the
+terminal of step l with entries
+
+~~~text
+A ++ [i,i+1] ++ [n+2−l, ..., n+1].
+~~~
+
+Choose n large enough that the final list starts after i+1;
+insert neutral zero triangles in intermediate added slots.
+The terminal has length 2l, lower cut i, upper cut i+1,
+first pin 0, and correct owner/next. It is not a native
+canonical limit: when l=3 its prefix starts with 0,i,i+1
+with i≥3, and for larger l the width is not six.
+The native donor's old reads all occur in A, so its copy
+succeeds. In the spaced interval between f(i) and f(i+1),
+the extra read f(h) is below the lower cut and above zero,
+but is not among the mapped pins. Thus the tracked copy
+fails. If the original tapes were complete, these added rows
+remain complete, since the new terminal is even.
+
+The executable audit instantiates this construction over
+finite valid donor bodies with one extra. The argument is
+uniform in the donor's width and the size of the old chart.
+It asserts an admissible **extension**, not that every such
+terminal is reachable from the original seed.

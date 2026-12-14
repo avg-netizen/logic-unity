@@ -200,7 +200,42 @@ def test_exact_doubling():
     print("Guarded k-spacer family, k=0..9, exact rank:", checked)
 
 
+def test_universal_local_blocker():
+    cases = 0
+    max_width = 0
+    for i in range(3,9):
+        for w in range(3,min(i+2,8)+1):
+            ell = (w-1)//2 if w%2 else (1 if w==4 else w//2)
+            for body in combinations(range(i),w-2):
+                left = body+(i,i+1),ell
+                for h in range(1,i):
+                    if h in body:
+                        continue
+                    A = tuple(sorted({0,*body}))
+                    step = len(A)+2
+                    n = i+step+1
+                    r = A+(i,i+1)+tuple(range(n+2-step,n+2)),step
+                    P = BASE+tuple(root(j) for j in range(3,i))+(left,)+tuple(
+                        root(j) for j in range(i+1,n))+(r,)
+                    f = tuple(j+(j>=i+1) for j in range(len(P)+2))
+                    Q0 = inflate(P,f)
+                    Q = Q0[:i]+(((h,i+1,i+2),1),)+Q0[i+1:]
+                    assert check_matched(P,Q,f)=={i+1:h}
+                    assert classify(P)=="M" and classify(Q)=="del"
+                    t,l = Q[-1]
+                    a,b = t[-l-2],t[-l-1]
+                    assert (a,b)==(i,i+2)
+                    assert [(j,x) for j in range(a,b) for x in Q[j-1][0]
+                            if ap_entry(t,l,x) is None] == [(i+1,h)]
+                    cases+=1
+                    max_width=max(max_width,len(r[0]))
+    assert cases > 0
+    print("Unshared positive head exposed by an even M:",cases,
+          "terminals; largest terminal width",max_width)
+
+
 if __name__ == "__main__":
     test()
     test_left_read_rank_reflection()
     test_exact_doubling()
+    test_universal_local_blocker()
