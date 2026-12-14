@@ -3029,3 +3029,16 @@ ordinal exponents are an instance of `Contexts R`. Hence
 `longMinimum 1` is the least epsilon number a with
 `D δ (scale 0) a = a` for all δ < a. `Contexts.ext` and `Contexts.init`
 were restated. Literal side untouched; L(1) < gain 2 open.
+
+## 2026-12-13 · Option 1, round 5: start of the literal side (A-R974); Gemini G12 filed
+
+Computed (`code/i1_inner_block_compare.py`): up to M calls, the tree
+below M^7(`compact 2`) has the cases of the level-one child block that
+`AstraA3` ranks (17,724 agreeing steps in 400 random walks), with one
+kind of difference: where level one has a successor leaf
+(0,1,2,j,j+1)/2, level two has a limit, the exposed header, whose
+expansions re-create the outer pair. So the literal side is the
+`AstraA3` calculus with its leaf step replaced. Doubt recorded: that
+calculus only has finite body depths, and `longMinimum 1` needs every
+depth below itself; whether the header step supplies them is not known.
+G12 (blueprint for the contexts instance) agreed with what was built.
