@@ -3181,3 +3181,12 @@ confirmed. G16/G24 (classical names) parked unchecked: their collapsing
 function is not pinned. G15: the supplier structure `Primitive` has no
 instance at the alephs; the supplier theorems stay conditional on
 unconstructed premises.
+
+## 2026-12-13/14 · Port to logic-lineages (A-R984)
+
+331 modules as a declaration subset in `lean/Proofs/Dec12/I1/` there
+(218 new, 11 extended, 102 unchanged), generated at `ceeb726`, text-
+compared with the sources, built there (3,554 jobs, standard axioms);
+wrapper `Proofs/Dec12/I1Calibration.lean`, record
+`I1-CALIBRATION-UNITY.md`, status line. Lineages commit `e4071741`,
+pushed. Tooling in `lanes/main/L7-dec13port/`.
