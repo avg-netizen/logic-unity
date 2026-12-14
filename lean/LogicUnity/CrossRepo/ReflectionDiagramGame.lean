@@ -232,6 +232,64 @@ theorem Cut.outcome {G : Arena S Q R} (C : Cut G)
   · intro h
     exact (C.obstruction (losing_obstruction G) traps).losing s h
 
+/-- A cut may also change the names of its retained positions,
+queries, and answers (for example by an ordinal collapse). -/
+structure Reindex (G : Arena S Q R) {S' Q' R' : Type u} (H : Arena S' Q' R') where
+  state : S' → S
+  query : Q' → Q
+  answer : R' → R
+  legal : ∀ s, H.legal s ↔ G.legal (state s)
+  commute : ∀ s q r, state (H.move s q r) = G.move (state s) (query q) (answer r)
+
+theorem Reindex.outcome {G : Arena S Q R} {S' Q' R' : Type u} {H : Arena S' Q' R'}
+    (C : Reindex G H)
+    (follow : ∀ s, ¬ Losing G (C.state s) → ∀ q, ∃ r,
+      ¬ Losing G (G.move (C.state s) (C.query q) (C.answer r)))
+    (traps : ∀ s, C.state s ∈ (losing_obstruction G).marked → H.legal s →
+      ∃ q, ∀ r, H.legal (H.move s q r) →
+        G.move (C.state s) (C.query q) (C.answer r) ∈ (losing_obstruction G).marked ∧
+        (losing_obstruction G).below (G.move (C.state s) (C.query q) (C.answer r)) (C.state s))
+    (s : S') : Losing H s ↔ Losing G (C.state s) := by
+  constructor
+  · intro lose
+    by_contra live
+    have support : Supports H {s | ¬ Losing G (C.state s)} := by
+      intro v hv
+      refine ⟨(C.legal v).2 ((not_losing_support G (C.state v) (show ¬ Losing G (C.state v) from hv)).1),?_⟩
+      intro q
+      obtain ⟨r,hr⟩ := follow v hv q
+      exact ⟨r,by change ¬ Losing G (C.state (H.move v q r)); rwa [C.commute]⟩
+    exact support.not_losing (s := s) live lose
+  · intro lose
+    let O := losing_obstruction G
+    let O' : Obstruction H := {
+      marked := {s | C.state s ∈ O.marked}
+      below := fun v w => O.below (C.state v) (C.state w)
+      wf := InvImage.wf _ O.wf
+      trap := by
+        intro v hv hvL
+        obtain ⟨q,hq⟩ := traps v hv hvL
+        refine ⟨q,fun r hr => ?_⟩
+        change C.state (H.move v q r) ∈ O.marked ∧ O.below (C.state (H.move v q r)) (C.state v)
+        rw [C.commute]
+        exact hq r hr }
+    exact O'.losing s lose
+
+theorem Reindex.outcome_of_surjective {G : Arena S Q R} {S' Q' R' : Type u}
+    {H : Arena S' Q' R'} (C : Reindex G H)
+    (queries : Function.Surjective C.query) (answers : Function.Surjective C.answer) (s : S') :
+    Losing H s ↔ Losing G (C.state s) := by
+  apply C.outcome
+  · intro v hv q
+    obtain ⟨r,hr⟩ := (not_losing_support G (C.state v) hv).2 (C.query q)
+    obtain ⟨r',rfl⟩ := answers r
+    exact ⟨r',hr⟩
+  · intro v hv legal
+    obtain ⟨q,hq⟩ := (losing_obstruction G).trap (C.state v) hv ((C.legal _).1 legal)
+    obtain ⟨q',rfl⟩ := queries q
+    refine ⟨q',fun r hr => hq (C.answer r) ?_⟩
+    exact (C.commute v q' r) ▸ (C.legal _).1 hr
+
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramGame.Cut.outcome

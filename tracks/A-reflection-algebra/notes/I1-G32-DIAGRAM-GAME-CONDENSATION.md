@@ -198,3 +198,7 @@ image. Thus the overlap cannot follow from the club or Skolem-hull
 argument for arbitrary expansions alone. The specific ordinal
 diagram expansion would have to supply more, or one must choose
 different elementary suborders with a controlled common tail.
+
+The exact game closure, canonical recursion, and existence of a
+countable closed hull are now Lean-checked in
+[Exact virtual hulls](I1-G34-EXACT-VIRTUAL-HULLS.md).

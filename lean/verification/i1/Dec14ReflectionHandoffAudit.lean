@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.ReflectionDiagramVirtualHullExists
 import LogicUnity.CrossRepo.ReflectionInterpolation
 import LogicUnity.CrossRepo.ReflectionForestHeight
 import LogicUnity.CrossRepo.ReflectionForestOrbit
@@ -210,3 +211,16 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.RecursiveTriples.clique_at_roof_iff
 #print axioms ReflectionCertificates.RecursiveTriples.four_clique_iff
 #print axioms ReflectionCertificates.CleanTwoLeafZFC.countable_signed_diagram_below
+
+#print axioms ReflectionCertificates.DiagramGame.Reindex.outcome
+#print axioms ReflectionCertificates.DiagramElementaryGame.not_losing_iff_map
+#print axioms ReflectionCertificates.DiagramElementaryGame.legal_lift_iff
+#print axioms ReflectionCertificates.DiagramVirtual.test_iff_witness
+#print axioms ReflectionCertificates.DiagramVirtual.fact_eq
+#print axioms ReflectionCertificates.DiagramVirtual.virtual_fact_iff_candidate
+#print axioms ReflectionCertificates.DiagramVirtual.unique
+#print axioms ReflectionCertificates.DiagramVirtual.test_cut_iff
+#print axioms ReflectionCertificates.DiagramVirtual.induced_ordinary
+#print axioms ReflectionCertificates.DiagramVirtual.exists_closed_hull
+#print axioms ReflectionCertificates.DiagramVirtual.exists_countable_exact
+#print axioms ReflectionSmallHull.exists_typed_hull
