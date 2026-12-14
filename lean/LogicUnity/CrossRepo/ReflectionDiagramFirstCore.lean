@@ -6,7 +6,7 @@ for one width. Every active row here is terminal-only excess.
 All intermediate pins are passive at this first roof. -/
 namespace LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 
-open FirstOrder FirstOrder.Language DiagramLanguage ReflectionCompletion.ShapedFacts
+open FirstOrder FirstOrder.Language DiagramLanguage ReflectionCompletion.ShapedFacts Ordinal ForestHeight
 variable {Ω : Type*} [LinearOrder Ω] [WellFoundedLT Ω]
 
 /-- The one pure-order fact left after the first-cap rows are
@@ -115,8 +115,72 @@ theorem critical_two_gaps {d e c u : Ordinal.{0}} {high : Bool}
   exact (add_le_add_left left (Ordinal.omega0^(Ordinal.omega0 : Ordinal))).trans
     (critical_image_gap f ue move fixed)
 
+/-- Any row with more than one active source has an interior first image.
+This includes the low-view step-one case, not merely the high-view
+suitable case. Its head and first image each have the larger gap. -/
+theorem nonterminal_first_slots {a c : Ordinal.{0}} {xs : List Ordinal.{0}} {l : ℕ}
+    (fact : Fact xs l) (head : xs.head? = some a) (last : xs.getLast? = some c)
+    (wide : l+1 < xs.length) :
+    ∃ b : Ordinal.{0}, xs[l]? = some b ∧ 0<a ∧ a<b ∧ b<c ∧
+      Gap a (ω ^ ((ω : Ordinal)+ω)) ∧ Gap b (ω ^ ((ω : Ordinal)+ω)) := by
+  obtain ⟨⟨inc,pos,fit⟩,_,a',e,head',source,_,f,pins⟩ :=
+    (fact_iff_candidate last).1 fact
+  have ea : a'=a := Option.some.inj (head'.symm.trans head)
+  subst a'
+  have zero : xs[0]? = some a := by rwa [←List.head?_eq_getElem?]
+  have xa : xs[0]=a := (List.getElem?_eq_some_iff.mp zero).2
+  let k := xs.length-1-l
+  have kpos : 0<k := by dsimp [k]; omega
+  have kfit : k<xs.length := by dsimp [k]; omega
+  have xk : xs[k]=e := (List.getElem?_eq_some_iff.mp source).2
+  have ae : a<e := by
+    rw [← xa,← xk]
+    exact List.pairwise_iff_getElem.mp inc 0 k (by omega) kfit kpos
+  have ab : a<xs[l] := by
+    rw [← xa]
+    exact List.pairwise_iff_getElem.mp inc 0 l (by omega) fit pos
+  have bc : xs[l]<c := by
+    have atLast : xs[xs.length-1]'(by omega)=c := (List.getElem?_eq_some_iff.mp (by
+      simpa only [List.getLast?_eq_getElem?] using last)).2
+    rw [← atLast]
+    exact List.pairwise_iff_getElem.mp inc l (xs.length-1) fit (by omega) (by omega)
+  change Map Fact e c (l != 1) at f
+  let y : Point c := ⟨xs[l],bc.le⟩
+  have pin : (f.fn ⟨a,ae.le⟩).val=xs[l] :=
+    pins.row 0 ⟨a,ae.le⟩ y zero (by simp only [y,Nat.zero_add,List.getElem?_eq_getElem fit])
+  have gaps := interior_strong_gaps f ae.le (pin.symm ▸ ab) ae (pin.symm ▸ bc) pins.fixed
+  exact ⟨xs[l],List.getElem?_eq_getElem fit,positive_first_move f ae.le (pin.symm ▸ ab),
+    ab,bc,gaps.1,pin ▸ gaps.2⟩
+
+/-- A certified nonterminal row cannot end even at the two-block
+bound. The first step-one roof is strictly above this bound. -/
+theorem nonterminal_roof_bound {c : Ordinal.{0}} {xs : List Ordinal.{0}} {l : ℕ}
+    (fact : Fact xs l) (last : xs.getLast? = some c) (wide : l+1 < xs.length) :
+    (ω ^ ((ω : Ordinal)+ω)) + (ω ^ ((ω : Ordinal)+ω)) < c := by
+  have head : ∃ a, xs.head?=some a := by
+    cases xs with
+    | nil => simp at wide
+    | cons a as => exact ⟨a,rfl⟩
+  obtain ⟨a,h⟩ := head
+  obtain ⟨b,_,apos,ab,bc,ga,gb⟩ := nonterminal_first_slots fact h last wide
+  have g0 := ga 0 apos
+  rw [zero_add] at g0
+  have g1 := gb a ab
+  exact ((add_le_add_left g0 _).trans g1).trans_lt bc
+
+theorem step_one_roof_bound {c : Ordinal.{0}} {xs : List Ordinal.{0}}
+    (fact : Fact xs 1) (last : xs.getLast? = some c) :
+    (ω ^ ((ω : Ordinal)+ω)) + (ω ^ ((ω : Ordinal)+ω)) < c :=
+  nonterminal_roof_bound fact last (by
+    have w := ((fact_iff_candidate last).1 fact).2.1
+    omega)
+
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.fact_at_first_cap_iff
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.critical_two_gaps
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.nonterminal_first_slots
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.nonterminal_roof_bound
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.step_one_roof_bound

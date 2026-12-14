@@ -75,3 +75,20 @@ Finally, at cap ρ·ω the target has arbitrarily many visible
 three-entry step-two roofs, but every e<ρ·ω has only finitely many.
 The same finite counting sentences exclude each proposed map.
 This is a local ordinal obstruction, not a consistency lower bound.
+
+## A stronger checked exclusion for nonterminal rows
+
+A row with length greater than `step+1` has its critical source a
+strictly below the source cap and its first image b strictly below
+the target cap. In particular **every step-one row** has this
+property. Interior clipping works in both modes; a low view can be
+clipped to the high view at the first pin because the pin is
+strictly interior. The resulting singleton-source step-two row is
+visible in the original target, and its finite pullback produces
+singleton-source roofs at a with heads cofinal below a. Iterating
+the finite order derivatives of the definable singleton-roof
+predicate forces full left gaps of θ = ω^(ω+ω) at both a and b.
+Thus θ≤a, a+θ≤b, and b<c, giving **θ+θ<c**. This larger bound
+does not classify the intervening terminal-only waves.
+`nonterminal_first_slots`, `nonterminal_roof_bound`, and
+`step_one_roof_bound` check the statements in Lean.
