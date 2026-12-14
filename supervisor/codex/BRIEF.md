@@ -1,5 +1,7 @@
 # Codex Continuation Brief — logic-unity (`work/unity-transfer-20261211`)
 
+> **I-1 programme definition (2026-12-14, user):** Read [`I1-PROGRAMME.md`](../../I1-PROGRAMME.md) before working on anything labelled I-1. "general I-1" means Carlson's original patterns-of-embeddings programme (including isominimality, coverings, WQO, coiteration-comparison, the full hierarchy from $R_3/R_n$ and measurable/$o(\kappa)$/extender-mouse levels to `I3`, categoricity, proof-theoretic use, and Track A's functorial reflection algebra) — not just rank existence (`general_i1`) for Qi's BLPs.
+
 Authorized session: `01a2629e-d9d7-7390-a3cb-ef88a82e21c5` (`gpt-6.3-astra`, high effort, tmux session `lefttosolve`, pane `%20`, TTY `/dev/pts/15`).
 Active git worktree: **`projects/logic-unity-transfer`** (branch **`work/unity-transfer-20261211`**, currently at `0e2f171`, branched cleanly from `9095b2a`).
 

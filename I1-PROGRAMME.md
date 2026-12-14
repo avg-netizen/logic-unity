@@ -1,80 +1,76 @@
 # What "the general I-1 programme" means here
 
-Written 2026-12-14 at the user's request, so that every agent reads the
-phrase the same way. **Read this before working on anything labelled I-1.**
+Written 2026-12-14 at the user's request (revised 2026-12-14 to remove residual Qi/`Sys` narrowing), so that every agent reads the phrase the same way. **Read this before working on anything labelled I-1.**
 
-## The meaning
+## 1. The meaning
 
-When the user says **"general I-1"**, **"the full I-1"** or **"the general
-I-1 programme"**, they mean the **original** problem I-1 as Carlson states
-it, not any single statement in this repository.
+When the user says **"general I-1"**, **"the full I-1"**, or **"the general I-1 programme"**, they mean **Carlson's original programme** (together with Wilken's continuation and `CHARTER.md` Track A's unifying goal), not any single Lean predicate or candidate syntax in this repository.
 
-Carlson, *Patterns of resemblance of order 2* (APAL 2009), introduction
-(text in `projects/inverse/logic-lineages/timothy-j-carlson/text/2009-patterns-of-resemblance-of-order-2.txt`):
+Carlson, *Patterns of resemblance of order 2* (APAL 2009), introduction (`projects/inverse/logic-lineages/timothy-j-carlson/text/2009-patterns-of-resemblance-of-order-2.txt`):
 
-> This paper continues the investigation into the patterns formed by
-> embeddings between initial segments of structures on the ordinals. The
-> goals are twofold: to eventually find an ultrafinestructure for large
-> cardinal axioms based on embeddings and to derive computable well
-> orderings which can be used for proof theoretic analysis.
+> This paper continues the investigation into the patterns formed by embeddings between initial segments of structures on the ordinals. The goals are twofold: to eventually find an ultrafinestructure for large cardinal axioms based on embeddings and to derive computable well orderings which can be used for proof theoretic analysis.
 
-Register entry (`projects/inverse/logic-lineages/OPEN-PROBLEMS.md`, I-1):
-extend patterns of resemblance (finite isomorphism types of
-Σₙ-elementarity on the ordinals) to patterns coding *embeddings*, so as to
-obtain notation systems that mirror the large-cardinal hierarchy and
-complement inner model theory. The lineage register records the residual
-as: a recursive finite-pattern calculus, recognition and the core,
-iteration and comparison, and a notation system spanning the intended
-large-cardinal hierarchy. Related source texts: Carlson, *Categoricity for
-patterns of order 2* (2011); *Ranked β-calculi I* (draft 2006); Wilken
-2018, 2021 introductions.
+Lineages register (`projects/inverse/logic-lineages/OPEN-PROBLEMS.md`, `claude-thread/ROUNDS-2026-11-17/A/R10-I-1.md`): extend patterns of resemblance (finite isomorphism types of $\Sigma_n$-elementarity on the ordinals, over pure order or arithmetic base structures $R_0$) to patterns coding *embeddings that move ordinals*, so as to obtain computable notation systems and combinatorial principles mirroring **the large-cardinal hierarchy** and complementing inner model theory. The register records the residual as: a recursive finite-pattern calculus, recognition and the core, iteration and comparison, and a notation system spanning the intended large-cardinal hierarchy.
 
-## What it does NOT mean
+Primary source context:
+- Carlson, *Patterns of resemblance of order 2* (2009); *Categoricity for patterns of order 2* (2011); *Ranked $\beta$-calculi I* (2006).
+- Wilken, *Pure patterns of order 2* (2018); *Pure $\Sigma_2$-elementarity beyond the core* (2021) — highlighting **isominimal realizations**, **coverings**, **descriptive normal forms / tracking chains**, **well-quasi-orderedness (WQO)**, and **concrete mathematical incompleteness** (generalizing Kruskal's theorem).
+- `CHARTER.md` Track A — finding the **functorial / categorical "reflection algebra"** unifying patterns of resemblance, idempotent ultrafilters, Laver tables / free left-distributive algebras, and dilators/ptykes (Girard–Freund).
 
-The Lean predicate `general_i1` (`∀ P, Valid P → Ranked P`: every valid
-basic Laver pattern of Qi has a rank) and notes that say "general I-1" in
-that sense are about **one narrow component**: the well-foundedness of one
-candidate calculus. Proving it would not settle I-1. In new notes and
-commit messages call it **"rank existence"** (or "the rank-existence
-statement"), and reserve "general I-1" for the programme.
+## 2. What it does NOT mean (anti-capture rule)
 
-## The components, and where they stand
+1. **Not `general_i1`:** The Lean predicate `general_i1` (`∀ P, Valid P → Ranked P`: every valid basic Laver pattern of Qi has a rank) is **one narrow component** — well-foundedness of one candidate calculus. Proving it does not settle I-1. In new notes and commits, call it **"rank existence"** (for Qi's BLPs) and reserve **"general I-1"** for the programme.
+2. **Not exclusively Qi's BLPs or `Sys`/`ImageSys`:** Qi's basic Laver patterns and Dot's `ReflectionCertificates` (`Sys`/`ImageSys`) are **Candidate A** — one concrete formalization aimed at the rank-into-rank (`I3`) end of the hierarchy. They are **not** the definition of Carlson's core. If Candidate A encounters structural obstructions (such as having no largest reflection system or pure-order undefinability), treat that as evidence about *Candidate A* and ask whether an enriched base structure (arithmetic $R_0$), a lower moving-ordinal level (measurable / $o(\kappa)$ / extender-mouse patterns), or a different combinatorial formalism (coverings / isominimality / functorial reflection) is the right vehicle.
 
-State as of `d037840` (2026-12-14). Grades: Lean = kernel-checked here;
-paper = argument in a note, not formalized; open = no substantive result.
-Update this table when a component moves, with the commit and the note.
+## 3. The ladder of regimes
 
-| # | Component (Carlson's sense) | State | Grade |
+Carlson's programme spans a **hierarchy**, not a single leap from $R_2$ to `I3`:
+
+1. **Base structure axis ($R_0$):** pure order patterns ($\le, \le_1, \dots$) vs. arithmetic patterns ($0, +, \le$, closed substructures, additive indecomposability). In Carlson (2009, 2011), arithmetic structure is central to cores and categoricity.
+2. **Higher non-moving orders:** $R_1, R_2 \to R_3, R_n$ ($\Sigma_n$-elementarity, and Wilken's work "beyond the core").
+3. **Lower moving-ordinal large cardinals (inner-model-theoretic regime):** first measurable ($L[U]$), Mitchell order $o(\kappa)$, strong, Woodin, supercompact, extender/mouse fine-structure patterns.
+4. **Rank-into-rank regime (`I3` / `I2`):** elementary embeddings $j : V_\lambda \to V_\lambda$, Laver tables / free left-distributive algebras, Qi's BLPs (Candidate A).
+
+## 4. The components, and where they stand
+
+State as of `409c64b` / `d037840` (2026-12-14). Grades: `Lean` = kernel-checked here (standard axioms, no `sorry`/`native_decide`); `paper` = argument in a note, not formalized; `open` = no substantive result. Update this table when a component moves, citing commit and note.
+
+| # | Component (Carlson / Wilken / Charter sense) | State | Grade |
 |---|---|---|---|
-| 1 | **A structure of embedding patterns that move ordinals** | Qi's basic Laver patterns are one concrete candidate (finite configurations of rank-into-rank embeddings). Reflection systems (`CrossRepo/ReflectionCertificates*.lean`, `ReflectionCompletion.lean`: `Sys`, `ImageSys`) describe patterns as finite reflections of configurations. A nonempty full system exists in ZFC from ordinal diagrams (`notes/I1-G32-ELEMENTARY-DIAGRAM-FULL-SYS.md`). | Lean, one calculation on paper |
-| 2 | **Reconstruction of embeddings from patterns** | Arity 3 is the least arity at which finite-arity powerset maps determine the embedding; arity 2 fails at a measurable; full agreement in L[U] (logic-lineages, `notes/opus-wind-down-review-2026-11-18.md`). | hand proof, root-reviewed |
-| 3 | **Recursive calculus and core: which finite patterns occur** | Validity of Qi's patterns is a decidable syntax. Realized: every valid pattern under I3 (Qi); a pattern of length L under a virtually (L+1)-huge* cardinal (`notes/I1-G31-MASTER-PROOF.md`); in ZFC the clean two-leaf tree (`ReflectionCleanTwoLeafZFC.exists_zfc_clean_twoLeaf_cert`) and some wide-row families. No recursive description of the realized patterns, analogous to Carlson's core for R₁ and R₂, at any embedding level. | partial |
-| 4 | **Well-foundedness of the induced ordering** (rank existence, the narrow `general_i1`) | Proved without large cardinals for p_BO, native starters (and an unbounded native family with genuine high M insertions), Covered, short patterns and other families. Open in ZFC in general; follows on paper from virtual large cardinals (G31, referee note G37: pass with fixes, no outside review). Failure reduced to one deterministic bad spine (`notes/I1-FIRST-BAD-PERMANENT-FRAMES.md`). Certificates ⟹ ranks in Lean (A-R988, A-R990). | Lean in part, paper in part |
-| 5 | **Comparison: a computable order on patterns, notations for its order types** | Not built. Ranks give an order but no algorithm compares two patterns; advance completion can raise or lower a rank (`notes/I1-NORMALIZATION-RANK-DISTORTION.md`). | open |
-| 6 | **Calibration: which ordinals and which large cardinals** | Ordinals: L(1) ≤ rank-exact witness, L(1) < gain 2 (A-R983); exact gain 2 open; Qi's r(p_BO) = ψ(Ω_ω) unchecked; rank of p_init unknown. Cardinals: one-way bound, pattern length L ↦ virtual hugeness height L+1 (G31); no lower bound, no level-by-level match. | Lean (ordinals), paper (cardinals) |
-| 7 | **Categoricity: patterns occur in the same order across reasonable hierarchies** (Carlson 2011 for order 2) | Not addressed for embedding patterns. Evidence against a canonical form: no largest reflection system; no pure-order definable predicate certifies the two-leaf tree (`notes/I1-G32-PURE-ORDER-OBSTRUCTION.md`). | open, with obstructions |
-| 8 | **Iteration** (register residual) | Only the finite critical orbits used in G31. | open |
-| 9 | **Proof-theoretic use** (β-calculus, ordinal analyses with these notations) | Untouched. | open |
-| 10 | **Complement to inner model theory** | Arity-3 reconstruction in L[U]; G31's hypotheses are consistent with V = L; no systematic link to fine structure. | fragment |
-| 11 | **Laver tables** (if the programme is to cover Laver–Steel phenomena) | Totality of Qi's f does not give totality of Laver's F (`notes/I1-G36-LAVER-F-INTERFACE.md`). | open |
+| 1 | **Formalisms of embedding patterns across the hierarchy** (pure & arithmetic $R_0$; $R_3/R_n$; measurable/$o(\kappa)$/extender-mouse; `I3`) | **Candidate A (`I3` end):** Qi's basic Laver patterns (finite rank-into-rank configurations) and reflection systems (`ReflectionCertificates*.lean`, `ReflectionCompletion.lean`: `Sys`, `ImageSys`; countable full-diagram condensation `DiagramVirtual.exists_countable_exact`). **Higher non-moving ($R_3/R_n$) & intermediate moving cardinals (measurable beyond $L[U]$, $o(\kappa)$, Woodin, extenders) & arithmetic $R_0$ embedding patterns:** no formalism built here yet. | Lean (Candidate A only); open (rest of ladder) |
+| 2 | **Reconstruction of embeddings from finite patterns** | Arity 3 is the least arity at which finite-arity powerset maps determine an elementary embedding; arity 2 fails at a measurable; full agreement in $L[U]$ (`logic-lineages`, `notes/opus-wind-down-review-2026-11-18.md`). No reconstruction yet for extender sequences / higher mice. | hand proof, root-reviewed |
+| 3 | **Core, isominimal realizations, coverings, and recursive calculus** | For **Candidate A**: Qi validity is decidable; realized under `I3` (Qi); per-tape length $L$ realized on paper from virtually $(L+1)$-huge\* (`I1-G31-MASTER-PROOF.md`) and lowered to **ordinary $(L+1)$-iterability** in powerset-free `ZFC⁻` (`I1-G31-POWERSET-FREE-SUPPLIER.md`, consistent with $V = L$, below $0^\#$); in Lean ZFC: countable clean two-leaf (`CleanTwoLeafZFC.exists_countable_clean_twoLeaf_cert`) and wide clean ribbons (`ranked_evenRibbon`). **Missing across all moving levels:** Carlson's actual core machinery — **isominimal realizations** (unique pointwise-minimal embeddings under $\le_{\mathrm{pw}}$), **coverings** between finite patterns, **descriptive normal forms / tracking chains**, and a recursive characterization of the core. | partial (Candidate A); open (core/isominimality/coverings) |
+| 4 | **Well-foundedness of the induced ordering** (for Candidate A, rank existence `general_i1`) | For **Candidate A**: proved in ZFC (Lean) for `p_BO`, native starters (including unbounded native families with genuine high `M` insertions, `d037840`), `Covered`, short patterns, wide clean ribbons, and other families. Open in ZFC in general; follows on paper from `∀ n, n-iterable` (G31 + powerset-free supplier; internal referee `I1-G37-REFEREE-VERDICT.md`: pass with explicit rank-graph witness fix checked in `ReflectionRankAnchor.lean`, no outside review). Failure reduced to one deterministic bad spine (`RawMinimalBadSpine`, `I1-FIRST-BAD-PERMANENT-FRAMES.md`). Certificates $\Rightarrow$ ranks in Lean (A-R988, A-R990). | Lean in part, paper in part |
+| 5 | **WQO under coverings & concrete mathematical incompleteness** (Kruskal-type generalization; Wilken 2018, 2021) | Untouched at any embedding level (no covering relation or WQO theorem formulated). | open |
+| 6 | **Comparison, computable order, and ordinal notations** | Not built. Candidate A ranks induce a prewellordering, but there is no algorithm comparing two patterns and advance completion can raise or lower rank (`I1-NORMALIZATION-RANK-DISTORTION.md`). No descriptive normal forms or computable notation system. | open |
+| 7 | **Inner-model-theoretic iteration & coiteration-comparison** (register residual) | Only finite critical orbits appear inside G31's Candidate A proof. No **iterability / iteration trees** or **coiteration-comparison** of embedding patterns/structures (the inner-model-theoretic mechanism that linearly orders mice). | open |
+| 8 | **Calibration: exact ordinals & two-sided large-cardinal strength** | **Ordinals (Candidate A):** $L(1) \le$ rank-exact 8-row witness and $L(1) < \text{gain } 2$ (A-R982–A-R985, Lean, ported to Lineages); exact `gain 2`, Qi's $r(p_{\mathrm{BO}}) = \psi(\Omega_\omega)$, and $r(p_{\mathrm{init}})$ remain open. **Cardinals:** one-way upper bound for Candidate A (length $L \Leftarrow (L+1)$-iterability in $V = L$, far below $0^\#$); **no reverse-mathematical lower bound** and **no level-by-level correspondence** across the large-cardinal hierarchy. | Lean (ordinals, partial); paper (upper bound only) |
+| 9 | **Categoricity across ambient hierarchies** (Carlson 2011 for order 2) | Not addressed for embedding patterns. Obstructions for pure-order Candidate A: no largest reflection system; no pure-order definable predicate certifies `twoLeaf` (`I1-G32-PURE-ORDER-OBSTRUCTION.md`). Open whether adding arithmetic $R_0$ or switching formalisms restores categoricity. | open, with obstructions for pure-order Candidate A |
+| 10 | **Proof-theoretic use** (ranked $\beta$-calculi, ordinal analyses using these notations) | Untouched. | open |
+| 11 | **Complement to inner model theory** | Arity-3 reconstruction in $L[U]$; G31's hypotheses are consistent with $V = L$; no systematic link to extender sequences, fine structure, or core models $K$. | fragment |
+| 12 | **Functorial / algebraic unification (`CHARTER.md` Track A) & Laver tables** | No single categorical/algebraic object ("reflection algebra") unifying patterns of embeddings, dilators/ptykes (Girard–Freund), idempotent ultrafilters, and free left-distributive algebras. Totality of Qi's $f$ does not give totality of Laver's $F$ (`I1-G36-LAVER-F-INTERFACE.md`). | open |
 
-## What is left, in the user's order of the programme
+## 5. What is left — programme-level fronts
 
-1. **A recursive core for one embedding level:** characterize, in ZFC,
-   exactly which finite patterns are realized at the first level that
-   moves ordinals. Nearest targets: the canonical suitable five-entry fact
-   (the "overlap"), which hull and club methods cannot produce; the
-   all-row certificate of the two-leaf tree, then all forests.
-2. **Comparison and notations:** a computable comparison of patterns and
-   notations for their order types (for Qi's patterns, computing ranks:
-   gain 2, p_BO).
-3. **Categoricity:** prove that the order of embedding patterns does not
-   depend on the ambient hierarchy, or show that it fails.
-4. **Large-cardinal correspondence:** turn G31's one-way bound into a
-   correspondence (does realizing patterns of length L need some virtual
-   or rank-into-rank strength? is there a level-by-level match?).
-5. **Proof theory:** a β-calculus analysis using these notations.
-6. **Laver tables:** the link from patterns to Laver's F.
+Work on I-1 should advance one of these **programme-level fronts**, never mistaking a Candidate A sub-lemma for the whole front:
 
-Rank existence (component 4) is the well-ordering step of component 5.
-Closing it alone does not close I-1.
+1. **Core, isominimality, and coverings for embedding patterns (Candidate A vs. new formalisms):**
+   Define **isominimal realizations** and **coverings** for a first moving-ordinal level (and/or test whether adding arithmetic base structure $R_0$ resolves pure-order obstructions). Decide whether Candidate A (`BLP`/`Sys`) can support a recursive core at all, or whether a cleaner formalism — e.g. higher non-moving $R_3/R_n$ beyond the core, or first-moving measurable / $o(\kappa)$ / extender-pattern structures — is the right entry point.
+2. **Iteration trees, coiteration-comparison, and computable notations:**
+   Develop a genuine comparison/coiteration mechanism on finite embedding patterns (producing a computable linear/prewellordering and descriptive normal forms for order types), plus WQO under coverings.
+3. **Categoricity & base-structure invariance:**
+   Determine what structure (pure order vs. arithmetic $R_0$, or reflection-algebraic axioms) makes the order of finite embedding patterns invariant across reasonable ambient hierarchies — or prove a sharp failure theorem explaining why pure-order moving patterns split.
+4. **Two-sided calibration (ordinals & large-cardinal strength):**
+   Match specific pattern classes to exact proof-theoretic ordinals *and* exact large-cardinal consistency strengths (both upper and lower bounds), bridging the gap between $V = L$ / finite iterability, measurable / Woodin / mouse levels, and `I3`.
+5. **Proof theory & concrete independence:**
+   Build a ranked $\beta$-calculus / ordinal analysis from the resulting notations, and formulate a Kruskal-style WQO concrete independence statement at the corresponding strength.
+6. **Functorial reflection algebra & Laver–Steel bridge (`CHARTER.md` Track A):**
+   Unify patterns of embeddings with dilators/ptykes, idempotent ultrafilters, and left-distributive algebras, and resolve the structural boundary between pattern evaluators (like Qi's $f$) and classical Laver tables ($F$).
+
+### Subordinate note: Candidate A (Qi BLPs / `Sys`) local checkpoints
+Candidate A remains a valuable laboratory, *provided it is labelled as Candidate A*:
+- **ZFC vs. large-cardinal threshold (`G35` / `G31`):** Decide whether one canonical suitable overlap or infinite $T$-clique exists in ZFC (or prove a lower bound exceeding `KP + Σ₁-Sep` / ZFC), and get an independent check on `G31` (`∀ n, n-iterable ⊢ general_i1 ∧ Total(Qi f)`).
+- **Exact `p_BO` / `gain 2` ordinal calibration:** Close the exact value of `gain 2` and Qi's $r(p_{\mathrm{BO}}) = \psi(\Omega_\omega)$ (currently $L(1) < \text{gain } 2$ in Lean).
+- **All-row `twoLeaf` / forest certificates in `Sys`:** Useful *only* insofar as they clarify whether `Sys` admits a recursive core or hits a structural wall that motivates a better formalism.
+
+Rank existence (component 4) is only the well-foundedness step for one candidate calculus. Closing it alone does not close I-1.
