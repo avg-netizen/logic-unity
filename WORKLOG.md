@@ -3136,3 +3136,15 @@ has rank exactly `D S (scale 0) 0`, S the small Veblen ordinal; hence
 `D S (scale 0) 0 < gain 2`, between A-R977's bound and `longMinimum 1`.
 Unconditional, standard axioms. Next: the pair after an arbitrary Items
 list, for the tapes of n pairs.
+
+## 2026-12-13 · Option 1, round 13: longMinimum 1 ≤ gain 2 (A-R982)
+
+`DeepItemsPair.four_moves`: a pair placed after an Items list i becomes
+`unit i (mark nil (copy nil (node nil i)))` after four M calls. Grammar
+constructor `om i`; moves of the grammar are now a positive number of M
+calls; `DeepItems.Term.rank` stays exact. `DeepPairs`: the tape of n
+pairs is a term; its rank is ω^ω^(v_n) with v_(n+1) the least ordinal
+above v_n fixed by every depth below the rank reached; the depth kicks
+hold. Hence `long_le_gain_two`, `long_lt_gain_three`, `long_literal`
+(a literal descendant of E(p_BO,1) of rank exactly `longMinimum 1`).
+Unconditional; audit `verification/i1/DeepPairsAudit.lean`.

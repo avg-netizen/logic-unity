@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.DeepItemsSyntax
 import LogicUnity.Lanes.AstraA3.Placement
+import LogicUnity.CrossRepo.ForeignItemAtom
 
 /-! Literal row compilation for Items with a relocatable foreign atom.
 The row-word algebra is shared with the original compiler. -/
@@ -14,11 +15,13 @@ def Term.word : Term z → Word
   | .mark l b => l.word.join (.headed .mark b.word)
   | .copy b k => b.word.join (.headed .copy k.word)
   | .omega => .headed .unit (.headed .mark (.headed .unit .empty))
+  | .om i => i.word.join LogicUnity.CrossRepo.ForeignItemAtom.word
 
 def Term.rows (t : Roots) := base ++ t.word.emit emptyRegs 3
 
 theorem Term.word_size (t : Term z) : t.word.size = t.width := by
-  induction t <;> simp_all [word,width,Word.join,Word.headed,Word.empty,Nat.add_assoc]
+  induction t <;> simp_all [word,width,Word.join,Word.headed,Word.empty,Nat.add_assoc,
+    LogicUnity.CrossRepo.ForeignItemAtom.word]
 
 @[simp] theorem Term.word_ofOld (t : LogicUnity.Lanes.AstraA3.Term z) :
     (Term.ofOld t).word = t.word := by
@@ -77,6 +80,12 @@ theorem read_copy (c : Cursor) (b : Body) (k : Term .kids) :
   simp only [read_eq,enter_front,enter_start]
   simp [Term.word,Word.join,Word.headed,enter,extra,addr,front,List.append_assoc]
 
+/-- The pair after a list: the unit and marker rows of the list, then one short row. -/
+theorem read_om (c : Cursor) (i : Items) :
+    c.read (.om i) = c.read (.unit i (.mark .nil .nil)) ++
+      [([c.addr i.word,c.addr i.word+1,c.addr i.word+2,c.addr i.word+3],1)] := by
+  simp [read_eq,Term.word,Word.join,Word.headed,Word.empty,addr,Tag.row,Tag.down,
+    LogicUnity.CrossRepo.ForeignItemAtom.word,List.append_assoc,Nat.add_assoc]
 def Bounded (c : Cursor) := c.e.All (· < c.start)
 
 theorem bounded_enter (c : Cursor) (h : Tag) (w : Word) (hc : c.Bounded) : (c.enter h w).Bounded := by

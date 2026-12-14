@@ -18,6 +18,8 @@ noncomputable def eval : Term z → Data
   | .mark l b => ⟨0,b.eval.act l.eval.op,Delta⟩
   | .copy b k => ⟨0,action 0,deepStem k.eval.val b.eval.stem b.eval.val⟩
   | .omega => ⟨smallVeblenOrdinal,action 0,Delta⟩
+  | .om i => ⟨(Data.act ⟨0,action 0,deepStem (0+ω^i.eval.val) Delta 0⟩ (action 0)) i.eval.val,
+      i.eval.op,i.eval.stem⟩
 
 @[simp] theorem ofOld_eval (t : LogicUnity.Lanes.AstraA3.Term z) :
     (ofOld t).eval = t.eval := by
@@ -37,6 +39,7 @@ theorem ofOld_approx_val (d : ℕ) :
 theorem expansive (t : Term z) : Exp t.eval.op ∧ Raises t.eval.stem := by
   induction t with
   | nil | omega => exact ⟨(calibrates 0).expansive,raises_B 0⟩
+  | om i hi => exact hi
   | node i k hi hk => exact ⟨lt_Hier hi.1 _,hi.2⟩
   | unit i l hi hl => exact hi
   | mark l b hl hb => exact ⟨it_exp hb.2 hl.1 _,raises_B 0⟩
@@ -85,6 +88,7 @@ theorem Move.agree {s : Items} {t u : Term z} (h : Move s t u) : Agree s t u := 
     change (nil : Body).eval.act _ _ = _; rw [nil_action]; rfl
   | copy =>
     exact ⟨fun h => (h.2 rfl).elim,by simp,fun _ _ => copy_action ..⟩
+  | om => exact ⟨fun _ => rfl,by simp,by simp⟩
   | @deep s b k k' h ih =>
     have e := ih.1 plain_kids
     exact ⟨fun hz => (hz.2 rfl).elim,by simp,fun _ g => by simp only [Data.act,eval,e]⟩

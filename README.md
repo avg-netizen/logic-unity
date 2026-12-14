@@ -2,6 +2,19 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · A literal pattern of rank exactly L(1) below the first BO child · 2026-12-13
+
+[The pair rule, the tapes of n pairs and the comparison](tracks/A-reflection-algebra/notes/A-R982.md)
+prove L(1) ≤ gain 2 and L(1) < gain 3, where L(1) = `longMinimum 1` is the
+least x reaching x^x in row one. A literal descendant of E(p_BO, 1) has rank
+exactly L(1). The route: an exact rank theorem for copy heads carrying nodes
+([A-R980](tracks/A-reflection-algebra/notes/A-R980.md)), its calibration
+against the depth hierarchy ([A-R979](tracks/A-reflection-algebra/notes/A-R979.md),
+[A-R981](tracks/A-reflection-algebra/notes/A-R981.md): the tape of two pairs
+has rank exactly `D S (scale 0) 0`), and the row-free description of L(1)
+([A-R973](tracks/A-reflection-algebra/notes/A-R973.md)). Whether L(1) equals
+gain 2, the values of the later gains, and general I1 remain open.
+
 ## I-1 · Contextual foreign Items give a strict depth-omega BO bound · 2026-12-13
 
 [The contextual compiler and literal witness](tracks/A-reflection-algebra/notes/A-R977.md)

@@ -36,11 +36,11 @@ theorem rank_append {R : Pat} {β : O} (hs : Stable (base ++ R)) (hr : HasRankRa
         · change Raw.case (base ++ c.extra i.word ++ [nodeRow 0 _]) = _
           rw [case_node,if_pos rfl]
         · rwa [List.dropLast_concat]
-      · obtain ⟨hk,hM⟩ := hm.raw hc hs
+      · obtain ⟨k,hM⟩ := hm.raw hc hs
         have eq := hm.agree.1 plain
         have less : u.delay 0 < n := by have e := hm.decreases; change u.delay 0+1 = x.delay 0 at e; omega
         have rank := ihn _ less u (eq.symm.trans hv) rfl
-        rw [eq]; exact .trans hk hM rank
+        rw [eq]; exact rank_of_moves hM rank
       · obtain ⟨n,Q,hM,hk,hE⟩ := hl.raw c hc hs
         have conv := hl.converges.1 plain
         have total := conv.map (isNormal_add_right β)

@@ -1,5 +1,6 @@
 import LogicUnity.CrossRepo.DeepItemsCapture
 import LogicUnity.CrossRepo.DeepItemsStability
+import LogicUnity.CrossRepo.DeepItemsPair
 
 namespace LogicUnity.CrossRepo.DeepItems
 open LogicUnity.Lanes.AstraA3
@@ -49,23 +50,43 @@ private theorem copy_last (o : Owner) (s : Items) (l : Forest) (b : Body) :
   rw [Cursor.read_copy,Cursor.read_nil,Cursor.enter_front,Cursor.read_material]
   exact r.raw mid he
 
-theorem Term.Move.raw_copy {z} {s : Items} {t u : Term z} (h : Term.Move s t u) {c : Cursor}
-    (hc : Placed z s c) : CopyStep (c.read t) (c.read u) := by
-  induction h generalizing c with
-  | node h ih => simp only [Cursor.read_node]; exact ih (hc.node _)
-  | unit h ih => simp only [Cursor.read_unit]; exact ih (hc.unit _)
-  | mark h ih => simp only [Cursor.read_mark]; exact ih (hc.mark _)
-  | unit0 => obtain ⟨o,rfl⟩ := hc.owner rfl; exact unit_zero ..
-  | mark0 => obtain ⟨o,rfl⟩ := hc.forest rfl; exact mark_zero ..
-  | copy => obtain ⟨o,l,rfl⟩ := hc.body rfl; exact copy_last ..
-  | deep h ih => simp only [Cursor.read_copy]; exact ih (hc.copy _)
-
+private theorem one_step {P Q : Pat} (hk : Raw.case P = .M) (hM : M P = some Q) :
+    moves 1 P = some Q := by
+  simp [moves,hk,hM]
+private theorem of_copyStep {z} {s : Items} {u : Term z} {c : Cursor} {P : Pat}
+    (cs : CopyStep P (c.read u)) (hc : Placed z s c) (hp : Stable c.front) :
+    ∃ n, moves n P = some (c.read u) :=
+  ⟨1,one_step cs.1 (M_of_triv cs.2 (fun r hr hs => by simpa using u.stable hc hp [] _ hr hs))⟩
+/-- A move of the grammar is a positive number of actual M calls: one for the three
+copy requests, four for the pair placed after a list. -/
 theorem Term.Move.raw {z} {s : Items} {t u : Term z} (h : Term.Move s t u) {c : Cursor}
     (hc : Placed z s c) (hp : Stable c.front) :
-    Raw.case (c.read t) = .M ∧ M (c.read t) = some (c.read u) := by
-  obtain ⟨hk,hm⟩ := h.raw_copy hc
-  exact ⟨hk,M_of_triv hm (fun r hr hs => by simpa using u.stable hc hp [] _ hr hs)⟩
-
+    ∃ n, moves n (c.read t) = some (c.read u) := by
+  induction h generalizing c with
+  | @node z s i k k' h ih =>
+    simp only [Cursor.read_node]
+    exact ih (hc.node i) (stable_enter_node (i.stable hc hp))
+  | @unit s i l l' h ih =>
+    simp only [Cursor.read_unit]
+    exact ih (hc.unit i) (stable_enter_unit (i.stable hc hp))
+  | @mark s l b b' h ih =>
+    simp only [Cursor.read_mark]
+    exact ih (hc.mark l) (stable_enter_mark hc (l.stable hc hp))
+  | @deep s b k k' h ih =>
+    simp only [Cursor.read_copy]
+    exact ih (hc.copy b) (stable_enter_copy (b.stable hc hp))
+  | @unit0 s i =>
+    obtain ⟨o,rfl⟩ := hc.owner rfl
+    exact of_copyStep (unit_zero o i) hc hp
+  | @mark0 s l =>
+    obtain ⟨o,rfl⟩ := hc.forest rfl
+    exact of_copyStep (mark_zero o s l) hc hp
+  | @copy s b =>
+    obtain ⟨o,l,rfl⟩ := hc.body rfl
+    exact of_copyStep (copy_last o s l b) hc hp
+  | @om s i =>
+    obtain ⟨o,rfl⟩ := hc.owner rfl
+    exact ⟨4,Pair.four_moves o i hp⟩
 end LogicUnity.CrossRepo.DeepItems
 
 #print axioms LogicUnity.CrossRepo.DeepItems.Term.Move.raw

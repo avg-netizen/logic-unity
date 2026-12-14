@@ -49,6 +49,10 @@ theorem stable_enter_mark {c : Cursor} {s : Items} {l : Forest}
 theorem stable_enter_copy {c : Cursor} {b : Body} (hb : Stable (c.read b)) :
     Stable (c.enter .copy b.word).front := by
   rw [Cursor.enter_front]; exact stable_append_unsuitable hb (by simp [Tag.row,suitable])
+theorem stable_stem {s : Items} {c : Cursor} (hc : Placed .items s c) {i : Items}
+    (hi : Stable (c.read i)) : Stable (c.read (.unit i (.mark .nil .nil))) := by
+  rw [Cursor.read_unit,Cursor.read_mark,Cursor.read_nil]
+  exact stable_enter_mark (hc.unit i) (by rw [Cursor.read_nil]; exact stable_enter_unit hi)
 theorem Term.stable (t : Term z) {s : Items} {c : Cursor} (hc : Placed z s c) (hp : Stable c.front) :
     Stable (c.read t) := by
   induction t generalizing c s with
@@ -62,6 +66,9 @@ theorem Term.stable (t : Term z) {s : Items} {c : Cursor} (hc : Placed z s c) (h
   | copy b k hb hk =>
     rw [Cursor.read_copy]; exact hk (hc.copy b) (stable_enter_copy (hb hc hp))
 
+  | om i hi =>
+    rw [Cursor.read_om]
+    exact stable_append_unsuitable (stable_stem hc (hi hc hp)) (by simp [suitable])
   | omega =>
     obtain ⟨o,rfl⟩ := hc.owner rfl
     rw [Cursor.read_eq]

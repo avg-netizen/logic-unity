@@ -19,6 +19,8 @@ inductive Term : Zone → Type
   | copy (b : Term .body) (k : Term .kids) : Term .body
   /-- A relocatable literal foreign block with finite-depth dyadic children. -/
   | omega : Term .items
+  /-- The same three rows placed after an Items list. -/
+  | om (i : Term .items) : Term .items
   deriving Repr
 
 abbrev Items := Term .items
@@ -35,6 +37,7 @@ def width : Term z → ℕ
   | .mark l b => l.width + 1 + b.width
   | .copy b k => b.width + 1 + k.width
   | .omega => 3
+  | .om i => i.width + 3
 
 /-- Only the active rightmost chain matters. The parameter is the transient count
 of the captured owner, supplied by the enclosing unit. -/
@@ -52,6 +55,7 @@ def delay (t : Term z) (owner : ℕ) : ℕ :=
     | .nil => owner + 1
     | _ => k.delay 0
   | .omega => 0
+  | .om i => i.delay 0 + 1
 
 def rep (h : Term z → Term z) (n : ℕ) (i : Term z) := h^[n] i
 
@@ -71,6 +75,9 @@ inductive Move : {z : Zone} → Items → Term z → Term z → Prop
   | copy {s : Items} {b : Body} : Move s (.copy b .nil) (.node b s)
   | deep {s : Items} {b : Body} {k k' : Term .kids} :
       Move .nil k k' → Move s (.copy b k) (.copy b k')
+  /-- Four M calls: the pair becomes a unit over the list, whose marker body is a copy
+  head with one node under it, the children of the node being a copy of the list. -/
+  | om {s i : Items} : Move s (.om i) (.unit i (.mark .nil (.copy .nil (.node .nil i))))
 
 /-- The finite grammar embeds without changing its interpretation or placement. -/
 def ofOld : LogicUnity.Lanes.AstraA3.Term z → Term z
@@ -131,6 +138,7 @@ theorem classify (s : Items) (t : Term z) :
     · exact Or.inr (.inr (.inl ⟨_,.deep h⟩))
     · exact Or.inr (.inr (.inr ⟨_,.deep h⟩))
   | omega => exact Or.inr (.inr (.inr ⟨_,.omega⟩))
+  | om i _ => exact Or.inr (.inr (.inl ⟨_,.om⟩))
 
 theorem Move.nonempty {s : Items} {t u : Term z} (h : Move s t u) :
     t ≠ .nil ∧ u ≠ .nil := by cases h <;> exact ⟨by simp,by simp⟩
@@ -153,7 +161,7 @@ theorem Move.decreases {s : Items} {t u : Term z} (h : Move s t u) :
   | unit h ih => rw [delay_unit h.nonempty.1,delay_unit h.nonempty.2]; exact ih
   | mark h ih => rw [delay_mark h.nonempty.1,delay_mark h.nonempty.2]; exact ih
   | deep h ih => rw [delay_copy h.nonempty.1,delay_copy h.nonempty.2]; exact ih
-  | unit0 | mark0 | copy => rfl
+  | unit0 | mark0 | copy | om => rfl
 
 end Term
 end LogicUnity.CrossRepo.DeepItems
