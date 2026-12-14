@@ -28,6 +28,7 @@ import LogicUnity.CrossRepo.ReflectionCleanTwoLeafZFC
 import LogicUnity.CrossRepo.QiEvaluatorTotality
 import LogicUnity.CrossRepo.ReflectionDiagramCriticalGap
 import LogicUnity.CrossRepo.ReflectionDiagramSuitableCore
+import LogicUnity.CrossRepo.ReflectionTernaryOverlap
 
 open LogicUnity.CrossRepo
 
@@ -186,3 +187,8 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.suffix
 #print axioms ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.cert
 #print axioms ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.ranked
+#print axioms ReflectionCertificates.CleanTwoLeafZFC.bounded_countertop
+#print axioms ReflectionCertificates.CleanTwoLeafZFC.port_test_at_cardinal_cut
+#print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.first_triangle
+#print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.clique_of_overlap
+#print axioms ReflectionCertificates.RecursiveTriples.TernaryOverlap.full_base_of_clique

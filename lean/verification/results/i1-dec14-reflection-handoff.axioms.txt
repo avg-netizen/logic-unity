@@ -369,3 +369,18 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TwoStrideOrbit.ranked' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.bounded_countertop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.CleanTwoLeafZFC.port_test_at_cardinal_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.TernaryOverlap.first_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.TernaryOverlap.clique_of_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.TernaryOverlap.full_base_of_clique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

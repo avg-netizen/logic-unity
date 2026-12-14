@@ -112,12 +112,20 @@ private structure Next {S : Sys Ω} {a b : Ω} (K : Stage S a b) (q : Ω) where
   boundary : ∀ x ∈ K.points, Triple S x u a
   triangle : ∀ x ∈ K.points, ∀ y ∈ K.points, Triple S x y a → Triple S x y u
 
-private noncomputable def chooseNext (S : Sys Ω) {a b c d q : Ω}
-    (ab : a < b) (bc : b < c) (cd : c < d) (qa : q < a)
-    (first : Triple S a b c) (second : S.Fact [a,b,c,d] 1) (K : Stage S a b) :
+/-- The one finite joint-sampling step used by the marked ladder.
+It can be supplied by an elementary cap map or a four-row reflector. -/
+def Extension (S : Sys Ω) (a b : Ω) : Prop :=
+  ∀ q < a, ∀ K : Finset Ω, (∀ x ∈ K, x < a) →
+    (∀ x ∈ K, Triple S x a b) →
+    ∃ u, q < u ∧ u < a ∧ (∀ x ∈ K, x < u) ∧ Triple S u a b ∧
+      (∀ x ∈ K, Triple S x u a) ∧
+      ∀ x ∈ K, ∀ y ∈ K, Triple S x y a → Triple S x y u
+
+private noncomputable def chooseNext {S : Sys Ω} {a b q : Ω}
+    (sample : Extension S a b) (qa : q < a) (K : Stage S a b) :
     Next K q := by
   classical
-  let rule := extend S ab bc cd qa first second K.points.toFinset
+  let rule := sample q qa K.points.toFinset
     (fun x hx => K.below x (List.mem_toFinset.mp hx))
     (fun x hx => K.marked x (List.mem_toFinset.mp hx))
   let u := Classical.choose rule
@@ -153,14 +161,13 @@ private def Next.push {S : Sys Ω} {a b q : Ω} {K : Stage S a b} (N : Next K q)
 /-- The ladder can run above any prescribed sequence of cutoffs. In
 particular, if that sequence is cofinal, the resulting ladder is cofinal.
 All triples of distinct increasing ladder indices are genuine facts. -/
-theorem ladder (S : Sys Ω) {a b c d : Ω} (ab : a < b) (bc : b < c) (cd : c < d)
-    (first : Triple S a b c) (second : S.Fact [a,b,c,d] 1)
+theorem ladder_of_extension (S : Sys Ω) {a b : Ω} (sample : Extension S a b)
     (q : ℕ → Ω) (cut : ∀ i, q i < a) :
     ∃ X : ℕ → Ω, StrictMono X ∧ (∀ i, q i < X i ∧ X i < a ∧ Triple S (X i) a b) ∧
       (∀ i j, i < j → Triple S (X i) (X j) a) ∧
       ∀ i j k, i < j → j < k → Triple S (X i) (X j) (X k) := by
   classical
-  let E (i : ℕ) (K : Stage S a b) := chooseNext S ab bc cd (cut i) first second K
+  let E (i : ℕ) (K : Stage S a b) := chooseNext sample (cut i) K
   let stage : ℕ → Stage S a b := Nat.rec ⟨[],by simp,by simp,by simp⟩
     (fun i K => (E i K).push)
   let X (i : ℕ) := (E i (stage i)).u
@@ -181,6 +188,14 @@ theorem ladder (S : Sys Ω) {a b c d : Ω} (ab : a < b) (bc : b < c) (cd : c < d
   intro i j k ij jk
   exact (E k (stage k)).triangle (X i) (mem i k (ij.trans jk)) (X j) (mem j k jk)
     ((stage k).boundary (X i) (mem i k (ij.trans jk)) (X j) (mem j k jk) (strict ij))
+
+theorem ladder (S : Sys Ω) {a b c d : Ω} (ab : a < b) (bc : b < c) (cd : c < d)
+    (first : Triple S a b c) (second : S.Fact [a,b,c,d] 1)
+    (q : ℕ → Ω) (cut : ∀ i, q i < a) :
+    ∃ X : ℕ → Ω, StrictMono X ∧ (∀ i, q i < X i ∧ X i < a ∧ Triple S (X i) a b) ∧
+      (∀ i j, i < j → Triple S (X i) (X j) a) ∧
+      ∀ i j k, i < j → j < k → Triple S (X i) (X j) (X k) :=
+  ladder_of_extension S (fun _ qa _ => extend S ab bc cd qa first second _) q cut
 
 theorem base_ladder (S : Sys Ω) {θ : ℕ → Ω} (C : Cert S base θ) :
     ∃ X : ℕ → Ω, StrictMono X ∧ (∀ i, X i < θ 0) ∧

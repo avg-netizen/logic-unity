@@ -108,6 +108,79 @@ theorem long_pairs_at_regular {κ : Ordinal.{0}} {b q : Pt κ} {c : Cardinal.{0}
   refine ⟨a,qa,ab,fun t bt => ?_⟩
   exact top_of_closed_samples clo ab bt db.le φ (sam t) pre ⟨hb,pin⟩
 
+/-- A false later top for a fixed pair already occurs below the successor
+of the middle's infinite cardinality. The hull fixes the pair and
+retains an actual negative top; it does not just preserve true triples. -/
+theorem bounded_countertop {κ : Ordinal.{0}} {a b t : Pt κ}
+    (ab : a < b) (bt : b < t) (bad : ¬ RecursiveTriples.T a b t) :
+    ∃ t' : Pt κ, b < t' ∧ t'.val < (Order.succ (max ℵ₀ b.val.card)).ord ∧
+      ¬ RecursiveTriples.T a b t' := by
+  classical
+  let c := Order.succ (max ℵ₀ b.val.card)
+  by_cases early : t.val < c.ord
+  · exact ⟨t,bt,early,bad⟩
+  have cκ : c.ord < κ := (le_of_not_gt early).trans_lt t.prop
+  have baseC : b.val.card < c := (le_max_right _ _).trans_lt (Order.lt_succ _)
+  have reg : c.IsRegular := Cardinal.isRegular_succ (le_max_left _ _)
+  have unc : ℵ₀ < c := (le_max_left _ _).trans_lt (Order.lt_succ _)
+  let C := Cardinal.lift.{1} c
+  have unc' : ℵ₀ < C := by
+    have h : Cardinal.lift.{1} (ℵ₀ : Cardinal.{0}) < Cardinal.lift.{1} c :=
+      Cardinal.lift_lt.mpr unc
+    rwa [Cardinal.lift_aleph0] at h
+  have loc (x : Pt κ) (xb : x < b) : #(Set.Iio x) < C := by
+    rw [segment_size,show C = Cardinal.lift.{1} c from rfl,Cardinal.lift_lt]
+    exact (Ordinal.card_le_card xb.le).trans_lt baseC
+  let B : Set (Pt κ) := (Set.Iio b ∪ {b}) ∪ {t}
+  have single (x : Pt κ) : #({x} : Set (Pt κ)) < C := by
+    rw [Cardinal.mk_singleton]
+    exact Cardinal.one_lt_aleph0.trans unc'
+  have prev : #(Set.Iio b) < C := by
+    rw [segment_size,show C = Cardinal.lift.{1} c from rfl,Cardinal.lift_lt]
+    exact baseC
+  have seed : #B < C := (mk_union_le _ _).trans_lt (add_lt_of_lt unc'.le
+    ((mk_union_le _ _).trans_lt (add_lt_of_lt unc'.le prev (single b))) (single t))
+  obtain ⟨A,bin,small,clo,-,-⟩ :=
+    exists_ternary_hull reg.lift unc' loc seed (by simp [B])
+  have smalltype : Ordinal.type (α := A) LT.lt < Ordinal.lift.{1} c.ord := by
+    rw [Cardinal.lift_ord, Cardinal.lt_ord,Ordinal.card_type]
+    exact small
+  obtain ⟨d',dc,e⟩ := Ordinal.lt_lift_iff.mp smalltype
+  let d : Pt κ := ⟨d',dc.trans cκ⟩
+  have etype : Ordinal.type (α := A) LT.lt = Ordinal.type (α := Set.Iio d) LT.lt :=
+    e.symm.trans (segment_type d).symm
+  let φ : A ≃o Set.Iio d := OrderIso.ofRelIsoLT (Ordinal.type_eq.mp etype).some
+  have ha : a ∈ A := bin (Or.inl (Or.inl ab))
+  have hb : b ∈ A := bin (by simp [B])
+  have ht : t ∈ A := bin (by simp [B])
+  have fa := collapse_fixed φ ha (fun x xa => bin (Or.inl (Or.inl (xa.trans ab))))
+  have fb := collapse_fixed φ hb (fun x xb => bin (Or.inl (Or.inl xb)))
+  let t' : Pt κ := (φ ⟨t,ht⟩).val
+  have lt := φ.strictMono (show (⟨b,hb⟩ : A) < ⟨t,ht⟩ from bt)
+  change (φ ⟨b,hb⟩).val < t' at lt
+  rw [fb] at lt
+  refine ⟨t',lt,(φ ⟨t,ht⟩).prop.trans dc,?_⟩
+  have agree (x y z : A) :
+      RecursiveTriples.T x.val y.val z.val ↔
+        RecursiveTriples.T (φ x).val (φ y).val (φ z).val :=
+    (induced_canonical clo x y z).trans
+      ((orderIso_agrees φ x y z).symm.trans (initial_agrees d _ _ _).symm)
+  exact fun h => bad ((agree ⟨a,ha⟩ ⟨b,hb⟩ ⟨t,ht⟩).2 (by rwa [fa,fb]))
+
+/-- One top at or above the successor-cardinal cutoff decides the
+long-pair condition in any ambient ordinal carrier containing it. -/
+theorem port_test_at_cardinal_cut {κ : Ordinal.{0}} {a b c : Pt κ}
+    (ab : a < b) (large : (Order.succ (max ℵ₀ b.val.card)).ord ≤ c.val) :
+    RecursiveTriples.T a b c ↔ ∀ t > b, RecursiveTriples.T a b t := by
+  constructor
+  · intro yes t bt
+    by_contra no
+    obtain ⟨w,bw,wc,falseW⟩ := bounded_countertop ab bt no
+    exact falseW (RecursiveTriples.top_down yes bw (wc.trans_le large))
+  · intro all
+    apply all c
+    exact ((Cardinal.lt_ord.mpr ((le_max_right _ _).trans_lt (Order.lt_succ _))).trans_le large)
+
 private noncomputable def β (n : ℕ) : Ordinal.{0} := (ℵ_ ((n : Ordinal)+1)).ord
 private noncomputable def κ : Ordinal.{0} := ⨆ n, β n
 
