@@ -28,7 +28,7 @@ Primary source context:
 
 **Broad sweeps of the other regimes (section 3) are welcome** as a source of fresh ideas and connections: short surveys, known results, analogies that suggest a lemma or a construction for Candidate A. **Translating existing Candidate A work into a new formalism is not wanted** unless it is clearly likely to break a block Candidate A is stuck on; then name the block, say why the translation would break it, and get the user's go-ahead first. If Candidate A stops making progress, say so to the user rather than switching focus silently.
 
-**Method (user, 2026-12-14):** look for general laws and prove them in Lean. Avoid brute force and numeric enumeration of many particular cases (large censuses, exhaustive scans, bigger tables) as a way of making progress; computation is for quick sanity checks of a law about to be stated, not a result in itself.
+**Method (user, 2026-12-14):** look for general laws and prove them in Lean. Brute force, enumeration and computation of particular cases are allowed only with a clear target and a halting condition (a specific statement to check or a specific object to find, with a known stopping point); not open-ended searches, censuses or scale-ups where it is unknown whether any result will come out.
 
 ## 3. The ladder of regimes
 
