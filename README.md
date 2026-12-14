@@ -4,6 +4,16 @@
 
 Private. Opened 2026-12-09.
 
+## I-1 · R_n correspondence: extent laws and the first gap · 2026-12-14
+
+The [R_n correspondence checkpoint](tracks/A-reflection-algebra/notes/I1-RN-CORRESPONDENCE-CHECKPOINT.md)
+records finite signed-diagram and chain caps, the exact isolated-top successor
+law, the least-extent gap under explicit pure-R₂ suppliers, and the ε₀
+cofinality test for the actual forest approximants. Four new Lean modules
+and 76 audited theorems are published at `d951d70`. A-R1006's order-only
+correspondence remains open; the memos state its remaining limit-constructor
+obligation and distinguish least maxima from marked core coordinates.
+
 ## I-1 · A literal pattern of rank exactly L(1) below the first BO child · 2026-12-13
 
 [The pair rule, the tapes of n pairs and the comparison](tracks/A-reflection-algebra/notes/A-R982.md)

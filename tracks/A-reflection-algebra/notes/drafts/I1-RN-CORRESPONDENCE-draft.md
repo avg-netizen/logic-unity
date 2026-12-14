@@ -1,6 +1,8 @@
 # I1-RN-CORRESPONDENCE (draft) — Qi's patterns against Carlson's Rₙ: audit and level-2 test
 
-2026-12-14 · Claude subagent (lane: Qi ↔ Rₙ correspondence), Candidate A. Not filed; no
+2026-12-14 · Claude subagent (lane: Qi ↔ Rₙ correspondence), Candidate A. Historical draft;
+filed as A-R1004. Scope corrections below follow `../I1-RN-CORRESPONDENCE-AUDIT.md`;
+A-R1006 supplies later explicit top-point images. At initial drafting, no
 existing file edited. Lean: `lean/LogicUnity/CrossRepo/RnCorrespondenceCap.lean` (new; built
 alone, 3,375 jobs; `#print axioms`: propext, Classical.choice, Quot.sound; no sorry, no
 native_decide). Grades: PROVED (Lean here or earlier), EXECUTED, CONJECTURE, LITERATURE (read).
@@ -85,8 +87,9 @@ recursion through E and M. Qi's realizations are covering-monotone, as the docst
 `PatternCoverings` notes, but the rank is not. A-R999 diagnosed the violations: every one goes
 through a row that M or del discards. Rank is covering-monotone only where covering reduces
 to prefix (HN) or on forests (Kruskal). Ranks ≥ ε₀ need continuation rows (Theorems E and J),
-which takes them outside HN. So past ε₀, any correspondence has to be stated on a normal-form
-term grammar (unit forests, DeepItems terms), not on rows.
+which takes them outside HN. A normal-form term grammar is therefore one motivated route.
+The theorem does not force that route: a restricted raw-row class, different morphisms, or
+different marked-point requirements can also avoid its hypotheses.
 
 **T2. The Σ₁ pair cap; the root form dies at ε₀+1.**
 `pair_cap` (PROVED): in rows presenting relations 1 and 2, with or without addition, if
@@ -135,10 +138,11 @@ They do not agree for Γ₀ (5 rows against 4 points). No map is defined.
 * BO stage ranks: ω^ω, then SVO (PROVED, `BOCutSeries`, A-R963), then gain 2 > L(1) (PROVED).
 * R₂'s natural stages are |ID_n| = ψ₀(Ω_{n+1}) (LITERATURE): ε₀, BHO, |ID₂|, …
 * The stages interleave so far: ω^ω < ε₀ < SVO < BHO.
-* Exact alignment fails: SVO is not of the form |ID_n|. The commutation with E that level 1
-  has is therefore absent.
+* Exact stage identification fails: SVO is not of the form |ID_n|. This alone proves
+  nothing about commutation with E until a target operation and normalization are fixed.
 * "Stage n+1 lies in (|ID_{n−1}|, |ID_n|]" is A-R966 G4's candidate (1), which is Qi's value.
-  It predicts gain 2 > BHO (CONJECTURE).
+  That additional stage alignment predicts gain 2 > BHO (CONJECTURE). The announced
+  total value alone does not determine which stage first crosses BHO.
 * If instead the supremum were BHO (G4's candidate (2)), the whole of p_BO would sit below the
   value of a 4-point R₂ pattern. The level-1 analogy "p_ep : R₁ core :: p_BO : R₂ core" would
   then fail.
@@ -147,14 +151,14 @@ They do not agree for Γ₀ (5 rows against 4 points). No map is defined.
 
 ## 4. Verdict
 
-No structure-preserving map survives in the forms that level 1 has:
+The stated hypotheses of two level-1-style extensions are obstructed:
 
 * not on literal rows (T1, PROVED);
 * not in the root form (T2, PROVED law plus LITERATURE input).
 
-The extent form on a normal-form grammar is not refuted. The only positive evidence for it is
-the kinds table (T3) and the interleaving of stages (T4). Next tests, each with a halting
-condition:
+At this draft checkpoint, the extent form on a normal-form grammar was not refuted.
+A-R1006 now specifies four images and distinguishes its refuted equational law from its
+open order reading. The following were the original proposed tests:
 
 1. Compute the least R₂ realization of the extent-form images of p_ep·N(0) and p_ep·N(3).
    One configuration each, using Wilken 2012 on [ε₀·(ω+1), ε₁).
