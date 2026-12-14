@@ -22,6 +22,10 @@ Primary source context:
 1. **Not `general_i1`:** The Lean predicate `general_i1` (`∀ P, Valid P → Ranked P`: every valid basic Laver pattern of Qi has a rank) is **one narrow component** — well-foundedness of one candidate calculus. Proving it does not settle I-1. In new notes and commits, call it **"rank existence"** (for Qi's BLPs) and reserve **"general I-1"** for the programme.
 2. **Not exclusively Qi's BLPs or `Sys`/`ImageSys`:** Qi's basic Laver patterns and Dot's `ReflectionCertificates` (`Sys`/`ImageSys`) are **Candidate A** — one concrete formalization aimed at the rank-into-rank (`I3`) end of the hierarchy. They are **not** the definition of Carlson's core. If Candidate A encounters structural obstructions (such as having no largest reflection system or pure-order undefinability), treat that as evidence about *Candidate A* and ask whether an enriched base structure (arithmetic $R_0$), a lower moving-ordinal level (measurable / $o(\kappa)$ / extender-mouse patterns), or a different combinatorial formalism (coverings / isominimality / functorial reflection) is the right vehicle.
 
+## Priority (user, 2026-12-14)
+
+**Candidate A (Qi's basic Laver patterns, with the reflection certificates built on them) is the primary target.** The Laver-table similarity is what all of this repository's I-1 work is built on. The other regimes in section 3 are context for what the programme means, not work lanes: they have no development here, and **translating existing results into a new formalism is not wanted** unless it is clearly likely to break a block that Candidate A is stuck on (state the block and why the translation would break it, and get the user's go-ahead first). Advance the programme's components *through* Candidate A: its core, comparison, coverings/WQO, calibration (both sides), categoricity, and the bridge to Laver's F.
+
 ## 3. The ladder of regimes
 
 Carlson's programme spans a **hierarchy**, not a single leap from $R_2$ to `I3`:
