@@ -2985,3 +2985,14 @@ the result of the call is a block of the parent context aimed at the
 start of the book; a generalization of `ParentTest` is planned, not
 written. At the start site there is no parent context (`World.high`),
 so `fbare2` needs an explicit computation instead.
+
+## 2026-12-13 · Option 1, round 1: scoping of L(1) < gain 2 and of `TotalCaps` (A-R970)
+
+Steering: p_init work stopped; twenty rounds on the calibration of
+p_BO. `longMinimum 1` is defined through the rows only (least x reaching
+x^x), with no arithmetic form, so the target is two-sided: a transfinite
+hierarchy of good pairs, the row thresholds for x^(2+δ), and a literal
+lower bound for gain 2 at an inner level. `TotalCaps` tested on
+3,000,000 core codes with the Python supplier, no failure; its proof is
+the correctness of the calculator, not a syntactic remark. Nothing
+proved this round.
