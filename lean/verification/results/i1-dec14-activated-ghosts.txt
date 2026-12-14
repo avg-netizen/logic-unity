@@ -1,0 +1,5 @@
+Literal replay (native/padded length and case):
+10 11 M M
+12 14 M M
+14 16 M del
+Blocking donor/entry: padded owner 13, name 7 in [5,12) unpinned.

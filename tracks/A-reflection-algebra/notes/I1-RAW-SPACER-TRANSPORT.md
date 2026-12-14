@@ -25,7 +25,7 @@ for rank equality: a concrete spacer changes the rank from 2 to 4.
 ## 1. Spacing with an end sentinel
 
 Write (n) for the tape length. A spacing is a strictly increasing
-map (f:[0,n+1]	omathbb N) fixing 0, 1, and 2. A native row
+map f: [0,n+1] → ℕ fixing 0, 1, and 2. A native row
 ((s,l)) at owner (i) has owner (f(i)). Its body (all entries
 before the final two) is mapped by (f); its final entries are
 (f(i),f(i)+1). All positions not of the form (f(i)) up to
@@ -53,10 +53,10 @@ and every spacer between them, including any spacer before the
 upper boundary. (The terminal's two cuts are at or before its
 owner, by validity and positivity of its step.) The spacing of
 the resulting ordinary copy is
-[
-g(x)=f(x)quad(x<n),qquad
-g(n+k)=f(n)+f(a+k)-f(a)quad(0le kle b-a).
-]
+~~~text
+g(x)   = f(x)                      for x < n
+g(n+k) = f(n) + f(a+k) - f(a)       for 0 ≤ k ≤ b−a
+~~~
 This includes the end sentinel and is strictly increasing.
 The new gap vector copies the donor gap vector exactly.
 
@@ -65,7 +65,7 @@ is either the untouched address (x) or the designated terminal
 pin at step-offset; strict order and injectivity give the same
 test after (f). That output is below the terminal owner.
 A missing pin remains missing, and an above-cap input remains
-above the cap. For (ale xle b), the old result (n+x-a)
+above the cap. For a ≤ x ≤ b, the old result (n+x-a)
 has image (f(n)+f(x)-f(a)) by the definition of (g), exactly
 the new literal affine read. In both cases this applies to the
 body; owner/next are handled by their row positions and do not
@@ -148,17 +148,17 @@ a cut from an unranked child as though it were a literal move.
 
 ## 5. Exact failure at head zero
 
-For (P=	ext{base}+[([0,3,4],1),([0,3,4,5],1)]), insert a
+For (P=base+[([0,3,4],1),([0,3,4,5],1)]), insert a
 spacer at physical owner 4 between the donor and terminal. The
 ordinary head-zero copy changes the new spacer to
 ([3,6,7]/1), not ([0,6,7]/1): it is now an active triangle.
 So even the ordinary copy fails the spacers-only conjugacy.
 
 Rank equality itself can fail. Use
-[
-P=	ext{base}+[([0,3,4],1),([0,1,2,4,5],2),
- ([0,5,6],1),([0,1,3,4,6,7],2)].
-]
+~~~text
+P = base ++ [([0,3,4],1), ([0,1,2,4,5],2),
+             ([0,5,6],1), ([0,1,3,4,6,7],2)]
+~~~
 Insert one spacer at owner 4 (shift the former owners 4 onward
 by one and keep their bodies paired). The two literal traces
 to the base have lengths, including the base:
