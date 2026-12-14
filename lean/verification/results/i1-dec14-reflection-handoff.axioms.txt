@@ -408,3 +408,9 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.translated_overlap_iterated_cutoff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.countable_clean_stepOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.exists_countable_clean_twoLeaf_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

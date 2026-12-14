@@ -31,6 +31,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramSuitableCore
 import LogicUnity.CrossRepo.ReflectionTernaryOverlap
 import LogicUnity.CrossRepo.ReflectionDiagramOverlapClique
 import LogicUnity.CrossRepo.ReflectionGameCertificateMerge
+import LogicUnity.CrossRepo.ReflectionCleanCountable
 
 open LogicUnity.CrossRepo
 
@@ -202,3 +203,5 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramGame.ordinalTrap_merge
 #print axioms ReflectionCertificates.DiagramGame.support_of_no_ordinalTrap
 #print axioms ReflectionCertificates.DiagramRecursion.translated_overlap_iterated_cutoff
+#print axioms ReflectionCertificates.countable_clean_stepOne
+#print axioms ReflectionCertificates.exists_countable_clean_twoLeaf_cert

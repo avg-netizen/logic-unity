@@ -37,7 +37,13 @@ Three independently checked steps make up the new construction:
 
 This proves the **Clean** result. The two padded full-base facts,
 one genuine overlapping odd/suitable fact in the full virtual diagram,
-and unconditional general I-1 remain open. The extra claim that the
-carrier can be made countable is not part of this endpoint. In
-particular, the proof does not assume a Condensation or elementary
-embedding axiom for the full virtual diagram.
+and unconditional general I-1 remain open. The proof does not assume a condensation or elementary embedding axiom
+for the full virtual diagram. A later endpoint,
+`ReflectionCertificates.exists_countable_clean_twoLeaf_cert`, also
+checks that the carrier can be made countable. It starts the existing
+finite-response hull from the countable range of the chart, adds only
+finite reflection responses, and inherits the well-order and all
+Clean facts. The pointer and interpolation conditions of the general
+hull kernel are vacuous for this step-one-only system; neither padded
+base fact is added. The reusable restriction is
+`ReflectionCertificates.countable_clean_stepOne`.

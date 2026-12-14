@@ -326,13 +326,13 @@ theorem world_wellFounded [WellFoundedLT Ω] :
 
 /-- This is exactly the ordinal-supply premise of the elementary-hull
 proof on paper; no constructible membership embeddings are assumed. -/
-theorem twoLeaf_of_canonical_supply {κ : Ordinal.{0}}
+theorem twoLeaf_of_canonical_supply_stepOne {κ : Ordinal.{0}}
     (supply : ∀ F : Finset (ForestHeight.Points κ),
       ∃ u v, (∀ x ∈ F, x < u) ∧ u < v ∧
         ∀ G : Finset (ForestHeight.Points κ),
           ∃ t, (∀ z ∈ G, z < t) ∧ RecursiveTriples.T u v t) :
     ∃ S : CleanRows.Sys (World (ForestHeight.Points κ)),
-      ∃ θ, CleanRows.Cert S twoLeaf θ := by
+      (∀ xs l, S.Act xs l → l = 1) ∧ ∃ θ, CleanRows.Cert S twoLeaf θ := by
   let R : CleanRows.Sys (ForestHeight.Points κ) := RecursiveTriples.system
   let P : Reservoir R := Reservoir.of_cofinal R
     (by
@@ -351,7 +351,17 @@ theorem twoLeaf_of_canonical_supply {κ : Ordinal.{0}}
       intro G
       obtain ⟨t,ht,f⟩ := more G
       exact ⟨t,ht,(RecursiveTriples.act_triple u v t).2 f⟩)
-  exact ⟨enlarged P, twoLeaf_of_reservoir P⟩
+  exact ⟨enlarged P,fun _ _ ⟨_,_,_,_,h,_⟩ => h,twoLeaf_of_reservoir P⟩
+
+theorem twoLeaf_of_canonical_supply {κ : Ordinal.{0}}
+    (supply : ∀ F : Finset (ForestHeight.Points κ),
+      ∃ u v, (∀ x ∈ F, x < u) ∧ u < v ∧
+        ∀ G : Finset (ForestHeight.Points κ),
+          ∃ t, (∀ z ∈ G, z < t) ∧ RecursiveTriples.T u v t) :
+    ∃ S : CleanRows.Sys (World (ForestHeight.Points κ)),
+      ∃ θ, CleanRows.Cert S twoLeaf θ := by
+  obtain ⟨S,_,h⟩ := twoLeaf_of_canonical_supply_stepOne supply
+  exact ⟨S,h⟩
 
 end LogicUnity.CrossRepo.ReflectionCertificates.PortConstruction
 
