@@ -22,6 +22,7 @@ import LogicUnity.CrossRepo.ReflectionDiagramWindowCall
 import LogicUnity.CrossRepo.ReflectionDiagramBranchedSpine
 import LogicUnity.CrossRepo.ReflectionDiagramGame
 import LogicUnity.CrossRepo.ReflectionDiagramDisjointTail
+import LogicUnity.CrossRepo.ReflectionDiagramEvenRibbon
 
 open LogicUnity.CrossRepo
 
@@ -151,3 +152,7 @@ open LogicUnity.CrossRepo
 #print axioms ReflectionCertificates.DiagramGame.losing_obstruction
 #print axioms ReflectionCertificates.DiagramGame.Cut.outcome
 #print axioms ReflectionCertificates.DiagramRecursion.even_fact_of_common_tail
+#print axioms ReflectionCertificates.DiagramRecursion.EvenRibbon.ribbon_valid
+#print axioms ReflectionCertificates.DiagramRecursion.EvenRibbon.ribbon_clean
+#print axioms ReflectionCertificates.DiagramRecursion.EvenRibbon.cert_of_tailMap
+#print axioms ReflectionCertificates.DiagramRecursion.EvenRibbon.ranked_of_tailMap
