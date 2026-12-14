@@ -3239,3 +3239,13 @@ over ℚ every valid pattern is certified (so the force is all in the
 well-order); the two-leaf tree (rank ω²) forces a fact topped at the root
 point, which rules out floor-type and translation systems; correction to
 A-R988 §6 (addendum there). No system for rank ω² is known.
+
+## 2026-12-14 · Brute-force checker of reflection systems; hand-off to Codex
+
+Subagent tool `tracks/A-reflection-algebra/code/i1_reflect_check.py`
+(ordinals below ε₀, bounded search for reflections). No candidate system
+containing a twoLeaf pair or a chain passes; obstructions proved by hand
+(H3/H8: no rule graded by distances; H4: Carlson ≤₁ cannot carry them;
+H6: first points must be graded). Remaining runs and tasks are handed to
+Codex: `tracks/A-reflection-algebra/code/i1_reflect_check_HANDOFF.md`.
+Main thread paused at the user's request.
