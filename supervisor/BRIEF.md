@@ -1,5 +1,7 @@
 # Opus 5.5 High continuation brief — logic-unity (failover 2026-12-10 08:35 CST)
 
+> **I-1 vocabulary (2026-12-14, user):** "general I-1" / "the general I-1 programme" means Carlson's original patterns-of-embeddings programme, not the Lean predicate `general_i1` (rank existence for Qi's patterns, one narrow component). Read [`I1-PROGRAMME.md`](../I1-PROGRAMME.md) first.
+
 Authorized session: `c9867e27-8c9d-43a2-8fbd-7a851679f869` (`claude-opus-5-5`, high effort, tmux pane `%8`).
 **Failover note:** Fable 5.2 High exhausted its weekly quota at 08:12 CST (`resets Dec 15, 11pm`). Per explicit user authorization, the session has switched to **Opus 5.5 High** (working primarily in **Lean 4** on `projects/logic-unity/`, with **Codex / Astra 6.2 xhigh** collaboration authorized) through **2026-12-10 16:00 CST**.
 

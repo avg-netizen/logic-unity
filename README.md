@@ -1,5 +1,7 @@
 # logic-unity
 
+> **I-1 vocabulary (2026-12-14, user):** "general I-1" / "the general I-1 programme" means Carlson's original patterns-of-embeddings programme, not the Lean predicate `general_i1` (rank existence for Qi's patterns, one narrow component). Read [`I1-PROGRAMME.md`](I1-PROGRAMME.md) first.
+
 Private. Opened 2026-12-09.
 
 ## I-1 · A literal pattern of rank exactly L(1) below the first BO child · 2026-12-13
