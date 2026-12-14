@@ -24,7 +24,7 @@ structure Good (S : Op → Op) (T : Op → Op) : Prop where
   cal : ∀ {f g : Op}, Calibrates f g → Calibrates (S f) (T g)
   delta : ∀ {g : Op}, Exp g → T (Delta g) = T g
   raises : Raises T
-  zero : ∀ f : Op, S f 0 = f 0
+  zero : ∀ f : Op, f 0 ≤ S f 0
   fixT : ∀ {f g : Op}, Calibrates f g → ∀ s, f (T g s) = T g s
   down : ∀ {f g : Op}, Calibrates f g → ∀ z, S f z = z → f z = z
 
@@ -240,8 +240,8 @@ theorem Lv_zero_mono (G : Good S T) (c : Calibrates f g) {j a : O} (h : j ≤ a)
   | zero => rw [le_zero_iff.1 h]
   | add_one a ih =>
     rcases h.lt_or_eq with hlt | rfl
-    · rw [Lv_succ,G.zero]
-      exact ih (Order.lt_add_one_iff.1 hlt)
+    · rw [Lv_succ]
+      exact (ih (Order.lt_add_one_iff.1 hlt)).trans (G.zero _)
     · exact le_rfl
   | limit l hl _ =>
     rcases h.lt_or_eq with hlt | rfl
@@ -347,7 +347,7 @@ theorem good_succ (G : Good S T) : Good (Sx S) (Tx T) where
     exact ⟨⟨H.1.1,(Sx_fixed_iff G c _).2 H.1.2⟩,fun z hz => H.2 ⟨hz.1,(Sx_fixed_iff G c _).1 hz.2⟩⟩
   delta := Tx_delta G
   raises := Tx_raises G
-  zero := fun _ => Sx_zero
+  zero := fun _ => Sx_zero.ge
   fixT := fun {f g} c s => by
     have h := (Tx_next G c s).1.2 0 (opow_pos _ omega0_pos)
     rwa [Lv_zero] at h
@@ -361,7 +361,7 @@ theorem good_base : Good diagonal (B 1) where
   cal := fun c => push_calibrates c
   delta := fun hg => push_delta hg
   raises := raises_B 1
-  zero := fun f => by change veblenWith f 0 0 = f 0; rw [veblenWith_zero]
+  zero := fun f => by change f 0 ≤ veblenWith f 0 0; rw [veblenWith_zero]
   fixT := fun {f g} c s => by
     have h := (push_value c s).1.2 0 (opow_pos _ omega0_pos)
     rwa [veblenWith_zero] at h

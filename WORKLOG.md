@@ -2996,3 +2996,13 @@ lower bound for gain 2 at an inner level. `TotalCaps` tested on
 3,000,000 core codes with the Python supplier, no failure; its proof is
 the correctness of the calculator, not a syntactic remark. Nothing
 proved this round.
+
+## 2026-12-13 · Option 1, round 2: good pairs at every ordinal depth (A-R971); Gemini G9, G11 filed
+
+`CrossRepo/DepthHierarchy.lean`: `good_depth : ∀ a, Good (D a) (E a)`,
+with a limit step modelled on `calibrate_next`; `D_nat`, `E_nat`,
+`range_limit`, `depth_omega_least`. `Good.zero` weakened to an inequality
+in `OpusA4/General.lean` (its one use needs no more) and the dependents
+rebuilt. `DepthOmega.lean`: depth ω over the scale starts at the small
+Veblen ordinal and its range is the set of sources of a^ω. G9 (build a
+`Presentation` before attacking `TotalCaps`) and G11 (literature) filed.
