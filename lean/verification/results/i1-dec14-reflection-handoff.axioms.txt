@@ -244,3 +244,17 @@
 'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.root_unbounded_width' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.windowCaller_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.windowCaller_case' depends on axioms: [propext,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.windowCaller_chain' depends on axioms: [propext]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.windowCaller_moves' depends on axioms: [propext,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.windowCaller_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.windowCompleted_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
