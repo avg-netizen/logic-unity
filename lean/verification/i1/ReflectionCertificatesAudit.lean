@@ -1,7 +1,8 @@
 import LogicUnity.CrossRepo.ReflectionCertificatesClean
 import LogicUnity.CrossRepo.ReflectionRankBound
+import LogicUnity.CrossRepo.ReflectionCompletion
 
-/-! Axiom audit for the certificate theorems (A-R988, A-R989). -/
+/-! Axiom audit for the certificate theorems (A-R988 to A-R990). -/
 
 open LogicUnity.CrossRepo.ReflectionCertificates
 
@@ -24,3 +25,9 @@ open LogicUnity.CrossRepo.ReflectionCertificates
 #print axioms CleanRows.caller_ranked
 #print axioms CleanRows.cert_step
 #print axioms CleanRows.rank_lt_top
+#print axioms LogicUnity.CrossRepo.ReflectionCompletion.cert_comp
+#print axioms LogicUnity.CrossRepo.ReflectionCompletion.cert_fullcomp
+#print axioms LogicUnity.CrossRepo.ReflectionCompletion.cert_complete
+#print axioms LogicUnity.CrossRepo.ReflectionCompletion.cert_M
+#print axioms LogicUnity.CrossRepo.ReflectionCompletion.acc_of_imageCert
+#print axioms LogicUnity.CrossRepo.ReflectionCompletion.ranked_of_imageCert

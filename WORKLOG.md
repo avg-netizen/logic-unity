@@ -3221,3 +3221,13 @@ pattern lands on a certified pattern with smaller top) and `rank_lt_top`
 Three subagents launched at the user's request: a brute-force checker of
 candidate systems, completion under an image axiom (Lean), and the
 converse (ranked ⟹ certified).
+
+## 2026-12-14 · Completion under an image axiom (A-R990)
+
+Subagent, filed and built by the main thread. `ReflectionCompletion.lean`:
+with one extra axiom on the system (`ImageSys.image`: the points
+completion inserts exist, as images under the fact's map), completion
+keeps the certificate and its top point, so `M` lowers the top, and
+every valid pattern with a certificate in an `ImageSys` over a well-order
+has a rank (`ranked_of_imageCert`). General I-1 is reduced to the
+existence of such certificates; none is constructed.
