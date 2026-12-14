@@ -26,17 +26,22 @@ open RawBLPWellFormed RawOrderedCopy RawCallOrder RawMacroLeaves
 open RawTransientClosure RawAffineTransient
 open ReflectionCertificates
 
+/-- The facts and ordered names required by one completion request. -/
+def ImageAt {Ω : Type*} [LinearOrder Ω] (S : Sys Ω)
+    (xs : List Ω) (l : ℕ) (us : List Ω) : Prop :=
+  ∃ ys : List Ω, ys.length = us.length ∧ ys.Pairwise (· < ·) ∧
+    (∀ y ∈ ys, (∀ x ∈ xs.dropLast, x < y) ∧ (∀ x ∈ xs.drop (2 * l), y < x)) ∧
+    (∀ k, k < us.length →
+      S.Fact (xs.take l ++ us.take (k + 1) ++ (xs.drop l).dropLast ++ ys.take (k + 1))
+        (l + k + 1)) ∧
+    S.Fact (xs.take l ++ us ++ (xs.drop l).dropLast ++ ys ++ xs.drop (2 * l)) (l + us.length)
+
 /-- A system of facts with the image axiom: the points that completion inserts exist. -/
 structure ImageSys (Ω : Type*) [LinearOrder Ω] extends Sys Ω where
   image : ∀ (xs : List Ω) (l : ℕ) (us : List Ω), Fact xs l → xs.length = 2 * l + 1 → 2 ≤ l →
     us ≠ [] → us.Pairwise (· < ·) →
     (∀ u ∈ us, (∀ x ∈ xs.take l, x < u) ∧ (∀ x ∈ xs.drop l, u < x)) →
-    ∃ ys : List Ω, ys.length = us.length ∧ ys.Pairwise (· < ·) ∧
-      (∀ y ∈ ys, (∀ x ∈ xs.dropLast, x < y) ∧ (∀ x ∈ xs.drop (2 * l), y < x)) ∧
-      (∀ k, k < us.length →
-        Fact (xs.take l ++ us.take (k + 1) ++ (xs.drop l).dropLast ++ ys.take (k + 1))
-          (l + k + 1)) ∧
-      Fact (xs.take l ++ us ++ (xs.drop l).dropLast ++ ys ++ xs.drop (2 * l)) (l + us.length)
+    ImageAt toSys xs l us
 
 variable {Ω : Type*} [LinearOrder Ω]
 
@@ -100,13 +105,19 @@ theorem compPts_range {θ : ℕ → Ω} {i u : ℕ} {ys : List Ω} (len : ys.len
 /-- **The completion step.**  Under the image axiom, a certificate of `P` gives a
 certificate of `comp P i T` (for a suitable row `i` and names `T` in its gap) with the
 *same* top point. -/
-theorem cert_comp (S : ImageSys Ω) {P : Pat} (v : Valid P) {i : ℕ} (pos : 0 < i)
+theorem cert_comp_at (S : Sys Ω) {P : Pat} (v : Valid P) {i : ℕ} (pos : 0 < i)
     (inP : i ≤ P.length) {r : Row × ℕ} (eq : P[i - 1]'(by omega) = r)
     (suit : suitable r.1 = true) (T : Row)
     (ord : Increasing (T.insertionSort (· ≤ ·)))
     (bin : ∀ x ∈ T.insertionSort (· ≤ ·), gapLo r < x ∧ x < gapHi r)
-    {θ : ℕ → Ω} (c : Cert S.toSys P θ) :
-    ∃ θ', Cert S.toSys (comp P i T) θ' ∧ θ' ((comp P i T).length + 1) = θ (P.length + 1) := by
+    {θ : ℕ → Ω} (c : Cert S P θ)
+    (provide : S.Fact (r.1.map θ) r.2 → (r.1.map θ).length = 2 * r.2 + 1 → 2 ≤ r.2 →
+      ((T.insertionSort (· ≤ ·)).map θ) ≠ [] →
+      ((T.insertionSort (· ≤ ·)).map θ).Pairwise (· < ·) →
+      (∀ u ∈ (T.insertionSort (· ≤ ·)).map θ,
+        (∀ x ∈ (r.1.map θ).take r.2, x < u) ∧ (∀ x ∈ (r.1.map θ).drop r.2, u < x)) →
+      ImageAt S (r.1.map θ) r.2 ((T.insertionSort (· ≤ ·)).map θ)) :
+    ∃ θ', Cert S (comp P i T) θ' ∧ θ' ((comp P i T).length + 1) = θ (P.length + 1) := by
   classical
   have last : P[i - 1]? = some r :=
     (List.getElem?_eq_getElem (by omega)).trans (congrArg some eq)
@@ -121,7 +132,7 @@ theorem cert_comp (S : ImageSys Ω) {P : Pat} (v : Valid P) {i : ℕ} (pos : 0 <
     simp only [compBlock, completedCore, List.append_assoc]
     rfl
   rw [e]
-  generalize T.insertionSort (· ≤ ·) = Sx at ord bin z
+  generalize T.insertionSort (· ≤ ·) = Sx at ord bin z provide
   generalize hu : Sx.length = u at z
   have row : RowAt i r := by
     have := v.rows (i - 1) (by omega)
@@ -170,7 +181,7 @@ theorem cert_comp (S : ImageSys Ω) {P : Pat} (v : Valid P) {i : ℕ} (pos : 0 <
     simp at hu
     omega
   obtain ⟨ys, ylen, ypair, ybound, yrows, yfinal⟩ :=
-    S.image (r.1.map θ) r.2 (Sx.map θ) fact (by simp [sz]) l2 usNe usPair usB
+    provide fact (by simp [sz]) l2 usNe usPair usB
   rw [List.length_map, hu] at ylen
   have dropEq : (r.1.map θ).drop (2 * r.2) = [θ (i + 1)] := by
     rw [← List.map_drop, List.drop_eq_getElem_cons (by omega), nextEq,
@@ -265,10 +276,35 @@ theorem cert_comp (S : ImageSys Ω) {P : Pat} (v : Valid P) {i : ℕ} (pos : 0 <
     congr 1
     omega
 
+/-- Unrestricted image supply gives the original completion theorem. -/
+theorem cert_comp (S : ImageSys Ω) {P : Pat} (v : Valid P) {i : ℕ} (pos : 0 < i)
+    (inP : i ≤ P.length) {r : Row × ℕ} (eq : P[i - 1]'(by omega) = r)
+    (suit : suitable r.1 = true) (T : Row)
+    (ord : Increasing (T.insertionSort (· ≤ ·)))
+    (bin : ∀ x ∈ T.insertionSort (· ≤ ·), gapLo r < x ∧ x < gapHi r)
+    {θ : ℕ → Ω} (c : Cert S.toSys P θ) :
+    ∃ θ', Cert S.toSys (comp P i T) θ' ∧ θ' ((comp P i T).length + 1) = θ (P.length + 1) :=
+  cert_comp_at S.toSys v pos inP eq suit T ord bin c (S.image _ _ _)
+
+/-- Only the actual chain queried by `fullcomp` needs an image, for a current
+valid certified context. No supply is requested for the empty chain. -/
+def ChainImage (S : Sys Ω) : Prop :=
+  ∀ (P : Pat), Valid P → ∀ (k : ℕ) (idx : k < P.length), suitable P[k].1 = true →
+    ∀ (θ : ℕ → Ω), Cert S P θ →
+    let r := P[k]
+    let us := ((inserted P (gapLo r) (gapHi r)).insertionSort (· ≤ ·)).map θ
+    S.Fact (r.1.map θ) r.2 → (r.1.map θ).length = 2 * r.2 + 1 → 2 ≤ r.2 →
+    us ≠ [] → us.Pairwise (· < ·) →
+    (∀ u ∈ us, (∀ x ∈ (r.1.map θ).take r.2, x < u) ∧ (∀ x ∈ (r.1.map θ).drop r.2, u < x)) →
+    ImageAt S (r.1.map θ) r.2 us
+
+theorem ImageSys.chainImage (S : ImageSys Ω) : ChainImage S.toSys :=
+  fun _ _ _ _ _ _ _ => S.image _ _ _
+
 /-- `fullcomp` at a suitable row keeps a certificate and its top point. -/
-theorem cert_fullcomp (S : ImageSys Ω) {P : Pat} (v : Valid P) {k : ℕ} (idx : k < P.length)
-    (suit : suitable P[k].1 = true) {θ : ℕ → Ω} (c : Cert S.toSys P θ) :
-    ∃ θ', Cert S.toSys (fullcomp P (k + 1)) θ' ∧
+theorem cert_fullcomp_chain (S : Sys Ω) (supply : ChainImage S) {P : Pat} (v : Valid P) {k : ℕ} (idx : k < P.length)
+    (suit : suitable P[k].1 = true) {θ : ℕ → Ω} (c : Cert S P θ) :
+    ∃ θ', Cert S (fullcomp P (k + 1)) θ' ∧
       θ' ((fullcomp P (k + 1)).length + 1) = θ (P.length + 1) := by
   let r := P[k]
   let T := inserted P (gapLo r) (gapHi r)
@@ -280,23 +316,24 @@ theorem cert_fullcomp (S : ImageSys Ω) {P : Pat} (v : Valid P) {k : ℕ} (idx :
     rfl
   have h := inserted_sort v (lo := gapLo r) bound
   rw [defn]
-  exact cert_comp S v (i := k + 1) (by omega) (by omega) (r := r) (by congr 1) suit T h.1 h.2 c
+  exact cert_comp_at S v (i := k + 1) (by omega) (by omega) (r := r) (by congr 1) suit T h.1 h.2 c
+    (supply P v k idx suit θ c)
 
 /-- The fold of `M`: completing at a decreasing list of suitable rows keeps a certificate
 and its top point. -/
-theorem cert_complete (S : ImageSys Ω) {Q : Pat} :
+theorem cert_complete_chain (S : Sys Ω) (supply : ChainImage S) {Q : Pat} :
     ∀ (is : List ℕ) {P : Pat} {θ : ℕ → Ω}, Valid P → List.Pairwise (· > ·) is →
       (∀ k ∈ is, ∃ h : k < P.length, ∃ g : k < Q.length, P[k] = Q[k] ∧
         suitable Q[k].1 = true) →
-      Cert S.toSys P θ →
-      ∃ θ', Cert S.toSys (is.foldl (fun X k => fullcomp X (k + 1)) P) θ' ∧
+      Cert S P θ →
+      ∃ θ', Cert S (is.foldl (fun X k => fullcomp X (k + 1)) P) θ' ∧
         θ' ((is.foldl (fun X k => fullcomp X (k + 1)) P).length + 1) = θ (P.length + 1)
   | [], _, θ, _, _, _, c => ⟨θ, c, rfl⟩
   | k :: K, P, θ, v, order, items, c => by
     obtain ⟨hk, hq, eq, suit⟩ := items k (List.mem_cons_self ..)
     have good : suitable P[k].1 = true := by rwa [eq]
     obtain ⟨new, kept, len⟩ := fullcomp_post v hk good
-    obtain ⟨θ₁, c₁, top₁⟩ := cert_fullcomp S v hk good c
+    obtain ⟨θ₁, c₁, top₁⟩ := cert_fullcomp_chain S supply v hk good c
     have items' : ∀ j ∈ K, ∃ h : j < (fullcomp P (k + 1)).length, ∃ g : j < Q.length,
         (fullcomp P (k + 1))[j] = Q[j] ∧ suitable Q[j].1 = true := by
       intro j hj
@@ -306,20 +343,20 @@ theorem cert_complete (S : ImageSys Ω) {Q : Pat} :
       have eq' := kept.getElem jl
       rw [List.getElem_take] at eq'
       exact ⟨jp.trans_le len, jq, eq'.symm.trans same, fit⟩
-    obtain ⟨θ₂, c₂, top₂⟩ := cert_complete S K new (List.pairwise_cons.mp order).2 items' c₁
+    obtain ⟨θ₂, c₂, top₂⟩ := cert_complete_chain S supply K new (List.pairwise_cons.mp order).2 items' c₁
     exact ⟨θ₂, c₂, top₂.trans top₁⟩
 
 /-- **`M` with completion.**  Under the image axiom a certificate of a valid pattern gives
 one of its `M` call with a strictly smaller top point: the copy lowers it, and every
 completion keeps it. -/
-theorem cert_M (S : ImageSys Ω) {P Q : Pat} (v : Valid P) (run : M P = some Q)
-    {θ : ℕ → Ω} (c : Cert S.toSys P θ) :
-    ∃ θ', Cert S.toSys Q θ' ∧ θ' (Q.length + 1) < θ (P.length + 1) := by
+theorem cert_M_chain (S : Sys Ω) (supply : ChainImage S) {P Q : Pat} (v : Valid P) (run : M P = some Q)
+    {θ : ℕ → Ω} (c : Cert S P θ) :
+    ∃ θ', Cert S Q θ' ∧ θ' (Q.length + 1) < θ (P.length + 1) := by
   unfold M at run
   obtain ⟨C, cp, rfl⟩ := Option.map_eq_some_iff.mp run
   have h := copied_valid v cp
-  obtain ⟨θ₁, c₁, lt⟩ := cert_copied S.toSys v cp c
-  obtain ⟨θ₂, c₂, eq⟩ := cert_complete S (Q := C)
+  obtain ⟨θ₁, c₁, lt⟩ := cert_copied S v cp c
+  obtain ⟨θ₂, c₂, eq⟩ := cert_complete_chain S supply (Q := C)
     ((List.range C.length).reverse.filter (fun k => suitable (C.getD k ([], 0)).1)) h
     (List.Pairwise.sublist (List.filter_sublist ..) List.pairwise_lt_range.reverse)
     (by
@@ -332,9 +369,9 @@ theorem cert_M (S : ImageSys Ω) {P Q : Pat} (v : Valid P) (run : M P = some Q)
 
 /-- **Every valid certified pattern is accessible**, over a well-order and under the
 image axiom.  No restriction on the class of patterns and no `calm` hypothesis. -/
-theorem acc_of_imageCert [WellFoundedLT Ω] (S : ImageSys Ω) {P : Pat} {θ : ℕ → Ω}
-    (v : Valid P) (c : Cert S.toSys P θ) : Acc (StepR rawStep) P := by
-  suffices H : ∀ cap : Ω, ∀ P θ, θ (P.length + 1) = cap → Valid P → Cert S.toSys P θ →
+theorem acc_of_chainCert [WellFoundedLT Ω] (S : Sys Ω) (supply : ChainImage S) {P : Pat} {θ : ℕ → Ω}
+    (v : Valid P) (c : Cert S P θ) : Acc (StepR rawStep) P := by
+  suffices H : ∀ cap : Ω, ∀ P θ, θ (P.length + 1) = cap → Valid P → Cert S P θ →
       Acc (StepR rawStep) P from H _ P θ rfl v c
   intro cap
   induction cap using WellFoundedLT.induction with
@@ -347,7 +384,7 @@ theorem acc_of_imageCert [WellFoundedLT Ω] (S : ImageSys Ω) {P : Pat} {θ : �
       have := v.base_len
       by_contra! no
       exact step_zero (by simp [Raw.case, show P.length = 2 by omega]) hm
-    suffices goal : ∃ θ', Cert S.toSys Q θ' ∧ θ' (Q.length + 1) < θ (P.length + 1) by
+    suffices goal : ∃ θ', Cert S Q θ' ∧ θ' (Q.length + 1) < θ (P.length + 1) by
       obtain ⟨θ', c', lt⟩ := goal
       exact ih _ (top ▸ lt) Q θ' rfl vQ c'
     cases e : Raw.case P with
@@ -365,7 +402,7 @@ theorem acc_of_imageCert [WellFoundedLT Ω] (S : ImageSys Ω) {P : Pat} {θ : �
       have two : 2 ^ (m + 1) = (2 ^ (m + 1) - 1) + 1 := by
         have := Nat.one_le_two_pow (n := m + 1)
         omega
-      obtain ⟨θ', c', inv⟩ := cert_copies S.toSys v pa le c (2 ^ (m + 1) - 1)
+      obtain ⟨θ', c', inv⟩ := cert_copies S v pa le c (2 ^ (m + 1) - 1)
       rw [← two] at c'
       refine ⟨θ', c', ?_⟩
       have lenQ : (Y.take (a - 1) ++ copies a (Y.drop (a - 1)) (2 ^ (m + 1))).length + 1 =
@@ -382,13 +419,41 @@ theorem acc_of_imageCert [WellFoundedLT Ω] (S : ImageSys Ω) {P : Pat} {θ : �
     | M =>
       have run : M P = some Q :=
         (show m = 0 ∧ M P = some Q by simpa [rawStep, e] using hm).2
-      exact cert_M S v run c
+      exact cert_M_chain S supply v run c
 
 /-- **General I-1 from certificates.**  A valid pattern with a certificate in a system
 with the image axiom over a well-order has a rank. -/
+theorem ranked_of_chainCert [WellFoundedLT Ω] (S : Sys Ω) (supply : ChainImage S) {P : Pat} {θ : ℕ → Ω}
+    (v : Valid P) (c : Cert S P θ) : Ranked P :=
+  (ranked_iff_acc v).mpr (acc_of_chainCert S supply v c)
+
+theorem cert_fullcomp (S : ImageSys Ω) {P : Pat} (v : Valid P) {k : ℕ} (idx : k < P.length)
+    (suit : suitable P[k].1 = true) {θ : ℕ → Ω} (c : Cert S.toSys P θ) :
+    ∃ θ', Cert S.toSys (fullcomp P (k + 1)) θ' ∧
+      θ' ((fullcomp P (k + 1)).length + 1) = θ (P.length + 1) :=
+  cert_fullcomp_chain S.toSys S.chainImage v idx suit c
+
+theorem cert_complete (S : ImageSys Ω) {Q : Pat} :
+    ∀ (is : List ℕ) {P : Pat} {θ : ℕ → Ω}, Valid P → List.Pairwise (· > ·) is →
+      (∀ k ∈ is, ∃ h : k < P.length, ∃ g : k < Q.length, P[k] = Q[k] ∧
+        suitable Q[k].1 = true) →
+      Cert S.toSys P θ →
+      ∃ θ', Cert S.toSys (is.foldl (fun X k => fullcomp X (k + 1)) P) θ' ∧
+        θ' ((is.foldl (fun X k => fullcomp X (k + 1)) P).length + 1) = θ (P.length + 1) :=
+  cert_complete_chain S.toSys S.chainImage
+
+theorem cert_M (S : ImageSys Ω) {P Q : Pat} (v : Valid P) (run : M P = some Q)
+    {θ : ℕ → Ω} (c : Cert S.toSys P θ) :
+    ∃ θ', Cert S.toSys Q θ' ∧ θ' (Q.length + 1) < θ (P.length + 1) :=
+  cert_M_chain S.toSys S.chainImage v run c
+
+theorem acc_of_imageCert [WellFoundedLT Ω] (S : ImageSys Ω) {P : Pat} {θ : ℕ → Ω}
+    (v : Valid P) (c : Cert S.toSys P θ) : Acc (StepR rawStep) P :=
+  acc_of_chainCert S.toSys S.chainImage v c
+
 theorem ranked_of_imageCert [WellFoundedLT Ω] (S : ImageSys Ω) {P : Pat} {θ : ℕ → Ω}
     (v : Valid P) (c : Cert S.toSys P θ) : Ranked P :=
-  (ranked_iff_acc v).mpr (acc_of_imageCert S v c)
+  ranked_of_chainCert S.toSys S.chainImage v c
 
 end LogicUnity.CrossRepo.ReflectionCompletion
 

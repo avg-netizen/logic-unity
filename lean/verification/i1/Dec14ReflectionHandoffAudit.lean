@@ -1,0 +1,21 @@
+import LogicUnity.CrossRepo.ReflectionInterpolation
+import LogicUnity.CrossRepo.ReflectionForestHeight
+import LogicUnity.CrossRepo.ReflectionForestOrbit
+
+open LogicUnity.CrossRepo
+
+#print axioms ReflectionCompletion.cert_comp_at
+#print axioms ReflectionCompletion.cert_M_chain
+#print axioms ReflectionCompletion.ranked_of_chainCert
+#print axioms ReflectionCompletion.Along.iterate
+#print axioms ReflectionCompletion.ImageSys.singleInterp
+#print axioms ReflectionCompletion.ImageSys.ofSingleInterp
+#print axioms ReflectionCompletion.ranked_of_singleInterp
+#print axioms ReflectionCompletion.ranked_of_chainSingleInterp
+#print axioms ReflectionOrbitIndex.not_init_affine
+#print axioms ReflectionOrbitIndex.not_bo_affine
+#print axioms ReflectionOrbitIndex.orbitIndex_edge
+#print axioms ReflectionCertificates.ForestOrbit.cert_of_orbit
+#print axioms ReflectionCertificates.ForestHeight.stack_gap
+#print axioms ReflectionCertificates.ForestHeight.twoLeaf_gap
+#print axioms ReflectionCertificates.ForestHeight.no_twoLeaf_below

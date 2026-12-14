@@ -1,0 +1,33 @@
+'LogicUnity.CrossRepo.ReflectionCompletion.cert_comp_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.cert_M_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.ranked_of_chainCert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.Along.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.ImageSys.singleInterp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.ImageSys.ofSingleInterp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.ranked_of_singleInterp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCompletion.ranked_of_chainSingleInterp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionOrbitIndex.not_init_affine' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionOrbitIndex.not_bo_affine' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionOrbitIndex.orbitIndex_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestOrbit.cert_of_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestHeight.stack_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestHeight.twoLeaf_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.ReflectionCertificates.ForestHeight.no_twoLeaf_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
