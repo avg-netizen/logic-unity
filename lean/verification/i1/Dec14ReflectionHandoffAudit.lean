@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.RawAffineProjection
 import LogicUnity.CrossRepo.RawMinimalBadSpine
 import LogicUnity.CrossRepo.ReflectionDiagramUnmaskedOverlap
 import LogicUnity.CrossRepo.ReflectionDiagramExcessObstruction
@@ -282,3 +283,16 @@ open LogicUnity.CrossRepo
 #print axioms RawMinimalBadSpine.first_bad_active
 #print axioms RawMinimalBadSpine.first_bad_frame_rank
 #print axioms RawMinimalBadSpine.failure_iff_permanently_ranked_frames
+
+#print axioms RawAffineProjection.shadowRow_shift
+#print axioms RawAffineProjection.shadow_limit
+#print axioms RawAffineProjection.shadow_affine_M
+#print axioms RawAffineProjection.shadowFits_iff
+#print axioms RawAffineProjection.infinitely_many_failed_shadow_tests
+#print axioms RawAffineProjection.infinitely_many_nonaffine_M
+#print axioms RawAffineProjection.failure_iff_shadow_obstruction
+#print axioms RawAffineProjection.shadow_controls
+#print axioms RawAffineProjection.hiddenMove_complete
+#print axioms RawAffineProjection.hiddenMove_nonaffine
+
+#print axioms RawAffineProjection.infinitely_many_failed_cut_shadow_tests
