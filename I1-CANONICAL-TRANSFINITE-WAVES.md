@@ -1,9 +1,9 @@
 # Exact terminal waves through ω^(ω·3)
 
-**Status.** Lean checks the exact native classification through θ·2
+**Status.** Lean checks the exact native classification through θ·3
 (θ = ω^(ω+ω)), including the first long wave, a truly nested ordinary
-row, and a strict bound θ·4 on nonterminal roofs. Classification above
-θ·2 through ω^(ω·3), the stronger nonterminal bound there, and the
+row, and a strict bound θ·5 on nonterminal roofs. Classification above
+θ·3 through ω^(ω·3), the stronger nonterminal bound there, and the
 two-scale signed finite normal form are still on paper. The exact
 finite induced-cover comparator is checked separately.
 
@@ -671,5 +671,17 @@ nonterminal maps: a cap strictly above θ·2 sees an actual roof with
 earlier roofs cofinal below it. No cap at or below θ·2 sees such a point,
 because θ·2 itself is masked in its own view. Therefore any canonical
 elementary cap map into the region above θ·2 must have source strictly
-above θ·2. The first new limit above these finite bands remains to be
-checked.
+above θ·2. The transfinite continuation is checked below.
+
+## Exact next strip, through θ·3
+
+`ReflectionAfterFirstLong` checks the full boundary grid through the
+next macro boundary without treating the long roof at θ·2 as an ordinary
+successor roof. Every cap map to a later cap has source above θ·2 by the
+visible accumulated roof test. For a terminal cap map this fixes θ·2;
+finite relative marker runs from index ρ·2 then find a fixed boundary
+above any shorter proposed source at every limit in this next strip.
+The result classifies all ordinary bands through θ·3, leaves θ·2 as the
+only long roof in scope, and excludes every row at θ·3 itself. Unique
+heads through θ·3 force all nonterminal roofs strictly above θ·5.
+The computed signed cover comparator still stops at θ·2.
