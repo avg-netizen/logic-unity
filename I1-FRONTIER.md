@@ -1,5 +1,6 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1083 (Lean, II-7 opened):** pure R₃ initial reduct for every n (`lower_agreement_of_diagonal`), every <₃-source > ε₀·(ω+1); Wilken 2020: least <₃-pair υ_{ω²} <₃ υ_{ω²+2} (literature); remaining lower bound reduced to a pure-R₂ statement beyond the core.
 > **A-R1081/1082 (Lean):** Hardy visibility below ε₁ (total F ⇒ 2^(H_α(m)) ≤ F(m+|P|), α < ε₁); **ε_{ω^ω} ≤ σ**, and σ = ε_{ω^ω} ⇐ upper witnesses (U_n) (open, smallest case n = 1).
 
 > **A-R1076 (Fable F7, Lean):** depth-(k+1) nests have top ≥ ε_k for all k; **ε_ω < B(1) and ε_ω < σ** unconditionally (σ ≠ ε_ω); candidate σ = ε_{ω^ω} (hand).
