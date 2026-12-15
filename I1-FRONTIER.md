@@ -4,6 +4,7 @@
 
 > **A-R1069 (Fable F5, Lean):** G35 — no coherent limit splice (no seeds, no limit union) below edge = ω^(ω·3)+cutoff+cutoff; suitable rows have shared pin ≥ edge; cap colours S^e_k empty there.
 
+> **A-R1072 (Lean):** SameCapBlock ⟺ an ordinal depth realization (`block_iff_realization`); a limit LD structure with Laver–Steel at each limit cap suffices (`general_rank_of_F_and_limit`) — the I3-side content (paper: needs Σ¹₁-elementarity / E₁-type hypotheses, unverified).
 > **A-R1070 (Lean):** sharpened to total F + `ValBlock` (realized valuation keys) ⇒ every valid pattern ranked; ValBlock ⟺ NumLess well-founded on HighKey and on LowKey; the fixed region does not suffice (`realized_escape`).
 > **A-R1068 (Lean): total Laver F + `SameCapBlock` ⇒ every valid pattern ranked** (`general_rank_of_F_and_block`); SameCapBlock = well-ordering of the direct limit of finite depth chains under the Laver-table `depthMap`, per orbit of cap tops; branch (i) (A-R1067) is its dyadic special case.
 > **A-R1066/1067 (Lean):** Laver-F converse needs tapes of unknown rank (any ranked supplier family would prove F total); transported-cap half of Dot's route ⟺ well-founded bands of the critical-level direct limit along u_(n+1)=u_n·u_n (`capLT_wf_iff_bands`), necessary for the route (`bands_of_accessible_roots`).
