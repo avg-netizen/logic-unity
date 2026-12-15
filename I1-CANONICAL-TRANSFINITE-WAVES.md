@@ -613,3 +613,16 @@ only the standard Lean axioms.
   cannot be a roof if each shorter positive source cap misses some
   derivative. This implication is kernel-checked; its premises on any new
   ordinal limit above θ are not claimed here.
+
+### Native row transport on the moving tail
+
+`ReflectionTranslatedCells` checks the shift to an arbitrary ordinal
+base and provides a chart criterion. `ReflectionOrdinaryWaveTail`
+checks the actual row chart on [D(η), D(η+α)) for limit α whenever the
+ordinary classification is true strictly inside that interval. The
+unique coordinates of the head and the roof force all intervening
+entries into the same cell; conversely every allowed passive tuple in
+a cell gives the native Fact. Thus absence as well as presence is
+preserved. `ordinaryTailIso_below_cutoff` gives the chart without a new
+assumption as long as the interval lies below θ. Attaching the common
+prefix and paired cap and applying this to θ·2 are separate steps.
