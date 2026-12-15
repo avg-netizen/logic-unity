@@ -1,8 +1,9 @@
 # Exact terminal waves through ω^(ω·3)
 
-**Status.** The classifications, ordered-sum existence proofs and
-finite normal forms are on paper. The last section iterates the
-first two-scale classification up to ω^(ω·3). Lean checks the local semantics of the roof and
+**Status.** The classification through θ = ω^(ω+ω) is now checked
+in Lean. The classification above θ, long-wave existence arguments,
+and two-scale signed finite normal form are on paper. The last section
+iterates the first two-scale classification up to ω^(ω·3). Lean checks the local semantics of the roof and
 boundary tests, finite instruction transport, protection of the
 earlier intervals, the greatest-boundary test, and the forced shape
 and endpoints in the next interval (`ReflectionWaveBoundary.lean`). Lean also checks the macro-boundary predicates and their finite
@@ -569,3 +570,28 @@ proposed smaller source misses a finitely reachable boundary.
 Two printed declarations use standard axioms only. This closes
 the first finite-index classification, not the later
 transfinite or two-scale inductions.
+
+## Checked transfinite induction and unconditional exclusion
+
+`ReflectionTransfiniteNames` verifies that the kth finite
+boundary derivative corresponds to divisibility of the index
+by ω^k. Its finite navigation proof visits every index below
+ω^ω, by division into the highest power, a finite quotient,
+and a smaller remainder. `ReflectionTransfiniteWaveInduction`
+checks the actual closed-boundary enumeration, exact ordinary
+waves throughout [0, θ], and exclusion at every limit
+boundary in that interval. In particular the first part of
+this note supersedes the earlier paper-only status: it is
+kernel-checked, with no premise about an external model.
+
+There is an unconditional checked consequence even beyond
+that classified region: a nonterminal first head cannot lie
+at or below θ, since it would need cofinally many singleton
+heads at an earlier roof which has at most one. The two
+strong gaps give `nonterminal_after_three_blocks`:
+every nonterminal roof is strictly above θ+θ+θ, including
+step-one roofs. The stronger two-scale bound in the paper
+section is not yet checked.
+
+Five new printed declarations across the two modules use
+only the standard Lean axioms.
