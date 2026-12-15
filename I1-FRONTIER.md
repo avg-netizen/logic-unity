@@ -1,5 +1,6 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **Update:** A-R1057 (Fable F1, Lean): κ-index law — value index = κ-index, ν = lh(σ), encoder = ξ ↦ lh(κ_ξ).
 > **Update (main thread, 2026-12-15 ~10:30Z):** A-R1054 (W(k,n) = R_k + ε₀·(ω·k+1) + n; R₁ = ε₀; R_k = ε₀^k open), A-R1056 (Gemini Lean: σ ≥ ε₀·ω^(ω²+ω), σ+1 < ν ≤ V(S_ω) < V(Q₂), so ν ≠ V(Q₂); canonicalAnswer 2 = unmarkedOrderType). Running: claudep Fable round F1 (κ-index law), Claude lanes K′ dichotomy (gain 2) and Kruskal-vs-covering (RnKruskalCover*).
 
 Current frontier only. History, superseded statements and full scopes stay in
