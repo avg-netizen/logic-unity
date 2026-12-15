@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1089 (Lean)** gives D_ω f0(0) ≤ supₘ nestValue(m) ≤ rank for every K′ limit child, strictly improving its direct evq reading. The global gain-two bound is unchanged.
+
 > **A-R1085/1086 (Lean)** give ν = lh(σ) = V(S_ω) = σ·(ω+1)+ω+1 and R_k = ε₀^k for k ≥ 1. The κ-index of R_k equals ε₀^k and the encoder preserves every rooted key. See [the four-point proof](tracks/A-reflection-algebra/notes/A-R1085.md) and [the root and index proofs](tracks/A-reflection-algebra/notes/A-R1086.md).
 
 > **A-R1088 (Gemini Lean):** ε_{ω^ω} < canonicalAnswer 2 (encoder defined up to rank ε_{ω^ω}); every pure-R₃ <₃-source > coreBound (υ₁). Astra A-R1085/86: ν = σ·(ω+1)+ω+1 = V(S_ω); R_k = ε₀^k, W(k,n) = ε₀^k+T_k+n.
@@ -55,7 +57,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Upper: `gain_two_lt_omega_one` (A-R1041, `44a21bd`). This is the only unconditional upper bound.
 - [Lean] Conditional only: `gain_two_le_explicit` gives gain 2 ≤ ω^(ω^ψ₀(L_b, 0)) under the unproved `GenForests` and the stated def `CollapseExists` (A-R1052, `980b505`). `blockTerm_gap` suggests the hypothesis fails (*conj.*: the bound is vacuous). Do not cite it as a bound.
 - [Lean] A-R1059 places a second-level unit inside the iterates at K′. A-R1064 proves that their evq supremum and parent are strictly below ptOmegaValue.
-- [open] Does a stronger valuation give gain 2 ≥ nextType (Λ 1) 0 or even Λ₂(0)? The actual ranks of these descendants are still unknown.
+- [Lean] [A-R1089](tracks/A-reflection-algebra/notes/A-R1089.md) proves that the actual rank of every K′ child dominates supₘ nestValue(m) via prefixes and later spine choices.
+- [open] Does retaining the later copies give gain 2 ≥ nextType (Λ 1) 0 or even Λ₂(0)?
 
 **2. R_n correspondence: index calibration and encoder (components 3, 6, 8).**
 - [Lean] Encoder (A-R1053, `71c9126`): `hasValueU_iff`, `eq_encoder_of_recursion` (unique, order-type continuous); `exists_strictMono_iff` (an encoder of all `UnitForest.U` exists ⟺ veblen 2 0 ≤ canonicalAnswer 2).

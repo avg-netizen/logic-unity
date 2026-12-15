@@ -38,7 +38,11 @@ API total 31.23; F7 5.40 on the subscription.
 
 ## Queue (highest first; check `ACTIVE-LANES.md` and `git log` for overlap before starting)
 
-**Picked up by Astra (Codex), 2026-12-15 evening, at the user's direction.** Claude lanes
+**Paused by request after A-R1089, 2026-12-15.** F7 completed on fallback and is
+filed in A-R1076. No paid session needs resuming. Codex finished items 1–2
+and a first pass on item 3. See the current active-lanes file before resuming.
+
+Claude lanes
 running at handover (do not duplicate): upper witness (U₁) for σ — `RnUpperWitness*`;
 Hardy visibility to φ(ω,0) — `HardyVeblen*`; pure R₃ opening — `R3First*`.
 
@@ -46,7 +50,11 @@ Hardy visibility to φ(ω,0) — `HardyVeblen*`; pure R₃ opening — `R3First*
    The numerical specialization still depends on the separate σ upper bound.
 2. **Closed in A-R1086.** `RnRootPower.exact_root`, `index_W`, `encoder_extends_rooted`
    prove R_k = ε₀^k, ι(W(k,n)) = ε₀^k+n for k ≥ 1 and rooted compatibility.
-3. **Gain 2 vs nextType (Λ₁)(0)** with a valuation stronger than evq (A-R1046, A-R1064 cap).
+3. **Open after A-R1089.** `Gain2KPrimeEnvelope.actual_child` proves every K′
+   child has rank ≥ supₘ nestValue(m) ≥ D_ω f0(0). The envelope beats evq by
+   keeping just the first iteration. Next, retain the remaining copies when
+   frame zero captures earlier iterations of Lx. Gain 2 vs nextType (Λ₁)(0)
+   remains open. See `tracks/A-reflection-algebra/notes/A-R1089.md`.
 4. **Moving route** — deprioritized: A-R1077 shows the block forces Laver's I3-only
    π_n(1) ≤ π_n(2); only worth a round with an I3-type hypothesis made explicit (A-R1072
    `LimitLaverSteel`).
