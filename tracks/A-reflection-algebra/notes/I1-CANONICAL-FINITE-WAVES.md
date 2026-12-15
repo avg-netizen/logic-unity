@@ -2,8 +2,9 @@
 
 **Status.** The finite-index row classification through ρ·ω is checked
 as `ReflectionCanonicalWaveInduction.exact_first_waves`, including
-exclusion at the limit cap. The signed-chart solver bridge and
-completeness below are still on paper. The classification concerns
+exclusion at the limit cap. The signed-chart solver is now also checked for actual canonical
+soundness, completeness, and pointwise leastness in
+`ReflectionCanonicalChartSolver.lean`. The classification concerns
 the actual masked **full** diagram, not a separately
 chosen subrelation of an ordinal order. It gives an explicit initial
 fragment of Carlson's realized-pattern problem, not a suitable
@@ -143,8 +144,10 @@ a Carlson covering theorem or global categoricity.
 `ReflectionFirstWaveCharts.lean` implements the solver on pairs
 of natural-number block and offset, checks strictly increasing
 ordinal interpretation and the coordinatewise leastness step
-from the anchor bounds, and verifies signed acceptance. The
-bridge to the actual full diagram and the completeness proof
-are the paper arguments here. Lean examples cover two disjoint
+from the anchor bounds, and verifies signed acceptance. The actual full-diagram bridge, completeness and pointwise leastness
+are now checked in `ReflectionCanonicalChartSolver.lean`. Its proof
+uses the disjoint positive endpoint pairs to count even/odd anchors,
+shows no new negative atom can become true, and proves the greedy
+coordinate lower bound against every realization. Lean examples cover two disjoint
 waves, crossed positive requirements, and a forced negative
 whose alternate middle point does not change the row fact.
