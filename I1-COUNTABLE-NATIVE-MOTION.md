@@ -2,9 +2,13 @@
 
 Status: the first existence theorem (a countable two-head roof)
 is **Lean checked** as `CountableNativeCuts.first_countable_multiple_heads`,
-using standard axioms only. The stronger existence theorem (a
-countable nonterminal roof) is an independently reviewed **paper**
-proof, not yet kernel-checked. The lower cutoff through 3C and the native
+using standard axioms only. The stronger existence theorem is also **Lean checked** as
+`CountableNativeMotion.exists_countable_moving_row` and
+`first_countable_moving_roof`. Its Lean proof is shorter: take the
+checked two-by-two balanced even hull, renumber its countable
+carrier as an ordinal initial section, and prove virtual/native
+agreement at all countable caps. The independent collapse proof
+below remains a paper proof, not a dependency of the Lean result. The lower cutoff through 3C and the native
 terminality obstruction used in the proofs are Lean checked.
 This is not a suitable G35 overlap and gives no named value of the
 least countable ordinal where motion occurs.
