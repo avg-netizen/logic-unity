@@ -21,3 +21,6 @@ Separate finite depth for all width ceilings does not imply well-foundedness by 
 The actual shift by application of u_2 sends each generator orbit pin κ_j, j≥2, to κ_(j+1) and carries the source fit for B to B+1. The fixed-shift direct limit cannot embed in a well-order: the stage-B copies of κ_2 descend strictly. A moving shift by u_(B+1) also carries the fits and its **orbit rail** has a limit of order type ω+ω. This alternative therefore passes the order-only test. But its source chart starts 0,1,ω,ω+1, and even the second base row /1 requires an increasing action sending 1 to ω and ω to ω+1. On the full ordinal segment there is nowhere to send 2. Extra points and enough room between moving pins are essential. This does not refute a lift on a larger carrier with the appropriate intervals and observer, or Total F ⇒ general_i1.
 
 Lean: AppLiningShorten, AppDyadicBoundedPaths, AppOrbitGluing.
+
+
+The numeric-only control in `QiEvaluatorBoundedCuts` already gives bounded-cut accessibility on stable tapes from a successful numeric run. The dyadic result above is a different witness: it directly controls every valid chart, tape size, and numerical output with one F entry, without a stability assumption in the path theorem. See `I1-BO-NUMERIC-GROWTH.md` for the stronger BO/gain-two comparison.
