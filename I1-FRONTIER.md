@@ -35,7 +35,8 @@ concurrently, so check `git log` for anything newer.
 **3. The moving-embedding gap (components 1, 2, 7, 8-cardinal, 11, 12).**
 - [paper] Steering §4: nothing proved so far depends on an embedding moving an ordinal. Every ordinal calibration sits at or below the pure-R₂ core. The only large-cardinal statement is G31's one-way upper bound, which is consistent with V = L.
 - [Lean] A-R1003 compares `P1Realization.span` with `p1_bare_realization`. A-R1060 proves that the current lifted rank on leveled terms in projective systems depends only on the level. On p₁ the choice of labelling decides agreement.
-- [open] Test a repaired lift at the first limit pattern. The moving-realization sweep remains queued.
+- [Lean] `AppTopFinite`: a separate finite top restores actual same-top application, but no such labelling preserves the first literal limit and its root-chain calls. See `I1-APP-TOP-FIRST-LIMIT.md`.
+- [open] An application-sensitive lift with a genuine limit top or non-finitely bounded secondary value. The moving-realization sweep remains queued.
 
 ## Components
 
