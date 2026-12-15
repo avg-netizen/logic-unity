@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-14",
+  "scope": "Focused rebuild of the numerical task module and its gate using existing dependency caches.",
+  "github_base": "c00da7e50fc4701c8145be871160aae89106ca03",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audited_theorem_declarations": 19,
+  "required_interfaces": 17,
+  "typed_examples": 10,
+  "modules": [
+    {
+      "module": "RnSharpSourceBound",
+      "source": "LogicUnity/CrossRepo/RnSharpSourceBound.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnSharpSourceBound.olean",
+        "LogicUnity/CrossRepo/RnSharpSourceBound.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.38,
+      "source_sha256": "a9da370c7ba5fe88382dfdc76cfa55ea9c6cf27e77de748d85d6557c2cdbfb12",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnSharpSourceBound-sharp-source-gate.log",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "module": "RnSharpSourceAudit",
+      "source": "verification/i1/RnSharpSourceAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "verification/i1/RnSharpSourceAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.5,
+      "source_sha256": "e47cf829c5d1c2257c58e7bf681493db1713f955e0e18b954dedcf82b56e3207",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnSharpSourceAudit-sharp-source-gate.log",
+      "warnings": [],
+      "errors": [],
+      "typed_examples": 10,
+      "audit_output": "R_n sharp-source audit: 19 theorems in LogicUnity.CrossRepo.RnSharpSourceBound\nR_n sharp-source axiom audit passed for 19 theorems, including 17 required interfaces; allowed axioms: propext, Classical.choice, Quot.sound\n"
+    }
+  ],
+  "reproduction": {
+    "compiler_executable": "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+    "lean_path": [
+      "/tmp/logic-unity-rn-build-20261214",
+      "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    ],
+    "working_directory": "/tmp/logic-unity-rn-continue-20261214/lean",
+    "instructions": "Set LEAN_PATH to the colon-joined listed dependency paths, then run the recorded commands in order. Output files must not be symlinks into the original dependency cache."
+  }
+}
