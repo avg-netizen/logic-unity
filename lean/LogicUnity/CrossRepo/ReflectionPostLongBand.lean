@@ -16,15 +16,16 @@ theorem closed_target : ClosedRoof target := by
 
 /-- A completed boundary followed by a roof-free open interval forces
 the same two-gap row shape, including when the boundary is long. -/
-theorem band_of_protected_roofs {b c : O} (bc : b < c) (bd : ClosedRoof b)
-    (upper : c ≤ b+rho+rho) (bound : c ≤ cutoff+cutoff+cutoff)
+theorem band_of_protected_roofs_terminal {b c : O} (bc : b < c) (bd : ClosedRoof b)
+    (upper : c ≤ b+rho+rho)
+    (term : ∀ ys k, ys.getLast?=some c → Fact ys k → ys.length=k+1)
     (older : ∀ ys k z, Fact ys k → ys.getLast?=some z → z<c → z≤b)
     {xs : List O} {l : ℕ} (last : xs.getLast?=some c) :
     Fact xs l ↔ xs.Pairwise (· < ·) ∧ xs.length=l+1 ∧ 2≤l ∧
       c=b+rho+rho ∧ xs.head?=some (b+rho) := by
   constructor
   · intro f
-    obtain ⟨e,head,len,steps,_,g,cap,fix⟩ := terminal_cap bound last f
+    obtain ⟨e,head,len,steps,_,g,cap,fix⟩ := terminal_cap_of_length (term xs l last f) last f
     have largest : ∀ q : O, b < q → q ≤ c → ¬ ((q<c ∧ Roof q) ∨ LimitRoof q) := by
       intro q bq qc h
       rcases h with ⟨lt,h⟩|h
@@ -41,12 +42,26 @@ theorem band_of_protected_roofs {b c : O} (bc : b < c) (bd : ClosedRoof b)
     · intro ys k z f hl lt
       exact older ys k z f hl (ce.symm ▸ lt)
     · intro ys f hl
-      exact no_step_one bound ys (ce.symm ▸ hl) f
+      have lastC := ce.symm ▸ hl
+      obtain ⟨_,_,_,step,_,_,_,_⟩ := terminal_cap_of_length (term ys 1 lastC f) lastC f
+      omega
 
 theorem rho_pair_le_cutoff : rho+rho≤cutoff := by
   have h := D_mono.monotone (one_lt_omega0.trans_le
     (Ordinal.right_le_opow ω one_lt_omega0)).le
   rwa [←zero_add (1:O),D_succ,D_zero,zero_add] at h
+
+
+theorem band_of_protected_roofs {b c : O} (bc : b < c) (bd : ClosedRoof b)
+    (upper : c ≤ b+rho+rho) (bound : c ≤ cutoff+cutoff+cutoff)
+    (older : ∀ ys k z, Fact ys k → ys.getLast?=some z → z<c → z≤b)
+    {xs : List O} {l : ℕ} (last : xs.getLast?=some c) :
+    Fact xs l ↔ xs.Pairwise (· < ·) ∧ xs.length=l+1 ∧ 2≤l ∧
+      c=b+rho+rho ∧ xs.head?=some (b+rho) := by
+  apply band_of_protected_roofs_terminal bc bd upper _ older last
+  intro ys k hl f
+  obtain ⟨_,_,len,_,_,_,_,_⟩ := terminal_cap bound hl f
+  exact len
 
 /-- Once the left boundary is closed, the next actual band is
 determined throughout by transfinite induction inside it. -/

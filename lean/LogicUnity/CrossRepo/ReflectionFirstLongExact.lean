@@ -122,16 +122,14 @@ theorem no_move_to_middle_limit {i e : O} (ir : rho < i) (it : i ≤ rho*2)
     rw [sum,←me] at hi
     exact ((not_lt_of_ge hi) (D_mono (lt_add_one m))).elim
 
-theorem terminal_cap {c : O} (bound : c ≤ cutoff+cutoff+cutoff) {xs : List O} {l : ℕ}
+theorem terminal_cap_of_length {c : O} {xs : List O} {l : ℕ}
+    (len : xs.length=l+1)
     (last : xs.getLast?=some c) (f : Fact xs l) :
     ∃ e, xs.head?=some e ∧ xs.length=l+1 ∧ 2 ≤ l ∧ e < c ∧
       ∃ g : Map Fact e c true, (g.fn ⟨e,(show e ≤ e from le_rfl)⟩).val=c ∧
         ∀ x : Point e, x.val < e → (g.fn x).val=x.val := by
   have low := (fact_iff_candidate last).mp f
   have minlen := low.2.1
-  have len : xs.length=l+1 := by
-    by_contra! n
-    exact (not_lt_of_ge bound) (nonterminal_after_three_blocks f last (by have h := (fact_shape f).1.2; omega))
   have l2 : 2 ≤ l := by omega
   have high : (l != 1)=true := bne_iff_ne.mpr (by omega)
   rw [high] at low
@@ -141,6 +139,16 @@ theorem terminal_cap {c : O} (bound : c ≤ cutoff+cutoff+cutoff) {xs : List O} 
   have ea : a=e := Option.some.inj src
   subst a
   exact ⟨e,head,len,l2,ec,g,pins.cap,pins.fixed⟩
+
+theorem terminal_cap {c : O} (bound : c ≤ cutoff+cutoff+cutoff) {xs : List O} {l : ℕ}
+    (last : xs.getLast?=some c) (f : Fact xs l) :
+    ∃ e, xs.head?=some e ∧ xs.length=l+1 ∧ 2 ≤ l ∧ e < c ∧
+      ∃ g : Map Fact e c true, (g.fn ⟨e,(show e ≤ e from le_rfl)⟩).val=c ∧
+        ∀ x : Point e, x.val < e → (g.fn x).val=x.val := by
+  have shape := (fact_shape f).1.2
+  apply terminal_cap_of_length _ last f
+  by_contra! h
+  exact (not_lt_of_ge bound) (nonterminal_after_three_blocks f last (by omega))
 
 theorem no_fact_in_middle_limit {i : O} (ir : rho < i) (it : i < rho*2)
     (lim : IsSuccLimit i) (older : ∀ z < D i, CorrectAt z) {xs : List O} {l : ℕ}

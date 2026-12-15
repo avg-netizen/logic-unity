@@ -124,8 +124,24 @@ theorem enum_grid {c n : O} (nc : D n < c) (old : ∀ z < c, PatchedAt z) :
   · rintro ⟨j,_,rfl⟩
     exact closed_grid (zn.trans_lt nc) old
 
+theorem unique_of_patched {c x y u v : O} (ok : PatchedAt c)
+    (f : Fact [x,y,c] 2) (g : Fact [u,v,c] 2) : x=u := by
+  by_cases eq : c=target
+  · subst c
+    exact unique_through_long_roof le_rfl f g
+  · have a := (ok _ _ rfl).mp f
+    have b := (ok _ _ rfl).mp g
+    simp only [PatchedFormula,eq,if_false,Formula] at a b
+    obtain ⟨_,_,_,i,ie,ih⟩ := a
+    obtain ⟨_,_,_,j,je,jh⟩ := b
+    have e : i+1=j+1 := D_mono.injective (ie.symm.trans je)
+    rw [←succ_eq_add_one,←succ_eq_add_one] at e
+    have ij : i=j := le_antisymm (succ_le_succ_iff.mp e.le) (succ_le_succ_iff.mp e.ge)
+    subst j
+    exact Option.some.inj (ih.trans jh.symm)
+
 theorem next_band {c n : O} (low : D n < c) (top : c ≤ D (n+1))
-    (tl : target < c) (limited : c ≤ third) (old : ∀ z < c, PatchedAt z) :
+    (tl : target < c) (old : ∀ z < c, PatchedAt z) :
     PatchedAt c := by
   have after : target ≤ D n := by
     by_contra! no
@@ -134,9 +150,10 @@ theorem next_band {c n : O} (low : D n < c) (top : c ≤ D (n+1))
     exact (not_lt_of_ge (top.trans nle)) tl
   intro xs l last
   simp only [PatchedFormula,ne_of_gt tl,if_false]
-  have bound : c ≤ cutoff+cutoff+cutoff := third_formula ▸ limited
   have upper : c ≤ D n+rho+rho := by rwa [←D_succ]
-  have test := band_of_protected_roofs low (closed_grid low old) upper bound
+  have test := band_of_protected_roofs_terminal low (closed_grid low old) upper
+    (fun _ _ hl f => not_nonterminal_of_unique_earlier_heads f hl
+      (fun zc => unique_of_patched (old _ zc)))
     (fun _ _ _ f last zc => fact_bounded_grid top after old zc f last) (l := l) last
   rw [test]
   simp only [Formula,D_succ]
@@ -165,8 +182,8 @@ theorem limit_after_origin {i : O} (oi : origin < i) (it : i ≤ rho*3)
     (lim : IsSuccLimit i) (old : ∀ z < D i, PatchedAt z) {xs : List O} {l : ℕ}
     (last : xs.getLast?=some (D i)) : ¬ Fact xs l := by
   intro f
-  have bc : D i ≤ cutoff+cutoff+cutoff := third_formula ▸ D_mono.monotone it
-  obtain ⟨e,_,_,_,ec,g,cap,fix⟩ := terminal_cap bc last f
+  have len := not_nonterminal_of_unique_earlier_heads f last (fun zc => unique_of_patched (old _ zc))
+  obtain ⟨e,_,_,_,ec,g,cap,fix⟩ := terminal_cap_of_length len last f
   have tc : target < D i := D_mono oi
   have te := source_after_first_long tc g
   obtain ⟨j,ji,ej⟩ := (D_normal.lt_iff_exists_lt lim).mp ec
@@ -201,7 +218,7 @@ theorem exact_through_third (c : O) (top : c ≤ third) : PatchedAt c := by
       have old : ∀ z < c, PatchedAt z := fun z zc => ih z zc (zc.le.trans top)
       rcases band_or_limit (cutoff_pos.trans (below_target.trans tl)) (show c ≤ D (rho*3) from top) with
         ⟨j,_,low,upper⟩ | ⟨i,it,lim,eq⟩
-      · exact next_band low upper tl top old
+      · exact next_band low upper tl old
       · subst c
         have oi : origin < i := D_mono.lt_iff_lt.mp tl
         intro xs l last
@@ -227,20 +244,8 @@ theorem no_roof_at_third {xs : List O} {l : ℕ} (last : xs.getLast?=some third)
     (fun z zc => exact_through_third z zc.le) last
 
 theorem unique_through_third {c x y u v : O} (ct : c ≤ third)
-    (f : Fact [x,y,c] 2) (g : Fact [u,v,c] 2) : x=u := by
-  by_cases eq : c=target
-  · subst c
-    exact unique_through_long_roof le_rfl f g
-  · have a := (exact_through_third c ct _ _ rfl).mp f
-    have b := (exact_through_third c ct _ _ rfl).mp g
-    simp only [PatchedFormula,eq,if_false,Formula] at a b
-    obtain ⟨_,_,_,i,ie,ih⟩ := a
-    obtain ⟨_,_,_,j,je,jh⟩ := b
-    have e : i+1=j+1 := D_mono.injective (ie.symm.trans je)
-    rw [←succ_eq_add_one,←succ_eq_add_one] at e
-    have ij : i=j := le_antisymm (succ_le_succ_iff.mp e.le) (succ_le_succ_iff.mp e.ge)
-    subst j
-    exact Option.some.inj (ih.trans jh.symm)
+    (f : Fact [x,y,c] 2) (g : Fact [u,v,c] 2) : x=u :=
+  unique_of_patched (exact_through_third c ct) f g
 
 theorem nonterminal_after_five_blocks {c : O} {xs : List O} {l : ℕ}
     (f : Fact xs l) (last : xs.getLast?=some c) (wide : l+1<xs.length) :

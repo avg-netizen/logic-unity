@@ -1,9 +1,9 @@
 # Exact terminal waves through ω^(ω·3)
 
-**Status.** Lean checks the exact native classification through θ·3
+**Status.** Lean checks the exact native classification through θ·4
 (θ = ω^(ω+ω)), including the first long wave, a truly nested ordinary
 row, and a strict bound θ·5 on nonterminal roofs. Classification above
-θ·3 through ω^(ω·3), the stronger nonterminal bound there, and the
+θ·4 through ω^(ω·3), the stronger nonterminal bound there, and the
 two-scale signed finite normal form are still on paper. The exact
 finite induced-cover comparator is checked separately.
 
@@ -685,3 +685,15 @@ The result classifies all ordinary bands through θ·3, leaves θ·2 as the
 only long roof in scope, and excludes every row at θ·3 itself. Unique
 heads through θ·3 force all nonterminal roofs strictly above θ·5.
 The computed signed cover comparator still stops at θ·2.
+
+## Second long wave, at θ·4
+
+`ReflectionRelocatedLong` allows arbitrary older rows in the frozen
+prefix. It needs ordinary classification only in the current moving
+strip. `ReflectionSecondLong` checks the strip strictly below θ·4,
+and exactly the second long wave from θ·3 to θ·4 at the new cap.
+In particular the earlier long wave does not have to be erased or
+reinterpreted. The cap map is elementary for the full native row
+language. `ReflectionIndexedRoofGrid` and the macro variant of the
+finite-name theorem prepare the uniform two-scale induction; the
+classification above θ·4 is not claimed by this checkpoint.

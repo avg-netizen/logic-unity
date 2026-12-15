@@ -52,16 +52,16 @@ private theorem cut_above (x : O) (xe : x<cutoff) :
   have cre : q+ω<rho := (isPrincipal_add_omega0_opow (ω:O)) qr ωρ
   exact ⟨q+ω,cre,isSuccLimit_add _ isSuccLimit_omega0,xq.trans (D_mono qω)⟩
 
-private theorem pin_bound (n : ℕ) (pars : Fin n → Point cutoff) :
-    ∃ d<cutoff, ∀ i, (pars i).val≤d ∨ (pars i).val=cutoff := by
+theorem pin_bound {e : O} (ep : 0<e) (n : ℕ) (pars : Fin n → Point e) :
+    ∃ d<e, ∀ i, (pars i).val≤d ∨ (pars i).val=e := by
   induction n with
-  | zero => exact ⟨0,cutoff_pos,fun i => Fin.elim0 i⟩
+  | zero => exact ⟨0,ep,fun i => Fin.elim0 i⟩
   | succ n ih =>
     obtain ⟨d,de,keep⟩ := ih (pars ∘ Fin.castSucc)
     let x := pars (Fin.last n)
-    by_cases top : x.val=cutoff
+    by_cases top : x.val=e
     · exact ⟨d,de,Fin.lastCases (Or.inr top) keep⟩
-    · have xe : x.val<cutoff := lt_of_le_of_ne x.prop top
+    · have xe : x.val<e := lt_of_le_of_ne x.prop top
       refine ⟨max d x.val,max_lt de xe,?_⟩
       refine Fin.lastCases (Or.inl (le_max_right ..)) (fun i => ?_)
       rcases keep i with h|h
@@ -72,7 +72,7 @@ theorem long_chart (older : ∀ z<target, CorrectAt z)
     (n : ℕ) (pars : Fin n → Point cutoff) :
     Nonempty (LocalFencedChart.{1,1,1} (view Fact cutoff true) (view Fact target true)
       pars (pushCap below_target ∘ pars)) := by
-  obtain ⟨d,dc,pins⟩ := pin_bound n pars
+  obtain ⟨d,dc,pins⟩ := pin_bound cutoff_pos n pars
   obtain ⟨j,jr,jl,dj⟩ := cut_above d dc
   have e := source_calc jr
   have c := target_calc jr
@@ -87,7 +87,7 @@ theorem long_chart (older : ∀ z<target, CorrectAt z)
     subst e' c'
     intro ec a p q skip1 skip2 fixed
     exact ⟨localChart WaveGeometry.rho_limit WaveGeometry.rho_mul_two_limit jl ec
-      p q skip1 skip2 OrdinalSplitGame.rho_equiv a fixed⟩
+      (fun z _ h => p z h) (fun z _ h => q z h) skip1 skip2 OrdinalSplitGame.rho_equiv a fixed⟩
   apply lift cutoff target e.symm c.symm below_target pars
   · exact fun z zc => exact_transfinite_waves z zc.le
   · exact older
@@ -101,26 +101,21 @@ noncomputable def longMap (older : ∀ z<target, CorrectAt z) : Map Fact cutoff 
   elementary_of_local_charts (view Fact cutoff true) (view Fact target true)
     (pushCap below_target) (long_chart older)
 
-/-- Once the earlier ordinary strip is classified, the long wave is a
-literal canonical fact, with all legal passive entries and no extra
-model-theoretic hypothesis. -/
-theorem first_long_wave_of_strip {xs : List O} {l : ℕ}
-    (older : ∀ z<target, CorrectAt z)
-    (head : xs.head?=some cutoff) (last : xs.getLast?=some target)
+/-- A cap-push elementary map realizes every legal terminal tuple
+between the two caps. -/
+theorem terminal_fact_from_pushCap {e c : O} (ec : e<c) (f : Map Fact e c true)
+    (fn : f.fn = pushCap ec) {xs : List O} {l : ℕ}
+    (head : xs.head?=some e) (last : xs.getLast?=some c)
     (inc : xs.Pairwise (· < ·)) (len : xs.length=l+1) (l2 : 2≤l) :
     Fact xs l := by
-  let e := cutoff
-  let c := target
-  let f := longMap older
-  have fn : f.fn = pushCap below_target := rfl
   have high : (l != 1)=true := bne_iff_ne.mpr (by omega)
   apply (fact_iff_candidate last).mpr
   rw [high]
-  refine ⟨⟨inc,by omega,by omega⟩,by omega,e,e,head,?_,below_target,f,⟨?_,?_,?_⟩⟩
+  refine ⟨⟨inc,by omega,by omega⟩,by omega,e,e,head,?_,ec,f,⟨?_,?_,?_⟩⟩
   · rwa [show xs.length-1-l=0 by omega,←List.head?_eq_getElem?]
   · intro x hx
     change (f.fn x).val=x.val
-    rw [fn,pushCap_old below_target x hx]
+    rw [fn,pushCap_old ec x hx]
   · intro i x y hx hy
     have fit := (List.getElem?_eq_some_iff.mp hy).1
     have ez : i=0 := by omega
@@ -135,6 +130,14 @@ theorem first_long_wave_of_strip {xs : List O} {l : ℕ}
     rw [fn,ex,pushCap_top,ey]
   · change (f.fn ⟨e,(show e≤e from le_rfl)⟩).val=c
     rw [fn,pushCap_top]
+
+/-- The first long-wave specialization. -/
+theorem first_long_wave_of_strip {xs : List O} {l : ℕ}
+    (older : ∀ z<target, CorrectAt z)
+    (head : xs.head?=some cutoff) (last : xs.getLast?=some target)
+    (inc : xs.Pairwise (· < ·)) (len : xs.length=l+1) (l2 : 2≤l) :
+    Fact xs l :=
+  terminal_fact_from_pushCap below_target (longMap older) rfl head last inc len l2
 
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.FirstLongWave
 

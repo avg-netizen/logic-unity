@@ -186,7 +186,7 @@ theorem upper_val {j a : O} (lim : IsSuccLimit a) {x : Addr j a} (idx : x.idx=.u
   · rfl
 
 theorem native_data {j a : O} (lim : IsSuccLimit a) (jl : IsSuccLimit j)
-    (old : ∀ b<cap j a, CorrectAt b)
+    (old : ∀ b, D j≤b → b<cap j a → CorrectAt b)
     (skipOne : ∀ ys, ys.getLast?=some (cap j a) → ¬ Fact ys 1)
     (x : Addr j a) (xs : List (Addr j a)) (l : ℕ)
     (f : view Fact (cap j a) true ((x::xs).map (eval lim)) l) :
@@ -205,25 +205,28 @@ theorem native_data {j a : O} (lim : IsSuccLimit a) (jl : IsSuccLimit j)
     · exact lt _ (List.mem_map.mpr ⟨z,mem_of_last zl,rfl⟩)
     · subst l
       exact lt_of_le_of_ne (eval lim z).prop (fun eq => skipOne ys (last.trans (congrArg some eq)) fact)
-  obtain ⟨inc,len,step,k,kz,kh⟩ := (old _ under _ _ last).mp fact
-  have hx : val x=H k := Option.some.inj kh
+  have increasing : ys.Pairwise (· < ·) := (fact_shape fact).1.1
   have bd (y : Addr j a) (ym : y∈x::xs) : val x≤val y ∧ val y≤val z := by
-    change (val x::xs.map val).Pairwise _ at inc
+    change (val x::xs.map val).Pairwise _ at increasing
     change (val x::xs.map val).getLast?=_ at last
-    exact between inc last (List.mem_map.mpr ⟨y,ym,rfl⟩)
-  rcases lt_or_ge k j with kj|jk
-  · have roofBelow : val z<D j := by
-      rw [kz,←succ_eq_add_one]
-      exact D_mono (jl.isSuccPrelimit.succ_lt kj)
-    have idx (y : Addr j a) (ym : y∈x::xs) : y.idx=.lower :=
-      idx_lower_of_val lim ((bd y ym).2.trans_lt roofBelow)
+    exact between increasing last (List.mem_map.mpr ⟨y,ym,rfl⟩)
+  by_cases below : val z<D j
+  · have idx (y : Addr j a) (ym : y∈x::xs) : y.idx=.lower :=
+      idx_lower_of_val lim ((bd y ym).2.trans_lt below)
     have hx' := idx x List.mem_cons_self
     refine ⟨fun y ym => (idx y (List.mem_cons_of_mem _ ym)).trans hx'.symm,?_⟩
     rw [hx']
     have same : ys=(x::xs).map Cell.pos := List.map_congr_left
       (fun y ym => (prefix_val lim (idx y ym)).1)
     simpa [data,Fenced.tag,←same] using fact
-  · let q := k-j
+  · obtain ⟨inc,len,step,k,kz,kh⟩ := (old _ (le_of_not_gt below) under _ _ last).mp fact
+    have hx : val x=H k := Option.some.inj kh
+    have jk : j≤k := by
+      by_contra! kj
+      apply below
+      rw [kz,←succ_eq_add_one]
+      exact D_mono (jl.isSuccPrelimit.succ_lt kj)
+    let q := k-j
     have qsum : j+q=k := Ordinal.add_sub_cancel_of_le jk
     have kua : k<j+a := by
       have h := under
@@ -272,7 +275,7 @@ theorem native_data {j a : O} (lim : IsSuccLimit a) (jl : IsSuccLimit j)
       rfl
 
 theorem data_native {j a : O} (lim : IsSuccLimit a)
-    (old : ∀ b<cap j a, CorrectAt b)
+    (old : ∀ b, D j≤b → b<cap j a → CorrectAt b)
     (x : Addr j a) (xs : List (Addr j a)) (l : ℕ)
     (same : ∀ y∈xs, y.idx=x.idx)
     (raw : data (Fenced.tag limitTag x.idx) ((x::xs).map Cell.pos) l) :
@@ -318,7 +321,12 @@ theorem data_native {j a : O} (lim : IsSuccLimit a)
       rwa [List.getLast?_map,zl,Option.map_some,Option.some.injEq] at hz
     have last : ys.getLast?=some (val z) := by unfold ys; rw [List.getLast?_map,zl]; rfl
     apply build _ under
-    apply (old _ (under z (mem_of_last zl)) _ _ last).mpr
+    have zlow : D j≤val z := by
+      rcases addr_cases z with ⟨p,rfl⟩|⟨b,rfl⟩|rfl
+      · cases ((allSame _ (mem_of_last zl)).trans eq)
+      · exact (coords j lim b).prop.1
+      · cases ((allSame _ (mem_of_last zl)).trans eq)
+    apply (old _ zlow (under z (mem_of_last zl)) _ _ last).mpr
     refine ⟨List.pairwise_map.mpr ?_,by simpa [ys] using len,step,j+i.val,?_,?_⟩
     · exact (List.pairwise_map.mp inc).imp_of_mem (fun ym zm h => by
         change (eval lim _).val<(eval lim _).val
@@ -332,10 +340,10 @@ theorem data_native {j a : O} (lim : IsSuccLimit a)
       rw [ri _ List.mem_cons_self,h,H]
 
 /-- Full chart, including the frozen prefix and the paired masked cap.
-All hypotheses concern the already-built portion strictly below the cap,
-except the separately excluded (unmasked) step-one rows at the cap. -/
+Only the moving interval needs the ordinary classification. The common
+prefix may contain older long waves. The cap has no unmasked step-one row. -/
 noncomputable def fencedRows {j a : O} (lim : IsSuccLimit a) (jl : IsSuccLimit j)
-    (old : ∀ b<cap j a, CorrectAt b)
+    (old : ∀ b, D j≤b → b<cap j a → CorrectAt b)
     (skipOne : ∀ ys, ys.getLast?=some (cap j a) → ¬ Fact ys 1) :
     RowIso (X := Addr j a) (sumRows data) (view Fact (cap j a) true) where
   equiv := addresses lim
@@ -378,7 +386,8 @@ open PureTailChart (PureOrdinalEquivalent pushCap pushCap_old pushCap_top)
 
 noncomputable def localChart {j a b : O} (la : IsSuccLimit a) (lb : IsSuccLimit b)
     (jl : IsSuccLimit j) (ec : cap j a<cap j b)
-    (oldA : ∀ z<cap j a, CorrectAt z) (oldB : ∀ z<cap j b, CorrectAt z)
+    (oldA : ∀ z, D j≤z → z<cap j a → CorrectAt z)
+    (oldB : ∀ z, D j≤z → z<cap j b → CorrectAt z)
     (skipA : ∀ ys, ys.getLast?=some (cap j a) → ¬ Fact ys 1)
     (skipB : ∀ ys, ys.getLast?=some (cap j b) → ¬ Fact ys 1)
     (pure : PureOrdinalEquivalent a b)

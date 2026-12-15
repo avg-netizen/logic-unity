@@ -36,24 +36,42 @@ private theorem multiples_cofinal {step b : O} (p : 0<step) :
       exact (div_le p.ne').mp le_rfl
     exact ⟨_,lt,(isNormal_mul_right p).strictMono j,⟨_,rfl⟩⟩
 
-private theorem level_closed {k : ℕ} {z : O} (h : RoofIndexLevel k z) : ClosedRoof z := by
+/-- Derived cofinality measured in an arbitrary named closed order. -/
+def IndexLevel (B : O → Prop) : ℕ → O → Prop
+  | 0, z => B z
+  | k+1, z => IndexLevel B k z ∧
+      ∀ q < z, B q → ∃ y, q < y ∧ y < z ∧ IndexLevel B k y
+
+theorem ordinary_level (k : ℕ) (z : O) :
+    IndexLevel ClosedRoof k z ↔ RoofIndexLevel k z := by
+  induction k generalizing z with
+  | zero => rfl
+  | succ k ih => simp only [IndexLevel,RoofIndexLevel,ih]
+
+theorem macro_level (k : ℕ) (z : O) :
+    IndexLevel MacroClosed k z ↔ MacroIndexLevel k z := by
+  induction k generalizing z with
+  | zero => rfl
+  | succ k ih => simp only [IndexLevel,MacroIndexLevel,ih]
+
+private theorem level_closed {B : O → Prop} {k : ℕ} {z : O} (h : IndexLevel B k z) : B z := by
   induction k with
   | zero => exact h
   | succ k ih => exact ih h.1
 
 /-- Arithmetic content of the finite boundary tests: divisibility
 is measured in the induced boundary order, not on ambient points. -/
-theorem level_on_index {E : O → O} (Einc : StrictMono E) {cap : O}
-    (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z)
+theorem level_on_index_for {B : O → Prop} {E : O → O} (Einc : StrictMono E) {cap : O}
+    (enum : ∀ z≤E cap, B z ↔ ∃ i≤cap, E i=z)
     {i : O} (ic : i≤cap) (k : ℕ) :
-    RoofIndexLevel k (E i) ↔ unit k ∣ i := by
+    IndexLevel B k (E i) ↔ unit k ∣ i := by
   induction k generalizing i with
   | zero =>
-    change ClosedRoof (E i) ↔ unit 0 ∣ i
+    change B (E i) ↔ unit 0 ∣ i
     rw [enum (E i) (Einc.monotone ic)]
     simp [unit,show ∃ j≤cap, E j=E i from ⟨i,ic,rfl⟩]
   | succ k ih =>
-    rw [RoofIndexLevel,ih ic,unit_succ,←multiples_cofinal (unit_pos k)]
+    rw [IndexLevel,ih ic,unit_succ,←multiples_cofinal (unit_pos k)]
     apply and_congr Iff.rfl
     constructor
     · intro h j ji
@@ -80,30 +98,30 @@ private theorem next_multiple_gap {s a b : O} (pos : 0<s)
   simpa only [mul_add,mul_one] using (isNormal_mul_right pos).strictMono.monotone
     (add_one_le_iff.mpr pq)
 
-private theorem step_for {E : O → O} (Einc : StrictMono E) {cap c : O}
-    (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+private theorem step_for {B : O → Prop} {E : O → O} (Einc : StrictMono E) {cap c : O}
+    (enum : ∀ z≤E cap, B z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
     {P : O → Prop}
     (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
-      RoofIndexLevel k y →
-      (∀ z, x<z → z<y → ¬ RoofIndexLevel k z) → P y)
+      IndexLevel B k y →
+      (∀ z, x<z → z<y → ¬ IndexLevel B k z) → P y)
     {i : O} {k : ℕ} (div : unit k∣i) (ic : i+unit k≤cap) (old : P (E i)) :
     P (E (i+unit k)) := by
   refine hop k old (Einc (lt_add_of_pos_right _ (unit_pos k)))
     ((Einc.monotone ic).trans_lt cc) ?_ ?_
-  · apply (level_on_index Einc enum ic k).mpr
+  · apply (level_on_index_for Einc enum ic k).mpr
     simpa only [mul_one] using (dvd_add_multiple (b:=1) div)
   · intro z lo hi mark
     obtain ⟨j,jc,rfl⟩ := (enum z (hi.le.trans (Einc.monotone ic))).mp (level_closed mark)
-    have dij := (level_on_index Einc enum jc k).mp mark
+    have dij := (level_on_index_for Einc enum jc k).mp mark
     exact (not_lt_of_ge (next_multiple_gap (unit_pos k) div dij (Einc.lt_iff_lt.mp lo)))
       (Einc.lt_iff_lt.mp hi)
 
-private theorem run_for {E : O → O} (Einc : StrictMono E) {cap c : O}
-    (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+private theorem run_for {B : O → Prop} {E : O → O} (Einc : StrictMono E) {cap c : O}
+    (enum : ∀ z≤E cap, B z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
     {P : O → Prop}
     (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
-      RoofIndexLevel k y →
-      (∀ z, x<z → z<y → ¬ RoofIndexLevel k z) → P y)
+      IndexLevel B k y →
+      (∀ z, x<z → z<y → ¬ IndexLevel B k z) → P y)
     {i : O} {k : ℕ} (div : unit k∣i) (n : ℕ)
     (ic : i+unit k*(n:O)≤cap) (old : P (E i)) :
     P (E (i+unit k*(n:O))) := by
@@ -116,12 +134,12 @@ private theorem run_for {E : O → O} (Einc : StrictMono E) {cap c : O}
     have p := ih ((le_self_add : i+unit k*(n:O)≤_).trans ic)
     exact step_for Einc enum cc hop (dvd_add_multiple div) ic p
 
-private theorem remainder_for {E : O → O} (Einc : StrictMono E) {cap c : O}
-    (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+private theorem remainder_for {B : O → Prop} {E : O → O} (Einc : StrictMono E) {cap c : O}
+    (enum : ∀ z≤E cap, B z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
     {P : O → Prop}
     (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
-      RoofIndexLevel k y →
-      (∀ z, x<z → z<y → ¬ RoofIndexLevel k z) → P y)
+      IndexLevel B k y →
+      (∀ z, x<z → z<y → ¬ IndexLevel B k z) → P y)
     (k : ℕ) {i r : O} (div : unit k∣i) (short : r<unit k)
     (ic : i+r≤cap) (old : P (E i)) : P (E (i+r)) := by
   induction k generalizing i r with
@@ -143,6 +161,12 @@ private theorem remainder_for {E : O → O} (Einc : StrictMono E) {cap c : O}
     have bc : i+unit k*(n:O)≤cap := (le_self_add : i+unit k*(n:O)≤_).trans ic
     exact ih (dvd_add_multiple b) (mod_lt _ hk.ne') ic (run_for Einc enum cc hop b n bc old)
 
+theorem level_on_index {E : O → O} (Einc : StrictMono E) {cap : O}
+    (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z)
+    {i : O} (ic : i≤cap) (k : ℕ) :
+    RoofIndexLevel k (E i) ↔ unit k∣i :=
+  (ordinary_level k _).symm.trans (level_on_index_for Einc enum ic k)
+
 /-- Every boundary with index below omega^omega has a finite
 sequence of first-order next-marker instructions. -/
 theorem reachable_of_index {E : O → O} (Ezero : E 0=0) (Einc : StrictMono E)
@@ -155,7 +179,10 @@ theorem reachable_of_index {E : O → O} (Ezero : E 0=0) (Einc : StrictMono E)
   obtain ⟨k,eq⟩ := lt_omega0.mp q.prop
   have h : i<unit k := by simpa only [unit,eq] using hq
   have root : Reachable c (E 0) := Ezero.symm ▸ Reachable.zero
-  have go := remainder_for Einc enum cc (by intro k x y p lt yc mark least; exact Reachable.next k p lt yc mark least) k (i:=0) (r:=i) (dvd_zero _) h
+  have go := remainder_for Einc enum cc (by
+    intro k x y p lt yc mark least
+    exact Reachable.next k p lt yc ((ordinary_level k y).mp mark)
+      (fun q l h m => least q l h ((ordinary_level k q).mpr m))) k (i:=0) (r:=i) (dvd_zero _) h
     (by simpa only [zero_add] using ic) root
   simpa only [zero_add] using go
 
@@ -174,7 +201,31 @@ theorem relative_index_run {E : O → O} (Einc : StrictMono E) {cap c : O}
   rw [opow_limit omega0_ne_zero isSuccLimit_omega0,Ordinal.lt_iSup_iff] at small
   obtain ⟨q,hq⟩ := small
   obtain ⟨k,eq⟩ := lt_omega0.mp q.prop
-  exact remainder_for Einc enum cc hop k (aligned k) (by simpa only [unit,eq] using hq) ic start
+  exact remainder_for Einc enum cc
+    (fun k {x y} p lt yc mark least =>
+      hop k p lt yc ((ordinary_level k y).mp mark)
+        (fun q l h m => least q l h ((ordinary_level k q).mpr m)))
+    k (aligned k) (by simpa only [unit,eq] using hq) ic start
+
+
+/-- Finite names in the *macro* boundary order use exactly the same
+arithmetic as ordinary names, but transport different formulas. -/
+theorem macro_reachable_of_index {E : O → O} (Ezero : E 0=0) (Einc : StrictMono E)
+    {cap c : O} (enum : ∀ z≤E cap, MacroClosed z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+    {i : O} (ic : i≤cap) (small : i<ω^(ω:O)) :
+    MacroReachable c (E i) := by
+  letI : Nonempty (Set.Iio (ω:O)) := ⟨⟨0,omega0_pos⟩⟩
+  rw [opow_limit omega0_ne_zero isSuccLimit_omega0,Ordinal.lt_iSup_iff] at small
+  obtain ⟨q,hq⟩ := small
+  obtain ⟨k,eq⟩ := lt_omega0.mp q.prop
+  have hi : i<unit k := by simpa only [unit,eq] using hq
+  have root : MacroReachable c (E 0) := Ezero.symm ▸ MacroReachable.zero
+  have go := remainder_for Einc enum cc (P := MacroReachable c) (by
+    intro k x y p lt yc mark least
+    exact MacroReachable.next k p lt yc ((macro_level k y).mp mark)
+      (fun q l h m => least q l h ((macro_level k q).mpr m))) k
+    (i:=0) (r:=i) (dvd_zero _) hi (by simpa only [zero_add] using ic) root
+  simpa only [zero_add] using go
 
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames
 
@@ -182,3 +233,5 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteName
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.reachable_of_index
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.relative_index_run
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.macro_reachable_of_index
