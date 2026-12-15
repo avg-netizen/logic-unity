@@ -38,6 +38,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppTopFinite`: a separate finite top restores actual same-top application, but no such labelling preserves the first literal limit and its root-chain calls. See `I1-APP-TOP-FIRST-LIMIT.md`.
 - [Lean] `AppTopLimit`: a cut at ω preserves the first literal limit and root chain with genuine application in each finite block. No one-cut labeling handles its actual ω+1 successor, and unrestricted application at a limit fails even on the leveled generator orbit. See `I1-APP-TOP-LIMIT-CUT.md`.
 - [Lean] `AppObserver`: a bounded observer on a tail suffices for guarded application to be well-founded; arbitrarily high observations on each edge do not suffice. The generator orbit has a sharp finite-prefix detection threshold. See `I1-APP-OBSERVER-COHERENCE.md`.
+- [Lean] `AppTopChart`: a global reading of last names reverses real copy calls; fixing pins through 4 (not 5) permits a local chart with a sharp ω gap and compares the next ω+1 call. This is order-only, not a realization. See `I1-APP-LITERAL-TOP-CHARTS.md`.
 - [open] A guarded application comparison that scales past the first cut and nested copying. The moving-realization sweep remains queued.
 
 ## Components
