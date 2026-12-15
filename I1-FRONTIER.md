@@ -1,7 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
-> **Update:** A-R1057 (Fable F1, Lean): κ-index law — value index = κ-index, ν = lh(σ), encoder = ξ ↦ lh(κ_ξ).
-> **Update (main thread, 2026-12-15 ~10:30Z):** A-R1054 (W(k,n) = R_k + ε₀·(ω·k+1) + n; R₁ = ε₀; R_k = ε₀^k open), A-R1056 (Gemini Lean: σ ≥ ε₀·ω^(ω²+ω), σ+1 < ν ≤ V(S_ω) < V(Q₂), so ν ≠ V(Q₂); canonicalAnswer 2 = unmarkedOrderType). Running: claudep Fable round F1 (κ-index law), Claude lanes K′ dichotomy (gain 2) and Kruskal-vs-covering (RnKruskalCover*).
+> **A-R1062–1064** (`2db7eeb`) establish the ε₀ landmark and a test for σ, prove R_k·ω^ω ≤ R_(k+1), and cap the K′ iterates under evq. The exact shared roots beyond R₁ and numerical value of σ remain open.
+> A-R1056 gives ε₀·ω^(ω²+ω) ≤ σ and σ+1 < ν ≤ V(S_ω) < V(Q₂). A-R1057 identifies ν = lh(σ).
 
 Current frontier only. History, superseded statements and full scopes stay in
 `I1-PROGRAMME.md` §4 and the cited notes. Read `I1-PROGRAMME.md` §1–2 first: "general
@@ -13,7 +13,7 @@ conjectures (marked *conj.*) and running or queued work. Note ids are in
 `tracks/A-reflection-algebra/notes/`. Where notes conflict, the later note wins. The
 conflicts are listed at the end.
 
-Snapshot: `c74cff6` (A-R1055), 2026-12-15 ~02:10 UTC-6. Other agents are editing
+Snapshot through A-R1064, 2026-12-15. Other agents may be editing
 concurrently, so check `git log` for anything newer.
 
 ## Main fronts at a glance
@@ -22,19 +22,20 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Lower: `gain2_calib_position` (A-R1046, `5cd43ac`): Wd < P1 ≤ D_ω f0 (0) ≤ ⨆ m nestValue m ≤ gain 2, and D_ω f0 (0) < nextType (Λ 1) 0 ≤ Λ 2 0 ≤ towerMinimum 2 < howardThreshold (BHO).
 - [Lean] Upper: `gain_two_lt_omega_one` (A-R1041, `44a21bd`). This is the only unconditional upper bound.
 - [Lean] Conditional only: `gain_two_le_explicit` gives gain 2 ≤ ω^(ω^ψ₀(L_b, 0)) under the unproved `GenForests` and the stated def `CollapseExists` (A-R1052, `980b505`). `blockTerm_gap` suggests the hypothesis fails (*conj.*: the bound is vacuous). Do not cite it as a bound.
-- [open] The decisive question is gain 2 ≥ Λ₂(0)? The steering consult's lane 3 is the K′ dichotomy, boxed to two days. If it fails, park at "D_ω f0 (0) ≤ gain 2, BHO comparison open". The notes do not record it as started.
+- [Lean] A-R1059 places a second-level unit inside the iterates at K′. A-R1064 proves that their evq supremum and parent are strictly below ptOmegaValue.
+- [open] Does a stronger valuation give gain 2 ≥ nextType (Λ 1) 0 or even Λ₂(0)? The actual ranks of these descendants are still unknown.
 
 **2. R_n correspondence: index calibration and encoder (components 3, 6, 8).**
 - [Lean] Encoder (A-R1053, `71c9126`): `hasValueU_iff`, `eq_encoder_of_recursion` (unique, order-type continuous); `exists_strictMono_iff` (an encoder of all `UnitForest.U` exists ⟺ veblen 2 0 ≤ canonicalAnswer 2).
 - [Lean] Index (A-R1055, `c74cff6`): `valueIndex_add`, `valueIndex_P` (ι(T₁) = ε₀), `valueIndex_serial` (ι(V(k,n)) = ε₀·k+n), `encoder_extends_serial`, `valueIndex_An` (ι(A n) = ε₀·ω^n), `answer_gt` (ε₀·ω^ω < canonicalAnswer 2).
-- [open] Blocking lemma for ε_ω ≤ canonicalAnswer 2: a strictly monotone ε_j-indexed family of values below B(j), i.e. an R₂ analogue of `principalSum`. *conj.*: ι(W(k,n)) = ε₀^k+n, ι(B j) = ε_j, ι(ν) = ε_ω.
-- [paper] Steering §0 (Fable): ι is Carlson's κ-enumeration read backwards, so ι(lh(κ_ξ)) = ξ, ν = lh(σ), and Candidate A rank = κ-index of Core(R₂).
-- [open] **Running:** the F1 κ-index law lane (`lanes/claudep/F1-kappa-index/`, started 08:07Z), building new `RnKappaIndex*.lean` files.
+- [open] A strictly monotone ε_j-indexed family of values below B(j) would help establish ε_ω ≤ canonicalAnswer 2. The proposed exact indices for B(j) need rechecking against the successor constraint in A-R1062.
+- [Lean] A-R1057 gives ι(lh(κ_ξ)) = ξ on the canonical values and ν = lh(σ).
+- [Lean] A-R1063 gives ι(W(k,n)) = ξ+n iff R_k has κ-index ξ for k ≥ 1. For k ≥ 2 the conjectured ξ = ε₀^k remains open.
 
 **3. The moving-embedding gap (components 1, 2, 7, 8-cardinal, 11, 12).**
 - [paper] Steering §4: nothing proved so far depends on an embedding moving an ordinal. Every ordinal calibration sits at or below the pure-R₂ core. The only large-cardinal statement is G31's one-way upper bound, which is consistent with V = L.
-- [Lean] The only foothold is A-R1003: `P1Realization.span` against `p1_bare_realization`, which shows that growth comes from application, not from the pattern.
-- [open] Steering lane 4 asks whether rank on p₁ in `LevelSystem` agrees with plain Candidate A rank. It is recommended, not recorded as started. Lane 6 is a paper sweep asking what a hard wall is under a moving realization.
+- [Lean] A-R1003 compares `P1Realization.span` with `p1_bare_realization`. A-R1060 proves that the current lifted rank on leveled terms in projective systems depends only on the level. On p₁ the choice of labelling decides agreement.
+- [open] Test a repaired lift at the first limit pattern. The moving-realization sweep remains queued.
 
 ## Components
 
@@ -66,7 +67,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Negative results on literal syntax: `covers_antichain`, `covers_not_rank_monotone` (A-R993); `lrn_not_rank_monotone` and `noM_covers_not_rank_monotone` (A-R999).
 - [Lean] Positive results: `rank_mono_emb` (A-R993, Kruskal embedding on forests); `hn_covers_rank_mono` (A-R999, but there `Covers` = prefix).
 - [Lean] `9808a0c`: decidable block-covering WQO on first-wave word codes.
-- [open] A WQO for coverings into realizations; a concrete independence statement. Queued idea (steering lane 5): does a Kruskal embedding of U terms give an R₂ covering of their encoded codes? A two-term counterexample would also settle it.
+- [Lean] A-R1058 gives coverings on the serial and shared-root images. A-R1061 proves embedding implies covering for the node encoder on all unit forests and proves `nodeCode_wqo` via limit descent.
+- [open] Rank faithfulness of node values, WQO for coverings into realizations, and a concrete independence statement.
 
 ### 6. Comparison, computable order, ordinal notations
 - [Lean] All valid order-two codes: `ii3_two_canonical`, `image_eq_canonicalRange`, `effectiveMinimaCompare_two` (`ebb1b16`, `I1-RN-II3-CANONICAL-313.md`). Total computable comparator: `RnCarlson313.test_computable`, `RnSignedCore313.signed_comparison` (`805fa51`).
@@ -84,7 +86,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Pure-R₂ values: first pair `firstPair_eq_of_presents` (A-R1032: ε₀·ω, ε₀·(ω+1)). `T_eq`/`V_eq` (A-R1040: T_k = ε₀·(ω·k+1)). `A1_leastTop_pure` (A-R1043). `val_succ_eq`, `iSup_val` = ε₀·ω^ω (A-R1045).
 - [Lean] Shared roots and the chain: `value_eq_rootMin` (A-R1054, `53210e7`): W(k,n) = R_k + ε₀·(ω·k+1) + n, with R₁ = ε₀ (`rootMin_one`). `omega_sq_lt_shared` (A-R1050): ε₀·ω^(ω²) < W(k,n) for k ≥ 2. `chain`: W(k,n) < B(1) < … < σ < C(k,n) for k ≥ 2.
 - [Lean] Above σ: `iterationSup_not_valueIs` (A-R1043; σ is not attained). `sigma_hierarchy` (A-R1051, Gemini): σ < ν ≤ V(Q₂) < V(P₃) = V(D_lim) < v₅ < C(2,0). `v5_not_least_above_sigma`.
-- [open] B2: R_k = ε₀^k for k ≥ 2 (*conj.*). The numerical values of σ, ν and B(j). Is ν = V(Q₂)? *conj.* (steering): σ = ε_ω, ν = ε_ω·(ω+1)+1, ν ≠ V(Q₂). The steering author flags the V(Q₂) reading as unreconciled.
+- [Lean] A-R1056 sharpens the upper bound to ν ≤ V(S_ω) < V(Q₂). A-R1062 proves lh(ε₀) = ε₀·(ω+1), characterizes B(n) by a triple with a row-two pair and a common reach, and proves B(n+1) is a successor. A-R1063 gives the least roots for finite offsets T_k+n relative to R_k.
+- [open] R_k = ε₀^k for k ≥ 2 (*conj.*), the numerical values of σ, ν and B(j) for j ≥ 1, and whether ν = V(S_ω).
 - [Lean] Proof-theoretic lower bounds: rank existence ⟹ WO(ONote); L(1) < otp(AddressLT) (A-R992). A Γ₀ call-tree bound (A-R1001).
 - [paper] ACA₀ ⊬ rank existence; ATR₀ does not prove the SVO stage ranked (A-R992). Cardinals: G31 one-way upper bound, length L ⇐ (L+1)-iterability, in V = L.
 - [open] r(p_BO) = ψ(Ω_ω)? r(p_init)? A reverse-mathematical lower bound and a level-by-level large-cardinal correspondence are open.
@@ -107,6 +110,9 @@ concurrently, so check `git log` for anything newer.
 
 ## Most recent checkpoint notes (newest first)
 
+- A-R1064, A-R1063, A-R1062 in `tracks/A-reflection-algebra/notes/` cover K′, shared roots and the Wilken landmarks. Run `lake env lean verification/i1/Rounds1062To1064Audit.lean` from `lean/` after building `LogicUnity.CrossRepo.{Gain2KPrimeLower,RnRootKStep,RnWilkenLandmarks,RnWilkenLandmarksSibling}` (188 declarations).
+- A-R1061 through A-R1056 cover the node encoder, application rank, K′ descent, Kruskal coverings, κ-index law and σ bounds.
+
 - `tracks/A-reflection-algebra/notes/A-R1055.md`: index calibration (draft `notes/drafts/I1-RN-INDEX-CALIBRATION-draft.md` §5 has the exact blocking lemma)
 - `tracks/A-reflection-algebra/notes/A-R1054.md`: relative-wall shift and W(k,n) via R_k (draft `I1-RN-SHARED-EXACT-draft.md`)
 - `tracks/A-reflection-algebra/notes/I1-STEERING-FABLE-2026-12-15.md`: steering, the κ-index reading, ranked lanes and risks
@@ -120,13 +126,13 @@ concurrently, so check `git log` for anything newer.
 - `tracks/A-reflection-algebra/notes/I1-RN-II3-CANONICAL-313.md`: `ii3_two_canonical` (`ebb1b16`)
 - `tracks/A-reflection-algebra/notes/I1-RN-CARLSON-313.md`: signed core converses (`805fa51`)
 - `tracks/A-reflection-algebra/notes/I1-RN-COMPATIBLE-BOUNDARY-CHECKPOINT.md`: V/W/B assignment (`ef3267b`)
-- `lanes/claudep/F1-kappa-index/PROMPT.md`: the running κ-index lane (REPORT.md appears when it finishes)
+- `lanes/claudep/F3-wilken-landmarks/REPORT.md` records the competing conjectures. See A-R1062 for the exact predecessor condition.
 
 ## Conflicts and superseded statements found
 
-1. `I1-PROGRAMME.md` (row 8 and "Current complete canonical-value boundary") says "ν ≤ v₅" and "identifying ν with v₅ remains open". A-R1051 is later and settles both: it proves ν ≠ v₅ (`v5_not_least_above_sigma`) and sharpens the bound to ν ≤ V(Q₂) < v₅. The open question is now ν = V(Q₂)?
+1. A-R1051 and A-R1056 supersede the possible equalities of ν with v₅ or V(Q₂) in older summaries. Both are excluded.
 2. A-R1037 leaves the row-2 half of CoreConverse (FiniteExtensionReflection) open as a conjecture. `805fa51` (`RnSignedCore313`, later) proves both converses below coreBound, so that conjecture is closed there.
 3. A-R1053 says "unconditionally ω^(ω+1) ≤ canonicalAnswer 2". A-R1055 improves this to `answer_gt`: ε₀·ω^ω < canonicalAnswer 2.
 4. Two total `UnitForest.U` normalizers exist with the same scope: A-R1047 (`evalU_spec`, `2a0945d`) and `normalizeU_spec` (`1933d42`). They are duplicate results, not a conflict.
-5. The steering predictions (σ = ε_ω, ν = ε_ω·(ω+1)+1, V(Q₂) = φ(2,0)·(ω²+2)) come from OCR of Wilken 2021. Their author could not reconcile the V(Q₂) line with Wilken's Lemma 3.2. The predictions are targets, not facts.
+5. A-R1062 leaves σ = ε_ω and the alternative σ = ε_{ω^ω} undecided. A candidate pair supplies an upper bound for B(1) only with the other hypotheses of the witness theorem. Proving minimality is separate.
 6. Gain-2 predictions disagree. The lower-bound side points near nextType (Λ 1) 0, below BHO. The collapse heuristic in A-R1052 points above BHO. Neither prediction is evidence (steering §2).
