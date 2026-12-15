@@ -742,3 +742,15 @@ other pins have finite positive offsets. The input is still an
 already structured forest, and the verified algorithm does not yet
 state global pointwise leastness or find the structure from arbitrary
 signed rows.
+
+### Pointwise minimum for the structured scan
+
+`ReflectionTwoScaleMinimum.pack_le` checks the entire-list lower bound,
+not just the two endpoints of an isolated pair. The alternative chart
+may use arbitrary ordinal coordinates. The least selectors bound
+both endpoints, strict order bounds each successive passive pin,
+and a required inner pair forces an alternative outer wave to be
+long. List induction composes these comparisons in the original pin
+order. This is the structured theorem after a specified preceding
+pin, with long blocks chosen only when genuinely forced. The
+zero-start wrapper and parser from arbitrary signed rows are separate.
