@@ -118,3 +118,21 @@ the first interior-moving row. Since all roofs through 3C have
 unique heads, neither occurs at or below 3C. These statements
 only locate the first failure in a countable interval and do
 not give a pair of overlapping moves.
+
+## The first conflict is itself fixed
+
+`FirstTwoHeadInteraction` checks the terminal triangle: if a<b are
+heads of terminal rows at a common roof c, the factor map a→b is
+elementary and yields the literal row [a,a+1,b]/2. Moreover the
+lower head a already has cofinally many earlier roofs below b,
+obtained by pulling the visible intermediate row back through b→c.
+
+`MultipleHeadLandmark` checks that the least roof γ with two
+different heads is definable using one finite first-order formula
+once γ is visible. Every elementary map into a cap above γ must
+come from above γ and fix it, even in low mode. The critical head
+of every nonterminal row is itself a multi-head roof, so it cannot
+be below γ; since maps fix γ, it cannot equal γ either. Thus actual
+interior motion starts **strictly above** the first countable
+two-head conflict. The conclusion does not make that later motion
+an overlap.
