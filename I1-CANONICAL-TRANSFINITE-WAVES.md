@@ -661,3 +661,15 @@ entire signed language. The checked fixtures include an accepted nested
 self-cover and a rejected flat-to-nested comparison of the same size.
 This is a comparator of two represented charts, not a least-chart
 constructor through θ·2 or a WQO proof for the larger native class.
+
+## Restart above the first long wave
+
+`ReflectionPostLongBand` checks all finite successor bands above θ·2,
+with exact ordinary rows at their successor endpoints and no rows in
+their gaps. It also proves an elementary barrier that applies even to
+nonterminal maps: a cap strictly above θ·2 sees an actual roof with
+earlier roofs cofinal below it. No cap at or below θ·2 sees such a point,
+because θ·2 itself is masked in its own view. Therefore any canonical
+elementary cap map into the region above θ·2 must have source strictly
+above θ·2. The first new limit above these finite bands remains to be
+checked.
