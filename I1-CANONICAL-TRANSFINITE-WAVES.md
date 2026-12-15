@@ -595,3 +595,21 @@ section is not yet checked.
 
 Five new printed declarations across the two modules use
 only the standard Lean axioms.
+
+## Checked infrastructure for the remaining long-wave step
+
+* `ReflectionRightClosedCells` gives a bijection preserving and reflecting
+  strict order between right-closed tagged cells and the actual ordinal
+  segment below w·α, for w>0 and limit α. A successor boundary belongs
+  to the preceding cell; an initial or limit index includes its own left
+  point. A point between two points in the same cell stays in that cell.
+  This is the order side of the chart, not a proof that the native row
+  predicates are transported.
+* `ReflectionIteratedRoofScales` defines the n-th roof derivative by
+  intersecting the preceding class with the points below which that class
+  is strictly cofinal. The derivative is absolute strictly below either
+  masked cap, and its cofinality at the cap transfers by every elementary
+  cap map. Consequently a target with cofinality at every finite derivative
+  cannot be a roof if each shorter positive source cap misses some
+  derivative. This implication is kernel-checked; its premises on any new
+  ordinal limit above θ are not claimed here.
