@@ -36,7 +36,8 @@ concurrently, so check `git log` for anything newer.
 - [paper] Steering §4: nothing proved so far depends on an embedding moving an ordinal. Every ordinal calibration sits at or below the pure-R₂ core. The only large-cardinal statement is G31's one-way upper bound, which is consistent with V = L.
 - [Lean] A-R1003 compares `P1Realization.span` with `p1_bare_realization`. A-R1060 proves that the current lifted rank on leveled terms in projective systems depends only on the level. On p₁ the choice of labelling decides agreement.
 - [Lean] `AppTopFinite`: a separate finite top restores actual same-top application, but no such labelling preserves the first literal limit and its root-chain calls. See `I1-APP-TOP-FIRST-LIMIT.md`.
-- [open] An application-sensitive lift with a genuine limit top or non-finitely bounded secondary value. The moving-realization sweep remains queued.
+- [Lean] `AppTopLimit`: a cut at ω preserves the first literal limit and root chain with genuine application in each finite block. No one-cut labeling handles its actual ω+1 successor, and unrestricted application at a limit fails even on the leveled generator orbit. See `I1-APP-TOP-LIMIT-CUT.md`.
+- [open] A guarded application comparison that scales past the first cut and nested copying. The moving-realization sweep remains queued.
 
 ## Components
 
