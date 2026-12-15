@@ -146,3 +146,9 @@ ancestor minima, compare arbitrary original pattern codes, or supply a general
 Candidate A limit-row encoder. The completed lower bounds remove one
 independent numerical premise from those tasks without closing II-3 or the
 full I-1 programme.
+
+> [!note] Addendum (2026-12-14 late evening, Claude main thread)
+> The actual pair witness above is now proved unconditionally:
+> `RnFirstPairWitness.firstPair_witness_of_presents`, with corollaries
+> `firstPair_eq_of_presents` and `unit_wrapping_calibration_unconditional`
+> (A-R1032; standard axioms). The text above is left as written.
