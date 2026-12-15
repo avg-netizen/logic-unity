@@ -46,6 +46,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppMixedSuffix`: the semantic E-clause holds on any valid literal limit, given a realization and the finite lining for its raw call. Exact name gluing preserves every old word and transports every copied row; the cap and base lining are unchanged and the last word descends by two applications. See `I1-APP-MIXED-SUFFIX-SEMANTICS.md`.
 - [Lean] `AppPartialCopy`: a successful `Copied` call (the pre-completion part of M) preserves its cap and acts by genuine application, including all three partial-read branches. See `I1-APP-PARTIAL-COPY-SEMANTICS.md`.
 - [Lean] `AppSemanticCompletion`: the actual descending `fullcomp` fold preserves every reused word and the cap; full M descends by one genuine application, leaving its base lining unchanged. See `I1-APP-FULL-M-SEMANTICS.md`.
+- [Lean] `AppNamedMove`: literal rows supply movers between any two named points, enough to extend the last lining through deletion and rebase the first row at successor-copy seams. See `I1-APP-NAMED-MOVERS.md`.
 - [open] Semantic induction for repeated successor evaluation at changing inputs, realizations with all source linings, and bounded observation at general caps. The moving-realization sweep remains queued.
 
 ## Components
