@@ -73,6 +73,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Least-cover laws: `not_exact_iff_of_isLeast_two` (A-R1037, row-1 exactness); `revLexMin_isLeast` for `UnitBlocks` (A-R1038); `muCode_isLeast`/`muCode_exact` (A-R1040); `an_isLeast` (A-R1045); rooted, serial, target-to-top and crossing-tail minima (`ef3267b`, `a3a3d78`, `a2f1bb4`).
 - [Lean] Candidate A side: Qi validity decidable; countable clean two-leaf (`CleanTwoLeafZFC.exists_countable_clean_twoLeaf_cert`); `ranked_evenRibbon`.
 - [open] `coreBound` is defined semantically (main-thread check of steering risk 4), so `unmarkedOrderType_le_coreBound` gives no number. Nothing in Lean ties it to ψ(Ω_ω). unmarkedOrderType = coreBound is open.
+- [paper + Lean components] The actual terminal-wave classification extends through ω^(ω+ω)·2, with a new terminal jump from ω^(ω+ω) to ω^(ω+ω)·2 but the same signed finite age and least charts. See `I1-CANONICAL-TRANSFINITE-WAVES.md`.
 - [open] Descriptive normal forms and tracking chains; a recursive core for Candidate A. Which Candidate A constructor corresponds to Wilken's ν? *conj.* (steering): a U-term of rank ξ names the ξ-th ≤₁-component of R₂.
 
 ### 4. Well-foundedness (Candidate A rank existence, `general_i1`)
