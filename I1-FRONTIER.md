@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1071 (Lean):** f(p_BO, m) < f(gainLimit, m+1), pinned above by 2^m−1 gainTwo-iterates of f(gainLimit, m); G35 splice no-go pushed to ω^(ω²)+cutoff+cutoff.
+
 > **A-R1069 (Fable F5, Lean):** G35 — no coherent limit splice (no seeds, no limit union) below edge = ω^(ω·3)+cutoff+cutoff; suitable rows have shared pin ≥ edge; cap colours S^e_k empty there.
 
 > **A-R1070 (Lean):** sharpened to total F + `ValBlock` (realized valuation keys) ⇒ every valid pattern ranked; ValBlock ⟺ NumLess well-founded on HighKey and on LowKey; the fixed region does not suffice (`realized_escape`).
