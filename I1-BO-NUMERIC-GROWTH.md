@@ -40,3 +40,11 @@ Write ρ_n(x)=f(Floor.bare(n),x), with positive inputs, and put k=2^m. The stron
 The prefix just before the last row of bare(n+1) ends in a genuine successor over bare(n). Thus ρ_(n+1)(x) ≥ ρ_n^[2^x](x). Every ρ_n majorizes the base operation g, so in the frozen-base amplification one can count the first application as g and keep k−1 applications of ρ_(k−1) at every terminal input x≥m. This uses the literal successor clause and the stable-prefix theorem, not an identification of a numerical hierarchy by ordinal labels.
 
 For m≥2, k−1≥3, so ρ_(k−1) pointwise majorizes the gain-two block evaluator itself, not just g. Consequently b and F(m+7) have the corresponding lower bounds using k−1 iterations of the gain-two evaluator on z. Checked in `BOQiGrowthHierarchy` with standard axioms only. This still says nothing about a reverse inequality or unrestricted raw rank.
+
+## A one-input envelope and the sharper F index
+
+The five-row Floor.F has the same ordinal rank as p_BO, by the existing Floor.floor_bo theorem. Their numeric values are strictly interleaved:
+
+    f(Floor.F,m) < f(p_BO,m) < f(Floor.F,m+1)       (m>0).
+
+The same-input evaluations reduce to bare(2^m) and bare(2^m+1); the genuine successor prefix of the latter already strictly amplifies the former. With one more input, the floor instead takes bare(2^(m+1)). It contains bare(2^m+1), and the strictly larger input gives strict numeric domination by prefix/input monotonicity. The five-row floor at input m+1 therefore gives the sharpened bound F(m+6) > 2^b and the same strict earlier-stage and gain-two iteration bounds at that smaller index. Checked in `BOQiFloorEnvelope`. This sandwich is for Floor.F, not for the compact gain limit; a reverse comparison with the latter remains open.
