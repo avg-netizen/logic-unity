@@ -1,5 +1,6 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1066/1067 (Lean):** Laver-F converse needs tapes of unknown rank (any ranked supplier family would prove F total); transported-cap half of Dot's route ⟺ well-founded bands of the critical-level direct limit along u_(n+1)=u_n·u_n (`capLT_wf_iff_bands`), necessary for the route (`bands_of_accessible_roots`).
 > **A-R1065 (Fable F4, Lean):** ε₀·ω^(ω²·2) ≤ B(1), ε₀·ω^(ω²·2+ω) ≤ σ; σ = ⨆ E(n+1) reduced to two landmark lemmas; hand candidate σ = ε_{ω^ω} (ε_ω ruled out by hand), R_k = ε₀^k (hand).
 
 > **A-R1062–1064** (`2db7eeb`) establish the ε₀ landmark and a test for σ, prove R_k·ω^ω ≤ R_(k+1), and cap the K′ iterates under evq. The exact shared roots beyond R₁ and numerical value of σ remain open.
