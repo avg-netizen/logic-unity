@@ -834,5 +834,16 @@ these local charts into a native elementary cap map at the next
 long-wave location and realizes every legal terminal tuple. The
 hypothesis is the exact earlier strip (and absence of unmasked
 step-one rows at the caps), rather than an assumed map or a model of
-the row predicate. The third-scale earlier-strip induction is still
-open at this checkpoint.
+the row predicate. The first third-scale wave has subsequently been checked, as described below.
+
+## First native third-scale wave
+
+`ReflectionFirstThirdScale` extends the exact two-scale formula as
+far as, but not including, ω^(ω·3)·2. Relative macro names aligned
+at ω^(ω·3) exclude shorter or longer moving sources at intervening
+macro limits, and a finite macro-level test excludes that remaining
+source except at the final roof. At the roof the scaled local row
+charts supply a native elementary map from ω^(ω·3). All and only the
+legal terminal tuples with that head occur there. The result adds
+one complete third-scale interval. The finite two-scale solver and
+WQO remain bounded by their original cutoff.

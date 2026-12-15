@@ -227,6 +227,40 @@ theorem macro_reachable_of_index {E : O → O} (Ezero : E 0=0) (Einc : StrictMon
     (i:=0) (r:=i) (dvd_zero _) hi (by simpa only [zero_add] using ic) root
   simpa only [zero_add] using go
 
+
+theorem macro_relative_index_run {E : O → O} (Einc : StrictMono E) {cap c : O}
+    (enum : ∀ z≤E cap, MacroClosed z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+    {P : O → Prop}
+    (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
+      MacroIndexLevel k y →
+      (∀ z, x<z → z<y → ¬ MacroIndexLevel k z) → P y)
+    {i r : O} (aligned : ∀ k, unit k∣i) (small : r<ω^(ω:O))
+    (ic : i+r≤cap) (start : P (E i)) : P (E (i+r)) := by
+  letI : Nonempty (Set.Iio (ω:O)) := ⟨⟨0,omega0_pos⟩⟩
+  rw [opow_limit omega0_ne_zero isSuccLimit_omega0,Ordinal.lt_iSup_iff] at small
+  obtain ⟨q,hq⟩ := small
+  obtain ⟨k,eq⟩ := lt_omega0.mp q.prop
+  exact remainder_for Einc enum cc
+    (fun k {x y} p lt yc mark least =>
+      hop k p lt yc ((macro_level k y).mp mark)
+        (fun q l h m => least q l h ((macro_level k q).mpr m)))
+    k (aligned k) (by simpa only [unit,eq] using hq) ic start
+
+
+theorem relative_index_run_for {B : O → Prop} {E : O → O} (Einc : StrictMono E) {cap c : O}
+    (enum : ∀ z≤E cap, B z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+    {P : O → Prop}
+    (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
+      IndexLevel B k y →
+      (∀ z, x<z → z<y → ¬ IndexLevel B k z) → P y)
+    {i r : O} (aligned : ∀ k, unit k∣i) (small : r<ω^(ω:O))
+    (ic : i+r≤cap) (start : P (E i)) : P (E (i+r)) := by
+  letI : Nonempty (Set.Iio (ω:O)) := ⟨⟨0,omega0_pos⟩⟩
+  rw [opow_limit omega0_ne_zero isSuccLimit_omega0,Ordinal.lt_iSup_iff] at small
+  obtain ⟨q,hq⟩ := small
+  obtain ⟨k,eq⟩ := lt_omega0.mp q.prop
+  exact remainder_for Einc enum cc hop k (aligned k) (by simpa only [unit,eq] using hq) ic start
+
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.level_on_index
@@ -235,3 +269,5 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteName
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.relative_index_run
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.macro_reachable_of_index
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.macro_relative_index_run

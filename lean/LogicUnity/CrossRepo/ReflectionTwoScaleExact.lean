@@ -34,13 +34,11 @@ theorem overshoot {a j i e : O} (al : ∀ k, OrdinalSplitGame.unit k∣a)
   rw [eq] at le
   exact not_lt_of_ge le ej
 
-theorem force_limit_in_band {b i e : O} (bs : b < rho)
-    (bi : G b < D i) (it : i ≤ stop b) (lim : IsSuccLimit i)
+theorem force_limit_from_anchor {b i e : O} (be : G b < e) (it : i ≤ stop b) (lim : IsSuccLimit i)
     (old : ∀ z < D i, Correct z) (ec : e < D i)
     (g : Map Fact e (D i) true) (cap : (g.fn ⟨e,(show e ≤ e from le_rfl)⟩).val=D i)
     (fix : ∀ x : Point e, x.val < e → (g.fn x).val=x.val) :
     e=D (center b) ∧ i=stop b := by
-  have be : G b < e := macro_protects old bi bs ec g cap
   by_cases first : i ≤ center b
   · obtain ⟨j,ji,ej⟩ := (D_normal.lt_iff_exists_lt lim).mp ec
     exact (overshoot (aligned_grid b) be ej ji (ji.trans_le first) old g cap fix).elim
@@ -73,6 +71,14 @@ theorem force_limit_in_band {b i e : O} (bs : b < rho)
         (pull.mpr ((boundaryLevel_at_limit true le_rfl sourceLim k).mpr source))
     exact fail ((level_on_index D_mono (enum_ordinary_limit old le_rfl lim) le_rfl k).mp dst)
 
+theorem force_limit_in_band {b i e : O} (bs : b < rho)
+    (bi : G b < D i) (it : i ≤ stop b) (lim : IsSuccLimit i)
+    (old : ∀ z < D i, Correct z) (ec : e < D i)
+    (g : Map Fact e (D i) true) (cap : (g.fn ⟨e,(show e ≤ e from le_rfl)⟩).val=D i)
+    (fix : ∀ x : Point e, x.val < e → (g.fn x).val=x.val) :
+    e=D (center b) ∧ i=stop b :=
+  force_limit_from_anchor (macro_protects old bi bs ec g cap) it lim old ec g cap fix
+
 theorem index_eq_of_macro_range {j k c : O} (lo : G k < c) (hi : c ≤ G (k+1))
     (eq : c=G (j+1)) : j=k := by
   have jl : k < j+1 := G_mono.lt_iff_lt.mp (eq ▸ lo)
@@ -94,8 +100,11 @@ theorem old_ordinary {b : O} (old : ∀ z < G (b+1), Correct z)
   · rintro ⟨inc,len,step,j,jz,head⟩
     exact ⟨inc,len,step,H j,head,Or.inl ⟨j,jz,rfl⟩⟩
 
-theorem inside_macro {c b : O} (bs : b < rho) (lo : G b < c) (hi : c ≤ G (b+1))
-    (old : ∀ z < c, Correct z) : Correct c := by
+theorem inside_macro_from_anchor {c b : O} (lo : G b < c) (hi : c ≤ G (b+1))
+    (old : ∀ z < c, Correct z)
+    (protect : ∀ {e : O}, e<c → ∀ g : Map Fact e c true,
+      (g.fn ⟨e,(show e≤e from le_rfl)⟩).val=c →
+      (∀ x : Point e, x.val<e → (g.fn x).val=x.val) → G b<e) : Correct c := by
   have cp : 0 < c := zero_le.trans_lt lo
   rcases band_or_limit cp (show c ≤ D (stop b) from hi) with
     ⟨j,_,jl,jt⟩|⟨i,it,lim,eq⟩
@@ -106,7 +115,7 @@ theorem inside_macro {c b : O} (bs : b < rho) (lo : G b < c) (hi : c ≤ G (b+1)
     · intro f
       have len := terminal_of_older old last f
       obtain ⟨e,head,_,step,ec,g,cap,fix⟩ := terminal_cap_of_length len last f
-      obtain ⟨eh,it⟩ := force_limit_in_band bs lo it lim old ec g cap fix
+      obtain ⟨eh,it⟩ := force_limit_from_anchor (protect ec g cap fix) it lim old ec g cap fix
       exact ⟨(fact_shape f).1.1,len,step,e,head,Or.inr ⟨b,congrArg D it,eh⟩⟩
     · rintro ⟨inc,len,step,a,head,⟨j,eq,ha⟩|⟨j,eq,ha⟩⟩
       · have ij : i=j+1 := D_mono.injective eq
@@ -130,6 +139,10 @@ theorem inside_macro {c b : O} (bs : b < rho) (lo : G b < c) (hi : c ≤ G (b+1)
         exact RelocatedLong.relocated_fact
           (fun z lo hi => old_ordinary old lo (by rwa [←dst]))
           skipS skipT (head.trans (congrArg some ha)) (by rw [dst]; exact last) inc len step
+
+theorem inside_macro {c b : O} (bs : b < rho) (lo : G b < c) (hi : c ≤ G (b+1))
+    (old : ∀ z < c, Correct z) : Correct c :=
+  inside_macro_from_anchor lo hi old (fun ec g cap _ => macro_protects old lo bs ec g cap)
 
 theorem D_limit {i : O} (lim : IsSuccLimit i) : IsSuccLimit (D i) := by
   unfold D
