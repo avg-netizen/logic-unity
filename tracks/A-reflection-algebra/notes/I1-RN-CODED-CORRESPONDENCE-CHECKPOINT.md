@@ -2,7 +2,7 @@
 
 2026-12-14. Candidate A / R_n correspondence.
 
-**Later completed continuation:** [serial composition and the sharp target bound](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md) proves pointwise minima for finite serial common-top blocks and strengthens the target lower bound and least-maximum gap to ε₀·(ω+1). The results and open-boundary statements below describe this earlier checkpoint; the actual numerical pair witness remains open.
+**Later completed continuation:** the [effective serial checkpoint](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md) records serial pointwise minima and the sharp target bound at `a2f1bb4`, followed by the explicit Candidate A unit-forest encoder, primitive-recursive original-code comparison, complete admitted quotients ω and ω², and original-code minimum-vector transport at `356172a`. The results and open-boundary statements below describe this earlier checkpoint. The new comparison domains remain restricted, and the proposed numerical first-pair witness remains open.
 
 Structural milestone: [c00da7e](https://github.com/avg-netizen/logic-unity/commit/c00da7e50fc4701c8145be871160aae89106ca03).
 Numerical milestone: [c02fd26](https://github.com/avg-netizen/logic-unity/commit/c02fd26c2f8c69fe3af3293354f59448d3e7d392).

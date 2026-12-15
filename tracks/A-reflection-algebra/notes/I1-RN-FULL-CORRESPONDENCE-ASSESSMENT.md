@@ -8,14 +8,35 @@ it does not establish equality or existence at the proposed first pair.
 
 ## Subsequent completed continuation (2026-12-14)
 
-The [serial and sharp-target checkpoint](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md)
-adds parameter-preserving reflection, a general pointwise-minimum law for finite
-serial compositions of common-top blocks, and the pure-R₂ target lower bound
-ε₀·(ω+1). The least-maximum gap is now [ε₀, ε₀·(ω+1)). The original `LeastPair`
-lower-bound supplier is discharged; existence at the proposed pair and exact
-first-source equality remain open. Sections below retain the provenance of
-the earlier assessment. These additions advance its constructor and calibration
-obligations without changing the full problem contracts.
+The [consolidated checkpoint](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md)
+records two completed proof milestones:
+
+- [`a2f1bb4`](https://github.com/avg-netizen/logic-unity/commit/a2f1bb43f107143b4f3b9ae8fbdcca0b771a64de) proves parameter-preserving reflection, simultaneous pointwise minima for finite serial compositions of common-top blocks, and the pure-R₂ target lower bound ε₀·(ω+1). The least-maximum gap is [ε₀, ε₀·(ω+1)), and the original `LeastPair` lower-bound supplier is discharged.
+- [`356172a`](https://github.com/avg-netizen/logic-unity/commit/356172a8e851ccd55968bf501b48da0aa9bc45e3) proves an explicit encoder for a stated class in the existing Candidate A `UnitForest.U` calculus, comparison preservation/reflection, primitive-recursive original-code comparison, and complete value quotients ω and ω² on its two specified domains. An exact positive-cover adapter also transports the full serial minimum vector to the original codes.
+
+For k>0 ordinary wrapped unit roots followed by n leaf roots, source rank
+is ε₀·k+n. The encoded original value is T_k+n and has exactly the same
+lexicographic comparison. The exact numeric serial encoder image has
+primitive-recursive recognition and full quotient ω². The broader valid
+one-pair-prefix shape domain has original value T₁+n and full quotient ω.
+The former excludes unused-bit aliases that are not encoder outputs; the
+latter admits them when the in-carrier shape is unchanged.
+
+`serial_original_contract` supplies original unmarked `valueIs`, computable
+comparison, and the complete quotient in an actual all-row presentation,
+restricted to the serial admission predicate. This completes the three
+II-3 obligations on that domain. It does not prove the unrestricted `ii3 2`
+statement or a general literal raw-BLP translation. Positive-cover
+semantics impose no negative requirements for absent edges.
+
+The exact numerical first-pair witness, first-source equality, general
+limit-row placement, cross-block resemblance interactions, coverage of all
+valid codes by this correspondence, intrinsic core/covering transport and the named
+proof-theoretic reductions remain open. These additions advance the
+constructor, comparison, image-completeness and calibration obligations
+of the contract below. The numbered sections retain the provenance and
+status of the earlier assessment; the current status is in this section
+and the consolidated checkpoint.
 
 ## 1. Conclusion and scope
 
