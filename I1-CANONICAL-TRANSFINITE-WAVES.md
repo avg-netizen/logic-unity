@@ -1,11 +1,12 @@
 # Exact terminal waves through ω^(ω·3)
 
-**Status.** Lean checks the exact native classification through θ·4
-(θ = ω^(ω+ω)), including the first long wave, a truly nested ordinary
-row, and a strict bound θ·5 on nonterminal roofs. Classification above
-θ·4 through ω^(ω·3), the stronger nonterminal bound there, and the
-two-scale signed finite normal form are still on paper. The exact
-finite induced-cover comparator is checked separately.
+**Status.** The full canonical classification through ω^(ω·3) is
+checked in Lean, as is the strict bound ω^(ω·3)+θ·2 on nonterminal
+roofs, where θ=ω^(ω+ω). See `ReflectionTwoScaleExact.exact_two_scale`
+and `nonterminal_above_two_scale`. The signed two-scale pointwise
+least-chart algorithm and native WQO interpretation are still on
+paper. The exact executable induced-cover comparator is checked on
+normalized charts through θ·2.
 
 This begins with the [finite first waves](tracks/A-reflection-algebra/notes/I1-CANONICAL-FINITE-WAVES.md)
 from the cutoff ρ·ω to ρ·ρ, where ρ = ω^ω. It concerns the actual
@@ -265,8 +266,7 @@ head at each roof up through D(ρ), so the cofinal-head condition
 forces a future nonterminal head strictly above D(ρ). The two
 strong gaps then force its roof above D(ρ)+θ+θ. Lean checks
 this last implication from the unique-head cut hypothesis as
-`nonterminal_beyond_unique_cut`; the numerical specialization
-still uses the **paper** classification.
+`nonterminal_beyond_unique_cut`; the numerical specialization is now checked in `nonterminal_above_two_scale`.
 
 ### Why the induction does not assume a global terminal cutoff
 
@@ -697,3 +697,18 @@ reinterpreted. The cap map is elementary for the full native row
 language. `ReflectionIndexedRoofGrid` and the macro variant of the
 finite-name theorem prepare the uniform two-scale induction; the
 classification above θ·4 is not claimed by this checkpoint.
+
+## Kernel-checked uniform two-scale induction
+
+`ReflectionTwoScaleCore` proves that the macro predicate marks exactly
+the long roofs in the older diagram, and identifies both the ordinary
+and macro boundary grids. `ReflectionTwoScaleExact` protects each
+macro anchor by finite macro names, then uses aligned relative ordinary
+names and finite boundary derivatives at individual limits. The
+relocated long-wave map provides actual existence with all earlier
+blocks still in its prefix. At the final macro limit a finitely named
+boundary overtakes any proposed shorter source. Earlier unique heads
+eliminate nonterminal candidates throughout the induction; there is no
+fixed prior terminal cutoff premise. The resulting theorem concerns the
+actual full native diagram, including missing rows. It is not a proof
+of the all-scale classification, the general core, or general I-1.

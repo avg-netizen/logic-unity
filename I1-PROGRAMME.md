@@ -31,8 +31,9 @@ Primary source context:
 **Method (user, 2026-12-14):** look for general laws and prove them in Lean. Brute force, enumeration and computation of particular cases are allowed only with a clear target and a halting condition (a specific statement to check or a specific object to find, with a known stopping point); not open-ended searches, censuses or scale-ups where it is unknown whether any result will come out.
 
 **Checked canonical fragment (Dec 15).** Candidate A's full native diagram
-is classified through θ·2, θ = ω^(ω+ω), including its first genuine nested
-interval and strictly excluding nonterminal roofs through θ·4. See
+is classified through ω^(ω·3), including every two-scale translated
+long interval and strictly excluding nonterminal roofs through
+ω^(ω·3)+θ·2, θ=ω^(ω+ω). See
 [`I1-CANONICAL-TRANSFINITE-WAVES.md`](I1-CANONICAL-TRANSFINITE-WAVES.md).
 This grounds two-level covering tests at the first long interval, not the
 general core, global WQO or large-cardinal calibration.
