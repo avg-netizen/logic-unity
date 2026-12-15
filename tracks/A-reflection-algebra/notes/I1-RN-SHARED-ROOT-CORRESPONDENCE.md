@@ -149,7 +149,7 @@ The k≥2 hypothesis is essential to this proof: it puts a complete unit strictl
 
 ## 4. Placement below the first proper sibling extension
 
-A cover of B(1) has four labels
+Choose a cover whose greatest label attains B(1). Its four labels are
 
 \[
 r<c<b<t,

@@ -67,9 +67,17 @@ example {rows : Rows} (hR : presents (· ≤ 2) false rows) :
     (canonicalValue 2 '' {c | pattern 2 c ∧ c ∈ CodeImage}) ≃o
       Set.Iio (((ω : Ord) * ω) * 2 + ω) := imageValueOrderIso hR
 
+/-- info: Ordering.lt -/
+#guard_msgs in
 #eval LogicUnity.CrossRepo.RnSharedRootEffective.compare (.serial 999 999) (.rooted 0 0)
+/-- info: Ordering.lt -/
+#guard_msgs in
 #eval LogicUnity.CrossRepo.RnSharedRootEffective.compare (.rooted 999 999) (.iteration 0)
+/-- info: Ordering.gt -/
+#guard_msgs in
 #eval LogicUnity.CrossRepo.RnSharedRootEffective.compare (.iteration 0) (.serial 999 999)
+/-- info: Ordering.eq -/
+#guard_msgs in
 #eval LogicUnity.CrossRepo.RnSharedRootEffective.compare (.iteration 7) (.iteration 7)
 
 open Lean Elab Command in

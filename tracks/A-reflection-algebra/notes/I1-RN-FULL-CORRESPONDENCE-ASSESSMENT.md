@@ -7,7 +7,17 @@ that milestone. The original numerical continuation proved lower bounds.
 A-R1032 subsequently proved equality and existence at the first pair; the
 current section below supersedes the earlier open-boundary statements.
 
-## Current completed continuation (2026-12-14)
+## Current compatible continuation (2026-12-14)
+
+The [compatible-boundary checkpoint](I1-RN-COMPATIBLE-BOUNDARY-CHECKPOINT.md) records [`ef3267b`](https://github.com/avg-netizen/logic-unity/commit/ef3267bd69252a23c6519cdf2dca56ad23e02858). Common row-one roots now close the positive-minimum grammar under roots and serial sums. The repaired finite V/W/B source-to-original-code assignment has all cross-family comparisons and complete represented-value quotient ω²·2+ω, with an executable comparator on its finite keys.
+
+Literal retained-unit iterations have ranks ε_j; the next limit source has rank ε_ω and exact E indices 2^m−1. Their target supremum σ lies above every repaired finite value and below every multi-unit saturated chain. An original finite code attaining σ remains open. Numeric admission for the new union, general original-code coverage and unrestricted constructor closure are not claimed.
+
+The L(1) mixed-stem reader strictly extends InS on an actual outgoing call while preserving its rank. The gain-2 continuation provides constant-frame PN/tower bounds, exact normalized-material semantics and a hereditary-carrier repair; it also proves unrestricted raw-PN forestNil monotonicity false. Full call closure, recursive hereditary transport and a gain-2 upper bound remain open.
+
+The general contracts in this assessment remain unchanged. Historical encoders and their obstruction theorems below are not attributed to the replacement W assignment.
+
+## Historical interacting continuation (2026-12-14)
 
 The [interacting/limit-row checkpoint](I1-RN-INTERACTING-CORRESPONDENCE-CHECKPOINT.md) records [`a3a3d78`](https://github.com/avg-netizen/logic-unity/commit/a3a3d78d6ab78b438fce7f82110524357bd0200d), published directly after A-R1032.
 

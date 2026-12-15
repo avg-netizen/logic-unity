@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "status": "passed",
-  "verification_base": "828b7d98ee547791f2028b5a4612fc19289f3201",
+  "verification_base": "ef3267bd69252a23c6519cdf2dca56ad23e02858",
   "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
   "scope": "Finite Key comparator with exact original canonical-value correctness and the complete represented image order type omega^2*2+omega. No numeric-code decoder or arbitrary-code admission theorem; no full repository build.",
   "allowed_transitive_axioms": [
@@ -16,6 +16,7 @@
     "required_interfaces": 32,
     "typed_examples": 20,
     "executable_evaluations": 4,
+    "guarded_evaluations": 4,
     "evaluation_results": [
       "Ordering.lt",
       "Ordering.lt",
@@ -139,10 +140,10 @@
         "LogicUnity/CrossRepo/RnSharedRootEffectiveAudit.lean"
       ],
       "exit_code": 0,
-      "seconds": 3.113,
-      "source_sha256": "331bbcc56d3d5a2e77ccc03c737eb36a19c38ced24d063c6d4a4be82bc5114ed",
+      "seconds": 97.676,
+      "source_sha256": "752aa8c5df0859d64d14e36c0799756b7bec0c06acd34836815fbfd37c0bb7d4",
       "source_unchanged": true,
-      "output": "Ordering.lt\nOrdering.lt\nOrdering.gt\nOrdering.eq\nShared-root effective audit: 97 declarations in LogicUnity.CrossRepo.RnSharedRootEffective\nShared-root effective audit passed: 97 declarations, 77 theorems, 12 private declarations, 32 required interfaces, 20 typed examples, 4 executable evaluations; allowed axioms propext, Classical.choice, Quot.sound\n",
+      "output": "Shared-root effective audit: 97 declarations in LogicUnity.CrossRepo.RnSharedRootEffective\nShared-root effective audit passed: 97 declarations, 77 theorems, 12 private declarations, 32 required interfaces, 20 typed examples, 4 executable evaluations; allowed axioms propext, Classical.choice, Quot.sound\n",
       "lean_path": [
         "/tmp/logic-unity-rn-boundary-build-20261214",
         "/tmp/logic-unity-rn-build-20261214",
@@ -168,13 +169,13 @@
     },
     {
       "path": "lean/LogicUnity/CrossRepo/RnSharedRootEffectiveAudit.lean",
-      "sha256": "331bbcc56d3d5a2e77ccc03c737eb36a19c38ced24d063c6d4a4be82bc5114ed",
-      "git_blob_sha": "085fc05bbfddd61d87a257973285554266bf230a"
+      "sha256": "752aa8c5df0859d64d14e36c0799756b7bec0c06acd34836815fbfd37c0bb7d4",
+      "git_blob_sha": "09b6c3d411e24cc293f7f65d8f945d6aa97ddcdf"
     },
     {
       "path": "tracks/A-reflection-algebra/notes/I1-SHARED-ROOT-EFFECTIVE.md",
-      "sha256": "af00725e93ac71115adbd16bf7cb536d7b5c2bebe566dad16b4b1993e838aa2b",
-      "git_blob_sha": "b4baed1656fe05497f274a0fe67fc1f4d98add0d"
+      "sha256": "8fc77e9bb6d3f718ab0b7144de34363d68f8bdc7c166077720dee03e17e8d825",
+      "git_blob_sha": "3b1395c93b158383ccf772e4e1afc71e298a356d"
     }
   ]
 }

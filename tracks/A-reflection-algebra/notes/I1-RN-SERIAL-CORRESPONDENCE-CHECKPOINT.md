@@ -2,7 +2,7 @@
 
 2026-12-14. Historical serial-only Candidate A / original R_n finite-code checkpoint.
 
-**Current status:** [the interacting/limit-row continuation](I1-RN-INTERACTING-CORRESPONDENCE-CHECKPOINT.md) at [`a3a3d78`](https://github.com/avg-netizen/logic-unity/commit/a3a3d78d6ab78b438fce7f82110524357bd0200d) adds genuine cross-block interactions, complete combined quotient ω²·2, crossing-tail minima and a proved incompatibility for the proposed limit-row assignment. Claude's A-R1032 has closed the numerical first-pair witness and both first-coordinate equalities. The contracts and earlier receipts below retain their original milestone scope.
+**Current status:** the [compatible-boundary continuation](I1-RN-COMPATIBLE-BOUNDARY-CHECKPOINT.md) at [`ef3267b`](https://github.com/avg-netizen/logic-unity/commit/ef3267bd69252a23c6519cdf2dca56ad23e02858) proves a compatible serial/common-root/finite-iteration assignment with complete represented-value quotient ω²·2+ω, while isolating its still-unrealized next target limit. It also extends the L(1) mixed-stem reader and the gain-2 PN transport front. The [interacting checkpoint](I1-RN-INTERACTING-CORRESPONDENCE-CHECKPOINT.md) remains the historical record of the saturated V+C encoder and fixed-assignment reversal. A-R1032 has closed the numerical first-pair obligations. The contracts and receipts below retain their original serial-only scope.
 Completed proof milestones:
 
 - [a2f1bb4](https://github.com/avg-netizen/logic-unity/commit/a2f1bb43f107143b4f3b9ae8fbdcca0b771a64de): anchored serial minima and the sharp pure-R₂ target lower bound.

@@ -1,6 +1,8 @@
 # I1-RN-INTERACTING-CORRESPONDENCE-CHECKPOINT
 
-2026-12-14. Completed continuation on Candidate A, original pure-R2 codes, and the L(1) literal-term reader.
+2026-12-14. Historical interacting-chain and fixed-assignment checkpoint.
+
+**Current status:** the [compatible-boundary continuation](I1-RN-COMPATIBLE-BOUNDARY-CHECKPOINT.md), published in [`ef3267b`](https://github.com/avg-netizen/logic-unity/commit/ef3267bd69252a23c6519cdf2dca56ad23e02858), replaces the two conflicting selected assignments, proves the complete V/W/B value-image quotient ω²·2+ω, identifies the next unresolved target supremum σ, extends the mixed-stem reader and proves concrete PN transport with a raw-carrier obstruction. The full-chain C theorems, V+C numeric recognizer/quotient and fixed-assignment reversal below retain their original scope.
 
 Proofs, six acceptance gates, five completed task memos, and five verification receipts are published in [a3a3d78](https://github.com/avg-netizen/logic-unity/commit/a3a3d78d6ab78b438fce7f82110524357bd0200d), directly after Claude's [A-R1032](https://github.com/avg-netizen/logic-unity/commit/46926501b0f3bb0ab4847d4fad5cd0c9be2b6711). This checkpoint supersedes the open-boundary statements in the [serial checkpoint](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md). The [full assessment](I1-RN-FULL-CORRESPONDENCE-ASSESSMENT.md) retains the unrestricted programme contracts.
 

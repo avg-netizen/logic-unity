@@ -126,6 +126,8 @@ rejects declared axioms, and rejects every transitive axiom outside
 
 The final gate passes: 97 definitions/theorems, including 77 theorem declarations
 and 12 private generated declarations, with 32 required interfaces and 20 typed
-examples. Four executable evaluations exercise the serial/rooted boundary, the rooted/iteration
-boundary, the reversed serial/iteration boundary, and equality. Exact counts
+examples. Four executable evaluations, each enforced by an expected-output message guard, exercise
+the serial/rooted boundary, the rooted/iteration boundary, the reversed serial/iteration
+boundary, and equality. The guards and refreshed receipt are included in the checkpoint
+follow-up to the proof bundle; the mathematical implementation is unchanged. Exact counts
 and output are included in the receipt.

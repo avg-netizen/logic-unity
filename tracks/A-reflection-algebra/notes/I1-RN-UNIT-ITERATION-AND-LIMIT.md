@@ -181,7 +181,7 @@ B(l)+m<\mu_{l+1}(1)\le c
 \qquad(l,m<\omega).
 \]
 
-Taking the supremum proves
+Taking the supremum gives σ≤c in every such cover. Now choose a cover whose greatest label attains C(k,m). Its first unit source lies strictly below that greatest label, yielding
 
 \[
 \sigma\le c<C(k,m)
