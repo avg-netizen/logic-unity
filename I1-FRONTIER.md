@@ -48,7 +48,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppSemanticCompletion`: the actual descending `fullcomp` fold preserves every reused word and the cap; full M descends by one genuine application, leaving its base lining unchanged. See `I1-APP-FULL-M-SEMANTICS.md`.
 - [Lean] `AppNamedMove`: literal rows supply movers between any two named points, enough to extend the last lining through deletion and rebase the first row at successor-copy seams. See `I1-APP-NAMED-MOVERS.md`.
 - [Lean] `AppSourceSupply`: in an embedding algebra on ℕ, every valid tape and every positive input have a coherent row realization and source lining, by local composition approximation and actual orbit tail shifts. This does not give one tape realization for all inputs. See `I1-APP-FINITE-SOURCE-SUPPLY.md`.
-- [open] Thread the numerical successor trace and verify bounded observation in a canonical model. A common ω-lined realization and unconditional rank existence remain open. The moving-realization sweep remains queued.
+- [Lean] `AppSuccessorChunks`: the exact literal successor unfolding supplies all 2^m deleted-pattern calls at changing inputs. Adjacent chunks share the input/output pin, and the final block inherits the original cap with a two-application descent. See `I1-APP-SUCCESSOR-CHUNKS.md`.
+- [open] Assemble the semantic evaluator induction and verify bounded observation in a canonical model. A common ω-lined realization and unconditional rank existence remain open. The moving-realization sweep remains queued.
 
 ## Components
 
