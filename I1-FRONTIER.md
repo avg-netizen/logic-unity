@@ -3,7 +3,7 @@
 > **A-R1062–1064** (`2db7eeb`) establish the ε₀ landmark and a test for σ, prove R_k·ω^ω ≤ R_(k+1), and cap the K′ iterates under evq. The exact shared roots beyond R₁ and numerical value of σ remain open.
 > A-R1056 gives ε₀·ω^(ω²+ω) ≤ σ and σ+1 < ν ≤ V(S_ω) < V(Q₂). A-R1057 identifies ν = lh(σ).
 
-> **Canonical native core (Dec 15, Lean):** the entire strip below C+C is exact, where C=ω^(ω²), and the first infinite-scale terminal map C→C+C is verified. The [powered-cut proof](I1-FIRST-INFINITE-WAVE-PROOF.md) does not supply a G35 moving-tail overlap. Signed least-chart and induced-cover WQO remain established only in the two-scale fragment.
+> **Canonical native core (Dec 15, Lean):** the entire strip below C+C is exact, where C=ω^(ω²), and the first infinite-scale terminal map C→C+C is verified. The [powered-cut proof](I1-FIRST-INFINITE-WAVE-PROOF.md) does not supply a G35 moving-tail overlap. The next strip and the endpoint 3C are also exact: the checked [first shared-head phenomenon](I1-FIRST-SHARED-HEAD.md) repeats the head C at 2C and 3C and excludes all elementary maps from a source ≤3C into a cap >3C, in either mask. This is not two heads at one roof and not a G35 overlap. Signed least-chart and induced-cover WQO remain established only in the two-scale fragment.
 
 Current frontier only. History, superseded statements and full scopes stay in
 `I1-PROGRAMME.md` §4 and the cited notes. Read `I1-PROGRAMME.md` §1–2 first: "general

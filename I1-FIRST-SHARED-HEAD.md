@@ -1,8 +1,9 @@
 # The next limit repeats the head, and the repetition is visible
 
-Status: **paper proof of the elementary map to 3C**, with the
-underlying post-wave strip classification and source reduction
-formalized separately. This is a shared-head phenomenon, not a
+Status: **Lean checked**, including the whole elementary cap map
+C→3C and the obstruction to any map from a source at or below 3C
+into a cap strictly above 3C. See `AdjoinTripleCap.first_repeated_head`,
+`exact_first_triple_limit`, and `no_old_source_past_repetition`. This is a shared-head phenomenon, not a
 G35 overlapping move.
 
 Let C=ω^(ω²), B_h=ρ^(h+1), ρ=ω^ω, and let A be the actual signed
