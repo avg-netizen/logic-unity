@@ -423,7 +423,7 @@ points of a single active triple and create no row atom;
 the block matcher forbids that mapping. No claim about
 coverings beyond the two-scale region follows.
 
-## Exact induced-cover algorithm (paper)
+## Exact induced-cover algorithm
 
 The sufficient block matcher above can be replaced by an exact
 comparison without enumerating every order injection. Work with
@@ -467,5 +467,15 @@ a joint pointwise least injection across different choices.
 
 This algorithm applies to the complete finite induced diagrams
 of the two-scale region, no matter where a realizing chart
-was found. It is separate from the checked sufficient matcher
-and has not been implemented in Lean.
+was found. It is separate from the sufficient matcher. `ReflectionExactTerminalCover`
+implements this exact test for finite terminal layouts. It enumerates
+endpoint assignments and blockers, then matches points by one greedy
+ordered scan instead of independently counting each gap. Lean proves
+that this scan succeeds exactly when an allowed order injection
+exists, proves the blocker construction in both directions, and lifts
+ternary exactness to preservation and reflection of every row arity
+(`coverExact_all_rows`). The theorem concerns the finite terminal
+language; the canonical interpretation still uses the paper
+classification. Four executable controls include two free points
+embedding in a triple without turning a row on, and a nested layout
+failing to embed into an equally sized crossing layout.
