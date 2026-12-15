@@ -44,7 +44,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppRibbonCopy`: the actual first positive E-call has equal semantic cap and two genuine application steps. A generator can supply each finite input separately in an algebra with composition; a fixed-cap observer suffices for guarded descent but is not constructed. See `I1-APP-FIRST-SEMANTIC-COPY.md`.
 - [Lean] `AppDoubleAction`: the outer and inner literal calls transport both rows and preserve a single cap through four genuine application steps. One observer for them needs stage at least 3. See `I1-APP-DOUBLE-SEMANTIC-COPY.md`.
 - [Lean] `AppMixedSuffix`: the semantic E-clause holds on any valid literal limit, given a realization and the finite lining for its raw call. Exact name gluing preserves every old word and transports every copied row; the cap and base lining are unchanged and the last word descends by two applications. See `I1-APP-MIXED-SUFFIX-SEMANTICS.md`.
-- [open] General M/completion action transport, a common realization with all source linings, and bounded observation at genuinely general caps. The moving-realization sweep remains queued.
+- [Lean] `AppPartialCopy`: a successful `Copied` call (the pre-completion part of M) preserves its cap and acts by genuine application, including all three partial-read branches. See `I1-APP-PARTIAL-COPY-SEMANTICS.md`.
+- [open] Semantic completion and the full M comparison, a common realization with all source linings, and bounded observation at genuinely general caps. The moving-realization sweep remains queued.
 
 ## Components
 
