@@ -36,3 +36,22 @@ This is the **forward** direction for the **numeric** evaluator.
 No converse, eventual termination of F in ZFC, rank existence for all
 raw patterns, totality for structured yarns, or full Carlson/Wilken I-1
 is claimed.
+
+## Quantitative consequence
+
+**[Lean]** `AppDyadicOutputBound.pow_output_le_F`: in the same setting,
+if a valid tape with `n` rows computes output `v` at positive input
+`m`, then `2^v ≤ F(m+n)`. The input supplier puts the top pin at
+`κ_(m+n)`, the semantic evaluator gives a lining of length `v` on
+that same cap, and `lin_nat` supplies the exponential lower bound.
+`kappa_eq_F` identifies the actual orbit critical index with the
+signature of the corresponding Laver term. The first successor
+trace `1 → 2 → 8` gives the local check `256 ≤ F(4)`; this is not a
+new record bound for F(4).
+
+`fuelKey_lt` gives a separate explicit integer descent:
+`2^(cap+1) − value_at_cap(last_word)`. A cap drop remains strict even
+if the table value starts over; at a fixed cap the table value rises.
+This is a bound on a chain of checked semantic edges, not yet a pushed
+fuel bound for the implementation. All five printed declarations were
+checked with Lean 4.32.0-rc1 and standard axioms only.

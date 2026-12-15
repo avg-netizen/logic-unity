@@ -51,6 +51,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppSuccessorChunks`: the exact literal successor unfolding supplies all 2^m deleted-pattern calls at changing inputs. Adjacent chunks share the input/output pin, and the final block inherits the original cap with a two-application descent. See `I1-APP-SUCCESSOR-CHUNKS.md`.
 - [Lean] `AppSemanticEvaluator`: all five numeric clauses satisfy the joint computation-and-lining theorem under well-founded capped application. One common active table observation per cap suffices. See `I1-APP-SEMANTIC-EVALUATOR.md`.
 - [Lean] `AppDyadicCritical.total_of_F`: the actual dyadic quotient supplies both the semantic action and the fixed observation at every cap. Laver F total implies numeric Qi f total, with no extra model assumption. See `I1-APP-DYADIC-CRITICAL.md`.
+- [Lean] `AppDyadicOutputBound`: `2^f(P,m) ≤ F(m+P.length)` under total F, with a separate integer-valued strict descent on semantic calls.
 - [open] The converse from numeric f to F, a common ω-lined realization, and unconditional raw rank existence. The moving-realization sweep remains queued.
 
 ## Components
