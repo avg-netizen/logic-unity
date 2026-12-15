@@ -41,7 +41,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppTopChart`: a global reading of last names reverses real copy calls; fixing pins through 4 (not 5) permits a local chart with a sharp ω gap and compares the next ω+1 call. This is order-only, not a realization. See `I1-APP-LITERAL-TOP-CHARTS.md`.
 - [Lean] `AppDoubleCopy`: exact ω² for a literal double copy gate; actual occurrence shifts translate by ω·k, and two local chart changes compare all nested calls while retaining the relevant pins. Order-only, not a realization or an equal-cardinal application rule. See `I1-APP-DOUBLE-COPY.md`.
 - [Lean] `AppRootAction`: explicit words retain old pins and pay for new spacing; genuine root actions require at least 2^m−1 critical points between adjacent tops. Already p₁ forbids a unit final gap. See `I1-APP-ROOT-ACTION-SHELLS.md`.
-- [open] Generalize chart transport to other suffix shapes and supply a realization-compatible guarded application comparison. The moving-realization sweep remains queued.
+- [Lean] `AppRibbonCopy`: the actual first positive E-call has equal semantic cap and two genuine application steps. A generator can supply each finite input separately in an algebra with composition; a fixed-cap observer suffices for guarded descent but is not constructed. See `I1-APP-FIRST-SEMANTIC-COPY.md`.
+- [open] Transport the non-root row at the double gate and obtain bounded observation at genuinely general caps. The moving-realization sweep remains queued.
 
 ## Components
 
