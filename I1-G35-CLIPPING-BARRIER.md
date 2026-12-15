@@ -10,3 +10,6 @@ The target is a native suitable row with length 2l+1 and l≥2, at a roof below 
 This settles the clipping/condensation alternative: a countable exact hull can make an existing virtual overlap countable; it cannot supply an overlap missing from the ambient structure or create a shared-role incidence in a transported disjoint seed. The theorem does not exclude upward domain extension, a new witness constructed in a genuinely different structure, or non-exact hull constructions with independently proved native elementarity. The next substantive G35 step is to supply an ambient virtual overlap directly, or a new construction aligning two limit caps. It is not another disjoint width rung.
 
 Lean: ReflectionOverlapConstructionBarrier.
+
+
+The separate-collapse obstruction also holds for **any nested retained carriers**, even with a limit source cap. If all retained source pins lie below the first moved image and the target carrier contains the retained source, the whole order type of the source embeds strictly below the image in the target collapse. The collapsed source cap lies below the source order type, so it cannot equal that image. Non-nested carriers are not covered by this cardinal-free order-type argument; a numerical equality there is not by itself a native elementary map.

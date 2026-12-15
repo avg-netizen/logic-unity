@@ -24,3 +24,5 @@ Lean: AppLiningShorten, AppDyadicBoundedPaths, AppOrbitGluing.
 
 
 The numeric-only control in `QiEvaluatorBoundedCuts` already gives bounded-cut accessibility on stable tapes from a successful numeric run. The dyadic result above is a different witness: it directly controls every valid chart, tape size, and numerical output with one F entry, without a stability assumption in the path theorem. See `I1-BO-NUMERIC-GROWTH.md` for the stronger BO/gain-two comparison.
+
+`AppLimitCapacity` gives the explicit width requirement at **every** valid limit, not only the first nested example: for some a≥3 and b>0 with a+b=|P|, the child at positive width m has |E(P,m)|+1=a+b·2^m. No fixed natural cap can fit all those children, even if their charts are reselected independently. On an ordinal carrier, if the child charts agree at one fixed pin γ, a cap for all children must be at least γ+ω. This rules out increasing the finite observer without changing the shape of the semantic cap.

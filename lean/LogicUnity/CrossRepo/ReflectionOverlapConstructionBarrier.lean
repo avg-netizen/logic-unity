@@ -68,8 +68,30 @@ theorem separated_incidence {α : Type*} {a e c : O} {high : Bool} (ae : a≤e)
     (x y : Point e) (moves : (f.fn x).val≠x.val) :
     relabel (f.fn x).val ≠ relabel y.val := by
   have ax : a≤x.val := le_of_not_gt (fun lt => moves (fixed x lt))
-  have below : (f.fn ⟨a,ae⟩).val ≤ (f.fn x).val := (by rcases lt_or_eq_of_le ax with h|h; exact ((Clipping.map_lt f _ _).mpr h).le; exact le_of_eq (congrArg (fun z : Point e => (f.fn z).val) (Subtype.ext h)))
+  have below : (f.fn ⟨a,ae⟩).val ≤ (f.fn x).val := by
+    rcases lt_or_eq_of_le ax with lt|eq
+    · exact ((Clipping.map_lt f _ _).mpr lt).le
+    · exact le_of_eq (congrArg (fun z : Point e => (f.fn z).val) (Subtype.ext eq))
   exact fun eq => (not_lt_of_ge y.prop) ((gap.trans_le below).trans_eq (inj eq))
+
+/-- Separate source and target collapses do not bypass separation
+when the retained source is included in the target carrier. Its whole
+order type embeds below the new image, not just its marked cap.
+Countability is not required. -/
+theorem nested_collapses_gap {S T : Set O} {α β : O} (includeS : S ⊆ T)
+    (src : S ≃o Set.Iio α) (dst : T ≃o Set.Iio β)
+    (b : T) (prior : ∀ x : S, x.val<b.val) (x : S) :
+    (src x).val < (dst b).val := by
+  let f (i : Set.Iio α) : Set.Iio (dst b).val :=
+    ⟨(dst ⟨(src.symm i).val,includeS (src.symm i).prop⟩).val,
+      dst.strictMono (prior (src.symm i))⟩
+  have strict : StrictMono f := by
+    intro i j lt
+    exact dst.strictMono (src.symm.strictMono lt)
+  have le : typeLT (Set.Iio α) ≤ typeLT (Set.Iio (dst b).val) :=
+    type_le_iff'.2 ⟨⟨⟨f,strict.injective⟩,strict.lt_iff_lt⟩⟩
+  rw [type_lt_Iio,type_lt_Iio,Ordinal.lift_le] at le
+  exact (src x).prop.trans_le le
 
 /-- In an exact closed subdiagram even a reselected map cannot
 produce a new suitable-row fact absent on its ambient pins. -/
@@ -116,6 +138,7 @@ theorem countable_native_iff_virtual (n l : ℕ) (hn : 0<n) :
 #print axioms odd_middle_limit
 #print axioms overlap_cap_not_successor
 #print axioms separated_incidence
+#print axioms nested_collapses_gap
 #print axioms closed_hull_fact_iff
 #print axioms countable_native_iff_virtual
 
