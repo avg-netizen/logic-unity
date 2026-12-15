@@ -500,3 +500,17 @@ existence theorem. It still needs the pure-order games for
 the actual index tails and the chart isomorphisms for the
 actual masked views. The induction on canonical roofs remains
 graded paper.
+
+`ReflectionPureGameTypes` also checks the game supply from
+sentence equivalence in the pure order reduct. At each finite
+depth and tuple length, a finite colour records the order and
+equality atoms and then the set of possible one-point extension
+colours. Lean checks that each colour is definable and that
+same colours give a game. The complete adapter
+`elementary_of_local_charts` now takes just a row/order
+isomorphism to the fenced sum in each of the two views
+for every named tuple, with sentence-equivalent pure orders
+on the index tails. In particular it does not leave a separate
+winning-strategy hypothesis on the caller. Four standard-axiom
+checks. The actual ordinal chart construction and pure ordinal
+sentence equivalence are still not formalized here.
