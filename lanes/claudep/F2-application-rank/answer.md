@@ -1,0 +1,9 @@
+1. **Verdict:** the question is not decided at p₁. Neither the sharp negative theorem for Candidate A nor a first ordinal invariant that sees a moving embedding is established. In the Laver tables the application clause of `Prec` is contradictory on leveled terms, so the order is just "smaller critical level" and its rank is the critical-point index, always below ω (`clause_two_dead`, `prec_iff_lev`, `laver_rk`, `rank_blind_to_application`).
+2. **Precise statement:** `LevelSystem` has no action on cardinals, so rows can only be labelled, not realized. I defined `rk` as the rank of `Prec` on leveled terms, a `Labelling` that records only the level of each label, and two readings of where the label sits; "Qi's sequence" is read as the root-row successor chain `succPat n`, with `succPat 1` = p₁.
+3. **p₁ and its two successors:** with the label at Qi's last cardinal the two orders agree (`top_agrees`). With the label at the row's critical point all of p₀–p₃ get one rank, and the first disagreement is at p₁ (`crit_disagrees_at_p1`). Both hold for every labelling and the whole chain.
+4. **Build:** `LogicUnity.CrossRepo.AppRank` builds (3020 jobs), with no `sorry`, no `native_decide`, standard axioms only. The link from `P1Realization.span` to the rank value is a paper argument, and the reading of Qi's Def. 2.28 rests on the existing docstrings and draft, not his text. The existence of a genuine one-generator realization of p₁ remains open.
+5. **Next step:** repair the lift so it compares the last cardinal (a term paired with a top level), then test the first limit pattern against its `E(m)` descendants. `no_omega_chain_below` shows the current `Prec` cannot represent rank ω.
+
+Files are in `projects/logic-unity`:
+- `lean/LogicUnity/CrossRepo/AppRank.lean`
+- `lanes/claudep/F2-application-rank/REPORT.md`
