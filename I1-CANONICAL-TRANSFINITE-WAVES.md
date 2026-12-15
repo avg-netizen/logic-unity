@@ -1,14 +1,11 @@
 # Exact terminal waves through ω^(ω·3)
 
-**Status.** The classification through θ = ω^(ω+ω) is now checked
-in Lean. The classification above θ, long-wave existence arguments,
-and two-scale signed finite normal form are on paper. The last section
-iterates the first two-scale classification up to ω^(ω·3). Lean checks the local semantics of the roof and
-boundary tests, finite instruction transport, protection of the
-earlier intervals, the greatest-boundary test, and the forced shape
-and endpoints in the next interval (`ReflectionWaveBoundary.lean`). Lean also checks the macro-boundary predicates and their finite
-transport. The ordinal indexing and elementary-sum existence
-argument have not been kernel-checked.
+**Status.** Lean checks the exact native classification through θ·2
+(θ = ω^(ω+ω)), including the first long wave, a truly nested ordinary
+row, and a strict bound θ·4 on nonterminal roofs. Classification above
+θ·2 through ω^(ω·3), the stronger nonterminal bound there, and the
+two-scale signed finite normal form are still on paper. The exact
+finite induced-cover comparator is checked separately.
 
 This begins with the [finite first waves](tracks/A-reflection-algebra/notes/I1-CANONICAL-FINITE-WAVES.md)
 from the cutoff ρ·ω to ρ·ρ, where ρ = ω^ω. It concerns the actual
@@ -624,5 +621,27 @@ unique coordinates of the head and the roof force all intervening
 entries into the same cell; conversely every allowed passive tuple in
 a cell gives the native Fact. Thus absence as well as presence is
 preserved. `ordinaryTailIso_below_cutoff` gives the chart without a new
-assumption as long as the interval lies below θ. Attaching the common
-prefix and paired cap and applying this to θ·2 are separate steps.
+assumption as long as the interval lies below θ. The common
+prefix and paired cap are attached in the checked completion below.
+
+## Checked completion through the first long roof
+
+`ReflectionTransfiniteNames.relative_index_run` lets finite
+next-marker instructions start from a fixed aligned boundary rather
+than zero. `ReflectionFirstLongExact` uses this at θ: smaller source
+caps are excluded by names from zero, larger ones at a middle limit
+by names relative to θ, and the source θ itself is excluded at every
+intermediate limit because some finite boundary-level test fails.
+This checks the exact ordinary strip strictly below θ·2.
+
+`ReflectionOrdinaryWaveFence.localChart` attaches the common prefix
+and masked cap to the actual moving tail. `ReflectionFirstLongWave`
+then builds the elementary cap map from θ to θ·2 using the checked
+pure-order equivalence ρ ≡ ρ·2 on the cell indices. In the full native
+diagram, all and only the new rows ending at θ·2 are terminal rows
+with head θ and legal passive entries. `canonical_first_nesting`
+exhibits a genuine ordinary row strictly inside that long interval.
+`nonterminal_after_four_blocks` gives the strict lower bound θ·4 for
+every nonterminal roof, including step one. Neither the full upper
+two-scale extension nor the general I-1 programme is settled by this
+first long interval.

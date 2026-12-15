@@ -80,11 +80,15 @@ private theorem next_multiple_gap {s a b : O} (pos : 0<s)
   simpa only [mul_add,mul_one] using (isNormal_mul_right pos).strictMono.monotone
     (add_one_le_iff.mpr pq)
 
-private theorem enumerated_next {E : O → O} (Einc : StrictMono E) {cap c : O}
+private theorem step_for {E : O → O} (Einc : StrictMono E) {cap c : O}
     (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
-    {i : O} {k : ℕ} (div : unit k∣i) (ic : i+unit k≤cap) (old : Reachable c (E i)) :
-    Reachable c (E (i+unit k)) := by
-  refine Reachable.next k old (Einc (lt_add_of_pos_right _ (unit_pos k)))
+    {P : O → Prop}
+    (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
+      RoofIndexLevel k y →
+      (∀ z, x<z → z<y → ¬ RoofIndexLevel k z) → P y)
+    {i : O} {k : ℕ} (div : unit k∣i) (ic : i+unit k≤cap) (old : P (E i)) :
+    P (E (i+unit k)) := by
+  refine hop k old (Einc (lt_add_of_pos_right _ (unit_pos k)))
     ((Einc.monotone ic).trans_lt cc) ?_ ?_
   · apply (level_on_index Einc enum ic k).mpr
     simpa only [mul_one] using (dvd_add_multiple (b:=1) div)
@@ -94,11 +98,15 @@ private theorem enumerated_next {E : O → O} (Einc : StrictMono E) {cap c : O}
     exact (not_lt_of_ge (next_multiple_gap (unit_pos k) div dij (Einc.lt_iff_lt.mp lo)))
       (Einc.lt_iff_lt.mp hi)
 
-private theorem enumerated_run {E : O → O} (Einc : StrictMono E) {cap c : O}
+private theorem run_for {E : O → O} (Einc : StrictMono E) {cap c : O}
     (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+    {P : O → Prop}
+    (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
+      RoofIndexLevel k y →
+      (∀ z, x<z → z<y → ¬ RoofIndexLevel k z) → P y)
     {i : O} {k : ℕ} (div : unit k∣i) (n : ℕ)
-    (ic : i+unit k*(n:O)≤cap) (old : Reachable c (E i)) :
-    Reachable c (E (i+unit k*(n:O))) := by
+    (ic : i+unit k*(n:O)≤cap) (old : P (E i)) :
+    P (E (i+unit k*(n:O))) := by
   induction n with
   | zero => simpa using old
   | succ n ih =>
@@ -106,12 +114,16 @@ private theorem enumerated_run {E : O → O} (Einc : StrictMono E) {cap c : O}
       rw [Nat.cast_succ,mul_add,mul_one,add_assoc]
     rw [eq] at ic ⊢
     have p := ih ((le_self_add : i+unit k*(n:O)≤_).trans ic)
-    exact enumerated_next Einc enum cc (dvd_add_multiple div) ic p
+    exact step_for Einc enum cc hop (dvd_add_multiple div) ic p
 
-private theorem small_run {E : O → O} (Einc : StrictMono E) {cap c : O}
+private theorem remainder_for {E : O → O} (Einc : StrictMono E) {cap c : O}
     (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+    {P : O → Prop}
+    (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
+      RoofIndexLevel k y →
+      (∀ z, x<z → z<y → ¬ RoofIndexLevel k z) → P y)
     (k : ℕ) {i r : O} (div : unit k∣i) (short : r<unit k)
-    (ic : i+r≤cap) (old : Reachable c (E i)) : Reachable c (E (i+r)) := by
+    (ic : i+r≤cap) (old : P (E i)) : P (E (i+r)) := by
   induction k generalizing i r with
   | zero =>
     have rz : r=0 := by simpa [unit,Order.lt_one_iff] using short
@@ -129,7 +141,7 @@ private theorem small_run {E : O → O} (Einc : StrictMono E) {cap c : O}
       rw [add_assoc,er]
     rw [decomp] at ic ⊢
     have bc : i+unit k*(n:O)≤cap := (le_self_add : i+unit k*(n:O)≤_).trans ic
-    exact ih (dvd_add_multiple b) (mod_lt _ hk.ne') ic (enumerated_run Einc enum cc b n bc old)
+    exact ih (dvd_add_multiple b) (mod_lt _ hk.ne') ic (run_for Einc enum cc hop b n bc old)
 
 /-- Every boundary with index below omega^omega has a finite
 sequence of first-order next-marker instructions. -/
@@ -143,11 +155,30 @@ theorem reachable_of_index {E : O → O} (Ezero : E 0=0) (Einc : StrictMono E)
   obtain ⟨k,eq⟩ := lt_omega0.mp q.prop
   have h : i<unit k := by simpa only [unit,eq] using hq
   have root : Reachable c (E 0) := Ezero.symm ▸ Reachable.zero
-  have go := small_run Einc enum cc k (i:=0) (r:=i) (dvd_zero _) h
+  have go := remainder_for Einc enum cc (by intro k x y p lt yc mark least; exact Reachable.next k p lt yc mark least) k (i:=0) (r:=i) (dvd_zero _) h
     (by simpa only [zero_add] using ic) root
   simpa only [zero_add] using go
+
+/-- Finite next-marker runs relative to any chosen starting boundary.
+This works for any property closed under the next-marker instruction,
+in particular pointwise fixedness of a given elementary cap map. -/
+theorem relative_index_run {E : O → O} (Einc : StrictMono E) {cap c : O}
+    (enum : ∀ z≤E cap, ClosedRoof z ↔ ∃ i≤cap, E i=z) (cc : E cap<c)
+    {P : O → Prop}
+    (hop : ∀ (k : ℕ) {x y}, P x → x<y → y<c →
+      RoofIndexLevel k y →
+      (∀ z, x<z → z<y → ¬ RoofIndexLevel k z) → P y)
+    {i r : O} (aligned : ∀ k, unit k∣i) (small : r<ω^(ω:O))
+    (ic : i+r≤cap) (start : P (E i)) : P (E (i+r)) := by
+  letI : Nonempty (Set.Iio (ω:O)) := ⟨⟨0,omega0_pos⟩⟩
+  rw [opow_limit omega0_ne_zero isSuccLimit_omega0,Ordinal.lt_iSup_iff] at small
+  obtain ⟨q,hq⟩ := small
+  obtain ⟨k,eq⟩ := lt_omega0.mp q.prop
+  exact remainder_for Einc enum cc hop k (aligned k) (by simpa only [unit,eq] using hq) ic start
 
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.level_on_index
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.reachable_of_index
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.TransfiniteNames.relative_index_run
