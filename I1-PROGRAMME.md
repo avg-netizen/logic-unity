@@ -60,6 +60,8 @@ Existing entries retain their cited milestones. R_n correspondence now includes 
 | 11 | **Complement to inner model theory** | Arity-3 reconstruction in $L[U]$; G31's hypotheses are consistent with $V = L$; no systematic link to extender sequences, fine structure, or core models $K$. | fragment |
 | 12 | **Functorial / algebraic unification (`CHARTER.md` Track A) & Laver tables** | No single categorical/algebraic object ("reflection algebra") unifying patterns of embeddings, dilators/ptykes (Girard–Freund), idempotent ultrafilters, and free left-distributive algebras. Totality of Qi's $f$ does not give totality of Laver's $F$ (`I1-G36-LAVER-F-INTERFACE.md`). **A-R1003 (Lean):** a pattern records only the row-image law of application; growth of realizations comes from closure under application (p₁: θ₄ ≥ θ₀+256 in any embedding algebra on ℕ vs 4 with plain maps); a minimal self-applicative extension of Candidate A has rank existence ⟺ every term has a Laver-table level ⟹ F total (converse cited, DJ 4.4). f ⇔ F open both ways. | open |
 
+> **Frontier summary:** [`I1-FRONTIER.md`](I1-FRONTIER.md) gives the current state per component in ≤10 lines (start there; this table keeps history). Since this section was written: ν ≠ v₅ (A-R1051) and ν ≠ V(Q₂) (A-R1056); ν ≤ V(S_ω).
+
 ### Current complete canonical-value boundary (2026-12-15)
 
 The [verified continuation](tracks/A-reflection-algebra/notes/I1-RN-SIGMA-CUT.md) closes the proposed C(2,0) boundary negatively: a valid original five-point code has an attained unmarked value v₅ satisfying σ<v₅<C(2,0). Its first row is the full chain and its only proper second-row edge is 1→2. The proof applies to arbitrary covers and the full original valid-code domain.
