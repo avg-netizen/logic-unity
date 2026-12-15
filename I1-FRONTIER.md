@@ -33,7 +33,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] A-R1063 gives ι(W(k,n)) = ξ+n iff R_k has κ-index ξ for k ≥ 1. For k ≥ 2 the conjectured ξ = ε₀^k remains open.
 
 **3. The moving-embedding gap (components 1, 2, 7, 8-cardinal, 11, 12).**
-- [paper] Steering §4: nothing proved so far depends on an embedding moving an ordinal. Every ordinal calibration sits at or below the pure-R₂ core. The only large-cardinal statement is G31's one-way upper bound, which is consistent with V = L.
+- [paper] Steering §4: established ordinal calibrations do not yet use actual ordinal-moving embeddings. Every ordinal calibration sits at or below the pure-R₂ core; the dyadic bridge below instead acts on natural critical indices. The only large-cardinal statement is G31's one-way upper bound, which is consistent with V = L.
 - [Lean] A-R1003 compares `P1Realization.span` with `p1_bare_realization`. A-R1060 proves that the current lifted rank on leveled terms in projective systems depends only on the level. On p₁ the choice of labelling decides agreement.
 - [Lean] `AppTopFinite`: a separate finite top restores actual same-top application, but no such labelling preserves the first literal limit and its root-chain calls. See `I1-APP-TOP-FIRST-LIMIT.md`.
 - [Lean] `AppTopLimit`: a cut at ω preserves the first literal limit and root chain with genuine application in each finite block. No one-cut labeling handles its actual ω+1 successor, and unrestricted application at a limit fails even on the leveled generator orbit. See `I1-APP-TOP-LIMIT-CUT.md`.
@@ -123,7 +123,8 @@ concurrently, so check `git log` for anything newer.
 ### 12. Functorial / algebraic unification and Laver tables
 - [Lean] A-R1003 (`LaverFBridge.lean`): `rowActs_app`; `P1Realization.span` (θ₄ ≥ θ₀ + 256) against `p1_bare_realization` (θ₄ = 4); `laver_wf_iff`; `laver_F_total_of_wf`; `wf_on_leveled`.
 - [paper] The converse of `laver_F_total_of_wf` is cited from Dougherty–Jech 4.4 and not formalized. Totality of Qi's f does not give totality of Laver's F (`I1-G36-LAVER-F-INTERFACE.md`).
-- [open] Whether f ⇔ F, in either direction. A level supplier for Candidate A. No unifying reflection algebra with dilators/ptykes or ultrafilters. Steering lane 4 (front 3) is the next step.
+- [Lean] Forward implication: Laver F total implies Qi numeric f total via the actual dyadic embedding algebra. Both the output bound and an explicit stack budget use F(m+P.length); see front 3.
+- [open] Converse from numeric f to F, a level supplier for the full Candidate A rank problem, and a unifying reflection algebra with dilators/ptykes or ultrafilters.
 
 ## Most recent checkpoint notes (newest first)
 
