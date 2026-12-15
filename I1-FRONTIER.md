@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1065 (Fable F4, Lean):** ε₀·ω^(ω²·2) ≤ B(1), ε₀·ω^(ω²·2+ω) ≤ σ; σ = ⨆ E(n+1) reduced to two landmark lemmas; hand candidate σ = ε_{ω^ω} (ε_ω ruled out by hand), R_k = ε₀^k (hand).
+
 > **A-R1062–1064** (`2db7eeb`) establish the ε₀ landmark and a test for σ, prove R_k·ω^ω ≤ R_(k+1), and cap the K′ iterates under evq. The exact shared roots beyond R₁ and numerical value of σ remain open.
 > A-R1056 gives ε₀·ω^(ω²+ω) ≤ σ and σ+1 < ν ≤ V(S_ω) < V(Q₂). A-R1057 identifies ν = lh(σ).
 
