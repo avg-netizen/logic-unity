@@ -156,3 +156,28 @@ positions and their m image positions; clipping selects the
 new cap. This gives the whole disjoint range, including
 nonterminal rows, but stops exactly before the overlapping
 size 2l+1.
+
+## The first moving roof is fixed; critical heads are unbounded
+
+`FirstMovingShape.first_shape` proves that every nonterminal row
+at the first moving roof has exactly two active sources and uses
+step at least two. The source cap is a+1, the roof is b+1, and
+[a,a+1,b,b+1]/2 is already native there. No step-one row occurs
+at or before the first moving roof.
+
+`SuccessorMasks.step_one_limit` proves more generally that step-one
+rows cannot end at successors. Thus the high and low views
+coincide at the successor caps used when clipping any least
+interior move. `FourPinLandmark.first_moving_is_first_four`
+defines the least moving roof as the first visible four-pin
+step-two roof and proves that any later map starts above it and
+fixes the **whole initial segment through it**, in either mask.
+
+`UnboundedNativeMotion.unbounded_critical_heads` anchors the
+disjoint even hull above **any prescribed countable cutoff**:
+retain the countable initial prefix in the hull seed and in its
+ordinal chart. The same four-point step-two construction then
+has critical head strictly above that prefix, with countable
+roof. So both true critical heads and roofs are unbounded in ω₁,
+not just countable in a single example. The hull still produces
+disjoint translations; the exact G35 overlap is not supplied.

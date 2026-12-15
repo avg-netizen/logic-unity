@@ -7,7 +7,7 @@ closed countable suborders give elementary inclusions of old views,
 and moving the source by an actual order isomorphism changes no rows. -/
 namespace LogicUnity.CrossRepo.ReflectionCertificates.DiagramVirtual
 
-open FirstOrder FirstOrder.Language DiagramRecursion Cardinal Ordinal Set
+open FirstOrder FirstOrder.Language DiagramRecursion Order Cardinal Ordinal Set
 
 universe u
 variable {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω]
@@ -114,9 +114,9 @@ private theorem add_nat_lt_b {x : Ordinal.{0}} (h : x < b) (n : ℕ) : x+n < b :
 /-- Two countable closed hulls with the same finite named tail. The first
 gap of the smaller hull and the whole translated left block lie in the
 larger hull, still strictly below the original right block. -/
-theorem exists_even_hulls (n : ℕ) :
-    ∃ (u : Ordinal.{0}) (A B : Set Ordinal.{0}), Countable A ∧ Countable B ∧ A ⊆ B ∧
-      Closed DiagramVirtual.Fact A ∧ Closed DiagramVirtual.Fact B ∧ u < b ∧
+theorem exists_anchored_hulls (p : Ordinal.{0}) (pb : p<b) (n : ℕ) :
+    ∃ (u : Ordinal.{0}) (A B : Set Ordinal.{0}), Countable A ∧ Countable B ∧ A ⊆ B ∧ Set.Iic p ⊆ A ∧
+      Closed DiagramVirtual.Fact A ∧ Closed DiagramVirtual.Fact B ∧ p<u ∧ u < b ∧
       (∀ x < b, x ∈ A ↔ x < u) ∧ (∀ i : Fin (n+1), b+i.val ∈ A ∧ u+i.val ∈ B) ∧
       (∀ k : ℕ, (k : Ordinal) ∈ A ∧ (k : Ordinal) < u ∧ b+k ∈ A) := by
   classical
@@ -139,8 +139,17 @@ theorem exists_even_hulls (n : ℕ) :
     apply Order.lt_succ_iff.mp
     unfold C k at h
     rwa [Cardinal.lift_succ,Cardinal.lift_aleph0] at h
-  let T : Set Ordinal.{0} := Set.range (fun i : ℕ => b+(i : Ordinal)) ∪ Set.range (fun i : ℕ => (i : Ordinal))
-  have smT : #T < C := (mk_le_aleph0_iff.mpr ((Set.countable_range _).union (Set.countable_range _))).trans_lt unc
+  let T : Set Ordinal.{0} := (Set.range (fun i : ℕ => b+(i : Ordinal)) ∪ Set.range (fun i : ℕ => (i : Ordinal))) ∪ Set.Iic p
+  have cp : (Set.Iic p).Countable := by
+    have eq : Set.Iic p=Set.Iio (p+1) := by ext x; exact (lt_add_one_iff (x:=x) (y:=p)).symm
+    rw [eq]
+    have lt : p+1<b := by simpa using add_nat_lt_b pb 1
+    have q := below (p+1) lt
+    apply mk_le_aleph0_iff.mp
+    change #(Iio (p+1)) < Cardinal.lift.{1} (Order.succ (ℵ₀:Cardinal.{0})) at q
+    rw [Cardinal.lift_succ,Cardinal.lift_aleph0] at q
+    exact Order.lt_succ_iff.mp q
+  have smT : #T < C := (mk_le_aleph0_iff.mpr (((Set.countable_range _).union (Set.countable_range _)).union cp)).trans_lt unc
   obtain ⟨A,incA,smA,ha,down⟩ := exists_closed_hull DiagramVirtual.Fact reg unc below smT
   have misses : (Iio b \ A).Nonempty := by
     by_contra H
@@ -167,13 +176,25 @@ theorem exists_even_hulls (n : ℕ) :
   have smD : #D < C := (mk_le_aleph0_iff.mpr (Set.countable_range _)).trans_lt unc
   have sm : #(↥(A ∪ D : Set Ordinal.{0})) < C := (mk_union_le _ _).trans_lt (add_lt_of_lt unc.le smA smD)
   obtain ⟨B,incB,smB,hb,-⟩ := exists_closed_hull DiagramVirtual.Fact reg unc below sm
-  refine ⟨u,A,B,countable smA,countable smB,fun _ x => incB (Or.inl x),ha,hb,uh.1,
-    initial,fun i => ⟨incA (Or.inl (Set.mem_range_self i.val)),incB (Or.inr (Set.mem_range_self i))⟩,?_⟩
+  have retained : Set.Iic p ⊆ A := fun _ h => incA (Or.inr h)
+  have pu : p<u := (initial p pb).mp (retained (Set.mem_Iic.mpr le_rfl))
+  refine ⟨u,A,B,countable smA,countable smB,fun _ x => incB (Or.inl x),retained,ha,hb,pu,uh.1,
+    initial,fun i => ⟨incA (Or.inl (Or.inl (Set.mem_range_self i.val))),incB (Or.inr (Set.mem_range_self i))⟩,?_⟩
   intro k
   have kb : (k : Ordinal) < b := (Ordinal.natCast_lt_omega0 k).trans
     (Cardinal.omega0_lt_ord.mpr (Order.lt_succ ℵ₀))
-  have kA := incA (Or.inr (Set.mem_range_self k))
-  exact ⟨kA,(initial _ kb).mp kA,incA (Or.inl (Set.mem_range_self k))⟩
+  have kA := incA (Or.inl (Or.inr (Set.mem_range_self k)))
+  exact ⟨kA,(initial _ kb).mp kA,incA (Or.inl (Or.inl (Set.mem_range_self k)))⟩
+
+theorem exists_even_hulls (n : ℕ) :
+    ∃ (u : Ordinal.{0}) (A B : Set Ordinal.{0}), Countable A ∧ Countable B ∧ A ⊆ B ∧
+      Closed DiagramVirtual.Fact A ∧ Closed DiagramVirtual.Fact B ∧ u < b ∧
+      (∀ x < b, x ∈ A ↔ x < u) ∧ (∀ i : Fin (n+1), b+i.val ∈ A ∧ u+i.val ∈ B) ∧
+      (∀ k : ℕ, (k : Ordinal) ∈ A ∧ (k : Ordinal) < u ∧ b+k ∈ A) := by
+  have b0 : (0 : Ordinal.{0}) < b := omega0_pos.trans
+    (Cardinal.omega0_lt_ord.mpr (Order.lt_succ ℵ₀))
+  obtain ⟨u,A,B,cA,cB,inc,_,hA,hB,_,ub,ini,mem,nat⟩ := exists_anchored_hulls 0 b0 n
+  exact ⟨u,A,B,cA,cB,inc,hA,hB,ub,ini,mem,nat⟩
 
 private noncomputable def shift (u v z : Ordinal.{0}) : Ordinal.{0} :=
   if z < u then z else v+(z-u)
@@ -259,12 +280,13 @@ private noncomputable def shiftIso {u : Ordinal.{0}} {A B : Set Ordinal.{0}} {n 
 
 /-- The disjoint-tail construction supplies a genuine balanced even
 fact of any prescribed width, on a countable canonical diagram. -/
-theorem exists_even_fact (n : ℕ) (wide : 1 ≤ n) :
-    ∃ B : Set Ordinal.{0}, Countable B ∧
+theorem exists_anchored_even_fact (p : Ordinal.{0}) (pb : p<b) (n : ℕ) (wide : 1 ≤ n) :
+    ∃ B : Set Ordinal.{0}, Countable B ∧ Set.Iic p ⊆ B ∧
       ∃ L R : List B, L.length = n+1 ∧ R.length = n+1 ∧
-        (L++R).Pairwise (· < ·) ∧ DiagramRecursion.Fact (L++R) (n+1) := by
+        (L++R).Pairwise (· < ·) ∧ (∀ x∈L++R, p<x.val) ∧
+          DiagramRecursion.Fact (L++R) (n+1) := by
   classical
-  obtain ⟨u,A,B,cA,cB,inc,ha,hb,ub,initial,mem,-⟩ := exists_even_hulls n
+  obtain ⟨u,A,B,cA,cB,inc,pre,ha,hb,pu,ub,initial,mem,-⟩ := exists_anchored_hulls p pb n
   letI := cA
   letI := cB
   let U := leftChart mem
@@ -321,10 +343,39 @@ theorem exists_even_fact (n : ℕ) (wide : 1 ≤ n) :
     have ry := Option.some.inj ((atR k).symm.trans hy)
     have ex : x = ⟨U k,lx.symm ▸ x.prop⟩ := Subtype.ext lx.symm
     rw [ex,move k,ry]
-  refine ⟨B,cB,L,R,lenL,lenR,sorted,?_⟩
+  have above (x : B) (h : x∈L++R) : p<x.val := by
+    rcases List.mem_append.mp h with left|right
+    · obtain ⟨i,rfl⟩ := List.mem_ofFn.mp left
+      exact pu.trans_le le_self_add
+    · obtain ⟨i,rfl⟩ := List.mem_ofFn.mp right
+      exact pb.trans_le le_self_add
+  refine ⟨B,cB,pre.trans inc,L,R,lenL,lenR,sorted,above,?_⟩
   rw [← lenL]
   exact even_fact_of_common_tail (lenL.trans lenR.symm) (lenL.symm ▸ (by omega : 2 ≤ n+1))
     sorted head endL endR ec f fixed flow (move (Fin.last n) le_rfl)
+
+
+/-- The original unanchored statement is the specialization to a
+trivial prescribed initial prefix. -/
+theorem exists_even_fact (n : ℕ) (wide : 1 ≤ n) :
+    ∃ B : Set Ordinal.{0}, Countable B ∧
+      ∃ L R : List B, L.length = n+1 ∧ R.length = n+1 ∧
+        (L++R).Pairwise (· < ·) ∧ DiagramRecursion.Fact (L++R) (n+1) := by
+  have b0 : (0 : Ordinal.{0}) < b := omega0_pos.trans
+    (Cardinal.omega0_lt_ord.mpr (Order.lt_succ ℵ₀))
+  obtain ⟨B,hB,_,L,R,ll,rr,inc,_,row⟩ := exists_anchored_even_fact 0 b0 n wide
+  exact ⟨B,hB,L,R,ll,rr,inc,row⟩
+
+theorem exists_anchored_even_fact_omega (p : Ordinal.{0}) (pb : p<(ω₁:Ordinal.{0}))
+    (n : ℕ) (wide : 1≤n) :
+    ∃ B : Set Ordinal.{0}, Countable B ∧ Set.Iic p ⊆ B ∧
+      ∃ L R : List B, L.length=n+1 ∧ R.length=n+1 ∧
+        (L++R).Pairwise (· < ·) ∧ (∀ x∈L++R, p<x.val) ∧
+          DiagramRecursion.Fact (L++R) (n+1) := by
+  apply exists_anchored_even_fact p _ n wide
+  change p<(Order.succ (ℵ₀:Cardinal.{0})).ord
+  rw [Cardinal.succ_aleph0,Cardinal.ord_aleph]
+  exact pb
 
 open LogicUnity.TrackA.Raw RawMacroLeaves
 
