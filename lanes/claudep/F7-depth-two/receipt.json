@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "ended_utc": "2026-12-15T21:57:25.825438+00:00",
+  "observed_fallback": true,
+  "session_id": "fdecc816-23a6-49da-be76-4f70759fd774",
+  "init_model": "claude-fable-5-2",
+  "api_key_source": "none",
+  "result_type": "success",
+  "is_error": false,
+  "num_turns": 33,
+  "cost_usd": 5.401546000000001
+}
