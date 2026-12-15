@@ -74,7 +74,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Candidate A side: Qi validity decidable; countable clean two-leaf (`CleanTwoLeafZFC.exists_countable_clean_twoLeaf_cert`); `ranked_evenRibbon`.
 - [open] `coreBound` is defined semantically (main-thread check of steering risk 4), so `unmarkedOrderType_le_coreBound` gives no number. Nothing in Lean ties it to ψ(Ω_ω). unmarkedOrderType = coreBound is open.
 - [paper + Lean components] The actual two-scale terminal-wave classification reaches ω^(ω·3). It yields a strict nonterminal-roof lower bound ω^(ω·3)+ω^(ω+ω)·2 and a two-level signed finite normal form with pointwise least charts. Nested waves show the larger finite age is genuinely bigger. See `I1-CANONICAL-TRANSFINITE-WAVES.md`.
-- [Lean] The tagged-sum composition and concrete pure-tail chart are checked. `ReflectionPureTailChart.ordinary_wave` gives ordinary canonical row existence assuming the earlier-roof cutoff, no step-one row at the cap, and pure order sentence equivalence ρ ≡ ρ·2. Actual long-wave charts remain open.
+- [Lean] The tagged-sum composition and concrete pure-tail chart are checked. `ReflectionPureTailChart.ordinary_wave` gives ordinary canonical row existence assuming the earlier-roof cutoff and no step-one row at the cap. `ReflectionOrdinalSplitGame.rho_equiv` checks the required pure-order equivalence ρ ≡ ρ·2. Actual long-wave charts remain open.
 - [open] Descriptive normal forms and tracking chains; a recursive core for Candidate A. Which Candidate A constructor corresponds to Wilken's ν? *conj.* (steering): a U-term of rank ξ names the ξ-th ≤₁-component of R₂.
 
 ### 4. Well-foundedness (Candidate A rank existence, `general_i1`)

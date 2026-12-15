@@ -533,3 +533,27 @@ all standard. This does not supply that pure sentence
 equivalence in Lean, nor the actual charts for the long-wave
 tails with nonempty row data. The full ordinal classification
 is still a paper proof.
+
+## Pure well-order equivalence and the ordinary wave
+
+`ReflectionOrdinalSplitGame.rho_equiv` checks ρ ≡ ρ·2 outright.
+The depth-d invariant allows equal ordinals, or two nonzero
+bulk multiples of ω^d with the same short remainder. When
+a point lies in the common short suffix, the other order
+uses the corresponding point and the right gaps are exactly
+equal. In the long bulk, take the same short left remainder
+well inside the other bulk. The ordinal subtraction lemma
+checks that both right gaps again share a remainder; it
+uses absorption of a short initial piece by the remaining
+positive bulk. The checked two-sided split feeds the two
+smaller games around the fixed selected point. No use of a
+bare assertion that the expanded ordinal orders are
+elementarily equivalent.
+
+`ordinary_wave_checked` therefore gives a native canonical
+ordinary fact from the older-roof bound and absence of a
+step-one fact at the cap, without a remaining pure-order game
+hypothesis. Five printed declarations checked with standard
+axioms only. The transfinite induction of the classification,
+and in particular the concrete charts for long-wave tails
+with nonempty rows, are separate.
