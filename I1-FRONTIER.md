@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1085/1086 (Lean)** give ν = lh(σ) = V(S_ω) = σ·(ω+1)+ω+1 and R_k = ε₀^k for k ≥ 1. The κ-index of R_k equals ε₀^k and the encoder preserves every rooted key. See [the four-point proof](tracks/A-reflection-algebra/notes/A-R1085.md) and [the root and index proofs](tracks/A-reflection-algebra/notes/A-R1086.md).
+
 > **A-R1084 (Gemini Lean):** node values are wrapper-invariant and not rank-faithful (identical codes at different ranks; constant rank with values cofinal in σ; order reversal) — the node encoder's flattening of init and limit forest.
 > **A-R1083 (Lean, II-7 opened):** pure R₃ initial reduct for every n (`lower_agreement_of_diagonal`), every <₃-source > ε₀·(ω+1); Wilken 2020: least <₃-pair υ_{ω²} <₃ υ_{ω²+2} (literature); remaining lower bound reduced to a pure-R₂ statement beyond the core.
 > **A-R1081/1082 (Lean):** Hardy visibility below ε₁ (total F ⇒ 2^(H_α(m)) ≤ F(m+|P|), α < ε₁); **ε_{ω^ω} ≤ σ**, and σ = ε_{ω^ω} ⇐ upper witnesses (U_n) (open, smallest case n = 1).
@@ -24,7 +26,7 @@
 > **A-R1066/1067 (Lean):** Laver-F converse needs tapes of unknown rank (any ranked supplier family would prove F total); transported-cap half of Dot's route ⟺ well-founded bands of the critical-level direct limit along u_(n+1)=u_n·u_n (`capLT_wf_iff_bands`), necessary for the route (`bands_of_accessible_roots`).
 > **A-R1065 (Fable F4, Lean):** ε₀·ω^(ω²·2) ≤ B(1), ε₀·ω^(ω²·2+ω) ≤ σ; σ = ⨆ E(n+1) reduced to two landmark lemmas; hand candidate σ = ε_{ω^ω} (ε_ω ruled out by hand), R_k = ε₀^k (hand).
 
-> **A-R1062–1064** (`2db7eeb`) establish the ε₀ landmark and a test for σ, prove R_k·ω^ω ≤ R_(k+1), and cap the K′ iterates under evq. The exact shared roots beyond R₁ and numerical value of σ remain open.
+> **A-R1062–1064** (`2db7eeb`) establish the ε₀ landmark and a test for σ, prove R_k·ω^ω ≤ R_(k+1), and cap the K′ iterates under evq. A-R1086 settles the shared roots. The numerical value of σ remains open.
 > A-R1056 gives ε₀·ω^(ω²+ω) ≤ σ and σ+1 < ν ≤ V(S_ω) < V(Q₂). A-R1057 identifies ν = lh(σ).
 
 > **Canonical native core (Dec 15, Lean):** the entire strip below C+C is exact, where C=ω^(ω²), and the first infinite-scale terminal map C→C+C is verified. The [powered-cut proof](I1-FIRST-INFINITE-WAVE-PROOF.md) does not supply a G35 moving-tail overlap. The next strip and the endpoint 3C are also exact: the checked [first shared-head phenomenon](I1-FIRST-SHARED-HEAD.md) repeats the head C at 2C and 3C and excludes all elementary maps from a source ≤3C into a cap >3C, in either mask. This is not two heads at one roof and not a G35 overlap. Signed least-chart and induced-cover WQO remain established only in the two-scale fragment.
@@ -58,7 +60,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Index (A-R1055, `c74cff6`): `valueIndex_add`, `valueIndex_P` (ι(T₁) = ε₀), `valueIndex_serial` (ι(V(k,n)) = ε₀·k+n), `encoder_extends_serial`, `valueIndex_An` (ι(A n) = ε₀·ω^n), `answer_gt` (ε₀·ω^ω < canonicalAnswer 2).
 - [open] A strictly monotone ε_j-indexed family of values below B(j) would help establish ε_ω ≤ canonicalAnswer 2. The proposed exact indices for B(j) need rechecking against the successor constraint in A-R1062.
 - [Lean] A-R1057 gives ι(lh(κ_ξ)) = ξ on the canonical values and ν = lh(σ).
-- [Lean] A-R1063 gives ι(W(k,n)) = ξ+n iff R_k has κ-index ξ for k ≥ 1. For k ≥ 2 the conjectured ξ = ε₀^k remains open.
+- [Lean] A-R1063 gives ι(W(k,n)) = ξ+n iff R_k has κ-index ξ for k ≥ 1. A-R1086 proves ξ = R_k = ε₀^k and `encoder_extends_rooted` for all rooted keys.
 
 **3. The moving-embedding gap (components 1, 2, 7, 8-cardinal, 11, 12).**
 - [paper] Steering §4: established ordinal calibrations do not yet use actual ordinal-moving embeddings. Every ordinal calibration sits at or below the pure-R₂ core; the dyadic bridge below instead acts on natural critical indices. The only large-cardinal statement is G31's one-way upper bound, which is consistent with V = L.
@@ -138,7 +140,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Shared roots and the chain: `value_eq_rootMin` (A-R1054, `53210e7`): W(k,n) = R_k + ε₀·(ω·k+1) + n, with R₁ = ε₀ (`rootMin_one`). `omega_sq_lt_shared` (A-R1050): ε₀·ω^(ω²) < W(k,n) for k ≥ 2. `chain`: W(k,n) < B(1) < … < σ < C(k,n) for k ≥ 2.
 - [Lean] Above σ: `iterationSup_not_valueIs` (A-R1043; σ is not attained). `sigma_hierarchy` (A-R1051, Gemini): σ < ν ≤ V(Q₂) < V(P₃) = V(D_lim) < v₅ < C(2,0). `v5_not_least_above_sigma`.
 - [Lean] A-R1056 sharpens the upper bound to ν ≤ V(S_ω) < V(Q₂). A-R1062 proves lh(ε₀) = ε₀·(ω+1), characterizes B(n) by a triple with a row-two pair and a common reach, and proves B(n+1) is a successor. A-R1063 gives the least roots for finite offsets T_k+n relative to R_k.
-- [open] R_k = ε₀^k for k ≥ 2 (*conj.*), the numerical values of σ, ν and B(j) for j ≥ 1, and whether ν = V(S_ω).
+- [Lean] A-R1085 proves ν = V(S_ω) = σ·(ω+1)+ω+1. A-R1086 proves W(k,n) = ε₀^k + T_k + n for k ≥ 1.
+- [open] The numerical values of σ and B(j) for j ≥ 1. The proposed value of ν follows from σ = ε_{ω^ω}.
 - [Lean] Proof-theoretic lower bounds: rank existence ⟹ WO(ONote); L(1) < otp(AddressLT) (A-R992). A Γ₀ call-tree bound (A-R1001).
 - [paper] ACA₀ ⊬ rank existence; ATR₀ does not prove the SVO stage ranked (A-R992). Cardinals: G31 one-way upper bound, length L ⇐ (L+1)-iterability, in V = L.
 - [open] r(p_BO) = ψ(Ω_ω)? r(p_init)? A reverse-mathematical lower bound and a level-by-level large-cardinal correspondence are open.

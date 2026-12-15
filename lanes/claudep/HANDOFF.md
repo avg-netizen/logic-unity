@@ -42,11 +42,10 @@ API total 31.23; F7 5.40 on the subscription.
 running at handover (do not duplicate): upper witness (U₁) for σ — `RnUpperWitness*`;
 Hardy visibility to φ(ω,0) — `HardyVeblen*`; pure R₃ opening — `R3First*`.
 
-1. **ν = lh(σ) and V(S_ω)** (F4 hand: ν = ε_{ω^ω}·(ω+1)+ω+1 = V(S_ω)); `RnKappaIndexValue`,
-   `RnSigmaOmegaBound`. Note A-R1082: ε_{ω^ω} ≤ σ is proved; σ = ε_{ω^ω} awaits (U_n)
-   (Claude lane above).
-2. **R_k = ε₀^k** (A-R1054/1063: R_k·ω^ω ≤ R_(k+1); F4 hand via Wilken Thm 3.48); A-R1082's
-   level-m exclusion (`epsilon_omega_pow_le_source`) may help the lower bound.
+1. **Closed in A-R1085.** `RnNu.next` proves ν = lh(σ) = V(S_ω) = σ·(ω+1)+ω+1.
+   The numerical specialization still depends on the separate σ upper bound.
+2. **Closed in A-R1086.** `RnRootPower.exact_root`, `index_W`, `encoder_extends_rooted`
+   prove R_k = ε₀^k, ι(W(k,n)) = ε₀^k+n for k ≥ 1 and rooted compatibility.
 3. **Gain 2 vs nextType (Λ₁)(0)** with a valuation stronger than evq (A-R1046, A-R1064 cap).
 4. **Moving route** — deprioritized: A-R1077 shows the block forces Laver's I3-only
    π_n(1) ≤ π_n(2); only worth a round with an I3-type hypothesis made explicit (A-R1072
