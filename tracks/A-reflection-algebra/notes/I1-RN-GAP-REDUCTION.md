@@ -1,5 +1,11 @@
 # R_n least-extent gap from one semantic bound
 
+**Completed continuation (2026-12-14, `723af34`):** The [epsilon lower-bound theorem](I1-RN-EPSILON-LOWER-BOUND.md)
+now proves the weaker gap [ε₀, ε₀+ω+1) directly from pure-R₂ semantics.
+The sharper gap [ε₀, ε₀·(ω+1)) in this memo still retains its numerical
+first-target hypothesis; the ε₀ and ε₀+1 exclusions and ε₀ forest-limit
+obstruction no longer need that hypothesis.
+
 Date: 2026-12-14  
 Status: **Lean checked**, conditional only on the stated first-target bound.  
 Implementation: [RnGapReduction.lean](../../../lean/LogicUnity/CrossRepo/RnGapReduction.lean)

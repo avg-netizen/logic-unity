@@ -1,5 +1,12 @@
 # R_n correspondence: finite ordinary wrapping preserves a unit's top
 
+**Completed continuation (2026-12-14, `723af34`):** [Ancestor supply](I1-RN-ANCESTOR-SUPPLY.md)
+is now derived from any proper higher pair in a presenting structure.
+[Joint first-pair minima](I1-RN-FIRST-PAIR-MINIMA.md) and [wrapping minima](I1-RN-WRAPPING-MINIMA.md)
+then give unique pointwise least exact realizations from proper-pair existence,
+without numerical or ancestor suppliers. This memo records the earlier,
+more general reusable interfaces with those hypotheses explicit.
+
 2026-12-14. Candidate A. Continues A-R1006 and the first R_n law tranche.
 Module: `lean/LogicUnity/CrossRepo/RnUnitWrapping.lean`.
 

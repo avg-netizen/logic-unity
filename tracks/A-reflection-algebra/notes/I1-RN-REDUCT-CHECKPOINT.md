@@ -5,6 +5,12 @@ Verified proof milestone: [`0f581e1`](https://github.com/avg-netizen/logic-unity
 Continues the [first correspondence checkpoint](I1-RN-CORRESPONDENCE-CHECKPOINT.md)
 at `d951d70`; incorporates concurrent work through A-R1011 at `b243a16`.
 
+**Further completed continuation:** [`723af34`](https://github.com/avg-netizen/logic-unity/commit/723af34b428022623edcf6da55928c1272703a69)
+discharges ancestor supply, proves joint first-pair minima and pointwise least
+exact wrappers, and derives an unconditional weaker extent gap. See the
+[first-pair checkpoint](I1-RN-FIRST-PAIR-CHECKPOINT.md). The statements below
+record the preceding semantic-reduct milestone.
+
 ## 1. What changed
 
 The first pure-R₂ least-extent gap now requires **one semantic bound**:
@@ -137,7 +143,9 @@ Under the additional first-source bound, the whole finite signature is exact:
 | Row 2 | The diagonal and the designated source-to-target pair |
 
 The exact-realization class has least attainable maximum b as well.
-This does not assert simultaneous pointwise isominimality.
+This milestone did not assert simultaneous pointwise isominimality; the
+subsequent [wrapping-minima theorem](I1-RN-WRAPPING-MINIMA.md) now proves it
+for this family.
 
 Positive finite multiples of ε₀ reaching T would supply the intended
 ancestor family below ε₀·ω. The generic transfer lemma and the new
@@ -172,10 +180,11 @@ The numerical first-pair source/target theorem is still the semantic
 calibration input. Formalizing it would make the numerical extent-gap
 specialization independent of a literature supplier.
 
-For the positive wrapping family, a direct semantic proof that the positive
-finite ε₀-multiples reach T would discharge `AncestorSupply` in its intended
-instance. The new first-row cutoff theorem specifies both its possible
-endpoint and the obstruction to reaching past it.
+The former ancestor-supply obligation is now completed in
+[I1-RN-ANCESTOR-SUPPLY.md](I1-RN-ANCESTOR-SUPPLY.md): cofinal incoming
+predecessors of every proper higher pair supply all finite stacks directly.
+An explicit reach theorem for the positive finite ε₀-multiples is therefore
+unnecessary for this structural construction.
 
 The larger TP-ord problem still requires a stated source class and encoder,
 a placement rule for unit limit forests, and a comparison theorem. Finite

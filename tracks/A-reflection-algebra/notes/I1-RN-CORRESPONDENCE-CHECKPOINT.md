@@ -11,6 +11,11 @@ target signatures. See the [continuation checkpoint](I1-RN-REDUCT-CHECKPOINT.md)
 for five further modules, their memos, and the 143-theorem audit. The numerical
 first-pair bound remains explicit.
 
+**Latest continuation:** [canonical first pairs and pointwise least wrappers](I1-RN-FIRST-PAIR-CHECKPOINT.md)
+at `723af34` also proves the weaker gap [ε₀, ε₀+ω+1) directly from pure-R₂
+semantics. The sharper numerical interval in this first milestone retains
+its stated first-target hypothesis.
+
 ## 1. Result
 
 This first milestone established four general Lean laws and a corrected

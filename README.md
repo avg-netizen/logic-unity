@@ -4,19 +4,19 @@
 
 Private. Opened 2026-12-09.
 
-## I-1 · R_n correspondence: semantic reduct and finite unit wrapping · 2026-12-14
+## I-1 · R_n correspondence: canonical wrappers and an unconditional gap · 2026-12-14
 
-The [continuation checkpoint](tracks/A-reflection-algebra/notes/I1-RN-REDUCT-CHECKPOINT.md)
-proves agreement of the two pure-R₁ semantics and initial pure-R₂ reduction
-through the first strict second-row target. The least-extent gap now needs
-only the first-target bound; the separate low-realization supplier is proved.
-When the first target is attained, each earlier source retains exactly its
-pure-R₁ reach restricted to targets at most that threshold. Finite ordinary wrappers preserve rank and least top, including
-exact finite target signatures under explicit pair and ancestor suppliers.
-Five new Lean modules, five task memos, and a 143-theorem audit are published
-at `0f581e1`. This continues the [four earlier extent laws](tracks/A-reflection-algebra/notes/I1-RN-CORRESPONDENCE-CHECKPOINT.md)
-at `d951d70`. A-R1006's general order-only encoding and limit-row constructor
-remain open.
+The [first-pair checkpoint](tracks/A-reflection-algebra/notes/I1-RN-FIRST-PAIR-CHECKPOINT.md)
+proves unique pointwise least positive and exact realizations for every finite
+ordinary wrapper, given a presenting structure and a proper second-row pair.
+Ancestor supply and joint first-pair minima are now theorems. Pure-R₂ semantics
+also gives source ≥ ε₀+ω and target ≥ ε₀+ω+1, yielding an unconditional weaker
+least-extent gap and the ε₀ forest-limit obstruction. Four new Lean modules,
+four completed task memos, and a 58-theorem audit are published at `723af34`.
+The sharp numerical first pair ε₀·ω <₂ ε₀·(ω+1), a general unit-forest encoder,
+and its limit-row comparison law remain open. The [preceding semantic reduct](tracks/A-reflection-algebra/notes/I1-RN-REDUCT-CHECKPOINT.md)
+and [first extent laws](tracks/A-reflection-algebra/notes/I1-RN-CORRESPONDENCE-CHECKPOINT.md)
+record the earlier milestones.
 
 ## I-1 · A literal pattern of rank exactly L(1) below the first BO child · 2026-12-13
 
