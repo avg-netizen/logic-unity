@@ -422,3 +422,50 @@ Two free points, for example, embed into two of the three
 points of a single active triple and create no row atom;
 the block matcher forbids that mapping. No claim about
 coverings beyond the two-scale region follows.
+
+## Exact induced-cover algorithm (paper)
+
+The sufficient block matcher above can be replaced by an exact
+comparison without enumerating every order injection. Work with
+two complete finite diagrams of the terminal fragment. An
+active pair is an endpoint pair witnessing at least one
+step-two triple in the selected finite diagram.
+
+1. Choose an injective assignment of active source pairs to active
+   target pairs such that the induced assignment of their
+   endpoints preserves the entire endpoint order. These finitely
+   many matched endpoints are now pinned.
+2. For each **unmatched** target pair, choose one blocking
+   condition: omit its head, omit its roof, or omit every point
+   in its open interval. Combine these into one forbidden set of
+   target points. Discard any choice forbidding a pinned endpoint.
+3. In each gap between consecutive source pins (including the
+   initial and final gaps), count the unpinned source points.
+   Compare with the number of nonforbidden target points in its
+   corresponding open target gap. If all counts fit, put the
+   points in those gaps in increasing order, using the earliest
+   available ones. If no choices pass, no induced cover exists.
+
+Necessity: every induced cover gives the pair assignment.
+An unmatched target pair cannot have both endpoints and
+even one interior point selected, since that would make an
+extra step-two triple on the image. Its avoidance therefore
+gives exactly one or more of the listed blocking choices.
+All actual source gap points are allowed by those choices.
+
+Sufficiency: the gap assignments extend the endpoint pins
+to an increasing injection. It preserves all source active
+pairs and creates none from unmatched target pairs. For any
+matched target pair, the image of a point is strictly between
+its endpoints exactly when that point lies between the
+corresponding source endpoints. The terminal formula therefore
+preserves and reflects every row atom, not just the ternary
+ones. This also handles the case of no pins, when there is
+one global gap. For fixed choices the construction gives the
+pointwise least injection in those gaps. It does not establish
+a joint pointwise least injection across different choices.
+
+This algorithm applies to the complete finite induced diagrams
+of the two-scale region, no matter where a realizing chart
+was found. It is separate from the checked sufficient matcher
+and has not been implemented in Lean.

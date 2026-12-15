@@ -84,7 +84,7 @@ concurrently, so check `git log` for anything newer.
 ### 5. WQO under coverings; concrete incompleteness
 - [Lean] Negative results on literal syntax: `covers_antichain`, `covers_not_rank_monotone` (A-R993); `lrn_not_rank_monotone` and `noM_covers_not_rank_monotone` (A-R999).
 - [Lean] Positive results: `rank_mono_emb` (A-R993, Kruskal embedding on forests); `hn_covers_rank_mono` (A-R999, but there `Covers` = prefix).
-- [Lean] `9808a0c`: decidable block-covering WQO on first-wave word codes. `ReflectionTwoScaleCoverings` checks a sufficient two-level block matcher and its WQO; its induced-cover interpretation on the two-scale fragment is on paper, not an exact cover test.
+- [Lean] `9808a0c`: decidable block-covering WQO on first-wave word codes. `ReflectionTwoScaleCoverings` checks a sufficient two-level block matcher and its WQO; its induced-cover interpretation on the two-scale fragment is on paper. The same note gives a separate exact induced-cover algorithm (paper).
 - [Lean] A-R1058 gives coverings on the serial and shared-root images. A-R1061 proves embedding implies covering for the node encoder on all unit forests and proves `nodeCode_wqo` via limit descent.
 - [open] Rank faithfulness of node values, WQO for coverings into realizations, and a concrete independence statement.
 
