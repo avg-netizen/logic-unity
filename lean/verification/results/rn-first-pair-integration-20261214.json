@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-14",
+  "status": "passed",
+  "task": "rn-first-pair-integration-20261214",
+  "verification_base": "46926501b0f3bb0ab4847d4fad5cd0c9be2b6711",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "compiler_path": "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Focused fresh implementation and gate rebuilds with unchanged cached dependencies. All listed sources were hashed before compilation and checked unchanged afterwards. Private and generated implementation definitions/theorems are covered by enforced namespace gates. This is not a full repository build.",
+  "output_isolation": "All fresh outputs are regular files under the separate boundary overlay; the helper rejects output paths or ancestors that are dependency symlinks.",
+  "gates": [
+    {
+      "path": "verification/i1/RnFirstPairIntegrationAudit.lean",
+      "declarations": 84,
+      "theorems": 74,
+      "required": 27,
+      "typed": 13,
+      "eval": 0
+    }
+  ],
+  "builds": [
+    {
+      "module": "RnFirstPairWitnessBase",
+      "source": "LogicUnity/CrossRepo/RnFirstPairWitnessBase.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnFirstPairWitnessBase.olean",
+        "LogicUnity/CrossRepo/RnFirstPairWitnessBase.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.13,
+      "source_sha256": "e2aed473723d071c28df182eb29a5f07382feb1897f207283789ee10b1a4580d",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnFirstPairWitness.epsilon_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnFirstPairWitnessBlocks",
+      "source": "LogicUnity/CrossRepo/RnFirstPairWitnessBlocks.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnFirstPairWitnessBlocks.olean",
+        "LogicUnity/CrossRepo/RnFirstPairWitnessBlocks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.143,
+      "source_sha256": "7c92c4938b3da71c618caf4c6064d2191360d766280b99ed0ee9a9ad776daaef",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnFirstPairWitness.reach_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairWitness.cross_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairWitness.reach_omega' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairWitness.cross_omega' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnFirstPairWitness",
+      "source": "LogicUnity/CrossRepo/RnFirstPairWitness.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnFirstPairWitness.olean",
+        "LogicUnity/CrossRepo/RnFirstPairWitness.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.919,
+      "source_sha256": "4634376f7085e8615f9b057183fd93e16d6c8acf19af01ec5703450448ce653e",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnFirstPairWitness.firstPair_witness_of_presents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairWitness.hasStrictSecond_of_presents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairWitness.firstPair_eq_of_presents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairWitness.unit_wrapping_calibration_unconditional' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnFirstPairIntegration",
+      "source": "LogicUnity/CrossRepo/RnFirstPairIntegration.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnFirstPairIntegration.olean",
+        "LogicUnity/CrossRepo/RnFirstPairIntegration.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.061,
+      "source_sha256": "17ff8bc3ac1ab017dace9f4bd28d867632d8a1da62fc27ed4e3d7c25954f4e5b",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnFirstPairIntegration.serial_one_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairIntegration.pairTail_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnFirstPairIntegration.limit_sibling_zero_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnFirstPairIntegrationAudit",
+      "source": "verification/i1/RnFirstPairIntegrationAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/verification/i1/RnFirstPairIntegrationAudit.olean",
+        "verification/i1/RnFirstPairIntegrationAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.269,
+      "source_sha256": "1cd41f37ea1ebb4d73681032d00790ec219deee84e07f7e3715760a4d764f4cc",
+      "source_unchanged": true,
+      "output": "First-pair integration audit: 77 declarations in LogicUnity.CrossRepo.RnFirstPairWitness\nFirst-pair integration audit: 7 declarations in LogicUnity.CrossRepo.RnFirstPairIntegration\nFirst-pair integration audit passed: 84 declarations, 74 theorems, 27 required interfaces, 13 typed examples; allowed axioms propext, Classical.choice, Quot.sound\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    }
+  ],
+  "origin": "WitnessBase/Blocks/Witness are unchanged published A-R1032 sources, proved by Claude from Gemini blueprint; this continuation adds only Integration and its gate.",
+  "published_source_commit": "46926501b0f3bb0ab4847d4fad5cd0c9be2b6711"
+}

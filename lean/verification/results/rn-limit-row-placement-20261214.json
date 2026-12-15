@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-14",
+  "status": "passed",
+  "task": "rn-limit-row-placement-20261214",
+  "verification_base": "46926501b0f3bb0ab4847d4fad5cd0c9be2b6711",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "compiler_path": "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Focused fresh implementation and gate rebuilds with unchanged cached dependencies. All listed sources were hashed before compilation and checked unchanged afterwards. Private and generated implementation definitions/theorems are covered by enforced namespace gates. This is not a full repository build.",
+  "output_isolation": "All fresh outputs are regular files under the separate boundary overlay; the helper rejects output paths or ancestors that are dependency symlinks.",
+  "gates": [
+    {
+      "path": "LogicUnity/CrossRepo/RnLimitRowAudit.lean",
+      "declarations": 150,
+      "theorems": 119,
+      "required": 71,
+      "typed": 29,
+      "eval": 0
+    }
+  ],
+  "builds": [
+    {
+      "module": "RnLimitRowMinima",
+      "source": "LogicUnity/CrossRepo/RnLimitRowMinima.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitRowMinima.olean",
+        "LogicUnity/CrossRepo/RnLimitRowMinima.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.184,
+      "source_sha256": "3bd36de7a85609d6c2687390b0ad1592f6b26eac931a6bf88633fd91e440a57e",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnLimitRowMinima.isLeast_of_crossingTailTop' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowMinima.minimumMap_tail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowMinima.isLeastAbove_of_crossingTailTop' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowMinima.minimumAbove_tail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnLimitRowCode",
+      "source": "LogicUnity/CrossRepo/RnLimitRowCode.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitRowCode.olean",
+        "LogicUnity/CrossRepo/RnLimitRowCode.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 11.319,
+      "source_sha256": "df574818464fc667978256795e7f12644a3702f3f1550fd2aaa73212326ff29b",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnLimitRowCode.siblingCode_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowCode.original_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowCode.value_eq_pivot_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowCode.rank_lt_iff_value_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowCode.source_E_succ_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnLimitRowCompatibility",
+      "source": "LogicUnity/CrossRepo/RnLimitRowCompatibility.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitRowCompatibility.olean",
+        "LogicUnity/CrossRepo/RnLimitRowCompatibility.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.042,
+      "source_sha256": "35648c0dc854d14622d9fdfd75c0160e085e76a4a2c5362f5dfdf06f9747c3cf",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnLimitRowCompatibility.rank_value_order_reversal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnLimitRowCompatibility.no_monotone_joint_calibration' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnLimitRowAudit",
+      "source": "LogicUnity/CrossRepo/RnLimitRowAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitRowAudit.olean",
+        "LogicUnity/CrossRepo/RnLimitRowAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.411,
+      "source_sha256": "eb60c5d3fff42b17076b0f7493aab7f528f8cfed2d1fe4990f9643c6af10c138",
+      "source_unchanged": true,
+      "output": "R_n limit-row audit passed: 150 declarations, 119 theorems, 71 required interfaces, 29 typed examples; allowed axioms: propext, Classical.choice, Quot.sound\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    }
+  ]
+}

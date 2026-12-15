@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-14",
+  "status": "passed",
+  "task": "deep-successor-stem-20261214",
+  "verification_base": "46926501b0f3bb0ab4847d4fad5cd0c9be2b6711",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "compiler_path": "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Focused fresh implementation and gate rebuilds with unchanged cached dependencies. All listed sources were hashed before compilation and checked unchanged afterwards. Private and generated implementation definitions/theorems are covered by enforced namespace gates. This is not a full repository build.",
+  "output_isolation": "All fresh outputs are regular files under the separate boundary overlay; the helper rejects output paths or ancestors that are dependency symlinks.",
+  "gates": [
+    {
+      "path": "LogicUnity/CrossRepo/DeepTermSuccessorStemAudit.lean",
+      "declarations": 87,
+      "theorems": 61,
+      "required": 30,
+      "typed": 1,
+      "eval": 4
+    }
+  ],
+  "builds": [
+    {
+      "module": "DeepTermSuccessorStem",
+      "source": "LogicUnity/CrossRepo/DeepTermSuccessorStem.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermSuccessorStem.olean",
+        "LogicUnity/CrossRepo/DeepTermSuccessorStem.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.69,
+      "source_sha256": "d3a9f02e97e80a0472aba2c6a402f8b4541b7c3190bd3eb5ae52c8ac52b6f61c",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.DeepTermSuccessorStem.deriv_Lv_D_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.DeepTermSuccessorStem.block' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "DeepTermSuccessorStemCompare",
+      "source": "LogicUnity/CrossRepo/DeepTermSuccessorStemCompare.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermSuccessorStemCompare.olean",
+        "LogicUnity/CrossRepo/DeepTermSuccessorStemCompare.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.304,
+      "source_sha256": "ce0026257ae57d164a02cd6d3889afae1ae771c8de04d923e59a2b1693d94d33",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.DeepTermSuccessorStemCompare.repeatCode_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.DeepTermSuccessorStemCompare.nfS_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "DeepTermSuccessorStemAudit",
+      "source": "LogicUnity/CrossRepo/DeepTermSuccessorStemAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermSuccessorStemAudit.olean",
+        "LogicUnity/CrossRepo/DeepTermSuccessorStemAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.218,
+      "source_sha256": "f39695ab565c1cbc56e6cdc4cc0c02eefa6c67098cc40a4c6defac78b7663c01",
+      "source_unchanged": true,
+      "output": "Successor-stem audit: 14 declarations in LogicUnity.CrossRepo.DeepTermSuccessorStem\nSuccessor-stem audit: 73 declarations in LogicUnity.CrossRepo.DeepTermSuccessorStemCompare\nSuccessor-stem audit passed: 87 declarations, 61 theorems, 30 required interfaces; allowed propext, Classical.choice, Quot.sound\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    }
+  ]
+}

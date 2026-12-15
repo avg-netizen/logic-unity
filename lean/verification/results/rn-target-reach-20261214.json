@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-14",
+  "status": "passed",
+  "task": "rn-target-reach-20261214",
+  "verification_base": "46926501b0f3bb0ab4847d4fad5cd0c9be2b6711",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "compiler_path": "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Focused fresh implementation and gate rebuilds with unchanged cached dependencies. All listed sources were hashed before compilation and checked unchanged afterwards. Private and generated implementation definitions/theorems are covered by enforced namespace gates. This is not a full repository build.",
+  "output_isolation": "All fresh outputs are regular files under the separate boundary overlay; the helper rejects output paths or ancestors that are dependency symlinks.",
+  "gates": [
+    {
+      "path": "verification/i1/RnTargetReachAudit.lean",
+      "declarations": 45,
+      "theorems": 38,
+      "required": 25,
+      "typed": 16,
+      "eval": 5
+    }
+  ],
+  "builds": [
+    {
+      "module": "RnTargetReachMinima",
+      "source": "LogicUnity/CrossRepo/RnTargetReachMinima.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnTargetReachMinima.olean",
+        "LogicUnity/CrossRepo/RnTargetReachMinima.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.131,
+      "source_sha256": "3a2a5e625a6ef65781821f3bd0b782aa32fc2377e7cce6a2cc501503fa01d080",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnTargetReachMinima.rowTwo_between_of_rowOne' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnTargetReachMinima.minimumMap_cov_of_targetsReachTop' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnTargetReachMinima.minimumAbove_cov_of_targetsReachTop' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnTargetReachMinima.reachSerial_minimumMap_sum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnTargetReachCodes",
+      "source": "LogicUnity/CrossRepo/RnTargetReachCodes.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnTargetReachCodes.olean",
+        "LogicUnity/CrossRepo/RnTargetReachCodes.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.43,
+      "source_sha256": "356930cf9f5f44fecc01b296a6cf637a35652c3dac210ab2e52058fee8dd83a7",
+      "source_unchanged": true,
+      "output": "'LogicUnity.CrossRepo.RnTargetReachCodes.primrec_targetReachTest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnTargetReachCodes.coded_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnTargetReachCodes.coded_minimum_attains_canonical' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnTargetReachAudit",
+      "source": "verification/i1/RnTargetReachAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/verification/i1/RnTargetReachAudit.olean",
+        "verification/i1/RnTargetReachAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.486,
+      "source_sha256": "634bb8939d55f7ef6af288320ef692d14dfd9fa2c57bde209400e297ec270036",
+      "source_unchanged": true,
+      "output": "R_n target-reach audit: 26 declarations in LogicUnity.CrossRepo.RnTargetReachMinima\nR_n target-reach audit: 19 declarations in LogicUnity.CrossRepo.RnTargetReachCodes\nR_n target-reach axiom audit passed for 45 declarations, including 25 required interfaces; allowed axioms: propext, Classical.choice, Quot.sound\nR_n target-reach theorem count: 38\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    }
+  ]
+}
