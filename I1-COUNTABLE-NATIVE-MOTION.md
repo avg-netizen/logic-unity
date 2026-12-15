@@ -1,7 +1,10 @@
 # Countable motion must eventually occur in the native diagram
 
-Status: paper proofs of the two existence theorems below, not yet
-fully formalized. The lower cutoff through 3C and the native
+Status: the first existence theorem (a countable two-head roof)
+is **Lean checked** as `CountableNativeCuts.first_countable_multiple_heads`,
+using standard axioms only. The stronger existence theorem (a
+countable nonterminal roof) is an independently reviewed **paper**
+proof, not yet kernel-checked. The lower cutoff through 3C and the native
 terminality obstruction used in the proofs are Lean checked.
 This is not a suitable G35 overlap and gives no named value of the
 least countable ordinal where motion occurs.

@@ -5,6 +5,8 @@
 
 > **Canonical native core (Dec 15, Lean):** the entire strip below C+C is exact, where C=ω^(ω²), and the first infinite-scale terminal map C→C+C is verified. The [powered-cut proof](I1-FIRST-INFINITE-WAVE-PROOF.md) does not supply a G35 moving-tail overlap. The next strip and the endpoint 3C are also exact: the checked [first shared-head phenomenon](I1-FIRST-SHARED-HEAD.md) repeats the head C at 2C and 3C and excludes all elementary maps from a source ≤3C into a cap >3C, in either mask. This is not two heads at one roof and not a G35 overlap. Signed least-chart and induced-cover WQO remain established only in the two-scale fragment.
 
+> **Countable structural transition:** `CountableNativeCuts.first_countable_multiple_heads` proves in Lean that the least native roof with two different heads is countable and strictly above 3C; every row through that roof remains terminal. The [stronger countable interior-motion argument](I1-COUNTABLE-NATIVE-MOTION.md) is on paper only. Neither result provides a G35 overlap.
+
 Current frontier only. History, superseded statements and full scopes stay in
 `I1-PROGRAMME.md` §4 and the cited notes. Read `I1-PROGRAMME.md` §1–2 first: "general
 I-1" means Carlson's programme, and Candidate A is one formalization of it.
