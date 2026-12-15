@@ -38,16 +38,19 @@ API total 31.23; F7 5.40 on the subscription.
 
 ## Queue (highest first; check `ACTIVE-LANES.md` and `git log` for overlap before starting)
 
-1. **σ = ε_{ω^ω} upper witnesses (U_n)** — only if the running Claude lane `RnSigmaOmegaOmega*`
-   (exclusions L_n, n ≥ 2) stops short; inputs: A-R1065 `iterationSup_eq_iSup_of_landmarks`,
-   F4 report §3, Wilken digest `notes/drafts/I1-WILKEN-LANDMARKS-draft.md`.
-2. **ν = lh(σ) and V(S_ω)** (F4 hand: ν = ε_{ω^ω}·(ω+1)+ω+1 = V(S_ω)); `RnKappaIndexValue`,
-   `RnSigmaOmegaBound`.
-3. **R_k = ε₀^k** (A-R1054/1063: R_k·ω^ω ≤ R_(k+1); F4 hand via Wilken Thm 3.48).
-4. **Gain 2 vs nextType (Λ₁)(0)** with a valuation stronger than evq (A-R1046, A-R1064 cap).
-5. **Moving route** — deprioritized: A-R1077 shows the block forces Laver's I3-only
+**Picked up by Astra (Codex), 2026-12-15 evening, at the user's direction.** Claude lanes
+running at handover (do not duplicate): upper witness (U₁) for σ — `RnUpperWitness*`;
+Hardy visibility to φ(ω,0) — `HardyVeblen*`; pure R₃ opening — `R3First*`.
+
+1. **ν = lh(σ) and V(S_ω)** (F4 hand: ν = ε_{ω^ω}·(ω+1)+ω+1 = V(S_ω)); `RnKappaIndexValue`,
+   `RnSigmaOmegaBound`. Note A-R1082: ε_{ω^ω} ≤ σ is proved; σ = ε_{ω^ω} awaits (U_n)
+   (Claude lane above).
+2. **R_k = ε₀^k** (A-R1054/1063: R_k·ω^ω ≤ R_(k+1); F4 hand via Wilken Thm 3.48); A-R1082's
+   level-m exclusion (`epsilon_omega_pow_le_source`) may help the lower bound.
+3. **Gain 2 vs nextType (Λ₁)(0)** with a valuation stronger than evq (A-R1046, A-R1064 cap).
+4. **Moving route** — deprioritized: A-R1077 shows the block forces Laver's I3-only
    π_n(1) ≤ π_n(2); only worth a round with an I3-type hypothesis made explicit (A-R1072
    `LimitLaverSteel`).
 
-Done, do not redo: κ-index law, application-rank blindness of the old lift, ε₀ landmark,
+Done, do not redo: ε_{ω^ω} ≤ σ and all exclusions (L_n) (A-R1082), Hardy visibility below ε₁ (A-R1081), κ-index law, application-rank blindness of the old lift, ε₀ landmark,
 σ > ε_ω, nest lemma, G35 splice no-go below ω^(ω²)+cutoff+cutoff.
