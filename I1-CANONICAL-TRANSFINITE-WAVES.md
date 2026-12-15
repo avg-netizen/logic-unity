@@ -821,5 +821,18 @@ marker levels, including visibility at a genuinely accumulating
 masked cap. In the full checked two-scale diagram this identifies
 the second-scale roofs and excludes visible third-scale roofs.
 No higher-scale native row existence is concluded from the abstract
-arithmetic; a full row chart for lower-scale material at the next
-long-wave move is still required.
+arithmetic; the full row chart has now been checked below.
+
+### Uniform scaled long-wave construction
+
+`ReflectionScaledCellChart` proves that all entries of a native
+row lie in its single right-closed lower-scale cell when the earlier
+strip has the asserted exact layout. `ReflectionScaledFence` attaches
+an arbitrary older prefix and a masked cap; no legal row crosses a
+limit-index cut in that chart. `ReflectionRelocatedScaled` assembles
+these local charts into a native elementary cap map at the next
+long-wave location and realizes every legal terminal tuple. The
+hypothesis is the exact earlier strip (and absence of unmasked
+step-one rows at the caps), rather than an assumed map or a model of
+the row predicate. The third-scale earlier-strip induction is still
+open at this checkpoint.
