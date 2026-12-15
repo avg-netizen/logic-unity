@@ -1,6 +1,8 @@
 # I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT — effective serial correspondence
 
-2026-12-14. Candidate A / original R_n finite-code correspondence.
+2026-12-14. Historical serial-only Candidate A / original R_n finite-code checkpoint.
+
+**Current status:** [the interacting/limit-row continuation](I1-RN-INTERACTING-CORRESPONDENCE-CHECKPOINT.md) at [`a3a3d78`](https://github.com/avg-netizen/logic-unity/commit/a3a3d78d6ab78b438fce7f82110524357bd0200d) adds genuine cross-block interactions, complete combined quotient ω²·2, crossing-tail minima and a proved incompatibility for the proposed limit-row assignment. Claude's A-R1032 has closed the numerical first-pair witness and both first-coordinate equalities. The contracts and earlier receipts below retain their original milestone scope.
 Completed proof milestones:
 
 - [a2f1bb4](https://github.com/avg-netizen/logic-unity/commit/a2f1bb43f107143b4f3b9ae8fbdcca0b771a64de): anchored serial minima and the sharp pure-R₂ target lower bound.
@@ -289,8 +291,9 @@ general limit-row placement, nested unit/limit interactions, cross-block
 positive resemblance requirements, and the general literal raw-BLP bridge.
 Exact signed constructor semantics are also separate from positive covering.
 
-The numerical first-pair witness, exact first-source equality, individual
-ancestor coordinates, and explicit numerical formulas for T_k remain open.
+A-R1032 subsequently closed the numerical first-pair witness and exact
+first-source equality: T₁=ε₀·(ω+1). Individual general ancestor coordinates
+and explicit numerical formulas for T_k at k≥2 remain open.
 The new comparison and quotient proofs do not depend on those formulas.
 
 Coverage of all valid original codes by the Candidate A correspondence,

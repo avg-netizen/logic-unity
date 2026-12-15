@@ -3,10 +3,26 @@
 2026-12-14. Completed assessment of the Lineages problem contracts and the
 Candidate A / R_n correspondence. Starting published Unity milestone:
 `5b3dda3`. New structural results in §7 belong to the continuation after
-that milestone. The completed numerical continuation proves lower bounds;
-it does not establish equality or existence at the proposed first pair.
+that milestone. The original numerical continuation proved lower bounds.
+A-R1032 subsequently proved equality and existence at the first pair; the
+current section below supersedes the earlier open-boundary statements.
 
-## Subsequent completed continuation (2026-12-14)
+## Current completed continuation (2026-12-14)
+
+The [interacting/limit-row checkpoint](I1-RN-INTERACTING-CORRESPONDENCE-CHECKPOINT.md) records [`a3a3d78`](https://github.com/avg-netizen/logic-unity/commit/a3a3d78d6ab78b438fce7f82110524357bd0200d), published directly after A-R1032.
+
+- The simultaneous-minimum class now includes several row-two targets linked to the greatest point in row one, with anchored finite serial closure, and a complementary common interior pivot with crossing first-row tails.
+- A genuine cross-block chain encoder for ordinary-rooted unit forests preserves complete rank comparison. Every earlier serial value lies below every new multi-unit covering root. Primitive-recursive comparison on the exact combined original-code image has **complete quotient ω²·2** and the restricted original all-row contract.
+- A limit-row sibling source/code family preserves internal comparison. Its chosen assignment reverses order against the rooted two-unit assignment, formally excluding a monotone joint calibration retaining both. Its first E doubling has no rank-equivalent member of the sibling family.
+- The successor-stem evaluator and reader strictly extend InW and admit A-R1031's rejected literal call, with exact rank comparison on InS. General literal call closure and mixed-stem parsing remain open.
+- Claude's A-R1032 proof from Gemini's blueprint closes first-pair existence and equality: (ε₀·ω, ε₀·(ω+1)). The unchanged witness is independently rebuilt; one-unit, sibling-zero and pair-tail values now have unconditional numerical formulas.
+
+The fixed limit-row and rooted encoders must not be presented as one compatible correspondence. General pattern coverage, core/coverings, WQO transport, categoricity, arithmetic/higher-row extensions and the named proof-theoretic reductions remain open. The gain-2 bound Wd<gain 2 is already proved by A-R1029; the upper-bound obstacle remains A-R1028's higher-type atom-domination/naturality law, which the new O→O block calculus does not supply.
+
+Six gates and five persistent receipts record focused fresh builds of 16 new implementation modules, three unchanged A-R1032 modules and all gates: 619 audited declarations, 269 required interfaces, 87 typed examples and 21 guarded executions, with only the standard three axioms.
+
+## Historical serial-only continuation (2026-12-14)
+
 
 The [consolidated checkpoint](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md)
 records two completed proof milestones:
@@ -29,14 +45,14 @@ II-3 obligations on that domain. It does not prove the unrestricted `ii3 2`
 statement or a general literal raw-BLP translation. Positive-cover
 semantics impose no negative requirements for absent edges.
 
-The exact numerical first-pair witness, first-source equality, general
-limit-row placement, cross-block resemblance interactions, coverage of all
-valid codes by this correspondence, intrinsic core/covering transport and the named
-proof-theoretic reductions remain open. These additions advance the
-constructor, comparison, image-completeness and calibration obligations
-of the contract below. The numbered sections retain the provenance and
-status of the earlier assessment; the current status is in this section
-and the consolidated checkpoint.
+At that serial-only checkpoint, the numerical first-pair witness and
+first-source equality were open; A-R1032 has closed both. The current
+continuation above handles selected cross-block interactions and a separate
+limit-row construction with a compatibility obstruction. Coverage of all
+valid codes, a general compatible constructor, intrinsic core/covering
+transport and the named proof-theoretic reductions remain open. The numbered
+sections retain the provenance and status of the original assessment; their
+completion contracts remain applicable.
 
 ## 1. Conclusion and scope
 
