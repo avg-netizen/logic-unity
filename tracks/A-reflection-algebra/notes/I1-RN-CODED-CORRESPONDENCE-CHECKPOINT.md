@@ -1,6 +1,9 @@
 # I1-RN-CODED-CORRESPONDENCE-CHECKPOINT — original codes, minima and numerical bounds
 
 2026-12-14. Candidate A / R_n correspondence.
+
+**Later completed continuation:** [serial composition and the sharp target bound](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md) proves pointwise minima for finite serial common-top blocks and strengthens the target lower bound and least-maximum gap to ε₀·(ω+1). The results and open-boundary statements below describe this earlier checkpoint; the actual numerical pair witness remains open.
+
 Structural milestone: [c00da7e](https://github.com/avg-netizen/logic-unity/commit/c00da7e50fc4701c8145be871160aae89106ca03).
 Numerical milestone: [c02fd26](https://github.com/avg-netizen/logic-unity/commit/c02fd26c2f8c69fe3af3293354f59448d3e7d392).
 Continues the [first-pair checkpoint](I1-RN-FIRST-PAIR-CHECKPOINT.md).

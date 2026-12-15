@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "scope": "Independent focused fresh rebuild of RnSharpTargetBound and its gate using existing dependency caches; not a full-project rebuild.",
+  "github_base": "0458d740a8a6fbaddbd71b9efc337ba8c548f72c",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audited_theorem_declarations": 20,
+  "required_interfaces": 18,
+  "typed_examples": 10,
+  "modules": [
+    {
+      "source": "LogicUnity/CrossRepo/RnSharpTargetBound.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnSharpTargetBound.olean",
+        "LogicUnity/CrossRepo/RnSharpTargetBound.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.24,
+      "source_sha256": "ba7984dede0ebfff3161a41c37c12823544d0b447f75b99038182ed8d868af1b",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnSharpTargetBound-target-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "'LogicUnity.CrossRepo.RnSharpTargetBound.no_unbounded_pureR1_chains_below_epsilon' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnSharpTargetBound.source_add_epsilon_le_minimal_target' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnSharpTargetBound.firstSource_add_epsilon_le_firstTarget' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnSharpTargetBound.second_target_ge_epsilon_mul_omega_succ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "source": "verification/i1/RnSharpTargetAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "verification/i1/RnSharpTargetAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.35,
+      "source_sha256": "f6fbbf8c5c980682cee4fe93bed740b14eb01a37e124a8d2eb6740a17603a36b",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnSharpTargetAudit-target-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "R_n sharp-target axiom audit passed for 20 theorems, including 18 required interfaces and 10 typed examples; allowed axioms: propext, Classical.choice, Quot.sound\n"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "/tmp/logic-unity-rn-continue-20261214/lean",
+    "lean_path": [
+      "/tmp/logic-unity-rn-build-20261214",
+      "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    ]
+  }
+}

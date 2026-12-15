@@ -6,6 +6,17 @@ Candidate A / R_n correspondence. Starting published Unity milestone:
 that milestone. The completed numerical continuation proves lower bounds;
 it does not establish equality or existence at the proposed first pair.
 
+## Subsequent completed continuation (2026-12-14)
+
+The [serial and sharp-target checkpoint](I1-RN-SERIAL-CORRESPONDENCE-CHECKPOINT.md)
+adds parameter-preserving reflection, a general pointwise-minimum law for finite
+serial compositions of common-top blocks, and the pure-R₂ target lower bound
+ε₀·(ω+1). The least-maximum gap is now [ε₀, ε₀·(ω+1)). The original `LeastPair`
+lower-bound supplier is discharged; existence at the proposed pair and exact
+first-source equality remain open. Sections below retain the provenance of
+the earlier assessment. These additions advance its constructor and calibration
+obligations without changing the full problem contracts.
+
 ## 1. Conclusion and scope
 
 A full effective correspondence could close the combinatorial and notation
