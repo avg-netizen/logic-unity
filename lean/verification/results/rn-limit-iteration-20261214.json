@@ -1,0 +1,172 @@
+{
+  "verification_date": "2026-12-14",
+  "base_checkpoint": "828b7d98ee547791f2028b5a4612fc19289f3201",
+  "scope": "Selective rebuild of three new implementation modules and their enforced acceptance gate. This is not a full-repository rebuild.",
+  "compiler": "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+  "compiler_version": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "helper": "/tmp/check-rn-boundary-one-20261214.py",
+  "output_overlay": "/tmp/logic-unity-rn-boundary-build-20261214",
+  "modules": [
+    {
+      "module": "RnLimitIterationSource",
+      "source": "LogicUnity/CrossRepo/RnLimitIterationSource.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitIterationSource.olean",
+        "LogicUnity/CrossRepo/RnLimitIterationSource.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.542,
+      "source_sha256": "6563684c1052d45921a697453a241831c158d60017d281d744c6a735d8df05af",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ]
+    },
+    {
+      "module": "RnLimitIterationCode",
+      "source": "LogicUnity/CrossRepo/RnLimitIterationCode.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitIterationCode.olean",
+        "LogicUnity/CrossRepo/RnLimitIterationCode.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.136,
+      "source_sha256": "1146c9f21c5decea4f388fbf51ed2d6fee935a9594783854cd5b9225c6ba9e4d",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ]
+    },
+    {
+      "module": "RnLimitIterationAlgorithm",
+      "source": "LogicUnity/CrossRepo/RnLimitIterationAlgorithm.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitIterationAlgorithm.olean",
+        "LogicUnity/CrossRepo/RnLimitIterationAlgorithm.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.567,
+      "source_sha256": "895a179d72f2645554f367d8ebfe8976b424071f0d3e2227496a83425e418f4f",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ]
+    },
+    {
+      "module": "RnLimitIterationAudit",
+      "source": "LogicUnity/CrossRepo/RnLimitIterationAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnLimitIterationAudit.olean",
+        "LogicUnity/CrossRepo/RnLimitIterationAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.137,
+      "source_sha256": "63ac3a38ddf562a32b16ada1ea36268edac1d69588bafb54a32857dc1bb7dea5",
+      "source_unchanged": true,
+      "output": "Limit-iteration audit: 40 declarations in LogicUnity.CrossRepo.RnLimitIterationSource\nLimit-iteration audit: 51 declarations in LogicUnity.CrossRepo.RnLimitIterationCode\nLimit-iteration audit: 51 declarations in LogicUnity.CrossRepo.RnLimitIterationAlgorithm\nLimit-iteration audit passed: 142 declarations, 120 theorems, 7 private declarations, 76 required interfaces, 26 typed examples, 9 guarded executions; allowed axioms propext, Classical.choice, Quot.sound\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ]
+    }
+  ],
+  "gate": {
+    "accepted": true,
+    "implementation_namespaces": {
+      "LogicUnity.CrossRepo.RnLimitIterationSource": 40,
+      "LogicUnity.CrossRepo.RnLimitIterationCode": 51,
+      "LogicUnity.CrossRepo.RnLimitIterationAlgorithm": 51
+    },
+    "audited_definitions_and_theorems": 142,
+    "theorems_including_generated": 120,
+    "private_declarations_included": 7,
+    "required_public_interfaces": 76,
+    "typed_examples": 26,
+    "guarded_executions": 9,
+    "guard_results": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "private_names_normalized": true,
+    "new_axiom_declarations_rejected": true,
+    "transitive_axiom_whitelist_enforced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "semantic_scope": {
+    "source": "Actual UnitForest.U syntax with retained initial forest; repeated 0 n has rank epsilon_n and source 1 has rank epsilon_omega. Exact E_m equation uses index 2^m-1.",
+    "target": "Original unmarked canonicalValue 2 of siblingCode n under presents (fun r => r <= 2) false rows; no numerical equality of target values with source epsilon ranks is asserted.",
+    "boundary": "The supremum sigma of all sibling values is strictly below every full-chain value C(k,n) for k >= 2. Finite sibling assignments plus explicit E continuity force the next limit value to sigma.",
+    "reader": "Exactly recognizes repeated 0 n. It rejects the next limit source itself and its own transient E outputs; no call-closure claim.",
+    "remaining": "No finite original code attaining sigma and no general finite-code nonattainment theorem are provided."
+  },
+  "memo": {
+    "path": "tracks/A-reflection-algebra/notes/I1-RN-UNIT-ITERATION-AND-LIMIT.md",
+    "sha256": "7d2fe47fa1b60340135acecc20de7d9c1508a42a49357a541b1175ffc31264bc"
+  },
+  "source_changed_during_compile": false,
+  "diagnostics": []
+}

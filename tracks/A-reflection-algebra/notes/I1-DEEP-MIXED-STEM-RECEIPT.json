@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-14",
+  "status": "PASS",
+  "scope": "DeepItems mixed successor/limit stem reader and two stated constructor/call families",
+  "lean": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "working_head_at_receipt": "b243a16bb08c3e1b9b3aefa387ebbe79c5930387",
+  "published_mathematical_predecessor": "a3a3d78d6ab78b438fce7f82110524357bd0200d",
+  "modules": [
+    {
+      "module": "DeepTermMixedStem",
+      "source": "lean/LogicUnity/CrossRepo/DeepTermMixedStem.lean",
+      "source_sha256": "4d11184f817579e65a7a4e05446f5a2d0ba8a0479635b8f8e972e75f8c5804f4",
+      "source_bytes": 12053,
+      "exit_code": 0,
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermMixedStem.olean",
+        "LogicUnity/CrossRepo/DeepTermMixedStem.lean"
+      ],
+      "seconds": 3.94,
+      "output": ""
+    },
+    {
+      "module": "DeepTermMixedStemRead",
+      "source": "lean/LogicUnity/CrossRepo/DeepTermMixedStemRead.lean",
+      "source_sha256": "07adc6d31bbffd357061ea512d80b058676b8ef94a195c50164b9cfcd6918692",
+      "source_bytes": 5414,
+      "exit_code": 0,
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermMixedStemRead.olean",
+        "LogicUnity/CrossRepo/DeepTermMixedStemRead.lean"
+      ],
+      "seconds": 3.074,
+      "output": ""
+    },
+    {
+      "module": "DeepTermMixedStemCompare",
+      "source": "lean/LogicUnity/CrossRepo/DeepTermMixedStemCompare.lean",
+      "source_sha256": "10eb3073d291e1c4dde926b24be5a3e714100547031e9a69559ff84c1cfdb674",
+      "source_bytes": 7407,
+      "exit_code": 0,
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermMixedStemCompare.olean",
+        "LogicUnity/CrossRepo/DeepTermMixedStemCompare.lean"
+      ],
+      "seconds": 4.572,
+      "output": ""
+    },
+    {
+      "module": "DeepTermMixedStemClosure",
+      "source": "lean/LogicUnity/CrossRepo/DeepTermMixedStemClosure.lean",
+      "source_sha256": "1b541061843f12a6266b4fd9428f4657e9ff9841c4f157a1ff61fbe3c16f0207",
+      "source_bytes": 7484,
+      "exit_code": 0,
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermMixedStemClosure.olean",
+        "LogicUnity/CrossRepo/DeepTermMixedStemClosure.lean"
+      ],
+      "seconds": 3.393,
+      "output": ""
+    },
+    {
+      "module": "DeepTermMixedStemWitness",
+      "source": "lean/LogicUnity/CrossRepo/DeepTermMixedStemWitness.lean",
+      "source_sha256": "cb8e9c702d699af52c982bcc83c6dd135b7c8205015e60cfb225194b6371c17e",
+      "source_bytes": 5823,
+      "exit_code": 0,
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermMixedStemWitness.olean",
+        "LogicUnity/CrossRepo/DeepTermMixedStemWitness.lean"
+      ],
+      "seconds": 3.205,
+      "output": ""
+    },
+    {
+      "module": "DeepTermMixedStemAudit",
+      "source": "lean/LogicUnity/CrossRepo/DeepTermMixedStemAudit.lean",
+      "source_sha256": "fd1202ead89e02575914a4b7810b1cd25cfc22b35bf668a3c1f998c4fe2f51a1",
+      "source_bytes": 7326,
+      "exit_code": 0,
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/DeepTermMixedStemAudit.olean",
+        "LogicUnity/CrossRepo/DeepTermMixedStemAudit.lean"
+      ],
+      "seconds": 4.109,
+      "output": "Mixed-stem audit: 95 constants in LogicUnity.CrossRepo.DeepTermMixedStem\nMixed-stem audit: 78 constants in LogicUnity.CrossRepo.DeepTermMixedStemCompare\nMixed-stem audit: 8 constants in LogicUnity.CrossRepo.DeepTermMixedStemAudit\nMixed-stem audit passed: 181 constants, 113 theorems, 54 private constants, 28 required interfaces; allowed propext, Classical.choice, Quot.sound\n"
+    }
+  ],
+  "gate": {
+    "all_namespace_constants_audited": 181,
+    "theorems_including_generated": 113,
+    "private_constants": 54,
+    "required_theorem_interfaces": 28,
+    "typed_contracts": 7,
+    "guarded_execution_groups": 11,
+    "private_name_normalization": "privateToUserName",
+    "new_axiom_declarations_allowed": false,
+    "permitted_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "namespace_counts": {
+      "LogicUnity.CrossRepo.DeepTermMixedStem": 95,
+      "LogicUnity.CrossRepo.DeepTermMixedStemCompare": 78,
+      "LogicUnity.CrossRepo.DeepTermMixedStemAudit": 8
+    }
+  },
+  "remaining_scope": [
+    "General TermCall closure is not proved.",
+    "The final bare-copy closure requires an InV owner and a positive inner stem.",
+    "Arbitrary literal source terms below L(1) are not covered.",
+    "No general gain-2 N theorem is supplied by this work."
+  ]
+}

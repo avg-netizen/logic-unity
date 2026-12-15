@@ -1,0 +1,304 @@
+{
+  "task": "Recursively rooted positive minima and compatible V/W/B assignment",
+  "date": "2026-12-14",
+  "base_commit": "828b7d98ee547791f2028b5a4612fc19289f3201",
+  "toolchain": "Lean 4.32.0-rc1, b4812ae53eea93439ad5dce5a5c26591c31cb697",
+  "scope": "Focused source rebuilds with unchanged cached dependencies; not a full repository build",
+  "audit": {
+    "implementation_namespaces": 8,
+    "definitions_and_theorems": 302,
+    "theorem_declarations": 249,
+    "private_declarations": 6,
+    "required_interfaces": 132,
+    "typed_acceptance_examples": 25,
+    "guarded_executions": 6,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "private_name_normalization": true,
+    "generated_declarations_included": true
+  },
+  "runs": [
+    {
+      "module": "RnRootedMinima",
+      "source": "LogicUnity/CrossRepo/RnRootedMinima.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnRootedMinima.olean",
+        "LogicUnity/CrossRepo/RnRootedMinima.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.054,
+      "source_sha256": "e18651c7d296f6049c06baba5a29a4f5b0f511efdd266291c5918995db8a5280",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "e18651c7d296f6049c06baba5a29a4f5b0f511efdd266291c5918995db8a5280",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnRootedCodes",
+      "source": "LogicUnity/CrossRepo/RnRootedCodes.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnRootedCodes.olean",
+        "LogicUnity/CrossRepo/RnRootedCodes.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.898,
+      "source_sha256": "e13ed1b738306cd34096481d24a4e10117bab30767357ca418e9e9b680439855",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "e13ed1b738306cd34096481d24a4e10117bab30767357ca418e9e9b680439855",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnSharedRootCode",
+      "source": "LogicUnity/CrossRepo/RnSharedRootCode.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootCode.olean",
+        "LogicUnity/CrossRepo/RnSharedRootCode.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.565,
+      "source_sha256": "29eaae47b95c43a670ba5416db489edc9b9d58fccef3a6403f553f60cd91632c",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "29eaae47b95c43a670ba5416db489edc9b9d58fccef3a6403f553f60cd91632c",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnSharedRootComparison",
+      "source": "LogicUnity/CrossRepo/RnSharedRootComparison.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootComparison.olean",
+        "LogicUnity/CrossRepo/RnSharedRootComparison.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 9.481,
+      "source_sha256": "0735c73713bcdade79437ea3423fe6400e92cf048942139e71724d8c15513dba",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "0735c73713bcdade79437ea3423fe6400e92cf048942139e71724d8c15513dba",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnSharedRootMinima",
+      "source": "LogicUnity/CrossRepo/RnSharedRootMinima.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootMinima.olean",
+        "LogicUnity/CrossRepo/RnSharedRootMinima.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 20.096,
+      "source_sha256": "71496a11e2e4fb17ff2fcb6813ddb48eda5df17d083ff5b1744f8b3ef9eeca93",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "71496a11e2e4fb17ff2fcb6813ddb48eda5df17d083ff5b1744f8b3ef9eeca93",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnSharedRootJump",
+      "source": "LogicUnity/CrossRepo/RnSharedRootJump.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootJump.olean",
+        "LogicUnity/CrossRepo/RnSharedRootJump.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.093,
+      "source_sha256": "db6957097458acd8bce3304786769c991051a8e27f42cf32246482a207ab6265",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "db6957097458acd8bce3304786769c991051a8e27f42cf32246482a207ab6265",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnSharedRootSource",
+      "source": "LogicUnity/CrossRepo/RnSharedRootSource.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootSource.olean",
+        "LogicUnity/CrossRepo/RnSharedRootSource.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.597,
+      "source_sha256": "bb2cc9c986c3b0951badf1d3e8d47f95e325cccbedc147754fc2a1377640a5ff",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "bb2cc9c986c3b0951badf1d3e8d47f95e325cccbedc147754fc2a1377640a5ff",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnSharedRootBoundary",
+      "source": "LogicUnity/CrossRepo/RnSharedRootBoundary.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootBoundary.olean",
+        "LogicUnity/CrossRepo/RnSharedRootBoundary.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.852,
+      "source_sha256": "0267b0c35fb7f41f7141fe35316540c530a5a64e46c65e438add839fe5b967c8",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "0267b0c35fb7f41f7141fe35316540c530a5a64e46c65e438add839fe5b967c8",
+      "final_source_matches_compilation": true
+    },
+    {
+      "module": "RnSharedRootAudit",
+      "source": "verification/i1/RnSharedRootAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/verification/i1/RnSharedRootAudit.olean",
+        "verification/i1/RnSharedRootAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.208,
+      "source_sha256": "4cb0df40b5bb1cc97021ec7406498fd6d819cb6a74a6d84c90b7962116c1e675",
+      "source_unchanged": true,
+      "output": "Shared-root audit: 34 declarations (0 private) in LogicUnity.CrossRepo.RnRootedMinima\nShared-root audit: 8 declarations (0 private) in LogicUnity.CrossRepo.RnRootedCodes\nShared-root audit: 20 declarations (0 private) in LogicUnity.CrossRepo.RnSharedRootCode\nShared-root audit: 69 declarations (1 private) in LogicUnity.CrossRepo.RnSharedRootComparison\nShared-root audit: 38 declarations (1 private) in LogicUnity.CrossRepo.RnSharedRootMinima\nShared-root audit: 26 declarations (0 private) in LogicUnity.CrossRepo.RnSharedRootJump\nShared-root audit: 24 declarations (0 private) in LogicUnity.CrossRepo.RnSharedRootSource\nShared-root audit: 83 declarations (4 private) in LogicUnity.CrossRepo.RnSharedRootBoundary\nShared-root audit passed: 302 declarations, 249 theorems, 6 private, 132 required; allowed propext, Classical.choice, Quot.sound\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "final_source_sha256": "4cb0df40b5bb1cc97021ec7406498fd6d819cb6a74a6d84c90b7962116c1e675",
+      "final_source_matches_compilation": true
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-14",
+  "status": "passed",
+  "verification_base": "828b7d98ee547791f2028b5a4612fc19289f3201",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "scope": "Finite Key comparator with exact original canonical-value correctness and the complete represented image order type omega^2*2+omega. No numeric-code decoder or arbitrary-code admission theorem; no full repository build.",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "gate": {
+    "declarations": 97,
+    "theorems": 77,
+    "private_declarations": 12,
+    "required_interfaces": 32,
+    "typed_examples": 20,
+    "executable_evaluations": 4,
+    "evaluation_results": [
+      "Ordering.lt",
+      "Ordering.lt",
+      "Ordering.gt",
+      "Ordering.eq"
+    ],
+    "required_names": [
+      "LogicUnity.CrossRepo.RnSharedRootEffective.keyLt",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.keyLtDecidable",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.ltB",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.leB",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.eqB",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.compare",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.keyLt_iff_value_lt",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.keyLt_or_eq_or_gt",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.keyLt_irrefl",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.keyLt_asymm",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.value_injective",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.code_injective",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.ltB_spec",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.leB_spec",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.eqB_spec",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.compare_eq_lt_iff",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.compare_eq_gt_iff",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.compare_eq_eq_iff",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.compare_lt_spec",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.compare_gt_spec",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.compare_eq_spec",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.source_lt_spec",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.endpoint_eq",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.position_lt_iff",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.value_position_lt_iff",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.position_lt_endpoint",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.position_surjective",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.rangeKey_unique",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.valueOrderIso",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.codeImage_pattern",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.image_value_range",
+      "LogicUnity.CrossRepo.RnSharedRootEffective.imageValueOrderIso"
+    ]
+  },
+  "direct_dependency_sources": [
+    {
+      "module": "RnSharedRootBoundary",
+      "source": "lean/LogicUnity/CrossRepo/RnSharedRootBoundary.lean",
+      "sha256": "0267b0c35fb7f41f7141fe35316540c530a5a64e46c65e438add839fe5b967c8",
+      "compiler_receipt": {
+        "module": "RnSharedRootBoundary",
+        "source": "LogicUnity/CrossRepo/RnSharedRootBoundary.lean",
+        "command": [
+          "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+          "-o",
+          "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootBoundary.olean",
+          "LogicUnity/CrossRepo/RnSharedRootBoundary.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 2.852,
+        "source_sha256": "0267b0c35fb7f41f7141fe35316540c530a5a64e46c65e438add839fe5b967c8",
+        "source_unchanged": true,
+        "output": "",
+        "lean_path": [
+          "/tmp/logic-unity-rn-boundary-build-20261214",
+          "/tmp/logic-unity-rn-build-20261214",
+          "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+          "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+        ]
+      }
+    },
+    {
+      "module": "RnCompositionalRange",
+      "source": "lean/LogicUnity/CrossRepo/RnCompositionalRange.lean",
+      "sha256": "1b898feba45d2575605b858a2538cb5dc45e9f5132b8b567c60325cc49366a95"
+    }
+  ],
+  "builds": [
+    {
+      "module": "RnSharedRootEffective",
+      "source": "LogicUnity/CrossRepo/RnSharedRootEffective.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootEffective.olean",
+        "LogicUnity/CrossRepo/RnSharedRootEffective.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.968,
+      "source_sha256": "ae4c183eece6850680a2ee00b7fd29bf972273bc32835629f698914152462c07",
+      "source_unchanged": true,
+      "output": "",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    },
+    {
+      "module": "RnSharedRootEffectiveAudit",
+      "source": "LogicUnity/CrossRepo/RnSharedRootEffectiveAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-boundary-build-20261214/LogicUnity/CrossRepo/RnSharedRootEffectiveAudit.olean",
+        "LogicUnity/CrossRepo/RnSharedRootEffectiveAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.113,
+      "source_sha256": "331bbcc56d3d5a2e77ccc03c737eb36a19c38ced24d063c6d4a4be82bc5114ed",
+      "source_unchanged": true,
+      "output": "Ordering.lt\nOrdering.lt\nOrdering.gt\nOrdering.eq\nShared-root effective audit: 97 declarations in LogicUnity.CrossRepo.RnSharedRootEffective\nShared-root effective audit passed: 97 declarations, 77 theorems, 12 private declarations, 32 required interfaces, 20 typed examples, 4 executable evaluations; allowed axioms propext, Classical.choice, Quot.sound\n",
+      "lean_path": [
+        "/tmp/logic-unity-rn-boundary-build-20261214",
+        "/tmp/logic-unity-rn-build-20261214",
+        "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+        "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+      ],
+      "reproduction_cwd": "/tmp/logic-unity-rn-continue-20261214/lean"
+    }
+  ],
+  "files": [
+    {
+      "path": "lean/LogicUnity/CrossRepo/RnSharedRootEffective.lean",
+      "sha256": "ae4c183eece6850680a2ee00b7fd29bf972273bc32835629f698914152462c07",
+      "git_blob_sha": "ca1fe9c8265543b4d66ae2035ca83049ea8b7de7"
+    },
+    {
+      "path": "lean/LogicUnity/CrossRepo/RnSharedRootEffectiveAudit.lean",
+      "sha256": "331bbcc56d3d5a2e77ccc03c737eb36a19c38ced24d063c6d4a4be82bc5114ed",
+      "git_blob_sha": "085fc05bbfddd61d87a257973285554266bf230a"
+    },
+    {
+      "path": "tracks/A-reflection-algebra/notes/I1-SHARED-ROOT-EFFECTIVE.md",
+      "sha256": "af00725e93ac71115adbd16bf7cb536d7b5c2bebe566dad16b4b1993e838aa2b",
+      "git_blob_sha": "b4baed1656fe05497f274a0fe67fc1f4d98add0d"
+    }
+  ]
+}
