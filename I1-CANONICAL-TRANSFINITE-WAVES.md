@@ -645,3 +645,19 @@ exhibits a genuine ordinary row strictly inside that long interval.
 every nonterminal roof, including step one. Neither the full upper
 two-scale extension nor the general I-1 programme is settled by this
 first long interval.
+
+## Executable induced covering through the first long roof
+
+`ReflectionFirstLongCover` checks the compiler from exact endpoint tests
+to a finite layout, preserving all native positive and negative rows.
+`ReflectionFirstLongCodes` computes those tests without being handed a row
+table. A normalized code represents ρ·(ω·b+n)+r, where b and r are
+normal ordinal notations, n is a natural number and r<ρ. Below the first
+long roof the ordinary relation checks same b, odd source n, next
+destination n, and zero residuals; at the first long roof it checks the
+specific θ→θ·2 pair. The admission test checks order and the upper cap.
+On admitted charts, `checkedCover_correct` proves correctness for the
+entire signed language. The checked fixtures include an accepted nested
+self-cover and a rejected flat-to-nested comparison of the same size.
+This is a comparator of two represented charts, not a least-chart
+constructor through θ·2 or a WQO proof for the larger native class.
