@@ -557,3 +557,15 @@ hypothesis. Five printed declarations checked with standard
 axioms only. The transfinite induction of the classification,
 and in particular the concrete charts for long-wave tails
 with nonempty rows, are separate.
+
+## First complete canonical induction (Lean)
+
+`ReflectionCanonicalWaveInduction.exact_first_waves` now checks the
+actual full-diagram classification through ρ·ω. Every ordinary
+finite band is exact, with no nonterminal rows; the proof uses
+unique earlier heads, greatest-boundary protection, and checked
+ordinary-wave existence. The limit cap ρ·ω has no row: any
+proposed smaller source misses a finitely reachable boundary.
+Two printed declarations use standard axioms only. This closes
+the first finite-index classification, not the later
+transfinite or two-scale inductions.

@@ -1,9 +1,10 @@
 # The first canonical row waves
 
-**Status.** Lean checks the exact first-cap criterion and the relative
-two-gap bound in `ReflectionDiagramFirstCore.lean`. The induction over
-successive ordinal roofs below is a paper proof, not a Lean assertion.
-It concerns the actual masked **full** diagram, not a separately
+**Status.** The finite-index row classification through ρ·ω is checked
+as `ReflectionCanonicalWaveInduction.exact_first_waves`, including
+exclusion at the limit cap. The signed-chart solver bridge and
+completeness below are still on paper. The classification concerns
+the actual masked **full** diagram, not a separately
 chosen subrelation of an ordinal order. It gives an explicit initial
 fragment of Carlson's realized-pattern problem, not a suitable
 overlap, an all-row two-leaf witness, or a solution of the programme.
