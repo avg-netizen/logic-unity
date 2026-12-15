@@ -80,6 +80,9 @@ theorem band_call (k m : ℕ) :
   rw [spill_one]
   exact he
 
+theorem double_literal :
+    doubleLimit = firstLimit ++ [([0,1,2,3,5,6],3)] := by decide
+
 theorem double_kind : LogicUnity.TrackA.Raw.case doubleLimit = .limit := by decide
 
 theorem double_call (m : ℕ) : rawStep doubleLimit m = some (band (2^(m+1))) := by
@@ -285,3 +288,5 @@ end LogicUnity.CrossRepo.AppDoubleCopy
 #print axioms LogicUnity.CrossRepo.AppDoubleCopy.copied_caps
 
 #print axioms LogicUnity.CrossRepo.AppDoubleCopy.chart_shift_moved
+
+#print axioms LogicUnity.CrossRepo.AppDoubleCopy.double_literal

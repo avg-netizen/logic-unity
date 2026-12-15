@@ -3,7 +3,7 @@
 Candidate A, components 4 and 12. This extends the literal first-limit
 chart test, not the definition of Carlson's programme.
 
-Append the literal row (0,1,2,3,4,5,6)/4 to the first limit. Its positive
+Append the literal row (0,1,2,3,5,6)/3 (`double_literal`) to the first limit. Its positive
 Qi calls copy the **two-row** block made from one root and its own limit
 gate. Write band(k) for k copies, and spill(k,n) for k complete blocks
 followed by n roots. The Lean equalities certify the actual evaluator:
@@ -34,5 +34,5 @@ charts can be glued while retaining true action witnesses. A
 particular obstruction to lift must be separated from mere
 last-cardinal order. The full bridge to Laver's F remains open.
 
-Lean 4.32.0-rc1 verified AppDoubleCopy.lean and ten printed
+Lean 4.32.0-rc1 verified AppDoubleCopy.lean and eleven printed
 declarations using only standard axioms.
