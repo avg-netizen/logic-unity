@@ -2,6 +2,7 @@
 
 > **A-R1085/1086 (Lean)** give ν = lh(σ) = V(S_ω) = σ·(ω+1)+ω+1 and R_k = ε₀^k for k ≥ 1. The κ-index of R_k equals ε₀^k and the encoder preserves every rooted key. See [the four-point proof](tracks/A-reflection-algebra/notes/A-R1085.md) and [the root and index proofs](tracks/A-reflection-algebra/notes/A-R1086.md).
 
+> **A-R1088 (Gemini Lean):** ε_{ω^ω} < canonicalAnswer 2 (encoder defined up to rank ε_{ω^ω}); every pure-R₃ <₃-source > coreBound (υ₁). Astra A-R1085/86: ν = σ·(ω+1)+ω+1 = V(S_ω); R_k = ε₀^k, W(k,n) = ε₀^k+T_k+n.
 > **A-R1087 (Lean):** upper witnesses — Σ₂ part done in general (`pair_of_roots`, `blockIso`); σ = ε_{ω^ω} ⇐ two row-one reach facts per n (`sigma_eq_of_steps`); next: `Roots rows ε₁`.
 > **A-R1084 (Gemini Lean):** node values are wrapper-invariant and not rank-faithful (identical codes at different ranks; constant rank with values cofinal in σ; order reversal) — the node encoder's flattening of init and limit forest.
 > **A-R1083 (Lean, II-7 opened):** pure R₃ initial reduct for every n (`lower_agreement_of_diagonal`), every <₃-source > ε₀·(ω+1); Wilken 2020: least <₃-pair υ_{ω²} <₃ υ_{ω²+2} (literature); remaining lower bound reduced to a pure-R₂ statement beyond the core.
