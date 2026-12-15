@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1069 (Fable F5, Lean):** G35 — no coherent limit splice (no seeds, no limit union) below edge = ω^(ω·3)+cutoff+cutoff; suitable rows have shared pin ≥ edge; cap colours S^e_k empty there.
+
 > **A-R1068 (Lean): total Laver F + `SameCapBlock` ⇒ every valid pattern ranked** (`general_rank_of_F_and_block`); SameCapBlock = well-ordering of the direct limit of finite depth chains under the Laver-table `depthMap`, per orbit of cap tops; branch (i) (A-R1067) is its dyadic special case.
 > **A-R1066/1067 (Lean):** Laver-F converse needs tapes of unknown rank (any ranked supplier family would prove F total); transported-cap half of Dot's route ⟺ well-founded bands of the critical-level direct limit along u_(n+1)=u_n·u_n (`capLT_wf_iff_bands`), necessary for the route (`bands_of_accessible_roots`).
 > **A-R1065 (Fable F4, Lean):** ε₀·ω^(ω²·2) ≤ B(1), ε₀·ω^(ω²·2+ω) ≤ σ; σ = ⨆ E(n+1) reduced to two landmark lemmas; hand candidate σ = ε_{ω^ω} (ε_ω ruled out by hand), R_k = ε₀^k (hand).
