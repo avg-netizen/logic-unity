@@ -45,7 +45,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppDoubleAction`: the outer and inner literal calls transport both rows and preserve a single cap through four genuine application steps. One observer for them needs stage at least 3. See `I1-APP-DOUBLE-SEMANTIC-COPY.md`.
 - [Lean] `AppMixedSuffix`: the semantic E-clause holds on any valid literal limit, given a realization and the finite lining for its raw call. Exact name gluing preserves every old word and transports every copied row; the cap and base lining are unchanged and the last word descends by two applications. See `I1-APP-MIXED-SUFFIX-SEMANTICS.md`.
 - [Lean] `AppPartialCopy`: a successful `Copied` call (the pre-completion part of M) preserves its cap and acts by genuine application, including all three partial-read branches. See `I1-APP-PARTIAL-COPY-SEMANTICS.md`.
-- [open] Semantic completion and the full M comparison, a common realization with all source linings, and bounded observation at genuinely general caps. The moving-realization sweep remains queued.
+- [Lean] `AppSemanticCompletion`: the actual descending `fullcomp` fold preserves every reused word and the cap; full M descends by one genuine application, leaving its base lining unchanged. See `I1-APP-FULL-M-SEMANTICS.md`.
+- [open] Semantic induction for repeated successor evaluation at changing inputs, realizations with all source linings, and bounded observation at general caps. The moving-realization sweep remains queued.
 
 ## Components
 
