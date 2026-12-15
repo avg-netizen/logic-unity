@@ -726,5 +726,19 @@ natural-number operations on finite macro, micro and offset
 coefficients. `ReflectionLeastSignedSupport` shows why the negative
 test is sound: if all other pins are zero or not multiples of ρ, every
 true row comes from a required pair, hence holds in every positive
-realization. The global forest scan and parsing of arbitrary signed
-input remain to be checked.
+realization. The minimum theorem for the full scan and the parser from arbitrary
+signed input remain to be checked.
+
+## Executable ordered forest allocator
+
+`ReflectionTwoScaleAllocator.pack` performs the ordered scan after
+a specified preceding pin. Its inputs distinguish free pins,
+ordinary pairs with passive interiors, and long pairs with flat
+forests inside. There is no semantic search or external row table.
+`pack_valid` checks order and every marked endpoint pair.
+`pack_signed` checks the exact entire native signed language of the
+output: only the marked pairs can supply row endpoints, because all
+other pins have finite positive offsets. The input is still an
+already structured forest, and the verified algorithm does not yet
+state global pointwise leastness or find the structure from arbitrary
+signed rows.
