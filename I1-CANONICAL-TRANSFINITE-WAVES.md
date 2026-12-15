@@ -889,3 +889,23 @@ cutoff. It neither identifies the native diagram on `[C,C·2)` nor
 gives an elementary cap map from `C` to `C·2`. In particular, the
 cofinal-tail isomorphisms alone do not prove that duplicating the whole
 cutoff preserves finite-depth first-order types.
+
+### First native rows beyond C
+
+`ReflectionLimitFirstBand.exact_first_band` classifies the actual
+diagram for `C < c ≤ C + ρ + ρ`. The only rows have roof
+`C + ρ + ρ`, head `C + ρ`, are strictly increasing, and have
+length `l+1` with `l ≥ 2`. This is a genuine ordinary restart
+from a closed but unoccupied boundary; it is not an infinite-scale
+wave. The proof uses exact nonterminal exclusion and the roof-free
+open band by strong induction on the actual cap.
+
+Separately, `ReflectionLimitSource.source_at_least_limit` excludes
+every elementary cap map into `c ≥ C` from a source below `C`, for
+either mask and without hypotheses on the diagram above `C`. A
+finite roof-scale existence sentence suffices against any concrete
+shorter source. If a scale is not cofinal at the target, the source
+must be strictly above `C`. If some scale has no visible marker
+in `[C,c)`, `fixes_limit_of_gap` fixes `C` for every such map,
+because its image cannot move left and cofinality rules out moving
+right into the gap.
