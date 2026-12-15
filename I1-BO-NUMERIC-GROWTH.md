@@ -29,3 +29,14 @@ This extracts an iterated-exponential lower bound in the compact/gain-two output
 5. The checked seven M rewrites taking compact(2) to the gain-two block preserve the actual numeric evaluator. Since compact(2) is a stable prefix of compact(2^m) for every m>0, v≤z.
 
 Lean: `QiEvaluatorFrozenSuffix.amplify`, `QiEvaluatorMarkedProjection.computes_project`, `BOQiGrowth.max_iter_compact_le_F`, `BOQiGrowth.max_iter_gain_two_le_F`. The printed declarations depend only on the standard axioms. See `BOStageMatchedRanks.pointwise_child_rank_eq` and `BOGainMultiplication.bo_rank_iff_same_as_gain_limit` for the independent ordinal equalities.
+
+
+## Earlier BO stage as the iterand
+
+Write ρ_n(x)=f(Floor.bare(n),x), with positive inputs, and put k=2^m. The stronger checked bound is
+
+    b ≥ ρ_(k−1)^[k−1](z),      F(m+7) ≥ 2^(ρ_(k−1)^[k−1](z)).
+
+The prefix just before the last row of bare(n+1) ends in a genuine successor over bare(n). Thus ρ_(n+1)(x) ≥ ρ_n^[2^x](x). Every ρ_n majorizes the base operation g, so in the frozen-base amplification one can count the first application as g and keep k−1 applications of ρ_(k−1) at every terminal input x≥m. This uses the literal successor clause and the stable-prefix theorem, not an identification of a numerical hierarchy by ordinal labels.
+
+For m≥2, k−1≥3, so ρ_(k−1) pointwise majorizes the gain-two block evaluator itself, not just g. Consequently b and F(m+7) have the corresponding lower bounds using k−1 iterations of the gain-two evaluator on z. Checked in `BOQiGrowthHierarchy` with standard axioms only. This still says nothing about a reverse inequality or unrestricted raw rank.

@@ -113,9 +113,11 @@ private theorem seat_pair (n : ℕ) :
 
 /-- The nth compact stage compares with the original stage with its
 frozen prefix intact, not with its ordinal gain in isolation. -/
-theorem bare_compact_iterates (n r : ℕ) {m z : ℕ} (fits : r+1≤2^m)
+theorem bare_compact_amplify_at (n : ℕ) {m z : ℕ} (W : ℕ → ℕ)
+    (mono : Monotone W) (wide : ∀ x, x≤W x)
+    (leaf : ∀ x>0, m≤x → ∃ y, Computes (Floor.bare (n+1)) x y ∧ W (x*2^x)≤y)
     (run : Computes (compact (n+1)) m z) :
-    ∃ y, Computes (Floor.bare (n+1+1)) m y ∧ ampIter r z≤y := by
+    ∃ y, Computes (Floor.bare (n+1+1)) m y ∧ W z≤y := by
   let P := Floor.bare (n+1)
   let D := BOErasedGain.transplanted P
   have eq : base++D=compact (n+1) := compact_eq (n+1)
@@ -123,12 +125,9 @@ theorem bare_compact_iterates (n r : ℕ) {m z : ℕ} (fits : r+1≤2^m)
   have st : Stable (base++D) := eq.symm ▸ compact_stable (n+1)
   have acc : Acc (StepR rawStep) (base++D) :=
     (ranked_iff_acc valid).mp ⟨_,eq.symm ▸ compact_rank n⟩
-  have leaf (x : ℕ) (xp : 0<x) (le : m≤x) :
-      ∃ y, Computes (Floor.bare (n+1)) x y ∧ ampIter r (x*2^x)≤y :=
-    bare_base_amplifies n r x xp (fits.trans (Nat.pow_le_pow_right (by decide) le))
   obtain ⟨y,large,lb⟩ := QiEvaluatorFrozenSuffix.amplify_at m
     (Two.bare_under (n+1)).2.1 (Two.bare_under (n+1)).2.2
-    (ampIter r) (ampIter_arg_mono r) (fun x => ampIter_count_mono x (Nat.zero_le r)) leaf acc
+    W mono wide leaf acc
       D rfl valid st (BOErasedGain.transplanted_isolated P) m z le_rfl (eq.symm ▸ run)
   have h := (Two.bare_call n).1
   have home := BOErasedGain.home_inflate (Two.bare_under (n+1)).2.1
@@ -137,15 +136,22 @@ theorem bare_compact_iterates (n r : ℕ) {m z : ℕ} (fits : r+1≤2^m)
   exact ⟨y,.trans (bare_pair_tag n) (Two.bare_call n).2
     (.trans (seat_pair n).1 (seat_pair n).2 (home.symm ▸ large)),lb⟩
 
+theorem bare_compact_iterates (n r : ℕ) {m z : ℕ} (fits : r+1≤2^m)
+    (run : Computes (compact (n+1)) m z) :
+    ∃ y, Computes (Floor.bare (n+1+1)) m y ∧ ampIter r z≤y :=
+  bare_compact_amplify_at n (ampIter r) (ampIter_arg_mono r)
+    (fun x => ampIter_count_mono x (Nat.zero_le r))
+    (fun x xp le => bare_base_amplifies n r x xp (fits.trans (Nat.pow_le_pow_right (by decide) le))) run
+
 theorem bare_compact_amplifies (n : ℕ) {m z : ℕ}
     (run : Computes (compact (n+1)) m z) :
     ∃ y, Computes (Floor.bare (n+1+1)) m y ∧ amplify z≤y :=
   bare_compact_iterates n 1 (Nat.pow_le_pow_right (by decide : 0 < (2:ℕ))
     (show 1≤m from run.positive.1)) run
 
-private theorem compact_limit_tag : Raw.case gainLimit=.limit := by decide
+theorem compact_limit_tag : Raw.case gainLimit=.limit := by decide
 
-private theorem comp_limit_iff {P Q : Pat} {m z : ℕ} (tag : Raw.case P=.limit)
+theorem comp_limit_iff {P Q : Pat} {m z : ℕ} (tag : Raw.case P=.limit)
     (call : E P m=some Q) : Computes P m z ↔ Computes Q m z := by
   constructor
   · intro run
@@ -154,7 +160,7 @@ private theorem comp_limit_iff {P Q : Pat} {m z : ℕ} (tag : Raw.case P=.limit)
     | lim _ e sub => exact (Option.some.inj (e.symm.trans call)) ▸ sub
   · exact .lim tag call
 
-private theorem paired_to_bare {k m y : ℕ} (run : Computes (paired k) m y) :
+theorem paired_to_bare {k m y : ℕ} (run : Computes (paired k) m y) :
     Computes (Floor.bare (k+1)) m y := by
   obtain ⟨v,s,_,eq⟩ := Floor.pair_info k
   exact eq ▸ (QiEvaluatorMarkedProjection.computes_project run ⟨v,paired_stable k,s⟩)
@@ -289,6 +295,7 @@ theorem max_iter_gain_two_le_F (H : Leveled) {m v : ℕ}
 #print axioms bo_iterates_compact
 #print axioms max_iter_compact_le_F
 #print axioms max_iter_gain_two_le_F
+#print axioms bare_compact_amplify_at
 #print axioms bare_compact_amplifies
 #print axioms bo_amplifies_compact
 #print axioms double_exp_compact_le_F
