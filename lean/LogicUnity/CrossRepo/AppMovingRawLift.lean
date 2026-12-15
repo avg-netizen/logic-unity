@@ -96,11 +96,12 @@ theorem lift_raw {S : State H} (R : Realized S P) {j : ℕ}
   let X : State H := ⟨T.stage,D.cap⟩
   exact ⟨X,⟨j,rfl,U.aligned ▸ rel⟩,⟨⟨D,rfl,fun i hi => (keep i hi).trans (U.low i hi)⟩⟩⟩
 
-theorem init (H : Leveled) (v : Valid P) :
-    ∃ S : State H, Nonempty (Realized S P) := by
+theorem init_exact (H : Leveled) (v : Valid P) :
+    ∃ S : State H, S.stage=0 ∧ S.localCap.top=kappa (canonicalAlgebra H) generator (1+P.length) ∧
+      Nonempty (Realized S P) := by
   let A := canonicalAlgebra H
   let θ := AppSourceSupply.chart A generator 1
-  obtain ⟨ws,rows,mono,lining,_⟩ := realize_valid A generator v (show 0<1 by decide)
+  obtain ⟨ws,rows,mono,lining,cap⟩ := realize_valid A generator v (show 0<1 by decide)
   obtain ⟨w,wl⟩ : ∃ w, ws.getLast?=some w := by
     cases eq : ws.getLast? with
     | some w => exact ⟨w,rfl⟩
@@ -110,7 +111,12 @@ theorem init (H : Leveled) (v : Valid P) :
       have := v.base_len
       omega
   let C : Capped A := ⟨θ (P.length+1),w,rows_last_crit_lt rows v mono wl⟩
-  exact ⟨⟨0,C⟩,⟨⟨⟨v,θ,mono,ws,rows,C,wl,rfl,lining⟩,rfl,fun _ _ => rfl⟩⟩⟩
+  exact ⟨⟨0,C⟩,rfl,cap,⟨⟨⟨v,θ,mono,ws,rows,C,wl,rfl,lining⟩,rfl,fun _ _ => rfl⟩⟩⟩
+
+theorem init (H : Leveled) (v : Valid P) :
+    ∃ S : State H, Nonempty (Realized S P) := by
+  obtain ⟨S,_,_,h⟩ := init_exact H v
+  exact ⟨S,h⟩
 
 theorem raw_accessibility {S : State H} (a : Acc Below S) :
     ∀ P, Realized S P → Acc (StepR rawStep) P := by
