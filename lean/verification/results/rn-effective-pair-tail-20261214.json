@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-14",
+  "scope": "Independent focused fresh rebuild of effective pair-tail modules, executable examples, and enforced namespace gate using existing dependency caches; not a full-project rebuild.",
+  "github_base": "a2f1bb43f107143b4f3b9ae8fbdcca0b771a64de",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "required_interfaces": 21,
+  "typed_examples": 8,
+  "executed_checks": 6,
+  "expected_outputs": [
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "false"
+  ],
+  "modules": [
+    {
+      "source": "LogicUnity/CrossRepo/RnEffectivePairTail.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnEffectivePairTail.olean",
+        "LogicUnity/CrossRepo/RnEffectivePairTail.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.31,
+      "source_sha256": "9fbce8a6aee75a427bf2a1fbdbaad99fe8738965a6354457e13a8c6a6889f1c7",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnEffectivePairTail-effective-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": ""
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnEffectivePairTailCompare.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnEffectivePairTailCompare.olean",
+        "LogicUnity/CrossRepo/RnEffectivePairTailCompare.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.29,
+      "source_sha256": "9ed26c10951fec105ba0db57cb03ba2456f7bef1782d0f0dfd2ead614a368693",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnEffectivePairTailCompare-effective-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": ""
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnEffectivePairTailRange.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnEffectivePairTailRange.olean",
+        "LogicUnity/CrossRepo/RnEffectivePairTailRange.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.24,
+      "source_sha256": "40f752ab8662e8f71ab7a8bb25238c72176deb032ab65a26f101fd4ec970ac1f",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnEffectivePairTailRange-effective-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": ""
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnEffectivePairTailAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnEffectivePairTailAudit.olean",
+        "LogicUnity/CrossRepo/RnEffectivePairTailAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.9,
+      "source_sha256": "44a059fb51cd9b52c2986223b0dd757917513a570efc02450f6d00039e69c4b5",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnEffectivePairTailAudit-effective-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "true\ntrue\nfalse\ntrue\ntrue\nfalse\n'LogicUnity.CrossRepo.RnEffectivePairTail.PairTailCode' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTail_source_unique' depends on axioms: [propext, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.strictSecond_of_shape' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.finiteTailMap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.finiteTailMap_after' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.finiteTailMap_strictMono' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.strictMono_add_offset_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTail_attains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTail_valueIs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTail_valueIs_pure' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTail_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailRowTest' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailRowTest_spec' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailTest' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailTest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailCodeTest' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailCodeTest_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.primrec_pairTailRowTest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.primrec_pairTailTest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.primrec_pairTailCodeTest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.computable_pairTailCodeTest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailLE' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailLE_tail_spec' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.primrec_pairTailLE' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.computable_pairTailLE' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailLE_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailEQ' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailEQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.primrec_pairTailEQ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailLT' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailLT_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.primrec_pairTailLT' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.encodePairTail' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.size_encodePairTail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.rel_encodePairTail_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.rel_encodePairTail_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pattern_encodePairTail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.shape_encodePairTail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailCode_encodePairTail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.canonical_encodePairTail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTail_value_range' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailRangeIso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.natOmegaIso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTailValueOrderIso' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.pairTail_comparison_contract' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.candidatePairTail' does not depend on any axioms\n'LogicUnity.CrossRepo.RnEffectivePairTail.candidatePairTail_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.candidatePairTail_rank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.encodeCandidatePairTail' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnEffectivePairTail.candidatePairTail_calibration' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.candidatePairTail_compare' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.canonical_pairTail_normalize' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.canonical_encodePairTail_succ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEffectivePairTail.candidatePairTail_test' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "source": "verification/i1/RnEffectiveComparisonAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "verification/i1/RnEffectiveComparisonAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.31,
+      "source_sha256": "9fd45ce11f2e9f625f0b08161d36bb18b6c159478095fb85a7685d2adb5fa0eb",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnEffectiveComparisonAudit-effective-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "R_n effective-comparison audit: 126 declarations in LogicUnity.CrossRepo.RnEffectivePairTail\nR_n effective-comparison axiom audit passed for 126 declarations, including 21 required interfaces; allowed axioms: propext, Classical.choice, Quot.sound\n"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "/tmp/logic-unity-rn-continue-20261214/lean",
+    "lean_path": [
+      "/tmp/logic-unity-rn-build-20261214",
+      "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    ]
+  },
+  "audited_declarations": 126
+}

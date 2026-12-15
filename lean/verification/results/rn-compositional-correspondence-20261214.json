@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-14",
+  "scope": "Independent focused fresh rebuild of six compositional modules and the enforced namespace gate using existing dependency caches; not a full-project rebuild.",
+  "github_base": "a2f1bb43f107143b4f3b9ae8fbdcca0b771a64de",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "required_interfaces": 99,
+  "typed_examples": 20,
+  "executed_checks": 6,
+  "expected_outputs": [
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true"
+  ],
+  "all_sources_frozen": true,
+  "modules": [
+    {
+      "source": "LogicUnity/CrossRepo/RnCompositionalSource.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnCompositionalSource.olean",
+        "LogicUnity/CrossRepo/RnCompositionalSource.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.82,
+      "source_sha256": "72635f5293e7cc09c429c681e31d73c558104ad246d9e4d10bf94d30461a8a23",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnCompositionalSource-compositional-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "'LogicUnity.CrossRepo.RnCompositionalSource.source_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalSource.noEmptyUnit_source' depends on axioms: [propext]\n'LogicUnity.CrossRepo.RnCompositionalSource.cmp_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalSource.cmp_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalSource.cmp_gt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnCompositionalCode.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnCompositionalCode.olean",
+        "LogicUnity/CrossRepo/RnCompositionalCode.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.84,
+      "source_sha256": "ed53bcd0b1b883878caa5606527ffd0b4abb9844c4a5531cb40446c1d4e5ee26",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnCompositionalCode-compositional-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "'LogicUnity.CrossRepo.RnCompositionalCode.serialCode_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalCode.serialCode_coverable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalCode.value_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnCompositionalComparison.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnCompositionalComparison.olean",
+        "LogicUnity/CrossRepo/RnCompositionalComparison.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 7.46,
+      "source_sha256": "d8c8f0772118fb0da07027cb59af5c9322a33c489bd107cf8d5e7732e75f70a4",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnCompositionalComparison-compositional-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "'LogicUnity.CrossRepo.RnCompositionalComparison.value_attained' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalComparison.value_count_strict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalComparison.value_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalComparison.cmp_value_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalComparison.rank_value_lt_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalComparison.value_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalComparison.value_tail_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalComparison.value_one_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnCompositionalRange.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnCompositionalRange.olean",
+        "LogicUnity/CrossRepo/RnCompositionalRange.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.04,
+      "source_sha256": "1b898feba45d2575605b858a2538cb5dc45e9f5132b8b567c60325cc49366a95",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnCompositionalRange-compositional-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "'LogicUnity.CrossRepo.RnCompositionalRange.position_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalRange.serialValueOrderIso' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalRange.serialImage_value_range' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalRange.serialImageValueOrderIso' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnCompositionalAlgorithm.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnCompositionalAlgorithm.olean",
+        "LogicUnity/CrossRepo/RnCompositionalAlgorithm.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.03,
+      "source_sha256": "f584b5afcb67eba0edb76e97989d8427a99e2135b31f2299b998b25ceceae1ba",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnCompositionalAlgorithm-compositional-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "'LogicUnity.CrossRepo.RnCompositionalAlgorithm.primrec_serialCode' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalAlgorithm.admit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalAlgorithm.primrec_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalAlgorithm.test_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalAlgorithm.serial_comparison_contract' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalAlgorithm.serial_original_contract' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "source": "LogicUnity/CrossRepo/RnCompositionalMinima.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "-o",
+        "/tmp/logic-unity-rn-build-20261214/LogicUnity/CrossRepo/RnCompositionalMinima.olean",
+        "LogicUnity/CrossRepo/RnCompositionalMinima.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.23,
+      "source_sha256": "46e2dad749b2f6ac0df38d65434cefde3d8e539f979c883dd3a06074979f09ac",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnCompositionalMinima-compositional-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "'LogicUnity.CrossRepo.RnCompositionalMinima.original_covers_iff_serial_cov' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalMinima.serialCode_minimum_transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalMinima.serialCode_minimum_isLeast' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalMinima.serialCode_minimum_attains_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnCompositionalMinima.unitStack_minimum_succ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "source": "verification/i1/RnCompositionalAudit.lean",
+      "command": [
+        "/tmp/logic-unity-rn-toolchain-20261214/bin/lean",
+        "verification/i1/RnCompositionalAudit.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.12,
+      "source_sha256": "512b46f786bd0339c4e2dccc3694343fed588009d729955719c1cb9352a0923d",
+      "source_unchanged": true,
+      "log": "/tmp/logic-unity-rn-build-20261214/RnCompositionalAudit-compositional-verified.log",
+      "warnings": [],
+      "errors": [],
+      "output": "true\ntrue\nfalse\ntrue\nfalse\ntrue\nR_n compositional-correspondence audit: 35 declarations in LogicUnity.CrossRepo.RnCompositionalSource\nR_n compositional-correspondence audit: 19 declarations in LogicUnity.CrossRepo.RnCompositionalCode\nR_n compositional-correspondence audit: 74 declarations in LogicUnity.CrossRepo.RnCompositionalComparison\nR_n compositional-correspondence audit: 29 declarations in LogicUnity.CrossRepo.RnCompositionalRange\nR_n compositional-correspondence audit: 28 declarations in LogicUnity.CrossRepo.RnCompositionalAlgorithm\nR_n compositional-correspondence audit: 81 declarations in LogicUnity.CrossRepo.RnCompositionalMinima\nR_n compositional-correspondence axiom audit passed for 266 declarations, including 99 required interfaces; allowed axioms: propext, Classical.choice, Quot.sound\nR_n compositional-correspondence theorem count: 213\n"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "/tmp/logic-unity-rn-continue-20261214/lean",
+    "lean_path": [
+      "/tmp/logic-unity-rn-build-20261214",
+      "/srv/vault/projects/inverse/logic-lineages/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/logic-lineages-papers/04-pure-r1-calculator/lean/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/srv/vault/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean"
+    ]
+  },
+  "audited_declarations": 266,
+  "audited_theorem_declarations": 213
+}
