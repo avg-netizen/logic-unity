@@ -871,3 +871,21 @@ no native row at C. Unique heads through C force every nonterminal
 roof strictly above C+θ+θ. The first infinite-scale wave remains
 open. The fully checked signed solver and WQO in this note still
 concern the two-scale initial fragment.
+
+### Cofinal self-translation at the first limit
+
+Let `C = ρ^ω = ω^(ω²)` and `d_h = B_h · ω`, for finite `h`.
+The cuts `d_h` are cofinal in `C`. In Lean,
+`ReflectionLimitTailShift.tailIso h` proves that `x ↦ d_h + x` is an
+order and signed-row isomorphism from `[0,C)` onto `[d_h,C)`.
+For scales at most `h`, `d_h` is on a limit-index grid, so translation
+preserves and reflects the literal endpoint pairs. Any higher-scale
+endpoint absorbs `d_h` on the left. No native row crosses the cut
+(`no_cross_cut` and the native classification). The prefix below each
+such cut can therefore be separated without dropping a signed fact.
+
+This is an exact decomposition and isomorphism **inside** the open
+cutoff. It neither identifies the native diagram on `[C,C·2)` nor
+gives an elementary cap map from `C` to `C·2`. In particular, the
+cofinal-tail isomorphisms alone do not prove that duplicating the whole
+cutoff preserves finite-depth first-order types.
