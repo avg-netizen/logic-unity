@@ -36,8 +36,9 @@ long interval and strictly excluding nonterminal roofs through
 ω^(ω·3)+θ·2, θ=ω^(ω+ω). See
 [`I1-CANONICAL-TRANSFINITE-WAVES.md`](I1-CANONICAL-TRANSFINITE-WAVES.md).
 The complete executable signed-chart solver gives pointwise least
-realizations, or exact rejection, in this two-scale fragment. This is
-not the general core, global WQO or large-cardinal calibration.
+realizations, or exact rejection, in this two-scale fragment. Its actual
+finite age is well-quasi-ordered under exact induced covers. These are
+local results, not the general core, global WQO or large-cardinal calibration.
 
 ## 3. The ladder of regimes
 

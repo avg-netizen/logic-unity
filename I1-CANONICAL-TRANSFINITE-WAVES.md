@@ -4,8 +4,7 @@
 checked in Lean, as is the strict bound ω^(ω·3)+θ·2 on nonterminal
 roofs, where θ=ω^(ω+ω). See `ReflectionTwoScaleExact.exact_two_scale`
 and `nonterminal_above_two_scale`. The signed two-scale pointwise least-chart algorithm is now checked.
-The native WQO interpretation is still on paper. The exact executable induced-cover comparator is checked on
-normalized charts through θ·2.
+The native WQO and exact executable induced-cover comparison of least charts are also checked in the full two-scale region.
 
 This begins with the [finite first waves](tracks/A-reflection-algebra/notes/I1-CANONICAL-FINITE-WAVES.md)
 from the cutoff ρ·ω to ρ·ρ, where ρ = ω^ω. It concerns the actual
@@ -770,7 +769,7 @@ fixture places a genuine fifth pin at the long roof.
 
 `ReflectionTwoScaleNativeAge` also checks that actual native
 endpoint pairs have the laminar geometry, with at most two levels of
-strict nesting. This is not a WQO result by itself.
+strict nesting. The native WQO is checked in the subsequent section.
 
 ## Complete signed least-chart solver
 
@@ -787,3 +786,23 @@ returns a valid pointwise least chart or certifies no chart exists
 in scope. Crossing positives and contradictory signs are checked
 negative controls. This does not assert a least chart or
 impossibility beyond the classified cut.
+
+## Actual induced-cover WQO and executable comparison
+
+`ReflectionForestEmbedding` preserves and reflects interval endpoints
+under concatenation, omission of whole blocks, and enclosing brackets.
+`ReflectionForestWQO` lifts the existing two-level Higman relation
+through these exact footprint embeddings. Every finite native chart
+can be normalized using its signed increasing triples; those triples
+determine every row in the checked fragment. Transporting the
+embeddings back along this signed equivalence proves
+`ReflectionNativeTwoScaleWQO.native_wqo` for the actual finite native
+diagrams through ω^(ω·3), not just symbolic forests.
+
+`ReflectionTwoScaleCompare.compare_signed` computes exact induced
+covering between the least charts returned by the signed solver. If
+the input consists of complete triple tables, this decides the
+corresponding original diagrams' exact covering. Partial inputs are
+compared by their specified least charts, not by an existential
+choice among other realizations. No covering WQO beyond the
+two-scale cutoff is claimed.
