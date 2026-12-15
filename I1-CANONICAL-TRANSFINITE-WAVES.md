@@ -754,3 +754,22 @@ long. List induction composes these comparisons in the original pin
 order. This is the structured theorem after a specified preceding
 pin, with long blocks chosen only when genuinely forced. The
 zero-start wrapper and parser from arbitrary signed rows are separate.
+
+## Checked signed-input parser interface
+
+`ReflectionTwoScaleInitial` permits the first free pin to be placed
+at zero. `ReflectionTwoScaleTransfer` turns the matching endpoint
+footprint of any other ordered realization into an alternative
+placement, so the structured minimum theorem applies. The executable
+interval parser in `ReflectionSignedForestSolver` takes signed rows
+on finitely enumerated pins, computes a forest, and independently
+checks that its endpoint pairs equal those required and every
+requested sign holds. If it returns a chart, that chart satisfies
+all signs and is pointwise least among actual two-scale realizations.
+A returned negative result is not yet certified as impossibility:
+parser completeness remains a separate theorem. The checked nested
+fixture places a genuine fifth pin at the long roof.
+
+`ReflectionTwoScaleNativeAge` also checks that actual native
+endpoint pairs have the laminar geometry, with at most two levels of
+strict nesting. This is not a WQO result by itself.
