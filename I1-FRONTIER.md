@@ -42,7 +42,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppDoubleCopy`: exact ω² for a literal double copy gate; actual occurrence shifts translate by ω·k, and two local chart changes compare all nested calls while retaining the relevant pins. Order-only, not a realization or an equal-cardinal application rule. See `I1-APP-DOUBLE-COPY.md`.
 - [Lean] `AppRootAction`: explicit words retain old pins and pay for new spacing; genuine root actions require at least 2^m−1 critical points between adjacent tops. Already p₁ forbids a unit final gap. See `I1-APP-ROOT-ACTION-SHELLS.md`.
 - [Lean] `AppRibbonCopy`: the actual first positive E-call has equal semantic cap and two genuine application steps. A generator can supply each finite input separately in an algebra with composition; a fixed-cap observer suffices for guarded descent but is not constructed. See `I1-APP-FIRST-SEMANTIC-COPY.md`.
-- [open] Transport the non-root row at the double gate and obtain bounded observation at genuinely general caps. The moving-realization sweep remains queued.
+- [Lean] `AppDoubleAction`: the outer and inner literal calls transport both rows and preserve a single cap through four genuine application steps. One observer for them needs stage at least 3. See `I1-APP-DOUBLE-SEMANTIC-COPY.md`.
+- [open] Generalize semantic seam transport to mixed-width supported rows and obtain bounded observation at genuinely general caps. The moving-realization sweep remains queued.
 
 ## Components
 
