@@ -52,6 +52,22 @@ new record bound for F(4).
 `fuelKey_lt` gives a separate explicit integer descent:
 `2^(cap+1) − value_at_cap(last_word)`. A cap drop remains strict even
 if the table value starts over; at a fixed cap the table value rises.
-This is a bound on a chain of checked semantic edges, not yet a pushed
-fuel bound for the implementation. All five printed declarations were
+The next theorem threads this integer measure through the implementation. All five printed declarations were
 checked with Lean 4.32.0-rc1 and standard axioms only.
+
+## A single-value stack budget for the implementation
+
+**[Lean]** `AppDyadicFuel.uniform_fuel_of_F`: assuming total F, for
+a valid tape with `n` rows and input `m>0`, every fuel at least
+`2^(F(m+n)+1)` produces the same numeric result. This is stack fuel,
+not a running-time or memory bound. A successor clause still performs
+`2^m` calls at varying inputs, but every one uses the same decremented
+stack budget. The generic `successor_trace` now permits each chunk to
+return an actual fuel-bounded evaluator result as well as linedness.
+
+The formal budget uses one entry of F. Proving it from just that one
+entry being defined, instead of the global total-F hypothesis that
+constructs the canonical action, remains open here.
+
+Rechecked the five bridge modules in dependency order with Lean
+4.32.0-rc1: 39 axiom prints, all standard, no warnings or errors.

@@ -255,15 +255,16 @@ theorem realize_successor_copies {P : Pat} {θ : ℕ → α} {w : List E.A}
 
 /-- Chain literal successor blocks with the *previous output* as the
 next positive input; a bound on only one input does not suffice. -/
-theorem iterate_lined {P : Pat} {N m : ℕ} {c a : α} {e : ℕ → α}
+theorem iterate_rel_lined {Run : ℕ → ℕ → Prop}
+    (positive : ∀ {i j}, Run i j → 0<j) {N m : ℕ} {c a : α} {e : ℕ → α}
     (initial : LinedC E c m a (e 0))
     (run : ∀ i < N, ∀ x, LinedC E c x a (e i) → 0 < x →
-      ∃ y, Computes P x y ∧ LinedC E c y a (e (i+1)))
+      ∃ y, Run x y ∧ LinedC E c y a (e (i+1)))
     (hm : 0<m) :
-    ∃ g : ℕ → ℕ, g 0=m ∧ (∀ i<N, Computes P (g i) (g (i+1))) ∧
+    ∃ g : ℕ → ℕ, g 0=m ∧ (∀ i<N, Run (g i) (g (i+1))) ∧
       LinedC E c (g N) a (e N) := by
   have go : ∀ k≤N, ∃ g : ℕ → ℕ, g 0=m ∧
-      (∀ i<k, Computes P (g i) (g (i+1))) ∧
+      (∀ i<k, Run (g i) (g (i+1))) ∧
       LinedC E c (g k) a (e k) ∧ 0 < g k := by
     intro k
     induction k with
@@ -283,9 +284,66 @@ theorem iterate_lined {P : Pat} {N m : ℕ} {c a : α} {e : ℕ → α}
         · rw [untouched i (by omega),untouched (i+1) (by omega)]
           exact gStep i (by omega)
       · simpa only [updated] using lo
-      · simpa only [updated] using co.positive.2
+      · simpa only [updated] using positive co
   obtain ⟨g,g0,gs,gl,_⟩ := go N le_rfl
   exact ⟨g,g0,gs,gl⟩
+
+/-- Chain literal successor blocks with the *previous output* as the
+next positive input; a bound on only one input does not suffice. -/
+theorem iterate_lined {P : Pat} {N m : ℕ} {c a : α} {e : ℕ → α}
+    (initial : LinedC E c m a (e 0))
+    (run : ∀ i < N, ∀ x, LinedC E c x a (e i) → 0 < x →
+      ∃ y, Computes P x y ∧ LinedC E c y a (e (i+1)))
+    (hm : 0<m) :
+    ∃ g : ℕ → ℕ, g 0=m ∧ (∀ i<N, Computes P (g i) (g (i+1))) ∧
+      LinedC E c (g N) a (e N) :=
+  iterate_rel_lined (fun hc => hc.positive.2) initial run hm
+
+/-- The full numeric successor recursion follows from the semantic
+induction hypothesis. Earlier chunks have smaller caps, and the last
+chunk has exactly the twice-applied word of the unfolded tape. -/
+theorem successor_trace {P : Pat} {Run : ℕ → ℕ → Prop}
+    (positive : ∀ {i j}, Run i j → 0<j) {θ : ℕ → α} {ws : List E.A} {m : ℕ}
+    (v : Valid P) (tag : Raw.case P = .successor) (R : Rows E θ P ws)
+    (mono : StrictMono θ) (parent : Capped E)
+    (pcap : parent.top = θ (P.length+1)) (pl : ws.getLast? = some parent.word)
+    (pos : 0<m) (lining : LinedC E (θ 0) m (θ 1) (θ 2))
+    (ih : ∀ (child : Capped E), Relation.TransGen Capped.Below child parent →
+      ∀ (ψ : ℕ → α) (wo : List E.A), StrictMono ψ →
+      Rows E ψ P.dropLast wo → wo.getLast? = some child.word →
+      child.top = ψ (P.dropLast.length+1) →
+      ∀ n, 0<n → LinedC E (ψ 0) n (ψ 1) (ψ 2) →
+      ∃ u, Run n u ∧ LinedC E (ψ 0) u (ψ 1) child.top) :
+    ∃ g : ℕ → ℕ, g 0=m ∧ (∀ i<2^m, Run (g i) (g (i+1))) ∧
+      LinedC E (θ 0) (g (2^m)) (θ 1) parent.top := by
+  obtain ⟨B,ψ,wo,mid,Q,split,b,vB,vQ,mp,RQ,lastQ,capQ,down,up,keep,top⟩ :=
+    realize_successor_copies v tag R mono parent pcap pl pos lining
+  let e := fun j : ℕ => ψ (2+B.length*j)
+  have low0 := keep 0 (by decide)
+  have low1 := keep 1 (by decide)
+  have low2 := keep 2 (by decide)
+  have first : e 0=θ 2 := by simpa [e] using low2
+  have endcap : e (2^m)=parent.top := by
+    rw [←top,capQ]
+    simp [e,head,copies_len,Nat.add_comm]
+    congr 1
+    omega
+  have go : ∀ i < 2^m, ∀ n, LinedC E (θ 0) n (θ 1) (e i) → 0<n →
+      ∃ u, Run n u ∧ LinedC E (θ 0) u (θ 1) (e (i+1)) := by
+    intro i hi n ln hn
+    obtain ⟨χ,w,child,mc,RC,lastC,capC,c0,c1,c2,lastE,rel⟩ :=
+      capped_chunk vB b hi vQ RQ mp capQ lastQ
+    have baseRel : Relation.TransGen Capped.Below Q parent := (Relation.TransGen.single down).tail up
+    have rel' : Relation.TransGen Capped.Below child parent := by
+      rcases rel with lt|eq
+      · exact (Relation.TransGen.single lt).trans baseRel
+      · rwa [eq]
+    obtain ⟨u,co,lc⟩ := ih child rel' χ w mc (split.symm ▸ RC) lastC
+      (by simpa only [split] using capC) n hn
+      (by simpa only [c0,c1,c2,low0,low1] using ln)
+    exact ⟨u,co,by simpa only [c0,c1,low0,low1,lastE] using lc⟩
+  obtain ⟨g,g0,gs,gl⟩ := iterate_rel_lined positive (N:=2^m) (first.symm ▸ lining) go pos
+  exact ⟨g,g0,gs,endcap ▸ gl⟩
 
 /-- The full numeric successor recursion follows from the semantic
 induction hypothesis. Earlier chunks have smaller caps, and the last
@@ -302,34 +360,9 @@ theorem successor_computes {P : Pat} {θ : ℕ → α} {ws : List E.A} {m : ℕ}
       ∀ n, 0<n → LinedC E (ψ 0) n (ψ 1) (ψ 2) →
       ∃ u, Computes P.dropLast n u ∧ LinedC E (ψ 0) u (ψ 1) child.top) :
     ∃ u, Computes P m u ∧ LinedC E (θ 0) u (θ 1) parent.top := by
-  obtain ⟨B,ψ,wo,mid,Q,split,b,vB,vQ,mp,RQ,lastQ,capQ,down,up,keep,top⟩ :=
-    realize_successor_copies v tag R mono parent pcap pl pos lining
-  let e := fun j : ℕ => ψ (2+B.length*j)
-  have low0 := keep 0 (by decide)
-  have low1 := keep 1 (by decide)
-  have low2 := keep 2 (by decide)
-  have first : e 0=θ 2 := by simpa [e] using low2
-  have endcap : e (2^m)=parent.top := by
-    rw [←top,capQ]
-    simp [e,head,copies_len,Nat.add_comm]
-    congr 1
-    omega
-  have go : ∀ i < 2^m, ∀ n, LinedC E (θ 0) n (θ 1) (e i) → 0<n →
-      ∃ u, Computes P.dropLast n u ∧ LinedC E (θ 0) u (θ 1) (e (i+1)) := by
-    intro i hi n ln hn
-    obtain ⟨χ,w,child,mc,RC,lastC,capC,c0,c1,c2,lastE,rel⟩ :=
-      capped_chunk vB b hi vQ RQ mp capQ lastQ
-    have baseRel : Relation.TransGen Capped.Below Q parent := (Relation.TransGen.single down).tail up
-    have rel' : Relation.TransGen Capped.Below child parent := by
-      rcases rel with lt|eq
-      · exact (Relation.TransGen.single lt).trans baseRel
-      · rwa [eq]
-    obtain ⟨u,co,lc⟩ := ih child rel' χ w mc (split.symm ▸ RC) lastC
-      (by simpa only [split] using capC) n hn
-      (by simpa only [c0,c1,c2,low0,low1] using ln)
-    exact ⟨u,co,by simpa only [c0,c1,low0,low1,lastE] using lc⟩
-  obtain ⟨g,g0,gs,gl⟩ := iterate_lined (N:=2^m) (first.symm ▸ lining) go pos
-  exact ⟨g (2^m),.succ tag g g0 gs rfl,endcap ▸ gl⟩
+  obtain ⟨g,g0,gs,gl⟩ :=
+    successor_trace (fun hc => hc.positive.2) v tag R mono parent pcap pl pos lining ih
+  exact ⟨g (2^m),.succ tag g g0 gs rfl,gl⟩
 
 end LogicUnity.CrossRepo.AppSuccessorChunks
 
@@ -343,3 +376,6 @@ end LogicUnity.CrossRepo.AppSuccessorChunks
 
 #print axioms LogicUnity.CrossRepo.AppSuccessorChunks.iterate_lined
 #print axioms LogicUnity.CrossRepo.AppSuccessorChunks.successor_computes
+
+#print axioms LogicUnity.CrossRepo.AppSuccessorChunks.iterate_rel_lined
+#print axioms LogicUnity.CrossRepo.AppSuccessorChunks.successor_trace
