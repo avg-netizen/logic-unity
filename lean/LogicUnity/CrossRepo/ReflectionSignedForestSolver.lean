@@ -15,30 +15,36 @@ def firstEnd (ps : RawPairs) (i hi : ℕ) : Option ℕ :=
 def hasChild (ps : RawPairs) (i j : ℕ) : Bool :=
   ps.any (fun p => decide (i < p.1 ∧ p.1 < p.2 ∧ p.2 < j))
 
-def parseFlat (ps : RawPairs) (hi : ℕ) : ℕ → ℕ → List Flat
-  | 0,_ => []
-  | fuel+1,i =>
+def following (ps : RawPairs) (j : ℕ) : RawPairs :=
+  ps.filter (fun p => decide (j<p.1))
+
+def interior (ps : RawPairs) (i j : ℕ) : RawPairs :=
+  ps.filter (fun p => decide (i<p.1 ∧ p.2<j))
+
+def parseFlat (hi : ℕ) : ℕ → RawPairs → ℕ → List Flat
+  | 0,_,_ => []
+  | fuel+1,ps,i =>
     if i < hi then
       match firstEnd ps i hi with
-      | none => .free :: parseFlat ps hi fuel (i+1)
-      | some j => .pair (j-i-2) :: parseFlat ps hi fuel (j+1)
+      | none => .free :: parseFlat hi fuel ps (i+1)
+      | some j => .pair (j-i-2) :: parseFlat hi fuel (following ps j) (j+1)
     else []
 
-def parseBlocks (ps : RawPairs) (hi : ℕ) : ℕ → ℕ → List Block
-  | 0,_ => []
-  | fuel+1,i =>
+def parseBlocks (hi : ℕ) : ℕ → RawPairs → ℕ → List Block
+  | 0,_,_ => []
+  | fuel+1,ps,i =>
     if i < hi then
       match firstEnd ps i hi with
-      | none => .flat .free :: parseBlocks ps hi fuel (i+1)
+      | none => .flat .free :: parseBlocks hi fuel ps (i+1)
       | some j =>
         let b := if hasChild ps i j then
-          Block.long (parseFlat ps j (j-i-1) (i+1))
+          Block.long (parseFlat j (j-i-1) (interior ps i j) (i+1))
           else Block.flat (.pair (j-i-2))
-        b :: parseBlocks ps hi fuel (j+1)
+        b :: parseBlocks hi fuel (following ps j) (j+1)
     else []
 
 def parse {n : ℕ} (ls : List (Literal n)) : List Block :=
-  parseBlocks ((positives ls).map (fun p => (p.1.val,p.2.val))) n n 0
+  parseBlocks n n ((positives ls).map (fun p => (p.1.val,p.2.val))) 0
 
 structure Solution (n : ℕ) where
   plan : List Block
@@ -113,6 +119,16 @@ def nestedInput : List (Literal 5) :=
 theorem nested_output :
     (solve nestedInput).map (fun s => (start s.plan).pts) =
       some [⟨1,0,0⟩,⟨1,1,0⟩,⟨1,1,1⟩,⟨1,2,0⟩,⟨2,0,0⟩] := by decide
+
+def crossingInput : List (Literal 5) :=
+  [⟨[0,1,3],2,true⟩,⟨[1,2,4],2,true⟩]
+
+theorem crossing_rejected : solve crossingInput=none := by decide
+
+def conflictInput : List (Literal 3) :=
+  [⟨[0,1,2],2,true⟩,⟨[0,1,2],2,false⟩]
+
+theorem conflict_rejected : solve conflictInput=none := by decide
 
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.SignedForestSolver
 

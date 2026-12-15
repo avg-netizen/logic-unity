@@ -3,9 +3,8 @@
 **Status.** The full canonical classification through ω^(ω·3) is
 checked in Lean, as is the strict bound ω^(ω·3)+θ·2 on nonterminal
 roofs, where θ=ω^(ω+ω). See `ReflectionTwoScaleExact.exact_two_scale`
-and `nonterminal_above_two_scale`. The signed two-scale pointwise
-least-chart algorithm and native WQO interpretation are still on
-paper. The exact executable induced-cover comparator is checked on
+and `nonterminal_above_two_scale`. The signed two-scale pointwise least-chart algorithm is now checked.
+The native WQO interpretation is still on paper. The exact executable induced-cover comparator is checked on
 normalized charts through θ·2.
 
 This begins with the [finite first waves](tracks/A-reflection-algebra/notes/I1-CANONICAL-FINITE-WAVES.md)
@@ -766,10 +765,25 @@ on finitely enumerated pins, computes a forest, and independently
 checks that its endpoint pairs equal those required and every
 requested sign holds. If it returns a chart, that chart satisfies
 all signs and is pointwise least among actual two-scale realizations.
-A returned negative result is not yet certified as impossibility:
-parser completeness remains a separate theorem. The checked nested
+The rejection theorem is checked in the subsequent section. The checked nested
 fixture places a genuine fifth pin at the long roof.
 
 `ReflectionTwoScaleNativeAge` also checks that actual native
 endpoint pairs have the laminar geometry, with at most two levels of
 strict nesting. This is not a WQO result by itself.
+
+## Complete signed least-chart solver
+
+`ReflectionForestFootprint` ties every allocated edge to exact pin
+indices. `ReflectionForestParseProof.blocks_exact` proves the
+deterministic interval parser preserves every well-shaped, laminar
+depth-two endpoint graph, with no dropped or extra required pair.
+`ReflectionSignedForestComplete` derives those preconditions from
+any actual positive realization, checks negative-sign completeness,
+and proves `solve_none_iff`: rejection is equivalent to absence of a
+realization in the full native two-scale region. Together with the
+prior successful-output theorem, the executable solver either
+returns a valid pointwise least chart or certifies no chart exists
+in scope. Crossing positives and contradictory signs are checked
+negative controls. This does not assert a least chart or
+impossibility beyond the classified cut.

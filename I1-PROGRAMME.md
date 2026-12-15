@@ -35,8 +35,9 @@ is classified through ω^(ω·3), including every two-scale translated
 long interval and strictly excluding nonterminal roofs through
 ω^(ω·3)+θ·2, θ=ω^(ω+ω). See
 [`I1-CANONICAL-TRANSFINITE-WAVES.md`](I1-CANONICAL-TRANSFINITE-WAVES.md).
-This grounds two-level covering tests at the first long interval, not the
-general core, global WQO or large-cardinal calibration.
+The complete executable signed-chart solver gives pointwise least
+realizations, or exact rejection, in this two-scale fragment. This is
+not the general core, global WQO or large-cardinal calibration.
 
 ## 3. The ladder of regimes
 
