@@ -1,14 +1,15 @@
-# Exact terminal waves through twice ω^(ω+ω)
+# Exact terminal waves through ω^(ω·3)
 
-**Status.** The classification and finite-age consequences below are
-a paper proof. The first part classifies through θ; the last section
-extends it to 2θ in the ordinal sense θ+θ. Lean checks the local semantics of the roof and
+**Status.** The classifications, ordered-sum existence proofs and
+finite normal forms are on paper. The last section iterates the
+first two-scale classification up to ω^(ω·3). Lean checks the local semantics of the roof and
 boundary tests, finite instruction transport, protection of the
 earlier intervals, the greatest-boundary test, and the forced shape
-and endpoints in the next interval (`ReflectionWaveBoundary.lean`). The ordinal indexing and
-elementary-sum existence argument have not been kernel-checked.
+and endpoints in the next interval (`ReflectionWaveBoundary.lean`). Lean also checks the macro-boundary predicates and their finite
+transport. The ordinal indexing and elementary-sum existence
+argument have not been kernel-checked.
 
-This extends the [finite first waves](tracks/A-reflection-algebra/notes/I1-CANONICAL-FINITE-WAVES.md)
+This begins with the [finite first waves](tracks/A-reflection-algebra/notes/I1-CANONICAL-FINITE-WAVES.md)
 from the cutoff ρ·ω to ρ·ρ, where ρ = ω^ω. It concerns the actual
 masked full diagram, not a predicate chosen to enforce a desired
 row layout.
@@ -237,13 +238,142 @@ This proves the claimed elementary map and therefore each
 terminal fact at θ·2. It remains an existence argument on
 paper, using finite-game composition, not a Lean assertion.
 
-### Consequence for the finite core
+### Correction: endpoints are disjoint but intervals can nest
 
-The one new long wave is disjoint from all earlier wave
-intervals: its head is θ, a limit boundary never used as
-an endpoint of an earlier row, and its roof is θ·2. Thus
-the same signed finite normal form applies even through
-θ·2. The transfinite geometry includes one new kind of
-jump, but finite signed realizability and the pointwise
-least chart still compress to the finite early waves.
-No suitable nonterminal overlap or step-one row is supplied.
+The long wave's two endpoints are unused by earlier waves, but
+its **interval contains** the ordinary waves after θ. For example,
+consider the two step-two atoms with endpoint pairs
+`(θ, θ·2)` and `(θ+ρ, θ+ρ+ρ)`, choosing one passive point
+for each. The pairs are strictly nested. No chart in the old
+finite waves realizes them. Thus the signed finite age agrees
+only through θ, not through θ·2. The resulting larger age and
+its genuine least charts are described below.
+
+## Iteration: exact second-scale waves through θ·ρ
+
+Set D(ξ)=θ·(2·ξ). For each ξ<ρ, the block from D(ξ) through
+D(ξ+1) has the translated two-scale classification:
+
+* Ordinary waves have endpoints
+  `D(ξ)+d(β)+ρ` and `D(ξ)+d(β+1)` for β<ρ·2.
+* One long wave has endpoints `D(ξ)+θ` and `D(ξ+1)`.
+* Either type allows exactly the increasing rows of length l+1
+  and step l≥2, with arbitrary intervening points.
+* There are no other facts through D(ρ)=θ·ρ=ω^(ω·3).
+
+In particular the first nonterminal roof, if there is one, is
+strictly above ω^(ω·3)+θ·2. The classification gives at most one
+head at each roof up through D(ρ), so the cofinal-head condition
+forces a future nonterminal head strictly above D(ρ). The two
+strong gaps then force its roof above D(ρ)+θ+θ. Lean checks
+this last implication from the unique-head cut hypothesis as
+`nonterminal_beyond_unique_cut`; the numerical specialization
+still uses the **paper** classification.
+
+### Why the induction does not assume a global terminal cutoff
+
+The earlier-interior-image lemma works for either mask: any
+nonterminal candidate with head a and roof c has cofinally many
+distinct heads x below a with facts [x,y,a]/2. Here a<c. Thus,
+if all earlier roofs have at most one head, the first nonterminal
+candidate is impossible, independently of any preassigned
+ordinal bound. Lean checks this step as
+`not_nonterminal_of_unique_earlier_heads`. Every roof in the
+proposed two-scale layout has a unique head, so this principle
+applies at each successor or limit stage of the present induction,
+including D(ρ). This is essential: the original bound θ·2
+alone does not justify ignoring nonterminal candidates later.
+
+### How a macro boundary protects the next entire block
+
+Mark a **macro roof** when the roof predicate holds and earlier
+roofs are cofinal in it. This marks exactly the older long roofs:
+ordinary roofs have a final nonempty gap below their cap free
+of older roofs, while the ordinary roofs in each half of a
+long block are cofinal in its long roof. Close the macro roof
+predicate under left accumulation, including zero. In the
+initial part of a capped view this closed order is precisely
+the older D(ξ)'s, plus a limit D(ξ) when it is the endpoint of
+cofinal earlier D's. The macro roof predicate at the cap is
+masked, as its ordinary roof conjunct is masked.
+
+Now use the same finite Cantor instructions, but take derivatives
+relative to the closed **macro** order. At a candidate cap
+D(ξ)<c≤D(ξ+1), the boundary D(ξ) is strictly below c and has
+macro index ξ<ρ. It must therefore be fixed and strictly below
+the source cap. The new row is terminal by the preceding
+induction step, so its head lies strictly above D(ξ).
+All lower-index arguments from the first block now apply
+relativized to points at or above the fixed anchor D(ξ).
+On that tail use the ordinary roofs strictly above the anchor,
+and include the anchor as the zero boundary of the restarted
+ordinary boundary order. This relativization uses the anchor
+as a fixed first-order parameter and does not identify the
+whole initial segment with the first block. It gives the
+ordinary-wave necessities, excludes local limit roofs except
+at the final right endpoint, and forces precisely the long
+head D(ξ)+θ at that endpoint. The existence proofs reuse the
+same splits into a **common** fixed prefix and the identical
+pure or tagged-index tail types; no row from the common
+prefix crosses the split. At a macro limit cap D(λ), for
+nonzero limit λ≤ρ, a strictly earlier finitely named macro
+boundary can be found above every proposed source cap.
+Therefore no candidate exists there.
+
+## The larger signed finite age: a two-level normal form
+
+The positive endpoint pairs now form a laminar family of depth
+at most two: ordinary pairs are disjoint, long pairs in
+different blocks are disjoint, and the ordinary pairs in the
+second half of one block sit strictly inside its long pair.
+No two pairs share just one endpoint. Conversely, any such
+finite arrangement of required positive pairs is realized
+provided every positive row has the right increasing shape
+and the signed constraints below pass. An outer pair with at
+least one required pair strictly inside is *forced* to be long.
+An isolated required pair need not be long, so minimize it as
+an ordinary pair. This identifies the exact reason the older
+age misses nested examples.
+
+The greedy construction for partial signed inputs is:
+
+1. Match the forced long pairs, in order, to the first finitely
+   many macro blocks. Within each, place its required children
+   in the first ordinary waves starting at that long head.
+2. Place the other required pairs between the long pairs in
+   the first ordinary waves after the preceding long roof,
+   starting from zero before the first long pair. A finite run
+   fits before the next long head.
+3. At each still passive variable, use zero when first and
+   otherwise take the successor of the preceding point.
+   Reject if any prescribed sign disagrees with evaluation.
+
+All endpoints are multiples of ρ and each belongs to exactly
+one listed endpoint pair. A passive greedy coordinate cannot
+be an endpoint (zero is not a row endpoint and a finite
+positive offset has nonzero remainder). Thus any row made
+true by the greedy chart uses one of the required exact
+endpoint pairs and a correctly shaped increasing list.
+Its truth was already forced in any realization of the
+positive constraints. So rejection for a negative constraint
+is sound; the algorithm does not require that all tuples
+in a chart be named as input.
+
+For pointwise leastness, the j-th forced long pair has
+ordinal block index at least its finite index j. For an
+ordinary run, each actual endpoint is a multiple of ρ
+strictly after the previous greedy bound, also a multiple
+of ρ; hence it lies at least one ρ block later. This
+applies even if an alternative realizes an unforced pair
+as a long one. The initial bound for a run inside a forced
+long pair is its least head; between forced pairs it is
+the preceding least roof. The passive-step bound is
+successor monotonicity as in the original finite waves.
+Thus all minimum coordinates are attained together.
+The finite algorithm uses only decidable list checks and
+finite coefficients in Cantor terms below ω^(ω·3).
+
+Neither the two-scale age nor the first nonterminal lower
+bound is a global categoricity or a consistency lower bound.
+The shape of the first possible nonterminal row at higher
+caps remains open.

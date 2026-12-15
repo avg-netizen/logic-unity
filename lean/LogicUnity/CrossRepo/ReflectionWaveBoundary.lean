@@ -254,30 +254,32 @@ private theorem reflect_between {e c : Ordinal.{0}} {high : Bool} (f : Map Fact 
 If its target lies strictly below the target cap, it must also lie
 strictly below the source cap and is fixed. This encodes the
 successive steps in a finite Cantor-normal-form boundary name. -/
-theorem next_level_fixed {e c x y : Ordinal.{0}} {high : Bool} (f : Map Fact e c high)
+theorem next_local_fixed {e c x y : Ordinal.{0}} {high : Bool} (f : Map Fact e c high)
     (cap : (f.fn ⟨e,(show e≤e from le_rfl)⟩).val=c) (xe : x≤e)
-    (fix : (f.fn ⟨x,xe⟩).val=x) {k : ℕ}
-    (xy : x<y) (yc : y<c) (mark : RoofIndexLevel k y)
-    (least : ∀ z, x<z → z<y → ¬ RoofIndexLevel k z) :
+    (fix : (f.fn ⟨x,xe⟩).val=x) (p : Unary) (P' : Ordinal.{0} → Prop)
+    (loc0 : ∀ {w z : Ordinal.{0}}, ∀ h : z<w,
+      @Holds language Empty (Point w) (structureOf (view Fact w high)) p Empty.elim ⟨z,h.le⟩ ↔ P' z)
+    (xy : x<y) (yc : y<c) (mark : P' y)
+    (least : ∀ z, x<z → z<y → ¬ P' z) :
     ∃ ye : y<e, (f.fn ⟨y,ye.le⟩).val=y := by
   let X : Point e := ⟨x,xe⟩
   let V : Point e := ⟨e,(show e≤e from le_rfl)⟩
   let Y : Point c := ⟨y,yc.le⟩
-  let P : Set Ordinal.{0} := {z | x<z ∧ z<e ∧ RoofIndexLevel k z}
+  let P : Set Ordinal.{0} := {z | x<z ∧ z<e ∧ P' z}
   have nonempty : P.Nonempty := by
     have ⟨u,xu,ue,hu⟩ :=
-      (reflect_between f (boundaryLevel k) X V).mp
+      (reflect_between f (p) X V).mp
         ⟨Y,by simpa only [X,fix] using xy,by simpa only [V,cap] using yc,
-          (boundaryLevel_local high yc k).mpr mark⟩
-    exact ⟨u.val,xu,ue,(boundaryLevel_local high ue k).mp hu⟩
+          (loc0 yc).mpr mark⟩
+    exact ⟨u.val,xu,ue,(loc0 ue).mp hu⟩
   obtain ⟨q,⟨xq,qe,hq⟩,minimum⟩ := (wellFounded_lt (α:=Ordinal.{0})).has_min P nonempty
   let Q : Point e := ⟨q,qe.le⟩
   have yq : y≤q := by
     by_contra! qy
     exact least q xq qy hq
   have p' : @Holds language Empty (Point c) (structureOf (view Fact c high))
-      (boundaryLevel k) Empty.elim (f.fn Q) :=
-    (map_test f _ Q).mpr ((boundaryLevel_local high qe k).mpr hq)
+      (p) Empty.elim (f.fn Q) :=
+    (map_test f _ Q).mpr ((loc0 qe).mpr hq)
   have fq : (f.fn Q).val<c := by
     letI E := structureOf (view Fact e high)
     letI C := structureOf (view Fact c high)
@@ -290,11 +292,11 @@ theorem next_level_fixed {e c x y : Ordinal.{0}} {high : Bool} (f : Map Fact e c
   have fy : (f.fn Q).val≤y := by
     by_contra! yf
     have ⟨r,xr,rq,pr⟩ :=
-      (reflect_between f (boundaryLevel k) X Q).mp
+      (reflect_between f (p) X Q).mp
         ⟨Y,by simpa only [X,fix] using xy,yf,
-          (boundaryLevel_local high yc k).mpr mark⟩
+          (loc0 yc).mpr mark⟩
     have re : r.val<e := rq.trans qe
-    exact (minimum r.val ⟨xr,re,(boundaryLevel_local high re k).mp pr⟩) rq
+    exact (minimum r.val ⟨xr,re,(loc0 re).mp pr⟩) rq
   have xf : x < (f.fn Q).val := by
     letI E := structureOf (view Fact e high)
     letI C := structureOf (view Fact c high)
@@ -303,7 +305,7 @@ theorem next_level_fixed {e c x y : Ordinal.{0}} {high : Bool} (f : Map Fact e c
     simpa only [X,fix] using hf
   have eq : (f.fn Q).val = y := by
     rcases lt_or_eq_of_le fy with lt|eq
-    · exact (least _ xf lt ((boundaryLevel_local high fq k).mp p')).elim
+    · exact (least _ xf lt ((loc0 fq).mp p')).elim
     · exact eq
   have ye : y<e := yq.trans_lt qe
   have eq' : q=y := le_antisymm (le_of_not_gt (minimum y ⟨xy,ye,mark⟩)) yq
@@ -311,6 +313,15 @@ theorem next_level_fixed {e c x y : Ordinal.{0}} {high : Bool} (f : Map Fact e c
   have same : Q=(⟨y,ye.le⟩ : Point e) := Subtype.ext eq'
   rwa [←same]
 
+
+theorem next_level_fixed {e c x y : Ordinal.{0}} {high : Bool} (f : Map Fact e c high)
+    (cap : (f.fn ⟨e,(show e≤e from le_rfl)⟩).val=c) (xe : x≤e)
+    (fix : (f.fn ⟨x,xe⟩).val=x) {k : ℕ}
+    (xy : x<y) (yc : y<c) (mark : RoofIndexLevel k y)
+    (least : ∀ z, x<z → z<y → ¬ RoofIndexLevel k z) :
+    ∃ ye : y<e, (f.fn ⟨y,ye.le⟩).val=y :=
+  next_local_fixed f cap xe fix (boundaryLevel k) (RoofIndexLevel k)
+    (fun h => boundaryLevel_local high h k) xy yc mark least
 
 /-- If the head lies beyond the last protected boundary and the
 target cap is inside the next two gap-lengths, every pin except
@@ -485,6 +496,179 @@ theorem last_boundary_fixed {e c d : Ordinal.{0}} {high : Bool} (f : Map Fact e 
     rw [fix q qe] at d'
     exact d' ▸ qe
 
+
+/-- Any truly nonterminal row forces cofinally many distinct
+singleton-source heads at its critical source, already below
+its own roof. A region with only one head per earlier roof
+cannot produce the first nonterminal row. -/
+theorem nonterminal_head_cofinal {a c : Ordinal.{0}} {xs : List Ordinal.{0}} {l : ℕ}
+    (fact : Fact xs l) (head : xs.head?=some a) (last : xs.getLast?=some c)
+    (wide : l+1<xs.length) :
+    0<a ∧ a<c ∧ ∀ q<a, ∃ x y, q<x ∧ x<y ∧ y<a ∧ Fact [x,y,a] 2 := by
+  obtain ⟨b,hb,ap,ab,bc,_,_⟩ := nonterminal_first_slots fact head last wide
+  obtain ⟨⟨inc,_,fit⟩,_,a',e,head',source,_,f,pins⟩ := (fact_iff_candidate last).mp fact
+  have aa : a'=a := Option.some.inj (head'.symm.trans head)
+  subst a'
+  let k := xs.length-1-l
+  have kfit : k<xs.length := by dsimp [k]; omega
+  have kpos : 0<k := by dsimp [k]; omega
+  have xk : xs[k]=e := (List.getElem?_eq_some_iff.mp source).2
+  have zero : xs[0]?=some a := by rwa [←List.head?_eq_getElem?]
+  have xa : xs[0]=a := (List.getElem?_eq_some_iff.mp zero).2
+  have ae : a<e := by
+    rw [←xa,←xk]
+    exact List.pairwise_iff_getElem.mp inc 0 k (by omega) kfit kpos
+  change Map Fact e c (l != 1) at f
+  have pin : (f.fn ⟨a,ae.le⟩).val=b :=
+    pins.row 0 ⟨a,ae.le⟩ b zero (by simpa only [Nat.zero_add] using hb)
+  exact ⟨ap,ab.trans bc,
+    earlier_singletons_of_interior_image f ae.le ae (pin.symm ▸ ab) (pin.symm ▸ bc) pins.fixed⟩
+
+theorem not_nonterminal_of_unique_earlier_heads {c : Ordinal.{0}} {xs : List Ordinal.{0}} {l : ℕ}
+    (fact : Fact xs l) (last : xs.getLast?=some c)
+    (unique : ∀ {a x y u v : Ordinal.{0}}, a<c →
+      Fact [x,y,a] 2 → Fact [u,v,a] 2 → x=u) :
+    xs.length=l+1 := by
+  have fit := (fact_shape fact).1.2.2
+  by_contra h
+  have wide : l+1<xs.length := by omega
+  obtain ⟨a,ha⟩ : ∃ a, xs.head?=some a := by
+    cases xs with
+    | nil => simp at wide
+    | cons a as => exact ⟨a,rfl⟩
+  obtain ⟨ap,ac,cof⟩ := nonterminal_head_cofinal fact ha last wide
+  obtain ⟨x,y,_,xy,ya,hf⟩ := cof 0 ap
+  obtain ⟨u,v,xu,_,_,hg⟩ := cof x (xy.trans ya)
+  exact (ne_of_lt xu) (unique ac hf hg)
+
+
+/-- Terminal roofs distinguishable from ordinary wave roofs: the
+roof is itself a left accumulation point of earlier visible roofs. -/
+def macroRoof : Unary := roof ⊓ cofinalBelow Symbol.lt roof
+def MacroRoof (z : Ordinal.{0}) : Prop := Roof z ∧ LimitRoof z
+def LimitMacro (z : Ordinal.{0}) : Prop :=
+  ∀ q<z, ∃ y, q<y ∧ y<z ∧ MacroRoof y
+
+private theorem cofinal_semantics {c z : Ordinal.{0}} {high : Bool} (zc : z≤c)
+    (p : Unary) (P : Ordinal.{0} → Prop)
+    (loc : ∀ {y : Ordinal.{0}}, ∀ yz : y<z,
+      @Holds language Empty (Point c) (structureOf (view Fact c high))
+        p Empty.elim ⟨y,yz.le.trans zc⟩ ↔ P y) :
+    @Holds language Empty (Point c) (structureOf (view Fact c high))
+      (cofinalBelow Symbol.lt p) Empty.elim ⟨z,zc⟩ ↔ ∀ q<z, ∃ y, q<y ∧ y<z ∧ P y := by
+  letI := structureOf (view Fact c high)
+  rw [holds_cofinalBelow]
+  constructor
+  · intro h q qz
+    obtain ⟨y,qy,yz,hy⟩ := h ⟨q,qz.le.trans zc⟩ qz
+    exact ⟨y.val,qy,yz,(loc yz).mp hy⟩
+  · intro h q qz
+    obtain ⟨y,qy,yz,hy⟩ := h q.val qz
+    exact ⟨⟨y,yz.le.trans zc⟩,qy,yz,(loc yz).mpr hy⟩
+
+theorem macroRoof_view {c z : Ordinal.{0}} (high : Bool) (zc : z≤c) :
+    @Holds language Empty (Point c) (structureOf (view Fact c high))
+      macroRoof Empty.elim ⟨z,zc⟩ ↔ z<c ∧ MacroRoof z := by
+  letI := structureOf (view Fact c high)
+  unfold macroRoof Holds
+  rw [BoundedFormula.realize_inf]
+  change (Holds roof Empty.elim (⟨z,zc⟩ : Point c) ∧
+    Holds (cofinalBelow Symbol.lt roof) Empty.elim (⟨z,zc⟩ : Point c)) ↔ _
+  rw [roof_view high zc,cofinal_semantics zc roof Roof (fun yz => by
+    simp [roof_view high,yz.trans_le zc]),MacroRoof,LimitRoof,and_assoc]
+
+def macroBoundary : Unary := macroRoof ⊔ cofinalBelow Symbol.lt macroRoof
+
+theorem macroBoundary_view {c z : Ordinal.{0}} (high : Bool) (zc : z≤c) :
+    @Holds language Empty (Point c) (structureOf (view Fact c high))
+      macroBoundary Empty.elim ⟨z,zc⟩ ↔ (z<c ∧ MacroRoof z) ∨ LimitMacro z := by
+  letI := structureOf (view Fact c high)
+  unfold macroBoundary Holds
+  rw [BoundedFormula.realize_sup]
+  change (Holds macroRoof Empty.elim (⟨z,zc⟩ : Point c) ∨
+    Holds (cofinalBelow Symbol.lt macroRoof) Empty.elim (⟨z,zc⟩ : Point c)) ↔ _
+  rw [macroRoof_view high zc,cofinal_semantics zc macroRoof MacroRoof (fun yz => by
+    simp [macroRoof_view high,yz.trans_le zc]),LimitMacro]
+
+def macroLevel : ℕ → Unary
+  | 0 => macroBoundary
+  | k+1 => macroLevel k ⊓ relativeCofinal macroBoundary (macroLevel k)
+
+def MacroClosed (z : Ordinal.{0}) : Prop := MacroRoof z ∨ LimitMacro z
+
+def MacroIndexLevel : ℕ → Ordinal.{0} → Prop
+  | 0, z => MacroClosed z
+  | k+1, z => MacroIndexLevel k z ∧
+    ∀ q<z, MacroClosed q → ∃ y, q<y ∧ y<z ∧ MacroIndexLevel k y
+
+theorem macroLevel_local {c z : Ordinal.{0}} (high : Bool) (zc : z<c) (k : ℕ) :
+    @Holds language Empty (Point c) (structureOf (view Fact c high))
+      (macroLevel k) Empty.elim ⟨z,zc.le⟩ ↔ MacroIndexLevel k z := by
+  letI := structureOf (view Fact c high)
+  induction k generalizing z with
+  | zero =>
+    simp only [macroLevel,MacroIndexLevel,MacroClosed,macroBoundary_view high,zc,true_and]
+  | succ k ih =>
+    change Holds (macroLevel k ⊓ relativeCofinal macroBoundary (macroLevel k))
+      Empty.elim (⟨z,zc.le⟩ : Point c) ↔ _
+    unfold Holds
+    rw [BoundedFormula.realize_inf]
+    change (Holds (macroLevel k) Empty.elim (⟨z,zc.le⟩ : Point c) ∧
+      Holds (relativeCofinal macroBoundary (macroLevel k)) Empty.elim
+        (⟨z,zc.le⟩ : Point c)) ↔ _
+    rw [MacroIndexLevel]
+    apply and_congr (ih zc)
+    rw [relative_realize (view Fact c high)]
+    constructor
+    · intro h q qz hq
+      have qc := qz.trans zc
+      obtain ⟨y,qy,yz,hy⟩ := h ⟨q,qc.le⟩ qz
+        ((macroBoundary_view high qc.le).mpr (by simpa [qc,MacroClosed] using hq))
+      exact ⟨y.val,qy,yz,(ih (yz.trans zc)).mp hy⟩
+    · intro h q qz hq
+      have qc : q.val<c := qz.trans zc
+      obtain ⟨y,qy,yz,hy⟩ := h q.val qz
+        (by simpa [qc,MacroClosed] using (macroBoundary_view high q.prop).mp hq)
+      exact ⟨⟨y,yz.le.trans zc.le⟩,qy,yz,(ih (yz.trans zc)).mpr hy⟩
+
+inductive MacroReachable (c : Ordinal.{0}) : Ordinal.{0} → Prop
+  | zero : MacroReachable c 0
+  | next {x y : Ordinal.{0}} (k : ℕ) : MacroReachable c x → x<y → y<c →
+      MacroIndexLevel k y → (∀ z, x<z → z<y → ¬ MacroIndexLevel k z) → MacroReachable c y
+
+theorem macro_reachable_fixed {e c z : Ordinal.{0}} {high : Bool} (f : Map Fact e c high)
+    (cap : (f.fn ⟨e,(show e≤e from le_rfl)⟩).val=c) (hz : MacroReachable c z) :
+    ∃ ze : z≤e, (f.fn ⟨z,ze⟩).val=z := by
+  induction hz with
+  | zero => exact ⟨zero_le,zero_fixed f⟩
+  | next k _ xy yc mark least ih =>
+    obtain ⟨xe,fix⟩ := ih
+    obtain ⟨le,fixed⟩ := next_local_fixed f cap xe fix (macroLevel k) (MacroIndexLevel k)
+      (fun h => macroLevel_local high h k) xy yc mark least
+    exact ⟨le.le,fixed⟩
+
+
+/-- A unique-head cut protects more than its own initial segment:
+the critical source must be strictly above the cut, and the two
+strong gaps add another two θ intervals before the roof. -/
+theorem nonterminal_beyond_unique_cut {D c : Ordinal.{0}} {xs : List Ordinal.{0}} {l : ℕ}
+    (fact : Fact xs l) (last : xs.getLast?=some c) (wide : l+1<xs.length)
+    (unique : ∀ {a x y u v : Ordinal.{0}}, a≤D →
+      Fact [x,y,a] 2 → Fact [u,v,a] 2 → x=u) :
+    D + ω^((ω:Ordinal)+ω) + ω^((ω:Ordinal)+ω) < c := by
+  obtain ⟨a,ha⟩ : ∃ a, xs.head?=some a := by
+    cases xs with
+    | nil => simp at wide
+    | cons a as => exact ⟨a,rfl⟩
+  obtain ⟨ap,_,cof⟩ := nonterminal_head_cofinal fact ha last wide
+  have da : D<a := by
+    by_contra! aD
+    obtain ⟨x,y,_,xy,ya,hf⟩ := cof 0 ap
+    obtain ⟨u,v,xu,_,_,hg⟩ := cof x (xy.trans ya)
+    exact (ne_of_lt xu) (unique aD hf hg)
+  obtain ⟨b,_,_,ab,bc,ga,gb⟩ := nonterminal_first_slots fact ha last wide
+  exact ((add_le_add_left (ga D da) _).trans (gb a ab)).trans_lt bc
+
 end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.roof_view
@@ -503,3 +687,13 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.last_boundary_fixed
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.boundaryLevel_at_limit
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.nonterminal_head_cofinal
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.not_nonterminal_of_unique_earlier_heads
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.macroRoof_view
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.macroBoundary_view
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.macroLevel_local
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.macro_reachable_fixed
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.WaveBoundary.nonterminal_beyond_unique_cut

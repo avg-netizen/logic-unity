@@ -250,6 +250,17 @@ private theorem earlier_singletons_of_visible_image_of_room {e c u : Ordinal.{0}
     change Fact [(r 1).val,(r 2).val,(r 3).val] 2 at out
     rwa [p3] at out
 
+
+/-- Both masks reflect cofinally many singleton-source heads whenever
+the first pin and its moved image are strictly inside their caps.
+The low step-one case uses the actual interior clipping argument. -/
+theorem earlier_singletons_of_interior_image {e c u : Ordinal.{0}} {ambient : Bool}
+    (f : Map Fact e c ambient) (ue : u≤e) (interior : u<e)
+    (move : u<(f.fn ⟨u,ue⟩).val) (room : (f.fn ⟨u,ue⟩).val<c)
+    (fixed : ∀ x : Point e, x.val<u → (f.fn x).val=x.val) :
+    ∀ q<u, ∃ x y, q<x ∧ x<y ∧ y<u ∧ Fact [x,y,u] 2 :=
+  earlier_singletons_of_visible_image_of_room f ue (Or.inl interior) move room fixed
+
 /-- At an interior first image, the high view reflects a cofinal
 family of singleton-source facts. -/
 theorem earlier_singletons_of_visible_image {e c u : Ordinal.{0}}
@@ -832,3 +843,5 @@ end LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion
 
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.exact_overlap_iterated_gaps
 #print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.translated_overlap_iterated_cutoff
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.DiagramRecursion.earlier_singletons_of_interior_image
