@@ -13,3 +13,5 @@ Lean: ReflectionOverlapConstructionBarrier.
 
 
 The separate-collapse obstruction also holds for **any nested retained carriers**, even with a limit source cap. If all retained source pins lie below the first moved image and the target carrier contains the retained source, the whole order type of the source embeds strictly below the image in the target collapse. The collapsed source cap lies below the source order type, so it cannot equal that image. Non-nested carriers are not covered by this cardinal-free order-type argument; a numerical equality there is not by itself a native elementary map.
+
+See `I1-G35-LIMIT-SPLICE.md` for the exact step-one enrichment condition on a coherent open splice, and a pure-order positive control showing why adding a new limit cap is genuinely different from clipping or collapsing inherited pins.
