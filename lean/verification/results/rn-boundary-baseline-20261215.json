@@ -1,0 +1,62 @@
+{
+  "base_revision": "c062796b488a40bc631af6bd3835489e2b5a3cf1",
+  "started_utc": "2026-12-15T06:41:17.010645+00:00",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "mode": "fresh direct Lean elaboration of selected sources against existing compiled dependency closure",
+  "builds": [
+    {
+      "module": "RnHardWall",
+      "source_sha256": "df9ec8cefa1dc0005d43b0905018cf6bfadaa25cae471f08a12301874c9a14a3",
+      "command": [
+        "/tmp/logic-unity-i1-20261215/run-lean.sh",
+        "-o",
+        ".lake/build/lib/lean/LogicUnity/CrossRepo/RnHardWall.olean",
+        "LogicUnity/CrossRepo/RnHardWall.lean"
+      ],
+      "exit_code": 0,
+      "build_output": ""
+    },
+    {
+      "module": "RnHardWallSigma",
+      "source_sha256": "4d4c4186478e143a62e55e82e9cb190e322fd6151f20ad20d30d70d1d7ba4616",
+      "command": [
+        "/tmp/logic-unity-i1-20261215/run-lean.sh",
+        "-o",
+        ".lake/build/lib/lean/LogicUnity/CrossRepo/RnHardWallSigma.olean",
+        "LogicUnity/CrossRepo/RnHardWallSigma.lean"
+      ],
+      "exit_code": 0,
+      "build_output": ""
+    },
+    {
+      "module": "RnRevLexCodes",
+      "source_sha256": "c548b45130a44000c8ca6b115235c237c7706d141d6288f6e65e6043773b51e9",
+      "command": [
+        "/tmp/logic-unity-i1-20261215/run-lean.sh",
+        "-o",
+        ".lake/build/lib/lean/LogicUnity/CrossRepo/RnRevLexCodes.olean",
+        "LogicUnity/CrossRepo/RnRevLexCodes.lean"
+      ],
+      "exit_code": 0,
+      "build_output": ""
+    }
+  ],
+  "audit": {
+    "source_sha256": "6a1ddcad8c37990dd2a5b08f81f5a34cff3c9e96cbc1f948a86b0b579724f296",
+    "exit_code": 0,
+    "log": "verification/results/rn-boundary-baseline-20261215.axioms.txt",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "declarations": 65,
+    "theorems": 54
+  },
+  "finished_utc": "2026-12-15T06:46:41.753074+00:00",
+  "checked_modules": [
+    "LogicUnity.CrossRepo.RnHardWall",
+    "LogicUnity.CrossRepo.RnHardWallSigma",
+    "LogicUnity.CrossRepo.RnRevLexCodes"
+  ]
+}

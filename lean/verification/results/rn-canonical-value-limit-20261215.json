@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-15",
+  "base_revision": "c062796b488a40bc631af6bd3835489e2b5a3cf1",
+  "compiler": "Lean 4.32.0-rc1, b4812ae53eea93439ad5dce5a5c26591c31cb697",
+  "build": {
+    "exit_code": 0,
+    "seconds": 2.16861969200545
+  },
+  "build_output": "",
+  "audit_exit_code": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": {
+    "LogicUnity/CrossRepo/RnCanonicalValueLimit.lean": "cb271276ee732f3065daac762de0095b1ec67f931e0a920dbadd86768b7197a3",
+    "verification/i1/RnCanonicalValueLimitAudit.lean": "a098675c9d3a72fe7009cf1a3a3a8ac0771c917515fbc1a65cc71b0116b328c1"
+  },
+  "dependency_receipts": [
+    "rn-ii3-canonical-313-20261215.json",
+    "rn-sigma-intervening-20261215.json",
+    "rn-boundary-baseline-20261215.json"
+  ],
+  "claims": [
+    "Full canonical-image cofinality below sigma",
+    "C(2,0) has a certified intervening canonical value",
+    "Least full-image value above sigma exists and is at most the five-point witness",
+    "Its index equals the supremum of B indices and the literal cofinal E-index subsequence"
+  ],
+  "not_claimed": [
+    "Identification of the least value with the five-point witness",
+    "Numerical ordinal calibration",
+    "Global Candidate A source correspondence"
+  ],
+  "checked_at_utc": "2026-12-15T06:51:30.819275+00:00",
+  "audited_declarations": 17,
+  "audited_theorems": 15,
+  "typed_examples": 3
+}

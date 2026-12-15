@@ -143,7 +143,7 @@ Every V and W value in the repaired finite assignment also lies below \(\sigma\)
 
 A monotone calibration retaining the finite assignments cannot assign the next limit any finite B(j). If it also retains the explicit E-supremum equation, its value at \(\varepsilon_\omega\) must be \(\sigma\), excluding every multi-unit C value.
 
-**The new boundary is finite-code realization of \(\sigma\).** No code attaining it, and no theorem ruling out all such finite codes, is proved here. The numerical value of \(\sigma\) also remains open.
+**Updated 2026-12-15:** A-R1043 rules out finite-code realization of \(\sigma\) over the entire valid pure-R₂ domain. The [complete-cut continuation](I1-RN-SIGMA-CUT.md) gives a valid five-point code with value \(\sigma<v_5<C(2,0)\), so C(2,0) is not the first value above the cut. The actual least canonical value \(\nu\) above it exists, is at most \(v_5\), and satisfies the proved complete-image limit-index law. Its code identification and the numerical value of \(\sigma\) remain open.
 
 ## 5. Recursively rooted positive minima
 
@@ -240,7 +240,7 @@ These are focused builds with unchanged cached dependencies. The original Unity 
 
 ## 9. Concrete remaining work
 
-1. **Realize or exclude the target limit \(\sigma\).** Preserve the finite assignments and explicit E-continuity condition; neither a finite B value nor a multi-unit C value can supply the limit.
+1. **Identify the least canonical value above \(\sigma\).** Nonattainment and the raw E-continuity obstruction are proved. A five-point intervening value gives \(\sigma<\nu\le v_5<C(2,0)\). Prove that every valid-code value above sigma is at least v₅, or produce an intervening original code below v₅; then check the actual source correspondence against the complete-image index law.
 2. **Extend actual-source normalization.** Handle transient lowered empty-limit-row units and establish the intended constructor/call closure.
 3. **Recognize the new numerical code image.** The finite-key comparator and complete value quotient are proved; arbitrary-code decoding/admission for V+W+B remains open.
 4. **Extend interacting minimum coverage.** The rooted grammar does not cover arbitrary cross-block row-one edges, arbitrary nested tails, or unrestricted row-two geometry.

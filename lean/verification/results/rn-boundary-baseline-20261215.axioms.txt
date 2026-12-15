@@ -1,0 +1,60 @@
+LogicUnity.CrossRepo.RnHardWall.hardWall_of_valueIs {rows : OriginalProblems.Patterns.Rows} {allowed : ℕ → Prop}
+  {additive : Bool} (hR : OriginalProblems.Patterns.presents allowed additive rows) (h1 : allowed 1) {n : ℕ}
+  (hall : ∀ (k : ℕ), 1 ≤ k → k ≤ n → allowed k) {c : ℕ} (hc : OriginalProblems.Patterns.pattern n c)
+  {V : OriginalProblems.Patterns.Ord} (hV : OriginalProblems.Patterns.valueIs rows n c V) :
+  RnSerialCalibration.HardWall rows V
+LogicUnity.CrossRepo.RnHardWall.not_valueIs_of_limit_hardWalls {rows : OriginalProblems.Patterns.Rows}
+  {allowed : ℕ → Prop} {additive : Bool} (hR : OriginalProblems.Patterns.presents allowed additive rows)
+  (h1 : allowed 1) {n : ℕ} (hall : ∀ (k : ℕ), 1 ≤ k → k ≤ n → allowed k) {σ : OriginalProblems.Patterns.Ord}
+  (hlim : RnHardWall.IsLimitOfHardWalls rows σ) {c : ℕ} (hc : OriginalProblems.Patterns.pattern n c) :
+  ¬OriginalProblems.Patterns.valueIs rows n c σ
+LogicUnity.CrossRepo.RnHardWall.not_valueIs_iSup_of_strictMono {rows : OriginalProblems.Patterns.Rows}
+  {allowed : ℕ → Prop} {additive : Bool} (hR : OriginalProblems.Patterns.presents allowed additive rows)
+  (h1 : allowed 1) {n : ℕ} (hall : ∀ (k : ℕ), 1 ≤ k → k ≤ n → allowed k) {f : ℕ → OriginalProblems.Patterns.Ord}
+  (hf : StrictMono f)
+  (hval : ∀ (j : ℕ), ∃ c, OriginalProblems.Patterns.pattern n c ∧ OriginalProblems.Patterns.valueIs rows n c (f j))
+  {c : ℕ} (hc : OriginalProblems.Patterns.pattern n c) : ¬OriginalProblems.Patterns.valueIs rows n c (⨆ j, f j)
+LogicUnity.CrossRepo.RnHardWallSigma.iterationSup_not_valueIs {rows : OriginalProblems.Patterns.Rows}
+  (hR : OriginalProblems.Patterns.presents (fun x => x ≤ 2) false rows) {c : ℕ}
+  (hc : OriginalProblems.Patterns.pattern 2 c) :
+  ¬OriginalProblems.Patterns.valueIs rows 2 c RnLimitIterationCode.iterationSup
+LogicUnity.CrossRepo.RnHardWallSigma.iterationSup_isLimitOfHardWalls {rows : OriginalProblems.Patterns.Rows}
+  (hR : OriginalProblems.Patterns.presents (fun x => x ≤ 2) false rows) :
+  RnHardWall.IsLimitOfHardWalls rows RnLimitIterationCode.iterationSup
+LogicUnity.CrossRepo.RnHardWallSigma.no_E_continuous_value {rows : OriginalProblems.Patterns.Rows}
+  (hR : OriginalProblems.Patterns.presents (fun x => x ≤ 2) false rows) :
+  ¬∃ H,
+      (∀ (n : ℕ), H (RnLimitIterationSource.repeated 0 n).t = RnLimitRowCode.value n) ∧
+        H (RnLimitRowCode.source 1).t = ⨆ m, H (LogicUnity.TrackA.U.E (m + 1) (RnLimitRowCode.source 1)).t ∧
+          ∃ c,
+            OriginalProblems.Patterns.pattern 2 c ∧
+              OriginalProblems.Patterns.valueIs rows 2 c (H (RnLimitRowCode.source 1).t)
+LogicUnity.CrossRepo.RnRevLexCodes.blockPat_isLeast_pure {rows : OriginalProblems.Patterns.Rows}
+  (hR : OriginalProblems.Patterns.presents (fun x => x ≤ 2) false rows) (k : ℕ) :
+  IsLeast {f | RnCorrespondenceCap.Cov rows (RnRevLex.blockPat k) f} (RnRevLex.revLexMin rows (RnRevLex.blockPat k))
+LogicUnity.CrossRepo.RnRevLexCodes.A2_isLeast_pure {rows : OriginalProblems.Patterns.Rows}
+  (hR : OriginalProblems.Patterns.presents (fun x => x ≤ 2) false rows) :
+  IsLeast {f | RnCorrespondenceCap.Cov rows RnRevLex.A2 f} (RnRevLex.revLexMin rows RnRevLex.A2)
+LogicUnity.CrossRepo.RnRevLexCodes.forkPat_isLeast_pure {rows : OriginalProblems.Patterns.Rows}
+  (hR : OriginalProblems.Patterns.presents (fun x => x ≤ 2) false rows) :
+  IsLeast {f | RnCorrespondenceCap.Cov rows RnRevLex.forkPat f} (RnRevLex.revLexMin rows RnRevLex.forkPat)
+'LogicUnity.CrossRepo.RnHardWall.hardWall_of_valueIs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnHardWall.not_valueIs_of_limit_hardWalls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnHardWall.not_valueIs_iSup_of_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnHardWallSigma.iterationSup_not_valueIs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnHardWallSigma.iterationSup_isLimitOfHardWalls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnHardWallSigma.no_E_continuous_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnRevLexCodes.blockPat_isLeast_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnRevLexCodes.A2_isLeast_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnRevLexCodes.forkPat_isLeast_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LogicUnity.CrossRepo.RnHardWall: 24 declarations, 23 theorems
+Checked LogicUnity.CrossRepo.RnHardWallSigma: 3 declarations, 3 theorems
+Checked LogicUnity.CrossRepo.RnRevLexCodes: 38 declarations, 28 theorems

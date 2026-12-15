@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-15",
+  "scope": "Fresh focused direct Lean compilation of RnSigmaIntervening against existing dependency artifacts, followed by an enforced module-wide transitive axiom audit and eight typed contract examples.",
+  "base_unity_revision": "c062796b488a40bc631af6bd3835489e2b5a3cf1",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "dependency_revisions": {
+    "lineages": "e407174128c3402a5e756de92daca94259c95631",
+    "lineages_papers": "a4df2fc9984afa17b6653d90d1c6e669ff97a660",
+    "mathlib": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56"
+  },
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "build": {
+    "command": "lean -o .lake/build/lib/lean/LogicUnity/CrossRepo/RnSigmaIntervening.olean LogicUnity/CrossRepo/RnSigmaIntervening.lean",
+    "returncode": 0,
+    "elapsed_seconds": 2.5026674270629883,
+    "output_bytes": 0,
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "audit": {
+    "command": "lean verification/i1/RnSigmaInterveningAudit.lean",
+    "returncode": 0,
+    "elapsed_seconds": 2.772367000579834,
+    "declarations": 44,
+    "theorems": 35,
+    "typed_interfaces": 8,
+    "output_file": "verification/results/rn-sigma-intervening-20261215.axioms.txt",
+    "output_sha256": "28e5eb8050cd9cbc229cef8bc9314f83442ca52a781587a454b4baffdcd09315"
+  },
+  "sha256": {
+    "LogicUnity/CrossRepo/RnSigmaIntervening.lean": "495814d8f1bada239efa8c3b7a5e03e9f05cef9820a41196d6b84c1134727101",
+    "verification/i1/RnSigmaInterveningAudit.lean": "f2438f086ff6621a7458aa83496bc041a648215e6b033d1081da530a0a8dc81a",
+    "LogicUnity/CrossRepo/RnLimitIterationCode.lean": "1146c9f21c5decea4f388fbf51ed2d6fee935a9594783854cd5b9225c6ba9e4d",
+    "LogicUnity/CrossRepo/RnLimitRowCode.lean": "df574818464fc667978256795e7f12644a3702f3f1550fd2aaa73212326ff29b",
+    "LogicUnity/CrossRepo/RnWrappingMinima.lean": "b7fab92f95c2bc5ccc76d514b84fe788d46bd6815b1694ee2a03dba18028794f",
+    "LogicUnity/CrossRepo/RnCodedMinima.lean": "ae698a861d5404adf3298d128c32dc34595b6043355790b70eb5bd2d89a46611",
+    "LogicUnity/CrossRepo/RnCrossBlockComparison.lean": "631c2ada71d2afe3c5aa470be6f0be7031a73280cc94b0e2020abfd8586881eb",
+    "LogicUnity/CrossRepo/RnCrossBlockCode.lean": "1b04e205fb962926d8aca9c28083b6116c26677e40e33a5c28fbcd1607d2ea3c"
+  },
+  "lineages_source_sha256": {
+    "Proofs/N61/StrictRows.lean": "21e8d9370b900813da6e13eb226f61033d8d7130f8869722bb806e517d355085",
+    "Proofs/N61/FiniteCodeExtensions.lean": "9b370543d46abf85debd215eac63985e82be3f809cca2c1690b05ee238b29694",
+    "Proofs/N61/OrderTwoSourceBridge.lean": "20e7ab928743de3faf9bf6d8d5e8067d0b781bcf39b87208173a4893d5530752",
+    "Proofs/N61/II3Reduction.lean": "7db79a1f2f6d3b0f9901247733ed2b998c92b6a6c6b27c78473936585d525d6c",
+    "OriginalProblems/Patterns.lean": "a826f5a57fb5fe8d769b5e8dd3030083fc488cfc65884168ee6e9f2027d8b85c"
+  },
+  "compiled_module_sha256": "a13480af1094980b16bbc7efcfd7b1dc9feb525b73d0043a299cb8fef3b29c9e",
+  "headline_hypothesis": "presents (fun k => k <= 2) false rows",
+  "proved": "The explicit five-point original code (full row one; only proper row-two edge 1 -> 2) has an attained unmarked canonical value v with iterationSup < v < RnCrossBlockCode.value 2 0. Consequently C(2,0) is not the least canonical value above iterationSup over the full valid-code domain.",
+  "not_claimed": "The five-point value is not identified as the least canonical value above iterationSup, and no numerical ordinal or Candidate A source identification is asserted."
+}

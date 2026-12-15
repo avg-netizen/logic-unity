@@ -1,0 +1,28 @@
+LogicUnity.CrossRepo.RnII3Canonical313.value_eq_canonical {c : ℕ} (hc : pattern 2 c) :
+  RnCarlson313.value c = canonicalValue 2 c
+LogicUnity.CrossRepo.RnII3Canonical313.valueIs_all_rows {c : ℕ} (hc : pattern 2 c) :
+  valueIs (canon (fun x => True) false) 2 c (RnCarlson313.value c)
+LogicUnity.CrossRepo.RnII3Canonical313.image_eq_canonicalRange :
+  RnCarlson313.value '' {c | pattern 2 c} = canonicalRange 2
+LogicUnity.CrossRepo.RnII3Canonical313.test_canonical {c d : ℕ} (hc : pattern 2 c) (hd : pattern 2 d) :
+  RnCarlson313.test (c, d) = true ↔ canonicalValue 2 c ≤ canonicalValue 2 d
+LogicUnity.CrossRepo.RnII3Canonical313.effectiveMinimaCompare_two : effectiveMinimaCompare 2
+LogicUnity.CrossRepo.RnII3Canonical313.ii3_two_canonical : ii3 2 ⋯ (canonicalAnswer 2)
+LogicUnity.CrossRepo.RnII3Canonical313.ii3_two_iff (θ : Ordinal.{0}) : ii3 2 ⋯ θ ↔ θ = canonicalAnswer 2
+LogicUnity.CrossRepo.RnII3Canonical313.complete_image_iso :
+  ↑(RnCarlson313.value '' {c | pattern 2 c}) ≃o ↑(Set.Iio (canonicalAnswer 2))
+LogicUnity.CrossRepo.RnII3Canonical313.ii3_two_iff_complete_image (θ : Ordinal.{0}) :
+  ii3 2 ⋯ θ ↔ Nonempty (↑(RnCarlson313.value '' {c | pattern 2 c}) ≃o ↑(Set.Iio θ))
+'LogicUnity.CrossRepo.RnII3Canonical313.value_eq_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnII3Canonical313.effectiveMinimaCompare_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnII3Canonical313.ii3_two_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnII3Canonical313.complete_image_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnII3Canonical313.ii3_two_iff_complete_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checked LogicUnity.CrossRepo.RnII3Canonical313 (9 declarations, 8 theorems)
+Checked Proofs.N61.OrderTwoSourceBridge (10 declarations, 9 theorems)
+Checked Proofs.N61.II3Reduction (13 declarations, 7 theorems)
+Checked Proofs.N61.WilkenII3Bridge (6 declarations, 5 theorems)

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-15",
+  "scope": "Original all-row order-two II-3 integration at canonicalAnswer 2; full valid-code scalar comparison and complete-image equality.",
+  "unity_parent_revision": "c062796b488a40bc631af6bd3835489e2b5a3cf1",
+  "lineages_revision": "e407174128c3402a5e756de92daca94259c95631",
+  "lineages_selected_sources_match_revision": true,
+  "alexander_revision": "b691bdd6d9198216f557ff0f2db351cef1cb0951",
+  "alexander_selected_import_count": 132,
+  "alexander_selected_sources_match_revision_ignoring_modes": true,
+  "mathlib_revision": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "compiler": "Lean 4.32.0-rc1, x86_64-unknown-linux-gnu, b4812ae53eea93439ad5dce5a5c26591c31cb697",
+  "verification_method": "Fresh direct Lean compilation of the three selected upstream modules into a writable overlay, followed by fresh new-module compilation and an enforced transitive axiom audit importing that overlay. Other dependency artifacts reused. No full library build.",
+  "checks": [
+    {
+      "name": "ii3-upstream-II3Reduction",
+      "exit_code": 0
+    },
+    {
+      "name": "ii3-upstream-OrderTwoSourceBridge",
+      "exit_code": 0
+    },
+    {
+      "name": "ii3-upstream-WilkenII3Bridge",
+      "exit_code": 0
+    },
+    {
+      "name": "ii3-build",
+      "exit_code": 0
+    },
+    {
+      "name": "ii3-audit",
+      "exit_code": 0
+    }
+  ],
+  "commands": [
+    "cd /srv/vault/projects/inverse/logic-lineages/lean && /tmp/logic-unity-i1-20261215/run-ii3-lean.sh -o /tmp/logic-unity-i1-20261215/ii3-upstream-build/Proofs/N61/II3Reduction.olean Proofs/N61/II3Reduction.lean",
+    "cd /srv/vault/projects/inverse/logic-lineages/lean && /tmp/logic-unity-i1-20261215/run-ii3-lean.sh -o /tmp/logic-unity-i1-20261215/ii3-upstream-build/Proofs/N61/OrderTwoSourceBridge.olean Proofs/N61/OrderTwoSourceBridge.lean",
+    "cd /srv/vault/projects/inverse/logic-lineages/lean && /tmp/logic-unity-i1-20261215/run-ii3-lean.sh -o /tmp/logic-unity-i1-20261215/ii3-upstream-build/Proofs/N61/WilkenII3Bridge.olean Proofs/N61/WilkenII3Bridge.lean",
+    "cd /tmp/logic-unity-i1-20261215/project/lean && /tmp/logic-unity-i1-20261215/run-ii3-lean.sh -o .lake/build/lib/lean/LogicUnity/CrossRepo/RnII3Canonical313.olean LogicUnity/CrossRepo/RnII3Canonical313.lean",
+    "cd /tmp/logic-unity-i1-20261215/project/lean && /tmp/logic-unity-i1-20261215/run-ii3-lean.sh -o /tmp/logic-unity-i1-20261215/RnII3Canonical313Audit.olean verification/i1/RnII3Canonical313Audit.lean"
+  ],
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit_modules": {
+    "LogicUnity.CrossRepo.RnII3Canonical313": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "Proofs.N61.OrderTwoSourceBridge": {
+      "declarations": 10,
+      "theorems": 9
+    },
+    "Proofs.N61.II3Reduction": {
+      "declarations": 13,
+      "theorems": 7
+    },
+    "Proofs.N61.WilkenII3Bridge": {
+      "declarations": 6,
+      "theorems": 5
+    }
+  },
+  "audited_declarations": 38,
+  "audited_theorems": 29,
+  "typed_examples": 5,
+  "new_source_warnings": [],
+  "existing_upstream_warnings": [
+    "Proofs/N61/OrderTwoSourceBridge.lean:72:47: unused variable name j"
+  ],
+  "no_sorry_admit_new_axioms_or_native_decide": true,
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/RnII3Canonical313.lean": "8b062d35216dc58ae56e451ed0fc7ffeb142c4a5e4c5ea1e332e11ecdf7edd83",
+    "lean/verification/i1/RnII3Canonical313Audit.lean": "2d3c49aafaddf53355480501cd1f56809efeadbad6dea510d3b621cba9136567"
+  },
+  "upstream_source_sha256": {
+    "lean/Proofs/N61/II3Reduction.lean": "7db79a1f2f6d3b0f9901247733ed2b998c92b6a6c6b27c78473936585d525d6c",
+    "lean/Proofs/N61/OrderTwoSourceBridge.lean": "20e7ab928743de3faf9bf6d8d5e8067d0b781bcf39b87208173a4893d5530752",
+    "lean/Proofs/N61/WilkenII3Bridge.lean": "f974d2c3224630f3d051cb3476b4e7f8f6171a80819a86b2b9ef29c69e64bf37"
+  },
+  "hypotheses": {
+    "value_eq_canonical": "pattern 2 c",
+    "test_canonical": "pattern 2 c and pattern 2 d",
+    "effectiveMinimaCompare_two": "none",
+    "ii3_two_canonical": "none"
+  },
+  "remaining": "Identify canonicalAnswer 2 with an independently specified ordinal or calibrated complete effective quotient. The result does not assert global coordinatewise least signed covers or a Candidate A limit correspondence."
+}

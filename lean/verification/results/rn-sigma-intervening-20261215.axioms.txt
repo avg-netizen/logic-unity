@@ -1,0 +1,15 @@
+'LogicUnity.CrossRepo.RnSigmaIntervening.code_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnSigmaIntervening.value_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnSigmaIntervening.sibling_source_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnSigmaIntervening.iterationSup_lt_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnSigmaIntervening.value_lt_chain_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnSigmaIntervening.intervening_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnSigmaIntervening.chain_value_not_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2202203789742494500993166173891406165128889294763868765807034312580990687693471797111752773220072316374945733676099244641815948152042891615455443844224595965215726331141373792596060180582067353989927527206106825832352276953093156305326586457002844844661234012471947566350124167869139736029238828776194614181876384736952664344539927504607514349483669
+RnSigmaIntervening audit passed: 44 declarations, 35 theorems; 8 typed interfaces; allowed axioms propext, Classical.choice, Quot.sound

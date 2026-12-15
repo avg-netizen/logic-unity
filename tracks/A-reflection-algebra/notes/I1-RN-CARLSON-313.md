@@ -39,7 +39,7 @@ Keep the signed semantics and copy results. Defer a full rebuild or completion o
 
 A useful completion target would be a total algorithm deciding each signed row on canonical codes, proved correct against `RnWilken313.agree`, together with an explicit interval comparison to the intended core. This is a separate route to effective signed relations. The comparison of unmarked maxima above uses only the selected Wilken imports.
 
-The calculation does not identify the order type of the image of **unmarked** maxima with the pointed core. The original `ii3` also quantifies over the language allowing every row. The two-row translation alone cannot remove those extra predicates. No ordinal calibration for Candidate A, transfer to moving embeddings, or WQO claim follows here.
+The calculation does not identify the order type of the image of **unmarked** maxima with the pointed core. The [original all-row integration](I1-RN-II3-CANONICAL-313.md) combines this signed comparator with the existing upstream `orderTwo_value_eq_any` bridge. It proves `effectiveMinimaCompare 2`, original `ii3 2` at `canonicalAnswer 2`, and equality of the complete unmarked-value images. The remaining ordinal-identification problem is the complete image, not its pointed-core bound or its horizon. The scalar argument uses agreement below `coreBound`; global coordinatewise leastness against signed competitors whose later coordinates leave that core requires a separate theorem. No ordinal calibration for Candidate A, transfer to moving embeddings, or WQO claim follows here.
 
 ## Verification
 

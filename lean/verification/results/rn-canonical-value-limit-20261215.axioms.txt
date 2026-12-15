@@ -1,0 +1,17 @@
+'LogicUnity.CrossRepo.RnCanonicalValueLimit.valueIndex_least_above_iSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnCanonicalValueLimit.iterationSup_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnCanonicalValueLimit.below_iterationSup_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnCanonicalValueLimit.E_index_iSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RnCanonicalValueLimit.canonical_intervening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RnCanonicalValueLimit.canonical_limit_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checked LogicUnity.CrossRepo.RnCanonicalValueLimit: 17 declarations, 15 theorems; 3 typed contracts
