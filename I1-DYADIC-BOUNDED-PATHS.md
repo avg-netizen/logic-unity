@@ -1,0 +1,23 @@
+# Arc 1: one value of F for a whole bounded-width raw tree
+
+Here F is Laver's function in the dyadic table quotient, not the ordinal-valued gain hierarchy. Assume F is total. Fix a valid tape P and a positive integer B. Call an edge B-controlled if it is a literal raw call (any unary call, or E(P,m) with 1 ≤ m ≤ B), optionally followed by taking a prefix of length at least two.
+
+One initial natural-number chart and one entry F(B + |P|) suffice for **all** B-controlled paths from P. The width may change at each E edge. Every path has length strictly below 2^(F(B+|P|)+1), every tape Q on it has |Q|+1 ≤ F(B+|P|), and every literal numeric evaluation f(Q,m) with 1 ≤ m ≤ B satisfies 2^f(Q,m) ≤ F(B+|P|), with stack fuel 2^(F(B+|P|)+1). The bound is on depth and output, not number of operations or an ordinal rank. In particular this applies to bounded-width descendants of p_BO and of its gain-2 child; the entry is for the root, not for the potentially bigger descendant.
+
+## Why the same witness works
+
+The first three pins c,x,y support a lining of length B. It can be shortened without moving either endpoint. To remove one link, write the final pair as a sending c to z to z', and b sending c to z' to y. Put t = b·a. The application law gives crit(t) = z', t(z') = b(z), t(b(z)) = y, and t fixes z. Approximate the composition t∘t∘a on the initial segment through z by one word. The word has critical point c and sends c to z to y, removing the intermediate link. Repeat to any positive width m ≤ B.
+
+An E edge uses the shortened m-lining, but the old B-lining remains available because the three low pins do not change. M preserves the same pins. Deletion, successor syntactic edges, and prefix cuts restrict the chart. The cap never increases. At each literal call the natural-number dyadic key decreases strictly; a prefix cut never increases it. This is a simultaneous simulation, not a union of separately terminating fixed-input evaluator runs.
+
+## What would still prove raw rank
+
+Under total F a bad path must use unbounded E widths on every tail. Even on a first-bad-prefix spine, the widths **needed** to reach the next unique bad prefix cannot be bounded on any tail. Taking deliberately bigger E children does not explain this obstruction.
+
+Separate finite depth for all width ceilings does not imply well-foundedness by itself. For example, let E(L_k,m) return M_k when m ≥ k and a terminal state otherwise, and let M(M_k)=L_(k+1). Each bounded-width subgraph terminates, but choosing m=k creates an infinite path. This is a quantifier control, not a counterexample in Qi's rewrite system. One possible sufficient missing lemma is that any raw counterexample admits one bounded-width cut spine. Another route would be a single well-founded cap/action construction that can use all widths.
+
+## Testing the ordinal lift
+
+The actual shift by application of u_2 sends each generator orbit pin κ_j, j≥2, to κ_(j+1) and carries the source fit for B to B+1. The fixed-shift direct limit cannot embed in a well-order: the stage-B copies of κ_2 descend strictly. A moving shift by u_(B+1) also carries the fits and its **orbit rail** has a limit of order type ω+ω. This alternative therefore passes the order-only test. But its source chart starts 0,1,ω,ω+1, and even the second base row /1 requires an increasing action sending 1 to ω and ω to ω+1. On the full ordinal segment there is nowhere to send 2. Extra points and enough room between moving pins are essential. This does not refute a lift on a larger carrier with the appropriate intervals and observer, or Total F ⇒ general_i1.
+
+Lean: AppLiningShorten, AppDyadicBoundedPaths, AppOrbitGluing.
