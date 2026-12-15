@@ -377,3 +377,48 @@ Neither the two-scale age nor the first nonterminal lower
 bound is a global categoricity or a consistency lower bound.
 The shape of the first possible nonterminal row at higher
 caps remains open.
+
+## Checked interval geometry and a sufficient covering WQO
+
+`ReflectionWaveGeometry` checks the endpoint arithmetic in
+compressed coordinates before multiplying on the left by ρ.
+Any two listed intervals coincide, are strictly separated, or
+are strictly nested; strict containment requires an ordinary
+wave inside the long wave of its own block. Three strict levels
+are impossible. Lean checks an actual nested pair in the
+formula, the physical cutoff identity, the next-multiple lower
+bound, and the fact that a nonzero finite passive offset cannot
+hit any multiple of ρ. The link from these endpoints to the
+canonical full diagram is still the paper classification.
+
+A finite induced diagram in this region has a two-level word
+code. Its outer tokens are free points and maximal active
+blocks. The payload of a block, between its two endpoints,
+is the original first-wave word of free points and ordinary
+active intervals. An interval counts as active in a finite
+diagram only when its two endpoints and at least one interior
+point are selected, so its complete ternary row relation is
+visible. Selected points from an incomplete interval cause
+no extra active token.
+
+`ReflectionTwoScaleCoverings` checks a decidable sufficient
+relation and proves it is a WQO. Match an order-preserving
+subsequence of outer tokens, matching free points only to
+free points. Match active blocks only to active blocks, and
+within each block use the existing first-wave sublist cover.
+To see this gives induced covers of the paper layout, map the
+two outer endpoints and map the payload by the chosen inner
+cover. A source active pair maps to one target active pair;
+an unchosen target block cannot produce an extra row on the
+selected points because its endpoints were not both chosen.
+The same holds for unchosen inner intervals. Therefore the
+true row atoms on the image are exactly those of the source,
+including all lengths and steps. This proves WQO for the
+induced-cover relation in this fragment, via the sufficient
+checked subrelation and the paper representation.
+
+The sufficient relation is not an exact semantic comparator.
+Two free points, for example, embed into two of the three
+points of a single active triple and create no row atom;
+the block matcher forbids that mapping. No claim about
+coverings beyond the two-scale region follows.
