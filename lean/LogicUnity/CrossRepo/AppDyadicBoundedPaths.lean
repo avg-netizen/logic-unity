@@ -74,12 +74,14 @@ def CanShorten (H : Leveled) : Prop :=
   ∀ {c n m x y : ℕ}, 0<m → m≤n →
     LinedC (canonicalAlgebra H) c n x y → LinedC (canonicalAlgebra H) c m x y
 
-theorem Chart.edge (C : Chart H B P) (short : CanShorten H)
+theorem Chart.edge_semantic (C : Chart H B P) (short : CanShorten H)
     {j : ℕ} (run : rawStep P j = some Q) (fits : Raw.case P = .limit → j+1≤B) :
-    ∃ D : Chart H B Q, D.cap.top ≤ C.cap.top ∧ fuelKey D.cap < fuelKey C.cap := by
+    ∃ D : Chart H B Q, D.cap.top ≤ C.cap.top ∧
+      Relation.TransGen Capped.Below D.cap C.cap ∧ ∀ i≤2, D.pins i=C.pins i := by
   have vQ := raw_call_valid C.valid run
   have cut (eq : Q=P.dropLast) : ∃ D : Chart H B Q,
-      D.cap.top ≤ C.cap.top ∧ fuelKey D.cap < fuelKey C.cap := by
+      D.cap.top ≤ C.cap.top ∧ Relation.TransGen Capped.Below D.cap C.cap ∧
+          ∀ i≤2, D.pins i=C.pins i := by
     have len : Q.length < P.length := by
       have := C.valid.base_len
       rw [eq,List.length_dropLast]
@@ -91,7 +93,7 @@ theorem Chart.edge (C : Chart H B P) (short : CanShorten H)
     let cap : Capped (canonicalAlgebra H) :=
       ⟨C.pins (Q.length+1),w,rows_last_crit_lt rows vQ C.mono wl⟩
     have down : cap.top < C.cap.top := C.top.symm ▸ C.mono (by omega)
-    exact ⟨⟨vQ,C.pins,C.mono,_,rows,cap,wl,rfl,C.lined⟩,down.le,fuelKey_lt (Or.inl down)⟩
+    exact ⟨⟨vQ,C.pins,C.mono,_,rows,cap,wl,rfl,C.lined⟩,down.le,.single (Or.inl down),fun _ _ => rfl⟩
   cases tag : Raw.case P with
   | zero => simp [rawStep,tag] at run
   | del =>
@@ -114,16 +116,27 @@ theorem Chart.edge (C : Chart H B P) (short : CanShorten H)
       exact C.lined
     exact ⟨⟨valid,ψ,mono,ws,rows,child,last,ht,old⟩,
       (ct.trans (congrArg Capped.top peq)).le,
-      (fuelKey_lt down).trans (peq ▸ fuelKey_lt up)⟩
+      (Relation.TransGen.single down).tail (peq ▸ up),keep⟩
   | M =>
     by_cases h : j=0
     · have call : M P = some Q := by simpa [rawStep,tag,h] using run
-      obtain ⟨ψ,ws,parent,child,mono,valid,rows,last,word,top,ct,ht,down,_,lined⟩ :=
+      obtain ⟨ψ,ws,parent,child,mono,valid,rows,last,word,top,ct,ht,down,keep,lined⟩ :=
         realize_M C.valid C.rows C.mono C.last call C.lined
       have peq : parent = C.cap := capped_eq (top.trans C.top.symm) word
       exact ⟨⟨valid,ψ,mono,ws,rows,child,last,ct,lined⟩,
-        (ht.trans (congrArg Capped.top peq)).le,peq ▸ fuelKey_lt down⟩
+        (ht.trans (congrArg Capped.top peq)).le,.single (peq ▸ down),keep⟩
     · simp [rawStep,tag,h] at run
+
+theorem Chart.edge (C : Chart H B P) (short : CanShorten H)
+    {j : ℕ} (run : rawStep P j = some Q) (fits : Raw.case P = .limit → j+1≤B) :
+    ∃ D : Chart H B Q, D.cap.top ≤ C.cap.top ∧ fuelKey D.cap < fuelKey C.cap := by
+  obtain ⟨D,le,path,_⟩ := C.edge_semantic short run fits
+  have descent {x y : Capped (canonicalAlgebra H)}
+      (h : Relation.TransGen Capped.Below x y) : fuelKey x<fuelKey y := by
+    induction h with
+    | single h => exact fuelKey_lt h
+    | tail h e ih => exact ih.trans (fuelKey_lt e)
+  exact ⟨D,le,descent path⟩
 
 theorem Chart.move (C : Chart H B P) (short : CanShorten H) (step : Move B R P) :
     ∃ D : Chart H B R, D.cap.top ≤ C.cap.top ∧ fuelKey D.cap < fuelKey C.cap := by
@@ -220,6 +233,7 @@ theorem controlled_output_of_F (h : ∀ k, ∃ q, evalL q (uL k) ≠ 2^q)
   have bd : 2^u ≤ D.cap.top := by omega
   exact ⟨u,eval_sound run,bd.trans (cap ▸ top),run⟩
 
+#print axioms Chart.edge_semantic
 #print axioms path_budget_of_F
 #print axioms first_bad_unbounded_required_width
 #print axioms controlled_output_of_F
