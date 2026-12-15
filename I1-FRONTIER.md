@@ -50,7 +50,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppSourceSupply`: in an embedding algebra on ℕ, every valid tape and every positive input have a coherent row realization and source lining, by local composition approximation and actual orbit tail shifts. This does not give one tape realization for all inputs. See `I1-APP-FINITE-SOURCE-SUPPLY.md`.
 - [Lean] `AppSuccessorChunks`: the exact literal successor unfolding supplies all 2^m deleted-pattern calls at changing inputs. Adjacent chunks share the input/output pin, and the final block inherits the original cap with a two-application descent. See `I1-APP-SUCCESSOR-CHUNKS.md`.
 - [Lean] `AppSemanticEvaluator`: all five numeric clauses satisfy the joint computation-and-lining theorem under well-founded capped application. One common active table observation per cap suffices. See `I1-APP-SEMANTIC-EVALUATOR.md`.
-- [open] Derive the action and bounded observation interface in a canonical model. A common ω-lined realization and unconditional rank existence remain open. The moving-realization sweep remains queued.
+- [Lean] `AppDyadicCritical.total_of_F`: the actual dyadic quotient supplies both the semantic action and the fixed observation at every cap. Laver F total implies numeric Qi f total, with no extra model assumption. See `I1-APP-DYADIC-CRITICAL.md`.
+- [open] The converse from numeric f to F, a common ω-lined realization, and unconditional raw rank existence. The moving-realization sweep remains queued.
 
 ## Components
 

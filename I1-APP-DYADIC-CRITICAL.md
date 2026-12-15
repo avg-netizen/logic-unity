@@ -1,0 +1,38 @@
+# From Laver F to Qi's numeric f in the actual dyadic tables
+
+**[Lean]** `AppDyadicCritical.total_of_F`: if every term
+`u_k = 1 · (1 · … · 1)` is nonzero in some dyadic Laver table,
+then for every valid literal basic Laver pattern `P` and positive
+`m`, there is exactly one `v` with `QiEvaluator.Computes P m v`.
+There is no external action-model assumption. The premise is the
+totality statement for F used in this repository.
+
+The adapter uses the [Dougherty–Jech construction, §§4 and 7](https://arxiv.org/abs/math/9209202),
+but works directly on Unity's one-generator terms and Lineages' literal
+finite tables. The input algebra uses only application and does not
+formalize the full two-sorted structure.
+
+1. `absorb` proves the depth bound that upgrades the generator-orbit
+   premise to eventual nonzero observation for every term.
+2. The critical point is the largest zero level. Acting at `k`
+   is the signature of application to the actual dyadic column
+   `2^k`. The first-hit period divides the dyadic table size; the
+   period at the next level can at most double. This checks the
+   strict action law on ℕ. The same first-hit test
+   proves replacement by the dyadic column of the argument's
+   signature, giving the critical point of application. Actual
+   dyadic LD then gives compatibility of application and the action.
+3. Quotient by equality at all finite levels. The class of a term has
+   the same observations as that term. At each cap, the cap itself is
+   a common active level for all words of smaller critical point, by
+   the exact largest-zero criterion. Apply the semantic evaluator.
+
+Lean 4.32.0-rc1 checked 18 declarations with only `propext`,
+`Classical.choice`, `Quot.sound`. The proof uses the all-level
+dyadic LD, homomorphism and period lemmas from Lineages, not bounded
+table experiments.
+
+This is the **forward** direction for the **numeric** evaluator.
+No converse, eventual termination of F in ZFC, rank existence for all
+raw patterns, totality for structured yarns, or full Carlson/Wilken I-1
+is claimed.
