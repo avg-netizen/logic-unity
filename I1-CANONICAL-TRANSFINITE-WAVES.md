@@ -514,3 +514,22 @@ on the index tails. In particular it does not leave a separate
 winning-strategy hypothesis on the caller. Four standard-axiom
 checks. The actual ordinal chart construction and pure ordinal
 sentence equivalence are still not formalized here.
+
+## Concrete charts for the ordinary successor wave
+
+`ReflectionPureTailChart` constructs the order/row chart on the
+actual capped ordinal views when all visible tuples lie in a
+common prefix. The map splits them into that full prefix, a
+pure-order open tail, and the paired cap. It proves its support
+criterion from bounds on earlier roofs plus exclusion of step
+one at the cap. Ordinal subtraction supplies actual order
+isomorphisms of the tails with initial segments of lengths
+ρ and ρ·2, even after choosing a larger cut to include any
+finite tuple. `ordinary_wave` now yields a native canonical
+fact for every proposed terminal row in the ordinary wave,
+from the earlier-roof bounds, exclusion of step one, and
+the pure sentence equivalence ρ ≡ ρ·2. Eight axioms printed,
+all standard. This does not supply that pure sentence
+equivalence in Lean, nor the actual charts for the long-wave
+tails with nonempty row data. The full ordinal classification
+is still a paper proof.
