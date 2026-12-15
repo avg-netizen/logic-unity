@@ -909,3 +909,22 @@ must be strictly above `C`. If some scale has no visible marker
 in `[C,c)`, `fixes_limit_of_gap` fixes `C` for every such map,
 because its image cannot move left and cofinality rules out moving
 right into the gap.
+
+### The full strip before the first double limit
+
+`ReflectionPostLimitUniform.exact_below_double` extends the complete
+native classification to **every cap c < C+C**. There are no extra
+rows: the literal pairs are exactly the finite-scale intervals with
+heads `B_h(2i+1)` and roofs `B_h(2i+2)`, with arbitrary increasing
+interior pins and the exact terminal length condition. This is not
+merely classification of a proposed model.
+
+The proof uses the full unbounded suffix of older finite heights to
+define and enumerate each closed boundary grid. Above C, a chosen
+local cutoff `C+B_(n+1)` bounds only the **new** roofs; a derivative
+with no new marker pins C as an elementary anchor. Since
+`grid_h(C+r)=C+grid_h(r)` at every finite height, relative names start
+at C and the checked inner-cell arguments apply without a bound on
+older heights. Limit-index stops inside this strip give empty caps
+by cofinal relative names. This argument intentionally excludes
+`C+C`, where all finite scales can again be cofinal.
