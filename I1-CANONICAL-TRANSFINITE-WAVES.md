@@ -806,3 +806,20 @@ corresponding original diagrams' exact covering. Partial inputs are
 compared by their specified least charts, not by an existential
 choice among other realizations. No covering WQO beyond the
 two-scale cutoff is claimed.
+
+## Uniform arithmetic and first-order tests for further scales
+
+For widths ρ^(h+1), Lean checks strict separation within a scale,
+and strict separation or nesting across distinct scales. The
+placement at an allowed smaller scale is pointwise no later than
+any placement at a larger scale. In the geometric model the roof
+derivative removes exactly the lowest allowed scale, and the closed
+derivative grid is the expected even-multiple grid. Finite names in
+that grid detect ordinal divisibility. The actual first-order
+next-marker transport is checked for arbitrary finite roof and
+marker levels, including visibility at a genuinely accumulating
+masked cap. In the full checked two-scale diagram this identifies
+the second-scale roofs and excludes visible third-scale roofs.
+No higher-scale native row existence is concluded from the abstract
+arithmetic; a full row chart for lower-scale material at the next
+long-wave move is still required.
