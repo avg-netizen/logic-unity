@@ -1,0 +1,75 @@
+{
+  "date_utc": "2026-12-15T00:11:07.998152+00:00",
+  "github_base_commit": "ceeffa058c3847b7fff8cb474436d77f7d3f845c",
+  "local_checkout_git_head": "b243a16bb08c3e1b9b3aefa387ebbe79c5930387",
+  "published_base_snapshot": {
+    "commit": "ceeffa058c3847b7fff8cb474436d77f7d3f845c",
+    "previously_published_files_checked": 18,
+    "git_blob_mismatches": 0
+  },
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "compiler_release": "https://github.com/leanprover/lean4/releases/tag/v4.32.0-rc1",
+  "verification_scope": "Freshly compiled four new modules from the recorded sources using existing verified dependency caches, then checked 19 typed examples and 52 required public interfaces and transitively collected axioms for all theorem declarations in the four new namespaces. This is a focused rebuild, not a full-project rebuild. Proper-pair existence remains explicit for first-pair and wrapping realizations. The numerical weaker gap follows from the pure-R2 presentation alone, with coverability and greatest-coordinate hypotheses for diagrams; the full numerical first-pair classification is not claimed.",
+  "reproduce_configured_checkout": [
+    "lake build LogicUnity.CrossRepo.RnAncestorSupply LogicUnity.CrossRepo.RnFirstPairMinima LogicUnity.CrossRepo.RnEpsilonLowerBound LogicUnity.CrossRepo.RnWrappingMinima",
+    "lake env lean verification/i1/RnFirstPairAudit.lean"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "builds": [
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnAncestorSupply.lean",
+      "exit_code": 0,
+      "seconds": 2.06,
+      "output": "'LogicUnity.CrossRepo.RnAncestorSupply.higher_predecessors_reach_target' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnAncestorSupply.ancestorSupply_of_higher' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnAncestorSupply.ancestorSupply_of_second' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnAncestorSupply.exactWrapped_isLeast_top_of_second' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnAncestorSupply.unit_wrapping_consistent_of_presents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnAncestorSupply.unit_wrapping_exact_top_of_presents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "module": "LogicUnity.CrossRepo.RnAncestorSupply"
+    },
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnFirstPairMinima.lean",
+      "exit_code": 0,
+      "seconds": 2.05,
+      "output": "",
+      "module": "LogicUnity.CrossRepo.RnFirstPairMinima"
+    },
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnEpsilonLowerBound.lean",
+      "exit_code": 0,
+      "seconds": 2.41,
+      "output": "'LogicUnity.CrossRepo.RnEpsilonLowerBound.lastExponent_lt_of_strict_pureR1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEpsilonLowerBound.no_cofinal_pureR1_predecessors_of_le_epsilon' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEpsilonLowerBound.epsilon_lt_second_source' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEpsilonLowerBound.epsilon_gap_of_presents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEpsilonLowerBound.epsilon_and_successor_extents_excluded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnEpsilonLowerBound.no_epsilon_extent_limit_of_presents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "module": "LogicUnity.CrossRepo.RnEpsilonLowerBound"
+    },
+    {
+      "file": "lean/LogicUnity/CrossRepo/RnWrappingMinima.lean",
+      "exit_code": 0,
+      "seconds": 2.02,
+      "output": "'LogicUnity.CrossRepo.RnWrappingMinima.minimumMap_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnWrappingMinima.wrapped_isLeast_positive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LogicUnity.CrossRepo.RnWrappingMinima.wrapped_isLeast_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LogicUnity.CrossRepo.RnWrappingMinima.wrapped_unique_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "module": "LogicUnity.CrossRepo.RnWrappingMinima"
+    }
+  ],
+  "source_sha256": {
+    "lean/LogicUnity/CrossRepo/RnAncestorSupply.lean": "ec68e686bf3b7ccc8145bb6d496ea5d2429b1c1bb0a921db8e89d75fefdf2c6e",
+    "lean/LogicUnity/CrossRepo/RnFirstPairMinima.lean": "ab9004a33e1d1a2c598b3fd0b51bd776b78ea0dd3b96fbae284199476f6e0a79",
+    "lean/LogicUnity/CrossRepo/RnEpsilonLowerBound.lean": "f50f0188352731aedf7baae9bce5bb0edd61c1a971a256313339a906694b6813",
+    "lean/LogicUnity/CrossRepo/RnWrappingMinima.lean": "b7fab92f95c2bc5ccc76d514b84fe788d46bd6815b1694ee2a03dba18028794f",
+    "lean/verification/i1/RnFirstPairAudit.lean": "af63649be1ebe8b0fa931875d7187bdd5c13367df84b6cf50d04dc3a7dc2a4b0"
+  },
+  "status": "passed",
+  "audit": {
+    "file": "lean/verification/i1/RnFirstPairAudit.lean",
+    "exit_code": 0,
+    "seconds": 3.31,
+    "output": "R_n first-pair audit: 11 theorems in LogicUnity.CrossRepo.RnAncestorSupply\nR_n first-pair audit: 17 theorems in LogicUnity.CrossRepo.RnFirstPairMinima\nR_n first-pair audit: 15 theorems in LogicUnity.CrossRepo.RnEpsilonLowerBound\nR_n first-pair audit: 15 theorems in LogicUnity.CrossRepo.RnWrappingMinima\nR_n first-pair axiom audit passed for 58 theorems, including 52 required interfaces; allowed axioms: propext, Classical.choice, Quot.sound\n",
+    "theorems_checked": 58,
+    "required_interfaces": 52,
+    "typed_examples": 19,
+    "namespace_counts": {
+      "RnAncestorSupply": 11,
+      "RnFirstPairMinima": 17,
+      "RnEpsilonLowerBound": 15,
+      "RnWrappingMinima": 15
+    }
+  }
+}
