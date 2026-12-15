@@ -1,6 +1,8 @@
 # Exact terminal waves through ω^(ω·3)
 
-**Status.** The full canonical classification through ω^(ω·3) is
+**Status.** Native classification is now checked at every finite scale and
+joined below C=ω^(ω²), with no row at C. The original two-scale
+classification through ω^(ω·3) is
 checked in Lean, as is the strict bound ω^(ω·3)+θ·2 on nonterminal
 roofs, where θ=ω^(ω+ω). See `ReflectionTwoScaleExact.exact_two_scale`
 and `nonterminal_above_two_scale`. The signed two-scale pointwise least-chart algorithm is now checked.
@@ -847,3 +849,25 @@ charts supply a native elementary map from ω^(ω·3). All and only the
 legal terminal tuples with that head occur there. The result adds
 one complete third-scale interval. The finite two-scale solver and
 WQO remain bounded by their original cutoff.
+
+## Uniform native classification up to ω^(ω²)
+
+`ReflectionUniformScaleExact.exact_finite_scales` checks the native
+layout uniformly through ρ^(n+2), for every natural n. The proof
+uses strong induction on the target cap and inward induction on the
+scale of the containing cell. At each scale, actual earlier roofs
+give the correct closed-grid markers. Relative fixed names exclude
+smaller limit candidates; the full scaled local charts give the
+unconditional affirmative long rows at the proper cell ends.
+Unique earlier heads exclude nonterminal candidates during the
+induction rather than assuming a terminal cutoff.
+
+`ReflectionAllFiniteScales.exact_below_limit` gives the full literal
+row classification at every c<C, where C=ρ^ω=ω^(ω²): the head and roof
+are successor pairs on one finite scale grid, with exactly the legal
+terminal tuples in between. At C each finite roof derivative is
+cofinal. Every shorter source misses some such level, so there is
+no native row at C. Unique heads through C force every nonterminal
+roof strictly above C+θ+θ. The first infinite-scale wave remains
+open. The fully checked signed solver and WQO in this note still
+concern the two-scale initial fragment.

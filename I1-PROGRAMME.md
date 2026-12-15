@@ -38,7 +38,7 @@ long interval and strictly excluding nonterminal roofs through
 The complete executable signed-chart solver gives pointwise least
 realizations, or exact rejection, in this two-scale fragment. Its actual
 finite age is well-quasi-ordered under exact induced covers. These are
-local results, not the general core, global WQO or large-cardinal calibration. The first native third-scale interval ω^(ω·3)→ω^(ω·3)·2 is also checked, independently of the two-scale solver.
+local results, not the general core, global WQO or large-cardinal calibration. The full native geometric classification is also checked at every finite scale and through its empty limit cap C=ω^(ω²). The first infinite-scale construction and the unrestricted programme remain open.
 
 ## 3. The ladder of regimes
 
