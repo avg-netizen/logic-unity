@@ -1,9 +1,9 @@
 # First infinite-scale wave at C+C: finite-type pumping
 
-Status: **paper proof**, not yet a Lean theorem. The actual native
-classification strictly below C+C and the reduction at its cap are
-already checked. This argument proves the missing elementary map if
-formalized; it does not supply a G35 translated overlap or prove the
+Status: **Lean checked**. `AdjoinNativeCap.firstInfiniteCapMap`,
+`first_infinite_wave`, and `exact_first_double_limit` give the full
+map and classification at C+C, with standard axioms only. The
+argument does not supply a G35 translated overlap or prove the
 unrestricted I-1 programme.
 
 Write ρ=ω^ω, B_h=ρ^(h+1), C=ρ^ω. Let A be the literal signed row

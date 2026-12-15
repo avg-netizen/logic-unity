@@ -38,7 +38,7 @@ long interval and strictly excluding nonterminal roofs through
 The complete executable signed-chart solver gives pointwise least
 realizations, or exact rejection, in this two-scale fragment. Its actual
 finite age is well-quasi-ordered under exact induced covers. These are
-local results, not the general core, global WQO or large-cardinal calibration. The full native geometric classification is also checked at every finite scale and through its empty limit cap C=ω^(ω²). The first infinite-scale construction and the unrestricted programme remain open.
+local results, not the general core, global WQO or large-cardinal calibration. The full native geometric classification is also checked at every finite scale and through its empty limit cap C=ω^(ω²). The first infinite-scale construction is now Lean-checked: the native cap map fixes all points below C and sends C to C+C, giving an exact native row classification through C+C. See [the powered-cut proof](I1-FIRST-INFINITE-WAVE-PROOF.md). This neither gives a G35 overlap nor settles the unrestricted programme.
 
 ## 3. The ladder of regimes
 

@@ -956,3 +956,21 @@ cannot be detected by a single existential or universal block with
 quantifier-free matrix. These folds depend on the witnesses and
 do not yet provide a coherent strategy through alternating
 quantifiers.
+
+### The first infinite-scale row, Lean checked
+
+The [powered-cut argument](I1-FIRST-INFINITE-WAVE-PROOF.md) completes
+the classification **at** C+C. The unique possible cap push is
+elementary: it fixes every ordinal below C and sends C to C+C.
+Thus `[C,C+1,C+C]/2` is native. Every native row at C+C is a
+strictly increasing tuple with head C, step l≥2, and exactly l+1
+entries; every such tuple is realized.
+
+The kernel proof transports a depth-dependent finite game through
+cofinally many powered cuts, then restores the common named prefix
+and the masked last point. See `PumpConcatenation.pump_to_chart`,
+`PumpDouble.double_game`, `PointedPump.retained_game`, and
+`AdjoinNativeCap.exact_first_double_limit`. This is a terminal
+wave, not an ordinal-moving interior overlap of the kind needed
+for G35. Nothing here extends the signed solver or WQO past its
+separately checked two-scale scope.
