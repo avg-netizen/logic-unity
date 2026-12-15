@@ -136,3 +136,23 @@ be below γ; since maps fix γ, it cannot equal γ either. Thus actual
 interior motion starts **strictly above** the first countable
 two-head conflict. The conclusion does not make that later motion
 an overlap.
+
+## A fixed initial segment, and the whole disjoint width range
+
+`CriticalClip.balanced_clip` verifies that any high cap map
+moving its first interior point a can be clipped at a+1 to
+produce the actual balanced four-pin row [a,a+1,b,b+1]/2, with
+b the image of a. Both a and b are limits, so the two blocks are
+strictly separated. Consequently **every** high cap map fixes
+each interior point at or below the least two-head roof γ,
+not merely γ itself: otherwise clip at the least move and
+contradict the verified strict critical-head bound.
+
+`OrdinalPartialEven.exists_countable_partial_even` realizes,
+for every step l≥2, a single countable native chart of size 2l
+with every prefix of length l+m valid at the same step, for
+1≤m≤l. The m source positions are followed by l−m spacer
+positions and their m image positions; clipping selects the
+new cap. This gives the whole disjoint range, including
+nonterminal rows, but stops exactly before the overlapping
+size 2l+1.
