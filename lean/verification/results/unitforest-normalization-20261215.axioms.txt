@@ -1,0 +1,14 @@
+'LogicUnity.CrossRepo.UnitForestJEvaluation.J_one_eq_eps_of_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.UnitForestJEvaluation.J_ge_two_eq_J_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.UnitForestNormalization.normalizeU_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.UnitForestNormalization.normalizeU_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.UnitForestNormalization.normalizeU_E_iSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UnitForest normalization axiom audit passed for 5571 theorems; 18 required interfaces; 12 typed examples; 8 kernel execution checks; allowed axioms: propext, Classical.choice, Quot.sound

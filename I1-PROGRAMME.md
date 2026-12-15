@@ -72,6 +72,12 @@ Concurrent [A-R1044](tracks/A-reflection-algebra/notes/A-R1044.md) proves that t
 
 The historical checkpoint paragraphs below retain their original scopes. Their former finite-attainment and all-row-comparison open statements are superseded by this continuation.
 
+### Total UnitForest source normalization (2026-12-15)
+
+The [total normalizer](tracks/A-reflection-algebra/notes/I1-UNITFOREST-TOTAL-NORMALIZATION.md) maps every existing `UnitForest.U` term to `EffectiveSelfIndexedEpsilon.Code`, with a good output and exact equality `eval(normalizeU u)=U.t u`. It reuses the existing addition, exponentiation and comparator. Certified executable next-epsilon indices and general J evaluation laws discharge the ordinal prerequisites. Every good code occurs, so the entire UnitForest source-value quotient below `veblen 2 0` is represented.
+
+Total rank comparison, HasRankU correctness and all three constructors are covered. If `U.steps u != 0`, `normalizeU(U.M u)=normalizeU u` holds as literal code equality. Under `U.Lim u`, every E approximant has strictly smaller normalized value and the positive-index E sequence is cofinal. The corrected zero-base transient count is checked at m=0,1,2, with separate positive-base checks; no universal closed transient formula is claimed. This closes source normalization, not an all-source original-R₂ encoder, target raw E-continuity, or full literal TermCall closure.
+
 ### Historical compatible-boundary checkpoint (2026-12-14)
 
 The [completed checkpoint](tracks/A-reflection-algebra/notes/I1-RN-COMPATIBLE-BOUNDARY-CHECKPOINT.md) and [proof commit `ef3267b`](https://github.com/avg-netizen/logic-unity/commit/ef3267bd69252a23c6519cdf2dca56ad23e02858) establish the repaired finite assignment V/W/B. It changes the earlier associations: ordinary-rooted sources use W instead of saturated C, and B(j) represents finite retained-forest unit iteration of rank ε_j. Every old serial value lies below W(k,n), k≥2, and every W value lies below B(1). All pairwise source/value comparisons and the complete represented-value quotient ω²·2+ω are proved.

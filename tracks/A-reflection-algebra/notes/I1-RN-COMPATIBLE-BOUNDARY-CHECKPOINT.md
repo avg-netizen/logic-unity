@@ -241,7 +241,7 @@ These are focused builds with unchanged cached dependencies. The original Unity 
 ## 9. Concrete remaining work
 
 1. **Identify the least canonical value above \(\sigma\).** Nonattainment and the raw E-continuity obstruction are proved. A five-point intervening value gives \(\sigma<\nu\le v_5<C(2,0)\). Prove that every valid-code value above sigma is at least v₅, or produce an intervening original code below v₅; then check the actual source correspondence against the complete-image index law.
-2. **Extend actual-source normalization.** Handle transient lowered empty-limit-row units and establish the intended constructor/call closure.
+2. **Total UnitForest normalization is closed (2026-12-15).** The [existing-algebra normalizer](I1-UNITFOREST-TOTAL-NORMALIZATION.md) handles every U term, including transient lowered empty-limit-row units, with exact ranks, total comparison, all constructors, M-invariance, strict E-descent and E-cofinality. Extending the scoped literal TermCall grammar and constructing original-R₂ encoders beyond the established families remain separate tasks.
 3. **Recognize the new numerical code image.** The finite-key comparator and complete value quotient are proved; arbitrary-code decoding/admission for V+W+B remains open.
 4. **Extend interacting minimum coverage.** The rooted grammar does not cover arbitrary cross-block row-one edges, arbitrary nested tails, or unrestricted row-two geometry.
 5. **Extend the L(1) literal parser.** Remove the stated owner/body/stem restrictions and prove general call closure before claiming the complete literal domain.

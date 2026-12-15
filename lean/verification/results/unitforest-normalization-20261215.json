@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-15",
+  "scope": "Fresh focused compilation of the two new implementation modules over existing dependencies; clean full-import transitive axiom audit and concrete kernel-checked output equations.",
+  "source_revision": "c062796b488a40bc631af6bd3835489e2b5a3cf1",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "mathlib_revision": "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56",
+  "lineages_revision": "e407174128c3402a5e756de92daca94259c95631",
+  "build_method": "Direct pinned Lean compiler in a writable source snapshot with staging artifacts first in LEAN_PATH and existing repository dependency artifacts afterward. No full dependency rebuild claimed.",
+  "commands": [
+    "lean -o .lake/build/lib/lean/LogicUnity/CrossRepo/UnitForestJEvaluation.olean LogicUnity/CrossRepo/UnitForestJEvaluation.lean",
+    "lean -o .lake/build/lib/lean/LogicUnity/CrossRepo/UnitForestNormalization.olean LogicUnity/CrossRepo/UnitForestNormalization.lean",
+    "lean verification/i1/UnitForestNormalizationAudit.lean"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "warning_count": 0,
+  "error_count": 0,
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit": {
+    "imported_logicunity_theorems": 5571,
+    "required_interfaces": 18,
+    "typed_examples": 12,
+    "concrete_kernel_checked_outputs": 8,
+    "log": "verification/results/unitforest-normalization-20261215.axioms.txt",
+    "log_sha256": "d767e1ead62e3ccd95aeef6827446307f651f07679cffc8179b6c33dd094b570"
+  },
+  "modules": {
+    "UnitForestJEvaluation": {
+      "theorems": 4,
+      "definitions": 0
+    },
+    "UnitForestNormalization": {
+      "theorems": 16,
+      "definitions": 5
+    }
+  },
+  "sha256": {
+    "LogicUnity/CrossRepo/UnitForestJEvaluation.lean": "557ed6fa273c76018c433167468823cce76c6e6badbbcdd6e9522eb1fd34161a",
+    "LogicUnity/CrossRepo/UnitForestNormalization.lean": "b91bab53080a52377651aff674cc5bbd96d2e63b0f9ae43902da692538e84e75",
+    "verification/i1/UnitForestNormalizationAudit.lean": "28a4975092df6fb06006a025cd69b9497215b42012d8123b781f06b2c76e33e6"
+  },
+  "direct_dependency_source_sha256": {
+    "LogicUnity/TrackA/IterJ.lean": "7854bf50d593a78637745a2259a80c27d2a2b52ba5b19e108a538171f3b1811f",
+    "LogicUnity/TrackA/UnitForest.lean": "ef6adf4a36ea8faf1c06dfdf3e0c1644054b1dc9a636db005020786cd3d09f73",
+    "LogicUnity/TrackA/UnitBound.lean": "c7ca52e3c759ba9c8f48c2062d83bec130bf6c37584d0acda238d11a5b5510b3",
+    "LogicUnity/TrackA/UnitRange.lean": "5081dacb21c0f9fc8abc92446d8f24da40ede3aae9d840349195398a4547124c",
+    "LogicUnity/CrossRepo/EffectiveSelfIndexedEpsilon.lean": "4bb6a37bfe63e2d9c80e1bd5fbff0ddbb982cdefe7544fab3ca5c77419d6ba00",
+    "LogicUnity/CrossRepo/EffectiveZetaSigned.lean": "8498392fb53df833e19b6088f5ae9788450aef4e476da9807ccc9191f3ba1992",
+    "LogicUnity/CrossRepo/RnLimitIterationSource.lean": "6563684c1052d45921a697453a241831c158d60017d281d744c6a735d8df05af",
+    "LogicUnity/CrossRepo/RnLimitRowCode.lean": "df574818464fc667978256795e7f12644a3702f3f1550fd2aaa73212326ff29b"
+  },
+  "hypotheses": {
+    "normalizeU_spec": "Every u : LogicUnity.TrackA.U, with no admission premise.",
+    "normalizeU_less_and_eq": "Every pair of U terms, with no admission premise.",
+    "normalizeU_surjective": "c.Good for the existing EffectiveSelfIndexedEpsilon.Code.",
+    "normalizeU_M": "U.steps u != 0.",
+    "normalizeU_E_lt_and_iSup": "U.Lim u.",
+    "J_one_eq_eps_of_least": "forall y, a < epsilon_y iff z <= y.",
+    "J_ge_two_eq_J_one": "2 <= l; arbitrary ordinal base a.",
+    "J_add_one_eq_eps_of_least": "The same least-index specification and 1 <= b."
+  },
+  "limits": [
+    "The general closed transient formulas were not formalized; eight concrete output checks include corrected baseline and positive-base cases.",
+    "No all-source original R2 encoder, target raw E-continuity, canonical target ordinal identification, or full literal TermCall closure is claimed."
+  ]
+}
