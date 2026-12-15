@@ -4,19 +4,22 @@
 
 Private. Opened 2026-12-09.
 
-## I-1 · R_n correspondence: canonical wrappers and an unconditional gap · 2026-12-14
+## I-1 · R_n correspondence: coded minima and a stronger gap · 2026-12-14
 
-The [first-pair checkpoint](tracks/A-reflection-algebra/notes/I1-RN-FIRST-PAIR-CHECKPOINT.md)
-proves unique pointwise least positive and exact realizations for every finite
-ordinary wrapper, given a presenting structure and a proper second-row pair.
-Ancestor supply and joint first-pair minima are now theorems. Pure-R₂ semantics
-also gives source ≥ ε₀+ω and target ≥ ε₀+ω+1, yielding an unconditional weaker
-least-extent gap and the ε₀ forest-limit obstruction. Four new Lean modules,
-four completed task memos, and a 58-theorem audit are published at `723af34`.
-The sharp numerical first pair ε₀·ω <₂ ε₀·(ω+1), a general unit-forest encoder,
-and its limit-row comparison law remain open. The [preceding semantic reduct](tracks/A-reflection-algebra/notes/I1-RN-REDUCT-CHECKPOINT.md)
-and [first extent laws](tracks/A-reflection-algebra/notes/I1-RN-CORRESPONDENCE-CHECKPOINT.md)
-record the earlier milestones.
+The [completed checkpoint](tracks/A-reflection-algebra/notes/I1-RN-CODED-CORRESPONDENCE-CHECKPOINT.md)
+proves pointwise least positive covers for coverable diagrams with arbitrary
+row-one constraints and all proper row-two edges ending at the greatest
+point, proves finite isolated-tail closure, and connects the original
+order-two codes through a
+primitive-recursive structural filter. Pure-R₂ semantics now gives
+source ≥ ε₀·ω and target ≥ ε₀·ω+ω, excluding the least-extent interval
+[ε₀, ε₀·ω+ω), including ε₀·ω and all its finite successors. Four Lean modules,
+four completed task memos and two gates (84 audited declarations,
+63 required interfaces, 26 typed examples) are published at `c00da7e` and
+`c02fd26`. The [full assessment](tracks/A-reflection-algebra/notes/I1-RN-FULL-CORRESPONDENCE-ASSESSMENT.md)
+states the actual Lineages completion contracts. General comparison,
+complete core coverage, the limit-row encoder, exact first-pair equality
+and existence, and proof-theoretic calibration remain open.
 
 ## I-1 · A literal pattern of rank exactly L(1) below the first BO child · 2026-12-13
 

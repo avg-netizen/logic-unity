@@ -6,6 +6,12 @@ Continues the [semantic-reduct checkpoint](I1-RN-REDUCT-CHECKPOINT.md) at
 `0f581e1`/`ceeffa0` and the [first extent-law checkpoint](I1-RN-CORRESPONDENCE-CHECKPOINT.md)
 at `d951d70`.
 
+**Completed continuation:** [original-code minima and stronger numerical bounds](I1-RN-CODED-CORRESPONDENCE-CHECKPOINT.md)
+at `c00da7e` / `c02fd26` extends positive minima to the common-top class and
+finite free tails, connects original pattern codes, and proves source ≥ ε₀·ω
+and target ≥ ε₀·ω+ω. The ε₀·ω extent probe is now excluded unconditionally.
+The sections below record the earlier milestone.
+
 ## 1. Results
 
 Every finite ordinary wrapper around the first strict second-row pair now

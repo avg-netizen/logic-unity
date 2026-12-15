@@ -3,8 +3,8 @@
 2026-12-14. Completed assessment of the Lineages problem contracts and the
 Candidate A / R_n correspondence. Starting published Unity milestone:
 `5b3dda3`. New structural results in §7 belong to the continuation after
-that milestone. The sharp first-pair numerical results under development
-are not used in this assessment.
+that milestone. The completed numerical continuation proves lower bounds;
+it does not establish equality or existence at the proposed first pair.
 
 ## 1. Conclusion and scope
 
@@ -253,8 +253,16 @@ Their fresh combined rebuild and axiom audit passed:
 
 These are constructor and fragment theorems, not numerical algorithms.
 They do not assert that an isolated point has no additional actual edges,
-nor a full exact-signature extension theorem. The sharp source/target
-calculation still under development is not counted as completed here.
+nor a full exact-signature extension theorem.
+
+The subsequent [numerical continuation](I1-RN-SHARP-SOURCE-BOUND.md) is now
+completed at `c02fd26`. Finite pure-signature locality extends the incoming
+pure-R₁ predecessor obstruction to every positive c<ε₀·ω. Source induction
+and target limitness give source ≥ ε₀·ω and target ≥ ε₀·ω+ω for every proper
+pure-R₂ pair. The unconditional least-maximum gap is therefore
+[ε₀, ε₀·ω+ω), excluding ε₀·ω and all its finite successors. These are lower
+bounds and extent statements; exact first-pair equality/existence and
+internal core coordinates retain their separate obligations.
 
 ## 8. Research ordering and acceptance gates
 
@@ -297,6 +305,7 @@ Unity sources are relative to the continuation clone in §2.
 - [U4] `lean/LogicUnity/CrossRepo/RnSuccessorMinima.lean` and its task memo.
 - [U5] `lean/LogicUnity/CrossRepo/RnTopTargetMinima.lean` and its task memo.
 - [U6] `lean/LogicUnity/CrossRepo/RnCodedMinima.lean` and its task memo.
+- [U7] `lean/LogicUnity/CrossRepo/RnSharpSourceBound.lean` and its task memo.
 
 This memo is an assessment from inspected repository statements and proofs.
 It adds no theorem axiom or semantic supplier. The [combined gate](../../../lean/verification/i1/RnCodedCorrespondenceAudit.lean)
@@ -306,4 +315,7 @@ gate rebuilt without errors or warnings; transitive axiom dependencies are
 limited to `propext`, `Classical.choice`, and `Quot.sound`. The
 [receipt](../../../lean/verification/results/rn-coded-correspondence-20261214.json)
 records frozen source hashes and reproduction commands. This is a focused
-rebuild using existing dependency caches.
+rebuild using existing dependency caches. The [numerical gate](../../../lean/verification/i1/RnSharpSourceAudit.lean)
+and [receipt](../../../lean/verification/results/rn-sharp-source-20261214.json)
+add 10 typed examples, 17 required interfaces and 19 audited declarations,
+with the same clean build and standard-axiom result.
