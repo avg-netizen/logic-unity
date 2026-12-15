@@ -479,3 +479,24 @@ language; the canonical interpretation still uses the paper
 classification. Four executable controls include two free points
 embedding in a triple without turning a row on, and a nested layout
 failing to embed into an equally sized crossing layout.
+
+## Checked finite games for the tagged sums
+
+`ReflectionTaggedSumGame` checks the model-theoretic passage
+from pure-order games on the moving tail indices to games
+in the expanded ordered sum with the common prefix and cap
+fixed. The first-or-left-limit tag costs two spare rounds
+of the pure-order game. A move at a tagged index then uses
+the responding index with the same fiber coordinate, so all
+row atoms, including arbitrary arities, are preserved.
+`fenced_sum_game_from_pure` gives the game in the expanded
+structure; `game_pullback` permits different charts for
+different parameter tuples, and `elementaryOfGames` closes
+a proposed map once every finite tuple has those games.
+
+Eight standard-axiom prints in Lean 4.32.0-rc1. This proves
+the **composition step**, not the actual ordinal-world
+existence theorem. It still needs the pure-order games for
+the actual index tails and the chart isomorphisms for the
+actual masked views. The induction on canonical roofs remains
+graded paper.
