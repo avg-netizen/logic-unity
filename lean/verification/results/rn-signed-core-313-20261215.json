@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-15",
+  "scope": "Focused Lake build, fresh compilation of all ten Unity modules into a temporary output directory over existing dependencies, and transitive axiom audits",
+  "compiler": "Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "alexander_revision": "b691bdd6d9198216f557ff0f2db351cef1cb0951",
+  "alexander_imports": {
+    "Carlson": 116,
+    "Wilken": 16
+  },
+  "commands": [
+    "python3 verification/i1/check_313_sources.py",
+    "lake build Alexander313 LogicUnity.CrossRepo.RnSignedCore313",
+    "lake env lean verification/i1/Rn313Audit.lean",
+    "lake env lean verification/i1/RnSignedCore313Audit.lean"
+  ],
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "RnWilken313": {
+      "declarations": 52,
+      "theorems": 36
+    },
+    "RnCarlson313": {
+      "declarations": 53,
+      "theorems": 39
+    },
+    "RnSignedCovering313": {
+      "declarations": 30,
+      "theorems": 24
+    },
+    "RnCoreConverse313": {
+      "declarations": 21,
+      "theorems": 12
+    },
+    "RnShift313": {
+      "declarations": 68,
+      "theorems": 51
+    },
+    "RnShiftLift313": {
+      "declarations": 15,
+      "theorems": 14
+    },
+    "RnShiftRules313": {
+      "declarations": 29,
+      "theorems": 28
+    },
+    "RnSplice313": {
+      "declarations": 14,
+      "theorems": 11
+    },
+    "RnFiniteReturn313": {
+      "declarations": 11,
+      "theorems": 10
+    },
+    "RnSignedCore313": {
+      "declarations": 8,
+      "theorems": 8
+    }
+  },
+  "sha256": {
+    "LogicUnity/CrossRepo/RnWilken313.lean": "5529f6b23560f2b052d92815f0649b913ed7e2423e45d8ddcf04d4720102e8e3",
+    "LogicUnity/CrossRepo/RnCarlson313.lean": "e1c2a8bab1eb6726163c1b910e620e0d5e2fc90e77ff66ccfe4cd3e2e8707a2a",
+    "LogicUnity/CrossRepo/RnSignedCovering313.lean": "2485e677b0d6d5fa95b1e26d3cc21aa611d5dd9eebdb23278638d14de5954bc4",
+    "LogicUnity/CrossRepo/RnCoreConverse313.lean": "11dcd43adccb54c0c14508e010331fe4c4d0e1bda90b5e99205d33fe97a8fbee",
+    "LogicUnity/CrossRepo/RnShift313.lean": "5f37c8c78ed8b3cfb05b0c136a6dcf934ddc3dacd5dd8cc4d4457166f0138e21",
+    "LogicUnity/CrossRepo/RnShiftLift313.lean": "259793878b292aeb76d9a8d248d5e9e2bcc3e85cc1187799b9712b83613467f5",
+    "LogicUnity/CrossRepo/RnShiftRules313.lean": "e7d235ca6d4abd1e27eb25966a5eefc3d4f0948f3f2e95ec2ee15464b2db384e",
+    "LogicUnity/CrossRepo/RnSplice313.lean": "12efefb1733b81f8c41017c01aa974dbdefdc07e2dfc229a14c134b73ff203d7",
+    "LogicUnity/CrossRepo/RnFiniteReturn313.lean": "0e017229a3bb404dceae159fa8a2508f644ecfab69f30b8856a787a5c05bf683",
+    "LogicUnity/CrossRepo/RnSignedCore313.lean": "2c2c93910619ae66317338d6c55bd340bd96cb81951544c8582a6d470b0b10f0",
+    "verification/i1/Rn313Audit.lean": "ba59d8b2a4efe815f49e2a3100358fe2be364b15f0b72f1da9822c3beded9c95",
+    "verification/i1/RnSignedCore313Audit.lean": "3b72b4ad9b69c8633710cc3916de5d34ed7a8480caca1461e01eb7a6bb35f640"
+  }
+}
