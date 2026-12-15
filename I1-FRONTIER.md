@@ -6,6 +6,7 @@
 
 > **A-R1069 (Fable F5, Lean):** G35 — no coherent limit splice (no seeds, no limit union) below edge = ω^(ω·3)+cutoff+cutoff; suitable rows have shared pin ≥ edge; cap colours S^e_k empty there.
 
+> **A-R1075 (Lean):** the route's necessary antitone law ⟺ `UChainPeriods` (π_n(u_(s+2)) ≤ π_n(u_(s+3)), a closed Laver-table period statement; true under I3 by hand; checked n ≤ 11); HighKey/ValBlock ⇒ it; transport identities alone do not give band 0. *Caveat:* such period inequalities may be known only from I3 (unchecked).
 > **A-R1074 (Lean):** ValBlock ⟺ SameCapBlock ⟺ odd-key block; any bounded residue class is equivalent to the full block (`sameCapBlock_iff_residueBlock`); HighKey is necessary, sufficiency open; RealizedBlock remains the only formally weaker target.
 > **A-R1072 (Lean):** SameCapBlock ⟺ an ordinal depth realization (`block_iff_realization`); a limit LD structure with Laver–Steel at each limit cap suffices (`general_rank_of_F_and_limit`) — the I3-side content (paper: needs Σ¹₁-elementarity / E₁-type hypotheses, unverified).
 > **A-R1070 (Lean):** sharpened to total F + `ValBlock` (realized valuation keys) ⇒ every valid pattern ranked; ValBlock ⟺ NumLess well-founded on HighKey and on LowKey; the fixed region does not suffice (`realized_escape`).
