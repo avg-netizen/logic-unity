@@ -52,25 +52,34 @@ private theorem fuel_eq (C : Capped (canonicalAlgebra H)) :
   rw [Nat.mod_eq_of_lt lt,pow_succ]
   omega
 
+theorem depth_lt_of_same_top {x y : Capped (canonicalAlgebra H)}
+    (top : x.top=y.top) (go : Relation.TransGen Capped.Below x y) : depth x<depth y := by
+  have stepFuel {u v : Capped (canonicalAlgebra H)}
+      (path : Relation.TransGen Capped.Below u v) : fuelKey u<fuelKey v := by
+    induction path with
+    | single h => exact fuelKey_lt h
+    | tail _ e ih => exact ih.trans (fuelKey_lt e)
+  have fk := stepFuel go
+  rw [fuel_eq x,fuel_eq y,top] at fk
+  exact Nat.lt_of_add_lt_add_left fk
+
 private theorem safe_key_edge {x y : Capped (canonicalAlgebra H)}
     (n : ℕ) (s : y.top≤pivot H n) (go : Capped.Below x y) :
     x.top≤pivot H n ∧ keyAt n x<keyAt n y := by
   have top : x.top≤y.top := go.elim (fun lt => lt.le) (fun e => e.1.le)
   have cap := top.trans s
   refine ⟨cap,?_⟩
-  have fk := fuelKey_lt go
   by_cases yh : y.top<pivot H n
   · rw [keyAt,if_pos (top.trans_lt yh),keyAt,if_pos yh]
-    exact_mod_cast fk
+    exact_mod_cast fuelKey_lt go
   · have ye := le_antisymm s (not_lt.mp yh)
     by_cases xh : x.top<pivot H n
     · rw [keyAt,if_pos xh,keyAt,if_neg yh]
       exact (natCast_lt_omega0 _).trans_le (le_self_add ..)
     · have eq : x.top=y.top := (le_antisymm cap (not_lt.mp xh)).trans ye.symm
-      rw [fuel_eq x,fuel_eq y,eq] at fk
       rw [keyAt,if_neg xh,keyAt,if_neg yh]
       apply add_lt_add_right
-      exact_mod_cast (Nat.lt_of_add_lt_add_left fk)
+      exact_mod_cast depth_lt_of_same_top eq (.single go)
 
 private theorem safe_key_path {x y : Capped (canonicalAlgebra H)}
     (n : ℕ) (go : Relation.TransGen Capped.Below x y) :
