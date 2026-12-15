@@ -712,3 +712,19 @@ eliminate nonterminal candidates throughout the induction; there is no
 fixed prior terminal cutoff premise. The resulting theorem concerns the
 actual full native diagram, including missing rows. It is not a proof
 of the all-scale classification, the general core, or general I-1.
+
+## Checked ingredients of the two-scale least signed solver
+
+`ReflectionTwoScaleLeast.least_nested` checks the pointwise least
+five-pin nested chart, comparing against every realization in the full
+two-scale cutoff. The outer interval must be long and its inner
+interval ordinary. `ReflectionLeastSelectors` proves the next odd
+multiple selector minimizes both coordinates at either scale, even
+when a short required pair could be realized as a long one.
+`ReflectionLeastFiniteCoords` reduces those selectors to effective
+natural-number operations on finite macro, micro and offset
+coefficients. `ReflectionLeastSignedSupport` shows why the negative
+test is sound: if all other pins are zero or not multiples of ρ, every
+true row comes from a required pair, hence holds in every positive
+realization. The global forest scan and parsing of arbitrary signed
+input remain to be checked.
