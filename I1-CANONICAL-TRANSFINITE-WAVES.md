@@ -928,3 +928,31 @@ at C and the checked inner-cell arguments apply without a bound on
 older heights. Limit-index stops inside this strip give empty caps
 by cofinal relative names. This argument intentionally excludes
 `C+C`, where all finite scales can again be cofinal.
+
+### Exact double-limit obstruction and the existential test
+
+`ReflectionFirstDoubleLimit.exact_at_target` classifies the remaining
+question at `C+C`: any row there must be terminal, have head exactly
+C, and be witnessed by the unique possible function, which fixes
+every point below C and sends C to C+C. Conversely if that function
+is elementary, it realizes every legal such row. The three-pin
+`[C,C+1,C+C]/2` alone is equivalent to this map. A shorter source
+misses a finite scale; any source strictly between C and C+C misses
+cofinality of a sufficiently high scale. The target has them all
+cofinal, and earlier one-head geometry excludes step one and every
+nonterminal row.
+
+`ReflectionDoubleLimitFold.existential_atomic` discharges the whole
+existential fragment of this candidate map over arbitrary source
+parameters. Take an aligned cut beyond the old pins, translate the
+second-copy witnesses from the C-cut down to that cut, and move the
+target cap back to C. No row crosses either cut, and translation
+preserves and reflects all finite-scale endpoint pairs. The checked
+certificate handles arbitrary finite tuples, repeated coordinates,
+and the complete signed row signature. `atomic_push` proves atomic
+preservation in the forward direction, and `game_one` gives the
+one-round game on every named source tuple. A failure of elementarity
+cannot be detected by a single existential or universal block with
+quantifier-free matrix. These folds depend on the witnesses and
+do not yet provide a coherent strategy through alternating
+quantifiers.
