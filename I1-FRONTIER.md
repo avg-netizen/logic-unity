@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1081/1082 (Lean):** Hardy visibility below ε₁ (total F ⇒ 2^(H_α(m)) ≤ F(m+|P|), α < ε₁); **ε_{ω^ω} ≤ σ**, and σ = ε_{ω^ω} ⇐ upper witnesses (U_n) (open, smallest case n = 1).
+
 > **A-R1076 (Fable F7, Lean):** depth-(k+1) nests have top ≥ ε_k for all k; **ε_ω < B(1) and ε_ω < σ** unconditionally (σ ≠ ε_ω); candidate σ = ε_{ω^ω} (hand).
 
 > **A-R1073 (Fable F6, Lean):** nest lemma — c <₂ b, c ≤₁ b+1 ⇒ <₂-nests of every finite depth below c; sup_k T(k) < B(1); B(1) > ε_ω reduced to ε_k ≤ T(k) (least nest tops), blocked at k = 1.
