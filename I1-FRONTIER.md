@@ -47,7 +47,8 @@ concurrently, so check `git log` for anything newer.
 - [Lean] `AppPartialCopy`: a successful `Copied` call (the pre-completion part of M) preserves its cap and acts by genuine application, including all three partial-read branches. See `I1-APP-PARTIAL-COPY-SEMANTICS.md`.
 - [Lean] `AppSemanticCompletion`: the actual descending `fullcomp` fold preserves every reused word and the cap; full M descends by one genuine application, leaving its base lining unchanged. See `I1-APP-FULL-M-SEMANTICS.md`.
 - [Lean] `AppNamedMove`: literal rows supply movers between any two named points, enough to extend the last lining through deletion and rebase the first row at successor-copy seams. See `I1-APP-NAMED-MOVERS.md`.
-- [open] Semantic induction for repeated successor evaluation at changing inputs, realizations with all source linings, and bounded observation at general caps. The moving-realization sweep remains queued.
+- [Lean] `AppSourceSupply`: in an embedding algebra on ℕ, every valid tape and every positive input have a coherent row realization and source lining, by local composition approximation and actual orbit tail shifts. This does not give one tape realization for all inputs. See `I1-APP-FINITE-SOURCE-SUPPLY.md`.
+- [open] Thread the numerical successor trace and verify bounded observation in a canonical model. A common ω-lined realization and unconditional rank existence remain open. The moving-realization sweep remains queued.
 
 ## Components
 
