@@ -27,17 +27,18 @@ lake build LogicUnity.TrackA.Foundations
 
 ### Optional pure order-two comparison
 
-The focused target `LogicUnity.CrossRepo.RnSignedCovering313` uses the existing Lineages checkout and a sibling checkout of [alexander-open-problems-results](https://github.com/avg-netizen/alexander-open-problems-results/tree/b691bdd6d9198216f557ff0f2db351cef1cb0951) under `projects/inverse/`. Lake reads the selected Carlson and Wilken sources from `alexander-dissertation-lean` and builds them in Unity's own package. The explicit roots in `lakefile.toml` limit this library to the selected transitive imports. The target is separate from the default umbrella and CI audit.
+The focused target `LogicUnity.CrossRepo.RnSignedCore313` uses the existing Lineages checkout and a sibling checkout of [alexander-open-problems-results](https://github.com/avg-netizen/alexander-open-problems-results/tree/b691bdd6d9198216f557ff0f2db351cef1cb0951) under `projects/inverse/`. Lake reads the selected Carlson and Wilken sources from `alexander-dissertation-lean` and builds them in Unity's own package. The explicit roots in `lakefile.toml` limit this library to the selected transitive imports. The target is separate from the default umbrella and CI audit.
 
 From `projects/logic-unity/lean` run
 
 ```bash
 python3 verification/i1/check_313_sources.py
-lake build Alexander313 LogicUnity.CrossRepo.RnSignedCovering313
+lake build Alexander313 LogicUnity.CrossRepo.RnSignedCore313
 lake env lean verification/i1/Rn313Audit.lean
+lake env lean verification/i1/RnSignedCore313Audit.lean
 ```
 
-The [scope and proof guide](../tracks/A-reflection-algebra/notes/I1-RN-CARLSON-313.md) distinguishes the unconditional comparator under Carlson's relations from the remaining signed converse.
+The [scope and proof guide](../tracks/A-reflection-algebra/notes/I1-RN-CARLSON-313.md) explains both converses below Carlson's core bound and the computable comparison of unmarked least maxima for all valid pure two-row codes.
 
 ## Conventions
 
