@@ -100,7 +100,7 @@ theorem balanced_clip {e c a : O} (ae : a<e)
     (f : Map Fact e c true)
     (fix : ∀ x : Point e, x.val<a → (f.fn x).val=x.val)
     (move : a<(f.fn ⟨a,ae.le⟩).val) :
-    ∃ b, a+1<b ∧ Fact [a,a+1,b,b+1] 2 := by
+    ∃ b, b=(f.fn ⟨a,ae.le⟩).val ∧ a+1<b ∧ Fact [a,a+1,b,b+1] 2 := by
   let a0 : Point e := ⟨a,ae.le⟩
   let a1 : Point e := ⟨a+1,add_one_le_iff.mpr ae⟩
   let b := (f.fn a0).val
@@ -138,7 +138,7 @@ theorem balanced_clip {e c a : O} (ae : a<e)
     · change (g.fn ⟨a1.val,(show a1.val≤a1.val from le_rfl)⟩).val=(f.fn a1).val
       rw [Clipping.restrictView_apply]
       rfl
-  exact ⟨b,gap,bb.symm ▸ w⟩
+  exact ⟨b,rfl,gap,bb.symm ▸ w⟩
 
 theorem fixes_through_first_conflict {e c γ : O}
     (yes : MultipleHeads γ) (no : ∀ z<γ, ¬MultipleHeads z)
@@ -156,7 +156,7 @@ theorem fixes_through_first_conflict {e c γ : O}
     exact least t.val ⟨ta.trans ae,neq⟩ ta
   have shift : a<(f.fn ⟨a,ae.le⟩).val :=
     lt_of_le_of_ne (LimitSource.point_le_image f _) (Ne.symm am)
-  obtain ⟨b,_,row⟩ := balanced_clip ae f fix shift
+  obtain ⟨b,_,_,row⟩ := balanced_clip ae f fix shift
   have bound := first_move_strictly_after_conflict yes no row rfl rfl
     (show 2+1<([a,a+1,b,b+1]:List O).length by simp)
   exact (not_lt_of_ge ag) bound
