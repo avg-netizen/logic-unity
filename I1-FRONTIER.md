@@ -1,5 +1,6 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1106 (Lean):** ε₁ is an open wall and every block root ε₁·k reaches across its block; `Roots rows ε₁` ⟺ LimitAtoms (one Σ₂ atom of ε₁·ω, open), which gives ε₁·ω <₂ ε₁·ω+ε₁.
 > **A-R1105 (Lean, II-4):** B(j) keys break E (`not_faithful_pair`); E' (inits laid inside their pair) is rank-faithful on serial/A_n/shared ∪ repeated 0 j ∪ source k (`faithfulNest`) and cures the finite-init obstruction; WQO for E' open.
 > **A-R1104 (Opus 5.5 Lean, `W1`):** clean-room ordinal-only Wilken 2021 §2.1 (`Wilken2021{Hull,Theta,OneInf,R2Bridge}`, 836 lines, zero `Partrec` boilerplate): `Ladder`, Def 2.1 hulls `Cⁿₘ` & `ϑⁿₘ`, Lemmas 2.2/2.3/2.7, `ϑⁿₘ(0) = Ωₘ`, `ϑⁿₘ(1) = Ωₘ·ω`, Def 2.12/2.17 `oneInf = 1^∞ < ω₁`, and `first_band` bridge (`ω = ϑ₀(1) ≤ coreBound`).
 > **A-R1103 (Gemini Lean, Component 10):** closes both syntax-only linearity items of Component 10 — `TransfiniteVeblenCodeOrder` (below `L(1)`) and `EffectiveSelfIndexedEpsilonOrder` (below `φ(2, 0)`, plus syntactic `power`/`plus`/`nextEpsilonIndex` algebra), with zero transitive dependence on `Ordinal`/`Cardinal`/`eval`.
