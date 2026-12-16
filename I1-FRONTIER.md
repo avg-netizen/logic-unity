@@ -1,5 +1,10 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1103 (Gemini Lean, Component 10):** closes both syntax-only linearity items of Component 10 — `TransfiniteVeblenCodeOrder` (below `L(1)`) and `EffectiveSelfIndexedEpsilonOrder` (below `φ(2, 0)`, plus syntactic `power`/`plus`/`nextEpsilonIndex` algebra), with zero transitive dependence on `Ordinal`/`Cardinal`/`eval`.
+> **A-R1102 (Gemini Lean):** Carlson–Wilken tracking-sequence eq. (1) (`RnCarlsonWilkenTracking`, global non-`<₂`-source of `Min1`, hard-wall limit dichotomy) and normal-function recursion of Carlson's `κ`-enumeration (`RnKappaRecursion`, hard-wall shift laws, 4-way TFAE for `unmarkedOrderType = coreBound`, complete pure-`R₁` calibration).
+> **A-R1101 (Gemini Lean):** unconditional Small Veblen Ordinal lower bound in pure `R₂` (`RnSmallVeblenOrdinal`: `smallVeblenOrdinal ≤ canonicalAnswer 2 = unmarkedOrderType`).
+> **A-R1100 (Gemini Lean, II-7):** corrects A-R1095's scope caveat — `Lw = coreBound · ω^ω` has no `<₂`-target above `Mw`, `W0 = Mw + 1` is a global `ShiftWall`, and every proper pure-`R₃` `<₃`-source satisfies `coreBound · (ω^(ω+1) + 1) < a` with `R₃`/`R₂` agreement through `succ(coreBound · (ω^(ω+1) + 1))` (`RnBeyondCoreShiftWall`).
+> **A-R1099 (Astra 6.3 Lean, `O1`–`O15`):** resolves the Front 1 Bachmann–Howard disagreement unconditionally in ZFC — `(⨆ t, (evq t []).val 0) < liftBill 0 < towerMinimum 2 < howardThreshold = psi (band 1) 0 = r (child 1) < r (child 2) = psi (band howardThreshold) howardThreshold < r KPRoot = psi (band Ω) 0 < (⨆ n, (psi (band Ω))^[n] 0) < BOCutSeries.gain 2 = mass (ht (run inner .z)) < ω₁`, and `∀ t, psi t 0 < BOCutSeries.gain 2` (`O1Gain2*`–`O15Gain2*`).
 > **A-R1098 (Lean + literature, II-6):** least additive <₂-pair = (e(ω), e(ω+1)) given Wilken's base-change hypothesis (`first_pair_of_baseChanges`); additive analogue of ε₀·ξ <₂ ε₀·(ξ+1) proved from it.
 > **A-R1097 (Lean):** Hardy visibility to φ(ω,0) for inputs m ≥ 2 (`hardy_F_of_rank_phiOmega`: total F ⇒ 2^(H_α(m)) ≤ F(m+|P|), α < φ(ω,0)); m = 1 fails (`dom_fails_at_one`).
 > **A-R1096 (Lean, II-4):** normalized node encoder E: WQO under covering on all unit forests (`E_wqo`) and rank-faithful on serial ∪ A_n ∪ shared (`faithful`); finite inits block faithfulness beyond (`E_not_faithful_outside`).
@@ -63,19 +68,22 @@ concurrently, so check `git log` for anything newer.
 
 ## Main fronts at a glance
 
-**1. Gain 2 (component 8, Candidate A ordinal).** D_ω f0(0)·ω^(ω²) ≤ gain 2 < ω₁.
+**1. Gain 2 (component 8, Candidate A ordinal).** `psi (band Ω) 0 < (⨆ n, (psi (band Ω))^[n] 0) < gain 2 = mass (ht (run inner .z)) < ω₁` (A-R1099).
 - [Lean] Lower: `gain2_calib_position` (A-R1046, `5cd43ac`): Wd < P1 ≤ D_ω f0 (0) ≤ ⨆ m nestValue m ≤ gain 2, and D_ω f0 (0) < nextType (Λ 1) 0 ≤ Λ 2 0 ≤ towerMinimum 2 < howardThreshold (BHO).
-- [Lean] Upper: `gain_two_lt_omega_one` (A-R1041, `44a21bd`). This is the only unconditional upper bound.
+- [Lean] Upper: `gain_two_lt_omega_one` (A-R1041, `44a21bd`). This is the only unconditional upper bound on `gain 2` itself (`r KPRoot = psi (band Ω) 0 < ω₁` is now pinned exactly by A-R1099).
 - [Lean] Conditional only: `gain_two_le_explicit` gives gain 2 ≤ ω^(ω^ψ₀(L_b, 0)) under the unproved `GenForests` and the stated def `CollapseExists` (A-R1052, `980b505`). `blockTerm_gap` suggests the hypothesis fails (*conj.*: the bound is vacuous). Do not cite it as a bound.
 - [Lean] A-R1059 places a second-level unit inside the iterates at K′. A-R1064 proves that their evq supremum and parent are strictly below ptOmegaValue.
 - [Lean] [A-R1089](tracks/A-reflection-algebra/notes/A-R1089.md) proves that the actual rank of every K′ child dominates supₘ nestValue(m) via prefixes and later spine choices.
 - [Lean] [A-R1092](tracks/A-reflection-algebra/notes/A-R1092.md) retains copies for N+ω. [A-R1093](tracks/A-reflection-algebra/notes/A-R1093.md) proves N·ω^(ω²) ≤ gain 2 by summing actual ranks under repetition at two levels.
-- [open] Can the nest operator be applied to the previous rank itself? Does gain 2 reach nextType (Λ 1) 0 or Λ₂(0)?
+- [Lean] [A-R1099](tracks/A-reflection-algebra/notes/A-R1099.md) (`O1Gain2*`–`O15Gain2*`): proves unconditionally in ZFC that the entire `evq` valuation over all terms stays `< liftBill 0 < towerMinimum 2 < howardThreshold` (`O8Gain2.pointBarrier`), builds an unconditional collapsing function `O13Gain2.psi` (`Ω := ω₁`, `band i := ε_(Ω+i)`), pins `howardThreshold = psi (band 1) 0 = r (child 1)`, `r (child (n+2)) = psi (band (r (child (n+1)))) (r (child (n+1)))`, and **`r KPRoot = psi (band Ω) 0`** (`O14Gain2.rootExact`), separates `(⨆ n, (psi (band Ω))^[n] 0) < gain 2` and `∀ t, psi t 0 < gain 2` (`O15Gain2.collapseOmega`, `noPrice`), and reduces `gain 2` itself to the exact syntax-free higher-order dialogue `BOCutSeries.gain 2 = mass (ht (run inner .z))` (`O15Gain2.blockExact`).
+- [open] Calibrating `O15Gain2.inner` with a richer collapsing alphabet above `psi (band Ω) 0`, and an unconditional informative upper bound on `gain 2` itself.
 
 **2. R_n correspondence: index calibration and encoder (components 3, 6, 8).**
 - [Lean] Encoder (A-R1053, `71c9126`): `hasValueU_iff`, `eq_encoder_of_recursion` (unique, order-type continuous); `exists_strictMono_iff` (an encoder of all `UnitForest.U` exists ⟺ veblen 2 0 ≤ canonicalAnswer 2).
 - [Lean] Index (A-R1055, `c74cff6`): `valueIndex_add`, `valueIndex_P` (ι(T₁) = ε₀), `valueIndex_serial` (ι(V(k,n)) = ε₀·k+n), `encoder_extends_serial`, `valueIndex_An` (ι(A n) = ε₀·ω^n), `answer_gt` (ε₀·ω^ω < canonicalAnswer 2).
 - [Lean] [A-R1090](tracks/A-reflection-algebra/notes/A-R1090.md) closes the total rank encoder threshold via φ(2,0) ≤ ι(V(Q₂)). P₃ reaches φ(ω,0), G₀ reaches Γ₀ and Γ₀ < φ(ω,0,0) ≤ ι(chainValue 3) < canonicalAnswer 2 = unmarkedOrderType.
+- [Lean] [A-R1101](tracks/A-reflection-algebra/notes/A-R1101.md) (`RnSmallVeblenOrdinal`): generalizes to arbitrary finite arity, proving unconditionally `smallVeblenOrdinal ≤ canonicalAnswer 2 = unmarkedOrderType`.
+- [Lean] [A-R1102](tracks/A-reflection-algebra/notes/A-R1102.md) (`RnCarlsonWilkenTracking`, `RnKappaRecursion`): tracking-sequence eq. (1), global hard-wall limit dichotomy, normal-function `κ`-recursion, hard-wall shift laws, and 4-way TFAE for `unmarkedOrderType = coreBound`.
 - [open] Exact indices for B(j) still need checking against the successor constraint in A-R1062. The rank encoder does not establish application compatibility.
 - [Lean] A-R1057 gives ι(lh(κ_ξ)) = ξ on the canonical values and ν = lh(σ).
 - [Lean] A-R1063 gives ι(W(k,n)) = ξ+n iff R_k has κ-index ξ for k ≥ 1. A-R1086 proves ξ = R_k = ε₀^k and `encoder_extends_rooted` for all rooted keys.
@@ -121,6 +129,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] [A-R1091](tracks/A-reflection-algebra/notes/A-R1091.md) identifies all pure-R₂ hard walls and gives exact serial pairs beyond the core. Every proper pure-R₃ row-three source exceeds coreBound·ω². The lower rows agree through succ(coreBound·ω²).
 - [Lean] [A-R1094](tracks/A-reflection-algebra/notes/A-R1094.md) extends agreement through succ(coreBound·ω^ω) and transfers all finite-power fork edges to pure R₃.
 - [Lean] [A-R1095](tracks/A-reflection-algebra/notes/A-R1095.md) proves the first infinite (`ω`-branch) beyond-core `<₂`-fork at `Lw = coreBound·ω^ω`, its limit target `Mw = coreBound·(ω^ω + ω)`, the first beyond-core `P₃` (`Lw <₂ Mw <₁ Mw + 1`) with sharp global `<₁`-reach, and pure-`R₃` agreement through `Mw + 2` (`Mw + 1 < a` for every proper `<₃`-source `a`).
+- [Lean] [A-R1100](tracks/A-reflection-algebra/notes/A-R1100.md) (`RnBeyondCoreShiftWall`): corrects A-R1095's scope caveat — `Lw` has no `<₂`-target above `Mw`, `W0 = Mw + 1` is a global `ShiftWall`, and every proper pure-`R₃` `<₃`-source satisfies `coreBound·(ω^(ω+1) + 1) < a` with `R₃`/`R₂` agreement through `succ(coreBound·(ω^(ω+1) + 1))`.
 - [Lean] Least-cover laws: `not_exact_iff_of_isLeast_two` (A-R1037, row-1 exactness); `revLexMin_isLeast` for `UnitBlocks` (A-R1038); `muCode_isLeast`/`muCode_exact` (A-R1040); `an_isLeast` (A-R1045); rooted, serial, target-to-top and crossing-tail minima (`ef3267b`, `a3a3d78`, `a2f1bb4`).
 - [Lean] Candidate A side: Qi validity decidable; countable clean two-leaf (`CleanTwoLeafZFC.exists_countable_clean_twoLeaf_cert`); `ranked_evenRibbon`.
 - [open] `coreBound` is defined semantically (main-thread check of steering risk 4), so `unmarkedOrderType_le_coreBound` gives no number. Nothing in Lean ties it to ψ(Ω_ω). unmarkedOrderType = coreBound is open.
@@ -172,7 +181,8 @@ concurrently, so check `git log` for anything newer.
 - [open] Whether arithmetic R₀ or another formalism restores categoricity. Nothing queued.
 
 ### 10. Proof-theoretic use (ranked β-calculi, ordinal analyses)
-- [open] Untouched. The relevant inputs would be the notations of component 6 (below L(1) and φ(2,0)). The RCA₀-style syntax-only linearity is not written (A-R1019, A-R1024).
+- [Lean] [A-R1103](tracks/A-reflection-algebra/notes/A-R1103.md): syntax-only strict linear orders proved with zero transitive dependence on `Ordinal`/`Cardinal`/`eval` for both Component 6 notations — `TransfiniteVeblenCodeOrder` (below `L(1)`) and `EffectiveSelfIndexedEpsilonOrder` (below `φ(2, 0)`, plus syntactic `power`/`plus`/`nextEpsilonIndex` algebra).
+- [open] Actual proof-theoretic ordinal analyses / ranked β-calculi consuming these notations (and explicit formalization inside `RCA₀`).
 
 ### 11. Complement to inner model theory
 - [paper] Arity-3 reconstruction in L[U]. G31's hypotheses are consistent with V = L.
@@ -213,4 +223,5 @@ concurrently, so check `git log` for anything newer.
 3. A-R1053 says "unconditionally ω^(ω+1) ≤ canonicalAnswer 2". A-R1055 improves this to `answer_gt`: ε₀·ω^ω < canonicalAnswer 2.
 4. Two total `UnitForest.U` normalizers exist with the same scope: A-R1047 (`evalU_spec`, `2a0945d`) and `normalizeU_spec` (`1933d42`). They are duplicate results, not a conflict.
 5. A-R1076 ruled out σ = ε_ω. A-R1082 established ε_{ω^ω} ≤ σ. Equality remains open. A candidate pair supplies an upper bound for B(1) only with the other hypotheses of the witness theorem. Proving minimality is separate.
-6. Gain-2 predictions disagree. The lower-bound side points near nextType (Λ 1) 0, below BHO. The collapse heuristic in A-R1052 points above BHO. Neither prediction is evidence (steering §2).
+6. Gain-2 predictions disagreed (steering §2): the `evq`/lower-bound side pointed below BHO while the collapse heuristic pointed above. [A-R1099](tracks/A-reflection-algebra/notes/A-R1099.md) resolves this unconditionally in Lean: both halves were structurally true — the entire `evq` valuation is capped `< liftBill 0 < towerMinimum 2 < BHO`, while raw `r KPRoot = psi (band Ω) 0 < (⨆ n, (psi (band Ω))^[n] 0) < gain 2`.
+7. A-R1095's scope caveat ("`Mw + 1` is not a `ShiftWall`") is refuted by [A-R1100](tracks/A-reflection-algebra/notes/A-R1100.md) (`RnBeyondCoreShiftWall.W0_shiftWall`).
