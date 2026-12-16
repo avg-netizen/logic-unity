@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1094 (Gemini Lean)** raises the strict lower bound for every proper pure-R₃ row-three source to coreBound·ω^ω. In pure R₂, coreBound·ω^n has exactly n proper row-two targets.
+
 > **A-R1092–1093 (Lean)** give N+ω < N·ω^(ω²) ≤ rank(KPRoot) ≤ gain 2 for N = supₘ nestValue(m). The comparison with nextType (Λ 1) 0 remains open.
 
 > **A-R1090–1091 (Gemini Lean)** give a total unit-forest rank encoder, Γ₀ < φ(ω,0,0) < canonicalAnswer 2 and a strict lower bound of coreBound·ω² on proper pure-R₃ row-three sources.
@@ -112,6 +114,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] Pure order two (`e687002`, `805fa51`; `I1-RN-CARLSON-313.md`): every valid order-two code has a pointwise least, exact, isominimal copy (`RnCarlson313.isominimal`). Both converses hold below `coreBound` (`RnSignedCore313.coreConverse`).
 - [Lean] A-R1048 (`155218e`, Gemini): `all_row_coreAgreement`, `no_proper_higher_row_le_coreBound`, `mem_unmarkedMaxima_iff_carlsonHardWall` (attained values = hard walls below coreBound). A-R1043: `hardWall_of_valueIs`.
 - [Lean] [A-R1091](tracks/A-reflection-algebra/notes/A-R1091.md) identifies all pure-R₂ hard walls and gives exact serial pairs beyond the core. Every proper pure-R₃ row-three source exceeds coreBound·ω². The lower rows agree through succ(coreBound·ω²).
+- [Lean] [A-R1094](tracks/A-reflection-algebra/notes/A-R1094.md) extends agreement through succ(coreBound·ω^ω) and transfers all finite-power fork edges to pure R₃.
 - [Lean] Least-cover laws: `not_exact_iff_of_isLeast_two` (A-R1037, row-1 exactness); `revLexMin_isLeast` for `UnitBlocks` (A-R1038); `muCode_isLeast`/`muCode_exact` (A-R1040); `an_isLeast` (A-R1045); rooted, serial, target-to-top and crossing-tail minima (`ef3267b`, `a3a3d78`, `a2f1bb4`).
 - [Lean] Candidate A side: Qi validity decidable; countable clean two-leaf (`CleanTwoLeafZFC.exists_countable_clean_twoLeaf_cert`); `ranked_evenRibbon`.
 - [open] `coreBound` is defined semantically (main-thread check of steering risk 4), so `unmarkedOrderType_le_coreBound` gives no number. Nothing in Lean ties it to ψ(Ω_ω). unmarkedOrderType = coreBound is open.
@@ -177,6 +180,7 @@ concurrently, so check `git log` for anything newer.
 
 ## Most recent checkpoint notes (newest first)
 
+- [A-R1094](tracks/A-reflection-algebra/notes/A-R1094.md) adds 42 checks in `lean/verification/i1/Round1094Audit.lean`.
 - [A-R1093](tracks/A-reflection-algebra/notes/A-R1093.md) gives build instructions for A-R1090–1093 and the 452-theorem audit in `lean/verification/i1/Rounds1090To1093Audit.lean`.
 - A-R1064, A-R1063, A-R1062 in `tracks/A-reflection-algebra/notes/` cover K′, shared roots and the Wilken landmarks. Run `lake env lean verification/i1/Rounds1062To1064Audit.lean` from `lean/` after building `LogicUnity.CrossRepo.{Gain2KPrimeLower,RnRootKStep,RnWilkenLandmarks,RnWilkenLandmarksSibling}` (188 declarations).
 - A-R1061 through A-R1056 cover the node encoder, application rank, K′ descent, Kruskal coverings, κ-index law and σ bounds.

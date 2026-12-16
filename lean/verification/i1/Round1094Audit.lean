@@ -1,0 +1,46 @@
+import LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega
+
+/-! Finite-power fork and pure order-three transfer audit. -/
+
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.constAbove
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.shift_of_const_on
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.shift
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.shiftWall_zero
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.shiftWall_coreBound
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.add
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.mul_nat
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.mul_nat_shift
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.exists_mul_nat_lt_of_lt_mul_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.exists_block_of_lt_mul_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.mul_nat_lt_mul_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.mul_omega_const_lt
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.mul_omega_no_rowTwo_crossing
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.mul_omega_rowOne_all
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.ShiftWall.noShort_above
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_zero
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_zero
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_succ_eq
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_succ_eq
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.coreBound_le_T
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_pos
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_pos
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_mul_omega_eq_L_succ
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_lt_L_succ
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_strictMono
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_lt_mul_omega_pow_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_lt_mul_omega_pow_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.exists_T_gt_of_lt_omega_pow_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_eq_L_add
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_shiftWall
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.T_shift
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_rowOne_all
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_rowTwo_targets_iff
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_rowTwo_branch
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_target_unique_pred
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.L_target_not_rowOne
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.no_rowTwo_pred_coreBound_mul_omega_pow_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.coreBound_mul_omega_pow_omega_lt_of_cofinal_rowTwo
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.coreBound_mul_omega_pow_omega_lt_third_source
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.rowTargets3_above_coreBound_mul_omega_pow_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.agreement_through_coreBound_mul_omega_pow_omega
+#print axioms LogicUnity.CrossRepo.RnBeyondCoreOmegaPowOmega.fork_pairs_in_R3
