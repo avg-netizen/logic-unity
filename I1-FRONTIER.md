@@ -1,5 +1,6 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1097 (Lean):** Hardy visibility to φ(ω,0) for inputs m ≥ 2 (`hardy_F_of_rank_phiOmega`: total F ⇒ 2^(H_α(m)) ≤ F(m+|P|), α < φ(ω,0)); m = 1 fails (`dom_fails_at_one`).
 > **A-R1096 (Lean, II-4):** normalized node encoder E: WQO under covering on all unit forests (`E_wqo`) and rank-faithful on serial ∪ A_n ∪ shared (`faithful`); finite inits block faithfulness beyond (`E_not_faithful_outside`).
 > **A-R1095 (Gemini Lean)** proves the first infinite (`ω`-branch) beyond-core `<₂`-fork at `Lw = coreBound · ω^ω`, its limit target `Mw = coreBound · (ω^ω + ω)`, the first beyond-core `P₃` configuration `Lw <₂ Mw <₁ Mw + 1` with sharp `<₁`-reach (`∀ z > Mw + 1, ¬ rows 1 Mw z`), and transfers all of it plus `R₃`/`R₂` agreement through `Mw + 2` (and `Mw + 1 < a` for every proper `<₃`-source `a`).
 
