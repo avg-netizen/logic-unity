@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1095 (Gemini Lean)** proves the first infinite (`ω`-branch) beyond-core `<₂`-fork at `Lw = coreBound · ω^ω`, its limit target `Mw = coreBound · (ω^ω + ω)`, the first beyond-core `P₃` configuration `Lw <₂ Mw <₁ Mw + 1` with sharp `<₁`-reach (`∀ z > Mw + 1, ¬ rows 1 Mw z`), and transfers all of it plus `R₃`/`R₂` agreement through `Mw + 2` (and `Mw + 1 < a` for every proper `<₃`-source `a`).
+
 > **A-R1094 (Gemini Lean)** raises the strict lower bound for every proper pure-R₃ row-three source to coreBound·ω^ω. In pure R₂, coreBound·ω^n has exactly n proper row-two targets.
 
 > **A-R1092–1093 (Lean)** give N+ω < N·ω^(ω²) ≤ rank(KPRoot) ≤ gain 2 for N = supₘ nestValue(m). The comparison with nextType (Λ 1) 0 remains open.
@@ -115,6 +117,7 @@ concurrently, so check `git log` for anything newer.
 - [Lean] A-R1048 (`155218e`, Gemini): `all_row_coreAgreement`, `no_proper_higher_row_le_coreBound`, `mem_unmarkedMaxima_iff_carlsonHardWall` (attained values = hard walls below coreBound). A-R1043: `hardWall_of_valueIs`.
 - [Lean] [A-R1091](tracks/A-reflection-algebra/notes/A-R1091.md) identifies all pure-R₂ hard walls and gives exact serial pairs beyond the core. Every proper pure-R₃ row-three source exceeds coreBound·ω². The lower rows agree through succ(coreBound·ω²).
 - [Lean] [A-R1094](tracks/A-reflection-algebra/notes/A-R1094.md) extends agreement through succ(coreBound·ω^ω) and transfers all finite-power fork edges to pure R₃.
+- [Lean] [A-R1095](tracks/A-reflection-algebra/notes/A-R1095.md) proves the first infinite (`ω`-branch) beyond-core `<₂`-fork at `Lw = coreBound·ω^ω`, its limit target `Mw = coreBound·(ω^ω + ω)`, the first beyond-core `P₃` (`Lw <₂ Mw <₁ Mw + 1`) with sharp global `<₁`-reach, and pure-`R₃` agreement through `Mw + 2` (`Mw + 1 < a` for every proper `<₃`-source `a`).
 - [Lean] Least-cover laws: `not_exact_iff_of_isLeast_two` (A-R1037, row-1 exactness); `revLexMin_isLeast` for `UnitBlocks` (A-R1038); `muCode_isLeast`/`muCode_exact` (A-R1040); `an_isLeast` (A-R1045); rooted, serial, target-to-top and crossing-tail minima (`ef3267b`, `a3a3d78`, `a2f1bb4`).
 - [Lean] Candidate A side: Qi validity decidable; countable clean two-leaf (`CleanTwoLeafZFC.exists_countable_clean_twoLeaf_cert`); `ranked_evenRibbon`.
 - [open] `coreBound` is defined semantically (main-thread check of steering risk 4), so `unmarkedOrderType_le_coreBound` gives no number. Nothing in Lean ties it to ψ(Ω_ω). unmarkedOrderType = coreBound is open.
