@@ -1,5 +1,6 @@
 # I-1 frontier, by component (2026-12-15)
 
+> **A-R1109 (Opus 5.5 Lean, `W3`):** Wilken 2021 limit-level comparison & §2.2 ordinary localization (`Wilken2021{LimCompare,Subterm,Localization}`, 1,563 lines, 112 theorems): **Lemma 2.26** (`thetaLim`/`starLim`), **Lemma 2.29**, semantic `Sub`/`PSet` & `starLim_isGreatest_P` (Def 2.23 / Rem 2.25.3), **Lemma 2.31**, **Def 2.32** (`loc`), **Lemma 2.33(a,b,c)**, and **Lemma 2.35** (`loc_lex`).
 > **A-R1108 (Gemini Lean, II-7):** proves the complete `<₁`/`<₂` structure at every `Lω n = coreBound · ω^(ω+n)` (pre-limit `ω`-fork, sharp `P₃`, exactly `n` post-`P₃` `<₂`-reentries, global `ShiftWall` at `Tω n`), raising the pure-`R₃` `<₃`-source lower bound and `R₃`/`R₂` agreement through `succ(coreBound · ω^(ω·2))` (`RnBeyondCoreOmegaMulTwo`).
 > **A-R1107 (Opus 5.5 Lean, `W2`):** completes Wilken 2021 §2.1 (`Wilken2021{Compare,Segment,EndExt,Limit}`, 1,332 lines, 74 theorems): ANF closure (2.3c), semantic `star` (`α*`), injectivity & comparison (2.10), `hull_closed` (2.11), **Theorem 2.13**, **Lemma 2.15** end-extension, **Theorem 2.18**, **Cor 2.19**, and `TLim_zero_iff_lt_oneInf` (`Tτ ∩ Ω₁ = oneInf`).
 > **A-R1106 (Lean):** ε₁ is an open wall and every block root ε₁·k reaches across its block; `Roots rows ε₁` ⟺ LimitAtoms (one Σ₂ atom of ε₁·ω, open), which gives ε₁·ω <₂ ε₁·ω+ε₁.
