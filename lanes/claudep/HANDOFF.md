@@ -50,11 +50,11 @@ Hardy visibility to φ(ω,0) — `HardyVeblen*`; pure R₃ opening — `R3First*
    The numerical specialization still depends on the separate σ upper bound.
 2. **Closed in A-R1086.** `RnRootPower.exact_root`, `index_W`, `encoder_extends_rooted`
    prove R_k = ε₀^k, ι(W(k,n)) = ε₀^k+n for k ≥ 1 and rooted compatibility.
-3. **Open after A-R1089.** `Gain2KPrimeEnvelope.actual_child` proves every K′
-   child has rank ≥ supₘ nestValue(m) ≥ D_ω f0(0). The envelope beats evq by
-   keeping just the first iteration. Next, retain the remaining copies when
-   frame zero captures earlier iterations of Lx. Gain 2 vs nextType (Λ₁)(0)
-   remains open. See `tracks/A-reflection-algebra/notes/A-R1089.md`.
+3. **Advanced in A-R1092–1093.** For N = supₘ nestValue(m), retaining earlier
+   copies gives N+ω ≤ rank(KPRoot). Applying `Gain2KPrimeProduct.append_rank`
+   at two repetition levels gives N+ω < N·ω^(ω²) ≤ rank(KPRoot) ≤ gain 2.
+   Comparison with nextType (Λ 1) 0 remains open. See
+   `tracks/A-reflection-algebra/notes/A-R1093.md`. The wrapper queue stays paused.
 4. **Moving route** — deprioritized: A-R1077 shows the block forces Laver's I3-only
    π_n(1) ≤ π_n(2); only worth a round with an I3-type hypothesis made explicit (A-R1072
    `LimitLaverSteel`).

@@ -1,6 +1,10 @@
 # I-1 frontier, by component (2026-12-15)
 
-> **A-R1089 (Lean)** gives D_ω f0(0) ≤ supₘ nestValue(m) ≤ rank for every K′ limit child, strictly improving its direct evq reading. The global gain-two bound is unchanged.
+> **A-R1092–1093 (Lean)** give N+ω < N·ω^(ω²) ≤ rank(KPRoot) ≤ gain 2 for N = supₘ nestValue(m). The comparison with nextType (Λ 1) 0 remains open.
+
+> **A-R1090–1091 (Gemini Lean)** give a total unit-forest rank encoder, Γ₀ < φ(ω,0,0) < canonicalAnswer 2 and a strict lower bound of coreBound·ω² on proper pure-R₃ row-three sources.
+
+> **A-R1089 (Lean)** gives D_ω f0(0) ≤ supₘ nestValue(m) ≤ rank for every K′ limit child, strictly improving its direct evq reading. A-R1092–1093 improve the global bound.
 
 > **A-R1085/1086 (Lean)** give ν = lh(σ) = V(S_ω) = σ·(ω+1)+ω+1 and R_k = ε₀^k for k ≥ 1. The κ-index of R_k equals ε₀^k and the encoder preserves every rooted key. See [the four-point proof](tracks/A-reflection-algebra/notes/A-R1085.md) and [the root and index proofs](tracks/A-reflection-algebra/notes/A-R1086.md).
 
@@ -52,18 +56,20 @@ concurrently, so check `git log` for anything newer.
 
 ## Main fronts at a glance
 
-**1. Gain 2 (component 8, Candidate A ordinal).** D_ω f0 (0) ≤ gain 2 < ω₁.
+**1. Gain 2 (component 8, Candidate A ordinal).** D_ω f0(0)·ω^(ω²) ≤ gain 2 < ω₁.
 - [Lean] Lower: `gain2_calib_position` (A-R1046, `5cd43ac`): Wd < P1 ≤ D_ω f0 (0) ≤ ⨆ m nestValue m ≤ gain 2, and D_ω f0 (0) < nextType (Λ 1) 0 ≤ Λ 2 0 ≤ towerMinimum 2 < howardThreshold (BHO).
 - [Lean] Upper: `gain_two_lt_omega_one` (A-R1041, `44a21bd`). This is the only unconditional upper bound.
 - [Lean] Conditional only: `gain_two_le_explicit` gives gain 2 ≤ ω^(ω^ψ₀(L_b, 0)) under the unproved `GenForests` and the stated def `CollapseExists` (A-R1052, `980b505`). `blockTerm_gap` suggests the hypothesis fails (*conj.*: the bound is vacuous). Do not cite it as a bound.
 - [Lean] A-R1059 places a second-level unit inside the iterates at K′. A-R1064 proves that their evq supremum and parent are strictly below ptOmegaValue.
 - [Lean] [A-R1089](tracks/A-reflection-algebra/notes/A-R1089.md) proves that the actual rank of every K′ child dominates supₘ nestValue(m) via prefixes and later spine choices.
-- [open] Does retaining the later copies give gain 2 ≥ nextType (Λ 1) 0 or even Λ₂(0)?
+- [Lean] [A-R1092](tracks/A-reflection-algebra/notes/A-R1092.md) retains copies for N+ω. [A-R1093](tracks/A-reflection-algebra/notes/A-R1093.md) proves N·ω^(ω²) ≤ gain 2 by summing actual ranks under repetition at two levels.
+- [open] Can the nest operator be applied to the previous rank itself? Does gain 2 reach nextType (Λ 1) 0 or Λ₂(0)?
 
 **2. R_n correspondence: index calibration and encoder (components 3, 6, 8).**
 - [Lean] Encoder (A-R1053, `71c9126`): `hasValueU_iff`, `eq_encoder_of_recursion` (unique, order-type continuous); `exists_strictMono_iff` (an encoder of all `UnitForest.U` exists ⟺ veblen 2 0 ≤ canonicalAnswer 2).
 - [Lean] Index (A-R1055, `c74cff6`): `valueIndex_add`, `valueIndex_P` (ι(T₁) = ε₀), `valueIndex_serial` (ι(V(k,n)) = ε₀·k+n), `encoder_extends_serial`, `valueIndex_An` (ι(A n) = ε₀·ω^n), `answer_gt` (ε₀·ω^ω < canonicalAnswer 2).
-- [open] A strictly monotone ε_j-indexed family of values below B(j) would help establish ε_ω ≤ canonicalAnswer 2. The proposed exact indices for B(j) need rechecking against the successor constraint in A-R1062.
+- [Lean] [A-R1090](tracks/A-reflection-algebra/notes/A-R1090.md) closes the total rank encoder threshold via φ(2,0) ≤ ι(V(Q₂)). P₃ reaches φ(ω,0), G₀ reaches Γ₀ and Γ₀ < φ(ω,0,0) ≤ ι(chainValue 3) < canonicalAnswer 2 = unmarkedOrderType.
+- [open] Exact indices for B(j) still need checking against the successor constraint in A-R1062. The rank encoder does not establish application compatibility.
 - [Lean] A-R1057 gives ι(lh(κ_ξ)) = ξ on the canonical values and ν = lh(σ).
 - [Lean] A-R1063 gives ι(W(k,n)) = ξ+n iff R_k has κ-index ξ for k ≥ 1. A-R1086 proves ξ = R_k = ε₀^k and `encoder_extends_rooted` for all rooted keys.
 
@@ -105,6 +111,7 @@ concurrently, so check `git log` for anything newer.
 ### 3. Core, isominimal realizations, coverings, recursive calculus
 - [Lean] Pure order two (`e687002`, `805fa51`; `I1-RN-CARLSON-313.md`): every valid order-two code has a pointwise least, exact, isominimal copy (`RnCarlson313.isominimal`). Both converses hold below `coreBound` (`RnSignedCore313.coreConverse`).
 - [Lean] A-R1048 (`155218e`, Gemini): `all_row_coreAgreement`, `no_proper_higher_row_le_coreBound`, `mem_unmarkedMaxima_iff_carlsonHardWall` (attained values = hard walls below coreBound). A-R1043: `hardWall_of_valueIs`.
+- [Lean] [A-R1091](tracks/A-reflection-algebra/notes/A-R1091.md) identifies all pure-R₂ hard walls and gives exact serial pairs beyond the core. Every proper pure-R₃ row-three source exceeds coreBound·ω². The lower rows agree through succ(coreBound·ω²).
 - [Lean] Least-cover laws: `not_exact_iff_of_isLeast_two` (A-R1037, row-1 exactness); `revLexMin_isLeast` for `UnitBlocks` (A-R1038); `muCode_isLeast`/`muCode_exact` (A-R1040); `an_isLeast` (A-R1045); rooted, serial, target-to-top and crossing-tail minima (`ef3267b`, `a3a3d78`, `a2f1bb4`).
 - [Lean] Candidate A side: Qi validity decidable; countable clean two-leaf (`CleanTwoLeafZFC.exists_countable_clean_twoLeaf_cert`); `ranked_evenRibbon`.
 - [open] `coreBound` is defined semantically (main-thread check of steering risk 4), so `unmarkedOrderType_le_coreBound` gives no number. Nothing in Lean ties it to ψ(Ω_ω). unmarkedOrderType = coreBound is open.
@@ -170,6 +177,7 @@ concurrently, so check `git log` for anything newer.
 
 ## Most recent checkpoint notes (newest first)
 
+- [A-R1093](tracks/A-reflection-algebra/notes/A-R1093.md) gives build instructions for A-R1090–1093 and the 452-theorem audit in `lean/verification/i1/Rounds1090To1093Audit.lean`.
 - A-R1064, A-R1063, A-R1062 in `tracks/A-reflection-algebra/notes/` cover K′, shared roots and the Wilken landmarks. Run `lake env lean verification/i1/Rounds1062To1064Audit.lean` from `lean/` after building `LogicUnity.CrossRepo.{Gain2KPrimeLower,RnRootKStep,RnWilkenLandmarks,RnWilkenLandmarksSibling}` (188 declarations).
 - A-R1061 through A-R1056 cover the node encoder, application rank, K′ descent, Kruskal coverings, κ-index law and σ bounds.
 
@@ -194,5 +202,5 @@ concurrently, so check `git log` for anything newer.
 2. A-R1037 leaves the row-2 half of CoreConverse (FiniteExtensionReflection) open as a conjecture. `805fa51` (`RnSignedCore313`, later) proves both converses below coreBound, so that conjecture is closed there.
 3. A-R1053 says "unconditionally ω^(ω+1) ≤ canonicalAnswer 2". A-R1055 improves this to `answer_gt`: ε₀·ω^ω < canonicalAnswer 2.
 4. Two total `UnitForest.U` normalizers exist with the same scope: A-R1047 (`evalU_spec`, `2a0945d`) and `normalizeU_spec` (`1933d42`). They are duplicate results, not a conflict.
-5. A-R1062 leaves σ = ε_ω and the alternative σ = ε_{ω^ω} undecided. A candidate pair supplies an upper bound for B(1) only with the other hypotheses of the witness theorem. Proving minimality is separate.
+5. A-R1076 ruled out σ = ε_ω. A-R1082 established ε_{ω^ω} ≤ σ. Equality remains open. A candidate pair supplies an upper bound for B(1) only with the other hypotheses of the witness theorem. Proving minimality is separate.
 6. Gain-2 predictions disagree. The lower-bound side points near nextType (Λ 1) 0, below BHO. The collapse heuristic in A-R1052 points above BHO. Neither prediction is evidence (steering §2).
