@@ -2,7 +2,7 @@
 
 2026-12-17 · Claude main thread (Fable 5.2) and Astra 6.3 high: two independent sweeps and two exchanges.
 
-Updated the same day, 16:50 CST, after the first rounds on these targets (A-R1447–A-R1500).
+Updated the same day, 17:14 CST, after the first rounds on these targets (A-R1447–A-R1508).
 
 **This file decides what is worked on.** It replaces older work lists and `[open]` tags. The user's priority and scope
 (`I1-PROGRAMME.md` §2 and "Priority") and the SHELVED block of `I1-FRONTIER.md` stand above it.
@@ -55,21 +55,25 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
 - **Claim [conj].** B = O. By `BOCalibrationEndpoint.calibration_iff` this means every gain(2^(m+1)) is at most O, and every term of the segment lies
   below some such gain.
 - **Needed by** 6, 8, 10 and Track A. It is where Qi's side and the resemblance side have a predicted common value.
-- **Done [Lean].** Gain 2 is placed among the two-cardinal collapses (A-R1454). B ≥ gain 2 · ω^(ω³), by a recurrence that stops exactly
-  there (A-R1469), so multiplying by a fixed factor per floor cannot reach O.
-- **Next deliverable.** The law for the extra donor pair that `BOGainLimit.compact (n+1)` adds: an interpretation that takes that pair uniformly in n and bounds
-  every descendant under both E and M. The gain-2 evaluator changes its level inside one floor and does not cross floors.
+- **Done [Lean].** Gain 2 placed among the two-cardinal collapses (A-R1454). B ≥ gain 2 · ω^(ω³), by a recurrence that stops there (A-R1469). The opening of every compact
+  floor is computed, uniformly in the number of donors (A-R1506). One grammar of scoped requests contains every descendant of every compact floor and is closed under
+  raw steps (A-R1507).
+- **Next deliverable.** A valuation of that grammar: ordinals for its terms that satisfy the stated laws, in which the earlier donor is read under two different owners. With one,
+  `compact_gain_under_lawful` gives every gain. A concrete failure of a proposed valuation also counts.
 - **Settles.** A gain above O, or one term above all gains, refutes the equality. A failed rule refutes only that rule.
 - **Not wanted.** Exact values of gain 3, 4, … one at a time; better constants in the recurrence.
 
 ### JOINTPINS: the language of Qi's rows
-- **Done [Lean], for every width (A-R1488).** The relation E(x;y), its laws, a strict hierarchy in the number of points moved at once, and certificates for every valid
-  clean pattern. One-point triples do not generate the wider rows.
+- **Done [Lean], for every width.** The relation E(x;y), its laws, a strict hierarchy in the number of points moved at once, certificates for every valid clean pattern (A-R1488).
+  It is the same in every uncountable well-order, and every countable family of points can be copied into the countable ordinals (A-R1502). An embedding gives its rows on the
+  critical orbit (A-R1503). Least copies exist for one shift row, and for several roofs over one start and middle (A-R1508).
+- **Also done: the limit of the positive picture.** Earlier starts at a pin are ordered by strength, at every width (A-R1501). So tables of E have no list of positive laws
+  either (A-R1501, A-R1508), and E cannot answer Qi's completion (A-R1504).
 - **Needed by** 1, 3, 5 and Track A. It replaces T as the language for Candidate A.
-- **Next deliverable.** Least copies. For a finite demand on E that occurs, is there a pointwise least copy? Start with demands of one shift row, then two that share points.
-  The disjunction in A-R1487 is the test to beat: find it or exclude it for E.
-- **Settles.** Least copies give names for finite patterns, and then a comparison to compute. Two incomparable minimal copies mean that names need more data, and say which.
-- **Not wanted.** Occurrence tables for E before this is known.
+- **Next deliverable.** Patterns that record the order of strengths. Define a finite pattern of E as rows together with, at each pin, the order of the starts below it. Then:
+  does such a pattern, when it occurs, have a pointwise least copy? First case: the three rows of the disjunction in A-R1501, with each of its two answers named.
+- **Settles.** Least copies for these patterns give names and a comparison to compute. Two minimal copies of one such pattern show which further data a name needs.
+- **Not wanted.** Occurrence tables for E; more positive laws.
 
 ### HEIGHT: give the core of R₂ its number
 - **Claim.** C = W. **Needed by** 3, 6, 8: every bound "below `coreBound`" is uncalibrated until then.
@@ -99,11 +103,11 @@ The first steps need none of the four results above, so free sessions can take t
 | Name | Target | Inputs |
 |---|---|---|
 | HEIGHT COMPARISONS | W = O, and separately A = C. B = O, W = O and C = W give the pointed match with Qi; A = C adds the unmarked one | independent of each other |
-| DESCENT | Decide rank comparison on cone paths, and bound a strict step by a computable index. Neutral calls counted separately | a chosen notation; the unit fragment is the first test |
-| INVARIANCE | Compare the systems of least marked names between hierarchies satisfying weaker stated axioms | names from TRIPLES or JOINTPINS |
-| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting | the joint-pin reading of that one example |
+| DESCENT | Decide rank comparison on cone paths outside the unit fragment, and bound a strict step by a computable index. The unit fragment is done: a computable path between any two unit forests and the exact count of neutral steps (A-R1505) | a notation for the cone (CONE) |
+| INVARIANCE | Compare the systems of least names between hierarchies that satisfy weaker stated axioms. For E itself the rows are the same in every well-order (A-R1502) | names from JOINTPINS |
+| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting. The canonical relation E cannot carry completion, since its roofs can be lowered (A-R1504). First define the relation with exact roofs that completion needs | that relation; the joint-pin reading of one example |
 | ADDITIVE | Name the first additive row-two pair; test what forgetting addition does to least copies; then relative cores as functors | signature and treatment of constants fixed first |
-| ALGEBRA | Track A: one theorem carrying a witness along a composition, in two different instances (Laver action, measure seeds). Then the other families | A-R1176 and the seed part of TRIPLES |
+| ALGEBRA | Track A: one theorem carrying a witness along a composition, in two different instances. The theorem is [Lean]: an embedding gives rows of every width on its orbit, and embeddings compose (A-R1503). Missing are the instances: measure seeds (Łoś for E on the finite-support ultrapower), then the Laver action | A-R1453 for the first, A-R1176 for the second |
 | LADDER | Extenders, Woodin, supercompact, I3 and I2, each with its own admission test | MEASURE and COITERATE as checkpoints for the language |
 
 Constraints on ALGEBRA [hand, Astra]. βℕ's addition is noncommutative, so no inverse limit of finite semigroup quotients of (ℕ,+) recovers it.

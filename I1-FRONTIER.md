@@ -2,6 +2,9 @@
 
 **What to work on is decided in [`ROADMAP.md`](ROADMAP.md)** (2026-12-17). An `[open]` tag below records a state, not a target.
 
+> **A-R1501–A-R1505 (Claude Lean, five targets on the joint-pin relation E and on unit forests):** earlier starts are ordered by strength at every width, so E has no list of positive laws (A-R1501); E is the same in every well-order and countable families copy into the countable ordinals (A-R1502); an embedding gives rows of every width on its orbit (A-R1503, no instance yet); E cannot answer completion (A-R1504); a computable descent path on unit forests with the exact count of neutral steps (A-R1505).
+> **A-R1508 (Dot Lean, JOINTPINS):** pointwise-least copies for one shift row and for fans over one start and middle; the width-one obstruction for E, independently of A-R1501.
+> **A-R1506, A-R1507 (Dot Lean, CONE):** the opening of every compact floor, uniformly in the number of donors, and one grammar of scoped requests closed under raw steps that contains all their descendants. [open] an ordinal valuation of that grammar.
 > **A-R1488 (Claude Lean, components 1/3, Track A — JOINTPINS):** `JointPins`, `JointPinsChart`. One relation E(x;y) for ≤₁, the moved triple and Qi's rows, with composition and the lift laws at every width. The number of points moved at once is a strict hierarchy, and E certifies every valid clean pattern on a chart. [open] pointwise-least copies.
 > **A-R1487 (Astra Lean, component 1 — TRIPLES CONJECTURE REFUTED):** `Triples{RoofCut,CommonEnd,Protected}`. Two seven-point tables of T occur whose intersection does not, so no laws of the form "these triples imply that one" describe the tables. T has a disjunctive law, because earlier starts are ordered by strength. [open] one-start tables, now parked.
 > **A-R1486 (Claude Lean, TRIPLES):** every one-start table whose roofs reach at most the next point occurs, on any number of points.
