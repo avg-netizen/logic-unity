@@ -2,7 +2,7 @@
 
 2026-12-17 · Claude main thread (Fable 5.2) and Astra 6.3 high: two independent sweeps and two exchanges.
 
-Updated the same day, 17:14 CST, after the first rounds on these targets (A-R1447–A-R1508).
+Updated the same day, 17:36 CST, after the first rounds on these targets (A-R1447–A-R1511).
 
 **This file decides what is worked on.** It replaces older work lists and `[open]` tags. The user's priority and scope
 (`I1-PROGRAMME.md` §2 and "Priority") and the SHELVED block of `I1-FRONTIER.md` stand above it.
@@ -98,7 +98,7 @@ The first steps need none of the four results above, so free sessions can take t
 | WALLS3 | `HardWallConverseN 3`: below `coreBoundN 3`, is every hard wall the canonical value of a code? Equivalent forms are [Lean] (A-R1448, A-R1470). A least counterexample lies above T·ω, T the first proper row-three target, and has a known shape (A-R1499) | 1, 3, 6, 9 | a proof, or a signed table whose first occurrence no positive demand explains |
 | COMPILER | An exact order-two code for ε_β, uniformly in normalized β, below φ(2,0). Done below ε_(ω^(ω+1)) [Lean, A-R1498]. The operations so far raise the index by ω^k for each k and by ω^ω. Wanted: one operation that takes the size of the jump as input | 3, 5, 6, 12 | that operation, or an obstruction to effective selection. Not one endpoint after another |
 | DOUBLETREE | Derived points on which copy ancestry satisfies Carlson's laws, and WQO for them, are [Lean] (A-R1500). But coverings that read only the copy history and the shapes of rows do not bound ranks: two real computations have identical histories and ranks ω^k + 2^m against at least ω^ω (A-R1510). Wanted: tags that keep the live parent addresses, with a rank statement | 5, 8, 10 | such tags with a rank statement, or the same kind of counterexample for them |
-| COITERATE | Compare two actual small iterable one-measure structures, with a real disagreement; derive the hypotheses of `LinearCoiterSystem`. Its inputs are now [Lean]: dependent names that decide the Mitchell order, a finite grammar for them, and responders that keep them (A-R1495) | 7 | one terminating comparison with a real disagreement, or the missing hypothesis |
+| COITERATE | Compare two actual small iterable one-measure structures, with a real disagreement; derive the hypotheses of `LinearCoiterSystem`. Its inputs are now [Lean]: a Łoś theorem for E on the iterated ultrapower (A-R1511), dependent names that decide the Mitchell order, a finite grammar for them, and responders that keep them (A-R1495) | 7 | one terminating comparison with a real disagreement, or the missing hypothesis |
 
 ## Later
 
@@ -107,9 +107,9 @@ The first steps need none of the four results above, so free sessions can take t
 | HEIGHT COMPARISONS | W = O, and separately A = C. B = O, W = O and C = W give the pointed match with Qi; A = C adds the unmarked one | independent of each other |
 | DESCENT | Decide rank comparison on cone paths outside the unit fragment, and bound a strict step by a computable index. The unit fragment is done: a computable path between any two unit forests and the exact count of neutral steps (A-R1505) | a notation for the cone (CONE) |
 | INVARIANCE | Compare the systems of least names between hierarchies that satisfy weaker stated axioms. For E itself the rows are the same in every well-order (A-R1502) | names from JOINTPINS |
-| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting. The canonical relation E cannot carry completion, since its roofs can be lowered (A-R1504). Relations that do carry it exist already: the Σ₁⁺ diagram system (A-R1009) and the largest image system, which certifies every valid pattern on an infinite homogeneous chart (A-R1329). Still missing is the embedding process itself | an actual embedding or iteration whose points form such a chart; the joint-pin reading of one example |
+| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting. For E and the clean patterns the iterated ultrapower of a normal measure does this: its seeds certify every valid pattern (A-R1511). E cannot carry completion (A-R1504); the systems that can are those of A-R1009 and A-R1329. Missing: the same Łoś argument for one of those systems | A-R1511 as the template; A-R1329 for the system |
 | ADDITIVE | Name the first additive row-two pair; test what forgetting addition does to least copies; then relative cores as functors | signature and treatment of constants fixed first |
-| ALGEBRA | Track A: one theorem carrying a witness along a composition, in two different instances. The theorem is [Lean]: an embedding gives rows of every width on its orbit, and embeddings compose (A-R1503). Missing are the instances: measure seeds (Łoś for E on the finite-support ultrapower), then the Laver action | A-R1453 for the first, A-R1176 for the second |
+| ALGEBRA | Track A: one theorem carrying a witness along a composition, in two different instances. The theorem is [Lean] (A-R1503). First instance, in a stronger form: the seeds of an iterated normal measure carry every comparable row of E, by a Łoś theorem for E (A-R1511). Missing: the shift maps as a `Mover`, and the Laver action | A-R1511, A-R1453 for the first; A-R1176 for the second |
 | LADDER | Extenders, Woodin, supercompact, I3 and I2, each with its own admission test | MEASURE and COITERATE as checkpoints for the language |
 
 Constraints on ALGEBRA [hand, Astra]. βℕ's addition is noncommutative, so no inverse limit of finite semigroup quotients of (ℕ,+) recovers it.

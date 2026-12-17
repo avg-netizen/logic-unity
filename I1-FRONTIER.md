@@ -2,6 +2,7 @@
 
 **What to work on is decided in [`ROADMAP.md`](ROADMAP.md)** (2026-12-17). An `[open]` tag below records a state, not a target.
 
+> **A-R1511 (Claude Lean, components 3/7, Track A — ŁOŚ FOR JOINT PINS):** `JointPinsLos`. A row of E holds in the finite-support iterated ultrapower of a normal measure iff it holds almost everywhere on representatives. The seeds carry every comparable row of E, at every width, and certify every valid clean Qi pattern. [open] the same for a system with completion; the shift maps as a `Mover`.
 > **A-R1510 (Dot Lean, DOUBLETREE):** two actual Qi computations with identical copy histories and row shapes, and ranks ω^k + 2^m against at least ω^ω. So coverings of the derived diagrams of A-R1500 do not bound ranks unless the tags keep live parent addresses.
 > **A-R1509 (Claude, paper, CONE):** what a valuation of the scoped grammar needs: the gain-2 tree semantics has to be ported to the new grammar, and the new rule needs a clause that semantics lacks. Plan in three steps; nothing proved.
 > **A-R1501–A-R1505 (Claude Lean, five targets on the joint-pin relation E and on unit forests):** earlier starts are ordered by strength at every width, so E has no list of positive laws (A-R1501); E is the same in every well-order and countable families copy into the countable ordinals (A-R1502); an embedding gives rows of every width on its orbit (A-R1503, no instance yet); E cannot answer completion (A-R1504); a computable descent path on unit forests with the exact count of neutral steps (A-R1505).
