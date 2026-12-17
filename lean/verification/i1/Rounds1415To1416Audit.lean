@@ -1,0 +1,25 @@
+import LogicUnity.CrossRepo.G35Canonical
+
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.holds_map
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.covers_of_longPair
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.longPair_of_covers
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.short_transfer
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.rich_club
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.Chain.clique
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.uniform_wide
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.chain_or_split
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.omega_one
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.trace_club
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.sandwich
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.split_unbounded
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.deciding_exists
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.cutoff_decides
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.club_initial_edges
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.club_transfer
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.stationary_chain
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.clique_of_beats
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.dominates_of_no_clique
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.four_of_low_outgoing
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.outgoing_lower_of_no_four
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.ordinal_clique_of_weakBounding
+#print axioms LogicUnity.CrossRepo.ReflectionCertificates.RecursiveTriples.Unary.full_base_of_weakBounding
