@@ -2,6 +2,7 @@ import re,os,glob,sys,shutil,datetime
 SP='/tmp/claude-1002/s/576153534204/scratchpad/'
 R='/home/other/storage/projects/palace2/projects/logic-unity/'
 I='/home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/'
+MODEL=os.environ.get('MODEL','Claude')
 mods=[l.strip() for l in open(sys.argv[1])]; start=int(sys.argv[2]); log=open(sys.argv[3]).read()
 moddir=R+'lean/LogicUnity/CrossRepo/'
 claims={f:open(f).read() for f in glob.glob(I+'claims/*.md')}
@@ -22,7 +23,7 @@ for k,m in enumerate(mods):
     w=re.match(r'Wilken2021(W\d+)',m)
     dk=re.match(r'.*',m)
     cl=[c for c,t in claims.items() if '2026-12-16' in c and 'claude-main' not in c and (m in t)]
-    if w: cl=[c for c in claims if re.search(r'wilken-%s-'%w[1].lower(),c)]
+    if w: cl=[c for c in claims if re.search(r'(wilken|dot)-%s-'%w[1].lower(),c)]
     if w: mm=[f for f in memos if re.search(r'wilken-%s-'%w[1].lower(),f)]
     else:
         mm=[f for f,t in memos.items() if kebab(m) in os.path.basename(f).replace('-','-')]
@@ -55,7 +56,7 @@ if len(sys.argv)>4 and sys.argv[4]=='go':
         src=I+mm[0]
         disp=f'''## Disposition
 
-2026-12-16, Claude main thread (Fable 5.2): **integrated** as A-R{n}, module `LogicUnity.CrossRepo.{m}`; `lake build` and axiom check passed.
+2026-12-16, Claude main thread ({MODEL}): **integrated** as A-R{n}, module `LogicUnity.CrossRepo.{m}`; `lake build` and axiom check passed.
 
 ---
 
