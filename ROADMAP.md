@@ -2,6 +2,8 @@
 
 2026-12-17 · Claude main thread (Fable 5.2) and Astra 6.3 high: two independent sweeps and two exchanges.
 
+Updated the same day, 16:05 CST, after the first rounds on these targets (A-R1447–A-R1485).
+
 **This file decides what is worked on.** It replaces older work lists and `[open]` tags. The user's priority and scope
 (`I1-PROGRAMME.md` §2 and "Priority") and the SHELVED block of `I1-FRONTIER.md` stand above it.
 Full arguments: `lanes/astra/R-roadmap/{REPORT,REPLY,REVIEW}.md`. New Lean results: `A-R1418`. State by component: `I1-FRONTIER.md`.
@@ -28,7 +30,7 @@ proof. Track A also needs one construction that yields its four families and car
 | Stage | What it tests | State |
 |---|---|---|
 | 0. Pure R₂ | nothing moves; control case | the four **pure** results are [Lean]. Its height has no independent number yet |
-| 1. One moved point | the triple `RecursiveTriples.T`: every finite positive test has a response sending b to a | [Lean] recursion, uniqueness on a well-order, the known laws. Recognition open |
+| 1. One moved point | the triple `RecursiveTriples.T`: every finite positive test has a response sending b to a | [Lean] recursion, uniqueness on a well-order, the known laws, recognition on four points. Larger tables open |
 | 2. Several points at once; Candidate A | joint pins, and what they mean on Qi's rows | ranks exist under finite long charts, a hypothesis met below the first ω-Erdős cardinal if there is one [Lean]. Local solver up to ω^(ω²)·3 [Lean]. Global least copies and comparison open |
 | 3. One normal measure, Mitchell order | which data beyond order a pattern must record | criteria [hand]; abstract comparison and reconstruction results [Lean]; nothing on actual iterates |
 | 4. Strong, Woodin, supercompact | coherent extenders and strategies, or fine normal measures | admission tests only (REPORT §VI) |
@@ -41,7 +43,7 @@ W is `Wilken2021.oneInf stdΩ`, and O is the order type of Carlson's Buchholz se
 1. Valid stable tapes have every rank B·ωⁿ [Lean]. So if B ≥ C, no reading of all Qi tapes into pure R₂ can preserve strict rank
    comparison [hand]. The tapes below `p_BO` have exactly the ranks below B [Lean], and that cone is the right thing to compare.
 2. Larger ordinals need not mean stronger embeddings. The T-table on the bare seeds of an iterated normal measure is the full one,
-   whatever the measure [hand]. From stage 3 on, patterns must record more than order.
+   whatever the measure [Lean, A-R1450, A-R1453]. From stage 3 on, patterns must record more than order.
 3. Equal order types give an abstract isomorphism and no more. A comparison counts here when it is a computable translation that
    preserves and reflects order, or comes with an operation on witnesses proved to commute with it.
 
@@ -53,40 +55,45 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
 - **Claim [conj].** B = O. By `BOCalibrationEndpoint.calibration_iff` this means every gain(2^(m+1)) is at most O, and every term of the segment lies
   below some such gain.
 - **Needed by** 6, 8, 10 and Track A. It is where Qi's side and the resemblance side have a predicted common value.
-- **First deliverable.** One rule, uniform in the floor, that takes a bound and witness for a floor to a bound and witness for the next, with a
-  base case. Translate the collapse in `gain2_eq_psiS_svoOmega` into the chosen notation before calling it a Buchholz term.
+- **Done [Lean].** Gain 2 is placed among the two-cardinal collapses (A-R1454). B ≥ gain 2 · ω^(ω³), by a recurrence that stops exactly
+  there (A-R1469), so multiplying by a fixed factor per floor cannot reach O.
+- **Next deliverable.** The law for the extra donor pair that `BOGainLimit.compact (n+1)` adds: an interpretation that takes that pair uniformly in n and bounds
+  every descendant under both E and M. The gain-2 evaluator changes its level inside one floor and does not cross floors.
 - **Settles.** A gain above O, or one term above all gains, refutes the equality. A failed rule refutes only that rule.
-- **Not wanted.** Exact values of gain 3, 4, … one at a time.
+- **Not wanted.** Exact values of gain 3, 4, … one at a time; better constants in the recurrence.
 
 ### TRIPLES: which finite tables of T occur?
 - **Claim [conj].** Assume arbitrarily long finite increasing lists with T on consecutive triples. On a fixed finite order the tables that occur are
   exactly those closed under downward roofs, `fuse_at_roof`, `fixedPair` and `incoming`. Necessity is [Lean].
 - **Needed by** 1, 3 and later 9. The lists are a hypothesis, so this does not reopen G35.
-- **First deliverable.** Are the tables that occur on the same positions closed under intersection? Prove it or give two that are not. Alongside:
-  can each triple outside the closure of a demand be omitted on its own?
-- **Settles [hand].** The two together are equivalent to the claim. A failed omission gives a new law. A failed intersection shows that no
-  list of positive implications suffices.
-- **Can start at once, beside it.** Show that seeds of an iterated normal measure form a T-clique, and find which named subset tests a finite
-  presentation needs to separate two measures.
+- **Done [Lean].** True on four points (A-R1484). In general it is equivalent to closure under intersection plus single omissions (A-R1463).
+- **Next deliverable: one start.** Tables whose triples all start at the first point a. The laws then impose only `top_down`, so for a < b₁ < … < b_m
+  *every* choice of highest roofs for the pairs (a, b_j) should occur. Prove it, or find a choice that cannot occur: that is a fifth law.
+  Start with crossing roofs on five points: T(a,b,d), T(a,c,e), ¬T(a,b,e) for b < c < d < e. Known constraints are in A-R1484.
+- **Method that worked.** Take the least point with a richness property; no smaller point can then start a triple across it. It gives highest roofs just
+  after the middle. Wider roofs need more than the least point.
+- **Not wanted.** More exact values of T on ordinal intervals, and five-point tables one by one, unless a case tests one of the two statements above.
 - **Then.** Simultaneous least copies, whether they realize the closed table exactly, and comparison of marked names.
 
 ### HEIGHT: give the core of R₂ its number
 - **Claim.** C = W. **Needed by** 3, 6, 8: every bound "below `coreBound`" is uncalibrated until then.
 - **Test.** `RoadmapHeight.internal_test` [Lean]: C = W iff **Rich** (increasing row-two chains of every finite length below W) and
   **Stops** (every x < W has some y with x < y < W and not x ≤₁ y). ≤₁-minimal points cofinal in W suffice for Stops.
-- **First deliverable.** Choose the two witness families, list the repaired Wilken lemmas they use, and prove a native row claim on one.
-  Source for the split: Carlson–Wilken 2012, Thm 7.9(a,c), Cor. 7.11 and the proof of Cor. 7.14.
+- **Done [Lean].** Criteria for both halves (A-R1451). Wilken's first collapses computed up to the small Veblen ordinal (A-R1461, A-R1466, A-R1477).
+  That side now matches what was already known about C (A-R1101), so it gives no new bound on C.
+- **Next deliverable.** A claim about R₂ itself that is uniform in the level n: either cofinal ≤₁-minimal points below `thetaSup stdΩ n 0` for all n, or
+  a row-two chain of length n below some level. Source for the split: Carlson–Wilken 2012, Thm 7.9(a,c), Cor. 7.11 and the proof of Cor. 7.14.
+  A-R1485 shows a way to get open walls with no bound on the level.
+- **Not wanted.** The next single collapse (the large Veblen ordinal, and so on) without such a claim.
 - **Scope.** This replaces the general Wilken import. Finish the instances those families need, and stop at C = W.
 
-### DIAGONAL: can Qi's f bound Laver's F? (short test)
-- **Question [conj], needed by** 4, 8, 10, 12. Is there one primitive recursive g such that for every r ≥ 2, if all valid tapes of length ≤ r
-  succeed at input r with maximum output D(r), then g(D(r)) is a separating level for F at r? The proof may not assume that F is total.
-- **Payoff [hand from Lean].** Yes would give totality of F from a hypothesis met below the first ω-Erdős cardinal.
-- **First deliverable.** Fix a monotone g, put b(r) = g(D(r)), and test the base case and the step `actN (b(r+1)) gen (b(r)−1) < b(r+1)`.
-  Together they suffice (`RoadmapStep.sufficient`).
-- **Scope of a failure.** A failed step rejects this test only. A complete batch that still fails to separate rejects that g.
-  Astra leans against a positive answer, with low confidence.
-- **Stop** after a general implication, a failed test, or one round with neither. Then the slot goes to WEAKBASE.
+### WEAKBASE: what termination of the unit fragment proves
+- **Target.** In RCA₀: no infinite labelled unit-forest path iff no infinite `NoteLess`-descent on `admissibleC`; and the latter follows from termination
+  of literal raw paths. **Needed by** 4, 8, 10.
+- **Done [Lean].** The whole chain of implications, and every sequence it builds is primitive recursive in the given path (A-R1455).
+- **Next deliverable.** Make that chain a derivation in RCA₀. First remove the ordinals from the proofs of the four helper lemmas
+  (`ready_literal_reply`, `arithmetic_edge`, `packet_call`, `oracle_packet`), then state each induction with its formula.
+- **Settles.** The derivation, or a separating model. An induction missing from one proof does not separate them.
 
 ## Queue
 
@@ -94,11 +101,11 @@ The first steps need none of the four results above, so free sessions can take t
 
 | Name | Target | Needed by | Settled by |
 |---|---|---|---|
-| WEAKBASE | In RCA₀: no infinite labelled unit-forest path iff no infinite `NoteLess`-descent on `admissibleC`; and the latter follows from termination of literal raw paths. Use the emitter of A-R1201–1202. Audit the local arithmetic first | 4, 8, 10 | derivations in the base theory, or a separating model. An induction missing from one proof does not separate them |
-| PA-USE | A proof transformation over PRA from a supposed PA contradiction to a controlled descent in the ε₀ part of these codes, with the actual comparator | 10 | the transformation, or a cut step that fails to descend |
-| WALLS3 | Formalize Astra's signed-wall lemma [hand]. Then: below `coreBoundN 3`, is the least last point of every finite diagram also the least last point of some positive demand? | 1, 3, 6, 9 | a proof, or a signed table whose first occurrence no positive demand explains |
-| COMPILER | For each normalized unit notation t below φ(2,0), compute a valid order-two code whose least top has index t, with serial addition on witnesses | 3, 5, 6, 12 | a verified compiler, or an obstruction to effective selection. A wrong comparison rejects one construction |
-| DOUBLETREE | Transfer Carlson's covering principle to diagrams taken from actual Qi computations: copy ancestry and images of pins. Prove the double-forest laws or find a transition that breaks them; then the two reductions separately | 5, 8, 10 | each direction on its own. The pure order-two case has a [hand] proof in REVIEW §2 and is a control, not a discovery target |
+| PA-USE | A proof transformation over PRA from a supposed PA contradiction to a controlled descent in the ε₀ part of these codes, with the actual comparator. Infrastructure is [Lean] (A-R1459). The usual cut commutations raise that measure (A-R1471), so use a natural-sum measure or reductions that avoid them | 10 | the transformation, or a cut step that fails to descend |
+| WALLS3 | `HardWallConverseN 3`: below `coreBoundN 3`, is every hard wall the canonical value of a code? The signed and positive forms are now equivalent to this [Lean, A-R1448, A-R1470], and a counterexample can only lie above the first proper row-three target | 1, 3, 6, 9 | a proof, or a signed table whose first occurrence no positive demand explains |
+| COMPILER | An exact order-two code for ε_β, uniformly in normalized β, below φ(2,0). Sums, ω-powers and comparison are finished, and so is everything below ε_(ω^ω+1) [Lean, A-R1474–A-R1483]; A-R1483 proves that the ε-atoms are all that is missing | 3, 5, 6, 12 | a verified supplier of atoms, or an obstruction to effective selection. Not one ε after another |
+| DOUBLETREE | Transfer Carlson's covering principle to diagrams taken from actual Qi computations. The direct reading (copy ancestry and pin images on the same points) breaks three of the double-forest laws [Lean, A-R1458]. So either name a fragment where copies have unit width and show that it is closed under computation, or give derived points on which the laws hold | 5, 8, 10 | each direction on its own. The pure order-two case has a [hand] proof in REVIEW §2 and is a control, not a discovery target |
+| MEASURE | Names for measures that depend on lower points, enough to recover "W′ belongs to the ultrapower by U", relative to a model (criterion: REPORT §V, M2). The finite-support ultrapower and its Łoś theorem for T are [Lean] (A-R1450, A-R1453). One fixed subset separates two measures, so fixed subsets are not the test: use families indexed by lower seeds | 3, 7 | finite names that decide the Mitchell order between two given measures and are kept by the finite responders, or a pair they cannot decide |
 
 ## Later
 
@@ -108,7 +115,7 @@ The first steps need none of the four results above, so free sessions can take t
 | HEIGHT COMPARISONS | W = O, and separately A = C. B = O, W = O and C = W give the pointed match with Qi; A = C adds the unmarked one | independent of each other |
 | DESCENT | Decide rank comparison on cone paths, and bound a strict step by a computable index. Neutral calls counted separately | a chosen notation; the unit fragment is the first test |
 | INVARIANCE | Compare the systems of least marked names between hierarchies satisfying weaker stated axioms | names from TRIPLES or JOINTPINS |
-| MEASURE | A recursive grammar for dependent measure names that recovers "W′ belongs to the ultrapower by U", relative to a model (criterion: REPORT §V, M2) | finite-support evaluation; no table theorem needed |
+| MEASURE, second step | A recursive grammar for those names | the queue entry MEASURE |
 | COITERATE | Compare two actual small iterable one-measure structures, with a real disagreement; derive the hypotheses of `LinearCoiterSystem` | iterates, shared subset tests and their persistence |
 | REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting | the joint-pin reading of that one example |
 | ADDITIVE | Name the first additive row-two pair; test what forgetting addition does to least copies; then relative cores as functors | signature and treatment of constants fixed first |
@@ -126,6 +133,8 @@ solver for JOINTPINS, and the clipped-action laws for DIAGONAL.
 | Pruned | Why | Reopens if |
 |---|---|---|
 | The whole SHELVED block: ZFC rank existence, G35(a,b), G38, weaker hypotheses for ranks (**user decision**) | need met by A-R1360 | the user asks, or a named component is shown to need it |
+| DIAGONAL (does f bound Laver's F?) | one round, undecided: the step test is exactly a lower bound on a Laver-table period (A-R1449). Its own rule then gives the slot to WEAKBASE | someone has a concrete g and a lower bound on D(r) |
+| More realizations of T on ordinal intervals; more normal-measure seed cliques | classification below ω^ω and the clique are done | a case tests the one-start statement |
 | Total F ⇒ rank existence, `CapLT`, `SameCapBlock`, `BigValBlock` | a route to ranks, which we have | DIAGONAL or REALIZE needs a specific jump estimate |
 | Strict comparison of **all** Qi tapes with R₂ indices | needs A ≥ B·ω^ω; fails if B = C | independent evidence of enough room, or another target structure |
 | More gain-2 bounds; gain n one at a time | gain 2 is exact | a case tests the uniform step |
@@ -145,8 +154,8 @@ solver for JOINTPINS, and the clipped-action laws for DIAGONAL.
 - **How much T means.** Claude sees the first moving analogue of Carlson's R₁. Astra calls it the first moving *test language*: the finite
   responses send b down to a and cannot form one increasing map on the whole segment, though elementary maps going up can justify them.
   Recognition alone will not settle this.
-- **Measures.** Both would start the seed test now, inside TRIPLES. Astra puts the main effort on intersection and omissions, and would open a
-  separate measure lane only with a concrete test of transport or reconstruction. Claude would open it sooner, since stages 3 to 5 are empty.
+- **Measures.** Astra wanted a concrete test of transport or reconstruction before opening a separate lane. The seed test is now done in Lean, so
+  Claude has put MEASURE in the queue with such a test: dependent names that decide the Mitchell order. Astra has not been asked about this change.
 
 ## When to change course
 

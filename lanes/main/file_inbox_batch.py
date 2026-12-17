@@ -12,10 +12,12 @@ def kebab(m):
     return re.sub(r'(?<=[a-z0-9])(?=[A-Z])','-',m).lower()
 OK={'propext','Classical.choice','choice','Quot.sound'}  # `choice` = Classical.choice under `open Classical`
 def axioms(m):
-    out=[]
-    for x in re.finditer(r'info: LogicUnity/CrossRepo/%s\.lean:\d+:\d+: \'(\S+)\' (?:depends on axioms: \[([^\]]*)\]|does not depend)'%m,log):
-        out.append((x[1],set(a.strip() for a in (x[2] or '').split(',') if a.strip())))
-    return out
+    out={}  # keyed by position: a module replayed in a later batch prints again
+    for x in re.finditer(r'info: LogicUnity/CrossRepo/%s\.lean:(\d+:\d+): \'(\S+)\' (?:depends on axioms: \[([^\]]*)\]|does not depend)'%m,log):
+        out[x[1]]=(x[2],set(a.strip() for a in (x[3] or '').split(',') if a.strip()))
+    return list(out.values())
+# MEMO='Module=memo.md,...' overrides the match when names differ
+MEMO=dict(x.split('=') for x in os.environ.get('MEMO','').split(',') if x)
 plan=[]
 for k,m in enumerate(mods):
     ax=axioms(m)
@@ -29,6 +31,7 @@ for k,m in enumerate(mods):
     else:
         mm=[f for f,t in memos.items() if kebab(m) in os.path.basename(f).replace('-','-')]
         if not mm: mm=[f for f,t in memos.items() if re.search(r'\b%s\b'%m,t[:2500])]
+    if m in MEMO: mm=[I+MEMO[m]]
     if len(mm)>1:  # prefer the memo whose name is the module name, else the one naming it first
         mm=sorted(mm,key=lambda f:(kebab(m)!=re.sub(r'^[\d-]*','',os.path.basename(f))[:-3], memos[f].find(m)))[:1]
     cl=sorted(cl,key=lambda c: -len(os.path.commonprefix([os.path.basename(c)[16:],os.path.basename(mm[0])[11:] if mm else ''])))
