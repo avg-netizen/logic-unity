@@ -69,7 +69,8 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
   critical orbit (A-R1503). Least copies exist for one shift row, and for several roofs over one start and middle (A-R1508).
 - **Also done: the limit of the positive picture.** Earlier starts at a pin are ordered by strength, at every width (A-R1501). So tables of E have no list of positive laws
   either (A-R1501, A-R1508), and E cannot answer Qi's completion (A-R1504).
-- **Needed by** 1, 3, 5 and Track A. It replaces T as the language for Candidate A.
+- **Needed by** 1, 3, 5 and Track A. It replaces T as the language for the clean patterns of Candidate A. It is not the language of the full calculus: completion
+  needs a relation with exact roofs (REALIZE).
 - **Next deliverable.** Patterns that record the order of strengths. Define a finite pattern of E as rows together with, at each pin, the order of the starts below it. Then:
   does such a pattern, when it occurs, have a pointwise least copy? First case: the three rows of the disjunction in A-R1501, with each of its two answers named.
 - **Settles.** Least copies for these patterns give names and a comparison to compute. Two minimal copies of one such pattern show which further data a name needs.
