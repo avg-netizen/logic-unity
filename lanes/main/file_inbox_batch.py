@@ -1,4 +1,5 @@
 import re,os,glob,sys,shutil,datetime
+TODAY=datetime.date.today().isoformat()
 SP='/tmp/claude-1002/s/576153534204/scratchpad/'
 R='/home/other/storage/projects/palace2/projects/logic-unity/'
 I='/home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/'
@@ -22,12 +23,14 @@ for k,m in enumerate(mods):
     declared=len(re.findall(r'^#print axioms',text,re.M))
     w=re.match(r'Wilken2021(W\d+)',m)
     dk=re.match(r'.*',m)
-    cl=[c for c,t in claims.items() if '2026-12-16' in c and 'claude-main' not in c and (m in t)]
+    cl=[c for c,t in claims.items() if 'claude-main' not in c and (m in t)]
     if w: cl=[c for c in claims if re.search(r'(wilken|dot)-%s-'%w[1].lower(),c)]
     if w: mm=[f for f in memos if re.search(r'wilken-%s-'%w[1].lower(),f)]
     else:
         mm=[f for f,t in memos.items() if kebab(m) in os.path.basename(f).replace('-','-')]
         if not mm: mm=[f for f,t in memos.items() if re.search(r'\b%s\b'%m,t[:2500])]
+    if len(mm)>1:  # prefer the memo whose name is the module name, else the one naming it first
+        mm=sorted(mm,key=lambda f:(kebab(m)!=re.sub(r'^[\d-]*','',os.path.basename(f))[:-3], memos[f].find(m)))[:1]
     cl=sorted(cl,key=lambda c: -len(os.path.commonprefix([os.path.basename(c)[16:],os.path.basename(mm[0])[11:] if mm else ''])))
     bad=[n for n,a in ax if a-OK]
     plan.append((start+k,m,len(text.splitlines()),declared,len(ax),bad,[os.path.basename(c) for c in cl][:3],[os.path.basename(f) for f in mm]))
@@ -41,11 +44,11 @@ if len(sys.argv)>4 and sys.argv[4]=='go':
         title=re.search(r'^# (.*)$',memo,re.M)[1]
         open(R+f'tracks/A-reflection-algebra/notes/A-R{n}.md','w').write(f'''# A-R{n} — {m} ({prod})
 
-**Date:** 2026-12-16
+**Date:** {TODAY}
 **Producer:** {prod} (built and filed by the Claude main thread)
 **Module:** `lean/LogicUnity/CrossRepo/{m}.lean` ({ln} lines)
 **Source claim:** `_Inbox/gemini/logic-unity/claims/{cl[0] if cl else '?'}`
-**Verification:** `lake build LogicUnity.CrossRepo.{m}` passed; no `sorry`/`native_decide`; {a} `#print axioms` outputs, all within `{{propext, Classical.choice, Quot.sound}}`. The build checks the proofs; the prose of the memo below was not refereed separately.
+**Verification:** `lake build LogicUnity.CrossRepo.{m}` passed; no `sorry`/`native_decide`; {f'{a} `#print axioms` outputs' if a else 'the file prints no axioms; a separate check of all its theorems was run'}, all within `{{propext, Classical.choice, Quot.sound}}`. The build checks the proofs; the prose of the memo below was not refereed separately.
 
 ---
 
@@ -56,7 +59,7 @@ if len(sys.argv)>4 and sys.argv[4]=='go':
         src=I+mm[0]
         disp=f'''## Disposition
 
-2026-12-16, Claude main thread ({MODEL}): **integrated** as A-R{n}, module `LogicUnity.CrossRepo.{m}`; `lake build` and axiom check passed.
+{TODAY}, Claude main thread ({MODEL}): **integrated** as A-R{n}, module `LogicUnity.CrossRepo.{m}`; `lake build` and axiom check passed.
 
 ---
 
@@ -65,6 +68,7 @@ if len(sys.argv)>4 and sys.argv[4]=='go':
         assert not os.path.exists(dst)
         os.rename(src,dst)
         with open(dst,'w') as f: f.write(disp+memo)
-        lf=f'2026-12-16-{m}.lean'
-        os.rename(I+lf,I+'processed/'+lf)
+        lf=[f for f in glob.glob(I+'*.lean') if re.fullmatch(r'(\d{4}-\d\d-\d\d-)?'+m+r'\.lean',os.path.basename(f))]
+        assert len(lf)==1,lf
+        os.rename(lf[0],I+'processed/'+os.path.basename(lf[0]))
         print('filed',n,m)
