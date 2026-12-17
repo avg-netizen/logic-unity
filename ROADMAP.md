@@ -70,7 +70,7 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
 - **Also done: the limit of the positive picture.** Earlier starts at a pin are ordered by strength, at every width (A-R1501). So tables of E have no list of positive laws
   either (A-R1501, A-R1508), and E cannot answer Qi's completion (A-R1504).
 - **Needed by** 1, 3, 5 and Track A. It replaces T as the language for the clean patterns of Candidate A. It is not the language of the full calculus: completion
-  needs a relation with exact roofs (REALIZE).
+  needs roofs that cannot be lowered, as in the image systems of A-R1009 and A-R1329.
 - **Next deliverable.** Patterns that record the order of strengths. Define a finite pattern of E as rows together with, at each pin, the order of the starts below it. Then:
   does such a pattern, when it occurs, have a pointwise least copy? First case: the three rows of the disjunction in A-R1501, with each of its two answers named.
 - **Settles.** Least copies for these patterns give names and a comparison to compute. Two minimal copies of one such pattern show which further data a name needs.
@@ -106,7 +106,7 @@ The first steps need none of the four results above, so free sessions can take t
 | HEIGHT COMPARISONS | W = O, and separately A = C. B = O, W = O and C = W give the pointed match with Qi; A = C adds the unmarked one | independent of each other |
 | DESCENT | Decide rank comparison on cone paths outside the unit fragment, and bound a strict step by a computable index. The unit fragment is done: a computable path between any two unit forests and the exact count of neutral steps (A-R1505) | a notation for the cone (CONE) |
 | INVARIANCE | Compare the systems of least names between hierarchies that satisfy weaker stated axioms. For E itself the rows are the same in every well-order (A-R1502) | names from JOINTPINS |
-| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting. The canonical relation E cannot carry completion, since its roofs can be lowered (A-R1504). First define the relation with exact roofs that completion needs | that relation; the joint-pin reading of one example |
+| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting. The canonical relation E cannot carry completion, since its roofs can be lowered (A-R1504). Relations that do carry it exist already: the Σ₁⁺ diagram system (A-R1009) and the largest image system, which certifies every valid pattern on an infinite homogeneous chart (A-R1329). Still missing is the embedding process itself | an actual embedding or iteration whose points form such a chart; the joint-pin reading of one example |
 | ADDITIVE | Name the first additive row-two pair; test what forgetting addition does to least copies; then relative cores as functors | signature and treatment of constants fixed first |
 | ALGEBRA | Track A: one theorem carrying a witness along a composition, in two different instances. The theorem is [Lean]: an embedding gives rows of every width on its orbit, and embeddings compose (A-R1503). Missing are the instances: measure seeds (Łoś for E on the finite-support ultrapower), then the Laver action | A-R1453 for the first, A-R1176 for the second |
 | LADDER | Extenders, Woodin, supercompact, I3 and I2, each with its own admission test | MEASURE and COITERATE as checkpoints for the language |
