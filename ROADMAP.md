@@ -58,8 +58,9 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
 - **Done [Lean].** Gain 2 placed among the two-cardinal collapses (A-R1454). B ≥ gain 2 · ω^(ω³), by a recurrence that stops there (A-R1469). The opening of every compact
   floor is computed, uniformly in the number of donors (A-R1506). One grammar of scoped requests contains every descendant of every compact floor and is closed under
   raw steps (A-R1507).
-- **Next deliverable.** A valuation of that grammar: ordinals for its terms that satisfy the stated laws, in which the earlier donor is read under two different owners. With one,
-  `compact_gain_under_lawful` gives every gain. A concrete failure of a proposed valuation also counts.
+- **Next deliverable (several sessions; plan in A-R1509).** Gain 2 was valued by a tree semantics for the old grammar (`O9Gain2`–`O15Gain2`), not by a lawful valuation. So:
+  (1) port that semantics to the grammar of A-R1507 and recover `blockExact` there; (2) add the clause for a copy head over a non-empty list, and read off what one more
+  donor does to the function of a forest; (3) then tree classes for every level and the ordinal bounds. [conj] One more donor needs one more class of trees.
 - **Settles.** A gain above O, or one term above all gains, refutes the equality. A failed rule refutes only that rule.
 - **Not wanted.** Exact values of gain 3, 4, … one at a time; better constants in the recurrence.
 

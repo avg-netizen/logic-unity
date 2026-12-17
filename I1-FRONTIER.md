@@ -2,6 +2,7 @@
 
 **What to work on is decided in [`ROADMAP.md`](ROADMAP.md)** (2026-12-17). An `[open]` tag below records a state, not a target.
 
+> **A-R1509 (Claude, paper, CONE):** what a valuation of the scoped grammar needs: the gain-2 tree semantics has to be ported to the new grammar, and the new rule needs a clause that semantics lacks. Plan in three steps; nothing proved.
 > **A-R1501–A-R1505 (Claude Lean, five targets on the joint-pin relation E and on unit forests):** earlier starts are ordered by strength at every width, so E has no list of positive laws (A-R1501); E is the same in every well-order and countable families copy into the countable ordinals (A-R1502); an embedding gives rows of every width on its orbit (A-R1503, no instance yet); E cannot answer completion (A-R1504); a computable descent path on unit forests with the exact count of neutral steps (A-R1505).
 > **A-R1508 (Dot Lean, JOINTPINS):** pointwise-least copies for one shift row and for fans over one start and middle; the width-one obstruction for E, independently of A-R1501.
 > **A-R1506, A-R1507 (Dot Lean, CONE):** the opening of every compact floor, uniformly in the number of donors, and one grammar of scoped requests closed under raw steps that contains all their descendants. [open] an ordinal valuation of that grammar.
