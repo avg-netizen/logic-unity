@@ -198,6 +198,8 @@ stage alignment. The new results do not supply those premises.
 
 ## 5. What is left — programme-level fronts
 
+> **Superseded for planning by [`ROADMAP.md`](ROADMAP.md) (2026-12-17).** The fronts below remain the description of the programme's scope.
+
 Work on I-1 should advance one of these **programme-level fronts**, never mistaking a Candidate A sub-lemma for the whole front:
 
 1. **Core, isominimality, and coverings for embedding patterns (Candidate A vs. new formalisms):**

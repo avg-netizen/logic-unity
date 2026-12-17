@@ -1,5 +1,9 @@
 # I-1 frontier, by component (2026-12-17)
 
+**What to work on is decided in [`ROADMAP.md`](ROADMAP.md)** (2026-12-17). An `[open]` tag below records a state, not a target.
+
+> **A-R1418 (Astra Lean, roadmap sweep):** ranks B·ωⁿ above `p_BO`, so Qi's whole calculus is not pure R₂ if the expected heights hold; the cone below `p_BO` has exactly the ranks below B; two new laws of the canonical triple T and a four-point table that cannot occur; an internal test for the height of the R₂ core; limits on bounding F by f.
+
 ## SHELVED (user, 2026-12-17): do not pick up
 
 This block overrides every `[open]` tag on the same subject in this file and in the notes.
