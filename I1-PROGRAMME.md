@@ -215,7 +215,7 @@ Work on I-1 should advance one of these **programme-level fronts**, never mistak
 
 ### Subordinate note: Candidate A (Qi BLPs / `Sys`) local checkpoints
 Candidate A remains a valuable laboratory, *provided it is labelled as Candidate A*:
-- **ZFC vs. large-cardinal threshold (`G35` / `G31`):** Decide whether one canonical suitable overlap or infinite $T$-clique exists in ZFC (or prove a lower bound exceeding `KP + Σ₁-Sep` / ZFC), and get an independent check on `G31` (`∀ n, n-iterable ⊢ general_i1 ∧ Total(Qi f)`).
+- **SHELVED (user, 2026-12-17; see the top of `I1-FRONTIER.md`). ZFC vs. large-cardinal threshold (`G35` / `G31`):** formerly: Decide whether one canonical suitable overlap or infinite $T$-clique exists in ZFC (or prove a lower bound exceeding `KP + Σ₁-Sep` / ZFC), and get an independent check on `G31` (`∀ n, n-iterable ⊢ general_i1 ∧ Total(Qi f)`).
 - **Exact `p_BO` / `gain 2` ordinal calibration:** Close the exact value of `gain 2` and Qi's $r(p_{\mathrm{BO}}) = \psi(\Omega_\omega)$ (the current strict lower bound is Wd < gain 2 in Lean, A-R1029; the upper-bound naturality input remains open).
 - **All-row `twoLeaf` / forest certificates in `Sys`:** Useful *only* insofar as they clarify whether `Sys` admits a recursive core or hits a structural wall that motivates a better formalism.
 
