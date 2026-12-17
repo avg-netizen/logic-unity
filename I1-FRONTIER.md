@@ -1,5 +1,7 @@
 # I-1 frontier, by component (2026-12-17)
 
+> **A-R1417 (Claude, paper, no theorem):** the full ZFC question stays open. A first-failure argument for bounding D copies diagrams with at most two points above the cut and stops at three. G35(a) would not by itself give ranks for all patterns. Table of current hypotheses in the note.
+
 > **A-R1415–1416 (Codex Lean, G35(a))** One canonical function beating the least incoming failure cutoff on a stationary set yields a stationary chain of global pairs, an infinite canonical T-clique and the full two-row base. Weak Chang at ω₁ suffices. The unconditional comparison and G35(b) remain open. See [the cutoff theorem](tracks/A-reflection-algebra/notes/A-R1416.md).
 
 > **A-R1413 (Claude Lean, components 4/8 — ZFC DICHOTOMY, NO HYPOTHESIS):** `SubtleSplit{,Club,Plain}`. In ZFC, either every valid pattern has a rank, or a subset of ω₁ derived from the single assignment `assign` by parameters and club quantifiers is stationary and co-stationary (`zfc_dichotomy`). If some valid pattern is unranked, every stationary subset of every regular uncountable cardinal is split this way (`ranked_or_split_stationary`). `plain_or_split`: the same for everything except completion, with `types`. The alternatives do not exclude each other. [open] rank existence in ZFC; what is missing is a canonical bound on least realizations (see the note).
