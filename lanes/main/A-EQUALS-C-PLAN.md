@@ -44,12 +44,16 @@ Links 3–6 are sketched, not verified; adjust them when link 2 shows the exact 
 | Link | Holder | Claim file in `_Inbox/gemini/logic-unity/claims/` |
 |---|---|---|
 | 1 translation at relative minima | done, A-R1568 | — |
-| 2 relative κ and wall recurrences | Gemini lane, in progress | `2026-12-18-0042-relative-kappa-wall-recurrence.md` |
-| 3 relative structure below the next epsilon | Opus subagent 1 | `2026-12-18-0112-opus-link3-below-epsilon.md` |
+| 2 relative κ and wall recurrences | done, A-R1575 (`RelativeKappaWallRecurrence`, Gemini lane) | — |
+| 3 relative structure below the next epsilon | done, A-R1576 (`RelativeBelowEpsilon`, `RelativeBelowEpsilonCaps`) | — |
 | 4a first relative row-two pair | Dot, paper proof posted | `2026-12-18-0103-dot-relative-first-pair.md` |
 | 4b relative-to-relative order reduction | Opus subagent 2 | `2026-12-18-0112-opus-relative-order-reduction.md` |
 | 5 μ at the first level, first 3-chain component | Opus subagent 3 | `2026-12-18-0112-opus-link5-native-mu.md` |
 | 6 induction on the chain length | open | — |
+
+After link 3 the open step for n = 1 is: a proper relative pair in a chart of α (a pure 3-chain hosted at α) forces μ_α to reach the
+next epsilon number α⁺. With `kappa_fixed_of_charts_below_nextEps` this makes the first 3-chain component a fixed point of κ once link 4a
+gives the pair at α⁺·ω, α⁺·(ω+1). The cap bound α·(η+2) of the sketch is false in general (`reach_beyond_two_cells`); only "below α⁺" holds.
 
 Step "is the first 3-chain component the first index with ω^(α·ω) < μ_α" is settled: no, it lies strictly above
 (`AnswerCoreFirstChainThreshold.firstChartBeyondCycle_lt_nativeChainIndex_one`, A-R1571).
