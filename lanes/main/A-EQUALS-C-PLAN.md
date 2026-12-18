@@ -79,7 +79,7 @@ The case n = 0 of `AnswerCoreChainFixed.chain_index_fixed` is proved: the index 
 3. **Second row**, both transports; tools `RelativeRowTwoMSL.na_pad_cover`, `pull_cofinal`.
 4. **The induction** of Dot's `chart_order_reduction`, then the check at ρ = 1.
 
-## State after A-R1590 (2026-12-18 14:45 CST)
+## State after A-R1590 (2026-12-18 13:45 CST)
 
 **The epsilon-by-epsilon climb is not needed for witnesses.** `RelativeWallWitness.recData_of_bounded`: at every index ξ such that
 each exceptional index i = ρ·ω^i ≤ ξ has bounded reach, the ξ-th relative minimum exists, its wall is witnessed, and the recurrence
