@@ -104,6 +104,13 @@ exceptional index with bounded exceptional reaches, and the first level for the 
 3-chain level at every base without side hypotheses (A-R1594 is a snapshot). **The one open step of A = C is the bound across
 bases**; Dot's reduced form: `chainValue (d+2) ≤ nativeChainIndex (d+1)` for unboundedly many d.
 
+## A-R1600 (2026-12-18 15:54 CST): successor-type exceptional indices are short
+
+`RelativeEdgeStops.edge_stops`, `mu_le_omega`, `wall_lt_nextEps`: an exceptional index that is not a limit of exceptional indices has
+μ ≤ ω and, when its minimum is below the next epsilon number, its wall is below it too. The exact wall at the second relative epsilon
+is e·(ω+1). So chain hosts beyond the first pair are limits of exceptional indices. Open, unclaimed: the transfer to the pure rows
+(then `lhVal α₁⁺ < α₁⁺⁺` and `chainValue 3 ≤ nativeChainIndex 2`, the case d = 1 of Dot's reduced form).
+
 ## Coordination
 
 HEIGHT (C = W) is worked by another lane on the same chain family (`HeightRichChainUpper`, `HeightStopsUniformLower`, inbox 2026-12-18). Their
