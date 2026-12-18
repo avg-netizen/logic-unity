@@ -96,6 +96,14 @@ Open, in order of use:
    first relative (n+2)-chain over the base β lies below α. Not proved for any n ≥ 1.
 4. Bounded reach at the exceptional indices is the definition of the domain, not a target.
 
+## State 2026-12-18 15:50 CST (after A-R1593, A-R1594)
+
+Items 1 and 2 of the list above are done by the Gemini lane (A-R1593): `ChartHyp`, block laws and the order reduction at every
+exceptional index with bounded exceptional reaches, and the first level for the relative rows. Dot's open round on link 6
+(claim `2026-12-18-1429-dot-link6-relativization-closure`) has the exact chain recursion across bases and the first relative
+3-chain level at every base without side hypotheses (A-R1594 is a snapshot). **The one open step of A = C is the bound across
+bases**; Dot's reduced form: `chainValue (d+2) ≤ nativeChainIndex (d+1)` for unboundedly many d.
+
 ## Coordination
 
 HEIGHT (C = W) is worked by another lane on the same chain family (`HeightRichChainUpper`, `HeightStopsUniformLower`, inbox 2026-12-18). Their
