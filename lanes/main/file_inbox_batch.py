@@ -44,7 +44,7 @@ if len(sys.argv)>4 and sys.argv[4]=='go':
         assert not bad and a==d and len(mm)==1,(m,d,a,bad,mm)
         memo=memos[I+mm[0]]
         prod='Dot' if '-dot-' in mm[0] else 'Gemini Web'
-        title=re.search(r'^# (.*)$',memo,re.M)[1]
+        title=re.search(r'^#+ (.*)$',memo,re.M)[1]
         open(R+f'tracks/A-reflection-algebra/notes/A-R{n}.md','w').write(f'''# A-R{n} — {m} ({prod})
 
 **Date:** {TODAY}

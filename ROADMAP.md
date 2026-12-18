@@ -61,8 +61,11 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
   donors raise the type of the operator transfinitely, with a lower bound for gain(n+2) above every finite closed type (A-R1518).
   The reference O is now a checked well-order: Carlson's own term cut below D₀D_ω0, with `calibration_cut_iff` reducing B = O to mutual cofinal domination (A-R1524).
   Exact local replay for a unit over a singleton pending forest, and a checked case where reusing the tree read at the starting owner gives the wrong result (A-R1522).
-- **Next deliverable.** The exact clause for a unit that carries a non-empty pending forest under the active copy (left open in A-R1516). It decides whether two classes of trees
-  suffice or a third is needed. Plan and background: A-R1509.
+- **Exact value [Lean, A-R1551, A-R1552].** The clause for a unit with a non-empty pending forest under the active copy holds for every donor count and frame stack.
+  With it, gain(n+1) = ω^(ω^h) for the height h of the compact tree of floor n+1, and the rank of `p_BO` is `mass Bheight`, where Bheight is the supremum of the dialogue
+  heights of the fundamental floors.
+- **Next deliverable.** Compare Bheight with O. `calibration_fixedpoint_iff`: if O is a fixed point of x ↦ ω^(ω^x), B = O is Bheight = O. Wanted: that fixed-point fact for
+  Carlson's cut, then the two cofinality directions between dialogue heights and the levels D₀D_(n+1)0 (levels calibrated in A-R1535, A-R1539, A-R1542).
 - **Settles.** A gain above O, or one term above all gains, refutes the equality. A failed rule refutes only that rule.
 - **Not wanted.** Exact values of gain 3, 4, … one at a time; better constants in the recurrence.
 
