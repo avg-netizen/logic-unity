@@ -1,0 +1,45 @@
+# A = C: campaign plan (Claude main thread, 2026-12-18)
+
+Target: `canonicalAnswer 2 = coreBound` in Lean. This is a multi-round campaign. The route is Carlson's order reduction with Wilken's
+arithmetic for μ, carried natively. Each link below is a self-contained Lean deliverable; do them in order, one claim per link.
+
+## Where things stand [Lean]
+
+- Pure R₂: translation at every ≤₁-minimal point is a global isomorphism on positive offsets (`RnCarlsonRecurrence.min1_shift_iff`); the κ and
+  wall recurrences (`RnKappaRecursion`); ν-blocks and μ (`RnCarlsonRow2Recurrence`).
+- Order reduction on every ν-block of every epsilon index: `DotWilkenHeightOrderReduction.chart_order_reduction`. A block of the component of
+  κ_α is an initial part of Carlson's relative structure `rel1 α`, `rel2 α` under `liftChart`.
+- Exact criterion: `answer_eq_iff_bounded_terminal_caps` (A = C iff the lowered walls are bounded below A on bounded sets of indices), and the
+  chain form `AnswerCoreChainFixed` (A-R1567).
+- Relative structure: laws (`DotWilkenHeightRelativeLaws`), translation at divisible relative hard walls (`relative_grid_restart`), relative
+  roots and indices, the first cycles up to η = α·ω (caps below α·(η+2)).
+
+## What the remaining proof needs, and why
+
+A wall is the lift of a relative wall of R^α; a relative wall at a relative epsilon index is again a lift from a larger base. So the pure theory
+has to be redone for `rel1 ρ`, `rel2 ρ`, uniformly in ρ. Heuristic picture, from the checked data (isolated points below α², first reach at α²
+of one cell, limit L = α²·ω with reach α+1): the reach of a relative minimum is the relative wall of an earlier point, as in the pure case, and
+the first long relative component of R^α sits at the next epsilon number α⁺ above α. Below α⁺ every relative component is short, so caps are
+about α·(η+1); a relative row-two pair, hence a pure 3-chain, needs the chart to reach α⁺·(ω+1).
+
+## Links
+
+1. **Relative translation at relative minima.** For 0 < ρ, ρ ∣ d, d relative ≤₁-minimal: for all 0 < a and all b,
+   `rel_k ρ (d+a) (d+b) ↔ rel_k ρ a b`. Dot's `relative_grid_restart` is the case of a hard wall and includes a = 0. Started in
+   `RelativeMinShift` (`rel2_eq_of_min1`, `min1_pad_cover`). Left: tail agreement for positive offsets, the pull and upward transports with the
+   base point handled through its reach, and the induction on b.
+2. **Relative length law.** The reach of a relative minimum d is d + (a relative wall); the relative κ and wall recurrences.
+3. **The relative structure below α⁺.** All components short; closed form for relative walls; hence `terminalCap α η < α·(η+2)` whenever the
+   chart stays below α⁺. Consequence: every epsilon index whose μ is below the next epsilon number has its wall below the next epsilon number,
+   and κ fixes every epsilon index up to the first one whose chart reaches α⁺.
+4. **The first relative pair** at α⁺·ω, α⁺·(ω+1) (relative form of the first-pair theorem), and the relative-to-relative order reduction.
+5. **μ at the first level.** A native recursion for μ_α while all earlier charts stay below the next epsilon number (Wilken's μ on that range).
+   With 3 and 4: the first 3-chain component is a fixed point of κ (`chain_index_fixed` at n = 0), and its wall is bounded.
+6. **Induction on the chain length**: links 3–5 relative to a base, giving `answer_eq_coreBound_of_chain_closed`.
+
+Links 3–6 are sketched, not verified; adjust them when link 2 shows the exact relative recurrences.
+
+## Coordination
+
+HEIGHT (C = W) is worked by another lane on the same chain family (`HeightRichChainUpper`, `HeightStopsUniformLower`, inbox 2026-12-18). Their
+open case is the upper bound for `chainValue 3`; links 3–5 are what it needs too. Post one claim per link.
