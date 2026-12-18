@@ -39,6 +39,21 @@ about α·(η+1); a relative row-two pair, hence a pure 3-chain, needs the chart
 
 Links 3–6 are sketched, not verified; adjust them when link 2 shows the exact relative recurrences.
 
+## Who holds what (2026-12-18 01:15 CST; the claim files are authoritative)
+
+| Link | Holder | Claim file in `_Inbox/gemini/logic-unity/claims/` |
+|---|---|---|
+| 1 translation at relative minima | done, A-R1568 | — |
+| 2 relative κ and wall recurrences | Gemini lane, in progress | `2026-12-18-0042-relative-kappa-wall-recurrence.md` |
+| 3 relative structure below the next epsilon | Opus subagent 1 | `2026-12-18-0112-opus-link3-below-epsilon.md` |
+| 4a first relative row-two pair | Dot, paper proof posted | `2026-12-18-0103-dot-relative-first-pair.md` |
+| 4b relative-to-relative order reduction | Opus subagent 2 | `2026-12-18-0112-opus-relative-order-reduction.md` |
+| 5 μ at the first level, first 3-chain component | Opus subagent 3 | `2026-12-18-0112-opus-link5-native-mu.md` |
+| 6 induction on the chain length | open | — |
+
+Step "is the first 3-chain component the first index with ω^(α·ω) < μ_α" is settled: no, it lies strictly above
+(`AnswerCoreFirstChainThreshold.firstChartBeyondCycle_lt_nativeChainIndex_one`, A-R1571).
+
 ## Coordination
 
 HEIGHT (C = W) is worked by another lane on the same chain family (`HeightRichChainUpper`, `HeightStopsUniformLower`, inbox 2026-12-18). Their
