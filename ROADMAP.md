@@ -59,6 +59,8 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
   floor (A-R1506) and one grammar of scoped requests for all their descendants (A-R1507). The exact gain-2 evaluator is ported to that grammar, with a first clause for a
   non-empty list under a copy head (A-R1516). A valuation that reads the copy at one point is too small: over all floors it stays below gain 2 (A-R1515). Positive pending
   donors raise the type of the operator transfinitely, with a lower bound for gain(n+2) above every finite closed type (A-R1518).
+  The reference O is now a checked well-order: Carlson's own term cut below D₀D_ω0, with `calibration_cut_iff` reducing B = O to mutual cofinal domination (A-R1524).
+  Exact local replay for a unit over a singleton pending forest, and a checked case where reusing the tree read at the starting owner gives the wrong result (A-R1522).
 - **Next deliverable.** The exact clause for a unit that carries a non-empty pending forest under the active copy (left open in A-R1516). It decides whether two classes of trees
   suffice or a third is needed. Plan and background: A-R1509.
 - **Settles.** A gain above O, or one term above all gains, refutes the equality. A failed rule refutes only that rule.
@@ -74,8 +76,11 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
 - **A core.** A core point reaches every later point. Every finite configuration and every certificate occurs below each core point, core points have measure one, and the
   least one, C_E, is unchanged by the ultrapower (A-R1514).
 - **Needed by** 1, 3, 5, 6 and Track A.
-- **Next deliverable.** Locate C_E. (1) Is C_E the supremum of the tops of least copies of finite demands, as the core of R₂ is for patterns? (2) Is C_E countable?
-  (3) How does it compare with the ranks of Qi's clean patterns? Each of these is the analogue for E of a statement known for R₂.
+- **Located [Lean, A-R1520].** C_E exists in ZFC in every well-order in which countable sets are bounded, is countable, and is the same ordinal in all of them.
+  It is the closure, in ω stages, under least tops of finite positive demands with parameters below; stage one is the supremum of least tops without parameters.
+  Every certified valid clean pattern has raw rank below C_E.
+- **Next deliverable.** (1) Does the closure stop at stage one, that is, is C_E the supremum of least tops of demands without parameters? (2) Is C_E the supremum of
+  the ranks of valid clean patterns, or larger?
 - **Settles.** (1) makes C_E computable from names. A demand with no least copy below C_E, or a gap between the supremum and C_E, shows what else the core contains.
 - **Not wanted.** Occurrence tables for E; more positive laws.
 
@@ -99,8 +104,7 @@ The first steps need none of the four results above, so free sessions can take t
 |---|---|---|---|
 | WALLS3 | `HardWallConverseN 3`: below `coreBoundN 3`, is every hard wall the canonical value of a code? Equivalent forms are [Lean] (A-R1448, A-R1470). A least counterexample lies above T·ω, T the first proper row-three target, and has a known shape (A-R1499) | 1, 3, 6, 9 | a proof, or a signed table whose first occurrence no positive demand explains |
 | COMPILER | An exact order-two code for ε_β, uniformly in normalized β, below φ(2,0). Done below ε_(ω^(ω+1)) [Lean, A-R1498]. The operations so far raise the index by ω^k for each k and by ω^ω. Wanted: one operation that takes the size of the jump as input | 3, 5, 6, 12 | that operation, or an obstruction to effective selection. Not one endpoint after another |
-| DOUBLETREE | Derived points on which copy ancestry satisfies Carlson's laws, and WQO for them, are [Lean] (A-R1500). But coverings that read only the copy history and the shapes of rows do not bound ranks: two real computations have identical histories and ranks ω^k + 2^m against at least ω^ω (A-R1510). Wanted: tags that keep the live parent addresses, with a rank statement | 5, 8, 10 | such tags with a rank statement, or the same kind of counterexample for them |
-| COITERATE | Compare two actual small iterable one-measure structures, with a real disagreement; derive the hypotheses of `LinearCoiterSystem`. Its inputs are now [Lean]: a Łoś theorem for E on the iterated ultrapower (A-R1511), dependent names that decide the Mitchell order, a finite grammar for them, and responders that keep them (A-R1495) | 7 | one terminating comparison with a real disagreement, or the missing hypothesis |
+| DOUBLETREE | Derived points on which copy ancestry satisfies Carlson's laws, and WQO for them, are [Lean] (A-R1500). But coverings that read only the copy history and the shapes of rows do not bound ranks: two real computations have identical histories and ranks ω^k + 2^m against at least ω^ω (A-R1510). Tags with live parent addresses are [Lean] on ordinary tapes: an increasing injection that keeps positive live-parent ancestry cannot lower the rank, and the version synchronized with the copy-history cover excludes the A-R1510 pair (A-R1523). Wanted: WQO for the synchronized relation, and the general request grammar | 5, 8, 10 | such tags with a rank statement, or the same kind of counterexample for them |
 
 ## Later
 
@@ -128,6 +132,7 @@ solver for JOINTPINS, and the clipped-action laws for DIAGONAL.
 | TRIPLES: recognition of the tables of T | false as conjectured: seven-point tables need disjunctive laws (A-R1487). Four points are settled (A-R1484). One-start tables stay open (A-R1486, A-R1487, A-R1496), with no component waiting | a target needs the tables of T, or a description by strengths of starts is proposed |
 | PA-USE | done: a computable reduction of PA proofs of a contradiction that lowers these codes below ε₀ at every step, proved twice (A-R1491, A-R1493). That it runs in PRA is [hand] | the PRA formalization is needed |
 | WEAKBASE | done in every ω-model of RCA₀, with no ordinals in the proofs (A-R1455, A-R1494). A derivation inside a formal RCA₀ is [hand] | a reversal is to be published or used |
+| COITERATE | done: finite-support iterated ultrapowers of small one-measure structures along a regular uncountable cardinal satisfy every hypothesis of `LinearCoiterSystem`, and three pairs with a real disagreement terminate, one of them a Mitchell pair W ◁ U (A-R1521) | a comparison beyond one measure is wanted (LADDER) |
 | DIAGONAL (does f bound Laver's F?) | one round, undecided: the step test is exactly a lower bound on a Laver-table period (A-R1449). Parked by its own rule | someone has a concrete g and a lower bound on D(r) |
 | More realizations of T on ordinal intervals; more normal-measure seed cliques | classification below ω^ω and the clique are done | a case tests the one-start statement |
 | Total F ⇒ rank existence, `CapLT`, `SameCapBlock`, `BigValBlock` | a route to ranks, which we have | DIAGONAL or REALIZE needs a specific jump estimate |
