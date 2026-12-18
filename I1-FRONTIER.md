@@ -2,7 +2,8 @@
 
 **What to work on is decided in [`ROADMAP.md`](ROADMAP.md)** (2026-12-17). An `[open]` tag below records a state, not a target.
 
-> **A-R1558 (Claude Lean, CORE IN THE ULTRAPOWER):** `ImageCoreSeeds`. The first seed is a core point of the image system on the iterated ultrapower; a point is a core point iff its constant image is; the least core point of the ultrapower is the image of C_I. [open] the later seeds.
+> **A-R1559 (Claude Lean, CORE POINTS ARE FIRST-ORDER IN THE LIMIT):** `FactLogicCore`. A point is a core point of the image system iff a countable family of first-order formulas holds at it; shift maps preserve and reflect core points; every seed is a core point; the core points of the measured order have measure one.
+> **A-R1558 (Claude Lean, CORE IN THE ULTRAPOWER):** `ImageCoreSeeds`. The first seed is a core point of the image system on the iterated ultrapower; a point is a core point iff its constant image is; the least core point of the ultrapower is the image of C_I.
 > **A-R1557 (Claude Lean, FIRST-ORDER ŁOŚ):** `FactLogic`. Łoś's theorem for all first-order formulas over order and the facts of the image system on the iterated ultrapower; the constant and shift maps are fully elementary; increasing tuples of seeds satisfy the same formulas. [open] tuples of seeds from two different measures.
 > **A-R1556 (Claude Lean, ALGEBRA / REALIZE — AN EMBEDDING ANSWERS COMPLETION):** `ImageMover`. A strictly increasing map j with critical point κ whose finite sets pull back keeping facts makes A ++ j(A) ++ [c] a fact of the image system for every increasing A from κ below j(κ) with |A| ≥ 3 and c ≥ j(j(κ)); the answer to a completion request us is j(us). The shift map of the iterated ultrapower is an instance. [open] the pointer clause from a second map; application.
 > **A-R1554 (Claude Lean, CONE glue):** `BOFixedPoint`. Carlson's cut O is an epsilon number, so B = O holds exactly when Bheight = O. [open] Bheight against O.
