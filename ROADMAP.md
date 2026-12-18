@@ -2,7 +2,7 @@
 
 2026-12-17 · Claude main thread (Fable 5.2) and Astra 6.3 high: two independent sweeps and two exchanges.
 
-Updated the same day, 17:36 CST, after the first rounds on these targets (A-R1447–A-R1511).
+Updated the same day, 18:03 CST, after the first rounds on these targets (A-R1447–A-R1518).
 
 **This file decides what is worked on.** It replaces older work lists and `[open]` tags. The user's priority and scope
 (`I1-PROGRAMME.md` §2 and "Priority") and the SHELVED block of `I1-FRONTIER.md` stand above it.
@@ -56,25 +56,27 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
   below some such gain.
 - **Needed by** 6, 8, 10 and Track A. It is where Qi's side and the resemblance side have a predicted common value.
 - **Done [Lean].** Gain 2 placed among the two-cardinal collapses (A-R1454). B ≥ gain 2 · ω^(ω³), by a recurrence that stops there (A-R1469). The opening of every compact
-  floor is computed, uniformly in the number of donors (A-R1506). One grammar of scoped requests contains every descendant of every compact floor and is closed under
-  raw steps (A-R1507).
-- **Next deliverable (several sessions; plan in A-R1509).** Gain 2 was valued by a tree semantics for the old grammar (`O9Gain2`–`O15Gain2`), not by a lawful valuation. So:
-  (1) port that semantics to the grammar of A-R1507 and recover `blockExact` there; (2) add the clause for a copy head over a non-empty list, and read off what one more
-  donor does to the function of a forest; (3) then tree classes for every level and the ordinal bounds. [conj] One more donor needs one more class of trees.
+  floor (A-R1506) and one grammar of scoped requests for all their descendants (A-R1507). The exact gain-2 evaluator is ported to that grammar, with a first clause for a
+  non-empty list under a copy head (A-R1516). A valuation that reads the copy at one point is too small: over all floors it stays below gain 2 (A-R1515). Positive pending
+  donors raise the type of the operator transfinitely, with a lower bound for gain(n+2) above every finite closed type (A-R1518).
+- **Next deliverable.** The exact clause for a unit that carries a non-empty pending forest under the active copy (left open in A-R1516). It decides whether two classes of trees
+  suffice or a third is needed. Plan and background: A-R1509.
 - **Settles.** A gain above O, or one term above all gains, refutes the equality. A failed rule refutes only that rule.
 - **Not wanted.** Exact values of gain 3, 4, … one at a time; better constants in the recurrence.
 
 ### JOINTPINS: the language of Qi's rows
 - **Done [Lean], for every width.** The relation E(x;y), its laws, a strict hierarchy in the number of points moved at once, certificates for every valid clean pattern (A-R1488).
-  It is the same in every uncountable well-order, and every countable family of points can be copied into the countable ordinals (A-R1502). An embedding gives its rows on the
-  critical orbit (A-R1503). Least copies exist for one shift row, and for several roofs over one start and middle (A-R1508).
-- **Also done: the limit of the positive picture.** Earlier starts at a pin are ordered by strength, at every width (A-R1501). So tables of E have no list of positive laws
-  either (A-R1501, A-R1508), and E cannot answer Qi's completion (A-R1504).
-- **Needed by** 1, 3, 5 and Track A. It replaces T as the language for the clean patterns of Candidate A. It is not the language of the full calculus: completion
-  needs roofs that cannot be lowered, as in the image systems of A-R1009 and A-R1329.
-- **Next deliverable.** Patterns that record the order of strengths. Define a finite pattern of E as rows together with, at each pin, the order of the starts below it. Then:
-  does such a pattern, when it occurs, have a pointwise least copy? First case: the three rows of the disjunction in A-R1501, with each of its two answers named.
-- **Settles.** Least copies for these patterns give names and a comparison to compute. Two minimal copies of one such pattern show which further data a name needs.
+  E is the same in every uncountable well-order (A-R1502). Łoś's theorem holds for it on the iterated ultrapower of a normal measure, whose seeds carry every comparable row
+  (A-R1511); so if a normal measure exists anywhere, such a sequence exists in the countable ordinals (A-R1513). Least copies exist for one shift row, for fans, and for both
+  answers of the signed disjunction (A-R1508, A-R1517).
+- **The limit of the positive picture.** Earlier starts at a pin are ordered by strength (A-R1501), so tables of E have no list of positive laws, and E cannot answer Qi's
+  completion (A-R1504). It is the language of the clean patterns only; completion needs the image systems of A-R1009 and A-R1329.
+- **A core.** A core point reaches every later point. Every finite configuration and every certificate occurs below each core point, core points have measure one, and the
+  least one, C_E, is unchanged by the ultrapower (A-R1514).
+- **Needed by** 1, 3, 5, 6 and Track A.
+- **Next deliverable.** Locate C_E. (1) Is C_E the supremum of the tops of least copies of finite demands, as the core of R₂ is for patterns? (2) Is C_E countable?
+  (3) How does it compare with the ranks of Qi's clean patterns? Each of these is the analogue for E of a statement known for R₂.
+- **Settles.** (1) makes C_E computable from names. A demand with no least copy below C_E, or a gap between the supremum and C_E, shows what else the core contains.
 - **Not wanted.** Occurrence tables for E; more positive laws.
 
 ### HEIGHT: give the core of R₂ its number
@@ -106,10 +108,10 @@ The first steps need none of the four results above, so free sessions can take t
 |---|---|---|
 | HEIGHT COMPARISONS | W = O, and separately A = C. B = O, W = O and C = W give the pointed match with Qi; A = C adds the unmarked one | independent of each other |
 | DESCENT | Decide rank comparison on cone paths outside the unit fragment, and bound a strict step by a computable index. The unit fragment is done: a computable path between any two unit forests and the exact count of neutral steps (A-R1505) | a notation for the cone (CONE) |
-| INVARIANCE | Compare the systems of least names between hierarchies that satisfy weaker stated axioms. For E itself the rows are the same in every well-order (A-R1502) | names from JOINTPINS |
-| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting. For E and the clean patterns the iterated ultrapower of a normal measure does this: its seeds certify every valid pattern (A-R1511). E cannot carry completion (A-R1504); the systems that can are those of A-R1009 and A-R1329. Missing: the same Łoś argument for one of those systems | A-R1511 as the template; A-R1329 for the system |
+| INVARIANCE | Compare the systems of least names between hierarchies that satisfy weaker stated axioms. For E the rows are the same in every well-order, countable families can be copied down, and the ultrapower map is elementary for rows (A-R1502, A-R1513) | names from JOINTPINS |
+| REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application and one genuine completion commuting. For E and the clean patterns the iterated ultrapower does this, and the resulting sequence can be copied into the countable ordinals (A-R1511, A-R1513). Missing: the same for a system with completion (A-R1329). A Łoś argument for that system is harder, because its facts are defined by a greatest fixed point | A-R1511 as the template; A-R1329 for the system |
 | ADDITIVE | Name the first additive row-two pair; test what forgetting addition does to least copies; then relative cores as functors | signature and treatment of constants fixed first |
-| ALGEBRA | Track A: one theorem carrying a witness along a composition, in two different instances. The theorem is [Lean] (A-R1503). First instance, in a stronger form: the seeds of an iterated normal measure carry every comparable row of E, by a Łoś theorem for E (A-R1511). Missing: the shift maps as a `Mover`, and the Laver action | A-R1511, A-R1453 for the first; A-R1176 for the second |
+| ALGEBRA | Track A: one theorem carrying a witness along a composition, in two different instances. The theorem (A-R1503) and its first instance are [Lean]: the shift map of the iterated ultrapower is a `Mover`, and its orbit is the seeds (A-R1512). Missing: the Laver action | A-R1176 |
 | LADDER | Extenders, Woodin, supercompact, I3 and I2, each with its own admission test | MEASURE and COITERATE as checkpoints for the language |
 
 Constraints on ALGEBRA [hand, Astra]. βℕ's addition is noncommutative, so no inverse limit of finite semigroup quotients of (ℕ,+) recovers it.
