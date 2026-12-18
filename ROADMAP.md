@@ -32,7 +32,7 @@ proof. Track A also needs one construction that yields its four families and car
 | 0. Pure R₂ | nothing moves; control case | the four **pure** results are [Lean]. Its height has no independent number yet |
 | 1. One moved point | the triple `RecursiveTriples.T`: every finite positive test has a response sending b to a | [Lean] recursion, uniqueness, the positive laws, recognition on four points. No list of positive laws suffices from seven points on |
 | 2. Several points at once; Candidate A | joint pins, and what they mean on Qi's rows | [Lean] one relation E for ≤₁, the triple and Qi's rows, with composition; the number of points moved is a strict hierarchy; E certifies every valid clean pattern under finite charts. Ranks exist under finite long charts, a hypothesis met below the first ω-Erdős cardinal if there is one [Lean]. Least copies and comparison open. The system with completion has Łoś's theorem on the iterated ultrapower, end-extension invariance, countable copies, and a least core point C_I in ZFC, countable, with every rank below it under a normal measure (A-R1525, A-R1526, A-R1548–A-R1550) |
-| 3. One normal measure, Mitchell order | which data beyond order a pattern must record | criteria [hand]; abstract comparison and reconstruction results [Lean]. On actual iterates [Lean]: iterations along any well-ordered index set with a measure per index (A-R1560); order and facts do not separate two measures, two measurable points, or tuples of them (A-R1560–A-R1562), so the data must be more than order |
+| 3. One normal measure, Mitchell order | which data beyond order a pattern must record | criteria [hand]; abstract comparison and reconstruction results [Lean]. On actual iterates [Lean]: iterations along any well-ordered index set with a measure per index (A-R1560); order and facts do not separate two measures, two measurable points, or tuples of them (A-R1560–A-R1562), so first-order data at the named points is not enough; the length of the ultrapower is strictly monotone in the Mitchell order (A-R1563) |
 | 4. Strong, Woodin, supercompact | coherent extenders and strategies, or fine normal measures | admission tests only (REPORT §VI) |
 | 5. I3 and I2 | embeddings of rank fragments | total Laver F implies total Qi f [Lean]. No reconstruction |
 
@@ -50,7 +50,9 @@ W is `Wilken2021.oneInf stdΩ`, and O is the order type of Carlson's Buchholz se
    exactly when it holds B-almost everywhere, so two normal measures contain the same definable sets and seeds taken at different measures
    satisfy the same formulas [Lean, A-R1560]. Different measurable points do not help either: measured well-orders form an elementary chain
    and satisfy the same sentences [Lean, A-R1561], and increasing tuples of measurable points of a measured order satisfy the same formulas over
-   parameters below them [Lean, A-R1562]. A stage-3 language must add structure that the order does not determine.
+   parameters below them [Lean, A-R1562]. This is a limit of first-order formulas, not of order: if W ◁ U the ultrapower by W is strictly
+   shorter than the ultrapower by U [Lean, A-R1563]. A stage-3 language must record data that is not first-order over order and facts at the
+   points named, such as the position of the next seed or the lifted subset predicates of A-R1453.
 3. Equal order types give an abstract isomorphism and no more. A comparison counts here when it is a computable translation that
    preserves and reflects order, or comes with an operation on witnesses proved to commute with it.
 
