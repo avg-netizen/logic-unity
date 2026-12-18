@@ -108,8 +108,8 @@ bases**; Dot's reduced form: `chainValue (d+2) ≤ nativeChainIndex (d+1)` for u
 
 `RelativeEdgeStops.edge_stops`, `mu_le_omega`, `wall_lt_nextEps`: an exceptional index that is not a limit of exceptional indices has
 μ ≤ ω and, when its minimum is below the next epsilon number, its wall is below it too. The exact wall at the second relative epsilon
-is e·(ω+1). So chain hosts beyond the first pair are limits of exceptional indices. Open, unclaimed: the transfer to the pure rows
-(then `lhVal α₁⁺ < α₁⁺⁺` and `chainValue 3 ≤ nativeChainIndex 2`, the case d = 1 of Dot's reduced form).
+is e·(ω+1). So chain hosts beyond the first pair are limits of exceptional indices. The transfer to the pure rows is done (`RelativeEdgeStopsPure`): `lhVal α₁⁺ < α₁⁺⁺` and
+**`chainValue 3 < nativeChainIndex 2`**, the case d = 1 of Dot's reduced form. Open: d ≥ 2.
 
 ## Coordination
 
