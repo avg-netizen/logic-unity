@@ -44,6 +44,8 @@ W is `Wilken2021.oneInf stdΩ`, and O is the order type of Carlson's Buchholz se
    comparison [hand]. The tapes below `p_BO` have exactly the ranks below B [Lean], and that cone is the right thing to compare.
 2. Larger ordinals need not mean stronger embeddings. The T-table on the bare seeds of an iterated normal measure is the full one,
    whatever the measure [Lean, A-R1450, A-R1453]. From stage 3 on, patterns must record more than order.
+   The same holds for the system with completion at full first-order strength: increasing tuples of seeds satisfy the same formulas over order and
+   facts [Lean, A-R1557].
 3. Equal order types give an abstract isomorphism and no more. A comparison counts here when it is a computable translation that
    preserves and reflects order, or comes with an operation on witnesses proved to commute with it.
 

@@ -2,6 +2,7 @@
 
 **What to work on is decided in [`ROADMAP.md`](ROADMAP.md)** (2026-12-17). An `[open]` tag below records a state, not a target.
 
+> **A-R1557 (Claude Lean, FIRST-ORDER ŁOŚ):** `FactLogic`. Łoś's theorem for all first-order formulas over order and the facts of the image system on the iterated ultrapower; the constant and shift maps are fully elementary; increasing tuples of seeds satisfy the same formulas. [open] tuples of seeds from two different measures.
 > **A-R1556 (Claude Lean, ALGEBRA / REALIZE — AN EMBEDDING ANSWERS COMPLETION):** `ImageMover`. A strictly increasing map j with critical point κ whose finite sets pull back keeping facts makes A ++ j(A) ++ [c] a fact of the image system for every increasing A from κ below j(κ) with |A| ≥ 3 and c ≥ j(j(κ)); the answer to a completion request us is j(us). The shift map of the iterated ultrapower is an instance. [open] the pointer clause from a second map; application.
 > **A-R1554 (Claude Lean, CONE glue):** `BOFixedPoint`. Carlson's cut O is an epsilon number, so B = O holds exactly when Bheight = O. [open] Bheight against O.
 > **A-R1555 (Claude Lean, AGREEMENT AND STAGES):** `ImageCoreStages`. Well-orders with bounded countable subsets certify the same patterns of the image system; C_I is the least upper bound of the stages of `next`, and `next` fixes exactly the core points.
