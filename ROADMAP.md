@@ -92,7 +92,7 @@ The first steps are independent of the three Active targets above (each names it
 - **WALLS3** (`A-R1586`), not settled. At a least non-positive hard wall: Case B of the dichotomy is impossible at every level, and all 3-point signed tables and all 4-point pure-block tables are eliminated.
 - **MEASURE** (`A-R1588`): reported done at the stated stopping point (finite-depth atoms transported in `TestExpr` and in the comparison; Dot's guarded depth at supported seeds with sharp agreement at `ω`).
 - **DOUBLETREE** (`A-R1587`): `ReqTermCover` is not rank-monotone on well-scoped request terms (refuted); synchronized covers on logged runs are WQO and rank-monotone under the run invariant, with an antichain at `k ≥ 2` showing the invariant's level condition is needed.
-- **A = C** (in Later, HEIGHT COMPARISONS; campaign plan `lanes/main/A-EQUALS-C-PLAN.md`): links 1–5 are in Lean (`A-R1568`, `A-R1575–A-R1580`), including both rows of the relative-to-relative order reduction. The first level is closed: `κ(α₁) = α₁`. Open: the same for every chain length.
+- **A = C** (in Later, HEIGHT COMPARISONS; campaign plan `lanes/main/A-EQUALS-C-PLAN.md`): links 1–5 are in Lean (`A-R1568`, `A-R1575–A-R1580`), including both rows of the relative-to-relative order reduction. The first level is closed: `κ(α₁) = α₁`. Open: the same for every chain length. `A-R1590`: every bounded relative wall is witnessed, so the relative recurrence holds at every index with bounded exceptional reaches and the walls at the epsilon numbers need not be computed one at a time.
 
 ## Later
 

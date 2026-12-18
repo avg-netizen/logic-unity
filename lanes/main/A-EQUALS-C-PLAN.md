@@ -79,6 +79,23 @@ The case n = 0 of `AnswerCoreChainFixed.chain_index_fixed` is proved: the index 
 3. **Second row**, both transports; tools `RelativeRowTwoMSL.na_pad_cover`, `pull_cofinal`.
 4. **The induction** of Dot's `chart_order_reduction`, then the check at ρ = 1.
 
+## State after A-R1590 (2026-12-18 14:45 CST)
+
+**The epsilon-by-epsilon climb is not needed for witnesses.** `RelativeWallWitness.recData_of_bounded`: at every index ξ such that
+each exceptional index i = ρ·ω^i ≤ ξ has bounded reach, the ξ-th relative minimum exists, its wall is witnessed, and the recurrence
+holds. `wallSupply_of_bounded` gives link 4b its `WallSupply` under the same condition. Link 4b itself is done in both rows
+(Dot, A-R1580) relative to `ChartHyp` and `WallSupply`.
+
+Open, in order of use:
+1. **`ChartHyp ρ α` at every α with bounded exceptional reaches.** Its fields: small intervals (Carlson Theorem 8.1), divisibility of
+   κ, `dvd1`. A-R1579's `smallIntervals_of_witnesses` derives the small intervals from witnessed points cofinal below κ; A-R1590
+   supplies them. Then the order reduction is free of side hypotheses below the relative core bound.
+2. **The relative first level at every base** (link 5 was proved for the pure rows): with 4b, redo `NativeMuFirstLevel` for
+   `rel1 ρ`, `rel2 ρ`: the least relative index whose component holds a relative 3-chain is a fixed point of κ^ρ.
+3. **Link 6, the induction on the chain length.** Needs a closure statement: for β below the index α of the first (n+3)-chain, the
+   first relative (n+2)-chain over the base β lies below α. Not proved for any n ≥ 1.
+4. Bounded reach at the exceptional indices is the definition of the domain, not a target.
+
 ## Coordination
 
 HEIGHT (C = W) is worked by another lane on the same chain family (`HeightRichChainUpper`, `HeightStopsUniformLower`, inbox 2026-12-18). Their
