@@ -47,9 +47,9 @@ Links 3–6 are sketched, not verified; adjust them when link 2 shows the exact 
 | 2 relative κ and wall recurrences | done, A-R1575 (`RelativeKappaWallRecurrence`, Gemini lane) | — |
 | 3 relative structure below the next epsilon | done, A-R1576 (`RelativeBelowEpsilon`, `RelativeBelowEpsilonCaps`) | — |
 | 4a first relative row-two pair | done, A-R1577 (`DotRelativeFirstPairResolved.firstPair_nextEps`, Dot) | — |
-| 4b relative-to-relative order reduction | Opus subagent 2 | `2026-12-18-0112-opus-relative-order-reduction.md` |
+| 4b relative-to-relative order reduction | partial, A-R1579 (skeleton + chart + first-row expand); released, open | — |
 | 5 μ at the first level, first 3-chain component | done, A-R1578 (`NativeMuFirstLevelFinal`): κ(α₁) = α₁, `chainValue 3 = α₁⁺·(ω+1)` | — |
-| 6 induction on the chain length | open | — |
+| 6 induction on the chain length | Dot, in progress (modules in the inbox, not filed until the claim is DONE) | `2026-12-18-0146-dot-link6-relative-triple-wall.md` |
 
 After link 3 the open step for n = 1 is: a proper relative pair in a chart of α (a pure 3-chain hosted at α) forces μ_α to reach the
 next epsilon number α⁺. With `kappa_fixed_of_charts_below_nextEps` this makes the first 3-chain component a fixed point of κ once link 4a
@@ -69,6 +69,15 @@ The case n = 0 of `AnswerCoreChainFixed.chain_index_fixed` is proved: the index 
   the relative-to-relative order reduction (link 4b, in progress) followed by the first-level argument relative to the base.
 - A uniform statement to aim for: for every base ρ and every k, the least relative k-chain of `rel2 ρ` and the root and reach of its
   component, by induction on k, with the pure case as ρ = 1. Decide this formulation once link 4b reports.
+
+## Link 4b after A-R1579 (2026-12-18 02:20 CST): what is left, in order
+
+1. **Witnesses for the relative minima.** `RelWitness ρ (relKappa ρ r)` for every r below the chart base. Successor indices follow from
+   link 2's wall witnesses; limit indices need Carlson Part I §6 (incompressible sets, Lemma 6.6 Claim 1). This is the one missing input of
+   the first-row project transport.
+2. **First row, project direction**, copying Dot's `project_native_cover` / `native_pull_projects` with the pulled source map.
+3. **Second row**, both transports; tools `RelativeRowTwoMSL.na_pad_cover`, `pull_cofinal`.
+4. **The induction** of Dot's `chart_order_reduction`, then the check at ρ = 1.
 
 ## Coordination
 
