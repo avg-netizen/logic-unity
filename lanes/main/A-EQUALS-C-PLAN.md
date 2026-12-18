@@ -111,6 +111,13 @@ bases**; Dot's reduced form: `chainValue (d+2) ≤ nativeChainIndex (d+1)` for u
 is e·(ω+1). So chain hosts beyond the first pair are limits of exceptional indices. The transfer to the pure rows is done (`RelativeEdgeStopsPure`): `lhVal α₁⁺ < α₁⁺⁺` and
 **`chainValue 3 < nativeChainIndex 2`**, the case d = 1 of Dot's reduced form. Open: d ≥ 2.
 
+## Demoted (2026-12-18 16:07 CST, user decision)
+
+A = C has no component that needs it. It is behind C = W in `ROADMAP.md` and is not a main line any more. The Claude main thread
+starts no further A = C rounds. Open rounds of other lanes may finish (Dot's claim `2026-12-18-1429` on the bound across bases).
+The route now preferred: `C = W` together with `WILKEN-BRIDGE` (native μ = Wilken's μ), from which A = C follows by
+`DotAnswerCoreWall.answer_eq_of_principal_min1_map`. This file stays as the record of links 1–6.
+
 ## Coordination
 
 HEIGHT (C = W) is worked by another lane on the same chain family (`HeightRichChainUpper`, `HeightStopsUniformLower`, inbox 2026-12-18). Their
