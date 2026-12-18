@@ -24,7 +24,7 @@ about α·(η+1); a relative row-two pair, hence a pure 3-chain, needs the chart
 
 ## Links
 
-1. **Relative translation at relative minima.** For 0 < ρ, ρ ∣ d, d relative ≤₁-minimal: for all 0 < a and all b,
+1. **DONE (A-R1568, `RelativeMinShift.min1_shift`).** **Relative translation at relative minima.** For 0 < ρ, ρ ∣ d, d relative ≤₁-minimal: for all 0 < a and all b,
    `rel_k ρ (d+a) (d+b) ↔ rel_k ρ a b`. Dot's `relative_grid_restart` is the case of a hard wall and includes a = 0. Started in
    `RelativeMinShift` (`rel2_eq_of_min1`, `min1_pad_cover`). Left: tail agreement for positive offsets, the pull and upward transports with the
    base point handled through its reach, and the induction on b.
