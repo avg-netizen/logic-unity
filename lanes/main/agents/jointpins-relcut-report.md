@@ -202,3 +202,57 @@ To decide `S_E = C_E`, the repo needs **one** of the following new inputs.
    Neither follows from the response axioms (toy structures, round 1).
 
 What remains open: `S_E = C_E`, equivalently `Reach S_E C_E`.
+
+---
+
+## Addendum 2026-12-18 23:25 CST (resumed round; no new Lean)
+
+The coordinator asked for (i) successor insertion for moving-source rows, or a failing row inside
+`E`, and (ii) a decision of `Reach S_E C_E` from what the repo knows about `S_E`. **Neither is
+settled.** This round adds no new module. It records what was tried and where each attempt stops.
+
+### (i) Successor case
+- **Mixing two rows.** In the hard case a test-set row has `q⁺` as a moving source
+  (`q⁺ ↦ uᵢ ≤ q`). Three rows are involved:
+  - `R_orig = (L, q⁺, H)`, the row in the test set;
+  - `R_img = (L, m, ρH)`, its image under the response;
+  - `R_mix = (L, q⁺, ρH)`, the row that is needed.
+
+  When `q⁺` sits only on the source side, `R_img` and `R_mix` have the same target side. `E.comp`
+  would then need a row from `(…, m, …)` to `(…, q⁺, …)`, which goes against `Shape` (`m > q⁺`).
+  Composing in the other order is trivial. Rows are not monotone in the source side, so nothing
+  else closes the gap.
+- **Induction on the roof.** It reduces `R_mix` to the existence of a response that fixes `q⁺` and
+  sends `H` to exactly `ρH`. That is the statement being proved, so the induction is circular.
+- **Search for a counterexample in the known region.** Below `ε₀·ω` every width-one threshold is
+  witnessed by a reaching point (`E_succ_lt_eps0_mul_omega_iff`), and successors never reach. So
+  there are no successor thresholds there. I also checked the first shift source
+  `q = ε₀·ω`: a successor threshold at `q⁺` needs a pair `(a,b)` with `a ≥ q⁺⁺`, yet any test set
+  is then forced into `[0, q⁺]` when `a = ε₀·ω+2`. So that candidate fails.
+
+  The shape a counterexample would need is identified: shift roofs from `(q, q⁺)` would have to
+  be bounded by some `L`, while shift roofs from `(q, m)` with `m > q⁺` would have to pass `L`. But
+  no part of `E` that the repo has computed contains such a pair.
+
+### (ii) Limit case at `(S_E, C_E)`
+- **What the repo knows about `S_E`.** It has lower bounds (`φ(2,0) ≤ R_clean ≤ S_E`). Under a
+  normal measure it has the reduction to full demands (`stageOne_eq_iSup_fullLeastTop`). It has
+  no upper bound on `C_E` and no description of `E` above `ε₀·ω²`.
+- **Natural sufficient law.** "The threshold of `(a,b)` reaches `b`", which holds below `ε₀·ω`.
+  It would give `S_E = C_E` at once. The attempted proof stops here: from `E 1 (q,a)(q,b)` for all
+  `q < p`, nothing forces responses to land below `p` rather than below `a`.
+- **The normal measure does not help directly.** `E` on countable ordinals is computed by
+  constants in the iterated ultrapower (`JointPinsLos`), so the seeds give no information below
+  `C_E`. What they do give is full sequences, and those are already the content of
+  `stageOne_eq_iSup_fullLeastTop`.
+
+### About stop condition (2)
+`S_E = C_E` is a definite statement about countable ordinals. `E` is unique (`E_unique`), so the
+repo's definitions determine the answer. A checked argument that "the definitions cannot settle
+it" therefore cannot exist in a formal sense. What can be checked is what *general laws* cannot do:
+- the toy structures (round 1, paper);
+- the refuted limit law (`eps0_threshold`, Lean).
+
+Closing the target needs new mathematics about `E` on `[ε₀·ω², S_E)`: either a proof of a law such
+as "thresholds are witnessed" or successor insertion, or a computed failure. I could not supply
+either in this session.

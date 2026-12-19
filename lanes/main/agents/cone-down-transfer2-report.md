@@ -125,3 +125,78 @@ for any `i`.
 - `Transfer2`, `SStart`, `SNodesB` and `SNodesT` are not proved, and no case of them is refuted.
 - `TransferD` for `N ≥ 3` was not attempted, because level 2 did not close.
 - I did not prove that level 2 implies `SStart`, so the reduction is one-directional.
+
+## Addendum, 2026-12-18 23:26 CST (round 2, claim `2026-12-18-2310-claude-lane-cone-down-close.md`)
+
+**Outcome: level 2 is not closed.** I built no new module this round: nothing I could prove
+would have closed the target or settled it. I am stopping under neither of the two conditions in
+the brief. The argument below shows what new input is missing; it is checked only in part (see
+point 4). The rest of this addendum explains why I stopped.
+
+1. **No cheaper target exists.** `ConeBuchholzExactLevels.index_level_eq_bPsi 2` gives
+   `L 2 = bPsi 2 (capN 2) 0`, which is Buchholz's `ψ₀(ε_{Ω₂+1})` exactly. So nothing below that
+   value can serve as the target. On the engine's route (`stepB_levelN_of_top_psiN_bridge`), the
+   level-zero strength needed is exactly `ψ₁(capN 2)`. Below that, the hull-gap upgrade
+   (`multiStrongK_upgrade_omegaN_top`) does not fire. The existing lower bounds
+   (`psiN 2 1 (psiN 2 1 0 + Ω₁·ω^ω)`, `ConeDownUnrestrictedPsi2`) are far from this threshold.
+
+2. **What the transfer really asks** (paper reasoning; the inputs are existing Lean theorems).
+   - Let `Y := nodeF (pendingK 1 1) .z .z`.
+   - `level_one_input` with `strongExtK_reflect_at` (taking `k = 1, n = 0, x = .z`) shows that
+     `evalM 1 Y` is a `capN 2`-reflecting point.
+   - So the level-one height of `Y` is already at least `ψ₁(capN 2)`, as soon as it exceeds `Ω₁`.
+   - Level 2 follows if `Y` is *honest*: `strM 2 0 Y ≥ evalM 1 Y`. Then `TopBridge 2 2` follows as
+     in `ConeDownLaneSTower.topBridge_two_two_of_sLiftG`'s last step, via
+     `stageRel_nodeF_pendingK_le_succ`.
+   - Every route I examined has to establish this honesty in some form: `SStart`, `SNodesB`/`T`,
+     a GoodU-style shift past `Ω₂`, the monotone simulation of round 1, or a direct notation
+     induction.
+
+3. **Why honesty does not follow from the repo's interfaces.**
+   - Honesty is closed under `.z`, `.s` and `.lim` (`multiStrongK_succ`,
+     `multiStrongK_lim_branch`).
+   - It fails at `Ω₁`-branching `.ask 0` nodes whose branch heights cross a threshold. Even
+     monotone threshold families are cut down at floor 0: `ConeDownTransfer2.strM_mono_threshold_bound`.
+   - For an `.ask 0 h` node, honesty at floor 0 needs a hull-sensitive condition: for every
+     closure point `a < Ω₁` and every `u < evalM 1 (.ask 0 h)` in the hull at `a`, some branch
+     `z` with `ht z < a` has `evalM 1 (h z) > u`.
+   - Checking that condition for the asks inside `Y` needs the *two-sided* level-one heights of
+     the canonical branch trees, written as hull terms in `ht z`. Those trees are
+     `nodeI d (weaken x)` and the inner-algebra branches of `pendingK 2 0 .z`.
+   - The repo has only one side of each. The engine gives lower bounds in `evalM 1`. The Up
+     machinery (`ConeUpUnaryPsiN.InTree`) gives upper bounds that charge `Ω₂` per collapse, and
+     those are too coarse to decide the hull condition.
+
+4. **Black-box transfer is impossible (paper argument, one step unchecked).**
+   - Take `T' := .ask (oldSlot 0) F` with `F z := if A ≤ ht z then pendingK 2 0 .z else .z`.
+   - `T'` has the same level-one strength `capN 2` as `pendingK 2 0 .z`. This follows by
+     domination through `evalFold_ask` and `evalM 1`'s sup-inf, and is easy to check.
+   - Its collapse `readScoped (zeroK 1) (muK 1) T' (pendingK 1 0) .z` agrees with
+     `Z := zeroK 1 (muK 1) (pendingK 1 0) .z` at every level-zero input below `A`. This is the
+     mechanism of `strM_mono_threshold_bound`.
+   - So its level-zero strength `t` satisfies `psiN 2 0 t ≤ A_Z`, where `A_Z` is the height of
+     `Z`'s level-zero orbit.
+   - The unchecked step is an upper bound `A_Z < psiN 2 0 (psiN 2 1 (capN 2))`. The existing Up
+     bounds are too coarse to give it, and it is the only part not checked.
+   - Granting it, no proof of `Transfer2` (or `SStart`) can use `pendingK 2 0 .z` only through its
+     level-one strength. It must use the regularity of the tree's `Ω₁`-branching.
+
+5. **The missing input.** There are two candidates.
+   - **(a) A regular-tree semantics for level one.** This means three things:
+     - a class `Reg ⊆ Tree (sig 1)` whose `.ask 0` nodes are monotone and free of thresholds
+       (in the hull sense of point 3);
+     - closure of `Reg` under the canonical operators (`algsK 1/2` with requests, `nodeI/F/B`,
+       `seedK`, `muK`, `zeroK`, `readScoped (zeroK 1)`);
+     - the honesty theorem `y ∈ Reg → strM 2 0 y ≥ evalM 1 y`.
+     Closure requires exact level-one heights of the canonical branches. That is a two-sided
+     calibration of the level-one algebra like the one done for `gain 2`
+     (`Gain2SvoCollapse` / `Gain2SvoExact`, several thousand lines), carried out one level up.
+   - **(b) Equivalently, a proof of the measured iteration laws `SNodesB`/`SNodesT` on
+     `(Ω₁, Ω₂)`.** Their successor and `.ask` steps need the same regularity, and upper bounds on
+     `strM`, which the repo lacks.
+   - Either one is a new layer comparable in size to the existing Down engine (about 20k lines).
+     Whether to commission it is a decision for the programme, not something one more lane round
+     can settle.
+
+Not done this round: no new Lean module, no refutation, and the step in point 4 is not checked.
+`TransferD` for `N ≥ 3` was not attempted.
