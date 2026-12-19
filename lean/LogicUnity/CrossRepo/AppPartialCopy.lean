@@ -160,17 +160,32 @@ theorem mapped_rows {tagRow : Row × ℕ} {N : ℕ} {θ : ℕ → α} {J : E.A}
         subst r'
         exact .cons (semantic_ap tag mono act out hd) (ih tl)
 
-/-- One genuine same-cap step for the successful literal Copied
-operation. This is the pre-completion part of M. -/
-theorem realize_copied {P Q : Pat} {θ : ℕ → α} {words : List E.A} {J : E.A}
+/-- Deterministic update on labels and their chart. It also works before
+evaluation, with syntax for labels and a given action of each label. -/
+def copyData {β : Type*} (app : β → β → β) (act : β → α → α)
+    (P : Pat) (θ : ℕ → α) (ws : List β) : (ℕ → α) × List β :=
+  match P.getLast?, ws.getLast? with
+  | some r, some J =>
+    let A := cutLo r
+    let B := cutHi r
+    let N := P.length
+    (fun i => if i ≤ N then θ i else act J (θ (i-(N-A))),
+      ws.take (N-1) ++ ((ws.drop (A-1)).take (B-A)).map (app J))
+  | _, _ => (θ,ws)
+
+theorem realize_copied_exact {P Q : Pat} {θ : ℕ → α} {words : List E.A} {J : E.A}
     (v : Valid P) (R : Rows E θ P words) (mono : StrictMono θ)
     (last : words.getLast? = some J) (copy : copied P = some Q) :
-    ∃ (ψ : ℕ → α) (w : List E.A) (parent child : Capped E),
+    let data := copyData E.app E.act P θ words
+    let ψ := data.1
+    let w := data.2
+    ∃ (parent child : Capped E),
       StrictMono ψ ∧ Valid Q ∧ Rows E ψ Q w ∧ w.getLast? = some child.word ∧
       parent.word = J ∧ parent.top = θ (P.length+1) ∧
       child.top = parent.top ∧ child.top = ψ (Q.length+1) ∧
       Capped.Below child parent ∧ (∀ j≤P.length, ψ j = θ j) := by
   obtain ⟨r,hr,act⟩ := R.last last
+  simp only [copyData,hr,last]
   have sz : 2<P.length := by
     have b := v.base_len
     by_contra! e
@@ -253,8 +268,21 @@ theorem realize_copied {P Q : Pat} {θ : ℕ → α} {words : List E.A} {J : E.A
     have ch : E.crit (E.app J prev) < θ (N+1) := by
       rw [← eqCap]
       exact rows_last_crit_lt allRows vq mp endW
-    exact ⟨ψ,_,⟨_,J,rows_last_crit_lt R v mono last⟩,⟨_,E.app J prev,ch⟩,mp,vq,allRows,endW,
+    exact ⟨⟨_,J,rows_last_crit_lt R v mono last⟩,⟨_,E.app J prev,ch⟩,mp,vq,allRows,endW,
       rfl,rfl,rfl,eqCap.symm,Or.inr ⟨rfl,prev,rfl⟩,same⟩
+
+/-- One genuine same-cap step for the successful literal Copied
+operation. This is the pre-completion part of M. -/
+theorem realize_copied {P Q : Pat} {θ : ℕ → α} {words : List E.A} {J : E.A}
+    (v : Valid P) (R : Rows E θ P words) (mono : StrictMono θ)
+    (last : words.getLast? = some J) (copy : copied P = some Q) :
+    ∃ (ψ : ℕ → α) (w : List E.A) (parent child : Capped E),
+      StrictMono ψ ∧ Valid Q ∧ Rows E ψ Q w ∧ w.getLast? = some child.word ∧
+      parent.word = J ∧ parent.top = θ (P.length+1) ∧
+      child.top = parent.top ∧ child.top = ψ (Q.length+1) ∧
+      Capped.Below child parent ∧ (∀ j≤P.length, ψ j = θ j) := by
+  obtain ⟨p,c,h⟩ := realize_copied_exact v R mono last copy
+  exact ⟨_,_,p,c,h⟩
 
 end LogicUnity.CrossRepo.AppPartialCopy
 

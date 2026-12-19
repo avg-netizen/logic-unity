@@ -187,55 +187,15 @@ theorem grow_countable (d : Ω) {A : Set Ω} (hA : A.Countable) : ∀ k, (grow d
 theorem grow_mono (d : Ω) (A : Set Ω) : Monotone (grow d A) :=
   monotone_nat_of_le_succ fun _ _ h => Or.inl h
 
-/-- **Every countable set lies in a countable set with the same rows.** -/
-theorem countable_hull {A : Set Ω} (hA : A.Countable) (ne : A.Nonempty) :
-    ∃ B : Set Ω, A ⊆ B ∧ B.Countable ∧ Closed (Subtype.val : B → Ω) := by
-  classical
-  obtain ⟨d, hd⟩ := ne
-  let B : Set Ω := ⋃ k, grow d A k
-  -- finitely many points of `B` lie in one stage
-  have stage (F : Finset B) : ∃ k, ∀ b ∈ F, b.1 ∈ grow d A k := by
-    induction F using Finset.induction_on with
-    | empty => exact ⟨0, by simp⟩
-    | insert b F _ ih =>
-      obtain ⟨k, hk⟩ := ih
-      obtain ⟨l, hl⟩ := Set.mem_iUnion.mp b.2
-      refine ⟨max k l, fun c hc => ?_⟩
-      rcases Finset.mem_insert.mp hc with rfl | hc
-      exacts [grow_mono d A (le_max_right _ _) hl, grow_mono d A (le_max_left _ _) (hk c hc)]
-  have coded (n : ℕ) (x y : ℕ → B) (F : Finset B) :
+/-- Closure under the coded responses and failed tests suffices, with no bound
+on the size of the suborder. -/
+theorem closed_of_coded {B : Set Ω} (d : Ω)
+    (coded : ∀ (n : ℕ) (x y : ℕ → B) (F : Finset B),
       ∃ xs ys : List Ω, (∀ i ≤ n, xs.getD i d = (x i).1) ∧ (∀ i ≤ n, ys.getD i d = (y i).1) ∧
-        (answer d (n, xs, ys, F.image Subtype.val) : Set Ω) ⊆ B := by
-    let G := F ∪ ((Finset.range (n + 1)).image x ∪ (Finset.range (n + 1)).image y)
-    obtain ⟨k, hk⟩ := stage G
-    have mx (i) (hi : i ∈ List.range (n + 1)) : (x i).1 ∈ grow d A k :=
-      hk _ (Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_image_of_mem x
-        (Finset.mem_range.mpr (List.mem_range.mp hi)))))
-    have my (i) (hi : i ∈ List.range (n + 1)) : (y i).1 ∈ grow d A k :=
-      hk _ (Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_image_of_mem y
-        (Finset.mem_range.mpr (List.mem_range.mp hi)))))
-    let xs : List (grow d A k) := (List.range (n + 1)).pmap (fun i h => ⟨(x i).1, h⟩) mx
-    let ys : List (grow d A k) := (List.range (n + 1)).pmap (fun i h => ⟨(y i).1, h⟩) my
-    let T : Finset (grow d A k) := F.attach.image fun b =>
-      ⟨b.1.1, hk _ (Finset.mem_union_left _ b.2)⟩
-    have ex : xs.map Subtype.val = (List.range (n + 1)).map fun i => (x i).1 := by
-      simp [xs, List.map_pmap]
-    have ey : ys.map Subtype.val = (List.range (n + 1)).map fun i => (y i).1 := by
-      simp [ys, List.map_pmap]
-    have eT : T.map (Function.Embedding.subtype _) = F.image Subtype.val := by
-      ext p
-      simp only [T, Finset.mem_map, Finset.mem_image, Finset.mem_attach, true_and]
-      constructor
-      · rintro ⟨_, ⟨b, rfl⟩, rfl⟩; exact ⟨b.1, b.2, rfl⟩
-      · rintro ⟨b, hb, rfl⟩; exact ⟨_, ⟨⟨b, hb⟩, rfl⟩, rfl⟩
-    have val (w : ℕ → B) (i) (hi : i ≤ n) :
-        ((List.range (n + 1)).map fun i => (w i).1).getD i d = (w i).1 := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range (by omega)]; rfl
-    refine ⟨_, _, val x, val y, fun p hp => Set.mem_iUnion.mpr ⟨k + 1, Or.inr ?_⟩⟩
-    refine Set.mem_iUnion.mpr ⟨(n, xs, ys, T), ?_⟩
-    simpa only [ex, ey, eT] using hp
-  refine ⟨B, fun a ha => Set.mem_iUnion.mpr ⟨0, ha⟩,
-    Set.countable_iUnion fun k => grow_countable d hA k, ⟨fun n x y h F low => ?_, ?_⟩⟩
+        (answer d (n, xs, ys, F.image Subtype.val) : Set Ω) ⊆ B) :
+    Closed (Subtype.val : B → Ω) := by
+  classical
+  refine ⟨fun n x y h F low => ?_, ?_⟩
   · obtain ⟨xs, ys, hx, hy, sub⟩ := coded n x y F
     have row : E n (fun i => xs.getD i d) (fun i => ys.getD i d) :=
       h.congr (fun i hi => (hx i hi).symm) fun i hi => (hy i hi).symm
@@ -292,6 +252,56 @@ theorem countable_hull {A : Set Ω} (hA : A.Countable) (ne : A.Nonempty) :
     · rw [eq]
       rintro ⟨r, R⟩
       exact ex.choose_spec.2 ⟨r, (same _ r).mpr R⟩
+
+/-- **Every countable set lies in a countable set with the same rows.** -/
+theorem countable_hull {A : Set Ω} (hA : A.Countable) (ne : A.Nonempty) :
+    ∃ B : Set Ω, A ⊆ B ∧ B.Countable ∧ Closed (Subtype.val : B → Ω) := by
+  classical
+  obtain ⟨d, hd⟩ := ne
+  let B : Set Ω := ⋃ k, grow d A k
+  -- finitely many points of `B` lie in one stage
+  have stage (F : Finset B) : ∃ k, ∀ b ∈ F, b.1 ∈ grow d A k := by
+    induction F using Finset.induction_on with
+    | empty => exact ⟨0, by simp⟩
+    | insert b F _ ih =>
+      obtain ⟨k, hk⟩ := ih
+      obtain ⟨l, hl⟩ := Set.mem_iUnion.mp b.2
+      refine ⟨max k l, fun c hc => ?_⟩
+      rcases Finset.mem_insert.mp hc with rfl | hc
+      exacts [grow_mono d A (le_max_right _ _) hl, grow_mono d A (le_max_left _ _) (hk c hc)]
+  have coded (n : ℕ) (x y : ℕ → B) (F : Finset B) :
+      ∃ xs ys : List Ω, (∀ i ≤ n, xs.getD i d = (x i).1) ∧ (∀ i ≤ n, ys.getD i d = (y i).1) ∧
+        (answer d (n, xs, ys, F.image Subtype.val) : Set Ω) ⊆ B := by
+    let G := F ∪ ((Finset.range (n + 1)).image x ∪ (Finset.range (n + 1)).image y)
+    obtain ⟨k, hk⟩ := stage G
+    have mx (i) (hi : i ∈ List.range (n + 1)) : (x i).1 ∈ grow d A k :=
+      hk _ (Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_image_of_mem x
+        (Finset.mem_range.mpr (List.mem_range.mp hi)))))
+    have my (i) (hi : i ∈ List.range (n + 1)) : (y i).1 ∈ grow d A k :=
+      hk _ (Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_image_of_mem y
+        (Finset.mem_range.mpr (List.mem_range.mp hi)))))
+    let xs : List (grow d A k) := (List.range (n + 1)).pmap (fun i h => ⟨(x i).1, h⟩) mx
+    let ys : List (grow d A k) := (List.range (n + 1)).pmap (fun i h => ⟨(y i).1, h⟩) my
+    let T : Finset (grow d A k) := F.attach.image fun b =>
+      ⟨b.1.1, hk _ (Finset.mem_union_left _ b.2)⟩
+    have ex : xs.map Subtype.val = (List.range (n + 1)).map fun i => (x i).1 := by
+      simp [xs, List.map_pmap]
+    have ey : ys.map Subtype.val = (List.range (n + 1)).map fun i => (y i).1 := by
+      simp [ys, List.map_pmap]
+    have eT : T.map (Function.Embedding.subtype _) = F.image Subtype.val := by
+      ext p
+      simp only [T, Finset.mem_map, Finset.mem_image, Finset.mem_attach, true_and]
+      constructor
+      · rintro ⟨_, ⟨b, rfl⟩, rfl⟩; exact ⟨b.1, b.2, rfl⟩
+      · rintro ⟨b, hb, rfl⟩; exact ⟨_, ⟨⟨b, hb⟩, rfl⟩, rfl⟩
+    have val (w : ℕ → B) (i) (hi : i ≤ n) :
+        ((List.range (n + 1)).map fun i => (w i).1).getD i d = (w i).1 := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range (by omega)]; rfl
+    refine ⟨_, _, val x, val y, fun p hp => Set.mem_iUnion.mpr ⟨k + 1, Or.inr ?_⟩⟩
+    refine Set.mem_iUnion.mpr ⟨(n, xs, ys, T), ?_⟩
+    simpa only [ex, ey, eT] using hp
+  exact ⟨B, fun a ha => Set.mem_iUnion.mpr ⟨0, ha⟩,
+    Set.countable_iUnion fun k => grow_countable d hA k, closed_of_coded d coded⟩
 
 /-- **Every countable family has an exact copy in every uncountable well-order**: the same order and
 the same rows, of every width and along every choice of indices. -/

@@ -124,13 +124,29 @@ theorem comp_preserves_last {w : List E.A} {i u : ℕ}
     rw [ed,List.append_nil,List.getLast?_append_of_ne_nil _ (by simp)]
     simp [eq,List.getLast?_eq_getElem?,List.getElem?_eq_getElem (by omega : w.length-1<w.length)]
 
-theorem realize_comp {P : Pat} {θ : ℕ → α} {words : List E.A}
+/-- One completion, retaining the actual image list and repeating the
+same label. This update also accepts labels before evaluation. -/
+def compData {β : Type*} (act : β → α → α) (θ : ℕ → α) (words : List β)
+    (i : ℕ) (T : Row) : (ℕ → α) × List β :=
+  let U := T.insertionSort (·≤·)
+  let u := U.length
+  if u = 0 then (θ,words) else
+    match words[i-1]? with
+    | none => (θ,words)
+    | some J =>
+      (compPts θ i u ((U.map θ).map (act J)),
+        words.take (i-1) ++ List.replicate (u+1) J ++ words.drop i)
+
+theorem realize_comp_exact {P : Pat} {θ : ℕ → α} {words : List E.A}
     (v : Valid P) (R : Rows E θ P words) (mono : StrictMono θ)
     {i : ℕ} (pos : 0 < i) (inP : i≤P.length)
     {r : Row×ℕ} (er : P[i-1]'(by omega)=r) (suit : suitable r.1=true)
     (T : Row) (ord : Increasing (T.insertionSort (·≤·)))
     (bin : ∀ x∈T.insertionSort (·≤·), gapLo r<x ∧ x<gapHi r) :
-    ∃ ψ ws, StrictMono ψ ∧ Valid (comp P i T) ∧ Rows E ψ (comp P i T) ws ∧
+    let data := compData E.act θ words i T
+    let ψ := data.1
+    let ws := data.2
+    StrictMono ψ ∧ Valid (comp P i T) ∧ Rows E ψ (comp P i T) ws ∧
       ws.getLast? = words.getLast? ∧ ψ ((comp P i T).length+1) = θ (P.length+1) ∧
       (∀ j≤ i, ψ j=θ j) := by
   let U := T.insertionSort (·≤·)
@@ -138,7 +154,8 @@ theorem realize_comp {P : Pat} {θ : ℕ → α} {words : List E.A}
   have valid' := (comp_post v pos inP er suit T ord bin).1
   by_cases empty : u=0
   · have simpC : comp P i T=P := by unfold comp; rw [if_pos empty]
-    exact ⟨θ,words,mono,simpC.symm ▸ v,simpC.symm ▸ R,rfl,by rw [simpC],fun _ _=>rfl⟩
+    simp only [compData,if_pos (show (T.insertionSort (·≤·)).length = 0 from empty)]
+    exact ⟨mono,simpC.symm ▸ v,simpC.symm ▸ R,trivial,by rw [simpC],fun _ _=>trivial⟩
   have hit : P[i-1]?=some r :=
     (List.getElem?_eq_getElem (by omega)).trans (congrArg some er)
   have shape : comp P i T=(P.take (i-1)++compBlock r i U)++(P.drop i).map (laterRow i u) := by
@@ -258,7 +275,9 @@ theorem realize_comp {P : Pat} {θ : ℕ → α} {words : List E.A}
         rw [List.getElem_append_left (by simp [lenXs]; omega),List.getElem_take]
       simpa only [List.map_append,List.append_assoc,len,ys,head,lastImg] using
         odd_rowActs (xs.take l ++ U.map θ) (ep U) (ec U)
-  refine ⟨ψ,words.take (i-1)++List.replicate (u+1) J++words.drop i,mp,valid',?_,
+  simp only [compData,if_neg (show (T.insertionSort (·≤·)).length ≠ 0 from empty),
+    List.getElem?_eq_getElem wi]
+  refine ⟨mp,valid',?_,
     comp_preserves_last pos (by omega),?_,fun _ h=>compPts_low h⟩
   · rw [shape]
     exact (before.append mid).append after
@@ -267,6 +286,17 @@ theorem realize_comp {P : Pat} {θ : ℕ → α} {words : List E.A}
     rw [compPts_high (by omega)]
     congr 1
     omega
+
+theorem realize_comp {P : Pat} {θ : ℕ → α} {words : List E.A}
+    (v : Valid P) (R : Rows E θ P words) (mono : StrictMono θ)
+    {i : ℕ} (pos : 0 < i) (inP : i≤P.length)
+    {r : Row×ℕ} (er : P[i-1]'(by omega)=r) (suit : suitable r.1=true)
+    (T : Row) (ord : Increasing (T.insertionSort (·≤·)))
+    (bin : ∀ x∈T.insertionSort (·≤·), gapLo r<x ∧ x<gapHi r) :
+    ∃ ψ ws, StrictMono ψ ∧ Valid (comp P i T) ∧ Rows E ψ (comp P i T) ws ∧
+      ws.getLast? = words.getLast? ∧ ψ ((comp P i T).length+1) = θ (P.length+1) ∧
+      (∀ j≤ i, ψ j=θ j) := by
+  exact ⟨_,_,realize_comp_exact v R mono pos inP er suit T ord bin⟩
 
 theorem realize_fullcomp {P : Pat} {θ : ℕ → α} {words : List E.A}
     (v : Valid P) (R : Rows E θ P words) (mono : StrictMono θ)

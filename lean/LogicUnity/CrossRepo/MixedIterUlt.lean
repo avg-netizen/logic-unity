@@ -1,7 +1,9 @@
 import LogicUnity.CrossRepo.MixedIter
 
-/-! The iterated ultrapower `Ult S` along a well-ordered index set with a normal measure for
-each index: a well-order, presented as a reduced power (`pres`).
+/-! The iterated ultrapower `Ult S` along a linear order with a normal measure at
+each index. The order and its reindexing maps are defined without well-foundedness.
+A well-ordered index gives fusion and the reduced-power presentation (`pres`),
+and a well-ordered base then gives a well-ordered ultrapower.
 
 Constants and seeds; an element with support below `i` lies below the seed `i`
 (`lt_seed_of_sup`), and conversely every element below the seed `i` has a representative with
@@ -18,7 +20,7 @@ set_option linter.unusedSectionVars false
 
 universe u v
 
-variable {Ω : Type u} [LinearOrder Ω] {I : Type v} [LinearOrder I] [WellFoundedLT I]
+variable {Ω : Type u} [LinearOrder Ω] {I : Type v} [LinearOrder I]
 
 /-- A function of sample points with finite support. -/
 structure Fn (I : Type v) (Ω : Type u) where
@@ -175,6 +177,9 @@ theorem val_ofFn {F : Finset I} {g : (I → Ω) → Ω}
   rw [hs]
   exact hg _ _ fun i hi => by simp [trunc, hi]
 
+section Fusion
+variable [WellFoundedLT I]
+
 instance [WellFoundedLT Ω] : WellFoundedLT (Ult S) := ⟨by
   rw [wellFounded_iff_isEmpty_descending_chain]
   refine ⟨fun ⟨f, hf⟩ => ?_⟩
@@ -201,6 +206,8 @@ noncomputable def pres [Nonempty I] : GenLos.Pres Ω (I → Ω) (Finset I) (Ult 
   ofFn := ofFn S
   val_ofFn := val_ofFn S
   ne := let ⟨i⟩ := ‹Nonempty I›; nonempty_of_normalMeasure (S i)
+
+end Fusion
 
 /-! ### Constants and seeds -/
 
@@ -400,7 +407,7 @@ theorem below_seed {p : Ult S} {i : I} (h : p < seed S i) :
 
 section Shift
 
-variable {J : Type v} [LinearOrder J] [WellFoundedLT J] (S' : J → NormalMeasure Ω)
+variable {J : Type v} [LinearOrder J] (S' : J → NormalMeasure Ω)
   {σ : I → J}
 
 /-- The function `s ↦ g (s ∘ σ)`. -/

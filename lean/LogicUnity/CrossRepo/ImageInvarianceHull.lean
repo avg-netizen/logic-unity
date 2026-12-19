@@ -125,13 +125,14 @@ noncomputable def op (q : ℕ × ℕ) (L₁ L₂ L₃ : List Λ) : List Λ :=
     | some x => if h : ∃ y, x < y then [h.choose] else []
     | none => []
 
-/-- **Every countable set lies in a countable closed suborder.** -/
-theorem hull_closed {A : Set Λ} (hA : A.Countable) :
-    ∃ B : Set Λ, A ⊆ B ∧ B.Countable ∧ ClosedI (Subtype.val : B → Λ) ∧
-      ∀ x ∈ B, (∃ y, x < y) → ∃ y ∈ B, x < y := by
+/-- The closure criterion for the image system is independent of the
+cardinality of the suborder. -/
+theorem closed_of_ops {B : Set Λ}
+    (cl : ∀ i (L₁ L₂ L₃ : List Λ), (∀ x ∈ L₁, x ∈ B) →
+      (∀ x ∈ L₂, x ∈ B) → (∀ x ∈ L₃, x ∈ B) → ∀ y ∈ op i L₁ L₂ L₃, y ∈ B) :
+    ClosedI (Subtype.val : B → Λ) ∧ ∀ x ∈ B, (∃ y, x < y) → ∃ y ∈ B, x < y := by
   classical
-  obtain ⟨B, AB, Bc, cl⟩ := hull (op (Λ := Λ)) hA
-  refine ⟨B, AB, Bc, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩
   · intro xs c l F hex
     refine ⟨_, pick_spec hex, fun p hp => ?_⟩
     have mem := cl (0, l) (xs.map Subtype.val) [c.1] (F.toList.map Subtype.val)
@@ -208,6 +209,14 @@ theorem hull_closed {A : Set Λ} (hA : A.Countable) :
       simp [op, hex]
     rw [e] at mem
     exact ⟨hex.choose, mem _ (by simp), hex.choose_spec⟩
+
+/-- **Every countable set lies in a countable closed suborder.** -/
+theorem hull_closed {A : Set Λ} (hA : A.Countable) :
+    ∃ B : Set Λ, A ⊆ B ∧ B.Countable ∧ ClosedI (Subtype.val : B → Λ) ∧
+      ∀ x ∈ B, (∃ y, x < y) → ∃ y ∈ B, x < y := by
+  classical
+  obtain ⟨B, AB, Bc, cl⟩ := hull (op (Λ := Λ)) hA
+  exact ⟨B, AB, Bc, closed_of_ops cl⟩
 
 /-- **The facts of a closed suborder are the facts of the big order.** -/
 theorem hull_fact {B : Set Λ} (cl : ClosedI (Subtype.val : B → Λ)) (zs : List B) (l : ℕ) :
