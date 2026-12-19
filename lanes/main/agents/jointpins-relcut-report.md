@@ -1,0 +1,119 @@
+# JOINTPINS, E side: `RelCut S_E` lane report (Claude subagent, Opus 5.5, 2026-12-18)
+
+Target: prove or refute `RelCut S_E` (equivalently `S_E = C_E`).
+**Outcome: none of (a), (b), (c) was reached.** `S_E = C_E` is still open. What I proved is a new
+general law about the least failing parameter. It is not a threshold raise, but it does not move
+the known frontier either (`p* ≥ ε₀·ω²`, from `A-R1606`).
+
+## File
+
+| Module | Lines | Built |
+|---|---|---|
+| `lean/LogicUnity/CrossRepo/JointPinsLaneTwoSidedPin.lean` | 428 | `lanes/main/lb.sh JointPinsLaneTwoSidedPin`: builds; no `sorry`, no `native_decide`, no `axiom` |
+
+The only diagnostic is one style-linter warning (`<;>`) inside a finite case split.
+
+## What is proved (ZFC, any well-order, no measure)
+
+Background. `FixedParam a p` means `∀ b ≥ a, E 1 (p, a) (p, b)`. For fixed `a` these `p` form an
+initial segment. At `a = S_E` that segment is all of `[0, S_E)` iff `S_E = C_E`; otherwise it is
+`[0, p*)` with `p* = leastFailParam` (`A-R1606`).
+
+Definitions. Each is relative to a bound `a` and uses parameters strictly below `p`:
+- `LowerPinBelow a p`: some parameterized demand (parameters `< p`) has a realization whose
+  coordinate `i` equals `p`, and every realization lying below `a` has coordinate `i ≥ p`.
+- `UpperPinBelow a p`: the same with `≤ p` (p is the *greatest* value).
+- `LowerPin p` and `UpperPin p` are the unbounded versions. They imply the bounded ones
+  (`LowerPin.below`, `UpperPin.below`).
+
+Theorems:
+- **`fixedParam_of_twoSidedPin`** `[NoMaxOrder Ω]`. Suppose every `q < p` has `FixedParam a q`,
+  `p < a`, some point lies below `p`, and `LowerPinBelow a p ∧ UpperPinBelow a p`. Then
+  `FixedParam a p`.
+  - Proof idea: take the response for the largest test point `q < p`. It fixes everything below
+    `p`. Responses keep rows only positively, so the lower pin forces `h p ≥ p` and the upper pin
+    forces `h p ≤ p`. Hence `h p = p`.
+  - Consequence: for every `a`, the first parameter that fails is never two-sided pinned.
+- **`leastFailParam_not_twoSided`**. If `S_E < C_E`, then `p*` is not both `LowerPinBelow S_E`
+  and `UpperPinBelow S_E`.
+- Upper-pin instances:
+  - **`upperPin_of_reachLength`**: `e < p`, `Reach e p`, and no `c > p` with `Reach e c`
+    together give `UpperPin p`. A reach length is an upper pin.
+  - **`upperPin_of_rowLength`**: `e < d < p`, `E 1 (e,d)(e,p)`, and no `c > p` with
+    `E 1 (e,d)(e,c)` together give `UpperPin p`.
+- Lower-pin instances:
+  - **`lowerPin_of_covBy`**: `q ⋖ p → LowerPin p`.
+  - **`lowerPin_of_leastCoord`** and **`lowerPin_of_pinnedBelow`**: a parameter-free least
+    coordinate is a lower pin.
+- Corollaries, each assuming `S_E < C_E`:
+  - **`leastFailParam_not_reachLength_of_lowerPin`**: if `p*` is a lower pin, then `p*` is not
+    the reach length of any `e < p*`.
+  - **`…_of_covBy`**: the same conclusion when `p*` is a successor.
+  - **`…_of_pinnedBelow`**: the same conclusion when `PinnedBelow p*`.
+- **`stageOne_eq_coreLimit_of_twoSided_or_relCut1`**. Assume every `p` with `⊥ < p < S_E`
+  satisfies one of:
+  - `p` is two-sided pinned below `S_E`;
+  - `p < D` for some `D ≤ S_E` with `RelCut1 D`.
+
+  Then `S_E = C_E`. This is a mixed covering criterion. It is implied by `RelCut S_E` and by
+  cofinal `RelCut1`. Its first alternative lets stretches without restart cuts be covered point
+  by point.
+
+Axioms (`#print axioms`):
+- `fixedParam_of_twoSidedPin`, `upperPin_of_reachLength`, `upperPin_of_rowLength`,
+  `lowerPin_of_covBy`, `leastFailParam_not_twoSided`,
+  `leastFailParam_not_reachLength_of_lowerPin`, `…_of_covBy`, `…_of_pinnedBelow`,
+  `stageOne_eq_coreLimit_of_twoSided_or_relCut1`: `[propext, Classical.choice, Quot.sound]`.
+- `lowerPin_of_leastCoord`: `[propext, Quot.sound]`.
+
+## What this tells us about a possible gap [Lean + paper]
+
+If `S_E < C_E`, then `p*` must be one of two kinds:
+- a successor that is not an upper pin below `S_E`; or
+- a limit that is not two-sided pinned and that lies above every `RelCut1` cut `≤ S_E`.
+
+A successor is automatically a lower pin, so for successors the missing ingredient is exactly an
+upper bound.
+
+Why lower pins alone cannot finish the job [paper, not formalized]: the argument above uses only
+the response axioms, so it applies to any positive relational structure. In such structures,
+lower pinning without upper pinning does not prevent a gap. Two examples on ordinals with one
+extra binary relation `R`, where maps must preserve `<` and `R` positively, with `S` and `C`
+defined as for `E`:
+1. `R = {(1, ω·2)} ∪ {(n,k) : 2 ≤ n < k < ω}`.
+   - Every positive demand is realized inside `[2, ω)`, so `S = ω`.
+   - The demand `R(1, y)` over the parameter `1` has least top `ω·2 ≥ S`, so there is a gap,
+     with `p* = 1`.
+   - `1` is a lower pin (the least point above `0`) but not an upper pin.
+2. `R = {(ω, ω·3)} ∪ {(n, ω·2+n) : n < ω}`.
+   - No target is a source and no edge can be nested inside another. So every realizable
+     parameter-free demand can use finite sources, and `S = ω·3`.
+   - The parameter `ω` has least top `ω·3 = S`, so there is a gap with `p* = ω`.
+   - `ω` is a limit and is not a lower pin: in any realization, `ω` can be replaced by a large
+     finite source.
+
+So a proof of `S_E = C_E` has to use structure specific to `E` exactly at points that are not
+two-sided pinned. One such feature: a single fixed parameter lowers for free (`E_lower_param`),
+which the relation `R` in example 1 lacks. In practice that means the classification and lowering
+results computed so far (`LowerCut`, `RelCut`), or a uniform arithmetic description of `E`, which
+does not exist yet.
+
+## Not done / corrections
+
+- The roadmap's "first test" (is `ε₀` the least first coordinate of `shiftDemand`?) was already
+  answered in `A-R1606`: the least first coordinate is `ε₀·ω` (`shiftDemand_leastCoord_zero`), and
+  `ε₀` is pinned by a different demand (`pinnedBelowIn_eps0_of_gt`). I did not redo it.
+- The converse `S_E = C_E → RelCut S_E` is not proved anywhere. The two are known to agree only on
+  the rows `E 1 (⊥, S_E)(⊥, c)` (`stageOne_eq_coreLimit_iff_bot_rows`). So "equivalently" in the
+  brief is accurate for `S_E = C_E ↔ BotRows`, not for `RelCut S_E` itself.
+- No upper pin is known for limits such as `ω`. That this is impossible is plausible but not
+  proved.
+- I made no attempt to compute `E` above `ε₀·ω²`.
+
+## Single remaining open statement
+
+`S_E = C_E`, equivalently `∀ p < S_E, FixedParam S_E p`. By the law above, a counterexample's least
+failing parameter is either a limit that is not two-sided pinned, or a successor that is not an
+upper pin below `S_E`. The sharpest open sub-question: does `FixedParam S_E q` imply
+`FixedParam S_E q⁺`? (Equivalently: can `p*` be a successor?) For successors this is the same as
+asking whether the response's image of `q⁺` can be slid down to `q⁺`.
