@@ -117,3 +117,88 @@ failing parameter is either a limit that is not two-sided pinned, or a successor
 upper pin below `S_E`. The sharpest open sub-question: does `FixedParam S_E q` imply
 `FixedParam S_E q⁺`? (Equivalently: can `p*` be a successor?) For successors this is the same as
 asking whether the response's image of `q⁺` can be slid down to `q⁺`.
+
+---
+
+## Addendum 2026-12-18 23:22 CST (second round, claim `2026-12-18-2310-claude-lane-jointpins-close.md`)
+
+**Target `S_E = C_E` or a strict gap: not closed.** I am stopping under rule (2). I can identify
+precisely what input is missing. I cannot give a formal proof that the statement is undecidable
+from the definitions, and no such proof should be expected: `S_E = C_E` is a definite statement
+about countable ordinals.
+
+### New Lean: `lean/LogicUnity/CrossRepo/JointPinsLaneThresholds.lean` (119 lines)
+
+Built with `lanes/main/lb.sh JointPinsLaneThresholds`. No `sorry`, `native_decide` or `axiom`.
+
+Terminology: for a pair `a ≤ b`, the *threshold* is the end of the initial segment
+`{q | E 1 (q, a) (q, b)}`. `S_E = C_E` holds iff the threshold of `(S_E, C_E)` is `S_E`.
+
+- `E1_of_reach` (ZFC, any well-order): `q < p ≤ p' ≤ c` and `Reach p c` give `E 1 (q,p')(q,c)`.
+  Axioms `[propext, Classical.choice, Quot.sound]`.
+- `not_E1_succ_target`: `p ⋖ p'` and `p' < c` give `¬ E 1 (p,p')(p,c)`.
+  Axioms `[propext, Quot.sound]`.
+- `threshold_of_reach_succ`: if `p ⋖ p' < c` and `Reach p c`, then the threshold of `(p', c)` is
+  exactly `p`. Axioms `[propext, Classical.choice, Quot.sound]`.
+- `eps0_threshold`: `(ε₀+1, ε₀+2)` has threshold exactly `ε₀`, and `ε₀` is a limit.
+  Axioms `[propext, Classical.choice, Quot.sound]`.
+
+**What it settles.** "The first failing parameter is never a limit" is **false in `E` itself**, as
+a law about thresholds of arbitrary pairs. A proof of `S_E = C_E` therefore cannot dispose of the
+limit case by such a law. It has to use the specific pair `(S_E, C_E)`.
+
+**What it says about the pair `(S_E, C_E)`.** The thresholds above are *witnessed*: the threshold
+point reaches the roof. By the classifications (`E_succ_lt_eps0_mul_omega_iff`), every width-one
+threshold below `ε₀·ω` is witnessed this way. At `(S_E, C_E)`:
+- no point below `S_E` reaches past `S_E` (`reach_lt_iterCore`);
+- `Reach S_E C_E` already means `S_E = C_E`.
+
+So in a gap, `p*` would be an **unwitnessed threshold**: `E 1 (q, S_E)(q, C_E)` for all `q < p*`,
+with no reaching point anywhere in `(⊥, S_E]`. The law "every width-one threshold is witnessed"
+would give `S_E = C_E`. I do not believe that law. In set-theoretic models, relative Σ1-reflection
+without a Σ1-elementary initial segment is common (Σ1 hulls whose collapse is not an elementary
+initial segment), and that is exactly an unwitnessed threshold. [paper]
+
+### The successor case [paper; the attempted proof]
+
+A successor `p* = q⁺` is excluded by the following law about rows.
+
+**SI (successor insertion).** If `q` is a fixed coordinate of a row `E n x y` and
+`q⁺ < x_{j+1}`, then inserting `q⁺` as a further fixed coordinate gives a row.
+
+SI excludes successors because `E 2 (q, q⁺, a)(q, q⁺, b) ↔ E 1 (q⁺, a)(q⁺, b)`: nothing lies
+between `q` and `q⁺`. SI holds below `ε₀·ω`, by the classification.
+
+I attempted a proof of SI by induction on the roof:
+- **Setup.** Take a response `r` for the row. It fixes `q`, so `r(q⁺) ≥ q⁺`. Reset `r(q⁺) := q⁺`.
+  Order, fixing, pins and bound all survive this change. One sub-step is checked: in any row
+  with `q` a fixed coordinate, `q⁺` can be neither a moving target nor a moving source. Only the
+  "keep" clause needs work.
+- **Rows where `q` and `q⁺` are both fixed coordinates.** These reduce to SI at a smaller roof:
+  drop `q⁺` with `E.restrict`, take the image, and re-insert `q⁺`.
+- **Where the proof breaks.** Test-set rows in which `q⁺` is a *moving source* (`q⁺ ↦ u_i ≤ q`,
+  with `q` not fixed in that row). Transferring a response requires moving the test points in
+  `(q⁺, r(q⁺))` past the image of `r(q⁺)`, so no response transfer is order-preserving. No
+  argument from the response axioms alone covers this case.
+
+### Precise statement of what is missing
+
+The general (response-axiom) machinery is exhausted at the following points.
+- **Two-sided law.** It is sharp: lower pins alone allow gaps (round-1 toy structures).
+- **Limit law.** False in `E` (this round).
+- **Successor law.** Blocked at moving-source rows.
+
+To decide `S_E = C_E`, the repo needs **one** of the following new inputs.
+1. **A description of `E` on `[ε₀·ω², S_E)`.** It must decide whether the width-one threshold of
+   `(S_E, C_E)` is witnessed, i.e. whether `Reach S_E C_E`. The present explicit knowledge ends at
+   `ε₀·ω²` (`A-R1606`). Meanwhile `S_E ≥ R_clean ≥ φ(2,0)` (`A-R1565`), so almost all of
+   `[0, S_E)` is uncomputed.
+2. **A new E-specific closure principle with a proof.** Concretely:
+   - SI for moving-source rows (this excludes successor `p*`); and
+   - a condensation principle for limit parameters. The analogue of "the Σ1 hull is transitive"
+     would be: every point below a least top is two-sided pinned *relative to that least top's
+     realization*.
+
+   Neither follows from the response axioms (toy structures, round 1).
+
+What remains open: `S_E = C_E`, equivalently `Reach S_E C_E`.
