@@ -110,7 +110,7 @@ The first steps are independent of the three Active targets above (each names it
 | REALIZE | One actual embedding process whose direct limit is read from a Qi pattern, with copy, application, and one genuine completion commuting. Copy and completion are [Lean] on the iterated ultrapower (`A-R1511`, `A-R1525`, `A-R1556`, `A-R1565`). Missing: between-seed application (`ALGEBRA`) and reading the direct limit from a pattern | `ALGEBRA` |
 | ADDITIVE | Name the first additive row-two pair; test what forgetting addition does to least copies; then relative cores as functors | signature and treatment of constants fixed first |
 | ALGEBRA (full) | Full left distributivity, a second Track A instance (beyond the ultrapower shift), and a theorem transporting witnesses between two Track A families | Active #1 (`ALGEBRA`) and `A-R1176` |
-| LADDER | Extenders, Woodin, supercompact, `I3` and `I2`, each with its own admission test | `A-R1495`, `A-R1521`, `A-R1565`, and `MEASURE` as checkpoints for the language |
+| LADDER | Extenders, Woodin, supercompact, `I3` and `I2`, each with its own admission test. **One-measure transfinite step done (2026-12-18, `A-R1610`):** below the order type of `Ω` the Mitchell rank is read off by sets of points (`α ≤ o U ↔ Dord α ∈ U`) | `A-R1495`, `A-R1521`, `A-R1565`, and `MEASURE` as checkpoints for the language |
 
 Constraints on ALGEBRA [hand, Astra]. βℕ's addition is noncommutative, so no inverse limit of finite semigroup quotients of (ℕ,+) recovers it.
 In the left-distributive law a repeated variable is the *same* witness; the idempotence test uses two *fresh, ordered* ones. Keep both operations.
