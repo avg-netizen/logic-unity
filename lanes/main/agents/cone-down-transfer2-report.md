@@ -200,3 +200,91 @@ point 4). The rest of this addendum explains why I stopped.
 
 Not done this round: no new Lean module, no refutation, and the step in point 4 is not checked.
 `TransferD` for `N ≥ 3` was not attempted.
+
+## Addendum, 2026-12-18 23:34 CST (round 3, resumed claim): design check of the honesty layer, and hand-off
+
+I re-claimed the lane at 23:25 CST and worked out the layer before writing Lean. **No module was
+built.** The design check turned up obstacles that change what the layer is, so I am recording
+them and releasing the claim rather than building something that would not be used.
+
+### 1. The unchecked step of the black-box counterexample: not cheap, still unchecked
+
+The step needs `A_Z < psiN 2 0 (psiN 2 1 (capN 2))`, where `A_Z` is the height of the level-zero
+orbit of `Z = zeroK 1 (muK 1) (pendingK 1 0) .z`.
+
+- Every bound the Up machinery (`ConeUpUnaryPsiN.InTree`, `reflectC_*`) produces has the form
+  `psiN 2 0 (x)` with `x` containing `ω^(baseN 2 + …)` terms (see `γBound`). Any such `x` is above
+  `Ω₂`, and `Ω₂ > psiN 2 1 (capN 2)`.
+- Since `psiN 2 0` is monotone, every such bound is at least `psiN 2 0 (psiN 2 1 (capN 2))`. So the
+  Up machinery cannot give the inequality.
+- Using the stronger consequence (upgrade to `Ω₂`, then `towerK`) does not rescue it: the tower
+  wraps `D` in `nodeF (seedK 1) .z`, which reads `D` at climbing inputs, and the stall argument
+  breaks.
+- So the step needs an exact level-one calibration of `Z`. That is the same layer as the honesty
+  theorem itself. It remains unchecked.
+
+### 2. "Honesty on a regular class" is not a separate, generic layer for this `MultiStrongK`
+
+The test bodies in `MultiStrongK` range over arbitrary `ExtC` bodies, which need not be monotone.
+That shapes what any honesty argument can look like.
+
+- **Monotone branch families are the wrong condition.** A `stageRel 0` comparison of
+  `h z` with `h x` for `ht z ≤ ht x` works only when `x` extends `z` (extensivity alone
+  suffices). For trees of different shape it needs monotone bodies, and the tests do not provide
+  them. So a `Reg` class defined by "monotone `.ask 0` nodes" does not support an honesty
+  induction.
+- **The correct ask rule already exists and needs no monotonicity.** It is the family diagonal
+  `ConeDownTransfer2.multiStrongK_ask_new_diag`: at input `x`, a root ask *is* its branch `h x`,
+  so `.ask h` inherits the *family* strength of the branch families `{h x | ht x ≥ r}`. Floor 0
+  then needs a hull join over `r` (continuity), which is exactly where threshold families fail.
+- **So honesty must be stated for families**, with a family measure `νF` and a join `J` at asks.
+  Family strength is closed under succ, projection, `MTest.join` and *finite* unions. Finite
+  unions follow by pigeonhole on cofinal witnesses at the `BaseK` level; I checked this on paper,
+  not in Lean.
+- With those rules, "`νF` is honest" is not a theorem to be proved separately. It is
+  `MultiStrongKF` together with its closure rules. All the content moves into showing
+  `νF({Y}) ≥ ψ₁(capN 2)`.
+
+### 3. Where the content actually sits
+
+Showing `νF({Y}) ≥ ψ₁(capN 2)` means rerunning the level-one engine with `νF` (asks evaluated by
+the floor-join `J`) in place of `evalM 1`.
+
+- The engine's `SchemeK.ask` step (pick a branch attaining an infimum) does not hold for `J`.
+- So `nodesK` at level one has to be reproved with floor profiles `r ↦ νF{branches above r}`,
+  using `interpolate_gen` to commute `J` with `bill`. This is a family version of the level-one
+  engine: `startK`, `nodesK_stageT`, `boostK`, `towerK` and the `pendingK` comparisons.
+- Alternatively, keep `evalM 1` and add continuity of every `.ask 0` node of `Y`. That needs
+  two-sided level-one heights, as hull terms in `ht x`, of the outputs of the level-two collapse
+  `readScoped (zeroK 1) · (pendingK 2 0 .z)`. That is an exact calibration at the scale of
+  `ψ₁(ε_{Ω₂+1})`, not at the `gain 2` (single-cardinal, `SVO_Ω`) scale of
+  `Gain2SvoCollapse`/`Gain2SvoExact`.
+- Even the simplest canonical level-one tree, `pendingK 1 0 .z`, is the collapse of a level-two
+  tree (`singleHead .z`). So no part of `Y` can be calibrated without handling a level-two collapse.
+
+### 4. Hand-off for a fresh lane
+
+- **Built:** `ConeDownLaneSTower.lean` (A-R1612). It gives `SStart → L 2 < H 5` and
+  `SNodesB/T → SStart`.
+- **Reductions recorded:** level 2 follows from `strM 2 0 Y ≥ ψ₁(capN 2)`, and so from the
+  honesty of `Y = nodeF (pendingK 1 1) .z .z`.
+- **Next lemma, the cheapest real step:** union closure,
+  `MultiStrongKF 2 0 _ p t P₁ → MultiStrongKF 2 0 _ p t P₂ → MultiStrongKF 2 0 _ p t (P₁ ∪ P₂)`.
+  Prove it by pigeonhole at `BaseK`, then lift through `LiftK`, `extBodiesK`, `stage0` and
+  `promoteK`. Then a floor-indexed family succ rule (copy `ConeDownTransfer2.multiStrongK_succ`
+  with floor `q`).
+- **Then the real work:** a family-indexed `nodesK_stageT` at level one, whose index families are
+  graded by `νF` with floor profiles. Its ask case uses `multiStrongK_ask_new_diag` plus a hull
+  join through `interpolate_gen`. That is the step I expect to be hard, and I have not checked
+  that it closes.
+- **Plan in order:**
+  1. the `νF`/`J` definitions and the union/succ/join rules;
+  2. the family `nodesK` at level one;
+  3. `startK` for `νF` (the `Ω₂` diagonal over level-one inputs graded by `νF`);
+  4. `boostK`/`towerK`;
+  5. the `pendingK 2 0 .z` comparison at level one under `νF`;
+  6. orbit reflection to get `νF({Y}) ≥ ψ₁(capN 2)`;
+  7. `ConeDownLaneSTower`'s final step.
+- **Size:** comparable to `ConeDownStepA`/`StepB`/`CrossLevelBridge` together.
+
+Claim released at 23:35 CST.
