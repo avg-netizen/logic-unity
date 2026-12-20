@@ -245,21 +245,28 @@ private theorem mid_M : M bare1Mid=some (compact 0) := by decide
 private theorem seed_inflation :
     inflate (Floor.bare 0) (BOErasedGain.transplanted (Floor.bare 0))=compact 0 := by decide
 
-/-- Exact: bare(n+1) computes the inflation of bare(n) by its own
-transplanted copy, for every n (two literal M moves). -/
-theorem bare_home_iff (n : ℕ) {x y : ℕ} :
-    Computes (Floor.bare (n+1)) x y ↔
-      Computes (inflate (Floor.bare n) (BOErasedGain.transplanted (Floor.bare n))) x y := by
+/-- The two literal M calls, including the intermediate state. -/
+theorem bare_home_moves (n : ℕ) :
+    ∃ Q, Raw.case (Floor.bare (n+1)) = .M ∧ M (Floor.bare (n+1)) = some Q ∧
+      Raw.case Q = .M ∧
+      M Q = some (inflate (Floor.bare n) (BOErasedGain.transplanted (Floor.bare n))) := by
   cases n with
   | zero =>
     rw [seed_inflation]
-    exact (comp_M_iff bare1_case bare1_M).trans (comp_M_iff mid_case mid_M)
+    exact ⟨bare1Mid,bare1_case,bare1_M,mid_case,mid_M⟩
   | succ k =>
     have home := BOErasedGain.home_inflate (Two.bare_under (k+1)).2.1
     rw [(Two.bare_call k).1] at home
     rw [←home]
-    exact (comp_M_iff (bare_pair_tag k) (Two.bare_call k).2).trans
-      (comp_M_iff (seat_pair k).1 (seat_pair k).2)
+    exact ⟨_,bare_pair_tag k,(Two.bare_call k).2,seat_pair k⟩
+
+/-- Each new stage computes the inflation of its predecessor by its own
+transplanted copy. -/
+theorem bare_home_iff (n : ℕ) {x y : ℕ} :
+    Computes (Floor.bare (n+1)) x y ↔
+      Computes (inflate (Floor.bare n) (BOErasedGain.transplanted (Floor.bare n))) x y := by
+  obtain ⟨_,c,f,d,g⟩ := bare_home_moves n
+  exact (comp_M_iff c f).trans (comp_M_iff d g)
 
 /-! ## The stage-wise law ρ_n ≤ z_n -/
 
@@ -411,6 +418,7 @@ theorem no_bounded_gainTwo_iterate (c : ℕ) {m b z : ℕ} (hm : 2≤m) (big : c
     (bo_iterates_gainTwo hm bo small))
 
 #print axioms compact_dom
+#print axioms bare_home_moves
 #print axioms bare_home_iff
 #print axioms bare_le_compact
 #print axioms interleave
