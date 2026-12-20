@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.JointPinsRankSamples
+import LogicUnity.CrossRepo.JointPinsRankLabels
 
 /-!
 # Coding arbitrary finite relations
@@ -49,28 +49,8 @@ theorem tuple_code (h : Strong a.val) (d : Space o) [Finite I] :
   let l := fun i : I => h.slot (Fintype.equivFin I i).val
   have k : Function.Injective l := fun _ _ t =>
     (Fintype.equivFin I).injective (Fin.ext (h.slot_inj t))
-  let p := max ω d.val.rank
-  have w : p < o := max_lt h.omegaIndex.prop (mem_vonNeumann.mp d.prop)
-  let b : Set.Iio o := ⟨_,ho.succ_lt (ho.succ_lt (ho.succ_lt (ho.succ_lt w)))⟩
-  refine ⟨b,l,fun x z => ?_⟩
-  let A := ZFSet.range fun i => pair (l i).val (x i).val
-  have r : A.rank ≤ succ (succ (succ p)) := by
-    refine rank_le_iff.mpr fun y m => ?_
-    obtain ⟨i,rfl⟩ := mem_range.mp m
-    have l' : (l i).val.rank ≤ p := (rank_lt.mp (h.slot_lt _)).le.trans (le_max_left ..)
-    have r' : (x i).val.rank ≤ p := (rank_lt_of_mem (z i)).le.trans (le_max_right ..)
-    exact (pair_bound l' r').trans_lt (lt_succ _)
-  have m : A.rank < b.val := r.trans_lt (lt_succ _)
-  refine ⟨⟨A,mem_vonNeumann.mpr (m.trans b.prop)⟩,rank_lt.mpr m,fun i => ?_⟩
-  refine read_eq ?_ ?_
-  · unfold Eval
-    change pair (l i).val (x i).val ∈ ZFSet.range (fun i => pair (l i).val (x i).val)
-    exact mem_range.mpr ⟨i,rfl⟩
-  intro y hy
-  change pair (l i).val y.val ∈ ZFSet.range (fun i => pair (l i).val (x i).val) at hy
-  obtain ⟨j,t⟩ := mem_range.mp hy
-  obtain rfl := k (Subtype.ext (pair_inj.mp t).1 : l j = l i)
-  exact Subtype.ext (pair_inj.mp t).2.symm
+  obtain ⟨b,w⟩ := label_code h d l k (fun _ => h.slot_lt _)
+  exact ⟨b,l,w⟩
 
 theorem relation (D : Carrier a.val Ω P) (h : Strong a.val) [Finite I]
     (R : (I → Ω) → Prop) :

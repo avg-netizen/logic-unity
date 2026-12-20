@@ -1,6 +1,6 @@
 # I-1 progress since the 19 December assessment
 
-> **Current results through A-R1829.** [A-R1819](../../../tracks/A-reflection-algebra/notes/A-R1819.md) proves **C = A = W = O = rank(p_BO)**. [A-R1809](../../../tracks/A-reflection-algebra/notes/A-R1809.md) and [A-R1811](../../../tracks/A-reflection-algebra/notes/A-R1811.md) compute rank comparisons and strict steps on all live BO paths. [A-R1824](../../../tracks/A-reflection-algebra/notes/A-R1824.md) and [A-R1825](../../../tracks/A-reflection-algebra/notes/A-R1825.md) identify the two all-orders moving tests and give an exact square-root criterion. [A-R1829](../../../tracks/A-reflection-algebra/notes/A-R1829.md) solves the two-anchor chart problem. The native E and I closure tests, full recovery and application in proof theory at a moving level remain open. Estimates and earlier reports below are dated checkpoints.
+> **Current results through A-R2222.** Full comparison through Γ₀. Native formulas below the first fixed point of Γ. Dot's [A-R2220](../../../tracks/A-reflection-algebra/notes/A-R2220.md) reduces all wall tests through φ(ω+ω,0,0) to the nonweak cases below that endpoint. [Latest assessment](#what-changed-through-a-r2222).
 
 The [assessment](REPORT.md) covers the project through A-R1622. The first continuation below runs through A-R1673 on top of local HEAD `7ab9510`. The [programme definition](../../../I1-PROGRAMME.md) supplies the completion test.
 
@@ -149,3 +149,433 @@ The equality includes the actual raw rank of Qi's named pattern. It also explain
 | Is pointwise minimization available on all dyadic charts? | [A-R1806](../../../tracks/A-reflection-algebra/notes/A-R1806.md) and [A-R1828](../../../tracks/A-reflection-algebra/notes/A-R1828.md) show the competing coordinates in a four-row example with optimal cap 256. [A-R1829](../../../tracks/A-reflection-algebra/notes/A-R1829.md) gives exact selection and an arithmetic criterion for any binary string of the first two anchors. | Existence of the incompatible full charts uses a visibility premise. This argument concerns the shared dyadic presentation. The native parameter and image tests have different quantifiers. |
 
 The previous planning allowances for effective descent and the two global equalities can now be retired. The earlier **17–40 focused days** included those finished lines. An initial review of the remaining stage-one evidence still deserves **3–7 focused days per system**. Allow **2–5** for checking the strength of the comparison criterion and **2–5** for an effective BO presentation and a first proof use. If undertaken in sequence these are **10–24 focused days of research attempts**. They carry no assurance of a positive theorem. One complete moving level remains a months-scale objective under favorable assumptions. There is no reliable finish date for the whole hierarchy.
+
+## What changed through A-R1867
+
+**A pure rank embedding now supplies the actual moving model.** Take a limit λ and a nonidentity elementary self-embedding of (V_λ, ∈). The quantifier over embeddings is a hypothesis. The construction uses no additional normal measure, table totality or assumption on the cofinality of λ.
+
+| Result | What Lean checks | Limit of the result |
+|---|---|---|
+| Application and compilation | [A-R1835](../../../tracks/A-reflection-algebra/notes/A-R1835.md) through [A-R1839](../../../tracks/A-reflection-algebra/notes/A-R1839.md) give the application algebra, a decreasing order for products, total Laver F, a derived normal measure and rank existence for all valid Qi patterns. [A-R1841](../../../tracks/A-reflection-algebra/notes/A-R1841.md) and [A-R1842](../../../tracks/A-reflection-algebra/notes/A-R1842.md) add actual composition, the Laver laws and a test for equality of programs as maps on all objects. | Equality is tested for programs over a chosen generator. |
+| The two native systems | [A-R1853](../../../tracks/A-reflection-algebra/notes/A-R1853.md) through [A-R1855](../../../tracks/A-reflection-algebra/notes/A-R1855.md) derive the image presentation on bounded rank cuts. [A-R1857](../../../tracks/A-reflection-algebra/notes/A-R1857.md) and [A-R1858](../../../tracks/A-reflection-algebra/notes/A-R1858.md) give a general transfer theorem for E and one signed pullback simultaneously preserving both languages on any bounded countable set. | An arbitrary countable set can be unbounded. |
+| Critical charts and answers | [A-R1859](../../../tracks/A-reflection-algebra/notes/A-R1859.md) and [A-R1860](../../../tracks/A-reflection-algebra/notes/A-R1860.md) use nested cuts and countable exhaustion. [A-R1863](../../../tracks/A-reflection-algebra/notes/A-R1863.md) and [A-R1864](../../../tracks/A-reflection-algebra/notes/A-R1864.md) prove that the critical sequence must be cofinal. Consequently [A-R1865](../../../tracks/A-reflection-algebra/notes/A-R1865.md) checks **every finite Qi walk** with both native certificates at its actual critical points and answers every legal request at a suitable row, even for parameters outside the chart. | Which observations determine the original generator is a separate reconstruction question. |
+| Iteration | [A-R1833](../../../tracks/A-reflection-algebra/notes/A-R1833.md) supplies both all-orders tests from a nonidentity elementary embedding at V_(λ+1). [A-R1834](../../../tracks/A-reflection-algebra/notes/A-R1834.md) isolates the existential predicate reflection used in this argument. [A-R1849](../../../tracks/A-reflection-algebra/notes/A-R1849.md) through [A-R1851](../../../tracks/A-reflection-algebra/notes/A-R1851.md) give exact support thresholds for several restricted placement problems. | The limit-rank argument does not supply the same all-orders conclusion. The reverse consistency bounds remain open. |
+| Local arithmetic | [A-R1840](../../../tracks/A-reflection-algebra/notes/A-R1840.md), [A-R1852](../../../tracks/A-reflection-algebra/notes/A-R1852.md) and [A-R1856](../../../tracks/A-reflection-algebra/notes/A-R1856.md) give exact signed packet roofs and parallel cofinality tests for finite degrees. | Agreement of the individual donor sets remains to be proved. |
+
+### Which closure questions remain
+
+The notation S, D, C in this paragraph refers to the relevant stage, positive core and signed core of the moving systems. These are separate from the order-two height C.
+
+- **Joint pins.** [A-R1830](../../../tracks/A-reflection-algebra/notes/A-R1830.md) through [A-R1832](../../../tracks/A-reflection-algebra/notes/A-R1832.md) force a width-two motion and constrain its returns. [A-R1847](../../../tracks/A-reflection-algebra/notes/A-R1847.md), [A-R1848](../../../tracks/A-reflection-algebra/notes/A-R1848.md) and [A-R1861](../../../tracks/A-reflection-algebra/notes/A-R1861.md) extend fixed parameters across quiet intervals. [A-R1866](../../../tracks/A-reflection-algebra/notes/A-R1866.md) shows that S_E < C_E would force a particular configuration inside a quiet interval, with a point that reaches all finite successors and a later boundary motion. The argument starts with the gap hypothesis alone.
+- **Image facts.** [A-R1843](../../../tracks/A-reflection-algebra/notes/A-R1843.md) through [A-R1846](../../../tracks/A-reflection-algebra/notes/A-R1846.md) constrain the first lost diagram, and give reachRoot S = min S D. [A-R1862](../../../tracks/A-reflection-algebra/notes/A-R1862.md) reduces D < C to one finite signed diagram that prevents D from being lowered while fixing all earlier named points. [A-R1867](../../../tracks/A-reflection-algebra/notes/A-R1867.md) gives the corresponding cofinal one-point test at a proper positive limit. A failure of this last reduction in the other case needs a later global separator and cofinal losses of one actual fact.
+
+### Current estimate
+
+The earlier allowance for finding a strength **upper** bound for the all-orders comparison has produced a theorem. The next bounded investigations are the two stage equalities, **3–7 focused days each**, the information needed for reconstruction, **2–5**, and an effective BO notation with a first proof use, **2–5**. As of this checkpoint the combined allowance is **10–24 focused days** in sequence. These numbers are estimates for research attempts. Neither the unresolved equalities nor the converse strength statements have a dependable completion date. A complete moving level would also need global comparison, appropriate coverings, a proof-theoretic application at that level and the missing strength directions. It remains a months-scale goal in a favorable case. The full hierarchy has no defensible calendar estimate.
+
+The [declaration audit](FullCheck.lean) through this checkpoint verified 1,185 selected modules and 28,144 definitions and theorems, including 18,083 theorems, with only the standard Lean axioms. The count covers the stated continuation and its integrated submissions. It is not a measure of how close the programme is to completion.
+
+
+## What changed through A-R1903
+
+**Two separate boundaries are now exact.** Dot has identified the first strict native restart. The BO cone now supplies a computable well-order of the full pure order-two core type. For moving embeddings there is a sharp distinction between observations on the generator's own chart and answers that retain the actual labels. The stage equalities on the E and I sides remain open.
+
+### Dot's milestone and its extension
+
+The earlier milestone at [A-R1617](../../../tracks/A-reflection-algebra/notes/A-R1617.md) was four-way agreement at τ = φ(ω,0,0). In particular μ is τ^ω and the repaired terminal wall is τ^ω + τ·(τ·ω+1) + 1. The stronger [A-R1897](../../../tracks/A-reflection-algebra/notes/A-R1897.md) identifies the **first strict native restart with φ(ω,1,0)** in every pure order-two presentation. Both κ and μ agree there, as does ν at every admitted argument. The terminal wall is the repaired Wilken value and is the native five-point top. The proof upgrades the finite advances of [A-R1869](../../../tracks/A-reflection-algebra/notes/A-R1869.md), [A-R1872](../../../tracks/A-reflection-algebra/notes/A-R1872.md), [A-R1876](../../../tracks/A-reflection-algebra/notes/A-R1876.md), [A-R1882](../../../tracks/A-reflection-algebra/notes/A-R1882.md), [A-R1889](../../../tracks/A-reflection-algebra/notes/A-R1889.md) and [A-R1896](../../../tracks/A-reflection-algebra/notes/A-R1896.md) to arbitrary exponents. Every earlier exact cycle lies on the ordinary branch, where κ, μ and the whole admitted ν match. The pointwise bridge still has to address intervening noncycle epsilons and later restarts.
+
+[A-R1868](../../../tracks/A-reflection-algebra/notes/A-R1868.md), [A-R1871](../../../tracks/A-reflection-algebra/notes/A-R1871.md), [A-R1880](../../../tracks/A-reflection-algebra/notes/A-R1880.md), [A-R1881](../../../tracks/A-reflection-algebra/notes/A-R1881.md), [A-R1887](../../../tracks/A-reflection-algebra/notes/A-R1887.md), [A-R1888](../../../tracks/A-reflection-algebra/notes/A-R1888.md), [A-R1895](../../../tracks/A-reflection-algebra/notes/A-R1895.md), [A-R1899](../../../tracks/A-reflection-algebra/notes/A-R1899.md) and [A-R1903](../../../tracks/A-reflection-algebra/notes/A-R1903.md) compare other landmarks or entire families. In particular, both μ values are ω at every next epsilon below W, and there the remaining ν test is exactly κ agreement. The repaired wall formula is uniform at φ(γ,0) for 0 < γ < Γ₀. Some native conclusions are inequalities only.
+
+### What finite observations recover
+
+- [A-R1870](../../../tracks/A-reflection-algebra/notes/A-R1870.md) and [A-R1890](../../../tracks/A-reflection-algebra/notes/A-R1890.md) give a strong failure of uniqueness on any bounded cut of a pure rank embedding. Even with the normalized signed chart, all unary tests up to the cut and the literal critical points and restricted maps of finitely many programs, continuum many distinct ordinal actions remain possible.
+- [A-R1874](../../../tracks/A-reflection-algebra/notes/A-R1874.md), [A-R1875](../../../tracks/A-reflection-algebra/notes/A-R1875.md) and [A-R1883](../../../tracks/A-reflection-algebra/notes/A-R1883.md) recover actual restrictions from labelled membership information, down to unary answers with arbitrary ground subsets. [A-R1884](../../../tracks/A-reflection-algebra/notes/A-R1884.md) and [A-R1885](../../../tracks/A-reflection-algebra/notes/A-R1885.md) give unique global realization and an intrinsic recognition test for complete compatible rows at cofinal critical cuts. The tests use arbitrarily many parameters and literal target labels. The passage to a recursive finite language remains a substantive question.
+- [A-R1877](../../../tracks/A-reflection-algebra/notes/A-R1877.md) realizes every increasing reindexing of one critical sequence by a genuine elementary self-map of the full rank and respects composition. [A-R1891](../../../tracks/A-reflection-algebra/notes/A-R1891.md) gives the exact condition under which application stays inside this family. [A-R1892](../../../tracks/A-reflection-algebra/notes/A-R1892.md) recovers a lifted root uniquely from the square's partial critical-sequence graph and proves that no nonempty part of this family is closed under application. This rules out one source of the all-orders closure sought in [A-R1825](../../../tracks/A-reflection-algebra/notes/A-R1825.md).
+
+### What remains for the moving core
+
+For E, [A-R1873](../../../tracks/A-reflection-algebra/notes/A-R1873.md) and [A-R1898](../../../tracks/A-reflection-algebra/notes/A-R1898.md) localize a hypothetical stage gap to a moving pin inside a closed reach interval. [A-R1886](../../../tracks/A-reflection-algebra/notes/A-R1886.md) and [A-R1893](../../../tracks/A-reflection-algebra/notes/A-R1893.md) restore finite layers. [A-R1901](../../../tracks/A-reflection-algebra/notes/A-R1901.md) eliminates every recurrent predecessor of a first failing parameter. The nonrecurrent case and limit failures still require control.
+
+For I, [A-R1878](../../../tracks/A-reflection-algebra/notes/A-R1878.md) and [A-R1879](../../../tracks/A-reflection-algebra/notes/A-R1879.md) establish the forest case and a finite test for that shape. [A-R1894](../../../tracks/A-reflection-algebra/notes/A-R1894.md) reduces the signed question to generated diagrams. [A-R1902](../../../tracks/A-reflection-algebra/notes/A-R1902.md) gives an exact reduction for targets with a common finite width bound and fixed terminal tests. Constructing the required placements in general remains open.
+
+### Effective heights and remaining work
+
+[A-R1900](../../../tracks/A-reflection-algebra/notes/A-R1900.md) now gives a decidable set of natural numbers, a computable comparator and one canonical number per ordinal below C = A = W = O = rank(p_BO). This discharges the notation part of the previous near-term estimate. A first use in the existing ranked β-calculus is the next test. The comparison with the two moving cores is still separate.
+
+The [audit](FullCheck.lean) at this checkpoint passed 1,353 selected modules and 31,769 declarations, including 20,032 theorems, using only the standard Lean axioms.
+
+## What changed through A-R1928
+
+### A complete notation for the BO cone and a first proof use
+
+[A-R1904](../../../tracks/A-reflection-algebra/notes/A-R1904.md) transports arbitrary ranked rule systems. [A-R1905](../../../tracks/A-reflection-algebra/notes/A-R1905.md) proves binary Veblen closure at the relevant relative stages. [A-R1906](../../../tracks/A-reflection-algebra/notes/A-R1906.md) applies the existing cut-elimination theorem to Carlson’s infinitary calculus on the BO order. The exact Veblen height exists in the notation. A larger height can be returned by a simple calculation.
+
+[A-R1911](../../../tracks/A-reflection-algebra/notes/A-R1911.md), [A-R1913](../../../tracks/A-reflection-algebra/notes/A-R1913.md) and [A-R1922](../../../tracks/A-reflection-algebra/notes/A-R1922.md) verify the calculation and the underlying tape machine by primitive recursion. [A-R1923](../../../tracks/A-reflection-algebra/notes/A-R1923.md) removes the domain restriction. There is a **primitive recursive strict well-order on all natural numbers of type C = A = W = O**, with a primitive recursive translation in both directions to the canonical BO addresses. This uses the literal Qi transition rules. The nth accepted address lies between n and n²+n+1.
+
+[A-R1924](../../../tracks/A-reflection-algebra/notes/A-R1924.md) gives a total primitive recursive height operation on two natural numbers. If Γ has a pseudoderivation at the first height using cuts bounded by the second, Γ has a cut-free derivation at the computed height. The operation returns a bound. No procedure for printing an infinitary proof tree is claimed. [A-R1912](../../../tracks/A-reflection-algebra/notes/A-R1912.md) proves a converse for every proposed height relation. The absence of an empty pseudoderivation at w is equivalent to accessibility of w. The reverse implication uses soundness, and the forward one uses the actual waiting rule. This is a result in the ambient logic of Lean. An analysis of the base theory needed for the equivalence is a separate task.
+
+### New comparisons
+
+[A-R1908](../../../tracks/A-reflection-algebra/notes/A-R1908.md)–[A-R1910](../../../tracks/A-reflection-algebra/notes/A-R1910.md) describe finite degrees in ordinary gaps and two further bands. [A-R1918](../../../tracks/A-reflection-algebra/notes/A-R1918.md) supplies relative lower bounds at every finite tower level. [A-R1919](../../../tracks/A-reflection-algebra/notes/A-R1919.md) identifies the exact wall at BHO, with ν through BHO·ω and at the endpoint. At every positive finite successor-epsilon step above BHO the two presentations have full κ, μ and ν agreement with a single interval for the native wall. [A-R1920](../../../tracks/A-reflection-algebra/notes/A-R1920.md) gives an exact test for a μ gap below BHO by dividing the two walls by the epsilon base.
+
+At the first strict restart p = φ(ω,1,0), Dot’s [A-R1921](../../../tracks/A-reflection-algebra/notes/A-R1921.md) proves that the five-point pattern at its actual wall supplies the next family of rank bounds. For every positive finite degree n, the first carrier after p agrees on all four quantities. [A-R1928](../../../tracks/A-reflection-algebra/notes/A-R1928.md) locates the first weak cycle after p at G(p+1), G(i) = φ(ω,0,i), and gives full agreement there as well.
+
+### Moving stages and algebra
+
+* For E, [A-R1907](../../../tracks/A-reflection-algebra/notes/A-R1907.md) gives a tower of subregions with a common reach maximum. [A-R1914](../../../tracks/A-reflection-algebra/notes/A-R1914.md) proves that a fixed absolute level protects its successor. [A-R1925](../../../tracks/A-reflection-algebra/notes/A-R1925.md) isolates what a terminal motion can still do when earlier pins are constrained.
+* For I, [A-R1915](../../../tracks/A-reflection-algebra/notes/A-R1915.md)–[A-R1917](../../../tracks/A-reflection-algebra/notes/A-R1917.md) extend the forest solution to independent widths, extract necessary configurations on at most seven points, and tie a later mark to finite stabilization of the positive iteration. A small configuration need not itself witness failure. [A-R1926](../../../tracks/A-reflection-algebra/notes/A-R1926.md) constructs signed copies for generated diagrams with upper gaps at most two, no overlap and no completion.
+* For expanded algebras, [A-R1927](../../../tracks/A-reflection-algebra/notes/A-R1927.md) tests every support and family of added predicates through an infinite size c. The exact condition is FTotal together with c below the second gap cardinal. One coding relation already detects failure of this demand.
+
+### Remaining work and estimate
+
+The first proof use and the uniform BO notation have been delivered. The next bounded investigations are a decision attempt for E and for I, **3–7 focused research days each**, and a test of which smaller supply of labelled answers still determines the action, **2–5 days**. That gives **8–19 focused days** for those attempts, without assuming they succeed. The two stage equalities are independent research risks. Even a positive decision would leave cofinality of actual ranks to prove. Full realization, reconstruction and comparison at one unrestricted moving level still look like months in a favorable case. The higher nonmoving and inner-model levels, the common algebra and a two-sided proof-theoretic calibration remain open-ended. There is no reliable completion date for the whole hierarchy.
+
+The [audit](FullCheck.lean) at this checkpoint passed 1,446 modules and 33,318 declarations, including 21,067 theorems, with only the standard Lean axioms.
+
+
+## What changed through A-R1953
+
+**The whole pure Qi fragment has an exact calibration.** With n entries after the two base rows, the largest rank is the nth iterate of x ↦ ωˣ from 0. A root followed by links to the immediately preceding slot attains the maximum. Every ordinal below ε₀ occurs on a literal descendant of some such chain, and no valid pure tape reaches ε₀. The proof in [A-R1952](../../../tracks/A-reflection-algebra/notes/A-R1952.md) and [A-R1953](../../../tracks/A-reflection-algebra/notes/A-R1953.md) includes crossed links. It gives a length bound and a spectrum. It leaves comparison of two arbitrary pure words as a separate problem.
+
+### Beyond BO and the proof application
+
+Write C for the proved BO height. [A-R1931](../../../tracks/A-reflection-algebra/notes/A-R1931.md) and [A-R1939](../../../tracks/A-reflection-algebra/notes/A-R1939.md) construct a nested sequence of actual tapes with supremum **C·ε₀**. This is an unconditional lower bound on the supremum of the valid ranks. Under a normal measure it also bounds the first positive I stage from below. The single-root equality A = C = W = O used earlier remains valid.
+
+[A-R1940](../../../tracks/A-reflection-algebra/notes/A-R1940.md) and [A-R1941](../../../tracks/A-reflection-algebra/notes/A-R1941.md) give primitive recursive well-orders on all natural numbers of exact types C+ε₀ and C·ε₀. The former represents precisely the input heights α for which ω^α fits in the latter. From the input number alone a primitive recursive function computes a sufficient output height for a single cut reduction, including the cut-free conclusion for the last level. If k = i²+i+1 the output number is at most k²+k. This estimate concerns the code size. Computing entire proof trees and proving a two-sided strength result remain open.
+
+### Comparison of the native and tracking calculations
+
+Dot’s [A-R1929](../../../tracks/A-reflection-algebra/notes/A-R1929.md) and [A-R1930](../../../tracks/A-reflection-algebra/notes/A-R1930.md) pass the second strict restart. [A-R1942](../../../tracks/A-reflection-algebra/notes/A-R1942.md) gives the entire finite sequence a = φ(ω,1,n), including consecutiveness and agreement on κ, μ, all ν values in the common domain and the actual wall. The wall is μ+a·(a·ω+2) with μ = a^ω·ω. At the first limit, a = φ(ω,1,ω), [A-R1943](../../../tracks/A-reflection-algebra/notes/A-R1943.md) proves that both sides add **one extra unit**. This covers a genuine limit in the comparison. The global correspondence remains open.
+
+### The moving stages and algebra
+
+| Question | New checked conclusion | What remains |
+|---|---|---|
+| Does the E iteration stop at stage one? | [A-R1932](../../../tracks/A-reflection-algebra/notes/A-R1932.md), [A-R1944](../../../tracks/A-reflection-algebra/notes/A-R1944.md) and [A-R1948](../../../tracks/A-reflection-algebra/notes/A-R1948.md) handle the first limiting exception and every finite bound on such motions. | A gap requires a limiting start with incoming motion inputs beyond every finite successor within common reach. |
+| Does the I iteration stop at stage one? | [A-R1933](../../../tracks/A-reflection-algebra/notes/A-R1933.md) and [A-R1945](../../../tracks/A-reflection-algebra/notes/A-R1945.md) extend signed copies past all first finite-chain bounds under failure of Contact. [A-R1949](../../../tracks/A-reflection-algebra/notes/A-R1949.md) recovers the whole signed diagram on isomorphic reached intervals from the unary label “has no incoming pin”. | Supply the required intervals with matching labels, or realize a discrepancy obstructing all copies. |
+| How much support does a faithful action need? | [A-R1934](../../../tracks/A-reflection-algebra/notes/A-R1934.md) and [A-R1935](../../../tracks/A-reflection-algebra/notes/A-R1935.md) identify the native threshold δ with the cofinality below seed 1. On all supports through an infinite size c the exact criterion is FTotal and c < δ. [A-R1950](../../../tracks/A-reflection-algebra/notes/A-R1950.md) reduces full placed copies to order and shift equations. | The demand with extra predicates has the separate threshold in [A-R1927](../../../tracks/A-reflection-algebra/notes/A-R1927.md). A local inverse may depend on the support. |
+| Can the original measured order carry the action? | [A-R1946](../../../tracks/A-reflection-algebra/notes/A-R1946.md) answers yes. On a single measure-large set, any increasing countable sequence can be prescribed as a faithful free signed critical orbit exactly under FTotal. | The normal measure is assumed. Elementarity is for the order and completion language. Recovering a set-theoretic embedding is stronger. |
+| What would suffice for the all-orders test? | [A-R1936](../../../tracks/A-reflection-algebra/notes/A-R1936.md)–[A-R1938](../../../tracks/A-reflection-algebra/notes/A-R1938.md) and [A-R1947](../../../tracks/A-reflection-algebra/notes/A-R1947.md) identify a least-assignment criterion. [A-R1951](../../../tracks/A-reflection-algebra/notes/A-R1951.md) proves that under a pure rank witness a failure of reflection requires every refutation at that bound to exceed the type of the levels. | Rule out such failures. The short-refutation condition is sufficient and remains unproved. |
+
+### Estimate
+
+The finite-layer and unary-label reductions make the next tests more specific. They give no finite bound on the possible counterexamples. I would allocate **3–7 focused research days per stage** for attempts on the two remaining configurations, then **2–5 days** to test how far labelled recovery compresses. These are effort budgets for the investigations, with no promise of a decision. More than one can run at once. Even a positive stage result leaves cofinality of the actual ranks. A complete treatment of one unrestricted moving level still looks like months in a favorable case. Extending up the hierarchy, relating the patterns to inner models, unifying the algebra and matching both strength directions remain multi-year research questions with no defensible completion date.
+
+The [combined check](FullCheck.lean) passed 1,631 modules and 36,557 declarations, including 22,485 theorems, allowing only propositional extensionality, classical choice and quotient soundness. The count covers the integrated review set.
+
+## What changed through A-R1968
+
+**The lower bound for the supremum of valid Qi ranks has moved from C·ε₀ to C^ε₀**, where C is the proved BO rank. The improvement uses actual finite tapes. [A-R1954](../../../tracks/A-reflection-algebra/notes/A-R1954.md) and [A-R1955](../../../tracks/A-reflection-algebra/notes/A-R1955.md) first place marker forests over arbitrary solid blocks. [A-R1965](../../../tracks/A-reflection-algebra/notes/A-R1965.md) then gives a general product on linked blocks by sharing the first owner. [A-R1966](../../../tracks/A-reflection-algebra/notes/A-R1966.md) exhibits a rank of C² with five extra rows and a nested family of ranks C^pₙ where pₙ runs up the finite ω towers. Under a normal measure the new bound still lies below or at the first positive I stage.
+
+[A-R1967](../../../tracks/A-reflection-algebra/notes/A-R1967.md) gives a primitive recursive comparison on all natural numbers of type C^ε₀. The orders of types C+ε₀, C·ε₀ and C^ε₀ now support **two successive cut reductions** with the original index bound. For input i, put k = i²+i+1. The output index is at most k²+k. The bound computes proof heights. Effectively building whole derivation trees and finding the precise strength of the unbounded calculus remain open.
+
+### Comparison and the main obstructions
+
+Dot's [A-R1956](../../../tracks/A-reflection-algebra/notes/A-R1956.md) settles the exact second coefficient φ(ω,2,0), [A-R1957](../../../tracks/A-reflection-algebra/notes/A-R1957.md) covers the first transfinite strict band and [A-R1968](../../../tracks/A-reflection-algebra/notes/A-R1968.md) identifies every weak carrier up to that coefficient. At these carriers κ, μ and the admitted ν enumeration agree. Any first wall discrepancy in this range must occur elsewhere. Residuals above the proved initial segment and the nonweak sites still matter.
+
+| Question | Checked progress | Needed for a decision |
+|---|---|---|
+| E stage one | [A-R1958](../../../tracks/A-reflection-algebra/notes/A-R1958.md) permits a restart even at the first unbounded common start. [A-R1959](../../../tracks/A-reflection-algebra/notes/A-R1959.md) forces a later interior limit of successful tests below a minimal mixed target. | Carry the tests through this limit or produce a genuine obstruction. |
+| I stage one | [A-R1960](../../../tracks/A-reflection-algebra/notes/A-R1960.md) finds finite trace tests for pins and realizes prescribed finite families together earlier. | Obtain the required signed copy with compatible earlier points. |
+| Native actions | [A-R1961](../../../tracks/A-reflection-algebra/notes/A-R1961.md) and [A-R1962](../../../tracks/A-reflection-algebra/notes/A-R1962.md) let a fixed copy supply actual critical points and reduce uniform existence to an order problem. | Satisfy the omission conditions simultaneously in a single algebra. |
+| All well-orders | [A-R1963](../../../tracks/A-reflection-algebra/notes/A-R1963.md) and [A-R1964](../../../tracks/A-reflection-algebra/notes/A-R1964.md) reduce the I3 route to separating the least solutions at a stage which may depend on the problem. | Exclude one comparison problem obstructing every stage and bound. |
+
+### Effort and confidence
+
+The new rank construction supplies a stronger lower bound and a proof application. It still gives no upper bound for the full set of ranks or cofinality in a moving core. Neither moving stage equality follows from it. Budget **3–7 focused days each** to test the next E and I obstructions and **2–5** for the compressed recovery problem, about **8–19 focused days** of investigation, some in parallel. These are allocations for attempts. A successful solution of one unrestricted moving level still looks like months under favorable assumptions. The hierarchy, inner-model connection, common algebra and two-sided strength calibration remain multi-year open research. The evidence does not support a completion date.
+
+The [combined audit](FullCheck.lean) passed 1,750 modules with 38,721 declarations including 23,450 theorems. It permits only propositional extensionality, classical choice and quotient soundness. Counts refer to this integrated review set.
+
+## What changed through A-R1990
+
+20 December, building on `177e580`.
+
+### A new ordinal and a proof application
+
+Let C be the exact BO rank. Four constructions yield progressively larger **attained** raw ranks. The extra rows below are counted from the same eight-row gainLimit pattern.
+
+| Target | Extra rows | Why it works |
+|---|---:|---|
+| C^C | 5 | [A-R1969](../../../tracks/A-reflection-algebra/notes/A-R1969.md) moves the low link of a second BO block. |
+| ε_(C+1) | 2 | [A-R1970](../../../tracks/A-reflection-algebra/notes/A-R1970.md) closes the self-power orbit. |
+| φ_C(1) | 9 | [A-R1973](../../../tracks/A-reflection-algebra/notes/A-R1973.md), [A-R1974](../../../tracks/A-reflection-algebra/notes/A-R1974.md) and [A-R1980](../../../tracks/A-reflection-algebra/notes/A-R1980.md) put a linked tape in the Veblen level. |
+| Γ_(C+1) | 6 | [A-R1981](../../../tracks/A-reflection-algebra/notes/A-R1981.md) reads the current rank as the next level. [A-R1982](../../../tracks/A-reflection-algebra/notes/A-R1982.md) proves Γ_C=C and identifies the first later fixed point. |
+
+[A-R1983](../../../tracks/A-reflection-algebra/notes/A-R1983.md) gives a primitive recursive comparison on all natural numbers of exact order type Γ_(C+1). One code names the proof height and one names the cut rank. For m the larger code and k=m²+m+2, a primitive recursive output bounded by k²+k suffices for cut-free derivability in the ranked infinitary system. The same bound works for every finite list of transfinite bands with exponents bounded by the second name. This is a height computation with an existence proof for the resulting derivation.
+
+The order gives a larger proof-theoretic application of Candidate A. The supremum of **all** raw ranks still has no matching upper bound here. Well-foundedness of all valid patterns, cofinality in a moving core and the stronger large-cardinal calibration remain separate problems.
+
+### Comparison and moving levels
+
+* **Dot's comparison.** [A-R1971](../../../tracks/A-reflection-algebra/notes/A-R1971.md) and [A-R1972](../../../tracks/A-reflection-algebra/notes/A-R1972.md) pass from arbitrary finite restarts to the first limit T=φ(ω,ω,0). [A-R1984](../../../tracks/A-reflection-algebra/notes/A-R1984.md) proves that every weak site below T has equal κ, μ and full admitted ν, and any wall difference there would imply a smaller difference. [A-R1985](../../../tracks/A-reflection-algebra/notes/A-R1985.md) gives exact wall agreement at T itself. With λ=T·ω+ω and q=ω^λ the terminal value of ν is q, μ=q and the wall is q+T·λ+1. Nonweak sites still require a comparison.
+* **E stage one.** [A-R1975](../../../tracks/A-reflection-algebra/notes/A-R1975.md) restores an initial segment under the weaker response conditions. [A-R1986](../../../tracks/A-reflection-algebra/notes/A-R1986.md) forces an interior moving region with two alternatives at its upper end. The next task is to control repeated transitions in the same target or reduce the target strictly.
+* **I stage one.** [A-R1976](../../../tracks/A-reflection-algebra/notes/A-R1976.md) transports finite signed data on intervals with matching traces. [A-R1987](../../../tracks/A-reflection-algebra/notes/A-R1987.md) forces another admissible room whenever a proposed terminal reset fails. Compatibility across all rows of the same finite test remains open.
+* **Agreement with native shifts.** [A-R1977](../../../tracks/A-reflection-algebra/notes/A-R1977.md) and [A-R1990](../../../tracks/A-reflection-algebra/notes/A-R1990.md) establish sharp conditions for individual initial shifts and give interpolation across gaps. Separate realizations do not yet give the required agreement on one carrier.
+* **Strength and functoriality.** [A-R1978](../../../tracks/A-reflection-algebra/notes/A-R1978.md), [A-R1979](../../../tracks/A-reflection-algebra/notes/A-R1979.md) and [A-R1988](../../../tracks/A-reflection-algebra/notes/A-R1988.md) localize one possible obstruction along the pure I3 route and give a single uncountable test for preservation of sampled well-orders. [A-R1989](../../../tracks/A-reflection-algebra/notes/A-R1989.md) gives two exact binary-tree tests for the table target. Their equivalence is unconditional. Existence of a model satisfying a test is still needed.
+
+### Remaining work
+
+Allow roughly **3–7 focused days per moving equality** to test the new obstruction arguments, **2–5 days** to test simultaneous shift agreement and **3–7 days** to pursue the binary-tree criterion. These are budgets for attempts, with overlap between the algebra and comparison work. No theorem here bounds the number of attempts. One unrestricted moving level still looks like months on a favorable path. The hierarchy of regimes, global coverings, inner-model comparison, unification and two-sided calibration remain multi-year research without a credible completion date.
+
+The [combined review](FullCheck.lean) passed 1,952 modules and 42,760 declarations including 24,992 theorems. Its permitted axioms are propositional extensionality, classical choice and quotient soundness.
+
+
+## What changed through A-R2028
+
+20 December. The notation construction is the largest change since [A-R1990](../../../tracks/A-reflection-algebra/notes/A-R1990.md). The two moving equalities and the unconditioned comparison theorem are still open.
+
+### Exact ranks and applications
+
+Write C for the rank of the compact eight-row BO pattern. Let S be the ordinary Veblen section at position ω with coefficient 1, so S(0) is the small Veblen ordinal. Let L enumerate the positive x fixed by every ordinary Veblen diagonal at a position below x. L(0) is the large Veblen ordinal.
+
+| Extra rows on the BO pattern | Exact rank | Verification |
+|---:|---|---|
+| 6 | Γ_(C+1) | [A-R1982](../../../tracks/A-reflection-algebra/notes/A-R1982.md) |
+| 7 | S(C+1) | [A-R1999](../../../tracks/A-reflection-algebra/notes/A-R1999.md) and [A-R2008](../../../tracks/A-reflection-algebra/notes/A-R2008.md) |
+| 8 | L(C+1) | [A-R2000](../../../tracks/A-reflection-algebra/notes/A-R2000.md) and [A-R2008](../../../tracks/A-reflection-algebra/notes/A-R2008.md) |
+
+The inequalities are strict. The independent calculation in [A-R2008](../../../tracks/A-reflection-algebra/notes/A-R2008.md) proves S(C)=C and L(C)=C and gives closure for **every** position and coefficient below C. The large Veblen ordinal L(0) is strictly below C.
+
+* [A-R1991](../../../tracks/A-reflection-algebra/notes/A-R1991.md) and [A-R1992](../../../tracks/A-reflection-algebra/notes/A-R1992.md) compile a finite list of coefficients. [A-R2001](../../../tracks/A-reflection-algebra/notes/A-R2001.md) allows a linked pattern for the ordinal position and a second one for the coefficient. [A-R2015](../../../tracks/A-reflection-algebra/notes/A-R2015.md) evaluates an entire list of these pairs at C+a, assuming linked input patterns of the specified ranks. A zero leading position uses the stated epsilon convention.
+* [A-R1993](../../../tracks/A-reflection-algebra/notes/A-R1993.md) constructs a primitive recursive comparison on all natural numbers for every nonzero limit rank of a valid, stable tape without reachable deletion. [A-R2022](../../../tracks/A-reflection-algebra/notes/A-R2022.md) allows deletion and gives a uniform comparison on a primitive recursive subset for every valid stable ranked input. [A-R2023](../../../tracks/A-reflection-algebra/notes/A-R2023.md) works on all ℕ for any infinite such rank. A nonzero limit uses cutoff zero. An infinite successor uses a sufficiently large numerical cutoff established by existence. None of these statements supplies a rank recognizer.
+* [A-R2002](../../../tracks/A-reflection-algebra/notes/A-R2002.md) gives an explicit primitive recursive order of type L(C+1). For codes i and j the output is bounded by k²+k, where k=m²+m+2 and m=max(i,j). It names a height sufficient for cut elimination uniformly for all cut bounds below the value named by that output. There is an exact description by finite expressions with bounded positions and nested coefficients. The algorithm computes a height name. It does not construct an infinite derivation tree.
+
+### Moving patterns and the native comparison
+
+* **Dot's result.** [A-R1998](../../../tracks/A-reflection-algebra/notes/A-R1998.md) and [A-R2003](../../../tracks/A-reflection-algebra/notes/A-R2003.md) find the exact native μ and wall at the least eligible host above any floor for every mixed coefficient from ω up to the first proper three-chain host. [A-R2012](../../../tracks/A-reflection-algebra/notes/A-R2012.md) reduces extra mixed hosts to extra weak hosts. [A-R2016](../../../tracks/A-reflection-algebra/notes/A-R2016.md) proves that D=φ(ω+1,0,0) is the first native epsilon point with μ(a)≥a^(ω+1), with exact weak order through D. [A-R2024](../../../tracks/A-reflection-algebra/notes/A-R2024.md) proves κ, μ and full admitted ν agreement at every weak carrier below D. Wall agreement there follows if all earlier walls agree.
+* **E and I.** [A-R1994](../../../tracks/A-reflection-algebra/notes/A-R1994.md) and [A-R2004](../../../tracks/A-reflection-algebra/notes/A-R2004.md) reduce a putative E gap to the least mixed maximum across all bounds and a finite separator for moves. [A-R1996](../../../tracks/A-reflection-algebra/notes/A-R1996.md) and [A-R2005](../../../tracks/A-reflection-algebra/notes/A-R2005.md) localize I descent failures to a further tested room or an accumulation of activity. [A-R2009](../../../tracks/A-reflection-algebra/notes/A-R2009.md), [A-R2017](../../../tracks/A-reflection-algebra/notes/A-R2017.md) and [A-R2026](../../../tracks/A-reflection-algebra/notes/A-R2026.md) give an exact successor alternative and a finite interval test under the open-predecessor hypotheses. [A-R2010](../../../tracks/A-reflection-algebra/notes/A-R2010.md), [A-R2013](../../../tracks/A-reflection-algebra/notes/A-R2013.md) and [A-R2018](../../../tracks/A-reflection-algebra/notes/A-R2018.md) localize terminal failures past the jump. [A-R2020](../../../tracks/A-reflection-algebra/notes/A-R2020.md) reduces escaping answers to one-point requests. [A-R2027](../../../tracks/A-reflection-algebra/notes/A-R2027.md) excludes successor first escapes at stride at least three.
+* **Carriers.** [A-R1995](../../../tracks/A-reflection-algebra/notes/A-R1995.md) handles each single omission n on arbitrary prescribed families, with possibly different native carriers. [A-R2006](../../../tracks/A-reflection-algebra/notes/A-R2006.md) handles all omissions at once for families of one-slot parameters on signed elementary carriers. [A-R2025](../../../tracks/A-reflection-algebra/notes/A-R2025.md) extends this to arbitrary two-slot terms on the same carrier for all omissions, under the same exact conditions of Critical and the sharp cofinality bound. General finite support and native closure remain open.
+* **All-orders test.** [A-R1997](../../../tracks/A-reflection-algebra/notes/A-R1997.md) and [A-R2007](../../../tracks/A-reflection-algebra/notes/A-R2007.md) force cofinal dependency paths at arbitrarily high label thresholds if the comparison fails. [A-R2011](../../../tracks/A-reflection-algebra/notes/A-R2011.md) retains only exact ties. [A-R2014](../../../tracks/A-reflection-algebra/notes/A-R2014.md) and [A-R2019](../../../tracks/A-reflection-algebra/notes/A-R2019.md) develop the arithmetic of bounded generators. [A-R2021](../../../tracks/A-reflection-algebra/notes/A-R2021.md) forces high labels and exact ties together, for every sufficiently large rounding cutoff fixed in advance. [A-R2028](../../../tracks/A-reflection-algebra/notes/A-R2028.md) links continuity to the move label at a rounded point. Excluding those paths from the pure rank hypothesis remains open.
+
+### Remaining work and estimates
+
+For planning, allow **3–7 focused days for each moving equality**, **2–5 days** to test three-slot terms and native closure, and **3–7 days** to test the high-label and binary-tree criteria against the embedding hypotheses. These are overlapping research attempts. They are not forecasts of proof dates. The stronger notation theorem does not bound all valid raw ranks from above, settle either moving equality or give two-sided strength. A first complete moving level still looks like a months-scale target on favorable assumptions. For the whole programme across the hierarchy, allow multiple years of research with no reliable completion date.
+
+The [combined Lean check](FullCheck.lean) passed 2,248 modules, 49,706 declarations and 27,083 theorems at this checkpoint, allowing only propositional extensionality, classical choice and quotient soundness. The check covers the registered modules. The counts include earlier work.
+
+
+## What changed through A-R2086
+
+20 December. The strongest new results are an exact comparison at the first diagonal, faithful realizations for all finite omission sets and a sharp restriction on the possible raw rank supremum. The moving equalities on E and I and the all-orders comparison remain open.
+
+### Ranked inputs and the positive image stage
+
+Let S be the supremum of the ranks of stable valid tapes, R that of all ranked valid tapes, and B the positive image stage. The first two statements below require no general rank-existence assumption.
+
+* [A-R2034](../../../tracks/A-reflection-algebra/notes/A-R2034.md) and [A-R2038](../../../tracks/A-reflection-algebra/notes/A-R2038.md) give primitive recursive comparisons on ℕ of every infinite type through the rank of a given input. The choice of cut is existential. At BO and three explicit higher jumps, [A-R2029](../../../tracks/A-reflection-algebra/notes/A-R2029.md) and [A-R2046](../../../tracks/A-reflection-algebra/notes/A-R2046.md) also identify exact cuts of the literal address order. [A-R2065](../../../tracks/A-reflection-algebra/notes/A-R2065.md), [A-R2066](../../../tracks/A-reflection-algebra/notes/A-R2066.md) and [A-R2067](../../../tracks/A-reflection-algebra/notes/A-R2067.md) recover the type at BO using only M addresses, even after restricting to failed pointer simulations above arbitrarily growing length thresholds. The restricted comparison is well founded precisely for ranked inputs. This leaves rankedness itself to decide.
+* [A-R2047](../../../tracks/A-reflection-algebra/notes/A-R2047.md) and [A-R2048](../../../tracks/A-reflection-algebra/notes/A-R2048.md) give **R = S or R = S + ε₀**. Each spectrum is an initial segment. The second alternative forces a single unstable limit tape of rank S and first M outputs cofinal in S. [A-R2057](../../../tracks/A-reflection-algebra/notes/A-R2057.md) bounds the depth and row width of those outputs uniformly. Their number of rows can still grow.
+* [A-R2078](../../../tracks/A-reflection-algebra/notes/A-R2078.md) bounds literal call height within any interval carrying an image certificate. If all full positive demands are realizable, as follows from a normal measure, [A-R2079](../../../tracks/A-reflection-algebra/notes/A-R2079.md) proves x + y < B whenever x < B and y < R. Hence R = B would force R to be additively principal and R = S. Otherwise, if S < R, **R < S·ω ≤ B**. A bound preventing the cofinal outputs in [A-R2057](../../../tracks/A-reflection-algebra/notes/A-R2057.md) would eliminate this branch.
+
+### Dot's milestone and its extension
+
+Dot's earlier wall at τ = φ(ω,0,0) was the first exact calculation at μ = τ^ω, including the terminal contribution at that index ([A-R1617](../../../tracks/A-reflection-algebra/notes/A-R1617.md)). Dot subsequently reached D = φ(ω+1,0,0). Together [A-R2016](../../../tracks/A-reflection-algebra/notes/A-R2016.md), [A-R2024](../../../tracks/A-reflection-algebra/notes/A-R2024.md) and [A-R2030](../../../tracks/A-reflection-algebra/notes/A-R2030.md) give agreement on every earlier weak argument and at D itself, where both μ values are D^(ω+1)·ω and the wall is ν_D(μ) + D·(D·ω + D + 1).
+
+[A-R2039](../../../tracks/A-reflection-algebra/notes/A-R2039.md) and [A-R2059](../../../tracks/A-reflection-algebra/notes/A-R2059.md) test each positive finite mode beyond D. At the first native host a the desired equality is equivalent to the native wall falling strictly below the repaired wall plus a. [A-R2069](../../../tracks/A-reflection-algebra/notes/A-R2069.md) and [A-R2080](../../../tracks/A-reflection-algebra/notes/A-R2080.md) compute repaired totals at the transfinite post-diagonal landmarks below SVO and remove the prior-total hypothesis through BHO. The remaining work includes controlling native overshoot. An exact repaired formula alone leaves that comparison open.
+
+### The two moving equalities
+
+| Question | What any remaining obstruction must do | Next test |
+|---|---|---|
+| S_E = C_E | The least obstruction bound is two successors above its maximum ([A-R2035](../../../tracks/A-reflection-algebra/notes/A-R2035.md)). One fixed moving pin would stand above an infinite chain of stuck limits and restarts ([A-R2061](../../../tracks/A-reflection-algebra/notes/A-R2061.md), [A-R2070](../../../tracks/A-reflection-algebra/notes/A-R2070.md)). A first failure for finite layers ends at a+ω ([A-R2076](../../../tracks/A-reflection-algebra/notes/A-R2076.md)). The stronger test passes that limit and forces further motion ([A-R2081](../../../tracks/A-reflection-algebra/notes/A-R2081.md)). | Extend the raised tests through the next recurrent moving inputs or force an earlier obstruction. [A-R2072](../../../tracks/A-reflection-algebra/notes/A-R2072.md) already covers bounded finite motion. |
+| S_I = C_I | A cut has four short tests and an endpoint needs three ([A-R2060](../../../tracks/A-reflection-algebra/notes/A-R2060.md), [A-R2068](../../../tracks/A-reflection-algebra/notes/A-R2068.md)). Signed supports split by component ([A-R2071](../../../tracks/A-reflection-algebra/notes/A-R2071.md)). First lower closed rooms are cuts with exact endpoints ([A-R2077](../../../tracks/A-reflection-algebra/notes/A-R2077.md), [A-R2082](../../../tracks/A-reflection-algebra/notes/A-R2082.md)). One finite low set suffices for all terminal diagrams of bounded size ([A-R2085](../../../tracks/A-reflection-algebra/notes/A-R2085.md)). | Obtain contact uniformly or bound the size of a distinguishing terminal diagram independently of the lower cut. The positive-core to signed-core comparison is one part of the stage question. |
+
+### From finite words to actual rank maps
+
+* [A-R2064](../../../tracks/A-reflection-algebra/notes/A-R2064.md) and [A-R2074](../../../tracks/A-reflection-algebra/notes/A-R2074.md) classify the finite omission tests by adjacent periods and ties. A moving rank embedding proves them all ([A-R2075](../../../tracks/A-reflection-algebra/notes/A-R2075.md), [A-R2084](../../../tracks/A-reflection-algebra/notes/A-R2084.md)). In the selector range each finite set works on one fixed actual marked copy, including faithful realization. For a prescribed infinite set the exact remaining condition is Critical. For universal short two-slot families the extra strict threshold is c < δ.
+* [A-R2084](../../../tracks/A-reflection-algebra/notes/A-R2084.md) represents the dyadic slots on actual ordinal levels. [A-R2086](../../../tracks/A-reflection-algebra/notes/A-R2086.md) extends every closed slot map uniquely to a rank map locally approximable by words. This identifies the represented part of the rank space.
+* [A-R2055](../../../tracks/A-reflection-algebra/notes/A-R2055.md) and [A-R2063](../../../tracks/A-reflection-algebra/notes/A-R2063.md) reduce solvability to strict implications. [A-R2073](../../../tracks/A-reflection-algebra/notes/A-R2073.md) permits a countable family of reindexings eventually doubling. [A-R2083](../../../tracks/A-reflection-algebra/notes/A-R2083.md) gives an exact alternative for Critical and Tables at any fixed moving rank map. It asks for a single increasing copy of the critical-index action satisfying one-sided inequalities in prescribed finite layers. Showing that the represented levels furnish that copy remains open.
+
+### Effort and completion
+
+The next **3–7 focused days per equality** should test the two concrete obstructions above. Allow **3–7 days** to test the finite-layer copy using the rank representations and **2–5 days** to check the next native wall and higher-support cases. These are parallel research budgets with substantial risk that a new idea will be needed. Success on those tests would still leave general rank existence, a native upper calibration and proof-theoretic applications to establish. The first full moving level remains a months-scale objective under favorable assumptions.
+
+The hierarchy-wide programme also requires new formalisms, covering and well-quasi-order results, iteration and comparison across models, a two-sided strength calibration, concrete incompleteness results and links to fine structure and the wider reflection algebra. There is no reliable completion date. A multi-year research horizon remains reasonable. Module counts measure the verification scope, with no direct conversion to a percentage of these goals.
+
+The [combined Lean check](FullCheck.lean) passed 2,561 modules, 58,622 declarations and 29,729 theorems at this checkpoint. Its axiom allowance is propositional extensionality, classical choice and quotient soundness.
+
+## What changed through A-R2110
+
+20 December, after the last delegated round. The largest change is in the Carlson–Wilken row-two comparison. The main thread now has the first location at the next diagonal, with a complete description of the intervening diagonal carriers. The remaining moving-stage equalities still need new arguments.
+
+### What happened to the location alternative
+
+Dot's first exact wall at τ=φ(ω,0,0) and subsequent first diagonal at D=φ(ω+1,0,0) were the two earlier milestones ([A-R1617](../../../tracks/A-reflection-algebra/notes/A-R1617.md), [A-R2030](../../../tracks/A-reflection-algebra/notes/A-R2030.md)). The handoff left an earlier native host possible. [A-R2097](../../../tracks/A-reflection-algebra/notes/A-R2097.md) furnished the transfinite native calculation. The new lower-bound proof ([A-R2098](../../../tracks/A-reflection-algebra/notes/A-R2098.md), [A-R2099](../../../tracks/A-reflection-algebra/notes/A-R2099.md), [A-R2100](../../../tracks/A-reflection-algebra/notes/A-R2100.md), [A-R2101](../../../tracks/A-reflection-algebra/notes/A-R2101.md) and [A-R2108](../../../tracks/A-reflection-algebra/notes/A-R2108.md)) rules out the earlier host for **every δ below B=φ(ω+2,0,0)**. For each such δ the first native host is exactly φ(ω+1,δ,0). Full repaired agreement holds there at all finite and successor modes and at ω.
+
+[A-R2109](../../../tracks/A-reflection-algebra/notes/A-R2109.md) identifies B itself as the first epsilon a admitting a^(ω+2). The native weak, diagonal and post-diagonal orders have their arithmetic enumerations through B. [A-R2110](../../../tracks/A-reflection-algebra/notes/A-R2110.md) gives the exact two smaller wall terms for a diagonal carrier below B. This isolates a genuine dependency. Agreement at all the landmarks already entails agreement on every smaller ordinal. Work remains at nonweak arguments, at weak arguments between the landmarks and at B itself.
+
+### Where the other proofs stop
+
+| Question | Latest verified conclusion | Remaining step |
+|---|---|---|
+| E and I stage equality | [A-R2104](../../../tracks/A-reflection-algebra/notes/A-R2104.md) passes the first E obstruction to interior freedom. [A-R2094](../../../tracks/A-reflection-algebra/notes/A-R2094.md) gives a coherent signed test on I and [A-R2105](../../../tracks/A-reflection-algebra/notes/A-R2105.md) proves a first-cut unit loss ends at its ω crest. | Close the E passage with active prefix levels, and exclude a persistent signed discrepancy on I or produce a counterexample. |
+| Rank and height | [A-R2091](../../../tracks/A-reflection-algebra/notes/A-R2091.md) and [A-R2092](../../../tracks/A-reflection-algebra/notes/A-R2092.md) combine separate displays at all finite sizes into a countably supported image system. [A-R2103](../../../tracks/A-reflection-algebra/notes/A-R2103.md) removes the completion-rank hypothesis at a crossing. | Prove display feasibility at every size or rank existence by another route. Decide whether one of the two loss families can be cofinal in the stable supremum. |
+| Coverings | [A-R2102](../../../tracks/A-reflection-algebra/notes/A-R2102.md) settles direct-parent monotonicity and proves well-quasi-ordering for bounded live cuts and for the binary term construction. | Establish a sufficiently general rank-monotone covering order and a concrete independence consequence. |
+| Reconstruction and iteration | [A-R2088](../../../tracks/A-reflection-algebra/notes/A-R2088.md) represents the specified marked arrows. [A-R2096](../../../tracks/A-reflection-algebra/notes/A-R2096.md) reduces the simultaneous action test to two increasing maps. [A-R2106](../../../tracks/A-reflection-algebra/notes/A-R2106.md) has a four-input criterion for one inverse square. | Control the required families simultaneously and relate them to a general iteration and comparison construction. |
+| All-orders test | [A-R2095](../../../tracks/A-reflection-algebra/notes/A-R2095.md) gives a least placement. [A-R2107](../../../tracks/A-reflection-algebra/notes/A-R2107.md) reduces existence to a uniform bound across all finite generating depths of a suitable copy. | Produce the bounded copy or show a genuine descent. |
+
+### Remaining effort
+
+These estimates cover the next research attempts in one thread. Proof dates remain uncertain. Allow **2–5 focused days** for the next diagonal and intervening weak cases, **3–7 days each** to test the new E, I and all-orders obstructions, and **several more days** to test the two rank-loss cases and unrestricted coverings. Some tests can end in a new reduction. A successful test can also change the estimates for the others.
+
+The first full moving level remains a months-scale goal under favorable assumptions. The hierarchy-wide programme is a multi-year research problem with no reliable completion date. Beyond these specific open problems it requires new pattern formalisms, comparisons across models, two-sided strength bounds, proof-theoretic uses and a systematic connection with fine structure. These are independent completion criteria. A theorem count measures the verification load and gives no defensible percentage of programme completion.
+
+The [combined Lean check](FullCheck.lean) passed 2,849 modules, 66,606 declarations and 31,972 theorems at this checkpoint. It allows only propositional extensionality, classical choice and quotient soundness. The six delegated rounds ended and their claims have been released.
+
+## What changed through A-R2114
+
+The first two proposed Wilken checks from the preceding estimate are complete. [A-R2111](../../../tracks/A-reflection-algebra/notes/A-R2111.md) gives agreement of the entire grid at each weak argument below B=φ(ω+2,0,0) and proves that a first failed wall comparison there would have to be nonweak. [A-R2112](../../../tracks/A-reflection-algebra/notes/A-R2112.md) and [A-R2113](../../../tracks/A-reflection-algebra/notes/A-R2113.md) give the native terminal value at B. [A-R2114](../../../tracks/A-reflection-algebra/notes/A-R2114.md) proves full agreement at B and reduces exact walls everywhere through it to nonweak arguments strictly below it. There is also a uniform result at later finite successor diagonals, conditional on ruling out earlier hosts for the corresponding powers.
+
+The 2–5 day allowance for these checks ran high. The same proof of the wall bound worked for all positive finite diagonals. This gives little guidance on E or I, where passing from a restricted test to a full one is still the central issue. I retain the 3–7 focused days per next investigation on E, I and the all-orders comparison. The next E test concerns a first passage that loses control of moving inputs before the next fixed level. The overall months-scale and multi-year estimates above are unchanged.
+
+## What changed through A-R2121
+
+The E test has advanced past each fixed finite bound. [A-R2115](../../../tracks/A-reflection-algebra/notes/A-R2115.md), [A-R2116](../../../tracks/A-reflection-algebra/notes/A-R2116.md) and [A-R2117](../../../tracks/A-reflection-algebra/notes/A-R2117.md) isolate the small exceptions. [A-R2118](../../../tracks/A-reflection-algebra/notes/A-R2118.md) proves the uniform statement for all finite lengths. If stage one is strictly smaller than the core, a sequence of first failures has to fit below a single later failure, with each passage threshold below the next failure. This conclusion holds even if that later point is strictly above the supremum of the sequence.
+
+[A-R2119](../../../tracks/A-reflection-algebra/notes/A-R2119.md) and [A-R2120](../../../tracks/A-reflection-algebra/notes/A-R2120.md) handle the greatest moving input when the earlier bounds vary. It has a local restart if the next prefix level lies beyond its successor. [A-R2121](../../../tracks/A-reflection-algebra/notes/A-R2121.md) proves the band reaches the original top and distinguishes two outcomes. In the ordinary case an earlier threshold gives a passage. In the other case the level is the top, and passage restarts from an intermediate point. There is exactly one such intermediate start. The previous induction requires none, and the ordinary case still needs control at its endpoint. Neither alternative gives a counterexample on its own.
+
+The next E test is whether the two cases above suffice for an induction on the earlier starts. I still allow 3–7 focused days to test a new induction, with no reliable estimate for reaching a decision. The estimates for I, the all-orders problem and the full programme are unchanged. The [combined check](FullCheck.lean) through this step passed 2,904 modules and 67,273 declarations, including 32,286 theorems.
+
+## What changed through A-R2124
+
+[A-R2122](../../../tracks/A-reflection-algebra/notes/A-R2122.md) extends the restart argument to an input that need not be the last one. [A-R2123](../../../tracks/A-reflection-algebra/notes/A-R2123.md) tests only points that reach above themselves and proves that there is a greatest limit input satisfying the local conditions. This lets us continue where a bounded tail argument would stop.
+
+[A-R2124](../../../tracks/A-reflection-algebra/notes/A-R2124.md) proves that any strict E gap would still give a passage in one of two forms. Below the top, the last input is one limit step after the level v and the passage starts working at its successor. Its additional recurrence test fails, with a witness already at v. At the top there is a passage after the unique intervening start. The two obstacles to the induction are now explicit. There is no example of a strict gap here.
+
+The [combined check](FullCheck.lean) passed 2,920 modules and 67,533 declarations, including 32,388 theorems. I still allow 3–7 focused days to test the E induction. No change to the other estimates follows from this reduction.
+
+## What changed through A-R2130
+
+[A-R2125](../../../tracks/A-reflection-algebra/notes/A-R2125.md) and [A-R2126](../../../tracks/A-reflection-algebra/notes/A-R2126.md) show that a strict E gap would produce a single moving input that survives every finite iteration of taking limit points. Well-orders can have such points. The stronger advance is [A-R2127](../../../tracks/A-reflection-algebra/notes/A-R2127.md) through [A-R2129](../../../tracks/A-reflection-algebra/notes/A-R2129.md). The fixed levels below that input can now be used without testing recurrence on all the earlier passages. This resolves the entire case where the next level falls below the maximum. At the maximum there is one intervening start, and a restart beyond it. The next E test is whether allowing that extra start preserves the argument used on earlier passages.
+
+On I, [A-R2130](../../../tracks/A-reflection-algebra/notes/A-R2130.md) shows that the crest of a first-cut unit loss and its successor both fall strictly below the next positive core. A single later cut separates the middle point from the roof in every triple from that crest. The existence of a first loss and the full comparison remain open.
+
+The [combined check](FullCheck.lean) passed 2,950 modules and 68,036 declarations, including 32,594 theorems. I retain 3–7 focused days for each next E or I test. The full programme estimate is unchanged.
+
+## What changed through A-R2136
+
+| Question | Checked result | Next test |
+|---|---|---|
+| Where do the two wall calculations agree? | [A-R2131](../../../tracks/A-reflection-algebra/notes/A-R2131.md) gives exact walls and κ at every argument below ε_(ω·2). Below BHO, agreement on an initial segment reduces to the limit epsilons above ε₀. Through φ(ω+2,0,0), only nonweak ones remain. | Calculate the remaining limit walls. |
+| How soon can a loss return on I? | [A-R2132](../../../tracks/A-reflection-algebra/notes/A-R2132.md) shows that for a first cut carrying a unit loss and its crest c, the unique triple starting at c is (c,c+1,c+2). The next cut and unit loss are both at c+2. | Determine the behaviour at the second crest and test whether such a first loss can occur. |
+| What happens if one intervening start is allowed on E? | [A-R2133](../../../tracks/A-reflection-algebra/notes/A-R2133.md) gives cofinally many ordinary failures. [A-R2134](../../../tracks/A-reflection-algebra/notes/A-R2134.md) through [A-R2136](../../../tracks/A-reflection-algebra/notes/A-R2136.md) force two moving inputs u and v at a common limit of earlier passages. The lower reaches the upper. There is no third moving input between them, and v≤u+ω. | Find a restart that can absorb the upper input. |
+
+The [combined check](FullCheck.lean) passed 2,966 modules and 68,419 declarations, including 32,810 theorems. The shorter intervals on E and I are necessary features of proposed obstructions. Their existence is still open. I retain the previous estimates for the next tests and the full programme.
+
+## What changed through A-R2145
+
+| Question | Checked result | Next test |
+|---|---|---|
+| What happens after the first loss on I? | Under that loss, each positive finite crest has a single triple and its first new loss two steps later. At their supremum w the two triples starting there have offsets (1,2) and (3,4). The first new loss and next cut are both w+4. See [A-R2138](../../../tracks/A-reflection-algebra/notes/A-R2138.md) and [A-R2139](../../../tracks/A-reflection-algebra/notes/A-R2139.md). | Test the first limit admitting a crossing. |
+| What could keep the next positive covering bound P from being a positive core? | [A-R2140](../../../tracks/A-reflection-algebra/notes/A-R2140.md) and [A-R2141](../../../tracks/A-reflection-algebra/notes/A-R2141.md) imply that a high triple has to cross a limit of losses. A first such crossing forces every finite depth of accumulation at the same earlier limit, with unbounded finite widths there. | Decide if a triple can cross that limit under the first-cut hypothesis. Positive closure at P would still leave the signed comparison at D. |
+| Where do the walls agree? | [A-R2137](../../../tracks/A-reflection-algebra/notes/A-R2137.md) and [A-R2142](../../../tracks/A-reflection-algebra/notes/A-R2142.md) give wall and κ agreement for every argument below φ(2,1). They give exact formulas at φ(2,0) and in the intervening epsilon gap. [A-R2143](../../../tracks/A-reflection-algebra/notes/A-R2143.md) gives tests for the later landmarks and planes. | Check the next endpoint and control the native μ between consecutive Veblen values. |
+| What does an isolated overlap allow on E? | [A-R2144](../../../tracks/A-reflection-algebra/notes/A-R2144.md) determines the greatest point reached from the upper member of the pair. It also forces a reachable pair even for an extended restart threshold. [A-R2145](../../../tracks/A-reflection-algebra/notes/A-R2145.md) proves that isolated overlaps still permit fixing the anchor in marked rows below a nonmoving point. | Restore the responses through the last moving input and test the longer restart. |
+
+The [combined check](FullCheck.lean) passed 2,993 modules and 69,325 declarations including 33,361 theorems. The conclusions above narrow the required counterexamples. I retain the preceding time ranges for the next tests. The total duration remains uncertain.
+
+**Source recovery.** I accidentally wrote a new proof over the untracked `JointPinsClosureBandGuard.lean`. I reconstructed the earlier proof from its Lean index and related modules and moved the new work to `JointPinsClosureBandMask.lean`. The 223 affected modules rebuilt and passed the axiom check. The declaration names and ranges and the direct imports match the index. I could not verify the original source byte for byte.
+
+## What changed through A-R2154
+
+* **E.** [A-R2148](../../../tracks/A-reflection-algebra/notes/A-R2148.md) and [A-R2149](../../../tracks/A-reflection-algebra/notes/A-R2149.md) allow the restart to use a later cutoff. [A-R2150](../../../tracks/A-reflection-algebra/notes/A-R2150.md) and [A-R2151](../../../tracks/A-reflection-algebra/notes/A-R2151.md) force a unique earlier start reaching each moving input and use this to fix the first anchor. [A-R2152](../../../tracks/A-reflection-algebra/notes/A-R2152.md) through [A-R2154](../../../tracks/A-reflection-algebra/notes/A-R2154.md) show what a strict gap S<C would imply. A single reachable interval contains the first limit of limits after u. In each earlier block the moving inputs are precisely the even offsets from its initial limit. At u+ω the greatest reach is u+ω+1. At u+ω² it is one or two steps. The next test is to lower the pair at this second boundary and continue the restart.
+* **Ordinal comparison.** [A-R2146](../../../tracks/A-reflection-algebra/notes/A-R2146.md) and [A-R2147](../../../tracks/A-reflection-algebra/notes/A-R2147.md) give the lower bound for the residual exponent and exact walls at every φ(m,1) for finite m≥2. Every argument below ε_(φ(2,1)+ω) now has wall and κ agreement. At that endpoint agreement is equivalent to native μ=ω.
+* **Scope and timing.** The [combined check](FullCheck.lean) passed 3,019 modules and 69,837 declarations including 33,612 theorems. The E and I core questions remain open. Allow several focused days per next structural test. The proof count does not measure how far those tests are from a uniform argument. The broader estimates above are unchanged.
+
+## What changed through A-R2161
+
+**E now has a uniform finite argument.** In the interval forced by a strict gap, [A-R2155](../../../tracks/A-reflection-algebra/notes/A-R2155.md) gives exact reach two at the first limit of limits. [A-R2156](../../../tracks/A-reflection-algebra/notes/A-R2156.md) permits a later restart cutoff. [A-R2157](../../../tracks/A-reflection-algebra/notes/A-R2157.md) and [A-R2158](../../../tracks/A-reflection-algebra/notes/A-R2158.md) handle all finite reach lengths together. There is a first point j above u that reaches every finite distance, even allowing earlier finite reaches of unbounded length. [A-R2161](../../../tracks/A-reflection-algebra/notes/A-R2161.md) identifies j as the first point of every finite accumulation depth.
+
+**The first infinite reach is exact.** [A-R2159](../../../tracks/A-reflection-algebra/notes/A-R2159.md) and [A-R2160](../../../tracks/A-reflection-algebra/notes/A-R2160.md) show that j and j+ω both reach exactly through j+ω+1. The chain between these points yields a finite test and a successful restart if j were the last moving input. Thus a strict gap forces movement to resume beyond j+ω+1 within the same interval.
+
+The [combined check](FullCheck.lean) passed 3,044 modules and 70,238 declarations including 33,761 theorems. The next question on E is whether repeated infinite intervals can still be handled uniformly. The I obstruction in [A-R2141](../../../tracks/A-reflection-algebra/notes/A-R2141.md) remains. Several focused days per next structural test is still a planning allowance. A full resolution needs a further idea on each side.
+
+## What changed through A-R2167
+
+**E has a transfinite restart theorem.** [A-R2162](../../../tracks/A-reflection-algebra/notes/A-R2162.md) and [A-R2163](../../../tracks/A-reflection-algebra/notes/A-R2163.md) supply fixation and finite tests at starts of arbitrary reach. [A-R2164](../../../tracks/A-reflection-algebra/notes/A-R2164.md) passes these tests through nested intervals as long as each point has a last earlier start reaching it. [A-R2165](../../../tracks/A-reflection-algebra/notes/A-R2165.md) combines the tests with the earlier restart construction and closes the case of a missing last moving input.
+
+A strict gap now requires a point l strictly inside the window with cofinally many earlier points reaching it. [A-R2166](../../../tracks/A-reflection-algebra/notes/A-R2166.md) and [A-R2167](../../../tracks/A-reflection-algebra/notes/A-R2167.md) locate the first such l, show that it reaches its own successor, and exclude both an incoming motion and the displacement of the original anchor to l by a copy carrying the two motions. The proof still needs a way to restart past this point or exclude the remaining configuration.
+
+The [combined check](FullCheck.lean) passed 3,068 modules and 70,598 declarations including 33,886 theorems. For E the next test is whether fixation at an interval's maximum also controls the first roof above it. The I test at [A-R2141](../../../tracks/A-reflection-algebra/notes/A-R2141.md) remains open. The several-day allowance per next test and the longer project estimates are unchanged.
+
+## What changed through A-R2172
+
+**E now has a restart beyond the first failure of the wider double passage.** [A-R2168](../../../tracks/A-reflection-algebra/notes/A-R2168.md) and [A-R2169](../../../tracks/A-reflection-algebra/notes/A-R2169.md) give a test and fixation at the end of any controlled reach, including the first roof above it. [A-R2170](../../../tracks/A-reflection-algebra/notes/A-R2170.md) uses those tests to handle cofinal families and prove there is always a greatest moving input in a shielded window.
+
+Under a strict gap, [A-R2171](../../../tracks/A-reflection-algebra/notes/A-R2171.md) and [A-R2172](../../../tracks/A-reflection-algebra/notes/A-R2172.md) force an exact configuration d<a<u<j<j+1<t. The only points between d and j reaching t are a and u. The three inputs a,u,j move to d. The restart at j gives another region above j and below the moved output. The next question is how these restarts propagate when longer chains of earlier starts occur.
+
+The [combined check](FullCheck.lean) passed 3,087 modules and 70,869 declarations including 33,972 theorems. The prior estimate of several days per next test still fits E and the open I problem at [A-R2141](../../../tracks/A-reflection-algebra/notes/A-R2141.md). There is no reliable completion date for either core comparison or the full programme.
+
+## What changed through A-R2175
+
+The E argument can now handle arbitrarily many starts between two rigid starts. For a fixed roof t, a start reaches t. A start is rigid on this path when no proper motion takes it to an earlier start that reaches it. [A-R2173](../../../tracks/A-reflection-algebra/notes/A-R2173.md) partitions the starts into intervals beginning at rigid starts. [A-R2174](../../../tracks/A-reflection-algebra/notes/A-R2174.md) places both coordinates of every high moved pair strictly between consecutive rigid starts.
+
+The first possible failure under a strict gap now has a precise form. In [A-R2175](../../../tracks/A-reflection-algebra/notes/A-R2175.md) the construction passes from each earlier rigid start to a region at the next one. Those earlier regions have quiet roofs and approach the point d where passage first fails. Proving passage at d would exclude the gap. It is still open whether these cofinal regions suffice.
+
+The [combined check](FullCheck.lean) passed 3,099 modules and 71,043 declarations including 34,027 theorems. Several focused days per next test on E and I remain a useful planning estimate. The full I-1 programme has no reliable completion date.
+
+## What changed through A-R2179
+
+**A strict E gap requires a moving input with cofinally many earlier moving starts reaching it.** This is stronger than requiring arbitrarily long finite chains. The starts have to approach the same point j from below and reach j. That point moves to the lower start d and lies before the next rigid start. The proof does not place j itself on the path to t.
+
+[A-R2176](../../../tracks/A-reflection-algebra/notes/A-R2176.md) separates exceptional rows from those carrying a lower bound on responses. [A-R2177](../../../tracks/A-reflection-algebra/notes/A-R2177.md) and [A-R2178](../../../tracks/A-reflection-algebra/notes/A-R2178.md) give two finite tests and show how each new start supplies the tests needed later. [A-R2179](../../../tracks/A-reflection-algebra/notes/A-R2179.md) proves passage up to the first accumulation. The next test is whether the finite conditions can be recovered there without a last strict predecessor.
+
+The [combined check](FullCheck.lean) passed 3,119 modules and 71,369 declarations including 34,146 theorems. The E and I comparisons remain open. The estimate of several focused days per next test is still reasonable, with the possibility of further limit cases on E. This gives no completion date for the whole programme.
+
+## What changed through A-R2187
+
+**The two new Wilken proofs together settle the first limit epsilon above φ(2,1).** [A-R2183](../../../tracks/A-reflection-algebra/notes/A-R2183.md) gives the strict μ bound in the gap. [A-R2185](../../../tracks/A-reflection-algebra/notes/A-R2185.md) and [AfterOne](AfterOne.lean) use it to select μ=ω, the exact wall e·(ω+1)+1 and full agreement at e=ε_(φ(2,1)+ω). This is a pointwise result. At each finite level m≥2, all φ(m,k) for finite k and the first limit index φ(m,ω) also have full agreement.
+
+**Both core comparisons remain open.** On E, [A-R2180](../../../tracks/A-reflection-algebra/notes/A-R2180.md) through [A-R2182](../../../tracks/A-reflection-algebra/notes/A-R2182.md) restrict a failure of marking at the first moving accumulation. [A-R2186](../../../tracks/A-reflection-algebra/notes/A-R2186.md) recovers a finite test under local hypotheses. [A-R2187](../../../tracks/A-reflection-algebra/notes/A-R2187.md) shows that at isolated moving accumulations only a consecutive reach child can be exceptional, and its reach ends by its own successor. The next question is whether to require accumulation of these accumulations in a strict gap. On I, [A-R2184](../../../tracks/A-reflection-algebra/notes/A-R2184.md) requires unbounded finite height inside the same interval free of unit losses as well as at its left boundary, under the first-cut hypothesis.
+
+The [combined check](FullCheck.lean) passed 3,142 modules and 71,950 declarations including 34,427 theorems. The integration test [AfterOne](AfterOne.lean) passed separately. The earlier estimates remain appropriate for the next E, I and comparison tests. None of the new bounds supplies a completion date for the full programme.
+
+## What changed through A-R2194
+
+**E now needs two levels of accumulation for a strict gap.** [A-R2188](../../../tracks/A-reflection-algebra/notes/A-R2188.md) identifies the common reach maximum at the first accumulation. [A-R2192](../../../tracks/A-reflection-algebra/notes/A-R2192.md) and [A-R2193](../../../tracks/A-reflection-algebra/notes/A-R2193.md) show how to pass isolated accumulations even with exceptional rows. By [A-R2194](../../../tracks/A-reflection-algebra/notes/A-R2194.md) a strict gap requires a moving point approached by other moving points, each approached by earlier moving starts reaching it. The middle points need not reach the outer point. The next test is whether a pin must occur strictly before the reach maximum.
+
+**The interval of verified Wilken walls now runs up to ε_(φ(2,ω)+ω), exclusive.** [A-R2189](../../../tracks/A-reflection-algebra/notes/A-R2189.md) includes κ at every ordinal in the interval and full agreement at every epsilon through φ(2,ω). At the next endpoint, μ=ω would suffice. [A-R2190](../../../tracks/A-reflection-algebra/notes/A-R2190.md) proves the κ, μ, ν and level-two formulas at a range of transfinite indices across the finite levels. The native upper bound remains a separate task.
+
+**On I the competing witnesses are now confined to one interval.** [A-R2191](../../../tracks/A-reflection-algebra/notes/A-R2191.md) shows that under the first-loss hypothesis the same two boundaries control all crossing triples, complementing [A-R2184](../../../tracks/A-reflection-algebra/notes/A-R2184.md). Both core comparisons remain open.
+
+The [combined check](FullCheck.lean) passed 3,158 modules and 72,372 declarations including 34,670 theorems. These advances support further focused tests over days. They provide no upper bound on the number of further limit arguments, and no defensible completion date for the entire programme.
+
+## What changed through A-R2200
+
+**The first remaining E obstruction has a specific pin.** [A-R2196](../../../tracks/A-reflection-algebra/notes/A-R2196.md) separated two kinds of accumulation and a pinned child. [A-R2197](../../../tracks/A-reflection-algebra/notes/A-R2197.md) and [A-R2200](../../../tracks/A-reflection-algebra/notes/A-R2200.md) pass all three under one condition. At each earlier moving input j, every direct pin from a larger input back to j must have a roof at least as high as everything j reaches. A strict gap now gives a first violation. The next check measures the distance from its roof to its maximum.
+
+**The Wilken endpoint is settled.** [A-R2195](../../../tracks/A-reflection-algebra/notes/A-R2195.md) left two possible answers at ε_(φ(2,ω)+ω). [A-R2198](../../../tracks/A-reflection-algebra/notes/A-R2198.md) selects μ = ω with full agreement and gives the finite-level formulas through argument ω². The intervening walls still need to be assembled. On I, [A-R2199](../../../tracks/A-reflection-algebra/notes/A-R2199.md) gives finite-width reflection at the least crossing head and isolates the unique-roof case where the argument for wide predecessors may fail.
+
+The [combined check](FullCheck.lean) passed 3,171 modules and 72,831 declarations including 34,905 theorems. The remaining E and I questions are still open. The estimates for another focused test remain measured in days and the overall duration remains uncertain.
+
+## What changed through A-R2203
+
+**Finite tails after a pin are no longer sufficient for a strict E gap.** The first pin ending below its maximum misses it by exactly one step ([A-R2201](../../../tracks/A-reflection-algebra/notes/A-R2201.md)). [A-R2202](../../../tracks/A-reflection-algebra/notes/A-R2202.md) and [A-R2203](../../../tracks/A-reflection-algebra/notes/A-R2203.md) pass this case and all finite tails, with no uniform bound on the length. A strict gap requires some pin followed by a later reached limit. The next test asks whether one can pass that limit when it has no cofinal family of earlier reaching starts.
+
+The [combined check](FullCheck.lean) passed 3,184 modules and 73,060 declarations including 34,996 theorems. The remaining question is structural. The module count measures the scope of verification, and supplies no estimate of the proportion of I-1 solved.
+
+## What changed through A-R2207
+
+**The Wilken comparison is complete through φ(2,ω²), endpoints included.** [A-R2205](../../../tracks/A-reflection-algebra/notes/A-R2205.md) and [A-R2206](../../../tracks/A-reflection-algebra/notes/A-R2206.md) give a uniform calculation between consecutive values of φ(2,·). [A-R2207](../../../tracks/A-reflection-algebra/notes/A-R2207.md) combines this with the inbox theorem [A-R2198](../../../tracks/A-reflection-algebra/notes/A-R2198.md). The result includes κ and the exact wall at every ordinal in the interval, plus the full epsilon comparison. Below φ(3,0), it remains to exclude native μ = ω² at epsilon numbers outside the range of φ(2,·). The next test is whether a finite pattern can force that exclusion for arbitrary indices.
+
+The previous E target is parked with the weaker earlier row criterion in [A-R2204](../../../tracks/A-reflection-algebra/notes/A-R2204.md). The [combined check](FullCheck.lean) passed 3,195 modules and 73,130 declarations including 35,041 theorems. The interval result changes the verified bound. It gives no new time estimate for the whole of I-1.
+
+## What changed through A-R2212
+
+**Full interval comparison now reaches φ(ω,0) inclusive.** [A-R2209](../../../tracks/A-reflection-algebra/notes/A-R2209.md)–[A-R2211](../../../tracks/A-reflection-algebra/notes/A-R2211.md) give a finite formula whose realizations force an ordinal height. The same construction determines both μ and the native wall. [A-R2212](../../../tracks/A-reflection-algebra/notes/A-R2212.md) proves agreement at all ordinals in the interval, filling the gaps between the earlier landmarks. The [combined check](FullCheck.lean) passed 3,209 modules and 73,253 declarations including 35,139 theorems.
+
+The next question is whether the first Veblen index may also be an arbitrary ordinal. At a limit level the finite list of row-two targets must be replaced by a finite pattern forcing arbitrarily many earlier configurations. A successful generalization would bear directly on comparison below Γ₀. The distant diagonal location test is separate. Dot determined the exact cap and wall at the first later host in [A-R2208](../../../tracks/A-reflection-algebra/notes/A-R2208.md), leaving its location open. Neither advance resolves the E, I, or algebra questions.
+
+## What changed through A-R2213
+
+**Dot located every positive finite diagonal vertex.** For each finite k ≥ 1, the first epsilon with native μ(a) ≥ a^(ω+k) is φ(ω+k,0,0), with full agreement there ([A-R2213](../../../tracks/A-reflection-algebra/notes/A-R2213.md)). In particular this resolves the third location test in [A-R2114](../../../tracks/A-reflection-algebra/notes/A-R2114.md). It leaves the intervals between vertices and the first limit of the family as separate questions. The [combined check](FullCheck.lean) passed 3,230 modules and 73,387 declarations including 35,244 theorems.
+
+## What changed through A-R2217
+
+**Full interval comparison now reaches Γ₀ inclusive.** [A-R2214](../../../tracks/A-reflection-algebra/notes/A-R2214.md)–[A-R2216](../../../tracks/A-reflection-algebra/notes/A-R2216.md) extend the finite pattern method to arbitrary Veblen levels below Γ₀. At a proper argument the exact native formula retains both final exponents. The induction in [A-R2217](../../../tracks/A-reflection-algebra/notes/A-R2217.md) closes the intervening gaps and uses Dot's earlier agreement at Γ₀ for the endpoint. The [combined check](FullCheck.lean) passed 3,242 modules and 73,477 declarations including 35,318 theorems.
+
+A new issue arises at the Γ-numbers. The argument for testing an oversized μ exponent used the exponent's being smaller than the base. A marked triple at a larger power may let us prove that a self-exceeding μ already forces a Γ-number. That would extend the binary calculation between successive Γ-numbers and identify where new configurations are needed. The first native chain index bounds this proposed extension because κ is known to be fixed there on epsilons. The global target below A and the E, I and algebra questions remain open.
+
+## What changed through A-R2222
+
+**The two bounds answer different questions.** The full interval comparison still reaches Γ₀. [A-R2218](../../../tracks/A-reflection-algebra/notes/A-R2218.md), [A-R2221](../../../tracks/A-reflection-algebra/notes/A-R2221.md) and [A-R2222](../../../tracks/A-reflection-algebra/notes/A-R2222.md) determine the native caps and walls at every epsilon strictly below the first fixed point of Γ. The next step is the repaired arithmetic at the same coordinates, including the shift when a final operand is a fixed point.
+
+Farther out, Dot located and computed the limit vertex L = φ(ω+ω,0,0) in [A-R2219](../../../tracks/A-reflection-algebra/notes/A-R2219.md). [A-R2220](../../../tracks/A-reflection-algebra/notes/A-R2220.md) covers all weak carriers through L for κ, μ and every admitted ν. Full wall equality through L is equivalent to the nonweak wall cases strictly below it. This makes a uniform proof across lower nonweak intervals directly relevant to the higher limit. It gives no comparison above L. The [combined check](FullCheck.lean) passed 3,268 modules and 73,645 declarations including 35,468 theorems.
