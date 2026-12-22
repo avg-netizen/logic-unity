@@ -1,0 +1,29 @@
+ℹ [9690/10160] Replayed LogicUnity.CrossRepo.RoadRecoverPattern
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:319:0: 'LogicUnity.CrossRepo.RoadRecover.named_shows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:320:0: 'LogicUnity.CrossRepo.RoadRecover.observesNamed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:321:0: 'LogicUnity.CrossRepo.RoadRecover.named_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:322:0: 'LogicUnity.CrossRepo.RoadRecover.programs_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:323:0: 'LogicUnity.CrossRepo.RoadRecover.initial_observes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:324:0: 'LogicUnity.CrossRepo.RoadRecover.initial_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:325:0: 'LogicUnity.CrossRepo.RoadRecover.eval_app' depends on axioms: [propext]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:326:0: 'LogicUnity.CrossRepo.RoadRecover.shows_app' depends on axioms: [propext]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:327:0: 'LogicUnity.CrossRepo.RoadRecover.observes_app' depends on axioms: [propext]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:328:0: 'LogicUnity.CrossRepo.RoadRecover.root_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:329:0: 'LogicUnity.CrossRepo.RoadRecover.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverPattern.lean:330:0: 'LogicUnity.CrossRepo.RoadRecover.separation_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9691/10160] Replayed LogicUnity.CrossRepo.JointPinsRoofRecurrence
+info: LogicUnity/CrossRepo/JointPinsRoofRecurrence.lean:161:0: 'LogicUnity.CrossRepo.JointPinsRoom.Fits.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/JointPinsRoofRecurrence.lean:162:0: 'LogicUnity.CrossRepo.JointPinsRoom.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+--
+ℹ [10160/10160] Built LogicUnity.CrossRepo.RoadRecoverRank (458s)
+info: LogicUnity/CrossRepo/RoadRecoverRank.lean:122:0: 'LogicUnity.CrossRepo.RoadRecover.cross_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverRank.lean:123:0: 'LogicUnity.CrossRepo.RoadRecover.rank_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverRank.lean:124:0: 'LogicUnity.CrossRepo.RoadRecover.rank_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverRank.lean:125:0: 'LogicUnity.CrossRepo.RoadRecover.rank_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverRank.lean:126:0: 'LogicUnity.CrossRepo.RoadRecover.rank_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRecoverRank.lean:127:0: 'LogicUnity.CrossRepo.RoadRecover.literal_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (10160 jobs).
+
+real	17m31.153s
+user	0m12.599s
+sys	0m11.491s

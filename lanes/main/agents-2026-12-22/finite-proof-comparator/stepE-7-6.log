@@ -1,0 +1,3 @@
+(D) 125316 pairs of moves of weight<=7: failures 0
+(M) 377010 triples (u move, v <= w) of weight<=6: failures 0
+(K) key order on 90 moves: totality failures 0, transitivity failures 0

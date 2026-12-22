@@ -1,0 +1,3 @@
+(C0) val_n (shape p) = [(some (toExpr n p),0)]: 3811 legal Mixed terms of size<=9 x 2 stages; failures 0
+(b*) 1635 distinct subterms of these shapes, 2673225 ordered pairs, embedded pairs x 2 stages = 62260 instances; failures 0
+(Mono) with n < n' (raw, 27 Expr weight<=5, 25 Cnf; 150 sampled <=-pairs of Expr, 150 of Cnf): 10125000 instances; failures 0

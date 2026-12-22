@@ -1,0 +1,24 @@
+2026-12-21T22:38:34Z
+$ lake build LogicUnity.CrossRepo.RoadMixedMinimaStem LogicUnity.CrossRepo.RoadMixedMinimaParser
+ℹ [5961/6142] Replayed LogicUnity.CrossRepo.RoadMixedMinimaStem
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:585:0: 'LogicUnity.CrossRepo.RoadMixedMinima.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:586:0: 'LogicUnity.CrossRepo.RoadMixedMinima.stem_base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:587:0: 'LogicUnity.CrossRepo.RoadMixedMinima.triple_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:588:0: 'LogicUnity.CrossRepo.RoadMixedMinima.stem_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:589:0: 'LogicUnity.CrossRepo.RoadMixedMinima.stem_least_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:590:0: 'LogicUnity.CrossRepo.RoadMixedMinima.stem_least_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:591:0: 'LogicUnity.CrossRepo.RoadMixedMinima.least_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:592:0: 'LogicUnity.CrossRepo.RoadMixedMinima.linked_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:593:0: 'LogicUnity.CrossRepo.RoadMixedMinima.linked_not_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaStem.lean:594:0: 'LogicUnity.CrossRepo.RoadMixedMinima.linked_least_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6142/6142] Replayed LogicUnity.CrossRepo.RoadMixedMinimaParser
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:97:0: 'LogicUnity.CrossRepo.RoadMixedMinima.mixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:98:0: 'LogicUnity.CrossRepo.RoadMixedMinima.mixed_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:99:0: 'LogicUnity.CrossRepo.RoadMixedMinima.mixed_to_stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:100:0: 'LogicUnity.CrossRepo.RoadMixedMinima.mixed_not_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:101:0: 'LogicUnity.CrossRepo.RoadMixedMinima.parsed_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:102:0: 'LogicUnity.CrossRepo.RoadMixedMinima.parsed_not_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:103:0: 'LogicUnity.CrossRepo.RoadMixedMinima.epsilon_parsed_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:104:0: 'LogicUnity.CrossRepo.RoadMixedMinima.gain_limit_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadMixedMinimaParser.lean:105:0: 'LogicUnity.CrossRepo.RoadMixedMinima.gain_limit_not_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6142 jobs).

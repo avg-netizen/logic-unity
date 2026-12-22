@@ -1,0 +1,30 @@
+'LogicUnity.CrossRepo.RoadELeast.core_iff_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.pin_of_not_selfReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.pinDown_of_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.core_of_meet_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.exists_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.meet_of_plAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.low_stageOne_of_plAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.stageOne_eq_coreLimit_iff_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.low_of_stageOne_eq_coreLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.stageOne_eq_coreLimit_of_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.stageOne_eq_coreLimit_of_selfReach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.pin_iff_pinnedBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.stageOne_eq_coreLimit_of_selfReach_pinnedBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.E_flat_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.Flat.realizes_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadELeast.Flat.exists_pointwiseLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.046s
+user	0m4.485s
+sys	0m1.493s

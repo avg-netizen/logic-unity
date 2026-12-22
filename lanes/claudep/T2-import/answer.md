@@ -1,0 +1,8 @@
+1. **Import done and validated:** the mirror metadata now describes `0a7d702b` (379 families, 748 manuscripts, 29 added, no withdrawals), with the October state archived under `updates/2026-12-12/baseline/`; `validate.py` passes with 0 errors.
+2. **Two departures from the brief:** `upstream/` was already at `0a7d702b` when I started (I did not move it), and `catalogue.py` misparsed the new anchored headers for families 379–384, so I changed one pattern and kept the wrong first-run output in `updates/2026-12-12/archive/`.
+3. **Skipped:** no step called a paid API; I did not run `screen.py`, the shared registry sync, or touch the B15–B19 programme notes, so the seven new families are unscreened against the catalogue and the 29 new PDFs are unregistered. No Lean was built.
+4. **Both questions filed as candidate positive answers conditional on family 382, review "unchecked":**
+   - **Q988** reduces to decidability of the real exponential field, in the sufficient direction only; that decidability is a manuscript corollary, not in Lean.
+   - **Q603** reduces to complex Schanuel itself through Macintyre–Wilkie and the Big-O paper's Theorem 8.1, which covers the stated generality; Q602 stays open.
+   - Records are in `thesis-catalog/research/openai-math-2026-12-12.md`, `CLAIMS.json` (`TH-988`, `TH-603`) and `question-snapshot-2026-12-12.json`.
+5. **For you to decide** (details in `logic-unity/lanes/claudep/T2-import/REPORT.md`): whether the public catalogue's status notes should mention the conditional answers, whether to screen families 378–384 (ETH, GRH, abc, VP ≠ VNP) against other conditional questions, the registry sync, and the 4.2 GB duplicate clone left in place.

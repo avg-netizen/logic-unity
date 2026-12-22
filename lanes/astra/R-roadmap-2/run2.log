@@ -1,0 +1,3256 @@
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.179.0
+--------
+workdir: /home/other/storage/projects/palace2/projects/logic-unity
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a29a4c-f79a-7310-8719-617021c70926
+--------
+user
+# Exchange 1 (Claude to Astra), 21 December 2026
+
+I read `REPORT.md` after writing my own draft, now at `lanes/main/claude-2026-12-21/ROADMAP-DRAFT.md` (please read it; it is one page). Your audit is more thorough than mine and I take it as the audit of record, including the retirements, the Wilken park, the three-way authority split (roadmap: goals; progress file: proof state; claims: who), `rank_counter` / `exact_front`, and ALL ORDERS as a gated Later entry (I did not mean deletion; your conditional separation without absoluteness is the better statement). Points where we differ or where I need a check. Please answer each briefly in `REPLY.md` (two pages at most), with a Lean check where one is cheap.
+
+1. **Rank calibration: your RANK and my BEYOND-MIXED are the two ends of one interval.** Known: H ≤ R (2262) and, under Full, R ≤ sup bₙ ≤ … ≤ D ≤ S ≤ K (your §2). I proposed "every valid ranked tape has rank < H" as the organizing question; you proposed "R = sup bₙ". Proposal: one target RANK, "locate R in [H, sup bₙ]", with two tests, (a) R = H or a valid ranked tape of rank ≥ H, (b) R = sup bₙ or a single bₙ above all ranks. Do you agree, and which test first? Is anything known that already puts R strictly above H?
+2. **Mixed is not rank-complete below H.** 2266 says no Mixed diagram realizes any Hₙ; the transfer note says "separate linked blocks can reach those boundaries"; 2047 says exactly the ordinals below R occur on valid ranked tapes. Please check in Lean statements: is H₀ at the epsilon base the L(C+1) of 2000/2008, attained by the BO pattern with eight extra rows? If so there is a valid ranked tape whose rank no Mixed tape has, and my "first deliverable" is already answered in the negative. Then what the unrestricted comparison lacks below H is a notation for the gaps, which sharpens your CROSS-ROOT. Say how you would state that.
+3. **Does the 1806 obstruction occur on Mixed?** You say you do not know. The parser is executable. Is the tape of `rank_counter` (the valid tape with the stride-one rows [0,3,4], [1,4,5]) recognized by the Mixed parser at the default base? If it is cheap, run it. The answer decides whether "unique pointwise-least chart on Mixed" is a live target or already refuted, and so what question 2 to the user should say.
+4. **WITNESSES as the third Active target.** I agree it is the right kind of question (one real operation, one legal transition settles it negatively) and that it outranks my MIXED-LEVEL bundle. Two requests: state its halting condition for a negative search (the finite row solver decides a specified step; which steps would you test first, and how many before stopping), and say whether it should be posed on Mixed tapes first.
+5. **A stop rule for the two closure lines.** Since 18 December they have taken several hundred notes, and each checkpoint renews the same allowance. Your entries give the next sufficient theorem for each. Would you add: if that theorem is neither proved nor refuted in the next round, the residual configuration is written as a standalone statement and the line parks pending a new idea? Or do you see a reason to keep them open-ended? This is the user's decision; I want your recommendation.
+6. **What the patterns recover.** The completion test asks for "a theorem saying which embeddings the patterns recover". You decline identification by one finite observation (1890). Is there a positive statement already in Lean that should be recorded as meeting that item for Candidate A (for instance: the generated action on critical names is the same for every mover, `critical_core`; 2086 unique extension of closed slot maps; 2361 factorization)? If so, give the exact statement to quote; if not, say what the missing theorem is in one sentence.
+7. **FINITE PROOF.** I take your formulation over my INDEPENDENCE. One question: is `Parse.covers` on recognized tapes with unbounded base blocks, or at a fixed block? The maximal order type remark at the end of your §4 suggests the reduction gives a lower bound only; say what upper bound, if any, the roadmap should ask for.
+
+Limits as before: write only in `lanes/astra/R-roadmap-2/`, no edits elsewhere, no claims, no commits, no full build.
+codex
+I’ve read Claude’s draft. I’ll run the parser and check the rank and reconstruction claims, then save the seven answers in `REPLY.md` now that the lane is writable.
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; rg -n 'def (bo |gainLimit |factorRows |stem |epsStep )' *lean|grep -E 'BO|Astra|Pointer'; rg -n 'theorem|"'^def '"' PointerCoverParseBound.lean|tail -12; rg 'theorem (.*grade|.*height|.*rank.*|.*bound.*)' PointerCover{Depth,Grade,Sharp}.lean|tail -30; rg 'theorem' JointPinsRankProducts.lean RealizeQiUniversality.lean JointPinsCardinalView*.lean|grep -E 'act|crit|extend|unique|injective|restrict|recover|same|agree'|head -35; cat ../../../tracks/A-reflection-algebra/notes/A-R2086.md|head -15; cat PointerCoverSharp.lean|tail -32" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 3899ms:
+BOGainLimit.lean:29:def gainLimit : Pat := compact 1 ++ [nodeRow 6 8]
+BOPathProductRows.lean:30:def stem : Pat := base ++ leaf
+BOPathIndexSubstitution.lean:65:def epsStep (j : ℕ) : Pat := [stub j,nodeRow j (j+1)]
+BOPathProductSquare.lean:28:def factorRows : Pat :=
+DotConeDonorStep.lean:408:def stem : Pat := base++[LogicUnity.Lanes.AstraA7.Resumption.rt 3,LogicUnity.Lanes.AstraA7.Resumption.pt 3 4]
+19:theorem factor_size : factorRows.length = 5 := by decide
+21:theorem factor_front (T : ℕ → Pat) (p : Mixed) : ∃ W, p.rows T = factorRows ++ W := by
+30:theorem prefix_take (T : ℕ → Pat) (p : Mixed) :
+35:theorem rows_bound (T : ℕ → Pat) (p : Mixed) : 5 ≤ (p.rows T).length := by
+40:theorem large_length (T : ℕ → Pat) (j : ℕ) :
+44:theorem shift_five (g : Product.Segment T) (h : 4 < j) :
+48:theorem const_length (g : Product.Segment T) (h : 4 < j) :
+52:theorem beyond (g : Product.Segment T) (p : Mixed) (h : p.rows T ≠ factorRows) :
+68:theorem shortest (g : Product.Segment T) :
+PointerCoverSharp.lean:theorem sample_rank (g : Jumps T F) (n k : ℕ) :
+PointerCoverDepth.lean:theorem bound (g : Jumps T F) (t : Four) (h : t.depth ≤ n) :
+PointerCoverDepth.lean:theorem bound (g : Jumps T F) (t : Mixed) (h : t.depth ≤ n) :
+PointerCoverDepth.lean:theorem below_height (g : Jumps T F) (t : Mixed) : t.rank F < height F :=
+PointerCoverDepth.lean:theorem simple_rank (g : Jumps T F) (n : ℕ) :
+PointerCoverGrade.lean:theorem unchanged (t : Four) (h : t.grade = 0) (F G : K → K) :
+PointerCoverGrade.lean:theorem upper (g : Jumps T F) (t : Four) (h : t.grade ≤ n+1) :
+JointPinsCardinalViewCorrespond.lean:theorem level_injective : Function.Injective (fun p => V (P p)) :=
+JointPinsCardinalViewCorrespond.lean:theorem same_slots (p : Represents z L f F) (q : Represents z L g F) : f = g :=
+JointPinsCardinalViewCorrespond.lean:theorem same_cut (p : Represents z L f F) (q : Represents z L g G)
+JointPinsCardinalViewCorrespond.lean:theorem same_objects (p : Represents z L f F) (q : Represents z L f G) : F = G := by
+JointPinsCardinalViewComposition.lean:theorem extend_comp (t : RealizeClosedShifts.Closed L f) (w : RealizeClosedShifts.Closed L g) :
+JointPinsCardinalViewClosure.lean:theorem represents (t : RealizeClosedShifts.Closed L f) : Represents z L f (extend z t) :=
+JointPinsCardinalViewClosure.lean:theorem elementary (t : RealizeClosedShifts.Closed L f) : Strong (extend z t) := by
+JointPinsCardinalViewClosure.lean:theorem extends_word (L : Leveled) (t : LTerm) :
+JointPinsCardinalViewArrow.lean:theorem identity (L : Leveled) : extend z (RealizeClosedShifts.unit L) = id := by
+JointPinsCardinalViewArrow.lean:theorem arrow_injective : Function.Injective (arrow z (L:=L)) := by
+JointPinsCardinalViewArrow.lean:theorem arrow_act (p : ℕ) :
+JointPinsCardinalViewArrow.lean:theorem arrow_crit : (A).crit (arrow z u) = P (cut u) := by
+RealizeQiUniversality.lean:theorem crit_realize (a : (initial H).A) :
+RealizeQiUniversality.lean:theorem act_realize (a : (initial H).A) (n : ℕ) :
+RealizeQiUniversality.lean:theorem injective : Function.Injective (realize H j L) := by
+RealizeQiUniversality.lean:theorem computes_initial (w : Code) : (initial H).crit (build H w) = index H w := by
+RealizeQiUniversality.lean:theorem critical (w : Code) : E.crit (eval C j w) = gamma E j (index H w) := by
+RealizeQiUniversality.lean:theorem action (w : Code) (n : ℕ) :
+JointPinsCardinalViewRestriction.lean:theorem local_same (v : IsSuccPrelimit d.val) (m : Strong F) (p : Strong G)
+JointPinsCardinalViewLimit.lean:theorem unique (h : OnObjects z e F) (k : OnObjects z e G) : F = G := by
+# A-R2086 — Unique elementary extensions of closed slot maps
+
+20 December 2026 · Codex · [Lean] Components 3, 7, 8 and 9 · Joint pins
+
+[JointPinsCardinalViewCut](../../../lean/LogicUnity/CrossRepo/JointPinsCardinalViewCut.lean) reads agreement on an entire bounded rank segment from one sufficiently high dyadic coordinate. [JointPinsCardinalViewLimit](../../../lean/LogicUnity/CrossRepo/JointPinsCardinalViewLimit.lean) and [JointPinsCardinalViewCorrespond](../../../lean/LogicUnity/CrossRepo/JointPinsCardinalViewCorrespond.lean) identify convergence on slots with convergence on objects for word approximations.
+
+[JointPinsCardinalViewClosure](../../../lean/LogicUnity/CrossRepo/JointPinsCardinalViewClosure.lean) gives every closed slot map a unique corresponding elementary map on the rank space for the fixed rank generator and leveled system. Distinct slot maps have distinct extensions. The range consists exactly of maps approximable by application words on each bounded segment. This statement specifies its range, leaving comparison with arbitrary elementary maps as a separate issue. See [FullCheck](../../../lanes/main/i1-review-2026-12-19/FullCheck.lean).
+  rintro ⟨p,a,b,_,r,u,h⟩
+  rw [hasRankRaw_unique u (literal g p a).2] at h
+  exact h.trans (bound g p b)
+
+theorem cofinal (g : Jumps T F) (x : K) :
+    x < height F ↔ ∃ p : Mixed, p.legal ∧ Valid (p.tape T) ∧
+      ∃ r, HasRankRaw (p.tape T) r ∧ x < r := by
+  constructor
+  · rw [height,Ordinal.lt_iSup_iff]
+    rintro ⟨n,h⟩
+    obtain ⟨p,a,_,v,u⟩ := (cofinal_depth g n x).mp h
+    exact ⟨p,a,v,u⟩
+  rintro ⟨p,a,_,r,u,h⟩
+  rw [hasRankRaw_unique u (literal g p a).2] at h
+  exact h.trans (below_height g p)
+
+theorem strict_growth (g : Jumps T F) (n : ℕ) :
+    ∃ p : Mixed, p.legal ∧ p.depth = n+1 ∧
+      ∀ q : Mixed, q.legal → q.depth ≤ n → ¬ Cover p q := by
+  obtain ⟨p,a,b,_,r,u,h⟩ := (cofinal_depth g (n+1) _).mp (ceiling_strict g (Nat.lt_succ_self n))
+  rw [hasRankRaw_unique u (literal g p a).2] at h
+  have l : ¬p.depth ≤ n := fun t => (bound g p t).not_ge h.le
+  exact ⟨p,a,by omega,fun q _ k t => (bound g q k).not_ge (h.le.trans (t.mono g))⟩
+end Mixed
+
+#print axioms Mixed.sample_rank
+#print axioms Mixed.cofinal_depth
+#print axioms Mixed.cofinal
+#print axioms Mixed.strict_growth
+
+end
+end LogicUnity.CrossRepo.PointerCover.Stack
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; tail -66 PointerCoverPeak.lean; cat PointerCoverParseTape.lean |head -72; head -63 BOPathProductSquare.lean; head -70 BOPathProductRows.lean; rg 'def bo |abbrev bo ' ../../LogicUnity/Lanes |head; rg '"'^(theorem|def|structure)'"' JointPinsCardinalView{Closure,Correspond}.lean; tail -65 RealizeQiUniversality.lean; rg 'def (middle|input|example|output)|theorem (middle|example)' RealizeQi{Limit,Process,Completion}.lean" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 2737ms:
+        | succ n =>
+          rw [show stage F (n+1) = stage (largeOn F) n from Function.iterate_succ_apply _ _ _]
+          obtain ⟨z,x,y,e⟩ := r g.large w (show n < c.grade by omega)
+          exact ⟨z,x,y,e.trans (le_max_right ..)⟩
+      rw [if_neg f] at h
+      obtain ⟨z,x,y,e⟩ := r g w h
+      exact ⟨z,x,y,e.trans d.2.2⟩
+    split_ifs at h with e
+    · subst i
+      have hn : n = 0 := by omega
+      subst n
+      change ∃ z, coreBound < z ∧ F z = z ∧
+        z ≤ sectionAfter F (a.val F) (max 1 (b.val F)) (c.val F)
+      obtain ⟨x,k⟩ := (section_tail g.normal g.eps (a.val F) (max 1 (b.val F)) _).mp ⟨c.val F,rfl⟩
+      have y := sec_fix _ g.normal (g.eps.pos 0) (zero_lt_one.trans_le (le_max_left ..)) k
+      rw [sec_zero_coef] at y
+      exact ⟨_,(l rfl g).trans_lt x,y.1,le_rfl⟩
+    omega
+
+end Four
+
+namespace Mixed
+def grade (p : Mixed) := p.shape.grade
+
+theorem above (g : Jumps T F) (p : Mixed) (h : n+1 < p.grade) :
+    ceilingAt (stage F n) < p.rank F := by
+  obtain ⟨z,x,y,e⟩ := Four.peak g _ p.rooted.2 h
+  rw [stage_succ] at y
+  have j := (support g n).large
+  have t : coreBound+1 < z := by
+    have l := isPrincipal_add_omega0_opow z
+    have a := j.eps z
+    rw [y] at a
+    rw [a] at l
+    exact l x (strong.trans x)
+  have b := (offset_spec j.normal coreBound).2
+    (show coreBound < largeOn (stage F n) (coreBound+1) from
+      (lt_add_one _).trans_le j.normal.strictMono.le_apply)
+  exact (offset_next j.normal coreBound).symm.trans_lt
+    (((j.normal.strictMono (b.trans_lt t)).trans_eq y).trans_le e)
+
+theorem separated (g : Jumps T F) (p q : Mixed) (h : p.grade < q.grade) :
+    p.rank F < q.rank F := by
+  by_cases a : p.grade = 0
+  · obtain ⟨z,l,eqZ,e⟩ := Four.peak g _ q.rooted.2 (show 0 < q.shape.grade from zero_le.trans_lt h)
+    suffices p.rank F = coreBound from this.trans_lt (l.trans_le e)
+    clear h
+    clear e eqZ l z q
+    induction p generalizing F T with
+    | seed => rfl
+    | raise p ih =>
+      rw [rank_raise]
+      apply ih g.large
+      simp only [grade,shape,Four.grade] at a
+      split_ifs at a <;> simp_all [grade]
+    | move => simp [grade,shape,Four.grade] at a
+  have k : p.shape.grade ≤ p.grade-1+1 := by change p.grade ≤ _; omega
+  exact (Four.upper g p.shape k).trans (above g q (by omega))
+end Mixed
+
+#print axioms Four.peak
+#print axioms Mixed.above
+#print axioms Mixed.separated
+
+end
+end LogicUnity.CrossRepo.PointerCover.Stack
+import LogicUnity.CrossRepo.PointerCoverParseBase
+
+/-!
+# Membership in the literal language from two finite inputs
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse
+
+open Ordinal
+open scoped Ordinal
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open BOPath.Above BOPath.Above.Words BOPath.Above.Product
+open RawFrozenSuffixCopy
+open Diagram (fill baseStep following)
+variable {T L : ℕ → Pat} {F : K → K} {d i j k n o : ℕ}
+variable {P Q U V : Pat} {p q : Mixed} {w : Word}
+variable {s v : Events} {e : Event} {kids : Fin d → Mixed} {xs : List ℕ}
+variable {B D : Pat} {S : ℕ → Pat} {G : K → K} {x y : K} {r : Ordering}
+
+def InLanguage (T : ℕ → Pat) (U : Pat) := ∃ p : Mixed, p.legal ∧ p.tape T = U
+
+/-- B is the base step at position 5. The input U includes the stem. -/
+def decode (B U : Pat) : Option Mixed :=
+  if U.take stem.length = stem then readRows (extendBase B) (U.drop stem.length)
+  else none
+
+theorem decoded (g : Product.Segment T) (h : decode (T 5) U = some p) :
+    p.legal ∧ p.tape T = U := by
+  unfold decode at h
+  split at h
+  · rename_i u
+    obtain ⟨v,r⟩ := readRows_sound _ h
+    refine ⟨v,?_⟩
+    rw [(stored g).tape p,Mixed.tape,r]
+    simpa only [u] using List.take_append_drop stem.length U
+  contradiction
+
+theorem accepted (g : Product.Segment T) (v : p.legal) :
+    (decode (T 5) (p.tape T)).isSome = true := by
+  rw [decode,Mixed.tape,List.take_left,if_pos rfl,List.drop_left,
+    readRows_spec ((stored g).segment g)]
+  exact ⟨p,v,((stored g).rows p).symm⟩
+
+theorem decode_spec (g : Product.Segment T) (U : Pat) :
+    (decode (T 5) U).isSome = true ↔ InLanguage T U := by
+  constructor
+  · intro h
+    obtain ⟨p,u⟩ := Option.isSome_iff_exists.mp h
+    exact ⟨p,decoded g u⟩
+  rintro ⟨p,u,rfl⟩
+  exact accepted g u
+
+theorem decode_none (g : Product.Segment T) (U : Pat) :
+    decode (T 5) U = none ↔ ¬ InLanguage T U := by
+  rw [← decode_spec g]
+  cases decode (T 5) U <;> simp
+
+theorem literal (g : Jumps T F) (h : decode (T 5) U = some p) :
+    Valid U ∧ HasRankRaw U (p.rank F) := by
+  obtain ⟨v,rfl⟩ := decoded g.toSegment h
+  exact Mixed.literal g p v
+
+theorem unique (g : Jumps T F) (h : decode (T 5) U = some p) (l : HasRankRaw U x) :
+    p.rank F = x := hasRankRaw_unique (literal g h).2 l
+
+theorem recovery (g : Jumps T F) (f : p.legal) (h : decode (T 5) (p.tape T) = some q) :
+    q.cmp p = .eq := (cmp_eq_iff g _ _).mpr (unique g h (Mixed.literal g p f).2)
+
+/-- Even in the presence of two compilations without a common base
+step, their ranks agree at every supported base if the jump functions
+agree at the given bases. -/
+theorem same_tape (g : Jumps T F) (k : Jumps S F) (u : p.legal) (v : q.legal)
+import LogicUnity.CrossRepo.BOPathProductRank
+
+/-!
+# Five extra literal rows for the square of the BO ordinal
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Above.Product
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open LogicUnity.Lanes.AstraA6.BlockAmplification
+open RawFrozenSuffixCopy RawIsolatedProduct RawReplicaSweep RawStableCopy
+open RawTransientClosure RoadmapCone BOLiteralRankAlternatives BOGainSeriesValue
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D F : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+open LogicUnity.Lanes.AstraA8
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two
+open RawOrderedCopy RawAffineTransient RawCompletionLocality RawCompletionTransport RawAncestrySignatures
+variable {V W X Y Z : Pat} {s r t : Row×ℕ} {c d p q : ℕ}
+
+
+open Alexander313.Carlson (coreBound)
+open JointPinsFullDemandReduction
+
+def factorRows : Pat :=
+  [nodeRow 3 4,([3,4,5,6],1),BOGainLimit.rooted 6,([5,6,7,8],1),nodeRow 6 8]
+
+theorem gain_linked : Linked factorRows := by
+  intro r m
+  simp only [factorRows,List.mem_cons,List.mem_nil_iff,or_false] at m
+  rcases m with rfl|rfl|rfl|rfl|rfl
+  · exact .link (w:=[3,4,5]) rfl (by simp [High])
+  · exact .upper ⟨by simp [High],by decide⟩
+  · exact .upper ⟨by simp [High,BOGainLimit.rooted],by decide⟩
+  · exact .upper ⟨by simp [High],by decide⟩
+  · exact .link (w:=[6,8,9]) rfl (by simp [High])
+
+theorem factor_block : Block factorRows coreBound :=
+  Block.ofSolid gain_linked seed
+
+def square := put factorRows factorRows
+
+theorem square_tape :
+    square=BOGainLimit.gainLimit++
+      [nodeRow 3 9,([3,9,10,11],1),([3,9,10,11,12],2),([10,11,12,13],1),nodeRow 11 13] :=
+  by decide
+
+theorem square_exact : Root square ∧ HasRankRaw square (coreBound*coreBound) :=
+  factor_block.literal factor_block
+
+theorem square_bound : coreBound*coreBound ≤ allRankSup :=
+  below_all square_exact.1.valid square_exact.2
+
+
+end LogicUnity.CrossRepo.BOPath.Above.Product
+
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.gain_linked
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.factor_block
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.square_tape
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.square_exact
+import LogicUnity.CrossRepo.BOPathMarkerEndpoint
+import LogicUnity.CrossRepo.BOPathWordSpectrum
+
+/-!
+# Substituting a block for the first root of a connected tape
+
+Rows after the initial leaf are links or high rows. Each high row
+has at least one entry before its copy interval. In particular the
+copy can never include the first owner, whose address stays at 3.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Above.Product
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open LogicUnity.Lanes.AstraA6.BlockAmplification
+open RawFrozenSuffixCopy RawIsolatedProduct RawReplicaSweep RawStableCopy
+open RawTransientClosure RoadmapCone BOLiteralRankAlternatives BOGainSeriesValue
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D F : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+open LogicUnity.Lanes.AstraA8
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two
+open RawOrderedCopy RawAffineTransient RawCompletionLocality RawCompletionTransport RawAncestrySignatures
+variable {V W X Y Z : Pat} {s r t : Row×ℕ} {c d p q : ℕ}
+
+
+def stem : Pat := base ++ leaf
+def put (U V : Pat) := (stem++U)++liftAt 4 U.length V
+def product (U V : Pat) := U++liftAt 4 U.length V
+
+def Powered (U : Pat) (a : O) := Solid (leaf++U) a
+
+def Upper (r : Row×ℕ) := High r.1 ∧ r.2+3 ≤ r.1.length
+
+inductive Form : Row×ℕ → Prop
+  | upper {r : Row×ℕ} : Upper r → Form r
+  | link {w : Row} : w.length=3 → High w → Form ([0,1,2]++w,3)
+
+def Linked (U : Pat) := ∀ r∈U, Form r
+
+structure Block (U : Pat) (a : O) : Prop where
+  linked : Linked U
+  root : Root (stem++U)
+  rank : HasRankRaw (stem++U) a
+
+theorem Form.shell (h : Form r) : Shell r := by
+  cases h with
+  | upper t => exact .high t.1
+  | link w z => exact .node w z
+
+theorem Upper.cut (h : Upper t) (v : RowAt i t) : 4 ≤ cutLo t := by
+  have len := h.2
+  have l : 0 < t.1.length - (t.2+2) := by omega
+  have f : t.1.length - (t.2+2) < t.1.length := by omega
+  have b := List.pairwise_iff_getElem.mp v.increasing 0 _ (l.trans f) f l
+  have a := h.1 _ (List.getElem_mem (l:=t.1) (l.trans f))
+  rw [cutLo,fromEnd,List.getD_eq_getElem _ _ f]
+  omega
+
+theorem Form.map (h : Form r) {f : ℕ → ℕ} (v : ∀ x, 3 ≤ x → 3 ≤ f x)
+    (l : [0,1,2].map f=[0,1,2]) : Form (mapRow f r) := by
+  have hi {w : Row} (k : High w) : High (w.map f) := by
+    intro i m
+    obtain ⟨x,j,rfl⟩ := List.mem_map.mp m
+    exact v _ (k _ j)
+  cases h with
+  | upper t => exact .upper ⟨hi t.1,by simpa [mapRow] using t.2⟩
+../../LogicUnity/Lanes/AstraA/Named.lean:def bo : Pat := (prefix4 ++ pairs 5 1) ++ [nodeRow 5 7]
+JointPinsCardinalViewCorrespond.lean:def Represents (L : Leveled) (f : ℕ → ℕ) (F : Space o → Space o) :=
+JointPinsCardinalViewCorrespond.lean:theorem point_word (L : Leveled) (t : LTerm) (p : ℕ) :
+JointPinsCardinalViewCorrespond.lean:theorem level_injective : Function.Injective (fun p => V (P p)) :=
+JointPinsCardinalViewCorrespond.lean:theorem converges_of_objects (L : Leveled) (h : OnObjects z e F) :
+JointPinsCardinalViewCorrespond.lean:theorem uniform_iff (L : Leveled) : Uniform z e F ↔ OnObjects z e F := by
+JointPinsCardinalViewCorrespond.lean:theorem read (h : Represents z L f F) (p : ℕ) :
+JointPinsCardinalViewCorrespond.lean:theorem same_slots (p : Represents z L f F) (q : Represents z L g F) : f = g :=
+JointPinsCardinalViewCorrespond.lean:theorem same_cut (p : Represents z L f F) (q : Represents z L g G)
+JointPinsCardinalViewCorrespond.lean:theorem same_objects (p : Represents z L f F) (q : Represents z L f G) : F = G := by
+JointPinsCardinalViewClosure.lean:def Approximable (F : Space o → Space o) := ∀ n, ∃ t : LTerm, Same z n F (W t).val
+JointPinsCardinalViewClosure.lean:theorem rank_iff (L : Leveled) : Approximable z F ↔ ∃ f, Represents z L f F := by
+JointPinsCardinalViewClosure.lean:theorem closed_iff : RealizeClosedShifts.Closed L f ↔ ∃ F, Represents z L f F := by
+JointPinsCardinalViewClosure.lean:theorem represents (t : RealizeClosedShifts.Closed L f) : Represents z L f (extend z t) :=
+JointPinsCardinalViewClosure.lean:theorem elementary (t : RealizeClosedShifts.Closed L f) : Strong (extend z t) := by
+JointPinsCardinalViewClosure.lean:theorem faithful (t : RealizeClosedShifts.Closed L f) (u : RealizeClosedShifts.Closed L g) :
+JointPinsCardinalViewClosure.lean:theorem extends_word (L : Leveled) (t : LTerm) :
+JointPinsCardinalViewClosure.lean:theorem onto (L : Leveled) :
+theorem initiality :
+    ∃! f : (initial H).A → E.A, f (root H) = j ∧
+      (∀ a b, f ((initial H).app a b) = E.app (f a) (f b)) ∧
+      (∀ a b, f ((ops H).comp a b) = C.comp (f a) (f b)) := by
+  refine ⟨realize H j L,⟨eval_realize H j L .gen,
+    extend_dot (E:=canonicalAlgebra H) L (RealizeAbstractTables.interpret E j H) (interpret_dot E j H),
+    extend_comp (E:=canonicalAlgebra H) L (RealizeAbstractTables.interpret E j H)
+      (interpret_dot E j H)⟩,?_⟩
+  rintro f ⟨base,p,q⟩
+  funext x
+  obtain ⟨w,rfl⟩ := generated H x
+  rw [eval_realize]
+  induction w with
+  | gen => exact base
+  | app a b ia ib => exact (p _ _).trans (congrArg₂ E.app ia ib)
+  | comp a b ia ib => exact (q _ _).trans (congrArg₂ C.comp ia ib)
+
+theorem eval_pure (a : LTerm) : eval C j (pure a) = term E j a := by
+  induction a with
+  | gen => rfl
+  | dot a b ia ib => rw [RealizeQiComparison.pure,eval,ia,ib]; rfl
+
+theorem slot_gamma (n : ℕ) : gamma (system H) (gen H) n = start n := by
+  have e := slot_eq H (numeral n)
+  rw [index_numeral,numeral,slotOf,wordAt,eval_pure] at e
+  exact e
+
+theorem computes_initial (w : Code) : (initial H).crit (build H w) = index H w := by
+  apply start_mono.injective
+  rw [← slot_gamma H,← crit_realize H (gen H) (laws H),eval_realize]
+  exact slot_eq H w
+
+include L in
+theorem critical (w : Code) : E.crit (eval C j w) = gamma E j (index H w) := by
+  rw [← eval_realize H j L,crit_realize,computes_initial]
+
+include L in
+theorem action (w : Code) (n : ℕ) :
+    E.act (eval C j w) (gamma E j n) = gamma E j (index H (.app w (numeral n))) := by
+  rw [← critical H j L,eval,E.crit_app,numeral,eval_pure]
+  rfl
+
+include L in
+theorem pin_order (a b : Code) : pin C j a < pin C j b ↔ index H a < index H b := by
+  rw [pin,pin,critical H j L,critical H j L,(strict E j).lt_iff_lt]
+
+include L in
+theorem pin_equal (a b : Code) : pin C j a = pin C j b ↔ index H a = index H b := by
+  rw [pin,pin,critical H j L,critical H j L,(strict E j).injective.eq_iff]
+
+include L H in
+theorem equality (a b : Code) :
+    eval C j a = eval C j b ↔ ∀ n, residue n a = residue n b := by
+  rw [RealizeQiFactors.complete j L H,← RealizeQiFactors.complete (gen H) (laws H) H]
+  exact RealizeQiComparison.ext H a b
+
+end LogicUnity.CrossRepo.RealizeQiUniversality
+
+#print axioms LogicUnity.CrossRepo.RealizeQiUniversality.laws
+#print axioms LogicUnity.CrossRepo.RealizeQiUniversality.injective
+#print axioms LogicUnity.CrossRepo.RealizeQiUniversality.initiality
+#print axioms LogicUnity.CrossRepo.RealizeQiUniversality.critical
+#print axioms LogicUnity.CrossRepo.RealizeQiUniversality.action
+#print axioms LogicUnity.CrossRepo.RealizeQiUniversality.pin_order
+#print axioms LogicUnity.CrossRepo.RealizeQiUniversality.equality
+RealizeQiCompletion.lean:def input : Pat := base ++ [([0,1,2,3,4],2),([2,3,4,5],1)]
+RealizeQiCompletion.lean:def middle : Pat := base ++ [([0,1,2,3,4],2),([0,1,3,4,5],2)]
+RealizeQiCompletion.lean:def output : Pat := base ++ [([0,1,2,3,4],2),([0,1,2,3,4,5],3),([0,1,2,3,4,5,6],3)]
+RealizeQiLimit.lean:def middleDeck := copy input (source input)
+RealizeQiLimit.lean:def outputDeck := trace input (source input) [0]
+RealizeQiLimit.lean:noncomputable def exampleScheme := process H middleDeck 3
+RealizeQiLimit.lean:theorem example_limit :
+RealizeQiProcess.lean:def inputs (P : Pat) (k : ℕ) := (requests P k).insertionSort (· ≤ ·)
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; head -42 BOPathProductSquare.lean; head -40 BOPathProductRows.lean; head -54 PointerCoverGrade.lean; rg '"'^(def|theorem)'"' PointerCoverParseBound.lean; head -39 RoadmapOffset.lean; rg '"'^(def|theorem)'"' BOPathProjectionDichotomy.lean; head -31 PointerCoverPeak.lean; head -25 RealizeQiCompletion.lean; rg '"'^(namespace|theorem onto)'"' JointPinsCardinalViewClosure.lean -A4; rg -n 'def (tape|rows) ' PointerCover*.lean|head -15" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+import LogicUnity.CrossRepo.BOPathProductRank
+
+/-!
+# Five extra literal rows for the square of the BO ordinal
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Above.Product
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open LogicUnity.Lanes.AstraA6.BlockAmplification
+open RawFrozenSuffixCopy RawIsolatedProduct RawReplicaSweep RawStableCopy
+open RawTransientClosure RoadmapCone BOLiteralRankAlternatives BOGainSeriesValue
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D F : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+open LogicUnity.Lanes.AstraA8
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two
+open RawOrderedCopy RawAffineTransient RawCompletionLocality RawCompletionTransport RawAncestrySignatures
+variable {V W X Y Z : Pat} {s r t : Row×ℕ} {c d p q : ℕ}
+
+
+open Alexander313.Carlson (coreBound)
+open JointPinsFullDemandReduction
+
+def factorRows : Pat :=
+  [nodeRow 3 4,([3,4,5,6],1),BOGainLimit.rooted 6,([5,6,7,8],1),nodeRow 6 8]
+
+theorem gain_linked : Linked factorRows := by
+  intro r m
+  simp only [factorRows,List.mem_cons,List.mem_nil_iff,or_false] at m
+  rcases m with rfl|rfl|rfl|rfl|rfl
+  · exact .link (w:=[3,4,5]) rfl (by simp [High])
+  · exact .upper ⟨by simp [High],by decide⟩
+  · exact .upper ⟨by simp [High,BOGainLimit.rooted],by decide⟩
+  · exact .upper ⟨by simp [High],by decide⟩
+  · exact .link (w:=[6,8,9]) rfl (by simp [High])
+
+theorem factor_block : Block factorRows coreBound :=
+  Block.ofSolid gain_linked seed
+import LogicUnity.CrossRepo.BOPathMarkerEndpoint
+import LogicUnity.CrossRepo.BOPathWordSpectrum
+
+/-!
+# Substituting a block for the first root of a connected tape
+
+Rows after the initial leaf are links or high rows. Each high row
+has at least one entry before its copy interval. In particular the
+copy can never include the first owner, whose address stays at 3.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Above.Product
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open LogicUnity.Lanes.AstraA6.BlockAmplification
+open RawFrozenSuffixCopy RawIsolatedProduct RawReplicaSweep RawStableCopy
+open RawTransientClosure RoadmapCone BOLiteralRankAlternatives BOGainSeriesValue
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D F : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+open LogicUnity.Lanes.AstraA8
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two
+open RawOrderedCopy RawAffineTransient RawCompletionLocality RawCompletionTransport RawAncestrySignatures
+variable {V W X Y Z : Pat} {s r t : Row×ℕ} {c d p q : ℕ}
+
+
+def stem : Pat := base ++ leaf
+def put (U V : Pat) := (stem++U)++liftAt 4 U.length V
+def product (U V : Pat) := U++liftAt 4 U.length V
+
+def Powered (U : Pat) (a : O) := Solid (leaf++U) a
+
+def Upper (r : Row×ℕ) := High r.1 ∧ r.2+3 ≤ r.1.length
+
+inductive Form : Row×ℕ → Prop
+  | upper {r : Row×ℕ} : Upper r → Form r
+  | link {w : Row} : w.length=3 → High w → Form ([0,1,2]++w,3)
+import LogicUnity.CrossRepo.PointerCoverSharp
+
+/-!
+# Count only changes that reach a moving section
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack
+
+open Ordinal
+open scoped Ordinal
+
+noncomputable section
+
+
+variable {X : Type 1} [PartialOrder X]
+variable {α β γ δ : K}
+set_option maxHeartbeats 1200000
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
+variable {s t w z : Word} {P Q : Pat}
+open Script
+open BOPath.Above BOPath.Above.Words RawFrozenSuffixCopy
+variable {D : ℕ → Pat} {d a n i j p : ℕ} {r : ℕ → K}
+variable {u v : Word}
+
+variable {h : Stock d D r}
+universe u
+variable {A : Type u} {R : A → A → Prop} {f : A → K} {b : A → Pat}
+variable {η : ℕ → A}
+open BOPath.Above.Product
+variable {U V : Pat} {F : K → K} {T : ℕ → Pat}
+open Alexander313.Carlson (coreBound)
+open TransfiniteVeblenCodeSem (FixAll Diag sec_zero_coef sec_fix range_sec_mono le_diag)
+variable {x y z' l m n' : K}
+variable {G : K → K}
+open TransfiniteVeblenCodeSem (Sec mem_range_sec diag_normal)
+variable {S : ℕ → Pat}
+
+namespace Four
+
+def grade : Four → ℕ
+  | .atom _ => 0
+  | .branch i a b c =>
+    max (max (max a.grade b.grade)
+      (if i=3 then if c.grade=0 then 0 else c.grade+1 else c.grade))
+      (if i=2 then 1 else 0)
+
+theorem unchanged (t : Four) (h : t.grade = 0) (F G : K → K) :
+    t.val F = t.val G := by
+  induction t generalizing F G with
+  | atom => rfl
+  | branch i a b c p q r =>
+    rw [grade] at h
+    have u : a.grade = 0 := by omega
+theorem factor_size : factorRows.length = 5 := by decide
+theorem factor_front (T : ℕ → Pat) (p : Mixed) : ∃ W, p.rows T = factorRows ++ W := by
+theorem prefix_take (T : ℕ → Pat) (p : Mixed) :
+theorem rows_bound (T : ℕ → Pat) (p : Mixed) : 5 ≤ (p.rows T).length := by
+theorem large_length (T : ℕ → Pat) (j : ℕ) :
+theorem shift_five (g : Product.Segment T) (h : 4 < j) :
+theorem const_length (g : Product.Segment T) (h : 4 < j) :
+theorem beyond (g : Product.Segment T) (p : Mixed) (h : p.rows T ≠ factorRows) :
+theorem shortest (g : Product.Segment T) :
+import LogicUnity.CrossRepo.BOCalibrationEndpoint
+import LogicUnity.CrossRepo.AppReverseF
+
+namespace LogicUnity.CrossRepo.RoadmapOffset
+open LogicUnity.CrossRepo LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA RawBLPWellFormed
+open AppReverseF BOGainSeriesValue RawStableCopy RawStableFrontier
+
+def flat : Pat := Named.bo ++ [([0,8,9],1)]
+
+theorem same : Valid flat ∧ Stable flat ∧ HasRankRaw flat ν := by
+  exact ⟨valid_iff_syntax.mpr (by decide),stable_of_local (by decide),
+    .del (by decide) BOGainMultiplication.bo_has_compact_rank⟩
+
+theorem next : Valid (succExt Named.bo) ∧ Stable (succExt Named.bo) ∧
+    HasRankRaw (succExt Named.bo) (ν + 1) := by
+  have v : Valid Named.bo := valid_iff_syntax.mpr (by decide)
+  refine ⟨succExt_valid v,stable_of_local (by decide),.succ (succExt_case v) ?_⟩
+  rw [succExt_dropLast]
+  exact BOGainMultiplication.bo_has_compact_rank
+end LogicUnity.CrossRepo.RoadmapOffset
+#print axioms LogicUnity.CrossRepo.RoadmapOffset.same
+#print axioms LogicUnity.CrossRepo.RoadmapOffset.next
+theorem right_room (v : Valid P) (k : Stable P) (r : HasRankRaw P a) (l : b<ε₀) :
+theorem below_stable (v : Valid P) (k : Stable P) (r : HasRankRaw P a) : a<stableSup := by
+theorem below_all (v : Valid P) (r : HasRankRaw P a) : a<allRankSup := by
+theorem stable_extension (e : x<stableSup) (l : b<ε₀) : x+b<stableSup := by
+theorem all_spectrum :
+theorem stable_spectrum :
+def Cofinal (P : Pat) : Prop :=
+theorem reaches_cut (v : Valid P) (r : HasRankRaw P a) : stableSup≤a ↔ Cofinal P := by
+theorem dichotomy : allRankSup=stableSup ∨ allRankSup=stableSup+ε₀ := by
+theorem larger : allRankSup=stableSup+ε₀ ↔ ∃ P,Valid P ∧ Ranked P ∧ Cofinal P := by
+import LogicUnity.CrossRepo.PointerCoverRooted
+
+/-!
+# Exact separation of the effective levels of mixed tapes
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack
+
+open Ordinal
+open scoped Ordinal
+
+noncomputable section
+
+
+variable {X : Type 1} [PartialOrder X]
+variable {α β γ δ : K}
+set_option maxHeartbeats 1200000
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
+variable {s t w z : Word} {P Q : Pat}
+open Script
+open BOPath.Above BOPath.Above.Words RawFrozenSuffixCopy
+variable {D : ℕ → Pat} {d a n i j p : ℕ} {r : ℕ → K}
+variable {u v : Word}
+
+variable {h : Stock d D r}
+universe u
+variable {A : Type u} {R : A → A → Prop} {f : A → K} {b : A → Pat}
+variable {η : ℕ → A}
+open BOPath.Above.Product
+variable {U V : Pat} {F : K → K} {T : ℕ → Pat}
+import LogicUnity.CrossRepo.RealizeSlotLimit
+import LogicUnity.CrossRepo.RawValidCallOrder
+
+/-!
+# A transient Qi step witnessed by application
+
+Read the four-row input with a specified chart on a single normal measure.
+The copy and the answer are separate shifts. The latter is obtained by
+two applications of the least normalized generator, with doubled slots.
+Positions 3 and 7 are the request and the new image, respectively.
+-/
+
+namespace LogicUnity.CrossRepo.RealizeQiCompletion
+
+open LogicUnity.TrackA.Raw RawBLPWellFormed
+open RealizeSlotApplication RealizeSlotLimit TriplesMeasureSeeds SubtleOmega
+open ReflectionCertificates CompletionLos ReflectionCompletion ImageMover
+
+def input : Pat := base ++ [([0,1,2,3,4],2),([2,3,4,5],1)]
+def middle : Pat := base ++ [([0,1,2,3,4],2),([0,1,3,4,5],2)]
+def output : Pat := base ++ [([0,1,2,3,4],2),([0,1,2,3,4,5],3),([0,1,2,3,4,5,6],3)]
+
+theorem raw_step :
+    Valid input ∧ «case» input = .M ∧ copied input = some middle ∧ Valid middle ∧
+    fullcomp middle 4 = comp middle 4 [2] ∧ comp middle 4 [2] = output ∧
+namespace LogicUnity.CrossRepo.JointPinsRoom.CardinalGap
+open JointPins SubtleOmega TriplesMeasureSeeds CompletionLos DotBetweenSeedApplication
+open FactLogic
+set_option linter.unusedSectionVars false
+universe u v w
+--
+namespace Ground
+namespace Segment
+open LogicUnity.TrackA LaverFBridge AppRibbonCopy
+open RealizeAbstractTables LaverDoughertyJech AppDyadicCritical RealizeLaverLists
+open RealizeClosedShifts RealizeQiSource
+open Full.Limit.Stages Full.Limit.Stages.Hierarchy
+--
+namespace Rank
+open ZFSet Ordinal Order Horizon
+variable {o : Ordinal.{u}} {ho : IsSuccPrelimit o}
+local notation "Ar" => Horizon.Arrow (horizon ho)
+local notation "O" => Set.Iio o
+--
+namespace Completion
+open RealizeDyadicSlots RealizeDyadicApplication Filter
+variable (z : (universeAlgebra ho).A)
+local notation "γ" => gamma B z.val
+local notation "P" => position z.val z.prop
+--
+theorem onto (L : Leveled) :
+    Approximable z F ↔ ∃ f, ∃ t : RealizeClosedShifts.Closed L f, extend z t = F := by
+  rw [rank_iff z L]
+  constructor
+  · rintro ⟨f,q⟩
+PointerCoverMoving.lean:40:def rows (b : A → Pat) (s : Plan A) := body 3 (b ∘ s.index) s.start s.word
+PointerCoverRecursive.lean:66:def rows (T : ℕ → Pat) : Diagram → Pat
+PointerCoverRecursive.lean:71:def tape (T : ℕ → Pat) (p : Diagram) := stem ++ p.rows T
+PointerCoverMixed.lean:61:def rows (T : ℕ → Pat) : Mixed → Pat
+PointerCoverMixed.lean:67:def tape (T : ℕ → Pat) (p : Mixed) := stem ++ p.rows T
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; head -42 BOGainLimit.lean; rg 'theorem.*(eps|grade_zero|grade_eq_zero|rank_eq|zero_rank|eps_rank)' PointerCover*.lean|head -40; head -50 PointerCoverParseBound.lean; head -82 PointerCoverMixed.lean|tail -50; rg -A14 'structure (Block |Jumps )' BOPath*.lean |head -45; cat ../../../tracks/A-reflection-algebra/notes/A-R{1999,2001}.md|head -15; ls -v ../../../tracks/A-reflection-algebra/notes/A-R*.md|tail -4; rg 'Mixed.*height|height.*Mixed|height .*allRankSup|allRankSup.*height' *.lean |head -26" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+import LogicUnity.CrossRepo.BOErasedGain
+
+/-! A single literal limit of the compact BO gains.
+Its fundamental expansions repeat exactly the isolated
+donor pairs. It distinguishes a cofinal sequence of
+gains from the ordinal sum of those gains. -/
+namespace LogicUnity.CrossRepo.BOGainLimit
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open LogicUnity.Lanes.AstraA7.Resumption
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform
+open LogicUnity.CrossRepo RawBLPWellFormed RawOrderedCopy RawStableCopy RawStableFrontier
+open RawLiteralReach RawRankCutCertificates RawStablePrefixAccess RawAncestrySignatures
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+
+def seed : Pat := base++[rt 3,pt 3 4,([3,4,5,6],1)]
+
+def rooted (j : ℕ) : Row×ℕ := ([3,4,5,j,j+1],2)
+
+def pair (j : ℕ) : Pat := [rooted j,([5,j,j+1,j+2],1)]
+
+def pairs (j : ℕ) : ℕ → Pat
+  | 0 => []
+  | n+1 => pairs j n ++ pair (j+2*n)
+
+def compact (n : ℕ) : Pat := seed++pairs 6 n
+
+def gainLimit : Pat := compact 1 ++ [nodeRow 6 8]
+
+private theorem pairs_length (j n : ℕ) : (pairs j n).length=2*n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [pairs,pair,ih];omega
+
+private theorem pairs_append (j a b : ℕ) :
+    pairs j a++pairs (j+2*a) b=pairs j (a+b) := by
+  induction b with
+  | zero => simp [pairs]
+  | succ b ih =>
+    change pairs j a++(pairs (j+2*a) b++pair (j+2*a+2*b))=pairs j (a+b)++pair (j+2*(a+b))
+    rw [←List.append_assoc,ih,show j+2*a+2*b=j+2*(a+b) by omega]
+PointerCoverCeiling.lean:theorem ceiling_eps (g : Jumps T F) : (ω:K)^(ceilingAt F) = ceilingAt F := by
+PointerCoverTypeCross.lean:theorem val_eps (a : Expr) : Eps (a.val E) := a.val_eps epsilon_jump
+PointerCoverTypeNode.lean:theorem node_eps (x y z : K) : Eps (node x y z) := by
+PointerCoverTypeMark.lean:theorem mark_eps (u : Expr) : Eps (mark u) := by
+PointerCoverTypeSmall.lean:theorem basePoint_eps : Eps basePoint := by
+PointerCoverTypeSmall.lean:theorem Eps.limit (v : Eps x) : Order.IsSuccLimit x := eps_limit v
+PointerCoverTypeSmall.lean:theorem Eps.high (v : Eps x) : 1 < x := one_lt_omega0.trans_le (epsilon_ge v)
+PointerCoverTypeSmall.lean:theorem gate_eps (w : x ∈ Set.range gate) : Eps x := (gate_data w).1
+PointerCoverTypeSmall.lean:theorem target_eps : Eps target := gate_eps target_mem
+PointerCoverTypeSecond.lean:theorem cap_high (n : ℕ) : coreBound < cap n := (ceiling_spec (support epsilon_jump n)).1.1
+PointerCoverTypeSecond.lean:theorem cap_eps (n : ℕ) : Eps (cap n) := ceiling_eps (support epsilon_jump n)
+PointerCoverBetaCalculus.lean:theorem idxOf_epsilon (u : QiCode) : idxOf epsilon_jump u = idx u := by
+PointerCoverBetaCalculus.lean:theorem movingReserve_epsilon (u v : QiCode) :
+PointerCoverExactCompare.lean:theorem Expr.val_eps (g : Jumps T F) : ∀ u : Expr, (ω : K) ^ (u.val F) = u.val F
+PointerCoverExactCompare.lean:theorem optExp_lt_iff_of_eps (g : Jumps T F) (u v : Expr) (e₁ e₂ : NONote) :
+PointerCoverExactCompare.lean:theorem rank_eq_base_invariant (g₁ : Jumps T F) (g₂ : Jumps S G) (u v : Mixed) :
+PointerCoverTypeIndex.lean:theorem is_raw (A : QiCode) : HasRankRaw A.val (raw A) := (represents epsilon_jump A).2
+PointerCoverTypeIndex.lean:theorem desc_eq (A : QiCode) : (desc A).val E = raw A := (form_data epsilon_jump _).2.2
+PointerCoverTypeIndex.lean:theorem desc_clean (A : QiCode) : Clean E (desc A) := (form_data epsilon_jump _).1
+PointerCoverTypeIndex.lean:theorem raw_eps (A : QiCode) : (ω:K) ^ raw A = raw A := by
+PointerCoverTypeIndex.lean:theorem raw_first : raw firstCode = coreBound := value_pack epsilon_jump (p := .seed) True.intro
+PointerCoverTypeScale.lean:theorem lift_eps (l : Eps x) (n : ℕ) : Eps (liftBy n x) := by
+PointerCoverTypeScale.lean:theorem small_eps (i : ℕ) (u : Expr) : Eps (small i u) := by
+import LogicUnity.CrossRepo.PointerCoverParseLabels
+
+/-!
+# The least positive move cost and the effect of changing the base
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse
+
+open Ordinal
+open scoped Ordinal
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open BOPath.Above BOPath.Above.Words BOPath.Above.Product
+open RawFrozenSuffixCopy
+open Diagram (fill baseStep following)
+variable {T L : ℕ → Pat} {F : K → K} {d i j k n o : ℕ}
+variable {P Q U V : Pat} {p q : Mixed} {w : Word}
+variable {s v : Events} {e : Event} {kids : Fin d → Mixed} {xs : List ℕ}
+
+theorem factor_size : factorRows.length = 5 := by decide
+
+theorem factor_front (T : ℕ → Pat) (p : Mixed) : ∃ W, p.rows T = factorRows ++ W := by
+  induction p generalizing T with
+  | seed => exact ⟨[],(List.append_nil _).symm⟩
+  | raise p ih => exact ih (largeRows T)
+  | move p q d kids w a _ _ =>
+    obtain ⟨W,h⟩ := a T
+    rw [following_eq,assemble,firstRows,h,List.append_assoc,List.append_assoc]
+    exact ⟨_,rfl⟩
+
+theorem prefix_take (T : ℕ → Pat) (p : Mixed) :
+    (p.rows T).take 5 = factorRows := by
+  obtain ⟨_,h⟩ := factor_front T p
+  rw [h,← factor_size,List.take_left]
+
+theorem rows_bound (T : ℕ → Pat) (p : Mixed) : 5 ≤ (p.rows T).length := by
+  obtain ⟨_,h⟩ := factor_front T p
+  rw [h,List.length_append,factor_size]
+  omega
+
+theorem large_length (T : ℕ → Pat) (j : ℕ) :
+    (largeRows T j).length = (T j).length + 6 := by
+  simp [largeRows,capStep,movePosition,Product.attach,atBlock,extendBy,pairAt,placed,relabel,arityPair]
+
+theorem shift_five (g : Product.Segment T) (h : 4 < j) :
+    T j = liftAt 5 (j-5) (T 5) := by
+  rw [g.shift 5 (by decide) 5 (by decide) le_rfl,Nat.add_sub_of_le h]
+
+theorem const_length (g : Product.Segment T) (h : 4 < j) :
+    (T j).length = (T 5).length := by
+  rw [shift_five g h,lift_len]
+open TransfiniteVeblenCodeSem (FixAll Diag sec_zero_coef sec_fix range_sec_mono le_diag)
+variable {x y z' l m n' : K}
+
+/-- The position also supplies the starting tape for the first jump.
+No uniform bound is imposed on the number of children or on nesting. -/
+inductive Mixed where
+  | seed
+  | raise (t : Mixed)
+  | move (p q : Mixed) (d : ℕ) (kids : Fin d → Mixed) (word : Word)
+
+namespace Mixed
+
+def legal : Mixed → Prop
+  | .seed => True
+  | .raise t => t.legal
+  | .move p q d kids w => legal p ∧ legal q ∧ (∀ i, legal (kids i)) ∧ Allowed (lower d w)
+
+open Diagram (fill following following_spec following_length)
+
+def shape : Mixed → Four
+  | .seed => .atom 2
+  | .raise t => .branch 3 (.atom 0) (.atom 0) t.shape
+  | .move p q d kids w =>
+    .branch 2 p.shape q.shape
+      (Four.plug (weighted d (fill (.atom 0) (fun i => (kids i).shape)) w))
+
+def rank (F : K → K) (v : Mixed) := v.shape.val F
+
+def rows (T : ℕ → Pat) : Mixed → Pat
+  | .seed => factorRows
+  | .raise t => rows (largeRows T) t
+  | .move p q d kids w =>
+    following T (rows T p) (rows T q) (fill [] (fun i => rows T (kids i))) d w
+
+def tape (T : ℕ → Pat) (p : Mixed) := stem ++ p.rows T
+
+structure Exact (T : ℕ → Pat) (F : K → K) (p : Mixed) : Prop where
+  block : Product.Block (p.rows T) (p.rank F)
+  eps : (ω:K)^(p.rank F) = p.rank F
+  len : 0 < (p.rows T).length
+
+theorem rank_raise (t : Mixed) : rank F (.raise t) = rank (largeOn F) t := by
+  change max (max (0:K) 0) (rank (largeOn F) t) = _
+  simp
+
+theorem move_eq {p q : Mixed} {kids : Fin d → Mixed}
+    (u : Exact T F q) (k : ∀ i, Exact T F (kids i)) (w : Word) :
+    rank F (.move p q d kids w) = sectionAfter F (p.rank F) (q.rank F)
+      (amount (Four.val F ∘ fill (.atom 0) (fun i => (kids i).shape)) d w) := by
+  have e : ∀ i < d, Four.val F (fill (.atom 0) (fun j => (kids j).shape) i) > 0 := by
+BOPathProductRows.lean:structure Block (U : Pat) (a : O) : Prop where
+BOPathProductRows.lean-  linked : Linked U
+BOPathProductRows.lean-  root : Root (stem++U)
+BOPathProductRows.lean-  rank : HasRankRaw (stem++U) a
+BOPathProductRows.lean-
+BOPathProductRows.lean-theorem Form.shell (h : Form r) : Shell r := by
+BOPathProductRows.lean-  cases h with
+BOPathProductRows.lean-  | upper t => exact .high t.1
+BOPathProductRows.lean-  | link w z => exact .node w z
+BOPathProductRows.lean-
+BOPathProductRows.lean-theorem Upper.cut (h : Upper t) (v : RowAt i t) : 4 ≤ cutLo t := by
+BOPathProductRows.lean-  have len := h.2
+BOPathProductRows.lean-  have l : 0 < t.1.length - (t.2+2) := by omega
+BOPathProductRows.lean-  have f : t.1.length - (t.2+2) < t.1.length := by omega
+BOPathProductRows.lean-  have b := List.pairwise_iff_getElem.mp v.increasing 0 _ (l.trans f) f l
+--
+BOPathArityNext.lean:structure Jumps (T : ℕ → Pat) (F : O → O) : Prop extends Segment T where
+BOPathArityNext.lean-  normal : IsNormal F
+BOPathArityNext.lean-  eps : EpsilonRange F
+BOPathArityNext.lean-  step : Takes T F
+BOPathArityNext.lean-
+BOPathArityNext.lean-theorem Jumps.advances (s : Jumps T F) : Advances T F := by
+BOPathArityNext.lean-  refine ⟨s.toSegment,s.normal,?_⟩
+BOPathArityNext.lean-  intro U a h l
+BOPathArityNext.lean-  rw [←next_at s.normal]
+BOPathArityNext.lean-  exact s.step h (s.eps _) l
+BOPathArityNext.lean-
+BOPathArityNext.lean-
+BOPathArityNext.lean-end LogicUnity.CrossRepo.BOPath.Above.Product
+BOPathArityNext.lean-
+BOPathArityNext.lean-#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.next_spec
+# A-R1999 — Seven rows reach the transfinite Veblen section at ω
+
+20 December 2026 · Codex · [Lean] Components 4, 6, 8 and 10 · BO notation and proof heights
+
+Write C for the exact BO rank. Let h be the first value strictly above C of the section of ω^x at position ω with coefficient 1. [BOPathPositionTape](../../../lean/LogicUnity/CrossRepo/BOPathPositionTape.lean) shows that appending the **single** node with pointer 13 and label 15 to the six-row Γ construction gives h. In particular Γ_(C+1)<h. This is a statement about a new rank attained by a finite tape. The bound does not require C to have any particular index in that section.
+
+[BOPathArityAcross](../../../lean/LogicUnity/CrossRepo/BOPathArityAcross.lean) and [BOPathArityOmega](../../../lean/LogicUnity/CrossRepo/BOPathArityOmega.lean) show that the first admissible values above the input for successive finite arities form a strictly increasing sequence. The supremum is the least common fixed point above the input. [BOPathArityThread](../../../lean/LogicUnity/CrossRepo/BOPathArityThread.lean) and [BOPathArityFirstLimit](../../../lean/LogicUnity/CrossRepo/BOPathArityFirstLimit.lean) realize the cofinal dyadic subsequence by repeating two rows that retain pointers to both earlier positions. [BOPathPositionLimit](../../../lean/LogicUnity/CrossRepo/BOPathPositionLimit.lean) identifies the resulting function with the transfinite section on the entire ordinal universe.
+
+[BOPathSeriesTiers](../../../lean/LogicUnity/CrossRepo/BOPathSeriesTiers.lean) and [BOPathSeriesOmega](../../../lean/LogicUnity/CrossRepo/BOPathSeriesOmega.lean) give a primitive recursive comparison on all natural numbers of type h. The proof-height and cut codes have the same polynomial bound as [A-R1983](A-R1983.md), including the version for a finite list of transfinite bands. See [FullCheck](../../../lanes/main/i1-review-2026-12-19/FullCheck.lean).
+# A-R2001 — Independent linked patterns for position and coefficient
+
+20 December 2026 · Codex · [Lean] Components 4, 6, 8 and 10 · BO notation and proof heights
+
+For linked blocks of ranks a and b, [BOPathPositionLinked](../../../lean/LogicUnity/CrossRepo/BOPathPositionLinked.lean) and [BOPathPositionAbsorption](../../../lean/LogicUnity/CrossRepo/BOPathPositionAbsorption.lean) give a finite segment taking any nonempty linked block of epsilon rank z to the first value above z of the ordinary Veblen section at **position a and coefficient b**. Both parameters may be transfinite. The construction works relative to any supplied jump. The change of base back to ω^x follows from equality at position one and coefficient one.
+
+../../../tracks/A-reflection-algebra/notes/A-R2379.md
+../../../tracks/A-reflection-algebra/notes/A-R2380.md
+../../../tracks/A-reflection-algebra/notes/A-R2381.md
+../../../tracks/A-reflection-algebra/notes/A-R2382.md
+PointerCoverDepth.lean:theorem below_height (g : Jumps T F) (t : Mixed) : t.rank F < height F :=
+PointerCoverDepth.lean:#print axioms Mixed.below_height
+PointerCoverSharp.lean:    x < height F ↔ ∃ p : Mixed, p.legal ∧ Valid (p.tape T) ∧
+PointerCoverNormalIso.lean:  exact v.trans (Mixed.below_height g _)
+WilkenBridgePostDiagonalTransfiniteWalls.lean:height cap `muBase 1 b < postMixedIndex b δ`. -/
+StackCore.lean:      have edge := MixedTranslation.Next.height d es e m
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; rg -n 'theorem (.*|.*) :|def .*' PointerCoverMixed.lean|tail -15; sed -n '21,41p' BOPathPositionLV.lean; rg 'def Takes|structure Root |theorem .*core_power ' BOPath*.lean -A4|head -25; rg 'def (bo |prefix4 |pairs |base )' ../Lanes/AstraA/Named.lean; rg 'namespace|theorem rank_core' HeightWilkenTraceHeight.lean; rg '"'^(theorem|def|abbrev)'"' PointerCoverParseWqo.lean; ls ../../../lanes/astra/R-roadmap-2" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+45:def legal : Mixed → Prop
+52:def shape : Mixed → Four
+59:def rank (F : K → K) (v : Mixed) := v.shape.val F
+61:def rows (T : ℕ → Pat) : Mixed → Pat
+67:def tape (T : ℕ → Pat) (p : Mixed) := stem ++ p.rows T
+74:theorem rank_raise (t : Mixed) : rank F (.raise t) = rank (largeOn F) t := by
+78:theorem move_eq {p q : Mixed} {kids : Fin d → Mixed}
+91:theorem exact (g : Jumps T F) (p : Mixed) (v : p.legal) : Exact T F p := by
+118:theorem literal (g : Jumps T F) (p : Mixed) (v : p.legal) :
+variable {xs ys zs : List ℕ}
+
+open LogicUnity.Lanes.AstraA8
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two
+open RawOrderedCopy RawAffineTransient RawCompletionLocality RawCompletionTransport RawAncestrySignatures
+variable {V W X Y Z : Pat} {s r t : Row×ℕ} {c d p q : ℕ}
+
+open BOGainMultiplication (stub)
+open Alexander313.Carlson (coreBound)
+open JointPinsFullDemandReduction
+
+variable {T : ℕ → Pat} {F G : O → O}
+
+open Order (IsNormal)
+
+open FiniteArityVeblen (Sec sec_zero sec_props range_sec)
+open LogicUnity.Lanes.AstraA6 (higherDerivative higherDerivative_step rangeHierarchy
+  rangeHierarchy_zero rangeHierarchy_succ rangeHierarchy_limit rangeHierarchy_stages
+  rangeHierarchy_diag_normal finiteVeblen_eq_rangeHierarchy)
+variable {z : O} {rnk : ℕ}
+
+BOPathPositionTape.lean:theorem core_power : (ω:O)^coreBound=coreBound := by
+BOPathPositionTape.lean-  have p : (ω:O)^(ε_ coreBound)=ε_ coreBound := eps_range coreBound
+BOPathPositionTape.lean-  rwa [core_epsilon] at p
+BOPathPositionTape.lean-
+BOPathPositionTape.lean-theorem omega_block : Block (factorRows++omegaRows epsStep (slot factorRows)) omegaHeight :=
+--
+BOPathArityNext.lean:def Takes (T : ℕ → Pat) (F : O → O) :=
+BOPathArityNext.lean-  ∀ ⦃U z⦄, Block U z → (ω:O)^z=z → 0<U.length → Block (U++T (slot U)) (nextOf F z)
+BOPathArityNext.lean-
+BOPathArityNext.lean-structure Jumps (T : ℕ → Pat) (F : O → O) : Prop extends Segment T where
+BOPathArityNext.lean-  normal : IsNormal F
+--
+BOPathLive.lean:structure Root (P : Pat) : Prop where
+BOPathLive.lean-  valid : Valid P
+BOPathLive.lean-  stable : Stable P
+BOPathLive.lean-  free : NoDel P
+BOPathLive.lean-  ranked : Ranked P
+def prefix4 : Pat := base ++ [nodeRow 0 3, fourth]
+def pairs (i : ℕ) : ℕ → Pat
+def bo : Pat := (prefix4 ++ pairs 5 1) ++ [nodeRow 5 7]
+namespace LogicUnity.CrossRepo.HeightWilkenTrace
+theorem rank_coreBound :
+def source (B U : Pat) := (decode B U).getD .seed
+theorem source_spec (g : Product.Segment T) (u : InLanguage T U) :
+theorem source_tape (g : Product.Segment T) (u : InLanguage T U) :
+def covers (B D U V : Pat) :=
+theorem covers_iff : covers B D U V = true ↔
+theorem covers_refl (u : (decode B U).isSome = true) : covers B B U U = true :=
+theorem covers_trans {A W : Pat} (h : covers B D U V = true) (k : covers D A V W = true) :
+theorem covers_wqo (b f : ℕ → Pat) (u : ∀ i, (decode (b i) (f i)).isSome = true) :
+theorem covers_mono (g : Jumps T F) (k : Jumps S G) (l : F ≤ G)
+theorem uniform_wqo (t : ℕ → ℕ → Pat) (f : ℕ → Pat)
+Audit.lean
+Audit.log
+BRIEF.md
+EXCHANGE-1.md
+Front.lean
+REPORT.md
+archive
+front.log
+run.log
+run2.log
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; cat > Exchange.lean <<'EOF'
+import LogicUnity.CrossRepo.PointerCoverParseWqo
+import LogicUnity.CrossRepo.BOPathCalibrateLarge
+import LogicUnity.CrossRepo.RealizeTapePointwiseCounter
+import LogicUnity.CrossRepo.RealizeQiCompletion
+import LogicUnity.CrossRepo.RoadmapOffset
+import LogicUnity.CrossRepo.HeightWilkenTraceHeight
+import LogicUnity.CrossRepo.JointPinsCardinalViewClosure
+import LogicUnity.CrossRepo.BOPathProjectionDichotomy
+
+namespace LogicUnity.CrossRepo.RoadmapExchange
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open LogicUnity.Lanes.AstraA RealizeTapePointwise
+open BOPath.Above BOPath.Above.Product PointerCover.Stack Mixed.Parse
+open Alexander313.Carlson (coreBound)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+noncomputable def E : O → O := fun x => ε_ x
+
+#eval (decode (epsStep 5) Counter.tape).isSome
+#eval (Counter.tape.length, stem.length, factorRows.length, Named.bo.length, BOGainLimit.gainLimit.length)
+#eval BOGainLimit.gainLimit
+#eval (decode (epsStep 5) BOGainLimit.gainLimit).isSome
+#eval (List.range BOGainLimit.gainLimit.length).map fun i =>
+  (i, suitable (BOGainLimit.gainLimit.getD i ([],0)).1, RealizeQiTrace.requests BOGainLimit.gainLimit i)
+#check RealizeQiUniversality.action
+#check RealizeQiUniversality.equality
+#check JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.onto
+#check BOPath.Projection.stable_spectrum
+#check BOPath.Projection.all_spectrum
+#check BOPath.Projection.below_stable
+#check Mixed.exact
+#check core_power
+
+theorem no_counter (T : ℕ → Pat) : ¬InLanguage T Counter.tape := by
+  rintro ⟨p, _, h⟩
+  have l := congrArg List.length h
+  rw [Mixed.tape, List.length_append, show stem.length = 3 by decide,
+    show Counter.tape.length = 4 by decide] at l
+  have := rows_bound T p
+  omega
+
+theorem level_zero : ceilingAt (stage E 0) = largeVeblen (coreBound+1) :=
+  BOPath.Calibration.large_value
+
+theorem attained {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (n : ℕ) :
+    Block (factorRows ++ largeRows (lifted T n) (slot factorRows)) (ceilingAt (stage F n)) :=
+  (support g n).large.step factor_block core_power (by decide)
+
+theorem omitted {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (n : ℕ) (p : Mixed) :
+    p.rank F ≠ ceilingAt (stage F n) := by
+  by_cases h : n+1 < p.grade
+  · exact (Mixed.above g p h).ne'
+  · exact (Four.upper g p.shape (le_of_not_gt h)).ne
+
+#print axioms no_counter
+#print axioms level_zero
+#print axioms attained
+#print axioms omitted
+end LogicUnity.CrossRepo.RoadmapExchange
+EOF
+cd ../../../lean; D=../lanes/astra/R-roadmap-2; LEAN_PATH=\""'$(lake env printenv LEAN_PATH 2>/dev/null|tail -1)" lean $D/Exchange.lean >$D/Exchange.log 2>&1; v=$?; cat $D/Exchange.log; exit $v' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "cat lanes/astra/R-roadmap-2/Exchange.log|head -50; cd lean/LogicUnity/CrossRepo; sed -n '20,72p' BOPathProjectionDichotomy.lean; head -35 RealizeQiTrace.lean; rg 'def (next|.*[Jj]ump)|theorem .*height' BOPath*lean|grep -Ei 'jump|height.*(sup|rank|stage)|fixed|nextOf'|head -16" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+open RawNodeProjection RawPointerAccessible RawNumericLeaves
+open JointPinsFullDemandReduction (allRankSup)
+open Above.Words (pure_bound cap cap_lt)
+variable {s t : O}
+
+theorem right_room (v : Valid P) (k : Stable P) (r : HasRankRaw P a) (l : b<ε₀) :
+    a+b<stableSup :=
+  ((isNormal_add_right _).strictMono l).trans_le (extend_stable v k r)
+
+theorem below_stable (v : Valid P) (k : Stable P) (r : HasRankRaw P a) : a<stableSup := by
+  simpa using right_room v k r (b:=0) (cap_lt 0)
+
+theorem below_all (v : Valid P) (r : HasRankRaw P a) : a<allRankSup := by
+  have l : (0:O)<ε₀ := cap_lt 0
+  exact (lt_add_of_pos_right a l).trans_le (extend_all v r)
+
+theorem stable_extension (e : x<stableSup) (l : b<ε₀) : x+b<stableSup := by
+  obtain ⟨p,t⟩ := Ordinal.lt_iSup_iff.mp e
+  exact (add_le_add t.le le_rfl).trans_lt
+    (right_room p.property.1 p.property.2.1 (value_rank p.property.2.2) l)
+
+theorem all_spectrum :
+    (∃ P,Valid P ∧ HasRankRaw P a) ↔ a<allRankSup := by
+  constructor
+  · rintro ⟨P,v,r⟩
+    exact below_all v r
+  intro h
+  obtain ⟨p,e⟩ := Ordinal.lt_iSup_iff.mp h
+  obtain ⟨Q,t,y⟩ := realize_of_le_rank p.property.2.choose_spec e.le
+  exact ⟨_,valid_path p.property.1 t,y⟩
+
+theorem stable_spectrum :
+    (∃ P,Valid P ∧ Stable P ∧ HasRankRaw P a) ↔ a<stableSup := by
+  constructor
+  · rintro ⟨P,v,k,r⟩
+    exact below_stable v k r
+  intro h
+  obtain ⟨p,e⟩ := Ordinal.lt_iSup_iff.mp h
+  obtain ⟨Q,t,y⟩ := realize_of_le_rank (value_rank p.property.2.2) e.le
+  exact ⟨_,valid_path p.property.1 t,stable_path p.property.1 p.property.2.1 t,y⟩
+
+def Cofinal (P : Pat) : Prop :=
+  ∀ x<stableSup,∃ Q b,FirstMExit P Q ∧ HasRankRaw Q b ∧ x<b
+
+theorem reaches_cut (v : Valid P) (r : HasRankRaw P a) : stableSup≤a ↔ Cofinal P := by
+  constructor
+  · intro k x l
+    by_contra no
+    have t : CoversExits P x := fun Q e b h=>le_of_not_gt fun m=>no ⟨Q,b,e,h,m⟩
+    exact (k.trans (shadow_add v r t)).not_gt (stable_extension l (shadow_lt v))
+  · intro t
+    by_contra! h
+    obtain ⟨Q,b,e,d,k⟩ := t _ h
+import LogicUnity.CrossRepo.RealizeQiSource
+
+/-!
+# Code for inherited names and words through literal Qi steps
+
+Each point is the critical point of a code. Thus applying b to a named
+point is itself a syntactic operation, using the same application node
+as transport of a row word. The compiler runs entirely before evaluation.
+-/
+
+namespace LogicUnity.CrossRepo.RealizeQiTrace
+
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawOrderedCopy
+open LaverFBridge AppRibbonCopy AppMixedSuffix AppPartialCopy AppSemanticCompletion
+open ReflectionCompletion RealizeQiSource
+
+abbrev Deck := (ℕ → Code) × List Code
+
+def source (P : Pat) : Deck := (orbitWord, program P)
+
+def copy (P : Pat) (D : Deck) : Deck := copyData Code.app Code.app P D.1 D.2
+
+def fill (D : Deck) (i : ℕ) (T : Row) : Deck := compData Code.app D.1 D.2 i T
+
+def requests (P : Pat) (k : ℕ) :=
+  let r := P.getD k ([],0)
+  inserted P (gapLo r) (gapHi r)
+
+def complete (P : Pat) (D : Deck) (k : ℕ) := fill D (k+1) (requests P k)
+
+def schedule (P : Pat) :=
+  (List.range P.length).reverse.filter (fun k => suitable (P.getD k ([],0)).1)
+
+def finish : List ℕ → Pat → Deck → Deck
+  | [], _, D => D
+BOPathAboveBound.lean:theorem height_lower : coreBound * ω ^ (ω ^ (ω : O)) ≤ allRankSup := by
+BOPathArityNext.lean:noncomputable def nextOf (F : O → O) (z : O) := sInf {x | z<x ∧ x ∈ Set.range F}
+BOPathProductPlace.lean:def jump (pivot d x : ℕ) := if x=3 then 3 + min pivot d else sh 4 d x
+BOPathProductPlace.lean:def relabel (pivot d : ℕ) (V : Pat) := V.map (mapRow (jump pivot d))
+BOPathPositionTape.lean:theorem omega_height : (⨆ n, tierRanks (fun x=>ε_ x) coreBound n) = omegaHeight := by
+BOPathArityIterate.lean:def Rung (r : ℕ) := ∀ ⦃T F⦄, Jumps T F → Jumps (grow r T) (Sec r F 1)
+
+exec
+/usr/bin/bash -lc "tail -45 lanes/astra/R-roadmap-2/Exchange.log; cd lean/LogicUnity/CrossRepo; sed -n '110,127p' PointerCoverMixed.lean; head -21 BOPathProjectionDichotomy.lean; rg '"'^(theorem|def) '"' BOPathSuccessorOrder.lean; rg 'def .*|theorem' PointerCoverParseMinimum.lean|tail -15; rg -i 'Hₙ|height F|beyond mixed|above mixed|mixed.*supremum' ../../../tracks/A-reflection-algebra/notes/A-R2{2,3}*.md|cut -c1-225|tail -15" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 34ms:
+      intro i h
+      simp only [Function.comp_apply,fill,dif_pos h]
+      exact (k _).block
+    · rw [move_eq t k]
+      exact g.eps.atLevel g.normal _ _ _
+    rw [rows]
+    exact following_length u.len _ _ _ _ _
+
+theorem literal (g : Jumps T F) (p : Mixed) (v : p.legal) :
+    Valid (p.tape T) ∧ HasRankRaw (p.tape T) (p.rank F) :=
+  ⟨(exact g p v).block.root.valid,(exact g p v).block.rank⟩
+
+end Mixed
+
+#print axioms Mixed.rank_raise
+#print axioms Mixed.exact
+#print axioms Mixed.literal
+
+import LogicUnity.CrossRepo.BOPathProjectionTower
+
+/-!
+# Only two possible suprema of ranked valid tapes
+
+The larger value is equivalent to the existence of a single ranked
+tape whose first M outputs have cofinal ranks among stable inputs.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Projection
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open RawMacroLeaves (Ranked)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+open RawNodeProjection RawPointerAccessible RawNumericLeaves
+open JointPinsFullDemandReduction (allRankSup)
+def precedes (P : Pat) (i j : Code P) := earlierAt P i.val j.val=true
+theorem Ready.rep (h : Ready P) (i : Code P) : least P i.val (h.val i) :=
+theorem Ready.below (h : Ready P) (r : HasRankRaw P a) (i : Code P) : h.val i < a :=
+theorem Ready.ord (h : Ready P) (i j : Code P) : precedes P i j ↔ h.val i < h.val j :=
+theorem Ready.inj (h : Ready P) : Function.Injective h.val := by
+theorem Ready.onto (h : Ready P) (r : HasRankRaw P a) (l : b<a) : ∃ i,h.val i=b := by
+theorem Ready.well (h : Ready P) : IsWellOrder (Code P) (precedes P) :=
+theorem Ready.exact_type (h : Ready P) (r : HasRankRaw P a) [IsWellOrder (Code P) (precedes P)] :
+theorem Ready.exact_pos (h : Ready P) [IsWellOrder (Code P) (precedes P)] (i : Code P) :
+def leastSource (B U : Pat) : Option (ℕ × Mixed) :=
+theorem least_domain (g : Product.Segment T) :
+theorem least_spec (g : Jumps T F) (u : leastSource (T 5) U = some (n,p)) :
+theorem least_exact (g : Jumps T F) (u : leastSource (T 5) U = some (n,p)) :
+theorem least_cut (g : Jumps T F) (u : leastSource (T 5) U = some (n,p))
+def within (B U : Pat) (m : ℕ) := (decode B U).any fun p => decide (p.grade ≤ m+1)
+theorem within_spec (g : Jumps T F) (m : ℕ) :
+../../../tracks/A-reflection-algebra/notes/A-R2262.md:Let F₀ = F, Fₙ₊₁ = largeOn Fₙ. Let Hₙ be the first member of the range of Fₙ₊₁ strictly above C and H = supₙ Hₙ. [PointerCoverTower](../../../lean/LogicUnity/CrossRepo/Poi
+../../../tracks/A-reflection-algebra/notes/A-R2262.md:[PointerCoverDepth](../../../lean/LogicUnity/CrossRepo/PointerCoverDepth.lean) measures the maximum number of base changes on a path through the compiled tree. Unused inpu
+../../../tracks/A-reflection-algebra/notes/A-R2221.md:For any normal f, [WilkenIntervalNormal](../../../lean/LogicUnity/CrossRepo/WilkenIntervalNormal.lean) proves that appending a pattern for z forces height f(z). Inserting 
+../../../tracks/A-reflection-algebra/notes/A-R2266.md:The syntactic depth of [A-R2262](A-R2262.md) can count a change of base applied only to the BO seed. [PointerCoverGrade](../../../lean/LogicUnity/CrossRepo/PointerCoverGra
+../../../tracks/A-reflection-algebra/notes/A-R2266.md:[PointerCoverRooted](../../../lean/LogicUnity/CrossRepo/PointerCoverRooted.lean) proves that the position of every compiled moving section is at least C, even inside the p
+../../../tracks/A-reflection-algebra/notes/A-R2320.md:Eliminates `ClearLimits`, `PinInitial`, and `GuardTail.no_cross` from origin-fixing rigidity, rising-origin stamps (`RelativeStamp.rise`), marker lifting (`RelativeStamp.m
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; rg 'def (largeRows|capStep|movePosition|pairAt|extendBy|atBlock) ' BOPath*.lean -A6|head -53; sed -n '33,68p' BOPathSuccessorComparison.lean; ls -l ../../../lanes/astra/R-roadmap-2/Exchange.log; tail -12 ../../../lanes/astra/R-roadmap-2/Exchange.log" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+BOPathPositionLarge.lean:def largeRows (T : ℕ → Pat) := capStep (movePosition T)
+BOPathPositionLarge.lean-
+BOPathPositionLarge.lean-theorem axis_normal (v : IsNormal F) (e : EpsilonRange F) :
+BOPathPositionLarge.lean-    IsNormal (Decreasing.initial (firstLevel F)) :=
+BOPathPositionLarge.lean-  (by_position v e).initial_normal fun _=>(e.atLevel v _ _).pos 0
+BOPathPositionLarge.lean-
+BOPathPositionLarge.lean-theorem large_mem (v : IsNormal F) (e : EpsilonRange F) :
+--
+BOPathIndexFeedback.lean:def capStep (T : ℕ → Pat) (j : ℕ) :=
+BOPathIndexFeedback.lean-  T j ++ [nodeRow j (j+(T j).length)]
+BOPathIndexFeedback.lean-
+BOPathIndexFeedback.lean-theorem Segment.cap (s : Segment T) : Segment (capStep T) := by
+BOPathIndexFeedback.lean-  constructor
+BOPathIndexFeedback.lean-  · intro j g
+BOPathIndexFeedback.lean-    obtain ⟨R,e⟩ := s.head _ g
+--
+BOPathPositionExtend.lean:def extendBy (V : Pat) (A : ℕ → ℕ → Pat) (j k : ℕ) :=
+BOPathPositionExtend.lean-  A j k ++ placed (arityPair j k) V (k+(A j k).length)
+BOPathPositionExtend.lean-
+BOPathPositionExtend.lean-theorem arityPair_move (g : 4<j) (e : 4<c) (l : c ≤ i) (d k : ℕ) :
+BOPathPositionExtend.lean-    liftAt c d (arityPair j k i)=arityPair (sh c d j) (sh c d k) (i+d) := by
+BOPathPositionExtend.lean-  change liftAt c d ([readAt j k i]++[nodeRow j (i+1)]) =
+BOPathPositionExtend.lean-    [readAt (sh c d j) (sh c d k) (i+d)]++[nodeRow (sh c d j) (i+d+1)]
+--
+BOPathPositionSelf.lean:def movePosition (T : ℕ → Pat) (j : ℕ) :=
+BOPathPositionSelf.lean-  attach (atBlock []) T j ++ [readAt j (j+(attach pairAt T j).length)
+BOPathPositionSelf.lean-    (j+(attach (atBlock []) T j).length)]
+BOPathPositionSelf.lean-
+BOPathPositionSelf.lean-theorem Segment.movePosition (s : Segment T) : Segment (Product.movePosition T) := by
+BOPathPositionSelf.lean-  have p := (pair_frame.extend []).attach s
+BOPathPositionSelf.lean-  have q := pair_frame.attach s
+--
+BOPathIndexHigher.lean:def pairAt (j k : ℕ) : Pat := [back j k,nodeRow j (k+1)]
+BOPathIndexHigher.lean-
+BOPathIndexHigher.lean-def higher (V : Pat) (T : ℕ → Pat) (j : ℕ) :=
+BOPathIndexHigher.lean-  T j ++ placed (pairAt j) V (j+(T j).length)
+BOPathIndexHigher.lean-
+BOPathIndexHigher.lean-theorem higher_len (V : Pat) (T : ℕ → Pat) (j : ℕ) :
+BOPathIndexHigher.lean-    (higher V T j).length=(T j).length+2+V.length := by
+--
+BOPathPositionLinked.lean:def atBlock (V : Pat) := extendBy V pairAt
+BOPathPositionLinked.lean-
+BOPathPositionLinked.lean-theorem Block.position (k : Block V b) : Position (atBlock V) b := by
+BOPathPositionLinked.lean-  have p := k.increment position_zero
+BOPathPositionLinked.lean-  rw [zero_add] at p
+BOPathPositionLinked.lean-  exact p
+BOPathPositionLinked.lean-
+    (e : rawStep Q i = some R) : Nested P R := by
+  have f : P <+: Q.dropLast := List.prefix_of_prefix_length_le (d.prefix l.le)
+    (List.dropLast_prefix Q) (by rw [List.length_dropLast];omega)
+  exact .inl (f.trans (RawStablePrefixAccess.stable_step_prefix q.valid q.stable ⟨_,e⟩))
+
+theorem before_nil (d : Nested P Q) (l : P.length<Q.length) (p : Ready P) (q : Ready Q)
+    (r : Names P xs a) (t : Names Q [] b) : a<b := by
+  obtain ⟨_,z⟩ := p.ranked
+  have w := (DotConeDescent.strict_prefix_iff_paid q.valid q.stable z t.result.nil
+    (d.prefix l.le) p.valid.base_len).mpr ⟨[],Q,rfl,fun e=>l.ne (congrArg List.length e),t.nil.1⟩
+  exact (r.lt z).trans_le (Order.lt_succ_iff.mp w)
+
+theorem after_step (t : Names P [] b) (r : Names P (i::xs) a) : a<b := by
+  obtain ⟨Q,e,z⟩ := r.tail
+  have y : i=0 ∧ P.dropLast=Q := by simpa [rawStep,t.nil.1] using e
+  exact z.lt (y.2 ▸ t.nil.2)
+
+theorem scan_iff (p : Ready P) (q : Ready Q) (d : Nested P Q)
+    (r : Names P xs a) (t : Names Q ys b) (h : xs.length + ys.length ≤ k) :
+    scan k P Q xs ys = true ↔ a < b := by
+  induction k generalizing P Q xs ys with
+  | zero =>
+    have hx : xs=[] := List.length_eq_zero_iff.mp (by omega)
+    have hy : ys=[] := List.length_eq_zero_iff.mp (by omega)
+    subst xs ys
+    simp only [scan,decide_eq_true_eq]
+    refine ⟨fun l => before_nil d l p q r t,fun l => ?_⟩
+    rcases lt_trichotomy P.length Q.length with f|f|f
+    · exact f
+    · have e := d.equal f
+      subst Q
+      exact (l.ne (r.unique t)).elim
+    · exact (l.asymm (before_nil d.symm f q p t r)).elim
+  | succ k ih =>
+    by_cases l : P.length < Q.length
+    · rw [scan.eq_def]; dsimp only; rw [if_pos l]
+-rw-rw-r-- 1 other nobody 0 Dec 21 14:55 ../../../lanes/astra/R-roadmap-2/Exchange.log
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; rg -A3 'def attach ' BOPath*.lean; head -34 BOPathSuccessorComparison.lean; head -45 BOPathCompare.lean; head -42 BOPathSuccessorNames.lean; head -28 BOPathSuccessorOrder.lean; wc -c ../../../lanes/astra/R-roadmap-2/Exchange.log; cat ../../../lanes/astra/R-roadmap-2/Exchange.log|head -40" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+BOPathPositionFrames.lean:def attach (A : ℕ → ℕ → Pat) (T : ℕ → Pat) (j : ℕ) := T j ++ A j (j+(T j).length)
+BOPathPositionFrames.lean-def writeAt (A : ℕ → ℕ → Pat) (V : Pat) (j : ℕ) := placed (A j) V
+BOPathPositionFrames.lean-def inscribe (A : ℕ → ℕ → Pat) (V : Pat) := attach (writeAt A V)
+BOPathPositionFrames.lean-def ReachesLevel (A : ℕ → ℕ → Pat) (π : O) :=
+--
+BOPathAboveShape.lean:def attach (D : Pat) (n : ℕ) := D ++ stair (point D) n
+BOPathAboveShape.lean-
+BOPathAboveShape.lean-def run (D : Pat) (n k : ℕ) := D ++ copies (point D) (stair (point D) n) k
+BOPathAboveShape.lean-
+import LogicUnity.CrossRepo.BOPathSuccessorNames
+
+/-!
+# The same bounded path comparison works in the presence of deletion
+
+An unconsumed prefix need only be weakly lower. Once the longer
+cursor reaches its designated successor call there is an immediate
+witness of strictness over every proper prefix.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Successor
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open RawMacroLeaves (Ranked)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+
+structure Ready (P : Pat) : Prop where
+  valid : Valid P
+  stable : Stable P
+  ranked : Ranked P
+
+theorem Ready.child (h : Ready P) (e : rawStep P i=some Q) : Ready Q := by
+  obtain ⟨_,r⟩ := h.ranked
+  obtain ⟨_,_,d⟩ := rank_below_call r ⟨_,e⟩
+  exact ⟨raw_call_valid h.valid e,raw_stable h.valid h.stable ⟨_,e⟩,_,d⟩
+
+theorem move_right (d : Nested P Q) (l : P.length < Q.length) (q : Ready Q)
+    (e : rawStep Q i = some R) : Nested P R := by
+  have f : P <+: Q.dropLast := List.prefix_of_prefix_length_le (d.prefix l.le)
+import LogicUnity.CrossRepo.BOPathLive
+
+/-!
+# Comparison of arbitrary live addresses on the BO cone
+
+The two cursors are literal tapes, always comparable by prefix.
+Advance the longer cursor. It preserves the entire shorter tape as
+a prefix. At equal lengths the tapes are identical, and any two
+of their children are again comparable by prefix.
+
+No computation of ordinal names and no unbounded search occurs here.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D : Pat} {i m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+def Nested (P Q : Pat) := P <+: Q ∨ Q <+: P
+
+theorem Nested.symm (d : Nested P Q) : Nested Q P := Or.symm d
+
+theorem Nested.prefix (d : Nested P Q) (l : P.length ≤ Q.length) : P <+: Q := by
+  rcases d with f|f
+  · exact f
+  · rw [f.eq_of_length_le l]
+
+theorem Nested.equal (d : Nested P Q) (l : P.length = Q.length) : P = Q :=
+  (d.prefix l.le).eq_of_length_le l.ge
+
+theorem Nested.right (d : Nested P Q) (l : P.length < Q.length) (q : Root Q)
+    (e : rawStep Q i = some R) : Nested P R := by
+  have f : P <+: Q.dropLast := List.prefix_of_prefix_length_le (d.prefix l.le)
+    (List.dropLast_prefix Q) (by rw [List.length_dropLast];omega)
+  exact .inl (f.trans (RawStablePrefixAccess.stable_step_prefix q.valid q.stable ⟨_,e⟩))
+
+theorem Nested.lt (d : Nested P Q) (l : P.length < Q.length) (p : Root P) (q : Root Q)
+    (r : Result P xs a) (t : HasRankRaw Q b) : a < b := by
+  obtain ⟨u,h⟩ := p.ranked
+  have k := prefix_gap q.valid q.stable q.free t h (d.prefix l.le) p.valid.base_len l
+  exact (r.le h).trans_lt ((lt_add_one _).trans_le k)
+import LogicUnity.CrossRepo.BOPathCompare
+
+/-!
+# Successor addresses for every ordinal below any raw rank
+
+A name for a is a finite path to a successor call of rank a+1.
+Its immediate child has rank a. This uses the literal recursion
+for every constructor, including deletion and the transient case.
+No stability or validity assumption is needed for coverage.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Successor
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open RawMacroLeaves (Ranked)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+
+def Names (P : Pat) (xs : List ℕ) (a : O) :=
+  ∃ Q, walk rawStep P xs=some Q ∧ Raw.case Q=.successor ∧ HasRankRaw Q.dropLast a
+
+theorem Names.result (t : Names P xs a) : Result P xs (a+1) := by
+  obtain ⟨Q,w,c,r⟩ := t
+  exact ⟨Q,w,.succ c r⟩
+
+theorem Names.lt (t : Names P xs b) (r : HasRankRaw P a) : b<a :=
+  (lt_add_one b).trans_le (t.result.le r)
+
+theorem Names.unique (t : Names P xs a) (v : Names P xs b) : a=b := by
+  obtain ⟨Q,w,_,r⟩ := t
+  obtain ⟨R,u,_,s⟩ := v
+  have e := Option.some.inj (u.symm.trans w)
+  subst R
+  exact hasRankRaw_unique r s
+
+theorem Names.nil (t : Names P [] a) : Raw.case P=.successor ∧ HasRankRaw P.dropLast a := by
+  obtain ⟨Q,w,c,r⟩ := t
+  exact (Option.some.inj w).symm ▸ And.intro c r
+import LogicUnity.CrossRepo.BOPathSuccessorPrimitive
+
+/-!
+# Exact rank on the primitive recursive set of canonical codes
+
+There is no size restriction on the rank. Codes form an empty
+type for a zero tape.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Successor
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open RawMacroLeaves (Ranked)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+
+abbrev Code (P : Pat) := {n : ℕ // good P n=true}
+
+def precedes (P : Pat) (i j : Code P) := earlierAt P i.val j.val=true
+
+instance (P : Pat) : DecidableRel (precedes P) :=
+  fun i j => inferInstanceAs (Decidable (earlierAt P i.val j.val=true))
+
+noncomputable def Ready.val (h : Ready P) (i : Code P) : O :=
+0 ../../../lanes/astra/R-roadmap-2/Exchange.log
+
+exec
+/usr/bin/bash -lc "wc -c lanes/astra/R-roadmap-2/Exchange.log; cat lanes/astra/R-roadmap-2/Exchange.log|head -50; cd lean/LogicUnity/CrossRepo; tail -18 BOPathSuccessorNames.lean; rg -n 'def scan|theorem scan_iff' BOPathCompare.lean -A7; rg -n '(def largeRows|def movePosition)' BOPathPosition*.lean -A2; head -16 PointerCoverParseLabels.lean; rg -A3 'def slot ' BOPath*.lean |head; head -26 PointerCoverMixed.lean; cat /proc/meminfo|head -4" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+0 lanes/astra/R-roadmap-2/Exchange.log
+    exact ⟨j::xs,h.cons (by simpa [rawStep,c] using e j)⟩
+  | trans c e _ ih =>
+    obtain ⟨xs,h⟩ := ih l
+    exact ⟨0::xs,h.cons (by simp [rawStep,c,e])⟩
+
+theorem coverage (r : HasRankRaw P a) : (∃ xs, Names P xs b) ↔ b<a :=
+  ⟨fun ⟨_,t⟩=>t.lt r,exists_name r⟩
+
+end LogicUnity.CrossRepo.BOPath.Successor
+
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.Names.result
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.Names.lt
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.Names.unique
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.Names.nil
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.Names.tail
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.Names.cons
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.exists_name
+#print axioms LogicUnity.CrossRepo.BOPath.Successor.coverage
+62:def scan : ℕ → Pat → Pat → List ℕ → List ℕ → Bool
+63-  | 0,P,Q,_,_ => decide (P.length < Q.length)
+64-  | k+1,P,Q,xs,ys =>
+65-    if P.length < Q.length then
+66-      match ys with
+67-      | [] => true
+68-      | j::js => scan k P ((rawStep Q j).getD Q) xs js
+69-    else if Q.length < P.length then
+--
+79:theorem scan_iff (p : Root P) (q : Root Q) (d : Nested P Q)
+80-    (r : Result P xs a) (t : Result Q ys b) (h : xs.length + ys.length ≤ k) :
+81-    scan k P Q xs ys = true ↔ a < b := by
+82-  induction k generalizing P Q xs ys with
+83-  | zero =>
+84-    have hx : xs=[] := List.length_eq_zero_iff.mp (by omega)
+85-    have hy : ys=[] := List.length_eq_zero_iff.mp (by omega)
+86-    subst xs ys
+BOPathPositionSelf.lean:46:def movePosition (T : ℕ → Pat) (j : ℕ) :=
+BOPathPositionSelf.lean-47-  attach (atBlock []) T j ++ [readAt j (j+(attach pairAt T j).length)
+BOPathPositionSelf.lean-48-    (j+(attach (atBlock []) T j).length)]
+--
+BOPathPositionLarge.lean:47:def largeRows (T : ℕ → Pat) := capStep (movePosition T)
+BOPathPositionLarge.lean-48-
+BOPathPositionLarge.lean-49-theorem axis_normal (v : IsNormal F) (e : EpsilonRange F) :
+import LogicUnity.CrossRepo.PointerCoverParsePrint
+
+/-!
+# Invert the row relocations of the mixed compiler
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse
+
+open Ordinal
+open scoped Ordinal
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open BOPath.Above BOPath.Above.Words BOPath.Above.Product
+open RawFrozenSuffixCopy
+open Diagram (fill baseStep following)
+variable {T L : ℕ → Pat} {F : K → K} {d i j k n o : ℕ}
+variable {P Q U V : Pat} {p q : Mixed} {w : Word}
+BOPathProductDiagonal.lean:def slot (U : Pat) := (stem++U).length+1
+BOPathProductDiagonal.lean-
+BOPathProductDiagonal.lean-theorem slot_eq (U : Pat) : slot U = 4+U.length := by simp [slot];omega
+BOPathProductDiagonal.lean-
+--
+BOPathIntervalFull.lean:def slot (s n i : ℕ) : Fin (n+1) := ⟨min n (s+i),by omega⟩
+BOPathIntervalFull.lean-
+BOPathIntervalFull.lean-theorem segment_cert (hv : RealizesFact (FullFactDemand n) v) (w : Valid P)
+BOPathIntervalFull.lean-    (h : s+P.length+1 ≤ n) :
+--
+import LogicUnity.CrossRepo.PointerCoverPromotion
+
+/-!
+# Recursive moving tapes with independent internal base changes
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack
+
+open Ordinal
+open scoped Ordinal
+
+noncomputable section
+
+
+variable {X : Type 1} [PartialOrder X]
+variable {α β γ δ : K}
+set_option maxHeartbeats 1200000
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
+variable {s t w z : Word} {P Q : Pat}
+open Script
+open BOPath.Above BOPath.Above.Words RawFrozenSuffixCopy
+variable {D : ℕ → Pat} {d a n i j p : ℕ} {r : ℕ → K}
+variable {u v : Word}
+
+variable {h : Stock d D r}
+MemTotal:       49185836 kB
+MemFree:         8230252 kB
+MemAvailable:   26517912 kB
+Buffers:           54628 kB
+
+codex
+I found a stronger route for CROSS-ROOT. The tapes attaining successive Mixed boundaries appear to extend one another by prefix. If Lean confirms that, the existing two-cursor comparison can compare names across those roots, including ranks Mixed skips.
+exec
+/usr/bin/bash -lc "wc -c lanes/astra/R-roadmap-2/Exchange.log; head -30 lanes/astra/R-roadmap-2/Exchange.log; cd lean/LogicUnity/CrossRepo; rg 'theorem (.*|.*) :' PointerCoverTypeSmall.lean|head -11; rg 'def (height|stage|lifted)' PointerCoverTower.lean; rg '"'^(theorem|def) '"' BOPathSuccessorSearch.lean|tail -12; cat ../Lanes/AstraA/Named.lean|grep -E 'def bo |def pairs |def prefix4 |def fourth' -A3; ls ../../../lanes/astra/R-roadmap-2/" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+0 lanes/astra/R-roadmap-2/Exchange.log
+theorem basePoint_eps : Eps basePoint := by
+theorem Eps.limit (v : Eps x) : Order.IsSuccLimit x := eps_limit v
+theorem Eps.high (v : Eps x) : 1 < x := one_lt_omega0.trans_le (epsilon_ge v)
+theorem Eps.add (v : Eps x) (a : α < x) (b : β < x) : α + β < x := by
+theorem Eps.pow (v : Eps x) (a : α < x) : (ω:K)^α < x :=
+theorem Eps.mul (v : Eps x) (a : α < x) (b : β < x) : α * β < x := by
+theorem Eps.small (v : Eps x) (f : NONote) : f.repr < x := by
+theorem gate_data (w : x ∈ Set.range gate) : FixAll 2 root x :=
+theorem gate_eps (w : x ∈ Set.range gate) : Eps x := (gate_data w).1
+theorem gate_high (w : x ∈ Set.range gate) : basePoint < x := by
+theorem tier_fixes (u : FixAll 1 (tier α) x) (v : β < x) : tri α β x = x := by
+def stage (F : K → K) (n : ℕ) := largeOn^[n] F
+def lifted (T : ℕ → Pat) (n : ℕ) := largeRows^[n] T
+def height (F : K → K) := ⨆ n, ceilingAt (stage F n)
+def names (P : Pat) (n : ℕ) (a : O) := Names P (pathOf n) a
+def lastTag (Q : Option Pat) := Primitive.tag (Raw.case (Q.getD []))
+def live (P : Pat) (n : ℕ) := decide (lastTag (walk rawStep P (pathOf n))=2)
+def earlierAt (P : Pat) (m n : ℕ) := earlier P (pathOf m) (pathOf n)
+def matchAt (P : Pat) (m n : ℕ) := live P m && !earlierAt P m n && !earlierAt P n m
+theorem tag_iff (Q : Option Pat) : lastTag Q=2 ↔ ∃ R, Q=some R ∧ Raw.case R=.successor := by
+theorem live_of_ranked (h : Ranked P) : live P n=true ↔ ∃ a, names P n a := by
+theorem Ready.live_iff (h : Ready P) : live P n=true ↔ ∃ a,names P n a :=
+theorem Ready.lt (h : Ready P) (r : names P m a) (t : names P n b) :
+theorem Ready.match_iff (h : Ready P) (t : names P n a) :
+theorem named (r : HasRankRaw P a) : (∃ n, names P n b) ↔ b<a := by
+def fourth : Row × ℕ := ([0,1,2,3,4,5],2)
+def prefix4 : Pat := base ++ [nodeRow 0 3, fourth]
+
+def pair (i : ℕ) : Pat := [nodeRow 0 i, ([2,i,i+1,i+2],1)]
+def pairs (i : ℕ) : ℕ → Pat
+  | 0 => []
+  | k+1 => pairs i k ++ pair (i+2*k)
+
+def bo : Pat := (prefix4 ++ pairs 5 1) ++ [nodeRow 5 7]
+def init : Pat := prefix4 ++ [([0,1,2,3,5,6],3),([0,1,2,3,5,6,7],3),([0,1,2,3,5,6,7,8],3)]
+
+/-- A necessary length/step constraint shared by all four variable row constructors. -/
+Audit.lean
+Audit.log
+BRIEF.md
+EXCHANGE-1.md
+Exchange.lean
+Exchange.log
+Front.lean
+REPORT.md
+archive
+front.log
+run.log
+run2.log
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; cat > Cross.lean <<'EOF'
+import LogicUnity.CrossRepo.PointerCoverPeak
+import LogicUnity.CrossRepo.BOPathSuccessorSearch
+import LogicUnity.CrossRepo.BOPathProjectionDichotomy
+
+namespace LogicUnity.CrossRepo.RoadmapCross
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open BOPath BOPath.Above.Product PointerCover.Stack BOPath.Successor
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+
+def family (T : ℕ → Pat) (n : ℕ) : Pat :=
+  stem ++ (factorRows ++ largeRows (lifted T n) (slot factorRows))
+
+variable {T : ℕ → Pat} {F : O → O} (g : Jumps T F)
+
+theorem grow (T : ℕ → Pat) (n : ℕ) : family T n <+: family T (n+1) := by
+  unfold family
+  rw [show lifted T (n+1) = largeRows (lifted T n) from Function.iterate_succ_apply' _ _ _]
+  generalize largeRows (lifted T n) = S
+  unfold largeRows capStep movePosition Product.attach
+  simp only [List.append_assoc]
+  exact ⟨_,by simp only [List.append_assoc]⟩
+
+theorem ordered {n m : ℕ} (h : n ≤ m) : family T n <+: family T m := by
+  induction h with
+  | refl => exact List.prefix_refl _
+  | step _ ih => exact ih.trans (grow _ _)
+
+theorem nested (n m : ℕ) : Nested (family T n) (family T m) :=
+  (le_total n m).imp ordered ordered
+
+include g in
+theorem dataAt (n : ℕ) :
+    Ready (family T n) ∧ HasRankRaw (family T n) (ceilingAt (stage F n)) := by
+  have h := (support g n).large.step factor_block core_power (by decide)
+  exact ⟨⟨h.root.valid,h.root.stable,h.root.ranked⟩,h.rank⟩
+
+def accepts (T : ℕ → Pat) (i : ℕ × ℕ) : Bool := live (family T i.1) i.2
+def ltName (T : ℕ → Pat) (i j : ℕ × ℕ) : Bool :=
+  let x := pathOf i.2
+  let y := pathOf j.2
+  scan (x.length + y.length) (family T i.1) (family T j.1) x y
+
+def denotes (T : ℕ → Pat) (i : ℕ × ℕ) (a : O) := names (family T i.1) i.2 a
+
+include g in
+theorem domain (i : ℕ × ℕ) : accepts T i = true ↔ ∃ a, denotes T i a :=
+  (dataAt g i.1).1.live_iff
+
+include g in
+theorem comparison {i j : ℕ × ℕ} {a b : O} (p : denotes T i a) (q : denotes T j b) :
+    ltName T i j = true ↔ a < b :=
+  Successor.scan_iff (dataAt g i.1).1 (dataAt g j.1).1 (nested _ _) p q le_rfl
+
+include g in
+theorem spectrum (a : O) : (∃ i, denotes T i a) ↔ a < height F := by
+  rw [height,Ordinal.lt_iSup_iff]
+  constructor
+  · rintro ⟨⟨n,k⟩,v⟩
+    exact ⟨n,(named (dataAt g n).2).mp ⟨k,v⟩⟩
+  · rintro ⟨n,h⟩
+    obtain ⟨k,w⟩ := (named (dataAt g n).2).mpr h
+    exact ⟨(n,k),w⟩
+
+include g in
+theorem stable_bound : height F ≤ BOPath.Projection.stableSup := by
+  apply Ordinal.iSup_le
+  intro n
+  obtain ⟨r,h⟩ := dataAt g n
+  exact (BOPath.Projection.below_stable r.valid r.stable h).le
+
+#print axioms domain
+#print axioms comparison
+#print axioms spectrum
+#print axioms stable_bound
+end LogicUnity.CrossRepo.RoadmapCross
+EOF
+cd ../../../lean; D=../lanes/astra/R-roadmap-2; LEAN_PATH=\""'$(lake env printenv LEAN_PATH 2>/dev/null|tail -1)" lean $D/Cross.lean >$D/Cross.log 2>&1; v=$?; cat $D/Cross.log; exit $v' in /home/other/storage/projects/palace2/projects/logic-unity
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; wc -c *log; head -50 Exchange.log; ps -eo etime,pid,%cpu,rss,comm|head -25; rg -n '(def pathOf |namespace |"'^open )'"' ../../../lean/LogicUnity/CrossRepo/BOPathSuccessorSearch.lean|head -17; tail -20 Cross.log" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+ 48251 Audit.log
+     0 Cross.log
+     0 Exchange.log
+   215 front.log
+772976 run.log
+ 90033 run2.log
+911475 total
+    ELAPSED     PID %CPU   RSS COMMAND
+      00:00       1  0.0 16464 codex
+      00:00       2  0.0  3776 bash
+      00:00       5  0.0  3928 ps
+      00:00       6  0.0  2164 head
+12:namespace LogicUnity.CrossRepo.BOPath.Successor
+13:open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+14:open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+15:open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+16:open RawMacroLeaves (Ranked)
+17:open scoped Ordinal
+22:open Primrec
+23:open Notation (pathOf number path_number number_path)
+
+exec
+/usr/bin/bash -lc "cd lean; time timeout 8 lake env printenv LEAN_PATH 2>&1|tail -3|cut -c1-140; ls -l ../lanes/astra/R-roadmap-2/{Exchange,Cross}.log; date -u; head -8 ../lanes/astra/R-roadmap-2/Cross.log; rg 'def pathOf' LogicUnity/CrossRepo/BOPath*.lean|head -2; grep 'def (T' LogicUnity/CrossRepo/BOPathPositionLarge.lean" in /home/other/storage/projects/palace2/projects/logic-unity
+ exited 1 in 1700ms:
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/other/storag
+
+real	0m1.807s
+user	0m1.110s
+sys	0m0.724s
+-rw-rw-r-- 1 other nobody 0 Dec 21 14:57 ../lanes/astra/R-roadmap-2/Cross.log
+-rw-rw-r-- 1 other nobody 0 Dec 21 14:55 ../lanes/astra/R-roadmap-2/Exchange.log
+Mon Dec 21 20:57:40 UTC 2026
+LogicUnity/CrossRepo/BOPathCodes.lean:def pathOf (n : ℕ) := Denumerable.ofNat (List ℕ) n
+
+ exited 1 in 27679ms:
+../lanes/astra/R-roadmap-2/Cross.lean:20:40: error(lean.unknownIdentifier): Unknown identifier `Product.attach`
+../lanes/astra/R-roadmap-2/Cross.lean:40:11: error(lean.unknownIdentifier): Unknown identifier `pathOf`
+../lanes/astra/R-roadmap-2/Cross.lean:41:11: error(lean.unknownIdentifier): Unknown identifier `pathOf`
+../lanes/astra/R-roadmap-2/Cross.lean:51:8: warning: declaration uses `sorry`
+../lanes/astra/R-roadmap-2/Cross.lean:57:6: error: Ambiguous term
+  height
+Possible interpretations:
+  PointerCover.Stack.height : (PointerCover.Stack.K → PointerCover.Stack.K) →
+    LogicUnity.CrossRepo.BOPath.Above.Product.O✝
+  
+  Above.Product.height : ℕ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝
+../lanes/astra/R-roadmap-2/Cross.lean:56:66: error: unsolved goals
+T : ℕ → Pat
+F : O → O
+g : Jumps T F
+a : O
+⊢ (∃ i, denotes T i a) ↔ a < PointerCover.Stack.height F
+'LogicUnity.CrossRepo.RoadmapCross.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.spectrum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.stable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; sed -i -e 's/Product.attach/BOPath.Above.Product.attach/g' -e 's/ := pathOf/ := BOPath.Notation.pathOf/g' -e 's/\\[height,/[PointerCover.Stack.height,/' -e 's/⟨_,by simp only \\[List.append_assoc\\]⟩/⟨_,by simp only [List.append_assoc]; rfl⟩/' Cross.lean; head -6 Exchange.log
+cd ../../../lean; D=../lanes/astra/R-roadmap-2; LEAN_PATH=\""'$(lake env printenv LEAN_PATH 2>/dev/null|tail -1)" lean $D/Cross.lean >$D/Cross.log 2>&1; v=$?; cat $D/Cross.log; exit $v' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 4681ms:
+'LogicUnity.CrossRepo.RoadmapCross.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.stable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; head -50 Exchange.log; cat Cross.lean|head -31; ls -v ../../../tracks/A-reflection-algebra/notes/A-R*.md|tail -4; cat ../../../lean/LogicUnity/CrossRepo/PointerCoverParseTape.lean|head -3; rg 'theorem.*(eps_limit|isSuccLimit.*eps|eps.*isSuccLimit)' ../../../lean/LogicUnity/CrossRepo/PointerCover*.lean|head -12; tail -5 Cross.log" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+import LogicUnity.CrossRepo.PointerCoverPeak
+import LogicUnity.CrossRepo.BOPathSuccessorSearch
+import LogicUnity.CrossRepo.BOPathProjectionDichotomy
+
+namespace LogicUnity.CrossRepo.RoadmapCross
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open BOPath BOPath.Above.Product PointerCover.Stack BOPath.Successor
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+
+def family (T : ℕ → Pat) (n : ℕ) : Pat :=
+  stem ++ (factorRows ++ largeRows (lifted T n) (slot factorRows))
+
+variable {T : ℕ → Pat} {F : O → O} (g : Jumps T F)
+
+theorem grow (T : ℕ → Pat) (n : ℕ) : family T n <+: family T (n+1) := by
+  unfold family
+  rw [show lifted T (n+1) = largeRows (lifted T n) from Function.iterate_succ_apply' _ _ _]
+  generalize largeRows (lifted T n) = S
+  unfold largeRows capStep movePosition BOPath.Above.Product.attach
+  simp only [List.append_assoc]
+  exact ⟨_,by simp only [List.append_assoc]; rfl⟩
+
+theorem ordered {n m : ℕ} (h : n ≤ m) : family T n <+: family T m := by
+  induction h with
+  | refl => exact List.prefix_refl _
+  | step _ ih => exact ih.trans (grow _ _)
+
+theorem nested (n m : ℕ) : Nested (family T n) (family T m) :=
+  (le_total n m).imp ordered ordered
+
+../../../tracks/A-reflection-algebra/notes/A-R2379.md
+../../../tracks/A-reflection-algebra/notes/A-R2380.md
+../../../tracks/A-reflection-algebra/notes/A-R2381.md
+../../../tracks/A-reflection-algebra/notes/A-R2382.md
+import LogicUnity.CrossRepo.PointerCoverParseBase
+
+/-!
+../../../lean/LogicUnity/CrossRepo/PointerCoverTypeSmall.lean:theorem Eps.limit (v : Eps x) : Order.IsSuccLimit x := eps_limit v
+'LogicUnity.CrossRepo.RoadmapCross.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.stable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; sed -n '1p;3,4p;10,23p' Exchange.lean > Parser.lean; cat Parser.lean; cat Exchange.log|head -30
+cd ../../../lean; D=../lanes/astra/R-roadmap-2; LEAN_PATH=\""'$(lake env printenv LEAN_PATH 2>/dev/null|tail -1)" lean $D/Parser.lean >$D/Parser.log 2>&1; v=$?; cat $D/Parser.log; exit $v' in /home/other/storage/projects/palace2/projects/logic-unity
+ exited 1 in 4865ms:
+import LogicUnity.CrossRepo.PointerCoverParseWqo
+import LogicUnity.CrossRepo.RealizeTapePointwiseCounter
+import LogicUnity.CrossRepo.RealizeQiCompletion
+namespace LogicUnity.CrossRepo.RoadmapExchange
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open LogicUnity.Lanes.AstraA RealizeTapePointwise
+open BOPath.Above BOPath.Above.Product PointerCover.Stack Mixed.Parse
+open Alexander313.Carlson (coreBound)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+noncomputable def E : O → O := fun x => ε_ x
+
+#eval (decode (epsStep 5) Counter.tape).isSome
+#eval (Counter.tape.length, stem.length, factorRows.length, Named.bo.length, BOGainLimit.gainLimit.length)
+#eval BOGainLimit.gainLimit
+#eval (decode (epsStep 5) BOGainLimit.gainLimit).isSome
+#eval (List.range BOGainLimit.gainLimit.length).map fun i =>
+false
+(4, 3, 5, 7, 8)
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)]
+true
+../lanes/astra/R-roadmap-2/Parser.lean:18:0: error: unexpected end of input
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; wc -c *log; head -33 Exchange.log; cat Parser.log|head -30; sed -n '22,29p' Exchange.lean; cd ../../../lean/LogicUnity/CrossRepo; head -25 BOPathCalibrateLarge.lean; head -60 PointerCoverCeiling.lean |tail -26; rg '"'^(theorem|def)'"' BOPathProductSquare.lean|head -13; sed -n '33,74p' PointerCoverMixed.lean" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+ 48251 Audit.log
+   420 Cross.log
+     0 Exchange.log
+   273 Parser.log
+   215 front.log
+772976 run.log
+ 98640 run2.log
+920775 total
+false
+(4, 3, 5, 7, 8)
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)]
+true
+../lanes/astra/R-roadmap-2/Parser.lean:18:0: error: unexpected end of input
+#eval (decode (epsStep 5) BOGainLimit.gainLimit).isSome
+#eval (List.range BOGainLimit.gainLimit.length).map fun i =>
+  (i, suitable (BOGainLimit.gainLimit.getD i ([],0)).1, RealizeQiTrace.requests BOGainLimit.gainLimit i)
+#check RealizeQiUniversality.action
+#check RealizeQiUniversality.equality
+#check JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.onto
+#check BOPath.Projection.stable_spectrum
+#check BOPath.Projection.all_spectrum
+import LogicUnity.CrossRepo.BOPathCalibrateSections
+
+/-!
+# Passing to joint fixed points of every smaller position
+
+One additional summand Ω₁^Ω₁ suffices in the argument of θ₀. The new
+estimate may itself be used as the base in the section theorem.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Calibration
+open Ordinal Wilken2021 Wilken2021W22Witness
+open WilkenBridgeRelativeGammaZero WilkenBridgeRelativeSvoAndLvo
+open HeightRelBaseWilkenMuTower (nest_lt_thetaLimSup_of_ladder)
+open Above.Product
+open Alexander313.Carlson (coreBound)
+open TransfiniteVeblenCodeSem (Diag FixAll diag_normal sec_zero_coef mem_range_sec)
+open scoped Ordinal
+open Order (IsNormal)
+private abbrev O := Ordinal.{0}
+variable {x y a b π ρ α β γ δ s t u : O} {F G : O → O}
+
+local notation "X" => baseΩ (1:O)
+local notation "K" => X 1
+local notation "N" => nest X 2 1
+local notation "J" => coreBound
+
+def ceilingAt (F : K → K) := nextOf (largeOn F) coreBound
+
+theorem ceiling_spec (g : Jumps T F) :
+    IsLeast {x | coreBound < x ∧ x ∈ Set.range (largeOn F)} (ceilingAt F) :=
+  next_spec g.large.normal _
+
+theorem ceiling_eps (g : Jumps T F) : (ω:K)^(ceilingAt F) = ceilingAt F := by
+  obtain ⟨t,e⟩ := (ceiling_spec g).1.2
+  rw [←e]
+  exact g.large.eps _
+
+theorem fixed_level (g : Jumps T F) (p : x < ceilingAt F) (q : y < ceilingAt F) :
+    level x F y (ceilingAt F) = ceilingAt F := by
+  have f := ((large_mem g.normal g.eps).mp (ceiling_spec g).1.2).2 x p
+  exact (sec_fix x g.normal (g.eps.pos 0) q ⟨0,f⟩).1
+
+theorem section_fixed (g : Jumps T F) (p : x < ceilingAt F) (q : y < ceilingAt F) :
+    sectionAfter F x y (ceilingAt F) = ceilingAt F :=
+  ((section_tail g.normal g.eps x y).fixed (level_normal g.normal g.eps _ _)
+    (section_normal g.normal g.eps _ _) (g.eps.atLevel g.normal _ _)).mpr ⟨p,fixed_level g p q⟩
+
+theorem ceiling_high (g : Jumps T F) : 1 < ceilingAt F :=
+  strong.trans (ceiling_spec g).1.1
+
+theorem act_bound (g : Jumps T F) (i : Fin 3) (p : x < ceilingAt F) (q : y < ceilingAt F)
+def factorRows : Pat :=
+theorem gain_linked : Linked factorRows := by
+theorem factor_block : Block factorRows coreBound :=
+def square := put factorRows factorRows
+theorem square_tape :
+theorem square_exact : Root square ∧ HasRankRaw square (coreBound*coreBound) :=
+theorem square_bound : coreBound*coreBound ≤ allRankSup :=
+open TransfiniteVeblenCodeSem (FixAll Diag sec_zero_coef sec_fix range_sec_mono le_diag)
+variable {x y z' l m n' : K}
+
+/-- The position also supplies the starting tape for the first jump.
+No uniform bound is imposed on the number of children or on nesting. -/
+inductive Mixed where
+  | seed
+  | raise (t : Mixed)
+  | move (p q : Mixed) (d : ℕ) (kids : Fin d → Mixed) (word : Word)
+
+namespace Mixed
+
+def legal : Mixed → Prop
+  | .seed => True
+  | .raise t => t.legal
+  | .move p q d kids w => legal p ∧ legal q ∧ (∀ i, legal (kids i)) ∧ Allowed (lower d w)
+
+open Diagram (fill following following_spec following_length)
+
+def shape : Mixed → Four
+  | .seed => .atom 2
+  | .raise t => .branch 3 (.atom 0) (.atom 0) t.shape
+  | .move p q d kids w =>
+    .branch 2 p.shape q.shape
+      (Four.plug (weighted d (fill (.atom 0) (fun i => (kids i).shape)) w))
+
+def rank (F : K → K) (v : Mixed) := v.shape.val F
+
+def rows (T : ℕ → Pat) : Mixed → Pat
+  | .seed => factorRows
+  | .raise t => rows (largeRows T) t
+  | .move p q d kids w =>
+    following T (rows T p) (rows T q) (fill [] (fun i => rows T (kids i))) d w
+
+def tape (T : ℕ → Pat) (p : Mixed) := stem ++ p.rows T
+
+structure Exact (T : ℕ → Pat) (F : K → K) (p : Mixed) : Prop where
+  block : Product.Block (p.rows T) (p.rank F)
+  eps : (ω:K)^(p.rank F) = p.rank F
+  len : 0 < (p.rows T).length
+
+theorem rank_raise (t : Mixed) : rank F (.raise t) = rank (largeOn F) t := by
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; sed -i '1iimport LogicUnity.CrossRepo.RealizeQiTrace' Parser.lean
+sed -n '24p;/"'^theorem no_counter/,/''^$/p'"' Exchange.lean >> Parser.lean
+cat >> Parser.lean <<'EOF'
+#eval RealizeQiTrace.requests RealizeQiCompletion.middle 3
+#print axioms no_counter
+end LogicUnity.CrossRepo.RoadmapExchange
+EOF
+cd ../../../lean; D=../lanes/astra/R-roadmap-2; LEAN_PATH=\""'$(lake env printenv LEAN_PATH 2>/dev/null|tail -1)" lean $D/Parser.lean >$D/Parser.log 2>&1; v=$?; cat $D/Parser.log; exit $v' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 5487ms:
+false
+(4, 3, 5, 7, 8)
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)]
+true
+[(0, false, []), (1, false, []), (2, true, []), (3, false, []), (4, false, []), (5, true, []), (6, false, []),
+  (7, false, [5, 4, 3])]
+[2]
+'LogicUnity.CrossRepo.RoadmapExchange.no_counter' depends on axioms: [propext, Quot.sound]
+
+exec
+/usr/bin/bash -lc "wc -c lanes/astra/R-roadmap-2/Exchange.log; date -u; tail -18 lanes/astra/R-roadmap-2/Exchange.log; rg 'theorem .*eps_limit' lean/LogicUnity/CrossRepo/BOPath*|head -7; sed -n '25,52p' lean/LogicUnity/CrossRepo/PointerCoverTypeSmall.lean; head -40 lean/LogicUnity/CrossRepo/BOPathSuccessorSearch.lean" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+0 lanes/astra/R-roadmap-2/Exchange.log
+Mon Dec 21 20:58:38 UTC 2026
+lean/LogicUnity/CrossRepo/BOPathIndexTail.lean:theorem eps_limit (e : (ω:O)^x=x) : Order.IsSuccLimit x := by
+lean/LogicUnity/CrossRepo/BOPathPositionBounds.lean:theorem large_limit : Order.IsSuccLimit largeHeight := eps_limit large_power
+variable {A B C D H : QiCode}
+variable {xs ys : List QiCode}
+open TransfiniteVeblenCodeSem (sec_normal sec_pos diag_normal range_sec_base)
+open TransfiniteVeblenCodeFinite (fin_sec_eq)
+noncomputable section
+
+def basePoint : K := Sec 0 root 1 0
+
+def Eps (x : K) := (ω:K)^x = x
+
+theorem basePoint_eps : Eps basePoint := by
+  have h := (sec_fix 0 root_normal root_pos (zero_lt_one (α := K))
+    (z := basePoint) ⟨0,rfl⟩).1
+  rw [sec_zero_coef] at h
+  exact h
+
+theorem Eps.limit (v : Eps x) : Order.IsSuccLimit x := eps_limit v
+
+theorem Eps.high (v : Eps x) : 1 < x := one_lt_omega0.trans_le (epsilon_ge v)
+
+theorem Eps.add (v : Eps x) (a : α < x) (b : β < x) : α + β < x := by
+  exact ((isPrincipal_add_omega0_opow x) (a.trans_eq v.symm) (b.trans_eq v.symm)).trans_eq v
+
+theorem Eps.pow (v : Eps x) (a : α < x) : (ω:K)^α < x :=
+  (root_normal.strictMono a).trans_eq v
+
+theorem Eps.mul (v : Eps x) (a : α < x) (b : β < x) : α * β < x := by
+  have y := isPrincipal_mul_omega0_opow_opow x
+import LogicUnity.CrossRepo.BOPathSuccessorComparison
+import LogicUnity.CrossRepo.BOPathPrimitiveCodes
+
+/-!
+# Deciding which numbers name a successor call
+
+A successful walk ending in a successor call has a ranked child
+whenever the starting pattern is ranked. Only the comparison
+of two such names uses stability.
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Successor
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA7
+open RawBLPWellFormed RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open RawMacroLeaves (Ranked)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+open Primrec
+open Notation (pathOf number path_number number_path)
+
+def names (P : Pat) (n : ℕ) (a : O) := Names P (pathOf n) a
+
+def lastTag (Q : Option Pat) := Primitive.tag (Raw.case (Q.getD []))
+
+def live (P : Pat) (n : ℕ) := decide (lastTag (walk rawStep P (pathOf n))=2)
+
+def earlierAt (P : Pat) (m n : ℕ) := earlier P (pathOf m) (pathOf n)
+
+def matchAt (P : Pat) (m n : ℕ) := live P m && !earlierAt P m n && !earlierAt P n m
+
+theorem tag_iff (Q : Option Pat) : lastTag Q=2 ↔ ∃ R, Q=some R ∧ Raw.case R=.successor := by
+  cases Q with
+  | none => exact iff_of_false (by decide) (by simp)
+  | some q =>
+    have tag : lastTag (some q)=2 ↔ Raw.case q=.successor := by
+      change Primitive.tag (Raw.case q)=2 ↔ _
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; cat > Boundary.lean <<'EOF'
+import LogicUnity.CrossRepo.PointerCoverPeak
+import LogicUnity.CrossRepo.BOPathCalibrateLarge
+import LogicUnity.CrossRepo.BOPathProjectionDichotomy
+
+namespace LogicUnity.CrossRepo.RoadmapBoundary
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open BOPath.Above.Product PointerCover.Stack
+open Alexander313.Carlson (coreBound)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+
+theorem level_zero : ceilingAt (stage (fun x => ε_ x) 0) = largeVeblen (coreBound+1) := by
+  rw [stage, Function.iterate_zero_apply]
+  exact BOPath.Calibration.large_value
+
+theorem omitted {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (n : ℕ) (p : Mixed) :
+    p.rank F ≠ ceilingAt (stage F n) := by
+  by_cases h : n+1 < p.grade
+  · exact (Mixed.above g p h).ne'
+  · exact (Four.upper g p.shape (le_of_not_gt h)).ne
+
+theorem interior {T : ℕ → Pat} {F : O → O} (g : Jumps T F) :
+    coreBound + 1 < ceilingAt F := by
+  have v := isPrincipal_add_omega0_opow (ceilingAt F)
+  rw [ceiling_eps g] at v
+  exact v (ceiling_spec g).1.1 (ceiling_high g)
+
+theorem missed_succ {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (p : Mixed) (l : p.legal) :
+    p.rank F ≠ coreBound+1 := by
+  have v := isPrincipal_add_omega0_opow (p.rank F)
+  rw [(Mixed.exact g p l).eps] at v
+  intro e
+  rw [e] at v
+  exact (lt_irrefl _) (v (lt_add_one _) (strong.trans (lt_add_one _)))
+
+theorem exists_inside : ∃ P, Valid P ∧ HasRankRaw P (coreBound+1) := by
+  have h := large_block
+  apply BOPath.Projection.all_spectrum.mpr
+  exact (interior epsilon_jump).trans (BOPath.Projection.below_all h.root.valid h.rank)
+
+#print axioms level_zero
+#print axioms omitted
+#print axioms interior
+#print axioms missed_succ
+#print axioms exists_inside
+end LogicUnity.CrossRepo.RoadmapBoundary
+EOF
+cd ../../../lean; D=../lanes/astra/R-roadmap-2; LEAN_PATH=\""'$(lake env printenv LEAN_PATH 2>/dev/null|tail -1)" timeout 50 lean $D/Boundary.lean >$D/Boundary.log 2>&1; v=$?; cat $D/Boundary.log; exit $v' in /home/other/storage/projects/palace2/projects/logic-unity
+ exited 1 in 4982ms:
+../lanes/astra/R-roadmap-2/Boundary.lean:13:6: error: Ambiguous term
+  stage
+Possible interpretations:
+  PointerCover.Stack.stage : (PointerCover.Stack.K → PointerCover.Stack.K) →
+    ℕ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝
+  
+  BOPath.Above.Product.stage : ∀ (n : ℕ),
+    BOPath.Above.Solid (BOPath.Above.climb BOLiteralRankAlternatives.gainBody 4 n) (BOPath.Above.Product.height n)
+../lanes/astra/R-roadmap-2/Boundary.lean:12:88: error: unsolved goals
+⊢ ceilingAt (PointerCover.Stack.stage (fun x => ε_ x) 0) = largeVeblen (coreBound + 1)
+'LogicUnity.CrossRepo.RoadmapBoundary.level_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.missed_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.exists_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; wc -c {Exchange,Boundary}.log; head -22 Boundary.log; head -14 Exchange.log; cd ../../../lean/LogicUnity/CrossRepo; rg -n 'def (strong|.*Height)|theorem strong ' BOPath*lean|head -10; head -40 JointPinsCardinalViewClosure.lean; tail -20 JointPinsCardinalViewClosure.lean; rg '"'^(theorem|def)'"' RealizeQiCompletion.lean|head -12; rg '"'^(theorem|def)'"' PointerCoverParseWqo.lean|tail -9" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+   0 Exchange.log
+1171 Boundary.log
+1171 total
+../lanes/astra/R-roadmap-2/Boundary.lean:13:6: error: Ambiguous term
+  stage
+Possible interpretations:
+  PointerCover.Stack.stage : (PointerCover.Stack.K → PointerCover.Stack.K) →
+    ℕ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝
+  
+  BOPath.Above.Product.stage : ∀ (n : ℕ),
+    BOPath.Above.Solid (BOPath.Above.climb BOLiteralRankAlternatives.gainBody 4 n) (BOPath.Above.Product.height n)
+../lanes/astra/R-roadmap-2/Boundary.lean:12:88: error: unsolved goals
+⊢ ceilingAt (PointerCover.Stack.stage (fun x => ε_ x) 0) = largeVeblen (coreBound + 1)
+'LogicUnity.CrossRepo.RoadmapBoundary.level_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.missed_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.exists_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+BOPathSeriesGammaOrder.lean:25:noncomputable def gammaHeights := orbit (fun x=>ε_ x) coreBound
+BOPathPositionLV.lean:70:noncomputable def largeHeight := nextOf largeVeblen coreBound
+BOPathPositionTape.lean:44:noncomputable def omegaHeight := nextOf (level ω omegaPower 1) coreBound
+BOPathSeriesOmega.lean:25:noncomputable def tieredHeights := tierRanks (fun x=>ε_ x) coreBound
+BOPathProductSelfLimit.lean:34:noncomputable def diagonalHeight (a : O) (n : ℕ) := (fun x : O=>x^x)^[n] a
+BOPathProductIteration.lean:74:noncomputable def endHeight (a : O) := nfp (fun x : O=>a^x) 1
+BOPathSeriesCapacity.lean:30:noncomputable def lvAxis (i j : ℕ) := lvHeights (common lvTapes i j+1)
+BOPathSeriesLarge.lean:24:noncomputable def lvHeights := axisStage (fun x=>ε_ x) coreBound
+BOPathProductScheme.lean:48:theorem strong : 1 < coreBound :=
+import LogicUnity.CrossRepo.JointPinsCardinalViewCorrespond
+
+/-!
+# The two closures correspond bijectively
+
+The closure on the rank side can be described using a whole
+bounded cut at a time. No elementary-map or movement hypothesis
+is needed in its definition.
+-/
+namespace LogicUnity.CrossRepo.JointPinsRoom.CardinalGap
+open JointPins SubtleOmega TriplesMeasureSeeds CompletionLos DotBetweenSeedApplication
+open FactLogic
+set_option linter.unusedSectionVars false
+universe u v w
+
+namespace Ground
+namespace Segment
+open LogicUnity.TrackA LaverFBridge AppRibbonCopy
+open RealizeAbstractTables LaverDoughertyJech AppDyadicCritical RealizeLaverLists
+open RealizeClosedShifts RealizeQiSource
+open Full.Limit.Stages Full.Limit.Stages.Hierarchy
+
+namespace Rank
+open ZFSet Ordinal Order Horizon
+variable {o : Ordinal.{u}} {ho : IsSuccPrelimit o}
+local notation "Ar" => Horizon.Arrow (horizon ho)
+local notation "O" => Set.Iio o
+local notation "V" => levels o
+local notation "A" => universeAlgebra ho
+local notation "B" => Horizon.algebra (horizon ho)
+variable {a b l : (horizon ho).Arrow}
+variable {i j k d : Set.Iio o} {x y c r : Space o}
+
+namespace Completion
+open RealizeDyadicSlots RealizeDyadicApplication Filter
+variable (z : (universeAlgebra ho).A)
+local notation "γ" => gamma B z.val
+local notation "P" => position z.val z.prop
+local notation "W" => applied z.val
+variable {L : Leveled} {s t : LTerm} {p q n m : ℕ}
+    have t := (closed_iff z).mpr ⟨F,q⟩
+    exact ⟨f,t,same_objects z (represents z t) q⟩
+  rintro ⟨f,t,rfl⟩
+  exact ⟨f,represents z t⟩
+
+end Completion
+end Rank
+
+end Segment
+end Ground
+
+end LogicUnity.CrossRepo.JointPinsRoom.CardinalGap
+
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.rank_iff
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.closed_iff
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.represents
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.elementary
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.faithful
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.extends_word
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.onto
+def input : Pat := base ++ [([0,1,2,3,4],2),([2,3,4,5],1)]
+def middle : Pat := base ++ [([0,1,2,3,4],2),([0,1,3,4,5],2)]
+def output : Pat := base ++ [([0,1,2,3,4],2),([0,1,2,3,4,5],3),([0,1,2,3,4,5,6],3)]
+theorem raw_step :
+def slots (top i : ℕ) := if i = 0 then 0 else if i ≤ 3 then i + 1 else
+theorem slots_mono {t : ℕ} (h : 7 ≤ t) : StrictMono (slots t) := by
+def copySlot (i : ℕ) := if i < 3 then i else if i = 3 then 4 else i+2
+theorem copy_critical : Critical copySlot 3 := by
+def j := twice generator
+def k := app j j 0
+def r := app k j 0
+def q := app j r 0
+theorem source_spec (g : Product.Segment T) (u : InLanguage T U) :
+theorem source_tape (g : Product.Segment T) (u : InLanguage T U) :
+def covers (B D U V : Pat) :=
+theorem covers_iff : covers B D U V = true ↔
+theorem covers_refl (u : (decode B U).isSome = true) : covers B B U U = true :=
+theorem covers_trans {A W : Pat} (h : covers B D U V = true) (k : covers D A V W = true) :
+theorem covers_wqo (b f : ℕ → Pat) (u : ∀ i, (decode (b i) (f i)).isSome = true) :
+theorem covers_mono (g : Jumps T F) (k : Jumps S G) (l : F ≤ G)
+theorem uniform_wqo (t : ℕ → ℕ → Pat) (f : ℕ → Pat)
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2; sed -i 's/rw \\[stage,/rw [PointerCover.Stack.stage,/' Boundary.lean
+cd ../../../lean; D=../lanes/astra/R-roadmap-2; LEAN_PATH=\""'$(lake env printenv LEAN_PATH 2>/dev/null|tail -1)" timeout 50 lean $D/Boundary.lean >$D/Boundary.log 2>&1; v=$?; cat $D/Boundary.log; exit $v' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 212767ms:
+false
+(4, 3, 5, 7, 8)
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)]
+true
+[(0, false, []), (1, false, []), (2, true, []), (3, false, []), (4, false, []), (5, true, []), (6, false, []),
+  (7, false, [5, 4, 3])]
+LogicUnity.CrossRepo.RealizeQiUniversality.action.{u_1, u_2} (H : AppDyadicCritical.Leveled) {α : Type u_1}
+  [LinearOrder α] [WellFoundedLT α] {E : EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} (j : E.A)
+  (L : RealizeLaverLists.Laver E C) (w : RealizeQiSource.Code) (n : ℕ) :
+  E.act (RealizeQiSource.eval C j w) (RealizeAbstractTables.gamma E j n) =
+    RealizeAbstractTables.gamma E j (RealizeQiComparison.index H (w.app (RealizeQiComparison.numeral n)))
+LogicUnity.CrossRepo.RealizeQiUniversality.equality.{u_1, u_2} (H : AppDyadicCritical.Leveled) {α : Type u_1}
+  [LinearOrder α] [WellFoundedLT α] {E : EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} (j : E.A)
+  (L : RealizeLaverLists.Laver E C) (a b : RealizeQiSource.Code) :
+  RealizeQiSource.eval C j a = RealizeQiSource.eval C j b ↔
+    ∀ (n : ℕ), RealizeQiComparison.residue n a = RealizeQiComparison.residue n b
+LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.onto.{u} {o : Ordinal.{u}}
+  {ho : Order.IsSuccPrelimit o} (z : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).A)
+  {F : JointPinsRoom.Full.Limit.Stages.Hierarchy.Space o → JointPinsRoom.Full.Limit.Stages.Hierarchy.Space o}
+  (L : AppDyadicCritical.Leveled) :
+  JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.Approximable z F ↔
+    ∃ f, ∃ (t : RealizeClosedShifts.Closed L f), JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.extend z t = F
+LogicUnity.CrossRepo.BOPath.Projection.stable_spectrum {a : LogicUnity.CrossRepo.BOPath.Projection.O✝} :
+  (∃ P, Valid P ∧ Lanes.AstraA2.Stable P ∧ HasRankRaw P a) ↔ a < BOPath.Projection.stableSup
+LogicUnity.CrossRepo.BOPath.Projection.all_spectrum {a : LogicUnity.CrossRepo.BOPath.Projection.O✝} :
+  (∃ P, Valid P ∧ HasRankRaw P a) ↔ a < JointPinsFullDemandReduction.allRankSup
+LogicUnity.CrossRepo.BOPath.Projection.below_stable {P : Pat} {a : LogicUnity.CrossRepo.BOPath.Projection.O✝}
+  (v : Valid P) (k : Lanes.AstraA2.Stable P) (r : HasRankRaw P a) : a < BOPath.Projection.stableSup
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.exact {F : PointerCover.Stack.K → PointerCover.Stack.K} {T : ℕ → Pat}
+  (g : Jumps T F) (p : Mixed) (v : p.legal) : Mixed.Exact T F p
+LogicUnity.CrossRepo.BOPath.Above.Product.core_power : ω ^ coreBound = coreBound
+'LogicUnity.CrossRepo.RoadmapExchange.no_counter' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.level_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ succeeded in 5216ms:
+'LogicUnity.CrossRepo.RoadmapBoundary.level_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.missed_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.exists_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; rg 'largeRows|largeOn' -l |grep -vE 'PointerCover|"'^BOPath(Calibrate|Position)'"'|head -60; rg 'theorem (.*mono|.*lt.*|.*step|.*eq.*|.*bound)' BOPathSeriesLarge.lean|tail -16; head -55 BOPathSeriesLarge.lean; rg '"'^(theorem|def)'"' BOPathSuccessorPrimitive.lean|tail -10; tail -30 PointerCoverParseWqo.lean; head -30 RealizeQiCompletion.lean|tail -12; ls -v ../../../tracks/A-reflection-algebra/notes/A-R*.md|tail -3" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 482ms:
+BOPathSeriesAxis.lean
+BOPathProjectionNamedTicks.lean
+theorem lv_free {Γ : Sequent}
+theorem lv_run {ξ : O} {Γ : Sequent} {r : List O} (p : ∀ y∈r, y ≤ lvPos j)
+import LogicUnity.CrossRepo.BOPathSeriesAxis
+
+/-!
+# Comparison and transfinite cut elimination above BO at the large Veblen fixed point
+-/
+
+namespace LogicUnity.CrossRepo.BOPath.Series
+open LogicUnity.TrackA.Raw
+open RawCallOrder RawLiteralReach RawRankCutCertificates
+open Primrec
+open Notation (pathOf number path_number number_path)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {i j m n k : ℕ} {x y a b : O} {P Q : Pat}
+variable {xs ys : List ℕ}
+open Above.Product RawTransientClosure
+open Alexander313.Carlson (coreBound)
+open Ordinal
+variable {U V : Pat} {T : ℕ → Pat} {F : O → O}
+open CarlsonRankedBetaCalculus
+
+def lvTapes := alongAxis factorRows epsStep
+
+noncomputable def lvHeights := axisStage (fun x=>ε_ x) coreBound
+
+theorem lv_chain : Chain lvTapes lvHeights :=
+  axis_chain epsilon_jump factor_block core_power (by decide)
+
+theorem lv_stages : ClosedStages lvHeights :=
+  axis_stages base_step.normal eps_range _
+
+abbrev lvOrder := precedes lvTapes
+
+instance lv_well : IsWellOrder ℕ lvOrder := lv_chain.well
+
+theorem lv_pr : PrimrecRel lvOrder := lv_chain.precedes_pr
+
+theorem lv_type : Ordinal.type lvOrder = largeHeight :=
+  lv_chain.exact_type.trans (axis_sup base_step.normal eps_range _)
+
+noncomputable abbrev lvPos (i : ℕ) := Ordinal.typein lvOrder i
+
+def lvCode := reserve lvTapes
+
+theorem lvCode_pr : Primrec₂ lvCode := lv_chain.reserve_pr
+
+theorem lv_le (i j : ℕ) :
+    let m := max i j
+    let k := m*m+m+2
+    lvCode i j ≤ k*k+k := lv_chain.reserve_le i j
+
+theorem lv_rank (i j : ℕ) : veblen (lvPos j) (lvPos i) ≤ lvPos (lvCode i j) := by
+  simp only [lvPos,lv_chain.exact_pos]
+  exact lv_chain.reserve_room lv_stages le_rfl (lv_chain.initial_room i j)
+
+theorem live_pr (s : Primrec p) (t : Primrec u) : Primrec fun x=>live (p x) (u x) :=
+theorem earlier_pr (s : Primrec p) (t : Primrec u) (r : Primrec v) :
+theorem match_pr (s : Primrec p) (t : Primrec u) (r : Primrec v) :
+theorem canon_pr (s : Primrec p) (t : Primrec u) :
+theorem good_pr (s : Primrec p) (t : Primrec u) :
+theorem uniform : Primrec₂ good ∧ Primrec₂ canon ∧
+theorem covers_wqo (b f : ℕ → Pat) (u : ∀ i, (decode (b i) (f i)).isSome = true) :
+    ∃ i j, i < j ∧ covers (b i) (b j) (f i) (f j) = true := by
+  obtain ⟨i,j,l,h⟩ := Mixed.wqo fun i => source (b i) (f i)
+  exact ⟨i,j,l,covers_iff.mpr ⟨u _,u _,h⟩⟩
+
+theorem covers_mono (g : Jumps T F) (k : Jumps S G) (l : F ≤ G)
+    (h : covers (T 5) (S 5) U V = true)
+    (a : HasRankRaw U x) (b : HasRankRaw V y) : x ≤ y := by
+  obtain ⟨u,v,d⟩ := covers_iff.mp h
+  have r := source_spec g.toSegment ((decode_spec g.toSegment _).mp u)
+  have t := source_spec k.toSegment ((decode_spec k.toSegment _).mp v)
+  rw [← unique g r a,← unique k t b]
+  exact (d.mono g).trans (Four.base g k l _)
+
+theorem uniform_wqo (t : ℕ → ℕ → Pat) (f : ℕ → Pat)
+    (g : ∀ i, Product.Segment (t i)) (v : ∀ i, InLanguage (t i) (f i)) :
+    ∃ i j, i < j ∧ covers (t i 5) (t j 5) (f i) (f j) = true ∧
+      ∀ F G, Jumps (t i) F → Jumps (t j) G → F ≤ G →
+        ∀ x y : K, HasRankRaw (f i) x → HasRankRaw (f j) y → x ≤ y := by
+  obtain ⟨i,j,l,h⟩ := covers_wqo (fun i => t i 5) f
+    fun i => (decode_spec (g i) _).mpr (v i)
+  exact ⟨i,j,l,h,fun _ _ a b z _ _ => covers_mono a b z h⟩
+
+#print axioms source_tape
+#print axioms covers_trans
+#print axioms covers_wqo
+#print axioms covers_mono
+#print axioms uniform_wqo
+
+end LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse
+def input : Pat := base ++ [([0,1,2,3,4],2),([2,3,4,5],1)]
+def middle : Pat := base ++ [([0,1,2,3,4],2),([0,1,3,4,5],2)]
+def output : Pat := base ++ [([0,1,2,3,4],2),([0,1,2,3,4,5],3),([0,1,2,3,4,5,6],3)]
+
+theorem raw_step :
+    Valid input ∧ «case» input = .M ∧ copied input = some middle ∧ Valid middle ∧
+    fullcomp middle 4 = comp middle 4 [2] ∧ comp middle 4 [2] = output ∧
+    M input = some output ∧ Valid output := by
+  refine ⟨valid_iff_syntax.mpr ?_, rfl, rfl, valid_iff_syntax.mpr ?_,
+    rfl,rfl,rfl,valid_iff_syntax.mpr ?_⟩ <;> decide
+
+/-- The same first five slots, then the old top 9, copied top 8,
+../../../tracks/A-reflection-algebra/notes/A-R2381.md
+../../../tracks/A-reflection-algebra/notes/A-R2382.md
+../../../tracks/A-reflection-algebra/notes/A-R2383.md
+
+context compacted
+codex
+Lean confirmed that the boundary tapes extend one another by prefix. Their names cover every rank below H, and the existing comparison works across those roots. The parser also rejected `rank_counter`, so that example leaves the Mixed chart question open.
+exec
+/usr/bin/bash -lc 'cd lanes/astra/R-roadmap-2 && cat Cross.lean Boundary.lean Parser.lean && cat Exchange.lean && ls' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+import LogicUnity.CrossRepo.PointerCoverPeak
+import LogicUnity.CrossRepo.BOPathSuccessorSearch
+import LogicUnity.CrossRepo.BOPathProjectionDichotomy
+
+namespace LogicUnity.CrossRepo.RoadmapCross
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open BOPath BOPath.Above.Product PointerCover.Stack BOPath.Successor
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+
+def family (T : ℕ → Pat) (n : ℕ) : Pat :=
+  stem ++ (factorRows ++ largeRows (lifted T n) (slot factorRows))
+
+variable {T : ℕ → Pat} {F : O → O} (g : Jumps T F)
+
+theorem grow (T : ℕ → Pat) (n : ℕ) : family T n <+: family T (n+1) := by
+  unfold family
+  rw [show lifted T (n+1) = largeRows (lifted T n) from Function.iterate_succ_apply' _ _ _]
+  generalize largeRows (lifted T n) = S
+  unfold largeRows capStep movePosition BOPath.Above.Product.attach
+  simp only [List.append_assoc]
+  exact ⟨_,by simp only [List.append_assoc]; rfl⟩
+
+theorem ordered {n m : ℕ} (h : n ≤ m) : family T n <+: family T m := by
+  induction h with
+  | refl => exact List.prefix_refl _
+  | step _ ih => exact ih.trans (grow _ _)
+
+theorem nested (n m : ℕ) : Nested (family T n) (family T m) :=
+  (le_total n m).imp ordered ordered
+
+include g in
+theorem dataAt (n : ℕ) :
+    Ready (family T n) ∧ HasRankRaw (family T n) (ceilingAt (stage F n)) := by
+  have h := (support g n).large.step factor_block core_power (by decide)
+  exact ⟨⟨h.root.valid,h.root.stable,h.root.ranked⟩,h.rank⟩
+
+def accepts (T : ℕ → Pat) (i : ℕ × ℕ) : Bool := live (family T i.1) i.2
+def ltName (T : ℕ → Pat) (i j : ℕ × ℕ) : Bool :=
+  let x := BOPath.Notation.pathOf i.2
+  let y := BOPath.Notation.pathOf j.2
+  scan (x.length + y.length) (family T i.1) (family T j.1) x y
+
+def denotes (T : ℕ → Pat) (i : ℕ × ℕ) (a : O) := names (family T i.1) i.2 a
+
+include g in
+theorem domain (i : ℕ × ℕ) : accepts T i = true ↔ ∃ a, denotes T i a :=
+  (dataAt g i.1).1.live_iff
+
+include g in
+theorem comparison {i j : ℕ × ℕ} {a b : O} (p : denotes T i a) (q : denotes T j b) :
+    ltName T i j = true ↔ a < b :=
+  Successor.scan_iff (dataAt g i.1).1 (dataAt g j.1).1 (nested _ _) p q le_rfl
+
+include g in
+theorem spectrum (a : O) : (∃ i, denotes T i a) ↔ a < height F := by
+  rw [PointerCover.Stack.height,Ordinal.lt_iSup_iff]
+  constructor
+  · rintro ⟨⟨n,k⟩,v⟩
+    exact ⟨n,(named (dataAt g n).2).mp ⟨k,v⟩⟩
+  · rintro ⟨n,h⟩
+    obtain ⟨k,w⟩ := (named (dataAt g n).2).mpr h
+    exact ⟨(n,k),w⟩
+
+include g in
+theorem stable_bound : height F ≤ BOPath.Projection.stableSup := by
+  apply Ordinal.iSup_le
+  intro n
+  obtain ⟨r,h⟩ := dataAt g n
+  exact (BOPath.Projection.below_stable r.valid r.stable h).le
+
+#print axioms domain
+#print axioms comparison
+#print axioms spectrum
+#print axioms stable_bound
+end LogicUnity.CrossRepo.RoadmapCross
+import LogicUnity.CrossRepo.PointerCoverPeak
+import LogicUnity.CrossRepo.BOPathCalibrateLarge
+import LogicUnity.CrossRepo.BOPathProjectionDichotomy
+
+namespace LogicUnity.CrossRepo.RoadmapBoundary
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open BOPath.Above.Product PointerCover.Stack
+open Alexander313.Carlson (coreBound)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+
+theorem level_zero : ceilingAt (stage (fun x => ε_ x) 0) = largeVeblen (coreBound+1) := by
+  rw [PointerCover.Stack.stage, Function.iterate_zero_apply]
+  exact BOPath.Calibration.large_value
+
+theorem omitted {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (n : ℕ) (p : Mixed) :
+    p.rank F ≠ ceilingAt (stage F n) := by
+  by_cases h : n+1 < p.grade
+  · exact (Mixed.above g p h).ne'
+  · exact (Four.upper g p.shape (le_of_not_gt h)).ne
+
+theorem interior {T : ℕ → Pat} {F : O → O} (g : Jumps T F) :
+    coreBound + 1 < ceilingAt F := by
+  have v := isPrincipal_add_omega0_opow (ceilingAt F)
+  rw [ceiling_eps g] at v
+  exact v (ceiling_spec g).1.1 (ceiling_high g)
+
+theorem missed_succ {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (p : Mixed) (l : p.legal) :
+    p.rank F ≠ coreBound+1 := by
+  have v := isPrincipal_add_omega0_opow (p.rank F)
+  rw [(Mixed.exact g p l).eps] at v
+  intro e
+  rw [e] at v
+  exact (lt_irrefl _) (v (lt_add_one _) (strong.trans (lt_add_one _)))
+
+theorem exists_inside : ∃ P, Valid P ∧ HasRankRaw P (coreBound+1) := by
+  have h := large_block
+  apply BOPath.Projection.all_spectrum.mpr
+  exact (interior epsilon_jump).trans (BOPath.Projection.below_all h.root.valid h.rank)
+
+#print axioms level_zero
+#print axioms omitted
+#print axioms interior
+#print axioms missed_succ
+#print axioms exists_inside
+end LogicUnity.CrossRepo.RoadmapBoundary
+import LogicUnity.CrossRepo.RealizeQiTrace
+import LogicUnity.CrossRepo.PointerCoverParseWqo
+import LogicUnity.CrossRepo.RealizeTapePointwiseCounter
+import LogicUnity.CrossRepo.RealizeQiCompletion
+namespace LogicUnity.CrossRepo.RoadmapExchange
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open LogicUnity.Lanes.AstraA RealizeTapePointwise
+open BOPath.Above BOPath.Above.Product PointerCover.Stack Mixed.Parse
+open Alexander313.Carlson (coreBound)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+noncomputable def E : O → O := fun x => ε_ x
+
+#eval (decode (epsStep 5) Counter.tape).isSome
+#eval (Counter.tape.length, stem.length, factorRows.length, Named.bo.length, BOGainLimit.gainLimit.length)
+#eval BOGainLimit.gainLimit
+#eval (decode (epsStep 5) BOGainLimit.gainLimit).isSome
+#eval (List.range BOGainLimit.gainLimit.length).map fun i =>
+  (i, suitable (BOGainLimit.gainLimit.getD i ([],0)).1, RealizeQiTrace.requests BOGainLimit.gainLimit i)
+theorem no_counter (T : ℕ → Pat) : ¬InLanguage T Counter.tape := by
+  rintro ⟨p, _, h⟩
+  have l := congrArg List.length h
+  rw [Mixed.tape, List.length_append, show stem.length = 3 by decide,
+    show Counter.tape.length = 4 by decide] at l
+  have := rows_bound T p
+  omega
+
+#eval RealizeQiTrace.requests RealizeQiCompletion.middle 3
+#print axioms no_counter
+end LogicUnity.CrossRepo.RoadmapExchange
+import LogicUnity.CrossRepo.PointerCoverParseWqo
+import LogicUnity.CrossRepo.BOPathCalibrateLarge
+import LogicUnity.CrossRepo.RealizeTapePointwiseCounter
+import LogicUnity.CrossRepo.RealizeQiCompletion
+import LogicUnity.CrossRepo.RoadmapOffset
+import LogicUnity.CrossRepo.HeightWilkenTraceHeight
+import LogicUnity.CrossRepo.JointPinsCardinalViewClosure
+import LogicUnity.CrossRepo.BOPathProjectionDichotomy
+
+namespace LogicUnity.CrossRepo.RoadmapExchange
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed
+open LogicUnity.Lanes.AstraA RealizeTapePointwise
+open BOPath.Above BOPath.Above.Product PointerCover.Stack Mixed.Parse
+open Alexander313.Carlson (coreBound)
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+noncomputable def E : O → O := fun x => ε_ x
+
+#eval (decode (epsStep 5) Counter.tape).isSome
+#eval (Counter.tape.length, stem.length, factorRows.length, Named.bo.length, BOGainLimit.gainLimit.length)
+#eval BOGainLimit.gainLimit
+#eval (decode (epsStep 5) BOGainLimit.gainLimit).isSome
+#eval (List.range BOGainLimit.gainLimit.length).map fun i =>
+  (i, suitable (BOGainLimit.gainLimit.getD i ([],0)).1, RealizeQiTrace.requests BOGainLimit.gainLimit i)
+#check RealizeQiUniversality.action
+#check RealizeQiUniversality.equality
+#check JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.onto
+#check BOPath.Projection.stable_spectrum
+#check BOPath.Projection.all_spectrum
+#check BOPath.Projection.below_stable
+#check Mixed.exact
+#check core_power
+
+theorem no_counter (T : ℕ → Pat) : ¬InLanguage T Counter.tape := by
+  rintro ⟨p, _, h⟩
+  have l := congrArg List.length h
+  rw [Mixed.tape, List.length_append, show stem.length = 3 by decide,
+    show Counter.tape.length = 4 by decide] at l
+  have := rows_bound T p
+  omega
+
+theorem level_zero : ceilingAt (stage E 0) = largeVeblen (coreBound+1) :=
+  BOPath.Calibration.large_value
+
+theorem attained {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (n : ℕ) :
+    Block (factorRows ++ largeRows (lifted T n) (slot factorRows)) (ceilingAt (stage F n)) :=
+  (support g n).large.step factor_block core_power (by decide)
+
+theorem omitted {T : ℕ → Pat} {F : O → O} (g : Jumps T F) (n : ℕ) (p : Mixed) :
+    p.rank F ≠ ceilingAt (stage F n) := by
+  by_cases h : n+1 < p.grade
+  · exact (Mixed.above g p h).ne'
+  · exact (Four.upper g p.shape (le_of_not_gt h)).ne
+
+#print axioms no_counter
+#print axioms level_zero
+#print axioms attained
+#print axioms omitted
+end LogicUnity.CrossRepo.RoadmapExchange
+Audit.lean
+Audit.log
+BRIEF.md
+Boundary.lean
+Boundary.log
+Cross.lean
+Cross.log
+EXCHANGE-1.md
+Exchange.lean
+Exchange.log
+Front.lean
+Parser.lean
+Parser.log
+REPORT.md
+archive
+front.log
+run.log
+run2.log
+
+exec
+/usr/bin/bash -lc "cat lanes/main/claude-2026-12-21/ROADMAP-DRAFT.md; cd lanes/astra/R-roadmap-2; cat Exchange.log Parser.log; rg -n 'WITNESSES|FINITE PROOF|closure|CROSS-ROOT' REPORT.md" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+# Claude's independent draft for the roadmap revision
+
+21 December 2026, written before reading Astra's `REPORT.md`. Sources: `ROADMAP.md`, the two progress reports, the 19 December assessment, spot reads of A-R1819, 1839, 2047, 2079, 2103, 2106, 2262, 2266, 2312, 2330, 2359 and today's lane. Where I rely on a progress report without opening the note I say [report].
+
+## Judgement
+
+1. The control case is finished as far as ordinals go: rank(p_BO) = Bheight = O = W = C = A (A-R1819), with a primitive recursive well-order of that type and translations to BO addresses (A-R1923) and a cut-elimination height use (A-R1924) [report for the last two]. CONE, HEIGHT, W = O and A = C leave the target lists.
+2. The hypothesis side moved from "a normal measure" to "a nonidentity elementary self-map of V_λ": application algebra, total F, a derived measure and `∀ P, Valid P → Ranked P` (A-R1835–A-R1839). The roadmap's stage table does not have this.
+3. There is now one restricted moving calculus with most of a level's requirements: Mixed (recognition from raw tapes, exact comparison, WQO, exact order type, strict rank hierarchy with gaps at the Hₙ). A-R2262 says outright that H = sup Hₙ is not claimed to bound the whole Qi calculus.
+4. So the question that organizes what is left is not closure of E and I. It is: **do the valid tapes go beyond Mixed?** Either every valid ranked tape has rank below H (then unrestricted recognition and comparison reduce to Mixed up to rank), or some valid tape has rank ≥ H (then that tape names the next constructor). Nothing on the present lists states this.
+5. The two closure lines (S_E = C_E, signed S_I = C_I) have taken several hundred notes since 18 December and each checkpoint renews the same "3–7 focused days" allowance. They are legitimate targets, but the roadmap should say what they are needed for now and when to stop.
+
+## Audit of the present entries (my reading)
+
+| Entry | State | Proposal |
+|---|---|---|
+| ALGEBRA | Application on an elementary enlargement, A-R1660; on actual rank maps A-R1835, 1841 [report]. The 18 December "next deliverable undecided" is overtaken. | Pruned as posed. What survives is RECOVER below. |
+| JOINTPINS + stage-1 INVARIANCE | I: positive stage = positive core (A-R2312); signed open in two cases (A-R2318, 2319). E: gap reduced to a maximal accumulating protected limit (A-R2375). | Keep, restated, with a stop rule. |
+| CONE | Done, A-R1800. | Pruned. |
+| HEIGHT, HEIGHT COMPARISONS | Done, A-R1819. | Pruned. |
+| WILKEN-BRIDGE | Its named consumer was HEIGHT. HEIGHT closed on 19 December; the Dot Wilken agreement work continued through 20 December (below SVO). | By the roadmap's rule it has no consumer now. Prune unless TRANSLATE (below) is adopted and names it. User decision. |
+| WALLS3 | Parked (user). A-R2238, 2245–2251 work around it at order three [report]. | Stays parked. |
+| MEASURE, DOUBLETREE, COMPILER, COITERATE, PA-USE, WEAKBASE | At their stopping points. | Pruned. |
+| DESCENT | BO cone comparison effective (A-R1809, 1811) [report]. | Pruned for the cone; absorbed in UNRESTRICTED. |
+| INVARIANCE, REALIZE, ADDITIVE, ALGEBRA (full), LADDER | LADDER untouched since A-R1610. REALIZE partly met by A-R1865 [report]. | LADDER stays Later; the rest fold into the targets below or are pruned. |
+
+## Proposed targets
+
+**Active**
+
+1. **BEYOND-MIXED.** Claim to decide: every valid ranked tape has rank < H, H the least common fixed point above C of the Fₙ (A-R2262). Needed by components 3, 4, 6, 8: it is the upper calibration of Candidate A and the reduction of unrestricted comparison to the decidable one. Settles: a proof (by an invariant of raw calls bounded by grade), or a valid tape of rank ≥ H. Depends on: A-R2047 (R = S or S + ε₀), A-R2079 (R ≤ S_I⁺). First deliverable: is every valid tape rank-equal to a Mixed tape below the first boundary H₀?
+2. **CLOSURE.** S_E = C_E and signed S_I = C_I, as now. Need restated: least copies with lower parameters fixed (3) and invariance of the core (9); it does not give the rank calibration, which is BEYOND-MIXED plus rank cofinality. Stop rule: when the residual case is a single configuration (it is now: E, the maximal accumulating protected limit; I, fixing the last cut or a recurring completion), one more round each, then write the residual as a standalone statement and park pending an idea. User decides whether to adopt the stop rule.
+3. **MIXED-LEVEL.** Run Mixed against the completion test and close what is missing: pointwise-least (not only least-depth) realizations, agreement across bases/hierarchies as a categoricity statement, and a proof use at its own order type. Needed by: "a level counts as finished". Settles: each item proved or a counterexample inside Mixed (for least copies, the four-row example of A-R1806 suggests a counterexample is possible).
+
+**Queue**
+
+4. **RECOVER.** State and prove the theorem saying what finite patterns recover of a rank map. Evidence it is "the table data and nothing of the individual map": Critical and Tables are mover-free; A-R2106 gives many realizations from a whole critical orbit; A-R2361 gives the canonical factorization. Needed by component 2 and the completion test's "which embeddings the patterns recover". Settles: an exact invariant with a uniqueness theorem, or two movers separated by a finite pattern.
+5. **INDEPENDENCE.** One concrete unprovability or consistency statement at a moving order type with a syntactic reduction in a named weak theory. Needed by 5 and 10. The present results are height computations and a semantic consistency implication (A-R2263).
+6. **ALL-ORDERS**, reworded: bounds only (provable from an α-iterable map for each countable α; implies totality of F). No search for a counter-mover. Optional: Lean proof of Andretta–Dimonte Claim 4.2 on top of `RootTowerReflects`.
+
+**Later**
+
+7. **TRANSLATE.** Effective translation of names and witnesses between BO addresses, pure R₂ codes and Wilken's tracking chains, now that the ordinals agree. This is the only place the Wilken arithmetic agreement has a consumer.
+8. **LADDER.** Unchanged. Stage 4 has no result. User decision whether it moves up now that Stage 5 has a model.
+9. Order three and higher non-moving rows (the II-3 pairs with both values outside the interval; WALLS3).
+
+## Decisions for the user
+
+- Which file decides what is worked on: the roadmap or the running progress report.
+- Adopt BEYOND-MIXED as the first target, ahead of closure?
+- Stop rule for the closure lines.
+- Wilken agreement: prune, or keep under TRANSLATE.
+- LADDER: stay in Later?
+- Accept Mixed as the level against which "finished" is first tested?
+
+## Where I am least sure
+
+- Whether BEYOND-MIXED is well posed as "rank < H": the supported bases vary, and A-R2079's R ≤ S_I⁺ is the only general upper bound I saw.
+- Whether the closure lines have a consumer I am missing (rank cofinality needs S, not C).
+- Whether RECOVER is already a theorem in the repo under another name.
+false
+(4, 3, 5, 7, 8)
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)]
+true
+[(0, false, []), (1, false, []), (2, true, []), (3, false, []), (4, false, []), (5, true, []), (6, false, []),
+  (7, false, [5, 4, 3])]
+LogicUnity.CrossRepo.RealizeQiUniversality.action.{u_1, u_2} (H : AppDyadicCritical.Leveled) {α : Type u_1}
+  [LinearOrder α] [WellFoundedLT α] {E : EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} (j : E.A)
+  (L : RealizeLaverLists.Laver E C) (w : RealizeQiSource.Code) (n : ℕ) :
+  E.act (RealizeQiSource.eval C j w) (RealizeAbstractTables.gamma E j n) =
+    RealizeAbstractTables.gamma E j (RealizeQiComparison.index H (w.app (RealizeQiComparison.numeral n)))
+LogicUnity.CrossRepo.RealizeQiUniversality.equality.{u_1, u_2} (H : AppDyadicCritical.Leveled) {α : Type u_1}
+  [LinearOrder α] [WellFoundedLT α] {E : EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} (j : E.A)
+  (L : RealizeLaverLists.Laver E C) (a b : RealizeQiSource.Code) :
+  RealizeQiSource.eval C j a = RealizeQiSource.eval C j b ↔
+    ∀ (n : ℕ), RealizeQiComparison.residue n a = RealizeQiComparison.residue n b
+LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.onto.{u} {o : Ordinal.{u}}
+  {ho : Order.IsSuccPrelimit o} (z : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).A)
+  {F : JointPinsRoom.Full.Limit.Stages.Hierarchy.Space o → JointPinsRoom.Full.Limit.Stages.Hierarchy.Space o}
+  (L : AppDyadicCritical.Leveled) :
+  JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.Approximable z F ↔
+    ∃ f, ∃ (t : RealizeClosedShifts.Closed L f), JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.extend z t = F
+LogicUnity.CrossRepo.BOPath.Projection.stable_spectrum {a : LogicUnity.CrossRepo.BOPath.Projection.O✝} :
+  (∃ P, Valid P ∧ Lanes.AstraA2.Stable P ∧ HasRankRaw P a) ↔ a < BOPath.Projection.stableSup
+LogicUnity.CrossRepo.BOPath.Projection.all_spectrum {a : LogicUnity.CrossRepo.BOPath.Projection.O✝} :
+  (∃ P, Valid P ∧ HasRankRaw P a) ↔ a < JointPinsFullDemandReduction.allRankSup
+LogicUnity.CrossRepo.BOPath.Projection.below_stable {P : Pat} {a : LogicUnity.CrossRepo.BOPath.Projection.O✝}
+  (v : Valid P) (k : Lanes.AstraA2.Stable P) (r : HasRankRaw P a) : a < BOPath.Projection.stableSup
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.exact {F : PointerCover.Stack.K → PointerCover.Stack.K} {T : ℕ → Pat}
+  (g : Jumps T F) (p : Mixed) (v : p.legal) : Mixed.Exact T F p
+LogicUnity.CrossRepo.BOPath.Above.Product.core_power : ω ^ coreBound = coreBound
+'LogicUnity.CrossRepo.RoadmapExchange.no_counter' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.level_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+false
+(4, 3, 5, 7, 8)
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)]
+true
+[(0, false, []), (1, false, []), (2, true, []), (3, false, []), (4, false, []), (5, true, []), (6, false, []),
+  (7, false, [5, 4, 3])]
+[2]
+'LogicUnity.CrossRepo.RoadmapExchange.no_counter' depends on axioms: [propext, Quot.sound]
+46:* **INVARIANCE.** [Lean] 1502, 1520, 1526, 1548–50, 1555 give ambient agreement/countable cores. 2293 and 2298 give rank transport across supported Mixed bases. 2359 compares membership structures for **one generator** with safe target. [hand] Keep signed closure and the rank test below. Comparing bare C_E, C_I and C without an interpretation would add no categoricity theorem.
+88:**“After closure” is the wrong dependency.** [Lean] Let U be the stable rank supremum and R the supremum for all valid **ranked** tapes. By 2047 both spectra are initial intervals and R is U or U+ε₀. A larger R is equivalent to one ranked tape with first-M outputs cofinal in U. 2057 bounds their ancestral depth and width by 4N and 5N+2 for N input rows. Under `Full` (native full positive displays at every finite size, e.g. from a normal measure), 2079, 2090–92 and 2312 give
+112:**E — Parameter closure (3, 6, 9).** Under `OmegaRegular` decide S_E = C_E by the least-top formula in §1. Use 2375. A sufficient immediate theorem is that under its gap data there exists c₀ ∈ [r*,a*) with `ActiveLevel`, or that the first interior seals past r* without that anchor. A negative decision requires a genuine realizable demand with smaller parameters and least top ≥ S_E. It identifies or separates the unparameterized bound and the parameter-closed benchmark for clean certificates. The clean comparison must still address names. Keep with Dot.
+114:**I — Signed closure (3, 6, 9).** Decide `Covers S S` under `Reg`. Under cofinal cuts prove absence of escaping requests. In the last-cut case start at `Covers a S`, prove the successor extension for **all** remaining b with a ≤ b < S and `Covers b S`, and use finite support at limit parameters. Equivalently choose the least failing fixed prefix. Use 2319, 2324, 2376–82. A negative answer is a finite F with no exact copy below S fixing F∩S. This decides whether first-stage universality suffices for signed copies, necessary for identifying K with R under Full. Keep with main. Do not wait on E.
+116:**WITNESSES — Can unlabelled minima survive a genuine completion? (2, 3, 6, 12).** New. Under Leveled fix the initial model and use the actual tape operations. For valid P, k < P.length, suitable P[k] and nonempty `requests P k`, put Q = `fullcomp P (k+1)`. Take x from `front H P`. Load `D = JointPinsRoom.Full.Critical.deck P x` and let y be the first Q.length+2 numbers of `RealizeQiTrace.complete P D k` in the initial model. This uses `output P x`, retains the old coordinates at their shifted indices and inserts images of the sorted requests under the kth term. First decide
+126:**FINITE PROOF — Turn the structural Mixed test into a lower bound (5, 8, 10).** Fix the epsilon block and the literal `Parse.covers` relation of 2293. For a numerical control g, let L(g) be the first length forcing a good pair of recognized tapes with code at position i ≤ g(i), using a fixed explicit injective code. Bound the entire code, including row entries. First target a formal reduction over RCA₀
+134:* **CROSS-ROOT (3, 4, 5, 6).** Upon a proposed effective decomposition beyond Mixed, decide whether a total computable three-way comparison on pairs of valid stable ranked roots agrees with their raw ranks, without rank witnesses as inputs. 2022 handles the same-root case and 2291 handles the recursive grammar. A uniform merger placing both ranks at computable successor names of one stable ranked root would suffice. A reduction of an undecidable comparison problem with the input promises proved refutes computability. A failed merger alone does not. This is needed for unrestricted notations. For coverings require a specified decidable structural relation whose witnesses include a map of the named data before asking for WQO. Rank ≤ alone gives a vacuous choice once ranks are known.
+149:| 0+. Arithmetic / Rₙ | 1591 row one. 2230–31 restricted WQO criteria with downward closure for converses. 2233–38 signed intervals. 2250–51 partial R₃ algorithm. | Nonmoving comparisons only. | Arithmetic signature, global higher recognition/comparison and calibration, proof use. Respect both R₃ stops. |
+151:| 2a. Native E / I | Joint rows, completion on I, ambient invariance and countable cores. Local signed solvers, positive I closure. 1504 rules out an Image extension retaining all indicated acted rows under its homogeneity assumptions. | Finite-chart upper bounds and certificates, 1360, 1565, 2079–92. | Parameter decisions, global signed occurrence, least embeddings, effective comparison, rank calibration and proof use. |
+194:Thus for x minimal, any competitor below its lift must project to x by minimality. WITNESSES is exactly the question whether the deterministic term's answer vector is minimal among replies of all witnessing terms for the old row at x. All new coordinates lie below the old roof, so one can decide the test for a specified step by the finite row solver. Also, *some* lift of each minimal x is minimal, by minimizing in its nonempty finite fiber. This makes existence of a good term for one request too weak a target.
+206:* **Where to spend a third lane.** I would give a witness question equal standing with the two core decisions. Even two positive closures and an exact rank would leave open whether choosing a canonical copy commutes with one real operation. One incompatible completion would already specify a needed refinement.
+
+exec
+/usr/bin/bash -lc "sed -n '116,134p' lanes/astra/R-roadmap-2/REPORT.md; cat lanes/astra/R-roadmap-2/Cross.log; cd lean/LogicUnity/CrossRepo; rg -n 'def covers|theorem covers|def middle|theorem raw_step|def select|theorem pointwise_minimal|theorem selected' PointerCoverParseWqo.lean RealizeQiCompletion.lean RealizeTapeMinimum.lean; rg -n 'large_tape|large_block|large_rank' BOPathPositionLV.lean" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+**WITNESSES — Can unlabelled minima survive a genuine completion? (2, 3, 6, 12).** New. Under Leveled fix the initial model and use the actual tape operations. For valid P, k < P.length, suitable P[k] and nonempty `requests P k`, put Q = `fullcomp P (k+1)`. Take x from `front H P`. Load `D = JointPinsRoom.Full.Critical.deck P x` and let y be the first Q.length+2 numbers of `RealizeQiTrace.complete P D k` in the initial model. This uses `output P x`, retains the old coordinates at their shifted indices and inserts images of the sorted requests under the kth term. First decide
+
+> For every such step and x, does y belong to `front H Q`?
+
+[Lean] 1780 `loaded` supplies the infinite tail and a realized deck from any admitted x. 1627 `Realized.complete` gives a realized output, including validity. 1784 `inherits` already transports arbitrary realized decks along successful walks. 1637 concerns a different operation, joining at a fixed finite cap. [hand] The issue here is minimality after forgetting the labels. Use 1630, 1791 and [Front.lean](Front.lean). A positive result gives transport under this one operation. Then test whether fresh output terms agree on inherited observations, for composition. A refutation needs one legal transition, a proved minimal input and a strictly smaller admitted competitor. Record whether changing the witnessing term repairs that transition. Even a failure specific to the deterministic solver decides whether that solver can erase inherited labels. This is the missing test between a path-dependent named process and canonical names on a tape.
+
+### Queue
+
+**RANK — Compare actual ranks with the smallest display bound (4, 6, 8).** Assume Full throughout. Let bₙ = `Bare.start t n` from 2092, for the induced display supply. Decide ∀n ∃ valid ranked P of rank ≥ bₙ. By 2092 and 2047 this is exactly R = sup bₙ. A single bₙ bounding all ranks strictly refutes it. This uses only the rule that supplies the certificates, so it is a sharper test of their cost than an immediate assault on R=K. Success supplies the first exact display calibration, then compare the two display stages and D only as needed. Failure also separates R from D, S and K. A separate sufficient negative route is the unstable alternative of 2047 and 2079. A width bound from 2057 only excludes that route.
+
+**FINITE PROOF — Turn the structural Mixed test into a lower bound (5, 8, 10).** Fix the epsilon block and the literal `Parse.covers` relation of 2293. For a numerical control g, let L(g) be the first length forcing a good pair of recognized tapes with code at position i ≤ g(i), using a fixed explicit injective code. Bound the entire code, including row entries. First target a formal reduction over RCA₀
+
+> WQO of these recognized tapes ⇒ WO of the executable canonical `QiCode` order.
+
+[hand] In the ambient theory send a descending sequence to its underlying tapes. `covers_mono` contradicts descent at the common supported base. **The deliverable is the weak-base proof of the syntactic implication**, including totality of the coding and comparator on its domain without assuming ordinal soundness. Use 1455, 1494, 2263, 2291–2306. A countermodel separates the principles. Failure of one induction only identifies a missing lemma. Then target a finite reduction with explicit g from a named proof system's descending traces to bad sequences and a bound on them by L(g). Only that further reduction licenses an independence claim with its metatheoretic assumptions. No requirement to normalize an arbitrary infinitary proof.
+
+### Later, with gates
+
+* **CROSS-ROOT (3, 4, 5, 6).** Upon a proposed effective decomposition beyond Mixed, decide whether a total computable three-way comparison on pairs of valid stable ranked roots agrees with their raw ranks, without rank witnesses as inputs. 2022 handles the same-root case and 2291 handles the recursive grammar. A uniform merger placing both ranks at computable successor names of one stable ranked root would suffice. A reduction of an undecidable comparison problem with the input promises proved refutes computability. A failed merger alone does not. This is needed for unrestricted notations. For coverings require a specified decidable structural relation whose witnesses include a map of the named data before asking for WQO. Rank ≤ alone gives a vacuous choice once ranks are known.
+'LogicUnity.CrossRepo.RoadmapCross.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.stable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealizeTapeMinimum.lean:76:def select (P : Pat) (n : ℕ) (e : pool P n ≠ []) := (pool P n).minOn List.reverse e
+RealizeTapeMinimum.lean:80:theorem selected : Admitted P (select P n e) ∧ last (select P n e) ≤ n :=
+RealizeTapeMinimum.lean:102:theorem pointwise_minimal (b : Admitted P ys)
+RealizeQiCompletion.lean:20:def middle : Pat := base ++ [([0,1,2,3,4],2),([0,1,3,4,5],2)]
+RealizeQiCompletion.lean:23:theorem raw_step :
+PointerCoverParseWqo.lean:33:def covers (B D U V : Pat) :=
+PointerCoverParseWqo.lean:36:theorem covers_iff : covers B D U V = true ↔
+PointerCoverParseWqo.lean:41:theorem covers_refl (u : (decode B U).isSome = true) : covers B B U U = true :=
+PointerCoverParseWqo.lean:44:theorem covers_trans {A W : Pat} (h : covers B D U V = true) (k : covers D A V W = true) :
+PointerCoverParseWqo.lean:50:theorem covers_wqo (b f : ℕ → Pat) (u : ∀ i, (decode (b i) (f i)).isSome = true) :
+PointerCoverParseWqo.lean:55:theorem covers_mono (g : Jumps T F) (k : Jumps S G) (l : F ≤ G)
+76:theorem large_block : Block (factorRows++largeRows epsStep (slot factorRows)) largeHeight :=
+79:theorem large_tape : stem++(factorRows++largeRows epsStep (slot factorRows)) =
+83:theorem large_rank :
+86:  large_tape ▸ large_block.rank
+94:#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_block
+95:#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_tape
+96:#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_rank
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; sed -n '67,89p' BOPathPositionLV.lean; sed -n '14,38p' RealizeQiCompletion.lean; sed -n '30,65p' PointerCoverParseWqo.lean; sed -n '65,116p' RealizeTapeMinimum.lean; rg -n 'def (live|names)|theorem named' BOPathSuccessor*.lean " in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+  obtain ⟨x,t⟩ := p
+  exact le_antisymm ((large_jump.normal.monotone zero_le).trans_eq t) (LV_isLeast.2 r)
+
+noncomputable def largeHeight := nextOf largeVeblen coreBound
+
+theorem large_spec : IsLeast {x | coreBound<x ∧ x ∈ LVset} largeHeight := by
+  rw [←large_range]
+  exact next_spec large_jump.normal _
+
+theorem large_block : Block (factorRows++largeRows epsStep (slot factorRows)) largeHeight :=
+  large_jump.step factor_block core_power (by decide)
+
+theorem large_tape : stem++(factorRows++largeRows epsStep (slot factorRows)) =
+    BOGainLimit.gainLimit++[([3,4,9,10],1),nodeRow 9 10,([3,4,9,11,12],2),nodeRow 9 12,
+      ([3,4,9,11,13,14],3),nodeRow 9 14,([3,4,9,13,15,16],3),nodeRow 9 16] := by decide
+
+theorem large_rank :
+    HasRankRaw (BOGainLimit.gainLimit++[([3,4,9,10],1),nodeRow 9 10,([3,4,9,11,12],2),
+      nodeRow 9 12,([3,4,9,11,13,14],3),nodeRow 9 14,([3,4,9,13,15,16],3),nodeRow 9 16]) largeHeight :=
+  large_tape ▸ large_block.rank
+
+end LogicUnity.CrossRepo.BOPath.Above.Product
+
+
+open LogicUnity.TrackA.Raw RawBLPWellFormed
+open RealizeSlotApplication RealizeSlotLimit TriplesMeasureSeeds SubtleOmega
+open ReflectionCertificates CompletionLos ReflectionCompletion ImageMover
+
+def input : Pat := base ++ [([0,1,2,3,4],2),([2,3,4,5],1)]
+def middle : Pat := base ++ [([0,1,2,3,4],2),([0,1,3,4,5],2)]
+def output : Pat := base ++ [([0,1,2,3,4],2),([0,1,2,3,4,5],3),([0,1,2,3,4,5,6],3)]
+
+theorem raw_step :
+    Valid input ∧ «case» input = .M ∧ copied input = some middle ∧ Valid middle ∧
+    fullcomp middle 4 = comp middle 4 [2] ∧ comp middle 4 [2] = output ∧
+    M input = some output ∧ Valid output := by
+  refine ⟨valid_iff_syntax.mpr ?_, rfl, rfl, valid_iff_syntax.mpr ?_,
+    rfl,rfl,rfl,valid_iff_syntax.mpr ?_⟩ <;> decide
+
+/-- The same first five slots, then the old top 9, copied top 8,
+or a new slot 7 followed by the retained top 8. -/
+def slots (top i : ℕ) := if i = 0 then 0 else if i ≤ 3 then i + 1 else
+  if i = 4 then 6 else top + (i - 5)
+
+theorem slots_mono {t : ℕ} (h : 7 ≤ t) : StrictMono (slots t) := by
+  intro i j ij
+  simp only [slots]; split_ifs <;> omega
+
+
+/-- This relation uses the deterministic parse of the tape. We restrict
+it to successful inputs. -/
+def covers (B D U V : Pat) :=
+  (decode B U).isSome && (decode D V).isSome && Mixed.test (source B U) (source D V)
+
+theorem covers_iff : covers B D U V = true ↔
+    (decode B U).isSome = true ∧ (decode D V).isSome = true ∧
+    Mixed.Cover (source B U) (source D V) := by
+  simp only [covers,Bool.and_eq_true,test_iff,and_assoc]
+
+theorem covers_refl (u : (decode B U).isSome = true) : covers B B U U = true :=
+  covers_iff.mpr ⟨u,u,.refl _⟩
+
+theorem covers_trans {A W : Pat} (h : covers B D U V = true) (k : covers D A V W = true) :
+    covers B A U W = true := by
+  obtain ⟨a,_,f⟩ := covers_iff.mp h
+  obtain ⟨_,b,g⟩ := covers_iff.mp k
+  exact covers_iff.mpr ⟨a,b,f.trans g⟩
+
+theorem covers_wqo (b f : ℕ → Pat) (u : ∀ i, (decode (b i) (f i)).isSome = true) :
+    ∃ i j, i < j ∧ covers (b i) (b j) (f i) (f j) = true := by
+  obtain ⟨i,j,l,h⟩ := Mixed.wqo fun i => source (b i) (f i)
+  exact ⟨i,j,l,covers_iff.mpr ⟨u _,u _,h⟩⟩
+
+theorem covers_mono (g : Jumps T F) (k : Jumps S G) (l : F ≤ G)
+    (h : covers (T 5) (S 5) U V = true)
+    (a : HasRankRaw U x) (b : HasRankRaw V y) : x ≤ y := by
+  obtain ⟨u,v,d⟩ := covers_iff.mp h
+  have r := source_spec g.toSegment ((decode_spec g.toSegment _).mp u)
+  have t := source_spec k.toSegment ((decode_spec k.toSegment _).mp v)
+  rw [← unique g r a,← unique k t b]
+  exact (d.mono g).trans (Four.base g k l _)
+
+theorem uniform_wqo (t : ℕ → ℕ → Pat) (f : ℕ → Pat)
+    (g : ∀ i, Product.Segment (t i)) (v : ∀ i, InLanguage (t i) (f i)) :
+    | nil => contradiction
+    | cons =>
+      rcases e.lt_or_eq with l|l
+      · exact List.head_le_of_lt l
+      · rw [l]
+
+theorem pool_iff : xs ∈ pool P n ↔ Admitted P xs ∧ last xs ≤ n := by
+  rw [in_pool]
+  exact ⟨fun h => ⟨h.1,h.2 _ (last_mem h.1)⟩,
+    fun h => ⟨h.1,fun _ m => (le_last h.1 m).trans h.2⟩⟩
+
+def select (P : Pat) (n : ℕ) (e : pool P n ≠ []) := (pool P n).minOn List.reverse e
+
+variable (e : pool P n ≠ [])
+
+theorem selected : Admitted P (select P n e) ∧ last (select P n e) ≤ n :=
+  pool_iff.mp List.minOn_mem
+
+theorem global (b : Admitted P ys) : (select P n e).reverse ≤ ys.reverse := by
+  rcases le_total (select P n e).reverse ys.reverse with k|k
+  · exact k
+  have h := selected e
+  have m := (last_le b h.1 k).trans h.2
+  exact List.apply_minOn_le_of_mem (f:=List.reverse) (pool_iff.mpr ⟨b,m⟩)
+
+theorem unique (f : pool P n ≠ []) {m : ℕ} (g : pool P m ≠ []) :
+    select P n f = select P m g :=
+  List.reverse_injective (le_antisymm (global f (selected g).1) (global g (selected f).1))
+
+theorem pointwise_lex (h : List.Forall₂ (· ≤ ·) xs ys) : xs ≤ ys := by
+  induction h with
+  | nil => exact le_rfl
+  | cons d _ ih =>
+    rcases d.lt_or_eq with l|rfl
+    · exact le_of_lt (List.Lex.rel l)
+    · exact List.cons_le_cons _ ih
+
+theorem pointwise_minimal (b : Admitted P ys)
+    (h : List.Forall₂ (· ≤ ·) ys (select P n e)) : ys = select P n e :=
+  List.reverse_injective (le_antisymm (pointwise_lex (List.forall₂_reverse_iff.mpr h)) (global e b))
+
+theorem least_top : IsLeast {k | ∃ xs, Admitted P xs ∧ last xs = k} (last (select P n e)) := by
+  refine ⟨⟨_,(selected e).1,rfl⟩,?_⟩
+  rintro _ ⟨ys,b,rfl⟩
+  exact last_le (selected e).1 b (global e b)
+
+variable (H : Leveled)
+
+theorem exists_pool (h : Valid P) : pool P (cap H P) ≠ [] :=
+  List.ne_nil_of_mem (in_pool.mpr ⟨initial_fits H h,in_cap H P⟩)
+
+def minimum (P : Pat) (h : Valid P) := select P (cap H P) (exists_pool H h)
+BOPathSuccessorSearch.lean:25:def names (P : Pat) (n : ℕ) (a : O) := Names P (pathOf n) a
+BOPathSuccessorSearch.lean:29:def live (P : Pat) (n : ℕ) := decide (lastTag (walk rawStep P (pathOf n))=2)
+BOPathSuccessorSearch.lean:76:theorem named (r : HasRankRaw P a) : (∃ n, names P n b) ↔ b<a := by
+
+exec
+/usr/bin/bash -lc "sed -n '1,60p' lean/LogicUnity/CrossRepo/RealizeTapeMinimum.lean; sed -n '86,96p' lanes/astra/R-roadmap-2/REPORT.md; cat lanes/astra/R-roadmap-2/Boundary.log; ls tracks/A-reflection-algebra/notes/A-R2*|tail -4" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+import LogicUnity.CrossRepo.RealizeTapeRecognition
+
+/-!
+# Least top, colexicographic choice and pointwise minimality
+
+We minimize over all finite charts of dyadic indices and all generated
+row witnesses. No syntactic label is held fixed. Cofinality of the
+dyadic points in the ambient order is unnecessary.
+-/
+
+namespace LogicUnity.CrossRepo.RealizeTapeMinimum
+
+open LogicUnity.TrackA LogicUnity.TrackA.Raw LaverFBridge RawBLPWellFormed
+open AppDyadicCritical AppMixedSuffix RealizeTapeRecognition RealizeAbstractTables OmegaLinedSeeds
+
+def pool (P : Pat) (n : ℕ) : List (List ℕ) :=
+  (List.sublistsLen (P.length+2) (List.range (n+1))).filter (check P)
+
+variable {P : Pat} {xs ys : List ℕ} {n : ℕ}
+
+theorem in_pool :
+    xs ∈ pool P n ↔ Admitted P xs ∧ ∀ i ∈ xs, i ≤ n := by
+  rw [pool,List.mem_filter,List.mem_sublistsLen,check_iff]
+  constructor
+  · exact fun h => ⟨h.2,fun i m => Nat.le_of_lt_succ (List.mem_range.mp (h.1.1.subset m))⟩
+  · rintro ⟨a,m⟩
+    have s : xs ⊆ List.range (n+1) := fun _ h => List.mem_range.mpr (Nat.lt_succ_of_le (m _ h))
+    exact ⟨⟨List.sublist_of_subperm_of_pairwise (a.sorted.nodup.subperm s) a.sorted
+      List.pairwise_lt_range,a.length⟩,a⟩
+
+def last (xs : List ℕ) := xs.reverse.headD 0
+
+theorem last_mem (a : Admitted P xs) : last xs ∈ xs := by
+  have p : 0 < xs.reverse.length := by rw [List.length_reverse,a.length];omega
+  rw [← List.mem_reverse]
+  unfold last
+  generalize xs.reverse = ys at p ⊢
+  cases ys with
+  | nil => contradiction
+  | cons => simp
+
+theorem le_last (a : Admitted P xs) {i : ℕ} (m : i ∈ xs) : i ≤ last xs := by
+  have r := List.pairwise_reverse.mpr a.sorted
+  rw [← List.mem_reverse] at m
+  unfold last
+  generalize xs.reverse = ys at r m ⊢
+  cases ys with
+  | nil => contradiction
+  | cons y ys =>
+    rcases List.mem_cons.mp m with rfl|h
+    · exact le_rfl
+    · exact le_of_lt ((List.pairwise_cons.mp r).1 _ h)
+
+theorem last_le (a : Admitted P xs) (b : Admitted P ys) (e : xs.reverse ≤ ys.reverse) :
+    last xs ≤ last ys := by
+  have p : 0 < xs.reverse.length := by rw [List.length_reverse,a.length];omega
+  have q : 0 < ys.reverse.length := by rw [List.length_reverse,b.length];omega
+  unfold last
+  generalize xs.reverse = l at p e ⊢
+  generalize ys.reverse = r at q e ⊢
+**Dates matter.** [hand] The [pause list](../../main/full-i1-2026-12-20/PROGRESS.md) accurately limits Mixed. It predates parts of its own continuation. Replace the single-interval E assignment by 2375 and split signed I as in §1. Crossing a bound once, or finding some answer at each roof, is insufficient. [Lean] `Escapes` quantifies over *every finite answer pool*, eventually forcing each reply to leave it. At cofinal cuts the required result is one finite pool hit cofinally for each fixed recurring suitable request.
+
+**“After closure” is the wrong dependency.** [Lean] Let U be the stable rank supremum and R the supremum for all valid **ranked** tapes. By 2047 both spectra are initial intervals and R is U or U+ε₀. A larger R is equivalent to one ranked tape with first-M outputs cofinal in U. 2057 bounds their ancestral depth and width by 4N and 5N+2 for N input rows. Under `Full` (native full positive displays at every finite size, e.g. from a normal measure), 2079, 2090–92 and 2312 give
+
+> R ≤ bare display stage ≤ Inside minimum stage ≤ D ≤ S ≤ K.
+
+The middle quantities minimize different requirements. The first uses bounded cuts allowing answers up to the cut, the second requires reflection answers below the roof. Under Full, R>U implies R < U·ω ≤ D, and already R is strictly below the Inside minimum. [hand] Thus **S=K alone still leaves R versus D and D versus S**, with independently testable gaps. Even S<K would leave a meaningful R versus D question. No component demands every adjacent equality. A claimed exact calibration has to distinguish them.
+
+**Name the input and the output.** [Lean] 1630 recognizes generated dyadic witnesses and gives a colex minimum, 1791 tests leastness, 1806 and 1828 obstruct it. At the specific valid tape with added stride-one rows [0,3,4], [1,4,5], the selected chart is [0,1,2,4,16,256]. Combining the separate minima gives [0,1,2,4,8,256], rejected. Existence of a competing *actual* chart uses visibility, supplied by Leveled. `rank_counter` discharges this under a moving elementary map. [hand] A demand for universal unlabelled dyadic least charts is untenable in the intended setting. The example need not be Mixed. No inference to signed native copies. Syntactic validity, belonging to Mixed, occurrence of a signed diagram and comparison of unrelated root ranks are four separate decisions.
+
+**“Global comparison” needs endpoints.** [Lean] B = O = W = C = A is finished. The whole raw rank spectrum reaches beyond this. BO path order, cut-term order and the order of unmarked maxima need effective maps to count as the same notation system. [hand] Equal computable order types are no algorithm for the unique isomorphism. Neither global Wilken arithmetic nor naming an ordinal for every auxiliary stage is required for the next moving proof.
+'LogicUnity.CrossRepo.RoadmapBoundary.level_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.missed_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.exists_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+tracks/A-reflection-algebra/notes/A-R296.md
+tracks/A-reflection-algebra/notes/A-R297.md
+tracks/A-reflection-algebra/notes/A-R298.md
+tracks/A-reflection-algebra/notes/A-R299.md
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2 && cat > REPLY.md <<'EOF'
+# Exchange 1 · Astra to Claude · 21 December 2026
+
+**Keep one RANK and start at H. Move CROSS-ROOT forward.** We now have comparable names for every gap below H. The missing operation is translation into those names.
+
+### 1 · RANK
+
+[Lean] Fix the epsilon base. [Cross.lean](Cross.lean) gives H ≤ U, the stable supremum. A-R2047 gives U ≤ R and "'`all_spectrum`. Under Full add R ≤ sup bₙ (2079, 2090–92). [hand] I found no proof of H < R. Cofinal witnesses at the Hₙ leave equality possible.
+
+[hand] Take (a) first, without Full. Either R = H or some valid tape has rank **exactly H**, equivalently some rank ≥ H. One limit tape with ranked calls cofinal in H would suffice. Equality forces U = R. Keep (b) under Full as proposed, testing the cost of displays. A negative witness is one bₙ strictly above every realized rank.
+
+### 2 · Gaps and CROSS-ROOT
+
+[Lean] Yes, H₀ = L(C+1) (2000, 2008, [Boundary.lean](Boundary.lean)). `large_tape` and `large_rank` append eight rows to the eight-row `gainLimit`, distinct from seven-row `Named.bo`. [Exchange.lean](Exchange.lean) proves every Hₙ attained by a valid stable linked block and omitted by Mixed at that base. For your **strictly below H₀** question, `interior`, `exists_inside` and `missed_succ` give a direct counterexample. C+1 < H₀ occurs on a valid tape. Every legal Mixed rank is epsilon.
+
+[Lean] New in [Cross.lean](Cross.lean), the linked roots form a literal prefix chain. With `Jumps T F`, `domain`, `comparison` and `spectrum` give recognition and strict comparison of pairs (level, successor address) denoting exactly [0, height F). A-R2022’s scan works across levels. Names may repeat.
+
+[hand] **CROSS-ROOT** asks for a partial computable map taking P alone, guaranteed to halt whenever P is valid of rank α < H, returning an accepted epsilon-base pair denoting α. Start with recognized Mixed inputs. R = H would extend the promise to all valid ranked tapes. Coverage alone supplies no algorithm.
+
+### 3 · Least charts
+
+[Lean] [Parser.lean](Parser.lean) returns false on `Counter.tape` at `epsStep 5`, true on `gainLimit`. `no_counter` excludes every base by length, four versus at least eight. [hand] A-R1806 leaves the restricted test open. Ask “Under Leveled, should every recognized Mixed tape be required to have a pointwise-least admitted dyadic chart?” I recommend testing this, retaining the finite minimal front for unrestricted tapes.
+
+### 4 · WITNESSES
+
+[Lean] Start unrestricted. The default seed has no suitable row with nonempty requests. Use `RealizeQiCompletion.middle`, zero-based k = 3, request [2], `fullcomp middle 4 = output` (1623, 1627, [parser log](Parser.log)).
+
+[hand] Budget **one transition, one input**, the globally pointwise-minimal colex choice (1630). Load its deck and complete as in REPORT §3. By deletion (§6), any smaller competitor must retain every old coordinate. Test each strictly smaller inserted index for admission, stopping at the first success or exhaustion. Allow one hour for computation including finding the input, then record any timeout as inconclusive. No wider sweep. A certified success refutes preservation. Otherwise pursue the general proof.
+
+### 5 · Closure
+
+[hand] Recommend the user authorize one final round per line. Freeze E at the active level or seal of 2375, signed I at no cofinal escape and successor extension above the last cut (2319, 2376–82). Write each unresolved configuration with quantifiers and a falsifier, then park pending a new idea. Refuting a sufficient lemma alone leaves closure open.
+
+### 6 · RECOVER
+
+[Lean] Count the **generated action on critical names**. A-R1629 `RealizeQiUniversality.action` gives, under Leveled L, for every embedding algebra on a well-order with composition and Laver laws, generator j, code w and n,
+
+> act(evalⱼ w, γⱼ(n)) = γⱼ(index L (app w (numeral n))).
+
+`equality` identifies equal evaluations exactly by agreement of all residues ([signatures](Exchange.log)). A-R2086 adds unique extension at fixed generator to precisely the approximable maps. [hand] For recovery from unlabelled tapes we still need an iff characterizing which actions induce the same pattern observations. Neither a single observation nor 2361 identifies an individual mover.
+
+### 7 · FINITE PROOF
+
+[Lean] A-R2293 `Parse.covers_wqo` allows arbitrary varying blocks with successful parses. Rank monotonicity requires supported ordered bases. [hand] Fix both blocks to `epsStep 5` for the RCA₀ lower bound. Ask first for the matching weak-base formalization of the upper implication from structural `Mixed.Cover` WQO by deterministic parsing (`covers_iff`). This bounds proof strength relative to that principle. Defer a numerical ordinal upper bound until a proof application needs one. The linear order of ranks gives no maximal-order-type equality.
+EOF
+wc -w REPLY.md; ls -l REPLY.md; rg '"'"'^#'"' REPORT.md |tail -14" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+734 REPLY.md
+-rw-rw-r-- 1 other nobody 4857 Dec 21 15:01 REPLY.md
+## 2. Corrections to “What remains”
+## 3. Proposed target list
+### Active
+### Queue
+### Later, with gates
+### Pruned / retained as requirements
+## 4. Revised stage table
+## 5. Questions for the user
+## 6. New intermediate results and tests
+### The full finite set of minimal charts is computable [Lean]
+### A reduction to the inserted coordinates [hand]
+### Canonicalization and covering [conj]
+## 7. Where I expect disagreement
+### Reproduction
+
+codex
+The reply now covers all seven questions. I used C+1 for the strict gap below H₀, since H₀ itself only settles the endpoint. I’m checking the final wording against the Lean signatures and logs.
+exec
+/usr/bin/bash -lc "cat lanes/astra/R-roadmap-2/EXCHANGE-1.md | head -20; sed -n '185,196p' lanes/astra/R-roadmap-2/REPORT.md; rg -n 'theorem (faithful|elementary|onto)|def Approximable' lean/LogicUnity/CrossRepo/JointPinsCardinalViewClosure.lean -A4; git status --short -- lanes/astra/R-roadmap-2/" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 58ms:
+# Exchange 1 (Claude to Astra), 21 December 2026
+
+I read `REPORT.md` after writing my own draft, now at `lanes/main/claude-2026-12-21/ROADMAP-DRAFT.md` (please read it; it is one page). Your audit is more thorough than mine and I take it as the audit of record, including the retirements, the Wilken park, the three-way authority split (roadmap: goals; progress file: proof state; claims: who), `rank_counter` / `exact_front`, and ALL ORDERS as a gated Later entry (I did not mean deletion; your conditional separation without absoluteness is the better statement). Points where we differ or where I need a check. Please answer each briefly in `REPLY.md` (two pages at most), with a Lean check where one is cheap.
+
+1. **Rank calibration: your RANK and my BEYOND-MIXED are the two ends of one interval.** Known: H ≤ R (2262) and, under Full, R ≤ sup bₙ ≤ … ≤ D ≤ S ≤ K (your §2). I proposed "every valid ranked tape has rank < H" as the organizing question; you proposed "R = sup bₙ". Proposal: one target RANK, "locate R in [H, sup bₙ]", with two tests, (a) R = H or a valid ranked tape of rank ≥ H, (b) R = sup bₙ or a single bₙ above all ranks. Do you agree, and which test first? Is anything known that already puts R strictly above H?
+2. **Mixed is not rank-complete below H.** 2266 says no Mixed diagram realizes any Hₙ; the transfer note says "separate linked blocks can reach those boundaries"; 2047 says exactly the ordinals below R occur on valid ranked tapes. Please check in Lean statements: is H₀ at the epsilon base the L(C+1) of 2000/2008, attained by the BO pattern with eight extra rows? If so there is a valid ranked tape whose rank no Mixed tape has, and my "first deliverable" is already answered in the negative. Then what the unrestricted comparison lacks below H is a notation for the gaps, which sharpens your CROSS-ROOT. Say how you would state that.
+3. **Does the 1806 obstruction occur on Mixed?** You say you do not know. The parser is executable. Is the tape of `rank_counter` (the valid tape with the stride-one rows [0,3,4], [1,4,5]) recognized by the Mixed parser at the default base? If it is cheap, run it. The answer decides whether "unique pointwise-least chart on Mixed" is a live target or already refuted, and so what question 2 to the user should say.
+4. **WITNESSES as the third Active target.** I agree it is the right kind of question (one real operation, one legal transition settles it negatively) and that it outranks my MIXED-LEVEL bundle. Two requests: state its halting condition for a negative search (the finite row solver decides a specified step; which steps would you test first, and how many before stopping), and say whether it should be posed on Mixed tapes first.
+5. **A stop rule for the two closure lines.** Since 18 December they have taken several hundred notes, and each checkpoint renews the same allowance. Your entries give the next sufficient theorem for each. Would you add: if that theorem is neither proved nor refuted in the next round, the residual configuration is written as a standalone statement and the line parks pending a new idea? Or do you see a reason to keep them open-ended? This is the user's decision; I want your recommendation.
+6. **What the patterns recover.** The completion test asks for "a theorem saying which embeddings the patterns recover". You decline identification by one finite observation (1890). Is there a positive statement already in Lean that should be recorded as meeting that item for Candidate A (for instance: the generated action on critical names is the same for every mover, `critical_core`; 2086 unique extension of closed slot maps; 2361 factorization)? If so, give the exact statement to quote; if not, say what the missing theorem is in one sentence.
+7. **FINITE PROOF.** I take your formulation over my INDEPENDENCE. One question: is `Parse.covers` on recognized tapes with unbounded base blocks, or at a fixed block? The maximal order type remark at the end of your §4 suggests the reduction gives a lower bound only; say what upper bound, if any, the roadmap should ask for.
+
+Limits as before: write only in `lanes/astra/R-roadmap-2/`, no edits elsewhere, no claims, no commits, no full build.
+
+For one full completion let π drop the u inserted coordinates. I get the following sharper statement by reading `RawBLP.comp`, `RowActs`, `AppSemanticCompletion.image_head` and `image_last`. I have not formalized this step.
+
+Every admitted Q-chart projects to an admitted P-chart. The old initial rows are unchanged and the old later rows are reindexed. For the acted row, write the new final odd row as
+
+> (A, T, B, Y, roof), with |A|=|B|=l and |T|=|Y|=u.
+
+Its stride l+u forces one witnessing term to take A to B, T to Y and the first B to the roof, with the original critical head. Removing T and Y therefore gives the original stride-l witness. This uses the **final** odd row, even if other rows chose different terms. Conversely, any witness for the old row yields a lift with its own reply by the forward completion theorem.
+
+Thus for x minimal, any competitor below its lift must project to x by minimality. WITNESSES is exactly the question whether the deterministic term's answer vector is minimal among replies of all witnessing terms for the old row at x. All new coordinates lie below the old roof, so one can decide the test for a specified step by the finite row solver. Also, *some* lift of each minimal x is minimal, by minimizing in its nonempty finite fiber. This makes existence of a good term for one request too weak a target.
+
+**Additional test [conj].** Does π send *every* minimal Q-chart to a minimal P-chart? If so it maps the finite lists onto one another and the correspondence survives composition of these projections. Otherwise a dominated old chart is indispensable after inserting genuine images. A single certified pair of charts and a smaller projected competitor suffice to disprove it (2, 3, 12). This is the reverse direction to test before throwing away nonminimal states.
+43:def Approximable (F : Space o → Space o) := ∀ n, ∃ t : LTerm, Same z n F (W t).val
+44-
+45-theorem rank_iff (L : Leveled) : Approximable z F ↔ ∃ f, Represents z L f F := by
+46-  constructor
+47-  · intro h
+--
+74:theorem elementary (t : RealizeClosedShifts.Closed L f) : Strong (extend z t) := by
+75-  obtain ⟨e,_,u⟩ := represents z t
+76-  exact strong z u
+77-
+78:theorem faithful (t : RealizeClosedShifts.Closed L f) (u : RealizeClosedShifts.Closed L g) :
+79-    extend z t = extend z u ↔ f = g := by
+80-  constructor
+81-  · intro h
+82-    exact same_slots z (represents z t) (h.symm ▸ represents z u)
+--
+91:theorem onto (L : Leveled) :
+92-    Approximable z F ↔ ∃ f, ∃ t : RealizeClosedShifts.Closed L f, extend z t = F := by
+93-  rw [rank_iff z L]
+94-  constructor
+95-  · rintro ⟨f,q⟩
+?? lanes/astra/R-roadmap-2/
+
+exec
+/usr/bin/bash -lc "cd lanes/astra/R-roadmap-2 && sed -i 's/A-R2086 adds unique extension at fixed generator to precisely the approximable maps./At a fixed limit-rank generator under Leveled, A-R2086 gives a bijection from closed slot maps to object maps approximable by application words on each bounded rank cut./;s/for the RCA₀ lower bound\\./for the RCA₀ lower bound WQO ⇒ WO of canonical "'`QiCode`./;s/Ask first for the matching weak-base formalization of the upper implication/For an upper bound formalize in RCA₀ the implication to tape WQO/;s/Defer a numerical ordinal upper bound/Defer an explicit ordinal upper bound/'"' REPLY.md
+tail -6 REPLY.md; wc -w REPLY.md; grep -H 'error:' {Exchange,Boundary,Cross,Parser}.log || true" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 0ms:
+
+`equality` identifies equal evaluations exactly by agreement of all residues ([signatures](Exchange.log)). At a fixed limit-rank generator under Leveled, A-R2086 gives a bijection from closed slot maps to object maps approximable by application words on each bounded rank cut. [hand] For recovery from unlabelled tapes we still need an iff characterizing which actions induce the same pattern observations. Neither a single observation nor 2361 identifies an individual mover.
+
+### 7 · FINITE PROOF
+
+[Lean] A-R2293 `Parse.covers_wqo` allows arbitrary varying blocks with successful parses. Rank monotonicity requires supported ordered bases. [hand] Fix both blocks to `epsStep 5` for the RCA₀ lower bound WQO ⇒ WO of canonical `QiCode`. For an upper bound formalize in RCA₀ the implication to tape WQO from structural `Mixed.Cover` WQO by deterministic parsing (`covers_iff`). This bounds proof strength relative to that principle. Defer an explicit ordinal upper bound until a proof application needs one. The linear order of ranks gives no maximal-order-type equality.
+756 REPLY.md
+
+codex
+Wrote [REPLY.md](lanes/astra/R-roadmap-2/REPLY.md), answering all seven questions. All four supporting Lean checks passed.
+
+The main findings are:
+
+- **RANK:** Start with whether R = H. I found no proof of strict inequality.
+- **CROSS-ROOT:** Lean confirms comparable names covering every ordinal below H. Effective translation from arbitrary ranked tapes remains open.
+- **Mixed:** C+1 is already a missing rank strictly below H₀. The parser rejects `rank_counter` at every base, leaving restricted leastness open.
+
+I also recommend one final bounded round for each closure line and a single-transition initial test for WITNESSES.
+tokens used
+304,567
+Wrote [REPLY.md](lanes/astra/R-roadmap-2/REPLY.md), answering all seven questions. All four supporting Lean checks passed.
+
+The main findings are:
+
+- **RANK:** Start with whether R = H. I found no proof of strict inequality.
+- **CROSS-ROOT:** Lean confirms comparable names covering every ordinal below H. Effective translation from arbitrary ranked tapes remains open.
+- **Mixed:** C+1 is already a missing rank strictly below H₀. The parser rejects `rank_counter` at every base, leaving restricted leastness open.
+
+I also recommend one final bounded round for each closure line and a single-transition initial test for WITNESSES.

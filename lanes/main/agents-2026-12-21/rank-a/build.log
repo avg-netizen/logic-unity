@@ -1,0 +1,24 @@
+ℹ [5814/5815] Replayed LogicUnity.CrossRepo.RoadRankADiagonal
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:382:0: 'LogicUnity.CrossRepo.RoadRankA.TailOp.Sound.next_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:383:0: 'LogicUnity.CrossRepo.RoadRankA.TailOp.Sound.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:384:0: 'LogicUnity.CrossRepo.RoadRankA.large_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:385:0: 'LogicUnity.CrossRepo.RoadRankA.diag_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:386:0: 'LogicUnity.CrossRepo.RoadRankA.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:387:0: 'LogicUnity.CrossRepo.RoadRankA.peak_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:388:0: 'LogicUnity.CrossRepo.RoadRankA.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:389:0: 'LogicUnity.CrossRepo.RoadRankA.peak_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:390:0: 'LogicUnity.CrossRepo.RoadRankA.stable_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:391:0: 'LogicUnity.CrossRepo.RoadRankA.below_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:392:0: 'LogicUnity.CrossRepo.RoadRankA.all_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:393:0: 'LogicUnity.CrossRepo.RoadRankA.peak_rows' does not depend on any axioms
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:394:0: 'LogicUnity.CrossRepo.RoadRankA.epsilon_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:395:0: 'LogicUnity.CrossRepo.RoadRankA.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankADiagonal.lean:396:0: 'LogicUnity.CrossRepo.RoadRankA.tower_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5815/5815] Built LogicUnity.CrossRepo.RoadRankAChain (3.7s)
+info: LogicUnity/CrossRepo/RoadRankAChain.lean:237:0: 'LogicUnity.CrossRepo.RoadRankA.family_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankAChain.lean:238:0: 'LogicUnity.CrossRepo.RoadRankA.TailOp.Chain.limit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankAChain.lean:239:0: 'LogicUnity.CrossRepo.RoadRankA.tower_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankAChain.lean:240:0: 'LogicUnity.CrossRepo.RoadRankA.second_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankAChain.lean:241:0: 'LogicUnity.CrossRepo.RoadRankA.second_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadRankAChain.lean:242:0: 'LogicUnity.CrossRepo.RoadRankA.second_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5815 jobs).

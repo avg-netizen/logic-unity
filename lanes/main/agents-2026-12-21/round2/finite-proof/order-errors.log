@@ -1,0 +1,36 @@
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1176:13: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.lt` could not be determined
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1177:13: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.gt` could not be determined
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1179:29: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.lt` could not be determined
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1179:38: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.gt` could not be determined
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1180:35: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.eq` could not be determined
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1180:51: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.gt` could not be determined
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1305:57: error: Function expected at
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1311:59: error: Function expected at
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1740:44: error: Expected type must not contain free variables
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1752:52: error: Type mismatch
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1752:68: error: Type mismatch
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1764:16: error: No goals to be solved
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1771:44: error: Expected type must not contain free variables
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1774:44: error: Expected type must not contain free variables
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1928:60: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1928:10: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1931:25: error: Application type mismatch: The argument
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1930:10: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1953:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1954:67: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1955:73: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1956:73: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:1984:22: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:2002:22: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:2352:38: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:2441:29: error: Expected type must not contain free variables
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:2515:8: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:2518:8: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:2532:48: error: Application type mismatch: The argument
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:2585:40: error: Application type mismatch: The argument
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3346:59: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3348:28: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3361:19: error: unsolved goals
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3547:12: error: Type mismatch
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3550:15: error: Expected type must not contain free variables
+LogicUnity/CrossRepo/RoadFiniteProofOrder.lean:3568:17: error: Expected type must not contain free variables

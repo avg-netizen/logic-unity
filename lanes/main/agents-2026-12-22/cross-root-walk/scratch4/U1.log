@@ -1,0 +1,10 @@
+cap(cap(s)) over first: rows 43 least fuel 29 root 0 steps 29
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 1,.call 0,.cut 35,.call 0,.cut 35,.call 0,.cut 35,.call 0,.cut 35]
+cap^3(s) over first: rows 44 least fuel 30 root 0 steps 30
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 2,.cut 36,.call 0,.cut 36,.call 0,.cut 36,.call 0,.cut 36,.call 0,.cut 36]
+s·x over first: rows 62 least fuel 33 root 0 steps 33
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 38,.call 0,.call 0,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38]
+
+real	0m4.106s
+user	0m2.067s
+sys	0m1.660s

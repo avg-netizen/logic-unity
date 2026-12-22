@@ -1,0 +1,35 @@
+=== Exec 16:20:31
+29629:ℹ [6070/6070] Built LogicUnity.CrossRepo.RoadCrossRootWalkExec (170s)
+29648:Build completed successfully (6070 jobs).
+29649:EXIT 0 ; PEAK anonymous memory of a descendant: 1497200 kB
+29651:real	4m4.041s
+=== NormalRun 16:24:35
+29655:ℹ [6072/6072] Built LogicUnity.CrossRepo.RoadCrossRootWalkNormalRun (20s)
+29666:Build completed successfully (6072 jobs).
+29667:EXIT 0 ; PEAK anonymous memory of a descendant: 1230316 kB
+29669:real	1m0.650s
+=== LimitRun 16:25:36
+30398:ℹ [6152/6152] Built LogicUnity.CrossRepo.RoadCrossRootWalkLimitRun (21s)
+30415:Build completed successfully (6152 jobs).
+30416:EXIT 0 ; PEAK anonymous memory of a descendant: 1210772 kB
+30418:real	0m26.453s
+=== AllRun 16:26:02
+30478:ℹ [6160/6160] Built LogicUnity.CrossRepo.RoadCrossRootWalkAllRun (27s)
+30488:Build completed successfully (6160 jobs).
+30489:EXIT 0 ; PEAK anonymous memory of a descendant: 1782548 kB
+30491:real	0m31.998s
+=== NameRun 16:26:34
+30516:ℹ [6164/6164] Built LogicUnity.CrossRepo.RoadCrossRootWalkNameRun (22s)
+30529:Build completed successfully (6164 jobs).
+30530:EXIT 0 ; PEAK anonymous memory of a descendant: 975848 kB
+30532:real	2m20.875s
+=== ParseRun 16:28:55
+30506:ℹ [6163/6163] Built LogicUnity.CrossRepo.RoadCrossRootWalkParseRun (47s)
+30517:Build completed successfully (6163 jobs).
+30518:EXIT 0 ; PEAK anonymous memory of a descendant: 1438800 kB
+30520:real	1m16.667s
+=== NameQRun 16:30:12
+30562:ℹ [6169/6169] Built LogicUnity.CrossRepo.RoadCrossRootWalkNameQRun (70s)
+30571:Build completed successfully (6169 jobs).
+30572:EXIT 0 ; PEAK anonymous memory of a descendant: 659624 kB
+30574:real	3m14.739s

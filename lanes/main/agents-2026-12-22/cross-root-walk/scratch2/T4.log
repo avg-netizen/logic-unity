@@ -1,0 +1,9 @@
+seed image: root-1 name fuel 7 steps 7
+  [.cut 9,.call 0,.cut 9,.call 0,.cut 9,.call 0,.cut 9]
+  normal form: least fuel 7, root 1, steps 7, = seedWalk true, = moveWalk false
+image of move seed seed: root-1 name fuel 28 steps 28
+  [.cut 16,.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32]
+  normal form: least fuel 27, root 0, steps 27, = seedWalk false, = moveWalk true
+boundary: (some 11) [.cut 17,.call 0,.cut 17,.call 0,.cut 17,.call 0,.cut 17,.call 0,.cut 17,.call 0,.cut 17]
+raise: (some 27) same true
+seed0: (some 7) same true

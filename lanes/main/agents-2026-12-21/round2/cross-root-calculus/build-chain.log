@@ -1,0 +1,6 @@
+27248:ℹ [5825/5825] Built LogicUnity.CrossRepo.RoadCrossRootCalcChain (4.4s)
+27253:Build completed successfully (5825 jobs).
+LogicUnity/CrossRepo/RoadCrossRootCalcChain.lean:282:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.cone_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcChain.lean:283:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.initial_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcChain.lean:284:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inplace_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcChain.lean:285:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inplace_of_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]

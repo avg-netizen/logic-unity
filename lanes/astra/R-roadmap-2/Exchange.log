@@ -1,0 +1,36 @@
+false
+(4, 3, 5, 7, 8)
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+  ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)]
+true
+[(0, false, []), (1, false, []), (2, true, []), (3, false, []), (4, false, []), (5, true, []), (6, false, []),
+  (7, false, [5, 4, 3])]
+LogicUnity.CrossRepo.RealizeQiUniversality.action.{u_1, u_2} (H : AppDyadicCritical.Leveled) {α : Type u_1}
+  [LinearOrder α] [WellFoundedLT α] {E : EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} (j : E.A)
+  (L : RealizeLaverLists.Laver E C) (w : RealizeQiSource.Code) (n : ℕ) :
+  E.act (RealizeQiSource.eval C j w) (RealizeAbstractTables.gamma E j n) =
+    RealizeAbstractTables.gamma E j (RealizeQiComparison.index H (w.app (RealizeQiComparison.numeral n)))
+LogicUnity.CrossRepo.RealizeQiUniversality.equality.{u_1, u_2} (H : AppDyadicCritical.Leveled) {α : Type u_1}
+  [LinearOrder α] [WellFoundedLT α] {E : EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} (j : E.A)
+  (L : RealizeLaverLists.Laver E C) (a b : RealizeQiSource.Code) :
+  RealizeQiSource.eval C j a = RealizeQiSource.eval C j b ↔
+    ∀ (n : ℕ), RealizeQiComparison.residue n a = RealizeQiComparison.residue n b
+LogicUnity.CrossRepo.JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.onto.{u} {o : Ordinal.{u}}
+  {ho : Order.IsSuccPrelimit o} (z : (JointPinsRoom.Full.Limit.Stages.Hierarchy.universeAlgebra ho).A)
+  {F : JointPinsRoom.Full.Limit.Stages.Hierarchy.Space o → JointPinsRoom.Full.Limit.Stages.Hierarchy.Space o}
+  (L : AppDyadicCritical.Leveled) :
+  JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.Approximable z F ↔
+    ∃ f, ∃ (t : RealizeClosedShifts.Closed L f), JointPinsRoom.CardinalGap.Ground.Segment.Rank.Completion.extend z t = F
+LogicUnity.CrossRepo.BOPath.Projection.stable_spectrum {a : LogicUnity.CrossRepo.BOPath.Projection.O✝} :
+  (∃ P, Valid P ∧ Lanes.AstraA2.Stable P ∧ HasRankRaw P a) ↔ a < BOPath.Projection.stableSup
+LogicUnity.CrossRepo.BOPath.Projection.all_spectrum {a : LogicUnity.CrossRepo.BOPath.Projection.O✝} :
+  (∃ P, Valid P ∧ HasRankRaw P a) ↔ a < JointPinsFullDemandReduction.allRankSup
+LogicUnity.CrossRepo.BOPath.Projection.below_stable {P : Pat} {a : LogicUnity.CrossRepo.BOPath.Projection.O✝}
+  (v : Valid P) (k : Lanes.AstraA2.Stable P) (r : HasRankRaw P a) : a < BOPath.Projection.stableSup
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.exact {F : PointerCover.Stack.K → PointerCover.Stack.K} {T : ℕ → Pat}
+  (g : Jumps T F) (p : Mixed) (v : p.legal) : Mixed.Exact T F p
+LogicUnity.CrossRepo.BOPath.Above.Product.core_power : ω ^ coreBound = coreBound
+'LogicUnity.CrossRepo.RoadmapExchange.no_counter' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.level_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapExchange.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]

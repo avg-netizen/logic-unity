@@ -1,0 +1,14 @@
+ℹ [6140/6140] Built LogicUnity.CrossRepo.RoadCrossRootIncIndex (5.6s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncIndex.lean:291:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.class_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncIndex.lean:292:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.index_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncIndex.lean:293:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.indexG_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncIndex.lean:294:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.indexG_led' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncIndex.lean:295:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.all_law7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncIndex.lean:296:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6140 jobs).
+
+Build completed successfully (6140 jobs).
+
+real	0m9.112s
+user	0m8.596s
+sys	0m3.433s

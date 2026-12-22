@@ -1,0 +1,207 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/Cli' has local changes
+✔ [2975/3088] Built Proofs.Dec12.I1.RawBLP (2.2s)
+✔ [2976/3088] Built Proofs.Dec12.I1.RawTransfer (1.7s)
+✔ [2977/3088] Built Proofs.Dec12.I1.Named (2.1s)
+✔ [2978/3088] Built Proofs.Dec12.I1.RawRank3 (1.7s)
+✔ [2979/3088] Built Proofs.Dec12.I1.Relocation (1.6s)
+✔ [2980/3088] Built Proofs.Dec12.I1.Prefix (1.8s)
+✔ [2981/3088] Built Proofs.Dec12.I1.Descent (1.7s)
+✔ [2982/3088] Built Proofs.Dec12.I1.Layout (1.9s)
+✔ [2983/3088] Built Proofs.Dec12.I1.BlockAmplification (1.8s)
+✔ [2984/3088] Built Proofs.Dec12.I1.PairMoves (2.3s)
+✔ [2985/3088] Built Proofs.Dec12.I1.WideCompletionRibbon (1.7s)
+✔ [2986/3088] Built Proofs.Dec12.I1.RawCallOrder (1.7s)
+✔ [2987/3088] Built Proofs.Dec12.I1.NamedBound (1.7s)
+✔ [2988/3088] Built Proofs.Dec12.I1.OmegaLinedSeeds (1.5s)
+✔ [2989/3088] Built Proofs.Dec12.I1.CheckedRawCallOrder (1.8s)
+✔ [2990/3088] Built Proofs.Dec12.I1.OwnerWindowRank (1.7s)
+✔ [2991/3088] Built Proofs.Dec12.I1.RawMacroLeaves (1.6s)
+✔ [2992/3088] Built Proofs.Dec12.I1.RawLiteralReach (1.7s)
+✔ [2993/3088] Built Proofs.Dec12.I1.RawOrderedCopy (2.1s)
+✔ [2994/3088] Built Proofs.Dec12.I1.RawBLPWellFormed (1.9s)
+✔ [2995/3088] Built Proofs.Dec12.I1.RawCaseFaithful (1.9s)
+✔ [2996/3088] Built Proofs.Dec12.I1.RawValidCopy (2.0s)
+⚠ [2997/3088] Built Proofs.Dec12.I1.RawValidExpansion (1.9s)
+warning: Proofs/Dec12/I1/RawValidExpansion.lean:132:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2998/3088] Built Proofs.Dec12.I1.RawValidCompletionChain (1.7s)
+⚠ [2999/3088] Built Proofs.Dec12.I1.RawValidCompletionRows (2.4s)
+warning: Proofs/Dec12/I1/RawValidCompletionRows.lean:158:35: This simp argument is unused:
+  List.singleton_append
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵a̵p̵p̵e̵n̵d̵_̵a̵s̵s̵o̵c̵,̵L̵i̵s̵t̵.̵s̵i̵n̵g̵l̵e̵t̵o̵n̵_̵a̵p̵p̵e̵n̵d̵,̵L̵i̵s̵t̵.̵c̵o̵n̵s̵_̵a̵p̵p̵e̵n̵d̵,̵L̵i̵s̵t̵.̵n̵i̵l̵_̵a̵p̵p̵e̵n̵d̵]̵[̲L̲i̲s̲t̲.̲a̲p̲p̲e̲n̲d̲_̲a̲s̲s̲o̲c̲,̲ ̲L̲i̲s̲t̲.̲c̲o̲n̲s̲_̲a̲p̲p̲e̲n̲d̲,̲ ̲L̲i̲s̲t̲.̲n̲i̲l̲_̲a̲p̲p̲e̲n̲d̲]̲ at e ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawValidCompletionRows.lean:182:4: 'change fromEnd _ 1 = i + k - 1 + 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/Dec12/I1/RawValidCompletionRows.lean:207:4: 'change fromEnd _ 2 = i + T.length' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3000/3088] Built Proofs.Dec12.I1.RawValidCompletion (2.1s)
+✔ [3001/3088] Built Proofs.Dec12.I1.RawStableCopy (2.1s)
+⚠ [3002/3088] Built Proofs.Dec12.I1.RawValidCallOrder (2.3s)
+warning: Proofs/Dec12/I1/RawValidCallOrder.lean:47:48: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵,̵B̵o̵o̵l̵.̵o̵r̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲B̲o̲o̲l̲.̲a̲n̲d̲_̲e̲q̲_̲t̲r̲u̲e̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲,̲ ̲B̲o̲o̲l̲.̲o̲r̲_̲e̲q̲_̲t̲r̲u̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawValidCallOrder.lean:47:59: This simp argument is unused:
+  Bool.or_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵,̵B̵o̵o̵l̵.̵o̵r̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲B̲o̲o̲l̲.̲a̲n̲d̲_̲e̲q̲_̲t̲r̲u̲e̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲,̲ ̲b̲e̲q̲_̲i̲f̲f̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3003/3088] Built Proofs.Dec12.I1.RawPersistentPrefix (1.9s)
+warning: Proofs/Dec12/I1/RawPersistentPrefix.lean:99:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3004/3088] Built Proofs.Dec12.I1.RawInfiniteDichotomy (1.6s)
+✔ [3005/3088] Built Proofs.Dec12.I1.RawSpineCompletion (1.8s)
+⚠ [3006/3088] Built Proofs.Dec12.I1.RawAncestrySignatures (1.7s)
+warning: Proofs/Dec12/I1/RawAncestrySignatures.lean:37:8: Variable name `U` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3007/3088] Built Proofs.Dec12.I1.RawBoundaryCore (2.1s)
+warning: Proofs/Dec12/I1/RawBoundaryCore.lean:54:25: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3008/3088] Built Proofs.Dec12.I1.RawCompletionLocality (2.0s)
+✔ [3009/3088] Built Proofs.Dec12.I1.RawBoundaryCompletion (2.1s)
+✔ [3010/3088] Built Proofs.Dec12.I1.RawBoundaryCopy (2.3s)
+✔ [3011/3088] Built Proofs.Dec12.I1.RawCompletionTransport (1.8s)
+⚠ [3012/3088] Built Proofs.Dec12.I1.RawCompletionNormal (2.2s)
+warning: Proofs/Dec12/I1/RawCompletionNormal.lean:139:4: 'change Triv P (P.getD i ([], 0))' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3013/3088] Built Proofs.Dec12.I1.RawProtectedBoundary (2.1s)
+✔ [3014/3088] Built Proofs.Dec12.I1.RawNoCycles (1.8s)
+⚠ [3015/3088] Built Proofs.Dec12.I1.RawStableSweep (1.9s)
+warning: Proofs/Dec12/I1/RawStableSweep.lean:149:22: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵h̵u̵t̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵L̵i̵s̵t̵.̵n̵i̵l̵_̵a̵p̵p̵e̵n̵d̵]̵[̲s̲h̲u̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲i̲l̲_̲a̲p̲p̲e̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawStableSweep.lean:149:31: This simp argument is unused:
+  List.nil_append
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵h̵u̵t̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵L̵i̵s̵t̵.̵n̵i̵l̵_̵a̵p̵p̵e̵n̵d̵]̵[̲s̲h̲u̲t̲,̲ ̲i̲f̲_̲f̲a̲l̲s̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3016/3088] Built Proofs.Dec12.I1.RawLinearExpansion (2.0s)
+✔ [3017/3088] Built Proofs.Dec12.I1.RawStableFrontier (1.7s)
+✔ [3018/3088] Built Proofs.Dec12.I1.RawStablePrefixAccess (1.9s)
+✔ [3019/3088] Built Proofs.Dec12.I1.RawCompletionPrefix (1.7s)
+✔ [3020/3088] Built Proofs.Dec12.I1.RawNormalizationReduction (1.8s)
+⚠ [3021/3088] Built Proofs.Dec12.I1.RawExpansionCompletion (1.9s)
+warning: Proofs/Dec12/I1/RawExpansionCompletion.lean:107:15: This simp argument is unused:
+  G
+
+Hint: Omit it from the simp argument list.
+  simp only [G̵,̵laterRow, ̲width, ̲bump]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawExpansionCompletion.lean:107:17: This simp argument is unused:
+  laterRow
+
+Hint: Omit it from the simp argument list.
+  simp only [̵G̵,̵l̵a̵t̵e̵r̵R̵o̵w̵,̵w̵i̵d̵t̵h̵,̵b̵u̵m̵p̵]̵[̲G̲,̲ ̲w̲i̲d̲t̲h̲,̲ ̲b̲u̲m̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3022/3088] Built Proofs.Dec12.I1.RawReplicaCompletion (2.1s)
+✔ [3023/3088] Built Proofs.Dec12.I1.RawReplicaSweep (2.2s)
+✔ [3024/3088] Built Proofs.Dec12.I1.RawEarlierCut (2.0s)
+✔ [3025/3088] Built Proofs.Dec12.I1.RawCompleteReduction (2.1s)
+✔ [3026/3088] Built Proofs.Dec12.I1.RawCompleteObstruction (1.6s)
+⚠ [3027/3088] Built Proofs.Dec12.I1.RawNodeProjection (2.2s)
+warning: Proofs/Dec12/I1/RawNodeProjection.lean:58:4: 'change base <+: skeleton P' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3028/3088] Built Proofs.Dec12.I1.RawPointerWords (2.4s)
+✔ [3029/3088] Built Proofs.Dec12.I1.RawPointerAccessible (2.7s)
+⚠ [3030/3088] Built Proofs.Dec12.I1.RawTransientClosure (3.2s)
+warning: Proofs/Dec12/I1/RawTransientClosure.lean:121:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3031/3088] Built Proofs.Dec12.I1.RawPairWords (4.3s)
+warning: Proofs/Dec12/I1/RawPairWords.lean:323:36: Variable name `hle` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Dec12/I1/RawPairWords.lean:328:49: Variable name `ba` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Dec12/I1/RawPairWords.lean:329:24: Variable name `oy` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Dec12/I1/RawPairWords.lean:444:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Dec12/I1/RawPairWords.lean:529:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Dec12/I1/RawPairWords.lean:532:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3032/3088] Built Proofs.Dec12.I1.RawLimitCofinal (1.7s)
+✔ [3033/3088] Built Proofs.Dec12.I1.RawAffineTransient (1.8s)
+✔ [3034/3088] Built Proofs.Dec12.I1.Attach (1.9s)
+✔ [3035/3088] Built Proofs.Dec12.I1.RawPairEncoding (2.6s)
+✔ [3036/3088] Built Proofs.Dec12.I1.RawRelativeClosure (3.2s)
+✔ [3037/3088] Built Proofs.Dec12.I1.Band (2.2s)
+✔ [3038/3088] Built Proofs.Dec12.I1.Moving (3.6s)
+✔ [3039/3088] Built Proofs.Dec12.I1.AstraA8Packets (1.9s)
+✔ [3040/3088] Built Proofs.Dec12.I1.AstraA7Packets (1.0s)
+✔ [3041/3088] Built Proofs.Dec12.I1.Stages (1.6s)
+✔ [3042/3088] Built Proofs.Dec12.I1.FiveFrontier (1.9s)
+✖ [3043/3088] Building Proofs.Dec12.I1.Floor (2.2s)
+trace: .> LEAN_PATH=/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/build/lib/lean /home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lean /home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/Proofs/Dec12/I1/Floor.lean -o /home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/build/lib/lean/Proofs/Dec12/I1/Floor.olean -i /home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/build/lib/lean/Proofs/Dec12/I1/Floor.ilean -c /home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/build/ir/Proofs/Dec12/I1/Floor.c --setup /home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/build/ir/Proofs/Dec12/I1/Floor.setup.json --json
+error: Proofs/Dec12/I1/Floor.lean:23:23: Unknown constant `LogicUnity.Lanes.AstraA7.Stages.stage`
+error: Proofs/Dec12/I1/Floor.lean:25:15: Unknown identifier `startTape`
+warning: Proofs/Dec12/I1/Floor.lean:82:6: declaration uses `sorry`
+warning: Proofs/Dec12/I1/Floor.lean:75:8: declaration uses `sorry`
+warning: Proofs/Dec12/I1/Floor.lean:83:2: 'change Eiter 3 m (bare 1) = _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/Dec12/I1/Floor.lean:84:2: 'simpa using go m 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/Dec12/I1/Floor.lean:84:2: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+error: Proofs/Dec12/I1/Floor.lean:87:17: Function expected at
+  startTape
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1
+
+Hint: The identifier `startTape` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: Lean exited with code 1
+Some required targets logged failures:
+- Proofs.Dec12.I1.Floor
+error: build failed

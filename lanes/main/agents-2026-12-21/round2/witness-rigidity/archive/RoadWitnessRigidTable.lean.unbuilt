@@ -1,0 +1,432 @@
+import LogicUnity.CrossRepo.RoadWitnessReduce
+
+/-!
+# WITNESSES: the witnesses of a suitable row do not agree on its requests
+
+Table form, in the vocabulary of `RoadWitnessReduce` (`AppFiniteSourceSupply.Row N w xs l`,
+`actN N w`).  For a word `g` write `x₀ = sigN N g` and `xᵢ₊₁ = g(xᵢ)` (`orb N g i`), and
+`twice` for `k ↦ g(g(k))`.  With
+
+* `low g  = (g·g)·g`,
+* `far g  = (low g · (g·g)) · low g`,
+* `near g = (g·(g·(g·g))) · low g`,
+
+and `x₄ < N`, all three words send every `k < x₁` to `g(g(k))`; `far` and `near` send `x₂`
+to `x₄`, `low` sends it to `x₃`; and on the level `x₁`, which lies strictly between every
+`k < x₁` and `x₂`, `far` answers `x₃` while `near` answers `low(x₁) < x₃`.
+
+So for every list `A'` of levels below `x₁` the row `x₀, A' ; x₂, twice A' ; x₄` of stride
+`|A'|+1` has the two witnesses `far g` and `near g`, which differ on the request `x₁`
+(`rows`, `differ`, `agreement_fails`).  The same pins with the smaller roof `x₃` have the
+witness `low g` (`low_row`): the roof `x₄` of the counterexample is never the least roof of
+its pins.
+
+Under `Leveled` there is an instance with pins `0, 1 ; x₂, y₂ ; roof`, stride two, request
+`2` (`leveled_refutes`).
+-/
+
+namespace LogicUnity.CrossRepo.RoadWitnessRigid
+open LogicUnity.TrackA LaverFBridge AppDyadicCritical AppFiniteCriticalAction
+open AppFiniteSourceSupply
+
+/-! ## The words -/
+
+/-- `g·g`. -/
+def sq (g : LTerm) : LTerm := .dot g g
+/-- `(g·g)·g`: acts as `g∘g` below `g(crit g)`. -/
+def low (g : LTerm) : LTerm := .dot (sq g) g
+/-- `low g · (g·g)`: first moves `low(x₁)`, sends it to `x₃` and `x₃` to `x₄`. -/
+def lift₁ (g : LTerm) : LTerm := .dot (low g) (sq g)
+/-- `g·(g·(g·g))`: first moves `x₃`, sends it to `x₄`. -/
+def lift₂ (g : LTerm) : LTerm := .dot g (.dot g (sq g))
+def far (g : LTerm) : LTerm := .dot (lift₁ g) (low g)
+def near (g : LTerm) : LTerm := .dot (lift₂ g) (low g)
+
+/-- The orbit of the first moved level of `g` under `g`, read at height `N`. -/
+def orb (N : ℕ) (g : LTerm) : ℕ → ℕ
+  | 0 => sigN N g
+  | i+1 => actN N g (orb N g i)
+
+/-- `k ↦ g(g(k))` at height `N`. -/
+def twice (N : ℕ) (g : LTerm) (k : ℕ) : ℕ := actN N g (actN N g k)
+
+/-- The pins `x₀, A' ; g²(x₀), g²(A') ; r`. -/
+def pins (N : ℕ) (g : LTerm) (A' : List ℕ) (r : ℕ) : List ℕ :=
+  (orb N g 0 :: A') ++ (twice N g (orb N g 0) :: A'.map (twice N g)) ++ [r]
+
+variable {N : ℕ} {g : LTerm}
+
+theorem below {a : LTerm} {k : ℕ} (h : actN N a k < N) : k < N := by
+  by_contra c
+  rw [actN_sat (not_lt.mp c) a] at h
+  exact lt_irrefl _ h
+
+theorem actN_ge {a : LTerm} {k : ℕ} (h : k ≤ N) : k ≤ actN N a k := by
+  rcases h.lt_or_eq with lt|rfl
+  · by_cases c : k < sigN N a
+    · rw [actN_fix c]
+    · exact (moves_active (not_lt.mp c) lt).le
+  · rw [actN_cap]
+
+/-! ## The orbit and the three words -/
+
+/-- Everything proved about the words, under visibility of the fourth iterate. -/
+structure Facts (N : ℕ) (g : LTerm) : Prop where
+  lt01 : orb N g 0 < orb N g 1
+  lt12 : orb N g 1 < orb N g 2
+  lt23 : orb N g 2 < orb N g 3
+  lt34 : orb N g 3 < orb N g 4
+  top : orb N g 4 < N
+  sig_low : sigN N (low g) = orb N g 0
+  sig_far : sigN N (far g) = orb N g 0
+  sig_near : sigN N (near g) = orb N g 0
+  low_below : ∀ k, k < orb N g 1 → actN N (low g) k = twice N g k
+  far_below : ∀ k, k < orb N g 1 → actN N (far g) k = twice N g k
+  near_below : ∀ k, k < orb N g 1 → actN N (near g) k = twice N g k
+  low_roof : actN N (low g) (orb N g 2) = orb N g 3
+  far_roof : actN N (far g) (orb N g 2) = orb N g 4
+  near_roof : actN N (near g) (orb N g 2) = orb N g 4
+  far_mid : actN N (far g) (orb N g 1) = orb N g 3
+  near_mid : actN N (near g) (orb N g 1) = actN N (low g) (orb N g 1)
+  mid_gt : orb N g 2 < actN N (low g) (orb N g 1)
+  mid_lt : actN N (low g) (orb N g 1) < orb N g 3
+
+theorem facts (vis : orb N g 4 < N) : Facts N g := by
+  -- names
+  have e1 : orb N g 1 = actN N g (orb N g 0) := rfl
+  have e2 : orb N g 2 = actN N g (orb N g 1) := rfl
+  have e3 : orb N g 3 = actN N g (orb N g 2) := rfl
+  have e4 : orb N g 4 = actN N g (orb N g 3) := rfl
+  have e0 : orb N g 0 = sigN N g := rfl
+  generalize orb N g 0 = x0 at *
+  generalize orb N g 1 = x1 at *
+  generalize orb N g 2 = x2 at *
+  generalize orb N g 3 = x3 at *
+  generalize orb N g 4 = x4 at *
+  -- the orbit is strictly increasing below N
+  have n3 : x3 < N := below (e4 ▸ vis)
+  have n2 : x2 < N := below (e3 ▸ n3)
+  have n1 : x1 < N := below (e2 ▸ n2)
+  have n0 : x0 < N := below (e1 ▸ n1)
+  have l01 : x0 < x1 := by rw [e1,e0]; exact actN_moves (e0 ▸ n0)
+  have l12 : x1 < x2 := by rw [e2,e1]; exact actN_strict_active l01 (e1 ▸ n1)
+  have l23 : x2 < x3 := by rw [e3,e2]; exact actN_strict_active l12 (e2 ▸ n2)
+  have l34 : x3 < x4 := by rw [e4,e3]; exact actN_strict_active l23 (e3 ▸ n3)
+  -- g·g
+  have sig_sq : sigN N (sq g) = x1 := by rw [e1,e0]; exact sigN_app N g g
+  have sq_on : ∀ k, actN N (sq g) (actN N g k) = actN N g (actN N g k) :=
+    fun k => actN_app N g g k
+  have sq_fix : ∀ k, k < x1 → actN N (sq g) k = k := fun k hk => actN_fix (sig_sq ▸ hk)
+  have sq1 : actN N (sq g) x1 = x2 := by rw [e1,sq_on,← e1,← e2]
+  have sq2 : actN N (sq g) x2 = x3 := by rw [e2,sq_on,← e2,← e3]
+  have sq3 : actN N (sq g) x3 = x4 := by rw [e3,sq_on,← e3,← e4]
+  -- low = (g·g)·g
+  have sig_low : sigN N (low g) = x0 := by
+    have h := sigN_app N (sq g) g
+    rw [← e0,sq_fix x0 l01] at h
+    exact h
+  have low_on : ∀ k, actN N (low g) (actN N (sq g) k) = actN N (sq g) (actN N g k) :=
+    fun k => actN_app N (sq g) g k
+  have low_below : ∀ k, k < x1 → actN N (low g) k = twice N g k := by
+    intro k hk
+    have h := low_on k
+    rwa [sq_fix k hk,sq_on] at h
+  have low0 : actN N (low g) x0 = x2 := by
+    rw [low_below x0 l01,e2,e1]; rfl
+  have low2 : actN N (low g) x2 = x3 := by
+    have h := low_on x1
+    rwa [sq1,← e2,sq2] at h
+  have low3 : actN N (low g) x3 = x4 := by
+    have h := low_on x2
+    rwa [sq2,← e3,sq3] at h
+  have p_le : actN N (low g) x1 ≤ x3 := low2 ▸ actN_mono N (low g) l12.le
+  have p_lt : actN N (low g) x1 < x3 :=
+    low2 ▸ actN_strict_active l12 (p_le.trans_lt n3)
+  have p_gt : x2 < actN N (low g) x1 := by
+    have h := actN_strict_active (a := low g) l01 (by rw [low0]; exact n2)
+    rwa [low0] at h
+  -- lift₁ = low·(g·g)
+  have sig_l1 : sigN N (lift₁ g) = actN N (low g) x1 := by
+    have h := sigN_app N (low g) (sq g)
+    rwa [sig_sq] at h
+  have l1_on : ∀ k, actN N (lift₁ g) (actN N (low g) k) = actN N (low g) (actN N (sq g) k) :=
+    fun k => actN_app N (low g) (sq g) k
+  have l1_fix : ∀ k, k < actN N (low g) x1 → actN N (lift₁ g) k = k :=
+    fun k hk => actN_fix (sig_l1 ▸ hk)
+  have l1_p : actN N (lift₁ g) (actN N (low g) x1) = x3 := by rw [l1_on,sq1,low2]
+  have l1_3 : actN N (lift₁ g) x3 = x4 := by
+    have h := l1_on x2
+    rwa [low2,sq2,low3] at h
+  -- lift₂ = g·(g·(g·g))
+  have sig_l2 : sigN N (lift₂ g) = x3 := by
+    have h := sigN_app N g (.dot g (sq g))
+    have h' := sigN_app N g (sq g)
+    rw [sig_sq,← e2] at h'
+    rwa [h',← e3] at h
+  have l2_fix : ∀ k, k < x3 → actN N (lift₂ g) k = k := fun k hk => actN_fix (sig_l2 ▸ hk)
+  have l2_3 : actN N (lift₂ g) x3 = x4 := by
+    have h := actN_app N g (.dot g (sq g)) x2
+    have h' := actN_app N g (sq g) x1
+    rw [← e2,sq1,← e3] at h'
+    rwa [← e3,h',← e4] at h
+  -- far and near
+  have far_on : ∀ k, actN N (far g) (actN N (lift₁ g) k) = actN N (lift₁ g) (actN N (low g) k) :=
+    fun k => actN_app N (lift₁ g) (low g) k
+  have near_on : ∀ k, actN N (near g) (actN N (lift₂ g) k) = actN N (lift₂ g) (actN N (low g) k) :=
+    fun k => actN_app N (lift₂ g) (low g) k
+  have lowk : ∀ k, k < x1 → actN N (low g) k < actN N (low g) x1 := fun k hk =>
+    actN_strict_active hk ((actN_mono N (low g) hk.le).trans_lt (p_lt.trans n3))
+  refine ⟨l01,l12,l23,l34,vis,sig_low,?_,?_,low_below,?_,?_,low2,?_,?_,?_,?_,p_gt,p_lt⟩
+  · have h := sigN_app N (lift₁ g) (low g)
+    rwa [sig_low,l1_fix x0 (l01.trans (l12.trans p_gt))] at h
+  · have h := sigN_app N (lift₂ g) (low g)
+    rwa [sig_low,l2_fix x0 (l01.trans (l12.trans l23))] at h
+  · intro k hk
+    have h := far_on k
+    rwa [l1_fix k (hk.trans (l12.trans p_gt)),l1_fix _ (lowk k hk),low_below k hk] at h
+  · intro k hk
+    have h := near_on k
+    rwa [l2_fix k (hk.trans (l12.trans l23)),l2_fix _ ((lowk k hk).trans p_lt),
+      low_below k hk] at h
+  · have h := far_on x2
+    rwa [l1_fix x2 p_gt,low2,l1_3] at h
+  · have h := near_on x2
+    rwa [l2_fix x2 l23,low2,l2_3] at h
+  · have h := far_on x1
+    rwa [l1_fix x1 (l12.trans p_gt),l1_p] at h
+  · have h := near_on x1
+    rwa [l2_fix x1 (l12.trans l23),l2_fix _ p_lt] at h
+
+/-! ## Rows -/
+
+theorem zip_map_mem {f : ℕ → ℕ} : ∀ (A : List ℕ) (p : ℕ × ℕ), p ∈ A.zip (A.map f) →
+    p.1 ∈ A ∧ p.2 = f p.1
+  | [], p, h => by simp at h
+  | a :: A, p, h => by
+    rw [List.map_cons,List.zip_cons_cons,List.mem_cons] at h
+    rcases h with rfl|h
+    · exact ⟨List.mem_cons_self .., rfl⟩
+    · exact ⟨List.mem_cons_of_mem _ (zip_map_mem A p h).1,(zip_map_mem A p h).2⟩
+
+/-- A word that sends each pin of `x₀ :: A'` to its image under `f`, and `f x₀` to `r`,
+acts on the row `x₀, A' ; f x₀, f A' ; r` with stride `|A'|+1`. -/
+theorem row_of {w : LTerm} {A' : List ℕ} {f : ℕ → ℕ} {x₀ r : ℕ} (hs : sigN N w = x₀)
+    (hA : ∀ k ∈ x₀ :: A', actN N w k = f k) (hr : actN N w (f x₀) = r) :
+    Row N w ((x₀ :: A') ++ (f x₀ :: A'.map f) ++ [r]) (A'.length+1) := by
+  rw [RoadWitnessReduce.row_zip,
+    RoadWitnessReduce.zip_small (l := A'.length+1) (by simp) (by simp)]
+  refine ⟨⟨by simp,by simpa using hs⟩,fun p hp => ?_⟩
+  rcases List.mem_append.mp hp with hp|hp
+  · have m := zip_map_mem (f := f) (x₀ :: A') p (by simpa using hp)
+    rw [m.2]
+    exact hA _ m.1
+  · rw [List.mem_singleton.mp hp]
+    exact hr
+
+/-- **Two witnesses of one suitable row.** If the fourth iterate is visible and every entry
+of `A'` is below `x₁`, the words `far g` and `near g` both act on `x₀, A' ; x₂, g²A' ; x₄`. -/
+theorem rows (vis : orb N g 4 < N) (A' : List ℕ) (hA : ∀ k ∈ A', k < orb N g 1) :
+    Row N (far g) (pins N g A' (orb N g 4)) (A'.length+1) ∧
+      Row N (near g) (pins N g A' (orb N g 4)) (A'.length+1) := by
+  have F := facts vis
+  have all : ∀ k ∈ orb N g 0 :: A', k < orb N g 1 := by
+    intro k hk
+    rcases List.mem_cons.mp hk with rfl|hk
+    · exact F.lt01
+    · exact hA k hk
+  exact ⟨row_of F.sig_far (fun k hk => F.far_below k (all k hk)) F.far_roof,
+    row_of F.sig_near (fun k hk => F.near_below k (all k hk)) F.near_roof⟩
+
+/-- The same pins with the smaller roof `x₃` have the witness `low g`. -/
+theorem low_row (vis : orb N g 4 < N) (A' : List ℕ) (hA : ∀ k ∈ A', k < orb N g 1) :
+    Row N (low g) (pins N g A' (orb N g 3)) (A'.length+1) ∧ orb N g 3 < orb N g 4 := by
+  have F := facts vis
+  have all : ∀ k ∈ orb N g 0 :: A', k < orb N g 1 := by
+    intro k hk
+    rcases List.mem_cons.mp hk with rfl|hk
+    · exact F.lt01
+    · exact hA k hk
+  exact ⟨row_of F.sig_low (fun k hk => F.low_below k (all k hk)) F.low_roof,F.lt34⟩
+
+/-- **The two witnesses differ on the level `x₁`**, which lies strictly between every
+entry of the first block and the first entry `x₂` of the second. -/
+theorem differ (vis : orb N g 4 < N) :
+    actN N (near g) (orb N g 1) < actN N (far g) (orb N g 1) ∧ orb N g 1 < orb N g 2 := by
+  have F := facts vis
+  rw [F.near_mid,F.far_mid]
+  exact ⟨F.mid_lt,F.lt12⟩
+
+theorem twice_zero : twice N g (orb N g 0) = orb N g 2 := rfl
+
+theorem twice_mono : Monotone (twice N g) :=
+  fun _ _ h => actN_mono N g (actN_mono N g h)
+
+/-- The pins are increasing when the first block is. -/
+theorem pins_sorted (vis : orb N g 4 < N) (A' : List ℕ) (hA : ∀ k ∈ A', k < orb N g 1)
+    (inc : (orb N g 0 :: A').Pairwise (· < ·)) :
+    (pins N g A' (orb N g 4)).Pairwise (· < ·) := by
+  have F := facts vis
+  have all : ∀ k ∈ orb N g 0 :: A', k < orb N g 1 := by
+    intro k hk
+    rcases List.mem_cons.mp hk with rfl|hk
+    · exact F.lt01
+    · exact hA k hk
+  have low : ∀ k ∈ orb N g 0 :: A', orb N g 0 ≤ k := by
+    intro k hk
+    rcases List.mem_cons.mp hk with rfl|hk
+    · exact le_rfl
+    · exact ((List.pairwise_cons.mp inc).1 k hk).le
+  have x3N : orb N g 3 < N := F.lt34.trans F.top
+  have x2N : orb N g 2 < N := F.lt23.trans x3N
+  have t1 : twice N g (orb N g 1) = orb N g 3 := rfl
+  have strict : ∀ a ∈ orb N g 0 :: A', ∀ b ∈ orb N g 0 :: A', a < b →
+      twice N g a < twice N g b := by
+    intro a _ b hb ab
+    have b1 := all b hb
+    have ga : actN N g a < actN N g b :=
+      actN_strict_active ab ((actN_mono N g (ab.trans b1).le).trans_lt x2N)
+    exact actN_strict_active ga
+      ((actN_mono N g ((actN_mono N g (ab.trans b1).le))).trans_lt x3N)
+  have eB : twice N g (orb N g 0) :: A'.map (twice N g) =
+      (orb N g 0 :: A').map (twice N g) := rfl
+  unfold pins
+  rw [eB,List.pairwise_append,List.pairwise_append]
+  refine ⟨⟨inc,?_,?_⟩,List.pairwise_singleton _ _,?_⟩
+  · rw [List.pairwise_map]
+    exact inc.imp_of_mem fun ha hb ab => strict _ ha _ hb ab
+  · intro a ha b hb
+    obtain ⟨c,hc,rfl⟩ := List.mem_map.mp hb
+    calc a < orb N g 1 := all a ha
+      _ < orb N g 2 := F.lt12
+      _ = twice N g (orb N g 0) := rfl
+      _ ≤ twice N g c := twice_mono (low c hc)
+  · intro a ha b hb
+    rw [List.mem_singleton.mp hb]
+    rcases List.mem_append.mp ha with ha|ha
+    · exact (all a ha).trans (F.lt12.trans (F.lt23.trans F.lt34))
+    · obtain ⟨c,hc,rfl⟩ := List.mem_map.mp ha
+      exact ((twice_mono (all c hc).le).trans_eq t1).trans_lt F.lt34
+
+/-- **Agreement on requests fails**, in the shape of the hypothesis of
+`RoadWitnessReduce.Step.minimal_of_agree`: height `roof+1`, the row `A, B, roof` with
+`A = x₀ :: A'` and `B = x₂ :: g²A'`, and the single request `x₁`. -/
+theorem agreement_fails {roof : ℕ} {g : LTerm} (hroof : orb (roof+1) g 4 = roof)
+    (A' : List ℕ) (hA : ∀ k ∈ A', k < orb (roof+1) g 1) :
+    ¬ ∀ w w' : LTerm, Row (roof+1) w (pins (roof+1) g A' roof) (A'.length+1) →
+      Row (roof+1) w' (pins (roof+1) g A' roof) (A'.length+1) →
+      ∀ t ∈ [orb (roof+1) g 1], actN (roof+1) w t = actN (roof+1) w' t := by
+  intro agree
+  have vis : orb (roof+1) g 4 < roof+1 := by omega
+  have r := rows vis A' hA
+  rw [hroof] at r
+  have e := agree (far g) (near g) r.1 r.2 _ (List.mem_singleton_self _)
+  exact (differ vis).1.ne' e
+
+/-! ## An instance under `Leveled` -/
+
+/-- The third right power `(1·1)·1`. -/
+def three : LTerm := .dot (.dot .gen .gen) .gen
+
+theorem sig_three (h : 1 ≤ N) : sigN N three = 0 := by
+  by_contra c
+  have one : 1 ≤ sigN N three := Nat.one_le_iff_ne_zero.mpr c
+  have e := (sigN_zero three h).2 one
+  have s := shiftWord_eval 1 2
+  change evalL 1 three = _ at s
+  rw [s] at e
+  revert e
+  decide
+
+theorem act_three (h : 3 ≤ N) : actN N three 0 = 2 := by
+  have s2 := shiftWord_eval 2 3
+  have s3 := shiftWord_eval 3 3
+  change evalL 2 (.dot three (dyadic 0)) = _ at s2
+  change evalL 3 (.dot three (dyadic 0)) = _ at s3
+  apply le_antisymm
+  · by_contra c
+    have e := (sigN_zero (.dot three (dyadic 0)) h).2 (by
+      change 3 ≤ sigN N (.dot three (dyadic 0)); change ¬ sigN N (.dot three (dyadic 0)) ≤ 2 at c
+      omega)
+    rw [s3] at e
+    revert e
+    decide
+  · apply (sigN_zero (.dot three (dyadic 0)) (by omega : 2 ≤ N)).1
+    rw [s2]
+    decide
+
+theorem orb_project {M : ℕ} (mn : M ≤ N) (g : LTerm) :
+    ∀ i, orb N g i < M → orb M g i = orb N g i
+  | 0, h => by
+    change sigN M g = sigN N g
+    rw [sigN_project mn]
+    exact min_eq_right (le_of_lt h)
+  | i+1, h => by
+    have le : orb N g i ≤ orb N g (i+1) := actN_ge (by
+      cases i with
+      | zero => exact sigN_le N g
+      | succ i => exact sigN_le N _)
+    have ih := orb_project mn g i (le.trans_lt h)
+    change actN M g (orb M g i) = actN N g (orb N g i)
+    rw [ih,actN_project mn]
+    exact min_eq_right (le_of_lt h)
+
+/-- The fourth iterate is the first moved level of `g·(g·(g·(g·g)))`. -/
+theorem orb_four (N : ℕ) (g : LTerm) :
+    sigN N (.dot g (.dot g (.dot g (.dot g g)))) = orb N g 4 := by
+  rw [sigN_app,sigN_app,sigN_app,sigN_app]
+  rfl
+
+/-- **Under `Leveled` the agreement fails on a row of stride two with pins
+`0, 1 ; x₂, y₂ ; roof` and request `2`.** -/
+theorem leveled_refutes (H : Leveled) :
+    ∃ roof x₂ y₂ : ℕ, ∃ w w' : LTerm,
+      Row (roof+1) w ([0,1] ++ [x₂,y₂] ++ [roof]) 2 ∧
+      Row (roof+1) w' ([0,1] ++ [x₂,y₂] ++ [roof]) 2 ∧
+      ([0,1] ++ [x₂,y₂] ++ [roof]).Pairwise (· < ·) ∧ 2 < x₂ ∧
+      actN (roof+1) w 2 ≠ actN (roof+1) w' 2 := by
+  obtain ⟨n,hn⟩ := H (.dot three (.dot three (.dot three (.dot three three))))
+  have ne : evalL n (.dot three (.dot three (.dot three (.dot three three)))) ≠ 2^n :=
+    laver_val_ne_zero.mp hn
+  have visn : orb n three 4 < n := by
+    rw [← orb_four]
+    by_contra c
+    exact ne ((sigN_zero _ le_rfl).2 (not_lt.mp c))
+  let roof := orb n three 4
+  have mn : roof+1 ≤ n := visn
+  have p4 : orb (roof+1) three 4 = roof := orb_project mn three 4 (Nat.lt_succ_self _)
+  have vis : orb (roof+1) three 4 < roof+1 := by omega
+  have F := facts vis
+  have big : 3 ≤ roof+1 := by
+    have := F.lt01; have := F.lt12; have := F.lt23; have := F.lt34
+    omega
+  have z0 : orb (roof+1) three 0 = 0 := sig_three (by omega)
+  have z1 : orb (roof+1) three 1 = 2 := by
+    change actN (roof+1) three (orb (roof+1) three 0) = 2
+    rw [z0]
+    exact act_three big
+  have hA : ∀ k ∈ [1], k < orb (roof+1) three 1 := by
+    intro k hk
+    rw [List.mem_singleton.mp hk,z1]
+    decide
+  have r := rows vis [1] hA
+  have s := pins_sorted vis [1] hA (by rw [z0]; decide)
+  have d := differ vis
+  rw [p4] at r s
+  rw [z1] at d
+  unfold pins at r s
+  rw [z0] at r s
+  refine ⟨roof,twice (roof+1) three 0,twice (roof+1) three 1,far three,near three,
+    r.1,r.2,s,?_,d.1.ne'⟩
+  have t : twice (roof+1) three 0 = orb (roof+1) three 2 := by rw [← z0]; rfl
+  rw [t]
+  exact z1 ▸ F.lt12
+
+end LogicUnity.CrossRepo.RoadWitnessRigid
+
+#print axioms LogicUnity.CrossRepo.RoadWitnessRigid.facts
+#print axioms LogicUnity.CrossRepo.RoadWitnessRigid.rows
+#print axioms LogicUnity.CrossRepo.RoadWitnessRigid.low_row
+#print axioms LogicUnity.CrossRepo.RoadWitnessRigid.differ
+#print axioms LogicUnity.CrossRepo.RoadWitnessRigid.pins_sorted
+#print axioms LogicUnity.CrossRepo.RoadWitnessRigid.agreement_fails
+#print axioms LogicUnity.CrossRepo.RoadWitnessRigid.leveled_refutes

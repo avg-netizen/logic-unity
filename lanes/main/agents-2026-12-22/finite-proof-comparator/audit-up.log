@@ -1,0 +1,39 @@
+LogicUnity.CrossRepo.RoadFiniteProof.Up.tree: data 577 consts, 0 Ordinal/Cardinal []; with proofs 1759 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.RoadFiniteProof.Up.covers_iff_emb: data 603 consts, 0 Ordinal/Cardinal []; with proofs 2079 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.RoadFiniteProof.Up.source_wqo_of_tree_wqo: data 240 consts, 0 Ordinal/Cardinal []; with proofs 361 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.RoadFiniteProof.Up.tape_wqo_of_tree_wqo: data 609 consts, 0 Ordinal/Cardinal []; with proofs 2083 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.RoadFiniteProof.Up.wo_of_tree_wqo: data 1412 consts, 57 Ordinal/Cardinal [Ordinal.monoid._proof_1,
+ Ordinal.instLinearOrder,
+ Ordinal.monoid]; with proofs 33545 consts, 884 Ordinal/Cardinal [Ordinal.isPrincipal_add_iff_add_self_lt,
+ Ordinal.opow_mul,
+ Ordinal.IsFundamentalSeq.mk]
+LogicUnity.CrossRepo.PointerCover.Stack.Four.check_iff: data 87 consts, 0 Ordinal/Cardinal []; with proofs 935 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.PointerCover.Stack.Four.wqo: data 32 consts, 0 Ordinal/Cardinal []; with proofs 5725 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decoded: data 516 consts, 0 Ordinal/Cardinal []; with proofs 2713 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readRows_sound: data 509 consts, 0 Ordinal/Cardinal []; with proofs 2681 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readRows_spec: data 518 consts, 0 Ordinal/Cardinal []; with proofs 2851 consts, 0 Ordinal/Cardinal []
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.realize: data 804 consts, 57 Ordinal/Cardinal [Ordinal.monoid._proof_1,
+ Ordinal.instLinearOrder,
+ Ordinal.monoid]; with proofs 2008 consts, 90 Ordinal/Cardinal [Ordinal.type_eq,
+ Ordinal.monoid._proof_1,
+ Ordinal.monoid._proof_11]
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.toExpr_printable: data 1172 consts, 57 Ordinal/Cardinal [Ordinal.monoid._proof_1,
+ Ordinal.instLinearOrder,
+ Ordinal.monoid]; with proofs 7637 consts, 381 Ordinal/Cardinal [Ordinal.isPrincipal_add_iff_add_self_lt,
+ Ordinal.opow_le_opow_right,
+ Cardinal.mk_eq_zero]
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Printable.tidy_ok: data 874 consts, 57 Ordinal/Cardinal [Ordinal.monoid._proof_1,
+ Ordinal.instLinearOrder,
+ Ordinal.monoid]; with proofs 7085 consts, 337 Ordinal/Cardinal [Ordinal.opow_le_opow_right,
+ Cardinal.mk_eq_zero,
+ Cardinal.mk_le_of_surjective]
+LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical: data 1197 consts, 57 Ordinal/Cardinal [Ordinal.monoid._proof_1,
+ Ordinal.instLinearOrder,
+ Ordinal.monoid]; with proofs 7498 consts, 381 Ordinal/Cardinal [Ordinal.isPrincipal_add_iff_add_self_lt,
+ Ordinal.opow_le_opow_right,
+ Cardinal.mk_eq_zero]
+LogicUnity.CrossRepo.RoadFiniteProof.Cmp.stage_step: data 1149 consts, 57 Ordinal/Cardinal [Ordinal.monoid._proof_1,
+ Ordinal.instLinearOrder,
+ Ordinal.monoid]; with proofs 32426 consts, 884 Ordinal/Cardinal [Ordinal.isPrincipal_add_iff_add_self_lt,
+ Ordinal.opow_mul,
+ Ordinal.IsFundamentalSeq.mk]

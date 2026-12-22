@@ -1,0 +1,11 @@
+LogicUnity.TrackA.Raw.Case.limit
+[true, true]
+LogicUnity.TrackA.Raw.Case.limit
+[true, true]
+[([0, 1, 2, 11, 17, 18], 3), ([0, 1, 2, 17, 18, 19], 3), ([17, 18, 19, 20], 1)]
+LogicUnity.TrackA.Raw.Case.M
+some (19, [([0, 1, 2, 11, 17, 18], 3), ([0, 1, 2, 17, 18, 19], 3), ([0, 1, 2, 18, 19, 20], 3)])
+
+real	0m3.826s
+user	0m1.826s
+sys	0m1.658s

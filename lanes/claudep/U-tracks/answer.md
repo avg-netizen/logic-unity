@@ -1,0 +1,5 @@
+1. **Item closed:** LU-C-L6 (*Characters*, Track C), which was "proved by hand, not yet in Lean", is now kernel-checked. It is a bookkeeping closure and does not advance real dimension four.
+2. **Statements:** `character_L6` and `character_L6_markers` give the entry as stated, in `lean/LogicUnity/Lanes/FableC1/Characters.lean`. Two sharper forms are included: `character_of_pos` needs only `f_i, t_i, 1_i > 0`, and `diag_one_of_markers_pos` shows `◁_i, ▷_i > 0` forces all five digit diagonals to equal 1 with no positivity assumed on the digits.
+3. **Build:** `cd lean && lake build LogicUnity.Lanes.FableC1.Characters` completed successfully; no `sorry` or `native_decide`, and `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound` for all five theorems.
+4. **For the parent:** `lanes/claudep/U-tracks/REPORT.md` has the replacement text for the LU-C-L6 and LU-C-K5 entries in `CONJECTURES.md`. No existing file was edited, and nothing was deleted or committed.
+5. **Next step:** formalize LU-C-L5 in general (`A^(n+c) ≥ A^n` for natural matrices), the last hand-only lemma under Theorem N; it needs a weighted-walk injection.

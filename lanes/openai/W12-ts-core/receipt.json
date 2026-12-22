@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-16T10:09:30.357182+00:00",
+  "ended_utc": "2026-12-16T10:19:36.083513+00:00",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "medium",
+  "background": true,
+  "store": true,
+  "turns": 56,
+  "exit_reason": "completed",
+  "last_response_id": "resp_0f6955ead834350f006b2265ae49d087d1846c0e641a21896b",
+  "usage": {
+    "input_tokens": 2069903,
+    "cached_tokens": 1976949,
+    "output_tokens": 19559,
+    "reasoning_tokens": 1369,
+    "estimated_cost_usd": 1.02
+  },
+  "modified_files": [
+    "/home/other/storage/projects/palace2/projects/logic-unity/lanes/openai/W12-ts-core/REPORT.md",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TS.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSAssign.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSCover.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSExt.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSFactor.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSSound.lean"
+  ],
+  "lean_checks": 30,
+  "last_lean_ok": true
+}

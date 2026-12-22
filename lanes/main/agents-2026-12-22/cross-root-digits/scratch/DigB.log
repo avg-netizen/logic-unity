@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsAt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsAt_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsOf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsOf_halts' depends on axioms: [propext, Classical.choice, Quot.sound]

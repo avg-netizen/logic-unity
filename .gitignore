@@ -3,3 +3,15 @@ __pycache__/
 *.pyc
 supervisor/runtime/
 
+
+# Lean build products (rebuilt by lake)
+*.olean
+*.ilean
+*.olean.hash
+*.ilean.hash
+*.trace
+lanes/astra/A-mixed/build/
+supervisor/codex/runtime/
+
+# Over GitHub's 100 MB file limit; kept on disk only
+lanes/claudep/U4-cycles/cycle_validate.json

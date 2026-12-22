@@ -1,0 +1,1 @@
+Lemma 3.10 and the λ clause of Lemma 3.5(a) now compile without warnings. Lean also verifies the square obstruction. I’ll work on the outer-base commutation directly, allowing parameters below α to move with the outer base.

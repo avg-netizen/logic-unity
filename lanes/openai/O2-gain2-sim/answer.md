@@ -1,0 +1,1 @@
+[Lean] `move`, `lim`, `Sim.leaf`, and the bridge to O1’s `simulate` now pass with standard axioms. For the rank bound, I’ll keep an earlier group fixed while varying the exposed tail. That should let the tail contribute an ordinal exponent rather than just another factor of `ω`.

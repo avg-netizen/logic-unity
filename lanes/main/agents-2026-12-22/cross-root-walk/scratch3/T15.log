@@ -1,0 +1,18 @@
+first.tape: rows 24 case LogicUnity.TrackA.Raw.Case.limit least fuel 27 root 0 steps 28
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0]
+real	0m11.251s
+missed: rows 41 case LogicUnity.TrackA.Raw.Case.limit least fuel 29 root 0 steps 30
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0]
+real	0m4.095s
+endTape (after two calls): rows 33 case LogicUnity.TrackA.Raw.Case.M least fuel 3 root 3 steps 3
+  [.cut 16,.call 0,.call 0]
+real	0m3.073s
+root 0: rows 16 case LogicUnity.TrackA.Raw.Case.limit least fuel 1 root 1 steps 1
+  [.cut 16]
+real	0m3.070s
+stem ++ pb 0: rows 15 case LogicUnity.TrackA.Raw.Case.M least fuel 1 root 0 steps 1
+  [.cut 15]
+real	0m4.094s
+endTape3: rows 31 case LogicUnity.TrackA.Raw.Case.limit least fuel 5 root 3 steps 5
+  [.cut 16,.call 0,.call 0,.cut 27,.call 0]
+real	0m3.072s

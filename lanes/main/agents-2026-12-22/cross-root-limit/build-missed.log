@@ -1,0 +1,8 @@
+30113:ℹ [6129/6129] Built LogicUnity.CrossRepo.RoadCrossRootLimitMissed (5.2s)
+30120:Build completed successfully (6129 jobs).
+LogicUnity/CrossRepo/RoadCrossRootLimitMissed.lean:214:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inflate_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimitMissed.lean:215:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.block_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimitMissed.lean:216:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.covered_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimitMissed.lean:217:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.missed_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimitMissed.lean:218:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.missed_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimitMissed.lean:219:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transFirst_missed' depends on axioms: [propext, Classical.choice, Quot.sound]

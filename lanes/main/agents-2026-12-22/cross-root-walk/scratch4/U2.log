@@ -1,0 +1,22 @@
+s: rows 41 code 0 parsed s same rows true least fuel 29 root 0 steps 29
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33]
+cap(cap(s)): rows 43 code 50625 parsed cap(cap(s)) same rows true least fuel 29 root 0 steps 29
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 1,.call 0,.cut 35,.call 0,.cut 35,.call 0,.cut 35,.call 0,.cut 35]
+(sx0): rows 62 code 17850625 parsed (sx0) same rows true least fuel 33 root 0 steps 33
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 38,.call 0,.call 0,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38]
+(((sx0)cap((ss)))x0): rows 116 code 1951398394693411107203505450821239201 parsed (((sx0)cap((ss)))x0) same rows true least fuel 33 root 0 steps 33
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 38,.call 0,.call 0,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38]
+cap(((sx1)cap((x0s^3)))): rows 156 code 38113417136462931741347672867332321 parsed cap(((sx1)cap((((x0s)s)s)))) same rows true least fuel 38 root 0 steps 38
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 77,.call 0,.cut 77,.call 0,.cut 77,.call 0,.cut 78,.call 0,.call 1,.cut 79,.call 0,.cut 79,.call 0,.cut 79,.call 0,.cut 79,.call 0,.cut 79]
+(s(ss)): rows 73 code 625 parsed ((ss)s) same rows true least fuel 29 root 0 steps 29
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33]
+(cap(x0)cap(cap(x1))): rows 93 code 44932731092766520641 parsed (cap(x0)cap(cap(x1))) same rows true least fuel 37 root 0 steps 37
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 77,.call 0,.cut 77,.call 0,.cut 77,.call 0,.cut 78,.call 0,.call 1,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 80]
+((x1s)cap(x0)): rows 128 code 12642189267463965459121 parsed ((x1s)cap(x0)) same rows true least fuel 37 root 0 steps 37
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 77,.call 0,.cut 77,.call 0,.cut 77,.call 0,.cut 78,.call 0,.call 0,.call 0,.cut 78,.call 0,.cut 78,.call 0,.cut 78,.call 0,.cut 78]
+(cap((sx0))s): rows 85 code 5949561000791265348481 parsed (cap((sx0))s) same rows true least fuel 54 root 1 steps 54
+  [.call 0,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 50,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 65,.call 0,.cut 65,.call 0,.cut 66,.call 0,.call 1,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67]
+
+real	0m11.291s
+user	0m7.364s
+sys	0m2.010s

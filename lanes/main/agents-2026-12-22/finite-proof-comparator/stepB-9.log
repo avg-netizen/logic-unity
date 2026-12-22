@@ -1,0 +1,10 @@
+legal Mixed terms of size<=9: 3811
+(8) cmp (canonical p) p = eq: failures 0 of 3811; canonical not idempotent: 0; canonical not legal: 0
+canonical codes (distinct values of canonical on these terms): 219
+L1 (cmp on canonical codes): 219 elements, 47961 pairs (= all 10503459 triples by the rank test): skew failures 0, transitivity failures 0
+   distinct canonical codes compared eq: 0 (canonical_iff predicts 0)
+cmp on all legal Mixed sources: 3811 elements, 14523721 pairs (= all 55349900731 triples by the rank test): skew failures 0, transitivity failures 0
+L2 on canonical codes (Cover c c' -> not before c' c): 47961 ordered pairs, 1852 covered, of these with the reverse order (cmp q p = lt): 0
+L2 on all legal Mixed sources: 14523721 ordered pairs, 1501928 covered, of these with the reverse order (cmp q p = lt): 0
+cmp (canonical p) (canonical q) = cmp p q on the first 400^2 pairs: failures 0
+L2 on illegal Mixed terms (first 1060 of 1060 of size<=8, letters up to one beyond scope): 1123600 ordered pairs, 62725 covered, of these with the reverse order (cmp q p = lt): 0

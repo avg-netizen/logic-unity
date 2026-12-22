@@ -1,0 +1,21 @@
+== p_cap2
+PEAK anonymous memory: 555200 kB
+real	0m5.237s
+== p_cap3
+PEAK anonymous memory: 570004 kB
+real	0m5.235s
+== p_sx
+PEAK anonymous memory: 610516 kB
+real	0m6.285s
+== p_five
+PEAK anonymous memory: 674504 kB
+real	0m5.746s
+== p_six
+PEAK anonymous memory: 1289180 kB
+real	0m9.935s
+== p_raise
+PEAK anonymous memory: 1310332 kB
+real	0m9.410s
+== cap_chain
+PEAK anonymous memory: 1469500 kB
+real	0m10.451s

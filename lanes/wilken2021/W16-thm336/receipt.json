@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "ended_utc": "2026-12-16T11:27:30.605413+00:00",
+  "session_id": "3af5c055-ef23-4c8a-9984-357c7ebb0987",
+  "init_model": "claude-opus-5-5",
+  "api_key_source": "none",
+  "result_type": "success",
+  "is_error": false,
+  "num_turns": 93,
+  "cost_usd": 9.167220800000003
+}

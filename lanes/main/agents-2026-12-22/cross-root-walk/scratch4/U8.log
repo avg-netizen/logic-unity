@@ -1,0 +1,17 @@
+== first_exec
+PEAK anonymous memory: 462960 kB
+== letter_exec
+PEAK anonymous memory: 591640 kB
+== raise_exec
+PEAK anonymous memory: 652224 kB
+== level2_exec
+PEAK anonymous memory: 1488644 kB
+== coef_exec
+PEAK anonymous memory: 1291088 kB
+== both_exec
+WATCHDOG: process 2063143 anonymous memory 1806488 kB, above 1800000 kB; stopped
+PEAK anonymous memory: 1806488 kB
+== raiseLetter_exec
+PEAK anonymous memory: 878484 kB
+== letter2_exec
+PEAK anonymous memory: 696920 kB

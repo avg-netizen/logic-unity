@@ -1,0 +1,2 @@
+process i x Z = app x Z when i does not occur in Z: 23760 instances (scripts of size<=5 over 3 letters), failures 0
+process i x (app S Z) = app (process i x S) Z when i does not occur in Z: 62208 instances (sizes<=3), failures 0

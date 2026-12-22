@@ -1,0 +1,234 @@
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseExact
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterRank
+import LogicUnity.CrossRepo.DotWilkenBridgeDisjointPacketExact
+import LogicUnity.CrossRepo.DotWilkenBridgeSuccessorDegreeReverse
+import LogicUnity.CrossRepo.DotWilkenOrdinaryWeakComplete
+import LogicUnity.CrossRepo.DotWilkenFinitePlanesComplete
+import LogicUnity.CrossRepo.WilkenLocationTwoTerms
+import LogicUnity.CrossRepo.DotWilkenBridgeMixedBranchWeak
+
+/-! Ordinary weak carriers below the first limit diagonal. -/
+
+namespace LogicUnity.CrossRepo.DotWilkenNonweakPhaseProper
+open DotWilkenNonweakPhaseExact
+open RnTernaryVeblen (tveb sec sec_normal omega0_opow_tveb)
+open DotWilkenNonweakPhaseForward
+open DotWilkenBridgeMixedRoomWall (positive_last_exponent_divisibility)
+open private multiples_cofinal from LogicUnity.CrossRepo.DotWilkenBridgeNativeSecondTower
+open DotWilkenNonweakPhaseRoom
+open RnDepthTwo (opow_succ_dvd_of_cofinal opow_dvd_of_forall_lt)
+open DotWilkenPostLimitVertexForward (veblen_mode_next)
+open DotWilkenNonweakPhasePacket
+open RnCarlsonRecurrence (smallInterval_recurrence)
+open DotWilkenNonweakPhaseNormalize
+open DotWilkenNonweakPhaseBadge
+open DotWilkenNonweakPhaseGrid DotWilkenBridgeWideTailGeometry
+open DotWilkenCompositeCoefficientSupport
+open DotWilkenBridgeMarkedNativeCut (native_marked_carry_at_restart)
+open DotWilkenBridgePacketDescent (no_proper_three_chain_below_native_first_host)
+open DotWilkenBridgePolyPhase hiding phase
+open DotWilkenBridgePolyRooms hiding crest Room
+open DotWilkenBridgeCarryNormalForm DotWilkenBridgeDisjointPacketExact
+open DotWilkenBridgeNativeCellFold (in_bar_lower bar_bounds)
+open RnCarlsonIncompressible DotWilkenBridgeGridCoordinates
+open DotWilkenBridgePolyPhase (phase)
+open RnKappaIndex RelativeKappaWallRecurrence
+open DotWilkenBridgePolyDerivative
+open DotWilkenBridgeFiniteGuardReflection
+open DotWilkenAckermannFirstLocation DotWilkenAckermannEndpointRepaired
+open DotWilkenTernaryTerminalComplete DotWilkenAckermannFirstComplete
+open DotWilkenOrdinaryWeak (lowBlock)
+open WilkenLocation DotWilkenLimitDiagonal DotWilkenLimitDiagonalAgreement DotWilkenFinitePlanesRanges DotWilkenFinitePlanesMu DotWilkenFinitePlanesComplete
+open Ordinal Order OriginalProblems.Patterns Wilken2021
+open scoped Ordinal Classical
+open DotAnswerCoreWall (O)
+open DotWilkenHeight RnKappaRecursion RnCarlsonRow2Recurrence
+open DotWilkenBridgeStrictRoomCore DotWilkenBridgeStrictRoomOrder
+open DotWilkenBridgeStrictRoomOvershootSolved DotWilkenBridgeStrictRoomClassification
+open DotWilkenBridgeNativeSecondTower (G G_normal G_eps)
+open DotWilkenBridgeNativeCycleLimitRoom DotWilkenBridgeWeakCycleOrder
+open DotWilkenBridgeWeakCycleRoomOrder DotWilkenBridgeTransfiniteWeakOrder
+open DotWilkenBridgeHighStarts
+open AnswerCoreFirstChainThreshold
+open DotWilkenBridgeLimitWeakSolved
+open DotWilkenBridgeUniformRestartArithmetic DotWilkenBridgeUniformRestartLimit
+open DotWilkenBridgeUniformRestartCore DotWilkenBridgeUniformRestartSuccessor
+open DotWilkenBridgeUniformRestartOrder DotWilkenBridgeUniformRestartComparison
+open DotWilkenBridgeUniformRestartReduction
+open private prefixIso from LogicUnity.CrossRepo.DotWilkenBridgeUniformRestartReduction
+open WilkenBridgeSecondTowerMuExact (secOmegaSuccZero)
+open DotWilkenBridgeWeakDiagonalSolved DotWilkenBridgeWeakDiagonalConsequences
+open DotWilkenBridgeMixedBranchArgument DotWilkenBridgeMixedBranchMu DotWilkenBridgeMixedBranchWall
+open DotWilkenBridgeMixedCapGeometry DotWilkenBridgeMixedCapExact DotWilkenBridgeRankedCapRaw
+open DotWilkenBridgeMixedRoomReduction DotWilkenBridgeMixedRoomOrder
+open DotWilkenBridgeTransfiniteStrictWall DotWilkenBridgeNextCycleFull
+open Wilken2021W98RecursiveEmptyScopeKappa
+open Wilken2021W43CanonicalLambda (lambda_in_segment)
+open Wilken2021W82CountableBlockKappaDepth
+open Wilken2021W177CriticalKappaEvaluation (tracking_pair_from_state)
+open DotWilkenBridgeLowKappaLinear (primaryBlock singletonScope)
+open DotWilkenBridgeEpsilonGridIdentity DotWilkenBridgeNextEpsilonCone
+open DotWilkenBridgeGlobalWall DotWilkenBridgeFullCommonNu
+open DotWilkenBridgeFiniteBranchWallsTracking
+open DotWilkenBridgeOrdinaryWallLogEnd
+open DotWilkenBridgeSecondTowerTheta (Ω)
+open HeightThetaSvo hiding O
+open Wilken2021W22Witness hiding A
+open DotWilkenBridgeMixedRoomCopy DotWilkenBridgeMixedRoomRead
+open WilkenBridgeBelowBHOPriorElimination
+open private omega_lt_epsilon from LogicUnity.CrossRepo.WilkenBridgeSecondTowerMuExact
+noncomputable section
+set_option maxHeartbeats 5500000
+
+open DotWilkenBridgeMixedRoomRecurrence DotWilkenBridgeMixedRoomRank DotWilkenBridgeMixedRoomWall
+open DotWilkenBridgeMixedBranchLocal (logend_add_tail)
+
+
+open private logend_eq_of_last_power from LogicUnity.CrossRepo.DotWilkenHeightLowRhoBridge
+open private first_coeff_mul_add_base from LogicUnity.CrossRepo.DotWilkenHeightCyclePower
+
+open DotAnswerCoreWall (A rel1 admissible_epsilon native_kappa_gt_one)
+open DotWilkenBridgeHigherPhaseBar (width_of_folded_power)
+open DotWilkenThirdDiagonalRoom (modeExp_pos)
+open DotWilkenHeight (relative_cycle_wall_mul_nat relative_grid_restart_lh relative_cell_classifier)
+
+
+open Ordinal Order OriginalProblems.Patterns
+open DotAnswerCoreWall (O A admissible_epsilon native_kappa_gt_one)
+open Alexander313.Carlson (coreBound)
+open DotWilkenHeight RnKappaRecursion RnCarlsonRecurrence RnCarlsonRow2Recurrence RnCarlsonIncompressible
+open RnKappaIndex (laws)
+open RnSerialCalibration (rows_le rows2_rows1)
+open DotWilkenBridgeNativeCycleLimitRoom
+open DotWilkenBridgeNativeSecondTower (G G_normal)
+open DotWilkenBridgeFiniteCycleIteration (first_limit_ordinary_no_extras)
+open DotWilkenBridgeFirstOrdinaryLimitFull
+open DotWilkenBridgeCycleOrderCofinality (ExactCycle)
+open DotWilkenBridgeLeastPureTail (Tail4 exact_power_tail_lower)
+open DotWilkenBridgePureLimitTail (positive_residual_cannot_leave_cell grid_root_pure_limit_tail_gate)
+open DotWilkenBridgePacketDescent (LocalIso subtract_min_root_local_iso)
+open DotWilkenBridgeLimitRoofHead
+open DotWilkenBridgeNativeCellFold (in_bar_lower)
+open Wilken2021 (IsEps one_lt_of_eps)
+open DotWilkenBridgeLimitRoofNormalize (subtract_nongrid_full_local_iso)
+open DotWilkenBridgeStackedRoofGeometry (Cell)
+open DotWilkenBridgeVariableRoofGeometry (WeakBare weak_bare_lt weak_bare_row)
+
+open DotWilkenLimitInnerBadge
+open DotWilkenLimitInnerFan DotWilkenLimitInnerMark DotWilkenLimitInnerPoint
+open WilkenBridgePostDiagonalTransfiniteHosts (logend_wordValue_eq_lastRank)
+open DotWilkenLimitInnerPrefix DotWilkenCompositeCoefficientSupport
+open DotWilkenLimitInnerGrid DotWilkenThirdDiagonalInfinity
+open DotWilkenLimitInnerOuter DotWilkenCompositeCoefficientStep
+open DotWilkenLimitInnerCell DotWilkenCompositeCoefficientRealize
+open DotWilkenArbitraryBandCaps DotWilkenArbitraryBandRoom DotWilkenArbitraryBandClimb DotWilkenArbitraryBandClosed DotWilkenCompositeCoefficientCell
+open DotWilkenCompositeCoefficientWord
+open DotWilkenBridgeMixedCapCNF DotWilkenBridgeMixedCapWord DotWilkenBridgeMixedCapExact DotWilkenBridgeMixedCapPacket
+open DotWilkenBridgeMixedRoomWall (positive_last_exponent_divisibility)
+open DotWilkenMovingCoefficientDetector
+open DotWilkenMovingCoefficientRead DotWilkenLimitDiagonalDetector
+open DotWilkenMovingCoefficientCaps
+open DotWilkenMovingCoefficientTail
+open DotWilkenMovingCoefficientRaw
+open DotWilkenBridgeRankedCapWidth
+open DotWilkenLimitDiagonalRaw
+open DotWilkenLimitDiagonal
+open WilkenLocation DotWilkenThirdDiagonalRoom DotWilkenThirdDiagonalCopy
+open DotAnswerCoreWall (on_grid native_kappa_gt_one)
+open scoped Classical Ordinal
+open DotAnswerCoreWall (O A rel1 admissible_epsilon)
+open DotWilkenBridgeOrdinaryFiniteRoom (aligned_room_next_index)
+open RnCarlsonRecurrence RnKappaRecursion RnCarlsonRow2Recurrence RnCarlsonIncompressible DotWilkenHeight
+open RnSerialCalibration (rows_refl rows2_rows1)
+open DotWilkenBridgeEpsilonHull hiding O
+open DotWilkenBridgeEpsilonHullArithmetic DotWilkenBridgeEpsilonHullCoverage DotWilkenBridgeEpsilonHullCharts
+open DotWilkenBridgeEpsilonHullMarkers DotWilkenBridgeNativeCycleLimitRoom
+open DotWilkenBridgeNativeMarkedGate DotWilkenBridgeAllNonterminalWidths DotWilkenBridgeTerminalGuardRebase
+open DotWilkenBridgeEpsilonTowerEnvelope DotWilkenBridgeBarAssembly
+open HeightStopsTerminalCaps (nextEps nextEps_isEps lt_nextEps)
+open DotWilkenBridgeFiniteStrictNative DotWilkenBridgeLimitStrictNative
+open DotWilkenBridgeEpsilonHullOrdinalOps DotWilkenBridgeNativeRestartGrid
+open DotWilkenBridgeUniformRestartCore
+open DotWilkenBridgeMixedCapGeometry DotWilkenBridgeRankedCapRaw
+open DotWilkenBridgeDiagonalCapRaw DotWilkenBridgePostDiagonalGeometry
+open DotWilkenBridgePostDiagonalTransfinite
+open WilkenBridgePostDiagonalTransfiniteWalls
+open DotWilkenBridgeRelativeWallAdd DotWilkenBridgePowerCapBaseChange
+open RnCarlson2016Part1Sec2
+open RelativeBelowEpsilon RelativeBelowEpsilonCaps RelativeKappaWallRecurrence NativeMuFirstLevel
+open DotWilkenBridgeOrdinaryGapSeeds (limit_index_aligned_last_power)
+open DotWilkenBridgeFiniteBranchWallsArithmetic (finite_logend_add_one)
+open DotWilkenBridgeSeededTailNormalize (SeedMap)
+open DotWilkenBridgeRankedCapPressure (SeedRank seeded_rank_read_inside_any_grid_cell)
+open DotWilkenBridgeMixedRoomRead DotWilkenBridgeMixedRoomDemand
+open DotWilkenBridgeNativeCellFold (bar_bounds in_bar_lower)
+open DotWilkenBridgeStrictRoomDemands (shift_positive_seed_at_grid)
+open WilkenLocation DotWilkenThirdDiagonalRoom DotWilkenThirdDiagonalCopy DotWilkenThirdDiagonalClimb DotWilkenThirdDiagonalGrid
+open Ordinal Order OriginalProblems.Patterns Wilken2021 Proofs.N27 Proofs.N61
+open DotAnswerCoreWall (O A admissible_epsilon native_kappa_gt_one on_grid rel1)
+open RelativeBelowEpsilon RelativeBelowEpsilonCaps RelativeKappaWallRecurrence RnCarlson2016Part1Sec2
+open DotWilkenBridgeUniformRestartCore DotWilkenBridgeUniformRestartFan DotWilkenBridgeLimitCapRelative
+open DotWilkenBridgeRankedCapRaw DotWilkenBridgeRankedCapWidth DotWilkenBridgeRankedCapPressure
+open DotWilkenBridgeGridCoordinates DotWilkenBridgeLimitWeakNormalize
+open DotWilkenBridgeNativeCycleLimitRoom DotWilkenBridgeSecondStrictNativeWall
+open DotWilkenBridgeDiagonalCapRaw DotWilkenBridgeDiagonalCapDetector
+open DotWilkenBridgePostDiagonalGeometry DotWilkenBridgePostDiagonalFan
+open DotWilkenBridgePostDiagonalRealize DotWilkenBridgePostDiagonalTransfinite
+open DotWilkenBridgeMixedCapGeometry DotWilkenBridgeMixedCapWord DotWilkenBridgeMixedCapDivisibility
+open DotWilkenBridgeMixedCapNormalize DotWilkenBridgeMixedCapRealize DotWilkenBridgeMixedCapPacket
+open DotWilkenBridgeMixedCapExact DotWilkenBridgeMixedCapCNF
+open DotWilkenBridgeStrictRoomRecurrence (seed_map_through_local_chart)
+open WilkenBridgePostDiagonalTransfiniteHosts
+open DotWilkenBridgeStackedRoofSyntax (Head RoofPredicate Transports)
+open DotWilkenBridgeMixedAnchorTemplate DotWilkenBridgeVariableRoofGeometry
+open DotWilkenBridgeAfterRestartAnchor DotWilkenBridgeWideSeedFamily
+open DotWilkenBridgeLimitWeakPhaseAnchor
+open RnCanonicalValueLimit
+open RnDepthTwo (Ex)
+open private canonical_positive_seed_rank from LogicUnity.CrossRepo.DotWilkenBridgeRestartResidualSeed
+open WilkenLocation DotWilkenThirdDiagonalRoom DotWilkenThirdDiagonalCopy DotWilkenThirdDiagonalClimb DotWilkenThirdDiagonalGrid DotWilkenThirdDiagonalPackets DotWilkenThirdDiagonalClosed
+open DotAnswerCoreWall (O A)
+open DotWilkenBridgeMixedCapGeometry DotWilkenBridgeMixedCapWord DotWilkenBridgeMixedCapPacket
+open DotWilkenBridgeMixedCapCNF DotWilkenBridgeMixedCapExact DotWilkenBridgeMixedCapAll
+open DotWilkenBridgeRankedCapRaw DotWilkenBridgeRankedCapWidth DotWilkenBridgeMixedCapRealize
+open DotWilkenBridgeMixedRoomOrder (mixed_host_closed)
+open DotWilkenBridgeDiagonalCapRaw
+open DotWilkenBridgeUniformRestartOrder
+
+
+
+
+
+theorem finite_ternary_admits_low_mode {R : Rows} (hR : presents (·≤2) false R)
+    (n : ℕ) {δ i : O} (D : δ<tveb (n+1) δ i)
+    (H : tveb (n+1) δ i≤nativeChainIndex 1) :
+    LowHost n R δ (tveb (n+1) δ i) := by
+  let a := tveb (n+1) δ i
+  have E := omega0_opow_tveb (n+1) (α:=δ) (Or.inl (Nat.succ_pos n)) i
+  have L := phase_admitted_in_family_veblen hR (Nat.succ_pos n)
+    (sec (n+1)) (sec_normal _) (positive_section_epsilon n)
+    (native_mu_admits_finite_section_degree hR n) δ i D H
+  refine ⟨D,H,E,?_⟩
+  rcases lt_or_ge δ ω with S|S
+  · obtain ⟨m,rfl⟩ := lt_omega0.1 S
+    have V := DotWilkenBridgeSuccessorDegreeReverse.native_power_at_every_finite_successor_level hR n m i H
+    simpa only [lowMode,lowGridExp,lowExp,modeExp,if_pos (natCast_lt_omega0 m),Nat.cast_succ] using V
+  · rw [low_mode_phase E,modeExp,if_neg S.not_gt]
+    exact L
+
+theorem exact_finite_ternary_shape_of_earlier_readback {R : Rows} (hR : presents (·≤2) false R)
+    (n : ℕ) {δ i : O} (D : δ<tveb (n+1) δ i) (I : i<tveb (n+1) δ i)
+    (H : tveb (n+1) δ i≤nativeChainIndex 1)
+    (Readback : ∀ b<tveb (n+1) δ i,LowHost n R δ b→b∈Set.range (tveb (n+1) δ)) :
+    let a := tveb (n+1) δ i
+    muVal R a=lowMode n a δ ∧ lhVal a=lowCrest n R a δ+lhVal (logend δ)+lhVal (logend i) := by
+  let a := tveb (n+1) δ i
+  have A := finite_ternary_admits_low_mode hR n D H
+  obtain ⟨M⟩ := all_low_markers hR n (D.trans_le H |>.trans (nativeChainIndex_lt_A 1))
+  exact exact_low_phase_at_proper_index hR M (isNormal_veblenWith (sec_normal _) _) rfl I A
+    Readback (fun j D H0=>finite_ternary_admits_low_mode hR n D (H0.trans H))
+
+#print axioms finite_ternary_admits_low_mode
+#print axioms exact_finite_ternary_shape_of_earlier_readback
+end
+end LogicUnity.CrossRepo.DotWilkenNonweakPhaseProper

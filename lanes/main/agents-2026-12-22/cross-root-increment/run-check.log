@@ -1,0 +1,18 @@
+== run1.py (bounded breadth-first search; ulimit -v 2000000)
+tapes visited 60000 bounds: idx < 3 depth <= 40 rows <= 400
+deepest walk expanded 38 ; queue left 15227 ; shortest unexpanded walk 38
+control (stem ++ pb 0 ++ movePosition, one call): [0]
+stem++factorRows (= stem ++ im4 seed, rank C) -> not found within the bounds
+stem++pb epsStep 0 (first self-position base) -> not found within the bounds
+code of the walk [0]*4 has 2 decimal digits
+code of the walk [0]*6 has 6 decimal digits
+code of the walk [0]*8 has 23 decimal digits
+code of the walk [0]*10 has 91 decimal digits
+code of the walk [0]*12 has 363 decimal digits
+
+== run2.py (all-zero walk; ulimit -v 2000000)
+control: step 1 is stem ++ pb 1: True
+tape exceeds 3000 rows at step 600
+steps run 600 longest tape 3013 rows
+stem++pb epsStep 0 : not named by the all-zero walk within the bounds
+stem++factorRows : not named by the all-zero walk within the bounds

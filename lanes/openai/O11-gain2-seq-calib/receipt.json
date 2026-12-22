@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-16T04:08:45.761091+00:00",
+  "ended_utc": "2026-12-16T04:22:18.419553+00:00",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "background": true,
+  "store": true,
+  "turns": 65,
+  "exit_reason": "max_turns_reached",
+  "last_response_id": "resp_0b63571a9e2a64ec006b2211d703b087d192a5670377d3a505",
+  "usage": {
+    "input_tokens": 4342990,
+    "cached_tokens": 4203042,
+    "output_tokens": 28192,
+    "reasoning_tokens": 4489,
+    "estimated_cost_usd": 1.8235
+  },
+  "modified_files": [
+    "/home/other/storage/projects/palace2/projects/logic-unity/lanes/openai/O11-gain2-seq-calib/REPORT.md",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O11Gain2Band.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O11Gain2Howard.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O11Gain2Iteration.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O11Gain2Rules.lean"
+  ],
+  "lean_checks": 23,
+  "last_lean_ok": true
+}

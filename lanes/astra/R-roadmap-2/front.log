@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.RoadmapFront.rank_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapFront.exact_front' depends on axioms: [propext, Classical.choice, Quot.sound]

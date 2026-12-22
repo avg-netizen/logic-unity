@@ -1,0 +1,1 @@
+The reach test for `towerMinimum 2` goes beyond every finite `Λ` level, so O5’s lower bounds don’t decide the comparison. I’m pursuing Case B: use finite row-one copies to find smaller closure points, then bound the stem iterations at those points.

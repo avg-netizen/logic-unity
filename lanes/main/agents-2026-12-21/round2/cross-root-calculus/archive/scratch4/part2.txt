@@ -1,0 +1,221 @@
+
+/-! ## The position-led sources -/
+
+/-- Sources built from the seed by `move` with empty index word and no children. -/
+inductive Src where
+  | seed
+  | mv (p q : Src)
+  deriving DecidableEq
+
+namespace Src
+
+def term : Src → Mixed
+  | .seed => .seed
+  | .mv p q => .move p.term q.term 0 Fin.elim0 []
+
+/-- The level: defined when at every move the position is at least as deep as the coefficient. -/
+def lv : Src → Option ℕ
+  | .seed => some 0
+  | .mv p q =>
+    match p.lv, q.lv with
+    | some n, some k => if k ≤ n then some (n+1) else none
+    | _, _ => none
+
+/-- The image: position block and coefficient block are the images of the parts, over the
+self-position base at the level of the position. -/
+def im (T : ℕ → Pat) : Src → Pat
+  | .seed => factorRows
+  | .mv p q => img T (pb T (p.lv.getD 0)) (p.im T) (q.im T)
+
+theorem legal : ∀ s : Src, s.term.legal
+  | .seed => trivial
+  | .mv p q => ⟨p.legal,q.legal,fun i => i.elim0,first_legal.2.2.2⟩
+
+theorem lv_mv {p q : Src} {n : ℕ} (h : (Src.mv p q).lv = some n) :
+    ∃ np nq, p.lv = some np ∧ q.lv = some nq ∧ nq ≤ np ∧ n = np+1 := by
+  rw [lv] at h
+  cases hp : p.lv with
+  | none => simp [hp] at h
+  | some np =>
+    cases hq : q.lv with
+    | none => simp [hp,hq] at h
+    | some nq =>
+      simp only [hp,hq] at h
+      by_cases c : nq ≤ np
+      · rw [if_pos c] at h
+        exact ⟨np,nq,rfl,rfl,c,(Option.some.inj h).symm⟩
+      · rw [if_neg c] at h
+        cases h
+
+/-- **The recursion on a position-led source.** The image is a block of the Mixed rank; the
+rank lies between the base ranks of its level; the initial node over the image is in place
+below the base of its level. -/
+theorem spec (g : Jumps T F) : ∀ (s : Src) (n : ℕ), s.lv = some n →
+    Block (s.im T) (s.term.rank F) ∧ zr F n ≤ s.term.rank F ∧ s.term.rank F < zr F (n+1) ∧
+      InPlace (pb T n) (s.im T ++ [nodeRow 3 (slot (s.im T))])
+  | .seed, n, h => by
+    obtain rfl : 0 = n := Option.some.inj h
+    refine ⟨(Mixed.exact g .seed trivial).block,(seed_rank g).ge,?_,?_⟩
+    · rw [show Src.seed.term = Mixed.seed from rfl,seed_rank g]
+      exact zr_lt g 0
+    · rw [pb_zero]
+      exact seed_inplace g.toSegment
+  | .mv p q, n, h => by
+    obtain ⟨np,nq,hp,hq,le,rfl⟩ := lv_mv h
+    obtain ⟨bp,lop,hip,dp⟩ := spec g p np hp
+    obtain ⟨bq,loq,hiq,dq⟩ := spec g q nq hq
+    have v := g.normal
+    have e := g.eps
+    have hU := pb_block (T:=T) g np
+    have eU := zr_eps g (np+1)
+    have lU := pb_len T np
+    have mr : (Src.mv p q).term.rank F =
+        nextOf (level (p.term.rank F) F (q.term.rank F)) (p.term.rank F) :=
+      move_rank g (Src.legal (.mv p q))
+    have one : 1 < q.term.rank F :=
+      strong.trans_le ((zr_mono g (Nat.zero_le nq)).trans loq)
+    have hi : zr F (np+1) < nextOf (level (p.term.rank F) F (q.term.rank F)) (p.term.rank F) := by
+      rw [zr_succ]
+      exact window_lo v e lop one
+    have ime : (Src.mv p q).im T = img T (pb T np) (p.im T) (q.im T) := by
+      rw [im,hp]
+      rfl
+    have blk : Block (img T (pb T np) (p.im T) (q.im T))
+        (nextOf (level (p.term.rank F) F (q.term.rank F)) (p.term.rank F)) :=
+      free_base g bp bq hU eU lU hip.le hi
+    have top : nextOf (level (p.term.rank F) F (q.term.rank F)) (p.term.rank F) <
+        zr F (np+1+1) := by
+      rw [zr_succ F (np+1)]
+      refine window_top v e hip ?_
+      rw [← zr_succ]
+      exact (hiq.trans_le (zr_mono g (Nat.succ_le_succ le))).trans (zr_lt g _)
+    obtain ⟨U',hU'⟩ := pb_root T np
+    have nx : InPlace (pb T np ++ movePosition T (slot (pb T np)))
+        (img T (pb T np) (p.im T) (q.im T) ++
+          [nodeRow 3 (slot (img T (pb T np) (p.im T) (q.im T)))]) := by
+      have dq' := pb_keep g le dq
+      rw [hU'] at hU dp dq' blk ⊢
+      exact next_initial g hU eU bp dp dq' blk
+    rw [ime,mr]
+    refine ⟨blk,hi.le,top,?_⟩
+    rw [pb_succ g]
+    exact nx
+
+/-- The image of a position-led source is the child of an accepted name of the first root. -/
+theorem named (g : Jumps T F) : ∀ (s : Src) (n : ℕ), s.lv = some n →
+    ∃ i, nameChild T i = some (stem ++ s.im T)
+  | .seed, _, _ => seed_located g
+  | .mv p q, n, h => by
+    obtain ⟨np,nq,hp,hq,le,rfl⟩ := lv_mv h
+    obtain ⟨bp,_,_,dp⟩ := spec g p np hp
+    obtain ⟨_,_,_,dq⟩ := spec g q nq hq
+    obtain ⟨c,k⟩ := pb_named g np bp dp (pb_keep g le dq) (List.prefix_append (q.im T) _)
+      (by rw [List.length_append]; exact Nat.lt_succ_self _)
+    refine ⟨(0,c),?_⟩
+    rw [k,im,hp]
+    rfl
+
+theorem tape_rank (g : Jumps T F) (s : Src) : HasRankRaw (s.term.tape T) (s.term.rank F) :=
+  (Mixed.literal g s.term s.legal).2
+
+/-! ### Enumeration -/
+
+def code : Src → ℕ
+  | .seed => 0
+  | .mv p q => Nat.pair p.code q.code + 1
+
+def ofNat : ℕ → ℕ → Src
+  | 0, _ => .seed
+  | _+1, 0 => .seed
+  | f+1, c+1 => .mv (ofNat f c.unpair.1) (ofNat f c.unpair.2)
+
+theorem ofNat_code : ∀ (s : Src) (f : ℕ), s.code ≤ f → ofNat f s.code = s
+  | .seed, f, _ => by cases f <;> rfl
+  | .mv p q, f, h => by
+    obtain ⟨f',rfl⟩ : ∃ f', f = f'+1 := ⟨f-1,by rw [code] at h; omega⟩
+    have hp : p.code ≤ f' := (Nat.left_le_pair _ _).trans (by rw [code] at h; omega)
+    have hq : q.code ≤ f' := (Nat.right_le_pair _ _).trans (by rw [code] at h; omega)
+    rw [code,ofNat,Nat.unpair_pair,ofNat_code p f' hp,ofNat_code q f' hq]
+
+end Src
+
+/-! ## (d) One translation -/
+
+/-- Input: a tape alone. Search the position-led sources for one with this tape, then search
+for the name of its image. -/
+def transLed (T : ℕ → Pat) (fuel : ℕ) (P : Pat) : Option (ℕ × ℕ) :=
+  ((List.range fuel).find? fun c =>
+      (Src.ofNat c c).lv.isSome && decide (P = (Src.ofNat c c).term.tape T)).bind fun c =>
+    literal T fuel (stem ++ (Src.ofNat c c).im T)
+
+variable {fuel : ℕ} {i : ℕ × ℕ}
+
+theorem transLed_sound (g : Jumps T F) (h : transLed T fuel P = some i) :
+    accepts T i = true ∧ ∃ x, HasRankRaw P x ∧ denotes T i x ∧ x < height F := by
+  obtain ⟨c,f,s⟩ := Option.bind_eq_some_iff.mp h
+  have t := List.find?_some (p:=fun c => (Src.ofNat c c).lv.isSome &&
+    decide (P = (Src.ofNat c c).term.tape T)) f
+  simp only [Bool.and_eq_true,decide_eq_true_eq] at t
+  obtain ⟨n,hn⟩ := Option.isSome_iff_exists.mp t.1
+  obtain ⟨acc,_,x,rx,nx,lt⟩ := literal_sound g s
+  have ri := (Src.spec g (Src.ofNat c c) n hn).1.rank
+  rw [hasRankRaw_unique rx ri] at nx lt
+  exact ⟨acc,_,t.2 ▸ Src.tape_rank g _,nx,lt⟩
+
+/-- Halting on the tape of every position-led source. -/
+theorem transLed_halts (g : Jumps T F) (s : Src) {n : ℕ} (h : s.lv = some n) :
+    ∃ fuel i, transLed T fuel (s.term.tape T) = some i := by
+  have some' : ((List.range (s.code+1)).find? fun c => (Src.ofNat c c).lv.isSome &&
+      decide (s.term.tape T = (Src.ofNat c c).term.tape T)).isSome = true := by
+    rw [List.find?_isSome]
+    refine ⟨s.code,List.mem_range.mpr (Nat.lt_succ_self _),?_⟩
+    rw [Src.ofNat_code s _ le_rfl,h]
+    simp
+  obtain ⟨k,fk⟩ := Option.isSome_iff_exists.mp some'
+  have t := List.find?_some (p:=fun c => (Src.ofNat c c).lv.isSome &&
+    decide (s.term.tape T = (Src.ofNat c c).term.tape T)) fk
+  simp only [Bool.and_eq_true,decide_eq_true_eq] at t
+  obtain ⟨n',hn'⟩ := Option.isSome_iff_exists.mp t.1
+  obtain ⟨j,e⟩ := Src.named g (Src.ofNat k k) n' hn'
+  obtain ⟨f0,j',lit⟩ := literal_halts_iff.mpr ⟨j,e⟩
+  obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le (le_max_right f0 (s.code+1))
+  refine ⟨max f0 (s.code+1),j',?_⟩
+  rw [transLed,hd,List.range_add,List.find?_append,fk]
+  rw [← hd]
+  exact literal_mono (le_max_left _ _) lit
+
+/-- The position-led sources and the coefficient towers together. -/
+def transAll (T : ℕ → Pat) (fuel : ℕ) (P : Pat) : Option (ℕ × ℕ) :=
+  (transLed T fuel P).orElse fun _ => transTower T fuel P
+
+theorem transAll_sound (g : Jumps T F) (h : transAll T fuel P = some i) :
+    accepts T i = true ∧ ∃ x, HasRankRaw P x ∧ denotes T i x ∧ x < height F := by
+  unfold transAll at h
+  cases k : transLed T fuel P with
+  | some j =>
+    rw [k] at h
+    exact transLed_sound g ((Option.some.inj h) ▸ k)
+  | none =>
+    rw [k] at h
+    exact transTower_sound g h
+
+theorem transAll_halts_of (h : ∃ fuel i, transLed T fuel P = some i ∨ transTower T fuel P = some i) :
+    ∃ fuel i, transAll T fuel P = some i := by
+  obtain ⟨fuel,i,h⟩ := h
+  unfold transAll
+  cases k : transLed T fuel P with
+  | some j => exact ⟨fuel,j,rfl⟩
+  | none =>
+    rcases h with h|h
+    · rw [k] at h
+      cases h
+    · exact ⟨fuel,i,h⟩
+
+/-- The comparison of the rank of a translated tape with the ordinal of a chain name. -/
+theorem transAll_cmp (g : Jumps T F) (h : transAll T fuel P = some i) {x y : O} {j : ℕ × ℕ}
+    (r : HasRankRaw P x) (k : denotes T j y) : (cmpName T j i).Compares y x := by
+  obtain ⟨_,x',rx,nx,_⟩ := transAll_sound g h
+  rw [← hasRankRaw_unique r rx] at nx
+  exact cmpName_spec g nx j y k
+
+end LogicUnity.CrossRepo.RoadCrossRoot.Calc

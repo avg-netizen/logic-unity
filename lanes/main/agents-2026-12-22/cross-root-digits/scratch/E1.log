@@ -1,0 +1,14 @@
+1*w: "root 0 steps 1 : k4"
+  188 ms
+1+1: "root 0 steps 2 : k4 c0"
+  1 ms
+C*w: "root 0 steps 5 : k9 c0 k9 c0 k9"
+  15 ms
+C+1: "root 0 steps 7 : k9 c0 k9 c0 k9 c0 k9"
+  15 ms
+1+C: "root 0 steps 1 : k8"
+  15 ms
+C+C: "root 0 steps 6 : k9 c0 k9 c0 k9 c0"
+  28 ms
+digits Cw+(C+1): "[(6, 1), (5, 1), (0, 1)]"
+  95 ms

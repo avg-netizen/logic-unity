@@ -1,0 +1,79 @@
+== u1.py 2 (stem tapes with a non-shell row: deletion found?)
+control root tape: False (expected False); control junk: True (expected True)
+rows after the stem <= 2 : tapes 592 ; with a non-shell row 571 ; of these, no deletion found 123
+   [((1, 4, 5), 1), ((2, 5, 6), 1)]
+   [((1, 4, 5), 1), ((3, 5, 6), 1)]
+   [((1, 4, 5), 1), ((0, 1, 5, 6), 1)]
+   [((1, 4, 5), 1), ((2, 3, 5, 6), 1)]
+   [((1, 4, 5), 1), ((0, 1, 3, 5, 6), 2)]
+   [((1, 4, 5), 1), ((0, 1, 4, 5, 6), 2)]
+   [((1, 4, 5), 1), ((2, 3, 4, 5, 6), 2)]
+   [((1, 4, 5), 1), ((0, 1, 2, 3, 5, 6), 2)]
+   [((1, 4, 5), 1), ((0, 1, 2, 3, 5, 6), 3)]
+   [((2, 4, 5), 1)]
+   [((2, 4, 5), 1), ((1, 5, 6), 1)]
+   [((2, 4, 5), 1), ((2, 5, 6), 1)]
+== u3.py (deletion-free non-isolated stem tapes of finite rank)
+8 tapes with a finite rank and no deletion in the unary chain
+[((3, 4, 5), 1), ((0, 1, 3, 5, 6), 2)] rank 8 | chain cases: MMMMMMssMssMMssMssz | longest tape in chain 9
+    non-shell rows [((0, 1, 3, 5, 6), 2)] | omegaPointer children ranks ['?', '?', '?']
+[((3, 4, 5), 1), ((0, 1, 3, 4, 5, 6), 3)] rank 16 | chain cases: MMMMMMMMMMssMssMMMssMssMMMMssMssMMMssMssz | longest tape in chain 13
+    non-shell rows [((0, 1, 3, 4, 5, 6), 3)] | omegaPointer children ranks ['?', '?', '?']
+[((3, 4, 5), 1), ((0, 1, 2, 3, 4, 5, 6), 3)] rank 4 | chain cases: MMMMMssMssz | longest tape in chain 6
+    non-shell rows [((0, 1, 2, 3, 4, 5, 6), 3)] | omegaPointer children ranks ['?', '?', '?']
+[((0, 1, 2, 4, 5), 2), ((0, 1, 3, 5, 6), 2)] rank 8 | chain cases: MMMMMssssMssssz | longest tape in chain 9
+    non-shell rows [((0, 1, 3, 5, 6), 2)] | omegaPointer children ranks ['?', '?', '?']
+[((0, 1, 2, 4, 5), 2), ((0, 1, 3, 4, 5, 6), 3)] rank 5 | chain cases: MMMMMssMsssz | longest tape in chain 7
+    non-shell rows [((0, 1, 3, 4, 5, 6), 3)] | omegaPointer children ranks ['?', '?', '?']
+[((0, 1, 2, 4, 5), 2), ((0, 1, 2, 3, 4, 5, 6), 3)] rank 3 | chain cases: MMsssz | longest tape in chain 5
+    non-shell rows [((0, 1, 2, 3, 4, 5, 6), 3)] | omegaPointer children ranks ['9', '45', "('succ', ('succ', ('succ', ('succ', ('succ', ('suc"]
+[((0, 1, 3, 4, 5), 2)] rank 4 | chain cases: MMMMMssMssz | longest tape in chain 6
+    non-shell rows [((0, 1, 3, 4, 5), 2)] | omegaPointer children ranks ['?', '?', '?']
+[((0, 1, 3, 4, 5), 2), ((0, 1, 2, 5, 6), 2)] rank 5 | chain cases: sMMMMMssMssz | longest tape in chain 6
+    non-shell rows [((0, 1, 3, 4, 5), 2)] | omegaPointer children ranks ["('succ', '?')", "('succ', '?')", "('succ', '?')"]
+== u4.py (omega-pointer children over T1, T2 by unary chains)
+control stem ++ two successor rows (rank 3): ('finite', 3, 3, 5)
+T1 rank: ('finite', 4, 10, 6)
+  omegaPointer case limit
+  child 0 rows 6 : ('tape too long', 0, 532, 4001)
+  child 1 rows 10 : ('tape too long', 0, 1073, 4010)
+  child 2 rows 18 : ('tape too long', 0, 2116, 4014)
+  child 3 rows 34 : ('tape too long', 0, 3907, 4017)
+T2 rank: ('finite', 3, 5, 5)
+  omegaPointer case limit
+  child 0 rows 8 : ('finite', 9, 18, 11)
+  child 1 rows 14 : ('finite', 45, 126, 32)
+  child 2 rows 26 : ('finite', 765, 3582, 110)
+  child 3 rows 50 : ('step bound', 40086, 400000, 410)
+== u5.py (first child over T1, followed further)
+child 0: [((0, 1, 2), 1), ((0, 1, 2, 3), 1), ((0, 1, 2, 3, 4), 2), ((0, 1, 3, 4, 5), 2), ((0, 1, 2, 5, 6), 2), ((0, 1, 5, 6, 7), 2)]
+steps 400 rows 3032 successors 0 last row (2982, 3007, 3032) .. (3007, 3032, 3033) / 1 len 4
+steps 800 rows 5785 successors 0 last row (5782, 5784, 5785) .. (5784, 5785, 5786) / 1 len 4
+steps 1200 rows 11394 successors 0 last row (11348, 11394, 11395) .. (11348, 11394, 11395) / 1 len 3
+steps 1600 rows 16318 successors 0 last row (16270, 16317, 16318) .. (16317, 16318, 16319) / 1 len 4
+steps 2000 rows 21175 successors 0 last row (21174, 21175, 21176) .. (21174, 21175, 21176) / 1 len 3
+steps 2400 rows 25152 successors 0 last row (25102, 25151, 25152) .. (25151, 25152, 25153) / 1 len 4
+steps 2800 rows 30001 successors 0 last row (30000, 30001, 30002) .. (30000, 30001, 30002) / 1 len 3
+steps 3200 rows 34042 successors 0 last row (34021, 34041, 34042) .. (34041, 34042, 34043) / 1 len 4
+steps 3600 rows 37879 successors 0 last row (37854, 37879, 37880) .. (37854, 37879, 37880) / 1 len 3
+steps 4000 rows 41102 successors 0 last row (41086, 41102, 41103) .. (41086, 41102, 41103) / 1 len 3
+steps 4400 rows 45528 successors 0 last row (45527, 45528, 45529) .. (45527, 45528, 45529) / 1 len 3
+steps 4800 rows 49558 successors 0 last row (49535, 49558, 49559) .. (49535, 49558, 49559) / 1 len 3
+steps 5200 rows 53295 successors 0 last row (53294, 53295, 53296) .. (53294, 53295, 53296) / 1 len 3
+steps 5600 rows 56448 successors 0 last row (56430, 56446, 56448) .. (56446, 56448, 56449) / 1 len 4
+steps 6000 rows 59893 successors 0 last row (59892, 59893, 59894) .. (59892, 59893, 59894) / 1 len 3
+end: steps 6011 rows 60022 tally {'M': 6011}
+   ('M', 6, ((0, 1, 5, 6, 7), 2))
+   ('M', 11, ((6, 7, 8, 9, 10, 11, 12), 3))
+   ('M', 11, ((9, 10, 11, 12), 1))
+   ('M', 11, ((6, 7, 8, 10, 11, 12), 3))
+   ('M', 11, ((10, 11, 12), 1))
+   ('M', 11, ((6, 7, 8, 9, 11, 12), 3))
+   ('M', 11, ((9, 11, 12), 1))
+   ('M', 12, ((6, 7, 8, 11, 12, 13), 3))
+   ('M', 12, ((11, 12, 13), 1))
+   ('M', 12, ((6, 7, 8, 12, 13), 2))
+   ('M', 12, ((8, 12, 13), 1))
+   ('M', 15, ((6, 7, 12, 15, 16), 2))
+   ('M', 19, ((12, 15, 16, 19, 20), 2))
+   ('M', 19, ((16, 19, 20), 1))

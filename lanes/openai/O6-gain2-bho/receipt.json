@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-16T02:58:46.808154+00:00",
+  "ended_utc": "2026-12-16T03:12:42.224226+00:00",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "background": true,
+  "store": true,
+  "turns": 65,
+  "exit_reason": "max_turns_reached",
+  "last_response_id": "resp_0b34b84498667e75006b220182ba4487d18dc700bf8eb0620b",
+  "usage": {
+    "input_tokens": 6060939,
+    "cached_tokens": 5902856,
+    "output_tokens": 27181,
+    "reasoning_tokens": 4628,
+    "estimated_cost_usd": 2.2786
+  },
+  "modified_files": [
+    "/home/other/storage/projects/palace2/projects/logic-unity/lanes/openai/O6-gain2-bho/REPORT.md",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O6Gain2Cost.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O6Gain2Depth.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O6Gain2Spine.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/O6Gain2Trace.lean"
+  ],
+  "lean_checks": 13,
+  "last_lean_ok": true
+}

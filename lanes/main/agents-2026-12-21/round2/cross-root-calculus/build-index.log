@@ -1,0 +1,12 @@
+27268:ℹ [5828/5828] Built LogicUnity.CrossRepo.RoadCrossRootCalcIndex (5.0s)
+27279:Build completed successfully (5828 jobs).
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:252:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.pre_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:253:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.free_advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:254:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.index_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:255:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.index_inplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:256:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.letter_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:257:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.seed_letter_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:258:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.indexed_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:259:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.indexed_base_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:260:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.letterSrc_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcIndex.lean:261:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.letterSrc_named' depends on axioms: [propext, Classical.choice, Quot.sound]

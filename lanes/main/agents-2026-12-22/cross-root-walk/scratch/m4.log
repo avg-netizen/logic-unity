@@ -1,0 +1,14 @@
+(mv seed seed) : level 1, tape 31 rows, walk with cuts 27 steps (14 calls), largest child index 0, longest tape 60 rows, check True, 0.00s
+(mv (mv seed seed) seed) : level 2, tape 61 rows, walk with cuts 47 steps (24 calls), largest child index 1, longest tape 120 rows, check True, 0.00s
+(mv (mv (mv seed seed) seed) seed) : level 3, tape 98 rows, walk with cuts 65 steps (34 calls), largest child index 1, longest tape 194 rows, check True, 0.01s
+(mv (mv (mv seed seed) seed) (mv (mv seed seed) seed)) : level 3, tape 151 rows, walk with cuts 103 steps (54 calls), largest child index 1, longest tape 300 rows, check True, 0.01s
+(mv (mv (mv (mv seed seed) seed) seed) seed) : level 4, tape 142 rows, walk with cuts 85 steps (44 calls), largest child index 2, longest tape 282 rows, check True, 0.01s
+(mv (mv (mv (mv seed seed) seed) (mv (mv seed seed) seed)) (mv (mv (mv seed seed) seed) (mv (mv seed seed) seed))) : level 4, tape 338 rows, walk with cuts 218 steps (114 calls), largest child index 2, longest tape 674 rows, check True, 0.04s
+comparison matrix (row < column):
+   = < < < < <   (mv seed seed)
+   > = < < < <   (mv (mv seed seed) seed)
+   > > = < < <   (mv (mv (mv seed seed) seed) seed)
+   > > > = < <   (mv (mv (mv seed seed) seed) (mv (mv seed seed) seed))
+   > > > > = <   (mv (mv (mv (mv seed seed) seed) seed) seed)
+   > > > > > =   (mv (mv (mv (mv seed seed) seed) (mv (mv seed seed) seed)) (mv (mv (mv seed seed) seed) (mv (mv seed seed) seed)))
+0.28s for 36 comparisons

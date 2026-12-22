@@ -1,0 +1,9 @@
+cap2 same as allWP 4: true
+six same as allWP 4: true
+raise same as allWP 4: true
+letter of code 5: rows 167 allWP 4 false allWP 6 false allWS at fuel 20,30,40,60: [none, none, none, none]
+PEAK anonymous memory: 257864 kB
+
+real	0m13.305s
+user	0m5.537s
+sys	0m1.841s

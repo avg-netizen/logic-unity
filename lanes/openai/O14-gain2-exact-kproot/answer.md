@@ -1,0 +1,1 @@
+The lower-cost rules now compile. They show that a train of self-requests reaches the next epsilon band, and that `1 + j ≤ ht v` gives a cost of `band (ω^j)` from `.z`. I’ll use O13’s orbit closure to turn that cost into a bound on the actual run, then match it against the upper bound on the diagonal.

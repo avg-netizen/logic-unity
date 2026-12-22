@@ -1,0 +1,107 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/inverse/logic-lineages/lean/.lake/packages/Cli' has local changes
+⚠ [2996/3032] Replayed Proofs.Dec12.I1.RawValidExpansion
+warning: Proofs/Dec12/I1/RawValidExpansion.lean:132:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2998/3032] Replayed Proofs.Dec12.I1.RawValidCompletionRows
+warning: Proofs/Dec12/I1/RawValidCompletionRows.lean:158:35: This simp argument is unused:
+  List.singleton_append
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵a̵p̵p̵e̵n̵d̵_̵a̵s̵s̵o̵c̵,̵L̵i̵s̵t̵.̵s̵i̵n̵g̵l̵e̵t̵o̵n̵_̵a̵p̵p̵e̵n̵d̵,̵L̵i̵s̵t̵.̵c̵o̵n̵s̵_̵a̵p̵p̵e̵n̵d̵,̵L̵i̵s̵t̵.̵n̵i̵l̵_̵a̵p̵p̵e̵n̵d̵]̵[̲L̲i̲s̲t̲.̲a̲p̲p̲e̲n̲d̲_̲a̲s̲s̲o̲c̲,̲ ̲L̲i̲s̲t̲.̲c̲o̲n̲s̲_̲a̲p̲p̲e̲n̲d̲,̲ ̲L̲i̲s̲t̲.̲n̲i̲l̲_̲a̲p̲p̲e̲n̲d̲]̲ at e ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawValidCompletionRows.lean:182:4: 'change fromEnd _ 1 = i + k - 1 + 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/Dec12/I1/RawValidCompletionRows.lean:207:4: 'change fromEnd _ 2 = i + T.length' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3000/3032] Replayed Proofs.Dec12.I1.RawValidCallOrder
+warning: Proofs/Dec12/I1/RawValidCallOrder.lean:47:48: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵,̵B̵o̵o̵l̵.̵o̵r̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲B̲o̲o̲l̲.̲a̲n̲d̲_̲e̲q̲_̲t̲r̲u̲e̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲,̲ ̲B̲o̲o̲l̲.̲o̲r̲_̲e̲q̲_̲t̲r̲u̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawValidCallOrder.lean:47:59: This simp argument is unused:
+  Bool.or_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵,̵B̵o̵o̵l̵.̵o̵r̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲B̲o̲o̲l̲.̲a̲n̲d̲_̲e̲q̲_̲t̲r̲u̲e̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲,̲ ̲b̲e̲q̲_̲i̲f̲f̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3001/3032] Replayed Proofs.Dec12.I1.RawPersistentPrefix
+warning: Proofs/Dec12/I1/RawPersistentPrefix.lean:99:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3005/3032] Replayed Proofs.Dec12.I1.RawAncestrySignatures
+warning: Proofs/Dec12/I1/RawAncestrySignatures.lean:37:8: Variable name `U` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3006/3032] Replayed Proofs.Dec12.I1.RawBoundaryCore
+warning: Proofs/Dec12/I1/RawBoundaryCore.lean:54:25: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3014/3032] Replayed Proofs.Dec12.I1.RawCompletionNormal
+warning: Proofs/Dec12/I1/RawCompletionNormal.lean:139:4: 'change Triv P (P.getD i ([], 0))' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3015/3032] Replayed Proofs.Dec12.I1.RawStableSweep
+warning: Proofs/Dec12/I1/RawStableSweep.lean:149:22: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵h̵u̵t̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵L̵i̵s̵t̵.̵n̵i̵l̵_̵a̵p̵p̵e̵n̵d̵]̵[̲s̲h̲u̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲i̲l̲_̲a̲p̲p̲e̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawStableSweep.lean:149:31: This simp argument is unused:
+  List.nil_append
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵h̵u̵t̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵L̵i̵s̵t̵.̵n̵i̵l̵_̵a̵p̵p̵e̵n̵d̵]̵[̲s̲h̲u̲t̲,̲ ̲i̲f̲_̲f̲a̲l̲s̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3019/3032] Replayed Proofs.Dec12.I1.RawExpansionCompletion
+warning: Proofs/Dec12/I1/RawExpansionCompletion.lean:107:15: This simp argument is unused:
+  G
+
+Hint: Omit it from the simp argument list.
+  simp only [G̵,̵laterRow, ̲width, ̲bump]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Dec12/I1/RawExpansionCompletion.lean:107:17: This simp argument is unused:
+  laterRow
+
+Hint: Omit it from the simp argument list.
+  simp only [̵G̵,̵l̵a̵t̵e̵r̵R̵o̵w̵,̵w̵i̵d̵t̵h̵,̵b̵u̵m̵p̵]̵[̲G̲,̲ ̲w̲i̲d̲t̲h̲,̲ ̲b̲u̲m̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3026/3032] Replayed Proofs.Dec12.I1.RawNodeProjection
+warning: Proofs/Dec12/I1/RawNodeProjection.lean:58:4: 'change base <+: skeleton P' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3029/3032] Replayed Proofs.Dec12.I1.RawTransientClosure
+warning: Proofs/Dec12/I1/RawTransientClosure.lean:121:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [3032/3032] Built Proofs.Dec12.I1Reductions (1.6s)
+info: Proofs/Dec12/I1Reductions.lean:75:0: 'Proofs.Dec12.I1.pointer_words_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Dec12/I1Reductions.lean:76:0: 'Proofs.Dec12.I1.general_i1_iff_noRecurringM' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Dec12/I1Reductions.lean:77:0: 'Proofs.Dec12.I1.general_i1_iff_transientClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Dec12/I1Reductions.lean:78:0: 'Proofs.Dec12.I1.failure_has_transient_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Dec12/I1Reductions.lean:79:0: 'Proofs.Dec12.I1.relative_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Dec12/I1Reductions.lean:80:0: 'Proofs.Dec12.I1.ranked_of_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Dec12/I1Reductions.lean:81:0: 'Proofs.Dec12.I1.frontier_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3032 jobs).

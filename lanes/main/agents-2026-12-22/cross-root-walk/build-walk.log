@@ -1,0 +1,15 @@
+27253:ℹ [5826/5826] Built LogicUnity.CrossRepo.RoadCrossRootWalk (2.9s)
+27254:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:224:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.nameChild_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+27255:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:225:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.accepts_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+27256:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:226:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotes_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+27257:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:227:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.ltName_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+27258:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:228:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cmpName_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+27259:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:229:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.domainW' depends on axioms: [propext, Classical.choice, Quot.sound]
+27260:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:230:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.comparisonW' depends on axioms: [propext, Classical.choice, Quot.sound]
+27261:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:231:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cmpWalk_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+27262:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:232:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.spectrumW' depends on axioms: [propext, Classical.choice, Quot.sound]
+27263:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:233:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.nameWalk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+27264:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:234:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+27265:info: LogicUnity/CrossRepo/RoadCrossRootWalk.lean:235:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.zero_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+27266:Build completed successfully (5826 jobs).
+27268:real	0m7.600s

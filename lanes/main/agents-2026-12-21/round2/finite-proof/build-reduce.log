@@ -1,0 +1,29 @@
+ℹ [5836/5836] Built LogicUnity.CrossRepo.RoadFiniteProofReduce (4.5s)
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:223:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.chain' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:224:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.bad_of_descending' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:225:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.break_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:226:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.wo_of_wqo' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:227:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.std_recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:228:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.before_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:229:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.covers_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:230:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:231:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.forward_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:232:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.wo_of_tape_wqo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:233:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.coded_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:234:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.eps_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:235:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.source_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:236:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.cover_iff_covers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:237:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:238:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.tape_wqo_of_struct_wqo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofReduce.lean:239:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Reduce.wo_of_struct_wqo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (5836 jobs).
+
+real	0m15.019s
+user	0m6.939s
+sys	0m5.157s

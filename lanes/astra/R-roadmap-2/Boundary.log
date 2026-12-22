@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.RoadmapBoundary.level_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.missed_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapBoundary.exists_inside' depends on axioms: [propext, Classical.choice, Quot.sound]

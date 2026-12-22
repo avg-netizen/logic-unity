@@ -1,0 +1,24 @@
+ℹ [6140/6140] Built LogicUnity.CrossRepo.RoadCrossRootIncStep (4.7s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:232:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fed_inplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:233:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:234:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.step_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:235:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.step_increment_named' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:236:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.step_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:237:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.omega_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:238:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.eps_words_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:239:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inner_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:240:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.chain_upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:241:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.step_spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:242:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.spare_upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:243:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.section_spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:244:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.step_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncStep.lean:245:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.eps_block_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6140 jobs).
+
+Build completed successfully (6140 jobs).
+
+real	0m8.181s
+user	0m6.676s
+sys	0m3.644s

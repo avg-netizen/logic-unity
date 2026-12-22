@@ -1,0 +1,1 @@
+The MNF proofs compile, including the `β = ω` truncation rule. I found a mismatch in the requested reach test: the printed recursion appends `β` even if its recursive call failed to reach the predecessor. I’ll keep the printed recursion and distinguish last-element equality from a valid covering.

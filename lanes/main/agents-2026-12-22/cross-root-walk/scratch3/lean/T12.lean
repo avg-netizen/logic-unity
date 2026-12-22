@@ -1,0 +1,51 @@
+import LogicUnity.CrossRepo.RoadCrossRootWalkName
+import LogicUnity.CrossRepo.RoadCrossRootWalkHalt
+import LogicUnity.CrossRepo.RoadCrossRootWalkAllRun
+namespace LogicUnity.CrossRepo.RoadCrossRoot.Walk
+open LogicUnity.TrackA LogicUnity.TrackA.Raw
+open BOPath BOPath.Above BOPath.Above.Words BOPath.Above.Product PointerCover.Stack
+open LogicUnity.CrossRepo.RoadCrossRoot.Calc
+def endTape : Pat := (cwalk (family epsStep 0) [.call 0,.call 0]).getD []
+#eval IO.println ("S 0: " ++ toString (bodySR (first.tape epsStep) 21 0).isSome)
+#eval IO.println ("S 1: " ++ toString (bodySR (first.tape epsStep) 21 1).isSome)
+#eval IO.println ("S 2: " ++ toString (bodySR (first.tape epsStep) 21 2).isSome)
+#eval IO.println ("S 3: " ++ toString (bodySR (first.tape epsStep) 21 3).isSome)
+#eval IO.println ("S 4: " ++ toString (bodySR (first.tape epsStep) 21 4).isSome)
+#eval IO.println ("S 5: " ++ toString (bodySR (first.tape epsStep) 21 5).isSome)
+#eval IO.println ("S 6: " ++ toString (bodySR (first.tape epsStep) 21 6).isSome)
+#eval IO.println ("S 7: " ++ toString (bodySR (first.tape epsStep) 21 7).isSome)
+#eval IO.println ("S 8: " ++ toString (bodySR (first.tape epsStep) 21 8).isSome)
+#eval IO.println ("S 9: " ++ toString (bodySR (first.tape epsStep) 21 9).isSome)
+#eval IO.println ("S 10: " ++ toString (bodySR (first.tape epsStep) 21 10).isSome)
+#eval IO.println ("S 11: " ++ toString (bodySR (first.tape epsStep) 21 11).isSome)
+#eval IO.println ("S 12: " ++ toString (bodySR (first.tape epsStep) 21 12).isSome)
+#eval IO.println ("S 13: " ++ toString (bodySR (first.tape epsStep) 21 13).isSome)
+#eval IO.println ("S 14: " ++ toString (bodySR (first.tape epsStep) 21 14).isSome)
+#eval IO.println ("S 15: " ++ toString (bodySR (first.tape epsStep) 21 15).isSome)
+#eval IO.println ("S 16: " ++ toString (bodySR (first.tape epsStep) 21 16).isSome)
+#eval IO.println ("S 17: " ++ toString (bodySR (first.tape epsStep) 21 17).isSome)
+#eval IO.println ("S 18: " ++ toString (bodySR (first.tape epsStep) 21 18).isSome)
+#eval IO.println ("S 19: " ++ toString (bodySR (first.tape epsStep) 21 19).isSome)
+#eval IO.println ("S 20: " ++ toString (bodySR (first.tape epsStep) 21 20).isSome)
+#eval IO.println ("A 0: " ++ toString (bodyAR (first.tape epsStep) 21 0).isSome)
+#eval IO.println ("A 1: " ++ toString (bodyAR (first.tape epsStep) 21 1).isSome)
+#eval IO.println ("A 2: " ++ toString (bodyAR (first.tape epsStep) 21 2).isSome)
+#eval IO.println ("A 3: " ++ toString (bodyAR (first.tape epsStep) 21 3).isSome)
+#eval IO.println ("A 4: " ++ toString (bodyAR (first.tape epsStep) 21 4).isSome)
+#eval IO.println ("A 5: " ++ toString (bodyAR (first.tape epsStep) 21 5).isSome)
+#eval IO.println ("A 6: " ++ toString (bodyAR (first.tape epsStep) 21 6).isSome)
+#eval IO.println ("A 7: " ++ toString (bodyAR (first.tape epsStep) 21 7).isSome)
+#eval IO.println ("A 8: " ++ toString (bodyAR (first.tape epsStep) 21 8).isSome)
+#eval IO.println ("A 9: " ++ toString (bodyAR (first.tape epsStep) 21 9).isSome)
+#eval IO.println ("A 10: " ++ toString (bodyAR (first.tape epsStep) 21 10).isSome)
+#eval IO.println ("A 11: " ++ toString (bodyAR (first.tape epsStep) 21 11).isSome)
+#eval IO.println ("A 12: " ++ toString (bodyAR (first.tape epsStep) 21 12).isSome)
+#eval IO.println ("A 13: " ++ toString (bodyAR (first.tape epsStep) 21 13).isSome)
+#eval IO.println ("A 14: " ++ toString (bodyAR (first.tape epsStep) 21 14).isSome)
+#eval IO.println ("A 15: " ++ toString (bodyAR (first.tape epsStep) 21 15).isSome)
+#eval IO.println ("A 16: " ++ toString (bodyAR (first.tape epsStep) 21 16).isSome)
+#eval IO.println ("A 17: " ++ toString (bodyAR (first.tape epsStep) 21 17).isSome)
+#eval IO.println ("A 18: " ++ toString (bodyAR (first.tape epsStep) 21 18).isSome)
+#eval IO.println ("A 19: " ++ toString (bodyAR (first.tape epsStep) 21 19).isSome)
+#eval IO.println ("A 20: " ++ toString (bodyAR (first.tape epsStep) 21 20).isSome)
+end LogicUnity.CrossRepo.RoadCrossRoot.Walk

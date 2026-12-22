@@ -1,0 +1,9 @@
+ℹ [6135/6135] Built LogicUnity.CrossRepo.RoadCrossRootLimitInner (4.9s)
+info: LogicUnity/CrossRepo/RoadCrossRootLimitInner.lean:183:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitInner.lean:184:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.many_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitInner.lean:185:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.many_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitInner.lean:186:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.capN_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitInner.lean:187:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.seq_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitInner.lean:188:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inner_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitInner.lean:189:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inner_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6135 jobs).

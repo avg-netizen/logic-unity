@@ -1,0 +1,1 @@
+`blockExact` now passes Lean for the entire block. It gives an exact dialogue recurrence, not a closed ordinal calibration. I’ll finish by checking a limitation of the original `Hull`: if its supported prices are already exhausted at `band Ω`, increasing the first argument of `psi` cannot give an upper bound.

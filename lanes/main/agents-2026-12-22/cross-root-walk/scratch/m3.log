@@ -1,0 +1,21 @@
+seed least fuel 7 steps 7 same as X-navigator: True
+   [.cut 9,.call 0,.cut 9,.call 0,.cut 9,.call 0,.cut 9]
+pb0 least fuel 8 steps 8 same as X-navigator: True
+   [.call 0,.cut 16,.call 0,.cut 16,.call 0,.cut 16,.call 0,.cut 16]
+move least fuel 27 steps 27 same as X-navigator: True
+   [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32]
+twin least fuel 29 steps 29 same as X-navigator: True
+   [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33]
+mv_m_s least fuel 47 steps 47 same as X-navigator: True
+   [.call 1,.cut 29,.call 0,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62]
+mv_m_m least fuel 66 steps 66 same as X-navigator: True
+   [.call 1,.cut 29,.call 0,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85]
+case P1 M
+P2 13 limit [([0,1,2,4,9,10],3),([4,9,10,11],1),([4,9,10,11,12],2),([10,11,12,13],1),([0,1,2,11,13,14],3)]
+P3 14 [([0,1,2,4,9,10],3),([4,9,10,11],1),([4,9,10,11,12],2),([10,11,12,13],1),([4,9,10,13,14],2),([10,13,14,15],1)]
+P4 limit [([0,1,2,4,9,10],3)]
+P5 13 [([0,1,2,3,9,10],3),([3,9,10,11],1),([3,9,10,11,12],2),([10,11,12,13],1),([0,1,2,11,13,14],3)]
+P6 limit [([0,1,2,3,9,10],3)]
+Z 14 [([0,1,2,9,10],2),([0,1,2,9,10,11],3),([9,10,11,12],1),([9,10,11,12,13],2),([11,12,13,14],1),([0,1,2,12,14,15],3)] case Z[:9] successor
+stem [([0,1,2],1),([0,1,2,3],1),([0,1,2,3,4],2)] factorRows [([0,1,2,3,4,5],3),([3,4,5,6],1),([3,4,5,6,7],2),([5,6,7,8],1),([0,1,2,6,8,9],3)]
+root [([0,1,2],1),([0,1,2,3],1),([0,1,2,3,4],2),([0,1,2,3,4,5],3),([3,4,5,6],1),([3,4,5,6,7],2),([5,6,7,8],1),([0,1,2,6,8,9],3),([3,4,9,10],1),([0,1,2,9,10,11],3),([3,4,9,11,12],2),([0,1,2,9,12,13],3),([3,4,9,11,13,14],3),([0,1,2,9,14,15],3),([3,4,9,13,15,16],3),([0,1,2,9,16,17],3)]

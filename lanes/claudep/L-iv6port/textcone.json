@@ -1,0 +1,933 @@
+{
+ "LogicUnity.CrossRepo.CapClosure": [
+  "finite_epsilon_assignment_of_simultaneous_caps",
+  "iv6_all_levels_eq_unbounded",
+  "iv6_level_limit_closed",
+  "level_succ_closed_at_of_simultaneous_caps"
+ ],
+ "LogicUnity.CrossRepo.CapCeiling": [
+  "O",
+  "lower_one",
+  "minimal_prefix",
+  "positive_minimal",
+  "simultaneous_below"
+ ],
+ "LogicUnity.CrossRepo.CrossingPlacement": [
+  "O",
+  "lower_interval_of_marker_closed",
+  "moved_reach_nested",
+  "selected_exact_of_minimal",
+  "simultaneous_exact_of_minimal"
+ ],
+ "LogicUnity.CrossRepo.UniqueCrossing": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA5.Levels": [
+  "fixed_down",
+  "level",
+  "level_epsilon",
+  "level_limit",
+  "level_properties",
+  "level_succ",
+  "level_zero",
+  "range_level_limit"
+ ],
+ "LogicUnity.CrossRepo.HigherBracketClosure": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.IV6AdmissibleCapSupply": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.IV6OrderedLocalCapSupply": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.IV6LocalSelectedBrackets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.IV6SelectedEpsilonBrackets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.IV6EpsTermCapComparisons": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.IV6FiniteCapBrackets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.IV6LongCapsCofinality": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaHeldScalarBoundary": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA6.FiniteArityAbsorption": [
+  "rangeHierarchy"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaHeldScalarWhole": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalAllFiniteNested": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.RelativeAnchoredUpperCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.AnchoredDoubleOmegaBoundary": [
+  "O",
+  "anchoredDoubleOmegaRange"
+ ],
+ "LogicUnity.CrossRepo.PowerContextCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.AnchoredUpperBandCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalQuarticBoundary": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSuccessorPolynomialTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSuccessorPolynomialCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.CubedCoefficientOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultiplePolynomialFiniteCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleHigherOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OrdinalCoefficientChart": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaPowerOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.ProtectedCoefficientReflection": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.ProtectedPowerTail": [
+  "O",
+  "ProtectedPowerTail",
+  "ProtectedPowerTail.source"
+ ],
+ "LogicUnity.CrossRepo.OmegaPowerSentinel": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.NestedCoefficientTerms": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalOmegaPowerBoundary": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.NestedPowerCaps": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalAllTwoPartner": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.CubeOrdinalCoefficients": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.CubeSquareCopies": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalCubeOffsets": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA2.Grow": [
+  "withKids"
+ ],
+ "LogicUnity.Lanes.AstraA2.Layout": [
+  "Layout"
+ ],
+ "LogicUnity.CrossRepo.NestedWeightedOffsets": [
+  "O",
+  "nested_source_trace",
+  "source_tail_lt_nestedPower"
+ ],
+ "LogicUnity.CrossRepo.NestedPowerCopy": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalCubeBoundary": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA2.Witness": [
+  "childBlock",
+  "first_pair_moves"
+ ],
+ "LogicUnity.Lanes.AstraA.Named": [
+  "fourth",
+  "moved",
+  "pair",
+  "pairs",
+  "prefix4"
+ ],
+ "LogicUnity.TrackA.RawBLP": [
+  "Case",
+  "E",
+  "Eiter",
+  "Estep",
+  "HasRankRaw",
+  "M",
+  "Pat",
+  "Row",
+  "ap",
+  "apEntry",
+  "base",
+  "case",
+  "case_node",
+  "chainXs",
+  "comp",
+  "copied",
+  "copiedWith",
+  "copied_concat",
+  "copied_node_ne_none",
+  "enc",
+  "enc_le",
+  "fromEnd",
+  "fullcomp",
+  "kind",
+  "kind_concat",
+  "length_enc",
+  "nodeRow",
+  "optMap",
+  "optMap_eq_map",
+  "sh",
+  "size",
+  "suitable"
+ ],
+ "LogicUnity.CrossRepo.CofinalEndpoint": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalSquareCoefficient": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.FiniteDoubleOmegaAnchorCounts": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.ProtectedPurePowerTrace": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalAllOnePartner": [
+  "O"
+ ],
+ "LogicUnity.TrackA.ForestRank": [
+  "E",
+  "F",
+  "o",
+  "rep"
+ ],
+ "LogicUnity.CrossRepo.OriginalGammaOrdinalOffsets": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA2.Repeat": [
+  "crowned"
+ ],
+ "LogicUnity.Lanes.AstraA2.Descent": [
+  "Below",
+  "Below.comp",
+  "Local",
+  "_inst_1",
+  "moves"
+ ],
+ "LogicUnity.TrackA.RawRank3": [
+  "M_of_triv",
+  "Triv",
+  "chainXs_stop",
+  "comp_nil",
+  "fullcomp_triv",
+  "getD_len",
+  "triv_T",
+  "triv_root"
+ ],
+ "LogicUnity.CrossRepo.OriginalGammaFiniteOffsets": [
+  "O"
+ ],
+ "LogicUnity.TrackA.RawTransfer": [
+  "Shift",
+  "ap_of_entries",
+  "app3",
+  "copied_block",
+  "dbl",
+  "mapRow",
+  "mapRow_nodeRow",
+  "shift_sh",
+  "sub"
+ ],
+ "LogicUnity.CrossRepo.OriginalGammaOffset": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalGammaGadget": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA6.CanonicalNestedAttainment": [
+  "O"
+ ],
+ "LogicUnity.TrackA.UnitForest": [
+  "E",
+  "M",
+  "U",
+  "rep",
+  "repUnit",
+  "steps",
+  "t"
+ ],
+ "LogicUnity.TrackA.IterJ": [
+  "J"
+ ],
+ "LogicUnity.Lanes.OpusA.ReachEps": [
+  "B"
+ ],
+ "LogicUnity.TrackA.TransferValues": [
+  "D",
+  "Hier_absorb",
+  "Hier_one",
+  "S",
+  "trs"
+ ],
+ "LogicUnity.Lanes.AstraA6.CanonicalNestedEdges": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA6.SignedNestedGadget": [
+  "O"
+ ],
+ "LogicUnity.TrackA.RankOp": [
+  "Hier_add",
+  "U3"
+ ],
+ "LogicUnity.Lanes.AstraA6.NestedGadgetReflection": [
+  "O",
+  "nestedPower"
+ ],
+ "LogicUnity.TrackA.RankTwo": [
+  "Hier_idx_mono",
+  "Hier_iter_lt",
+  "Hier_le_add_one",
+  "Hier_strict",
+  "lt_Hier",
+  "one_add_le_add_one"
+ ],
+ "LogicUnity.CrossRepo.PowerContextSource": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.PowerTailSyntax": [
+  "O",
+  "PowerContext",
+  "PowerContext.floor",
+  "PowerTail",
+  "PowerTail.floor"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleCopy": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSentinels": [
+  "O"
+ ],
+ "LogicUnity.TrackA.TransferLimit": [
+  "Items"
+ ],
+ "LogicUnity.CrossRepo.OriginalOmegaTimesTwo": [
+  "O",
+  "omegaTimesTwoRange"
+ ],
+ "LogicUnity.CrossRepo.OriginalOmegaSuccessorSequence": [
+  "O",
+  "finiteOmegaPowerRange",
+  "pureDiag",
+  "pureStages"
+ ],
+ "LogicUnity.TrackA.LevelTwo": [
+  "H",
+  "Placed",
+  "PlacedL",
+  "U2",
+  "pairStepA"
+ ],
+ "LogicUnity.CrossRepo.OriginalFiniteOmegaCarries": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.HigherOmegaCarryHierarchy": [
+  "O",
+  "finiteOmegaCarry",
+  "higherCarryDiag",
+  "liftOmegaCarry"
+ ],
+ "LogicUnity.CrossRepo.OriginalSecondOmegaSuccessor": [
+  "O"
+ ],
+ "LogicUnity.TrackA.PairLimit": [
+  "Hier",
+  "Hier_add_one",
+  "Hier_closed",
+  "Hier_limit",
+  "Hier_zero",
+  "gseq"
+ ],
+ "LogicUnity.CrossRepo.CompoundOmegaCoefficientRange": [
+  "O"
+ ],
+ "LogicUnity.TrackA.Phi20Limit": [
+  "Lam",
+  "P"
+ ],
+ "LogicUnity.CrossRepo.CompoundOmegaTailChart": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.HigherOmegaTailBoundary": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA2.Blocks": [
+  "doubleBlock",
+  "headBlock",
+  "startBlock"
+ ],
+ "LogicUnity.CrossRepo.HigherOmegaCoefficientChart": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA.CopyChild": [
+  "before",
+  "heads"
+ ],
+ "LogicUnity.CrossRepo.HigherOmegaSourcePhase": [
+  "O",
+  "omegaSuccessorPowerRange"
+ ],
+ "LogicUnity.Lanes.AstraA.Outer": [
+  "request"
+ ],
+ "LogicUnity.CrossRepo.HigherOmegaPolynomialOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.ProtectedHigherOmegaTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.HigherOmegaCoefficientTrace": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.HigherOmegaPowerSentinels": [
+  "O"
+ ],
+ "LogicUnity.TrackA.OmegaPattern": [
+  "markers"
+ ],
+ "LogicUnity.CrossRepo.OriginalOmegaCoefficientHierarchy": [
+  "O",
+  "omegaCarryRange",
+  "omegaCarryStep",
+  "omegaCoefficientDiagonal",
+  "omegaCoefficientRange"
+ ],
+ "LogicUnity.TrackA.RawMarkerM": [
+  "Kids5",
+  "Top5",
+  "Wf5",
+  "WfF5"
+ ],
+ "LogicUnity.CrossRepo.OmegaCoefficientChart": [
+  "O"
+ ],
+ "LogicUnity.TrackA.RawMarker": [
+  "enc5",
+  "enc5_le",
+  "enc5_map",
+  "length_enc5",
+  "pat5",
+  "size5"
+ ],
+ "LogicUnity.CrossRepo.OmegaCoefficientOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaCoefficientTrace": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalDoubleOmegaBoundary": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.GenericEpsilonCoefficientChart": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalOmegaPowerPhase": [
+  "O",
+  "omegaPowerRange"
+ ],
+ "LogicUnity.CrossRepo.UpperBandPolynomial": [
+  "O",
+  "floor"
+ ],
+ "LogicUnity.CrossRepo.OmegaPolynomialTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaPolynomialFiniteCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaCoefficientPolynomial": [
+  "O",
+  "OmegaPolynomial",
+  "floor"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleFiniteCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSourcePhase": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSuccessorFiniteCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSuccessorSourcePhase": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalOmegaTimesTwoSuccessor": [
+  "O",
+  "omegaTimesTwoCarry",
+  "omegaTimesTwoCoeffRange",
+  "omegaTimesTwoSuccDiag",
+  "omegaTimesTwoSuccRange"
+ ],
+ "LogicUnity.TrackA.MarkerOp": [
+  "MH",
+  "MH_add_one",
+  "MH_idx_mono",
+  "MH_limit",
+  "MH_lt_succ",
+  "MH_zero",
+  "lt_MH"
+ ],
+ "LogicUnity.TrackA.MarkerHier": [
+  "DD",
+  "DD_add_one",
+  "DD_idx_mono",
+  "DD_le_iter",
+  "DD_le_succ",
+  "DD_limit",
+  "DD_main",
+  "DD_zero",
+  "Delta",
+  "FPc",
+  "closed_form",
+  "fpc_mono",
+  "fpc_succ",
+  "g_veblen",
+  "lfp_of_bounds",
+  "lt_DD",
+  "lt_g",
+  "step_of_g"
+ ],
+ "LogicUnity.CrossRepo.OriginalMultipleLowerLimit": [
+  "O",
+  "lowerOmegaLimitRange"
+ ],
+ "LogicUnity.CrossRepo.OriginalMultipleLowerSequence": [
+  "O",
+  "lowerOmegaPowerRange"
+ ],
+ "LogicUnity.CrossRepo.OriginalMultipleRelativeCarries": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultiplePolynomialTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.RelativeHigherCoefficient": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalScaledMultipleBands": [
+  "O"
+ ],
+ "LogicUnity.TrackA.RankFive": [
+  "U5",
+  "op5",
+  "t5",
+  "val5"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleScaledFinite": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleScaledOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleLeadingCoefficient": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSuccessorOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaMultipleSuccessorSentinels": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA.Sibling": [
+  "beforeMarker",
+  "siblingOrdinal"
+ ],
+ "LogicUnity.Lanes.AstraA.Pending": [
+  "Calibrates",
+  "O",
+  "action",
+  "calibrates",
+  "diagonal",
+  "markers",
+  "push",
+  "push_calibrates",
+  "push_value",
+  "scale"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaHeldScalarReflection": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaNextExponentCarry": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA.Relative": [
+  "O",
+  "Points",
+  "closed_form",
+  "fpc_mono",
+  "fpc_succ",
+  "g_veblen",
+  "le_iter",
+  "lfp_of_bounds",
+  "lt_g",
+  "relative_main",
+  "step_of_g"
+ ],
+ "LogicUnity.CrossRepo.OmegaSuccessorOwnPolynomialTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.AnchoredUpperBandCarryAbove": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OmegaSuccessorOwnPolynomialCarry": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA.Tail": [
+  "TailTerm",
+  "TailTerm.rows",
+  "TailTerm.value",
+  "atSite",
+  "extendMarker",
+  "markerIndex",
+  "tailPat",
+  "tailValue"
+ ],
+ "LogicUnity.CrossRepo.OmegaSuccessorOwnMultipleTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorScalarBoundary": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaScalarAnchorCarry": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaScalarSourceChart": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA.U5Bound": [
+  "Below",
+  "Bounded"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaScalarPreAnchorTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorScalarReflect": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorScalarSyntax": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA3.Range": [
+  "SmallOp",
+  "SmallOp.apply"
+ ],
+ "LogicUnity.CrossRepo.OmegaManyDoubleOmegaAnchors": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA3.Domination": [
+  "B_over",
+  "G",
+  "G_K",
+  "G_exp",
+  "G_level",
+  "G_mono",
+  "K",
+  "Over",
+  "Rel",
+  "Rel.floor",
+  "Small",
+  "Small.add",
+  "Small.apply_G",
+  "Small.base",
+  "Small.down",
+  "Small.max",
+  "base_rel",
+  "rel_hier",
+  "rel_it",
+  "second_le"
+ ],
+ "LogicUnity.CrossRepo.ThirdDoubleOmegaAnchor": [
+  "O",
+  "base"
+ ],
+ "LogicUnity.CrossRepo.TwoAnchorSecondBandWhole": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.TwoAnchorDoubleOmegaCoefficientTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalScaledMultipleLower": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.TwoAnchorDoubleOmegaTail": [
+  "O",
+  "base"
+ ],
+ "LogicUnity.Lanes.AstraA2.Endpoint": [
+  "owners",
+  "rootLayout"
+ ],
+ "LogicUnity.CrossRepo.TwoAnchorOmegaCoefficientRange": [
+  "O",
+  "base"
+ ],
+ "LogicUnity.Lanes.AstraA2.Owners": [
+  "bound_owner",
+  "len_owner",
+  "ownerBlock",
+  "ownerHead",
+  "owner_map",
+  "withOwner"
+ ],
+ "LogicUnity.Lanes.AstraA2.Flat": [
+  "a",
+  "c",
+  "firstK",
+  "middle",
+  "pre",
+  "rows",
+  "runK",
+  "source",
+  "stem",
+  "x",
+  "y"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorOmegaTail": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorFiniteCarry": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA2.Several": [
+  "Several",
+  "Several.extra",
+  "Several.rows",
+  "Several.value",
+  "ceiling"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorTailCopy": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA3.Value": [
+  "Agree",
+  "Data",
+  "Data.act",
+  "Move.agree",
+  "Plain",
+  "copy_action",
+  "eval",
+  "expansive",
+  "nil_action",
+  "plain_under"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorOmegaSquaredMinimum": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorOmegaSquared": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA3.Iteration": [
+  "Transformer",
+  "iter_limit",
+  "iter_one",
+  "iter_succ",
+  "iter_zero"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorOmegaBlocks": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA3.Syntax": [
+  "Body",
+  "Forest",
+  "Items",
+  "Move",
+  "Roots",
+  "Term",
+  "Zone",
+  "Zone.under"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorOmegaSourceThreshold": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorOmegaSourceOffset": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA2.Operators": [
+  "B",
+  "Exp",
+  "Op",
+  "Raises",
+  "it",
+  "it_exp",
+  "it_lim",
+  "it_strict",
+  "it_succ",
+  "it_zero",
+  "raises_B",
+  "strict_B"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorSourceCoefficients": [
+  "O",
+  "twoAnchorSourcesRange"
+ ],
+ "LogicUnity.CrossRepo.DoubleOmegaAnchorCopiesOffsets": [
+  "O"
+ ],
+ "LogicUnity.CrossRepo.OriginalDoubleOmegaCoefficientLimit": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA3.Placement": [
+  "Bounded",
+  "Cursor",
+  "Owner",
+  "Placed",
+  "addr",
+  "addr_ge",
+  "bounded_enter",
+  "cursor",
+  "enter",
+  "enter_front",
+  "enter_start",
+  "extra",
+  "front",
+  "idx",
+  "length_extra",
+  "mark",
+  "node",
+  "start",
+  "start",
+  "start_ge",
+  "unit"
+ ],
+ "LogicUnity.CrossRepo.AnchoredDoubleOmegaCoefficientPhase": [
+  "O",
+  "anchoredDoubleOmegaStep",
+  "ownDoubleOmegaLimitRange"
+ ],
+ "LogicUnity.Lanes.AstraA3.Encoding": [
+  "Regs",
+  "Regs.All",
+  "Regs.map",
+  "Tag",
+  "Tag.down",
+  "Tag.down_all",
+  "Tag.map_down",
+  "Tag.map_row",
+  "Tag.row",
+  "Tag.row_all",
+  "Term.rows",
+  "Term.word",
+  "Word",
+  "empty",
+  "emptyRegs",
+  "headed",
+  "join"
+ ],
+ "LogicUnity.Lanes.AstraA3.Capture": [
+  "Request",
+  "cut",
+  "row"
+ ],
+ "LogicUnity.Lanes.AstraA3.Foreign": [
+  "C",
+  "Entry",
+  "K"
+ ],
+ "LogicUnity.Lanes.AstraA2.NamedBound": [
+  "paired"
+ ],
+ "LogicUnity.Lanes.AstraA2.PairMoves": [
+  "RootSuitable",
+  "first",
+  "first_copy",
+  "fold_triv",
+  "odd_comp",
+  "prefix_root"
+ ],
+ "LogicUnity.Lanes.AstraA.Relocation": [
+  "Entry",
+  "Nodes",
+  "anchor",
+  "case_of_move",
+  "child",
+  "copiedPrefix",
+  "copy_last",
+  "enc_tail",
+  "first",
+  "fold_triv",
+  "longLast",
+  "nodes_enc",
+  "oddLast",
+  "odd_comp",
+  "owner",
+  "relocation",
+  "restore",
+  "root",
+  "root_or_unsuitable",
+  "second",
+  "shift",
+  "shift_entry",
+  "shift_suitable",
+  "start",
+  "suitable_node",
+  "third",
+  "triv_after",
+  "unitRow"
+ ],
+ "LogicUnity.Lanes.OpusA6.FirstLimit": [
+  "L",
+  "L1",
+  "head",
+  "rel",
+  "relRow"
+ ],
+ "LogicUnity.Lanes.AstraA6.FiniteArityComparison": [
+  "EpsilonBase"
+ ],
+ "LogicUnity.Lanes.OpusA4.General": [
+  "Lv",
+  "Sd",
+  "Sx"
+ ],
+ "LogicUnity.CrossRepo.AnchoredDoubleOmegaAbove": [
+  "O"
+ ],
+ "LogicUnity.Lanes.AstraA3.Embedding": [
+  "Admits",
+  "Admits.rows",
+  "Admits.size",
+  "from5",
+  "oldU",
+  "oldV"
+ ],
+ "LogicUnity.Lanes.AstraA2.ScopedRange": [
+  "OwnerForest",
+  "OwnerForest.extra",
+  "OwnerForest.rows"
+ ],
+ "LogicUnity.Lanes.OpusA4.ThirdRank": [
+  "h"
+ ]
+}

@@ -1,0 +1,259 @@
+labels BO4,ALL7; Unity HEAD f0a82c2e4390522653dfe2f8d5df7c271883324e
+working tree under lean/LogicUnity: ?? lean/LogicUnity/Lanes/AstraA7/OrbitAllows.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitAttach.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitChild.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitCopy.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitGap.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitModel.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitReplay.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitSites.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitStem.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitStock.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitView.lean | ?? lean/LogicUnity/Lanes/AstraA7/OrbitWorld.lean | ?? lean/LogicUnity/Lanes/AstraA8/WideCompletion.lean | ?? lean/LogicUnity/Lanes/AstraA8/WideCopy.lean | ?? lean/LogicUnity/Lanes/AstraA9/Bridges.lean | ?? lean/LogicUnity/Lanes/AstraA9/CopyRead.lean | ?? lean/LogicUnity/Lanes/AstraA9/CopyStep.lean | ?? lean/LogicUnity/Lanes/AstraA9/DeadCap.lean | ?? lean/LogicUnity/Lanes/AstraA9/Interrupted.lean | ?? lean/LogicUnity/Lanes/AstraA9/NodeTest.lean | ?? lean/LogicUnity/Lanes/AstraA9/Receive.lean | ?? lean/LogicUnity/Lanes/AstraA9/Repeated.lean | ?? lean/LogicUnity/Lanes/AstraA9/Replica.lean | ?? lean/LogicUnity/Lanes/AstraA9/StackAction.lean | ?? lean/LogicUnity/Lanes/AstraA9/StackMobile.lean | ?? lean/LogicUnity/Lanes/AstraA9/StackRead.lean | ?? lean/LogicUnity/Lanes/AstraA9/StackTail.lean
+ported modules 113; kept declarations 935 (of which 5 outside the constant traversal); declaration lines 10983
+frozen: 44 modules, 367 kept declarations, 5342 declaration lines
+extended: 6 modules, 71 kept declarations, 527 declaration lines
+new: 63 modules, 497 kept declarations, 5114 declaration lines
+cone modules without a kept source declaration: LogicUnity.Lanes.AstraA.CopyChild, LogicUnity.Lanes.AstraA2.Grow, LogicUnity.Lanes.AstraA6.FirstLimitCopy
+modules outside the cone list reached by source references: LogicUnity.Lanes.AstraA7.ActivationOrder, LogicUnity.Lanes.AstraA7.TreeOrder
+RENAMED LogicUnity.Lanes.AstraA7.Packets -> AstraA7Packets.lean
+RENAMED LogicUnity.Lanes.AstraA8.Packets -> AstraA8Packets.lean
+X LogicUnity.CrossRepo.RawPairWords :: step_nil lines 80-80: named in the source of good_step
+X LogicUnity.CrossRepo.RawPointerAccessible :: step_nil lines 24-24: named in the source of good_step
+X LogicUnity.Lanes.AstraA7.ActivationOrder :: Plan lines 16-25: named in the source of the variable line 15 in ActivationCut
+X LogicUnity.Lanes.AstraA7.TreeOrder :: Tree lines 14-17: named in the source of Plan in ActivationOrder
+X LogicUnity.Lanes.AstraA8.Attach :: Stamp lines 400-401: named in the source of the variable line 429
+M LogicUnity.CrossRepo.CheckedRawCallOrder [frozen] kept=5/15 decl_lines=50 file_lines=169
+    imports: RawCallOrder
+M LogicUnity.CrossRepo.OmegaLinedSeeds [new] kept=2/5 decl_lines=9 file_lines=32
+    imports: NamedBound, BlockAmplification, Mathlib.Algebra.Order.Ring.Nat, Mathlib.Data.Fin.Tuple.Basic, Mathlib.Data.List.Range, Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
+    open line 10: removed LogicUnity.TrackA.OmegaLinedRows
+M LogicUnity.CrossRepo.RawAffineTransient [new] kept=3/25 decl_lines=11 file_lines=562
+    imports: RawTransientClosure
+M LogicUnity.CrossRepo.RawAncestrySignatures [frozen] kept=2/19 decl_lines=36 file_lines=287
+    imports: RawSpineCompletion
+M LogicUnity.CrossRepo.RawBLPWellFormed [frozen] kept=13/13 decl_lines=104 file_lines=130
+    imports: RawOrderedCopy
+M LogicUnity.CrossRepo.RawBoundaryCompletion [frozen] kept=4/4 decl_lines=93 file_lines=111
+    imports: RawBoundaryCore
+M LogicUnity.CrossRepo.RawBoundaryCopy [frozen] kept=4/4 decl_lines=163 file_lines=181
+    imports: RawBoundaryCore
+M LogicUnity.CrossRepo.RawBoundaryCore [frozen] kept=15/15 decl_lines=131 file_lines=159
+    imports: RawAncestrySignatures
+M LogicUnity.CrossRepo.RawCallOrder [frozen] kept=3/31 decl_lines=45 file_lines=312
+    imports: BlockAmplification
+M LogicUnity.CrossRepo.RawCaseFaithful [new] kept=9/9 decl_lines=83 file_lines=111
+    imports: RawBLPWellFormed
+    cone constants not under a kept declaration: _private.LogicUnity.CrossRepo.RawCaseFaithful.0.LogicUnity.TrackA.Raw.copied.match_1.splitter
+M LogicUnity.CrossRepo.RawCompleteObstruction [frozen] kept=4/4 decl_lines=29 file_lines=50
+    imports: RawCompleteReduction, RawEarlierCut
+M LogicUnity.CrossRepo.RawCompleteReduction [frozen] kept=5/5 decl_lines=126 file_lines=149
+    imports: RawReplicaSweep
+M LogicUnity.CrossRepo.RawCompletionLocality [frozen] kept=8/8 decl_lines=87 file_lines=109
+    imports: RawBoundaryCore
+M LogicUnity.CrossRepo.RawCompletionNormal [frozen] kept=6/6 decl_lines=168 file_lines=186
+    imports: RawCompletionLocality
+M LogicUnity.CrossRepo.RawCompletionPrefix [frozen] kept=3/3 decl_lines=44 file_lines=62
+    imports: RawCompletionTransport, RawStablePrefixAccess
+M LogicUnity.CrossRepo.RawCompletionTransport [frozen] kept=3/4 decl_lines=37 file_lines=62
+    imports: RawCompletionLocality
+M LogicUnity.CrossRepo.RawEarlierCut [frozen] kept=14/14 decl_lines=181 file_lines=213
+    imports: RawReplicaSweep
+M LogicUnity.CrossRepo.RawExpansionCompletion [frozen] kept=4/4 decl_lines=103 file_lines=123
+    imports: RawCompletionPrefix
+M LogicUnity.CrossRepo.RawInfiniteDichotomy [frozen] kept=1/17 decl_lines=1 file_lines=159
+    imports: RawPersistentPrefix
+M LogicUnity.CrossRepo.RawLimitCofinal [frozen] kept=1/4 decl_lines=5 file_lines=78
+    imports: RawTransientClosure
+M LogicUnity.CrossRepo.RawLinearExpansion [frozen] kept=1/8 decl_lines=61 file_lines=180
+    imports: RawNoCycles
+M LogicUnity.CrossRepo.RawLiteralReach [extended] kept=6/8 (earlier port: 4) decl_lines=31 file_lines=64
+    imports: OmegaLinedSeeds, RawMacroLeaves, WideCompletionRibbon, OwnerWindowRank
+    open line 11: removed RawNumericLeaves WideNormalizationTrace
+M LogicUnity.CrossRepo.RawMacroLeaves [frozen] kept=1/5 decl_lines=1 file_lines=60
+    imports: CheckedRawCallOrder
+M LogicUnity.CrossRepo.RawNoCycles [frozen] kept=3/11 decl_lines=68 file_lines=149
+    imports: RawProtectedBoundary
+M LogicUnity.CrossRepo.RawNodeProjection [frozen] kept=29/30 decl_lines=349 file_lines=408
+    imports: RawCompleteObstruction
+    cone constants not under a kept declaration: LogicUnity.CrossRepo.RawBLPWellFormed.predecessor.eq_1
+M LogicUnity.CrossRepo.RawNormalizationReduction [frozen] kept=9/9 decl_lines=123 file_lines=147
+    imports: RawCompletionPrefix
+M LogicUnity.CrossRepo.RawOrderedCopy [frozen] kept=6/6 decl_lines=143 file_lines=161
+    imports: RawLiteralReach
+M LogicUnity.CrossRepo.RawPairEncoding [new] kept=24/54 decl_lines=213 file_lines=540
+    imports: RawAffineTransient, RawPairWords
+M LogicUnity.CrossRepo.RawPairWords [new] kept=48/49 decl_lines=561 file_lines=639
+    imports: RawPointerAccessible
+M LogicUnity.CrossRepo.RawPersistentPrefix [frozen] kept=18/19 decl_lines=220 file_lines=291
+    imports: RawValidCallOrder
+    cone constants not under a kept declaration: _private.LogicUnity.CrossRepo.RawPersistentPrefix.0.LogicUnity.TrackA.Raw.copied.match_1.splitter
+M LogicUnity.CrossRepo.RawPointerAccessible [frozen] kept=23/25 decl_lines=248 file_lines=302
+    imports: RawPointerWords
+M LogicUnity.CrossRepo.RawPointerWords [frozen] kept=25/25 decl_lines=276 file_lines=316
+    imports: RawNodeProjection
+M LogicUnity.CrossRepo.RawProtectedBoundary [frozen] kept=7/8 decl_lines=146 file_lines=176
+    imports: RawBoundaryCompletion, RawBoundaryCopy
+M LogicUnity.CrossRepo.RawRelativeClosure [frozen] kept=11/11 decl_lines=266 file_lines=306
+    imports: RawLimitCofinal
+M LogicUnity.CrossRepo.RawReplicaCompletion [frozen] kept=9/9 decl_lines=151 file_lines=175
+    imports: RawExpansionCompletion, RawNormalizationReduction
+    cone constants not under a kept declaration: LogicUnity.CrossRepo.RawBLPWellFormed.gapHi.eq_1, LogicUnity.CrossRepo.RawBLPWellFormed.gapLo.eq_1, LogicUnity.CrossRepo.RawBLPWellFormed.inserted.eq_1
+M LogicUnity.CrossRepo.RawReplicaSweep [frozen] kept=6/7 decl_lines=169 file_lines=194
+    imports: RawReplicaCompletion
+M LogicUnity.CrossRepo.RawSpineCompletion [frozen] kept=6/10 decl_lines=67 file_lines=165
+    imports: RawInfiniteDichotomy, RawStableCopy
+M LogicUnity.CrossRepo.RawStableCopy [frozen] kept=8/8 decl_lines=131 file_lines=153
+    imports: RawValidCompletion
+M LogicUnity.CrossRepo.RawStableFrontier [frozen] kept=5/12 decl_lines=62 file_lines=149
+    imports: RawLinearExpansion, RawStableSweep
+M LogicUnity.CrossRepo.RawStablePrefixAccess [frozen] kept=6/6 decl_lines=120 file_lines=143
+    imports: RawStableFrontier
+M LogicUnity.CrossRepo.RawStableSweep [frozen] kept=9/9 decl_lines=143 file_lines=168
+    imports: RawCompletionNormal
+M LogicUnity.CrossRepo.RawTransientClosure [frozen] kept=23/23 decl_lines=371 file_lines=415
+    imports: RawPointerAccessible
+M LogicUnity.CrossRepo.RawValidCallOrder [extended] kept=10/13 (earlier port: 7) decl_lines=95 file_lines=144
+    imports: RawValidCompletion
+    open line 12: removed RawNumericLeaves
+M LogicUnity.CrossRepo.RawValidCompletion [frozen] kept=9/9 decl_lines=160 file_lines=181
+    imports: RawValidCompletionRows
+M LogicUnity.CrossRepo.RawValidCompletionChain [frozen] kept=8/9 decl_lines=88 file_lines=125
+    imports: RawValidExpansion
+M LogicUnity.CrossRepo.RawValidCompletionRows [frozen] kept=16/16 decl_lines=202 file_lines=227
+    imports: RawValidCompletionChain
+M LogicUnity.CrossRepo.RawValidCopy [frozen] kept=13/13 decl_lines=117 file_lines=138
+    imports: RawBLPWellFormed
+M LogicUnity.CrossRepo.RawValidExpansion [frozen] kept=10/10 decl_lines=152 file_lines=172
+    imports: RawValidCopy
+M LogicUnity.CrossRepo.WideCompletionRibbon [frozen] kept=1/23 decl_lines=9 file_lines=281
+    imports: BlockAmplification
+M LogicUnity.Lanes.AstraA.Named [new] kept=15/19 decl_lines=68 file_lines=105
+    imports: RawBLP
+M LogicUnity.Lanes.AstraA.Relocation [new] kept=11/28 decl_lines=11 file_lines=307
+    imports: RawRank3
+    cone constants not under a kept declaration: LogicUnity.TrackA.Raw.fullcomp.eq_1
+M LogicUnity.Lanes.AstraA2.Descent [new] kept=7/10 decl_lines=37 file_lines=76
+    imports: Prefix
+M LogicUnity.Lanes.AstraA2.Layout [frozen] kept=8/10 decl_lines=61 file_lines=99
+    imports: Prefix
+M LogicUnity.Lanes.AstraA2.NamedBound [new] kept=3/7 decl_lines=11 file_lines=88
+    imports: Layout, PairMoves
+M LogicUnity.Lanes.AstraA2.PairMoves [new] kept=16/16 decl_lines=218 file_lines=246
+    imports: Named, Relocation, Descent
+M LogicUnity.Lanes.AstraA2.Prefix [extended] kept=9/9 (earlier port: 1) decl_lines=103 file_lines=121
+    imports: RawRank3, Mathlib.Data.List.Infix
+    cone constants not under a kept declaration: _private.LogicUnity.Lanes.AstraA2.Prefix.0.LogicUnity.TrackA.Raw.copied.match_1.splitter
+M LogicUnity.Lanes.AstraA6.BlockAmplification [frozen] kept=2/13 decl_lines=35 file_lines=248
+    imports: Layout
+M LogicUnity.Lanes.AstraA6.OwnerWindowRank [new] kept=2/16 decl_lines=18 file_lines=202
+    imports: NamedBound, BlockAmplification, Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
+    open line 9: removed LogicUnity.Lanes.OpusA6
+M LogicUnity.Lanes.AstraA7.ActivationCut [new] kept=1/30 decl_lines=1 file_lines=325
+    imports: ActivationOrder
+M LogicUnity.Lanes.AstraA7.BO [new] kept=2/9 decl_lines=65 file_lines=155
+    imports: Transfer
+M LogicUnity.Lanes.AstraA7.Band [new] kept=11/22 decl_lines=178 file_lines=350
+    imports: RawPairEncoding
+M LogicUnity.Lanes.AstraA7.Erase [new] kept=22/23 decl_lines=203 file_lines=240
+    imports: Floor
+    cone constants not under a kept declaration: LogicUnity.TrackA.Raw.Estep.eq_1
+M LogicUnity.Lanes.AstraA7.Floor [new] kept=5/8 decl_lines=68 file_lines=119
+    imports: Stages
+M LogicUnity.Lanes.AstraA7.Frames [new] kept=2/28 decl_lines=5 file_lines=274
+    imports: Shadow, FiveFrontier
+M LogicUnity.Lanes.AstraA7.Guard [new] kept=25/25 decl_lines=425 file_lines=463
+    imports: Erase
+M LogicUnity.Lanes.AstraA7.Levels [new] kept=1/10 decl_lines=2 file_lines=158
+    imports: SavedCopy
+M LogicUnity.Lanes.AstraA7.Moving [new] kept=30/35 decl_lines=497 file_lines=608
+    imports: RawPairEncoding
+M LogicUnity.Lanes.AstraA7.OpenFrame [new] kept=2/15 decl_lines=4 file_lines=155
+    imports: Frames
+M LogicUnity.Lanes.AstraA7.Packets [new] kept=9/12 decl_lines=110 file_lines=155
+    imports: Band
+M LogicUnity.Lanes.AstraA7.ParamBO [new] kept=1/2 decl_lines=11 file_lines=29
+    imports: ParamBase
+M LogicUnity.Lanes.AstraA7.ParamBase [new] kept=8/8 decl_lines=62 file_lines=89
+    imports: ParamPairs
+M LogicUnity.Lanes.AstraA7.ParamChild [new] kept=5/5 decl_lines=39 file_lines=61
+    imports: ParamGap
+M LogicUnity.Lanes.AstraA7.ParamCopy [new] kept=3/3 decl_lines=136 file_lines=158
+    imports: ParamLevel
+M LogicUnity.Lanes.AstraA7.ParamGap [new] kept=3/3 decl_lines=39 file_lines=59
+    imports: ParamRead
+M LogicUnity.Lanes.AstraA7.ParamInternal [new] kept=3/3 decl_lines=84 file_lines=104
+    imports: ParamRoot
+M LogicUnity.Lanes.AstraA7.ParamLayer [new] kept=10/10 decl_lines=85 file_lines=119
+    imports: ParamStem
+M LogicUnity.Lanes.AstraA7.ParamLevel [new] kept=9/9 decl_lines=57 file_lines=83
+    imports: ParamWorld
+M LogicUnity.Lanes.AstraA7.ParamPairs [new] kept=2/2 decl_lines=42 file_lines=60
+    imports: ParamInternal
+M LogicUnity.Lanes.AstraA7.ParamRead [new] kept=4/4 decl_lines=45 file_lines=67
+    imports: ParamCopy
+M LogicUnity.Lanes.AstraA7.ParamRoot [new] kept=5/5 decl_lines=88 file_lines=110
+    imports: ParamLayer
+M LogicUnity.Lanes.AstraA7.ParamStem [new] kept=13/13 decl_lines=84 file_lines=121
+    imports: ParamChild
+M LogicUnity.Lanes.AstraA7.ParamWorld [new] kept=17/17 decl_lines=61 file_lines=102
+    imports: RepeatSeat
+M LogicUnity.Lanes.AstraA7.RepeatSeat [new] kept=3/6 decl_lines=13 file_lines=64
+    imports: TwoTests
+M LogicUnity.Lanes.AstraA7.SavedCopy [new] kept=3/25 decl_lines=26 file_lines=340
+    imports: OpenFrame
+M LogicUnity.Lanes.AstraA7.Shadow [new] kept=2/44 decl_lines=2 file_lines=363
+    imports: BO, Attach
+M LogicUnity.Lanes.AstraA7.Stages [new] kept=3/37 decl_lines=3 file_lines=368
+    imports: Moving, AstraA7Packets
+M LogicUnity.Lanes.AstraA7.Transfer [new] kept=15/15 decl_lines=239 file_lines=264
+    imports: Guard
+M LogicUnity.Lanes.AstraA7.TwoAction [new] kept=10/10 decl_lines=109 file_lines=139
+    imports: TwoCall
+M LogicUnity.Lanes.AstraA7.TwoBO [new] kept=9/10 decl_lines=93 file_lines=125
+    imports: TwoLift
+M LogicUnity.Lanes.AstraA7.TwoCall [new] kept=3/3 decl_lines=69 file_lines=85
+    imports: TwoSweep
+M LogicUnity.Lanes.AstraA7.TwoFloor [new] kept=8/8 decl_lines=84 file_lines=112
+    imports: TwoBO
+M LogicUnity.Lanes.AstraA7.TwoLift [new] kept=1/5 decl_lines=9 file_lines=99
+    imports: TwoStem
+M LogicUnity.Lanes.AstraA7.TwoMap [new] kept=8/8 decl_lines=98 file_lines=123
+    imports: UniformShift
+M LogicUnity.Lanes.AstraA7.TwoNeed [new] kept=1/8 decl_lines=2 file_lines=85
+    imports: TwoFloor
+M LogicUnity.Lanes.AstraA7.TwoStem [new] kept=8/11 decl_lines=86 file_lines=134
+    imports: TwoWindow
+M LogicUnity.Lanes.AstraA7.TwoSweep [new] kept=8/8 decl_lines=88 file_lines=115
+    imports: TwoMap
+M LogicUnity.Lanes.AstraA7.TwoTests [new] kept=1/8 decl_lines=5 file_lines=101
+    imports: TwoNeed
+M LogicUnity.Lanes.AstraA7.TwoWindow [new] kept=2/6 decl_lines=26 file_lines=110
+    imports: TwoAction
+M LogicUnity.Lanes.AstraA7.UniformBlock [new] kept=36/38 decl_lines=134 file_lines=224
+    imports: ActivationCut
+M LogicUnity.Lanes.AstraA7.UniformLayer [new] kept=1/16 decl_lines=9 file_lines=159
+    imports: UniformStem
+M LogicUnity.Lanes.AstraA7.UniformPoint [new] kept=1/14 decl_lines=1 file_lines=154
+    imports: UniformLayer
+M LogicUnity.Lanes.AstraA7.UniformRank [new] kept=10/11 decl_lines=80 file_lines=121
+    imports: UniformTest
+M LogicUnity.Lanes.AstraA7.UniformShift [new] kept=5/11 decl_lines=59 file_lines=155
+    imports: UniformRank
+M LogicUnity.Lanes.AstraA7.UniformStem [new] kept=4/17 decl_lines=16 file_lines=162
+    imports: UniformBlock
+M LogicUnity.Lanes.AstraA7.UniformTest [new] kept=1/18 decl_lines=12 file_lines=141
+    imports: RawRelativeClosure, UniformPoint
+M LogicUnity.Lanes.AstraA8.Attach [new] kept=13/72 decl_lines=106 file_lines=789
+    imports: RawAffineTransient
+M LogicUnity.Lanes.AstraA8.FiveFrontier [new] kept=1/24 decl_lines=44 file_lines=395
+    imports: AstraA8Packets
+M LogicUnity.Lanes.AstraA8.Packets [new] kept=5/33 decl_lines=56 file_lines=476
+    imports: Band, Attach
+M LogicUnity.TrackA.RawBLP [extended] kept=33/54 (earlier port: 32) decl_lines=207 file_lines=529
+    imports: Mathlib.Data.List.Sort, Mathlib.SetTheory.Ordinal.Exponential, Mathlib.SetTheory.Ordinal.Family, Mathlib.Tactic
+    cone constants not under a kept declaration: LogicUnity.TrackA.Raw.instDecidableEqCase, LogicUnity.TrackA.Raw.instDecidableEqCase._proof_1, LogicUnity.TrackA.Raw.instDecidableEqCase._proof_2
+M LogicUnity.TrackA.RawRank3 [extended] kept=9/26 (earlier port: 1) decl_lines=61 file_lines=426
+    imports: RawTransfer
+    open line 21: removed U3
+    cone constants not under a kept declaration: LogicUnity.TrackA.Raw.chainXs.eq_2, LogicUnity.TrackA.Raw.comp.eq_1
+M LogicUnity.TrackA.RawTransfer [extended] kept=4/40 (earlier port: 2) decl_lines=30 file_lines=697
+    imports: RawBLP, Mathlib.SetTheory.Ordinal.FixedPoint, Mathlib.SetTheory.Ordinal.Principal, Mathlib.SetTheory.Ordinal.Veblen
+    open line 29: removed U3
+M LogicUnity.Lanes.AstraA7.ActivationOrder [new] kept=1/35 decl_lines=10 file_lines=338
+    imports: RawLimitCofinal, TreeOrder
+M LogicUnity.Lanes.AstraA7.TreeOrder [new] kept=1/15 decl_lines=4 file_lines=181
+    imports: Levels
+S LogicUnity.Lanes.AstraA.CopyChild: cone constants LogicUnity.TrackA.Raw.M.eq_1, LogicUnity.TrackA.Raw.case.eq_1
+S LogicUnity.Lanes.AstraA2.Grow: cone constants LogicUnity.Lanes.AstraA2.Layout.mk.congr_simp
+S LogicUnity.Lanes.AstraA6.FirstLimitCopy: cone constants LogicUnity.TrackA.Raw.copied.eq_1

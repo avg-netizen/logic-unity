@@ -1,0 +1,32 @@
+positive recursion agrees through exponent 17
+base 0 1 2 4 possible fifth indices >=27
+base 0 1 2 5 possible fifth indices >=27
+base 0 1 2 6 possible fifth indices >=27
+base 0 1 2 7 possible fifth indices >=27
+base 0 1 2 8 possible fifth indices >=27
+base 4 5 6 8 possible fifth indices >=27
+base 0 1 2 9 possible fifth indices >=27
+base 4 5 6 9 possible fifth indices >=27
+base 0 1 2 10 possible fifth indices >=27
+base 4 5 6 10 possible fifth indices >=27
+base 0 1 2 11 possible fifth indices >=27
+base 4 5 6 11 possible fifth indices >=27
+base 0 1 2 12 possible fifth indices >=27
+base 4 5 6 12 possible fifth indices >=27
+base 8 9 10 12 possible fifth indices >=27
+base 0 1 2 13 possible fifth indices >=27
+base 4 5 6 13 possible fifth indices >=27
+base 8 9 10 13 possible fifth indices >=27
+base 4 5 6 14 possible fifth indices >=27
+base 8 9 10 14 possible fifth indices >=27
+base 4 5 6 15 possible fifth indices >=27
+base 8 9 10 15 possible fifth indices >=27
+base 8 9 10 16 possible fifth indices >=27
+base 12 13 14 16 possible fifth indices >=27
+base 8 9 10 17 possible fifth indices >=27
+base 12 13 14 17 possible fifth indices >=27
+base 12 13 14 18 possible fifth indices >=27
+base 12 13 14 19 possible fifth indices >=27
+base 16 17 18 20 possible fifth indices >=27
+base 16 17 18 21 possible fifth indices >=27
+no middle chart with top < 27

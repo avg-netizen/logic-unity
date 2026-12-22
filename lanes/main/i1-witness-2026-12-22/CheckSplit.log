@@ -1,0 +1,7 @@
+LogicUnity.CrossRepo.RealizeRowSolverOrder checked 10 declarations including 10 theorems
+LogicUnity.CrossRepo.RealizeRowSplitOrder checked 17 declarations including 17 theorems
+LogicUnity.CrossRepo.RealizeCompletionLowerRow checked 27 declarations including 20 theorems
+LogicUnity.CrossRepo.RealizeCompletionSplitOrder checked 9 declarations including 7 theorems
+LogicUnity.CrossRepo.RealizeCompletionObstruction checked 30 declarations including 27 theorems
+LogicUnity.CrossRepo.RealizeCompletionMiddleChain checked 14 declarations including 12 theorems
+Passed 6 modules and 107 declarations including 93 theorems

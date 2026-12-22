@@ -1,0 +1,7 @@
+Printable-0 raw Expr of weight<=9, stages<2, 9 exponents: 4871; realize not legal: 0
+  hereditarily chain-sorted=True: 2996 expressions; toExpr 0 (realize 0 e) = e syntactically: 2996; comparator-equal: 2996
+  hereditarily chain-sorted=False: 1875 expressions; toExpr 0 (realize 0 e) = e syntactically: 0; comparator-equal: 0
+  stage 1: 980 sorted expressions Printable at 1; toExpr 1 (realize 1 e) != e: 0
+example sum (('S', (((((), 1),), 1),)), ('S', (((), 1),)), ('S', ()))
+  word (0, 3, 4, 1, 6, 2)
+  script ('seq', ('seq', ('loop', ('seq', ('say', 0), ('nil',)), ('loop', ('say', 3), ('say', 0))), ('loop', ('say', 1), ('say', 0))), ('say', 2))

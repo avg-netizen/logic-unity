@@ -1,0 +1,13 @@
+ℹ [6130/6130] Built LogicUnity.CrossRepo.RoadCrossRootLimitClose (4.1s)
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:567:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.closeTry_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:568:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.closeCode_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:569:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.closeCode_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:570:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.missed_closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:571:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.missed_solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:572:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.base_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:573:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.reader_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:574:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.self_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:575:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitClose.lean:576:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.LimitLawOn.or' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6130 jobs).
+

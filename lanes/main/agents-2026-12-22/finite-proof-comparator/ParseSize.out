@@ -1,0 +1,17 @@
+../lanes/main/agents-2026-12-22/finite-proof-comparator/ParseSize.lean:21:14: warning: Variable name `d` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+(66, 8, 7, true, true, 7)
+(62, 8, 9, true, true, 10)
+(87, 8, 9, true, true, 10)
+(67, 7, 9, true, true, 10)
+(66, 7, 7, true, true, 7)
+(61, 8, 7, true, true, 7)
+(87, 8, 9, true, true, 10)
+(45, 7, 5, true, true, 4)
+(46, 8, 7, true, true, 7)
+(24, 8, 3, true, true, 4)
+(24, 7, 3, true, true, 4)
+(30, 6, 4, true, true, 7)

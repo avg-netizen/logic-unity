@@ -1,0 +1,18 @@
+ℹ [6145/6145] Built LogicUnity.CrossRepo.RoadCrossRootIncEps (5.0s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:524:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.record_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:525:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.written_fed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:526:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fed_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:527:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.epsG_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:528:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.innerG_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:529:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.reading_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:530:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.epsC_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:531:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.innerC_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:532:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.all_law10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncEps.lean:533:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6145 jobs).
+
+Build completed successfully (6145 jobs).
+
+real	0m8.652s
+user	0m8.633s
+sys	0m3.226s

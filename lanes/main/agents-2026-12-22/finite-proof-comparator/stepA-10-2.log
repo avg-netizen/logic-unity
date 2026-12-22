@@ -1,0 +1,6 @@
+(7) words legal; size<=10: 16712 Mixed terms x 3 stages = 50136 instances; gt: 0; eq: 30; lt: 50106
+(7) words letters up to one beyond scope; size<=9: 9841 Mixed terms x 3 stages = 29523 instances; gt: 0; eq: 27; lt: 29496
+kid pool: 6 expressions
+(6) scripts of size<=2 over 3 letters: 4 scripts; live s x any t = 12 pairs x 259 (d,kids) = 3108 instances; gt: 0; eq: 0
+control, dead base script: gt in 3 pairs (liveness is needed)
+done

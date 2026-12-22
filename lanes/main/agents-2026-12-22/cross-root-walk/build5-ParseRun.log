@@ -1,0 +1,14 @@
+30506:ℹ [6163/6163] Built LogicUnity.CrossRepo.RoadCrossRootWalkParseRun (47s)
+30507:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:109:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_cap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+30508:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:110:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_cap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+30509:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:111:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_sx' depends on axioms: [propext, Classical.choice, Quot.sound]
+30510:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:112:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+30511:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:113:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+30512:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:114:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+30513:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:115:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_cap2_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+30514:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:116:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_six_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+30515:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:117:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.p_raise_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+30516:info: LogicUnity/CrossRepo/RoadCrossRootWalkParseRun.lean:118:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cap_chain' depends on axioms: [propext, Quot.sound]
+30517:Build completed successfully (6163 jobs).
+30518:EXIT 0 ; PEAK anonymous memory of a descendant: 1438800 kB
+30520:real	1m16.667s

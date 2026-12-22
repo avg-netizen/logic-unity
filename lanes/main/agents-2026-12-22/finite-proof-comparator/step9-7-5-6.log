@@ -1,0 +1,9 @@
+(REN) f = target d (i=3, j=d+1), d in 1,2,4, all words scoped at 3 of length<=5: 8868; failures 0
+(REN) f = high 4 (i=3, j=4), all pure words of length<=6: 874; failures 0
+(PROC) 1572 scripts Z of size<=7 with every base letter the cut, 4 one-term x: 6288; failures 0
+(PROC-N) same Z, 21 scripts x of size<=3: 33012; failures 0
+(APP-N) 21 x, all 3477 scripts Z of size<=7 over 2 letters: 73017; failures 0
+(RAISE) all pure words of length<=6: 874; failures 0
+(JOIN) pure words of length<=4: 1156 pairs; failures 0
+(PW) 11785 notations of size<=6, coefficients<=3: cnf(read 3 (powerWord f)) != f in 0; powerWord f not a pure word in 0
+(NOT) 67 notations of size<=3: 300763 triples; failures 0

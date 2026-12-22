@@ -1,0 +1,22 @@
+LogicUnity.TrackA.Raw.Case.limit
+17
+[true, true, true]
+@attained : ∀ {T : ℕ → Pat} {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  Jumps T F →
+    (∃ P, RawBLPWellFormed.Valid P ∧ LogicUnity.Lanes.AstraA2.Stable P ∧ HasRankRaw P (PointerCover.Stack.height F)) ∧
+      ∀ (U : Pat) (a : Ordinal.{0}), Mixed.Parse.InLanguage T U → HasRankRaw U a → a < PointerCover.Stack.height F
+@all_room : ∀ {T : ℕ → Pat} {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  Jumps T F → PointerCover.Stack.height F + Ordinal.epsilon 0 ≤ JointPinsFullDemandReduction.allRankSup
+@TailOp.Sound.diag : ∀ {Φ : TailOp}, Φ.Sound → Φ.diag.Sound
+@height_eq : ∀ {T : ℕ → Pat} {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  Jumps T F → PointerCover.Stack.height F = nextOf (diagOn F) Alexander313.Carlson.coreBound
+@RoadRankA.beyond : ∀ {T : ℕ → Pat} {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  Jumps T F →
+    PointerCover.Stack.height F < PointerCover.Stack.height (diagOn F) ∧
+      PointerCover.Stack.height (diagOn F) ≤ Projection.stableSup
+@TailOp.Chain.limit_sound : ∀ {Ψ : ℕ → TailOp} {A V : ℕ → ℕ → Pat} {a v : ℕ},
+  TailOp.Chain Ψ A V a v → (TailOp.limit Ψ A V a v).Sound
+@second_block : ∀ {T : ℕ → Pat} {F : LogicUnity.CrossRepo.RoadRankA.O✝ → LogicUnity.CrossRepo.RoadRankA.O✝},
+  Jumps T F →
+    Block (factorRows ++ RoadRankA.second.op T (slot factorRows))
+      (⨆ k, nextOf ((RoadRankA.tower k).on F) Alexander313.Carlson.coreBound)

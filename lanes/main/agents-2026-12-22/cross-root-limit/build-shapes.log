@@ -1,0 +1,9 @@
+ℹ [6131/6131] Built LogicUnity.CrossRepo.RoadCrossRootLimitShapes (4.9s)
+info: LogicUnity/CrossRepo/RoadCrossRootLimitShapes.lean:149:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.acts_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitShapes.lean:150:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.index_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitShapes.lean:151:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.index_close_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitShapes.lean:152:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.root_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitShapes.lean:153:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.self_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitShapes.lean:154:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.reader_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitShapes.lean:155:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.reader_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6131 jobs).

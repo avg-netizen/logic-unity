@@ -1,0 +1,11 @@
+codes: letter atom 256, step·letter 17850625, cap(step) 81, cap(cap(step)) 50625
+missed by allWR: rows 41 least fuel 29 root 0 steps 29 = twinWalk true = letterBaseWalk false
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33]
+letter base, step: rows 62 least fuel 35 root 0 steps 35 = twinWalk false = letterBaseWalk true
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 54,.call 0,.call 0,.call 0,.cut 54,.call 0,.cut 54,.call 0,.cut 54,.call 0,.cut 54]
+raise base, step: rows 47 least fuel 49 root 1 steps 49 = twinWalk false = letterBaseWalk false
+  [.call 0,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 50,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 61,.call 0,.call 0,.call 0,.cut 61,.call 0,.cut 61,.call 0,.cut 61,.call 0,.cut 61]
+first base, one index letter: rows 46 least fuel 257 root 0 steps 33 = twinWalk false = letterBaseWalk false
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 38,.call 0,.call 0,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38,.call 0,.cut 38]
+raise base, cap(step): rows 48 least fuel 124 root 1 steps 50 = twinWalk false = letterBaseWalk false
+  [.call 0,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 50,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 55,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 60,.call 0,.cut 61,.call 0,.call 1,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62]

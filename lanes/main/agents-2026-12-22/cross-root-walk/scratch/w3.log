@@ -1,0 +1,12 @@
+chain of 1 nodes [nodeRow 3 4, nodeRow 4 5, ..] ['limit'] ('reached after 2 steps', 4)
+chain of 2 nodes [nodeRow 3 4, nodeRow 4 5, ..] ['limit', 'limit'] ('reached after 7 steps', 6)
+chain of 3 nodes [nodeRow 3 4, nodeRow 4 5, ..] ['limit', 'limit', 'limit'] ('reached after 37 steps', 13)
+chain of 4 nodes [nodeRow 3 4, nodeRow 4 5, ..] ['limit', 'limit', 'limit', 'limit'] ('reached after 161914 steps', 99)
+chain of 5 nodes [nodeRow 3 4, nodeRow 4 5, ..] ['limit', 'limit', 'limit', 'limit', 'limit'] ('tape > 200000 rows at step 6946', 200049)
+factorRows[:1] ['limit'] ('reached after 2 steps', 4)
+factorRows[:2] ['limit', 'M'] ('reached after 8 steps', 6)
+factorRows[:3] ['limit', 'M', 'M'] ('reached after 703 steps', 35)
+factorRows[:4] ['limit', 'M', 'M', 'M'] ('tape > 200000 rows at step 7355', 259052)
+factorRows[:5] ['limit', 'M', 'M', 'M', 'limit'] ('tape > 200000 rows at step 12463', 259057)
+
+[exited with code 0]

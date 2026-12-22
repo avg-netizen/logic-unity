@@ -1,0 +1,4 @@
+W=9 stages<2 exps=2 sorted_only=False: 5251 Expr, 681 Cnf
+pairs=35188624 reflexivity failures=0 skew failures=0
+rank-test disagreements=0
+TOTAL PREORDER on the enumerated set: yes

@@ -1,0 +1,8 @@
+From lean/, after building LogicUnity.Lanes.AstraA8.Controls, a quick
+recheck of each source with a single environment lookup is
+
+export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+for name in Attach Frontier Gap Color Blocks Deletion Controls
+do
+  lean "LogicUnity/Lanes/AstraA8/$name.lean" || break
+done

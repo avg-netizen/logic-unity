@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadmapCross.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadmapCross.stable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

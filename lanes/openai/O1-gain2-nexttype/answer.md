@@ -1,0 +1,1 @@
+The root and Items prefixes behave differently. I’ll prove exact additivity at the root, then test whether replacing earlier `Lx` units by retained nests survives copying and frame shifts. That would let later units act on the earlier nest values rather than just add their standalone ranks.

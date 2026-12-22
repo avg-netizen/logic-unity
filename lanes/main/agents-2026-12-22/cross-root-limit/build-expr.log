@@ -1,0 +1,10 @@
+ℹ [6136/6136] Built LogicUnity.CrossRepo.RoadCrossRootLimitExpr (7.0s)
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:190:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.SegE.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:191:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.SegE.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:192:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.jump_expr_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:193:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.eps_expr_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:194:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.den_capE' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:195:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inc_capE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:196:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.parseSeg_sound' does not depend on any axioms
+info: LogicUnity/CrossRepo/RoadCrossRootLimitExpr.lean:197:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.parsed_eps_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6136 jobs).

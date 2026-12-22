@@ -1,0 +1,1 @@
+I proved the strict gap bound and both ε-case inequalities. The non-ε endpoint appears to fail when the predecessor is an ε-number: its uncollapsed rank is large, but its own λ can be smaller than the next term’s ζ. I’ll check that obstruction in Lean and use the rank bounds to prove translation invariance.

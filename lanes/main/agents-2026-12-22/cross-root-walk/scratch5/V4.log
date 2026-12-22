@@ -1,0 +1,6 @@
+letter of code 5: read sources (some (0, 0)) word read true allWS at fuel 100,200: [(some (0, 68)), (some (0, 68))] allWP 6 at 200: true
+PEAK anonymous memory: 255064 kB
+
+real	0m6.252s
+user	0m4.396s
+sys	0m1.680s

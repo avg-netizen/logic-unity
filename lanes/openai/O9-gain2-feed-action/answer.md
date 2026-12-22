@@ -1,0 +1,1 @@
+The exactness proof passed: on a good item root, `Read i x` is equivalent to `ω^(ω^x) ≤ r (rootI i)`. I also verified that readings replay under added frames with request levels shifted. I’ll use those results to keep both inputs of `Feed i j` live through the nested unit.

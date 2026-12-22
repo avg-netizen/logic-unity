@@ -1,0 +1,35 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-digits/scratch/RoadCrossRootDigitsOf.lean:116:46: error: unsolved goals
+X : Pat
+⊢ List.map (mapRow (sh 3 0)) X = X
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-digits/scratch/RoadCrossRootDigitsOf.lean:117:18: warning: This simp argument is unused:
+  RawTransientClosure.mapRow_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵f̵t̵,̵R̵a̵w̵T̵r̵a̵n̵s̵i̵e̵n̵t̵C̵l̵o̵s̵u̵r̵e̵.̵m̵a̵p̵R̵o̵w̵_̵z̵e̵r̵o̵,̵L̵i̵s̵t̵.̵m̵a̵p̵_̵i̵d̵'̵]̵[̲L̲i̲f̲t̲,̲ ̲L̲i̲s̲t̲.̲m̲a̲p̲_̲i̲d̲'̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-digits/scratch/RoadCrossRootDigitsOf.lean:117:50: warning: This simp argument is unused:
+  List.map_id'
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵f̵t̵,̵R̵a̵w̵T̵r̵a̵n̵s̵i̵e̵n̵t̵C̵l̵o̵s̵u̵r̵e̵.̵m̵a̵p̵R̵o̵w̵_̵z̵e̵r̵o̵,̵L̵i̵s̵t̵.̵m̵a̵p̵_̵i̵d̵'̵]̵[̲L̲i̲f̲t̲,̲ ̲R̲a̲w̲T̲r̲a̲n̲s̲i̲e̲n̲t̲C̲l̲o̲s̲u̲r̲e̲.̲m̲a̲p̲R̲o̲w̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-digits/scratch/RoadCrossRootDigitsOf.lean:224:47: error(lean.invalidField): Invalid field `liftTo`: The environment does not contain `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Fits.liftTo`, so it is not possible to project the field `liftTo` from an expression
+  f
+of type
+  Fits { walk := ss, pre := s.pre, block := W }.block ds z
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-digits/scratch/RoadCrossRootDigitsOf.lean:242:13: error(lean.unknownIdentifier): Unknown identifier `valid_suffix_bounds`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-digits/scratch/RoadCrossRootDigitsOf.lean:239:80: error: unsolved goals
+T : ℕ → Pat
+D : Pat
+b c v x y : O
+n : ℕ
+s : DState
+h : Good T n x s v b y
+e : s.block = initial D
+k : Block D c
+j : ℕ
+L : Pat := Above.leaf ++ D
+pos : 0 < List.length L
+⊢ cwalk (family T n) (copyWalk s D j) = some (tapeOf (s.pre ++ [(D, j + 1)]) D)

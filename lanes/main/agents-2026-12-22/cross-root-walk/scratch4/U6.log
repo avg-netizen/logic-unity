@@ -1,0 +1,22 @@
+== nq_first
+PEAK anonymous memory: 490688 kB
+real	0m4.712s
+== nq_cap2
+PEAK anonymous memory: 922184 kB
+real	0m6.790s
+== nq_five
+WATCHDOG: process 2055536 anonymous memory 1869732 kB, above 1800000 kB; stopped
+PEAK anonymous memory: 1869732 kB
+real	0m9.937s
+== nq_end
+PEAK anonymous memory: 355952 kB
+real	0m3.658s
+== cq_first_cap2
+PEAK anonymous memory: 526684 kB
+real	0m4.700s
+== cq_cap2_five
+PEAK anonymous memory: 554472 kB
+real	0m5.230s
+== cq_five_end
+PEAK anonymous memory: 255588 kB
+real	0m3.132s

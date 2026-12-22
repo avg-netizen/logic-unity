@@ -1,0 +1,9 @@
+base (2 rows, rank 0)                                      rows  2 : encode has 72 decimal digits
+stem (3 rows; a pure tape and a chain endpoint)            rows  3 : encode has 339 decimal digits
+stem ++ [nodeRow 0 4] (4 rows, pure, a chain endpoint)     rows  4 : encode has 764 decimal digits
+stem ++ [nodeRow 3 4] (4 rows, pure, rank omega-like)      rows  4 : encode has 1528 decimal digits
+stem ++ factorRows (8 rows, the seed, pure)                rows  8 : encode has 32101 decimal digits
+family epsStep 0 (16 rows, a chain root)                   rows 16 : encode has 10431979 decimal digits
+chain endpoint after one call (22 rows)                    rows 22 : encode has 736249058 decimal digits (by the doubling recurrence beyond 40000000 bits)
+first.tape epsStep (24 rows, Mixed)                        rows 24 : encode has 3021073343 decimal digits (by the doubling recurrence beyond 40000000 bits)
+missed epsStep (41 rows)                                   rows 41 : encode has 458376512806011 decimal digits (by the doubling recurrence beyond 40000000 bits)

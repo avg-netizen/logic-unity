@@ -1,0 +1,12 @@
+a firstC 20 first: false
+b navT 20 root0 -> first.tape: false
+c navT 20 root1 -> first.tape: false
+d navT 20 root5 -> first.tape: false
+e describe endTape: false
+f sameGR 5 endTape: false
+g allWR 5 endTape: false
+h endpointE 5 endTape: true
+
+real	0m5.117s
+user	0m1.722s
+sys	0m1.631s

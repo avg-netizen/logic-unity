@@ -1,0 +1,6 @@
+ℹ [5836/5836] Built LogicUnity.CrossRepo.RoadFiniteProofCmpFacts (4.3s)
+info: LogicUnity/CrossRepo/RoadFiniteProofCmpFacts.lean:72:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Cmp.stage_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofCmpFacts.lean:73:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Cmp.exponent_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5836 jobs).
+exit 0
+Tue Dec 22 12:45:48 AM CST 2026

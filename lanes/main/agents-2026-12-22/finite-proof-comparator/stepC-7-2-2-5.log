@@ -1,0 +1,14 @@
+raw universe: weight<=7, stages<2, 2 exponents: 355 Expr, 73 Cnf (cnfWt<=4)
+T1 lemma (A) [scan of components bounds the comparison]: 125670 pairs (scan gt: 21902, eq: 128); failures 0
+T9 parts (p < u, q <= u, q = u only if c = [], c <= u): 354 moves; failures 0
+T2 embedding cmpCnfExpr c v = cmpCnf c [(some v,0)]: 25915 pairs, failures 0; cmpExpr u v = cmpCnf [(some u,0)] [(some v,0)]: failures 0
+small universe: 27 Expr (weight<=5), 25 Cnf (cnfWt<=3), of which chain-sorted 16
+T3 move monotone (p<=p', q<=q', c<=c' => move n p q c <= move n p' q' c'), raw: 36000000 instances (300 of 379 ordered Expr pairs, sampled if fewer); failures 0
+T4 cnfAdd on raw Cnf (25 Cnf, 625 pairs): xs<=xs+ys fails 0; ys<=xs+ys fails 47; monotone left fails 284; monotone right fails 0; result not chain-sorted 273
+T4 cnfAdd on chain-sorted Cnf (16 Cnf, 256 pairs): xs<=xs+ys fails 0; ys<=xs+ys fails 0; monotone left fails 0; monotone right fails 0; result not chain-sorted 0
+T5 cnfMulPow on raw Cnf: xs<=xs*w^f fails 0; monotone in xs fails 0; monotone in f fails 0
+T5 cnfMulPow on chain-sorted Cnf: xs<=xs*w^f fails 0; monotone in xs fails 0; monotone in f fails 0
+T6 scriptToCnf d kids s is chain-sorted (548 scripts of size<=5 over 3 letters, d<=2, kids from 7 raw Expr): 31236 instances; failures 0
+T7 scriptToCnf monotone in the kids (pointwise <=): 445524 instances; failures 0
+
+[exited with code 0]

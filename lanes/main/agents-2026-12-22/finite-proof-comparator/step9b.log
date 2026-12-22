@@ -1,0 +1,3 @@
+(BL) pure words of length<=7: 5914; base letter other than 0 in 0
+(BL) words scoped at i = 1,2,3 of length<=5: 3983; base letter >= i in 0
+(PAD) 162 ordered trees with <=7 nodes, branching <=3: 26244 pairs; Four-embedded 1315, Kruskal-embedded 2185; Four-embedded but not Kruskal-embedded: 0

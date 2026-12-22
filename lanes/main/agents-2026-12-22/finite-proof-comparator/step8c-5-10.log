@@ -1,0 +1,6 @@
+(S2) 283 notations of size<=5 (coefficients <= 2), d <= 3, every k < d: 1698 instances; failures 0
+(S3) scoped words, d <= 2, |w| in 1..4, |z| <= 4: 24378 instances; failures 0
+(S4) raw Cnf of cnfWt<=6: chain-sorted 176, fold != sum in 0; unsorted 505, fold != sum in 505
+(B1) all scoped words with d <= 2, length <= 6: 6788; failures 0; largest ratio size/(3*2^|w|-2) = 1.000
+(B2) legal Mixed of size<=10: 16712; |shape| > 8^|p| in 0; largest |shape|/|p| = 49/10
+(B2) all (letters up to one beyond scope) Mixed of size<=9: 9841; |shape| > 8^|p| in 0; largest |shape|/|p| = 49/9

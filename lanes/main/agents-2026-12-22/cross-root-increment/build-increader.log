@@ -1,0 +1,10 @@
+ℹ [6147/6147] Built LogicUnity.CrossRepo.RoadCrossRootIncReader (2.5s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncReader.lean:53:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.reader_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncReader.lean:54:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.reader_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6147 jobs).
+
+Build completed successfully (6147 jobs).
+
+real	0m5.486s
+user	0m4.878s
+sys	0m2.079s

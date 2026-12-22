@@ -1,0 +1,16 @@
+first: ok=true rows=24 least fuel=27 root=0 steps=27 same as moveWalk=true same as moveSeedWalk=false
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32]
+letterSrc: ok=true rows=45 least fuel=31 root=0 steps=31 same as moveWalk=false same as moveSeedWalk=false
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37]
+raise first: ok=true rows=30 least fuel=27 root=1 steps=27 same as moveWalk=false same as moveSeedWalk=false
+  [.call 0,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44]
+move first seed: ok=true rows=56 least fuel=47 root=0 steps=47 same as moveWalk=false same as moveSeedWalk=true
+  [.call 1,.cut 29,.call 0,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62,.call 0,.cut 62]
+move seed first: ok=true rows=40 least fuel=39 root=0 steps=39 same as moveWalk=false same as moveSeedWalk=false
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 28,.call 0,.call 0,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67,.call 0,.cut 67]
+move first first: ok=true rows=72 least fuel=66 root=0 steps=66 same as moveWalk=false same as moveSeedWalk=false
+  [.call 1,.cut 29,.call 0,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 52,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.cut 57,.call 0,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 80,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85,.call 0,.cut 85]
+raise letterSrc: ok=true rows=57 least fuel=31 root=1 steps=31 same as moveWalk=false same as moveSeedWalk=false
+  [.call 0,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 39,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 44,.call 0,.cut 49,.call 0,.cut 49,.call 0,.cut 49,.call 0,.cut 49,.call 0,.cut 49,.call 0,.cut 49,.call 0,.cut 49]
+letter2: ok=true rows=66 least fuel=31 root=0 steps=31 same as moveWalk=false same as moveSeedWalk=false
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37,.call 1,.cut 58,.call 0,.cut 58,.call 0,.cut 58,.call 0,.cut 58]

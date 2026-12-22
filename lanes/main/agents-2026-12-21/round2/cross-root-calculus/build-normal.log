@@ -1,0 +1,7 @@
+27221:ℹ [5821/5821] Built LogicUnity.CrossRepo.RoadCrossRootCalcNormal (11s)
+27227:Build completed successfully (5821 jobs).
+LogicUnity/CrossRepo/RoadCrossRootCalcNormal.lean:176:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcNormal.lean:177:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.nf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcNormal.lean:178:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transNF_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcNormal.lean:179:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transNF_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcNormal.lean:180:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.test_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]

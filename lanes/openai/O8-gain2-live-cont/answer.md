@@ -1,0 +1,1 @@
+Lean now verifies a stronger barrier than O7’s: the live stacks I defined, even after suprema and jump iteration, stay below `liftBill 0`. The same cutoff bounds the supremum of all finite `evq` readings. I’m checking the raw copy invariant and the exact rank-preserving step that exposes the retained item.

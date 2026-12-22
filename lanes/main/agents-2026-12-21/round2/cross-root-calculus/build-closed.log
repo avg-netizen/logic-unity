@@ -1,0 +1,12 @@
+27253:ℹ [5826/5826] Built LogicUnity.CrossRepo.RoadCrossRootCalcClosed (4.8s)
+27264:Build completed successfully (5826 jobs).
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:402:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.mul_omega_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:403:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.class_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:404:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.spec4' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:405:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.named4' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:406:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.nf4_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:407:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.src_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:408:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transSrc_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:409:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transSrc_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:410:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transSrc_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcClosed.lean:411:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transSrc_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]

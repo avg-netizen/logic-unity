@@ -1,0 +1,9 @@
+exit 0
+ℹ [5837/5837] Built LogicUnity.CrossRepo.RoadFiniteProofUpChain (3.7s)
+info: LogicUnity/CrossRepo/RoadFiniteProofUpChain.lean:59:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Up.covers_iff_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofUpChain.lean:60:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Up.source_wqo_of_tree_wqo' depends on axioms: [propext]
+info: LogicUnity/CrossRepo/RoadFiniteProofUpChain.lean:61:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Up.tape_wqo_of_tree_wqo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofUpChain.lean:62:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Up.wo_of_tree_wqo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5837 jobs).

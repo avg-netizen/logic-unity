@@ -1,0 +1,10 @@
+27279:ℹ [5829/5829] Built LogicUnity.CrossRepo.RoadCrossRootLimit (3.9s)
+27288:Build completed successfully (5829 jobs).
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:220:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.advances_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:221:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.free_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:222:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.twin_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:223:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.missed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:224:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.missed_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:225:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.missed_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:226:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.free_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootLimit.lean:227:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.close_law' depends on axioms: [propext, Classical.choice, Quot.sound]

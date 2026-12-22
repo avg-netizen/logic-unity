@@ -1,0 +1,5 @@
+ℹ [6138/6138] Built LogicUnity.CrossRepo.RoadCrossRootLimitMember (2.3s)
+info: LogicUnity/CrossRepo/RoadCrossRootLimitMember.lean:50:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.index_twin_composite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (6138 jobs).

@@ -1,0 +1,20 @@
+ℹ [6144/6144] Built LogicUnity.CrossRepo.RoadCrossRootIncWord (7.0s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:685:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.incCnf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:686:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.proper_ans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:687:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.word_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:688:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.word_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:689:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.wCode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:690:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.wordG_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:691:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.wordG_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:692:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.wordG_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:693:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.word_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:694:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.word_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:695:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.all_law9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncWord.lean:696:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6144 jobs).
+
+Build completed successfully (6144 jobs).
+
+real	0m10.536s
+user	0m10.602s
+sys	0m4.671s

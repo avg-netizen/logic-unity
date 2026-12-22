@@ -1,0 +1,134 @@
+Python 3.14.10
+Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)
+Checked Frontier
+Checked Barrier
+'Row314.Barrier.address' depends on axioms: [propext, Quot.sound]
+'Row314.Barrier.valid' does not depend on any axioms
+'Row314.Barrier.no_contact' depends on axioms: [propext, Quot.sound]
+Checked Reroute
+'Row314.hard' depends on axioms: [propext]
+'Row314.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.no_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.floor_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Chain
+'Row314.Centre.covered' depends on axioms: [propext, Quot.sound]
+'Row314.Centre.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Centre.meet' depends on axioms: [propext, Quot.sound]
+'Row314.Centre.chain' depends on axioms: [propext, Quot.sound]
+'Row314.Centre.by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Uniform
+'Row314.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.outside70' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Depth
+'Row314.hard68' depends on axioms: [propext]
+'Row314.formula68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.signed68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.outside68' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Tables
+'Row314.book_ok' depends on axioms: [propext]
+'Row314.excluded' depends on axioms: [propext, Quot.sound]
+'Row314.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Combined
+'Row314.all_clean' does not depend on any axioms
+'Row314.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Reduce
+'Row314.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Rank
+'Row314.Refinement.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Refinement.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Refinement.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Refinement.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Refinement.displaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Stage
+'Row314.Promotion.unique_sponsor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Promotion.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Promotion.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Promotion.floor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Promotion.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Audit
+'Row314.keep' depends on axioms: [propext, Quot.sound]
+'Row314.normalize' depends on axioms: [propext, Quot.sound]
+'Row314.Link.sound' depends on axioms: [propext, Quot.sound]
+'Row314.hard' depends on axioms: [propext]
+'Row314.outside68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Refinement.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Refinement.displaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Promotion.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row314.Promotion.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+[0]
+[]
+[632]
+[948]
+[796228767943685140190855166, 383053395440938598755467263, 46601409372104114286433214]
+Replaying optimum
+Uniform affine search, terminal integers 85445
+  first hits by (crossed, both) {(0, False): 12, (0, True): 1, (1, False): 5}
+  minimum first hit (Fraction(3359232, 1), -38860, 9, -8, 0, False)
+  simultaneous [(Fraction(84934656, 1), -662398, 20, -4, 0, True)]
+  first aligned hit -662398 (12, 32) -1
+  first aligned hit -1987196 (136, 156) -7
+  first aligned hit -38860 (11, 20) -1
+Uniform two-helper search, candidate final edges 331
+  minimum (Fraction(18874368, 1), -236473, 21, -2, 1, -12)
+  winners [(Fraction(18874368, 1), -236473, 21, -2, 1, -12)]
+Optimal growth, possible second contacts 60
+  all contacts at precision below 70 [(68, -19177, -19, -25, 1)]
+Replaying line
+Normalized comparison, x = 506 + 19683 n. Factor 1
+  small hits by (orientation,k) {(0, 6): 1, (1, 5): 1, (1, 6): 1, (1, 7): 2}
+  k < 8 <= 0.0011685211
+  finite suffix count <= 0.0011533525
+  large terminals <= 0.0000000203
+  infinite tail <= 0.0000000001
+  total conditional mass <= 0.0023218939
+Normalized comparison, x = 506 + 19683 n. Factor 128
+  small hits by (orientation,k) {(0, 5): 5, (0, 6): 15, (0, 7): 41, (1, 3): 1, (1, 4): 1, (1, 5): 8, (1, 6): 24, (1, 7): 103}
+  k < 8 <= 0.0380023371
+  finite suffix count <= 0.4028148154
+  large terminals <= 0.0003283950
+  infinite tail <= 0.0000000470
+  total conditional mass <= 0.4411455943
+Normalized comparison, x = 506 + 19683 n. Factor 256
+  small hits by (orientation,k) {(0, 3): 1, (0, 5): 6, (0, 6): 23, (0, 7): 64, (1, 3): 1, (1, 4): 1, (1, 5): 13, (1, 6): 36, (1, 7): 155}
+  k < 8 <= 0.0656404004
+  finite suffix count <= 0.8341848555
+  large terminals <= 0.0013108234
+  infinite tail <= 0.0000001266
+  total conditional mass <= 0.9011362058
+Replaying centre
+verified both centre paths and windings, and the subball
+Centre -142/17, (17*v+142)/3 = 2084 mod 2187
+  terminal scan 1718875
+  band minimum 5 basin minimum -7
+  terminal counts {2: 1, 3: 2, 4: 4, 5: 6, 6: 10, 7: 19, 8: 37, 9: 65, 10: 110, 11: 215, 12: 392, 13: 705, 14: 1280}
+  candidate (0, 0, -82, -16, -10) other invariant -27 required -43
+  candidate (0, 0, -82, -10, -6) other invariant -27 required -59
+  candidate (0, 0, -82, -4, -2) other invariant -27 required -75
+  candidate (1, 0, -9, -2, 1) other invariant -10 required -106
+  candidate (1, 4, -6580, 7, 5) other invariant -4 required -116
+  candidate (1, 6, -102526, 11, 7) other invariant -10 required -122
+  finite suffix count <= 0.3470884442
+  large terminals <= 0.1864191015
+  infinite tail <= 0.0001648969
+  total conditional mass <= 0.5336724425
+Replaying replay
+Physical row replay 352 disjoint index progressions, 106 crossed
+  union density <= 0.0000090784
+Smallest first-contact map 32 sample contacts
+Normalized terminals checked forward, exhaustive through d = 16
+Independent signed-basin table 150500 hits among 1718875 possible terminals
+Independent suffix recurrence agrees for h = 8 through 434 evens
+Independent suffix recurrence agrees for h = 7 through 434 evens
+All secondary checks passed
+uniform direct residues 3703742 / 16777216
+further isolated indices 0
+progressions meeting uniform residues tested 352
+Direct, table, and depth-68 union density 235403365626150129845698325760853633633209288883569096380540518481/1066286953144141515316420030297163127228812840930559751449898647552
+All selected checks passed

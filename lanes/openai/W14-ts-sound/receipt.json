@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-16T10:21:31.660996+00:00",
+  "ended_utc": "2026-12-16T10:35:44.787252+00:00",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "medium",
+  "background": true,
+  "store": true,
+  "turns": 85,
+  "exit_reason": "max_turns_reached",
+  "last_response_id": "resp_046f3333301f8655006b22696a761c87d1b2908d2e0c69a0b1",
+  "usage": {
+    "input_tokens": 4667129,
+    "cached_tokens": 4529976,
+    "output_tokens": 24630,
+    "reasoning_tokens": 1922,
+    "estimated_cost_usd": 1.8448
+  },
+  "modified_files": [
+    "/home/other/storage/projects/palace2/projects/logic-unity/lanes/openai/W14-ts-sound/REPORT.md",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSFull.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSFullSound.lean",
+    "/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/Wilken2021TSFullSplit.lean"
+  ],
+  "lean_checks": 35,
+  "last_lean_ok": true
+}

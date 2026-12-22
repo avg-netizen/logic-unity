@@ -1,0 +1,16 @@
+30516:ℹ [6164/6164] Built LogicUnity.CrossRepo.RoadCrossRootWalkNameRun (22s)
+30517:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:93:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.endTape_walk' depends on axioms: [propext, Quot.sound]
+30518:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:94:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.name_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+30519:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:95:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.name_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+30520:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:96:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.name_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+30521:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:97:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.name_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+30522:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:98:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.end_decided' depends on axioms: [propext, Quot.sound]
+30523:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:99:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.end_no_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+30524:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:100:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cmp_first_missed' depends on axioms: [propext, Quot.sound]
+30525:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:101:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cmp_missed_end' depends on axioms: [propext, Quot.sound]
+30526:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:102:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cmp_end_root' depends on axioms: [propext, Quot.sound]
+30527:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:103:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.mixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+30528:info: LogicUnity/CrossRepo/RoadCrossRootWalkNameRun.lean:104:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.missed_below_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+30529:Build completed successfully (6164 jobs).
+30530:EXIT 0 ; PEAK anonymous memory of a descendant: 975848 kB
+30532:real	2m20.875s

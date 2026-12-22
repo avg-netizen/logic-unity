@@ -1,0 +1,1 @@
+The copy head can be replayed after the retained item changes. I’ll model that explicitly: the action will query the current item each time a request fires, rather than reuse the initial `A i` height. I’ll first verify the resulting recursion against `Tree`, then check what ordinal comparisons it supports.

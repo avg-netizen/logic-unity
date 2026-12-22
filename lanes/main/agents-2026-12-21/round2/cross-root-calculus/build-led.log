@@ -1,0 +1,18 @@
+27202:ℹ [5820/5820] Built LogicUnity.CrossRepo.RoadCrossRootCalcLed (5.9s)
+27221:Build completed successfully (5820 jobs).
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:400:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.pb_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:401:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.pb_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:402:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.pb_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:403:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.img_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:404:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.window_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:405:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.window_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:406:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.legal' depends on axioms: [propext, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:407:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:408:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.named' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:409:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.ofNat_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:410:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transLed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:411:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transLed_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:412:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transAll_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:413:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transAll_halts_led' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:414:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transAll_halts_tower' depends on axioms: [propext,
+LogicUnity/CrossRepo/RoadCrossRootCalcLed.lean:415:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transAll_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]

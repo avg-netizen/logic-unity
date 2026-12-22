@@ -1,0 +1,57 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+ℹ [2975/2989] Replayed LogicUnity.TrackC.ProofsOrbit
+info: LogicUnity/TrackC/ProofsOrbit.lean:152:0: 'LogicUnity.TrackC.cert47_runs' does not depend on any axioms
+info: LogicUnity/TrackC/ProofsOrbit.lean:153:0: 'LogicUnity.TrackC.theorem_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsOrbit.lean:154:0: 'LogicUnity.TrackC.target_theoremU' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsOrbit.lean:155:0: 'LogicUnity.TrackC.dim2_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2976/2989] Replayed LogicUnity.TrackC.ProofsReal
+info: LogicUnity/TrackC/ProofsReal.lean:368:0: 'LogicUnity.TrackC.dim2_real_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:369:0: 'LogicUnity.TrackC.cert73_runs' does not depend on any axioms
+info: LogicUnity/TrackC/ProofsReal.lean:370:0: 'LogicUnity.TrackC.theorem_S_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:371:0: 'LogicUnity.TrackC.theorem_S_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:372:0: 'LogicUnity.TrackC.theorem_marker_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:373:0: 'LogicUnity.TrackC.theorem_marker_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsReal.lean:374:0: 'LogicUnity.TrackC.triangular_rmark_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2977/2989] Replayed LogicUnity.TrackC.ProofsBitMoments
+info: LogicUnity/TrackC/ProofsBitMoments.lean:340:0: 'LogicUnity.TrackC.eval_binWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:341:0: 'LogicUnity.TrackC.value_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:342:0: 'LogicUnity.TrackC.moment_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:343:0: 'LogicUnity.TrackC.no_strict_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:344:0: 'LogicUnity.TrackC.prod_entry_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/TrackC/ProofsBitMoments.lean:345:0: 'LogicUnity.TrackC.triangular_bitDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2978/2989] Replayed LogicUnity.Lanes.AstraC5.Data
+info: LogicUnity/Lanes/AstraC5/Data.lean:5634:0: 'LogicUnity.Lanes.AstraC5.lengths' depends on axioms: [propext]
+ℹ [2979/2989] Replayed LogicUnity.Lanes.AstraC5.Routes0
+info: LogicUnity/Lanes/AstraC5/Routes0.lean:1688:0: 'LogicUnity.Lanes.AstraC5.e0_uses' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/Lanes/AstraC5/Routes0.lean:1689:0: 'LogicUnity.Lanes.AstraC5.e0_valid' depends on axioms: [propext]
+info: LogicUnity/Lanes/AstraC5/Routes0.lean:1690:0: 'LogicUnity.Lanes.AstraC5.block0_valid' depends on axioms: [propext]
+ℹ [2980/2989] Replayed LogicUnity.Lanes.AstraC5.Routes1
+info: LogicUnity/Lanes/AstraC5/Routes1.lean:1663:0: 'LogicUnity.Lanes.AstraC5.block1_valid' depends on axioms: [propext]
+ℹ [2981/2989] Replayed LogicUnity.Lanes.AstraC5.Routes2
+info: LogicUnity/Lanes/AstraC5/Routes2.lean:1700:0: 'LogicUnity.Lanes.AstraC5.block2_valid' depends on axioms: [propext]
+ℹ [2982/2989] Replayed LogicUnity.Lanes.AstraC5.Routes3
+info: LogicUnity/Lanes/AstraC5/Routes3.lean:2013:0: 'LogicUnity.Lanes.AstraC5.block3_valid' depends on axioms: [propext]
+ℹ [2983/2989] Replayed LogicUnity.Lanes.AstraC5.Routes4
+info: LogicUnity/Lanes/AstraC5/Routes4.lean:1920:0: 'LogicUnity.Lanes.AstraC5.block4_valid' depends on axioms: [propext]
+ℹ [2984/2989] Replayed LogicUnity.Lanes.AstraC5.Routes5
+info: LogicUnity/Lanes/AstraC5/Routes5.lean:1987:0: 'LogicUnity.Lanes.AstraC5.block5_valid' depends on axioms: [propext]
+ℹ [2985/2989] Replayed LogicUnity.Lanes.AstraC5.Routes6
+info: LogicUnity/Lanes/AstraC5/Routes6.lean:2143:0: 'LogicUnity.Lanes.AstraC5.block6_valid' depends on axioms: [propext]
+ℹ [2986/2989] Replayed LogicUnity.Lanes.AstraC5.Routes7
+info: LogicUnity/Lanes/AstraC5/Routes7.lean:1901:0: 'LogicUnity.Lanes.AstraC5.block7_valid' depends on axioms: [propext]
+ℹ [2987/2989] Built LogicUnity.Lanes.AstraC5.MomentTrie (2.1s)
+info: LogicUnity/Lanes/AstraC5/MomentTrie.lean:130:0: 'LogicUnity.Lanes.AstraC5.Histogram.balanced_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2988/2989] Built LogicUnity.Lanes.AstraC5.MomentCheck (20s)
+info: LogicUnity/Lanes/AstraC5/MomentCheck.lean:21:0: 'LogicUnity.Lanes.AstraC5.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2989/2989] Built LogicUnity.Lanes.AstraC5.ProofsBitMoments5 (3.7s)
+info: LogicUnity/Lanes/AstraC5/ProofsBitMoments5.lean:51:0: 'LogicUnity.Lanes.AstraC5.no_strict_of_bitDegree5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/Lanes/AstraC5/ProofsBitMoments5.lean:52:0: 'LogicUnity.Lanes.AstraC5.triangular_equal_binary_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2989 jobs).

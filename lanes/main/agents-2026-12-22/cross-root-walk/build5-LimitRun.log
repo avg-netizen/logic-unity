@@ -1,0 +1,18 @@
+30398:ℹ [6152/6152] Built LogicUnity.CrossRepo.RoadCrossRootWalkLimitRun (21s)
+30399:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:105:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.missed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+30400:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:106:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.missed_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+30401:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:107:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.missed_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+30402:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:108:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.ss_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+30403:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:109:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cap_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+30404:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:110:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.letterBase_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+30405:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:111:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.same_denotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+30406:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:112:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.missed_from_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+30407:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:113:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cap_from_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+30408:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:114:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.letterBase_from_tape' depends on axioms: [propext,
+30411:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:115:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.move_lt_twin' depends on axioms: [propext, Quot.sound]
+30412:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:116:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.twin_lt_cap' depends on axioms: [propext, Quot.sound]
+30413:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:117:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cap_lt_letter' depends on axioms: [propext, Quot.sound]
+30414:info: LogicUnity/CrossRepo/RoadCrossRootWalkLimitRun.lean:118:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.letter_lt_letterBase' depends on axioms: [propext, Quot.sound]
+30415:Build completed successfully (6152 jobs).
+30416:EXIT 0 ; PEAK anonymous memory of a descendant: 1210772 kB
+30418:real	0m26.453s

@@ -1,0 +1,5 @@
+27264:ℹ [5827/5827] Built LogicUnity.CrossRepo.RoadCrossRootCalcCore (2.6s)
+27268:Build completed successfully (5827 jobs).
+LogicUnity/CrossRepo/RoadCrossRootCalcCore.lean:98:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.core_tape' depends on axioms: [propext, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcCore.lean:99:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.transSrc_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity/CrossRepo/RoadCrossRootCalcCore.lean:100:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.indexed_free_base' depends on axioms: [propext, Classical.choice, Quot.sound]

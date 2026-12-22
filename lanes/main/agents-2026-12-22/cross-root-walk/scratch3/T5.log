@@ -1,0 +1,8 @@
+missed is closeOver first atom: true
+missed: rows 41 least fuel 29 root 0 steps 29 = twinWalk true
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33]
+(ss): rows 57 least fuel 29 root 0 steps 29 = twinWalk true
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 33,.call 0,.call 0,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33,.call 0,.cut 33]
+cap(s): rows 42: no result for fuel in [82,100)
+letter base, s: rows 62 least fuel 35 root 0 steps 35 = twinWalk false
+  [.call 0,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 27,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 32,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 37,.call 0,.cut 54,.call 0,.call 0,.call 0,.cut 54,.call 0,.cut 54,.call 0,.cut 54,.call 0,.cut 54]

@@ -888,6 +888,92 @@ import LogicUnity.CrossRepo.DotWilkenOrdinaryWeakLowOrder
 import LogicUnity.CrossRepo.DotWilkenOrdinaryWeakLowFinite
 import LogicUnity.CrossRepo.DotWilkenOrdinaryWeakLowWall
 import LogicUnity.CrossRepo.DotWilkenOrdinaryWeakComplete
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientRaw
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientTail
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientCaps
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientDetector
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientRead
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientRealize
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientReflect
+import LogicUnity.CrossRepo.DotWilkenMovingCoefficientComplete
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientStep
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientWord
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientCell
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientRealize
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientSupport
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientReflect
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientComplete
+import LogicUnity.CrossRepo.DotWilkenCompositeCoefficientCofinal
+import LogicUnity.CrossRepo.DotWilkenArbitraryBandCaps
+import LogicUnity.CrossRepo.DotWilkenArbitraryBandRoom
+import LogicUnity.CrossRepo.DotWilkenArbitraryBandCopy
+import LogicUnity.CrossRepo.DotWilkenArbitraryBandClimb
+import LogicUnity.CrossRepo.DotWilkenArbitraryBandClosed
+import LogicUnity.CrossRepo.DotWilkenLimitInnerCell
+import LogicUnity.CrossRepo.DotWilkenLimitInnerOuter
+import LogicUnity.CrossRepo.DotWilkenLimitInnerRead
+import LogicUnity.CrossRepo.DotWilkenLimitInnerGrid
+import LogicUnity.CrossRepo.DotWilkenLimitInnerMark
+import LogicUnity.CrossRepo.DotWilkenLimitInnerPoint
+import LogicUnity.CrossRepo.DotWilkenLimitInnerSupport
+import LogicUnity.CrossRepo.DotWilkenLimitInnerPrefix
+import LogicUnity.CrossRepo.DotWilkenLimitInnerFan
+import LogicUnity.CrossRepo.DotWilkenLimitInnerBadge
+import LogicUnity.CrossRepo.DotWilkenLimitInnerPacket
+import LogicUnity.CrossRepo.DotWilkenLimitInnerRank
+import LogicUnity.CrossRepo.DotWilkenLimitInnerAnchor
+import LogicUnity.CrossRepo.DotWilkenPostLimitVertexForward
+import LogicUnity.CrossRepo.DotWilkenPostLimitVertexLocation
+import LogicUnity.CrossRepo.DotWilkenPostLimitVertexCarry
+import LogicUnity.CrossRepo.DotWilkenPostLimitVertexExact
+import LogicUnity.CrossRepo.DotWilkenPostLimitVertexRepaired
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterGrid
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterCell
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterWide
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterRead
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterPrefix
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterSuffix
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterBadge
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterPacket
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterRank
+import LogicUnity.CrossRepo.DotWilkenSuccessorOuterFirst
+import LogicUnity.CrossRepo.DotWilkenAckermannFirstForward
+import LogicUnity.CrossRepo.DotWilkenAckermannFirstLocation
+import LogicUnity.CrossRepo.DotWilkenAckermannFirstArithmetic
+import LogicUnity.CrossRepo.DotWilkenAckermannFirstCoverage
+import LogicUnity.CrossRepo.DotWilkenAckermannFirstComplete
+import LogicUnity.CrossRepo.DotWilkenTernaryTerminalSquare
+import LogicUnity.CrossRepo.DotWilkenTernaryTerminalRepaired
+import LogicUnity.CrossRepo.DotWilkenTernaryTerminalNative
+import LogicUnity.CrossRepo.DotWilkenTernaryTerminalComplete
+import LogicUnity.CrossRepo.DotWilkenAckermannEndpointRaw
+import LogicUnity.CrossRepo.DotWilkenAckermannEndpointExact
+import LogicUnity.CrossRepo.DotWilkenAckermannEndpointRepaired
+import LogicUnity.CrossRepo.DotWilkenAckermannWeak
+import LogicUnity.CrossRepo.DotWilkenAckermannWeakComplete
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseGrid
+import LogicUnity.CrossRepo.DotWilkenNonweakPhasePrefix
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseBaseline
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseSuffix
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseBadge
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseNormalize
+import LogicUnity.CrossRepo.DotWilkenNonweakPhasePacket
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseRoom
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseForward
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseExact
+import LogicUnity.CrossRepo.DotWilkenNonweakPhaseProper
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseGrid
+import LogicUnity.CrossRepo.DotWilkenBinaryPhasePrefix
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseBaseline
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseSuffix
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseBadge
+import LogicUnity.CrossRepo.DotWilkenBinaryPhasePacket
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseTransfer
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseRoomAll
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseForward
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseDerivative
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseExact
+import LogicUnity.CrossRepo.DotWilkenBinaryPhaseComplete
 import LogicUnity.CrossRepo.MixedIterUlt
 import LogicUnity.CrossRepo.JointPinsRoom
 import LogicUnity.CrossRepo.JointPinsHighCopy
@@ -3475,6 +3561,122 @@ import LogicUnity.CrossRepo.WilkenIntervalGammaStep
 import LogicUnity.CrossRepo.WilkenIntervalNativeGamma
 import LogicUnity.CrossRepo.WilkenIntervalPhase
 import LogicUnity.CrossRepo.WilkenIntervalPhaseDvd
+import LogicUnity.CrossRepo.WilkenIntervalBeforeGammaFixed
+import LogicUnity.CrossRepo.WilkenIntervalBinaryRepair
+import LogicUnity.CrossRepo.WilkenIntervalGammaLocal
+import LogicUnity.CrossRepo.WilkenIntervalGammaParameters
+import LogicUnity.CrossRepo.WilkenIntervalGammaRepair
+import LogicUnity.CrossRepo.WilkenIntervalOperand
+import LogicUnity.CrossRepo.WilkenIntervalParameters
+import LogicUnity.CrossRepo.WilkenIntervalPolyDegree
+import LogicUnity.CrossRepo.WilkenIntervalPolynomial
+import LogicUnity.CrossRepo.WilkenIntervalGammaOmega
+import LogicUnity.CrossRepo.WilkenIntervalGammaPhase
+import LogicUnity.CrossRepo.WilkenIntervalGammaShape
+import LogicUnity.CrossRepo.WilkenIntervalGrid
+import LogicUnity.CrossRepo.WilkenIntervalGridForce
+import LogicUnity.CrossRepo.WilkenIntervalGridOnly
+import LogicUnity.CrossRepo.WilkenIntervalGridPull
+import LogicUnity.CrossRepo.WilkenIntervalLevel
+import LogicUnity.CrossRepo.WilkenIntervalLevelAdd
+import LogicUnity.CrossRepo.WilkenIntervalPhaseBoth
+import LogicUnity.CrossRepo.WilkenIntervalPhaseCarry
+import LogicUnity.CrossRepo.WilkenIntervalPhaseGrid
+import LogicUnity.CrossRepo.WilkenIntervalSecondPlane
+import LogicUnity.CrossRepo.LineagesDepth
+import LogicUnity.CrossRepo.LineagesHigher
+import LogicUnity.CrossRepo.WilkenIntervalDiagonal
+import LogicUnity.CrossRepo.LineagesActive
+import LogicUnity.CrossRepo.LineagesClassification
+import LogicUnity.CrossRepo.LineagesMixed
+import LogicUnity.CrossRepo.LineagesUniform
+import LogicUnity.CrossRepo.LineagesObstruction
+import LogicUnity.CrossRepo.LineagesLastRow
+import LogicUnity.CrossRepo.LineagesAnchor
+import LogicUnity.CrossRepo.LineagesBaseCore
+import LogicUnity.CrossRepo.LineagesTranslate
+import LogicUnity.CrossRepo.LineagesBlocks
+import LogicUnity.CrossRepo.LineagesForks
+import LogicUnity.CrossRepo.LineagesFiniteBlocks
+import LogicUnity.CrossRepo.LineagesLimitFork
+import LogicUnity.CrossRepo.LineagesTargets
+import LogicUnity.CrossRepo.LineagesLimitBlocks
+import LogicUnity.CrossRepo.LineagesComparison
+import LogicUnity.CrossRepo.LineagesRestriction
+import LogicUnity.CrossRepo.LineagesImage
+import LogicUnity.CrossRepo.LineagesRepetition
+import LogicUnity.CrossRepo.LineagesFlat
+import LogicUnity.CrossRepo.LineagesDonor
+import LogicUnity.CrossRepo.LineagesStar
+import LogicUnity.CrossRepo.LineagesSplice
+import LogicUnity.CrossRepo.LineagesEnclosure
+import LogicUnity.CrossRepo.LineagesSplit
+import LogicUnity.CrossRepo.LineagesFit
+import LogicUnity.CrossRepo.LineagesDrop
+import LogicUnity.CrossRepo.LineagesRootFit
+import LogicUnity.CrossRepo.LineagesNextTest
+import LogicUnity.CrossRepo.LineagesCycles
+import LogicUnity.CrossRepo.LineagesTable
+import LogicUnity.CrossRepo.LineagesRead
+import LogicUnity.CrossRepo.LineagesCarry
+import LogicUnity.CrossRepo.LineagesPromote
+import LogicUnity.CrossRepo.LineagesMarker
+import LogicUnity.CrossRepo.LineagesLong
+import LogicUnity.CrossRepo.LineagesTower
+import LogicUnity.CrossRepo.LineagesCopies
+import LogicUnity.CrossRepo.LineagesMeasure
+import LogicUnity.CrossRepo.LineagesLevelFit
+import LogicUnity.CrossRepo.LineagesLevelCompare
+import LogicUnity.CrossRepo.LineagesShort
+import LogicUnity.CrossRepo.LineagesBudget
+import LogicUnity.CrossRepo.LineagesCache
+import LogicUnity.CrossRepo.LineagesRadius
+import LogicUnity.CrossRepo.LineagesParameters
+import LogicUnity.CrossRepo.LineagesBench
+import LogicUnity.CrossRepo.LineagesLocality
+import LogicUnity.CrossRepo.LineagesVariable
+import LogicUnity.CrossRepo.LineagesUnion
+import LogicUnity.CrossRepo.LineagesScale
+import LogicUnity.CrossRepo.LineagesRunIndex
+import LogicUnity.CrossRepo.LineagesFrame
+import LogicUnity.CrossRepo.PointerCoverFlow
+import LogicUnity.CrossRepo.PointerCoverProduct
+import LogicUnity.CrossRepo.PointerCoverAct
+import LogicUnity.CrossRepo.PointerCoverProfile
+import LogicUnity.CrossRepo.PointerCoverSweep
+import LogicUnity.CrossRepo.PointerCoverScript
+import LogicUnity.CrossRepo.PointerCoverEliminate
+import LogicUnity.CrossRepo.PointerCoverRebase
+import LogicUnity.CrossRepo.PointerCoverEvaluate
+import LogicUnity.CrossRepo.PointerCoverAll
+import LogicUnity.CrossRepo.PointerCoverCompare
+import LogicUnity.CrossRepo.PointerCoverLayout
+import LogicUnity.CrossRepo.PointerCoverLayoutShift
+import LogicUnity.CrossRepo.PointerCoverLayoutCopies
+import LogicUnity.CrossRepo.PointerCoverSubstitution
+import LogicUnity.CrossRepo.PointerCoverWeighted
+import LogicUnity.CrossRepo.PointerCoverMoving
+import LogicUnity.CrossRepo.PointerCoverSegment
+import LogicUnity.CrossRepo.PointerCoverIndex
+import LogicUnity.CrossRepo.PointerCoverTail
+import LogicUnity.CrossRepo.PointerCoverThree
+import LogicUnity.CrossRepo.PointerCoverThreeRank
+import LogicUnity.CrossRepo.PointerCoverRecursive
+import LogicUnity.CrossRepo.PointerCoverUniform
+import LogicUnity.CrossRepo.PointerCoverCeiling
+import LogicUnity.CrossRepo.PointerCoverCofinality
+import LogicUnity.CrossRepo.PointerCoverBases
+import LogicUnity.CrossRepo.PointerCoverFour
+import LogicUnity.CrossRepo.PointerCoverPromotion
+import LogicUnity.CrossRepo.PointerCoverMixed
+import LogicUnity.CrossRepo.PointerCoverLocal
+import LogicUnity.CrossRepo.PointerCoverTower
+import LogicUnity.CrossRepo.PointerCoverDepth
+import LogicUnity.CrossRepo.PointerCoverSharp
+import LogicUnity.CrossRepo.PointerCoverGentzen
+import LogicUnity.CrossRepo.PointerCoverFinite
+import LogicUnity.CrossRepo.PointerCoverSearch
+import LogicUnity.CrossRepo.PaUseGentzenDescent
 import LogicUnity.CrossRepo.AppPartialCopy
 import LogicUnity.CrossRepo.AppSemanticCompletion
 
@@ -4170,6 +4372,93 @@ run_cmd do
     `LogicUnity.CrossRepo.DotWilkenOrdinaryWeakLowFinite,
     `LogicUnity.CrossRepo.DotWilkenOrdinaryWeakLowWall,
     `LogicUnity.CrossRepo.DotWilkenOrdinaryWeakComplete,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientRaw,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientTail,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientCaps,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientDetector,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientRead,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientRealize,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientReflect,
+    `LogicUnity.CrossRepo.DotWilkenMovingCoefficientComplete,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientStep,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientWord,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientCell,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientRealize,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientSupport,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientReflect,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientComplete,
+    `LogicUnity.CrossRepo.DotWilkenCompositeCoefficientCofinal,
+    `LogicUnity.CrossRepo.DotWilkenArbitraryBandCaps,
+    `LogicUnity.CrossRepo.DotWilkenArbitraryBandRoom,
+    `LogicUnity.CrossRepo.DotWilkenArbitraryBandCopy,
+    `LogicUnity.CrossRepo.DotWilkenArbitraryBandClimb,
+    `LogicUnity.CrossRepo.DotWilkenArbitraryBandClosed] ++
+    #[
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerCell,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerOuter,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerRead,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerGrid,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerMark,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerPoint,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerSupport,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerPrefix,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerFan,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerBadge,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerPacket,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerRank,
+    `LogicUnity.CrossRepo.DotWilkenLimitInnerAnchor,
+    `LogicUnity.CrossRepo.DotWilkenPostLimitVertexForward,
+    `LogicUnity.CrossRepo.DotWilkenPostLimitVertexLocation,
+    `LogicUnity.CrossRepo.DotWilkenPostLimitVertexCarry,
+    `LogicUnity.CrossRepo.DotWilkenPostLimitVertexExact,
+    `LogicUnity.CrossRepo.DotWilkenPostLimitVertexRepaired,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterGrid,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterCell,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterWide,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterRead,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterPrefix,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterSuffix,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterBadge,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterPacket,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterRank,
+    `LogicUnity.CrossRepo.DotWilkenSuccessorOuterFirst,
+    `LogicUnity.CrossRepo.DotWilkenAckermannFirstForward,
+    `LogicUnity.CrossRepo.DotWilkenAckermannFirstLocation,
+    `LogicUnity.CrossRepo.DotWilkenAckermannFirstArithmetic,
+    `LogicUnity.CrossRepo.DotWilkenAckermannFirstCoverage,
+    `LogicUnity.CrossRepo.DotWilkenAckermannFirstComplete,
+    `LogicUnity.CrossRepo.DotWilkenTernaryTerminalSquare,
+    `LogicUnity.CrossRepo.DotWilkenTernaryTerminalRepaired,
+    `LogicUnity.CrossRepo.DotWilkenTernaryTerminalNative,
+    `LogicUnity.CrossRepo.DotWilkenTernaryTerminalComplete,
+    `LogicUnity.CrossRepo.DotWilkenAckermannEndpointRaw,
+    `LogicUnity.CrossRepo.DotWilkenAckermannEndpointExact,
+    `LogicUnity.CrossRepo.DotWilkenAckermannEndpointRepaired,
+    `LogicUnity.CrossRepo.DotWilkenAckermannWeak,
+    `LogicUnity.CrossRepo.DotWilkenAckermannWeakComplete,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseGrid,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhasePrefix,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseBaseline,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseSuffix,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseBadge,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseNormalize,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhasePacket,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseRoom,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseForward,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseExact,
+    `LogicUnity.CrossRepo.DotWilkenNonweakPhaseProper,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseGrid,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhasePrefix,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseBaseline,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseSuffix,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseBadge,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhasePacket,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseTransfer,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseRoomAll,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseForward,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseDerivative,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseExact,
+    `LogicUnity.CrossRepo.DotWilkenBinaryPhaseComplete,
     `LogicUnity.CrossRepo.MixedIterUlt,
     `LogicUnity.CrossRepo.JointPinsRoom,
     `LogicUnity.CrossRepo.JointPinsHighCopy,
@@ -4190,8 +4479,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsFirstCut,
     `LogicUnity.CrossRepo.JointPinsOverlapClosure,
     `LogicUnity.CrossRepo.JointPinsQiCut,
-    `LogicUnity.CrossRepo.JointPinsQiCertificateCut] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsQiCertificateCut,
     `LogicUnity.CrossRepo.JointPinsEqualStride,
     `LogicUnity.CrossRepo.JointPinsStrideInterpolation,
     `LogicUnity.CrossRepo.JointPinsShiftChart,
@@ -4205,7 +4493,8 @@ run_cmd do
     `LogicUnity.CrossRepo.ImageCoreInteriorBound,
     `LogicUnity.CrossRepo.ImageCoreChangeTop,
     `LogicUnity.CrossRepo.ImageCoreTerminal,
-    `LogicUnity.CrossRepo.ImageCorePositiveStages,
+    `LogicUnity.CrossRepo.ImageCorePositiveStages] ++
+    #[
     `LogicUnity.CrossRepo.ImageCoreStageSplice,
     `LogicUnity.CrossRepo.ImageCorePositiveLimit,
     `LogicUnity.CrossRepo.ImageCoreLocalCopy,
@@ -4291,8 +4580,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsPairPatch,
     `LogicUnity.CrossRepo.JointPinsPairGraph,
     `LogicUnity.CrossRepo.JointPinsPairReplies,
-    `LogicUnity.CrossRepo.JointPinsPairImages] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsPairImages,
     `LogicUnity.CrossRepo.JointPinsPairTower,
     `LogicUnity.CrossRepo.JointPinsPairDiagonal,
     `LogicUnity.CrossRepo.JointPinsProductIndex,
@@ -4306,7 +4594,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsProductCarrier,
     `LogicUnity.CrossRepo.JointPinsProductMeasured,
     `LogicUnity.CrossRepo.JointPinsProductLD,
-    `LogicUnity.CrossRepo.JointPinsIntervalWords,
+    `LogicUnity.CrossRepo.JointPinsIntervalWords] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsIntervalProducts,
     `LogicUnity.CrossRepo.JointPinsIntervalTest,
     `LogicUnity.CrossRepo.JointPinsIntervalProbe,
@@ -4392,8 +4681,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsFullLimitNormal,
     `LogicUnity.CrossRepo.JointPinsFullLimitErase,
     `LogicUnity.CrossRepo.JointPinsFullLimitNoExtra,
-    `LogicUnity.CrossRepo.JointPinsFullLimitTransform] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsFullLimitTransform,
     `LogicUnity.CrossRepo.JointPinsFullLimitSlots,
     `LogicUnity.CrossRepo.JointPinsFullLimitStageSystem,
     `LogicUnity.CrossRepo.JointPinsFullLimitStageDescend,
@@ -4407,7 +4695,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsFullLimitStageNatural,
     `LogicUnity.CrossRepo.JointPinsFullLimitStageRoots,
     `LogicUnity.CrossRepo.JointPinsFullLimitStageFactors,
-    `LogicUnity.CrossRepo.JointPinsFullLimitStageCriterion,
+    `LogicUnity.CrossRepo.JointPinsFullLimitStageCriterion] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsFullLimitStageWindow,
     `LogicUnity.CrossRepo.JointPinsFullLimitStageCompile,
     `LogicUnity.CrossRepo.JointPinsFullLimitStageWord,
@@ -4493,8 +4782,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderChains,
     `LogicUnity.CrossRepo.ConeDownGlobalLocalTest,
     `LogicUnity.CrossRepo.ConeDownGlobalVisible,
-    `LogicUnity.CrossRepo.ConeDownGlobalUniformOrbit] ++
-    #[
+    `LogicUnity.CrossRepo.ConeDownGlobalUniformOrbit,
     `LogicUnity.CrossRepo.ConeDownGlobalUniformNodes,
     `LogicUnity.CrossRepo.ConeDownGlobalUniformRead,
     `LogicUnity.CrossRepo.ConeDownGlobalDescent,
@@ -4508,7 +4796,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureLoss,
     `LogicUnity.CrossRepo.JointPinsCardinalPseudo,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftPins,
-    `LogicUnity.CrossRepo.ConeWilkenUpperNest,
+    `LogicUnity.CrossRepo.ConeWilkenUpperNest] ++
+    #[
     `LogicUnity.CrossRepo.ConeWilkenUpperWindow,
     `LogicUnity.CrossRepo.ConeWilkenUpperTerms,
     `LogicUnity.CrossRepo.ConeWilkenUpperCompare,
@@ -4594,8 +4883,7 @@ run_cmd do
     `LogicUnity.CrossRepo.HeightWilkenTraceBound,
     `LogicUnity.CrossRepo.HeightWilkenTraceEqual,
     `LogicUnity.CrossRepo.HeightWilkenTraceFill,
-    `LogicUnity.CrossRepo.HeightWilkenTraceHull] ++
-    #[
+    `LogicUnity.CrossRepo.HeightWilkenTraceHull,
     `LogicUnity.CrossRepo.HeightWilkenTraceJump,
     `LogicUnity.CrossRepo.HeightWilkenTraceJumpBound,
     `LogicUnity.CrossRepo.HeightWilkenTraceJumpCall,
@@ -4609,7 +4897,8 @@ run_cmd do
     `LogicUnity.CrossRepo.HeightWilkenTraceSmaller,
     `LogicUnity.CrossRepo.HeightWilkenTraceSuffix,
     `LogicUnity.CrossRepo.HeightWilkenTraceTerminal,
-    `LogicUnity.CrossRepo.HeightWilkenTraceTransfer,
+    `LogicUnity.CrossRepo.HeightWilkenTraceTransfer] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsWellorderArrows,
     `LogicUnity.CrossRepo.JointPinsWellorderBand,
     `LogicUnity.CrossRepo.JointPinsWellorderCanonical,
@@ -4695,8 +4984,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureInterval,
     `LogicUnity.CrossRepo.JointPinsClosureMark,
     `LogicUnity.CrossRepo.JointPinsClosurePair,
-    `LogicUnity.CrossRepo.JointPinsClosurePins] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosurePins,
     `LogicUnity.CrossRepo.JointPinsClosureWard,
     `LogicUnity.CrossRepo.JointPinsWellorderElementarity,
     `LogicUnity.CrossRepo.JointPinsWellorderEquations,
@@ -4710,7 +4998,8 @@ run_cmd do
     `LogicUnity.CrossRepo.HeightWilkenTraceDescriptor,
     `LogicUnity.CrossRepo.HeightWilkenTraceDescriptorBound,
     `LogicUnity.CrossRepo.HeightWilkenTraceEncode,
-    `LogicUnity.CrossRepo.HeightWilkenTraceEnds,
+    `LogicUnity.CrossRepo.HeightWilkenTraceEnds] ++
+    #[
     `LogicUnity.CrossRepo.HeightWilkenTraceEndsCopy,
     `LogicUnity.CrossRepo.HeightWilkenTraceFocus,
     `LogicUnity.CrossRepo.HeightWilkenTraceFocusCopy,
@@ -4796,8 +5085,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosurePull,
     `LogicUnity.CrossRepo.JointPinsClosureQuad,
     `LogicUnity.CrossRepo.JointPinsClosureReset,
-    `LogicUnity.CrossRepo.JointPinsClosureReturn] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosureReturn,
     `LogicUnity.CrossRepo.JointPinsClosureRoofChain,
     `LogicUnity.CrossRepo.JointPinsClosureShorten,
     `LogicUnity.CrossRepo.JointPinsClosureSuccessor,
@@ -4811,7 +5099,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderFinite,
     `LogicUnity.CrossRepo.JointPinsWellorderFirst,
     `LogicUnity.CrossRepo.JointPinsWellorderForm,
-    `LogicUnity.CrossRepo.JointPinsWellorderGraphs,
+    `LogicUnity.CrossRepo.JointPinsWellorderGraphs] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsWellorderHeight,
     `LogicUnity.CrossRepo.JointPinsWellorderHierarchy,
     `LogicUnity.CrossRepo.JointPinsWellorderHorizon,
@@ -4897,8 +5186,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureAligned,
     `LogicUnity.CrossRepo.JointPinsClosureFiniteBand,
     `LogicUnity.CrossRepo.JointPinsClosureBandReset,
-    `LogicUnity.CrossRepo.JointPinsClosureBandStep] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosureBandStep,
     `LogicUnity.CrossRepo.JointPinsClosureBandLaw,
     `LogicUnity.CrossRepo.JointPinsClosureCutSuccessors,
     `LogicUnity.CrossRepo.JointPinsClosureStarts,
@@ -4912,7 +5200,8 @@ run_cmd do
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftReiterate,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftStageRoot,
     `LogicUnity.CrossRepo.JointPinsClosureAlignAbove,
-    `LogicUnity.CrossRepo.JointPinsClosureAlignLimit,
+    `LogicUnity.CrossRepo.JointPinsClosureAlignLimit] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsClosureFailureAfterCut,
     `LogicUnity.CrossRepo.JointPinsClosureFirstBlock,
     `LogicUnity.CrossRepo.JointPinsClosureFirstGuard,
@@ -4998,8 +5287,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsRankPairLabels,
     `LogicUnity.CrossRepo.JointPinsRankPairTransfer,
     `LogicUnity.CrossRepo.JointPinsRankSingleProbe,
-    `LogicUnity.CrossRepo.JointPinsRankSingleRecovery] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsRankSingleRecovery,
     `LogicUnity.CrossRepo.JointPinsRankReindexWords,
     `LogicUnity.CrossRepo.JointPinsRankReindexPeel,
     `LogicUnity.CrossRepo.JointPinsRankReindexLocal,
@@ -5013,7 +5301,8 @@ run_cmd do
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftForestLift,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftBlankPivots,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftRecognition,
-    `LogicUnity.CrossRepo.ImageCoreCofinalLiftSixPoint,
+    `LogicUnity.CrossRepo.ImageCoreCofinalLiftSixPoint] ++
+    #[
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftLeading,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftRootedLoss,
     `LogicUnity.CrossRepo.JointPinsRankReindexArrow,
@@ -5099,8 +5388,7 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathVeblen,
     `LogicUnity.CrossRepo.BOPathElimination,
     `LogicUnity.CrossRepo.BOPathFiniteBounds,
-    `LogicUnity.CrossRepo.BOPathCeiling] ++
-    #[
+    `LogicUnity.CrossRepo.BOPathCeiling,
     `LogicUnity.CrossRepo.BOPathEffective,
     `LogicUnity.CrossRepo.JointPinsClosureLevelPair,
     `LogicUnity.CrossRepo.JointPinsClosureSinglePoint,
@@ -5114,7 +5402,8 @@ run_cmd do
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftWidthForests,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftWeightedForests,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftStepCopies,
-    `LogicUnity.CrossRepo.ImageCoreCofinalLiftSegmentForests,
+    `LogicUnity.CrossRepo.ImageCoreCofinalLiftSegmentForests] ++
+    #[
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftSegmentLift,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftWidthDrops,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftCompetingWidths,
@@ -5200,8 +5489,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderMonogenic,
     `LogicUnity.CrossRepo.JointPinsWellorderOneParameter,
     `LogicUnity.CrossRepo.JointPinsWellorderProblem,
-    `LogicUnity.CrossRepo.JointPinsWellorderSample] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsWellorderSample,
     `LogicUnity.CrossRepo.JointPinsWellorderSquareOrder,
     `LogicUnity.CrossRepo.JointPinsWellorderSqueeze,
     `LogicUnity.CrossRepo.JointPinsWellorderThreshold,
@@ -5215,7 +5503,8 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathAboveScheme,
     `LogicUnity.CrossRepo.BOPathAboveSupremum,
     `LogicUnity.CrossRepo.BOPathSeriesCanonical,
-    `LogicUnity.CrossRepo.BOPathSeriesChain,
+    `LogicUnity.CrossRepo.BOPathSeriesChain] ++
+    #[
     `LogicUnity.CrossRepo.BOPathSeriesCutoff,
     `LogicUnity.CrossRepo.BOPathSeriesEnumerate,
     `LogicUnity.CrossRepo.BOPathSeriesHeights,
@@ -5301,8 +5590,7 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathWordRelative,
     `LogicUnity.CrossRepo.BOPathWordSpectrum,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftFirstDifference,
-    `LogicUnity.CrossRepo.ImageCoreCofinalLiftFirstLabels] ++
-    #[
+    `LogicUnity.CrossRepo.ImageCoreCofinalLiftFirstLabels,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftInterior,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftInteriorRows,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftRootPins,
@@ -5316,7 +5604,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderOrdinals,
     `LogicUnity.CrossRepo.JointPinsWellorderPlateau,
     `LogicUnity.CrossRepo.JointPinsWellorderRankCut,
-    `LogicUnity.CrossRepo.JointPinsWellorderRefutationHeight,
+    `LogicUnity.CrossRepo.JointPinsWellorderRefutationHeight] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsWellorderSeedGap,
     `LogicUnity.CrossRepo.JointPinsWellorderSeedLaws,
     `LogicUnity.CrossRepo.JointPinsWellorderSeedOrder,
@@ -5402,8 +5691,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderSeparated,
     `LogicUnity.CrossRepo.JointPinsWellorderSeparator,
     `LogicUnity.CrossRepo.BOPathSeriesDouble,
-    `LogicUnity.CrossRepo.BOPathSeriesPowerOrder] ++
-    #[
+    `LogicUnity.CrossRepo.BOPathSeriesPowerOrder,
     `LogicUnity.CrossRepo.BOPathSeriesUniform,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftLastPin,
     `LogicUnity.CrossRepo.JointPinsClosureCutEnd,
@@ -5417,7 +5705,8 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathProductEpsilon,
     `LogicUnity.CrossRepo.BOPathProductExponential,
     `LogicUnity.CrossRepo.BOPathProductIteration,
-    `LogicUnity.CrossRepo.BOPathProductPlace,
+    `LogicUnity.CrossRepo.BOPathProductPlace] ++
+    #[
     `LogicUnity.CrossRepo.BOPathProductPredecessor,
     `LogicUnity.CrossRepo.BOPathProductSelf,
     `LogicUnity.CrossRepo.BOPathProductSelfLimit,
@@ -5503,8 +5792,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderHeightCriterion,
     `LogicUnity.CrossRepo.JointPinsWellorderLiftDilator,
     `LogicUnity.CrossRepo.JointPinsWellorderProfiles,
-    `LogicUnity.CrossRepo.JointPinsWellorderSafeType] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsWellorderSafeType,
     `LogicUnity.CrossRepo.JointPinsWellorderSameOrder,
     `LogicUnity.CrossRepo.JointPinsWellorderSameProfiles,
     `LogicUnity.CrossRepo.JointPinsWellorderSampledLimit,
@@ -5518,7 +5806,8 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathIndexLevels,
     `LogicUnity.CrossRepo.BOPathIndexMove,
     `LogicUnity.CrossRepo.BOPathIndexNewLine,
-    `LogicUnity.CrossRepo.BOPathIndexOrbit,
+    `LogicUnity.CrossRepo.BOPathIndexOrbit] ++
+    #[
     `LogicUnity.CrossRepo.BOPathIndexPass,
     `LogicUnity.CrossRepo.BOPathIndexSeed,
     `LogicUnity.CrossRepo.BOPathIndexStart,
@@ -5604,8 +5893,7 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathArityStandard,
     `LogicUnity.CrossRepo.BOPathArityTranslate,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftAnchoredDescent,
-    `LogicUnity.CrossRepo.ImageCoreCofinalLiftFirstBoundary] ++
-    #[
+    `LogicUnity.CrossRepo.ImageCoreCofinalLiftFirstBoundary,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftFloor,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftFloorTransfer,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftRoomRigidity,
@@ -5619,7 +5907,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderWindowPlaces,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowShift,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowWidth,
-    `LogicUnity.CrossRepo.JointPinsClosureInternal,
+    `LogicUnity.CrossRepo.JointPinsClosureInternal] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsClosureAbsolute,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftRootFloors,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowLower,
@@ -5705,8 +5994,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderWindowRise,
     `LogicUnity.CrossRepo.BOPathPositionBounds,
     `LogicUnity.CrossRepo.BOPathSeriesAxis,
-    `LogicUnity.CrossRepo.BOPathSeriesCapacity] ++
-    #[
+    `LogicUnity.CrossRepo.BOPathSeriesCapacity,
     `LogicUnity.CrossRepo.BOPathSeriesExact,
     `LogicUnity.CrossRepo.BOPathSeriesExpressions,
     `LogicUnity.CrossRepo.BOPathSeriesLarge,
@@ -5720,7 +6008,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsCardinalUnaryTotal,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowBoundary,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowEnumerate,
-    `LogicUnity.CrossRepo.JointPinsWellorderWindowFiber,
+    `LogicUnity.CrossRepo.JointPinsWellorderWindowFiber] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsWellorderWindowIncrease,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowKeys,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowPad,
@@ -5806,8 +6095,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsCardinalDoubleLand,
     `LogicUnity.CrossRepo.JointPinsCardinalDoubleOrder,
     `LogicUnity.CrossRepo.JointPinsCardinalDoublePayload,
-    `LogicUnity.CrossRepo.JointPinsWellorderWindowDerivative] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsWellorderWindowDerivative,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowRound,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowUniform,
     `LogicUnity.CrossRepo.BOPathSuccessorBound,
@@ -5821,7 +6109,8 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathSuccessorStretch,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftFirstRequest,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftPairedBasic,
-    `LogicUnity.CrossRepo.ImageCoreCofinalLiftPairedRows,
+    `LogicUnity.CrossRepo.ImageCoreCofinalLiftPairedRows] ++
+    #[
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftPairedThinning,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftSinglePointer,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftSkipStable,
@@ -5907,8 +6196,7 @@ run_cmd do
     `LogicUnity.CrossRepo.BOPathProjectionAdd,
     `LogicUnity.CrossRepo.BOPathProjectionDichotomy,
     `LogicUnity.CrossRepo.BOPathProjectionFront,
-    `LogicUnity.CrossRepo.BOPathProjectionOpening] ++
-    #[
+    `LogicUnity.CrossRepo.BOPathProjectionOpening,
     `LogicUnity.CrossRepo.BOPathProjectionTower,
     `LogicUnity.CrossRepo.BOPathProjectionUpper,
     `LogicUnity.CrossRepo.JointPinsClosureActiveCopy,
@@ -5922,7 +6210,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureActiveTerminal,
     `LogicUnity.CrossRepo.JointPinsClosureExactTransport,
     `LogicUnity.CrossRepo.JointPinsClosureInsertMiddle,
-    `LogicUnity.CrossRepo.JointPinsCardinalPairActual,
+    `LogicUnity.CrossRepo.JointPinsCardinalPairActual] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsCardinalPairFill,
     `LogicUnity.CrossRepo.JointPinsCardinalPairInsert,
     `LogicUnity.CrossRepo.JointPinsCardinalPairLaws,
@@ -6008,8 +6297,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureFiniteEndFixed,
     `LogicUnity.CrossRepo.JointPinsClosureFiniteEndGuard,
     `LogicUnity.CrossRepo.JointPinsClosureFiniteEndPromote,
-    `LogicUnity.CrossRepo.JointPinsClosureFiniteEndResponse] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosureFiniteEndResponse,
     `LogicUnity.CrossRepo.JointPinsClosureFiniteEndRestart,
     `LogicUnity.CrossRepo.JointPinsClosureFiniteEndTop,
     `LogicUnity.CrossRepo.JointPinsCardinalFiniteClassification,
@@ -6023,7 +6311,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsCardinalFiniteShort,
     `LogicUnity.CrossRepo.JointPinsCardinalFiniteSufficient,
     `LogicUnity.CrossRepo.JointPinsCardinalFiniteThin,
-    `LogicUnity.CrossRepo.JointPinsCardinalFiniteUnbounded,
+    `LogicUnity.CrossRepo.JointPinsCardinalFiniteUnbounded] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsCardinalFiniteWellFounded,
     `LogicUnity.CrossRepo.JointPinsCardinalFiniteWindow,
     `LogicUnity.CrossRepo.JointPinsWellorderWindowColor,
@@ -6109,8 +6398,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsWellorderCore,
     `LogicUnity.CrossRepo.JointPinsWellorderCoreHeight,
     `LogicUnity.CrossRepo.JointPinsWellorderCoreLiftedRank,
-    `LogicUnity.CrossRepo.JointPinsWellorderCoreLiftedTight] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsWellorderCoreLiftedTight,
     `LogicUnity.CrossRepo.JointPinsWellorderCoreRange,
     `LogicUnity.CrossRepo.JointPinsWellorderCoreRead,
     `LogicUnity.CrossRepo.JointPinsWellorderCoreScale,
@@ -6124,7 +6412,8 @@ run_cmd do
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftAllPins,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftContactTable,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftPositiveTables,
-    `LogicUnity.CrossRepo.ImageCoreCofinalLiftTableTraces,
+    `LogicUnity.CrossRepo.ImageCoreCofinalLiftTableTraces] ++
+    #[
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftUniversalGuard,
     `LogicUnity.CrossRepo.JointPinsClosureMovingHold,
     `LogicUnity.CrossRepo.JointPinsClosurePostGuard,
@@ -6210,8 +6499,7 @@ run_cmd do
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftReflectionParts,
     `LogicUnity.CrossRepo.ImageCoreCofinalLiftReplyTests,
     `LogicUnity.CrossRepo.JointPinsClosureCoverMotion,
-    `LogicUnity.CrossRepo.JointPinsClosureInteriorFree] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosureInteriorFree,
     `LogicUnity.CrossRepo.JointPinsClosureLastBand,
     `LogicUnity.CrossRepo.JointPinsClosureRelativeEnd,
     `LogicUnity.CrossRepo.JointPinsClosureRelativeHold,
@@ -6225,7 +6513,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelCompose,
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelExtend,
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelFixed,
-    `LogicUnity.CrossRepo.JointPinsCardinalRelabelGap,
+    `LogicUnity.CrossRepo.JointPinsCardinalRelabelGap] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelLiteral,
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelLocal,
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelOld,
@@ -6311,8 +6600,7 @@ run_cmd do
     `LogicUnity.CrossRepo.WilkenLocationDominance,
     `LogicUnity.CrossRepo.WilkenLocationMu,
     `LogicUnity.CrossRepo.WilkenLocationPolynomial,
-    `LogicUnity.CrossRepo.JointPinsClosurePriorException] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosurePriorException,
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelMultiplicity,
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelOldFiber,
     `LogicUnity.CrossRepo.JointPinsCardinalRelabelRankFiber,
@@ -6326,7 +6614,8 @@ run_cmd do
     `LogicUnity.CrossRepo.StableCeilingRead,
     `LogicUnity.CrossRepo.StableCeilingShift,
     `LogicUnity.CrossRepo.PointerCoverPower,
-    `LogicUnity.CrossRepo.PointerCoverRank,
+    `LogicUnity.CrossRepo.PointerCoverRank] ++
+    #[
     `LogicUnity.CrossRepo.WilkenLocationClimb,
     `LogicUnity.CrossRepo.WilkenLocationCopy,
     `LogicUnity.CrossRepo.WilkenLocationGrid,
@@ -6412,8 +6701,7 @@ run_cmd do
     `LogicUnity.CrossRepo.WilkenLocationMarkBound,
     `LogicUnity.CrossRepo.WilkenLocationRange,
     `LogicUnity.CrossRepo.WilkenLocationThrough,
-    `LogicUnity.CrossRepo.JointPinsWellorderCoreBudgetRound] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsWellorderCoreBudgetRound,
     `LogicUnity.CrossRepo.JointPinsWellorderCoreDemand,
     `LogicUnity.CrossRepo.JointPinsWellorderCoreDemandRoute,
     `LogicUnity.CrossRepo.WilkenLocationInfinite,
@@ -6427,7 +6715,8 @@ run_cmd do
     `LogicUnity.CrossRepo.WilkenLocationLambda,
     `LogicUnity.CrossRepo.WilkenLocationLocal,
     `LogicUnity.CrossRepo.WilkenLocationTwoTerms,
-    `LogicUnity.CrossRepo.WilkenLocationLow,
+    `LogicUnity.CrossRepo.WilkenLocationLow] ++
+    #[
     `LogicUnity.CrossRepo.WilkenLocationLowFinite,
     `LogicUnity.CrossRepo.WilkenLocationLowOrder,
     `LogicUnity.CrossRepo.WilkenLocationLowWall,
@@ -6513,8 +6802,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureShieldedEnd,
     `LogicUnity.CrossRepo.JointPinsClosureShieldedFar,
     `LogicUnity.CrossRepo.JointPinsClosureShieldedGreatest,
-    `LogicUnity.CrossRepo.JointPinsClosureShieldedInput] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosureShieldedInput,
     `LogicUnity.CrossRepo.JointPinsClosureShieldedInterval,
     `LogicUnity.CrossRepo.JointPinsClosureShieldedLift,
     `LogicUnity.CrossRepo.JointPinsClosureShieldedLimit,
@@ -6528,7 +6816,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureShieldedShift,
     `LogicUnity.CrossRepo.JointPinsClosureShieldedTerminal,
     `LogicUnity.CrossRepo.JointPinsClosureShieldedTop,
-    `LogicUnity.CrossRepo.JointPinsClosureDoubleFirst,
+    `LogicUnity.CrossRepo.JointPinsClosureDoubleFirst] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsClosureDoublePassage,
     `LogicUnity.CrossRepo.JointPinsClosureDoubleReflect,
     `LogicUnity.CrossRepo.JointPinsClosureOverlap,
@@ -6614,8 +6903,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureRootLower,
     `LogicUnity.CrossRepo.JointPinsClosureChildBounds,
     `LogicUnity.CrossRepo.JointPinsClosureChildTest,
-    `LogicUnity.CrossRepo.JointPinsClosureInnerStep] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosureInnerStep,
     `LogicUnity.CrossRepo.JointPinsClosureInnerTest,
     `LogicUnity.CrossRepo.JointPinsClosureRelativeBlock,
     `LogicUnity.CrossRepo.JointPinsClosureRootChild,
@@ -6629,7 +6917,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureRootsExit,
     `LogicUnity.CrossRepo.JointPinsClosureClusterGap,
     `LogicUnity.CrossRepo.JointPinsClosureClusterSkip,
-    `LogicUnity.CrossRepo.JointPinsClosureInnerRigid,
+    `LogicUnity.CrossRepo.JointPinsClosureInnerRigid] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsClosureInnerSingle,
     `LogicUnity.CrossRepo.JointPinsClosureEarlierRoots,
     `LogicUnity.CrossRepo.JointPinsClosureRootCover,
@@ -6715,8 +7004,7 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosureClusterPassage,
     `LogicUnity.CrossRepo.JointPinsClosureClusterWindow,
     `LogicUnity.CrossRepo.JointPinsClosurePinBlock,
-    `LogicUnity.CrossRepo.JointPinsClosurePinReserve] ++
-    #[
+    `LogicUnity.CrossRepo.JointPinsClosurePinReserve,
     `LogicUnity.CrossRepo.JointPinsClosurePinStable,
     `LogicUnity.CrossRepo.JointPinsClosurePinBuild,
     `LogicUnity.CrossRepo.JointPinsClosurePinChild,
@@ -6730,7 +7018,8 @@ run_cmd do
     `LogicUnity.CrossRepo.JointPinsClosurePinSingle,
     `LogicUnity.CrossRepo.JointPinsClosurePinShortBuild,
     `LogicUnity.CrossRepo.JointPinsClosurePinShortChild,
-    `LogicUnity.CrossRepo.JointPinsClosurePinShortInduction,
+    `LogicUnity.CrossRepo.JointPinsClosurePinShortInduction] ++
+    #[
     `LogicUnity.CrossRepo.JointPinsClosurePinShortMark,
     `LogicUnity.CrossRepo.JointPinsClosurePinShortPassage,
     `LogicUnity.CrossRepo.JointPinsClosurePinShortRows,
@@ -6783,6 +7072,123 @@ run_cmd do
     `LogicUnity.CrossRepo.WilkenIntervalNativeGamma,
     `LogicUnity.CrossRepo.WilkenIntervalPhase,
     `LogicUnity.CrossRepo.WilkenIntervalPhaseDvd,
+    `LogicUnity.CrossRepo.WilkenIntervalBeforeGammaFixed,
+    `LogicUnity.CrossRepo.WilkenIntervalBinaryRepair,
+    `LogicUnity.CrossRepo.WilkenIntervalGammaLocal,
+    `LogicUnity.CrossRepo.WilkenIntervalGammaParameters,
+    `LogicUnity.CrossRepo.WilkenIntervalGammaRepair,
+    `LogicUnity.CrossRepo.WilkenIntervalOperand,
+    `LogicUnity.CrossRepo.WilkenIntervalParameters,
+    `LogicUnity.CrossRepo.WilkenIntervalPolyDegree,
+    `LogicUnity.CrossRepo.WilkenIntervalPolynomial,
+    `LogicUnity.CrossRepo.WilkenIntervalGammaOmega,
+    `LogicUnity.CrossRepo.WilkenIntervalGammaPhase,
+    `LogicUnity.CrossRepo.WilkenIntervalGammaShape,
+    `LogicUnity.CrossRepo.WilkenIntervalGrid,
+    `LogicUnity.CrossRepo.WilkenIntervalGridForce,
+    `LogicUnity.CrossRepo.WilkenIntervalGridOnly,
+    `LogicUnity.CrossRepo.WilkenIntervalGridPull,
+    `LogicUnity.CrossRepo.WilkenIntervalLevel,
+    `LogicUnity.CrossRepo.WilkenIntervalLevelAdd,
+    `LogicUnity.CrossRepo.WilkenIntervalPhaseBoth,
+    `LogicUnity.CrossRepo.WilkenIntervalPhaseCarry,
+    `LogicUnity.CrossRepo.WilkenIntervalPhaseGrid,
+    `LogicUnity.CrossRepo.WilkenIntervalSecondPlane,
+    `LogicUnity.CrossRepo.LineagesDepth,
+    `LogicUnity.CrossRepo.LineagesHigher,
+    `LogicUnity.CrossRepo.WilkenIntervalDiagonal,
+    `LogicUnity.CrossRepo.LineagesActive,
+    `LogicUnity.CrossRepo.LineagesClassification,
+    `LogicUnity.CrossRepo.LineagesMixed,
+    `LogicUnity.CrossRepo.LineagesUniform,
+    `LogicUnity.CrossRepo.LineagesObstruction,
+    `LogicUnity.CrossRepo.LineagesLastRow,
+    `LogicUnity.CrossRepo.LineagesAnchor,
+    `LogicUnity.CrossRepo.LineagesBaseCore,
+    `LogicUnity.CrossRepo.LineagesTranslate,
+    `LogicUnity.CrossRepo.LineagesBlocks,
+    `LogicUnity.CrossRepo.LineagesForks,
+    `LogicUnity.CrossRepo.LineagesFiniteBlocks,
+    `LogicUnity.CrossRepo.LineagesLimitFork,
+    `LogicUnity.CrossRepo.LineagesTargets,
+    `LogicUnity.CrossRepo.LineagesLimitBlocks,
+    `LogicUnity.CrossRepo.LineagesComparison,
+    `LogicUnity.CrossRepo.LineagesRestriction,
+    `LogicUnity.CrossRepo.LineagesImage,
+    `LogicUnity.CrossRepo.LineagesRepetition,
+    `LogicUnity.CrossRepo.LineagesFlat,
+    `LogicUnity.CrossRepo.LineagesDonor,
+    `LogicUnity.CrossRepo.LineagesStar,
+    `LogicUnity.CrossRepo.LineagesSplice] ++
+    #[
+    `LogicUnity.CrossRepo.LineagesEnclosure,
+    `LogicUnity.CrossRepo.LineagesSplit,
+    `LogicUnity.CrossRepo.LineagesFit,
+    `LogicUnity.CrossRepo.LineagesDrop,
+    `LogicUnity.CrossRepo.LineagesRootFit,
+    `LogicUnity.CrossRepo.LineagesNextTest,
+    `LogicUnity.CrossRepo.LineagesCycles,
+    `LogicUnity.CrossRepo.LineagesTable,
+    `LogicUnity.CrossRepo.LineagesRead,
+    `LogicUnity.CrossRepo.LineagesCarry,
+    `LogicUnity.CrossRepo.LineagesPromote,
+    `LogicUnity.CrossRepo.LineagesMarker,
+    `LogicUnity.CrossRepo.LineagesLong,
+    `LogicUnity.CrossRepo.LineagesTower,
+    `LogicUnity.CrossRepo.LineagesCopies,
+    `LogicUnity.CrossRepo.LineagesMeasure,
+    `LogicUnity.CrossRepo.LineagesLevelFit,
+    `LogicUnity.CrossRepo.LineagesLevelCompare,
+    `LogicUnity.CrossRepo.LineagesShort,
+    `LogicUnity.CrossRepo.LineagesBudget,
+    `LogicUnity.CrossRepo.LineagesCache,
+    `LogicUnity.CrossRepo.LineagesRadius,
+    `LogicUnity.CrossRepo.LineagesParameters,
+    `LogicUnity.CrossRepo.LineagesBench,
+    `LogicUnity.CrossRepo.LineagesLocality,
+    `LogicUnity.CrossRepo.LineagesVariable,
+    `LogicUnity.CrossRepo.LineagesUnion,
+    `LogicUnity.CrossRepo.LineagesScale,
+    `LogicUnity.CrossRepo.LineagesRunIndex,
+    `LogicUnity.CrossRepo.LineagesFrame,
+    `LogicUnity.CrossRepo.PointerCoverFlow,
+    `LogicUnity.CrossRepo.PointerCoverProduct,
+    `LogicUnity.CrossRepo.PointerCoverAct,
+    `LogicUnity.CrossRepo.PointerCoverProfile,
+    `LogicUnity.CrossRepo.PointerCoverSweep,
+    `LogicUnity.CrossRepo.PointerCoverScript,
+    `LogicUnity.CrossRepo.PointerCoverEliminate,
+    `LogicUnity.CrossRepo.PointerCoverRebase,
+    `LogicUnity.CrossRepo.PointerCoverEvaluate,
+    `LogicUnity.CrossRepo.PointerCoverAll,
+    `LogicUnity.CrossRepo.PointerCoverCompare,
+    `LogicUnity.CrossRepo.PointerCoverLayout,
+    `LogicUnity.CrossRepo.PointerCoverLayoutShift,
+    `LogicUnity.CrossRepo.PointerCoverLayoutCopies,
+    `LogicUnity.CrossRepo.PointerCoverSubstitution,
+    `LogicUnity.CrossRepo.PointerCoverWeighted,
+    `LogicUnity.CrossRepo.PointerCoverMoving,
+    `LogicUnity.CrossRepo.PointerCoverSegment,
+    `LogicUnity.CrossRepo.PointerCoverIndex,
+    `LogicUnity.CrossRepo.PointerCoverTail,
+    `LogicUnity.CrossRepo.PointerCoverThree,
+    `LogicUnity.CrossRepo.PointerCoverThreeRank,
+    `LogicUnity.CrossRepo.PointerCoverRecursive,
+    `LogicUnity.CrossRepo.PointerCoverUniform,
+    `LogicUnity.CrossRepo.PointerCoverCeiling,
+    `LogicUnity.CrossRepo.PointerCoverCofinality,
+    `LogicUnity.CrossRepo.PointerCoverBases,
+    `LogicUnity.CrossRepo.PointerCoverFour,
+    `LogicUnity.CrossRepo.PointerCoverPromotion,
+    `LogicUnity.CrossRepo.PointerCoverMixed,
+    `LogicUnity.CrossRepo.PointerCoverLocal,
+    `LogicUnity.CrossRepo.PointerCoverTower,
+    `LogicUnity.CrossRepo.PointerCoverDepth,
+    `LogicUnity.CrossRepo.PointerCoverSharp,
+    `LogicUnity.CrossRepo.PointerCoverGentzen,
+    `LogicUnity.CrossRepo.PointerCoverFinite,
+    `LogicUnity.CrossRepo.PointerCoverSearch,
+    `LogicUnity.CrossRepo.PaUseGentzenDescent,
     `LogicUnity.CrossRepo.AppPartialCopy,
     `LogicUnity.CrossRepo.AppSemanticCompletion]
   let mut total : Nat := 0

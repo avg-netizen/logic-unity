@@ -1,0 +1,1 @@
+[Lean] The first feed and `child 1` both have rank exactly `howardThreshold`. Every finite pulse preserves a suitable finite tower minimum. I’ll now test a stronger post-Howard bound: whether the height of the second argument of `Φ` controls a transfinite iteration of the next Howard point.

@@ -1,0 +1,26 @@
+== Run default:
+PEAK anonymous memory: 1181928 kB
+== Run with -DElab.async=false:
+PEAK anonymous memory: 964300 kB
+== Exec default:
+WATCHDOG: process 2041970 anonymous memory 1830488 kB, above 1800000 kB; stopped
+PEAK anonymous memory: 1830488 kB
+== Exec with -DElab.async=false:
+WATCHDOG: process 2043960 anonymous memory 1844948 kB, above 1800000 kB; stopped
+PEAK anonymous memory: 1844948 kB
+== NormalRun default:
+PEAK anonymous memory: 1251672 kB
+== NormalRun with -DElab.async=false:
+PEAK anonymous memory: 1004580 kB
+== LimitRun default:
+PEAK anonymous memory: 1312940 kB
+== LimitRun with -DElab.async=false:
+PEAK anonymous memory: 729892 kB
+== AllRun default:
+PEAK anonymous memory: 1723988 kB
+== AllRun with -DElab.async=false:
+PEAK anonymous memory: 1355184 kB
+== NameRun default:
+PEAK anonymous memory: 915384 kB
+== NameRun with -DElab.async=false:
+PEAK anonymous memory: 784000 kB

@@ -1,0 +1,46 @@
+stage pwa; Unity HEAD 5ac85c0ce5d300f29efe7e334dc3ae49a244e27e
+working tree under lean/LogicUnity: ?? lean/LogicUnity/Lanes/AstraA7/TwoMap.lean | ?? lean/LogicUnity/Lanes/AstraA8/FrozenSupport.lean | ?? lean/LogicUnity/Lanes/AstraA8/Stationary.lean | ?? lean/LogicUnity/Lanes/FableC1/TheoremNCycle.lean
+ported modules 4; kept declarations 28 (of which 27 outside the constant traversal); declaration lines 262
+cone modules without a kept source declaration: LogicUnity.CrossRepo.CheckedRawCallOrder, LogicUnity.CrossRepo.RawAncestrySignatures, LogicUnity.CrossRepo.RawBLPWellFormed, LogicUnity.CrossRepo.RawBoundaryCompletion, LogicUnity.CrossRepo.RawBoundaryCopy, LogicUnity.CrossRepo.RawBoundaryCore, LogicUnity.CrossRepo.RawCompleteObstruction, LogicUnity.CrossRepo.RawCompleteReduction, LogicUnity.CrossRepo.RawCompletionLocality, LogicUnity.CrossRepo.RawCompletionNormal, LogicUnity.CrossRepo.RawCompletionPrefix, LogicUnity.CrossRepo.RawCompletionTransport, LogicUnity.CrossRepo.RawEarlierCut, LogicUnity.CrossRepo.RawExpansionCompletion, LogicUnity.CrossRepo.RawInfiniteDichotomy, LogicUnity.CrossRepo.RawLimitCofinal, LogicUnity.CrossRepo.RawLinearExpansion, LogicUnity.CrossRepo.RawLiteralReach, LogicUnity.CrossRepo.RawMacroLeaves, LogicUnity.CrossRepo.RawNoCycles, LogicUnity.CrossRepo.RawNodeProjection, LogicUnity.CrossRepo.RawNormalizationReduction, LogicUnity.CrossRepo.RawOrderedCopy, LogicUnity.CrossRepo.RawPersistentPrefix, LogicUnity.CrossRepo.RawProtectedBoundary, LogicUnity.CrossRepo.RawRelativeClosure, LogicUnity.CrossRepo.RawReplicaCompletion, LogicUnity.CrossRepo.RawReplicaSweep, LogicUnity.CrossRepo.RawSpineCompletion, LogicUnity.CrossRepo.RawStableCopy, LogicUnity.CrossRepo.RawStableFrontier, LogicUnity.CrossRepo.RawStablePrefixAccess, LogicUnity.CrossRepo.RawStableSweep, LogicUnity.CrossRepo.RawTransientClosure, LogicUnity.CrossRepo.RawValidCallOrder, LogicUnity.CrossRepo.RawValidCompletion, LogicUnity.CrossRepo.RawValidCompletionChain, LogicUnity.CrossRepo.RawValidCompletionRows, LogicUnity.CrossRepo.RawValidCopy, LogicUnity.CrossRepo.RawValidExpansion, LogicUnity.CrossRepo.WideCompletionRibbon, LogicUnity.Lanes.AstraA2.Grow, LogicUnity.Lanes.AstraA2.Layout, LogicUnity.Lanes.AstraA2.Prefix, LogicUnity.Lanes.AstraA6.BlockAmplification, LogicUnity.Lanes.AstraA6.FirstLimitCopy, LogicUnity.TrackA.RawRank3, LogicUnity.TrackA.RawTransfer
+modules outside the cone list reached by source references: none
+X LogicUnity.CrossRepo.RawCallOrder :: StepR lines 68-69: named in the source of acc_prefix in RawPointerAccessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: good_accessible lines 246-272: named in the source of pointer_words_accessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: step_snoc_zero lines 26-28: named in the source of good_accessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: step_snoc_succ lines 30-33: named in the source of good_accessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: step_nil lines 24-24: named in the source of good_accessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: iterate lines 135-148: named in the source of good_accessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: good_blocks lines 98-101: named in the source of iterate
+X LogicUnity.CrossRepo.RawPointerAccessible :: good_map lines 91-96: named in the source of good_blocks
+X LogicUnity.CrossRepo.RawPointerAccessible :: Good lines 22-22: named in the source of good_map
+X LogicUnity.CrossRepo.RawPointerAccessible :: good_append lines 83-89: named in the source of good_blocks
+X LogicUnity.CrossRepo.RawPointerAccessible :: blocks_len lines 35-38: named in the source of iterate
+X LogicUnity.CrossRepo.RawPointerAccessible :: acc_prefix lines 71-81: named in the source of iterate
+X LogicUnity.CrossRepo.RawPointerAccessible :: step_extends lines 60-69: named in the source of acc_prefix
+X LogicUnity.CrossRepo.RawPointerAccessible :: blocks_head lines 48-58: named in the source of step_extends
+X LogicUnity.CrossRepo.RawPointerAccessible :: sh_zero lines 45-46: named in the source of blocks_head
+X LogicUnity.CrossRepo.RawPointerAccessible :: nil_or_snoc lines 17-20: named in the source of acc_prefix
+X LogicUnity.CrossRepo.RawPointerAccessible :: concat_acc lines 150-244: named in the source of good_accessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: good_step lines 103-119: named in the source of concat_acc
+X LogicUnity.CrossRepo.RawPointerAccessible :: blocks_map lines 124-133: named in the source of concat_acc
+X LogicUnity.CrossRepo.RawPointerAccessible :: sh_comm lines 121-122: named in the source of blocks_map
+X LogicUnity.CrossRepo.RawPointerAccessible :: blocks_nil lines 40-43: named in the source of good_accessible
+X LogicUnity.CrossRepo.RawPointerAccessible :: allowed_good lines 274-277: named in the source of pointer_words_accessible
+X LogicUnity.CrossRepo.RawPointerWords :: step lines 29-36: named in the source of pointer_words_accessible in RawPointerAccessible
+X LogicUnity.CrossRepo.RawPointerWords :: blocks lines 25-27: named in the source of step
+X LogicUnity.CrossRepo.RawPointerWords :: Word lines 14-14: named in the source of blocks
+X LogicUnity.CrossRepo.RawPointerWords :: Allowed lines 22-23: named in the source of pointer_words_accessible in RawPointerAccessible
+X LogicUnity.TrackA.RawBLP :: sh lines 239-240: named in the source of blocks in RawPointerWords
+M LogicUnity.CrossRepo.RawCallOrder kept=1/31 decl_lines=2 file_lines=312
+    imports: RawBLP, Mathlib.Algebra.Order.Ring.Nat, Mathlib.Data.Fin.Tuple.Basic, Mathlib.Data.List.GetD, Mathlib.Data.List.Infix, Mathlib.Data.List.Range, Mathlib.Logic.Encodable.Basic, Mathlib.SetTheory.Cardinal.Cofinality.Ordinal, Mathlib.SetTheory.Ordinal.FixedPoint, Mathlib.SetTheory.Ordinal.Principal, Mathlib.SetTheory.Ordinal.Veblen
+    open line 11: removed LogicUnity.CrossRepo.OmegaLinedSeeds
+M LogicUnity.CrossRepo.RawPointerAccessible kept=22/25 decl_lines=244 file_lines=302
+    imports: RawPointerWords
+    open line 13: removed LogicUnity.CrossRepo.RawBLPWellFormed RawMacroLeaves
+    open line 14: removed LogicUnity.CrossRepo.RawNodeProjection RawStableFrontier
+M LogicUnity.CrossRepo.RawPointerWords kept=4/25 decl_lines=14 file_lines=316
+    imports: RawCallOrder, Mathlib.Data.Fintype.Pigeonhole, Mathlib.Logic.Relation, Mathlib.Order.IsNormal
+    open line 10: removed LogicUnity.Lanes.AstraA2 LogicUnity.Lanes.AstraA6.BlockAmplification
+    open line 11: removed LogicUnity.CrossRepo.RawBLPWellFormed RawOrderedCopy RawReplicaSweep
+    open line 12: removed LogicUnity.CrossRepo.RawNodeProjection RawMacroLeaves
+M LogicUnity.TrackA.RawBLP kept=1/54 decl_lines=2 file_lines=529
+    imports: Mathlib.Data.List.Sort, Mathlib.SetTheory.Ordinal.Exponential, Mathlib.SetTheory.Ordinal.Family, Mathlib.Tactic

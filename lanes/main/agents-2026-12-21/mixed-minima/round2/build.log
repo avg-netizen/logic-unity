@@ -1,0 +1,24 @@
+2026-12-22T01:59:03Z
+$ lake build LogicUnity.CrossRepo.RoadStem256   (imports RoadStem256Base, RoadStem256Levels)
+ℹ [3789/4056] Replayed LogicUnity.CrossRepo.RoadStem256Base
+info: LogicUnity/CrossRepo/RoadStem256Base.lean:406:0: 'LogicUnity.CrossRepo.RoadStem256.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256Base.lean:407:0: 'LogicUnity.CrossRepo.RoadStem256.chase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256Base.lean:408:0: 'LogicUnity.CrossRepo.RoadStem256.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3790/4056] Replayed LogicUnity.CrossRepo.RoadStem256Levels
+info: LogicUnity/CrossRepo/RoadStem256Levels.lean:137:0: 'LogicUnity.CrossRepo.RoadStem256.ctx12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256Levels.lean:138:0: 'LogicUnity.CrossRepo.RoadStem256.sig15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256Levels.lean:139:0: 'LogicUnity.CrossRepo.RoadStem256.w3840' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6156/6156] Built LogicUnity.CrossRepo.RoadStem256 (4.4s)
+info: LogicUnity/CrossRepo/RoadStem256.lean:313:0: 'LogicUnity.CrossRepo.RoadStem256.mixed_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:314:0: 'LogicUnity.CrossRepo.RoadStem256.gain_limit_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:315:0: 'LogicUnity.CrossRepo.RoadStem256.top_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:316:0: 'LogicUnity.CrossRepo.RoadStem256.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:317:0: 'LogicUnity.CrossRepo.RoadStem256.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:318:0: 'LogicUnity.CrossRepo.RoadStem256.orbit14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:319:0: 'LogicUnity.CrossRepo.RoadStem256.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:320:0: 'LogicUnity.CrossRepo.RoadStem256.orbit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:321:0: 'LogicUnity.CrossRepo.RoadStem256.left_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:322:0: 'LogicUnity.CrossRepo.RoadStem256.triple_two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:323:0: 'LogicUnity.CrossRepo.RoadStem256.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadStem256.lean:324:0: 'LogicUnity.CrossRepo.RoadStem256.stem_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6156 jobs).

@@ -1,0 +1,17 @@
+ℹ [6146/6146] Built LogicUnity.CrossRepo.RoadCrossRootIncFixed (5.4s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:348:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.head_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:349:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fixedTest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:350:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fixed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:351:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fixed_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:352:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fixG_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:353:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fixG_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:354:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fixed_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:355:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.all_law11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncFixed.lean:356:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6146 jobs).
+
+Build completed successfully (6146 jobs).
+
+real	0m9.080s
+user	0m8.079s
+sys	0m3.728s

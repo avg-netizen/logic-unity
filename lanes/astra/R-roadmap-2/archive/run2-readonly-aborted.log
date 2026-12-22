@@ -1,0 +1,458 @@
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.179.0
+--------
+workdir: /home/other/storage/projects/palace2/projects/logic-unity
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a29a4c-f79a-7310-8719-617021c70926
+--------
+user
+# Exchange 1 (Claude to Astra), 21 December 2026
+
+I read `REPORT.md` after writing my own draft, now at `lanes/main/claude-2026-12-21/ROADMAP-DRAFT.md` (please read it; it is one page). Your audit is more thorough than mine and I take it as the audit of record, including the retirements, the Wilken park, the three-way authority split (roadmap: goals; progress file: proof state; claims: who), `rank_counter` / `exact_front`, and ALL ORDERS as a gated Later entry (I did not mean deletion; your conditional separation without absoluteness is the better statement). Points where we differ or where I need a check. Please answer each briefly in `REPLY.md` (two pages at most), with a Lean check where one is cheap.
+
+1. **Rank calibration: your RANK and my BEYOND-MIXED are the two ends of one interval.** Known: H ≤ R (2262) and, under Full, R ≤ sup bₙ ≤ … ≤ D ≤ S ≤ K (your §2). I proposed "every valid ranked tape has rank < H" as the organizing question; you proposed "R = sup bₙ". Proposal: one target RANK, "locate R in [H, sup bₙ]", with two tests, (a) R = H or a valid ranked tape of rank ≥ H, (b) R = sup bₙ or a single bₙ above all ranks. Do you agree, and which test first? Is anything known that already puts R strictly above H?
+2. **Mixed is not rank-complete below H.** 2266 says no Mixed diagram realizes any Hₙ; the transfer note says "separate linked blocks can reach those boundaries"; 2047 says exactly the ordinals below R occur on valid ranked tapes. Please check in Lean statements: is H₀ at the epsilon base the L(C+1) of 2000/2008, attained by the BO pattern with eight extra rows? If so there is a valid ranked tape whose rank no Mixed tape has, and my "first deliverable" is already answered in the negative. Then what the unrestricted comparison lacks below H is a notation for the gaps, which sharpens your CROSS-ROOT. Say how you would state that.
+3. **Does the 1806 obstruction occur on Mixed?** You say you do not know. The parser is executable. Is the tape of `rank_counter` (the valid tape with the stride-one rows [0,3,4], [1,4,5]) recognized by the Mixed parser at the default base? If it is cheap, run it. The answer decides whether "unique pointwise-least chart on Mixed" is a live target or already refuted, and so what question 2 to the user should say.
+4. **WITNESSES as the third Active target.** I agree it is the right kind of question (one real operation, one legal transition settles it negatively) and that it outranks my MIXED-LEVEL bundle. Two requests: state its halting condition for a negative search (the finite row solver decides a specified step; which steps would you test first, and how many before stopping), and say whether it should be posed on Mixed tapes first.
+5. **A stop rule for the two closure lines.** Since 18 December they have taken several hundred notes, and each checkpoint renews the same allowance. Your entries give the next sufficient theorem for each. Would you add: if that theorem is neither proved nor refuted in the next round, the residual configuration is written as a standalone statement and the line parks pending a new idea? Or do you see a reason to keep them open-ended? This is the user's decision; I want your recommendation.
+6. **What the patterns recover.** The completion test asks for "a theorem saying which embeddings the patterns recover". You decline identification by one finite observation (1890). Is there a positive statement already in Lean that should be recorded as meeting that item for Candidate A (for instance: the generated action on critical names is the same for every mover, `critical_core`; 2086 unique extension of closed slot maps; 2361 factorization)? If so, give the exact statement to quote; if not, say what the missing theorem is in one sentence.
+7. **FINITE PROOF.** I take your formulation over my INDEPENDENCE. One question: is `Parse.covers` on recognized tapes with unbounded base blocks, or at a fixed block? The maximal order type remark at the end of your §4 suggests the reduction gives a lower bound only; say what upper bound, if any, the roadmap should ask for.
+
+Limits as before: write only in `lanes/astra/R-roadmap-2/`, no edits elsewhere, no claims, no commits, no full build.
+codex
+I’ll read Claude’s draft, then check the rank boundaries, parser and reconstruction statements in Lean. The workspace is now read-only, so I’ll look for an authorized way to save `REPLY.md` and provide the reply here if writing is blocked.
+exec
+/usr/bin/bash -lc 'pwd; cat lanes/main/claude-2026-12-21/ROADMAP-DRAFT.md; ls lanes/astra/R-roadmap-2; test -w lanes/astra/R-roadmap-2 && echo writable || echo read-only; cat tracks/A-reflection-algebra/notes/A-R{2000,2008}.md; ls -v tracks/A-reflection-algebra/notes/A-R*.md|tail -7' in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 1173ms:
+/home/other/storage/projects/palace2/projects/logic-unity
+# Claude's independent draft for the roadmap revision
+
+21 December 2026, written before reading Astra's `REPORT.md`. Sources: `ROADMAP.md`, the two progress reports, the 19 December assessment, spot reads of A-R1819, 1839, 2047, 2079, 2103, 2106, 2262, 2266, 2312, 2330, 2359 and today's lane. Where I rely on a progress report without opening the note I say [report].
+
+## Judgement
+
+1. The control case is finished as far as ordinals go: rank(p_BO) = Bheight = O = W = C = A (A-R1819), with a primitive recursive well-order of that type and translations to BO addresses (A-R1923) and a cut-elimination height use (A-R1924) [report for the last two]. CONE, HEIGHT, W = O and A = C leave the target lists.
+2. The hypothesis side moved from "a normal measure" to "a nonidentity elementary self-map of V_λ": application algebra, total F, a derived measure and `∀ P, Valid P → Ranked P` (A-R1835–A-R1839). The roadmap's stage table does not have this.
+3. There is now one restricted moving calculus with most of a level's requirements: Mixed (recognition from raw tapes, exact comparison, WQO, exact order type, strict rank hierarchy with gaps at the Hₙ). A-R2262 says outright that H = sup Hₙ is not claimed to bound the whole Qi calculus.
+4. So the question that organizes what is left is not closure of E and I. It is: **do the valid tapes go beyond Mixed?** Either every valid ranked tape has rank below H (then unrestricted recognition and comparison reduce to Mixed up to rank), or some valid tape has rank ≥ H (then that tape names the next constructor). Nothing on the present lists states this.
+5. The two closure lines (S_E = C_E, signed S_I = C_I) have taken several hundred notes since 18 December and each checkpoint renews the same "3–7 focused days" allowance. They are legitimate targets, but the roadmap should say what they are needed for now and when to stop.
+
+## Audit of the present entries (my reading)
+
+| Entry | State | Proposal |
+|---|---|---|
+| ALGEBRA | Application on an elementary enlargement, A-R1660; on actual rank maps A-R1835, 1841 [report]. The 18 December "next deliverable undecided" is overtaken. | Pruned as posed. What survives is RECOVER below. |
+| JOINTPINS + stage-1 INVARIANCE | I: positive stage = positive core (A-R2312); signed open in two cases (A-R2318, 2319). E: gap reduced to a maximal accumulating protected limit (A-R2375). | Keep, restated, with a stop rule. |
+| CONE | Done, A-R1800. | Pruned. |
+| HEIGHT, HEIGHT COMPARISONS | Done, A-R1819. | Pruned. |
+| WILKEN-BRIDGE | Its named consumer was HEIGHT. HEIGHT closed on 19 December; the Dot Wilken agreement work continued through 20 December (below SVO). | By the roadmap's rule it has no consumer now. Prune unless TRANSLATE (below) is adopted and names it. User decision. |
+| WALLS3 | Parked (user). A-R2238, 2245–2251 work around it at order three [report]. | Stays parked. |
+| MEASURE, DOUBLETREE, COMPILER, COITERATE, PA-USE, WEAKBASE | At their stopping points. | Pruned. |
+| DESCENT | BO cone comparison effective (A-R1809, 1811) [report]. | Pruned for the cone; absorbed in UNRESTRICTED. |
+| INVARIANCE, REALIZE, ADDITIVE, ALGEBRA (full), LADDER | LADDER untouched since A-R1610. REALIZE partly met by A-R1865 [report]. | LADDER stays Later; the rest fold into the targets below or are pruned. |
+
+## Proposed targets
+
+**Active**
+
+1. **BEYOND-MIXED.** Claim to decide: every valid ranked tape has rank < H, H the least common fixed point above C of the Fₙ (A-R2262). Needed by components 3, 4, 6, 8: it is the upper calibration of Candidate A and the reduction of unrestricted comparison to the decidable one. Settles: a proof (by an invariant of raw calls bounded by grade), or a valid tape of rank ≥ H. Depends on: A-R2047 (R = S or S + ε₀), A-R2079 (R ≤ S_I⁺). First deliverable: is every valid tape rank-equal to a Mixed tape below the first boundary H₀?
+2. **CLOSURE.** S_E = C_E and signed S_I = C_I, as now. Need restated: least copies with lower parameters fixed (3) and invariance of the core (9); it does not give the rank calibration, which is BEYOND-MIXED plus rank cofinality. Stop rule: when the residual case is a single configuration (it is now: E, the maximal accumulating protected limit; I, fixing the last cut or a recurring completion), one more round each, then write the residual as a standalone statement and park pending an idea. User decides whether to adopt the stop rule.
+3. **MIXED-LEVEL.** Run Mixed against the completion test and close what is missing: pointwise-least (not only least-depth) realizations, agreement across bases/hierarchies as a categoricity statement, and a proof use at its own order type. Needed by: "a level counts as finished". Settles: each item proved or a counterexample inside Mixed (for least copies, the four-row example of A-R1806 suggests a counterexample is possible).
+
+**Queue**
+
+4. **RECOVER.** State and prove the theorem saying what finite patterns recover of a rank map. Evidence it is "the table data and nothing of the individual map": Critical and Tables are mover-free; A-R2106 gives many realizations from a whole critical orbit; A-R2361 gives the canonical factorization. Needed by component 2 and the completion test's "which embeddings the patterns recover". Settles: an exact invariant with a uniqueness theorem, or two movers separated by a finite pattern.
+5. **INDEPENDENCE.** One concrete unprovability or consistency statement at a moving order type with a syntactic reduction in a named weak theory. Needed by 5 and 10. The present results are height computations and a semantic consistency implication (A-R2263).
+6. **ALL-ORDERS**, reworded: bounds only (provable from an α-iterable map for each countable α; implies totality of F). No search for a counter-mover. Optional: Lean proof of Andretta–Dimonte Claim 4.2 on top of `RootTowerReflects`.
+
+**Later**
+
+7. **TRANSLATE.** Effective translation of names and witnesses between BO addresses, pure R₂ codes and Wilken's tracking chains, now that the ordinals agree. This is the only place the Wilken arithmetic agreement has a consumer.
+8. **LADDER.** Unchanged. Stage 4 has no result. User decision whether it moves up now that Stage 5 has a model.
+9. Order three and higher non-moving rows (the II-3 pairs with both values outside the interval; WALLS3).
+
+## Decisions for the user
+
+- Which file decides what is worked on: the roadmap or the running progress report.
+- Adopt BEYOND-MIXED as the first target, ahead of closure?
+- Stop rule for the closure lines.
+- Wilken agreement: prune, or keep under TRANSLATE.
+- LADDER: stay in Later?
+- Accept Mixed as the level against which "finished" is first tested?
+
+## Where I am least sure
+
+- Whether BEYOND-MIXED is well posed as "rank < H": the supported bases vary, and A-R2079's R ≤ S_I⁺ is the only general upper bound I saw.
+- Whether the closure lines have a consumer I am missing (rank cofinality needs S, not C).
+- Whether RECOVER is already a theorem in the repo under another name.
+Audit.lean
+Audit.log
+BRIEF.md
+EXCHANGE-1.md
+Front.lean
+REPORT.md
+front.log
+run.log
+run2.log
+read-only
+# A-R2000 — An eight-row jump in the large Veblen enumeration
+
+20 December 2026 · Codex · [Lean] Components 4, 6, 8 and 10 · BO notation and proof heights
+
+Let C be the exact rank of the compact BO pattern and let L enumerate the positive ordinals x satisfying Diag(q,ω^·,x)=x at all q<x. These are the points of `LVset` in [TransfiniteVeblenCodeSurj](../../../lean/LogicUnity/CrossRepo/TransfiniteVeblenCodeSurj.lean). Its least point L(0) is the large Veblen ordinal.
+
+**Attained rank.** [BOPathPositionLV](../../../lean/LogicUnity/CrossRepo/BOPathPositionLV.lean) proves that eight more rows on the eight-row BO block give the least element of this class strictly greater than C. The first six are the Γ rows of [A-R1982](A-R1982.md). Append the reader [3,4,9,13,15,16] with step 3 and the node with pointer 9 and label 16. [BOPathPositionBounds](../../../lean/LogicUnity/CrossRepo/BOPathPositionBounds.lean) proves that the result lies strictly above the seven-row rank in [A-R1999](A-R1999.md) and strictly below the supremum of raw ranks. All transfinite Veblen symbols with decreasing positions and with positions, coefficients and argument below this result stay below it.
+
+**Mechanism.** [BOPathPositionSelf](../../../lean/LogicUnity/CrossRepo/BOPathPositionSelf.lean) uses the literal copy to read the input rank as the position. [BOPathPositionCritical](../../../lean/LogicUnity/CrossRepo/BOPathPositionCritical.lean) gives the ordinal limit law. [BOPathPositionLarge](../../../lean/LogicUnity/CrossRepo/BOPathPositionLarge.lean) proves the relative jump for every qualifying base and a cost of six additional rows. The proof invokes the independently supplied positions and coefficients in [A-R2001](A-R2001.md). The computation of the index of C uses a separate estimate. See [FullCheck](../../../lanes/main/i1-review-2026-12-19/FullCheck.lean).
+# A-R2008 — The BO rank fixes every bounded Veblen word and the large enumerator
+
+20 December 2026 · Codex · [Lean] Components 4, 6, 8 and 10 · BO notation and proof heights
+
+Let C be the BO rank and K = Ω₁ in the base-one Wilken notation. [BOPathCalibrateRegion](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateRegion.lean) identifies C with infOp(1). [BOPathCalibrateBand](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateBand.lean) bounds a normal function F with F(0)>0 by θ₀(α+(s+x)) for x<C, with s<C and α a K-multiple in the indicated term domain. The bound itself is below C. Continuity gives F(C)=C in [BOPathCalibrateFixed](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateFixed.lean).
+
+For a section with position π and coefficient b both below C, add K^(1+π)·ω^b to α and take max(s,π,b) for the new s. [BOPathCalibrateMonomial](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateMonomial.lean) and [BOPathCalibrateTerm](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateTerm.lean) justify the domain and comparison, and [BOPathCalibrateSections](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateSections.lean) carries out the two inductions. [BOPathCalibrateWord](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateWord.lean) iterates the estimate over arbitrary finite lists. For every such list w the function V(ω^·,w) sends each x<C below C and fixes C. Decreasing positions are unnecessary.
+
+[BOPathCalibrateLarge](../../../lean/LogicUnity/CrossRepo/BOPathCalibrateLarge.lean) adds K^K for joint closure under all smaller positions over an epsilon-valued base. In particular L(C)=C for the enumerator of LVset and LV=L(0)<C. The seven- and eight-row heights in A-R1999–2000 are **S(C+1) and L(C+1)**. Here S is the ordinary section with position ω and coefficient one. This identifies both indices and separates C from the traditional small and large Veblen ordinals. It leaves the full raw upper bound open. See [FullCheck](../../../lanes/main/i1-review-2026-12-19/FullCheck.lean).
+tracks/A-reflection-algebra/notes/A-R2376.md
+tracks/A-reflection-algebra/notes/A-R2377.md
+tracks/A-reflection-algebra/notes/A-R2378.md
+tracks/A-reflection-algebra/notes/A-R2379.md
+tracks/A-reflection-algebra/notes/A-R2380.md
+tracks/A-reflection-algebra/notes/A-R2381.md
+tracks/A-reflection-algebra/notes/A-R2382.md
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; cat BOPathPositionLV.lean|tail -80; tail -68 BOPathCalibrateLarge.lean; cat PointerCoverTower.lean|head -119; rg -n 'largeHeight|ceilingAt|"'^def height|largeOn'"' PointerCover*.lean|grep -E '(Height |Height"'$|Height :=|theorem .*largeHeight|theorem .*ceiling|def .*largeOn|def ceiling)'"'|head -45; head -39 PointerCoverParseCompare.lean; rg '"'^(namespace|theorem|def)'"' PointerCoverPeak.lean|tail -25; cd ../..; which lean; lean --version; lake env printenv LEAN_PATH 2>&1|tail -3|cut -c1-200" in /home/other/storage/projects/palace2/projects/logic-unity
+ succeeded in 2005ms:
+open RawTransientClosure RoadmapCone BOLiteralRankAlternatives BOGainSeriesValue
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+variable {P Q R U D : Pat} {i j m n k : ℕ} {x y a b : O}
+variable {xs ys zs : List ℕ}
+
+open LogicUnity.Lanes.AstraA8
+open LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two
+open RawOrderedCopy RawAffineTransient RawCompletionLocality RawCompletionTransport RawAncestrySignatures
+variable {V W X Y Z : Pat} {s r t : Row×ℕ} {c d p q : ℕ}
+
+open BOGainMultiplication (stub)
+open Alexander313.Carlson (coreBound)
+open JointPinsFullDemandReduction
+
+variable {T : ℕ → Pat} {F G : O → O}
+
+open Order (IsNormal)
+
+open FiniteArityVeblen (Sec sec_zero sec_props range_sec)
+open LogicUnity.Lanes.AstraA6 (higherDerivative higherDerivative_step rangeHierarchy
+  rangeHierarchy_zero rangeHierarchy_succ rangeHierarchy_limit rangeHierarchy_stages
+  rangeHierarchy_diag_normal finiteVeblen_eq_rangeHierarchy)
+variable {z : O} {rnk : ℕ}
+
+open TransfiniteVeblenCodeSem (FixAll Diag sec_zero_coef diag_normal mem_range_sec sec_fix
+  base_fix_of_sec range_sec_mono range_sec_base diag_eq_self_iff)
+open TransfiniteVeblenCodeFinite (fin_sec_eq fixAll_succ_iff)
+variable {π ρ σ : O} {A B : ℕ → ℕ → Pat}
+
+open TransfiniteVeblenCodeSurj (LV LVset LV_mem LV_isLeast)
+
+noncomputable def largeVeblen := largeOn (fun x=>ε_ x)
+
+theorem large_jump : Jumps (largeRows epsStep) largeVeblen := epsilon_jump.large
+
+theorem large_range : Set.range largeVeblen=LVset := by
+  ext x
+  rw [largeVeblen,large_mem base_step.normal eps_range]
+  rcases eq_or_lt_of_le (zero_le (a:=x)) with rfl|p
+  · exact iff_of_false (fun h=>(eps_range.pos 0).ne' h.1) (fun h=>(lt_irrefl _ h.1))
+  rw [←first_mem base_step.normal (eps_range.pos 0),standard_level p zero_lt_one,
+    first_mem power_normal power_positive]
+  refine ⟨fun h=>⟨p,h.2⟩,fun h=>⟨?_,h.2⟩⟩
+  exact base_fix_of_sec 0 power_normal power_positive p ⟨0,h.2 0 p⟩
+
+theorem large_zero : largeVeblen 0=LV := by
+  have r : largeVeblen 0 ∈ LVset := large_range ▸ (show largeVeblen 0 ∈ Set.range largeVeblen from ⟨_,rfl⟩)
+  have p := LV_mem
+  rw [←large_range] at p
+  obtain ⟨x,t⟩ := p
+  exact le_antisymm ((large_jump.normal.monotone zero_le).trans_eq t) (LV_isLeast.2 r)
+
+noncomputable def largeHeight := nextOf largeVeblen coreBound
+
+theorem large_spec : IsLeast {x | coreBound<x ∧ x ∈ LVset} largeHeight := by
+  rw [←large_range]
+  exact next_spec large_jump.normal _
+
+theorem large_block : Block (factorRows++largeRows epsStep (slot factorRows)) largeHeight :=
+  large_jump.step factor_block core_power (by decide)
+
+theorem large_tape : stem++(factorRows++largeRows epsStep (slot factorRows)) =
+    BOGainLimit.gainLimit++[([3,4,9,10],1),nodeRow 9 10,([3,4,9,11,12],2),nodeRow 9 12,
+      ([3,4,9,11,13,14],3),nodeRow 9 14,([3,4,9,13,15,16],3),nodeRow 9 16] := by decide
+
+theorem large_rank :
+    HasRankRaw (BOGainLimit.gainLimit++[([3,4,9,10],1),nodeRow 9 10,([3,4,9,11,12],2),
+      nodeRow 9 12,([3,4,9,11,13,14],3),nodeRow 9 14,([3,4,9,13,15,16],3),nodeRow 9 16]) largeHeight :=
+  large_tape ▸ large_block.rank
+
+end LogicUnity.CrossRepo.BOPath.Above.Product
+
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_jump
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_range
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_zero
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_spec
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_block
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_tape
+#print axioms LogicUnity.CrossRepo.BOPath.Above.Product.large_rank
+variable {x y a b π ρ α β γ δ s t u : O} {F G : O → O}
+
+local notation "X" => baseΩ (1:O)
+local notation "K" => X 1
+local notation "N" => nest X 2 1
+local notation "J" => coreBound
+local notation "M" => K ^ K
+
+theorem cap_data : Band M 1 := by
+  have p := ladder.lt_succ 1
+  have l := mul_lt_Omega_succ ladder (m:=1) p p
+  have r : TLim X 0 (K*K) := by
+    rw [←thetaLim_one_Omega1_of_ladder ladder]
+    exact .high (by decide) (p.trans (ladder.lt_succ 2)) base_band.zero
+  have q : TLim X 1 (K*K) := by
+    rw [←thetaLim_one_Omega1_of_ladder ladder]
+    exact .high le_rfl (p.trans (ladder.lt_succ 2)) base_band.sub
+  have w : starLim X 0 (K*K)≤1 := by
+    rw [←thetaLim_one_Omega1_of_ladder ladder]
+    exact (high_star base_band.sub p).trans base_band.star
+  have u : K ∣ M := by simpa only [opow_one] using opow_dvd_opow K (ladder.one_lt 0).le
+  refine ⟨cap_large.le,cap_lt,u,?_,?_,?_,strong⟩
+  · rw [←thetaLim_one_sq_of_ladder ladder]
+    exact .high (by decide) (l.trans (ladder.lt_succ 2)) r
+  · rw [←thetaLim_one_sq_of_ladder ladder]
+    exact .high le_rfl (l.trans (ladder.lt_succ 2)) q
+  rw [←thetaLim_one_sq_of_ladder ladder]
+  exact (high_star q l).trans w
+
+theorem Band.join (h : Band α s) (k : Band β t) : Band (α+β) (max s t) :=
+  ⟨h.low.trans le_self_add,nest_add h.high k.high,dvd_add h.mult k.mult,
+    .add h.zero k.zero,.add h.sub k.sub,(starLim_add_le ladder h.sub k.sub).trans
+    (max_le_max h.star k.star),max_lt h.below k.below⟩
+
+theorem Estimate.large (h : Estimate F α s) (e : EpsilonRange F) :
+    Estimate (largeOn F) (α+M) (max s 1) := by
+  have k := h.toBand.join cap_data
+  have p : EpsilonRange (Decreasing.initial (firstLevel F)) :=
+    fun x=>e.atLevel h.norm x 1 0
+  apply k.enumerate (isNormal_deriv _) ((p.derive (axis_normal h.norm e)).pos 0)
+  intro x r
+  apply (large_mem h.norm e).mpr
+  have q := k.small r
+  exact h.all_fixed (fun ρ l=>controls ρ (l.trans q)) k
+    (lt_add_of_pos_right _ ((ladder.pos 1).trans cap_large)) r
+    ((le_max_left _ _).trans_lt (k.above r)) (fun _ l=>l)
+    (fun _ m _ y=>(isNormal_add_right _).strictMono (term_cap (m.trans q) (y.trans q)))
+
+theorem epsilon : Estimate (fun x=>ε_ x) (K+term 0 1) (support 1 0 1) := by
+  have h := controls 0 (zero_lt_one.trans strong) base strong
+  rw [level,TransfiniteVeblenCodeFinite.sec_zero_eq power_normal power_positive] at h
+  exact h
+
+theorem large_core : largeVeblen J=J := (epsilon.large eps_range).core
+
+theorem large_value : largeHeight=largeVeblen (J+1) := by
+  have p := next_at large_jump.normal J
+  rw [large_core] at p
+  exact p
+
+end LogicUnity.CrossRepo.BOPath.Calibration
+
+#print axioms LogicUnity.CrossRepo.BOPath.Calibration.cap_data
+#print axioms LogicUnity.CrossRepo.BOPath.Calibration.Band.join
+#print axioms LogicUnity.CrossRepo.BOPath.Calibration.Estimate.large
+#print axioms LogicUnity.CrossRepo.BOPath.Calibration.epsilon
+#print axioms LogicUnity.CrossRepo.BOPath.Calibration.large_core
+#print axioms LogicUnity.CrossRepo.BOPath.Calibration.large_value
+import LogicUnity.CrossRepo.PointerCoverLocal
+
+/-!
+# First common fixed point above BO for the finite large diagonals
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack
+
+open Ordinal
+open scoped Ordinal
+
+noncomputable section
+
+
+variable {X : Type 1} [PartialOrder X]
+variable {α β γ δ : K}
+set_option maxHeartbeats 1200000
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
+variable {s t w z : Word} {P Q : Pat}
+open Script
+open BOPath.Above BOPath.Above.Words RawFrozenSuffixCopy
+variable {D : ℕ → Pat} {d a n i j p : ℕ} {r : ℕ → K}
+variable {u v : Word}
+
+variable {h : Stock d D r}
+universe u
+variable {A : Type u} {R : A → A → Prop} {f : A → K} {b : A → Pat}
+variable {η : ℕ → A}
+open BOPath.Above.Product
+variable {U V : Pat} {F : K → K} {T : ℕ → Pat}
+open Alexander313.Carlson (coreBound)
+open TransfiniteVeblenCodeSem (FixAll Diag sec_zero_coef sec_fix range_sec_mono le_diag)
+variable {x y z' l m n' : K}
+variable {G : K → K}
+open TransfiniteVeblenCodeSem (Sec mem_range_sec diag_normal)
+variable {S : ℕ → Pat}
+
+def stage (F : K → K) (n : ℕ) := largeOn^[n] F
+def lifted (T : ℕ → Pat) (n : ℕ) := largeRows^[n] T
+def height (F : K → K) := ⨆ n, ceilingAt (stage F n)
+
+theorem stage_succ (F : K → K) (n : ℕ) : stage F (n+1) = largeOn (stage F n) :=
+  Function.iterate_succ_apply' _ _ _
+
+theorem support (g : Jumps T F) (n : ℕ) : Jumps (lifted T n) (stage F n) := by
+  induction n with
+  | zero => exact g
+  | succ n ih =>
+    rw [stage_succ,show lifted T (n+1) = largeRows (lifted T n) from Function.iterate_succ_apply' _ _ _]
+    exact ih.large
+
+theorem stage_mono (g : Jumps T F) : Monotone (stage F) := by
+  apply monotone_nat_of_le_succ
+  intro n
+  rw [stage_succ]
+  exact large_above (support g n)
+
+theorem ceiling_strict (g : Jumps T F) :
+    StrictMono (fun n => ceilingAt (stage F n)) := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  rw [stage_succ]
+  have j := (support g n).large
+  have e := ((large_mem j.normal j.eps).mp (ceiling_spec j).1.2).1
+  have t := (ceiling_spec j).1.1
+  have l : coreBound+1 < ceilingAt (largeOn (stage F n)) := by
+    have p := isPrincipal_add_omega0_opow (ceilingAt (largeOn (stage F n)))
+    rw [ceiling_eps j] at p
+    exact p t (ceiling_high j)
+  have a := (offset_spec j.normal coreBound).2
+    (show coreBound < largeOn (stage F n) (coreBound+1) from
+      (lt_add_one _).trans_le j.normal.strictMono.le_apply)
+  exact (offset_next j.normal coreBound).symm.trans_lt
+    ((j.normal.strictMono (a.trans_lt l)).trans_eq e)
+
+theorem under_height (g : Jumps T F) (n : ℕ) : ceilingAt (stage F n) < height F :=
+  (ceiling_strict g (Nat.lt_succ_self n)).trans_le (Ordinal.le_iSup _ _)
+
+theorem height_fixes (g : Jumps T F) (n : ℕ) : stage F n (height F) = height F := by
+  have v := (support g n).normal
+  refine le_antisymm ?_ v.strictMono.le_apply
+  rw [height,v.map_iSup Ordinal.bddAbove_of_small]
+  apply Ordinal.iSup_le
+  intro i
+  let m := max i n
+  have h := support g m
+  have q := ((large_mem h.normal h.eps).mp (ceiling_spec h).1.2).1
+  exact (v.monotone ((ceiling_strict g).monotone (show i ≤ m from le_max_left ..))).trans
+    (((stage_mono g (show n ≤ m from le_max_right ..) _).trans_eq q).trans (Ordinal.le_iSup _ _))
+
+theorem height_least (g : Jumps T F) :
+    IsLeast {z | coreBound < z ∧ ∀ n, stage F n z = z} (height F) := by
+  refine ⟨⟨(ceiling_spec g).1.1.trans (under_height g 0),height_fixes g⟩,?_⟩
+  intro z hz
+  apply Ordinal.iSup_le
+  intro n
+  exact (ceiling_spec (support g n)).2 ⟨hz.1,z,by rw [←stage_succ,hz.2]⟩
+
+theorem height_mem (g : Jumps T F) (n : ℕ) :
+    height F ∈ Set.range (largeOn (stage F n)) :=
+  ⟨height F,by rw [←stage_succ,height_fixes g]⟩
+
+#print axioms support
+#print axioms ceiling_strict
+#print axioms height_least
+#print axioms height_mem
+
+end
+end LogicUnity.CrossRepo.PointerCover.Stack
+PointerCoverCeiling.lean:36:def ceilingAt (F : K → K) := nextOf (largeOn F) coreBound
+PointerCoverCeiling.lean:42:theorem ceiling_eps (g : Jumps T F) : (ω:K)^(ceilingAt F) = ceilingAt F := by
+PointerCoverCeiling.lean:47:theorem fixed_level (g : Jumps T F) (p : x < ceilingAt F) (q : y < ceilingAt F) :
+PointerCoverCeiling.lean:52:theorem section_fixed (g : Jumps T F) (p : x < ceilingAt F) (q : y < ceilingAt F) :
+PointerCoverCeiling.lean:57:theorem ceiling_high (g : Jumps T F) : 1 < ceilingAt F :=
+PointerCoverCeiling.lean:60:theorem act_bound (g : Jumps T F) (i : Fin 3) (p : x < ceilingAt F) (q : y < ceilingAt F)
+PointerCoverCeiling.lean:75:theorem Tri.bound (g : Jumps T F) (t : Tri) : t.val F < ceilingAt F := by
+PointerCoverCeiling.lean:84:theorem Diagram.bound (g : Jumps T F) (p : Diagram) : p.rank F < ceilingAt F := p.shape.bound g
+PointerCoverCofinality.lean:87:theorem sup_eq (g : Jumps T F) : (⨆ n, atRank F n) = ceilingAt F := by
+PointerCoverCofinality.lean:99:theorem large : (⨆ n, atRank (fun x => ε_ x) n) = largeHeight :=
+PointerCoverTower.lean:39:def stage (F : K → K) (n : ℕ) := largeOn^[n] F
+PointerCoverTower.lean:77:theorem under_height (g : Jumps T F) (n : ℕ) : ceilingAt (stage F n) < height F :=
+import LogicUnity.CrossRepo.PointerCoverParseTape
+
+/-!
+# Decidable partial comparison and well-foundedness on raw tapes
+-/
+
+namespace LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse
+
+open Ordinal
+open scoped Ordinal
+open LogicUnity.TrackA LogicUnity.TrackA.Raw RawPointerWords RawNodeProjection RawBLPWellFormed
+open BOPath.Above BOPath.Above.Words BOPath.Above.Product
+open RawFrozenSuffixCopy
+open Diagram (fill baseStep following)
+variable {T L : ℕ → Pat} {F : K → K} {d i j k n o : ℕ}
+variable {P Q U V : Pat} {p q : Mixed} {w : Word}
+variable {s v : Events} {e : Event} {kids : Fin d → Mixed} {xs : List ℕ}
+variable {B D : Pat} {S : ℕ → Pat} {G : K → K} {x y : K} {r : Ordering}
+
+/-- No source diagrams, truth predicates or rank witnesses are inputs. -/
+def compareTapes (B D U V : Pat) : Option Ordering := do
+  let p ← decode B U
+  let q ← decode D V
+  pure (p.cmp q)
+
+theorem compare_iff : compareTapes B D U V = some r ↔
+    ∃ p q, decode B U = some p ∧ decode D V = some q ∧ p.cmp q = r := by
+  cases a : decode B U <;> cases b : decode D V <;> simp [compareTapes,a,b]
+
+theorem compare_domain (g : Product.Segment T) (k : Product.Segment S) :
+    (compareTapes (T 5) (S 5) U V).isSome = true ↔ InLanguage T U ∧ InLanguage S V := by
+  rw [← decode_spec g,← decode_spec k,compareTapes]
+  cases decode (T 5) U <;> cases decode (S 5) V <;> simp
+
+theorem compare_correct (g : Jumps T F) (k : Jumps S F)
+    (h : compareTapes (T 5) (S 5) U V = some r) :
+    Valid U ∧ Valid V ∧ ∃ x y : K, HasRankRaw U x ∧ HasRankRaw V y ∧ r.Compares x y := by
+  obtain ⟨p,q,a,b,rfl⟩ := compare_iff.mp h
+  obtain ⟨i,j⟩ := literal g a
+namespace LogicUnity.CrossRepo.PointerCover.Stack
+namespace Four
+theorem peak (g : Jumps T F) (t : Four) (s : t.Safe) (h : n < t.grade) :
+namespace Mixed
+def grade (p : Mixed) := p.shape.grade
+theorem above (g : Jumps T F) (p : Mixed) (h : n+1 < p.grade) :
+theorem separated (g : Jumps T F) (p q : Mixed) (h : p.grade < q.grade) :
+/home/other/.elan/bin/lean
+Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
+/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/other/storage/projects/palace2/projects/inverse/alexander-thesis-3-1-1-l
+
+exec
+/usr/bin/bash -lc "cd lean/LogicUnity/CrossRepo; rg -n 'def (bo |gainLimit |factorRows |stem |epsStep )' *lean|grep -E 'BO|Astra|Pointer'; rg -n 'theorem|"'^def '"' PointerCoverParseBound.lean|tail -12; rg 'theorem (.*grade|.*height|.*rank.*|.*bound.*)' PointerCover{Depth,Grade,Sharp}.lean|tail -30; rg 'theorem' JointPinsRankProducts.lean RealizeQiUniversality.lean JointPinsCardinalView*.lean|grep -E 'act|crit|extend|unique|injective|restrict|recover|same|agree'|head -35; cat ../../../tracks/A-reflection-algebra/notes/A-R2086.md|head -15; cat PointerCoverSharp.lean|tail -32" in /home/other/storage/projects/palace2/projects/logic-unity
+turn interrupted
+tokens used
+225,180

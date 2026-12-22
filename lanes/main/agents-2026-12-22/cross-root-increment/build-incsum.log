@@ -1,0 +1,12 @@
+ℹ [6142/6142] Built LogicUnity.CrossRepo.RoadCrossRootIncSum (4.6s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncSum.lean:126:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.History.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSum.lean:127:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Written.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSum.lean:128:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.writeSmall_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSum.lean:129:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.nameHead_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6142 jobs).
+
+Build completed successfully (6142 jobs).
+
+real	0m8.401s
+user	0m6.708s
+sys	0m3.650s

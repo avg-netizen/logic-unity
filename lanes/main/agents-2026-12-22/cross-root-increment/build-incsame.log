@@ -1,0 +1,19 @@
+ℹ [6143/6143] Built LogicUnity.CrossRepo.RoadCrossRootIncSame (4.5s)
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:422:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.proper_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:423:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.same_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:424:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.snoc_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:425:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.snoc_not_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:426:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.sameG_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:427:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.sameG_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:428:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.sameG_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:429:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.same_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:430:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.same_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:431:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.all_law8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootIncSame.lean:432:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6143 jobs).
+
+Build completed successfully (6143 jobs).
+
+real	0m8.013s
+user	0m7.899s
+sys	0m3.016s

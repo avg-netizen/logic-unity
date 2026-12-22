@@ -1,0 +1,1 @@
+The transfinite lower bound now checks in Lean. For the upper bound I’m testing a countable ordinal collapse: it lets the cost pass the first epsilon band while keeping the final cap below `ω₁`. I’ll distinguish that bound from an exact identification.

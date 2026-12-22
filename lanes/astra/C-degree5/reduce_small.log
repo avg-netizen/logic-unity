@@ -1,0 +1,6 @@
+basis 2379 free 313
+congruence digits 598
+LLL 0 313 maximum entry digits 5
+retry scale 10000000 minimum weight -2494911
+retry scale 100000000 minimum weight -40043
+positive; residual denominator 2 weight digits 10

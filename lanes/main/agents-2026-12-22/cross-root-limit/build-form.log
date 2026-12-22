@@ -1,0 +1,4 @@
+ℹ [6133/6133] Built LogicUnity.CrossRepo.RoadCrossRootLimitForm (3.6s)
+info: LogicUnity/CrossRepo/RoadCrossRootLimitForm.lean:46:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limit_last' depends on axioms: [propext, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitForm.lean:47:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.close_form' depends on axioms: [propext, Quot.sound]
+Build completed successfully (6133 jobs).

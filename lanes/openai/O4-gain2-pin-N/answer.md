@@ -1,0 +1,1 @@
+[Lean] `nextType (Λ 1) 0 ≤ W 1 < N` passed, so the proposed invariant is false. For Part 2, I’m testing the `unit0` rule one level inside the kids slot. It duplicates the retained item, which could turn its value `x` into `x + ω^x` and reach the next epsilon point by iteration.

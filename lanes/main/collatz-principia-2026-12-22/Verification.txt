@@ -1,0 +1,132 @@
+Collatz transfer checks, 22 December 2026
+SHA-256  0731bfca345dadcc068104d1f97249d003ac320968cd60c529f805ea1b00ecad  TernaryWindows.zip
+Lean 4.32.0-rc1 with Mathlib 360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56
+
+Standalone replay with Mathlib and its dependencies only
+The original 16 public Lean sources match the final archive byte for byte.
+Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)
+Checking Balance.lean
+Passed in 2.3s
+Checking Arithmetic.lean
+'TernaryReturn.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 2.2s
+Checking FiveWindows.lean
+'TernaryReturn.WidthFive.step_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 3.8s
+Checking FiveHistogram.lean
+'TernaryReturn.WidthFive.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 2.5s
+Checking FiveData.lean
+'TernaryReturn.WidthFive.Example.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 17.2s
+Checking FivePrice.lean
+'TernaryReturn.WidthFive.Example.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.WidthFive.Example.ratio' does not depend on any axioms
+'TernaryReturn.WidthFive.Example.violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.WidthFive.Example.five_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 1.5s
+Checking FiveCap.lean
+Passed in 2.0s
+Checking FiveSharp.lean
+'TernaryReturn.WidthFive.price_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.WidthFive.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 3.0s
+Checking Reversals.lean
+'TernaryReturn.no_head_above' depends on axioms: [propext, Quot.sound]
+Passed in 1.6s
+Checking Scale.lean
+Passed in 1.8s
+Checking Congruences.lean
+Passed in 3.8s
+Checking Interval.lean
+'TernaryReturn.Visibility.arithmetic_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 6.4s
+Checking Visibility.lean
+'TernaryReturn.Visibility.invisible_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.Visibility.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 2.5s
+Checking TableCheck.lean
+Passed in 1.3s
+Checking Mixed.lean
+'TernaryReturn.Mixed.no_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 94.7s
+Checking Combined.lean
+'TernaryReturn.Combined.no_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 254.5s
+All 16 files passed in 401.3s.
+
+Added carry examples, replayed with their two dependencies from the final archive
+Lean (version 4.32.0-rc1, x86_64-unknown-linux-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)
+Checking Balance.lean
+Passed in 2.3s
+Checking Arithmetic.lean
+'TernaryReturn.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 2.1s
+Checking Compact.lean
+'TernaryReturn.Carry.one_no_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.Carry.two_no_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 12.9s
+All 3 files passed in 17.3s.
+
+Private compiler client, from the earlier run with the original 16 public files
+Checking IBridge.lean
+'TernaryReturn.I1.compiled_visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.I1.audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.I1.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.I1.collatz_iff_compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryReturn.I1.no_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 61.6s
+All 17 files passed in 511.0s.
+
+Python whole-integer checks and repeated-block replays
+380 positive base rows. Exact weighted odd fraction 7/11.
+Padding 4. All counts and position sums agree on 294 windows. Least input 1673459.
+Padding 5. All counts and position sums agree on 294 windows. Least input 5020379.
+Padding 16. All counts and position sums agree on 294 windows. Least input 889345255859.
+Padding 57. All counts and position sums agree on 294 windows. Least input 32437086295035806096493444071579.
+Row-wise shift checks passed. The altered-weight control failed as expected.
+Width 3. Graph range [3/5, 2/3]. Upper cycle has 3 arcs.
+Width 5. Graph range [5/8, 7/11]. Upper cycle has 11 arcs.
+Width 7. Graph range [29/46, 12/19]. Upper cycle has 19 arcs.
+Width 9. Graph range [94/149, 171/271]. Upper cycle has 271 arcs.
+Combined passed. 757 paths, 1652 R steps, 2648 shortcut steps, 176 projections. Least shortcut input 667. Total multiplicity 4263104864535226076717958715084582932761509341613181073804860246446261402641013246877248731831535320547925565345414871698709591461291235328799163884943.
+Mixed passed. 411 paths, 997 R steps, 1586 shortcut steps, 253 projections. Least shortcut input 959. Total multiplicity 1937526948235471348540255287745218488703358000079537359939991361354824221341823717115455610604002777227815683.
+rows 13894 max padding 2112191760908741 max weight bits 2945
+odd fraction 12/19
+Width 7. 13894 rows. 2250 windows, orders 0 to 1 agree. Odd fraction 12/19 (above log_3 2). Lengths 27 to 2112191760908762.
+Width 7. 13894 rows. 2327 windows, orders 0 to 1 agree. Odd fraction 29/46 (below log_3 2). Lengths 130 to 252996122303161403.
+Width 7. 41682 rows. 2250 windows, orders 0 to 2 agree. Odd fraction 12/19 (above log_3 2). Lengths 27 to 11119391015649754.
+Width 3. 10440 rows. 32 windows, orders 0 to 4 agree. Odd fraction 2/3 (above log_3 2). Lengths 11 to 5237866772.
+Width 5. 18624 rows. 263 windows, orders 0 to 3 agree. Odd fraction 5/8 (below log_3 2). Lengths 19 to 7947279242227.
+195 rows of length 7151629 fraction 2/3
+R, k=2, m=2, Q=4, d=1. 195 weighted steps at length 7151629. 36 interior bins and 2 joint end bins agree. Odd fraction 2/3.
+375 rows of length 527155216 fraction 8/13
+T, k=2, m=3, Q=5, d=2. 375 weighted steps at length 527155216. 45 interior bins and 13 joint end bins agree. Odd fraction 8/13.
+Width 9. 125022 rows. 20664 windows, orders 0 to 1 agree. Odd fraction 171/271 (above log_3 2). Lengths 35 to 34428115605201532969797.
+Width 9. 124785 rows. 20272 windows, orders 0 to 1 agree. Odd fraction 94/149 (below log_3 2). Lengths 35 to 17046611706886732664719.
+
+verify_compact.py
+8 single R steps, length 10, width 1, modulus 2. All end, count and position bins agree. Weight 52. Odd fraction 2/3.
+50 single R steps, length 24, width 2, modulus 4. All end, count and position bins agree. Weight 12975110534043918708727311687749351856560044. Odd fraction 2/3.
+
+regression.py
+test_actual_shortcuts (__main__.Checks.test_actual_shortcuts) ... ok
+test_changed_fixed_mass (__main__.Checks.test_changed_fixed_mass) ... ok
+test_changed_padded_mass (__main__.Checks.test_changed_padded_mass) ... ok
+test_extremes (__main__.Checks.test_extremes) ... ok
+test_incomplete_repeats (__main__.Checks.test_incomplete_repeats) ... ok
+test_repeated_words (__main__.Checks.test_repeated_words) ... ok
+test_small_fixed (__main__.Checks.test_small_fixed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.847s
+
+OK
+
+The previous Track C degree-five certificate, checked separately
+sha256 31b125eceba3ff176b1dafdcfeabb0083d0e64dc7ed4d58d3558d4835a88dc96
+first returns 6491 edges 2692 masks 2380
+weight min/max/total 86884 2001864083 585266701539
+rewrite steps 87431 all-rule edges 431 longest route 870 max T steps 76
+shortest all-rule witness [9916, 8369] T/rewrite steps 5 39
+T-step histogram [(1, 726), (2, 1031), (3, 342), (4, 75), (5, 148), (6, 53), (7, 39), (8, 66), (9, 4), (10, 31), (11, 32), (12, 5), (13, 27), (14, 13), (15, 9), (16, 21), (17, 2), (18, 10), (19, 15), (21, 8), (22, 5), (24, 3), (25, 3), (26, 3), (27, 4), (28, 1), (29, 3), (32, 1), (35, 1), (38, 1), (41, 2), (43, 1), (48, 1), (53, 2), (54, 1), (57, 1), (60, 1), (76, 1)]

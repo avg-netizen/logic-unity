@@ -1,0 +1,1923 @@
+=== ALL7 ROOTS [LogicUnity.CrossRepo.RawPointerAccessible.pointer_words_accessible,
+ LogicUnity.CrossRepo.RawPointerAccessible.general_i1_iff_noRecurringM,
+ LogicUnity.CrossRepo.RawTransientClosure.general_i1_iff_transientClosure,
+ LogicUnity.CrossRepo.RawTransientClosure.failure_has_transient_frontier,
+ LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked,
+ LogicUnity.CrossRepo.RawRelativeClosure.ranked_of_under,
+ LogicUnity.CrossRepo.RawRelativeClosure.frontier_under]
+ALL7 CONSTANTS 8508
+ALL7 UNITY_MODULES 52
+ALL7 U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+ALL7 U LogicUnity.CrossRepo.RawAncestrySignatures 8
+ALL7 U LogicUnity.CrossRepo.RawBLPWellFormed 49
+ALL7 U LogicUnity.CrossRepo.RawBoundaryCompletion 6
+ALL7 U LogicUnity.CrossRepo.RawBoundaryCopy 40
+ALL7 U LogicUnity.CrossRepo.RawBoundaryCore 41
+ALL7 U LogicUnity.CrossRepo.RawCallOrder 5
+ALL7 U LogicUnity.CrossRepo.RawCompleteObstruction 4
+ALL7 U LogicUnity.CrossRepo.RawCompleteReduction 31
+ALL7 U LogicUnity.CrossRepo.RawCompletionLocality 28
+ALL7 U LogicUnity.CrossRepo.RawCompletionNormal 27
+ALL7 U LogicUnity.CrossRepo.RawCompletionPrefix 5
+ALL7 U LogicUnity.CrossRepo.RawCompletionTransport 9
+ALL7 U LogicUnity.CrossRepo.RawEarlierCut 35
+ALL7 U LogicUnity.CrossRepo.RawExpansionCompletion 27
+ALL7 U LogicUnity.CrossRepo.RawInfiniteDichotomy 1
+ALL7 U LogicUnity.CrossRepo.RawLimitCofinal 1
+ALL7 U LogicUnity.CrossRepo.RawLinearExpansion 11
+ALL7 U LogicUnity.CrossRepo.RawLiteralReach 4
+ALL7 U LogicUnity.CrossRepo.RawMacroLeaves 1
+ALL7 U LogicUnity.CrossRepo.RawNoCycles 6
+ALL7 U LogicUnity.CrossRepo.RawNodeProjection 63
+ALL7 U LogicUnity.CrossRepo.RawNormalizationReduction 18
+ALL7 U LogicUnity.CrossRepo.RawOrderedCopy 27
+ALL7 U LogicUnity.CrossRepo.RawPersistentPrefix 35
+ALL7 U LogicUnity.CrossRepo.RawPointerAccessible 49
+ALL7 U LogicUnity.CrossRepo.RawPointerWords 68
+ALL7 U LogicUnity.CrossRepo.RawProtectedBoundary 22
+ALL7 U LogicUnity.CrossRepo.RawRelativeClosure 57
+ALL7 U LogicUnity.CrossRepo.RawReplicaCompletion 34
+ALL7 U LogicUnity.CrossRepo.RawReplicaSweep 29
+ALL7 U LogicUnity.CrossRepo.RawSpineCompletion 12
+ALL7 U LogicUnity.CrossRepo.RawStableCopy 37
+ALL7 U LogicUnity.CrossRepo.RawStableFrontier 10
+ALL7 U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+ALL7 U LogicUnity.CrossRepo.RawStableSweep 22
+ALL7 U LogicUnity.CrossRepo.RawTransientClosure 99
+ALL7 U LogicUnity.CrossRepo.RawValidCallOrder 9
+ALL7 U LogicUnity.CrossRepo.RawValidCompletion 36
+ALL7 U LogicUnity.CrossRepo.RawValidCompletionChain 16
+ALL7 U LogicUnity.CrossRepo.RawValidCompletionRows 67
+ALL7 U LogicUnity.CrossRepo.RawValidCopy 34
+ALL7 U LogicUnity.CrossRepo.RawValidExpansion 43
+ALL7 U LogicUnity.CrossRepo.WideCompletionRibbon 3
+ALL7 U LogicUnity.Lanes.AstraA2.Grow 1
+ALL7 U LogicUnity.Lanes.AstraA2.Layout 32
+ALL7 U LogicUnity.Lanes.AstraA2.Prefix 1
+ALL7 U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+ALL7 U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+ALL7 U LogicUnity.TrackA.RawBLP 72
+ALL7 U LogicUnity.TrackA.RawRank3 3
+ALL7 U LogicUnity.TrackA.RawTransfer 2
+ALL7 OTHER_NONLIB_MODULES 0
+ALL7 C LogicUnity.CrossRepo.CheckedRawCallOrder :: LogicUnity.CrossRepo.CheckedRawCallOrder.CheckedRank
+ALL7 C LogicUnity.CrossRepo.CheckedRawCallOrder :: LogicUnity.CrossRepo.CheckedRawCallOrder.CheckedRank.match_1
+ALL7 C LogicUnity.CrossRepo.CheckedRawCallOrder :: LogicUnity.CrossRepo.CheckedRawCallOrder.accessible_checked_rank
+ALL7 C LogicUnity.CrossRepo.CheckedRawCallOrder :: LogicUnity.CrossRepo.CheckedRawCallOrder.checkedStep
+ALL7 C LogicUnity.CrossRepo.CheckedRawCallOrder :: LogicUnity.CrossRepo.CheckedRawCallOrder.checkedStep.match_1
+ALL7 C LogicUnity.CrossRepo.CheckedRawCallOrder :: LogicUnity.CrossRepo.CheckedRawCallOrder.needs
+ALL7 C LogicUnity.CrossRepo.CheckedRawCallOrder :: LogicUnity.CrossRepo.CheckedRawCallOrder.needsDecidable
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.affine_Estep
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.affine_Estep._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.affine_Estep._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.affine_Estep._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.affine_Estep._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.affine_Estep._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.row_at_prefix
+ALL7 C LogicUnity.CrossRepo.RawAncestrySignatures :: LogicUnity.CrossRepo.RawAncestrySignatures.row_at_prefix._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.increasing
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.mk
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.next
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.nontrivial
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.own
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_fits
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_fits._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_fits._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_fits._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_fits._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_pos
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_pos._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_pos._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_pos._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.step_pos._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.StepAllowed
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid.mk
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid.rows
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid.starts
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.ap_fromEnd
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.ap_fromEnd._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.ap_fromEnd._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.ap_fromEnd._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.ap_fromEnd._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.ap_length
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.ap_rel
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.entry_affine
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_antitone
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_antitone._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_antitone._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_antitone._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.head_le_cut
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.head_le_cut._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.head_le_cut._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.head_le_cut._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.head_le_cut._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.map_row._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawBLPWellFormed :: LogicUnity.CrossRepo.RawBLPWellFormed.optMap_rel
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCompletion :: LogicUnity.CrossRepo.RawBoundaryCompletion.atBudget
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCompletion :: LogicUnity.CrossRepo.RawBoundaryCompletion.atBudget_same
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCompletion :: LogicUnity.CrossRepo.RawBoundaryCompletion.fold_budget
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCompletion :: LogicUnity.CrossRepo.RawBoundaryCompletion.fold_budget._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCompletion :: LogicUnity.CrossRepo.RawBoundaryCompletion.fullcomp_budget
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCompletion :: LogicUnity.CrossRepo.RawBoundaryCompletion.fullcomp_budget._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.first
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.image
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.mk
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.remaining
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.shape
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.source
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.src
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.tag
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.tagAt
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.FirstCopy.terminal
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.copied_budget
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.copied_budget._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.copied_budget._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.copied_budget._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_16
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_17
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_18
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.entry_side.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.first_copy
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.first_copy._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.first_copy._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.first_copy._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.first_copy._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.first_copy._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCopy :: LogicUnity.CrossRepo.RawBoundaryCopy.first_copy._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.Less
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.at_core
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.at_core._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.at_core._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.at_core._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.at_core._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.at_core._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.at_core._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.budget
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.completed_core
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.completed_core._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.completed_core._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.completed_core._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.completed_core._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core.eq_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core_third
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core_third._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core_third._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core_third._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core_third._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.core_third._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.full_half
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.full_half._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.full_half._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.full_half._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.greater_core
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.greater_core._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.head_core
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.head_core._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.head_core._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.less_wf
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.mask
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.mask_lt
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.mask_lt._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.mask_lt._simp_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.mem_original
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.row_last_eq
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: LogicUnity.CrossRepo.RawBoundaryCore.row_last_eq._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: _private.LogicUnity.CrossRepo.RawBoundaryCore.0.LogicUnity.CrossRepo.RawBoundaryCore.segment_sum
+ALL7 C LogicUnity.CrossRepo.RawBoundaryCore :: _private.LogicUnity.CrossRepo.RawBoundaryCore.0.LogicUnity.CrossRepo.RawBoundaryCore.segment_sum._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCallOrder :: LogicUnity.CrossRepo.RawCallOrder.StepR
+ALL7 C LogicUnity.CrossRepo.RawCallOrder :: LogicUnity.CrossRepo.RawCallOrder.rawStep
+ALL7 C LogicUnity.CrossRepo.RawCallOrder :: LogicUnity.CrossRepo.RawCallOrder.rawStep.eq_1
+ALL7 C LogicUnity.CrossRepo.RawCallOrder :: LogicUnity.CrossRepo.RawCallOrder.rawStep.match_1
+ALL7 C LogicUnity.CrossRepo.RawCallOrder :: LogicUnity.CrossRepo.RawCallOrder.raw_calls_accessible
+ALL7 C LogicUnity.CrossRepo.RawCompleteObstruction :: LogicUnity.CrossRepo.RawCompleteObstruction.Moves
+ALL7 C LogicUnity.CrossRepo.RawCompleteObstruction :: LogicUnity.CrossRepo.RawCompleteObstruction.Remaining
+ALL7 C LogicUnity.CrossRepo.RawCompleteObstruction :: LogicUnity.CrossRepo.RawCompleteObstruction.RepeatedReturns
+ALL7 C LogicUnity.CrossRepo.RawCompleteObstruction :: LogicUnity.CrossRepo.RawCompleteObstruction.failure_iff_remaining
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_16
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_17
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.complete_limit_one._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.general_i1_iff_complete
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.node_inside_shift._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.normalization_limit
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.terminal_limit
+ALL7 C LogicUnity.CrossRepo.RawCompleteReduction :: LogicUnity.CrossRepo.RawCompleteReduction.terminal_limit._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.bump_eq
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.bump_eq._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.bump_eq._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.bump_eq._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.bump_eq._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.first_face
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_body
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_body._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_body._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_earlier
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_earlier._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_later
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_later._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_later._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_later._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.get_splice_later._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.predecessor_splice._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.splice
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.splice_relation
+ALL7 C LogicUnity.CrossRepo.RawCompletionLocality :: LogicUnity.CrossRepo.RawCompletionLocality.splice_relation._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.ReadyAt
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.ReadyTail
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.complete_family._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.final_gaps._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.inserted_starts
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.inserted_starts._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.inserted_starts._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.sorted_top
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.sorted_top._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionNormal :: LogicUnity.CrossRepo.RawCompletionNormal.sorted_top._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionPrefix :: LogicUnity.CrossRepo.RawCompletionPrefix.fullcomp_append
+ALL7 C LogicUnity.CrossRepo.RawCompletionPrefix :: LogicUnity.CrossRepo.RawCompletionPrefix.fullcomp_append._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionPrefix :: LogicUnity.CrossRepo.RawCompletionPrefix.fullcomp_append._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionPrefix :: LogicUnity.CrossRepo.RawCompletionPrefix.inserted_prefix
+ALL7 C LogicUnity.CrossRepo.RawCompletionPrefix :: LogicUnity.CrossRepo.RawCompletionPrefix.later_zero
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.chain_transport
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.chain_transport._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.chain_transport._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.chain_transport._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.chain_transport._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.chain_transport._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.chain_transport._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.copied_insertions
+ALL7 C LogicUnity.CrossRepo.RawCompletionTransport :: LogicUnity.CrossRepo.RawCompletionTransport.inserted_transport
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.LimitRun
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.consecutive_limits
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.consecutive_limits._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.consecutive_limits._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.consecutive_limits._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.consecutive_limits._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.consecutive_limits._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.cut_or_shorter
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.cut_or_shorter._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.cut_or_shorter._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.cut_or_shorter._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.cut_or_shorter._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.cut_or_shorter._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.cut_or_shorter._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.drops_between
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.earlier_cuts_recur
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.earlier_cuts_recur._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.earlier_cuts_recur._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.earlier_cuts_recur._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.earlier_cuts_recur._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.earlier_source_or_many_M
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.earlier_source_or_many_M._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.limit_openings
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.limit_source
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.source
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.source_entry
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.source_entry._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.source_node
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.source_node._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.span
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.suffix_cell
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.suffix_cell._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.suffix_cell._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.terminal_drop
+ALL7 C LogicUnity.CrossRepo.RawEarlierCut :: LogicUnity.CrossRepo.RawEarlierCut.terminal_drop.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.blocks_earlier_shift
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.blocks_earlier_shift._proof_1
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.blocks_earlier_shift._proof_2
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.complete_before_cut
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.complete_before_cut._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.complete_before_cut._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.complete_before_cut._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.complete_before_cut._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.complete_before_cut._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.complete_before_cut._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.node_earlier_shift._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.old_bump_then_copy
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.old_bump_then_copy._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.old_bump_then_copy._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.old_bump_then_copy._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.old_bump_then_copy._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.old_bump_then_copy._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawExpansionCompletion :: LogicUnity.CrossRepo.RawExpansionCompletion.old_bump_then_copy._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawInfiniteDichotomy :: LogicUnity.CrossRepo.RawInfiniteDichotomy.Grows
+ALL7 C LogicUnity.CrossRepo.RawLimitCofinal :: LogicUnity.CrossRepo.RawLimitCofinal.copies_prefix
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawLinearExpansion :: LogicUnity.CrossRepo.RawLinearExpansion.limit_row_form._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawLiteralReach :: LogicUnity.CrossRepo.RawLiteralReach.Reaches
+ALL7 C LogicUnity.CrossRepo.RawLiteralReach :: LogicUnity.CrossRepo.RawLiteralReach.Reaches.call
+ALL7 C LogicUnity.CrossRepo.RawLiteralReach :: LogicUnity.CrossRepo.RawLiteralReach.Reaches.refl
+ALL7 C LogicUnity.CrossRepo.RawLiteralReach :: LogicUnity.CrossRepo.RawLiteralReach.Reaches.trans
+ALL7 C LogicUnity.CrossRepo.RawMacroLeaves :: LogicUnity.CrossRepo.RawMacroLeaves.Ranked
+ALL7 C LogicUnity.CrossRepo.RawNoCycles :: LogicUnity.CrossRepo.RawNoCycles.every_infinite_path_grows
+ALL7 C LogicUnity.CrossRepo.RawNoCycles :: LogicUnity.CrossRepo.RawNoCycles.every_infinite_path_grows._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNoCycles :: LogicUnity.CrossRepo.RawNoCycles.every_infinite_path_grows._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNoCycles :: LogicUnity.CrossRepo.RawNoCycles.every_infinite_path_grows._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNoCycles :: LogicUnity.CrossRepo.RawNoCycles.weak_across
+ALL7 C LogicUnity.CrossRepo.RawNoCycles :: _private.LogicUnity.CrossRepo.RawNoCycles.0.LogicUnity.CrossRepo.RawNoCycles.Low
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.NoRecurringM
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.Pure
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.beforeM_iff_pure
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapRow_injective
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_fromEnd
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.mapped_node._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.node_row
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.node_row._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.node_row._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.projected_call
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.projected_call._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.projected_call.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_and_M
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_closed
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_no_M
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_no_M._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_rows
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_rows._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_rows._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_rows._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.pure_rows._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.root_row
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.root_row._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_at
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_at._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_base
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_copy
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_copy._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_copy._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_copy._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_copy._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_copy._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_copy._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_idempotent
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_node
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_node._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_root
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeletal_snoc
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_E
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_E._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_E._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_E._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_E._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_E._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_E._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_blocks
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_dropLast
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_length
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_pure
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.skeleton_valid
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.terminal_other
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.terminal_other._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNodeProjection :: LogicUnity.CrossRepo.RawNodeProjection.terminal_other._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.CompleteStep
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.CompleteStep.atRow
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.CompleteStep.casesOn
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.CompleteStep.rec
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.LimitsCommute
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.Normalizes
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.completes_valid
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.full_rank_from_complete
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.full_rank_from_complete._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.full_rank_from_complete.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.normal_form_exists
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.project_normalization
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.project_one
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.project_one._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.sweep_normalizes
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.sweep_normalizes._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.sweep_normalizes._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawNormalizationReduction :: LogicUnity.CrossRepo.RawNormalizationReduction.sweep_normalizes._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.Increasing
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_16
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_17
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_18
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_19
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_20
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_21
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.apEntry_strict._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.ap_ordered
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.head_getD
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: LogicUnity.CrossRepo.RawOrderedCopy.partial_ordered
+ALL7 C LogicUnity.CrossRepo.RawOrderedCopy :: _private.LogicUnity.CrossRepo.RawOrderedCopy.0.LogicUnity.CrossRepo.RawOrderedCopy.partial_members
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.Earlier
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.Earlier.trans
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.along
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.comp_length_le
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.comp_length_le._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.comp_length_le._simp_1_1
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.completion_earlier
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.completion_earlier._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.completion_earlier._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.copied_preserves
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.eventual_take
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.eventual_take._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.eventual_take._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.eventual_take._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.eventual_take._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.expansion_preserves
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.fold_earlier
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.full_earlier
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.iteration_preserves
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.iteration_preserves._f
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.iteration_preserves.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.prefix_take
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.rowWidth
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.rowWidth_le
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.rowWidth_le._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.step_earlier
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.step_earlier._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.take_eq
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.width_bound
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.width_bound._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.width_bound._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.width_bound._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.width_bound._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: LogicUnity.CrossRepo.RawPersistentPrefix.width_eq
+ALL7 C LogicUnity.CrossRepo.RawPersistentPrefix :: _private.LogicUnity.CrossRepo.RawPersistentPrefix.0.LogicUnity.TrackA.Raw.copied.match_1.splitter
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.Good
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.acc_prefix
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.allowed_good
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.blocks_head
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.blocks_len
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.blocks_map
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.blocks_nil
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.concat_acc._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.general_i1_iff_noRecurringM
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_accessible
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_accessible._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_accessible._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_accessible._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_append
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_append._simp_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_blocks
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_map
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_map._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.good_step
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.iterate
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.iterate._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.nil_or_snoc
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.pointer_words_accessible
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_comm._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.sh_zero
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.step_extends
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.step_extends._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.step_snoc_succ
+ALL7 C LogicUnity.CrossRepo.RawPointerAccessible :: LogicUnity.CrossRepo.RawPointerAccessible.step_snoc_zero
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.Allowed
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.I1_word_and_M
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.Word
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.blocks
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.blocks._f
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.blocks.eq_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.blocks.eq_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.blocks.match_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.decode
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.decode_encode
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.enc_len
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.enc_len._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode.eq_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_decode
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_decode._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_decode._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_decode._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_decode._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_decode._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_decode._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_pure
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_pure._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_pure._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_pure._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_row
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_row._proof_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_row._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_snoc
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_valid_iff
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_valid_iff._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_valid_iff._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_valid_iff._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_valid_iff._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_valid_iff._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.encode_valid_iff._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes._f
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes.eq_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes.match_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_append
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_append._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_blocks
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_entry
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_entry._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_entry._simp_1_5
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_len
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_map
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_map._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_map._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.nodes_map._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.pointer
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.pointer_node
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.pointer_node._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.rank_iff_word
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.step
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.step.eq_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.step.match_1
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move._simp_1_13
+ALL7 C LogicUnity.CrossRepo.RawPointerWords :: LogicUnity.CrossRepo.RawPointerWords.word_move_valid
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.M_protected
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.M_protected._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.M_protected._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.M_protected._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.M_protected._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.M_protected._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.Weak
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.Weak.strict
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.Weak.trans
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.atBudget_prefix
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.atBudget_prefix._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.atBudget_prefix._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.boundary_budget
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.boundary_budget._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.boundary_budget._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.boundary_budget._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.expansion_lower
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.expansion_lower._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.expansion_lower._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.expansion_lower._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.expansion_lower._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawProtectedBoundary :: LogicUnity.CrossRepo.RawProtectedBoundary.expansion_lower._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.CallClosed
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.CallClosed.mk
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.CallClosed.pre
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.CallClosed.step
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.RelClosure
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.Under
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.Under.pre
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.Under.self
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.Under.step
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_16
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_17
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_18
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_19
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_20
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_21
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_22
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_23
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_24
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_25
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_26
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_27
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_28
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_29
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_30
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_31
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.concatK._simp_1_2
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.frontier_under
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.iterateK
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.iterateK._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.iterateK._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.limit_childrenK
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.limit_childrenK._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.limit_childrenK._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.ranked_of_under
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.relative_frontier
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked._simp_1_3
+ALL7 C LogicUnity.CrossRepo.RawRelativeClosure :: LogicUnity.CrossRepo.RawRelativeClosure.under_closed
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.inserted.eq_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.affine_completion
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.affine_completion._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.affine_completion._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.affine_completion._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.affine_completion._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.affine_completion._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.copy_block
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.copy_block._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.copy_block._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_commute
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_commute._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_commute._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_commute._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_commute._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_commute._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_commute._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.later_map_commute._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.map_core
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.mapped_getD
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.replica_source
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.replica_source._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.replica_step
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.replica_step._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.replica_step._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaCompletion :: LogicUnity.CrossRepo.RawReplicaCompletion.sort_map
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.band_names
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.band_names._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.band_names._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.head_block
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.head_block._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.map_blocks_shift
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.map_blocks_shift._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.map_blocks_shift._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.move_trailing
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.move_trailing._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.move_trailing._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.move_trailing._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.normalize_replicas._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.valid_suffix_bounds
+ALL7 C LogicUnity.CrossRepo.RawReplicaSweep :: LogicUnity.CrossRepo.RawReplicaSweep.valid_suffix_bounds._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.before_same
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.chain_same
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.chain_same._f
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.chain_same._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.chain_same._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.chain_same.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.first_insertion_grows
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.first_insertion_grows._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.lookup_same
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.preceding_same
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.preceding_same._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawSpineCompletion :: LogicUnity.CrossRepo.RawSpineCompletion.triv_same
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.chain_head
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.chain_head._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.fromEnd_map
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.fromEnd_map._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.map_getD
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.predecessor_after_copy._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.shift_mono
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.shift_mono._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.shift_mono._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.shift_mono._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.stable_after_copy._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.triv_iff_predecessor
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.triv_iff_predecessor._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.triv_iff_predecessor._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.triv_iff_predecessor._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.triv_iff_predecessor._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.triv_of_predecessor
+ALL7 C LogicUnity.CrossRepo.RawStableCopy :: LogicUnity.CrossRepo.RawStableCopy.triv_of_predecessor._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.BeforeM
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.Eiter_stable
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.Eiter_stable._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.Estep_stable
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.Estep_stable._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.Estep_stable._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.raw_stable
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.raw_stable._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.stable_prefix
+ALL7 C LogicUnity.CrossRepo.RawStableFrontier :: LogicUnity.CrossRepo.RawStableFrontier.stable_prefix._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.M_keeps_stable_prefix
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.complete_prefix_reached
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.complete_prefix_reached._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.complete_prefix_reached._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.complete_prefix_reached._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.complete_proper_prefix_strict
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.complete_proper_prefix_strict._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.fullcomp_keeps_before
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.fullcomp_keeps_before._simp_1_1
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.protected_fold_prefix
+ALL7 C LogicUnity.CrossRepo.RawStablePrefixAccess :: LogicUnity.CrossRepo.RawStablePrefixAccess.stable_step_prefix
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.M_stabilizes
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.full_length
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.full_length._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.later_gaps
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.later_gaps._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.later_gaps._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.ready_after
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.ready_after._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.ready_after._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.ready_after._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.ready_after._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.schedule
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.schedule_succ
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.stays_ready
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.stays_ready._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.stays_ready._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.stays_ready._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.stays_ready.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.sweep_ready
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.sweep_ready._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.to_stable
+ALL7 C LogicUnity.CrossRepo.RawStableSweep :: LogicUnity.CrossRepo.RawStableSweep.to_stable._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.TransientClosure
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.complete_ranked
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.complete_ranked._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.complete_ranked._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.complete_ranked._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.complete_ranked._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.complete_ranked._simp_1_3
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_16
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_17
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_18
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_19
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_20
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_21
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_22
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_23
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_24
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_25
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_26
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_27
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_28
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_29
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_30
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_31
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.concat._simp_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies._f
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies.eq_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies.eq_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies.match_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies_len
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies_map
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.copies_one
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.failure_has_transient_frontier
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.general_i1_iff_transientClosure
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.iterate
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.layout_copies
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_children
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_children._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_children._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_16
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.limit_node._simp_1_13
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.mapRow_zero
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.nil_or_last
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.node_step
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.node_step._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.node_step._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.node_step._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.node_step._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.rowAt_shift._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.sh_small
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.sh_small._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.sh_small._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.stable_concat
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.step_del
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.step_succ
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.step_zero
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.valid_concat
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.valid_concat._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.valid_concat._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.valid_concat._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.valid_concat._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawTransientClosure :: LogicUnity.CrossRepo.RawTransientClosure.valid_concat._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.M_exists
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.acc_valid_checked
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.case_nonzero_size
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.case_nonzero_size._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.ranked_iff_acc
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.ranked_iff_acc.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.raw_call_valid
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.required_valid_call
+ALL7 C LogicUnity.CrossRepo.RawValidCallOrder :: LogicUnity.CrossRepo.RawBLPWellFormed.successful_needs
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.M_valid
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.compBlock
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.compBlock.eq_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_block_at
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_block_at._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_block_at._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_block_at._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_block_at._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_block_at._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_block_length
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_post
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.comp_post._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.complete_list
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.complete_list._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.fullcomp_post
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.fullcomp_post._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.fullcomp_post._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.fullcomp_post._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.fullcomp_post._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.splice_valid._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.suitable_after_base
+ALL7 C LogicUnity.CrossRepo.RawValidCompletion :: LogicUnity.CrossRepo.RawBLPWellFormed.suitable_after_base._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_desc
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_desc._f
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_desc._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_desc._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_desc.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_no_low
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_no_low._f
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_no_low.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.chain_nonempty
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.inserted
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.inserted_desc
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.inserted_sort
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.predecessor
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.predecessor_lt
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.predecessor_lt._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionChain :: LogicUnity.CrossRepo.RawBLPWellFormed.predecessor_lt._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.bump
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.bump_increasing
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.bump_increasing._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.bump_increasing._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.bump_increasing._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completedCore
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_addresses
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_addresses._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_addresses._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_addresses._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_even
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_even._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_even._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_even._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_even._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_even._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_even._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_odd
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_odd._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_odd._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_odd._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_odd._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_odd._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.completed_odd._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.core_order
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.core_order._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.core_order._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.core_order._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.core_owned
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.core_owned._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_pair
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_pair._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_pair._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_pair._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_pair._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gapHi
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gapLo
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.gap_bounds._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.laterRow
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.laterRow.eq_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.laterRow_at
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.laterRow_at._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.laterRow_at._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.row_split_last
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.row_split_last._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.row_split_last._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.row_split_last._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.row_split_last._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.suitable_size
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.suitable_size._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.suitable_size._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCompletionRows :: LogicUnity.CrossRepo.RawBLPWellFormed.suitable_size._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid.base_len
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid.dropLast
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid.dropLast._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.Valid.prefix
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copiedWith_valid
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copiedWith_valid._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copiedWith_valid._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copiedWith_valid._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copiedWith_valid._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copiedWith_valid._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copiedWith_valid._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copied_valid
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copied_valid._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copied_valid._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.copied_valid._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cutHi
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cutLo
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cuts
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cuts._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cuts._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cuts._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cuts._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.cuts._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_strict
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_strict._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_strict._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.fromEnd_strict._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.remap
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.spanRows
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.span_get
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.span_get._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.span_get._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.span_length
+ALL7 C LogicUnity.CrossRepo.RawValidCopy :: LogicUnity.CrossRepo.RawBLPWellFormed.span_length._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.entry_le
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.entry_le._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.entry_le._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.entry_le._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.RowAt.entry_le._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.eiter_total
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.eiter_total._f
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.eiter_total._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.eiter_total.match_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.estep_total
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.estep_total._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.estep_total._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.estep_total._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.estep_total._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.estep_total._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.estep_total._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.expansionRow_total
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.expansionTag
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.expansionTag_at
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.expansionTag_at._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_E_total
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_E_total._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_1
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_10
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_11
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_12
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_13
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_14
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_15
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_16
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_17
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_2
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_3
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_4
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_5
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_6
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_7
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_8
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.limit_terminal._proof_1_9
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.optMap_total
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.valid_snoc
+ALL7 C LogicUnity.CrossRepo.RawValidExpansion :: LogicUnity.CrossRepo.RawBLPWellFormed.valid_snoc._proof_1_1
+ALL7 C LogicUnity.CrossRepo.WideCompletionRibbon :: LogicUnity.CrossRepo.WideCompletionRibbon.ranges_map
+ALL7 C LogicUnity.CrossRepo.WideCompletionRibbon :: LogicUnity.CrossRepo.WideCompletionRibbon.ranges_map._proof_1_1
+ALL7 C LogicUnity.CrossRepo.WideCompletionRibbon :: LogicUnity.CrossRepo.WideCompletionRibbon.ranges_map._proof_1_2
+ALL7 C LogicUnity.Lanes.AstraA2.Grow :: LogicUnity.Lanes.AstraA2.Layout.mk.congr_simp
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.E_leaf
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.E_leaf._proof_1_4
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.atRow
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks._f
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks.eq_2
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks.match_1
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks_len
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks_len._f
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks_len._proof_1_6
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.blocks_len.match_1_1
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.bound
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.floor
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.iter
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.iter._proof_1_1
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.iter._proof_1_2
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.iter._proof_1_3
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.len
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.mk
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.move
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: LogicUnity.Lanes.AstraA2.Layout.width
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_add
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_add._f
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_add.match_1_1
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_bound
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_bound._proof_1_4
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_bound._proof_1_5
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_bound._proof_1_6
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_move
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_move._proof_1_4
+ALL7 C LogicUnity.Lanes.AstraA2.Layout :: _private.LogicUnity.Lanes.AstraA2.Layout.0.LogicUnity.Lanes.AstraA2.Layout.blocks_move._proof_1_5
+ALL7 C LogicUnity.Lanes.AstraA2.Prefix :: LogicUnity.Lanes.AstraA2.Stable
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.E_suffix
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_1
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_2
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_3
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_4
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_5
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_6
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_7
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_8
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout._proof_9
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout.congr_simp
+ALL7 C LogicUnity.Lanes.AstraA6.BlockAmplification :: LogicUnity.Lanes.AstraA6.BlockAmplification.suffixLayout.eq_1
+ALL7 C LogicUnity.Lanes.AstraA6.FirstLimitCopy :: LogicUnity.TrackA.Raw.copied.eq_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.M
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.casesOn
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.ctorIdx
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.del
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.limit
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.ofNat
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.ofNat_ctorIdx
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.rec
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.successor
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Case.zero
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.E
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.E_concat
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Eiter
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Eiter._f
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Eiter.eq_2
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Eiter.match_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Estep
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.HasRankRaw
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.HasRankRaw.del
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.HasRankRaw.lim
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.HasRankRaw.rec
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.HasRankRaw.succ
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.HasRankRaw.trans
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.HasRankRaw.zero
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.M
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Pat
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.Row
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.ap
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.apEntry
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.apEntry_shift
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.apEntry_shift._proof_1_2
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.ap_shift
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.ap_shift._proof_1_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.base
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.case
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.case_node
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.chainXs
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.chainXs._f
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.chainXs.match_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.comp
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied.match_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copiedWith
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied_concat
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied_node_ne_none
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied_snoc
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied_snoc._proof_1_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied_snoc._proof_1_2
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied_snoc._proof_1_3
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.copied_snoc._proof_1_4
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.fromEnd
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.fromEnd.eq_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.fullcomp
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.instDecidableEqCase
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.instDecidableEqCase._proof_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.instDecidableEqCase._proof_2
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.kind
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.kind_concat
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.nodeRow
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap._f
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap._sparseCasesOn_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap.eq_2
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap.match_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap.match_4
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap_eq_map
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap_eq_map._f
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.optMap_eq_map.match_1_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.sh
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.sh.eq_1
+ALL7 C LogicUnity.TrackA.RawBLP :: LogicUnity.TrackA.Raw.suitable
+ALL7 C LogicUnity.TrackA.RawRank3 :: LogicUnity.TrackA.Raw.Triv
+ALL7 C LogicUnity.TrackA.RawRank3 :: LogicUnity.TrackA.Raw.chainXs.eq_2
+ALL7 C LogicUnity.TrackA.RawRank3 :: LogicUnity.TrackA.Raw.comp.eq_1
+ALL7 C LogicUnity.TrackA.RawTransfer :: LogicUnity.TrackA.Raw.fromEnd_nodeRow
+ALL7 C LogicUnity.TrackA.RawTransfer :: LogicUnity.TrackA.Raw.mapRow
+=== PWA ROOTS [LogicUnity.CrossRepo.RawPointerAccessible.pointer_words_accessible]
+PWA CONSTANTS 2418
+PWA UNITY_MODULES 4
+PWA U LogicUnity.CrossRepo.RawCallOrder 1
+PWA U LogicUnity.CrossRepo.RawPointerAccessible 48
+PWA U LogicUnity.CrossRepo.RawPointerWords 9
+PWA U LogicUnity.TrackA.RawBLP 1
+PWA OTHER_NONLIB_MODULES 0
+=== NORECM ROOTS [LogicUnity.CrossRepo.RawPointerAccessible.general_i1_iff_noRecurringM]
+NORECM CONSTANTS 8343
+NORECM UNITY_MODULES 49
+NORECM U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+NORECM U LogicUnity.CrossRepo.RawAncestrySignatures 8
+NORECM U LogicUnity.CrossRepo.RawBLPWellFormed 49
+NORECM U LogicUnity.CrossRepo.RawBoundaryCompletion 6
+NORECM U LogicUnity.CrossRepo.RawBoundaryCopy 40
+NORECM U LogicUnity.CrossRepo.RawBoundaryCore 41
+NORECM U LogicUnity.CrossRepo.RawCallOrder 5
+NORECM U LogicUnity.CrossRepo.RawCompleteObstruction 4
+NORECM U LogicUnity.CrossRepo.RawCompleteReduction 31
+NORECM U LogicUnity.CrossRepo.RawCompletionLocality 28
+NORECM U LogicUnity.CrossRepo.RawCompletionNormal 27
+NORECM U LogicUnity.CrossRepo.RawCompletionPrefix 5
+NORECM U LogicUnity.CrossRepo.RawCompletionTransport 9
+NORECM U LogicUnity.CrossRepo.RawEarlierCut 35
+NORECM U LogicUnity.CrossRepo.RawExpansionCompletion 27
+NORECM U LogicUnity.CrossRepo.RawInfiniteDichotomy 1
+NORECM U LogicUnity.CrossRepo.RawLinearExpansion 11
+NORECM U LogicUnity.CrossRepo.RawLiteralReach 4
+NORECM U LogicUnity.CrossRepo.RawMacroLeaves 1
+NORECM U LogicUnity.CrossRepo.RawNoCycles 6
+NORECM U LogicUnity.CrossRepo.RawNodeProjection 63
+NORECM U LogicUnity.CrossRepo.RawNormalizationReduction 18
+NORECM U LogicUnity.CrossRepo.RawOrderedCopy 27
+NORECM U LogicUnity.CrossRepo.RawPersistentPrefix 35
+NORECM U LogicUnity.CrossRepo.RawPointerAccessible 49
+NORECM U LogicUnity.CrossRepo.RawPointerWords 68
+NORECM U LogicUnity.CrossRepo.RawProtectedBoundary 22
+NORECM U LogicUnity.CrossRepo.RawReplicaCompletion 34
+NORECM U LogicUnity.CrossRepo.RawReplicaSweep 29
+NORECM U LogicUnity.CrossRepo.RawSpineCompletion 12
+NORECM U LogicUnity.CrossRepo.RawStableCopy 37
+NORECM U LogicUnity.CrossRepo.RawStableFrontier 10
+NORECM U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+NORECM U LogicUnity.CrossRepo.RawStableSweep 22
+NORECM U LogicUnity.CrossRepo.RawValidCallOrder 9
+NORECM U LogicUnity.CrossRepo.RawValidCompletion 36
+NORECM U LogicUnity.CrossRepo.RawValidCompletionChain 16
+NORECM U LogicUnity.CrossRepo.RawValidCompletionRows 67
+NORECM U LogicUnity.CrossRepo.RawValidCopy 34
+NORECM U LogicUnity.CrossRepo.RawValidExpansion 43
+NORECM U LogicUnity.CrossRepo.WideCompletionRibbon 3
+NORECM U LogicUnity.Lanes.AstraA2.Grow 1
+NORECM U LogicUnity.Lanes.AstraA2.Layout 32
+NORECM U LogicUnity.Lanes.AstraA2.Prefix 1
+NORECM U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+NORECM U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+NORECM U LogicUnity.TrackA.RawBLP 72
+NORECM U LogicUnity.TrackA.RawRank3 3
+NORECM U LogicUnity.TrackA.RawTransfer 2
+NORECM OTHER_NONLIB_MODULES 0
+=== PA2 ROOTS [LogicUnity.CrossRepo.RawPointerAccessible.pointer_words_accessible,
+ LogicUnity.CrossRepo.RawPointerAccessible.general_i1_iff_noRecurringM]
+PA2 CONSTANTS 8343
+PA2 UNITY_MODULES 49
+PA2 U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+PA2 U LogicUnity.CrossRepo.RawAncestrySignatures 8
+PA2 U LogicUnity.CrossRepo.RawBLPWellFormed 49
+PA2 U LogicUnity.CrossRepo.RawBoundaryCompletion 6
+PA2 U LogicUnity.CrossRepo.RawBoundaryCopy 40
+PA2 U LogicUnity.CrossRepo.RawBoundaryCore 41
+PA2 U LogicUnity.CrossRepo.RawCallOrder 5
+PA2 U LogicUnity.CrossRepo.RawCompleteObstruction 4
+PA2 U LogicUnity.CrossRepo.RawCompleteReduction 31
+PA2 U LogicUnity.CrossRepo.RawCompletionLocality 28
+PA2 U LogicUnity.CrossRepo.RawCompletionNormal 27
+PA2 U LogicUnity.CrossRepo.RawCompletionPrefix 5
+PA2 U LogicUnity.CrossRepo.RawCompletionTransport 9
+PA2 U LogicUnity.CrossRepo.RawEarlierCut 35
+PA2 U LogicUnity.CrossRepo.RawExpansionCompletion 27
+PA2 U LogicUnity.CrossRepo.RawInfiniteDichotomy 1
+PA2 U LogicUnity.CrossRepo.RawLinearExpansion 11
+PA2 U LogicUnity.CrossRepo.RawLiteralReach 4
+PA2 U LogicUnity.CrossRepo.RawMacroLeaves 1
+PA2 U LogicUnity.CrossRepo.RawNoCycles 6
+PA2 U LogicUnity.CrossRepo.RawNodeProjection 63
+PA2 U LogicUnity.CrossRepo.RawNormalizationReduction 18
+PA2 U LogicUnity.CrossRepo.RawOrderedCopy 27
+PA2 U LogicUnity.CrossRepo.RawPersistentPrefix 35
+PA2 U LogicUnity.CrossRepo.RawPointerAccessible 49
+PA2 U LogicUnity.CrossRepo.RawPointerWords 68
+PA2 U LogicUnity.CrossRepo.RawProtectedBoundary 22
+PA2 U LogicUnity.CrossRepo.RawReplicaCompletion 34
+PA2 U LogicUnity.CrossRepo.RawReplicaSweep 29
+PA2 U LogicUnity.CrossRepo.RawSpineCompletion 12
+PA2 U LogicUnity.CrossRepo.RawStableCopy 37
+PA2 U LogicUnity.CrossRepo.RawStableFrontier 10
+PA2 U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+PA2 U LogicUnity.CrossRepo.RawStableSweep 22
+PA2 U LogicUnity.CrossRepo.RawValidCallOrder 9
+PA2 U LogicUnity.CrossRepo.RawValidCompletion 36
+PA2 U LogicUnity.CrossRepo.RawValidCompletionChain 16
+PA2 U LogicUnity.CrossRepo.RawValidCompletionRows 67
+PA2 U LogicUnity.CrossRepo.RawValidCopy 34
+PA2 U LogicUnity.CrossRepo.RawValidExpansion 43
+PA2 U LogicUnity.CrossRepo.WideCompletionRibbon 3
+PA2 U LogicUnity.Lanes.AstraA2.Grow 1
+PA2 U LogicUnity.Lanes.AstraA2.Layout 32
+PA2 U LogicUnity.Lanes.AstraA2.Prefix 1
+PA2 U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+PA2 U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+PA2 U LogicUnity.TrackA.RawBLP 72
+PA2 U LogicUnity.TrackA.RawRank3 3
+PA2 U LogicUnity.TrackA.RawTransfer 2
+PA2 OTHER_NONLIB_MODULES 0
+=== TC_IFF ROOTS [LogicUnity.CrossRepo.RawTransientClosure.general_i1_iff_transientClosure]
+TC_IFF CONSTANTS 6442
+TC_IFF UNITY_MODULES 40
+TC_IFF U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+TC_IFF U LogicUnity.CrossRepo.RawAncestrySignatures 8
+TC_IFF U LogicUnity.CrossRepo.RawBLPWellFormed 49
+TC_IFF U LogicUnity.CrossRepo.RawBoundaryCore 19
+TC_IFF U LogicUnity.CrossRepo.RawCallOrder 4
+TC_IFF U LogicUnity.CrossRepo.RawCompleteReduction 31
+TC_IFF U LogicUnity.CrossRepo.RawCompletionLocality 28
+TC_IFF U LogicUnity.CrossRepo.RawCompletionNormal 27
+TC_IFF U LogicUnity.CrossRepo.RawCompletionPrefix 5
+TC_IFF U LogicUnity.CrossRepo.RawCompletionTransport 9
+TC_IFF U LogicUnity.CrossRepo.RawExpansionCompletion 27
+TC_IFF U LogicUnity.CrossRepo.RawLinearExpansion 11
+TC_IFF U LogicUnity.CrossRepo.RawLiteralReach 4
+TC_IFF U LogicUnity.CrossRepo.RawMacroLeaves 1
+TC_IFF U LogicUnity.CrossRepo.RawNormalizationReduction 18
+TC_IFF U LogicUnity.CrossRepo.RawOrderedCopy 27
+TC_IFF U LogicUnity.CrossRepo.RawPersistentPrefix 17
+TC_IFF U LogicUnity.CrossRepo.RawPointerAccessible 10
+TC_IFF U LogicUnity.CrossRepo.RawReplicaCompletion 34
+TC_IFF U LogicUnity.CrossRepo.RawReplicaSweep 29
+TC_IFF U LogicUnity.CrossRepo.RawSpineCompletion 9
+TC_IFF U LogicUnity.CrossRepo.RawStableCopy 37
+TC_IFF U LogicUnity.CrossRepo.RawStableFrontier 9
+TC_IFF U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+TC_IFF U LogicUnity.CrossRepo.RawStableSweep 22
+TC_IFF U LogicUnity.CrossRepo.RawTransientClosure 98
+TC_IFF U LogicUnity.CrossRepo.RawValidCallOrder 9
+TC_IFF U LogicUnity.CrossRepo.RawValidCompletion 36
+TC_IFF U LogicUnity.CrossRepo.RawValidCompletionChain 16
+TC_IFF U LogicUnity.CrossRepo.RawValidCompletionRows 67
+TC_IFF U LogicUnity.CrossRepo.RawValidCopy 34
+TC_IFF U LogicUnity.CrossRepo.RawValidExpansion 43
+TC_IFF U LogicUnity.CrossRepo.WideCompletionRibbon 3
+TC_IFF U LogicUnity.Lanes.AstraA2.Layout 32
+TC_IFF U LogicUnity.Lanes.AstraA2.Prefix 1
+TC_IFF U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+TC_IFF U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+TC_IFF U LogicUnity.TrackA.RawBLP 72
+TC_IFF U LogicUnity.TrackA.RawRank3 2
+TC_IFF U LogicUnity.TrackA.RawTransfer 2
+TC_IFF OTHER_NONLIB_MODULES 0
+=== TC_FRONTIER ROOTS [LogicUnity.CrossRepo.RawTransientClosure.failure_has_transient_frontier]
+TC_FRONTIER CONSTANTS 6443
+TC_FRONTIER UNITY_MODULES 40
+TC_FRONTIER U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+TC_FRONTIER U LogicUnity.CrossRepo.RawAncestrySignatures 8
+TC_FRONTIER U LogicUnity.CrossRepo.RawBLPWellFormed 49
+TC_FRONTIER U LogicUnity.CrossRepo.RawBoundaryCore 19
+TC_FRONTIER U LogicUnity.CrossRepo.RawCallOrder 4
+TC_FRONTIER U LogicUnity.CrossRepo.RawCompleteReduction 31
+TC_FRONTIER U LogicUnity.CrossRepo.RawCompletionLocality 28
+TC_FRONTIER U LogicUnity.CrossRepo.RawCompletionNormal 27
+TC_FRONTIER U LogicUnity.CrossRepo.RawCompletionPrefix 5
+TC_FRONTIER U LogicUnity.CrossRepo.RawCompletionTransport 9
+TC_FRONTIER U LogicUnity.CrossRepo.RawExpansionCompletion 27
+TC_FRONTIER U LogicUnity.CrossRepo.RawLinearExpansion 11
+TC_FRONTIER U LogicUnity.CrossRepo.RawLiteralReach 4
+TC_FRONTIER U LogicUnity.CrossRepo.RawMacroLeaves 1
+TC_FRONTIER U LogicUnity.CrossRepo.RawNormalizationReduction 18
+TC_FRONTIER U LogicUnity.CrossRepo.RawOrderedCopy 27
+TC_FRONTIER U LogicUnity.CrossRepo.RawPersistentPrefix 17
+TC_FRONTIER U LogicUnity.CrossRepo.RawPointerAccessible 10
+TC_FRONTIER U LogicUnity.CrossRepo.RawReplicaCompletion 34
+TC_FRONTIER U LogicUnity.CrossRepo.RawReplicaSweep 29
+TC_FRONTIER U LogicUnity.CrossRepo.RawSpineCompletion 9
+TC_FRONTIER U LogicUnity.CrossRepo.RawStableCopy 37
+TC_FRONTIER U LogicUnity.CrossRepo.RawStableFrontier 9
+TC_FRONTIER U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+TC_FRONTIER U LogicUnity.CrossRepo.RawStableSweep 22
+TC_FRONTIER U LogicUnity.CrossRepo.RawTransientClosure 99
+TC_FRONTIER U LogicUnity.CrossRepo.RawValidCallOrder 9
+TC_FRONTIER U LogicUnity.CrossRepo.RawValidCompletion 36
+TC_FRONTIER U LogicUnity.CrossRepo.RawValidCompletionChain 16
+TC_FRONTIER U LogicUnity.CrossRepo.RawValidCompletionRows 67
+TC_FRONTIER U LogicUnity.CrossRepo.RawValidCopy 34
+TC_FRONTIER U LogicUnity.CrossRepo.RawValidExpansion 43
+TC_FRONTIER U LogicUnity.CrossRepo.WideCompletionRibbon 3
+TC_FRONTIER U LogicUnity.Lanes.AstraA2.Layout 32
+TC_FRONTIER U LogicUnity.Lanes.AstraA2.Prefix 1
+TC_FRONTIER U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+TC_FRONTIER U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+TC_FRONTIER U LogicUnity.TrackA.RawBLP 72
+TC_FRONTIER U LogicUnity.TrackA.RawRank3 2
+TC_FRONTIER U LogicUnity.TrackA.RawTransfer 2
+TC_FRONTIER OTHER_NONLIB_MODULES 0
+=== RC_RELATIVE ROOTS [LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked]
+RC_RELATIVE CONSTANTS 6221
+RC_RELATIVE UNITY_MODULES 34
+RC_RELATIVE U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+RC_RELATIVE U LogicUnity.CrossRepo.RawAncestrySignatures 6
+RC_RELATIVE U LogicUnity.CrossRepo.RawBLPWellFormed 49
+RC_RELATIVE U LogicUnity.CrossRepo.RawBoundaryCore 19
+RC_RELATIVE U LogicUnity.CrossRepo.RawCallOrder 4
+RC_RELATIVE U LogicUnity.CrossRepo.RawCompletionLocality 28
+RC_RELATIVE U LogicUnity.CrossRepo.RawCompletionNormal 27
+RC_RELATIVE U LogicUnity.CrossRepo.RawLimitCofinal 1
+RC_RELATIVE U LogicUnity.CrossRepo.RawLiteralReach 4
+RC_RELATIVE U LogicUnity.CrossRepo.RawMacroLeaves 1
+RC_RELATIVE U LogicUnity.CrossRepo.RawOrderedCopy 27
+RC_RELATIVE U LogicUnity.CrossRepo.RawPersistentPrefix 8
+RC_RELATIVE U LogicUnity.CrossRepo.RawPointerAccessible 10
+RC_RELATIVE U LogicUnity.CrossRepo.RawRelativeClosure 49
+RC_RELATIVE U LogicUnity.CrossRepo.RawReplicaSweep 2
+RC_RELATIVE U LogicUnity.CrossRepo.RawSpineCompletion 9
+RC_RELATIVE U LogicUnity.CrossRepo.RawStableCopy 37
+RC_RELATIVE U LogicUnity.CrossRepo.RawStableFrontier 9
+RC_RELATIVE U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+RC_RELATIVE U LogicUnity.CrossRepo.RawStableSweep 22
+RC_RELATIVE U LogicUnity.CrossRepo.RawTransientClosure 54
+RC_RELATIVE U LogicUnity.CrossRepo.RawValidCallOrder 9
+RC_RELATIVE U LogicUnity.CrossRepo.RawValidCompletion 35
+RC_RELATIVE U LogicUnity.CrossRepo.RawValidCompletionChain 16
+RC_RELATIVE U LogicUnity.CrossRepo.RawValidCompletionRows 66
+RC_RELATIVE U LogicUnity.CrossRepo.RawValidCopy 34
+RC_RELATIVE U LogicUnity.CrossRepo.RawValidExpansion 43
+RC_RELATIVE U LogicUnity.Lanes.AstraA2.Layout 32
+RC_RELATIVE U LogicUnity.Lanes.AstraA2.Prefix 1
+RC_RELATIVE U LogicUnity.Lanes.AstraA6.BlockAmplification 11
+RC_RELATIVE U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+RC_RELATIVE U LogicUnity.TrackA.RawBLP 71
+RC_RELATIVE U LogicUnity.TrackA.RawRank3 2
+RC_RELATIVE U LogicUnity.TrackA.RawTransfer 2
+RC_RELATIVE OTHER_NONLIB_MODULES 0
+=== RC_UNDER ROOTS [LogicUnity.CrossRepo.RawRelativeClosure.ranked_of_under]
+RC_UNDER CONSTANTS 6227
+RC_UNDER UNITY_MODULES 34
+RC_UNDER U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+RC_UNDER U LogicUnity.CrossRepo.RawAncestrySignatures 6
+RC_UNDER U LogicUnity.CrossRepo.RawBLPWellFormed 49
+RC_UNDER U LogicUnity.CrossRepo.RawBoundaryCore 19
+RC_UNDER U LogicUnity.CrossRepo.RawCallOrder 4
+RC_UNDER U LogicUnity.CrossRepo.RawCompletionLocality 28
+RC_UNDER U LogicUnity.CrossRepo.RawCompletionNormal 27
+RC_UNDER U LogicUnity.CrossRepo.RawLimitCofinal 1
+RC_UNDER U LogicUnity.CrossRepo.RawLiteralReach 4
+RC_UNDER U LogicUnity.CrossRepo.RawMacroLeaves 1
+RC_UNDER U LogicUnity.CrossRepo.RawOrderedCopy 27
+RC_UNDER U LogicUnity.CrossRepo.RawPersistentPrefix 8
+RC_UNDER U LogicUnity.CrossRepo.RawPointerAccessible 10
+RC_UNDER U LogicUnity.CrossRepo.RawRelativeClosure 55
+RC_UNDER U LogicUnity.CrossRepo.RawReplicaSweep 2
+RC_UNDER U LogicUnity.CrossRepo.RawSpineCompletion 9
+RC_UNDER U LogicUnity.CrossRepo.RawStableCopy 37
+RC_UNDER U LogicUnity.CrossRepo.RawStableFrontier 9
+RC_UNDER U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+RC_UNDER U LogicUnity.CrossRepo.RawStableSweep 22
+RC_UNDER U LogicUnity.CrossRepo.RawTransientClosure 54
+RC_UNDER U LogicUnity.CrossRepo.RawValidCallOrder 9
+RC_UNDER U LogicUnity.CrossRepo.RawValidCompletion 35
+RC_UNDER U LogicUnity.CrossRepo.RawValidCompletionChain 16
+RC_UNDER U LogicUnity.CrossRepo.RawValidCompletionRows 66
+RC_UNDER U LogicUnity.CrossRepo.RawValidCopy 34
+RC_UNDER U LogicUnity.CrossRepo.RawValidExpansion 43
+RC_UNDER U LogicUnity.Lanes.AstraA2.Layout 32
+RC_UNDER U LogicUnity.Lanes.AstraA2.Prefix 1
+RC_UNDER U LogicUnity.Lanes.AstraA6.BlockAmplification 11
+RC_UNDER U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+RC_UNDER U LogicUnity.TrackA.RawBLP 71
+RC_UNDER U LogicUnity.TrackA.RawRank3 2
+RC_UNDER U LogicUnity.TrackA.RawTransfer 2
+RC_UNDER OTHER_NONLIB_MODULES 0
+=== RC_FRONTIER ROOTS [LogicUnity.CrossRepo.RawRelativeClosure.frontier_under]
+RC_FRONTIER CONSTANTS 6228
+RC_FRONTIER UNITY_MODULES 34
+RC_FRONTIER U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+RC_FRONTIER U LogicUnity.CrossRepo.RawAncestrySignatures 6
+RC_FRONTIER U LogicUnity.CrossRepo.RawBLPWellFormed 49
+RC_FRONTIER U LogicUnity.CrossRepo.RawBoundaryCore 19
+RC_FRONTIER U LogicUnity.CrossRepo.RawCallOrder 4
+RC_FRONTIER U LogicUnity.CrossRepo.RawCompletionLocality 28
+RC_FRONTIER U LogicUnity.CrossRepo.RawCompletionNormal 27
+RC_FRONTIER U LogicUnity.CrossRepo.RawLimitCofinal 1
+RC_FRONTIER U LogicUnity.CrossRepo.RawLiteralReach 4
+RC_FRONTIER U LogicUnity.CrossRepo.RawMacroLeaves 1
+RC_FRONTIER U LogicUnity.CrossRepo.RawOrderedCopy 27
+RC_FRONTIER U LogicUnity.CrossRepo.RawPersistentPrefix 8
+RC_FRONTIER U LogicUnity.CrossRepo.RawPointerAccessible 10
+RC_FRONTIER U LogicUnity.CrossRepo.RawRelativeClosure 56
+RC_FRONTIER U LogicUnity.CrossRepo.RawReplicaSweep 2
+RC_FRONTIER U LogicUnity.CrossRepo.RawSpineCompletion 9
+RC_FRONTIER U LogicUnity.CrossRepo.RawStableCopy 37
+RC_FRONTIER U LogicUnity.CrossRepo.RawStableFrontier 9
+RC_FRONTIER U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+RC_FRONTIER U LogicUnity.CrossRepo.RawStableSweep 22
+RC_FRONTIER U LogicUnity.CrossRepo.RawTransientClosure 54
+RC_FRONTIER U LogicUnity.CrossRepo.RawValidCallOrder 9
+RC_FRONTIER U LogicUnity.CrossRepo.RawValidCompletion 35
+RC_FRONTIER U LogicUnity.CrossRepo.RawValidCompletionChain 16
+RC_FRONTIER U LogicUnity.CrossRepo.RawValidCompletionRows 66
+RC_FRONTIER U LogicUnity.CrossRepo.RawValidCopy 34
+RC_FRONTIER U LogicUnity.CrossRepo.RawValidExpansion 43
+RC_FRONTIER U LogicUnity.Lanes.AstraA2.Layout 32
+RC_FRONTIER U LogicUnity.Lanes.AstraA2.Prefix 1
+RC_FRONTIER U LogicUnity.Lanes.AstraA6.BlockAmplification 11
+RC_FRONTIER U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+RC_FRONTIER U LogicUnity.TrackA.RawBLP 71
+RC_FRONTIER U LogicUnity.TrackA.RawRank3 2
+RC_FRONTIER U LogicUnity.TrackA.RawTransfer 2
+RC_FRONTIER OTHER_NONLIB_MODULES 0
+=== TC2 ROOTS [LogicUnity.CrossRepo.RawTransientClosure.general_i1_iff_transientClosure,
+ LogicUnity.CrossRepo.RawTransientClosure.failure_has_transient_frontier]
+TC2 CONSTANTS 6443
+TC2 UNITY_MODULES 40
+TC2 U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+TC2 U LogicUnity.CrossRepo.RawAncestrySignatures 8
+TC2 U LogicUnity.CrossRepo.RawBLPWellFormed 49
+TC2 U LogicUnity.CrossRepo.RawBoundaryCore 19
+TC2 U LogicUnity.CrossRepo.RawCallOrder 4
+TC2 U LogicUnity.CrossRepo.RawCompleteReduction 31
+TC2 U LogicUnity.CrossRepo.RawCompletionLocality 28
+TC2 U LogicUnity.CrossRepo.RawCompletionNormal 27
+TC2 U LogicUnity.CrossRepo.RawCompletionPrefix 5
+TC2 U LogicUnity.CrossRepo.RawCompletionTransport 9
+TC2 U LogicUnity.CrossRepo.RawExpansionCompletion 27
+TC2 U LogicUnity.CrossRepo.RawLinearExpansion 11
+TC2 U LogicUnity.CrossRepo.RawLiteralReach 4
+TC2 U LogicUnity.CrossRepo.RawMacroLeaves 1
+TC2 U LogicUnity.CrossRepo.RawNormalizationReduction 18
+TC2 U LogicUnity.CrossRepo.RawOrderedCopy 27
+TC2 U LogicUnity.CrossRepo.RawPersistentPrefix 17
+TC2 U LogicUnity.CrossRepo.RawPointerAccessible 10
+TC2 U LogicUnity.CrossRepo.RawReplicaCompletion 34
+TC2 U LogicUnity.CrossRepo.RawReplicaSweep 29
+TC2 U LogicUnity.CrossRepo.RawSpineCompletion 9
+TC2 U LogicUnity.CrossRepo.RawStableCopy 37
+TC2 U LogicUnity.CrossRepo.RawStableFrontier 9
+TC2 U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+TC2 U LogicUnity.CrossRepo.RawStableSweep 22
+TC2 U LogicUnity.CrossRepo.RawTransientClosure 99
+TC2 U LogicUnity.CrossRepo.RawValidCallOrder 9
+TC2 U LogicUnity.CrossRepo.RawValidCompletion 36
+TC2 U LogicUnity.CrossRepo.RawValidCompletionChain 16
+TC2 U LogicUnity.CrossRepo.RawValidCompletionRows 67
+TC2 U LogicUnity.CrossRepo.RawValidCopy 34
+TC2 U LogicUnity.CrossRepo.RawValidExpansion 43
+TC2 U LogicUnity.CrossRepo.WideCompletionRibbon 3
+TC2 U LogicUnity.Lanes.AstraA2.Layout 32
+TC2 U LogicUnity.Lanes.AstraA2.Prefix 1
+TC2 U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+TC2 U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+TC2 U LogicUnity.TrackA.RawBLP 72
+TC2 U LogicUnity.TrackA.RawRank3 2
+TC2 U LogicUnity.TrackA.RawTransfer 2
+TC2 OTHER_NONLIB_MODULES 0
+=== RC3 ROOTS [LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked,
+ LogicUnity.CrossRepo.RawRelativeClosure.ranked_of_under,
+ LogicUnity.CrossRepo.RawRelativeClosure.frontier_under]
+RC3 CONSTANTS 6229
+RC3 UNITY_MODULES 34
+RC3 U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+RC3 U LogicUnity.CrossRepo.RawAncestrySignatures 6
+RC3 U LogicUnity.CrossRepo.RawBLPWellFormed 49
+RC3 U LogicUnity.CrossRepo.RawBoundaryCore 19
+RC3 U LogicUnity.CrossRepo.RawCallOrder 4
+RC3 U LogicUnity.CrossRepo.RawCompletionLocality 28
+RC3 U LogicUnity.CrossRepo.RawCompletionNormal 27
+RC3 U LogicUnity.CrossRepo.RawLimitCofinal 1
+RC3 U LogicUnity.CrossRepo.RawLiteralReach 4
+RC3 U LogicUnity.CrossRepo.RawMacroLeaves 1
+RC3 U LogicUnity.CrossRepo.RawOrderedCopy 27
+RC3 U LogicUnity.CrossRepo.RawPersistentPrefix 8
+RC3 U LogicUnity.CrossRepo.RawPointerAccessible 10
+RC3 U LogicUnity.CrossRepo.RawRelativeClosure 57
+RC3 U LogicUnity.CrossRepo.RawReplicaSweep 2
+RC3 U LogicUnity.CrossRepo.RawSpineCompletion 9
+RC3 U LogicUnity.CrossRepo.RawStableCopy 37
+RC3 U LogicUnity.CrossRepo.RawStableFrontier 9
+RC3 U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+RC3 U LogicUnity.CrossRepo.RawStableSweep 22
+RC3 U LogicUnity.CrossRepo.RawTransientClosure 54
+RC3 U LogicUnity.CrossRepo.RawValidCallOrder 9
+RC3 U LogicUnity.CrossRepo.RawValidCompletion 35
+RC3 U LogicUnity.CrossRepo.RawValidCompletionChain 16
+RC3 U LogicUnity.CrossRepo.RawValidCompletionRows 66
+RC3 U LogicUnity.CrossRepo.RawValidCopy 34
+RC3 U LogicUnity.CrossRepo.RawValidExpansion 43
+RC3 U LogicUnity.Lanes.AstraA2.Layout 32
+RC3 U LogicUnity.Lanes.AstraA2.Prefix 1
+RC3 U LogicUnity.Lanes.AstraA6.BlockAmplification 11
+RC3 U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+RC3 U LogicUnity.TrackA.RawBLP 71
+RC3 U LogicUnity.TrackA.RawRank3 2
+RC3 U LogicUnity.TrackA.RawTransfer 2
+RC3 OTHER_NONLIB_MODULES 0
+=== TC2_RC3 ROOTS [LogicUnity.CrossRepo.RawTransientClosure.general_i1_iff_transientClosure,
+ LogicUnity.CrossRepo.RawTransientClosure.failure_has_transient_frontier,
+ LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked,
+ LogicUnity.CrossRepo.RawRelativeClosure.ranked_of_under,
+ LogicUnity.CrossRepo.RawRelativeClosure.frontier_under]
+TC2_RC3 CONSTANTS 6504
+TC2_RC3 UNITY_MODULES 42
+TC2_RC3 U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+TC2_RC3 U LogicUnity.CrossRepo.RawAncestrySignatures 8
+TC2_RC3 U LogicUnity.CrossRepo.RawBLPWellFormed 49
+TC2_RC3 U LogicUnity.CrossRepo.RawBoundaryCore 19
+TC2_RC3 U LogicUnity.CrossRepo.RawCallOrder 4
+TC2_RC3 U LogicUnity.CrossRepo.RawCompleteReduction 31
+TC2_RC3 U LogicUnity.CrossRepo.RawCompletionLocality 28
+TC2_RC3 U LogicUnity.CrossRepo.RawCompletionNormal 27
+TC2_RC3 U LogicUnity.CrossRepo.RawCompletionPrefix 5
+TC2_RC3 U LogicUnity.CrossRepo.RawCompletionTransport 9
+TC2_RC3 U LogicUnity.CrossRepo.RawExpansionCompletion 27
+TC2_RC3 U LogicUnity.CrossRepo.RawLimitCofinal 1
+TC2_RC3 U LogicUnity.CrossRepo.RawLinearExpansion 11
+TC2_RC3 U LogicUnity.CrossRepo.RawLiteralReach 4
+TC2_RC3 U LogicUnity.CrossRepo.RawMacroLeaves 1
+TC2_RC3 U LogicUnity.CrossRepo.RawNormalizationReduction 18
+TC2_RC3 U LogicUnity.CrossRepo.RawOrderedCopy 27
+TC2_RC3 U LogicUnity.CrossRepo.RawPersistentPrefix 17
+TC2_RC3 U LogicUnity.CrossRepo.RawPointerAccessible 10
+TC2_RC3 U LogicUnity.CrossRepo.RawRelativeClosure 57
+TC2_RC3 U LogicUnity.CrossRepo.RawReplicaCompletion 34
+TC2_RC3 U LogicUnity.CrossRepo.RawReplicaSweep 29
+TC2_RC3 U LogicUnity.CrossRepo.RawSpineCompletion 9
+TC2_RC3 U LogicUnity.CrossRepo.RawStableCopy 37
+TC2_RC3 U LogicUnity.CrossRepo.RawStableFrontier 9
+TC2_RC3 U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+TC2_RC3 U LogicUnity.CrossRepo.RawStableSweep 22
+TC2_RC3 U LogicUnity.CrossRepo.RawTransientClosure 99
+TC2_RC3 U LogicUnity.CrossRepo.RawValidCallOrder 9
+TC2_RC3 U LogicUnity.CrossRepo.RawValidCompletion 36
+TC2_RC3 U LogicUnity.CrossRepo.RawValidCompletionChain 16
+TC2_RC3 U LogicUnity.CrossRepo.RawValidCompletionRows 67
+TC2_RC3 U LogicUnity.CrossRepo.RawValidCopy 34
+TC2_RC3 U LogicUnity.CrossRepo.RawValidExpansion 43
+TC2_RC3 U LogicUnity.CrossRepo.WideCompletionRibbon 3
+TC2_RC3 U LogicUnity.Lanes.AstraA2.Layout 32
+TC2_RC3 U LogicUnity.Lanes.AstraA2.Prefix 1
+TC2_RC3 U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+TC2_RC3 U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+TC2_RC3 U LogicUnity.TrackA.RawBLP 72
+TC2_RC3 U LogicUnity.TrackA.RawRank3 2
+TC2_RC3 U LogicUnity.TrackA.RawTransfer 2
+TC2_RC3 OTHER_NONLIB_MODULES 0
+=== SIX ROOTS [LogicUnity.CrossRepo.RawPointerAccessible.pointer_words_accessible,
+ LogicUnity.CrossRepo.RawTransientClosure.general_i1_iff_transientClosure,
+ LogicUnity.CrossRepo.RawTransientClosure.failure_has_transient_frontier,
+ LogicUnity.CrossRepo.RawRelativeClosure.relative_ranked,
+ LogicUnity.CrossRepo.RawRelativeClosure.ranked_of_under,
+ LogicUnity.CrossRepo.RawRelativeClosure.frontier_under]
+SIX CONSTANTS 6563
+SIX UNITY_MODULES 43
+SIX U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+SIX U LogicUnity.CrossRepo.RawAncestrySignatures 8
+SIX U LogicUnity.CrossRepo.RawBLPWellFormed 49
+SIX U LogicUnity.CrossRepo.RawBoundaryCore 19
+SIX U LogicUnity.CrossRepo.RawCallOrder 4
+SIX U LogicUnity.CrossRepo.RawCompleteReduction 31
+SIX U LogicUnity.CrossRepo.RawCompletionLocality 28
+SIX U LogicUnity.CrossRepo.RawCompletionNormal 27
+SIX U LogicUnity.CrossRepo.RawCompletionPrefix 5
+SIX U LogicUnity.CrossRepo.RawCompletionTransport 9
+SIX U LogicUnity.CrossRepo.RawExpansionCompletion 27
+SIX U LogicUnity.CrossRepo.RawLimitCofinal 1
+SIX U LogicUnity.CrossRepo.RawLinearExpansion 11
+SIX U LogicUnity.CrossRepo.RawLiteralReach 4
+SIX U LogicUnity.CrossRepo.RawMacroLeaves 1
+SIX U LogicUnity.CrossRepo.RawNormalizationReduction 18
+SIX U LogicUnity.CrossRepo.RawOrderedCopy 27
+SIX U LogicUnity.CrossRepo.RawPersistentPrefix 17
+SIX U LogicUnity.CrossRepo.RawPointerAccessible 48
+SIX U LogicUnity.CrossRepo.RawPointerWords 9
+SIX U LogicUnity.CrossRepo.RawRelativeClosure 57
+SIX U LogicUnity.CrossRepo.RawReplicaCompletion 34
+SIX U LogicUnity.CrossRepo.RawReplicaSweep 29
+SIX U LogicUnity.CrossRepo.RawSpineCompletion 9
+SIX U LogicUnity.CrossRepo.RawStableCopy 37
+SIX U LogicUnity.CrossRepo.RawStableFrontier 9
+SIX U LogicUnity.CrossRepo.RawStablePrefixAccess 11
+SIX U LogicUnity.CrossRepo.RawStableSweep 22
+SIX U LogicUnity.CrossRepo.RawTransientClosure 99
+SIX U LogicUnity.CrossRepo.RawValidCallOrder 9
+SIX U LogicUnity.CrossRepo.RawValidCompletion 36
+SIX U LogicUnity.CrossRepo.RawValidCompletionChain 16
+SIX U LogicUnity.CrossRepo.RawValidCompletionRows 67
+SIX U LogicUnity.CrossRepo.RawValidCopy 34
+SIX U LogicUnity.CrossRepo.RawValidExpansion 43
+SIX U LogicUnity.CrossRepo.WideCompletionRibbon 3
+SIX U LogicUnity.Lanes.AstraA2.Layout 32
+SIX U LogicUnity.Lanes.AstraA2.Prefix 1
+SIX U LogicUnity.Lanes.AstraA6.BlockAmplification 13
+SIX U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+SIX U LogicUnity.TrackA.RawBLP 72
+SIX U LogicUnity.TrackA.RawRank3 2
+SIX U LogicUnity.TrackA.RawTransfer 2
+SIX OTHER_NONLIB_MODULES 0
+=== PURE_RANKED ROOTS [LogicUnity.CrossRepo.RawPointerAccessible.pure_ranked]
+PURE_RANKED CONSTANTS 6028
+PURE_RANKED UNITY_MODULES 26
+PURE_RANKED U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+PURE_RANKED U LogicUnity.CrossRepo.RawBLPWellFormed 49
+PURE_RANKED U LogicUnity.CrossRepo.RawCallOrder 5
+PURE_RANKED U LogicUnity.CrossRepo.RawCompleteReduction 2
+PURE_RANKED U LogicUnity.CrossRepo.RawLinearExpansion 11
+PURE_RANKED U LogicUnity.CrossRepo.RawMacroLeaves 1
+PURE_RANKED U LogicUnity.CrossRepo.RawNodeProjection 58
+PURE_RANKED U LogicUnity.CrossRepo.RawOrderedCopy 27
+PURE_RANKED U LogicUnity.CrossRepo.RawPointerAccessible 49
+PURE_RANKED U LogicUnity.CrossRepo.RawPointerWords 67
+PURE_RANKED U LogicUnity.CrossRepo.RawReplicaCompletion 1
+PURE_RANKED U LogicUnity.CrossRepo.RawReplicaSweep 2
+PURE_RANKED U LogicUnity.CrossRepo.RawStableCopy 4
+PURE_RANKED U LogicUnity.CrossRepo.RawValidCallOrder 9
+PURE_RANKED U LogicUnity.CrossRepo.RawValidCompletion 35
+PURE_RANKED U LogicUnity.CrossRepo.RawValidCompletionChain 15
+PURE_RANKED U LogicUnity.CrossRepo.RawValidCompletionRows 66
+PURE_RANKED U LogicUnity.CrossRepo.RawValidCopy 34
+PURE_RANKED U LogicUnity.CrossRepo.RawValidExpansion 43
+PURE_RANKED U LogicUnity.Lanes.AstraA2.Grow 1
+PURE_RANKED U LogicUnity.Lanes.AstraA2.Layout 32
+PURE_RANKED U LogicUnity.Lanes.AstraA6.BlockAmplification 11
+PURE_RANKED U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+PURE_RANKED U LogicUnity.TrackA.RawBLP 71
+PURE_RANKED U LogicUnity.TrackA.RawRank3 1
+PURE_RANKED U LogicUnity.TrackA.RawTransfer 2
+PURE_RANKED OTHER_NONLIB_MODULES 0
+=== BEFOREM_ACC ROOTS [LogicUnity.CrossRepo.RawPointerAccessible.beforeM_accessible]
+BEFOREM_ACC CONSTANTS 6033
+BEFOREM_ACC UNITY_MODULES 27
+BEFOREM_ACC U LogicUnity.CrossRepo.CheckedRawCallOrder 7
+BEFOREM_ACC U LogicUnity.CrossRepo.RawBLPWellFormed 49
+BEFOREM_ACC U LogicUnity.CrossRepo.RawCallOrder 5
+BEFOREM_ACC U LogicUnity.CrossRepo.RawCompleteReduction 2
+BEFOREM_ACC U LogicUnity.CrossRepo.RawLinearExpansion 11
+BEFOREM_ACC U LogicUnity.CrossRepo.RawMacroLeaves 1
+BEFOREM_ACC U LogicUnity.CrossRepo.RawNodeProjection 61
+BEFOREM_ACC U LogicUnity.CrossRepo.RawOrderedCopy 27
+BEFOREM_ACC U LogicUnity.CrossRepo.RawPointerAccessible 50
+BEFOREM_ACC U LogicUnity.CrossRepo.RawPointerWords 67
+BEFOREM_ACC U LogicUnity.CrossRepo.RawReplicaCompletion 1
+BEFOREM_ACC U LogicUnity.CrossRepo.RawReplicaSweep 2
+BEFOREM_ACC U LogicUnity.CrossRepo.RawStableCopy 4
+BEFOREM_ACC U LogicUnity.CrossRepo.RawStableFrontier 1
+BEFOREM_ACC U LogicUnity.CrossRepo.RawValidCallOrder 9
+BEFOREM_ACC U LogicUnity.CrossRepo.RawValidCompletion 35
+BEFOREM_ACC U LogicUnity.CrossRepo.RawValidCompletionChain 15
+BEFOREM_ACC U LogicUnity.CrossRepo.RawValidCompletionRows 66
+BEFOREM_ACC U LogicUnity.CrossRepo.RawValidCopy 34
+BEFOREM_ACC U LogicUnity.CrossRepo.RawValidExpansion 43
+BEFOREM_ACC U LogicUnity.Lanes.AstraA2.Grow 1
+BEFOREM_ACC U LogicUnity.Lanes.AstraA2.Layout 32
+BEFOREM_ACC U LogicUnity.Lanes.AstraA6.BlockAmplification 11
+BEFOREM_ACC U LogicUnity.Lanes.AstraA6.FirstLimitCopy 1
+BEFOREM_ACC U LogicUnity.TrackA.RawBLP 71
+BEFOREM_ACC U LogicUnity.TrackA.RawRank3 1
+BEFOREM_ACC U LogicUnity.TrackA.RawTransfer 2
+BEFOREM_ACC OTHER_NONLIB_MODULES 0
+=== DEFS ROOTS [LogicUnity.TrackA.Raw.Pat,
+ LogicUnity.CrossRepo.RawCallOrder.rawStep,
+ LogicUnity.CrossRepo.RawBLPWellFormed.Valid,
+ LogicUnity.CrossRepo.RawMacroLeaves.Ranked,
+ LogicUnity.CrossRepo.RawNodeProjection.NoRecurringM,
+ LogicUnity.CrossRepo.RawTransientClosure.TransientClosure,
+ LogicUnity.CrossRepo.RawRelativeClosure.RelClosure,
+ LogicUnity.CrossRepo.RawRelativeClosure.CallClosed,
+ LogicUnity.CrossRepo.RawRelativeClosure.Under]
+DEFS CONSTANTS 1867
+DEFS UNITY_MODULES 11
+DEFS U LogicUnity.CrossRepo.RawBLPWellFormed 5
+DEFS U LogicUnity.CrossRepo.RawCallOrder 3
+DEFS U LogicUnity.CrossRepo.RawCompleteObstruction 1
+DEFS U LogicUnity.CrossRepo.RawMacroLeaves 1
+DEFS U LogicUnity.CrossRepo.RawNodeProjection 1
+DEFS U LogicUnity.CrossRepo.RawOrderedCopy 1
+DEFS U LogicUnity.CrossRepo.RawRelativeClosure 7
+DEFS U LogicUnity.CrossRepo.RawTransientClosure 1
+DEFS U LogicUnity.Lanes.AstraA2.Prefix 1
+DEFS U LogicUnity.TrackA.RawBLP 42
+DEFS U LogicUnity.TrackA.RawRank3 1
+DEFS OTHER_NONLIB_MODULES 0
+UNITY_IMPORTED_TOTAL 431

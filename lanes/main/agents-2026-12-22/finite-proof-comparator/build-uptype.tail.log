@@ -1,0 +1,6 @@
+exit 0
+ Quot.sound]
+ℹ [5854/5854] Built LogicUnity.CrossRepo.RoadFiniteProofUpType (3.8s)
+info: LogicUnity/CrossRepo/RoadFiniteProofUpType.lean:43:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Up.gate_zero_lt_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadFiniteProofUpType.lean:44:0: 'LogicUnity.CrossRepo.RoadFiniteProof.Up.eps_lt_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5854 jobs).

@@ -1,0 +1,8 @@
+ℹ [6137/6137] Built LogicUnity.CrossRepo.RoadCrossRootLimitLetter (3.2s)
+info: LogicUnity/CrossRepo/RoadCrossRootLimitLetter.lean:204:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.inc_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitLetter.lean:205:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.omegaLetter_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitLetter.lean:206:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.expr_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitLetter.lean:207:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.expr_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitLetter.lean:208:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.all_law5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootLimitLetter.lean:209:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.limitLaw_of_rest5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6137 jobs).
