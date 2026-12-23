@@ -1,4 +1,4 @@
-# The sequences at ε_x for ω^ω ≤ x < C
+# The sequences at ε_x for ω^ω ≤ x < ζ_0, and up to ζ_2 except at the fixed points
 
 Five new modules `RoadCrossRootWqo{Fseg,Fwalk,Fzeta,Fprog,Fex}`; nothing else was changed. `N = 2^(n+1)`. `x[n]` is `fs`. `tw k x`: `k` powers of ω over `x`.
 `ζ_i` (`zet i`): the fixed points of `a ↦ ε_a` in order. `t_j`: `ε₀, ε_(ε₀), …` (`Compose.tower (j+1)`).
@@ -59,5 +59,6 @@ At `x = ω^(ω^ω)` the rule holds: `x[n]` itself is `ω^(ω^(N+1))` there, not 
 ## Not covered
 
 - `x` between `ζ_2` and `C`: the law holds above each fixed point with a `FreeBase`, but only the three bases above are proved. That such a base exists for every fixed point below `C` is open; it is not claimed.
-- The ranks `ε_x = x` at fixed points themselves.
+- `x` above `C` from the next fixed point after `z_m` up to `z_(m+1)` (`fix_between`: this range is not empty).
+- The ranks `ε_x = x` at fixed points themselves, except `ζ_0`, `ζ_1`, `ζ_2`: `fs_fixed_three` in `RoadCrossRootWqoOpen` (added by the open-points audit). There is no `FreeBase` at `C` (`no_base_core`).
 - `shiftIx` is for `x < ζ_0`.

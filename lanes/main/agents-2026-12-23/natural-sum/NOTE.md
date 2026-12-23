@@ -45,7 +45,7 @@ One step takes away a tape `P` and puts back finitely many tapes, each of them o
 Why there is no condition on `k` (`BasesNsumRun`):
 - **`step_hardy`**: `H_(a[k]⊕b)(k) ≤ H_(a⊕b)(k)` for every limit `a`, every `b`, every `k`. Equality exactly if the last part of `a` is at most every part of `b`.
 - **`down_nsum`**: if the descent from a power `p` of ω passes `a, b < p` with index `j`, it passes `a⊕b` with index `j+1`. This needs `fs_twice`: `r[n]⊕r[n] ≤ r[n+1]` for powers `r` of ω.
-- **`fs_indec`**: for a power `r` of ω that is not `q·ω`, all entries `r[n]` are powers of ω. The proof uses the number of rows as a norm (`rowsC_max`, `rowsC_mulW` of the `row-norm` agent, commit baa6de5).
+- **`fs_indec`**: for a limit `r` that is a power of ω and not `q·ω` for a power `q` of ω, all entries `r[n]` are powers of ω. The proof uses the number of rows as a norm (`rowsC_max`, `rowsC_mulW` of the `row-norm` agent, commit baa6de5).
 - `rows_hardy`: `rowsC u + n ≤ H_u(n) + 2`.
 
 ## 4. Examples
