@@ -1,0 +1,5 @@
+✔ [12526/12527] Built LogicUnity.CrossRepo.RoadCrossRootWqoFiveRank (4.4s)
+✔ [12527/12527] Built LogicUnity.CrossRepo.RoadCrossRootWqoFit (10s)
+Build completed successfully (12527 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 511980 kB
+Axioms (scratch/Ax.lean): 11 theorems, at most propext, Classical.choice, Quot.sound
