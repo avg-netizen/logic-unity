@@ -1,0 +1,3 @@
+build2.log: SameRank SameLex SameTwo SameShort after renaming
+Build completed successfully (6275 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 352144 kB

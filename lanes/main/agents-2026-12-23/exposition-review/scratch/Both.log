@@ -1,0 +1,4 @@
+rowOrd : ℕ → ℕ → List ℕ → NONote
+rowE : Rdr → Desc → Co → ℕ → Option Desc
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowOrd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowOrd_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

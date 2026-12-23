@@ -1,6 +1,6 @@
 # CROSS-ROOT: which module answers which question
 
-For readers who have not followed the work. Start with `lean/LogicUnity/CrossRepo/RoadCrossRootMain.lean`: with one import it gives
+For readers who have not followed the work. **An account in words, with examples and all definitions needed: [`EXPOSITION.md`](EXPOSITION.md).** For the theorems, start with `lean/LogicUnity/CrossRepo/RoadCrossRootMain.lean`: with one import it gives
 52 main theorems, each with all its hypotheses and a sentence in plain words, in three files: `RoadCrossRootMainClass`, `RoadCrossRootMainJoint`, `RoadCrossRootMainNames`. Its proofs only apply the theorems named in them. It imports the modules behind these theorems; not the tool, `OpsEx`, and `Ops{Block,Class,Closed,Place}` (`OrdP`). This page says where the proofs are. What was proved
 when, and what each result does not cover, is in `LOG.md` (long); the open questions are in the CROSS-ROOT row of `ROADMAP.md`.
 
