@@ -1,0 +1,27 @@
+✔ [3654/3654] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigBounded (2.7s)
+Build completed successfully (3654 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 274120 kB
+✔ [3662/3662] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigShort (4.5s)
+Build completed successfully (3662 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 311836 kB
+✔ [3666/3666] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigDeriv (3.1s)
+Build completed successfully (3666 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 273692 kB
+✔ [3672/3672] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigLadder (4.7s)
+Build completed successfully (3672 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 299428 kB
+✔ [3667/3667] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigPair (3.6s)
+Build completed successfully (3667 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 236168 kB
+✔ [3668/3668] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigClosure (3.8s)
+Build completed successfully (3668 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 323544 kB
+✔ [3666/3669] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigDeriv (3.1s)
+✔ [3667/3669] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigPair (2.0s)
+✔ [3668/3669] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigClosure (4.4s)
+✔ [3669/3669] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigNext (3.6s)
+Build completed successfully (3669 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 311184 kB
+✔ [3672/3672] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitSigLadder (4.2s)
+Build completed successfully (3672 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 302476 kB
