@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.MainCoitPart.Audit19.no_choice_on_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit19.common_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit19.complete' depends on axioms: [propext, Classical.choice, Quot.sound]

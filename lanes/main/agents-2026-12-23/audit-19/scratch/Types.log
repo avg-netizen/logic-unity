@@ -1,0 +1,190 @@
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.SeqFormulas : Prop :=
+(∀ (e : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝) (n : ℕ),
+    Ordinal.omega0 ^ (e + (1 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝)) < H →
+      Entry (Ordinal.omega0 ^ (e + (1 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝))) n
+        (Ordinal.omega0 ^ e * (↑((2 : ℕ) ^ (n + (1 : ℕ))) : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝))) ∧
+  (∀ (n : ℕ),
+      Entry (Ordinal.omega0 ^ Ordinal.omega0) n
+        (Ordinal.omega0 ^ (↑((2 : ℕ) ^ (n + (1 : ℕ))) : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝))) ∧
+    (∀ (n : ℕ),
+        Entry (Ordinal.epsilon (0 : Ordinal.{0})) n
+          (PlainArith.tower ((2 : ℕ) ^ (n + (1 : ℕ)) + (1 : ℕ))
+            (1 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝))) ∧
+      (∀ x < Ordinal.omega0 ^ Ordinal.omega0,
+          Order.IsSuccLimit x →
+            ∀ (n : ℕ) (y : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝),
+              Entry x n y → Entry x.epsilon n (Ordinal.epsilon y)) ∧
+        (∀ (n : ℕ),
+            Entry (Ordinal.omega0 ^ Ordinal.omega0).epsilon n
+              (Ordinal.omega0 ^
+                  (↑((2 : ℕ) ^ (n + (1 : ℕ)) - (1 : ℕ)) :
+                    LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝)).epsilon) ∧
+          ∀ (e q y : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝) (n : ℕ)
+            (z : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝),
+            Ordinal.omega0 ^ e * q + y < H →
+              Order.IsSuccLimit y →
+                y < Ordinal.omega0 ^ (e + (1 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝)) →
+                  Entry y n z → Entry (Ordinal.omega0 ^ e * q + y) n (Ordinal.omega0 ^ e * q + z)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.tower : LogicUnity.CrossRepo.RoadCrossRoot.Plain.O✝ →
+  ℕ → LogicUnity.CrossRepo.RoadCrossRoot.Plain.O✝ :=
+fun (x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.O✝) (x_1 : ℕ) =>
+  Nat.brecOn x_1 (LogicUnity.CrossRepo.RoadCrossRoot.Plain.tower._f x)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.tower : ℕ →
+  LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝ :=
+fun (x : ℕ) (x_1 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝) =>
+  Nat.brecOn (motive := fun (x : ℕ) =>
+    LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝) x
+    PlainArith.tower._f x_1
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.SeqRows : Prop :=
+∀ (n b : ℕ),
+  (∀ x < H,
+      ∀ y < x,
+        ∀ (P : Tape) (z : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝),
+          LeastFor P y → List.length P ≤ b → Entry x n z → y ≤ z) ↔
+    b ≤ (2 : ℕ) ^ (n + (1 : ℕ)) + (2 : ℕ)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.HardyRows : Prop :=
+∀ (n b : ℕ),
+  (∀ x < H, ∀ y < x, ∀ (P : Tape) (m m' : ℕ), LeastFor P y → List.length P ≤ b → Hardy y n m → Hardy x n m' → m < m') ↔
+    b ≤ (2 : ℕ) ^ (n + (1 : ℕ)) + (1 : ℕ)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.ArithKnown : Prop :=
+(Computes fun (x y : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝) => x + y) ∧
+  (∃ (f : PlainMain.Name × ℕ → PlainMain.Name),
+      Computable f ∧
+        ∀ (i : PlainMain.Name) (n : ℕ) (x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝),
+          PlainMain.IsName i x →
+            PlainMain.IsName (f (i, n)) (x * (↑n : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝))) ∧
+    (∃ (f : PlainMain.Name → PlainMain.Name),
+        Computable f ∧
+          ∀ (i : PlainMain.Name) (x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝),
+            PlainMain.IsName i x → PlainMain.IsName (f i) (x * Ordinal.omega0)) ∧
+      (Computes fun (x y : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝) => x - y) ∧
+        (∃ (f : PlainMain.Name → PlainMain.Name),
+            Computable f ∧
+              ∀ (i : PlainMain.Name) (x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝),
+                PlainMain.IsName i x →
+                  x ≠ (0 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝) →
+                    PlainMain.IsName (f i) (Ordinal.omega0 ^ Ordinal.log Ordinal.omega0 x)) ∧
+          ∃ (f : PlainMain.Name → ℕ),
+            Computable f ∧
+              ∀ (i : PlainMain.Name) (x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝),
+                PlainMain.IsName i x →
+                  f i = (0 : ℕ) ∧ x = (0 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝) ∨
+                    (f i = (1 : ℕ) ∧
+                        ∃ (z : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝),
+                          x = z + (1 : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝)) ∨
+                      f i = (2 : ℕ) ∧ Order.IsSuccLimit x
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.HeightClosed : Prop :=
+∀ x < H, ∀ y < H, x + y < H ∧ x * y < H ∧ x ^ y < H
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.ShortestLow : Prop :=
+∀ (a : List ℕ),
+  List.Pairwise (fun (x1 x2 : ℕ) => x1 ≥ x2) a →
+    IsLeast
+      {m : ℕ |
+        ∃ (P : Tape),
+          RecTape P ∧
+            PlainRank P
+                (List.map (fun (i : ℕ) => Ordinal.omega0 ^ (↑i : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝))
+                      a).sum.epsilon ∧
+              List.length P = m}
+      ((6 : ℕ) + (List.map (fun (i : ℕ) => i + (2 : ℕ)) a).sum)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.OutsideKnown : Prop :=
+(Valid seven ∧ ¬PlainMain.OrdA seven ∧ PlainRank seven (Ordinal.omega0 ^ Ordinal.omega0 ^ (3 : ℕ))) ∧
+  (Valid (seven ++ [([(0 : ℕ), (1 : ℕ), (2 : ℕ), (7 : ℕ), (8 : ℕ), (9 : ℕ)], (3 : ℕ))]) ∧
+      ¬PlainMain.OrdA (seven ++ [([(0 : ℕ), (1 : ℕ), (2 : ℕ), (7 : ℕ), (8 : ℕ), (9 : ℕ)], (3 : ℕ))]) ∧
+        PlainRank (seven ++ [([(0 : ℕ), (1 : ℕ), (2 : ℕ), (7 : ℕ), (8 : ℕ), (9 : ℕ)], (3 : ℕ))])
+          (Ordinal.epsilon (0 : Ordinal.{0}))) ∧
+    ∃ (P : Tape) (Q : Tape),
+      PlainMain.OrdW P ∧
+        Reached P Q ∧
+          ¬PlainMain.OrdA Q ∧ List.length Q = (13 : ℕ) ∧ PlainRank Q (Ordinal.epsilon (C + (2 : Ordinal.{0})))
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.above : (LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝ →
+    LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝) →
+  LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝ →
+    LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝ :=
+fun (G : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝)
+    (p c : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝) =>
+  G (sInf {o : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝ | p < G o} + c)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.Attained : Sums → Prop :=
+fun (c : Sums) => c.Small ∧ (c.val < Ordinal.omega0 ^ Ordinal.omega0 ∨ Order.IsSuccLimit c.val) ∨ ¬c.Small ∧ HeldSum c
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.RanksOfClass : Prop :=
+∀ (x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝),
+  (∃ (P : Tape), RecTape P ∧ PlainRank P x) ↔ ∃ (c : Sums), c.Index ∧ Attained c ∧ x = Ordinal.epsilon c.val
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.NarrowKnown : Prop :=
+(∀ (P Q : Tape), Narrow P Q → Covered P Q) ∧
+  (∃ (P : Tape) (Q : Tape),
+      PlainMain.OrdW P ∧
+        PlainMain.OrdW Q ∧
+          PlainRank P (Ordinal.epsilon (0 : Ordinal.{0})) ∧ PlainRank Q C ∧ Covered P Q ∧ ¬Narrow P Q) ∧
+    (∀ (P : Tape), PlainMain.OrdW P → Narrow P P) ∧
+      (∀ (P Q R : Tape),
+          PlainMain.OrdW P → PlainMain.OrdW Q → PlainMain.OrdW R → Narrow P Q → Narrow Q R → Narrow P R) ∧
+        (∀ (P Q : Tape) (x y : Ordinal.{0}),
+            PlainMain.OrdW P → PlainMain.OrdW Q → PlainRank P x → PlainRank Q y → (Narrow P Q ∧ Narrow Q P ↔ x = y)) ∧
+          ∀ (P : ℕ → Tape), (∀ (i : ℕ), PlainMain.OrdW (P i)) → ∃ (i : ℕ) (j : ℕ), i < j ∧ Narrow (P i) (P j)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.CanonKnown : Prop :=
+∃ (f : Tape → Option Tape),
+  Computable f ∧
+    (∀ (P : Tape), (f P).isSome = true ↔ RecTape P) ∧
+      (∀ (P : Tape), RecTape P → ∃! c : Sums, c.Index ∧ PlainRank P (Ordinal.epsilon c.val)) ∧
+        (∀ (P Q : Tape),
+            f P = some Q → ∃ (c : Sums), c.Index ∧ PlainRank P (Ordinal.epsilon c.val) ∧ Q = canonicalTape c) ∧
+          (∀ (P Q : Tape), f P = some Q → RecTape Q ∧ ∃ (x : Ordinal.{0}), PlainRank P x ∧ PlainRank Q x) ∧
+            ∀ (P P' Q Q' : Tape) (x x' : Ordinal.{0}),
+              f P = some Q → f P' = some Q' → PlainRank P x → PlainRank P' x' → (x = x' ↔ Q = Q')
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.Term.Normal : Term → Prop :=
+fun (x : Term) => x.brecOn Eps.Normal._f Term.Normal._f
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.Sums.FirstLe : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝ →
+  Sums → Prop :=
+fun (b : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.O✝) (x : Sums) =>
+  match x with
+  | Sums.nil => True
+  | Sums.low f r => f.repr ≤ b
+  | Sums.high v f r => v.val + f.repr ≤ b
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.Sums.Ok : Sums → ℕ → Prop :=
+fun (x : Sums) (x_1 : ℕ) => x.brecOn Expr.Ok._f Sums.Ok._f x_1
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.SeqKnown : Prop :=
+(∀ x < H,
+    Order.IsSuccLimit x →
+      (∀ (m n : ℕ) (y z : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝),
+          m < n → Entry x m y → Entry x n z → y < z) ∧
+        IsLUB {y : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝ | ∃ (n : ℕ), Entry x n y} x) ∧
+  ∃ (f : PlainMain.Name × ℕ → PlainMain.Name),
+    Computable f ∧
+      ∀ (i : PlainMain.Name) (n : ℕ) (x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝),
+        PlainMain.IsName i x →
+          ∃ (y : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝), Entry x n y ∧ PlainMain.IsName (f (i, n)) y
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.Bachmann : Prop :=
+∀ x < H,
+  ∀ y < x,
+    ∀ (n m : ℕ) (z w : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.O✝),
+      Entry x n z → z < y → Entry y m w → z ≤ w
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.CoveringKnown : Prop :=
+(∀ (P : Tape), PlainMain.OrdW P → ∃! t : Term, t.Normal ∧ PlainRank P t.value) ∧
+  (∀ (P : Tape), PlainMain.OrdW P → Covered P P) ∧
+    (∀ (P Q R : Tape),
+        PlainMain.OrdW P → PlainMain.OrdW Q → PlainMain.OrdW R → Covered P Q → Covered Q R → Covered P R) ∧
+      (∀ (P Q : Tape) (x y : Ordinal.{0}),
+          PlainMain.OrdW P →
+            PlainMain.OrdW Q →
+              PlainRank P x → PlainRank Q y → (Covered P Q → x ≤ y) ∧ (Covered P Q ∧ Covered Q P ↔ x = y)) ∧
+        ∀ (P : ℕ → Tape), (∀ (i : ℕ), PlainMain.OrdW (P i)) → ∃ (i : ℕ) (j : ℕ), i < j ∧ Covered (P i) (P j)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.RowOrder : Prop :=
+(∀ (P : Tape), ∀ x < C, Beginning P → PlainRank P x → NoV P) ∧
+  (∀ x < C, RowLe x x) ∧
+    (∀ x < C, ∀ y < C, RowLe x y → RowLe y x → x = y) ∧
+      (∀ x < C, ∀ y < C, ∀ z < C, RowLe x y → RowLe y z → RowLe x z) ∧
+        (∀ x < C, ∀ y < C, RowLe x y → x ≤ y) ∧
+          WellQuasiOrdered fun (x y : (↑(Set.Iio C) : Type 1)) =>
+            RowLe (↑x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.O✝) (↑y : LogicUnity.CrossRepo.RoadCrossRoot.Plain.O✝)
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.FarKnown : Prop :=
+(∀ (P : Tape), PlainMain.OrdA P → Far P) ∧
+  (∃ (P : Tape), Far P ∧ ¬PlainMain.OrdA P) ∧
+    (∀ (P : Tape), Far P → Valid P ∧ ∃ x < H, PlainRank P x) ∧
+      (∀ x < H, ∃ (P : Tape), Far P ∧ PlainRank P x) ∧
+        (∀ (P Q : Tape) (i : ℕ), Far P → call P i = some Q → Far Q) ∧ REPred Far
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.LeastRows : Prop :=
+(∀ x < H, ∃! P : Tape, Beginning P ∧ PlainRank P x) ∧
+  ∀ (P : Tape) (x : Ordinal.{0}), Beginning P → PlainRank P x → LeastFor P x
+def LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.EmbedsRank : Prop :=
+∀ (P Q : Tape) (x y : Ordinal.{0}),
+  InChain P → InChain Q → PlainRank P x → PlainRank Q y → x < C → NoV P ∨ NoV Q → Embeds P Q → x ≤ y

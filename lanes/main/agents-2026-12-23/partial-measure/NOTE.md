@@ -11,6 +11,7 @@ Modules, all with the prefix `RoadCrossRootMainCoitPart`: `Filter`, `Structure`,
 - **The earlier `compare` is not a special case for every frame.** `compare_total` gives it for frames that contain the coordinates and are closed under composition and pressing down (`Closed`). The earlier theorem asks only for the identity, because a total measure decides everything. For frames without closure the earlier theorem is still needed.
 - **The example is weak.** Its relations are those that respect differences of ordinals up to ω^k, for some k, with finitely many parameters. It shows that the theorems are not empty. It is not a structure of the kind J_α[U], and none of that kind is given here.
 - **Well-foundedness is a hypothesis of the comparison**, as iterability is in the sources. It is proved from `Common`: countably many sets of the measure have a common point. It can fail: `linear_not_wellFounded`.
+  **Remark (audit 19):** The example `linear` lies on the natural numbers and has no definable choice, and no structure on ℕ has (`no_choice_on_nat`): with `Choice` almost all points are limits (`limits_large`). So it shows that the fields of `Measured` do not give well-foundedness; whether they do together with `Choice`, as in the theorem of Łoś, is not settled by it. [Lean, `audit-19/scratch/VacPart.lean`]
 - **The theorem of Łoś needs definable choice** (`Choice`). Without it the relations of the structure are still decided (`dich`), but formulas with quantifiers are not treated. The second example has no such theorem here.
 - **Not proved:** that the iterate with its image measure is again a structure of this kind, and that an iterate along I + J is an iterate of an iterate. The iterate along I is built in one step by finite supports, so neither is used.
 - **Not proved: the initial part.** Nothing new was done on it.
@@ -30,6 +31,8 @@ Read by me: V. Gitman and P. D. Welch, *Ramsey-like cardinals II*, arXiv 1104.44
 | `press` | if f(s,x) < x for almost all x, then f(s,x) = h(s) for almost all x, with one h of the structure for all s | normality in M, and the choice of the constant in M |
 
 This is a form for functions and relations, not for models of set theory. That a weakly amenable M-ultrafilter gives such a structure is plausible for M a model of ZFC⁻ and was not checked.
+
+**Remark (audit 19):** Definition 2.1 asks in addition for κ-completeness, which has no field in the table. With `Choice` it follows for families given by one relation (`complete`); without `Choice` it is not claimed. [Lean, `audit-19/scratch/VacPart.lean`]
 
 ## 3. What is proved [Lean]
 
@@ -51,7 +54,7 @@ The language of `los` has a symbol for each function and each relation of the st
 
 ## 4. The examples [Lean]
 
-**With all hypotheses.** `Decided` (module `Club`): a family of relations on a regular uncountable θ, closed under Boolean operations, change of variables and projection, with sections decided by the club filter and closed under "for club many x". `Decided.measured` makes it a structure with `Choice` and `Common`: normality is Fodor's lemma, choice is the least element. `orderDecided` proves these conditions for the order. The main step (`extend`): if all differences in two finite tuples agree up to ω^(k+1), each new point on one side has a partner on the other with agreement up to ω^k. `order_compare`, `order_compare_stage`: the comparison applies, and suitable κ exist. `no_total_measure`: ω₁ has no normal measure on all its subsets.
+**With all hypotheses.** `Decided` (module `Club`): a family of relations on a regular uncountable θ, closed under Boolean operations, change of variables and projection, with sections decided by the club filter and closed under "for club many x". `Decided.measured` makes it a structure with `Choice` and `Common`: normality is Fodor's lemma, choice is the least element. `orderDecided` proves these conditions for the order. The main step (`extend`): if all differences in two finite tuples agree up to ω^(k+1), each new point on one side has a partner on the other with agreement up to ω^k. `order_compare`, `order_compare_stage`: the comparison applies, and suitable κ exist. **Remark (audit 19):** its hypothesis on common sets is met by two different structures: for any regular uncountable θ, θ' the set of limit ordinals below κ has a name in both iterates and is large in both (`common_occurs`) [Lean, `audit-19/scratch/VacPart.lean`]. `no_total_measure`: ω₁ has no normal measure on all its subsets.
 
 **Without well-foundedness.** `linear`: the natural numbers with the cofinite filter and the functions of at most one variable that are from some point on constant, the identity, or a·x + b with a ≥ 2. All fields of `Measured` hold. The elements 2x, 2x − 1, 2x − 2, … decrease in every iterate with at least one index. `Common` fails.
 
