@@ -206,7 +206,7 @@ end Levels
 
 /-! ### Long iterates -/
 
-/-- The iterate for Ω + J is at least as long as J. -/
+/-- The iterate, along any well-order I, of the structure on Ω + E that obeys `pairRule` is at least as long as the ordinal E. -/
 theorem iter_long {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω] (U : NormalMeasure Ω) (E : Ordinal.{u}) (I : Type u) [LinearOrder I] [WellFoundedLT I] :
     E ≤ typeLT ((ofRule E.ToType U pairRule).Iter I) := by
   let L := ofRule E.ToType U pairRule
@@ -277,7 +277,7 @@ theorem limits_unbounded (hδ : LimC (typeLT A)) (m : IsMeasure c U) (a : Iio c)
       exact absurd (place_lt.mp (this.trans_lt ((Order.lt_succ y).trans_eq z))) hx
     · exact z
 
-/-- **κ > ω**, if κ ≠ 0; and κ ≠ 0 since ∅ is not in U. -/
+/-- **κ > ω**, for a measure in the sense of `IsMeasure` and δ a closed limit of closed ordinals. -/
 theorem omega_lt (hδ : LimC (typeLT A)) (m : IsMeasure c U) : ω < place c := by
   have : (inner hδ m).D.NeBot := (inner hδ m).neBot
   obtain ⟨a⟩ : Nonempty (Iio c) := (inner hδ m).D.nonempty_of_neBot

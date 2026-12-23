@@ -123,7 +123,8 @@ theorem lim_large (ch : M.Choice) {I : Type u} [LinearOrder I] (a : Fin 0 → I)
   refine Filter.mem_of_superset (limits_large M ch) fun x hx => ?_
   simpa [Limits, sn, Fin.snoc] using hx
 
-/-- **`compare` is not vacuous for different structures**: at θ and θ' the set of limits is common, and large in both. -/
+/-- **`compare` is not vacuous for different structures**: take the order structures on θ and θ' and their iterates along a third cardinal κ,
+larger than both numbers of functions. The set of limits (with the least element) is a common set of the two iterates and large in both. -/
 theorem common_occurs {θ θ' : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) (r' : θ'.IsRegular) (h' : ℵ₀ < θ')
     {κ : Cardinal.{u+1}} (hκ : ℵ₀ < κ) (f : (order r h).size < κ) (g : (order r' h').size < κ)
     (a b : Fin 0 → Stage κ) :
