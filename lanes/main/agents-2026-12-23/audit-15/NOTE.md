@@ -51,6 +51,14 @@ Grades: m = matches, U = unclear or incomplete, W = wrong as written, O = overta
 New in the main text: names of one root (section 5), how many names need k rows (section 5), the diagram of the seven classes and the two embeddings (section 4), one open point (section 7). Appendix D: table of the regions, `covP` and `covW`. Appendix F: growth, least end of several tapes and `cutB`, `hydT` (one paragraph), the roots with wrong answers. Shortened: runs, section 6, open points.
 Main text without tables and examples: 5094 words, before 5091 (same count). All 452 names in brackets were looked up in the sources, those of `Alexander313.Carlson` included.
 
+## (g2) The clause "ε₀ embeds in the seed" [Lean, `RoadCrossRootWqoLow`]
+`Tm.ll`, `At.hl`: the relation `Tm.le`, `At.has` with this one clause more; `covL` on `OrdW`.
+- It contains `covW` (`covL_of_covW`), is reflexive and transitive, monotone for the ranks (`covL_rank`; for terms `ll_val`, if the larger one is normal) and a well-quasi-order (`covL_wqo`, which follows at once from `covW_wqo`). Both directions hold exactly for equal ranks (`covL_equiv`).
+- The pair ε₀, C of `onlyP` is now covered (`covL_onlyP`). It does not imply `covP` (`covL_not_covP`).
+- **`covP_covL_iff`**: `covP` implies `covL` on all of `OrdP` if and only if it does so for every pair of attained epsilon numbers (`LetterOk`).
+- **Not proved: the right side of this.** [computation] No pair fails in lists of 14, 73, 11, 19 and 34 attained descriptions, each list compared with itself (`scratch/B4.lean`, `B6.lean`; 839 pairs with `ixLe`, lists overlap). They contain points of stages 0 and 1 with position and coefficient up to depth two. A run with depth three was stopped without a result (`B3.lean`, last line).
+- What a proof needs: `Tr.le` on the trees `treeW D`. The points without number are leaves there, compared by `Mixed.test` after parsing, so one has to know what the parser returns on them.
+
 ## (h) All claims
 | Source | Claims, with grade |
 |---|---|
@@ -64,4 +72,4 @@ Main text without tables and examples: 5094 words, before 5091 (same count). All
 | note | diagram m; table m, meaning of the numbers U6; regions m; section 3: `diff_small`, 14 tapes, 619 and 69306 m; `leafWS`, `leafAT` m |
 | ROADMAP 2c | two sentences: condition m, names m, six rows m, five rows U1 (counted above), citation W1 |
 
-Files: `scratch/WqoFive.body`, `WqoFiveRank.body`, `WqoFit.body` (sources), `Ax.lean`, `tame_unst.py`, `build-summary.log`.
+Files: `scratch/WqoFive.body`, `WqoFiveRank.body`, `WqoFit.body`, `WqoLow.body` (sources), `Ax.lean`, `tame_unst.py`, `build-summary.log`.

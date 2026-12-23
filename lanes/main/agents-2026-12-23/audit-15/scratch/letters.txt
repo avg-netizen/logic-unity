@@ -1,0 +1,5 @@
+A lows and e1: 14 descriptions, tree 53, of these not in At.le 1, NOT IN hl 0; only hl 12; At.le without hl 0
+B es1: 73 descriptions, tree 509, of these not in At.le 1, NOT IN hl 0; only hl 402; At.le without hl 0
+C nested, no number: 11 descriptions, tree 46, of these not in At.le 0, NOT IN hl 0; only hl 4; At.le without hl 0
+D nested, numbers: 19 descriptions, tree 61, of these not in At.le 0, NOT IN hl 0; only hl 21; At.le without hl 0
+F stage 1, numbers: 34 descriptions, tree 170, of these not in At.le 0, NOT IN hl 0; only hl 42; At.le without hl 0
