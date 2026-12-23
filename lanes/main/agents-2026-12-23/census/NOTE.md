@@ -62,7 +62,7 @@ Covered / outside / limit not known / chain not finished, by the third row:
 
 - **All outside tapes end their unary calls at a tape with a limit call**, so with a last row `(0,1,2,a,..)/3`. Of the 405 with five rows, 181 have such a last row themselves (of 224 tapes with such a last row), the other 224 call one after some steps. They lead to 264 different ends; 84 lead to
   one of the four of section 3.
-- By the first four rows, for five and six rows: no covered tape was found over one of the four outside tapes (144 and 11376 tapes) or over one of the eight open ones (288 and 22752). So all covered ones begin with one of the 100 covered tapes with four rows. This is an observation, not a theorem.
+- By the first four rows, for five and six rows: no covered tape was found over one of the four outside tapes (144 and 11376 tapes) or over one of the eight open ones (288 and 22752). So all covered ones begin with one of the 100 covered tapes with four rows. For the four outside ones this is a theorem since 07:08 (`four_stay`, note `outside`); for the eight open ones it is an observation.
   For five rows the same is false: 69 covered tapes with six rows begin with an outside tape with five.
 - Outside tapes also begin with covered ones: 237 of 405, and 32424 of 44699.
 - Tables by third and fourth row: `scratch/shape5.txt`, `scratch/shape6.txt`.
@@ -70,6 +70,8 @@ Covered / outside / limit not known / chain not finished, by the third row:
 ## 6. The largest class
 `OrdA` contains `OrdC` and `OrdW`. The tapes outside `OrdC` were asked again with its test: the four with four rows are outside `OrdA` [Lean]; of the 405 with five rows 400 are outside, for 5 the search did not finish within 60 rows and depth 400;
 all 44699 with six rows are outside [computation]. So up to six rows no tape was found in `OrdA` and not in `OrdC`. For the unfinished chains the search for `OrdA` was not run; for the other classes it was run to 12 rows and depth 6 at six rows, 14 and 12 at five, and never said yes.
+
+**Added later:** by the theorem of the note `outside`, 12 of the five-row and 4876 of the six-row tapes counted here as not known are outside. The tables above are the state before it.
 
 ## Not covered
 - The eight tapes with four rows without an answer, and the last two columns above. The search for more is a matter of budget only if their chains end at all, which is not known.

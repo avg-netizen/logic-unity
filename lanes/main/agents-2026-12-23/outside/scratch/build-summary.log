@@ -1,0 +1,23 @@
+build.sh, target OpsCountStay, 2026-12-23
+Build completed successfully (6424 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 384932 kB
+53 constants, only the three axioms unless an error is shown
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.stays_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.loose_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Count.stays_out : ∀ {k : ℕ} (n : ℕ) {H : LogicUnity.TrackA.Raw.Pat},
+  Count.stays k n H = true → ∀ {P : LogicUnity.TrackA.Raw.Pat}, H <+: P → ¬Wide.OrdA P
+@Count.four_stay : ∀ {P H : LogicUnity.TrackA.Raw.Pat}, H ∈ Count.out4 → H <+: P → ¬Wide.OrdA P
+@Count.outFour_out : ∀ {P : LogicUnity.TrackA.Raw.Pat}, Count.outFour P = true → ¬Wide.OrdA P
+@Count.begin_134 : ∀ {D : LogicUnity.TrackA.Raw.Pat},
+  ¬Wide.OrdA (LogicUnity.TrackA.Raw.base ++ [([1, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)] ++ D)
+Count.loose_spec : (LogicUnity.CrossRepo.RawBLPWellFormed.Valid Count.loose ∧
+    ¬Wide.OrdA Count.loose ∧
+      ¬LogicUnity.Lanes.AstraA2.Stable Count.loose ∧
+        ¬LogicUnity.CrossRepo.BOPath.Above.Product.stem <+: Count.loose ∧
+          ∀ (c : ℕ), Count.cutAtB Count.loose c = false) ∧
+  Count.loose <+: Count.looseP ∧
+    OrdZ Count.looseP ∧
+      ∃ Q, LogicUnity.CrossRepo.RoadCrossRoot.Compose.childOf Count.looseP = some Q ∧ ¬Count.loose <+: Q
+Audit EXIT 0 in 4 s
