@@ -58,3 +58,40 @@ omega-big | 1 | @omega @big | ^rank: w  ;;^comparison: not decided;;^exit code: 
 sum-fin | - | --sum @omega @three | ^rank of the sum: w \+ 3$;;^in OrdZ: yes;;!^in OrdP;;^exit code: 0 | w + 3; OrdP is asked only after a no for OrdZ
 write-arg | - | --write e_(1 + w) | ^read as: e_w$;;^rank of the term: e_w$;;^exit code: 0 | 1 + w = w; the argument is brought to normal form
 write-index | - | --write e_(1 + e_0) | ^cannot read the term;;^exit code: 1 | 1 + e_0 = e_0, below C, is no index of a description
+stubP | - | @stubP | ^class OrdP: no( |$);;^class OrdW: yes;;^rank: e_\(C \+ w\^w\)$;;^canonical tape: .*\(17 rows; not;;^exit code: 0 | stubP_out, stub_ex
+wideP | - | @wideP | ^class OrdK: no( |$);;^class OrdP: no( |$);;^class OrdW: yes;;^rank: e_\(w\^\(C\*2\)\)$;;^exit code: 0 | wideP_out
+newB | - | @newB | ^class OrdP: no( |$);;^class OrdW: yes;;^rank: e_\(w\^\(C\*2 \+ 1\)\)$;;^exit code: 0 | many_new
+selfT | - | @selfT | ^class OrdK: yes;;^name of the rank: chain 0;;^exit code: 0 | selfT_outW, self_reach
+newA | - | @newA | ^class OrdK: no( |$);;^class OrdW: no( |$);;^class OrdA: yes;;^name of the rank: none; the rank exists;;^exit code: 3 | newA_spec, OrdA.low
+newT | - | @newT | ^class OrdK: no( |$);;^class OrdP: no( |$);;^class OrdA: yes;;^exit code: 3 | newT_spec, OrdC.toA
+stub-wide | - | @stubP @wideP | ^comparison: less;;^exit code: 0 | C + w^w < w^(C*2)
+mixP-wide | - | @wideP @mixP | ^comparison: greater;;^exit code: 0 | C < e_(w^(C*2)); one tape in OrdP, one in OrdW
+wide-epsT | - | @wideP @epsT | ^comparison: not decided: one rank has only a term;;^exit code: 3 | ordW_ordC
+further | - | --further @mixP @epsT | ^canonical tape of the first, class OrdK: yes;;^comparison: less;;^exit code: 0 | the rank of mixP is C; epsT_outside with core_lt_zr
+sum-wide | - | --sum @C @wideP | ^rank of the sum: e_\(w\^\(C\*2\)\)$;;^in OrdW: yes;;^exit code: 0 | addW_spec; C + e = e
+prod-wide | - | --product @wideP @stubP | ^rank of the product: w\^\(e_\(w\^\(C\*2\)\) \+ e_\(C \+ w\^w\)\)$;;^in OrdW: yes | timW_spec
+power-wide | - | --power @wideP @omega | ^rank of the power: w\^\(w\^\(e_\(w\^\(C\*2\)\) \+ 1\)\)$;;^in OrdW: yes | powW_spec; as power-C
+writew | - | --write-wide e_(C + 1) + S_0(C, C, w) | ^read as: e_\(C \+ 1\) \+ S_0\(C, C, w\)$;;^rank of the term: S_0\(C, C, w\)$;;^in OrdW: yes;;^exit code: 0 | e_(C + 1) is below every point S_0(C, C, x)
+writew-none | - | --write-wide e_(1 + e_0) | ^rank of the term: e_e_0$;;^tape of the term: none;;^in OrdW: no;;^exit code: 0 | not_eps_closed
+writew-point | - | --write-wide S_0(C, S_1(C, C, 0), 0) | ^rank of the term: S_1\(C, C, 0\)$;;^in OrdW: yes | mkO_spec
+writew-bad | - | --write-wide S_0(e_0, C, 1) | ^cannot read the term;;^exit code: 1 | KNf: the first argument must be at least C
+calls-omega | - | --calls 3 @omega | ^rule: 4;;^call 0: ;;^rank of call 0: 2$;;^rank of call 1: 4$;;^rank of call 2: 8$;;!^call 3;;^exit code: 0 | two_seqs: 2^(n+1)
+calls-three | - | --calls 3 @three | ^rule: 3;;^rank of call 0: 2$;;!^call 1;;^exit code: 0 | HasRankRaw.succ
+calls-base | - | --calls 3 @base | ^rule: 1;;!^call;;^exit code: 0 | HasRankRaw.zero
+calls-T3 | - | --calls 3 @T3 | ^rule: [25]: one call;;^rank: 0$;;^rank of call 0: 0$;;!^call 1 | t3_chain; rank 0 with more than two rows
+calls-notvalid | - | --calls 2 (0,1,2)(0,1,2,3)(0,1,2,3,5) | ^valid: no( |$);;!^rule;;^exit code: 1 | patternSyntax
+seq-ww | - | --sequence 3 @omega_omega | ^in the cone of a chain root: yes;;^rank of member 0: w\^2$;;^rank of member 1: w\^4$;;^rank of member 2: w\^8$;;^exit code: 0 | fs_omW
+seq-pre | - | --sequence 2 @preW | ^in the cone of a chain root: yes;;^rank of member 0: w\^2$;;^rank of member 1: w\^4$ | fs_omW, seqT_fs
+seq-shift | - | --sequence 3 @shiftT | ^rank: w$;;^in the cone of a chain root: no;;^rank of member 0: 3$;;^rank of member 1: 5$;;^rank of member 2: 9$ | two_seqs: 1 + 2^(n+1)
+seq-succ | - | --sequence 3 @two | ^sequence: none; the rank is a successor;;^rank of the predecessor: 1$;;!^member;;^exit code: 0 | seqT_succ
+seq-base | - | --sequence 3 @T3 | ^sequence: none; the rank is 0;;^exit code: 0 | t3_chain
+run-one | - | --run 0 @one | ^run from the counter 0: 1 step, .* ends at 1( |$);;^exit code: 0 | steps_small
+run-two | - | --run 0 @two | : 2 steps, | steps_small
+run-omega | - | --run 3 @omega | : 17 steps, .* ends at 20( |$) | run_tapW: 3 + 1 + 2^4
+run-w2 | - | --run 0 @omega_two | : 20 steps, | steps_small
+run-sq | - | --run 0 @omega_sq | : 135 steps, .* ends at 135( |$) | steps_small
+run-long | - | --run 3 @omega_two | : more than 10000 steps;;^exit code: 3 | run_tapWW: 2097170 steps
+run-limit | - | --steps 134 --run 0 @omega_sq | : more than 134 steps;;^exit code: 3 | steps_small
+run-limit2 | - | --steps 135 --run 0 @omega_sq | : 135 steps,;;^exit code: 0 | steps_small
+one-question | - | --run 0 --calls 1 @omega | ^usage;;^exit code: 1 | one question at a time
+batch-new | - | --batch batch2 | ^rank of call 0: 2$;;: 20 steps,;;^in OrdW: yes;;^exit code: 3 | the largest code

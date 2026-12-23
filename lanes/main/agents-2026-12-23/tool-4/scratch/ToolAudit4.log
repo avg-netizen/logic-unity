@@ -1,0 +1,153 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inChain' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inChain_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.call_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.stopF' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.stopF_tie' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.stopF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.stopF_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.memberF' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.memberF_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.memberF_halts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.member_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.optMap_len' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.copied_len' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.comp_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fullcomp_len' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.M_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Estep_len' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Eiter_len' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Eiter_none' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.E_none' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.rstep_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.run_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.growE' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.growE_some' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.growE_none' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.nextB' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.step_two' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.nextB_some' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.nextB_none' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runB' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runL' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Stops' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runB_some' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runB_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runL_some' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runL_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Stops.steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runL_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runL_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runL_hardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.mkO' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.mkO_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.tm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.add_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.mul_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.pow_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.cmp_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.tm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.ofTm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.ofTm_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.tape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.MadeW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.WT.made' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inW_yes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inW_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inW_halts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inA_yes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inA_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.inA_halts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.ReadW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.ReadW.rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.ReadW.ordW' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.ReadW.all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.tape_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.canonW_made' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.orderW_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.runO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.runO_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.opW_made' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.Ty.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.bigA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.ptW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.ptW_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.Ty.nt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ask.Ty.nt_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.More.answer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.More.Reply.Means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.More.answer_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.answer_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

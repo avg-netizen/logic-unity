@@ -1,0 +1,49 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tool-4/scratch/r5.lean:3:18: warning: Variable name `env` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tool-4/scratch/r5.lean:3:38: warning: Variable name `t` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tool-4/scratch/r5.lean:3:49: warning: Variable name `n` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tool-4/scratch/r5.lean:3:60: warning: Variable name `seen` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tool-4/scratch/r5.lean:3:82: warning: Variable name `todo` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.main,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.run,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.askM,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.deepenM,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.More.answer,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cmpJ,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpC,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pickN,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameCl,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseC,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapN,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT]
+[LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.main,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.run,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.askM,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli.deepenM,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.More.answer,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cmpJ,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpC,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pickTe,
+ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.valP]

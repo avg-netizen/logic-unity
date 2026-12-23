@@ -7,8 +7,9 @@ when, and what each result does not cover, is in `LOG.md` (long); the open quest
 **The question.** A tape is a list of rows, and a valid tape can have an ordinal as its rank. Wanted is a program that takes the tape alone and returns a
 name of its rank. This is solved for the classes below, not for all valid ranked tapes.
 
-**To ask about a single tape:** `lanes/main/agents-2026-12-23/tape-tool/tape.sh`, with a `README.md` there. It prints class, rank or name, shortest and canonical tape, the
-comparison, sum, product and power of two tapes, and a tape for a typed rank; every printed answer has a theorem (`answer_means` in `RoadCrossRootTool`; the terms are in `RoadCrossRootToolTerm`). The front end is `RoadCrossRootToolMain`.
+**To ask about a single tape:** `lanes/main/agents-2026-12-23/tape-tool/tape.sh`, with one example for each question in its `README.md`. It prints class (up to `OrdA`), rank or name, canonical tape; the comparison, sum, product and power
+of two tapes; a tape for a typed rank; the calls, the fundamental sequence and the length of the run. Every printed answer has a theorem (`More.answer_means` in `RoadCrossRootToolMore`; list in `ANSWERS.md` there); reading and writing text is not proved.
+Further modules: `RoadCrossRootTool`, `RoadCrossRootToolTerm`, `RoadCrossRootToolRun`, `RoadCrossRootToolWide`; front end `RoadCrossRootToolMain`.
 
 Module names are short: `LeafRun` is `lean/LogicUnity/CrossRepo/RoadCrossRootLeafRun.lean`. Names in brackets are from `RoadCrossRootMain`.
 "Existence" means that the theorem gives no program.

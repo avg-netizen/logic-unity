@@ -1,0 +1,21 @@
+constants reached: 5056
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askF: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askB: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafK: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.valP: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rdX: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rdF: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.valW: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.valWF: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.leafWB: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.leafWBF: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.leafA: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.canonW: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpC: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cmpJ: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.stopT: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.runK: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.stepsK: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.stopF: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.runL: reached

@@ -1,0 +1,98 @@
+case           result   wall s   questions in ms, in the order asked
+base           pass        2.4   0 0
+notvalid-row   pass        2.3   
+notvalid-step  pass        2.6   
+step-missing   pass        2.6   
+three          pass        2.6   1 0
+omega          pass        2.6   1 0
+omega-omega    pass        2.4   1 0
+eps0           pass        2.6   4 1
+T3             pass        2.5   1 2 0
+T4             pass        2.8   1 273 0
+low            pass        2.4   4 1
+over           pass        2.7   70 1
+lit-eps0       pass        2.6   4 0 0 0 0
+eps0-C         pass        2.6   4 1 0 1 0
+mix-let        pass        3.8   67 1 1132 1 0 1 1
+mix-rowOne     pass        2.6   67 1 18 1 0 1 1
+three-pos      pass        3.5   354 1 576 3 1
+three-let      pass        5.3   354 1 2364 2 0
+out-bet        pass        3.5   469 1 461 0 0
+C              pass        2.5   1 2
+small          pass        2.6   40 1
+C-cut          pass        2.7   11 111 0 11
+N4             pass        2.6   0 0 2 0 1 0
+C-sum          pass        2.6   1 3 8 14 0 0
+sum-ptr        pass        2.6   11 14 1 8 25 0 0
+C-ptr          pass        2.6   1 3 8 26 0 0
+abs-C          pass        2.5   7 9 0 0 1 0
+epsT           pass        3.3   197 362 2 198
+sum-epsT       pass        3.4   11 14 1 194 362 2 15 193 1
+innT           pass        4.7   34 35 98 36 192 1736
+let-nest       pass        5.0   1135 0 1304 2 1
+limit          pass       23.8     (a limit was reached)
+big            pass       10.0   7377 1
+canon-four     pass        2.5   4 1 0
+sum-C          pass        2.5   3 0 1 0 0
+prod-fin       pass        2.6   0 1 0 0 1
+prod-C         pass        2.6   1 2 1 0 0
+power          pass        2.5   0 1 0 0 1
+power-C        pass        2.5   1 2 0 0 1
+op-out         pass        4.3   2 2 196 359 2 366 850
+write          pass        2.4   1
+write-out      pass        2.6   0
+write-bad      pass        2.5   
+write-form     pass        2.6   1
+memory         pass       19.7     (a limit was reached)
+batch          pass        2.6   1 2 0
+mixP           pass        2.6   10 12 20 32 0
+mixP-C         pass        2.6   10 12 20 32 0 0 1 0
+mixP-epsT      pass        3.2   10 13 20 33 0 195 367 1
+square         pass        2.8   10 12 20 32 0 6 13 19 33 0 1
+sum-notvalid   pass        2.5   0 1
+power-notvalid pass        2.6   0 1 2 0 0
+two-notvalid   pass        2.4   0 1
+cover-notvalid pass        2.6   1 2
+omega-N4       pass        2.5   1 0 1 0 3 0 1 0
+omega-big      pass       24.0   1 0  (a limit was reached)
+sum-fin        pass        2.4   1 0 0 0 0
+write-arg      pass        2.4   0
+write-index    pass        2.6   
+stubP          pass        2.6   12 9 26 10 34 0
+wideP          pass        4.9   252 283 692 274 822 0
+newB           pass        5.6   372 372 769 378 1078 0
+selfT          pass        2.7   29 118 0 30
+newA           pass        4.4   11 31 115 53 636 971
+newT           pass        4.6   31 128 344 252 819 517
+stub-wide      pass        5.0   12 9 26 10 33 0 252 273 698 278 834 0 1
+mixP-wide      pass        5.0   252 273 694 275 820 1 7 12 22 33 0 0
+wide-epsT      pass        5.5   253 272 701 277 842 0 197 371 2
+further        pass        3.9   10 13 22 36 1 200 367 2 23 384 201 1
+sum-wide       pass        5.1   2 3 254 279 714 281 852 1 1
+prod-wide      pass        5.0   255 274 701 276 823 0 8 9 25 10 35 1 0
+power-wide     pass        4.9   257 278 704 281 828 1 1 0 1
+writew         pass        2.6   1
+writew-none    pass        2.4   1
+writew-point   pass        2.6   1
+writew-bad     pass        2.4   
+calls-omega    pass        2.6   1 0 0 0
+calls-three    pass        2.4   1 0
+calls-base     pass        2.5   0
+calls-T3       pass        2.6   0 0
+calls-notvalid pass        2.6   
+seq-ww         pass        2.6   0 3 1 0
+seq-pre        pass        2.6   1 0 0
+seq-shift      pass        2.5   0 1 0 0
+seq-succ       pass        2.4   0 0
+seq-base       pass        2.5   3 0
+run-one        pass        2.6   0
+run-two        pass        2.5   0
+run-omega      pass        2.4   1
+run-w2         pass        2.6   0
+run-sq         pass        2.5   5
+run-long       pass        2.6   94
+run-limit      pass        2.6   1
+run-limit2     pass        2.5   6
+one-question   pass        2.5   
+batch-new      pass        2.5   
+96 cases, 0 failed, 352 s

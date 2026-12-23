@@ -6,7 +6,7 @@
 D=$(cd "$(dirname "$0")" && pwd); L=$(cd "$D/../../../../lean" && pwd) || exit 1
 args=(); prev=; export TAPE_MEMORY=6
 for a in "$@"; do
-  if [[ $a == --memory && $prev != --write ]]; then prev=$a; continue; fi
+  if [[ $a == --memory && $prev != --write && $prev != --write-wide ]]; then prev=$a; continue; fi
   if [[ $prev == --memory ]]; then
     [[ $a =~ ^[1-9][0-9]{0,3}$ ]] || { echo "the memory is a whole number of GB" >&2; exit 1; }
     TAPE_MEMORY=$a; prev=; continue
