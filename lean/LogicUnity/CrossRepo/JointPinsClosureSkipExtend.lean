@@ -636,12 +636,16 @@ variable (U : QuietObstruction q d t δ) (J : LeastObstructionBound δ)
   (PB : ProtectedBelow (botElem hreg) d r₀ t δ) (Ra : r₀ < a)
   (dc₀ : d ≤ c₀) (Act₀ : ActiveLevel (botElem hreg) d c₀)
   (C0step : ∀ u, c₀ < u → r₀ ≤ u) (C0a : c₀ < a)
+  (Act : ActiveLevel (botElem hreg) d c)
   (M : AnyMotion (botElem hreg) d a) (D : SealedInterior d a w k c t)
   (Early : EarlierSourceGeometryFrom (botElem hreg) d r₀ a t δ)
   (Rows : RowsFrom (botElem hreg) d r₀ a t δ)
 
-include hreg U Ra D Rows in
-theorem SealedInterior.immediate_from : ImmediateBetween (o) d r₀ c := by
+include hreg U Ra Rows in
+/-- Only the pin data and the original base inequality are needed here. The
+test in the sealed interval may have a different, later base. -/
+theorem immediate_from_seal {d' : Ω} (da : d < a)
+    (D' : SealedInterior d' a w k c t) : ImmediateBetween (o) d r₀ c := by
   classical
   haveI : NoMaxOrder Ω := hreg.noMaxOrder
   intro p v l Rp A R N L
@@ -663,18 +667,18 @@ theorem SealedInterior.immediate_from : ImmediateBetween (o) d r₀ c := by
   have zG : z ∈ G := by simp [G]
   have lG : l ∈ G := by simp [G]
   have wG : w ∈ G := by simp [G]
-  obtain ⟨f, T⟩ := E.respond D.longPin G (by
+  obtain ⟨f, T⟩ := E.respond D'.longPin G (by
     intro x h
     simp only [G, Finset.mem_insert, Finset.mem_singleton] at h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     exacts [od.trans (dp.trans pc), dp.trans pc, Rp.trans_lt pc, pc, jv.trans_lt vc, vc,
-      zl.trans L, L, D.first.lt.trans D.second.lt])
+      zl.trans L, L, D'.first.lt.trans D'.second.lt])
   have P : PosCopy c a G f := ⟨T.mono, T.fix, T.bound, T.keep⟩
-  have fo := P.fix _ oG (od.trans D.low)
-  have fd := P.fix _ dG D.low
+  have fo := P.fix _ oG (od.trans da)
+  have fd := P.fix _ dG da
   have fr0 := P.fix _ r0G Ra
   have fw : f w = a := T.pin 0 (by decide) wG
-  have pw := pv.trans_le (D.first.le_of_lt (vz.trans_le (D.second.le_of_lt (zl.trans L))))
+  have pw := pv.trans_le (D'.first.le_of_lt (vz.trans_le (D'.second.le_of_lt (zl.trans L))))
   have pa := (P.mono _ pG _ wG pw).trans_eq fw
   have rfp : r₀ ≤ f p := fr0.symm.le.trans (Rp.eq_or_lt.elim (fun e => (congrArg f e).le)
     (fun e => (P.mono _ r0G _ pG e).le))
@@ -684,7 +688,7 @@ theorem SealedInterior.immediate_from : ImmediateBetween (o) d r₀ c := by
   rw [fo] at Y
   have Z : Reach (f p) (f v) := P.keep _ _ _ R (fun _ _ => ⟨pG, vG⟩)
   have H : ¬f v ⋖ f l := fun h => h.2 (P.mono _ vG _ zG vz) (P.mono _ zG _ lG zl)
-  have B := (P.bound _ lG).le.trans D.bound
+  have B := (P.bound _ lG).le.trans D'.bound
   have V := B.trans_lt U.base.bound
   have I := Y.hi.le.trans B
   have Mark : Marked (Response 2 (triple (o) (f p) (f l)) (triple (o) (f v) (f l)) E E)
@@ -695,6 +699,10 @@ theorem SealedInterior.immediate_from : ImmediateBetween (o) d r₀ c := by
   rcases Rows _ rfp pa (no_step_of_reach Z Y.1) ⟨_, M'⟩ Y.2 V (i := 1) (by decide) Y.1.le I Z Mark with Q | Q
   · exact Y.1.ne (Q.2 1 (by decide) le_rfl)
   exact H Q.step
+
+include hreg U Ra D Rows in
+theorem SealedInterior.immediate_from : ImmediateBetween (o) d r₀ c :=
+  immediate_from_seal hreg U Ra Rows D.low D
 
 include hreg U C0a M D in
 theorem SealedInterior.interval_above : PinIntervalAbove d c₀ c := by
@@ -734,11 +742,11 @@ theorem SealedInterior.level_above : PrefixLevel d c :=
   (D.activeLevel_above hreg U dc₀ Act₀ C0step C0a M Rows).to_prefixLevel
     (D.low.le.trans (reach_le D.reach))
 
-include hreg U dc₀ Act₀ C0step C0a M D Rows in
+include hreg U Act D in
 theorem SealedInterior.stop_above (C' : c < j) (J' : j ≤ t) (V : j < l)
     (G : ChainActive (o) d v) (X : v ≤ c) : ChainStop d d v l := by
   classical
-  obtain ⟨A, B, H⟩ := D.activeLevel_above hreg U dc₀ Act₀ C0step C0a M Rows
+  obtain ⟨A, B, H⟩ := Act
   have L := D.low.le.trans (reach_le D.reach)
   refine ⟨{d, c, j} ∪ A, ?_, ?_⟩
   · intro z m
@@ -766,7 +774,7 @@ theorem SealedInterior.entry_from :
     Rows.mono H, fun {_ _ _ _} Mv =>
       skip_no_actual_move hreg U PB le_rfl A (.inl rfl) rr' B J (Early.mono H) (Rows.mono H) Mv⟩
 
-include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Early Rows in
+include hreg U J PB Ra Act M D Early Rows in
 theorem SealedInterior.high_above
     (e : E n x y) (H : t < x n) (V : y n < δ) (s : i < n)
     (G : d < x i) (m : x i < y i) (Y : y i ≤ t) : c < x i := by
@@ -791,7 +799,7 @@ theorem SealedInterior.high_above
   refine m.ne (D.hold hreg (D.quiet hreg U M) U.limit.1 e s L X ?_)
   intro F FL
   have CT := D.strict hreg U M
-  obtain ⟨B', BL, BT⟩ := D.roof_test_above hreg U dc₀ Act₀ C0step C0a M Rows
+  obtain ⟨B', BL, BT⟩ := Act.to_blockThrough
   let Z' := insert q (B'.filter (· < d))
   have NE := Finset.insert_nonempty q (B'.filter (· < d))
   have J' : Z'.max' NE < d := (Finset.mem_insert.mp (Z'.max'_mem NE)).elim
@@ -834,12 +842,12 @@ theorem SealedInterior.high_above
       (fun _ l => E' ((Finset.mem_insert.mp l).elim (fun h => by simp [T, h])
         (fun h => by simp [T, h]))), N.fix _ (E' (by simp [T])) qp, fy, fc⟩
 
-include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Early Rows in
+include hreg U J PB Ra Act M D Early Rows in
 theorem SealedInterior.no_over_above : NoOver d c := by
   classical
   haveI : NoMaxOrder Ω := hreg.noMaxOrder
   intro l u v N X CL
-  have Y := (D.level_above hreg U dc₀ Act₀ C0step C0a M Rows).blocks (age_motion N) X
+  have Y := (Act.to_prefixLevel (D.low.le.trans (reach_le D.reach))).blocks (age_motion N) X
   have YT := Y.trans D.bound
   have R := (U.limit.reach hreg U.lt.le).2
   rcases lt_or_ge t l with h | h
@@ -847,7 +855,7 @@ theorem SealedInterior.no_over_above : NoOver d c := by
     have Z : IsGreatest {z | Reach d z} t := ⟨R, fun _ g => U.base.top.2 (reach_trans
       (Reach.lower U.base.top.1 U.limit.1.le U.lt.le) g)⟩
     have P := clip_above_base Z H N YT h
-    exact X.not_gt (D.high_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows P.2 H.lt (U.room le_rfl H)
+    exact X.not_gt (D.high_above hreg U J PB Ra Act M Early Rows P.2 H.lt (U.room le_rfl H)
       (i := 1) (by decide) P.lo P.1 YT)
   obtain ⟨r', _, _, Rc, B⟩ := D.entry_from hreg U J PB Ra Early Rows
   have RX : r' ≤ u := by
@@ -870,7 +878,7 @@ theorem SealedInterior.no_over_above : NoOver d c := by
   refine N.1.ne (D.hold hreg (D.quiet hreg U M) U.limit.1 N.2 (i := 1) (by decide)
     (U.limit.1.trans N.lo) X ?_)
   intro F FL
-  obtain ⟨A, AL, AT⟩ := D.roof_test_above hreg U dc₀ Act₀ C0step C0a M Rows
+  obtain ⟨A, AL, AT⟩ := Act.to_blockThrough
   let G := {d, r', c, q, v} ∪ (A ∪ F)
   have dr := B.parent.lt
   have rc := reach_le Rc
@@ -896,15 +904,15 @@ theorem SealedInterior.no_over_above : NoOver d c := by
     (fun h => by simp [G, h]) (fun h => by simp [G, h])
   exact ⟨f, Q'.restrict T, Q.fix _ (by simp [G]) U.limit.1, fy, fc⟩
 
-include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Early Rows in
+include hreg U J PB Ra Act M D Early Rows in
 theorem SealedInterior.fixed_above (e : E n x y) (V : c < y n)
     (Z : FixThrough d n x y) (s : i < n) (X : x i ≤ c) : x i = y i := by
   rcases le_or_gt (x i) d with g | g
   · exact Z.lock e s g
   exact (e.shape.le _ s.le).eq_or_lt.resolve_right fun h =>
-    D.no_over_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows _ _ _ (Z.relative_motion e s g h) X V
+    D.no_over_above hreg U J PB Ra Act M Early Rows _ _ _ (Z.relative_motion e s g h) X V
 
-include hreg U PB Ra dc₀ Act₀ C0step C0a M D Early Rows in
+include hreg U PB Ra Act M D Early Rows in
 theorem SealedInterior.stop_below_above (K : c ⋖ j) (V : j < l)
     (G : d ≤ v) (X : v ≤ a) : ChainStop d d v l := by
   rcases lt_or_ge v r₀ with vr | rv
@@ -912,14 +920,14 @@ theorem SealedInterior.stop_below_above (K : c ⋖ j) (V : j < l)
   have JT := le_of_not_gt (K.2 (D.strict hreg U M))
   have AC := reach_le D.reach
   rcases X.eq_or_lt with rfl | X
-  · exact D.stop_above hreg U dc₀ Act₀ C0step C0a M Rows K.lt JT V (.inr M) AC
+  · exact D.stop_above hreg U Act K.lt JT V (.inr M) AC
   rcases G.eq_or_lt with rfl | G
   · exact .base _ _ _
   have A := D.test.next_parent D.low D.reach K
     ((U.limit.reach hreg U.lt.le).2.lower (D.low.le.trans (AC.trans K.le)) JT)
   apply stop_from_first_inactive hreg U A (.inl rfl) G (X.trans_le (AC.trans K.le))
     JT V.le (.inl V)
-  · exact fun _ _ h m => D.stop_above hreg U dc₀ Act₀ C0step C0a M Rows K.lt JT V m (h.trans (X.le.trans AC))
+  · exact fun _ _ h m => D.stop_above hreg U Act K.lt JT V m (h.trans (X.le.trans AC))
   intro b db S' R N u _ L H
   have rb : r₀ ≤ b := PB.source_above rv db R
   obtain ⟨s, Z⟩ := Early b rb ((reach_le R).trans_lt X) S' _ L H
@@ -1014,16 +1022,16 @@ section MarkedDrop
 variable (e : E n x y) (V : y n < δ) (s : i < n) (g : d ≤ x i) (X : x i ≤ c)
   (m : x i < y i) (C' : c < y n) (Md : Marked (Response n x y E E) (y n) d d)
 
-include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Early Rows e V s g X m C' Md
+include hreg U J PB Ra Act M D Early Rows e V s g X m C' Md
 
 theorem SealedInterior.rising_above (F : Finset Ω) (L : ∀ z ∈ F, z < y n) :
     ∃ f, Response n x y E E F f ∧ PosCopy (x n) d F f ∧
       d < f d ∧ f d < x i ∧ Reach (f d) (x i) ∧ f (y i) = x i ∧
       f c ≤ c ∧ (ChainActive (o) d (f d) → f c = c) := by
   classical
-  obtain ⟨A, H, T⟩ := D.activeLevel_above hreg U dc₀ Act₀ C0step C0a M Rows
   have dc := D.low.trans_le (reach_le D.reach)
-  have N : ¬FixThrough d n x y := fun z => m.ne (D.fixed_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e C' z s X)
+  have N : ¬FixThrough d n x y := fun z => m.ne (D.fixed_above hreg U J PB Ra Act M Early Rows e C' z s X)
+  obtain ⟨A, H, T⟩ := Act
   have Y := U.base.proper _ _ _ e V _ s (U.limit.1.le.trans g) (X.trans D.bound)
   let G := {d, c} ∪ (A ∪ F)
   obtain ⟨f, P, Q, B, Z, R, I⟩ := rising_replies hreg U e V s (g.trans_lt m) Y Md N G (by
@@ -1041,7 +1049,7 @@ theorem SealedInterior.rising_above (F : Finset Ω) (L : ∀ z ∈ F, z < y n) :
 
 theorem SealedInterior.no_stop_above : ¬ChainStop d d (x i) (y n) := by
   rintro ⟨A, H, T⟩
-  obtain ⟨_, _, P, L, _, R, _⟩ := D.rising_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md A H
+  obtain ⟨_, _, P, L, _, R, _⟩ := D.rising_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md A H
   exact L.not_ge (T (Finset.Subset.refl _) P R)
 
 theorem SealedInterior.input_above : w ≤ y i := by
@@ -1055,7 +1063,7 @@ theorem SealedInterior.input_above : w ≤ y i := by
     let G := {c, q} ∪ F
     have I : F ⊆ G := Finset.subset_union_right
     have cG : c ∈ G := by simp [G]
-    obtain ⟨f, _, P, _, _, _, Y, Z, _⟩ := D.rising_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md G (by
+    obtain ⟨f, _, P, _, _, _, Y, Z, _⟩ := D.rising_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md G (by
       intro z b
       simp only [G, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at b
       rcases b with (rfl | rfl) | b
@@ -1075,7 +1083,7 @@ theorem SealedInterior.inactive_above : ¬AnyMotion (o) d (x i) := by
     intro F L
     let G := insert q (insert (y i) F)
     have yc := e.shape.right _ _ s le_rfl
-    obtain ⟨f, _, P, B, _, R, Y, _, H⟩ := D.rising_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md G (by
+    obtain ⟨f, _, P, B, _, R, Y, _, H⟩ := D.rising_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md G (by
       intro z b
       simp only [G, Finset.mem_insert] at b
       rcases b with rfl | rfl | b
@@ -1099,7 +1107,7 @@ theorem SealedInterior.output_above : x i < w := by
   have K : ∀ F : Finset Ω, (∀ z ∈ F, z < y n) →
       ∃ f, PosCopy (x n) d F f ∧ f (y i) = x i ∧ f c = c := by
     intro F L
-    obtain ⟨u, _, E, B', _, S', I, Z'', H'⟩ := D.rising_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
+    obtain ⟨u, _, E, B', _, S', I, Z'', H'⟩ := D.rising_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
       (G ∪ F) (by
         intro z b
         rcases Finset.mem_union.mp b with b | b
@@ -1125,8 +1133,8 @@ theorem SealedInterior.output_above : x i < w := by
 
 theorem SealedInterior.above_from : a < x i := by
   haveI : NoMaxOrder Ω := hreg.noMaxOrder
-  have L := D.input_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
-  have N := D.inactive_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
+  have L := D.input_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
+  have N := D.inactive_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
   by_contra! B
   have h := B.lt_of_ne fun e => N (e.symm ▸ M)
   rcases le_or_gt (y i) c with H | H
@@ -1142,17 +1150,17 @@ theorem SealedInterior.above_from : a < x i := by
     exact D.end_inactive hreg U (E' ▸ W.active)
   obtain ⟨r, K⟩ := exists_covBy_of_noMaxOrder c
   have R := (le_of_not_gt (K.2 H)).trans_lt (e.shape.right _ _ s le_rfl)
-  exact D.no_stop_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
-    (D.stop_below_above hreg U PB Ra dc₀ Act₀ C0step C0a M Early Rows K R g B)
+  exact D.no_stop_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
+    (D.stop_below_above hreg U PB Ra Act M Early Rows K R g B)
 
 theorem SealedInterior.inside_from (F : Finset Ω) (L : ∀ z ∈ F, z < y n) :
     ∃ f, Response n x y E E F f ∧ PosCopy (x n) d F f ∧
       a < f d ∧ f d < x i ∧ Reach (f d) (x i) ∧ f (y i) = x i ∧
       Reach (f d) (f c) ∧ f c < w ∧ ¬AnyMotion (o) d (f d) := by
   classical
-  have B := D.above_from hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
-  have T := D.output_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
-  have W := D.input_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
+  have B := D.above_from hreg U J PB Ra Act M Early Rows e V s g X m C' Md
+  have T := D.output_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
+  have W := D.input_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
   have ac := reach_le D.reach
   let G := {d, a, w, k, c, y i} ∪ F
   have I : F ⊆ G := Finset.subset_union_right
@@ -1160,7 +1168,7 @@ theorem SealedInterior.inside_from (F : Finset Ω) (L : ∀ z ∈ F, z < y n) :
   have aG : a ∈ G := by simp [G]
   have wG : w ∈ G := by simp [G]
   have cG : c ∈ G := by simp [G]
-  obtain ⟨f, P, Q, df, fx, R, Y, _, A⟩ := D.rising_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md G (by
+  obtain ⟨f, P, Q, df, fx, R, Y, _, A⟩ := D.rising_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md G (by
     intro z b
     simp only [G, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at b
     rcases b with (rfl | rfl | rfl | rfl | rfl | rfl) | b
@@ -1187,9 +1195,9 @@ theorem SealedInterior.inner_failure_from :
     ∃ p b l, InnerFailure (o) d a p b (x i) l w := by
   classical
   haveI : NoMaxOrder Ω := hreg.noMaxOrder
-  have B := D.above_from hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
-  have W := D.output_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
-  have N := D.inactive_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
+  have B := D.above_from hreg U J PB Ra Act M Early Rows e V s g X m C' Md
+  have W := D.output_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
+  have N := D.inactive_above hreg U J PB Ra Act M Early Rows e V s g X m C' Md
   have od := (botElem_le hreg _).trans_lt U.limit.1
   have R := (U.limit.reach hreg U.lt.le).2
   obtain ⟨p, H⟩ := moving_maximum hreg od (R.lower g (X.trans D.bound))
@@ -1219,7 +1227,7 @@ theorem SealedInterior.inner_failure_from :
     have dG : d ∈ G := by simp [G]
     have bG : b ∈ G := by simp [G]
     have rG : r ∈ G := by simp [G]
-    obtain ⟨f, _, P, af, fx, Z, _, _, _, Q⟩ := D.inside_from hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md G (by
+    obtain ⟨f, _, P, af, fx, Z, _, _, _, Q⟩ := D.inside_from hreg U J PB Ra Act M Early Rows e V s g X m C' Md G (by
       intro z h
       simp only [G, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at h
       rcases h with (rfl | rfl | rfl | rfl) | h
@@ -1287,19 +1295,19 @@ theorem InnerFailure.move_from (H : InnerFailure (o) d a p b v l w) :
   · exact marked_finite e W r (E'.symm ▸ FiniteLayer.base _)
   exact K _ (le_of_not_gt fun z => h.not_ge (X.trans (e.shape.left _ _ z r).le)) h
 
-include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Early Rows in
+include hreg U J PB Ra Act M D Early Rows in
 theorem SealedInterior.marked_fixed_above
     (e : E n x y) (V : y n < δ) (C' : c < y n)
     (Md : Marked (Response n x y E E) (y n) d d)
     (s : i < n) (g : d ≤ x i) (X : x i ≤ c) : x i = y i := by
   refine (e.shape.le _ s.le).eq_or_lt.resolve_right fun m => ?_
-  obtain ⟨p, b, l, F⟩ := D.inner_failure_from hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows e V s g X m C' Md
+  obtain ⟨p, b, l, F⟩ := D.inner_failure_from hreg U J PB Ra Act M Early Rows e V s g X m C' Md
   obtain ⟨n', i', x', y', H, L⟩ := F.move_from hreg U PB Ra D Rows
   exact (D.immediate_from hreg U Ra Rows).no_move hreg U PB J D.bound (.inr F.active) F.parent
     (Ra.le.trans (F.above.trans F.parent.lt.le)) H
     (L.trans_lt (F.below.trans (D.first.lt.trans D.second.lt)))
 
-include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Rows in
+include hreg U J PB Ra Act M D Rows in
 theorem SealedInterior.stop_all_above
     (G : d ≤ v) (X : v ≤ c) (C' : c < j) (V : j < l) :
     ChainStop d d v l := by
@@ -1314,7 +1322,7 @@ theorem SealedInterior.stop_all_above
   have A := D.test.next_parent D.low D.reach K
     ((U.limit.reach hreg U.lt.le).2.lower (G.le.trans (X.trans K.le)) JT)
   apply stop_from_first_inactive hreg U A (.inl rfl) G (X.trans_lt K.lt) JT rl.le (.inl rl)
-  · exact fun _ _ h m => D.stop_above hreg U dc₀ Act₀ C0step C0a M Rows K.lt JT rl m (h.trans X)
+  · exact fun _ _ h m => D.stop_above hreg U Act K.lt JT rl m (h.trans X)
   intro b db S' R N u _ L H
   have rb : r₀ ≤ b := PB.source_above rv db R
   have bc := ((reach_le R).trans X).lt_of_ne (fun e => S' ⟨_, e.symm ▸ D.second⟩)
@@ -1327,18 +1335,25 @@ theorem SealedInterior.stop_all_above
     exact N ((ChainActive.before hreg (.inr (D.pin.active hreg M D.pinLt)) RR db.le).resolve_left db.ne')
   exact ⟨s, Z.top, local_source_relative hreg U Z (sw.trans (D.first.lt.trans D.second.lt)) L.low N⟩
 
-include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Early Rows in
-/-- Any `SealedInterior` above `[d, r₀)` anchored by `ActiveLevel (o) d c₀`
+include hreg U J PB Ra Act M D Early Rows in
+/-- Any `SealedInterior` above `[d, r₀)` with an active test at its own roof
 seals into a full `ProtectedThroughAct (o) d c t δ` (`r₀ < a < c < t`). -/
-theorem SealedInterior.protectedThroughAct_above :
+theorem SealedInterior.protectedThroughAct_of_roof :
     ProtectedThroughAct (o) d c t δ :=
   ⟨⟨D.low.le.trans (reach_le D.reach),
     D.strict hreg U M,
-    D.level_above hreg U dc₀ Act₀ C0step C0a M Rows,
+    Act.to_prefixLevel (D.low.le.trans (reach_le D.reach)),
     fun {_ _} => D.test.isolates D.low D.reach,
-    fun {_ _ _} => D.stop_all_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Rows,
-    fun {_ _ _ _} => D.marked_fixed_above hreg U J PB Ra dc₀ Act₀ C0step C0a M Early Rows⟩,
-   D.activeLevel_above hreg U dc₀ Act₀ C0step C0a M Rows⟩
+    fun {_ _ _} => D.stop_all_above hreg U J PB Ra Act M Rows,
+    fun {_ _ _ _} => D.marked_fixed_above hreg U J PB Ra Act M Early Rows⟩,
+   Act⟩
+
+include hreg U J PB Ra dc₀ Act₀ C0step C0a M D Early Rows in
+/-- The successor case supplies the roof test from the previous anchor. -/
+theorem SealedInterior.protectedThroughAct_above :
+    ProtectedThroughAct (o) d c t δ :=
+  D.protectedThroughAct_of_roof hreg U J PB Ra
+    (D.activeLevel_above hreg U dc₀ Act₀ C0step C0a M Rows) M Early Rows
 
 end SealAbove
 

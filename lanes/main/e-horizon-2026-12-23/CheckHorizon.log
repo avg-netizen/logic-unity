@@ -1,0 +1,117 @@
+LogicUnity.CrossRepo.JointPinsClosure.gap_nested_interior.{u} {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω]
+  (hreg : LogicUnity.CrossRepo.JointPinsCoreLocation.OmegaRegular Ω)
+  (Gap :
+    ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) <
+      LogicUnity.CrossRepo.JointPinsCoreLocation.coreLimit hreg) :
+  ∃ q d t δ r l a w k c,
+    δ ≤ ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) ∧
+      LeastObstructionBound δ ∧
+        LogicUnity.CrossRepo.JointPinsClosureStuckLimit.QuietObstruction q d t δ ∧
+          PriorPaths (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+            ¬PathSuccess (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+              MaxCover (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r t δ ∧
+                LogicUnity.CrossRepo.DotJointPinsReachLimitGeometryWindow.SourceGeometry
+                    (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d d r t δ l ∧
+                  (∀ (z : Ω), l < z → ¬LogicUnity.CrossRepo.JointPinsRoom.Age d r z) ∧
+                    InteriorRoof (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r a w k c t δ ∧
+                      c < l ∧
+                        AnyMotion (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r ∧
+                          RowGuard d r t δ ∧ ¬BlockThrough d d a c
+LogicUnity.CrossRepo.JointPinsClosure.gap_nested_roof.{u} {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω]
+  (hreg : LogicUnity.CrossRepo.JointPinsCoreLocation.OmegaRegular Ω)
+  (Gap :
+    ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) <
+      LogicUnity.CrossRepo.JointPinsCoreLocation.coreLimit hreg) :
+  ∃ q d t δ r l a w k c,
+    δ ≤ ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) ∧
+      LeastObstructionBound δ ∧
+        LogicUnity.CrossRepo.JointPinsClosureStuckLimit.QuietObstruction q d t δ ∧
+          PriorPaths (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+            ¬PathSuccess (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+              MaxCover (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r t δ ∧
+                c ⋖ l ∧ NestedRoof (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r a w k c l t δ
+LogicUnity.CrossRepo.JointPinsClosure.NestedRoof.through.{u} {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω]
+  {a c d q r t w k l δ : Ω} (hreg : LogicUnity.CrossRepo.JointPinsCoreLocation.OmegaRegular Ω)
+  (B : NestedRoof (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r a w k c l t δ)
+  (U : LogicUnity.CrossRepo.JointPinsClosureStuckLimit.QuietObstruction q d t δ) (J : LeastObstructionBound δ) :
+  ProtectedThroughAct (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d l t δ
+LogicUnity.CrossRepo.JointPinsClosure.gap_beyond_max_cover.{u} {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω]
+  (hreg : LogicUnity.CrossRepo.JointPinsCoreLocation.OmegaRegular Ω)
+  (Gap :
+    ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) <
+      LogicUnity.CrossRepo.JointPinsCoreLocation.coreLimit hreg) :
+  ∃ q d t δ r l j,
+    δ ≤ ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) ∧
+      LeastObstructionBound δ ∧
+        LogicUnity.CrossRepo.JointPinsClosureStuckLimit.QuietObstruction q d t δ ∧
+          PriorPaths (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+            ¬PathSuccess (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+              MaxCover (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r t δ ∧
+                r < l ∧
+                  l ⋖ j ∧
+                    ProtectedThroughAct (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d l t δ ∧
+                      ProtectedBelow (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d j t δ ∧
+                        CofinalCover (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d j
+LogicUnity.CrossRepo.JointPinsClosure.gap_far_roof.{u} {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω]
+  (hreg : LogicUnity.CrossRepo.JointPinsCoreLocation.OmegaRegular Ω)
+  (Gap :
+    ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) <
+      LogicUnity.CrossRepo.JointPinsCoreLocation.coreLimit hreg) :
+  ∃ q d t δ r l a w k c,
+    δ ≤ ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) ∧
+      LeastObstructionBound δ ∧
+        LogicUnity.CrossRepo.JointPinsClosureStuckLimit.QuietObstruction q d t δ ∧
+          PriorPaths (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+            ¬PathSuccess (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+              MaxCofinalCover (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r t δ ∧
+                LogicUnity.CrossRepo.DotJointPinsReachLimitGeometryWindow.SourceGeometry
+                    (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d d r t δ l ∧
+                  (∀ (z : Ω), l < z → ¬LogicUnity.CrossRepo.JointPinsRoom.Age d r z) ∧
+                    InteriorRoof (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r a w k c t δ ∧
+                      c < l ∧ AnyMotion (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r ∧ ¬FiniteLayer c l
+LogicUnity.CrossRepo.JointPinsClosure.gap_beyond_first_layer.{u} {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω]
+  (hreg : LogicUnity.CrossRepo.JointPinsCoreLocation.OmegaRegular Ω)
+  (Gap :
+    ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) <
+      LogicUnity.CrossRepo.JointPinsCoreLocation.coreLimit hreg) :
+  ∃ q d t δ r l a w k c j,
+    δ ≤ ↑(LogicUnity.CrossRepo.JointPinsCoreLocation.iterCore hreg 1) ∧
+      LeastObstructionBound δ ∧
+        LogicUnity.CrossRepo.JointPinsClosureStuckLimit.QuietObstruction q d t δ ∧
+          PriorPaths (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+            ¬PathSuccess (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) q d t δ ∧
+              MaxCofinalCover (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r t δ ∧
+                FarRoof (LogicUnity.CrossRepo.JointPinsCoreLocation.botElem hreg) d r a w k c l t δ ∧
+                  LayerEnd c j ∧ j < l ∧ ReachParent r j ∧ FixedBelow d j δ ∧ RowGuard d j t δ ∧ ¬IncomingPin d j
+'LogicUnity.CrossRepo.JointPinsClosureLimitHorizon.blockThrough_of_protected_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosureLimitHorizon.long_pin_block_above_of_horizon_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.SealedInterior.protectedThroughAct_of_roof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.CofinalCover.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.MaxCover.no_seal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.IntervalCover.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.InteriorRoof.local_seal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.InteriorRoof.relative_roof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.NestedRoof.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.RoofBand.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.NestedRoof.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.NestedRoof.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.gap_beyond_max_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.gap_far_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.ProtectedBelow.test_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.FarRoof.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.FixedBelow.further' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.JointPinsClosure.gap_beyond_first_layer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
