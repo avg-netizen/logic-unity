@@ -1,0 +1,25 @@
+import LeafSame
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Asm.nil
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Asm.zero
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutAt_asm
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expo_assembled
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.none_assembled
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readName_low
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.path_assembled
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expo_iff
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.decAssembled
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafF_iff
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdL.toZ
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ordL_iff
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readF_iffZ
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpF_classZ
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.decOrdZ
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.decRankedZ
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpZL
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpZL_spec
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG_base
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafZ_in
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ordZ_in
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ordZ_iff
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdZ.joint
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdZ.name

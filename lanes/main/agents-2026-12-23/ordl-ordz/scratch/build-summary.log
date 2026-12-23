@@ -1,0 +1,4 @@
+lake build LogicUnity.CrossRepo.RoadCrossRootLeafSame, 2026-12-23 01:14 CST
+[6266/6266] Built LogicUnity.CrossRepo.RoadCrossRootLeafSame (4.8s)
+Build completed successfully (6266 jobs). EXIT 0
+axiom audit: 24/24 only propext, Classical.choice, Quot.sound (LeafAudit.lean)
