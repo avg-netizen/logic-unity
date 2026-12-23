@@ -6,6 +6,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoTapeEx
 import LogicUnity.CrossRepo.RoadCrossRootComposeRCompare
 import LogicUnity.CrossRepo.RoadCrossRootComposeRRun
 import LogicUnity.CrossRepo.RoadCrossRootLeafOut
+import LogicUnity.CrossRepo.RoadCrossRootUniqForm
 /-! Writes the tapes of the checked examples as text files into `../tests/`. Run once. -/
 open LogicUnity.TrackA.Raw LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open LogicUnity.CrossRepo.RoadCrossRoot LogicUnity.CrossRepo.BOPath LogicUnity.CrossRepo.BOPath.Above.Product
@@ -22,7 +23,7 @@ def all : List (String × Pat) := [("base",base),("T3",T3),("T4",T4),("N4",N4),
   ("mix",st++mixT.rows),("let",st++letT.rows),("nest",st++nestT.rows),("up",st++upT.rows),("big",st++bigT.rows),
   ("rowOne",st++rowOne.rows),("rowTwo",st++rowTwo.rows),("rowThree",st++rowThree.rows),("rowPos",st++rowPos.rows),
   ("rowLet",st++rowLet.rows),("low",st++lowT.rows),("bet",st++betT.rows),("out",st++outT.rows),("over",st++overT.rows),
-  ("epsT",epsT),("innT",innT)]
+  ("epsT",epsT),("innT",innT),("small",st++blkW smallE)]
 def main (a : List String) : IO Unit := do
   for (n,P) in all do
     IO.println s!"{n}: {P.length} rows"

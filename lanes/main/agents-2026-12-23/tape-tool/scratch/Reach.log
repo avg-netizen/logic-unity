@@ -1,0 +1,20 @@
+constants reached: 3515
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeT: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonF: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonS: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cov: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafF: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askF: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafK: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG: not reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fastD: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readD: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clQ: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tapeS: reached
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askB: reached
+Reach EXIT 0 in 4 s

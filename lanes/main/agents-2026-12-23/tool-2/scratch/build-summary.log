@@ -1,0 +1,3 @@
+RoadCrossRootMain, RoadCrossRootTool, RoadCrossRootToolMain: Build completed successfully (6382 jobs). EXIT 0, peak 280356 kB (build6.log)
+axioms: Main 40/40 (MainAxioms.log), Tool 38 theorems and `answer` (../tape-tool/scratch/ToolAudit.log): at most propext, Classical.choice, Quot.sound
+double names over 116 modules RoadCrossRoot{Uniq,Fast,Wqo,Leaf,Pure,Bases,Main,Tool}*: one written name, `slot4` (WqoForm, UniqPat), the same theorem twice; the import works (dups4.txt)

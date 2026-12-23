@@ -1,0 +1,45 @@
+== cut_mix_30
+valid: yes
+recursive class: no   [2771 ms]
+class OrdZ: no   [35534 ms]
+class OrdK: not decided within the limit of 60 s   [60039 ms]
+exit 3
+== cut_mix_45
+valid: yes
+recursive class: no   [18851 ms]
+class OrdZ: no   [18851 ms]
+class OrdK: no   [36441 ms]
+exit 2
+== ../../tape-tool/tests/big
+valid: yes
+recursive class: not decided within the limit of 60 s   [60031 ms]
+class OrdZ: not decided within the limit of 60 s   [60031 ms]
+class OrdK: not decided within the limit of 60 s   [60046 ms]
+exit 3
+== --times (0,1,2)(0,1,2,3)(2,3,4)
+tape: (0,1,2)(0,1,2,3)(2,3,4)   (3 rows)
+valid: yes
+recursive class: no   [1 ms]
+class OrdZ: yes   [3 ms]
+rank: 0
+== (0,1,2)(0,1,2,3) (0,1,2)(0,1,2,3)(0,1,2,3,4)
+first
+tape: (0,1,2)(0,1,2,3)   (2 rows)
+valid: yes
+recursive class: no
+rank: 0   (below e_0)
+second
+tape: (0,1,2)(0,1,2,3)(0,1,2,3,4)   (3 rows)
+valid: yes
+recursive class: no
+rank: 1   (below e_0)
+comparison: less: the rank of the first is smaller
+cannot read the tape: row 1 has 2 entries, so its step is not fixed by its length; write /1 or /0 after it
+== (0,1)
+
+real	0m3.738s
+user	0m2.308s
+sys	0m1.416s
+exit 1
+
+[exited with code 0]

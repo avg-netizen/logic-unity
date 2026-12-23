@@ -1,27 +1,33 @@
-# name | limit s | arguments (names of files in tests/, or a tape) | pattern that must occur; more patterns after ;; ; a pattern after ! must not occur | known from
-base | 20 | @base | ^recursive class: no;;^rank: 0 | base_clear, HasRankRaw.zero
-notvalid-row | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,5) | ^valid: no | patternSyntax: the last row must end in 3,4
-notvalid-step | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,4,5)/4 | ^valid: no | patternSyntax: the step can be 3 or 2 only
+# name | limit s | arguments (names of files in tests/, or a tape) | pattern that must occur; more patterns after ;; ; a pattern after ! must not occur. The last line of the output is 'exit code: N' | known from
+base | 20 | @base | ^recursive class: no( |$);;^rank: 0 | base_clear, HasRankRaw.zero
+notvalid-row | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,5) | ^valid: no( |$) | patternSyntax: the last row must end in 3,4
+notvalid-step | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,4,5)/4 | ^valid: no( |$) | patternSyntax: the step can be 3 or 2 only
 step-missing | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,4,5) | ^cannot read the tape: row 3 | the step is not fixed by the length
-three | 20 | @three | ^recursive class: no;;^rank: 3 | raw_theorem_O
-omega | 20 | @omega | ^recursive class: no;;^rank: w  | omega_out, raw_theorem_O
+three | 20 | @three | ^recursive class: no( |$);;^rank: 3 | raw_theorem_O
+omega | 20 | @omega | ^recursive class: no( |$);;^rank: w  | omega_out, raw_theorem_O
 omega-omega | 20 | @omega_omega | ^rank: w\^w  | raw_theorem_O
 eps0 | 20 | @eps0 | ^recursive class: yes;;^rank: e_0$ | firstEpsilon_block
-C | 20 | @C | ^recursive class: yes;;^rank: C$;;^canonical tape: .*\(13 rows\) | factor_block, seed_short
-C-cut | 20 | @C_cut | ^recursive class: no | seed_cut_out
-T3 | 20 | @T3 | ^larger class: yes;;^rank: 0$ | t3_chain, t3_in
-T4 | 20 | @T4 | ^larger class: yes;;^rank: 0$ | t4_chain, t4_in
-N4 | 20 | @N4 | ^valid: yes;;^larger class: no | n4_valid, n4_notL
+T3 | 20 | @T3 | ^class OrdZ: yes;;^rank: 0$ | t3_chain, t3_in
+T4 | 20 | @T4 | ^class OrdZ: yes;;^rank: 0$ | t4_chain, t4_in
 low | 20 | @low | ^recursive class: yes | split_leaf
 over | 20 | @over | ^recursive class: yes | over_desc
 lit-eps0 | 20 | @lit @eps0 | ^comparison: equal | lit_eq
 eps0-C | 20 | @eps0 @C | ^comparison: less | firstEpsilon_block, factor_block
-mix-let | 20 | --cover @mix @let | ^comparison: less;;^first covered by second: yes;;^second covered by first: no | mix_lt_let, cov_examples, cov_rank
+mix-let | 20 | --cover @mix @let | ^comparison: less;;^first covered by second: yes;;^second covered by first: no( |$) | mix_lt_let, cov_examples, cov_rank
 mix-rowOne | 20 | --cover @mix @rowOne | ^comparison: equal;;^first covered by second: yes | trees_not_cov and its comment
 three-pos | 20 | @rowThree @rowPos | ^comparison: greater | plain_part
 three-let | 20 | @rowThree @rowLet | ^comparison: greater | plain_letter
 out-bet | 30 | @out @bet | ^comparison: less | cut_lt
+C | 20 | --both @C | ^recursive class: yes;;^rank: C$;;^shortest tape: the tape itself;;^tape of canonF: .*\(13 rows\);;^exit code: 0 | factor_block, seed_short, canonS_shortest
+small | 20 | @small | ^rank: S_0\(C, C, w\)$;;^shortest tape: .*\(23 rows\) | start_not_least: 20 rows after the stem
+C-cut | 20 | @C_cut | ^recursive class: no( |$);;^class OrdK: yes;;^name of the rank: chain 0, cut 7 | seed_cut_out; it is the first 7 rows of the root of chain 0
+N4 | 20 | @N4 | ^valid: yes;;^class OrdZ: no( |$);;^exit code: 2 | n4_valid, n4_out
+C-sum | 20 | @C @sum | ^class OrdZ: yes;;^comparison: less | sum_is, sum_between
+sum-ptr | 60 | @sum @ptr | ^comparison: less | sum_between
+C-ptr | 60 | @C @ptr | ^comparison: less | sum_between
+abs-C | 20 | @abs @C | ^comparison: equal | c_is, abs_name
+epsT | 20 | @epsT | ^recursive class: no( |$);;^class OrdZ: no( |$);;^class OrdK: yes;;^name of the rank: chain;;^exit code: 0 | epsT_outside, epsT_in
+sum-epsT | 20 | @sum @epsT | ^name of the first rank: chain 0, cut 9, call 0, cut 9, call 0, cut 9, call 0, cut 13, call 0, cut 13, call 0, call 0, call 0, call 0, cut 13, call 0, cut 13, call 0  ;;^comparison: less | sum_is; epsT_outside with core_lt_zr
+innT | 20 | @innT | ^valid: yes;;^recursive class: no( |$);;^class OrdZ: no( |$);;^class OrdK: no( |$);;^exit code: 2 | innT_outside, innT_out
 let-nest | 60 | @let @nest | ^comparison: less | order (TreeEx)
-C-ptr | 60 | @C @ptr | ^larger class: yes;;^comparison: less | sum_between: C < sum < ptr
-C-sum | 5 | @C @sum | ^comparison: (less|not decided);;!^comparison: (equal|greater) | sum_between: C < C + e_0^2; a slow negative answer
-innT | 5 | @innT | ^valid: yes;;!^recursive class: yes | innT_outside; a slow negative answer
+limit | 2 | @nest | ^recursive class: not decided within the limit;;!^recursive class: (yes|no)( |$);;!^class Ord.: (yes|no)( |$);;^exit code: 3 | a time limit gives no answer; nestT is in the class (nestT_desc)

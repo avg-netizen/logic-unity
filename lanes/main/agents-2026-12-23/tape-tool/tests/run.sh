@@ -12,7 +12,7 @@ while IFS= read -r line; do
   if [ $# -gt 0 ] && [[ " $* " != *" $name "* ]]; then continue; fi
   args=(); for a in $spec; do [[ $a == @* ]] && a="@$T/${a#@}.txt"; args+=("$a"); done
   s=$(date +%s.%N)
-  out=$("$T/../tape.sh" --times --limit "$limit" "${args[@]}" 2>&1 </dev/null)
+  out=$("$T/../tape.sh" --times --limit "$limit" "${args[@]}" 2>&1 </dev/null; echo "exit code: $?")
   w=$(awk -v a="$s" -v b="$(date +%s.%N)" 'BEGIN{printf "%.1f",b-a}')
   ok=pass
   while [ -n "$pats" ]; do
