@@ -15,6 +15,7 @@ Hypotheses: none, unless F is written (Laver's F total, `Leveled`).
 |---|---|---|---|---|---|---|
 | stage 0, `zero` | `zero_occ` | `zero_uniform` | `zero_uniform` | `zero_uniform` | `zero_recover` | `Passes.front` |
 | order calculus, `order` | `order_occ` | `order_uniform` | `order_uniform` | `order_uniform` | `order_recover` | `Passes.front` |
+| decomposed patterns with sums, `decomp` (in `RoadCrossRootMainBenchExpDef`, not imported here) | `decomp_occ` | `decomp_uniform` | `decomp_uniform` | `decomp_uniform` | `decomp_recover` | `Passes.front` |
 | one mover, `oneMover` | along ω^r and from ω^ω on: `movers_occ_pow`, `movers_occ_high`; else open | fails: `oneMover_not_least` | fails: `oneMover_not_compare` | fails: `oneMover_not_agree` | fails along ω for the increasing maps: `oneMover_not_recover`; else open | along ω: `movers_front`; else open |
 | valid tapes, `charts Valid` | F: `charts_occ` | fails under F: `valid_not_least` | fails under F: `valid_not_compare` | fails under F: `valid_not_compare` | open | F: exact finite list, `charts_front`; computability open |
 | Mixed, base ε | open as `MixedOcc`; a right program exists | open: `MixedLeast`; the stem: `stem_least_copy` | of ranks: `mixed_compare`; of least charts: open | of ranks: `mixed_agree`; of least charts: open | open | as for valid tapes |

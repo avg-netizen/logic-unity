@@ -1,0 +1,11 @@
+✔ [6931/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasFinColl (2.9s)
+✔ [6932/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainBench (3.6s)
+⚠ [6933/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasFinPat (2.8s)
+warning: LogicUnity/CrossRepo/RoadCrossRootMainMeasFinPat.lean:167:9: Variable name `l` is not explicitly referenced.
+✔ [6934/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasFinProg (2.4s)
+✔ [6935/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasFinCopy (3.5s)
+✔ [6936/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainBenchFinDef (3.4s)
+✔ [6937/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasFinNeed (3.7s)
+✔ [6938/6938] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasFinEx (2.1s)
+Build completed successfully (6938 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 432224 kB
