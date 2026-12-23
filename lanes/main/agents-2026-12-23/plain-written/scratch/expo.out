@@ -1,0 +1,50 @@
+paragraphs not used whole: [24, 78, 88, 90, 97, 100, 109]
+LOST SENTENCES 23
+2 | section 6 says what is not known.
+16 | **The same in Lean.** The module `RoadCrossRootPlain` repeats this section up to here line by line as definitions of its own (`Valid`, `copy`, `complete`, `PlainRank`, `call`), without the operations used in the rest of the library.
+20 | this is the tape above it in the table.
+23 | These definitions, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`];
+26 | It is built over one constant C, a countable ordinal that is explained at the end of this section.
+35 | the assembled blocks of section 3 whose rank is an epsilon number, the *written blocks* of level 0, and the *computed blocks*.
+35 | The last two kinds are defined after the words;
+38 | an assembled block (section 3) with rank below ε₀ [`Plain.small_iff`], and for `ovr` the rank must not be 1.
+56 | "Attained" is a condition on the term [`Att`]:
+71 | It and the tape with 31 rows above cover each other, so `cov` is not antisymmetric.
+75 | - it contains the tapes with an *assembled* block, defined below;
+78 | for the recursive class `Plain.Joint` takes the blocks of section 2.
+78 | **In these terms the result is:** if P is in the class, the search described below gives one and the same term for all large k, and the value of this term is the only rank of P in the sense of section 1 [`Plain.joint_answer`].
+82 | **Canonical tapes.** Every normal term has a tape, computed from it, which is valid and has the value of the term as rank, whether or not this rank occurs in the class [`tapeZ_rank`].
+88 | A larger class, with names instead of terms
+89 | Let T_n be the 8 rows of C, followed by the rows J_(n+1) of section 2 at row 9;
+89 | The rank of T_n is the first value of the function F_(n+1) above C [`Plain.T_first`].
+91 | From further blocks the operations of the table in section 3 form further blocks, with the ranks given there;
+92 | all those formed by the operations for x·y, x^y and x^x, as for `OrdP`, from the blocks of `OrdK` and the blocks U whose tape "stem and U" is reached by calls from some T_n and whose rows have the forms allowed for the second kind of basic blocks in section 3.
+103 | All statements of this section are about a supported base T.
+105 | The first contains the tapes reached by calls from some T_n, the valid tapes whose rows after the   second are all of the form (0,1,2,j,j+1) or (0,1,2,p,j,j+1)/3 with p ≥ 3, and blocks assembled as in section 3.
+111 | for ζ we have one [`zeta_rank`].
+111 | It is open whether every epsilon number between C and H is the rank of a block in the sense of section 5.
+LOST CITATIONS []
+words: main 5064 appendix 5959
+REF The results below answer this for **some classes of tapes, not for all valid tapes**; section 7 says what is not known
+REF It answers exactly if U is a block of the class [`class_decided`], and the answer is a description whose rank is the rank of the tape [`class_rank`; for the rank of secti
+REF - it is closed under the sum and the ω-pointer of section 1, with the conditions "stable", "isolated" and "not empty" stated there;
+REF **In the terms of section 1:** if P is in the class, the search gives one and the same term for all large k, and the value of this term is the only rank of P in the sense
+REF In all three classes every tape has exactly one rank in the sense of section 1
+REF By section 4 the canonical names stand one to one for the ordinals below H, in the same order [`ordIso`], and the order is decided
+REF Most of these operations also exist for tapes of `OrdK`; the results are the tapes of canonical names [`tapeC_canon`], which is another choice of canonical tapes than in 
+REF The last tape of section 4 is in it [`innT_rest`], and the rank of this tape is known [`innT_outside`]
+REF To section 1
+REF ** The module `RoadCrossRootPlain` repeats section 1, up to the examples, line by line as definitions of its own (`Valid`, `copy`, `complete`, `PlainRank`, `call`), witho
+REF Copying once more gives `(0,1,2,4,5,6)/3`: this is the tape above it in the table of section 1
+REF To section 2: the recursive class
+REF written_rank`], and the rank of section 1 [`Plain
+REF ** By section 2 the ranks of the class are the ranks of the attained descriptions
+REF It and the tape with 31 rows in section 2 cover each other, so `cov` is not antisymmetric
+REF To section 3: the joint class
+REF In the second this tape is reached by calls from one of the tapes T_n of section 4 and has a rank below ε_(ω^ω), and every row of U
+REF Joint` repeat these definitions as worded, with the operations of section 1; for the recursive class `Plain
+REF To section 4: the larger classes
+REF In the terms of section 1: if P is in the class, a program gives one and the same term for all large k, and the value of this term is the only rank of P [`Plain
+REF In the terms of section 1: if P is in the class, it has exactly one rank, and for all large k the program gives a name of it [`Plain
+REF To section 6: names at other bases
+REF Every supported base T has its own chain T_0, T_1, … and its own names, defined as in section 4 with F_0 = F

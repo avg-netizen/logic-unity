@@ -1,0 +1,27 @@
+import LogicUnity.CrossRepo.RoadCrossRootPlainWritten
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.Adds.unique
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.itemsOf_len
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.itemsOf_cat
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.itemsOf_blocks
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.blocks_prefix
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.Rules.last
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.rules_closed
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.adds_iff
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.after_len
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.after_copies
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.Adds.cat
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.copies_first
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.adds_closed
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.adds_first
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.adds_example
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.word_irank
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.FitsR.nil
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.FitsR.snoc
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.FitsR.letter
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.FitsR.point
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.move_rank
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.least_offset
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.wrank_of
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.wrank_block
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.written_rank
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Plain.wrank_iff
