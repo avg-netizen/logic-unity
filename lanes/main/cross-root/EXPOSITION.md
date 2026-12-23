@@ -256,7 +256,7 @@ Three programs look for names over such bases. Each takes a tape and a number th
 
 - **The main question.** It is open whether there is a program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a name of the rank.
 - **Tapes without a rank.** Whether there are valid tapes without a rank is not settled here, and no program here says of a tape that it has none.
-- **Tapes outside the classes.** For `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3` the program answers "no" for the recursive class, `OrdZ`, `OrdK` and `OrdP`, and gives neither a rank nor a comparison.
+- **Tapes outside the classes.** For `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3` the program answers "no" for every class it asks about, up to `OrdA`, which contains all the others [`four_out`], and gives neither a rank nor a comparison.
 - **The largest classes.** There is no proof that the comparison for `OrdC` answers for every pair of tapes, and no program that names every tape of `OrdC`. The same holds for `OrdA`.
 - **The class `RestK`** of certain tapes that end with a row as in rule 4. No program is known that decides it. The last tape of section 4 is in it [`innT_rest`], and the rank of this tape is known [`innT_outside`].
 - **Epsilon numbers.** Those from ε_(ε₀) on and below C are not ranks of the recursive class [`class_ranks`]. They are ranks of valid tapes [`named_iff`], but the theorem does not produce the tapes; for the first fixed point of a ↦ ε_a we have one [`zeta_rank`]. It is open whether every epsilon number between C and H is the rank of a block in the sense of appendix E.
@@ -549,7 +549,12 @@ from no T_n of any supported base [`short_outside`].
 
 **More operations.** Merging the parts of two names in non-increasing order gives the natural sum [`ord_nsum`]. From the left a name can be multiplied by ω and by a number n [`ord_wmul`, `ord_lmulN`] and divided by them, with remainder [`divW_unique`, `divN_unique`; n > 0]. Most of the operations on names also exist for tapes of `OrdK`; the results are the tapes of canonical names [`tapeC_canon`], not those of section 3.
 
-**Names and notations.** In this part x is an ordinal below ε₀. mathlib writes these ordinals in Cantor normal form, as the type `NONote`. A program takes such a notation to the canonical name of the same ordinal [`ord_ofN`]. This is an isomorphism of orders [`noteIso`]; for the way back no program is given.
+**Names and notations.** In this part x is an ordinal below ε₀. mathlib writes these ordinals in Cantor normal form, as the type `NONote`. A program takes such a notation to the canonical name of the same ordinal [`ord_ofN`]. This is an isomorphism of orders [`noteIso`]. A program goes back: from a name it returns the notation of its ordinal, or the answer that the ordinal is at least ε₀ [`noteN_iff`, `noteN_none`, `noteIso_symm`]. For a tape of `OrdK` it returns the notation of the rank in the same way [`noteK_iff`, `noteK_none`].
+
+**Rows and coefficients.** Write x in Cantor normal form, with a natural number as coefficient of each term and the exponents written in the same way. Let c be the largest coefficient, those inside the exponents included [`mc`]. Let h be the height: 0 for x = 0, otherwise one more than the height of the leading exponent [`hgt`].
+A tape of rank x that is reached from the chain has at least c + 2, at least h + 2 and at least c + h + 1 rows [`coef_rows`]. For every number k > 0 a tape reached from the chain has rank k and k + 2 rows, and for ω, ω^ω, ω^(ω^ω), … there are such tapes with h + 2 = c + h + 1 rows [`coef_sharp`, `hgt_sharp`, `leastN_met`].
+More precisely, for every rank below ε_(ω^ω) a program finds from the normal term the least number of rows of a tape of this rank reached from the chain, and such a tape with this number of rows [`rows_least`, `rows_met`].
+The restriction to the chain is needed: for every k there is a tape of `OrdK` with k + 3 rows and the rank 2^k [`rows_out`]; for k ≥ 2 it is not reached from the chain [`out_cone`].
 
 **The sequences.** Let x⟨i⟩ be member i of mathlib's sequence for the limit x, counted from 0. In mathlib ω^(b+1)⟨i⟩ = ω^b·(i+1), ω^b⟨i⟩ = ω^(b⟨i⟩) for a limit b, and in a sum only the last term changes. Then x[n] = x⟨2^(n+1) − 1 + s⟩ [`fs_note`].
 The number s is found as follows [`shift`, `lateN`]. Let ω^a be the last term of x. Go from a to the exponent of its last term, from there again to the exponent of the last term, and so on. If one of the ordinals after a is T·ω with T one of 1, ω, ω^ω, …, then s = 1, otherwise s = 0. Some values, for the tapes reached from the chain:
@@ -574,6 +579,6 @@ So (ω^a)[n] is not always ω^(a[n]) [`fs_www`]. The restriction to the chain ma
 | x ≥ ω | h_x(k) ≤ r | r + 4 ≤ g_x(m²+3m+4) | [`run_chain_name`] |
 | ω ≤ x < ε₀ | g′_e(k+1) ≤ r + 1 | r + 4 < g′_x(2^(m²+3m+5)) | [`run_mathlib`] |
 | x = ω^a, ω ≤ a < ε₀ | g_a(k) ≤ r | 2^(r+4) ≤ g_a(2^(m²+3m+4)) | [`run_power`] |
-| x < ε₀, e ≥ ω | g_e(k) ≤ r | 2^(r+4) ≤ g_(e+1)(2^(m²+3m+4)) if m ≥ K | [`run_log`] |
+| 0 < x < ε₀ | g_e(k) ≤ r | 2^(r+4) ≤ g_(3+e+1)(2^(m²+3m+4)) | [`run_log_all`] |
 
-In the last line K depends on x only; that there is one is proved, but none is computed. For tapes reached from other roots, that is, valid stable tapes with a rank for which rule 2 is never used, only the existence of an upper bound is proved [`run_upper_ex`].
+In the last line the index 3+e+1 is e+1 if e ≥ ω [`run_log_inf`]; whether it can be lowered for finite e is open. The line has no unknown constant, because the coefficients of x are bounded by the rows as above. For tapes reached from other roots, that is, valid stable tapes with a rank for which rule 2 is never used, only the existence of an upper bound is proved [`run_upper_ex`].

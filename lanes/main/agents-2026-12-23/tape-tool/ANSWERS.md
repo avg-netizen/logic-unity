@@ -28,21 +28,22 @@ The function `Tool.More.answer : Request → Reply` (`RoadCrossRootToolMore`) gi
 | `canonical tape: …` after `class OrdW: yes` | valid, in `OrdW`, the same rank; it is `canonW` | `canonW_made`, `WT.made` | `tapeT_rank`, `tapeT_in` |
 | `class OrdA: yes` / `no` | `OrdA P`, and `P` has a rank below the height / `¬ OrdA P` | `inA_yes`, `inA_no` | `clsA_iff`, `OrdA.low` |
 | `comparison: …` for two tapes with a term, one of them in `OrdW` only | as above | `orderW_spec` | `Te.cmp_spec` |
-| `comparison: …` with `--further` | as above; from two names, or from `cmpJ` with the table `tabS` | `names_spec`; `cmpJ_spec` | |
+| `comparison: …` with `--further` | as above; from names of the two tapes or of their canonical tapes, which have the same ranks, or from `cmpJ` with the table `tabS` | `names_spec`, with `canon_spec` and `canonW_made`; `cmpJ_spec` | |
 | `in OrdW: yes`, with a tape | the tape is valid, in `OrdW`, and has the rank `x + y`, `x * y`, `x ^ y`, or the value of the term `read as` | `opW_made`; `WT.made` with `Ty.nt_val` | `allq_add`, `allq_mulT`, `allq_opowT` |
 | `in OrdW: no`, `tape of the term: none` | no tape of `OrdW` has this rank | `WT.made` | `att_iff` |
 | `rule: 1` … `5`, `call n: …` | the clause `Raw.case P`, and `rawStep P n = some Q` | `answer_means`, case `call` | by definition |
-| the texts after `rule:` about the rank | the call has the same rank (rules 2, 5), one less (3), at most that of the tape (4) | `call_rank` | the supremum under rule 4 is the definition of the rank |
+| the texts after `rule:` about the rank | **if the tape has a rank**: every call has one; it is the same (rules 2, 5), one less (3), at most that of the tape (4); under rule 4 the rank is the supremum of the ranks of the calls, under rule 1 it is 0 | `call_rank`, `calls_of_rank` | the definition of the rank |
+| `note: it was not shown that the tape has a rank; …` | no statement. Printed for `--calls` and `--sequence` when no class gives a rank: it is open whether every valid tape has one, and the lines about the rank assume it | | |
 | `in the cone of a chain root: yes` / `no` | `∃ n, Reaches (family epsStep n) P`, or not | `inChain_iff` | `endpointE_iff` |
 | `member n: …` | `seqT P n` for every proof that `P` has a rank; at a limit, for a `Root P`, its rank is `coneSeq P x n`; for a tape of a chain cone with the rank `u ≠ 0` it is `fs u n` | `memberF_spec` | `seqT_limit`, `seqT_fs` |
-| `sequence: none; …` | the rank is a successor (the tape printed has the predecessor), or 0 | `memberF_spec` | `stopT_spec` |
-| `run from the counter k: j steps` | the run stops after exactly `j` steps, on every tape; for a ranked tape `j = stepsK 1 1 P k`, and the counter ends at `k + j` | `runL_some`, `runL_steps` | `run_full` |
+| `sequence: none; …` | if the tape has a rank: it is a successor (the tape printed has the predecessor), or 0 | `memberF_spec` | `stopT_spec` |
+| `run from the counter k: j steps` | the run stops after exactly `j` steps and the counter ends at `k + j`, on every tape; for a ranked tape `j = stepsK 1 1 P k` | `runL_some`, `Stops.counter`, `runL_steps` | `run_full` |
 | `run …: more than L steps` | the run has not stopped after `L` steps | `runL_none`, `runL_more` | `run_len` |
 | `not decided within …` | nothing about the tape | | |
 
 `S_n(p, q, c)` is `sectionAfter (stage F n) p q c` with `F a = ε_a`: the value of `.move n p q c` in the terms of `OrdZ` and `OrdP`, and of `.mv n p q c` in those of `OrdW`.
 
-**Not proved in Lean:** reading the input text, writing tapes, ordinals and names as text, the clock, the memory limit and the exit codes (`RoadCrossRootToolMain`, `tape.sh`, and `epsIx`, `moveIx` with the functions they use in `RoadCrossRootToolTerm`).
+**Not proved in Lean:** which reply is printed with which words, reading the input text, writing tapes, ordinals and names as text, the clock, the memory limit and the exit codes (`RoadCrossRootToolMain`, `tape.sh`, and `epsIx`, `moveIx` with the functions they use in `RoadCrossRootToolTerm`).
 So the lines `tape:` and `read as:` show the input as it was read. For `--write-wide` the step from the text read to the normal term is proved (`Ty.nt_val`); for `--write` it is proved except for `e_x`, `C` and `S_n(…)`.
 
 **When the searches end.** On valid tapes with a rank the searches for the classes end (`wide_halts`, `inK_halts`, `inP_halts`, `inW_halts`, `inA_halts`), the search for a name ends on `OrdK` (`name_halts`), and that for a member on every ranked tape (`memberF_halts`). No bound on the time is computed.

@@ -1,0 +1,17 @@
+--limit 3 --sequence 2 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/N4.txt
+--limit 3 --steps 50 --run 1 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/N4.txt
+--limit 1 --calls 2 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/big.txt
+--limit 1 --sequence 1 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/big.txt
+--limit 1 --run 9 --steps 100000000 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/omega_two.txt
+--limit 1 --write 5000^5000
+--limit 0 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/one.txt
+--steps 3 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/one.txt
+--further --cover @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/one.txt
+--cover @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/epsT.txt @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/mixP.txt
+(0,1,2)(0,1,2,3) (0,1,2,3,4)
+--sequence 0 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/omega.txt
+--calls 0 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/omega.txt
+--write 1 2
+--write-wide e_0 + 1 2
+--run 2 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/T3.txt
+--limit 1 @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/wideP.txt @/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tape-tool/tests/big.txt

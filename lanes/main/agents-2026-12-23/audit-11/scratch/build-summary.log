@@ -1,0 +1,7 @@
+build.sh LogicUnity.CrossRepo.RoadCrossRootToolMain
+Build completed successfully (6440 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 357988 kB
+Audit11: 88 declarations, at most propext, Classical.choice, Quot.sound
+101 cases, 0 failed, 553 s
+39 ranks, 0 different
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wit_run' depends on axioms: [propext, Classical.choice, Quot.sound]

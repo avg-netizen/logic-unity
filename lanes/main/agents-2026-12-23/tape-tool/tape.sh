@@ -42,7 +42,8 @@ while :; do                       # one round for each process
       break
     fi
     case $s in
-      "$M"ask\ *) s=${s#* }; q=${s% *}; ms=${s#* }; end=$(( $(now) + ms )); coded=;;
+      "$M"ask\ *) s=${s#* }; q=${s% *}; ms=${s#* }; [ "$q" -lt "${dead##*,}" ] && ms=0   # answered before; asked again without the clock
+        end=$(( $(now) + ms )); coded=;;
       "$M"ok) q=;;
       "$M"line\ *) s=${s#* }; [ "$s" != "$line" ] && { line=$s; dead=0; shown=0; }; seen=0; coded=;;
       "$M"err\ *) printf '%s\n' "${s#* }" >&2;;

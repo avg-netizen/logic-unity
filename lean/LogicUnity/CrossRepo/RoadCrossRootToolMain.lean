@@ -47,7 +47,14 @@ partial def readTape (cs : List Char) (acc : Pat) : Except String Pat := do
       | none => throw s!"row {acc.length+1} has {row.length} entries, so its step is not fixed by its length; write /{row.length/2} or /{row.length/2-1} after it"
   | _ => throw s!"expected an opening bracket at '{String.ofList (cs.take 12)}'"
 
+/-- White space between two digits: `1 2` is not read as `12`. -/
+def glued (cs : List Char) : Bool := go false false cs
+where go (digit gap : Bool) : List Char → Bool
+  | [] => false
+  | c :: r => if c.isWhitespace then go digit true r else (digit && gap && c.isDigit) || go c.isDigit false r
+
 def parse (s : String) : Except String Pat := do
+  if glued s.toList then throw "white space between two digits"
   let P ← readTape (s.toList.filter fun c => !c.isWhitespace) []
   if P.isEmpty then throw "no rows" else return P
 
@@ -206,6 +213,7 @@ end
 
 /-- The text as it is, for `--write-wide`. -/
 def readText (s : String) : Except String Ty := do
+  if glued s.toList then throw "white space between two digits"
   let (a,r) ← readSum (s.toList.filter fun c => !c.isWhitespace)
   if r.isEmpty then return a else throw s!"cannot read on at '{String.ofList (r.take 12)}'"
 
@@ -567,25 +575,32 @@ def two (n : Cnt) (P Q : Pat) (o : Opts) : IO UInt32 := do
     say o "comparison" "not decided: at least one of the two ranks was not read"
     return missing a b
 
-/-- The rank of a tape as text, without the lines for the classes. `OrdP` is left out, since `OrdW` contains it. -/
-def rankOf (n : Cnt) (P : Pat) (o : Opts) : IO String := do
+/-- The rank of a tape as text, without the lines for the classes, and whether the answers show that there is one. `OrdP` is left out, since `OrdW` contains it. -/
+def rankRead (n : Cnt) (P : Pat) (o : Opts) : IO (String × Bool) := do
   let o := {o with quiet := true, op := none}
   match ← one n P o with
-  | .bad => return "none; the tape is not valid"
-  | .term s | .prod s => return teS s.t
-  | .wide s => return wtS s
-  | .desc D _ => return descS D
-  | .inK => return match ← theName n "" P o with | some i => s!"it has the name {nameS i}" | none => late o
-  | .inA => return "not read; the tape is in OrdA only"
-  | .no => return "not read; the tape is outside all classes"
-  | .late => return late o
+  | .bad => return ("none; the tape is not valid",false)
+  | .term s | .prod s => return (teS s.t,true)
+  | .wide s => return (wtS s,true)
+  | .desc D _ => return (descS D,true)
+  | .inK => return (match ← theName n "" P o with | some i => s!"it has the name {nameS i}" | none => late o,true)
+  | .inA => return ("not read; the tape is in OrdA only",true)
+  | .no => return ("not read; the tape is outside all classes",false)
+  | .late => return (late o,false)
 
-/-- `none`: valid. Otherwise the exit code. -/
-def start (n : Cnt) (P : Pat) (o : Opts) : IO (Option UInt32) := do
+def rankOf (n : Cnt) (P : Pat) (o : Opts) : IO String := return (← rankRead n P o).1
+
+/-- `none`: valid. Otherwise the exit code. `ranks`: lines about the rank follow. The theorems behind them assume that the tape has a rank; if no class shows this, a line says so. -/
+def start (n : Cnt) (P : Pat) (o : Opts) (ranks : Bool := true) : IO (Option UInt32) := do
   say o "tape" (rowsS P)
   let (r,ms) ← ask n o (.valid P)
   match r with
-  | some (.valid true) => say o "valid" "yes"; say o "rank" (← rankOf n P o); return none
+  | some (.valid true) =>
+    say o "valid" "yes"
+    let (s,b) ← rankRead n P o
+    say o "rank" s
+    if ranks && !b then say o "note" "it was not shown that the tape has a rank; what is said below about its rank holds if it has one"
+    return none
   | some (.valid false) => say o "valid" "no"; return some 1
   | _ => say o "valid" (late o) ms; return some 3
 
@@ -640,7 +655,7 @@ def sequence (n : Cnt) (P : Pat) (m : Nat) (o : Opts) : IO UInt32 := do
 
 /-- `--run`. -/
 def runs (n : Cnt) (P : Pat) (k : Nat) (o : Opts) : IO UInt32 := do
-  if let some c ← start n P o then return c
+  if let some c ← start n P o false then return c
   let (r,ms) ← askM n o (.run o.steps k P)
   let l := s!"run from the counter {k}"
   match r with

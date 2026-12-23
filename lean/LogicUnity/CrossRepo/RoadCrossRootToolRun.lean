@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.RoadCrossRootFastLeafs
 
 * `inChain`: is the tape in the cone of a chain root? `inChain_iff`.
 * `memberF k i P`: entry `i` of the sequence `seqT` of a tape, without a proof as an argument; `k` bounds the calls of rules 2 and 5. **`memberF_spec`**, `memberF_halts`; `member_sup`.
-* `call_rank`: how the rank of a call and the rank of the tape are related.
+* `call_rank`, `calls_of_rank`: how the ranks of the calls and the rank of the tape are related. Both have the hypothesis that the tape has a rank; it is open whether every valid tape has one.
 * `runL L P k`: the length of the run from the counter `k`, every step counted, up to `L` steps. **`runL_some`, `runL_none`**: both answers are exact, on every tape. `runL_steps`: on a ranked tape
   it is `stepsK 1 1`. A run of `j` steps starts from at most `j+2` rows (`run_len`), so a call with more rows than that is not written out.
 -/
@@ -60,6 +60,19 @@ theorem call_rank (r : HasRankRaw P x) (e : rawStep P i = some Q) (s : HasRankRa
     simp only [rawStep,c] at e
     obtain rfl := Option.some.inj ((w i).symm.trans e)
     exact ⟨by simp [c],by simp [c],fun _ => hasRankRaw_unique s (h i) ▸ Ordinal.le_iSup f i⟩
+
+/-- **What the rule says about the rank `x` of a tape**: 0 without a call; every call has a rank; under rule 4 the calls exist for all numbers, and `x` is the supremum of their ranks. -/
+def CallsOf (P : Pat) (x : O) : Prop := (Raw.case P = .zero → x = 0) ∧ (∀ i Q, rawStep P i = some Q → Ranked Q) ∧
+  (Raw.case P = .limit → ∃ (q : ℕ → Pat) (f : ℕ → O), (∀ i, rawStep P i = some (q i) ∧ HasRankRaw (q i) (f i)) ∧ x = ⨆ i, f i)
+
+theorem calls_of_rank (r : HasRankRaw P x) : CallsOf P x := by
+  refine ⟨fun c => hasRankRaw_unique r (.zero c),fun i Q e => ranked_call ⟨x,r⟩ e,fun c => ?_⟩
+  cases r with
+  | lim f q c' w h => exact ⟨q,f,fun i => ⟨by simp only [rawStep,c']; exact w i,h i⟩,rfl⟩
+  | zero d => rw [d] at c; cases c
+  | del d _ => rw [d] at c; cases c
+  | succ d _ => rw [d] at c; cases c
+  | trans d _ _ => rw [d] at c; cases c
 
 /-! ## The sequence -/
 
@@ -405,6 +418,19 @@ theorem runL_some (h : runL L P k = some j) : j ≤ L ∧ Stops P k j := by
 
 /-- **No number: the run has not stopped after `L` steps.** -/
 theorem runL_none (h : runL L P k = none) : ∀ i ≤ L, Raw.case ((rstep 1 1)^[i] (P,k)).1 ≠ .zero := runB_none h
+
+/-- **The counter at the end**, on every tape on which the run stops. -/
+theorem Stops.counter (h : Stops P k j) : ((rstep 1 1)^[j] (P,k)).2 = k+j := by
+  have go : ∀ i, i ≤ j → ((rstep 1 1)^[i] (P,k)).2 = k+i := by
+    intro i
+    induction i with
+    | zero => exact fun _ => rfl
+    | succ i ih =>
+      intro l
+      rw [Function.iterate_succ_apply']
+      have e := step_two (P:=((rstep 1 1)^[i] (P,k)).1) (h.2 i (by omega)) ((rstep 1 1)^[i] (P,k)).2
+      rw [show rstep 1 1 ((rstep 1 1)^[i] (P,k)) = rstep 1 1 (((rstep 1 1)^[i] (P,k)).1,((rstep 1 1)^[i] (P,k)).2) from rfl,e,ih (by omega)]; omega
+  exact go j le_rfl
 
 theorem Stops.steps (h : Stops P k j) (r : Ranked P) : stepsK 1 1 P r k = j := (Nat.find_eq_iff _).mpr ⟨h.1,fun i l => h.2 i l⟩
 

@@ -1,0 +1,47 @@
+abs: same   (C)
+base: same   (0)
+bet: same   (S_1(C, C, w^(w^w)))
+big: same   (S_1(C, C, w*3))
+C_cut: no rank printed
+C: same   (C)
+eps0: same   (e_0)
+epsT: no rank printed
+four: same   (4)
+innT: no rank printed
+let: same   (e_(w^(S_1(C, C, w) + 1)))
+lit: same   (e_0)
+low: same   (e_w)
+lowW: same   (w^(w^w + 1))
+mixP: same   (C)
+mix: same   (S_1(C, C, w))
+N4: no rank printed
+nest: same   (S_1(C, S_1(C, C, w), w))
+newA: no rank printed
+newB: same   (e_(w^(C*2 + 1)))
+newT: no rank printed
+omega_omega: same   (w^w)
+omega_sq: same   (w^2)
+omega_two: same   (w*2)
+omega: same   (w)
+one: same   (1)
+out: same   (S_1(C, C, w^w))
+over: same   (S_1(C, C, w^(w^w)))
+preW: same   (w^w)
+ptr: same   (w^(C + 1))
+rowLet: same   (e_(S_1(C, C, w*2) + w^(S_1(C, C, w) + 1)))
+rowOne: same   (S_1(C, C, w))
+rowPos: same   (S_0(S_1(C, C, w), C, S_1(C, C, w*2) + w))
+rowThree: same   (S_1(C, C, w*3))
+rowTwo: same   (S_1(C, C, w*2))
+selfT: no rank printed
+shiftT: same   (w)
+small: same   (S_0(C, C, w))
+stubP: same   (e_(C + w^w))
+sum: same   (C + w^(e_0*2))
+T3: same   (0)
+T4: same   (0)
+three: same   (3)
+two: same   (2)
+up: same   (S_1(C, C, w*2))
+wideP: same   (e_(w^(C*2)))
+39 ranks, 0 different

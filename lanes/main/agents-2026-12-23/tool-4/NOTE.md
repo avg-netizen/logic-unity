@@ -10,8 +10,8 @@ Usage: `../tape-tool/README.md`. Statement and theorem for each answer: `../tape
   while two other runs were going. It was taken out again. So the tool gives nothing about the rank of a tape that is only in `OrdA`.
 - **Term against name.** `--further` names the canonical tape of the term if it is in `OrdK`, and then compares names (this ends). If it is not, `cmpJ` is asked, with the table `tabS`. Its case for a term and a name goes through all tapes
   by their number; it has given no answer in the tests (`wideP` against `epsT`, 60 s).
-- **Calls, sequences, runs** (`ToolRun`): `call_rank`; `memberF_spec` (`seqT`, `coneSeq` at limits for a `Root P`, `fs` in the chain cones), `memberF_halts`, `member_sup`; `inChain_iff`; `runL_some`, `runL_none` for every tape,
-  `runL_steps`, `runL_more` for ranked ones, `runL_hardy` in the chain cones; `run_len`: a run of `j` steps starts from at most `j+2` rows. All steps count (`stepsK 1 1`).
+- **Calls, sequences, runs** (`ToolRun`): `call_rank` and, since audit-11, `calls_of_rank` (all calls of a ranked tape have ranks, and under rule 4 the rank is their supremum); `memberF_spec` (`seqT`, `coneSeq` at limits for a `Root P`, `fs` in the chain cones), `memberF_halts`, `member_sup`; `inChain_iff`; `runL_some`, `runL_none` for every tape,
+  `Stops.counter` (since audit-11: the counter ends at `k+j`, on every tape), `runL_steps`, `runL_more` for ranked ones, `runL_hardy` in the chain cones; `run_len`: a run of `j` steps starts from at most `j+2` rows. All steps count (`stepsK 1 1`).
 - **Slow**: ranks of the calls of `wideP`. Call 0 has 19 rows; `OrdZ: no` 13 s, `OrdK` not decided in 60 s. For ranks inside other questions `OrdP` is not asked, since `OrdW` contains it.
 - **Not proved**: text in and out, clock, memory limit, exit codes. `tests/roundtrip.sh` types each printed rank again.
 - **Tests**: the 59 old cases are unchanged and pass; 37 are new (`tape-tool/tests/cases.txt`), each with the source of its answer. `scratch/all.sh` runs the audit, the cases and the round trip.

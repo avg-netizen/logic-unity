@@ -93,5 +93,10 @@ run-sq | - | --run 0 @omega_sq | : 135 steps, .* ends at 135( |$) | steps_small
 run-long | - | --run 3 @omega_two | : more than 10000 steps;;^exit code: 3 | run_tapWW: 2097170 steps
 run-limit | - | --steps 134 --run 0 @omega_sq | : more than 134 steps;;^exit code: 3 | steps_small
 run-limit2 | - | --steps 135 --run 0 @omega_sq | : 135 steps,;;^exit code: 0 | steps_small
+calls-N4 | 3 | --calls 1 @N4 | ^rank: not read;;^note: it was not shown that the tape has a rank;;^rule: 4;;^call 0: ;;^exit code: 0 | n4_out; no class shows a rank, so the lines about it are conditional
+seq-N4 | 3 | --sequence 1 @N4 | ^note: it was not shown;;^in the cone of a chain root: no;;^member 0: ;;^exit code: 0 | as calls-N4
+run-N4 | 3 | --steps 50 --run 1 @N4 | : more than 50 steps;;!^note;;^exit code: 3 | runL_none holds on every tape
+calls-known | - | --calls 1 @newA | ^rank: not read; the tape is in OrdA only;;!^note | OrdA.low: a rank exists
+glued | - | --write-wide e_0 + 1 2 | ^cannot read the term: white space;;^exit code: 1 | 1 2 is not 12
 one-question | - | --run 0 --calls 1 @omega | ^usage;;^exit code: 1 | one question at a time
 batch-new | - | --batch batch2 | ^rank of call 0: 2$;;: 20 steps,;;^in OrdW: yes;;^exit code: 3 | the largest code

@@ -108,11 +108,11 @@ def Reply.Means : Request → Reply → Prop
   | .orderW s t, .order o => o.Compares s.val t.val ∧ ∀ P Q, ReadW P s → ReadW Q t → ∃ x y, HasRankRaw P x ∧ HasRankRaw Q y ∧ o.Compares x y
   | .joint _ P Q, .order o => ∀ x y, HasRankRaw P x → HasRankRaw Q y → o.Compares x y
   | .writeW s, .madeW r q => MadeW r q s.val ∧ ∀ e : Ty, e.nt = some s → MadeW r q e.val
-  | .call i P, .call c q => Raw.case P = c ∧ rawStep P i = q ∧ ∀ Q x y, q = some Q → HasRankRaw P x → HasRankRaw Q y →
-      (c = .del ∨ c = .M → y = x) ∧ (c = .successor → x = y+1) ∧ (c = .limit → y ≤ x)
+  | .call i P, .call c q => Raw.case P = c ∧ rawStep P i = q ∧ (∀ Q x y, q = some Q → HasRankRaw P x → HasRankRaw Q y →
+      (c = .del ∨ c = .M → y = x) ∧ (c = .successor → x = y+1) ∧ (c = .limit → y ≤ x)) ∧ ∀ x, HasRankRaw P x → CallsOf P x
   | .chain P, .chain b => b = true ↔ ∃ n, Reaches (family epsStep n) P
   | .member _ i P, .member c Q => Member i P c Q
-  | .run L k P, .steps j => j ≤ L ∧ Stops P k j ∧ ∀ r : Ranked P, stepsK 1 1 P r k = j ∧ runK 1 1 P r k = k+j
+  | .run L k P, .steps j => j ≤ L ∧ Stops P k j ∧ ((rstep 1 1)^[j] (P,k)).2 = k+j ∧ ∀ r : Ranked P, stepsK 1 1 P r k = j ∧ runK 1 1 P r k = k+j
   | .run L k P, .longer => (∀ i ≤ L, Raw.case ((rstep 1 1)^[i] (P,k)).1 ≠ .zero) ∧ ∀ r : Ranked P, L < stepsK 1 1 P r k
   | _, _ => False
 
@@ -149,7 +149,7 @@ theorem answer_means (q : Request) : (answer q).Means q := by
     next h => exact fun x y a b => cmpJ_spec tabS_ok h a b
     next => trivial
   | writeW s => exact ⟨s.made,fun e h => by rw [← e.nt_val h]; exact s.made⟩
-  | call i P => exact ⟨rfl,rfl,fun Q x y e r s => call_rank r e s⟩
+  | call i P => exact ⟨rfl,rfl,fun Q x y e r s => call_rank r e s,fun x r => calls_of_rank r⟩
   | chain P => exact inChain_iff
   | member k i P =>
     unfold answer
@@ -161,7 +161,7 @@ theorem answer_means (q : Request) : (answer q).Means q := by
     unfold answer
     dsimp only
     split
-    next h => exact ⟨(runL_some h).1,(runL_some h).2,runL_steps h⟩
+    next h => exact ⟨(runL_some h).1,(runL_some h).2,(runL_some h).2.counter,runL_steps h⟩
     next h => exact ⟨runL_none h,runL_more h⟩
 
 end Tool.More

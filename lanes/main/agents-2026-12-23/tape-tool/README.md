@@ -1,6 +1,6 @@
 # tape.sh: questions about a tape, answered by programs proved in Lean
 
-Every printed answer has a theorem; the list is in [`ANSWERS.md`](ANSWERS.md). Tapes: rows in order, `/k` is the step of a row, needed only for rows with 6, 8, … entries. `@FILE` reads a tape from a file.
+Every answer comes from a function with a theorem; the list is in [`ANSWERS.md`](ANSWERS.md). The words around it are not proved. Tapes: rows in order, `/k` is the step of a row, needed only for rows with 6, 8, … entries. `@FILE` reads a tape from a file. White space between two digits is an error.
 Ordinals: `w` is ω, `e_x` is ε_x, `C` is `coreBound`, `S_n(p, q, c)` is point `c` of the step with stage `n`, position `p`, coefficient `q`; `x*3` is `x + x + x`.
 
 ## One example for each question
@@ -58,13 +58,13 @@ Long tapes are cut here with `...`. The first lines `tape:` and `valid: yes` are
     member 1: ...
     rank of member 1: 5
 
-**The length of the run** from a counter; every step is counted and raises the counter by one. `--steps N` sets the limit (default 10000). Runs get long quickly: the same tape has 2097170 steps from the counter 3.
+**The length of the run** from a counter; every step is counted and raises the counter by one. `--steps N` sets the limit (default 10000). Runs get long quickly: the same tape has 2097170 steps from the counter 3 (theorem `run_tapWW`; the tool itself had no answer after 6 minutes).
 
     ./tape.sh --run 0 @tests/omega_two.txt
     rank: w*2
     run from the counter 0: 20 steps, each one counted; the counter ends at 20
 
-**Many questions**: `--batch FILE`, one in each line with its options. The largest exit code is returned.
+**Many questions**: `--batch FILE`, one in each line with its options. In such a line a space ends a tape, so write each tape without spaces; `@FILE` needs the full path there. The largest exit code is returned.
 
 Options: `--limit SECONDS` for each question (default: none), `--memory GB` for each question (default 6; not in a batch file), `--times` prints ms.
 
@@ -84,11 +84,12 @@ Options: `--limit SECONDS` for each question (default: none), `--memory GB` for 
 | `OrdK` | also chain cones and all assembled terms | a name: a chain root, and cuts and calls from it |
 | `OrdP` | `OrdZ` with products, powers and `ready` of blocks | a term |
 | `OrdW` | `OrdP` with wider letters | a term |
-| `OrdA` | all of the above, and products and powers of all their blocks | nothing, for the tapes that are in no other class |
+| `OrdA` | all of the above, and products, powers and `ready` of all their blocks | nothing, for the tapes that are in no other class |
 
 ## Limits
 
-- The tool never says that a tape has no rank. A `no` is about the class only; without a rank a search may never end.
+- The tool never says that a tape has no rank. A `no` is about the class only; without a rank a search may never end. It is open whether every valid tape has a rank; if no class shows it, `--calls` and `--sequence` print a `note:` that the lines about the rank assume one.
+- `--cover` gives an answer only if both ranks have a term. An option that does not belong to the question, such as `--steps` without `--run`, is ignored.
 - Refuting a class can be slow for tapes with 19 rows and more: for call 0 of `wideP` (19 rows) `OrdZ: no` takes 13 s, and `OrdK` is not decided in 60 s. Without `--limit` the tool goes on.
 - `--further` first names the canonical tapes if they are in `OrdK`; that ends. Then it runs `cmpJ`, whose search through names is not usable in practice: no comparison was found by it in the tests.
 - A long call is written out in full, and call `n` has about `2^(n+1)` copies of the last part.
@@ -96,6 +97,6 @@ Options: `--limit SECONDS` for each question (default: none), `--memory GB` for 
 
 ## Files and tests
 
-`tests/run.sh [name...]` runs `tests/cases.txt` (each case with its expected lines and the source of the answer), `tests/roundtrip.sh` types each printed rank again. Last runs: `../tool-4/scratch/tests.log`, `roundtrip.log`; before: `scratch/`.
+`tests/run.sh [name...]` runs `tests/cases.txt` (each case with its expected lines and the source of the answer), `tests/roundtrip.sh` types each printed rank again. Last runs: `../audit-11/scratch/tests.log`, `roundtrip.log`; before: `scratch/`.
 Modules `RoadCrossRootTool{Term,,Run,Wide,More,Main}`; `Main` is the front end without theorems. `reader` in `RoadCrossRootTool` is the only place that names the exact reader for `OrdZ`, `OrdK`, `OrdP`: another program with a proof that it equals `descT` can be put there.
 The tool needs the compiled module `LogicUnity.CrossRepo.RoadCrossRootToolMain`; loading takes 2 to 3 s for each call.

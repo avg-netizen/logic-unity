@@ -3,7 +3,7 @@
 23 December 2026, Claude (Opus 5.6). Claim `*-claude-opus56-coefficients`. Modules `RoadCrossRootOps{Rows,Coef,LogRun,Inv,CoefFun}`. [Lean] unless marked. Chain cones: the cones of `family T n` for `Jumps T F`; in sections 2 and 4 of `family epsStep i`. Rows count the whole tape, with the two rows of `base`.
 
 ## 1. The least number of rows (`OpsRows`, `OpsCoef`)
-- **`prefix_least`**, for every `Root P`: a proper prefix `A` of `P` with at least two rows has at most as many rows as any tape reached from `P` whose rank is at least that of `A`. `prefix_floor`: the same seen from any root above.
+- **`prefix_least`**, for every `Root P`: a proper prefix `A` of `P` with at least two rows has at most as many rows as any tape reached from `P` whose rank is at least that of `A`. `prefix_floor`: for a tape of the same rank as `A`, seen from any root above.
 - **`rows_least`, `rows_met`**: for a term `t < ε_(ω^ω)` every tape of rank `t` in a chain cone has at least `rowsT t` rows, and the literal tape `sumT t` is in every chain cone, has this rank and exactly `rowsT t` rows. `rowsT` is a program: 2, and for each term `ω^e` of the sum `1 + |pTape e|`. This extends `family_least` (powers of ω) to all ranks below ε_(ω^ω).
 - Below ε₀, for a notation `o` in normal form: `leastN o` (`leastN_le`, `leastN_met`). `mc o`: largest coefficient at any depth; `hgt o`: height (`hgt 0 = 0`, else 1 + height of the first exponent); `terms o`: number of terms with multiplicity.
 - **`coef_rows`**: a tape `P` of a chain cone with rank `o` satisfies `mc o + 2 ≤ |P|`, `hgt o + 2 ≤ |P|`, `mc o + hgt o + 1 ≤ |P|`, `terms o + 2 ≤ |P|`. The bound holds for the whole cone, not only for canonical tapes.
@@ -12,7 +12,7 @@
 
 ## 2. Runs with index log x, no constant (`OpsLogRun`)
 - **`coef_entry`**: `v < y`, `y < ε₀` a limit, all coefficients of `v` at most `i`: then `v < y[i]` in mathlib's sequence. `odown_coef`: so the descent with index `k ≥ mc v` passes through `v`.
-- **`run_log_all`**: `P` in a chain cone, rank `x`, `0 < x < ε₀`, `e = log x`, every `k`, `m = max k |P|`, `run = runK 1 1 P k`, `F = fast`:
+- **`run_log_all`**: `P` in a chain cone, rank `x`, `0 < x < ε₀`, `e = log x`, every `k`, `m = max k |P|`, `run = runK 1 1 P k` (the counter at the end, not the number of steps), `F = fast`:
   `F_e k ≤ run`, `2^(run+4) ≤ F_(3+e)^(|P|-2) (2^(m²+3m+4))` (iterate), `2^(run+4) ≤ F_(3+e+1) (2^(m²+3m+4))`.
 - **`run_log_inf`**: for `e ≥ ω` the index is `e` instead of `3+e`, also in the iterate. The `K` of `run_log` is not needed at all: `|P|` is already larger than what the coefficients ask for. `run_log_mathlib`: with mathlib's `fastGrowing`, `e ≥ ω`.
 - For finite `e` the upper index is `3+e`; whether it can be lowered is open.
