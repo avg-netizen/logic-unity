@@ -76,7 +76,7 @@ Every step makes the points smaller or leaves them.
 - Same row: "a least copy exists without sums (`least_without_sums`) and fails with sums, for three points (`three_no_least`) [Lean]".
 - Recovery: "all four conditions of `recover_plus` are needed (`raise_map`, `bottom_map`, `later_map`, `sums_needed`)".
 - Lacks: "facts about x ↦ x·ω^(ω^j); moving maps together with sums; a structure with membership".
-- If leastness is to be kept as a goal, it needs another order than the pointwise one, or patterns without sums.
+- Corrected on 23 December, after audit 26: leastness needs neither another order than the pointwise one nor patterns without sums. A third way are patterns closed under decomposition: every nonzero point is, by facts of the pattern, a sum of indecomposable points of the pattern, and the order of these is decided. They have a least copy along every well-order that carries a copy, with sums (`least_full` in `measure-calculus-4`). `three` is not closed in this sense, and `Ft` cannot say "indecomposable".
 
 ## 10. Next
 
