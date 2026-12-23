@@ -1,0 +1,2 @@
+treeC 60: treeC 60 mixT true 311 ms;treeC 60 letT true 4134 ms;
+treeF 0 bigT: no answer in 200 s
