@@ -12,7 +12,7 @@ idx={}
 fs=glob.glob(R+'lean/LogicUnity/CrossRepo/RoadCrossRootMain*.lean')+[R+f'lean/LogicUnity/CrossRepo/{x}.lean' for x in ('DotMeasureGuardedComparison','MeasureDependentMitchell')]
 for f in fs:
     m0=os.path.basename(f)[:-5]
-    if not re.search('MainCoit|MainMeas|MainStageThree(Lev|Ex|Calc)|Measure',m0): continue
+    if not re.search('MainCoit|MainMeas|MainStageThree(Lev|Ex|Calc|Iter)|Measure',m0): continue
     ns=[]
     for l in open(f):
         m=re.match(r'(namespace|section|end)\b\s*(\S*)',l)

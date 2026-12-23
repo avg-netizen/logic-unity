@@ -1,3 +1,12 @@
+warning: mathlib: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/mathlib' has local changes
+warning: plausible: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/packages/Cli' has local changes
 LogicUnity.CrossRepo.MainCoitPart.no_total_measure : ∀
   (U :
     LogicUnity.CrossRepo.SubtleOmega.NormalMeasure
@@ -708,6 +717,16 @@ LogicUnity.CrossRepo.MainCoitPart.NormalAt : Set ZFSet.{u_1} → Ordinal.{u_1} �
                 (Ordinal.type fun x1 x2 => x1 < x2) →
               (I : Type u_1) → [LinearOrder I] → Type (u_1 + 1)
 'LogicUnity.CrossRepo.MainCoitPart.SIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Page.increasing : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
+  {c : A} {V : Set ZFSet.{u_1}},
+  (∀ x ∈ V, x ⊆ (LogicUnity.CrossRepo.MainCoitPart.place c).toZFSet) →
+    LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2) →
+      LogicUnity.CrossRepo.MainCoitPart.IsMeasure c
+          (LogicUnity.CrossRepo.MainCoitPart.Rel.low (LogicUnity.CrossRepo.MainCoitPart.place c) V) →
+        ∀ {I : Type u_1} [inst_2 : LinearOrder I] {F : (I → ↑(Set.Iio c)) → ZFSet.{u_1}},
+          F ∈ LogicUnity.CrossRepo.MainCoitPart.SName c V I →
+            ∃ n f a, StrictMono a ∧ LogicUnity.CrossRepo.MainCoitPart.SFun V f ∧ F = fun s => f (s ∘ a)
+'LogicUnity.CrossRepo.MainCoitPart.Page.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.set_iterate : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
   {c : A} {V : Set ZFSet.{u_1}} (hE : LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2))
   (H :
@@ -1094,6 +1113,50 @@ LogicUnity.CrossRepo.MainMeasPat.minCopies_primrec : Primrec LogicUnity.CrossRep
       ∀ (x : Fin n → (LogicUnity.CrossRepo.MainMeasSum.plus r h).Iter ℕ),
         R x → ∃ y, LogicUnity.CrossRepo.MainMeasPat.IsMin r h R y ∧ ∀ (a : Fin n), y a ≤ x a
 'LogicUnity.CrossRepo.MainMeasPat.minimal_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Page.start : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
+  {c : A} {V : Set ZFSet.{u_1}} (hE : LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2))
+  (H :
+    LogicUnity.CrossRepo.MainCoitPart.NormalAt V (LogicUnity.CrossRepo.MainCoitPart.place c)
+      (Ordinal.type fun x1 x2 => x1 < x2))
+  (I : Type u_1) [inst_2 : LinearOrder I] [IsEmpty I],
+  ∃ e,
+    (∀ (x y : ↑(LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V (Ordinal.type fun x1 x2 => x1 < x2))),
+        ↑x ∈ ↑y ↔ LogicUnity.CrossRepo.MainCoitPart.SIter.mem hE H I (e x) (e y)) ∧
+      ∀ (x : ↑(LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V (Ordinal.type fun x1 x2 => x1 < x2))),
+        ↑x ∈ V ↔ LogicUnity.CrossRepo.MainCoitPart.SIter.big hE H I (e x)
+'LogicUnity.CrossRepo.MainCoitPart.Page.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Page.iterate_small : ∀ {A : Type u_1} [inst : LinearOrder A]
+  [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}}
+  (hE : LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2))
+  (H :
+    LogicUnity.CrossRepo.MainCoitPart.NormalAt V (LogicUnity.CrossRepo.MainCoitPart.place c)
+      (Ordinal.type fun x1 x2 => x1 < x2))
+  {θ : Cardinal.{u_1}},
+  θ.IsRegular →
+    Cardinal.aleph0 < θ →
+      (LogicUnity.CrossRepo.MainCoitPart.inner ⋯ ⋯).size < θ →
+        WellFounded (LogicUnity.CrossRepo.MainCoitPart.SIter.mem hE H (LogicUnity.CrossRepo.MainCoit.Stage θ)) →
+          ∃ E,
+            LogicUnity.CrossRepo.MainCoitPart.Ample E ∧
+              (Ordinal.type fun x1 x2 => x1 < x2) ≤ E ∧
+                θ.ord < E ∧ ∃ e, LogicUnity.CrossRepo.MainCoitPart.IsoLev (LogicUnity.CrossRepo.MainCoit.Stage θ) θ E e
+'LogicUnity.CrossRepo.MainCoitPart.Page.iterate_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Page.iterate_delta : ∀ {A : Type u_1} [inst : LinearOrder A]
+  [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}}
+  (hE : LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2))
+  (H :
+    LogicUnity.CrossRepo.MainCoitPart.NormalAt V (LogicUnity.CrossRepo.MainCoitPart.place c)
+      (Ordinal.type fun x1 x2 => x1 < x2))
+  {θ : Cardinal.{u_1}},
+  θ.IsRegular →
+    Cardinal.aleph0 < θ →
+      Cardinal.mk A < θ →
+        WellFounded (LogicUnity.CrossRepo.MainCoitPart.SIter.mem hE H (LogicUnity.CrossRepo.MainCoit.Stage θ)) →
+          ∃ E,
+            LogicUnity.CrossRepo.MainCoitPart.Ample E ∧
+              (Ordinal.type fun x1 x2 => x1 < x2) ≤ E ∧
+                θ.ord < E ∧ ∃ e, LogicUnity.CrossRepo.MainCoitPart.IsoLev (LogicUnity.CrossRepo.MainCoit.Stage θ) θ E e
+'LogicUnity.CrossRepo.MainCoitPart.Page.iterate_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.MainMeasMov.occurs_iff_copy : ∀ (D : LogicUnity.CrossRepo.MainMeasMov.Data),
   LogicUnity.CrossRepo.MainMeasMov.Occurs D ↔
     ∃ ρ, StrictMono ρ ∧ LogicUnity.CrossRepo.MainMeasMov.Ext (LogicUnity.CrossRepo.MainMeasMov.rel D) ρ

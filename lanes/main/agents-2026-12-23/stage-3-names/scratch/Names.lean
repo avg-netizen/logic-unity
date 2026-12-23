@@ -52,6 +52,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasTwoAbs
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasTwoUlt
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeCalc
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeEx
+import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeIter
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 
 /-! Written by `names.py`: type and axioms of every name in brackets in `lanes/main/stage-3/EXPOSITION.md`, in the order of the page. -/
@@ -222,6 +223,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 #print axioms LogicUnity.CrossRepo.MainCoitPart.SFun
 #check @LogicUnity.CrossRepo.MainCoitPart.SIter
 #print axioms LogicUnity.CrossRepo.MainCoitPart.SIter
+#check @LogicUnity.CrossRepo.MainCoitPart.Page.increasing
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.increasing
 #check @LogicUnity.CrossRepo.MainCoitPart.set_iterate
 #print axioms LogicUnity.CrossRepo.MainCoitPart.set_iterate
 #check @LogicUnity.CrossRepo.MainCoitPart.set_initial
@@ -322,6 +325,12 @@ import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 #print axioms LogicUnity.CrossRepo.MainMeasPat.minCopies_primrec
 #check @LogicUnity.CrossRepo.MainMeasPat.minimal_finite
 #print axioms LogicUnity.CrossRepo.MainMeasPat.minimal_finite
+#check @LogicUnity.CrossRepo.MainCoitPart.Page.start
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.start
+#check @LogicUnity.CrossRepo.MainCoitPart.Page.iterate_small
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.iterate_small
+#check @LogicUnity.CrossRepo.MainCoitPart.Page.iterate_delta
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.iterate_delta
 #check @LogicUnity.CrossRepo.MainMeasMov.occurs_iff_copy
 #print axioms LogicUnity.CrossRepo.MainMeasMov.occurs_iff_copy
 #check @LogicUnity.CrossRepo.MainMeasMov.occursPow_iff
