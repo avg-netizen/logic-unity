@@ -1,0 +1,46 @@
+# Brief for the five agents, 23 December 2026
+
+Repository: `/home/other/storage/projects/palace2/projects/logic-unity` (own git repository, branch `work/i1-recovery-20261212`, Lean
+4.32.0-rc1 + mathlib). Work until your target is settled or you have a precise statement of what is missing; then report.
+
+## Background to read first (only what you need)
+- `lanes/main/agents-2026-12-22/cross-root-tree/NOTE.md` (the recursive class: trees `Tr`, steps `Sp`, words `Wd`, `Tr.desc`, `Wd.inc`,
+  `Wd.FineW`, reader `treeD`/`treeF`), then `cross-root-same/NOTE.md` (latest state), and the note named in your task.
+- Sources with short import names, all compiled: `lanes/main/agents-2026-12-22/cross-root-plain/scratch/*.lean`. The library copies are
+  `lean/LogicUnity/CrossRepo/RoadCrossRoot<Name>.lean`. Import chain: … → SameLaw → TreeSyn → TreeRead → TreeFast → TreeAll → … → SameEx →
+  SameDrop → SameNorm → SameOrder → SameBack → SamePlan → SameExp → SameRank → SameLex → SameTwo → SameShort; SamePlain imports SameNorm.
+- Namespace `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen`. Copy the header (from `namespace` to the `local notation "εF"` line) and the
+  `variable` lines from `TreeAll.lean`. Declare `variable {D : Desc} {c : Cnf}` yourself: a bare `D` resolves to another definition.
+
+## Tools (`lanes/main/agents-2026-12-23/tools/`), run from `lanes/main/agents-2026-12-23/<your folder>/scratch`
+- `../../tools/check.sh Name [timeout] [chars]`, `../../tools/chain.sh A B C`: check your modules. Import with short names (`import SameTwo`).
+- `../../tools/install.sh Name…`: copies to the library as `RoadCrossRoot<Name>.lean`. Use the module prefix given in your task.
+- `../../tools/build.sh buildN.log "LogicUnity.CrossRepo.RoadCrossRoot<Name> …"`: the official build, one at a time for all agents; give
+  the Bash call a timeout of 600000 ms, and run it once at the end for all your modules together.
+- `../../tools/roadmap.py file.txt`: adds your paragraph to `ROADMAP.md` (one line, no pipe character).
+- `../../tools/commit.sh "subject" file…`: commits exactly the named files.
+
+## Rules
+1. **Additive only.** Do not change existing modules, in particular not `Tree*`: others compile against them. New files with your prefix only.
+2. No `sorry`, no `native_decide`, no new axioms. Audit every main theorem with `#print axioms`: at most propext, Classical.choice, Quot.sound.
+3. Say exactly what is proved. Grades: [Lean], [hand], [computation], [conj]. State hypotheses and what is not covered. A refutation with a
+   Lean-checked counterexample settles a target as well as a proof. Do not weaken a statement silently.
+4. Claims: your claim file is already filed in `/home/other/storage/projects/palace2/_Inbox/gemini/logic-unity/claims/`. At the end set
+   `Status: DONE` or `RELEASED` in it and add `End:` and `Result [Lean]:` lines. Never delete or rename claim files. Stay out of targets
+   others hold: rows reader for `rows_rank` and uninscribed steps (Gemini), crossing-omega and unstable bodies (Dot), RECOVER (Gemini),
+   RANK width six (Dot). Do not take up: SHELVED items, WALLS3, WILKEN-BRIDGE, the "Later" table, MIXED-MINIMA, WITNESSES (F),
+   parts/letters/steps of rank below C.
+5. Never delete anything under `palace2` (its rules say archive, not delete); do not run `rm` there. Do not edit or commit files you did
+   not create, except `ROADMAP.md` through the tool. Never `git add -A`, never push, no branches, no stash, no reset.
+6. If a tool call or request is blocked or refused, do **not** try to reach the same thing another way. Stop that line, set the claim to
+   `RELEASED` if nothing usable came out, and report it. You will get a different target.
+7. Machine: 16 cores, about 13 GB free memory, a slow shared disk. At most one Lean check at a time per agent, no `lake` except through
+   `build.sh`, no wide searches over the whole repository or mathlib folder on the slow disk (restrict paths). Computations: aim for a minute.
+8. No web requests are needed. Do not put the user's name or e-mail in any file.
+
+## At the end
+`NOTE.md` in your folder (what is proved with theorem names, what is not covered, build jobs, audit count), a short
+`scratch/build-summary.log`, a `ROADMAP.md` paragraph in the style `**Title, 23 December HH:MM CST [Lean, Claude lane; `Module`]:** …`, claim
+closed, commit of your modules, NOTE, your own scratch sources and ROADMAP.md. Large build logs are not committed.
+Report in at most 25 lines: main statements exactly as proved (with hypotheses), what is not covered, commit hash, whether build and audit
+passed, and the next target you would suggest from what you learned.
