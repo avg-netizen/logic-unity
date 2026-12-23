@@ -1,0 +1,3 @@
+CLASH LogicUnity.CrossRepo.MainCoitPart.Good | LogicUnity.CrossRepo.RoadCrossRootMainCoitSigNext | LogicUnity.CrossRepo.RoadCrossRootMainCoitPartExamples | same type false
+CLASH LogicUnity.CrossRepo.MainCoitPart.Closed | LogicUnity.CrossRepo.RoadCrossRootMainCoitSigPair | LogicUnity.CrossRepo.RoadCrossRootMainCoitPartTotal | same type false
+4970 project modules, 221734 names; 2 clashes, 1 harmless repetitions of a theorem

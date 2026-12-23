@@ -145,12 +145,12 @@ end Generated
 open Filter
 
 /-- From some point on φ(x) = a·x + b, with a = 0, or φ(x) = x, or a ≥ 2. -/
-def Good (φ : ℕ → ℕ) : Prop := ∃ (a : ℕ) (b : ℤ), (a = 0 ∨ (a = 1 ∧ b = 0) ∨ 2 ≤ a) ∧
+def EventuallyAffine (φ : ℕ → ℕ) : Prop := ∃ (a : ℕ) (b : ℤ), (a = 0 ∨ (a = 1 ∧ b = 0) ∨ 2 ≤ a) ∧
   ∀ᶠ x in atTop, (φ x : ℤ) = a * x + b
 
-/-- Constants, and good functions of one of the variables. -/
+/-- Constants, and functions of one of the variables that satisfy `EventuallyAffine`. -/
 def linFn (n : ℕ) : Set ((Fin n → ℕ) → ℕ) :=
-  {f | (∃ c, f = fun _ => c) ∨ ∃ (i : Fin n) (φ : ℕ → ℕ), Good φ ∧ f = fun s => φ (s i)}
+  {f | (∃ c, f = fun _ => c) ∨ ∃ (i : Fin n) (φ : ℕ → ℕ), EventuallyAffine φ ∧ f = fun s => φ (s i)}
 
 /-- Values that do not depend on the last variable, from some point on. -/
 def Old {n : ℕ} (f : (Fin (n+1) → ℕ) → ℕ) : Prop := ∃ g ∈ linFn n, ∀ s : Fin n → ℕ, ∀ᶠ x in atTop, f (sn s x) = g s
@@ -207,7 +207,7 @@ theorem lines (a a' : ℕ) (b b' : ℤ) : (∀ᶠ x : ℕ in atTop, (a : ℤ) * 
     have h2 : ((a' : ℤ) + 1) * x = a' * x + x := by ring
     omega
 
-theorem good_comp {φ ψ : ℕ → ℕ} (h : Good φ) (h' : Good ψ) : Good fun x => φ (ψ x) := by
+theorem good_comp {φ ψ : ℕ → ℕ} (h : EventuallyAffine φ) (h' : EventuallyAffine ψ) : EventuallyAffine fun x => φ (ψ x) := by
   obtain ⟨a', b', c', e'⟩ := h'
   rcases c' with rfl | c'
   · obtain ⟨y, hy⟩ := e'.exists
@@ -306,7 +306,7 @@ theorem linear_not_wellFounded (I : Type v) [LinearOrder I] [Nonempty I] :
     ¬ WellFoundedLT (linear.Iter I) := by
   intro w
   obtain ⟨i⟩ := ‹Nonempty I›
-  have good (k : ℕ) : Good fun x => 2 * x - k := by
+  have good (k : ℕ) : EventuallyAffine fun x => 2 * x - k := by
     refine ⟨2, -k, .inr (.inr le_rfl), ?_⟩
     filter_upwards [eventually_ge_atTop k] with x l
     omega

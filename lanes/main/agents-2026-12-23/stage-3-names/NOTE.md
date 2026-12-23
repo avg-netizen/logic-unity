@@ -1,0 +1,14 @@
+# Stage 3: names declared twice, one check file for the page, comments after audit 22
+
+23 December 2026, Claude (Opus 5.6). Not ROADMAP.md, not `RoadCrossRootMainCoitInn*`, not `...MeasSum*` was changed. No statement and no proof was changed.
+
+**1. Renamed.** `MainCoitPart.Closed` in `RoadCrossRootMainCoitPartTotal` is now `ClosedFns` (families of functions that contain the coordinates and are closed under composition and pressing down), with all its lemmas, for example `ClosedFns.compare_total`. `MainCoitPart.Good` in `RoadCrossRootMainCoitPartExamples` is now `EventuallyAffine` (φ(x) = a·x + b from some point on, with a = 0, or φ(x) = x, or a ≥ 2). No other module used them. The names in `CoitSigPair` and `CoitSigNext` are as before.
+
+- The lemma `good_comp` about `EventuallyAffine` keeps its old name; it clashes with nothing.
+- `partial-measure/scratch/AxP.lean` prints the old names and does not run any more as it stands. It is the record of that lane and was left. `partial-measure/NOTE.md` also says `Closed`. No check file of an audit uses the old names.
+
+**2. Other names declared twice** [computation]. `scratch/DupShow.lean` is `recheck/scratch/Dup.lean` with one change: it also prints the harmless repetitions. It compared the 106 compiled `RoadCrossRootMain*` modules, committed or not, with each other and with all project modules below the family (4970 modules, 221736 names). Before: exactly the two clashes above (`dup-before.log`). After: none (`dup-after.log`). One harmless repetition, which the import merges: `Calc.Gen.Wide.leafWB.eq_1`, an equation lemma that Lean generates, in `RoadCrossRootMainCompWidePlain` and `RoadCrossRootOpsCountMap`. Nothing else was renamed.
+
+**3. Build and check file.** Official build of the two modules and of `RoadCrossRootMainCoitTwoExamples`, the only module that imports them: 3669 jobs, EXIT 0 (`scratch/build-summary.log`). `scratch/Names.lean` prints type and axioms of all 98 names in brackets on `lanes/main/stage-3/EXPOSITION.md`: EXIT 0, at most `propext`, `Classical.choice`, `Quot.sound` (`Names.log`). It imports 43 modules at once, which was not possible before. `common_occurs` and `lev_low` are copied into it from audits 19 and 22 with their proofs. `scratch/names.py` writes the file from the page; run it again when the page changes. It stops if a name on the page has no declaration, or more than one.
+
+**4. Comments.** Three entries were added to `recheck/scratch/corrections.py`: `measure_sets` (audit 22), and two in `RoadCrossRootMainMeasSumRec` on `bottom_map`, which goes into the iterate along `WithBot I`. `check`: 84 changes in 49 modules, 0 objections, after the commit of the renaming. `apply` was not run. The table `corrections.md` beside it was not written again; it is older than the last changes to the list.

@@ -1,5 +1,5 @@
-"""All comments in Lean modules that are to be changed: the 40 of audit-9/scratch/comments9.py (audits 6 to 9, plain-classes, plain-written) and those of audits 12, 14 to 20 and
-of the lane one-relation. Only comments, no code. Written by the lane recheck; NOT applied by it.
+"""All comments in Lean modules that are to be changed: the 40 of audit-9/scratch/comments9.py (audits 6 to 9, plain-classes, plain-written) and those of audits 12, 14 to 20, 22 and
+of the lanes one-relation and stage-3-names. Only comments, no code. Written by the lane recheck; NOT applied by it.
   python3 corrections.py list    table with file, line, old and new text
   python3 corrections.py check   nothing is written. For each change: the old text occurs once, inside a comment; no two changes overlap; the new text is not there yet;
                                  after all changes the file without its comments is the same as before, letter for letter; no file has uncommitted changes
@@ -107,6 +107,11 @@ F=[
 ('audit-20','MainCoitTwoSum',"/-- **The iterates of an iterable structure are iterable.** With","/-- **The iterates of an iterable structure along well-orders are iterable.** With"),
 ('audit-20','MainCoitTwoExamples',"/-- An iterate of an iterate that is longer than its parts: along ω and then along ω the order structure is\niterated along ω + ω. -/","/-- An iterate of an iterate: along ω and then along ω the order structure is iterated along ω + ω. That this is\nlonger than its parts is not proved. -/"),
 ('audit-20','MainCoitTwoLong',"and that existential formulas have witnesses by functions.","and that every formula has witnesses by functions, if there are any. The\nformulas may quantify over all of A, so also over all large sets that `C` enumerates."),
+# audit-22
+('audit-22','MainCoitLevSame',"for the structure of `pairRule` on Ω + J. The right side does not depend on Ω, J\nor the measure. -/","for the structure of `pairRule` on Ω + J. The right side does not mention Ω, J\nor the measure; the bound `f` on θ and the length of the iterate in `len` depend on them. -/"),
+# stage-3-names
+('stage-3-names','MainMeasSumRec',"none of the last three conditions can be left out, even for maps that\n  keep the order.","none of the last three conditions can be left out, even for maps that\n  keep the order. (`raise_map`, `later_map`: maps of an iterate into itself; `bottom_map`: into the iterate along\n  `WithBot I`, with a new first index.)"),
+('stage-3-names','MainMeasSumRec',"/-- **Order, sums, the maps `imul j` and closed points do not give a shift.** -/","/-- **Order, sums, the maps `imul j` and closed points do not give a shift.** The map goes into the iterate with a new\nfirst index; it sends 1 to the new seed. -/"),
 ]
 def load(m): return open(D+m+'.lean').read()
 def spans(t):

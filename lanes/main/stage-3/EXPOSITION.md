@@ -2,7 +2,7 @@
 
 For a reader who knows ordinals, cardinals and filters, and no inner model theory. State of 23 December 2026, commit f272fb4. The lane `measure-calculus-2` is still running; its further results belong at the end of section 8. The results of `inner-measure` (end of section 7) and on addition (end of section 8) have not been audited yet.
 
-A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/` whose name begins with `RoadCrossRootMain`; each section names its modules and says whether a large cardinal is assumed. *(Hand)* marks an argument that is not checked in Lean.
+A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/` whose name begins with `RoadCrossRootMain`; each section names its modules and says whether a large cardinal is assumed. *(Hand)* marks an argument that is not checked in Lean. One file prints the type and the axioms of every name in brackets: `lanes/main/agents-2026-12-23/stage-3-names/scratch/Names.lean`.
 
 ## 1. Normal measures
 

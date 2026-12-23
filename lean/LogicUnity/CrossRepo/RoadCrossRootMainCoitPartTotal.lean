@@ -20,7 +20,7 @@ set_option autoImplicit false
 universe u
 
 /-- Functions closed under what `Measured` asks, for a total measure. -/
-structure Closed {Ω : Type u} [LinearOrder Ω] (U : NormalMeasure Ω) where
+structure ClosedFns {Ω : Type u} [LinearOrder Ω] (U : NormalMeasure Ω) where
   fn : ∀ n : ℕ, Set ((Fin n → Ω) → Ω)
   coord : ∀ {n : ℕ} (i : Fin n), (fun s => s i) ∈ fn n
   comp : ∀ {n m : ℕ} {f : (Fin m → Ω) → Ω} {g : Fin m → (Fin n → Ω) → Ω},
@@ -31,7 +31,7 @@ structure Closed {Ω : Type u} [LinearOrder Ω] (U : NormalMeasure Ω) where
 variable {Ω : Type u} [LinearOrder Ω] {U : NormalMeasure Ω}
 
 /-- All functions. -/
-def everything (U : NormalMeasure Ω) : Closed U where
+def everything (U : NormalMeasure Ω) : ClosedFns U where
   fn _ := univ
   coord _ := trivial
   comp _ _ := trivial
@@ -43,8 +43,8 @@ def everything (U : NormalMeasure Ω) : Closed U where
     simp only [dif_pos h]
     exact (TriplesMeasureSeeds.fodor U h).choose_spec
 
-namespace Closed
-variable (F : Closed U) {I : Type u} [LinearOrder I]
+namespace ClosedFns
+variable (F : ClosedFns U) {I : Type u} [LinearOrder I]
 
 /-- The structure in which every set is a relation. -/
 def total : Measured Ω where
@@ -202,9 +202,9 @@ theorem size_eq : F.total.size = #F.frame.fn := by
   refine mk_congr ⟨fun x => ⟨⟨x.1, x.2.1⟩, x.2.2⟩, fun x => ⟨x.1.1, x.1.2, x.2⟩, fun _ => rfl, fun _ => rfl⟩
 
 /-- **The comparison for total measures** follows from the comparison for measures on the sets of a structure,
-for frames closed in the sense of `Closed`. -/
+for frames closed in the sense of `ClosedFns`. -/
 theorem compare_total {Λ : Type u} [LinearOrder Λ] [WellFoundedLT Ω] [WellFoundedLT Λ] {V : NormalMeasure Λ}
-    (H : Closed V) {θ : Cardinal.{u}} {n m : ℕ} (S : (Fin n → Ω) → Set Ω) (a : Fin n ↪o Stage θ)
+    (H : ClosedFns V) {θ : Cardinal.{u}} {n m : ℕ} (S : (Fin n → Ω) → Set Ω) (a : Fin n ↪o Stage θ)
     (T : (Fin m → Λ) → Set Λ) (b : Fin m ↪o Stage θ) (r : θ.IsRegular) (h : ℵ₀ < θ)
     (f : #F.frame.fn < θ) (g : #H.frame.fn < θ) :
     F.frame.height U (Stage θ) = θ.ord ∧ H.frame.height V (Stage θ) = θ.ord ∧
@@ -213,5 +213,5 @@ theorem compare_total {Λ : Type u} [LinearOrder Λ] [WellFoundedLT Ω] [WellFou
     (F.size_eq.trans_lt f) (H.size_eq.trans_lt g)
   rwa [F.height_iso, H.height_iso, F.shadow_eq, H.shadow_eq, F.large_iff, H.large_iff] at this
 
-end Closed
+end ClosedFns
 end LogicUnity.CrossRepo.MainCoitPart

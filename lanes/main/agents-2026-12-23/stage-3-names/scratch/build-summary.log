@@ -1,0 +1,6 @@
+info: LogicUnity/CrossRepo/SubtleSplitClub.lean:124:0: 'LogicUnity.CrossRepo.SubtleOmega.zfc_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3667/3669] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitPartTotal (2.6s)
+✔ [3668/3669] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitPartExamples (2.7s)
+✔ [3669/3669] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoExamples (2.3s)
+Build completed successfully (3669 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 291876 kB
