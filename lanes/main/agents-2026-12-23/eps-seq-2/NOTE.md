@@ -34,6 +34,7 @@ Bases: `free_zero` (`rootZero`, `z = 0`), `free_one` (`baseOne`, four rows, `ζ_
 It gives the index. A program from `w` to a name of `ε_w` is not included; `u` is a hypothesis.
 
 Runs with `#eval` (`scratch/A6.lean`, `scratch/A10.lean`; about 10 to 30 s each, the kernel does not reduce it): `ω^ω·2 ↦ ω^ω+ω, ω^ω+ω^3`; `ω^ω ↦ ω` (while `(ω^ω)[0] = ω^2`); `ε₀ ↦ ε₀[0]`; `ε₀·ω ↦ ε₀·3`. All as the theorem says.
+The further runs in `scratch/A7.lean` (14 min) and `scratch/A11.lean` (6 min; among them call 1 at `ε₀·ω`, and `ε₀·ω+ω^ω`, `ε₀·ω^2`) were stopped before they gave output. For these only the theorem and the tape computation below speak.
 
 ## Chain tapes and calls [computation]
 
