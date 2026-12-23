@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitDirSem
 and V, V' in both directions. Each element of T is an element of some j(x).
 
 `image_level`: **then T = L_δ'[V'] for a closed limit δ' of closed ordinals**, j(κ) = κ' is an ordinal below δ', and V' ⊆ P(κ').
-`image_sets`: j sends L_D[V] to L_{j(D)}[V'] for each closed D between κ and δ. `image_normal`: if V is normal for the sets and functions in L_δ[V],
+It also says: j sends L_D[V] to L_{j(D)}[V'] for each closed D between κ and δ. `image_normal`: if V is normal for the sets and functions in L_δ[V],
 then V' is normal on κ' for the sets and functions in L_δ'[V'].
 
 Where δ is used: `exists_src` puts truth and names for the levels below a closed D < δ into L_δ[V]. This needs a closed D above each b < δ, and room
