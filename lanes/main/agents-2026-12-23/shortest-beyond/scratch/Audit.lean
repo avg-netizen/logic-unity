@@ -1,0 +1,26 @@
+import UniqHalf
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.emit_len
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.eC_nat
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.dig_cost
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.atom_tape
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.place_len
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.place_class
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.place_other
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cone_floor
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.family_least
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.family_eps
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.againRow
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.again_at
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.optMap_total
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.again_copy
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.again_rank
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.copies_add
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.emit_append
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.half_tape
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nat_low
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nat_repr
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.half_nat
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.seed_shorter
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gap_unbounded
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.short_outside
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.seed_outside
