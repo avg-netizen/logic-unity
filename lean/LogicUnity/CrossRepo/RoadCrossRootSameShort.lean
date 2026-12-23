@@ -146,7 +146,7 @@ theorem canon_sub (n : ℕ) (r : List ℕ) : (canon n r).Sublist r := by
   exact List.Sublist.append_right q _
 
 /-- Equal exponents are equal counts, and equal reduced lists. -/
-theorem rowE_eq_iff (n z : ℕ) (r r' : List ℕ) : rowE n z r = rowE n z r' ↔ canon n r = canon n r' := by
+theorem rowOrd_eq_iff (n z : ℕ) (r r' : List ℕ) : rowOrd n z r = rowOrd n z r' ↔ canon n r = canon n r' := by
   have irr : ∀ x : NONote, NONote.cmp x x ≠ .lt := fun x h => by
     have q := NONote.cmp_compares x x
     rw [h] at q
@@ -155,46 +155,46 @@ theorem rowE_eq_iff (n z : ℕ) (r r' : List ℕ) : rowE n z r = rowE n z r' ↔
   · intro h
     have a : cvN n r = cvN n r' := by
       cases e : lexB (cvN n r) (cvN n r') with
-      | true => exact absurd ((rowE_lt_iff n z r r').mpr e) (by rw [h]; exact irr _)
+      | true => exact absurd ((rowOrd_lt_iff n z r r').mpr e) (by rw [h]; exact irr _)
       | false =>
         rcases lexB_total (by rw [cvN_len,cvN_len]) e with e|e
         · exact e
-        · exact absurd ((rowE_lt_iff n z r' r).mpr e) (by rw [h]; exact irr _)
+        · exact absurd ((rowOrd_lt_iff n z r' r).mpr e) (by rw [h]; exact irr _)
     rw [canon,canon,a]
   · intro h
     have a : cvN n r = cvN n r' := by rw [← cvN_canon n r,h,cvN_canon]
-    have q := NONote.cmp_compares (rowE n z r) (rowE n z r')
-    cases e : NONote.cmp (rowE n z r) (rowE n z r') with
+    have q := NONote.cmp_compares (rowOrd n z r) (rowOrd n z r')
+    cases e : NONote.cmp (rowOrd n z r) (rowOrd n z r') with
     | eq => rw [e] at q; exact q
     | lt =>
-      have l := (rowE_lt_iff n z r r').mp e
+      have l := (rowOrd_lt_iff n z r r').mp e
       rw [a] at l
-      exact absurd ((rowE_lt_iff n z r' r').mpr l) (irr _)
+      exact absurd ((rowOrd_lt_iff n z r' r').mpr l) (irr _)
     | gt =>
       rw [e] at q
-      have q : (rowE n z r').repr < (rowE n z r).repr := q
-      have l : NONote.cmp (rowE n z r') (rowE n z r) = .lt := by
-        have q' := NONote.cmp_compares (rowE n z r') (rowE n z r)
-        cases e' : NONote.cmp (rowE n z r') (rowE n z r) with
+      have q : (rowOrd n z r').repr < (rowOrd n z r).repr := q
+      have l : NONote.cmp (rowOrd n z r') (rowOrd n z r) = .lt := by
+        have q' := NONote.cmp_compares (rowOrd n z r') (rowOrd n z r)
+        cases e' : NONote.cmp (rowOrd n z r') (rowOrd n z r) with
         | lt => rfl
-        | eq => rw [e'] at q'; have q' : rowE n z r' = rowE n z r := q'; rw [q'] at q; exact absurd q (lt_irrefl _)
+        | eq => rw [e'] at q'; have q' : rowOrd n z r' = rowOrd n z r := q'; rw [q'] at q; exact absurd q (lt_irrefl _)
         | gt =>
           rw [e'] at q'
-          exact absurd (q.trans (show (rowE n z r).repr < (rowE n z r').repr from q')) (lt_irrefl _)
-      have l := (rowE_lt_iff n z r' r).mp l
+          exact absurd (q.trans (show (rowOrd n z r).repr < (rowOrd n z r').repr from q')) (lt_irrefl _)
+      have l := (rowOrd_lt_iff n z r' r).mp l
       rw [a] at l
-      exact absurd ((rowE_lt_iff n z r' r').mpr l) (irr _)
+      exact absurd ((rowOrd_lt_iff n z r' r').mpr l) (irr _)
 
-theorem rowE_canon (n z : ℕ) (r : List ℕ) : rowE n z (canon n r) = rowE n z r :=
-  (rowE_eq_iff n z _ _).mpr (canon_canon n r)
+theorem rowOrd_canon (n z : ℕ) (r : List ℕ) : rowOrd n z (canon n r) = rowOrd n z r :=
+  (rowOrd_eq_iff n z _ _).mpr (canon_canon n r)
 
 /-- **The only shortest list**: any list with the same exponent contains the reduced one, so it is at least as
 long, and equal to it if it is not longer. -/
-theorem canon_short {n z : ℕ} {r r' : List ℕ} (h : rowE n z r' = rowE n z r) :
+theorem canon_short {n z : ℕ} {r r' : List ℕ} (h : rowOrd n z r' = rowOrd n z r) :
     (canon n r).Sublist r' ∧ (canon n r).length ≤ r'.length ∧
       (r'.length ≤ (canon n r).length → r' = canon n r) := by
   have q := canon_sub n r'
-  rw [(rowE_eq_iff n z r' r).mp h] at q
+  rw [(rowOrd_eq_iff n z r' r).mp h] at q
   exact ⟨q,q.length_le,fun l => (q.eq_of_length_le l).symm⟩
 
 /-- A list is reduced exactly if it is sorted and has no target beyond the outermost start. -/
@@ -252,16 +252,16 @@ theorem rows_short {B : Tr} {s : Sp} {w : Wd} {p : List Dir} {D : Desc} {k : SKe
           ∃ a a' : O, Block (T r) a ∧ Block (T r') a' ∧ (a = a' ↔ canon m.1 r = canon m.1 r') := by
   obtain ⟨L,b,l,_,pe,all⟩ := rows_rank hB hk hd hc ne
   refine ⟨L,pe,_,fun _ => rfl,fun r r' h h' => ⟨_,_,all r h,all r' h',?_⟩⟩
-  rw [← rowE_eq_iff m.1 m.2]
+  rw [← rowOrd_eq_iff m.1 m.2]
   constructor
   · intro e
-    have q := NONote.cmp_compares (rowE m.1 m.2 r) (rowE m.1 m.2 r')
-    cases x : NONote.cmp (rowE m.1 m.2 r) (rowE m.1 m.2 r') with
+    have q := NONote.cmp_compares (rowOrd m.1 m.2 r) (rowOrd m.1 m.2 r')
+    cases x : NONote.cmp (rowOrd m.1 m.2 r) (rowOrd m.1 m.2 r') with
     | eq => rw [x] at q; exact q
     | lt => exact absurd e (ne_of_lt ((rows_lt_iff hk ne _ _).mpr x))
     | gt =>
       rw [x] at q
-      have q : (rowE m.1 m.2 r').repr < (rowE m.1 m.2 r).repr := q
+      have q : (rowOrd m.1 m.2 r').repr < (rowOrd m.1 m.2 r).repr := q
       refine absurd e (ne_of_gt ?_)
       rw [(s.jumps hk).2.normal.strictMono.lt_iff_lt,add_lt_add_iff_left,mul_lt_mul_iff_right₀ (val_pos_ne ne),
         opow_lt_opow_iff_right one_lt_omega0]

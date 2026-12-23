@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootSameRank
 # CROSS-ROOT: lists of rows are ordered lexicographically by their counts
 
 `cvN n r` lists the number of rows to the cut, then of the rows to the first start after the last of these, and
-so on outwards, with the rows to the outermost start at the end. `rowE_lt_iff`: the exponents, and with
+so on outwards, with the rows to the outermost start at the end. `rowOrd_lt_iff`: the exponents, and with
 `rows_lt_iff` the ranks, are ordered lexicographically by these counts.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
@@ -153,19 +153,19 @@ theorem lexB_total : ∀ {l l' : List ℕ}, l.length = l'.length → lexB l l' =
   | _::_, [], e, _ => absurd e (by simp)
 
 /-- **The order of two lists of rows** is the lexicographic order of their counts. -/
-theorem rowE_lt_iff (n z : ℕ) (r r' : List ℕ) :
-    NONote.cmp (rowE n z r) (rowE n z r') = .lt ↔ lexB (cvN n r) (cvN n r') = true := by
-  have v : ∀ r, (rowE n z r).repr = cvO (cvN n r) (powN (natN (z+1))).repr := fun r => by
-    rw [rowE,addN_repr,natN_repr,cvE_val]; rfl
+theorem rowOrd_lt_iff (n z : ℕ) (r r' : List ℕ) :
+    NONote.cmp (rowOrd n z r) (rowOrd n z r') = .lt ↔ lexB (cvN n r) (cvN n r') = true := by
+  have v : ∀ r, (rowOrd n z r).repr = cvO (cvN n r) (powN (natN (z+1))).repr := fun r => by
+    rw [rowOrd,addN_repr,natN_repr,cvE_val]; rfl
   have len : ∀ r, (cvN n r).length = n+2 := fun r => by rw [cvN,List.length_append,cvE_len]; rfl
   have y0 : 0 < (powN (natN (z+1))).repr := by rw [powN_repr]; exact opow_pos _ omega0_pos
-  have lt : ∀ {r r'}, lexB (cvN n r) (cvN n r') = true → (rowE n z r).repr < (rowE n z r').repr := fun {r r'} h => by
+  have lt : ∀ {r r'}, lexB (cvN n r) (cvN n r') = true → (rowOrd n z r).repr < (rowOrd n z r').repr := fun {r r'} h => by
     rw [v,v]; exact cvO_lt (by rw [len,len]) (by rw [len]; omega) y0 h
-  have q := NONote.cmp_compares (rowE n z r) (rowE n z r')
+  have q := NONote.cmp_compares (rowOrd n z r) (rowOrd n z r')
   constructor
   · intro h
     rw [h] at q
-    have q : (rowE n z r).repr < (rowE n z r').repr := q
+    have q : (rowOrd n z r).repr < (rowOrd n z r').repr := q
     cases e : lexB (cvN n r) (cvN n r') with
     | true => rfl
     | false =>
@@ -174,12 +174,12 @@ theorem rowE_lt_iff (n z : ℕ) (r r' : List ℕ) :
       · exact absurd (q.trans (lt e)) (lt_irrefl _)
   · intro h
     have l := lt h
-    cases e : NONote.cmp (rowE n z r) (rowE n z r') with
+    cases e : NONote.cmp (rowOrd n z r) (rowOrd n z r') with
     | lt => rfl
-    | eq => rw [e] at q; have q : rowE n z r = rowE n z r' := q; rw [q] at l; exact absurd l (lt_irrefl _)
+    | eq => rw [e] at q; have q : rowOrd n z r = rowOrd n z r' := q; rw [q] at l; exact absurd l (lt_irrefl _)
     | gt =>
       rw [e] at q
-      have q : (rowE n z r').repr < (rowE n z r).repr := q
+      have q : (rowOrd n z r').repr < (rowOrd n z r).repr := q
       exact absurd (l.trans q) (lt_irrefl _)
 
 /-- The rows to an outer start before a row further in do not count. -/

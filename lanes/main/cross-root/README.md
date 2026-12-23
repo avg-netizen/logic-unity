@@ -89,5 +89,6 @@ Two modules declared the same name in several cases, so they could not be import
 | `Tri` | `Ans3` | `LeafCls` |
 | `LowR` | `ScrLow` | `UniqMix` (`LowR` in `WqoMark` is unchanged) |
 | `cmpR`, `cmpR_eq` | `cmpFast`, `cmpFast_eq` | `FastUse` (`cmpR` in `LeafJoin` is unchanged) |
+| `rowE`, and `rowE_…` in the names of theorems | `rowOrd`, `rowOrd_…` | `SameRank`, `SameLex`, `SameTwo`, `SameShort` (`rowE` in `WqoEv` is unchanged) |
 
 Older notes, and the copies of the sources in the `scratch` folders, still use the old names.

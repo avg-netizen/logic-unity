@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootSameLex
 /-!
 # CROSS-ROOT: two cuts of one word, each with any list of rows
 
-`rowE_cuts`: for rows to the cut only, the computed exponent is that of the marked cut. `rowE_order`: two cuts with
+`rowOrd_cuts`: for rows to the cut only, the computed exponent is that of the marked cut. `rowOrd_order`: two cuts with
 their lists of rows compare by the number of enclosing starts first, then lexicographically by the counts.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
@@ -36,10 +36,10 @@ theorem outS_cuts (n v : ℕ) : outS n (List.replicate v 0) = (List.replicate v 
   rwa [List.replicate_zero,List.append_nil] at p
 
 /-- **Agreement** with the marked cut. -/
-theorem rowE_cuts (n z v : ℕ) : (rowE n z (List.replicate v 0)).repr = (rpN n (z+v)).repr := by
+theorem rowOrd_cuts (n z v : ℕ) : (rowOrd n z (List.replicate v 0)).repr = (rpN n (z+v)).repr := by
   have e : (ω:O)^((z+1 : ℕ):O)*(ω:O)^((v:ℕ):O) = (ω:O)^((z+v+1 : ℕ):O) := by
     rw [← opow_add,show z+v+1 = z+1+v by omega,Nat.cast_add (z+1) v]
-  rw [rowE,outS_cuts,addN_repr,natN_repr,Nat.cast_zero,add_zero,rpN_repr]
+  rw [rowOrd,outS_cuts,addN_repr,natN_repr,Nat.cast_zero,add_zero,rpN_repr]
   cases n with
   | zero => rw [exN,splitR_cuts,mulN_repr,powN_repr,powN_repr,natN_repr,natN_repr,e]; rfl
   | succ n =>
@@ -63,9 +63,9 @@ theorem cvN_len (n : ℕ) (r : List ℕ) : (cvN n r).length = n+2 := by
   rw [cvN,List.length_append,cvE_len]; rfl
 theorem addZ1_len (z : ℕ) (l : List ℕ) : (addZ1 z l).length = l.length := by cases l <;> rfl
 
-theorem rowE_val (n z : ℕ) (r : List ℕ) :
-    (rowE n z r).repr = cvO (addZ1 z (cvN n r)) ((ω:O)^((1 : ℕ):O)) := by
-  rw [← cvO_shift z _ (by rw [cvN_len]; omega),rowE,addN_repr,natN_repr,cvE_val,powN_repr,natN_repr]; rfl
+theorem rowOrd_val (n z : ℕ) (r : List ℕ) :
+    (rowOrd n z r).repr = cvO (addZ1 z (cvN n r)) ((ω:O)^((1 : ℕ):O)) := by
+  rw [← cvO_shift z _ (by rw [cvN_len]; omega),rowOrd,addN_repr,natN_repr,cvE_val,powN_repr,natN_repr]; rfl
 
 theorem cvO_lt_iff {l l' : List ℕ} {y : O} (e : l.length = l'.length) (h : 1 < l.length) (y0 : 0 < y) :
     cvO l y < cvO l' y ↔ lexB l l' = true := by
@@ -78,7 +78,7 @@ theorem cvO_lt_iff {l l' : List ℕ} {y : O} (e : l.length = l'.length) (h : 1 <
     · exact absurd (q.trans (cvO_lt e.symm (e ▸ h) y0 x)) (lt_irrefl _)
 
 /-- More rows to the cut than in `r` beat `r`. -/
-theorem rowE_upper (n z : ℕ) (r : List ℕ) : ∃ v, (rowE n z r).repr < (rpN n v).repr := by
+theorem rowOrd_upper (n z : ℕ) (r : List ℕ) : ∃ v, (rowOrd n z r).repr < (rpN n v).repr := by
   have q : ∃ k l, cvN n r = k::l := by
     cases e : cvN n r with
     | nil => have := cvN_len n r; rw [e] at this; simp at this
@@ -91,7 +91,7 @@ theorem rowE_upper (n z : ℕ) (r : List ℕ) : ∃ v, (rowE n z r).repr < (rpN 
     | succ n => exact ⟨cvE n [] ++ [0],by rw [cvE,splitR_cuts]; rfl⟩
   obtain ⟨l',c⟩ := c
   refine ⟨z+(k+1),?_⟩
-  rw [← rowE_cuts,rowE_val,rowE_val]
+  rw [← rowOrd_cuts,rowOrd_val,rowOrd_val]
   refine cvO_lt (by rw [addZ1_len,addZ1_len,cvN_len,cvN_len]) (by rw [addZ1_len,cvN_len]; omega)
     (opow_pos _ omega0_pos) ?_
   rw [e,c,addZ1,addZ1,lexB,Bool.or_eq_true,decide_eq_true_eq]
@@ -108,18 +108,18 @@ theorem cvE_nil : ∀ n : ℕ, cvE n [] = List.replicate (n+1) 0
   | n+1 => by rw [cvE,List.replicate_succ,← cvE_nil n]; rfl
 
 /-- The list without rows is the least. -/
-theorem rowE_lower (n z : ℕ) (r : List ℕ) : (rpN n z).repr ≤ (rowE n z r).repr := by
-  have e : (rpN n z).repr = (rowE n z []).repr := (rowE_cuts n z 0).symm
+theorem rowOrd_lower (n z : ℕ) (r : List ℕ) : (rpN n z).repr ≤ (rowOrd n z r).repr := by
+  have e : (rpN n z).repr = (rowOrd n z []).repr := (rowOrd_cuts n z 0).symm
   rw [e]
   refine not_lt.mp fun q => ?_
-  have q := (rowE_lt_iff n z r []).mp (by
-    have c := NONote.cmp_compares (rowE n z r) (rowE n z [])
-    cases x : NONote.cmp (rowE n z r) (rowE n z []) with
+  have q := (rowOrd_lt_iff n z r []).mp (by
+    have c := NONote.cmp_compares (rowOrd n z r) (rowOrd n z [])
+    cases x : NONote.cmp (rowOrd n z r) (rowOrd n z []) with
     | lt => rfl
-    | eq => rw [x] at c; have c : rowE n z r = rowE n z [] := c; rw [c] at q; exact absurd q (lt_irrefl _)
+    | eq => rw [x] at c; have c : rowOrd n z r = rowOrd n z [] := c; rw [c] at q; exact absurd q (lt_irrefl _)
     | gt =>
       rw [x] at c
-      have c : (rowE n z []).repr < (rowE n z r).repr := c
+      have c : (rowOrd n z []).repr < (rowOrd n z r).repr := c
       exact absurd (q.trans c) (lt_irrefl _))
   have nil : cvN n [] = List.replicate (cvN n r).length 0 := by
     rw [cvN_len,cvN,show outS n [] = ([],0) from rfl,cvE_nil,List.replicate_succ' (n:=n+1)]
@@ -127,15 +127,15 @@ theorem rowE_lower (n z : ℕ) (r : List ℕ) : (rpN n z).repr ≤ (rowE n z r).
   cases q
 
 /-- **The full order** for two cuts with any lists of rows: the enclosing starts, then the counts. -/
-theorem rowE_order (n n' z z' : ℕ) (r r' : List ℕ) : (rowE n z r).repr < (rowE n' z' r').repr ↔
+theorem rowOrd_order (n n' z z' : ℕ) (r r' : List ℕ) : (rowOrd n z r).repr < (rowOrd n' z' r').repr ↔
     n < n' ∨ n = n' ∧ lexB (addZ1 z (cvN n r)) (addZ1 z' (cvN n' r')) = true := by
-  have far : ∀ {n n' z z' : ℕ} {r r' : List ℕ}, n < n' → (rowE n z r).repr < (rowE n' z' r').repr := by
+  have far : ∀ {n n' z z' : ℕ} {r r' : List ℕ}, n < n' → (rowOrd n z r).repr < (rowOrd n' z' r').repr := by
     intro n n' z z' r r' l
-    obtain ⟨v,h⟩ := rowE_upper n z r
-    exact (h.trans (rpN_depth l v z')).trans_le (rowE_lower n' z' r')
+    obtain ⟨v,h⟩ := rowOrd_upper n z r
+    exact (h.trans (rpN_depth l v z')).trans_le (rowOrd_lower n' z' r')
   rcases Nat.lt_trichotomy n n' with l|rfl|l
   · exact ⟨fun _ => .inl l,fun _ => far l⟩
-  · rw [rowE_val,rowE_val,cvO_lt_iff (by rw [addZ1_len,addZ1_len,cvN_len,cvN_len])
+  · rw [rowOrd_val,rowOrd_val,cvO_lt_iff (by rw [addZ1_len,addZ1_len,cvN_len,cvN_len])
       (by rw [addZ1_len,cvN_len]; omega) (opow_pos _ omega0_pos)]
     exact ⟨fun h => .inr ⟨rfl,h⟩,fun h => (h.resolve_left (lt_irrefl n)).2⟩
   · refine ⟨fun h => absurd (h.trans (far l)) (lt_irrefl _),fun h => ?_⟩
