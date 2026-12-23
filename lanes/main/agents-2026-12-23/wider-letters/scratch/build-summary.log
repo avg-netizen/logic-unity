@@ -1,0 +1,3 @@
+RoadCrossRootWqo{Wtm,War,Wix,Wsy,Wbl,Wnew,Watt,Wwri}: Build completed successfully (6305 jobs). EXIT 0, peak 593888 kB
+RoadCrossRootWqo{Wdec,Wrd,Wex}: Build completed successfully (6329 jobs). EXIT 0, peak 592792 kB
+axiom audit: 43/43 (WqoWideAxioms.lean, on the scratch copies of the same sources), at most propext, Classical.choice, Quot.sound
