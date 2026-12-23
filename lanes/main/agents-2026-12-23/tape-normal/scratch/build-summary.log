@@ -1,0 +1,4 @@
+RoadCrossRootWqoCanon: Build completed successfully (6276 jobs). EXIT 0, peak 289144 kB
+RoadCrossRootWqo{Fac,Step,Parse,Normal}: Build completed successfully (6280 jobs). EXIT 0, peak 426964 kB
+RoadCrossRootWqo{Fine,NormalEx}: Build completed successfully (6303 jobs). EXIT 0, peak 854732 kB
+axiom audits: 7/7 (WqoCanonAxioms.lean), 31/31 (WqoNormalAxioms.lean), 20/20 (WqoFineAxioms.lean), at most propext, Classical.choice, Quot.sound
