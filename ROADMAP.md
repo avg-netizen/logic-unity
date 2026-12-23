@@ -7,7 +7,7 @@ Full arguments and the entry-by-entry audit: [`lanes/astra/R-roadmap-2/REPORT.md
 **Three records, three jobs.** This file decides *which goals* are worked on. Where each proof stands is in the running progress file, now [`lanes/main/full-i1-2026-12-20/PROGRESS.md`](lanes/main/full-i1-2026-12-20/PROGRESS.md). Who holds a target is in `_Inbox/gemini/logic-unity/claims/`. The user's priority and method (`I1-PROGRAMME.md`, "Priority") and the standing user decisions listed under Pruned stand above all three. A proof that meets a target's settling condition retires the target without waiting for another sweep.
 
 Grades: [Lean] filed with a passing check · [lane] checked in a lane file, not filed as a module · [source] read in a paper · [hand] argument, not formalized · [conj] conjecture.
-Most statements marked [Lean] were re-read against their theorems in Astra's audit (533 compiled modules, `lanes/astra/R-roadmap-2/Audit.lean`); the rest are cited as filed. Neither of us rebuilt the sources. Items marked **(user)** are recommendations waiting for a decision, collected at the end.
+Most statements marked [Lean] were re-read against their theorems in Astra's audit (533 compiled modules, `lanes/astra/R-roadmap-2/Audit.lean`); the rest are cited as filed. Neither of us rebuilt the sources. Items marked **(user)** are recommendations waiting for a decision; the user's decisions are collected at the end.
 
 ## Rule for targets
 
@@ -99,7 +99,7 @@ Claim in `_Inbox/gemini/logic-unity/claims/` before starting. Release the claim 
 | Name | Target | Gate |
 |---|---|---|
 | ALL ORDERS | Does a bare moving rank map prove Critical (↔ Tables, A-R1824)? Known: provable from a membership iteration for each countable well-order (A-R2330); implies total F. The all-level test fails for every mover at a least rank [source: Andretta–Dimonte, Claim 4.2], and that rank's own algebra has no root family over an order containing a copy of ℕ, so over no infinite well-order [Lean, `RootTowerRoots`, `no_roots_of_least`]; neither refutes Critical, which does not depend on the mover | A consumer (a whole-domain realization or an unrestricted critical dilator) **and** a new structural argument. Do not search for a mover where it fails |
-| TWO MEASURES | A finite supported language common to both orders of a two-step iteration of a coherent pair, with the comparison square commuting on ground parameters and predecessor-name tests | **(user)** a decision to enter the inner-model axis; an agreed specification of coherence and of the allowed comparison maps |
+| TWO MEASURES | A finite supported language common to both orders of a two-step iteration of a coherent pair, with the comparison square commuting on ground parameters and predecessor-name tests | one measure was approved by the user on 23 December, two were not started; a further decision of the user; an agreed specification of coherence and of the allowed comparison maps |
 | HIGHER ROWS | Order-three pairs with both values outside the proved interval; additive base | a moving consumer, or the WALLS3 reopening condition |
 | TRACK A | One construction with the same arrows and supports on all four families | under total F the same laws are stated and proved for the four families (`RoadCrossRootMainTrack`: `Laws`, `Common`); one construction is not; `Same` waits for `Limit.Exact`, and patterns of resemblance for an action of words on them |
 
@@ -112,7 +112,7 @@ Results stay available. Each row says what would reopen it.
 | **Standing user decisions.** The SHELVED block (ZFC rank existence, G35(a,b), G38, weaker rank hypotheses); WALLS3 parked (2026-12-18); `A = C` demoted (2026-12-18, since proved) | user decisions | the user asks, or the stated reopening condition is met (WALLS3: a description of pure R₃ on `[T·ω^ω, coreBoundN 3)`) |
 | CONE (`B = O`) | done: `rank_bo`, A-R1800, no large-cardinal premise | never; an inverse decoder from ranks to walks would be a new target with its own consumer |
 | HEIGHT (`C = W`), `W = O`, `A = C` | done: A-R1805, 1816, 1819 | never |
-| WILKEN-BRIDGE and further Wilken agreement | its consumer was HEIGHT. Real agreements exist through φ(1,0,0,0,0) and for finite arities below SVO under stated hypotheses (A-R2294–2296, 2317, 2323); μ at all epsilon indices is not identified. **(user)** it was queued by a user decision, so the park needs confirming | a translation target names its source, target and the operation to be transported |
+| WILKEN-BRIDGE and further Wilken agreement | its consumer was HEIGHT. Real agreements exist through φ(1,0,0,0,0) and for finite arities below SVO under stated hypotheses (A-R2294–2296, 2317, 2323); μ at all epsilon indices is not identified. Lowest priority by the user's decision of 23 December: to be taken up when nothing else is left to formalize | a translation target names its source, target and the operation to be transported |
 | ALGEBRA as posed (between-seed mover on the old iterate) | answered: no global solution for that pair (A-R1589); application exists on an enlargement (A-R1660), in the initial model under total F (A-R1625–1629) and on actual rank maps (A-R1841) | never as posed; what survives is RECOVER and WITNESSES |
 | REALIZE (one process) | met under total F with a measure (A-R1626, 1627) | a unique process for a bare tape is wanted (that is WITNESSES) |
 | DESCENT on the BO cone | done: A-R1807–1811, 1922, 1923 | never; across roots it is CROSS-ROOT |
@@ -123,16 +123,19 @@ Results stay available. Each row says what would reopen it.
 | "Mixed covers the valid tapes up to rank", and "R = H" | refuted: C + 1 and each Hₙ are attained by valid tapes and by no Mixed tape [lane]; H is attained and H + ε₀ ≤ U [Lean, `RoadRankADiagonal`] | never; see CROSS-ROOT |
 | Bare comparisons of C_E, C_I, C; more gain values; native wave tables; isolated landmarks; Hardy and Goodstein milestones; formalizing Carlson or Wilken without a consumer; TRIPLES recognition; DIAGONAL | no consumer, as on 17 December | a listed target names the lemma |
 
-## Decisions waiting for the user
+## Decisions of the user, 23 December 2026
 
-1. **Stop rule for CLOSURE** (one more round each, then write the residual and park). Recommended by both of us. Both lines have had this round; only the confirmation is missing.
-2. **Mixed as the first benchmark level**, reported separately from unrestricted tapes, with "finished" withheld until it has least copies, a recovery theorem and a weak-base result. Recommended by both.
-3. **Two scores for least copies:** the unlabelled calculus reports the finite set of minimal charts; the named calculus keeps Carlson-style leastness. A finite set of minima does not count as passing the unique-least-copy test. Recommended by both. It now also decides the case of one measure with moving maps (stage 3).
-4. **Confirm the WILKEN-BRIDGE park.**
-5. **Order of the Active list.** Claude puts RANK first (it is the calibration and decides the scope of CROSS-ROOT); Astra puts WITNESSES level with the closures (half of it, (R), was refuted on 22 December). What is open in both is on the list of targets blocked for Opus 5.6, so the order matters only for a free worker of another model.
-6. **TWO MEASURES:** enter the inner-model axis now, or leave Stages 3 and 4 until a moving level is finished. On 23 December work on one measure (iterates, initial parts, levels of L[N]) went into this axis without a decision; nothing on several measures was started.
+Asked with the page `lanes/main/agents-2026-12-23/decisions/DECISIONS.md`; answered about 14:08 CST. For 1 to 3 the user left the choice to us: "whatever makes the overall programme stronger". What we chose:
 
-One page on these six points, with what is known since and a recommendation for each: `lanes/main/agents-2026-12-23/decisions/DECISIONS.md`.
+1. **CLOSURE.** Both lines had their last round and stay open questions with a written residual. No further round without a new idea. Work that another model already has under way on one of them is not stopped by this.
+2. **Mixed is the first benchmark level**, reported separately from unrestricted tapes. "Finished" is withheld until it passes the whole test in "Where this is going", not only least copies, a recovery theorem and a weak-base result.
+3. **Two scores for least copies:** the unlabelled calculus reports the finite set of minimal charts; the named calculus keeps Carlson-style leastness. A finite set of minima does not count as passing the unique-least-copy test. The same holds for one measure with moving maps (stage 3).
+
+Answered by the user:
+
+4. **WILKEN-BRIDGE:** lowest priority, not closed. To be taken up when there is nothing else to formalize.
+5. **Order of RANK and WITNESSES:** left open by the user. Both stay on the Active list. That a target is blocked for Opus 5.6 agents does not take it off the list, because the user may give it to another agent.
+6. **Inner models:** yes, as recommended: the work on one measure goes on. Two measures are not started; a written specification would come first, then a new decision.
 
 ## When to change course
 
