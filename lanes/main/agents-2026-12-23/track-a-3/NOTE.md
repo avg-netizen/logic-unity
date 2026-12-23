@@ -43,7 +43,7 @@ Name: a pattern on finitely many points of a linear order X with a marked point 
 
 The reason: under the laws the omission of 0 moves every mark (`slot_zero`), and every name is moved by some omission (`Laws.skip_moves`).
 
-**Reading B: coverings between patterns.** They can only raise the value (`value_covering`). A total arrow on all names does not come from one covering.
+**Reading B: coverings between patterns.** They can only raise the value (`value_covering`). A total arrow on all names does not come from one covering. A compatible system of coverings gives a map of the core that preserves R₁, so reading C and `core_no_laws` cover it [hand; remark of audit 25].
 
 **Reading C: any maps of the core that preserve R₁.** Let F be any family whose names have exactly the ordinals below C as values, with equality and order of the values (`OverCore`), and let all words and omissions preserve R₁ (`Keeps`).
 
@@ -54,9 +54,9 @@ The reason: under the laws the omission of 0 moves every mark (`slot_zero`), and
 
 **All other laws can be had together** (`moved_frame`, `moved_split`, `moved_keeps`): the words act on β, β+1, β+2, … as on the critical points and fix every other ordinal. The arrows preserve and reflect R₁ and R₂. This works for β = 0, and for β = a+1 with a ≤₁ a+ω, which exists below C. In the second case the fixed point a is ≤₁ every point that moves (`moved_related`).
 
-`related_marks`: if in such a family one mark is ≤₁ a later one, it is ≤₁ all later marks. Whether this can happen is not settled.
+`related_marks`: if in such a family one mark is ≤₁ a later one, it is ≤₁ all later marks. It can happen: `chained_action` in track-a-4.
 
-Without the condition on R₁: a family over the core with the laws has a name that is no mark (`core_marks_stay`). I stopped there, because more would touch the blocked question.
+Without the condition on R₁: a family over the core with the laws would have a name that is no mark (`core_marks_stay`); no such family is known. I stopped there, because more would touch the blocked question.
 
 ## 3. Weaker laws
 
@@ -77,7 +77,7 @@ So the content is that of `laws_iff` for the names that move, and none for the o
 
 [hand] So a statement for the whole list of the charter would be: each kind of family has a universal member, and finite data decide equality and order there. It would be a list of theorems of one form. Ptykes were not looked at.
 
-[conj] A real action on patterns would take a chain of points in the relation R₂, indexed by an order X, as marks, and let maps of X act on all patterns around the chain. `related_marks` says what such marks look like if the arrows preserve R₁: they are bounded below C. Then the names above and below stay fixed or must move with the chain. This is the next target I would suggest.
+[Settled in `../track-a-4/NOTE.md`: with R₂ this is impossible for infinite X (`two_chain`); with R₁ it works.] A real action on patterns would take a chain of points in the relation R₂, indexed by an order X, as marks, and let maps of X act on all patterns around the chain. `related_marks` says what such marks look like if the arrows preserve R₁: they are bounded below C. Then the names above and below stay fixed or must move with the chain. This is the next target I would suggest.
 
 ## Not covered
 

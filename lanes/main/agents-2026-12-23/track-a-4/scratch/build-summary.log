@@ -1,0 +1,12 @@
+info: LogicUnity/CrossRepo/RoadCrossRootMainTrackOrdForms.lean:434:0: 'LogicUnity.CrossRepo.MainTrack.reuse_follows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11003/11013] Replayed LogicUnity.CrossRepo.RoadCrossRootMainTrackOrdTests
+info: LogicUnity/CrossRepo/RoadCrossRootMainTrackOrdTests.lean:112:0: 'LogicUnity.CrossRepo.MainTrack.plain_words_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootMainTrackOrdTests.lean:113:0: 'LogicUnity.CrossRepo.MainTrack.no_arrow_over_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootMainTrackOrdTests.lean:114:0: 'LogicUnity.CrossRepo.MainTrack.arrow_leaves_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootMainTrackOrdTests.lean:115:0: 'LogicUnity.CrossRepo.MainTrack.nat_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootMainTrackOrdTests.lean:116:0: 'LogicUnity.CrossRepo.MainTrack.OrdLaws.wf_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [11011/11013] Built LogicUnity.CrossRepo.RoadCrossRootMainTrackChainDiagram (7.3s)
+✔ [11012/11013] Built LogicUnity.CrossRepo.RoadCrossRootMainTrackChainValue (5.0s)
+✔ [11013/11013] Built LogicUnity.CrossRepo.RoadCrossRootMainTrackChainFamily (5.8s)
+Build completed successfully (11013 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 616692 kB
