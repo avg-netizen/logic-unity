@@ -55,6 +55,7 @@ def Wd.trees : Wd → List Tr
   | .ptr _ a b => a.trees ++ b.trees
   | .ovr _ a _ _ => a.trees
   | .nst _ a b c => (a.trees ++ b.trees) ++ c.trees
+  | .hi _ w _ => w.trees
 
 /-- The largest part or letter of a word, if it is larger than `D`. -/
 def Wd.max (D : Desc) (e : Wd) : Option Tr :=
@@ -76,6 +77,7 @@ theorem Wd.splits_inc : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k 
   | .cap _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .inn _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .ovr _ _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .hi _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .nst _ _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .ptr _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .cat a b, D, k, c, h, t, m => by
@@ -115,6 +117,22 @@ def spsAt (g : Pat → Option Tr) (j : ℕ) (S : Pat) : List (Sp × ℕ) :=
         else []
     else []) ++ if S.take 2 = epsStep j then [(.eps,2)] else []
 
+/-- The pieces of nested closed words, up to the slot `a`. -/
+def unwT (a : ℕ) : ℕ → ℕ → Wd → Option (List Wd)
+  | 0, _, _ => none
+  | f+1, a0, w => ((w.splits.find? fun q => (q.1.den a0).length == a-a0).map fun q => [q.1,q.2]).orElse
+      fun _ => w.splits.findSome? fun q => match q.2 with
+        | .cap _ v =>
+          let b0 := a0+(q.1.den a0).length
+          if b0 < a then (unwT a f b0 v).map fun l => q.1::l else none
+        | _ => none
+
+/-- The pieces along the right side of one word. -/
+def joinT : List Wd → Option Wd
+  | [] => none
+  | [w] => some w
+  | w::l => (joinT l).map fun e => .cat w e
+
 def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ × Wd) → Option Wd
   | 0, _, _, _ => none
   | _+1, _, [], st => catT st
@@ -128,12 +146,14 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
           if a+1 = pos then some ((a0,Wd.inn s w)::st') else
             ((w.splits.find? fun q => (q.1.den a0).length == a-a0).map fun q =>
               (a0,Wd.ptr s q.1 q.2)::st').orElse fun _ =>
-            w.splits.findSome? fun q => match q.2 with
+            (w.splits.findSome? fun q => match q.2 with
               | .cap _ v =>
                 let b0 := a0+(q.1.den a0).length
                 if b0 < a then (v.splits.find? fun p => (p.1.den b0).length == a-b0).map fun p =>
                   (a0,Wd.nst s q.1 p.1 p.2)::st' else none
-              | _ => none
+              | _ => none).orElse fun _ =>
+            (unwT a a a0 w).bind fun l => if 4 ≤ l.length then
+              (joinT l).map fun w => (a0,Wd.hi s w (l.length-3))::st' else none
           else none
       | _ => none : Option (List (ℕ × Wd))) with
     | some st' => scanT n g f (pos+1) rs st'
@@ -269,6 +289,10 @@ theorem Wd.at_ev : ∀ e : Wd, ∃ N, ∀ n, N ≤ n → e.At n
     obtain ⟨b,k⟩ := x.at_ev
     exact ⟨max a (max b m),fun n l => by
       rw [Wd.At]; exact ⟨h n (by omega),k n (by omega),by omega⟩⟩
+  | .hi s w N => by
+    obtain ⟨a,h⟩ := s.at_ev
+    obtain ⟨b,k⟩ := w.at_ev
+    exact ⟨max a b,fun n l => by rw [Wd.At]; exact ⟨h n (by omega),k n (by omega)⟩⟩
   | .nst s x y w => by
     obtain ⟨a,h⟩ := s.at_ev
     obtain ⟨b,k⟩ := x.at_ev

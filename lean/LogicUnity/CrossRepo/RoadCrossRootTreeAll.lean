@@ -204,6 +204,7 @@ def Wd.Small (D : Desc) : Wd → Prop
   | .ptr _ a b => a.Small D ∧ b.Small D
   | .ovr _ a X n => (∃ f, smallG n X = some f ∧ f ≠ 0) ∧ a.Small D
   | .nst _ a b c => (a.Small D ∧ b.Small D) ∧ c.Small D
+  | .hi _ w N => N+2 ≤ w.wide ∧ w.Small D
 
 def SLt : SKey → SKey → Prop
   | none, some _ => True
@@ -335,6 +336,7 @@ theorem small_pos {f : NONote} (h : f ≠ 0) : 0 < f := by
 
 theorem tow_ne : towNote ≠ 0 := by decide
 
+mutual
 /-- **Every word of small steps has a sum in its largest step.** -/
 theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
   | .one s, h => by
@@ -397,6 +399,20 @@ theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
     obtain ⟨b',s1,k1,c1,t1⟩ := small_top b h.2
     obtain ⟨s2,k2,c2,t2,_⟩ := t.cat t1
     exact ⟨_,s2,k2,c2,t2⟩
+  | .hi s w N, h => by
+    rw [Wd.Small] at h
+    have wd := h.1
+    obtain ⟨w',s2,k2,c2,t2,wd',pe,te⟩ := small_spine w (N+1) wd h.2
+    have g := (s2.jumps t2.key).1
+    have q : ∀ k', Wd.inc (.hi s2 w' N) D k' = absorbS D k' k2 (cnfMulPow c2 (towN N)) := fun k' => by
+      rw [Wd.inc,t2.key,Option.bind_some,t2.inc,Option.bind_some,
+        if_neg (not_or.mpr ⟨t2.sum.ne,not_not.mpr wd'⟩)]
+    refine ⟨.hi s2 w' N,s2,k2,cnfMulPow c2 (towN N),?_,fun X => by simp only [Wd.has]; exact t2.has X,
+      t2.key,t2.small,?_,t2.sum.mul _,fun k' g' lt => ?_,rfl,fun _ =>
+        ⟨by rw [Wd.fin,key_fin t2.key,sameS_refl g],opAmt_mul (small_pos (towN_ne N)) c2⟩⟩
+    · rw [Wd.den,Wd.den,if_pos wd,if_pos wd',te,highS_congr fun j l => pe j l]
+    · rw [q,absorbS_same g]
+    · rw [q,absorbS_low g' g t2.small (t2.sum.mul _).lead lt]
   | .nst _ a b d, h => by
     rw [Wd.Small] at h
     obtain ⟨a',s,k,c,t⟩ := small_top a h.1.1
@@ -429,6 +445,36 @@ theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
         if_neg t2.sum.ne,absorbS_same g]
     · rw [Wd.inc,t2.key,Option.bind_some,hx,Option.bind_some,hy,Option.bind_some,e,
         if_neg t2.sum.ne,absorbS_low g' g t2.small (t2.sum.mul _).lead lt]
+
+theorem small_spine : ∀ (e : Wd) (m : ℕ), m+1 ≤ e.wide → e.Small D → ∃ e' s k c, Top D e e' s k c ∧
+    m+1 ≤ e'.wide ∧ (∀ j, j ≤ m → e'.parts j = e.parts j) ∧ e'.tl m = e.tl m
+  | .cat a b, 0, _, h => by
+    rw [Wd.Small] at h
+    obtain ⟨a',s,k,c,t⟩ := small_top a h.1
+    obtain ⟨b',s1,k1,c1,t1⟩ := small_top b h.2
+    obtain ⟨s2,k2,c2,t2,_⟩ := t.cat t1
+    refine ⟨_,s2,k2,c2,t2,Nat.succ_le_succ (Nat.zero_le _),fun j l => ?_,by rw [Wd.tl,Wd.tl,t1.den]⟩
+    obtain rfl := Nat.le_zero.mp l
+    rw [Wd.parts,Wd.parts,t.den]
+  | .cat a b, m+1, w, h => by
+    rw [Wd.Small] at h
+    obtain ⟨a',s,k,c,t⟩ := small_top a h.1
+    obtain ⟨b',s1,k1,c1,t1,w1,p1,e1⟩ := small_spine b m (Nat.succ_le_succ_iff.mp w) h.2
+    obtain ⟨s2,k2,c2,t2,_⟩ := t.cat t1
+    refine ⟨_,s2,k2,c2,t2,Nat.succ_le_succ w1,fun j l => ?_,by rw [Wd.tl,Wd.tl,e1]⟩
+    cases j with
+    | zero => rw [Wd.parts,Wd.parts,t.den]
+    | succ j => rw [Wd.parts,Wd.parts,p1 j (Nat.succ_le_succ_iff.mp l)]
+  | .one _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .put _ _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .sm _ _ _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .cap _ _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .inn _ _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .ptr _ _ _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .ovr _ _ _ _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .nst _ _ _ _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .hi _ _ _, _, w, _ => absurd w (by simp [Wd.wide])
+end
 
 /-! ## Any word of described steps -/
 
@@ -475,6 +521,7 @@ def Wd.FineW : Wd → Prop
   | .ptr _ a b => a.FineW ∧ b.FineW
   | .ovr _ a X n => (∃ f, smallG n X = some f ∧ f ≠ 0) ∧ a.FineW
   | .nst _ a b c => (a.FineW ∧ b.FineW) ∧ c.FineW
+  | .hi _ w N => N+2 ≤ w.wide ∧ w.FineW
 
 /-- `D` is at least every part and letter in the list. -/
 def Bounds (D : Desc) (l : List Tr) : Prop := ∀ X ∈ l, ∀ w, X.desc.bind asExpr = some w → LeB D w
@@ -506,6 +553,7 @@ theorem fine_small : ∀ e : Wd, e.FineW → Bounds D e.trees → e.Small D
   | .cap _ x, h, b => fine_small x h b
   | .inn _ x, h, b => fine_small x h b
   | .ovr _ x _ _, h, b => ⟨h.1,fine_small x h.2 b⟩
+  | .hi _ w _, h, b => by rw [Wd.Small]; exact ⟨h.1,fine_small w h.2 b⟩
   | .nst _ x y w, h, b => ⟨⟨fine_small x h.1.1 fun X m => b X (List.mem_append_left _
       (List.mem_append_left _ m)),fine_small y h.1.2 fun X m => b X (List.mem_append_left _
       (List.mem_append_right _ m))⟩,fine_small w h.2 fun X m => b X (List.mem_append_right _ m)⟩
@@ -578,6 +626,7 @@ theorem Wd.trees_has : ∀ (e : Wd) {X : Tr}, X ∈ e.trees → e.has X.rows = t
   | .cap _ a, X, h => Wd.trees_has a h
   | .inn _ a, X, h => Wd.trees_has a h
   | .ovr _ a _ _, X, h => Wd.trees_has a h
+  | .hi _ w _, X, h => by simp only [Wd.has]; exact Wd.trees_has w h
   | .nst _ a b c, X, h => Bool.or_eq_true_iff.mpr ((List.mem_append.mp h).imp
       (fun h => Bool.or_eq_true_iff.mpr ((List.mem_append.mp h).imp (Wd.trees_has a) (Wd.trees_has b)))
       (Wd.trees_has c))
