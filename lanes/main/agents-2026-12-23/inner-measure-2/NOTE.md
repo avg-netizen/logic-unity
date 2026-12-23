@@ -8,7 +8,7 @@ Modules, all with the prefix `RoadCrossRootMainCoitLit`: `Lev`, `Tup`, `Normal`,
 
 ## 1. Wrong, empty or missing, first
 
-- **The iteration step by step is not formalized.** Here the iterate along I is defined at once, by functions of finitely many coordinates in I. That this is the direct limit of successive ultrapowers, each by the image of the measure, is not proved here (section 4).
+- **The iteration step by step** is not in the modules of this note. Here the iterate along I is defined at once, by functions of finitely many coordinates in I. That this is the usual iteration is proved in `../successor-step/NOTE.md` (section 4).
 - **The predicate needed a correction on the way.** The earlier notes count a set of ordinals as large if its part below κ is in U. In the iterate this gives a class larger than C_θ. For V itself one needs that the image of κ is θ (`jc_kappa`) and that inclusion passes to the iterate (`sub_iter`). Then V becomes the family of the subsets of θ that contain a club (`den_pred`).
 - **`NormalAt` is weak for δ ≤ κ.** L_δ[V] then has no function on κ, and the final segments of any limit κ satisfy the condition (`normalAt_tails`, audit 24). All theorems here have κ < δ.
 - **No example without a large cardinal** is given. The examples come from a normal measure on all subsets of some well-order.
@@ -53,11 +53,13 @@ Modules, all with the prefix `RoadCrossRootMainCoitLit`: `Lev`, `Tup`, `Normal`,
 1. *Functions of the level against functions with a number:* settled. The iterate is built from all functions κⁿ → L_δ[V] in L_δ[V].
 2. *The length of the iterate is ample:* settled (`iter_ample`).
 
-**Are these the usual iterated ultrapowers of L_δ[V]?** For I with one element the definition is the usual ultrapower by V with functions in L_δ[V] [hand: read off from the definition]. For longer I it is the usual description by functions of finitely many coordinates. *Not proved in Lean*, stated exactly:
+**Are these the usual iterated ultrapowers of L_δ[V]?** Yes. This is now proved in Lean, in `../successor-step/NOTE.md`. An earlier version of this section stated the target too weakly (audit 27): it asked only for an isomorphism at each successor step. Then nothing makes the isomorphisms fit together at limits. The correct statement, for M_α = the iterate along α:
 
-> For α < θ let M_α be the iterate along α, with predicate V_α and κ_α the image of κ. Then M_{α+1} is isomorphic to the ultrapower of M_α by V_α with functions in M_α, and for limit α, M_α is the direct limit of the earlier ones.
+> 1. M_0 is (L_δ[V], ∈, V).
+> 2. There is an isomorphism of M_{α+1} with the ultrapower of M_α by its own predicate that keeps membership and the predicate and carries the map M_α → M_{α+1} given by α ⊂ α+1 to the map x ↦ class of the constant function x. It carries the new point to the class of the identity. The functions are the elements of M_α that are, inside M_α, functions whose domain is the image of κ. Two of them are identified if the element {x : f(x) = g(x)} of M_α has the predicate.
+> 3. For a limit α, also for α = θ, M_α is the direct limit of the earlier M_β with the maps given by the inclusions.
 
-The limit part follows from "finitely many coordinates" [hand]. The successor part is the factor lemma; it is not in the library. Łoś for all formulas is not claimed: it is proved for bounded formulas in the ordinals (`Short.los`), and for membership, equality, inclusion and the predicate on sets.
+Łoś's theorem is proved there for bounded formulas of the language with the predicate, not for all formulas.
 
 ## 5. Well-founded iterates from less than countable completeness [Lean, `Wf`]
 
