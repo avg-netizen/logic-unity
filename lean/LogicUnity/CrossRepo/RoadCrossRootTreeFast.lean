@@ -53,6 +53,7 @@ def Wd.trees : Wd → List Tr
   | .cap _ a => a.trees
   | .inn _ a => a.trees
   | .ptr _ a b => a.trees ++ b.trees
+  | .ovr _ a _ _ => a.trees
 
 /-- The largest part or letter of a word, if it is larger than `D`. -/
 def Wd.max (D : Desc) (e : Wd) : Option Tr :=
@@ -73,6 +74,7 @@ theorem Wd.splits_inc : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k 
   | .sm _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .cap _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .inn _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .ovr _ _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .ptr _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .cat a b, D, k, c, h, t, m => by
     rw [Wd.inc] at h
@@ -116,7 +118,7 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
   | _+1, _, [], st => catT st
   | f+1, pos, r::rs, st =>
     let a := r.1.getD 3 0
-    if r = nodeRow a pos ∧ st.any (fun p => p.1 == a) then
+    (if r = nodeRow a pos ∧ st.any (fun p => p.1 == a) then
       (catT (st.takeWhile fun p => decide (a ≤ p.1))).bind fun w => w.big.bind fun s =>
         scanT n g f (pos+1) rs ((a,.cap s w)::st.dropWhile fun p => decide (a ≤ p.1))
     else match (match st with
@@ -140,7 +142,19 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
                 scanT n g f (pos+l+x+1) (rest.drop (x+1)) ((pos,.sm s X n)::st)
               else (g X).bind fun t => if isPureT t then
                 scanT n g f (pos+l+x+1) (rest.drop (x+1)) ((pos,.put s t)::st) else none
-            else none
+            else none).orElse fun _ =>
+    if st.any (fun p => p.1 == a) then
+      (catT (st.takeWhile fun p => decide (a ≤ p.1))).bind fun w => w.big.bind fun s =>
+        (List.range rs.length).findSome? fun x =>
+          let X := unrel a (pos-a) ((r::rs).take (x+2))
+          if nextOK (pos+x+2) (rs.drop (x+1)) then
+            match smallG n X with
+            | some t => if t = 0 then none else
+                scanT n g f (pos+x+2) (rs.drop (x+1))
+                  ((a,.ovr s w X n)::st.dropWhile fun p => decide (a ≤ p.1))
+            | none => none
+          else none
+    else none
 
 def guessT (n : ℕ) : ℕ → Pat → Option Tr
   | 0, _ => none
@@ -242,6 +256,11 @@ theorem Wd.at_ev : ∀ e : Wd, ∃ N, ∀ n, N ≤ n → e.At n
     obtain ⟨a,h⟩ := s.at_ev
     obtain ⟨b,k⟩ := x.at_ev
     exact ⟨max a b,fun n l => by rw [Wd.At]; exact ⟨h n (by omega),k n (by omega)⟩⟩
+  | .ovr s x _ m => by
+    obtain ⟨a,h⟩ := s.at_ev
+    obtain ⟨b,k⟩ := x.at_ev
+    exact ⟨max a (max b m),fun n l => by
+      rw [Wd.At]; exact ⟨h n (by omega),k n (by omega),by omega⟩⟩
   | .ptr s x y => by
     obtain ⟨a,h⟩ := s.at_ev
     obtain ⟨b,k⟩ := x.at_ev

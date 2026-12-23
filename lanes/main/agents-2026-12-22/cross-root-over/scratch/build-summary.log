@@ -1,0 +1,17 @@
+lake build RoadCrossRootOverEx RoadCrossRootTreeEx
+✔ [6236/6249] Built LogicUnity.CrossRepo.RoadCrossRootOverLaw (8.8s)
+✔ [6237/6249] Built LogicUnity.CrossRepo.RoadCrossRootOverStep (3.5s)
+✔ [6238/6249] Built LogicUnity.CrossRepo.RoadCrossRootTreeSyn (8.2s)
+✔ [6239/6249] Built LogicUnity.CrossRepo.RoadCrossRootTreeRead (7.9s)
+✔ [6240/6249] Built LogicUnity.CrossRepo.RoadCrossRootTreeFast (5.1s)
+✔ [6241/6249] Built LogicUnity.CrossRepo.RoadCrossRootTreeAll (6.1s)
+✔ [6242/6249] Built LogicUnity.CrossRepo.RoadCrossRootTreeOrd (3.7s)
+✔ [6243/6249] Built LogicUnity.CrossRepo.RoadCrossRootTreeJoint (3.1s)
+✔ [6244/6249] Built LogicUnity.CrossRepo.RoadCrossRootTreeEx (4.3s)
+✔ [6245/6249] Built LogicUnity.CrossRepo.RoadCrossRootPtrRead (4.0s)
+✔ [6246/6249] Built LogicUnity.CrossRepo.RoadCrossRootPtrEx (3.4s)
+✔ [6247/6249] Built LogicUnity.CrossRepo.RoadCrossRootDeepEx (2.9s)
+✔ [6248/6249] Built LogicUnity.CrossRepo.RoadCrossRootWriteTape (3.2s)
+✔ [6249/6249] Built LogicUnity.CrossRepo.RoadCrossRootOverEx (2.8s)
+Build completed successfully (6249 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 478168 kB

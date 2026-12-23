@@ -1,0 +1,16 @@
+small letters (some (oadd (oadd (oadd 0 1 0) 1 0) 1 0)) (some (oadd (oadd 0 2 0) 1 0))
+rows 46 69; last rows [([0, 1, 2, 44, 46, 47], 3), ([0, 1, 2, 9, 47, 48], 3), ([0, 1, 2, 47, 48, 49], 3), ([0, 1, 2, 48, 49, 50], 3)]
+treeF 3 overT true
+treeF 3 overT 428 ms
+treeF 3 overL true
+treeF 3 overL 2432 ms
+treeF 0 ptrE true
+treeF 0 ptrE 219 ms
+treeF 0 deepL true
+treeF 0 deepL 154 ms
+treeF 0 deepT true
+treeF 0 deepT 23610 ms
+treeF 60 mixT true
+treeF 60 mixT 295 ms
+treeF 60 letT true
+treeF 60 letT 4600 ms

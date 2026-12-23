@@ -1,5 +1,4 @@
-import LogicUnity.CrossRepo.RoadCrossRootTreeStep
-
+import LogicUnity.CrossRepo.RoadCrossRootOverStep
 /-!
 # CROSS-ROOT: one recursive class of tapes, mixed words at every depth
 
@@ -47,6 +46,7 @@ inductive Wd
   | cap (s : Sp) (a : Wd)
   | inn (s : Sp) (a : Wd)
   | ptr (s : Sp) (a b : Wd)
+  | ovr (s : Sp) (a : Wd) (X : Pat) (n : ℕ)
 end
 
 mutual
@@ -67,6 +67,7 @@ def Wd.den : Wd → ℕ → Pat
   | .cap _ a => capStep a.den
   | .inn _ a => innStep a.den
   | .ptr _ a b => ptrStep a.den b.den
+  | .ovr _ a X _ => Product.placed a.den X
 end
 
 /-- `X` is the position or the coefficient of the step. -/
@@ -83,12 +84,14 @@ def Wd.has (X : Pat) : Wd → Bool
   | .cap _ a => a.has X
   | .inn _ a => a.has X
   | .ptr _ a b => a.has X || b.has X
+  | .ovr _ a _ _ => a.has X
 
 /-- The word is one closed row, with or without an interior pointer. -/
 def Wd.shut : Wd → Bool
   | .cap _ _ => true
   | .inn _ _ => true
   | .ptr _ _ _ => true
+  | .ovr _ _ _ _ => true
   | _ => false
 
 /-- The key of a step; `none` is the ε-step. -/
@@ -147,6 +150,8 @@ def Wd.inc : Wd → Desc → SKey → Option Cnf
       if c.isEmpty = true then none else absorbS D k k' (cnfMulPow c omegaNote)
   | .ptr s a b, D, k => s.key.bind fun k' => (a.inc D k').bind fun c => (b.inc D k').bind fun d =>
       if (cnfAdd c d).isEmpty = true then none else absorbS D k k' (cnfMulPow (cnfAdd c d) omegaNote)
+  | .ovr s a X n, D, k => s.key.bind fun k' => (a.inc D k').bind fun c => (smallG n X).bind fun f =>
+      if c.isEmpty = true ∨ f = 0 then none else absorbS D k k' (cnfMulPow c f)
 /-- The last part of the word is in the step `k`. -/
 def Wd.fin : Wd → SKey → Bool
   | .one s, k => (s.key.map (sameS k)).getD false
@@ -156,6 +161,7 @@ def Wd.fin : Wd → SKey → Bool
   | .cap s _, k => (s.key.map (sameS k)).getD false
   | .inn s _, k => (s.key.map (sameS k)).getD false
   | .ptr s _ _, k => (s.key.map (sameS k)).getD false
+  | .ovr s _ _ _, k => (s.key.map (sameS k)).getD false
 end
 
 /-! ## The ε-step is below every inscribed step -/
@@ -329,6 +335,21 @@ theorem tail_range (h : 0 < β) : tailF G z β ∈ Set.range G := by
 /-- What is proved of the action of a word: every part and letter is reached in one pass. -/
 def Reach (e : Wd) (f : O → O) : Prop := ∀ ⦃X : Pat⦄ ⦃ρ : O⦄, Block X ρ → e.has X = true →
   ∀ r, (ω:O)^r = r → ρ ≤ f r
+
+theorem small_ne_zero {f : NONote} (h : f ≠ 0) : f.repr ≠ 0 := fun r =>
+  h (le_antisymm (not_lt.mp fun q => by
+    have q : (0:NONote).repr < f.repr := q
+    rw [r] at q
+    exact absurd q not_lt_zero) (not_lt.mp fun q => by
+    have q : f.repr < (0:NONote).repr := q
+    exact absurd q not_lt_zero))
+
+theorem small_ne_one {f : NONote} (h : f ≠ 0) : (ω:O)^f.repr ≠ 1 :=
+  (one_lt_opow.mpr ⟨one_lt_omega0,small_ne_zero h⟩).ne'
+
+theorem small_log {f : NONote} (h : f ≠ 0) : Ordinal.log ω ((ω:O)^f.repr) ≠ 0 := by
+  rw [log_pow]
+  exact small_ne_zero h
 
 /-! ## Soundness -/
 
@@ -565,6 +586,28 @@ theorem Wd.spec : ∀ (e : Wd) {D : Desc} {k : SKey} {L : ℕ → Pat} {c : Cnf}
       exact ptrStep_exact j' er (A r zr er).pass (B r zr er).pass (va ▸ ps) ma mb
     exact absorbS_spec ok g g' jl j' dz ez (gc.mul _) (fun r zr er => (x r zr er).pass j' er
       (segment_ptr ma.seg mb.seg) (by rw [vv]; exact mul_pos ps (opow_pos _ omega0_pos))) x h
+  | .ovr s a X n, D, k, L, c, z, ok, g, jl, dz, ez, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨f,hf,h⟩ := Option.bind_eq_some_iff.mp h
+    split at h
+    · cases h
+    next ne =>
+    obtain ⟨ne,f0⟩ := not_or.mp ne
+    obtain ⟨g',j'⟩ := Sp.jumps s hk
+    have gc := (Wd.spec a ok g' j' dz ez hc).good
+    have vv := (cnfMulPow_spec gc.sorted f).2
+    have ps := val_pos_ne ne
+    rw [Wd.den,Wd.fin,key_fin hk]
+    have x : ∀ r, z ≤ r → (ω:O)^r = r → Exact (fnS k') r (Product.placed a.den X) (cnfVal εF
+        (cnfMulPow c' f)) := fun r zr er => by
+      rw [vv]
+      exact (Wd.spec a ok g' j' (dz.trans zr) er hc).pass.over j' er ps (smallG_sound hf)
+        (small_ne_one f0)
+    have sg := (Wd.spec a ok g' j' dz ez hc).pass.seg.placed X
+    exact absorbS_spec ok g g' jl j' dz ez (gc.mul _) (fun r zr er => (x r zr er).pass j' er sg
+      (by rw [vv]; exact mul_pos ps (opow_pos _ omega0_pos))) x h
 /-- **Every described word acts monotonically and goes above its parts and letters in one
 pass**, whatever their size. -/
 theorem Wd.moves : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k = some c →
@@ -635,6 +678,14 @@ theorem Wd.moves : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k = som
     rcases Bool.or_eq_true_iff.mp hs with hs|hs
     · exact (rf hX hs r er).trans (mg.le _)
     · exact (rg hX hs r er).trans (mg.mono (mf.le r))
+  | .ovr s a X n, D, k, c, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨t,ht,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨f,mf,rf⟩ := Wd.moves a hc
+    exact ⟨_,by rw [Wd.den]; exact mf.over (smallG_sound ht),fun X ρ hX hs r er =>
+      (rf hX hs r er).trans ((powF_zero f r).symm.le.trans (powF_le mf.mono mf.le zero_le r))⟩
 /-- **A closed row acts the same over every base up to its largest part.** -/
 theorem Wd.shuts : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.shut = true → e.inc D k = some c →
     ∃ F, Moves e.den F ∧ ∀ ⦃X : Pat⦄ ⦃ρ : O⦄, Block X ρ → e.has X = true → ∀ r, (ω:O)^r = r →
@@ -667,6 +718,17 @@ theorem Wd.shuts : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.shut = true �
     rcases Bool.or_eq_true_iff.mp hs with hs|hs
     · exact (rf hX hs r er).trans (mg.le _)
     · exact (rg hX hs r er).trans (mg.mono (mf.le r))
+  | .ovr s a X n, D, k, c, _, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨t,ht,h⟩ := Option.bind_eq_some_iff.mp h
+    split at h
+    · cases h
+    next ne =>
+    obtain ⟨f,mf,rf⟩ := Wd.moves a hc
+    refine ⟨_,by rw [Wd.den]; exact mf.over (smallG_sound ht),fun X ρ hX hs r er l =>
+      mf.pow_const (small_log (not_or.mp ne).2) l (rf hX hs r er)⟩
 end
 
 end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

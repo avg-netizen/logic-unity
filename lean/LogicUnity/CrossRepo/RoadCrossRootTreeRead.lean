@@ -62,7 +62,7 @@ def atomT (n : ℕ) (g : Pat → Option Desc) (D : Desc) (h : Option Pat) (k : S
         (smallG n X).bind fun f => absorbS D k x.key [(none,f)] else none else none
 
 /-- A closed row, with or without an interior pointer; `rec` reads the word inside. -/
-def shutT (rec : Bool → Option Pat → SKey → ℕ → Pat → Option Cnf) (cs : List SCand) (D : Desc)
+def shutT (n : ℕ) (rec : Bool → Option Pat → SKey → ℕ → Pat → Option Cnf) (cs : List SCand) (D : Desc)
     (b : Bool) (h : Option Pat) (k : SKey) (j : ℕ) (S : Pat) : Option Cnf :=
   cs.findSome? fun x => if b = true ∧ sameS k x.key = false then none else
     let fin := fun (c : Cnf) (f : NONote) =>
@@ -71,7 +71,7 @@ def shutT (rec : Bool → Option Pat → SKey → ℕ → Pat → Option Cnf) (c
     let W := T.dropLast
     (if S = T ++ [nodeRow j (j+T.length)] then (rec false h x.key j T).bind fun c => fin c nOne
       else none).orElse fun _ =>
-    if T = W ++ [nodeRow j (j+W.length)] then
+    (if T = W ++ [nodeRow j (j+W.length)] then
       (if S = T ++ [nodeRow (j+W.length) (j+W.length+1)] then
         (rec false h x.key j W).bind fun c => fin c omegaNote else none).orElse fun _ =>
       (List.range W.length).findSome? fun q =>
@@ -79,7 +79,12 @@ def shutT (rec : Bool → Option Pat → SKey → ℕ → Pat → Option Cnf) (c
           (rec false t.1 x.key j (W.take q)).bind fun a =>
             (rec false t.2 x.key (j+q) (W.drop q)).bind fun b => fin (cnfAdd a b) omegaNote
         else none
-    else none
+    else none).orElse fun _ =>
+    (List.range S.length).findSome? fun m =>
+      let X := unl (j-3) (j-4+m) (S.drop m)
+      if S = S.take m ++ relabel (j-3) (j-4+m) X then (smallG n X).bind fun f =>
+        if f = 0 then none else (rec false h x.key j (S.take m)).bind fun c => fin c f
+      else none
 
 /-- Read a word relative to the step `k`. With `b`, its last part must be in the step `k`. With
 `h = some X`, the rows `X` must be a part or letter of it. -/
@@ -89,7 +94,7 @@ def wordT (n : ℕ) (g : Pat → Option Desc) (cs : List SCand) (D : Desc) :
   | f+1, b, h, k, j, S =>
     (cs.findSome? fun x => if b = true ∧ sameS k x.key = false then none else
       atomT n g D h k x j S).orElse fun _ =>
-    (shutT (wordT n g cs D f) cs D b h k j S).orElse fun _ =>
+    (shutT n (wordT n g cs D f) cs D b h k j S).orElse fun _ =>
     (List.range S.length).findSome? fun m => (splits h).findSome? fun t =>
       (wordT n g cs D f false t.1 k j (S.take m)).bind fun a =>
         (wordT n g cs D f b t.2 k (j+m) (S.drop m)).map fun b => cnfAdd a b
@@ -109,7 +114,7 @@ def rowT (n : ℕ) (g : Pat → Option Desc) (o : Op) (D : Desc) (j : ℕ) (S : 
   (boundsT cs j S).findSome? fun X => ((g X).bind asExpr).bind fun w =>
     if (cmpG D (pureD w) != .gt) = true then cs.findSome? fun x =>
       (if o = .opn then
-        shutT (wordT n g cs (pureD w) (S.length+1)) cs (pureD w) true (some X) x.key j S
+        shutT n (wordT n g cs (pureD w) (S.length+1)) cs (pureD w) true (some X) x.key j S
       else wordT n g cs (pureD w) (S.length+1) false (some X) x.key j S).bind
         (finS o x.key (pureD w))
     else none
@@ -144,6 +149,7 @@ def Wd.At (n : ℕ) : Wd → Prop
   | .cap s a => s.At n ∧ a.At n
   | .inn s a => s.At n ∧ a.At n
   | .ptr s a b => s.At n ∧ a.At n ∧ b.At n
+  | .ovr s a _ m => s.At n ∧ a.At n ∧ m ≤ n
 end
 
 def TreesT (n : ℕ) (g : Pat → Option Desc) : Prop :=
@@ -262,7 +268,7 @@ theorem shutT_tree {rec : Bool → Option Pat → SKey → ℕ → Pat → Optio
     {qq : Option Pat} (hc : ∀ x ∈ cs, StepOK n x)
     (hr : ∀ q k j S {c : Cnf}, rec false q k j S = some c →
       ∃ e : Wd, e.At n ∧ e.den j = S ∧ e.inc D k = some c ∧ wants q (fun X => e.has X) = true)
-    (h : shutT rec cs D b qq k j S = some c) :
+    (h : shutT n rec cs D b qq k j S = some c) :
     ∃ e : Wd, e.At n ∧ e.den j = S ∧ e.inc D k = some c ∧ (b = true → e.fin k = true) ∧
       wants qq (fun X => e.has X) = true ∧ e.shut = true := by
   obtain ⟨x,hx,h⟩ := List.exists_of_findSome?_eq_some h
@@ -279,6 +285,28 @@ theorem shutT_tree {rec : Bool → Option Pat → SKey → ℕ → Pat → Optio
     refine ⟨.cap s a,by rw [Wd.At]; exact ⟨as,aa⟩,by rw [Wd.den,capStep,da]; exact er.symm,?_,
       fun hb => by rw [Wd.fin,key_fin ks]; exact q hb,by simp only [Wd.has]; exact wa,rfl⟩
     rw [Wd.inc,ks,Option.bind_some,ia]; exact h
+  rcases orElse_split h with h|h
+  swap
+  · obtain ⟨m,hm,h⟩ := List.exists_of_findSome?_eq_some h
+    split at h
+    swap
+    · cases h
+    next er =>
+    obtain ⟨f,hf,h⟩ := Option.bind_eq_some_iff.mp h
+    split at h
+    · cases h
+    next f0 =>
+    obtain ⟨c',hw,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨a,aa,da,ia,wa⟩ := hr _ _ _ _ hw
+    refine ⟨.ovr s a (unl (j-3) (j-4+m) (S.drop m)) n,by rw [Wd.At]; exact ⟨as,aa,le_rfl⟩,by
+      rw [Wd.den,Product.placed,da,take_len hm]; exact er.symm,?_,
+      fun hb => by rw [Wd.fin,key_fin ks]; exact q hb,by simp only [Wd.has]; exact wa,rfl⟩
+    split at h
+    · cases h
+    next ne =>
+    rw [Wd.inc,ks,Option.bind_some,ia,Option.bind_some,hf,Option.bind_some,
+      if_neg (not_or.mpr ⟨ne,f0⟩)]
+    exact h
   split at h
   swap
   · cases h
@@ -416,6 +444,7 @@ def Wd.atoms : Wd → List Sp
   | .cap _ a => a.atoms
   | .inn _ a => a.atoms
   | .ptr _ a b => a.atoms ++ b.atoms
+  | .ovr _ a _ _ => a.atoms
 
 theorem Sp.pos (s : Sp) (j : ℕ) : 0 < (s.step j).length := by
   cases s with
@@ -433,6 +462,8 @@ theorem Wd.pos : ∀ (e : Wd) (j : ℕ), 0 < (e.den j).length
   | .cap _ a, j => by rw [Wd.den,capStep,List.length_append]; exact Nat.succ_pos _
   | .inn _ a, j => by rw [Wd.den,innStep,List.length_append]; exact Nat.succ_pos _
   | .ptr _ a b, j => by rw [Wd.den,ptrStep,List.length_append]; exact Nat.succ_pos _
+  | .ovr _ a X _, j => by
+    rw [Wd.den,Product.placed,List.length_append]; exact Nat.add_pos_left (a.pos j) _
 
 theorem absorbS_ne (gk : KGoodS k) (g' : KGoodS k') (h : absorbS D k k' c = some d)
     (ne : d.isEmpty ≠ true) : k' = k := by
@@ -506,6 +537,16 @@ theorem Wd.occ : ∀ (e : Wd) {k : SKey} {c : Cnf}, KGoodS k → e.inc D k = som
     next ne' =>
     obtain rfl := absorbS_ne gk (s.jumps hk).1 h ne
     exact Wd.occ a gk hc ne'
+  | .ovr s a X n, k, c, gk, h, ne => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨f,_,h⟩ := Option.bind_eq_some_iff.mp h
+    split at h
+    · cases h
+    next ne' =>
+    obtain rfl := absorbS_ne gk (s.jumps hk).1 h ne
+    exact Wd.occ a gk hc (not_or.mp ne').1
   | .ptr s a b, k, c, gk, h, ne => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -551,6 +592,10 @@ theorem Wd.occ_rows : ∀ (e : Wd) {s : Sp}, s ∈ e.atoms → ∀ j, ∃ A R,
     obtain ⟨A,R,e⟩ := Wd.occ_rows a h j
     exact ⟨A,R ++ ([nodeRow j (j+(a.den j).length)] ++ [_]),by
       rw [Wd.den,innStep,capStep,← List.append_assoc,e,← List.append_assoc]⟩
+  | .ovr _ a X _, x, h, j => by
+    obtain ⟨A,R,e⟩ := Wd.occ_rows a h j
+    exact ⟨A,R ++ relabel (j-3) (j-4+(a.den j).length) X,by
+      rw [Wd.den,Product.placed,← List.append_assoc,e]⟩
   | .ptr _ a b, x, h, j => by
     rcases List.mem_append.mp h with h|h
     · obtain ⟨A,R,e⟩ := Wd.occ_rows a h j
@@ -573,6 +618,7 @@ theorem Wd.at_atoms : ∀ (e : Wd) {s : Sp}, e.At n → s ∈ e.atoms → s.At n
     exact (List.mem_append.mp h).elim (x.at_atoms a.1) (y.at_atoms a.2)
   | .cap _ x, _, a, h => by rw [Wd.At] at a; exact x.at_atoms a.2 h
   | .inn _ x, _, a, h => by rw [Wd.At] at a; exact x.at_atoms a.2 h
+  | .ovr _ x _ _, _, a, h => by rw [Wd.At] at a; exact x.at_atoms a.2.1 h
   | .ptr _ x y, _, a, h => by
     rw [Wd.At] at a
     exact (List.mem_append.mp h).elim (x.at_atoms a.2.1) (y.at_atoms a.2.2)
@@ -717,7 +763,7 @@ theorem shutT_complete {cs : List SCand} (ok : D.Ok) (H : CompAt n g cs D K f) (
     (sh : e.shut = true) {q : Option Pat} (h : AtT D.rank j) (a : e.At n) (mem : e.In cs)
     (fi : b = true → e.fin k = true) (wa : wants q (fun X => e.has X) = true)
     (he : e.inc D k = some c) (l : (e.den j).length < f+1) (lK : (e.den j).length ≤ K) :
-    (shutT (wordT n g cs D f) cs D b q k j (e.den j)).isSome = true := by
+    (shutT n (wordT n g cs D f) cs D b q k j (e.den j)).isSome = true := by
   cases e with
   | one s => cases sh
   | put s X => cases sh
@@ -771,7 +817,7 @@ theorem shutT_complete {cs : List SCand} (ok : D.Ok) (H : CompAt n g cs D K f) (
     rw [shutT,List.findSome?_isSome_iff]
     refine ⟨t,ht,?_⟩
     rw [guard_pass (by rw [kt]; exact fi)]
-    refine isSome_orElse ?_
+    refine isSome_orElse (isSome_orElse' ?_)
     rw [List.dropLast_concat,List.dropLast_concat,if_pos rfl]
     refine isSome_orElse' ?_
     rw [if_pos rfl,kt,
@@ -779,6 +825,41 @@ theorem shutT_complete {cs : List SCand} (ok : D.Ok) (H : CompAt n g cs D K f) (
       Option.bind_some]
     dsimp only
     rw [if_neg ne,he]
+    rfl
+  | ovr s x X m =>
+    rw [Wd.inc] at he
+    obtain ⟨k',hk,he⟩ := Option.bind_eq_some_iff.mp he
+    obtain ⟨c',hc',he⟩ := Option.bind_eq_some_iff.mp he
+    obtain ⟨t',ht',he⟩ := Option.bind_eq_some_iff.mp he
+    split at he
+    · cases he
+    next ne =>
+    obtain ⟨ne,f0⟩ := not_or.mp ne
+    rw [Wd.fin,key_fin hk] at fi
+    simp only [Wd.has] at wa
+    rw [Wd.At] at a
+    obtain ⟨g',j'⟩ := s.jumps hk
+    obtain ⟨y,hy,ky⟩ := x.occ g' hc' ne
+    obtain ⟨t,ht,_,kt,_⟩ := mem y hy k' ky
+    have pX : 0 < X.length := by
+      rcases X.eq_nil_or_concat with rfl|⟨A,r,rfl⟩
+      · exact absurd (hasRankRaw_unique (smallG_sound ht').rank unit.rank) (small_ne_one f0)
+      · simp
+    have px := x.pos j
+    have e1 : (Wd.ovr s x X m).den j =
+        x.den j ++ relabel (j-3) (j-4+(x.den j).length) X := by rw [Wd.den]; rfl
+    rw [e1] at l lK ⊢
+    rw [List.length_append,relabel_len] at l lK
+    rw [shutT,List.findSome?_isSome_iff]
+    refine ⟨t,ht,?_⟩
+    rw [guard_pass (by rw [kt]; exact fi)]
+    refine isSome_orElse (isSome_orElse (range_hit (m:=(x.den j).length)
+      (by rw [List.length_append,relabel_len]; omega) ?_))
+    dsimp only
+    rw [List.drop_left,List.take_left,unl_relabel,if_pos rfl,smallG_mono a.2.2 ht',Option.bind_some,
+      if_neg f0,kt,
+      H x false q k' _ j g' j' h a.2.1 mem (fun q => by cases q) wa hc' (by omega) (by omega),
+      Option.bind_some,if_neg ne,he]
     rfl
   | ptr s x x' =>
     rw [Wd.inc] at he
@@ -808,7 +889,7 @@ theorem shutT_complete {cs : List SCand} (ok : D.Ok) (H : CompAt n g cs D K f) (
     rw [shutT,List.findSome?_isSome_iff]
     refine ⟨t,ht,?_⟩
     rw [guard_pass (by rw [kt]; exact fi)]
-    refine isSome_orElse ?_
+    refine isSome_orElse (isSome_orElse' ?_)
     rw [List.dropLast_concat,List.dropLast_concat,if_pos rfl]
     refine isSome_orElse (range_hit (m:=A.length) (by rw [List.length_append]; omega) ?_)
     rw [if_pos rfl,List.findSome?_isSome_iff]
@@ -899,6 +980,11 @@ theorem wordT_complete (tg : TreesT n g) (hg : FullT n K g) {cs : List SCand}
     rw [wordT]
     exact isSome_orElse (isSome_orElse' (shutT_complete ok
       (fun e' => wordT_complete tg hg hc ok e' f) _ rfl h a mem fi wa he l lK))
+  | .ovr s x X m, f+1, b, q, k, L, j, c, gk, jl, h, a, mem, fi, wa, he, l, lK => by
+    refine wordT_value tg hc ok gk jl h he ?_
+    rw [wordT]
+    exact isSome_orElse (isSome_orElse' (shutT_complete ok
+      (fun e' => wordT_complete tg hg hc ok e' f) _ rfl h a mem fi wa he l lK))
   | .ptr s x y, f+1, b, q, k, L, j, c, gk, jl, h, a, mem, fi, wa, he, l, lK => by
     refine wordT_value tg hc ok gk jl h he ?_
     rw [wordT]
@@ -965,6 +1051,11 @@ theorem Wd.atoms_key : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.inc D k = some c →
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨c',hc,_⟩ := Option.bind_eq_some_iff.mp h
     exact Wd.atoms_key a hc t m
+  | .ovr s a X n, k, c, h, t, m => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨c',hc,_⟩ := Option.bind_eq_some_iff.mp h
+    exact Wd.atoms_key a hc t m
   | .ptr s a b, k, c, h, t, m => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -1005,6 +1096,12 @@ theorem Wd.has_rows : ∀ (e : Wd) {X : Pat}, e.has X = true → ∃ s ∈ e.ato
     obtain ⟨A,R,e⟩ := h j
     exact ⟨A,R ++ ([nodeRow j (j+(a.den j).length)] ++ [_]),by
       rw [Wd.den,innStep,capStep,← List.append_assoc,e,← List.append_assoc]⟩
+  | .ovr _ a Y _, X, h => by
+    obtain ⟨s,m,h⟩ := Wd.has_rows a h
+    refine ⟨s,m,h.imp id fun h j => ?_⟩
+    obtain ⟨A,R,e⟩ := h j
+    exact ⟨A,R ++ relabel (j-3) (j-4+(a.den j).length) Y,by
+      rw [Wd.den,Product.placed.eq_def a.den,← List.append_assoc,e]⟩
   | .ptr _ a b, X, h => by
     rcases Bool.or_eq_true_iff.mp h with h|h
     · obtain ⟨s,m,h⟩ := Wd.has_rows a h
@@ -1187,7 +1284,7 @@ theorem readT_complete (n : ℕ) : ∀ k, FullT n k (readT n k)
       have at' : AtT (pureD w).rank (slot U.rows) :=
         ⟨_,_,b1,by rw [List.length_append]; omega,slot_gt rU.len,by rw [slot_add]; omega,e1,by
           rw [pureD_rank,← ew]; exact rf rX.block hs _ E.rank_eps⟩
-      have key : (if o = .opn then shutT (wordT n (readT n k)
+      have key : (if o = .opn then shutT n (wordT n (readT n k)
           (none :: (cands (readT n k) (slot U.rows) (e.den (slot U.rows))).map some) (pureD w)
             ((e.den (slot U.rows)).length+1))
           (none :: (cands (readT n k) (slot U.rows) (e.den (slot U.rows))).map some) (pureD w) true

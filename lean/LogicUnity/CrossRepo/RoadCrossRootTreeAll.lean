@@ -202,6 +202,7 @@ def Wd.Small (D : Desc) : Wd → Prop
   | .cap _ a => a.Small D
   | .inn _ a => a.Small D
   | .ptr _ a b => a.Small D ∧ b.Small D
+  | .ovr _ a X n => (∃ f, smallG n X = some f ∧ f ≠ 0) ∧ a.Small D
 
 def SLt : SKey → SKey → Prop
   | none, some _ => True
@@ -327,6 +328,10 @@ theorem Top.cat {a b a' b' : Wd} {s s1 : Sp} {k k1 : SKey} {c c1 : Cnf} (t : Top
     · rw [Wd.inc,t.inc,Option.bind_some,t1.low k g l]; rfl
     · rw [Wd.inc,t.low k' g' l',Option.bind_some,t1.low k' g' (l.trans l')]; rfl
 
+theorem small_pos {f : NONote} (h : f ≠ 0) : 0 < f := by
+  change (0:NONote).repr < f.repr
+  exact pos_iff_ne_zero.mpr (small_ne_zero h)
+
 /-- **Every word of small steps has a sum in its largest step.** -/
 theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
   | .one s, h => by
@@ -369,6 +374,19 @@ theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
         opAmt_mul omega_pos_note c⟩⟩
     · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,absorbS_same g]
     · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,
+        absorbS_low g' g t.small (t.sum.mul _).lead lt]
+  | .ovr _ a X n, h => by
+    rw [Wd.Small] at h
+    obtain ⟨⟨f,hf,f0⟩,h⟩ := h
+    obtain ⟨a',s,k,c,t⟩ := small_top a h
+    have g := (s.jumps t.key).1
+    have ne : ¬ (c.isEmpty = true ∨ f = 0) := not_or.mpr ⟨t.sum.ne,f0⟩
+    refine ⟨.ovr s a' X n,s,k,cnfMulPow c f,by rw [Wd.den,Wd.den,t.den],t.has,t.key,t.small,?_,
+      t.sum.mul _,fun k' g' lt => ?_,rfl,fun _ => ⟨by rw [Wd.fin,key_fin t.key,sameS_refl g],
+        opAmt_mul (small_pos f0) c⟩⟩
+    · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,hf,Option.bind_some,if_neg ne,
+        absorbS_same g]
+    · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,hf,Option.bind_some,if_neg ne,
         absorbS_low g' g t.small (t.sum.mul _).lead lt]
   | .cat a b, h => by
     rw [Wd.Small] at h
@@ -433,6 +451,7 @@ def Wd.FineW : Wd → Prop
   | .cap _ a => a.FineW
   | .inn _ a => a.FineW
   | .ptr _ a b => a.FineW ∧ b.FineW
+  | .ovr _ a X n => (∃ f, smallG n X = some f ∧ f ≠ 0) ∧ a.FineW
 
 /-- `D` is at least every part and letter in the list. -/
 def Bounds (D : Desc) (l : List Tr) : Prop := ∀ X ∈ l, ∀ w, X.desc.bind asExpr = some w → LeB D w
@@ -463,6 +482,7 @@ theorem fine_small : ∀ e : Wd, e.FineW → Bounds D e.trees → e.Small D
       fine_small y h.2 fun X m => b X (List.mem_append_right _ m)⟩
   | .cap _ x, h, b => fine_small x h b
   | .inn _ x, h, b => fine_small x h b
+  | .ovr _ x _ _, h, b => ⟨h.1,fine_small x h.2 b⟩
   | .ptr _ x y, h, b => ⟨fine_small x h.1 fun X m => b X (List.mem_append_left _ m),
       fine_small y h.2 fun X m => b X (List.mem_append_right _ m)⟩
 
@@ -531,6 +551,7 @@ theorem Wd.trees_has : ∀ (e : Wd) {X : Tr}, X ∈ e.trees → e.has X.rows = t
       ((List.mem_append.mp h).imp (Wd.trees_has a) (Wd.trees_has b))
   | .cap _ a, X, h => Wd.trees_has a h
   | .inn _ a, X, h => Wd.trees_has a h
+  | .ovr _ a _ _, X, h => Wd.trees_has a h
   | .ptr _ a b, X, h => Bool.or_eq_true_iff.mpr
       ((List.mem_append.mp h).imp (Wd.trees_has a) (Wd.trees_has b))
 
