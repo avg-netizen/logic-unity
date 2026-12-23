@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainCoitPart.Audit30.big_iff' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit30.iter_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit30.iter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit30.earlier_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
