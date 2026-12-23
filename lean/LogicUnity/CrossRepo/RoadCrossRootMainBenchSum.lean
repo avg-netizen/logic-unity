@@ -15,7 +15,7 @@ iterates that come from an increasing map of the index orders.
 * `sums_front`: along ω a program lists the minimal copies.
 * `sums_common`: two index orders embed in one.
 
-`Recover` is left open. The known theorem on recovery with sums (`MainMeasSum.recover_plus`) asks that a map keeps the maps
+`Recover` fails: `sums_not_recover` in `BenchSumRec`. The known theorem on recovery with sums (`MainMeasSum.recover_plus`) asks that a map keeps the maps
 x ↦ x·ω^(ω^j) as well, and these are not facts of the patterns here.
 -/
 
@@ -165,7 +165,7 @@ theorem sums_front : (sums r h).Front ⟨ℕ⟩ := by
 
 /-! ### Embeddings -/
 
-/-- Shifts carry copies to copies: one half of `Recover`. The other half is not proved. -/
+/-- Shifts carry copies to copies: one half of `Recover`. The other half fails (`sums_not_recover` in `BenchSumRec`). -/
 theorem sums_carries {w w' : Idx} {g : (plus r h).Iter w.I → (plus r h).Iter w'.I} (hg : (sums r h).Emb w w' g) :
     (sums r h).Carries w w' g := by
   obtain ⟨σ, hσ, rfl⟩ := hg

@@ -10,7 +10,7 @@ F: Laver's F is total (`Leveled`).
 2. **"Mixed passes" can be made true by a trick and must not be quoted.** With the rank of a tape as its one point and one copy, all five parts hold as soon as `MixedOcc` is proved (audit 26, `mixed_tag`). It is proved now. This is not the level `charts`.
 3. **`mixedOcc` is short.** The parser `decode` was already proved `Computable` in `RoadCrossRootMainCompSyn`, and `decode_spec` was there too; the theorem puts them together.
 4. **The lists for valid tapes need F.** The program for the bound searches until it finds a chart; only F says that it ends. No running time is given, and the program is not one to run.
-5. **Recovery for order and addition is open.** See below.
+5. **Recovery for order and addition fails** (settled later, `sums_not_recover`). See below.
 6. **The condition "finite language" does not repair `Passes`.** It excludes plain constants, but also the order calculus of one measure, and it lets the same trick through in another form.
 
 ## 1. Mixed: occurrence
@@ -34,7 +34,7 @@ Patterns: finitely many points with signed facts x a < x b, x a + x b = x c, "cl
 - `sums_occ`: occurrence is decidable along every index order, finite ones included; `sums_occurs_eq`: all infinite ones have the same patterns.
 - `sums_front`: second score along ω. Along other orders: open.
 - `sums_carries`: shifts carry copies to copies. `sums_common`: two index orders embed in one (they are put one after the other).
-- **`Recover` is open.** `recover_plus` characterizes the shifts as the maps that keep sums, 1, closed points **and the maps x ↦ x·ω^(ω^j)**. The last are not facts of these patterns. `raise_map` keeps order, sums, 1, the seeds and closed points and is not a shift, which suggests that `Recover` fails for these patterns [hand]; whether that map also reflects "closed" was not checked, and nothing is stated. `measure-calculus-4` works on patterns with these maps.
+- **`Recover` fails** (`sums_not_recover` in `BenchSumRec`, added with the target `level-example`), between any two index orders with an increasing map from the first to the second: the map `raise` keeps and reflects order, sums, 1 and closed points (`raiseP_facts`) and is not a shift (`raiseP_moves`). `recover_plus` characterizes the shifts among the maps that keep the maps x ↦ x·ω^(ω^j) as well; these are not facts of these patterns.
 
 ## 4. A condition against constants (question from audit 26)
 
@@ -63,7 +63,7 @@ The other rows are as in `benchmark-test/NOTE.md`.
 |---|---|---|---|---|---|---|---|
 | **All valid tapes**, charts in ℕ | F: `charts_occ` | **fails** under F: `valid_not_least` | **fails** under F | **fails** under F | open (RECOVER) | F: **`valid_front`** | one world |
 | **Mixed**, base ε, charts in ℕ | F: **`mixed_occ`** | open (`MixedLeast`); the stem: `stem_least_copy` | least charts: open; ranks: `mixed_compare` | least charts: open; ranks: `mixed_agree` | open (RECOVER) | F: **`mixed_front`** | one world |
-| **Order and addition of one measure** (`sums`), all index orders in `Type` | `sums_occ` | **fails** everywhere: `sums_not_least` | **fails**: `sums_not_compare` | **fails**: `sums_not_agree` | open, see 3 | along ω: `sums_front`; other orders: open | `sums_common` |
+| **Order and addition of one measure** (`sums`), all index orders in `Type` | `sums_occ` | **fails** everywhere: `sums_not_least` | **fails**: `sums_not_compare` | **fails**: `sums_not_agree` | **fails**: `sums_not_recover` | along ω: `sums_front`; other orders: open | `sums_common` |
 
 ## Proposed text for ROADMAP.md (not edited here; not audited)
 
@@ -73,7 +73,7 @@ In the paragraph "The part that can be stated …", instead of "with constants a
 
 After the sentence on patterns with one moving map:
 
-> Order with addition of one measure fails the first score along every index order (`sums_not_least`), has decidable occurrence along every index order (`sums_occ`) and the second score along ω (`sums_front`); recovery is open. Under total F all valid tapes, and Mixed among them, have decidable occurrence and the second score with charts as copies (`valid_front`, `mixed_occ`, `mixed_front`).
+> Order with addition of one measure fails the first score along every index order (`sums_not_least`), has decidable occurrence along every index order (`sums_occ`) and the second score along ω (`sums_front`); recovery fails (`sums_not_recover`). Under total F all valid tapes, and Mixed among them, have decidable occurrence and the second score with charts as copies (`valid_front`, `mixed_occ`, `mixed_front`).
 
 Row 2b, "Lacks": delete "A proof that recognition is `Computable` (`MixedOcc`);". Row 2b, "Has": add "recognition is `Computable` in the sense of mathlib (`mixedOcc`)".
 

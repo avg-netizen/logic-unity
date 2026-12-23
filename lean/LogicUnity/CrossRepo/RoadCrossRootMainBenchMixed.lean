@@ -15,14 +15,15 @@ dyadic charts. Which embeddings are intended is itself open, so E is a parameter
 * `charts_occ`: under total F every valid tape has a chart, so occurrence is decidable if K is.
 * `valid_not_least`: under total F the level of all valid tapes fails the first score (`Counter.no_least`).
 * `charts_front`: under total F the finite list `front H P` contains exactly the minimal charts, and one of them lies below
-  each chart. That `front` is `Computable` in the sense of mathlib is not proved, so this is not yet `Front`.
+  each chart. That `front` is `Computable` in the sense of mathlib is proved later, in `BenchOccFront` (`front_computable`), and
+  with it `Front` for this level (`charts_front_level`).
 * `stem_least_copy`: the least chart of the stem, with no hypothesis.
 * `mixed_compare`: the ranks of Mixed tapes with base ε have a computable comparison. Here the value of a name is the rank
   of the tape, not a point of a least chart.
 * `mixed_agree`: the order of the ranks of two legal terms does not depend on the family of base steps.
 
-Open, as statements: `MixedLeast` (least charts of Mixed tapes, under total F) and `MixedOcc` (the language as a
-`ComputablePred`; a program that is right exists, `decode_spec`). Nothing is proved about them here.
+Open, as a statement: `MixedLeast` (least charts of Mixed tapes, under total F). `MixedOcc` (the language as a `ComputablePred`)
+is stated here and proved in `BenchOcc` (`mixedOcc`).
 -/
 
 namespace LogicUnity.CrossRepo.MainBench
@@ -168,7 +169,7 @@ theorem mixed_agree {T S : ℕ → Pat} {F G : K → K} (g : Jumps T F) (k : Jum
 /-- **Open.** Under total F every Mixed tape with base ε has a pointwise least chart. -/
 def MixedLeast : Prop := Leveled → (charts (InLanguage epsStep) fun _ => True).Least ()
 
-/-- **Open** in this form: the language is a `ComputablePred`. -/
+/-- The language is a `ComputablePred`. Proved in `BenchOcc` (`mixedOcc`). -/
 def MixedOcc : Prop := ComputablePred (InLanguage epsStep)
 
 /-- `MixedLeast` for one tape at a time. -/
