@@ -1,0 +1,17 @@
+'Definitions6.seq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Definitions6.nat_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Definitions6.least_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Definitions6.term_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Definitions6.sum_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRoot.seqOneStrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+(true, some ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 4, 5], 2)], 3))
+(5, some [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 3, 4, 5], 2), ([0, 1, 3, 5, 6], 2)],
+  some
+    [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([0, 1, 2, 3, 4, 5, 6], 3),
+      ([0, 1, 2, 3, 6, 7], 3), ([0, 1, 2, 3, 6, 7, 8], 3)])
+some
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 3, 4, 5], 2), ([0, 1, 2, 3, 5, 6], 3),
+      ([0, 1, 2, 3, 5, 6, 7], 3)],
+    false)

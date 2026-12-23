@@ -1,0 +1,41 @@
+PlainMain.mainResults : PlainMain.MainResults
+PlainMore.moreResults : PlainMore.MoreResults
+PlainArith.arithResults : PlainArith.ArithResults
+PlainRoot.rootResults : PlainRoot.RootResults
+PlainRun.runResults : PlainRun.RunResults
+PlainCount.countResults : PlainCount.CountResults
+PlainJoint.jointResults : PlainJoint.JointResults
+PlainBase.baseResults : PlainBase.BaseResults
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.mainResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.moreResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainArith.arithResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRoot.rootResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRun.runResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainCount.countResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainJoint.jointResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainBase.baseResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PlainMain.MainQuestion: 31 definitions, outside Plain: []
+PlainMain.MainResults: 124 definitions, outside Plain: []
+PlainMore.MoreResults: 158 definitions, outside Plain: []
+PlainArith.ArithResults: 151 definitions, outside Plain: []
+PlainRoot.RootResults: 64 definitions, outside Plain: []
+PlainRun.RunResults: 50 definitions, outside Plain: []
+PlainCount.CountResults: 51 definitions, outside Plain: []
+PlainJoint.JointResults: 105 definitions, outside Plain: []
+PlainBase.BaseResults: 94 definitions, outside Plain: []

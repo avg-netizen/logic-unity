@@ -30,7 +30,7 @@ forces it. The notion is due to Qi ("Notes on Laver tables", arXiv 2501.06733, "
 
 This is a test on the rows [`valid_iff_syntax`, `Plain.valid_iff`].
 
-**Copying.** Let t be the last row, l its step, and a < b the entries of t at the places l+2 and l+1 from the end. If a = 0, the last row *cannot be copied*. Otherwise *copying* removes t and appends copies of the rows
+**Copying.** Let t be the last row, l its step, and a < b the entries of t at the places l+2 and l+1 from the end; the last entry is at place 1. If a = 0, the last row *cannot be copied*. Otherwise *copying* removes t and appends copies of the rows
 a, a+1, …, b−1. A copy keeps the step of its row, and each entry x of the row is renamed:
 
 - if x ≥ a, then x is moved up by d − a, where d is the last entry but one of t;
@@ -52,7 +52,7 @@ In all later rows the entries above i are moved up by u.
 3. If the last row begins with 0,1,2 and has five entries, take the rank of P without the last row, plus 1.
 4. If the last row begins with 0,1,2 and has six entries and step 3, let a be its fourth entry. Remove the row and then repeat m times: append the row (a, n+1, n+2), where n is the present number of rows, and
    copy (without completing). The rank is the supremum over m ≥ 1 of the ranks of the resulting tapes, which must all have one.
-5. Otherwise copy, then complete every row of the copy that has odd length greater than 3, from the last such row to the first, and take the rank of the result. Rows inserted on the way are not completed themselves.
+5. Otherwise copy, then complete every row of the resulting tape, also the old ones, that has odd length greater than 3, from the last such row to the first, and take the rank of the result. Rows inserted on the way are not completed themselves.
 
 The tapes used on the right are the *calls* of P. Under rule 4 call 0 is the tape for m = 1, call 1 the tape for m = 2, and so on; under the rules 2, 3, 5 there is only call 0.
 A tape has at most one rank [`hasRankRaw_unique`]. That every valid tape has one is not proved, so it is a hypothesis below where it is needed.
@@ -71,11 +71,11 @@ S (0,1,2,4,5)(3,5,6)                   rank: 4         S (2,3,4,5)              
 
 *Rule 4.* In the tape of rank ω we have a = 3. Appending `(3,4,5)` to the stem and copying gives `S (0,1,2,4,5)`. Each further round doubles the number of rows after the second, and all of them fall under rule 3. So the ranks are 2, 4, 8, …, with supremum ω.
 
-**Two operations.** A tape is *stable* if completing changes nothing at any of its rows, whatever rows are appended to it. A list D of rows is *isolated* if every row has only entries ≥ 3, or consists of 0,1,2 followed by entries ≥ 3 and has
-five entries with step 2, or six with step 3, or at least l+5 with step l ≥ 3. Let B be the tape with two rows.
+**Two operations.** A tape is *stable* if completing changes nothing at any of its rows of odd length greater than 3. A list D of rows is *isolated* if every row has only entries ≥ 3, or consists of 0,1,2 followed by entries ≥ 3 and has
+five entries with step 2, or six with step 3, or at least l+5 entries with step l ≥ 3. Let B be the tape with two rows.
 
 - *Sum.* Let U be valid and stable with rank x, D isolated, and B followed by D valid with rank y. Append D to U, with the entries of D from 3 on moved up by the number of rows of U less 2. The result has rank x + y [`add_isolated`].
-- *ω-pointer.* Let D be isolated and not empty, and B followed by D valid and stable with rank x. Appending the row (0,1,2,3,n+1,n+2)/3 to this tape of n rows gives rank x·ω [`omega_pointer_rank`].
+- *ω-pointer.* Let D be isolated and not empty, and B followed by D valid and stable with rank x. Appending the row (0,1,2,3,n+1,n+2)/3 to B followed by D, which has n rows, gives rank x·ω [`omega_pointer_rank`].
 
 ## 2. The recursive class
 
@@ -160,6 +160,7 @@ the 8 rows of C, then (0,1,2,9,10)(0,1,2,9,10,11)/3 (9,10,11,12)
 ## 4. Larger classes
 
 Four more classes, `OrdP`, `OrdW`, `OrdK` and `OrdC`, are defined like the joint class: they contain the tapes for which rule 5 is never used and have the closure properties in its last two points. They differ in their blocks (appendix D).
+The words used here come from section 2: a *block* is the list of rows after the stem, and a *jump* is a pattern of rows that leads from a block whose rank is an epsilon number to the next value of a normal function (appendix B.2). C is the constant from there, the rank of the tape with 8 rows in its examples; F_0(a) = ε_a, and F_(n+1) enumerates certain fixed points of F_n (appendix B.1).
 
 **Names.** `OrdK` and `OrdC` have too many ranks for the terms used so far. A name says how to reach a tape of the given rank from a fixed sequence of tapes.
 
@@ -180,7 +181,7 @@ Below, "reached from the chain" means: reached from some T_n by calls alone, wit
 | `OrdP` | normal terms with attained descriptions only | yes, by programs | decided on ranked tapes | compared by terms |
 | `OrdW` | normal terms over a wider set of epsilon numbers | yes, by programs | decided on ranked tapes | compared by terms |
 | `OrdK` | all ordinals below H | yes; a program only for x+y | decided on ranked tapes | compared by names |
-| `OrdC` | all ordinals below H | yes, but no program is given | decided on ranked tapes | compared, but not proved for all pairs |
+| `OrdC` | all ordinals below H | yes, but no program is given | decided on ranked tapes | compared for two tapes of `OrdP`, for two tapes that the program for names answers (all of `OrdK`), and for one of each kind if a tape that is both has its rank between theirs; not proved for all pairs |
 
 **A class closed under products and powers.** The blocks of `OrdP` are formed from those of the recursive class and the assembled ones by the operations for x·y, x^y and x^x [`OrdP`, `BlkM`]. Its ranks are the smallest set that contains 0, ω and the ranks of the well-formed attained descriptions and is closed under x + y and x^y [`rankP_least`].
 
@@ -230,7 +231,7 @@ For a limit x < ω^ω the sequence goes into the index: ε_x[n] = ε_(x[n]) [`fs
 
 - If v < u and N(v) ≤ 2^(n+1)+2, then v ≤ u[n]; no larger bound does this for all u and v [`norm_le`, `norm_sharp`].
 
-*How many names need k rows?* [plain statements: `Plain.PlainCount.CountResults`] For an ordinal x let c(x,k) be the number of names u < x with N(u) = k. If x < C, there is a number a with c(x,k) ≤ a^k for all k; if x ≥ C, there is none [`growth_iff`], and c(x,k) is at least k^(k/2604) for all large k [`growth_gap`].
+*How many names need k rows?* [plain statements: `Plain.PlainCount.CountResults`] For an ordinal x let c(x,k) be the number of names u < x with N(u) = k. If x < C, there is a number a with c(x,k) ≤ a^k for all k; if x ≥ C, there is none [`growth_iff`], and c(x,k) is at least k^(k/2604) for all large k [`growth_gap`]; the number 2604 is only what the proof gives (appendix F).
 
 **An order read from the rows.** For tapes reached from the chain there is a decidable relation "P embeds in Q" that speaks only of the rows: an increasing map of rows that respects their form and the rows they point to [`NestEmb`]. If it holds and P has a rank below C, then this rank is at most that of Q [`nest_rank`].
 For each x < C, every infinite sequence of such tapes with ranks below x has a tape that embeds in a later one [`nest_wqo`]; for all ranks below C together this is false [`nest_antichain`]. A wider relation is a partial order on all names below C, holds only if the first name is at most the second [`liftC_ord`, `liftC_antisymm`], and has the property of sequences there [`names_wqo`]. The proof uses a theorem on finite trees with labelled edges [`gap_thm`]; later texts report a stronger one by Kříž (1989), see appendix F.
@@ -248,7 +249,7 @@ Appendix F has upper bounds and runs of several tapes.
 **Tapes with one root.** Now let P be any valid tape with a rank, the *root*. An *address* is a list of numbers of calls. It denotes the ordinal y if it leads from P to a tape under rule 3 with the rank y+1. The ordinals with an address are those below the rank of P [`coverage`]. A program compares two addresses: it follows both, always moves the one whose tape is longer, and uses only the numbers of rows [`earlier`; plain statements: `Plain.PlainRoot.RootResults`]. Does it give the order of the ordinals?
 
 - Yes, if all tapes under rule 4 that are reached from P by calls are stable [`tame_compare`]. This holds exactly if only finitely many unstable tapes are reached [`tame_iff`], and a primitive recursive test decides it [`tameP_pr`, `tameP_eq`]. A program then accepts exactly one address for each ordinal below the rank of P [`Tried.exact`].
-- Not always: a root with six rows and rank ω gives wrong answers [`stable_needed`]. With at most four rows there is no such root [`four_fit`]. With five rows there are two tapes that give wrong answers if they have a rank, and no others [`five_iff`]; they have one if there is a normal measure [`least_five_measure`].
+- Not always: a root with six rows and rank ω gives wrong answers [`stable_needed`]. With at most four rows there is no such root [`four_fit`]. With five rows there are two tapes that give wrong answers if they have a rank, and no others [`five_iff`]; they have one if there is a normal measure (section 7) [`least_five_measure`].
 - The condition is not necessary [`harmless`, `fit_not_tame`]. In general it is enough, and needed, that the answers are right between any two calls of each unstable tape under rule 4 that is reached [`fit_iff`]; no test for this is known. Another program is never wrong, but does not always answer [`ncmp_sound`]; see appendix F.
 
 ## 6. Names at other bases
@@ -262,7 +263,7 @@ Three programs look for names over such bases. Every answer is a name of the ran
 "Open" and "not known" refer to this project, not to the literature. Where a point has an exact form, it is written as a statement in Lean, without a proof, in `RoadCrossRootMainOpen` and `RoadCrossRootWqoOpen`; these names are given after the word "statement". A program is there a partial recursive function (`Partrec` of mathlib).
 
 - **The main question.** Is there a program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a name of the rank? Statement: `MainQuestion`, also `Plain.PlainMain.MainQuestion`. Without "partial recursive" the answer would be yes for a trivial reason [`names_trivial`]. For the named tapes, among them all tapes of `OrdK`, there is such a program [`names_named`, `names_ordK`].
-- **Tapes without a rank.** Are there valid tapes without a rank? If there is a normal measure, as on a measurable cardinal, there are none [`allRanked_measure`]; without such a hypothesis this is open. Statements: `AllRanked`, `RankTest`.
+- **Tapes without a rank.** Are there valid tapes without a rank? If there is a normal measure, as on a measurable cardinal, there are none [`allRanked_measure`]; without such a hypothesis this is open. A *normal measure* is here an ultrafilter on a well-order that contains every final segment {x : x > a} and is closed under countable and under diagonal intersections; that one exists is a large cardinal hypothesis. Statements: `AllRanked`, `RankTest`.
 - **One root.** Is there a test for the exact condition of section 5, or a comparison that is right and always answers, at every root? Have the two tapes with five rows a rank, without a hypothesis?
 - **Calls by rule 4.** Do they lead out of `OrdK` or `OrdC`? For the other five classes the answer is yes (section 4).
 - **Tapes outside the classes.** Has the tape with four rows in section 4 a rank, and which? Of the valid tapes with four rows, 4 are known to be outside `OrdA`, and for 14 no proof puts them inside [`fourExact_iff`]. Statements: `FourRanked`, `FourExact`, `SearchEnds`.
@@ -286,8 +287,8 @@ On tapes that are not valid they can differ: `(0,1,2)(0,1,2,3)(0,1,2,4,5)` with 
 
 **The two operations in Lean.**
 
-The definitions of the sum and the ω-pointer, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`]; the resulting tapes are valid. On a valid tape "stable" has the same meaning if the words
-"whatever rows are appended to it" are left out [`Plain.stable_self`]. Completing is meant here at the rows of odd length greater than 3.
+The definitions of the sum and the ω-pointer, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`]; the resulting tapes are valid. The definition of "stable" in Lean asks more: completing changes nothing at the rows of the tape
+also after any rows have been appended to it. On a valid tape this is the same [`Plain.stable_self`].
 
 **The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore`, `RoadCrossRootPlainArith`, `RoadCrossRootPlainRoot`, `RoadCrossRootPlainRun`, `RoadCrossRootPlainRunNames`, `RoadCrossRootPlainRunJoint` and `RoadCrossRootPlainBase` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`, `Plain.PlainRoot.rootResults`, `Plain.PlainRun.runResults`, `Plain.PlainCount.countResults`, `Plain.PlainJoint.jointResults`, `Plain.PlainBase.baseResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.`, `Plain.PlainArith.`, `Plain.PlainRoot.`, `Plain.PlainRun.`, `Plain.PlainCount.`, `Plain.PlainJoint.` or `Plain.PlainBase.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
 
@@ -315,7 +316,7 @@ The definitions of the sum and the ω-pointer, too, are repeated in Lean as word
 | Tests for names, comparison, canonical names (5) | `NamesDecided`, `NamesCompared`, `NamesCanonical` | [`isName_iff`, `cmpE_spec`, `canO_spec`] |
 | x + y, x·n, x·ω, difference, greatest power of ω up to x, kind (5) | `ArithKnown` | [`ord_add`, `ord_nsmul`, `ord_mulW`, `ord_sub`, `ord_head`, `kindC_spec`] |
 | H is closed under sum, product, power (5) | `HeightClosed` | [`height_add`, `height_mul`, `height_opow`] |
-| The sequences x[n], and Bachmann's property (5) | `SeqOne` (stronger: `SeqOneStrict`), `SeqKnown`, `Bachmann` | [`fs_any`, `fs_strict`, `fs_lub`, `bachmann`] |
+| The sequences x[n], and Bachmann's property (5) | `SeqOne`, `SeqKnown`, `Bachmann` | [`fs_any`, `fs_strict`, `fs_lub`, `bachmann`] |
 | Formulas for x[n] (5) | `SeqFormulas` | [`fs_mulW_indec`, `fs_omW`, `fs_eps0`, `fs_eps_low`, `fs_eps_ww`, `fs_add`] |
 | Number of rows and sequences (5) | `SeqRows` | [`norm_le`, `norm_sharp`] |
 | Hardy functions (5) | `HardyKnown`, `HardyRows` | [`hardy_strict`, `lt_norm`, `hardy_sharp`] |
@@ -714,7 +715,7 @@ The restriction to the chain is needed: for every k there is a tape of `OrdK` wi
 
 **How many names need k rows.** Let c(x,k) be as in section 5.
 
-- For every x one has c(x,k) ≤ k^(2k), and for x ≥ C also k^k ≤ c(x,k)^2604 from k = 217·868² on [`growth_gap`]. No single a serves for all x < C [`no_common`].
+- For every x one has c(x,k) ≤ k^(2k), and for x ≥ C also k^k ≤ c(x,k)^2604 from k = 217·868² on [`growth_gap`]. The proof finds at least s^(s²) names below C with 217·s² rows, for every s ≥ 1 [`many_core`]. If k lies between 217·s² and 217·(s+1)², then k ≤ 4·217·s², and k ≤ s³ for s ≥ 868; so 2604 = 3·4·217. It is not claimed to be the best number. No single a serves for all x < C [`no_common`].
 - For k ≥ 6 there are at least 2^(k/12) names below ε₀ [`ge_e0`], and with n+2 rows at most 2·5^n; below ε_(ω^ω) at most 2·6^n [`le_e0`, `le_ew`]. Below the first fixed point of a ↦ ε_a there are at most 10^(2k) names with k rows [`zeta_count`].
 - The first values from k = 2 on are 1, 1, 2, 4, 9, 19, 42, 90 below ε₀ and 1, 1, 2, 4, 10, 23, 56, 134 below ε_(ω^ω) [`values_e0`, `values_ew`]. Below ω^ω the number for n+2 rows is the number of partitions of n [`names_part`].
 - Why C: call n of the tape of C consists of its first five rows and 2^(n+1) copies of the next two [`seed_calls`]. Take the same with b copies. The ranks of these tapes are below C and come arbitrarily close to it [`pair_low`, `pair_cover`]. Below such a rank a row (p,q,t,z,j,j+1)/3 with fixed z, after a fixed beginning, has at most b+1 possible entries t [`labels_le`]. This gives at most (b+9)^(2k) names with k rows [`pair_count`].
@@ -744,7 +745,7 @@ The theorem does not say that different branches stay apart. With labels in any 
 **Several tapes.** Take finitely many tapes reached from the chain, and let a step replace one of them by one of its calls of smaller rank. The rank of this system is the natural sum s of the ranks [`list_call`]. Now run them with all rules and one common counter, which starts at k and is raised by rule 3 only; at each step one may choose which tape moves. The greatest possible end of the counter is h_s(k), with the Hardy function h_s of section 5 [`play_greatest`]. The least possible end is reached if one always moves a suitable tape whose rank has the greatest last part [`greedy_tapes`]; among tapes with equal last parts the choice matters: for the ranks ω+1 and 1 and k = 0 the end is 6 or 10 [`greedy_ties`].
 If a step may replace a tape by up to b ≥ 2 of its calls, a tape of rank x = ω·q+n, n finite, counts b^x + (1+b+…+b^(n−1)) in the natural sum [`cutB_call`], and for b = 1 it counts 1+x [`cutB_call_one`]. If rule 3 puts back k+1 copies, k the counter, and taking away a tape of rank 0 raises the counter too, then the greatest end for one tape of finite rank i is d_i(k), where d_0(k) = k+1 and d_(i+1)(k) arises from k+1 by applying d_i k+1 times [`hydT_greatest`].
 
-**Tapes with one root.** Of two addresses the program first follows both one step at a time from P. If at some moment one tape has more rows than the other, only its address is followed further. If the address with the longer tape is used up, the other one is earlier. If both tapes have the same number of rows and one address is used up, this one is not earlier.
+**Tapes with one root.** Of two addresses the program first follows both one step at a time from P. If at some moment one tape has more rows than the other, only its address is followed further. If the address with the longer tape is used up, the other one is earlier. If both tapes have the same number of rows and the first address is used up, it is not earlier. If only the second is used up, the first is earlier exactly if it still has a call after its calls under rule 5 [`Plain.PlainRoot.goesOn`].
 
 - *The root with six rows* is `S (3,4,5)(0,2,4,5,6)(0,1,2,3,6,7)/3`, of rank ω [`limR_rank`]. Two of its addresses denote 2 and 3, and the answer is "not earlier" in both orders; two others lead to the same tape, and one is called earlier [`scan_misses`, `scan_false_less`]. Reason: when rule 5 is applied to an unstable tape, completing inserts rows into the part that both tapes have in common.
   For this root another number decides: that of the rows (0,1,2,n,n+1) and (n,n+1,n+2), n ≥ 3 [`limR_compare`].

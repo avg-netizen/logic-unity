@@ -8,7 +8,7 @@
 - `Right P` is empty if no address from P denotes an ordinal. This is so for the six other tapes with five rows that are not calm (`six_free`), and for `rootFlat 0`.
 - `fit_not_tame` is a weak example for "not necessary": from `rootFlat n` all addresses lead to the added rows. `NotNeeded` therefore also has `rootHarm`, of rank ω [`harmless`], with an address for every number.
 - `careful` is a definition with "if P is stable" (classical) and is not itself a program; `CarefulProgram` gives a computable function with the same answers on valid tapes. In the same way `EarlierProgram` for `earlier`.
-- `PlainArith.SeqOne` is weaker than its comment (audit 19). `SeqOneStrict` is the stronger form; the module `PlainArith` is not changed.
+- `PlainArith.SeqOne` is weaker than its comment (audit 19). `SeqOneStrict` is the stronger form; the module `PlainArith` is not changed. (Later, in `definitions-6`, `SeqOne` itself got the stronger form.)
 
 ## 2. The statements [Lean]
 
