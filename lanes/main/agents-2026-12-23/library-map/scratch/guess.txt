@@ -23,5 +23,8 @@ side|OpsNormFin OpsGrowMulti OpsGrowTerm OpsGrowValue OpsGrowCount OpsGrowPart O
 side|UniqStay UniqPat UniqLit UniqFlat UniqCalls UniqTwice UniqRange UniqTall UniqMove|shorter tapes outside the class, and bounds
 side|WqoTape WqoFine WqoForce WqoVanti WqoVpre WqoVrow WqoZlow OpsNestCov OpsHighOrd OpsHighRel|coverings: finer orders, antichains, comparisons between them
 side|WqoXleast WqoEwide WqoEgap WqoFprog WqoFzeta WqoFwalk WqoFseg PlainLevels|ranks and sequences of the wider classes and at epsilon numbers
-side|MainTrackTapes MainCoitTwoSum MainCoitPartTotal|results on Track A and on iterates that the roadmap does not name
+side|MainTrackTapes MainCoitTwoSum MainCoitPartTotal MainTrackRes MainTrackResCommon MainTrackChain MainTrackChainDiagram MainTrackChainMove MainTrackChainTypes MainTrackChainFamily MainTrackChainValue MainTrackExt MainTrackExtClass MainTrackExtFive MainTrackExtOrd MainMeasMovDeg MainMeasExpLow MainMeasExpPress MainMeasExpPow MainMeasExpAgree MainMeasExpClo MainMeasExpComp MainMeasExpProg MainCoitGameWins MainCoitInnNormal MainCoitLevMeasure|results on Track A, on patterns with moving maps and on iterates that the roadmap does not name
+side|MainStageThreeLev MainStageThreeEx|smaller results that the page on stage 3 cites (`lanes/main/stage-3/EXPOSITION.md`)
+side|MainBenchMixed MainBenchOcc MainBenchOccFront MainBenchOccTab MainBenchSum MainBenchSumLang MainBenchSumRec|the completion test for Mixed tapes and for order with addition, and what the test misses
+test|MainBenchGuard|artificial calculi that fail one part of the completion test each
 superseded|OpsTab|a reader with a table for the product blocks; nothing cites it now

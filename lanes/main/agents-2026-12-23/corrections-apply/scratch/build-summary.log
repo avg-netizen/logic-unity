@@ -1,0 +1,5 @@
+corrections.py apply: 85 changes in 49 modules, 0 objections; strip.py: 49 modules the same without comments, 0 not
+tools/build.sh, 330 modules (affected.txt): Build completed successfully (13977 jobs), EXIT 0, peak 4575292 kB
+again.sh six five 1 (5792576): 124 modules OK, 0 parts failed; 0 clashes; axioms propext, Classical.choice, Quot.sound
+make.sh try (b936995): 825 modules; the worst unneeded imports compiled without them, 0 errors
+replay.sh round-six/dependents.txt: 10 modules OK, 0 parts failed

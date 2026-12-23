@@ -28,6 +28,8 @@ At commit e3f4502, 716 modules, 203871 lines, 13964 theorems:
 - Imports: 223 repeated, 43 not needed (`imports.log`, section 4 of the page). Odd ones: `OpsNote`, a file on sequences below ε₀, imports the command-line tool `Tool`; `OpsCall` imports the examples `OpsFundEx`.
 - `mainResults`, `moreResults` and `arithResults` share most of their modules. Measures (2.22), Track A (2.23) and the gap theorem over mathlib (`TreeGap`) stand apart.
 
+**Later state** (b936995, 825 modules, 15890 theorems; page made again with `corrections-apply`): 626 under a main result, 57 more only under the collections, 142 under neither. The program now also reads `cross-root/STATE.md` and `stage-3/STATE.md`, where the long rows of ROADMAP.md went, and counts `jointResults`, `countResults`, `baseResults` and `benchmark` as main results.
+
 ## 3. Limits
 - A tactic, a notation, `open`, and steps that hold by definition leave no trace in the proofs. `MainCompTac` therefore looks less used than it is.
 - The stages 0+, 4 and 5 of ROADMAP.md name no theorem of the library, stage 0 and stage 2b name modules only. What stands behind them is under the letter C (`MainStage…`).

@@ -1,5 +1,5 @@
 #!/bin/bash
-# again.sh <new tag> <last tag>: the whole check for the present HEAD, against the last round (tags so far: out, two). Everything must be built first (tools/build.sh).
+# again.sh <new tag> <last tag> [modules per part, 6]: the whole check for the present HEAD, against the last round (tags so far: out, two). Everything must be built first (tools/build.sh).
 # Copies the oleans to agents/recheck-<tag>, writes to round-<tag>/. leanchecker runs over the project modules whose olean is new or different since the last round;
 # axioms, names twice and the search for special words in the sources run over all family modules in git. The end of round-<tag>/summary.txt says whether all is right.
 set -u; cd "$(dirname "$0")"; T=$1; O=$2; B=/home/other/storage/projects/palace2/projects/logic-unity; A=/home/other/.cache/logic-unity-olean-mirror/agents
@@ -27,7 +27,7 @@ print(n,'project modules,',len(ch),'new or different since the last round, of th
 P
 $L Fresh.lean $W/proj.txt $P/lean $B/lean/.lake/build/lib/lean $D > $W/fresh.log 2>&1; echo "sources and oleans against the traces: $(tail -1 $W/fresh.log)" >> $R
 echo "export LEAN_PATH=$D:$REST" > path-$T.sh; . ./path-$T.sh
-PATHFILE=path-$T.sh ./replay.sh round-$T/changed.txt round-$T/replay.log 6 2; # a part that was stopped for memory (or failed) once more, one module at a time
+PATHFILE=path-$T.sh ./replay.sh round-$T/changed.txt round-$T/replay.log ${3:-6} 2; # a part that was stopped for memory (or failed) once more, one module at a time
 grep '^FAIL' $W/replay.log | sed 's/.* s: //' | tr ' ' '\n' | grep . > $W/single.txt; sed -i 's/^FAIL/REPEATED SINGLY/' $W/replay.log
 [ -s $W/single.txt ] && PATHFILE=path-$T.sh ./replay.sh round-$T/single.txt round-$T/replay.log 1 1
 echo "leanchecker: $(tail -1 $W/replay.log)" >> $R

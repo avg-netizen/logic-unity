@@ -30,6 +30,13 @@ PlainRootBase|Addresses and the comparison by rows: agreement with the library; 
 PlainRootSecond|The second comparison: agreement with the library; it is computable and never wrong.
 PlainRun|Statements only: how long a tape runs, and the Hardy and fast-growing functions.
 PlainRunProof|These statements hold.
+PlainRunJoint|Statements only: the joint class as a whole; which sums, products and powers stay in it.
+PlainRunJointProof|These statements hold.
+PlainRunNames|Statements only: the parts of an ordinal, the natural sum, numbers of names, several tapes with one counter.
+PlainRunNamesProof|These statements hold.
+PlainRunParts|Parts, natural sum and multiplication from the left: agreement with the library, and the programs.
+PlainBase|Statements only: names over other bases than the epsilon step.
+PlainBaseProof|These statements hold.
 PlainBlocks|Assembled blocks and the joint class as worded in the exposition.
 PlainClasses|The classes `OrdP`, `OrdK`, `OrdC` as worded in the exposition.
 PlainRead|Two kinds of leaves (written blocks and blocks of terms) by rules on rows.
@@ -719,6 +726,33 @@ MainMeasCalcPat|Finite patterns of points in an iterate: each occurs if there ar
 MainMeasCalcName|Finite names for points of the iterates: normal form and a primitive recursive comparison.
 MainMeasCalcIter|The points of the iterates of the order structure.
 MainMeasCalcMove|Patterns with partial maps between their points: here least copies can fail to exist.
+MainMeasMovOrd|Patterns with partial maps along an ordinal: occurrence in terms of ordinal arithmetic; the least ordinal along which one occurs.
+MainMeasMovDeg|Whether such a pattern occurs along ω^r is a finite search.
+MainMeasMovNat|Its minimal copies along ω are finitely many, below a known bound, and are listed by a program.
+MainMeasMovProg|These programs are primitive recursive.
+MainMeasSumGame|Types of tuples of ordinals with order and addition, by games of k moves.
+MainMeasSumDef|Every ordinal below θ with a definition from < and + without parameters lies below ω^(ω^ω).
+MainMeasSumOrder|The club filter decides the relations definable from < and +; so there is a structure with a measure that has addition.
+MainMeasSumFn|Its functions: at almost all points of the form x·c + g(s).
+MainMeasSumName|Every point of its iterates has a finite name.
+MainMeasSumComp|Normal form and comparison of these names, both primitive recursive.
+MainMeasSumRec|A map between the iterates is a shift iff it keeps sums, the maps x ↦ x·ω^(ω^j), 1 and the closed points; the last three conditions are needed.
+MainMeasSumFin|Finitely many of these maps are not enough.
+MainMeasPatLin|Small vectors of natural numbers with the same comparisons of sums.
+MainMeasPatTab|Order and sums of finite tables of powers of ω, read by a finite automaton.
+MainMeasPatPt|Patterns of points with order, sums, closed points and 1, given by tables.
+MainMeasPatPress|Below every copy of such a pattern along ω there is one from a finite list; all infinite index orders carry the same patterns.
+MainMeasPatLow|With sums a pattern can fail to have a least copy; it has finitely many minimal ones along ω.
+MainMeasPatProg|Occurrence of such patterns and the list of their minimal copies are primitive recursive.
+MainMeasExpInd|Points that are not sums of smaller ones; the maps x ↦ x·ω^(ω^j) and the order.
+MainMeasExpPress|Tables for patterns with these maps.
+MainMeasExpPow|The exponents in the names can be made small as well.
+MainMeasExpLow|With these maps too all infinite index orders carry the same patterns, and along ω there are finitely many minimal copies.
+MainMeasExpMin|Patterns that name all their parts and order them have a least copy.
+MainMeasExpAgree|These least copies have the same names along all well-orders that carry one.
+MainMeasExpClo|Every pattern lies in such a closed one, without loss of copies.
+MainMeasExpComp|Closing is a program; the finite patterns with all these maps recover the shifts.
+MainMeasExpProg|Occurrence, minimal copies and the least copy, if there is one, are primitive recursive, for these maps too.
 MainCoitIterate|A small structure with one normal measure, iterated θ times.
 MainCoitCompare|Two such structures agree at a regular uncountable θ if they have fewer than θ functions; false at θ = ℵ₁ with ℵ₁ functions.
 MainCoitPartStructure|A structure with a measure on its own sets only.
@@ -744,6 +778,54 @@ MainCoitSigDeriv|A hierarchy of limits over the club filter.
 MainCoitSigPair|Pairs of ordinals are enumerated by limit ordinals.
 MainCoitSigClosure|A hierarchy that is closed under definability.
 MainCoitSigNext|The definable subsets of a closed level appear before the next closed level.
+MainCoitLevDef|The constructible hierarchy over a predicate.
+MainCoitLevIn|A hierarchy of sets of ordinals is an element of a constructible level shortly above.
+MainCoitLevCalc|Definable relations without writing formulas.
+MainCoitLevPair|Pairing inside the hierarchy, and closed ordinals below a regular cardinal.
+MainCoitLevRec|A definable recursion can be carried out inside the hierarchy if there is room above.
+MainCoitLevStep|Truth in the constructible levels as such a recursion.
+MainCoitLevName|Names below a closed ordinal denote exactly the sets of the levels.
+MainCoitLevAmple|Ordinals with room for the recursion ("ample"): all uncountable cardinals, and many others.
+MainCoitLevSame|Up to an ample ordinal the hierarchy and the constructible levels have the same sets of ordinals.
+MainCoitLevMeasure|A normal measure on all subsets gives starting structures for every such hierarchy.
+MainCoitInnCode|Numbers for tuples, substitution and least values inside the hierarchy.
+MainCoitInnMeas|A measure for the sets of its own hierarchy only: the exact condition for a structure with a measure.
+MainCoitInnShort|Two such structures: with well-ordered iterates the shorter one is an initial part of the longer one.
+MainCoitInnNormal|Such a measure is complete for sequences inside; normal measures on all subsets are examples.
+MainCoitInnLong|The starting structure may be longer than θ.
+MainCoitLitLev|Definable relations over the constructible levels; replacing the predicate by one on subsets of κ.
+MainCoitLitTup|Relations between ordinals as sets of tuples in the levels.
+MainCoitLitNormal|"Normal measure of L_δ[V]" without numbers of sets, and its agreement with the condition above.
+MainCoitLitClub|Such a measure is complete for sequences in L_δ[V]; examples, among them the club filter at the length of an iterate.
+MainCoitLitUni|Relations given by one formula at all levels.
+MainCoitLitLos|Such relations pass to the iterate.
+MainCoitLitLong|The length of the iterate of an ample structure is ample; its sets without a condition on the length.
+MainCoitLitGood|Truth of names is given by one formula at all levels.
+MainCoitLitBin|Membership and equality of named sets pass to the iterate.
+MainCoitLitGraph|The function from names to sets is an element of the levels.
+MainCoitLitKap|The iterate sends κ to θ; inclusion of named sets passes to it.
+MainCoitLitFun|Functions that are elements of L_δ[V], given by names.
+MainCoitLitSet|The iterate of (L_δ[V], ∈, V) is a constructible level over the club filter.
+MainCoitLitWf|Its iterates are well-founded if those along countable orders are; an example.
+MainCoitStepFm|Bounded formulas about sets inside a structure with membership and a predicate.
+MainCoitStepDef|Functions with a bounded definition from functions in L_δ[V] are in L_δ[V].
+MainCoitStepSec|Sections of such functions, and which subsets of the image of κ an iterate contains.
+MainCoitStepLos|Łoś's theorem for bounded formulas in the iterates, and the maps between them.
+MainCoitStepUlt|Definitions: ultrapower and iterated ultrapower of a structure by its own predicate; such an iteration is unique.
+MainCoitStepSucc|One more index is one more ultrapower.
+MainCoitStepIter|So the iterates along orders are the iterated ultrapowers of (L_δ[V], ∈, V).
+MainCoitWeakSize|If a has at most |κ| elements, so has the level L_a[V].
+MainCoitWeakDef|A game on κ: one player gives sets and functions, the other decides them by growing filters.
+MainCoitWeak|If the first player has no winning strategy, there is a normal measure of some L_δ[V] with well-founded iterates.
+MainCoitWeakLong|Under 2^κ = κ⁺ the game of length κ⁺ gives a normal measure on all subsets.
+MainCoitGameDist|A distributive order with a system of filters answers in this game.
+MainCoitGameIdeal|A normal ideal with distributive positive sets gives such a system.
+MainCoitGameClosed|Orders closed under descending sequences answer in the longer game.
+MainCoitGameWins|The second player wins the game of length κ⁺ iff there is such a closed system.
+MainStageThreeEx|For the page on stage 3: limits in structures with definable choice; different structures with a common large set.
+MainStageThreeLev|For the page on stage 3: what it needs on the levels over a measure and over the club filter.
+MainStageThreeIter|For the page on stage 3: more on the iterate of (L_δ[V], ∈, V): increasing indices, the start, a smaller bound on θ.
+MainStageThreeCalc|For the page on stage 3: one list of minimal copies serves all infinite ordinals; no single map can be left out.
 # Track A: what a common construction of the four families must keep
 MainTrack|The laws for names, arrows, supports and repeated witnesses; a family that obeys them embeds in the critical names.
 MainTrackStatement|The statement for the four families of the project.
@@ -753,6 +835,35 @@ MainTrackTests|Tests of the laws: too strong, too weak?
 MainTrackOrd|The laws over all linear orders.
 MainTrackOrdForms|Which families have a form over all orders.
 MainTrackOrdTests|Tests of the laws over all orders.
+MainTrackRes|Names from patterns of resemblance of order two: relabelling never changes the value, so the laws fail for them with relabelling as arrow.
+MainTrackResFrame|What is left of the laws without "every name becomes a mark", and all families that obey it with a split.
+MainTrackResCore|Over the core of these patterns no arrows that preserve R₁ have the laws; all laws but one can be had.
+MainTrackResCommon|What the four families and the patterns have in common.
+MainTrackChain|A chain of points in the relation R₁ below C, taken as marks.
+MainTrackChainTypes|Which chains exist below C in the relations R₁ and R₂.
+MainTrackChainMove|Moving the marks keeps R₁ and R₂; all laws but one hold, for this action too.
+MainTrackChainDiagram|Finite patterns around such marks, over any linear order, and the rule that moves them.
+MainTrackChainValue|The least copies move with the rule.
+MainTrackChainFamily|Names with parameters over all linear orders: all laws but one.
+MainTrackExt|A further law: every arrow is a least extension of its values on the marks.
+MainTrackExtClass|The families with well-ordered names that obey it, described completely (with one more law).
+MainTrackExtFive|The four families and the patterns obey the new laws.
+MainTrackExtOrd|A map between two families over ℕ extends in one way to all linear orders.
+# The completion test of the roadmap
+> When a level of the programme counts as finished, as one definition for any calculus of patterns, and which levels meet it.
+MainBenchDef|Definitions: the five parts of the test, and the second score.
+MainBenchZero|Stage 0 (patterns of order two) passes.
+MainBenchOrder|The order calculus of one measure passes.
+MainBenchMove|Patterns with one moving map fail the first score; along ω they meet the second.
+MainBenchMixed|Mixed tapes: the parts that are proved.
+MainBenchOcc|Recognition of Mixed tapes is computable; under total F it is decidable which of them occur among the dyadic charts.
+MainBenchOccTab|Laver tables and the test of a chart are computable.
+MainBenchOccFront|Under total F the list of the minimal charts of a tape is computable.
+MainBenchSum|Order and addition of one measure as a level: it fails the first score and has the second along ω.
+MainBenchSumRec|The facts of this level do not recover the shifts.
+MainBenchSumLang|Levels whose patterns speak a finite language; the test alone lets levels of constants pass, and so does this condition.
+MainBenchGuard|For each part of the test an artificial calculus that fails it.
+MainBench|All these results in one table.
 # The command-line tool
 Tool|Questions about a tape with proved answers.
 ToolTerm|Typed terms for ranks, for reading and writing.

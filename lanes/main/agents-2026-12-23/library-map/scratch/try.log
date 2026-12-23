@@ -1,15 +1,15 @@
 RoadCrossRootWqoGapCode without RoadCrossRootWqoGapSeq: 2602 modules less, 1 of the project; errors 0; 2 s; 
 RoadCrossRootOpsHighTree without RoadCrossRootOpsLiftMain: 158 modules less, 158 of the project; errors 0; 3 s; 
 RoadCrossRootOpsCall without RoadCrossRootOpsFundEx: 147 modules less, 147 of the project; errors 0; 3 s; 
-RoadCrossRootOpsNote without RoadCrossRootTool: 89 modules less, 89 of the project; errors 0; 3 s; 
-RoadCrossRootPlainArithTerm without RoadCrossRootPlainMoreProof: 82 modules less, 82 of the project; errors 0; 5 s; 
-RoadCrossRootOpsStretch without RoadCrossRootOpsUpper: 52 modules less, 52 of the project; errors 0; 11 s; 
+RoadCrossRootOpsNote without RoadCrossRootTool: 89 modules less, 89 of the project; errors 0; 4 s; 
+RoadCrossRootPlainArithTerm without RoadCrossRootPlainMoreProof: 82 modules less, 82 of the project; errors 0; 4 s; 
+RoadCrossRootOpsStretch without RoadCrossRootOpsUpper: 52 modules less, 52 of the project; errors 0; 8 s; 
 RoadCrossRootComposeRTerm without RoadCrossRootWalkNameQ: 43 modules less, 43 of the project; errors 0; 3 s; 
 RoadCrossRootMainCoitPartGap without Mathlib.SetTheory.Cardinal.Regular: 40 modules less, 0 of the project; errors 0; 1 s; 
 RoadCrossRootPureRows without RoadCrossRootPureTree: 18 modules less, 18 of the project; errors 0; 3 s; 
 RoadCrossRootWqoMark without RoadCrossRootPureLow: 16 modules less, 16 of the project; errors 0; 4 s; 
 RoadCrossRootBand without PointerCoverNormalStable: 16 modules less, 16 of the project; errors 0; 3 s; 
 RoadCrossRootLeafNamed without RoadCrossRootLeafLong: 10 modules less, 10 of the project; errors 0; 3 s; 
-RoadCrossRootWqoReadEx without RoadCrossRootWqoForm: 8 modules less, 8 of the project; errors 0; 5 s; 
-RoadCrossRootBasesTerm without RoadCrossRootBasesZeta: 8 modules less, 8 of the project; errors 0; 5 s; 
+RoadCrossRootWqoReadEx without RoadCrossRootWqoForm: 8 modules less, 8 of the project; errors 0; 3 s; 
+RoadCrossRootBasesTerm without RoadCrossRootBasesZeta: 8 modules less, 8 of the project; errors 0; 4 s; 
 END

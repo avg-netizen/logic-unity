@@ -1,6 +1,6 @@
 ## 4. Imports that are not needed
 
-The modules have 1194 imports. 223 are repeated: another import of the same module brings them anyway, so they cost nothing. 43 are not used: the module compiles the same constants from its other imports (the files `Main` and `MainStage`, which only import, are not counted). The ten that bring the most with them:
+The modules have 1389 imports. 258 are repeated: another import of the same module brings them anyway, so they cost nothing. 50 are not used: the module compiles the same constants from its other imports (the files `Main`, `MainStage` and `MainBench`, which mostly import, are not counted). The ten that bring the most with them:
 
 | Module | Import that it does not need | Modules no longer loaded for it | of them in the project |
 |---|---|---|---|

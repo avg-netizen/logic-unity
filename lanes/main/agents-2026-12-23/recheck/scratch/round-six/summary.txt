@@ -1,0 +1,40 @@
+commit 57925761cd8e3cd91ee3a3e1cf48cd4e7a68da4a, 23 December 14:56
+family modules 772, closure 16264, not built: 0
+5429 project modules, 124 new or different since the last round, of them 124 in the family
+sources and oleans against the traces: 4992 modules, 0 differences
+leanchecker: END 15:24: 124 modules OK, 0 parts failed
+16264 modules read, 1016541 names; targets: 63172 constants, 41014 theorems, 19808 definitions, 0 axioms, 27 opaque, 0 unsafe, 888 partial
+[propext]: 3373 theorems, 3007 others
+[Classical.choice, Quot.sound, propext]: 20881 theorems, 9448 others
+[Quot.sound]: 29 theorems, 22 others
+[Quot.sound, propext]: 12147 theorems, 1938 others
+[]: 4583 theorems, 7742 others
+[Classical.choice]: 1 theorems, 1 others
+opaque project constants under theorems: 0
+5429 project modules, 233937 names; 0 clashes, 145 harmless repetitions of a theorem
+special words in the sources (comments too):
+MainCompTac.lean:18:partial def keyOf (b : Expr) : Name :=
+MainCompTac.lean:79:partial def pathOf? (x : Expr) (e : Expr) : Option (List Bool) :=
+MainCompTac.lean:86:partial def tidy (e : Expr) : MetaM Expr := do
+MainCompTac.lean:97:partial def build (t : Expr) (pre : List Bool) (ps : List (List Bool × Expr)) (ctx : Option Expr := none) : MetaM (Option Expr) := do
+MainCompTac.lean:220:partial def unfoldHead (b : Expr) : MetaM (Option Expr) := do
+MainCompTac.lean:357:partial def heads (r a : Expr) : List (MVarId × Expr) :=
+MainCompTac.lean:441:partial def go (os : Array Expr) (g : MVarId) (depth : ℕ := 0) : MetaM (Array MVarId) := g.withContext do
+MainCompTac.lean:605:partial def orcs (F : Expr) : MetaM (Array Expr) := do
+ToolMain.lean:29:partial def readRow (cs : List Char) (acc : List Nat) : Except String (List Nat × List Char) :=
+ToolMain.lean:35:partial def readTape (cs : List Char) (acc : Pat) : Except String Pat := do
+ToolMain.lean:88:partial def exprS : Expr → String
+ToolMain.lean:113:partial def termS (t : Ot) : String :=
+ToolMain.lean:121:partial def teS (t : LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te Ix) : String :=
+ToolMain.lean:130:partial def atS : Wide.At → String
+ToolMain.lean:134:partial def tmS (t : Wide.Tm) : String :=
+ToolMain.lean:169:partial def readSum (cs : List Char) : Except String (Ty × List Char) := do
+ToolMain.lean:172:partial def moreSum (a : Ty) : List Char → Except String (Ty × List Char)
+ToolMain.lean:175:partial def readMul (cs : List Char) : Except String (Ty × List Char) := do
+ToolMain.lean:178:partial def moreMul (a : Ty) : List Char → Except String (Ty × List Char)
+ToolMain.lean:181:partial def readPow (cs : List Char) : Except String (Ty × List Char) := do
+ToolMain.lean:186:partial def readAtom : List Char → Except String (Ty × List Char)
+ToolMain.lean:206:partial def close : List Char → Except String (List Char)
+ToolMain.lean:209:partial def comma : List Char → Except String (List Char)
+ToolMain.lean:689:partial def opts : List String → Opts → Except String (Opts × List String)
+END 15:27

@@ -1,6 +1,7 @@
 """All comments in Lean modules that are to be changed: the 40 of audit-9/scratch/comments9.py (audits 6 to 9, plain-classes, plain-written) and those of audits 12, 14 to 20, 22 and
-of the lanes one-relation and stage-3-names. Only comments, no code. Written by the lane recheck; NOT applied by it.
-  python3 corrections.py list    table with file, line, old and new text
+of the lanes one-relation, stage-3-names and first-reader. Only comments, no code. Written by the lane recheck; applied by the lane corrections-apply on 23 December 2026.
+  python3 corrections.py list    table with file, line, old and new text; before they are applied
+  python3 corrections.py applied the same table with the lines of the new text; each new text has to be there, inside a comment, and the old one gone
   python3 corrections.py check   nothing is written. For each change: the old text occurs once, inside a comment; no two changes overlap; the new text is not there yet;
                                  after all changes the file without its comments is the same as before, letter for letter; no file has uncommitted changes
   python3 corrections.py apply   the same checks first; writes only if all are passed. Then the changed modules and everything that imports them have to be built
@@ -112,6 +113,8 @@ F=[
 # stage-3-names
 ('stage-3-names','MainMeasSumRec',"none of the last three conditions can be left out, even for maps that\n  keep the order.","none of the last three conditions can be left out, even for maps that\n  keep the order. (`raise_map`, `later_map`: maps of an iterate into itself; `bottom_map`: into the iterate along\n  `WithBot I`, with a new first index.)"),
 ('stage-3-names','MainMeasSumRec',"/-- **Order, sums, the maps `imul j` and closed points do not give a shift.** -/","/-- **Order, sums, the maps `imul j` and closed points do not give a shift.** The map goes into the iterate with a new\nfirst index; it sends 1 to the new seed. -/"),
+# first-reader, item 3
+('first-reader','PlainMain',"With a function f that names the ranks as above, there is a partial recursive g that compares the ranks of two tapes: it halts","There is a function f that names the ranks as above, and with it a partial recursive g that compares the ranks of two tapes: it halts"),
 ]
 def load(m): return open(D+m+'.lean').read()
 def spans(t):
@@ -169,6 +172,12 @@ if __name__=='__main__':
         print('| From | File `RoadCrossRoot…` | Line | Old | New |\n|---|---|---|---|---|')
         for s,m,a,b in F:
             t=load(m);print(f"| {s} | `{m}` | {t[:t.index(a)].count(chr(10))+1} | {' '.join(a.split())} | {' '.join(b.split())} |")
+    elif c=='applied':
+        print('| From | File `RoadCrossRoot…` | Line | Old | New |\n|---|---|---|---|---|');ok=0
+        for s,m,a,b in F:
+            t=load(m);n=t.count(b);assert n>=1 and (a in b or a not in t),(m,b);i=t.index(b);assert any(x<=i and i+len(b)<=y for x,y in spans(t)),(m,b);ok+=1
+            print(f"| {s} | `{m}` | {t[:i].count(chr(10))+1} | {' '.join(a.split())} | {' '.join(b.split())} |")
+        print(ok,'of',len(F),'changes are in the modules',file=sys.stderr)
     elif c=='modules': print(' '.join('LogicUnity.CrossRepo.RoadCrossRoot'+m for m in dict.fromkeys(m for _,m,_,_ in F)))
     elif c in ('check','apply'):
         bad,out=changed()

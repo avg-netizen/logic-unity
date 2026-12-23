@@ -4,7 +4,7 @@ import subprocess
 from survey import *
 mod,cm,kind,name,E,M,fam,hand=data()
 idx={n:i for i,n in fam.items()}
-LET=[('M','`mainResults`'),('W','`moreResults`'),('A','`arithResults`'),('P','`rootResults`'),('L','`runResults`'),('Q','`mainQuestion_iff`'),('R','a theorem named in the row CROSS-ROOT of ROADMAP.md'),
+LET=[('M','`mainResults`'),('W','`moreResults`'),('A','`arithResults`'),('P','`rootResults`'),('L','`runResults`'),('J','`jointResults`'),('N','`countResults`'),('B','`baseResults`'),('F','`benchmark`, the completion test'),('Q','`mainQuestion_iff`'),('R','a theorem named in the row CROSS-ROOT of ROADMAP.md or in STATE.md'),
  ('0','stage 0'),('2b','stage 2b'),('2c','stage 2c'),('3','stage 3'),('K','Track A'),('T','the gap theorem `TreeGap.gap_theorem`')]
 G=groups();col=[n for n,_ in next(g for g in G if g[0].startswith('Collections'))[2]]
 use=collections.defaultdict(set);rs={}

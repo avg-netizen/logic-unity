@@ -7,9 +7,9 @@
 - The project as a whole, with only the toolchain and Mathlib (with its packages) trusted: 5257 project modules at 180db11, 225352 constants, no error. 55 modules are left out there (section 1).
 - Axioms: only propext, Classical.choice, Quot.sound. No `sorryAx`, no trust in compiled code, no `unsafe`; no theorem rests on an opaque constant of the project.
 - One name clash at that commit: `Calc.Gen.one_repr`; renamed since (section 3).
-- 83 comment corrections are ready in one script, **not applied** (section 4).
+- 83 comment corrections were ready in one script (section 4). **Applied since**, 85 in 49 modules, commit 5792576: `corrections-apply/NOTE.md`.
 
-For a later state, when everything is built: `scratch/again.sh <new tag> five` does all of this for HEAD and writes `scratch/round-<tag>/summary.txt`.
+For a later state, when everything is built: `scratch/again.sh <new tag> six` (last round: 5792576, 772 modules, no error, no name clash; afterwards `dependents.py`, see `corrections-apply/NOTE.md`, section 3) does all of this for HEAD and writes `scratch/round-<tag>/summary.txt`.
 
 ## 0. What was checked against what
 - `scratch/Fresh.lean`: for all modules `LogicUnity.*` on which the family rests (3745, 4875, 4905, 4916, 4919) the hash of the committed source is the one in the trace of the build, and the hash of the olean is the one in the trace. In the later four rounds without exception.
@@ -60,5 +60,7 @@ Stops that were not errors: three parts passed 16 GB, three were stopped when an
 - 145 theorems occur twice with the same statement, nearly all generated (`….eq_1` and the like). The import merges them.
 
 ## 4. The joined list of comment corrections
+State before they were applied; the table now shows them as applied, with their lines (`corrections.py applied`).
+
 `scratch/corrections.py`, table in `scratch/corrections.md`: 83 changes in 48 modules: the 40 of audit-9, `UniqTwice` (audit-12), `BasesLeast`, `OpsGrowCount` (audit-14), `BasesTameFive` (audit-15), the numbers of the rules in `BasesExactNew`, `BasesUnstCone`, `BasesTameFive` (audit-16), `WqoGapDer`, `OpsLiftStat`, `OpsLiftGap` (audit-17), `PlainMain`, `PlainMainTrees`, `MainCoitCompare`, `MainStageMeasure`, `MainStage2c` (audit-18), `PlainArith`, `MainTrack`, `MainTrackTests`, `MainCoitPartExamples` (audit-19), `MainTrackOrd`, `MainTrackOrdForms`, `MainCoitTwoSum`, `MainCoitTwoLong`, `MainCoitTwoExamples` (audit-20), `WqoLow` (one-relation). Audit-13 names no comment in a module. The wording for audits 16 to 20 is mine. Later audits are not in it.
 `check` writes nothing: each old text occurs once and inside a comment, no two overlap, the file without comments stays the same letter for letter, and none of the files has uncommitted changes. Now: 0 objections. `apply` does the same checks first and writes only if all are passed. Afterwards 263 modules have to be built (`modules` prints the 48; `affected.py` counts).
