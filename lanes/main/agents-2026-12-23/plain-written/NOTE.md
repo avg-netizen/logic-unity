@@ -19,9 +19,9 @@
 - Main text: sections 1 to 7, 4650 words without citations, table lines and example blocks (5060 with them). Appendices A to E: 5960 words.
 - `scratch/expo.py` builds the file from the version of commit 5eaadc6 (saved as `old.md`, not committed; `git show 5eaadc6:lanes/main/cross-root/EXPOSITION.md`). It moves whole paragraphs and lists every sentence and every citation of the old text that does not occur in the new one. **No citation is lost.** 22 sentences are changed, all because of new section numbers or their new place (list: `scratch/expo.out`).
 - New in the text: how to read it; short accounts of descriptions, trees and assembled blocks; the table of all classes; `OrdW`; which class contains which; section 5 (arithmetic on names, fundamental sequences, Hardy functions); the rank rule of part 1 in B.5; open points on `OrdC` and `OrdW`.
-- All names cited from `RoadCrossRoot*` exist there (`scratch/cites.py`); the 17 others are older citations from other modules and were not checked again. The new statements were compared with the notes `fund-seq`, `name-arith`, `name-parts`, `wide-class`, `wider-letters` and with the Lean statements of the main theorems, not with every Lean statement cited.
+- All names cited from `RoadCrossRoot*` exist there (`scratch/cites.py`); the 17 others are older citations from other modules and were not checked again (they were in `../exposition-review-2`: all exist and match the text). The new statements were compared with the notes `fund-seq`, `name-arith`, `name-parts`, `wide-class`, `wider-letters` and with the Lean statements of the main theorems, not with every Lean statement cited.
 - The headers of `RoadCrossRootPlain{Blocks,Leaves,Read,Trees}` say "section 2" or "section 3 of the exposition" for what is now in appendix B or C. They were not changed.
-- Lanes that were running (wide-reader, tape-hardy, census, short-in-ordz) are not in the text.
+- Lanes that were running (wide-reader, tape-hardy, census, short-in-ordz) are not in the text. (The first two are since 8dd472a.)
 
 ## 3. Checks
 

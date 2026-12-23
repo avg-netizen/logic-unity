@@ -27,7 +27,7 @@ that pass `attT`. All of them are ranks of `OrdK`, but as sets of tapes neither 
 - **`cmpW_spec`**: exact comparison. **`canonW_iff`**: equal ranks if and only if equal canonical tapes; `canonW_in`, `canonW_rank`, `canonW_idem`. `readW_iff`, `readW_eq`: for `Valid P`, `Ranked P`, one program that gives the canonical tape or says no.
 - `canonW_old`: on `OrdP`, `canonP` and `canonW` give tapes of the same rank. They need not be the same tape.
 - `tapeT` writes one block per digit (`wT`, `wA`); `tapeT_rank` needs `Nf` and attained epsilon numbers.
-- **All these programs read leaves with `rdX`, a search through all trees below a bound. They prove decidability; they are not usable programs and were not run.**
+- **All these programs read leaves with `rdX`, a search through all trees below a bound. They prove decidability; they are not usable programs and were not run.** (Since 625f42d there are equal programs that run, `../wide-reader/NOTE.md`.)
 
 ## 5. Relation to `OrdK` and `OrdC` (`WqoXlow`, `WqoXfast`, `WqoXout`)
 - `At.low`, `Tm.low`, **`rankW_height`**: all ranks are below the height (`height_index`, `height_point`: the height is closed under `ε_c` and under the points of all steps). **`rankW_ordK`**: so each is the rank of a tape of `OrdK`, and of one of `OrdC`. Existence, no program.

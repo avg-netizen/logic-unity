@@ -12,7 +12,8 @@ long tape, so the short tape is in `OrdZ` by `back`.
 - `eps_joint`: `m > 0`, `2m ≤ n+1`: a stable tape of `OrdZ` of rank `ε_n` with `2n+7-2m` rows, outside the recursive class; the class needs `2n+6`.
   So `2m+7` rows for `ε_(2m)` (class `4m+6`) and `2m+5` rows for `ε_(2m-1)` (class `4m+4`).
 - `seed_joint`: `RankWidth.seed` (rank `ε₀`, 5 rows) is in `OrdZ` and not in the recursive class; the class needs 6 rows.
-- `joint_gap`: for every `n` there is a rank at which `OrdZ` has a stable tape at least `n` rows shorter than every tape of the recursive class.
+- `joint_gap`: for every `n` there is a rank at which `OrdZ` has a stable tape at least `n` rows shorter than every tape of the recursive class. The statement does not say that the recursive class has a tape of this rank, and without that it is empty: it holds
+  already at rank 1 (`gap_empty`). With such a tape it is `joint_gap_both`, from `eps_joint` and `class_ranks` (both in `../audit-7/scratch/Gap7.lean` [Lean], not in the library).
 
 The Lean theorem gives a tape of the length of `half_nat` and `half_tape` with the stated properties. It does not say that the tape chosen inside the proofs of those two
 theorems is this one (they only state that a tape exists).
@@ -20,7 +21,8 @@ theorems is this one (they only state that a tape exists).
 Official build 6310 jobs, EXIT 0; 11 theorems audited, only propext, Classical.choice, Quot.sound (`scratch/build-summary.log`, `BackAxioms.log`).
 
 ## Search for still shorter tapes of `OrdZ` [computation], reduction [hand]
-`near.cpp` lists valid tapes and follows deletion and M calls to a limit tape. Tapes over a cap are **undecided**. The last part of the limit tape is read by the library's leaf readers (`NearPart.lean`).
+`near.cpp` lists valid tapes and follows deletion and M calls to a limit tape. Tapes over a cap are **undecided**: 7 % of the tapes with 4 rows, 17 % with 5, 20 % with 6, 21 % with 7, 16 % of the list with 8.
+The caps (rows, steps) are not the same in all lines of the table: 4 rows 60000, 100000; 5 rows 200, 5000; 6 and 7 rows 90, 400 (the default); 8 rows 60, 200. The last part of the limit tape is read by the library's leaf readers (`NearPart.lean`).
 [hand]: a tape of `OrdZ` with an epsilon rank settles to a leaf or a sum whose last part is a leaf; the reading of the last part is the rank only if the part before it
 is stable and has a smaller rank. Hits at `ε₁` and above were therefore put to the tape tool as whole tapes. The settling was compared with the Lean functions on all 5-row tapes: 1993 equal, 732 at the caps in both, 0 different.
 
@@ -34,7 +36,7 @@ is stable and has a smaller rank. Hits at `ε₁` and above were therefore put t
 | 7, 8, 9 | beginning with the 6-row class tape of `ε₀` | 13, 5423, 4103431 | 8 rows: `ε_(ω^ω)`; 9 rows: also `ε₂`, `ε₃` |
 | 9, 10 | beginning with the 8-row class tape of `ε₁` | 43, 68000 | 10 rows: `ε_(ω+1)`, `ε_(ω·2)`, `ε_(ω^3)`, `ε_(ω^ω·2)`, `ε_(ω^(ω^ω))`; no `ε₄` |
 
-Fewest rows known (class → `OrdZ`): `ε₀` 6 → 5, `ε₁` 8 → 7, `ε₂` 10 → 9, `ε₃` 12 → 9, `ε₄` 14 → 11 (all five are the theorems above). No shorter tape was found at these ranks. For `ε₀` and `ε₁` all shorter tapes were listed, so 5 and 7 are least in `OrdZ` up to the capped tapes.
+Fewest rows known (class → `OrdZ`): `ε₀` 6 → 5, `ε₁` 8 → 7, `ε₂` 10 → 9, `ε₃` 12 → 9, `ε₄` 14 → 11 (all five are the theorems above). No shorter tape was found at these ranks. For `ε₀` and `ε₁` all shorter tapes were listed: no decided one is in `OrdZ` with this rank. This does not show that 5 and 7 are least, since 8 of the 112 tapes with 4 rows, 17 % with 5 rows and 20 % with 6 rows are undecided.
 For `ε₂` to `ε₄` all tapes up to 7 rows and the restricted lists from 8 rows on were searched.
 
 New kind of saving, not by copying a segment [computation, tape tool: in `OrdZ`, rank read as a term]:

@@ -33,7 +33,7 @@ The run of a tape with counter `k` (`rstep t d`): rule 1 (two rows) stops; rule 
 `scratch/T1.lean` steps the tapes literally: 1, 2, 3, 6, 20, 135 from `k = 0`, and 14 and 15 steps for the two tapes of rank ω^ω with only rule 3 counted. They agree with the theorems.
 
 ## Not covered
-- An upper bound for the number of all steps; `run_lt` for `t = 1`.
+- An upper bound for the number of all steps (since 9cf16e6: `../slow-growing/NOTE.md`); `run_lt` for `t = 1`.
 - `hO_lt`, `run_lt`, `fastT_lt`: the bound exists, no program for it.
 - Agreement between cones of unrelated roots. Provability of totality is not discussed.
 

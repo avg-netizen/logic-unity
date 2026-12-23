@@ -3,7 +3,7 @@
 23 December 2026, Claude (Opus 5.6). Claim `*-claude-opus56-name-parts`. Modules `RoadCrossRootOps{Part,Nsum,Quot,PartTape}`. [Lean] unless marked. All programs are defined on every canonical name (`CNam`, the ordinals below `height εF`), by search for the first budget with an answer. No block for an epsilon number, no ω^x for a general x and no logarithm program is used; `Ordinal.log` occurs only in proofs.
 
 ## Parts (`OpsPart`)
-- `leadP a`: the largest indecomposable name `≤ a`, from the first digit block of the name (`digitsOf`, then `endpointE`). `ord_leadP`; 0 for 0.
+- `leadP a`: the largest indecomposable name `≤ a`, from the first digit block of the name (`digitsOf`, then `endpointE`). `ord_headP`; 0 for 0.
 - `Indec a`: decided. **`indec_iff`**: `a ≠ 0` and `b + a = a` for all `b < a`. `indec_pow`: exactly the powers of ω.
 - **`parts a`**: the list of parts, the largest first. **`parts_unique`**: `l = parts a` exactly if `l` is a non-increasing list of indecomposable names with sum `a`. `parts_length`: one part exactly for indecomposable names.
 - `multP a p`: the multiplicity of `p`. **`lt_cnt`**: `a < b` exactly if at the largest part with different multiplicities `b` has more. `cnt_ext`.

@@ -12,7 +12,7 @@ Continues `plain-rank`. Six modules in namespace `LogicUnity.CrossRepo.RoadCross
 
 **Text.** `EXPOSITION.md`: "G(0) > 0" added (the clauses fail without it); sections on placing, jumps, trees, a table of words with rows and amounts, several jumps, descriptions of composites, canonical forms of words; assembled blocks and T_n defined. `README.md`: four rows.
 
-**Not covered.**
+**Not covered.** (Since 5eaadc6 the two kinds of leaves and the classes `OrdP`, `OrdK`, `OrdC` are defined in the text and in Lean: `../plain-classes/NOTE.md`.)
 - The recursive class has no second definition of its own: `Joint` takes `TreeBase`, and `PlainTrees` states properties of the library's trees. Not defined in the text: the leaves read by `describe` and the leaves `src`; the condition for well-formed descriptions is only mentioned.
 - The variant `Tr.big` is described in words, without a theorem in plain terms. The cut of `mk` is described in words, and the exact condition is `Wd.dS`.
 - The canonical form of words is described after `Co`, `Rw_iff`, without a new theorem.

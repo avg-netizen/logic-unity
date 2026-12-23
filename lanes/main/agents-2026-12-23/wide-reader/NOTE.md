@@ -13,7 +13,7 @@ Modules `RoadCrossRootWqoY{prog,wrd,cmp,blk,run,all}` (additive; nothing else ch
 - Tables with `Thunk` (`wtab`, `btab`) hold the answers for shorter rows. A row list missing from a table is read directly, so correctness does not depend on the list `allS` of expected rows. No bound on the running time is proved.
 
 ## 2. Programs for `OrdW` (`WqoYrun`)
-- `decWF`, `valWF`, `termWF`, `canonWF`, `cmpWF`, `addWF`, `timWF`, `powWF`, `readWF`: the programs of `wide-class` with `rdF`; each is proved equal to the old one (`…_eq`).
+- `valWF`, `termWF`, `canonWF`, `cmpWF`, `addWF`, `timWF`, `powWF`, `readWF`: the programs of `wide-class` with `rdF`; each is proved equal to the old one (`…_eq`). `decWF`: the decision with the new leaf test, which equals the old one (`leafWBF_eq`).
 - **`runW k P`**: canonical tape by search to depth `k`, without a proof as an argument. `runW_sound`: an answer means `OrdW P` and is `canonW P`. `runW_found`: on `OrdW` all large depths answer. `runW_iff`. `valW_in`: an answer of the old search shows membership.
 
 Runs [computation], interpreter (`scratch/WqoYx*.lean`):

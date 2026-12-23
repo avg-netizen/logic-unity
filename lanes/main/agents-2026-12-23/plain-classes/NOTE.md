@@ -124,7 +124,7 @@ All statements [Lean]. `TreeBase` (the blocks of the recursive class) is used as
 
 - `OrdC`: names for every tape, a comparison for all pairs. `classC_compare_iff` is an exact domain, not a proof that this domain is everything.
 - No bound for `k` in any of the searches.
-- The rank of a written block is not given by a rule in words, only that it is the value of the description from `describe`.
+- The rank of a written block is not given by a rule in words, only that it is the value of the description from `describe`. (Done since: `../plain-written/NOTE.md`.)
 - `RestK` is not part of `OrdK` and is not defined. `OrdW` is left out as assigned.
 
 ## 3. Build and audit
