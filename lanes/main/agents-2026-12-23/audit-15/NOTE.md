@@ -56,7 +56,7 @@ Main text without tables and examples: 5094 words, before 5091 (same count). All
 - It contains `covW` (`covL_of_covW`), is reflexive and transitive, monotone for the ranks (`covL_rank`; for terms `ll_val`, if the larger one is normal) and a well-quasi-order (`covL_wqo`, which follows at once from `covW_wqo`). Both directions hold exactly for equal ranks (`covL_equiv`).
 - The pair ε₀, C of `onlyP` is now covered (`covL_onlyP`). It does not imply `covP` (`covL_not_covP`).
 - **`covP_covL_iff`**: `covP` implies `covL` on all of `OrdP` if and only if it does so for every pair of attained epsilon numbers (`LetterOk`).
-- **Not proved: the right side of this.** [computation] No pair fails in lists of 14, 73, 11, 19 and 34 attained descriptions, each list compared with itself (`scratch/B4.lean`, `B6.lean`; 839 pairs with `ixLe`, lists overlap). They contain points of stages 0 and 1 with position and coefficient up to depth two. A run with depth three was stopped without a result (`B3.lean`, last line).
+- **Not proved here: the right side of this** (later proved: `letter_ok`, note `one-relation`). [computation] No pair fails in lists of 14, 73, 11, 19 and 34 attained descriptions, each list compared with itself (`scratch/B4.lean`, `B6.lean`; 839 pairs with `ixLe`, lists overlap). They contain points of stages 0 and 1 with position and coefficient up to depth two. A run with depth three was stopped without a result (`B3.lean`, last line).
 - What a proof needs: `Tr.le` on the trees `treeW D`. The points without number are leaves there, compared by `Mixed.test` after parsing, so one has to know what the parser returns on them.
 
 ## (h) All claims
