@@ -1,0 +1,45 @@
+✔ [6510/6510] Built LogicUnity.CrossRepo.RoadCrossRootOpsCountFive (7.7s)
+Build completed successfully (6510 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 417776 kB
+LogicUnity.CrossRepo.RoadCrossRootOpsCountFive: 202 constants, only the three axioms unless an error is shown
+Count.Tr.five : ∀ (s : Tr) {D : Desc}, s.desc = some D → ∃ s', s'.desc = some D ∧ Count.Goes s.rows s'.rows
+Count.tree_five : Count.Cl5 TreeBase
+@Count.gap_iff : ∀ {U : LogicUnity.TrackA.Raw.Pat}, (gapT U).isSome = true ↔ Count.GapB U
+Count.blo_five : ∀ (c : Count.Cla), Count.Cl5 (Count.Blo c)
+Count.trans_in : ∀ (c : Count.Cla), Count.Op.Closed c.In Count.Op.trans
+Count.class_closed5 : ∀ (c : Count.Cla) (o : Count.Op) (b : Bool),
+  Count.ans5 c o = some b → (Count.Op.Closed c.In o ↔ b = true)
+Count.ans5_open : ∀ (c : Count.Cla) (o : Count.Op),
+  Count.ans5 c o = none ↔ o = Count.Op.limit ∧ (c = Count.Cla.ordK ∨ c = Count.Cla.ordC)
+@Count.first_limit : ∀ {P : LogicUnity.TrackA.Raw.Pat} {c : Count.Cla},
+  c.In P →
+    ∃ Q,
+      Relation.ReflTransGen LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q ∧
+        c.In Q ∧
+          (LogicUnity.TrackA.Raw.case Q = LogicUnity.TrackA.Raw.Case.limit ∨
+            LogicUnity.TrackA.Raw.case Q = LogicUnity.TrackA.Raw.Case.zero)
+Count.safe_all4 : ∀ (c : Count.Cla),
+  (∀ (P : LogicUnity.TrackA.Raw.Pat), c.In P → Count.Safe c P) ↔ Count.Op.Closed c.In Count.Op.limit
+@Count.safe_step : ∀ {P : LogicUnity.TrackA.Raw.Pat} {c : Count.Cla},
+  c.In P →
+    (Count.Safe c P ↔
+      ∀ (Q R : LogicUnity.TrackA.Raw.Pat) (m : ℕ),
+        Relation.ReflTransGen LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q →
+          LogicUnity.TrackA.Raw.case Q = LogicUnity.TrackA.Raw.Case.limit →
+            LogicUnity.CrossRepo.RawCallOrder.rawStep Q m = some R → Count.Safe c R)
+@Count.comp_trans : ∀ {c : Count.Cla},
+  c ≠ Count.Cla.tree → c.In Count.compP ∧ c.In Count.compM ∧ ¬c.In (Count.completed Count.compP)
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.tree_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.trans_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.class_closed5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.first_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.safe_all4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.safe_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.comp_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audit EXIT 0 in 3 s

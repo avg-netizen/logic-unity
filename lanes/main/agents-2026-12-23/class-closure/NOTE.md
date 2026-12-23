@@ -2,6 +2,8 @@
 
 Modules `RoadCrossRootOpsCountClosed`, `RoadCrossRootOpsCountNine` (new; nothing else changed), namespace `Calc.Gen.Count`. [Lean] unless marked. Membership only: **nothing is said on the ranks of the results, and CROSS-ROOT stays open.** The classes are those of `class_map` (note `class-map`).
 
+**Added 23 December 10:26 CST:** the row "rule 5" is settled, yes for all seven classes (`trans_in` in `RoadCrossRootOpsCountFive`, note `rule-five`). Below, "open" in that row, the count 47 of 56 and the part on rule 5 in section 4 are out of date; open are only the two cells for rule 4.
+
 ## 1. The table
 **`class_closed`**: for each class `c`, operation `o` and answer `ans c o = some b`: `o.Closed c.In ↔ b = true`. Of the 56 cells 47 are settled, 9 are open.
 
