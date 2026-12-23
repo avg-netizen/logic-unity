@@ -1,0 +1,27 @@
+# name | limit s | arguments (names of files in tests/, or a tape) | pattern that must occur; more patterns after ;; ; a pattern after ! must not occur | known from
+base | 20 | @base | ^recursive class: no;;^rank: 0 | base_clear, HasRankRaw.zero
+notvalid-row | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,5) | ^valid: no | patternSyntax: the last row must end in 3,4
+notvalid-step | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,4,5)/4 | ^valid: no | patternSyntax: the step can be 3 or 2 only
+step-missing | 20 | (0,1,2)(0,1,2,3)(0,1,2,3,4,5) | ^cannot read the tape: row 3 | the step is not fixed by the length
+three | 20 | @three | ^recursive class: no;;^rank: 3 | raw_theorem_O
+omega | 20 | @omega | ^recursive class: no;;^rank: w  | omega_out, raw_theorem_O
+omega-omega | 20 | @omega_omega | ^rank: w\^w  | raw_theorem_O
+eps0 | 20 | @eps0 | ^recursive class: yes;;^rank: e_0$ | firstEpsilon_block
+C | 20 | @C | ^recursive class: yes;;^rank: C$;;^canonical tape: .*\(13 rows\) | factor_block, seed_short
+C-cut | 20 | @C_cut | ^recursive class: no | seed_cut_out
+T3 | 20 | @T3 | ^larger class: yes;;^rank: 0$ | t3_chain, t3_in
+T4 | 20 | @T4 | ^larger class: yes;;^rank: 0$ | t4_chain, t4_in
+N4 | 20 | @N4 | ^valid: yes;;^larger class: no | n4_valid, n4_notL
+low | 20 | @low | ^recursive class: yes | split_leaf
+over | 20 | @over | ^recursive class: yes | over_desc
+lit-eps0 | 20 | @lit @eps0 | ^comparison: equal | lit_eq
+eps0-C | 20 | @eps0 @C | ^comparison: less | firstEpsilon_block, factor_block
+mix-let | 20 | --cover @mix @let | ^comparison: less;;^first covered by second: yes;;^second covered by first: no | mix_lt_let, cov_examples, cov_rank
+mix-rowOne | 20 | --cover @mix @rowOne | ^comparison: equal;;^first covered by second: yes | trees_not_cov and its comment
+three-pos | 20 | @rowThree @rowPos | ^comparison: greater | plain_part
+three-let | 20 | @rowThree @rowLet | ^comparison: greater | plain_letter
+out-bet | 30 | @out @bet | ^comparison: less | cut_lt
+let-nest | 60 | @let @nest | ^comparison: less | order (TreeEx)
+C-ptr | 60 | @C @ptr | ^larger class: yes;;^comparison: less | sum_between: C < sum < ptr
+C-sum | 5 | @C @sum | ^comparison: (less|not decided);;!^comparison: (equal|greater) | sum_between: C < C + e_0^2; a slow negative answer
+innT | 5 | @innT | ^valid: yes;;!^recursive class: yes | innT_outside; a slow negative answer
