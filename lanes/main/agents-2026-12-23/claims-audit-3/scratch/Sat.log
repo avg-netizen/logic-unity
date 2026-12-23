@@ -1,0 +1,3 @@
+'AuditSat.amount_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditSat.shortest_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditSat.calls_sat' depends on axioms: [propext, Classical.choice, Quot.sound]

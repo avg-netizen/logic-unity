@@ -1,0 +1,38 @@
+A lanes/main/agents-2026-12-23/one-import/NOTE.md
+A lanes/main/agents-2026-12-23/one-import/scratch/Dups.lean
+A lanes/main/agents-2026-12-23/one-import/scratch/Dups2.lean
+A lanes/main/agents-2026-12-23/one-import/scratch/Main.lean
+A lanes/main/agents-2026-12-23/one-import/scratch/MainAxioms.lean
+A lanes/main/agents-2026-12-23/one-import/scratch/MainAxioms.log
+A lanes/main/agents-2026-12-23/one-import/scratch/build-summary.log
+A lanes/main/agents-2026-12-23/one-import/scratch/checklib.sh
+A lanes/main/agents-2026-12-23/one-import/scratch/par.txt
+M lanes/main/cross-root/LOG.md
+A lanes/main/cross-root/README.md
+OK  LeafAsk.lean {('Ext', 'AnsExt'): 12} bad [] unrenamed ['Ends']
+OK  LeafCls.lean {('Tri', 'Ans3'): 39} bad [] unrenamed []
+OK  LeafJoin.lean {('lowT', 'lowTm'): 7} bad [] unrenamed []
+A lean/LogicUnity/CrossRepo/RoadCrossRootMain.lean
+OK  PureAll.lean {('St', 'OpenRow'): 2, ('node_mem', 'node_has'): 1} bad [] unrenamed []
+OK  PureFam.lean {('St', 'OpenRow'): 3, ('inc_san', 'inc_san_all'): 2, ('node_mem', 'node_has'): 5} bad [] unrenamed []
+OK  PureHole.lean {('St', 'OpenRow'): 4, ('node_mem', 'node_has'): 7, ('Single', 'OneOpen'): 1} bad [] unrenamed []
+OK  PureMin.lean {('Ends', 'EndTape'): 2, ('St', 'OpenRow'): 4, ('node_mem', 'node_has'): 5} bad [] unrenamed []
+OK  PureNot.lean {('node_mem', 'node_has'): 2} bad [] unrenamed []
+OK  PureRed.lean {('Kept', 'CoreOr'): 4, ('inc_san', 'inc_san_all'): 2, ('Same', 'SameAll'): 1} bad [] unrenamed []
+OK  PureRows.lean {('St', 'OpenRow'): 12, ('Single', 'OneOpen'): 20} bad [] unrenamed []
+OK  PureTape.lean {('St', 'OpenRow'): 7, ('Single', 'OneOpen'): 2, ('Ends', 'EndTape'): 6, ('inc_san', 'inc_san_all'): 1} bad [] unrenamed []
+OK  PureTree.lean {('Same', 'SameAll'): 3} bad [] unrenamed []
+OK  PureWord.lean {('inc_san', 'inc_san_all'): 14} bad [] unrenamed []
+exact LeafAsk.lean
+exact LeafCls.lean
+exact LeafJoin.lean
+exact PureAll.lean
+exact PureFam.lean
+exact PureHole.lean
+exact PureMin.lean
+exact PureNot.lean
+exact PureRed.lean
+exact PureRows.lean
+exact PureTape.lean
+exact PureTree.lean
+exact PureWord.lean

@@ -1,0 +1,8 @@
+LOG 64 names; not declared: []
+README 42 names; not declared: []
+tape-normal 46 names; not declared: []
+shortest-tape 20 names; not declared: ['native_decide']
+long-literals 32 names; not declared: []
+fast-reader 27 names; not declared: []
+marker-choice 35 names; not declared: []
+tape-tool 35 names; not declared: ['C_cut', 'coreBound', 'e_x']
