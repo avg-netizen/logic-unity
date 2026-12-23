@@ -38,8 +38,8 @@ that pass `attT`. All of them are ranks of `OrdK`, but as sets of tapes neither 
 - `out_of_run`: one round of the search for `OrdC` refutes. The runs are kernel checks (`decide +kernel`) with the quick readers (`leafCF_eq : leafCF = leafC`); **`leaf_out`** reduces the leaf test to the tests for uncomposed blocks and the shape of a product or power. The module takes 20 s.
 
 ## Not covered
-- A usable reader for wide blocks, so also usable programs for `OrdW`. A program from a tape of `OrdW` to a name or a tape of `OrdK`.
-- Which tapes of `OrdW` are in `OrdC` in general; a class with both (the constructors of `OrdC` with `WideT` added). Whether `OrdW` is the least class of its kind with these ranks.
+- (Done since: a usable reader for wide blocks and programs for `OrdW` that run, `../wide-reader/NOTE.md`.) A program from a tape of `OrdW` to a name or a tape of `OrdK`.
+- Which tapes of `OrdW` are in `OrdC` in general. (Done since: a class with both, `OrdA` in `../wide-reader`.) Whether `OrdW` is the least class of its kind with these ranks.
 - Left out on purpose, as in the wider blocks: letters with exponent from `ε₀` to below `C`, parts below `C`, two different cuts in one word, uninscribed steps.
 - A bound on the length of canonical tapes; that they are shortest.
 

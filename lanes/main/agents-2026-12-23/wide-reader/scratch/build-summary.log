@@ -1,0 +1,2 @@
+RoadCrossRootWqoY{prog,wrd,cmp,blk,run,all}: Build completed successfully (6421 jobs). EXIT 0, peak 578140 kB
+axiom audit: 215/215 (WqoYaudit.lean, on the scratch copies of the same sources), at most propext, Classical.choice, Quot.sound
