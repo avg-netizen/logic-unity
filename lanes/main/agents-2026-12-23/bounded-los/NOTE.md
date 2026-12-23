@@ -13,6 +13,7 @@ Modules, all with the prefix `RoadCrossRootMainCoitSig`: `Bounded`, `Short`, `De
 - **Σ₁ does not come for free.** One direction of Łoś holds (`sigma_down`). The other needs witnesses for the Σ₁ formula (`los_sigma`). The maps between the iterates respect Σ₁ formulas under another hypothesis (section 3).
 - **The example is still simple.** Its hierarchy is that of repeated limits. All its sets are definable in the order; only the family of all of them is not. It is not an example with `pairRule`.
 - **No structure `Short` that obeys `pairRule` is given.** For this rule the theorem on initial parts is conditional on such a structure.
+  **Remark (audit 21):** over a normal measure on all subsets of Ω there is one, on every well-ordered A that begins with Ω [Lean, `pair_short` in `../audit-21/scratch/PairShort.lean`]. It uses all functions. Without large cardinals none is given.
 - **Two closed levels can be far apart.** Between δ and δ' there are more sets than the definable subsets of δ. So `next_level` is an inclusion, not an equality as for J.
 
 ## 2. What is asked

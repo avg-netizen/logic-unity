@@ -11,6 +11,7 @@
 - `PlayGreatest` is the case in which only rule 3 raises the counter, and only the greatest end. The least end and fixed strategies are not stated.
 - **Left out, with the reason:** `covP` (needs the canonical trees of appendix B.9 and their embedding; contained in `covL` on `OrdP`, which has a plain statement); `nameB`, `nameN`, `nameP` with `CompositeAt`, `CompositeN`, `CompositeP`, `RulesOk`, `AtomsOk`, and `omega_power_named` (long definitions, no gain for a reader); `fit_iff`, `sound_compare` (as in definitions-4).
 - An error on the way: `LongestTower` first used another function `tower` of the namespace `Plain` (a tower with base n). The proof failed, and the statement now names `PlainArith.tower`. No committed version had the error.
+- **Remark (audit 21):** `NatSumKnown` does not exclude a second natural sum that is H or more; its comment does. The stronger form is true [Lean, `../audit-21/scratch/NatStrict.lean`]. The comment of `LongestTower` lacks "reached from the chain", without which it is false (`TowerJoint.lean` there). `JointArith` does not cover x^y with x < ε_(ω^ω) ≤ y; its comment does not say so.
 
 ## 2. The statements [Lean]
 

@@ -91,6 +91,7 @@ So this case does not finish stage 3. It gives the first two parts for a structu
 
 - Row "One measure", Has: "for the order structure on θ: finite names for all points without parameters in every iterate, primitive recursive normal form and comparison (`RoadCrossRootMainMeasCalc*`: `named_iff_free`, `nlt_iff`, `nlt_primrec`); for patterns of points the four benchmark results and recovery of the maps (`occurs_iff`, `least_copy`, `agree`, `recover_iter`) [Lean]".
 - Lacks: "the same for a structure with addition or membership; patterns with movers have no least copies along ω (`no_least_copy`) and do not agree between ω and ω^ω (`not_along_nat`) [Lean]".
+  **Remark (audit 21):** too general. `no_least_copy` is about one pattern; two seeds with the first moved to the second have a least copy along ω [Lean, `../audit-21/scratch/MoverLeast.lean`]. Write "some patterns with movers have no least copy along ω", and "which patterns occur differs between ω and ω^ω".
 - In the completion test, say whether "unique pointwise-least copies" is meant for patterns of points or for patterns with several movers. The second fails already here.
 
 ## 8. Next

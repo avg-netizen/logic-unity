@@ -1,0 +1,4 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-21/scratch/MoverLeast.lean:20:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Audit21.mover_least' depends on axioms: [propext, Classical.choice, Quot.sound]
