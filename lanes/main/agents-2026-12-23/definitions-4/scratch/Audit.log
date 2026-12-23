@@ -1,0 +1,10 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRoot.rootResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRoot.ifMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRoot.ifRanked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRoot.seqOneStrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
