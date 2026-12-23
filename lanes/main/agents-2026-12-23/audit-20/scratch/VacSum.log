@@ -1,0 +1,8 @@
+'LogicUnity.CrossRepo.MainCoitPart.Measured.decide_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Measured.amen_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Measured.press_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Measured.sumIso_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Measured.sumIso_large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Measured.index_wellFounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

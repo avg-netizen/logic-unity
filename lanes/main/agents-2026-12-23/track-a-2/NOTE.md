@@ -25,7 +25,9 @@ Total F (`Leveled`) is assumed throughout; other hypotheses are named. `Exact` i
 
 * Supports are natural, by the laws: `OrdLaws.supp_map`.
 * `OrdLaws.atNat`: the part over ℕ, with the relabelling that leaves out i as omission, has the laws `Laws`. `hasForm_iff`: conversely every family with `Laws` is the part over ℕ of a family with `OrdLaws`. Nothing is lost and nothing is added.
+  **Remark (audit 20):** "nothing is added" holds over ℕ only. The form is not built from the data of the family: its names over X are critical names, chosen by the family's names over ℕ (`Laws.extend`), and other forms exist (`forms_not_unique`). So `hasForm_iff` says nothing about pins, tables or idempotents over other orders.
 * [hand] The law "each name is a relabelled mark" is needed: the critical names with a copy of X on top, on which words act trivially, have the other laws and no map into the critical names.
+  **Remark (audit 20):** checked [Lean], `../audit-20/scratch/VacOrd.lean` (`top_rest`, `top_no_map`). The example has also the support condition `Whole` (`top_whole`). So "with `Whole` there is one family only" depends on this law too, and it means one family up to natural isomorphism.
 
 ## 2. Which families have a form over all orders
 
@@ -49,6 +51,8 @@ The form of a family F (`Laws.extend`) has as names over X the critical names th
 ## 4. The reuse law
 
 `reuse_follows_iff`: **reuse follows from the other laws of `Laws` iff `Exact` holds.** If `Exact` holds, the other laws leave only marks (`OtherLaws.marks`), and marks have the law. If not, let the words act on marks as before and fix every other critical name (`still`): all other laws hold and reuse fails. So its independence is the same open question. [hand] The same change of the arrows works over all orders, since only the part over ℕ has arrows.
+
+**Remark (audit 20):** checked [Lean], `../audit-20/scratch/VacOrd.lean` (`ordStill_laws`, `ordStill_reuse`).
 
 Not settled: `Laws` does not list that arrows preserve order (it follows from the laws with reuse). Whether reuse is independent when that is added is open; `still` need not have it.
 

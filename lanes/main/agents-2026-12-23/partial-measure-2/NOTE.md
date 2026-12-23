@@ -10,7 +10,7 @@ Modules, all with the prefix `RoadCrossRootMainCoitTwo`: `Param`, `Iterate`, `Su
 
 - **The image measure need not be a proper filter.** Without choice a large set of the iterate can be empty (`bare_not_rich`: natural numbers, constants and coordinates as functions, one index). The hypothesis is `Rich M I`: every large set of the iterate has a member. It says exactly that the filter is proper (`imageD_neBot_iff`).
 - **`Common` does not pass to the iterates.** Along ω it fails for every M (`iterate_not_common`). That the iterates of an iterate are well-ordered therefore comes from the sum of index orders, not from `Common`.
-- **The theorem on initial parts asks for full definability.** `Long.define` asks that every formula in order, membership and largeness, with functions of the structure substituted, defines a relation of M; `Long.witness` asks for witnesses for every formula. For a model of ZFC⁻ with a weakly amenable measure this is what one expects [hand, not checked]. For a level J_α[U] in general it is not true: sets definable over the level need not be in it. There the theorem of Łoś for few quantifiers is needed. The rule itself has only bounded quantifiers, so this looks possible; it was not done.
+- **The theorem on initial parts asks for full definability.** `Long.define` asks that every formula in order, membership and largeness, with functions of the structure substituted, defines a relation of M; `Long.witness` asks for witnesses for every formula. For a model of ZFC⁻ with a weakly amenable measure this is what one expects [hand, not checked]. **Remark (audit 20):** weak amenability is not enough. The formulas may quantify over all large sets of A (`predicate_union` in `../audit-20/scratch/VacLong.lean`), so what is needed is separation and definable choice for formulas with the measure as a predicate. The mouse of 0# is a counterexample [hand]: its measure is weakly amenable and its universe is a model of ZFC⁻, but 0# is definable over it with the predicate and is not in it. For a level J_α[U] in general it is not true: sets definable over the level need not be in it. There the theorem of Łoś for few quantifiers is needed. The rule itself has only bounded quantifiers, so this looks possible; it was not done.
 - **The example for initial parts is simple.** Its hierarchy has one large set, at the first point after Ω, and m further sets. It shows that the hypotheses hold together, that the predicate has an effect on later sets, and that the initial part can be proper.
 - **The old `MainCoit.initial_part` is not a consequence.** It speaks about families of sets and any step operation. The new theorem has another definition of level.
 
@@ -24,6 +24,8 @@ A function or relation on the iterate belongs to the new structure if it has a n
 | sections decided, amenability | `Rich M I` |
 | pressing down | `Rich M I` |
 | proper filter | `Rich M I`, and this is equivalent |
+
+**Remark (audit 20):** only the last row needs `Rich M I`. Sections decided, amenability and pressing down hold for the image filter with no hypothesis [Lean], `../audit-20/scratch/VacSum.lean` (`decide_free`, `amen_free`, `press_free`); if `Rich` fails, every set is in the filter and they say nothing. The comment of the module ("for nothing else") is right.
 
 `Rich M I` holds if M has definable choice (`rich_of_choice`), and without choice if I is not empty and has no last element (`rich_of_noMax`). The iterate has definable choice if M has it (`iterate_choice`). It has all constants, whether M has them or not (`iterate_constants`), because parameters are allowed.
 
@@ -42,6 +44,8 @@ N is the iterate of M along I. I and J are linear orders in one universe; they n
 | `iterable_iff_countable` | the countable well-orders suffice, for M and for N |
 
 The hypothesis is `Rich M I`.
+
+**Remark (audit 20):** `iterable_iterate` also asks that I is well-ordered, and this is necessary (`index_wellFounded` in `../audit-20/scratch/VacSum.lean`). The table does not say that `sumIso` respects the image measures. It is true [Lean]: `sumIso_large`, `sumIso_large_iff` there. That it is an isomorphism for the relations and functions with parameters of the two structures is not stated anywhere.
 
 ## 4. The initial part [Lean]
 
