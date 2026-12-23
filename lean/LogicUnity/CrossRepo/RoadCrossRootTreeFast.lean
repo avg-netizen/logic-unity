@@ -126,16 +126,20 @@ def findCut (a : ℕ) : Wd → ℕ → Option (List Dir)
     if a = m then some [] else if a < m then (findCut a x j).map (Dir.l :: ·)
       else (findCut a y m).map (Dir.r :: ·)
   | .cap _ x, j => (findCut a x j).map (Dir.c :: ·)
+  | .mk _ w p _, j => if w.mkpos p j = a then some [.s] else none
   | _, _ => none
+
+/-- One more row to the cut of the marked word on top of the stack. -/
+def markA (a : ℕ) : List (ℕ × Wd) → Option (List (ℕ × Wd))
+  | (x,.mk s w p v)::st' => if x < a ∧ w.mkpos p x = a then some ((x,.mk s w p (v+1))::st') else none
+  | _ => none
 
 /-- A row to a cut inside a closed word on the stack. -/
 def markS (a : ℕ) (st : List (ℕ × Wd)) : Option (List (ℕ × Wd)) :=
   match st.dropWhile (fun p => decide (a ≤ p.1)) with
-  | (x,.mk s w p v)::st' => if w.mkpos p x = a ∧ st.length = st'.length+1 then
-      some ((x,.mk s w p (v+1))::st') else none
   | [] => none
   | x::st' => (catT (st.takeWhile (fun p => decide (a ≤ p.1)) ++ [x])).bind fun w =>
-    (findCut a w x.1).bind fun p => if (w.depT p).isSome then
+    (findCut a w x.1).bind fun p => if (w.dS p).isSome then
       w.big.map fun s => (x.1,Wd.mk s w p 0)::st' else none
 
 /-- The pieces of nested closed words, up to the slot `a`. -/
@@ -162,7 +166,7 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
     (if r = nodeRow a pos ∧ st.any (fun p => p.1 == a) then
       (catT (st.takeWhile fun p => decide (a ≤ p.1))).bind fun w => w.big.bind fun s =>
         scanT n g f (pos+1) rs ((a,.cap s w)::st.dropWhile fun p => decide (a ≤ p.1))
-    else match (if r = nodeRow a pos then markS a st else none).orElse fun _ => ((match st with
+    else match (if r = nodeRow a pos then (markA a st).orElse fun _ => markS a st else none).orElse fun _ => ((match st with
       | (a0,.cap s w)::st' => if r = nodeRow a pos ∧ a0 < a then
           if a+1 = pos then some ((a0,Wd.inn s w)::st') else
             ((w.splits.find? fun q => (q.1.den a0).length == a-a0).map fun q =>

@@ -40,7 +40,7 @@ theorem rep_order : ((repT 2).desc.bind fun D => betT.desc.map (cmpG D)) = some 
 /-- One row is the constructor `ptr`. -/
 theorem rep_ptr (s : Sp) (a b : Wd) (j : ℕ) : (Wd.mk s (.cap s (.cat a b)) [.c] 0).den j =
     (Wd.cap s (.cat a b)).den j ++ [nodeRow (j+(a.den j).length) (j+((Wd.cap s (.cat a b)).den j).length)] := by
-  rw [Wd.mk_den (m:=0) (by simp [Wd.depT,Wd.dep])]
+  rw [Wd.mk_den (m:=(0,0)) (by simp [Wd.dS,Wd.dep])]
   simp only [Wd.mkpos,rowsTo]
 
 end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

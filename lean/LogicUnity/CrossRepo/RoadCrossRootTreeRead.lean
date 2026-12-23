@@ -88,6 +88,26 @@ def rdA (rec : Option Pat → SKey → ℕ → Pat → Option Cnf) (cs : List SC
         if c.isEmpty = true then none else absorbS D k x.key (cnfMulPow c nOne)
     else none
 
+/-- Read a word with a cut at the slot `a`, of depth `d` and with `z` rows to it already. -/
+def rdT (rec : Option Pat → SKey → ℕ → Pat → Option Cnf) (cs : List SCand) (D : Desc) :
+    ℕ → ℕ → ℕ → Option Pat → SKey → ℕ → Pat → ℕ → Option Cnf
+  | 0, _, _, _, _, _, _, _ => none
+  | f+1, d, z, h, k, j, S, a =>
+    ((List.range S.length).findSome? fun m => (splits h).findSome? fun u =>
+      (rdT rec cs D f d z u.1 k j (S.take m) a).bind fun x =>
+        (rec u.2 k (j+m) (S.drop m)).map fun y => cnfAdd x y).orElse fun _ =>
+    (if S = S.dropLast ++ [nodeRow j (j+S.dropLast.length)] then
+      cs.findSome? fun x => ((if z = 0 then rdA rec cs D (f+1) d (some true) h x.key j S.dropLast a
+        else none).orElse fun _ => rdT rec cs D f d z h x.key j S.dropLast a).bind fun c =>
+        if c.isEmpty = true then none else absorbS D k x.key (cnfMulPow c nOne)
+      else none).orElse fun _ =>
+    (List.range S.length).findSome? fun q =>
+      if S = S.take q ++ rowsTo a (j+q) (S.length-q-1+1) ∧ S.length-q-1+1 ≤ z then
+        cs.findSome? fun x => (rdT rec cs D f d (z-(S.length-q-1+1)) h x.key j (S.take q) a).bind fun c =>
+          if c.isEmpty = true then none else
+            absorbS D k x.key (cnfMulPow c (rpN d (z-(S.length-q-1+1)+(S.length-q-1))))
+      else none
+
 /-- A closed row, with or without an interior pointer; `rec` reads the word inside. -/
 def shutT (n : ℕ) (rec : Bool → Option Pat → SKey → ℕ → Pat → Option Cnf) (cs : List SCand) (D : Desc)
     (b : Bool) (h : Option Pat) (k : SKey) (j : ℕ) (S : Pat) : Option Cnf :=
@@ -136,7 +156,8 @@ def shutT (n : ℕ) (rec : Bool → Option Pat → SKey → ℕ → Pat → Opti
       let V := S.take q
       let v := S.length-q-1
       if S = V ++ rowsTo a (j+q) (v+1) then (List.range S.length).findSome? fun d =>
-        (rdA (rec false) cs D (q+1) d none h x.key j V a).bind fun c => fin c (rpN d v)
+        (List.range S.length).findSome? fun z =>
+          (rdT (rec false) cs D (q+1) d z h x.key j V a).bind fun c => fin c (rpN d (z+v))
       else none
 
 /-- Read a word relative to the step `k`. With `b`, its last part must be in the step `k`. With
@@ -426,6 +447,67 @@ theorem rdA_tree {rec : Option Pat → SKey → ℕ → Pat → Option Cnf} {cs 
         rw [Wd.inc,ks,Option.bind_some,iw]; exact h,by simp only [Wd.has]; exact ww,
         (Wd.dG_c s w p o).mpr ⟨d',hd,pw⟩,by rw [Wd.mkpos]; exact sw⟩
 
+theorem rdT_tree {rec : Option Pat → SKey → ℕ → Pat → Option Cnf} {cs : List SCand}
+    (hc : ∀ x ∈ cs, StepOK n x) (hr : ∀ q k j S {c : Cnf}, rec q k j S = some c →
+      ∃ e : Wd, e.At n ∧ e.den j = S ∧ e.inc D k = some c ∧ wants q (fun X => e.has X) = true) :
+    ∀ (f d z : ℕ) (q : Option Pat) (k : SKey) (j : ℕ) (S : Pat) (a : ℕ) {c : Cnf},
+      rdT rec cs D f d z q k j S a = some c → ∃ (e : Wd) (p : List Dir), e.At n ∧ e.den j = S ∧
+        e.inc D k = some c ∧ wants q (fun X => e.has X) = true ∧ e.dS p = some (d,z) ∧ e.mkpos p j = a
+  | 0, _, _, _, _, _, _, _, _, h => by cases h
+  | f+1, d, z, q, k, j, S, a, c, h => by
+    rw [rdT] at h
+    rcases orElse_split h with h|h
+    · obtain ⟨m,hm,h⟩ := List.exists_of_findSome?_eq_some h
+      obtain ⟨u,hu,h⟩ := List.exists_of_findSome?_eq_some h
+      obtain ⟨c1,h1,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨c2,h2,rfl⟩ := Option.map_eq_some_iff.mp h
+      obtain ⟨x,p,ax,dx,ix,wx,px,sx⟩ := rdT_tree hc hr f _ _ _ _ _ _ _ h1
+      obtain ⟨y,ay,dy,iy,wy⟩ := hr _ _ _ _ h2
+      exact ⟨.cat x y,.l::p,by rw [Wd.At]; exact ⟨ax,ay⟩,by
+        rw [Wd.den,two,dx,take_len hm,dy,List.take_append_drop],by rw [Wd.inc,ix,iy]; rfl,
+        by simp only [Wd.has]; exact wants_split hu wx wy,by rw [Wd.dS]; exact px,by
+          rw [Wd.mkpos]; exact sx⟩
+    rcases orElse_split h with h|h
+    · split at h
+      swap
+      · cases h
+      next er =>
+      obtain ⟨x,hx,h⟩ := List.exists_of_findSome?_eq_some h
+      obtain ⟨c1,h1,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨s,as,es,ks,_⟩ := hc x hx
+      have r : ∃ (w : Wd) (p : List Dir), w.At n ∧ w.den j = S.dropLast ∧ w.inc D x.key = some c1 ∧
+          wants q (fun X => w.has X) = true ∧ (Wd.cap s w).dS (.c::p) = some (d,z) ∧ w.mkpos p j = a := by
+        rcases orElse_split h1 with h1|h1
+        · split at h1
+          swap
+          · cases h1
+          next z0 =>
+          obtain ⟨w,p,aw,dw,iw,ww,pw,sw⟩ := rdA_tree hc hr _ _ _ _ _ _ _ _ h1
+          exact ⟨w,p,aw,dw,iw,ww,Wd.dS_cap.mpr (.inl ⟨pw,z0⟩),sw⟩
+        · obtain ⟨w,p,aw,dw,iw,ww,pw,sw⟩ := rdT_tree hc hr f _ _ _ _ _ _ _ h1
+          exact ⟨w,p,aw,dw,iw,ww,Wd.dS_cap.mpr (.inr pw),sw⟩
+      obtain ⟨w,p,aw,dw,iw,ww,pw,sw⟩ := r
+      exact ⟨.cap s w,.c::p,by rw [Wd.At]; exact ⟨as,aw⟩,by rw [Wd.den,capStep,dw]; exact er.symm,by
+        rw [Wd.inc,ks,Option.bind_some,iw]; exact h,by simp only [Wd.has]; exact ww,pw,by
+          rw [Wd.mkpos]; exact sw⟩
+    · obtain ⟨y,hy,h⟩ := List.exists_of_findSome?_eq_some h
+      split at h
+      swap
+      · cases h
+      next er =>
+      obtain ⟨er,zl⟩ := er
+      obtain ⟨x,hx,h⟩ := List.exists_of_findSome?_eq_some h
+      obtain ⟨c1,h1,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨s,as,es,ks,_⟩ := hc x hx
+      obtain ⟨w,p,aw,dw,iw,ww,pw,sw⟩ := rdT_tree hc hr f _ _ _ _ _ _ _ h1
+      refine ⟨.mk s w p (S.length-y-1),[.s],by rw [Wd.At]; exact ⟨as,aw⟩,by
+        rw [Wd.mk_den pw,dw,sw,take_len hy]; exact er.symm,?_,by simp only [Wd.has]; exact ww,by
+          rw [Wd.dS,pw]
+          simp only [Option.map_some,Option.some.injEq,Prod.mk.injEq,true_and]
+          omega,by rw [Wd.mkpos]; exact sw⟩
+      rw [Wd.inc,pw,Option.bind_some,ks,Option.bind_some,iw]
+      exact h
+
 theorem cut3 (R : Pat) (q p : ℕ) (r1 r2 r3 : Pat) :
     R.take q ++ (R.drop q).take p ++ ((R.drop q).drop p ++ r1 ++ r2) ++ r3 = R ++ r1 ++ r2 ++ r3 := by
   have t : R.take q ++ ((R.drop q).take p ++ (R.drop q).drop p) = R := by
@@ -468,9 +550,9 @@ theorem shutT_tree {rec : Bool → Option Pat → SKey → ℕ → Pat → Optio
     · cases h
     next er =>
     obtain ⟨d,_,h⟩ := List.exists_of_findSome?_eq_some h
+    obtain ⟨z,_,h⟩ := List.exists_of_findSome?_eq_some h
     obtain ⟨c',hw,h⟩ := Option.bind_eq_some_iff.mp h
-    obtain ⟨w,p,aw,dw,iw,ww,pw,sw⟩ := rdA_tree hc (fun q k j S {c} h => hr q k j S h) _ _ _ _ _ _ _ _ hw
-    have pw : w.depT p = some d := pw
+    obtain ⟨w,p,aw,dw,iw,ww,pw,sw⟩ := rdT_tree hc (fun q k j S {c} h => hr q k j S h) _ _ _ _ _ _ _ _ hw
     refine ⟨.mk s w p (S.length-y-1),by rw [Wd.At]; exact ⟨as,aw⟩,by
       rw [Wd.mk_den pw,dw,sw,take_len hy]; exact er.symm,?_,
       fun hb => by rw [Wd.fin,key_fin ks]; exact q hb,by simp only [Wd.has]; exact ww,rfl⟩
@@ -1108,9 +1190,11 @@ theorem Wd.mkpos_ge : ∀ (e : Wd) (p : List Dir) (j : ℕ), j ≤ e.mkpos p j
   | .cat a b, .r::p, j => by rw [Wd.mkpos]; exact (Nat.le_add_right _ _).trans (b.mkpos_ge p _)
   | .cap _ a, .c::p, j => by rw [Wd.mkpos]; exact a.mkpos_ge p j
   | .cat _ _, .c::_, j => by simp [Wd.mkpos]
+  | .cat _ _, .s::_, j => by simp [Wd.mkpos]
   | .cap _ _, [], j => by simp [Wd.mkpos]
   | .cap _ _, .l::_, j => by simp [Wd.mkpos]
   | .cap _ _, .r::_, j => by simp [Wd.mkpos]
+  | .cap _ _, .s::_, j => by simp [Wd.mkpos]
   | .one _, _, j => by simp [Wd.mkpos]
   | .put _ _, _, j => by simp [Wd.mkpos]
   | .sm _ _ _, _, j => by simp [Wd.mkpos]
@@ -1119,7 +1203,11 @@ theorem Wd.mkpos_ge : ∀ (e : Wd) (p : List Dir) (j : ℕ), j ≤ e.mkpos p j
   | .ovr _ _ _ _, _, j => by simp [Wd.mkpos]
   | .nst _ _ _ _, _, j => by simp [Wd.mkpos]
   | .hi _ _ _, _, j => by simp [Wd.mkpos]
-  | .mk _ _ _ _, _, j => by simp [Wd.mkpos]
+  | .mk _ w p _, .s::_, j => by rw [Wd.mkpos]; exact w.mkpos_ge p j
+  | .mk _ _ _ _, [], j => by simp [Wd.mkpos]
+  | .mk _ _ _ _, .l::_, j => by simp [Wd.mkpos]
+  | .mk _ _ _ _, .r::_, j => by simp [Wd.mkpos]
+  | .mk _ _ _ _, .c::_, j => by simp [Wd.mkpos]
 
 /-- A cut leaves the depth below the number of rows. -/
 theorem Wd.dG_lt : ∀ (e : Wd) (p : List Dir) (o : Option Bool) (j : ℕ) {d : ℕ}, e.dG p o = some d →
@@ -1153,9 +1241,11 @@ theorem Wd.dG_lt : ∀ (e : Wd) (p : List Dir) (o : Option Bool) (j : ℕ) {d : 
       | succ d => obtain rfl := Option.some.inj e; omega
     · obtain rfl := Option.some.inj e; omega
   | .cat _ _, .c::_, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
+  | .cat _ _, .s::_, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, [], o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, .l::_, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, .r::_, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
+  | .cap _ _, .s::_, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .one _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .put _ _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .sm _ _ _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
@@ -1286,11 +1376,15 @@ theorem rdA_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, Ste
     rfl
   | .cat _ _, .c::_, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
+  | .cat _ _, .s::_, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
+    cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, [], o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, .l::_, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, .r::_, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
+    cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
+  | .cap _ _, .s::_, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .one _, _, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
@@ -1364,6 +1458,191 @@ theorem zr_starts : ∀ (l : List ℕ) (m : ℕ), (∀ s ∈ l, s ≠ 0) →
     have e : (nodeRow s m).1.getD 3 0 = s := by
       rw [nodeRow,if_neg (h s List.mem_cons_self)]; rfl
     rw [zr,List.map_cons,e,zr_starts l (m+1) fun s q => h s (List.mem_cons_of_mem _ q)]
+
+theorem Wd.dS_lt : ∀ (e : Wd) (p : List Dir) (j : ℕ) {t : ℕ × ℕ}, e.dS p = some t →
+    t.1 < (e.den j).length ∧ t.2 < (e.den j).length
+  | .cat a b, .l::p, j, t, h => by
+    rw [Wd.dS] at h
+    rw [Wd.den,two,List.length_append]
+    have := a.dS_lt p j h
+    omega
+  | .cap s a, .c::p, j, t, h => by
+    rw [Wd.den,capStep,List.length_append,List.length_singleton]
+    rcases Wd.dS_cap.mp h with ⟨h,z⟩|h
+    · have := a.dG_lt p (some true) j h
+      omega
+    · have := a.dS_lt p j h
+      omega
+  | .mk s w p v, [.s], j, t, h => by
+    rw [Wd.dS] at h
+    obtain ⟨t',h',rfl⟩ := Option.map_eq_some_iff.mp h
+    rw [Wd.mk_den h',List.length_append,rowsTo_length]
+    have := w.dS_lt p j h'
+    dsimp only
+    omega
+  | .one _, _, _, _, h => by simp [Wd.dS] at h
+  | .put _ _, _, _, _, h => by simp [Wd.dS] at h
+  | .sm _ _ _, _, _, _, h => by simp [Wd.dS] at h
+  | .inn _ _, _, _, _, h => by simp [Wd.dS] at h
+  | .ptr _ _ _, _, _, _, h => by simp [Wd.dS] at h
+  | .ovr _ _ _ _, _, _, _, h => by simp [Wd.dS] at h
+  | .nst _ _ _ _, _, _, _, h => by simp [Wd.dS] at h
+  | .hi _ _ _, _, _, _, h => by simp [Wd.dS] at h
+  | .cat _ _, [], _, _, h => by simp [Wd.dS] at h
+  | .cat _ _, .r::_, _, _, h => by simp [Wd.dS] at h
+  | .cat _ _, .c::_, _, _, h => by simp [Wd.dS] at h
+  | .cat _ _, .s::_, _, _, h => by simp [Wd.dS] at h
+  | .cap _ _, [], _, _, h => by simp [Wd.dS] at h
+  | .cap _ _, .l::_, _, _, h => by simp [Wd.dS] at h
+  | .cap _ _, .r::_, _, _, h => by simp [Wd.dS] at h
+  | .cap _ _, .s::_, _, _, h => by simp [Wd.dS] at h
+  | .mk _ _ _ _, [], _, _, h => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .l::_, _, _, h => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .r::_, _, _, h => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .c::_, _, _, h => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .s::_::_, _, _, h => by simp [Wd.dS] at h
+
+theorem rdT_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, StepOK n x) (ok : D.Ok)
+    (H : CompAt n g cs D K f) : ∀ (e : Wd) (p : List Dir) (F d z : ℕ) (q : Option Pat)
+      (k : SKey) (L : ℕ → Pat) (j : ℕ) {c : Cnf}, KGoodS k → Jumps L (fnS k) → e.dS p = some (d,z) →
+      AtT D.rank j → e.At n → e.In cs → wants q (fun X => e.has X) = true → e.inc D k = some c →
+      (e.den j).length < f → (e.den j).length ≤ K → (e.den j).length < F →
+      (rdT (wordT n g cs D f false) cs D F d z q k j (e.den j) (e.mkpos p j)).isSome = true
+  | e, p, 0, d, z, q, k, L, j, c, _, _, _, _, _, _, _, _, _, _, lF => absurd lF (Nat.not_lt_zero _)
+  | .cat x y, .l::p, F+1, d, z, q, k, L, j, c, gk, jl, hd, h, a, mem, wa, he, l, lK, lF => by
+    rw [Wd.inc] at he
+    obtain ⟨d1,h1,he⟩ := Option.bind_eq_some_iff.mp he
+    obtain ⟨d2,h2,_⟩ := Option.map_eq_some_iff.mp he
+    rw [Wd.At] at a
+    simp only [Wd.has] at wa
+    obtain ⟨t,ht,w1,w2⟩ := splits_of wa
+    have e1 : (Wd.cat x y).den j = x.den j ++ y.den (j+(x.den j).length) := by rw [Wd.den]; rfl
+    rw [e1] at l lK lF ⊢
+    rw [List.length_append] at l lK lF
+    have px := x.pos j
+    have py := y.pos (j+(x.den j).length)
+    rw [Wd.dS] at hd
+    have ih := rdT_complete tg hc ok H x p F d z t.1 k L j gk jl hd h a.1
+      (fun z hz => mem z (List.mem_append_left _ hz)) w1 h1 (by omega) (by omega) (by omega)
+    obtain ⟨c1,ih⟩ := Option.isSome_iff_exists.mp ih
+    rw [rdT]
+    refine isSome_orElse' (range_hit (m:=(x.den j).length) (by rw [List.length_append]; omega) ?_)
+    rw [List.findSome?_isSome_iff]
+    refine ⟨t,ht,?_⟩
+    rw [Wd.mkpos,List.take_left,List.drop_left,ih,Option.bind_some,Option.isSome_map,
+      H y false t.2 k L _ gk jl (h.next jl fun r a b => (x.spec ok gk jl a b h1).pass) a.2
+        (fun z hz => mem z (List.mem_append_right _ hz)) (fun q => by cases q) w2 h2 (by omega) (by omega)]
+    rfl
+  | .cap s x, .c::p, F+1, d, z, q, k, L, j, c, gk, jl, hd, h, a, mem, wa, he, l, lK, lF => by
+    rw [Wd.inc] at he
+    obtain ⟨k',hk,he⟩ := Option.bind_eq_some_iff.mp he
+    obtain ⟨c',hc',he⟩ := Option.bind_eq_some_iff.mp he
+    split at he
+    · cases he
+    next ne =>
+    simp only [Wd.has] at wa
+    rw [Wd.At] at a
+    obtain ⟨g',j'⟩ := s.jumps hk
+    obtain ⟨y,hy,ky⟩ := x.occ g' hc' ne
+    obtain ⟨t,ht,_,kt,_⟩ := mem y hy k' ky
+    have e1 : (Wd.cap s x).den j = x.den j ++ [nodeRow j (j+(x.den j).length)] := by
+      rw [Wd.den]; rfl
+    rw [e1] at l lK lF ⊢
+    rw [List.length_append,List.length_singleton] at l lK lF
+    have hr : ∀ (q : Option Pat) (k : SKey) (j : ℕ) (S : Pat) {c : Cnf},
+        wordT n g cs D f false q k j S = some c → ∃ e : Wd, e.At n ∧ e.den j = S ∧ e.inc D k = some c ∧
+          wants q (fun X => e.has X) = true := fun q k j S {c} h => by
+      obtain ⟨e,a,d,i,_,w⟩ := wordT_tree tg hc f _ _ _ _ _ h
+      exact ⟨e,a,d,i,w⟩
+    have r : ∃ c2, ((if z = 0 then rdA (wordT n g cs D f false) cs D (F+1) d (some true) q k' j (x.den j)
+        (x.mkpos p j) else none).orElse fun _ => rdT (wordT n g cs D f false) cs D F d z q k' j (x.den j)
+          (x.mkpos p j)) = some c2 := by
+      refine Option.isSome_iff_exists.mp ?_
+      rcases Wd.dS_cap.mp hd with ⟨hd,z0⟩|hd
+      · have z0 : z = 0 := z0
+        refine isSome_orElse' ?_
+        rw [if_pos z0]
+        exact rdA_complete tg hc ok H x p (some true) (F+1) d q k' _ j g' j' hd h a.2 mem wa hc'
+          (by omega) (by omega) (by omega)
+      · exact isSome_orElse (rdT_complete tg hc ok H x p F d z q k' _ j g' j' hd h a.2 mem wa hc'
+          (by omega) (by omega) (by omega))
+    obtain ⟨c2,h2⟩ := r
+    have r2 : ∃ e2 : Wd, e2.den j = x.den j ∧ e2.inc D k' = some c2 := by
+      rcases orElse_split h2 with h2|h2
+      · split at h2
+        swap
+        · cases h2
+        obtain ⟨e2,_,_,d2,i2,_⟩ := rdA_tree hc hr _ _ _ _ _ _ _ _ h2
+        exact ⟨e2,d2,i2⟩
+      · obtain ⟨e2,_,_,d2,i2,_⟩ := rdT_tree hc hr _ _ _ _ _ _ _ _ h2
+        exact ⟨e2,d2,i2⟩
+    obtain ⟨e2,d2,i2⟩ := r2
+    obtain rfl := Wd.inc_unique ok g' j' h hc' i2 d2
+    rw [rdT]
+    refine isSome_orElse (isSome_orElse' ?_)
+    rw [List.dropLast_concat,if_pos rfl,List.findSome?_isSome_iff]
+    refine ⟨t,ht,?_⟩
+    rw [kt,Wd.mkpos,h2,Option.bind_some,if_neg ne,he]
+    rfl
+  | .mk s w p v, [.s], F+1, d, z, q, k, L, j, c, gk, jl, hd, h, a, mem, wa, he, l, lK, lF => by
+    rw [Wd.inc] at he
+    obtain ⟨m,hm,he⟩ := Option.bind_eq_some_iff.mp he
+    obtain ⟨k',hk,he⟩ := Option.bind_eq_some_iff.mp he
+    obtain ⟨c',hc',he⟩ := Option.bind_eq_some_iff.mp he
+    split at he
+    · cases he
+    next ne =>
+    simp only [Wd.has] at wa
+    rw [Wd.At] at a
+    obtain ⟨g',j'⟩ := s.jumps hk
+    obtain ⟨y,hy,ky⟩ := w.occ g' hc' ne
+    obtain ⟨t,ht,_,kt,_⟩ := mem y hy k' ky
+    have e1 := Wd.mk_den (s:=s) (v:=v) hm j
+    rw [e1] at l lK lF ⊢
+    rw [List.length_append,rowsTo_length] at l lK lF
+    have py := w.pos j
+    rw [Wd.dS,hm] at hd
+    have hd := Prod.mk.inj (Option.some.inj hd)
+    obtain ⟨m1,m2⟩ := m
+    obtain ⟨rfl,rfl⟩ := hd
+    have ih := rdT_complete tg hc ok H w p F m1 m2 q k' _ j g' j' hm h a.2 mem wa hc'
+      (by omega) (by omega) (by omega)
+    obtain ⟨c2,h2⟩ := Option.isSome_iff_exists.mp ih
+    obtain ⟨e2,_,_,d2,i2,_⟩ := rdT_tree hc (fun q k j S {c} h => by
+      obtain ⟨e,a,d,i,_,w⟩ := wordT_tree tg hc f _ _ _ _ _ h
+      exact ⟨e,a,d,i,w⟩) _ _ _ _ _ _ _ _ h2
+    obtain rfl := Wd.inc_unique ok g' j' h hc' i2 d2
+    have ln : (w.den j ++ rowsTo (w.mkpos p j) (j+(w.den j).length) (v+1)).length-(w.den j).length-1 = v := by
+      rw [List.length_append,rowsTo_length]; omega
+    rw [rdT]
+    refine isSome_orElse (isSome_orElse (range_hit (m:=(w.den j).length)
+      (by rw [List.length_append,rowsTo_length]; omega) ?_))
+    rw [ln,List.take_left,Wd.mkpos,if_pos ⟨rfl,by omega⟩,List.findSome?_isSome_iff]
+    refine ⟨t,ht,?_⟩
+    rw [kt,show m2+v+1-(v+1) = m2 by omega,h2,Option.bind_some,if_neg ne]
+    erw [he]
+    rfl
+  | .one _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .put _ _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .sm _ _ _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .inn _ _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .ptr _ _ _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .ovr _ _ _ _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .nst _ _ _ _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .hi _ _ _, _, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cat _ _, [], _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cat _ _, .r::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cat _ _, .c::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cat _ _, .s::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cap _ _, [], _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cap _ _, .l::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cap _ _, .r::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .cap _ _, .s::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, [], _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .l::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .r::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .c::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .s::_::_, _+1, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by simp [Wd.dS] at h
 
 theorem shutT_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, StepOK n x) (ok : D.Ok) (H : CompAt n g cs D K f) (e : Wd)
     (sh : e.shut = true) {q : Option Pat} (h : AtT D.rank j) (a : e.At n) (mem : e.In cs)
@@ -1546,11 +1825,11 @@ theorem shutT_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, S
     have e1 := Wd.mk_den (s:=s) (v:=v) hm j
     rw [e1] at l lK ⊢
     rw [List.length_append,rowsTo_length] at l lK
-    have hd : w.dG p none = some m := hm
-    have ih := rdA_complete tg hc ok H w p none ((w.den j).length+1) m q k' _ j g' j' hd h a.2 mem wa hc'
+    obtain ⟨m,z⟩ := m
+    have ih := rdT_complete tg hc ok H w p ((w.den j).length+1) m z q k' _ j g' j' hm h a.2 mem wa hc'
       (by omega) (by omega) (Nat.lt_succ_self _)
     obtain ⟨c2,h2⟩ := Option.isSome_iff_exists.mp ih
-    obtain ⟨e2,_,_,d2,i2,_⟩ := rdA_tree hc (fun q k j S {c} h => by
+    obtain ⟨e2,_,_,d2,i2,_⟩ := rdT_tree hc (fun q k j S {c} h => by
       obtain ⟨e,a,d,i,_,w⟩ := wordT_tree tg hc f _ _ _ _ _ h
       exact ⟨e,a,d,i,w⟩) _ _ _ _ _ _ _ _ h2
     obtain rfl := Wd.inc_unique ok g' j' h hc' i2 d2
@@ -1569,9 +1848,9 @@ theorem shutT_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, S
       rw [List.length_append,rowsTo_length]; omega
     refine range_hit (m:=(w.den j).length) (by rw [List.length_append,rowsTo_length]; omega) ?_
     rw [ln,List.take_left,if_pos rfl]
-    refine range_hit (m:=m) (by
-      have := Wd.dG_lt w p none j hd
-      rw [List.length_append]; omega) ?_
+    have lt := Wd.dS_lt w p j hm
+    refine range_hit (m:=m) (by rw [List.length_append]; dsimp only at lt; omega) ?_
+    refine range_hit (m:=z) (by rw [List.length_append]; dsimp only at lt; omega) ?_
     rw [kt]
     erw [h2]
     rw [Option.bind_some]

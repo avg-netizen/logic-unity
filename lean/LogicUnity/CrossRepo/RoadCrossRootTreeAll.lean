@@ -205,7 +205,7 @@ def Wd.Small (D : Desc) : Wd → Prop
   | .ovr _ a X n => (∃ f, smallG n X = some f ∧ f ≠ 0) ∧ a.Small D
   | .nst _ a b c => (a.Small D ∧ b.Small D) ∧ c.Small D
   | .hi _ w N => N+2 ≤ w.wide ∧ w.Small D
-  | .mk _ w p v => (w.depT p).isSome = true ∧ w.Small D
+  | .mk _ w p _ => (w.dS p).isSome = true ∧ w.Small D
 
 def SLt : SKey → SKey → Prop
   | none, some _ => True
@@ -403,14 +403,13 @@ theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
   | .mk s w p v, h => by
     rw [Wd.Small] at h
     obtain ⟨m,hm⟩ := Option.isSome_iff_exists.mp h.1
-    obtain ⟨w',s2,k2,c2,t2,hd,hp⟩ := small_mark w p none hm h.2
-    have hd : w'.depT p = some m := hd
+    obtain ⟨w',s2,k2,c2,t2,hd,hp⟩ := small_same w p hm h.2
     have g := (s2.jumps t2.key).1
-    have q : ∀ k', Wd.inc (.mk s2 w' p v) D k' = absorbS D k' k2 (cnfMulPow c2 (rpN m v)) := fun k' => by
+    have q : ∀ k', Wd.inc (.mk s2 w' p v) D k' = absorbS D k' k2 (cnfMulPow c2 (rpN m.1 (m.2+v))) := fun k' => by
       rw [Wd.inc,hd,Option.bind_some,t2.key,Option.bind_some,t2.inc,Option.bind_some,if_neg t2.sum.ne]
-    refine ⟨.mk s2 w' p v,s2,k2,cnfMulPow c2 (rpN m v),?_,fun X => by simp only [Wd.has]; exact t2.has X,
+    refine ⟨.mk s2 w' p v,s2,k2,cnfMulPow c2 (rpN m.1 (m.2+v)),?_,fun X => by simp only [Wd.has]; exact t2.has X,
       t2.key,t2.small,?_,t2.sum.mul _,fun k' g' lt => ?_,rfl,fun _ =>
-        ⟨by rw [Wd.fin,key_fin t2.key,sameS_refl g],opAmt_mul (small_pos (rpN_ne m v)) c2⟩⟩
+        ⟨by rw [Wd.fin,key_fin t2.key,sameS_refl g],opAmt_mul (small_pos (rpN_ne m.1 (m.2+v))) c2⟩⟩
     · funext j; rw [Wd.mk_den hd,Wd.mk_den hm,t2.den,hp]
     · rw [q,absorbS_same g]
     · rw [q,absorbS_low g' g t2.small (t2.sum.mul _).lead lt]
@@ -461,6 +460,67 @@ theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
     · rw [Wd.inc,t2.key,Option.bind_some,hx,Option.bind_some,hy,Option.bind_some,e,
         if_neg t2.sum.ne,absorbS_low g' g t2.small (t2.sum.mul _).lead lt]
 
+theorem small_same : ∀ (e : Wd) (p : List Dir) {t : ℕ × ℕ}, e.dS p = some t → e.Small D →
+    ∃ e' s k c, Top D e e' s k c ∧ e'.dS p = some t ∧ ∀ j, e'.mkpos p j = e.mkpos p j
+  | .cat a b, .l::p, t, hm, h => by
+    rw [Wd.Small] at h
+    rw [Wd.dS] at hm
+    obtain ⟨a',s,k,c,t,hd,hp⟩ := small_same a p hm h.1
+    obtain ⟨b',s1,k1,c1,t1⟩ := small_top b h.2
+    obtain ⟨s2,k2,c2,t2,_⟩ := t.cat t1
+    exact ⟨_,s2,k2,c2,t2,by rw [Wd.dS]; exact hd,fun j => by rw [Wd.mkpos,Wd.mkpos,hp]⟩
+  | .cap s0 a, .c::p, u, hm, h => by
+    rw [Wd.Small] at h
+    have r : ∃ a' s k c, Top D a a' s k c ∧ (∀ s, (Wd.cap s a').dS (.c::p) = some u) ∧
+        ∀ j, a'.mkpos p j = a.mkpos p j := by
+      rcases Wd.dS_cap.mp hm with ⟨hm,z⟩|hm
+      · obtain ⟨a',s,k,c,t,hd,hp⟩ := small_mark a p (some true) hm h
+        exact ⟨a',s,k,c,t,fun _ => Wd.dS_cap.mpr (.inl ⟨hd,z⟩),hp⟩
+      · obtain ⟨a',s,k,c,t,hd,hp⟩ := small_same a p hm h
+        exact ⟨a',s,k,c,t,fun _ => Wd.dS_cap.mpr (.inr hd),hp⟩
+    obtain ⟨a',s,k,c,t,hd,hp⟩ := r
+    have g := (s.jumps t.key).1
+    refine ⟨.cap s a',s,k,cnfMulPow c nOne,⟨by rw [Wd.den,Wd.den,t.den],t.has,t.key,t.small,?_,
+      t.sum.mul _,fun k' g' lt => ?_,rfl,fun _ => ⟨by rw [Wd.fin,key_fin t.key,sameS_refl g],
+        opAmt_mul nOne_pos c⟩⟩,hd s,fun j => by rw [Wd.mkpos,Wd.mkpos,hp]⟩
+    · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,absorbS_same g]
+    · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,
+        absorbS_low g' g t.small (t.sum.mul _).lead lt]
+  | .mk s w p v, [.s], u, hq, h => by
+    rw [Wd.Small] at h
+    obtain ⟨m,hm⟩ := Option.isSome_iff_exists.mp h.1
+    obtain ⟨w',s2,k2,c2,t2,hd,hp⟩ := small_same w p hm h.2
+    have g := (s2.jumps t2.key).1
+    have q : ∀ k', Wd.inc (.mk s2 w' p v) D k' = absorbS D k' k2 (cnfMulPow c2 (rpN m.1 (m.2+v))) := fun k' => by
+      rw [Wd.inc,hd,Option.bind_some,t2.key,Option.bind_some,t2.inc,Option.bind_some,if_neg t2.sum.ne]
+    refine ⟨.mk s2 w' p v,s2,k2,cnfMulPow c2 (rpN m.1 (m.2+v)),⟨?_,fun X => by simp only [Wd.has]; exact t2.has X,
+      t2.key,t2.small,?_,t2.sum.mul _,fun k' g' lt => ?_,rfl,fun _ =>
+        ⟨by rw [Wd.fin,key_fin t2.key,sameS_refl g],opAmt_mul (small_pos (rpN_ne m.1 (m.2+v))) c2⟩⟩,by
+        rw [Wd.dS,hd]; rw [Wd.dS,hm] at hq; exact hq,fun j => by rw [Wd.mkpos,Wd.mkpos,hp]⟩
+    · funext j; rw [Wd.mk_den hd,Wd.mk_den hm,t2.den,hp]
+    · rw [q,absorbS_same g]
+    · rw [q,absorbS_low g' g t2.small (t2.sum.mul _).lead lt]
+  | .one _, _, _, h, _ => by simp [Wd.dS] at h
+  | .put _ _, _, _, h, _ => by simp [Wd.dS] at h
+  | .sm _ _ _, _, _, h, _ => by simp [Wd.dS] at h
+  | .inn _ _, _, _, h, _ => by simp [Wd.dS] at h
+  | .ptr _ _ _, _, _, h, _ => by simp [Wd.dS] at h
+  | .ovr _ _ _ _, _, _, h, _ => by simp [Wd.dS] at h
+  | .nst _ _ _ _, _, _, h, _ => by simp [Wd.dS] at h
+  | .hi _ _ _, _, _, h, _ => by simp [Wd.dS] at h
+  | .cat _ _, [], _, h, _ => by simp [Wd.dS] at h
+  | .cat _ _, .r::_, _, h, _ => by simp [Wd.dS] at h
+  | .cat _ _, .c::_, _, h, _ => by simp [Wd.dS] at h
+  | .cat _ _, .s::_, _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, [], _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, .l::_, _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, .r::_, _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, .s::_, _, h, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, [], _, h, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .l::_, _, h, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .r::_, _, h, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .c::_, _, h, _ => by simp [Wd.dS] at h
+  | .mk _ _ _ _, .s::_::_, _, h, _ => by simp [Wd.dS] at h
 theorem small_mark : ∀ (e : Wd) (p : List Dir) (o : Option Bool) {m : ℕ}, e.dG p o = some m → e.Small D →
     ∃ e' s k c, Top D e e' s k c ∧ e'.dG p o = some m ∧ ∀ j, e'.mkpos p j = e.mkpos p j
   | .cat a b, [], o, m, hm, h => by
@@ -501,9 +561,11 @@ theorem small_mark : ∀ (e : Wd) (p : List Dir) (o : Option Bool) {m : ℕ}, e.
     · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,
         absorbS_low g' g t.small (t.sum.mul _).lead lt]
   | .cat _ _, .c::_, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
+  | .cat _ _, .s::_, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, [], o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, .l::_, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .cap _ _, .r::_, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
+  | .cap _ _, .s::_, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .one _, _, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .put _ _, _, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .sm _ _ _, _, o, _, h, _ => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
@@ -590,7 +652,7 @@ def Wd.FineW : Wd → Prop
   | .ovr _ a X n => (∃ f, smallG n X = some f ∧ f ≠ 0) ∧ a.FineW
   | .nst _ a b c => (a.FineW ∧ b.FineW) ∧ c.FineW
   | .hi _ w N => N+2 ≤ w.wide ∧ w.FineW
-  | .mk _ w p v => (w.depT p).isSome = true ∧ w.FineW
+  | .mk _ w p _ => (w.dS p).isSome = true ∧ w.FineW
 
 /-- `D` is at least every part and letter in the list. -/
 def Bounds (D : Desc) (l : List Tr) : Prop := ∀ X ∈ l, ∀ w, X.desc.bind asExpr = some w → LeB D w

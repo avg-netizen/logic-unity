@@ -1,0 +1,15 @@
+lake build RoadCrossRoot{SameEx,TreeJoint,TreeEx,PtrEx,DeepEx,WriteTape}, 2026-12-22 23:04-23:06 CST
+⚠ [6248/6265] Built LogicUnity.CrossRepo.RoadCrossRootSameLaw (5.7s)
+✔ [6249/6265] Built LogicUnity.CrossRepo.RoadCrossRootTreeSyn (17s)
+✔ [6250/6265] Built LogicUnity.CrossRepo.RoadCrossRootTreeRead (11s)
+✔ [6251/6265] Built LogicUnity.CrossRepo.RoadCrossRootTreeFast (4.3s)
+✔ [6252/6265] Built LogicUnity.CrossRepo.RoadCrossRootTreeAll (7.8s)
+✔ [6253/6265] Built LogicUnity.CrossRepo.RoadCrossRootTreeOrd (4.2s)
+✔ [6254/6265] Built LogicUnity.CrossRepo.RoadCrossRootTreeJoint (3.8s)
+✔ [6255/6265] Built LogicUnity.CrossRepo.RoadCrossRootTreeEx (4.4s)
+✔ [6263/6265] Built LogicUnity.CrossRepo.RoadCrossRootAnyEx (3.7s)
+✔ [6264/6265] Built LogicUnity.CrossRepo.RoadCrossRootRepEx (4.0s)
+✔ [6265/6265] Built LogicUnity.CrossRepo.RoadCrossRootSameEx (3.4s)
+Build completed successfully (6265 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 691528 kB
+axiom audit: 21/21 only propext, Classical.choice, Quot.sound (Axioms4.lean)

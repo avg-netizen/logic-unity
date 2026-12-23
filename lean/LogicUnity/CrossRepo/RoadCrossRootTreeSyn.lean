@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.RoadCrossRootRepLaw
+import LogicUnity.CrossRepo.RoadCrossRootSameLaw
 /-!
 # CROSS-ROOT: one recursive class of tapes, mixed words at every depth
 
@@ -28,9 +28,10 @@ local notation "εF" => (fun a : O => ε_ a)
 variable {U V X : Pat} {D E : Desc} {i n : ℕ} {o : Op} {c d : Cnf} {u v w : Expr} {G : O → O}
 variable {z r p α β : O} {L : ℕ → Pat} {k k' : Key}
 
-/-- A step on the way to a cut: into the first or second word, or under a closing row. -/
+/-- A step on the way to a cut: into the first or second word, or under a closing row; last `s`: the
+cut of an earlier marked word. -/
 inductive Dir
-  | l | r | c
+  | l | r | c | s
   deriving DecidableEq
 
 mutual
@@ -68,6 +69,16 @@ def Wd.dep : Wd → List Dir → Bool → Option ℕ
 def Wd.depT : Wd → List Dir → Option ℕ
   | .cat a _, .l::p => a.depT p
   | .cap _ a, .c::p => a.dep p true
+  | _, _ => none
+
+/-- For a cut inside a closed word: the number of enclosing starts, less one, and the number of rows
+to the cut that the word already has. -/
+def Wd.dS : Wd → List Dir → Option (ℕ × ℕ)
+  | .cat a _, .l::p => a.dS p
+  | .cap _ a, .c::p => match a.dep p true with
+    | some m => some (m,0)
+    | none => a.dS p
+  | .mk _ w p v, [.s] => (w.dS p).map fun t => (t.1,t.2+v+1)
   | _, _ => none
 
 /-- The number of pieces after the first, along the right side. -/
@@ -108,7 +119,7 @@ def Wd.den : Wd → ℕ → Pat
   | .ovr _ a X _ => Product.placed a.den X
   | .nst _ a b c => nestS a.den b.den c.den
   | .hi _ w N => if N+2 ≤ w.wide then highS w.parts (w.tl (N+1)) N else w.den
-  | .mk _ w p v => if (w.depT p).isSome = true then
+  | .mk _ w p v => if (w.dS p).isSome = true then
       fun j => w.den j ++ rowsTo (w.mkpos p j) (j+(w.den j).length) (v+1) else w.den
 /-- The slot of the cut. -/
 def Wd.mkpos : Wd → List Dir → ℕ → ℕ
@@ -116,6 +127,7 @@ def Wd.mkpos : Wd → List Dir → ℕ → ℕ
   | .cat a _, .l::p, j => a.mkpos p j
   | .cat a b, .r::p, j => b.mkpos p (j+(a.den j).length)
   | .cap _ a, .c::p, j => a.mkpos p j
+  | .mk _ w p _, .s::_, j => w.mkpos p j
   | _, _, j => j
 /-- The pieces of a word along the right side. -/
 def Wd.parts : Wd → ℕ → ℕ → Pat
@@ -146,15 +158,57 @@ theorem Wd.spine_den : ∀ (m : ℕ) (e : Wd), m+1 ≤ e.wide → Calc.two (wdsS
   | _, .hi _ _ _, h => absurd h (by simp [Wd.wide])
   | _, .mk _ _ _ _, h => absurd h (by simp [Wd.wide])
 
-theorem Wd.mk_den {s : Sp} {w : Wd} {p : List Dir} {v m : ℕ} (h : w.depT p = some m) (j : ℕ) :
+theorem Wd.mk_den {s : Sp} {w : Wd} {p : List Dir} {v : ℕ} {m : ℕ × ℕ} (h : w.dS p = some m) (j : ℕ) :
     (Wd.mk s w p v).den j = w.den j ++ rowsTo (w.mkpos p j) (j+(w.den j).length) (v+1) := by
   rw [Wd.den,if_pos (by rw [h]; rfl)]
 
 theorem Wd.mk_ext (s : Sp) (w : Wd) (p : List Dir) (v j : ℕ) : ∃ Z, (Wd.mk s w p v).den j = w.den j ++ Z := by
-  by_cases h : (w.depT p).isSome = true
+  by_cases h : (w.dS p).isSome = true
   · obtain ⟨m,h⟩ := Option.isSome_iff_exists.mp h
     exact ⟨_,Wd.mk_den h j⟩
   · exact ⟨[],by rw [Wd.den,if_neg h,List.append_nil]⟩
+
+theorem Wd.dS_dep : ∀ (e : Wd) (p : List Dir) {t : ℕ × ℕ} {m : ℕ}, e.dS p = some t →
+    e.dep p true = some m → t = (m,0)
+  | .cat a b, .l::p, t, m, h, h' => by
+    rw [Wd.dS] at h; rw [Wd.dep] at h'; exact a.dS_dep p h h'
+  | .cap s a, .c::p, t, m, h, h' => by
+    rw [Wd.dep] at h'
+    obtain ⟨d,hd,e⟩ := Option.map_eq_some_iff.mp h'
+    rw [if_pos rfl] at e
+    subst e
+    rw [Wd.dS,hd] at h
+    exact (Option.some.inj h).symm
+  | .mk _ _ _ _, _, _, _, _, h' => by simp [Wd.dep] at h'
+  | .cat _ _, [], _, _, h, _ => by simp [Wd.dS] at h
+  | .cat _ _, .r::_, _, _, h, _ => by simp [Wd.dS] at h
+  | .cat _ _, .c::_, _, _, h, _ => by simp [Wd.dS] at h
+  | .cat _ _, .s::_, _, _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, [], _, _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, .l::_, _, _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, .r::_, _, _, h, _ => by simp [Wd.dS] at h
+  | .cap _ _, .s::_, _, _, h, _ => by simp [Wd.dS] at h
+  | .one _, _, _, _, h, _ => by simp [Wd.dS] at h
+  | .put _ _, _, _, _, h, _ => by simp [Wd.dS] at h
+  | .sm _ _ _, _, _, _, h, _ => by simp [Wd.dS] at h
+  | .inn _ _, _, _, _, h, _ => by simp [Wd.dS] at h
+  | .ptr _ _ _, _, _, _, h, _ => by simp [Wd.dS] at h
+  | .ovr _ _ _ _, _, _, _, h, _ => by simp [Wd.dS] at h
+  | .nst _ _ _ _, _, _, _, h, _ => by simp [Wd.dS] at h
+  | .hi _ _ _, _, _, _, h, _ => by simp [Wd.dS] at h
+
+/-- Under a closing row the cut is new to the class or has rows already. -/
+theorem Wd.dS_cap {s : Sp} {a : Wd} {p : List Dir} {t : ℕ × ℕ} : (Wd.cap s a).dS (.c::p) = some t ↔
+    (a.dep p true = some t.1 ∧ t.2 = 0) ∨ a.dS p = some t := by
+  rw [Wd.dS]
+  cases h : a.dep p true with
+  | none => simp
+  | some m =>
+    constructor
+    · intro q; obtain rfl := Option.some.inj q; exact .inl ⟨rfl,rfl⟩
+    · rintro (⟨q,z⟩|q)
+      · obtain rfl := Option.some.inj q; rw [← z]
+      · rw [a.dS_dep p q h]
 
 /-- `dep` with the start of the word old, new or not enclosed (`none`). -/
 def Wd.dG (e : Wd) (p : List Dir) : Option Bool → Option ℕ
@@ -333,8 +387,8 @@ def Wd.inc : Wd → Desc → SKey → Option Cnf
         absorbS D k k' (cnfMulPow (cnfAdd (cnfAdd x y) z) towNote)
   | .hi s w N, D, k => s.key.bind fun k' => (w.inc D k').bind fun c =>
       if c.isEmpty = true ∨ ¬ N+2 ≤ w.wide then none else absorbS D k k' (cnfMulPow c (towN N))
-  | .mk s w p v, D, k => (w.depT p).bind fun m => s.key.bind fun k' => (w.inc D k').bind fun c =>
-      if c.isEmpty = true then none else absorbS D k k' (cnfMulPow c (rpN m v))
+  | .mk s w p v, D, k => (w.dS p).bind fun m => s.key.bind fun k' => (w.inc D k').bind fun c =>
+      if c.isEmpty = true then none else absorbS D k k' (cnfMulPow c (rpN m.1 (m.2+v)))
 /-- The last part of the word is in the step `k`. -/
 def Wd.fin : Wd → SKey → Bool
   | .one s, k => (s.key.map (sameS k)).getD false
@@ -869,21 +923,21 @@ theorem Wd.spec : ∀ (e : Wd) {D : Desc} {k : SKey} {L : ℕ → Pat} {c : Cnf}
     split at h
     · cases h
     next ne =>
-    obtain ⟨L',b,de,pe,cl,rg⟩ := Wd.markT w p hn hc
-    obtain ⟨f,mS,mV,le⟩ := Moves.cuts n v L' b cl
-    rw [← (funext de : w.den = _)] at mS
+    obtain ⟨L',b,l,de,pe,cl,lt,zl,rg⟩ := Wd.markS w p hn hc
+    obtain ⟨f,mS,mV,le⟩ := Moves.same n.1 L' b cl l lt v de
     have mV := Eq.mp (congrArg (fun f => Moves f _) (funext fun j => by
-      rw [Wd.mk_den hn,de,pe] : _ = (Wd.mk s w p v).den)) mV
+      rw [Wd.mk_den hn,pe] : _ = (Wd.mk s w p v).den)) mV
+    rw [zl] at mV
     obtain ⟨g',j'⟩ := Sp.jumps s hk
     have gc := (Wd.spec w ok g' j' dz ez hc).good
-    have vv := (cnfMulPow_spec gc.sorted (rpN n v)).2
+    have vv := (cnfMulPow_spec gc.sorted (rpN n.1 (n.2+v))).2
     have ps := val_pos_ne ne
     rw [Wd.fin,key_fin hk]
     have x : ∀ r, z ≤ r → (ω:O)^r = r → Exact (fnS k') r (Wd.mk s w p v).den (cnfVal εF
-        (cnfMulPow c' (rpN n v))) := fun r zr er => by
+        (cnfMulPow c' (rpN n.1 (n.2+v)))) := fun r zr er => by
       rw [vv]
       refine pow_exact j' er mV mS (Wd.spec w ok g' j' (dz.trans zr) er hc).pass
-        ps (small_ne_zero (rpN_ne n v)) (cutOf_spec (rpN n v)).1
+        ps (small_ne_zero (rpN_ne n.1 (n.2+v))) (cutOf_spec (rpN n.1 (n.2+v))).1
     exact absorbS_spec ok gk g' jl j' dz ez (gc.mul _) (fun r zr er => (x r zr er).pass j' er
       mV.seg (by rw [vv]; exact mul_pos ps (opow_pos _ omega0_pos))) x h
 /-- **Every described word acts monotonically and goes above its parts and letters in one
@@ -998,11 +1052,11 @@ theorem Wd.moves : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k = som
     split at h
     · cases h
     next ne =>
-    obtain ⟨L',b,de,pe,cl,rg⟩ := Wd.markT w p hn hc
-    obtain ⟨f,mS,mV,le⟩ := Moves.cuts n v L' b cl
-    rw [← (funext de : w.den = _)] at mS
+    obtain ⟨L',b,l,de,pe,cl,lt,zl,rg⟩ := Wd.markS w p hn hc
+    obtain ⟨f,mS,mV,le⟩ := Moves.same n.1 L' b cl l lt v de
     have mV := Eq.mp (congrArg (fun f => Moves f _) (funext fun j => by
-      rw [Wd.mk_den hn,de,pe] : _ = (Wd.mk s w p v).den)) mV
+      rw [Wd.mk_den hn,pe] : _ = (Wd.mk s w p v).den)) mV
+    rw [zl] at mV
     exact ⟨_,mV,fun X ρ hX hs r er => by
       obtain ⟨c,m,l⟩ := rg hX hs r er
       exact (l.trans (le c m r)).trans ((powF_zero _ r).symm.le.trans (powF_le mS.mono mS.le zero_le r))⟩
@@ -1108,9 +1162,11 @@ theorem Wd.mark : ∀ (e : Wd) (p : List Dir) (o : Bool) {d : ℕ} {D : Desc} {k
   | .hi _ _ _, _, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .mk _ _ _ _, _, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .cat _ _, .c::_, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
+  | .cat _ _, .s::_, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .cap _ _, [], _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .cap _ _, .l::_, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .cap _ _, .r::_, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
+  | .cap _ _, .s::_, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
 /-- A word with a cut inside a closed word, as levels. -/
 theorem Wd.markT : ∀ (e : Wd) (p : List Dir) {n : ℕ} {D : Desc} {k : SKey} {c : Cnf},
     e.depT p = some n → e.inc D k = some c → ∃ (L : ℕ → Lvl) (b : Mw),
@@ -1172,9 +1228,106 @@ theorem Wd.markT : ∀ (e : Wd) (p : List Dir) {n : ℕ} {D : Desc} {k : SKey} {
   | .cat _ _, [], _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cat _ _, .r::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cat _ _, .c::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
+  | .cat _ _, .s::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cap _ _, [], _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cap _ _, .l::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cap _ _, .r::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
+  | .cap _ _, .s::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
+/-- A word with a cut inside a closed word and earlier rows to it, as levels and posts. -/
+theorem Wd.markS : ∀ (e : Wd) (p : List Dir) {n : ℕ × ℕ} {D : Desc} {k : SKey} {c : Cnf},
+    e.dS p = some n → e.inc D k = some c → ∃ (L : ℕ → Lvl) (b : Mw) (l : List Post),
+      (∀ j, e.den j = fr (n.1+1) L b.1.1 j ++ poR (opens n.1 L j) l (j+(fr (n.1+1) L b.1.1 j).length)) ∧
+      (∀ j, e.mkpos p j = ct (n.1+1) L j) ∧ (∀ i, i < n.1+1 → none ∈ (L i).2) ∧
+      (∀ t, .inl t ∈ l → t ≤ n.1+1) ∧ zp l = n.2 ∧
+      ∀ ⦃X : Pat⦄ ⦃ρ : O⦄, Block X ρ → e.has X = true → ∀ r, (ω:O)^r = r →
+        ∃ c : Mw, (InL (n.1+1) L b c ∨ .inr c ∈ l) ∧ ρ ≤ c.1.2 r
+  | .cat x y, .l::p, n, D, k, c, hd, h => by
+    rw [Wd.inc] at h
+    obtain ⟨u,hu,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨v,hv,_⟩ := Option.map_eq_some_iff.mp h
+    rw [Wd.dS] at hd
+    obtain ⟨L,b,l,de,pe,cl,lt,z,rg⟩ := Wd.markS x p hd hu
+    obtain ⟨g,mg,rg'⟩ := Wd.moves y hv
+    refine ⟨L,b,l ++ [.inr ⟨(y.den,g),mg⟩],fun j => ?_,fun j => by rw [Wd.mkpos,pe],cl,fun t m => ?_,by
+      rw [zp_append,z]; rfl,fun X ρ hX hs r er => ?_⟩
+    · rw [Wd.den,two,de,poR_append,poR,poR]
+      simp only [List.length_append,List.append_assoc,Nat.add_assoc,List.append_nil]
+    · rcases List.mem_append.mp m with m|m
+      · exact lt t m
+      · cases List.mem_singleton.mp m
+    · rcases Bool.or_eq_true_iff.mp hs with hs|hs
+      · obtain ⟨c,m,q⟩ := rg hX hs r er
+        exact ⟨c,m.imp id fun m => List.mem_append_left _ m,q⟩
+      · exact ⟨_,.inr (List.mem_append_right _ (List.mem_singleton_self _)),rg' hX hs r er⟩
+  | .cap s a, .c::p, n, D, k, c, hd, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨c',hc,_⟩ := Option.bind_eq_some_iff.mp h
+    rcases Wd.dS_cap.mp hd with ⟨hd,z⟩|hd
+    · obtain ⟨W,L,b,Is,wo,de,pe,cl,rg⟩ := Wd.mark a p true hd hc
+      cases W with
+      | none => exact absurd rfl (wo rfl)
+      | some A =>
+      refine ⟨consL (A,Is ++ [none]) L,b,[],fun j => ?_,fun j => by rw [Wd.mkpos,pe]; rfl,fun i l => ?_,
+        fun _ m => absurd m List.not_mem_nil,z.symm,fun X ρ hX hs r er => ?_⟩
+      · have q := de j j (fun _ => rfl)
+        have t := lvl_cap (s:=s) (s0:=j) q
+        rw [poR,List.append_nil]
+        simpa only [wr0,List.nil_append,itR,List.append_nil,List.length_nil,Nat.add_zero] using t
+      · cases i with
+        | zero => exact List.mem_append_right _ (List.mem_singleton_self _)
+        | succ i => exact cl i (Nat.lt_of_succ_lt_succ l)
+      · obtain ⟨c,m,l⟩ := rg hX hs r er
+        exact ⟨c,.inl (inL_cons m),l⟩
+    · obtain ⟨L,b,l,de,pe,cl,lt,z,rg⟩ := Wd.markS a p hd hc
+      refine ⟨L,b,l ++ [.inl (n.1+1)],fun j => ?_,fun j => by rw [Wd.mkpos,pe],cl,fun t m => ?_,by
+        rw [zp_append,z]; rfl,fun X ρ hX hs r er => ?_⟩
+      · rw [Wd.den,capStep,de,poR_append,poR,poR,opens_last]
+        simp only [List.length_append,List.append_assoc,Nat.add_assoc]
+      · rcases List.mem_append.mp m with m|m
+        · exact lt t m
+        · exact (Sum.inl.inj (List.mem_singleton.mp m)).le
+      · obtain ⟨c,m,q⟩ := rg hX hs r er
+        exact ⟨c,m.imp id fun m => List.mem_append_left _ m,q⟩
+  | .mk s w p v, [.s], n, D, k, c, hd, h => by
+    rw [Wd.inc] at h
+    obtain ⟨n',hn,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨c',hc,_⟩ := Option.bind_eq_some_iff.mp h
+    rw [Wd.dS,hn] at hd
+    obtain rfl := Option.some.inj hd
+    obtain ⟨L,b,l,de,pe,cl,lt,z,rg⟩ := Wd.markS w p hn hc
+    refine ⟨L,b,l ++ List.replicate (v+1) (.inl 0),fun j => ?_,fun j => by rw [Wd.mkpos,pe],cl,
+      fun t m => ?_,by rw [zp_append,z,zp_rows]; rfl,fun X ρ hX hs r er => ?_⟩
+    · rw [Wd.mk_den hn,pe,de,poR_append]
+      conv_rhs => rw [opens,poR_rows]
+      simp only [opens,List.length_append,List.append_assoc,Nat.add_assoc]
+    · rcases List.mem_append.mp m with m|m
+      · exact lt t m
+      · obtain rfl := Sum.inl.inj (List.eq_of_mem_replicate m); exact Nat.zero_le _
+    · obtain ⟨c,m,q⟩ := rg hX hs r er
+      exact ⟨c,m.imp id fun m => List.mem_append_left _ m,q⟩
+  | .one _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .put _ _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .sm _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .inn _ _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .ptr _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .ovr _ _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .nst _ _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .hi _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cat _ _, [], _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cat _ _, .r::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cat _ _, .c::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cat _ _, .s::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cap _ _, [], _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cap _ _, .l::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cap _ _, .r::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .cap _ _, .s::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .mk _ _ _ _, [], _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .mk _ _ _ _, .l::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .mk _ _ _ _, .r::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .mk _ _ _ _, .c::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
+  | .mk _ _ _ _, .s::_::_, _, _, _, _, hd, _ => by simp [Wd.dS] at hd
 /-- The pieces of a described word act, and together reach every part and letter. -/
 theorem Wd.spine : ∀ (e : Wd) (m : ℕ) {D : Desc} {k : SKey} {c : Cnf}, m+1 ≤ e.wide →
     e.inc D k = some c → ∃ (a : ℕ → O → O) (g : O → O), (∀ j, j ≤ m → Moves (e.parts j) (a j)) ∧
@@ -1294,12 +1447,12 @@ theorem Wd.shuts : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.shut = true �
     split at h
     · cases h
     next ne =>
-    obtain ⟨L',b,de,pe,cl,rg⟩ := Wd.markT w p hn hc
-    obtain ⟨f,mS,mV,le⟩ := Moves.cuts n v L' b cl
-    rw [← (funext de : w.den = _)] at mS
+    obtain ⟨L',b,l,de,pe,cl,lt,zl,rg⟩ := Wd.markS w p hn hc
+    obtain ⟨f,mS,mV,le⟩ := Moves.same n.1 L' b cl l lt v de
     have mV := Eq.mp (congrArg (fun f => Moves f _) (funext fun j => by
-      rw [Wd.mk_den hn,de,pe] : _ = (Wd.mk s w p v).den)) mV
-    have t0 := small_ne_zero (rpN_ne n v)
+      rw [Wd.mk_den hn,pe] : _ = (Wd.mk s w p v).den)) mV
+    rw [zl] at mV
+    have t0 := small_ne_zero (rpN_ne n.1 (n.2+v))
     exact ⟨_,mV,fun X ρ hX hs r er l => by
       obtain ⟨c,m,l'⟩ := rg hX hs r er
       exact mS.pow_const t0 l (l'.trans (le c m r))⟩

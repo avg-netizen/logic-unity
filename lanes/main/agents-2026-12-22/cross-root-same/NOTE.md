@@ -1,0 +1,39 @@
+# CROSS-ROOT: words and closings between rows to one cut
+
+22 December 2026, Claude lane. Claim `2026-12-22-2252-claude-opus56-same-cut-words`. Modules
+`RoadCrossRootSame{Law,Ex}`; `RoadCrossRootTree{Syn,Read,Fast,All}` extended.
+
+## Result [Lean]
+
+- `Moves.same`: take a word with a cut inside `d` different closed starts (`d ≥ 1`). After it come any
+  *posts*, in any order: a word, a row to the cut, or a row to an enclosing start. Then come `v+1` more rows to the cut. Let
+  `h` be the action of everything before those last rows. The whole acts as `ω^E` closings of `h`, where
+  `E = ω^…^ω^m` with `d` powers and `m` counts **all** rows to the cut, the earlier ones included. The words
+  between do not enter `E`; they only enter `h`.
+- `Moves.same` also proves that `h` is above every word used: levels, items, first word, posts
+  (`SD`, `Keep`, `above_posts`).
+- The class: a path may now go on through an earlier marked word (`Dir.s`). `Wd.dS` gives the depth and the
+  number of earlier rows, `Wd.markS` turns such a word into levels and posts. Words after the rows, a closing of
+  the whole, and rows to the cut can alternate without a bound.
+- Reading: `rdT` with `rdT_tree` (sound) and `rdT_complete` (finds every such word). `treeD_iff`, `every_row`,
+  `every_cut`, `TreeBase.found`, `canonG_iff` hold for the extended class.
+- `mk_mk`: rows with nothing between are the same tape as before.
+- Examples: `same_eq` (a word or a closing between two rows does not change the order type there), `same_lt` (the
+  earlier row does count).
+
+## Timings of the fast reader [computation]
+
+sameC 0.4 s, sameT 2.2 s, sameL (86 rows) 35 s; the earlier examples are unchanged up to noise. `treeF` is a
+search aid without a completeness theorem; its first version here missed sameT and sameL, which is fixed.
+
+## Not covered
+
+- Between the rows to the cut the class has words and closings of the whole word. Rows to the *intermediate*
+  enclosing starts are in the law (`Post`), but have no constructor.
+- Rows that alternate between two different cuts.
+- Cuts inside the words of `ptr`, `ovr`, `inn`, `nst`, `hi`, or a different cut inside a marked word.
+- No bound for the running time or the leaf budget; no statement on canonical tapes in general.
+
+## Checks
+
+Lake build exit 0 (6265 jobs, peak 692 MB). Axiom audit 21/21: only `propext`, `Classical.choice`, `Quot.sound`.
