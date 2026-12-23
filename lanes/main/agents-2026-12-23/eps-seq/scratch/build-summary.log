@@ -1,0 +1,2 @@
+RoadCrossRootWqo{Ecall,Ecut,Edesc,Eterm,Ename,Ewide,Eex}: Build completed successfully (6450 jobs). EXIT 0 ; PEAK anonymous memory of a descendant: 355424 kB
+audit: 26 theorems (#print axioms at the end of each module), at most propext, Classical.choice, Quot.sound; one linter warning (unused variable name) in WqoEwide
