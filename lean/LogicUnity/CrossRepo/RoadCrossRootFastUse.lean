@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootUniqTotal
 /-!
 # CROSS-ROOT: the tools over the reader with a memory
 
-`cmpR`, `covR`, `canonR`, `pickR`: the texts of `cmpT`, `cov`, `canonF`, `pickTr` with `readD` in place of `descT`. They are equal, so every
+`cmpFast`, `covR`, `canonR`, `pickR`: the texts of `cmpT`, `cov`, `canonF`, `pickTr` with `readD` in place of `descT`. They are equal, so every
 theorem carries over. `pickR` is quick only for the answer "no": on a tape of the class it still searches as `pickTr` does.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
@@ -28,8 +28,8 @@ local notation "εF" => (fun a : O => ε_ a)
 theorem readD_fun : readD = descT := funext readD_eq
 
 /-- Compare two tapes by their descriptions. -/
-def cmpR (U V : Pat) : Option Ordering := (readD U).bind fun D => (readD V).map fun E => cmpG D E
-theorem cmpR_eq (U V : Pat) : cmpR U V = cmpT U V := by rw [cmpR,cmpT,readD_eq,readD_eq]
+def cmpFast (U V : Pat) : Option Ordering := (readD U).bind fun D => (readD V).map fun E => cmpG D E
+theorem cmpFast_eq (U V : Pat) : cmpFast U V = cmpT U V := by rw [cmpFast,cmpT,readD_eq,readD_eq]
 
 /-- The covering of tapes. -/
 def covR (U V : Pat) : Bool := match readD U, readD V with

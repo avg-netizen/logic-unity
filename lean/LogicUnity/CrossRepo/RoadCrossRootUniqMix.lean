@@ -36,11 +36,11 @@ def wV (φ : ℕ → ℕ) : Scr → ℕ
   | .loop s a => wV φ s+wt a
 
 /-- The letters outside exponents are below `i`. -/
-def LowR (i : ℕ) : Scr → Prop
+def ScrLow (i : ℕ) : Scr → Prop
   | .nil => True
   | .say p => p < i
-  | .seq s t => LowR i s ∧ LowR i t
-  | .loop s _ => LowR i s
+  | .seq s t => ScrLow i s ∧ ScrLow i t
+  | .loop s _ => ScrLow i s
 
 def LowW : ℕ → List ℕ → Prop
   | _, [] => True
@@ -87,25 +87,25 @@ theorem leanR_wV {φ : ℕ → ℕ} : ∀ (w : List ℕ) (i : ℕ), (∀ j, i �
     rw [leanR,List.map_cons,List.sum_cons]
     simp only [wV] at a; omega
 
-theorem restL_low {i : ℕ} : ∀ s : Scr, LowR (i+1) s → LowR i (restL i s)
+theorem restL_low {i : ℕ} : ∀ s : Scr, ScrLow (i+1) s → ScrLow i (restL i s)
   | .nil, _ => trivial
   | .say p, h => by
     have h : p < i+1 := h
     by_cases e : p = i
-    · simp [restL,e,LowR]
-    · simp only [restL,e,if_false,LowR]; omega
+    · simp [restL,e,ScrLow]
+    · simp only [restL,e,if_false,ScrLow]; omega
   | .seq s t, h => ⟨restL_low s h.1,restL_low t h.2⟩
   | .loop s _, h => by
     simp only [restL]
     split_ifs <;> exact restL_low s h
 
-theorem leanP_low {i : ℕ} : ∀ t x : Scr, LowR i x → LowR (i+1) t → LowR i (leanP i x t)
+theorem leanP_low {i : ℕ} : ∀ t x : Scr, ScrLow i x → ScrLow (i+1) t → ScrLow i (leanP i x t)
   | .nil, _, hx, _ => hx
   | .say p, x, hx, h => by
     change p < i+1 at h
     by_cases e : p = i
-    · simp only [leanP,e,if_true,LowR]; exact hx
-    · simp only [leanP,e,if_false,LowR]; exact ⟨hx,by omega⟩
+    · simp only [leanP,e,if_true,ScrLow]; exact hx
+    · simp only [leanP,e,if_false,ScrLow]; exact ⟨hx,by omega⟩
   | .seq s t, x, hx, h => leanP_low t _ (leanP_low s x hx h.1) h.2
   | .loop s _, x, hx, h => by
     simp only [leanP]
@@ -114,7 +114,7 @@ theorem leanP_low {i : ℕ} : ∀ t x : Scr, LowR i x → LowR (i+1) t → LowR 
     · exact ⟨hx,restL_low s h⟩
     · exact leanP_low s x hx h
 
-theorem leanR_low : ∀ (w : List ℕ) (i : ℕ), LowW i w → LowR i (leanR i w)
+theorem leanR_low : ∀ (w : List ℕ) (i : ℕ), LowW i w → ScrLow i (leanR i w)
   | [], _, _ => trivial
   | p :: t, i, h => leanP_low _ _ h.1 (leanR_low t (i+1) h.2)
 
@@ -181,7 +181,7 @@ theorem cB_mul (m : ℕ) (c : Cnf) (f : NONote) : cB m (cnfMulPow c f) ≤ cB m 
       omega
     · exact Nat.le_add_right _ _
 
-theorem script_cost (m d : ℕ) (kids : Fin d → Expr) : ∀ s : Scr, LowR d s →
+theorem script_cost (m d : ℕ) (kids : Fin d → Expr) : ∀ s : Scr, ScrLow d s →
     cB m (scriptToCnf d kids s) ≤ wV (fun p => if h : p < d then m+(blkW (kids ⟨p,h⟩)).length else 1) s
   | .nil, _ => by rw [scriptToCnf,cB]; exact Nat.zero_le _
   | .say p, h => by
