@@ -1,0 +1,8 @@
+[[], [(none, [])], [(none, [0])], [(none, [0]), (none, [])], [(none, [0]), (none, []), (none, [])]]
+[[], [(none, [])], [(none, [0])], [(none, [1])], [(some 0, [])], [(some 0, [1])], [(some 0, [1, 0])],
+  [(some 0, [1, 0]), (none, [])]]
+[[], [(none, [])], [(none, [0])], [(none, [0, 0])], [(none, [2])], [(some 0, [])], [(some 0, [2])], [(some 1, [])],
+  [(some 1, []), (some 0, [2])]]
+[true, true, true, true]
+[false, true, false, false]
+EXIT 0 in 2 s

@@ -1,0 +1,44 @@
+273 declarations, axioms [propext, Classical.choice, Quot.sound], others []
+clos_all : ∀ (k : Bool),
+  (clos k).Passes ∧
+    (clos k).Few ∧
+      (clos k).Lies ∧
+        (clos k).Common ∧
+          (∀ (w : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)), S.Finite ∧ Cls ⋯ ⋯ k S ↔ ∃ D, Is ⋯ ⋯ (↑D) S) ∧
+            ∀ (w w' : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)) (S' : Set ((MainMeasSum.plus ⋯ ⋯).Iter w'.I))
+              (D E : KPat k), Is ⋯ ⋯ (↑D) S → Is ⋯ ⋯ (↑E) S' → (D = E ↔ Iso ⋯ ⋯ ⋯ ⋯ S S')
+clos_rep : ∀ (k : Bool),
+  (∀ (w : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)), S.Finite ∧ Cls ⋯ ⋯ k S ↔ ∃ D, Is ⋯ ⋯ (↑D) S) ∧
+    (∀ (w : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)) (D E : KPat k),
+        Is ⋯ ⋯ (↑D) S → Is ⋯ ⋯ (↑E) S → D = E) ∧
+      (∀ (w w' : Iterate) (S : Set ((MainMeasSum.plus ⋯ ⋯).Iter w.I)) (S' : Set ((MainMeasSum.plus ⋯ ⋯).Iter w'.I))
+          (D E : KPat k), Is ⋯ ⋯ (↑D) S → Is ⋯ ⋯ (↑E) S' → (D = E ↔ Iso ⋯ ⋯ ⋯ ⋯ S S')) ∧
+        (∀ (w : Iterate) (D : KPat k) (x : Fin (↑D).1 → (MainMeasSum.plus ⋯ ⋯).Iter w.I),
+            (clos k).Copy D w x → StrictMono x) ∧
+          ∀ (w : Iterate) (D : KPat k), Infinite w.I → (clos k).Occurs D w
+clos_names : ∀ (k : Bool) (D : MainMeasPat.Dat),
+  (∀ q ∈ cov D, CP k q.1) ∧
+    ∀ (w : Iterate),
+      (∀ q ∈ cov D,
+          ∀ (P : CP k q.1) (X : Fin q.1.1 → (MainMeasSum.plus ⋯ ⋯).Iter w.I)
+            (y : Fin D.1 → (MainMeasSum.plus ⋯ ⋯).Iter w.I),
+            (clos k).Copy ⟨q.1, P⟩ w X → MainBench.Part q.2 X y → lab.Copy D w y) ∧
+        ∀ (y : Fin D.1 → (MainMeasSum.plus ⋯ ⋯).Iter w.I),
+          Minimal (lab.Copy D w) y ↔
+            ∃ q ∈ cov D, ∃ (P : CP k q.1), ∃ X, (clos k).LeastCopy ⟨q.1, P⟩ w X ∧ MainBench.Part q.2 X y
+cp_gen : ∀ (D : MainMeasPat.Dat), CP true D ↔ ∃ v, D = typN (hs v)
+@ca_no_least : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {I : Type u_2} [inst : LinearOrder I],
+  ¬∃ S,
+      Ca r h S ∧
+        MainMeasSum.pt r h ew2 ∈ S ∧
+          ∀ (S' : Set ((MainMeasSum.plus r h).Iter I)), Ca r h S' → MainMeasSum.pt r h ew2 ∈ S' → S ⊆ S'
+@exists_hull : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {I : Type u_2} [inst : LinearOrder I]
+  [WellFoundedLT I] (S : Set ((MainMeasSum.plus r h).Iter I)),
+  S.Finite →
+    ∃ v,
+      ptS r h v = S ∧
+        (ptS r h (hull v)).Finite ∧
+          Cl r h (ptS r h (hull v)) ∧
+            S ⊆ ptS r h (hull v) ∧
+              ∀ (S' : Set ((MainMeasSum.plus r h).Iter I)), Cl r h S' → S ⊆ S' → ptS r h (hull v) ⊆ S'
+EXIT 0 in 115 s
