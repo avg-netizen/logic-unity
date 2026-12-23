@@ -6,7 +6,7 @@ import Mathlib.Computability.Partrec
 This file contains statements only, no proofs. The statements depend only on mathlib and on 124 definitions of the namespace `Plain` (the main question on 31), checked by a
 program over the environment. The files with these definitions also contain proofs of agreement with the library, and for these they import it; no definition used here does:
 
-* `RoadCrossRootPlain`: tapes, `Valid`, the six rules and the calls, `PlainRank P x` ("P has the rank x");
+* `RoadCrossRootPlain`: tapes, `Valid`, the five rules and the calls, `PlainRank P x` ("P has the rank x");
 * `RoadCrossRootPlainNames`: the tapes `T n`, `Move`, `Names n ms x` ("the moves ms lead from T_n to a tape of rank x"), `Reached`, the ordinal `H`;
 * `RoadCrossRootPlainOps`, `…PlainBlocks`, `…PlainTrees`, `…PlainRead`, `…PlainClasses`: the operations on tapes and blocks, and the closure `Over`;
 * `RoadCrossRootPlainMainTrees`: the blocks `RecBlock` of the recursive class and the wider blocks `WideBlock`.
@@ -85,7 +85,7 @@ def Between (f : Tape →. Name) (P Q : Tape) : Prop :=
 /-- **Where the comparison answers**: both tapes are in `OrdW`, or f names both, or one is in `OrdP`, f names the other, and there is a tape between them. -/
 def Compared (f : Tape →. Name) (P Q : Tape) : Prop := OrdW P ∧ OrdW Q ∨ (f P).Dom ∧ (f Q).Dom ∨ Between f P Q ∨ Between f Q P
 
-/-- **The comparison.** With a function f that names the ranks as above, there is a partial recursive g that compares the ranks of two tapes: it halts exactly at the pairs
+/-- **The comparison.** There is a function f that names the ranks as above, and with it a partial recursive g that compares the ranks of two tapes: it halts exactly at the pairs
 with `Compared`, and every answer is right: 0, 1 or 2 if the first rank is smaller, equal or larger. (So it halts for two tapes of `OrdW` and for two tapes of `OrdK`; nothing is said about all pairs of `OrdC` or `OrdA`.) -/
 def CompareKnown : Prop := ∃ f, NamesWell f ∧ ∃ g : Tape × Tape →. ℕ, Partrec g ∧ (∀ P Q, (g (P,Q)).Dom ↔ Compared f P Q) ∧
   ∀ P Q, ∀ a ∈ g (P,Q), ∃ x y, PlainRank P x ∧ PlainRank Q y ∧ (a = 0 ∧ x < y ∨ a = 1 ∧ x = y ∨ a = 2 ∧ y < x)

@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsFund
 # CROSS-ROOT: the sequence of sums and of multiples of ω
 
 * **`fs_add`**: `(u+v)[n] = u + v[n]` for a limit `v`, if no part of `u` is smaller than the first part of `v`. `fs_add_mulW`: the same under `v < p·ω` for all parts `p` of `u`.
-* **`fs_add_all`**: for every `u`, `(u+v)[n] = keepC u v + v[n]`, where `keepC u v` is the sum of the parts of `u` that `v` does not absorb_part. `fs_add_le`: always `(u+v)[n] ≤ u + v[n]`.
+* **`fs_add_all`**: for every `u`, `(u+v)[n] = keepC u v + v[n]`, where `keepC u v` is the sum of the parts of `u` that `v` does not absorb. `fs_add_le`: always `(u+v)[n] ≤ u + v[n]`.
   `fs_last`: the last part gives the sequence.
 * **`fs_mulW`**: `(u·ω)[n] = p·2^(n+1)`, with `p` the first part of `u`. **`fs_mulW_iff`**: this is `u·2^(n+1)` exactly for `u = 0` and the powers of ω.
 * `front_ex`: for a list of parts there is one fixed tape that, put before the digit tape of any small enough `y`, gives the digit tape of the sum.

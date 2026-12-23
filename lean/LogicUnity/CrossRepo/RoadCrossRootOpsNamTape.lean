@@ -7,7 +7,7 @@ The operations on canonical names, applied to any tapes of `OrdK`. Each always a
 * `tapeC a`: the tape of a name. `ofTape_tapeC`, `tapeC_inj`, **`tapeC_canon`**: these are exactly the canonical tapes (`canonK_tapeC`).
 * **`sumK_spec`**, **`timesK_spec`**, **`omegaK_spec`**, **`subK_spec`**, **`predK_spec`**, **`kindK_spec`**: in `OrdK`, with the exact rank.
 * Laws as equalities of tapes: `sumK_assoc`, `sumK_cancel`, `sumK_subK`, `subK_sumK`, `sumK_congr`, `predK_sumK`.
-* `canonK_inflate`, `canonK_pointer`: the literal sums and ω-pointers of the class have the canonical tapes of these operations.
+* `canonK_inflate`, `canonK_pointer`: the literal sums and ω-pointers, with stable left part (body) and parts in `OrdK`, have the canonical tapes of these operations.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

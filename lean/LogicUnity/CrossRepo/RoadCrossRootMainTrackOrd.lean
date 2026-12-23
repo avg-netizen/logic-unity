@@ -605,7 +605,7 @@ theorem OrdLaws.atNat {G : OrdFamily.{u}} (T : OrdLaws H G) : Laws H G.atNat :=
   laws_of_map (critical_laws H) T.into_map.atNat
 
 /-- With the support condition of a predilator the map is onto, over every order: there is only one such
-family. -/
+family with the laws, up to natural isomorphism. -/
 theorem OrdLaws.whole_iff {G : OrdFamily.{u}} (T : OrdLaws H G) :
     G.Whole ↔ ∀ (X : Type) [LinearOrder X] (y : (ordCritical H).Name X), ∃ x, T.into X x = y := by
   have S := ordCritical_laws H

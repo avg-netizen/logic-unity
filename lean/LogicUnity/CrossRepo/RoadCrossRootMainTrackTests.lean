@@ -10,9 +10,10 @@ witnesses" that one might want instead:
 
 * `literal_fails`: equality of idempotents as ultrafilters, for any choice of the marks.
 * `slots_fail`: over a normal measure, the positions of the iteration as supports, under any renumbering.
-* `fresh_not_disjoint`: the product of two independent copies as a name on two disjoint supports.
+* `fresh_not_disjoint`: the product of two independent copies as a name on two disjoint supports, as a rule for all
+  pairs; it is refuted by the pair P, P, and nothing is said about two different names.
 * `whole_fails`: all points of a model as names, if some point lies below the first critical point.
-* `fragment_not_closed`: one fixed fragment of the critical predilator as a family.
+* `fragment_not_closed`: one fixed fragment of the critical predilator as a family (for one exception and d below the first critical point).
 
 `reused_not_fresh` separates one draw used twice from two independent draws. Whether the laws are too weak
 is tested in the module `MainTrackStatement`.
@@ -157,8 +158,8 @@ section
 open RealizeObservers RealizeLaverLimit
 attribute [local instance] Ultrafilter.semigroup
 
-/-- No assignment of critical names to idempotents makes the product of two independent copies a name whose
-support is as large as both supports together. -/
+/-- No assignment of critical names to idempotents makes the product of two independent copies, for all pairs, a name whose
+support is as large as both supports together. The proof uses a pair P, P; nothing is said about two different names. -/
 theorem fresh_not_disjoint (f : (idempotents H).Name → Critical H) :
     ¬ ∀ P Q R : (idempotents H).Name, R.val = P.val * Q.val →
       (Limit.supp (f R)).card = (Limit.supp (f P)).card + (Limit.supp (f Q)).card := by

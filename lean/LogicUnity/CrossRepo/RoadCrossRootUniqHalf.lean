@@ -173,7 +173,7 @@ theorem seed_shorter : Valid RankWidth.seed ∧ Stable RankWidth.seed ∧ HasRan
   ⟨RankWidth.seed_valid,RankWidth.seed_stable,RankWidth.seed_rank,List.prefix_append ..,rfl,by
     rw [List.length_append,tapeS_len (D := .low 0) (.inl (opow_pos _ omega0_pos))]; rfl⟩
 
-/-- The saving is not bounded. -/
+/-- Against the length of `stem ++ tapeS (.low f)` the saving is not bounded. This is the least length in the class: `class_least` in `RoadCrossRootUniqGap`. -/
 theorem gap_unbounded (n : ℕ) : ∃ (f : NONote) (P : Pat), f.repr < (ω:O)^(ω:O) ∧ Valid P ∧ Stable P ∧
     HasRankRaw P (ε_ f.repr) ∧ P.length+n ≤ (stem++tapeS (.low f)).length := by
   obtain ⟨⟨P,a,b,r,_,e⟩,q⟩ := half_nat (Nat.succ_pos n)

@@ -1,7 +1,7 @@
 import LogicUnity.CrossRepo.RoadCrossRootOpsLiftMain
 import LogicUnity.CrossRepo.RoadCrossRootOpsLiftStat
 /-!
-# CROSS-ROOT: the well-quasi-order for growing levels, reduced to `GapLaw`
+# CROSS-ROOT: the well-quasi-order for growing levels, reduced to `GapLaw` (which holds: `gap_thm` in `WqoGapMap`, with `gap_law`)
 
 * **`lift_wqo`**, **`lift_names`**: `GapLaw` implies that `LiftEmb` is a well-quasi-order on the tapes of the chain cones with rank below `C` and no row `V`, and `liftC` on the names below `C`.
 * **`level_wqo`**: no hypothesis: for tapes below `C` whose levels have a common bound, already `NestEmb` is a well-quasi-order.

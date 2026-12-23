@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsLiftMap
 # CROSS-ROOT: the gap statement for finite ordered trees
 
 A finite ordered tree is given by the depths `e` of its rows from row 2 on (`Gr`); the label `l r` of row `r` belongs to the edge from the parent of `r` to `r`.
-* **`GapThm`**: in every infinite sequence of such trees with labels in `ℕ ∪ {⊤}` an earlier one maps into a later one by an increasing map of the rows that sends row 2 to row 2 and the parent of `r` to an ancestor of the image of `r`, so that all edges between them have a label of at least `l r`. This is a **definition, not a theorem**.
+* **`GapThm`**: in every infinite sequence of such trees with labels in `ℕ ∪ {⊤}` an earlier one maps into a later one by an increasing map of the rows that sends row 2 to row 2 and the parent of `r` to an ancestor of the image of `r`, so that all edges between them have a label of at least `l r`. This is a **definition, not a theorem**; it is proved later, `gap_thm` in `WqoGapMap`.
 * `GapLaw`: the same only for trees with the laws of the tapes (`Tl`); `GapThm` implies it (`gap_law`).
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

@@ -1,6 +1,6 @@
 import LogicUnity.CrossRepo.RoadCrossRootPlainLeaves
 
-/-! # The classes `OrdP`, `OrdK`, `OrdC` of sections 3 and 4 of the exposition, with their blocks, as worded -/
+/-! # The classes `OrdP`, `OrdK`, `OrdC` of section 4 and appendix D of the exposition, with their blocks, as worded -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain
 
 open LogicUnity.TrackA

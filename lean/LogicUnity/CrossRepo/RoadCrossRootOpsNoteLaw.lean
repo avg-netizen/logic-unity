@@ -169,7 +169,7 @@ end CNam
 
 /-- `ω^x` for a notation. -/
 def oneW (a : ONote) : ONote := .oadd a 1 0
-/-- The shift is 0 at `ω, ω^ω, ω^(ω^3)` and 1 at `ω^(ω^ω), ω^(ω^(ω^2))`: it is not a function of the last exponent alone. -/
+/-- The shift is 0 at `ω`, `ω^ω`, `ω^(ω^(ω^3))`, `ω^(ω^ω + ω)` and 1 at `ω^(ω^ω)`, `ω^(ω^(ω^2))`, `ω^(ω^(ω^ω))`. -/
 theorem shift_values : shift (oneW 1) = 0 ∧ shift (oneW (oneW 1)) = 0 ∧ shift (oneW (oneW (oneW 1))) = 1 ∧
     shift (oneW (oneW (oneW (.ofNat 2)))) = 1 ∧ shift (oneW (oneW (oneW (.ofNat 3)))) = 0 ∧
     shift (oneW (oneW (.oadd 0 1 0 + oneW (oneW 1)))) = 1 ∧ shift (oneW (.oadd (oneW 1) 1 (oneW 1))) = 0 := by decide

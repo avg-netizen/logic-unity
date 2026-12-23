@@ -177,8 +177,8 @@ end Iterates
 section Measure
 variable {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω] (J : Type u) [LinearOrder J] [WellFoundedLT J]
 
-/-- **The iterates of a normal measure**, for the structure of `pairRule` on Ω + J. The right side does not depend on Ω, J
-or the measure. -/
+/-- **The iterates of a normal measure**, for the structure of `pairRule` on Ω + J. The right side does not mention Ω, J
+or the measure; the bound `f` on θ and the length of the iterate in `len` depend on them. -/
 theorem measure_sets (U : NormalMeasure Ω) {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) (f : (allSets U).size < θ)
     {E : Ordinal.{u}} (hE : Ample E) (len : E ≤ typeLT ((ofRule J U pairRule).Iter (Stage θ))) (X : Set Ordinal.{u}) :
     (∃ q : (ofRule J U pairRule).Iter (Stage θ), place q < E ∧ place '' {p | (ofRule J U pairRule).C' p q} = X) ↔

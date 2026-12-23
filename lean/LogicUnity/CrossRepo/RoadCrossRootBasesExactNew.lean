@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootBasesExact
 /-!
 # A comparison of two addresses from one root that does not need stability
 
-* `sameB`: a finite certificate for equal ranks: calls by rules 1 and 3 on either side, and predecessors of two successor tapes together. `carry`, `shift`: an address is carried over.
+* `sameB`: a finite certificate for equal ranks: calls by rules 2 and 5 on either side, and predecessors of two successor tapes together. `carry`, `shift`: an address is carried over.
 * `ncmp`: at a stable tape the old scan; elsewhere equal calls are made together, and where the addresses part a certificate between the two children is searched for.
   **`ncmp_sound`**: every answer is right, at every valid ranked root. **`ncmp_total`**: it answers if for any two children of an unstable limit tape a certificate exists in one direction (`Law`).
 * `Right P cmp`: canonical names from any comparison that is right (`Right.exact`, `Right.iso`); the accepted names do not depend on the comparison (`Right.same`). **`Law.exact`**, **`Law.order`**: the canonical names under the law.
@@ -37,7 +37,7 @@ variable {P Q R S U V W E F L D T A B X : Pat} {r : Row × ℕ} {a b x y : O} {i
 
 /-! ## A finite certificate for equal ranks -/
 
-/-- A call by rule 1 or rule 3 comes next: it does not change the rank. -/
+/-- A call by rule 2 or rule 5 comes next: it does not change the rank. -/
 def quiet (P : Pat) : Bool := decide (Raw.case P = .M ∨ Raw.case P = .del)
 def next (P : Pat) : Pat := (rawStep P 0).getD []
 theorem quiet_step (h : quiet P = true) : rawStep P 0 = some (next P) := by
@@ -71,7 +71,7 @@ theorem succ_rank (c : Raw.case P = .successor) (r : HasRankRaw P a) : ∃ b, Ha
   cases r with
   | succ _ r => exact ⟨_,r,rfl⟩
   | zero c' | trans c' _ _ | del c' _ | lim _ _ c' _ _ => rw [c] at c'; cases c'
-/-- **The certificate**: equal tapes; calls by rules 1 and 3 on either side; two successor tapes with certified predecessors. -/
+/-- **The certificate**: equal tapes; calls by rules 2 and 5 on either side; two successor tapes with certified predecessors. -/
 def sameB : ℕ → Pat → Pat → Bool
   | 0,P,Q => decide (P = Q)
   | k+1,P,Q => if P = Q then true else if quiet P then sameB k (next P) Q else if quiet Q then sameB k P (next Q)

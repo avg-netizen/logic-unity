@@ -8,7 +8,7 @@ along I. `sumIso`: the isomorphism of orders. It sends the seeds of J to seeds (
 the iterate along I to constants (`sumIso_ext`), and commutes with maps of J (`sumIso_map`).
 `sumIso_rel`, `sumIso_fn`: it respects every relation and function of M; `sumIso_formula`: hence all formulas.
 `Iterable`: all iterates along well-orders are well-ordered. `iterable_iff_countable`: the countable ones
-suffice. `iterable_iterate`: the property passes to the iterates.
+suffice. `iterable_iterate`: the property passes to the iterates along well-orders.
 -/
 
 namespace LogicUnity.CrossRepo.MainCoitPart
@@ -396,7 +396,7 @@ end Measured
 section Universe
 variable {Ω : Type u} [LinearOrder Ω] {M : Measured Ω} {I : Type v} [LinearOrder I] [WellFoundedLT I]
 
-/-- **The iterates of an iterable structure are iterable.** With `iterable_iff_countable` for the iterate,
+/-- **The iterates of an iterable structure along well-orders are iterable.** With `iterable_iff_countable` for the iterate,
 its well-founded iterates can again be tested on countable orders. -/
 theorem Measured.iterable_iterate (r : M.Rich I) (h : Measured.Iterable.{u, v} M) :
     Measured.Iterable.{max u v, v} (M.iterate I r) := fun K _ _ =>

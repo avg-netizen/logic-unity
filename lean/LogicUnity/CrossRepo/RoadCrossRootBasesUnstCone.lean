@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootBasesUnst
 /-!
 # Cones of roots that are not stable, and what remains of the comparison
 
-* `stable_or_early`: a tape of the cone of a valid root is stable, or no call by rule 2 leads to it.
+* `stable_or_early`: a tape of the cone of a valid root is stable, or no call by rule 5 leads to it.
 * **`tame_iff`**: the cone has finitely many unstable tapes if and only if no unstable limit tape is reached (`Tame`); then they are prefixes of the root (`Tame.prefix`). `tameB`: the test, `tameB_spec`.
 * **`tame_compare`**: for a valid ranked root that passes the test the scan of A-R2022 is right, stable or not.
 * **`common_compare`**: for every valid ranked root it is right for two names whose common beginning reaches a stable tape.
@@ -51,7 +51,7 @@ theorem Names.after : ∀ {zs : List ℕ} {P : Pat}, walk rawStep P zs = some U 
     obtain ⟨R',e',n⟩ := Names.tail n
     obtain rfl := Option.some.inj (e.symm.trans e')
     exact Names.after h n
-/-- **What remains true for every valid ranked root**: the old comparison is right for two names if their common beginning reaches a stable tape. After a call by rule 2 this is always so. -/
+/-- **What remains true for every valid ranked root**: the old comparison is right for two names if their common beginning reaches a stable tape. After a call by rule 5 this is always so. -/
 theorem common_compare (v : Valid P) (r : Ranked P) (h : walk rawStep P zs = some U) (s : Stable U) (n : Names P (zs++xs) a) (m : Names P (zs++ys) b) :
     BOPath.earlier P (zs++xs) (zs++ys) = true ↔ a < b := by
   have w := walk_reaches h
@@ -62,7 +62,7 @@ theorem common_compare (v : Valid P) (r : Ranked P) (h : walk rawStep P zs = som
 
 /-! ## The two parts of a cone -/
 
-/-- **Every tape of the cone is stable, or no call by rule 2 leads to it.** -/
+/-- **Every tape of the cone is stable, or no call by rule 5 leads to it.** -/
 theorem stable_or_early (v : Valid P) (w : Reaches P Q) : Stable Q ∨ Relation.ReflTransGen BeforeM Q P := by
   induction w using Relation.ReflTransGen.head_induction_on with
   | refl => exact .inr .refl
@@ -178,7 +178,7 @@ theorem tame_iff (v : Valid P) : Tame P ↔ {R | Reaches P R ∧ ¬ Stable R}.Fi
     by_contra u
     exact unstable_infinite v w c u f
 
-/-- **The test**: take rows away at the rules 1 and 3 until the tape is stable or another rule applies. -/
+/-- **The test**: take rows away at the rules 2 and 3 until the tape is stable or another rule applies. -/
 def tameB : ℕ → Pat → Bool
   | 0,P => stableOK P
   | n+1,P => stableOK P || match Raw.case P with

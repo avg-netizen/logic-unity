@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsGrowTerm
 
 For `x ≤ ε_(ω^ω)`: `lN x j` is the number of exponents `e < x` with `LT e = j`, `aN x n` the number of terms `t < ω^x` with `aT t = n`, and `numU θ k` the number of names below `θ` with `k` rows.
 * `aN_bag`: `aN x` counts the multisets over the exponents below `x`; `numU_bag`: `numU θ (n+2)` counts the multisets over the exponents below `θ` with weights `1+aT e`; `kind_a`: there are `aN θ (d-1)` such exponents of weight `d`.
-* **`lN_step`**: `lN (pos c+ω^(pos c)) j = lN (pos c) j + aN (pos c) (j-cW c)`.
+* **`lN_step`**: `lN (pos c+ω^(pos c)) j = lN (pos c) j + aN (pos c) (j-cW c)`, the last term only for `cW c ≤ j`.
 * `cellL`, `cellsL`: the program: go through the cells of weight at most `K` in increasing order. **`cellsL_spec`**: the result is `lN θ`. `countL_spec`: the numbers `numU θ k` for `k ≤ K+2`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

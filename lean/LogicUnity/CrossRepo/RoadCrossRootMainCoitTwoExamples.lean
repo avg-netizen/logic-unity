@@ -133,8 +133,8 @@ theorem order_omega : ∃ rich : (order r h).Rich ℕ, Measured.Iterable.{u+1, 0
   obtain ⟨rich, -, -, it⟩ := order_iterates r h ℕ
   exact ⟨rich, it, iterate_not_common _ rich⟩
 
-/-- An iterate of an iterate that is longer than its parts: along ω and then along ω the order structure is
-iterated along ω + ω. -/
+/-- An iterate of an iterate: along ω and then along ω the order structure is iterated along ω + ω. That this is
+longer than its parts is not proved. -/
 noncomputable def order_twice : (order r h).Iter (ℕ ⊕ₗ ℕ) ≃o
     ((order r h).iterate ℕ ((order r h).rich_of_choice (order_choice r h))).Iter ℕ :=
   Measured.sumIso ℕ _

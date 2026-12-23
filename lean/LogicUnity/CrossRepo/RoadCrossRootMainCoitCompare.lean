@@ -7,10 +7,11 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitIterate
   have the ordinals below θ, and a set of ordinals that has a name in both is large in both or in neither.
 * `size_needed`: at θ = ℵ₁, with one normal measure for both structures, the statement is false if one
   frame has ℵ₁ functions.
-* `countable_stage_fails`: at each countable stage it is false for two countable frames. So the agreement
-  is not automatic at limit stages, unlike `StageAgreed`.
-* `initial_part`: if the sets of both iterates are levels of one hierarchy that is defined from the measure,
-  one family is a part of the other. This is a hypothesis on the structures.
+* `countable_stage_fails`: at each countable stage it is false for two countable frames. This has content at
+  limit stages only: at the stage 0 and at stages with a last index one frame already disagrees with itself.
+  So the agreement is not automatic at limit stages, unlike `StageAgreed`.
+* `initial_part`: if levels of one hierarchy that is defined from the measure are contained in the sets of the
+  two iterates, the lower level is a part of the higher one. This is a hypothesis on the structures.
 -/
 
 namespace LogicUnity.CrossRepo.MainCoit
@@ -249,8 +250,8 @@ theorem size_needed : ∃ F H : Frame Ω, #F.fn ≤ 1 ∧ #H.fn ≤ ℵ₁ ∧
   rw [this]
   exact (add_one_eq (aleph0_le_aleph 1)).le
 
-/-- **At a countable stage the agreement fails for countable frames**, at limit stages too. By `compare`
-the same two frames agree at ℵ₁. -/
+/-- **At a countable stage the agreement fails for countable frames**, at limit stages too. (At other stages one
+frame already disagrees with itself, so the content is at limit stages.) By `compare` the same two frames agree at ℵ₁. -/
 theorem countable_stage_fails {α : Ordinal.{u}} (h : α < (ℵ₁ : Cardinal.{u}).ord) :
     ∃ F H : Frame Ω, #F.fn < ℵ₁ ∧ #H.fn < ℵ₁ ∧ Disagree U F H α.ToType := by
   obtain ⟨c, hc⟩ := segment_of_type U (Ω := Ω) h.le
@@ -340,9 +341,10 @@ theorem level_club (F : Frame Ω) (U : NormalMeasure Ω) (r : θ.IsRegular) (h :
     lev G (measured F U θ) α = lev G (clubs θ) α :=
   lev_local G α fun _ hx => measured_iff F U r h f (s hx)
 
-/-- **One is an initial part of the other.** Hypothesis: the family of each iterate is a level, α and β,
-of one hierarchy over its own image measure. Then the lower one is a part of the higher one, with the same
-measure. For models of the form L[U] this hypothesis is a theorem; the frames here do not give it. -/
+/-- **One is an initial part of the other.** Hypothesis: the levels α and β of one hierarchy, each over
+the image measure of its iterate, are contained in the families of named sets. Then the lower level is a part of the
+higher one, with the same measure. If the families are these levels, this speaks about the families. For models of
+the form L[U] that is a theorem; the frames here do not give it. -/
 theorem initial_part (F : Frame Ω) (U : NormalMeasure Ω) (H : Frame Λ) (V : NormalMeasure Λ)
     (r : θ.IsRegular) (h : ℵ₀ < θ) (f : #F.fn < θ) (g : #H.fn < θ)
     (G : Set (Set Ordinal.{u}) → Set (Set Ordinal.{u}) → Set (Set Ordinal.{u})) {α β : Ordinal.{u}}

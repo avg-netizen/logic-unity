@@ -7,7 +7,7 @@ A form of a family over ℕ is a family over all orders with the laws whose part
 Every family with the laws over ℕ has a form (`hasForm_iff`), so the pins, the tables and the idempotents have
 one. A form with the support condition of a predilator (a name lives over its support) is a stronger demand: for
 these three it exists iff `Limit.Exact` holds for the initial model (`four_whole_iff`), and there is only one such
-family, the critical names.
+family with the laws, up to natural isomorphism, the critical names.
 
 Forms preserve well-orders iff the critical predilator is a dilator (`wf_iff`), whatever the family is.
 The law on the repeated witness follows from the other laws iff `Limit.Exact` holds (`reuse_follows_iff`).

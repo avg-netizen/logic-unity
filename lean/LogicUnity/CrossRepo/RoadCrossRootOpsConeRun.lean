@@ -6,9 +6,9 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsRun
 
 * `coneSeq R x n`: the rank of call `n` of the limit tape of rank `x` in the cone of `R`; `coneSeq_eq`: any such tape gives it. **`cone_system`**: for every `Root R` of rank `ρ` this is a system `FSys` for all limits `≤ ρ`.
 * `seqT P r n`: the sequence as a program on tapes, without names: call `n` after the calls of rules 2 and 5. `seqT_limit`, `seqT_succ`: its ranks. **`seqT_same`**: in one cone it depends on the rank only, as a tape.
-* **`run_hardy`**: `runK 0 d P n` is `hO d` of the rank of `P`. So with only rule 3 raising the counter the run ends exactly at the Hardy function.
+* **`run_hardy`**: for `P` in the cone of a root `R`, `runK 0 d P n` is `hO d` of the rank of `P` along the sequences `coneSeq R`. So with only rule 3 raising the counter the run ends exactly at the Hardy function.
 * **`run_between`**: if rules 3 and 4 raise the counter, `H n ≤ run < H (n+1)`. `run_low`: raising it under rules 2 and 5 as well gives at least as much.
-* **`run_strict`**: strictly increasing in the counter, for all `t`, `d`; `run_prefix`: a tape runs at least as long as its prefixes. **`run_lt`**: larger rank, larger from some counter on (`t = 0`).
+* **`run_strict`**: strictly increasing in the counter, for all `t`, `d`; `run_prefix`: a tape runs at least as long as its prefixes. **`run_lt`**: of two tapes in one cone the one of larger rank has the larger run from some counter on (`t = 0`).
 * `fastT`: the fast-growing functions on tapes, total by recursion on the calls; **`fastT_eq`**, `fastT_strict`, `fastT_lt`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

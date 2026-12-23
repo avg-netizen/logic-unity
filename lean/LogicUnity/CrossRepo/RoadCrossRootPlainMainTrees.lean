@@ -151,8 +151,8 @@ def Word.newStarts : Word → List Dir' → Bool → Option ℕ
   | _, _, _ => none
 
 /-- **The data (m, r) of a cut** that can be used in `mk`. The cut lies under at least one closing row; the outermost one points to the start of the word; m+1 is the
-number of different starts to which these closing rows point; r is the number of rows that earlier `mk`s have added for this cut. (After an `mk` only the same cut can
-be used again.) -/
+number of different starts to which these closing rows point; r is the number of rows that earlier `mk`s have added for this cut. (A cut that an `mk` has
+used can be used again after this `mk`, also when a word to the right or a closing row has been added; not if the word of the `mk` stands to the right in a `cat`.) -/
 def Word.cutData : Word → List Dir' → Option (ℕ × ℕ)
   | .cat a _, .left::p => a.cutData p
   | .cap _ a, .under::p => match a.newStarts p true with

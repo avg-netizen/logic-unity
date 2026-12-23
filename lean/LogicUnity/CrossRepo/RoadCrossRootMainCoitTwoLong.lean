@@ -8,7 +8,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitPartCompare
 `Long M A`: a structure on an order A that begins with Ω, over a structure M with a measure on Ω. It has
 functions Ωⁿ → A, and a relation C on A that enumerates sets. The set with the number b is large if its part in
 Ω is in the measure of M. For the formulas in order, membership and largeness it is asked that their sets are
-relations of M after substitution of functions, and that existential formulas have witnesses by functions.
+relations of M after substitution of functions, and that every formula has witnesses by functions, if there are any. The
+formulas may quantify over all of A, so also over all large sets that `C` enumerates.
 
 `Iter`: the iterate along I, with elements named by functions Ωⁿ → A. `los`: the theorem of Łoś.
 `iter_level`: at a regular uncountable θ above the number of functions of M, the iterate of a structure that

@@ -212,7 +212,7 @@ theorem shapes_length (l : ℕ) : (shapes l).length ≤ (l+3)^2 := by
 /-- The tapes with the first `l` rows of `X` and one more row. -/
 def nextAt (X : Pat) (l : ℕ) : List Pat :=
   (shapes l).map fun k => X.take l ++ [mk (ptX X) (l+1) k]
-/-- The tapes that agree with `X` except for their last row. -/
+/-- Tapes that agree with `X` except for their last row, which has one of the seven shapes. The lawful ones are all among them (`mem_next`). -/
 def next (X : Pat) : List Pat := (List.range (X.length+1)).flatMap (nextAt X)
 
 theorem nextAt_length (X : Pat) (l : ℕ) : (nextAt X l).length ≤ (l+3)^2 := by
@@ -296,7 +296,7 @@ theorem mem_next {P X : Pat} (H : Lawful P) (ne : P ≠ []) (t : P.length ≤ lc
   have := congrArg (List.take (P.length-1)) (lcp_take P X)
   rwa [List.take_take,List.take_take,Nat.min_eq_left (by omega)] at this
 
-/-- The tapes that agree with `X` except for their last two rows. -/
+/-- Tapes that agree with `X` except for their last two rows, which have one of the seven shapes. The lawful ones are all among them (`mem_next2`). -/
 def next2 (X : Pat) : List Pat := next X ++ (next X).flatMap fun Q => nextAt Q Q.length
 
 theorem next_len {P X : Pat} (h : P ∈ next X) : P.length ≤ X.length+1 := by

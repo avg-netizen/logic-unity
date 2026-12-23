@@ -9,7 +9,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumComp
   maps `imul j`. `closed_iff`: these are 0, 1 and the seeds.
 * `recover_plus`: a map between iterates is a shift iff it keeps sums, the maps `imul j`, 1 and the closed points.
 * `raise_map`, `later_map`, `bottom_map`: none of the last three conditions can be left out, even for maps that
-  keep the order.
+  keep the order. (`raise_map`, `later_map`: maps of an iterate into itself; `bottom_map`: into the iterate along
+  `WithBot I`, with a new first index.)
 -/
 
 namespace LogicUnity.CrossRepo.MainMeasSum
@@ -555,7 +556,8 @@ def bottom : Nm I → Nm (WithBot I)
 theorem bottom_nlt (a b : Nm I) : nlt (bottom a) (bottom b) = nlt a b := by
   obtain ⟨_ | i, l⟩ := a <;> obtain ⟨_ | j, l'⟩ := b <;> simp [bottom, nlt]
 
-/-- **Order, sums, the maps `imul j` and closed points do not give a shift.** -/
+/-- **Order, sums, the maps `imul j` and closed points do not give a shift.** The map goes into the iterate with a new
+first index; it sends 1 to the new seed. -/
 theorem bottom_map (I : Type v) [LinearOrder I] : ∃ g : (plus r h).Iter I → (plus r h).Iter (WithBot I), StrictMono g ∧
     (∀ p q, g (iadd r h p q) = iadd r h (g p) (g q)) ∧ (∀ j p, g (imul r h j p) = imul r h j (g p)) ∧
     (∀ p, Closed r h p → Closed r h (g p)) ∧

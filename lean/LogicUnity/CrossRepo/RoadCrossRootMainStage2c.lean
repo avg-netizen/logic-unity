@@ -243,7 +243,7 @@ open LogicUnity.CrossRepo.RoadmapFront LogicUnity.TrackA.Raw
 open AppDyadicCritical (Leveled)
 variable (H : Leveled) (P : Pat) {xs : List ℕ}
 
-/-- A finite list contains exactly the pointwise-minimal charts of a valid tape. Total F is needed. -/
+/-- A finite list contains exactly the pointwise-minimal charts of a tape. Total F is needed. -/
 theorem minimal_charts : xs ∈ front H P ↔ MinimalChart P xs :=
   LogicUnity.CrossRepo.RoadmapFront.exact_front _
 

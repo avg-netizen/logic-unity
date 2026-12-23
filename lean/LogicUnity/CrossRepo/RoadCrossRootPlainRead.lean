@@ -1,9 +1,9 @@
 import LogicUnity.CrossRepo.RoadCrossRootPlainTrees
 import LogicUnity.CrossRepo.RoadCrossRootPlainLeaves
 
-/-! # The two other kinds of leaves of section 2 of the exposition
+/-! # The two other kinds of leaves of appendix B.5 of the exposition
 
-* `Written n U`: the blocks that the older program `describe` reads, by three rules on rows (`written_iff`).
+* `Written n U`: the blocks that the program `describe` reads, by three rules on rows (`written_iff`).
 * `Computed n h r U`: the blocks of the terms `Src`, by four rules on rows (`computed_iff`). -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain
 

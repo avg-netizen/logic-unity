@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsChainRun
 
 For all roots `|call n of P| ≤ G_P n + 2` (`rows_call`). Here:
 
-* **`rows_omega`**: at rank ω equality holds for every `n`. `rows_square`: at rank ω² call `n` has `2·2^(n+1)+2` rows and `G = (2^(n+1))²`. **`rows_ww`**: at rank ω^ω, with `r = rows - 3`, `G = r^r`.
+* **`rows_omega`**: for `tapW`, of rank ω, equality holds for every `n`; not for every tape of rank ω. `rows_square`: for `tapW2`, of rank ω², call `n` has `2·2^(n+1)+2` rows and `G = (2^(n+1))²`. **`rows_ww`**: for `wwT`, of rank ω^ω, with `r = rows - 3`, `G = r^r`.
 * **`rows_not_value`**: two limit tapes in one chain cone with `G = 16` at `n = 1`, whose calls 1 have 10 and 12 rows. **`rows_not_rank`**: two tapes of one rank in one chain cone, with the same `G`, with 7 and 8 rows.
 * **`slow_rows_ex`**: some function of rows and `n` bounds `G` on all ranked valid tapes. Existence only.
 -/
@@ -34,13 +34,13 @@ theorem leaf_slow (r : Ranked (base++Above.leaf)) (n : ℕ) : slowT ⟨base++Abo
   have rb : Ranked base := ⟨0,.zero (by decide)⟩
   rw [slowT_succ r rb (by decide) (by decide),slowT_zero rb (by decide)]
 
-/-- **At rank ω the bound is attained** for every `n`: call `n` has `2^(n+1)+2` rows and the value is `2^(n+1)`. -/
+/-- **At one tape of rank ω the bound is attained** for every `n`: call `n` has `2^(n+1)+2` rows and the value is `2^(n+1)`. -/
 theorem rows_omega (r : Ranked tapW) (n : ℕ) : slowT ⟨tapW,r⟩ n = 2^(n+1) ∧ ∃ Q, rawStep tapW n = some Q ∧ Q.length = 2^(n+1)+2 := by
   refine ⟨(slow_pointer (D':=Above.leaf) (by decide) leaf_body.valid leaf_body.stable leaf_body.isolated ⟨_,leaf_body.rank⟩ r n).trans (by rw [leaf_slow,Nat.mul_one]),
     _,by simp only [rawStep,show Raw.case tapW = .limit by decide]; exact omega_children (by decide) leaf_body.valid n,?_⟩
   rw [List.length_append,RawTransientClosure.copies_len,show Above.leaf.length = 1 from rfl,show base.length = 2 from rfl]; omega
 
-/-- At rank ω²: `2·2^(n+1)+2` rows, value `(2^(n+1))²`. -/
+/-- At one tape of rank ω²: `2·2^(n+1)+2` rows, value `(2^(n+1))²`. -/
 theorem rows_square (r : Ranked tapW2) (n : ℕ) : slowT ⟨tapW2,r⟩ n = (2^(n+1))^2 ∧ ∃ Q, rawStep tapW2 n = some Q ∧ Q.length = 2*2^(n+1)+2 := by
   have e := (rows_omega ⟨_,tapWB.rank⟩ n).1
   refine ⟨(slow_pointer (D':=tapW.drop 2) (by decide) tapWB.valid tapWB.stable tapWB.isolated ⟨_,tapWB.rank⟩ r n).trans ?_,
@@ -48,7 +48,7 @@ theorem rows_square (r : Ranked tapW2) (n : ℕ) : slowT ⟨tapW2,r⟩ n = (2^(n
   · rw [pow_two]; exact congrArg (2^(n+1) * ·) e
   · rw [List.length_append,RawTransientClosure.copies_len,show (tapW.drop 2).length = 2 by decide,show base.length = 2 from rfl]; omega
 
-/-- **At rank ω^ω**: with `r = 2^(n+1)`, call `n` has `r+3` rows and the value is `r^r`. -/
+/-- **At one tape of rank ω^ω**: with `r = 2^(n+1)`, call `n` has `r+3` rows and the value is `r^r`. -/
 theorem rows_ww (r : Ranked wwT) (n : ℕ) : slowT ⟨wwT,r⟩ n = (2^(n+1))^(2^(n+1)) ∧ ∃ Q, rawStep wwT n = some Q ∧ Q.length = 2^(n+1)+3 := by
   refine ⟨?_,_,wwT_call n,by rw [List.length_append,chainN_len,show stem.length = 3 from rfl]; omega⟩
   have r' : HasRankRaw wwT CNam.omW.ord := by rw [CNam.ord_omW]; exact wwT_rank

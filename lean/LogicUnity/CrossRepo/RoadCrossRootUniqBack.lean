@@ -13,7 +13,7 @@ A row `againRow` copies everything from a given row on. If a tape ends in `k` co
 * **`eps_joint`**: rank `ε_n`, `n ≥ 1`: `2n+7-2m` rows in `OrdZ` for every `m > 0` with `2m ≤ n+1`; the recursive class needs `2n+6`. With the largest `m` this
   is `2m+5` rows for `n = 2m-1` and `2m+7` rows for `n = 2m`.
 * **`seed_joint`**: rank `ε₀`: 5 rows in `OrdZ`; the recursive class needs 6.
-* **`joint_gap`**: the difference has no bound.
+* **`joint_gap`**: a tape of `OrdZ` at least `n` rows shorter than every tape of the recursive class of its rank; that the class has one is not stated (true for `eps_joint`, by `class_ranks`).
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
@@ -174,7 +174,7 @@ theorem eps_joint {n m : ℕ} (hm : 0 < m) (hn : 2*m ≤ n+1) :
     omega
   exact ⟨⟨P,p,s,r,c',fun h => by have := low P h r; omega⟩,low⟩
 
-/-- The difference between the two classes has no bound. -/
+/-- For every `n` a tape of `OrdZ` at least `n` rows shorter than every tape of the recursive class of its rank. That there is such a tape is not stated. -/
 theorem joint_gap (n : ℕ) : ∃ (P : Pat) (x : O), OrdZ P ∧ Stable P ∧ HasRankRaw P x ∧
     ∀ Q, TreeIn Q → HasRankRaw Q x → P.length+n ≤ Q.length := by
   obtain ⟨⟨P,o,s,r,e,_⟩,b⟩ := eps_joint (n:=2*(n+1)) (m:=n+1) (Nat.succ_pos n) (by omega)

@@ -2,7 +2,7 @@ import LogicUnity.CrossRepo.RoadCrossRootPlainOps
 import LogicUnity.CrossRepo.RoadCrossRootPlainNames
 import LogicUnity.CrossRepo.RoadCrossRootMain
 
-/-! # Assembled blocks and the joint class of section 3 of the exposition, as worded -/
+/-! # Assembled blocks (appendix C) and the joint class (section 3) of the exposition, as worded -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain
 
 open LogicUnity.TrackA

@@ -2,7 +2,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoGapCode
 /-!
 # What is left of a shape if one element is avoided
 
-* `der e K Y`: a code for the elements that do not lie above `K`, where only a full hole counts; other holes carry elements of `Y`. **`der_cover`**: every such element comes from `der`. **`der_rel`**: the map back `bk` keeps the relation; `bk_its`: and the holes.
+* `der e K Y`: a code that covers the elements that do not lie above `K` (it may contain others), where only a full hole counts; other holes carry elements of `Y`. **`der_cover`**: every such element comes from `der`. **`der_rel`**: the map back `bk` keeps the relation; `bk_its`: and the holes.
 * **`Good e`**: every `der e K Y` is good. Closed under all codes with well-quasi-ordered constants (`good_const`, `good_sum`, `good_prod`, `good_list`), and `good_top` if `Fo Y` is well-quasi-ordered for every `Y`.
 * `good_wq`: the elements of a good code are well-quasi-ordered if the contents of the holes are.
 -/

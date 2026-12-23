@@ -278,7 +278,7 @@ theorem limC_root (h : u.kindC = .limit) : Root (limC u h) := by
   obtain ⟨n,w⟩ := limC_cone h
   exact (rootAt epsilon_jump n).1.reached w
 
-/-- **The sequence depends on the ordinal only, and any limit tape of a chain cone gives it.** -/
+/-- **Any limit tape of rank `u` in a chain cone gives the sequence.** Limit tapes outside the chain cones can give others (`two_seqs`). -/
 theorem fs_any (p : ∃ m, Reaches (family epsStep m) N) (c : Raw.case N = .limit) (r : HasRankRaw N u.ord) (e : rawStep N n = some A) :
     HasRankRaw A (fs u n).ord := by
   have l : IsSuccLimit u.ord := by

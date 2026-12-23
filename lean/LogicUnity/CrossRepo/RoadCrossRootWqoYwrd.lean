@@ -2,9 +2,9 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoYprog
 /-!
 # CROSS-ROOT: a reader for wide blocks that follows the rows, words
 
-* `SpW`: a list of answers is right for the rows `S`, and complete for them.
-* **`wdB_spec`**: the readings of a word from right and complete readings of shorter rows are right and complete.
-* `wdT_spec`: so are the readings from a table.
+* `SndW`: a list of answers is right for the rows `S`. `CmpW`: it is complete for them.
+* **`wdB_snd`**: the readings of a word from right readings of shorter rows are right. (Complete: `wdB_cmp` in `WqoYcmp`.)
+* The readings from a table: `wdT_spec` in `WqoYcmp`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

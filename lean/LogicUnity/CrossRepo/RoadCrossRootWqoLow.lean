@@ -8,7 +8,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoVboth
 * `ll_of_le`: it contains `Tm.le`. `ll_refl`, `ll_trans`, **`ll_wqo`**. **`ll_val`**: monotone for the value if the larger term is normal.
 * `covL` on `OrdW`: **`covL_rank`**, `covL_refl`, `covL_trans`, **`covL_wqo`**, `covL_equiv`, `covL_of_covW`.
 * `covL_onlyP`: it holds for the pair `ε_0`, `C` of `onlyP`, where `covP` holds and `covW` does not. `covL_not_covP`: it does not imply `covP`.
-* **`covP_covL_iff`**: `covP` implies `covL` on `OrdP` exactly if this holds for all pairs of attained epsilon numbers. Whether it does is not proved here.
+* **`covP_covL_iff`**: `covP` implies `covL` on `OrdP` exactly if this holds for all pairs of attained epsilon numbers. It does: `letter_ok`, `covL_joins` in `WqoZtree`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
@@ -274,7 +274,7 @@ theorem back_termW {P : Pat} (p : OrdP P) : Wide.back (Wide.termW P (Wide.ordP_o
   obtain ⟨n,v⟩ := Wide.ofT_spec sp.nf
   have e := Wide.toW_spec _ n
   rw [Wide.termW_eq _ e.1 (by rw [e.2,v]; exact sp.rank),Wide.back_toW]
-/-- **`covP` implies `covL` on `OrdP` exactly if it does so for all pairs of attained epsilon numbers.** The right side is not proved here. -/
+/-- **`covP` implies `covL` on `OrdP` exactly if it does so for all pairs of attained epsilon numbers.** The right side is proved in `WqoZtree` (`letter_ok`). -/
 theorem covP_covL_iff : (∀ P Q : Pat, ∀ (p : OrdP P) (q : OrdP Q), covP P Q p q = true → Wide.covL P Q (Wide.ordP_ordW p) (Wide.ordP_ordW q) = true) ↔
     ∀ D E : Ix, Att D.d → Att E.d → LetterOk D E := by
   constructor

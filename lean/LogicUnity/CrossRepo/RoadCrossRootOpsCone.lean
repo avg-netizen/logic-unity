@@ -318,7 +318,7 @@ theorem ordC_ranks : (∃ P, OrdC P ∧ HasRankRaw P x) ↔ x < height εF := by
 /-- **No rank of `OrdC` is new**: `OrdK` has it. -/
 theorem ordC_ordK (h : OrdC P) (r : HasRankRaw P x) : ∃ Q, OrdK Q ∧ HasRankRaw Q x := ordK_ranks.mpr (ordC_ranks.mp ⟨P,h,r⟩)
 
-/-- **Every rank of `OrdP` is a rank of `OrdK`**, not conversely (`epsT_outP`). -/
+/-- **Every rank of `OrdP` is a rank of `OrdK`**, not conversely (`index_outP`). -/
 theorem rankP_ordK (h : RankP x) : ∃ Q, OrdK Q ∧ HasRankRaw Q x := ordK_ranks.mpr (rankP_height h)
 
 end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

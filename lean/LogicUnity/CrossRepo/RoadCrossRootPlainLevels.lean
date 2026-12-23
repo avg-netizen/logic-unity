@@ -1,6 +1,6 @@
 import LogicUnity.CrossRepo.RoadCrossRootPlainNames
 
-/-! # The functions `G[p,q]` and `F_n` of section 2 of the exposition, as worded, and the ranks of the chain -/
+/-! # The functions `G[p,q]` and `F_n` of appendix B.1 of the exposition, as worded, and the ranks of the chain -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain
 
 open LogicUnity.TrackA

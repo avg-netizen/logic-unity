@@ -1,6 +1,6 @@
 import LogicUnity.CrossRepo.RoadCrossRootPlainBlocks
 
-/-! # The leaves and small blocks of section 2 of the exposition are assembled blocks -/
+/-! # Leaves given by their rows, and small blocks (appendix B of the exposition): assembled blocks, or read by `describe` -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain
 
 open LogicUnity.TrackA
@@ -17,7 +17,7 @@ open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen (smallG leafG toNote toNote_rep
 private abbrev O := Ordinal.{0}
 variable {U V X : Tape} {k n : ℕ} {x : O} {A B : Tm} {L : Tape → Option Tm}
 
-/-- **The blocks that the reader of the library accepts, for a large enough number n, are the assembled blocks of section 3.** -/
+/-- **The blocks that the reader of the library accepts, for a large enough number n, are the assembled blocks of appendix C.** -/
 theorem read_iff : (∃ n A, expo (pathLeaf epsStep n) (U.length+1) U = some A ∧ x = ω^Tm.val A) ↔ Assembled U x := by
   rw [assembled_iff]
   constructor

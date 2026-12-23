@@ -11,6 +11,7 @@ a measure on its own sets where no total measure exists.
 
 `linear`: a structure on the natural numbers with the filter of the cofinite sets. All conditions of `Measured`
 hold, but the iterates are not well-founded (`linear_not_wellFounded`), and `Common` fails (`linear_not_common`).
+It has no definable choice, and no structure on the natural numbers has; so it shows only that the fields of `Measured` do not suffice.
 Its functions depend on one variable at most and are constant, the identity, or a·x + b with a ≥ 2, from some
 point on. The elements 2x, 2x−1, 2x−2, … of the iterate decrease.
 -/
@@ -301,7 +302,7 @@ theorem linear_not_common : ¬ Common linear.D := by
   obtain ⟨x, hx⟩ := h (fun n => Ioi n) fun n => Ioi_mem_atTop n
   exact lt_irrefl x (mem_iInter.mp hx x)
 
-/-- **Well-foundedness can fail**, already for one index. -/
+/-- **Well-foundedness can fail**, already for one index. (`linear` has no definable choice.) -/
 theorem linear_not_wellFounded (I : Type v) [LinearOrder I] [Nonempty I] :
     ¬ WellFoundedLT (linear.Iter I) := by
   intro w

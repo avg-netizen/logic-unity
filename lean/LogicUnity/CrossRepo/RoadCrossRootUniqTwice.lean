@@ -9,7 +9,7 @@ import LogicUnity.CrossRepo.RoadCrossRootUniqCalls
 * **`calls_floor`**: a tape of rank `ε_f` that leads by any number of calls to a flat tape of the class has at least `L-1` or `(L+6)/2` or `(L+16)/3` rows;
   `calls_third`: at least `(L+16)/3`, if `L ≥ 14`. **`call_floor`**: by one call, at least `L` or `(L+6)/2`.
 * **`two_calls`**, **`two_save`**: at `f = ω^(ω^(ω^(ω^ω))+q) + ω^(ω^(ω^ω)+ω^(ω^q)·2)` the class needs `23+3q` rows and a tape with `22+q` rows leads to the
-  shortest one by two calls. **`two_beat_one`**: for `q ≥ 16` every tape one call away has more rows, and no tape any number of calls away has less than `13+q`.
+  shortest one by two calls. **`two_beat_one`**: for `q ≥ 16` every valid tape one call away that is stable without its last row has more rows, and no such tape any number of calls away has less than `13+q`.
   So the factor 3 is right, and three or more calls give at most a constant more there.
 * **`one_exact`**: at `ε_(2m-1)` the least number of rows one call away is exactly `2m+5`; the class needs `4m+4`.
 * `tower_gap_both`, `low_save_both`, `tapes_both`: earlier statements with a tape of the class at the same rank written out.
@@ -562,8 +562,8 @@ theorem two_save (q : ℕ) : Saves (twF q) (2*q+1) := by
   refine .of (twF_att q) (by omega) o s r ?_
   rw [l,(tapeS_good (twF_att q)).2.2.1,L]; omega
 
-/-- **Really more than one call.** For `q ≥ 16` every tape that is one call away from a flat tape of the class of this rank has more rows than `twP q`, which
-is two calls away from the shortest one; and no tape that leads to such a tape by any number of calls has less than `13+q` rows. -/
+/-- **Really more than one call.** For `q ≥ 16` every valid tape, stable without its last row, that is one call away from a flat tape of the class of this rank has more rows than `twP q`, which
+is two calls away from the shortest one; and no such tape that leads there by any number of calls has less than `13+q` rows. -/
 theorem two_beat_one {q : ℕ} {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ (twF q).repr)) (t : TreeIn Q) (f : FlatTape Q) :
     (16 ≤ q → Unary P Q → (twP q).length < P.length) ∧ (Relation.ReflTransGen Unary P Q → (twP q).length ≤ P.length+9) := by
   have L := (two_calls q).1

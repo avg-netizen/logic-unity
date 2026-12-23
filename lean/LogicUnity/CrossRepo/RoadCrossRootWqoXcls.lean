@@ -2,7 +2,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoXar
 /-!
 # CROSS-ROOT: the joint class over the wider blocks
 
-* `OrdW`: as `OrdP`, with all tapes over a block of `WideT` as leaves. **`OrdP.toW`**: it contains `OrdP`.
+* `OrdW`: as `OrdP`, with all tapes over a block of `WideT` as leaves. **`ordP_ordW`**: it contains `OrdP`.
 * **`decOrdW`**: decided on valid ranked tapes, by the search `askB leafWB` (`ordW_ends`: it ends there). `rdX` is a finite search, not a usable program.
 * `valW k P`: the term of the rank, by search to depth `k`; `valW_sound`: right on every tape; `OrdW.found`: every large depth is enough on the class.
 * `termW`, `termW_spec`, `termW_all`: the normal term of the rank of a tape of the class; all its epsilon numbers are attained.

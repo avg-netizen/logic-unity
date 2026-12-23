@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.RoadCrossRootFastAll
 `navC`, `dloopC`: the two loops with the number of their steps. `navC_steps`: from a chain root the
 navigator makes at most `2*(X.length+3)^3+2` steps, for every tape `X`, reached or not.
 `dloopC_steps`: the descent to the rank of a tape `X` of the cone makes at most
-`4*(X.length+4)^5+2` steps. `totalW_calls`: the reader with these steps.
+`4*(X.length+4)^5+2` steps, from a state with the invariant `Inv` and with an oracle for the rank. `totalW_calls`: the reader with these steps.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
@@ -328,7 +328,7 @@ theorem dloopC_list (g : Jumps T F) (o : Oracle T n x lt) (w : Reaches (family T
         · exact ⟨Relation.ReflTransGen.trans (all S m).1 wt,(all S m).2⟩
 
 /-- **The descent to the rank of a tape `X` makes at most `4*(rows+4)^5+2` steps**, with every
-oracle for that rank and every fuel. -/
+oracle for that rank and every fuel, for `X` in the cone of the root and a state with the invariant `Inv`. -/
 theorem dloopC_steps (o : Oracle epsStep n x lt) (w : Reaches (family epsStep n) X)
     (rx : HasRankRaw X x) (f : ℕ) {s : DState} (i : Inv epsStep n x s) :
     (dloopC lt B f s).2 ≤ 4*(X.length+4)^5+2 := by

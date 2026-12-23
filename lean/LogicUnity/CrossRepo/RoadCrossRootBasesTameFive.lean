@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootBasesTame
 
 * **`five_iff`**: for a valid ranked root with at most five rows the comparison by rows is right if and only if the root is not `rootF 3` or `rootF 4`; `four_fit`: with four rows it always is.
 * `eight_iff`: the test of `BasesUnstCone` fails on eight of the valid tapes with at most five rows. **`six_free`**: six of these reach no successor tape, so they have no names.
-* **`five_wrong`**: the other two, if ranked, have two addresses of one tape that the scan calls earlier. `five_not_fit`: so they are not `Fit`, without a decision on their rank. `least_rows`: what the least number of rows depends on.
+* **`five_wrong`**: the other two, if ranked, have two addresses of one tape that the scan calls earlier. `five_not_fit`: so they are not `Fit`, without a decision on their rank (`Fit` contains "ranked"; the content is in `five_wrong`). `least_rows`: what the least number of rows depends on.
 * The general parts: `hi_prefix`, `scan_high`, `Clash.wrong` (a wrong answer from two children of one limit tape); `noFive_free` (a tape without a row of five entries reaches no successor tape); `limit_free`.
 -/
 
@@ -89,7 +89,7 @@ theorem names_of_reaches (r : Ranked P) (w : Reaches P Q) (c : Raw.case Q = .suc
 
 /-! ## Two children of an unstable limit tape -/
 
-/-- The data of a wrong answer: `A`, `B` are two children of `R` by rule 2, `X₁`, `X₂` their completed forms, and the successor tape `T`, longer than `A`, is met below both. -/
+/-- The data of a wrong answer: `A`, `B` are two children of `R` by rule 4, `X₁`, `X₂` their completed forms, and the successor tape `T`, longer than `A`, is met below both. -/
 structure Clash (R A B X₁ X₂ Y₁ Y₂ T V : Pat) (i j n : ℕ) (ws : List ℕ) : Prop where
   goA : rawStep R i = some A
   goB : rawStep R j = some B
@@ -704,7 +704,7 @@ theorem eight_iff (v : Valid P) (l : P.length ≤ 5) : tameB P.length P = false 
   rw [beq_iff_eq] at this
   rw [this]; simp
 /-- **All roots with at most five rows.** For a valid ranked root with at most five rows the scan of A-R2022 orders the names as their ranks, and the canonical names are the ordinals below the rank, if and only if
-the root is not one of `rootF 3`, `rootF 4`. Whether these two have a rank is not said. -/
+the root is not one of `rootF 3`, `rootF 4`. Whether these two have a rank is not said here; under a normal measure they have one (`least_five_measure` in `WqoFive`). -/
 theorem five_iff (v : Valid P) (r : Ranked P) (l : P.length ≤ 5) : Fit P ↔ P ≠ rootF 3 ∧ P ≠ rootF 4 := by
   constructor
   · intro f

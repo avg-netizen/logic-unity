@@ -7,7 +7,7 @@ One counter, raised by rule 3 only; tapes of the chain cones. `PlayN` are the pl
 * **`play_sim`**: smaller names (in the sense of the descent) and a smaller counter end earlier.
 * **`least_lim`**: a limit step is always as good as any other. **`least_fin`**: finite ranks can wait to the end. **`least_tie`**: with the same limit part, the shortest tail comes first.
 * **`least_total`**, **`least_copies`**, `least_upper`, `least_rows`: bounds. **`least_omega`**: the value for ranks `ω + m`.
-* **`greedy_least`**: some play that always moves a tape whose last part is greatest is a shortest one; `greedy_ties`: not every one.
+* **`greedy_least`**: on names: some play that always moves a name whose last part is greatest attains the least final counter (on tapes: `greedy_tapes` in `WqoPlay`); `greedy_ties`: not every one.
 -/
 
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

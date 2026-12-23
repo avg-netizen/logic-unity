@@ -101,8 +101,8 @@ universe v
 variable {Ω Λ : Type v} [LinearOrder Ω] [LinearOrder Λ] {θ : Cardinal.{0}}
 
 /-- At the stage ω the relation `StageAgreed` holds for any two structures, with no condition on their
-size. So the two theorems before are weak: with constant names and finite supports, agreement at a limit
-stage is automatic. They do not say that the two iterates become comparable. -/
+size. So the two theorems before are weak: with constant names and finite supports, agreement at the
+stage ω is automatic (at every limit stage, for uncountable θ: `DotMeasureGuardedComparison.stageAgreed_of_limit`). They do not say that the two iterates become comparable. -/
 theorem agreement_is_automatic (hω : ℵ₀<θ)
     (U : NormalMeasure Ω) (F : SmallPredFamily.{0,v} Ω)
     (V : NormalMeasure Λ) (G : SmallPredFamily.{0,v} Λ) :

@@ -1,6 +1,6 @@
 import LogicUnity.CrossRepo.RoadCrossRootPlainBlocks
 
-/-! # Trees and words of section 2 of the exposition: the tables of rows and amounts
+/-! # Trees and words of appendix B of the exposition: the tables of rows and amounts
 
 The syntax of trees and words is that of the library. The theorems give, for each constructor, its rows in the operations of `Plain`, and its
 amount and rank as ordinals. -/

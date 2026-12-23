@@ -2,14 +2,14 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoWbl
 import LogicUnity.CrossRepo.RoadCrossRootOpsClass
 import LogicUnity.CrossRepo.RoadCrossRootUniqImage
 /-!
-# CROSS-ROOT: letters of any rank give new ranks
+# CROSS-ROOT: letters from `BlkM` give ranks outside the recursive class and `OrdP`
 
 * `leaf_ex`: a leaf has exactly the exponent of its block. `old_ex`: every described tree is a leaf of the wider class, with its description as exponent.
 * `new_index`: `ε_(ω^x)` is not the rank of a description if `x` is not `w + f` with an expression `w` and `f < ε₀`.
 * `times_ex`: the closed ε-step over `B` with a letter of exponent `e` has the exponent `ε` at the index of `B` plus `ω^(e+1)`.
 * **`not_closed`**: the row over the seed with the letter `C·C`, closed, has the rank `ε_(ω^(C·2+1))`. No tape of the recursive class
   (`TreeIn`) has this rank, and no tape of the class `OrdP` with products and powers of blocks has it.
-* **`letter_new`**: already a described tree as a letter gives a new rank, for every attained description whose rank `ρ` is not a fixed point
+* **`letter_new`**: already a described tree as a letter gives a new rank, for every attained description `idx c` whose rank `ρ` is not a fixed point
   of the epsilon function: over the seed the rank is `ε_(ω^(ρ+1))`.
 * **`many_new`**: the same for the letters `C^(n+2)`: the ranks `ε_(ω^(C·(n+2)+1))` are all new and strictly increasing.
 -/
@@ -248,7 +248,7 @@ theorem not_closed : ∃ U : Pat, BlkM (product factorRows factorRows) ∧ U = (
   rw [newB,timesB,timesB,Bl.rows,Bl.rows,Ww.den,Ww.den,Ww.den,Ww.den,cpB,cpB,Bl.rows,seedB,Bl.rows,Ww.den,Ww.den,Bl.rows,Bl.rows,Bl.rows]
 
 /-- **A described tree as a letter gives a new rank**, if its rank `ρ` is not a fixed point of the epsilon function (exactly the descriptions that the
-recursive class does not take as letters). -/
+recursive class does not take as letters; read off the definitions, no theorem). -/
 theorem letter_new {c : Cnf} (ok : (Desc.idx c).Ok) (at' : Att (.idx c)) (nf : ε_ (Desc.idx c).rank ≠ (Desc.idx c).rank) :
     ∃ (t : Tr) (B : Bl), t.desc = some (.idx c) ∧ B = timesB seedB (.leaf t.rows) ∧
       HasRankRaw (stem ++ B.rows) (ε_ ((ω:O)^((Desc.idx c).rank+1))) ∧

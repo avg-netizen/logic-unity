@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoYwrd
 # CROSS-ROOT: a reader for wide blocks that follows the rows, no reading of a word is lost
 
 * **`wdB_cmp`**: from complete readings of shorter rows, every word has an answer with its key, and all its parts, letters and cuts are noted.
-* **`wdF_spec`**, `wdT_spec`: the reader of words, with and without a table, is right and complete.
+* **`wdF_snd`, `wdF_cmp`**, `wdT_spec`: the reader of words, without and with a table, is right and complete.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

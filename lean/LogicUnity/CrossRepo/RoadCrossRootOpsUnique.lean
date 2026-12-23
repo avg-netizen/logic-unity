@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsCone
 
 A name is a walk from a chain root; many walks name one ordinal. `canN i`: the name computed from the cut of the ordinal in the names.
 * **`canN_spec`, `canN_iff`**: it names the same ordinal, and two names have equal values exactly for equal ordinals.
-* **`canonK P p`, for `p : OrdK P`**: the tape of the canonical name. **`canonK_in`, `canonK_rank`, `canonK_iff`, `canonK_idem`**.
+* **`canonK P p`, for `p : OrdK P`**: the tape of the canonical name, another choice than `canonZ`. **`canonK_in`, `canonK_rank`, `canonK_iff`, `canonK_idem`**.
 * `canon_all`: every ordinal below the height has exactly one canonical name.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

@@ -36,11 +36,11 @@ structure Family where
   below : Name → Name → Prop
   /-- the arrow given by a word of the compiler (generator, application, composition) -/
   act : Code → Name → Name
-  /-- the arrow of positions that leaves out position i -/
+  /-- the arrow of positions that leaves out position i (for words, tables and idempotents defined by the word uᵢ) -/
   skip : ℕ → Name → Name
   /-- the name of the n-th critical point -/
   mark : ℕ → Name
-  /-- the positions on which a name depends, as the family defines them -/
+  /-- the positions on which a name depends, as the family defines them (for words, tables and idempotents by the words uᵢ) -/
   supp : Name → Set ℕ
   /-- `fresh x y z`: z names the product of two independent copies, first x, then y -/
   fresh : Name → Name → Name → Prop

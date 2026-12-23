@@ -5,8 +5,8 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoXops
 The closing steps (`CloW S`), for a set `S` of ordinals:
 * 0, ω and the seed; sum and power;
 * `ε_c` for a sum `c` of powers `ω^e` with `e` in `S` and `e < ε₀` or `e` from the seed on (`Sums S c`);
-* the points `c` of the steps with stage `i`, position `p` and coefficient `q`, both epsilon numbers of `S` from the seed on, for infinite such sums `c`;
-* the first point of such a step, if `p` and `q` are printable at stage `i` (`Pri`).
+* the points `c` of the steps with stage `i`, position `p` and coefficient `q`, both epsilon numbers of `S` from the seed on, for infinite such sums `c`, where `q` and `c` are smaller than the point;
+* the first point of such a step, if `p` and `q` are printable at stage `i` (`Pri`) and `q` is smaller than the point.
 
 **`rankW_least`**: the ranks of `OrdW` are the least such set. `not_eps_closed`: `ε₀` is a rank and `ε_(ε₀)` is not, so the condition on the digits matters.
 -/

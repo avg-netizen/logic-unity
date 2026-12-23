@@ -5,7 +5,8 @@ import LogicUnity.CrossRepo.RoadCrossRootUniqBack
 
 * **`move_joint`**: the row `(s,a,b,u,n+1,n+2)/3` copies the rows `a..b-1` and puts them over the row `u` instead of `s`. If the tape with the copy written out
   lies in `OrdZ`, so does the short one, with the same rank: one row in place of `b-a`.
-* **`pair_joint`**: the rows 4 and 5 of every tape of the class, moved to `u`, write in two calls a limit row over `u` and a limit row over that one.
+* **`pair_joint`**: the rows `firstTwo` after the stem, with which the tapes `tapeS (.low f)` begin (`tape_first`), but not every tape of the class,
+  moved to `u`, write in two calls a limit row over `u` and a limit row over that one.
 * **`rows_stay`**: on a path of unary calls all rows but the last stay in place, unless the path goes through the tape without the last row.
 * **`call_half`**: one copying call at most doubles the number of rows.
 -/
@@ -174,7 +175,7 @@ theorem limRow_at {s n : ℕ} (a : 2 < s) (b : s < n) : RowAt n (limRow s n) := 
   refine ⟨?_,show 3 ≤ 6 by decide,rfl,rfl,.inr (.inr ⟨show 4 < 6 by decide,show 6 % 2 = 0 by decide,.inl (show 2*3 = 6 by decide)⟩)⟩
   simp [limRow,Increasing,List.pairwise_cons]; omega
 
-/-- **One row for two.** After the stem every tape of the class has a limit row and a copying row `(3,4,5,6)/1`. Moved to the row `u` they write two limit
+/-- **One row for two.** Let `C` begin with the stem, a limit row and the copying row `(3,4,5,6)/1`, as shortest tapes of the class at `ε_f` do (not every tape of the class). Moved to the row `u` they write two limit
 rows, the first over `u`, the second over the first, in two calls. -/
 theorem pair_joint {C : Pat} {u : ℕ} {a : O} (p : stem++firstTwo <+: C) (hu : 6 < u) (hn : u ≤ C.length)
     (z : OrdZ (C++[limRow u (C.length+1),limRow (C.length+1) (C.length+2)]))
