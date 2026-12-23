@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoEex
 /-!
 # CROSS-ROOT: open points on the sequences at epsilon numbers
 
-Continues `RoadCrossRootMainOpen` for `u[n] = CNam.fs u n` (see there for the word **OPEN**, and for why this is a separate file). `N = 2^(n+1)`, `ζ_i = zet i` the fixed points of `a ↦ ε_a`, `C = coreBound`.
+Continues `RoadCrossRootMainOpen` for `u[n] = CNam.fs u n` (see there for the word **OPEN**). `N = 2^(n+1)`, `ζ_i = zet i` the fixed points of `a ↦ ε_a`, `C = coreBound`.
 
 * OPEN: `SuccAll`, `BasesBelow`, `FixedBelow`. `BasesBelow.succ`: bases below C give the rule at successors below C.
 * **`fs_zeta`**, **`fs_fixed_three`**: the sequences at the first three fixed points of `a ↦ ε_a`.
@@ -79,7 +79,7 @@ theorem no_base_core : ¬ ∃ Z, FreeBase Z coreBound := by
   have nf : ∀ r, coreBound < r → r ≤ coreBound+(ω:O)^(ω:O) → ε_ r ≠ r := fun r g l f => by
     have : ε_ (coreBound+1) ≤ ε_ r := epsilon_jump.normal.strictMono.monotone (Order.add_one_le_of_lt g)
     exact absurd (hx.trans_le this) (not_lt.mpr (f.trans_le l))
-  have t : LastTerm (coreBound+(ω:O)^(ω:O)) coreBound ω := ⟨rfl,by
+  have t : LastPow (coreBound+(ω:O)^(ω:O)) coreBound ω := ⟨rfl,by
     have : (coreBound:O) = ω^(coreBound:O) := by conv_lhs => rw [← hC,← eps_pow,hC]
     rw [this]; exact opow_dvd_opow _ ((omega0_lt_epsilon 0).trans c0).le⟩
   have up0 : upI 0 0 = coreBound := rfl

@@ -45,7 +45,7 @@ theorem dvd_parts : ∀ {l : List CNam}, (∀ q ∈ l, ∃ d : O, e ≤ d ∧ q.
     exact dvd_add (opow_dvd_opow _ le) (dvd_parts fun q m => h q (List.mem_cons_of_mem _ m))
 
 /-- The last part of a name gives the last term of its rank. -/
-theorem last_parts (h : w.parts.getLast? = some p) (hp : p.ord = ω^e) : LastTerm w.ord w.parts.dropLast.sum.ord e := by
+theorem last_parts (h : w.parts.getLast? = some p) (hp : p.ord = ω^e) : LastPow w.ord w.parts.dropLast.sum.ord e := by
   have q := List.dropLast_append_getLast? p h
   have is := w.parts_is
   rw [← q] at is

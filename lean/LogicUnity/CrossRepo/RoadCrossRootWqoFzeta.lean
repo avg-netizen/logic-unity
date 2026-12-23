@@ -198,14 +198,14 @@ theorem fs_eps_succ (lt : y+1 < zet 0) (eu : u.ord = ε_ (y+1)) (n : ℕ) : (CNa
   free_zero.succ zero_le (fun r _ l => zet_first lt r l) eu n
 
 /-- **The rule**: `ε_x[n] = ε_(x[n])` for limits `x < ζ_0` whose last term is not `ω^ω` and that are not `t·ω`, `t = ε₀, ε_(ε₀), …` -/
-theorem fs_eps_rule (lt : x < zet 0) (t : LastTerm x c e) (e0 : e ≠ 0) (ne : e ≠ ω) (nj : ∀ j, x ≠ Compose.tower (j+1)*ω)
+theorem fs_eps_rule (lt : x < zet 0) (t : LastPow x c e) (e0 : e ≠ 0) (ne : e ≠ ω) (nj : ∀ j, x ≠ Compose.tower (j+1)*ω)
     (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) : (CNam.fs u n).ord = ε_ (CNam.fs w n).ord := by
   refine free_zero.keep (.inl rfl) (pos_iff_ne_zero.mpr ?_) (fun r _ l => zet_first lt r l) t e0 ne (fun j => ?_) ew eu n
   · rintro rfl; exact (lt_of_lt_of_le (opow_pos e omega0_pos) le_add_self).ne' t.1.symm
   · rw [stair_tower,← tower_succ]; exact nj j
 
 /-- **Exception 1**, one power less: `ε_(c+ω^ω)[n] = ε_(c+ω^(N-1))`, while `(c+ω^ω)[n] = c+ω^N`. -/
-theorem fs_eps_drop (lt : x < zet 0) (t : LastTerm x c ω) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) :
+theorem fs_eps_drop (lt : x < zet 0) (t : LastPow x c ω) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) :
     (CNam.fs u n).ord = ε_ (c+ω^((2^(n+1)-1 : ℕ) : O)) ∧ (CNam.fs w n).ord = c+ω^((2^(n+1) : ℕ) : O) := by
   refine ⟨free_zero.drop (.inl rfl) (pos_iff_ne_zero.mpr ?_) (fun r _ l => zet_first lt r l) t eu n,drop_value t ew n⟩
   rintro rfl; exact (lt_of_lt_of_le (opow_pos ω omega0_pos) le_add_self).ne' t.1.symm
@@ -220,7 +220,7 @@ theorem fs_eps_jump (j : ℕ) (ew : w.ord = Compose.tower (j+1)*ω) (eu : u.ord 
   rw [a,stair_tower,nat_one,mul_add,mul_one]
 
 /-- **The exact set**: for limits `0 < x < ζ_0`, `ε_x[n] = ε_(x[n])` fails for every `n` at the two exceptions, and holds for every `n` elsewhere. -/
-theorem eps_rule_iff (lt : x < zet 0) (t : LastTerm x c e) (e0 : e ≠ 0) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) :
+theorem eps_rule_iff (lt : x < zet 0) (t : LastPow x c e) (e0 : e ≠ 0) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) :
     (CNam.fs u n).ord = ε_ (CNam.fs w n).ord ↔ e ≠ ω ∧ ∀ j, x ≠ Compose.tower (j+1)*ω := by
   have inj := epsilon_jump.normal.strictMono.injective
   constructor

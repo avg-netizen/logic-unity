@@ -232,7 +232,7 @@ theorem FreeBase.succ (h : FreeBase Z z) (ge : z ≤ y) (nf : ∀ r, z < r → r
   exact (h.frame k).succ le eu n
 
 /-- **The first exception**: a last term `ω^ω` gives `ω^(N-1)`, while `x[n]` has `ω^N` (`drop_value`). -/
-theorem FreeBase.drop (h : FreeBase Z z) (zz : z = 0 ∨ ε_ z = z) (gt : z < x) (nf : ∀ r, z < r → r ≤ x → ε_ r ≠ r) (t : LastTerm x c ω) (eu : u.ord = ε_ x) (n : ℕ) :
+theorem FreeBase.drop (h : FreeBase Z z) (zz : z = 0 ∨ ε_ z = z) (gt : z < x) (nf : ∀ r, z < r → r ≤ x → ε_ r ≠ r) (t : LastPow x c ω) (eu : u.ord = ε_ x) (n : ℕ) :
     (CNam.fs u n).ord = ε_ (c+ω^((2^(n+1)-1 : ℕ) : O)) := by
   obtain ⟨k,y,y0,le,rfl⟩ := stair_cover gt nf
   obtain ⟨_,_,c',e,_,_,_,s,_⟩ := (h.frame k).letter y0 le
@@ -256,7 +256,7 @@ theorem FreeBase.drop (h : FreeBase Z z) (zz : z = 0 ∨ ε_ z = z) (gt : z < x)
   · exact fin (dvd_after s.2 c0 _)
 
 /-- **The rule at limits**: `ε_x[n] = ε_(x[n])`, unless the last term of `x` is `ω^ω` or `x = ε_(i_j)·ω`. -/
-theorem FreeBase.keep (h : FreeBase Z z) (zz : z = 0 ∨ ε_ z = z) (gt : z < x) (nf : ∀ r, z < r → r ≤ x → ε_ r ≠ r) (t : LastTerm x c e) (e0 : e ≠ 0) (ne : e ≠ ω)
+theorem FreeBase.keep (h : FreeBase Z z) (zz : z = 0 ∨ ε_ z = z) (gt : z < x) (nf : ∀ r, z < r → r ≤ x → ε_ r ≠ r) (t : LastPow x c e) (e0 : e ≠ 0) (ne : e ≠ ω)
     (nj : ∀ j, x ≠ ε_ (stair z j)*ω) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) : (CNam.fs u n).ord = ε_ (CNam.fs w n).ord := by
   obtain ⟨k,y,y0,le,rfl⟩ := stair_cover gt nf
   obtain ⟨_,_,c',f,_,_,_,s,_⟩ := (h.frame k).letter y0 le

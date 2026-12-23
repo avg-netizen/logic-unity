@@ -16,7 +16,7 @@ That the greatest counter is reached by always moving a tape with the least last
 
 | Point | Statement | Known case | Relations |
 |---|---|---|---|
-| main question | `MainQuestion` | `named_known`, `ordK_known`: `nameCl tabS`, as `run` of the program; that it is `Partrec` is not proved | implies `NamesA`, this implies `NamesC`; `names_iff` (budgets); `names_trivial`: true without `Partrec` |
+| main question | `MainQuestion` | `named_known`, `ordK_known`: `nameCl tabS`, as `run` of the program; that it is `Partrec` was proved later: `names_named` in `RoadCrossRootMainComp` | implies `NamesA`, this implies `NamesC`; `names_iff` (budgets); `names_trivial`: true without `Partrec` |
 | ranks | `AllRanked`, `RankTest` | `ranked_ordA`, `ranked_three`, `allRanked_measure` (hypothesis: a normal measure) | `AllRanked` implies `RankTest`, `FourRanked`, `SearchEnds` |
 | outside the classes | `FourRanked`, `FourExact`, `SearchEnds` | `search_known`, `search_right` | `fourExact_iff`: 14 listed tapes |
 | comparison | `CompareC`, `CompareA` | `compare_ordP`, `compare_named`, `compare_ordK`, `compare_ordW` | `compareC_iff` |
@@ -32,8 +32,8 @@ That the greatest counter is reached by always moving a tape with the least last
 ## Not covered
 
 - Without an exact statement: running time as a number of steps; "a formula" for the sequence at `C`; the ranks (not only their existence) of the four tapes of `out4`.
-- `DepthByRows`, `DepthByTape` ask for a computable bound; if all valid tapes have ranks and `askF` is computable, a search gives one. This remark is not proved in Lean.
+- `DepthByRows`, `DepthByTape` ask for a computable bound; if all valid tapes have ranks, a search gives one: `depth_ranked` in `RoadCrossRootMainComp` (lane `computable`).
 - `LeastAll` does not imply `LeastJoint`, as far as is shown here. No relation between `MainQuestion` and the other points was looked for beyond the table.
-- `RoadCrossRootMain` does not import the new modules, and cannot import `RoadCrossRootWqoOpen`: `RoadCrossRootUniqTall` and `RoadCrossRootWqoFseg` both declare `Calc.Gen.LastTerm`. Renaming one is left to a later cleanup.
+- `RoadCrossRootMain` does not import the new modules, and at that commit could not import `RoadCrossRootWqoOpen`: `RoadCrossRootUniqTall` and `RoadCrossRootWqoFseg` both declared `Calc.Gen.LastTerm`. Since lane `computable` the second one is called `LastPow`, and `Main`, `MainOpen`, `WqoOpen` can be imported together.
 
 Build: `scratch/build.sum` (6512 jobs, EXIT 0). `scratch/AxMain.lean`, `scratch/AxWqo.lean`: 82 and 18 declarations, only `propext`, `Classical.choice`, `Quot.sound`.

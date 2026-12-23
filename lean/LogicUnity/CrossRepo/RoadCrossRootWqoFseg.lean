@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.DotCrossRootGapAll
 Below the first fixed point of ε the chain tapes write an ε-step with one row (`seg`), not two (`placed epsStep`): a letter of rank `ω^(1+e)` after a block
 of rank `ε_a` gives `ε_(a+ω^e)`. This is where the shift at `ω^ω` comes from: `ω^(1+e)[n] = ω·(ω^e[n])` fails for `e = ω` only. `N = 2^(n+1)`.
 
-* `LastTerm x c e`: `x = c+ω^e` and `ω^e` divides `c`.
+* `LastPow x c e`: `x = c+ω^e` and `ω^e` divides `c`.
 * `letter_seg`: `ε_(a+ω^e)[n] = ε_(a+(ω^(1+e))[n]/ω)`; `quot_keep` (`e ≠ ω`), `quot_drop` (`e = ω`).
 * `SegFrame U a B b`: a chain cone holds the tape of `U`, rank `ε_a`, with a letter block `B` of rank `ω·b` after it. Then for `x ≤ b`:
   **`SegFrame.keep`** `ε_(a+x)[n] = ε_(a+x[n])` for limits whose last term is not `ω^ω`; **`SegFrame.drop`** `ω^(N-1)` in place of `ω^N` if it is;
@@ -143,9 +143,9 @@ theorem Later.big (l : Later V g) (k : Block V b) (ne : b ≠ (ω:O)^(ω:O)) (n 
 /-! ## Sums `c + ω^e` with `ω^e ∣ c` -/
 
 /-- `x = c + ω^e` is the split of the last term. -/
-def LastTerm (x c e : O) : Prop := x = c+ω^e ∧ (ω:O)^e ∣ c
+def LastPow (x c e : O) : Prop := x = c+ω^e ∧ (ω:O)^e ∣ c
 
-theorem last_exp (h : LastTerm x c e) (k : LastTerm x d q) : e ≤ q := by
+theorem last_exp (h : LastPow x c e) (k : LastPow x d q) : e ≤ q := by
   by_contra l
   rw [not_le] at l
   obtain ⟨rfl,m,rfl⟩ := h
@@ -164,7 +164,7 @@ theorem last_exp (h : LastTerm x c e) (k : LastTerm x d q) : e ≤ q := by
     exact Order.not_isSuccLimit_succ _ this
 
 /-- The split is unique. -/
-theorem LastTerm.unique (h : LastTerm x c e) (k : LastTerm x d q) : c = d ∧ e = q := by
+theorem LastPow.unique (h : LastPow x c e) (k : LastPow x d q) : c = d ∧ e = q := by
   obtain rfl := le_antisymm (last_exp h k) (last_exp k h)
   refine ⟨?_,rfl⟩
   obtain ⟨rfl,m,rfl⟩ := h
@@ -288,7 +288,7 @@ theorem quot_drop (ev : v.ord = ω^(1+(ω:O))) (n : ℕ) : (CNam.fs v n).ord/ω 
 /-! ## The last letter -/
 
 theorem last_seg : ∀ (x : O), x ≠ 0 → ∀ {B : Pat} {b : O}, Block B (ω*b) → x ≤ b → ∀ {U : Pat} {a : O}, Block U (ε_ a) → 0 < U.length →
-    ∃ (U' X : Pat) (c e : O), Block U' (ε_ (a+c)) ∧ 0 < U'.length ∧ Block X (ω^(1+e)) ∧ InPlace B X ∧ LastTerm x c e ∧
+    ∃ (U' X : Pat) (c e : O), Block U' (ε_ (a+c)) ∧ 0 < U'.length ∧ Block X (ω^(1+e)) ∧ InPlace B X ∧ LastPow x c e ∧
       InPlace (U++seg B (slot U)) (U'++seg X (slot U')) := by
   intro x
   induction x using WellFoundedLT.induction with
@@ -346,12 +346,12 @@ theorem SegFrame.top (h : SegFrame U a B b) (b0 : b ≠ 0) : Block (U++seg B (sl
 
 /-- The letter at the end of an index. -/
 theorem SegFrame.letter (h : SegFrame U a B b) (x0 : x ≠ 0) (le : x ≤ b) :
-    ∃ U' X c e, Block U' (ε_ (a+c)) ∧ 0 < U'.length ∧ Block X (ω^(1+e)) ∧ LastTerm x c e ∧ InCone (stem++X) ∧ InCone (stem++(U'++seg X (slot U'))) := by
+    ∃ U' X c e, Block U' (ε_ (a+c)) ∧ 0 < U'.length ∧ Block X (ω^(1+e)) ∧ LastPow x c e ∧ InCone (stem++X) ∧ InCone (stem++(U'++seg X (slot U'))) := by
   obtain ⟨U',X,c,e,h1,h2,h3,h4,h5,h6⟩ := last_seg x x0 h.room le h.base h.len
   exact ⟨U',X,c,e,h1,h2,h3,h5,h.low.place h.room h4,h.cone.place (h.top fun z => x0 (le_antisymm (z ▸ le) zero_le)) h6⟩
 
 /-- The names used in the law. -/
-theorem names_for (lt : x < height εF) (t : LastTerm x c e) : ∃ v w : CNam, v.ord = ω^(1+e) ∧ w.ord = ω^e := by
+theorem names_for (lt : x < height εF) (t : LastPow x c e) : ∃ v w : CNam, v.ord = ω^(1+e) ∧ w.ord = ω^e := by
   have le : (ω:O)^e ≤ x := le_add_self.trans_eq t.1.symm
   obtain ⟨w,hw⟩ := CNam.ord_onto (x:=ω^e) (le.trans_lt lt)
   obtain ⟨v,hv⟩ := CNam.ord_onto (x:=ω^(1+e)) (by
@@ -365,7 +365,7 @@ theorem height_low (h : ε_ (a+x) < height εF) : x < height εF :=
 theorem last_lim (e0 : e ≠ 0) : 1 < (ω:O)^e := one_lt_opow.mpr ⟨one_lt_omega0,e0⟩
 
 /-- The name at a letter. -/
-theorem SegFrame.value (h : SegFrame U a B b) (x0 : x ≠ 0) (le : x ≤ b) (t : LastTerm x c e) (e0 : e ≠ 0)
+theorem SegFrame.value (h : SegFrame U a B b) (x0 : x ≠ 0) (le : x ≤ b) (t : LastPow x c e) (e0 : e ≠ 0)
     (eu : u.ord = ε_ (a+x)) (ev : v.ord = ω^(1+e)) (n : ℕ) : (CNam.fs u n).ord = ε_ (a+(c+(CNam.fs v n).ord/ω)) ∧
       ∃ X, Block X (ω^(1+e)) ∧ InCone (stem++X) := by
   obtain ⟨U',X,c',e',h1,h2,h3,h4,h5,h6⟩ := h.letter x0 le
@@ -374,7 +374,7 @@ theorem SegFrame.value (h : SegFrame U a B b) (x0 : x ≠ 0) (le : x ≤ b) (t :
   rw [letter_seg h6 h5 h1 h2 h3 e0 ev (by rw [eu,t.1,add_assoc]) n,add_assoc]
 
 /-- **The law at limits**: `ε_(a+x)[n] = ε_(a+x[n])`, if the last term of `x` is not `ω^ω`. -/
-theorem SegFrame.keep (h : SegFrame U a B b) (le : x ≤ b) (t : LastTerm x c e) (e0 : e ≠ 0) (ne : e ≠ ω)
+theorem SegFrame.keep (h : SegFrame U a B b) (le : x ≤ b) (t : LastPow x c e) (e0 : e ≠ 0) (ne : e ≠ ω)
     (ew : w.ord = x) (eu : u.ord = ε_ (a+x)) (n : ℕ) : (CNam.fs u n).ord = ε_ (a+(CNam.fs w n).ord) := by
   have x0 : x ≠ 0 := by
     rintro rfl; exact (lt_of_lt_of_le (opow_pos e omega0_pos) le_add_self).ne' t.1.symm
@@ -383,14 +383,14 @@ theorem SegFrame.keep (h : SegFrame U a B b) (le : x ≤ b) (t : LastTerm x c e)
   rw [r,quot_keep q hX e0 ne hv hp n,fs_split (ew.trans t.1) t.2 (last_lim e0) hp n]
 
 /-- **The exception**: `ε_(a+c+ω^ω)[n] = ε_(a+c+ω^(N-1))`, one power less than `(c+ω^ω)[n] = c+ω^N`. -/
-theorem SegFrame.drop (h : SegFrame U a B b) (le : x ≤ b) (t : LastTerm x c ω) (eu : u.ord = ε_ (a+x)) (n : ℕ) :
+theorem SegFrame.drop (h : SegFrame U a B b) (le : x ≤ b) (t : LastPow x c ω) (eu : u.ord = ε_ (a+x)) (n : ℕ) :
     (CNam.fs u n).ord = ε_ (a+(c+ω^((2^(n+1)-1 : ℕ) : O))) := by
   have x0 : x ≠ 0 := by
     rintro rfl; exact (lt_of_lt_of_le (opow_pos ω omega0_pos) le_add_self).ne' t.1.symm
   obtain ⟨v,p,hv,hp⟩ := names_for (height_low (eu ▸ u.ord_lt)) t
   rw [(h.value x0 le t omega0_ne_zero eu hv n).1,quot_drop hv n]
 
-theorem drop_value (t : LastTerm x c ω) (ew : w.ord = x) (n : ℕ) : (CNam.fs w n).ord = c+ω^((2^(n+1) : ℕ) : O) := by
+theorem drop_value (t : LastPow x c ω) (ew : w.ord = x) (n : ℕ) : (CNam.fs w n).ord = c+ω^((2^(n+1) : ℕ) : O) := by
   obtain ⟨v,p,hv,hp⟩ := names_for (ew ▸ w.ord_lt) t
   have s := S0_one n
   rw [opow_one] at s

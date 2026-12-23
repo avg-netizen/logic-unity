@@ -6,9 +6,9 @@ import LogicUnity.CrossRepo.SubtleOmegaMeasurable
 
 Section 7 of `lanes/main/cross-root/EXPOSITION.md` lists what is not known. Here each point that has an exact form is a definition of type `Prop`. The word **OPEN** in a docstring says that this project has neither a proof nor a refutation. Nothing in this file proves or refutes one, and nothing is assumed: the theorems only say which statement implies which, and which cases are known.
 
-A program is a partial recursive function, `Partrec` of mathlib. The programs of the library are Lean functions with a budget; `run` makes a partial function of such a program, and `run_partrec`, `run_onto` say that `run` of the computable ones gives exactly the partial recursive functions. That the programs of the library are `Computable` is not proved in the library, so known cases are stated for `run` of the program and not as `Partrec`.
+A program is a partial recursive function, `Partrec` of mathlib. The programs of the library are Lean functions with a budget; `run` makes a partial function of such a program, and `run_partrec`, `run_onto` say that `run` of the computable ones gives exactly the partial recursive functions. Known cases are stated here for `run` of the program. That the programs are `Computable` is proved in `RoadCrossRootMainComp`, which imports this file: there `names_named : Names (NamedC tabS)` and `names_ordK : Names OrdK`.
 
-The points on sequences at epsilon numbers are in `RoadCrossRootWqoOpen`: its imports cannot be loaded together with `RoadCrossRootMain`, since `RoadCrossRootUniqTall` and `RoadCrossRootWqoFseg` both declare `Calc.Gen.LastTerm`.
+The points on sequences at epsilon numbers are in `RoadCrossRootWqoOpen`, which does not need `RoadCrossRootMain`; the two files can be imported together.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Open
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawCallOrder RawLiteralReach
@@ -95,7 +95,7 @@ theorem namesA_namesC (h : NamesA) : NamesC := h.mono fun _ h => Wide.OrdC.toA h
 theorem names_iff : Names K ↔ ∃ p : ℕ → Pat → Option CutAddr, Computable₂ p ∧ NamesBy K (run p) :=
   ⟨fun ⟨_,h,n⟩ => let ⟨p,c,e⟩ := run_onto h; ⟨p,c,e.symm ▸ n⟩,fun ⟨_,h,n⟩ => ⟨_,run_partrec h,n⟩⟩
 
-/-- **Known**: the program `nameCl tabS` of the library names the ranks on the class `NamedC tabS`. (That it is `Computable` in the sense of mathlib is not proved in the library; so this is not `Names`.) -/
+/-- **Known**: the program `nameCl tabS` of the library names the ranks on the class `NamedC tabS`. (`Names (NamedC tabS)` is `Comp.names_named` in `RoadCrossRootMainComp`.) -/
 theorem named_known : NamesBy (NamedC tabS) (run (nameCl tabS)) := fun P x k _ r _ => by
   obtain ⟨N,a⟩ := nameCl_halts tabS_ok k
   obtain ⟨i,m,j,e⟩ := run_spec ⟨N,a N le_rfl⟩
@@ -208,7 +208,7 @@ theorem blocks_chain : EpsBlocks fun e => ∃ n, Calc.zr εF (n+1) = e := fun _ 
 
 /-! ## 7. Running time -/
 
-/-- **OPEN**: a computable function of the number of rows bounds the depth that the search for `OrdZ` needs on valid tapes with a rank. (Not a question about size only: if all valid tapes have ranks and `askF` is computable, a search finds such a bound. A bound in closed form is not known either.) -/
+/-- **OPEN**: a computable function of the number of rows bounds the depth that the search for `OrdZ` needs on valid tapes with a rank. (Not a question about size only: if all valid tapes have ranks, a search finds such a bound, `Comp.depth_ranked` in `RoadCrossRootMainComp`. A bound in closed form is not known either.) -/
 def DepthByRows : Prop := ∃ b : ℕ → ℕ, Computable b ∧ ∀ P, Valid P → Ranked P → ∀ k, b P.length ≤ k → (askF k P).isSome = true
 /-- **OPEN**: a computable function of the tape does. -/
 def DepthByTape : Prop := ∃ b : Pat → ℕ, Computable b ∧ ∀ P, Valid P → Ranked P → ∀ k, b P ≤ k → (askF k P).isSome = true

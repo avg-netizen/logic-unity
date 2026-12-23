@@ -266,7 +266,7 @@ Three programs look for names over such bases. Every answer is a name of the ran
 
 "Open" and "not known" refer to this project, not to the literature. Where a point has an exact form, it is written as a statement in Lean, without a proof, in `RoadCrossRootMainOpen` and `RoadCrossRootWqoOpen`; these names are given after the word "statement". A program is there a partial recursive function (`Partrec` of mathlib).
 
-- **The main question.** Is there a program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a name of the rank? Statement: `MainQuestion`. Without "partial recursive" the answer would be yes for a trivial reason [`names_trivial`].
+- **The main question.** Is there a program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a name of the rank? Statement: `MainQuestion`. Without "partial recursive" the answer would be yes for a trivial reason [`names_trivial`]. For the named tapes, among them all tapes of `OrdK`, there is such a program [`names_named`, `names_ordK`].
 - **Tapes without a rank.** Are there valid tapes without a rank? If there is a normal measure, as on a measurable cardinal, there are none [`allRanked_measure`]; without such a hypothesis this is open. Statements: `AllRanked`, `RankTest`.
 - **One root.** For which roots is the comparison of section 5 right? No exact condition is known. Without a hypothesis it is open whether the two tapes with five rows have a rank.
 - **Tapes outside the classes.** The rank of the tape with four rows in section 4 is not known, nor whether it has one. Of the valid tapes with four rows, 4 are known to be outside `OrdA`, and for 14 no proof puts them inside [`fourExact_iff`]. Statements: `FourRanked`, `FourExact`, `SearchEnds`.
@@ -274,7 +274,7 @@ Three programs look for names over such bases. Every answer is a name of the ran
 - **The class `RestK`** of certain tapes that end with a row as in rule 4. No program is known that decides it. One tape with 18 rows is in it [`innT_rest`]. Statement: `RestDecided`, for valid tapes with a rank.
 - **Epsilon numbers.** Those from ε_(ε₀) on and below C are not ranks of the recursive class, nor of `OrdW` [`class_ranks`, `gap_core`]. They are ranks of valid tapes [`named_iff`]. Is every epsilon number between C and H the rank of a block in the sense of appendix E? Statement: `BlocksAbove`.
 - **Fundamental sequences.** For the first three fixed points of a ↦ ε_a there is a formula for x[n] [`fs_fixed_three`], appendix F. For the others, such as C, none is known. Statements: `FixedBelow`; for indices between fixed points `BasesBelow` and `SuccAll`.
-- **Running time.** For the recursive class there are bounds on calls, for the larger classes none. Statements, on the depth of the search for `OrdZ`: `DepthByRows`, `DepthByTape`.
+- **Running time.** For the recursive class there are bounds on calls, for the larger classes none. Statements, on the depth of the search for `OrdZ`: `DepthByRows`, `DepthByTape`. If every valid tape has a rank, both have the answer yes, by a search and without a closed form [`depth_ranked`].
 - **Least length.** The least number of rows among *all* valid tapes of a given rank is not known, not even for ε₀. It is known within the recursive class (section 2) and among the tapes reached from the chain (section 5). Appendix B.8 has a lower bound for some others. Statements: `LeastAll`, `LeastJoint`, `LeastEps0`, `JointEps0`, and `ThirdAll`, `ThirdJoint` for the lower bound.
 
 # Appendices
