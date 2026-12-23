@@ -1,0 +1,9 @@
+info: LogicUnity/CrossRepo/RoadCrossRootFastExpo.lean:296:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expoT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootFastExpo.lean:297:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expoT_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootFastLeafs.lean:203:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootFastLeafs.lean:204:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blockE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootFastLeafs.lean:205:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expoP_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootFastAll.lean:366:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readD'_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootFastAll.lean:367:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.totalE_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6299 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 394472 kB
