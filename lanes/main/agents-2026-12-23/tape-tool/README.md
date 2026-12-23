@@ -93,7 +93,7 @@ in the normal form in which the tool prints them; otherwise the answer is `canno
 - **Tapes outside the classes.** There is no rank and no comparison for them, also where a theorem gives the rank (`innT` in `RoadCrossRootLeafOut`).
 - **Shorter tapes outside the class.** `shortest tape` compares tapes of the recursive class only. For some ranks a shorter tape exists (`half_nat`, `seed_shorter`), and it is outside
   the class (`half_not_class`, `short_not_class`, from `canonS_shortest`).
-- **Long tapes.** A class question takes 1 ms to 1.2 s on the tapes of the table with up to 82 rows; the longest tapes, `nest` (129 rows) and `big` (173 rows), take 1.3 to 2.5 s and 8 s for their "yes". The first 33 and
+- **Long tapes.** A class question takes up to 2.4 s on the tapes of the table with up to 94 rows (the slowest is `rowLet`, 85 rows); the longest tapes, `nest` (129 rows) and `big` (173 rows), take 1.3 to 2.5 s and 8 s for their "yes". The first 33 and
   48 rows of `mix` are outside all classes; the four "no" take 0.04 to 0.6 s each (`../tool-3/scratch/long.log`; at c93b0c8 the 33 rows were not decided in 60 s). These are single tapes [computation].
   There is no bound on the time or the depth of the searches for `OrdZ`, `OrdK`, `OrdP`; the bounds on the reader (`tbsOf_calls`, `litAll_calls`) are on calls, not on time.
 - **Large powers.** `--write 5000^5000` passes 6 GB and gets no answer.
