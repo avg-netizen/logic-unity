@@ -1,4 +1,4 @@
-import MainMeasPatLow
+import MainMeasPatProg
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
@@ -31,3 +31,11 @@ open LogicUnity.CrossRepo.MainMeasPat
 #print axioms minimal_finite
 #print axioms seeds_needed
 #print axioms sums_needed
+#print axioms pat_code
+#print axioms occurs_iff
+#print axioms occurs_iff_infinite
+#print axioms occursFin_iff
+#print axioms minCopies_iff
+#print axioms occurs_primrec
+#print axioms occursFin_primrec
+#print axioms minCopies_primrec
