@@ -1,0 +1,7 @@
+ℹ [6194/6197] Built LogicUnity.CrossRepo.RoadCrossRootBasesNext (5.3s)
+ℹ [6195/6197] Built LogicUnity.CrossRepo.RoadCrossRootBasesStep (5.8s)
+ℹ [6196/6197] Built LogicUnity.CrossRepo.RoadCrossRootBasesExt (4.3s)
+ℹ [6197/6197] Built LogicUnity.CrossRepo.RoadCrossRootBasesZeta (19s)
+Build completed successfully (6197 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 2180120 kB
+axiom lists in the four modules: 37 (one of them empty); sorryAx: 0
