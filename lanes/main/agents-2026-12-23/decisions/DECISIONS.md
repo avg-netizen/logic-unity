@@ -1,6 +1,6 @@
 # Six decisions for you
 
-23 December 2026, 14:05 CST. Nothing here is decided. [note] = taken from a note or the roadmap, not checked for this page. "Blocked": a safeguard stopped our Opus 5.6 agents there; other models may take the target.
+23 December 2026, 14:02 CST. Nothing here is decided. [note] = taken from a note or the roadmap, not checked for this page. "Blocked": a safeguard stopped our Opus 5.6 agents there; other models may take the target.
 
 **Short answer: 1 yes, 2 yes, 3 yes, 4 yes, 5 drop the question, 6 one measure yes, two measures not yet.** Yes to 1–4 starts nothing; only 1 may stop something.
 
