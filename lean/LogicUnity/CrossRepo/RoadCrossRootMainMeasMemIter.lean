@@ -8,7 +8,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepSucc
 `siter_rich`: the iterates M_I with the points κ_i satisfy `Rich`; the ordinals used are the elements of the image of κ. `free_iff`:
 **a finite diagram of membership, "is a point" and "is in V" occurs in M_I iff it satisfies the conditions `Dia`**. In these the index order
 I enters only through "there are not more points than indices" (`free_transfer`). `free_plain`: without points and V every diagram without
-cycles occurs.
+cycles occurs. `qf_iff`: the same for signed and incomplete patterns.
 
 `no_least`: for patterns with x ≠ y there are no least copies, whatever linear order of the sets is used.
 -/
@@ -298,8 +298,8 @@ theorem siter_rich : Rich (siterS hE H I) I (fun x => SIter.mem hE H I x (SIter.
 theorem free_iff {n : ℕ} (E : Fin n → Fin n → Prop) (Pn Bn : Fin n → Prop) :
     (∃ x, Shows E Pn Bn (siterS hE H I) (SIter.pt hE H) x) ↔ Dia E Pn Bn I := (siter_rich hE H).dia_iff
 
-/-- Only the number of indices matters: a diagram that occurs along I occurs along every J (for any other measure) with an injective
-map from I to J. -/
+/-- Only the number of indices matters: a diagram that occurs along I occurs along every J with an injective map from I
+to J. -/
 theorem free_transfer {n : ℕ} {E : Fin n → Fin n → Prop} {Pn Bn : Fin n → Prop} (h : ∃ x, Shows E Pn Bn (siterS hE H I) (SIter.pt hE H) x)
     {J : Type u} [LinearOrder J] (g : I ↪ J) : ∃ x, Shows E Pn Bn (siterS hE H J) (SIter.pt hE H) x := by
   obtain ⟨h1, h2, h3, h4, σ, hσ⟩ := (free_iff hE H E Pn Bn).mp h
@@ -315,6 +315,36 @@ theorem free_plain {n : ℕ} (E : Fin n → Fin n → Prop) :
     | dn _ _ ih => exact ih
     | big _ h => exact h
   exact ⟨fun h => h.rank, fun h => ⟨h, fun i j k => (no i k).elim, fun i j k h => (no k h).elim, fun j b => b.elim, fun k => k.2.elim, fun k => k.2.elim⟩⟩
+
+/-- **All conditions without quantifiers**, signed or not, complete or not: a condition W on equality, membership, "is a point" and "is in
+V" between n sets of M_I can be satisfied iff it holds in a diagram with at most n nodes that satisfies `Dia`. There are finitely many
+of these. -/
+theorem qf_iff {n : ℕ} (W : (Fin n → Fin n → Prop) → (Fin n → Fin n → Prop) → (Fin n → Prop) → (Fin n → Prop) → Prop) :
+    (∃ x : Fin n → SIter hE H I, W (fun i j => x i = x j) (fun i j => SIter.mem hE H I (x i) (x j)) (fun i => ∃ k, x i = SIter.pt hE H k)
+      fun i => SIter.big hE H I (x i)) ↔
+    ∃ k ≤ n, ∃ (q : Fin n → Fin k) (E : Fin k → Fin k → Prop) (Pn Bn : Fin k → Prop), Dia E Pn Bn I ∧
+      W (fun i j => q i = q j) (fun i j => E (q i) (q j)) (fun i => Pn (q i)) fun i => Bn (q i) := by
+  classical
+  constructor
+  · rintro ⟨x, hx⟩
+    let e : Set.range x ≃ Fin (Fintype.card (Set.range x)) := Fintype.equivFin _
+    let y : Fin (Fintype.card (Set.range x)) → SIter hE H I := fun a => (e.symm a).1
+    let q : Fin n → Fin (Fintype.card (Set.range x)) := fun i => e ⟨x i, i, rfl⟩
+    have yq (i) : y (q i) = x i := by simp [y, q]
+    have yi : Function.Injective y := fun a b k => e.symm.injective (Subtype.ext k)
+    refine ⟨_, (Fintype.card_range_le x).trans (Fintype.card_fin n).le, q, fun a b => SIter.mem hE H I (y a) (y b), fun a => ∃ k, y a = SIter.pt hE H k,
+      fun a => SIter.big hE H I (y a), (free_iff hE H _ _ _).mp ⟨y, yi, fun _ _ => Iff.rfl, fun _ => Iff.rfl, fun _ => Iff.rfl⟩, ?_⟩
+    simp only [yq]
+    have : (fun i j => q i = q j) = fun i j => x i = x j := funext fun i => funext fun j => propext (by rw [← yi.eq_iff, yq, yq])
+    rw [this]; exact hx
+  · rintro ⟨k, -, q, E, Pn, Bn, h, hW⟩
+    obtain ⟨y, s⟩ := (free_iff hE H E Pn Bn).mpr h
+    refine ⟨y ∘ q, ?_⟩
+    have h1 : (fun i j => (y ∘ q) i = (y ∘ q) j) = fun i j => q i = q j := funext fun i => funext fun j => propext s.inj.eq_iff
+    have h2 : (fun i j => SIter.mem hE H I ((y ∘ q) i) ((y ∘ q) j)) = fun i j => E (q i) (q j) := funext fun i => funext fun j => propext (s.mem _ _)
+    have h3 : (fun i => ∃ k, (y ∘ q) i = SIter.pt hE H k) = fun i => Pn (q i) := funext fun i => propext (s.pts _)
+    have h4 : (fun i => SIter.big hE H I ((y ∘ q) i)) = fun i => Bn (q i) := funext fun i => propext (s.bigs _)
+    exact (iff_of_eq (congr (congr (congr (congrArg W h1) h2) h3) h4)).mpr hW
 
 end Iterates
 
