@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainCoitPart.Audit27.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit27.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit27.iterate_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit27.iterate_delta' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+3293:warning: LogicUnity/CrossRepo/MixedIterUlt.lean:48:24: Variable name `s` is not explicitly referenced.
+3298:warning: LogicUnity/CrossRepo/MixedIterUlt.lean:49:38: Variable name `s` is not explicitly referenced.
+3303:warning: LogicUnity/CrossRepo/MixedIterUlt.lean:90:63: Variable name `s` is not explicitly referenced.
+3362:warning: LogicUnity/CrossRepo/SubtleErdos.lean:182:0: automatically included section variable(s) unused in theorem `LogicUnity.CrossRepo.SubtleOmega.blk_spread`:
+3404:⚠ [3714/3731] Replayed LogicUnity.CrossRepo.RoadCrossRootMainStageThreeCalc
+3405:warning: LogicUnity/CrossRepo/RoadCrossRootMainStageThreeCalc.lean:204:101: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+3408:⚠ [3715/3731] Replayed LogicUnity.CrossRepo.RoadCrossRootMainCoitLitUni
+3409:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitUni.lean:67:45: Variable name `ξ` is not explicitly referenced.
+3414:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitUni.lean:287:11: Variable name `x` is not explicitly referenced.
+3419:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitUni.lean:287:16: Variable name `y` is not explicitly referenced.
+3424:⚠ [3720/3731] Replayed LogicUnity.CrossRepo.RoadCrossRootMainCoitLitGood
+3425:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitGood.lean:139:102: Variable name `ξ` is not explicitly referenced.
+3430:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitGood.lean:139:104: Variable name `v` is not explicitly referenced.
+3435:⚠ [3729/3731] Replayed LogicUnity.CrossRepo.RoadCrossRootMainCoitLitSet
+3436:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitSet.lean:413:16: Variable name `F` is not explicitly referenced.
+3441:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitSet.lean:413:40: Variable name `s` is not explicitly referenced.
+3446:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitSet.lean:413:73: Variable name `s` is not explicitly referenced.
+3451:warning: LogicUnity/CrossRepo/RoadCrossRootMainCoitLitSet.lean:414:44: Variable name `s` is not explicitly referenced.
+3456:✔ [3730/3731] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitLitWf (2.1s)
+3457:✔ [3731/3731] Built LogicUnity.CrossRepo.RoadCrossRootMainStageThreeEx (2.3s)
+3458:Build completed successfully (3731 jobs).
+3459:EXIT 0 ; PEAK anonymous memory of a descendant: 274560 kB
