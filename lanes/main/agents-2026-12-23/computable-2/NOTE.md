@@ -44,4 +44,4 @@ The results are `leafA_plain`, `leafWB_plain`, `cmpC_plain`, `cmpJ_plain`.
 
 - `README.md` / `EXPOSITION.md`, where the computable programs are listed: "One partial recursive function tests membership in `OrdA`; it halts on every valid tape with a rank, and its answer is never wrong (`Comp.ordA_test`). Another compares two ranks: it halts on all pairs of tapes of `OrdW` and on all pairs of tapes with names, so on all pairs of `OrdK`, and every answer is right (`Comp.compare_ranks`, `Comp.compare_pairs`)."
 - `RoadCrossRootMainMore` or `RoadCrossRootMainOrder`: `Comp.ordA_test`, `Comp.compare_ranks`.
-- `ROADMAP.md`, CROSS-ROOT row: the sentence that the test for `OrdA` is not done can go. `computable/NOTE.md`, "Not done": the first two items are done here.
+- `ROADMAP.md`, CROSS-ROOT row, where it lists the partial recursive tests for `OrdK` and `OrdC` (`ordK_test`, `ordC_test`): add `OrdA` (`ordA_test`), and "ranks are compared by one partial recursive function whose exact domain is described (`compare_ranks`)". `computable/NOTE.md`, "Not done": the first two items are done here.
