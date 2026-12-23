@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.MainCoitPart.lev_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.numb_level_own' depends on axioms: [propext, Classical.choice, Quot.sound]

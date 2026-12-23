@@ -1,0 +1,1 @@
+'LogicUnity.CrossRepo.MainCoitPart.linear_no_choice' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -38,6 +38,7 @@ A is a well-order of type δ, c ∈ A has the place κ, and Ω = {x ∈ A : x < 
 
 - *Same:* for ample δ, X ⊆ κ has a number below δ iff X ∈ L_δ[U] [Lean, `numb_level`]. So the measure decides exactly the subsets of κ in L_δ[U].
 - *By hand [hand]:* (a) functions correspond to their coded graphs, so `normal` is normality for functions in L_δ[U]; (b) L_δ[U] = J_δ[U] for closed δ; (c) `lift` gives the same levels as U itself. With these, `IsMeasure` for ample δ says "L_δ[U] ⊨ U is a normal measure on κ".
+  - *Remark (audit 23):* (c) is now checked [Lean, `lev_lift`, `numb_level_own` in `../audit-23/scratch/LevLift.lean`]. κ > ω follows from `IsMeasure` (`omega_lt` in `InnCheck.lean` there).
 - *Weaker or absent here:* there is no condition on soundness or the projectum. That iterates are well-ordered is a separate hypothesis.
 - *Different:* the newer form (Mitchell, Definition 3.24) has a sequence of partial measures. It is not treated.
 - For δ that is a closed limit but not ample, only the statement with numbers is proved.

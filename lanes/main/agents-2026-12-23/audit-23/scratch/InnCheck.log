@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.MainCoitPart.limits_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.omega_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
