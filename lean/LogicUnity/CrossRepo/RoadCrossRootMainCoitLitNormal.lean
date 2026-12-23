@@ -8,7 +8,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitInnLong
 κ. Nothing else is used in the definition.
 
 `normalAt_iff`: for ample δ this is the assumption `IsMeasure` of `CoitInnMeas`. `numF_lev`, `numR_lev`: a function or a relation on κ
-has a number below δ iff its graph is an element of L_δ[V]. `NormalAt.complete`: V is κ-complete for sequences in L_δ[V].
+has a number below δ iff its graph is an element of L_δ[V]. The module `CoitLitClub` proves that V is κ-complete for sequences in
+L_δ[V] (`NormalAt.complete`), and gives examples.
 -/
 
 namespace LogicUnity.CrossRepo.MainCoitPart
@@ -28,7 +29,9 @@ noncomputable def regr (κ : Ordinal.{u}) (f : ZFSet.{u}) : ZFSet.{u} :=
 noncomputable def fiber (κ : Ordinal.{u}) (f : ZFSet.{u}) (a : Ordinal.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun x => ZFSet.pair x a.toZFSet ∈ f) κ.toZFSet
 
-/-- **V is a normal measure on κ for the sets and functions in L_δ[V].** -/
+/-- **V is a normal measure on κ for the sets and functions in L_δ[V].** For δ ≤ κ this is a weak condition, because L_δ[V] then has no
+function on κ: the sets that contain a final segment of κ satisfy it for each limit κ (`normalAt_tails` in `CoitLitClub`). The words are
+meant for κ < δ. -/
 structure NormalAt (V : Set ZFSet.{u}) (κ δ : Ordinal.{u}) : Prop where
   sub : ∀ x ∈ V, x ⊆ κ.toZFSet
   empty : ∅ ∉ V
