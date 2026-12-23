@@ -1,0 +1,18 @@
+278 declarations in the new modules, with other axioms: []
+'LogicUnity.CrossRepo.MainTrack.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.core_no_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.moved_related' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.cores_one_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.patterns_ord_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@core_no_laws : ∀ {H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled} {F : Family} {val : F.Name → Ordinal.{0}},
+  OverCore F val → Keeps F val → ¬Laws H F
+@split_iff : ∀ {H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled} (F : Family),
+  Frame H F ∧ F.Split ↔ ∃ B U K, Laws H K ∧ ∃ f, IsMap F (sand B K U) f
+moved_related : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  ∃ β a,
+    ∃ (h : β < Alexander313.Carlson.coreBound),
+      a < β ∧
+        Free β ∧
+          Frame H (moved H h) ∧
+            (moved H h).Split ∧
+              ∀ (n : ℕ), Alexander313.Carlson.R1 a (Alexander313.Carlson.PointedPattern.iota ((moved H h).mark n))
