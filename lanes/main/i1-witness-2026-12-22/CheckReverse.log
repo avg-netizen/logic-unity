@@ -1,0 +1,12 @@
+LogicUnity.CrossRepo.RealizeCompletionForceLock checked 15 declarations including 12 theorems
+LogicUnity.CrossRepo.RealizeCompletionForceReverse checked 8 declarations including 6 theorems
+LogicUnity.CrossRepo.RealizeCompletionReverseWords checked 16 declarations including 12 theorems
+LogicUnity.CrossRepo.RealizeCompletionReversePins checked 22 declarations including 16 theorems
+LogicUnity.CrossRepo.RealizeCompletionReverseStem checked 61 declarations including 46 theorems
+LogicUnity.CrossRepo.RealizeCompletionReverseTape checked 10 declarations including 8 theorems
+LogicUnity.CrossRepo.RealizeCompletionReverseStretch checked 5 declarations including 3 theorems
+LogicUnity.CrossRepo.RealizeCompletionReverseFixed checked 12 declarations including 10 theorems
+LogicUnity.CrossRepo.RealizeCompletionReverseProof checked 9 declarations including 7 theorems
+LogicUnity.CrossRepo.RealizeCompletionReverseSweep checked 5 declarations including 3 theorems
+Passed 10 modules and 163 declarations including 123 theorems
+private memory peak in KiB 271784

@@ -48,8 +48,7 @@ set_option maxRecDepth 4096
 
 theorem top_row (v : 38 < tape.length) : tape[38] = activeRow := by
   unfold tape
-  rw [List.getElem_append_right prior_size.le,prior_size]
-  rfl
+  simp only [List.getElem_append_right prior_size.le,prior_size,Nat.sub_self,List.getElem_cons_zero]
 
 theorem requested : requests tape 38 = [36] := by
   rw [requests,List.getD_eq_getElem _ _ (by rw [tape_size];decide),top_row]
@@ -73,13 +72,13 @@ theorem step : Step tape 38 := by
   rfl
 
 theorem input_le (y : ℕ) : input 48 y ⊑ input 56 y := by
-  change values 30 ++ [2^48,2^49,2^58,2^59,2^60,2^61,y] ⊑
-    values 30 ++ [2^56,2^57,2^58,2^59,2^60,2^61,y]
+  rewrite [input_split,input_split]
   exact Force.append_below (reflexive _) (.cons (by decide) (.cons (by decide) (reflexive _)))
 
 theorem input_ne (y : ℕ) : input 48 y ≠ input 56 y := by
   intro e
-  exact (by decide : (2:ℕ)^48 ≠ 2^56) (congrArg (fun xs => read xs 34) e)
+  have r : read (input 48 y) 34 = read (input 56 y) 34 := congrArg (fun xs => read xs 34) e
+  exact (by decide : (2:ℕ)^48 ≠ 2^56) (((data 48 y).at34.symm.trans r).trans (data 56 y).at34)
 
 theorem active_values (s : Step tape 38) (xs : List ℕ) :
     (tape[38]'s.fit).1.map (read xs) =
@@ -90,9 +89,8 @@ theorem active_values (s : Step tape 38) (xs : List ℕ) :
 theorem feasible {f : (initial H).A} (r : Acts H 56 y f) (w : (initial H).act f (2^58) = 2^62) :
     step.Feasible H (input 56 y) [2^62] := by
   refine ⟨f,?_,?_⟩
-  · rw [top_row];exact r
-  rw [asks]
-  exact congrArg (fun x => [x]) w
+  · rewrite [top_row,at_active];exact r
+  simp only [asks,List.map_cons,List.map_nil,(data 56 y).at36,w]
 
 end ReverseExample
 end LogicUnity.CrossRepo.RealizeCompletion

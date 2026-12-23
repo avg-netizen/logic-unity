@@ -1,0 +1,8 @@
+LogicUnity.CrossRepo.RealizeCompletionCollected checked 11 declarations including 7 theorems
+LogicUnity.CrossRepo.RealizeCompletionSettledLabels checked 15 declarations including 10 theorems
+LogicUnity.CrossRepo.RealizeCompletionRecoverFront checked 20 declarations including 16 theorems
+LogicUnity.CrossRepo.RealizeCompletionLabelSize checked 12 declarations including 9 theorems
+LogicUnity.CrossRepo.RealizeCompletionLabelWords checked 18 declarations including 16 theorems
+LogicUnity.CrossRepo.RealizeCompletionLabelAgree checked 6 declarations including 4 theorems
+Passed 6 modules and 82 declarations including 62 theorems
+private memory peak in KiB 272344

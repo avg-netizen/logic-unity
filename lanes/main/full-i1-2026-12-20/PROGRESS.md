@@ -305,3 +305,23 @@ The [CROSS-ROOT handoff](CROSS-ROOT.md) gives entry points and the residual. The
 * [A-R2436](../../../tracks/A-reflection-algebra/notes/A-R2436.md) bounds growth from a positive origin in ordinary and logarithmic coordinates. [A-R2437](../../../tracks/A-reflection-algebra/notes/A-R2437.md) counts all source addresses for completion, including skipped ones, and derives forward and reverse tests from equality. [Audit](../i1-witness-2026-12-22/CheckGrowth.lean).
 
 * [A-R2438](../../../tracks/A-reflection-algebra/notes/A-R2438.md) decides exactly which images are possible for a single input above a positive critical index. [A-R2439](../../../tracks/A-reflection-algebra/notes/A-R2439.md) pulls a missing crossing through the producing row and forces predecessor value at least eight. [Audit](../i1-witness-2026-12-22/CheckCuts.lean).
+
+* [A-R2440](../../../tracks/A-reflection-algebra/notes/A-R2440.md) proves both laws for terminal steps reaching the sharp full interval bound. [A-R2441](../../../tracks/A-reflection-algebra/notes/A-R2441.md) realizes this with arbitrary nonempty subsets of a growing gap. The original choice at roof 65,536 returns 16,384 in the first sparse example. [Audit](../i1-witness-2026-12-22/CheckDyadic.lean).
+
+* **WITNESSES R is false under Leveled.** [A-R2442](../../../tracks/A-reflection-algebra/notes/A-R2442.md) and [A-R2443](../../../tracks/A-reflection-algebra/notes/A-R2443.md) construct two comparable inputs. [A-R2444](../../../tracks/A-reflection-algebra/notes/A-R2444.md) proves that the strictly dominated input is indispensable after one request and on every legal schedule reaching settlement. F remains open. [Audit](../i1-witness-2026-12-22/CheckReverse.lean).
+
+* [A-R2445](../../../tracks/A-reflection-algebra/notes/A-R2445.md) and [A-R2446](../../../tracks/A-reflection-algebra/notes/A-R2446.md) give an optimal label repair after R fails. The minimal charts of the settled tape form a fixed list of labels. Their readings recover the front at every partial history. The same labels preserve suitable word codes and are fewest possible for one chart per label and history. [Audit](../i1-witness-2026-12-22/CheckLabels.lean).
+
+* [A-R2447](../../../tracks/A-reflection-algebra/notes/A-R2447.md)–[A-R2449](../../../tracks/A-reflection-algebra/notes/A-R2449.md) sharpen the fourth-power bound and give least charts before and after completion at higher prescribed endpoints. One finite observation of the actual winning word decides F for every layout at fixed pins. [Audit](../i1-witness-2026-12-22/CheckRaised.lean).
+
+* [A-R2450](../../../tracks/A-reflection-algebra/notes/A-R2450.md) and [A-R2451](../../../tracks/A-reflection-algebra/notes/A-R2451.md) prove F on all raised layouts for n < 4d and reduce the entire family to a minimum in one table column. [Audit](../i1-witness-2026-12-22/CheckRaisedArithmetic.lean).
+
+* [A-R2452](../../../tracks/A-reflection-algebra/notes/A-R2452.md) and [A-R2453](../../../tracks/A-reflection-algebra/notes/A-R2453.md) prove exact interval translation. The last level with a lower-half solution determines the original solver and the forward verdict. [Audit](../i1-witness-2026-12-22/CheckLatest.lean).
+
+* [A-R2454](../../../tracks/A-reflection-algebra/notes/A-R2454.md) and [A-R2455](../../../tracks/A-reflection-algebra/notes/A-R2455.md) give recurrence of each attainable pattern and a single least input with as many strictly ordered oversized replies as desired. [Audit](../i1-witness-2026-12-22/CheckRecurring.lean).
+
+* [A-R2456](../../../tracks/A-reflection-algebra/notes/A-R2456.md) realizes every finite pattern of minimal and dominated completions as a subsequence in solver order after the first match. The first match remains open. [Audit](../i1-witness-2026-12-22/CheckRaisedOrder.lean).
+
+* [A-R2457](../../../tracks/A-reflection-algebra/notes/A-R2457.md) is an exact remaining condition for F on the raised family. It compares only lower-half rows at integer heights in $(P/2,P]$, beginning at $n=4d$. General F remains open. [Audit](../i1-witness-2026-12-22/CheckWindow.lean).
+
+* The [joint WITNESSES audit](../i1-witness-2026-12-22/CheckWitnessRound.lean) for A-R2442–2457 passed over 49 modules and 766 declarations including 587 theorems. [Log](../i1-witness-2026-12-22/CheckWitnessRound.log). The [handoff](WITNESSES.md) distinguishes the negative reverse result, exact label repair and remaining forward problem.

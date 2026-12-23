@@ -1,0 +1,8 @@
+LogicUnity.CrossRepo.RealizeCompletionRaisedBarrier checked 11 declarations including 9 theorems
+LogicUnity.CrossRepo.RealizeCompletionRaisedCrossing checked 13 declarations including 10 theorems
+LogicUnity.CrossRepo.RealizeCompletionRaisedNecessary checked 12 declarations including 9 theorems
+LogicUnity.CrossRepo.RealizeCompletionRaisedResidue checked 15 declarations including 12 theorems
+LogicUnity.CrossRepo.RealizeCompletionRaisedCell checked 21 declarations including 17 theorems
+LogicUnity.CrossRepo.RealizeCompletionRaisedArithmetic checked 11 declarations including 7 theorems
+Passed 6 modules and 83 declarations including 64 theorems
+private memory peak in KiB 267852
