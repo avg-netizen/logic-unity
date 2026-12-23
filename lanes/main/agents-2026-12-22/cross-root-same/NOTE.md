@@ -90,3 +90,18 @@ Rows to the outermost start at the end are ordinary closings. Both results are l
 intermediate starts, so its reader does not cover them.
 
 Lake builds exit 0 (6269 and 6270 jobs). Axiom audit 16/16 for these two modules.
+
+## The exponent as a computable notation [Lean] (`RoadCrossRootSameExp`)
+
+- `exN n l y`: from the number of enclosing starts (`n+1`), the list `l` of row targets and the exponent `y` so far, a notation
+  below `ε₀`. `exN_plan`: its value is the exponent of the law. `Moves.every_exp`: the law with it; words between the
+  rows do not enter.
+- `Moves.all_rows`: for **every** list of rows whose first one goes to the cut the action is `h` to the power `exN … + u`, where
+  `u` is the number of rows to the outermost start at the very end.
+- `every_cmp`: comparing two notations bounds one action by the other. It gives `≤`; strictness of the actions is not claimed.
+- `exN_chain`, `exN_facts` [computation in the kernel]: with three enclosing starts, a row to the second start < to the first < twice
+  the first < one more row to the cut; a row to the first start directly before a row to the cut does not count.
+
+`exN` alone must not be used for a list that ends with a row to the outermost start; `all_rows` splits those off.
+
+Lake build exit 0 (6271 jobs). Axiom audit 11/11.
