@@ -1,0 +1,24 @@
+import PureEx
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.san_ok
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.low_top
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.inc_mono
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.inc_up
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.amount_plain
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.soft_amount
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.soft_swap
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pure_tree
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pure_step
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pure_word
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.describe_head
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.src_head
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.word_ref
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hole_word
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hole_shut
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.part_false
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hole_op
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hole_last_word
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.not_redundant
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.redundant_fit
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.holeT_not_fit
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.redundant_ptr
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.amount_not_fine
