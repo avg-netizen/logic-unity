@@ -1,0 +1,83 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepIter
+
+/-!
+# The iterate along any order is a level: names and formulas
+
+The modules `CoitLitLos`, `CoitLitLong`, `CoitLitBin`, `CoitLitKap` compare the iterate along a large regular θ with the hierarchy over the club
+filter on θ. Here I is any linear order along which the iterate of δ is well-ordered, and the club filter is replaced by the family of sets that the
+iterate itself takes for large:
+
+`stN hδ m I`: the sets Y of ordinals such that some element q of the iterate is large and its set has the same part below κ' as Y, where κ' is the place of the
+constant κ. `large_iff'`: q is large iff its set is in `stN`. With `level` it follows that the iterate is the hierarchy T over `stN` (`iter_mem`,
+`iter_big`). All later proofs in this module are those of the four modules, with `stN` in place of the club filter; no condition on θ is needed.
+-/
+
+namespace LogicUnity.CrossRepo.MainCoitPart
+open Set Ordinal FirstOrder Cardinal
+open Rel
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+universe u v w
+
+namespace Stg
+
+section Move
+variable {A : Type u} [LinearOrder A] [WellFoundedLT A] {c : A} {U : Set (Set Ordinal.{u})}
+variable (hδ : LimC (typeLT A)) (m : IsMeasure c U)
+
+/-- **The family of the large sets of the iterate along I**, for the parts below κ'. -/
+def stN (I : Type u) [LinearOrder I] [WellFoundedLT ((innerShort hδ m).Iter I)] : Set (Set Ordinal.{u}) :=
+  {Y | ∃ q : (innerShort hδ m).Iter I, (innerShort hδ m).P' q ∧
+    ∀ p : (innerShort hδ m).Iter I, p < jc hδ m I c → ((innerShort hδ m).C' p q ↔ place p ∈ Y)}
+
+variable {I : Type u} [LinearOrder I] [WellFoundedLT ((innerShort hδ m).Iter I)] {n : ℕ}
+
+/-- Largeness depends on the part below κ only. -/
+theorem big_part (q q' : (innerShort hδ m).Iter I) (e : ∀ p, p < jc hδ m I c → ((innerShort hδ m).C' p q ↔ (innerShort hδ m).C' p q'))
+    (h : (innerShort hδ m).P' q') : (innerShort hδ m).P' q := by
+  let L := innerShort hδ m
+  let φ : Lset.BoundedFormula Empty 3 := allB 0 fun x => .imp (.imp (.imp (memF x 1) (memF x 2)) (.imp (.imp (memF x 2) (memF x 1)) .falsum)) .falsum
+  have hφ : Bdd φ := .all 0 (.imp (.imp (.imp (.mem _ _) (.mem _ _)) (.imp (.imp (.mem _ _) (.mem _ _)) .bot)) .bot)
+  have hs {B : Type u} [LinearOrder B] (C : B → B → Prop) (P : B → Prop) (v : Fin 3 → B) :
+      Sat C P φ v ↔ ∀ x, x < v 0 → (C x (v 1) ↔ C x (v 2)) := by
+    simp only [φ, sat_allB, sat_imp, sat_mem, sat_bot, Fin.snoc_last]
+    refine forall_congr' fun x => imp_congr_right fun _ => ?_
+    tauto
+  have k := (L.los hφ ![jc hδ m I c, q, q']).mp ((hs _ _ _).mpr e)
+  refine AE.mono (AE.inter (AE.inter k h) (jc_nm hδ m I c)) fun s hs' => ?_
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hs'
+  have h1 := (hs L.C L.P _).mp h1
+  have h3 : L.nm (jc hδ m I c) s = c := h3
+  have h1 : ∀ x, x < c → (L.C x (L.nm q s) ↔ L.C x (L.nm q' s)) := fun x hx => h1 x (show x < L.nm (jc hδ m I c) s by rw [h3]; exact hx)
+  have h2 : L.P (L.nm q' s) := h2
+  change L.P (L.nm q s)
+  have big (b : A) : L.P b ↔ T (lift c U) (place b) ∩ Iio (place c) ∈ U := m.large hδ b
+  rw [big] at h2 ⊢
+  convert h2 using 1
+  ext o
+  constructor
+  · rintro ⟨a, b⟩; obtain ⟨x, rfl⟩ := below b; exact ⟨(h1 x.1 x.2).mp a, b⟩
+  · rintro ⟨a, b⟩; obtain ⟨x, rfl⟩ := below b; exact ⟨(h1 x.1 x.2).mpr a, b⟩
+
+/-- **Largeness in the iterate is `stN`.** -/
+theorem large_iff' (q : (innerShort hδ m).Iter I) : (innerShort hδ m).P' q ↔ place '' {p | (innerShort hδ m).C' p q} ∈ stN hδ m I := by
+  have im (p q : (innerShort hδ m).Iter I) : place p ∈ place '' {p | (innerShort hδ m).C' p q} ↔ (innerShort hδ m).C' p q :=
+    ⟨fun ⟨x, k, e⟩ => place_inj e ▸ k, fun k => ⟨p, k, rfl⟩⟩
+  constructor
+  · exact fun h => ⟨q, h, fun p _ => (im p q).symm⟩
+  · rintro ⟨q', h, e⟩
+    exact big_part hδ m q q' (fun p hp => (im p q).symm.trans (e p hp).symm) h
+
+theorem iter_level (q : (innerShort hδ m).Iter I) : place '' {p | (innerShort hδ m).C' p q} = T (stN hδ m I) (place q) :=
+  level ((innerShort hδ m).iter_obeys (innerShort_obeys hδ m)) (large_iff' hδ m) q
+
+/-- **The iterate is the hierarchy over `stN`.** -/
+theorem iter_mem (p q : (innerShort hδ m).Iter I) : (innerShort hδ m).C' p q ↔ place p ∈ T (stN hδ m I) (place q) := by
+  rw [← iter_level]
+  exact ⟨fun k => ⟨p, k, rfl⟩, fun ⟨x, k, e⟩ => place_inj e ▸ k⟩
+
+theorem iter_big (q : (innerShort hδ m).Iter I) : (innerShort hδ m).P' q ↔ T (stN hδ m I) (place q) ∈ stN hδ m I := by
+  rw [large_iff' hδ m q, iter_level]
+
