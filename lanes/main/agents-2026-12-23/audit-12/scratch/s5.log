@@ -1,0 +1,401 @@
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,3,4,5/1 3,5,6/1
+ok in in 01111z | valid true;chain z 51;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,4,5/1 0,4,5,6/1
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,3,4,5/2 1,4,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,3,4,5/1 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 28;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 1,5,6/1
+ok in in 01111z | valid true;chain z 133;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 3,4,5/1 0,1,5,6/1
+ok open open 0????r | valid true;chain b 107 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,3,4,5/2 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 448;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 1,2,3,4,5/2 1,2,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 1,3,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 0,5,6/1
+ok in in 01111l | valid true;chain l 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 2,3,4,5/1 0,2,3,5,6/2
+ok open open 0????r | valid true;chain b 114 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,3,4,5/2 0,1,2,3,5,6/2
+ok open open 0????s | valid true;chain b 112 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,4,5/1 1,5,6/1
+ok open open 0????r | valid true;chain b 75 | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,4,5/1 3,4,5,6/1
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,2,4,5/1 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 6077;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 3,4,5/1 0,1,2,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,4,5/1 0,2,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,3,4,5/2 0,1,2,4,5,6/3
+ok in in 01111z | valid true;chain z 18;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,3,4,5/2 0,5,6/1
+ok open open 0????s | valid true;chain b 112 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,4,5/1 0,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,4,5/1 1,4,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,2,3,4,5/2 0,1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,2,3,4,5/2 0,4,5,6/1
+ok in in 01111l | valid true;chain l 6;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 0,1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 15;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,3,4,5/2 1,5,6/1
+ok in in 01111z | valid true;chain z 6571;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,4,5/1 0,3,5,6/1
+ok in in 01111z | valid true;chain z 26;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,4,5/1 1,2,4,5,6/2
+ok open open 0????r | valid true;chain b 141 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,3,4,5/2 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 23;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,3,4,5/1 4,5,6/1
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,3,4,5/1 1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 23;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,2,3,4,5/2 1,2,3,4,5,6/3
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,3,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 723;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,4,5/2 0,1,4,5,6/2
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,4,5/1 1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 26;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,4,5/1 1,3,5,6/1
+ok in in 01111l | valid true;chain l 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,3,4,5/2 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,4,5/1 0,1,2,3,5,6/2
+ok in in 01111l | valid true;chain l 12;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,4,5/1 4,5,6/1
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,2,3,4,5/2 0,4,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,4,5/1 0,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 10;end-out 2;out A 20 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,3,4,5/3 0,1,4,5,6/2
+ok in in 01111z | valid true;chain z 85;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,3,4,5/2 0,2,4,5,6/2
+ok open open 0????r | valid true;chain b 115 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,4,5/1 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 43;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,4,5/1 1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 2,3,4,5/1 1,3,5,6/1
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/2 0,1,2,4,5,6/3
+ok in in 01111l | valid true;chain l 15;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,3,4,5/2 0,1,2,3,5,6/2
+ok open open 0????s | valid true;chain b 114 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,3,4,5/1 0,1,2,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 2,3,4/1 3,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,4,5/2 0,3,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 0,1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,2,3,4,5/2 0,2,3,5,6/2
+ok open open 0????s | valid true;chain b 211 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,4,5/1 2,3,5,6/1
+ok open open 0????r | valid true;chain b 141 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,3,4,5/2 0,1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,4,5/1 0,1,2,3,4,5,6/3
+ok open open 0????r | valid true;chain b 183 | 0,1,2/1 0,1,2,3/1 2,3,4/1 3,4,5/1 0,1,4,5,6/2
+ok in in 01111z | valid true;chain z 12;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,3,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 57;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,2,3,4,5/2 0,1,5,6/1
+ok in in 01111l | valid true;chain l 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/2 0,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,3,4,5/2 0,5,6/1
+ok open open 0????r | valid true;chain b 76 | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,4,5/1 0,1,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 1;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,2,3,4,5/3 0,4,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,4,5/1 2,3,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,2,3,4,5/2 0,3,5,6/1
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 3,4,5/1 1,5,6/1
+ok open open 0????r | valid true;chain b 196 | 0,1,2/1 0,1,2,3/1 1,3,4/1 1,2,4,5/1 3,5,6/1
+ok in in 01111l | valid true;chain l 2;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,3,4,5/3 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,2,3,4,5/2 0,1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,3,4,5/1 0,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 6079;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,3,4,5/1 0,1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 2,4,5,6/1
+ok open open 0????r | valid true;chain b 100 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,3,4,5/2 2,3,5,6/1
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,4,5/2 0,2,5,6/1
+ok in in 01111z | valid true;chain z 6334;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,4,5/1 1,4,5,6/1
+ok out out 00000l | valid true;chain l 144;end-out 2;out A 160 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,3,4,5/2 0,1,5,6/1
+ok open open 0????s | valid true;chain b 117 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,3,4,5/1 1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 85;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,3,4,5/2 0,4,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 0,2,5,6/1
+ok open open 0????r | valid true;chain b 168 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,3,4,5/2 2,5,6/1
+ok open open 0????r | valid true;chain b 128 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,3,4,5/2 0,1,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,3,4,5/1 2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,2,4,5/1 4,5,6/1
+ok out out 00000l | valid true;outFour;chain l 5;end-out 2;out A 10 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,2,3,4,5/3 0,1,3,4,5,6/3
+ok in in 01111l | valid true;chain l 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 2,3,4,5/1 1,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,3,4,5/1 1,2,3,4,5,6/3
+ok out out 00000l | valid true;outFour;chain l 4;end-out 2;out A 5 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,3,4,5/2 0,1,2,3,5,6/3
+ok open open 0????r | valid true;chain b 169 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 2,4,5/1 0,2,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 2,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,4,5/2 0,1,3,4,5,6/3
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 2,3,4,5/1 0,1,2,4,5,6/3
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,2,4,5/1 0,1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 378;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 1,2,4,5/1 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 3,4,5/1 0,4,5,6/1
+ok in in 01111z | valid true;chain z 47;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,4,5/1 1,5,6/1
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,4,5/1 0,1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,4,5/1 0,2,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,4,5/1 0,1,2,4,5,6/3
+ok open open 0????s | valid true;chain b 114 | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 2,4,5/1 0,1,2,3,4,5,6/3
+ok open open 0????r | valid true;chain b 112 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,3,4,5/2 0,3,5,6/1
+ok in in 01111z | valid true;chain z 27;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,3,4,5/2 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 43;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,4,5/1 1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,3,4,5/2 1,2,4,5,6/2
+ok open open 0????r | valid true;chain b 129 | 0,1,2/1 0,1,2,3/1 1,3,4/1 1,2,4,5/1 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,2,4,5/1 3,4,5,6/1
+ok in in 01111z | valid true;chain z 174;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,2,3,4,5/2 0,1,3,5,6/2
+ok open open 0????r | valid true;chain b 108 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 36;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 1,4,5/1 2,4,5,6/1
+ok in in 01111z | valid true;chain z 9;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/2 4,5,6/1
+ok in in 01111z | valid true;chain z 7442;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,4,5/1 4,5,6/1
+ok open open 0????r | valid true;chain b 76 | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,4,5/1 3,5,6/1
+ok in in 01111l | valid true;chain l 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,4,5/1 1,2,3,5,6/2
+ok open in 01111z | valid true;chain b 40000 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,4,5/1 1,3,5,6/1
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/3 0,1,2,4,5,6/3
+ok in in 01111z | valid true;chain z 23;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,4,5/2 0,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,4,5/1 0,4,5,6/1
+ok open open 0????r | valid true;chain b 166 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,2,3,4,5/2 2,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,4,5/2 1,2,3,5,6/2
+ok out out 00000l | valid true;outFour;chain l 1;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,3,4,5/3 0,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 1;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,3,4,5/3 0,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 706;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 0,1,4,5,6/2
+ok in in 01111z | valid true;chain z 39;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 2,4,5/1 1,2,5,6/1
+ok open open 0????r | valid true;chain b 185 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,3,4,5/2 1,5,6/1
+ok in in 01111z | valid true;chain z 9;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,4,5/2 0,1,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 2;end-out 2;out A 5 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3
+ok out out 00000l | valid true;outFour;chain l 1;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,3,4,5/3 0,2,4,5,6/2
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,4,5/1 0,2,5,6/1
+ok open open 0????r | valid true;chain b 120 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,3,4,5/2 0,1,3,5,6/2
+ok open open 0????s | valid true;chain b 111 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,4,5/1 1,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 42;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,4,5/1 0,2,4,5,6/2
+ok in in 01111z | valid true;chain z 23;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 1,2,5,6/1
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,4,5/1 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 241;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,4,5/1 0,1,5,6/1
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 3,4,5/1 1,4,5,6/1
+ok out out 00000l | valid true;outFour;chain l 1;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,3,4,5/3 3,5,6/1
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,3,4,5/2 0,1,2,4,5,6/3
+ok in in 01111z | valid true;chain z 7442;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,4,5/1 3,4,5,6/1
+ok open open 0????s | valid true;chain b 114 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,3,4,5/1 0,2,4,5,6/2
+ok in in 01111l | valid true;chain l 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/2 1,3,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,4,5/2 0,2,4,5,6/2
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,4,5/1 3,4,5,6/1
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/2 2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 24;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,3,4,5/1 0,1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,4,5/1 2,3,5,6/1
+ok in in 01111z | valid true;chain z 24;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,2,4,5/1 0,4,5,6/1
+ok in in 01111z | valid true;chain z 51;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,4,5/1 0,5,6/1
+ok open open 0????r | valid true;chain b 132 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 32;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,2,4,5/1 3,4,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 0,3,5,6/1
+ok in in 01111z | valid true;chain z 29;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,4,5/1 0,2,3,4,5,6/3
+ok open open 0????s | valid true;chain b 102 | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,3,4,5/1 2,5,6/1
+ok open open 0????r | valid true;chain b 138 | 0,1,2/1 0,1,2,3/1 2,3,4/1 3,4,5/1 4,5,6/1
+ok in in 01111z | valid true;chain z 20;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 0,2,3,4,5,6/3
+ok open open 0????s | valid true;chain b 114 | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 2,4,5/1 0,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,2,3,4,5/2 4,5,6/1
+ok in in 01111z | valid true;chain z 12;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,3,4,5/2 1,2,5,6/1
+ok open open 0????s | valid true;chain b 115 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,3,4,5/2 0,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 3,4,5/1 1,3,5,6/1
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,3,4,5/1 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 25;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,3,4,5/2 3,4,5,6/1
+ok in in 01111l | valid true;chain l 1;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/3 0,4,5,6/1
+ok in in 01111z | valid true;chain z 18;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 3,4,5/1 1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,3,4,5/1 0,2,5,6/1
+ok open open 0????r | valid true;chain b 276 | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,3,4,5/2 0,1,4,5,6/2
+ok open open 0????r | valid true;chain b 102 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,3,4,5/2 1,3,5,6/1
+ok open open 0????r | valid true;chain b 139 | 0,1,2/1 0,1,2,3/1 2,3,4/1 3,4,5/1 3,4,5,6/1
+ok in in 01111z | valid true;chain z 339;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,4,5/1 1,5,6/1
+ok in in 01111z | valid true;chain z 24;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,2,4,5/1 0,2,5,6/1
+ok open open 0????r | valid true;chain b 169 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 2,4,5/1 0,1,2,5,6/2
+ok in in 01111z | valid true;chain z 40;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,3,4,5/2 1,3,5,6/1
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,4,5/1 0,3,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,3,4,5/1 0,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 6077;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,3,4,5/1 2,4,5,6/1
+ok in in 01111z | valid true;chain z 33;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 2,4,5/1 2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 0,4,5,6/1
+ok open open 0????r | valid true;chain b 112 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,3,4,5/2 2,4,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,3,4,5/1 0,2,5,6/1
+ok open open 0????r | valid true;chain b 112 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,3,4,5/2 0,1,5,6/1
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,4,5/1 1,2,3,4,5,6/2
+ok open open 0????l | valid true | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/2 0,1,3,5,6/2
+ok in in 01111l | valid true;chain l 9;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,3,4,5/2 1,2,5,6/1
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,4,5/1 0,2,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,2,4,5/1 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,3,4,5/1 0,1,2,5,6/2
+ok open open 0????s | valid true;chain b 125 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,3,4,5/2 1,2,5,6/1
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,3,4,5/2 0,4,5,6/1
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,4,5/2 0,2,3,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,2,3,4,5/2 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 7699;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,4,5/1 2,3,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 3,5,6/1
+ok out out 00000l | valid true;outFour;chain l 1;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,3,4,5/3 1,4,5,6/1
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 3,4,5/1 3,5,6/1
+ok in in 01111z | valid true;chain z 41;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,3,4,5/2 2,3,5,6/1
+ok open open 0????r | valid true;chain b 141 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,3,4,5/2 0,4,5,6/1
+ok open open 0????r | valid true;chain b 108 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 3,4,5/1 2,3,5,6/1
+ok open open 0????r | valid true;chain b 119 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,4,5/1 2,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,3,4,5/2 0,2,5,6/1
+ok in in 01111z | valid true;chain z 24;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,3,4,5/1 1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 6077;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,3,4,5/1 0,2,5,6/1
+ok open open 0????r | valid true;chain b 169 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,4,5/2 1,5,6/1
+ok in in 01111l | valid true;chain l 4;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,3,4,5/3 1,2,5,6/1
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,3,4,5/2 0,2,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,3,4,5/1 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 57;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,3,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 24;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,4,5/1 1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 20;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,3,4,5/1 0,4,5,6/1
+ok open open 0????r | valid true;chain b 91 | 0,1,2/1 0,1,2,3/1 1,3,4/1 3,4,5/1 1,2,5,6/1
+ok in in 01111z | valid true;chain z 14;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,2,3,4,5/2 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 375;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,3,4,5/1 2,5,6/1
+ok in in 01111z | valid true;chain z 12669;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,4,5/1 1,5,6/1
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 13;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,2,4,5/1 3,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,3,4,5/1 0,1,3,4,5,6/2
+ok in in 01111l | valid true;chain l 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,3,4,5/2 1,2,3,5,6/2
+ok open open 0????r | valid true;chain b 99 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,3,4,5/2 1,2,5,6/1
+ok in in 01111z | valid true;chain z 27;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 2,4,5/1 1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,4,5/1 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,2,3,4,5/2 0,2,5,6/1
+ok in in 01111l | valid true;chain l 6;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/2 1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,2,4,5/1 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 9;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,4,5/1 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,2,4,5/2 1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 3,4,5/1 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 6827;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 0,1,5,6/1
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,4,5/1 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 0,1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 86;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,3,4,5/2 1,2,3,4,5,6/3
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 3,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 6590;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,3,4,5/2 2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 3,4,5/1 0,2,5,6/1
+ok open open 0????r | valid true;chain b 113 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,3,4,5/2 2,3,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 6079;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,3,4,5/2 1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 20;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,2,4,5/1 0,2,5,6/1
+ok in in 01111z | valid true;chain z 31;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,3,4,5/2 2,5,6/1
+ok in in 01111z | valid true;chain z 31;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,4,5/1 2,3,4,5,6/2
+ok out out 00000l | valid true;chain l 9;end-out 2;out A 10 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,3,4,5/2 0,1,4,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,3,4,5/2 2,3,5,6/1
+ok in in 01111z | valid true;chain z 32;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 2,4,5/1 0,3,5,6/1
+ok in in 01111z | valid true;chain z 49;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,4,5/1 0,3,5,6/1
+ok in in 01111z | valid true;chain z 184;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,3,4,5/1 0,1,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,2,4,5/1 1,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,3,4,5/3 0,1,2,3,5,6/3
+ok open open 0????r | valid true;chain b 120 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,4,5/1 4,5,6/1
+ok open open 0????r | valid true;chain b 106 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,4,5/1 3,5,6/1
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 51;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,4,5/1 0,2,5,6/1
+ok in in 01111z | valid true;chain z 28;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 6077;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,3,4,5/1 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 25;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,2,4,5/1 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,3,4,5/1 0,4,5,6/1
+ok in in 01111z | valid true;chain z 18;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,3,4,5/2 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,4,5/1 2,4,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 1,3,5,6/1
+ok in in 01111z | valid true;chain z 27;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/2 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 3,4,5/1 0,2,5,6/1
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 3,4,5/1 0,1,2,4,5,6/3
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,2,3,4,5/2 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 28;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,3,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 0,1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,3,4,5/2 1,2,5,6/1
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,3,4,5/1 1,3,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,4,5/1 0,1,2,4,5,6/3
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,3,4,5/2 0,1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 137;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,3,4,5/1 2,5,6/1
+ok open open 0????r | valid true;chain b 137 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 3,4,5/1 0,1,3,4,5,6/3
+ok open open 0????r | valid true;chain b 178 | 0,1,2/1 0,1,2,3/1 1,3,4/1 2,4,5/1 1,2,3,4,5,6/2
+ok open open 0????r | valid true;chain b 148 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,3,4,5/2 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,3,4,5/1 0,5,6/1
+ok open open 0????s | valid true;chain b 114 | 0,1,2/1 0,1,2,3/1 2,3,4/1 3,4,5/1 1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,4,5/1 0,4,5,6/1
+ok open open 0????r | valid true;chain b 168 | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 2,5,6/1
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,2,3,4,5/2 3,4,5,6/1
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,2,4,5/1 1,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 12;end-out 2;out A 20 | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 36;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 3,4,5/1 3,5,6/1
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,4,5/1 1,2,5,6/1
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,4,5/1 1,2,3,4,5,6/3
+ok open open 0????r | valid true;chain b 142 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 2,4,5/1 0,1,2,4,5,6/2
+ok open in 01111z | valid true;chain b 40000 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,4,5/1 0,1,5,6/1
+ok in in 01111z | valid true;chain z 54;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,2,3,4,5/2 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,2,3,4,5/2 0,4,5,6/1
+ok in in 01111z | valid true;chain z 105;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,4,5/1 1,5,6/1
+ok in in 01111z | valid true;chain z 6333;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,3,4,5/1 2,3,4,5,6/2
+ok open open 0????r | valid true;chain b 106 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,4,5/1 0,1,5,6/1
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,3,4,5/2 0,1,2,5,6/2
+ok open open 0????r | valid true;chain b 118 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,4,5/1 0,1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 7341;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,4,5/1 0,1,5,6/1
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 3,4,5/1 0,4,5,6/1
+ok in in 01111l | valid true;chain l 1;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/3 2,4,5,6/1
+ok in in 01111z | valid true;chain z 16;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 1,2,3,4,5/2 3,4,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,4,5/2 1,2,3,4,5,6/3
+ok in in 01111l | valid true;chain l 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,4,5/2 2,4,5,6/1
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,4,5/1 3,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,4,5/1 1,3,5,6/1
+ok in in 01111z | valid true;chain z 42;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,4,5/1 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 19;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,2,3,4,5/2 3,5,6/1
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,3,4,5/1 3,4,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/2 2,4,5,6/1
+ok in in 01111z | valid true;chain z 20;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,4,5/1 0,3,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,4,5/2 0,2,5,6/1
+ok in in 01111z | valid true;chain z 12;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,3,4,5/1 0,1,3,4,5,6/3
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 1,3,4/1 2,3,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,2,3,4,5/2 3,4,5,6/1
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,3,4,5/1 0,4,5,6/1
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,2,3,4,5/2 1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 27;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 2,4,5/1 1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 22261;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 3,4,5/1 2,5,6/1
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,3,4,5/2 1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 89;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,4,5/1 1,4,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,3,4,5/2 2,4,5,6/1
+ok in in 01111z | valid true;chain z 37;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 3,4,5/1 4,5,6/1
+ok out out 00000l | valid true;chain l 7;end-out 2;out A 10 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 2,4,5/1 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,3,4,5/2 1,3,4,5,6/2
+ok open in 01111z | valid true;chain b 40000 | 0,1,2/1 0,1,2,3/1 1,3,4/1 1,4,5/1 0,1,4,5,6/2
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,4,5/1 0,2,3,5,6/2
+ok in in 01111z | valid true;chain z 12;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,3,4,5/2 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 3,4,5/1 1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,2,3,4,5/2 2,4,5,6/1
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,3,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 2,3,4,5/1 2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 14;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 14;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,3,4,5/2 0,1,4,5,6/2
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,3,4,5/1 0,2,4,5,6/2
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 0,1,2,5,6/2
+ok open open 0????s | valid true | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,4,5/1 3,4,5,6/1
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,4,5/2 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 3,4,5,6/1
+ok open open 0????r | valid true;chain b 98 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,4,5/1 3,5,6/1
+ok in in 01111l | valid true;chain l 7;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/2 0,1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 193;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,2,4,5/1 0,1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,3,4,5/2 1,2,3,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,3,4,5/2 0,1,2,3,5,6/3
+ok open open 0????s | valid true;chain b 105 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,4,5/1 2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 10;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/2 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,4,5/1 0,4,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 1,3,5,6/1
+ok open open 0????r | valid true;chain b 108 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,3,4,5/1 3,5,6/1
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,2,4,5/1 1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 52;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 2,4,5/1 1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 8;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 2,3,4,5/1 1,2,4,5,6/2
+ok in in 01111z | valid true;chain z 22261;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 2,3,4,5/1 2,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 4,5,6/1
+ok in in 01111z | valid true;chain z 25;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 1,4,5/1 1,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 6;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,2,3,4,5/2 1,3,4,5,6/2
+ok out out 00000l | valid true;chain l 0;end-out 2;out A 2 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,4,5/1 0,1,2,3,5,6/3
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 3,4,5,6/1
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 1,3,4,5/1 1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 150;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,3,4,5/1 0,1,5,6/1
+ok in in 01111z | valid true;chain z 23;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,3,4,5/1 2,3,4,5,6/2
+ok outFour open 0????r | valid true;outFour;chain b 112 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,3,4,5/3 2,5,6/1
+ok in in 01111z | valid true;chain z 50;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,4,5/1 1,4,5,6/1
+ok in in 01111z | valid true;chain z 23;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,4,5/1 1,2,5,6/1
+ok in in 01111z | valid true;chain z 9;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 3,4,5/1 3,4,5,6/1
+ok in in 01111l | valid true;chain l 4;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,3,4,5/2 1,2,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 12;end-out 2;out A 20 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,3,4,5/2 1,2,3,4,5,6/2
+ok in in 01111z | valid true;chain z 21;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,4,5/2 0,5,6/1
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,2,3,4,5/2 0,2,5,6/1
+ok in in 01111z | valid true;chain z 181;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,1,3,4,5/2 0,1,2,3,5,6/2
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 0,2,3,5,6/2
+ok open open 0????s | valid true;chain b 106 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,4,5/1 1,5,6/1
+ok in in 01111z | valid true;chain z 23;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,3,4,5/1 0,1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 55;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 1,2,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 7;in Z | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,2,3,4,5/2 1,3,5,6/1
+ok in in 01111z | valid true;chain z 12;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,2,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 4;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,3,4,5/1 1,2,3,4,5,6/2
+ok out out 00000l | valid true;chain l 3;end-out 2;out A 5 | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 3,4,5/1 2,3,4,5,6/2
+ok outFour open 0????s | valid true;outFour;chain b 107 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,3,4,5/3 2,3,4,5,6/2
+ok in in 01111l | valid true;chain l 8;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,2,3,4,5/2 3,4,5,6/1
+ok in in 01111z | valid true;chain z 22;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,4,5/1 0,3,4,5,6/2
+ok in in 01111z | valid true;chain z 29;in Z | 0,1,2/1 0,1,2,3/1 1,2,3,4/1 0,1,4,5/1 0,4,5,6/1
+ok in in 01111z | valid true;chain z 6848;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,4,5/1 2,3,5,6/1
+ok out out 00000l | valid true;chain l 5;end-out 2;out A 10 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,3,4,5/2 3,5,6/1
+ok in in 01111z | valid true;chain z 6591;in Z | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 1,2,3,4,5/2 2,3,5,6/1
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 6571;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,1,4,5/1 0,1,3,4,5,6/2
+ok open open 0????r | valid true;chain b 105 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,2,4,5/1 0,1,3,5,6/2
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,3,4/1 0,2,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 11;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,3,4,5/2 1,3,5,6/1
+ok in in 01111z | valid true;chain z 29;in Z | 0,1,2/1 0,1,2,3/1 2,3,4/1 1,2,3,4,5/2 0,1,2,3,4,5,6/3
+ok in in 01111z | valid true;chain z 5;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,4,5/1 0,2,3,4,5,6/2
+ok out out 00000l | valid true;outFour;chain l 5;end-out 2;out A 10 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,3,4,5/3 0,1,3,4,5,6/3
+ok open open 0????r | valid true;chain b 107 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 0,1,2,4,5/2 0,1,5,6/1
+ok open open 0????r | valid true;chain b 114 | 0,1,2/1 0,1,2,3/1 2,3,4/1 2,3,4,5/1 0,1,3,4,5,6/3
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 1,3,4,5,6/2
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 1,3,4,5/1 0,1,2,3,5,6/3
+ok out out 00000l | valid true;outFour;chain l 11;end-out 2;out A 20 | 0,1,2/1 0,1,2,3/1 2,3,4/1 0,1,2,3,4,5/3 2,3,5,6/1
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,2,3,4,5/2 0,1,2,5,6/2
+ok in in 01111z | valid true;chain z 40;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 2,3,4,5/1 0,1,3,4,5,6/3
+ok in in 01111l | valid true;chain l 0;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,3,4,5/1 0,1,2,4,5,6/3
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,1,2,3,4/2 0,4,5/1 0,1,3,4,5,6/2
+ok open open 0????r | valid true;chain b 113 | 0,1,2/1 0,1,2,3/1 0,1,3,4/1 2,4,5/1 0,1,3,4,5,6/2
+ok in in 01111z | valid true;chain z 3;in Z | 0,1,2/1 0,1,2,3/1 0,2,3,4/1 0,1,2,4,5/2 0,5,6/1
+ok open open 0????r | valid true;chain b 216 | 0,1,2/1 0,1,2,3/1 1,3,4/1 0,1,2,4,5/2 0,1,3,5,6/2
+sample 400 of 4032 seed 20261223 limit 20 s, 5 s for the tapes that are open in the census; (Lean functions, census): {('in', 'in'): 290, ('open', 'open'): 68, ('out', 'out'): 37, ('open', 'in'): 3, ('outFour', 'open'): 2} clashes 0
