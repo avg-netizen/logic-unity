@@ -1,0 +1,11 @@
+lake build LogicUnity.CrossRepo.RoadCrossRootLeafEx, 2026-12-23 00:44-00:46 CST
+✔ [6265/6271] Built LogicUnity.CrossRepo.RoadCrossRootLeafCount (4.8s)
+ℹ [6266/6271] Built LogicUnity.CrossRepo.RoadCrossRootLeafNav (5.8s)
+ℹ [6267/6271] Built LogicUnity.CrossRepo.RoadCrossRootLeafDigits (5.9s)
+ℹ [6268/6271] Built LogicUnity.CrossRepo.RoadCrossRootLeafPath (4.1s)
+ℹ [6269/6271] Built LogicUnity.CrossRepo.RoadCrossRootLeafTree (8.4s)
+ℹ [6270/6271] Built LogicUnity.CrossRepo.RoadCrossRootLeafRun (5.6s)
+ℹ [6271/6271] Built LogicUnity.CrossRepo.RoadCrossRootLeafEx (8.0s)
+Build completed successfully (6271 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 745352 kB
+axiom audit: 29/29 only propext, Classical.choice, Quot.sound (LeafAudit.lean)

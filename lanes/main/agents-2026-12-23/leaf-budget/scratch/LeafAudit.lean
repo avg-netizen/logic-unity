@@ -1,0 +1,31 @@
+import LeafEx
+open LogicUnity.CrossRepo.RoadCrossRoot
+#print axioms Walk.nodup_valid_length_le
+#print axioms Walk.validBound_mono
+#print axioms Walk.linear
+#print axioms Walk.over_child
+#print axioms Walk.navT_enough
+#print axioms Walk.endpointE_enough
+#print axioms Walk.short_state
+#print axioms Walk.dstep_enough
+#print axioms Walk.digitsAt_enough
+#print axioms Walk.digitsOf_enough
+#print axioms Calc.Gen.pathLeaf_enough
+#print axioms Calc.Gen.expo_enough
+#print axioms Calc.Gen.smallG_enough
+#print axioms Calc.Gen.leafG_enough
+#print axioms Calc.Gen.Tr.desc_re
+#print axioms Calc.Gen.treeD_enough
+#print axioms Calc.Gen.treeD_budget
+#print axioms Calc.Gen.treeBase_iff
+#print axioms Calc.Gen.treeT_eq
+#print axioms Calc.Gen.descT_iff
+#print axioms Calc.Gen.descT_class
+#print axioms Calc.Gen.descT_of
+#print axioms Calc.Gen.decTreeBase
+#print axioms Calc.Gen.cmpT_spec
+#print axioms Calc.Gen.cmpT_class
+#print axioms Calc.Gen.Tr.run
+#print axioms Calc.Gen.mix_lt_let
+#print axioms Calc.Gen.omega_out
+#print axioms Calc.Gen.seed_cut_out
