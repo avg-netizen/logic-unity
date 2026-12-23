@@ -1,0 +1,24 @@
+LogicUnity.CrossRepo.RoadCrossRootMainClass: 27 theorems, 860 definitions (with generated ones 1798), longest shortest chain 21
+LogicUnity.CrossRepo.RoadCrossRootMainJoint: 17 theorems, 818 definitions (with generated ones 1477), longest shortest chain 21
+LogicUnity.CrossRepo.RoadCrossRootMainNames: 9 theorems, 517 definitions (with generated ones 890), longest shortest chain 23
+LogicUnity.CrossRepo.RoadCrossRootMainMore: 32 theorems, 1009 definitions (with generated ones 1888), longest shortest chain 21
+LogicUnity.CrossRepo.RoadCrossRootMainOrder: 15 theorems, 1015 definitions (with generated ones 2018), longest shortest chain 21
+LogicUnity.CrossRepo.RoadCrossRootMainOpen: 41 theorems, 1359 definitions (with generated ones 2580), longest shortest chain 21
+LogicUnity.CrossRepo.RoadCrossRootMainComp: 26 theorems, 877 definitions (with generated ones 1557), longest shortest chain 21
+LogicUnity.CrossRepo.RoadCrossRootMainCompWide: 23 theorems, 1197 definitions (with generated ones 2263), longest shortest chain 21
+all: 190 theorems, 1845 definitions (with generated ones 3599), longest shortest chain 21
+Open.MainQuestion: 137 definitions, depth 14
+Open.NamesC: 600 definitions, depth 21
+Calc.Gen.OrdK: 512 definitions, depth 20
+Calc.Gen.OrdC: 517 definitions, depth 20
+Calc.Gen.Wide.OrdW: 561 definitions, depth 28
+Calc.Gen.Wide.OrdA: 705 definitions, depth 24
+Calc.Gen.TreeBase: 289 definitions, depth 21
+Calc.Gen.Wide.WideT: 545 definitions, depth 27
+Comp.Comparable: 776 definitions, depth 26
+Calc.Gen.NamedC: 517 definitions, depth 20
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/definitions/scratch/Deps.lean:56:10: warning: Variable name `all` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

@@ -29,6 +29,7 @@ Module names are short: `LeafRun` is `lean/LogicUnity/CrossRepo/RoadCrossRootLea
 | Do the definitions in words of `OrdP`, `OrdK` (with its further blocks) and `OrdC` agree with the library? | `PlainClasses` (`classP_iff`, `classK_iff`, `classC_iff`; `further_iff`, `blocksP_iff`, `blocksC_iff`; the recursive class enters as `TreeBase`) | |
 | What do the programs answer on these three classes, for the rank of section 1? | `PlainAnswers` (`classP_answer`, `classP_right`, `classP_compare`; `classK_answer`, `classK_right`, `classK_compare`; for `OrdC` only `classC_rank`, `classC_search`, `named_spec`, `classC_compare` and the exact domain `classC_compare_iff`) | |
 | Do the chain T_n, the height H and the names of section 4 agree with the library? | `PlainNames` (`T_eq`, `H_lub`, `names_eq`, `names_iff`), `PlainLevels` (`levels_unique`, `stages_eq`: the clauses for G[p,q] and F_n have one solution; `T_first`: the rank of T_n) | |
+| What are the main question and the main results, from mathlib and plain definitions only? | `PlainMain` (the statements: `MainQuestion`, `MainResults`), `PlainMainProof` (`mainQuestion_iff`: the question of the library, open; `mainResults`), `PlainMainTrees` (trees, jumps and words, and the wider trees of `OrdW`, with ordinals in place of descriptions), agreement `PlainMainTreesFrom` (`recBlock_iff`, `tree_rank`), `PlainMainWideProof` (`wideBlock_iff`, `wide_rank`) | |
 
 ## The recursive class
 

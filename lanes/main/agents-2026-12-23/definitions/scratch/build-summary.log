@@ -1,0 +1,28 @@
+official build (tools/build.sh), 23 December: RoadCrossRootPlainMain{Trees,Base,TreesProof,TreesTo,TreesFrom,WideProof,,Proof}
+31806:ℹ [6543/6545] Built RoadCrossRootPlainMainTreesFrom (22s)
+31807:info: RoadCrossRootPlainMainTreesFrom.lean:306:0: 'RoadCrossRoot.Plain.recBlock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+31808:info: RoadCrossRootPlainMainTreesFrom.lean:307:0: 'RoadCrossRoot.Plain.tree_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+31809:ℹ [6544/6545] Built RoadCrossRootPlainMainWideProof (8.0s)
+31810:info: RoadCrossRootPlainMainWideProof.lean:809:0: 'RoadCrossRoot.Plain.wideBlock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+31811:info: RoadCrossRootPlainMainWideProof.lean:810:0: 'RoadCrossRoot.Plain.wide_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+31812:ℹ [6545/6545] Built RoadCrossRootPlainMainProof (3.0s)
+31813:info: RoadCrossRootPlainMainProof.lean:249:0: 'RoadCrossRoot.Plain.PlainMain.mainResults' depends on axioms: [propext,
+31814- Classical.choice,
+31815- Quot.sound]
+31816:info: RoadCrossRootPlainMainProof.lean:250:0: 'RoadCrossRoot.Plain.PlainMain.mainQuestion_iff' depends on axioms: [propext,
+31817- Classical.choice,
+31818- Quot.sound]
+31819:Build completed successfully (6545 jobs).
+31820:EXIT 0 ; PEAK anonymous memory of a descendant: 445096 kB
+library modules already built and unchanged are not listed
+
+724 theorems in the new modules; with other axioms: #[]
+MainQuestion: 31 definitions, depth 6; outside Plain: []
+MainResults: 124 definitions, depth 13; outside Plain: []
+OrdP: 83 definitions, depth 11; outside Plain: []
+OrdK: 85 definitions, depth 11; outside Plain: []
+OrdC: 87 definitions, depth 11; outside Plain: []
+OrdW: 93 definitions, depth 14; outside Plain: []
+OrdA: 97 definitions, depth 11; outside Plain: []
+RecBlock: 71 definitions, depth 10; outside Plain: []
+WideBlock: 84 definitions, depth 13; outside Plain: []
