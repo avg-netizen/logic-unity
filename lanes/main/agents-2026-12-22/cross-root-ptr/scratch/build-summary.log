@@ -1,0 +1,6 @@
+lake build LogicUnity.CrossRepo.RoadCrossRootPtrEx
+✔ [6241/6243] Built LogicUnity.CrossRepo.RoadCrossRootPtrLaw (4.5s)
+✔ [6242/6243] Built LogicUnity.CrossRepo.RoadCrossRootPtrRead (5.1s)
+✔ [6243/6243] Built LogicUnity.CrossRepo.RoadCrossRootPtrEx (4.2s)
+Build completed successfully (6243 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 340772 kB
