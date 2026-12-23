@@ -47,6 +47,7 @@ A tape `stem ++ U` is in the class if `U` is the list of rows of a tree with a d
 | When does the simpler writer `tapeD` stay in the class? | `UniqStay`; an example where `canonG` leaves it: `UniqOut` | |
 | Does every infinite sequence of tapes contain a tape covered by a later one? | `WqoTape` (`cov`); for trees `WqoKruskal`, `WqoMono` | `class_wqo`, `cover_rank` |
 | Is there a finer order on tapes that also looks at the normal form? | `WqoFine` (`covF`), examples in `WqoNormalEx` | `finer_wqo`, `finer_order` |
+| The same covering on `OrdZ`, `OrdP`, `OrdW`? Can it be read off the rows? | `WqoVcls` (`covP`, `covZ`), `WqoVwide` (`covW`), terms in `WqoVemb`, `WqoVpts`; antichains `WqoVanti`; rows `WqoVpre` (`prefix_forces`), below ε₀ `WqoVrow` (`covP_rows`) | |
 | How much of the embedding of trees can a relation on tapes keep? | `WqoForce`, examples in `WqoTapeEx` | |
 | When do two words have the same rows? | `WqoRead`, canonical form in `WqoCanon`, examples in `WqoReadEx` | `words_unique` |
 | When do two trees have the same rows? What can be read off the rows alone? | `WqoForm`; the computed normal form `nfT` in `WqoNormal` | `trees_unique`, `normal_form_rows`, `trees_share_form` |
