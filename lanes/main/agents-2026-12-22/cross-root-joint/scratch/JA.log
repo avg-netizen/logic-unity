@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Joint.sum_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Joint.omega_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Joint.parts_induction' depends on axioms: [propext, Classical.choice, Quot.sound]

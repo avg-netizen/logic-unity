@@ -1,0 +1,20 @@
+30567:ℹ [6180/6183] Built LogicUnity.CrossRepo.RoadCrossRootJointParts (3.8s)
+30568:info: LogicUnity/CrossRepo/RoadCrossRootJointParts.lean:225:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.sum_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+30569:info: LogicUnity/CrossRepo/RoadCrossRootJointParts.lean:226:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.omega_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+30570:info: LogicUnity/CrossRepo/RoadCrossRootJointParts.lean:227:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.parts_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+30571:ℹ [6181/6183] Built LogicUnity.CrossRepo.RoadCrossRootJointProgram (3.5s)
+30572:info: LogicUnity/CrossRepo/RoadCrossRootJointProgram.lean:378:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.nameJ_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30573:info: LogicUnity/CrossRepo/RoadCrossRootJointProgram.lean:379:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.low_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+30574:info: LogicUnity/CrossRepo/RoadCrossRootJointProgram.lean:380:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.Done.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+30575:ℹ [6182/6183] Built LogicUnity.CrossRepo.RoadCrossRootJointRest (3.6s)
+30576:info: LogicUnity/CrossRepo/RoadCrossRootJointRest.lean:314:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.law_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+30577:info: LogicUnity/CrossRepo/RoadCrossRootJointRest.lean:315:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.joint_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+30578:info: LogicUnity/CrossRepo/RoadCrossRootJointRest.lean:316:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.translator_of_primes' depends on axioms: [propext,
+30581:info: LogicUnity/CrossRepo/RoadCrossRootJointRest.lean:317:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.Prime.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+30582:ℹ [6183/6183] Built LogicUnity.CrossRepo.RoadCrossRootJointWide (6.5s)
+30583:info: LogicUnity/CrossRepo/RoadCrossRootJointWide.lean:213:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.nameA_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30584:info: LogicUnity/CrossRepo/RoadCrossRootJointWide.lean:214:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.nameA_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+30585:info: LogicUnity/CrossRepo/RoadCrossRootJointWide.lean:215:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.nameA_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+30586:info: LogicUnity/CrossRepo/RoadCrossRootJointWide.lean:216:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Joint.closure_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+30587:Build completed successfully (6183 jobs).
+30588:EXIT 0 ; PEAK anonymous memory of a descendant: 668980 kB

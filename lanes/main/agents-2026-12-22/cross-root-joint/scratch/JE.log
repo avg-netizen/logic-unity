@@ -1,0 +1,2 @@
+C*omega [9 rows], depth 1, budget 40: root 0, 5 steps (29 ms); without the clause: root 0, 5 steps (25 ms)
+C*omega [9 rows], depth 2, budget 40: root 0, 5 steps (37 ms); without the clause: root 0, 5 steps (37 ms)

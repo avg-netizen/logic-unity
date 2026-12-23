@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Joint.nameJ_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Joint.low_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Joint.Done.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
