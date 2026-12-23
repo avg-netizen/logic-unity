@@ -1,0 +1,3 @@
+tools/build.sh, 23 December 2026: LogicUnity.CrossRepo.RoadCrossRootOpsReachEx, ...OpsReach, ...OpsReachComp
+Build completed successfully (6593 jobs). EXIT 0; peak memory of a process 1180316 kB
+Axioms (AxReach.lean): 18 theorems, only propext, Classical.choice, Quot.sound

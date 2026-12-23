@@ -1,0 +1,20 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsReachComp
+open LogicUnity.CrossRepo.RoadCrossRoot.Comp LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count
+#print axioms farP_rank
+#print axioms farQ_spec
+#print axioms farR_block
+#print axioms farR_out
+#print axioms farR_reach
+#print axioms sevenT_spec
+#print axioms eightT_spec
+#print axioms far_spec
+#print axioms ordF_spec
+#print axioms ordF_least
+#print axioms ordF_reach
+#print axioms far_left
+#print axioms far_body
+#print axioms far_right
+#print axioms far_re
+#print axioms ordF_re
+#print axioms compare_far
+#print axioms farQ_pairs
