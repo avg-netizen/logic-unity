@@ -1,0 +1,16 @@
+LogicUnity.CrossRepo.RealizeCompletion.ReverseExample.reverse_false : ∀
+  (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  ∃ P k,
+    LogicUnity.CrossRepo.RealizeCompletion.Step P k ∧
+      ∃ zs ∈ LogicUnity.CrossRepo.RoadmapFront.front H (LogicUnity.CrossRepo.RealizeCompletion.target P k),
+        LogicUnity.CrossRepo.RealizeCompletion.project P k zs ∉ LogicUnity.CrossRepo.RoadmapFront.front H P
+'LogicUnity.CrossRepo.RealizeCompletion.ReverseExample.reverse_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Labels.all_histories : ∀ {P : LogicUnity.TrackA.Raw.Pat} {xs ks : List ℕ}
+  (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+    allowed P ks →
+      (xs ∈ Labels.recover (endTape P ks) (Labels.labels H P) ↔
+        xs ∈ LogicUnity.CrossRepo.RoadmapFront.front H (endTape P ks))
+'LogicUnity.CrossRepo.RealizeCompletion.Labels.all_histories' depends on axioms: [propext, Classical.choice, Quot.sound]
