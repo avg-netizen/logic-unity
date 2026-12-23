@@ -245,11 +245,11 @@ If v < u, then h_v(n) < h_u(n) and g_v(n) < g_u(n) for all n ≥ log₂ N(v) [`l
 
 Appendix F has upper bounds and runs of several tapes.
 
-**Tapes with one root.** Now let P be any valid tape with a rank, the *root*. An *address* is a list of numbers of calls. It denotes the ordinal y if it leads from P to a tape under rule 3 with the rank y+1. The ordinals with an address are those below the rank of P [`coverage`]. A program compares two addresses: it follows both, always moves the one whose tape is longer, and uses only the numbers of rows [`earlier`]. Does it give the order of the ordinals?
+**Tapes with one root.** Now let P be any valid tape with a rank, the *root*. An *address* is a list of numbers of calls. It denotes the ordinal y if it leads from P to a tape under rule 3 with the rank y+1. The ordinals with an address are those below the rank of P [`coverage`]. A program compares two addresses: it follows both, always moves the one whose tape is longer, and uses only the numbers of rows [`earlier`; plain statements: `Plain.PlainRoot.RootResults`]. Does it give the order of the ordinals?
 
 - Yes, if all tapes under rule 4 that are reached from P by calls are stable [`tame_compare`]. This holds exactly if only finitely many unstable tapes are reached [`tame_iff`], and a primitive recursive test decides it [`tameP_pr`, `tameP_eq`]. A program then accepts exactly one address for each ordinal below the rank of P [`Tried.exact`].
 - Not always: a root with six rows and rank ω gives wrong answers [`stable_needed`]. With at most four rows there is no such root [`four_fit`]. With five rows there are two tapes that give wrong answers if they have a rank, and no others [`five_iff`]; they have one if there is a normal measure [`least_five_measure`].
-- The condition is not necessary [`fit_not_tame`]. In general it is enough, and needed, that the answers are right between any two calls of each unstable tape under rule 4 that is reached [`fit_iff`]; no test for this is known. Another program is never wrong, but does not always answer [`ncmp_sound`]; see appendix F.
+- The condition is not necessary [`harmless`, `fit_not_tame`]. In general it is enough, and needed, that the answers are right between any two calls of each unstable tape under rule 4 that is reached [`fit_iff`]; no test for this is known. Another program is never wrong, but does not always answer [`ncmp_sound`]; see appendix F.
 
 ## 6. Names at other bases
 
@@ -289,7 +289,7 @@ On tapes that are not valid they can differ: `(0,1,2)(0,1,2,3)(0,1,2,4,5)` with 
 The definitions of the sum and the ω-pointer, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`]; the resulting tapes are valid. On a valid tape "stable" has the same meaning if the words
 "whatever rows are appended to it" are left out [`Plain.stable_self`]. Completing is meant here at the rows of odd length greater than 3.
 
-**The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore` and `RoadCrossRootPlainArith` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.` or `Plain.PlainArith.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
+**The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore`, `RoadCrossRootPlainArith` and `RoadCrossRootPlainRoot` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`, `Plain.PlainRoot.rootResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.`, `Plain.PlainArith.` or `Plain.PlainRoot.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
 
 | Result (section) | Plain statement | Library |
 |---|---|---|
@@ -315,12 +315,17 @@ The definitions of the sum and the ω-pointer, too, are repeated in Lean as word
 | Tests for names, comparison, canonical names (5) | `NamesDecided`, `NamesCompared`, `NamesCanonical` | [`isName_iff`, `cmpE_spec`, `canO_spec`] |
 | x + y, x·n, x·ω, difference, greatest power of ω up to x, kind (5) | `ArithKnown` | [`ord_add`, `ord_nsmul`, `ord_mulW`, `ord_sub`, `ord_head`, `kindC_spec`] |
 | H is closed under sum, product, power (5) | `HeightClosed` | [`height_add`, `height_mul`, `height_opow`] |
-| The sequences x[n], and Bachmann's property (5) | `SeqOne`, `SeqKnown`, `Bachmann` | [`fs_any`, `fs_strict`, `fs_lub`, `bachmann`] |
+| The sequences x[n], and Bachmann's property (5) | `SeqOne` (stronger: `SeqOneStrict`), `SeqKnown`, `Bachmann` | [`fs_any`, `fs_strict`, `fs_lub`, `bachmann`] |
 | Formulas for x[n] (5) | `SeqFormulas` | [`fs_mulW_indec`, `fs_omW`, `fs_eps0`, `fs_eps_low`, `fs_eps_ww`, `fs_add`] |
 | Number of rows and sequences (5) | `SeqRows` | [`norm_le`, `norm_sharp`] |
 | Hardy functions (5) | `HardyKnown`, `HardyRows` | [`hardy_strict`, `lt_norm`, `hardy_sharp`] |
+| One root: the ordinals with an address (5) | `Coverage` | [`coverage`] |
+| One root: comparison by rows, when it is right, the test, one address for each ordinal (5) | `EarlierProgram`, `CalmRight`, `CalmTest`, `CalmFinite`, `OneAddress`, `ChainRoots`, `NotNeeded`; `CommonStart` (F) | [`tame_compare`, `tameP_pr`, `tame_iff`, `Tried.exact`, `harmless`, `fit_not_tame`; `common_compare`] |
+| Roots where it is wrong (5, F) | `SixFails`, `FewRows`, `FiveRows`, `LeastFail` | [`stable_needed`, `four_fit`, `five_iff`, `six_or_five`] |
+| The other program for two addresses (F) | `CarefulProgram`, `CarefulSound`, `CarefulAnswers` | [`ncmp_sound`, `ncmp_total`, `limR_law`] |
 
-There are no plain statements yet for the joint class as a whole, for the relation `covP`, for the fast-growing functions, the runs of a tape and the counts of names in section 5, for its part on one root, and for section 6.
+Two plain statements on one root have a hypothesis for which no example is known, and are therefore not in `RootResults`: `IfMeasure` (five rows, if there is a normal measure) and `IfRanked` (the two tapes with five rows, if they have a rank) [`Plain.PlainRoot.ifMeasure`, `Plain.PlainRoot.ifRanked`].
+There are no plain statements yet for the joint class as a whole, for the relation `covP`, for the fast-growing functions, the runs of a tape and the counts of names in section 5, for the exact condition [`fit_iff`] and the weaker condition [`sound_compare`] on one root, and for section 6.
 
 ## B. To section 2: the recursive class
 
@@ -732,8 +737,8 @@ If a step may replace a tape by up to b ≥ 2 of its calls, a tape of rank x = �
 
 - *The root with six rows* is `S (3,4,5)(0,2,4,5,6)(0,1,2,3,6,7)/3`, of rank ω [`limR_rank`]. Two of its addresses denote 2 and 3, and the answer is "not earlier" in both orders; two others lead to the same tape, and one is called earlier [`scan_misses`, `scan_false_less`]. Reason: when rule 5 is applied to an unstable tape, completing inserts rows into the part that both tapes have in common.
   For this root another number decides: that of the rows (0,1,2,n,n+1) and (n,n+1,n+2), n ≥ 3 [`limR_compare`].
-- *The two tapes with five rows* are `S (0,1,3,4,5)(0,1,2,c,5,6)/3` with c = 3 and 4 [`five_wrong`]. So the least number of rows of a root with wrong answers is five or six [`six_or_five`], and five if there is a normal measure or a nontrivial elementary embedding of a V_λ, λ a limit, into itself [`least_five_measure`, `least_five_rank`].
-- *A weaker condition.* The comparison is right if every tape Q under rule 4 that is reached from P is stable, or no use of rule 5 below Q changes a row before the last one [`sound_compare`]. The tape `(0,1,2)(0,1,2,3)(0,3,4)(0,2,3,4,5)(0,2,4,5,6)(0,1,2,5,6,7)/3` of rank 0, with any number of rows for rule 3 added, satisfies this and fails the test of section 5 [`fit_not_tame`].
+- *The two tapes with five rows* are `S (0,1,3,4,5)(0,1,2,c,5,6)/3` with c = 3 and 4 [`five_wrong`]. Six other tapes with five rows fail the test; from them no address denotes an ordinal [`eight_iff`, `six_free`]. So the least number of rows of a root with wrong answers is five or six [`six_or_five`], and five if there is a normal measure or a nontrivial elementary embedding of a V_λ, λ a limit, into itself [`least_five_measure`, `least_five_rank`].
+- *A weaker condition.* The comparison is right if every tape Q under rule 4 that is reached from P is stable, or no use of rule 5 below Q changes a row before the last one [`sound_compare`]. The tape `(0,1,2)(0,1,2,3)(0,3,4)(0,2,3,4,5)(0,2,4,5,6)(0,1,2,5,6,7)/3` of rank 0, with any number of rows for rule 3 added, satisfies this and fails the test of section 5 [`fit_not_tame`]. From it all addresses lead to the added rows. A better example that the test is not necessary is `S (1,3,4,5)(0,2,4,5,6)(0,1,2,3,6,7)/3`, of rank ω: it fails the test, and the comparison is right for the addresses of all numbers [`harmless`].
 - For two addresses with a common beginning that leads to a stable tape the comparison is right at every root [`common_compare`]. The weaker condition above is not necessary either: with six rows there are tapes that violate it and give right answers, if they have a rank [`sound_not_needed`].
 - *The other program* follows both addresses only through equal calls. Where they part at an unstable tape, it looks below one of the two calls for a tape that has the rank of the other call by a finite check, and goes on from there [`ncmp`]. It always answers for the root with six rows above [`limR_law`], and does not for the tape with five rows and c = 4, if this has a rank [`four_no_answer`]; for c = 3 this is not known.
 
