@@ -8,8 +8,8 @@ import LogicUnity.CrossRepo.RoadCrossRootLeafRest
 * **`decOrdP`**: decided on valid ranked tapes, by the search `askB leafPB` (`ordP_ends`: it ends there).
 * `valP k P`: the term of the rank, by search to depth `k`; `valP_sound`: right on every tape; `OrdP.found`: every large depth is enough on the class.
 * **`ordP_ranks`**: the ranks of the class are the values of the normal terms all of whose descriptions are attained (`AllAtt`);
-  `otP_ranks`: the same for `Ot`. `rankP_least`: they are the least set that contains 0, ω and the attained epsilon numbers and is
-  closed under sum and power.
+  `otP_ranks`: the same for `Ot`. `rankP_least`: every set that contains 0, ω and the attained epsilon numbers and is
+  closed under sum and power contains them. That they are such a set, so the least one: `rankP_is_least` in `RoadCrossRootOpsFacts`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

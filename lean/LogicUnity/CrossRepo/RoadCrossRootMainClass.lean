@@ -81,7 +81,7 @@ theorem reader_calls (U : Pat) : callsD U ≤ 9251*(U.length+1)^14 := readD_call
 reader, for each tape and each block in its two final tables, the calls in one reading of it. No bound on time. -/
 theorem reader_all_calls (U : Pat) : readD' U = descT U ∧ totalE U ≤ 508805*(U.length+3)^21 := ⟨readD'_eq U,totalE_calls U⟩
 
-/-- **The quickest reader so far**, `rdB`: the test on the normal form with tables. It gives the answer of `descT` on every tape. The first bound is
+/-- **The reader with tables**, `rdB`: the test on the normal form with tables. It was the quickest so far on the tapes tried [computation]. It gives the answer of `descT` on every tape. The first bound is
 for the number of its tests of small blocks and literal leaves; `litAll U` adds the calls inside them, one test for each entry of the two final
 tables. No bound on time. -/
 theorem reader_tables (U : Pat) : rdB U = descT U ∧ (tbsOf U).tk ≤ 4*(U.length+1)^3 ∧ litAll U ≤ 216*(U.length+3)^10 :=

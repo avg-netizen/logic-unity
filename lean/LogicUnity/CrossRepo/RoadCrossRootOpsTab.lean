@@ -7,7 +7,8 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoTrb
 `expP` tests every piece with `descT`, which enumerates trees; on a piece that is no tree this is almost all of the time. Here the test is `rdB`
 (tables over the normal form), the cuts come before the leaves, and every piece is read once.
 * **`expY_eq`**: `expY U = expQ U` for every tape `U`; `run_expM`: from every right table.
-* **`expY_calls`**: calls of the reader and calls inside all its leaf readings: at most `600*(rows+3)^13`.
+* **`expY_calls`**: the calls of the reader, together with the calls of the literal tests in one leaf reading for each entry of the final table, are
+  at most `600*(rows+3)^13`. That each entry is read once is read off the program. Calls, not time.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
@@ -276,7 +277,8 @@ theorem blkY_spec (U : Pat) (s : YT) (i : YOK s) : (blkY U s).1 = expQ U ∧ YOK
 def expY (U : Pat) : Option (Te Ix) := (blkY U .start).1
 /-- **It is `expQ`**, on every tape. -/
 theorem expY_eq (U : Pat) : expY U = expQ U := (blkY_spec U .start YT.start_ok).1
-/-- **All calls**, on every tape, in the class or not. -/
+/-- **The calls of the reader and of the literal tests in one leaf reading for each entry of the final table**, on every tape, in the class or
+not. The other work of a leaf reading is not counted. -/
 theorem expY_calls (U : Pat) : (blkY U .start).2.all ≤ 600*(U.length+3)^13 := by
   have h := (blkY_spec U .start YT.start_ok).2.2
   have e : YT.start.all = 0 := rfl

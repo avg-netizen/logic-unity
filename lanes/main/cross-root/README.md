@@ -1,7 +1,7 @@
 # CROSS-ROOT: which module answers which question
 
 For readers who have not followed the work. **An account in words, with examples and all definitions needed: [`EXPOSITION.md`](EXPOSITION.md).** For the theorems, start with `lean/LogicUnity/CrossRepo/RoadCrossRootMain.lean`: with one import it gives
-52 main theorems, each with all its hypotheses and a sentence in plain words, in three files: `RoadCrossRootMainClass`, `RoadCrossRootMainJoint`, `RoadCrossRootMainNames`. Its proofs only apply the theorems named in them. It imports the modules behind these theorems; not the tool, `UniqBack`, `Fast{Shape,Shift,Tape,Move,Cone,Walk}`, `OpsEx`, and the modules on `OrdP` and `OrdC`, `Ops{Block,Class,Closed,Place,Tab,Facts,Cone,Unique,Names,Meet,New}`. This page says where the proofs are. What was proved
+52 main theorems, each with all its hypotheses and a sentence in plain words, in three files: `RoadCrossRootMainClass`, `RoadCrossRootMainJoint`, `RoadCrossRootMainNames`. Its proofs only apply the theorems named in them. It imports the modules behind these theorems; not the tool, `UniqBack`, `Fast{Shape,Shift,Tape,Move,Cone,Walk}`, `OpsEx`, `Plain`, `PlainRank`, the modules on wider letters `WqoW{tm,ar,ix,sy,bl,new,att,wri,dec,rd,ex}`, and the modules on `OrdP`, `OrdC` and canonical names, `Ops{Block,Class,Closed,Place,Tab,Facts,Cone,Unique,Names,Meet,New,Nam,Law,NamTape}`. This page says where the proofs are. What was proved
 when, and what each result does not cover, is in `LOG.md` (long); the open questions are in the CROSS-ROOT row of `ROADMAP.md`.
 
 **The question.** A tape is a list of rows, and a valid tape can have an ordinal as its rank. Wanted is a program that takes the tape alone and returns a
@@ -12,6 +12,12 @@ comparison, sum, product and power of two tapes, and a tape for a typed rank; ev
 
 Module names are short: `LeafRun` is `lean/LogicUnity/CrossRepo/RoadCrossRootLeafRun.lean`. Names in brackets are from `RoadCrossRootMain`.
 "Existence" means that the theorem gives no program.
+
+## Tapes and ranks
+
+| Question | Module | In Main |
+|---|---|---|
+| Do the definitions in words in section 1 of `EXPOSITION.md` give the rank of the library? | `Plain` (the definitions, without those of the library), `PlainRank` (`valid_iff` on all tapes; `call_eq`, `plainRank_iff` on valid tapes; `invalid_differs`: not on all tapes) | |
 
 ## The recursive class
 
@@ -37,6 +43,7 @@ A tape `stem ++ U` is in the class if `U` is the list of rows of a tree with a d
 | Which markers and amounts can the words of a tape have? | `WqoAns` (`marker_forced`, `amount_rows`, `Co.amount_iff`) | `markers_forced`, `amount_unique` |
 | Which constructors of words are needed? | `PureMin` (existence) | `constructors_needed` |
 | Which trees can be written without `ptr`, `nst`, `hi`? | `PureIff`, `PureNot` (existence); `hi` is needed with every number: `PureAll` | |
+| What if the letters of a word may be blocks of other ranks? | A wider class, for one block over the stem: syntax `WqoWsy`, ranks `WqoWbl` (`Bl.reads`), terms `WqoWtm`, `WqoWar`, `WqoWix`. Some of its ranks are ranks neither of the recursive class nor of `OrdP`: `WqoWnew` (`not_closed`, `letter_new`), `WqoWex`; `OrdK` has every ordinal below the height, `ordK_ranks`. Its ranks exactly: `WqoWatt`, `WqoWwri` (`image_iff`, `wide_ranks`), as values of normal terms with a test. Unique reading: `WqoWrd`. Decidable by a finite search that is not usable in practice: `WqoWdec` (`rdX_iff`) | |
 
 ## The joint class
 
@@ -56,6 +63,7 @@ stable left part and an isolated right part, ω-pointers over non-empty stable i
 | Is there a class closed under products and powers? | `OrdP` in `OpsClass`, over the blocks of `OpsBlock`; it contains `OrdZ`. Canonical tape and arithmetic without a condition: `OpsClosed`. Neither of `OrdP`, `OrdK` contains the other: `OpsPlace` (`ordP_ordK`). Its ranks: `ordP_ranks`, and as a least set `rankP_is_least` in `OpsFacts`. The block reader with a table: `OpsTab` (`expY_eq`, `expY_calls`). | |
 | Is there one class for `OrdP` and `OrdK`? | `OrdC` in `OpsCone`; decided on valid ranked tapes (`decOrdC`). Its ranks, and those of `OrdK`, are the ordinals below the height (`ordC_ranks`, `ordK_ranks`). It is larger than the union: `OpsNew` (`newT_spec`). Names relative to a table of epsilon numbers: `OpsNames` (`nameCl_sound`); a comparison with its exact domain: `OpsMeet` (`cmpC_iff`). | |
 | Is there one canonical name for each ordinal below the height, and one canonical tape for each rank of `OrdK`? | `OpsUnique` (`canon_all`, `canonK_iff`) | |
+| Sum, x·n, x·ω, left subtraction, predecessor, and the test zero/successor/limit, on canonical names and on tapes of `OrdK` | `OpsNam` (`ordIso`, `ord_add`, `ord_mulW`, `ord_sub`, `kindC_spec`), laws in `OpsLaw`, on tapes with a proof of `OrdK P`: `OpsNamTape` (`sumK_spec`, `omegaK_spec`, `subK_spec`, `kindK_spec`). They always answer; no bound on time | |
 | What lies in `JointInput WideZ` but not in `OrdZ`? | `LeafOut`, `LeafIn`, `LeafRest` | |
 
 The decisions are searches that halt; there is no bound for their running time.

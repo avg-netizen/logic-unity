@@ -2,8 +2,9 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoSxd
 /-!
 # CROSS-ROOT: the amount program without repeated work
 
-`Co.am` and `Co.ds` evaluate the same part of a nest of marked rows more than once. `Co.ev K Λ D C j` visits every part of `C`, that is every
-position, once, and keeps what is known there: the largest step, the amount as a function of the step, the marked cuts and the nested closings.
+`Co.am` and `Co.ds` evaluate the same part of a nest of marked rows more than once. `Co.ev K Λ D C j` builds one record for every part of `C`, that
+is for every position (read off the program, no theorem), with what is known there: the largest step, the amount as a function of the step, the marked
+cuts and the nested closings. The functions in a record can be applied more than once.
 * **`Co.ev_eq`**: these are `Co.top`, `Co.am`, `Co.ds`, `Co.fl`, for all readings `K`, `Λ` and every base.
 * `rowE_eq`, **`levE_eq`**: one level of the test with `Co.ev` and with the tables of `WqoSxd` is `lev`.
 -/
@@ -114,7 +115,7 @@ end Co
 
 /-! ## A level -/
 
-/-- `rowN` with one visit of the word for each base, and one table for each block. -/
+/-- `rowN` with one record for each part of the word and each base, and one table in each reading of a letter or closing. -/
 def rowE (g : Rdr) (D : Desc) (C : Co) (j : ℕ) : Option Desc := (Co.lastK (keyG g) C j).bind fun k =>
   (((Co.ev (keyG g) (letE g) D C j).a k).bind (finS .opn k D)).orElse fun _ =>
     if Co.shC (letE g) C j = true then (Co.prt (keyG g) (letE g) C j).findSome? fun x =>
