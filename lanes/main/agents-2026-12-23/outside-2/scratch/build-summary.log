@@ -1,0 +1,10 @@
+Wed Dec 23 07:30:54 AM CST 2026
+build1.log:
+Build completed successfully (6425 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 330400 kB
+build2.log:
+Build completed successfully (6426 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 2595908 kB
+LogicUnity.CrossRepo.RoadCrossRootOpsCountForm: 43 constants, only the three axioms unless an error is shown
+LogicUnity.CrossRepo.RoadCrossRootOpsCountLoose: 25 constants, only the three axioms unless an error is shown
+@Count.fold_split : ∀ {H : LogicUnity.TrackA.Raw.Pat},

@@ -31,7 +31,7 @@ Modules `RoadCrossRootOpsCount{,Four,Nf}.lean` (new; nothing else changed), name
 | 5 | 4032 | 2996 (74.3 %) | 405 (10.0 %) | 5 | 626 (15.5 %) |
 | 6 | 318528 | 198732 (62.4 %) | 44699 (14.0 %) | 5226 (1.6 %) | 69871 (21.9 %) |
 
-**With the theorem of the note `outside`** (applied by a program), covered / outside / not known: 2996 / 417 / 619 with five rows, 198732 / 49575 / 70221 with six. All other numbers in sections 4 to 6 are the state before it.
+**With the theorem of the note `outside`** (applied by a program), covered / outside / not known: 2996 / 417 / 619 with five rows, 198732 / 49575 / 70221 with six. With the wider test of the note `outside-2`: five rows the same, 198732 / 50490 / 69306 with six. All other numbers in sections 4 to 6 are the state before it.
 
 By class, yes / no / not known:
 

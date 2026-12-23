@@ -37,3 +37,5 @@ In one sentence: its last row is not completed, and a call of a longer tape comp
 - The eight open tapes with four rows and their extensions: not looked at.
 
 Checks: `scratch/build-summary.log` (53 constants, at most `propext`, `Classical.choice`, `Quot.sound`). `scratch/Pass.lean` runs the test on `out5.in`, answers in `pass5.txt`.
+
+**Added later (note `outside-2`):** the unstable beginnings are treated there: after a call a longer tape begins with `H` or with its completed form, and a test on both keeps it outside. It settles 915 more tapes with six rows; the counts of section 4 are the state before it.
