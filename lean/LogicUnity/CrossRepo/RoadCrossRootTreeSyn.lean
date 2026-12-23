@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.RoadCrossRootAnyFlat
+import LogicUnity.CrossRepo.RoadCrossRootRepLaw
 /-!
 # CROSS-ROOT: one recursive class of tapes, mixed words at every depth
 
@@ -54,7 +54,7 @@ inductive Wd
   | ovr (s : Sp) (a : Wd) (X : Pat) (n : ℕ)
   | nst (s : Sp) (a b c : Wd)
   | hi (s : Sp) (w : Wd) (N : ℕ)
-  | mk (s : Sp) (w : Wd) (p : List Dir)
+  | mk (s : Sp) (w : Wd) (p : List Dir) (v : ℕ)
 end
 
 /-- The number of new starts closed on the way to a cut; with `o`, the start of the word is not new. -/
@@ -108,8 +108,8 @@ def Wd.den : Wd → ℕ → Pat
   | .ovr _ a X _ => Product.placed a.den X
   | .nst _ a b c => nestS a.den b.den c.den
   | .hi _ w N => if N+2 ≤ w.wide then highS w.parts (w.tl (N+1)) N else w.den
-  | .mk _ w p => if (w.depT p).isSome = true then
-      fun j => w.den j ++ [nodeRow (w.mkpos p j) (j+(w.den j).length)] else w.den
+  | .mk _ w p v => if (w.depT p).isSome = true then
+      fun j => w.den j ++ rowsTo (w.mkpos p j) (j+(w.den j).length) (v+1) else w.den
 /-- The slot of the cut. -/
 def Wd.mkpos : Wd → List Dir → ℕ → ℕ
   | .cat a _, [], j => j+(a.den j).length
@@ -144,13 +144,13 @@ theorem Wd.spine_den : ∀ (m : ℕ) (e : Wd), m+1 ≤ e.wide → Calc.two (wdsS
   | _, .ovr _ _ _ _, h => absurd h (by simp [Wd.wide])
   | _, .nst _ _ _ _, h => absurd h (by simp [Wd.wide])
   | _, .hi _ _ _, h => absurd h (by simp [Wd.wide])
-  | _, .mk _ _ _, h => absurd h (by simp [Wd.wide])
+  | _, .mk _ _ _ _, h => absurd h (by simp [Wd.wide])
 
-theorem Wd.mk_den {s : Sp} {w : Wd} {p : List Dir} {m : ℕ} (h : w.depT p = some m) (j : ℕ) :
-    (Wd.mk s w p).den j = w.den j ++ [nodeRow (w.mkpos p j) (j+(w.den j).length)] := by
+theorem Wd.mk_den {s : Sp} {w : Wd} {p : List Dir} {v m : ℕ} (h : w.depT p = some m) (j : ℕ) :
+    (Wd.mk s w p v).den j = w.den j ++ rowsTo (w.mkpos p j) (j+(w.den j).length) (v+1) := by
   rw [Wd.den,if_pos (by rw [h]; rfl)]
 
-theorem Wd.mk_ext (s : Sp) (w : Wd) (p : List Dir) (j : ℕ) : ∃ Z, (Wd.mk s w p).den j = w.den j ++ Z := by
+theorem Wd.mk_ext (s : Sp) (w : Wd) (p : List Dir) (v j : ℕ) : ∃ Z, (Wd.mk s w p v).den j = w.den j ++ Z := by
   by_cases h : (w.depT p).isSome = true
   · obtain ⟨m,h⟩ := Option.isSome_iff_exists.mp h
     exact ⟨_,Wd.mk_den h j⟩
@@ -257,7 +257,7 @@ def Wd.has (X : Pat) : Wd → Bool
   | .ovr _ a _ _ => a.has X
   | .nst _ a b c => (a.has X || b.has X) || c.has X
   | .hi _ w _ => w.has X
-  | .mk _ w _ => w.has X
+  | .mk _ w _ _ => w.has X
 
 /-- The word is one closed row, with or without an interior pointer. -/
 def Wd.shut : Wd → Bool
@@ -267,7 +267,7 @@ def Wd.shut : Wd → Bool
   | .ovr _ _ _ _ => true
   | .nst _ _ _ _ => true
   | .hi _ _ _ => true
-  | .mk _ _ _ => true
+  | .mk _ _ _ _ => true
   | _ => false
 
 /-- The key of a step; `none` is the ε-step. -/
@@ -333,8 +333,8 @@ def Wd.inc : Wd → Desc → SKey → Option Cnf
         absorbS D k k' (cnfMulPow (cnfAdd (cnfAdd x y) z) towNote)
   | .hi s w N, D, k => s.key.bind fun k' => (w.inc D k').bind fun c =>
       if c.isEmpty = true ∨ ¬ N+2 ≤ w.wide then none else absorbS D k k' (cnfMulPow c (towN N))
-  | .mk s w p, D, k => (w.depT p).bind fun m => s.key.bind fun k' => (w.inc D k').bind fun c =>
-      if c.isEmpty = true then none else absorbS D k k' (cnfMulPow c (dpN m))
+  | .mk s w p v, D, k => (w.depT p).bind fun m => s.key.bind fun k' => (w.inc D k').bind fun c =>
+      if c.isEmpty = true then none else absorbS D k k' (cnfMulPow c (rpN m v))
 /-- The last part of the word is in the step `k`. -/
 def Wd.fin : Wd → SKey → Bool
   | .one s, k => (s.key.map (sameS k)).getD false
@@ -347,7 +347,7 @@ def Wd.fin : Wd → SKey → Bool
   | .ovr s _ _ _, k => (s.key.map (sameS k)).getD false
   | .nst s _ _ _, k => (s.key.map (sameS k)).getD false
   | .hi s _ _, k => (s.key.map (sameS k)).getD false
-  | .mk s _ _, k => (s.key.map (sameS k)).getD false
+  | .mk s _ _ _, k => (s.key.map (sameS k)).getD false
 end
 
 /-! ## The ε-step is below every inscribed step -/
@@ -861,7 +861,7 @@ theorem Wd.spec : ∀ (e : Wd) {D : Desc} {k : SKey} {L : ℕ → Pat} {c : Cnf}
         (small_ne_zero (towN_ne N)) (cutOf_spec (towN N)).1
     exact absorbS_spec ok gk g' jl j' dz ez (gc.mul _) (fun r zr er => (x r zr er).pass j' er
       (Moves.high ma mg).seg (by rw [vv]; exact mul_pos ps (opow_pos _ omega0_pos))) x h
-  | .mk s w p, D, k, L, c, z, ok, gk, jl, dz, ez, h => by
+  | .mk s w p v, D, k, L, c, z, ok, gk, jl, dz, ez, h => by
     rw [Wd.inc] at h
     obtain ⟨n,hn,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -870,19 +870,20 @@ theorem Wd.spec : ∀ (e : Wd) {D : Desc} {k : SKey} {L : ℕ → Pat} {c : Cnf}
     · cases h
     next ne =>
     obtain ⟨L',b,de,pe,cl,rg⟩ := Wd.markT w p hn hc
-    obtain ⟨f,mS,mV,le⟩ := Moves.cut n L' b cl
+    obtain ⟨f,mS,mV,le⟩ := Moves.cuts n v L' b cl
     rw [← (funext de : w.den = _)] at mS
-    rw [← (funext fun j => by rw [ctS,Wd.mk_den hn,de,pe] : (Wd.mk s w p).den = ctS n L' b.1.1)] at mV
+    have mV := Eq.mp (congrArg (fun f => Moves f _) (funext fun j => by
+      rw [Wd.mk_den hn,de,pe] : _ = (Wd.mk s w p v).den)) mV
     obtain ⟨g',j'⟩ := Sp.jumps s hk
     have gc := (Wd.spec w ok g' j' dz ez hc).good
-    have vv := (cnfMulPow_spec gc.sorted (dpN n)).2
+    have vv := (cnfMulPow_spec gc.sorted (rpN n v)).2
     have ps := val_pos_ne ne
     rw [Wd.fin,key_fin hk]
-    have x : ∀ r, z ≤ r → (ω:O)^r = r → Exact (fnS k') r (Wd.mk s w p).den (cnfVal εF
-        (cnfMulPow c' (dpN n))) := fun r zr er => by
+    have x : ∀ r, z ≤ r → (ω:O)^r = r → Exact (fnS k') r (Wd.mk s w p v).den (cnfVal εF
+        (cnfMulPow c' (rpN n v))) := fun r zr er => by
       rw [vv]
-      refine pow_exact j' er (by rw [dpN_repr]; exact mV) mS (Wd.spec w ok g' j' (dz.trans zr) er hc).pass
-        ps (small_ne_zero (dpN_ne n)) (cutOf_spec (dpN n)).1
+      refine pow_exact j' er mV mS (Wd.spec w ok g' j' (dz.trans zr) er hc).pass
+        ps (small_ne_zero (rpN_ne n v)) (cutOf_spec (rpN n v)).1
     exact absorbS_spec ok gk g' jl j' dz ez (gc.mul _) (fun r zr er => (x r zr er).pass j' er
       mV.seg (by rw [vv]; exact mul_pos ps (opow_pos _ omega0_pos))) x h
 /-- **Every described word acts monotonically and goes above its parts and letters in one
@@ -989,7 +990,7 @@ theorem Wd.moves : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k = som
     have W := (wds_moves' (N+1) ma).two mg
     exact ⟨_,by rw [Wd.den,if_pos wd]; exact Moves.high ma mg,fun X ρ hX hs r er =>
       (rg hX hs r er).trans ((powF_zero _ r).symm.le.trans (powF_le W.mono W.le zero_le r))⟩
-  | .mk s w p, D, k, c, h => by
+  | .mk s w p v, D, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨n,hn,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -998,9 +999,10 @@ theorem Wd.moves : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k = som
     · cases h
     next ne =>
     obtain ⟨L',b,de,pe,cl,rg⟩ := Wd.markT w p hn hc
-    obtain ⟨f,mS,mV,le⟩ := Moves.cut n L' b cl
+    obtain ⟨f,mS,mV,le⟩ := Moves.cuts n v L' b cl
     rw [← (funext de : w.den = _)] at mS
-    rw [← (funext fun j => by rw [ctS,Wd.mk_den hn,de,pe] : (Wd.mk s w p).den = ctS n L' b.1.1)] at mV
+    have mV := Eq.mp (congrArg (fun f => Moves f _) (funext fun j => by
+      rw [Wd.mk_den hn,de,pe] : _ = (Wd.mk s w p v).den)) mV
     exact ⟨_,mV,fun X ρ hX hs r er => by
       obtain ⟨c,m,l⟩ := rg hX hs r er
       exact (l.trans (le c m r)).trans ((powF_zero _ r).symm.le.trans (powF_le mS.mono mS.le zero_le r))⟩
@@ -1104,7 +1106,7 @@ theorem Wd.mark : ∀ (e : Wd) (p : List Dir) (o : Bool) {d : ℕ} {D : Desc} {k
   | .ovr _ _ _ _, _, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .nst _ _ _ _, _, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .hi _ _ _, _, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
-  | .mk _ _ _, _, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
+  | .mk _ _ _ _, _, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .cat _ _, .c::_, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .cap _ _, [], _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
   | .cap _ _, .l::_, _, _, _, _, _, hd, _ => by simp [Wd.dep] at hd
@@ -1166,7 +1168,7 @@ theorem Wd.markT : ∀ (e : Wd) (p : List Dir) {n : ℕ} {D : Desc} {k : SKey} {
   | .ovr _ _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .nst _ _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .hi _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
-  | .mk _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
+  | .mk _ _ _ _, _, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cat _ _, [], _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cat _ _, .r::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
   | .cat _ _, .c::_, _, _, _, _, hd, _ => by simp [Wd.depT] at hd
@@ -1213,7 +1215,7 @@ theorem Wd.spine : ∀ (e : Wd) (m : ℕ) {D : Desc} {k : SKey} {c : Cnf}, m+1 �
   | .ovr _ _ _ _, _, _, _, _, w, _ => absurd w (by simp [Wd.wide])
   | .nst _ _ _ _, _, _, _, _, w, _ => absurd w (by simp [Wd.wide])
   | .hi _ _ _, _, _, _, _, w, _ => absurd w (by simp [Wd.wide])
-  | .mk _ _ _, _, _, _, _, w, _ => absurd w (by simp [Wd.wide])
+  | .mk _ _ _ _, _, _, _, _, w, _ => absurd w (by simp [Wd.wide])
 /-- **A closed row acts the same over every base up to its largest part.** -/
 theorem Wd.shuts : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.shut = true → e.inc D k = some c →
     ∃ F, Moves e.den F ∧ ∀ ⦃X : Pat⦄ ⦃ρ : O⦄, Block X ρ → e.has X = true → ∀ r, (ω:O)^r = r →
@@ -1284,7 +1286,7 @@ theorem Wd.shuts : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.shut = true �
     rw [towN_repr] at t0
     exact ⟨_,by rw [Wd.den,if_pos wd]; exact Moves.high ma mg,fun X ρ hX hs r er l =>
       W.pow_const t0 l (rg hX hs r er)⟩
-  | .mk s w p, D, k, c, _, h => by
+  | .mk s w p v, D, k, c, _, h => by
     rw [Wd.inc] at h
     obtain ⟨n,hn,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -1293,11 +1295,11 @@ theorem Wd.shuts : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.shut = true �
     · cases h
     next ne =>
     obtain ⟨L',b,de,pe,cl,rg⟩ := Wd.markT w p hn hc
-    obtain ⟨f,mS,mV,le⟩ := Moves.cut n L' b cl
+    obtain ⟨f,mS,mV,le⟩ := Moves.cuts n v L' b cl
     rw [← (funext de : w.den = _)] at mS
-    rw [← (funext fun j => by rw [ctS,Wd.mk_den hn,de,pe] : (Wd.mk s w p).den = ctS n L' b.1.1)] at mV
-    have t0 := small_ne_zero (dpN_ne n)
-    rw [dpN_repr] at t0
+    have mV := Eq.mp (congrArg (fun f => Moves f _) (funext fun j => by
+      rw [Wd.mk_den hn,de,pe] : _ = (Wd.mk s w p v).den)) mV
+    have t0 := small_ne_zero (rpN_ne n v)
     exact ⟨_,mV,fun X ρ hX hs r er l => by
       obtain ⟨c,m,l'⟩ := rg hX hs r er
       exact mS.pow_const t0 l (l'.trans (le c m r))⟩

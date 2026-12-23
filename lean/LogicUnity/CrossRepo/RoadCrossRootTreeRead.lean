@@ -132,9 +132,12 @@ def shutT (n : ℕ) (rec : Bool → Option Pat → SKey → ℕ → Pat → Opti
           (S.take q)).bind fun c => fin c (towN (g.length-3))
       else none).orElse fun _ =>
     let a := (S.getLastD ([],0)).1.getD 3 0
-    if S = T ++ [nodeRow a (j+T.length)] then (List.range S.length).findSome? fun d =>
-      (rdA (rec false) cs D (T.length+1) d none h x.key j T a).bind fun c => fin c (dpN d)
-    else none
+    (List.range S.length).findSome? fun q =>
+      let V := S.take q
+      let v := S.length-q-1
+      if S = V ++ rowsTo a (j+q) (v+1) then (List.range S.length).findSome? fun d =>
+        (rdA (rec false) cs D (q+1) d none h x.key j V a).bind fun c => fin c (rpN d v)
+      else none
 
 /-- Read a word relative to the step `k`. With `b`, its last part must be in the step `k`. With
 `h = some X`, the rows `X` must be a part or letter of it. -/
@@ -202,7 +205,7 @@ def Wd.At (n : ℕ) : Wd → Prop
   | .ovr s a _ m => s.At n ∧ a.At n ∧ m ≤ n
   | .nst s a b c => s.At n ∧ a.At n ∧ b.At n ∧ c.At n
   | .hi s w _ => s.At n ∧ w.At n
-  | .mk s w _ => s.At n ∧ w.At n
+  | .mk s w _ _ => s.At n ∧ w.At n
 end
 
 def TreesT (n : ℕ) (g : Pat → Option Desc) : Prop :=
@@ -459,7 +462,8 @@ theorem shutT_tree {rec : Bool → Option Pat → SKey → ℕ → Pat → Optio
   swap
   rcases orElse_split h with h|h
   swap
-  · split at h
+  · obtain ⟨y,hy,h⟩ := List.exists_of_findSome?_eq_some h
+    split at h
     swap
     · cases h
     next er =>
@@ -467,7 +471,8 @@ theorem shutT_tree {rec : Bool → Option Pat → SKey → ℕ → Pat → Optio
     obtain ⟨c',hw,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨w,p,aw,dw,iw,ww,pw,sw⟩ := rdA_tree hc (fun q k j S {c} h => hr q k j S h) _ _ _ _ _ _ _ _ hw
     have pw : w.depT p = some d := pw
-    refine ⟨.mk s w p,by rw [Wd.At]; exact ⟨as,aw⟩,by rw [Wd.mk_den pw,dw,sw]; exact er.symm,?_,
+    refine ⟨.mk s w p (S.length-y-1),by rw [Wd.At]; exact ⟨as,aw⟩,by
+      rw [Wd.mk_den pw,dw,sw,take_len hy]; exact er.symm,?_,
       fun hb => by rw [Wd.fin,key_fin ks]; exact q hb,by simp only [Wd.has]; exact ww,rfl⟩
     rw [Wd.inc,pw,Option.bind_some,ks,Option.bind_some,iw]
     exact h
@@ -694,7 +699,7 @@ def Wd.atoms : Wd → List Sp
   | .ovr _ a _ _ => a.atoms
   | .nst _ a b c => (a.atoms ++ b.atoms) ++ c.atoms
   | .hi _ w _ => w.atoms
-  | .mk _ w _ => w.atoms
+  | .mk _ w _ _ => w.atoms
 
 theorem Sp.pos (s : Sp) (j : ℕ) : 0 < (s.step j).length := by
   cases s with
@@ -715,8 +720,8 @@ theorem Wd.pos : ∀ (e : Wd) (j : ℕ), 0 < (e.den j).length
   | .ovr _ a X _, j => by
     rw [Wd.den,Product.placed,List.length_append]; exact Nat.add_pos_left (a.pos j) _
   | .nst _ a b c, j => by rw [Wd.den,nestS,List.length_append]; exact Nat.succ_pos _
-  | .mk s w p, j => by
-    obtain ⟨Z,e⟩ := Wd.mk_ext s w p j
+  | .mk s w p v, j => by
+    obtain ⟨Z,e⟩ := Wd.mk_ext s w p v j
     rw [e,List.length_append]; exact Nat.add_pos_left (w.pos j) _
   | .hi s w N, j => by
     obtain ⟨Z,e⟩ := Wd.hi_ext s w N j
@@ -826,7 +831,7 @@ theorem Wd.occ : ∀ (e : Wd) {k : SKey} {c : Cnf}, KGoodS k → e.inc D k = som
         exact ⟨t,List.mem_append_left _ (List.mem_append_right _ m),e⟩
     · obtain ⟨t,m,e⟩ := Wd.occ a gk hx ea
       exact ⟨t,List.mem_append_left _ (List.mem_append_left _ m),e⟩
-  | .mk s w p, k, c, gk, h, ne => by
+  | .mk s w p v, k, c, gk, h, ne => by
     rw [Wd.inc] at h
     obtain ⟨m,_,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -920,9 +925,9 @@ theorem Wd.occ_rows : ∀ (e : Wd) {s : Sp}, s ∈ e.atoms → ∀ j, ∃ A R,
     rw [Wd.den]
     exact nest_rows (fun s j => x.step j) (fun m => Wd.occ_rows a m) (fun m => Wd.occ_rows b m)
       (fun m => Wd.occ_rows d m) (by simpa only [Wd.atoms,List.mem_append] using h) j
-  | .mk s w p, x, h, j => by
+  | .mk s w p v, x, h, j => by
     obtain ⟨A,R,e⟩ := Wd.occ_rows w h j
-    obtain ⟨Z,z⟩ := Wd.mk_ext s w p j
+    obtain ⟨Z,z⟩ := Wd.mk_ext s w p v j
     exact ⟨A,R ++ Z,by rw [z,← List.append_assoc,e]⟩
   | .hi s w N, x, h, j => by
     obtain ⟨A,R,e⟩ := Wd.occ_rows w h j
@@ -955,7 +960,7 @@ theorem Wd.at_atoms : ∀ (e : Wd) {s : Sp}, e.At n → s ∈ e.atoms → s.At n
     rw [Wd.At] at a
     exact (List.mem_append.mp h).elim (fun h => (List.mem_append.mp h).elim (x.at_atoms a.2.1)
       (y.at_atoms a.2.2.1)) (w.at_atoms a.2.2.2)
-  | .mk _ w _, _, a, h => by rw [Wd.At] at a; exact w.at_atoms a.2 h
+  | .mk _ w _ _, _, a, h => by rw [Wd.At] at a; exact w.at_atoms a.2 h
   | .hi _ w _, _, a, h => by rw [Wd.At] at a; exact w.at_atoms a.2 h
   | .ptr _ x y, _, a, h => by
     rw [Wd.At] at a
@@ -1114,7 +1119,7 @@ theorem Wd.mkpos_ge : ∀ (e : Wd) (p : List Dir) (j : ℕ), j ≤ e.mkpos p j
   | .ovr _ _ _ _, _, j => by simp [Wd.mkpos]
   | .nst _ _ _ _, _, j => by simp [Wd.mkpos]
   | .hi _ _ _, _, j => by simp [Wd.mkpos]
-  | .mk _ _ _, _, j => by simp [Wd.mkpos]
+  | .mk _ _ _ _, _, j => by simp [Wd.mkpos]
 
 /-- A cut leaves the depth below the number of rows. -/
 theorem Wd.dG_lt : ∀ (e : Wd) (p : List Dir) (o : Option Bool) (j : ℕ) {d : ℕ}, e.dG p o = some d →
@@ -1159,7 +1164,7 @@ theorem Wd.dG_lt : ∀ (e : Wd) (p : List Dir) (o : Option Bool) (j : ℕ) {d : 
   | .ovr _ _ _ _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .nst _ _ _ _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .hi _ _ _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
-  | .mk _ _ _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
+  | .mk _ _ _ _, _, o, _, _, h => by cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
 
 theorem rdA_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, StepOK n x) (ok : D.Ok)
     (H : CompAt n g cs D K f) : ∀ (e : Wd) (p : List Dir) (o : Option Bool) (F d : ℕ) (q : Option Pat)
@@ -1303,7 +1308,7 @@ theorem rdA_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, Ste
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
   | .hi _ _ _, _, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
-  | .mk _ _ _, _, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
+  | .mk _ _ _ _, _, o, _+1, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _ => by
     cases o <;> simp [Wd.dG,Wd.dep,Wd.depT] at h
 
 theorem readSp_complete {cs : List SCand} (ok : D.Ok) (H : CompAt n g cs D K f) (g' : KGoodS k')
@@ -1523,7 +1528,7 @@ theorem shutT_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, S
     dsimp only
     rw [if_neg ne,he]
     rfl
-  | mk s w p =>
+  | mk s w p v =>
     rw [Wd.inc] at he
     obtain ⟨m,hm,he⟩ := Option.bind_eq_some_iff.mp he
     obtain ⟨k',hk,he⟩ := Option.bind_eq_some_iff.mp he
@@ -1538,9 +1543,9 @@ theorem shutT_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, S
     obtain ⟨y,hy,ky⟩ := w.occ g' hc' ne
     obtain ⟨t,ht,_,kt,_⟩ := mem y hy k' ky
     have hj : 4 < j := by obtain ⟨_,_,_,_,h4,_⟩ := h; exact h4
-    have e1 := Wd.mk_den (s:=s) hm j
+    have e1 := Wd.mk_den (s:=s) (v:=v) hm j
     rw [e1] at l lK ⊢
-    rw [List.length_append,List.length_singleton] at l lK
+    rw [List.length_append,rowsTo_length] at l lK
     have hd : w.dG p none = some m := hm
     have ih := rdA_complete tg hc ok H w p none ((w.den j).length+1) m q k' _ j g' j' hd h a.2 mem wa hc'
       (by omega) (by omega) (Nat.lt_succ_self _)
@@ -1549,16 +1554,21 @@ theorem shutT_complete {cs : List SCand} (tg : TreesT n g) (hc : ∀ x ∈ cs, S
       obtain ⟨e,a,d,i,_,w⟩ := wordT_tree tg hc f _ _ _ _ _ h
       exact ⟨e,a,d,i,w⟩) _ _ _ _ _ _ _ _ h2
     obtain rfl := Wd.inc_unique ok g' j' h hc' i2 d2
-    have sl : ((w.den j ++ [nodeRow (w.mkpos p j) (j+(w.den j).length)]).getLastD ([],0)).1.getD 3 0 =
+    have sl : ((w.den j ++ rowsTo (w.mkpos p j) (j+(w.den j).length) (v+1)).getLastD ([],0)).1.getD 3 0 =
         w.mkpos p j := by
       have := w.mkpos_ge p j
-      rw [List.getLastD_concat,nodeRow,if_neg (by omega)]; rfl
+      rw [rowsTo_last,← List.append_assoc,List.getLastD_concat,nodeRow,if_neg (by omega)]; rfl
     rw [shutT,List.findSome?_isSome_iff]
     refine ⟨t,ht,?_⟩
     rw [guard_pass (by rw [kt]; exact fi)]
     refine isSome_orElse (isSome_orElse (isSome_orElse (isSome_orElse (isSome_orElse ?_))))
     dsimp only
-    rw [sl,List.dropLast_concat,if_pos rfl]
+    rw [sl]
+    have py := w.pos j
+    have ln : (w.den j ++ rowsTo (w.mkpos p j) (j+(w.den j).length) (v+1)).length-(w.den j).length-1 = v := by
+      rw [List.length_append,rowsTo_length]; omega
+    refine range_hit (m:=(w.den j).length) (by rw [List.length_append,rowsTo_length]; omega) ?_
+    rw [ln,List.take_left,if_pos rfl]
     refine range_hit (m:=m) (by
       have := Wd.dG_lt w p none j hd
       rw [List.length_append]; omega) ?_
@@ -1756,7 +1766,7 @@ theorem wordT_complete (tg : TreesT n g) (hg : FullT n K g) {cs : List SCand}
     rw [wordT]
     exact isSome_orElse (isSome_orElse' (shutT_complete tg hc ok
       (fun e' => wordT_complete tg hg hc ok e' f) _ rfl h a mem fi wa he l lK))
-  | .mk s x p, f+1, b, q, k, L, j, c, gk, jl, h, a, mem, fi, wa, he, l, lK => by
+  | .mk s x p v, f+1, b, q, k, L, j, c, gk, jl, h, a, mem, fi, wa, he, l, lK => by
     refine wordT_value tg hc ok gk jl h he ?_
     rw [wordT]
     exact isSome_orElse (isSome_orElse' (shutT_complete tg hc ok
@@ -1845,7 +1855,7 @@ theorem Wd.atoms_key : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.inc D k = some c →
     obtain ⟨z,hz,_⟩ := Option.bind_eq_some_iff.mp h
     exact (List.mem_append.mp m).elim (fun m => (List.mem_append.mp m).elim (Wd.atoms_key a hx t)
       (Wd.atoms_key b hy t)) (Wd.atoms_key d hz t)
-  | .mk s w p, k, c, h, t, m => by
+  | .mk s w p v, k, c, h, t, m => by
     rw [Wd.inc] at h
     obtain ⟨_,_,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -1928,11 +1938,11 @@ theorem Wd.has_rows : ∀ (e : Wd) {X : Pat}, e.has X = true → ∃ s ∈ e.ato
       · exact ⟨s,m,.inl h⟩
       · exact go m (nest_rows (p:=False) (q:=False) (r:=True) (fun _ => Product.placed s.step X)
           (fun h => h.elim) (fun h => h.elim) (fun _ => h) (.inr trivial))
-  | .mk s0 w p, X, h => by
+  | .mk s0 w p v, X, h => by
     obtain ⟨s,m,h⟩ := Wd.has_rows w h
     refine ⟨s,m,h.imp id fun h j => ?_⟩
     obtain ⟨A,R,e⟩ := h j
-    obtain ⟨Z,z⟩ := Wd.mk_ext s0 w p j
+    obtain ⟨Z,z⟩ := Wd.mk_ext s0 w p v j
     exact ⟨A,R ++ Z,by rw [z,← List.append_assoc,e]⟩
   | .hi s0 w N, X, h => by
     obtain ⟨s,m,h⟩ := Wd.has_rows w h
