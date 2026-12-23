@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitLitNormal
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitLitLong
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitInnNormal
 
@@ -250,6 +251,20 @@ theorem club_measure {Ω : Type u} [LinearOrder Ω] {M : Measured Ω} {B : Type 
 /-- The sets that contain a club of θ, as sets. -/
 def clubZ (θ : Cardinal.{u}) : Set ZFSet.{u} := {y | y ⊆ θ.ord.toZFSet ∧ {a : Ordinal.{u} | a.toZFSet ∈ y} ∈ clubs θ}
 
+theorem low_clubZ (hc : place c = θ.ord) : low (place c) (clubZ θ) = clubs θ := by
+  ext Y
+  have : {a : Ordinal.{u} | a.toZFSet ∈ os (place c) Y} = Y ∩ Iio θ.ord := by
+    ext a; rw [mem_setOf_eq, Rel.mem_os, hc]
+    exact ⟨fun ⟨b, h1, h2, h3⟩ => Ordinal.toZFSet_injective h3 ▸ ⟨h2, h1⟩, fun k => ⟨a, k.2, k.1, rfl⟩⟩
+  change os _ Y ∈ clubZ θ ↔ _
+  rw [clubZ, mem_setOf_eq, this]
+  constructor
+  · rintro ⟨-, C, hC, s⟩; exact ⟨C, hC, s.trans inter_subset_left⟩
+  · rintro ⟨C, hC, s⟩
+    refine ⟨fun z hz => ?_, C, hC, subset_inter s hC.1⟩
+    obtain ⟨a, ha, -, rfl⟩ := Rel.mem_os.mp hz
+    exact Ordinal.toZFSet_mem_toZFSet_iff.mpr (hc ▸ ha)
+
 /-- **The club filter as an example**, if there is a normal measure on all subsets of some Ω: for a regular uncountable θ and an ample E above θ. -/
 theorem club_normal {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω] (U : NormalMeasure Ω) : ∃ (θ : Cardinal.{u}) (E : Ordinal.{u}),
     θ.IsRegular ∧ ℵ₀ < θ ∧ Ample E ∧ θ.ord < E ∧ NormalAt (clubZ θ) θ.ord E := by
@@ -259,21 +274,29 @@ theorem club_normal {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω] (U : Norma
   refine ⟨θ, E, r, h, hE, l, ?_⟩
   have hE' : Ample (typeLT E.ToType) := by rw [tE]; exact hE
   have m := club_measure (c := c) (ofRule J U pairRule) r h f (ofRule_obeys J U pairRule) (hE'.limC (pos_type c)) (by rw [tE]; exact len) hc
-  have e : low (place c) (clubZ θ) = clubs θ := by
-    ext Y
-    have : {a : Ordinal.{u} | a.toZFSet ∈ os (place c) Y} = Y ∩ Iio θ.ord := by
-      ext a; rw [mem_setOf_eq, Rel.mem_os, hc]
-      exact ⟨fun ⟨b, h1, h2, h3⟩ => Ordinal.toZFSet_injective h3 ▸ ⟨h2, h1⟩, fun k => ⟨a, k.2, k.1, rfl⟩⟩
-    change os _ Y ∈ clubZ θ ↔ _
-    rw [clubZ, mem_setOf_eq, this]
-    constructor
-    · rintro ⟨-, C, hC, s⟩; exact ⟨C, hC, s.trans inter_subset_left⟩
-    · rintro ⟨C, hC, s⟩
-      refine ⟨fun z hz => ?_, C, hC, subset_inter s hC.1⟩
-      obtain ⟨a, ha, -, rfl⟩ := Rel.mem_os.mp hz
-      exact Ordinal.toZFSet_mem_toZFSet_iff.mpr (hc ▸ ha)
+  have e := low_clubZ hc
   have := (normalAt_iff (V := clubZ θ) hE').mpr ⟨by rw [hc]; exact fun _ h => h.1, e ▸ m⟩
   rwa [hc, tE] at this
+
+/-- **After 9c3978a**: for each structure of section 7 with an ample δ, the club filter on θ is a normal measure for the level at the length
+of the iterate, if this length is above θ. -/
+theorem club_iterate {U : Set (Set Ordinal.{u})} (hA : Ample (typeLT A)) (m : IsMeasure c U) (r : θ.IsRegular) (h : ℵ₀ < θ)
+    (small : (inner (hA.limC (pos_type c)) m).size < θ) [WellFoundedLT ((innerShort (hA.limC (pos_type c)) m).Iter (Stage θ))]
+    (l : θ.ord < typeLT ((innerShort (hA.limC (pos_type c)) m).Iter (Stage θ))) :
+    NormalAt (clubZ θ) θ.ord (typeLT ((innerShort (hA.limC (pos_type c)) m).Iter (Stage θ))) := by
+  have am := iter_ample hA m r h small
+  obtain ⟨d, hd⟩ := place_onto (A := (innerShort (hA.limC (pos_type c)) m).Iter (Stage θ)) l
+  have k := club_measure (c := d) (innerShort (hA.limC (pos_type c)) m) r h small (innerShort_obeys (hA.limC (pos_type c)) m)
+    (am.limC (pos_type d)) le_rfl hd
+  have := (normalAt_iff (V := clubZ θ) am).mpr ⟨by rw [hd]; exact fun _ h => h.1, (low_clubZ hd).symm ▸ k⟩
+  rwa [hd] at this
+
+/-- The hypotheses of `iter_ample` and `iter_sets` can be met, with δ above θ, from one normal measure on all subsets. -/
+theorem met {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω] (W : NormalMeasure Ω) : ∃ (θ : Cardinal.{u}) (A : Type u) (_ : LinearOrder A)
+    (_ : WellFoundedLT A) (c : A) (U : Set (Set Ordinal.{u})) (hA : Ample (typeLT A)) (m : IsMeasure c U), θ.IsRegular ∧ ℵ₀ < θ ∧
+      θ.ord < typeLT A ∧ (inner (hA.limC (pos_type c)) m).size < θ ∧ WellFoundedLT ((innerShort (hA.limC (pos_type c)) m).Iter (Stage θ)) := by
+  obtain ⟨θ, A, _, _, c, W', hA, -, r, h, l, am, s⟩ := normal_long W
+  exact ⟨θ, A, _, _, c, _, am, ofNormal W', r, h, l, s, ofNormal_wellFounded W' hA⟩
 end Club
 
 #print axioms normalAt_ofZ
@@ -283,4 +306,10 @@ end Club
 #print axioms complete
 #print axioms club_measure
 #print axioms club_normal
+#print axioms club_iterate
+#print axioms met
+#print axioms move
+#print axioms iter_limC
+#print axioms iter_ample
+#print axioms iter_sets
 end LogicUnity.CrossRepo.MainCoitPart.Audit24
