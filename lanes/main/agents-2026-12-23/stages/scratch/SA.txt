@@ -1,0 +1,57 @@
+! Track A, universal algebra and maps between models: the entries of the column "Has"
+! `Leveled` says that Laver's F is total. A normal measure occurs as `U : NormalMeasure Ω` through a
+! representation `D : Representation U Y`. A moving map of a rank occurs as `z : (universeAlgebra ho).A`.
+## Under total F, an initial model with composition (A-R1629)
+@ RealizeQiUniversality initiality initial_model
+Under total F: exactly one map from the model on ℕ into any pointed algebra with Laver's laws on a
+well-order.
+@ RealizeQiUniversality injective initial_injective
+The map is injective.
+@ RealizeQiUniversality equality word_problem
+Equality of two expressions is agreement of all their table entries.
+## Ordered-list idempotents and tables over a normal measure (A-R1671)
+@ RealizeObserverIdem exact_cut cuts_are_idempotents
+The comparisons on sets of points are the comparisons by idempotent ultrafilters on lists. The
+representation of the seed dilator, given by a normal measure, is a datum of the statement.
+@ RealizePairRepresentation iterate seed_representation
+Every normal measure on a well-order has a representation as it is used here: its iterated ultrapower.
+## The equivalences without a hypothesis (A-R1672)
+@ RealizeObserverRaw realization names_realized
+A tape with its rows is realized by names (idempotent ultrafilters on lists) iff it has an admitted
+finite chart. No measure and no totality.
+@ RealizeObserverRaw orbit_realization orbit_realized
+The same with one more actor that visits all positions, against charts on the critical orbit.
+@ RealizeObserverRaw names_supply all_names_iff_supply
+All valid tapes are realized by names iff there are finite charts at every positive input.
+@ RealizeObserverRaw names_F all_orbits_iff_total
+All valid tapes are realized with the extra actor iff Laver's F is total. The theorem is an
+equivalence; it does not say that either side holds.
+@ RealizeObserverStrength generator_iff generator_iff_total
+The generator carries every proper name to a proper name iff Laver's F is total.
+% Finite P → Finite => RealizeObservers.Finite P → RealizeObservers.Finite
+@ RealizeObserverSolver solve finite_solver
+Let θ i be a name with profile i. For finitely many row conditions with signs, a program decides
+whether one expression meets them all.
+## Product tails, over a normal measure and under total F (A-R1673)
+@ RealizeProductSpectrum finite_spectrum tail_spectrum
+Assume total F. An idempotent that contains all products of all tails can have the finite profile k
+iff the critical index k occurs arbitrarily late. The measure is not used here.
+@ RealizeProductTransfer transfer tail_transfer
+Assume a representation of the seed dilator of a normal measure, total F, and strictly growing
+critical indices. One idempotent, supported on every tail, compares expressions as their values in the
+given model on ℕ, and so do all its images. The images differ from it.
+@ RealizeProductTransfer limit_transfer branch_transfer
+The same for a branch at a limit of tapes, with the hypothesis `AtLimit`.
+## Under I3, predilator fragments (A-R2349 to 2351)
+@ JointPinsWellorderPieceDilator well_ordered fragment_wellordered
+`z` is a moving elementary map of the rank (I3); total F enters as the presentation `L`. The part of
+the critical predilator with at most k weights above d preserves well-orders.
+@ JointPinsWellorderPieceNormal normal fragment_normal
+The part is normal if d is at least the critical point or k is positive.
+@ JointPinsWellorderPieceArity full_finite fragment_agrees
+On finite orders of size at most m+k the part with cap κₘ is the whole predilator.
+@ JointPinsWellorderPieceRank part_type fragment_type
+On ω₁ the part has order type ω₁, under the same condition on d and k.
+@ JointPinsWellorderPieceTest critical_iff fragments_test
+The whole predilator passes the countable test iff, for some presentation, the parts have upper maps
+that fit together. Whether they do is open.

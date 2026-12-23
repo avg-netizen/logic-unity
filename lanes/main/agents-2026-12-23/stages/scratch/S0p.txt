@@ -1,0 +1,41 @@
+! Stage 0+, order three below (b+1)·ω^ω: the entries of the column "Has"
+! `a` and `b` are the first pair with the third relation; `openBound b` is (b+1)·ω^ω.
+## Comparison when either value is below (b+1)·ω^ω (A-R2245 to 2251)
+@ LineagesComparison first_full_range first_pair_exists
+A first pair exists in the canonical presentation with three relations, and with it the first
+comparison, for values below (b+1)·ω.
+@ LineagesUnion union_comparison comparison_below
+The test and the comparison are computable. The comparison is right whenever one of the two values
+is below (b+1)·ω^ω. Above that bound nothing is said.
+@ LineagesScale openBound_eq bound_is_power
+The bound written out.
+@ LineagesRunIndex calibrated_run order_type_below
+The canonical values below the bound have order type (O+1)·ω^ω, with O the Buchholz ordinal.
+## Signed positions (A-R2233 to 2238)
+@ LineagesBaseCore signed_two signed_core_two
+With two relations and their marks, the core is the segment below C.
+@ LineagesBaseCore three_relative signed_core_three
+With three relations, the part of the core up to b is the segment below C and the anchored part.
+@ LineagesLimitBlocks ii7_signed_interval signed_core_interval
+In the canonical presentation the signed core for three relations contains every ordinal below
+`horizon`, which is C·ω^(ω²).
+@ LineagesRepetition restart_core_iff signed_core_repeats
+Below (b+1)·ω the core consists of copies of its first part, for three or more relations.
+@ LineagesRepetition beyond_unmarked unmarked_type_beyond
+For three or more relations the order type of the unmarked values exceeds (O+1)·ω.
+@ LineagesRepetition beyond_signed signed_type_beyond
+The order type of the signed core exceeds C·ω^(ω²)·ω.
+@ LineagesRestriction signed_agree signed_restriction
+Below the core bound for m relations the marks for m relations are the same in every presentation
+with more of them.
+## Well-quasi-order criteria on height ideals (A-R2229 to 2231)
+@ LineagesClassification exact_iff embedding_wqo_iff
+For a class of codes closed under smaller heights: exact embedding is a well-quasi-order iff the
+heights are bounded.
+@ LineagesClassification covering_iff covering_wqo_iff
+The same for covering, with a bound only for the codes in which the last relation is active.
+@ LineagesUniform mixed_bounded mixed_covering
+Codes with different numbers of relations, covering: a uniform bound suffices.
+@ LineagesLastRow mixed_exact_iff mixed_embedding_iff
+Codes with different numbers of relations, exact embedding: a uniform bound and a bound on the
+number of relations are necessary and sufficient.

@@ -1,0 +1,38 @@
+! Stage 3, one measure and coiteration: the entries of the column "Has"
+! Every theorem speaks about given normal measures on well-orders. No measure is shown to exist and
+! no pair in Mitchell's order is shown to exist.
+## Dependent names decide Mitchell's order (A-R1495)
+@ MeasureDependentMitchell mitchell_pair_decision name_or_difference
+For two normal measures and one candidate name defined on a large set: the name represents W below U,
+or one set tells the two apart at every seed. This is a dichotomy for the given name. If it fails,
+another name may still represent W below U; no program finds a name.
+@ MeasureDependentMitchell exists_mitchellLT_iff_concentrates_on_measurables predecessor_iff
+U has a predecessor in Mitchell's order iff U concentrates on points that carry a normal measure.
+@ MeasureDependentMitchell mitchellLT_wellFounded mitchell_wellfounded
+Mitchell's order is well-founded on any well-order.
+## Small coiteration (A-R1521)
+@ CoiterateSmallMeasures coiter_terminates_small_measures small_agreement
+Two structures, each with one normal measure and fewer than θ predicates for each finite number of
+seeds, agree at a stage below θ. Here θ is regular and uncountable. Agreement is the relation
+`StageAgreed` of the module, for linear iteration with constant names.
+@ CoiterateSmallMeasures coiter_terminates_countable countable_agreement
+For countably many predicates the stage is countable.
+@ DotMeasureGuardedComparison agrees_omega_without_smallness agreement_is_automatic
+At the stage ω the relation `StageAgreed` holds for any two structures, with no condition on their
+size. So the two theorems before are weak: with constant names and finite supports, agreement at a limit
+stage is automatic. They do not say that the two iterates become comparable.
+## The guarded comparison on finite depth (A-R1588)
+@ DotMeasureGuardedComparison first_agreement_omega guarded_first_stage
+If a set of finite depth separates two measures, the first agreement is at the stage ω.
+@ DotMeasureGuardedComparison mitchell_pair_first_agreement guarded_pair
+For W below U with W of exact finite depth the first agreement is at ω. The pair is a hypothesis.
+@ MeasureFiniteDepthTransport canonical_depth_separation depth_separates
+The next depth set separates W from U then.
+## Transfinite Mitchell rank below the order type (A-R1610)
+@ MitchellRankTransfinite le_rank_iff rank_at_least
+For α below the order type of the well-order: the rank of U is at least α iff the set of depth α is
+large.
+@ MitchellRankTransfinite rank_eq_iff rank_exactly
+The exact rank, for α+1 below the order type. At or above the order type nothing is said.
+@ MitchellRankTransfinite nat_le_rank_iff rank_finite
+At finite levels these are the sets of the earlier family.

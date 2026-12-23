@@ -1,0 +1,57 @@
+! Stage 2c, all valid tapes: the entries of the column "Has"
+! Hypotheses that occur: a moving elementary map of a limit rank (`RankEmbedding`, `MovesObject`),
+! a normal measure, Laver's F total (`Leveled`), or a rank for the one root (`HasRankRaw`, `Ranked`).
+## Validity decidable
+@ RawValidCallOrder valid_iff_syntax validity
+Validity of a tape is given by a program.
+## Ranks for every valid tape
+@ JointPinsRankMeasure rank_all ranks_from_map
+From a moving elementary map of a limit rank (A-R1839).
+@ SubtleOmegaMeasurable ranked_of_normalMeasure ranks_from_measure
+From a normal measure on a well-order.
+## Comparison of names of one root: stable roots (A-R2022)
+`Ready P` means: P is valid, stable and has a rank.
+@ BOPathSuccessorComparison earlier_iff stable_compare
+The scan compares names below a valid stable ranked root as their ranks.
+@ BOPathSuccessorCanonical Ready.exact stable_names
+Exactly one accepted number for each ordinal below the rank, and for no other ordinal.
+## Comparison of names of one root: finitely many unstable tapes in the cone
+@ RoadCrossRootBasesUnstCone tameB_spec tame_test
+With enough fuel the test decides whether the condition `Tame` holds.
+@ RoadCrossRootBasesTame tameP_pr tame_primitive
+The test is primitive recursive.
+@ RoadCrossRootBasesUnstCone tame_compare tame_compare
+For a valid ranked root that passes the test the scan compares names as their ranks.
+@ RoadCrossRootBasesTame Tried.exact tame_names
+The canonical names for such roots.
+@ RoadCrossRootBasesTame Tried.iso tame_iso
+The accepted names in the order of the scan are the ordinals below the rank.
+## The exact condition, and a second comparison
+@ RoadCrossRootBasesExact fit_iff exact_condition
+For a valid ranked root the scan is right iff it is right between any two children of each unstable
+limit tape that is reached. No decision procedure is given for this condition.
+@ RoadCrossRootBasesExactNew ncmp_sound second_compare
+Any answer of the second comparison is right, at every valid ranked root.
+@ RoadCrossRootBasesExactFive four_no_answer second_silent
+At one root with five rows it gives no answer for some names. The rank of the root is a hypothesis.
+## Where the scan is wrong
+@ RoadCrossRootBasesUnst stable_needed wrong_six
+A root with six rows and rank ω where the scan is wrong; no hypothesis.
+@ RoadCrossRootBasesTameFive five_iff wrong_five
+With at most five rows the scan fails exactly at two roots. Their ranks are hypotheses.
+@ RoadCrossRootWqoFive least_five_measure wrong_five_measure
+Under a normal measure five is the least number of rows of a failing root.
+@ RoadCrossRootWqoFiveRank least_five_rank wrong_five_map
+The same under a moving elementary map of a limit rank.
+## All pointwise-minimal charts, under total F
+@ RealizeTapeFront exact_front minimal_charts
+A finite list contains exactly the pointwise-minimal charts of a valid tape. Total F is needed.
+## Names with comparison on the class `CompositeInput` (A-R2419, 2420)
+@ RoadCrossRootComposite transComposite_domain composite_domain
+The translation answers, with some fuel, exactly on the class.
+@ RoadCrossRootComposite transComposite_sound composite_right
+What it returns denotes the rank of the tape. The base is the epsilon base.
+@ RoadCrossRootCompositeCanonical transFirst_spec composite_first
+The normal form is the first name of the rank.
+@ RoadCrossRootCompositeCanonical transFirst_compare composite_compare
+Two results are compared as the ranks.

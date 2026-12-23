@@ -1,0 +1,17 @@
+⚠ [12949/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStage0 (3.4s)
+✔ [13156/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStageThree (3.2s)
+✔ [13609/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStage2b (5.7s)
+⚠ [13618/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStage2c (12s)
+✔ [13619/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStageMeasure (3.1s)
+⚠ [13621/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStageRank (13s)
+✔ [13634/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStageNotes (2.5s)
+⚠ [13640/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStageAlgebra (6.1s)
+✔ [13641/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStage (4.5s)
+Build completed successfully (13641 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 551212 kB
+axiom audit (AxS.lean): 178 declarations, axioms ['Classical.choice', 'Quot.sound', 'propext']
+rebuild after a change of one docstring in MainStageNotes:
+✔ [13640/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStageNotes (2.4s)
+✔ [13641/13641] Built LogicUnity.CrossRepo.RoadCrossRootMainStage (4.4s)
+Build completed successfully (13641 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 513200 kB

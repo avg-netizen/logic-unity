@@ -1,0 +1,77 @@
+! Stage 2b, Mixed tapes: the entries of the column "Has"
+! `Jumps T F` says that T is a family of base steps whose blocks compute the function F.
+! It is a condition on the presentation; the last theorem gives the member with F = ε.
+## Recognition from the raw tape
+@ PointerCoverParseTape decode_spec tape_recognized
+The parser accepts a raw tape iff it is the tape of a legal Mixed term.
+## Exact comparison
+@ PointerCoverParseCompare compare_domain compare_answers
+The comparison of raw tapes answers exactly on the two languages.
+@ PointerCoverParseCompare compare_correct compare_right
+Its answer is the comparison of the two ranks.
+## Structural well-quasi-order
+@ PointerCoverParseWqo covers_wqo tapes_wqo
+The structural covering relation on the tapes is a well-quasi-order.
+@ PointerCoverParseWqo covers_mono tapes_wqo_monotone
+It respects ranks.
+## A canonical representative of least depth
+@ PointerCoverNormalTape standard_exists canonical_exists
+Every tape of the language has a canonical one of the same rank.
+@ PointerCoverNormalTape standard_unique canonical_unique
+Two canonical tapes of the same rank are equal.
+@ PointerCoverNormalOptimal canonical_minimum canonical_least_depth
+A term whose rank is at least as large needs at least the depth of the canonical term.
+## Literal base change
+@ PointerCoverNormalIso changeBase base_change
+Changing the base steps is an order isomorphism of the canonical tapes.
+## The exact order type of positions
+@ PointerCoverTypeExact qi_type positions_type
+The canonical codes over the epsilon steps, in the order of their ranks, have as order type the
+first fixed point of the function φ(1,0,0,x). This counts ranks without repetition.
+@ PointerCoverTypeExact supported_type positions_type_all
+The same type for every family of base steps that computes some function F.
+@ BOPathArityDerivative epsilon_jump epsilon_member
+The member that all statements with `Jumps T F` can be used with: the epsilon steps.
+## The ranked β-calculus (A-R2313)
+@ PointerCoverBetaCalculus moving_derivable_iff beta_ranks
+Derivations ranked by canonical tapes are the derivations ranked by the ordinals of those tapes.
+@ PointerCoverBetaCalculus moving_cut_free beta_cut_free
+Cuts are removed, and one computed tape bounds the new derivation. Derivability, not a program.
+@ PointerCoverBetaCalculus moving_consistent beta_consistent
+The empty sequent has no pseudo-derivation with these ranks.
+@ PointerCoverBetaCalculus qi_wf_iff_consistent beta_reversal
+An order on the canonical codes is well-founded iff it gives no pseudo-derivation of the empty sequent.
+## A chain name for the exact rank (A-R2404 to A-R2410)
+@ RoadCrossRootTotal mixedName_domain chain_name_domain
+A name is returned exactly on the recognized tapes.
+@ RoadCrossRootTotal mixedName_spec chain_name_exact
+The name denotes the exact rank, is in the least root with a name for it, and is compared rightly.
+@ RoadCrossRootTotal mixedName_eq chain_name_equal
+Equal names mean equal ranks.
+@ RoadCrossRootCanonical canonicalName_spec chain_name_first
+The canonical name is the first name of the rank.
+@ RoadCrossRootEmbedding codeName_before chain_name_order
+On canonical codes the names are ordered as the codes.
+@ RoadCrossRootEmbedding exact_root_cofinal chain_name_cofinal
+Above every accepted name there is the name of a Mixed code in the same root.
+## A translator that runs
+@ RoadCrossRootWalkCompile transMixedR_sound runs_right
+What the translator returns, at any fuel, is an accepted walk and denotes the rank of the tape.
+@ RoadCrossRootWalkCompile transMixedR_total runs_total
+On the tape of a legal term it returns a walk from some fuel on. The fuel has no stated bound.
+@ RoadCrossRootWalkCompile transMixedR_domain runs_domain
+It answers with some fuel exactly on the recognized tapes.
+@ RoadCrossRootWalkNormal qiNormalizeC_sound normal_right
+The normal form denotes the same ordinal in the least possible root.
+@ RoadCrossRootWalkNormal qiNormalizeC_halts normal_total
+It is returned from some fuel on.
+@ RoadCrossRootWalkNormal qiNormalizeC_iff normal_compares
+Two normal forms are equal iff the ordinals are.
+@ RoadCrossRootWalkExec first_exec run_example
+An executed translation, checked by the kernel.
+@ RoadCrossRootWalkNormalRun translate_normal run_normal_example
+An executed translation followed by the normal form.
+## The least chart of the stem
+@ RoadStem256 stem_least stem_chart
+No hypothesis: the stem has the pointwise-least chart [0,1,2,4,256]. This is one tape; least charts
+of Mixed tapes in general are not claimed.
