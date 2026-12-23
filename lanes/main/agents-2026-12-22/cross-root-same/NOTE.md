@@ -105,3 +105,16 @@ Lake builds exit 0 (6269 and 6270 jobs). Axiom audit 16/16 for these two modules
 `exN` alone must not be used for a list that ends with a row to the outermost start; `all_rows` splits those off.
 
 Lake build exit 0 (6271 jobs). Axiom audit 11/11.
+
+## Ranks of the tapes [Lean] (`RoadCrossRootSameRank`)
+
+- `rows_rank`: over a described base, a described word with a cut (with or without earlier rows to it), then **any** list of rows whose first one
+  goes to the cut. The rank is `G(offset + c·ω^E)`: `G` the normal function of the step, `c` the amount of the word,
+  `E = rowE n z r` a computed notation from the number of enclosing starts, the earlier rows and the targets.
+- `rows_lt_iff`: over the same base and word the ranks are ordered **exactly** as the exponents, so `NONote.cmp` decides the order.
+- `rowE_chain` [computation in the kernel]: a strictly increasing chain of nine lists with three enclosing starts.
+
+So the ranks are known although the class has no constructor for rows to intermediate starts. Not given: a reader that finds the word and
+the starts in a raw tape of this kind, and words between such rows at the level of ranks (the law `Moves.every_exp` has them).
+
+Lake build exit 0 (6272 jobs). Axiom audit 5/5.
