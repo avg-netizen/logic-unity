@@ -1,0 +1,38 @@
+== MainClass: 
+== MainJoint: /home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootMainJoint.lean:60:52: error(lean.unknownIdentifier): Unknown identifier `x`
+
+--
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootMainJoint.lean:60:100: error(lean.unknownIdentifier): Unknown identifier `x`
+== MainNames: 
+== MainMore: 
+== MainOpen: 
+== MainComp: 
+== OpsNestMain: 
+== OpsNestAnti: 
+== OpsNestCov: 
+== OpsLiftMain: 
+== OpsLiftStat: 
+== OpsLiftGap: 
+== OpsLiftAnti: 
+== OpsCountClosed: 
+== OpsCountFive: 
+== OpsCountMap: 
+== OpsEdgeMain: /home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsEdgeMain.lean:189:46: error(lean.unknownIdentifier): Unknown identifier `k'`
+
+--
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsEdgeMain.lean:202:32: error(lean.unknownIdentifier): Unknown identifier `k'`
+== WqoZtree: 
+== WqoZlow: 
+== BasesExact: /home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootBasesExact.lean:379:73: error(lean.unknownIdentifier): Unknown identifier `N`
+
+--
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootBasesExact.lean:379:97: error(lean.unknownIdentifier): Unknown identifier `N`
+== BasesExactNew: /home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootBasesExactNew.lean:401:47: error(lean.unknownIdentifier): Unknown identifier `f`
+
+--
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootBasesExactNew.lean:403:28: error(lean.unknownIdentifier): Unknown identifier `f`
+== BasesExactFive: 
+== BasesTame: 
+== BasesUnstCone: 
+== WqoFive: 
+== WqoFit: 

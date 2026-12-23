@@ -25,7 +25,7 @@ theorem pred_of {α : Type} [Primcodable α] {p : α → Prop} {f : α → Bool}
 /-- **Validity is decidable by a computable test.** -/
 theorem valid_computable : ComputablePred Valid := pred_of c_patternSyntax fun _ => valid_iff_syntax.symm
 theorem case_computable : Computable Raw.case := by comp
-/-- Copying, completion of one row, and rule 3 (copy, then complete all rows of odd length above 3). -/
+/-- Copying, completion of one row, and rule 5 (copy, then complete all rows of odd length above 3). -/
 theorem copied_computable : Computable Raw.copied := by comp
 theorem completion_computable : Computable₂ Raw.fullcomp := by comp
 theorem M_computable : Computable Raw.M := by comp

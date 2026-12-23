@@ -21,7 +21,7 @@ Three new modules `RoadCrossRootBases{Tame,TameFive,TameCount}` (namespace `…C
 - **`six_free`**: row 3 = `(2,3,4)`, `(0,2,3,4)` or `(1,2,3,4)` with step 1: no successor tape is reached, by any calls, ranked or not. So there is nothing to compare. Proof:
   - a successor tape ends with a row of five entries;
   - `noFive_free`: a valid tape without a row of five entries never gets one. Copying keeps the length of a row, and completing a row of seven or more entries gives only longer rows;
-  - `limit_free`: in these roots every row of five entries gets a new entry when it is completed (`AllGrow`, kept by copying). The first call is by rule 2, the second by rule 3, and after that no row of five entries is left (`completed_noFive`).
+  - `limit_free`: in these roots every row of five entries gets a new entry when it is completed (`AllGrow`, kept by copying). The first call is by rule 4, the second by rule 5, and after that no row of five entries is left (`completed_noFive`).
 - `Fit` includes "ranked", so `five_not_fit` alone would also hold for a root without a rank; the content is in `five_wrong`.
 - **`five_not_fit`**, `five_wrong`: `rootF 3`, `rootF 4`, that is `(0,1,2,3,4) (0,1,3,4,5) (0,1,2,c,5,6)` with steps 2, 2, 3 after the two base rows, c = 3, 4. If such a root is ranked, then
   - two addresses, one through call 0 and one through call 1, lead to the same successor tape, and the scan says that the first is earlier;
@@ -47,3 +47,5 @@ Three new modules `RoadCrossRootBases{Tame,TameFive,TameCount}` (namespace `…C
 - Whether `rootF 3` and `rootF 4` have a rank without a hypothesis.
 - Which roots that fail the test are counterexamples. Not all, also among those with names: `fit_not_tame` in `WqoFit` (audit-15). `Clash.wrong` gives it for roots with the data of `Clash`.
 - Canonical names for `limR` with `countEarlier` in place of the scan; a comparison for other roots that fail the test.
+
+Correction, 23 December, audit 16: the rules are now numbered as in the exposition, section 1 (before: 2, 3 for rules 4, 5).

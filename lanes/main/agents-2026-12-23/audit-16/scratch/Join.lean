@@ -1,0 +1,41 @@
+import LogicUnity.CrossRepo.RoadCrossRootMain
+import LogicUnity.CrossRepo.RoadCrossRootMainComp
+import LogicUnity.CrossRepo.RoadCrossRootMainOpen
+import LogicUnity.CrossRepo.RoadCrossRootWqoOpen
+import LogicUnity.CrossRepo.RoadCrossRootOpsLiftGap
+import LogicUnity.CrossRepo.RoadCrossRootOpsLiftAnti
+import LogicUnity.CrossRepo.RoadCrossRootOpsNestAnti
+import LogicUnity.CrossRepo.RoadCrossRootOpsCountFive
+import LogicUnity.CrossRepo.RoadCrossRootOpsCountNine
+import LogicUnity.CrossRepo.RoadCrossRootWqoZlow
+import LogicUnity.CrossRepo.RoadCrossRootBasesExactFive
+import LogicUnity.CrossRepo.RoadCrossRootBasesTameFive
+import LogicUnity.CrossRepo.RoadCrossRootWqoFiveRank
+import LogicUnity.CrossRepo.RoadCrossRootOpsCountMap
+import LogicUnity.CrossRepo.RoadCrossRootOpsEdgeMain
+import LogicUnity.CrossRepo.RoadCrossRootBasesTameCount
+open LogicUnity.CrossRepo.RoadCrossRoot Calc.Gen Calc.Gen.Count
+#check @class_closed5
+#check @growth_iff
+#check @covL_joins
+#check @Tame
+#print Tame
+#print Fit
+#check @tame_compare
+#check @Tried.exact
+#check @Tried.iso
+#print Tried
+#check @tame_iff
+#check @tameB_spec
+#check @tameP_pr
+#check @tameP_eq
+#check @five_iff
+#check @least_five_measure
+#check @growth_gap
+#check @region_occurs
+#check @class_map
+#check @stable_needed
+#print Names
+#check @coverage
+def P1 := [Cla.tree,.ordZ,.ordP,.ordW,.ordK,.ordC,.ordA]
+#eval [Op.del,.succ,.trans,.limit,.first,.comp,.sum,.parts].map fun o => P1.map fun c => ans5 c o

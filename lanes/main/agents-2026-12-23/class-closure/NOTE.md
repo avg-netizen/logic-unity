@@ -9,8 +9,8 @@ Modules `RoadCrossRootOpsCountClosed`, `RoadCrossRootOpsCountNine` (new; nothing
 
 | closed under | rec. | Z | P | W | K | C | A |
 |---|---|---|---|---|---|---|---|
-| the call by rule 2 | yes | yes | yes | yes | yes | yes | yes |
-| the call by rule 3 | yes | yes | yes | yes | yes | yes | yes |
+| the call by rule 2 | yes (there is none) | yes | yes | yes | yes | yes | yes |
+| the call by rule 3 | yes (there is none) | yes | yes | yes | yes | yes | yes |
 | the call by rule 5 | open | open | open | open | open | open | open |
 | all calls by rule 4 | no | no | no | no | open | open | no |
 | first rows (at least 2) | no | no | no | no | no | no | no |
@@ -51,3 +51,5 @@ A call can lead out of all classes, and not only to the next larger one.
 Ranks; ω-pointers over bodies that are not isolated; the 9 open cells; the parts of a sum whose left part is not stable; least lengths of the tapes shown.
 
 Checks: `scratch/build-summary.log` (214 and 49 constants, at most `propext`, `Classical.choice`, `Quot.sound`; about 65 s and 4 GB, 50 s and 3 GB). Programs in `scratch/`: `Op.lean`, `Wk.lean`, `Mx.lean`, `Sx.lean`, `T9.lean`, `Cp.lean`; `Wk`, `Mx`, `Sx` and the 9-row run of `T9` were stopped before their lists ended. They only found the tapes; the proof is the kernel's.
+
+Correction, 23 December, audit 16: no tape of the recursive class falls under rule 2 or 3 (`tree_no_del` in `audit-16/scratch/Vac.lean`), so these two cells are empty statements, like the last row.

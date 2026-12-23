@@ -6,7 +6,7 @@ New modules: `RoadCrossRootMainComp` (the theorems to read), over `RoadCrossRoot
 
 | Programs | Theorem |
 |---|---|
-| validity, `Raw.case`, copies, copying, completion, rule 3, `rawStep` | `valid_computable`, `case_computable`, `copies_computable`, `copied_computable`, `completion_computable`, `M_computable`, `step_computable` |
+| validity, `Raw.case`, copies, copying, completion, rule 5, `rawStep` | `valid_computable`, `case_computable`, `copies_computable`, `copied_computable`, `completion_computable`, `M_computable`, `step_computable` |
 | runs | `runP_partrec`; on a ranked tape the value is `runK`: `runP_eq` |
 | table, recursive class, comparison there | `tab_computable`, `treeBase_computable`, `compare_computable` |
 | `askB lf` for every computable leaf test `lf`; `askF` | `ask_computable`, `rank_term` |

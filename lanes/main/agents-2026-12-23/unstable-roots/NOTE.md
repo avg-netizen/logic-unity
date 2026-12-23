@@ -7,7 +7,7 @@ Two new modules `RoadCrossRootBases{Unst,UnstCone}` (namespace `…Calc.Gen.Unst
 ## 1. Where the old proof uses stability [read in Lean]
 
 `BOPathSuccessorComparison`, `scan_iff`. Its invariant is that the two tapes at the cursors are nested (one is a prefix of the other). Stability is used in two places:
-- `move_right`: a call of the longer tape keeps the shorter one as a prefix (`stable_step_prefix`). Without stability a call by rule 2 completes rows of the common beginning. This is what fails.
+- `move_right`: a call of the longer tape keeps the shorter one as a prefix (`stable_step_prefix`). Without stability a call by rule 5 completes rows of the common beginning. This is what fails.
 - `before_nil`: a proper prefix has a smaller rank than the longer successor tape (`strict_prefix_iff_paid`).
 
 It is not used for the existence of names (`exists_name`) or for the order of siblings. Tapes for a rank are not unique in a cone and need not be; only equal tapes have to have equal ranks.
@@ -21,16 +21,16 @@ It is not used for the existence of names (`exists_name`) or for the order of si
   - `0,0,0` and `1,0^12` lead to the same tape, and the scan says that the first is earlier (`scan_false_less`).
 - **`rows_not_rank`**: this cone has a tape with 14 rows and rank 8 and a tape with 15 rows and rank 7. The first is not completed, the second is.
 
-Reason: the shorter child still has the row that is not completed, while the longer one went through rule 2, so the two cursors stand at tapes that are not nested.
+Reason: the shorter child still has the row that is not completed, while the longer one went through rule 5, so the two cursors stand at tapes that are not nested.
 
 **Is it the smallest?** Not proved. With at most four rows no root can fail: every one passes the test of section 3 [Lean, later: `eight_iff`, `four_fit`]. With five rows exactly eight valid tapes do not pass it; random walks (25 for each root, up to 1500 calls and 400 rows, `five.py`) met no successor tape at all, so no names to compare, and they are **undecided**. Among the 1227 six-row candidates (limit over an unstable tape) only 59 gave two names that could be evaluated; two of them show a reversed pair, `limR` and the one with 4 in place of 3 in the last row.
 
 ## 3. The cone of a valid root [Lean]
 
-- **`stable_or_early`**: every tape of the cone is stable, or no call by rule 2 leads to it. (After one call by rule 2 everything is stable, `M_stabilizes`.)
+- **`stable_or_early`**: every tape of the cone is stable, or no call by rule 5 leads to it. (After one call by rule 5 everything is stable, `M_stabilizes`.)
 - **`tame_iff`**: the cone has finitely many unstable tapes if and only if no unstable limit tape is reached (`Tame`). Then they are prefixes of the root (`Tame.prefix`). One unstable limit tape already gives infinitely many (`unstable_infinite`).
 - So "a stable cone plus finitely many tapes at the start" holds exactly for `Tame` roots. `limR` is not one.
-- **`tameB`**, `tameB_spec`: the test. Take rows away at rules 1 and 3 until the tape is stable or another rule applies; the answer is no only at a limit.
+- **`tameB`**, `tameB_spec`: the test. Take rows away at rules 2 and 3 until the tape is stable or another rule applies; the answer is no only at a limit.
 
 ## 4. What remains true [Lean]
 
@@ -64,3 +64,5 @@ Files: `scratch/b1.lean` … `b4.lean`, `c1.lean`, `c2.lean`, `assemble.py`, `Ax
 **Later, 23 December:** the eight five-row roots, the canonical names, the primitive recursion of the test and a comparison for `limR` are treated in `../tame-roots/NOTE.md`. Two of the eight roots do reach successor tapes if they have a rank; the walks of `five.py` were too short to show it.
 
 **Audit, 23 December** (`../audit-15/NOTE.md`): these two have a rank if there is a normal measure, and then five rows are least (`least_five_measure`). Not every root that is not `Tame` defeats the scan, also among those with names (`fit_not_tame`); a weaker sufficient condition is `Sound` (`sound_compare`).
+
+Correction, 23 December, audit 16: the rules are now numbered as in the exposition, section 1 (before: 1, 2, 3 for rules 2, 5, 3).

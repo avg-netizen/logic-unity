@@ -7,7 +7,7 @@ Module `RoadCrossRootOpsCountFive` (new; nothing else changed), namespace `Calc.
 
 | closed under | rec. | Z | P | W | K | C | A |
 |---|---|---|---|---|---|---|---|
-| the calls by rules 2 and 3 | yes | yes | yes | yes | yes | yes | yes |
+| the calls by rules 2 and 3 | yes (there is none) | yes | yes | yes | yes | yes | yes |
 | **the call by rule 5** | **yes** | **yes** | **yes** | **yes** | **yes** | **yes** | **yes** |
 | all calls by rule 4 | no | no | no | no | open | open | no |
 | first rows (at least 2) | no | no | no | no | no | no | no |
@@ -44,3 +44,5 @@ The first sentence is an explanation, not a theorem; the example is proved.
 Rule 4 for `OrdK` and `OrdC` (entry 14 of the blocked list; not tried). ω-pointers over bodies that are not isolated. Lengths of the results. The statements say that a tree, term or word for the result exists; no program for it is given.
 
 Checks: `scratch/build-summary.log` (202 constants, at most `propext`, `Classical.choice`, `Quot.sound`; official build about 8 s, 0.42 GB). `Goes U U'` says: if the tape over `U` calls for rule 5, the result is the tape over `U'`.
+
+Correction, 23 December, audit 16: no tape of the recursive class falls under rule 2 or 3 (`tree_no_del` in `audit-16/scratch/Vac.lean`), so these two cells are empty statements, like the last row.
