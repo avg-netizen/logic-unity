@@ -1,0 +1,8 @@
+build.sh of LogicUnity.CrossRepo.RoadCrossRootOpsPartTape (imports OpsPart, OpsNsum, OpsQuot), 2026-12-23
+⚠ [6308/6311] Built LogicUnity.CrossRepo.RoadCrossRootOpsPart (4.4s)
+ℹ [6309/6311] Built LogicUnity.CrossRepo.RoadCrossRootOpsNsum (4.0s)
+ℹ [6310/6311] Built LogicUnity.CrossRepo.RoadCrossRootOpsQuot (4.1s)
+ℹ [6311/6311] Built LogicUnity.CrossRepo.RoadCrossRootOpsPartTape (4.1s)
+Build completed successfully (6311 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 339084 kB
+audit: 151 declarations, all with at most propext, Classical.choice, Quot.sound (OpsAudit6.lean)
