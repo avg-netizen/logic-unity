@@ -1,0 +1,9 @@
+lake build LogicUnity.CrossRepo.RoadCrossRootLeafLong, then ...LeafNamed, 2026-12-23 01:03-01:04 CST
+[6260/6263] Built LogicUnity.CrossRepo.RoadCrossRootLeafAsk (4.9s)
+[6261/6263] Built LogicUnity.CrossRepo.RoadCrossRootLeafHalt (2.8s)
+[6262/6263] Built LogicUnity.CrossRepo.RoadCrossRootLeafChain (3.1s)
+[6263/6263] Built LogicUnity.CrossRepo.RoadCrossRootLeafLong (9.0s)
+Build completed successfully (6263 jobs). EXIT 0
+[6265/6265] Built LogicUnity.CrossRepo.RoadCrossRootLeafNamed (4.3s)
+Build completed successfully (6265 jobs). EXIT 0
+axiom audit: 43/43 only propext, Classical.choice, Quot.sound (LeafAudit.lean)
