@@ -1,0 +1,20 @@
+C (8)  old: true 6  clQ: true 5  cl0: true 5  clE: true 5  tab0: true 5  tabE: true 5  tabM: true 6  path: true 5  endF: true 5  expo: false 10  expoP: false 10
+mix (49)  old: true 66  clQ: true 66  cl0: true 61  clE: true 61  tab0: true 66  tabE: true 61  tabM: true 61  path: false 5  endF: false 5  expo: false 26  expoP: false 20
+let (57)  old: true 1734  clQ: true 1758  cl0: true 1759  clE: true 1477  tab0: true 1348  tabE: true 1239  tabM: true 1277  path: false 10  endF: false 5  expo: false 41  expoP: false 35
+bet (93)  old: true 751  clQ: true 742  cl0: true 753  clE: true 457  tab0: true 752  tabE: true 464  tabM: true 457  path: false 305  endF: false 5  expo: false 377  expoP: false 76
+out (93)  old: true 762  clQ: true 748  cl0: true 747  clE: true 452  tab0: true 767  tabE: true 462  tabM: true 468  path: false 310  endF: false 6  expo: false 376  expoP: false 77
+over (49)  old: true 71  clQ: true 71  cl0: true 72  clE: true 71  tab0: true 71  tabE: true 66  tabM: true 66  path: false 5  endF: false 5  expo: false 25  expoP: false 21
+rowThree (77)  old: true 315  clQ: true 316  cl0: true 321  clE: true 240  tab0: true 429  tabE: true 357  tabM: true 347  path: false 81  endF: false 6  expo: false 127  expoP: false 51
+rowLet (85)  old: true 2911  clQ: true 2996  cl0: true 2912  clE: true 2401  tab0: true 3033  tabE: true 2483  tabM: true 2478  path: false 159  endF: false 5  expo: false 241  expoP: false 92
+epsT (18)  old: false 919  clQ: false 229  cl0: false 230  clE: false 204  tab0: false 230  tabE: false 209  tabM: false 209  path: true 5  endF: true 5  expo: false 194  expoP: false 178
+innT (18)  old: false 535  clQ: false 36  cl0: false 36  clE: false 35  tab0: false 41  tabE: false 36  tabM: false 36  path: false 5  endF: false 5  expo: false 10  expoP: false 11
+C_cut (7)  old: false 26  clQ: false 15  cl0: false 15  clE: false 10  tab0: false 15  tabE: false 10  tabM: false 11  path: true 5  endF: true 5  expo: false 15  expoP: false 10
+sum (15)  old: false 122  clQ: false 21  cl0: false 20  clE: false 11  tab0: false 15  tabE: false 10  tabM: false 11  path: true 5  endF: true 5  expo: false 15  expoP: false 11
+ptr (13)  old: false 107  clQ: false 26  cl0: false 25  clE: false 11  tab0: false 25  tabE: false 11  tabM: false 10  path: false 5  endF: false 5  expo: false 21  expoP: false 10
+cut_mix_30 (33)  old: false 2544  clQ: false 20  cl0: false 26  clE: false 20  tab0: false 25  tabE: false 25  tabM: false 26  path: false 5  endF: false 5  expo: false 15  expoP: false 15
+cut_mix_45 (48)  old: - 15002  clQ: false 143  cl0: false 142  clE: false 123  tab0: false 112  tabE: false 106  tabM: false 107  path: false 11  endF: false 5  expo: false 25  expoP: false 26
+nest (129)  old: - 15001  clQ: - 15001  cl0: - 15004  clE: true 1477  tab0: - 15001  tabE: true 1370  tabM: true 1355  path: - 15000  endF: false 5  expo: - 15000  expoP: false 147
+big (173)  clE: true 18132  tabE: true 7586
+sum (15)  clE: false 11  tabE: false 10
+abs (15)  clE: false 5  tabE: false 5
+N4 (4)  clE: false 5  tabE: false 5

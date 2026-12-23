@@ -12,5 +12,5 @@ partial def reach (env : Environment) (n : Name) (seen : NameSet) : NameSet := I
 run_meta do
   let r := reach (← getEnv) ``Tool.Cli.main {}
   logInfo m!"constants reached: {r.toList.length}"
-  for n in [``descT, ``treeT, ``treeF, ``canonF, ``canonS, ``cov, ``leafF, ``askF, ``gapT, ``lowTm, ``leafK, ``clauseK, ``treeG, ``Tool.fastD, ``readD, ``clQ, ``tapeS, ``askB] do
+  for n in [``descT, ``treeT, ``treeF, ``canonF, ``canonS, ``cov, ``canonZ, ``canonP, ``termZ, ``termP, ``leafF, ``leafP, ``valP, ``expP, ``descI, ``askF, ``gapT, ``lowTm, ``leafK, ``clauseK, ``treeG, ``readF, ``readD, ``readD', ``clQ, ``rdB, ``tapeS, ``tapeZ, ``Tool.leafPR, ``Tool.valPR, ``askB] do
     logInfo m!"{n}: {if r.contains n then "reached" else "not reached"}"

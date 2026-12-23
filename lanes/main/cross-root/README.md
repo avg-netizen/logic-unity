@@ -1,14 +1,14 @@
 # CROSS-ROOT: which module answers which question
 
-For readers who have not followed the work. Start with `lean/LogicUnity/CrossRepo/RoadCrossRootMain.lean`: it imports the modules listed here together and
-restates 40 of their theorems, each with all its hypotheses and a sentence in plain words. Its proofs only apply the theorems named in them. This page says where the proofs are. What was proved
+For readers who have not followed the work. Start with `lean/LogicUnity/CrossRepo/RoadCrossRootMain.lean`: with one import it gives
+52 main theorems, each with all its hypotheses and a sentence in plain words, in three files: `RoadCrossRootMainClass`, `RoadCrossRootMainJoint`, `RoadCrossRootMainNames`. Its proofs only apply the theorems named in them. It imports the modules behind these theorems; not the tool, `OpsEx`, and `Ops{Block,Class,Closed,Place}` (`OrdP`). This page says where the proofs are. What was proved
 when, and what each result does not cover, is in `LOG.md` (long); the open questions are in the CROSS-ROOT row of `ROADMAP.md`.
 
 **The question.** A tape is a list of rows, and a valid tape can have an ordinal as its rank. Wanted is a program that takes the tape alone and returns a
 name of its rank. This is solved for the classes below, not for all valid ranked tapes.
 
-**To ask about a single tape:** `lanes/main/agents-2026-12-23/tape-tool/tape.sh`, with a `README.md` there. It prints class, rank or name, shortest tape of the class, and the
-comparison of two tapes; every printed answer has a theorem (`answer_means` in `RoadCrossRootTool`). The front end is `RoadCrossRootToolMain`.
+**To ask about a single tape:** `lanes/main/agents-2026-12-23/tape-tool/tape.sh`, with a `README.md` there. It prints class, rank or name, shortest and canonical tape, the
+comparison, sum, product and power of two tapes, and a tape for a typed rank; every printed answer has a theorem (`answer_means` in `RoadCrossRootTool`; the terms are in `RoadCrossRootToolTerm`). The front end is `RoadCrossRootToolMain`.
 
 Module names are short: `LeafRun` is `lean/LogicUnity/CrossRepo/RoadCrossRootLeafRun.lean`. Names in brackets are from `RoadCrossRootMain`.
 "Existence" means that the theorem gives no program.
@@ -23,8 +23,9 @@ A tape `stem ++ U` is in the class if `U` is the list of rows of a tree with a d
 | Which of two tapes of the class has the larger rank? | `LeafRun` (`cmpT`) | `class_compared` |
 | Is there one canonical tape for each rank of the class? | `UniqTotal` (`canonF`) | `canonical_total`, `canonical_sound`, `canonical_unique` |
 | How short can a tape of a given rank be? | `UniqForm` (`canonS`), `UniqSrc` (`canonS_shortest`): shortest among all tapes of the class with its rank; tapes outside the class are not covered. | `shortest_total`, `shortest_sound`, `shortest_in_class` |
-| Are there shorter tapes outside the class? | `UniqHalf` (`half_nat`, `seed_shorter`): yes, for some ranks. `UniqNear` (`family_least`): not inside the cones of the chains, for ranks `ω^(val t)` with `val t < ε_(ω^ω)`. | |
-| Is there a quicker program for `descT`? | `FastRead` (`readD`, `readD_eq`), with a bound on its calls, not on its time (`readD_calls`); the comparison with it is `cmpFast` in `FastUse` | `reader_same`, `reader_calls` |
+| Are there shorter tapes outside the class? | `UniqHalf` (`half_nat`, `seed_shorter`): yes, for some ranks; `UniqFar` (`short_not_class`): a tape of rank `ε_f`, `f < ω^ω`, with fewer rows than the class needs is outside the class. `UniqNear` (`family_eps`): not inside the cones of the chains, for ranks `ε_f`, `f < ω^ω`. | `shorter_outside` |
+| Is there a quicker program for `descT`? | `WqoTrb` (`rdB`, `rdB_eq`): the quickest so far, with bounds on its literal tests (`tbsOf_calls`, `litAll_calls`). Earlier: `FastRead` (`readD`, `readD_calls`), `FastAll` (`readD'`, `totalE_calls`). All bounds are on calls, not on time. | `reader_same`, `reader_calls`, `reader_all_calls`, `reader_tables` |
+| Which tree belongs to a tape? | `WqoTrb` (`treeB`, `treeB_iff`, `treeB_spec`), with the builder in `WqoMk2` and the tables in `WqoTb`. Earlier: `WqoMkt` (`treeOf`, `treeOf_iff`), `WqoMkw`, `WqoAsk`. | `tree_of_tape` |
 | Can the class be tested on the normal form? | `WqoClass` (`cl_iff`, `class_iff`; `clQ` with a budget is right when it says yes, `clQ_tree`), examples in `WqoClassEx` | |
 | Which ranks and descriptions occur in the class? | `UniqImage` (`class_ranks`, `attained_iff`) | |
 | When does the simpler writer `tapeD` stay in the class? | `UniqStay`; an example where `canonG` leaves it: `UniqOut` | |
@@ -48,6 +49,11 @@ stable left part and an isolated right part, ω-pointers over non-empty stable i
 | Is a valid ranked tape in `OrdZ`? Which of two has the larger rank? | `LeafSame`; the halting search is in `LeafAsk`, `LeafHalt` | `ordZ_search_ends`, `ordZ_search_yes`, `ordZ_search_no`, `ordZ_compared` |
 | How long are the chains of calls? | `LeafChain`, an example in `LeafLong` | |
 | The same questions for `OrdK`, and a name of the rank | `LeafJoin` | `ordZ_in_ordK`, `ordK_search_ends`, `ordK_search_right`, `ordK_named`, `ordK_compared` |
+| Which ranks occur in `OrdZ`? | `OpsTape` (`ordZ_ranks`), terms in `OpsTerm`, decided by `inzB` in `OpsCanon` | `ordZ_rank_set` |
+| Is there a tape for every term? | `OpsTape` (`tapeZ_rank`), also for ranks that do not occur in `OrdZ` | `term_written` |
+| Is there one canonical tape for each rank of `OrdZ`? | `OpsCanon` (`canonZ`); not always the shortest (`four_short` in `OpsEx`) | `canonZ_sound`, `canonZ_unique` |
+| Sum, product and power of two tapes | `OpsArith` (`plusZ`, `mulZ`, `powZ`): tapes for all pairs; the sum stays in `OrdZ`, product and power not always | `arithmetic`, `arithmetic_in`, `product_rank`, `power_rank` |
+| Is there a class closed under products and powers? | `OrdP` in `OpsClass`, over the blocks of `OpsBlock`; it contains `OrdZ`. Canonical tape and arithmetic without a condition: `OpsClosed`. Neither of `OrdP`, `OrdK` contains the other: `OpsPlace` (`ordP_ordK`). | |
 | What lies in `JointInput WideZ` but not in `OrdZ`? | `LeafOut`, `LeafIn`, `LeafRest` | |
 
 The decisions are searches that halt; there is no bound for their running time.

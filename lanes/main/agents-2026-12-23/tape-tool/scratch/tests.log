@@ -1,34 +1,52 @@
 case           result   wall s   questions in ms, in the order asked
-base           pass        4.2   1
-notvalid-row   pass        3.4   
-notvalid-step  pass        3.8   
-step-missing   pass        3.5   
-three          pass        4.5   1
-omega          pass        3.6   2
-omega-omega    pass        3.6   1
-eps0           pass        3.7   7
-T3             pass        3.9   1 7
-T4             pass        3.3   1 277
-low            pass        3.0   8
-over           pass        3.4   114
-lit-eps0       pass        3.6   7 3 1
-eps0-C         pass        3.5   7 1 1
-mix-let        pass        4.8   114 1867 2 1 1
-mix-rowOne     pass        3.7   115 32 1 4 3
-three-pos      pass        5.2   364 1316 1
-three-let      pass        6.9   364 3021 1
-out-bet        pass        5.2   816 815 1
-C              pass        3.6   4
-small          pass        2.9   63
-C-cut          pass        3.0   32 314 1 15
-N4             pass        2.6   1 1 2
-C-sum          pass        3.0   3 164 164 1
-sum-ptr        pass        3.5   163 163 113 264 2
-C-ptr          pass        3.4   3 113 214 2
-abs-C          pass        3.2   32 32 1 1
-epsT           pass        5.7   915 1116 3 214
-sum-epsT       pass        6.3   164 164 966 1165 4 31 214 2
-innT           pass        6.5   614 564 1467
-let-nest       pass       27.3   1818 21959 1
-limit          pass        8.9   2017 2017 2017  (stopped by the limit)
-32 cases, 0 failed, 157 s
+base           pass        2.5   0 0
+notvalid-row   pass        2.5   
+notvalid-step  pass        2.4   
+step-missing   pass        2.3   
+three          pass        2.4   1 0
+omega          pass        2.4   0 1
+omega-omega    pass        2.4   0 1
+eps0           pass        2.5   3 1
+T3             pass        2.3   1 2 0
+T4             pass        2.8   0 264 1
+low            pass        2.5   4 0
+over           pass        2.6   68 0
+lit-eps0       pass        2.5   3 0 1 0 0
+eps0-C         pass        2.5   4 0 1 0 0
+mix-let        pass        3.7   65 1 1098 1 0 1 1
+mix-rowOne     pass        2.6   65 0 17 0 0 1 1
+three-pos      pass        3.4   345 1 558 2 0
+three-let      pass        5.3   353 1 2374 1 0
+out-bet        pass        3.5   492 0 457 1 1
+C              pass        2.4   1 0
+small          pass        2.6   38 0
+C-cut          pass        2.7   11 112 1 10
+N4             pass        2.3   1 0 1 0
+C-sum          pass        2.5   1 0 8 14 0 0
+sum-ptr        pass        2.6   10 14 1 8 25 1 0
+C-ptr          pass        2.6   1 0 8 25 0 0
+abs-C          pass        2.6   7 7 0 1 0 0
+epsT           pass        3.3   197 359 1 194
+sum-epsT       pass        3.3   11 16 1 193 355 2 16 194 1
+innT           pass        2.8   33 35 96 37
+let-nest       pass        4.9   1110 1 1286 2 0
+limit          pass       16.7     (a limit was reached)
+big            pass       11.1   8403 1
+canon-four     pass        3.6   4 2 0
+sum-C          pass        3.7   4 0 1 0 0
+prod-fin       pass        3.7   1 0 1 0 0
+prod-C         pass        3.7   2 0 0 1 0
+power          pass        3.8   1 0 1 0 0
+power-C        pass        3.8   2 1 1 0 1
+op-out         pass        6.9   1 0 391 750 2 748
+write          pass        4.7   2
+write-out      pass        4.8   2
+write-bad      pass        4.8   
+write-form     pass        4.5   3
+memory         pass       40.7     (a limit was reached)
+batch          pass        4.4   1 4 0
+mixP           pass        4.4   16 22 38 64 1
+mixP-C         pass        4.8   16 23 38 64 1 1 0 1
+mixP-epsT      pass        5.3   12 13 24 62 0 389 707 2
+square         pass        4.8   16 23 38 63 0 11 23 39 61 1 1
+50 cases, 0 failed, 228 s

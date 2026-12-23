@@ -1,4 +1,35 @@
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.optWF_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.chainB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.ne_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.proper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.okE_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.okS_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fineB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fineS_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fineSum_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.okD_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.add_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.mul_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.pow_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.atom_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.num_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.exp_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.ntOf_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.ntOf_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.tape_canon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.NT.cmp_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.tapeZ_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Tx.nt_val' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fastD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.leafR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.askR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,6 +40,11 @@
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.clauseT_sound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.descIR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.asmIR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.expPR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.leafPR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.valPR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.note_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.base_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.drop_stem' does not depend on any axioms
@@ -28,16 +64,17 @@
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inK_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inK_no' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inK_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.leafPR_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inP_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inP_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.inP_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.name_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Found.ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.same_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.same_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Found.ordZ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Found.ordK' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Named.sound' depends on axioms: [propext,
  Classical.choice,
@@ -46,6 +83,18 @@
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.names_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.names_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.names_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Found.nt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Read.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Read.ordP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.order_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.canon_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.canon_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Op.run_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Op.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.write_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.answer_means' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

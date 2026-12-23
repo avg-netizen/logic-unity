@@ -3,9 +3,11 @@ import LogicUnity.CrossRepo.RoadCrossRootTool
 /-!
 # The command-line front end of `RoadCrossRootTool`
 
-Reading of the input, printing, and the clock are here, with no theorems; every answer comes from `Tool.answer`
-(`answer_means`). Started by `lanes/main/agents-2026-12-23/tape-tool/tape.sh`; usage in the `README.md` there. It is a module of the
+Reading of the input and printing are here, with no theorems; every answer comes from `Tool.answer` (`answer_means`).
+Started by `lanes/main/agents-2026-12-23/tape-tool/tape.sh`, which also has the clock; usage in the `README.md` there. It is a module of the
 library only because a compiled module loads faster than a script.
+
+This program is the worker of `tape.sh`. It marks each question with a line that begins with the character 1. If a question takes longer than `--limit` or too much memory, `tape.sh` starts it again with the number of that question; such a question is not asked, and counts as not decided.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli
 open LogicUnity.TrackA.Raw LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
@@ -106,100 +108,225 @@ partial def termS (t : Ot) : String :=
     | .pw e r => powS (termS e) :: go r
   sumS (go t)
 
-/-! ## The clock -/
+/-- A normal term. -/
+partial def teS (t : LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te Ix) : String :=
+  let rec go : LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te Ix → List String
+    | .z => []
+    | .ep D r => descS D.d :: go r
+    | .pw e r => powS (teS e) :: go r
+  sumS (go t)
 
-/-- Runs one question with a limit in ms. `none`: no answer within the limit. The run is not stopped, it ends with
-the program. -/
-def ask (q : Request) (limit : Nat) : IO (Option Reply × Nat) := do
-  let start ← IO.monoMsNow
-  let t := Task.spawn (prio := .dedicated) fun _ => answer q
-  let mut wait : UInt32 := 1
-  while !(← IO.hasFinished t) && (← IO.monoMsNow) - start < limit do
-    IO.sleep wait
-    wait := min 50 (wait*2)
-  let ms := (← IO.monoMsNow) - start
-  if ← IO.hasFinished t then return (some t.get,ms) else return (none,ms)
+/-! ## Reading and writing typed terms -/
+
+/-- With the strength of the outer sign: 0 sum, 1 product, 2 power, 3 none. -/
+def txS : Nat → Tx → String
+  | _, .num n => toString n
+  | _, .om => "w"
+  | _, .eps D => descS D.d
+  | k, .add a b => br (k > 0) s!"{txS 0 a} + {txS 1 b}"
+  | k, .mul a b => br (k > 1) s!"{txS 1 a}*{txS 2 b}"
+  | k, .pow a b => br (k > 2) s!"{txS 3 a}^{txS 2 b}"
+where br (b : Bool) (s : String) : String := if b then s!"({s})" else s
+
+mutual
+partial def readSum (cs : List Char) : Except String (Tx × List Char) := do
+  let (a,r) ← readMul cs
+  moreSum a r
+partial def moreSum (a : Tx) : List Char → Except String (Tx × List Char)
+  | '+' :: r => do let (b,r) ← readMul r; moreSum (.add a b) r
+  | r => return (a,r)
+partial def readMul (cs : List Char) : Except String (Tx × List Char) := do
+  let (a,r) ← readPow cs
+  moreMul a r
+partial def moreMul (a : Tx) : List Char → Except String (Tx × List Char)
+  | '*' :: r => do let (b,r) ← readPow r; moreMul (.mul a b) r
+  | r => return (a,r)
+partial def readPow (cs : List Char) : Except String (Tx × List Char) := do
+  let (a,r) ← readAtom cs
+  match r with
+  | '^' :: r => do let (b,r) ← readPow r; return (.pow a b,r)
+  | r => return (a,r)
+partial def readAtom : List Char → Except String (Tx × List Char)
+  | '(' :: r => do
+    let (a,r) ← readSum r
+    return (a,← close r)
+  | 'w' :: r => return (.om,r)
+  | 'C' :: r => match mkIx (pureD .seed) with
+    | some D => return (.eps D,r)
+    | none => throw "C"
+  | 'e' :: '_' :: r => do
+    let (a,s) ← readAtom r
+    match epsIx a.nt.t with
+    | some D => return (.eps D,s)
+    | none => throw s!"e_({txS 0 a}): the index must be below e_0, or a sum in the form that the tool prints (its first summand at least C, no finite summand)"
+  | 'S' :: '_' :: r => do
+    match readNat r with
+    | some (n,'(' :: r) =>
+      let (p,r) ← readSum r
+      let (q,r) ← readSum (← comma r)
+      let (c,r) ← readSum (← comma r)
+      let r ← close r
+      match moveIx n p.nt.t q.nt.t c.nt.t with
+      | some D => return (.eps D,r)
+      | none => throw s!"S_{n}({txS 0 p}, {txS 0 q}, {txS 0 c}): only the normal forms that the tool prints are read"
+    | _ => throw "S_ must be followed by a number and three arguments in brackets"
+  | cs => match readNat cs with
+    | some (n,r) => if n > 5000 then throw s!"the number {n} is too large; the limit is 5000" else return (.num n,r)
+    | none => throw s!"expected a number, w, C, e_, S_ or a bracket at '{String.ofList (cs.take 12)}'"
+partial def close : List Char → Except String (List Char)
+  | ')' :: r => return r
+  | cs => throw s!"expected a closing bracket at '{String.ofList (cs.take 12)}'"
+partial def comma : List Char → Except String (List Char)
+  | ',' :: r => return r
+  | cs => throw s!"expected a comma at '{String.ofList (cs.take 12)}'"
+end
+
+def readTerm (s : String) : Except String Tx := do
+  let (a,r) ← readSum (s.toList.filter fun c => !c.isWhitespace)
+  if r.isEmpty then return a else throw s!"cannot read on at '{String.ofList (r.take 12)}'"
+
+/-! ## Questions -/
 
 structure Opts where
-  limit : Nat := 60000
+  /-- In ms; 0: no limit. -/
+  limit : Nat := 0
+  /-- Only for the texts: the memory for a question in GB, set by `tape.sh`. -/
+  mem : String := "6"
   times : Bool := false
   cover : Bool := false
-  both : Bool := false
+  op : Option Op := none
+  write : Option String := none
+  /-- The numbers of the questions that took too long before. -/
+  dead : List Nat := []
+
+/-- The number of the next question. -/
+abbrev Cnt := IO.Ref Nat
+
+/-- A line for `tape.sh`, not for the reader. -/
+def mark (s : String) : IO Unit := do
+  IO.println ("\x01" ++ s)
+  (← IO.getStdout).flush
+
+/-- Asks `q k`, `q (step*k)`, … until there is an answer. One question for the clock. `none`: it took too long.
+A finished answer of the two searches stays the same at every larger depth (`askF_mono`, `askB_mono`), and on valid tapes with a rank
+there is one (`wide_halts`, `inK_halts`). Each run starts again, so the first depth is not small. -/
+def deepen (n : Cnt) (o : Opts) (q : Nat → Request) (step k : Nat) : IO (Option Reply × Nat) := do
+  let i ← n.modifyGet fun i => (i,i+1)
+  if o.dead.contains i then return (none,o.limit)
+  mark s!"ask {i} {o.limit}"
+  let start ← IO.monoMsNow
+  let mut k := k
+  let mut r := Reply.more
+  repeat
+    let j := k
+    r ← IO.wait (Task.spawn (prio := .dedicated) fun _ => answer (q j))
+    if r matches .more then k := step*k else break
+  let ms := (← IO.monoMsNow) - start
+  mark "ok"
+  return (some r,ms)
+
+def ask (n : Cnt) (o : Opts) (q : Request) : IO (Option Reply × Nat) := deepen n o (fun _ => q) 2 1
 
 def say (o : Opts) (label text : String) (ms : Option Nat := none) : IO Unit := do
-  let t := match ms with | some m => if o.times then s!"   [{m} ms]" else "" | none => ""
+  let t := match ms with | some m => if o.times && !text.startsWith "not decided" then s!"   [{m} ms]" else "" | none => ""
   IO.println s!"{label}: {text}{t}"
   (← IO.getStdout).flush
 
-/-- What is known of a tape after its questions. -/
+/-- What is known of a tape after its questions. For a sum, product or power `no` means: no term. -/
 inductive Known
   | bad                 -- not valid
-  | term (t : Ot)       -- the rank, as a term: in `OrdZ`
-  | desc (D : Desc)     -- the rank, by a description: in the recursive class
+  | term (s : NT)       -- the rank, as a term: in `OrdZ`
+  | prod (s : NT)       -- the rank, as a term: in `OrdP`, by the last search only
+  | desc (D : Desc) (s : NT)     -- the rank, by a description: in the recursive class
   | inK                 -- in `OrdK`; the rank has a name only
   | no                  -- outside all classes
   | late                -- not all questions answered, and no rank
 
-def Known.term? : Known → Option Ot
-  | .term t => some t
-  | .desc D => some (.ep D .z)
+def Known.term? : Known → Option NT
+  | .term s => some s
+  | .prod s => some s
+  | .desc _ s => some s
   | _ => none
 
-/-- The same question at the depths or budgets `k`, `step*k`, … until an answer or the end of the time (`wide_halts`, `inK_halts`).
-A finished answer of the two searches stays the same at every larger depth (`askF_mono`, `askB_mono`). Each run starts again, so the
-first depth is not small. -/
-partial def deepen (q : Nat → Request) (step k : Nat) (o : Opts) (spent : Nat := 0) : IO (Option Reply × Nat) := do
-  let (r,ms) ← ask (q k) (o.limit - spent)
+/-- `ntOf` answers on every term that was read (`Found.nt`), so `late` does not occur here. -/
+def known (t : Ot) (f : NT → Known := .term) : Known := match ntOf t with
+  | some s => f s
+  | none => .late
+
+def late (o : Opts) : String :=
+  if o.limit = 0 then s!"not decided within {o.mem} GB of memory" else s!"not decided within the limits ({o.limit/1000} s, {o.mem} GB of memory)"
+
+def rowsS (P : Pat) (more : String := "") : String := s!"{showTape P}   ({P.length} rows{more})"
+
+/-- The canonical tape, for a tape with a term. -/
+def canon (n : Cnt) (P : Pat) (k : Known) (o : Opts) : IO Unit := do
+  let some s := k.term? | return
+  let (r,ms) ← ask n o (.canon s)
   match r with
-  | none => return (none,spent+ms)
-  | some .more => if spent+ms ≥ o.limit then return (none,spent+ms) else deepen q step (step*k) o (spent+ms)
-  | some r => return (some r,spent+ms)
+  | some (.made _ C _ _) => say o "canonical tape" (if C = P then "the tape itself" else rowsS C "; not always the shortest") ms
+  | _ => say o "canonical tape" (late o) ms
 
-def late (o : Opts) : String := s!"not decided within the limit of {o.limit/1000} s"
-
-/-- The larger classes, for a valid tape that was not found in the recursive class. -/
-def larger (P : Pat) (o : Opts) : IO Known := do
-  let (r,ms) ← deepen (.wide · P) 8 64 o
+/-- The larger classes, for a valid tape that was not found in the recursive class. `OrdP` is asked last, since its search can take long, and only if
+the tape is not found in `OrdK`, or if a term is needed for a sum, a product or a power. -/
+def larger (n : Cnt) (P : Pat) (o : Opts) : IO Known := do
+  let (r,ms) ← deepen n o (.wide · P) 8 64
   match r with
   | some (.wide t) =>
     say o "class OrdZ" "yes" ms
     say o "rank" (termS t)
-    return .term t
+    canon n P (known t) o
+    return known t
   | some .no => say o "class OrdZ" "no" ms
   | _ => say o "class OrdZ" (late o) ms
-  let (r',ms) ← deepen (.inK · P) 8 64 o
+  let (r',ms) ← deepen n o (.inK · P) 8 64
   match r' with
-  | some .inK => say o "class OrdK" "yes" ms; return .inK
-  | some .no => say o "class OrdK" "no" ms; return .no
-  | _ => say o "class OrdK" (late o) ms; return .late
+  | some .inK => say o "class OrdK" "yes" ms; if o.op.isNone then return .inK
+  | some .no => say o "class OrdK" "no" ms
+  | _ => say o "class OrdK" (late o) ms
+  let (r'',ms) ← deepen n o (.inP · P) 8 64
+  match r'' with
+  | some (.inP s) =>
+    say o "class OrdP" "yes" ms
+    say o "rank" (teS s.t)
+    canon n P (.prod s) o
+    return .prod s
+  | some .no => say o "class OrdP" "no" ms
+  | _ => say o "class OrdP" (late o) ms
+  return match r',r'' with
+    | some .inK,some .no => if o.op.isSome then .no else .inK
+    | some .inK,_ => .late
+    | some .no,some .no => .no
+    | _,_ => if o.op.isSome && r'' matches some .no then .no else .late
 
-def one (P : Pat) (o : Opts) : IO Known := do
-  say o "tape" s!"{showTape P}   ({P.length} rows)"
-  let (r,ms) ← ask (.valid P) o.limit
+def one (n : Cnt) (P : Pat) (o : Opts) : IO Known := do
+  say o "tape" (rowsS P)
+  let (r,ms) ← ask n o (.valid P)
   match r with
   | some (.valid true) => say o "valid" "yes"
   | some (.valid false) => say o "valid" "no"; return .bad
   | _ => say o "valid" (late o) ms; return .late
-  let (r,ms) ← ask (.look P) o.limit
+  let (r,ms) ← ask n o (.look P)
   match r with
   | some (.look .invalid) => say o "valid" "no" ms; return .bad
-  | some (.look (.small n)) =>
+  | some (.look (.small m)) =>
     say o "recursive class" "no" ms
-    say o "rank" s!"{noteS n.1}   (below e_0)"
-    return .term (.ofTm (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.ofNote n.1))
-  | some (.look (.base D S Q)) =>
+    say o "rank" s!"{noteS m.1}   (below e_0)"
+    let t := Ot.ofTm (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.ofNote m.1)
+    canon n P (known t) o
+    return known t
+  | some (.look (.base D S _)) =>
     say o "recursive class" "yes" ms
     say o "rank" (descS D)
-    if S = P then say o "shortest tape" "the tape itself"
-    else say o "shortest tape" s!"{showTape S}   ({S.length} rows)"
-    if o.both then say o "tape of canonF" s!"{showTape Q}   ({Q.length} rows)"
-    return .desc D
-  | some (.look .outside) => say o "recursive class" "no" ms; larger P o
-  | _ => say o "recursive class" (late o) ms; larger P o
+    say o "shortest tape" (if S = P then "the tape itself" else rowsS S "; shortest in the recursive class")
+    let k := known (.ep D .z) (.desc D)
+    canon n P k o
+    return k
+  | some (.look .outside) => say o "recursive class" "no" ms; larger n P o
+  | _ => say o "recursive class" (late o) ms; larger n P o
 
 /-- Asked only for tapes with a term or in `OrdK`. -/
-def theName (label : String) (P : Pat) (o : Opts) : IO (Option Walk.CutAddr) := do
-  let (r,ms) ← deepen (.name · P) 2 24 o
+def theName (n : Cnt) (label : String) (P : Pat) (o : Opts) : IO (Option Walk.CutAddr) := do
+  let (r,ms) ← deepen n o (.name · P) 2 24
   match r with
   | some (.name i) => say o label (nameS i) ms; return some i
   | _ => say o label (late o) ms; return none
@@ -211,105 +338,166 @@ def order (r : Option Reply) (ms : Nat) (o : Opts) : IO UInt32 := do
   | some (.order .gt) => say o "comparison" "greater: the rank of the first is larger" ms; return 0
   | _ => say o "comparison" (late o) ms; return 3
 
-def covering (a b : Known) (o : Opts) : IO UInt32 := do
+def covering (n : Cnt) (a b : Known) (o : Opts) : IO UInt32 := do
   match a,b with
-  | .desc D,.desc E =>
+  | .desc D _,.desc E _ =>
     let mut c : UInt32 := 0
     for (l,q) in [("first covered by second",Request.cover D E),("second covered by first",Request.cover E D)] do
-      let (r,ms) ← ask q o.limit
+      let (r,ms) ← ask n o q
       match r with
       | some (.cover b) => say o l (if b then "yes" else "no") ms
       | _ => say o l (late o) ms; c := 3
     return c
   | _,_ => say o "covering" "answered for two tapes of the recursive class only (outside it `cov` is false)"; return 0
 
-def two (P Q : Pat) (o : Opts) : IO UInt32 := do
+/-- A written tape. -/
+def written (label : String) (r : Option Reply) (ms : Nat) (o : Opts) : IO UInt32 := do
+  match r with
+  | some (.made s Q b c) =>
+    say o s!"rank of the {label}" (teS s.t)
+    say o s!"tape of the {label}" (rowsS Q) ms
+    say o "in OrdZ" (if b then "yes" else "no; no tape of OrdZ has this rank")
+    if !b then say o "in OrdP" (if c then "yes" else "no; no tape of OrdP has this rank")
+    return 0
+  | _ => say o s!"tape of the {label}" (late o) ms; return 3
+
+/-- The exit code when a rank is missing. -/
+def missing (a b : Known) : UInt32 := match a,b with
+  | .bad,_ => 1
+  | _,.bad => 1
+  | .no,_ => 2
+  | _,.no => 2
+  | _,_ => 3
+
+def opS : Op → String
+  | .sum => "sum"
+  | .product => "product"
+  | .power => "power"
+
+def two (n : Cnt) (P Q : Pat) (o : Opts) : IO UInt32 := do
   IO.println "first"
-  let a ← one P o
+  let a ← one n P o
   IO.println "second"
-  let b ← one Q o
+  let b ← one n Q o
+  if let some p := o.op then
+    match a.term?,b.term? with
+    | some s,some t =>
+      let (r,ms) ← ask n o (.op p s t)
+      return ← written (opS p) r ms o
+    | _,_ =>
+      say o s!"tape of the {opS p}" "written for two tapes with a term for the rank only (OrdZ, OrdP)"
+      return max 2 (missing a b)
   let fits := fun (k : Known) => k.term?.isSome || k matches .inK
   match a.term?,b.term? with
   | some s,some t =>
-    let (r,ms) ← ask (.order s t) o.limit
+    let (r,ms) ← ask n o (.order s t)
     let c ← order r ms o
-    let d ← if o.cover then covering a b o else pure 0
+    let d ← if o.cover then covering n a b o else pure 0
     return max c d
   | _,_ =>
+    let outer := fun (k : Known) => k matches .prod _
+    if fits a && fits b && (outer a || outer b) then
+      say o "comparison" "not decided: one rank has only a term, the other only a name"
+      return 3
     if fits a && fits b then
-      let i ← theName "name of the first rank" P o
-      let j ← theName "name of the second rank" Q o
+      let i ← theName n "name of the first rank" P o
+      let j ← theName n "name of the second rank" Q o
       match i,j with
       | some i,some j =>
-        let (r,ms) ← ask (.names i j) o.limit
+        let (r,ms) ← ask n o (.names i j)
         return ← order r ms o
       | _,_ => say o "comparison" "not decided: a name is missing"; return 3
     say o "comparison" "not decided: at least one of the two ranks was not read"
-    return match a,b with
-      | .bad,_ => 1
-      | _,.bad => 1
-      | .no,_ => 2
-      | _,.no => 2
-      | _,_ => 3
+    return missing a b
 
-def usage : String := "usage: tape.sh [--limit SECONDS] [--times] [--cover] [--both] TAPE [TAPE]
-       tape.sh --batch FILE      one question in each line, with its options
+def usage : String := "usage: tape.sh [OPTIONS] [--cover] TAPE [TAPE]
+       tape.sh [OPTIONS] --sum | --product | --power TAPE TAPE
+       tape.sh [OPTIONS] --write TERM
+       tape.sh [--memory GB] --batch FILE      one question in each line, with its options
+Options: --times (ms for each question), --limit SECONDS (for each question; without it a question runs until it is answered or you stop the
+program), --memory GB (for each question, default 6).
 A tape: (0,1,2)(0,1,2,3)(0,1,2,3,4,5)/3 ... The step after the slash is needed for rows with 6, 8, ... entries only.
-A tape can also be @FILE. Exit codes: 0 all questions asked were answered, with a rank, a name or a comparison; 1 a tape is not valid
-or not readable; 2 a tape is outside all classes (the other one may be undecided); 3 something was not decided within the limit."
+A tape can also be @FILE. A term: numbers, w (omega), e_x, C, S_n(p, q, c), and + * ^ with brackets, such as 'w^(C + 1)*2 + e_0'.
+Exit codes: 0 a rank, a name, a comparison or a written tape was printed (a class question before it can still be undecided; its line
+says so); 1 a tape is not valid, or the input is not readable; 2 a tape is outside all classes (the other one may be undecided), or has
+no term for --sum, --product, --power; 3 something was not decided within the limits, and no rank, name, comparison or written tape was
+printed, or a covering question was not decided, or one rank has only a term and the other only a name."
 
 partial def opts : List String → Opts → Except String (Opts × List String)
   | "--limit" :: n :: r, o => match n.toNat? with
     | some n => if n = 0 then throw "the limit must be at least 1 second" else opts r {o with limit := n*1000}
     | none => throw "the limit is a whole number of seconds"
   | "--times" :: r, o => opts r {o with times := true}
-  | "--both" :: r, o => opts r {o with both := true}
   | "--cover" :: r, o => opts r {o with cover := true}
+  | "--sum" :: r, o => opts r {o with op := some .sum}
+  | "--product" :: r, o => opts r {o with op := some .product}
+  | "--power" :: r, o => opts r {o with op := some .power}
+  | "--write" :: r, o => return ({o with write := some (" ".intercalate r)},[])
   | a :: r, o => if a.startsWith "--" then throw s!"unknown option {a}" else do
       let (o,l) ← opts r o
       return (o,a::l)
   | [], o => return (o,[])
 
 def load (s : String) : IO (Except String Pat) := do
-  let s ← if s.startsWith "@" then IO.FS.readFile ⟨(s.drop 1).toString⟩ else pure s
+  if s.startsWith "@" then
+    let f : System.FilePath := ⟨(s.drop 1).toString⟩
+    if ← f.pathExists then return parse (← IO.FS.readFile f) else return .error s!"no file {f}"
   return parse s
 
-def run (args : List String) : IO UInt32 := do
-  match opts args {} with
-  | .error e => IO.eprintln s!"{e}\n{usage}"; return 1
+/-- A message for the error output; `tape.sh` prints it there. -/
+def complain (s : String) : IO Unit := (s.splitOn "\n").forM fun l => mark s!"err {l}"
+
+/-- One question. Errors of the input go to `err`. -/
+def run (args : List String) (dead : List Nat) (err : String → IO Unit) : IO UInt32 := do
+  let n ← IO.mkRef 1
+  match opts args {dead := dead, mem := (← IO.getEnv "TAPE_MEMORY").getD "6"} with
+  | .error e => err s!"{e}\n{usage}"; return 1
   | .ok (o,l) =>
+    if let some s := o.write then
+      match l,readTerm s with
+      | [],.ok e =>
+        say o "read as" (txS 0 e)
+        let (r,ms) ← ask n o (.write e)
+        return ← written "term" r ms o
+      | [],.error e => err s!"cannot read the term: {e}"; return 1
+      | _,_ => err usage; return 1
     let mut ps : List Pat := []
     for s in l do
       match ← load s with
       | .ok P => ps := ps ++ [P]
-      | .error e => IO.eprintln s!"cannot read the tape: {e}"; return 1
-    match ps with
-    | [P] => match ← one P o with
+      | .error e => err s!"cannot read the tape: {e}"; return 1
+    match ps,o.op with
+    | [P],none => match ← one n P o with
       | .bad => return 1
       | .no => return 2
       | .late => return 3
-      | .inK => return if (← theName "name of the rank" P o).isSome then 0 else 3
+      | .inK => return if (← theName n "name of the rank" P o).isSome then 0 else 3
       | _ => return 0
-    | [P,Q] => two P Q o
-    | _ => IO.eprintln usage; return 1
+    | [P,Q],_ => two n P Q o
+    | _,_ => err usage; return 1
 
-/-- One question in each line; empty lines and lines that begin with `#` are left out. The program is loaded once. Returns the
-largest exit code. -/
-def batch (file : String) : IO UInt32 := do
-  let mut worst : UInt32 := 0
+/-- One question in each line from line `first` on; empty lines and lines that begin with `#` are left out. `dead` is for line `first`. -/
+def batch (file : String) (first : Nat) (dead : List Nat) : IO Unit := do
+  let mut i := 0
+  let mut dead := dead
   for l in (← IO.FS.readFile ⟨file⟩).splitOn "\n" do
+    i := i+1
     let ws := (l.splitOn " ").filter (· ≠ "")
-    if ws.isEmpty || l.startsWith "#" then continue
+    if i < first || ws.isEmpty || l.startsWith "#" then continue
+    mark s!"line {i}"
     IO.println s!"== {l}"
-    worst := max worst (← run ws)
-  return worst
+    let c ← run ws dead IO.println
+    dead := []
+    mark s!"code {c}"
 
-/-- `IO.Process.exit` also ends a question that is still running. -/
+/-- The arguments are written by `tape.sh`: `one DEAD ARG…` or `batch DEAD FIRST FILE`, with `DEAD` a list `0,3,5`. -/
 def main (args : List String) : IO Unit := do
-  let c ← match args with
-    | ["--batch",f] => batch f
-    | _ => run args
+  let nums := fun (s : String) => (s.splitOn ",").filterMap String.toNat?
+  match args with
+  | ["batch",d,k,f] => batch f (k.toNat?.getD 1) (nums d)
+  | "one" :: d :: a => mark s!"code {← run a (nums d) complain}"
+  | _ => complain usage; mark "code 1"
   (← IO.getStdout).flush
-  IO.Process.exit c.toUInt8
+  IO.Process.exit 0
 
 end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Cli
