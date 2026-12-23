@@ -1,0 +1,3 @@
+lake build LogicUnity.CrossRepo.RoadCrossRootLeafRest, 2026-12-23 01:34 CST
+Build completed successfully (6271 jobs). EXIT 0
+axiom audit: 162/162 at most propext, Classical.choice, Quot.sound (LeafAudit.lean)
