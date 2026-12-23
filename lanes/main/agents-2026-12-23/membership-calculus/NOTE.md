@@ -25,15 +25,19 @@ everywhere: `Ample δ`, `NormalAt V κ δ`. "κ_I" is the image of κ (`SIter.ka
 * **All bounded facts: no.** Occurrence and comparison of names are undecidable in every M_I, already for three facts. The points and the
   predicate V are not used; the reason is ω inside L_δ[V].
 * **Only x ∈ y, x = y, "x is a point", "x is in V", signed: decidable, but without content.** Everything occurs that is not excluded by
-  the obvious rules, and of I only the number of elements matters. There are no least copies: the pattern x ≠ y has none, in any linear
-  order of the sets.
+  the obvious rules, and of I only the number of elements matters. Not every pattern has a least copy: x ≠ y has none, in any linear
+  order of the sets (because that pattern is symmetric).
 * **In between: ordinals with order and membership in finitely many fixed sets** (coloured words). Which patterns occur is always
-  decidable, least copies exist, but names can be compared only if the sets are computable (proved for one set, on the numbers n < ω). Without points
+  decidable, least copies exist, but names can be compared only if the sets are computable on the numbers n < ω (proved for one set; not sufficient). Without points
   the calculus is one of (κ, <, X) and does not see the iteration.
 * **With addition** even occurrence computes the sets (if 1 can be named).
 
-So a finite calculus with membership for one measure has to be a calculus of *ordinals* with a *fixed list of computable sets*; membership
-between arbitrary names is either empty of content or undecidable, depending on whether quantifiers are allowed.
+Corrected after audit 32. What makes the difference is the constants, not the quantifiers: order with fixed sets has no quantifiers either,
+its facts are x ∈ y and x ∈ q for named sets q. Without quantifiers, constants and operations the facts say nothing on the structure
+(`free_iff`); for *some* list of three bounded formulas everything is undecidable (`undecidable`); without quantifiers but with constants or
+operations such as pairs nothing is proved. Ordinals with fixed sets are a choice for the next step, not forced by these theorems. For sets
+of ordinals "computable" has no meaning beyond ω: what is needed is a computable rule for names. That the set is computable below ω is
+necessary (`words_compare`) and not sufficient (`late_compare` in audit 32; `points_matter` and `compare_iff_rule` in `coloured-points`).
 
 ## Definitions
 
@@ -78,7 +82,7 @@ By hand:
 
 `words` with the colours "x ∈ X₁, …, x ∈ X_k, x is a point", for a fixed list of sets X_j in L_δ[V], in the ordinals below κ_I. Parts 1, 2,
 5 hold (5 is weak). Part 3 is a real condition on the list: it can fail (`one_set`, without points). Part 4 is open in Lean when points
-are a colour. The natural next step is order, addition and one computable set, on top of the calculus with order and addition; there part 1 is
+are a colour. A possible next step is order, addition and one set with a computable rule for names, on top of the calculus with order and addition; there part 1 is
 also a condition on the set (`add_occ`).
 
 ## Files
@@ -89,6 +93,6 @@ also a condition on the set (`add_occ`).
 
 > Membership (`membership-calculus`): with bounded formulas as facts, occurrence and comparison are undecidable in every iterate, already for
 > three facts (`undecidable`). Without quantifiers (x ∈ y, x = y, "is a point", "is in V") everything occurs that the obvious rules allow, and
-> there are no least copies (`free_iff`, `no_least`). In between: order with finitely many fixed sets. There occurrence is always decidable
+> x ≠ y has no least copy (`free_iff`, `no_least`). Ordinals with order and finitely many fixed sets: occurrence is decidable in each world
 > and least copies exist in well-founded iterates, but comparison fails for some set of L_δ[V] (`one_set`); without points the
-> iteration is not seen (`const_agree`). Next: order, addition and one computable set, with the points.
+> iteration is not seen (`const_agree`). Next: order, addition and one set with a computable rule for names, with the points.
