@@ -1,0 +1,22 @@
+(0,1,2)(0,1,2,3)
+(0,1,2)(0,1,2,3)(0,1,2,3,4)
+(0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,4,5)
+(0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3
+(0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3(0,1,2,5,6)
+(0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,2,3,4,5)/3(0,1,2,4,5,6)/3
+(0,1,2)(0,1,2,3)(2,3,4)
+(0,1,2)(0,1,2,3)(0,1,2,3,5)
+(0,1,2)(0,1,2,3)(0,1,2,3,4)(2,3,4,5)
+@../../tape-tool/tests/eps0.txt
+@../../tape-tool/tests/C.txt
+@../../tape-tool/tests/rowOne.txt
+--cover @../../tape-tool/tests/mix.txt @../../tape-tool/tests/rowOne.txt
+--cover @../../tape-tool/tests/mix.txt @../../tape-tool/tests/let.txt
+@../../tape-tool/tests/T3.txt
+@../../tape-tool/tests/C_cut.txt
+@../../tape-tool/tests/sum.txt
+@../../tape-tool/tests/C.txt @../../tape-tool/tests/sum.txt
+@../../tape-tool/tests/ptr.txt
+@../../tape-tool/tests/innT.txt
+@../../tape-tool/tests/epsT.txt
+@../../tape-tool/tests/small.txt
