@@ -1,0 +1,6 @@
+✔ [3668/3671] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasMovOrd (2.9s)
+✔ [3669/3671] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasMovDeg (2.8s)
+✔ [3670/3671] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasMovNat (4.2s)
+✔ [3671/3671] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasMovProg (2.3s)
+Build completed successfully (3671 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 393580 kB

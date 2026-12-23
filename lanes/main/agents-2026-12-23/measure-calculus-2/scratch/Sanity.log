@@ -1,0 +1,10 @@
+[[0, 1, 2]]
+[[0, 1, 2]]
+[]
+false
+[false, false, true, true]
+[false, false, false, true, true]
+[false, false, false, false, true]
+[false, false, true, true, true]
+'LogicUnity.CrossRepo.MainMeasMov.minCopies_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasMov.minCopies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
