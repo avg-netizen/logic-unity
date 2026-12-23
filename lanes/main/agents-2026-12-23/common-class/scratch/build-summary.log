@@ -1,0 +1,12 @@
+build.sh of LogicUnity.CrossRepo.RoadCrossRootOpsNew (imports OpsCone, OpsUnique, OpsNames, OpsMeet), 2026-12-23
+build1.log:ℹ [6304/6308] Built LogicUnity.CrossRepo.RoadCrossRootOpsCone (4.2s)
+build1.log:ℹ [6305/6308] Built LogicUnity.CrossRepo.RoadCrossRootOpsUnique (3.4s)
+build1.log:ℹ [6306/6308] Built LogicUnity.CrossRepo.RoadCrossRootOpsNames (4.5s)
+build1.log:ℹ [6307/6308] Built LogicUnity.CrossRepo.RoadCrossRootOpsMeet (4.2s)
+build1.log:ℹ [6308/6308] Built LogicUnity.CrossRepo.RoadCrossRootOpsNew (4.4s)
+build1.log:Build completed successfully (6308 jobs).
+build1.log:EXIT 0 ; PEAK anonymous memory of a descendant: 379748 kB
+build2.log:ℹ [6308/6308] Built LogicUnity.CrossRepo.RoadCrossRootOpsNew (4.6s)
+build2.log:Build completed successfully (6308 jobs).
+build2.log:EXIT 0 ; PEAK anonymous memory of a descendant: 391912 kB
+audit: 149 declarations, 145 with at most propext, Classical.choice, Quot.sound, 4 with none (OpsAudit4.lean)
