@@ -158,20 +158,14 @@ theorem card_level {W : Set ZFSet.{u}} {d : Ordinal.{u}} (h : (Lev W d).Countabl
   have := h1.le_aleph0
   rwa [Cardinal.mk_Iio_ordinal, Cardinal.lift_le_aleph0] at this
 
-/-- **Small levels.** V is a family of subsets of κ, δ > κ is ample. Then each countable set P ⊆ L_δ[V] is in the range of an elementary map J : L_d[W] → L_δ[V] with d countable, and κ is the value of κ' at J. -/
-theorem exists_level {V : Set ZFSet.{u}} {κ δ : Ordinal.{u}} (hV : ∀ x ∈ V, x ⊆ κ.toZFSet) (hδ : Ample δ) (κδ : κ < δ) {P : Set ZFSet.{u}} (hP : P ⊆ Lev V δ) (cP : P.Countable) :
-    ∃ (W : Set ZFSet.{u}) (κ' d : Ordinal.{u}) (J : Lev W d → Lev V δ), EMap W d V δ J ∧ κ' ≤ κ ∧ d ≤ δ ∧ Order.IsSuccLimit d ∧ d.card ≤ ℵ₀ ∧ (Lev W d).Countable ∧
-      (∀ w ∈ W, w ⊆ κ'.toZFSet) ∧ W ⊆ Lev W d ∧ (∃ k : κ' < d, (J ⟨κ'.toZFSet, (ord_mem _ _).mpr k⟩).1 = κ.toZFSet) ∧ ∀ p ∈ P, ∃ x, (J x).1 = p := by
-  have L : Order.IsSuccLimit δ := (hδ.closed (pos_of_gt κδ)).limit
-  have inf : ω ≤ δ := Ordinal.omega0_le_of_isSuccLimit L
-  have kP : insert κ.toZFSet P ⊆ Lev V δ := Set.insert_subset ((ord_mem _ _).mpr κδ) hP
-  obtain ⟨X, s, cX, E⟩ := exists_hull V inf kP (cP.insert _)
+/-- **The level of an elementary part** X of L_δ[V], for all formulas, with κ ∈ X: J is the inverse of the collapse. -/
+theorem level_of_elm {V : Set ZFSet.{u}} {κ δ : Ordinal.{u}} (hV : ∀ x ∈ V, x ⊆ κ.toZFSet) (hδ : Ample δ) (κδ : κ < δ) {X : Set ZFSet.{u}} (E : Elm V (Lev V δ) X) (kX : κ.toZFSet ∈ X) :
+    ∃ (W : Set ZFSet.{u}) (κ' d : Ordinal.{u}) (J : Lev W d → Lev V δ), EMap W d V δ J ∧ κ' ≤ κ ∧ d ≤ δ ∧ Order.IsSuccLimit d ∧
+      (∀ w ∈ W, w ⊆ κ'.toZFSet) ∧ W ⊆ Lev W d ∧ (∃ k : κ' < d, (J ⟨κ'.toZFSet, (ord_mem _ _).mpr k⟩).1 = κ.toZFSet) ∧ ∀ y : Lev V δ, y ∈ range J ↔ y.1 ∈ X := by
   have h := E.sub1 (lev_transitive (V := V) δ)
-  have kX := s (Set.mem_insert _ _)
   obtain ⟨κ', κκ, d, dδ, κd, Ld, ek, hW, main, i, hi⟩ := condensation_move h hV kX hδ κδ
   obtain ⟨sX, E⟩ := E
-  have cL : (Lev (imgV V X) d).Countable := (cX.image (mos X)).mono fun z hz => (main z).mp hz
-  refine ⟨imgV V X, κ', d, fun z => ⟨(i.e.symm z).1, sX (i.e.symm z).2⟩, fun n φ x => ?_, κκ, dδ, Ld, card_level cL, cL, hW, ?_, ⟨κd, ?_⟩, fun p hp => ?_⟩
+  refine ⟨imgV V X, κ', d, fun z => ⟨(i.e.symm z).1, sX (i.e.symm z).2⟩, fun n φ x => ?_, κκ, dδ, Ld, hW, ?_, ⟨κd, ?_⟩, fun y => ⟨?_, fun hy => ?_⟩⟩
   · refine Iff.trans ?_ (E n φ fun j => i.e.symm (x j))
     have := tr_equiv (E := fun a b : X => a.1 ∈ b.1) (P := fun a : X => a.1 ∈ V) (E' := fun a b : Lev (imgV V X) d => a.1 ∈ b.1) (P' := fun a : Lev (imgV V X) d => a.1 ∈ imgV V X) i.e i.mem i.big n φ
       fun j => i.e.symm (x j)
@@ -181,9 +175,27 @@ theorem exists_level {V : Set ZFSet.{u}} {κ δ : Ordinal.{u}} (hV : ∀ x ∈ V
   · have : i.e ⟨_, kX⟩ = ⟨κ'.toZFSet, (ord_mem _ _).mpr κd⟩ := Subtype.ext ((hi _).trans ek)
     change (i.e.symm _).1 = _
     rw [← this, Equiv.symm_apply_apply]
-  · refine ⟨i.e ⟨p, s (Set.mem_insert_of_mem _ hp)⟩, ?_⟩
+  · rintro ⟨x, rfl⟩; exact (i.e.symm x).2
+  · refine ⟨i.e ⟨y.1, hy⟩, Subtype.ext ?_⟩
     change (i.e.symm _).1 = _
     rw [Equiv.symm_apply_apply]
+
+/-- J with a countable range has a countable domain. -/
+theorem EMap.countable {W V : Set ZFSet.{u}} {d δ : Ordinal.{u}} {J : Lev W d → Lev V δ} (h : EMap W d V δ J) {X : Set ZFSet.{u}} (cX : X.Countable) (s : ∀ x, (J x).1 ∈ X) : (Lev W d).Countable := by
+  have := cX.to_subtype
+  exact Set.countable_coe_iff.mp (Function.Injective.countable (f := fun x : Lev W d => (⟨(J x).1, s x⟩ : X)) fun x y e => h.inj (Subtype.ext (congrArg (fun z : X => z.1) e)))
+
+/-- **Small levels.** V is a family of subsets of κ, δ > κ is ample. Then each countable set P ⊆ L_δ[V] is in the range of an elementary map J : L_d[W] → L_δ[V] with d countable, and κ is the value of κ' at J. -/
+theorem exists_level {V : Set ZFSet.{u}} {κ δ : Ordinal.{u}} (hV : ∀ x ∈ V, x ⊆ κ.toZFSet) (hδ : Ample δ) (κδ : κ < δ) {P : Set ZFSet.{u}} (hP : P ⊆ Lev V δ) (cP : P.Countable) :
+    ∃ (W : Set ZFSet.{u}) (κ' d : Ordinal.{u}) (J : Lev W d → Lev V δ), EMap W d V δ J ∧ κ' ≤ κ ∧ d ≤ δ ∧ Order.IsSuccLimit d ∧ d.card ≤ ℵ₀ ∧ (Lev W d).Countable ∧
+      (∀ w ∈ W, w ⊆ κ'.toZFSet) ∧ W ⊆ Lev W d ∧ (∃ k : κ' < d, (J ⟨κ'.toZFSet, (ord_mem _ _).mpr k⟩).1 = κ.toZFSet) ∧ ∀ p ∈ P, ∃ x, (J x).1 = p := by
+  have inf : ω ≤ δ := Ordinal.omega0_le_of_isSuccLimit (hδ.closed (pos_of_gt κδ)).limit
+  obtain ⟨X, s, cX, E⟩ := exists_hull V inf (Set.insert_subset ((ord_mem _ _).mpr κδ) hP) (cP.insert κ.toZFSet)
+  obtain ⟨W, κ', d, J, h, h1, h2, h3, h4, h5, h6, h7⟩ := level_of_elm hV hδ κδ E (s (Set.mem_insert _ _))
+  have cL := h.countable cX fun x => (h7 _).mp ⟨x, rfl⟩
+  exact ⟨W, κ', d, J, h, h1, h2, h3, card_level cL, cL, h4, h5, h6, fun p hp => by
+    obtain ⟨x, hx⟩ := (h7 ⟨p, hP hp⟩).mpr (s (Set.mem_insert_of_mem _ hp))
+    exact ⟨x, congrArg Subtype.val hx⟩⟩
 
 /-! ### Ample lengths -/
 
