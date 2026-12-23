@@ -1,0 +1,4 @@
+Official build (tools/build.sh LogicUnity.CrossRepo.RoadFiniteProofSec): Build completed successfully (5844 jobs), EXIT 0, peak 359080 kB.
+Axioms: emb_mono, shape_am, cover_mono: propext, Classical.choice, Quot.sound; process_fold, powerWord_length: propext, Quot.sound.
+Single files against the official build (chk.sh): Sec.lean EXIT 0; Defs.lean EXIT 0; Induct2.lean EXIT 0.
+Induct2: 121 inductions in theorem proofs = 108 (first reader's roots, again 19 flagged) + 13 of RoadFiniteProofSec (none flagged).
