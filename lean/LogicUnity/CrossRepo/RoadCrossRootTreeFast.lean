@@ -54,6 +54,7 @@ def Wd.trees : Wd → List Tr
   | .inn _ a => a.trees
   | .ptr _ a b => a.trees ++ b.trees
   | .ovr _ a _ _ => a.trees
+  | .nst _ a b c => (a.trees ++ b.trees) ++ c.trees
 
 /-- The largest part or letter of a word, if it is larger than `D`. -/
 def Wd.max (D : Desc) (e : Wd) : Option Tr :=
@@ -75,6 +76,7 @@ theorem Wd.splits_inc : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k 
   | .cap _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .inn _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .ovr _ _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .nst _ _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .ptr _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .cat a b, D, k, c, h, t, m => by
     rw [Wd.inc] at h
@@ -124,8 +126,14 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
     else match (match st with
       | (a0,.cap s w)::st' => if r = nodeRow a pos ∧ a0 < a then
           if a+1 = pos then some ((a0,Wd.inn s w)::st') else
-            (w.splits.find? fun q => (q.1.den a0).length == a-a0).map fun q =>
-              (a0,Wd.ptr s q.1 q.2)::st'
+            ((w.splits.find? fun q => (q.1.den a0).length == a-a0).map fun q =>
+              (a0,Wd.ptr s q.1 q.2)::st').orElse fun _ =>
+            w.splits.findSome? fun q => match q.2 with
+              | .cap _ v =>
+                let b0 := a0+(q.1.den a0).length
+                if b0 < a then (v.splits.find? fun p => (p.1.den b0).length == a-b0).map fun p =>
+                  (a0,Wd.nst s q.1 p.1 p.2)::st' else none
+              | _ => none
           else none
       | _ => none : Option (List (ℕ × Wd))) with
     | some st' => scanT n g f (pos+1) rs st'
@@ -261,6 +269,13 @@ theorem Wd.at_ev : ∀ e : Wd, ∃ N, ∀ n, N ≤ n → e.At n
     obtain ⟨b,k⟩ := x.at_ev
     exact ⟨max a (max b m),fun n l => by
       rw [Wd.At]; exact ⟨h n (by omega),k n (by omega),by omega⟩⟩
+  | .nst s x y w => by
+    obtain ⟨a,h⟩ := s.at_ev
+    obtain ⟨b,k⟩ := x.at_ev
+    obtain ⟨c,m⟩ := y.at_ev
+    obtain ⟨d,o⟩ := w.at_ev
+    exact ⟨max (max a b) (max c d),fun n l => by
+      rw [Wd.At]; exact ⟨h n (by omega),k n (by omega),m n (by omega),o n (by omega)⟩⟩
   | .ptr s x y => by
     obtain ⟨a,h⟩ := s.at_ev
     obtain ⟨b,k⟩ := x.at_ev

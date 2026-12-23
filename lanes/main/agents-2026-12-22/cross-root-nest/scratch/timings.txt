@@ -1,0 +1,15 @@
+rows 68 85; last rows [([0, 1, 2, 31, 69, 70], 3), ([0, 1, 2, 9, 70, 71], 3), ([0, 1, 2, 47, 71, 72], 3)]
+treeF 3 nstT true
+treeF 3 nstT 1248 ms
+treeF 3 nstL true
+treeF 3 nstL 5091 ms
+treeF 3 overT true
+treeF 3 overT 462 ms
+treeF 3 overL true
+treeF 3 overL 2359 ms
+treeF 0 ptrE true
+treeF 0 ptrE 217 ms
+treeF 0 deepL true
+treeF 0 deepL 157 ms
+treeF 60 mixT true
+treeF 60 mixT 296 ms
