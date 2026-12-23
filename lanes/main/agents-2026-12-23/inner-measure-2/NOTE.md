@@ -70,7 +70,7 @@ The published form: an ω₁-good M-ultrafilter is α-good for every α (Gitman 
 
 ## 6. Sources
 
-- Read for this note: V. Gitman and P. D. Welch, *Ramsey-like cardinals II*, arXiv 1104.4448, introduction and section 2 to Remark 2.12.
+- Read for this note: V. Gitman and P. D. Welch, *Ramsey-like cardinals II*, arXiv 1104.4448, in excerpts: the passages on iterability in the introduction and in section 2, with Theorem 2.10. Not the whole paper.
 - Read for the earlier note: see there.
 - Not read: Gaifman, Kunen, Dodd and Jensen, Kanamori, Jech.
 
