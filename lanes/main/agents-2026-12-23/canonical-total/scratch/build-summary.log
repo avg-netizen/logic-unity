@@ -1,0 +1,8 @@
+✔ [6272/6276] Built LogicUnity.CrossRepo.RoadCrossRootUniqTotal (257s)
+✔ [6273/6276] Built LogicUnity.CrossRepo.RoadCrossRootUniqFlat (257s)
+✔ [6274/6276] Built LogicUnity.CrossRepo.RoadCrossRootUniqPat (7.8s)
+✔ [6275/6276] Built LogicUnity.CrossRepo.RoadCrossRootUniqLit (5.9s)
+✔ [6276/6276] Built LogicUnity.CrossRepo.RoadCrossRootUniqStay (5.7s)
+Build completed successfully (6276 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 385156 kB
+Audit: 17 theorems, propext, Classical.choice, Quot.sound
