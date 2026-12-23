@@ -62,3 +62,9 @@ The user has lifted the limit of about a minute. A search, a kernel check or a r
 background and go on with something else meanwhile. Do not cut a result short, weaken a statement or redesign a program because of running time. Speed is
 not a target in itself any more. What stays is care for the shared machine: one official build at a time through the tool, at most two long runs per
 agent, and stop a run that passes about 6 GB of memory.
+
+## Change of 2026-12-23 05:00 CST: memory
+
+The machine has far more room than the old rule assumed (its swap is compressed memory, full of old idle data). Ordinary runs: up to 6 GB each, no question
+asked. A run that may need more: `tools/bigrun.sh COMMAND...`, up to 16 GB, one at a time for all agents. It stops only its own command, at 16 GB or when
+less than 6 GB is left on the machine. Official builds stay one at a time through `build.sh`.
