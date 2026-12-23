@@ -150,3 +150,18 @@ Not covered: only the **last** word of the tree is made plain; words inside the 
 those one would first need that the words of every described tree satisfy `FineW`, which an amount alone does not give.
 
 Lake build exit 0 (6268 jobs). Axiom audit 6/6. Sources in `../cross-root-plain/scratch/`.
+
+## The shortest list of rows [Lean] (`RoadCrossRootSameShort`)
+
+`canon n r` writes the counts `cvN n r` out again as a list of rows (computable).
+
+- `canon_sub`: it arises from `r` by deleting rows. `rowE_canon`: the exponent stays the same.
+- `rowE_eq_iff`: two lists after the same word have equal exponents exactly if their reduced lists agree.
+- `canon_short`: every list with the same exponent contains the reduced list, and is equal to it if it is not longer. So the reduced list is
+  the only shortest one.
+- `canon_iff`: the reduced lists are exactly the sorted ones with targets up to the outermost start.
+- `rows_short`: over a described base and word, two tapes of `rows_rank` have the same rank exactly if the reduced lists agree.
+
+Shortest is meant among lists of rows after the **same** word and a row to the cut, not among all tapes of this rank.
+
+Lake build exit 0 (6275 jobs). Axiom audit 8/8. Sources in `../cross-root-plain/scratch/`.
