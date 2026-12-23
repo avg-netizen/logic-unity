@@ -6,7 +6,7 @@ New modules `RoadCrossRootOpsLift{Law,Step,Up,Map,Emb,Main,Stat,Gap,Anti}`; noth
 **Answers.**
 1. The antichain exists for names: a small change of the tapes gives least tapes.
 2. The relation in which a row may go to a row of higher level is monotone for the rank below `C`. One condition is needed: the second tape has no row `V`. Least tapes below `C` have none.
-3. The well-quasi-order for it below `C` is **not proved**. It is reduced to one statement about finite ordered trees, `GapLaw`.
+3. The well-quasi-order for it below `C` is **not proved** here. It is reduced to one statement about finite ordered trees, `GapLaw`. [Later the same day `GapThm` and `GapLaw` were proved, `../gap-law/NOTE.md`; so it holds with no hypothesis, `names_wqo`, `cone_wqo`. What is said below about them as open is out of date.]
 4. Not needed.
 
 ## The relation
@@ -31,7 +31,7 @@ It is decidable (`decLiftEmb`, a search over all maps, exponential) and contains
 ## The new law
 
 `HL` (`OpsLiftLaw`): if row `m` is `S t z` and row `t` is `K y`, then what stands above row `m` is, in the lexicographic order of (depth, number), at most what stands above row `y`. The level of `y` is one lower than that of `m`. The only exception is a row `m` directly followed by `V`.
-`LiftL.reach`: all steps from `pairR b` keep it. `LiftL.su`: with it, for rows `p < q` where `p` has number at least 1 and at most that of `q`, no row between them is less deep than `p` and no row on the way to `q` has a smaller number than `p`: what stands above `q` is at most what stands above `p`. For equal numbers this was the law `std`.
+`LiftL.reach`: all steps from `pairR b` keep it. `LiftL.su`: with it, on a tape without a row `V` (hypothesis `CoreL`) and for rows `3 ≤ p < q` where `p` has number at least 1 and at most that of `q`, no row between them is less deep than `p` and no row on the way to `q` has a smaller number than `p`: what stands above `q` is at most what stands above `p`. For equal numbers this was the law `std`.
 For rows `R` (number 0) this is false (`R N3 K4`: above `N3` stands `K4`, above `R` stands `N3`). `UMap.zero` treats them separately; it uses that only rows `N` refer to a row `R`.
 `UMap.not_lx`: under these laws a tape does not map into a lexicographically smaller one.
 

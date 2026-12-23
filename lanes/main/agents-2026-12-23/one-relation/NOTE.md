@@ -26,7 +26,7 @@ Proof, in the order of the modules:
 
 ## 3. How far it is from the order of ranks [Lean, `WqoZlow`]
 
-| Rank `y` of the larger tape | |
+| Rank `y` of the second tape (the one that is to be the larger) | |
 |---|---|
 | `y < ε_1` | `covL = covW = covP` (`covL_low`) |
 | `y < C` | `covL = covW` (`covL_below`, on all of `OrdW`) |
@@ -40,7 +40,7 @@ Proof, in the order of the modules:
 ## 4. `NestEmb` [Lean, `nest_covL`]
 
 `NestEmb` (note `cone-wqo`) compares rows and is known to be monotone only for tapes of the chain cones of rank below `C`, and a well-quasi-order below each θ < C; `covL` compares the terms of the ranks and has no such bound, but needs the ranks as terms.
-Neither contains the other where both apply: 2 and ω² are related by `covL` only, ω² and ω^ω by `NestEmb` only (2 and ω are incomparable in `covL`); all these tapes lie in a chain cone and in `OrdP`.
+Neither contains the other where both apply: 2 and ω² are related by `covL` only, ω² and ω^ω by `NestEmb` only (2 and ω are incomparable in `covL`); all these tapes lie in a chain cone and in `OrdP`. [Audit 17: `nest_covL` says it only for all proofs that they lie in `OrdP`; that they do is `mx_in` and `pw_in`, put together in `../audit-17/scratch/Olds.lean`.]
 
 ## Not covered
 
