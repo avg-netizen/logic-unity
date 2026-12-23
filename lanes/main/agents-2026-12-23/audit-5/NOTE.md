@@ -213,3 +213,5 @@ Grades: m match, U unclear, W wrong. Modules as in cross-root/README.md.
 - The 40 older theorems of Main and the rows of `cross-root/README.md` that did not change since `b055398` rest on the earlier audits.
 - Times in milliseconds and the runs R3 to R7 of product-class were compared with their logs or not at all, not repeated. The sentence of product-class on `RestK` was not looked into (blocked list).
 - The work after `3900360` was read only for section c.
+
+Corrections made on 23 December: `../audit-5-fixes/NOTE.md`.

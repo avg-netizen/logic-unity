@@ -20,4 +20,4 @@ the code blocks were compared with these logs by a script. The numbers of rows f
 New observation [computation]: the tool finds the 5-row tape of rank `ε₀` and the 9-row tape of rank `ε_2` in `OrdZ`. So tapes of the joint class can be shorter than the shortest tape of the recursive class with the same rank.
 
 ## Not covered
-Results committed while this was written (`OrdP`, the tables of `treeB`) and the lanes still running are not in the text. No Lean statement for the new observation. The text has about 4400 words with the examples, more than the 6 pages asked for.
+Results committed while this was written (`OrdP`, the tables of `treeB`) and the lanes still running are not in the text. No Lean statement here for the new observation (since then `seed_joint`, `eps_joint` in `RoadCrossRootUniqBack`). The text has about 4400 words with the examples, more than the 6 pages asked for.

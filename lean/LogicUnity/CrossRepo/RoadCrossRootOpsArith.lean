@@ -274,7 +274,7 @@ theorem powZ_iff (p : OrdZ P) (q : OrdZ Q) (hx : HasRankRaw P x) (hy : HasRankRa
       (OrdZ (powZ P p Q q) ↔ inzB (Te.opowT (termZ P p) (termZ Q q)) = true) :=
   tape_rankIn (Te.opowT_spec (termZ_spec p).1 (termZ_spec q).1).1 (powZ_rank p q hx hy).2
 
-/-- The results depend only on the canonical tapes, and are canonical where they lie in `OrdZ`. -/
+/-- The results are their own canonical tapes where they lie in `OrdZ`. -/
 theorem ops_canon (p : OrdZ P) (q : OrdZ Q) :
     (∀ h, canonZ (plusZ P p Q q) h = plusZ P p Q q) ∧ (∀ h, canonZ (mulZ P p Q q) h = mulZ P p Q q) ∧
       (∀ h, canonZ (powZ P p Q q) h = powZ P p Q q) := by

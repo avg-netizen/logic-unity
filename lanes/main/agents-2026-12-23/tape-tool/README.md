@@ -16,10 +16,11 @@ and does not assume one.
 
 Exit codes:
 
-- 0: a rank, a name, a comparison or a written tape was printed. A class question before it can still be undecided; its line says so.
-- 1: a tape is not valid, or the input is not readable.
+- 0: the question has its answer: a rank or a name for one tape, a comparison or a written tape for two, a written tape for `--write`. A class question before it can still be
+  undecided; its line says so.
+- 1: a tape is not valid, whatever is asked, or the input is not readable.
 - 2: a tape is outside all classes (for two tapes the other one may be undecided), or has no term for `--sum`, `--product`, `--power`.
-- 3: something was not decided within the limits and no rank, name, comparison or written tape was printed, or a covering question was not decided,
+- 3: something was not decided within the limits and that answer is missing (for two tapes the rank of one of them can be there), or a covering question was not decided,
   or one rank has only a term and the other only a name.
 
 A batch returns the largest code.
@@ -27,7 +28,7 @@ A batch returns the largest code.
 The tool needs the compiled library (`lean/.lake/build`, module `LogicUnity.CrossRepo.RoadCrossRootToolMain`). It runs in the Lean interpreter.
 Loading takes about 3 s for each call; nearly all of this is reading the compiled files of the library and mathlib.
 
-**Time and memory.** Without `--limit` a question runs until it is answered or you stop the program with Ctrl-C. On a tape without a rank it may never end. The questions run in a process of
+**Time and memory.** Without `--limit` a question runs until it is answered, passes the memory (6 GB if `--memory` is not given), or you stop the program with Ctrl-C. On a tape without a rank it may never end. The questions run in a process of
 their own. If a question passes `--limit` or the memory, `tape.sh` ends that process and a new one goes on with the next question; the ended question counts as not decided.
 
 ## The classes
@@ -59,15 +60,15 @@ statement behind a reply. **`answer_means : ∀ q, (answer q).Means q`.** The si
 | `class OrdP: yes`, `rank: …` | `OrdP P` and `HasRankRaw P s.val` | `inP_yes` | `clsP_iff`, `valP_sound` |
 | `class OrdP: no` | `¬ OrdP P` | `inP_no` | `askB_cls`, `clsP_iff` |
 | `canonical tape: …` | for a tape with a term: valid, in `OrdP`, the same rank; it is `canonP`, and `canonZ` if the tape is in `OrdZ` | `canon_spec`; in the recursive class it is the value of `canonF`: `canon_base` | `tapeZ_rank`, `canonZ_iff`, `canonP_iff` |
-| `name of the rank: …` | the rank `x` exists and `denotesE epsStep i x`; asked only for tapes of `OrdK` | `name_sound`, `Named.sound` | `nameJ_sound`, `OrdK.low` |
+| `name of the rank: …` | the rank `x` exists and `denotesE epsStep i x`; asked only for tapes of `OrdK` | `name_sound`, `Named.sound` | `nameJ_sound`, `OrdK.low`; the search ends on `OrdK`: `name_halts` |
 | `comparison: less / equal / greater` | both ranks exist, and `x < y` / `x = y` / `y < x` | from terms `order_lt`, `order_eq`, `order_gt`; from names `names_lt`, `names_eq`, `names_gt` | `Te.cmp_spec`; `cmpE_spec` |
 | `rank of the sum`, `tape of the sum`; product, power | for two tapes with a term and ranks `x`, `y`: the tape is valid and has the rank `x + y`, `x * y`, `x ^ y` | `Op.spec` | `Te.add_spec`, `Te.mulT_spec`, `Te.opowT_spec`, `tapeZ_rank` |
 | `rank of the term`, `tape of the term` | the tape is valid and its rank is the value of the term `read as` | `write_spec` | `tapeZ_rank` |
 | `in OrdZ: yes` / `no; …`, `in OrdP: …` | the written tape is in the class / no tape of the class has this rank | part `Made` of the two theorems above | `tape_rankIn`; `tapeZ_iffP`, `all_iff` |
-| `first covered by second: yes / no` | the value of `cov` on the rows after the stem | `answer_means`, case `cover` | `cov_eq`; `cov_rank`: yes gives `≤` |
+| `first covered by second: yes / no` | the value of `cov` on the rows after the stem | `answer_means`, cases `look` (the descriptions are the values of `descT`) and `cover` | `cov_eq`; `cov_rank`: yes gives `≤` |
 | `not decided within …` | nothing about the tape | | |
 
-If both tapes have a term, the terms are compared; if one of them is only in `OrdK`, two names are compared. A tape that is only in `OrdP` has no name, so it is not compared with one that is
+If both tapes have a term, the terms are compared; if one of them is only in `OrdK`, two names are compared. The tool computes no name for a tape that is only in `OrdP` (its rank has one: `mixP_named` for `mixP`), so it is not compared with one that is
 only in `OrdK`. `--cover` is answered for two tapes of the recursive class only; outside it `cov` is false.
 
 **Canonical and shortest.** Two tapes of `OrdZ`, or two tapes of `OrdP`, have the same rank exactly when their canonical tapes are the same (`canonZ_iff`, `canonP_iff`). The canonical tape is not always
@@ -75,7 +76,7 @@ the shortest (`four_short`: rank 4, canonical 6 rows, another tape has 5). In th
 rank exactly when these are the same (`same_short`).
 
 **Not proved in Lean:** reading the input text (tapes and terms), writing tapes, ordinals and names as text, the clock and the memory limit (`RoadCrossRootToolMain`, `tape.sh`, and
-`epsIx`, `moveIx`, `mkIx`, `cnfT` in `RoadCrossRootToolTerm`). So the lines `tape:` and `read as:` show the input as it was read: compare them with what you typed.
+`epsIx`, `moveIx` with the functions they use, `noteT`, `nfNote`, `digT`, `cnfT`, `exprT`, in `RoadCrossRootToolTerm`). So the lines `tape:` and `read as:` show the input as it was read: compare them with what you typed.
 All theorems use at most propext, Classical.choice, Quot.sound (`scratch/ToolAudit.log`).
 
 ## How a rank is written and read
@@ -83,80 +84,91 @@ All theorems use at most propext, Classical.choice, Quot.sound (`scratch/ToolAud
 `w` is ω, `e_x` is ε_x, `C` is `coreBound`. `S_n(p, q, c)` is the value of the expression `.move n p q c`, that is
 `sectionAfter (stage F n) p q c` with `F a = ε_a`. Sums are in normal form; `x*3` is `x + x + x`.
 
-`--write` takes numbers up to 5000, `w`, `C`, `e_x`, `S_n(p, q, c)`, and `+`, `*`, `^` with brackets, in any order; the sum is brought to normal form. `e_x` and `S_n(…)` themselves are accepted only
-in the normal form in which the tool prints them; otherwise the answer is `cannot read the term`.
+`--write` takes numbers up to 5000, `w`, `C`, `e_x`, `S_n(p, q, c)`, and `+`, `*`, `^` with brackets, in any order; the sum is brought to normal form. The arguments of `e_x` and
+`S_n(…)` are brought to normal form first: `e_(1 + w)` is read as `e_w`. Then `e_x` is accepted if `x` is below ε₀ or the index of a well-formed description (first summand at least `C`, no finite
+summand), and `S_n(p, q, c)` if `p` and `q` are single expressions (`C` or `S_…`) and the whole is a well-formed expression; otherwise the answer is `cannot read the term`. The line `read as:` shows the term that was taken.
 
 ## What the tool cannot tell
 
 - **Tapes without a rank.** The tool never says that a tape has no rank. A `no` says only that the tape is outside that class. Without a
-  rank the searches for `OrdZ`, `OrdK`, `OrdP` may not end; on valid tapes with a rank they do (`wide_halts`, `inK_halts`, `inP_halts`), without a computed bound.
+  rank the searches for `OrdZ`, `OrdK`, `OrdP` may not end; on valid tapes with a rank they do (`wide_halts`, `inK_halts`, `inP_halts`), without a computed bound. The search for a name ends on every tape of `OrdK`
+  (`name_halts` in `RoadCrossRootOpsFacts`).
 - **Tapes outside the classes.** There is no rank and no comparison for them, also where a theorem gives the rank (`innT` in `RoadCrossRootLeafOut`).
 - **Shorter tapes outside the class.** `shortest tape` compares tapes of the recursive class only. For some ranks a shorter tape exists (`half_nat`, `seed_shorter`), and it is outside
   the class (`half_not_class`, `short_not_class`, from `canonS_shortest`).
-- **Long tapes.** A class question takes up to 2.4 s on the tapes of the table with up to 94 rows (the slowest is `rowLet`, 85 rows); the longest tapes, `nest` (129 rows) and `big` (173 rows), take 1.3 to 2.5 s and 8 s for their "yes". The first 33 and
+- **Long tapes.** A class question takes up to 4.7 s (2.4 s on a less busy machine) on the tapes of the table with up to 94 rows (the slowest is `rowLet`, 85 rows); the longest tapes, `nest` (129 rows) and `big` (173 rows), take 1.3 to 2.5 s and 8 to 13.5 s for their "yes". The first 33 and
   48 rows of `mix` are outside all classes; the four "no" take 0.04 to 0.6 s each (`../tool-3/scratch/long.log`; at c93b0c8 the 33 rows were not decided in 60 s). These are single tapes [computation].
   There is no bound on the time or the depth of the searches for `OrdZ`, `OrdK`, `OrdP`; the bounds on the reader (`tbsOf_calls`, `litAll_calls`) are on calls, not on time.
 - **Large powers.** `--write 5000^5000` passes 6 GB and gets no answer.
 
-## Test run of 23 December 2026, 50 cases
+## Test run of 23 December 2026, 59 cases
 
-50 cases, 0 failed, 228 s. One run on the shared machine; about 3 s of each wall time is loading. The questions of a case are in the order asked: for each tape the
-recursive class, shortest tape, `OrdZ`, `OrdK`, `OrdP`, canonical tape, as far as needed; then names, comparison, covering, or the written tape. The last column is the wall time of the same case at commit c93b0c8 (fewer questions).
+59 cases, 0 failed, 321 s. One run on the shared machine; about 3 s of each wall time is loading. The questions of a case are in the order asked: for each tape the
+recursive class (with the shortest tape), `OrdZ`, `OrdK`, `OrdP`, canonical tape, as far as needed; then names, comparison, covering, or the written tape. The last column is the wall time of the same case at commit c93b0c8 (fewer questions).
 
 | case | result | wall s | questions, ms | before, wall s |
 |---|---|---|---|---|
-| base | pass | 2.5 | 0 0 | 4.2 |
-| notvalid-row | pass | 2.5 | - | 3.4 |
-| notvalid-step | pass | 2.4 | - | 3.8 |
-| step-missing | pass | 2.3 | - | 3.5 |
-| three | pass | 2.4 | 1 0 | 4.5 |
-| omega | pass | 2.4 | 0 1 | 3.6 |
-| omega-omega | pass | 2.4 | 0 1 | 3.6 |
-| eps0 | pass | 2.5 | 3 1 | 3.7 |
-| T3 | pass | 2.3 | 1 2 0 | 3.9 |
-| T4 | pass | 2.8 | 0 264 1 | 3.3 |
-| low | pass | 2.5 | 4 0 | 3.0 |
-| over | pass | 2.6 | 68 0 | 3.4 |
-| lit-eps0 | pass | 2.5 | 3 0 1 0 0 | 3.6 |
-| eps0-C | pass | 2.5 | 4 0 1 0 0 | 3.5 |
-| mix-let | pass | 3.7 | 65 1 1098 1 0 1 1 | 4.8 |
-| mix-rowOne | pass | 2.6 | 65 0 17 0 0 1 1 | 3.7 |
-| three-pos | pass | 3.4 | 345 1 558 2 0 | 5.2 |
-| three-let | pass | 5.3 | 353 1 2374 1 0 | 6.9 |
-| out-bet | pass | 3.5 | 492 0 457 1 1 | 5.2 |
-| C | pass | 2.4 | 1 0 | 3.6 |
-| small | pass | 2.6 | 38 0 | 2.9 |
-| C-cut | pass | 2.7 | 11 112 1 10 | 3.0 |
-| N4 | pass | 2.3 | 1 0 1 0 | 2.6 |
-| C-sum | pass | 2.5 | 1 0 8 14 0 0 | 3.0 |
-| sum-ptr | pass | 2.6 | 10 14 1 8 25 1 0 | 3.5 |
-| C-ptr | pass | 2.6 | 1 0 8 25 0 0 | 3.4 |
-| abs-C | pass | 2.6 | 7 7 0 1 0 0 | 3.2 |
-| epsT | pass | 3.3 | 197 359 1 194 | 5.7 |
-| sum-epsT | pass | 3.3 | 11 16 1 193 355 2 16 194 1 | 6.3 |
-| innT | pass | 2.8 | 33 35 96 37 | 6.5 |
-| let-nest | pass | 4.9 | 1110 1 1286 2 0 | 27.3 |
-| limit | pass | 16.7 | (limit reached) | 8.9 |
-| big | pass | 11.1 | 8403 1 | - |
-| canon-four | pass | 3.6 | 4 2 0 | - |
-| sum-C | pass | 3.7 | 4 0 1 0 0 | - |
-| prod-fin | pass | 3.7 | 1 0 1 0 0 | - |
-| prod-C | pass | 3.7 | 2 0 0 1 0 | - |
-| power | pass | 3.8 | 1 0 1 0 0 | - |
-| power-C | pass | 3.8 | 2 1 1 0 1 | - |
-| op-out | pass | 6.9 | 1 0 391 750 2 748 | - |
-| write | pass | 4.7 | 2 | - |
-| write-out | pass | 4.8 | 2 | - |
-| write-bad | pass | 4.8 | - | - |
-| write-form | pass | 4.5 | 3 | - |
-| memory | pass | 40.7 | (limit reached) | - |
-| batch | pass | 4.4 | 1 4 0 | - |
-| mixP | pass | 4.4 | 16 22 38 64 1 | - |
-| mixP-C | pass | 4.8 | 16 23 38 64 1 1 0 1 | - |
-| mixP-epsT | pass | 5.3 | 12 13 24 62 0 389 707 2 | - |
-| square | pass | 4.8 | 16 23 38 63 0 11 23 39 61 1 1 | - |
+| base | pass | 3.4 | 1 0 | 4.2 |
+| notvalid-row | pass | 3.8 | - | 3.4 |
+| notvalid-step | pass | 3.5 | - | 3.8 |
+| step-missing | pass | 3.7 | - | 3.5 |
+| three | pass | 3.8 | 0 0 | 4.5 |
+| omega | pass | 3.6 | 1 0 | 3.6 |
+| omega-omega | pass | 3.9 | 0 0 | 3.6 |
+| eps0 | pass | 3.7 | 4 1 | 3.7 |
+| T3 | pass | 3.3 | 1 3 0 | 3.9 |
+| T4 | pass | 3.7 | 0 472 0 | 3.3 |
+| low | pass | 2.9 | 5 0 | 3.0 |
+| over | pass | 3.2 | 134 1 | 3.4 |
+| lit-eps0 | pass | 3.7 | 5 1 1 0 0 | 3.6 |
+| eps0-C | pass | 3.8 | 4 1 1 0 0 | 3.5 |
+| mix-let | pass | 6.1 | 126 1 2267 0 0 1 1 | 4.8 |
+| mix-rowOne | pass | 3.8 | 128 1 33 1 0 2 1 | 3.7 |
+| three-pos | pass | 5.5 | 693 1 1137 3 1 | 5.2 |
+| three-let | pass | 9.1 | 696 1 4704 1 0 | 6.9 |
+| out-bet | pass | 5.6 | 926 0 916 0 0 | 5.2 |
+| C | pass | 3.7 | 1 1 | 3.6 |
+| small | pass | 3.8 | 73 1 | 2.9 |
+| C-cut | pass | 4.1 | 20 214 0 20 | 3.0 |
+| N4 | pass | 3.4 | 0 1 1 0 | 2.6 |
+| C-sum | pass | 3.8 | 2 0 14 26 0 0 | 3.0 |
+| sum-ptr | pass | 2.9 | 21 27 0 14 53 1 0 | 3.5 |
+| C-ptr | pass | 3.0 | 1 0 8 26 0 0 | 3.4 |
+| abs-C | pass | 3.7 | 10 14 0 0 1 0 | 3.2 |
+| epsT | pass | 5.2 | 388 729 2 392 | 5.7 |
+| sum-epsT | pass | 5.3 | 16 27 1 386 730 2 29 390 1 | 6.3 |
+| innT | pass | 3.3 | 62 67 196 71 | 6.5 |
+| let-nest | pass | 6.5 | 1351 1 1367 1 0 | 27.3 |
+| limit | pass | 20.7 | (limit reached) | 8.9 |
+| big | pass | 17.2 | 13460 1 | - |
+| canon-four | pass | 3.5 | 5 2 0 | - |
+| sum-C | pass | 3.1 | 4 1 1 0 0 | - |
+| prod-fin | pass | 3.6 | 1 0 0 0 1 | - |
+| prod-C | pass | 3.8 | 1 1 1 0 1 | - |
+| power | pass | 3.9 | 1 0 0 0 1 | - |
+| power-C | pass | 3.9 | 2 0 1 0 1 | - |
+| op-out | pass | 5.1 | 2 1 256 744 3 749 | - |
+| write | pass | 4.0 | 2 | - |
+| write-out | pass | 4.1 | 1 | - |
+| write-bad | pass | 3.9 | - | - |
+| write-form | pass | 3.7 | 2 | - |
+| memory | pass | 37.4 | (limit reached) | - |
+| batch | pass | 3.7 | 0 4 0 | - |
+| mixP | pass | 3.9 | 16 22 37 61 0 | - |
+| mixP-C | pass | 4.0 | 15 22 37 63 0 1 1 0 | - |
+| mixP-epsT | pass | 5.1 | 16 23 37 62 0 392 740 2 | - |
+| square | pass | 4.0 | 16 23 37 63 0 11 23 38 62 0 1 | - |
+| sum-notvalid | pass | 3.9 | 0 0 | - |
+| power-notvalid | pass | 3.5 | 0 1 1 0 | - |
+| two-notvalid | pass | 3.5 | 1 0 | - |
+| cover-notvalid | pass | 3.7 | 2 3 | - |
+| omega-N4 | pass | 2.9 | 1 1 0 1 3 1 | - |
+| omega-big | pass | 23.0 | 1 0 (limit reached) | - |
+| sum-fin | pass | 3.8 | 0 1 0 0 1 | - |
+| write-arg | pass | 3.8 | 1 | - |
+| write-index | pass | 3.7 | - | - |
 
-In `limit` (`--limit 1`) and `memory` the expected outcome is that no answer is printed. All other cases run without a limit of time.
+In `limit`, `omega-big` (`--limit 1`) and `memory` the expected outcome is that the question gets no answer. All other cases run without a limit of time.
 
 ## Another reader
 
@@ -166,7 +178,7 @@ Put `⟨newReader, proof that newReader U = descT U⟩` there and rebuild; all c
 
 ## Files
 
-Modules: `RoadCrossRootToolTerm` (normal terms, typed terms), `RoadCrossRootTool` (questions, answers, theorems), `RoadCrossRootToolMain` (front end, no theorems).
+Modules: `RoadCrossRootToolTerm` (normal terms, typed terms), `RoadCrossRootTool` (questions, answers, theorems), `RoadCrossRootToolMain` (front end, no theorems); `RoadCrossRootOpsFacts` has `name_halts`.
 `Tape.lean` (starts the front end), `tape.sh` (finds the search path with `lake env`, keeps it in `~/.cache/logic-unity-tape-path`, runs `lean --run`, has the clock), `tests/cases.txt` (cases,
 expected lines, source of each answer), `tests/run.sh`, `tests/roundtrip.sh`, `tests/*.txt` (tapes, written by `scratch/dump.sh` from the definitions in the modules), `scratch/ToolTerm.lean`, `scratch/Tool.lean`,
 `scratch/ToolMain.lean` (sources of the three modules).

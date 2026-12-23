@@ -1,0 +1,4 @@
+build.sh, targets Main OpsFacts ToolMain OpsTab OpsNew OpsNamTape OpsEx UniqBack, 2026-12-23
+Build completed successfully (6420 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 1100904 kB
+axioms: AxiomsFix.lean, 19 modules, at most propext, Classical.choice, Quot.sound

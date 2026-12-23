@@ -18,7 +18,8 @@ rank x^x, added because `expo` has it too). Not added: `advance` (next epsilon n
 - **`ordP_ranks : RankP x ↔ ∃ t, Nz t ∧ AllAtt t ∧ vl t = x`**: `RankP x`: `x` is a rank of a tape of `OrdP`; `AllAtt t`: every description in
   `t`, also inside exponents, is attained (`Att`). `otP_ranks (h : t.Nf) : RankP t.val ↔ AttO t` for `Ot`. `allB` decides `AllAtt`.
   `tapeZ_iffP (n : Nz t) : OrdP (tapeZ t) ↔ AllAtt t`.
-- `RankP.add`, `.mul`, `.pow`; **`rankP_least`**: the ranks are the least set with 0, ω and the attained epsilon numbers closed under sum and power.
+- `RankP.add`, `.mul`, `.pow`; **`rankP_least`**: every set with 0, ω and the attained epsilon numbers that is closed under sum and power contains the ranks. That the ranks are
+  such a set, so the least one: `rankP_is_least` in `RoadCrossRootOpsFacts` (added after the fifth audit).
 
 ## 3. Comparison, canonical tape, arithmetic (`OpsClosed`), for `p : OrdP P`, `q : OrdP Q` with ranks `x`, `y`
 - `cmpP_spec`: `cmpP P Q p q` is the order of `x` and `y`.
@@ -30,7 +31,8 @@ rank x^x, added because `expo` has it too). Not added: `advance` (next epsilon n
 - **`ordP_ordK`**: neither of `OrdP`, `OrdK` contains the other. `mixP = stem ++ product atomRows factorRows` (9 rows) is in `OrdP`, not in `OrdK`
   (kernel run of the search of `OrdK`); `epsT` is in `OrdK`, not in `OrdP` (its rank is an epsilon number that is no described rank; also `selfT_outP`).
   **These are statements about tapes.** For ranks only one half follows: the rank of `epsT` is a rank of `OrdK` and not of `OrdP`. `mixP` has the rank of
-  the seed [computation, `scratch/R8.lean`], which `OrdZ` and `OrdK` have too. **Not known**: whether `OrdP` has a rank that `OrdK` has not.
+  the block `factorRows`, C = `coreBound` (`mixP_rank` in `RoadCrossRootOpsFacts`; first seen in `scratch/R8.lean`), which `OrdZ` and `OrdK` have too. Whether `OrdP` has a rank that `OrdK` has
+  not was open here; it has none (`ordK_ranks` in `RoadCrossRootOpsCone`).
 - `joint_not_ordP`: `JointInput WideZ` is not contained in `OrdP` (`epsT`). **Not known**: whether it contains `OrdP`, or `mixP`. `mixP` ends in a
   limit row, so this asks for the clauses `RestK`, which were left alone (blocked target 14).
 - `rankP_height`: all ranks of `OrdP` are below the height. `ordZ_lt_ordP`: `OrdP` has a rank that `OrdZ` has not.
@@ -40,7 +42,7 @@ rank x^x, added because `expo` has it too). Not added: `advance` (next epsilon n
 - [computation] `leafP`, whole Lean run with imports: `mixP` 9 rows 3 s, `layer 1 factorRows atomRows` 9 rows 2 s, `product factorRows factorRows`
   13 rows 16 s, `layer 1 factorRows factorRows` 13 rows 15 s. One run with `valP` at depth 2 on five tapes (`R3.lean`) was stopped at 200 s, no result.
 - No bound for the depth of the search and no running time; `expP` tries all cuts and reads parts again (times above).
-- Tapes without a rank. Epsilon numbers that are no attained described ranks. A class containing both `OrdP` and `OrdK`.
+- Tapes without a rank. Epsilon numbers that are no attained described ranks. A class containing both `OrdP` and `OrdK` (since then `OrdC`, `RoadCrossRootOpsCone`).
 
 ## Checks
 `build.sh` of `RoadCrossRootOpsPlace` (imports the other three): 6300 jobs, EXIT 0. Audit (`scratch/OpsAudit2.lean`, together with `RoadCrossRootMain`):

@@ -6,8 +6,8 @@ and the test for literal leaves (`lfE`, `leafE` at the computed budget).
 
 ## 1. Tables by position, equal results
 - `sxL S X` (`WqoSxd`): the answers of `sx` for the ends of a placed block, one entry for each position; a position that is no cut gets no answer. **`sxD_eq`**: `sxD S X = sx S X`, for every test `S`.
-  **`letE_eq`**: `letE g = letG g`, the readings of letters and closings with one such table for each letter.
-- `Co.ev K Λ D C j` (`WqoEv`): one visit of every part of `C`. **`Co.ev_eq`**: it gives `Co.top`, `Co.am`, `Co.ds`, `Co.fl`, for all readings `K`, `Λ` and every base. The values are kept in
+  **`letE_eq`**: `letE g = letG g`, the readings of letters and closings, with one such table in each reading.
+- `Co.ev K Λ D C j` (`WqoEv`): one record for every part of `C` (read off the program; the functions in a record can be applied more than once). **`Co.ev_eq`**: it gives `Co.top`, `Co.am`, `Co.ds`, `Co.fl`, for all readings `K`, `Λ` and every base. The values are kept in
   the record of each part, not in a separate table with keys. **`levE_eq`**: a level with both is `lev`, for all tests.
 
 ## 2. The bound (`WqoTb`, `WqoTrb`)
@@ -19,7 +19,7 @@ and the test for literal leaves (`lfE`, `leafE` at the computed budget).
   That a call is made only where the counter is raised, and that the builder makes none, is read off the program text; it is not a theorem.
 - The builder (`WqoMk2`) also uses `Co.ev`, `sxD` and `rowE` where `WqoMkw` evaluated `Co.am`, `sx` and `rowN`.
 
-**Not bounded in Lean**: the steps of the loops, the look-ups, and the work inside a call of `expoP` (see `expo-table/NOTE.md`, section 3: two walks there have no polynomial bound known).
+**Not bounded in Lean**: the steps of the loops, the look-ups, and the work inside a call of `expoP` (see `expo-table/NOTE.md`, section 3: two walks there had no polynomial bound known at that time; since then `navC_steps`, `dloopC_steps` in `RoadCrossRootFastWalk`).
 So the bound is on calls, not on time.
 
 ## 3. The tools over the tables (`WqoTrb`)

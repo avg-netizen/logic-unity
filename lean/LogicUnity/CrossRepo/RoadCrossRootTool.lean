@@ -25,7 +25,7 @@ and `tapeZ`, the texts of the searches `askF`, `askB leafK` and `nameJ` over tha
 * `inP`: the class `OrdP`, closed under products and powers of blocks, with a term for the rank; this search can take long.
 * `Found`: the terms that the tool reads from a tape. `order_lt`, `order_eq`, `order_gt`: what a comparison of terms says.
   `Named`: the names that it finds. `names_lt`, `names_eq`, `names_gt`: the same for names.
-* `canon_spec`: the canonical tape of a tape of `OrdZ`. `Op.spec`: sum, product and power of two tapes. `write_spec`: a tape for a typed term.
+* `canon_spec`: the canonical tape of a tape of `OrdZ` or `OrdP`. `Op.spec`: sum, product and power of two tapes. `write_spec`: a tape for a typed term.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
@@ -675,11 +675,11 @@ def answer : Request → Reply
   | .op o s t => made (o.run s t)
   | .write e => made e.nt
 
-/-- What is true of a tape when the first question gives `l`. -/
+/-- What is true of a tape when the first question gives `l`. That `D` is the value of `descT` is what the reply to `cover` asks for. -/
 def Look.Means (P : Pat) : Look → Prop
   | .invalid => ¬ Valid P
   | .small n => Valid P ∧ HasRankRaw P n.repr ∧ n.repr < (ε₀:O) ∧ ¬ TreeIn P
-  | .base D S Q => Valid P ∧ TreeIn P ∧ HasRankRaw P D.rank ∧ (canonF P = some Q ∧ HasRankRaw Q D.rank) ∧
+  | .base D S Q => Valid P ∧ TreeIn P ∧ descT (P.drop 3) = some D ∧ HasRankRaw P D.rank ∧ (canonF P = some Q ∧ HasRankRaw Q D.rank) ∧
       TreeIn S ∧ Valid S ∧ HasRankRaw S D.rank ∧ ∀ P', TreeIn P' → HasRankRaw P' D.rank → S.length ≤ P'.length
   | .outside => Valid P ∧ ¬ TreeIn P
 
@@ -718,8 +718,8 @@ theorem answer_means (q : Request) : (answer q).Means q := by
     | invalid => exact look_invalid.mp h
     | small n => exact look_small h
     | base D S Q =>
-      obtain ⟨a,b,_,_,c,d,_,_,e⟩ := look_base h
-      exact ⟨a,b,c,⟨d,e⟩,(look_short h).2⟩
+      obtain ⟨a,b,f,_,c,d,_,_,e⟩ := look_base h
+      exact ⟨a,b,f,c,⟨d,e⟩,(look_short h).2⟩
     | outside => exact look_outside h
   | wide k P =>
     unfold answer

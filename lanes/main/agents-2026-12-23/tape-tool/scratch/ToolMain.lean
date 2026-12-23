@@ -208,8 +208,9 @@ def mark (s : String) : IO Unit := do
   (← IO.getStdout).flush
 
 /-- Asks `q k`, `q (step*k)`, … until there is an answer. One question for the clock. `none`: it took too long.
-A finished answer of the two searches stays the same at every larger depth (`askF_mono`, `askB_mono`), and on valid tapes with a rank
-there is one (`wide_halts`, `inK_halts`). Each run starts again, so the first depth is not small. -/
+A finished answer of the searches for the classes stays the same at every larger depth (`askF_mono`, `askB_mono`), and on valid tapes with a rank
+there is one (`wide_halts`, `inK_halts`, `inP_halts`). The search for a name ends on every tape of `OrdK` (`name_halts` in `RoadCrossRootOpsFacts`).
+Each run starts again, so the first depth is not small. -/
 def deepen (n : Cnt) (o : Opts) (q : Nat → Request) (step k : Nat) : IO (Option Reply × Nat) := do
   let i ← n.modifyGet fun i => (i,i+1)
   if o.dead.contains i then return (none,o.limit)
@@ -361,7 +362,7 @@ def written (label : String) (r : Option Reply) (ms : Nat) (o : Opts) : IO UInt3
     return 0
   | _ => say o s!"tape of the {label}" (late o) ms; return 3
 
-/-- The exit code when a rank is missing. -/
+/-- The exit code when a rank is missing. A tape that is not valid gives 1, whatever is asked. -/
 def missing (a b : Known) : UInt32 := match a,b with
   | .bad,_ => 1
   | _,.bad => 1
@@ -386,7 +387,8 @@ def two (n : Cnt) (P Q : Pat) (o : Opts) : IO UInt32 := do
       return ← written (opS p) r ms o
     | _,_ =>
       say o s!"tape of the {opS p}" "written for two tapes with a term for the rank only (OrdZ, OrdP)"
-      return max 2 (missing a b)
+      let c := missing a b
+      return if c = 1 then 1 else max 2 c
   let fits := fun (k : Known) => k.term?.isSome || k matches .inK
   match a.term?,b.term? with
   | some s,some t =>
@@ -414,14 +416,15 @@ def usage : String := "usage: tape.sh [OPTIONS] [--cover] TAPE [TAPE]
        tape.sh [OPTIONS] --sum | --product | --power TAPE TAPE
        tape.sh [OPTIONS] --write TERM
        tape.sh [--memory GB] --batch FILE      one question in each line, with its options
-Options: --times (ms for each question), --limit SECONDS (for each question; without it a question runs until it is answered or you stop the
-program), --memory GB (for each question, default 6).
+Options: --times (ms for each question), --limit SECONDS (for each question; without it a question runs until it is answered, passes the
+memory, or you stop the program), --memory GB (for each question, default 6).
 A tape: (0,1,2)(0,1,2,3)(0,1,2,3,4,5)/3 ... The step after the slash is needed for rows with 6, 8, ... entries only.
 A tape can also be @FILE. A term: numbers, w (omega), e_x, C, S_n(p, q, c), and + * ^ with brackets, such as 'w^(C + 1)*2 + e_0'.
-Exit codes: 0 a rank, a name, a comparison or a written tape was printed (a class question before it can still be undecided; its line
-says so); 1 a tape is not valid, or the input is not readable; 2 a tape is outside all classes (the other one may be undecided), or has
-no term for --sum, --product, --power; 3 something was not decided within the limits, and no rank, name, comparison or written tape was
-printed, or a covering question was not decided, or one rank has only a term and the other only a name."
+Exit codes: 0 the question has its answer: a rank or a name for one tape, a comparison or a written tape for two, a written tape for
+--write (a class question before it can still be undecided; its line says so); 1 a tape is not valid, or the input is not readable; 2 a
+tape is outside all classes (the other one may be undecided), or has no term for --sum, --product, --power; 3 something was not decided
+within the limits and that answer is missing, or a covering question was not decided, or one rank has only a term and the other only a
+name."
 
 partial def opts : List String → Opts → Except String (Opts × List String)
   | "--limit" :: n :: r, o => match n.toNat? with

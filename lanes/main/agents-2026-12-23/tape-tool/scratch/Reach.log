@@ -1,4 +1,4 @@
-constants reached: 3933
+constants reached: 3934
 LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT: not reached
 LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeT: not reached
 LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF: not reached
@@ -30,4 +30,4 @@ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tapeZ: reached
 LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.leafPR: reached
 LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.valPR: reached
 LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askB: reached
-Reach EXIT 0 in 3 s
+Reach EXIT 0 in 4 s
