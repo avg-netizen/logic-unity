@@ -1,0 +1,3 @@
+RoadCrossRootWqo{Sxd,Ev,Tb,Mk2,Trb}: Build completed successfully (6342 jobs). EXIT 0, peak 587292 kB
+axiom audit: 31/31 (WqoBoundAxioms.lean), at most propext, Classical.choice, Quot.sound
+name clashes with Main, Tool, FastAll, WqoClassEx: only the generated equation clM.eq_1 (WqoMkw / WqoSxd), as for other generated equations; the modules load together
