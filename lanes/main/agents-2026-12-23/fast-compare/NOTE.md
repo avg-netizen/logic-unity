@@ -4,7 +4,7 @@
 
 ## 1. Names and notations
 - **`CNam.ofN : ONote → CNam`**, a program, with `ord_ofN`: `(ofN o).ord = o.repr` for `o` in normal form. It sums the names of the literal tapes `tapeP a` of rank `ω^a`, which lie in the cone of the first chain root (`tapeW_ok`).
-- **`CNam.noteIso : NONote ≃o {u // u.ord < ε₀}`**, given by `ofN`, with the same ordinals. The inverse is only stated to exist; no program from names to notations is given.
+- **`CNam.noteIso : NONote ≃o {u // u.ord < ε₀}`**, given by `ofN`, with the same ordinals. The inverse is only stated to exist; a program for it is `noteN` in `../coefficients`.
 
 ## 2. The sequences
 - **The law, `CNam.fs_mathlib`, `fs_note`, `fs_ofN`**: for every limit `x < ε₀` and every `n`, `x[n] = x[N - 1 + shift x]'`. `shift : ONote → ℕ` is a program with values 0 and 1 (`shift_le`) and does not depend on `n`.
@@ -35,7 +35,7 @@ For all names `u < ε₀` and all `n`:
 ## Not covered
 - Ranks from ε₀ on, and `ω^x` at epsilon numbers.
 - `H_(ω³·x)` as a bound was not stated. `run_power` and `run_log` bound the run by index `log x` directly, which was the purpose.
-- A computed `K` in `run_log`. Finite `log x` there (`power_bound` and `rank_bound` have index `3 + log x`).
+- A computed `K` in `run_log`, and finite `log x` there: since done, `run_log_all` in `../coefficients/NOTE.md`.
 - `fastGrowing` at argument 0 (it is 0 at successors), and mathlib's `fastGrowingε₀`.
 - Nothing is said about provability or totality in theories. There is a literature on this hierarchy; no consequence is claimed.
 
