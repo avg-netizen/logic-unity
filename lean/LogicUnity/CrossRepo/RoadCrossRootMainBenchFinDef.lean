@@ -16,7 +16,9 @@ are the points ω^(ω^j). The number j is no longer part of a relation: m is a p
 Warnings. (1) The patterns are the ones with `Good`: decomposed, the first point is 1, products only with given marks, and "consecutive" decided for 1 and the
 given marks. This is a condition on the finite set of facts, not on the copies; without the last part least copies fail (`RoadCrossRootMainMeasFinNeed`). (2) The relation
 "consecutive marks" names the points ω^(ω^j), each by a chain of j + 1 steps. In this it is like the trick of `trail_passes`; but it names these points only,
-all others are compared by order, sums and products.
+all others are compared by order, sums and products. (3) As for `decomp`, every point without a seed is a constant of the level: some pattern has a place with this
+value in every copy, in every world (`fin_const` in `MainBenchFinConst`). So for these points recovery says that the relations generate them; the rest of
+recovery is about the seeds.
 -/
 
 namespace LogicUnity.CrossRepo.MainBench

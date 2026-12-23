@@ -1,0 +1,10 @@
+bigrun: exit 0, peak 2438 MB
+leanchecker RoadCrossRootMainMeasFinGap RoadCrossRootMainMeasFinMul: exit 0
+bigrun: exit 0, peak 1633 MB
+leanchecker RoadCrossRootMainMeasFinName RoadCrossRootMainMeasFinPat: exit 0
+bigrun: exit 0, peak 2285 MB
+leanchecker RoadCrossRootMainMeasFinCopy RoadCrossRootMainMeasFinProg: exit 0
+bigrun: exit 0, peak 2400 MB
+leanchecker RoadCrossRootMainMeasFinNeed RoadCrossRootMainMeasFinEx: exit 0
+bigrun: exit 0, peak 2193 MB
+leanchecker RoadCrossRootMainBenchFinDef RoadCrossRootMainBenchFinConst: exit 0

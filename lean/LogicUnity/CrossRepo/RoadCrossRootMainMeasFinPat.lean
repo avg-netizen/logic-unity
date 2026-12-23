@@ -164,7 +164,7 @@ def tr (D : Dat) : Dat := (D.1, D.2.flatMap (tf D) ++ if Fits D then [] else [((
 
 theorem foldr_max_le {m : ℕ} : ∀ {l : List ℕ}, (∀ k ∈ l, k ≤ m) → l.foldr max 0 ≤ m
   | [], _ => Nat.zero_le _
-  | a :: l, H => max_le (H a List.mem_cons_self) (foldr_max_le fun k hk => H k (List.mem_cons_of_mem _ hk))
+  | a :: _, H => max_le (H a List.mem_cons_self) (foldr_max_le fun k hk => H k (List.mem_cons_of_mem _ hk))
 
 theorem kv_top (D : Dat) (a : ℕ) : kv D a < top D := by
   unfold kv top

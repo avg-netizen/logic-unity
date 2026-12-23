@@ -1,5 +1,6 @@
-import MainMeasFinEx
-import MainBenchFinDef
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasFinEx
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchFinConst
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasFinName
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
@@ -8,7 +9,7 @@ run_cmd do
   for (c, _) in env.constants.map₁.toList do
     if let some i := env.getModuleIdxFor? c then
       let m := toString env.header.moduleNames[i.toNat]!
-      if "MainMeasFin".isPrefixOf m || "MainBenchFin".isPrefixOf m then
+      if ("LogicUnity.CrossRepo.RoadCrossRootMainMeasFin".isPrefixOf m || "LogicUnity.CrossRepo.RoadCrossRootMainBenchFin".isPrefixOf m) then
        if !c.isInternal then
         n := n + 1
         for a in ← liftCoreM (collectAxioms c) do
@@ -30,3 +31,15 @@ open LogicUnity.CrossRepo.MainBench LogicUnity.CrossRepo.MainMeasFin
 #print axioms tim_needed
 #print axioms open_next
 #print axioms opn_cond
+#print axioms fin_const
+#print axioms Near.block
+#print axioms mulDecided
+#print axioms times_mul
+#print axioms uniform
+#print axioms times_named
+#print axioms times_point
+#print axioms evx_lt_iff
+#print axioms tmul_fn
+#print axioms pw_fn
+#print axioms seed_mul
+#print axioms gen_eq
