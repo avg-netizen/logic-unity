@@ -84,24 +84,34 @@ We mean Carlson's pure patterns of order 2, with the relations ≤₁ and ≤₂
 
 Whether the condition on ≤₁ is needed is open; it is not needed if the question of section 4 has the answer yes, since then all names would be marks, and some name below C is not [`exact_iff`, `core_marks_stay`]. Relabelling the points of a pattern does not help: it never changes the ordinal that is named [`value_map`].
 
-**Three actions.** We now drop law 5 and add that the arrows of words respect the order, too [`Frame`]. Then the words can act on the names of patterns so that all arrows preserve and reflect ≤₁ and ≤₂.
+**Four actions.** We now drop law 5 and add that the arrows of words respect the order, too [`Frame`]. Then the words can act on the names of patterns so that all arrows preserve and reflect ≤₁ and ≤₂.
 
 1. *Single points.* The marks are β, β+1, β+2, … for a suitable β, and all other points stay [`moved_frame`, `moved_keeps`]. For some β, a fixed point is ≤₁ all marks [`moved_related`].
 2. *A chain in ≤₁.* The marks are δ, δ·2, δ·3, … for one ordinal δ, and any two are related by ≤₁. The points behind a mark move with it [`chained_action`, `chained_keeps`]. This action has a rule on finite diagrams that does not mention ordinals [`rule_action`].
 3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. No rule on finite diagrams is given for this action. That there is none is not shown.
+4. *Only the upper points of some pairs in ≤₂.* There are ordinals x < a < C such that the ordinals y < a with x ≤₂ y have no bound below a. Take the least such x [`foot`]. The marks are the first ordinals y > x with x ≤₂ y [`rung`]. No arrow moves x, and the omission of 0 moves every mark [`rising_action`]. The points behind a mark move with it. The ordinal x and the marks are only defined as least ordinals; no rule on finite diagrams is given here either.
 
 Infinitely many marks cannot be pairwise related by ≤₂, since chains in ≤₂ below C are finite [`two_chain`].
 
-**How a pair in ≤₂ moves.** Let x ≤₂ y and x < y. A strictly increasing map of a set of ordinals below C into itself that preserves ≤₂ and moves x sends x beyond y [`lower_moves`]; so y moves too [`upper_follows`]. In the third action both points stay under all moves, or both lie behind the same mark [`towered_pairs`]. The same holds for every family that is read as the ordinals below C and has the laws just described, if its arrows are least (see below) and preserve ≤₂: if x is a mark or lies between two marks, then y lies before the next mark, and every word moves both by the same mark [`one_mark`, `one_mark_moves`].
+**How a pair in ≤₂ moves.** Let x ≤₂ y and x < y, and let f be a strictly increasing map of a set of ordinals below C into itself that preserves ≤₂.
+
+| x | y | Possible? |
+|---|---|---|
+| stays | stays | yes |
+| moves | moves | yes, for example in the third action; then always y < f(x) [`lower_moves`] |
+| stays | moves | yes, in the fourth action [`rising_action`] |
+| moves | stays | no [`upper_follows`] |
+
+The two points cannot move by different marks, if the arrows are least (see below). In detail: let the names be the ordinals below C, with the laws just described and with least arrows that preserve ≤₂. If x is a mark or lies between two marks, then y lies before the next mark, and every word moves both by the same mark [`one_mark`, `one_mark_moves`]. Without least arrows this can fail, but only through the choice of the marks: in the third action, put the marks at the upper points of pairs instead [`one_mark_least`]. In the third action itself both points stay under all moves, or both lie behind the same mark [`towered_pairs`].
 
 **What the actions do not give.** They give no link between words and patterns.
 
 - In the second action, *every* strictly increasing map of the numbers of the marks preserves both relations [`slide_rel`]. The words enter only as examples of such maps.
 - Since the arrows preserve and reflect both relations, a finite set of points keeps its diagram. Its place among the ordinals below C changes.
-- Law 5 fails in all three [`core_some_unreached`]. In the second, a name strictly between two marks never becomes a mark [`inner_unreached`].
+- Law 5 fails in all four [`core_some_unreached`]. In the second, a name strictly between two marks never becomes a mark [`inner_unreached`].
 - Without law 5 the laws say nothing about names that no arrow moves: any two linear orders can be put below and above the critical names [`any_ends`].
 
-**A law in place of law 5.** *Each arrow is the least strictly increasing map with its values on the names that become marks* [`LeastR`]. The four families and the second action all have it [`five_new`]. If "become marks" is replaced by "are marks", the law [`Least`] fixes the arrows, once order and marks are given [`arrows_unique`].
+**A law in place of law 5.** *Each arrow is the least strictly increasing map with its values on the names that become marks* [`LeastR`]. The four families and the second action all have it [`five_new`], and so have the third and the fourth [`towered_new`, `rising_laws`, `Least.weaken`]. If "become marks" is replaced by "are marks", the law [`Least`] fixes the arrows, once order and marks are given [`arrows_unique`].
 
 This is a common form, not a common theory.
 
@@ -111,15 +121,13 @@ This is a common form, not a common theory.
 
 ## 6. What is open, and what is not covered
 
-**Is there one construction?** Not so far. What exists is a list of laws and a largest family with these laws. Three of the four families are one family in three notations. Whether the fourth is the same is the open question. Nothing here produces words, ultrafilters and predilators from one object. Patterns of resemblance cannot have all the laws with arrows that preserve ≤₁, and the three actions do not tie words to patterns. That one construction is impossible is not shown either.
+**Is there one construction?** Not so far. What exists is a list of laws and a largest family with these laws. Three of the four families are one family in three notations. Whether the fourth is the same is the open question. Nothing here produces words, ultrafilters and predilators from one object. Patterns of resemblance cannot have all the laws with arrows that preserve ≤₁, and the four actions do not tie words to patterns. That one construction is impossible is not shown either.
 
 Open:
 
 - Is every critical name over ℕ a critical point (section 4)?
 - Can patterns of resemblance have all the laws with arrows that do not preserve ≤₁?
-- Do the two points of a pair in ≤₂ move by the same mark also if the arrows are not least?
-- Can the lower point of such a pair stay while the upper one moves? The theorems above exclude it only for the third action, and for least arrows if the lower point is a mark or lies between two marks.
-- Is there a rule on finite diagrams for the third action, or a version of it over all orders?
+- Is there a rule on finite diagrams for the third or the fourth action, or a version of them over all orders?
 - Is there an action in which words and patterns determine each other?
 
 Not covered:

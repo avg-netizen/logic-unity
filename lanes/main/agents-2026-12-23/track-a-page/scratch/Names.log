@@ -415,6 +415,44 @@ LogicUnity.CrossRepo.MainTrack.Chain.towered_keeps : ∀ (n : ℕ) (H : LogicUni
       (Alexander313.Carlson.R1 (f x).iota (f y).iota ↔ Alexander313.Carlson.R1 x.iota y.iota) ∧
         (Alexander313.Carlson.R2 (f x).iota (f y).iota ↔ Alexander313.Carlson.R2 x.iota y.iota)
 'LogicUnity.CrossRepo.MainTrack.Chain.towered_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainTrack.Chain.foot : Ordinal.{0}
+'LogicUnity.CrossRepo.MainTrack.Chain.foot' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainTrack.Chain.rung : ℕ → Ordinal.{0}
+'LogicUnity.CrossRepo.MainTrack.Chain.rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainTrack.Chain.rising_action : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  LogicUnity.CrossRepo.MainTrack.Frame H (LogicUnity.CrossRepo.MainTrack.Chain.rising H) ∧
+    LogicUnity.CrossRepo.MainTrack.Least (LogicUnity.CrossRepo.MainTrack.Chain.rising H) ∧
+      LogicUnity.CrossRepo.MainTrack.Clean (LogicUnity.CrossRepo.MainTrack.Chain.rising H) ∧
+        (∀
+            (f :
+              (LogicUnity.CrossRepo.MainTrack.Chain.rising H).Name →
+                (LogicUnity.CrossRepo.MainTrack.Chain.rising H).Name),
+            (LogicUnity.CrossRepo.MainTrack.Chain.rising H).Arrow f →
+              ∀ (x y : Alexander313.Carlson.PointedPattern),
+                (Alexander313.Carlson.R1 (Alexander313.Carlson.PointedPattern.iota (f x))
+                      (Alexander313.Carlson.PointedPattern.iota (f y)) ↔
+                    Alexander313.Carlson.R1 x.iota y.iota) ∧
+                  (Alexander313.Carlson.R2 (Alexander313.Carlson.PointedPattern.iota (f x))
+                      (Alexander313.Carlson.PointedPattern.iota (f y)) ↔
+                    Alexander313.Carlson.R2 x.iota y.iota)) ∧
+          ∃ x,
+            (∀
+                (f :
+                  (LogicUnity.CrossRepo.MainTrack.Chain.rising H).Name →
+                    (LogicUnity.CrossRepo.MainTrack.Chain.rising H).Name),
+                (LogicUnity.CrossRepo.MainTrack.Chain.rising H).Arrow f →
+                  Alexander313.Carlson.PointedPattern.iota (f x) = x.iota) ∧
+              ∀ (k : ℕ),
+                x.iota <
+                    Alexander313.Carlson.PointedPattern.iota ((LogicUnity.CrossRepo.MainTrack.Chain.rising H).mark k) ∧
+                  Alexander313.Carlson.R2 x.iota
+                      (Alexander313.Carlson.PointedPattern.iota
+                        ((LogicUnity.CrossRepo.MainTrack.Chain.rising H).mark k)) ∧
+                    Alexander313.Carlson.PointedPattern.iota ((LogicUnity.CrossRepo.MainTrack.Chain.rising H).mark k) <
+                      Alexander313.Carlson.PointedPattern.iota
+                        ((LogicUnity.CrossRepo.MainTrack.Chain.rising H).skip 0
+                          ((LogicUnity.CrossRepo.MainTrack.Chain.rising H).mark k))
+'LogicUnity.CrossRepo.MainTrack.Chain.rising_action' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.MainTrack.Chain.two_chain : ∀ (X : Type u_1) [inst : LinearOrder X],
   (∃ c, LogicUnity.CrossRepo.MainTrack.Chain.Along Alexander313.Carlson.R2 X c) ↔ Finite X
 'LogicUnity.CrossRepo.MainTrack.Chain.two_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -430,18 +468,6 @@ LogicUnity.CrossRepo.MainTrack.Chain.two_chain : ∀ (X : Type u_1) [inst : Line
       (∀ (x y : N), Alexander313.Carlson.R2 (val x) (val y) → Alexander313.Carlson.R2 (val (f x)) (val (f y))) →
         ∀ {x y : N}, Alexander313.Carlson.R2 (val x) (val y) → val x < val (f x) → val y < val (f y)
 'LogicUnity.CrossRepo.MainTrack.upper_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs : ∀ {n : ℕ} {a b : Ordinal.{0}},
-  a < b →
-    Alexander313.Carlson.R2 a b →
-      (∀ (h : ℕ → ℕ),
-          LogicUnity.CrossRepo.MainTrack.Chain.shove n h a = a ∧ LogicUnity.CrossRepo.MainTrack.Chain.shove n h b = b) ∨
-        ∃ k ρ σ,
-          0 < ρ ∧
-            ρ < σ ∧
-              σ < LogicUnity.CrossRepo.MainTrack.Chain.block n ∧
-                a = LogicUnity.CrossRepo.MainTrack.Chain.post n k + ρ ∧
-                  b = LogicUnity.CrossRepo.MainTrack.Chain.post n k + σ
-'LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainTrack.one_mark : ∀ {H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled}
   {F : LogicUnity.CrossRepo.MainTrack.Family} {val : F.Name → Ordinal.{0}},
   LogicUnity.CrossRepo.MainTrack.Reads F Alexander313.Carlson.coreBound val →
@@ -471,6 +497,30 @@ LogicUnity.CrossRepo.MainTrack.Chain.two_chain : ∀ (X : Type u_1) [inst : Line
                           val (F.act c x) = val (F.mark (LogicUnity.CrossRepo.MainTrack.point H c i)) + ρ ∧
                             val (F.act c y) = val (F.mark (LogicUnity.CrossRepo.MainTrack.point H c i)) + σ
 'LogicUnity.CrossRepo.MainTrack.one_mark_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainTrack.Chain.one_mark_least : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  ∃ F val,
+    LogicUnity.CrossRepo.MainTrack.Reads F Alexander313.Carlson.coreBound val ∧
+      LogicUnity.CrossRepo.MainTrack.Frame H F ∧
+        LogicUnity.CrossRepo.MainTrack.Clean F ∧
+          (∀ (f : F.Name → F.Name),
+              F.Arrow f →
+                ∀ (x y : F.Name),
+                  (Alexander313.Carlson.R1 (val (f x)) (val (f y)) ↔ Alexander313.Carlson.R1 (val x) (val y)) ∧
+                    (Alexander313.Carlson.R2 (val (f x)) (val (f y)) ↔ Alexander313.Carlson.R2 (val x) (val y))) ∧
+            ∃ x, val (F.mark 0) < val x ∧ val x < val (F.mark 1) ∧ Alexander313.Carlson.R2 (val x) (val (F.mark 1))
+'LogicUnity.CrossRepo.MainTrack.Chain.one_mark_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs : ∀ {n : ℕ} {a b : Ordinal.{0}},
+  a < b →
+    Alexander313.Carlson.R2 a b →
+      (∀ (h : ℕ → ℕ),
+          LogicUnity.CrossRepo.MainTrack.Chain.shove n h a = a ∧ LogicUnity.CrossRepo.MainTrack.Chain.shove n h b = b) ∨
+        ∃ k ρ σ,
+          0 < ρ ∧
+            ρ < σ ∧
+              σ < LogicUnity.CrossRepo.MainTrack.Chain.block n ∧
+                a = LogicUnity.CrossRepo.MainTrack.Chain.post n k + ρ ∧
+                  b = LogicUnity.CrossRepo.MainTrack.Chain.post n k + σ
+'LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainTrack.Chain.slide_rel : ∀ {h : ℕ → ℕ},
   StrictMono h →
     ∀ (a b : Ordinal.{0}),
@@ -508,6 +558,21 @@ LogicUnity.CrossRepo.MainTrack.five_new : ∀ (H : LogicUnity.CrossRepo.AppDyadi
   LogicUnity.CrossRepo.MainTrack.Frame H (LogicUnity.CrossRepo.MainTrack.fiveNew H k) ∧
     LogicUnity.CrossRepo.MainTrack.LeastR (LogicUnity.CrossRepo.MainTrack.fiveNew H k)
 'LogicUnity.CrossRepo.MainTrack.five_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainTrack.Chain.towered_new : ∀ (n : ℕ) (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  LogicUnity.CrossRepo.MainTrack.Frame H (LogicUnity.CrossRepo.MainTrack.Chain.towered n H) ∧
+    LogicUnity.CrossRepo.MainTrack.Least (LogicUnity.CrossRepo.MainTrack.Chain.towered n H) ∧
+      LogicUnity.CrossRepo.MainTrack.Clean (LogicUnity.CrossRepo.MainTrack.Chain.towered n H)
+'LogicUnity.CrossRepo.MainTrack.Chain.towered_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainTrack.Chain.rising_laws : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  LogicUnity.CrossRepo.MainTrack.Frame H (LogicUnity.CrossRepo.MainTrack.Chain.rising H) ∧
+    LogicUnity.CrossRepo.MainTrack.Least (LogicUnity.CrossRepo.MainTrack.Chain.rising H) ∧
+      LogicUnity.CrossRepo.MainTrack.Clean (LogicUnity.CrossRepo.MainTrack.Chain.rising H)
+'LogicUnity.CrossRepo.MainTrack.Chain.rising_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainTrack.Least.weaken : ∀ {H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled}
+  {F : LogicUnity.CrossRepo.MainTrack.Family},
+  LogicUnity.CrossRepo.MainTrack.Frame H F →
+    LogicUnity.CrossRepo.MainTrack.Least F → LogicUnity.CrossRepo.MainTrack.LeastR F
+'LogicUnity.CrossRepo.MainTrack.Least.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.MainTrack.Least : LogicUnity.CrossRepo.MainTrack.Family → Prop
 'LogicUnity.CrossRepo.MainTrack.Least' does not depend on any axioms
 @LogicUnity.CrossRepo.MainTrack.arrows_unique : ∀ {H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled}

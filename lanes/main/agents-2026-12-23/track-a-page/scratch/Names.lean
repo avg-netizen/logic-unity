@@ -15,6 +15,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainTrackOrd
 import LogicUnity.CrossRepo.RoadCrossRootMainTrackOrdForms
 import LogicUnity.CrossRepo.RoadCrossRootMainTrackOrdTests
 import LogicUnity.CrossRepo.RoadCrossRootMainTrackPair
+import LogicUnity.CrossRepo.RoadCrossRootMainTrackPairStay
 import LogicUnity.CrossRepo.RoadCrossRootMainTrackRes
 import LogicUnity.CrossRepo.RoadCrossRootMainTrackResCommon
 import LogicUnity.CrossRepo.RoadCrossRootMainTrackResCore
@@ -159,18 +160,26 @@ import LogicUnity.CrossRepo.RoadCrossRootMainTrackTwoMove
 #print axioms LogicUnity.CrossRepo.MainTrack.Chain.towered_action
 #check @LogicUnity.CrossRepo.MainTrack.Chain.towered_keeps
 #print axioms LogicUnity.CrossRepo.MainTrack.Chain.towered_keeps
+#check @LogicUnity.CrossRepo.MainTrack.Chain.foot
+#print axioms LogicUnity.CrossRepo.MainTrack.Chain.foot
+#check @LogicUnity.CrossRepo.MainTrack.Chain.rung
+#print axioms LogicUnity.CrossRepo.MainTrack.Chain.rung
+#check @LogicUnity.CrossRepo.MainTrack.Chain.rising_action
+#print axioms LogicUnity.CrossRepo.MainTrack.Chain.rising_action
 #check @LogicUnity.CrossRepo.MainTrack.Chain.two_chain
 #print axioms LogicUnity.CrossRepo.MainTrack.Chain.two_chain
 #check @LogicUnity.CrossRepo.MainTrack.lower_moves
 #print axioms LogicUnity.CrossRepo.MainTrack.lower_moves
 #check @LogicUnity.CrossRepo.MainTrack.upper_follows
 #print axioms LogicUnity.CrossRepo.MainTrack.upper_follows
-#check @LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs
-#print axioms LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs
 #check @LogicUnity.CrossRepo.MainTrack.one_mark
 #print axioms LogicUnity.CrossRepo.MainTrack.one_mark
 #check @LogicUnity.CrossRepo.MainTrack.one_mark_moves
 #print axioms LogicUnity.CrossRepo.MainTrack.one_mark_moves
+#check @LogicUnity.CrossRepo.MainTrack.Chain.one_mark_least
+#print axioms LogicUnity.CrossRepo.MainTrack.Chain.one_mark_least
+#check @LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs
+#print axioms LogicUnity.CrossRepo.MainTrack.Chain.towered_pairs
 #check @LogicUnity.CrossRepo.MainTrack.Chain.slide_rel
 #print axioms LogicUnity.CrossRepo.MainTrack.Chain.slide_rel
 #check @LogicUnity.CrossRepo.MainTrack.core_some_unreached
@@ -183,6 +192,12 @@ import LogicUnity.CrossRepo.RoadCrossRootMainTrackTwoMove
 #print axioms LogicUnity.CrossRepo.MainTrack.LeastR
 #check @LogicUnity.CrossRepo.MainTrack.five_new
 #print axioms LogicUnity.CrossRepo.MainTrack.five_new
+#check @LogicUnity.CrossRepo.MainTrack.Chain.towered_new
+#print axioms LogicUnity.CrossRepo.MainTrack.Chain.towered_new
+#check @LogicUnity.CrossRepo.MainTrack.Chain.rising_laws
+#print axioms LogicUnity.CrossRepo.MainTrack.Chain.rising_laws
+#check @LogicUnity.CrossRepo.MainTrack.Least.weaken
+#print axioms LogicUnity.CrossRepo.MainTrack.Least.weaken
 #check @LogicUnity.CrossRepo.MainTrack.Least
 #print axioms LogicUnity.CrossRepo.MainTrack.Least
 #check @LogicUnity.CrossRepo.MainTrack.arrows_unique
