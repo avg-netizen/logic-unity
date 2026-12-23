@@ -1,7 +1,7 @@
 # CROSS-ROOT: which module answers which question
 
 For readers who have not followed the work. **An account in words, with examples and all definitions needed: [`EXPOSITION.md`](EXPOSITION.md).** For the theorems, start with `lean/LogicUnity/CrossRepo/RoadCrossRootMain.lean`: with one import it gives
-52 main theorems, each with all its hypotheses and a sentence in plain words, in three files: `RoadCrossRootMainClass`, `RoadCrossRootMainJoint`, `RoadCrossRootMainNames`. Its proofs only apply the theorems named in them. It imports the modules behind these theorems; not the tool, `UniqBack`, `Fast{Shape,Shift,Tape,Move,Cone,Walk}`, `OpsEx`, `Plain`, `PlainRank`, the modules on wider letters `WqoW{tm,ar,ix,sy,bl,new,att,wri,dec,rd,ex}`, and the modules on `OrdP`, `OrdC` and canonical names, `Ops{Block,Class,Closed,Place,Tab,Facts,Cone,Unique,Names,Meet,New,Nam,Law,NamTape}`. This page says where the proofs are. What was proved
+52 main theorems, each with all its hypotheses and a sentence in plain words, in three files: `RoadCrossRootMainClass`, `RoadCrossRootMainJoint`, `RoadCrossRootMainNames`. Its proofs only apply the theorems named in them. It imports the modules behind these theorems; not the tool, `UniqBack`, `Fast{Shape,Shift,Tape,Move,Cone,Walk}`, `OpsEx`, `Plain`, `Plain{Rank,Ops,Names,Levels,Blocks,Trees,Leaves}`, the modules on wider letters `WqoW{tm,ar,ix,sy,bl,new,att,wri,dec,rd,ex}`, and the modules on `OrdP`, `OrdC` and canonical names, `Ops{Block,Class,Closed,Place,Tab,Facts,Cone,Unique,Names,Meet,New,Nam,Law,NamTape}`. This page says where the proofs are. What was proved
 when, and what each result does not cover, is in `LOG.md` (long); the open questions are in the CROSS-ROOT row of `ROADMAP.md`.
 
 **The question.** A tape is a list of rows, and a valid tape can have an ordinal as its rank. Wanted is a program that takes the tape alone and returns a
@@ -18,6 +18,10 @@ Module names are short: `LeafRun` is `lean/LogicUnity/CrossRepo/RoadCrossRootLea
 | Question | Module | In Main |
 |---|---|---|
 | Do the definitions in words in section 1 of `EXPOSITION.md` give the rank of the library? | `Plain` (the definitions, without those of the library), `PlainRank` (`valid_iff` on all tapes; `call_eq`, `plainRank_iff` on valid tapes; `invalid_differs`: not on all tapes) | |
+| Do the sum and the ω-pointer of section 1 have the stated ranks, with "stable" and "isolated" as worded? | `PlainOps` (`sum_rank`, `pointer_rank`; `stable_iff`, `stable_self` on valid tapes, `isolated_iff`) | |
+| Do the definitions in words of the class `OrdZ` and of the assembled blocks agree with the library, and is the answer of the program the rank of section 1? | `PlainBlocks` (`assembled_iff`, `joint_iff`; `joint_answer`, `joint_right`; the recursive class enters as `TreeBase`) | |
+| What are the rows and amounts of the trees and words of section 2? | `PlainTrees` (one theorem for each line of the tables, `row_isSome`, `row_rank`, `other_ins`; `class_answer`); syntax and descriptions are those of the library. `PlainLeaves` (`leaf_iff`, `small_iff`: assembled blocks as leaves and small blocks); the leaves read by `describe` and the leaves `src` are not redefined. | |
+| Do the chain T_n, the height H and the names of section 4 agree with the library? | `PlainNames` (`T_eq`, `H_lub`, `names_eq`, `names_iff`), `PlainLevels` (`levels_unique`, `stages_eq`: the clauses for G[p,q] and F_n have one solution; `T_first`: the rank of T_n) | |
 
 ## The recursive class
 

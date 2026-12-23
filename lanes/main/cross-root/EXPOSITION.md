@@ -47,7 +47,7 @@ In all later rows the entries above i are moved up by u.
 The tapes used on the right are the *calls* of P. Under rule 4 call 0 is the tape for m = 1, call 1 the tape for m = 2, and so on; under the rules 2, 3, 5 there is only call 0.
 A tape has at most one rank [`hasRankRaw_unique`]. That every valid tape has one is proved here only under further assumptions; so it is a hypothesis below where it is needed.
 
-**The same in Lean.** The module `RoadCrossRootPlain` repeats this section line by line as definitions of its own (`Valid`, `copy`, `complete`, `PlainRank`, `call`), without the operations used in the rest of the library.
+**The same in Lean.** The module `RoadCrossRootPlain` repeats this section up to here line by line as definitions of its own (`Valid`, `copy`, `complete`, `PlainRank`, `call`), without the operations used in the rest of the library.
 They agree with the library on every valid tape: copying, if there are more than two rows [`Plain.copy_eq`], completing a row of odd length greater than 3 [`Plain.complete_eq`], all calls [`Plain.call_eq`], and the rank [`Plain.plainRank_iff`].
 On tapes that are not valid they can differ: `(0,1,2)(0,1,2,3)(0,1,2,4,5)` with step 1 in the last row has rank 1 by the rules above and rank 0 in the library [`Plain.invalid_differs`].
 
@@ -73,6 +73,9 @@ five entries with step 2, or six with step 3, or at least l+5 with step l ≥ 3.
 - *Sum.* Let U be valid and stable with rank x, D isolated, and B followed by D valid with rank y. Append D to U, with the entries of D from 3 on moved up by the number of rows of U less 2. The result has rank x + y [`add_isolated`].
 - *ω-pointer.* Let D be isolated and not empty, and B followed by D valid and stable with rank x. Appending the row (0,1,2,3,n+1,n+2)/3, n the number of rows, gives rank x·ω [`omega_pointer_rank`].
 
+These definitions, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`]; the resulting tapes are valid. On a valid tape "stable" has the same meaning if the words
+"whatever rows are appended to it" are left out [`Plain.stable_self`]. Completing is meant here at the rows of odd length greater than 3.
+
 ## 2. The recursive class
 
 The tapes of this class are the stem followed by a list U of rows, the *block* of the tape. The rank of a block is the rank of its tape. The blocks are written by finite trees, and the ranks are described by finite terms.
@@ -84,21 +87,64 @@ exponent is an f with 0 < f < ε₀, given by its Cantor normal form, or v + f w
 - ε_f with f < ε₀, or
 - ε_c with a sum c whose first exponent has the form v + f. For c = ω^C = C this is C itself.
 
-So in a description c is a limit ordinal ≥ C; in an expression c can also be 0 or a limit below C. The values of `S_n(p, q, c)` come from a hierarchy of Veblen type. For a normal function G and ordinals p, q let G[p,q] be the following normal function: G[p,0] = G, and for q > 0 it enumerates the common fixed points of all functions
+So in a description c is a limit ordinal ≥ C; in an expression c can also be 0 or a limit below C. The values of `S_n(p, q, c)` come from a hierarchy of Veblen type. For a normal function G with G(0) > 0 and ordinals p, q let G[p,q] be the following normal function: G[p,0] = G, and for q > 0 it enumerates the common fixed points of all functions
 G[p,b] and z ↦ (G[p,b])[r,z](0), with b < q and r < p. For p = 0 this is the usual Veblen hierarchy over G. Let F_0(a) = ε_a, and let F_(n+1) enumerate the fixed points z of F_n such that F_n[r,z](0) = z for every r < z.
-Then `S_n(p, q, c)` is the c-th value above p, counted from 0, of the function F_n[p,q].
+Then `S_n(p, q, c)` is the c-th value above p, counted from 0, of the function F_n[p,q]. The clauses for G[p,q] have exactly one solution [`Plain.sec_levels`, `Plain.levels_unique`], and so have those for the F_n [`Plain.stages_exist`, `Plain.stages_eq`].
 
 A description is *well formed* if in addition the numbers n do not decrease from outside to inside and a condition on each `S_n(p, q, c)` excludes double notations; two well-formed descriptions with the same rank are equal [`Desc.unique`].
 
-**Trees.** A list of rows such as (3,4,j,j+1)(0,1,2,j,j+1,j+2)/3 can be placed at any row number j. We call such a pattern a *jump* (in the modules, and in older notes, it is called a step; this has nothing to do with the step of a row). The one just written is the *ε-jump*;
-it leads from an epsilon number to the next one [`epsilon_jump`]. Every other jump has a number n and two trees as parameters, its *position* and its *coefficient*. The trees [`Tr`, `Sp`, `Wd`] are:
+**Placing.** To *place a block V over a, from row k on*, means to append the rows of V, the first of them as row k, with these changes: 0, 1, 2 stay, 3 becomes a, and an entry x ≥ 4 becomes x + k − 4 [`Plain.place`]. A row (0,1,2,p,k,k+1)/3 with the number k *points to* p.
 
-- *leaves*: blocks whose description is found directly, not from smaller trees;
-- *composites*, each made from a tree (the *base*), a jump and a word. The rows are the block of the base, the word, and usually a *closing row* (0,1,2,j,k,k+1)/3, where j is the first row number after the base and k that of the closing row. One further kind of composite has no word.
+**Jumps.** A *jump* is a pattern of rows that can stand at any row number j > 3. (In the modules, and in older notes, it is called a step; this has nothing to do with the step of a row.) The *ε-jump* J_0 is (3,4,j,j+1)(0,1,2,j,j+1,j+2)/3; it leads from an epsilon number to the next one [`epsilon_jump`].
+J_(n+1) is J_n followed by six rows. With k the first row number after J_n they are
 
-A *word* is a jump alone, a jump followed by the block of a tree (a *letter*), two words after each other, or a word with closing rows or pointer rows of several kinds. A composite is a tree again, so it can be a base, position, coefficient or letter in further trees.
+```
+(3,4,j,k,k+1)/2 (0,1,2,j,k+1,k+2)/3 (3,4,j,k,k+2,k+3)/3 (0,1,2,j,k+3,k+4)/3 (3,4,j,k+2,k+4,k+5)/3 (0,1,2,j,k+5,k+6)/3
+```
 
-Every tree has a computed list of rows [`Tr.rows`] and, if certain computed conditions on sizes hold, a description [`Tr.desc`]. The **recursive class** consists of the tapes "stem and rows of a tree with a description" [`TreeIn`; `TreeBase` for the block].
+Every other jump of the class has a number n and two trees P and Q, its *position* and its *coefficient*. It is J_n, then the first four of these six rows, then P placed over k+2, then Q placed over k [`Plain.step_ins`]. The ranks p of P and q of Q have to be values of expressions. The *function* G of this jump is F_n[p,q], and that of the ε-jump is a ↦ ε_a.
+
+**Trees** [`Tr`]. A tree is one of the following.
+
+- A *leaf*: a block whose description is found directly, not from smaller trees. There are three kinds: the assembled blocks of section 3 whose rank is an epsilon number [`Plain.leaf_iff`]; the blocks read by an older program, `describe`; and blocks computed from the terms `Src`. **The last two kinds are not defined in this text**, but only in the modules `PointerCoverMixed`, `PointerCoverNormalRank` and `RoadCrossRootCalcClosed`; the ranks of these leaves are values of expressions.
+- A *composite*, made from a tree (the *base*), a jump and a word. Let j be the first row number after the base. The rows are the base, the word at j, and then either nothing, or a *closing row*, which points to j, or a closing row and one more row, which points to the closing row [`Plain.rows_row`].
+- A base followed by (3,4,j,j+1), a row that points to j, and a row that points to this last one [`Plain.rows_stub`]. From the rank ε_a of the base this leads to ε_(a+ω^ω).
+
+**Words** [`Wd`]. A word has a list of rows for every row number j at which it can start, and an *amount*, an ordinal that need not exist. In the table a, b, c are words with amounts x, y, z, X is a block, and E_0(u) = u, E_(m+1)(u) = ω^(E_m(u)). A product stands for an amount only if its first factor is not 0.
+
+| Constructor | Rows | Amount |
+|---|---|---|
+| `one` | a jump | 1 |
+| `put`, `sm` | a jump, then X placed over j (X is a *letter*) | the rank of X |
+| `cat` | a, then b | x + y |
+| `cap` | a, then a row that points to j | x·ω |
+| `ovr` | a, then X placed over j | x·(rank of X) |
+| `hi` with N ≥ 0 | a word a₁ a₂ … of at least N+3 parts, then N+3 rows: they point to the starts of the parts N+2, N+1, …, 1, and the last one to the start of part N+3 | x·ω^(E_N(ω^ω)), x for the whole word |
+| `mk` with v ≥ 0 | a, then v+1 rows that all point to one *cut* of a | x·ω^(E_m(ω^(r+v+1))) |
+| `inn` | a, then a row that points to j, then a row that points to this row | x·ω^ω |
+| `ptr` | a, b, then a row that points to j and one that points to the start of b | (x+y)·ω^ω |
+| `nst` | a, b, c, then rows that point to the starts of b, a, c, in this order | (x+y+z)·ω^(ω^ω) |
+
+Each line is a theorem [`Plain.rows_one`, …, `Plain.rows_mk`; `Plain.amount_one`, …, `Plain.amount_mk`]. For `put` the letter X is a tree whose rank is the value of an expression. For `sm` and `ovr` it is a *small block*: an assembled block (section 3) with rank below ε₀ [`Plain.small_iff`], and for `ovr` the rank must not be 1.
+A *cut* of a is the start of the second word of a `cat` inside a that lies under at least one closing row of a `cap`; the outermost of these closing rows has to point to the start of a. The number of different starts to which these closing rows point is m+1, and r is the number of rows that an earlier `mk` has already added for the same cut (exactly: [`Wd.dS`, `Wd.dep`]).
+
+**Amounts with several jumps.** Every constructor except `cat` carries a jump, and the amount of a word is computed for the description D of a block and for a jump s. A part that carries s itself counts as in the table. For a part that carries another jump s′, first its own amount is computed, for s′. If s is the ε-jump, the word then has no amount [`Plain.other_none`].
+Otherwise let s have the number n and the ranks p, q. Call w *under* s if w ≤ (rank of D), or w < p, or w < q. The part counts 0 if
+
+- s′ is the ε-jump, or (n′, p′, q′) comes before (n, p, q) in the lexicographic order and p′ and q′ are under s; and
+- if the first exponent of its amount has the form v + f with the value v of an expression, then v is under s.
+
+If this fails, the word has no amount [`Plain.other_eps`, `Plain.other_ins`].
+
+**Descriptions of composites.** Let D be the description of the base, s the jump, G its function, and o the least ordinal with G(o) > (rank of D). If the word has the amount c for D and s, the rank of the composite is G(o + c), G(o + c·ω) or G(o + c·ω^ω), for no, one and two rows after the word [`Plain.row_rank`]. The composite has a description exactly if [`Plain.row_isSome`]
+
+- the base has a description, the jump is defined, and c exists and is not 0;
+- if there is no row after the word, then its last part carries s, and c has no summand 1;
+- if s has a number n, then n is at most the first number in p, in q, and in each expression v that occurs in an exponent v + f of the added sum c, c·ω or c·ω^ω. (The constant C has no number.)
+
+In a variant of the composite [`Tr.big`] the word contains, as the letter of a `put` or as position or coefficient of the jump of a `one`, `put` or `sm`, a tree X whose rank is the value of an expression and is at least that of the base. Then D is the description of X instead of that of the base. If there is no row after the word, the word must not be `one`, `put`, `sm` or `cat`.
+
+The **recursive class** consists of the tapes "stem and rows of a tree with a description" [`TreeIn`; `TreeBase` for the block, `Plain.block_iff`].
 
 *Examples:* ε₀; the same with two ε-jumps; C; a composite whose base, position and coefficient are all C.
 
@@ -110,7 +156,7 @@ S (0,1,2,3,4,5)/3 (3,4,5,6)(3,4,5,6,7)(5,6,7,8)(0,1,2,6,8,9)/3                  
 the same 8 rows, then (3,4,9,10)(0,1,2,9,10,11)/3 … (0,1,2,9,31,32)/3                 (31 rows)   rank: S_1(C, C, w)
 ```
 
-**Decision, rank, comparison.** One program takes any list U of rows. It answers exactly if U is a block of the class [`class_decided`], and the answer is a description whose rank is the rank of the tape [`class_rank`]. Another
+**Decision, rank, comparison.** One program takes any list U of rows. It answers exactly if U is a block of the class [`class_decided`], and the answer is a description whose rank is the rank of the tape [`class_rank`; for the rank of section 1, `Plain.class_answer`]. Another
 returns the order of the ranks of two blocks of the class [`class_compared`]. A third, `treeB`, answers exactly on the class with a tree that has the rows U and the description found by the first program [`tree_of_tape`].
 
 **Number of calls.** On a list of r rows, in the class or not, `treeB` makes at most 4·(r+1)³ tests of the two basic kinds, whether a list of rows is a small block (rank below ε₀) and whether it is a leaf [`tbsOf_calls`]. With the calls inside these tests, counted once for each list tested, the number is at most
@@ -145,7 +191,8 @@ S (0,1,2,3,4,5)/3 (3,4,5,6)(3,4,5,6,7)(3,4,7,8)(0,1,2,7,8,9)/3 (7,9,10)     (9 r
 
 **Different trees with the same rows.** A normal form is computed from the rows alone. The rows can be read back from it [`normal_form_rows`], and it is the normal form of every tree with a description and these rows [`trees_unique`]. So two trees with descriptions have the same normal form exactly if they have the same rows [`trees_share_form`].
 
-The *amount* of a word, for a given description D and jump, is the sum that the word adds: after a block described by D with rank ε_a, a word of amount c for the ε-jump leads to ε_(a+c). It is computed, and it need not exist. Now fix a row number j > 4 at which words are placed.
+Now words. The *canonical form* of a word at j is written with four constructors only: the rows of a jump; two words after each other; a word followed by a block X placed over its start; a word followed by rows that point to one cut [`Co`]. Three rules bring it about: sums are bracketed to the right,
+two blocks X, Y placed one after the other become one, X with Y placed over 3 after it, and two groups of rows to the same cut become one group. Two forms that satisfy a condition [`Co.Ok`], as those of words with amounts do, have the same rows exactly if these rules join them [`Rw_iff`]. Now fix a row number j > 4 at which words are placed.
 
 - Two words that have amounts, each for its own description and jump, write the same rows exactly if their computed canonical forms at j are equal [`words_unique`].
 - For a fixed description of a block and a fixed jump, words with the same rows have the same amount, as far as they have one [`amount_unique`]. If it is not empty, the rows also determine the jump: it is the largest one in the canonical form of these rows [`markers_forced`].
@@ -171,9 +218,23 @@ The recursive class has only epsilon numbers as ranks. The **joint class** [`Ord
 
 - it contains the recursive class;
 - it contains the valid tapes for which rule 5 is never used, at any depth of the recursion; their ranks are below ε₀ and are read by a program [`noteFor_domain`, `noteFor_sound`];
-- it contains the tapes with an *assembled* block [`Assembled`]. These are formed from certain basic blocks by five operations, which lead from the ranks x and y to x·y, x^y, x^x, the limit of x, x^x, x^(x^x), …, and, for x = ε_a and y < ω^ω, to ε_(a+y). Their ranks are below ε_(ω^ω) [`Assembled.bound`];
+- it contains the tapes with an *assembled* block, defined below; their ranks are below ε_(ω^ω) [`Assembled.bound`];
 - it is closed under the sum and the ω-pointer of section 1, with the conditions "stable", "isolated" and "not empty" stated there;
 - if P is valid, rule 2, 3 or 5 leads from P to Q, and Q is in the class, then P is in the class.
+
+**Assembled blocks.** Two kinds of blocks U are *basic*. In the first the tape "stem and U" is valid and has a rank, and every row of U has the form (0,1,2,p,j,j+1)/3 with p ≥ 3; U may be empty. In the second this tape is reached by calls from one of the tapes T_n of section 4 and has a rank below ε_(ω^ω), and every row of U
+either has only entries ≥ 3 and at least l+3 of them, l the step, or consists of 0,1,2 and three entries ≥ 3 and has step 3. Now let U and V be assembled with ranks x and y, and let j be the first row number after U. The following blocks are assembled, where U is not empty in all lines but the first.
+
+| Rows | Rank |
+|---|---|
+| U, then V placed over 3 | x·y |
+| U, then V placed over 4 | x^y |
+| U, then (3,4,j,j+1) | x^x |
+| U, then the ε-jump at j | the limit of x, x^x, x^(x^x), … |
+| U, then the ε-jump at j, then V placed over j; here x = ε_a and y < ω^ω | ε_(a+y) |
+
+**The same in Lean.** `Plain.Assembled` and `Plain.Joint` repeat these definitions as worded, with the operations of section 1; for the recursive class `Plain.Joint` takes the blocks of section 2. They agree with the library, the assembled blocks with the same ranks [`Plain.assembled_iff`, `Plain.joint_iff`].
+**In these terms the result is:** if P is in the class, the search described below gives one and the same term for all large k, and the value of this term is the only rank of P in the sense of section 1 [`Plain.joint_answer`]. For every tape and every k, an answer "term" or "no" is right [`Plain.joint_right`].
 
 ```
 (0,1,2)(0,1,2,3)(2,3,4)                                                    class OrdZ: yes   rank: 0
@@ -207,8 +268,8 @@ class [`canonZ_in`], has the same rank [`canonZ_rank`], and is its own canonical
 
 ## 4. A larger class, with names instead of terms
 
-Let T_n be the stem, the 5 further rows of C, and a jump that leads to the next value of the function F_(n+1) of section 2. So the rank of T_n is the first value of F_(n+1) above C. The sequence T_0, T_1, … is the *chain* of the ε-jump, and the supremum of the ranks is its *height* H. A **name** is a number n with a list of moves. A move *cut k* keeps the first k rows of a tape,
-and a move *call i* passes to its call i. The name denotes the rank of the tape that is reached from T_n by these moves [`denotesE`]. The ordinals that have a name are exactly those below H [`named_iff`]; this is an existence statement.
+Let T_n be the 8 rows of C, followed by the rows J_(n+1) of section 2 at row 9; these are 16 + 6n rows. The rank of T_n is the first value of the function F_(n+1) above C [`Plain.T_first`]. The sequence T_0, T_1, … is the *chain* of the ε-jump, and the supremum of the ranks is its *height* H [`Plain.H_lub`]. A **name** is a number n with a list of moves. A move *cut k* keeps the first k rows of a tape, where k is at least 2 and less than the number of rows,
+and a move *call i* passes to its call i. The name denotes the rank of the tape that is reached from T_n by these moves [`denotesE`, `Plain.names_eq`]. The ordinals that have a name are exactly those below H [`named_iff`, `Plain.names_iff`]; this is an existence statement.
 
 The class `OrdK` contains the joint class [`ordZ_in_ordK`], all tapes reached from some T_n by calls, and further blocks, assembled in a similar way from blocks with ranks ε_f, f < ε₀. It has the closure properties of the joint class. The ranks of its tapes are exactly the ordinals below H [`ordK_ranks`]. An ordinal below H can have several names; a program computes from any of them a *canonical* one [`canN`], and each ordinal below H has exactly one canonical name [`canon_all`]. There is also a class `OrdC` that contains both `OrdK` and `OrdP` [`OrdK.toC`, `OrdP.toC`]; its ranks are the same [`ordC_ranks`].
 
