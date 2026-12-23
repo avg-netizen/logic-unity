@@ -54,13 +54,13 @@ What is used for the list: the bound of `cut_copy` and a finite search. Dickson'
 
 **Status.** The club filter on a regular uncountable θ decides every relation with a first-order definition from < and + . The points of all iterates without parameters have finite names with a primitive recursive normal form and comparison. The guess that every such point is a sum of seeds and a constant is wrong. Recovery of the shifts now holds without labels, from four conditions.
 
-Modules, prefix `RoadCrossRootMainMeasSum`: `Game`, `Order`, `Def`, `Fn`, `Name`, `Comp`, `Rec`; namespace `LogicUnity.CrossRepo.MainMeasSum`. Official build passed, 3674 jobs (`scratch/build-summary-2.log`). Audit `scratch/AxSum.lean`: 270 declarations, at most `propext`, `Classical.choice`, `Quot.sound`.
+Modules, prefix `RoadCrossRootMainMeasSum`: `Game`, `Order`, `Def`, `Fn`, `Name`, `Comp`, `Rec`, `Fin`; namespace `LogicUnity.CrossRepo.MainMeasSum`. Official build passed (`scratch/build-summary-2.log`, 3674 jobs, and for `Fin` `scratch/build-summary-3.log`). Audit `scratch/AxSum.lean`: 283 declarations, at most `propext`, `Classical.choice`, `Quot.sound`.
 
 ## 2.1 Wrong, weak or missing, first
 
 - **"Every point is a sum of seeds and a constant" is false** (`mul_not_plain`): seed·ω is a point, the least z > 0 with seed + z = z. The right terms are seed·ω^δ and ω^δ with δ < ω^ω.
 - **Order and sums do not recover the shifts**, not even if 1 and every seed are fixed (`raise_map`). My plan was to recover them from sums and the maps x ↦ x·ω^(ω^j); this is false too: seed ↦ seed·ω keeps all of these and 1 (`later_map`). The closed points are needed in addition.
-- **The recovery theorem uses infinitely many maps, one for each j.** Finitely many do not suffice [hand]: send ω^k to ω^(k+1) in the exponents for all k above the given bound.
+- **The recovery theorem uses infinitely many maps, one for each j.** Finitely many do not suffice, even with the order kept and all seeds fixed (`finite_not_enough`, module `Fin`): send ω^k to ω^(k+1) in the exponents for all k from the given bound on.
 - **No quantifier elimination.** The class of relations is defined by types of a finite game. That it contains all relations definable from < and + follows from its closure properties [Lean]; that it contains no others is standard and not checked [hand].
 - **Parameters.** The club filter also decides the relations with parameters below θ (the sections in `sumDecided`), but the names cover only points without parameters.
 - **Not repeated here:** the theorems on patterns of points of `../measure-calculus/NOTE.md` (occurrence, least copy, agreement between ω and longer orders).

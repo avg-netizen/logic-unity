@@ -1,4 +1,4 @@
-import MainMeasSumRec
+import MainMeasSumFin
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
@@ -33,3 +33,4 @@ open LogicUnity.CrossRepo.MainMeasSum
 #print axioms raise_map
 #print axioms later_map
 #print axioms bottom_map
+#print axioms finite_not_enough
