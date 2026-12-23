@@ -11,7 +11,7 @@
 | `…ChainValue` | least copies of diagrams; the rule moves the least copies |
 | `…ChainFamily` | names with the points of X as parameters; the family `chainOrd H` over all orders |
 
-**Answer.** Such an action exists for R₁ and cannot exist for R₂. The arrows are given by a rule on finite diagrams, they preserve and reflect R₁ and R₂, related points move, and all laws hold except "every name becomes a mark". That last law cannot hold for a family with all ordinals below C as values (`core_no_laws`).
+**Answer.** Such an action exists for R₁ and cannot exist for R₂. The arrows are given by a rule on finite diagrams, they preserve and reflect R₁ and R₂, related points move, and all laws hold except "every name becomes a mark". That last law cannot hold for a family that has all ordinals below C as values and arrows that preserve R₁ (`core_no_laws`).
 
 ## Weak or empty, first
 
