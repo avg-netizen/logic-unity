@@ -1,0 +1,3 @@
+88 declarations, axioms [propext, Classical.choice, Quot.sound], others []
+'LogicUnity.CrossRepo.MainTrack.Chain.rising_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.one_mark_least' depends on axioms: [propext, Classical.choice, Quot.sound]
