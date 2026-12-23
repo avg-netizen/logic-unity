@@ -1,0 +1,7 @@
+Official build, targets RoadCrossRootBasesHydra and RoadCrossRootBasesCutB
+✔ [6444/6446] Built LogicUnity.CrossRepo.RoadCrossRootBasesCutB (3.5s)
+✔ [6445/6446] Built LogicUnity.CrossRepo.RoadCrossRootBasesLeast (4.1s)
+✔ [6446/6446] Built LogicUnity.CrossRepo.RoadCrossRootBasesHydra (3.4s)
+Build completed successfully (6446 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 410204 kB
+Axioms (scratch/AxL.lean): 103 theorems, at most propext, Classical.choice, Quot.sound
