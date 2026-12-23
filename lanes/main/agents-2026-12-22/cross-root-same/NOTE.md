@@ -37,3 +37,22 @@ search aid without a completeness theorem; its first version here missed sameT a
 ## Checks
 
 Lake build exit 0 (6265 jobs, peak 692 MB). Axiom audit 21/21: only `propext`, `Classical.choice`, `Quot.sound`.
+
+## Dropping a word between the rows [Lean] (`RoadCrossRootSameDrop`)
+
+After `u+1` rows to a cut comes a word `x`, then `v+1` more rows to the same cut. Let `A` be the amount of the whole
+without `x`, that is of `u+v+2` rows in a row.
+
+- `drop_word`: the amount with `x` equals `A` **if and only if** the amount of `x` is below `A`.
+- `drop_cap`: a closing of the whole between the rows never counts.
+- `drop_word_row`, `drop_cap_row`: then the tapes have the same description over every described base.
+- `keep_lt`: an example where the word counts (it carries a row to a cut at depth two).
+
+## One constructor for all pointers [Lean] (`RoadCrossRootSameNorm`)
+
+`Wd.norm` writes the older constructors `ptr`, `nst`, `hi` as the marked cut `mk`. `one_pointer`: every described word has the
+same rows as a described word without the three. `norm_again`: so more rows to the same cut may follow those pointers as well.
+This settles cuts of `ptr`, `nst`, `hi` words that are the pointer's **own** cut; a different cut inside them stays open. `norm_inc`
+says that the amounts agree where both words have one; that the rewritten word always has one is not proved here.
+
+Lake build exit 0 (6267 jobs). Axiom audit 15/15 for these two modules.
