@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainMeasIn.named_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasIn.sum_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasIn.named_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasIn.sum_named_agree' depends on axioms: [propext, Classical.choice, Quot.sound]

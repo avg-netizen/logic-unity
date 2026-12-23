@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.MainMeasIn.sum_occ_prog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasIn.sum_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasIn.sum_agree_self' depends on axioms: [propext, Classical.choice, Quot.sound]
