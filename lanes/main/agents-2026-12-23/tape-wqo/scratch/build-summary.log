@@ -1,0 +1,2 @@
+RoadCrossRootWqo{Tape,Force,Pick,TapeEx}: Build completed successfully (6287 jobs). EXIT 0, peak 485524 kB
+axiom audit: 65/65 (WqoTapeAxioms.lean), at most propext, Classical.choice, Quot.sound
