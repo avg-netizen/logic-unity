@@ -43,7 +43,7 @@ tapes undecided at the caps]. `digits_save` contains `digit_joint` and allows li
 Checked with the tape tool (`scratch/t.txt`, `t.log`): tower with `i = 7`, 14 rows (class 16); `ε_(ω+1)` and `ε_(ω^3)`, 10 rows; `ε_(ω^2+1)`, 11 rows; all in `OrdZ` with the expected rank.
 
 ## Later (23 December, `../lower-bound/NOTE.md`)
-- Several calls: answered there. Two calls can save more than one (`two_calls`, `two_beat_one`), and any number of calls gives at most a factor 3 (`calls_bound`), for ends that are flat tapes.
+- Several calls: answered there. Two calls can save more than one (`two_calls`, `two_beat_one`), and any number of calls gives at most a factor 3 (`calls_bound`), for ends that are flat tapes and starts that are stable without their last row.
 - `Saves f d` contains a tape of the class with exactly `L(f)` rows, so the statements of sections 3 and 4 are not empty. `tape8_joint` and `tape10_joint` alone do not say that the class has a tape of their
   rank; `tapes_both` does (9 and 11 rows).
 

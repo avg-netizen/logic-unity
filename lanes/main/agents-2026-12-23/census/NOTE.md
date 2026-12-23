@@ -10,7 +10,7 @@ Modules `RoadCrossRootOpsCount{,Four,Nf}.lean` (new; nothing else changed), name
 - `wide_ordK` was not needed any more: `rankW_ordK` of `wide-class` is that statement.
 
 ## 2. All valid tapes, listed [Lean] (`OpsCount`)
-- **`tapes_iff`**: `P ∈ tapes k ↔ Valid P ∧ P.length = k+2`. `count4`, `count5`: 112 tapes with four rows (without repetition), 4032 with five. Together the 4144 of `plain-rank`. The number for six rows, 318528, is [computation].
+- **`tapes_iff`**: `P ∈ tapes k ↔ Valid P ∧ P.length = k+2`. No tape stands twice in the list (`tapes_nodup`), so its length is the number of these tapes: 1, 7, 112, 4032, 318528 for two to six rows (`valid_ncard`, `valid_counts` in `OpsCountOnce`, audit 12; `count5` alone is the length of the list). 112 and 4032 together are the 4144 of `plain-rank`.
 - `leafCS_eq`: a leaf test for `OrdC` that looks at the shape of a cut before its parts; equal to `leafC`. The old test reads all first parts, which made a no exponential in the number of rows.
 - `walk_in`: a tape whose unary calls lead to the base is in `OrdZ`.
 
@@ -31,6 +31,8 @@ Modules `RoadCrossRootOpsCount{,Four,Nf}.lean` (new; nothing else changed), name
 | 5 | 4032 | 2996 (74.3 %) | 405 (10.0 %) | 5 | 626 (15.5 %) |
 | 6 | 318528 | 198732 (62.4 %) | 44699 (14.0 %) | 5226 (1.6 %) | 69871 (21.9 %) |
 
+**With the theorem of the note `outside`** (applied by a program), covered / outside / not known: 2996 / 417 / 619 with five rows, 198732 / 49575 / 70221 with six. All other numbers in sections 4 to 6 are the state before it.
+
 By class, yes / no / not known:
 
 | rows | recursive | OrdZ | OrdP | OrdK and OrdC |
@@ -43,7 +45,8 @@ By class, yes / no / not known:
   The two recursive ones with six rows are the tape of `ε₀` and one that calls it.
 - **Rank by the rules.** Covered tapes have a rank: a class member is ranked (`OrdC.low` [Lean]); that these tapes are members is the computation. For all others: not known. "Outside" is no statement on a rank.
 - **Which part is a theorem.** The tests for the leaves and the search (`askB_in`, `askB_cls`) are proved, and a finished answer needs no `Ranked P`. The census ran a copy of the search with a table (`clo`), and C++ programs for the chains; these are not proved.
-  Compared: chains with the Lean function `childOf` on all 4032 tapes with five rows (at most 300 calls and 60 rows; end, number of calls, end tape): 0 different. `clo` with `askB`/`wide`/`inP`/`inK`: 1712 answers on tapes with 3 to 6 rows, 0 different.
+  An "outside" comes from `clo` alone, on the tape itself, and only from a finished search. A "covered" whose calls lead to the base (2776 tapes with five rows, 182721 with six) comes from the C++ chain alone; the other covered ones (220 and 16011) from `clo`, mostly asked at the end of the C++ chain. A cut-off gives "not known" and never "outside".
+  Compared: chains with the Lean function `childOf` on all 4032 tapes with five rows (at most 300 calls and 60 rows; end, number of calls, end tape): 0 different. `clo` with `askB`/`wide`/`inP`/`inK`: 1712 answers, 0 different: 428 tapes with 3 to 6 rows, four classes each, all with at most 20 calls, and with a new table for each tape (the census kept one table for many tapes). `clo` can answer where `askB` never does, since it uses a yes behind an unfinished search; why it cannot give the opposite answer, and a random sample through the Lean functions: note `audit-12`.
 - Budgets. Chains: 10^7 calls and 200000 rows for five rows, 10^6 and 20000 for six. Of the eight open tapes with four rows, five make 10^9 calls and stay below 63544 rows; three pass 3·10^7 rows within 9000 calls. Longest finished chain found: 6258562 calls (five rows).
   Search: tapes to 16 rows and depth 20 for six rows, more for five.
 
@@ -60,7 +63,7 @@ Covered / outside / limit not known / chain not finished, by the third row:
 | `(2,3,4)` | 10/1/0/5 | 274/82/0/220 | 17867/8153/995/18489 |
 | `(1,2,3,4)` | 15/1/0/0 | 471/85/1/19 | 32498/8841/1019/3146 |
 
-- **All outside tapes end their unary calls at a tape with a limit call**, so with a last row `(0,1,2,a,..)/3`. Of the 405 with five rows, 181 have such a last row themselves (of 224 tapes with such a last row), the other 224 call one after some steps. They lead to 264 different ends; 84 lead to
+- **All outside tapes of this table end their unary calls at a tape with a limit call** (the ones added by the theorem need not: for many of them no end is known), so with a last row `(0,1,2,a,..)/3`. Of the 405 with five rows, 181 have such a last row themselves (of 224 tapes with such a last row), the other 224 call one after some steps. They lead to 264 different ends; 84 lead to
   one of the four of section 3.
 - By the first four rows, for five and six rows: no covered tape was found over one of the four outside tapes (144 and 11376 tapes) or over one of the eight open ones (288 and 22752). So all covered ones begin with one of the 100 covered tapes with four rows. For the four outside ones this is a theorem since 07:08 (`four_stay`, note `outside`); for the eight open ones it is an observation.
   For five rows the same is false: 69 covered tapes with six rows begin with an outside tape with five.
@@ -68,7 +71,7 @@ Covered / outside / limit not known / chain not finished, by the third row:
 - Tables by third and fourth row: `scratch/shape5.txt`, `scratch/shape6.txt`.
 
 ## 6. The largest class
-`OrdA` contains `OrdC` and `OrdW`. The tapes outside `OrdC` were asked again with its test: the four with four rows are outside `OrdA` [Lean]; of the 405 with five rows 400 are outside, for 5 the search did not finish within 60 rows and depth 400;
+`OrdA` contains `OrdC` and `OrdW`. The tapes outside `OrdC` were asked again with its test: the four with four rows are outside `OrdA` [Lean]; of the 405 with five rows 400 are outside, for 5 the search did not finish within 60 rows and depth 400 (two of the 5 begin with a tape of `out4`, so they are outside too; 3 stay without an answer for `OrdA`);
 all 44699 with six rows are outside [computation]. So up to six rows no tape was found in `OrdA` and not in `OrdC`. For the unfinished chains the search for `OrdA` was not run; for the other classes it was run to 12 rows and depth 6 at six rows, 14 and 12 at five, and never said yes.
 
 **Added later:** by the theorem of the note `outside`, 12 of the five-row and 4876 of the six-row tapes counted here as not known are outside. The tables above are the state before it.

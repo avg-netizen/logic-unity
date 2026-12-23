@@ -49,7 +49,7 @@ A second 7-row tape whose last part reads `ε₁` is not in `OrdZ` (`scratch/ew.
 
 ## Later (23 December)
 `digit_joint`, `eps_joint` and `seed_joint` do not say themselves that the recursive class has a tape of the rank; `class_least` and `class_eps` (`RoadCrossRootUniqGap`) do. A lower bound for tapes that lead to the
-class by calls is in `../lower-bound/NOTE.md`: the `2m+5` rows for `ε_(2m-1)` are least among tapes one call away from a flat tape of the class (`one_exact`).
+class by calls is in `../lower-bound/NOTE.md`: the `2m+5` rows for `ε_(2m-1)` are least among valid tapes of this rank that are stable without their last row and one call away from a flat tape of the class (`one_exact`).
 
 ## Not covered
 No lower bound for `OrdZ` is proved. The capped tapes are not decided. Tapes outside `OrdZ` are not considered.

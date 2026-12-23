@@ -9,7 +9,7 @@ rows of the recursive class at `ε_f`, for `f < ω^ω` or `f < ε₀` a limit (`
 
 ## For which tapes the bound holds
 - The end `Q` is **flat** (`FlatTape`): after the stem the rows `(0,1,2,3,4,5)/3 (3,4,5,6)/1`, then only limit rows over rows from 5 on and rows `(3,4,j,j+1)/1`.
-  `class_flat` [Lean]: at every `ε_f` with `Att` the shortest tape of the class is flat, so there is such a `Q`. Not every tape of the class is flat.
+  `class_flat` [Lean]: at every `ε_f` with `Att` a shortest tape of the class is flat, so there is such a `Q`. Not every tape of the class is flat: `(3,4,5,6)/1 (3,4,5,6,7)/2` after `(0,1,2,3,4,5)/3`, six rows, is in the class [computation with the proved test `in_iff`].
 - The start `P` is any valid tape that is stable without its last row (every stable valid tape is: `stable_drop`). It need not be in `OrdZ`.
 
 ## 1. One call [Lean]
