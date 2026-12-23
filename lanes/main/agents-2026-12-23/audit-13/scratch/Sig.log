@@ -1,0 +1,122 @@
+Sig.lean:11:8: error(lean.unknownIdentifier): Unknown identifier `rowsC_least`
+Sig.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `rowsC`
+Sig.lean:13:8: error(lean.unknownIdentifier): Unknown identifier `leastT`
+Sig.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `leastT_rank`
+@CNam.lt_log : ∀ {n : ℕ} {u v : CNam},
+  v < u → Nat.log 2 v.rowsC ≤ n → v.hardy n < u.hardy n ∧ v.slow n < u.slow n ∧ v.fast n < u.fast n
+@CNam.lt_norm : ∀ {n : ℕ} {u v : CNam},
+  v < u → v.rowsC ≤ 2 ^ (n + 1) + 1 → v.hardy n < u.hardy n ∧ v.slow n < u.slow n ∧ (1 ≤ n → v.fast n < u.fast n)
+@CNam.rowsC_max : ∀ {u : CNam},
+  u.kindC = CNam.Kind3.limit → ∀ (n : ℕ), IsGreatest {v | v < u ∧ v.rowsC ≤ (u.fs n).rowsC} (u.fs n)
+@CNam.rowsC_top : ∀ {i k : ℕ} {u : CNam},
+  2 ≤ k →
+    k ≤ List.length (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i) →
+      LogicUnity.TrackA.Raw.HasRankRaw
+          (List.take k (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i))
+          u.ord →
+        IsGreatest {v | v.rowsC ≤ k} u
+CNam.names_least : ∀ (k : ℕ), 2 ≤ k → ∃ u, u.rowsC = k
+@CNam.norm_le : ∀ {n : ℕ} {u v : CNam}, v < u → v.rowsC ≤ 2 ^ (n + 1) + 2 → v ≤ u.fs n
+@CNam.rowsC_fs : ∀ {u : CNam} (h : u.kindC = CNam.Kind3.limit),
+  ∃ z,
+    3 ≤ z ∧
+      z < List.length (u.limC h) ∧
+        List.getLast? (u.limC h) = some ([0, 1, 2, z, List.length (u.limC h), List.length (u.limC h) + 1], 3) ∧
+          ∀ (n : ℕ), (u.fs n).rowsC + 1 = z + 2 ^ (n + 1) * (List.length (u.limC h) - z)
+@CNam.run_index : ∀ {i j : ℕ} {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawLiteralReach.Reaches
+      (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep j) P →
+    ∀ (r : LogicUnity.TrackA.Raw.HasRankRaw P (Ordinal.omega0 ^ ↑(i + 1))) (k : ℕ),
+      runK 1 1 P ⋯ k ≤ ((i + 2) • 1).fast^[6] (max k (List.length P))
+@CNam.run_index_low : ∀ {x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝} {j : ℕ} {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawLiteralReach.Reaches
+      (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep j) P →
+    ∀ (r : LogicUnity.TrackA.Raw.HasRankRaw P x) (k : ℕ),
+      (∀ (i : ℕ),
+          Ordinal.omega0 ^ ↑(i + 2) ≤ x → x < Ordinal.omega0 ^ ↑(i + 3) → ((i + 3) • 1).fast k ≤ runK 0 0 P ⋯ k) ∧
+        (Ordinal.omega0 ≤ x → x < Ordinal.omega0 ^ 2 → k + 2 ^ (k + 1) ≤ runK 0 0 P ⋯ k) ∧
+          runK 0 0 P ⋯ k ≤ runK 1 1 P ⋯ k
+@CNam.longest_tower : ∀ {v : CNam} (n : ℕ),
+  v.ord = tt n →
+    ∀ (k : ℕ),
+      v.fast k ≤ longest 1 1 (Ordinal.epsilon 0) (n + 3) k ∧
+        (2 ≤ n → 2 ^ (longest 1 1 (Ordinal.epsilon 0) (n + 3) k + 4) ≤ v.fast (2 ^ (chainS (max k (n + 3)) + 4)))
+@top_low : ∀ {M : CNam} (m : ℕ),
+  M.ord = (Ordinal.omega0 ^ ↑m).epsilon → TopRows LogicUnity.CrossRepo.RoadCrossRoot.Calc.powerLimit (m + 8) M
+@top_eps0 : ∀ {M : CNam} (m : ℕ), M.ord = tt (m + 1) → TopRows (Ordinal.epsilon 0) (m + 3) M
+@fs_eps0 : ∀ {u : CNam}, u.ord = Ordinal.epsilon 0 → ∀ (n : ℕ), (u.fs n).ord = tw (2 ^ (n + 1) + 1) 1
+@fs_eps_low : ∀ {u w : CNam},
+  Order.IsSuccLimit w.ord →
+    w.ord < Ordinal.omega0 ^ Ordinal.omega0 →
+      u.ord = Ordinal.epsilon w.ord → ∀ (n : ℕ), (u.fs n).ord = Ordinal.epsilon (w.fs n).ord
+@fs_eps_ww : ∀ {u : CNam},
+  u.ord = (Ordinal.omega0 ^ Ordinal.omega0).epsilon →
+    ∀ (n : ℕ), (u.fs n).ord = (Ordinal.omega0 ^ ↑(2 ^ (n + 1) - 1)).epsilon
+@fs_eps_low_succ : ∀ {x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝} {u : CNam},
+  x < Ordinal.omega0 ^ Ordinal.omega0 →
+    u.ord = Ordinal.epsilon (x + 1) → ∀ (n : ℕ), (u.fs n).ord = tw (2 ^ (n + 1) + 1) (Ordinal.epsilon x * 2)
+core_om : ∀ (n : ℕ),
+  (coreOm.Ok ∧
+      LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ tapeW coreOm)
+        (Alexander313.Carlson.coreBound + Ordinal.omega0).epsilon) ∧
+    CallAt (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ tapeW coreOm) n
+        (Alexander313.Carlson.coreBound + ↑(2 ^ (n + 1))).epsilon ∧
+      Wide.RankW (Alexander313.Carlson.coreBound + ↑(2 ^ (n + 1))).epsilon ∧
+        ¬RankP (Alexander313.Carlson.coreBound + ↑(2 ^ (n + 1))).epsilon
+seed_out : ∃ N,
+  ∀ (n : ℕ),
+    N ≤ n →
+      ∀ (x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝),
+        CallAt (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ LogicUnity.CrossRepo.BOPath.Above.Product.factorRows)
+            n x →
+          x < Alexander313.Carlson.coreBound ∧ (Ordinal.epsilon 0).epsilon < x ∧ ¬Wide.RankW x
+Count.least_out : (∃ P, LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = 4 ∧ ¬Wide.OrdA P) ∧
+  ∀ (P : LogicUnity.TrackA.Raw.Pat), LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → ¬Wide.OrdA P → 4 ≤ List.length P
+@Count.three_in : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → List.length P ≤ 3 → OrdZ P
+@Count.four_stay : ∀ {P H : LogicUnity.TrackA.Raw.Pat}, H ∈ Count.out4 → H <+: P → ¬Wide.OrdA P
+Count.valid_counts : {P | LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = 2}.ncard = 1 ∧
+  {P | LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = 3}.ncard = 7 ∧
+    {P | LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = 4}.ncard = 112 ∧
+      {P | LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = 5}.ncard = 4032 ∧
+        {P | LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = 6}.ncard = 318528
+@class_flat : ∀ {f : NONote},
+  Att (Desc.low f) →
+    ∃ Q,
+      TreeIn Q ∧
+        FlatTape Q ∧
+          LogicUnity.TrackA.Raw.HasRankRaw Q f.repr.epsilon ∧
+            List.length Q = 6 + wN eC ↑f ∧
+              ∀ (Q' : LogicUnity.TrackA.Raw.Pat),
+                TreeIn Q' → LogicUnity.TrackA.Raw.HasRankRaw Q' f.repr.epsilon → List.length Q ≤ List.length Q'
+@calls_third : ∀ {f : NONote},
+  Att (Desc.low f) →
+    8 ≤ wN eC ↑f →
+      ∀ {P Q : LogicUnity.TrackA.Raw.Pat},
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+          LogicUnity.Lanes.AstraA2.Stable (List.dropLast P) →
+            LogicUnity.TrackA.Raw.HasRankRaw P f.repr.epsilon →
+              Relation.ReflTransGen LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q →
+                TreeIn Q → FlatTape Q → 6 + wN eC ↑f + 16 ≤ 3 * List.length P
+@one_exact : ∀ {m : ℕ},
+  0 < m →
+    (∃ P Q,
+        OrdZ P ∧
+          LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+            LogicUnity.Lanes.AstraA2.Stable P ∧
+              LogicUnity.TrackA.Raw.HasRankRaw P (Ordinal.epsilon ↑(2 * m - 1)) ∧
+                List.length P = 2 * m + 5 ∧
+                  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q ∧
+                    TreeIn Q ∧ FlatTape Q ∧ List.length Q = 4 * m + 4) ∧
+      ∀ (P Q : LogicUnity.TrackA.Raw.Pat),
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+          LogicUnity.Lanes.AstraA2.Stable (List.dropLast P) →
+            LogicUnity.TrackA.Raw.HasRankRaw P (Ordinal.epsilon ↑(2 * m - 1)) →
+              LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q → TreeIn Q → FlatTape Q → 2 * m + 5 ≤ List.length P
+Sig.lean:40:8: error(lean.unknownIdentifier): Unknown constant `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.fs_eps0`
+@CNam.rowsC_least : ∀ {i : ℕ} {P : LogicUnity.TrackA.Raw.Pat} {u : CNam},
+  LogicUnity.CrossRepo.RawLiteralReach.Reaches
+      (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i) P →
+    LogicUnity.TrackA.Raw.HasRankRaw P u.ord → u.rowsC ≤ List.length P
+Sig.lean:42:8: error(lean.unknownIdentifier): Unknown identifier `Count.HoldsOut`
+Sig EXIT 1 in 2 s

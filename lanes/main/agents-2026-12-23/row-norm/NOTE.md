@@ -18,7 +18,7 @@
 - **`lt_norm`**: `v < u` and `N(v) ≤ 2^(n+1)+1` give `H_v(n) < H_u(n)`, `G_v(n) < G_u(n)`, and for `n ≥ 1` also `F_v(n) < F_u(n)`. **`lt_log`**: so all three from `n = log₂ N(v)` on (rounded down; this is at least 1). `lt_rows`: the form with `n ≥ N(v)-2`. The start does not depend on `u`.
 - **Sharp**: `hardy_sharp`, `slow_sharp`, `fast_sharp` (`n ≥ 1`): for each `n`, `2^(n+1)+1` is the largest bound on `N(v)` that is enough for all `v < u`.
 - **At 0**: `fast_at_zero`: `F_u(0) = 1` for all `u`. **A start is needed**: `no_start`: for each `n` there is `v < ω` with `H_ω(n) < H_v(n)`, `G_ω(n) < G_v(n)`, `F_ω(n) ≤ F_v(n)`.
-- `run_lt_norm`: the same for tapes, with the number of rows of the smaller tape. `longest_norm`: `longest_name` and `longest_fast` of `run-index` hold for `L ≤ 2^(k+1)+2`, not only `L ≤ k+2`.
+- `run_lt_norm`: the same for tapes, with the number of rows of the smaller tape. `longest_norm`: `longest_name` of `run-index` holds for `L ≤ 2^(k+1)+2`, not only `L ≤ k+2`, and so does the upper bound in `longest_fast` (that `F_M` is attained is not part of `longest_norm`).
 
 ## 4. The sequences by the norm
 - **`rowsC_max`**: `u[n]` is the largest name below `u` with at most `N(u[n])` rows. **`fs_by_norm`**: so it is the largest one with `N ≤ z-1+2^(n+1)·(m-z)`, for two numbers `z < m` that depend on `u` only. `fs_double`: `N(u[n+1]) = 2N(u[n]) + 1 - z`.
@@ -30,7 +30,7 @@
 ## Not covered
 - A sharp bound on the number of names with `k` rows, or any bound of the form `c^k`.
 - `z` and `m` from the name without its limit tape. The bound `m ≤ N(u) + N(u)²` is not claimed to be sharp.
-- The starting points are the best ones that depend on `N(v)` only. For a single pair `v < u` the first argument can be smaller.
+- The bound `N(v) ≤ 2^(n+1)+1` of `lt_norm` is the best one that depends on `N(v)` only. The start `log₂ N(v)` of `lt_log` is not always the least that `lt_norm` gives: for `N(v) = 2^j` and `2^j + 1`, `j ≥ 1`, already `j-1` is enough (for `F` if `j ≥ 2`). For a single pair `v < u` the first argument can be smaller still.
 - `u[n]` at epsilon numbers in closed form (lane `eps-seq`), `fast` against `hardy` there, tapes outside the chain cones, and every statement about provability.
 
 ## Checks

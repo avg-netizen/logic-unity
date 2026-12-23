@@ -6,9 +6,9 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMore
 /-!
 # CROSS-ROOT: the main theorems in one place
 
-The 70 main theorems, restated with all their hypotheses, are in four files, all in the namespace `RoadCrossRoot.Main`:
+The 85 main theorems, restated with all their hypotheses, are in four files, all in the namespace `RoadCrossRoot.Main`:
 `RoadCrossRootMainClass` (27, the recursive class), `RoadCrossRootMainJoint` (17, the joint classes `OrdZ` and `OrdK`), `RoadCrossRootMainNames` (9, names
-at other bases), `RoadCrossRootMainMore` (17, the classes `OrdP` and `OrdW`, names as ordinals, sequences, runs, mathlib's functions). This file only imports them, so one import gives everything, and the modules `Wqo*`, `Uniq*`, `Fast*`, `Pure*`, `Leaf*`, `Ops*` and `Bases*`
+at other bases), `RoadCrossRootMainMore` (32, the classes `OrdP` and `OrdW`, names as ordinals, sequences, runs, mathlib's functions, the least number of rows, small tapes outside the classes). This file only imports them, so one import gives everything, and the modules `Wqo*`, `Uniq*`, `Fast*`, `Pure*`, `Leaf*`, `Ops*` and `Bases*`
 behind them. They prove nothing new: every proof only applies the theorems named in it, in most cases one.
 
 Words used there. A tape is a `Pat`, a list of rows. `Valid P`: `P` is a legal tape. `HasRankRaw P x`: the rank of `P` is the

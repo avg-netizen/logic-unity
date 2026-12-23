@@ -26,8 +26,8 @@ So no counterexample to the idea was found (item 4 of the task is empty). Whethe
 ## 4. The unstable tapes with five rows
 - **[Lean] `loose_out`**: for 57 of the 79 the test succeeds in the kernel (lists `loose6`, `loose10`, `loose17`, by search depth): each is valid and not stable, and no longer tape over it is in `OrdA`.
 - [computation] 9 more, all with third row `(0,1,2,3,4)/2`, pass when the program runs (depth at most 17). For the six of them that pass at depth 6 the kernel gets stuck in evaluating the search; the other three were not tried there.
-- [computation] The 13 others: the three of section 3; 8 where the search for `H` does not end (for 5 of them `completed H` passes); 2 where the search for `completed H` does not end. Depth 24 with 90 s for each tape; one of the 8 reached the time limit there, its answer is from depth 17.
-- [computation] Of the 326 stable ones 321 pass now (312 in the note `outside`; the difference is search depth only). For 5 the search does not end.
+- [computation] The 13 others: the three of section 3; 8 where the search for `H` did not finish within the limits (for 5 of them `completed H` passes); 2 where the search for `completed H` did not finish. Limits: depth 24 with 90 s for each tape; one of the 8 reached the time limit there, its answer is from depth 17.
+- [computation] Of the 326 stable ones 321 pass now (312 in the note `outside`; the difference is search depth only). For 5 the search did not finish within the limits.
 
 ## 5. The census [the theorem, applied by a computation]
 387 of the 405 outside beginnings with five rows pass. Covered / outside / not known:

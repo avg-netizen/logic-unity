@@ -1,11 +1,11 @@
 # CROSS-ROOT: the exact index of runs at finite exponents, and the longest run for a number of rows
 
-23 December 2026, Claude (Opus 5.6). Claim `*-claude-opus56-run-index`. Modules `RoadCrossRootOps{RowNorm,Index,Longest}`. [Lean] unless marked. `P` is a tape of a chain cone (`Reaches (family epsStep i) P`), `run` the final counter from `k` when every step counts (`runK 1 1`), `run0` when only rule 3 counts (`runK 0 0`), `m = max k |P|`, `S(m) = m²+3m`, `F` = `fast`, `H` = `hardy` on canonical names.
+23 December 2026, Claude (Opus 5.6). Claim `*-claude-opus56-run-index`. Modules `RoadCrossRootOps{RowNorm,Index,Longest}`. [Lean] unless marked. `P` is a tape of a chain cone (`Reaches (family epsStep i) P`), `run` the final counter from `k` (the start `k` included; not the number of steps) when every step counts (`runK 1 1`), `run0` when only rule 3 counts (`runK 0 0`), `m = max k |P|`, `S(m) = m²+3m`, `F` = `fast`, `H` = `hardy` on canonical names.
 
 ## 1. The index at finite exponents (`OpsIndex`)
 The index is `e+1`, not `e` and not `3+e`. For rank `ω^e`:
 - **`CNam.run_index`**, `e ≥ 1`, all `P`, all `k`: `run ≤ F_(e+1)^[6] (m)` (six iterates).
-- **`CNam.run_index_low`**: `F_(e+1) k ≤ run0 ≤ run` for `e ≥ 2`, all `k`; the bound from below holds for every rank `x` with `log x = e`. For `e = 1`: `k + 2^(k+1) ≤ run0`; here `F_2 k = 2^(k+1)(k+1) - 1` itself is larger for `k ≥ 2`.
+- **`CNam.run_index_low`**: `F_(e+1) k ≤ run0 ≤ run` for `e ≥ 2`, all `k`; the bound from below holds for every rank `x` with `log x = e`. For `e = 1`: `k + 2^(k+1) ≤ run0`; here `F_2 k = 2^(k+1)(k+1) - 1` itself is larger for `k ≥ 1` (7 against 5 at `k = 1`), so the index `e+1` is not claimed from below at `e = 1`.
 - `CNam.run_index_sharp`, `e ≥ 2`: `F_e^[q] k < run0` for `k ≥ q`, so no fixed number of iterates of `F_e` is enough.
 - **`CNam.run_index_all`**: every rank `x < ω^(e+1)`, `e ≥ 1`: `run ≤ F_(e+1)^[4|P|] (m)` and `run ≤ F_(e+2) (4m)`.
 - `run_chainN`: the literal tapes of rank `ω^e` run exactly by `G_0 k = k+1`, `G_(e+1) k = G_e^[2^(k+1)] (k+d)`, for every way of counting.

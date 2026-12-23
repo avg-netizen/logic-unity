@@ -1,0 +1,3 @@
+'a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'a2' depends on axioms: [propext, Classical.choice, Quot.sound]
+AttEx EXIT 0 in 3 s

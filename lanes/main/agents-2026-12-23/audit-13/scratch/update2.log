@@ -1,0 +1,12 @@
+tested 405 pass 387
+4 {'in': 100, 'out': 4, 'open-chain': 8}
+5 {'in': 2996, 'out': 405, 'open-limit': 5, 'open-chain': 626}
+over out4, five rows Counter({'out': 132, 'open-chain': 10, 'open-limit': 2})
+6 318528 {'in': 198732, 'out': 44699, 'open-limit': 5226, 'open-chain': 69871}
+over out4, six rows Counter({'out': 8439, 'open-chain': 1651, 'open-limit': 1286})
+over a passing five-row beginning Counter({'out': 26089, 'open-limit': 2502, 'open-chain': 1982})
+union Counter({'out': 26204, 'open-limit': 2903, 'open-chain': 2888})
+new Counter({'in': 198732, 'open-chain': 66983, 'out': 50490, 'open-limit': 2323}) not known 69306
+covered over an outside five-row beginning 69 beginnings 3
+open six-row tapes by reason after Counter({'in': 198732, 'open-chain': 66983, 'out': 50490, 'open-limit': 2323})
+covered over open4/long Counter({('open-chain', 'open-chain'): 18316, ('out', 'out'): 8439, ('open-chain', 'out'): 3836, ('out', 'open-chain'): 1651, ('out', 'open-limit'): 1286, ('open-chain', 'open-limit'): 600})
