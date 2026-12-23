@@ -1,0 +1,27 @@
+# kind|modules|why (a guess of the lane library-map, 23 December 2026)
+collection|Main MainClass MainJoint MainNames MainMore MainOrder MainOpen WqoOpen MainStage MainStage0 MainStageThree MainStage2b MainStage2c MainStageMeasure MainStageRank MainStageAlgebra MainStageNotes OpsFacts|restate theorems of other modules; nothing should use them
+tool|FastUse ToolWide ToolMain ToolMore ToolRun WqoMkw WqoMk2|programs behind the command-line tool, with proofs
+test|AnyEx HighEx NestEx OverEx DeepEx PtrEx MixEx SameEx|examples: these rows lie in the recursive class, checked by the kernel
+test|PureEx|an example for the constructor `ptr`, which others can replace
+test|ComposeRCompare ComposeRRun DigitsRun BasesRun BasesPowerRun LeafEx LeafLong WalkRun WalkExec WalkNormalRun WalkAllRun WalkLimitRun WalkNameQRun WalkParseRun WalkNameRun|programs evaluated by the kernel on raw tapes
+test|OpsEx OpsSlowEx WqoEx WqoTapeEx WqoNormalEx WqoReadEx WqoClassEx WqoWex WqoFex MainCoitTwoExamples MainTrackTests MainTrackOrdTests PlainWit PlainWitLimit PlainWitRun PlainWitSlow PlainWitOld|examples and tests that hypotheses can hold, or that a statement cannot be sharpened
+superseded|PositionLed Locate Plan Compile CompileRank Band Indices|the first compiler, for position-led expressions only; `AllMixed` does all Mixed tapes
+superseded|Composite CompositeCanonical AssemblyRules AssemblySeeds AssemblyDomain|the translator by a search; `ComposeRName` recurses on the tape. `AssemblyDomain` defines the class `CompositeInput`, which other modules still cite
+superseded|WalkAll WalkName WalkNameQ ComposeREntry JointWide SymJoint GenGap GenJoint MixJoint|entry points of earlier rounds; `TreeJoint`, then `LeafJoin` and `OpsNames` do more
+superseded|LeafNamed LeafHalt WqoPick|earlier forms: `LeafCls` and `LeafJoin` for the first two, `WqoMkt` for the third
+superseded|WalkNormal|one name for each ordinal; `OpsUnique` does this for the canonical names
+side|Embedding Canonical LeastRoot LeastName Relocate CalcCore CalcLevel WalkHalt|facts of the first rounds on ranks and names: least and canonical names, and that the navigator stops
+side|CutCriterion MinimalLimit BlindObstruction BlindLimit LocalEquivalence LocalComplete LocalSound|what a limit rule can and cannot be; bears on the open question
+side|IncReader IncIndex LimitMember LimitForm Limit IncSplit IncStem WalkParse|laws and forms of limit tapes beyond the recursive class
+side|BasesZeta BasesExt BasesStep BasesTimes|names at bases beyond the epsilon step
+side|BasesTameCount GenExact GenIff SameDrop SameBack SameExp SamePlan SameLex SameRank SameShort SameTwo SamePlain PureAll PureFam|exact statements on the constructors and on rows to one cut
+side|LeafChain LeafRest FastWalk OpsCountOnce OpsCountLoose OpsCountNine OpsCountFive OpsCountNf|lengths of chains, cost of the navigator, tapes with few rows, rule 5 and normal terms in the wider classes
+side|OpsNsum OpsClosed OpsArith OpsPartTape OpsInv BasesHsum|arithmetic on tapes and natural sums (`OpsArith` for `OrdZ` is a case of `OpsClosed` for `OrdP`)
+side|OpsRunName OpsNoteRun OpsNoteFast OpsNoteLaw OpsNote OpsLate OpsBlockCall OpsUpper OpsCoef OpsLogRun OpsIndex OpsStretch OpsChainRun OpsNormStep OpsLongest OpsSlow BasesNsumRun|how long tapes run, and the comparison with the functions of mathlib
+side|BasesPlay BasesLeast BasesHydra BasesCopy BasesCopyList BasesDuoRank BasesCutB WqoPlay|several tapes with one counter
+side|OpsNormFin OpsGrowMulti OpsGrowTerm OpsGrowValue OpsGrowCount OpsGrowPart OpsGrowRate OpsEdgeCount|counting names with a given number of rows
+side|UniqStay UniqPat UniqLit UniqFlat UniqCalls UniqTwice UniqRange UniqTall UniqMove|shorter tapes outside the class, and bounds
+side|WqoTape WqoFine WqoForce WqoVanti WqoVpre WqoVrow WqoZlow OpsNestCov OpsHighOrd OpsHighRel|coverings: finer orders, antichains, comparisons between them
+side|WqoXleast WqoEwide WqoEgap WqoFprog WqoFzeta WqoFwalk WqoFseg PlainLevels|ranks and sequences of the wider classes and at epsilon numbers
+side|MainTrackTapes MainCoitTwoSum MainCoitPartTotal|results on Track A and on iterates that the roadmap does not name
+superseded|OpsTab|a reader with a table for the product blocks; nothing cites it now

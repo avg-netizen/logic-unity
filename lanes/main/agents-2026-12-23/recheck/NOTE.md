@@ -6,7 +6,7 @@
 - `leanchecker` accepts every module, each on top of its imports as they are in the oleans.
 - The project as a whole, with only the toolchain and Mathlib (with its packages) trusted: 5257 project modules at 180db11, 225352 constants, no error. 55 modules are left out there (section 1).
 - Axioms: only propext, Classical.choice, Quot.sound. No `sorryAx`, no trust in compiled code, no `unsafe`; no theorem rests on an opaque constant of the project.
-- One name clash: `Calc.Gen.one_repr` (section 3).
+- One name clash at that commit: `Calc.Gen.one_repr`; renamed since (section 3).
 - 83 comment corrections are ready in one script, **not applied** (section 4).
 
 For a later state, when everything is built: `scratch/again.sh <new tag> five` does all of this for HEAD and writes `scratch/round-<tag>/summary.txt`.
@@ -55,7 +55,7 @@ Stops that were not errors: three parts passed 16 GB, three were stopped when an
 
 ## 3. Names declared twice
 `scratch/Dup.lean`, with the rule of the import itself (it merges only theorems with the same name, type and universe parameters), over the family and all project modules under it.
-- **`Calc.Gen.one_repr`**: `PlainWit` and `WqoEex`, different statements. In the family `PlainWit` is imported by nothing; so only it cannot be loaded with `WqoEex` and what rests on that. Remedy, if wanted: another name in `PlainWit`.
+- **`Calc.Gen.one_repr`**: `PlainWit` and `WqoEex`, different statements. In the family `PlainWit` is imported by nothing; so only it cannot be loaded with `WqoEex` and what rests on that. **Settled afterwards**: at the user's request the theorem in `PlainWit` is now called `ofNat_one_repr` (done by the coordinator, after the rounds above), so the two modules load together. `PlainWit` has a new olean since; the next round has to replay it.
 - `Calc.Gen.LastTerm` (`UniqTall`, `WqoFseg`) was a second clash at 5d254f7. It is gone since the renaming is committed.
 - 145 theorems occur twice with the same statement, nearly all generated (`….eq_1` and the like). The import merges them.
 

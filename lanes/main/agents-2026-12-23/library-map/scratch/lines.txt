@@ -1,0 +1,762 @@
+# The statements for a first reader
+> Tapes, rules, ranks, classes and results written out again with mathlib and plain definitions only (namespace `Plain`), and the proofs that they agree with the library. Start here.
+PlainMain|Statements only: the main question and the first main results, defined over mathlib alone.
+PlainMainProof|These statements hold, and the main question asked there is the one of the library.
+PlainMore|Statements only: further results (shortest tapes, canonical tapes, coverings, tapes outside `OrdA`, the tree theorem).
+PlainMoreProof|These further statements hold.
+PlainArith|Statements only: computing with names (decision, order, sum, product, power, the sequences x[n]).
+PlainArithProof|These statements about computing with names hold.
+Plain|The rules and the rank of section 1 of the exposition, line by line.
+PlainRank|The rank as worded in the exposition is the rank of the library.
+PlainOps|The two operations of section 1, isolated sum and ω-pointer, as worded, with their ranks.
+PlainNames|The chain and the names as worded.
+PlainMainBase|The constant C, the functions Fₙ[p,q] and the values of expressions are those of the library.
+PlainMainTrees|Definitions only: trees and words of the recursive class, and the wider trees of `OrdW`.
+PlainMainTreesFrom|From these trees to those of the library; the blocks of both are the same.
+PlainMainTreesTo|From the trees of the library to these: rows, amounts, ranks.
+PlainMainTreesProof|The blocks of the recursive class as defined there are those of the library.
+PlainMainWideProof|The wider blocks as defined there are those of the library.
+PlainMoreClass|Canonical and shortest tapes of the recursive class are computable functions; agreement of the plain statements.
+PlainMoreCover|The covering relation, and tapes with a rank outside `OrdA`, for the plain statements.
+PlainMoreLeast|Tapes with the least number of rows among those reached from the chain, for the plain statements.
+PlainMoreRows|The tree theorem and the order read from the rows, for the plain statements.
+PlainArithNames|Names: decision, comparison, canonical names, arithmetic, as computable functions.
+PlainArithTerm|Product and power on terms as computable functions.
+PlainArithSeq|The sequence x[n] of a name: one entry for each n, supremum, Bachmann's property, Hardy functions.
+PlainArithCover|Operations on tapes, the covering, and the ranks of the recursive class, for the statements on names.
+PlainRoot|Statements only: tapes with one root, addresses, and two comparisons of them.
+PlainRootProof|These statements hold.
+PlainRootBase|Addresses and the comparison by rows: agreement with the library; when it is right, and roots where it is wrong.
+PlainRootSecond|The second comparison: agreement with the library; it is computable and never wrong.
+PlainRun|Statements only: how long a tape runs, and the Hardy and fast-growing functions.
+PlainRunProof|These statements hold.
+PlainBlocks|Assembled blocks and the joint class as worded in the exposition.
+PlainClasses|The classes `OrdP`, `OrdK`, `OrdC` as worded in the exposition.
+PlainRead|Two kinds of leaves (written blocks and blocks of terms) by rules on rows.
+PlainWritten|The rank of a written block by rules.
+PlainLeaves|The leaves and small blocks of the exposition are assembled blocks.
+PlainTrees|For each constructor of trees and words: its rows, amount and rank.
+PlainLevels|The functions G[p,q] and Fₙ as worded, and the ranks of the chain.
+PlainAnswers|What the programs answer on `OrdP`, `OrdK` and `OrdC`, in the words of the exposition.
+# Collections: the main theorems restated in one place
+> These files end the lines of the library. Most of them restate theorems with all hypotheses; the last six add facts that audits asked for. What only they use has the letter C.
+Main|The main theorems with all hypotheses, in one import, and the words explained.
+MainClass|The main theorems on the recursive class.
+MainJoint|The main theorems on the joint classes.
+MainNames|The main theorems on names at supported bases.
+MainMore|The main theorems on the larger classes, names as ordinals, runs, and numbers of rows.
+MainOrder|The main theorems on orders of tapes, closure of the classes, one common root, and the known cases of the main question.
+MainOpen|The open points as exact statements: which implies which, and which cases are known; none is decided here.
+WqoOpen|Open points on the sequences at epsilon numbers, as exact statements.
+MainStage|One import for the stage files.
+MainStage0|Stage 0, pure R₂: the theorem behind each entry of the roadmap.
+MainStageThree|Stage 0+, order three below (b+1)·ω^ω: the theorem behind each entry.
+MainStage2b|Stage 2b, Mixed tapes: the theorem behind each entry.
+MainStage2c|Stage 2c, all valid tapes: the theorem behind each entry.
+MainStageMeasure|Stage 3, one measure and coiteration: the theorem behind each entry.
+MainStageRank|Stage 5, elementary maps of a limit rank: the theorem behind each entry.
+MainStageAlgebra|Track A and maps between models: the theorem behind each entry.
+MainStageNotes|Four older notes at the points where they stopped.
+OpsFacts|Facts that an audit found without a theorem, among them: the ranks of `OrdP` are a least set.
+PlainWit|The hypotheses of the statements on new ranks can hold.
+PlainWitLimit|The classes of the limit programs have members.
+PlainWitRun|Two tapes of rank ω whose runs differ.
+PlainWitSlow|At rank ω the bound on the rows of a call is not always attained.
+PlainWitOld|Two rows of the roadmap in the exact form that the older theorems give.
+# Names in the chain and their arithmetic (first round)
+> A name is a walk from a root of the chain. These modules give the first programs: comparison, sums, products, powers, epsilon numbers.
+Literal|A tape alone is translated into the chain where it stands there literally.
+Embedding|The codes embed into the names, in order and cofinally, also at each exact first root.
+Endpoint|Every endpoint reached in the chain has a name, the roots included.
+Total|At the epsilon base: a total function that gives a name exactly for the recognized Mixed tapes.
+Addition
+Amounts
+SumBody|A list of principal terms is read as one literal sum.
+SumNormal|The literal sum tape is reached, with decompositions that can be checked.
+AddDigits|The digits of a name are found and added by a program.
+Remainder
+TimesOmega
+Multiply
+MultiplyPieces|Product with a single principal term.
+Cantor|Ordinary Cantor normal forms below ε₀ in every root of the chain.
+CantorCut|The names below ε₀ are recognized, and their notation is computed.
+Log|Moves are recorded that use an earlier entry at a higher stage, position or coefficient.
+LogGraph|The leading exponent of a name is found.
+PowerCheck|Multiplication by a positive power of ω is verified.
+PowerCuts
+PowerGraph|The graph of x ↦ ω^x is searched in both directions.
+PowerInduction|What is needed below an exponent to name its power.
+PowerLimit|A literal boundary for the interval where powers are named.
+PowerRange|All powers below ε_(ω^ω) have names.
+PowerRules|Rules for blocks together with names of their exponents.
+PowerStep|From one epsilon number to the next: labels for all exponents between.
+PowerWitness|Certificates for logarithms from smaller ones.
+SmallCode|A computable language of small blocks: rows and a notation for the exponent.
+SmallCone|Every exponent below ε₀ has a small code in place.
+SmallPower
+SmallProduct
+Choose|A program finds a certified small block of a given exponent.
+Extend|A stub supports all smaller right factors.
+Initial|Every smaller power of ω occurs with its initial row in place.
+InitialOrder|Blocks below a common block are compared with the initial row kept.
+BlockIndex|Epsilon numbers indexed by named blocks.
+BlockLeaves|Two tests that name a literal block from its rows.
+BlockOps|Products, powers and next epsilon numbers of named blocks.
+EpsilonGraph
+EpsilonInverse|Exact tests for epsilon indices and their images.
+EpsilonLetters|A computable supply of small letters and epsilon letters.
+EpsilonPath|The epsilon step can be repeated inside the fixed beginning.
+NextEpsilon|The next epsilon number as a program.
+Arithmetic|Total programs for arithmetic, with exact tests of their domains.
+ArithmeticQi|The same programs at the epsilon base, without parameters.
+Test|Two walks are compared as ordinals.
+Relocate|Which roots can carry a given name is decided.
+LeastName|The least name of an ordinal is computed.
+Digits|The digits of an ordinal as a list of literal blocks.
+DigitsOf|The digits of a named ordinal by one descent.
+DigitsHalt|This descent ends, and gives the right digits.
+DigitsSum|Sums, products with ω and undoing a call, computed from digits.
+DigitsRun|Digits, sums and products of names, evaluated by the kernel.
+Guards|Tests on rows for the hypotheses of sums and ω-pointers.
+RawRules|Rules that translate raw tapes, each with a finite check.
+Recipe|Finite certificates for a translation beyond Mixed tapes.
+RecipeSearch|A search for such certificates from the tape alone.
+TreeSearch|All finite derivations are listed.
+Trial|Bounded computations: a positive answer stays.
+# Mixed tapes: from a tape to a name
+> The older class of Codex. The compiler reads the expression of a Mixed tape and writes its place in the chain.
+AllMixed|Every recognized Mixed tape is translated to a name at a root given by the tape.
+Mixed|Where Mixed tapes stand literally in the chain, and where this stops.
+Named|Names for all Mixed ranks: existence, and exact change of index in one band.
+Plan|Which expressions the compiler accepts is decided.
+Clean|Accepted expressions are already canonical.
+Compile|The compiler for position-led expressions.
+CompileRank|The compiler is right.
+Locate|A translator from the tape alone, with a decidable domain.
+LeastRoot|The highest stage of an expression is exactly its first possible root.
+Canonical|The least root and least path for every Mixed rank.
+PositionLed|Moves in all positions, with every legal word of pointers.
+Band|What the recursion keeps for a position or a coefficient.
+Barrier|Smaller operations below a threshold are closed.
+Emit|A list of digits is written below one index block.
+Feedback|The compiler is total up to the next fixed point.
+History|The largest earlier higher head bounds position, coefficient and index.
+Indices|Any finite word of indices in one interval.
+Loop|An index is used up in any number of feedback steps.
+Open
+Origin
+Pass|Iteration through the first value above a given block.
+Reader|Iteration of a coefficient, with a tie at the last step.
+Record|A moving section with any inner stages is recorded.
+Select
+Spare
+Thresholds
+Window
+WindowSpend
+Calc|The cone law for position and coefficient blocks, and the first Mixed rank above C.
+CalcChain|In one cone the nodes are ordered by reaching each other.
+CalcClosed|The class of sources built from the seed by moves is closed.
+CalcCore|A raise inside a move of grade one, and ranks over a free base.
+CalcCross|A coefficient at a position of the same level.
+CalcIndex
+CalcLed|One translation for all position-led sources.
+CalcLevel|The order inside one level, and absorption there.
+CalcNormal|When a move collapses to its coefficient.
+CalcPosition
+CalcReading
+CalcTower|Towers of coefficients over the position of the seed.
+Walk|Addresses as walks (root number and path).
+WalkCut|Walks with cuts, their order, and the navigator that finds a tape in a cone.
+WalkEnd|Every tape of a cone is named by the navigator.
+WalkRun|Names with cuts are built and evaluated.
+WalkSmall|Small blocks in closed form, without a search.
+WalkLess|Two blocks are compared without a search over codes.
+WalkCompile|The Mixed compiler without searches over codes.
+WalkTrans|The Mixed translator on names with cuts.
+WalkExec|This translator evaluated by the kernel.
+WalkNormal|One name with cuts for each ordinal.
+WalkNormalRun|This normal form evaluated by the kernel.
+WalkHalt|The navigator stops on every root, also if there is no name.
+WalkImage|Which rows an image of a source can have.
+WalkInverse|The source is found from its image without a search.
+WalkName|One entry point for the names of the first two rounds.
+WalkNameRun|This entry point evaluated by the kernel.
+WalkNameQ|The entry point with the parser and small blocks in closed form.
+WalkNameQRun|This entry point evaluated by the kernel.
+WalkLimit|A limit clause that runs: closing rows over a base with the same head.
+WalkLimitRun|This limit clause evaluated by the kernel.
+WalkAll|The general limit clause with one function, runnable.
+WalkAllRun|This general clause evaluated by the kernel.
+WalkParse|The general clause with a parser of the word in place of a search.
+WalkParseComplete|This parser finds every word.
+WalkParseRun|The clause with the parser evaluated by the kernel.
+# Tapes under the limit rule: closing rows
+> A row that closes a word of steps gives a limit. These modules find its rank and its name.
+Limit|Limit tapes that close an inscribed step, over any base.
+LimitClose|The rule for closing rows as a program.
+LimitExpr|Words of steps as expressions, and one theorem for their ranks.
+LimitForm|The form of a limit tape: which last rows occur.
+LimitIter|All valid limit tapes are classified by their last row.
+LimitInner|Closing over m copies of a step, and pointers into a step.
+LimitLetter|Words in one step reduce to one letter.
+LimitMember|Closings over the reading bases of the chain are composite inputs.
+LimitMissed|A valid limit tape with a rank below the height that the first clauses miss.
+LimitShapes|Further forms of limit tapes and their ranks.
+LimitTwin|One representative for each class of bases, and the combined program.
+MinimalLimit|What the first tape without an answer would look like.
+CutCriterion|An exact arithmetical test for an answer at such a tape.
+BlindLimit|No rule that sees finitely many entries finds the supremum of any sequence.
+BlindObstruction|The same for increasing streams of names.
+LocalLimit|An interface for a limit clause that sees finitely much.
+LocalSound|Every finite approximation through this interface is right.
+LocalComplete|With a right limit law this evaluator ends with an answer on every target.
+LocalEquivalence|A translator and a local limit rule can be made from each other.
+Inc|How a step increases an index, as an operation on names, and words with membership.
+IncAll|Closings over words with one function, on every Mixed base.
+IncEps|Words in the epsilon step and the interior pointer as clauses.
+IncFixed|Closings over a base whose head is above the step.
+IncIdx|The index of an ordinal relative to a section.
+IncIndex|The clause for index steps, with membership.
+IncInner|A pointer at the closing row of a closed step.
+IncJunk|Two valid limit tapes of rank zero that are not composite inputs.
+IncOmega|The calls and the rank of every valid ω-pointer tape, with or without deletions.
+IncReader|Closings over the self-position bases are endpoints of the chain.
+IncSame|Closings over a Mixed base with the same head.
+IncSplit|Every valid ranked limit tape reaches a deletion, or has none and begins with the stem.
+IncStem|A valid ranked tape that does not begin with the stem reaches a deletion.
+IncStep|Steps over the bases of the chain.
+IncSum|The compiler with digits below the seed.
+IncWord|Words with index letters over a base with the same head.
+# Composite inputs, and the general recursion over a clause
+> Tapes built from named blocks by isolated sums, ω-pointers and calls backwards.
+Assembly|Finite assemblies of blocks have one verified translator.
+AssemblyDomain|The domain of this translator as a closure on raw tapes.
+AssemblyRules|The class is closed under arithmetic and calls backwards.
+AssemblySeeds|One common input language for the raw translator.
+Composite|One translator from the tape alone for the class `CompositeInput`.
+CompositeCanonical|Canonical outputs of all these translations.
+ComposeRTerm|Terms below ε_(ω^ω) and their arithmetic.
+ComposeRTape|The literal block of a term.
+ComposeRPlace|This block stands in place under the first root.
+ComposeRIndex|Indices, notations and values of all ordinals below ε_(ω^ω).
+ComposeRRead|Names from terms, and the exponent of a literal block.
+ComposeRName|A composite translator that recurses on the tape; it stops and is right.
+ComposeRComplete|It reads every assembled block.
+ComposeRCompare|Raw composite tapes are compared inside the kernel.
+ComposeREntry|One entry point for composite inputs and the one-function limit clause.
+ComposeRRun|The composite translator evaluated by the kernel.
+JointProgram|The same recursion with any limit clause put in.
+JointRest|The closure of a clause: there the translator stops; and which tapes remain.
+JointParts|The parts of a ranked tape, and recursion on them.
+JointWide|The case of the one-function clause, and a tape that needs it below the top.
+# Other bases than the epsilon step
+> The same translator at every supported base, with products and powers on names.
+BasesArith
+BasesTerm|Terms over any increasing family of epsilon numbers, and their blocks.
+BasesBlock
+BasesName|The composite translator at every supported base stops and is right.
+BasesNext|The next value of an enumeration as an operation on names.
+BasesShift|Change between supported bases; the height stays the same.
+BasesPower|ω^x, x·y and x^y as programs on names, exactly on a closure of a table.
+BasesTable|Tables of epsilon numbers, and what their closure contains.
+BasesStep|Blocks with one more step over the assembled blocks.
+BasesExt|The composite translator with this block rule.
+BasesTimes|The translator with products and powers of any two named blocks.
+BasesZeta|The least fixed point of ε has a concrete name.
+BasesRun|The translator evaluated at the derived base.
+BasesPowerRun|Products and powers evaluated at the derived base.
+# Comparison of two addresses from any root
+> Here the root is any valid tape with a rank. The comparison by rows can be wrong if a tape on the way is not stable.
+BasesUnst|A valid ranked root with six rows at which the comparison by rows is wrong.
+BasesUnstCone|If only finitely many unstable tapes are reached, the comparison is right (`Tame`); a test for this.
+BasesTame|Canonical names at such roots, and a primitive recursive test.
+BasesTameCount|The tapes below the root of the counterexample, all listed with their ranks.
+BasesTameFive|All ranked roots with at most five rows: the comparison is right except at two of them.
+BasesExact|The exact condition for the comparison by rows at a root (`Fit`).
+BasesExactNew|A second comparison that needs no stability: never wrong, but it may give no answer.
+BasesExactFive|How far the second comparison goes; at one of the two roots it gives no answer.
+WqoFit|Finitely many unstable tapes are not necessary for the comparison to be right.
+WqoFive|With a normal measure, five is the least number of rows of a root where the comparison fails.
+WqoFiveRank|The same from a nontrivial elementary map of a rank into itself.
+# The recursive class: blocks written by trees
+> The central class. A tree has a base and words of steps, letters and closings; its block has a computed rank.
+GenWord|Open words, closed words and interior pointers have one law for the rank.
+GenSyn|Closings whose step is itself built from closings.
+GenDesc|Epsilon numbers described by their index sums.
+GenStage|The index relative to a head of any stage.
+GenName|These descriptions are canonical, can be compared, and have names.
+GenRead|A reader for the general closings, checked by building the rows again.
+GenParse|A complete reader for the general closings, by a bounded search.
+GenBudget|A larger budget for the leaves keeps every reading.
+GenCut|Blocks of rank ω^f, f < ε₀, without a search.
+GenFast|The writer without the search for letters.
+GenOrd|Comparison by terms, without names, on a recursive closure.
+GenGap|The joint translator with Dot's reader for gap terms.
+GenJoint|The joint translator with general closings and deletions.
+GenExact|Which closings have a rank that can be described: necessary conditions.
+GenIff|Exactly which closings have a described rank.
+SymDesc|Descriptions of epsilon bases, closed under every closing rule.
+SymFine|Descriptions with small digits at every depth.
+SymName|These descriptions are canonical, can be compared, and have names.
+SymRead|Descriptions are read from tapes with closings iterated to any depth.
+SymWrite|The compiler on these descriptions, runnable.
+SymCode|Limit laws with path codes as clauses of the joint recursion.
+SymJoint|The joint translator over iterated closings, and a tape that needs it.
+MixSyn|Closings over words of different steps.
+MixLaw|The rank of a word made of different steps.
+MixRead|An exact reader for such rows.
+MixFast|A fast reader for such rows.
+MixAll|Every closing over small steps has a name.
+MixJoint|The joint translator with closings over mixed words.
+MixEx|A mixed row, checked by the kernel.
+TreeSyn|**The class**: trees over the leaves, with mixed words at every depth; rows, description and rank.
+TreeAll|The class contains the earlier trees and every closing over described steps.
+TreeStep|Rows with interior pointers as segments.
+TreeMove|How a word acts on ranks, for any parts and letters.
+TreeRead|An exact reader for the class.
+TreeFast|A fast reader for the class; its answers are checked.
+TreeOrd|Comparison by terms on the closure of the class.
+TreeJoint|The joint translator with the class.
+TreeEx|Rows whose parts are mixed rows, checked by the kernel.
+PtrLaw|The rank of a pointer to any cut of a closed word.
+PtrRead|Such pointers are read.
+PtrEx|An example of such a pointer.
+DeepEx|Rows with interior pointers inside words belong to the class.
+NestLaw|The rank law of a pointer into a closed row that is nested in the last closed word.
+NestRank|Its rank on blocks.
+NestEx|Every such pointer is in the class.
+OverLaw|The law of a letter after a whole word.
+OverStep|The same as an amount and on ranks.
+OverEx|Every small letter over a word is in the class.
+HighRow|A pointer into a closed word nested at any depth.
+HighLaw|Actions of every finite type, the tool for this row.
+HighRank|Bounds for these actions.
+HighFlat|The rows of this construction written out.
+HighEx|Such pointers at every depth are in the class.
+AnyFlat|The rows of a word with a marked cut.
+AnyLaw|Words and closings after a cut, at every type.
+AnyRank|The value of a pointer to a cut, with anything after it.
+AnyEx|Pointers to any cut are in the class; examples.
+RepLaw|Several rows to one cut.
+RepEx|Examples for several rows to one cut.
+SameLaw|Words and rows between the rows to one cut.
+SameOrder|The order of rows to cuts over one word.
+SameNorm|One constructor `mk` replaces the three constructors for pointers to a cut.
+SameExp|The exponent of a sequence of rows is computed.
+SameRank|The rank of a tape with any list of rows after a described word.
+SameLex|Lists of rows are ordered lexicographically by their counts.
+SameShort|The shortest list of rows with a given rank.
+SameTwo|Two cuts of one word, each with a list of rows.
+SameBack|A last row to an enclosing start.
+SameDrop|When a word between two rows to one cut can be dropped.
+SamePlan|Any rows after a row to a cut.
+SamePlain|The class without the three older constructors; amounts stay.
+SameEx|Examples for words between rows to one cut.
+PureRed|Which constructors of words can be written by others.
+PureMin|Exactly which sets of constructors give the whole class.
+PureNot|Three constructors cannot all be left out.
+PureHole|The tree that shows this: its last row needs an inner closed word.
+PureTape|The last word of every tree with these rows.
+PureIff|Which trees can be written without the three constructors.
+PureTree|Trees without the three constructors at any depth.
+PureTop|Plain words with the same amount, steps bounded by the base.
+PureWord|Plain words with the same amount over a base that bounds the parts.
+PureLow|For this, an amount of the word is enough.
+PureNorm|The rewriting for words that only have an amount.
+PureRows|What the rows of steps, words and leaves look like.
+PureFam|A family of rows for each number of the constructor `hi`.
+PureAll|The constructor `hi` is needed with every number.
+PureEx|The constructor `ptr` is redundant; an example.
+WriteTape|A tape for every description.
+# Deciding the class and comparing without a budget
+> Readers with a search bound are replaced by programs that stop on every tape, then by fast ones.
+LeafNav|Tapes of one cone are ordered, and how far the navigator has to go.
+LeafDigits|How far the search for digits has to go.
+LeafPath|The budget a leaf with a given number of rows needs.
+LeafCount|A bound for the number of valid tapes of a given length.
+LeafTree|The budget is computed from the tape, and membership in the class is decided.
+LeafRun|The exact reader without a budget, in a form that runs.
+LeafAsk|The closure is read without a budget; on valid ranked tapes the search ends.
+LeafHalt|A comparison on the closure that stops, and its decision on ranked tapes.
+LeafCls|The closure of any decidable clause for leaves is decidable on ranked tapes.
+LeafIn|Which clauses of the joint class lie over trees.
+LeafSame|The class without a budget is the old class.
+LeafOut|Tapes of the joint class outside `OrdZ`.
+LeafJoin|**`OrdK`**: one class with the chain cones; names, comparison, decision.
+LeafNamed|Names on the joint class without a budget.
+LeafRest|Two similar rows, one inside the class `OrdK` and one outside.
+LeafChain|How long the image along a chain of calls can get.
+LeafLong|Short tapes with very long chains of calls.
+LeafEx|The computed budget on examples.
+FastTab|Tables and programs with a memory.
+FastRun|Values and costs of such programs.
+FastProg|The reader of the class with a memory.
+FastRead|It reads every tape of a family of polynomial size once.
+FastPure|The reader with fewer candidates gives the same answers.
+FastStep|Where a step of a word ends is read directly.
+FastWord|The readers of words do not depend on their fuel.
+FastForm|Equations for the readers of cuts.
+FastWd|Costs of closings, atoms and words.
+FastCut|Costs of the programs for words.
+FastExpo|The exponent of a block with a memory.
+FastLeafs|Readers of leaves without repeated work.
+FastAll|The reader with a memory in every part, equal to the old one.
+FastUse|Comparison and canonical tapes over this reader.
+FastShape|A row in the cone of a chain root has one of seven shapes.
+FastShift|Copies keep the laws of the shapes.
+FastTape|Tapes with lawful shapes are closed under a step.
+FastMove|A step takes a lawful tape to a lawful tape.
+FastCone|Every tape in the cone of a chain root is lawful.
+FastWalk|The navigator takes polynomially many steps.
+# Canonical and shortest tapes of the recursive class
+> One tape for each rank of the class, the least number of rows, and shorter tapes outside the class.
+UniqTree|A canonical tree for each description.
+UniqTotal|A canonical tape on the recursive class; the program answers exactly on the class.
+UniqImage|Which descriptions occur, and canonical tapes inside the class.
+UniqStay|When the tape written from a description is in the class.
+UniqOut|The first canonical form can leave the class.
+UniqWay|The reader by navigation adds no short block.
+UniqCost|The cost of a description: a number of rows.
+UniqCut|Small blocks written with pointer rows only.
+UniqExpo|No literal block is shorter than its computed length.
+UniqMix|No literal Mixed tape is shorter than the plain tape of its form.
+UniqMixed|A tape without small digits is a literal Mixed tape.
+UniqLean|A word of pointers without waste.
+UniqSrc|A source is found again from its form, and the shortest canonical tape follows.
+UniqRead|A fast reader for literal tapes.
+UniqLower|No tree has fewer rows than the cost of its description.
+UniqLow|The second part of this bound: larger letters and the induction.
+UniqShort|A tree with exactly that many rows.
+UniqForm|The shortest canonical form as a program.
+UniqLit|Literal tapes inside a canonical tape.
+UniqPat|Where the pointers of a canonical tape go.
+UniqBack|The joint class has shorter tapes than the recursive class.
+UniqGap|The same with a tape of the class at the same rank; the difference has no bound.
+UniqHalf|Outside these cones there are: at ε_(2m) a tape with 2m+7 rows, where the class needs 4m+6.
+UniqFar|These short tapes are outside the class; the least number in the cone is reached.
+UniqNear|Inside the cones of the chain no tape at ε_f, f < ω^ω, is shorter than the class.
+UniqFlat|Words whose links go to the last letter only.
+UniqCalls|A lower bound for tapes that lead to the class by calls.
+UniqTwice|Two calls that save more than one row, and the bound at the ranks ε_f.
+UniqTall|Upper bounds for the least number of rows in the joint class.
+UniqRange|Below ε_(ω^ω) the joint class is shorter at every rank ε_f except perhaps two.
+UniqMove|Rows that copy a segment to another place.
+# Reading a tape: normal forms and unique trees
+> From the rows alone to the tree, in polynomial time; two trees with the same rows differ by known rewritings.
+WqoCore|Four constructors for words, and the rewritings between them.
+WqoCanon|A canonical form for these rewritings.
+WqoRead|Unique reading of words.
+WqoForm|Unique reading of trees.
+WqoReadEx|A checked pair for each rewriting.
+WqoNormal|The normal form of a tape from its rows.
+WqoNormalEx|Normal forms of small tapes, checked by the kernel.
+WqoMark|The rows of a tape are marked in one pass.
+WqoParse|A word is read off its rows.
+WqoStep|A step is read and a word is checked.
+WqoFac|The factors of a placed block.
+WqoAmt|The amount of a canonical word, without markers.
+WqoTop|The largest step, and why the marker of a closing is forced.
+WqoAns|The choice of markers.
+WqoLet|Small blocks, letters and the largest step are found exactly.
+WqoSnd|Every answer of the amount program comes from a word: the induction.
+WqoSound|Every answer of the amount program comes from a word.
+WqoFind|The amount program finds every amount: the induction.
+WqoComp|The amount program finds every amount.
+WqoEv|The amount program without repeated work.
+WqoSxd|Products of small blocks and letters, with a table.
+WqoCls|One level of the test for the class.
+WqoClass|A test for the class that reads the normal form.
+WqoClassEx|Examples for markers and the class test.
+WqoAsk|The test from the normal form, with a table.
+WqoTb|All answers of the literal tests in one table, polynomially many calls.
+WqoTrb|Tree and description of a tape, with a bound on all literal tests.
+WqoPick|A tree is found for each tape of the class.
+WqoMkw|The word of a computed amount.
+WqoMkt|The tree of a tape as a program.
+WqoMk2|This builder without repeated work.
+# Coverings: an order by structure on classes of tapes
+> Relations that can be decided, imply the order of the ranks, and are well-quasi-orders.
+WqoSyn|An embedding of the trees of the recursive class.
+WqoOrder|It is reflexive and transitive.
+WqoMono|It implies the order of the ranks.
+WqoKruskal|It is a well-quasi-order (Kruskal's theorem with gap condition).
+WqoEx|Both parts together, and why words must not go into parts and letters.
+WqoTape|The covering of tapes, through canonical trees.
+WqoTapeEx|Examples for the covering of tapes.
+WqoFine|A finer order that looks at the normal form.
+WqoForce|What a relation on tapes can keep of the embedding of trees.
+WqoVemb|An embedding of terms over any family of epsilon letters.
+WqoVcls|The covering `covP` on `OrdP` and `OrdZ`.
+WqoVpts|An embedding of the terms with points.
+WqoVwide|The covering `covW` on `OrdW`.
+WqoVboth|The two coverings on `OrdP`: where they agree and where not.
+WqoVanti|Tapes that are not covered although their ranks are ordered.
+WqoVpre|Relations on tapes that contain the prefixes.
+WqoVrow|Below ε₀ the covering is an embedding of rows.
+WqoLow|The covering `covL` with one more clause; it contains the others if letters agree.
+WqoZscr|The script of a word without waste.
+WqoZnote|Notations and scripts as terms.
+WqoZmix|The diagram of a tape without waste.
+WqoZcov|The covering of Mixed diagrams implies the embedding of terms.
+WqoZtree|**One relation**: on the recursive class `covL` contains the other coverings.
+WqoZlow|How far `covL` is from the order of ranks and the other relations; sharp bounds.
+# Orders read from the rows of tapes in the chain cones, and the gap theorem
+> Embeddings of rows with a condition on the gaps. Below C such an embedding implies the order of the ranks; the gap theorem makes it a well-quasi-order.
+TreeGap|**The gap theorem for finite ordered trees**, in one file over mathlib. The theorem is known (Kříž).
+TreeGapRows|The form for maps of rows follows from that file.
+WqoGapSeq|Good sequences without transitivity.
+WqoGapCode|Shapes of nodes with holes.
+WqoGapDer|What is left of a shape if one element is avoided.
+WqoGapNest|Trees of shapes with finite labels at the holes are well-quasi-ordered.
+WqoGapTop|Finite ordered trees with edge labels in ℕ ∪ {⊤}.
+WqoGapBranch|Embeddings that keep branches apart, finite labels.
+WqoGapMap|The gap theorem for maps of rows, labels in ℕ ∪ {⊤}.
+WqoGapCone|A structural well-quasi-order on all names below C.
+WqoGordMin|A minimal bad sequence for relations with a gap condition.
+WqoGordNode|Trees with labels from a well-order at the vertices.
+WqoGordTree|The gap theorem for finite ordered trees, labels in a well-order.
+WqoGordRow|The same for maps of rows.
+OpsEdgeLaw|A law with a bound on the tapes below the seed.
+OpsEdgeStep|The steps keep this law.
+OpsEdgeCount|The law allows only exponentially many tapes.
+OpsEdgeMain|The number of names with k rows grows exponentially exactly below the seed.
+OpsNestSeq|Standard sequences of pairs (depth, number).
+OpsNestLaw|Depth and number of a row; copies keep the law.
+OpsNestStep|The steps keep the order of the subtrees.
+OpsNestMap|Maps with the gap condition do not decrease standard sequences.
+OpsNestWqo|Such maps are a well-quasi-order for bounded numbers.
+OpsNestEmb|Embeddings of the rows of tapes.
+OpsNestMain|**A structural well-quasi-order** below each bound under C, and it implies the order of the ranks.
+OpsNestAnti|Below C as a whole there is an infinite antichain for this relation.
+OpsNestCov|This relation and the covering `covP`: neither contains the other.
+OpsLiftEmb|A wider relation in which the level of a row may grow.
+OpsLiftLaw|A law for the label of a row; copies keep it.
+OpsLiftStep|The steps keep this law.
+OpsLiftUp|What stands above a row is not larger than above an earlier row of smaller number.
+OpsLiftMap|Maps of rows that may raise the number.
+OpsLiftMain|The wider relation implies the order of the ranks below C.
+OpsLiftStat|The gap statement for finite ordered trees, as a definition.
+OpsLiftGap|The wider relation is a well-quasi-order if the gap statement holds.
+OpsLiftAnti|An infinite antichain of names below C, if maps must keep kind and level.
+OpsHighLaw|A law for the rows of all tapes of the chain cones, without a bound.
+OpsHighStep|The steps keep it.
+OpsHighTree|The rows of such a tape as a tree.
+OpsHighWqo|The wider relation is a well-quasi-order on all chain cones.
+OpsHighV|The laws of tapes that end with a row V.
+OpsHighRank|The wider relation below C, rows V included, up to one exception.
+OpsHighRel|A relation for all tapes below C, and which laws stop at C.
+OpsHighOrd|The order of all tapes of the chain cones, read from the rows.
+# The wider classes `OrdW`, `OrdC`, `OrdA`
+> Trees whose letters are blocks of any rank, their terms, readers and arithmetic.
+WqoWsy|Trees with blocks as letters: syntax.
+WqoWbl|Their ranks.
+WqoWnew|Letters of any rank give new ranks.
+WqoWrd|Unique reading.
+WqoWtm|Terms for the ranks.
+WqoWix|The index of an epsilon number relative to a step.
+WqoWar|Sums and powers on these terms.
+WqoWatt|Which exponents the blocks have: a necessary test.
+WqoWwri|A block for each exponent that passes the test; so the image is known exactly.
+WqoWdec|The wider class of blocks is decidable.
+WqoWex|A new rank below the seed; checks by evaluation.
+WqoXar|These terms as terms over a family of epsilon numbers.
+WqoXcls|**`OrdW`**: the joint class over the wider blocks; decidable, with terms.
+WqoXops|Ranks and arithmetic of `OrdW`.
+WqoXlow|The ranks of `OrdW` lie below the height.
+WqoXout|`OrdW` against `OrdP`, `OrdK` and `OrdC`.
+WqoXleast|The ranks of `OrdW` are a least set.
+WqoXfast|The test for `OrdC` with fast readers.
+WqoYprog|A reader for the wide blocks that follows the rows: the program.
+WqoYwrd|Its answers on words are right.
+WqoYcmp|It loses no reading of a word.
+WqoYblk|It gives the exponent of every wide block.
+WqoYrun|Programs for `OrdW` that run.
+WqoYall|**`OrdA`**: one class that contains `OrdW` and `OrdC`.
+OpsCone|**`OrdC`**: one class for `OrdP` and `OrdK`.
+OpsMeet|Comparison in `OrdC`, by names and by terms.
+OpsNames|Names for the tapes of `OrdC`, relative to a table of epsilon numbers.
+OpsNew|A tape of `OrdC` outside `OrdK` and `OrdP`.
+# The joint class: sum, product, power, canonical tapes
+> `OrdZ` is the closure of the recursive class; `OrdP` adds products and powers of blocks.
+OpsTerm|Normal terms for the ranks of `OrdZ`.
+OpsTape|A tape for every normal term, and when it lies in `OrdZ`.
+OpsArith|Sum, product and power of two tapes of `OrdZ`.
+OpsCanon|A canonical tape for every tape of `OrdZ`.
+OpsEx|Examples: canonical tapes need not be shortest.
+OpsBlock|Blocks closed under products and powers, and their reader.
+OpsTab|This reader with a table.
+OpsClass|**`OrdP`**: the joint class over these blocks; decidable, with terms.
+OpsClosed|Comparison, canonical tapes and arithmetic on `OrdP` for all pairs.
+OpsPlace|`OrdP` against the other classes.
+OpsCountMap|**How the seven classes lie to each other**, every "no" with a tape.
+OpsCountClosed|Under which operations the classes are closed.
+OpsCountFive|The classes are closed under rule 5.
+OpsCount|The list of all valid tapes with a given number of rows.
+OpsCountOnce|Each stands once in the list; the numbers up to six rows.
+OpsCountFour|The classes on the valid tapes with at most four rows.
+OpsCountForm|Beginnings of tapes that are not stable, completed.
+OpsCountStay|Beginnings that keep a tape outside all classes.
+OpsCountLoose|Unstable beginnings, the tapes with five rows.
+OpsCountNine|Nine more unstable beginnings outside `OrdA`.
+OpsCountNf|Whether a term of the wider blocks is normal is decided.
+OpsReach|The tapes that calls reach from `OrdA`.
+OpsReachComp|They are recursively enumerable; a comparison on them.
+OpsReachEx|Tapes with a known rank outside `OrdA`, one with 7 rows.
+# Names as ordinals: arithmetic without hypotheses
+> The canonical names form a decidable linear order, isomorphic to the ordinals below the height H.
+OpsUnique|Canonical names, and canonical tapes on `OrdK`.
+OpsNam|The names as a linear order with sum, ·ω, subtraction and predecessor.
+OpsLaw|The laws of this arithmetic as equations between names.
+OpsNamTape|The arithmetic on tapes of `OrdK`.
+OpsPart|Additive parts of a name.
+OpsNsum|The natural sum on names.
+OpsQuot|Division with remainder by ω and by n.
+OpsPartTape|Parts, natural sum and division on tapes of `OrdK`.
+OpsInv|Below ε₀: from names and tapes to notations.
+BasesHsum|Laws of the natural sum on ordinals.
+# Sequences x[n], Hardy and fast-growing functions
+> The calls of a limit tape give a sequence for its rank; the names carry one system of such sequences.
+OpsFund|The sequence of a limit name; one sequence for all limit tapes in chain cones.
+OpsFundEx|The sequence at ω^ω, and two sequences outside the chain cones.
+OpsFundSum|The sequence of sums and of multiples of ω.
+OpsSys|Hardy and fast-growing functions along any system of sequences.
+OpsHardy|Hardy and fast-growing functions on names.
+OpsConeRun|Sequences, Hardy functions and runs in the cone of any root.
+OpsCall|The calls of literal blocks.
+OpsBlockCall|The calls of the blocks below ε₀.
+OpsNote|The sequences of mathlib's `ONote` as a system below ε₀.
+OpsLate|The shift between two systems of sequences.
+OpsNoteLaw|The sequences of names below ε₀ and those of `ONote`.
+OpsNoteFast|The fast-growing functions of names and mathlib's `fastGrowing`.
+OpsCoefFun|From which argument on the functions below ε₀ are ordered.
+OpsNormLt|The same at all names, by the number of rows.
+BasesNsumRun|Hardy functions at natural sums.
+OpsSlow|Slow-growing functions.
+OpsSlowName|Slow-growing functions on names.
+OpsSlowEx|The rows of calls and the slow-growing values, on examples.
+WqoEname|The sequences of the names at epsilon numbers.
+WqoEcall|The calls of a block under a layer, a letter, and the epsilon step.
+WqoEcut|The calls of the literal letters of canonical tapes.
+WqoEdesc|The calls of the canonical tapes of descriptions.
+WqoEterm|The sequence of a term, as a term.
+WqoEwide|These terms are normal, and when they are ranks of `OrdW`.
+WqoEex|Calls lead outside the classes; examples.
+WqoEgap|Between the fixed points ζ_m there are other fixed points of ε.
+WqoFseg|Letters after an absorbed epsilon step.
+WqoFwalk|The sequences at ε_x from a base up to the next fixed point of ε.
+WqoFzeta|The sequences at ε_x for x below ζ_0.
+WqoFprog|The index of ε_x[n] as a program, for x below ζ_0.
+WqoFex|Examples for these sequences.
+# How long a tape runs
+> Rules are applied with a counter until two rows are left.
+OpsRun|Every run of a ranked tape ends; the final counter is a Hardy function of the rank.
+OpsRunName|Runs of the chain tapes by names.
+OpsNoteRun|Runs of tapes of rank below ε₀ and the fast-growing functions.
+OpsUpper|An upper bound if all steps raise the counter.
+OpsCoef|The largest coefficient and the height of a rank below ε₀, and the rows of a tape.
+OpsLogRun|Bounds with the logarithm of the rank and no unknown constant.
+OpsIndex|The exact index of runs at ranks with a finite exponent.
+OpsStretch|How long the rules 2 and 5 can go on.
+OpsChainRun|An explicit bound for runs in the chain cones.
+OpsNormStep|No copying step ends with a pointer to row 3.
+OpsLongest|The longest run for a number of rows.
+BasesPlay|Finitely many tapes with one counter: the greatest final counter.
+BasesLeast|The least final counter of finitely many tapes.
+WqoPlay|Taking the greatest last part first gives this least counter, on tapes.
+BasesHydra|Many names with one counter, k+1 copies at the counter k.
+BasesCopy|Runs with k+1 copies: the greatest final counter for every name.
+BasesCopyList|The same for lists of names, in every order.
+BasesDuoRank|The rank of finitely many tapes played together is a natural sum.
+BasesCutB|The rank if at most b points are put back.
+# The least number of rows of a rank, and counting names
+> In the chain cones every rank has a shortest tape; how many names have k rows.
+OpsRows|The least number of rows at every rank below ε_(ω^ω).
+OpsNorm|The least number of rows as a function on names, with a tape that has it.
+OpsNormLaw|Its laws for sums, products and next epsilon numbers.
+OpsRowNorm|The rows of a tape bound the argument from which its rank is passed.
+OpsNormFin|Only finitely many names have a given number of rows; a bound.
+OpsGrowCone|Which rows can follow a tape of a chain cone.
+OpsGrowStep|The steps on lawful tapes with their results.
+OpsGrowSetup|Tapes with many heads to choose from.
+OpsGrowFast|The number of names with k rows grows faster than every a^k.
+OpsGrowMulti|Multisets counted by weight: a recursion.
+OpsGrowTerm|Normal terms as multisets of exponents.
+OpsGrowValue|The numbers of names with k rows below ε₀ and below ε_(ω^ω).
+OpsGrowCount|The same numbers by a recursion on the exponents.
+OpsGrowPart|The recursion at all ranks, and partition numbers.
+OpsGrowRate|How fast these numbers grow.
+# The programs are computable in the sense of mathlib
+> `Computable` and `Partrec` for the programs of the library.
+MainComp|**The known cases of the main question**: one partial recursive function names the ranks on `OrdK`; tests for `OrdK` and `OrdC`.
+MainCompWide|Tests for `OrdW` and `OrdA`, and one partial recursive comparison of ranks.
+MainCompCore|Computability relative to a function, and a recursion theorem.
+MainCompTac|A tactic that proves computability of a program from its text. It leaves no trace in the proofs.
+MainCompLib|Rules for numbers, Booleans, options and lists.
+MainCompMore|Rules for iteration and searches in lists.
+MainCompRec|Recursive data types get computable codes.
+MainCompType|Codes for the data types of the programs.
+MainCompTree|Codes for the trees of the recursive class.
+MainCompWideType|Codes for the types of the wide blocks.
+MainCompHand|Some programs in a form the tactic can follow.
+MainCompRaw|The rules and the walks are computable.
+MainCompTab|Tapes, copies, comparison of terms, and the table are computable.
+MainCompSyn|The syntax of the recursive class is computable.
+MainCompRead|The readers are computable.
+MainCompSearch|The searches are computable.
+MainCompName|The operations on names and the translator are computable.
+MainCompWidePlain|The wide reader and the comparisons in a plain form, equal to the fast ones.
+MainCompWideProg|The wide reader and the comparisons are computable.
+# One measure: names for measures, and comparison of iterates
+> Stage 3. All statements are about given normal measures; none is shown to exist.
+MainMeasNames|Every normal measure below U in Mitchell's order has a name, and names are compared.
+MainMeasRank|The Mitchell rank of a name.
+MainMeasCount|How many measures lie below a normal measure.
+MainMeasCanon|What "least" and "canonical" names of a measure can mean.
+MainMeasTwoUlt|Mitchell's order is membership in the ultrapower.
+MainMeasTwoRank|Ordinals that have one function over all normal measures.
+MainMeasTwoAbs|When one name of a measure is right over all measures above it.
+MainMeasCalcPat|Finite patterns of points in an iterate: each occurs if there are enough indices, and has a least copy along a well-order.
+MainMeasCalcName|Finite names for points of the iterates: normal form and a primitive recursive comparison.
+MainMeasCalcIter|The points of the iterates of the order structure.
+MainMeasCalcMove|Patterns with partial maps between their points: here least copies can fail to exist.
+MainCoitIterate|A small structure with one normal measure, iterated θ times.
+MainCoitCompare|Two such structures agree at a regular uncountable θ if they have fewer than θ functions; false at θ = ℵ₁ with ℵ₁ functions.
+MainCoitPartStructure|A structure with a measure on its own sets only.
+MainCoitPartFilter|The iterated quantifier of a filter.
+MainCoitPartIterate|When its iterates are well-founded.
+MainCoitPartCompare|The comparison for these structures.
+MainCoitPartClub|Structures whose sets are decided by the club filter.
+MainCoitPartGap|Ordinals that agree up to ω^k, a tool for the example.
+MainCoitPartOrder|An example whose measure is not total.
+MainCoitPartTotal|Total measures are a special case.
+MainCoitPartExamples|No total measure on ω₁; an example with iterates that are not well-founded.
+MainCoitTwoParam|Names with parameters.
+MainCoitTwoIterate|The iterate with its image measure is a structure of the same kind.
+MainCoitTwoSum|Iterating along I + J is iterating twice.
+MainCoitTwoLevel|Levels of a hierarchy of sets of ordinals over a predicate.
+MainCoitTwoLong|Structures with sets of ordinals: Łoś's theorem, and one iterate is an initial part of the other.
+MainCoitTwoAttach|Such structures above any structure with definable choice.
+MainCoitTwoExamples|Examples for the iterate as a structure.
+MainCoitSigBounded|Bounded formulas.
+MainCoitSigShort|Łoś's theorem and the initial part for bounded formulas only.
+MainCoitSigLadder|An example where only this bounded version applies.
+MainCoitSigDeriv|A hierarchy of limits over the club filter.
+MainCoitSigPair|Pairs of ordinals are enumerated by limit ordinals.
+MainCoitSigClosure|A hierarchy that is closed under definability.
+MainCoitSigNext|The definable subsets of a closed level appear before the next closed level.
+# Track A: what a common construction of the four families must keep
+MainTrack|The laws for names, arrows, supports and repeated witnesses; a family that obeys them embeds in the critical names.
+MainTrackStatement|The statement for the four families of the project.
+MainTrackFamilies|The four families, and two more, obey the laws.
+MainTrackTapes|So they realize the same tapes.
+MainTrackTests|Tests of the laws: too strong, too weak?
+MainTrackOrd|The laws over all linear orders.
+MainTrackOrdForms|Which families have a form over all orders.
+MainTrackOrdTests|Tests of the laws over all orders.
+# The command-line tool
+Tool|Questions about a tape with proved answers.
+ToolTerm|Typed terms for ranks, for reading and writing.
+ToolRun|Calls, sequence and run of a tape.
+ToolMore|All questions of the tool with their proved answers.
+ToolWide|The classes `OrdW` and `OrdA` in the tool.
+ToolMain|Reading the input and printing; no theorems.
