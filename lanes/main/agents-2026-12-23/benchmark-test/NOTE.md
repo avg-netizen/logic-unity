@@ -91,3 +91,7 @@ The last sentence of that paragraph, instead of "No moving level passes this tes
 > **No level whose patterns contain moving maps passes this test yet.** The order calculus of stage 3 passes the part that is stated in Lean; its patterns contain points only, and strength bounds from both sides are missing.
 
 Row 2b, "Lacks": "a proof that recognition is `Computable` (`MixedOcc`)". The comparison of ranks is computable (`mixed_compare`).
+
+## Build and audit
+
+Official build of `RoadCrossRootMainBench`: 6898 jobs, EXIT 0 (`scratch/build-summary.log`). `scratch/AxBench.lean`: 39 theorems, only `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no `native_decide`. No existing module was changed. The files `scratch/Bench*.lean` are the modules with short import names. The definitions were not read by anyone else, and Carlson's papers were not opened: "Carlson's reading" of names is taken from the library (`RnCarlson313`, `RnCategoricity`).

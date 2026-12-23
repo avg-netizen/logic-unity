@@ -1,0 +1,32 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchDef
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchOrder
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchZero
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchMove
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchMixed
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchGuard
+
+/-!
+# The benchmark test: table level × part
+
+`RoadCrossRootMainBenchDef` states the test. The first five columns make up `Level.Passes`; `Front` is the second score.
+Hypotheses: none, unless F is written (Laver's F total, `Leveled`).
+
+| level | Occ | Least | Compare | Agree | Recover | Front |
+|---|---|---|---|---|---|---|
+| stage 0, `zero` | `zero_occ` | `zero_uniform` | `zero_uniform` | `zero_uniform` | `zero_recover` | `Passes.front` |
+| order calculus, `order` | `order_occ` | `order_uniform` | `order_uniform` | `order_uniform` | `order_recover` | `Passes.front` |
+| one mover, `oneMover` | along ω^r and from ω^ω on: `movers_occ_pow`, `movers_occ_high`; else open | fails: `oneMover_not_least` | fails: `oneMover_not_compare` | fails: `oneMover_not_agree` | fails along ω for the increasing maps: `oneMover_not_recover`; else open | along ω: `movers_front`; else open |
+| valid tapes, `charts Valid` | F: `charts_occ` | fails under F: `valid_not_least` | fails under F: `valid_not_compare` | fails under F: `valid_not_compare` | open | F: exact finite list, `charts_front`; computability open |
+| Mixed, base ε | open as `MixedOcc`; a right program exists | open: `MixedLeast`; the stem: `stem_least_copy` | of ranks: `mixed_compare`; of least charts: open | of ranks: `mixed_agree`; of least charts: open | open | as for valid tapes |
+
+`benchmark` collects the main cells.
+-/
+
+namespace LogicUnity.CrossRepo.MainBench
+
+/-- **The state of the test**: stage 0 and the order calculus pass; patterns with one mover do not, and along ω they have
+the second score. -/
+theorem benchmark : (zero.{0}).Passes ∧ (order.{0, 0}).Passes ∧ ¬ (oneMover.{0}).Passes ∧ (oneMover.{0}).Front om :=
+  ⟨zero_passes, order_passes, oneMover_not_passes, movers_front single single_comp⟩
+
+end LogicUnity.CrossRepo.MainBench
