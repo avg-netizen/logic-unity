@@ -1,0 +1,3 @@
+RoadCrossRootWqo{Mkw,Ask,Mkt}: Build completed successfully (6334 jobs). EXIT 0, peak 393632 kB
+axiom audit: 22/22 (WqoTreeAxioms.lean), at most propext, Classical.choice, Quot.sound
+name clashes of the new modules with Main, Tool, FastUse, FastRun, WqoClassEx: none (one-import/scratch/Dups.lean)
