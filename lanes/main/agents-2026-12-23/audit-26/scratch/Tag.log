@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.MainBench.Audit26.tag_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.Audit26.of_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.Audit26.oneMover_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.Audit26.mixed_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.Audit26.not_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.Audit26.order_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
