@@ -1,0 +1,45 @@
+import GenJoint
+import GenOrd
+import GenExact
+open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen LogicUnity.CrossRepo.RoadCrossRoot.Joint
+#print axioms inner_word
+#print axioms jump_op
+#print axioms Desc.add_spec
+#print axioms headE_spec
+#print axioms Syn.reads
+#print axioms Wrd.spec
+#print axioms idxName_hits
+#print axioms nameG_total
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.cutOf_spec
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.pickQ_cut
+#print axioms writeC_hits
+#print axioms nameC_sound
+#print axioms nameC_total
+#print axioms LogicUnity.CrossRepo.DotCrossRootGapCompile.name_total
+#print axioms idxS_spec
+#print axioms head_rankS
+#print axioms smallG_sound
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc.unique
+#print axioms cmpG_spec
+#print axioms genD_sound
+#print axioms readG_iff
+#print axioms deepG_iff
+#print axioms leafG_mono
+#print axioms smallG_mono
+#print axioms GenBase.found
+#print axioms genC_sound
+#print axioms genC_settles
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.SymBase.gen
+#print axioms nameT_sound
+#print axioms nameT_total
+#print axioms wide_gen
+#print axioms translator_rest
+#print axioms general_larger
+#print axioms deep_outside
+#print axioms ordV_sound
+#print axioms OrdIn.ready
+#print axioms cmpV_sound
+#print axioms cmpV_total
+#print axioms parts_of_describable
+#print axioms small_parts_outside
+#print axioms amount_not_eps
