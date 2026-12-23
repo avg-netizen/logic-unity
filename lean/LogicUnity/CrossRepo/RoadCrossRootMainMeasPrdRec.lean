@@ -150,47 +150,63 @@ theorem get_of_mem {v : List (Tx I)} {N : Tx I} (hN : N ∈ v) : ∃ a < v.lengt
   exact ⟨a, ha, by rw [List.getElem?_eq_getElem ha, e]⟩
 
 omit [LinearOrder I] in
-/-- **Every name lies in such a list.** -/
-theorem cls_ex (N : Tx I) : ∃ v, Cls v ∧ N ∈ v := by
+/-- **Every name lies in such a list**, and the list has no other terms. -/
+theorem cls_ex (N : Tx I) : ∃ v, Cls v ∧ N ∈ v ∧ ∀ K ∈ v, K.flatten ⊆ N.flatten := by
   have nil : Cls ([] : List (Tx I)) := fun a N e => absurd e (by simp)
-  have one (L : Tm I) : ∃ v, Cls v ∧ ([L] : Tx I) ∈ v := by
+  have one (L : Tm I) : ∃ v, Cls v ∧ ([L] : Tx I) ∈ v ∧ ∀ K ∈ v, K.flatten ⊆ L := by
     induction L with
-    | nil => exact ⟨[] ++ [[[]]], nil.snoc (.inr (.inr (.inl rfl))), by simp⟩
+    | nil => exact ⟨[] ++ [[[]]], nil.snoc (.inr (.inr (.inl rfl))), by simp, by simp⟩
     | cons t L ih =>
-      obtain ⟨v, c, m⟩ := ih
+      obtain ⟨v, c, m, s⟩ := ih
       have c1 := (cls_letter t).app c
       obtain ⟨b, hb, e1⟩ := get_of_mem (v := [[[t]]] ++ v) (N := [[t]]) (by simp)
       obtain ⟨d, hd, e2⟩ := get_of_mem (v := [[[t]]] ++ v) (N := [L]) (by simp [m])
-      exact ⟨_, c1.snoc (N := [[t] ++ L]) (.inr (.inr (.inr (.inr ⟨b, hb, d, hd, _, _, e1, e2, rfl⟩)))), by simp⟩
+      refine ⟨_, c1.snoc (N := [[t] ++ L]) (.inr (.inr (.inr (.inr ⟨b, hb, d, hd, _, _, e1, e2, rfl⟩)))), by simp, fun K hK => ?_⟩
+      rcases List.mem_append.mp hK with hK | hK
+      · rcases List.mem_append.mp hK with hK | hK
+        · rw [List.mem_singleton.mp hK]; simp
+        · exact (s K hK).trans (List.subset_cons_self _ _)
+      · rw [List.mem_singleton.mp hK]; simp
   induction N with
-  | nil => exact ⟨[] ++ [[]], nil.snoc (.inr (.inl rfl)), by simp⟩
+  | nil => exact ⟨[] ++ [[]], nil.snoc (.inr (.inl rfl)), by simp, by simp⟩
   | cons L N ih =>
-    obtain ⟨v, c, m⟩ := ih
-    obtain ⟨w, c', m'⟩ := one L
+    obtain ⟨v, c, m, s⟩ := ih
+    obtain ⟨w, c', m', s'⟩ := one L
+    have s2 : ∀ K ∈ w ++ v, K.flatten ⊆ (L :: N).flatten := fun K hK => by
+      rw [List.flatten_cons]
+      rcases List.mem_append.mp hK with hK | hK
+      exacts [(s' K hK).trans (List.subset_append_left _ _), (s K hK).trans (List.subset_append_right _ _)]
     cases N with
-    | nil => exact ⟨w, c', m'⟩
+    | nil => exact ⟨w, c', m', fun K hK => s2 K (List.mem_append_left _ hK)⟩
     | cons K N =>
       obtain ⟨b, hb, e1⟩ := get_of_mem (v := w ++ v) (N := [L]) (by simp [m'])
       obtain ⟨d, hd, e2⟩ := get_of_mem (v := w ++ v) (N := K :: N) (by simp [m])
-      exact ⟨_, (c'.app c).snoc (N := [L] ++ K :: N) (.inr (.inr (.inr (.inl ⟨b, hb, d, hd, _, _, e1, e2, rfl, by simp⟩)))), by simp⟩
+      refine ⟨_, (c'.app c).snoc (N := [L] ++ K :: N) (.inr (.inr (.inr (.inl ⟨b, hb, d, hd, _, _, e1, e2, rfl, by simp⟩)))), by simp, fun M hM => ?_⟩
+      rcases List.mem_append.mp hM with hM | hM
+      · exact s2 M hM
+      · rw [List.mem_singleton.mp hM]; exact fun _ h => h
 
 /-- ω, ω^ω and ω^(ω^ω). -/
 def base : List (Tx I) := [[[fn 0]], [[mj 0 (fn 0)]], [[mj 1 (fn 0)]]]
 
 omit [LinearOrder I] in
 /-- A list that starts with these three and contains given names. -/
-theorem cls_all (l : List (Tx I)) : ∃ v, Cls (base ++ v) ∧ ∀ N ∈ l, N ∈ base ++ v := by
+theorem cls_all (l : List (Tx I)) : ∃ v, Cls (base ++ v) ∧ (∀ N ∈ l, N ∈ base ++ v) ∧ ∀ K ∈ v, ∀ t ∈ K.flatten, ∃ N ∈ l, t ∈ N.flatten := by
   induction l with
   | nil =>
-    refine ⟨[], ?_, fun N hN => absurd hN List.not_mem_nil⟩
+    refine ⟨[], ?_, fun N hN => absurd hN List.not_mem_nil, fun K hK => absurd hK List.not_mem_nil⟩
     exact ((cls_letter _).app ((cls_letter _).app (cls_letter _)))
   | cons N l ih =>
-    obtain ⟨v, c, m⟩ := ih
-    obtain ⟨w, c', m'⟩ := cls_ex N
-    refine ⟨v ++ w, by rw [← List.append_assoc]; exact c.app c', fun K hK => ?_⟩
-    rw [← List.append_assoc]
-    rcases List.mem_cons.mp hK with rfl | hK
-    exacts [List.mem_append_right _ m', List.mem_append_left _ (m K hK)]
+    obtain ⟨v, c, m, s⟩ := ih
+    obtain ⟨w, c', m', s'⟩ := cls_ex N
+    refine ⟨v ++ w, by rw [← List.append_assoc]; exact c.app c', fun K hK => ?_, fun K hK t ht => ?_⟩
+    · rw [← List.append_assoc]
+      rcases List.mem_cons.mp hK with rfl | hK
+      exacts [List.mem_append_right _ m', List.mem_append_left _ (m K hK)]
+    · rcases List.mem_append.mp hK with hK | hK
+      · obtain ⟨M, hM, h⟩ := s K hK t ht
+        exact ⟨M, List.mem_cons_of_mem _ hM, h⟩
+      · exact ⟨N, List.mem_cons_self, s' K hK ht⟩
 
 /-! ### The pattern of such a list -/
 
@@ -354,7 +370,7 @@ theorem rigid {g : (times r h).Iter I → (times r' h').Iter J} (H : ∀ D, Good
   have key (l : List (Tx I)) : ∃ v : List (Tx I), (∀ N ∈ l, ∃ a < v.length, E v a = N) ∧ ∃ t t', LT (dv r h v) t ∧ LT (dv r h v) t' ∧ Good (dv r h v) ∧
       (E v 0 = [[fn 0]] ∧ t' 0 = fn 0) ∧ ∀ a < v.length, ptx r h (E v a) = ptx r h (sub t (wo (dv r h v) a)) ∧
         g (ptx r h (E v a)) = ptx r' h' (sub t' (wo (dv r h v) a)) := by
-    obtain ⟨v, C, m⟩ := cls_all l
+    obtain ⟨v, C, m, -⟩ := cls_all l
     have G := dv_good r h C
     have K := dv_copy r h (base ++ v)
     obtain ⟨-, t, L, e⟩ := (cop_iff r h G _).mp K
