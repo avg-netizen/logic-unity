@@ -7,7 +7,7 @@ New: module `RoadCrossRootMainStageThreeIter` (`Page.increasing`, `start`, `iter
 ## Wrong or misleading
 
 1. **ROADMAP, row TRACK A: "With R₂ in place of R₁ it is impossible" says too much**, and the same row lists an action that moves an R₂-pair as open. `two_chain` excludes only that infinitely many marks are pairwise in the relation R₂. An action that moves a pair in R₂, with marks that are not related by R₂, is not excluded.
-2. **`chained` does not contain the critical names.** Its marks are the numbers 0, 1, 2, …, and a name becomes a mark only if its value is a mark already (`reached_iff`) [Lean, check]. So the critical names map into `chained H` only if each of them is a mark (`critical_in`) [Lean, check], which is not known. "Names between the marks never become marks" is therefore too weak: the names below `first`, `base`, `top` and everything above never do either. Only `chainOrd` contains all critical names, because they are put in as its index.
+2. **`chained` contains the critical names only if each of them is a mark, which is not known.** Its marks are the numbers 0, 1, 2, …, and a name becomes a mark only if its value is a mark already (`reached_iff`) [Lean, check]. So a map of the critical names into `chained H` exists only under that condition (`critical_in`) [Lean, check]. "Names between the marks never become marks" is therefore too weak: the names below `first`, `base`, `top` and everything above never do either. Only `chainOrd` contains all critical names, because they are put in as its index.
 3. **`chainOrd` is not `chained` over all orders.** Section 4 of the note says "this reading and the chain are the same object". That holds for `Named ℕ` (values are ordinals below C, `value_ord`), not for `chainOrd H` over ℕ: there the index is the set of critical names over ℕ, and its values are pairs, not ordinals. Whether they can be placed below C is not shown.
 4. **"Any two marks are related by R₁" in `chainOrd_related` means the relation `Val.one`**, which is defined by cases on pairs. It is R₁ of ordinals over ℕ, for all values with entries below `first` (`one_ord`) [Lean, check], and on finite parts over any order (`full_iso`). Over an infinite index it is a definition.
 5. **Three docstrings say more than their theorems.** The facts are proved elsewhere.
@@ -27,7 +27,7 @@ New: module `RoadCrossRootMainStageThreeIter` (`Page.increasing`, `start`, `iter
 
 ## 2. Is `two_chain` right in its words?
 
-Yes. For a linear order X in any universe: a strictly increasing map from X to the ordinals below C, with R₂ between any two values in their order, exists iff X is finite. `core_long_two` and `core_least` together say that C is the least ordinal with chains of every finite length below it. `Along.type_lt` is stated for X in `Type`, which is no loss, since X is countable or embeds in C [hand].
+Yes. For a linear order X in any universe: a strictly increasing map from X to the ordinals below C, with R₂ between any two values in their order, exists iff X is finite. `core_long_two` and `core_least` together say that C is the least ordinal with chains of every finite length below it. `Along.type_lt` is stated for X in `Type`, which is no loss, since such an X embeds in C [hand].
 
 ## 3. Is the action more than critical names with blocks attached?
 
