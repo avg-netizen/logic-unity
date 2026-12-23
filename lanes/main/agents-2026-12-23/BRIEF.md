@@ -55,3 +55,10 @@ tables, "on tapes of the class"), and say "existence" where there is no program:
 
 Do not put `rm` into any shell command, not even for a path that does not exist: auto mode refuses the whole command. Leave files where they are; use new
 file names instead of clearing old ones.
+
+## Change of 2026-12-23 04:30 CST: no time limit on computations
+
+The user has lifted the limit of about a minute. A search, a kernel check or a run may take as long as the question needs: run long ones in the
+background and go on with something else meanwhile. Do not cut a result short, weaken a statement or redesign a program because of running time. Speed is
+not a target in itself any more. What stays is care for the shared machine: one official build at a time through the tool, at most two long runs per
+agent, and stop a run that passes about 6 GB of memory.
