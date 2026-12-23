@@ -1,0 +1,19 @@
+# step 1: the short cells in place of the four long rows (texts of NOTE.md, section B)
+import re
+n=open('lanes/main/agents-2026-12-23/roadmap-audit/NOTE.md').read()
+def quote(after):
+    b=n.split(after)[1]; return re.search(r'^> (.*)$',b,re.M)[1]
+L=open('ROADMAP.md').read().split('\n')
+def put(start,f):
+    i=[k for k,l in enumerate(L) if l.startswith(start)]; assert len(i)==1
+    c=re.sub(r'^\| | \|$','',L[i[0]]).split(' | '); c=f(c); L[i[0]]='| '+' | '.join(c)+' |'
+cross=quote('**CROSS-ROOT, state cell**')
+has3=quote('**Stage 3, "Has":**'); lacks3=quote('**Stage 3, "Lacks":**')
+put('| CROSS-ROOT |',lambda c:[c[0],cross]+c[2:])
+put('| 3. One measure |',lambda c:[c[0],has3,lacks3])
+put('| 2c. Unrestricted Qi tapes |',lambda c:[c[0],
+ "Validity decidable; ranks for every valid tape from a rank map (A-R1839) or a normal measure. **Under one root:** comparison with canonical names and the order isomorphism, for a valid ranked root whose cone has finitely many unstable tapes, a condition with a primitive recursive test (stable roots: A-R2022; the rest: `tame_compare`, `tameB_spec`, `tameP_pr`, `Tried.exact`, `Tried.iso`); it is wrong for some other roots (`stable_needed`; with five rows for exactly two, if they have a rank, `five_iff`); for the exact condition (`fit_iff`) no test is known; a second comparison is never wrong at a valid ranked root, but does not always answer (`ncmp_sound`). **Names** with comparison on the class `CompositeInput` (A-R2419, 2420), at every supported base (`BasesName`). **Under total F** the finite list of all pointwise-minimal charts (`RealizeTapeFront.exact_front`) [Lean]. All names and limits: `lanes/main/cross-root/STATE.md`.",
+ "A comparison across roots for every valid tape below H, and names that run for all of them; they run on `NamedC tabS`, so on `OrdK` (`names_named`, `names_ordK`; see CROSS-ROOT). A structural WQO that is monotone for the rank beyond the classes `OrdP` and `OrdW` (`covP_wqo`, `covW_wqo`) and the names below C (`names_wqo`, by a gap theorem for finite trees, `TreeGap.gap_theorem`, a file over mathlib alone) [Lean]: on the tapes reached from the chain bases the relation is a WQO (`lift_wqo_all`); whether it is monotone up to the steps `VStep` from C on, as below C (`lift_rank_V`), is open, `LiftOrd` would give it. Canonical witnesses among all tapes (among those reached from the chain bases: a tape with the least number of rows for every rank below H, `rowsC_least` [Lean]). An upper bound for R without a measure or I3, or one with a notation (under a normal measure all valid ranks lie below the countable ordinal `posStageOneI`, `ranks_below_posStageOneI` [Lean]). **Under total Laver F (`Leveled`; it follows from I3) some valid tape has no pointwise-least unlabelled chart** [Lean, `Counter.no_least`, `rank_no_least`; A-R1806, 1837]."])
+put('| MIXED-MINIMA |',lambda c:[c[0],
+ "Under `Leveled`, does every recognized Mixed tape have a pointwise-least admitted dyadic chart? **Open. State [Lean]:** every Mixed tape is `stem ++ U` with U linked; its charts restricted to the first five addresses are admitted charts of the stem (`stem_of_chart`), and under `Leveled` all of these occur (`chart_iff`). The stem has the least chart [0,1,2,4,256], with no hypothesis (`stem_least`, `RoadStem256`), so under `Leveled` any least chart of a legal Mixed tape begins with it (`mixed_fifth`). From address 5 on: every admitted chart of the eight-row gain limit lies at or above `floorChart`, which is the least chart if it is admitted (`gain_floor`, `gain_least_of_admitted`); this waits for exact values that are open in the literature [source: Dougherty II §8]. Parked until a new method for exact critical values appears. The known counterexample for valid tapes is not a Mixed tape at any base [lane, `Parser.lean`]. All steps and names: `lanes/main/agents-2026-12-21/mixed-minima/STATE.md`."]+c[2:])
+open('ROADMAP.md','w').write('\n'.join(L))
