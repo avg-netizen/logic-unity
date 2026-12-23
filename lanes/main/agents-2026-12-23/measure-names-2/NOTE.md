@@ -2,7 +2,7 @@
 
 23 December 2026, Claude (Opus 5.6). Claim `*-claude-opus56-measure-names-2`. Continues `../measure-names/NOTE.md`. No existing module and not ROADMAP.md was changed.
 
-**Status.** For W of rank at most the successor cardinal of #Ω, W has a name for all measures above it if at most #Ω normal measures have its rank. If more than 2^#Ω have it, any two below a common one, some measure of that rank has none. By published models both cases occur at rank zero, so the rank alone does not decide the question. For a measure that is alone in its rank there is an exact condition.
+**Status.** For W of rank at most the successor cardinal of #Ω, W has a name for all measures above it if at most #Ω normal measures have its rank. If more than 2^#Ω have it, any two below a common one, some measure of that rank has none. By published models both cases occur at rank zero, so the rank alone does not decide the question. **Remark (audit 22):** these models are relative consistency results, from a strong and from a supercompact cardinal. For a measure that is alone in its rank there is an exact condition.
 
 Modules, prefix `RoadCrossRootMainMeasTwo`: `Ult`, `Rank`, `Abs`; namespace `LogicUnity.CrossRepo.MainMeas`. Official build passed, 3674 jobs (`scratch/build-summary.log`). Audit `scratch/AxTwo.lean`: 52 declarations, at most `propext`, `Classical.choice`, `Quot.sound`.
 
