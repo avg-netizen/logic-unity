@@ -1,0 +1,25 @@
+W1	seed_forced	no olean: WalkRun
+W1	seed_run	no olean: WalkRun
+W1	move_run	no olean: WalkRun
+W1	moveSeed_run	no olean: WalkRun
+W1	twin_run	no olean: WalkRun
+W1	first_translated	no olean: WalkRun
+W1	missed_translated	no olean: WalkRun
+W2	first_exec	no olean: WalkExec
+W2	letter2_exec	no olean: WalkExec
+W2	executed_order	no olean: WalkExec
+W2	navD_halts	no olean: WalkHalt
+W2	navD_decides	no olean: WalkHalt
+W2	qiNormalizeC	no olean: WalkNormal
+W2	qiNormalizeC_unique	no olean: WalkNormal
+W2	raise_not_root_zero	no olean: WalkNormalRun
+W3	missed_exec	no olean: WalkLimitRun
+W3	mixed_pair	no olean: WalkNameRun
+W4	p_cap2	no olean: WalkParseRun
+W4	p_cap3	no olean: WalkParseRun
+W4	p_sx	no olean: WalkParseRun
+W4	p_five	no olean: WalkParseRun
+W4	p_six	no olean: WalkParseRun
+W4	p_raise	no olean: WalkParseRun
+W4	across_kinds	no olean: WalkNameQRun
+W5	both_exec	NOT FOUND
