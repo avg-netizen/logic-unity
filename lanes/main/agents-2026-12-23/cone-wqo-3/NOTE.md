@@ -34,8 +34,8 @@ New modules `RoadCrossRootOpsHigh{V,Rank,Law,Step,Tree,Wqo,Rel,Ord}`; nothing el
 
 - `Dl Q P` (decidable): at the first row that differs, `Q` has ended, or its row has smaller depth, or the same depth and a smaller kind and level.
 - **`dl_iff`**: for tapes of chain cones `Dl Q P` holds exactly if `P` reaches `Q` and `P ≠ Q`. `dl_rank`: then rank `Q` ≤ rank `P`. `rank_dl`: a smaller rank gives `Dl`. **It does not tell whether two ranks are equal**, and nothing is said about that.
-- `RelA P Q`: `LiftEmb P Q` and not `Dl Q P`. `relA_iff`: the same as `LiftEmb P Q` and `Q` reaches `P`. **`relA_rank`**, **`relA_wqo`**.
-- `LiftOrd` (a definition, not a theorem): `LiftEmb P Q` and `Dl Q P` only for `VStep P Q`. `lift_rank_all`: under `LiftOrd` `LiftEmb` without `VStep` is monotone for the rank on all chain cones. `lift_ord_below`: it holds if the rank of `P` is below `C`.
+- `RelA P Q`: `LiftEmb P Q` and not `Dl Q P`. `relA_iff`: the same as `LiftEmb P Q` and `Q` reaches `P`. **`relA_rank`**, **`relA_wqo`**. **Remark (audit 18):** not `Dl Q P` alone, without any map of rows, is already decidable, monotone and a well-quasi-order on the chain cones (`order_alone`, `order_mono` in `audit-18/scratch/VacHigh.lean`). So these two properties of `RelA` do not measure what the maps contribute; `lift_wqo_all` does.
+- `LiftOrd` (a definition, not a theorem): `LiftEmb P Q` and `Dl Q P` only for `VStep P Q`. `lift_rank_all`: under `LiftOrd` `LiftEmb` without `VStep` is monotone for the rank on all chain cones. **Remark (audit 18):** `LiftOrd` is sufficient for this; that it is necessary is not shown, since it also speaks about tapes of equal rank. `lift_ord_below`: it holds if the rank of `P` is below `C`.
 
 ## Not covered
 

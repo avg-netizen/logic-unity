@@ -1,0 +1,49 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:40:31: error(lean.unknownIdentifier): Unknown identifier `xs`
+
+Note: It is not possible to treat `xs` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:69:8: warning: declaration uses `sorry`
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:162:44: error(lean.unknownIdentifier): Unknown identifier `xs`
+
+Note: It is not possible to treat `xs` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:162:69: error(lean.unknownIdentifier): Unknown identifier `ys`
+
+Note: It is not possible to treat `ys` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:162:135: error(lean.unknownIdentifier): Unknown identifier `xs`
+
+Note: It is not possible to treat `xs` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:162:138: error(lean.unknownIdentifier): Unknown identifier `ys`
+
+Note: It is not possible to treat `ys` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:163:11: error: overloaded, errors 
+  Function expected at
+    Calc.Result
+  but this term has type
+    Type
+  
+  Note: Expected a function because this term is being applied to the argument
+    S
+  
+  163:20 Unknown identifier `xs`
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:164:11: error: overloaded, errors 
+  Function expected at
+    Calc.Result
+  but this term has type
+    Type
+  
+  Note: Expected a function because this term is being applied to the argument
+    S
+  
+  164:20 Unknown identifier `ys`
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:162:158: error: unsolved goals
+P Q S : Pat
+x y : O
+r : Root S
+h : goes S sorry P = true
+k : goes S sorry Q = true
+p : HasRankRaw P x
+q : HasRankRaw Q y
+a : sorry
+b : sorry
+⊢ (scanO S sorry sorry).Compares x y
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:201:8: warning: declaration uses `sorry`
+/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/RoadCrossRootOpsReachComp.lean:239:8: warning: declaration uses `sorry`

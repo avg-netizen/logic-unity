@@ -1,0 +1,23 @@
+PlainMain EXIT 0, errors 0, 2 s
+PlainMainTrees EXIT 0, errors 0, 3 s
+MainCompWide EXIT 0, errors 0, 4 s
+./auto.sh: line 7: 3193454 Aborted                    timeout 3000 /home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lean -j2 -DautoImplicit=false $L/LogicUnity/CrossRepo/RoadCrossRoot$m.lean > $S/auto/$m.log 2>&1
+MainCompWideType EXIT 134, errors 0, 27 s
+MainCompWidePlain EXIT 0, errors 0, 4 s
+MainCompWideProg EXIT 0, errors 0, 10 s
+OpsReach EXIT 0, errors 0, 2 s
+./auto.sh: line 7: 3193891 Aborted                    timeout 3000 /home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lean -j2 -DautoImplicit=false $L/LogicUnity/CrossRepo/RoadCrossRoot$m.lean > $S/auto/$m.log 2>&1
+OpsReachEx EXIT 134, errors 0, 27 s
+OpsReachComp EXIT 1, errors 8, 4 s
+RoadCrossRootOpsReachComp.lean:40:31: error(lean.unknownIdentifier): Unknown identifier `xs`
+RoadCrossRootOpsReachComp.lean:162:44: error(lean.unknownIdentifier): Unknown identifier `xs`
+RoadCrossRootOpsReachComp.lean:162:69: error(lean.unknownIdentifier): Unknown identifier `ys`
+RoadCrossRootOpsReachComp.lean:162:135: error(lean.unknownIdentifier): Unknown identifier `xs`
+OpsHighV EXIT 0, errors 0, 3 s
+OpsHighRank EXIT 0, errors 0, 3 s
+OpsHighLaw EXIT 0, errors 0, 4 s
+OpsHighStep EXIT 0, errors 0, 4 s
+OpsHighTree EXIT 0, errors 0, 3 s
+OpsHighWqo EXIT 0, errors 0, 3 s
+OpsHighRel EXIT 0, errors 0, 3 s
+OpsHighOrd EXIT 0, errors 0, 3 s
