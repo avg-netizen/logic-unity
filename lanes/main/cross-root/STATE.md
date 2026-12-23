@@ -1,6 +1,6 @@
 # CROSS-ROOT and unrestricted tapes: the full state
 
-This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it was one row of a table; it was moved here on the same day and cut into items at its full stops and semicolons. ROADMAP.md keeps a short form. Paths start at the root of the repository. Bold that opens in one item may close in a later one.
+This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it was one row of a table; it was moved here on the same day and cut into items at its full stops and semicolons. ROADMAP.md keeps a short form. Paths start at the root of the repository. Bold that opens in one item may close in a later one. Corrected after the move: the date of the state and the list of audits; the notes on "uninscribed steps" and "two cuts"; the bases of `CompositeInput`; the condition for an upper bound for R.
 
 ## CROSS-ROOT: target and state
 
@@ -12,8 +12,8 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - that it halts on all pairs of `OrdC` or `OrdA` is open;
 - there are valid tapes with a known rank outside `OrdA`, one with 7 rows and the rank ω^(ω³) (`sevenT_spec`), and calls lead out of `OrdA` (`call_out`, `farQ_spec`) [Lean].
 - Paragraph by paragraph, with limits: `lanes/main/cross-root/LOG.md`.
-- State 23 December 01:40 CST, all [Lean], modules `RoadCrossRoot…`;
-- hypotheses and limits in the notes `lanes/main/agents-2026-12-2{2,3}/…/NOTE.md` and in the two audits `claims-audit/`, `claims-audit-2/REPORT.md`.**
+- State 23 December 14:00 CST (parts 1 to 4 were written at 01:40, part 5 at 06:15, with additions until 14:00), all [Lean], modules `RoadCrossRoot…`;
+- hypotheses and limits in the notes `lanes/main/agents-2026-12-2{2,3}/…/NOTE.md` and in the audits (`claims-audit` to `claims-audit-4`, `audit-5` to `audit-18` except `audit-10`, in `lanes/main/agents-2026-12-23/`).**
 - **(1) Names that run, by class.** Mixed tapes (Codex, A-R2404–A-R2422): least-root names (`transMixed`).
 - `CompositeInput` (sums, ω-pointers, unary calls, blocks below ε_(ω^ω)): `nameC` halts and is sound (`Compose*`);
 - the same at every supported base (`BasesName`), with block steps for x < F 0 (from a name of F 0) and in bands from C on (`BasesExt`), and ω^x, products and powers exactly on the closure of a table of epsilon numbers (`BasesPower`, `BasesTimes`).
@@ -56,8 +56,8 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - Not reached: a program from every tape of `OrdC` or `OrdA` to a name;
 - it would need blocks for all epsilon numbers below H.
 - **Open:** prime tapes that reach a transient call and are not described;
-- ω-pointers over unstable or non-isolated bodies, uninscribed steps of stage ≥ 1, parts of rank below C (partial results of Dot and Gemini in the inbox, not filed here);
-- constructors for rows to intermediate starts and for rows alternating between two cuts;
+- ω-pointers over unstable or non-isolated bodies, uninscribed steps of stage ≥ 1, parts of rank below C (partial results of Dot and Gemini in the inbox, not filed here; for the uninscribed steps Gemini reports a complete one, not filed and not checked: `lanes/main/BLOCKED-OPUS56.md`, entry 9);
+- constructors for rows to intermediate starts and for rows alternating between two cuts (Gemini reports a result on two different cuts in one word, not filed and not checked: entry 10 there);
 - epsilon numbers from ε_(ε₀) to C in the table, so ω^x on all names;
 - names over unrelated bases;
 - `RestK`;
@@ -73,7 +73,7 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - same-root comparison for a valid ranked root whose cone has finitely many unstable tapes (stable roots: A-R2022; the rest: `tame_compare`; the condition has a primitive recursive test, `tameB_spec`, `tameP_pr`; it is sufficient, not necessary; `fit_iff` reduces the exact condition to the scan between any two calls of each unstable limit tape that is reached, and no test for it is known; a second comparison `ncmp` is never wrong at a valid ranked root, but does not always answer, `ncmp_sound`, `four_no_answer` if `rootF 4` has a rank, as under a normal measure), with the canonical names and the order isomorphism (`Tried.exact`, `Tried.iso`);
 - wrong as it stands for some other roots [Lean, `stable_needed`: six rows; with five rows exactly two roots, if they have a rank, `five_iff`, and they have one under a normal measure or a nontrivial rank embedding, `least_five_measure`, `least_five_rank`];
 - under total F, the finite list of all pointwise-minimal charts [Lean, `RealizeTapeFront.exact_front`];
-- names with comparison on the class `CompositeInput` at the epsilon base (A-R2419, 2420).
+- names with comparison on the class `CompositeInput`, at the epsilon base (A-R2419, 2420) and at every supported base (`BasesName`).
 
 ## Stage 2c, unrestricted tapes: lacks
 
@@ -81,5 +81,5 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - names that run for all of them (walks with cuts run for the recognized Mixed language, `transMixedR`; sums and ×ω of names run, `addR`, `timesOmegaR`; on `CompositeInput` and `AllW` they run, `nameR`; on `NamedC tabS`, so on `OrdK`, as one partial recursive function, `names_named`, `names_ordK`);
 - a structural WQO beyond the classes `OrdP` and `OrdW` (there: `covP_wqo`, `covW_wqo`; on `OrdP` one relation contains both, `covL_joins` [Lean]) and beyond C for tapes reached from the chain bases (below each θ < C a decided relation on the rows, monotone for the rank: `nest_rank`, `nest_wqo` [Lean]; for all ranks below C together it has an infinite antichain, `nest_antichain`, `names_antichain`; a wider relation is monotone there, for tapes if the second one has no row `V`, `lift_rank`, for names without a condition, `liftC_ord`, and is a WQO on all names below C, `names_wqo`, by a gap theorem for finite trees with edge labels in ℕ ∪ {⊤}, `gap_thm` [Lean], a case of Kříž's theorem of 1989 as later texts report it (the paper itself was not compared); the general form, labels in any well-order and branches kept apart, is `gap_rows`, as a file over mathlib alone `TreeGap.gap_theorem` (`RoadCrossRootTreeGap`) [Lean]; without a bound for the rank and with rows `V` the relation is still a WQO, `lift_wqo_all`, and below C its only pairs against the rank are the steps `VStep`, `lift_rank_V` [Lean]; whether that holds from C on is open, `LiftOrd` would give it; a relation that is monotone there by construction is `RelA`);
 - canonical witnesses among all tapes (among those reached from the chain bases every rank below H has a computed tape with the least number of rows, `rowsC_least` [Lean]);
-- an upper bound for R without a measure, or one with a notation (under a normal measure all valid ranks lie below the countable ordinal `posStageOneI`, `ranks_below_posStageOneI` [Lean]).
+- an upper bound for R without a measure or I3, or one with a notation (under a normal measure all valid ranks lie below the countable ordinal `posStageOneI`, `ranks_below_posStageOneI` [Lean]).
 - **Under total Laver F (`Leveled`; it follows from I3) some valid tape has no pointwise-least unlabelled chart** [Lean, `Counter.no_least`, `rank_no_least`; A-R1806, 1837].

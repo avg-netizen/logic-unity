@@ -1,20 +1,24 @@
-5 PATH REPLY.md
+== ROADMAP.md
+4 PATH REPLY.md
+10 PATH lanes/main/agents-2026-12-23/audit-*
 39 ONLY WORD Exchange.lean
 39 ONLY WORD Boundary.lean
 44 PATH audit-19/scratch
-55 ONLY WORD S_E
-86 PATH ACTIVE-LANES.md
-86 NAME? DotWitnessReverseBoundedCertificate
-92 ONLY WORD Partrec
-92 PATH claims-audit/
-92 PATH claims-audit-2/REPORT.md
-92 ONLY WORD Class
-92 NAME? Nsum
-93 ONLY WORD Parser.lean
-93 PATH -b/
-94 LINK ξ
-94 LINK 0
-94 PATH NOTE.md
-94 PATH UPPER.md
-94 PATH CLOSE.md
-94 PATH CLOSE.md
+82 PATH EXPOSITION.md
+82 PATH STATE.md
+82 PATH LOG.md
+91 ONLY WORD S_E
+95 PATH E-RESIDUAL.md
+95 PATH I-SIGNED-RESIDUAL.md
+102 ONLY WORD Parser.lean
+103 PATH NOTE.md
+103 PATH UPPER.md
+103 PATH CLOSE.md
+== lanes/main/cross-root/STATE.md
+9 ONLY WORD Partrec
+47 ONLY WORD Class
+50 NAME? Nsum
+== lanes/main/stage-3/STATE.md
+== lanes/main/agents-2026-12-21/mixed-minima/STATE.md
+7 ONLY WORD Parser.lean
+17 PATH -b/

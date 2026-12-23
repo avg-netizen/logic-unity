@@ -1,6 +1,6 @@
 # every path, A-R number and `name` of ROADMAP.md: does it exist? run from the repo root
-import re,os,subprocess
-t=open('ROADMAP.md').read().split('\n')
+import re,os,sys
+t=open(sys.argv[1] if len(sys.argv)>1 else 'ROADMAP.md').read().split('\n')
 src={}
 for d,_,fs in os.walk('lean/LogicUnity'):
     for f in fs:
