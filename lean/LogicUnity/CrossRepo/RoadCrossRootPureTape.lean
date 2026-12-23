@@ -54,14 +54,14 @@ theorem Stand.mem (h : Stand T m S) (l : m ≤ i) (l' : i < m+S.length) : rowAt 
 theorem Stand.node {r : Row × ℕ} (h : Stand T m [r]) : rowAt T m = r := (h.get (i:=0) Nat.one_pos).symm
 theorem Stand.all (h : S = T.drop m) : Stand T m S := ⟨[],by rw [h,List.append_nil]⟩
 
-theorem word_st (h : e.inc D k = some c) (g : 0 < m) (a : Stand T m (e.den (m+4))) : St (rowAt T m) := by
+theorem word_st (h : e.inc D k = some c) (g : 0 < m) (a : Stand T m (e.den (m+4))) : OpenRow (rowAt T m) := by
   obtain ⟨R,q⟩ := (word_seg h).head (m+4) (by omega)
   have t := a.get (e.pos (m+4))
   simp only [q,List.getElem_cons_zero,Nat.add_zero] at t
   rw [← t]; exact ⟨by simp [stub],rfl⟩
 
-theorem single_st {F : ℕ → Pat} (h : Single F) (g : 0 < m) (a : Stand T m (F (m+4))) (l : m < i)
-    (l' : i < m+(F (m+4)).length) : ¬ St (rowAt T i) := by
+theorem single_st {F : ℕ → Pat} (h : OneOpen F) (g : 0 < m) (a : Stand T m (F (m+4))) (l : m < i)
+    (l' : i < m+(F (m+4)).length) : ¬ OpenRow (rowAt T i) := by
   obtain ⟨R,e,q⟩ := h (m+4) (by omega)
   have t := a.get (i:=i-m) (by omega)
   rw [show m+(i-m) = i by omega] at t
@@ -73,7 +73,7 @@ theorem single_st {F : ℕ → Pat} (h : Single F) (g : 0 < m) (a : Stand T m (F
 /-- The rows of a letter over a word. -/
 theorem letter_ref {X : Pat} (g : 0 < m) (hS : 0 < S.length)
     (a : Stand T (m+S.length) (relabel (m+4-3) (m+4-4+S.length) X)) (l : m+S.length ≤ i)
-    (l' : i < m+S.length+X.length) : ¬ St (rowAt T i) ∧ ∀ y ∈ (rowAt T i).1, y < 3 ∨ y = m+4 ∨ m+S.length+4 ≤ y := by
+    (l' : i < m+S.length+X.length) : ¬ OpenRow (rowAt T i) ∧ ∀ y ∈ (rowAt T i).1, y < 3 ∨ y = m+4 ∨ m+S.length+4 ≤ y := by
   have t := a.mem (i:=i) l (by rw [relabel_len]; exact l')
   exact ⟨relabel_st (by omega) hS t,fun y hy => by
     have := relabel_ref (by omega) hS t hy
@@ -103,8 +103,8 @@ structure Tape (T : Pat) (n p : ℕ) : Prop where
   five : T.take 5 = factorRows
   seven : T.take 7 = factorRows ++ epsStep 9
   back : rowAt T 7 ≠ back 9 11
-  st : ∀ m < n+1, St (rowAt T m) → (m = 1 ∨ m = 5 ∨ m = 7) ∨ Bad T n m
-  low : ¬ St (rowAt T (p-4)) ∨ Bad T n (p-4)
+  st : ∀ m < n+1, OpenRow (rowAt T m) → (m = 1 ∨ m = 5 ∨ m = 7) ∨ Bad T n m
+  low : ¬ OpenRow (rowAt T (p-4)) ∨ Bad T n (p-4)
 
 theorem bad_no (h : e.inc D k = some c) (g : 0 < m) (a : Stand T m (e.den (m+4))) (l : n ≤ m+(e.den (m+4)).length) :
     ¬ Bad T n m := by
@@ -350,9 +350,9 @@ theorem dS_uses {S : Con → Prop} : ∀ (e : Wd) (q : List Dir) {t : ℕ × ℕ
   | .hi _ _ _, _, _, h, _ => by simp [Wd.dS] at h
 
 /-- The last two rows refer to starts after 11, and there is an opening row after 7 and before them. -/
-structure Ends (T : Pat) (n p : ℕ) : Prop extends Tape T n p where
+structure EndTape (T : Pat) (n p : ℕ) : Prop extends Tape T n p where
   prev : ∃ p', 11 < p' ∧ rowAt T (n-1) = nodeRow p' (n+3)
-  third : ∃ m3, 7 < m3 ∧ m3 < n-1 ∧ St (rowAt T m3)
+  third : ∃ m3, 7 < m3 ∧ m3 < n-1 ∧ OpenRow (rowAt T m3)
 
 theorem Stand.end_of (τ : Tape T n p) {A : Pat} {r : Row × ℕ} (h : A ++ [r] = T.drop m) (l : m ≤ n) :
     m+A.length = n ∧ r = nodeRow p (n+4) := by
@@ -361,7 +361,7 @@ theorem Stand.end_of (τ : Tape T n p) {A : Pat} {r : Row × ℕ} (h : A ++ [r] 
   rw [List.length_append,List.length_take,τ.len] at a
   exact ⟨by omega,b⟩
 
-theorem Ends.prev_no (τ : Ends T n p) (l : m = 5 ∨ m = 7) {A : Pat} {x y : ℕ} {r : Row × ℕ}
+theorem EndTape.prev_no (τ : EndTape T n p) (l : m = 5 ∨ m = 7) {A : Pat} {x y : ℕ} {r : Row × ℕ}
     (h : A ++ [nodeRow x y] ++ [r] = T.drop m) (hx : x = m+4) : False := by
   obtain ⟨m3,a3,b3,_⟩ := τ.third
   obtain ⟨p',l',e⟩ := τ.prev
@@ -373,9 +373,9 @@ theorem Ends.prev_no (τ : Ends T n p) (l : m = 5 ∨ m = 7) {A : Pat} {x y : �
   omega
 
 /-- What stands at the end: a letter over a word, or rows to a cut. -/
-theorem Ends.core (τ : Ends T n p) {S : Con → Prop} : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf} {m : ℕ}, m = 5 ∨ m = 7 →
+theorem EndTape.core (τ : EndTape T n p) {S : Con → Prop} : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf} {m : ℕ}, m = 5 ∨ m = 7 →
     e.inc D k = some c → e.den (m+4) = T.drop m → e.Uses S →
-    (S .ovr ∧ ∃ i ≤ n, m < i ∧ ∀ x, i ≤ x → x ≤ n → ¬ St (rowAt T x) ∧
+    (S .ovr ∧ ∃ i ≤ n, m < i ∧ ∀ x, i ≤ x → x ≤ n → ¬ OpenRow (rowAt T x) ∧
       ∀ y ∈ (rowAt T x).1, y < 3 ∨ y ≤ 11 ∨ i+4 ≤ y) ∨
     (S .mk ∧ S .cap ∧ S .cat ∧ ∃ i ≤ n, p-4 < i ∧ ∃ y ∈ (rowAt T i).1, 5 ≤ y ∧ y < p)
   | .cat x y, D, k, c, m, hm, h, q, u => by
@@ -398,7 +398,7 @@ theorem Ends.core (τ : Ends T n p) {S : Con → Prop} : ∀ (e : Wd) {D : Desc}
     have q' : y.den (m+(x.den (m+4)).length+4) = T.drop (m+(x.den (m+4)).length) := by
       rw [← List.drop_drop,← q,List.drop_left]
     rw [z] at q'
-    rcases Ends.core τ y (.inr rfl) hy q' u.2.2 with ⟨a,i,l1,l2,l3⟩|a
+    rcases EndTape.core τ y (.inr rfl) hy q' u.2.2 with ⟨a,i,l1,l2,l3⟩|a
     · exact .inl ⟨a,i,l1,by omega,l3⟩
     · exact .inr a
   | .cap s x, D, k, c, m, hm, h, q, u => by
@@ -424,7 +424,7 @@ theorem Ends.core (τ : Ends T n p) {S : Con → Prop} : ∀ (e : Wd) {D : Desc}
     simp only [← List.append_assoc] at q
     exact (τ.prev_no hm q rfl).elim
   | .hi s w N, D, k, c, m, hm, h, q, u => by
-    have sm := inc_san _ h
+    have sm := inc_san_all _ h
     rw [Wd.San] at sm
     have f : ∃ B, (flA w.parts (N+1) (m+4)).reverse = B ++ [m+4] := ⟨_,by rw [flA,List.reverse_cons]⟩
     obtain ⟨B,f⟩ := f
@@ -494,7 +494,7 @@ theorem step_two (s : Sp) (hs : s.key = some k) (j : ℕ) : 2 ≤ (s.step j).len
 
 /-- Without `one` and `sm` a word begins with a step and at least one more row. -/
 theorem first_put {S : Con → Prop} (h1 : ¬ S .one) (h2 : ¬ S .sm) (j : ℕ) : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf},
-    e.inc D k = some c → e.Uses S → ∃ (F : ℕ → Pat) (R : Pat), Single F ∧ 3 ≤ (F j).length ∧ e.den j = F j ++ R
+    e.inc D k = some c → e.Uses S → ∃ (F : ℕ → Pat) (R : Pat), OneOpen F ∧ 3 ≤ (F j).length ∧ e.den j = F j ++ R
   | .one _, _, _, _, _, u => absurd u h1
   | .sm _ _ _, _, _, _, _, u => absurd u h2
   | .put s X, D, k, c, h, _ => by

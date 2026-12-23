@@ -32,34 +32,34 @@ variable {U V P Q D : Pat} {x y : O} {n k : ℕ} {lf : Pat → Bool}
 /-! ## Three answers -/
 
 /-- `none`: the search did not finish. -/
-abbrev Tri := Option Bool
+abbrev Ans3 := Option Bool
 
-def Tri.or (r : Tri) (s : Unit → Tri) : Tri := r.bind fun b => if b = true then some true else s ()
+def Ans3.or (r : Ans3) (s : Unit → Ans3) : Ans3 := r.bind fun b => if b = true then some true else s ()
 
-theorem Tri.or_yes {r : Tri} {s : Unit → Tri} (h : r.or s = some true) :
+theorem Ans3.or_yes {r : Ans3} {s : Unit → Ans3} (h : r.or s = some true) :
     r = some true ∨ s () = some true := by
   rcases r with _|_|_
   · cases h
   · exact .inr h
   · exact .inl rfl
 
-theorem Tri.or_no {r : Tri} {s : Unit → Tri} (h : r.or s = some false) :
+theorem Ans3.or_no {r : Ans3} {s : Unit → Ans3} (h : r.or s = some false) :
     r = some false ∧ s () = some false := by
   rcases r with _|_|_
   · cases h
   · exact ⟨rfl,h⟩
   · cases h
 
-theorem Tri.or_done {r : Tri} {s : Unit → Tri} (h : r.isSome = true) (k : (s ()).isSome = true) :
+theorem Ans3.or_done {r : Ans3} {s : Unit → Ans3} (h : r.isSome = true) (k : (s ()).isSome = true) :
     (r.or s).isSome = true := by
   rcases r with _|_|_
   · cases h
   · exact k
   · rfl
 
-def Grow (r r' : Tri) : Prop := ∀ q, r = some q → r' = some q
+def Grow (r r' : Ans3) : Prop := ∀ q, r = some q → r' = some q
 
-theorem Grow.or {r r' : Tri} {s s' : Unit → Tri} (h : Grow r r') (k : Grow (s ()) (s' ())) :
+theorem Grow.or {r r' : Ans3} {s s' : Unit → Ans3} (h : Grow r r') (k : Grow (s ()) (s' ())) :
     Grow (r.or s) (r'.or s') := by
   intro q e
   rcases r with _|_|_
@@ -67,54 +67,54 @@ theorem Grow.or {r r' : Tri} {s s' : Unit → Tri} (h : Grow r r') (k : Grow (s 
   · rw [h _ rfl]; exact k _ e
   · rw [h _ rfl]; exact e
 
-def anyT (f : ℕ → Tri) : ℕ → Tri
+def anyT (f : ℕ → Ans3) : ℕ → Ans3
   | 0 => some false
   | k+1 => (anyT f k).or fun _ => f k
 
-theorem anyT_yes {f : ℕ → Tri} : ∀ {n : ℕ}, anyT f n = some true → ∃ c, f c = some true
+theorem anyT_yes {f : ℕ → Ans3} : ∀ {n : ℕ}, anyT f n = some true → ∃ c, f c = some true
   | 0, h => by cases h
   | n+1, h => by
-    rcases Tri.or_yes h with h|h
+    rcases Ans3.or_yes h with h|h
     · exact anyT_yes h
     · exact ⟨n,h⟩
 
-theorem anyT_no {f : ℕ → Tri} : ∀ {n : ℕ}, anyT f n = some false → ∀ c < n, f c = some false
+theorem anyT_no {f : ℕ → Ans3} : ∀ {n : ℕ}, anyT f n = some false → ∀ c < n, f c = some false
   | 0, _, _, l => absurd l (Nat.not_lt_zero _)
   | n+1, h, c, l => by
-    obtain ⟨h,k⟩ := Tri.or_no h
+    obtain ⟨h,k⟩ := Ans3.or_no h
     rcases Nat.lt_succ_iff_lt_or_eq.mp l with l|rfl
     · exact anyT_no h c l
     · exact k
 
-theorem anyT_done {f : ℕ → Tri} : ∀ {n : ℕ}, (∀ c < n, (f c).isSome = true) → (anyT f n).isSome = true
+theorem anyT_done {f : ℕ → Ans3} : ∀ {n : ℕ}, (∀ c < n, (f c).isSome = true) → (anyT f n).isSome = true
   | 0, _ => rfl
-  | n+1, h => Tri.or_done (anyT_done fun c l => h c (by omega)) (h n (Nat.lt_succ_self n))
+  | n+1, h => Ans3.or_done (anyT_done fun c l => h c (by omega)) (h n (Nat.lt_succ_self n))
 
-theorem anyT_grow {f g : ℕ → Tri} (h : ∀ c, Grow (f c) (g c)) : ∀ n, Grow (anyT f n) (anyT g n)
+theorem anyT_grow {f g : ℕ → Ans3} (h : ∀ c, Grow (f c) (g c)) : ∀ n, Grow (anyT f n) (anyT g n)
   | 0 => fun _ e => e
   | n+1 => (anyT_grow h n).or (h n)
 
 /-! ## The search -/
 
-def omegaB (rec : Pat → Tri) (P : Pat) : Tri :=
+def omegaB (rec : Pat → Ans3) (P : Pat) : Ans3 :=
   let D := P.dropLast.drop 2
   if P = omegaPointer D ∧ stableOK (base++D) = true ∧ isolatedOK D = true ∧ 0 < D.length then
     rec (base++D) else some false
 
-def sumB (rec : Pat → Tri) (P : Pat) (c : ℕ) : Tri :=
+def sumB (rec : Pat → Ans3) (P : Pat) (c : ℕ) : Ans3 :=
   let U := P.take c
   let D := unLift (c-2) (P.drop c)
   if (2 < c ∧ c < P.length) ∧ P = inflate U D ∧ stableOK U = true ∧ isolatedOK D = true then
     (rec U).bind fun b => if b = true then rec (base++D) else some false
   else some false
 
-def backB (rec : Pat → Tri) (P : Pat) : Tri :=
+def backB (rec : Pat → Ans3) (P : Pat) : Ans3 :=
   match childOf P with
   | none => some false
   | some Q => rec Q
 
 /-- Search for `P` in the closure of the leaves `lf`, to a given depth. -/
-def askB (lf : Pat → Bool) : ℕ → Pat → Tri
+def askB (lf : Pat → Bool) : ℕ → Pat → Ans3
   | 0, _ => none
   | k+1, P => if OmegaLinedSeeds.patternSyntax P = true then
       if lf P = true then some true else
@@ -187,8 +187,8 @@ theorem askB_no (v : Valid P) (h : askB lf (k+1) P = some false) :
   split at h
   · cases h
   next e =>
-  obtain ⟨a,h⟩ := Tri.or_no h
-  obtain ⟨b,h⟩ := Tri.or_no h
+  obtain ⟨a,h⟩ := Ans3.or_no h
+  obtain ⟨b,h⟩ := Ans3.or_no h
   exact ⟨Bool.eq_false_iff.mpr e,a,fun c l => anyT_no b c l,h⟩
 
 theorem askB_cls (h : Cls lf P) : ∀ k, askB lf k P ≠ some false := by
@@ -265,7 +265,7 @@ theorem askB_in : ∀ (k : ℕ) {P : Pat}, askB lf k P = some true → Cls lf P
     have V := valid_iff_syntax.mpr V
     split at h
     next e => exact .leaf V e
-    rcases Tri.or_yes h with h|h
+    rcases Ans3.or_yes h with h|h
     · unfold omegaB at h
       dsimp only at h
       split at h
@@ -275,7 +275,7 @@ theorem askB_in : ∀ (k : ℕ) {P : Pat}, askB lf k P = some true → Cls lf P
         rw [e]
         exact .times i ((stableOK_iff i.valid).mp s) (isolatedOK_iff.mp d) l
       next => cases h
-    rcases Tri.or_yes h with h|h
+    rcases Ans3.or_yes h with h|h
     · obtain ⟨c,h⟩ := anyT_yes h
       unfold sumB at h
       dsimp only at h
@@ -366,7 +366,7 @@ theorem askB_halts (v : Valid P) (r : Ranked P) : EndsB lf P := by
   rw [askB,if_pos (valid_iff_syntax.mp v)]
   split
   · rfl
-  · exact Tri.or_done (a _ (by omega)) (Tri.or_done (anyT_done (b _ (by omega))) (c _ (by omega)))
+  · exact Ans3.or_done (a _ (by omega)) (Ans3.or_done (anyT_done (b _ (by omega))) (c _ (by omega)))
 
 /-- **The closure of a decidable leaf clause is decidable on every valid ranked tape.** -/
 def decCls (lf : Pat → Bool) (v : Valid P) (r : Ranked P) : Decidable (Cls lf P) :=

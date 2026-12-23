@@ -1,0 +1,29 @@
+import LogicUnity.CrossRepo.RoadCrossRootMain
+import LogicUnity.CrossRepo.RoadCrossRootTool
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.class_decided
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.class_rank
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.class_compared
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.canonical_total
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.canonical_sound
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.canonical_unique
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.class_wqo
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.cover_rank
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.words_unique
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.trees_unique
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.normal_form_rows
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.constructors_needed
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.ordZ_decided
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.ordZ_compared
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.ordZ_in_ordK
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.ordK_decided
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.ordK_named
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.ordK_compared
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.nameB_right
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.nameB_answers
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.nameN_right
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.nameN_answers
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.nameP_right
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.nameP_answers
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.nameP_compared
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.omega_power_named
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Main.composite_has_name

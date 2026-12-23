@@ -135,18 +135,18 @@ theorem Ans.or_done {r : Ans} {s : Unit → Ans} (h : r.isSome = true) (k : (s (
   · rfl
 
 /-- `r'` agrees with `r` wherever `r` is finished. -/
-def Ext (r r' : Ans) : Prop := ∀ q, r = some q → r' = some q
+def AnsExt (r r' : Ans) : Prop := ∀ q, r = some q → r' = some q
 
-theorem Ext.or {r r' : Ans} {s s' : Unit → Ans} (h : Ext r r') (k : Ext (s ()) (s' ())) :
-    Ext (r.or s) (r'.or s') := by
+theorem AnsExt.or {r r' : Ans} {s s' : Unit → Ans} (h : AnsExt r r') (k : AnsExt (s ()) (s' ())) :
+    AnsExt (r.or s) (r'.or s') := by
   intro q e
   rcases r with _|_|r
   · cases e
   · rw [h _ rfl]; exact k _ e
   · rw [h _ rfl]; exact e
 
-theorem Ext.map {r r' : Ans} (f : Option Ot → Option Ot) (h : Ext r r') :
-    Ext (r.map f) (r'.map f) := by
+theorem AnsExt.map {r r' : Ans} (f : Option Ot → Option Ot) (h : AnsExt r r') :
+    AnsExt (r.map f) (r'.map f) := by
   intro q e
   obtain ⟨p,e',rfl⟩ := Option.map_eq_some_iff.mp e
   rw [h _ e']; rfl
@@ -176,7 +176,7 @@ theorem firstA_done {f : ℕ → Ans} : ∀ {n : ℕ}, (∀ c < n, (f c).isSome 
   | 0, _ => rfl
   | n+1, h => Ans.or_done (firstA_done fun c l => h c (by omega)) (h n (Nat.lt_succ_self n))
 
-theorem firstA_ext {f g : ℕ → Ans} (h : ∀ c, Ext (f c) (g c)) : ∀ n, Ext (firstA f n) (firstA g n)
+theorem firstA_ext {f g : ℕ → Ans} (h : ∀ c, AnsExt (f c) (g c)) : ∀ n, AnsExt (firstA f n) (firstA g n)
   | 0 => fun _ e => e
   | n+1 => (firstA_ext h n).or (h n)
 
@@ -279,7 +279,7 @@ theorem askF_sound : ∀ (k : ℕ) {P : Pat} {t : Ot}, askF k P = some (some t) 
     next => cases h
 
 /-- **A finished answer stays the same at greater depth.** -/
-theorem askF_succ : ∀ (k : ℕ) (P : Pat), Ext (askF k P) (askF (k+1) P)
+theorem askF_succ : ∀ (k : ℕ) (P : Pat), AnsExt (askF k P) (askF (k+1) P)
   | 0, _ => fun _ h => by cases h
   | k+1, P => by
     have ih := askF_succ k
@@ -309,7 +309,7 @@ theorem askF_succ : ∀ (k : ℕ) (P : Pat), Ext (askF k P) (askF (k+1) P)
           · exact (ih _).map _
     · exact fun _ h => h
 
-theorem askF_mono {j k : ℕ} (l : j ≤ k) (P : Pat) : Ext (askF j P) (askF k P) := by
+theorem askF_mono {j k : ℕ} (l : j ≤ k) (P : Pat) : AnsExt (askF j P) (askF k P) := by
   induction l with
   | refl => exact fun _ h => h
   | step _ ih => exact fun _ h => askF_succ _ _ _ (ih _ h)

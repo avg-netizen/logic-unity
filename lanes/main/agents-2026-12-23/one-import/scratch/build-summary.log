@@ -1,0 +1,41 @@
+ℹ [6323/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafAsk (4.5s)
+✔ [6324/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureWord (5.2s)
+ℹ [6325/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafHalt (3.8s)
+✔ [6326/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureTree (8.1s)
+ℹ [6327/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafChain (5.0s)
+✔ [6328/6346] Built LogicUnity.CrossRepo.RoadCrossRootTool (6.1s)
+✔ [6329/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureRows (4.2s)
+ℹ [6330/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafLong (10s)
+✔ [6331/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureHole (8.0s)
+ℹ [6332/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafNamed (3.6s)
+✔ [6333/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureNot (4.7s)
+ℹ [6334/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafSame (3.9s)
+✔ [6335/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureEx (4.8s)
+ℹ [6336/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafIn (4.9s)
+ℹ [6337/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafOut (3.8s)
+✔ [6338/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureRed (7.8s)
+ℹ [6339/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafCls (4.3s)
+ℹ [6340/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafJoin (4.2s)
+✔ [6341/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureTape (6.6s)
+ℹ [6342/6346] Built LogicUnity.CrossRepo.RoadCrossRootLeafRest (4.7s)
+✔ [6343/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureMin (13s)
+✔ [6344/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureIff (5.0s)
+✔ [6345/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureFam (9.7s)
+✔ [6346/6346] Built LogicUnity.CrossRepo.RoadCrossRootPureAll (6.7s)
+Build completed successfully (6346 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 1162140 kB
+✔ [6347/6347] Built LogicUnity.CrossRepo.RoadCrossRootMain (3.3s)
+Build completed successfully (6347 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 296704 kB
+✔ [6348/6354] Built LogicUnity.CrossRepo.RoadCrossRootPureRed (9.0s)
+✔ [6349/6354] Built LogicUnity.CrossRepo.RoadCrossRootPureTape (6.5s)
+✔ [6350/6354] Built LogicUnity.CrossRepo.RoadCrossRootPureMin (11s)
+✔ [6351/6354] Built LogicUnity.CrossRepo.RoadCrossRootPureIff (3.8s)
+✔ [6352/6354] Built LogicUnity.CrossRepo.RoadCrossRootPureFam (9.3s)
+✔ [6353/6354] Built LogicUnity.CrossRepo.RoadCrossRootPureAll (7.3s)
+✔ [6354/6354] Built LogicUnity.CrossRepo.RoadCrossRootMain (3.6s)
+Build completed successfully (6354 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 893648 kB
+✔ [6354/6354] Built LogicUnity.CrossRepo.RoadCrossRootMain (2.0s)
+Build completed successfully (6354 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 295508 kB

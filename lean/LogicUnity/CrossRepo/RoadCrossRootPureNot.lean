@@ -260,8 +260,8 @@ theorem hole_op (o : Op) (rU : Reads U D) (h : e.inc N k = some c) (q : opRows o
       y < U.length+4 → False := fun i y a b m p p' => by
     have := word_ref h (j:=U.length+4) (by omega) (cov.mem a b) m
     omega
-  have c1 : 79 ∈ (hr 136).1 := by rw [hole_c1]; exact node_mem _ _ (by omega)
-  have c2 : 11 ∈ (hr 137).1 := by rw [hole_c2]; exact node_mem _ _ (by omega)
+  have c1 : 79 ∈ (hr 136).1 := by rw [hole_c1]; exact node_has _ _ (by omega)
+  have c2 : 11 ∈ (hr 137).1 := by rw [hole_c2]; exact node_has _ _ (by omega)
   cases o with
   | cls =>
     exfalso

@@ -41,7 +41,7 @@ def Wd.HiNe (N : ℕ) : Wd → Prop
 /-! ## Pieces of a word -/
 
 theorem piece_st : ∀ (w : Wd) (i : ℕ), i ≤ w.wide → ∀ {k : SKey} {c : Cnf} {m : ℕ}, w.inc D k = some c → 0 < m →
-    Stand T m (w.den (m+4)) → St (rowAt T (stA w.parts i (m+4)-4)) ∧ m+4 ≤ stA w.parts i (m+4) ∧
+    Stand T m (w.den (m+4)) → OpenRow (rowAt T (stA w.parts i (m+4)-4)) ∧ m+4 ≤ stA w.parts i (m+4) ∧
       stA w.parts i (m+4) < m+4+(w.den (m+4)).length
   | w, 0, _, k, c, m, h, g, a => ⟨by rw [stA,Nat.add_sub_cancel]; exact word_st h g a,le_rfl,by
       have := w.pos (m+4); rw [stA]; omega⟩
@@ -129,8 +129,8 @@ theorem zr_row {w : ℕ → ℕ → Pat} {M x q j : ℕ} (a : Stand T m (zr (flA
 the last start. -/
 structure Fam (T : Pat) (N : ℕ) : Prop where
   τ : Tape T (138+40*N) (118+39*N)
-  st : ∀ i < 139+40*N, St (rowAt T i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ ∃ x ≤ N+1, i = 75+39*x
-  s0 : St (rowAt T (114+39*N))
+  st : ∀ i < 139+40*N, OpenRow (rowAt T i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ ∃ x ≤ N+1, i = 75+39*x
+  s0 : OpenRow (rowAt T (114+39*N))
   c0 : rowAt T (135+39*N) = nodeRow (137+39*N) (139+39*N)
   cl : ∀ x ≤ N, rowAt T (136+39*N+x) = nodeRow (79+39*(N-x)) (140+39*N+x)
   cp : rowAt T (137+40*N) = nodeRow 11 (141+40*N)
@@ -301,7 +301,7 @@ theorem fam_word (F : Fam T N) : ∀ (e : Wd) {k : SKey} {c : Cnf} {m : ℕ}, e.
       have := (node_inj (by omega) (by omega) r2).1
       omega
   | .hi s w M, k, c, m, pl, h, g, l, a, l' => by
-    have sm := inc_san _ h
+    have sm := inc_san_all _ h
     rw [Wd.San] at sm
     have st := F.st m (by omega) (word_st h g a)
     have total := a.len (Wd.pos _ _)
@@ -360,7 +360,7 @@ theorem fam_word (F : Fam T N) : ∀ (e : Wd) {k : SKey} {c : Cnf} {m : ℕ}, e.
       have q1 : (114+39*N) < m+(x.den (m+4)).length := by
         by_contra z
         exact (no' (114+39*N) (by omega) (by omega)).1 F.s0
-      have r := (no' (136+39*N) (by omega) (by omega)).2 (79+39*N) (by rw [F.c1]; exact node_mem _ _ (by omega))
+      have r := (no' (136+39*N) (by omega) (by omega)).2 (79+39*N) (by rw [F.c1]; exact node_has _ _ (by omega))
       have m75 : m = 75+39*N := by omega
       by_cases e : m+(x.den (m+4)).length = 136+39*N
       · exact fam_part F hk hu (not_or.mp ne).1 a.left e m75
@@ -387,19 +387,19 @@ theorem fam_word (F : Fam T N) : ∀ (e : Wd) {k : SKey} {c : Cnf} {m : ℕ}, e.
   | .one s, k, c, m, pl, h, g, l, a, l' => by
     have st := F.st m (by omega) (word_st h g a)
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136+39*N) l l') (y:=(79+39*N)) (by rw [F.c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136+39*N) l l') (y:=(79+39*N)) (by rw [F.c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_st s.single g a (i:=(114+39*N)) (by omega) (by omega) F.s0
   | .put s X, k, c, m, pl, h, g, l, a, l' => by
     have st := F.st m (by omega) (word_st h g a)
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136+39*N) l l') (y:=(79+39*N)) (by rw [F.c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136+39*N) l l') (y:=(79+39*N)) (by rw [F.c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_st (s.single.placed _) g a (i:=(114+39*N)) (by omega) (by omega) F.s0
   | .sm s X n, k, c, m, pl, h, g, l, a, l' => by
     have st := F.st m (by omega) (word_st h g a)
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136+39*N) l l') (y:=(79+39*N)) (by rw [F.c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136+39*N) l l') (y:=(79+39*N)) (by rw [F.c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_st (s.single.placed _) g a (i:=(114+39*N)) (by omega) (by omega) F.s0
 
@@ -416,7 +416,7 @@ theorem fam_shut (F : Fam T N) (sh : e.shut = true) (h : e.inc D k = some c) (q 
   | sm s X n => cases sh
   | cat x y => cases sh
   | hi s w M =>
-    have sm := inc_san _ h
+    have sm := inc_san_all _ h
     rw [Wd.San] at sm
     obtain ⟨B,f⟩ : ∃ B, (flA w.parts (M+1) (5+4)).reverse = B ++ [5+4] := ⟨_,by rw [flA,List.reverse_cons]⟩
     rw [Wd.hi_den sm.1,f,zr_snoc] at q a
@@ -464,7 +464,7 @@ theorem fam_shut (F : Fam T N) (sh : e.shut = true) (h : e.inc D k = some c) (q 
     rw [Wd.den,Product.placed] at a total
     rw [List.length_append,relabel_len] at total
     have no' := fun i => letter_ref (i:=i) (by omega) (x.pos _) a.right
-    have r := (no' (138+40*N) (by omega) (by omega)).2 (118+39*N) (by rw [τ.last]; exact node_mem _ _ (by omega))
+    have r := (no' (138+40*N) (by omega) (by omega)).2 (118+39*N) (by rw [τ.last]; exact node_has _ _ (by omega))
     exact (no' (114+39*N) (by omega) (by omega)).1 F.s0
   | mk s w p v =>
     rw [Wd.inc] at h

@@ -178,7 +178,7 @@ theorem famT_rows (N : ℕ) : (famT N).rows = headP ++ ((tailW N).den 79 ++
 theorem row_left {A B : Pat} (h : i < A.length) : rowAt (A ++ B) i = rowAt A i := by
   rw [rowAt,rowAt,List.getD_eq_getElem?_getD,List.getD_eq_getElem?_getD,List.getElem?_append_left h]
 
-theorem headP_st : ∀ i < 75, St (rowAt headP i) → i = 1 ∨ i = 5 ∨ i = 7 := by decide +kernel
+theorem headP_st : ∀ i < 75, OpenRow (rowAt headP i) → i = 1 ∨ i = 5 ∨ i = 7 := by decide +kernel
 theorem ins_refs : ∀ t < 22, 0 < t → ∃ y ∈ (rowAt (ins1.step 118) t).1, 118 ≤ y ∧ y < 118+t := by decide +kernel
 theorem ins_end : rowAt (ins1.step 118) 21 = nodeRow 137 139 := by decide +kernel
 
@@ -226,7 +226,7 @@ theorem fam_all (N : ℕ) : Fam (famT N).rows N := by
     simp only [sh1,liftAt,List.getElem_map]
     congr 1
     rw [rowAt,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem (by rw [ins_len (by omega)]; exact ht)]; rfl
-  have st : ∀ i < 139+40*N, St (rowAt T i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ ∃ x ≤ N+1, i = 75+39*x := by
+  have st : ∀ i < 139+40*N, OpenRow (rowAt T i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ ∃ x ≤ N+1, i = 75+39*x := by
     intro i hi q
     by_cases a : i < 75
     · rw [hd i a] at q
@@ -248,7 +248,7 @@ theorem fam_all (N : ℕ) : Fam (famT N).rows N := by
     · rw [h,show 136+39*N+(N+1) = 137+40*N by omega,cp] at q; exact node_st (by omega) (by omega) q
     · rw [h,show 136+39*N+(N+2) = 138+40*N by omega,la] at q; exact node_st (by omega) (by omega) q
   have bad : ∀ m, 11 ≤ m → m < 114+39*N+1 → Bad T (138+40*N) m := fun m h h' =>
-    ⟨137+40*N,by omega,by omega,11,by rw [cp]; exact node_mem _ _ (by omega),by omega,by omega⟩
+    ⟨137+40*N,by omega,by omega,11,by rw [cp]; exact node_has _ _ (by omega),by omega,by omega⟩
   refine ⟨⟨len,by rw [show 138+40*N+4 = 142+40*N by omega]; exact la,⟨by omega,by omega⟩,?_,?_,?_,?_,?_,?_⟩,st,?_,?_,cl,cp,?_,?_,?_⟩
   · rw [tk 1 (by omega)]; decide +kernel
   · rw [tk 5 (by omega)]; decide +kernel

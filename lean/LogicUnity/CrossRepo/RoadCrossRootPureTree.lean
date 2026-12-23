@@ -129,7 +129,7 @@ def Wd.map (f : Sp → Sp) (g : Tr → Tr) : Wd → Wd
   | .mk s w p v => .mk (f s) (w.map f g) p v
 
 /-- The changes keep the rows and the descriptions. -/
-structure Same (f : Sp → Sp) (g : Tr → Tr) : Prop where
+structure SameAll (f : Sp → Sp) (g : Tr → Tr) : Prop where
   step : ∀ s, (f s).step = s.step
   key : ∀ s, (f s).key = s.key
   has : ∀ s X, (f s).has X = s.has X
@@ -215,7 +215,7 @@ theorem map_soft : ∀ e : Wd, e.Soft → (e.map f g).Soft
   | .put _ _, _ => trivial
   | .sm _ _ _, _ => trivial
 
-variable (h : Same f g)
+variable (h : SameAll f g)
 include h
 
 theorem map_den : ∀ e : Wd, (e.map f g).den = e.den ∧ (∀ p j, (e.map f g).mkpos p j = e.mkpos p j) ∧
@@ -356,7 +356,7 @@ theorem pureT_spec {X : Tr} (h : ∃ t, PureTr X t) : PureTr X (pureT X) := by
 theorem pureS_spec {s : Sp} (h : ∃ t, PureSp s t) : PureSp s (pureS s) := by
   rw [pureS,dif_pos h]; exact h.choose_spec
 
-theorem pure_same : Same pureS pureT := by
+theorem pure_same : SameAll pureS pureT := by
   have S : ∀ s, (pureS s).step = s.step ∧ (pureS s).key = s.key ∧ (∀ X, (pureS s).has X = s.has X) ∧
       ∀ D, Bounds D s.trees → Bounds D (pureS s).trees := fun s => by
     by_cases h : ∃ t, PureSp s t

@@ -122,9 +122,9 @@ def Wd.red (b : Bool) : Wd → Wd
 def Core : Con → Prop
   | .put => True | .cat => True | .cap => True | .ovr => True | .hi => True | .mk => True
   | _ => False
-def Kept (b : Bool) (x : Con) : Prop := Core x ∨ x = if b = true then .one else .sm
+def CoreOr (b : Bool) (x : Con) : Prop := Core x ∨ x = if b = true then .one else .sm
 
-theorem red_uses (b : Bool) : ∀ e : Wd, (e.red b).Uses (Kept b)
+theorem red_uses (b : Bool) : ∀ e : Wd, (e.red b).Uses (CoreOr b)
   | .one s => by cases b <;> exact .inr rfl
   | .put s X => .inl trivial
   | .sm s X n => by
@@ -515,7 +515,7 @@ theorem red_inc (b : Bool) (ok : D.Ok) : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.in
     obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
     rw [Wd.red,Wd.inc,hk,Option.bind_some,red_inc b ok w hx,Option.bind_some,red_wide]; exact h
   | .mk s w p v, k, c, h => by
-    have W := red_ok b w (by have := inc_san _ h; rw [Wd.San] at this; exact this.2)
+    have W := red_ok b w (by have := inc_san_all _ h; rw [Wd.San] at this; exact this.2)
     rw [Wd.inc] at h
     obtain ⟨m,hm,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -542,7 +542,7 @@ theorem likeT_spec {X : Tr} (h : ∃ t, Like S X t) : Like S X (likeT S X) := by
 theorem likeS_spec (h : ∃ t, LikeS S s t) : LikeS S s (likeS S s) := by
   rw [likeS,dif_pos h]; exact h.choose_spec
 
-theorem like_same : Same (likeS S) (likeT S) := by
+theorem like_same : SameAll (likeS S) (likeT S) := by
   have P : ∀ s, (likeS S s).step = s.step ∧ (likeS S s).key = s.key ∧ (∀ X, (likeS S s).has X = s.has X) ∧
       ∀ D, Bounds D s.trees → Bounds D (likeS S s).trees := fun s => by
     by_cases h : ∃ t, LikeS S s t
@@ -561,8 +561,8 @@ def Keeps (S : Con → Prop) (F : Wd → Wd) : Prop := ∀ (e : Wd) {D : Desc} {
     (F e).inc D k = some c ∧ (e.shut = true → (F e).shut = true) ∧ (∀ k', (F e).fin k' = e.fin k') ∧
       ∀ X, (F e).has X = e.has X
 
-theorem red_keeps (b : Bool) : Keeps (Kept b) (Wd.red b) := fun e _ _ _ ok h =>
-  ⟨red_uses b e,fun _ _ => red_over b e,(red_ok b e (inc_san e h)).den,red_inc b ok e h,red_shut b e,
+theorem red_keeps (b : Bool) : Keeps (CoreOr b) (Wd.red b) := fun e _ _ _ ok h =>
+  ⟨red_uses b e,fun _ _ => red_over b e,(red_ok b e (inc_san_all e h)).den,red_inc b ok e h,red_shut b e,
     fun k' => red_fin b k' e,fun X => red_has b X e⟩
 
 theorem op_den (o : Op) (U : Pat) {a b : ℕ → Pat} (l : 0 < U.length) (h : ∀ j, 4 < j → a j = b j) :
@@ -706,7 +706,7 @@ end
 
 /-- **Seven constructors are enough**: `put`, `cat`, `cap`, `ovr`, `hi`, `mk`, and `one` or `sm`, at every depth. -/
 theorem red_tree (b : Bool) (t : Tr) (h : t.desc.isSome = true) :
-    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc = t.desc ∧ t'.Built (Kept b) := by
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc = t.desc ∧ t'.Built (CoreOr b) := by
   obtain ⟨D,h⟩ := Option.isSome_iff_exists.mp h
   obtain ⟨t',p,r,d⟩ := like_tree (red_keeps b) t h
   exact ⟨t',r,d,p⟩

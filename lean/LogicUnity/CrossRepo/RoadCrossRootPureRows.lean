@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootTreeEx
 /-!
 # CROSS-ROOT: what the rows of steps, words and leaves look like
 
-A step has one opening row (`St`), its first row (`Sp.tail_st`). A word refers only to its own slots
+A step has one opening row (`OpenRow`), its first row (`Sp.tail_st`). A word refers only to its own slots
 (`word_ref`). A row list read by a direct leaf or built from a source is the seed, or goes on after the seed with
 an ε-step and a return row (`mixed_head`, `src_head`).
 -/
@@ -29,11 +29,11 @@ open BOGainMultiplication (stub)
 variable {D : Desc} {c : Cnf} {k : SKey} {s : Sp} {e : Wd} {T L : ℕ → Pat} {j : ℕ}
 
 /-- An opening row of a step at the top level. -/
-def St (r : Row × ℕ) : Prop := 3 ∈ r.1 ∧ r.2 = 1
+def OpenRow (r : Row × ℕ) : Prop := 3 ∈ r.1 ∧ r.2 = 1
 
-instance : DecidablePred St := fun _ => inferInstanceAs (Decidable (_ ∧ _))
+instance : DecidablePred OpenRow := fun _ => inferInstanceAs (Decidable (_ ∧ _))
 
-theorem node_st {p q : ℕ} (h : 3 < p) (h' : 3 < q) : ¬ St (nodeRow p q) := by
+theorem node_st {p q : ℕ} (h : 3 < p) (h' : 3 < q) : ¬ OpenRow (nodeRow p q) := by
   rintro ⟨a,_⟩
   rw [nodeRow,if_neg (by omega)] at a
   simp only [List.mem_cons,List.not_mem_nil,or_false] at a
@@ -52,69 +52,69 @@ theorem relabel_ref {l : ℕ} {V : Pat} (h : 4 < j) (hl : 0 < l) {r : Row × ℕ
   exact jump_ref h hl
 
 theorem relabel_st {l : ℕ} {V : Pat} (h : 4 < j) (hl : 0 < l) {r : Row × ℕ}
-    (m : r ∈ relabel (j-3) (j-4+l) V) : ¬ St r := fun ⟨a,_⟩ => by
+    (m : r ∈ relabel (j-3) (j-4+l) V) : ¬ OpenRow r := fun ⟨a,_⟩ => by
   have := relabel_ref h hl m a
   omega
 
 /-- Only the first row is an opening row. -/
-def Single (T : ℕ → Pat) : Prop := ∀ j, 4 < j → ∃ R, T j = stub j :: R ∧ ∀ r ∈ R, ¬ St r
+def OneOpen (T : ℕ → Pat) : Prop := ∀ j, 4 < j → ∃ R, T j = stub j :: R ∧ ∀ r ∈ R, ¬ OpenRow r
 
-theorem Single.append (h : Single T) {A : ℕ → Pat} (a : ∀ j, 4 < j → ∀ r ∈ A j, ¬ St r) :
-    Single fun j => T j ++ A j := fun j g => by
+theorem OneOpen.append (h : OneOpen T) {A : ℕ → Pat} (a : ∀ j, 4 < j → ∀ r ∈ A j, ¬ OpenRow r) :
+    OneOpen fun j => T j ++ A j := fun j g => by
   obtain ⟨R,e,q⟩ := h j g
   refine ⟨R ++ A j,by simp only [e,List.cons_append],fun r m => ?_⟩
   exact (List.mem_append.mp m).elim (q r) (a j g r)
 
-theorem placed_st {A : ℕ → Pat} {V : Pat} (h : 4 < j) (hA : 0 < (A j).length) (a : ∀ r ∈ A j, ¬ St r) :
-    ∀ r ∈ Product.placed A V j, ¬ St r := fun r m =>
+theorem placed_st {A : ℕ → Pat} {V : Pat} (h : 4 < j) (hA : 0 < (A j).length) (a : ∀ r ∈ A j, ¬ OpenRow r) :
+    ∀ r ∈ Product.placed A V j, ¬ OpenRow r := fun r m =>
   (List.mem_append.mp m).elim (a r) (relabel_st h hA)
 
-theorem Single.len (h : Single T) (g : 4 < j) : 0 < (T j).length := by
+theorem OneOpen.len (h : OneOpen T) (g : 4 < j) : 0 < (T j).length := by
   obtain ⟨R,e,_⟩ := h j g
   rw [e]; exact Nat.succ_pos _
 
-theorem Single.placed (h : Single T) (V : Pat) : Single (Product.placed T V) :=
+theorem OneOpen.placed (h : OneOpen T) (V : Pat) : OneOpen (Product.placed T V) :=
   h.append fun _ g _ m => relabel_st g (h.len g) m
 
-theorem pair_st {q : ℕ} (h : 4 < j) (h' : j < q) : ∀ r ∈ pairAt j q, ¬ St r := fun r m => by
+theorem pair_st {q : ℕ} (h : 4 < j) (h' : j < q) : ∀ r ∈ pairAt j q, ¬ OpenRow r := fun r m => by
   rcases List.mem_cons.mp m with rfl|m
   · exact fun q => by cases q.2
   · obtain rfl := List.mem_singleton.mp m; exact node_st (by omega) (by omega)
 
-theorem arity_st {q p : ℕ} (h : 4 < j) (h' : j < p) : ∀ r ∈ arityPair j q p, ¬ St r := fun r m => by
+theorem arity_st {q p : ℕ} (h : 4 < j) (h' : j < p) : ∀ r ∈ arityPair j q p, ¬ OpenRow r := fun r m => by
   rcases List.mem_cons.mp m with rfl|m
   · exact fun q => by cases q.2
   · obtain rfl := List.mem_singleton.mp m; exact node_st (by omega) (by omega)
 
-theorem at_st {q : ℕ} (V : Pat) (h : 4 < j) (h' : j < q) : ∀ r ∈ atBlock V j q, ¬ St r := fun r m => by
+theorem at_st {q : ℕ} (V : Pat) (h : 4 < j) (h' : j < q) : ∀ r ∈ atBlock V j q, ¬ OpenRow r := fun r m => by
   rcases List.mem_append.mp m with m|m
   · exact pair_st h h' r m
   · exact placed_st (A:=arityPair j q) (by omega) (Nat.succ_pos _) (arity_st h (by omega)) r m
 
-theorem Single.inscribe (h : Single T) (P Q : Pat) : Single (inscribe (atBlock P) Q T) :=
+theorem OneOpen.inscribe (h : OneOpen T) (P Q : Pat) : OneOpen (inscribe (atBlock P) Q T) :=
   h.append fun j g r m => by
     have l := h.len g
     exact placed_st (A:=atBlock P j) (by omega) (Nat.succ_pos _) (at_st P g (by omega)) r m
 
-theorem Single.large (h : Single T) : Single (largeRows T) := by
-  have p : Single (movePosition T) := by
-    refine Single.append (T:=Product.attach (atBlock []) T) ?_ fun j g r m => ?_
+theorem OneOpen.large (h : OneOpen T) : OneOpen (largeRows T) := by
+  have p : OneOpen (movePosition T) := by
+    refine OneOpen.append (T:=Product.attach (atBlock []) T) ?_ fun j g r m => ?_
     · exact h.append fun j g r m => at_st [] g (by have := h.len g; omega) r m
     · obtain rfl := List.mem_singleton.mp m; exact fun q => by cases q.2
   exact p.append fun j g r m => by
     obtain rfl := List.mem_singleton.mp m
     exact node_st (p:=j) (q:=j+(movePosition T j).length) (by omega) (by omega)
 
-theorem eps_single : Single epsStep := fun j g => ⟨_,rfl,fun r m => by
+theorem eps_single : OneOpen epsStep := fun j g => ⟨_,rfl,fun r m => by
   obtain rfl := List.mem_singleton.mp m; exact node_st (by omega) (by omega)⟩
 
-theorem lifted_single : ∀ n, Single (lifted epsStep n)
+theorem lifted_single : ∀ n, OneOpen (lifted epsStep n)
   | 0 => eps_single
   | n+1 => by
     rw [lifted,Function.iterate_succ_apply']
     exact (lifted_single n).large
 
-theorem Sp.single (s : Sp) : Single s.step := by
+theorem Sp.single (s : Sp) : OneOpen s.step := by
   cases s with
   | eps => rw [Sp.step]; exact eps_single
   | ins i p q => rw [Sp.step]; exact (lifted_single i).inscribe _ _

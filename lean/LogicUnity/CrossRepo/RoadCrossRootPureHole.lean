@@ -44,7 +44,7 @@ theorem holeT_desc : holeT.desc.isSome = true := by decide +kernel
 def hr (i : ℕ) : Row × ℕ := holeT.rows.getD i ([],0)
 
 theorem hole_len : holeT.rows.length = 139 := by decide +kernel
-theorem hole_st : ∀ i < 139, St (hr i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ i = 75 ∨ i = 114 := by decide +kernel
+theorem hole_st : ∀ i < 139, OpenRow (hr i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ i = 75 ∨ i = 114 := by decide +kernel
 theorem hole_c1 : hr 136 = nodeRow 79 140 := by decide +kernel
 theorem hole_c2 : hr 137 = nodeRow 11 141 := by decide +kernel
 theorem hole_c3 : hr 138 = nodeRow 118 142 := by decide +kernel
@@ -59,7 +59,7 @@ theorem node_inj {p q p' q' : ℕ} (h : 0 < p) (h' : 0 < p') (e : nodeRow p q = 
   simp only [List.cons.injEq] at e
   exact ⟨e.2.2.2.1,e.2.2.2.2.1⟩
 
-theorem node_mem (p q : ℕ) (h : 0 < p) : p ∈ (nodeRow p q).1 := by
+theorem node_has (p q : ℕ) (h : 0 < p) : p ∈ (nodeRow p q).1 := by
   rw [nodeRow,if_neg (by omega)]; simp
 
 /-! ## Pieces of the rows -/
@@ -109,8 +109,8 @@ theorem word_start {m : ℕ} (h : e.inc D k = some c) (g : 0 < m) (a : Cov m (e.
   exact hole_st m (by have := a.len p; omega) (by rw [← t]; exact ⟨by simp [stub],rfl⟩)
 
 /-- A step, with or without a letter, does not cover a second opening row. -/
-theorem single_no {T : ℕ → Pat} (h : Single T) {m i : ℕ} (g : 0 < m) (a : Cov m (T (m+4))) (l : m < i)
-    (l' : i < m+(T (m+4)).length) : ¬ St (hr i) := by
+theorem single_no {T : ℕ → Pat} (h : OneOpen T) {m i : ℕ} (g : 0 < m) (a : Cov m (T (m+4))) (l : m < i)
+    (l' : i < m+(T (m+4)).length) : ¬ OpenRow (hr i) := by
   obtain ⟨R,e,q⟩ := h (m+4) (by omega)
   have t := a.get (i:=i-m) (by omega)
   rw [show m+(i-m) = i by omega] at t
@@ -119,12 +119,12 @@ theorem single_no {T : ℕ → Pat} (h : Single T) {m i : ℕ} (g : 0 < m) (a : 
   simp only [e,hn,List.getElem_cons_succ]
   exact q _ (List.getElem_mem _)
 
-theorem hole_st114 : St (hr 114) := by decide +kernel
+theorem hole_st114 : OpenRow (hr 114) := by decide +kernel
 
 /-- The rows of a letter after a word that ends at `q`. -/
 theorem letter_no {m i : ℕ} {S X : Pat} (g : 0 < m) (hS : 0 < S.length)
     (a : Cov (m+S.length) (relabel (m+4-3) (m+4-4+S.length) X)) (l : m+S.length ≤ i)
-    (l' : i < m+S.length+X.length) : ¬ St (hr i) ∧ ∀ y ∈ (hr i).1, y < 3 ∨ y = m+4 ∨ m+S.length+4 ≤ y := by
+    (l' : i < m+S.length+X.length) : ¬ OpenRow (hr i) ∧ ∀ y ∈ (hr i).1, y < 3 ∨ y = m+4 ∨ m+S.length+4 ≤ y := by
   have t := a.mem (i:=i) l (by rw [relabel_len]; exact l')
   exact ⟨relabel_st (by omega) hS t,fun y hy => by
     have := relabel_ref (by omega) hS t hy
@@ -181,7 +181,7 @@ theorem mkpos_dS : ∀ (e : Wd) (p : List Dir) (j : ℕ) {t : ℕ × ℕ}, 4 < j
       rw [Wd.mkpos]
       refine ⟨u,(a.den j).length,by rw [Wd.den,capStep,List.length_append]; exact Nat.lt_succ_self _,v,j,?_,g,u⟩
       simp only [Wd.den,capStep,List.getElem_concat_length]
-      exact node_mem _ _ (by omega)
+      exact node_has _ _ (by omega)
     · obtain ⟨u,i,l,m,y,hy,q⟩ := mkpos_dS a p j g h
       rw [Wd.mkpos]
       refine ⟨u,i,by rw [Wd.den,capStep,List.length_append]; omega,m,y,?_,q⟩
@@ -311,7 +311,7 @@ theorem hole_word : ∀ (e : Wd) {k : SKey} {c : Cnf} {m : ℕ}, e.Plain → e.i
       have q1 : 114 < m+(x.den (m+4)).length := by
         by_contra z
         exact (no 114 (by omega) (by omega)).1 hole_st114
-      have r := (no 136 (by omega) (by omega)).2 79 (by rw [hole_c1]; exact node_mem _ _ (by omega))
+      have r := (no 136 (by omega) (by omega)).2 79 (by rw [hole_c1]; exact node_has _ _ (by omega))
       have m75 : m = 75 := by omega
       by_cases e : m+(x.den (m+4)).length = 136
       · exact part_of hk hu (not_or.mp ne).1 a.left e m75
@@ -338,19 +338,19 @@ theorem hole_word : ∀ (e : Wd) {k : SKey} {c : Cnf} {m : ℕ}, e.Plain → e.i
   | .one s, k, c, m, pl, h, g, l, a, l' => by
     have st := word_start h g a
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136) l l') (y:=79) (by rw [hole_c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136) l l') (y:=79) (by rw [hole_c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_no s.single g a (i:=114) (by omega) (by omega) hole_st114
   | .put s X, k, c, m, pl, h, g, l, a, l' => by
     have st := word_start h g a
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136) l l') (y:=79) (by rw [hole_c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136) l l') (y:=79) (by rw [hole_c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_no (s.single.placed _) g a (i:=114) (by omega) (by omega) hole_st114
   | .sm s X n, k, c, m, pl, h, g, l, a, l' => by
     have st := word_start h g a
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136) l l') (y:=79) (by rw [hole_c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=136) l l') (y:=79) (by rw [hole_c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_no (s.single.placed _) g a (i:=114) (by omega) (by omega) hole_st114
   | .ptr _ _ _, _, _, _, pl, _, _, _, _, _ => absurd pl id
@@ -395,7 +395,7 @@ theorem hole_shut {m : ℕ} (pl : e.Plain) (sh : e.shut = true) (h : e.inc D k =
     have q1 : 114 < m+(x.den (m+4)).length := by
       by_contra z
       exact (no 114 (by omega) (by omega)).1 hole_st114
-    have r := (no 138 (by omega) (by omega)).2 118 (by rw [hole_c3]; exact node_mem _ _ (by omega))
+    have r := (no 138 (by omega) (by omega)).2 118 (by rw [hole_c3]; exact node_has _ _ (by omega))
     omega
   | mk s w p v =>
     rw [Wd.inc] at h

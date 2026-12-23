@@ -330,7 +330,7 @@ theorem soft_amount (D : Desc) : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.Soft → e
   | .hi _ _ _, _, _, q, _, _ => absurd q id
 
 /-- The conditions on the shape come with the amount. -/
-theorem inc_san : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.inc D k = some c → e.San fun _ => True
+theorem inc_san_all : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.inc D k = some c → e.San fun _ => True
   | .one _, _, _, _ => trivial
   | .put _ _, _, _, _ => trivial
   | .sm _ _ _, _, _, _ => trivial
@@ -338,23 +338,23 @@ theorem inc_san : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.inc D k = some c → e.Sa
     rw [Wd.inc] at h
     obtain ⟨_,hx,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨_,hy,h⟩ := Option.map_eq_some_iff.mp h
-    rw [Wd.San]; exact ⟨inc_san x hx,inc_san y hy⟩
+    rw [Wd.San]; exact ⟨inc_san_all x hx,inc_san_all y hy⟩
   | .cap s a, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
-    rw [Wd.San]; exact inc_san a hc
+    rw [Wd.San]; exact inc_san_all a hc
   | .inn s a, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
-    rw [Wd.San]; exact inc_san a hc
+    rw [Wd.San]; exact inc_san_all a hc
   | .ptr s x y, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨_,hx,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨_,hy,h⟩ := Option.bind_eq_some_iff.mp h
-    rw [Wd.San]; exact ⟨inc_san x hx,inc_san y hy⟩
+    rw [Wd.San]; exact ⟨inc_san_all x hx,inc_san_all y hy⟩
   | .ovr s a X n, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
@@ -362,30 +362,30 @@ theorem inc_san : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.inc D k = some c → e.Sa
     obtain ⟨f,hf,h⟩ := Option.bind_eq_some_iff.mp h
     split at h
     · cases h
-    next ne => rw [Wd.San]; exact ⟨⟨f,hf,(not_or.mp ne).2⟩,inc_san a hc⟩
+    next ne => rw [Wd.San]; exact ⟨⟨f,hf,(not_or.mp ne).2⟩,inc_san_all a hc⟩
   | .nst s x y z, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨_,hx,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨_,hy,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨_,hz,h⟩ := Option.bind_eq_some_iff.mp h
-    rw [Wd.San]; exact ⟨⟨inc_san x hx,inc_san y hy⟩,inc_san z hz⟩
+    rw [Wd.San]; exact ⟨⟨inc_san_all x hx,inc_san_all y hy⟩,inc_san_all z hz⟩
   | .hi s w n, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
     split at h
     · cases h
-    next ne => rw [Wd.San]; exact ⟨not_not.mp (not_or.mp ne).2,inc_san w hc⟩
+    next ne => rw [Wd.San]; exact ⟨not_not.mp (not_or.mp ne).2,inc_san_all w hc⟩
   | .mk s w p v, k, c, h => by
     rw [Wd.inc] at h
     obtain ⟨m,hm,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
     obtain ⟨c',hc,h⟩ := Option.bind_eq_some_iff.mp h
-    rw [Wd.San]; exact ⟨by rw [hm]; rfl,inc_san w hc⟩
+    rw [Wd.San]; exact ⟨by rw [hm]; rfl,inc_san_all w hc⟩
 
 theorem soft_swap {e : Wd} (q : e.Soft) (h : e.inc D k = some c) : Swap D k c e e.norm := by
-  have sm := inc_san e h
+  have sm := inc_san_all e h
   exact ⟨norm_plain e,funext (san_ok e sm).den,fun X => norm_has X e,san_shut e sm,soft_amount D e q sm h,
     fun f => (san_fin k e sm).trans f,fun P Q o => norm_over e o⟩
 

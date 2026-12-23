@@ -42,17 +42,17 @@ variable {U V W P Q : Pat} {x y : O} {n k : ℕ}
 /-! ## Assembled terms without a budget -/
 
 /-- Read a described block of rank below `ε_ ε₀`. -/
-def lowT (U : Pat) : Option Compose.Tm :=
+def lowTm (U : Pat) : Option Compose.Tm :=
   match descT U with
   | some (.low f) => some (.ep f .z)
   | _ => none
 
-theorem lowT_low {f : NONote} (h : descT U = some (.low f)) : lowT U = some (.ep f .z) := by
-  unfold lowT; rw [h]
+theorem lowT_low {f : NONote} (h : descT U = some (.low f)) : lowTm U = some (.ep f .z) := by
+  unfold lowTm; rw [h]
 
-theorem lowT_sound : Compose.Tm.Sound lowT := by
+theorem lowT_sound : Compose.Tm.Sound lowTm := by
   intro U A h
-  unfold lowT at h
+  unfold lowTm at h
   split at h
   next f e =>
     obtain rfl := Option.some.inj h
@@ -63,12 +63,12 @@ theorem lowT_sound : Compose.Tm.Sound lowT := by
   next => cases h
 
 /-- Read an assembled term, with one row more of depth than the block has rows. -/
-def gapT (U : Pat) : Option Compose.Tm := expoG lowT (U.length+1) U
+def gapT (U : Pat) : Option Compose.Tm := expoG lowTm (U.length+1) U
 
 theorem gapT_reads {A : Compose.Tm} (h : gapT U = some A) : Compose.Tm.Reads U A :=
   expoG_reads lowT_sound _ h
 
-theorem gapT_of (h : AssemblyG U) : ExG lowT U := by
+theorem gapT_of (h : AssemblyG U) : ExG lowTm U := by
   induction h with
   | term t nf => exact DotCrossRootGapTermParse.pTape_exG lowT_sound nf
   | @sym U f h r =>

@@ -57,7 +57,7 @@ theorem ovT_idx : IsIdx ovT.desc = true := by decide +kernel
 theorem puT_idx : IsIdx puT.desc = true := by decide +kernel
 theorem hi1T_idx : IsIdx hi1T.desc = true := by decide +kernel
 
-theorem mk_tape : Ends mkT.rows 53 33 where
+theorem mk_tape : EndTape mkT.rows 53 33 where
   len := by decide +kernel
   last := by decide +kernel
   far := by decide
@@ -69,7 +69,7 @@ theorem mk_tape : Ends mkT.rows 53 33 where
   low := by decide +kernel
   prev := ⟨33,by decide,by decide +kernel⟩
   third := ⟨29,by decide,by decide,by decide +kernel⟩
-theorem ov_tape : Ends ovT.rows 53 55 where
+theorem ov_tape : EndTape ovT.rows 53 55 where
   len := by decide +kernel
   last := by decide +kernel
   far := by decide
@@ -104,7 +104,7 @@ theorem hi_tape : Tape hi1T.rows 178 157 where
 
 /-! ## `cat`, `cap`, `mk`, and one of `one`, `sm` -/
 
-theorem mk_st : St (rowAt mkT.rows 29) ∧ 33 ∈ (rowAt mkT.rows 53).1 ∧ St (rowAt mkT.rows 7) := by decide +kernel
+theorem mk_st : OpenRow (rowAt mkT.rows 29) ∧ 33 ∈ (rowAt mkT.rows 53).1 ∧ OpenRow (rowAt mkT.rows 7) := by decide +kernel
 
 theorem mk_needs {S : Con → Prop} (h : LastRow mkT.rows e) (u : e.Uses S) :
     S .mk ∧ S .cap ∧ S .cat ∧ (S .one ∨ S .sm) := by
@@ -150,14 +150,14 @@ theorem pu_needs {S : Con → Prop} (h : LastRow puT.rows e) (u : e.Uses S) : S 
 
 /-! ## `hi` -/
 
-theorem hi_st : ∀ i < 179, St (rowAt hi1T.rows i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ i = 75 ∨ i = 114 ∨ i = 153 := by
+theorem hi_st : ∀ i < 179, OpenRow (rowAt hi1T.rows i) → i = 1 ∨ i = 5 ∨ i = 7 ∨ i = 75 ∨ i = 114 ∨ i = 153 := by
   decide +kernel
 theorem hi_c0 : rowAt hi1T.rows 174 = nodeRow 176 178 := by decide +kernel
 theorem hi_c1 : rowAt hi1T.rows 175 = nodeRow 118 179 := by decide +kernel
 theorem hi_c3 : rowAt hi1T.rows 177 = nodeRow 11 181 := by decide +kernel
 theorem hi_in : ∀ i < 175, 114 ≤ i → ∀ y ∈ (rowAt hi1T.rows i).1, y < 5 ∨ 118 ≤ y := by decide +kernel
 theorem hi_last : ∀ q < 175, 153 < q → ∃ y ∈ (rowAt hi1T.rows q).1, 3 ≤ y ∧ y < q+4 ∧ y ≠ 118 := by decide +kernel
-theorem hi_153 : St (rowAt hi1T.rows 153) := by decide +kernel
+theorem hi_153 : OpenRow (rowAt hi1T.rows 153) := by decide +kernel
 theorem hi_inW : inW.den 118 = (hi1T.rows.take 175).drop 114 := by decide +kernel
 theorem hi_len : hi1T.rows.length = 179 := hi_tape.len
 
@@ -336,7 +336,7 @@ theorem hi_word {S : Con → Prop} (no : ¬ S .hi) : ∀ (e : Wd) {k : SKey} {c 
       have q1 : 153 < m+(x.den (m+4)).length := by
         by_contra z
         exact (no' 153 (by omega) (by omega)).1 hi_153
-      have r := (no' 175 (by omega) (by omega)).2 118 (by rw [hi_c1]; exact node_mem _ _ (by omega))
+      have r := (no' 175 (by omega) (by omega)).2 118 (by rw [hi_c1]; exact node_has _ _ (by omega))
       have m75 : m = 114 := by omega
       by_cases e : m+(x.den (m+4)).length = 175
       · exact hi_part hk hu (not_or.mp ne).1 a.left e m75
@@ -363,19 +363,19 @@ theorem hi_word {S : Con → Prop} (no : ¬ S .hi) : ∀ (e : Wd) {k : SKey} {c 
   | .one s, k, c, m, pl, h, g, l, a, l' => by
     have st := hi_st m (by omega) (word_st h g a)
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=175) l l') (y:=118) (by rw [hi_c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=175) l l') (y:=118) (by rw [hi_c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_st s.single g a (i:=153) (by omega) (by omega) hi_153
   | .put s X, k, c, m, pl, h, g, l, a, l' => by
     have st := hi_st m (by omega) (word_st h g a)
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=175) l l') (y:=118) (by rw [hi_c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=175) l l') (y:=118) (by rw [hi_c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_st (s.single.placed _) g a (i:=153) (by omega) (by omega) hi_153
   | .sm s X n, k, c, m, pl, h, g, l, a, l' => by
     have st := hi_st m (by omega) (word_st h g a)
     exfalso
-    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=175) l l') (y:=118) (by rw [hi_c1]; exact node_mem _ _ (by omega))
+    have rf := word_ref h (j:=m+4) (by omega) (a.mem (i:=175) l l') (y:=118) (by rw [hi_c1]; exact node_has _ _ (by omega))
     rw [Wd.den] at a l'
     exact single_st (s.single.placed _) g a (i:=153) (by omega) (by omega) hi_153
 
@@ -430,7 +430,7 @@ theorem hi_shut {S : Con → Prop} (no : ¬ S .hi) (pl : e.Uses S) (sh : e.shut 
     rw [Wd.den,Product.placed] at a total
     rw [List.length_append,relabel_len] at total
     have no' := fun i => letter_ref (i:=i) (by omega) (x.pos _) a.right
-    have r := (no' 178 (by omega) (by omega)).2 157 (by rw [τ.last]; exact node_mem _ _ (by omega))
+    have r := (no' 178 (by omega) (by omega)).2 157 (by rw [τ.last]; exact node_has _ _ (by omega))
     exact (no' 153 (by omega) (by omega)).1 hi_153
   | mk s w p v =>
     rw [Wd.inc] at h
