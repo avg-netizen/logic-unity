@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.MainMeasBoth.gen_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasBoth.gen_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasBoth.gen_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasBoth.gen_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasBoth.JPat.In.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
