@@ -402,22 +402,53 @@ theorem recover_facts (g : (plus r h).Iter I → (plus r h).Iter J) :
   · rintro ⟨σ, hσ, rfl⟩ n x f hf
     exact (ext_alk r h hσ x f (by rcases f with f | a | ⟨j, a, b⟩ <;> trivial)).mp hf
 
-/-- **A bound for j is not enough**: for each N there is a map that is no shift and keeps the order, sums, closed points, 1 and x·ω^(ω^j) = y for all j < N. -/
+/-- **A bound for j is not enough**: for each N there is a map that is no shift and keeps all facts of all finite tuples with maps j < N, true or false. -/
 theorem bounded_facts (I : Type v) [LinearOrder I] (N : ℕ) : ∃ g : (plus r h).Iter I → (plus r h).Iter I,
-    (∀ (n : ℕ) (x : Fin n → (plus r h).Iter I) (f : Fx n), f.In (· < N) → (∀ a, f ≠ .ind a) → fholds r h x f → fholds r h (g ∘ x) f) ∧
+    (∀ (n : ℕ) (x : Fin n → (plus r h).Iter I), Alk r h r h (· < N) x (g ∘ x)) ∧
       ∀ (σ : I → I) (hσ : StrictMono σ), g ≠ (plus r h).ext hσ := by
-  obtain ⟨g, h1, h2, h3, h4, -, h6, h7⟩ := finite_not_enough r h I N
-  refine ⟨g, fun n x f hN hi hf => ?_, h7⟩
-  rcases f with (⟨a, b⟩ | ⟨a, b, c⟩ | a | a) | a | ⟨j, a, b⟩
-  · exact h1 hf
-  · have hf : iadd r h (x a) (x b) = x c := hf
-    exact (h2 _ _).symm.trans (congrArg g hf)
-  · exact h6 _ hf
-  · have hf : x a = pt r h [(none, [])] := hf
-    exact (congrArg g hf).trans h4
-  · exact absurd rfl (hi a)
-  · have hf : imul r h j (x a) = x b := hf
-    exact (h3 j hN _).symm.trans (congrArg g hf)
+  have T := tmap_pt r h (lift_nlt (I := I) N)
+  let g := tmap r h (lift (I := I) N)
+  have mono : StrictMono g := tmap_strict r h (lift_nlt N)
+  have add : ∀ p q, g (iadd r h p q) = iadd r h (g p) (g q) := tmap_add r h (lift_nlt N)
+  have mul : ∀ j < N, ∀ p, g (imul r h j p) = imul r h j (g p) := fun j hj =>
+    tmap_mul_at r h (lift_nlt N) j fun o l => by simp [MainMeasSum.lift, skip, hj]
+  have base (o : Option I) : g (pt r h [(o, [])]) = pt r h [(o, [])] := T _
+  have zero : g (pt r h []) = pt r h [] := T _
+  refine ⟨g, fun n x => ?_, ?_⟩
+  · rintro ((⟨a, b⟩ | ⟨a, b, c⟩ | a | a) | a | ⟨j, a, b⟩) hN
+    · exact mono.lt_iff_lt.symm
+    · change iadd r h (x a) (x b) = x c ↔ iadd r h (g (x a)) (g (x b)) = g (x c)
+      rw [← add, mono.injective.eq_iff]
+    · change Closed r h (x a) ↔ Closed r h (g (x a))
+      constructor
+      · intro c
+        rcases closed_cases r h c with e | ⟨o, e⟩
+        · rw [e, zero]; exact closed_zero r h
+        · rw [e, base]; exact closed_base r h o
+      · intro c
+        rcases closed_cases r h c with e | ⟨o, e⟩
+        · rw [mono.injective (e.trans zero.symm)]; exact closed_zero r h
+        · rw [mono.injective (e.trans (base o).symm)]; exact closed_base r h o
+    · change x a = _ ↔ g (x a) = _
+      rw [← base none, mono.injective.eq_iff, base]
+    · change Ind r h (x a) ↔ Ind r h (g (x a))
+      constructor
+      · intro i
+        obtain ⟨t, e⟩ := (ind_iff r h _).mp i
+        rw [e, show g (pt r h [t]) = pt r h [lift N t] from T _]
+        exact ind_pt r h _
+      · rintro ⟨i1, i2⟩
+        refine ⟨mono.lt_iff_lt.mp (zero.le.trans_lt i1), fun q hq q' hq' => mono.lt_iff_lt.mp ?_⟩
+        rw [add]; exact i2 _ (mono hq) _ (mono hq')
+    · have hj : j < N := hN
+      change imul r h j (x a) = x b ↔ imul r h j (g (x a)) = g (x b)
+      rw [← mul j hj, mono.injective.eq_iff]
+  · intro σ hσ e
+    have e := congrFun e (pt r h [(none, [N])])
+    rw [show g (pt r h [(none, [N])]) = _ from T _, ext_name] at e
+    have e := (pt_eq_iff r h _ _).mp e
+    have e : [((none, norm [skip N N]) : Nm I)] = [(none, norm [N])] := e
+    simp [MainMeasCalc.norm, MainMeasCalc.put, skip] at e
 
 end
 
