@@ -1,0 +1,37 @@
+== Movers
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-33/scratch/Movers.lean:79:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Audit33.least_om' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit33.closed_om' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit33.contains_om' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit33.towD_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit33.gapD_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit33.filled_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit33.closedMovers_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 in 3 s
+== Decomp
+'Audit33.const_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit33.empty_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 in 2 s
+== Agree
+'Audit33.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Stg.one_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Stg.measure_unique_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Stg.unique_of_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@stV_lev : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}}
+  (hE : Ample (typeLT A)) (H : NormalAt V (place c) (typeLT A)) (I : Type u_1) [inst_2 : LinearOrder I]
+  [inst_3 : WellFoundedLT (OI hE H I)] {y : ZFSet.{u_1}}, y ∈ VI hE H I → y ∈ Lev (VI hE H I) (typeLT OI hE H I)
+@measure_unique_explicit : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {V : Set ZFSet.{u_1}} (hE : Ample (typeLT A)) (H : NormalAt V (place c) (typeLT A)) {B : Type u_1}
+  [inst_2 : LinearOrder B] [inst_3 : WellFoundedLT B] {c' : B} {V' : Set ZFSet.{u_1}} (hE' : Ample (typeLT B))
+  (H' : NormalAt V' (place c') (typeLT B)),
+  place c = place c' →
+    ∀ {θ : Cardinal.{u_1}},
+      θ = Order.succ (2 ^ #↑(Iio c)) →
+        ∀ [∀ (a : Stage θ), WellFoundedLT (OI hE H ↑(Iio a))] [∀ (a : Stage θ), WellFoundedLT (OI hE' H' ↑(Iio a))],
+          (Order.succ (2 ^ θ)).ord ≤ typeLT A →
+            (Order.succ (2 ^ θ)).ord ≤ typeLT B → Same (place c) V V' (typeLT A) (typeLT B)
+EXIT 0 in 2 s
