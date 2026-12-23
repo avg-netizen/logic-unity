@@ -1,0 +1,9 @@
+ℹ [6505/6510] Built LogicUnity.CrossRepo.RoadCrossRootWqoZscr (3.1s)
+ℹ [6506/6510] Built LogicUnity.CrossRepo.RoadCrossRootWqoZnote (3.3s)
+ℹ [6507/6510] Built LogicUnity.CrossRepo.RoadCrossRootWqoZmix (3.5s)
+ℹ [6508/6510] Built LogicUnity.CrossRepo.RoadCrossRootWqoZcov (3.5s)
+ℹ [6509/6510] Built LogicUnity.CrossRepo.RoadCrossRootWqoZtree (3.8s)
+⚠ [6510/6510] Built LogicUnity.CrossRepo.RoadCrossRootWqoZlow (2.8s)
+Build completed successfully (6510 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 399772 kB
+Axioms (scratch/Ax.lean): 19 theorems, at most propext, Classical.choice, Quot.sound
