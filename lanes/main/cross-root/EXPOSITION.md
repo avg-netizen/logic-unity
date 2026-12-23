@@ -546,7 +546,7 @@ and two tapes cover each other exactly if they have the same rank [`covP_equiv`,
 
 - For tapes of `OrdP` with ranks below ε₀, P is covered by Q exactly if the canonical tape of P embeds in that of Q row by row [`covP_rows`].
 - A beginning of a tape need not be covered by the tape: there are such tapes with the ranks 2 and ω [`prefix_not_cov`]. A relation that depends only on the ranks and holds between each beginning and its tape holds whenever the rank of P is at most that of Q [`prefix_forces`].
-- If the rank of Q is below ε_1, both relations agree for tapes P, Q of `OrdP` [`both_low`]. In general neither contains the other: for the ranks 1 and ε_1 only `covW` holds, for ε₀ and C only `covP` [`onlyW`, `onlyP`].
+- If the rank of Q is below ε_1, both relations agree for tapes P, Q of `OrdP` [`both_low`]. In general neither contains the other: for the ranks 1 and ε_1 only `covW` holds, for ε₀ and C only `covP` [`onlyW`, `onlyP`]. With the further clause that ε₀ is covered by C, `covW` becomes a larger relation `covL` with the same properties [`covL_rank`, `covL_wqo`]. Whether it contains `covP` is open; it is enough to look at pairs of epsilon numbers [`covP_covL_iff`].
 
 **The class `OrdA`** is defined like `OrdC`, but the blocks from which x·y, x^y and x^x are formed can also be those of `OrdW`. Its membership is decided on valid tapes with a rank [`decOrdA`]. One tape with 24 rows is in `OrdA` and in neither `OrdC` nor `OrdW` [`newA_spec`]. A program compares two tapes, and every answer is right [`cmpJ_spec`]; it is not proved to answer for all pairs of tapes of `OrdA` [`cmpJ_iff` says when it does]. No program is given that names all its tapes.
 
