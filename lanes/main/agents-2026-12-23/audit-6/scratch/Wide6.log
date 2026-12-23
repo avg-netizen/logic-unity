@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.wide_ordK' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wide6 EXIT 0 in 3 s

@@ -7,13 +7,14 @@
 - **`OrdC`** = `JointInput WideC`: all leaves of `OrdK` and all tapes over blocks of `BlkC`, closed under isolated sums, ω-pointers and unary calls backwards. **`OrdP.toC`, `OrdK.toC`**. **`decOrdC`**: decided for `Valid P`, `Ranked P`. `OrdC.low`: every tape has a rank below the height.
 
 ## Ranks
-- **`ordK_ranks`, `ordC_ranks`**: the ranks of `OrdK`, and those of `OrdC`, are exactly the ordinals below the height. So `OrdC` has no rank that `OrdK` lacks (`ordC_ordK`), and every rank of `OrdP` is a rank of `OrdK` (`rankP_ordK`). It has ranks that `OrdP` lacks (`epsT_outP`). `ordC_closed`: closed under +, · and power. These are existence statements.
+- **`ordK_ranks`, `ordC_ranks`**: the ranks of `OrdK`, and those of `OrdC`, are exactly the ordinals below the height. So `OrdC` has no rank that `OrdK` lacks (`ordC_ordK`), and every rank of `OrdP` is a rank of `OrdK` (`rankP_ordK`). It has ranks that `OrdP` lacks: `ε_(zr 1 + s)`, `s < zr 1` (`index_outP`), as that of `epsT`. `ordC_closed`: closed under +, · and power. These are existence statements.
 - **`newT_spec`** (`OpsNew`): as a set of tapes `OrdC` is larger than the union. `newT` (16 rows, block of ω times the cone block `pb epsStep 0`) is in neither class; its rank `zr εF 1` is also the rank of `selfT 0` in `OrdK`.
 
 ## The common notation: names (`OpsUnique`)
-- Terms get names, not conversely: every term with attained letters has exactly one canonical name (`term_name`, existence), while some names have no term (`epsT_outP`). `cmpE_spec` (older) compares any two names.
+- Terms get names, not conversely: every term with attained letters has exactly one canonical name (`term_name`, existence), while some names have no term (`index_outP`). `cmpE_spec` (older) compares any two names.
 - **`canN`** computes the canonical name from any name; **`canN_iff`**: equal exactly for equal ordinals. **`canon_all`**: every ordinal below the height has exactly one canonical name.
-- **`canonK`**: canonical tapes on all of `OrdK`: `canonK_in`, `canonK_rank`, `canonK_iff`, `canonK_idem`.
+- **`canonK`**: canonical tapes on all of `OrdK`: `canonK_in`, `canonK_rank`, `canonK_iff`, `canonK_idem`. The program takes a proof of `OrdK P`. This is another choice than `canonF`, `canonZ`, `canonP`: at the rank C `canonK` has 8 rows, `canonZ` 13
+  [computation, `../audit-6/scratch/Canon6.lean`].
 
 ## From tapes to names (`OpsNames`, `OpsMeet`)
 Relative to a table `A` of blocks of epsilon rank (`AtomsOk epsStep A`); `Cl A` is the closure of 0 and the ranks of the table under + and ω^x.

@@ -1,0 +1,21 @@
+def LogicUnity.CrossRepo.PointerCover.Stack.height : (PointerCover.Stack.K → PointerCover.Stack.K) →
+  LogicUnity.CrossRepo.BOPath.Above.Product.O✝ :=
+fun F => ⨆ n, ceilingAt (PointerCover.Stack.stage F n)
+@height_fixes : ∀ {F : PointerCover.Stack.K → PointerCover.Stack.K} {T : ℕ → Pat},
+  Jumps T F → ∀ (n : ℕ), PointerCover.Stack.stage F n (PointerCover.Stack.height F) = PointerCover.Stack.height F
+epsilon_jump : Jumps epsStep fun x => ε_ x
+Probe6.lean:35:9: warning: `Ordinal.nat_lt_omega0` has been deprecated: Use `Ordinal.natCast_lt_omega0` instead
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.new_ordK' depends on axioms: [propext, Classical.choice, Quot.sound]
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2)]
+true
+3
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.low_no_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+9
+(12, 16, 15, 9)
+cl_seed : (∀ x < ε_ (ε_ 0), Compose.Cl tabS x) ∧ Compose.Cl tabS coreBound
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.newT_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 4, 5], 2)],
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 4, 5], 2)],
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3)],
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3)])
+Probe6 EXIT 0 in 4 s

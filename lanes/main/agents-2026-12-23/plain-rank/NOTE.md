@@ -26,7 +26,7 @@ Also added: citations in section 1; in section 4 `ordK_ranks`, `canon_all`, `Ord
 - That the words and the Lean lines say the same is for the reader to judge; it cannot be proved.
 - Invalid tapes beyond the one example. Section 1 on sums, pointers, "stable" and "isolated" is not repeated in `Plain`.
 - The paragraph on C was compared with the definitions by reading. That these are the definitions of Carlson's paper was not checked against the paper.
-- The guide `cross-root/README.md` does not list the two modules yet: another agent has uncommitted changes in it.
+- The guide `cross-root/README.md` did not list the two modules at that time; since 083ff69 it does.
 
 ## Checks
 `build.sh`: 3381 jobs, EXIT 0 (`scratch/build-summary.log`). Audit of the compiled modules: 9 theorems, each with propext, Classical.choice, Quot.sound only (`scratch/Audit.lean`, `scratch/audit.log`).

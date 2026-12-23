@@ -25,7 +25,7 @@ Different from the audit note:
 - W2: code 0 is worded as "the question has its answer", with what that is for one tape, two tapes and `--write`.
 - `cross-root/README.md`: besides the missing modules there are two new rows, on `OrdC` and on canonical names for `OrdK` (`OpsUnique`).
 
-## Not changed
+## Not changed (the docstrings of the first point were corrected later, 083ff69)
 - Docstrings in other modules with the same unclear words, since only the tool and OpsArith:277 were released: header of `OpsClass` ("they are the least set", U1), header of `OpsTab` and docstring of `expY_calls` (U4),
   header of `WqoEv` ("visits every part ... once", U5), docstring of `Main.reader_tables` ("the quickest reader so far", U9). All are comments; no statement is concerned.
 - The wrong label in `product-table/scratch/M3.lean` (named in the NOTE there). `EXPOSITION.md`. Not on the guide page: `Ops{Nam,Law,NamTape}` and the modules on wider letters `WqoW*`, whose lanes are recent.

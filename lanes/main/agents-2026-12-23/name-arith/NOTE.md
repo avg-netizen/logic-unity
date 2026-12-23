@@ -17,10 +17,11 @@
 - **`lt_mulW`**: `mulW a` is the supremum of the `n • a`. `add_mulW` (x + x·ω = x·ω), `mulW_nsmul` (n > 0), `mulW_add` ((x+y)·ω = max(x,y)·ω), `mulW_mono`, `kind_mulW` (a ≠ 0).
 
 ## Tapes (`OpsNamTape`)
-- `tapeC a`, `ofTape P p`: inverse to each other on canonical tapes. **`tapeC_canon`**: the canonical tapes are exactly the tapes of canonical names.
+- "Canonical" means `canonK`, not `canonZ`. `tapeC a`, `ofTape P p`: inverse to each other on canonical tapes. **`tapeC_canon`**: the canonical tapes are exactly the tapes of canonical names.
 - For tapes with a proof `p : OrdK P` (not used in the run): `sumK`, `timesK`, `omegaK`, `subK`, `predK`, `kindK`. The `_spec` theorems give a result in `OrdK` with the exact rank (`predK_spec` for rank x+1); the `_canon` theorems: the result is its own canonical tape.
 - Laws as equalities of tapes: `sumK_congr`, `sumK_assoc`, `sumK_cancel`, `sumK_subK` (for y ≤ x), `subK_sumK`, `predK_sumK`.
-- `canonK_inflate`, `canonK_pointer`: literal isolated sums and ω-pointers in `OrdK` have the canonical tapes of these operations.
+- `canonK_inflate`, `canonK_pointer`: literal isolated sums and ω-pointers in `OrdK` have the canonical tapes of these operations, if the parts are in `OrdK` too and the left summand,
+  or the body with the base, is stable.
 
 ## Not covered
 - Products and powers in general, ω^x, right cancellation (false for ordinals), natural sum. Tapes of `OrdC` or `OrdP` outside `OrdK`; for those with a name `canonC` gives a tape of `OrdK` to start from.
