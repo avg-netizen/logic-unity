@@ -1,0 +1,3 @@
+'apart_bites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gap_bites' depends on axioms: [propext, Quot.sound]
+'plain' depends on axioms: [propext, Classical.choice, Quot.sound]
