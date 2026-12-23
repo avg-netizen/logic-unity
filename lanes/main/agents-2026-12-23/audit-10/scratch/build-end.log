@@ -1,0 +1,8 @@
+ℹ [11875/11875] Built LogicUnity.CrossRepo.RoadCrossRootPlainWitOld (6.3s)
+info: LogicUnity/CrossRepo/RoadCrossRootPlainWitOld.lean:103:0: 'LogicUnity.CrossRepo.RoadPlainWitOld.full_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootPlainWitOld.lean:104:0: 'LogicUnity.CrossRepo.RoadPlainWitOld.available_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootPlainWitOld.lean:105:0: 'LogicUnity.CrossRepo.RoadPlainWitOld.stem_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootPlainWitOld.lean:106:0: 'LogicUnity.CrossRepo.RoadPlainWitOld.chart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootPlainWitOld.lean:107:0: 'LogicUnity.CrossRepo.RoadPlainWitOld.narrow_calls_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11875 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 537864 kB
