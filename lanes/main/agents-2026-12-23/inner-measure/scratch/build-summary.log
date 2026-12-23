@@ -1,0 +1,15 @@
+✔ [3673/3673] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitInnCode (2.2s)
+Build completed successfully (3673 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 253616 kB
+✔ [3674/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitInnMeas (5.1s)
+Build completed successfully (3674 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 301660 kB
+✔ [3695/3695] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitInnShort (3.4s)
+Build completed successfully (3695 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 311100 kB
+✔ [3696/3696] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitInnNormal (2.5s)
+Build completed successfully (3696 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 273436 kB
+✔ [3697/3697] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitInnLong (3.1s)
+Build completed successfully (3697 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 257460 kB
