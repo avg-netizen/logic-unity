@@ -1,0 +1,7 @@
+build.sh of LogicUnity.CrossRepo.RoadCrossRootOpsNamTape (imports OpsNam, OpsLaw), 2026-12-23
+ℹ [6305/6307] Built LogicUnity.CrossRepo.RoadCrossRootOpsNam (4.9s)
+ℹ [6306/6307] Built LogicUnity.CrossRepo.RoadCrossRootOpsLaw (4.2s)
+ℹ [6307/6307] Built LogicUnity.CrossRepo.RoadCrossRootOpsNamTape (4.3s)
+Build completed successfully (6307 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 335400 kB
+audit: 138 declarations, 135 with at most propext, Classical.choice, Quot.sound, 3 with none (OpsAudit5.lean)
