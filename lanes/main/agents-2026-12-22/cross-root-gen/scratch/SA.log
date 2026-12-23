@@ -1,0 +1,6 @@
+[(true, 0, some 2), (true, 1, some 5), (true, 2, some 6), (true, 2, none), (true, 3, none), (true, 4, none),
+  (true, 4, none), (true, 3, none), (true, 6, none), (true, 3, none), (true, 5, none), (true, 4, none), (true, 4, none),
+  (true, 4, none)]
+[(true, 0, some 2), (true, 1, some 5), (true, 2, some 6), (true, 2, none), (true, 3, none), (true, 4, none),
+  (true, 4, none), (true, 3, none), (true, 6, none), (true, 3, none), (true, 5, none), (true, 4, none), (true, 4, none),
+  (true, 4, none)]

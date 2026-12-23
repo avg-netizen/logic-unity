@@ -1,0 +1,13 @@
+rows 68 47 86
+treeF 3 sameT true
+treeF 3 sameT 2167 ms
+treeF 3 sameC true
+treeF 3 sameC 391 ms
+treeF 3 sameL true
+treeF 3 sameL 34590 ms
+treeF 3 repT 1 true
+treeF 3 repT 1 247 ms
+treeF 0 ptrE true
+treeF 0 ptrE 223 ms
+treeF 60 mixT true
+treeF 60 mixT 303 ms

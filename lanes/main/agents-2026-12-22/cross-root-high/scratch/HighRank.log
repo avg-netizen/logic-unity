@@ -1,0 +1,132 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:73:7: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:73:10: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:73:13: warning: Variable name `y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:75:4: warning: Variable name `j` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:75:9: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:75:12: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:75:15: warning: Variable name `y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:156:7: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:156:10: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:157:4: warning: Variable name `j` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:157:9: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:157:12: warning: Variable name `y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:232:7: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:233:4: warning: Variable name `j` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:233:9: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:263:7: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:263:10: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:263:13: warning: Variable name `y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:265:4: warning: Variable name `j` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:265:9: warning: Variable name `F` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:265:12: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:265:15: warning: Variable name `y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:270:10: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:272:4: warning: Variable name `j` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:272:12: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-high/scratch/HighRank.lean:274:0: warning: automatically included section variable(s) unused in theorem `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.one_pow`:
+  m
+  i
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit m i in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

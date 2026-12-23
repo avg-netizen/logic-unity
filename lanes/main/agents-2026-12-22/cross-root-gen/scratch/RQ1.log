@@ -1,0 +1,7 @@
+gap (some (0, 17)) 158 ms
+gap2 (some (1, 30)) 196 ms
+c1 (some (0, 30)) 61 ms
+cz (some (0, 30)) 38 ms
+w1 (some (0, 52)) 462 ms
+w2 (some (0, 41)) 2517 ms
+w3 (some (0, 34)) 79 ms

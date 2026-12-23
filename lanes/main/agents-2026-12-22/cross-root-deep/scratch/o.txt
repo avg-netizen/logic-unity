@@ -1,0 +1,38 @@
+PtrEx.lean:27:22: error(lean.unknownIdentifier): Unknown identifier `ins0`
+PtrEx.lean:28:40: error(lean.unknownIdentifier): Unknown identifier `ins1`
+PtrEx.lean:29:26: error(lean.unknownIdentifier): Unknown identifier `sd.rows`
+PtrEx.lean:31:27: error(lean.unknownIdentifier): Unknown identifier `sd`
+PtrEx.lean:31:30: error(lean.unknownIdentifier): Unknown identifier `ins1`
+PtrEx.lean:33:60: error: Tactic `decide` failed for proposition
+  (ptrTree ptrE ptrS).isSome = true
+because its `Decidable` instance
+  instDecidableEqBool (ptrTree ptrE ptrS).isSome true
+did not reduce to `isTrue` or `isFalse`.
+Reduction got stuck at the `Decidable` instance
+  match (ptrTree ptrE ptrS).isSome, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+PtrEx.lean:37:13: error: Tactic `decide` failed for proposition
+  ptrE ≠ ptrS.rows
+because its `Decidable` instance
+  instDecidableNot
+did not reduce to `isTrue` or `isFalse`.
+Reduction got stuck at the `Decidable` instance
+  match ptrE with
+  | [] =>
+    match ptrS.rows with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match ptrS.rows with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | isTrue hab =>
+        match as.hasDecEq bs with
+        | isTrue habs => isTrue ⋯
+        | isFalse nabs => isFalse ⋯
+      | isFalse nab => isFalse ⋯
+PtrEx EXIT 1 in 2 s

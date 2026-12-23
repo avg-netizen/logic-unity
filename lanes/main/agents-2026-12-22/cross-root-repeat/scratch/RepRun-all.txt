@@ -1,0 +1,21 @@
+rows 46 91 69
+treeF 3 repT 1 true
+treeF 3 repT 1 253 ms
+treeF 3 repD true
+treeF 3 repD 7719 ms
+treeF 3 repC true
+treeF 3 repC 2650 ms
+treeF 3 betT true
+treeF 3 betT 6413 ms
+treeF 3 overT true
+treeF 3 overT 472 ms
+treeF 3 overL true
+treeF 3 overL 2495 ms
+treeF 0 ptrE true
+treeF 0 ptrE 214 ms
+treeF 0 deepL true
+treeF 0 deepL 154 ms
+treeF 60 mixT true
+treeF 60 mixT 300 ms
+RepRun EXIT 0 in 24 s
+22:50:28

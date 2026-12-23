@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.plain_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.norm_trees' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.plain_amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.norm_shut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.plain_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.plain_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

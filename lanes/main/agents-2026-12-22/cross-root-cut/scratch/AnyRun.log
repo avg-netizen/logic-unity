@@ -1,0 +1,19 @@
+rows 90 68 90
+treeF 3 betT true
+treeF 3 betT 5910 ms
+treeF 3 twcT true
+treeF 3 twcT 4244 ms
+treeF 3 outT true
+treeF 3 outT 8136 ms
+treeF 3 highT true
+treeF 3 highT 6788 ms
+treeF 3 overT true
+treeF 3 overT 467 ms
+treeF 3 overL true
+treeF 3 overL 2509 ms
+treeF 0 ptrE true
+treeF 0 ptrE 219 ms
+treeF 0 deepL true
+treeF 0 deepL 158 ms
+treeF 60 mixT true
+treeF 60 mixT 294 ms
