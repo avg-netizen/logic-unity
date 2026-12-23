@@ -124,7 +124,7 @@ S (0,1,2,3,4,5)/3 (0,1,2,3,5,6)/3 (3,5,6,7)(3,5,6,7,8)      (7 rows)   rank: e_0
 the tape of C above                                         (8 rows)   rank: C     shortest tape: the tape itself; canonical tape: 13 rows
 ```
 
-The words "of the class" are needed: ε₀ is also the rank of a valid tape with 5 rows outside the class [`seed_shorter`], and for other ranks the difference has no bound [`shorter_outside`; appendix B.8].
+The words "of the class" are needed: ε₀ is also the rank of a valid tape with 5 rows outside the class [`seed_shorter`], and for other ranks the difference has no bound [`shorter_both`; appendix B.8].
 
 Appendix B has more on this class: a polynomial bound for the calls of the program, but not for its time; when two trees write the same rows; and a well-quasi-order on the blocks that respects the ranks.
 
@@ -232,7 +232,7 @@ For example h_ω(n) = n + 2^(n+1) [`hardy_omega`], and h_(u+v) is h_u after h_v 
 **How long a tape runs.** Let a tape run with a counter k: apply the rules until two rows are left, and under rule 4 take call k. For every tape with a rank the run ends [`run_ends`]. Let x be the rank, let the tape be reached from the chain, and let the counter start at n.
 
 - If only rule 3 raises the counter, by 1, it ends at h_x(n) [`run_name`].
-- If every step raises it by 1, it ends at n plus the number of steps. This is at least h_x(n) [`steps_name`]. It is not determined by the rank [`full_not_rank`], and no upper bound is proved.
+- If every step raises it by 1, it ends at n plus the number of steps. This is at least h_x(n) [`steps_name`]. It is not determined by the rank [`full_not_rank`]. In the chain cones, for ranks from ω on, it is below a value of the fast-growing function of the same rank [`run_chain_name`]; for other roots only the existence of an upper bound is proved [`run_upper_ex`].
 
 For n = 0 and one tape of each rank, built from the stem by sums and ω-pointers, one gets [`small_ranks`, `steps_small`, `run_tapWW`, `run_tapW2`].
 
@@ -398,7 +398,7 @@ It follows that ε_(ω^ω) is a rank of the class, and that ε_(ω^ω+1) and ε_
 
 The words "of the class" are needed. The following tapes are outside the class [`half_not_class`, `seed_not_class`], and nothing here says that they are the shortest of all.
 
-- For every m > 0 there is a valid stable tape of rank ε_(2m) with 2m+7 rows, while every tape of the class with this rank has at least 4m+6 [`half_nat`, `shorter_outside`]. So the difference has no bound.
+- For every m > 0 there is a valid stable tape of rank ε_(2m) with 2m+7 rows, while a shortest tape of the class with this rank has 4m+6 [`half_nat`, `shorter_both`]. So the difference has no bound.
 - There is a valid stable tape of rank ε₀ with 5 rows; the class needs 6 [`seed_shorter`].
 
 ```

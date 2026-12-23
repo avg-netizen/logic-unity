@@ -13,7 +13,7 @@ long tape, so the short tape is in `OrdZ` by `back`.
   So `2m+7` rows for `ε_(2m)` (class `4m+6`) and `2m+5` rows for `ε_(2m-1)` (class `4m+4`).
 - `seed_joint`: `RankWidth.seed` (rank `ε₀`, 5 rows) is in `OrdZ` and not in the recursive class; the class needs 6 rows.
 - `joint_gap`: for every `n` there is a rank at which `OrdZ` has a stable tape at least `n` rows shorter than every tape of the recursive class. The statement does not say that the recursive class has a tape of this rank, and without that it is empty: it holds
-  already at rank 1 (`gap_empty`). With such a tape it is `joint_gap_both`, from `eps_joint` and `class_ranks` (both in `../audit-7/scratch/Gap7.lean` [Lean], not in the library).
+  already at rank 1 (`gap_empty`). With such a tape it is `joint_gap_both`, from `eps_joint` and `class_ranks` (both in `RoadCrossRootUniqGap`).
 
 The Lean theorem gives a tape of the length of `half_nat` and `half_tape` with the stated properties. It does not say that the tape chosen inside the proofs of those two
 theorems is this one (they only state that a tape exists).

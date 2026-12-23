@@ -12,7 +12,7 @@
 ## 2. Rows
 - **`slow_prefix`**: for a root `P`, a proper prefix with at least two rows has a smaller value, for every `n`.
 - **`rows_le_slow`**: `|P| ≤ G_P n + 2`; **`rows_call`**: `|call n of P| ≤ G_P n + 2`. For every root and every `n`, not only for chain cones.
-- `rows_omega`: equality for all `n` at rank ω. `rows_square`: ω², `2·2^(n+1)+2` rows, value `(2^(n+1))²`. **`rows_ww`**: ω^ω, with `r = rows - 3` the value is `r^r`.
+- `rows_omega`: equality for all `n` for one tape of rank ω, the ω-pointer of a leaf; not for every tape of rank ω (`rows_omega_strict`, eighth audit). `rows_square`: `tapW2` of rank ω², `2·2^(n+1)+2` rows, value `(2^(n+1))²`. **`rows_ww`**: `wwT` of rank ω^ω, with `r = rows - 3` the value is `r^r`.
 - **No equation**: `rows_not_value`: two limit tapes of one chain cone, both with value 16 at `n = 1`, whose calls 1 have 10 and 12 rows. `rows_not_rank`: two tapes of one rank in one chain cone, equal values for all `n`, 7 and 8 rows.
 - In the other direction only `slow_rows_ex`: some function of rows and `n` bounds the values on all valid ranked tapes. Existence, by finiteness; nothing is computed.
 
@@ -26,7 +26,7 @@
 - **`run_chain_fast`** (`x ≥ ω`): `run + 4 ≤ F_x (m²+3m+4)`, `F_x` the fast-growing function of the same rank (`fastT P`). `steps_chain`: the number of steps. **`run_chain_name`**: `H_u k ≤ run` and `run + 4 ≤ F_u (m²+3m+4)`.
 
 ## Runs [Computation]
-`scratch/w3.py` (Python port `bp.py` of `RawBLP` from `transient-chains`, chain roots in `cone.py`): 157 tapes of the cone of `family epsStep 0` with at most 14 rows; the two stretch bounds held on all, the largest ratio steps/rows was 0.8, the largest rows/L² was 0.34. On the 37 tapes where `G(0)` was computed, `rows ≤ G+2` held. `scratch/w1.py`, prefixes and calls from three roots: 13 steps at 13 rows and 16 at 16 rows, so the bound `3L/2` is not far off; it is not shown to be attained. `scratch/T1.lean`: `slowT` gives 4, 256 at ω^ω and 64 at ω², as the theorems say.
+`scratch/w3.py` (Python port `bp.py` of `RawBLP` from `transient-chains`, chain roots in `cone.py`): 157 tapes of the cone of `family epsStep 0` with at most 14 rows; the two stretch bounds held on all, the largest ratio steps/rows was 0.8, the largest rows/L² was 0.33. On the 37 tapes where `G(0)` was computed, `rows ≤ G+2` held. `scratch/w1.py`, prefixes and calls from three roots: 13 steps at 13 rows and 16 at 16 rows, so the bound `3L/2` is not far off; it is not shown to be attained. `scratch/T1.lean`: `slowT` gives 4, 256 at ω^ω and 64 at ω², as the theorems say.
 
 ## Not covered
 - **The gap between `H_x` and `F_x`** in the chain cones. A bound by a Hardy function of an explicit ordinal such as `ω³·x` was not proved: it needs the sequences of such products on all names.

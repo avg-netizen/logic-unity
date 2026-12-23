@@ -1,0 +1,12 @@
+UniqGap: 13 constants, 12 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+PlainWit: 18 constants, 14 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+PlainWitRun: 4 constants, 3 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+PlainWitLimit: 24 constants, 21 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+PlainWitSlow: 9 constants, 5 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsSlow: 61 constants, 53 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsSlowName: 38 constants, 30 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsUpper: 57 constants, 50 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsStretch: 396 constants, 378 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsChainRun: 34 constants, 29 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsSlowEx: 13 constants, 10 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+Axioms8 EXIT 0 in 3 s

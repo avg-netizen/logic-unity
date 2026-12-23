@@ -9,11 +9,11 @@ Grades: m = matches, U = unclear or a hypothesis missing, W = wrong as written, 
 
 ## (a) Wrong
 - **W1 `joint_gap` does not show that the difference has no bound.** It says: for every n there are P in `OrdZ` and its rank x such that every recursive tape of rank x has at least n rows more. It does not say that a recursive tape of rank x exists. At rank 1 none exists
-  (`class_not_one`), so the statement holds there for every n with P the stem (`gap_empty` [Lean]). What was meant is true: **`joint_gap_both`** [Lean] has the recursive tape too, from `eps_joint` and `class_ranks`. Both in `scratch/Gap7.lean`, three usual axioms, not in the library.
+  (`class_not_one`), so the statement holds there for every n with P the stem (`gap_empty` [Lean]). What was meant is true: **`joint_gap_both`** [Lean] has the recursive tape too, from `eps_joint` and `class_ranks`. Both in `scratch/Gap7.lean`, three usual axioms; since audit-8 in the library, `RoadCrossRootUniqGap`.
   Same remark, not an error: "the class needs 2n+6" in `eps_joint`, `digit_joint`, `seed_joint` is a lower bound only; that the class has the ranks ε_n is `class_ranks` (`class_eps` in `Gap7.lean`).
 - **W2** name-parts/NOTE.md cites `ord_leadP`, which does not exist; the theorem is `ord_headP`.
 - **W3** LOG (tape-hardy): "for every ranked tape … if only rule 3 raises k, it ends exactly at the Hardy function of the rank". `run_hardy` needs a `Root R` and P in its cone, and the Hardy function is the one along `coneSeq R`. Without a common cone the sentence is false:
-  two tapes of `OrdK` of rank ω end at k+2^(k+1) and k+2^(k+1)+1 (**`run_two_seqs`** [Lean], `Gap7.lean`). The note of the lane has the hypothesis.
+  two tapes of `OrdK` of rank ω end at k+2^(k+1) and k+2^(k+1)+1 (**`run_two_seqs`** [Lean], `Gap7.lean`; since audit-8 `RoadCrossRootPlainWitRun`). The note of the lane has the hypothesis.
 
 ## (b) Unclear
 - **U1** `run_strict` needs `Root P`; `run_lt` compares two tapes of one cone. **U2** `steps_small`: the counts 1, 2, 3, 6, 20, 135 are for the run in which every step raises k.

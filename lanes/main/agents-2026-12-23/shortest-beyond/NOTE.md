@@ -19,7 +19,7 @@ Outside the cones the class is not shortest:
   `H ++ B ++ [([|H|+1, n+1, n+2], 1)]`, `n = |H ++ B|`, is valid, stable and has rank `a`. One row for a second copy.
 - `half_tape`: if `f < ω^ω` and the last digit of `f` is `(X, 2m)`, `m > 0`, there is a valid stable tape of rank `ε_f`,
   extending `stem`, with `m(2+|X|) - 1` rows fewer than the class.
-- `half_nat`: at `ε_(2m)`, `m > 0`: `2m+7` rows, the class needs `4m+6`. `gap_unbounded`: the saving has no bound.
+- `half_nat`: at `ε_(2m)`, `m > 0`: `2m+7` rows, the class needs `4m+6`. `gap_unbounded`: against the length of `stem ++ tapeS (.low f)` the saving has no bound. That this tape is a shortest one of the class at its rank is `class_least` in `RoadCrossRootUniqGap`; both together: `shorter_both`.
 - `seed_shorter`: `RankWidth.seed` (older module `RankWidthSeed`) has rank `ε₀` and 5 rows; the class needs 6.
 - `short_outside`, `seed_outside`: a tape of rank `ε_f` shorter than the class is reached from no `family T n`.
 
