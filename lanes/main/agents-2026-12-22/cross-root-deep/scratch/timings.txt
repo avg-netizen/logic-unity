@@ -1,0 +1,9 @@
+rows 47 46 114
+treeF 0 ptrE true
+treeF 0 ptrE 251 ms
+treeF 0 deepL true
+treeF 0 deepL 145 ms
+treeC 60 mixT true
+treeC 60 mixT 302 ms
+treeF 0 deepT true
+treeF 0 deepT 23294 ms

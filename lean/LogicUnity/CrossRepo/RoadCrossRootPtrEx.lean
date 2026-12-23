@@ -1,4 +1,5 @@
 import LogicUnity.CrossRepo.RoadCrossRootPtrRead
+import LogicUnity.CrossRepo.RoadCrossRootTreeEx
 
 /-!
 # CROSS-ROOT: an interior pointer inside a mixed word

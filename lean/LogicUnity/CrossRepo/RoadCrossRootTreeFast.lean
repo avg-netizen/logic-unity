@@ -51,12 +51,42 @@ def Wd.trees : Wd → List Tr
   | .sm s _ _ => s.trees
   | .cat a b => a.trees ++ b.trees
   | .cap _ a => a.trees
+  | .inn _ a => a.trees
+  | .ptr _ a b => a.trees ++ b.trees
 
 /-- The largest part or letter of a word, if it is larger than `D`. -/
 def Wd.max (D : Desc) (e : Wd) : Option Tr :=
   (e.trees.foldl (fun (b : Option Tr × Desc) X => match X.desc.bind asExpr with
     | none => b
     | some w => if cmpG b.2 (pureD w) == .lt then (some X,pureD w) else b) (none,D)).1
+
+/-- The cuts of a word into two words. -/
+def Wd.splits : Wd → List (Wd × Wd)
+  | .cat a b => (a,b) :: ((Wd.splits a).map (fun t => (t.1,.cat t.2 b)) ++
+      (Wd.splits b).map (fun t => (.cat a t.1,t.2)))
+  | _ => []
+
+theorem Wd.splits_inc : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k = some c →
+    ∀ t ∈ e.splits, (∃ c, t.1.inc D k = some c) ∧ ∃ c, t.2.inc D k = some c
+  | .one _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .put _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .sm _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .cap _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .inn _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .ptr _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .cat a b, D, k, c, h, t, m => by
+    rw [Wd.inc] at h
+    obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨y,hy,_⟩ := Option.map_eq_some_iff.mp h
+    rcases List.mem_cons.mp m with rfl|m
+    · exact ⟨⟨x,hx⟩,y,hy⟩
+    rcases List.mem_append.mp m with m|m
+    · obtain ⟨t,m',rfl⟩ := List.mem_map.mp m
+      obtain ⟨p,q,hq⟩ := Wd.splits_inc a hx t m'
+      exact ⟨p,cnfAdd q y,by rw [Wd.inc,hq,Option.bind_some,hy]; rfl⟩
+    · obtain ⟨t,m',rfl⟩ := List.mem_map.mp m
+      obtain ⟨⟨p,hp⟩,q⟩ := Wd.splits_inc b hy t m'
+      exact ⟨⟨cnfAdd x p,by rw [Wd.inc,hx,Option.bind_some,hp]; rfl⟩,q⟩
 
 def catT : List (ℕ × Wd) → Option Wd
   | [] => none
@@ -89,7 +119,15 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
     if r = nodeRow a pos ∧ st.any (fun p => p.1 == a) then
       (catT (st.takeWhile fun p => decide (a ≤ p.1))).bind fun w => w.big.bind fun s =>
         scanT n g f (pos+1) rs ((a,.cap s w)::st.dropWhile fun p => decide (a ≤ p.1))
-    else
+    else match (match st with
+      | (a0,.cap s w)::st' => if r = nodeRow a pos ∧ a0 < a then
+          if a+1 = pos then some ((a0,Wd.inn s w)::st') else
+            (w.splits.find? fun q => (q.1.den a0).length == a-a0).map fun q =>
+              (a0,Wd.ptr s q.1 q.2)::st'
+          else none
+      | _ => none : Option (List (ℕ × Wd))) with
+    | some st' => scanT n g f (pos+1) rs st'
+    | none =>
       (spsAt g pos (r::rs)).findSome? fun x =>
         let s := x.1
         let l := x.2
@@ -114,7 +152,7 @@ def guessT (n : ℕ) : ℕ → Pat → Option Tr
       (scanT n g (S.length+1) (4+m) S []).bind fun w => w.big.bind fun s =>
         (g (U.take m)).bind fun B =>
           let t := match o, B.desc.bind w.max with
-            | .opn, _ => Tr.row o B s w
+            | .opn, some X => if w.shut then Tr.big o B X s w else Tr.row o B s w
             | _, none => Tr.row o B s w
             | _, some X => Tr.big o B X s w
           if t.desc.isSome then some t else none
@@ -200,6 +238,16 @@ theorem Wd.at_ev : ∀ e : Wd, ∃ N, ∀ n, N ≤ n → e.At n
     obtain ⟨a,h⟩ := s.at_ev
     obtain ⟨b,k⟩ := x.at_ev
     exact ⟨max a b,fun n l => by rw [Wd.At]; exact ⟨h n (by omega),k n (by omega)⟩⟩
+  | .inn s x => by
+    obtain ⟨a,h⟩ := s.at_ev
+    obtain ⟨b,k⟩ := x.at_ev
+    exact ⟨max a b,fun n l => by rw [Wd.At]; exact ⟨h n (by omega),k n (by omega)⟩⟩
+  | .ptr s x y => by
+    obtain ⟨a,h⟩ := s.at_ev
+    obtain ⟨b,k⟩ := x.at_ev
+    obtain ⟨c,m⟩ := y.at_ev
+    exact ⟨max a (max b c),fun n l => by
+      rw [Wd.At]; exact ⟨h n (by omega),k n (by omega),m n (by omega)⟩⟩
 end
 
 /-- **The reader settles on the class**, with the right description. -/

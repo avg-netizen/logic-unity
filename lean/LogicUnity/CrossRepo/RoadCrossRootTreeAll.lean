@@ -4,8 +4,9 @@ import LogicUnity.CrossRepo.RoadCrossRootTreeFast
 # CROSS-ROOT: the recursive class contains the earlier trees and every closing over described steps
 
 `Syn.tr`: every described tree of the earlier class has the same rows and description here.
-`every_row`: a closing or smallest interior row over any word of described steps, the ε-step
-included, over a described base, is a described tree, whatever the size of parts and letters.
+`every_row`: a closed row over any word of described steps, the ε-step included, over a described
+base, is a described tree, whatever the size of parts and letters. The row may have an interior
+pointer to any cut of the word, and so may the closed rows inside the word.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
@@ -199,6 +200,8 @@ def Wd.Small (D : Desc) : Wd → Prop
   | .sm s X n => ∃ f, smallG n X = some f ∧ SmallAt D s [(none,f)]
   | .cat a b => a.Small D ∧ b.Small D
   | .cap _ a => a.Small D
+  | .inn _ a => a.Small D
+  | .ptr _ a b => a.Small D ∧ b.Small D
 
 def SLt : SKey → SKey → Prop
   | none, some _ => True
@@ -291,25 +294,60 @@ structure Top (D : Desc) (e e' : Wd) (s : Sp) (k : SKey) (c : Cnf) : Prop where
   inc : e'.inc D k = some c
   sum : SmallT D k c
   low : ∀ k', KGoodS k' → SLt k k' → e'.inc D k' = some []
+  shut : e'.shut = e.shut
+  one : e.shut = true → e'.fin k = true ∧ opAmt .opn c = some c
+
+theorem opAmt_mul {f : NONote} (h : 0 < f) (c : Cnf) :
+    opAmt .opn (cnfMulPow c f) = some (cnfMulPow c f) := by
+  refine if_pos (List.all_eq_true.mpr fun d m => ?_)
+  rcases d with ⟨_|w,e⟩
+  · have q : (0:NONote) < e := pos_mul h c e m
+    simpa using q
+  · rfl
+
+theorem Top.cat {a b a' b' : Wd} {s s1 : Sp} {k k1 : SKey} {c c1 : Cnf} (t : Top D a a' s k c)
+    (t1 : Top D b b' s1 k1 c1) : ∃ s2 k2 c2, Top D (.cat a b) (.cat a' b') s2 k2 c2 ∧
+      ∃ x y, a'.inc D k2 = some x ∧ b'.inc D k2 = some y ∧ cnfAdd x y = c2 := by
+  have g := (s.jumps t.key).1
+  have g1 := (s1.jumps t1.key).1
+  have den : Wd.den (.cat a' b') = Wd.den (.cat a b) := by rw [Wd.den,Wd.den,t.den,t1.den]
+  have has : ∀ X, Wd.has X (.cat a' b') = Wd.has X (.cat a b) := fun X => by
+    rw [Wd.has,Wd.has,t.has,t1.has]
+  rcases slt_total g g1 with l|rfl|l
+  · refine ⟨s1,k1,c1,⟨den,has,t1.key,t1.small,?_,t1.sum,fun k' g' l' => ?_,rfl,fun q => by cases q⟩,
+      _,_,t.low k1 g1 l,t1.inc,add_nil_left _⟩
+    · rw [Wd.inc,t.low k1 g1 l,Option.bind_some,t1.inc,Option.map_some,add_nil_left]
+    · rw [Wd.inc,t.low k' g' (l.trans l'),Option.bind_some,t1.low k' g' l']; rfl
+  · refine ⟨s,k,cnfAdd c c1,⟨den,has,t.key,t.small,?_,t.sum.add t1.sum,fun k' g' l' => ?_,rfl,
+      fun q => by cases q⟩,_,_,t.inc,t1.inc,rfl⟩
+    · rw [Wd.inc,t.inc,Option.bind_some,t1.inc]; rfl
+    · rw [Wd.inc,t.low k' g' l',Option.bind_some,t1.low k' g' l']; rfl
+  · refine ⟨s,k,c,⟨den,has,t.key,t.small,?_,t.sum,fun k' g' l' => ?_,rfl,fun q => by cases q⟩,
+      _,_,t.inc,t1.low k g l,rfl⟩
+    · rw [Wd.inc,t.inc,Option.bind_some,t1.low k g l]; rfl
+    · rw [Wd.inc,t.low k' g' l',Option.bind_some,t1.low k' g' (l.trans l')]; rfl
 
 /-- **Every word of small steps has a sum in its largest step.** -/
 theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
   | .one s, h => by
     obtain ⟨k,hk,sk,l,f⟩ := h
     have g := (s.jumps hk).1
-    refine ⟨.one s,s,k,_,rfl,fun _ => rfl,hk,sk,?_,⟨l,f,Bool.false_ne_true⟩,fun k' g' lt => ?_⟩
+    refine ⟨.one s,s,k,_,rfl,fun _ => rfl,hk,sk,?_,⟨l,f,Bool.false_ne_true⟩,fun k' g' lt => ?_,rfl,
+      fun q => by cases q⟩
     · rw [Wd.inc,hk,Option.bind_some,absorbS_same g]
     · rw [Wd.inc,hk,Option.bind_some,absorbS_low g' g sk l lt]
   | .put s X, h => by
     obtain ⟨w,hw,k,hk,sk,l,f⟩ := h
     have g := (s.jumps hk).1
-    refine ⟨.put s X,s,k,_,rfl,fun _ => rfl,hk,sk,?_,⟨l,f,Bool.false_ne_true⟩,fun k' g' lt => ?_⟩
+    refine ⟨.put s X,s,k,_,rfl,fun _ => rfl,hk,sk,?_,⟨l,f,Bool.false_ne_true⟩,fun k' g' lt => ?_,rfl,
+      fun q => by cases q⟩
     · rw [Wd.inc,hk,Option.bind_some,hw,Option.bind_some,absorbS_same g]
     · rw [Wd.inc,hk,Option.bind_some,hw,Option.bind_some,absorbS_low g' g sk l lt]
   | .sm s X n, h => by
     obtain ⟨t,ht,k,hk,sk,l,f⟩ := h
     have g := (s.jumps hk).1
-    refine ⟨.sm s X n,s,k,_,rfl,fun _ => rfl,hk,sk,?_,⟨l,f,Bool.false_ne_true⟩,fun k' g' lt => ?_⟩
+    refine ⟨.sm s X n,s,k,_,rfl,fun _ => rfl,hk,sk,?_,⟨l,f,Bool.false_ne_true⟩,fun k' g' lt => ?_,rfl,
+      fun q => by cases q⟩
     · rw [Wd.inc,hk,Option.bind_some,ht,Option.bind_some,absorbS_same g]
     · rw [Wd.inc,hk,Option.bind_some,ht,Option.bind_some,absorbS_low g' g sk l lt]
   | .cap _ a, h => by
@@ -317,7 +355,18 @@ theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
     obtain ⟨a',s,k,c,t⟩ := small_top a h
     have g := (s.jumps t.key).1
     refine ⟨.cap s a',s,k,cnfMulPow c nOne,by rw [Wd.den,Wd.den,t.den],t.has,t.key,t.small,?_,
-      t.sum.mul _,fun k' g' lt => ?_⟩
+      t.sum.mul _,fun k' g' lt => ?_,rfl,fun _ => ⟨by rw [Wd.fin,key_fin t.key,sameS_refl g],
+        opAmt_mul nOne_pos c⟩⟩
+    · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,absorbS_same g]
+    · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,
+        absorbS_low g' g t.small (t.sum.mul _).lead lt]
+  | .inn _ a, h => by
+    rw [Wd.Small] at h
+    obtain ⟨a',s,k,c,t⟩ := small_top a h
+    have g := (s.jumps t.key).1
+    refine ⟨.inn s a',s,k,cnfMulPow c omegaNote,by rw [Wd.den,Wd.den,t.den],t.has,t.key,t.small,?_,
+      t.sum.mul _,fun k' g' lt => ?_,rfl,fun _ => ⟨by rw [Wd.fin,key_fin t.key,sameS_refl g],
+        opAmt_mul omega_pos_note c⟩⟩
     · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,absorbS_same g]
     · rw [Wd.inc,t.key,Option.bind_some,t.inc,Option.bind_some,if_neg t.sum.ne,
         absorbS_low g' g t.small (t.sum.mul _).lead lt]
@@ -325,33 +374,34 @@ theorem small_top : ∀ e : Wd, e.Small D → ∃ e' s k c, Top D e e' s k c
     rw [Wd.Small] at h
     obtain ⟨a',s,k,c,t⟩ := small_top a h.1
     obtain ⟨b',s1,k1,c1,t1⟩ := small_top b h.2
-    have g := (s.jumps t.key).1
-    have g1 := (s1.jumps t1.key).1
-    have den : Wd.den (.cat a' b') = Wd.den (.cat a b) := by rw [Wd.den,Wd.den,t.den,t1.den]
-    have has : ∀ X, Wd.has X (.cat a' b') = Wd.has X (.cat a b) := fun X => by
-      rw [Wd.has,Wd.has,t.has,t1.has]
-    rcases slt_total g g1 with l|rfl|l
-    · refine ⟨.cat a' b',s1,k1,c1,den,has,t1.key,t1.small,?_,t1.sum,fun k' g' l' => ?_⟩
-      · rw [Wd.inc,t.low k1 g1 l,Option.bind_some,t1.inc,Option.map_some,add_nil_left]
-      · rw [Wd.inc,t.low k' g' (l.trans l'),Option.bind_some,t1.low k' g' l']; rfl
-    · refine ⟨.cat a' b',s,k,cnfAdd c c1,den,has,t.key,t.small,?_,t.sum.add t1.sum,fun k' g' l' => ?_⟩
-      · rw [Wd.inc,t.inc,Option.bind_some,t1.inc]; rfl
-      · rw [Wd.inc,t.low k' g' l',Option.bind_some,t1.low k' g' l']; rfl
-    · refine ⟨.cat a' b',s,k,c,den,has,t.key,t.small,?_,t.sum,fun k' g' l' => ?_⟩
-      · rw [Wd.inc,t.inc,Option.bind_some,t1.low k g l]; rfl
-      · rw [Wd.inc,t.low k' g' l',Option.bind_some,t1.low k' g' (l.trans l')]; rfl
+    obtain ⟨s2,k2,c2,t2,_⟩ := t.cat t1
+    exact ⟨_,s2,k2,c2,t2⟩
+  | .ptr _ a b, h => by
+    rw [Wd.Small] at h
+    obtain ⟨a',s,k,c,t⟩ := small_top a h.1
+    obtain ⟨b',s1,k1,c1,t1⟩ := small_top b h.2
+    obtain ⟨s2,k2,c2,t2,x,y,hx,hy,e⟩ := t.cat t1
+    have g := (s2.jumps t2.key).1
+    refine ⟨.ptr s2 a' b',s2,k2,cnfMulPow c2 omegaNote,by rw [Wd.den,Wd.den,t.den,t1.den],t2.has,
+      t2.key,t2.small,?_,t2.sum.mul _,fun k' g' lt => ?_,rfl,fun _ =>
+        ⟨by rw [Wd.fin,key_fin t2.key,sameS_refl g],opAmt_mul omega_pos_note c2⟩⟩
+    · rw [Wd.inc,t2.key,Option.bind_some,hx,Option.bind_some,hy,Option.bind_some,e,
+        if_neg t2.sum.ne,absorbS_same g]
+    · rw [Wd.inc,t2.key,Option.bind_some,hx,Option.bind_some,hy,Option.bind_some,e,
+        if_neg t2.sum.ne,absorbS_low g' g t2.small (t2.sum.mul _).lead lt]
 
 /-! ## Any word of described steps -/
 
 /-- The rows over a word with a sum in its largest step, over the base `N`. -/
-theorem fin_some {k : SKey} (sk : SmallS D k) (t : SmallT D k c) (ho : o ≠ .opn) :
+theorem fin_some {k : SKey} (sk : SmallS D k) (t : SmallT D k c)
+    (ho : o ≠ .opn ∨ opAmt .opn c = some c) :
     (finS o k D c).isSome = true := by
   unfold finS
   rw [if_neg t.ne]
   cases k with
   | none =>
     cases o with
-    | opn => exact absurd rfl ho
+    | opn => rw [ho.resolve_left fun q => q rfl]; rfl
     | cls => rfl
     | inn => rfl
   | some k =>
@@ -361,7 +411,10 @@ theorem fin_some {k : SKey} (sk : SmallS D k) (t : SmallT D k c) (ho : o ≠ .op
     change (finish o k.1 k.2.1 k.2.2 D c).isSome = true
     rw [finish]
     cases o with
-    | opn => exact absurd rfl ho
+    | opn =>
+      have f0 : (fineB k.1 k.2.1 && fineB k.1 k.2.2 && fineSumB k.1 c) = true := by
+        rw [sk.finePos,sk.fineCoef,show fineSumB k.1 c = true from t.fine]; rfl
+      rw [ho.resolve_left fun q => q rfl,Option.bind_some,if_pos f0]; rfl
     | cls => rw [opAmt,Option.bind_some,if_pos (fin _)]; rfl
     | inn => rw [opAmt,Option.bind_some,if_pos (fin _)]; rfl
 
@@ -378,6 +431,8 @@ def Wd.FineW : Wd → Prop
   | .sm s X n => ∃ f, smallG n X = some f ∧ FineAt s [(none,f)]
   | .cat a b => a.FineW ∧ b.FineW
   | .cap _ a => a.FineW
+  | .inn _ a => a.FineW
+  | .ptr _ a b => a.FineW ∧ b.FineW
 
 /-- `D` is at least every part and letter in the list. -/
 def Bounds (D : Desc) (l : List Tr) : Prop := ∀ X ∈ l, ∀ w, X.desc.bind asExpr = some w → LeB D w
@@ -407,6 +462,9 @@ theorem fine_small : ∀ e : Wd, e.FineW → Bounds D e.trees → e.Small D
   | .cat x y, h, b => ⟨fine_small x h.1 fun X m => b X (List.mem_append_left _ m),
       fine_small y h.2 fun X m => b X (List.mem_append_right _ m)⟩
   | .cap _ x, h, b => fine_small x h b
+  | .inn _ x, h, b => fine_small x h b
+  | .ptr _ x y, h, b => ⟨fine_small x h.1 fun X m => b X (List.mem_append_left _ m),
+      fine_small y h.2 fun X m => b X (List.mem_append_right _ m)⟩
 
 theorem leB_iff (ok : D.Ok) (g : GoodE w) : LeB D w ↔ w.val εF ≤ D.rank := by
   have q := cmpG_spec (pureD_ok g) ok
@@ -472,13 +530,18 @@ theorem Wd.trees_has : ∀ (e : Wd) {X : Tr}, X ∈ e.trees → e.has X.rows = t
   | .cat a b, X, h => Bool.or_eq_true_iff.mpr
       ((List.mem_append.mp h).imp (Wd.trees_has a) (Wd.trees_has b))
   | .cap _ a, X, h => Wd.trees_has a h
+  | .inn _ a, X, h => Wd.trees_has a h
+  | .ptr _ a b, X, h => Bool.or_eq_true_iff.mpr
+      ((List.mem_append.mp h).imp (Wd.trees_has a) (Wd.trees_has b))
 
-/-- **Every closing and smallest interior row over any word of described steps over a described
-tree is in the class.** The word may mix the ε-step and inscribed steps of all stages, with
-letters, and closings nested in any way. Parts and letters may be larger than the base. The
+/-- **Every closed row over any word of described steps over a described tree is in the class**,
+with no interior pointer or with a pointer to any cut of the word. The word may mix the ε-step and
+inscribed steps of all stages, with letters, and with closed rows of all these kinds nested in any
+way. Parts and letters may be larger than the base. The
 resulting row is again a tree, so it may serve as a base for further rows, and as a position,
 coefficient or letter if its rank is an expression value. -/
-theorem every_row {B : Tr} (hB : B.desc = some D) (ho : o ≠ .opn) (e : Wd) (h : e.FineW) :
+theorem every_row {B : Tr} (hB : B.desc = some D) (e : Wd) (ho : o ≠ .opn ∨ e.shut = true)
+    (h : e.FineW) :
     TreeBase (opRows o B.rows (e.den (slot B.rows))) := by
   have rB := B.reads hB
   obtain ⟨N,okN,le,b,q⟩ := max_exists rB.ok e.trees
@@ -486,8 +549,9 @@ theorem every_row {B : Tr} (hB : B.desc = some D) (ho : o ≠ .opn) (e : Wd) (h 
   rcases q with rfl|⟨X,mX,w,hw,rfl⟩
   · refine ⟨.row o B s e',by rw [Tr.rows,t.den],?_⟩
     rw [Tr.desc,hB,Option.bind_some,t.key,Option.bind_some,t.inc,Option.bind_some,
-      if_neg (fun q => ho q.1)]
-    exact fin_some t.small t.sum ho
+      if_neg (fun q => ho.elim (fun h => h q.1) fun h => by
+        rw [(t.one h).1] at q; exact Bool.noConfusion q.2)]
+    exact fin_some t.small t.sum (ho.imp id fun h => (t.one h).2)
   · refine ⟨.big o B X s e',by rw [Tr.rows,t.den],?_⟩
     have ld : (cmpG D (pureD w) != .gt) = true := by
       have q := cmpG_spec rB.ok okN
@@ -496,7 +560,8 @@ theorem every_row {B : Tr} (hB : B.desc = some D) (ho : o ≠ .opn) (e : Wd) (h 
       | eq => rfl
       | gt => rw [e] at q; exact absurd (show (pureD w).rank < D.rank from q) (not_lt.mpr le)
     rw [Tr.desc,hB,Option.bind_some,hw,Option.bind_some,t.key,Option.bind_some,t.inc,
-      Option.bind_some,if_pos ⟨ho,by rw [t.has]; exact e.trees_has mX,ld⟩]
-    exact fin_some t.small t.sum ho
+      Option.bind_some,if_pos ⟨ho.imp id fun h => ⟨t.shut.trans h,(t.one h).1⟩,by
+        rw [t.has]; exact e.trees_has mX,ld⟩]
+    exact fin_some t.small t.sum (ho.imp id fun h => (t.one h).2)
 
 end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

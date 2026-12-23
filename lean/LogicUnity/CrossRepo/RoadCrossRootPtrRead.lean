@@ -144,7 +144,7 @@ theorem bounds_of {j : O} (ok : D.Ok) {f : O → O} (q : Reach e f)
 theorem PtrBase.found (h : PtrBase R) : ∃ D, Reads R D ∧ Some' fun n => ptrT n R := by
   obtain ⟨B,F,a,b,hB,fa,fb,rfl⟩ := h
   have rB := B.reads hB
-  obtain ⟨t,et,dt⟩ := every_row (o:=.inn) hB (by decide) (.cat a b) ⟨fa,fb⟩
+  obtain ⟨t,et,dt⟩ := every_row (o:=.inn) hB (.cat a b) (.inl (by decide)) ⟨fa,fb⟩
   obtain ⟨D,dt⟩ := Option.isSome_iff_exists.mp dt
   have rt := t.reads dt
   rw [et] at rt
@@ -213,32 +213,6 @@ theorem want_split' {ι : Type} {q : Prop} [Decidable q] {y : Option ι} {t : ι
   split at h
   next e => exact ⟨e,h⟩
   next => cases h
-
-/-- The cuts of a word into two words. -/
-def Wd.splits : Wd → List (Wd × Wd)
-  | .cat a b => (a,b) :: ((Wd.splits a).map (fun t => (t.1,.cat t.2 b)) ++
-      (Wd.splits b).map (fun t => (.cat a t.1,t.2)))
-  | _ => []
-
-theorem Wd.splits_inc : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k = some c →
-    ∀ t ∈ e.splits, (∃ c, t.1.inc D k = some c) ∧ ∃ c, t.2.inc D k = some c
-  | .one _, _, _, _, _, _, h => absurd h List.not_mem_nil
-  | .put _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
-  | .sm _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
-  | .cap _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
-  | .cat a b, D, k, c, h, t, m => by
-    rw [Wd.inc] at h
-    obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
-    obtain ⟨y,hy,_⟩ := Option.map_eq_some_iff.mp h
-    rcases List.mem_cons.mp m with rfl|m
-    · exact ⟨⟨x,hx⟩,y,hy⟩
-    rcases List.mem_append.mp m with m|m
-    · obtain ⟨t,m',rfl⟩ := List.mem_map.mp m
-      obtain ⟨p,q,hq⟩ := Wd.splits_inc a hx t m'
-      exact ⟨p,cnfAdd q y,by rw [Wd.inc,hq,Option.bind_some,hy]; rfl⟩
-    · obtain ⟨t,m',rfl⟩ := List.mem_map.mp m
-      obtain ⟨⟨p,hp⟩,q⟩ := Wd.splits_inc b hy t m'
-      exact ⟨⟨cnfAdd x p,by rw [Wd.inc,hx,Option.bind_some,hp]; rfl⟩,q⟩
 
 def ptrTree (R : Pat) (t : Tr) : Option Desc :=
   let go (B : Tr) (w : Wd) := if unptr R = t.rows ∧
