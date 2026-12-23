@@ -14,8 +14,8 @@ Everything is [Lean] unless marked. **CROSS-ROOT itself stays open.**
 ## 2. Cause of the slow negative answers [computation]
 
 The same segments are read again and again: every way to split a word reads both parts anew, for every candidate step and every prefix.
-Structure only, without leaves, `descT`'s reader took 11, 21, 55, 196 ms on 6, 7, 8, 9 rows of the closing over one stage-0 step, a factor of
-about 3.5 for each row; every repetition also repeats leaf readings of 20 to 50 ms. The size of the budget is not the cause.
+Structure only, without leaves, `descT`'s reader took 11, 21, 55, 196 ms on 6, 7, 8, 9 rows of the closing over one stage-0 step, factors of
+1.9, 2.6 and 3.6 from row to row; every repetition also repeats leaf readings of 20 to 50 ms. The size of the budget is not the cause.
 
 ## 3. Design
 

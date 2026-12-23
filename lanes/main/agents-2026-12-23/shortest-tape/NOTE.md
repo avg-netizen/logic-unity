@@ -26,7 +26,7 @@ every literal cut at least `nN` of its exponent (`nN f = (cutW f).length`).
 - `canonS_all (H : LongLits)`: if all literal leaves, sources and cuts are long, `canonS P` is a shortest tape of its rank in the whole class.
 
 ## Not covered
-- `LongLits` is not proved: [conj]. Without it nothing is claimed about tapes all of whose trees have a short literal leaf or cut. A short leaf would
+- `LongLits` was not proved here: [conj]. Proved since (`f7229bb`, `longLits`; note in `../long-literals/`). Without it nothing is claimed about tapes all of whose trees have a short literal leaf or cut. A short leaf would
   itself be a shorter tape of the class, so for leaves the condition is also necessary.
 - [computation] for `LongLits`, no violation: all cuts and leaves with at most 5 rows (budget 8); leaves with 6 rows that start with the 3-row base;
   125 literal `Mixed` leaves over one or two letters; the 40 admitted sources of a list of 42. With the first version of the cost (`blkW` only for
