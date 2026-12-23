@@ -1,0 +1,314 @@
+/-! ## The cost along the references -/
+
+/-- Price of the steps at row `m` until a copy of row `q` is last, and `q`. -/
+def nx (w : ℕ → ℕ) (g : ℕ → Kd) (m : ℕ) : Option (ℕ × ℕ) :=
+  match g m with
+  | K b => match g b with
+    | F t => some (w 2+w (m-1-t)+w 1,m-2)
+    | _ => some (w (m-b),m-1)
+  | F z => some (w (z-pt g z),z-1)
+  | S t _ => some (w (t-pt g t),t-1)
+  | V => match g (m-2) with
+    | F t => some (w (m-2-t)+w 1,m-3)
+    | _ => none
+  | _ => none
+/-- The sum of the prices along the way. -/
+def cost (w : ℕ → ℕ) (g : ℕ → Kd) (m : ℕ) : ℕ :=
+  match nx w g m with
+  | none => 0
+  | some (c,q) => if q < m then c + cost w g q else 0
+termination_by m
+
+theorem cost_some {c : ℕ} (e : nx w g m = some (c,q)) (l : q < m) : cost w g m = c + cost w g q := by
+  rw [cost,e]; exact if_pos l
+theorem cost_none (e : nx w g m = none) : cost w g m = 0 := by rw [cost,e]
+theorem cost_K (e : g m = K b) (f : ∀ t, g b ≠ F t) (l : 0 < m) : cost w g m = w (m-b) + cost w g (m-1) := by
+  refine cost_some ?_ (by omega)
+  unfold nx; rw [e]; dsimp only
+  cases k : g b <;> first | rfl | exact absurd k (f _)
+theorem cost_KF (e : g m = K b) (f : g b = F t) (l : 2 ≤ m) : cost w g m = w 2+w (m-1-t)+w 1 + cost w g (m-2) :=
+  cost_some (by simp only [nx,e,f]) (by omega)
+theorem cost_F (e : g m = F z) (p : 1 ≤ z) (l : z < m) : cost w g m = w (z-pt g z) + cost w g (z-1) :=
+  cost_some (by simp only [nx,e]) (by omega)
+theorem cost_S (e : g m = S t z) (p : 1 ≤ t) (l : t < m) : cost w g m = w (t-pt g t) + cost w g (t-1) :=
+  cost_some (by simp only [nx,e]) (by omega)
+theorem cost_V (e : g m = V) (f : g (m-2) = F t) (l : 3 ≤ m) : cost w g m = w (m-2-t)+w 1 + cost w g (m-3) :=
+  cost_some (by simp only [nx,e,f]) (by omega)
+theorem cost_N (e : g m = N a) : cost w g m = 0 := cost_none (by simp only [nx,e])
+theorem cost_R (e : g m = R) : cost w g m = 0 := cost_none (by simp only [nx,e])
+theorem cost_B (e : g m = B) : cost w g m = 0 := cost_none (by simp only [nx,e])
+
+/-- The cost of a row depends on the rows up to it. -/
+theorem cost_congr (G : Good g n) (E : ∀ i < n, h i = g i) : ∀ m, 1 ≤ m → m < n → cost w h m = cost w g m := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro p l
+    have L := G m p l
+    have em := E m l
+    cases k : g m with
+    | B => rw [cost_B k,cost_B (em.trans k)]
+    | R => rw [cost_R k,cost_R (em.trans k)]
+    | N a => rw [cost_N k,cost_N (em.trans k)]
+    | K b =>
+      obtain ⟨b3,bm,nf,_⟩ := (law_K k).mp L
+      by_cases f : ∃ t, g b = F t
+      · obtain ⟨t,f⟩ := f
+        rw [cost_KF k f (by omega),cost_KF (em.trans k) ((E b (by omega)).trans f) (by omega),ih (m-2) (by omega) (by omega) (by omega)]
+      · have f : ∀ t, g b ≠ F t := fun t e => f ⟨t,e⟩
+        rw [cost_K k f (by omega),cost_K (em.trans k) (by rw [E b (by omega)]; exact f) (by omega),ih (m-1) (by omega) (by omega) (by omega)]
+    | F z =>
+      obtain ⟨z3,zm,_⟩ := (law_F k).mp L
+      rw [cost_F k (by omega) zm,cost_F (em.trans k) (by omega) zm,pt_congr (E z (by omega)),ih (z-1) (by omega) (by omega) (by omega)]
+    | S t z =>
+      obtain ⟨t3,tz,zm,_⟩ := (law_S k).mp L
+      rw [cost_S k (by omega) (by omega),cost_S (em.trans k) (by omega) (by omega),pt_congr (E t (by omega)),ih (t-1) (by omega) (by omega) (by omega)]
+    | V =>
+      obtain ⟨m5,t,_,f⟩ := (law_V k).mp L
+      rw [cost_V k f (by omega),cost_V (em.trans k) ((E _ (by omega)).trans f) (by omega),ih (m-3) (by omega) (by omega) (by omega)]
+
+/-- **A copied row costs at most `δ` more than the original**, if this holds for the first row of the block and for a reference to it. -/
+theorem cost_copy {δ : ℕ} (G : Good g n) (C : Copy g h st en n d) (one : cost w h n ≤ cost w g st + δ)
+    (key : ∀ y, g st = K y → w (n-pt h n) + cost w h (n-1) ≤ w (st-pt g st) + cost w g (st-1) + δ) :
+    ∀ i, st ≤ i → i < en → cost w h (i+d) ≤ cost w g i + δ := by
+  have st3 := C.three
+  have sh := C.shift
+  have en' := C.en_le
+  intro i
+  induction i using Nat.strong_induction_on with
+  | _ i ih =>
+    intro lo hi
+    rcases lo.eq_or_lt with rfl|lo
+    · rw [sh]; exact one
+    have L := G i (by omega) (by omega)
+    have hh := C.new i lo hi
+    have ab := C.above i lo (by omega)
+    have H := C.heads (by omega)
+    have nF := C.noF (by omega)
+    have nV := C.noV (by omega)
+    -- rows after `st` keep their kind
+    have isF : ∀ {b t}, st ≤ b → b < i → g b = F t → st < b ∧ t < b ∧ st ≤ t ∧ h (b+d) = F (t+d) := by
+      intro b t l1 l2 e
+      have l : st < b := lt_of_le_of_ne l1 fun x => nF t (by rw [x]; exact e)
+      have q := C.above b l (by omega)
+      rw [pt_F e] at q
+      exact ⟨l,((law_F e).mp (G b (by omega) (by omega))).2.1,q,by rw [C.new b l (by omega),e]; simp only [Kd.up]; rw [up_ge q]⟩
+    cases k : g i with
+    | B => rw [cost_B (by rw [hh,k]; rfl)]; exact Nat.zero_le _
+    | R => rw [cost_R (by rw [hh,k]; rfl)]; exact Nat.zero_le _
+    | N a => rw [cost_N (a:=up st d a) (by rw [hh,k]; rfl)]; exact Nat.zero_le _
+    | K b =>
+      obtain ⟨b3,bi,nf,_,ad,_⟩ := (law_K k).mp L
+      rw [pt_K k] at ab
+      have hk : h (i+d) = K (b+d) := by rw [hh,k]; simp only [Kd.up]; rw [up_ge ab]
+      by_cases f : ∃ t, g b = F t
+      · obtain ⟨t,f⟩ := f
+        obtain ⟨l1,l2,l3,hf⟩ := isF ab bi f
+        have ib := ad t f
+        rw [cost_KF k f (by omega),cost_KF hk hf (by omega),show i+d-1-(t+d) = i-1-t by omega,show i+d-2 = i-2+d by omega]
+        have := ih (i-2) (by omega) (by omega) (by omega)
+        omega
+      · have f : ∀ t, g b ≠ F t := fun t e => f ⟨t,e⟩
+        have hf : ∀ t, h (b+d) ≠ F t := by
+          rcases ab.eq_or_lt with rfl|l
+          · rw [sh]; exact H.notF
+          · intro t e
+            rw [C.new b l (by omega)] at e
+            cases gb : g b <;> rw [gb] at e <;> first | exact f _ gb | cases e
+        rw [cost_K k f (by omega),cost_K hk hf (by omega),show i+d-(b+d) = i-b by omega,show i+d-1 = i-1+d by omega]
+        have := ih (i-1) (by omega) (by omega) (by omega)
+        omega
+    | F z =>
+      obtain ⟨z3,zi,_⟩ := (law_F k).mp L
+      rw [pt_F k] at ab
+      have hk : h (i+d) = F (z+d) := by rw [hh,k]; simp only [Kd.up]; rw [up_ge ab]
+      rw [cost_F k (by omega) zi,cost_F hk (by omega) (by omega)]
+      rcases ab.eq_or_lt with rfl|l
+      · obtain ⟨y,kz,_⟩ := ((law_F k).mp L).2.2.1
+        have := key y kz
+        rw [sh]; omega
+      · have p := copy_pt G C l (by omega)
+        have := C.above z l (by omega)
+        rw [p,show z+d-(pt g z+d) = z-pt g z by omega,show z+d-1 = z-1+d by omega]
+        have := ih (z-1) (by omega) (by omega) (by omega)
+        omega
+    | S t z =>
+      obtain ⟨t3,tz,zi,kt,_⟩ := (law_S k).mp L
+      rw [cost_S k (by omega) (by omega)]
+      have hk : h (i+d) = S (up st d t) (up st d z) := by rw [hh,k]; rfl
+      rcases Nat.lt_trichotomy t st with l|rfl|l
+      · rw [up_lt l] at hk
+        rw [cost_S hk (by omega) (by omega),pt_congr (C.old t (by omega)),cost_congr G (fun i c => C.old i c) (t-1) (by omega) (by omega)]
+        omega
+      · rw [up_ge le_rfl] at hk
+        rw [cost_S hk (by omega) (by omega)]
+        obtain ⟨y,kz,_⟩ := kt
+        have := key y kz
+        rw [sh]; omega
+      · rw [up_ge l.le] at hk
+        have p := copy_pt G C l (by omega)
+        have := C.above t l (by omega)
+        rw [cost_S hk (by omega) (by omega),p,show t+d-(pt g t+d) = t-pt g t by omega,show t+d-1 = t-1+d by omega]
+        have := ih (t-1) (by omega) (by omega) (by omega)
+        omega
+    | V =>
+      obtain ⟨i5,t,e1,f⟩ := (law_V k).mp L
+      have a1 : i ≠ st+1 := by rintro rfl; exact nV k
+      obtain ⟨l1,l2,l3,hf⟩ := isF (b:=i-2) (by omega) (by omega) f
+      rw [cost_V k f (by omega),cost_V (t:=t+d) (by rw [hh,k]; rfl) (by rw [← hf]; congr 1; omega) (by omega),
+        show i+d-2-(t+d) = i-2-t by omega,show i+d-3 = i-3+d by omega]
+      have := ih (i-3) (by omega) (by omega) (by omega)
+      omega
+
+/-- The first row of a copied block, if it is a row `N` or `S`. -/
+theorem first_cost {k' : Kd} (G : Good g n) (C : Copy g h st en n d) (A : h n = k')
+    (hk : (∃ a, g st = N a ∧ k' = N z) ∨ ∃ t a, g st = S t a ∧ k' = S t z) : ∀ i, st ≤ i → i < en → cost w h (i+d) ≤ cost w g i + 0 := by
+  have st3 := C.three
+  have l := C.lt
+  refine cost_copy G C ?_ fun y e => ?_
+  · rcases hk with ⟨a,e,rfl⟩|⟨t,a,e,rfl⟩
+    · rw [cost_N A]; exact Nat.zero_le _
+    · obtain ⟨t3,ta,as,_⟩ := (law_S e).mp (G st (by omega) l)
+      rw [cost_S A (by omega) (by omega),cost_S e (by omega) (by omega),pt_congr (C.old t (by omega)),
+        cost_congr G (fun i c => C.old i c) (t-1) (by omega) (by omega)]
+      omega
+  · rcases hk with ⟨a,e',_⟩|⟨t,a,e',_⟩ <;> · rw [e'] at e; cases e
+
+/-- A row on which rule 5 works. -/
+def Rule5 : Kd → Prop
+  | K _ => True | F _ => True | S _ _ => True | V => True | _ => False
+
+/-- **One step of rule 5**: it copies `s` rows, and its price and the cost after it are at most the cost before it. -/
+theorem step_cost (n2 : 2 ≤ n) (G : Good g (n+1+1)) (mv : Rule5 (g (n+1))) :
+    ∃ (h : ℕ → Kd) (m s : ℕ), TrackA.Raw.M (tape g (n+1)) = some (tape h m) ∧ Good h (m+1) ∧ m+1 = n+1+s ∧ 1 ≤ s ∧
+      ∀ w : ℕ → ℕ, w s + cost w h m ≤ cost w g (n+1) := by
+  have G' : Good g (n+1) := G.mono (by omega)
+  have fin : ∀ {st en : ℕ} {k' : Kd}, Did g n st en k' → st < en → ∀ {w : ℕ → ℕ} {δ : ℕ},
+      (∀ i, st ≤ i → i < en → cost w (glue g st (n+1-st) (n+1) k') (i+(n+1-st)) ≤ cost w g i + δ) →
+      cost w (glue g st (n+1-st) (n+1) k') (n+(en-st)) ≤ cost w g (en-1) + δ := by
+    intro st en k' D l w δ H
+    have := D.copy.lt
+    have := H (en-1) (by omega) (by omega)
+    rwa [show en-1+(n+1-st) = n+(en-st) by omega] at this
+  cases k : g (n+1) with
+  | B => rw [k] at mv; exact mv.elim
+  | R => rw [k] at mv; exact mv.elim
+  | N a => rw [k] at mv; exact mv.elim
+  | K b =>
+    obtain ⟨b3,bn,_⟩ := (law_K k).mp (G (n+1) (by omega) (by omega))
+    by_cases f : ∃ a, g b = F a
+    · obtain ⟨a,f⟩ := f
+      obtain ⟨rfl,h,E,h1,h2,Gh,run⟩ := did_KF n2 G k f
+      refine ⟨h,b+2,2,run,Gh,by omega,by omega,fun w => ?_⟩
+      rw [cost_KF k f (by omega),cost_V h2 (t:=a) (by rw [show b+2-2 = b by omega,E b (by omega),f]) (by omega),
+        show b+2-3 = b-1 by omega,show b+1-2 = b-1 by omega,cost_congr G' E (b-1) (by omega) (by omega),show b+2-2-a = b+1-1-a by omega]
+      omega
+    · have f : ∀ a, g b ≠ F a := fun a e => f ⟨a,e⟩
+      obtain ⟨k',hk,D⟩ := did_K n2 G k f
+      refine ⟨_,_,n+1-b,D.run,D.good,by omega,by omega,fun w => ?_⟩
+      have := fin D bn (first_cost (w:=w) G' D.copy glue_at hk)
+      rw [cost_K k f (by omega)]
+      rw [show n+1-1 = n by omega] at *
+      omega
+  | F z =>
+    obtain ⟨z3,zn,_⟩ := (law_F k).mp (G (n+1) (by omega) (by omega))
+    obtain ⟨st,k',e,hk,D⟩ := did_F n2 G k
+    have l := pt_lt (G z (by omega) (by omega)) (by omega)
+    subst e
+    refine ⟨_,_,z-pt g z,D.run,D.good,by omega,by omega,fun w => ?_⟩
+    have := fin D l (first_cost (w:=w) G' D.copy glue_at hk)
+    rw [cost_F k (by omega) zn]; omega
+  | S t z =>
+    obtain ⟨t3,tz,zn,_⟩ := (law_S k).mp (G (n+1) (by omega) (by omega))
+    obtain ⟨st,k',e,hk,D⟩ := did_S n2 G k
+    have l := pt_lt (G t (by omega) (by omega)) (by omega)
+    subst e
+    refine ⟨_,_,t-pt g t,D.run,D.good,by omega,by omega,fun w => ?_⟩
+    have := fin D l (first_cost (w:=w) G' D.copy glue_at hk)
+    rw [cost_S k (by omega) (by omega)]; omega
+  | V =>
+    obtain ⟨n5,_⟩ := (law_V k).mp (G (n+1) (by omega) (by omega))
+    obtain ⟨t,es,ef,D⟩ := did_V n2 G k
+    obtain ⟨t3,tn,⟨y,ky,ny⟩,_⟩ := (law_F ef).mp (G (n-1) (by omega) (by omega))
+    have ty := pt_lt (G t (by omega) (by omega)) (by omega)
+    refine ⟨_,_,n-1-t,D.run,D.good,by omega,by omega,fun w => ?_⟩
+    have old := D.copy.old
+    have A : glue g t (n+1-t) (n+1) (K n) (n+1) = K n := glue_at
+    have hn : glue g t (n+1-t) (n+1) (K n) n = S t (n-1) := (old n (by omega)).trans es
+    have cn : cost w (glue g t (n+1-t) (n+1) (K n)) n = w (t-pt g t) + cost w g (t-1) := by
+      rw [cost_S hn (by omega) (by omega),pt_congr (old t (by omega)),cost_congr G' old (t-1) (by omega) (by omega)]
+    have ct : cost w g t = w (t-pt g t) + cost w g (t-1) := by rw [cost_K ky ny (by omega),pt_K ky]
+    have := fin D tn (cost_copy (w:=w) (δ:=w 1) G' D.copy
+      (by rw [cost_K A (by rw [hn]; simp) (by omega),show n+1-n = 1 by omega,show n+1-1 = n by omega,cn,ct]; omega)
+      (fun y' _ => by rw [pt_K A,show n+1-n = 1 by omega,show n+1-1 = n by omega,cn]; omega))
+    rw [cost_V k (by rw [show n+1-2 = n-1 by omega]; exact ef) (by omega),show n+1-2-t = n-1-t by omega,show n+1-3 = n-1-1 by omega]
+    omega
+
+/-- Price 1 for each step: at most `3m/2`. -/
+theorem cost_one (G : Good g n) : ∀ m, 1 ≤ m → m < n → 2*cost (fun _ => 1) g m ≤ 3*m := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro p l
+    have L := G m p l
+    cases k : g m with
+    | B => rw [cost_B k]; omega
+    | R => rw [cost_R k]; omega
+    | N a => rw [cost_N k]; omega
+    | K b =>
+      obtain ⟨b3,bm,_⟩ := (law_K k).mp L
+      by_cases f : ∃ t, g b = F t
+      · obtain ⟨t,f⟩ := f
+        have := ih (m-2) (by omega) (by omega) (by omega)
+        rw [cost_KF k f (by omega)]; omega
+      · have := ih (m-1) (by omega) (by omega) (by omega)
+        rw [cost_K k (fun t e => f ⟨t,e⟩) (by omega)]; omega
+    | F z =>
+      obtain ⟨z3,zm,_⟩ := (law_F k).mp L
+      have := ih (z-1) (by omega) (by omega) (by omega)
+      rw [cost_F k (by omega) zm]; omega
+    | S t z =>
+      obtain ⟨t3,tz,zm,_⟩ := (law_S k).mp L
+      have := ih (t-1) (by omega) (by omega) (by omega)
+      rw [cost_S k (by omega) (by omega)]; omega
+    | V =>
+      obtain ⟨m5,t,_,f⟩ := (law_V k).mp L
+      have := ih (m-3) (by omega) (by omega) (by omega)
+      rw [cost_V k f (by omega)]; omega
+
+/-- The number of copied rows as price: at most `m²`. -/
+theorem cost_len (G : Good g n) : ∀ m, 1 ≤ m → m < n → cost (fun s => s) g m ≤ m*m := by
+  have sq : ∀ {i m c : ℕ}, i < m → c ≤ i*i → c+m ≤ m*m := fun {i m c} l h => by
+    obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_lt l
+    nlinarith
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro p l
+    have L := G m p l
+    cases k : g m with
+    | B => rw [cost_B k]; exact Nat.zero_le _
+    | R => rw [cost_R k]; exact Nat.zero_le _
+    | N a => rw [cost_N k]; exact Nat.zero_le _
+    | K b =>
+      obtain ⟨b3,bm,_⟩ := (law_K k).mp L
+      by_cases f : ∃ t, g b = F t
+      · obtain ⟨t,f⟩ := f
+        have t3 := ((law_F f).mp (G b (by omega) (by omega))).1
+        have := sq (m:=m) (by omega) (ih (m-2) (by omega) (by omega) (by omega))
+        rw [cost_KF k f (by omega)]; omega
+      · have := sq (m:=m) (by omega) (ih (m-1) (by omega) (by omega) (by omega))
+        rw [cost_K k (fun t e => f ⟨t,e⟩) (by omega)]; omega
+    | F z =>
+      obtain ⟨z3,zm,_⟩ := (law_F k).mp L
+      have := sq (m:=m) (by omega) (ih (z-1) (by omega) (by omega) (by omega))
+      rw [cost_F k (by omega) zm]; omega
+    | S t z =>
+      obtain ⟨t3,tz,zm,_⟩ := (law_S k).mp L
+      have := sq (m:=m) (by omega) (ih (t-1) (by omega) (by omega) (by omega))
+      rw [cost_S k (by omega) (by omega)]; omega
+    | V =>
+      obtain ⟨m5,t,_,f⟩ := (law_V k).mp L
+      have := sq (m:=m) (by omega) (ih (m-3) (by omega) (by omega) (by omega))
+      rw [cost_V k f (by omega)]; omega
+end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape
