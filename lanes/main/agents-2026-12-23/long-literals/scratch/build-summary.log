@@ -1,0 +1,9 @@
+✔ [6282/6286] Built LogicUnity.CrossRepo.RoadCrossRootUniqWay (66s)
+✔ [6283/6286] Built LogicUnity.CrossRepo.RoadCrossRootUniqLean (4.9s)
+✔ [6284/6286] Built LogicUnity.CrossRepo.RoadCrossRootUniqExpo (4.6s)
+⚠ [6285/6286] Built LogicUnity.CrossRepo.RoadCrossRootUniqMix (4.7s)
+✔ [6286/6286] Built LogicUnity.CrossRepo.RoadCrossRootUniqSrc (3.9s)
+Build completed successfully (6286 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 327484 kB
+One linter warning (unused variable name) in UniqMix.
+Audit: 23 theorems, at most propext, Classical.choice, Quot.sound

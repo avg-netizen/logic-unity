@@ -1,0 +1,8 @@
+import UniqExpo
+HDR
+set_option pp.fullNames true in
+#print Mixed.legal
+example (p q : Mixed) (d : ℕ) (kids : Fin d → Mixed) (w : List ℕ) (T : ℕ → Pat) : (Mixed.rows T (.move p q d kids w)).length = 0 := by
+  simp only [Mixed.rows,Diagram.following,Diagram.baseStep,indexed,build,List.length_append,body_len]
+  trace_state
+  sorry
