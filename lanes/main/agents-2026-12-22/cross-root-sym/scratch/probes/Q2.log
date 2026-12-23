@@ -1,0 +1,40 @@
+@powerLimitName : {T : ℕ → Pat} →
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} → Jumps T F → ℕ × ℕ
+powerLimit : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.powerLimit : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ :=
+ε_ (ω ^ ω)
+some [([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1)]
+some none
+some (some (0,
+  [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 6,
+   LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+   LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+   LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+   LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 6,
+   LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+   LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 6]))
+some (0,
+ [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 9,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 1])
+none
+some (0,
+ [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 9,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0])

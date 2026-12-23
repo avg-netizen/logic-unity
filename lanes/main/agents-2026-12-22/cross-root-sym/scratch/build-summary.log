@@ -1,0 +1,9 @@
+✔ [6184/6190] Built LogicUnity.CrossRepo.RoadCrossRootSymCode (2.7s)
+✔ [6185/6190] Built LogicUnity.CrossRepo.RoadCrossRootSymFine (3.4s)
+✔ [6186/6190] Built LogicUnity.CrossRepo.RoadCrossRootSymWrite (3.6s)
+✔ [6187/6190] Built LogicUnity.CrossRepo.RoadCrossRootSymDesc (3.9s)
+✔ [6188/6190] Built LogicUnity.CrossRepo.RoadCrossRootSymRead (3.9s)
+✔ [6189/6190] Built LogicUnity.CrossRepo.RoadCrossRootSymName (3.8s)
+✔ [6190/6190] Built LogicUnity.CrossRepo.RoadCrossRootSymJoint (11s)
+Build completed successfully (6190 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 1313800 kB

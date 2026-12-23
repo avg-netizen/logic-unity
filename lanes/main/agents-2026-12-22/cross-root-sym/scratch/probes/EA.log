@@ -1,0 +1,3 @@
+(some (Ordering.lt), some (Ordering.gt), some (Ordering.eq), some (Ordering.lt), some (Ordering.eq))
+(some (Ordering.lt), some (Ordering.lt), some (Ordering.eq), some (Ordering.gt), some (Ordering.lt))
+some (Ordering.eq)

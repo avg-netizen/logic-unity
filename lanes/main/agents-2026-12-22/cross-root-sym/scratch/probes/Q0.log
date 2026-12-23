@@ -1,0 +1,182 @@
+@stage_large_mem : ∀ {T : ℕ → Pat} {F : PointerCover.Stack.K → PointerCover.Stack.K},
+  Jumps T F →
+    ∀ {n₁ n₂ : ℕ},
+      n₁ < n₂ →
+        ∀ {z : PointerCover.Stack.K},
+          z ∈ Set.range (PointerCover.Stack.stage F n₂) →
+            TransfiniteVeblenCodeSem.FixAll z (PointerCover.Stack.stage F n₁) z
+@TransfiniteVeblenCodeSem.base_fix_of_sec : ∀ {f : TransfiniteVeblenCodeSem.O → TransfiniteVeblenCodeSem.O}
+  (p : TransfiniteVeblenCodeSem.O),
+  Order.IsNormal f →
+    0 < f 0 → ∀ {a z : TransfiniteVeblenCodeSem.O}, 0 < a → z ∈ Set.range (TransfiniteVeblenCodeSem.Sec p f a) → f z = z
+@cnfAdd_spec : ∀ {T : ℕ → Pat} {F : PointerCover.Stack.K → PointerCover.Stack.K},
+  Jumps T F →
+    ∀ {xs ys : Cnf},
+      cnfSorted F xs → cnfSorted F ys → cnfSorted F (cnfAdd xs ys) ∧ cnfVal F (cnfAdd xs ys) = cnfVal F xs + cnfVal F ys
+@mem_add : ∀ {xs ys : Cnf} {d : Option Expr × NONote}, d ∈ cnfAdd xs ys → d ∈ xs ∨ d ∈ ys
+@run_moveR : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {U V W : Pat}
+  {a b z x : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {E : Pat} {r₀ : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝}
+  {xs : List Pat},
+  Block E r₀ →
+    Jumps T F →
+      Here E V a →
+        Here E W b →
+          Origin E T F U V W z a b →
+            Amount E xs x →
+              Bounds F a b x z →
+                x = 0 ∨ ω ≤ x →
+                  1 < b →
+                    b < sectionAfter F a b x →
+                      z < sectionAfter F a b x →
+                        ∃ Y, (runMoveR T U V W xs).Hits Y ∧ Spare E (writeAtPair T V W) Y (sectionAfter F a b x)
+@choose_specR : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {V W : Pat}
+  {a b y : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {i : ℕ} {E : Pat}
+  {r₀ : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {log₁ : List Line},
+  Block E r₀ →
+    Jumps T F →
+      Here E V a →
+        Here E W b →
+          Spare E (largeRows (lifted T i)) factorRows Alexander313.Carlson.coreBound →
+            Alexander313.Carlson.coreBound ≤ a →
+              a < y →
+                beforeMove E T F log₁ y →
+                  ∃ U z,
+                    (chooseBaseR i V W log₁).Hits U ∧
+                      Origin E (lifted T i) (PointerCover.Stack.stage F i) U V W z a b ∧
+                        Alexander313.Carlson.coreBound ≤ z ∧ z < y ∧ dominates E T F i a b z log₁
+feedback_cap_prefix : ∀ (T : ℕ → Pat) (V W : Pat) (i : ℕ), upgrade T i <+: inscribe (atBlock V) W T i
+upgrade_move : ∀ (T : ℕ → Pat) (j : ℕ), upgrade T j <+: movePosition T j
+feed_upgrade : ∀ (T : ℕ → Pat) (j : ℕ), feed T j <+: upgrade T j
+stepS_complete : ∀ (p q : Src) (e : Wd) (j : ℕ), stepS (SegE.den (advAtoms (gStep p q) LX) e j) = some (p, q)
+@parseS_complete : ∀ {L : ℕ → Pat} {j : ℕ},
+  Head L →
+    StepK L →
+      4 ≤ j →
+        ∀ (e : Wd),
+          ∃ e',
+            parseS L (List.length (SegE.den (advAtoms L LX) e j) + 1) j (SegE.den (advAtoms L LX) e j) [] = some e' ∧
+              SegE.den (advAtoms L LX) e' j = SegE.den (advAtoms L LX) e j
+@expr_twin : ∀ {ι : Type} {U : Pat} {L : ℕ → Pat}
+  {G : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝}
+  {z : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+  Jumps L G →
+    ∀ (e : SegE ι),
+      Block U z →
+        ω ^ z = z →
+          0 < List.length U →
+            Block (closeAt U (SegE.den (fun x => L) e (slot U))) (G (offset G z + ω ^ (e.ht + 1))) ∧
+              Block (U ++ Product.placed L (omegaLetter e.ht) (slot U)) (G (offset G z + ω ^ (e.ht + 1)))
+@inner_close : ∀ {U : Pat} {α : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+  Block U (ε_ α) →
+    0 < List.length U →
+      Block (closeAt (U ++ [BOGainMultiplication.stub (slot U)]) [nodeRow (slot U) (slot U + 1)]) (ε_ (α + ω ^ ω))
+@inner_jump : ∀ {U : Pat} {z : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {L : ℕ → Pat}
+  {G : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+  Jumps L G →
+    Block U z →
+      ω ^ z = z →
+        0 < List.length U →
+          Block (closeAt (U ++ L (slot U)) [nodeRow (slot U) (slot (U ++ L (slot U)))]) (G (offset G z + ω ^ ω))
+omegaLetter_block : ∀ (n : ℕ), Block (omegaLetter n) (ω ^ (n + 1))
+@pickQ_sound : ∀ {f : NONote} {fuel : ℕ} {X : Pat},
+  pickQ f fuel = some X → Block X (ω ^ f.repr) ∧ InPlace factorRows (initial X)
+@src_pos : ∀ {r : Src}, r.lv4.isSome = true → 0 < Mixed.rank (fun a => ε_ a) r.term
+@linked_level : ∀ {a b : LogicUnity.CrossRepo.BOPath.Above.Product.O✝} {V W : Pat} {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝},
+  Block V a → Block W b → Jumps T F → Jumps (inscribe (atBlock V) W T) (level a F b)
+@absorb_one : ∀ {x o δ : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝}, x ≤ o → o ≤ x + 1 → ω ≤ δ → o + δ = x + δ
+@offset_point : ∀ {G : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+  Order.IsNormal G → ∀ (c : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝), offset G (G c) = c + 1
+@isolatedOK_iff : ∀ {D : Pat}, isolatedOK D = true ↔ RawFrozenSuffixCopy.Isolated D
+@spend_totalR : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {U : Pat}
+  {x α : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {E : Pat} {r₀ : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝}
+  {xs : List Pat},
+  Block E r₀ →
+    Advances T F →
+      EpsilonRange F →
+        Spare E (upgrade T) U (F α) →
+          Amount E xs x →
+            (∀ (t : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝), F α < t → F t = t → x < t) →
+              ∃ Y, (spendR T U xs).Hits Y ∧ Spare E T Y (F (α + x))
+rootZero_block : Block rootZero (ε_ 0)
+@atRootR_hits : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {X : Pat}
+  {x : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝} {n : ℕ},
+  Jumps T F → Here (ceilingRows T n) X x → ∃ ms, (atRootR T n X).Hits ms ∧ nameCut T (n, ms) = some (stem ++ X)
+@Compose.Tm.eps_form : ∀ {e : Compose.Tm}, e.Nf → ω ^ e.val = e.val → ∃ f, e = Compose.Tm.ep f Compose.Tm.z
+@Compose.Tm.expo_reads : ∀ {leaf : Pat → Option Compose.Tm},
+  (∀ {U : Pat} {A : Compose.Tm}, leaf U = some A → Compose.Tm.Reads U A) →
+    ∀ (k : ℕ) {U : Pat} {A : Compose.Tm}, Compose.Tm.expo leaf k U = some A → Compose.Tm.Reads U A
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-sym/scratch/Q0.lean:37:8: error(lean.unknownIdentifier): Unknown identifier `Compose.pathLeaf_sound`
+epsilon_jump : Jumps epsStep fun x => ε_ x
+omegaNote_repr : omegaNote.repr = ω
+@printSum_snoc : ∀ {i : ℕ} {f : NONote},
+  0 < f.repr → ∀ (s : Cnf), Mixed.Normal.PrintableSum i s → PrintSum i (s ++ [(none, f)])
+@cleanSum_snoc : ∀ {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝}
+  (f : NONote) (s : Cnf), Mixed.Normal.CleanSum F s → Mixed.Normal.CleanSum F (s ++ [(none, f)])
+@allWF_snoc : ∀ {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝}
+  (f : NONote) (s : Cnf), cnfAllWF F s → cnfAllWF F (s ++ [(none, f)])
+@chain_snoc : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {i : ℕ},
+  Jumps T F → ∀ (f : NONote) (s : Cnf), Mixed.Normal.PrintableSum i s → cnfChain F s → cnfChain F (s ++ [(none, f)])
+cnfVal_snoc : ∀ (F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝)
+  (f : NONote) (s : Cnf), cnfVal F (s ++ [(none, f)]) = cnfVal F s + ω ^ f.repr
+lastSum_snoc : ∀ (f : NONote) (s : Cnf), lastSum (s ++ [(none, f)]) = lastSum s
+def LogicUnity.CrossRepo.BOPath.Above.Product.feed : (ℕ → Pat) → ℕ → Pat :=
+fun T j => T j ++ [back j (j + List.length (T j))]
+def LogicUnity.CrossRepo.BOPath.Above.Product.upgrade : (ℕ → Pat) → ℕ → Pat :=
+fun T => capStep (feed T)
+structure LogicUnity.CrossRepo.BOPath.Above.Product.Advances (T : ℕ → Pat)
+  (F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝) : Prop
+number of parameters: 2
+parents:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Advances.toSegment : Segment T
+fields:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.head : ∀ (j : ℕ),
+      4 < j → ∃ R, T j = BOGainMultiplication.stub j :: R
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.shift : ∀ (j : ℕ),
+      4 < j → ∀ (c : ℕ), 4 < c → c ≤ j → ∀ (d : ℕ), liftAt c d (T j) = T (j + d)
+  LogicUnity.CrossRepo.BOPath.Above.Product.Advances.normal : Order.IsNormal F
+  LogicUnity.CrossRepo.BOPath.Above.Product.Advances.step : Product.Acts T F 1
+constructor:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Advances.mk {T : ℕ → Pat}
+    {F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝}
+    (toSegment : Segment T) (normal : Order.IsNormal F) (step : Product.Acts T F 1) : Advances T F
+field notation resolution order:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Advances, LogicUnity.CrossRepo.BOPath.Above.Product.Segment
+structure LogicUnity.CrossRepo.BOPath.Above.Product.Jumps (T : ℕ → Pat)
+  (F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝) : Prop
+number of parameters: 2
+parents:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.toSegment : Segment T
+fields:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.head : ∀ (j : ℕ),
+      4 < j → ∃ R, T j = BOGainMultiplication.stub j :: R
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.shift : ∀ (j : ℕ),
+      4 < j → ∀ (c : ℕ), 4 < c → c ≤ j → ∀ (d : ℕ), liftAt c d (T j) = T (j + d)
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.normal : Order.IsNormal F
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.eps : EpsilonRange F
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.step : Takes T F
+constructor:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.mk {T : ℕ → Pat}
+    {F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝}
+    (toSegment : Segment T) (normal : Order.IsNormal F) (eps : EpsilonRange F) (step : Takes T F) : Jumps T F
+field notation resolution order:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps, LogicUnity.CrossRepo.BOPath.Above.Product.Segment
+structure LogicUnity.CrossRepo.RoadCrossRoot.Calc.Base (U : Pat) (z : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝) : Prop
+number of parameters: 2
+fields:
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Base.block : Block U z
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Base.factor : factorRows <+: U
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Base.eps : ω ^ z = z
+constructor:
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Base.mk {U : Pat} {z : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝}
+    (block : Block U z) (factor : factorRows <+: U) (eps : ω ^ z = z) : Base U z
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-sym/scratch/Q0.lean:51:7: error(lean.unknownIdentifier): Unknown constant `Compose.Reads`
+([([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([3, 4, 5, 6, 7], 2)], 7,
+  [([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3), ([3, 4, 7, 9, 10], 2), ([0, 1, 2, 7, 10, 11], 3)],
+  [([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3)])
+true

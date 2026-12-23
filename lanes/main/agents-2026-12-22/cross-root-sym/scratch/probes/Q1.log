@@ -1,0 +1,97 @@
+some (0, [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 6])
+some (0,
+ [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7])
+none
+none
+some (0,
+ [LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 7,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.call 0,
+  LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step.cut 8])
+([([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([3, 4, 5, 6, 7], 2), ([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3),
+    ([0, 1, 2, 8, 9, 10], 3)],
+  [([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3), ([3, 4, 7, 9, 10], 2)],
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1),
+    ([3, 4, 5, 6, 7], 2), ([5, 6, 7, 8], 1), ([0, 1, 2, 6, 8, 9], 3), ([3, 4, 9, 10], 1), ([0, 1, 2, 9, 10, 11], 3),
+    ([3, 4, 9, 11, 12], 2), ([0, 1, 2, 9, 12, 13], 3), ([3, 4, 9, 11, 13, 14], 3), ([0, 1, 2, 9, 14, 15], 3),
+    ([3, 4, 9, 13, 15, 16], 3), ([0, 1, 2, 9, 16, 17], 3)],
+  [([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([3, 4, 5, 6, 7], 2), ([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3)],
+  [([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([3, 4, 5, 6, 7], 2), ([0, 1, 2, 3, 7, 8], 3)])
+@Fits.spare : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {U : Pat}
+  {b : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {B : Pat} {x α : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝}
+  {ds : Digits},
+  Fits B ds x →
+    Advances T F →
+      Block U (F α) →
+        0 < List.length U →
+          Block B b →
+            Block (emitDigits T U ds) (F (α + x)) ∧
+              InPlace (U ++ Product.placed T B (slot U)) (emitDigits T U ds ++ T (slot (emitDigits T U ds)))
+@Amount.fits : ∀ {U : Pat} {a z x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {E : Pat} {xs : List Pat},
+  Amount E xs x → Block E z → Here E U a → x < a → Fits U (collectDigits xs) x
+@initial_below : ∀ {U X : Pat} {a : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {Y : Pat}
+  {x y : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+  Block U a → Block X x → Block Y y → InPlace U X → InPlace U (initial Y) → y < x → InPlace X (initial Y)
+@fed_inplace : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {B X : Pat}
+  {z : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+  Jumps T F →
+    Block B z →
+      ω ^ z = z → 0 < List.length B → InPlace B X → InPlace (B ++ feed T (slot B)) (B ++ Product.placed T X (slot B))
+@clips_reach : ∀ {P Q : Pat} {ks : List ℕ}, Root P → clips P ks = some Q → Reaches P Q
+inplace_complete : ∀ (P : Pat),
+  Acc (StepR rawStep) P →
+    ∀ {X : Pat} {b : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+      Block X b → Reaches P (stem ++ X) → ∀ {Y : Pat}, Linked Y → Reaches (stem ++ X) (stem ++ Y) → InPlace X Y
+inductive LogicUnity.CrossRepo.RoadCrossRoot.Calc.Fits : Pat →
+  Digits → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → Prop
+number of parameters: 0
+constructors:
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Fits.nil : ∀ (B : Pat), Fits B [] 0
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Fits.cons : ∀ {B X : Pat} {x y : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝}
+  {k : ℕ} {t : Digits}, Block X x → InPlace B (initial X) → Fits X t y → Fits B ((X, k) :: t) (x * ↑k + y)
+inductive LogicUnity.CrossRepo.RoadCrossRoot.Calc.InPlace : Pat → Pat → Prop
+number of parameters: 0
+constructors:
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.InPlace.refl : ∀ (V : Pat), InPlace V V
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.InPlace.pre : ∀ {V W X : Pat}, W <+: V → InPlace W X → InPlace V X
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.InPlace.upper : ∀ {D W X : Pat} {t : Row × ℕ},
+  Upper t → M (stem ++ (D ++ [t])) = some (stem ++ W) → InPlace W X → InPlace (D ++ [t]) X
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.InPlace.node : ∀ {D W X : Pat} {p m : ℕ},
+  4 ≤ p →
+    p < slot D →
+      E (stem ++ (D ++ [nodeRow p (slot D)])) (m + 1) = some (stem ++ W) →
+        InPlace W X → InPlace (D ++ [nodeRow p (slot D)]) X
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-sym/scratch/Q1.lean:23:8: error(lean.unknownIdentifier): Unknown identifier `pathLeaf_sound`
+@Compose.Tm.pathLeaf_sound : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Compose.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.O✝},
+  Jumps T F → ∀ (fuel : ℕ), Compose.Tm.Sound (Compose.Tm.pathLeaf T fuel)
+@block_omega : ∀ {U X : Pat} {a x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝},
+  Block X x → Block U a → x < a → x * ω ≤ a
+closeAt : Pat → Pat → Pat
+collectDigits : List Pat → Digits
+collect_pos : ∀ (xs : List Pat), NonemptyDigits (collectDigits xs)
+@[reducible] def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits : Type :=
+List (Pat × ℕ)
+def LogicUnity.CrossRepo.PointerCover.Stack.cnfAdd : Cnf → Cnf → Cnf :=
+fun xs ys =>
+  match ys with
+  | [] => xs
+  | (o₂, e₂) :: tail => cnfAddOnto o₂ e₂ ys xs
