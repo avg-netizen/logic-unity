@@ -56,3 +56,14 @@ This settles cuts of `ptr`, `nst`, `hi` words that are the pointer's **own** cut
 says that the amounts agree where both words have one; that the rewritten word always has one is not proved here.
 
 Lake build exit 0 (6267 jobs). Axiom audit 15/15 for these two modules.
+
+## The order over one word [Lean] (`RoadCrossRootSameOrder`)
+
+- `mix_amount`, `mix_row`: any mixture of closings of the whole and rows to one cut that ends with a row has the
+  amount, and over every base the description, of the same number of rows without the closings.
+- `mk_lt_iff`, `row_lt_iff`: for two cuts of one word, each inside at least one closed word, the amounts and
+  the ranks of the tapes are ordered by the number of enclosing starts first, then by the number of rows to the
+  cut (earlier ones included). `rpN_lt_iff` is the statement on exponents.
+- `row_rank`: the rank of a tape that ends with a described word, from the base and the amount.
+
+Lake build exit 0 (6268 jobs). Axiom audit 9/9.
