@@ -1,0 +1,8 @@
+build.sh of LogicUnity.CrossRepo.RoadCrossRootOpsPlace (imports Ops{Block,Class,Closed}), 2026-12-23 04:21 CST
+ℹ [6297/6300] Built LogicUnity.CrossRepo.RoadCrossRootOpsBlock (4.0s)
+ℹ [6298/6300] Built LogicUnity.CrossRepo.RoadCrossRootOpsClass (4.5s)
+ℹ [6299/6300] Built LogicUnity.CrossRepo.RoadCrossRootOpsClosed (3.6s)
+✔ [6300/6300] Built LogicUnity.CrossRepo.RoadCrossRootOpsPlace (11s)
+Build completed successfully (6300 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 1098044 kB
+axiom audit: 124 declarations, 123 with propext, Classical.choice, Quot.sound, 1 with none (OpsAudit2.lean)
