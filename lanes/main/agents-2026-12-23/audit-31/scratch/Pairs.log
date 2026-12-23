@@ -1,0 +1,7 @@
+@R2_respects_R1 : ∀ {a b c : Ordinal.{0}}, R2 a c → a ≤ b → R1 b c → R2 a b
+point_eq : ∀ (H : Leveled) (c : Code) (n : ℕ), point H c n = index H (c.app (numeral n))
+index_app : ∀ (H : Leveled) (c w : Code), index H (c.app w) = point H c (index H w)
+@point_fixed : ∀ {H : Leveled} (c : Code) (n : ℕ), point H c n = n ↔ n < index H c
+'LogicUnity.CrossRepo.MainTrack.Chain.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.one_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.one_mark_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
