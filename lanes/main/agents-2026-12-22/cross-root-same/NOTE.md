@@ -136,3 +136,17 @@ Lake build exit 0 (6273 jobs), together with the older example modules. Axiom au
 - `rowE_cuts`: for rows to the cut only, the computed exponent is that of the constructor `mk`, so both descriptions agree.
 
 Lake build exit 0 (6274 jobs). Axiom audit 6/6.
+
+## The class without `ptr`, `nst`, `hi` [Lean] (`RoadCrossRootSamePlain`)
+
+- `plain_top`: a word of small steps without these constructors gets an amount by marking its closings anew, and the constructors
+  do not come back.
+- `plain_amount`: every described word has, over every description that bounds its parts and letters, a word without the three
+  constructors with the same rows **and** an amount. This was missing in `one_pointer`.
+- `plain_row`: every closed row over a described base (hypotheses as in `every_row`) is the tape of a described tree whose last word is free of them.
+- `norm_trees`, `norm_shut`: the rewriting keeps parts, letters and closedness. `plain_rank`: same rows, same rank.
+
+Not covered: only the **last** word of the tree is made plain; words inside the base, the parts and the letters are left as they are. For
+those one would first need that the words of every described tree satisfy `FineW`, which an amount alone does not give.
+
+Lake build exit 0 (6268 jobs). Axiom audit 6/6. Sources in `../cross-root-plain/scratch/`.
