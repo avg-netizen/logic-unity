@@ -1,0 +1,23 @@
+import PureAll
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.red_ok
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.red_inc
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.red_tree
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tape_row
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.same_amt
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.no_put
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.first_put
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.mk_needs
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ov_needs
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pu_needs
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi_needs
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.enough_iff
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi_not_redundant
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nst_hi
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pure_iff_fit
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fit_not_necessary
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fam_word
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fam_shut
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.famT_desc
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fam_all
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi_each
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi_numbers
