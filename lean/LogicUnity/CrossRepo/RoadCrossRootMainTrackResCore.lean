@@ -11,7 +11,8 @@ The values of the names of patterns are the ordinals below C (`coreBound`), with
 * `moved`: all other laws can be had, with arrows that preserve and reflect R₁ and R₂ (`moved_frame`, `moved_keeps`):
   the words act on the points β, β+1, β+2, … and fix all other ordinals. Here β is 0, or a+1 with a ≤₁ a+ω;
   in the second case the fixed point a stands in the relation R₁ to all points that move (`moved_related`).
-* `core_marks_stay`: in a family over the core with the laws, but with arrows that need not preserve R₁, some name is not a mark.
+* `core_marks_stay`: a family over the core with the laws, whose arrows need not preserve R₁, would have a name that is no
+  mark (no such family is known).
 -/
 
 namespace LogicUnity.CrossRepo.MainTrack
@@ -223,7 +224,8 @@ theorem core_some_unreached (V : OverCore F val) (K : Keeps F val) (T : Frame H 
   push Not at h
   exact core_no_laws V K ((laws_iff_frame F).mpr ⟨T,h⟩)
 
-/-- Without the condition on R₁: a family over the core with the laws has a name that is no mark. -/
+/-- Without the condition on R₁: a family over the core with the laws would have a name that is no mark. No such family
+is known. -/
 theorem core_marks_stay (V : OverCore F val) (T : Laws H F) : ∃ x, ∀ n, ¬ F.same x (F.mark n) := by
   by_contra h
   push Not at h
@@ -476,8 +478,9 @@ theorem moved_keeps (B : Free β) :
 
 end
 
-/-- **An action of the words on names of patterns**: all laws except "every name becomes a mark"; the arrows preserve
-and reflect R₁ and R₂; and a fixed point is in the relation R₁ to all points that move. -/
+/-- **An action of the words on names of patterns**: all laws except "every name becomes a mark", and a fixed point is
+in the relation R₁ to all points that move. That the arrows preserve and reflect R₁ and R₂ is `moved_keeps`, for the
+`Free β` given here. -/
 theorem moved_related (H : Leveled) : ∃ (β a : Ordinal.{0}) (h : β < coreBound), a < β ∧ Free β ∧
     Frame H (moved H h) ∧ (moved H h).Split ∧ ∀ n, R1 a ((moved H h).mark n).iota := by
   obtain ⟨a,l,r⟩ := core_long
