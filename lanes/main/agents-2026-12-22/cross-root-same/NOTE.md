@@ -118,3 +118,12 @@ So the ranks are known although the class has no constructor for rows to interme
 the starts in a raw tape of this kind, and words between such rows at the level of ranks (the law `Moves.every_exp` has them).
 
 Lake build exit 0 (6272 jobs). Axiom audit 5/5.
+
+## The order is lexicographic [Lean] (`RoadCrossRootSameLex`)
+
+`cvN n r` counts, in a list of rows `r`: the rows to the cut; after the last of them the rows to the first start; after the last of
+these the rows to the next start; and so on, with the rows to the outermost start at the end. `rowE_lt_iff`: two lists after the
+same word (same number of earlier rows) are ordered **exactly** as these counts, lexicographically from the cut outwards. With `rows_lt_iff` this is
+the order of the ranks. In particular a row to an outer start before a later row further in never counts.
+
+Lake build exit 0 (6273 jobs), together with the older example modules. Axiom audit 5/5.
