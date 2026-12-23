@@ -1,0 +1,52 @@
+import UniqForm
+HDR
+def L0 : Tr := .leaf (Product.advance atomRows) 0
+def S0 : Tr := .src .seed
+def M1 : Tr := .leaf (blkW (.move 0 .seed .seed [])) 0
+def M0 : Tr := .row .opn L0 (.ins 0 S0 S0) (.sm (.ins 0 S0 S0) (cutW 1) 0)
+#eval M1.desc.isSome
+#eval M0.desc.isSome
+def ss (i : ℕ) (p q : Tr) : Sp := .ins i p q
+def cuts : List (Pat × ℕ) := [(cutW 1,0),(cutW (2:ONote),0),(cutW omegaNote.1,0)]
+def wd1 (s : Sp) (Xs : List Tr) : List Wd := [.one s] ++ Xs.map (.put s) ++ cuts.map fun c => .sm s c.1 c.2
+def wd2 (s : Sp) (a : List Wd) : List Wd :=
+  a ++ a.flatMap (fun x => a.map fun y => .cat x y) ++ a.map (.cap s) ++ a.map (.inn s) ++ (a.take 3).flatMap (fun x => (a.take 3).map fun y => .ptr s x y) ++
+  (a.take 3).flatMap (fun x => (a.take 3).flatMap fun y => (a.take 2).map fun z => .nst s x y z) ++ cuts.flatMap (fun c => a.map fun x => .ovr s x c.1 c.2)
+  ++ (a.take 3).flatMap (fun x => (a.take 3).flatMap fun y => [Wd.hi s (.cat x (.cat y x)) 0, .hi s (.cat x (.cat y (.cat x x))) 1])
+  ++ (a.take 3).flatMap (fun x => (a.take 3).flatMap fun y => [Wd.mk s (.cap s (.cat x y)) [.c,.r] 0,.mk s (.cap s (.cat x (.cap s (.cat y x)))) [.c,.r,.c,.r] 1,.mk s (.cap s (.cat x (.cap s (.cat y x)))) [.c,.r,.c,.r] 0])
+def rowsOf (Us : List Tr) (s : Sp) (ws : List Wd) : List Tr :=
+  Us.flatMap fun U => [Op.opn,.cls,.inn].flatMap fun o => ws.map fun w => .row o U s w
+def test (nm : String) (l : List Tr) : IO (List Tr) := do
+  let mut n := 0; let mut eq := 0; let mut keep := []
+  for t in l do
+    match t.desc with
+    | none => pure ()
+    | some D =>
+      n := n+1
+      let c := cD D
+      if c = t.rows.length then
+        eq := eq+1
+        if keep.length < 40 ∧ (eq % 7 = 1) then keep := t::keep
+      if t.rows.length < c then IO.println s!"BAD {nm} {c} > {t.rows.length}"
+  IO.println s!"{nm}: {l.length} trees, {n} described, {eq} equal"
+  return keep
+def small (s : Sp) (Xs : List Tr) : List Wd :=
+  let a := [Wd.one s,.sm s (cutW 1) 0] ++ Xs.map (Wd.put s)
+  a ++ a.map (Wd.cap s) ++ a.map (Wd.inn s)
+#eval show IO Unit from do
+  let s0 := ss 0 S0 S0
+  let k1 ← test "eps" (rowsOf [L0,S0] .eps (wd2 .eps (wd1 .eps [S0])) ++ [L0,S0].map Tr.stub)
+  let k2 ← test "s0" (rowsOf [L0,S0] s0 (small s0 [S0]))
+  let ks := k1.take 5 ++ k2.take 6 ++ [Tr.stub S0,Tr.stub (.stub L0)]
+  let ps := [S0,M0,M1] ++ (k2.take 3).filter fun (t : Tr) => (t.desc.bind asExpr).isSome
+  IO.println s!"{ks.length} {ps.length}"
+  for s in [Sp.eps, s0, ss 0 M0 S0, ss 0 S0 M0, ss 1 S0 S0,ss 0 M1 S0] do
+    let ws := small s (ps.take 4)
+    let k ← test "L2" (rowsOf (ks ++ ps) s ws)
+    let mix := (small s [S0,M0]).take 4
+    let lo := (small s0 [S0]).take 3
+    let _ ← test "mix" (rowsOf (ps.take 3 ++ ks.take 2 ++ k.take 2) s (mix.flatMap fun x => lo.flatMap fun y => [Wd.cat y x,.cap s (.cat y x),.cat x (.cap s (.cat y x))]))
+    let mk := (small s0 [S0]).take 3 |>.flatMap fun x => (small s [S0,M0]).take 4 |>.flatMap fun y => [Wd.mk s (.cap s (.cat x y)) [.c] 0,.mk s (.cap s (.cat y x)) [.c] 1,.mk s (.cap s (.cat y (.cap s (.cat x y)))) [.c,.r,.c] 0,.mk s (.cap s (.cat (.cap s0 (.cat x x)) y)) [.c,.l,.c] 1,.hi s (.cat x (.cat y x)) 0,.nst s x y x]
+    let _ ← test "mkbig" ((ps.take 4).flatMap fun X => mk.map fun w => Tr.big .opn L0 X s w)
+    let _ ← test "mk" (mk.map fun w => Tr.row .opn L0 s w)
+    let _ ← test "big" ((ps.take 4).flatMap fun X => [L0,S0].flatMap fun U => [Op.opn,.cls,.inn].flatMap fun o => (ws ++ mix.flatMap fun x => lo.map fun y => Wd.cap s (.cat y x)).map fun w => Tr.big o U X s w)
