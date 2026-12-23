@@ -1,0 +1,9 @@
+✔ [3668/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSumGame (3.1s)
+✔ [3669/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSumOrder (3.2s)
+✔ [3670/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSumDef (2.6s)
+✔ [3671/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSumFn (2.9s)
+✔ [3672/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSumName (2.4s)
+✔ [3673/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSumComp (3.0s)
+✔ [3674/3674] Built LogicUnity.CrossRepo.RoadCrossRootMainMeasSumRec (3.9s)
+Build completed successfully (3674 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 323272 kB
