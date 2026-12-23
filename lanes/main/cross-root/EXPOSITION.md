@@ -13,7 +13,7 @@ A *tape* is a finite list of finite rows of numbers. A valid tape can have an or
 **What is not proved.** No program here finds the rank of *every* valid tape that has one, not even below H. It is open whether every valid tape has a rank. Tapes outside the classes exist already with four rows (section 7).
 
 **Proofs.** Every result stated here as proved is proved in Lean 4 with mathlib (axioms: propext, Classical.choice, Quot.sound). Lean names stand in square brackets; most are declared in the modules `lean/LogicUnity/CrossRepo/RoadCrossRoot….lean`. Names with `Plain.` belong to definitions that repeat this text as worded; theorems show that they agree with the library. The main results are also stated with such definitions and mathlib alone; appendix A has a table.
-`RoadCrossRootMain` collects 85 main theorems, `RoadCrossRootMainOrder` 15 more; the guide to the modules is [`README.md`](README.md).
+`RoadCrossRootMain` collects 85 main theorems, `RoadCrossRootMainOrder` 15 more; the guide to the modules is [`README.md`](README.md), a first reading [`START-HERE.md`](START-HERE.md).
 The examples were run with `lanes/main/agents-2026-12-23/tape-tool/tape.sh`; the functions behind it are proved correct [`answer_means`], the reading and printing of text is not.
 
 Appendices A to F, for sections 1, 2, 3, 4, 6 and 5, hold the long definitions, the tables and further results.
@@ -289,7 +289,7 @@ On tapes that are not valid they can differ: `(0,1,2)(0,1,2,3)(0,1,2,4,5)` with 
 The definitions of the sum and the ω-pointer, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`]; the resulting tapes are valid. On a valid tape "stable" has the same meaning if the words
 "whatever rows are appended to it" are left out [`Plain.stable_self`]. Completing is meant here at the rows of odd length greater than 3.
 
-**The main results and their plain statements.** The modules `RoadCrossRootPlainMain` and `RoadCrossRootPlainMore` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`]. In the second column `Plain.PlainMain.` or `Plain.PlainMore.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
+**The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore` and `RoadCrossRootPlainArith` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.` or `Plain.PlainArith.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
 
 | Result (section) | Plain statement | Library |
 |---|---|---|
@@ -309,8 +309,18 @@ The definitions of the sum and the ω-pointer, too, are repeated in Lean as word
 | Least number of rows among tapes reached from the chain (5) | `LeastRows`, `LeastComputed` | [`leastT_unique`, `rowsC_least`] |
 | The wider order read from the rows (5) | `EmbedsRank`, `EmbedsNeedsNoV`, `EmbedsWqo`, `RowOrder` | [`lift_rank`, `lift_rank_noV`, `noV_needed`, `lift_wqo_all`, `names_wqo`] |
 | The theorem on trees (5) | `TreeTheorem` | [`gap_thm`] |
+| Which ordinals are ranks of the recursive class (2) | `RanksOfClass` | [`class_ranks`] |
+| Sum, product and power of tapes of `OrdW` (4) | `TapesClosed` | [`addW_spec`, `timW_spec`, `powW_spec`] |
+| A program for the covering on `OrdW` (4); the smaller relation `covW` (D) | `CoveringDecided`; `NarrowKnown` | [`covL_of_covW`, `covW_equiv`, `covW_wqo`, `covL_onlyP`] |
+| Tests for names, comparison, canonical names (5) | `NamesDecided`, `NamesCompared`, `NamesCanonical` | [`isName_iff`, `cmpE_spec`, `canO_spec`] |
+| x + y, x·n, x·ω, difference, greatest power of ω up to x, kind (5) | `ArithKnown` | [`ord_add`, `ord_nsmul`, `ord_mulW`, `ord_sub`, `ord_head`, `kindC_spec`] |
+| H is closed under sum, product, power (5) | `HeightClosed` | [`height_add`, `height_mul`, `height_opow`] |
+| The sequences x[n], and Bachmann's property (5) | `SeqOne`, `SeqKnown`, `Bachmann` | [`fs_any`, `fs_strict`, `fs_lub`, `bachmann`] |
+| Formulas for x[n] (5) | `SeqFormulas` | [`fs_mulW_indec`, `fs_omW`, `fs_eps0`, `fs_eps_low`, `fs_eps_ww`, `fs_add`] |
+| Number of rows and sequences (5) | `SeqRows` | [`norm_le`, `norm_sharp`] |
+| Hardy functions (5) | `HardyKnown`, `HardyRows` | [`hardy_strict`, `lt_norm`, `hardy_sharp`] |
 
-There are no plain statements yet for the joint class as a whole, for arithmetic and the sequences on names, for Hardy functions, and for sections 5 (one root) and 6.
+There are no plain statements yet for the joint class as a whole, for the relation `covP`, for the fast-growing functions, the runs of a tape and the counts of names in section 5, for its part on one root, and for section 6.
 
 ## B. To section 2: the recursive class
 
@@ -423,7 +433,7 @@ In a variant of the composite [`Tr.big`] the word contains, as the letter of a `
 **Number of calls.** On a list of r rows, in the class or not, `treeB` makes at most 4·(r+1)³ tests of the two basic kinds, whether a list of rows is a small block (rank below ε₀) and whether it is a leaf [`tbsOf_calls`]. With the calls inside these tests, counted once for each list tested, the number is at most
 216·(r+3)¹⁰ [`litAll_calls`]. That each such test is counted is read off the program text. **These bounds count calls. They are not bounds on running time:** other work is not counted.
 
-**Which ranks occur.** By section 2 the ranks of the class are the ranks of the well-formed attained descriptions. "Attained" means:
+**Which ranks occur.** By section 2 the ranks of the class are the ranks of the well-formed attained descriptions. "Attained" [`Plain.PlainArith.Attained`] means:
 
 - ε_f with f < ε₀ is attained if f < ω^ω or f is a limit;
 - ε_c of the second form is attained if, for every part `S_n(p, q, c′)` of it with an empty sum c′, no exponent f < ε₀ stands alone in a sum inside p or q.
@@ -577,7 +587,7 @@ and two tapes cover each other exactly if they have the same rank [`covP_equiv`,
 - A beginning of a tape need not be covered by the tape: there are such tapes with the ranks 2 and ω [`prefix_not_cov`]. A relation that depends only on the ranks and holds between each beginning and its tape holds whenever the rank of P is at most that of Q [`prefix_forces`].
 - If the rank of Q is below ε_1, both relations agree for tapes P, Q of `OrdP` [`both_low`]. In general neither contains the other: for the ranks 1 and ε_1 only `covW` holds, for ε₀ and C only `covP` [`onlyW`, `onlyP`]. With the further clause that ε₀ is covered by C, `covW` becomes a larger relation `covL` with the same properties [`covL_rank`, `covL_wqo`]. On `OrdP` it also contains `covP`, so there one relation has all these properties [`covL_of_covP`, `covL_joins`]. It is equal to `covP` if the rank of Q is below ε_1 and to `covW` if it is below C; these bounds are least [`covL_low`, `covL_below`, `covL_sharp`].
 
-*The relation `covL` in words* [`Plain.PlainMore.Covered`]. Every rank of `OrdW` has exactly one normal term; its epsilon numbers are written as C, as ε_t with a term t, or as the value number t of F_n[p,q] above p, with conditions that exclude double notations. A sum s is covered by a sum t if the summands of s can be distributed, in their order, over those of t, so that each summand of t covers its share, which can be empty: an epsilon number a as below; a power ω^e the sums covered by e, and also ω^d if d is covered by e.
+*The relation `covL` in words* [`Plain.PlainMore.Covered`]. Every rank of `OrdW` has exactly one normal term; its epsilon numbers are written as C, as ε_t with a term t, or as the value number t of F_n[p,q] above p, with conditions that exclude double notations. A program decides the relation on `OrdW` [`Plain.PlainArith.coveringDecided`]. Without ε₀ in the clause for C below one has `covW` [`Plain.PlainArith.Narrow`]. A sum s is covered by a sum t if the summands of s can be distributed, in their order, over those of t, so that each summand of t covers its share, which can be empty: an epsilon number a as below; a power ω^e the sums covered by e, and also ω^d if d is covered by e.
 An epsilon number covers what is covered by one of its parameters p, q, t. Moreover C covers 0, C and ε₀; ε_t and the value number t of F_n[p,q] cover ε_s if t covers s; and the latter covers the value number s of F_m[p',q'] above p' if m ≤ n and p', q', s are covered by p, q, t. The relation `covP` has no such description here, since it compares epsilon numbers by the canonical trees of the recursive class.
 
 **The class `OrdA`** is defined like `OrdC`, but the blocks from which x·y, x^y and x^x are formed can also be those of `OrdW`. Its membership is decided on valid tapes with a rank [`decOrdA`]. One tape with 24 rows is in `OrdA` and in neither `OrdC` nor `OrdW` [`newA_spec`]. A program compares two tapes, and every answer is right [`cmpJ_spec`]; it is not proved to answer for all pairs of tapes of `OrdA` [`cmpJ_iff` says when it does]. No program is given that names all its tapes.
