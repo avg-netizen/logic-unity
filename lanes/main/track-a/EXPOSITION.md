@@ -1,0 +1,130 @@
+# Track A: four families, one set of laws, and what is not unified
+
+For a reader who knows Laver tables, or patterns of resemblance, or dilators, and nothing about this project. State of 23 December 2026.
+
+A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Known)* marks a fact from the literature that is not proved here. One file prints the type and the axioms of every name in brackets: `lanes/main/agents-2026-12-23/track-a-page/scratch/Names.lean`. Names with a star are in `Extra.lean` beside it: the numbers in the examples, and three small theorems of audit 19. The page makes no statement about consistency strength and claims no novelty.
+
+## 1. The question
+
+The charter of the project asks for "the single algebraic or categorical object" of which these are special cases:
+
+- Carlson's patterns of resemblance;
+- dilators, and ptykes, their analogue in higher types;
+- Laver tables and free left-distributive algebras;
+- idempotent ultrafilters.
+
+**The short answer.** There is no such object so far. There is one list of laws. Four families have it, but they are not quite the four of the charter. There is a largest family with these laws. It contains the others; it does not produce them. Patterns of resemblance do not fit.
+
+## 2. The laws
+
+**Total F.** Let j generate the free left-distributive algebra on one generator. The *n-th Laver table* is the left-distributive operation on {1, …, 2ⁿ} with a·1 = a+1 for a < 2ⁿ and 2ⁿ·1 = 1. Laver's function F counts critical points; F(0), …, F(4) are 0, 1, 2, 4, 16 *(known)*. It is total if and only if every word in j differs from the last element 2ⁿ in some table *(known: Dougherty and Jech)*. The second form is the hypothesis [`Leveled`]. It follows from the large cardinal axiom I3 *(known: Laver)*; no proof without large cardinals is known. **It is assumed in every statement below in which words occur.**
+
+**Words and critical points.** A *word* is built from j with application and composition. Under total F every word has a critical point, and these are numbered 0, 1, 2, …: the number of a word c is the largest n such that c is 2ⁿ, the last element, in the n-th table [`index`, `zero_iff`]. A word c sends the critical point n to the critical point of c·w, where w is a word with critical point n [`point_eq`]. This map is strictly increasing [`point_mono`], and it fixes n if and only if n is smaller than the number of c [`point_fixed`].
+
+*Example.* The generator sends 0, 1, 2 to 1, 2, 4 [`omit_zero`\*]. The word j·j sends 0, 1 to 0, 2 [`omit_one`\*].
+
+**Positions.** Let u₀ = j and uᵢ₊₁ = j·uᵢ, and let κᵢ be the critical point of uᵢ. So κ₀, κ₁, κ₂, κ₃ are the numbers 0, 1, 2, 4. The word uᵢ fixes κₖ for k < i and sends κₖ to κₖ₊₁ for k ≥ i [`slot_kappa`]. We read i as a *position*, and the action of uᵢ as "leave out position i".
+
+**A family** [`Family`] consists of names, with equality, an order, an arrow for every word, an arrow "omission of i" for every position i, a name called *mark n* for every number n, a *support* (a set of positions) for every name, and a relation "z names the product of independent copies of x and y". The laws [`Laws`] are:
+
+1. *Order.* Names are linearly ordered up to equality, and arrows respect equality. The omissions also respect the order.
+2. *Marks.* Marks are ordered like numbers, and arrows move them like critical points. Example: the omission of 0 sends mark 2 to mark 4.
+3. *Two omissions.* For i ≤ k, omitting i and then k+1 is the same as omitting k and then i. Example, i = k = 0 on mark 0: both ways give mark 2 [`two_ways`\*].
+4. *Reuse.* Omitting i in "c applied to x" is the same as applying uᵢ·c to x with i omitted: one arrow acts on the actor and on the name. Example, i = 0, c = j, x = mark 0: both sides are mark 2 [`two_ways`\*].
+5. *Every name becomes a mark* after finitely many omissions.
+6. *Support.* The position i is in the support of x if and only if the omissions of i and of i+1 differ on x. Example: the omissions of 1, 2, 3 send mark 3 to 6, 5, 3 [`omit_three`\*]. The support of mark 3 is {0, 1, 2}, that of mark 0 is {0} [`supp_three`\*].
+7. *Product.* The product of two independent copies is the lower of the two names. Example: marks 2 and 5 give mark 2. In particular every name is idempotent.
+
+The laws are not neutral: laws 2 and 4 contain the words and their action on critical points.
+
+## 3. Four families over ℕ
+
+| Family | Names and order | Stands for | Does not stand for |
+|---|---|---|---|
+| [`pins`] | all words, compared by their critical points; the product is composition | positions as this project writes them in its own finite patterns of embeddings | patterns of resemblance; a name is a word, no pattern occurs in it |
+| [`tables`] | the idempotents other than the identity in the inverse limit of the Laver tables; p ≤ q means p∘q = p | the Laver tables | the tables themselves, or the free algebra |
+| [`idempotents`] | free idempotent ultrafilters on finite nonempty lists of terms in j, compared by their *profiles* | idempotent ultrafilters | ultrafilters as such: two are equal here if they have the same profile, and those whose profile is the identity are left out |
+| [`critical`] | terms (n; F): a finite set F of positions, put into a critical point n < κ_|F|; two terms are equal if they agree after positions are added | dilators | dilators in general: it is one predilator, given by the critical points, at the order ℕ |
+
+The profile of an ultrafilter is the limit of the products of its lists in the inverse limit of the tables.
+
+*Example.* The mark 1 of `tables` is the sequence with the entries 2, 2, 6, 14 in the tables with 2, 4, 8, 16 elements [`edge_one`\*].
+
+**All four families have the laws** [`four_laws`]. How much this says depends on the family. In the first three, omission and support are *defined* by the words uᵢ, and the product is a theorem. For `critical` it is the other way round: the product is defined as the minimum, and the support is a theorem (audit 19).
+
+With literal equality of ultrafilters the laws fail, whatever the marks are [`literal_fails`].
+
+## 4. What is proved between them
+
+**One largest family.** A *map* of families preserves all the data, and reflects equality, order, support and product [`IsMap`]. A family has the laws if and only if there is exactly one map from it into the critical names [`laws_iff`]. So each of the four embeds in `critical` in exactly one way [`four_unique`], and there is one object with the laws into which all four map [`four_common`].
+
+This is weaker than it sounds. The statement for all four holds if and only if it holds for each one alone [`common_single`\*]. All these maps go *into* the critical names. Every family with the laws also contains the critical points, as its marks [`marks_in`\*]; so it lies between the critical points and the critical names.
+
+**Three of the four are equal.** In `pins`, `tables` and `idempotents` every name is a mark [`pins_marks`, `tables_marks`, `idempotents_marks`]. So these three are the same family up to equality of names [`three_same`]: the critical points, written in three ways. The critical points of any embedding algebra that satisfies Laver's laws, acting on a well-order, give the same family [`movers_same`].
+
+**The way back is one open question.** Is every critical name over ℕ a critical point? In words that need no names: suppose that uᵢ and uᵢ₊₁ send the critical point n to the same place. Must n be a value of uᵢ on the critical points? [`Limit.Exact`, `exact_iff`] We do not know, and this page says no more about it. The following are equivalent to the answer yes:
+
+- the four families are the same [`four_same_iff`];
+- there is a map from the critical names to `pins`, or to `tables`, or to `idempotents` [`back_iff`\*].
+
+**All linear orders.** A dilator acts on all well-orders, not only on ℕ. The laws can be stated for a family that gives names over every linear order X, with an arrow for every order embedding; words and marks remain over ℕ [`OrdFamily`, `OrdLaws`].
+
+- Again the laws hold if and only if there is exactly one natural map into the critical names [`ordLaws_iff`].
+- The part over ℕ of such a family has the laws of section 2, and every family over ℕ with these laws arises in this way [`hasForm_iff`]. The proof takes the new names from the critical names; it gives no ultrafilters over X. The form over all orders is not unique [`forms_not_unique`].
+- A predilator has a further property: a name whose support lies in a suborder comes from this suborder [`OrdFamily.Whole`]. `critical` has a form with it [`dilators_whole`]. Each of the other three has one if and only if the open question has the answer yes [`four_whole_iff`].
+- Arrows of words do not commute with order embeddings; law 4 is what holds instead [`plain_words_fail`].
+
+Whether the critical predilator is a dilator, that is, gives a well-order over every well-order, is not settled here; the answer is the same for all families with the laws [`OrdLaws.wf_iff`].
+
+## 5. Patterns of resemblance
+
+We mean Carlson's pure patterns of order 2, with the relations ≤₁ and ≤₂. Every such pattern has a least copy in the ordinals [`patterns_occur`]. The ordinals in these copies are exactly those below a countable ordinal C [`core_is_segment`, `core_countable`]. A pattern with a chosen point names an ordinal below C; two names are equal if they name the same ordinal.
+
+**What cannot hold.** Such a family never has all the laws, if its arrows preserve ≤₁ [`core_no_laws`]. The reason is short. If every name becomes a mark, some pair a ≤₁ b with a < b becomes a pair of marks m < n. A word with critical point n fixes mark m and moves mark n up, again and again. So mark m is ≤₁ all later marks [`related_marks`], and these pass every ordinal below C. But no ordinal below C is ≤₁ all larger ordinals below C [`core_wall`].
+
+Whether the condition on ≤₁ is needed is open; it is not needed if the question of section 4 has the answer yes, since then all names would be marks, and some name below C is not [`exact_iff`, `core_marks_stay`]. Relabelling the points of a pattern does not help: it never changes the ordinal that is named [`value_map`].
+
+**Three actions.** We now drop law 5 and add that the arrows of words respect the order, too [`Frame`]. Then the words can act on the names of patterns so that all arrows preserve and reflect ≤₁ and ≤₂.
+
+1. *Single points.* The marks are β, β+1, β+2, … for a suitable β, and all other points stay [`moved_frame`, `moved_keeps`]. For some β, a fixed point is ≤₁ all marks [`moved_related`].
+2. *A chain in ≤₁.* The marks are δ, δ·2, δ·3, … for one ordinal δ, and any two are related by ≤₁. The points behind a mark move with it [`chained_action`, `chained_keeps`]. This action has a rule on finite diagrams that does not mention ordinals [`rule_action`].
+3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. No rule on finite diagrams is given for this action. That there is none is not shown.
+
+Infinitely many marks cannot be pairwise related by ≤₂, since chains in ≤₂ below C are finite [`two_chain`].
+
+**How a pair in ≤₂ moves.** Let x ≤₂ y and x < y. A strictly increasing map of a set of ordinals below C into itself that preserves ≤₂ and moves x sends x beyond y [`lower_moves`]; so y moves too [`upper_follows`]. In the third action both points stay under all moves, or both lie behind the same mark [`towered_pairs`]. The same holds for every family that is read as the ordinals below C and has the laws just described, if its arrows are least (see below) and preserve ≤₂: if x is a mark or lies between two marks, then y lies before the next mark, and every word moves both by the same mark [`one_mark`, `one_mark_moves`].
+
+**What the actions do not give.** They give no link between words and patterns.
+
+- In the second action, *every* strictly increasing map of the numbers of the marks preserves both relations [`slide_rel`]. The words enter only as examples of such maps.
+- Since the arrows preserve and reflect both relations, a finite set of points keeps its diagram. Its place among the ordinals below C changes.
+- Law 5 fails in all three [`core_some_unreached`]. In the second, a name strictly between two marks never becomes a mark [`inner_unreached`].
+- Without law 5 the laws say nothing about names that no arrow moves: any two linear orders can be put below and above the critical names [`any_ends`].
+
+**A law in place of law 5.** *Each arrow is the least strictly increasing map with its values on the names that become marks* [`LeastR`]. The four families and the second action all have it [`five_new`]. If "become marks" is replaced by "are marks", the law [`Least`] fixes the arrows, once order and marks are given [`arrows_unique`].
+
+This is a common form, not a common theory.
+
+- For a family with law 5 the new law is empty [`Laws.leastR`].
+- Put a copy of one well-order behind every name of a family with the laws. The result has the new law [`any_blocks`]. So it does not single out patterns.
+- Over all linear orders, the version of the second action that we have does not have the law [`ord_least_fails`].
+
+## 6. What is open, and what is not covered
+
+**Is there one construction?** Not so far. What exists is a list of laws and a largest family with these laws. Three of the four families are one family in three notations. Whether the fourth is the same is the open question. Nothing here produces words, ultrafilters and predilators from one object. Patterns of resemblance cannot have all the laws with arrows that preserve ≤₁, and the three actions do not tie words to patterns. That one construction is impossible is not shown either.
+
+Open:
+
+- Is every critical name over ℕ a critical point (section 4)?
+- Can patterns of resemblance have all the laws with arrows that do not preserve ≤₁?
+- Do the two points of a pair in ≤₂ move by the same mark also if the arrows are not least?
+- Can the lower point of such a pair stay while the upper one moves? The theorems above exclude it only for the third action, and for least arrows if the lower point is a mark or lies between two marks.
+- Is there a rule on finite diagrams for the third action, or a version of it over all orders?
+- Is there an action in which words and patterns determine each other?
+
+Not covered:
+
+- **Ptykes.** No statement here mentions them.
+- **Ultrafilters themselves.** Only profiles are compared, and the profile "identity" is left out. That leaves out much: for a sequence of words with strictly increasing critical points there are free idempotent ultrafilters on its finite products, and none of them is a name in `idempotents` [`tail_no_name`].
+- **Laver tables as finite objects**, and the free algebra apart from its critical points.
+- **Dilators in general**, and patterns of resemblance with addition or of higher order.
