@@ -116,11 +116,11 @@ A term is a name of the calculus for the order (`MainMeasCalc.Nm`), read as an e
 | (c) | `bottom_map`: 1 goes to a new first seed |
 | (d) | `later_map`: seed ↦ seed·ω |
 
-Whether (a) can be left out for maps that keep the order was not examined.
+Condition (a) cannot be left out either, for maps that keep the order: `MainMeasPat.sums_needed`, see `../measure-calculus-3/NOTE.md`.
 
 ## 2.6 Kernel check
 
-`leanchecker` through `tools/bigrun.sh`: `MovOrd` and `MovDeg` exit 0, peak 3803 MB (`scratch/kernel.log`). The other nine modules wait for the shared lock at the time of this commit.
+`leanchecker` through `tools/bigrun.sh`: all four `Mov` modules and all eight `Sum` modules exit 0, peak 3803 MB.
 
 # For the roadmap
 
