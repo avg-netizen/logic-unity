@@ -35,7 +35,7 @@ Grades as in audit-7: W = wrong as written, U = unclear or a hypothesis missing,
 
 ## (e) Overtaken
 - **O1** EXPOSITION: the line in section 4 that `tape.sh` does not ask about `OrdW` had already been taken out in 4ac5177. The line in section 7 on the four-row tape still ended at `OrdP`; it now goes up to `OrdA`, with `four_out`.
-- **O2** EXPOSITION, appendix F: "for the way back no program is given" and the unknown constant K in the table of runs. Replaced by `noteN_iff`, `noteK_iff` and `run_log_all`, `run_log_inf`; new part "Rows and coefficients" (`coef_rows`, `rows_least`, `rows_met`, `rows_out`, `out_cone`).
+- **O2** EXPOSITION, appendix F: "for the way back no program is given" and the unknown constant K in the table of runs. Replaced by `noteN_iff`, `noteK_iff` and `run_log_all`, `run_log_inf`; for finite e the better bounds of 194af89 (`run_index`, `run_index_all`, `run_index_low`; statements read, that lane is not audited here); new part "Rows and coefficients" (`coef_rows`, `rows_least`, `rows_met`, `rows_out`, `out_cone`).
 - Left, since the main text was to stay: the last point of section 7 gives the least length for ranks ω^v only; `rows_least` has it for all ranks below ε_(ω^ω).
 
 ## (f) Checks

@@ -15,7 +15,7 @@
 - **`run_log_all`**: `P` in a chain cone, rank `x`, `0 < x < ε₀`, `e = log x`, every `k`, `m = max k |P|`, `run = runK 1 1 P k` (the counter at the end, not the number of steps), `F = fast`:
   `F_e k ≤ run`, `2^(run+4) ≤ F_(3+e)^(|P|-2) (2^(m²+3m+4))` (iterate), `2^(run+4) ≤ F_(3+e+1) (2^(m²+3m+4))`.
 - **`run_log_inf`**: for `e ≥ ω` the index is `e` instead of `3+e`, also in the iterate. The `K` of `run_log` is not needed at all: `|P|` is already larger than what the coefficients ask for. `run_log_mathlib`: with mathlib's `fastGrowing`, `e ≥ ω`.
-- For finite `e` the upper index is `3+e`; whether it can be lowered is open.
+- For finite `e` the upper index is `3+e`. It can be lowered: `run_index`, `run_index_all` in `OpsIndex` (`../run-index/NOTE.md`, 194af89).
 
 ## 3. From names and tapes to notations (`OpsInv`)
 - **`CNam.noteN : CNam → Option NONote`**, a program: the parts of the name, the exponent of each read from its first digit block (`readName`), added up. **`noteN_iff`**: `noteN u = some f` exactly if `f.repr = u.ord`; `noteN_none`: `none` exactly from ε₀ on. **`noteN_ofN`, `ofN_noteN`**: inverse to `ofN`. `noteIso_symm`: this is the inverse of `noteIso`.
