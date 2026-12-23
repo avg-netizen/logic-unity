@@ -1,0 +1,2 @@
+official build of RoadCrossRootPlain{Classes,Answers,Read}: 6420 jobs, EXIT 0
+axioms: 78 own theorems audited, only propext, Classical.choice, Quot.sound; also 22 statements of Fast{Shape..Walk}, LeafNav, LeafDigits

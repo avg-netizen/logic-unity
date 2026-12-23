@@ -16,7 +16,8 @@ No statement about ranks, or existence of ranks, for other tapes.
 | `dloop_fuel` | Under the same hypotheses, if the descent ends for some fuel, it ends with the same result for budget `rows+2` and fuel `4*(rows+4)^5+2` (the older bound `tapeFuel` is exponential). |
 | `readW_eq`, `totalW_calls` | `readW U = descT U` for every tape `U`; the calls of the reader, the calls of all its leaf readings and all steps of the two loops in them are together at most `638319*(rows+7)^22` (`rows` of `U`). |
 
-`totalW` adds one unit per row for the search for the root (`rootG`, whose fuel is the number of rows); that search has no counter of its own.
+`totalW` adds one unit per row of `stem++U` for the search for the root (`rootG`, whose fuel is that number of rows); that search has no counter of its own.
+The hypotheses of `dloopC_steps` (cone, rank, oracle, `Inv`) hold at every call of the descent by the reader: `digC_steps` [Lean] proves its bound from `endF n P = some i` alone, and `pathW` calls the descent only then. So `totalW_calls` has no hypothesis.
 
 ## 2. Why: the shape of the rows in the cone
 
@@ -24,15 +25,17 @@ No statement about ranks, or existence of ranks, for other tapes.
   (`lawful_narrow`), and each row is determined by its number, the rows before it, and at most two references to earlier rows (`row_mk`).
 - `step_lawful`: the raw step takes a lawful tape (at least 2 rows) to a lawful tape. The laws (`Law`, `FastShape`) say which earlier rows the rows between a row
   and its reference may use. They are kept by a transient copy (`copy_good`) and by a round of an opening (`open_good`).
-- A real completion happens in one case only (`step_KF`): a row `K b` directly after a row `F` at `b`. It gives one row `S` and one row `V`. On all other transient rows completion does nothing.
-- `next X` lists the tapes that agree with `X` except for their last row: at most `(rows+3)^3` (`next_length`). `next2 X`, except for the last two rows: at most `2*(rows+4)^5`.
-- The tapes at which the navigator calls are different and lie in `next X` (`navC_list`). Those of the descent lie in `next2 X` (`near_state`, `dloopC_list`). At most one cut lies between two calls.
+- A real completion happens in one case only: a row `K b` directly after a row `F` at `b`. It gives one row `S` and one row `V`. On all other transient rows completion does nothing.
+  For last rows `F`, `S`, `V` this is the statement of `step_F`, `step_S`, `step_V` (`copied` and `M` give the same tape). For a last row `K` it is in the proofs of `step_K` and `step_KF`; their statements say only that both results exist and that the completed tape is lawful.
+- `next X` is a list of at most `(rows+3)^3` tapes (`next_length`) that contains every lawful tape that agrees with `X` except for its last row (`mem_next`). `next2 X` has at most `2*(rows+4)^5` tapes (`next2_length`) and contains every lawful tape that agrees with `X` except for its last two rows (`mem_next2`).
+- The tapes at which the navigator calls are different and lie in `next X` (`navC_list` with `cone_lawful` and `mem_next`). Those at which the descent calls or takes a digit lie in `next2 X` (`near_state`, `dloopC_list`, with `cone_lawful` and `mem_next2`). At most one cut lies between two of them.
+  `navC_list` and `dloopC_list` state this as: a list `ps` of different tapes of that kind, and at most `2*ps.length+2` steps.
 
 The idea in my last report (at a fixed prefix the last row changes about as often as there are rows) was not needed and is not proved: that no tape comes twice is enough.
 
 ## 3. Still by hand: the loops inside one step or call
 
-1. The search for the index of a call. The index is at most `rows` for the navigator (`pickT_le` [Lean]) and the budget `rows+2` is enough for the descent (`dstep_enough` [Lean]);
+1. The search for the index of a call. The navigator tries at most `rows+1` indices, also without a hit (definition of `pickQ`), and an index found is at most `rows` (`pickT_le` [Lean]); the budget `rows+2` is enough for a step of the descent (`dstep_enough` [Lean], hypotheses as for `dloopC_steps`);
    the tests themselves are not in the counters.
 2. The size of the tapes built. An opening doubles its block with every index, so child `m` is about `2^m` blocks long. The searches start at `0` and stop
    at the first hit; the child before is a proper prefix of `X` (navigator) or not above the target (descent), so the tapes built stay within a constant times `rows` (a polynomial for the copies of a digit) [hand].
