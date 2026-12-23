@@ -1,0 +1,8 @@
+PlainMainProof 13:05 197 s: bigrun: stopped at 1153 MB, 5901 MB available
+PlainMoreProof 13:05 9 s: bigrun: stopped at 92 MB, 5809 MB available
+PlainArithProof 13:05 0 s: bigrun: stopped at 14 MB, 5777 MB available
+END
+PlainMainProof 13:35 1651 s: replaying LogicUnity.CrossRepo.RoadCrossRootPlainMainProof with --fresh bigrun: exit 0, peak 8318 MB
+PlainMoreProof 14:03 1654 s: replaying LogicUnity.CrossRepo.RoadCrossRootPlainMoreProof with --fresh bigrun: exit 0, peak 8166 MB
+PlainArithProof 14:28 1495 s: replaying LogicUnity.CrossRepo.RoadCrossRootPlainArithProof with --fresh bigrun: exit 0, peak 8503 MB
+END

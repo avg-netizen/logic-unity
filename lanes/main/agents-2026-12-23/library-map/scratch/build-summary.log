@@ -1,0 +1,3 @@
+No module changed, no official build. try.sh: the ten worst unneeded imports, each file compiled without the import, 0 errors (try.log).
+Control.lean: arithResults 355, mainQuestion_iff 9 modules as in the page, mainResults 323 against 322 (control.log).
+leanchecker --fresh, commit 3abdefe: PlainMainProof, PlainMoreProof, PlainArithProof exit 0, peak 8318, 8166, 8503 MB (fresh.log).

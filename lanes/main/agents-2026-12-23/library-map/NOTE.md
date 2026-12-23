@@ -34,4 +34,14 @@ At commit e3f4502, 716 modules, 203871 lines, 13964 theorems:
 - "Superseded", "side result", "test" are guesses from the headers. Unused is not the same as removable.
 
 ## 4. The plain results replayed with Mathlib and the toolchain
-Running when this was committed first; the result follows here.
+`leanchecker --fresh` takes a module and everything below it, Mathlib and the toolchain included, and checks each declaration again in an empty environment (`scratch/fresh.sh`, `fresh.log`; one module at a time through `bigrun.sh`).
+
+| Module | Modules replayed | Time | Memory | Result |
+|---|---|---|---|---|
+| `RoadCrossRootPlainMainProof` | 8022 | 1651 s | 8.3 GB | passed |
+| `RoadCrossRootPlainMoreProof` | 8106 | 1654 s | 8.2 GB | passed |
+| `RoadCrossRootPlainArithProof` | 8112 | 1495 s | 8.5 GB | passed |
+
+- The compiled files were those of commit 3abdefe. `PlainArith.lean` and `PlainArithSeq.lean` were changed after it (7084233: `SeqOne` and `NatSumKnown` in a stronger form); this run does not cover that.
+- It is the same kernel as in the build, not a second, independent one.
+- The first attempt at 13:05 was stopped for lack of memory because another large check was running; that says nothing about the proofs.
