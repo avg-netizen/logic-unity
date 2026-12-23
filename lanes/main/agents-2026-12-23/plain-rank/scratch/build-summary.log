@@ -1,0 +1,3 @@
+build1.log: LogicUnity.CrossRepo.RoadCrossRootPlain LogicUnity.CrossRepo.RoadCrossRootPlainRank
+Build completed successfully (3381 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 395376 kB

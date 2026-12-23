@@ -18,7 +18,7 @@ forces it. The notion is due to Qi ("Notes on Laver tables", arXiv 2501.06733, "
 - row i has at least three entries and ends in i, i+1;
 - the step fits the length: length 2l+1 has step l, length 4 has step 1, and an even length 2l > 4 has step l or l−1.
 
-This is a test on the rows [`valid_iff_syntax`].
+This is a test on the rows [`valid_iff_syntax`, `Plain.valid_iff`].
 
 **Copying.** Let t be the last row, l its step, and a < b the entries of t at the places l+2 and l+1 from the end. If a = 0, the last row *cannot be copied*. Otherwise *copying* removes t and appends copies of the rows
 a, a+1, …, b−1. A copy keeps the step of its row, and each entry x of the row is renamed:
@@ -35,17 +35,21 @@ until a number ≤ p is reached. Let t₁ < … < t_u be the numbers met strictl
 
 In all later rows the entries above i are moved up by u.
 
-**Rank.** The first rule that applies gives the rank of P [`HasRankRaw`].
+**Rank.** Let P be a valid tape. The first rule that applies gives the rank of P [`HasRankRaw`].
 
 1. The tape with two rows has rank 0.
 2. If the last row cannot be copied, take the rank of P without the last row.
 3. If the last row begins with 0,1,2 and has five entries, take the rank of P without the last row, plus 1.
 4. If the last row begins with 0,1,2 and has six entries and step 3, let a be its fourth entry. Remove the row and then repeat m times: append the row (a, n+1, n+2), where n is the present number of rows, and
    copy (without completing). The rank is the supremum over m ≥ 1 of the ranks of the resulting tapes, which must all have one.
-5. Otherwise copy, then complete every row of odd length greater than 3, from the last such row to the first, and take the rank of the result.
+5. Otherwise copy, then complete every row of the copy that has odd length greater than 3, from the last such row to the first, and take the rank of the result. Rows inserted on the way are not completed themselves.
 
 The tapes used on the right are the *calls* of P. Under rule 4 call 0 is the tape for m = 1, call 1 the tape for m = 2, and so on; under the rules 2, 3, 5 there is only call 0.
 A tape has at most one rank [`hasRankRaw_unique`]. That every valid tape has one is proved here only under further assumptions; so it is a hypothesis below where it is needed.
+
+**The same in Lean.** The module `RoadCrossRootPlain` repeats this section line by line as definitions of its own (`Valid`, `copy`, `complete`, `PlainRank`, `call`), without the operations used in the rest of the library.
+They agree with the library on every valid tape: copying, if there are more than two rows [`Plain.copy_eq`], completing a row of odd length greater than 3 [`Plain.complete_eq`], all calls [`Plain.call_eq`], and the rank [`Plain.plainRank_iff`].
+On tapes that are not valid they can differ: `(0,1,2)(0,1,2,3)(0,1,2,4,5)` with step 1 in the last row has rank 1 by the rules above and rank 0 in the library [`Plain.invalid_differs`].
 
 **Smallest examples.** Most tapes below begin with the three rows `(0,1,2)(0,1,2,3)(0,1,2,3,4)`, the *stem*, written `S` in the examples. In the program's notation `w` is ω and `e_x` is ε_x.
 
@@ -73,8 +77,8 @@ five entries with step 2, or six with step 3, or at least l+5 with step l ≥ 3.
 
 The tapes of this class are the stem followed by a list U of rows, the *block* of the tape. The rank of a block is the rank of its tape. The blocks are written by finite trees, and the ranks are described by finite terms.
 
-**Descriptions.** A description is a finite term whose value, its *rank*, is an epsilon number [`Desc.rank`]. It is built over one constant C, the supremum of the ordinals that occur in the least realizations of finite patterns with two relations in the sense of Carlson
-[`coreBound`]. Of C we use here only that ε_C = C [`expr_fixed`] and ε_(ε₀) < C [`core_gap`]. An *expression* is C or `S_n(p, q, c)` with expressions p, q and a sum c. A *sum* is a finite sum of powers of ω in the usual order, possibly empty. Each
+**Descriptions.** A description is a finite term whose value, its *rank*, is an epsilon number [`Desc.rank`]. It is built over one constant C, a countable ordinal that is
+explained at the end of this section. Of C we use here only that ε_C = C [`expr_fixed`] and ε_(ε₀) < C [`core_gap`]. An *expression* is C or `S_n(p, q, c)` with expressions p, q and a sum c. A *sum* is a finite sum of powers of ω in the usual order, possibly empty. Each
 exponent is an f with 0 < f < ε₀, given by its Cantor normal form, or v + f with v the value of an expression and 0 ≤ f < ε₀. A description is
 
 - ε_f with f < ε₀, or
@@ -156,6 +160,11 @@ The *amount* of a word, for a given description D and jump, is the sum that the 
 
 *Example:* there is a tape with 49 rows that also has the rank `S_1(C, C, w)`. It and the tape with 31 rows above cover each other, so `cov` is not antisymmetric. It is covered by a tape with 57 rows and the larger rank `e_(w^(S_1(C, C, w) + 1))`, but not conversely.
 
+**The constant C.** It comes from Carlson's patterns of resemblance of order two and is defined without tapes. Two relations between ordinals a ≤ b are defined by recursion on b [`R1`, `R2`]. *a ≤₁ b* means: for every finite set F of ordinals below b there is a map from F to the ordinals below a
+that leaves the members of F below a fixed, is strictly increasing, and preserves both relations. *a ≤₂ b* means that there is always such a map which also sends each y in F with a ≤ y ≤₁ b to an ordinal ≤₁ a, and that every finite structure with two relations that can be mapped, increasingly and with its relations preserved, onto a fixed finite set
+of ordinals below a together with finitely many ordinals arbitrarily high below a, can be mapped in the same way with b instead of a. A *pattern* is a finite linear order with two relations that satisfy a short list of closure conditions [`IsPattern`]. Every pattern has a copy in the ordinals that is least at each of its points [`exists_minimal_copy_in_core`]. C is the set of all ordinals that occur in these least copies:
+they form an initial segment of the ordinals, so a < C holds exactly if a occurs in one of them [`coreBound`, `corePoint_iff_lt_coreBound`]. C is countable [`coreBound_lt_omega_one`].
+
 ## 3. The joint class
 
 The recursive class has only epsilon numbers as ranks. The **joint class** [`OrdZ`] is the smallest class of tapes such that
@@ -201,7 +210,7 @@ class [`canonZ_in`], has the same rank [`canonZ_rank`], and is its own canonical
 Let T_n be the stem, the 5 further rows of C, and a jump that leads to the next value of the function F_(n+1) of section 2. So the rank of T_n is the first value of F_(n+1) above C. The sequence T_0, T_1, … is the *chain* of the ε-jump, and the supremum of the ranks is its *height* H. A **name** is a number n with a list of moves. A move *cut k* keeps the first k rows of a tape,
 and a move *call i* passes to its call i. The name denotes the rank of the tape that is reached from T_n by these moves [`denotesE`]. The ordinals that have a name are exactly those below H [`named_iff`]; this is an existence statement.
 
-The class `OrdK` contains the joint class [`ordZ_in_ordK`], all tapes reached from some T_n by calls, and further blocks, assembled in a similar way from blocks with ranks ε_f, f < ε₀. It has the closure properties of the joint class. Its ranks are below H [`OrdK.low`], and by [`named_iff`] every ordinal below H is one of them.
+The class `OrdK` contains the joint class [`ordZ_in_ordK`], all tapes reached from some T_n by calls, and further blocks, assembled in a similar way from blocks with ranks ε_f, f < ε₀. It has the closure properties of the joint class. The ranks of its tapes are exactly the ordinals below H [`ordK_ranks`]. An ordinal below H can have several names; a program computes from any of them a *canonical* one [`canN`], and each ordinal below H has exactly one canonical name [`canon_all`]. There is also a class `OrdC` that contains both `OrdK` and `OrdP` [`OrdK.toC`, `OrdP.toC`]; its ranks are the same [`ordC_ranks`].
 
 - A search with a number k answers yes, no, or "k is too small". On a valid tape with a rank it answers yes or no for all large k [`ordK_search_ends`]; no bound for k is computed. On every tape a yes and a no are right [`ordK_search_right`].
 - Every tape of the class has a rank, and a program returns a name of it [`ordK_named`]. For two tapes of the class a program returns the order of the ranks [`ordK_compared`].
