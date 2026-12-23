@@ -21,6 +21,11 @@ Here these five parts are definitions for an arbitrary calculus `Level`.
 Not expressed here: strength bounds, and the use in a proof. `Passes` does not say that a calculus is of interest
 (`RoadCrossRootMainBenchGuard.point_passes`).
 
+Warning: `Passes` does not look at which copies a level uses, and that names are pointed patterns does not help. With
+constants as patterns (one point, one copy, its value) every computable presentation of a linear order passes (audit 26).
+So a level is of interest only for its copies, and these have to be judged separately. `RoadCrossRootMainBenchSumLang` has a
+condition that excludes constants of this kind (`Level.OfLang`), and shows that it does not stop the trick.
+
 Readings that were chosen:
 * A name is a pointed pattern (p, i); its value in a world is the i-th point of the least copy of p. So `Compare`
   and `Agree` say that least copies exist, and are not true for the reason that there are none (`agree_self`).
