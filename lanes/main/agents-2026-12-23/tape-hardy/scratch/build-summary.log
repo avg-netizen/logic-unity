@@ -1,0 +1,8 @@
+build.sh of LogicUnity.CrossRepo.RoadCrossRootOpsRunName (imports OpsSys, OpsRun, OpsConeRun), 2026-12-23
+ℹ [6316/6319] Built LogicUnity.CrossRepo.RoadCrossRootOpsSys (3.3s)
+ℹ [6317/6319] Built LogicUnity.CrossRepo.RoadCrossRootOpsRun (3.4s)
+ℹ [6318/6319] Built LogicUnity.CrossRepo.RoadCrossRootOpsConeRun (3.2s)
+ℹ [6319/6319] Built LogicUnity.CrossRepo.RoadCrossRootOpsRunName (3.1s)
+Build completed successfully (6319 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 347728 kB
+audit: 124 declarations, all with at most propext, Classical.choice, Quot.sound; 6 use none (AuditMain.lean, with RoadCrossRootMain)
