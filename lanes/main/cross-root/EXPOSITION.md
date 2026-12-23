@@ -238,7 +238,7 @@ For each x < C, every infinite sequence of such tapes with ranks below x has a t
 **Hardy functions.** The sequences define functions on the natural numbers: h_0(n) = n, h_(x+1)(n) = h_x(n+1), and h_x(n) = h_(x[n])(n) for a limit x [`hardy`]. The *fast-growing functions* begin with g_0(n) = n+1; g_(x+1)(n) is the result of applying g_x to n, n+1 times in a row, and g_x(n) = g_(x[n])(n) for a limit x [`fast`]. Each is computed by a program from the name of x and is strictly increasing [`hardy_strict`, `fast_strict`].
 If v < u, then h_v(n) < h_u(n) and g_v(n) < g_u(n) for all n ≥ log₂ N(v) [`lt_log`]; this start does not depend on u. For example h_ω(n) = n + 2^(n+1) [`hardy_omega`].
 
-**How long a tape runs.** Let a tape run with a counter k: apply the rules until two rows are left, and under rule 4 take call k. For every tape with a rank the run ends [`run_ends`]. Let the tape have the rank x and be reached from the chain, and let the counter start at n.
+**How long a tape runs** [plain statements: `Plain.PlainRun.RunResults`]**.** Let a tape run with a counter k: apply the rules until two rows are left, and under rule 4 take call k. For every tape with a rank the run ends [`run_ends`]. Let the tape have the rank x and be reached from the chain, and let the counter start at n.
 
 - If only rule 3 raises the counter, by 1, it ends at h_x(n) [`run_name`].
 - If every step raises it by 1, it ends at n plus the number of steps. This is at least h_x(n) [`steps_name`], but it is not determined by the rank [`full_not_rank`].
@@ -289,7 +289,7 @@ On tapes that are not valid they can differ: `(0,1,2)(0,1,2,3)(0,1,2,4,5)` with 
 The definitions of the sum and the ω-pointer, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`]; the resulting tapes are valid. On a valid tape "stable" has the same meaning if the words
 "whatever rows are appended to it" are left out [`Plain.stable_self`]. Completing is meant here at the rows of odd length greater than 3.
 
-**The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore`, `RoadCrossRootPlainArith` and `RoadCrossRootPlainRoot` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`, `Plain.PlainRoot.rootResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.`, `Plain.PlainArith.` or `Plain.PlainRoot.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
+**The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore`, `RoadCrossRootPlainArith`, `RoadCrossRootPlainRoot` and `RoadCrossRootPlainRun` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`, `Plain.PlainRoot.rootResults`, `Plain.PlainRun.runResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.`, `Plain.PlainArith.`, `Plain.PlainRoot.` or `Plain.PlainRun.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
 
 | Result (section) | Plain statement | Library |
 |---|---|---|
@@ -319,13 +319,16 @@ The definitions of the sum and the ω-pointer, too, are repeated in Lean as word
 | Formulas for x[n] (5) | `SeqFormulas` | [`fs_mulW_indec`, `fs_omW`, `fs_eps0`, `fs_eps_low`, `fs_eps_ww`, `fs_add`] |
 | Number of rows and sequences (5) | `SeqRows` | [`norm_le`, `norm_sharp`] |
 | Hardy functions (5) | `HardyKnown`, `HardyRows` | [`hardy_strict`, `lt_norm`, `hardy_sharp`] |
+| Runs of a tape: the end, the counter and the Hardy functions, steps are not determined by the rank (5) | `RunEnds`, `RunHardy`, `StepsHardy`, `StepsNotRank` | [`run_ends`, `run_name`, `run_name_between`, `steps_name`, `full_not_rank`] |
+| Fast-growing functions: defined, computable, their order; mathlib's functions (5, F) | `FastKnown`, `FastRows`, `FastMathlib` | [`fast_strict`, `lt_norm`, `fast_sharp`, `mathlib_le_fast`, `fast_between`] |
+| Upper bound for a run; the longest run (F) | `RunFast`, `LongestRun`, `LongestTower` | [`run_chain_name`, `longest_norm`, `longest_all`, `top_eps0`] |
 | One root: the ordinals with an address (5) | `Coverage` | [`coverage`] |
 | One root: comparison by rows, when it is right, the test, one address for each ordinal (5) | `EarlierProgram`, `CalmRight`, `CalmTest`, `CalmFinite`, `OneAddress`, `ChainRoots`, `NotNeeded`; `CommonStart` (F) | [`tame_compare`, `tameP_pr`, `tame_iff`, `Tried.exact`, `harmless`, `fit_not_tame`; `common_compare`] |
 | Roots where it is wrong (5, F) | `SixFails`, `FewRows`, `FiveRows`, `LeastFail` | [`stable_needed`, `four_fit`, `five_iff`, `six_or_five`] |
 | The other program for two addresses (F) | `CarefulProgram`, `CarefulSound`, `CarefulAnswers` | [`ncmp_sound`, `ncmp_total`, `limR_law`] |
 
 Two plain statements on one root have a hypothesis for which no example is known, and are therefore not in `RootResults`: `IfMeasure` (five rows, if there is a normal measure) and `IfRanked` (the two tapes with five rows, if they have a rank) [`Plain.PlainRoot.ifMeasure`, `Plain.PlainRoot.ifRanked`].
-There are no plain statements yet for the joint class as a whole, for the relation `covP`, for the fast-growing functions, the runs of a tape and the counts of names in section 5, for the exact condition [`fit_iff`] and the weaker condition [`sound_compare`] on one root, and for section 6.
+There are no plain statements yet for the joint class as a whole, for the relation `covP`, for the counts of names in section 5, for the exact condition [`fit_iff`] and the weaker condition [`sound_compare`] on one root, and for section 6.
 
 ## B. To section 2: the recursive class
 
