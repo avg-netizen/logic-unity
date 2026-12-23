@@ -1,0 +1,2 @@
+RoadCrossRootWqo{Syn,Mono,Kruskal,Order,Ex}: Build completed successfully (6273 jobs). EXIT 0, peak 512736 kB
+axiom audit: 36/36 (WqoAxioms.lean), at most propext, Classical.choice, Quot.sound
