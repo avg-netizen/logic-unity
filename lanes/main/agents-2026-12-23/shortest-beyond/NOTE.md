@@ -35,6 +35,6 @@ Outside the cones the class is not shortest:
 - `gen_t2.txt`: all valid stable tapes with 3, 4, 5 rows (7, 108, 3623). The evaluator `ev` (settle `M`, take off summands,
   read the last block) reads 1, 5, 24 of them; the first `ε₀` read is at 5 rows. The unread ones (6, 103, 3599) are not
   decided, so this does not show that 5 is least. `ev` itself is not proved correct.
-- `gen_t3.txt`: 6 rows over the stem: 216 read, 35338 not.
+- `gen_t3.txt`: tapes with 6 rows that extend the stem: 216 read, 35338 not.
 - `gen_t4.txt`: copying rows applied `k = 1..4` times to `stem`: `ev` gives the finite ranks 2, 4, 8, 16 with `3+k` rows,
   so nested copying may save much more than one half. Not proved, and not computed for ranks `ε_f`.

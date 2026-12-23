@@ -12,7 +12,7 @@ for `Ot`, where `ep D z` and `pw (ep D z) z` are both normal. `toTe t h` is the 
 - `inzB_iff`: for normal terms `InZ` is decided by a program that reads only the term (`attB_iff`: the same for `Att`).
 
 So the answer to the question is "smaller": besides attained descriptions the exponents must be small or of the form ε + n. For example
-ε·ε and ε·ω^ω are not ranks of `OrdZ` for an epsilon number ε ≥ `powerLimit`, although they are values of terms.
+ε·ε and ε·ω^ω are not ranks of `OrdZ` for an epsilon number ε ≥ `powerLimit`; if ε is the rank of a well-formed description, they are values of terms.
 Reason: assembled blocks stay below `powerLimit`; above it the only step that is not a sum is the ω-pointer, which adds 1 to an exponent.
 
 ## 2. Writing and the canonical form (`OpsTape`, `OpsCanon`)
