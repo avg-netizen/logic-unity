@@ -1,0 +1,26 @@
+official build through tools/build.sh, 23 December 11:49 CST, modules RoadCrossRootPlainMore, ...Rows, ...Least, ...Class, ...Cover, ...Proof:
+32244:Build completed successfully (6629 jobs).
+32245:EXIT 0 ; PEAK anonymous memory of a descendant: 372576 kB
+✔ [6624/6629] Built LogicUnity.CrossRepo.RoadCrossRootPlainMore (3.0s)
+✔ [6625/6629] Built LogicUnity.CrossRepo.RoadCrossRootPlainMoreRows (3.4s)
+✔ [6626/6629] Built LogicUnity.CrossRepo.RoadCrossRootPlainMoreCover (3.5s)
+✔ [6627/6629] Built LogicUnity.CrossRepo.RoadCrossRootPlainMoreClass (4.7s)
+✔ [6628/6629] Built LogicUnity.CrossRepo.RoadCrossRootPlainMoreLeast (9.7s)
+✔ [6629/6629] Built LogicUnity.CrossRepo.RoadCrossRootPlainMoreProof (2.4s)
+
+Audit.lean:
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.moreResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Comp.canonF_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Comp.firstS_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.covered_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.rowLe_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.canonical_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+moreResults : MoreResults
