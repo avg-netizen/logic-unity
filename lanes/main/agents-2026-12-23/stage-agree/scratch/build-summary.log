@@ -1,0 +1,28 @@
+3453:Build completed successfully (3726 jobs).
+3453:Build completed successfully (3727 jobs).
+3453:Build completed successfully (3728 jobs).
+3453:Build completed successfully (3730 jobs).
+3453:Build completed successfully (3731 jobs).
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 244152 kB
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 297448 kB
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 303628 kB
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 316216 kB
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 336912 kB
+3454:EXIT 0 ; PEAK anonymous memory of a descendant: 346232 kB
+✔ [3726/3726] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitAgreeTail (3.7s)
+✔ [3727/3727] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitAgreeCollapse (2.7s)
+✔ [3727/3727] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitAgreeDiag (4.2s)
+✔ [3728/3728] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitAgreeFix (3.3s)
+✔ [3730/3730] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitAgreeUnique (3.4s)
+✔ [3731/3731] Built LogicUnity.CrossRepo.RoadCrossRootMainCoitAgreeNormal (2.9s)
+Build completed successfully (3726 jobs).
+Build completed successfully (3727 jobs).
+Build completed successfully (3728 jobs).
+Build completed successfully (3730 jobs).
+Build completed successfully (3731 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 244152 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 297448 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 303628 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 316216 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 336912 kB
+EXIT 0 ; PEAK anonymous memory of a descendant: 346232 kB
