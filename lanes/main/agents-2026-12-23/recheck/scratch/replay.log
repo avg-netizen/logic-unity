@@ -1,0 +1,59 @@
+OK 35c20d13 lines 1.. 12 modules 109 s peak 11008 MB
+STOPPED (memory, 4 threads) 7846cb79 lines 13.. 98 s: LogicUnity.CrossRepo.RoadCrossRootAssemblyRules LogicUnity.CrossRepo.RoadCrossRootAssemblySeeds LogicUnity.CrossRepo.RoadCrossRootBand LogicUnity.CrossRepo.RoadCrossRootBarrier LogicUnity.CrossRepo.RoadCrossRootBasesArith LogicUnity.CrossRepo.RoadCrossRootBasesBlock LogicUnity.CrossRepo.RoadCrossRootBasesCopy LogicUnity.CrossRepo.RoadCrossRootBasesCopyList LogicUnity.CrossRepo.RoadCrossRootBasesCutB LogicUnity.CrossRepo.RoadCrossRootBasesDuoRank LogicUnity.CrossRepo.RoadCrossRootBasesExact LogicUnity.CrossRepo.RoadCrossRootBasesExactFive 
+bigrun: stopped at 17514 MB, 19087 MB available
+OK 7846cb79 lines 13.. 12 modules 111 s peak 8382 MB
+OK 3fb1ca24 lines 25.. 12 modules 132 s peak 12244 MB
+OK 6c443a9d lines 37.. 12 modules 137 s peak 12185 MB
+OK 3fe6d814 lines 49.. 12 modules 107 s peak 6601 MB
+OK 68ba9a6d lines 61.. 12 modules 123 s peak 11201 MB
+OK eeb6806a lines 73.. 12 modules 115 s peak 10089 MB
+OK 2c5933cb lines 85.. 12 modules 118 s peak 9952 MB
+OK 3ee2068b lines 97.. 12 modules 121 s peak 8142 MB
+OK 8d3b4489 lines 109.. 12 modules 112 s peak 7640 MB
+OK c0e2ba1e lines 121.. 12 modules 113 s peak 10194 MB
+OK 3c3397ed lines 133.. 12 modules 109 s peak 5983 MB
+OK c1f7dc4a lines 145.. 12 modules 115 s peak 8707 MB
+OK 69984e8e lines 157.. 12 modules 113 s peak 8156 MB
+OK 9ffd237b lines 169.. 12 modules 111 s peak 10075 MB
+OK 63a7a5d7 lines 181.. 12 modules 166 s peak 6502 MB
+OK ef2cc901 lines 193.. 12 modules 107 s peak 6406 MB
+OK 4f1465c0 lines 205.. 12 modules 107 s peak 5965 MB
+OK f56b7930 lines 217.. 12 modules 121 s peak 6472 MB
+OK b7cfbbcc lines 229.. 12 modules 107 s peak 6255 MB
+OK d1dff382 lines 241.. 12 modules 265 s peak 15211 MB
+OK 5e32c8b3 lines 253.. 12 modules 109 s peak 6793 MB
+OK bde79442 lines 265.. 12 modules 111 s peak 9340 MB
+OK d13a6b95 lines 277.. 12 modules 113 s peak 9275 MB
+OK e1dddc02 lines 289.. 12 modules 109 s peak 6690 MB
+OK 6f931875 lines 301.. 12 modules 113 s peak 8722 MB
+OK 03dc7bb0 lines 313.. 12 modules 107 s peak 6620 MB
+OK 0e0f332d lines 325.. 12 modules 113 s peak 11492 MB
+OK 29ca0815 lines 337.. 12 modules 109 s peak 6448 MB
+OK a339a715 lines 349.. 12 modules 118 s peak 9271 MB
+OK a9d820bf lines 361.. 12 modules 111 s peak 7074 MB
+OK 8e17509f lines 373.. 12 modules 113 s peak 6604 MB
+OK bed00f20 lines 385.. 12 modules 109 s peak 6010 MB
+OK 1a4a82ef lines 397.. 12 modules 111 s peak 9233 MB
+OK 9e4abc65 lines 409.. 12 modules 107 s peak 6590 MB
+OK c5a0fe3b lines 421.. 12 modules 115 s peak 9310 MB
+OK 61893567 lines 433.. 12 modules 109 s peak 6356 MB
+OK f936e237 lines 445.. 12 modules 188 s peak 10018 MB
+OK 68c84c33 lines 457.. 12 modules 134 s peak 10724 MB
+OK 427c936d lines 469.. 12 modules 151 s peak 12201 MB
+OK e7619e38 lines 481.. 12 modules 119 s peak 11499 MB
+OK e1723e2d lines 493.. 12 modules 107 s peak 6433 MB
+OK 8d4c911e lines 505.. 12 modules 109 s peak 11650 MB
+OK 2628b60c lines 517.. 12 modules 113 s peak 9452 MB
+OK 6ada28b2 lines 529.. 12 modules 109 s peak 9231 MB
+OK 3ee73f30 lines 541.. 12 modules 109 s peak 6317 MB
+STOPPED (machine short of memory) c2327ab7 lines 553.. 63 s: LogicUnity.CrossRepo.RoadCrossRootWqoWatt LogicUnity.CrossRepo.RoadCrossRootWqoWbl LogicUnity.CrossRepo.RoadCrossRootWqoWdec LogicUnity.CrossRepo.RoadCrossRootWqoWex LogicUnity.CrossRepo.RoadCrossRootWqoWix LogicUnity.CrossRepo.RoadCrossRootWqoWnew LogicUnity.CrossRepo.RoadCrossRootWqoWrd LogicUnity.CrossRepo.RoadCrossRootWqoWsy LogicUnity.CrossRepo.RoadCrossRootWqoWtm LogicUnity.CrossRepo.RoadCrossRootWqoWwri LogicUnity.CrossRepo.RoadCrossRootWqoXar LogicUnity.CrossRepo.RoadCrossRootWqoXcls 
+bigrun: stopped at 134 MB, 5960 MB available
+STOPPED (machine short of memory) f79de0d6 lines 565.. 0 s: LogicUnity.CrossRepo.RoadCrossRootWqoXfast LogicUnity.CrossRepo.RoadCrossRootWqoXleast LogicUnity.CrossRepo.RoadCrossRootWqoXlow LogicUnity.CrossRepo.RoadCrossRootWqoXops LogicUnity.CrossRepo.RoadCrossRootWqoXout LogicUnity.CrossRepo.RoadCrossRootWqoYall LogicUnity.CrossRepo.RoadCrossRootWqoYblk LogicUnity.CrossRepo.RoadCrossRootWqoYcmp LogicUnity.CrossRepo.RoadCrossRootWqoYprog LogicUnity.CrossRepo.RoadCrossRootWqoYrun LogicUnity.CrossRepo.RoadCrossRootWqoYwrd LogicUnity.CrossRepo.RoadCrossRootWqoZcov 
+bigrun: stopped at 23 MB, 5971 MB available
+STOPPED (machine short of memory) 10699302 lines 577.. 0 s: LogicUnity.CrossRepo.RoadCrossRootWqoZlow LogicUnity.CrossRepo.RoadCrossRootWqoZmix LogicUnity.CrossRepo.RoadCrossRootWqoZnote LogicUnity.CrossRepo.RoadCrossRootWqoZscr LogicUnity.CrossRepo.RoadCrossRootWqoZtree LogicUnity.CrossRepo.RoadCrossRootWriteTape 
+bigrun: stopped at 42 MB, 5967 MB available
+END 11:55: 552 modules OK, 3 parts failed
+OK c2327ab7 lines 553.. 12 modules 117 s peak 7199 MB
+OK f79de0d6 lines 565.. 12 modules 135 s peak 11051 MB
+OK 10699302 lines 577.. 6 modules 54 s peak 6144 MB
+END 12:17: 582 modules OK, 0 parts failed

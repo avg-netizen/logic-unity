@@ -1,0 +1,15 @@
+OK ad2bd29d lines 1.. 12 modules 115 s peak 9299 MB
+STOPPED (memory) 98bc0d62 lines 13.. 121 s: LogicUnity.CrossRepo.RoadCrossRootMainTrackFamilies LogicUnity.CrossRepo.RoadCrossRootMainTrackOrd LogicUnity.CrossRepo.RoadCrossRootMainTrackOrdForms LogicUnity.CrossRepo.RoadCrossRootMainTrackOrdTests LogicUnity.CrossRepo.RoadCrossRootMainTrackStatement LogicUnity.CrossRepo.RoadCrossRootMainTrackTapes LogicUnity.CrossRepo.RoadCrossRootMainTrackTests LogicUnity.CrossRepo.RoadCrossRootPlainArith LogicUnity.CrossRepo.RoadCrossRootPlainArithCover LogicUnity.CrossRepo.RoadCrossRootPlainArithNames LogicUnity.CrossRepo.RoadCrossRootPlainArithProof LogicUnity.CrossRepo.RoadCrossRootPlainArithSeq 
+bigrun: stopped at 17196 MB, 20641 MB available
+OK f63d86eb lines 25.. 6 modules 68 s peak 4877 MB
+END 12:41: 18 modules OK, 1 parts failed
+OK 19fd4a40 lines 1.. 4 modules 46 s peak 10411 MB
+STOPPED (memory) b6f8ef91 lines 5.. 54 s: LogicUnity.CrossRepo.RoadCrossRootMainTrackStatement LogicUnity.CrossRepo.RoadCrossRootMainTrackTapes LogicUnity.CrossRepo.RoadCrossRootMainTrackTests LogicUnity.CrossRepo.RoadCrossRootPlainArith 
+bigrun: stopped at 16135 MB, 21431 MB available
+OK 6526d03e lines 9.. 4 modules 43 s peak 5803 MB
+END 12:46: 26 modules OK, 1 parts failed
+OK 2c34a9d1 lines 1.. 1 modules 13 s peak 4740 MB
+OK 2f00fc5c lines 2.. 1 modules 12 s peak 4535 MB
+OK 2c8690c8 lines 3.. 1 modules 46 s peak 9162 MB
+OK 589e2c11 lines 4.. 1 modules 13 s peak 3322 MB
+END 12:54: 30 modules OK, 0 parts failed

@@ -1,0 +1,25 @@
+No module was changed or built. Summaries of the five rounds:
+END 12:17: 582 modules OK, 0 parts failed
+END 12:29: 80 modules OK, 0 parts failed
+END 12:54: 30 modules OK, 0 parts failed
+END 12:50: 11 modules OK, 0 parts failed
+DONE 4147 modules, 172126 constants replayed, 265 repeated theorems not checked twice
+DONE 5257 modules, 225352 constants replayed, 274 repeated theorems not checked twice
+END 12:57: 3 modules OK, 0 parts failed
+commit 3abdefee2ea3927672ffe4a61861802c3e182056, 23 December 12:55
+family modules 699, closure 16191, not built: 0
+5356 project modules, 3 new or different since the last round, of them 3 in the family
+sources and oleans against the traces: 4919 modules, 0 differences
+leanchecker: END 12:57: 3 modules OK, 0 parts failed
+16191 modules read, 1012516 names; targets: 59148 constants, 38352 theorems, 18573 definitions, 0 axioms, 27 opaque, 0 unsafe, 867 partial
+[propext]: 3155 theorems, 2866 others
+[Classical.choice, Quot.sound, propext]: 19164 theorems, 8755 others
+[Quot.sound]: 24 theorems, 14 others
+[Quot.sound, propext]: 11687 theorems, 1775 others
+[]: 4321 theorems, 7385 others
+[Classical.choice]: 1 theorems, 1 others
+opaque project constants under theorems: 0
+CLASH LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.one_repr | LogicUnity.CrossRepo.RoadCrossRootWqoEex | LogicUnity.CrossRepo.RoadCrossRootPlainWit | same type false
+5356 project modules, 229912 names; 1 clashes, 145 harmless repetitions of a theorem
+special words in the sources (comments too):
+END 13:00
