@@ -206,7 +206,7 @@ theorem tape_start (pre : Digits) (U : Pat) : base ++ sumRows pre <+: tapeOf pre
 
 /-! ## The invariant -/
 
-structure Good (T : ℕ → Pat) (n : ℕ) (x : O) (s : DState) (v b y : O) : Prop where
+structure DGood (T : ℕ → Pat) (n : ℕ) (x : O) (s : DState) (v b y : O) : Prop where
   walk : cwalk (family T n) s.walk = some (tapeOf s.pre s.block)
   block : Block s.block b
   value : x = v+y
@@ -216,13 +216,13 @@ structure Good (T : ℕ → Pat) (n : ℕ) (x : O) (s : DState) (v b y : O) : Pr
 
 variable {s t : DState}
 
-theorem Good.fits (h : Good T n x s v b y) : Fits (ceilingRows T n) s.pre v := by
+theorem DGood.fits (h : DGood T n x s v b y) : Fits (ceilingRows T n) s.pre v := by
   simpa using h.chain [] 0 (.nil _)
 
-theorem Good.rank (h : Good T n x s v b y) : HasRankRaw (tapeOf s.pre s.block) (v+b) :=
+theorem DGood.rank (h : DGood T n x s v b y) : HasRankRaw (tapeOf s.pre s.block) (v+b) :=
   (h.fits.body.sum (Body.ofBlock h.block)).rank
 
-theorem Good.root (g : Jumps T F) (h : Good T n x s v b y) : Root (tapeOf s.pre s.block) :=
+theorem DGood.root (g : Jumps T F) (h : DGood T n x s v b y) : Root (tapeOf s.pre s.block) :=
   (rootAt g n).1.reached (cwalk_reach (rootAt g n).1 h.walk)
 
 theorem walk_snoc {A R : Pat} {s : Step} (h : cwalk A ss = some P) (e : cstep P s = some R) :
@@ -239,7 +239,7 @@ theorem rows_eq {i : ℕ} (e : rawStep (stem++U) i = some (stem++W)) : childRows
   exact List.drop_left' rfl
 
 /-- A call of the block is a call of the tape with the same index. -/
-theorem Good.call (h : Good T n x s v b y) {i : ℕ}
+theorem DGood.call (h : DGood T n x s v b y) {i : ℕ}
     (e : rawStep (stem++s.block) i = some (stem++W)) :
     cwalk (family T n) (s.walk++[.call i]) = some (tapeOf s.pre W) := by
   have B := h.fits.body
@@ -252,16 +252,16 @@ theorem Good.call (h : Good T n x s v b y) {i : ℕ}
   rw [cstep,tapeOf,tapeOf,stack_eq,stack_eq]
   exact q
 
-theorem Good.descend (h : Good T n x s v b y) (d : InPlace s.block W) (k : Block W c)
+theorem DGood.descend (h : DGood T n x s v b y) (d : InPlace s.block W) (k : Block W c)
     (l : y < c) (w : cwalk (family T n) ss = some (tapeOf s.pre W)) :
-    Good T n x ⟨ss,s.pre,W⟩ v c y :=
+    DGood T n x ⟨ss,s.pre,W⟩ v c y :=
   ⟨w,k,h.value,l,fun ds z f => h.chain ds z (f.liftTo d),h.pos⟩
 
 /-- The oracle answers whether `x` is below the rank at the end of a walk. -/
 def Oracle (T : ℕ → Pat) (n : ℕ) (x : O) (lt : List Step → Bool) : Prop :=
   ∀ ss c, denotesE T (n,ss) c → (lt ss = true ↔ x < c)
 
-theorem Good.ask (h : Good T n x s v b y) (o : Oracle T n x lt) (k : Block W c)
+theorem DGood.ask (h : DGood T n x s v b y) (o : Oracle T n x lt) (k : Block W c)
     (w : cwalk (family T n) ss = some (tapeOf s.pre W)) : lt ss = true ↔ y < c := by
   have r : HasRankRaw (tapeOf s.pre W) (v+c) := (h.fits.body.sum (Body.ofBlock k)).rank
   rw [o ss (v+c) ⟨_,w,r⟩,h.value]
@@ -269,7 +269,7 @@ theorem Good.ask (h : Good T n x s v b y) (o : Oracle T n x lt) (k : Block W c)
 
 /-! ## The copies at an initial node -/
 
-theorem Good.copy (h : Good T n x s v b y) (e : s.block = initial D) (k : Block D c) (j : ℕ) :
+theorem DGood.copy (h : DGood T n x s v b y) (e : s.block = initial D) (k : Block D c) (j : ℕ) :
     cwalk (family T n) (copyWalk s D j) = some (tapeOf (s.pre++[(D,j+1)]) D) := by
   let L := Above.leaf++D
   have pos : 0 < L.length := by simp [L,Above.leaf]

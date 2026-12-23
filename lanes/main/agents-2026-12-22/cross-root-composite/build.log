@@ -1,0 +1,71 @@
+28947:ℹ [5992/6023] Replayed LogicUnity.CrossRepo.RoadCrossRootDigits
+28948:info: LogicUnity/CrossRepo/RoadCrossRootDigits.lean:83:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.digits_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+28949:info: LogicUnity/CrossRepo/RoadCrossRootDigits.lean:84:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.fronted.extend' depends on axioms: [propext]
+28950:info: LogicUnity/CrossRepo/RoadCrossRootDigits.lean:85:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.ready_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+28951:info: LogicUnity/CrossRepo/RoadCrossRootDigits.lean:86:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.ready_prefix' depends on axioms: [propext, Quot.sound]
+28952:info: LogicUnity/CrossRepo/RoadCrossRootDigits.lean:87:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.placed_inplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+30506:✔ [6166/6179] Built LogicUnity.CrossRepo.RoadCrossRootDigitsOf (38s)
+30507:ℹ [6167/6179] Built LogicUnity.CrossRepo.RoadCrossRootDigitsHalt (8.7s)
+30508:info: LogicUnity/CrossRepo/RoadCrossRootDigitsHalt.lean:355:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsAt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30509:info: LogicUnity/CrossRepo/RoadCrossRootDigitsHalt.lean:356:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsAt_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+30510:info: LogicUnity/CrossRepo/RoadCrossRootDigitsHalt.lean:357:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsOf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30511:info: LogicUnity/CrossRepo/RoadCrossRootDigitsHalt.lean:358:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsOf_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+30512:ℹ [6168/6179] Built LogicUnity.CrossRepo.RoadCrossRootDigitsSum (6.8s)
+30513:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:359:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.timesOmegaR_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30514:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:360:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.timesOmegaR_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+30515:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:361:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.addR_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30516:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:362:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.addR_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+30517:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:363:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.backR_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30518:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:364:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.backR_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+30519:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:365:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.nameOfCut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30520:info: LogicUnity/CrossRepo/RoadCrossRootDigitsSum.lean:366:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.nameOfCut_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+30521:ℹ [6169/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRTerm (4.3s)
+30522:info: LogicUnity/CrossRepo/RoadCrossRootComposeRTerm.lean:467:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cmp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+30523:info: LogicUnity/CrossRepo/RoadCrossRootComposeRTerm.lean:468:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.mulPow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+30524:ℹ [6170/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRIndex (2.9s)
+30525:info: LogicUnity/CrossRepo/RoadCrossRootComposeRIndex.lean:172:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.term_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+30526:ℹ [6171/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRTape (3.2s)
+30527:info: LogicUnity/CrossRepo/RoadCrossRootComposeRTape.lean:381:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pTape_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+30528:⚠ [6172/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRPlace (3.2s)
+30529:warning: LogicUnity/CrossRepo/RoadCrossRootComposeRPlace.lean:103:48: Variable name `hg` is not explicitly referenced.
+30534:info: LogicUnity/CrossRepo/RoadCrossRootComposeRPlace.lean:239:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pTape_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+30535:ℹ [6173/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRRead (3.4s)
+30536:info: LogicUnity/CrossRepo/RoadCrossRootComposeRRead.lean:356:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.termName_sound' depends on axioms: [propext,
+30539:info: LogicUnity/CrossRepo/RoadCrossRootComposeRRead.lean:357:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.termName_halts' depends on axioms: [propext,
+30542:info: LogicUnity/CrossRepo/RoadCrossRootComposeRRead.lean:358:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.expo_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+30543:ℹ [6174/6179] Built LogicUnity.CrossRepo.RoadCrossRootDigitsRun (17s)
+30544:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:65:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.one_denotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+30545:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:66:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.c_denotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+30546:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:67:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.c_digits' depends on axioms: [propext, Quot.sound]
+30547:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:68:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.c_omega' depends on axioms: [propext, Quot.sound]
+30548:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:69:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.c_one' depends on axioms: [propext, Quot.sound]
+30549:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:70:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.one_c' depends on axioms: [propext, Quot.sound]
+30550:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:71:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.c_c' depends on axioms: [propext, Quot.sound]
+30551:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:72:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cw_denotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+30552:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:73:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.c1_denotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+30553:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:74:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.cc_denotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+30554:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:75:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.absorbed' depends on axioms: [propext, Quot.sound]
+30555:info: LogicUnity/CrossRepo/RoadCrossRootDigitsRun.lean:76:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Walk.three_digits' depends on axioms: [propext, Quot.sound]
+30556:ℹ [6175/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRComplete (3.1s)
+30557:info: LogicUnity/CrossRepo/RoadCrossRootComposeRComplete.lean:447:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.readName_sound' depends on axioms: [propext,
+30560:info: LogicUnity/CrossRepo/RoadCrossRootComposeRComplete.lean:448:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.readName_settles' depends on axioms: [propext,
+30563:info: LogicUnity/CrossRepo/RoadCrossRootComposeRComplete.lean:449:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.builds_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+30564:ℹ [6176/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRName (3.5s)
+30565:info: LogicUnity/CrossRepo/RoadCrossRootComposeRName.lean:551:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30566:info: LogicUnity/CrossRepo/RoadCrossRootComposeRName.lean:552:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameC_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+30567:info: LogicUnity/CrossRepo/RoadCrossRootComposeRName.lean:553:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameC_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+30568:ℹ [6177/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeREntry (3.4s)
+30569:info: LogicUnity/CrossRepo/RoadCrossRootComposeREntry.lean:48:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameR_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+30570:info: LogicUnity/CrossRepo/RoadCrossRootComposeREntry.lean:49:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameR_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+30571:info: LogicUnity/CrossRepo/RoadCrossRootComposeREntry.lean:50:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameR_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+30572:ℹ [6178/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRRun (13s)
+30573:info: LogicUnity/CrossRepo/RoadCrossRootComposeRRun.lean:32:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.c_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+30574:info: LogicUnity/CrossRepo/RoadCrossRootComposeRRun.lean:33:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.lit_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+30575:info: LogicUnity/CrossRepo/RoadCrossRootComposeRRun.lean:34:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.abs_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+30576:info: LogicUnity/CrossRepo/RoadCrossRootComposeRRun.lean:35:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.lit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+30577:ℹ [6179/6179] Built LogicUnity.CrossRepo.RoadCrossRootComposeRCompare (20s)
+30578:info: LogicUnity/CrossRepo/RoadCrossRootComposeRCompare.lean:34:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.sum_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+30579:info: LogicUnity/CrossRepo/RoadCrossRootComposeRCompare.lean:35:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.ptr_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+30580:info: LogicUnity/CrossRepo/RoadCrossRootComposeRCompare.lean:36:0: 'LogicUnity.CrossRepo.RoadCrossRoot.Compose.sum_between' depends on axioms: [propext, Quot.sound]
+30581:Build completed successfully (6179 jobs).
+30582:EXIT 0 ; PEAK anonymous memory of a descendant: 2613352 kB

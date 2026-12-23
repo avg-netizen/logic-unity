@@ -1,0 +1,30 @@
+C+eps0^2: depth 2, budget 16: none  (72 ms)
+C+eps0^2: depth 3, budget 16: none  (109 ms)
+C+eps0^2: depth 2, budget 24: root 0, 17 steps  (55 ms)
+C+eps0^2: depth 3, budget 24: root 0, 17 steps  (54 ms)
+C+eps0^2: depth 2, budget 40: root 0, 17 steps  (54 ms)
+C+eps0^2: depth 3, budget 40: root 0, 17 steps  (53 ms)
+eps0^2+C: depth 2, budget 16: root 0, 1 steps  (44 ms)
+eps0^2+C: depth 3, budget 16: root 0, 1 steps  (43 ms)
+eps0^2+C: depth 2, budget 24: root 0, 1 steps  (43 ms)
+eps0^2+C: depth 3, budget 24: root 0, 1 steps  (44 ms)
+eps0^2+C: depth 2, budget 40: root 0, 1 steps  (44 ms)
+eps0^2+C: depth 3, budget 40: root 0, 1 steps  (43 ms)
+(C+eps0)*omega: depth 2, budget 16: none  (73 ms)
+(C+eps0)*omega: depth 3, budget 16: none  (93 ms)
+(C+eps0)*omega: depth 2, budget 24: root 0, 5 steps  (84 ms)
+(C+eps0)*omega: depth 3, budget 24: root 0, 5 steps  (104 ms)
+(C+eps0)*omega: depth 2, budget 40: root 0, 5 steps  (84 ms)
+(C+eps0)*omega: depth 3, budget 40: root 0, 5 steps  (106 ms)
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-composite/scratch/CmU.lean:47:4: error: Type mismatch
+  IO.print (toString "nameQ 0 60 on " ++ toString p.1 ++ toString ": " ++ toString q)
+has type
+  IO Unit
+but is expected to have type
+  BaseIO PUnit.{1}
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-22/cross-root-composite/scratch/CmU.lean:49:4: error: Type mismatch
+  IO.println (toString " (" ++ toString (b - a) ++ toString " ms)")
+has type
+  IO Unit
+but is expected to have type
+  BaseIO PUnit.{1}

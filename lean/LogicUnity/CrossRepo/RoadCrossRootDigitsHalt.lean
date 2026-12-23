@@ -26,7 +26,7 @@ structure Found (T : ℕ → Pat) (n : ℕ) (x : O) (r : Digits × List Step) : 
   walk : cwalk (family T n) r.2 = some (base ++ sumRows r.1)
 
 /-- A state that satisfies the invariant for some values. -/
-def Inv (T : ℕ → Pat) (n : ℕ) (x : O) (s : DState) : Prop := ∃ v b y, Good T n x s v b y
+def Inv (T : ℕ → Pat) (n : ℕ) (x : O) (s : DState) : Prop := ∃ v b y, DGood T n x s v b y
 
 /-- What a step from `s` may return. -/
 def Next (T : ℕ → Pat) (n : ℕ) (x : O) (s : DState) : DState ⊕ (Digits × List Step) → Prop
@@ -34,14 +34,14 @@ def Next (T : ℕ → Pat) (n : ℕ) (x : O) (s : DState) : DState ⊕ (Digits �
       Relation.TransGen (StepR rawStep) (tapeOf t.pre t.block) (tapeOf s.pre s.block)
   | .inr r => Found T n x r
 
-theorem lower (h : Good T n x s v b y) (w : Reaches (tapeOf s.pre s.block) P)
+theorem lower (h : DGood T n x s v b y) (w : Reaches (tapeOf s.pre s.block) P)
     (r : HasRankRaw P a) (l : a < v+b) :
     Relation.TransGen (StepR rawStep) P (tapeOf s.pre s.block) := by
   rcases Relation.reflTransGen_iff_eq_or_transGen.mp w with e|e
   · exact (l.ne (hasRankRaw_unique r (e ▸ h.rank))).elim
   · exact e
 
-theorem call_lower (h : Good T n x s v b y) {i : ℕ}
+theorem call_lower (h : DGood T n x s v b y) {i : ℕ}
     (e : rawStep (stem++s.block) i = some (stem++W)) :
     Relation.TransGen (StepR rawStep) (tapeOf s.pre W) (tapeOf s.pre s.block) := by
   have B := h.fits.body
@@ -55,7 +55,7 @@ theorem call_lower (h : Good T n x s v b y) {i : ℕ}
   exact q
 
 /-- The prefixes of the block are reached by cuts. -/
-theorem Good.cut (h : Good T n x s v b y) {m : ℕ} (l : m < s.block.length) :
+theorem DGood.cut (h : DGood T n x s v b y) {m : ℕ} (l : m < s.block.length) :
     ∃ c, Block (s.block.take m) c ∧ InPlace s.block (s.block.take m) ∧
       cwalk (family T n) (cutWalk s m) = some (tapeOf s.pre (s.block.take m)) := by
   have p : s.block.take m <+: s.block := List.take_prefix m _
@@ -67,7 +67,7 @@ theorem Good.cut (h : Good T n x s v b y) {m : ℕ} (l : m < s.block.length) :
 
 /-- **One step.** With enough budget it returns one fixed result, which keeps the invariant on
 a lower tape or ends with the digits; and with any budget a result is of that kind. -/
-theorem dstep_spec (g : Jumps T F) (o : Oracle T n x lt) (h : Good T n x s v b y) :
+theorem dstep_spec (g : Jumps T F) (o : Oracle T n x lt) (h : DGood T n x s v b y) :
     (∀ f r, dstep lt f s = some r → Next T n x s r) ∧
     ∃ N r, ∀ f, N ≤ f → dstep lt f s = some r := by
   rcases nil_or_last s.block with nil|⟨D,t,last⟩
