@@ -1,0 +1,10 @@
+ℹ [6198/6203] Built LogicUnity.CrossRepo.RoadCrossRootBasesTerm (4.4s)
+ℹ [6199/6203] Built LogicUnity.CrossRepo.RoadCrossRootBasesArith (2.8s)
+ℹ [6200/6203] Built LogicUnity.CrossRepo.RoadCrossRootBasesPower (4.4s)
+⚠ [6201/6203] Built LogicUnity.CrossRepo.RoadCrossRootBasesTable (3.8s)
+ℹ [6202/6203] Built LogicUnity.CrossRepo.RoadCrossRootBasesTimes (4.4s)
+ℹ [6203/6203] Built LogicUnity.CrossRepo.RoadCrossRootBasesPowerRun (13s)
+Build completed successfully (6203 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 797440 kB
+axiom lists in the six modules: 37 (only propext, Classical.choice, Quot.sound); sorryAx: 0
+one linter warning (unused variable name) in BasesTable
