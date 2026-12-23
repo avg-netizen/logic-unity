@@ -4,7 +4,7 @@
 
 **Status.** δ is ample, κ < δ, and V is a family of subsets of κ that is a normal measure on κ for the sets and functions in L_δ[V]. The definition uses only the levels. Then the iterate of the structure (L_δ[V], ∈, V) along a large regular θ is isomorphic to (L_E[C_θ], ∈, C_θ), if it is well-founded. C_θ is the club filter on θ, E is ample and δ ≤ E. So two such structures have iterates one of which is an initial part of the other. No numbers and no hierarchy T occur in these statements.
 
-Modules, all with the prefix `RoadCrossRootMainCoitLit`: `Lev`, `Tup`, `Normal`, `Club`, `Uni`, `Los`, `Long`, `Good`, `Bin`, `Kap`, `Graph`, `Fun`, `Set`, `Wf`. Builds: `scratch/build-summary.log`. Audit: `scratch/AxL.lean`, 267 declarations, at most `propext`, `Classical.choice`, `Quot.sound`.
+Modules, all with the prefix `RoadCrossRootMainCoitLit`: `Lev`, `Tup`, `Normal`, `Club`, `Uni`, `Los`, `Long`, `Good`, `Bin`, `Kap`, `Graph`, `Fun`, `Set`, `Wf`. Builds: `scratch/build-summary.log`. Audit: `scratch/AxL.lean`, 267 declarations, at most `propext`, `Classical.choice`, `Quot.sound`. Kernel replay of all 14 modules: exit 0 (`scratch/replay.log`).
 
 ## 1. Wrong, empty or missing, first
 
@@ -76,5 +76,4 @@ The published form: an ω₁-good M-ultrafilter is α-good for every α (Gitman 
 
 ## 7. Not checked
 
-- Kernel replay of the new modules: result in `scratch/replay.log`.
 - Whether ampleness of δ can be weakened to a closed limit of closed ordinals.
