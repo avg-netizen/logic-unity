@@ -1,0 +1,6 @@
+Official build, targets RoadCrossRootBasesCopy and RoadCrossRootBasesCopyList
+✔ [6446/6447] Built LogicUnity.CrossRepo.RoadCrossRootBasesCopy (4.1s)
+✔ [6447/6447] Built LogicUnity.CrossRepo.RoadCrossRootBasesCopyList (3.2s)
+Build completed successfully (6447 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 361336 kB
+Axioms (scratch/AxC.lean): 69 theorems, at most propext, Classical.choice, Quot.sound
