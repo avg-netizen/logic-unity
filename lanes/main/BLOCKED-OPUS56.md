@@ -1,0 +1,25 @@
+# Targets on which Opus 5.6 sessions were stopped by a safeguard
+
+Kept by the Claude main thread at the user's request. Started 2026-12-23 01:10 CST. Add a row at every new stop; never remove one.
+"Stopped" says nothing about the mathematics: every target below was open when the session stopped. Before assigning one to an Opus 5.6 agent, choose
+another target. Other models may take them. "Since then" repeats what later claims say; those results were not checked for this list.
+
+**Recorded**: the claim file or the session log says that a safeguard stopped the work.
+**Reported**: the user said there was a block; the claim itself only says "released at the user's request".
+
+| # | Target | When (CST) | Who | Evidence | Since then |
+|---|---|---|---|---|---|
+| 1 | CROSS-ROOT: total translation of recognized Mixed tapes into chain names | 21 Dec 18:18-18:47 | another Opus 5.6 session | Recorded, `2026-12-21-1818-claude-opus56-cross-root-mixed` | large parts done by later work, also by Opus 5.6 without a stop; CROSS-ROOT open |
+| 2 | WITNESSES (F), forward completion | 21 Dec, claimed 18:38 | another Opus 5.6 session | Recorded, `2026-12-21-1838-claude-opus56b-witness-forward` | see 8 |
+| 3 | RANK (W), fixed row width | 21 Dec 18:40-19:15 | another Opus 5.6 session | Recorded, `2026-12-21-1840-claude-opus56-rank-width` | Gemini: partial results on small widths; (W) open |
+| 4 | CLOSURE on I (S = K) | 21 Dec 18:55-19:13 | another Opus 5.6 session | Recorded, `2026-12-21-1855-claude-opus56-closure-i` | Gemini: partial results; open |
+| 5 | CLOSURE on E (S_E = C_E) | 21 Dec evening | another Opus 5.6 session | Recorded, `2026-12-21-1930-claude-opus56-closure-e` | Gemini: partial results; open |
+| 6 | CLOSURE, E and I together | 22 Dec 17:48-17:51 | this session | Probable: released after three minutes, the user asked for another target; no message kept | as 4 and 5 |
+| 7 | CROSS-ROOT: rank of an omega-pointer over a stable non-isolated body (`mstar`) | 22 Dec 19:01-19:08 | this session | Reported, `2026-12-22-1901-claude-opus56-omega-nonisolated` | not looked up |
+| 8 | WITNESSES (F), second attempt | 22 Dec 19:08 | this session | Reported, `2026-12-22-1908-claude-opus56-witness-forward` | Gemini: partial results; no claim seen that settles (F) |
+| 9 | CROSS-ROOT, three claims at once: names for closings with a part of rank below C; terms closed under them; uninscribed steps of stage >= 1 | 22 Dec 20:35-20:39 | this session | Reported, `2026-12-22-2035-claude-opus56-low-part-names`, `-low-part-terms`, `-uninscribed-steps`. Which of the three caused it is not known | uninscribed steps: Gemini reports DONE; low parts: partial work by Dot |
+| 10 | CROSS-ROOT: two different cuts in one word | 22 Dec 23:45-23:46 | a subagent of this session | Recorded, `2026-12-22-2345-claude-opus56-other-cuts`; the message named the cryptanalysis safeguards | Gemini reports DONE (`2026-12-22-2351-gemini-cross-root-two-cuts`) |
+| 11 | MIXED-MINIMA Residual 2 / least copies (the open critical value) | 23 Dec 00:46 | this session, main thread | Recorded in the session log; no claim filed | open |
+| 12 | RECOVER for unrelated movers | 23 Dec 00:47-00:52 | this session, main thread | Reported, `2026-12-23-0047-claude-opus56-recover-reduced-movers` | open; `agents-2026-12-23/recover-pair/NOTE.md` |
+
+Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
