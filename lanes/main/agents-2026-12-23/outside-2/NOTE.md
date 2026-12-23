@@ -19,7 +19,7 @@ The proof is the induction of `stays_out`; only the unary calls change: by `kept
 ## 3. Why the three covered beginnings fail
 **`holds_completed`**: an unstable `H` that passes has `completed H` outside `OrdA`. So the test fails whenever `H` is not stable and `completed H` is in `OrdA`.
 **`three_spec`, `three_fail`**: that is the case for the three beginnings of the note `outside`, third to fifth row
-`(0,2,3,4) (0,1,2,3,4,5)/3 (0,1,3,5,6)/2`, the same with `(0,1,4,5,6)/2`, and `(0,2,3,4) (0,1,3,4,5)/2 (2,3,5,6)`. Each is valid, outside `OrdA`, not stable; one more row gives a tape in `OrdZ`; the completed form (7, 8 and 6 rows) is in `OrdZ`. The test fails for them for all `k`, `n`, at condition 2'.
+`(0,2,3,4) (0,1,2,3,4,5)/3 (0,1,3,5,6)/2`, the same with `(0,1,4,5,6)/2`, and `(0,2,3,4) (0,1,3,4,5)/2 (2,3,5,6)`. Each is valid, outside `OrdA`, not stable; one more row gives a tape in `OrdZ`; the completed form (6, 7 and 6 rows) is in `OrdZ`. The test fails for them for all `k`, `n`, at condition 2'.
 
 So no counterexample to the idea was found (item 4 of the task is empty). Whether every `H` with a covered completed form has a covered longer tape is not claimed.
 
