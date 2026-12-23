@@ -25,3 +25,10 @@ lake build RoadCrossRootSameOrder, 2026-12-22 23:12 CST
 Build completed successfully (6268 jobs).
 EXIT 0 ; PEAK anonymous memory of a descendant: 298360 kB
 axiom audit: SameOrder 9/9 (Axioms7.lean), only propext, Classical.choice, Quot.sound
+
+lake build RoadCrossRootSameBack (23:17), RoadCrossRootSamePlan (23:18), 2026-12-22 CST
+Build completed successfully (6269 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 307972 kB
+Build completed successfully (6270 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 319920 kB
+axiom audit: SameBack 7/7 (Axioms8.lean), SamePlan 9/9 (Axioms9.lean), only propext, Classical.choice, Quot.sound

@@ -67,3 +67,26 @@ Lake build exit 0 (6267 jobs). Axiom audit 15/15 for these two modules.
 - `row_rank`: the rank of a tape that ends with a described word, from the base and the amount.
 
 Lake build exit 0 (6268 jobs). Axiom audit 9/9.
+
+## Rows back to an enclosing start [Lean] (`RoadCrossRootSameBack`)
+
+`Moves.back`: a word with a cut inside `n+1` closed starts, any posts, `v+1` rows to the cut, then one row to the
+enclosing start number `t`. The action is an exact power of the action `h` before the rows, with exponent `bkO n t y`,
+`y = ω^m`, `m` all rows to the cut: `y·ω` under `n` powers for `t = 0`; every step outwards replaces `y` by `ω^y` and `n` by `n-1`;
+at the outermost start it is `y+1`. `back_between`: for `1 ≤ t ≤ n+1` it lies strictly between no further row and
+one more row to the cut.
+
+## Any sequence of rows and words [Lean] (`RoadCrossRootSamePlan`)
+
+`Moves.every`: the same word with posts, a row to the cut, then **any** words and rows in any order, and a last row to a start
+`t ≤ n`. The action is an exact power of `h`; the exponent (`plO`) is computed start by start from the cut
+outwards: count the rows to this start up to the last one (`k` rows multiply by `ω^k`), then take `ω^` and go to the next start with what follows.
+Words do not enter the exponent. `plan_exists`: every such sequence has this form.
+
+*Reason:* upper and lower bounds meet after each row to the current start (`phase`), and this survives the step outwards.
+
+**Hypotheses and limits.** The words after the first row to the cut must not be above `h` (words before it are free).
+Rows to the outermost start at the end are ordinary closings. Both results are laws: the class has no constructor for rows to
+intermediate starts, so its reader does not cover them.
+
+Lake builds exit 0 (6269 and 6270 jobs). Axiom audit 16/16 for these two modules.
