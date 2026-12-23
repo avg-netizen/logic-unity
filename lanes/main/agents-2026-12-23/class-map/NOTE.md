@@ -16,7 +16,7 @@ Module `RoadCrossRootOpsCountMap` (new; nothing else changed), namespace `Calc.G
 A line means: contained, and really smaller. Two classes without a downward path between them are not comparable.
 
 ## 1. The table
-**`class_map : (∀ P, a.In P → b.In P) ↔ a.sub b = true`** for all 49 pairs. The number is the length of the tape in the row's class and not in the column's (`sep`, `sep_spec`, `region_rows`).
+**`class_map : (∀ P, a.In P → b.In P) ↔ a.sub b = true`** for all 49 pairs. The number is the length of the tape given in the row's class and not in the column's, not the least one (section 3) (`sep`, `sep_spec`, `region_rows`).
 
 | row contained in column? | rec. | Z | P | W | K | C | A |
 |---|---|---|---|---|---|---|---|

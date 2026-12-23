@@ -4,7 +4,7 @@ Three new modules `RoadCrossRootBases{Tame,TameFive,TameCount}` (namespace `…C
 
 **Result.**
 1. The canonical names of A-R2022 and their order isomorphism hold for every valid ranked root that passes the test `tameB`, with the same programs. The test is primitive recursive.
-2. Of the eight five-row roots that fail the test, six have no names at all. The other two cannot satisfy the comparison: if one of them has a rank, it is a counterexample with five rows. Whether they have a rank is not decided and was not studied, so **"six rows is least" is not proved**; it holds exactly if neither has one.
+2. Of the eight five-row roots that fail the test, six have no names at all. The other two cannot satisfy the comparison: if one of them has a rank, it is a counterexample with five rows. Without a hypothesis it is not decided whether they have a rank, so **"six rows is least" is not proved**; it holds exactly if neither has one. If there is a normal measure, or a nontrivial rank-into-rank embedding, every valid tape has a rank, and then **five is least** (`least_five_measure`, `least_five_rank` in `WqoFive`, `WqoFiveRank`; added by audit-15).
 3. At `limR` the number of the rows of two forms decides instead of the number of all rows.
 
 ## 1. Canonical names [Lean], `BasesTame`
@@ -22,6 +22,7 @@ Three new modules `RoadCrossRootBases{Tame,TameFive,TameCount}` (namespace `…C
   - a successor tape ends with a row of five entries;
   - `noFive_free`: a valid tape without a row of five entries never gets one. Copying keeps the length of a row, and completing a row of seven or more entries gives only longer rows;
   - `limit_free`: in these roots every row of five entries gets a new entry when it is completed (`AllGrow`, kept by copying). The first call is by rule 2, the second by rule 3, and after that no row of five entries is left (`completed_noFive`).
+- `Fit` includes "ranked", so `five_not_fit` alone would also hold for a root without a rank; the content is in `five_wrong`.
 - **`five_not_fit`**, `five_wrong`: `rootF 3`, `rootF 4`, that is `(0,1,2,3,4) (0,1,3,4,5) (0,1,2,c,5,6)` with steps 2, 2, 3 after the two base rows, c = 3, 4. If such a root is ranked, then
   - two addresses, one through call 0 and one through call 1, lead to the same successor tape, and the scan says that the first is earlier;
   - an address with a greater rank is also called earlier than one with a smaller rank.
@@ -43,6 +44,6 @@ Three new modules `RoadCrossRootBases{Tame,TameFive,TameCount}` (namespace `…C
 
 ## Not covered
 
-- Whether `rootF 3` and `rootF 4` have a rank.
-- Whether every valid ranked root that fails the test and has names is a counterexample. `Clash.wrong` gives this only for roots with the data of `Clash`.
+- Whether `rootF 3` and `rootF 4` have a rank without a hypothesis.
+- Which roots that fail the test are counterexamples. Not all, also among those with names: `fit_not_tame` in `WqoFit` (audit-15). `Clash.wrong` gives it for roots with the data of `Clash`.
 - Canonical names for `limR` with `countEarlier` in place of the scan; a comparison for other roots that fail the test.

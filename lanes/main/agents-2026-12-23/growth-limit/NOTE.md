@@ -1,7 +1,7 @@
 # Up to which rank the number of names grows exponentially
 
 New modules `RoadCrossRootOpsEdge{Law,Step,Count,Main}`; nothing else was changed, except one line in `../run-index/NOTE.md` (correction of 22, 52, 119).
-`numU θ k`: the number of names below `θ` with `k` rows (module `OpsGrowCount`). `C = coreBound`, the rank of `B B R N3 K4 F5 K6 N6`. `pairR b`: the tape `B B R N3 K4` with `b` pairs `F5`, `K`.
+`numU θ k`: the number of names `u` below `θ` with `rowsC u = k`, that is, of the ordinals below `θ` and below the height whose shortest tape **in the chain cones** has `k` rows (module `OpsGrowCount`; finite by `numU_fin`). `C = coreBound`, the rank of `B B R N3 K4 F5 K6 N6`. `pairR b`: the tape `B B R N3 K4` with `b` pairs `F5`, `K`.
 
 **Answer: the least rank `ρ` is `C`.** The two bounds meet.
 
