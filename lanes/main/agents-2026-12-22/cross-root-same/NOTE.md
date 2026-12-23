@@ -127,3 +127,12 @@ same word (same number of earlier rows) are ordered **exactly** as these counts,
 the order of the ranks. In particular a row to an outer start before a later row further in never counts.
 
 Lake build exit 0 (6273 jobs), together with the older example modules. Axiom audit 5/5.
+
+## Two cuts of one word [Lean] (`RoadCrossRootSameTwo`)
+
+- `rowE_order`: two cuts, each with its earlier rows and any list of rows. The exponents compare by the number of enclosing
+  starts first; if equal, lexicographically by the counts `cvN`, with the earlier rows added to the count for the cut. This contains
+  `mk_lt_iff` on the level of exponents and extends it to rows to any start.
+- `rowE_cuts`: for rows to the cut only, the computed exponent is that of the constructor `mk`, so both descriptions agree.
+
+Lake build exit 0 (6274 jobs). Axiom audit 6/6.
