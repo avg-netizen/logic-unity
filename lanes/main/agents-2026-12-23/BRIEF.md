@@ -50,3 +50,8 @@ passed, and the next target you would suggest from what you learned.
 The CROSS-ROOT row of `ROADMAP.md` is now a short summary that only the main thread edits. `tools/roadmap.py <file>` appends your paragraph to
 `lanes/main/cross-root/LOG.md`. Commit `LOG.md` with your work, not `ROADMAP.md`. State every hypothesis of a theorem you cite (supported bases, sound
 tables, "on tapes of the class"), and say "existence" where there is no program: the second audit (`claims-audit-2/REPORT.md`) found these left out most often.
+
+## Addition of 2026-12-23 04:45 CST: no `rm`
+
+Do not put `rm` into any shell command, not even for a path that does not exist: auto mode refuses the whole command. Leave files where they are; use new
+file names instead of clearing old ones.
