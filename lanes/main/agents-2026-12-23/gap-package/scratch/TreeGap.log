@@ -1,0 +1,7 @@
+'TreeGap.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeGap.gap_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeGap.kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeGap.higman_of_kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeGap.gap_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeGap.gap_finite_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeGap.gap_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]

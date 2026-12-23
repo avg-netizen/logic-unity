@@ -1,0 +1,14 @@
+info: LogicUnity/CrossRepo/RoadCrossRootWqoGordRow.lean:305:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoGord.wf_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootWqoGordRow.lean:306:0: 'LogicUnity.CrossRepo.RoadCrossRoot.WqoGord.gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6329/6330] Built LogicUnity.CrossRepo.RoadCrossRootTreeGap (2.4s)
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGap.lean:928:0: 'TreeGap.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGap.lean:929:0: 'TreeGap.gap_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGap.lean:930:0: 'TreeGap.kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGap.lean:931:0: 'TreeGap.higman_of_kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGap.lean:932:0: 'TreeGap.gap_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGap.lean:933:0: 'TreeGap.gap_finite_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGap.lean:934:0: 'TreeGap.gap_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6330/6330] Built LogicUnity.CrossRepo.RoadCrossRootTreeGapRows (3.1s)
+info: LogicUnity/CrossRepo/RoadCrossRootTreeGapRows.lean:237:0: 'TreeGap.Rows.gap_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6330 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 353604 kB
