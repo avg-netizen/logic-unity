@@ -33,7 +33,7 @@ local notation "εF" => (fun a : O => ε_ a)
 variable {x y : O} {f : NONote}
 open Wide
 
-theorem one_repr : (NONote.ofNat 1).repr = 1 := by rw [nat_repr]; exact Nat.cast_one
+theorem ofNat_one_repr : (NONote.ofNat 1).repr = 1 := by rw [nat_repr]; exact Nat.cast_one
 
 /-- The sum `C + ω^f`. -/
 def seedSum (f : NONote) : Cnf := [(some .seed,0),(none,f)]
@@ -81,10 +81,10 @@ theorem above_seed (p : 0 < f.repr) : ∃ D : Desc, D = .idx (seedSum f) ∧ D.O
 /-- An instance of `letter_new`, at the rank `ρ = ε_(C+ω)`. -/
 theorem letter_new_ex : ∃ (ρ : O) (B : Bl), ρ = ε_ (coreBound + ω) ∧ HasRankRaw (stem ++ B.rows) (ε_ ((ω:O)^(ρ+1))) ∧
     (¬ ∃ P, TreeIn P ∧ HasRankRaw P (ε_ ((ω:O)^(ρ+1)))) ∧ ¬ RankP (ε_ ((ω:O)^(ρ+1))) := by
-  obtain ⟨_,rfl,ok,h,e,_,n⟩ := above_seed (f:=NONote.ofNat 1) (by rw [one_repr]; exact one_pos)
+  obtain ⟨_,rfl,ok,h,e,_,n⟩ := above_seed (f:=NONote.ofNat 1) (by rw [ofNat_one_repr]; exact one_pos)
   obtain ⟨_,B,_,_,r,a,b⟩ := letter_new ok h n
   refine ⟨_,B,?_,r,a,b⟩
-  rw [e,one_repr,opow_one]
+  rw [e,ofNat_one_repr,opow_one]
 
 theorem core_large : powerLimit ≤ coreBound := power_lt_core.le
 
@@ -104,13 +104,13 @@ theorem seed_absorbed (p : 0 < f.repr) : ∃ y, y = ε_ (coreBound + (ω:O)^f.re
 
 /-- **The third case of the rule for powers occurs.** -/
 theorem large_power_ex : ∃ x y : O, powerLimit ≤ x ∧ RankIn x ∧ 1 < y ∧ RankIn (x^y) := by
-  obtain ⟨y,_,l,r,_,q⟩ := seed_absorbed (f:=NONote.ofNat 1) (by rw [one_repr]; exact one_pos)
+  obtain ⟨y,_,l,r,_,q⟩ := seed_absorbed (f:=NONote.ofNat 1) (by rw [ofNat_one_repr]; exact one_pos)
   exact ⟨_,y,core_large,core_in,(one_lt_omega0.trans ((omega0_lt_epsilon _).trans_le core_large)).trans l,by rwa [q]⟩
 
 /-- **The second case of the rule for products occurs**, also with a large second factor. -/
 theorem large_product_ex : ∃ (P Q : Pat) (x y : O), OrdZ P ∧ OrdZ Q ∧ HasRankRaw P x ∧ HasRankRaw Q y ∧ powerLimit ≤ x ∧ powerLimit ≤ y ∧
     RankIn (x*y) := by
-  obtain ⟨y,_,l,r,q,_⟩ := seed_absorbed (f:=NONote.ofNat 1) (by rw [one_repr]; exact one_pos)
+  obtain ⟨y,_,l,r,q,_⟩ := seed_absorbed (f:=NONote.ofNat 1) (by rw [ofNat_one_repr]; exact one_pos)
   obtain ⟨P,p,hp⟩ := core_in
   obtain ⟨Q,k,hk⟩ := r
   exact ⟨P,Q,_,y,p,k,hp,hk,core_large,core_large.trans l.le,by rw [q]; exact ⟨Q,k,hk⟩⟩
