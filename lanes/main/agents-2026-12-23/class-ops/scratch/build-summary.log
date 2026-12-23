@@ -1,0 +1,9 @@
+build.sh of LogicUnity.CrossRepo.RoadCrossRootOps{Term,Tape,Canon,Arith,Ex}, 2026-12-23 03:15 CST
+ℹ [6287/6291] Built LogicUnity.CrossRepo.RoadCrossRootOpsTerm (4.4s)
+ℹ [6288/6291] Built LogicUnity.CrossRepo.RoadCrossRootOpsTape (4.1s)
+ℹ [6289/6291] Built LogicUnity.CrossRepo.RoadCrossRootOpsCanon (4.7s)
+ℹ [6290/6291] Built LogicUnity.CrossRepo.RoadCrossRootOpsArith (4.8s)
+✔ [6291/6291] Built LogicUnity.CrossRepo.RoadCrossRootOpsEx (3.0s)
+Build completed successfully (6291 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 352892 kB
+axiom audit: 116 theorems, 115 with propext, Classical.choice, Quot.sound, 1 with propext only (OpsAudit.lean)
