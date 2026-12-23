@@ -1,6 +1,6 @@
 # audit-31: decomposed patterns, and the action that moves R₂-pairs
 
-23 December 2026, Claude lane (Opus 5.6). Read: `RoadCrossRootMainMeasExp{Ind,Min,Pow,Press,Low,Agree,Prog,Clo,Comp}` at 23ca662; `Agree`, `Clo`, `Comp` in full, of the others the definitions, the statements and the proofs of the main theorems (`Ind`, `Min`, `Pow` in full for audit 29). `RoadCrossRootMainTrackTwoMove` in full; `RoadCrossRootMainTrackTwo` definitions, statements and the first two proofs (b936995). `RoadCrossRootMainTrackExt*`: since 0e0dd51 only the header of `ExtClass` has changed. No module was changed. Checks: `scratch/Patterns.lean`, `scratch/Pairs.lean`, no errors, the usual three axioms. Grades: [Lean] ("check" if only in `scratch/`), [hand].
+23 December 2026, Claude lane (Opus 5.6). Read: `RoadCrossRootMainMeasExp{Ind,Min,Pow,Press,Low,Agree,Prog,Clo,Comp}` at 23ca662; `Agree`, `Clo`, `Comp`, `Prog` in full, `Ind`, `Min`, `Pow` in full (mostly for audit 29), of `Press` and `Low` the definitions and statements. `RoadCrossRootMainTrackTwoMove` in full; `RoadCrossRootMainTrackTwo` definitions, statements and the first two proofs (b936995). `RoadCrossRootMainTrackExt*`: since 0e0dd51 only the header of `ExtClass` has changed. No module was changed. Checks: `scratch/Patterns.lean`, `scratch/Pairs.lean`, no errors, the usual three axioms. Grades: [Lean] ("check" if only in `scratch/`), [hand].
 
 ## 1. Wrong or misleading
 
@@ -19,7 +19,7 @@ No definition and no theorem is wrong. In order of weight:
 
 **Does `least_names` give the same names along every well-order?** Yes, for every nonempty well-order that carries a copy, finite ones included (`names_all` [Lean, check]). One tuple of names L serves for all; seed k is read as the k-th element of J.
 
-- For finite J the enumeration `en : ℕ → J` has arbitrary values from |J| on. They are not used: the least copy needs fewer than |J| seeds if J carries a copy. For J = Fin (m+1), `First en` forces en k = k for k ≤ m [Lean, check].
+- For finite J the enumeration `en : ℕ → J` has arbitrary values from |J| on. They are not used: the names of the least copy use only seeds k < |J| if J carries a copy. For J = Fin (m+1), `First en` forces en k = k for k ≤ m [Lean, check].
 - The hypothesis "there is a copy along ω" is no restriction: a copy along any J gives one along ω (`alk_infinite`).
 - Whether J carries a copy does depend on J, if J is finite. `occFin_iff` decides it.
 - The empty order is not covered by `least_names`, only by `least_full`. The note says so.
