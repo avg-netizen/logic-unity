@@ -22,5 +22,6 @@ another target. Other models may take them. "Since then" repeats what later clai
 | 11 | MIXED-MINIMA Residual 2 / least copies (the open critical value) | 23 Dec 00:46 | this session, main thread | Recorded in the session log; no claim filed | open |
 | 12 | RECOVER for unrelated movers | 23 Dec 00:47-00:52 | this session, main thread | Reported, `2026-12-23-0047-claude-opus56-recover-reduced-movers` | open; `agents-2026-12-23/recover-pair/NOTE.md` |
 | 13 | CROSS-ROOT: a block for every epsilon number from C to the height of a base | 23 Dec 01:34-01:35 | a subagent of this session | Recorded, `2026-12-23-0134-claude-opus56-eps-blocks`; the notice gave no category | open; nothing done |
+| 14 | CROSS-ROOT: deciding the limit clauses over chain bases (`RestK`) | 23 Dec 01:36-01:38 | a subagent of this session | Recorded, `2026-12-23-0135-claude-opus56-rest-decide`; the notice gave no category | open; nothing done; state in `agents-2026-12-23/joint-ordz/NOTE.md`, sections 3 and 4 |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
