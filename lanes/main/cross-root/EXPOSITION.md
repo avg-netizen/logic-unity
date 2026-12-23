@@ -125,7 +125,7 @@ Appendix B has more, for instance a bound for the calls of the program.
 
 ## 3. The joint class
 
-The recursive class has only epsilon numbers as ranks. The **joint class** [`OrdZ`] is the smallest class of tapes such that
+The recursive class has only epsilon numbers as ranks. The **joint class** [`OrdZ`; plain statements: `Plain.PlainJoint.JointResults`] is the smallest class of tapes such that
 
 - it contains the recursive class;
 - it contains the valid tapes for which rule 5 is never used, at any depth of the recursion; their ranks are below ε₀ and are read by a program [`noteFor_domain`, `noteFor_sound`];
@@ -230,7 +230,7 @@ For a limit x < ω^ω the sequence goes into the index: ε_x[n] = ε_(x[n]) [`fs
 
 - If v < u and N(v) ≤ 2^(n+1)+2, then v ≤ u[n]; no larger bound does this for all u and v [`norm_le`, `norm_sharp`].
 
-*How many names need k rows?* For an ordinal x let c(x,k) be the number of names u < x with N(u) = k. If x < C, there is a number a with c(x,k) ≤ a^k for all k; if x ≥ C, there is none [`growth_iff`], and c(x,k) is at least k^(k/2604) for all large k [`growth_gap`].
+*How many names need k rows?* [plain statements: `Plain.PlainCount.CountResults`] For an ordinal x let c(x,k) be the number of names u < x with N(u) = k. If x < C, there is a number a with c(x,k) ≤ a^k for all k; if x ≥ C, there is none [`growth_iff`], and c(x,k) is at least k^(k/2604) for all large k [`growth_gap`].
 
 **An order read from the rows.** For tapes reached from the chain there is a decidable relation "P embeds in Q" that speaks only of the rows: an increasing map of rows that respects their form and the rows they point to [`NestEmb`]. If it holds and P has a rank below C, then this rank is at most that of Q [`nest_rank`].
 For each x < C, every infinite sequence of such tapes with ranks below x has a tape that embeds in a later one [`nest_wqo`]; for all ranks below C together this is false [`nest_antichain`]. A wider relation is a partial order on all names below C, holds only if the first name is at most the second [`liftC_ord`, `liftC_antisymm`], and has the property of sequences there [`names_wqo`]. The proof uses a theorem on finite trees with labelled edges [`gap_thm`]; later texts report a stronger one by Kříž (1989), see appendix F.
@@ -253,7 +253,7 @@ Appendix F has upper bounds and runs of several tapes.
 
 ## 6. Names at other bases
 
-The ε-jump can be replaced by other patterns of rows. Let F be a normal function whose values are epsilon numbers. A *supported base* for F is, roughly, a pattern that leads from any block whose rank is an epsilon number to the next value of F. The ε-jump is one, for a ↦ ε_a. A supported base for F yields one for the function that enumerates the fixed points of F [`Jumps.derivative`]. Each has its own chain and its own names.
+The ε-jump can be replaced by other patterns of rows. Let F be a normal function whose values are epsilon numbers. A *supported base* for F is, roughly, a pattern that leads from any block whose rank is an epsilon number to the next value of F. The ε-jump is one, for a ↦ ε_a. A supported base for F yields one for the function that enumerates the fixed points of F [`Jumps.derivative`]. Each has its own chain and its own names [plain statements: `Plain.PlainBase.BaseResults`].
 
 Three programs look for names over such bases. Every answer is a name of the rank of the tape, and each program has a class of tapes on which it answers. Appendix E has definitions, theorems and examples.
 
@@ -289,7 +289,7 @@ On tapes that are not valid they can differ: `(0,1,2)(0,1,2,3)(0,1,2,4,5)` with 
 The definitions of the sum and the ω-pointer, too, are repeated in Lean as worded, and the two rank statements are proved for them [`Plain.sum_rank`, `Plain.pointer_rank`]; the resulting tapes are valid. On a valid tape "stable" has the same meaning if the words
 "whatever rows are appended to it" are left out [`Plain.stable_self`]. Completing is meant here at the rows of odd length greater than 3.
 
-**The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore`, `RoadCrossRootPlainArith`, `RoadCrossRootPlainRoot` and `RoadCrossRootPlainRun` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`, `Plain.PlainRoot.rootResults`, `Plain.PlainRun.runResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.`, `Plain.PlainArith.`, `Plain.PlainRoot.` or `Plain.PlainRun.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
+**The main results and their plain statements.** The modules `RoadCrossRootPlainMain`, `RoadCrossRootPlainMore`, `RoadCrossRootPlainArith`, `RoadCrossRootPlainRoot`, `RoadCrossRootPlainRun`, `RoadCrossRootPlainRunNames`, `RoadCrossRootPlainRunJoint` and `RoadCrossRootPlainBase` contain only statements. These use mathlib and definitions with `Plain.`, and nothing else of the library; a program checked this *[computation]*. All are proved but the first [`Plain.PlainMain.mainResults`, `Plain.PlainMore.moreResults`, `Plain.PlainArith.arithResults`, `Plain.PlainRoot.rootResults`, `Plain.PlainRun.runResults`, `Plain.PlainCount.countResults`, `Plain.PlainJoint.jointResults`, `Plain.PlainBase.baseResults`]. In the second column `Plain.PlainMain.`, `Plain.PlainMore.`, `Plain.PlainArith.`, `Plain.PlainRoot.`, `Plain.PlainRun.`, `Plain.PlainCount.`, `Plain.PlainJoint.` or `Plain.PlainBase.` is left out. The third column names theorems of the library on the same subject; they can say more or less than the statement.
 
 | Result (section) | Plain statement | Library |
 |---|---|---|
@@ -322,13 +322,21 @@ The definitions of the sum and the ω-pointer, too, are repeated in Lean as word
 | Runs of a tape: the end, the counter and the Hardy functions, steps are not determined by the rank (5) | `RunEnds`, `RunHardy`, `StepsHardy`, `StepsNotRank` | [`run_ends`, `run_name`, `run_name_between`, `steps_name`, `full_not_rank`] |
 | Fast-growing functions: defined, computable, their order; mathlib's functions (5, F) | `FastKnown`, `FastRows`, `FastMathlib` | [`fast_strict`, `lt_norm`, `fast_sharp`, `mathlib_le_fast`, `fast_between`] |
 | Upper bound for a run; the longest run (F) | `RunFast`, `LongestRun`, `LongestTower` | [`run_chain_name`, `longest_norm`, `longest_all`, `top_eps0`] |
+| Several tapes with one counter (F) | `PlayGreatest` | [`play_greatest`] |
+| Parts and natural sum; ω·x, n·x and division by ω and n (5, F) | `PartsKnown`, `NatSumKnown`, `LeftKnown` | [`parts_unique`, `ord_nsum`, `ord_wmul`, `ord_lmulN`, `divW_unique`, `divN_unique`] |
+| N(u) for 0, u+1 and sums; the largest name with at most k rows (5, F) | `RowsFirst`, `RowsSum`, `RowsTop`, `RowsSeq` | [`rowsC_succ`, `names_fin`, `rowsC_add`, `rowsC_add_le`, `rowsC_top`, `rowsC_max`] |
+| How many names need k rows (5, F) | `CountGrowth`, `CountSmall` | [`growth_iff`, `growth_gap`, `no_common`, `ge_e0`, `le_e0`, `le_ew`, `zeta_count`, `names_part`, `values_e0`, `values_ew`] |
+| The joint class: its place, two of its starting points, its ranks (3) | `JointPlace`, `JointPieces`, `JointRanks` | [`noteFor_domain`, `Assembled.bound`, `ordZ_ranks`] |
+| The joint class: test, canonical tapes, sum, product and power (3, C) | `JointTested`, `JointCanon`, `JointPrograms`, `JointArith` | [`ordZ_search_ends`, `canonZ_iff`, `plusZ_in`, `mul_rank_iff`, `pow_rank_low`, `pow_rank_big`] |
+| Supported bases, their chains and names (6, E) | `EpsBase`, `BaseDerived`, `BaseNames`, `BaseExample` | [`epsilon_jump`, `Jumps.derivative`, `composite_has_name`, `zetaStep_rank`] |
+| Least number of rows along the chains of all bases (E) | `BaseLeast`, `BaseShort` | [`least_reached`, `family_least`, `short_outside`] |
 | One root: the ordinals with an address (5) | `Coverage` | [`coverage`] |
 | One root: comparison by rows, when it is right, the test, one address for each ordinal (5) | `EarlierProgram`, `CalmRight`, `CalmTest`, `CalmFinite`, `OneAddress`, `ChainRoots`, `NotNeeded`; `CommonStart` (F) | [`tame_compare`, `tameP_pr`, `tame_iff`, `Tried.exact`, `harmless`, `fit_not_tame`; `common_compare`] |
 | Roots where it is wrong (5, F) | `SixFails`, `FewRows`, `FiveRows`, `LeastFail` | [`stable_needed`, `four_fit`, `five_iff`, `six_or_five`] |
 | The other program for two addresses (F) | `CarefulProgram`, `CarefulSound`, `CarefulAnswers` | [`ncmp_sound`, `ncmp_total`, `limR_law`] |
 
 Two plain statements on one root have a hypothesis for which no example is known, and are therefore not in `RootResults`: `IfMeasure` (five rows, if there is a normal measure) and `IfRanked` (the two tapes with five rows, if they have a rank) [`Plain.PlainRoot.ifMeasure`, `Plain.PlainRoot.ifRanked`].
-There are no plain statements yet for the joint class as a whole, for the relation `covP`, for the counts of names in section 5, for the exact condition [`fit_iff`] and the weaker condition [`sound_compare`] on one root, and for section 6.
+The table does not have every theorem of the text; single facts and most of the appendices are left out. Three longer subjects have no plain statement on purpose, since it would repeat long definitions and be no easier to read: the relation `covP` (it needs the canonical trees of appendix B.9 and their embedding; on `OrdP` it is contained in `covL`, which has a plain statement); on one root the exact condition [`fit_iff`] and the weaker condition [`sound_compare`], which speak of single steps of the calls; and the three programs of section 6 with their classes. For the joint class, the test on the term of a product or power [`mulZ_iff`, `powZ_iff`] is not stated as a program: `JointPrograms` halts exactly if the result is a rank of the class.
 
 ## B. To section 2: the recursive class
 
