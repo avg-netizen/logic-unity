@@ -1,0 +1,14 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.nfT_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.image_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+nfT_iff : ∀ (t : Tm), nfT t = true ↔ t.Nf
+@image_dec : ∀ {t : Tm}, (∃ B, B.ex = some t) ↔ (nfT t && attT t) = true
+[]
+[("0", true, true), ("1", true, true), ("w^e0 as power", false, true), ("e0", true, true), ("eps_e0", true, false),
+  ("eps_C as index", false, true), ("eps_(C+1)", true, true), ("eps_P as index", false, true), ("1+w", false, true),
+  ("w+1", true, true), ("e0+C", false, true), ("C+e0", true, true), ("C+w^(C+1)", false, true),
+  ("w^(C+1)+C", true, true), ("P1", true, true), ("P1 with position e0 < C", false, false),
+  ("coefficient e0", true, false), ("point, q a point of the next stage", false, true),
+  ("the same, c = 1", true, false), ("c a point of the next stage", false, true), ("the same plus 1", true, true),
+  ("position at the point", true, true), ("q = own point", true, true), ("c = own point", true, true),
+  ("q a point with larger position", false, true)]
+NfTest EXIT 0 in 3 s

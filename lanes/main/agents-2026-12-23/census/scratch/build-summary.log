@@ -1,0 +1,24 @@
+build.sh, targets OpsCountFour OpsCountNf (imports OpsCount), 2026-12-23
+Build completed successfully (6424 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 2657528 kB
+212 constants, only the three axioms unless an error is shown
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.four_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.least_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Count.four_rows : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid P →
+    List.length P = 4 → OrdZ P ∨ P ∈ Count.out4 ∨ P ∈ Count.long4 ++ Count.open4
+Count.least_out : (∃ P, LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = 4 ∧ ¬Wide.OrdA P) ∧
+  ∀ (P : LogicUnity.TrackA.Raw.Pat), LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → ¬Wide.OrdA P → 4 ≤ List.length P
+Count.tapes_iff : ∀ (k : ℕ) (P : LogicUnity.TrackA.Raw.Pat),
+  P ∈ Count.tapes k ↔ LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧ List.length P = k + 2
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.out4 : List LogicUnity.TrackA.Raw.Pat :=
+List.map (fun x => LogicUnity.TrackA.Raw.base ++ x)
+  [[([1, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)], [([0, 1, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)],
+    [([2, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)], [([1, 2, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)]]
+Audit EXIT 0 in 3 s
+NfTest: 25 terms, answers as expected:
+NfTest EXIT 0 in 3 s
+compared 352, different 0, both without answer 0
+compared 360, different 0, both without answer 0
+compared 1000, different 0, both without answer 0
