@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsHighWqo
 # CROSS-ROOT: a relation for all tapes below `C`, and the laws that stop at `C`
 
 * `RelV P Q`: `P = Q`, or a map of rows without the exception `VStep`. Decidable. **`relV_rank`**: monotone for the rank below `C`, rows `V` included.
-* **`relV_wqo`**: under the hypothesis `GapTop` it is a well-quasi-order on the tapes below `C`.
+* **`relV_wqo`**: it is a well-quasi-order on the tapes below `C`.
 * `noV_step`: the pair of `noV_needed` is a case of `VStep`.
 * `base_first`, `base_refs`: two laws of the tapes below `C` that fail in the chain bases at 11 and 13 rows.
 -/
@@ -75,10 +75,10 @@ theorem reach_wqo : WellQuasiOrdered fun u v : {P : Pat // InCh P} => Reaches v.
 instance : IsPreorder {P : Pat // InCh P} fun u v => Reaches v.1 u.1 where
   refl u := Reaches.refl u.1
   trans _ _ _ a b := b.trans a
-/-- **A well-quasi-order below `C`**, rows `V` included, under the tree theorem for labels of type ω+2. -/
-theorem relV_wqo (T2 : GapTop) (P : ℕ → Pat) (hP : ∀ i, InCh (P i)) (r : ∀ i, ∃ x < coreBound, HasRankRaw (P i) x) : ∃ i j, i < j ∧ RelV (P i) (P j) := by
+/-- **A well-quasi-order below `C`**, rows `V` included. -/
+theorem relV_wqo (P : ℕ → Pat) (hP : ∀ i, InCh (P i)) (r : ∀ i, ∃ x < coreBound, HasRankRaw (P i) x) : ∃ i j, i < j ∧ RelV (P i) (P j) := by
   obtain ⟨s,hs⟩ := reach_wqo.exists_monotone_subseq fun i => ⟨P i,hP i⟩
-  obtain ⟨i,j,ij,H⟩ := lift_wqo_V T2 (fun i => P (s i)) fun i => hP _
+  obtain ⟨i,j,ij,H⟩ := lift_wqo_all (fun i => P (s i)) fun i => hP _
   refine ⟨s i,s j,s.strictMono ij,.inr ⟨H,fun v => ?_⟩⟩
   have w : Reaches (P (s j)) (P (s i)) := hs i j ij.le
   obtain ⟨x,lx,rx⟩ := r (s j)

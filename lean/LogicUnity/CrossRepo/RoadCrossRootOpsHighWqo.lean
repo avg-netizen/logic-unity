@@ -1,11 +1,11 @@
 import LogicUnity.CrossRepo.RoadCrossRootOpsHighTree
-import LogicUnity.CrossRepo.RoadCrossRootWqoGapMap
+import LogicUnity.CrossRepo.RoadCrossRootWqoGordRow
 /-!
-# CROSS-ROOT: `LiftEmb` is a well-quasi-order on the tapes of all chain cones without a row `V`
+# CROSS-ROOT: `LiftEmb` is a well-quasi-order on the tapes of all chain cones
 
 * **`tree_up`**: a map of the trees with labels `lb` that satisfies the gap condition is a map of rows in the sense of `LiftEmb`. It uses only `Good` and `JL`.
-* **`lift_wqo_all`**: among infinitely many tapes of chain cones without a row `V` there are two, an earlier and a later one, in the relation `LiftEmb`. No bound for the rank and no hypothesis.
-* `GapTop`: the same tree theorem with one more label above `⊤` (order type ω+2), as a definition. **`lift_wqo_V`**: under `GapTop` rows `V` are allowed too.
+* `lbV`: the labels with one more label for the rows `V`, on top (order type ω+2).
+* **`lift_wqo_all`**: among infinitely many tapes of chain cones there are two, an earlier and a later one, in the relation `LiftEmb`. No bound for the rank and no hypothesis. The tree theorem used is `gap_rows'`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open LogicUnity.TrackA hiding S F K
@@ -299,24 +299,6 @@ end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open LogicUnity.CrossRepo.RoadCrossRoot.Walk
 open Shape (Kd PL NoV LiftEmb dep trK lb)
-/-- **`LiftEmb` is a well-quasi-order on the tapes of all chain cones without a row `V`.** No bound for the rank. -/
-theorem lift_wqo_all (P : ℕ → LogicUnity.TrackA.Raw.Pat) (hP : ∀ i, InCh (P i)) (v : ∀ i, NoV (P i)) : ∃ i j, i < j ∧ LiftEmb (P i) (P j) := by
-  have q : ∀ i, ∃ g n p, P i = Shape.tape g n ∧ Shape.Lw g n ∧ PL g p n := fun i => by
-    obtain ⟨k,w⟩ := hP i
-    obtain ⟨g,n,e,T⟩ := Shape.cone_lw w
-    obtain ⟨p,H⟩ := T.par
-    exact ⟨g,n,p,e,T,H⟩
-  choose g n p e T H using q
-  obtain ⟨i,j,f,ij,M⟩ := WqoGap.gap_thm (fun i => dep (trK (p i))) (fun i => lb (g i) (p i)) n fun i => ((H i).dp (T i).good).gr
-  refine ⟨i,j,ij,?_⟩
-  rw [e i,e j]
-  refine (Shape.lift_iff (T i).good (T j).good).mpr ⟨f,Shape.tree_up (H i) (H j) (T i).good (T j).good M fun a a3 b c => absurd ?_ (v i a (by rw [e i,Shape.tape_length]; omega) a3)⟩
-  rw [e i,Shape.kdAt_tape (T i).good (by omega) b]; exact c
-
-/-! ## With rows `V` -/
-
-/-- **The form of the tree theorem that rows `V` need**: the gap statement for labels in `ℕ` with two more labels `⊤ < ⊤⊤` at the top (order type ω+2). A definition, not a theorem. -/
-def GapTop : Prop := ∀ (e : ℕ → ℕ → ℕ) (l : ℕ → ℕ → WithTop ℕ∞) (n : ℕ → ℕ), (∀ i, Nest.Gr (e i) (n i)) → ∃ i j f, i < j ∧ Nest.UMap (e i) (l i) (n i) (e j) (l j) (n j) f
 /-- The labels with `V` on top. -/
 def lbV (g : ℕ → Kd) (p : ℕ → ℕ) (i : ℕ) : WithTop ℕ∞ := match g i with | .V => ⊤ | _ => (lb g p i : WithTop ℕ∞)
 theorem lbV_V {g : ℕ → Kd} {p : ℕ → ℕ} {i : ℕ} : lbV g p i = ⊤ ↔ g i = .V := by
@@ -330,15 +312,15 @@ theorem lbV_le {g h : ℕ → Kd} {p p' : ℕ → ℕ} {i r : ℕ} (H : lbV g p 
     · have a : lbV g p i = (lb g p i : WithTop ℕ∞) := by unfold lbV; cases q : g i <;> first | rfl | exact absurd q d
       have b : lbV h p' r = (lb h p' r : WithTop ℕ∞) := by unfold lbV; cases q : h r <;> first | rfl | exact absurd q c
       rw [a,b] at H; exact WithTop.coe_le_coe.mp H
-/-- **Under `GapTop`, `LiftEmb` is a well-quasi-order on all tapes of the chain cones**, with rows `V` and with no bound for the rank. -/
-theorem lift_wqo_V (T2 : GapTop) (P : ℕ → LogicUnity.TrackA.Raw.Pat) (hP : ∀ i, InCh (P i)) : ∃ i j, i < j ∧ LiftEmb (P i) (P j) := by
+/-- **`LiftEmb` is a well-quasi-order on the tapes of all chain cones**, with rows `V`, with no bound for the rank and with no hypothesis. -/
+theorem lift_wqo_all (P : ℕ → LogicUnity.TrackA.Raw.Pat) (hP : ∀ i, InCh (P i)) : ∃ i j, i < j ∧ LiftEmb (P i) (P j) := by
   have q : ∀ i, ∃ g n p, P i = Shape.tape g n ∧ Shape.Lw g n ∧ PL g p n := fun i => by
     obtain ⟨k,w⟩ := hP i
     obtain ⟨g,n,e,T⟩ := Shape.cone_lw w
     obtain ⟨p,H⟩ := T.par
     exact ⟨g,n,p,e,T,H⟩
   choose g n p e T H using q
-  obtain ⟨i,j,f,ij,M⟩ := T2 (fun i => dep (trK (p i))) (fun i => lbV (g i) (p i)) n fun i => ((H i).dp (T i).good).gr
+  obtain ⟨i,j,f,ij,M⟩ := WqoGord.gap_rows' (fun i => dep (trK (p i))) (fun i => lbV (g i) (p i)) n fun i => ((H i).dp (T i).good).gr
   refine ⟨i,j,ij,?_⟩
   rw [e i,e j]
   refine (Shape.lift_iff (T i).good (T j).good).mpr ⟨f,Shape.tree_up (H i) (H j) (T i).good (T j).good
@@ -353,4 +335,3 @@ end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.tree_up
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lift_wqo_all
-#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lift_wqo_V

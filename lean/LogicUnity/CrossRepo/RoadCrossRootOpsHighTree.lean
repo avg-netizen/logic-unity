@@ -66,19 +66,19 @@ theorem Lw.par (T : Lw g n) : ∃ p, PL g p n := by
     have mk : ∀ X, X < n+1 → pt g (n+1) ≤ X → (∀ r, X < r → r < n+1 → X ≤ p r) → ((∀ u y, g (n+1) = N u → g u ≠ K y) → X = pt g (n+1)) →
         (∀ u y, g (n+1) = N u → g u = K y → (X = u ∨ Hh g u X) ∧ ∀ q, 1 ≤ q → q < n+1 → Hh g u q → (∀ r, q < r → r < n+1 → q ≤ p r) → q ≤ X) → ∃ p, PL g p (n+1) := fun X x1 x2 x3 x4 x5 => by
       refine ⟨fun i => if i = n+1 then X else p i,?_,?_,?_,?_,?_,?_⟩
-      · intro i a b H; beta_reduce
+      · intro i a b H
         split
         · rename_i c; subst c; exact x4 H
         · exact P.plain i a (by omega) H
-      · intro i u y a b e f; beta_reduce
+      · intro i u y a b e f
         split
         · rename_i c; subst c; exact (x5 u y e f).1
         · exact P.hung i u y a (by omega) e f
-      · intro i a b; beta_reduce
+      · intro i a b
         split
         · omega
         · exact P.lt i a (by omega)
-      · intro i a b; beta_reduce
+      · intro i a b
         split
         · rename_i c; subst c; exact x2
         · exact P.ge i a (by omega)
@@ -87,7 +87,7 @@ theorem Lw.par (T : Lw g n) : ∃ p, PL g p n := by
         by_cases c : i = n+1
         · subst c; rw [if_pos rfl] at u ⊢; exact x3 r u v
         · rw [if_neg c] at u ⊢; exact P.nest i a (by omega) r u v
-      · intro i u y a b e f q q1 qi H H'; beta_reduce
+      · intro i u y a b e f q q1 qi H H'
         have H' : ∀ r, q < r → r < i → q ≤ p r := fun r u v => by have := H' r u v; beta_reduce at this; rwa [if_neg (by omega)] at this
         split
         · rename_i c; subst c; exact (x5 u y e f).2 q q1 qi H H'

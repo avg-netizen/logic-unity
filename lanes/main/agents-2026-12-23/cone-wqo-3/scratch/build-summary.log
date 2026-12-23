@@ -1,0 +1,4 @@
+2026-12-23 11:44 CST build.sh RoadCrossRootOpsHigh{V,Rank,Law,Step,Tree,Wqo,Rel,Ord}
+Build completed successfully (6490 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 435656 kB
+AuditMain: 156 declarations, 30 without axioms, bad: []

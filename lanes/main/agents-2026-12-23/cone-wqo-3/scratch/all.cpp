@@ -1,0 +1,10 @@
+// all states of the walk cut to L rows (they come in decreasing order of the rank): maps from an earlier (larger) state to a later one, for LiftEmb and for the relation in the second tree
+#define NOMAIN
+#define NOMAIN2
+#include "su.cpp"
+bool g2(const vector<int>&pa,const vector<int>&na,int n,const vector<int>&pb,const vector<int>&nb,int m,int i){ if(i>n)return true; if(++nodes>20000000)return false; int z=pa[i],fz=z<2?z:ff[z],A=na[i]; for(int q=max(ff[i-1]+1,3);q<=m-(n-i);q++){ if(nb[q]<A)continue; int r=pb[q]; while(r>fz&&r>=3&&nb[r]>=A)r=pb[r]; if(r!=fz)continue; ff[i]=q; if(g2(pa,na,n,pb,nb,m,i+1))return true; } return false; }
+bool vstep(const T&a,const T&b){ int n=a.n; if(!a.v||n>b.n)return false; for(int i=3;i<n;i++)if(a.pt[i]!=b.pt[i]||num(a,i)!=num(b,i))return false; return b.pt[n]==n-1&&num(b,n)==1000; }
+int main(int c,char**v){ L=atoi(v[1]); int part=atoi(v[2]),parts=atoi(v[3]); P p=getenv("START")?parse(getenv("START")):fam(L); if((int)p.size()>L)p.resize(L); vector<T> ts; vector<U> us; vector<vector<int>> n1; vector<P> all;
+ for(;;){ int cc=casev(p); if(p.size()>=3){ ts.push_back(mk(p)); us.push_back(mk2(p)); vector<int> w(ts.back().n+1,0); for(int i=1;i<=ts.back().n;i++)w[i]=num(ts.back(),i); n1.push_back(w);} if(!cc)break; p=nxt(p,cc);} 
+ int N=ts.size(); long bad=0,bv=0,lim=0,b2=0,good=0; long tested=0; for(int i=part;i<N;i+=parts)for(int j=i+1;j<N;j++)if(ts[i].n<=ts[j].n){ tested++; ff[1]=1;ff[2]=2; nodes=0; if(g2(ts[i].pt,n1[i],ts[i].n,ts[j].pt,n1[j],ts[j].n,3)){ if(vstep(ts[i],ts[j]))bv++; else { bad++; if(bad<5)printf("BAD %s INTO %s\n",ts[i].s.c_str(),ts[j].s.c_str()); } } if(nodes>20000000)lim++; nodes=0; if(g2(us[i].p,us[i].num,ts[i].n,us[j].p,us[j].num,ts[j].n,3)&&!vstep(ts[i],ts[j])){ b2++; if(b2<5)printf("BAD2 %s INTO %s\n",ts[i].s.c_str(),ts[j].s.c_str()); } if(nodes>20000000)lim++; }
+ int nv=0; for(auto&t:ts)nv+=t.v; printf("L %d part %d/%d states %d with V %d pairs tested %ld against the rank: LiftEmb %ld (and VStep %ld), second tree %ld, limit %ld\n",L,part,parts,N,nv,tested,bad,bv,b2,lim); }
