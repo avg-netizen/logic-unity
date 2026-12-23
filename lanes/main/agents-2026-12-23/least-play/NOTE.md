@@ -7,8 +7,8 @@ Three new modules `RoadCrossRootBases{Least,CutB,Hydra}`; no existing module was
 One counter, raised by rule 3 only; finitely many tapes of the chain cones. `leastC s k` is the least final counter for the names `s` of the ranks (`play_iff`, **`play_least`**: the same on tapes, over all strategies).
 
 **Is it enough always to move a tape whose last part is greatest?**
-- **`greedy_least`**: yes for a suitable choice at ties: some play of this kind is a shortest one.
-- **`greedy_ties`**: not every one. Ranks `ω+1` and 1, `k = 0`: both last parts are 1. Moving `ω+1` first ends at 6, the least value; moving the other first ends at 10. `ties_tapes`: the same on tapes. No pair with a smaller natural sum fails: without a limit part all plays end at the same counter, and with rank ω and a finite rank the limit goes first.
+- **`greedy_least`** (names of the ranks), **`greedy_tapes`** (tapes, `RoadCrossRootWqoPlay`, audit-14): yes for a suitable choice at ties: some play of this kind attains the least final counter. "Shortest" always refers to the counter, not to the number of steps.
+- **`greedy_ties`**: not every one. Ranks `ω+1` and 1, `k = 0`: both last parts are 1. Moving `ω+1` first ends at 6, the least value; moving the other first ends at 10. `ties_tapes`: the same on tapes. No pair with a smaller natural sum fails [hand]: without a limit part all plays end at the same counter, and with rank ω and a finite rank the limit goes first.
 
 What decides at ties:
 - **`least_lim`**: a limit step is always as good as any other step. So only the order of the final 1s matters.
@@ -16,13 +16,13 @@ What decides at ties:
 - **`least_tie`**: tapes `b + m_i` with the same limit `b`, and finite ones: first the tape with the least `m_i`.
 - Different limit parts: no rule by ranks alone was found, and two natural ones fail [computation, exact, `scratch/least.py`, `fail.py`]:
   - shortest tail first fails at `ω·2+2` and `ω+1`, `k = 0`: 4123 is least, the rule gives 1048599;
-  - greatest limit part first, then shortest tail, held for all 192 pairs and 112 triples tried below `ω^2`. It fails at `ω²+1` and `ω·9+1`, `k = 0`: there `ω·9+1` has to go first. With `ω·c+1`, `c ≤ 8`, it still holds. For `ω²+2` and `ω·c+1` the best first move is `ω²+2` up to `c = 16` and the other tape from `c = 17` on (tried up to 25); for `ω²+1` and `ω·c+2`, `6 ≤ c ≤ 13`, it is `ω²+1`.
+  - greatest limit part first, then shortest tail, held for all 192 pairs and 112 triples tried below `ω^2`. It fails at `ω²+1` and `ω·9+1`, `k = 0`: there `ω·9+1` has to go first. With `ω·c+1`, `c ≤ 8`, it still holds. For `ω²+2` and `ω·c+1` the best first move is `ω²+2` up to `c = 16` and the other tape from `c = 17` on (tried for all `c ≤ 25`, `audit-14/scratch/fail25.py`); for `ω²+1` and `ω·c+2`, `6 ≤ c ≤ 13`, it is `ω²+1`.
 
 **Bounds**
 - **`least_total`**: `k + Σ (H_u(k) - k) ≤ leastC s k`. All single runs add up, not only the largest counts. Equality for `m` tapes of rank ω.
 - **`least_copies`**: `m ≤ 2^l` tapes of the same limit rank `a`: `leastC + l ≤ H_a(k+l)`. For every `k`.
-- `least_upper`, `least_rows`: the same bound for different ranks `u ≤ a`, if the descent from `a` with index `k` passes them; enough is `rowsC u ≤ 2^(k+1)+2`.
-- So for `m` tapes of rank `a = ω^e` the least value lies between `H_a(k)` and `H_a(k+l)`, while the greatest is `H_a` applied `m` times to `k` (`play_greatest`, `hardy_nsmul`).
+- `least_upper`, `least_rows`: the same bound for different ranks `u ≤ a`, `a` a limit, if the descent from `a` with index `k` passes them; enough is `rowsC u ≤ 2^(k+1)+2`.
+- So for `m ≤ 2^l` tapes of rank `a = ω^e`, `e ≥ 1`, the least value lies between `H_a(k)` and `H_a(k+l)`, while the greatest is `H_a` applied `m` times to `k` (`play_greatest`, `hardy_nsmul`).
 
 **Values**
 - **`least_omega`**: ranks `ω+m_1, …, ω+m_r` with `m_1 ≤ … ≤ m_r`: `k + Σ m_i + Σ_i 2^(k+m_1+…+m_i+1)`. `least_omegas`: `m` tapes of rank ω: `k + m·2^(k+1)`. `least_two`; `least_one`: one tape, `H_u(k)`.

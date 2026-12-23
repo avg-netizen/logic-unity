@@ -59,8 +59,7 @@ own entry points to row `i`".
 ## Not covered
 
 - Row embeddings of canonical tapes from ε₀ on, and of tapes that are not canonical (beyond the obstruction).
-- Whether `covW` and `covP` agree on `OrdP`: the first compares letters by their points, the second by `Tr.le` of their trees. On ranks below ε₀ they
-  agree [hand]: both are `Te.emb` there, on the same term.
+- (Settled later, audit-14, `RoadCrossRootWqoVboth`: `covW` and `covP` agree on `OrdP` if the larger rank is below `ε_1` (`both_low`); at the ranks 1 and `ε_1` only `covW` holds (`onlyW`), at `ε_0` and `C` only `covP` (`onlyP`).)
 - Whether these are the largest monotone relations of their kind (for `At.le`: no). No order types, no strength. Nothing about `OrdK`, `OrdC`.
 
 ## Checks
