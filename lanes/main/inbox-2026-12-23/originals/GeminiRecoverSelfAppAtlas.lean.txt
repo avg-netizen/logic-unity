@@ -1,0 +1,1333 @@
+import LogicUnity.CrossRepo.JointPinsRankLaws
+import LogicUnity.CrossRepo.JointPinsRankSeed
+import LogicUnity.CrossRepo.RealizeAbstractTables
+
+/-!
+# RECOVER: Pointwise self-application bounds, discontinuity at κ₁, and cross-rank Atlas invariance for n ≤ 3
+
+For any limit ordinal `o` and any strong movers `a, b, z : Self ho` in `universeAlgebra ho`:
+1. `app_le_of_le`: if `∀ x, act b x ≤ act a x`, then `∀ x, act (app a b) x ≤ act a x`.
+2. `self_app_le`: `∀ x, act (app z z) x ≤ act z x`.
+3. `self_app_eq_iff_mem_range`: `act (app z z) x = act z x ↔ ∃ y, act z y = x`.
+4. `discontinuous_at_kappa_one`: `∃ μ < κ₂, ∀ y < κ₁, act z y ≤ μ` (every strong mover
+   is discontinuous at `κ₁ = z(κ₀)`), and the least such `μ` is the exact threshold below
+   `γ 3` for both `z` and `z · z`.
+5. Exact cross-rank, unrelated-mover invariance `Atlas z n = Atlas z' n` for `n = 0, 1, 2, 3`
+   with explicit classifications (cardinalities 2, 3, 4, 7), matching `DotRecoverFullOrbitAtlas`.
+-/
+
+namespace LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas
+
+open LogicUnity.TrackA ZFSet Ordinal Order Function Proofs.III25
+open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages
+open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy
+open Horizon LaverFBridge AppRibbonCopy RealizeAbstractTables AppDyadicCritical
+open scoped Classical
+
+universe u v
+
+section UniversalBounds
+
+variable {o : Ordinal.{u}} {ho : IsSuccPrelimit o}
+
+local notation "Alg" => universeAlgebra ho
+local notation "H" => horizon ho
+
+/-- Helper: `∀ u, belongs L u → objMem u θ → ¬ objMem x (read c u)` is a `Form`. -/
+private theorem form_all_le :
+    Form (o := o) (I := Fin 3) (J := Unit)
+      (fun p y => ∀ u : Space o, belongs (y ()) u → objMem u (p 1) →
+        ¬ objMem (p 2) (Hierarchy.read (p 0) u)) := by
+  apply Form.allObj
+  apply Form.imp (Form.hold () (Sum.inr ()))
+  apply Form.imp (Form.member (Sum.inr ()) (Sum.inl 1))
+  -- ¬ objMem (p 2) (read (p 0) u) ↔ ∀ w, read (p 0) u = w → ¬ objMem (p 2) w
+  have h : Form (o := o) (I := Fin 3 ⊕ Unit) (J := Unit)
+      (fun x _ => ∀ w : Space o, Hierarchy.read (x (Sum.inl 0)) (x (Sum.inr ())) = w →
+        ¬ objMem (x (Sum.inl 2)) w) := by
+    apply Form.allObj
+    apply Form.imp (Form.value (Sum.inl (Sum.inl 0)) (Sum.inl (Sum.inr ())) (Sum.inr ()))
+    exact (Form.member (Sum.inl (Sum.inl 2)) (Sum.inr ())).neg
+  exact h.congr fun x _ => by
+    constructor
+    · intro h' m
+      exact h' _ rfl m
+    · intro h' w hw m
+      rw [← hw] at m
+      exact h' m
+
+/-- Helper: `∀ u, belongs L u → objMem u θ → objMem (read c u) x` is a `Form`. -/
+private theorem form_all_lt :
+    Form (o := o) (I := Fin 3) (J := Unit)
+      (fun p y => ∀ u : Space o, belongs (y ()) u → objMem u (p 1) →
+        objMem (Hierarchy.read (p 0) u) (p 2)) := by
+  apply Form.allObj
+  apply Form.imp (Form.hold () (Sum.inr ()))
+  apply Form.imp (Form.member (Sum.inr ()) (Sum.inl 1))
+  have h : Form (o := o) (I := Fin 3 ⊕ Unit) (J := Unit)
+      (fun x _ => ∀ w : Space o, Hierarchy.read (x (Sum.inl 0)) (x (Sum.inr ())) = w →
+        objMem w (x (Sum.inl 2))) := by
+    apply Form.allObj
+    apply Form.imp (Form.value (Sum.inl (Sum.inl 0)) (Sum.inl (Sum.inr ())) (Sum.inr ()))
+    exact Form.member (Sum.inr ()) (Sum.inl (Sum.inl 2))
+  exact h.congr fun x _ => by
+    constructor
+    · intro h'
+      exact h' _ rfl
+    · intro h' w hw
+      rw [← hw]
+      exact h'
+
+/-- Helper: `∀ u, belongs L u → objMem u θ → objMem x (read c u) → ¬ objMem u α₀` is a `Form`. -/
+private theorem form_min_gt :
+    Form (o := o) (I := Fin 4) (J := Unit)
+      (fun p y => ∀ u : Space o, belongs (y ()) u → objMem u (p 1) →
+        objMem (p 2) (Hierarchy.read (p 0) u) → ¬ objMem u (p 3)) := by
+  apply Form.allObj
+  apply Form.imp (Form.hold () (Sum.inr ()))
+  apply Form.imp (Form.member (Sum.inr ()) (Sum.inl 1))
+  have h : Form (o := o) (I := Fin 4 ⊕ Unit) (J := Unit)
+      (fun x _ => ∀ w : Space o, Hierarchy.read (x (Sum.inl 0)) (x (Sum.inr ())) = w →
+        objMem (x (Sum.inl 2)) w → ¬ objMem (x (Sum.inr ())) (x (Sum.inl 3))) := by
+    apply Form.allObj
+    apply Form.imp (Form.value (Sum.inl (Sum.inl 0)) (Sum.inl (Sum.inr ())) (Sum.inr ()))
+    apply Form.imp (Form.member (Sum.inl (Sum.inl 2)) (Sum.inr ()))
+    exact (Form.member (Sum.inl (Sum.inr ())) (Sum.inl (Sum.inl 3))).neg
+  exact h.congr fun x _ => by
+    constructor
+    · intro h' m
+      exact h' _ rfl m
+    · intro h' w hw m
+      rw [← hw] at m
+      exact h' m
+
+/-- Helper: `∀ u, belongs L u → objMem u θ → ¬ objMem (read c u) x → ¬ objMem u α₀` is a `Form`. -/
+private theorem form_min_ge :
+    Form (o := o) (I := Fin 4) (J := Unit)
+      (fun p y => ∀ u : Space o, belongs (y ()) u → objMem u (p 1) →
+        ¬ objMem (Hierarchy.read (p 0) u) (p 2) → ¬ objMem u (p 3)) := by
+  apply Form.allObj
+  apply Form.imp (Form.hold () (Sum.inr ()))
+  apply Form.imp (Form.member (Sum.inr ()) (Sum.inl 1))
+  have h : Form (o := o) (I := Fin 4 ⊕ Unit) (J := Unit)
+      (fun x _ => ∀ w : Space o, Hierarchy.read (x (Sum.inl 0)) (x (Sum.inr ())) = w →
+        ¬ objMem w (x (Sum.inl 2)) → ¬ objMem (x (Sum.inr ())) (x (Sum.inl 3))) := by
+    apply Form.allObj
+    apply Form.imp (Form.value (Sum.inl (Sum.inl 0)) (Sum.inl (Sum.inr ())) (Sum.inr ()))
+    apply Form.imp (Form.member (Sum.inr ()) (Sum.inl (Sum.inl 2))).neg
+    exact (Form.member (Sum.inl (Sum.inr ())) (Sum.inl (Sum.inl 3))).neg
+  exact h.congr fun x _ => by
+    constructor
+    · intro h' m
+      exact h' _ rfl m
+    · intro h' w hw m
+      rw [← hw] at m
+      exact h' m
+
+/-- **Universal pointwise domination bound**: if `b(x) ≤ a(x)` for all `x < o`,
+then `(a · b)(x) ≤ a(x)` for all `x < o`. -/
+theorem app_le_of_le (a b : Self ho)
+    (hle : ∀ x : Set.Iio o, Alg.act b x ≤ Alg.act a x) (x : Set.Iio o) :
+    Alg.act (Alg.app a b) x ≤ Alg.act a x := by
+  obtain ⟨θ, hθ⟩ := Horizon.covers a.val (H.point x)
+  obtain ⟨c, hc⟩ := Horizon.code b.val θ
+  have hxθ : H.inside (H.point x) (H.point (Horizon.index a.val θ)) := hθ
+  have hrep : Hierarchy.read (a.val.val c) (H.point x) =
+      (Horizon.dot a.val b.val).val (H.point x) :=
+    Horizon.represented a.val b.val θ c hc _ hxθ
+  by_cases hgt : ∃ α : Set.Iio o, α < θ ∧ x < Alg.act b α
+  · let S : Set (Set.Iio o) := {α | α < θ ∧ x < Alg.act b α}
+    let α₀ : Set.Iio o := WellFounded.min wellFounded_lt S hgt
+    have hα₀_mem : α₀ ∈ S := WellFounded.min_mem wellFounded_lt S hgt
+    have hα₀_min : ∀ α ∈ S, ¬ α < α₀ := fun α hα =>
+      WellFounded.not_lt_min wellFounded_lt S hgt hα
+    have hbase : ∀ u : Space o, belongs (hierarchy o) u → objMem u (H.point θ) →
+        objMem (H.point x) (Hierarchy.read c u) → ¬ objMem u (H.point α₀) := by
+      intro u hu huθ hux
+      obtain ⟨α, rfl⟩ := in_hierarchy.mp hu
+      have hαθ : α < θ := level_lt.mp huθ
+      have hread : Hierarchy.read c (H.point α) = H.point (Alg.act b α) := by
+        rw [hc _ (level_lt.mpr hαθ)]
+        exact (Horizon.point_index b.val α).symm
+      have hxlt : x < Alg.act b α := by
+        change objMem (H.point x) (Hierarchy.read c (H.point α)) at hux
+        rw [hread] at hux
+        exact level_lt.mp hux
+      intro hlt
+      exact hα₀_min α ⟨hαθ, hxlt⟩ (level_lt.mp hlt)
+    have htrans := (Strong.form a.prop (form_min_gt (o := o))
+      ![c, H.point θ, H.point x, H.point α₀]).mp hbase
+    have hspec := htrans (H.point x) (in_hierarchy.mpr ⟨x, rfl⟩)
+      (by change H.inside (H.point x) (a.val.val (H.point θ))
+          rw [← Horizon.point_index]
+          exact hxθ)
+    by_contra! hbad
+    have hmem : objMem (a.val.val (H.point x)) (Hierarchy.read (a.val.val c) (H.point x)) := by
+      rw [hrep, ← Horizon.point_index, ← Horizon.point_index]
+      exact level_lt.mpr hbad
+    have hnotlt : ¬ objMem (H.point x) (a.val.val (H.point α₀)) := hspec hmem
+    apply hnotlt
+    rw [← Horizon.point_index]
+    exact level_lt.mpr (hα₀_mem.2.trans_le (hle α₀))
+  · push_neg at hgt
+    have hbase : ∀ u : Space o, belongs (hierarchy o) u → objMem u (H.point θ) →
+        ¬ objMem (H.point x) (Hierarchy.read c u) := by
+      intro u hu huθ hux
+      obtain ⟨α, rfl⟩ := in_hierarchy.mp hu
+      have hαθ : α < θ := level_lt.mp huθ
+      have hread : Hierarchy.read c (H.point α) = H.point (Alg.act b α) := by
+        rw [hc _ (level_lt.mpr hαθ)]
+        exact (Horizon.point_index b.val α).symm
+      change objMem (H.point x) (Hierarchy.read c (H.point α)) at hux
+      rw [hread] at hux
+      exact (level_lt.mp hux).not_ge (hgt α hαθ)
+    have htrans := (Strong.form a.prop (form_all_le (o := o))
+      ![c, H.point θ, H.point x]).mp hbase
+    have hspec := htrans (H.point x) (in_hierarchy.mpr ⟨x, rfl⟩)
+      (by change H.inside (H.point x) (a.val.val (H.point θ))
+          rw [← Horizon.point_index]
+          exact hxθ)
+    by_contra! hbad
+    apply hspec
+    rw [hrep, ← Horizon.point_index, ← Horizon.point_index]
+    exact level_lt.mpr hbad
+
+/-- **Universal self-application bound**: `(z · z)(x) ≤ z(x)` for every strong mover `z`
+and every `x < o`. -/
+theorem self_app_le (z : Self ho) (x : Set.Iio o) :
+    Alg.act (Alg.app z z) x ≤ Alg.act z x :=
+  app_le_of_le z z (fun _ => le_rfl) x
+
+/-- **Strict self-application inequality off the range**: if `x ∉ range(z)`, then
+`(z · z)(x) < z(x)`. -/
+theorem self_app_lt_of_not_mem_range (z : Self ho) (x : Set.Iio o)
+    (hx : ∀ y : Set.Iio o, Alg.act z y ≠ x) :
+    Alg.act (Alg.app z z) x < Alg.act z x := by
+  obtain ⟨θ, hθ⟩ := Horizon.covers z.val (H.point x)
+  obtain ⟨c, hc⟩ := Horizon.code z.val θ
+  have hxθ : H.inside (H.point x) (H.point (Horizon.index z.val θ)) := hθ
+  have hrep : Hierarchy.read (z.val.val c) (H.point x) =
+      (Horizon.dot z.val z.val).val (H.point x) :=
+    Horizon.represented z.val z.val θ c hc _ hxθ
+  by_cases hgt : ∃ α : Set.Iio o, α < θ ∧ x < Alg.act z α
+  · let S : Set (Set.Iio o) := {α | α < θ ∧ x < Alg.act z α}
+    let α₀ : Set.Iio o := WellFounded.min wellFounded_lt S hgt
+    have hα₀_mem : α₀ ∈ S := WellFounded.min_mem wellFounded_lt S hgt
+    have hα₀_min : ∀ α ∈ S, ¬ α < α₀ := fun α hα =>
+      WellFounded.not_lt_min wellFounded_lt S hgt hα
+    have hbase : ∀ u : Space o, belongs (hierarchy o) u → objMem u (H.point θ) →
+        ¬ objMem (Hierarchy.read c u) (H.point x) → ¬ objMem u (H.point α₀) := by
+      intro u hu huθ hnotlt
+      obtain ⟨α, rfl⟩ := in_hierarchy.mp hu
+      have hαθ : α < θ := level_lt.mp huθ
+      have hread : Hierarchy.read c (H.point α) = H.point (Alg.act z α) := by
+        rw [hc _ (level_lt.mpr hαθ)]
+        exact (Horizon.point_index z.val α).symm
+      have hge : x ≤ Alg.act z α := by
+        by_contra! hlt
+        apply hnotlt
+        change objMem (Hierarchy.read c (H.point α)) (H.point x)
+        rw [hread]
+        exact level_lt.mpr hlt
+      have hxlt : x < Alg.act z α := lt_of_le_of_ne hge (hx α).symm
+      intro hlt
+      exact hα₀_min α ⟨hαθ, hxlt⟩ (level_lt.mp hlt)
+    have htrans := (Strong.form z.prop (form_min_ge (o := o))
+      ![c, H.point θ, H.point x, H.point α₀]).mp hbase
+    have hspec := htrans (H.point x) (in_hierarchy.mpr ⟨x, rfl⟩)
+      (by change H.inside (H.point x) (z.val.val (H.point θ))
+          rw [← Horizon.point_index]
+          exact hxθ)
+    by_contra! hbad
+    have hnotmem : ¬ objMem (Hierarchy.read (z.val.val c) (H.point x)) (z.val.val (H.point x)) := by
+      rw [hrep, ← Horizon.point_index, ← Horizon.point_index]
+      exact fun m => (level_lt.mp m).not_ge hbad
+    have hnotlt : ¬ objMem (H.point x) (z.val.val (H.point α₀)) := hspec hnotmem
+    apply hnotlt
+    rw [← Horizon.point_index]
+    exact level_lt.mpr hα₀_mem.2
+  · push_neg at hgt
+    have hbase : ∀ u : Space o, belongs (hierarchy o) u → objMem u (H.point θ) →
+        objMem (Hierarchy.read c u) (H.point x) := by
+      intro u hu huθ
+      obtain ⟨α, rfl⟩ := in_hierarchy.mp hu
+      have hαθ : α < θ := level_lt.mp huθ
+      have hread : Hierarchy.read c (H.point α) = H.point (Alg.act z α) := by
+        rw [hc _ (level_lt.mpr hαθ)]
+        exact (Horizon.point_index z.val α).symm
+      change objMem (Hierarchy.read c (H.point α)) (H.point x)
+      rw [hread]
+      exact level_lt.mpr (lt_of_le_of_ne (hgt α hαθ) (hx α))
+    have htrans := (Strong.form z.prop (form_all_lt (o := o))
+      ![c, H.point θ, H.point x]).mp hbase
+    have hspec := htrans (H.point x) (in_hierarchy.mpr ⟨x, rfl⟩)
+      (by change H.inside (H.point x) (z.val.val (H.point θ))
+          rw [← Horizon.point_index]
+          exact hxθ)
+    rw [hrep, ← Horizon.point_index, ← Horizon.point_index] at hspec
+    exact level_lt.mp hspec
+
+/-- **Exact range characterization**: `(z · z)(x) = z(x)` if and only if `x ∈ range(z)`. -/
+theorem self_app_eq_iff_mem_range (z : Self ho) (x : Set.Iio o) :
+    Alg.act (Alg.app z z) x = Alg.act z x ↔ ∃ y : Set.Iio o, Alg.act z y = x := by
+  constructor
+  · intro heq
+    by_contra! hnot
+    exact (self_app_lt_of_not_mem_range z x hnot).ne heq
+  · rintro ⟨y, rfl⟩
+    exact Alg.act_app z z y
+
+/-- Iterated self-application `z, z·z, (z·z)·(z·z), ...`. -/
+noncomputable def selfIter (z : Self ho) : ℕ → Self ho
+  | 0 => z
+  | k + 1 => Alg.app (selfIter z k) (selfIter z k)
+
+/-- Iterated self-application is pointwise antitone. -/
+theorem selfIter_antitone (z : Self ho) {m n : ℕ} (h : m ≤ n) (x : Set.Iio o) :
+    Alg.act (selfIter z n) x ≤ Alg.act (selfIter z m) x := by
+  induction h with
+  | refl => exact le_rfl
+  | step _ ih => exact (self_app_le (selfIter z _) x).trans ih
+
+end UniversalBounds
+
+section CriticalAndDiscontinuity
+
+variable {o : Ordinal.{u}} {ho : IsSuccPrelimit o}
+
+local notation "Alg" => universeAlgebra ho
+local notation "H" => horizon ho
+
+private abbrev k0 (z : Self ho) : Set.Iio o := Alg.crit z
+private abbrev k1 (z : Self ho) : Set.Iio o := Alg.act z (k0 z)
+private abbrev k2 (z : Self ho) : Set.Iio o := Alg.act z (k1 z)
+private abbrev k3 (z : Self ho) : Set.Iio o := Alg.act z (k2 z)
+
+private theorem k0_lt_k1 (z : Self ho) : k0 z < k1 z := Alg.crit_lt z
+private theorem k1_lt_k2 (z : Self ho) : k1 z < k2 z := Alg.act_strictMono z (k0_lt_k1 z)
+private theorem k2_lt_k3 (z : Self ho) : k2 z < k3 z := Alg.act_strictMono z (k1_lt_k2 z)
+
+private theorem num_one (z : Self ho) : num Alg z 1 = z := rfl
+private theorem num_two (z : Self ho) : num Alg z 2 = Alg.app z z := rfl
+private theorem num_three (z : Self ho) : num Alg z 3 = Alg.app (num Alg z 2) z := rfl
+private theorem num_four (z : Self ho) : num Alg z 4 = Alg.app (num Alg z 3) z := rfl
+private theorem num_five (z : Self ho) : num Alg z 5 = Alg.app (num Alg z 4) z := rfl
+private theorem num_six (z : Self ho) : num Alg z 6 = Alg.app (num Alg z 5) z := rfl
+private theorem num_seven (z : Self ho) : num Alg z 7 = Alg.app (num Alg z 6) z := rfl
+private theorem num_eight (z : Self ho) : num Alg z 8 = Alg.app (num Alg z 7) z := rfl
+
+private theorem gamma_zero (z : Self ho) : gamma Alg z 0 = k0 z := rfl
+private theorem crit_num_two (z : Self ho) : Alg.crit (num Alg z 2) = k1 z := Alg.crit_app z z
+private theorem gamma_one (z : Self ho) : gamma Alg z 1 = k1 z := crit_num_two z
+
+private theorem crit_num_three (z : Self ho) : Alg.crit (num Alg z 3) = k0 z := by
+  rw [num_three, Alg.crit_app, Alg.crit_fix (num Alg z 2) (k0 z) (by rw [crit_num_two]; exact k0_lt_k1 z)]
+
+private theorem act_num_two_k1 (z : Self ho) : Alg.act (num Alg z 2) (k1 z) = k2 z := by
+  rw [num_two]; exact Alg.act_app z z (k0 z)
+
+private theorem act_num_three_k0 (z : Self ho) : Alg.act (num Alg z 3) (k0 z) = k2 z := by
+  have hfix : Alg.act (num Alg z 2) (k0 z) = k0 z :=
+    Alg.crit_fix (num Alg z 2) (k0 z) (by rw [crit_num_two]; exact k0_lt_k1 z)
+  rw [num_three, ← hfix, Alg.act_app, act_num_two_k1]
+
+private theorem crit_num_four (z : Self ho) : Alg.crit (num Alg z 4) = k2 z := by
+  rw [num_four, Alg.crit_app, act_num_three_k0]
+
+private theorem gamma_two (z : Self ho) : gamma Alg z 2 = k2 z := crit_num_four z
+
+private theorem crit_num_five (z : Self ho) : Alg.crit (num Alg z 5) = k0 z := by
+  rw [num_five, Alg.crit_app, Alg.crit_fix (num Alg z 4) (k0 z)
+    (by rw [crit_num_four]; exact (k0_lt_k1 z).trans (k1_lt_k2 z))]
+
+private theorem act_num_five_k0 (z : Self ho) : Alg.act (num Alg z 5) (k0 z) = k1 z := by
+  have hfix0 : Alg.act (num Alg z 4) (k0 z) = k0 z :=
+    Alg.crit_fix (num Alg z 4) (k0 z) (by rw [crit_num_four]; exact (k0_lt_k1 z).trans (k1_lt_k2 z))
+  have hfix1 : Alg.act (num Alg z 4) (k1 z) = k1 z :=
+    Alg.crit_fix (num Alg z 4) (k1 z) (by rw [crit_num_four]; exact k1_lt_k2 z)
+  rw [num_five, ← hfix0, Alg.act_app, hfix1]
+
+private theorem crit_num_six (z : Self ho) : Alg.crit (num Alg z 6) = k1 z := by
+  rw [num_six, Alg.crit_app, act_num_five_k0]
+
+private theorem crit_num_seven (z : Self ho) : Alg.crit (num Alg z 7) = k0 z := by
+  rw [num_seven, Alg.crit_app, Alg.crit_fix (num Alg z 6) (k0 z)
+    (by rw [crit_num_six]; exact k0_lt_k1 z)]
+
+private theorem act_num_five_k1 (z : Self ho) :
+    Alg.act (num Alg z 5) (k1 z) = Alg.act (num Alg z 4) (k2 z) := by
+  have hfix1 : Alg.act (num Alg z 4) (k1 z) = k1 z :=
+    Alg.crit_fix (num Alg z 4) (k1 z) (by rw [crit_num_four]; exact k1_lt_k2 z)
+  rw [num_five, ← hfix1, Alg.act_app]
+
+private theorem act_num_six_k1 (z : Self ho) :
+    Alg.act (num Alg z 6) (k1 z) = Alg.act (num Alg z 4) (k2 z) := by
+  rw [num_six, ← act_num_five_k0 z, Alg.act_app, act_num_five_k1]
+
+private theorem gamma_three_eq_num_four_k2 (z : Self ho) :
+    gamma Alg z 3 = Alg.act (num Alg z 4) (k2 z) := by
+  have hfix : Alg.act (num Alg z 6) (k0 z) = k0 z :=
+    Alg.crit_fix (num Alg z 6) (k0 z) (by rw [crit_num_six]; exact k0_lt_k1 z)
+  change Alg.crit (num Alg z 8) = _
+  rw [num_eight, Alg.crit_app, num_seven, ← hfix, Alg.act_app, act_num_six_k1]
+
+private theorem gamma_three_eq_num_three_k1 (z : Self ho) :
+    gamma Alg z 3 = Alg.act (num Alg z 3) (k1 z) := by
+  rw [gamma_three_eq_num_four_k2, num_four, ← act_num_three_k0 z, Alg.act_app]
+
+private theorem k2_lt_gamma_three (z : Self ho) : k2 z < gamma Alg z 3 := by
+  rw [gamma_three_eq_num_four_k2, ← crit_num_four z]
+  exact Alg.crit_lt (num Alg z 4)
+
+private theorem gamma_three_lt_k3 (z : Self ho) : gamma Alg z 3 < k3 z := by
+  rw [gamma_three_eq_num_three_k1]
+  have hlt : k1 z < Alg.act (num Alg z 2) (k1 z) := by
+    rw [act_num_two_k1]; exact k1_lt_k2 z
+  calc Alg.act (num Alg z 3) (k1 z)
+      < Alg.act (num Alg z 3) (Alg.act (num Alg z 2) (k1 z)) := Alg.act_strictMono _ hlt
+    _ = Alg.act (num Alg z 2) (Alg.act z (k1 z)) := by rw [num_three, Alg.act_app]
+    _ = Alg.act (Alg.app z z) (Alg.act z (k1 z)) := rfl
+    _ = k3 z := Alg.act_app z z (k1 z)
+
+private theorem act_num_three_of_lt_k1 (z : Self ho) {y : Set.Iio o} (hy : y < k1 z) :
+    Alg.act (num Alg z 3) y = Alg.act z (Alg.act z y) := by
+  have hfix : Alg.act (num Alg z 2) y = y :=
+    Alg.crit_fix (num Alg z 2) y (by rw [crit_num_two]; exact hy)
+  rw [num_three, ← hfix, Alg.act_app, num_two, Alg.act_app]
+
+private theorem act_z_z_lt_gamma_three (z : Self ho) {y : Set.Iio o} (hy : y < k1 z) :
+    Alg.act z (Alg.act z y) < gamma Alg z 3 := by
+  rw [← act_num_three_of_lt_k1 z hy, gamma_three_eq_num_three_k1]
+  exact Alg.act_strictMono (num Alg z 3) hy
+
+/-- Helper: `∀ x < p 2, ∃ u < p 1, x < read (p 0) u` is a `Form`. -/
+private theorem form_cofinal :
+    Form (o := o) (I := Fin 3) (J := Unit)
+      (fun p y => ∀ x : Space o, belongs (y ()) x → objMem x (p 2) →
+        ∃ u : Space o, belongs (y ()) u ∧ objMem u (p 1) ∧ objMem x (Hierarchy.read (p 0) u)) := by
+  apply Form.allObj
+  apply Form.imp (Form.hold () (Sum.inr ()))
+  apply Form.imp (Form.member (Sum.inr ()) (Sum.inl 2))
+  apply Form.exObj
+  apply Form.conj (Form.hold () (Sum.inr ()))
+  apply Form.conj (Form.member (Sum.inr ()) (Sum.inl (Sum.inl 1)))
+  have h : Form (o := o) (I := (Fin 3 ⊕ Unit) ⊕ Unit) (J := Unit)
+      (fun x _ => ∃ w : Space o,
+        Hierarchy.read (x (Sum.inl (Sum.inl 0))) (x (Sum.inr ())) = w ∧
+        objMem (x (Sum.inl (Sum.inr ()))) w) := by
+    apply Form.exObj
+    exact Form.conj
+      (Form.value (Sum.inl (Sum.inl (Sum.inl 0))) (Sum.inl (Sum.inr ())) (Sum.inr ()))
+      (Form.member (Sum.inl (Sum.inl (Sum.inr ()))) (Sum.inr ()))
+  exact h.congr fun x _ => by
+    constructor
+    · rintro ⟨w, hw, hm⟩; rw [hw]; exact hm
+    · intro hm; exact ⟨_, rfl, hm⟩
+
+/-- **Universal discontinuity at `κ₁ = z(κ₀)`**: for every strong mover `z` at every
+limit rank `o`, `sup_{y < κ₁} z(y) < κ₂`. -/
+theorem discontinuous_at_kappa_one (z : Self ho) :
+    ∃ μ : Set.Iio o, μ < k2 z ∧ ∀ y : Set.Iio o, y < k1 z → Alg.act z y ≤ μ := by
+  by_contra! hnot
+  obtain ⟨c, hc⟩ := Horizon.code z.val (k1 z)
+  have hbase : ∀ x : Space o, belongs (hierarchy o) x → objMem x (H.point (k2 z)) →
+      ∃ u : Space o, belongs (hierarchy o) u ∧ objMem u (H.point (k1 z)) ∧
+        objMem x (Hierarchy.read c u) := by
+    intro x hx hxk2
+    obtain ⟨μ, rfl⟩ := in_hierarchy.mp hx
+    obtain ⟨y, hy, hlt⟩ := hnot μ (level_lt.mp hxk2)
+    refine ⟨H.point y, in_hierarchy.mpr ⟨y, rfl⟩, level_lt.mpr hy, ?_⟩
+    have hread : Hierarchy.read c (H.point y) = H.point (Alg.act z y) := by
+      rw [hc _ (level_lt.mpr hy)]
+      exact (Horizon.point_index z.val y).symm
+    change objMem (H.point μ) (Hierarchy.read c (H.point y))
+    rw [hread]
+    exact level_lt.mpr hlt
+  have htrans := (Strong.form z.prop (form_cofinal (o := o))
+    ![c, H.point (k1 z), H.point (k2 z)]).mp hbase
+  have hspec := htrans (H.point (gamma Alg z 3)) (in_hierarchy.mpr ⟨gamma Alg z 3, rfl⟩)
+    (by rw [← Horizon.point_index]; exact level_lt.mpr (gamma_three_lt_k3 z))
+  obtain ⟨u, hu, huk2, hmem⟩ := hspec
+  obtain ⟨α, rfl⟩ := in_hierarchy.mp hu
+  have hαk2 : α < k2 z := by
+    rw [← Horizon.point_index] at huk2
+    exact level_lt.mp huk2
+  have hrep : Hierarchy.read (z.val.val c) (H.point α) =
+      (Horizon.dot z.val z.val).val (H.point α) :=
+    Horizon.represented z.val z.val (k1 z) c hc _ (by
+      change H.inside (H.point α) (H.point (k2 z))
+      exact level_lt.mpr hαk2)
+  change objMem (H.point (gamma Alg z 3)) (Hierarchy.read (z.val.val c) (H.point α)) at hmem
+  rw [hrep, ← Horizon.point_index] at hmem
+  have hgt : gamma Alg z 3 < Alg.act z α :=
+    (level_lt.mp hmem).trans_le (self_app_le z α)
+  obtain ⟨y, hy, hαy⟩ := hnot α hαk2
+  have hlt : Alg.act z α < gamma Alg z 3 :=
+    (Alg.act_strictMono z hαy).trans (act_z_z_lt_gamma_three z hy)
+  exact hgt.not_gt hlt
+
+/-- The exact supremum `μ = sup_{y < κ₁} z(y)` below `κ₂`. -/
+noncomputable def mu (z : Self ho) : Set.Iio o :=
+  WellFounded.min wellFounded_lt
+    {μ : Set.Iio o | μ < k2 z ∧ ∀ y : Set.Iio o, y < k1 z → Alg.act z y ≤ μ}
+    (discontinuous_at_kappa_one z)
+
+theorem mu_lt_k2 (z : Self ho) : mu z < k2 z :=
+  (WellFounded.min_mem wellFounded_lt _ (discontinuous_at_kappa_one z)).1
+
+theorem act_z_le_mu (z : Self ho) {y : Set.Iio o} (hy : y < k1 z) : Alg.act z y ≤ mu z :=
+  (WellFounded.min_mem wellFounded_lt _ (discontinuous_at_kappa_one z)).2 y hy
+
+theorem lt_mu_exists (z : Self ho) {x : Set.Iio o} (hx : x < mu z) :
+    ∃ y : Set.Iio o, y < k1 z ∧ x < Alg.act z y := by
+  by_contra! hall
+  have hmem : x ∈ {μ : Set.Iio o | μ < k2 z ∧ ∀ y : Set.Iio o, y < k1 z → Alg.act z y ≤ μ} :=
+    ⟨hx.trans (mu_lt_k2 z), hall⟩
+  exact WellFounded.not_lt_min wellFounded_lt _ (discontinuous_at_kappa_one z) hmem hx
+
+theorem k1_lt_mu (z : Self ho) : k1 z < mu z := by
+  have hpre : IsSuccPrelimit (k1 z).val := by
+    rw [← crit_num_two z]
+    exact Strong.prelimit (num Alg z 2).prop
+  let s0 : Set.Iio o := ⟨succ (k0 z).val, (hpre.succ_lt (k0_lt_k1 z)).trans (k1 z).prop⟩
+  have hs0 : s0 < k1 z := hpre.succ_lt (k0_lt_k1 z)
+  have hk0s0 : k0 z < s0 := lt_succ (k0 z).val
+  exact (Alg.act_strictMono z hk0s0).trans_le (act_z_le_mu z hs0)
+
+theorem gamma_three_le_app_mu (z : Self ho) :
+    gamma Alg z 3 ≤ Alg.act (num Alg z 2) (mu z) := by
+  obtain ⟨c, hc⟩ := Horizon.code z.val (k1 z)
+  have hbase : ∀ u : Space o, belongs (hierarchy o) u → objMem u (H.point (k1 z)) →
+      ¬ objMem (H.point (mu z)) (Hierarchy.read c u) := by
+    intro u hu huk1 hmem
+    obtain ⟨y, rfl⟩ := in_hierarchy.mp hu
+    have hy : y < k1 z := level_lt.mp huk1
+    have hread : Hierarchy.read c (H.point y) = H.point (Alg.act z y) := by
+      rw [hc _ (level_lt.mpr hy)]
+      exact (Horizon.point_index z.val y).symm
+    change objMem (H.point (mu z)) (Hierarchy.read c (H.point y)) at hmem
+    rw [hread] at hmem
+    exact (level_lt.mp hmem).not_ge (act_z_le_mu z hy)
+  have htrans := (Strong.form (num Alg z 2).prop (form_all_le (o := o))
+    ![c, H.point (k1 z), H.point (mu z)]).mp hbase
+  have hk1_lt : H.inside (H.point (k1 z)) (H.point (Alg.act (num Alg z 2) (k1 z))) := by
+    rw [act_num_two_k1]; exact level_lt.mpr (k1_lt_k2 z)
+  have hspec := htrans (H.point (k1 z)) (in_hierarchy.mpr ⟨k1 z, rfl⟩)
+    (by change H.inside (H.point (k1 z)) ((num Alg z 2).val.val (H.point (k1 z)))
+        rw [← Horizon.point_index]
+        exact hk1_lt)
+  have hrep : Hierarchy.read ((num Alg z 2).val.val c) (H.point (k1 z)) =
+      (Horizon.dot (num Alg z 2).val z.val).val (H.point (k1 z)) :=
+    Horizon.represented (num Alg z 2).val z.val (k1 z) c hc _ hk1_lt
+  by_contra! hbad
+  apply hspec
+  rw [hrep, ← Horizon.point_index, ← Horizon.point_index]
+  change objMem (H.point (Alg.act (num Alg z 2) (mu z))) (H.point (Alg.act (num Alg z 3) (k1 z)))
+  rw [← gamma_three_eq_num_three_k1 z]
+  exact level_lt.mpr hbad
+
+/-- **Exact threshold below `γ 3` for `z`**: `z(x) < γ 3 ↔ x < μ`. -/
+theorem act_z_lt_gamma_three_iff (z : Self ho) (x : Set.Iio o) :
+    Alg.act z x < gamma Alg z 3 ↔ x < mu z := by
+  constructor
+  · intro hlt
+    by_contra! hge
+    have h1 : gamma Alg z 3 ≤ Alg.act (num Alg z 2) x :=
+      (gamma_three_le_app_mu z).trans ((Alg.act_strictMono (num Alg z 2)).monotone hge)
+    exact hlt.not_ge (h1.trans (self_app_le z x))
+  · intro hx
+    obtain ⟨y, hy, hxy⟩ := lt_mu_exists z hx
+    exact (Alg.act_strictMono z hxy).trans (act_z_z_lt_gamma_three z hy)
+
+/-- **Exact threshold below `γ 3` for `z · z`**: `(z · z)(x) < γ 3 ↔ x < μ`. -/
+theorem act_num_two_lt_gamma_three_iff (z : Self ho) (x : Set.Iio o) :
+    Alg.act (num Alg z 2) x < gamma Alg z 3 ↔ x < mu z := by
+  constructor
+  · intro hlt
+    by_contra! hge
+    exact hlt.not_ge ((gamma_three_le_app_mu z).trans
+      ((Alg.act_strictMono (num Alg z 2)).monotone hge))
+  · intro hx
+    exact (self_app_le z x).trans_lt ((act_z_lt_gamma_three_iff z x).mpr hx)
+
+/-- `κ₀ + κ₀ < κ₁` for every strong mover `z`. -/
+private theorem k0_add_k0_lt_k1 (z : Self ho) : (k0 z).val + (k0 z).val < (k1 z).val := by
+  by_contra! hle
+  have hpre1 : IsSuccPrelimit (k1 z).val := by
+    rw [← crit_num_two z]
+    exact Strong.prelimit (num Alg z 2).prop
+  have h0lt : (0 : Ordinal.{u}) < (k0 z).val := Strong.positive z.prop
+  have h1lt : (1 : Ordinal.{u}) < (k0 z).val :=
+    (natCast_lt_omega0 1).trans (Strong.above_omega z.prop)
+  have h0o : (0 : Ordinal.{u}) < o := h0lt.trans (k0 z).prop
+  have h1o : (1 : Ordinal.{u}) < o := h1lt.trans (k0 z).prop
+  let z0 : Space o := levels o ⟨0, h0o⟩
+  let z1 : Space o := levels o ⟨1, h1o⟩
+  have hz01 : z0 ≠ z1 := fun e => by
+    have := congrArg Subtype.val ((levels o).injective e)
+    exact (zero_ne_one : (0 : Ordinal.{u}) ≠ 1) this
+  have hi_lt : succ (succ (succ (k0 z).val)) < (k1 z).val :=
+    hpre1.succ_lt (hpre1.succ_lt (hpre1.succ_lt (k0_lt_k1 z)))
+  let i : Set.Iio o := ⟨succ (succ (succ (k0 z).val)), hi_lt.trans (k1 z).prop⟩
+  let d0 : Set.Iio (k1 z) := ⟨⟨0, h0o⟩, h0lt.trans (k0_lt_k1 z)⟩
+  let f : Cut i → Set.Iio (k1 z) := fun x =>
+    if h1 : ∃ α : Set.Iio o, α < k0 z ∧ x.val.val = pair z0.val (levels o α).val then
+      ⟨h1.choose, h1.choose_spec.1.trans (k0_lt_k1 z)⟩
+    else if h2 : ∃ α : Set.Iio o, α < k0 z ∧ x.val.val = pair z1.val (levels o α).val ∧
+        (k0 z).val + α.val < (k1 z).val then
+      ⟨⟨(k0 z).val + h2.choose.val, h2.choose_spec.2.2.trans (k1 z).prop⟩, h2.choose_spec.2.2⟩
+    else d0
+  have hsurj : Function.Surjective f := by
+    intro β
+    by_cases hβ : β.val < k0 z
+    · have hr : (pair z0.val (levels o β.val).val).rank < i.val := by
+        have h0r : z0.val.rank ≤ (k0 z).val := by
+          change (V_ (0 : Ordinal.{u})).rank ≤ (k0 z).val
+          rw [rank_vonNeumann]; exact h0lt.le
+        have hβr : (levels o β.val).val.rank ≤ (k0 z).val := by
+          change (V_ β.val.val).rank ≤ (k0 z).val
+          rw [rank_vonNeumann]; exact hβ.le
+        exact (pair_bound h0r hβr).trans_lt (lt_succ _)
+      let p : Space o := ⟨pair z0.val (levels o β.val).val,
+        mem_vonNeumann.mpr (hr.trans i.prop)⟩
+      let x : Cut i := ⟨p, rank_lt.mpr hr⟩
+      refine ⟨x, ?_⟩
+      have hex : ∃ α : Set.Iio o, α < k0 z ∧ x.val.val = pair z0.val (levels o α).val :=
+        ⟨β.val, hβ, rfl⟩
+      simp only [f, dif_pos hex]
+      apply Subtype.ext
+      have heq : pair z0.val (levels o hex.choose).val = pair z0.val (levels o β.val).val :=
+        hex.choose_spec.2.symm
+      exact (levels o).injective (Subtype.ext (pair_inj.mp heq).2)
+    · push_neg at hβ
+      let αv : Ordinal.{u} := β.val.val - (k0 z).val
+      have hadd : (k0 z).val + αv = β.val.val := Ordinal.add_sub_cancel_of_le hβ
+      have hαlt : αv < (k0 z).val := by
+        by_contra! hge
+        have hbad : (k1 z).val ≤ β.val.val := hle.trans (by rw [← hadd]; exact add_le_add_left hge _)
+        exact β.prop.not_ge hbad
+      let α : Set.Iio o := ⟨αv, hαlt.trans (k0 z).prop⟩
+      have hr : (pair z1.val (levels o α).val).rank < i.val := by
+        have h1r : z1.val.rank ≤ (k0 z).val := by
+          change (V_ (1 : Ordinal.{u})).rank ≤ (k0 z).val
+          rw [rank_vonNeumann]; exact h1lt.le
+        have hαr : (levels o α).val.rank ≤ (k0 z).val := by
+          change (V_ αv).rank ≤ (k0 z).val
+          rw [rank_vonNeumann]; exact hαlt.le
+        exact (pair_bound h1r hαr).trans_lt (lt_succ _)
+      let p : Space o := ⟨pair z1.val (levels o α).val,
+        mem_vonNeumann.mpr (hr.trans i.prop)⟩
+      let x : Cut i := ⟨p, rank_lt.mpr hr⟩
+      refine ⟨x, ?_⟩
+      have hnot1 : ¬ ∃ α' : Set.Iio o, α' < k0 z ∧ x.val.val = pair z0.val (levels o α').val := by
+        rintro ⟨α', _, heq⟩
+        exact hz01 (Subtype.ext (pair_inj.mp heq).1.symm)
+      have hex2 : ∃ α' : Set.Iio o, α' < k0 z ∧ x.val.val = pair z1.val (levels o α').val ∧
+          (k0 z).val + α'.val < (k1 z).val :=
+        ⟨α, hαlt, rfl, hadd.symm ▸ β.prop⟩
+      simp only [f, dif_neg hnot1, dif_pos hex2]
+      apply Subtype.ext
+      apply Subtype.ext
+      have heq : pair z1.val (levels o hex2.choose).val = pair z1.val (levels o α).val :=
+        hex2.choose_spec.2.1.symm
+      have hαeq : hex2.choose = α := (levels o).injective (Subtype.ext (pair_inj.mp heq).2)
+      rw [hαeq]; exact hadd
+  exact Strong.no_surjection (num Alg z 2).prop
+    (show i < firstMove (num Alg z 2).val from hi_lt) f hsurj
+
+/-- Helper `Form`: `read (p 0)` maps levels below `p 1` strictly monotonically to levels below `p 2`. -/
+private theorem form_strict_bounded :
+    Form (o := o) (I := Fin 3) (J := Unit)
+      (fun p y =>
+        (∀ u : Space o, belongs (y ()) u → objMem u (p 1) →
+          belongs (y ()) (Hierarchy.read (p 0) u) ∧ objMem (Hierarchy.read (p 0) u) (p 2)) ∧
+        (∀ u : Space o, belongs (y ()) u → ∀ v : Space o, belongs (y ()) v →
+          objMem u v → objMem v (p 1) →
+          objMem (Hierarchy.read (p 0) u) (Hierarchy.read (p 0) v))) := by
+  apply Form.conj
+  · apply Form.allObj
+    apply Form.imp (Form.hold () (Sum.inr ()))
+    apply Form.imp (Form.member (Sum.inr ()) (Sum.inl 1))
+    have h : Form (o := o) (I := Fin 3 ⊕ Unit) (J := Unit)
+        (fun x y => ∃ w : Space o,
+          Hierarchy.read (x (Sum.inl 0)) (x (Sum.inr ())) = w ∧
+          belongs (y ()) w ∧ objMem w (x (Sum.inl 2))) := by
+      apply Form.exObj
+      exact Form.conj
+        (Form.value (Sum.inl (Sum.inl 0)) (Sum.inl (Sum.inr ())) (Sum.inr ()))
+        (Form.conj (Form.hold () (Sum.inr ())) (Form.member (Sum.inr ()) (Sum.inl (Sum.inl 2))))
+    exact h.congr fun x y => by
+      constructor
+      · rintro ⟨w, hw, h1, h2⟩; rw [hw]; exact ⟨h1, h2⟩
+      · rintro ⟨h1, h2⟩; exact ⟨_, rfl, h1, h2⟩
+  · apply Form.allObj
+    apply Form.imp (Form.hold () (Sum.inr ()))
+    apply Form.allObj
+    apply Form.imp (Form.hold () (Sum.inr ()))
+    apply Form.imp (Form.member (Sum.inl (Sum.inr ())) (Sum.inr ()))
+    apply Form.imp (Form.member (Sum.inr ()) (Sum.inl (Sum.inl 1)))
+    have h : Form (o := o) (I := (Fin 3 ⊕ Unit) ⊕ Unit) (J := Unit)
+        (fun x _ => ∃ w1 : Space o, ∃ w2 : Space o,
+          Hierarchy.read (x (Sum.inl (Sum.inl 0))) (x (Sum.inl (Sum.inr ()))) = w1 ∧
+          Hierarchy.read (x (Sum.inl (Sum.inl 0))) (x (Sum.inr ())) = w2 ∧
+          objMem w1 w2) := by
+      apply Form.exObj
+      apply Form.exObj
+      exact Form.conj
+        (Form.value (Sum.inl (Sum.inl (Sum.inl (Sum.inl 0))))
+          (Sum.inl (Sum.inl (Sum.inl (Sum.inr ())))) (Sum.inl (Sum.inr ())))
+        (Form.conj
+          (Form.value (Sum.inl (Sum.inl (Sum.inl (Sum.inl 0))))
+            (Sum.inl (Sum.inl (Sum.inr ()))) (Sum.inr ()))
+          (Form.member (Sum.inl (Sum.inr ())) (Sum.inr ())))
+    exact h.congr fun x _ => by
+      constructor
+      · rintro ⟨w1, w2, h1, h2, hm⟩; rw [h1, h2]; exact hm
+      · intro hm; exact ⟨_, _, rfl, rfl, hm⟩
+
+/-- **Universal off-range witness below `μ`**: for every strong mover `z`, there exists
+`x` with `κ₁ < x < μ` and `x ∉ range(z)` (hence `(z · z)(x) < z(x) < γ 3`). -/
+theorem exists_gap_below_mu (z : Self ho) :
+    ∃ x : Set.Iio o, k1 z < x ∧ x < mu z ∧ ∀ y : Set.Iio o, Alg.act z y ≠ x := by
+  have hs_lt : (k0 z).val + (k0 z).val < (k1 z).val := k0_add_k0_lt_k1 z
+  let s : Set.Iio o := ⟨(k0 z).val + (k0 z).val, hs_lt.trans (k1 z).prop⟩
+  have hpre0 : IsSuccPrelimit (k0 z).val := Strong.prelimit z.prop
+  have hpre1 : IsSuccPrelimit (k1 z).val := by
+    rw [← crit_num_two z]
+    exact Strong.prelimit (num Alg z 2).prop
+  let g : Set.Iio o → Set.Iio o := fun α =>
+    if h : α < k0 z then
+      ⟨(k0 z).val + α.val, ((Ordinal.add_lt_add_left h _).trans hs_lt).trans (k1 z).prop⟩
+    else k0 z
+  have hg_lt_s {α : Set.Iio o} (hα : α < k0 z) : g α < s := by
+    simp only [g, dif_pos hα]
+    exact Ordinal.add_lt_add_left hα (k0 z).val
+  have hg_mono {α β : Set.Iio o} (hαβ : α < β) (hβ : β < k0 z) : g α < g β := by
+    have hα : α < k0 z := hαβ.trans hβ
+    simp only [g, dif_pos hα, dif_pos hβ]
+    exact Ordinal.add_lt_add_left hαβ (k0 z).val
+  let S : Set (Set.Iio o) := {x | ∀ α : Set.Iio o, α < k0 z → Alg.act z (g α) ≤ x}
+  have hSne : S.Nonempty := ⟨Alg.act z s, fun α hα => (Alg.act_strictMono z (hg_lt_s hα)).le⟩
+  let x : Set.Iio o := WellFounded.min wellFounded_lt S hSne
+  have hx_mem : x ∈ S := WellFounded.min_mem wellFounded_lt S hSne
+  have hk1_lt_x : k1 z < x := by
+    have h0lt : (0 : Ordinal.{u}) < (k0 z).val := Strong.positive z.prop
+    have h1lt : (1 : Ordinal.{u}) < (k0 z).val :=
+      (natCast_lt_omega0 1).trans (Strong.above_omega z.prop)
+    let a1 : Set.Iio o := ⟨1, h1lt.trans (k0 z).prop⟩
+    have hk0_lt_g1 : k0 z < g a1 := by
+      simp only [g, dif_pos (show a1 < k0 z from h1lt)]
+      exact Ordinal.lt_add_of_pos_right (k0 z).val zero_lt_one
+    exact (Alg.act_strictMono z hk0_lt_g1).trans_le (hx_mem a1 h1lt)
+  -- Show `x < Alg.act z s` by coding `g` on `k0 z` and applying `z`
+  let F : Space o → Space o := fun u =>
+    if h : ∃ α : Set.Iio o, α < k0 z ∧ u = levels o α then
+      levels o (g h.choose)
+    else u
+  have hF_bd : ∀ u : Space o, u.val ∈ (levels o (k0 z)).val →
+      (F u).val ∈ (levels o s).val := by
+    intro u hu
+    by_cases h : ∃ α : Set.Iio o, α < k0 z ∧ u = levels o α
+    · simp only [F, dif_pos h]
+      exact level_lt.mpr (hg_lt_s h.choose_spec.1)
+    · simp only [F, dif_neg h]
+      exact mem_vonNeumann.mpr ((mem_vonNeumann.mp hu).trans_le (Ordinal.le_add_right _ _))
+  obtain ⟨c, hc⟩ := graph_code ho (k0 z) s F hF_bd
+  have hc_level {α : Set.Iio o} (hα : α < k0 z) :
+      Hierarchy.read c (H.point α) = H.point (g α) := by
+    have h1 := hc (H.point α) (level_lt.mpr hα)
+    have hex : ∃ α' : Set.Iio o, α' < k0 z ∧ H.point α = levels o α' := ⟨α, hα, rfl⟩
+    rw [h1]
+    simp only [F, dif_pos hex]
+    have heq : hex.choose = α := (levels o).injective hex.choose_spec.2.symm
+    rw [heq]; rfl
+  have hbase :
+      (∀ u : Space o, belongs (hierarchy o) u → objMem u (H.point (k0 z)) →
+        belongs (hierarchy o) (Hierarchy.read c u) ∧ objMem (Hierarchy.read c u) (H.point s)) ∧
+      (∀ u : Space o, belongs (hierarchy o) u → ∀ v : Space o, belongs (hierarchy o) v →
+        objMem u v → objMem v (H.point (k0 z)) →
+        objMem (Hierarchy.read c u) (Hierarchy.read c v)) := by
+    refine ⟨?_, ?_⟩
+    · intro u hu huk0
+      obtain ⟨α, rfl⟩ := in_hierarchy.mp hu
+      have hα : α < k0 z := level_lt.mp huk0
+      change belongs (hierarchy o) (Hierarchy.read c (H.point α)) ∧
+        objMem (Hierarchy.read c (H.point α)) (H.point s)
+      rw [hc_level hα]
+      exact ⟨in_hierarchy.mpr ⟨g α, rfl⟩, level_lt.mpr (hg_lt_s hα)⟩
+    · intro u hu v hv huv hvk0
+      obtain ⟨α, rfl⟩ := in_hierarchy.mp hu
+      obtain ⟨β, rfl⟩ := in_hierarchy.mp hv
+      have hαβ : α < β := level_lt.mp huv
+      have hβ : β < k0 z := level_lt.mp hvk0
+      change objMem (Hierarchy.read c (H.point α)) (Hierarchy.read c (H.point β))
+      rw [hc_level (hαβ.trans hβ), hc_level hβ]
+      exact level_lt.mpr (hg_mono hαβ hβ)
+  have htrans := (Strong.form z.prop (form_strict_bounded (o := o))
+    ![c, H.point (k0 z), H.point s]).mp hbase
+  have hk0_in : objMem (H.point (k0 z)) (z.val.val (H.point (k0 z))) := by
+    rw [← Horizon.point_index]; exact level_lt.mpr (k0_lt_k1 z)
+  obtain ⟨hw_lev, hw_lt⟩ := htrans.1 (H.point (k0 z)) (in_hierarchy.mpr ⟨k0 z, rfl⟩) hk0_in
+  obtain ⟨w, hw_eq⟩ := in_hierarchy.mp hw_lev
+  have hw_lt_zs : w < Alg.act z s := by
+    rw [hw_eq, ← Horizon.point_index] at hw_lt
+    exact level_lt.mp hw_lt
+  have hw_mem : w ∈ S := by
+    intro α hα
+    have hlt := htrans.2 (H.point α) (in_hierarchy.mpr ⟨α, rfl⟩)
+      (H.point (k0 z)) (in_hierarchy.mpr ⟨k0 z, rfl⟩) (level_lt.mpr hα) hk0_in
+    have hfix : z.val.val (H.point α) = H.point α := Strong.below z.prop hα
+    have hval : Hierarchy.read (z.val.val c) (H.point α) = H.point (Alg.act z (g α)) := by
+      rw [← hfix, Horizon.Logical.value z.prop.1 c (H.point α), hc_level hα, ← Horizon.point_index]
+    rw [hval, hw_eq] at hlt
+    exact (level_lt.mp hlt).le
+  have hx_lt_zs : x < Alg.act z s :=
+    (WellFounded.min_le wellFounded_lt hw_mem).trans_lt hw_lt_zs
+  have hzs_lt_mu : Alg.act z s < mu z := by
+    let s' : Set.Iio o := ⟨succ s.val, (hpre1.succ_lt hs_lt).trans (k1 z).prop⟩
+    have hs' : s' < k1 z := hpre1.succ_lt hs_lt
+    exact (Alg.act_strictMono z (lt_succ s.val)).trans_le (act_z_le_mu z hs')
+  refine ⟨x, hk1_lt_x, hx_lt_zs.trans hzs_lt_mu, ?_⟩
+  intro y hy
+  have hgy : ∀ α : Set.Iio o, α < k0 z → g α < y := by
+    intro α hα
+    let α' : Set.Iio o := ⟨succ α.val, (hpre0.succ_lt hα).trans (k0 z).prop⟩
+    have hα' : α' < k0 z := hpre0.succ_lt hα
+    have hlt : Alg.act z (g α) < Alg.act z y := by
+      rw [hy]
+      exact (Alg.act_strictMono z (hg_mono (lt_succ α.val) hα')).trans_le (hx_mem α' hα')
+    exact (Alg.act_strictMono z).lt_iff_lt.mp hlt
+  have hsy : s ≤ y := by
+    by_contra! hys
+    by_cases hy0 : y < k0 z
+    · have h0lt : (0 : Ordinal.{u}) < (k0 z).val := Strong.positive z.prop
+      let a0 : Set.Iio o := ⟨0, h0lt.trans (k0 z).prop⟩
+      have hg0 : g a0 = k0 z := by
+        apply Subtype.ext; simp [g, dif_pos (show a0 < k0 z from h0lt), a0]
+      exact (hy0.trans_le (hg0 ▸ le_rfl)).not_gt (hgy a0 h0lt)
+    · push_neg at hy0
+      let αv : Ordinal.{u} := y.val - (k0 z).val
+      have hadd : (k0 z).val + αv = y.val := Ordinal.add_sub_cancel_of_le hy0
+      have hαlt : αv < (k0 z).val := by
+        by_contra! hge
+        exact hys.not_ge (by change (k0 z).val + (k0 z).val ≤ y.val; rw [← hadd]; exact add_le_add_left hge _)
+      let α : Set.Iio o := ⟨αv, hαlt.trans (k0 z).prop⟩
+      have hgα : g α = y := by
+        apply Subtype.ext; simp [g, dif_pos (show α < k0 z from hαlt), α, hadd]
+      exact (lt_irrefl y) (hgα ▸ hgy α hαlt)
+  exact hx_lt_zs.not_ge (hy ▸ (Alg.act_strictMono z).monotone hsy)
+
+end CriticalAndDiscontinuity
+
+section FiniteAtlas
+
+variable {o : Ordinal.{u}} {ho : IsSuccPrelimit o}
+variable {o' : Ordinal.{v}} {ho' : IsSuccPrelimit o'}
+
+/-- Exact definitions of `Letters`, `Signature`, `output`, `sig`, `Atlas` matching
+`DotRecoverFullOrbitAtlas`. -/
+abbrev Letters (n : ℕ) := Fin (2^n)
+abbrev Signature (n : ℕ) := (Letters n → Bool) × (Letters n → Letters n → Bool)
+
+noncomputable def output (z : Self ho) (n : ℕ) (a : Letters n) (x : Set.Iio o) : Set.Iio o :=
+  (universeAlgebra ho).act (num (universeAlgebra ho) z (a.val + 1)) x
+
+noncomputable def sig (z : Self ho) (n : ℕ) (x : Set.Iio o) : Signature n :=
+  (fun a => decide (output z n a x < gamma (universeAlgebra ho) z n),
+    fun a b => decide (output z n a x < output z n b x ∧
+      output z n a x < gamma (universeAlgebra ho) z n ∧
+      output z n b x < gamma (universeAlgebra ho) z n))
+
+noncomputable def Atlas (z : Self ho) (n : ℕ) : Set (Signature n) := Set.range (sig z n)
+
+/-- Purely combinatorial signature induced by a finite tier assignment (`none` = at or above cap). -/
+def mkSig {n : ℕ} (tier : Letters n → Option ℕ) : Signature n :=
+  (fun a => (tier a).isSome,
+   fun a b => match tier a, tier b with
+     | some ka, some kb => decide (ka < kb)
+     | _, _ => false)
+
+/-- General bridge: if the live outputs of `sig z n x` are realized by a strictly increasing
+tuple `val : Fin m → Set.Iio o` below `γ n`, then `sig z n x = mkSig tier`. -/
+private theorem sig_eq_mkSig {n m : ℕ} (z : Self ho) (x : Set.Iio o)
+    (tier : Letters n → Option (Fin m))
+    (val : Fin m → Set.Iio o)
+    (hval_lt : ∀ k, val k < gamma (universeAlgebra ho) z n)
+    (hval_mono : StrictMono val)
+    (hmatch : ∀ a, match tier a with
+      | some k => output z n a x = val k
+      | none => gamma (universeAlgebra ho) z n ≤ output z n a x) :
+    sig z n x = mkSig (fun a => (tier a).map Fin.val) := by
+  apply Prod.ext
+  · funext a
+    have ha := hmatch a
+    cases hta : tier a with
+    | none =>
+      rw [hta] at ha
+      simp [sig, mkSig, hta, ha.not_gt]
+    | some k =>
+      rw [hta] at ha
+      simp [sig, mkSig, hta, ha, hval_lt k]
+  · funext a b
+    have ha := hmatch a
+    have hb := hmatch b
+    cases hta : tier a <;> cases htb : tier b
+    · rw [hta] at ha; simp [sig, mkSig, hta, htb, ha.not_gt]
+    · rw [hta] at ha; simp [sig, mkSig, hta, htb, ha.not_gt]
+    · rw [htb] at hb; simp [sig, mkSig, hta, htb, hb.not_gt]
+    · rename_i ka kb
+      rw [hta] at ha; rw [htb] at hb
+      simp only [sig, mkSig, hta, htb, Option.map_some, ha, hb, hval_lt ka, hval_lt kb,
+        and_true, decide_eq_decide]
+      exact hval_mono.lt_iff_lt
+
+/-! ### Level n = 0 (2 signatures) -/
+
+def tier0 : Fin 2 → Letters 0 → Option ℕ
+  | 0 => ![some 0]
+  | 1 => ![none]
+
+def canonSig0 (i : Fin 2) : Signature 0 := mkSig (tier0 i)
+
+theorem canonSig0_injective : Function.Injective canonSig0 := by
+  decide
+
+theorem atlas_zero_eq (z : Self ho) : Atlas z 0 = Set.range canonSig0 := by
+  ext s; constructor
+  · rintro ⟨x, rfl⟩
+    by_cases h0 : x < k0 z
+    · refine ⟨0, (sig_eq_mkSig z x ![some (0 : Fin 1)] ![x]
+        (fun k => by fin_cases k; exact h0) (fun a b h => by omega) ?_).symm⟩
+      intro a; fin_cases a
+      exact (universeAlgebra ho).crit_fix z x h0
+    · push_neg at h0
+      refine ⟨1, (sig_eq_mkSig z x ![none] (Fin.elim0 (α := Set.Iio o))
+        (fun k => Fin.elim0 k) (fun a => Fin.elim0 a) ?_).symm⟩
+      intro a; fin_cases a
+      exact h0.trans ((universeAlgebra ho).act_strictMono z).le_apply
+  · rintro ⟨i, rfl⟩
+    fin_cases i
+    · have h0lt : (0 : Ordinal.{u}) < (k0 z).val := Strong.positive z.prop
+      let x0 : Set.Iio o := ⟨0, h0lt.trans (k0 z).prop⟩
+      refine ⟨x0, sig_eq_mkSig z x0 ![some (0 : Fin 1)] ![x0]
+        (fun k => by fin_cases k; exact h0lt) (fun a b h => by omega) ?_⟩
+      intro a; fin_cases a
+      exact (universeAlgebra ho).crit_fix z x0 h0lt
+    · refine ⟨k0 z, sig_eq_mkSig z (k0 z) ![none] (Fin.elim0 (α := Set.Iio o))
+        (fun k => Fin.elim0 k) (fun a => Fin.elim0 a) ?_⟩
+      intro a; fin_cases a
+      exact (k0_lt_k1 z).le
+
+theorem atlas_eq_zero (z : Self ho) (z' : Self ho') : Atlas z 0 = Atlas z' 0 := by
+  rw [atlas_zero_eq, atlas_zero_eq]
+
+/-! ### Level n = 1 (3 signatures) -/
+
+def tier1 : Fin 3 → Letters 1 → Option ℕ
+  | 0 => ![some 0, some 0]
+  | 1 => ![none, some 0]
+  | 2 => ![none, none]
+
+def canonSig1 (i : Fin 3) : Signature 1 := mkSig (tier1 i)
+
+theorem canonSig1_injective : Function.Injective canonSig1 := by
+  decide
+
+private theorem sig1_of_lt_k0 (z : Self ho) {x : Set.Iio o} (hx : x < k0 z) :
+    sig z 1 x = canonSig1 0 :=
+  sig_eq_mkSig z x ![some (0 : Fin 1), some 0] ![x]
+    (fun k => by fin_cases k; exact hx.trans (k0_lt_k1 z))
+    (fun a b h => by omega) (fun a => by
+      fin_cases a
+      · exact (universeAlgebra ho).crit_fix z x hx
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 2) x
+          (by rw [crit_num_two]; exact hx.trans (k0_lt_k1 z)))
+
+private theorem sig1_of_k0_lt_k1 (z : Self ho) {x : Set.Iio o} (h0 : k0 z ≤ x) (h1 : x < k1 z) :
+    sig z 1 x = canonSig1 1 :=
+  sig_eq_mkSig z x ![none, some (0 : Fin 1)] ![x]
+    (fun k => by fin_cases k; exact h1)
+    (fun a b h => by omega) (fun a => by
+      fin_cases a
+      · exact ((universeAlgebra ho).act_strictMono z).monotone h0
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 2) x
+          (by rw [crit_num_two]; exact h1))
+
+private theorem sig1_of_ge_k1 (z : Self ho) {x : Set.Iio o} (h1 : k1 z ≤ x) :
+    sig z 1 x = canonSig1 2 :=
+  sig_eq_mkSig z x ![none, none] (Fin.elim0 (α := Set.Iio o))
+    (fun k => Fin.elim0 k) (fun a => Fin.elim0 a) (fun a => by
+      fin_cases a
+      · exact h1.trans ((universeAlgebra ho).act_strictMono z).le_apply
+      · exact h1.trans ((universeAlgebra ho).act_strictMono (num (universeAlgebra ho) z 2)).le_apply)
+
+theorem atlas_one_eq (z : Self ho) : Atlas z 1 = Set.range canonSig1 := by
+  ext s; constructor
+  · rintro ⟨x, rfl⟩
+    by_cases h0 : x < k0 z
+    · exact ⟨0, (sig1_of_lt_k0 z h0).symm⟩
+    · push_neg at h0
+      by_cases h1 : x < k1 z
+      · exact ⟨1, (sig1_of_k0_lt_k1 z h0 h1).symm⟩
+      · push_neg at h1
+        exact ⟨2, (sig1_of_ge_k1 z h1).symm⟩
+  · rintro ⟨i, rfl⟩
+    fin_cases i
+    · have h0lt : (0 : Ordinal.{u}) < (k0 z).val := Strong.positive z.prop
+      exact ⟨⟨0, h0lt.trans (k0 z).prop⟩, sig1_of_lt_k0 z h0lt⟩
+    · exact ⟨k0 z, sig1_of_k0_lt_k1 z le_rfl (k0_lt_k1 z)⟩
+    · exact ⟨k1 z, sig1_of_ge_k1 z le_rfl⟩
+
+theorem atlas_eq_one (z : Self ho) (z' : Self ho') : Atlas z 1 = Atlas z' 1 := by
+  rw [atlas_one_eq, atlas_one_eq]
+
+/-! ### Level n = 2 (4 signatures) -/
+
+def tier2 : Fin 4 → Letters 2 → Option ℕ
+  | 0 => ![some 0, some 0, some 0, some 0]
+  | 1 => ![some 1, some 0, none, some 0]
+  | 2 => ![none, none, none, some 0]
+  | 3 => ![none, none, none, none]
+
+def canonSig2 (i : Fin 4) : Signature 2 := mkSig (tier2 i)
+
+theorem canonSig2_injective : Function.Injective canonSig2 := by
+  decide
+
+private theorem sig2_of_lt_k0 (z : Self ho) {x : Set.Iio o} (hx : x < k0 z) :
+    sig z 2 x = canonSig2 0 :=
+  sig_eq_mkSig z x ![some (0 : Fin 1), some 0, some 0, some 0] ![x]
+    (fun k => by fin_cases k; exact hx.trans ((k0_lt_k1 z).trans (k1_lt_k2 z)))
+    (fun a b h => by omega) (fun a => by
+      fin_cases a
+      · exact (universeAlgebra ho).crit_fix z x hx
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 2) x
+          (by rw [crit_num_two]; exact hx.trans (k0_lt_k1 z))
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 3) x
+          (by rw [crit_num_three]; exact hx)
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 4) x
+          (by rw [crit_num_four]; exact hx.trans ((k0_lt_k1 z).trans (k1_lt_k2 z))))
+
+private theorem sig2_of_k0_lt_k1 (z : Self ho) {x : Set.Iio o} (h0 : k0 z ≤ x) (h1 : x < k1 z) :
+    sig z 2 x = canonSig2 1 :=
+  sig_eq_mkSig z x ![some (1 : Fin 2), some 0, none, some 0]
+    ![x, (universeAlgebra ho).act z x]
+    (fun k => by
+      fin_cases k
+      · exact h1.trans (k1_lt_k2 z)
+      · exact (universeAlgebra ho).act_strictMono z h1)
+    (fun a b hab => by
+      fin_cases a <;> fin_cases b <;> try omega
+      exact h1.trans_le (((universeAlgebra ho).act_strictMono z).monotone h0))
+    (fun a => by
+      fin_cases a
+      · rfl
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 2) x
+          (by rw [crit_num_two]; exact h1)
+      · exact (act_num_three_k0 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h0
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 4) x
+          (by rw [crit_num_four]; exact h1.trans (k1_lt_k2 z)))
+
+private theorem sig2_of_k1_lt_k2 (z : Self ho) {x : Set.Iio o} (h1 : k1 z ≤ x) (h2 : x < k2 z) :
+    sig z 2 x = canonSig2 2 :=
+  sig_eq_mkSig z x ![none, none, none, some (0 : Fin 1)] ![x]
+    (fun k => by fin_cases k; exact h2)
+    (fun a b h => by omega) (fun a => by
+      fin_cases a
+      · exact ((universeAlgebra ho).act_strictMono z).monotone h1
+      · exact (act_num_two_k1 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (act_num_three_k0 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone
+          ((k0_lt_k1 z).le.trans h1)
+      · exact (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 4) x
+          (by rw [crit_num_four]; exact h2))
+
+private theorem sig2_of_ge_k2 (z : Self ho) {x : Set.Iio o} (h2 : k2 z ≤ x) :
+    sig z 2 x = canonSig2 3 :=
+  sig_eq_mkSig z x ![none, none, none, none] (Fin.elim0 (α := Set.Iio o))
+    (fun k => Fin.elim0 k) (fun a => Fin.elim0 a) (fun a => by
+      fin_cases a
+      · exact h2.trans ((universeAlgebra ho).act_strictMono _).le_apply
+      · exact h2.trans ((universeAlgebra ho).act_strictMono _).le_apply
+      · exact h2.trans ((universeAlgebra ho).act_strictMono _).le_apply
+      · exact h2.trans ((universeAlgebra ho).act_strictMono _).le_apply)
+
+theorem atlas_two_eq (z : Self ho) : Atlas z 2 = Set.range canonSig2 := by
+  ext s; constructor
+  · rintro ⟨x, rfl⟩
+    by_cases h0 : x < k0 z
+    · exact ⟨0, (sig2_of_lt_k0 z h0).symm⟩
+    · push_neg at h0
+      by_cases h1 : x < k1 z
+      · exact ⟨1, (sig2_of_k0_lt_k1 z h0 h1).symm⟩
+      · push_neg at h1
+        by_cases h2 : x < k2 z
+        · exact ⟨2, (sig2_of_k1_lt_k2 z h1 h2).symm⟩
+        · push_neg at h2
+          exact ⟨3, (sig2_of_ge_k2 z h2).symm⟩
+  · rintro ⟨i, rfl⟩
+    fin_cases i
+    · have h0lt : (0 : Ordinal.{u}) < (k0 z).val := Strong.positive z.prop
+      exact ⟨⟨0, h0lt.trans (k0 z).prop⟩, sig2_of_lt_k0 z h0lt⟩
+    · exact ⟨k0 z, sig2_of_k0_lt_k1 z le_rfl (k0_lt_k1 z)⟩
+    · exact ⟨k1 z, sig2_of_k1_lt_k2 z le_rfl (k1_lt_k2 z)⟩
+    · exact ⟨k2 z, sig2_of_ge_k2 z le_rfl⟩
+
+theorem atlas_eq_two (z : Self ho) (z' : Self ho') : Atlas z 2 = Atlas z' 2 := by
+  rw [atlas_two_eq, atlas_two_eq]
+
+/-! ### Level n = 3 (7 signatures) -/
+
+def tier3 : Fin 7 → Letters 3 → Option ℕ
+  | 0 => ![some 0, some 0, some 0, some 0, some 0, some 0, some 0, some 0]
+  | 1 => ![some 1, some 0, some 2, some 0, some 1, some 0, none, some 0]
+  | 2 => ![some 1, some 1, none, some 0, none, none, none, some 0]
+  | 3 => ![some 2, some 1, none, some 0, none, none, none, some 0]
+  | 4 => ![none, none, none, some 0, none, none, none, some 0]
+  | 5 => ![none, none, none, none, none, none, none, some 0]
+  | 6 => ![none, none, none, none, none, none, none, none]
+
+def canonSig3 (i : Fin 7) : Signature 3 := mkSig (tier3 i)
+
+theorem canonSig3_injective : Function.Injective canonSig3 := by
+  decide
+
+private theorem act_num_five_of_lt_k1 (z : Self ho) {x : Set.Iio o} (hx : x < k1 z) :
+    (universeAlgebra ho).act (num (universeAlgebra ho) z 5) x = (universeAlgebra ho).act z x := by
+  have hfix : (universeAlgebra ho).act (num (universeAlgebra ho) z 4) x = x :=
+    (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 4) x
+      (by rw [crit_num_four]; exact hx.trans (k1_lt_k2 z))
+  have hfixz : (universeAlgebra ho).act (num (universeAlgebra ho) z 4)
+      ((universeAlgebra ho).act z x) = (universeAlgebra ho).act z x :=
+    (universeAlgebra ho).crit_fix (num (universeAlgebra ho) z 4) _
+      (by rw [crit_num_four]; exact (universeAlgebra ho).act_strictMono z hx)
+  rw [num_five, ← hfix, (universeAlgebra ho).act_app, hfixz]
+
+private theorem act_num_seven_k0 (z : Self ho) :
+    (universeAlgebra ho).act (num (universeAlgebra ho) z 7) (k0 z) =
+      gamma (universeAlgebra ho) z 3 := by
+  change _ = (universeAlgebra ho).crit (num (universeAlgebra ho) z 8)
+  rw [num_eight, (universeAlgebra ho).crit_app]
+
+private theorem sig3_of_lt_k0 (z : Self ho) {x : Set.Iio o} (hx : x < k0 z) :
+    sig z 3 x = canonSig3 0 :=
+  sig_eq_mkSig z x ![some (0 : Fin 1), some 0, some 0, some 0, some 0, some 0, some 0, some 0] ![x]
+    (fun k => by fin_cases k; exact hx.trans ((k0_lt_k1 z).trans ((k1_lt_k2 z).trans (k2_lt_gamma_three z))))
+    (fun a b h => by omega) (fun a => by
+      fin_cases a
+      · exact (universeAlgebra ho).crit_fix z x hx
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_two]; exact hx.trans (k0_lt_k1 z))
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_three]; exact hx)
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_four]; exact hx.trans ((k0_lt_k1 z).trans (k1_lt_k2 z)))
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_five]; exact hx)
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_six]; exact hx.trans (k0_lt_k1 z))
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_seven]; exact hx)
+      · exact (universeAlgebra ho).crit_fix _ x
+          (hx.trans ((k0_lt_k1 z).trans ((k1_lt_k2 z).trans (k2_lt_gamma_three z)))))
+
+private theorem sig3_of_k0_lt_k1 (z : Self ho) {x : Set.Iio o} (h0 : k0 z ≤ x) (h1 : x < k1 z) :
+    sig z 3 x = canonSig3 1 :=
+  sig_eq_mkSig z x ![some (1 : Fin 3), some 0, some 2, some 0, some 1, some 0, none, some 0]
+    ![x, (universeAlgebra ho).act z x, (universeAlgebra ho).act z ((universeAlgebra ho).act z x)]
+    (fun k => by
+      fin_cases k
+      · exact h1.trans ((k1_lt_k2 z).trans (k2_lt_gamma_three z))
+      · exact ((universeAlgebra ho).act_strictMono z h1).trans (k2_lt_gamma_three z)
+      · exact act_z_z_lt_gamma_three z h1)
+    (fun a b hab => by
+      have hxz : x < (universeAlgebra ho).act z x :=
+        h1.trans_le (((universeAlgebra ho).act_strictMono z).monotone h0)
+      have hzz : (universeAlgebra ho).act z x <
+          (universeAlgebra ho).act z ((universeAlgebra ho).act z x) :=
+        (universeAlgebra ho).act_strictMono z hxz
+      fin_cases a <;> fin_cases b <;> try omega
+      · exact hxz
+      · exact hxz.trans hzz
+      · exact hzz)
+    (fun a => by
+      fin_cases a
+      · rfl
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_two]; exact h1)
+      · exact act_num_three_of_lt_k1 z h1
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_four]; exact h1.trans (k1_lt_k2 z))
+      · exact act_num_five_of_lt_k1 z h1
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_six]; exact h1)
+      · exact (act_num_seven_k0 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h0
+      · exact (universeAlgebra ho).crit_fix _ x
+          (h1.trans ((k1_lt_k2 z).trans (k2_lt_gamma_three z))))
+
+private theorem sig3_of_k1_lt_mu_mem (z : Self ho) {x : Set.Iio o}
+    (h1 : k1 z ≤ x) (hmu : x < mu z) (hmem : ∃ y : Set.Iio o, (universeAlgebra ho).act z y = x) :
+    sig z 3 x = canonSig3 2 :=
+  sig_eq_mkSig z x ![some (1 : Fin 2), some 1, none, some 0, none, none, none, some 0]
+    ![x, (universeAlgebra ho).act z x]
+    (fun k => by
+      fin_cases k
+      · exact hmu.trans ((mu_lt_k2 z).trans (k2_lt_gamma_three z))
+      · exact (act_z_lt_gamma_three_iff z x).mpr hmu)
+    (fun a b hab => by
+      fin_cases a <;> fin_cases b <;> try omega
+      exact (hmu.trans (mu_lt_k2 z)).trans_le (((universeAlgebra ho).act_strictMono z).monotone h1))
+    (fun a => by
+      fin_cases a
+      · rfl
+      · exact (self_app_eq_iff_mem_range z x).mpr hmem
+      · exact (gamma_three_eq_num_three_k1 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_four]; exact hmu.trans (mu_lt_k2 z))
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_five_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_six_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (act_num_seven_k0 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone
+          ((k0_lt_k1 z).le.trans h1)
+      · exact (universeAlgebra ho).crit_fix _ x
+          (hmu.trans ((mu_lt_k2 z).trans (k2_lt_gamma_three z))))
+
+private theorem sig3_of_k1_lt_mu_not_mem (z : Self ho) {x : Set.Iio o}
+    (h1 : k1 z ≤ x) (hmu : x < mu z) (hnot : ∀ y : Set.Iio o, (universeAlgebra ho).act z y ≠ x) :
+    sig z 3 x = canonSig3 3 :=
+  sig_eq_mkSig z x ![some (2 : Fin 3), some 1, none, some 0, none, none, none, some 0]
+    ![x, (universeAlgebra ho).act (num (universeAlgebra ho) z 2) x, (universeAlgebra ho).act z x]
+    (fun k => by
+      fin_cases k
+      · exact hmu.trans ((mu_lt_k2 z).trans (k2_lt_gamma_three z))
+      · exact (act_num_two_lt_gamma_three_iff z x).mpr hmu
+      · exact (act_z_lt_gamma_three_iff z x).mpr hmu)
+    (fun a b hab => by
+      have hx2 : x < (universeAlgebra ho).act (num (universeAlgebra ho) z 2) x :=
+        (hmu.trans (mu_lt_k2 z)).trans_le
+          ((act_num_two_k1 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h1)
+      have h2z : (universeAlgebra ho).act (num (universeAlgebra ho) z 2) x <
+          (universeAlgebra ho).act z x :=
+        self_app_lt_of_not_mem_range z x hnot
+      fin_cases a <;> fin_cases b <;> try omega
+      · exact hx2
+      · exact hx2.trans h2z
+      · exact h2z)
+    (fun a => by
+      fin_cases a
+      · rfl
+      · rfl
+      · exact (gamma_three_eq_num_three_k1 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_four]; exact hmu.trans (mu_lt_k2 z))
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_five_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_six_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (act_num_seven_k0 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone
+          ((k0_lt_k1 z).le.trans h1)
+      · exact (universeAlgebra ho).crit_fix _ x
+          (hmu.trans ((mu_lt_k2 z).trans (k2_lt_gamma_three z))))
+
+private theorem sig3_of_mu_lt_k2 (z : Self ho) {x : Set.Iio o} (hmu : mu z ≤ x) (h2 : x < k2 z) :
+    sig z 3 x = canonSig3 4 :=
+  sig_eq_mkSig z x ![none, none, none, some (0 : Fin 1), none, none, none, some 0] ![x]
+    (fun k => by fin_cases k; exact h2.trans (k2_lt_gamma_three z))
+    (fun a b h => by omega) (fun a => by
+      have h1 : k1 z ≤ x := (k1_lt_mu z).le.trans hmu
+      fin_cases a
+      · exact not_lt.mp fun h => hmu.not_gt ((act_z_lt_gamma_three_iff z x).mp h)
+      · exact not_lt.mp fun h => hmu.not_gt ((act_num_two_lt_gamma_three_iff z x).mp h)
+      · exact (gamma_three_eq_num_three_k1 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (universeAlgebra ho).crit_fix _ x (by rw [crit_num_four]; exact h2)
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_five_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_six_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (act_num_seven_k0 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone
+          ((k0_lt_k1 z).le.trans h1)
+      · exact (universeAlgebra ho).crit_fix _ x (h2.trans (k2_lt_gamma_three z)))
+
+private theorem sig3_of_k2_lt_g3 (z : Self ho) {x : Set.Iio o}
+    (h2 : k2 z ≤ x) (hg3 : x < gamma (universeAlgebra ho) z 3) :
+    sig z 3 x = canonSig3 5 :=
+  sig_eq_mkSig z x ![none, none, none, none, none, none, none, some (0 : Fin 1)] ![x]
+    (fun k => by fin_cases k; exact hg3)
+    (fun a b h => by omega) (fun a => by
+      have hmu : mu z ≤ x := (mu_lt_k2 z).le.trans h2
+      have h1 : k1 z ≤ x := (k1_lt_k2 z).le.trans h2
+      fin_cases a
+      · exact not_lt.mp fun h => hmu.not_gt ((act_z_lt_gamma_three_iff z x).mp h)
+      · exact not_lt.mp fun h => hmu.not_gt ((act_num_two_lt_gamma_three_iff z x).mp h)
+      · exact (gamma_three_eq_num_three_k1 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (gamma_three_eq_num_four_k2 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone h2
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_five_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (gamma_three_eq_num_four_k2 z) ▸ (act_num_six_k1 z) ▸
+          ((universeAlgebra ho).act_strictMono _).monotone h1
+      · exact (act_num_seven_k0 z) ▸ ((universeAlgebra ho).act_strictMono _).monotone
+          ((k0_lt_k1 z).le.trans h1)
+      · exact (universeAlgebra ho).crit_fix _ x hg3)
+
+private theorem sig3_of_ge_g3 (z : Self ho) {x : Set.Iio o}
+    (hg3 : gamma (universeAlgebra ho) z 3 ≤ x) :
+    sig z 3 x = canonSig3 6 :=
+  sig_eq_mkSig z x ![none, none, none, none, none, none, none, none]
+    (Fin.elim0 (α := Set.Iio o)) (fun k => Fin.elim0 k) (fun a => Fin.elim0 a) (fun a => by
+      fin_cases a <;> exact hg3.trans ((universeAlgebra ho).act_strictMono _).le_apply)
+
+/-- **Exact classification of `Atlas z 3`**: for every strong mover `z` at every limit rank `o`,
+`Atlas z 3` is the exact 7-element set `Set.range canonSig3`. -/
+theorem atlas_three_eq (z : Self ho) : Atlas z 3 = Set.range canonSig3 := by
+  ext s; constructor
+  · rintro ⟨x, rfl⟩
+    by_cases h0 : x < k0 z
+    · exact ⟨0, (sig3_of_lt_k0 z h0).symm⟩
+    · push_neg at h0
+      by_cases h1 : x < k1 z
+      · exact ⟨1, (sig3_of_k0_lt_k1 z h0 h1).symm⟩
+      · push_neg at h1
+        by_cases hmu : x < mu z
+        · by_cases hmem : ∃ y : Set.Iio o, (universeAlgebra ho).act z y = x
+          · exact ⟨2, (sig3_of_k1_lt_mu_mem z h1 hmu hmem).symm⟩
+          · push_neg at hmem
+            exact ⟨3, (sig3_of_k1_lt_mu_not_mem z h1 hmu hmem).symm⟩
+        · push_neg at hmu
+          by_cases h2 : x < k2 z
+          · exact ⟨4, (sig3_of_mu_lt_k2 z hmu h2).symm⟩
+          · push_neg at h2
+            by_cases hg3 : x < gamma (universeAlgebra ho) z 3
+            · exact ⟨5, (sig3_of_k2_lt_g3 z h2 hg3).symm⟩
+            · push_neg at hg3
+              exact ⟨6, (sig3_of_ge_g3 z hg3).symm⟩
+  · rintro ⟨i, rfl⟩
+    fin_cases i
+    · have h0lt : (0 : Ordinal.{u}) < (k0 z).val := Strong.positive z.prop
+      exact ⟨⟨0, h0lt.trans (k0 z).prop⟩, sig3_of_lt_k0 z h0lt⟩
+    · exact ⟨k0 z, sig3_of_k0_lt_k1 z le_rfl (k0_lt_k1 z)⟩
+    · exact ⟨k1 z, sig3_of_k1_lt_mu_mem z le_rfl (k1_lt_mu z) ⟨k0 z, rfl⟩⟩
+    · obtain ⟨x, hx1, hxmu, hxnot⟩ := exists_gap_below_mu z
+      exact ⟨x, sig3_of_k1_lt_mu_not_mem z hx1.le hxmu hxnot⟩
+    · exact ⟨mu z, sig3_of_mu_lt_k2 z le_rfl (mu_lt_k2 z)⟩
+    · exact ⟨k2 z, sig3_of_k2_lt_g3 z le_rfl (k2_lt_gamma_three z)⟩
+    · exact ⟨gamma (universeAlgebra ho) z 3, sig3_of_ge_g3 z le_rfl⟩
+
+/-- **Cross-rank, unrelated-mover invariance of `Atlas z 3`**. -/
+theorem atlas_eq_three (z : Self ho) (z' : Self ho') : Atlas z 3 = Atlas z' 3 := by
+  rw [atlas_three_eq, atlas_three_eq]
+
+/-- **Unified cross-rank invariance for all `n ≤ 3`**. -/
+theorem atlas_eq_of_le_three (z : Self ho) (z' : Self ho') {n : ℕ} (hn : n ≤ 3) :
+    Atlas z n = Atlas z' n := by
+  match n with
+  | 0 => exact atlas_eq_zero z z'
+  | 1 => exact atlas_eq_one z z'
+  | 2 => exact atlas_eq_two z z'
+  | 3 => exact atlas_eq_three z z'
+
+end FiniteAtlas
+
+end LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas
+
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.app_le_of_le
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.self_app_le
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.self_app_eq_iff_mem_range
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.selfIter_antitone
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.discontinuous_at_kappa_one
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.act_z_lt_gamma_three_iff
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.act_num_two_lt_gamma_three_iff
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.exists_gap_below_mu
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.atlas_zero_eq
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.atlas_one_eq
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.atlas_two_eq
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.atlas_three_eq
+#print axioms LogicUnity.CrossRepo.GeminiRecoverSelfAppAtlas.atlas_eq_of_le_three
