@@ -8,11 +8,11 @@ import LogicUnity.CrossRepo.RoadCrossRootMainTrackChainValue
 * `value_map`: the rule moves the value by `Val.map`; `value_supp`: two maps give the same value iff they agree on the
   support, which is the set of the (at most one) parameter in the value. So these names, unlike the names in
   `patOrd`, are not fixed by all maps.
-* `Val.one`: the relation R₁ between values. `one_value`: within a diagram it is the relation of the rule; `one_map`: all
+* `Val.one`: the relation R₁ between values, defined by cases (for infinite X the values are no ordinals). `one_value`: within a diagram it is the relation of the rule; `one_map`: all
   maps preserve and reflect it. `value_ord`: over ℕ the values are the ordinals of `lab`.
 * `chainOrd H`: the parameters are the critical names over X. **All laws of `OrdLaws` except `reached` hold**
   (`chainOrd_frame`), also the support condition (`chainOrd_whole`). The critical names are the marks (`chainOrd_critical`),
-  any two marks are related by R₁ (`chainOrd_related`), and a name in a block never becomes a mark (`chainOrd_unreached`).
+  any two marks are related by `Val.one` (`chainOrd_related`), and a name in a block never becomes a mark (`chainOrd_unreached`).
 -/
 
 namespace LogicUnity.CrossRepo.MainTrack
@@ -327,7 +327,8 @@ theorem chainOrd_critical : OrdMap (ordCritical H) (chainOrd H) (fun _ _ x => at
   mark _ := rfl
   act _ _ := rfl
 
-/-- **Any two marks are related by R₁**, over each linear order, and all arrows keep the relation. -/
+/-- **Any two marks are related by `Val.one`**, over each linear order. Over ℕ this is the relation R₁ between the ordinals below
+C that the marks denote; over other orders it is a definition by cases. That all maps keep it is `one_map`. -/
 theorem chainOrd_related {X : Type} [LinearOrder X] (x y : Crit H X) :
     (atMark x).value.one (atMark y).value ↔ x ≤ y := by
   change (0 = 0 ∧ x ≤ y) ∨ (x = y ∧ (0 : Ordinal.{0}) < 0 ∧ R1 0 0) ↔ x ≤ y

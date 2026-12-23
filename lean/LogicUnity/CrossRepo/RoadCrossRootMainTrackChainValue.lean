@@ -168,8 +168,9 @@ theorem lab_move (h : ℕ ↪o ℕ) {D : Diag ℕ} {S : Finset ℕ} {a : Pt ℕ}
   | top => exact (slide_high fun n => (mark_top_lt n).le).symm
 
 /-- **The rule acts on finite patterns and on their least copies.** Let h send the numbers below k below l. The rule
-turns the pattern of D on the marks 0, …, k−1 into a pattern on the marks 0, …, l−1; both have `lab` as least copy; the old
-points keep their relations; and their values move by `slide h`. -/
+turns the pattern of D on the marks 0, …, k−1 into a pattern on the marks 0, …, l−1; the new pattern has `lab` as least copy;
+and the values of the old points move by `slide h`. That the old pattern has `lab` as least copy is `full_least`; that the
+old points keep their relations is `rule_map`. -/
 theorem rule_action (h : ℕ ↪o ℕ) (D : Diag ℕ) {k l : ℕ} (hk : ∀ n < k, h n < l) :
     (full (D.map h) (Finset.range l)).IsPattern ∧
     Str.IsIso (full (D.map h) (Finset.range l))

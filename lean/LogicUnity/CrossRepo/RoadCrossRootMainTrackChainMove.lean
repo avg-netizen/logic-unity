@@ -302,7 +302,8 @@ theorem chained_not_split : ¬ (chained H).Split := by
   · exact (slot_zero (H := H) 0).ne' ((inner_moves 0 one_first e).mp (r.2 0))
 
 /-- **The words act on names of patterns so that related names move**: all laws except "every name becomes a mark"
-hold, the arrows preserve and reflect R₁ and R₂, all marks are related by R₁, and some name between the marks moves. -/
+hold, the arrows preserve R₁, all marks are related by R₁, and some name neither becomes a mark nor is fixed by all arrows.
+That the arrows preserve and reflect both relations is `chained_keeps`; that the names between the marks move is `inner_moves`. -/
 theorem chained_action (H : Leveled) : Frame H (chained H) ∧ Keeps (chained H) PointedPattern.iota ∧
     (∀ m n, m ≤ n → R1 ((chained H).mark m).iota ((chained H).mark n).iota) ∧ ¬ (chained H).Split :=
   ⟨chained_frame H,⟨fun c x y => ((chained_keeps H).1 c x y).1.mpr,fun i x y => ((chained_keeps H).2 i x y).1.mpr⟩,

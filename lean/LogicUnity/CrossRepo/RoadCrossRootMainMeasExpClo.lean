@@ -7,9 +7,10 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasExpProg
 `tyD N x`: all facts about the points x, with the maps j < N, as a pattern.
 
 * `ty_full`: the pattern of a closure is closed. `in_closed`: every copy of a pattern, along every order, is part of a copy of a closed pattern that
-  contains the pattern; so nothing is lost by looking at closed patterns only.
-* `rigid`: the copies of the pattern of a closure along J are exactly the ones that come from an increasing choice of seeds in J. This is `recover_plus`
-  for one finite pattern: all j that occur in the exponents must be allowed, and they are finitely many.
+  contains the pattern. So no copy is lost by looking at closed patterns only; but the closed pattern depends on the copy, and the pattern itself need
+  not have a least copy.
+* `rigid`: every copy of the pattern of a closure along a nonempty J comes from an increasing choice of seeds in J. (That such choices give copies is
+  `alk_ren`.) This is `recover_plus` for one finite pattern: all j that occur in the exponents must be allowed, and they are finitely many.
 * `closure_least`, `reach`: if the seeds are the first ones, the closure is the least copy of its pattern. So every point with first seeds lies in the least
   copy of a closed pattern.
 -/

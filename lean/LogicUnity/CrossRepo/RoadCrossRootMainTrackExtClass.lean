@@ -8,7 +8,8 @@ Let the names of F be the ordinals below L (`Reads`), with marks m₀ < m₁ < �
 
 * `go m h`: mₙ + ρ goes to m_h(n) + ρ, all other ordinals stay.
 * `Clean F`: a name that an arrow sends to a mark is a mark. This is an extra law; whether it follows from the others is not
-  examined.
+  examined. Without it the arrows are still given by `go` (`go_room` in `RoadCrossRootMainTrackPair`); it is used only for
+  the condition on the gaps.
 * `classify`: **F has the weaker laws, `Least` and `Clean` iff all arrows are given by `go` and no arrow sends a mark to
   a mark with a smaller gap behind it** (and supports and fresh products are the ones that the laws prescribe).
 * `rail_laws`: each such sequence of marks gives a family; `Rail.of_mono`: so does every sequence with gaps that do not
