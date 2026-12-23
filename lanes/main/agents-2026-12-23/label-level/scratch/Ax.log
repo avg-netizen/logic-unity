@@ -1,0 +1,19 @@
+291 declarations, axioms [propext, Classical.choice, Quot.sound], others []
+lab_all : lab.Types ∧
+  lab.Few ∧
+    (∀ (w : Iterate), lab.Front w ∧ lab.Occ w) ∧
+      (∀ (w w' : Iterate), Infinite w.I → Infinite w'.I → lab.AgreeMin w w') ∧
+        (∀ (w w' : Iterate), lab.Recover w w') ∧ lab.Common ∧ ∀ (w : Iterate), ¬lab.Least w
+names_forgotten : ∀ (D : MainMeasPat.Dat),
+  (∀ E ∈ rfn D, MainMeasFin.Good E ∧ D.1 + 1 ≤ E.1) ∧
+    ∀ (w : Iterate),
+      (∀ E ∈ rfn D,
+          ∀ (l : D.1 + 1 ≤ E.1) (X : Fin E.1 → (MainMeasSum.plus ⋯ ⋯).Iter w.I),
+            lab.Copy E w X → lab.Copy D w (X ∘ pl l)) ∧
+        ∀ (y : Fin D.1 → (MainMeasSum.plus ⋯ ⋯).Iter w.I),
+          Minimal (lab.Copy D w) y ↔ ∃ E ∈ rfn D, ∃ (l : D.1 + 1 ≤ E.1), ∃ X, lab.LeastCopy E w X ∧ y = X ∘ pl l
+lab_agree_iso : ∀ (w w' : Iterate) (e : w.I ≃o w'.I), lab.AgreeMin w w'
+@Level.AgreeMin.agree : ∀ {L : Level} {w w' : L.World}, L.AgreeMin w w' → L.Least w → L.Least w' → L.Agree w w'
+MainMeasLab.minY_primrec : Primrec MainMeasLab.minY
+rfn_primrec : Primrec rfn
+EXIT 0 in 114 s
