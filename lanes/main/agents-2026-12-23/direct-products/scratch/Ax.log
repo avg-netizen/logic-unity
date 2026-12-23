@@ -1,0 +1,91 @@
+'LogicUnity.CrossRepo.MainCoitPart.dm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.sfun_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.los' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.los' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.wf_of_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.sm_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.exists_src' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.image_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.image_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.iterate_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.dm_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.theta_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.theta_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.iter_isIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.iter_iterOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.ultrapower_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.ultrapower_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.compare_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.wf_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Dir.exists_not_ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ultrapower_level : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}},
+  LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    NormalAt V (place c) (Ordinal.type fun x1 x2 => x1 < x2) →
+      ∀ (W : Type u_1) [inst_2 : LinearOrder W] [WellFoundedLT W] {N : Str},
+        IterOf (kp V c) W N →
+          WellFounded N.E →
+            ∃ δ' κ' V',
+              LimC δ' ∧
+                (Ordinal.type fun x1 x2 => x1 < x2) ≤ δ' ∧ κ' < δ' ∧ NormalAt V' κ' δ' ∧ Nonempty (N.Iso (levZ V' δ'))
+@ultrapower_theta : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}},
+  LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    NormalAt V (place c) (Ordinal.type fun x1 x2 => x1 < x2) →
+      ∀ {θ : Cardinal.{u_1}},
+        θ.IsRegular →
+          Cardinal.aleph0 < θ →
+            Cardinal.mk A < θ →
+              ∀ {N : Str},
+                IterOf (kp V c) (LogicUnity.CrossRepo.MainCoit.Stage θ) N →
+                  WellFounded N.E →
+                    ∃ δ',
+                      LimC δ' ∧
+                        (Ordinal.type fun x1 x2 => x1 < x2) ≤ δ' ∧
+                          θ.ord < δ' ∧ NormalAt (clubZ θ) θ.ord δ' ∧ Nonempty (N.Iso (levZ (clubZ θ) δ'))
+@compare_theta : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}},
+  LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    NormalAt V (place c) (Ordinal.type fun x1 x2 => x1 < x2) →
+      ∀ {θ : Cardinal.{u_1}},
+        θ.IsRegular →
+          Cardinal.aleph0 < θ →
+            ∀ {B : Type u_1} [inst_2 : LinearOrder B] [inst_3 : WellFoundedLT B] {d : B} {V' : Set ZFSet.{u_1}},
+              LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+                NormalAt V' (place d) (Ordinal.type fun x1 x2 => x1 < x2) →
+                  Cardinal.mk A < θ →
+                    Cardinal.mk B < θ →
+                      ∀ {N N' : Str},
+                        IterOf (kp V c) (LogicUnity.CrossRepo.MainCoit.Stage θ) N →
+                          IterOf (kp V' d) (LogicUnity.CrossRepo.MainCoit.Stage θ) N' →
+                            WellFounded N.E → WellFounded N'.E → (∃ j, Str.Init j) ∨ ∃ j, Str.Init j
+@exists_not_ample : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω) (a : Ordinal.{u_1}),
+  ∃ A x,
+    ∃ (x_1 : WellFoundedLT A),
+      ∃ c V,
+        (a < Ordinal.type fun x1 x2 => x1 < x2) ∧
+          LimC (Ordinal.type fun x1 x2 => x1 < x2) ∧
+            ¬Ample (Ordinal.type fun x1 x2 => x1 < x2) ∧
+              (place c = Ordinal.type fun x1 x2 => x1 < x2) ∧
+                NormalAt V (place c) (Ordinal.type fun x1 x2 => x1 < x2) ∧
+                  ∀ (W : Type u_1) [inst : LinearOrder W] [WellFoundedLT W], ∃ N, IterOf (kp V c) W N ∧ WellFounded N.E
+structure LogicUnity.CrossRepo.MainCoitPart.NormalAt.{u} (V : Set ZFSet.{u}) (κ δ : Ordinal.{u}) : Prop
+number of parameters: 3
+fields:
+  LogicUnity.CrossRepo.MainCoitPart.NormalAt.sub : ∀ x ∈ V, x ⊆ κ.toZFSet
+  LogicUnity.CrossRepo.MainCoitPart.NormalAt.empty : ∅ ∉ V
+  LogicUnity.CrossRepo.MainCoitPart.NormalAt.inter : ∀ x ∈ Rel.Lev V δ, ∀ y ∈ Rel.Lev V δ, x ∈ V → y ∈ V → x ∩ y ∈ V
+  LogicUnity.CrossRepo.MainCoitPart.NormalAt.ultra : ∀ x ∈ Rel.Lev V δ, x ⊆ κ.toZFSet → x ∈ V ∨ κ.toZFSet \ x ∈ V
+  LogicUnity.CrossRepo.MainCoitPart.NormalAt.tail : ∀ a < κ, ZFSet.sep (fun x => a.toZFSet ∈ x) κ.toZFSet ∈ V
+  LogicUnity.CrossRepo.MainCoitPart.NormalAt.normal : ∀ f ∈ Rel.Lev V δ,
+      κ.toZFSet.IsFunc κ.toZFSet f → regr κ f ∈ V → ∃ a < κ, fiber κ f a ∈ V
+constructor:
+  LogicUnity.CrossRepo.MainCoitPart.NormalAt.mk.{u} {V : Set ZFSet.{u}} {κ δ : Ordinal.{u}}
+    (sub : ∀ x ∈ V, x ⊆ κ.toZFSet) (empty : ∅ ∉ V)
+    (inter : ∀ x ∈ Rel.Lev V δ, ∀ y ∈ Rel.Lev V δ, x ∈ V → y ∈ V → x ∩ y ∈ V)
+    (ultra : ∀ x ∈ Rel.Lev V δ, x ⊆ κ.toZFSet → x ∈ V ∨ κ.toZFSet \ x ∈ V)
+    (tail : ∀ a < κ, ZFSet.sep (fun x => a.toZFSet ∈ x) κ.toZFSet ∈ V)
+    (normal : ∀ f ∈ Rel.Lev V δ, κ.toZFSet.IsFunc κ.toZFSet f → regr κ f ∈ V → ∃ a < κ, fiber κ f a ∈ V) :
+    NormalAt V κ δ
+def LogicUnity.CrossRepo.MainCoitPart.LimC.{u} : Ordinal.{u} → Prop :=
+fun d => Closed d ∧ ∀ x < d, ∃ c, x < c ∧ c < d ∧ Closed c
+def LogicUnity.CrossRepo.MainCoitPart.Closed.{u} : Ordinal.{u} → Prop :=
+fun d => Lim d ∧ ∀ a < d, ∀ b < d, ∃ p < d, Lim p ∧ g p = (a, b)
