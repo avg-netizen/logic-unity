@@ -1,0 +1,76 @@
+# CROSS-ROOT: the full row of ROADMAP.md, as of commit ac11f72
+
+Draft for `lanes/main/cross-root/STATE.md`. The text is that of the row, unchanged, cut at its full stops and semicolons (`scratch/split.py` puts it together again and compares). Corrections are in `NOTE.md`, not here.
+Bold marks that opened in one item may close in another.
+
+## Target and state
+
+- A partial computable map taking a tape P alone, halting whenever P is valid of rank α < H, and returning an accepted name for α.
+- **Open.
+- Exact statement: `MainQuestion` (one `Partrec` function in mathlib's sense, for all valid tapes with a rank below H; it and the main results also stand in `RoadCrossRootPlainMain` with mathlib and plain definitions only, `mainQuestion_iff`, `mainResults`; further results in `RoadCrossRootPlainMore`, `moreResults`; computing with names in `RoadCrossRootPlainArith`, `arithResults`; two addresses of one root, when their comparison is right and where it is wrong, in `RoadCrossRootPlainRoot`, `rootResults`; runs and fast-growing functions, numbers of names, the joint class, names at other bases: `runResults`, `countResults`, `jointResults`, `baseResults`; without a plain statement on purpose, among others: `covP`, `fit_iff`, `sound_compare` and the three programs of section 6 of the exposition; first reading: `lanes/main/cross-root/START-HERE.md`);
+- the case of the class `NamedC tabS`, which contains `OrdK`, is a theorem (`names_named`, `names_ordK`), and membership in `OrdK`, `OrdC`, `OrdW` and `OrdA` has a partial recursive test that halts on every valid tape with a rank (`ordK_test`, `ordC_test`, `ordW_test`, `ordA_test`);
+- one partial recursive comparison of ranks is never wrong and halts exactly on the pairs `Comparable` (`compare_ranks`), among them all pairs of `OrdW` and of `OrdK`;
+- that it halts on all pairs of `OrdC` or `OrdA` is open;
+- there are valid tapes with a known rank outside `OrdA`, one with 7 rows and the rank ω^(ω³) (`sevenT_spec`), and calls lead out of `OrdA` (`call_out`, `farQ_spec`) [Lean].
+- Paragraph by paragraph, with limits: `lanes/main/cross-root/LOG.md`.
+- State 23 December 01:40 CST, all [Lean], modules `RoadCrossRoot…`;
+- hypotheses and limits in the notes `lanes/main/agents-2026-12-2{2,3}/…/NOTE.md` and in the two audits `claims-audit/`, `claims-audit-2/REPORT.md`.**
+- **(1) Names that run, by class.** Mixed tapes (Codex, A-R2404–A-R2422): least-root names (`transMixed`).
+- `CompositeInput` (sums, ω-pointers, unary calls, blocks below ε_(ω^ω)): `nameC` halts and is sound (`Compose*`);
+- the same at every supported base (`BasesName`), with block steps for x < F 0 (from a name of F 0) and in bands from C on (`BasesExt`), and ω^x, products and powers exactly on the closure of a table of epsilon numbers (`BasesPower`, `BasesTimes`).
+- Limit tapes: closing rows over a one-function word over a Mixed-recognized base (`Inc*`, `Walk*`);
+- `transFirst` misses a valid limit tape (`LimitMissed`).
+- Every limit law extends to sums, ω-pointers and unary calls, so a clause on *prime* limit tapes would suffice (`Joint*`).
+- Described tapes: rows over words of inscribed steps whose parts and letters have expression values fine at the stage (`Gen*`, `Mix*`, `Tree*`);
+- tapes that reach no transient call (`DotCrossRootJunk*`, `DotCrossRootGapAll`).
+- These programs return a name for large budgets;
+- the budgets are not computed.
+- **(2) The recursive class** (trees, steps, words; `Tree*`): every closing or smallest interior row over any word of described steps.
+- Membership is decidable, the leaf budget is a function of the number of rows, and two tapes are compared without a budget (`LeafTree`, `LeafRun`);
+- the bound is of no practical use.
+- Exactly known: the descriptions and ranks of the class (`UniqImage`: `attained_iff`, `class_ranks`);
+- a canonical tape inside the class, equal iff the ranks are (`UniqTotal`: `canonF`), not of least length;
+- when the older `canonG` stays inside (`UniqStay`);
+- the needed word constructors, two minimal sets of seven (`PureMin`: `enough_iff`);
+- when two words or two trees have the same rows (`WqoRead`, `WqoForm`; normal form of word forms: `WqoCanon`).
+- `Tr.le` is a well-quasi-order on trees, monotone for the ranks (`Wqo{Order,Kruskal,Mono}`);
+- `cov` is a decidable one on the tapes of the class (`WqoTape`).
+- **(3) The joint class.** `OrdZ` = closure of the recursive class, the tapes without transient calls and the assembled blocks under isolated sums, ω-pointers and unary calls.
+- On valid ranked tapes membership is decidable by a search that halts, and comparison on the class is total and exact without budgets (`LeafAsk`, `LeafHalt`, `LeafSame`);
+- no bound for the search depth is computed (a four-row tape makes 376 calls).
+- The class of the names, `JointInput WideZ`, is larger (`LeafOut`);
+- `OrdK` adds the chain cones and the assembled terms and has decision on valid ranked tapes, names and comparison (`LeafJoin`).
+- What is left is `RestK`: limit rows over chain bases, at the own position or over the reading segment;
+- compared at ranks below H, not decided.
+- **(4) Ranks of rows into closed words** over a word with amount β: a cut in the last closed word gives β·ω^ω (`Ptr*`), a letter of rank b gives β·b (`Over*`), a cut inside d ≥ 2 closed starts gives a tower of d letters ω (`High*`, `Any*`);
+- any list of rows has a computed exponent, a lexicographic order and one shortest list (`SameExp`, `SameRank`, `SameLex`, `SameShort`).
+- **(5) Since then (23 December, 06:15 CST; readable account of everything: `lanes/main/cross-root/EXPOSITION.md`, table of all classes in its section 4).** The rules of the rank in plain words, proved equal to the library's rank on valid tapes (`PlainRank`: `plainRank_iff`), and answer theorems in these terms for the classes (`PlainTrees`, `PlainAnswers`).
+- Larger classes, all decidable on valid ranked tapes: `OrdP` (closed under +, ·, power by programs; `Ops{Block,Class,Closed}`), `OrdW` (wider letters and parts, new epsilon numbers against the recursive class and `OrdP`, exact ranks; `WqoW*`, `WqoX*`, reader that runs `WqoY*`), `OrdC` ⊇ `OrdP`, `OrdK` (`OpsCone`), `OrdA` ⊇ `OrdW`, `OrdC` (`WqoYall`).
+- The ranks of `OrdK`, `OrdC` and `OrdA` are exactly the ordinals below `height εF` (`ordK_ranks`, `ordC_ranks`, `ordA_ranks`).
+- Each such ordinal has exactly one canonical name (`canon_all`);
+- on names: sum, x·ω, subtraction, parts, natural sum, division (`Ops{Nam,Law,Part,Nsum,Quot}`), fundamental sequences from the calls with Bachmann's property, Hardy and fast-growing functions (`Ops{Fund,Hardy}`).
+- The run of a tape in the cone of a root ends at the Hardy function of its rank, along the sequences of that cone, if only rule 3 raises the counter (`OpsConeRun`: `run_hardy`).
+- Least length: `canonS` is shortest in the recursive class (`canonS_shortest`);
+- `OrdZ` has a tape with 2m+7 rows at rank ε_(2m), m > 0, where the recursive class, which has tapes of this rank (`class_ranks`), needs exactly 4m+6 (`UniqBack`: `eps_joint`; `UniqGap`: `class_least`, `shorter_both`);
+- so the difference has no bound (`joint_gap_both`).
+- (`joint_gap` alone does not say this: it leaves open whether the class has a tape of the rank.) Polynomial bounds on calls and on the steps of two loops of the reader, not on time (`FastWalk`, `WqoTb`).
+- Not reached: a program from every tape of `OrdC` or `OrdA` to a name;
+- it would need blocks for all epsilon numbers below H.
+- **Open:** prime tapes that reach a transient call and are not described;
+- ω-pointers over unstable or non-isolated bodies, uninscribed steps of stage ≥ 1, parts of rank below C (partial results of Dot and Gemini in the inbox, not filed here);
+- constructors for rows to intermediate starts and for rows alternating between two cuts;
+- epsilon numbers from ε_(ε₀) to C in the table, so ω^x on all names;
+- names over unrelated bases;
+- `RestK`;
+- tapes without a rank;
+- useful running times.
+- For held targets see the claims folder;
+- for targets not to be given to Opus 5.6 see `lanes/main/BLOCKED-OPUS56.md`.
+
+## Needed by
+
+3, 4, 5, 6 (unrestricted notation and comparison)
+
+## Settled by
+
+the map with its correctness proof, or a reduction showing the comparison is not computable on valid inputs. "Below H" is not all valid tapes (RANK, settled 2026-12-21): the promise is a restriction, and tapes built by diagonals need names of their own

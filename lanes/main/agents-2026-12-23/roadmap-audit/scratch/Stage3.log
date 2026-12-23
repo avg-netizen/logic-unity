@@ -1,0 +1,100 @@
+@MainCoitPart.inner_iff : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {U : Set (Set Ordinal.{u_1})},
+  MainCoitPart.LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    (MainCoitPart.IsMeasure c U ↔
+      ∃ M,
+        (∀ (n : ℕ), M.fn n = {f | MainCoitPart.NumF c U fun s => ↑(f s)}) ∧
+          (∀ (n : ℕ), M.rel n = {R | MainCoitPart.NumR c U R}) ∧
+            ∀ (X : Set ↑(Set.Iio c)), MainCoitPart.Numb c U X → (X ∈ M.D ↔ MainCoitPart.im c X ∈ U))
+@MainCoitPart.inner_initial : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {U : Set (Set Ordinal.{u_1})} {B : Type u_1} [inst_2 : LinearOrder B] [inst_3 : WellFoundedLT B] {c' : B}
+  {U' : Set (Set Ordinal.{u_1})} (hδ : MainCoitPart.LimC (Ordinal.type fun x1 x2 => x1 < x2))
+  (m : MainCoitPart.IsMeasure c U) (hδ' : MainCoitPart.LimC (Ordinal.type fun x1 x2 => x1 < x2))
+  (m' : MainCoitPart.IsMeasure c' U') {θ : Cardinal.{u_1}},
+  θ.IsRegular →
+    Cardinal.aleph0 < θ →
+      Cardinal.mk A < θ →
+        Cardinal.mk B < θ →
+          ∀ [WellFoundedLT ((MainCoitPart.innerShort hδ m).Iter (MainCoit.Stage θ))]
+            [WellFoundedLT ((MainCoitPart.innerShort hδ' m').Iter (MainCoit.Stage θ))],
+            (∃ e,
+                (∀ (p q : (MainCoitPart.innerShort hδ m).Iter (MainCoit.Stage θ)),
+                    (MainCoitPart.innerShort hδ m).C' p q ↔ (MainCoitPart.innerShort hδ' m').C' (e p) (e q)) ∧
+                  ∀ (q : (MainCoitPart.innerShort hδ m).Iter (MainCoit.Stage θ)),
+                    (MainCoitPart.innerShort hδ m).P' q ↔ (MainCoitPart.innerShort hδ' m').P' (e q)) ∨
+              ∃ e,
+                (∀ (p q : (MainCoitPart.innerShort hδ' m').Iter (MainCoit.Stage θ)),
+                    (MainCoitPart.innerShort hδ' m').C' p q ↔ (MainCoitPart.innerShort hδ m).C' (e p) (e q)) ∧
+                  ∀ (q : (MainCoitPart.innerShort hδ' m').Iter (MainCoit.Stage θ)),
+                    (MainCoitPart.innerShort hδ' m').P' q ↔ (MainCoitPart.innerShort hδ m).P' (e q)
+@MainCoitPart.inner_sets : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {U : Set (Set Ordinal.{u_1})} (hδ : MainCoitPart.LimC (Ordinal.type fun x1 x2 => x1 < x2))
+  (m : MainCoitPart.IsMeasure c U) {θ : Cardinal.{u_1}},
+  θ.IsRegular →
+    Cardinal.aleph0 < θ →
+      Cardinal.mk A < θ →
+        ∀ [inst_2 : WellFoundedLT ((MainCoitPart.innerShort hδ m).Iter (MainCoit.Stage θ))] {E : Ordinal.{u_1}},
+          MainCoitPart.Ample E →
+            (E ≤ Ordinal.type fun x1 x2 => x1 < x2) →
+              ∀ (X : Set Ordinal.{u_1}),
+                (∃ q,
+                    MainCoitPart.place q < E ∧ MainCoitPart.place '' {p | (MainCoitPart.innerShort hδ m).C' p q} = X) ↔
+                  ∃ b < E,
+                    X ⊆ Set.Iio b ∧
+                      MainCoitPart.Rel.os b X ∈ MainCoitPart.Rel.Lev (MainCoitPart.Rel.cls (MainCoit.clubs θ)) E
+@MainCoitPart.numb_level : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {U : Set (Set Ordinal.{u_1})},
+  MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2) →
+    ∀ (X : Set ↑(Set.Iio c)),
+      MainCoitPart.Numb c U X ↔
+        MainCoitPart.Rel.os (MainCoitPart.place c) (MainCoitPart.im c X) ∈
+          MainCoitPart.Rel.Lev (MainCoitPart.Rel.cls (MainCoitPart.lift c U)) (Ordinal.type fun x1 x2 => x1 < x2)
+@MainCoitPart.innerShort_obeys : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {U : Set (Set Ordinal.{u_1})} (hδ : MainCoitPart.LimC (Ordinal.type fun x1 x2 => x1 < x2))
+  (m : MainCoitPart.IsMeasure c U),
+  MainCoitPart.Obeys (MainCoitPart.innerShort hδ m).C (MainCoitPart.innerShort hδ m).P MainCoitPart.pairRule
+@MainMeasSum.all_named : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {I : Type u_2}
+  [inst : LinearOrder I] (p : (MainMeasSum.plus r h).Iter I), ∃ L, MainMeasSum.pt r h L = p
+@MainMeasSum.cmp_iff : ∀ {I : Type u_2} [inst : LinearOrder I] {θ : Cardinal.{u_1}} (r : θ.IsRegular)
+  (h : Cardinal.aleph0 < θ) (L L' : MainMeasSum.Tm I),
+  MainMeasSum.cmp L L' = true ↔ MainMeasSum.pt r h L < MainMeasSum.pt r h L'
+@MainMeasSum.cmp_primrec : ∀ {I : Type u_1} [inst : LinearOrder I] [inst_1 : Primcodable I],
+  (PrimrecRel fun i j => i < j) → Primrec₂ MainMeasSum.cmp
+@MainMeasSum.recover_plus : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {I J : Type u_2}
+  [inst : LinearOrder I] [inst_1 : LinearOrder J] (g : (MainMeasSum.plus r h).Iter I → (MainMeasSum.plus r h).Iter J),
+  MainMeasSum.Keeps r h g ↔ ∃ σ, ∃ (hσ : StrictMono σ), g = (MainMeasSum.plus r h).ext hσ
+@MainMeasSum.finite_not_enough : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) (I : Type u_2)
+  [inst : LinearOrder I] (N : ℕ),
+  ∃ g,
+    StrictMono g ∧
+      (∀ (p q : (MainMeasSum.plus r h).Iter I), g (MainMeasSum.iadd r h p q) = MainMeasSum.iadd r h (g p) (g q)) ∧
+        (∀ j < N, ∀ (p : (MainMeasSum.plus r h).Iter I), g (MainMeasSum.imul r h j p) = MainMeasSum.imul r h j (g p)) ∧
+          g (MainMeasSum.pt r h [(none, [])]) = MainMeasSum.pt r h [(none, [])] ∧
+            (∀ (i : I), g ((MainMeasSum.plus r h).seed i) = (MainMeasSum.plus r h).seed i) ∧
+              (∀ (p : (MainMeasSum.plus r h).Iter I), MainMeasSum.Closed r h p → MainMeasSum.Closed r h (g p)) ∧
+                ∀ (σ : I → I) (hσ : StrictMono σ), g ≠ (MainMeasSum.plus r h).ext hσ
+@MainMeas.card_pred_le : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [WellFoundedLT Ω] (U : SubtleOmega.NormalMeasure Ω),
+  Cardinal.mk (MainMeas.Pred U) ≤ 2 ^ Cardinal.mk Ω
+@MainMeas.absolute_of_few : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  {W : SubtleOmega.NormalMeasure Ω},
+  MitchellRankTransfinite.o W ≤ (Order.succ (Cardinal.mk Ω)).ord →
+    Cardinal.mk ↑{V | MitchellRankTransfinite.o V = MitchellRankTransfinite.o W} ≤ Cardinal.mk Ω →
+      ∃ w, MainMeas.Absolute W w
+@MainMeas.no_absolute_of_rank : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω] (α : Ordinal.{u_1}),
+  (∀ (W₁ W₂ : SubtleOmega.NormalMeasure Ω),
+      MitchellRankTransfinite.o W₁ = α →
+        MitchellRankTransfinite.o W₂ = α →
+          ∃ U, MeasureDependentMitchell.MitchellLT W₁ U ∧ MeasureDependentMitchell.MitchellLT W₂ U) →
+    2 ^ Cardinal.mk Ω < Cardinal.mk ↑{W | MitchellRankTransfinite.o W = α} →
+      ∃ W, MitchellRankTransfinite.o W = α ∧ ∀ (w : MeasureDependentMitchell.DepMeasureName Ω), ¬MainMeas.Absolute W w
+@MainMeasCalc.not_along_nat : ∀ {θ : Cardinal.{u_1}},
+  (∃ q, MainMeasCalc.Copy (MainMeasCalc.seeds θ 3) q ∧ MainMeasCalc.Moves q MainMeasCalc.fixer) ∧
+    ¬∃ q, MainMeasCalc.Copy (MainMeasCalc.seeds θ 3) q ∧ MainMeasCalc.Moves q MainMeasCalc.fixer
+MainMeasMov.minCopies_iff : ∀ (D : MainMeasMov.Data) (v : List ℕ),
+  v ∈ MainMeasMov.minCopies D ↔
+    ∃ ρ, v = List.ofFn ρ ∧ Minimal (fun ρ => StrictMono ρ ∧ MainMeasMov.Ext (MainMeasMov.rel D) ρ) ρ
+'LogicUnity.CrossRepo.MainCoitPart.inner_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.inner_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasSum.recover_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasSum.finite_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasSum.cmp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
