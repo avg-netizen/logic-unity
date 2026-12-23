@@ -1,0 +1,81 @@
+146 declarations, axioms [propext, Quot.sound, Classical.choice], others []
+MainBenchCont.closed_om : ∀ (D : MainMeasMov.Data),
+  (MainMeasBoth.Closed D ∧ ∃ ρ, StrictMono ρ ∧ MainMeasMov.Ext (MainMeasMov.rel D) ρ) ↔
+    MainMeasMov.Ext (MainMeasMov.rel D) fun i => ↑i
+@MainBenchCont.contains_om : ∀ {D Q : MainMeasMov.Data} {P : Fin D.1 → Fin Q.1},
+  MainMeasBoth.Contains D Q P →
+    (MainMeasBoth.Closed Q ∧ ∃ ρ, StrictMono ρ ∧ MainMeasMov.Ext (MainMeasMov.rel Q) ρ) →
+      (StrictMono fun i => ↑(P i)) ∧ MainMeasMov.Ext (MainMeasMov.rel D) fun i => ↑(P i)
+MainBenchCont.filled_passes : ∀ (R : ℕ → ℕ → Prop) [inst : DecidableRel R] (h : PrimrecRel R),
+  (MainBenchCont.filledLevel R h).Passes
+MainBenchCont.gapD_least : ¬MainMeasBoth.Closed MainBenchCont.gapD ∧
+  (StrictMono ![0, 1, 2, 4] ∧ MainMeasMov.Ext (MainMeasMov.rel MainBenchCont.gapD) ![0, 1, 2, 4]) ∧
+    ∀ (ρ : Fin 4 → ℕ),
+      StrictMono ρ →
+        MainMeasMov.Ext (MainMeasMov.rel MainBenchCont.gapD) ρ → ∀ (i : Fin (Nat.succ 3)), ![0, 1, 2, 4] i ≤ ρ i
+MainBenchCont.const_named : ∀ (L : List (List ℕ)),
+  ∃ D i,
+    ∀ (w : Iterate) (x : Fin (decomp.size D) → decomp.Pt w),
+      decomp.Copy D w x → x i = MainMeasSum.pt ⋯ ⋯ (MainBenchCont.con L w.I)
+@MainBenchCont.met : ∀ {κ κ' : Cardinal.{u_1}},
+  Cardinal.aleph0 < κ →
+    Cardinal.aleph0 < κ' →
+      (∀ δ < (Order.succ κ).ord, MainCoitPart.Answers κ.ord.ToType δ) →
+        (∀ δ < (Order.succ κ').ord, MainCoitPart.Answers κ'.ord.ToType δ) →
+          ∀ {θ : Cardinal.{u_1}},
+            θ.IsRegular →
+              κ < θ →
+                κ' < θ →
+                  ∃ A x,
+                    ∃ (x_1 : WellFoundedLT A),
+                      ∃ c,
+                        ∃ (hE : MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2)),
+                          ∃ V,
+                            ∃ (H : MainCoitPart.NormalAt V (MainCoitPart.place c) (Ordinal.type fun x1 x2 => x1 < x2)),
+                              ∃ B x_2,
+                                ∃ (x_3 : WellFoundedLT B),
+                                  ∃ c',
+                                    ∃ (hE' : MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2)),
+                                      ∃ V',
+                                        ∃ (H' :
+                                          MainCoitPart.NormalAt V' (MainCoitPart.place c')
+                                            (Ordinal.type fun x1 x2 => x1 < x2))
+                                          (x_4 :
+                                          ∀ (a : MainCoit.Stage θ),
+                                            WellFoundedLT (MainCoitPart.Stg.OI hE H ↑(Set.Iio a)))
+                                          (x_5 :
+                                          ∀ (a : MainCoit.Stage θ),
+                                            WellFoundedLT (MainCoitPart.Stg.OI hE' H' ↑(Set.Iio a))),
+                                          MainCoitPart.place c = κ.ord ∧
+                                            MainCoitPart.place c' = κ'.ord ∧
+                                              (∃ C,
+                                                  MainCoit.ClubIn θ C ∧
+                                                    ∀ (a : MainCoit.Stage θ),
+                                                      MainCoitPart.place a ∈ C →
+                                                        MainCoitPart.Stg.kp hE H a = MainCoitPart.place a ∧
+                                                          MainCoitPart.Stg.kp hE' H' a = MainCoitPart.place a ∧
+                                                            ∀ d ≤ MainCoitPart.Stg.dl hE H a,
+                                                              d ≤ MainCoitPart.Stg.dl hE' H' a →
+                                                                MainCoitPart.Rel.Lev (MainCoitPart.Stg.vv hE H a) d =
+                                                                  MainCoitPart.Rel.Lev (MainCoitPart.Stg.vv hE' H' a)
+                                                                    d) ∧
+                                                ∀ (a b : MainCoit.Stage θ),
+                                                  a < b →
+                                                    ¬∃
+                                                        u ∈
+                                                          MainCoitPart.Rel.Lev (MainCoitPart.Stg.vv hE H b)
+                                                            (MainCoitPart.Stg.dl hE H b),
+                                                        ∀ (y : ZFSet.{u_1}), y ∈ u ↔ y ∈ MainCoitPart.Stg.vv hE H a
+@Level.many_copies : ∀ {L : Level},
+  L.Types →
+    L.Few →
+      ∀ (w : L.World) [Infinite (L.Pt w)] {n : ℕ},
+        0 < n → ∃ p, ∃ (e : L.size p = n), {c | L.Copy p w (c ∘ Fin.cast e)}.Infinite
+@Level.names_out : ∀ {L : Level},
+  L.Types → L.Few → ∀ (w : L.World), (∀ (p : L.Pat), {c | L.Copy p w c}.Finite) → Finite (L.Pt w)
+@Level.Types.reflect : ∀ {L : Level},
+  L.Types →
+    ∀ {w w' : L.World} {g : L.Pt w → L.Pt w'},
+      L.Carries w w' g → ∀ {n : ℕ}, 0 < n → ∀ {x : Fin n → L.Pt w}, StrictMono x → L.Same x (g ∘ x)
+@col_passes : ∀ {c : ℕ → Bool}, (∀ (b : Bool) (n : ℕ), ∃ m, n ≤ m ∧ c m = b) → Computable c → (col c).Passes
+EXIT 0 in 113 s
