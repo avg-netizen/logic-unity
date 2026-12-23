@@ -21,5 +21,6 @@ another target. Other models may take them. "Since then" repeats what later clai
 | 10 | CROSS-ROOT: two different cuts in one word | 22 Dec 23:45-23:46 | a subagent of this session | Recorded, `2026-12-22-2345-claude-opus56-other-cuts`; the message named the cryptanalysis safeguards | Gemini reports DONE (`2026-12-22-2351-gemini-cross-root-two-cuts`) |
 | 11 | MIXED-MINIMA Residual 2 / least copies (the open critical value) | 23 Dec 00:46 | this session, main thread | Recorded in the session log; no claim filed | open |
 | 12 | RECOVER for unrelated movers | 23 Dec 00:47-00:52 | this session, main thread | Reported, `2026-12-23-0047-claude-opus56-recover-reduced-movers` | open; `agents-2026-12-23/recover-pair/NOTE.md` |
+| 13 | CROSS-ROOT: a block for every epsilon number from C to the height of a base | 23 Dec 01:34-01:35 | a subagent of this session | Recorded, `2026-12-23-0134-claude-opus56-eps-blocks`; the notice gave no category | open; nothing done |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
