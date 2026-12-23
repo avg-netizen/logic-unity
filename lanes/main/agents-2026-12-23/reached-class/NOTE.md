@@ -44,7 +44,7 @@ Ranks: the first six rows have the rank ω³ (one call by rule 5 leads to a wide
 - **I do not know whether these two tapes are in `FarA` or `OrdF`.** The smallest outside tape that I know in `FarA` has 11 rows (`farQ.take 11`). So small tapes with a rank outside `OrdA` come here from block theorems, not from calls.
 - [computation] No tape with at most six rows over the stem with linked rows is outside `OrdA` (all 25 were found inside). With at most six rows only other tapes are left, among them the four of `Count.out4`, whose ranks are open (`Open.FourRanked`); nothing here speaks for or against them.
 - [computation] From 401 and 291 known leaves of `OrdA` (lists of the note `class-map`), prefixes with at most 10 rows of their calls, one level and two levels deep, indices 0 and 1, calls with at most 24 rows in the second case: none is outside `OrdA`.
-- [computation, not finished] Longer tapes of `OrdA` over `sevenT`: the runs `Un`, `Up` were stopped by their time limits or were still going when this was written; no such tape was seen in the part that was printed.
+- [computation, not finished] Longer tapes of `OrdA` over `sevenT`: I stopped the run `Up` before its end; until then it had printed no tape of `OrdA` over `sevenT`, and some tapes whose own search did not finish. So this says little.
 - No lower bound is claimed (entry 15 of the blocked list was not touched), nor anything on limit clauses over chain bases (entry 14) or first limit tapes (entry 16).
 
 ## Checks
