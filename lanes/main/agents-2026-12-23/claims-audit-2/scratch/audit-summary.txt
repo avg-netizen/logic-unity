@@ -1,0 +1,5 @@
+Bases: modules 14, declarations 1301, constants reached 37079, axioms reached [propext, Quot.sound, Classical.choice]; lists: 90; errors: 0
+Wqo: modules 15, declarations 2211, constants reached 40297, axioms reached [propext, Quot.sound, Classical.choice]; lists: 107; errors: 0
+Leaf: modules 30, declarations 1425, constants reached 42683, axioms reached [propext, Quot.sound, Classical.choice]; lists: 130; errors: 0
+Uniq: modules 11, declarations 1196, constants reached 38692, axioms reached [Quot.sound, propext, Classical.choice]; lists: 35; errors: 0
+Pure: modules 15, declarations 1993, constants reached 42768, axioms reached [propext, Quot.sound, Classical.choice]; lists: 44; errors: 0

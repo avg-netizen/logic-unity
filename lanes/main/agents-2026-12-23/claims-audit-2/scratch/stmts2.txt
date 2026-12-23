@@ -1,0 +1,1851 @@
+===== B1
+--- BasesName:418
+/-- **The composite inputs over the base `T`**: the tapes covered at `T` (Mixed over `T`, ends of walks
+on the chain of `T`), valid pure tapes, assembled blocks over the bases in `Ss`, closed under sums, ω-pointers and
+unary calls backwards. -/
+inductive CompositeAt (T : ℕ → Pat) (Ss : List (ℕ → Pat)) : Pat → Prop
+  | old {P : Pat} (c : Covered T P) : CompositeAt T Ss P
+  | pure {P : Pat} (v : Valid P) (q : RawNodeProjection.Pure P) : CompositeAt T Ss P
+  | block {U : Pat} {x : O} (p : Blk Ss U x) : CompositeAt T Ss (stem++U)
+  | add {U D : Pat} (u : CompositeAt T Ss U) (v : CompositeAt T Ss (base++D))
+      (s : Stable U) (h : Isolated D) : CompositeAt T Ss (inflate U D)
+  | times {D : Pat} (u : CompositeAt T Ss (base++D)) (s : Stable (base++D))
+      (h : Isolated D) (l : 0 < D.length) : CompositeAt T Ss (omegaPointer D)
+  | back {P Q : Pat} (q : CompositeAt T Ss Q) (v : Valid P) (w : Unary P Q) : CompositeAt T Ss P
+--- BasesBlock:28
+/-- The blocks built by products, powers, diagonals, the next epsilon and index steps from pure
+blocks and from blocks on the chains of the bases in `Ss`. -/
+inductive Blk (Ss : List (ℕ → Pat)) : Pat → O → Prop
+  | pure {U : Pat} {x : O} (l : Linked U) (v : Valid (stem++U))
+      (q : RawNodeProjection.Pure (stem++U)) (r : HasRankRaw (stem++U) x) : Blk Ss U x
+  | path {S : ℕ → Pat} {n : ℕ} {U : Pat} {x : O} (m : S ∈ Ss) (l : Linked U)
+      (v : Reaches (family S n) (stem++U)) (r : HasRankRaw (stem++U) x) (b : x < powerLimit) :
+      Blk Ss U x
+  | mul {U V : Pat} {x y : O} (p : Blk Ss U x) (q : Blk Ss V y) : Blk Ss (product U V) (x*y)
+  | pow {U V : Pat} {x y : O} (p : Blk Ss U x) (q : Blk Ss V y) (l : 0 < U.length) :
+      Blk Ss (layer 1 U V) (x^y)
+  | diag {U : Pat} {x : O} (p : Blk Ss U x) (l : 0 < U.length) : Blk Ss (Calc.ready U) (x^x)
+  | next {U : Pat} {x : O} (p : Blk Ss U x) (l : 0 < U.length) :
+      Blk Ss (Product.advance U) (endHeight x)
+  | index {U V : Pat} {a y : O} (p : Blk Ss U (ε_ a)) (q : Blk Ss V y) (r : y < (ω:O)^ω) :
+      Blk Ss (U++placed epsStep V (slot U)) (ε_ (a+y))
+--- NOT IN THESE MODULES: Jumps
+--- BasesBlock:24
+/-- Every base of the list is supported. -/
+def Supported (Ss : List (ℕ → Pat)) : Prop := ∀ S ∈ Ss, ∃ G, Jumps S G
+--- BasesName:93
+/-- **The composite translator.** The recursion depth grows from 0 to the budget. -/
+def nameB (T : ℕ → Pat) (Ss : List (ℕ → Pat)) (fuel : ℕ) (P : Pat) : Option CutAddr :=
+  firstSome (fun k => compB T Ss fuel k P) (fuel+1)
+--- BasesName:178
+/-- **Soundness, for every tape and every budget.** -/
+theorem nameB_sound (g : Jumps T F) (s : Supported Ss) {fuel : ℕ} (h : nameB T Ss fuel P = some i) :
+    Valid P ∧ ∃ x, HasRankRaw P x ∧ denotesE T i x
+--- BasesName:480
+/-- **All large budgets give the same name.** -/
+theorem nameB_settles (g : Jumps T F) (hs : Supported Ss) (h : CompositeAt T Ss P) :
+    ∃ i x, Settles (fun f => nameB T Ss f P) i ∧ HasRankRaw P x ∧ denotesE T i x
+--- BasesName:467
+/-- **Halting on the whole class, at every supported base.** -/
+theorem nameB_halts (g : Jumps T F) (hs : Supported Ss) (h : CompositeAt T Ss P) :
+    ∃ N, ∀ fuel, N ≤ fuel → (nameB T Ss fuel P).isSome = true
+--- BasesName:184
+/-- **Any two tapes that it names are compared by their names.** -/
+theorem nameB_cmp (g : Jumps T F) (hs : Supported Ss) (hr : Supported Rs)
+    {f f' : ℕ} (h : nameB T Ss f P = some i) (k : nameB T Rs f' Q = some j)
+    (r : HasRankRaw P x) (s : HasRankRaw Q y) : (cmpE T i j).Compares x y
+--- BasesName:447
+/-- At the epsilon base this is the class of `nameC`. -/
+theorem compositeAt_eps : CompositeAt epsStep [epsStep] P ↔ CompositeInput P
+--- BasesName:437
+theorem CompositeAt.mono (l : Ss ⊆ Rs) (h : CompositeAt T Ss P) : CompositeAt T Rs P
+--- BasesName:493
+/-- Every composite input over `T` has a rank below the height, and a name of it is computed. -/
+theorem CompositeAt.ranked (g : Jumps T F) (hs : Supported Ss) (h : CompositeAt T Ss P) :
+    ∃ x, HasRankRaw P x ∧ x < PointerCover.Stack.height F
+--- NOT IN THESE MODULES: lifted
+--- BasesShift:119
+/-- **Names over `lifted T j` are the names over `T` with root at least `j`.** -/
+theorem denotes_lifted {ss : List Step} : denotesE (lifted T j) (n,ss) x ↔ denotesE T (n+j,ss) x
+--- BasesShift:180
+/-- **Every composite input over `T` gets a name at every base `lifted T j`**, the same for all large
+budgets. -/
+theorem nameLifted_settles (g : Jumps T F) (hs : Supported Ss) (j : ℕ) (h : CompositeAt T Ss P) :
+    ∃ i x, Settles (fun f => nameLifted T Ss j f P) i ∧ HasRankRaw P x ∧
+      denotesE (lifted T j) i x
+--- BasesShift:190
+/-- **And back**: a composite input over `lifted T j` gets a name over `T`. -/
+theorem nameLowered_settles (g : Jumps T F) (hs : Supported Ss) (j : ℕ)
+    (h : CompositeAt (lifted T j) Ss P) :
+    ∃ i x, Settles (fun f => (nameB (lifted T j) Ss f P).map (ofLifted j)) i ∧ HasRankRaw P x ∧
+      denotesE T i x
+--- BasesShift:201
+/-- The class of `nameC` itself, at every base on the epsilon chain. -/
+theorem composite_lifted (j : ℕ) (h : CompositeInput P) :
+    ∃ i x, Settles (fun f => nameLifted epsStep [epsStep] j f P) i ∧ HasRankRaw P x ∧
+      denotesE (lifted epsStep j) i x
+--- BasesShift:65
+/-- **The epsilon base has the least height.** -/
+theorem eps_height (g : Jumps T F) : height (fun a => ε_ a) ≤ height F
+--- BasesShift:68
+theorem height_stage (g : Jumps T F) (j : ℕ) : height (stage F j) = height F
+--- BasesShift:86
+/-- A derivative has the height of its base. -/
+theorem height_deriv (g : Jumps T F) : height (deriv F) = height F
+--- BasesShift:103
+/-- **The rank of every composite input has a name at every supported base.** Existence only. -/
+theorem composite_named (g : Jumps T F) (h : CompositeInput P) :
+    ∃ x i, HasRankRaw P x ∧ denotesE T i x
+--- BasesShift:212
+/-- **At a derived base every value of the enumeration lies above the range of the block terms.** The
+bound ε_(ω^ω) of the block rule is the same at every base; at a derived base the steps of that base
+never give a block below it. -/
+theorem deriv_beyond (g : Jumps T F) (a : O) : powerLimit < deriv F a
+===== W1
+--- WqoSyn:111
+/-- **The embedding of trees.** -/
+def Tr.le (s : Tr) : Tr → Bool
+  | .leaf U n => basLe s.bas (leafB n U)
+  | .src p => basLe s.bas (.mix p.term)
+  | .stub V => Tr.le s V || match s with
+    | .stub U => Tr.le U V
+    | _ => false
+  | .row o' V _ w' => (Tr.le s V || Tr.inW s w') || match s with
+    | .row o U _ w => (opLe o o' && Tr.le U V) && Wd.le w w'
+    | .big o U _ _ w => (opLe o o' && Tr.le U V) && Wd.le w w'
+    | _ => false
+  | .big o' V _ _ w' => (Tr.le s V || Tr.inW s w') || match s with
+    | .row o U _ w => (opLe o o' && Tr.le U V) && Wd.le w w'
+    | .big o U _ _ w => (opLe o o' && Tr.le U V) && Wd.le w w'
+    | _ => false
+termination_by structural t => t
+/-- The tree embeds in a part of the step. -/
+--- WqoSyn:146
+/-- Steps: the ε-step is below every step; stage, position and coefficient grow. -/
+def Sp.le (s : Sp) : Sp → Bool
+  | .eps => match s with
+    | .eps => true
+    | _ => false
+  | .ins i' p' q' => match s with
+    | .eps => true
+    | .ins i p q => (decide (i ≤ i') && Tr.le p p') && Tr.le q q'
+termination_by structural t => t
+/-- **The embedding of words.** -/
+--- WqoSyn:155
+/-- **The embedding of words.** -/
+def Wd.le (e : Wd) : Wd → Bool
+  | .one t' => match e with
+    | .one t => Sp.le t t'
+    | _ => false
+  | .put t' X' => match e with
+    | .one t => Sp.le t t'
+    | .put t X => Sp.le t t' && Tr.le X X'
+    | _ => false
+  | .sm t' X' n' => match e with
+    | .one t => Sp.le t t'
+    | .sm t X n => Sp.le t t' && smLe (smTm n X) (smTm n' X')
+    | _ => false
+  | .cat a' b' => (Wd.le e a' || Wd.le e b') || match e with
+    | .cat a b => Wd.le a a' && Wd.le b b'
+    | _ => false
+  | .cap _ a' => Wd.le e a' || match e with
+    | .cap _ a => Wd.le a a'
+    | _ => false
+  | .inn _ a' => Wd.le e a' || match e with
+    | .inn _ a => Wd.le a a'
+    | _ => false
+  | .ptr _ a' b' => (Wd.le e a' || Wd.le e b') || match e with
+    | .ptr _ a b => Wd.le a a' && Wd.le b b'
+    | _ => false
+  | .ovr _ a' X' n' => Wd.le e a' || match e with
+    | .ovr _ a X n => Wd.le a a' && smLe (smTm n X) (smTm n' X')
+    | _ => false
+  | .nst _ a' b' c' => ((Wd.le e a' || Wd.le e b') || Wd.le e c') || match e with
+    | .nst _ a b c => (Wd.le a a' && Wd.le b b') && Wd.le c c'
+    | _ => false
+  | .hi _ a' N' => Wd.le e a' || match e with
+    | .hi _ a N => decide (N ≤ N') && Wd.le a a'
+    | _ => false
+  | .mk _ a' p' v' => Wd.le e a' || match e with
+    | .mk _ a p v => cutLe (a.dS p) v (a'.dS p') v' && Wd.le a a'
+    | _ => false
+termination_by structural t => t
+--- WqoSyn:127
+/-- The tree embeds in a part of the step. -/
+def Tr.inS (s : Tr) : Sp → Bool
+  | .eps => false
+  | .ins _ p q => Tr.le s p || Tr.le s q
+termination_by structural t => t
+/-- The tree embeds in a part or a letter of the word. -/
+--- WqoSyn:132
+/-- The tree embeds in a part or a letter of the word. -/
+def Tr.inW (s : Tr) : Wd → Bool
+  | .one t => Tr.inS s t
+  | .put t X => Tr.inS s t || Tr.le s X
+  | .sm t _ _ => Tr.inS s t
+  | .cat a b => Tr.inW s a || Tr.inW s b
+  | .cap _ a => Tr.inW s a
+  | .inn _ a => Tr.inW s a
+  | .ptr _ a b => Tr.inW s a || Tr.inW s b
+  | .ovr _ a _ _ => Tr.inW s a
+  | .nst _ a b c => (Tr.inW s a || Tr.inW s b) || Tr.inW s c
+  | .hi _ a _ => Tr.inW s a
+  | .mk _ a _ _ => Tr.inW s a
+termination_by structural t => t
+/-- Steps: the ε-step is below every step; stage, position and coefficient grow. -/
+--- WqoSyn:44
+/-- Embedding of the terms of the reader. -/
+def tmLe (a : Compose.Tm) : Compose.Tm → Bool
+  | .z => match a with
+    | .z => true
+    | _ => false
+  | .pw e r => (tmLe a e || tmLe a r) || match a with
+    | .z => true
+    | .pw e' r' => tmLe e' e && tmLe r' r
+    | .ep _ _ => false
+  | .ep f r => tmLe a r || match a with
+    | .z => true
+    | .pw _ _ => false
+    | .ep f' r' => oLe f'.1 f.1 && tmLe r' r
+--- WqoSyn:35
+/-- Embedding of notations below `ε₀`, as trees; the coefficients are compared as numbers. -/
+def oLe (a : ONote) : ONote → Bool
+  | .zero => match a with
+    | .zero => true
+    | _ => false
+  | .oadd e n r => (oLe a e || oLe a r) || match a with
+    | .zero => true
+    | .oadd e' n' r' => (oLe e' e && decide (n' ≤ n)) && oLe r' r
+--- WqoOrder:163
+theorem Tr.le_refl : ∀ t : Tr, t.le t = true
+  | .leaf U n => by rw [Tr.le.eq_def]; exact Bas.le_refl _
+  | .src p => by rw [Tr.le.eq_def]; dsimp only; exact Bas.le_refl (.mix p.term)
+  | .stub U => by rw [Tr.le.eq_def]; simp [Tr.le_refl U]
+  | .row o U s w => by rw [Tr.le.eq_def]; simp [Tr.le_refl U,Wd.le_refl w,opLe_refl]
+  | .big o U X s w => by rw [Tr.le.eq_def]; simp [Tr.le_refl U,Wd.le_refl w,opLe_refl]
+--- WqoOrder:342
+theorem Tr.le_trans : ∀ (c : Tr) {a b : Tr}, a.le b = true → b.le c = true → a.le c = true
+  | .leaf U n, a, b, h, k => by
+    rw [Tr.le.eq_def] at k ⊢; exact basLe_trans h k
+  | .src p, a, b, h, k => by
+    rw [Tr.le.eq_def] at k ⊢; exact basLe_trans h k
+  | .stub U₃, a, b, h, k => by
+    rw [Tr.le.eq_def] at k ⊢; dsimp only at k ⊢; unf h k
+    rcases k with k|k
+    · exact .inl (Tr.le_trans U₃ h k)
+    · cases b with
+      | stub U₂ =>
+        rw [Tr.le.eq_def] at h; dsimp only at h; unf h k
+        rcases h with h|h
+        · exact .inl (Tr.le_trans U₃ h k)
+        · cases a with
+          | stub U₁ => exact .inr (Tr.le_trans U₃ h k)
+          | _ => cases h
+      | _ => cases k
+  | .row o₃ U₃ s₃ w₃, a, b, h, k => by
+    rw [Tr.le.eq_def] at k ⊢; dsimp only at k ⊢; unf h k
+    rcases k with (k|k)|k
+    · exact .inl (.inl (Tr.le_trans U₃ h k))
+    · exact .inl (.inr (Tr.le_inW w₃ h k))
+    · cases b with
+      | row o₂ U₂ s₂ w₂ =>
+        rw [Tr.le.eq_def] at h; dsimp only at h; unf h k
+        rcases h with (h|h)|h
+        · exact .inl (.inl (Tr.le_trans U₃ h k.1.2))
+        · exact .inl (.inr (Tr.inW_le w₃ h k.2))
+        · cases a with
+          | row o₁ U₁ s₁ w₁ =>
+            unf h k
+            exact .inr ⟨⟨opLe_trans h.1.1 k.1.1,Tr.le_trans U₃ h.1.2 k.1.2⟩,Wd.le_trans w₃ h.2 k.2⟩
+          | big o₁ U₁ X₁ s₁ w₁ =>
+            unf h k
+            exact .inr ⟨⟨opLe_trans h.1.1 k.1.1,Tr.le_trans U₃ h.1.2 k.1.2⟩,Wd.le_trans w₃ h.2 k.2⟩
+          | _ => cases h
+      | big o₂ U₂ X₂ s₂ w₂ =>
+        rw [Tr.le.eq_def] at h; dsimp only at h; unf h k
+        rcases h with (h|h)|h
+        · exact .inl (.inl (Tr.le_trans U₃ h k.1.2))
+        · exact .inl (.inr (Tr.inW_le w₃ h k.2))
+        · cases a with
+          | row o₁ U₁ s₁ w₁ =>
+            unf h k
+--- WqoKruskal:734
+/-- **The embedding is a well-quasi-order on all trees.** -/
+theorem Tr.le_wqo : WellQuasiOrdered fun s t : Tr => s.le t = true
+--- WqoKruskal:739
+/-- The same for words. -/
+theorem Wd.le_wqo : WellQuasiOrdered fun d e : Wd => d.le e = true
+--- WqoOrder:172
+theorem Wd.le_refl : ∀ e : Wd, e.le e = true
+  | .one s => by rw [Wd.le.eq_def]; simp [Sp.le_refl s]
+  | .put s X => by rw [Wd.le.eq_def]; simp [Sp.le_refl s,Tr.le_refl X]
+  | .sm s X n => by rw [Wd.le.eq_def]; simp [Sp.le_refl s,smLe_refl]
+  | .cat a b => by rw [Wd.le.eq_def]; simp [Wd.le_refl a,Wd.le_refl b]
+  | .cap _ a => by rw [Wd.le.eq_def]; simp [Wd.le_refl a]
+  | .inn _ a => by rw [Wd.le.eq_def]; simp [Wd.le_refl a]
+  | .ptr _ a b => by rw [Wd.le.eq_def]; simp [Wd.le_refl a,Wd.le_refl b]
+  | .ovr _ a X n => by rw [Wd.le.eq_def]; simp [Wd.le_refl a,smLe_refl]
+  | .nst _ a b c => by rw [Wd.le.eq_def]; simp [Wd.le_refl a,Wd.le_refl b,Wd.le_refl c]
+  | .hi _ a N => by rw [Wd.le.eq_def]; simp [Wd.le_refl a]
+  | .mk _ a p v => by rw [Wd.le.eq_def]; simp [Wd.le_refl a,cutLe_refl]
+--- WqoOrder:441
+theorem Wd.le_trans : ∀ (e : Wd) {c d : Wd}, c.le d = true → d.le e = true → c.le e = true
+  | .one t₃, x, y, h, k => by
+    rw [Wd.le.eq_def] at k ⊢; dsimp only at k ⊢; unf h k
+    cases y with
+    | one t₂ =>
+      rw [Wd.le.eq_def] at h; dsimp only at h
+      cases x with
+      | one t₁ => unf h k; exact Sp.le_trans t₃ h k
+      | _ => cases h
+    | _ => cases k
+  | .put t₃ X₃, x, y, h, k => by
+    rw [Wd.le.eq_def] at k ⊢; dsimp only at k ⊢; unf h k
+    cases y with
+    | one t₂ =>
+      rw [Wd.le.eq_def] at h; dsimp only at h
+      cases x with
+      | one t₁ => exact Sp.le_trans t₃ h k
+      | _ => cases h
+    | put t₂ X₂ =>
+      rw [Wd.le.eq_def] at h; dsimp only at h
+      cases x with
+      | one t₁ => exact Sp.le_trans t₃ h (Bool.and_eq_true_iff.mp k).1
+      | put t₁ X₁ => unf h k; exact ⟨Sp.le_trans t₃ h.1 k.1,Tr.le_trans X₃ h.2 k.2⟩
+      | _ => cases h
+    | _ => cases k
+  | .sm t₃ X₃ n₃, x, y, h, k => by
+    rw [Wd.le.eq_def] at k ⊢; dsimp only at k ⊢; unf h k
+    cases y with
+    | one t₂ =>
+      rw [Wd.le.eq_def] at h; dsimp only at h
+      cases x with
+      | one t₁ => exact Sp.le_trans t₃ h k
+      | _ => cases h
+    | sm t₂ X₂ n₂ =>
+      rw [Wd.le.eq_def] at h; dsimp only at h
+      cases x with
+      | one t₁ => exact Sp.le_trans t₃ h (Bool.and_eq_true_iff.mp k).1
+      | sm t₁ X₁ n₁ => unf h k; exact ⟨Sp.le_trans t₃ h.1 k.1,smLe_trans h.2 k.2⟩
+      | _ => cases h
+    | _ => cases k
+  | .cat a₃ b₃, x, y, h, k => by
+    rw [Wd.le.eq_def] at k ⊢; dsimp only at k ⊢; unf h k
+    rcases k with (k|k)|k
+    · exact .inl (.inl (Wd.le_trans a₃ h k))
+    · exact .inl (.inr (Wd.le_trans b₃ h k))
+--- WqoMono:581
+/-- **The embedding is monotone for the ranks.** -/
+theorem Tr.le_rank : ∀ (t : Tr) {s : Tr} {D E : Desc}, s.le t = true → s.desc = some D → t.desc = some E →
+    D.rank ≤ E.rank
+  | .leaf U n, s, D, E, h, hs, ht => by
+    rw [Tr.le.eq_def] at h; dsimp only at h
+    rw [Tr.bas_val (b:=leafB n U) rfl ht]
+    exact basLe_val h hs
+  | .src p, s, D, E, h, hs, ht => by
+    rw [Tr.le.eq_def] at h; dsimp only at h
+    rw [Tr.bas_val (b:=.mix p.term) rfl ht]
+    exact basLe_val h hs
+  | .stub V, s, D, E, h, hs, ht => by
+    rw [Tr.le.eq_def] at h; dsimp only at h
+    obtain ⟨Dv,β,hv,ev,eE⟩
+--- WqoMono:856
+/-- The answer of the exact comparison on embedded trees. -/
+theorem Tr.le_cmp {s t : Tr} (h : s.le t = true) (hs : s.desc = some D) (ht : t.desc = some E) :
+    cmpG D E ≠ .gt
+--- WqoMono:708
+/-- **An embedding of words bounds the action.** -/
+theorem Wd.le_act : ∀ (e : Wd) {d : Wd}, d.le e = true → d.Dsc → e.Dsc → LeAct d e
+  | .one t', d, h, dd, de => by
+    rw [Wd.le.eq_def] at h; dsimp only at h
+    obtain ⟨k',hk',m'⟩
+--- WqoEx:31
+/-- **Structural well-quasi-order, monotone for the ranks.** -/
+theorem good_pair (f : ℕ → Tr) : ∃ i j, i < j ∧ (f i).le (f j) = true ∧
+    ∀ D E : Desc, (f i).desc = some D → (f j).desc = some E → D.rank ≤ E.rank
+--- WqoEx:50
+/-- In every sequence of tapes of the class an earlier one is covered by a later one. -/
+theorem tape_wqo (f : ℕ → Pat) (h : ∀ n, ∃ t : Tr, t.rows = f n ∧ t.desc.isSome = true) :
+    ∃ i j, i < j ∧ TapeLe (f i) (f j)
+--- WqoEx:39
+/-- The covering of tapes: some described trees of the two tapes embed. -/
+def TapeLe (U V : Pat) : Prop := ∃ s t : Tr, s.rows = U ∧ t.rows = V ∧ s.desc.isSome = true ∧
+  t.desc.isSome = true ∧ s.le t = true
+--- WqoEx:42
+theorem TapeLe.rank {U V : Pat} {α β : O} (h : TapeLe U V) (a : Block U α) (b : Block V β) : α ≤ β
+--- WqoEx:59
+/-- Homeomorphic embedding of ordered trees without the gap condition: any node may go into any child. -/
+inductive PEmb {k : ℕ} {Q : Type} (R : Q → Q → Prop) : GTree k Q → GTree k Q → Prop
+  | leaf {p q : Q} : R p q → PEmb R (.leaf p) (.leaf q)
+  | dive {x c : GTree k Q} {l : Fin k} {cs : List (GTree k Q)} : c ∈ cs → PEmb R x c → PEmb R x (.node l cs)
+  | matchNode {l : Fin k} {cs ds : List (GTree k Q)} : List.SublistForall₂ (PEmb R) cs ds →
+      PEmb R (.node l cs) (.node l ds)
+--- WqoEx:101
+/-- **A word that goes into the position of a step**: the plain embedding holds and the rank is smaller. -/
+theorem plain_part : PEmb LfR (encT rowThree) (encT rowPos) ∧
+    ∃ D E : Desc, rowThree.desc = some D ∧ rowPos.desc = some E ∧ E.rank < D.rank
+--- WqoEx:112
+/-- **A word that goes into a letter**: the same. -/
+theorem plain_letter : PEmb LfR (encT rowThree) (encT rowLet) ∧
+    ∃ D E : Desc, rowThree.desc = some D ∧ rowLet.desc = some E ∧ E.rank < D.rank
+--- WqoEx:121
+/-- The embedding refuses both. -/
+theorem plain_refused : rowThree.le rowPos = false ∧ rowThree.le rowLet = false
+--- WqoEx:128
+/-- The order is not the order of the ranks: `letT` has a smaller rank than `nestT` and does not embed. -/
+theorem not_ranks : letT.le nestT = false ∧
+    (letT.desc.bind fun D => nestT.desc.map fun E => cmpG D E) = some .lt
+--- NOT IN THESE MODULES: gTree_wqo
+===== L1
+--- LeafCount:25
+/-- Explicit primitive-recursive upper bound on the number of `Valid` tapes of length `≤ L`. -/
+def validBound (L : ℕ) : ℕ :=
+  (L + 1) * (2 ^ (L + 3) * (L + 4)) ^ L
+--- LeafNav:150
+/-- The fuel for a target of length `L`. -/
+def tapeFuel (L : ℕ) : ℕ := 2*validBound (L+2)+L+3
+--- LeafPath:34
+/-- The budget for a block with at most `L` rows. -/
+def rowsFuel (L : ℕ) : ℕ := tapeFuel (L+3)
+--- LeafTree:455
+/-- **The leaf budget of a tape**, a function of its number of rows. -/
+def budget (U : Pat) : ℕ := rowsFuel U.length
+--- LeafTree:474
+/-- **Membership is decided by one run.** -/
+theorem treeBase_iff (U : Pat) : TreeBase U ↔ (treeD (budget U) U).isSome = true
+--- LeafTree:464
+/-- **The exact reader at the computed budget returns exactly the descriptions of the class.** -/
+theorem treeD_budget (U : Pat) (D : Desc) : treeD (budget U) U = some D ↔
+    ∃ s : Tr, s.rows = U ∧ s.desc = some D
+--- LeafRun:263
+/-- **Membership in the recursive class is decided** by a run of the reader. -/
+instance decTreeBase (U : Pat) : Decidable (TreeBase U) := decidable_of_iff _ (descT_class U)
+--- LeafRun:228
+/-- The description of a tape of the class: the fast reader first, at one small budget. -/
+def descT (U : Pat) : Option Desc := (treeF 60 U).orElse fun _ => treeT U
+--- LeafRun:231
+/-- **`descT` returns exactly the descriptions of the trees with the given rows.** -/
+theorem descT_iff (U : Pat) (D : Desc) : descT U = some D ↔
+    ∃ s : Tr, s.rows = U ∧ s.desc = some D
+--- LeafRun:252
+theorem descT_class (U : Pat) : (descT U).isSome = true ↔ TreeBase U
+--- LeafRun:221
+/-- **The exact reader without a budget.** -/
+def treeT (U : Pat) : Option Desc := treeL (leafQ (budget U)) (smallQ (budget U)) U
+--- LeafRun:223
+theorem treeT_eq (U : Pat) : treeT U = treeD (budget U) U
+--- LeafRun:273
+/-- Compare two tapes by their descriptions; no budget. -/
+def cmpT (U V : Pat) : Option Ordering := (descT U).bind fun D => (descT V).map fun E => cmpG D E
+--- LeafRun:276
+/-- **It answers on every pair of the class, and the answer is the order of the ranks.** -/
+theorem cmpT_spec {V : Pat} {x y : O} (hU : TreeBase U) (hV : TreeBase V)
+    (r : HasRankRaw (stem ++ U) x) (s : HasRankRaw (stem ++ V) y) :
+    ∃ o, cmpT U V = some o ∧ o.Compares x y
+--- LeafRun:288
+/-- It answers on no other pair. -/
+theorem cmpT_class (U V : Pat) : (cmpT U V).isSome = true ↔ TreeBase U ∧ TreeBase V
+--- LeafNav:62
+/-- **Two tapes of one cone**: the one of larger rank reaches the other. -/
+theorem linear : ∀ {R : Pat}, Acc (Relation.TransGen (StepR rawStep)) R → Root R → Reaches R X →
+    Reaches R P → HasRankRaw X x → HasRankRaw P p → x < p → Reaches P X
+--- LeafDigits:336
+theorem digitsOf_enough (g : Jumps T F) {i : CutAddr} (e : cwalk (family T i.1) i.2 = some X)
+    (rx : HasRankRaw X x) (l : i.1 < n) :
+    ∃ r, digitsOf T n (tapeFuel X.length) i = some r
+--- LeafNav:95
+/-- A long prefix of a child still reaches the target. -/
+theorem over_child (h : Root P) (e : rawStep P m = some C) (pre : Q <+: C) (l : X.length < Q.length)
+    (w : Reaches P X) (ne : P ≠ X) : Reaches Q X
+--- LeafEx:49
+theorem omega_out : ¬ TreeBase omR
+--- LeafEx:53
+/-- The seed without its last row. -/
+theorem seed_cut_out : ¬ TreeBase factorRows.dropLast
+--- LeafEx:38
+theorem mix_lt_let : cmpT mixT.rows letT.rows = some .lt
+--- LeafPath:125
+/-- **A small block is read with the budget of its number of rows, or with none.** -/
+theorem smallG_enough {t : NONote} (l : U.length ≤ L) (h : smallG n U = some t) :
+    smallG (rowsFuel L) U = some t
+--- LeafPath:131
+/-- **So is a leaf.** -/
+theorem leafG_enough {D : Desc} (l : U.length ≤ L) (h : leafG n U = some D) :
+    leafG (rowsFuel L) U = some D
+===== P1
+--- PureTree:31
+/-- None of the three constructors in any word of the tree, at any depth. -/
+def Tr.Pure : Tr → Prop
+  | .leaf _ _ => True
+  | .src _ => True
+  | .stub U => U.Pure
+  | .row _ U s w => U.Pure ∧ s.Pure ∧ w.Pure
+  | .big _ U X s w => U.Pure ∧ X.Pure ∧ s.Pure ∧ w.Pure
+--- PureTree:40
+def Wd.Pure : Wd → Prop
+  | .one s => s.Pure
+  | .put s X => s.Pure ∧ X.Pure
+  | .sm s _ _ => s.Pure
+  | .cat a b => a.Pure ∧ b.Pure
+  | .cap s a => s.Pure ∧ a.Pure
+  | .inn s a => s.Pure ∧ a.Pure
+  | .ptr _ _ _ => False
+  | .ovr s a _ _ => s.Pure ∧ a.Pure
+  | .nst _ _ _ _ => False
+  | .hi _ _ _ => False
+  | .mk s w _ _ => s.Pure ∧ w.Pure
+--- PureTree:56
+/-- The condition on open rows, at every depth. -/
+def Tr.Fit : Tr → Prop
+  | .leaf _ _ => True
+  | .src _ => True
+  | .stub U => U.Fit
+  | .row o U s w => (U.Fit ∧ s.Fit ∧ w.Fit) ∧ (o = .opn → w.shut = true ∨ w.Soft ∨
+      ∀ D, U.desc = some D → Bounds D w.trees)
+  | .big _ U X s w => U.Fit ∧ X.Fit ∧ s.Fit ∧ w.Fit
+--- PureTree:66
+def Wd.Fit : Wd → Prop
+  | .one s => s.Fit
+  | .put s X => s.Fit ∧ X.Fit
+  | .sm s _ _ => s.Fit
+  | .cat a b => a.Fit ∧ b.Fit
+  | .cap s a => s.Fit ∧ a.Fit
+  | .inn s a => s.Fit ∧ a.Fit
+  | .ptr s a b => s.Fit ∧ a.Fit ∧ b.Fit
+  | .ovr s a _ _ => s.Fit ∧ a.Fit
+  | .nst s a b c => s.Fit ∧ a.Fit ∧ b.Fit ∧ c.Fit
+  | .hi s w _ => s.Fit ∧ w.Fit
+  | .mk s w _ _ => s.Fit ∧ w.Fit
+--- PureEx:26
+/-- No `nst` and no `hi` in the tree, at any depth; `ptr` may occur. -/
+def Tr.Soft : Tr → Prop
+  | .leaf _ _ => True
+  | .src _ => True
+  | .stub U => U.Soft
+  | .row _ U s w => U.Soft ∧ s.Soft ∧ w.Soft ∧ w.SoftIn
+  | .big _ U X s w => U.Soft ∧ X.Soft ∧ s.Soft ∧ w.Soft ∧ w.SoftIn
+--- PureWord:253
+/-- Neither `nst` nor `hi`; `ptr` is allowed. -/
+def Wd.Soft : Wd → Prop
+  | .cat a b => a.Soft ∧ b.Soft
+  | .cap _ a => a.Soft
+  | .inn _ a => a.Soft
+  | .ptr _ a b => a.Soft ∧ b.Soft
+  | .ovr _ a _ _ => a.Soft
+  | .mk _ w _ _ => w.Soft
+  | .nst _ _ _ _ => False
+  | .hi _ _ _ => False
+  | _ => True
+--- PureNot:390
+/-- **The three constructors are not redundant.** `holeT` is described, and no described tree free of `ptr`, `nst`
+and `hi` has its rows. -/
+theorem not_redundant : ¬ ∀ t : Tr, t.desc.isSome = true →
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc.isSome = true ∧ t'.Pure
+--- PureNot:302
+/-- **No described tree whose last word is free of `ptr`, `nst` and `hi` has the rows of `holeT`.** -/
+theorem hole_last_word (t : Tr) (p : t.Last) (h : t.desc.isSome = true) : t.rows ≠ holeT.rows
+--- PureNot:396
+/-- For the trees of the class `Fit` they are. -/
+theorem redundant_fit (t : Tr) (h : t.desc.isSome = true) (f : t.Fit) :
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc = t.desc ∧ t'.Pure
+--- PureEx:79
+/-- **`ptr` is redundant without any condition.** -/
+theorem redundant_ptr (t : Tr) (h : t.desc.isSome = true) (f : t.Soft) :
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc = t.desc ∧ t'.Pure
+--- PureEx:105
+/-- **An amount does not give `FineW`.** -/
+theorem amount_not_fine : ∃ (U : Tr) (s : Sp) (w : Wd) (D : Desc) (k : SKey) (c : Cnf), U.desc = some D ∧
+    s.key = some k ∧ w.inc D k = some c ∧ (Tr.row .cls U s w).desc.isSome = true ∧ ¬ w.FineW
+--- PureWord:213
+/-- **The same rows, the same amount, no `ptr`, `nst`, `hi`**, over a base that bounds the parts and letters. -/
+theorem amount_plain (ok : D.Ok) (at' : AtT D.rank j) (g : KGoodS k) (jl : Jumps L (fnS k)) : ∀ (e : Wd) {c : Cnf},
+    e.San (lowA D) → e.inc D k = some c → ∃ e', Swap D k c e e'
+--- PureHole:39
+def holeT : Tr := .row .opn sd topS holeW
+--- PureHole:41
+theorem holeT_desc : holeT.desc.isSome = true
+--- PureNot:402
+theorem holeT_not_fit : ¬ holeT.Fit
+--- PureLow:88
+/-- **The amount does not change over a larger base.** -/
+theorem inc_mono (ok : D.Ok) (okN : N.Ok) (le : D.rank ≤ N.rank) : ∀ (e : Wd) {k : SKey} {c : Cnf},
+    e.inc D k = some c → e.inc N k = some c
+  | .one s, k, c, h => by
+    rw [Wd.inc] at h ⊢
+    obtain ⟨k',hk,h⟩
+--- PureLow:285
+theorem inc_up : ∀ (e : Wd) {k : SKey} {c : Cnf}, KGoodS k → e.inc D k = some c → e.San (lowA D) →
+    UpOK D (e.inc D) k c
+  | .one s, k, c, g, h, sm => by
+    rw [Wd.inc] at h
+    obtain ⟨k1,hk,h⟩
+--- PureWord:276
+/-- **`ptr` is not needed, with the same amount over every base.** -/
+theorem soft_amount (D : Desc) : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.Soft → e.San A → e.inc D k = some c →
+    e.norm.inc D k = some c
+  | .one _, _, _, _, _, h => h
+  | .put _ _, _, _, _, _, h => h
+  | .sm _ _ _, _, _, _, _, h => h
+  | .cat a b, k, c, q, sm, h => by
+    rw [Wd.San] at sm
+    rw [Wd.inc] at h
+    obtain ⟨x,hx,h⟩
+--- PureNot:57
+theorem key_tri (g : KGoodS k) (g' : KGoodS k') : SLt k k' ∨ k = k' ∨ SLt k' k
+--- PureRows:138
+theorem word_ref (h : e.inc D k = some c) (g : 4 < j) {r : Row × ℕ} (m : r ∈ e.den j) {y : ℕ} (hy : y ∈ r.1) :
+    y < 5 ∨ j ≤ y
+--- PureNorm:28
+/-- The conditions on the shape of a word, and a condition `A` on each single step with its letter. -/
+def Wd.San (A : Wd → Prop) : Wd → Prop
+  | .one s => A (.one s)
+  | .put s X => A (.put s X)
+  | .sm s X n => A (.sm s X n)
+  | .cat a b => a.San A ∧ b.San A
+  | .cap _ a => a.San A
+  | .inn _ a => a.San A
+  | .ptr _ a b => a.San A ∧ b.San A
+  | .ovr _ a X n => (∃ f, smallG n X = some f ∧ f ≠ 0) ∧ a.San A
+  | .nst _ a b c => (a.San A ∧ b.San A) ∧ c.San A
+  | .hi _ w N => N+2 ≤ w.wide ∧ w.San A
+  | .mk _ w p _ => (w.dS p).isSome = true ∧ w.San A
+--- PureTop:50
+/-- `LowAt` for a word that is one step with or without a letter. -/
+def lowA (D : Desc) : Wd → Prop
+  | .one s => LowAt D s [(none,0)]
+  | .put s X => ∃ w, X.desc.bind asExpr = some w ∧ LowAt D s [(some w,0)]
+  | .sm s X n => ∃ f, smallG n X = some f ∧ LowAt D s [(none,f)]
+  | _ => True
+===== U1
+--- UniqOut:691
+/-- **The canonical tape `canonG` of a tape in the class need not be in the class.** -/
+theorem canonG_outside : ∃ P Q N, TreeIn P ∧ (∀ n, N ≤ n → canonG n P = some Q) ∧ ¬ TreeIn Q
+--- UniqImage:504
+/-- **The descriptions of trees are exactly the well-formed attained ones.** -/
+theorem attained_iff (D : Desc) : (∃ s : Tr, s.desc = some D) ↔ D.Ok ∧ Att D
+--- UniqImage:576
+/-- **The ranks of the class** are the ranks of the attained descriptions, each taken by its canonical tape. -/
+theorem class_ranks : (∃ P, TreeIn P ∧ HasRankRaw P x) ↔ ∃ D : Desc, D.Ok ∧ Att D ∧ D.rank = x
+--- UniqOut:708
+/-- The index `ω^ω+1`. -/
+theorem succ_out : ¬ ∃ s : Tr, s.desc = some (.low (powN omegaNote + NONote.ofNat 1))
+--- UniqOut:741
+theorem empty_out : (pureD emptyE).Ok ∧ ¬ ∃ s : Tr, s.desc = some (pureD emptyE)
+--- UniqOut:680
+/-- **The tape that `canonG` writes for this rank is not in the class.** -/
+theorem outer_out : ¬ TreeBase (tapeD (pureD outerE))
+--- UniqImage:514
+/-- The canonical tape of a tape of the class, plain form. -/
+def canonW (n : ℕ) (P : Pat) : Option Pat :=
+  if P = stem ++ P.drop 3 then (treeG n (P.drop 3)).map fun D => stem ++ tapeW D else none
+--- UniqImage:508
+/-- **The canonical tree of a tree**: same description, and rows that depend on the description only. -/
+theorem canonT (s : Tr) (h : s.desc = some D) :
+    (treeW D).desc = some D ∧ (treeW D).rows = tapeW D ∧ TreeBase (tapeW D)
+--- UniqImage:533
+/-- **The canonical tape is in the class and has the same rank.** -/
+theorem canonW_sound {Q : Pat} (h : canonW n P = some Q) :
+    TreeIn Q ∧ ∃ x, HasRankRaw P x ∧ HasRankRaw Q x ∧ Valid Q
+--- UniqImage:542
+/-- It exists for the whole class, with one value at every large enough budget. -/
+theorem canonW_settles (h : TreeIn P) : ∃ Q N, TreeIn Q ∧ ∀ n, N ≤ n → canonW n P = some Q
+--- UniqImage:553
+/-- **Two tapes of the class have the same rank exactly when their canonical tapes are equal.** -/
+theorem canonW_iff {Q P' Q' : Pat} {m : ℕ} (h : canonW n P = some Q) (h' : canonW m P' = some Q')
+    (hx : HasRankRaw P x) (hy : HasRankRaw P' y) : x = y ↔ Q = Q'
+--- UniqImage:571
+/-- **The canonical tape of a canonical tape is itself.** -/
+theorem canonW_idem {Q Q' : Pat} {m : ℕ} (h : canonW n P = some Q) (h' : canonW m Q = some Q') : Q' = Q
+--- UniqTree:97
+/-- **The canonical tree of a description.** -/
+def treeW (D : Desc) : Tr :=
+  if (D.sum.all fun d => d.1.isSome || decide (0 < d.2)) = true then
+    match D.sum with
+    | [] => .leaf (tapeW D) 0
+    | (o,e)::t => .row .opn (.leaf (Product.advance atomRows) 0) .eps
+        (wordW .eps (letW .eps (o.map treeE) e) t)
+  else .leaf (tapeW D) 0
+--- UniqTree:94
+/-- The canonical tape of a description. -/
+def tapeW (D : Desc) : Pat := blkWS epsStep (Product.advance atomRows) D.sum
+--- UniqTree:56
+/-- **The attained descriptions.** -/
+def Att : Desc → Prop
+  | .low f => f.repr < (ω:O)^(ω:O) ∨ Order.IsSuccLimit f.repr
+  | .idx c => HeldS c
+--- UniqTree:38
+def HeldS : Cnf → Prop
+  | [] => True
+  | (none,_)::t => HeldS t
+  | (some w,_)::t => Held w ∧ HeldS t
+--- UniqOut:252
+/-- **A property that passes to moves with a nonempty sum holds in a description if it holds for
+all literal leaves inside the rows.** -/
+theorem Tr.her (her : Her H) (src : ∀ p : Src, H (form p.term)) : ∀ (s : Tr) {D : Desc}, s.desc = some D →
+    LC H s.rows → DH H D
+  | .leaf U n, D, h, l => by
+    rw [Tr.desc] at h
+    rw [Tr.rows] at l
+    unfold leafG at h
+    cases e : describe (epsStep 5) (stem ++ U) with
+    | some w =>
+      rw [e] at h
+      obtain rfl
+--- UniqOut:600
+/-- The move with an empty sum. -/
+def outerE : Expr := .move 0 .seed innerE []
+--- NOT IN THESE MODULES: pureD
+--- UniqOut:732
+/-- The move with an empty sum over it. -/
+def emptyE : Expr := .move 0 smallE .seed []
+--- NOT IN THESE MODULES: TreeIn
+===== W2
+--- WqoTape:45
+/-- **The covering of tapes**: the canonical trees of the two descriptions embed. -/
+def cov (U V : Pat) : Bool := match descT U, descT V with
+  | some D, some E => (treeW D).le (treeW E)
+  | _, _ => false
+--- WqoTape:61
+/-- **No choice of trees**: for all described trees of the two tapes the value is that of their
+descriptions. -/
+theorem cov_trees {s t : Tr} (hs : s.desc = some D) (ht : t.desc = some E) :
+    cov s.rows t.rows = (treeW D).le (treeW E)
+--- WqoTape:64
+theorem cov_class (h : cov U V = true) : TreeBase U ∧ TreeBase V
+--- WqoTape:68
+theorem cov_refl_iff (U : Pat) : cov U U = true ↔ TreeBase U
+--- WqoTape:74
+theorem cov_trans (h : cov U V = true) (k : cov V W = true) : cov U W = true
+--- WqoTape:82
+/-- **A well-quasi-order on the class.** -/
+theorem cov_wqo (f : ℕ → Pat) (h : ∀ n, TreeBase (f n)) : ∃ i j, i < j ∧ cov (f i) (f j) = true
+--- WqoTape:88
+/-- **Monotone for the ranks.** -/
+theorem cov_rank (h : cov U V = true) (a : HasRankRaw (stem ++ U) x) (b : HasRankRaw (stem ++ V) y) :
+    x ≤ y
+--- WqoTape:96
+/-- Covering in both directions is equality of the ranks: `cov` is a partial order on the ranks of
+the class. -/
+theorem cov_equiv (hU : TreeBase U) (hV : TreeBase V) (a : HasRankRaw (stem ++ U) x)
+    (b : HasRankRaw (stem ++ V) y) : (cov U V = true ∧ cov V U = true) ↔ x = y
+--- WqoTape:144
+/-- **The covering with the rows.** -/
+def covT (U V : Pat) : Bool := cov U V && rowsLe U V
+--- WqoTape:193
+theorem covT_refl_iff (U : Pat) : covT U U = true ↔ TreeBase U
+--- WqoTape:197
+theorem covT_trans (h : covT U V = true) (k : covT V W = true) : covT U W = true
+--- WqoTape:235
+/-- **A partial order on the tapes of the class.** -/
+theorem covT_antisymm (h : covT U V = true) (k : covT V U = true) : U = V
+--- WqoTape:204
+theorem covT_wqo (f : ℕ → Pat) (h : ∀ n, TreeBase (f n)) : ∃ i j, i < j ∧ covT (f i) (f j) = true
+--- WqoTape:201
+theorem covT_rank (h : covT U V = true) (a : HasRankRaw (stem ++ U) x) (b : HasRankRaw (stem ++ V) y) :
+    x ≤ y
+--- WqoTape:141
+/-- The rows of one tape embed in those of the other. -/
+def rowsLe (U V : Pat) : Bool := subL rowLe U V
+--- WqoPick:286
+def own (U V : Pat) : Bool := match pickTr U, pickTr V with
+  | some s, some t => s.le t
+  | _, _ => false
+--- WqoPick:256
+/-- **The tree of a tape**: the fast reader first, then the enumeration. -/
+def pickTr (U : Pat) : Option Tr :=
+  ((guessT 60 (U.length+1) U).filter (isTr U)).orElse fun _ =>
+    if h : TreeBase U then (treesN (Nat.find (found h))).ts.find? (isTr U) else none
+--- WqoPick:270
+/-- **It answers exactly on the class.** -/
+theorem pickTr_iff (U : Pat) : (pickTr U).isSome = true ↔ TreeBase U
+--- WqoPick:261
+/-- The chosen tree has the rows of the tape and a description. -/
+theorem pickTr_spec {s : Tr} (h : pickTr U = some s) : s.rows = U ∧ s.desc.isSome = true
+--- WqoPick:303
+theorem own_refl_iff (U : Pat) : own U U = true ↔ TreeBase U
+--- WqoPick:312
+theorem own_trans (h : own U V = true) (k : own V W = true) : own U W = true
+--- WqoPick:319
+theorem own_wqo (f : ℕ → Pat) (h : ∀ n, TreeBase (f n)) : ∃ i j, i < j ∧ own (f i) (f j) = true
+--- WqoPick:324
+theorem own_rank (h : own U V = true) (a : HasRankRaw (stem ++ U) x) (b : HasRankRaw (stem ++ V) y) :
+    x ≤ y
+--- WqoPick:299
+theorem own_tapes (h : own U V = true) : TapeLe U V
+--- WqoTapeEx:41
+/-- The bracketing of a word. -/
+theorem split_cat : Apart (Tr.row .cls sd ins1 (.cat (.cat aW aW) aW)) (Tr.row .cls sd ins1 (.cat aW (.cat aW aW)))
+--- WqoTapeEx:44
+/-- An open row over an open row, or one row with the longer word. -/
+theorem split_row : Apart (Tr.row .opn (Tr.row .opn sd ins1 pW) ins1 pW) (Tr.row .opn sd ins1 (.cat pW pW))
+--- WqoTapeEx:50
+/-- A literal leaf. -/
+theorem split_leaf : Apart lowT (.leaf lowT.rows 3)
+--- WqoTapeEx:52
+/-- A closing row as `cap` and as a letter. -/
+theorem split_cap : Apart (Tr.row .cls sd ins1 (.cap ins1 aW)) (Tr.row .cls sd ins1 (.ovr ins1 aW [nodeRow 3 4] 1))
+--- WqoForce:141
+/-- **A relation on tapes that keeps the embedding of trees and does not separate tapes of equal rank
+is the order of the ranks**, at every tape `V` of a description with positive digits. -/
+theorem only_ranks (R : Pat → Pat → Prop) (tr : ∀ {U V W}, R U V → R V W → R U W)
+    (emb : ∀ {s t : Tr}, s.desc.isSome = true → t.desc.isSome = true → s.le t = true → R s.rows t.rows)
+    (eqv : ∀ {U V : Pat} {x : O}, TreeBase U → TreeBase V → HasRankRaw (stem ++ U) x →
+      HasRankRaw (stem ++ V) x → R U V)
+    (hU : TreeBase U) (hV : descT V = some E) (p : Pos E.sum)
+    (a : HasRankRaw (stem ++ U) x) (b : HasRankRaw (stem ++ V) y) (h : x ≤ y) : R U V
+--- WqoForce:77
+/-- The condition holds for every description at or above the seed `C`, and for a limit below. -/
+theorem sum_pos (ok : D.Ok) (h : ∀ f, D = .low f → Order.IsSuccLimit f.repr) : Pos D.sum
+--- WqoForce:84
+/-- **Every described tree embeds in a tree of each larger attained description** (with positive
+digits). -/
+theorem Tr.grow {s : Tr} (hs : s.desc = some D) (ok : E.Ok) (at' : Att E) (p : Pos E.sum)
+    (h : D.rank ≤ E.rank) : ∃ t : Tr, t.desc = some E ∧ s.le t = true
+--- WqoTapeEx:73
+/-- **The embedding of trees is not kept**: `letT` embeds in `bigT` and is not covered. -/
+theorem cov_not_trees : letT.le bigT = true ∧ cov letT.rows bigT.rows = false
+--- WqoTapeEx:68
+/-- **Not the order of the ranks**: `letT` has a smaller rank than `nestT` and is not covered. -/
+theorem cov_not_ranks : cov letT.rows nestT.rows = false ∧
+    (letT.desc.bind fun D => nestT.desc.map fun E => cmpG D E) = some .lt
+--- WqoTapeEx:77
+/-- `cov` covers more in other places: these two tapes have the same rank. -/
+theorem trees_not_cov : cov mixT.rows rowOne.rows = true ∧ mixT.le rowOne = false
+--- WqoPick:337
+/-- `row` and `big`, and the marked steps, make no difference. -/
+theorem le_marks (o : Op) (U X : Tr) (s s' : Sp) (w : Wd) :
+    (Tr.row o U s w).le (.row o U s' w) = true ∧ (Tr.row o U s w).le (.big o U X s' w) = true ∧
+    (Tr.big o U X s w).le (.row o U s' w) = true ∧ (Tr.big o U X s w).le (.big o U X s' w) = true
+===== L2
+--- LeafAsk:45
+def leafF (P : Pat) : Option Ot :=
+  ((noteFor P).map fun m => .ofTm (Compose.Tm.ofNote m.1)).orElse fun _ =>
+    if P = stem ++ P.drop 3 then
+      ((descT (P.drop 3)).map fun D => .ep D .z).orElse fun _ =>
+        (Compose.Tm.expo (pathQ (rowsFuel (P.drop 3).length)) ((P.drop 3).length+1) (P.drop 3)).map
+          fun A => .pw (.ofTm A) .z
+    else none
+--- LeafAsk:205
+def askF : ℕ → Pat → Ans
+  | 0, _ => none
+  | k+1, P => if OmegaLinedSeeds.patternSyntax P = true then
+      match leafF P with
+      | some t => some (some t)
+      | none => (omegaA (askF k) P).or fun _ => (firstA (sumA (askF k) P) P.length).or
+          fun _ => backA (askF k) P
+    else some none
+--- LeafAsk:343
+/-- The closure of the tapes read by `leafF` under isolated sums, ω-pointers and unary calls. -/
+inductive OrdL : Pat → Prop
+  | leaf {P : Pat} (h : (leafF P).isSome = true) : OrdL P
+  | add {U D : Pat} (u : OrdL U) (v : OrdL (base++D)) (s : Stable U) (h : Isolated D) :
+      OrdL (inflate U D)
+  | times {D : Pat} (u : OrdL (base++D)) (s : Stable (base++D)) (h : Isolated D)
+      (l : 0 < D.length) : OrdL (omegaPointer D)
+  | back {P Q : Pat} (q : OrdL Q) (v : Valid P) (w : Unary P Q) : OrdL P
+--- LeafAsk:491
+def Ends (P : Pat) : Prop := ∃ k, (askF k P).isSome = true
+--- LeafAsk:312
+theorem askF_mono {j k : ℕ} (l : j ≤ k) (P : Pat) : Ext (askF j P) (askF k P)
+--- LeafAsk:215
+/-- **A term that is read is the rank of the tape.** No hypothesis on the tape. -/
+theorem askF_sound : ∀ (k : ℕ) {P : Pat} {t : Ot}, askF k P = some (some t) → Ranks P t
+  | 0, _, _, h => by cases h
+  | k+1, P, t, h => by
+    have sound
+--- LeafAsk:443
+/-- Every tape that is read lies in the class. -/
+theorem askF_in : ∀ (k : ℕ) {P : Pat} {t : Ot}, askF k P = some (some t) → OrdL P
+  | 0, _, _, h => by cases h
+  | k+1, P, t, h => by
+    have ih
+--- LeafAsk:379
+/-- **No tape of the class gets the answer no.** -/
+theorem askF_ordL (h : OrdL P) : ∀ k, askF k P ≠ some none
+--- LeafAsk:514
+/-- **On every valid ranked tape some depth is enough**, whether the answer is yes or no. -/
+theorem askF_halts (v : Valid P) (r : Ranked P) : Ends P
+--- LeafAsk:369
+/-- **The class contains the whole closure `OrdZ`.** -/
+theorem OrdZ.toL (h : OrdZ P) : OrdL P
+--- LeafHalt:68
+/-- **The search says yes exactly on the class.** -/
+theorem readF_iff (h : Ends P) : (readF P h).isSome = true ↔ OrdL P
+--- LeafHalt:92
+def cmpF (P Q : Pat) (h : Ends P) (k : Ends Q) : Option Ordering :=
+  (readF P h).bind fun s => (readF Q k).map fun t => s.cmp t
+--- LeafHalt:96
+/-- **Correct whenever it answers.** -/
+theorem cmpF_spec (h : Ends P) (k : Ends Q) {o : Ordering} (e : cmpF P Q h k = some o)
+    (r : HasRankRaw P x) (s : HasRankRaw Q y) : o.Compares x y
+--- LeafHalt:106
+/-- **It answers exactly on pairs of the class.** -/
+theorem cmpF_class (h : Ends P) (k : Ends Q) :
+    (cmpF P Q h k).isSome = true ↔ OrdL P ∧ OrdL Q
+--- LeafHalt:112
+/-- The comparison of two tapes of the class. -/
+def cmpL (P Q : Pat) (p : OrdL P) (q : OrdL Q) : Ordering :=
+  (cmpF P Q p.ends q.ends).get ((cmpF_class _ _).mpr ⟨p,q⟩)
+--- LeafHalt:116
+/-- **Total and exact on the class.** -/
+theorem cmpL_spec (p : OrdL P) (q : OrdL Q) :
+    ∃ a b, HasRankRaw P a ∧ HasRankRaw Q b ∧ (cmpL P Q p q).Compares a b
+--- LeafHalt:82
+/-- On valid ranked tapes. -/
+def decRanked (v : Valid P) (r : Ranked P) : Decidable (OrdL P) := decOrdL (ends_ranked v r)
+--- LeafHalt:79
+/-- **The class is decided wherever the search ends.** -/
+def decOrdL (h : Ends P) : Decidable (OrdL P) := decidable_of_iff _ (readF_iff h)
+--- LeafHalt:85
+/-- On all tapes, if every valid tape is ranked. -/
+@[reducible] def decAll (all : ∀ P, Valid P → Ranked P) : DecidablePred OrdL := fun P =>
+  if v : OmegaLinedSeeds.patternSyntax P = true then
+    decRanked (valid_iff_syntax.mpr v) (all P (valid_iff_syntax.mpr v))
+  else isFalse fun h => v (valid_iff_syntax.mp h.valid)
+--- LeafNamed:37
+/-- The first name found. -/
+def nameL (P : Pat) (h : ∃ n, (nameZ n P).isSome = true) : CutAddr :=
+  (nameZ (Nat.find h) P).get (Nat.find_spec h)
+--- LeafNamed:41
+/-- **It is a name of the rank.** -/
+theorem nameL_spec (h : JointInput WideZ P) (t : Target P x) :
+    denotesE epsStep (nameL P (nameZ_some h t)) x
+--- LeafNamed:54
+/-- **The same on the recursive class.** -/
+theorem treeL_spec (h : TreeIn P) :
+    ∃ x, HasRankRaw P x ∧ denotesE epsStep (treeL P (treeC_some h)) x
+--- LeafChain:100
+/-- **The rows of the image of a transient call.** -/
+theorem M_length_le (v : Valid P) (h : M P = some Q) : Q.length ≤ growL P.length
+--- LeafChain:90
+def growL (L : ℕ) : ℕ := 2*L*(2*L+1)
+--- LeafChain:112
+/-- The image after `k` unary calls. -/
+def uch : ℕ → Pat → Option Pat
+  | 0, P => some P
+  | k+1, P => (childOf P).bind (uch k)
+--- LeafChain:127
+/-- **The rows of every image, from the tape and the number of calls.** -/
+theorem uch_length : ∀ (k : ℕ) {P Q : Pat}, Valid P → uch k P = some Q →
+    Q.length ≤ growL^[k] P.length
+  | 0, _, _, _, h => by cases h; exact le_rfl
+  | k+1, P, Q, v, h => by
+    obtain ⟨R,c,h⟩
+--- LeafChain:136
+theorem uch_ends (v : Valid P) (r : Ranked P) : ∃ k, uch k P = none
+--- LeafChain:161
+/-- **All images on the chain are bounded by the tape and the number found.** -/
+theorem chain_images (v : Valid P) (h : ∃ k, uch k P = none) (e : uch k P = some Q) :
+    k < moves P h ∧ Q.length ≤ growL^[moves P h] P.length
+--- LeafChain:192
+/-- **A bound by the number of rows exists** for all ranked tapes; it is not computed here. -/
+theorem uniform_moves (L : ℕ) : ∃ B, ∀ P, Valid P → Ranked P → P.length ≤ L → uch B P = none
+--- LeafChain:178
+/-- The same for `OrdZ`. -/
+theorem OrdZ.chain : ∀ (k : ℕ) {P Q : Pat}, Valid P → uch k P = some Q → OrdZ Q → OrdZ P
+  | 0, _, _, _, h, q => by cases h; exact q
+  | k+1, _, _, v, h, q => by
+    obtain ⟨R,c,h⟩
+--- LeafChain:171
+/-- A tape whose chain meets the class lies in the class. -/
+theorem OrdL.chain : ∀ (k : ℕ) {P Q : Pat}, Valid P → uch k P = some Q → OrdL Q → OrdL P
+  | 0, _, _, _, h, q => by cases h; exact q
+  | k+1, _, _, v, h, q => by
+    obtain ⟨R,c,h⟩
+--- LeafLong:39
+theorem t4_chain : uch 376 T4 = some base
+--- LeafLong:61
+theorem moves_three {B : ℕ} (b : ∀ P, Valid P → Ranked P → P.length ≤ 3 → uch B P = none) :
+    20 ≤ B
+--- LeafLong:64
+theorem moves_four {B : ℕ} (b : ∀ P, Valid P → Ranked P → P.length ≤ 4 → uch B P = none) :
+    377 ≤ B
+--- LeafLong:84
+theorem n4_out : ¬ OrdZ N4
+===== U2
+--- UniqTotal:32
+/-- **The canonical tape of a tape of the class.** -/
+def canonF (P : Pat) : Option Pat :=
+  if P = stem ++ P.drop 3 then (descT (P.drop 3)).map fun D => stem ++ tapeW D else none
+--- UniqTotal:52
+/-- **It answers exactly on the class.** -/
+theorem canonF_class (P : Pat) : (canonF P).isSome = true ↔ TreeIn P
+--- UniqTotal:63
+/-- **The value is in the class, valid, and has the rank of the argument.** -/
+theorem canonF_sound (h : canonF P = some Q) :
+    TreeIn Q ∧ Valid Q ∧ ∃ x, HasRankRaw P x ∧ HasRankRaw Q x
+--- UniqTotal:70
+theorem canonF_rank (h : canonF P = some Q) : HasRankRaw P x ↔ HasRankRaw Q x
+--- UniqTotal:75
+/-- **Equal ranks exactly for equal values.** -/
+theorem canonF_iff (h : canonF P = some Q) (h' : canonF P' = some Q') (hx : HasRankRaw P x)
+    (hy : HasRankRaw P' y) : x = y ↔ Q = Q'
+--- UniqTotal:89
+/-- **The value is its own value.** -/
+theorem canonF_idem (h : canonF P = some Q) : canonF Q = some Q
+--- UniqTotal:95
+/-- It is the common value of `canonW` at all large budgets. -/
+theorem canonF_canonW (h : canonF P = some Q) : ∃ N, ∀ n, N ≤ n → canonW n P = some Q
+--- UniqStay:413
+/-- **The tape written by `tapeD` is in the class exactly under these two conditions.** -/
+theorem tapeD_in (ok : D.Ok) : TreeBase (tapeD D) ↔ Att D ∧ Fr D
+--- UniqStay:84
+/-- No move with an empty sum contains an infinite exponent. -/
+def Fr : Desc → Prop
+  | .low _ => True
+  | .idx c => frS c = true
+--- NOT IN THESE MODULES: frS
+--- UniqStay:431
+/-- **`canonG` stays in the class exactly for the descriptions with `Fr`.** -/
+theorem canonG_in (h : canonG n P = some Q) (k : TreeIn P) :
+    ∃ D, descT (P.drop 3) = some D ∧ Q = stem ++ tapeD D ∧ (TreeIn Q ↔ Fr D)
+--- UniqLit:259
+/-- **All literal tapes inside a canonical tape have finite exponents only.** -/
+theorem tapeD_lc (D : Desc) : LC (fun w => loB w = true) (tapeD D)
+--- UniqTotal:116
+/-- **The canonical tape is not a shortest tape of the class with its rank**: 10 rows after the stem against 5. -/
+theorem seed_short : ∃ P Q x, TreeIn P ∧ canonF P = some Q ∧ HasRankRaw P x ∧ HasRankRaw Q x ∧
+    P.length = 8 ∧ Q.length = 13
+--- UniqTotal:108
+/-- A description that is one expression has a tape in the class with five rows less. -/
+theorem tapeW_long (h : GoodE w) (f : Held w) : TreeBase (blkW w) ∧ Reads (blkW w) (pureD w) ∧
+    (tapeW (pureD w)).length = (blkW w).length + 5
+--- UniqPat:612
+/-- **Every canonical tape has the property.** -/
+theorem tapeD_pt (D : Desc) : Pt (tapeD D)
+--- UniqLit:111
+/-- **The word of a literal tape inside such rows has links to the last letter only.** -/
+theorem word_flat {K : ℕ → Pat} {L : ℕ → Pat} (hL : HdT L) (hU : 0 < U.length)
+    (hK : ∀ p, p < d → D p = Product.placed L (K p) (slot U)) (al : Allowed (lower d w)) (hX : Pt X)
+    (e : Emb (PointerCover.Stack.build U D d w) X) (v : (PointerCover.Stack.build U D d w)[0]? = some (Nr 3 4)) :
+    ∀ (t s : Word) {o : Option ℕ}, w = s ++ t → Cur d s o → Fl d o (d+s.length) t
+  | [], _, _, _, _ => trivial
+  | p::t, s, o, hw, c => by
+    have hD : ∀ p, p < d → 0 < (D p).length
+--- UniqFlat:224
+/-- **The sum of a word with links to the last letter only has finite exponents.** -/
+theorem flat_lo {w : Word} (kids : Fin d → Expr) (h : Fl d none d w)
+    (hk : ∀ p (h : p < d), p ∈ w → loB (kids ⟨p,h⟩) = true) :
+    loS (scriptToCnf d kids (Script.read d w)) = true
+===== B2
+--- NOT IN THESE MODULES: nextOf
+--- BasesNext:34
+/-- **`nextOf G` is constant on `[e, nextOf G e)`.** -/
+theorem nextOf_window (v : IsNormal G) (l : e ≤ x) (h : x < nextOf G e) : nextOf G x = nextOf G e
+--- BasesNext:73
+/-- **The next value on names.** -/
+def nextR (T : ℕ → Pat) (w : Table) (f : ℕ) (i : CutAddr) : Option CutAddr :=
+  firstSome (windowHit T w i f) f
+--- BasesNext:97
+/-- **Soundness, for every table.** -/
+theorem nextR_sound (g : Jumps T F) (k : IsNormal G) (h : TableOk T G w) (d : denotesE T i x)
+    (e : nextR T w f i = some j) : denotesE T j (nextOf G x)
+--- BasesNext:118
+/-- **It settles on every covered name.** -/
+theorem nextR_settles (g : Jumps T F) (k : IsNormal G) (h : TableOk T G w) (d : denotesE T i x)
+    (c : Covers T G w x) : ∃ j, Settles (fun f => nextR T w f i) j ∧ denotesE T j (nextOf G x)
+--- BasesNext:132
+/-- Conversely it answers only on covered names. -/
+theorem nextR_covers (g : Jumps T F) (h : TableOk T G w) (d : denotesE T i x)
+    (e : nextR T w f i = some j) : Covers T G w x
+--- BasesNext:51
+/-- **A name of the next value always exists**, at every supported base and for every named `x`. -/
+theorem next_exists (g : Jumps T F) (d : denotesE T i x) : ∃ k, denotesE T k (nextOf F x)
+--- BasesNext:480
+/-- **Below the height a table covering everything exists** (by choice, so this one is not a program). -/
+theorem fullTab_exists (g : Jumps T F) : ∃ w, TableOk T F w ∧ ∀ x < height F, Covers T F w x
+--- BasesNext:60
+/-- Every pair names some `e` and `nextOf G e`, and answers stay when the budget grows. -/
+structure TableOk (T : ℕ → Pat) (G : O → O) (w : Table) : Prop where
+  sound : ∀ {n f p}, w n f = some p → ∃ e, denotesE T p.1 e ∧ denotesE T p.2 (nextOf G e)
+  mono : ∀ {n f f' p}, f ≤ f' → w n f = some p → w n f' = some p
+--- BasesNext:175
+/-- The table of one pair, for the interval below the first value: names of 0 and of `G 0`. -/
+def firstTab (T : ℕ → Pat) (a : ℕ → Option CutAddr) : Table := fun _ f =>
+  (termName T f z).bind fun i => (a f).map fun j => (i,j)
+--- BasesNext:255
+/-- **The standard table**, for a base `S` and names over `T`: the steps of `S` over all index runs of `S`
+from the self-position bases of the cone of `T`. -/
+def stdTab (S T : ℕ → Pat) : Table := fun n f =>
+  (Encodable.decode (α:=Digits) n.unpair.2).bind fun ds =>
+    if digitsOk T f ds = true then
+      tapePair T f (emitDigits S (posBase T n.unpair.1) ds) (emitDigits S (posBase T n.unpair.1) ds ++
+        S (slot (emitDigits S (posBase T n.unpair.1) ds)))
+    else none
+--- BasesNext:357
+/-- **From each self-position base `z = zr F n` up to `G (offset G z + z)`** the standard table covers every
+point. `zr F 0 = C`. -/
+theorem stdTab_band (g : Jumps T F) (k : Jumps S G) (fs : Feeds S T) (n : ℕ) (lo : zr F n ≤ x)
+    (hi : x < G (offset G (zr F n) + zr F n)) : Covers T G (stdTab S T) x
+--- BasesNext:425
+/-- For the base itself and `n ≥ 1` the band is `[z, F (z+z))`. -/
+theorem stdTab_double (g : Jumps T F) (n : ℕ) (lo : zr F (n+1) ≤ x)
+    (hi : x < F (zr F (n+1) + zr F (n+1))) : Covers T F (stdTab T T) x
+--- BasesNext:394
+/-- The points answered by the standard table. -/
+def Band (F G : O → O) (x : O) : Prop :=
+  ∃ n, zr F n ≤ x ∧ x < G (offset G (zr F n) + zr F n)
+--- BasesNext:401
+/-- **A band is closed under the next value**, so steps can be repeated. -/
+theorem Band.next (g : Jumps T F) (v : IsNormal G) (h : Band F G x) : Band F G (nextOf G x)
+--- BasesNext:337
+/-- A step `S` whose feedback step is a prefix of the self-position step of `T`. -/
+def Feeds (S T : ℕ → Pat) : Prop := ∀ j, feed S j <+: movePosition T j
+--- BasesNext:473
+/-- **The gap of the two tables together is exactly `[G 0, C)` below `C`.** -/
+theorem pair_gap (g : Jumps T F) (k : Jumps S G) {a : ℕ → Option CutAddr}
+    (lo : G 0 ≤ x) (hi : x < coreBound) : ¬ Covers T G (bothTab (firstTab T a) (stdTab S T)) x
+--- BasesStep:32
+inductive BlkN (T : ℕ → Pat) (Ss : List (ℕ → Pat)) (Rs : List Rule) : Bool → Pat → O → Prop
+  | low {U : Pat} {x : O} (p : Blk Ss U x) (l : 0 < U.length) : BlkN T Ss Rs false U x
+  | eps {U : Pat} {x : O} (p : Blk Ss U x) (l : 0 < U.length) (e : (ω:O)^x = x) : BlkN T Ss Rs true U x
+  | pos {n : ℕ} {x : O} (h : Block (posBase T n) x) : BlkN T Ss Rs true (posBase T n) x
+  | step {r : Rule} {G : O → O} {U : Pat} {x : O} (m : r ∈ Rs) (s : Jumps r.1 G) (t : TableOk T G r.2)
+      (p : BlkN T Ss Rs true U x) (c : Covers T G r.2 x) :
+      BlkN T Ss Rs true (U++r.1 (slot U)) (nextOf G x)
+  | mul {b : Bool} {U V : Pat} {x y : O} (p : BlkN T Ss Rs b U x) (q : BlkN T Ss Rs true V y)
+      (l : x < y) : BlkN T Ss Rs true (product U V) y
+  | pow {b : Bool} {U V : Pat} {x y : O} (p : BlkN T Ss Rs b U x) (q : BlkN T Ss Rs true V y)
+      (l : x < y) : BlkN T Ss Rs true (layer 1 U V) y
+  | omega {b : Bool} {U : Pat} {x : O} (p : BlkN T Ss Rs b U x) :
+      BlkN T Ss Rs false (product U atomRows) (x*ω)
+--- BasesExt:254
+/-- **The extended composite inputs over `T`**: the old class, the tapes `stem ++ U` for blocks of `BlkN`,
+closed under sums, ω-pointers and unary calls backwards. -/
+inductive CompositeN (T : ℕ → Pat) (Ss : List (ℕ → Pat)) (Rs : List Rule) : Pat → Prop
+  | old {P : Pat} (c : CompositeAt T Ss P) : CompositeN T Ss Rs P
+  | block {b : Bool} {U : Pat} {x : O} (p : BlkN T Ss Rs b U x) : CompositeN T Ss Rs (stem++U)
+  | add {U D : Pat} (u : CompositeN T Ss Rs U) (v : CompositeN T Ss Rs (base++D))
+      (s : Stable U) (h : Isolated D) : CompositeN T Ss Rs (inflate U D)
+  | times {D : Pat} (u : CompositeN T Ss Rs (base++D)) (s : Stable (base++D))
+      (h : Isolated D) (l : 0 < D.length) : CompositeN T Ss Rs (omegaPointer D)
+  | back {P Q : Pat} (q : CompositeN T Ss Rs Q) (v : Valid P) (w : Unary P Q) : CompositeN T Ss Rs P
+--- BasesStep:30
+/-- Every rule has a supported base and a sound table over `T`. -/
+def RulesOk (T : ℕ → Pat) (Rs : List Rule) : Prop := ∀ r ∈ Rs, ∃ G, Jumps r.1 G ∧ TableOk T G r.2
+--- BasesExt:97
+/-- **Soundness, for every tape and every budget.** -/
+theorem nameN_sound (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs)
+    (h : nameN T Ss Rs f P = some i) : Valid P ∧ ∃ x, HasRankRaw P x ∧ denotesE T i x
+--- BasesExt:281
+/-- **All large budgets give the same name on the whole class.** -/
+theorem nameN_settles (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs)
+    (h : CompositeN T Ss Rs P) :
+    ∃ i x, Settles (fun f => nameN T Ss Rs f P) i ∧ HasRankRaw P x ∧ denotesE T i x
+--- BasesExt:103
+/-- **Any two tapes that it names are compared by their names.** -/
+theorem nameN_cmp (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (hr' : RulesOk T Rs')
+    (h : nameN T Ss Rs f P = some i) (h' : nameN T Ss Rs' f' Q = some j)
+    (r : HasRankRaw P x) (s : HasRankRaw Q y) : (cmpE T i j).Compares x y
+--- BasesExt:296
+/-- **The block rule.** A settled name of `nextOf G x` for `stem ++ U ++ S (slot U)`, for every marked
+block `U` of the class whose rank `x` the table of the rule covers. -/
+theorem step_settles (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) {r : Rule} (m : r ∈ Rs)
+    (s : Jumps r.1 G) (t : TableOk T G r.2) (p : BlkN T Ss Rs true U x) (c : Covers T G r.2 x) :
+    ∃ i, Settles (fun f => nameN T Ss Rs f (stem++(U++r.1 (slot U)))) i ∧
+      HasRankRaw (stem++(U++r.1 (slot U))) (nextOf G x) ∧ denotesE T i (nextOf G x)
+--- BasesExt:330
+/-- **At every supported base**: a fixed name `a` of `F 0` exists, and with it every tape
+`stem ++ U ++ T (slot U)` gets a settled name of `nextOf F x`, for the marked blocks `U` of rank `x` below
+`F 0` or in a band. -/
+theorem own_step (g : Jumps T F) (hs : Supported Ss) : ∃ a, denotesE T a (F 0) ∧
+    RulesOk T [ownRule T a] ∧ ∀ {U x}, BlkN T Ss [ownRule T a] true U x → (x < F 0 ∨ Band F F x) →
+    ∃ i, Settles (fun f => nameN T Ss [ownRule T a] f (stem++(U++T (slot U)))) i ∧
+      HasRankRaw (stem++(U++T (slot U))) (nextOf F x) ∧ denotesE T i (nextOf F x)
+--- BasesExt:346
+/-- **At a derived base** the first interval holds for every assembled block with an epsilon rank: the
+value is always `deriv F 0`, one fixed name. -/
+theorem derived_step (g : Jumps T F) (hs : Supported Ss) : ∃ a, denotesE (upgrade T) a (deriv F 0) ∧
+    ∀ {U x}, Blk Ss U x → 0 < U.length → (ω:O)^x = x →
+    ∃ i, Settles (fun f => nameN (upgrade T) Ss [ownRule (upgrade T) a] f
+        (stem++(U++upgrade T (slot U)))) i ∧
+      HasRankRaw (stem++(U++upgrade T (slot U))) (deriv F 0) ∧
+      denotesE (upgrade T) i (deriv F 0)
+--- BasesExt:360
+/-- **At the epsilon base**, for every base list: over an assembled block of epsilon rank (then
+`x < ε_(ω^ω)`) the step is already an assembled block, and `nameB` names it. -/
+theorem eps_step (g : Jumps T F) (hs : Supported Ss) (p : Blk Ss U x) (l : 0 < U.length)
+    (e : (ω:O)^x = x) : ∃ i, Settles (fun f => nameB T Ss f (stem++(U++epsStep (slot U)))) i ∧
+      HasRankRaw (stem++(U++epsStep (slot U))) (nextOf (fun a => ε_ a) x) ∧
+      denotesE T i (nextOf (fun a => ε_ a) x)
+--- BasesZeta:145
+/-- **The block rule at the first derived base is a program without unknown data.** -/
+theorem dBase_step (p : BlkN dBase dList [zetaRule] true U x)
+    (h : x < deriv (fun a => ε_ a) 0 ∨ Band (deriv fun a => ε_ a) (deriv fun a => ε_ a) x) :
+    ∃ i, Settles (fun f => nameN dBase dList [zetaRule] f (stem++(U++dBase (slot U)))) i ∧
+      HasRankRaw (stem++(U++dBase (slot U))) (nextOf (deriv fun a => ε_ a) x) ∧
+      denotesE dBase i (nextOf (deriv fun a => ε_ a) x)
+--- BasesZeta:182
+/-- **The translator on the raw tape of the rule**, run in the kernel. -/
+theorem zetaStep_is : nameN dBase dList [zetaRule] 6 (stem++zetaStep) = some zetaWalk
+--- BasesZeta:185
+theorem zetaWalk_rank : denotesE dBase zetaWalk (deriv (fun a => ε_ a) 0)
+--- BasesZeta:190
+/-- A step above `C`: `factorRows ++ dBase 8`. -/
+theorem coreStep_is : nameN dBase dList [zetaRule] 1
+    (stem++(factorRows++dBase (slot factorRows))) = some (0,[.cut 12])
+--- BasesZeta:195
+/-- The product, the power and the sum with a block of rank ε₀ on the left are absorbed. The sum gets
+another walk of the same rank. -/
+theorem zeta_absorbs : nameN dBase dList [zetaRule] 8 (stem++product rootZero zetaStep) = some zetaWalk ∧
+    nameN dBase dList [zetaRule] 8 (stem++layer 1 rootZero zetaStep) = some zetaWalk ∧
+    (nameN dBase dList [zetaRule] 16 (inflate (stem++rootZero) ((stem++zetaStep).drop 2))).map
+      (cmpE dBase · zetaWalk) = some .eq
+--- BasesZeta:172
+/-- **Same rank, different tapes.** -/
+theorem zetaStep_ne : zetaStep ≠ zetaRows
+--- BasesZeta:176
+/-- The search for a walk to the tape of the rule finds nothing with budget 40. (Whether the tape lies in the
+cone of `dBase` at all is not decided here.) -/
+theorem zetaStep_miss : endpointE dBase 40 (stem++zetaStep) = none
+--- BasesZeta:154
+/-- **The gap**: for `ζ ≤ x < C` this rule has no window, and the operation on names never answers. -/
+theorem zeta_gap (lo : deriv (fun a => ε_ a) 0 ≤ x) (hi : x < coreBound) {i : CutAddr}
+    (d : denotesE dBase i x) (f : ℕ) : nextR dBase zetaRule.2 f i = none
+--- BasesExt:382
+/-- The product and the power of any two blocks of the class have a name. For a new block on the left there
+is no program here: it would need the name of `ω^x` from the name of `x`. -/
+theorem products_named (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) {V : Pat} {c : Bool}
+    (p : BlkN T Ss Rs b U x) (q : BlkN T Ss Rs c V y) :
+    (HasRankRaw (stem++product U V) (x*y) ∧ ∃ i, denotesE T i (x*y)) ∧
+      HasRankRaw (stem++layer 1 U V) (x^y) ∧ ∃ i, denotesE T i (x^y)
+===== L3
+--- LeafSame:234
+/-- **The class of the budget-free reader is `OrdZ`.** -/
+theorem ordL_iff : OrdL P ↔ OrdZ P
+--- LeafSame:176
+/-- **The exponent reader accepts exactly the assembled blocks**, at a computed budget. -/
+theorem expo_iff (U : Pat) :
+    (expo (pathLeaf epsStep (rowsFuel U.length)) (U.length+1) U).isSome = true ↔
+      ∃ x, Assembled U x
+--- LeafSame:191
+/-- **Assembled blocks are decidable**, by one run without a budget. -/
+def decAssembled (U : Pat) : Decidable (∃ x, Assembled U x) :=
+  decidable_of_iff ((expo (pathQ (rowsFuel U.length)) (U.length+1) U).isSome = true)
+    (by rw [pathQ_eq]; exact expo_iff U)
+--- LeafSame:198
+/-- **What the leaf reader accepts.** -/
+theorem leafF_iff : (leafF P).isSome = true ↔
+    (Valid P ∧ Clear P) ∨ ∃ U, P = stem ++ U ∧ (TreeBase U ∨ ∃ x, Assembled U x)
+--- LeafSame:320
+/-- **The old reader answers at some budget and depth exactly on `OrdZ`.** -/
+theorem ordZ_iff : (∃ n k, (ordZ n k P).isSome = true) ↔ OrdZ P
+--- LeafSame:246
+/-- **`OrdZ` is decidable on valid ranked tapes.** -/
+def decRankedZ (v : Valid P) (r : Ranked P) : Decidable (OrdZ P) := decOrdZ (ends_ranked v r)
+--- LeafSame:243
+/-- `OrdZ` is decided wherever the search ends. -/
+def decOrdZ (h : Ends P) : Decidable (OrdZ P) := decidable_of_iff _ (readF_iffZ h)
+--- LeafSame:249
+/-- The total comparison on `OrdZ`, without a budget. -/
+def cmpZL (P Q : Pat) (p : OrdZ P) (q : OrdZ Q) : Ordering := cmpL P Q p.toL q.toL
+--- LeafSame:251
+theorem cmpZL_spec (p : OrdZ P) (q : OrdZ Q) :
+    ∃ a b, HasRankRaw P a ∧ HasRankRaw Q b ∧ (cmpZL P Q p q).Compares a b
+--- LeafSame:239
+theorem cmpF_classZ (h : Ends P) (k : Ends Q) : (cmpF P Q h k).isSome = true ↔ OrdZ P ∧ OrdZ Q
+--- LeafSame:330
+/-- **`OrdZ` lies in the class of the names**, `JointInput WideZ`. -/
+theorem OrdZ.joint (h : OrdZ P) : Joint.JointInput Joint.WideZ P
+--- LeafSame:340
+/-- **A name of the rank of every tape of `OrdZ` below the height**, without a budget. -/
+theorem OrdZ.name (h : OrdZ P) (t : Calc.Target P x) :
+    denotesE epsStep (Joint.nameL P (Joint.nameZ_some h.joint t)) x
+===== P2
+--- PureMin:503
+/-- With the constructors in `S`, used at every depth, every described tree has a described tree with the same rows. -/
+def Enough (S : Con → Prop) : Prop := ∀ t : Tr, t.desc.isSome = true →
+  ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc.isSome = true ∧ t'.Built S
+--- PureRed:50
+/-- All words of the tree, at every depth, are built with the constructors in `S`. -/
+def Tr.Built (S : Con → Prop) : Tr → Prop
+  | .leaf _ _ => True
+  | .src _ => True
+  | .stub U => U.Built S
+  | .row _ U s w => U.Built S ∧ s.Built S ∧ w.Built S
+  | .big _ U X s w => U.Built S ∧ X.Built S ∧ s.Built S ∧ w.Built S
+--- PureRed:59
+def Wd.Built (S : Con → Prop) : Wd → Prop
+  | .one s => S .one ∧ s.Built S
+  | .put s X => S .put ∧ s.Built S ∧ X.Built S
+  | .sm s _ _ => S .sm ∧ s.Built S
+  | .cat a b => S .cat ∧ a.Built S ∧ b.Built S
+  | .cap s a => S .cap ∧ s.Built S ∧ a.Built S
+  | .inn s a => S .inn ∧ s.Built S ∧ a.Built S
+  | .ptr s a b => S .ptr ∧ s.Built S ∧ a.Built S ∧ b.Built S
+  | .ovr s a _ _ => S .ovr ∧ s.Built S ∧ a.Built S
+  | .nst s a b c => S .nst ∧ s.Built S ∧ a.Built S ∧ b.Built S ∧ c.Built S
+  | .hi s w _ => S .hi ∧ s.Built S ∧ w.Built S
+  | .mk s w _ _ => S .mk ∧ s.Built S ∧ w.Built S
+--- PureMin:544
+/-- **Exactly which constructors are needed**: a set of constructors is enough if and only if it contains `put`, `cat`,
+`cap`, `ovr`, `hi`, `mk` and at least one of `one`, `sm`. -/
+theorem enough_iff (S : Con → Prop) : Enough S ↔
+    S .put ∧ S .cat ∧ S .cap ∧ S .ovr ∧ S .hi ∧ S .mk ∧ (S .one ∨ S .sm)
+--- PureRed:708
+/-- **Seven constructors are enough**: `put`, `cat`, `cap`, `ovr`, `hi`, `mk`, and `one` or `sm`, at every depth. -/
+theorem red_tree (b : Bool) (t : Tr) (h : t.desc.isSome = true) :
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc = t.desc ∧ t'.Built (Kept b)
+--- PureRed:423
+/-- **The amount stays the same over every base.** -/
+theorem red_inc (b : Bool) (ok : D.Ok) : ∀ (e : Wd) {k : SKey} {c : Cnf}, e.inc D k = some c →
+    (e.red b).inc D k = some c
+  | .one s, k, c, h => by
+    cases b with
+    | true => exact h
+    | false =>
+      have z : smallG 0 [] = some 0
+--- PureMin:574
+/-- **`hi` is not redundant for trees without `nst`**: `holeH` has only `one`, `cat`, `hi`, at every depth. -/
+theorem hi_not_redundant : ¬ ∀ t : Tr, t.desc.isSome = true → t.Built (fun x => x ≠ .nst) →
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc.isSome = true ∧ t'.Pure
+--- PureAll:299
+/-- **`hi` with number `N` is needed for every `N`**: every described tree with the rows of `famT N` has in its last word a `hi` with
+number `N` (`nst` counts as number zero). The parts, letters and the base are arbitrary. -/
+theorem hi_each (N : ℕ) (t : Tr) (r : t.rows = (famT N).rows) (d : t.desc.isSome = true) :
+    ∃ w, t.word = some w ∧ ¬ w.HiNe N
+--- PureAll:338
+/-- **No set of numbers is enough except the set of all numbers.** -/
+theorem hi_numbers (Q : ℕ → Prop) (h : ∀ t : Tr, t.desc.isSome = true →
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc.isSome = true ∧ ∀ w, t'.word = some w → w.HiIn Q) (N : ℕ) : Q N
+--- PureMin:581
+/-- **`nst` is expressible by the others, `hi` is not**, even with `nst`. -/
+theorem nst_hi : Enough (fun x => x ≠ .nst) ∧ ¬ Enough (fun x => x ≠ .hi)
+--- PureIff:73
+/-- **The trees with a pure form**: some described tree with the same rows is pure if and only if some described tree with the
+same rows is `Fit`. -/
+theorem pure_iff_fit (t : Tr) : (∃ t' : Tr, t'.rows = t.rows ∧ t'.desc.isSome = true ∧ t'.Pure) ↔
+    ∃ t' : Tr, t'.rows = t.rows ∧ t'.desc.isSome = true ∧ t'.Fit
+--- PureIff:43
+theorem Tr.fit_of_pure : ∀ t : Tr, t.Pure → t.Fit
+  | .leaf _ _, _ => by rw [Tr.Fit]; trivial
+  | .src _, _ => by rw [Tr.Fit]; trivial
+  | .stub U, h => by rw [Tr.Pure] at h; rw [Tr.Fit]; exact U.fit_of_pure h
+  | .row _ U s w, h => by
+    rw [Tr.Pure] at h; rw [Tr.Fit]
+    exact ⟨⟨U.fit_of_pure h.1,s.fit_of_pure h.2.1,w.fit_of_pure h.2.2⟩,fun _ =>
+      .inr (.inl (w.soft_of_plain (w.plain_of_pure h.2.2)))⟩
+  | .big _ U X s w, h => by
+    rw [Tr.Pure] at h; rw [Tr.Fit]
+    exact ⟨U.fit_of_pure h.1,X.fit_of_pure h.2.1,s.fit_of_pure h.2.2.1,w.fit_of_pure h.2.2.2⟩
+--- PureIff:117
+/-- **`Fit` of a tree is not necessary for a pure form**: `longT` is not `Fit` and has one. -/
+theorem fit_not_necessary : ¬ longT.Fit ∧
+    ∃ t' : Tr, t'.rows = longT.rows ∧ t'.desc.isSome = true ∧ t'.Pure
+--- PureMin:569
+theorem holeH_rows : holeH.rows = holeT.rows
+--- PureMin:566
+/-- The rows of `holeT` with `hi` in place of `nst`. -/
+def holeH : Tr := .row .opn sd topS
+  (.cat (.one .eps) (.hi topS (.cat (.one topS) (.cat (.one lowS1) (.one ins1))) 0))
+--- PureMin:40
+/-- Two rows to one cut after a closing. -/
+def mkT : Tr := .row .opn sd ins1 (.cat (.one .eps) (.mk ins1 (.cap ins1 (.cat (.one ins1) (.one ins1))) [.c] 1))
+/-- A closing and two rows to it. -/
+--- PureMin:43
+def ovT : Tr := .row .opn sd ins1 (.cat (.one .eps) (.ovr ins1 (.cat (.one ins1) (.one ins1)) twoX 3))
+/-- The seed as a letter. -/
+--- PureMin:46
+def puT : Tr := .row .opn sd ins1 puW
+/-- Three closings and a row to the fourth start. -/
+--- PureMin:48
+/-- Three closings and a row to the fourth start. -/
+def hi1T : Tr := .row .opn sd topS (.cat (.one .eps)
+  (.hi topS (.cat (.one topS) (.cat (.one lowS1) (.cat (.one lowS1) (.one ins1)))) 1))
+--- PureAll:44
+def famT (N : ℕ) : Tr := .row .opn sd topS (.cat (.one .eps) (.hi topS (famW N) N))
+--- PureIff:88
+/-- Both pieces in one word over the seed. -/
+def longT : Tr := .row .opn sd topS (.cat liftW nstW)
+/-- The first piece in the base. -/
+--- PureIff:90
+/-- The first piece in the base. -/
+def cutT : Tr := .row .opn (.row .opn sd topS liftW) topS nstW
+===== W3
+--- WqoCore:29
+inductive Co
+  | st (T : Pat)
+  | cat (a b : Co)
+  | ov (a : Co) (X : Pat)
+  | mk (a : Co) (x v : ℕ)
+--- WqoRead:206
+/-- **The form of a word** at the slot `j`. -/
+def Wd.nf (e : Wd) (j : ℕ) : Co := e.norm.core j
+--- WqoRead:194
+def Wd.core : Wd → ℕ → Co
+  | .one s, j => .st (s.step j)
+  | .put s X, j => lett (s.step j) X.rows
+  | .sm s X _, j => lett (s.step j) X
+  | .cat a b, j => .cat (a.core j) (b.core (j+(a.den j).length))
+  | .cap _ a, j => .ov (a.core j) [nodeRow 3 4]
+  | .inn _ a, j => .ov (a.core j) [nodeRow 3 4,nodeRow 4 5]
+  | .ovr _ a X _, j => .ov (a.core j) X
+  | .mk _ w p v, j => .mk (w.core j) (w.mkpos p j) v
+  | _, _ => .st []
+--- WqoMark:589
+/-- **Two readable words with the same rows have the same marks.** -/
+theorem Wd.tags_unique {e e' : Wd} {j : ℕ} (hj : 4 < j) (h : e.Rd) (h' : e'.Rd) (r : e.den j = e'.den j) :
+    e.tags j = e'.tags j
+--- WqoMark:524
+/-- **The marks of the rows are the marks of the word.** -/
+theorem Wd.marks_eq : ∀ (e : Wd) {j : ℕ}, 4 < j → e.Rd → ∀ S : St,
+    marks (e.den j) j S = (e.tags j,⟨e.sts j ++ j::S.st,e.md j⟩)
+  | .one s, j, hj, _, S => by rw [Wd.den,s.stepM.marks hj]; rfl
+  | .put s X, j, hj, h, S => by
+    have p
+--- WqoCore:67
+/-- The rewritings. -/
+inductive Rw : Co → Co → Prop
+  | refl (a : Co) : Rw a a
+  | symm {a b : Co} : Rw a b → Rw b a
+  | trans {a b c : Co} : Rw a b → Rw b c → Rw a c
+  | cat {a a' b b' : Co} : Rw a a' → Rw b b' → Rw (.cat a b) (.cat a' b')
+  | ov {a a' : Co} (X : Pat) : Rw a a' → Rw (.ov a X) (.ov a' X)
+  | mk {a a' : Co} (x v : ℕ) : Rw a a' → Rw (.mk a x v) (.mk a' x v)
+  | assoc (a b c : Co) : Rw (.cat (.cat a b) c) (.cat a (.cat b c))
+  | ovov (a : Co) (X Y : Pat) : Rw (.ov (.ov a X) Y) (.ov a (product X Y))
+  | mkmk (a : Co) (x u v : ℕ) : Rw (.mk (.mk a x u) x v) (.mk a x (u+v+1))
+--- WqoCore:535
+/-- **Unique reading**: two good words have the same rows exactly if the rewritings join them. -/
+theorem Rw_iff {c c' : Co} {j : ℕ} (hj : 4 < j) (h : c.Ok j) (h' : c'.Ok j) : c.den j = c'.den j ↔ Rw c c'
+--- WqoRead:397
+/-- **Unique reading of words.** Two words with amounts (over any descriptions, in any steps) have the same rows at a slot
+exactly if the three rewritings join their forms. -/
+theorem reading {e e' : Wd} (hj : 4 < j) (h : e.inc D k = some c) (h' : e'.inc D' k' = some c') :
+    e.den j = e'.den j ↔ Co.Rw (e.nf j) (e'.nf j)
+--- WqoRead:482
+/-- **Unique reading of steps**: the stage and the rows of the two parts can be read off. -/
+theorem step_unique {s s' : Sp} (hj : 4 < j) (h : s.key = some k) (h' : s'.key = some k') :
+    s.step j = s'.step j ↔ (s = .eps ∧ s' = .eps) ∨ ∃ i p q p' q', s = .ins i p q ∧ s' = .ins i p' q' ∧
+      p.rows = p'.rows ∧ q.rows = q'.rows
+--- WqoForm:311
+/-- **The steps of a word are read off its rows**: the same slots, the same stages, and parts with the same rows. -/
+theorem steps_same {e e' : Wd} (hj : 4 < j) (h : e.inc D k = some c) (h' : e'.inc D' k' = some c') (q : e.den j = e'.den j) :
+    (e.nf j).steps j = (e'.nf j).steps j ∧ (e.nf j).Real j ∧ ∀ t ∈ (e.nf j).steps j, ∀ s s' : Sp,
+      s.key.isSome = true → s'.key.isSome = true → t.2 = s.step t.1 → t.2 = s'.step t.1 → SameSp s s'
+--- WqoForm:365
+/-- The bottom of a tree, under all rows. -/
+def Tr.low : Tr → Tr
+  | .row _ U _ _ => U.low
+  | .big _ U _ _ _ => U.low
+  | s => s
+--- WqoForm:376
+/-- The word of all rows over the bottom. -/
+def Tr.wd : Tr → Option Co
+  | .row o U _ w => some (Co.aft U.wd ((opW o w).nf (slot U.rows)))
+  | .big o U _ _ w => some (Co.aft U.wd ((opW o w).nf (slot U.rows)))
+  | _ => none
+--- WqoForm:458
+/-- The same bottom rows, and words joined by the rewritings. -/
+def Same (s t : Tr) : Prop := s.low.rows = t.low.rows ∧ ORw s.wd t.wd
+--- WqoForm:461
+/-- `t` has a longer literal bottom: the bottom of `s` and a word `u`; the word of `s` is `u` before the word of `t`. -/
+def Ext (s t : Tr) : Prop := t.low.lit ∧ ∃ u : Co, u.Ok (slot s.low.rows) ∧
+  t.low.rows = s.low.rows ++ u.den (slot s.low.rows) ∧ ∃ c, s.wd = some c ∧
+    Co.Rw c (match t.wd with
+      | none => u
+      | some d => .cat u d)
+--- WqoForm:614
+/-- **Unique reading of trees.** -/
+theorem tree_reading {s t : Tr} (hs : s.desc = some D) (ht : t.desc = some D') :
+    s.rows = t.rows ↔ Same s t ∨ Ext s t ∨ Ext t s
+--- WqoForm:618
+/-- **One form for all described trees of a tape**: a tree with the shortest bottom. -/
+theorem tape_form {U : Pat} (h : ∃ s : Tr, s.desc.isSome = true ∧ s.rows = U) :
+    ∃ t : Tr, t.desc.isSome = true ∧ t.rows = U ∧ ∀ s : Tr, s.desc.isSome = true → s.rows = U → Same t s ∨ Ext t s
+--- WqoForm:476
+/-- The part of a `stub` is unique. -/
+theorem stub_unique {V V' : Tr} : (Tr.stub V).rows = (Tr.stub V').rows ↔ V.rows = V'.rows
+--- WqoReadEx:52
+/-- The marker of a closing is not on the tape; it decides here if the tree is described. -/
+theorem marker_free : (Tr.row .cls sd ins1 (.cap ins1 aW)).rows = (Tr.row .cls sd ins1 (.cap .eps aW)).rows ∧
+    (Tr.row .cls sd ins1 (.cap ins1 aW)).desc.isSome = true ∧ (Tr.row .cls sd ins1 (.cap .eps aW)).desc.isSome = false
+--- WqoReadEx:62
+/-- A `stub` is not the open row over a closed ε-step, and not the inner row. -/
+theorem stub_apart : (Tr.stub sd).rows ≠ (Tr.row .opn sd .eps (.cap .eps (.one .eps))).rows ∧
+    (Tr.stub sd).rows ≠ (Tr.row .inn sd .eps (.one .eps)).rows
+--- WqoReadEx:33
+/-- `assoc`. -/
+theorem twin_cat : Twin (.row .cls sd ins1 (.cat (.cat aW aW) aW)) (.row .cls sd ins1 (.cat aW (.cat aW aW)))
+--- WqoReadEx:35
+/-- `ovov`: a closing with one row twice, or the letter with both rows. -/
+theorem twin_ovov : Twin (.row .cls sd ins1 (.cap ins1 (.cap ins1 aW)))
+    (.row .cls sd ins1 (.ovr ins1 aW [nodeRow 3 4,nodeRow 3 5] 2))
+--- WqoReadEx:38
+/-- `cap` and `inn` as placed letters. -/
+theorem twin_cap : Twin (.row .cls sd ins1 (.cap ins1 aW)) (.row .cls sd ins1 (.ovr ins1 aW [nodeRow 3 4] 1))
+--- WqoReadEx:39
+theorem twin_inn : Twin (.row .cls sd ins1 (.inn ins1 aW))
+    (.row .cls sd ins1 (.ovr ins1 aW [nodeRow 3 4,nodeRow 4 5] 2))
+--- WqoReadEx:42
+/-- A closed word over one step is a step with a letter. -/
+theorem twin_letter : Twin (.row .cls sd ins1 (.cap ins1 aW)) (.row .cls sd ins1 (.sm ins1 [nodeRow 3 4] 1))
+--- WqoReadEx:44
+/-- The empty letter. -/
+theorem twin_empty : Twin (.row .cls sd ins1 aW) (.row .cls sd ins1 (.sm ins1 [] 1))
+--- WqoReadEx:46
+/-- `ptr` as rows to a cut. -/
+theorem twin_ptr : Twin (.row .cls sd ins1 (.ptr ins1 aW aW))
+    (.row .cls sd ins1 (.mk ins1 (.cap ins1 (.cat aW aW)) [.c] 0))
+--- WqoReadEx:49
+/-- `mkmk`: rows to the same cut in one group or in two. -/
+theorem twin_mk : Twin (.row .cls sd ins1 (.mk ins1 (.mk ins1 (.cap ins1 (.cat aW aW)) [.c] 0) [.s] 0))
+    (.row .cls sd ins1 (.mk ins1 (.cap ins1 (.cat aW aW)) [.c] 1))
+--- WqoReadEx:56
+/-- A closed row, or an open row with the closing in the word. -/
+theorem twin_cls : Twin (.row .cls sd ins1 aW) (.row .opn sd ins1 (.cap ins1 aW))
+--- WqoReadEx:58
+/-- Open rows over each other, or one longer word. -/
+theorem twin_row : Twin (.row .opn (.row .opn sd ins1 pW) ins1 pW) (.row .opn sd ins1 (.cat pW pW))
+--- WqoReadEx:60
+/-- A literal leaf. -/
+theorem twin_leaf : Twin lowT (.leaf lowT.rows 3)
+===== C3
+--- WqoCanon:22
+private abbrev O := Ordinal.{0}
+--- WqoCanon:31
+theorem product_assoc (X Y Z : Pat) : product (product X Y) Z = product X (product Y Z)
+--- WqoCanon:46
+/-- `cat` with the first word taken apart. -/
+def catN : Co → Co → Co
+  | .cat a b, c => .cat a (catN b c)
+  | a, c => .cat a c
+--- WqoCanon:51
+/-- A placed block, joined to an earlier one. -/
+def ovN : Co → Pat → Co
+  | .ov a X, Y => .ov a (product X Y)
+  | a, Y => .ov a Y
+--- WqoCanon:56
+/-- Rows to a cut, joined to earlier rows to the same cut. -/
+def mkN : Co → ℕ → ℕ → Co
+  | .mk a y u, x, v => if y = x then .mk a x (u+v+1) else .mk (.mk a y u) x v
+  | a, x, v => .mk a x v
+--- WqoCanon:61
+/-- **The canonical form.** -/
+def canon : Co → Co
+  | .st T => .st T
+  | .cat a b => catN a.canon b.canon
+  | .ov a X => ovN a.canon X
+  | .mk a x v => mkN a.canon x v
+--- WqoCanon:112
+theorem Rw.canon {a b : Co} (h : Rw a b) : a.canon = b.canon
+--- WqoCanon:67
+theorem catN_rw : ∀ a b : Co, Rw (.cat a b) (catN a b)
+  | .cat a b, c => (Rw.assoc a b c).trans (.cat (.refl a) (catN_rw b c))
+  | .st _, _ => .refl _
+  | .ov _ _, _ => .refl _
+  | .mk _ _ _, _ => .refl _
+--- WqoCanon:73
+theorem ovN_rw (a : Co) (X : Pat) : Rw (.ov a X) (ovN a X)
+--- WqoCanon:78
+theorem mkN_rw (a : Co) (x v : ℕ) : Rw (.mk a x v) (mkN a x v)
+--- WqoCanon:87
+/-- A form is joined to its canonical form. -/
+theorem canon_rw : ∀ a : Co, Rw a a.canon
+  | .st _ => .refl _
+  | .cat a b => (Rw.cat a.canon_rw b.canon_rw).trans (catN_rw _ _)
+  | .ov a X => (Rw.ov X a.canon_rw).trans (ovN_rw _ _)
+  | .mk a x v => (Rw.mk x v a.canon_rw).trans (mkN_rw _ _ _)
+--- WqoCanon:93
+theorem catN_assoc : ∀ a b c : Co, catN (catN a b) c = catN a (catN b c)
+  | .cat a b, c, d => by rw [catN,catN,catN,catN_assoc b c d]
+  | .st _, _, _ => rfl
+  | .ov _ _, _, _ => rfl
+  | .mk _ _ _, _, _ => rfl
+--- WqoCanon:99
+theorem ovN_ovN (a : Co) (X Y : Pat) : ovN (ovN a X) Y = ovN a (product X Y)
+--- WqoCanon:104
+theorem mkN_mkN (a : Co) (x u v : ℕ) : mkN (mkN a x u) x v = mkN a x (u+v+1)
+--- WqoCanon:112
+theorem Rw.canon {a b : Co} (h : Rw a b) : a.canon = b.canon
+--- WqoCanon:125
+/-- **The rewritings join two forms exactly if the canonical forms are equal.** -/
+theorem Rw_canon {a b : Co} : Rw a b ↔ a.canon = b.canon
+--- WqoCanon:128
+instance (a b : Co) : Decidable (Rw a b) := decidable_of_iff _ Rw_canon.symm
+--- WqoCanon:130
+theorem canon_canon (a : Co) : a.canon.canon = a.canon
+--- WqoCanon:133
+/-- Two good words have the same rows exactly if their canonical forms are equal. -/
+theorem den_canon {a b : Co} {j : ℕ} (hj : 4 < j) (h : a.Ok j) (h' : b.Ok j) : a.den j = b.den j ↔ a.canon = b.canon
+--- WqoCanon:139
+/-- Two words with amounts have the same rows at a slot exactly if their canonical forms are equal. -/
+theorem reading_canon {D D' : Desc} {k k' : SKey} {c c' : Cnf} {e e' : Wd} {j : ℕ} (hj : 4 < j) (h : e.inc D k = some c)
+    (h' : e'.inc D' k' = some c') : e.den j = e'.den j ↔ (e.nf j).canon = (e'.nf j).canon
+===== B3
+--- BasesPower:215
+/-- The table: blocks of epsilon rank whose advance lies in the cone of a chain root. -/
+def AtomsOk (T : ℕ → Pat) (A : ℕ → Pat) : Prop :=
+  ∀ k, ∃ e n, Block (A k) (ε_ e) ∧ Reaches (family T n) (stem++Product.advance (A k))
+--- BasesPower:246
+/-- 0 and the ranks of the table, closed under addition and ω^x. -/
+inductive Cl (A : ℕ → Pat) : O → Prop
+  | zero : Cl A 0
+  | atom {k : ℕ} {x : O} (h : Block (A k) x) : Cl A x
+  | add {x y : O} (p : Cl A x) (q : Cl A y) : Cl A (x+y)
+  | exp {x : O} (p : Cl A x) : Cl A (ω^x)
+--- BasesTimes:38
+/-- The closure of a table contains products and powers. -/
+theorem cl_op (ok : AtomsOk T A) (o : Op) (hx : Cl A x) (hy : Cl A y) : Cl A (o.ord x y)
+--- BasesPower:237
+/-- **The operation on names.** -/
+def opR (T : ℕ → Pat) (A : ℕ → Pat) (o : Op) (f : ℕ) (i j : CutAddr) : Option CutAddr :=
+  firstSome (fun c => tryAt T A o f i j (cand c)) f
+--- BasesPower:241
+/-- **ω^x on names.** -/
+def expR (T : ℕ → Pat) (A : ℕ → Pat) (f : ℕ) (i : CutAddr) : Option CutAddr := opR T A .exp f i i
+--- BasesPower:432
+/-- **Soundness.** -/
+theorem opR_sound (g : Jumps T F) {o : Op} (d : denotesE T i x) (e : denotesE T j y)
+    (h : opR T A o f i j = some k) : denotesE T k (o.ord x y)
+--- BasesPower:437
+/-- **An answer is given only on the closure.** -/
+theorem opR_only (g : Jumps T F) {o : Op} (d : denotesE T i x) (e : denotesE T j y)
+    (h : opR T A o f i j = some k) : Cl A x ∧ Cl A y
+--- BasesPower:492
+/-- **Halting on the closure**: all large budgets give one and the same name. -/
+theorem opR_settles (g : Jumps T F) (o : Op) (d : denotesE T i x) (e : denotesE T j y)
+    (hx : Cl A x) (hy : Cl A y) :
+    ∃ k, Settles (fun f => opR T A o f i j) k ∧ denotesE T k (o.ord x y)
+--- BasesPower:506
+/-- **ω^x on names.** On a name of `x` the program settles exactly when `x` lies in the closure of the
+table, and the answer then names ω^x. -/
+theorem expR_iff (g : Jumps T F) (d : denotesE T i x) :
+    (∃ k, Settles (fun f => expR T A f i) k ∧ denotesE T k (ω^x)) ↔ Cl A x
+--- BasesTable:254
+/-- An epsilon number in the closure is the rank of a table entry. -/
+theorem cl_eps (c : Cl A x) (e : (ω:O)^x = x) : ∃ k, Block (A k) x
+--- BasesTable:272
+/-- **When the program is total.** The closure contains every named ordinal exactly when every epsilon
+number below the height is the rank of a table entry. -/
+theorem cl_all_iff (F : O → O) : (∀ x < height F, Cl A x) ↔
+    ∀ x < height F, (ω:O)^x = x → ∃ k, Block (A k) x
+--- BasesTable:142
+/-- The three tables behind a list of given blocks. -/
+def atomTab (L : List Pat) (S T : ℕ → Pat) (k : ℕ) : Pat :=
+  L.getD k (let m := k-L.length
+    if m % 3 = 0 then noteTab (m/3) else if m % 3 = 1 then posBase T (m/3) else runTab S T (m/3))
+--- BasesTable:149
+theorem atomTab_ok (g : Jumps T F) (k : Jumps S G) (o : Opens S) (o' : Opens T) {L : List Pat}
+    (h : ListOk T L) : AtomsOk T (atomTab L S T)
+--- BasesTable:24
+def Opens (S : ℕ → Pat) : Prop := ∀ j, epsStep j <+: S j
+--- BasesTable:248
+/-- **Every ordinal below ε_(ε₀) is in the closure**, at every base. -/
+theorem cl_low (L : List Pat) (l : x < ε_ (ε₀)) : Cl (atomTab L S T) x
+--- BasesTable:185
+theorem cl_pos (g : Jumps T F) (L : List Pat) (n : ℕ) : Cl (atomTab L S T) (zr F n)
+--- BasesTable:189
+/-- Every value of `S` that the standard table covers is in the closure. -/
+theorem cl_run (g : Jumps T F) (k : Jumps S G) (L : List Pat) (c : Covers T G (stdTab S T) (G y)) :
+    Cl (atomTab L S T) (G y)
+--- BasesTimes:491
+/-- The next value in a band is in the closure. -/
+theorem cl_next (g : Jumps T F) (k : Jumps S G) (fs : Feeds S T) (L : List Pat) (h : Band F G x) :
+    Cl (atomTab L S T) (nextOf G x)
+--- BasesTable:289
+/-- **The gap of the standard table.** Below `C` its closure is exactly the interval below ε_(ε₀). -/
+theorem cl_gap (g : Jumps T F) (k : Jumps S G) (o : Opens S) (o' : Opens T) (hi : x < coreBound) :
+    Cl (atomTab [] S T) x ↔ x < ε_ (ε₀)
+--- BasesTimes:23
+inductive BlkP (T : ℕ → Pat) (Ss : List (ℕ → Pat)) (Rs : List Rule) (A : ℕ → Pat) : Pat → O → Prop
+  | old {b : Bool} {U : Pat} {x : O} (p : BlkN T Ss Rs b U x) : BlkP T Ss Rs A U x
+  | mul {U V : Pat} {x y : O} (p : BlkP T Ss Rs A U x) (q : BlkP T Ss Rs A V y) (hx : Cl A x) (hy : Cl A y) :
+      BlkP T Ss Rs A (product U V) (x*y)
+  | pow {U V : Pat} {x y : O} (p : BlkP T Ss Rs A U x) (q : BlkP T Ss Rs A V y) (hx : Cl A x) (hy : Cl A y) :
+      BlkP T Ss Rs A (layer 1 U V) (x^y)
+--- BasesTimes:412
+/-- **The extended composite inputs over `T`**: the old class, the tapes `stem ++ U` for blocks of `BlkP`,
+closed under sums, ω-pointers and unary calls backwards. -/
+inductive CompositeP (T : ℕ → Pat) (Ss : List (ℕ → Pat)) (Rs : List Rule) (A : ℕ → Pat) : Pat → Prop
+  | old {P : Pat} (c : CompositeN T Ss Rs P) : CompositeP T Ss Rs A P
+  | block {U : Pat} {x : O} (p : BlkP T Ss Rs A U x) : CompositeP T Ss Rs A (stem++U)
+  | add {U D : Pat} (u : CompositeP T Ss Rs A U) (v : CompositeP T Ss Rs A (base++D))
+      (s : Stable U) (h : Isolated D) : CompositeP T Ss Rs A (inflate U D)
+  | times {D : Pat} (u : CompositeP T Ss Rs A (base++D)) (s : Stable (base++D))
+      (h : Isolated D) (l : 0 < D.length) : CompositeP T Ss Rs A (omegaPointer D)
+  | back {P Q : Pat} (q : CompositeP T Ss Rs A Q) (v : Valid P) (w : Unary P Q) : CompositeP T Ss Rs A P
+--- BasesTimes:256
+/-- **Soundness, for every tape and every budget.** -/
+theorem nameP_sound (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (ok : AtomsOk T A)
+    (h : nameP T Ss Rs A f P = some i) : Valid P ∧ ∃ x, HasRankRaw P x ∧ denotesE T i x
+--- BasesTimes:439
+/-- **All large budgets give the same name on the whole class.** -/
+theorem nameP_settles (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (ok : AtomsOk T A)
+    (h : CompositeP T Ss Rs A P) :
+    ∃ i x, Settles (fun f => nameP T Ss Rs A f P) i ∧ HasRankRaw P x ∧ denotesE T i x
+--- BasesTimes:262
+/-- **Any two tapes that it names are compared by their names.** -/
+theorem nameP_cmp (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (hr' : RulesOk T Rs') (ok : AtomsOk T A)
+    {A' : ℕ → Pat} (ok' : AtomsOk T A')
+    (h : nameP T Ss Rs A f P = some i) (h' : nameP T Ss Rs' A' f' Q = some j)
+    (r : HasRankRaw P x) (s : HasRankRaw Q y) : (cmpE T i j).Compares x y
+--- BasesTimes:455
+/-- **Products and powers of any two blocks of the class** with ranks in the closure: settled names of x·y and
+x^y, computed from the tapes. -/
+theorem products_settle (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (ok : AtomsOk T A)
+    (p : BlkP T Ss Rs A U x) (q : BlkP T Ss Rs A V y) (hx : Cl A x) (hy : Cl A y) :
+    (∃ i, Settles (fun f => nameP T Ss Rs A f (stem++product U V)) i ∧
+      HasRankRaw (stem++product U V) (x*y) ∧ denotesE T i (x*y)) ∧
+    ∃ i, Settles (fun f => nameP T Ss Rs A f (stem++layer 1 U V)) i ∧
+      HasRankRaw (stem++layer 1 U V) (x^y) ∧ denotesE T i (x^y)
+--- BasesTimes:471
+/-- If the values of the rules do, at the covered points, all ranks of the class do. -/
+theorem BlkN.cl (g : Jumps T F) (hs : Supported Ss) {L : List Pat} (ok : AtomsOk T (atomTab L S T))
+    (st : ∀ {r G x}, r ∈ Rs → Jumps r.1 G → TableOk T G r.2 → Covers T G r.2 x →
+      Cl (atomTab L S T) (nextOf G x)) (h : BlkN T Ss Rs b U x) : Cl (atomTab L S T) x
+--- BasesPowerRun:85
+/-- **All products and powers of blocks of the class with `zetaStep`**, on either side. -/
+theorem zeta_times {V : Pat} {y : O} (q : BlkP dBase dList [zetaRule] zetaAtoms V y) (hy : Cl zetaAtoms y) :
+    (∃ i, Settles (fun f => nameP dBase dList [zetaRule] zetaAtoms f (stem++product zetaStep V)) i ∧
+      HasRankRaw (stem++product zetaStep V) (deriv (fun a => ε_ a) 0*y) ∧
+      denotesE dBase i (deriv (fun a => ε_ a) 0*y)) ∧
+    ∃ i, Settles (fun f => nameP dBase dList [zetaRule] zetaAtoms f (stem++layer 1 zetaStep V)) i ∧
+      HasRankRaw (stem++layer 1 zetaStep V) (deriv (fun a => ε_ a) 0^y) ∧
+      denotesE dBase i (deriv (fun a => ε_ a) 0^y)
+--- BasesPowerRun:105
+/-- **The translator on ζ·ε₀**, with the new block on the left. -/
+theorem zetaMul_is : nameP dBase dList [zetaRule] zetaAtoms 13 (stem++product zetaStep rootZero) =
+    some zetaMulWalk
+--- BasesPowerRun:109
+/-- The earlier translator gives nothing with the same budget. -/
+theorem zetaMul_old : nameN dBase dList [zetaRule] 13 (stem++product zetaStep rootZero) = none
+--- BasesPowerRun:113
+/-- **The translator on ζ^ζ.** -/
+theorem zetaPow_is : nameP dBase dList [zetaRule] zetaAtoms 13 (stem++layer 1 zetaStep zetaStep) =
+    some zetaPowWalk
+--- BasesPowerRun:126
+/-- ζ < ζ·ε₀ < ζ^ζ on the names. -/
+theorem zetaMul_order : cmpE dBase zetaWalk zetaMulWalk = .lt ∧
+    cmpE dBase zetaMulWalk zetaPowWalk = .lt
+--- BasesArith:41
+theorem mulT_spec {t s : Te ι} (h : Nf κ t) (k : Nf κ s) :
+    Nf κ (mulT t s) ∧ val κ (mulT t s) = val κ t * val κ s
+--- BasesArith:121
+theorem opowT_spec {t s : Te ι} (h : Nf κ t) (k : Nf κ s) :
+    Nf κ (opowT t s) ∧ val κ (opowT t s) = val κ t^val κ s
+--- BasesTerm:811
+theorem pTape_block (l : Good κ π) : ∀ {t : Te ι}, Nf κ t → Block (pTape π t) (ω^val κ t)
+--- BasesTerm:1002
+/-- **In place.** If the advance of every atom is in place under a block, the literal block of every normal
+term, with its initial node, is. -/
+theorem pTape_place (ok : Good κ π) {B : Pat} {b : O} (hB : Block B b) (fB : InPlace B factorRows)
+    (pl : ∀ f, InPlace B (Product.advance (π f))) {t : Te ι} (h : Nf κ t) :
+    InPlace B (Calc.initial (pTape π t))
+===== L4
+--- LeafOut:398
+/-- **`JointInput WideZ` is larger than `OrdZ`**, already at ranks below the height. -/
+theorem joint_not_ordZ : ∃ P x, Calc.Target P x ∧ Joint.JointInput Joint.WideZ P ∧ ¬ OrdZ P
+--- LeafIn:248
+theorem mixed_tree (r : recognized epsStep P = true) : TreeIn P
+--- LeafIn:244
+theorem TreeIn.ordZ (h : TreeIn P) : OrdZ P
+--- LeafIn:35
+theorem pure_clear (v : Valid P) (q : RawNodeProjection.Pure P) : Clear P
+--- LeafIn:222
+/-- **A row over a mixed word is a tree**, with the same rows and the same description. -/
+theorem MRow.tree (s : MRow) (h : s.desc.isSome = true) : TreeBase s.rows
+--- LeafIn:240
+theorem MixIn.tree (h : MixIn P) : TreeIn P
+--- LeafOut:295
+/-- **The chain cones are not inside `OrdZ`**: the self-position base of level 0. Its rank is an
+ε-number between the seed and every other expression value, and has a name. -/
+theorem path_outside : Reaches (family epsStep 0) (selfT 0) ∧
+    Calc.Target (selfT 0) (Calc.zr εF 1) ∧ ¬ OrdZ (selfT 0)
+--- LeafOut:170
+/-- **The clause of the assembled terms is not inside `OrdZ`**, at a rank that has names. -/
+theorem gap_outside : ∃ x, Calc.Target (stem ++ redundant) x ∧
+    DotCrossRootGapTermAssembly.GapAssembly (stem ++ redundant) ∧ ¬ OrdZ (stem ++ redundant)
+--- LeafOut:367
+/-- **The limit clauses are not inside `OrdZ`**: a closing over the ε-step on a chain base. -/
+theorem epsT_outside : Calc.Target epsT (ε_ (Calc.zr εF 1 + ω)) ∧ ¬ OrdZ epsT
+--- LeafOut:377
+/-- The smallest interior row on the same base. -/
+theorem innT_outside : Calc.Target innT (ε_ (Calc.zr εF 1 + (ω:O)^(ω:O))) ∧ ¬ OrdZ innT
+--- LeafIn:265
+theorem RowOn.gen (h : GenBase U) (r : RowOn U V) : GenBase V
+--- LeafIn:320
+theorem goodBase_split (h : goodBase U n = true) : GenBase U ∨ Chained U
+--- LeafIn:346
+/-- **The limit clauses, by their rows alone**: a tree, a row over a chain base, the closing at the
+own position, or a closing over the reading segment. -/
+theorem covered_split (h : Covered13 P) : TreeIn P ∨ ChainIn P ∨ SelfClosing P ∨ ReadIn P
+--- LeafOut:99
+theorem OrdZ.lead (h : OrdZ P) : ∀ {x : O}, HasRankRaw P x → RankZ x
+--- LeafOut:210
+/-- The rank of the first self-position base is below every expression value except the seed. -/
+theorem zr_lt_move (i : ℕ) (u v : Expr) (s : Cnf) : Calc.zr εF 1 < (Expr.move i u v s).val εF
+--- LeafJoin:145
+/-- **The class**: the closure of `OrdZ` with the chain cones and all assembled terms. -/
+abbrev OrdK (P : Pat) : Prop := JointInput WideK P
+--- LeafJoin:97
+/-- The tapes over the assembled terms that `gapT` reads. -/
+def GapT (P : Pat) : Prop := P = stem ++ P.drop 3 ∧ (gapT (P.drop 3)).isSome = true
+--- LeafJoin:99
+theorem gap_in (h : GapAssembly P) : GapT P
+--- LeafJoin:153
+theorem OrdZ.toK (h : OrdZ P) : OrdK P
+--- LeafJoin:150
+/-- **It is decidable on every valid ranked tape.** -/
+def decOrdK (v : Valid P) (r : Ranked P) : Decidable (OrdK P) :=
+  @decidable_of_iff _ _ cls_iff (decCls leafK v r)
+--- LeafJoin:296
+theorem cmpK_spec (p : OrdK P) (q : OrdK Q) :
+    ∃ x y, HasRankRaw P x ∧ HasRankRaw Q y ∧ (cmpK P Q p q).Compares x y
+--- LeafJoin:290
+theorem nameOf_spec (h : OrdK P) : ∃ x, HasRankRaw P x ∧ denotesE epsStep (nameOf P h) x
+--- LeafJoin:243
+/-- **Every tape of the class is ranked, below the height**: no hypothesis on the rank is needed. -/
+theorem OrdK.low (h : OrdK P) : Joint.Low P
+--- LeafCls:372
+/-- **The closure of a decidable leaf clause is decidable on every valid ranked tape.** -/
+def decCls (lf : Pat → Bool) (v : Valid P) (r : Ranked P) : Decidable (Cls lf P) :=
+  have h : EndsB lf P := askB_halts v r
+  match e : askB lf (Nat.find h) P with
+  | some true => .isTrue (askB_in _ e)
+  | some false => .isFalse fun c => askB_cls c _ e
+  | none => absurd (Nat.find_spec h) (by rw [e]; exact Bool.false_ne_true)
+--- LeafJoin:310
+/-- **Every other clause of `WideZ` lies in the class.** -/
+theorem wideZ_split (h : WideZ P) : WideK P ∨ RestK P
+--- LeafJoin:306
+/-- The rows of the limit clauses that are not reduced: over a chain base, at the own position, over
+the reading segment. -/
+def RestK (P : Pat) : Prop :=
+  Raw.case P = .limit ∧ Covered13 P ∧ (ChainIn P ∨ SelfClosing P ∨ ReadIn P)
+--- LeafJoin:323
+/-- The class with the remaining rows as leaves. -/
+abbrev OrdR (P : Pat) : Prop := JointInput (fun P => WideK P ∨ RestK P) P
+--- LeafJoin:326
+/-- **It contains the whole class of the earlier names.** -/
+theorem joint_split (h : JointInput WideZ P) : OrdR P
+--- LeafJoin:365
+theorem cmpR_spec (p : OrdR P) (q : OrdR Q) (s : Calc.Target P x) (t : Calc.Target Q y) :
+    (cmpR P Q (nameR_some p s) (nameR_some q t)).Compares x y
+--- LeafJoin:370
+/-- **The decision on ranked tapes needs only a decision of `RestK`.** -/
+def decOrdR (d : DecidablePred RestK) (v : Valid P) (r : Ranked P) : Decidable (OrdR P) :=
+  @decidable_of_iff _ _ (cls_joint (lf:=fun P => leafK P || @decide (RestK P) (d P)) fun P v => by
+    rw [Bool.or_eq_true,leafK_iff v,@decide_eq_true_iff _ (d P)]
+    simp only [or_assoc]) (decCls _ v r)
+--- LeafRest:92
+theorem innT_rest : RestK innT
+--- LeafRest:82
+/-- **The class does not contain every limit clause**: the smallest interior row on the
+self-position base of level 0 is in `JointInput WideZ`, has a rank below the height, and is
+outside. -/
+theorem innT_out : ¬ OrdK innT
+--- LeafRest:34
+/-- The closing over the ε-step on the base of level 0 is reached by a chain. -/
+theorem epsT_path : ∃ n, Reaches (family epsStep n) epsT
+--- LeafIn:331
+/-- A row over a chain base. -/
+def ChainIn (P : Pat) : Prop := ∃ U V, Chained U ∧ RowOn U V ∧ P = stem ++ V
+--- NOT IN THESE MODULES: SelfClosing
+--- LeafIn:334
+/-- A closing over the reading segment at a position from the sources. -/
+def ReadIn (P : Pat) : Prop := ∃ (U : Pat) (p : Src), (GenBase U ∨ Chained U) ∧ p.lv4.isSome = true ∧
+  P = stem ++ closeAt U (Product.withReader (atBlock (Src.im4 epsStep p)) epsStep (slot U))
+--- LeafJoin:106
+/-- Trees, clear tapes and assembled terms. -/
+def WideK (P : Pat) : Prop := TreeIn P ∨ Clear P ∨ GapT P
