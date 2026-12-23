@@ -56,6 +56,7 @@ def Wd.trees : Wd → List Tr
   | .ovr _ a _ _ => a.trees
   | .nst _ a b c => (a.trees ++ b.trees) ++ c.trees
   | .hi _ w _ => w.trees
+  | .mk _ w _ => w.trees
 
 /-- The largest part or letter of a word, if it is larger than `D`. -/
 def Wd.max (D : Desc) (e : Wd) : Option Tr :=
@@ -77,6 +78,7 @@ theorem Wd.splits_inc : ∀ (e : Wd) {D : Desc} {k : SKey} {c : Cnf}, e.inc D k 
   | .cap _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .inn _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .ovr _ _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
+  | .mk _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .hi _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .nst _ _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
   | .ptr _ _ _, _, _, _, _, _, h => absurd h List.not_mem_nil
@@ -117,6 +119,23 @@ def spsAt (g : Pat → Option Tr) (j : ℕ) (S : Pat) : List (Sp × ℕ) :=
         else []
     else []) ++ if S.take 2 = epsStep j then [(.eps,2)] else []
 
+/-- The way to the cut at the slot `a`. -/
+def findCut (a : ℕ) : Wd → ℕ → Option (List Dir)
+  | .cat x y, j =>
+    let m := j+(x.den j).length
+    if a = m then some [] else if a < m then (findCut a x j).map (Dir.l :: ·)
+      else (findCut a y m).map (Dir.r :: ·)
+  | .cap _ x, j => (findCut a x j).map (Dir.c :: ·)
+  | _, _ => none
+
+/-- A row to a cut inside a closed word on the stack. -/
+def markS (a : ℕ) (st : List (ℕ × Wd)) : Option (List (ℕ × Wd)) :=
+  match st.dropWhile (fun p => decide (a ≤ p.1)) with
+  | [] => none
+  | x::st' => (catT (st.takeWhile (fun p => decide (a ≤ p.1)) ++ [x])).bind fun w =>
+    (findCut a w x.1).bind fun p => if (w.depT p).isSome then
+      w.big.map fun s => (x.1,Wd.mk s w p)::st' else none
+
 /-- The pieces of nested closed words, up to the slot `a`. -/
 def unwT (a : ℕ) : ℕ → ℕ → Wd → Option (List Wd)
   | 0, _, _ => none
@@ -141,7 +160,7 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
     (if r = nodeRow a pos ∧ st.any (fun p => p.1 == a) then
       (catT (st.takeWhile fun p => decide (a ≤ p.1))).bind fun w => w.big.bind fun s =>
         scanT n g f (pos+1) rs ((a,.cap s w)::st.dropWhile fun p => decide (a ≤ p.1))
-    else match (match st with
+    else match ((match st with
       | (a0,.cap s w)::st' => if r = nodeRow a pos ∧ a0 < a then
           if a+1 = pos then some ((a0,Wd.inn s w)::st') else
             ((w.splits.find? fun q => (q.1.den a0).length == a-a0).map fun q =>
@@ -155,7 +174,8 @@ def scanT (n : ℕ) (g : Pat → Option Tr) : ℕ → ℕ → Pat → List (ℕ 
             (unwT a a a0 w).bind fun l => if 4 ≤ l.length then
               (joinT l).map fun w => (a0,Wd.hi s w (l.length-3))::st' else none
           else none
-      | _ => none : Option (List (ℕ × Wd))) with
+      | _ => none : Option (List (ℕ × Wd))).orElse fun _ =>
+        if r = nodeRow a pos then markS a st else none) with
     | some st' => scanT n g f (pos+1) rs st'
     | none =>
       (spsAt g pos (r::rs)).findSome? fun x =>
@@ -289,6 +309,10 @@ theorem Wd.at_ev : ∀ e : Wd, ∃ N, ∀ n, N ≤ n → e.At n
     obtain ⟨b,k⟩ := x.at_ev
     exact ⟨max a (max b m),fun n l => by
       rw [Wd.At]; exact ⟨h n (by omega),k n (by omega),by omega⟩⟩
+  | .mk s w p => by
+    obtain ⟨a,h⟩ := s.at_ev
+    obtain ⟨b,k⟩ := w.at_ev
+    exact ⟨max a b,fun n l => by rw [Wd.At]; exact ⟨h n (by omega),k n (by omega)⟩⟩
   | .hi s w N => by
     obtain ⟨a,h⟩ := s.at_ev
     obtain ⟨b,k⟩ := w.at_ev
