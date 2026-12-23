@@ -1,0 +1,8 @@
+Official build, target LogicUnity.CrossRepo.RoadCrossRootBasesPlay
+✔ [6440/6443] Built LogicUnity.CrossRepo.RoadCrossRootBasesHsum (3.1s)
+✔ [6441/6443] Built LogicUnity.CrossRepo.RoadCrossRootBasesNsumRun (3.6s)
+✔ [6442/6443] Built LogicUnity.CrossRepo.RoadCrossRootBasesDuoRank (3.0s)
+✔ [6443/6443] Built LogicUnity.CrossRepo.RoadCrossRootBasesPlay (6.0s)
+Build completed successfully (6443 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 852692 kB
+Axioms (scratch/AxN.lean): 120 theorems, only propext, Classical.choice, Quot.sound
