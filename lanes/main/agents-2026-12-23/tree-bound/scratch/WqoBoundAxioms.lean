@@ -1,0 +1,33 @@
+import LogicUnity.CrossRepo.RoadCrossRootWqoTrb
+open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
+#print axioms sxL_spec
+#print axioms sxD_eq
+#print axioms digE_eq
+#print axioms letE_eq
+#print axioms pcs_in
+#print axioms Co.ev_eq
+#print axioms rowE_eq
+#print axioms levE_eq
+#print axioms lev_congrS
+#print axioms askS_in
+#print axioms fillB_spec
+#print axioms Co.amW2
+#print axioms rowW2
+#print axioms levW2
+#print axioms bldW2
+#print axioms bldT
+#print axioms litCost_le
+#print axioms tbsOf_spec
+#print axioms tbsOf_calls
+#print axioms litAll_calls
+#print axioms treeB_desc
+#print axioms treeB_isSome
+#print axioms treeB_spec
+#print axioms treeB_iff
+#print axioms rdB_eq
+#print axioms rdB_iff
+#print axioms rdB_class
+#print axioms cmpB_eq
+#print axioms covB_eq
+#print axioms canonB_eq
+#print axioms inB_iff
