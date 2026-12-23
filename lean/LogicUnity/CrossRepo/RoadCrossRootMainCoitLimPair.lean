@@ -4,7 +4,7 @@ import Mathlib.SetTheory.Ordinal.Veblen
 /-!
 # Closed ordinals are the ordinals ω^(ω^a), and ample ordinals are the epsilon numbers
 
-`pr_lt`: pr respects Gödel's order of pairs. `closed_iff`: d is closed iff d = ω^(ω^a) for some a. `limC_iff`: d is a closed limit of
+`pr_lt`: pr respects Gödel's order of pairs. `closed_opow`: d is closed iff d = ω^(ω^a) for some a > 0. `limC_iff`: d is a closed limit of
 closed ordinals iff d = ω^(ω^a) for a limit a. `ample_iff`: **an ordinal δ > 0 is ample iff ω^δ = δ.**
 -/
 
@@ -152,7 +152,7 @@ theorem place_mono {K a b c d : Ordinal.{u}} (hc : c < K) (hd : d < K) (h : Ged 
   · rw [h, h']; gcongr
 
 /-- **Closed ordinals.** The first one is ω^ω. -/
-theorem closed_iff {d : Ordinal.{u}} : Closed d ↔ ∃ a : Ordinal.{u}, 0 < a ∧ d = ω ^ (ω ^ a) := by
+theorem closed_opow {d : Ordinal.{u}} : Closed d ↔ ∃ a : Ordinal.{u}, 0 < a ∧ d = ω ^ (ω ^ a) := by
   constructor
   · intro h
     rcases isPrincipal_mul_iff_le_two_or_omega0_opow_opow.mp (fun a b ha hb => h.mul ha hb : IsPrincipal (· * ·) d) with k | ⟨a, k⟩
@@ -183,17 +183,17 @@ theorem limC_iff {d : Ordinal.{u}} : LimC d ↔ ∃ a : Ordinal.{u}, Order.IsSuc
     rw [opow_lt_opow_iff_right one_lt_omega0, opow_lt_opow_iff_right one_lt_omega0]
   constructor
   · rintro ⟨hd, h⟩
-    obtain ⟨a, a0, rfl⟩ := closed_iff.mp hd
+    obtain ⟨a, a0, rfl⟩ := closed_opow.mp hd
     refine ⟨a, ⟨fun m => a0.ne' (le_antisymm (m zero_le) zero_le), Order.isSuccPrelimit_iff_succ_lt.mpr fun b hb => ?_⟩, rfl⟩
     obtain ⟨c, c1, c2, c3⟩ := h _ (lt.mpr hb)
-    obtain ⟨x, -, rfl⟩ := closed_iff.mp c3
+    obtain ⟨x, -, rfl⟩ := closed_opow.mp c3
     exact (Order.succ_le_of_lt (lt.mp c1)).trans_lt (lt.mp c2)
   · rintro ⟨a, la, rfl⟩
     have a0 : 0 < a := la.bot_lt
-    refine ⟨closed_iff.mpr ⟨a, a0, rfl⟩, fun x hx => ?_⟩
+    refine ⟨closed_opow.mpr ⟨a, a0, rfl⟩, fun x hx => ?_⟩
     obtain ⟨b, hb, h1⟩ := (lt_opow_of_isSuccLimit omega0_ne_zero (isSuccLimit_opow_left isSuccLimit_omega0 a0.ne')).mp hx
     obtain ⟨c, hc, h2⟩ := (lt_opow_of_isSuccLimit omega0_ne_zero la).mp hb
-    refine ⟨ω ^ (ω ^ Order.succ c), ?_, lt.mpr (la.succ_lt hc), closed_iff.mpr ⟨_, Order.bot_lt_succ c, rfl⟩⟩
+    refine ⟨ω ^ (ω ^ Order.succ c), ?_, lt.mpr (la.succ_lt hc), closed_opow.mpr ⟨_, Order.bot_lt_succ c, rfl⟩⟩
     refine h1.trans ((opow_lt_opow_iff_right one_lt_omega0).mpr (h2.trans ?_))
     exact (opow_lt_opow_iff_right one_lt_omega0).mpr (Order.lt_succ c)
 
@@ -218,7 +218,7 @@ theorem ample_iff {d : Ordinal.{u}} (h0 : 0 < d) : Ample d ↔ ω ^ d = d := by
       induction x using WellFoundedLT.induction with
       | ind x ih =>
         intro hx
-        obtain ⟨a, -, ea⟩ := closed_iff.mp (R.lim x hx).1
+        obtain ⟨a, -, ea⟩ := closed_opow.mp (R.lim x hx).1
         rw [ea]
         by_contra c
         have c := lt.mp (not_le.mp c)
@@ -237,7 +237,7 @@ theorem ample_iff {d : Ordinal.{u}} (h0 : 0 < d) : Ample d ↔ ω ^ d = d := by
     have one : (1 : Ordinal.{u}) < d := by
       rw [← h]; exact one_lt_opow.mpr ⟨one_lt_omega0, h0.ne'⟩
     have w : ω < d := by simpa using pw one
-    have hd : Closed d := closed_iff.mpr ⟨d, h0, by rw [h, h]⟩
+    have hd : Closed d := closed_opow.mpr ⟨d, h0, by rw [h, h]⟩
     refine ⟨fun x => ω ^ (ω ^ (D + ω * (x + 1))), fun x _ => ?_, fun x hx => ?_, fun x _ => limC_iff.mpr ⟨_, ?_, rfl⟩, fun x y l _ => ?_⟩
     · have : D < D + ω * (x + 1) := lt_add_of_pos_right _ (mul_pos omega0_pos (lt_of_le_of_lt zero_le (lt_add_of_pos_right _ one_pos)))
       exact this.trans_le ((right_le_opow _ one_lt_omega0).trans (right_le_opow _ one_lt_omega0))

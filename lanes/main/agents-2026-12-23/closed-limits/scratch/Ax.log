@@ -1,0 +1,50 @@
+131 declarations, axioms [propext, Quot.sound, Classical.choice], others []
+@Stg.stage_limC : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {U : Set (Set Ordinal.{u_1})} (hδ : LimC (Ordinal.type fun x1 x2 => x1 < x2)) (m : IsMeasure c U) (I : Type u_1)
+  [inst_2 : LinearOrder I] [inst_3 : WellFoundedLT ((innerShort hδ m).Iter I)],
+  LimC (Ordinal.type fun x1 x2 => x1 < x2) ∧
+    ∃ N,
+      (∀ (p q : (innerShort hδ m).Iter I), (innerShort hδ m).C' p q ↔ place p ∈ T N (place q)) ∧
+        ∀ (q : (innerShort hδ m).Iter I), (innerShort hδ m).P' q ↔ T N (place q) ∈ N
+@ample_iff : ∀ {d : Ordinal.{u_1}}, 0 < d → (Ample d ↔ Ordinal.omega0 ^ d = d)
+limC_not_ample : ∀ (a : Ordinal.{u_1}),
+  a < Ordinal.omega0 ^ Ordinal.omega0 ^ (a + Ordinal.omega0) ∧
+    LimC (Ordinal.omega0 ^ Ordinal.omega0 ^ (a + Ordinal.omega0)) ∧
+      ¬Ample (Ordinal.omega0 ^ Ordinal.omega0 ^ (a + Ordinal.omega0))
+@same_sets_iff : ∀ {d : Ordinal.{u_1}},
+  Closed d →
+    (Ample d ↔
+      ∀ (N : Set (Set Ordinal.{u_1})) (X : Set Ordinal.{u_1}),
+        (∃ b < d, T N b = X) ↔ ∃ b < d, X ⊆ Set.Iio b ∧ Rel.os b X ∈ Rel.Lev (Rel.cls N) d)
+limC_fails : ∀ (a : Ordinal.{u_1}),
+  ∃ d,
+    a < d ∧
+      LimC d ∧
+        ∃ N,
+          ∃ P < d,
+            (∀ X ∈ N, X ⊆ Set.Iio P) ∧
+              ∃ X ⊆ Set.Iio (Order.succ P), Rel.os (Order.succ P) X ∈ Rel.Lev (Rel.cls N) d ∧ ∀ b < d, T N b ≠ X
+add_omega_fails : ∀ (N : Set (Set Ordinal.{u_1})) {c : Ordinal.{u_1}},
+  Order.IsSuccLimit c →
+    ∃ X ⊆ Set.Iio c, Rel.os c X ∈ Rel.Lev (Rel.cls N) (Order.succ c) ∧ ∀ b < c + Ordinal.omega0, T N b ≠ X
+@NormalAt.isMeasure : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}},
+  LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    NormalAt V (place c) (Ordinal.type fun x1 x2 => x1 < x2) → IsMeasure c (Rel.low (place c) V)
+@exists_flip : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}},
+  LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    (∀ x ∈ V, x ⊆ (place c).toZFSet) →
+      IsMeasure c (Rel.low (place c) V) →
+        (∃ X,
+            Rel.os (place c) (im c X) ∈ Rel.Lev V (Ordinal.type fun x1 x2 => x1 < x2) ∧
+              ¬Numb c (Rel.low (place c) V) X) →
+          ∃ V' ⊆ V, IsMeasure c (Rel.low (place c) V') ∧ ¬NormalAt V' (place c) (Ordinal.type fun x1 x2 => x1 < x2)
+@converse_numbers : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A} {V : Set ZFSet.{u_1}},
+  LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    (∀ (V : Set ZFSet.{u_1}),
+        (∀ x ∈ V, x ⊆ (place c).toZFSet) →
+          IsMeasure c (Rel.low (place c) V) → NormalAt V (place c) (Ordinal.type fun x1 x2 => x1 < x2)) →
+      (∀ x ∈ V, x ⊆ (place c).toZFSet) →
+        IsMeasure c (Rel.low (place c) V) →
+          ∀ (X : Set ↑(Set.Iio c)),
+            Numb c (Rel.low (place c) V) X ↔ Rel.os (place c) (im c X) ∈ Rel.Lev V (Ordinal.type fun x1 x2 => x1 < x2)
+EXIT 0 in 47 s
