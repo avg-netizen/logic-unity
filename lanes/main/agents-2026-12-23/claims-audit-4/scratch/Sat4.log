@@ -1,0 +1,18 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.AuditSat4.canon_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.AuditSat4.short_not_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.AuditSat4.half_not_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.AuditSat4.seed_not_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.AuditSat4.least_reached' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.AuditSat4.ranks_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

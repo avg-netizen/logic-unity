@@ -1,0 +1,4 @@
+OK  FastUse.lean {('cmpR', 'cmpFast'): 4, ('cmpR_eq', 'cmpFast_eq'): 1} bad [] unrenamed []
+OK  UniqMix.lean {('LowR', 'ScrLow'): 15} bad [] unrenamed []
+exact FastUse.lean
+exact UniqMix.lean
