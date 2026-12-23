@@ -1,6 +1,8 @@
 import LogicUnity.CrossRepo.DotMeasureGuardedComparison
 import LogicUnity.CrossRepo.MeasureDependentMitchell
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitCompare
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitGameDist
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitGameIdeal
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitInnLong
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitInnMeas
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitInnShort
@@ -23,18 +25,30 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitSigLadder
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSigNext
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSigPair
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSigShort
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepFm
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepIter
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepLos
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitStepUlt
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoAttach
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoExamples
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoIterate
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoLevel
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoLong
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoSum
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitWeak
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitWeakDef
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitWeakLong
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasCalcIter
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasCalcMove
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasCalcName
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasCalcPat
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasCanon
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasCount
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasExpClo
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasExpInd
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasExpLow
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasExpMin
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasExpProg
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasMovNat
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasMovOrd
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasMovProg
@@ -52,6 +66,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasTwoAbs
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasTwoUlt
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeCalc
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeEx
+import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeGame
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeIter
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 
@@ -237,6 +252,56 @@ import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 #print axioms LogicUnity.CrossRepo.MainCoitPart.siter_wf_of_common
 #check @LogicUnity.CrossRepo.MainCoitPart.ofZ_iterate
 #print axioms LogicUnity.CrossRepo.MainCoitPart.ofZ_iterate
+#check @LogicUnity.CrossRepo.MainCoitPart.Str.Fn
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Str.Fn
+#check @LogicUnity.CrossRepo.MainCoitPart.Str.IsUlt
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Str.IsUlt
+#check @LogicUnity.CrossRepo.MainCoitPart.IsIter
+#print axioms LogicUnity.CrossRepo.MainCoitPart.IsIter
+#check @LogicUnity.CrossRepo.MainCoitPart.IterOf
+#print axioms LogicUnity.CrossRepo.MainCoitPart.IterOf
+#check @LogicUnity.CrossRepo.MainCoitPart.siter_isIter
+#print axioms LogicUnity.CrossRepo.MainCoitPart.siter_isIter
+#check @LogicUnity.CrossRepo.MainCoitPart.siter_iterOf
+#print axioms LogicUnity.CrossRepo.MainCoitPart.siter_iterOf
+#check @LogicUnity.CrossRepo.MainCoitPart.iter_unique
+#print axioms LogicUnity.CrossRepo.MainCoitPart.iter_unique
+#check @LogicUnity.CrossRepo.MainCoitPart.iterated_ultrapower
+#print axioms LogicUnity.CrossRepo.MainCoitPart.iterated_ultrapower
+#check @LogicUnity.CrossRepo.MainCoitPart.iterated_compare
+#print axioms LogicUnity.CrossRepo.MainCoitPart.iterated_compare
+#check @LogicUnity.CrossRepo.MainCoitPart.los
+#print axioms LogicUnity.CrossRepo.MainCoitPart.los
+#check @LogicUnity.CrossRepo.MainCoitPart.map_sat
+#print axioms LogicUnity.CrossRepo.MainCoitPart.map_sat
+#check @LogicUnity.CrossRepo.MainCoitPart.map_sigma
+#print axioms LogicUnity.CrossRepo.MainCoitPart.map_sigma
+#check @LogicUnity.CrossRepo.MainCoitPart.iterated_ofZ
+#print axioms LogicUnity.CrossRepo.MainCoitPart.iterated_ofZ
+#check @LogicUnity.CrossRepo.MainCoitPart.Decides
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Decides
+#check @LogicUnity.CrossRepo.MainCoitPart.Answers
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Answers
+#check @LogicUnity.CrossRepo.MainCoitPart.exists_level_card
+#print axioms LogicUnity.CrossRepo.MainCoitPart.exists_level_card
+#check @LogicUnity.CrossRepo.MainCoitPart.Page.level_iff
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.level_iff
+#check @LogicUnity.CrossRepo.MainCoitPart.Page.one_step
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.one_step
+#check @LogicUnity.CrossRepo.MainCoitPart.Page.not_succ
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.not_succ
+#check @LogicUnity.CrossRepo.MainCoitPart.answers_iff_measure
+#print axioms LogicUnity.CrossRepo.MainCoitPart.answers_iff_measure
+#check @LogicUnity.CrossRepo.MainCoitPart.NormalFilter
+#print axioms LogicUnity.CrossRepo.MainCoitPart.NormalFilter
+#check @LogicUnity.CrossRepo.MainCoitPart.Pos
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Pos
+#check @LogicUnity.CrossRepo.MainCoitPart.Distrib
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Distrib
+#check @LogicUnity.CrossRepo.MainCoitPart.NormalFilter.answers
+#print axioms LogicUnity.CrossRepo.MainCoitPart.NormalFilter.answers
+#check @LogicUnity.CrossRepo.MainCoitPart.exists_level_ideal
+#print axioms LogicUnity.CrossRepo.MainCoitPart.exists_level_ideal
 #check @LogicUnity.CrossRepo.MainMeasCalc.named_iff_free
 #print axioms LogicUnity.CrossRepo.MainMeasCalc.named_iff_free
 #check @LogicUnity.CrossRepo.MainMeasCalc.pt_eq_iff
@@ -325,12 +390,28 @@ import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 #print axioms LogicUnity.CrossRepo.MainMeasPat.minCopies_primrec
 #check @LogicUnity.CrossRepo.MainMeasPat.minimal_finite
 #print axioms LogicUnity.CrossRepo.MainMeasPat.minimal_finite
-#check @LogicUnity.CrossRepo.MainCoitPart.Page.start
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.start
-#check @LogicUnity.CrossRepo.MainCoitPart.Page.iterate_small
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.iterate_small
-#check @LogicUnity.CrossRepo.MainCoitPart.Page.iterate_delta
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Page.iterate_delta
+#check @LogicUnity.CrossRepo.MainMeasExp.Fx
+#print axioms LogicUnity.CrossRepo.MainMeasExp.Fx
+#check @LogicUnity.CrossRepo.MainMeasExp.Ind
+#print axioms LogicUnity.CrossRepo.MainMeasExp.Ind
+#check @LogicUnity.CrossRepo.MainMeasExp.Full
+#print axioms LogicUnity.CrossRepo.MainMeasExp.Full
+#check @LogicUnity.CrossRepo.MainMeasExp.least_full
+#print axioms LogicUnity.CrossRepo.MainMeasExp.least_full
+#check @LogicUnity.CrossRepo.MainMeasExp.order_needed
+#print axioms LogicUnity.CrossRepo.MainMeasExp.order_needed
+#check @LogicUnity.CrossRepo.MainMeasExp.in_closed
+#print axioms LogicUnity.CrossRepo.MainMeasExp.in_closed
+#check @LogicUnity.CrossRepo.MainMeasExp.alk_infinite
+#print axioms LogicUnity.CrossRepo.MainMeasExp.alk_infinite
+#check @LogicUnity.CrossRepo.MainMeasExp.occ_infinite
+#print axioms LogicUnity.CrossRepo.MainMeasExp.occ_infinite
+#check @LogicUnity.CrossRepo.MainMeasExp.occ_primrec
+#print axioms LogicUnity.CrossRepo.MainMeasExp.occ_primrec
+#check @LogicUnity.CrossRepo.MainMeasExp.leastOf_iff
+#print axioms LogicUnity.CrossRepo.MainMeasExp.leastOf_iff
+#check @LogicUnity.CrossRepo.MainMeasExp.leastOf_primrec
+#print axioms LogicUnity.CrossRepo.MainMeasExp.leastOf_primrec
 #check @LogicUnity.CrossRepo.MainMeasMov.occurs_iff_copy
 #print axioms LogicUnity.CrossRepo.MainMeasMov.occurs_iff_copy
 #check @LogicUnity.CrossRepo.MainMeasMov.occursPow_iff

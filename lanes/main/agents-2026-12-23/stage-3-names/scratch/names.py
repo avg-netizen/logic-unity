@@ -7,12 +7,12 @@ page=open(R+'lanes/main/stage-3/EXPOSITION.md').read()
 names=[n for b in re.findall(r'\[([^\]]*`[^\]]*)\]',page) for n in re.findall(r'`([^`]+)`',b)]
 names=[n for n in dict.fromkeys(names) if not os.path.exists(R+f'lean/LogicUnity/CrossRepo/{n}.lean')] # without names of modules
 # short names with several declarations: the one the page means
-PICK={'IsMeasure':'MainCoitPart.IsMeasure','same_iff':'MainMeas.same_iff','below_iff':'MainMeas.below_iff','rank_lt':'MainMeas.rank_lt'}
+PICK={'IsMeasure':'MainCoitPart.IsMeasure','same_iff':'MainMeas.same_iff','below_iff':'MainMeas.below_iff','rank_lt':'MainMeas.rank_lt','iter_ample':'MainCoitPart.iter_ample','Pos':'MainCoitPart.Pos','Full':'MainMeasExp.Full'}
 idx={}
 fs=glob.glob(R+'lean/LogicUnity/CrossRepo/RoadCrossRootMain*.lean')+[R+f'lean/LogicUnity/CrossRepo/{x}.lean' for x in ('DotMeasureGuardedComparison','MeasureDependentMitchell')]
 for f in fs:
     m0=os.path.basename(f)[:-5]
-    if not re.search('MainCoit|MainMeas|MainStageThree(Lev|Ex|Calc|Iter)|Measure',m0): continue
+    if not re.search('MainCoit|MainMeas|MainStageThree(Lev|Ex|Calc|Iter|Game)|Measure',m0): continue
     ns=[]
     for l in open(f):
         m=re.match(r'(namespace|section|end)\b\s*(\S*)',l)
