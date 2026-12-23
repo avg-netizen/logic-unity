@@ -39,6 +39,7 @@ is a segment of `U` up to its labels).
   `expo` (`ComposeRRead`) tries all cuts and reads the pieces again without a table. Family [computation]: the first `n` rows of `mixT.rows`
   three times; `smallQ 60` takes 0.75, 1.4, 2.6, 5.2 s at 95, 101, 107, 113 rows, so it doubles about every 6 rows; `leafQ (budget U)` did not finish in 20 s at 116.
   The budget does not matter (the same time at budget 60). The other part, `describe`, grows slowly on it (0.4 to 1.1 s from 92 to 128 rows).
+  **Correction (23 December): the cause named here is wrong; the time goes into `rootFor`/`family`, which are built with `lifted`, not into `expo`: see `expo-table/NOTE.md`, section 2.**
   So **`readD_calls` bounds the calls, not the time**; at 50 rows a leaf still takes at most 0.1 s on the tapes measured. No lower bound is proved in Lean.
   A tape or block is given to the leaf readers at most once in a run (tables) [hand].
 - The exponent 14 is crude. Measured calls are far fewer (section 5).
