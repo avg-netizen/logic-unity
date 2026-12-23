@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.MainCoitPart.Audit32.not_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Audit32.met' depends on axioms: [propext, Classical.choice, Quot.sound]
