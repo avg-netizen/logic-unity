@@ -11,7 +11,8 @@
 5. **`Compare` and `Agree` are not independent of `Least`**: a name is a pointed pattern with its value in the least copy, so both fail where least copies fail. For one mover, "fails" in these two columns says nothing beyond `one_mover`.
 6. **Mixed is compared by ranks, not by least charts.** `mixed_compare` and `mixed_agree` are the same kind of statement as `Compare` and `Agree`, for another value of a name. They are not cells of the test in the reading for stage 0.
 7. **`oneMover_not_recover` is relative to a choice**: the embeddings are the increasing maps of the indices, as without movers. Which embeddings patterns with movers should recover is not settled.
-8. `Common` (below) is trivial for index orders: they are put one after the other.
+8. **Constants as patterns pass** (audit 26). So "passes" says something only together with the copies of the level, which have to be judged separately. In particular, Mixed with the rank of a tape as its one point passes because `MixedOcc` holds (`mixed_tag` with `mixedOcc`); this is not the level `charts` meant here, where `MixedLeast` is open. More in `mixed-occ/NOTE.md`.
+9. `Common` (below) is trivial for index orders: they are put one after the other.
 
 ## The statement (`RoadCrossRootMainBenchDef`)
 
@@ -31,7 +32,7 @@ Relations: `Agree w w ↔ Least w` (`agree_self`); one test for all worlds gives
 
 ### Readings that were chosen, and why
 
-- **Names are pointed patterns.** This is Carlson's reading. With names that have no link to patterns, any computable presentation of the order would pass.
+- **Names are pointed patterns.** This is Carlson's reading. It does not prevent that a computable presentation of an order passes: with constants as patterns (one point, one copy, its value) every one does (audit 26, `tag_passes`, `rat_passes`). An earlier version of this note said that pointed patterns prevent this; that was wrong. `Passes` does not check which copies a level uses.
 - **`Compare` and `Agree` say that least copies exist.** The conditional form ("for all least copies …") holds for a level with no least copies. The conjunction `Passes` is the same in both forms.
 - **Agreement is about shared patterns only**, as in the text of ROADMAP. That two worlds have different patterns is allowed. With movers they do (`not_along_nat`).
 - **`Front` asks for names with a computable order.** Otherwise the names can hide what is not computable (`hidden_guard`).
