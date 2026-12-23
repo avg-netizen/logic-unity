@@ -39,7 +39,8 @@ They do not agree, and neither contains the other. For `p : OrdP P`, `q : OrdP Q
 - **`both_low`**: if `Q` has a rank `y < ε_1`, then `covW P Q = covP P Q`. No condition on `P`.
 - **`onlyW`**: tapes of rank 1 and `ε_1`: `covW` holds, `covP` does not. The point order may go down into the index of an epsilon number (1 embeds in the index 1), the embedding of forests treats an epsilon number as a letter. So the bound `ε_1` in `both_low` is sharp.
 - **`onlyP`**: tapes of rank `ε_0` and `C`: `covP` holds (the tree of `ε_0` is a leaf below the seed), `covW` does not (the seed takes only itself).
-- [computation] Among 260 attained descriptions with up to two levels of steps (`scratch/B1.lean`), compared as letters, `ε_0 ≤ C` is the only pair with `covP` and not `covW`; 2838 pairs have only `covW`. Whether `covW` with the one more clause "`ε_0` embeds in the seed" contains `covP` on `OrdP` is open [conj].
+- [computation] Among 73 attained descriptions (5 below the seed, 17 expressions with 4 indices each; `scratch/B1.lean`), compared as letters, 508 pairs have both, 402 only `covW`, and `ε_0 ≤ C` is the only pair with only `covP`. The same pair is the only one
+  in a list of 260 with a second level of steps; that list has repetitions, so its counts are not given. Whether `covW` with the one more clause "`ε_0` embeds in the seed" contains `covP` on `OrdP` is open [conj].
 
 ## (f) Comments in modules to change
 | File `RoadCrossRoot…` | Line | Old | New |
