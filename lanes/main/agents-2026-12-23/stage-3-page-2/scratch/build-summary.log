@@ -1,0 +1,6 @@
+⚠ [3715/3715] Built LogicUnity.CrossRepo.RoadCrossRootMainStageThreeCalc (3.4s)
+warning: LogicUnity/CrossRepo/RoadCrossRootMainStageThreeCalc.lean:204:101: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (3715 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 265536 kB

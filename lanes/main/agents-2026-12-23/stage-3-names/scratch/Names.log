@@ -120,6 +120,11 @@ LogicUnity.CrossRepo.MainCoitPart.Measured : (Ω : Type u_1) → [LinearOrder Ω
 LogicUnity.CrossRepo.MainCoitPart.linear_not_wellFounded : ∀ (I : Type u_1) [inst : LinearOrder I] [Nonempty I],
   ¬WellFoundedLT (LogicUnity.CrossRepo.MainCoitPart.linear.Iter I)
 'LogicUnity.CrossRepo.MainCoitPart.linear_not_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainCoitPart.Page.linear_no_choice : ¬LogicUnity.CrossRepo.MainCoitPart.linear.Choice
+'LogicUnity.CrossRepo.MainCoitPart.Page.linear_no_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainCoitPart.Page.no_choice_on_nat : ∀ (M : LogicUnity.CrossRepo.MainCoitPart.Measured ℕ),
+  ¬M.Choice
+'LogicUnity.CrossRepo.MainCoitPart.Page.no_choice_on_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.Measured.crit_club : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
   (M : LogicUnity.CrossRepo.MainCoitPart.Measured Ω) {θ : Cardinal.{u_1}}
   [inst_1 : WellFoundedLT (M.Iter (LogicUnity.CrossRepo.MainCoit.Stage θ))],
@@ -194,22 +199,22 @@ LogicUnity.CrossRepo.MainCoitPart.linear_not_wellFounded : ∀ (I : Type u_1) [i
         (LogicUnity.CrossRepo.MainCoitPart.order r h).size < κ ∧
           (LogicUnity.CrossRepo.MainCoitPart.order r' h').size < κ
 'LogicUnity.CrossRepo.MainCoitPart.order_compare_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainCoitPart.Audit19.common_occurs : ∀ {θ θ' : Cardinal.{u_1}} (r : θ.IsRegular)
+@LogicUnity.CrossRepo.MainCoitPart.Page.common_occurs : ∀ {θ θ' : Cardinal.{u_1}} (r : θ.IsRegular)
   (h : Cardinal.aleph0 < θ) (r' : θ'.IsRegular) (h' : Cardinal.aleph0 < θ') {κ : Cardinal.{u_1 + 1}},
   Cardinal.aleph0 < κ →
     (LogicUnity.CrossRepo.MainCoitPart.order r h).size < κ →
       (LogicUnity.CrossRepo.MainCoitPart.order r' h').size < κ →
         ∀ (a b : Fin 0 → LogicUnity.CrossRepo.MainCoit.Stage κ),
           (LogicUnity.CrossRepo.MainCoitPart.order r h).shadow
-                (LogicUnity.CrossRepo.MainCoitPart.Audit19.Lim ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ)) a =
+                (LogicUnity.CrossRepo.MainCoitPart.Page.Limits ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ)) a =
               (LogicUnity.CrossRepo.MainCoitPart.order r' h').shadow
-                (LogicUnity.CrossRepo.MainCoitPart.Audit19.Lim ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ'))
+                (LogicUnity.CrossRepo.MainCoitPart.Page.Limits ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ'))
                 b ∧
             (LogicUnity.CrossRepo.MainCoitPart.order r h).Large
-                (LogicUnity.CrossRepo.MainCoitPart.Audit19.Lim ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ)) a ∧
+                (LogicUnity.CrossRepo.MainCoitPart.Page.Limits ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ)) a ∧
               (LogicUnity.CrossRepo.MainCoitPart.order r' h').Large
-                (LogicUnity.CrossRepo.MainCoitPart.Audit19.Lim ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ')) b
-'LogicUnity.CrossRepo.MainCoitPart.Audit19.common_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+                (LogicUnity.CrossRepo.MainCoitPart.Page.Limits ↑(LogicUnity.CrossRepo.RnKunenCoiterationFodor.Pt θ')) b
+'LogicUnity.CrossRepo.MainCoitPart.Page.common_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoit.size_needed : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
   (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω) [inst_1 : WellFoundedLT Ω],
   ∃ F H,
@@ -442,6 +447,11 @@ LogicUnity.CrossRepo.MainCoitPart.Rel.Def : Set ZFSet.{u_1} → Set ZFSet.{u_1} 
 'LogicUnity.CrossRepo.MainCoitPart.Rel.Def' depends on axioms: [propext, Quot.sound]
 LogicUnity.CrossRepo.MainCoitPart.pairRule : LogicUnity.CrossRepo.MainCoitPart.Lset.BoundedFormula Empty 1
 'LogicUnity.CrossRepo.MainCoitPart.pairRule' depends on axioms: [propext]
+@LogicUnity.CrossRepo.MainCoitPart.closed_card : ∀ {κ : Cardinal.{u_1}},
+  Cardinal.aleph0 < κ → LogicUnity.CrossRepo.MainCoitPart.Closed κ.ord
+'LogicUnity.CrossRepo.MainCoitPart.closed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainCoitPart.Page.omega_not_closed : ¬LogicUnity.CrossRepo.MainCoitPart.Closed Ordinal.omega0
+'LogicUnity.CrossRepo.MainCoitPart.Page.omega_not_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.next_level : ∀ {N : Set (Set Ordinal.{u_1})} {d d' : Ordinal.{u_1}},
   LogicUnity.CrossRepo.MainCoitPart.Closed d →
     LogicUnity.CrossRepo.MainCoitPart.Closed d' →
@@ -517,29 +527,69 @@ LogicUnity.CrossRepo.MainCoitPart.pairRule : LogicUnity.CrossRepo.MainCoitPart.L
                         LogicUnity.CrossRepo.MainCoitPart.Rel.Lev
                           (LogicUnity.CrossRepo.MainCoitPart.Rel.cls (LogicUnity.CrossRepo.MainCoit.clubs θ)) E
 'LogicUnity.CrossRepo.MainCoitPart.measure_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainCoitPart.lev_low : ∀ {θ : Cardinal.{u_1}} {a : Ordinal.{u_1}},
+@LogicUnity.CrossRepo.MainCoitPart.Page.lev_low : ∀ {θ : Cardinal.{u_1}} {a : Ordinal.{u_1}},
   a ≤ Order.succ θ.ord →
     LogicUnity.CrossRepo.MainCoitPart.Rel.Lev
         (LogicUnity.CrossRepo.MainCoitPart.Rel.cls (LogicUnity.CrossRepo.MainCoit.clubs θ)) a =
       LogicUnity.CrossRepo.MainCoitPart.Rel.Lev ∅ a
-'LogicUnity.CrossRepo.MainCoitPart.lev_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Page.lev_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Page.long : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+  ∃ θ E J x,
+    ∃ (x_1 : WellFoundedLT J),
+      θ.IsRegular ∧
+        Cardinal.aleph0 < θ ∧
+          (LogicUnity.CrossRepo.MainCoitPart.allSets U).size < θ ∧
+            LogicUnity.CrossRepo.MainCoitPart.Ample E ∧ θ.ord < E ∧ E ≤ Ordinal.type fun x1 x2 => x1 < x2
+'LogicUnity.CrossRepo.MainCoitPart.Page.long' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.Ample.limC : ∀ {E : Ordinal.{u_1}},
   LogicUnity.CrossRepo.MainCoitPart.Ample E → 0 < E → LogicUnity.CrossRepo.MainCoitPart.LimC E
 'LogicUnity.CrossRepo.MainCoitPart.Ample.limC' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.IsMeasure : {A : Type u_1} →
   [inst : LinearOrder A] → [WellFoundedLT A] → A → Set (Set Ordinal.{u_1}) → Prop
 'LogicUnity.CrossRepo.MainCoitPart.IsMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainCoitPart.numb_level : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
+@LogicUnity.CrossRepo.MainCoitPart.Page.omega_lt : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
   {c : A} {U : Set (Set Ordinal.{u_1})},
+  LogicUnity.CrossRepo.MainCoitPart.LimC (Ordinal.type fun x1 x2 => x1 < x2) →
+    LogicUnity.CrossRepo.MainCoitPart.IsMeasure c U → Ordinal.omega0 < LogicUnity.CrossRepo.MainCoitPart.place c
+'LogicUnity.CrossRepo.MainCoitPart.Page.omega_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Page.numb_level_own : ∀ {U : Set (Set Ordinal.{u_1})} {A : Type u_1}
+  [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A},
   LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2) →
     ∀ (X : Set ↑(Set.Iio c)),
       LogicUnity.CrossRepo.MainCoitPart.Numb c U X ↔
         LogicUnity.CrossRepo.MainCoitPart.Rel.os (LogicUnity.CrossRepo.MainCoitPart.place c)
             (LogicUnity.CrossRepo.MainCoitPart.im c X) ∈
           LogicUnity.CrossRepo.MainCoitPart.Rel.Lev
-            (LogicUnity.CrossRepo.MainCoitPart.Rel.cls (LogicUnity.CrossRepo.MainCoitPart.lift c U))
+            (LogicUnity.CrossRepo.MainCoitPart.Rel.cls
+              (LogicUnity.CrossRepo.MainCoitPart.Page.own (LogicUnity.CrossRepo.MainCoitPart.place c) U))
             (Ordinal.type fun x1 x2 => x1 < x2)
-'LogicUnity.CrossRepo.MainCoitPart.numb_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Page.numb_level_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.numF_lev : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A] {c : A}
+  {V : Set ZFSet.{u_1}} {n : ℕ},
+  (∀ x ∈ V, x ⊆ (LogicUnity.CrossRepo.MainCoitPart.place c).toZFSet) →
+    LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2) →
+      ∀ (f : (Fin n → ↑(Set.Iio c)) → A),
+        LogicUnity.CrossRepo.MainCoitPart.NumF c
+            (LogicUnity.CrossRepo.MainCoitPart.Rel.low (LogicUnity.CrossRepo.MainCoitPart.place c) V) f ↔
+          ∃ y ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev V (Ordinal.type fun x1 x2 => x1 < x2),
+            ∀ (z : ZFSet.{u_1}),
+              z ∈ y ↔
+                ∃ s,
+                  z =
+                    LogicUnity.CrossRepo.MainCoitPart.otup
+                      (Fin.snoc (LogicUnity.CrossRepo.MainCoitPart.pl c s)
+                        (LogicUnity.CrossRepo.MainCoitPart.place (f s)))
+'LogicUnity.CrossRepo.MainCoitPart.numF_lev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.normalAt_iff : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
+  {c : A} {V : Set ZFSet.{u_1}},
+  LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2) →
+    (LogicUnity.CrossRepo.MainCoitPart.NormalAt V (LogicUnity.CrossRepo.MainCoitPart.place c)
+        (Ordinal.type fun x1 x2 => x1 < x2) ↔
+      (∀ x ∈ V, x ⊆ (LogicUnity.CrossRepo.MainCoitPart.place c).toZFSet) ∧
+        LogicUnity.CrossRepo.MainCoitPart.IsMeasure c
+          (LogicUnity.CrossRepo.MainCoitPart.Rel.low (LogicUnity.CrossRepo.MainCoitPart.place c) V))
+'LogicUnity.CrossRepo.MainCoitPart.normalAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.inner_iff : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
   {c : A} {U : Set (Set Ordinal.{u_1})},
   LogicUnity.CrossRepo.MainCoitPart.LimC (Ordinal.type fun x1 x2 => x1 < x2) →
@@ -708,6 +758,18 @@ LogicUnity.CrossRepo.MainMeasMov.minCopies_iff : ∀ (D : LogicUnity.CrossRepo.M
 'LogicUnity.CrossRepo.MainMeasMov.minCopies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.MainMeasMov.minCopies_primrec : Primrec LogicUnity.CrossRepo.MainMeasMov.minCopies
 'LogicUnity.CrossRepo.MainMeasMov.minCopies_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainMeasMov.Page.list_same : ∀ {α : Ordinal.{u_1}} (h : Ordinal.omega0 ≤ α)
+  (D : LogicUnity.CrossRepo.MainMeasMov.Data),
+  LogicUnity.CrossRepo.MainMeasMov.Occurs D →
+    ∀ (ρ : Fin D.1 → ↑(Set.Iio α)),
+      Minimal (fun ρ => StrictMono ρ ∧ LogicUnity.CrossRepo.MainMeasMov.Ext (LogicUnity.CrossRepo.MainMeasMov.rel D) ρ)
+          ρ ↔
+        ∃ s,
+          ρ = LogicUnity.CrossRepo.MainMeasMov.Page.up h s ∧ List.ofFn s ∈ LogicUnity.CrossRepo.MainMeasMov.minCopies D
+'LogicUnity.CrossRepo.MainMeasMov.Page.list_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.MainMeasMov.Page.list_empty : ∀ (D : LogicUnity.CrossRepo.MainMeasMov.Data),
+  LogicUnity.CrossRepo.MainMeasMov.minCopies D = [] ↔ ¬LogicUnity.CrossRepo.MainMeasMov.Occurs D
+'LogicUnity.CrossRepo.MainMeasMov.Page.list_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainMeasSum.sumDecided : {θ : Cardinal.{u_1}} →
   (r : θ.IsRegular) → (h : Cardinal.aleph0 < θ) → LogicUnity.CrossRepo.MainCoitPart.Decided r h
 'LogicUnity.CrossRepo.MainMeasSum.sumDecided' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -780,15 +842,16 @@ LogicUnity.CrossRepo.MainMeasMov.minCopies_primrec : Primrec LogicUnity.CrossRep
               LogicUnity.CrossRepo.MainMeasSum.pt r h [(none, [])] ∧
             ∀ (σ : I → I) (hσ : StrictMono σ), g ≠ (LogicUnity.CrossRepo.MainMeasSum.plus r h).ext hσ
 'LogicUnity.CrossRepo.MainMeasSum.later_map' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainMeasSum.finite_not_enough : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ)
-  (I : Type u_2) [inst : LinearOrder I] (N : ℕ),
+@LogicUnity.CrossRepo.MainMeasSum.Page.each_needed : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ)
+  (I : Type u_2) [inst : LinearOrder I] (k : ℕ),
   ∃ g,
     StrictMono g ∧
       (∀ (p q : (LogicUnity.CrossRepo.MainMeasSum.plus r h).Iter I),
           g (LogicUnity.CrossRepo.MainMeasSum.iadd r h p q) = LogicUnity.CrossRepo.MainMeasSum.iadd r h (g p) (g q)) ∧
-        (∀ j < N,
-            ∀ (p : (LogicUnity.CrossRepo.MainMeasSum.plus r h).Iter I),
-              g (LogicUnity.CrossRepo.MainMeasSum.imul r h j p) = LogicUnity.CrossRepo.MainMeasSum.imul r h j (g p)) ∧
+        (∀ (j : ℕ),
+            j ≠ k →
+              ∀ (p : (LogicUnity.CrossRepo.MainMeasSum.plus r h).Iter I),
+                g (LogicUnity.CrossRepo.MainMeasSum.imul r h j p) = LogicUnity.CrossRepo.MainMeasSum.imul r h j (g p)) ∧
           g (LogicUnity.CrossRepo.MainMeasSum.pt r h [(none, [])]) =
               LogicUnity.CrossRepo.MainMeasSum.pt r h [(none, [])] ∧
             (∀ (i : I),
@@ -797,7 +860,30 @@ LogicUnity.CrossRepo.MainMeasMov.minCopies_primrec : Primrec LogicUnity.CrossRep
               (∀ (p : (LogicUnity.CrossRepo.MainMeasSum.plus r h).Iter I),
                   LogicUnity.CrossRepo.MainMeasSum.Closed r h p → LogicUnity.CrossRepo.MainMeasSum.Closed r h (g p)) ∧
                 ∀ (σ : I → I) (hσ : StrictMono σ), g ≠ (LogicUnity.CrossRepo.MainMeasSum.plus r h).ext hσ
-'LogicUnity.CrossRepo.MainMeasSum.finite_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainMeasSum.Page.each_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.inner_level : ∀ {A : Type u_1} [inst : LinearOrder A] [inst_1 : WellFoundedLT A]
+  {c : A} {U : Set (Set Ordinal.{u_1})} (m : LogicUnity.CrossRepo.MainCoitPart.IsMeasure c U)
+  (hA : LogicUnity.CrossRepo.MainCoitPart.Ample (Ordinal.type fun x1 x2 => x1 < x2)) {θ : Cardinal.{u_1}},
+  θ.IsRegular →
+    Cardinal.aleph0 < θ →
+      (LogicUnity.CrossRepo.MainCoitPart.inner ⋯ m).size < θ →
+        ∀
+          [inst_2 :
+            WellFoundedLT
+              ((LogicUnity.CrossRepo.MainCoitPart.innerShort ⋯ m).Iter (LogicUnity.CrossRepo.MainCoit.Stage θ))]
+          (X : Set Ordinal.{u_1}),
+          (∃ q,
+              (LogicUnity.CrossRepo.MainCoitPart.place q < Ordinal.type fun x1 x2 => x1 < x2) ∧
+                LogicUnity.CrossRepo.MainCoitPart.place ''
+                    {p | (LogicUnity.CrossRepo.MainCoitPart.innerShort ⋯ m).C' p q} =
+                  X) ↔
+            ∃ b < Ordinal.type fun x1 x2 => x1 < x2,
+              X ⊆ Set.Iio b ∧
+                LogicUnity.CrossRepo.MainCoitPart.Rel.os b X ∈
+                  LogicUnity.CrossRepo.MainCoitPart.Rel.Lev
+                    (LogicUnity.CrossRepo.MainCoitPart.Rel.cls (LogicUnity.CrossRepo.MainCoit.clubs θ))
+                    (Ordinal.type fun x1 x2 => x1 < x2)
+'LogicUnity.CrossRepo.MainCoitPart.inner_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.MainMeasMov.occurs_iff_copy : ∀ (D : LogicUnity.CrossRepo.MainMeasMov.Data),
   LogicUnity.CrossRepo.MainMeasMov.Occurs D ↔
     ∃ ρ, StrictMono ρ ∧ LogicUnity.CrossRepo.MainMeasMov.Ext (LogicUnity.CrossRepo.MainMeasMov.rel D) ρ

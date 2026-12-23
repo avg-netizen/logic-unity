@@ -1,8 +1,8 @@
 # One normal measure: names, iterates, levels, and a first finite calculus
 
-For a reader who knows ordinals, cardinals and filters, and no inner model theory. State of 23 December 2026, commit f272fb4. The lane `measure-calculus-2` is still running; its further results belong at the end of section 8. The results of `inner-measure` (end of section 7) and on addition (end of section 8) have not been audited yet.
+For a reader who knows ordinals, cardinals and filters, and no inner model theory. State of 23 December 2026. The statements were compared with Lean in audits 18 to 23 (`lanes/main/agents-2026-12-23/audit-18` to `audit-23`), and audit 23 read the previous version of this page sentence by sentence. The lanes `measure-calculus-2` and `inner-measure-2` are still running; their further results belong in sections 8 and 7.
 
-A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/` whose name begins with `RoadCrossRootMain`; each section names its modules and says whether a large cardinal is assumed. *(Hand)* marks an argument that is not checked in Lean. One file prints the type and the axioms of every name in brackets: `lanes/main/agents-2026-12-23/stage-3-names/scratch/Names.lean`.
+A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/`. The names of these modules begin with `RoadCrossRootMain`, except for two older ones, which are named where they are used. Each section names its modules and says whether a large cardinal is assumed. Small theorems that were first proved for the audits stand in `StageThreeLev`, `StageThreeEx` and `StageThreeCalc`. *(Hand)* marks an argument that is not checked in Lean. One file prints the type and the axioms of every name in brackets: `lanes/main/agents-2026-12-23/stage-3-names/scratch/Names.lean`.
 
 ## 1. Normal measures
 
@@ -28,7 +28,7 @@ Suppose that almost every point x, in the sense of U, carries a normal measure N
 
 is again a normal measure on Ω. The function x ↦ N_x, defined on a set in U, is called a **name** of W over U. If W has a name over U, one writes W ◁ U and says that W is below U. This is **Mitchell's order**. It is well-founded, so each measure U has an ordinal **rank** o(U): the least ordinal above the ranks of the measures below U (known).
 
-- U has a measure below it if and only if almost every point carries a normal measure [`exists_mitchellLT_iff_concentrates_on_measurables`; known].
+- U has a measure below it if and only if almost every point carries a normal measure [`exists_mitchellLT_iff_concentrates_on_measurables`, module `MeasureDependentMitchell`; known].
 - Two names defined on sets in U give the same measure if and only if they agree at almost all points [`same_iff`].
 - If W₁ and W₂ have names over U, then W₁ ◁ W₂ if and only if this holds between the values of the names at almost all points [`below_iff`]; for well-ordered Ω, ranks are compared in the same way [`rank_lt_iff`].
 - W is below U if and only if W belongs to the ultrapower by U, where an element of the ultrapower is given by a family D_x of sets of subsets of x [`mitchell_iff_mem`]. That this is the ultrapower of the textbooks is by reading the definition.
@@ -66,7 +66,7 @@ A **structure with a measure** M on Ω [`Measured`] consists of a family of func
 
 - *Theorem of Łoś.* If M has **definable choice**, that is, a function of M picks an element from each nonempty section of a relation, then a first-order formula holds in the iterate for elements given by expressions if and only if it holds for almost all choices of s [`Measured.los`]. The theorem is known for ultrapowers.
 - If Ω and I are well-ordered and any countably many sets of D have a common point, then the iterate along I is well-ordered [`Measured.wellFounded`]. The method is known; the condition is sufficient, not necessary.
-- The clauses of the definition alone do not suffice: a structure on the natural numbers with the filter of cofinite sets has no well-ordered iterate along a nonempty order [`linear_not_wellFounded`]. It has no definable choice.
+- The clauses of the definition alone do not suffice: a structure on the natural numbers with the filter of cofinite sets has no well-ordered iterate along a nonempty order [`linear_not_wellFounded`]. It has no definable choice, and no structure on the natural numbers has [`linear_no_choice`, `no_choice_on_nat`].
 
 ## 4. Comparing two iterates
 
@@ -78,10 +78,10 @@ Let θ be regular, uncountable, and larger than the number of functions of M. As
 
 - **Comparison.** Let M and N be structures with a measure, θ regular and uncountable, both numbers of functions less than θ, and both iterates along θ well-ordered. Then both iterates have order type θ, and a set of ordinals with an expression in both is large in one if and only if it is large in the other [`Measured.compare`].
 - For normal measures on all subsets of well-ordered sets, with fewer than θ functions selected on each side, the iterates are always well-ordered [`MainCoit.compare`; assumes measurable cardinals].
-- Two order structures on regular uncountable cardinals satisfy the hypotheses at every regular uncountable θ above their numbers of functions [`order_compare`], and there is such a θ [`order_compare_stage`]. No large cardinal is needed. Common large sets do occur: the limit ordinals below θ [`common_occurs`, a check in the folder of audit 19].
+- Two order structures on regular uncountable cardinals satisfy the hypotheses at every regular uncountable θ above their numbers of functions [`order_compare`], and there is such a θ [`order_compare_stage`]. No large cardinal is needed. Common large sets do occur: the limit ordinals below θ [`common_occurs`].
 - **The bound on the number of functions matters.** For every normal measure on all subsets there are two selections of functions, one with at most one function and one with at most ℵ₁, whose iterates along ω₁ disagree about a common set [`size_needed`]. "At most θ" is refuted for θ = ℵ₁ only.
 
-An earlier notion of the project, `StageAgreed`, uses constant expressions only. There agreement holds at every limit stage below an uncountable θ, for any two normal measures and with no bound on sizes [`stageAgreed_of_limit`]; so it is not a comparison of iterates.
+An earlier notion of the project, `StageAgreed`, uses constant expressions only. There agreement holds at every limit stage below an uncountable θ, for any two normal measures and with no bound on sizes [`stageAgreed_of_limit`, module `DotMeasureGuardedComparison`]; so it is not a comparison of iterates.
 
 ## 5. The iterate is again such a structure
 
@@ -119,20 +119,20 @@ The second follows from the first, since the hierarchy mentions neither structur
 
 ## 7. The levels L_α[N]
 
-*Modules `CoitSigNext`, `CoitLev*`, `CoitInn*`. The theorems about hierarchies assume no large cardinal. Those about iterates are conditional, and all known examples come from a measurable cardinal.*
+*Modules `CoitSigNext`, `CoitLev*`, `CoitInn*`, `CoitLit*`. The theorems about hierarchies assume no large cardinal. Those about iterates are conditional, and all known examples come from a measurable cardinal.*
 
 Gödel's constructible hierarchy starts with the empty set, and L_{α+1} consists of the subsets of L_α that are definable over L_α by a formula with parameters; at limits one takes unions. For a class N, the levels **L_α[N]** are formed in the same way, but the formulas may also ask whether a set of the level is in N [`Lev`, `Def`]. For a normal measure U, the union L[U] of these levels is a model of set theory with a measurable cardinal (known).
 
-These levels add many sets at each step; the hierarchies of section 6 add one. One fixed rule [`pairRule`] catches up. In this section T_b is its hierarchy, over any class N of sets of ordinals. Call an ordinal *closed* if it is a limit and Gödel's enumeration of pairs maps it onto the pairs of its elements; every uncountable cardinal is closed.
+These levels add many sets at each step; the hierarchies of section 6 add one. One fixed rule [`pairRule`] catches up. In this section T_b is its hierarchy, over any class N of sets of ordinals. The project enumerates the pairs of ordinals in Gödel's order, but at limit ordinals only. Call an ordinal *closed* if it is a limit and each pair of its elements is enumerated at a limit ordinal below it. Every uncountable cardinal is closed [`closed_card`]; ω is not [`omega_not_closed`].
 
 - If δ < δ' are closed, every subset of δ definable over (δ, <, T, N) with parameters below δ is T_b for some b with δ ≤ b < δ' [`next_level`]. This is one inclusion only.
 - Call E **ample** if below E there is always room for a certain long recursion. All uncountable cardinals are ample [`ample_card`], and the ample ordinals below a regular uncountable cardinal are cofinal in it [`exists_ample`]. The notion belongs to the proof.
 - **Same sets.** For ample E and any N, the sets T_b with b < E are exactly the sets of ordinals that are bounded in E and belong to L_E[N] [`same_sets`].
 - **The sets of an iterate.** Let a `Short` structure obey this rule, let θ be regular, uncountable and greater than the number of functions of M, let the iterate along θ be well-ordered, and let E be ample and at most its order type. Then the sets of the iterate with numbers below E are exactly the sets of ordinals that are bounded in E and belong to L_E over the club filter on θ [`Short.iterate_sets`]. For the structures made from a normal measure on all subsets, the rule and the well-ordering are proved [`measure_sets`].
 
-Two warnings. Up to θ + 1 the levels over the club filter are those of L [`lev_low`, a check in the folder of audit 22]; the measure matters only above that. And the theorem speaks about sets of ordinals, not about all elements of the level.
+Two warnings. Up to θ + 1 the levels over the club filter are those of L [`Page.lev_low`]; the measure matters only above that. Given a normal measure on all subsets, there are examples with an ample E above θ [`long`]. And the theorem speaks about sets of ordinals, not about all elements of the level.
 
-**Starting from a level.** Let κ < δ, where δ is a closed limit of closed ordinals; every ample δ > 0 is one [`Ample.limC`]. Let U be a class of subsets of κ, and T the hierarchy over U. Suppose that U is a normal measure only as far as the sets and functions with a number below δ can tell: it contains the final segments and not the empty set; it is closed under intersections of two such sets; it decides each such set; and pressing down holds for such functions κ → κ [`IsMeasure`]. For ample δ, the subsets of κ with a number below δ are exactly those in L_δ[U] [`numb_level`].
+**Starting from a level.** Let κ < δ, where δ is a closed limit of closed ordinals; every ample δ > 0 is one [`Ample.limC`]. Let U be a class of subsets of κ, and T the hierarchy over U. Suppose that U is a normal measure only as far as the sets and functions with a number below δ can tell: it contains the final segments and not the empty set; it is closed under intersections of two such sets; it decides each such set; and pressing down holds for such functions κ → κ [`IsMeasure`]. It follows that κ > ω [`Page.omega_lt`]. For ample δ, the subsets of κ with a number below δ are exactly those in L_δ[U] [`numb_level_own`], and the functions with a number below δ are those whose graph is in L_δ[U] [`numF_lev`]. So for ample δ the assumption says exactly that U is a normal measure on κ for the sets and functions in L_δ[U] [`normalAt_iff`]. (`CoitLit*` is newer than audit 23.)
 
 - The functions and relations on κ with a number below δ then form a structure with a measure, and the assumption on U is also necessary for this [`inner_iff`]. Amenability is proved, not assumed. With the ordinals up to δ added, one gets a `Short` structure that obeys the fixed rule [`innerShort_obeys`].
 - Take two such measures, U on κ < δ and U' on κ' < δ', and a regular uncountable θ larger than |δ| and |δ'|. If both iterates along θ are well-ordered, then one of them is an initial part of the other, with the same sets and the same large sets [`inner_initial`].
@@ -158,28 +158,30 @@ The aim is to handle iterates by finite expressions and programs, first for the 
 
 - A pattern of seeds with at most r + 1 seeds, whose maps keep the order of the seeds and move none down, occurs along α exactly from some α ≤ ω^r on [`threshold`].
 - Some patterns have copies but no least one: this happens along every infinite ordinal, already with one map on nine seeds [`one_mover`].
-- Along every well-order the minimal copies are finitely many, and each copy lies above one of them [`minimal_finite`; finiteness is Dickson's lemma]. Along ω a primitive recursive program lists them all [`minCopies_iff`, `minCopies_primrec`]. Such a list is not a unique least copy and does not replace it.
+- Along every well-order the minimal copies are finitely many, and each copy lies above one of them [`minimal_finite`; finiteness is Dickson's lemma]. Along ω a primitive recursive program lists them all [`minCopies_iff`, `minCopies_primrec`]. For a pattern with a copy along ω, the same list is right along every infinite ordinal [`list_same`], and the list is empty exactly if there is no copy along ω [`list_empty`]. Such a list is not a unique least copy and does not replace it.
 
-**Order and addition.** *(Not yet covered by an audit.)* The club filter also decides the relations definable from < and + [`sumDecided`]; take the structure of these relations without parameters. Its points are not just sums of seeds and constants: seed·ω is another one [`mul_not_plain`]. But every point of every iterate is a finite sum of terms seed·ω^δ and ω^δ with δ < ω^ω [`all_named`], and there is again a comparison of names that is correct [`cmp_iff`] and primitive recursive if the order of the indices is [`cmp_primrec`].
+**Order and addition.** The club filter also decides the relations definable from < and + [`sumDecided`]; take the structure of these relations without parameters. Its points are not just sums of seeds and constants: seed·ω is another one [`mul_not_plain`]. But every point of every iterate is a finite sum of terms seed·ω^δ and ω^δ with δ < ω^ω [`all_named`], and there is again a comparison of names that is correct [`cmp_iff`] and primitive recursive if the order of the indices is [`cmp_primrec`].
 
-Shifts can now be recognised without recording distances. A map between iterates is a shift if and only if it keeps sums, all maps x ↦ x·ω^(ω^j), the point 1, and the *closed* points, which are 0, 1 and the seeds [`recover_plus`, `closed_iff`]. None of the last three conditions can be omitted, even for maps that keep the order [`raise_map`, `bottom_map`, `later_map`], and finitely many j do not suffice [`finite_not_enough`].
+Shifts can now be recognised without recording distances. A map between iterates is a shift if and only if it keeps sums, all maps x ↦ x·ω^(ω^j), the point 1, and the *closed* points, which are 0, 1 and the seeds [`recover_plus`, `closed_iff`]. None of the last three conditions can be omitted, even for maps that keep the order [`raise_map`, `bottom_map`, `later_map`]; for the point 1, the example goes into the iterate with a new first index. No single one of the maps x ↦ x·ω^(ω^j) can be left out either [`each_needed`]. Whether the condition on sums can be omitted is open.
 
 ## 9. What is open, and the distance to the theorem for L[U]
 
 The classical comparison theorem, in the form the notes use, says: two levels J_α[U], each with its own measure U and with well-ordered iterates, have iterates of which one is an initial part of the other. (The J-levels are a variant of the L-levels.) The theorem [`inner_initial`] is close to this. The differences are:
 
 1. **Which levels.** The starting level δ must be a closed limit of closed ordinals, and the description by L_δ[U] needs δ ample. Other lengths, and a comparison level by level, are missing.
-2. **All sets.** The comparison is about sets of ordinals, not about all elements of a level.
-3. **The translation is partly by hand.** That functions with a number below δ are the functions in L_δ[U], and that L_δ[U] = J_δ[U] for closed δ, is not checked in Lean *(hand)*.
-4. **Well-ordered iterates.** The classical theorem assumes them too. Here they are proved only when any countably many large sets have a common point.
-5. **Examples without a measurable cardinal** for the rule of section 7. None is known to the project.
+2. **Which iterates.** The iterates here are built from finitely many seeds and the functions κⁿ → δ with a number below δ. That they are the iterated ultrapowers of L_δ[U] in the usual sense, taken step by step with limits, is not proved. The theorem on two steps [`sumIso`] is about the structure on κ, not about the sets of ordinals above it.
+3. **Which level an iterate is.** For ample δ, the sets of the iterate with numbers below δ are those of L_δ over the club filter [`inner_level`]. That the whole iterate is such a level would follow if its length were ample; this is not known.
+4. **All sets.** The comparison is about sets of ordinals, not about all elements of a level.
+5. **One step is by hand.** That L_δ[U] = J_δ[U] for closed δ is not checked in Lean *(hand)*.
+6. **Well-ordered iterates.** The classical theorem assumes them too. For the structures of section 7 they are proved here only when any countably many large sets have a common point.
+7. **Examples without a measurable cardinal** for the rule of section 7. None is known to the project.
 
 The strong demand of `Long` fails for some structures of inner model theory *(hand, audit 20)*; hence the bounded version.
 
 Also open:
 
 - several measures at once, and all of Mitchell's order in place of one measure;
-- absolute names when more than |Ω| and at most 2^|Ω| measures have the rank of W, or when this rank is above the successor cardinal of |Ω|;
+- absolute names when more than |Ω| and at most 2^|Ω| measures have the rank of W, when more than 2^|Ω| have it without common upper bounds, or when this rank is above the successor cardinal of |Ω|;
 - patterns of points, and maps between them, for the structure with addition, and any calculus for a structure with membership;
 - the least index order of a pattern with moving maps, computed exactly: tests exist for ω and for each ω^r with r finite [`occurs_iff_copy`, `occursPow_iff`], not for the ordinals between them.
 
