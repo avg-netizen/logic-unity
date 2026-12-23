@@ -1,0 +1,4 @@
+lake build LogicUnity.CrossRepo.RoadCrossRootWriteTape
+✔ [6246/6246] Built LogicUnity.CrossRepo.RoadCrossRootWriteTape (5.3s)
+Build completed successfully (6246 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 295524 kB

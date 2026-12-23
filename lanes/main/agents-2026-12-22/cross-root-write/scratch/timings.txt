@@ -1,0 +1,5 @@
+rows of mixT, letT, ptrS, deepL, nestT and of their canonical tapes: 46 -> 55, 54 -> 56, 47 -> 56, 46 -> 55, 126 -> 145
+canonG 0 mixT (some 58)
+canonG 0 mixT 115 ms
+canonG 0 ptrE true
+canonG 0 ptrE 359 ms
