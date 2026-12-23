@@ -1,0 +1,7 @@
+7 1 {'L': 48208, 'zero forced at0': 6482, 'hard': 40937, 'pos forced': 858, 'zero forced': 4954, 'pos forced at0': 2200, 'pos SUCC': 48, 'time': 1}
+   pos SUCC (0,3,4)/1 (2,3,4,5)/1 (1,2,4,5,6)/2 (0,1,2,6,7)/2 (0,1,2,5,7,8)/3 child 0 ranks [2, 4, 8] meet after 3 ['successor', 'M', 'del']
+   pos SUCC (0,3,4)/1 (2,3,4,5)/1 (1,2,4,5,6)/2 (0,1,2,6,7)/2 (0,1,2,5,7,8)/3 child 1 ranks [2, 4, 8] meet after 3 ['successor', 'M', 'del']
+   pos SUCC (0,2,3,4)/1 (3,4,5)/1 (0,1,2,5,6)/2 (0,2,4,6,7)/2 (0,1,2,3,7,8)/3 child 0 ranks [2, 4, 8] meet after 3 ['del', 'successor', 'M']
+   pos forced (0,3,4)/1 (0,1,2,4,5)/2 (4,5,6)/1 (0,2,5,6,7)/2 (0,1,2,3,7,8)/3 child 0 ranks [4, 8, 16] meet after 2 ['del', 'M']
+   pos forced (0,3,4)/1 (0,1,2,4,5)/2 (4,5,6)/1 (0,2,5,6,7)/2 (0,1,2,3,7,8)/3 child 1 ranks [4, 8, 16] meet after 2 ['del', 'M']
+   pos forced (0,3,4)/1 (0,1,2,4,5)/2 (4,5,6)/1 (1,3,5,6,7)/2 (0,1,2,4,7,8)/3 child 0 ranks [4, 8, 16] meet after 2 ['del', 'M']

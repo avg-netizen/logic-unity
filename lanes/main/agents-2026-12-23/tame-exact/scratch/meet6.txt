@@ -1,0 +1,4 @@
+6 0 {'L': 1227, 'hard': 1056, 'zero forced': 98, 'zero forced at0': 174, 'pos forced at0': 56, 'pos forced': 14}
+   pos forced (0,1,2,3,4)/2 (3,4,5)/1 (0,2,4,5,6)/2 (0,1,2,3,6,7)/3 child 0 ranks [4, 8, 16] meet after 2 ['del', 'M']
+   pos forced (0,1,2,3,4)/2 (3,4,5)/1 (0,2,4,5,6)/2 (0,1,2,3,6,7)/3 child 1 ranks [4, 8, 16] meet after 2 ['del', 'M']
+   pos forced (0,1,2,3,4)/2 (3,4,5)/1 (1,2,4,5,6)/2 (0,1,2,5,6,7)/3 child 0 ranks [2, 2, 2] meet after 2 ['M', 'del']

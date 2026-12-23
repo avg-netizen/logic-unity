@@ -1,0 +1,6 @@
+✔ [6431/6433] Built LogicUnity.CrossRepo.RoadCrossRootBasesExact (8.5s)
+✔ [6432/6433] Built LogicUnity.CrossRepo.RoadCrossRootBasesExactNew (6.9s)
+✔ [6433/6433] Built LogicUnity.CrossRepo.RoadCrossRootBasesExactFive (8.1s)
+Build completed successfully (6433 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 611272 kB
+axioms: 115 theorems and noncomputable definitions: 84 propext+Classical.choice+Quot.sound, 28 propext+Quot.sound, 2 propext, 1 none
