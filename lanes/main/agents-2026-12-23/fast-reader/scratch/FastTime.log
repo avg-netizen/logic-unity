@@ -1,0 +1,12 @@
+cT: 12 rows, in the class false, 194 calls, 537 ms
+cT: 13 rows, in the class false, 255 calls, 543 ms
+cT: 14 rows, in the class false, 327 calls, 826 ms
+cT: 15 rows, in the class false, 407 calls, 1116 ms
+cT: 16 rows, in the class false, 501 calls, 1193 ms
+cT: 18 rows, in the class false, 728 calls, 1221 ms
+mixT: 12 rows, in the class false, 186 calls, 249 ms
+mixT: 14 rows, in the class false, 366 calls, 267 ms
+mixT: 16 rows, in the class false, 632 calls, 294 ms
+letT: 13 rows, in the class false, 287 calls, 461 ms
+letT: 14 rows, in the class false, 479 calls, 510 ms
+letT: 16 rows, in the class false, 910 calls, 877 ms

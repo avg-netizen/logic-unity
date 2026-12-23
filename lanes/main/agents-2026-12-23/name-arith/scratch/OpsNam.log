@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.ord_predC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.ord_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.ordIso' depends on axioms: [propext, Classical.choice, Quot.sound]

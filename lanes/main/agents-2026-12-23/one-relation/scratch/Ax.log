@@ -1,0 +1,38 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc.read_lean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc.cnf_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc.mix_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc.shape_ll' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc.leaf_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc.tree_hl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc.treeW_ll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.letter_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.covL_of_covP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.covL_joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.covL_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.covL_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.covL_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.anti_tapesL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.two_leastL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.three_leastL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.small_e0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.one_e0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nest_covL' depends on axioms: [propext, Classical.choice, Quot.sound]
+letter_ok : ∀ (D E : Ix), Att D.d → Att E.d → LetterOk D E
+@covL_of_covP : ∀ {P Q : LogicUnity.TrackA.Raw.Pat} (p : OrdP P) (q : OrdP Q),
+  covP P Q p q = true → Wide.covL P Q ⋯ ⋯ = true
+covL_joins : (∀ (P Q : LogicUnity.TrackA.Raw.Pat) (p : OrdP P) (q : OrdP Q),
+    covP P Q p q = true → covOne P Q p q = true) ∧
+  (∀ (P Q : LogicUnity.TrackA.Raw.Pat) (p : OrdP P) (q : OrdP Q), Wide.covW P Q ⋯ ⋯ = true → covOne P Q p q = true) ∧
+    (∀ (P : LogicUnity.TrackA.Raw.Pat) (p : OrdP P), covOne P P p p = true) ∧
+      (∀ (P Q R : LogicUnity.TrackA.Raw.Pat) (p : OrdP P) (q : OrdP Q) (r : OrdP R),
+          covOne P Q p q = true → covOne Q R q r = true → covOne P R p r = true) ∧
+        (∀ (f : ℕ → LogicUnity.TrackA.Raw.Pat) (h : ∀ (n : ℕ), OrdP (f n)),
+            ∃ i j, i < j ∧ covOne (f i) (f j) ⋯ ⋯ = true) ∧
+          (∀ (P Q : LogicUnity.TrackA.Raw.Pat) (p : OrdP P) (q : OrdP Q)
+              (v w : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝),
+              covOne P Q p q = true →
+                LogicUnity.TrackA.Raw.HasRankRaw P v → LogicUnity.TrackA.Raw.HasRankRaw Q w → v ≤ w) ∧
+            ∀ (P Q : LogicUnity.TrackA.Raw.Pat) (p : OrdP P) (q : OrdP Q)
+              (v w : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝),
+              LogicUnity.TrackA.Raw.HasRankRaw P v →
+                LogicUnity.TrackA.Raw.HasRankRaw Q w → (covOne P Q p q = true ∧ covOne Q P q p = true ↔ v = w)

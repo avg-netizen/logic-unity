@@ -1,0 +1,189 @@
+
+/-! ## All paths -/
+
+/-- The row that a completion leaves behind the first limit row: at most one more row comes from it. -/
+theorem weird_end (f : FlatTape Q) {D : Pat} {y : Row × ℕ} {u p n x : ℕ} (hp : D.length = p) (st : Stable D) (l4 : 4 ≤ D.length) (hu : 3 ≤ u)
+    (la : D[D.length-1]? = some (limRow u p)) (q1 : D[1]? = some ([0,1,2,3],1)) (v : Valid (D++[y]))
+    (hy : y = ([0,1,2,x,u,p,p+1,p+2],4) ∨ y = ([0,1,2,u,p,p+1,p+2],3)) (h : CallN n (D++[y]) Q) : Q.length ≤ D.length+1 := by
+  have bD : base <+: D := List.prefix_of_prefix_length_le v.starts (List.prefix_append ..) (by simp [base]; omega)
+  have eD : ∀ {m R}, CallN m D R → R = D := by
+    intro m R h
+    obtain ⟨D',z,e,gz⟩ := snoc_of_get (D:=D) (by omega)
+    obtain rfl := Option.some.inj (la.symm.trans gz)
+    rw [e] at h ⊢
+    refine lim_end ?_ (by omega) h
+    exact List.prefix_of_prefix_length_le bD ⟨_,e.symm⟩ (by have := congrArg List.length e; simp [base] at this ⊢; omega)
+  cases h with
+  | here => simp
+  | @step n _ P' _ uu h =>
+  rcases unary_cases uu with hP|⟨m,P₀,cp⟩
+  · rw [hP] at h; rw [eD h]; omega
+  have v0 := copied_valid v cp
+  have vP := M_valid v m
+  have sP := M_stabilizes v m
+  have wy := end_row v
+  obtain ⟨I,rfl,lI,_,g⟩ := copied_rows v cp
+  obtain ⟨hi,lo,ih,a0,a1,hiu⟩ : ∃ hi, cutLo y = 2 ∧ cutHi y = hi ∧ apEntry y.1 y.2 0 = some u ∧ apEntry y.1 y.2 1 = some p ∧ 2 < hi ∧ hi ≤ u := by
+    have k := wy.increasing
+    rcases hy with rfl|rfl
+    · simp only [Increasing,List.pairwise_cons,List.mem_cons] at k
+      have x2 : 2 < x := k.2.2.1 x (.inl rfl)
+      have xu : x < u := k.2.2.2.1 u (.inl rfl)
+      have x0 : x ≠ 0 := by omega
+      exact ⟨x,rfl,rfl,by simp [apEntry,fromEnd],by simp [apEntry,fromEnd,x0],x2,xu.le⟩
+    · have u0 : u ≠ 0 := by omega
+      exact ⟨u,rfl,rfl,by simp [apEntry,fromEnd],by simp [apEntry,fromEnd,u0],by omega,le_rfl⟩
+  rw [lo] at g lI; rw [ih] at lI
+  cases I with
+  | nil => simp at lI; omega
+  | cons z I =>
+  obtain ⟨x',gx,rx⟩ := g 0 z rfl
+  obtain rfl := Option.some.inj (q1.symm.trans gx)
+  obtain ⟨a,b,c,d,rfl,h0,h1⟩ := remap_four rx
+  obtain rfl : u = a := Option.some.inj (a0.symm.trans h0)
+  obtain rfl : p = b := Option.some.inj (a1.symm.trans h1)
+  have wz : RowAt (D.length+1) ([u,p,c,d],1) := by
+    have := v0.rows D.length (by simp)
+    simpa using this
+  have e1 : c = D.length+1 := wz.own
+  have e2 : d = D.length+2 := wz.next
+  subst e1 e2
+  have s1 : Stable (D++[(([u,p,D.length+1,D.length+2],1) : Row × ℕ)]) := stable_append_unsuitable st (by simp [suitable])
+  have v1 : Valid (D++[(([u,p,D.length+1,D.length+2],1) : Row × ℕ)]) :=
+    RawBLPWellFormed.Valid.prefix v0 (bD.trans (List.prefix_append ..)) ⟨I,by simp⟩
+  have key : ∃ k, CallN k (D++[(([u,p,D.length+1,D.length+2],1) : Row × ℕ)]) Q := by
+    by_cases h3 : hi = 3
+    · have : I = [] := List.length_eq_zero_iff.mp (by simp at lI; omega)
+      subst this
+      obtain rfl := Option.some.inj (m.symm.trans (stable_M v0 s1 cp))
+      exact ⟨n,h⟩
+    · have pp : D++[(([u,p,D.length+1,D.length+2],1) : Row × ℕ)] <+: P' := by
+        obtain ⟨q,hq,rfl⟩ := Option.map_eq_some_iff.mp m
+        rw [cp] at hq
+        obtain rfl := Option.some.inj hq
+        exact keep_pre ⟨I,by simp⟩ s1
+      rcases h.stay s1 pp with q|⟨k,_,q⟩
+      · exfalso
+        rcases next_row f q (by omega) with ⟨i,_⟩|⟨_,_,e⟩|⟨_,e⟩
+        · omega
+        · simp [limRow] at e
+        · simp only [BOGainMultiplication.stub,Prod.mk.injEq,List.cons.injEq] at e
+          have := e.1.1; omega
+      · exact ⟨k,q⟩
+  obtain ⟨k,hk⟩ := key
+  rcases hk.stay st (List.prefix_append ..) with q|⟨_,_,q⟩
+  · rcases node_end f st q la hu l4 hu (by omega) (by omega) v1 hk with r|⟨r,_⟩ <;> omega
+  · rw [eD q]; omega
+
+theorem Bd.mono {c d q : ℕ} (h : Bd c q) (l : c ≤ d) : Bd d q := by
+  rcases h with h|h|h
+  · exact .inl (by omega)
+  · exact .inr (.inl (by omega))
+  · exact .inr (.inr (by omega))
+
+theorem cut_list {Q D : Pat} : ∀ I : Pat, D <+: Q → (D++I <+: Q) ∨ ∃ I₁ y I₂, I = I₁++y::I₂ ∧ D++I₁ <+: Q ∧ ¬ D++I₁++[y] <+: Q := by
+  intro I
+  induction I generalizing D with
+  | nil => intro h; left; simpa using h
+  | cons y I ih =>
+    intro h
+    by_cases k : D++[y] <+: Q
+    · rcases ih k with a|⟨I₁,z,I₂,rfl,a,b⟩
+      · left; simpa using a
+      · exact .inr ⟨y::I₁,z,I₂,rfl,by simpa using a,by simpa using b⟩
+    · exact .inr ⟨[],y,I,rfl,by simpa using h,by simpa using k⟩
+
+theorem base_end {n : ℕ} (h : CallN n base Q) : Q = base := by
+  have c : Raw.case base = .zero := by decide
+  cases h with
+  | here => rfl
+  | step u _ => rcases u with ⟨e,_⟩|⟨e,_⟩|⟨e,_⟩ <;> rw [c] at e <;> cases e
+
+/-- **Every path of calls to a flat tape**: the bound. -/
+theorem path_bound (f : FlatTape Q) : ∀ (N : ℕ) (C : Pat) (r : Row × ℕ), Stable C → Valid (C++[r]) → CallN N (C++[r]) Q → Bd C.length Q.length := by
+  intro N
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+  intro C r st v h
+  have f5 := f.len
+  have hb := v.base_len
+  simp only [List.length_append,List.length_singleton] at hb
+  by_cases c2 : 2 ≤ C.length
+  swap
+  · have e : base = C++[r] := v.starts.eq_of_length (by simp [base]; omega)
+    rw [← e] at h
+    have := base_end h
+    rw [this] at f5
+    exact absurd f5 (by decide)
+  have through : ∀ m, m < N → CallN m C Q → Bd C.length Q.length := by
+    intro m hm hc
+    obtain ⟨C',x,e,_⟩ := snoc_of_get (D:=C) (by omega)
+    have lC : C.length = C'.length+1 := by rw [e]; simp
+    have bC : base <+: C := List.prefix_of_prefix_length_le v.starts (List.prefix_append ..) (by simpa [base] using c2)
+    have vC : Valid C := RawBLPWellFormed.Valid.prefix v bC (List.prefix_append ..)
+    have sC : Stable C' := stable_prefix vC st ⟨_,e.symm⟩
+    rw [e] at hc vC
+    exact (ih m hm C' x sC vC hc).mono (by omega)
+  cases h with
+  | here => exact .inl (by simp)
+  | @step n _ P' _ u h =>
+  rcases unary_cases u with hP|⟨m,P₀,cp⟩
+  · rw [hP] at h; exact through n (by omega) h
+  have v0 := copied_valid v cp
+  have vP := M_valid v m
+  have sP := M_stabilizes v m
+  have keep : C <+: P' := by
+    refine M_extends ?_ st m
+    rw [List.dropLast_concat]
+  rcases h.stay st keep with p|⟨k,kn,hk⟩
+  swap
+  · exact through k (by omega) hk
+  have again : ∀ z, C++[z] <+: P' → ¬ C++[z] <+: Q → Bd C.length Q.length := by
+    intro z a b
+    have s1 := stable_prefix vP sP a
+    rcases h.stay s1 a with q|⟨k,kn,hk⟩
+    · exact absurd q b
+    · refine ih k (by omega) C z st ?_ hk
+      exact RawBLPWellFormed.Valid.prefix vP (List.prefix_of_prefix_length_le vP.starts a (by simp [base]; omega)) a
+  by_cases lo : 4 ≤ cutLo r
+  · obtain ⟨rfl,s0⟩ := even_copy f v st p lo cp m
+    obtain ⟨I,rfl,lI,_,g⟩ := copied_rows v cp
+    have cu := cuts (end_row v)
+    have bC : base <+: C := base_pre f p (by omega)
+    have split : ∀ (I₁ I₂ : Pat) (y : Row × ℕ) (k : ℕ), k ≤ n → I = I₁++y::I₂ → C++I₁ <+: Q → CallN k (C++I₁++[y]) Q → Bd C.length Q.length := by
+      intro I₁ I₂ y k kn e a b
+      subst e
+      cases I₁ with
+      | nil =>
+        rw [List.append_nil] at b
+        exact ih k (by omega) C y st (RawBLPWellFormed.Valid.prefix v0 (bC.trans (List.prefix_append ..)) ⟨I₂,by simp⟩) b
+      | cons z I₁ => exact big_copy f v p lo cp s0 (by simp) a b
+    rcases cut_list I p with a|⟨I₁,y,I₂,e,a,b⟩
+    · obtain ⟨I₁,y,e,_⟩ := snoc_of_get (D:=I) (by omega)
+      refine split I₁ [] y n le_rfl e ?_ (by rw [e,← List.append_assoc] at h; exact h)
+      exact (show C++I₁ <+: C++I from ⟨[y],by rw [e]; simp⟩).trans a
+    · have pre : C++I₁++[y] <+: C++I := ⟨I₂,by rw [e]; simp⟩
+      rcases h.stay (stable_prefix v0 s0 pre) pre with q|⟨k,kn,hk⟩
+      · exact absurd q b
+      · exact split I₁ I₂ y k kn e a hk
+  · rcases low_start f v st p (by omega) cp m with ⟨z,rfl⟩|⟨z,a,b⟩|⟨u,x,y,u3,uC,a,hy⟩
+    · exact ih n (by omega) C z st vP h
+    · exact again z a b
+    · have bC : base <+: C := base_pre f p (by omega)
+      have a' : C++[limRow u (C.length+1)]++[y] <+: P' := by simpa using a
+      have s1 := stable_prefix vP sP a'
+      have v1 : Valid (C++[limRow u (C.length+1)]++[y]) :=
+        RawBLPWellFormed.Valid.prefix vP (bC.trans ((List.prefix_append ..).trans (List.prefix_append ..))) a'
+      have lD : (C++[limRow u (C.length+1)]).length = C.length+1 := by simp
+      rcases h.stay s1 a' with q|⟨k,_,hk⟩
+      · exfalso
+        rcases next_row f q (by omega) with ⟨i,_⟩|⟨_,_,e⟩|⟨_,e⟩
+        · omega
+        · rcases hy with rfl|rfl <;> simp [limRow] at e
+        · rcases hy with rfl|rfl <;> simp [BOGainMultiplication.stub] at e
+      · left
+        have := weird_end f lD (stable_prefix v1 s1 (List.prefix_append ..)) (by omega) u3 (by rw [lD]; simp)
+          (by rw [List.getElem?_append_left (by omega)]
+              have := List.getElem?_eq_getElem (l:=C) (i:=1) (by omega)
+              rw [this]; exact (pre_get p this).symm.trans (flat_first f).2.1) v1 hy hk
+        omega

@@ -1,0 +1,77 @@
+201 declarations in the new modules, with other axioms: []
+@classify : ∀ {H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled} {F : Family} {val : F.Name → Ordinal.{u_2}}
+  {L : Ordinal.{u_2}},
+  Reads F L val →
+    (Frame H F ∧ Least F ∧ Clean F ↔
+      (Rail H L fun n => val (F.mark n)) ∧
+        (∀ (c : LogicUnity.CrossRepo.RealizeQiSource.Code) (x : F.Name),
+            val (F.act c x) = go (fun n => val (F.mark n)) (point H c) (val x)) ∧
+          (∀ (i : ℕ) (x : F.Name), val (F.skip i x) = go (fun n => val (F.mark n)) (slot H i) (val x)) ∧
+            (∀ (x : F.Name) (i : ℕ), i ∈ F.supp x ↔ ¬F.same (F.skip i x) (F.skip (i + 1) x)) ∧
+              ∀ (x y z : F.Name), F.fresh x y z ↔ ¬F.below y x ∧ F.same z x ∨ F.below y x ∧ F.same z y)
+five_new : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled) (k : Option Kind),
+  Frame H (fiveNew H k) ∧ LeastR (fiveNew H k)
+@extend_map : ∀ {G : OrdFamily} {K : OrdFamily},
+  OrdRest G →
+    OrdRest K →
+      ∀ {f : G.Name ℕ → K.Name ℕ},
+        IsMap G.atNat K.atNat f →
+          G.Spread →
+            K.Whole →
+              (∀ (c : LogicUnity.CrossRepo.RealizeQiSource.Code) {x y : K.Name ℕ},
+                  K.same x y → K.same (K.act c x) (K.act c y)) →
+                ∃ e,
+                  OrdMap G K e ∧
+                    (∀ (y : G.Name ℕ), K.same (e ℕ y) (f y)) ∧
+                      ∀ (e' : (X : Type) → [inst : LinearOrder X] → G.Name X → K.Name X),
+                        OrdMap G K e' →
+                          (∀ (y : G.Name ℕ), K.same (e' ℕ y) (f y)) →
+                            ∀ (X : Type) [inst : LinearOrder X] (x : G.Name X), K.same (e X x) (e' X x)
+ord_least_fails : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled), ¬OrdLeast (chainOrd H)
+@move_iff : ∀ {μ : Ordinal.{0}},
+  Wall μ →
+    ∀ {x y : Ordinal.{0}},
+      0 < x →
+        x ≤ y →
+          (Alexander313.Carlson.R1 (μ + x) (μ + y) ↔ Alexander313.Carlson.R1 x y) ∧
+            (Alexander313.Carlson.R2 (μ + x) (μ + y) ↔ Alexander313.Carlson.R2 x y)
+towered_action : ∀ (n : ℕ) (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  0 < n →
+    Frame H (towered n H) ∧
+      Least (towered n H) ∧
+        Clean (towered n H) ∧
+          (∀ (f : (towered n H).Name → (towered n H).Name),
+              (towered n H).Arrow f →
+                ∀ (x y : Alexander313.Carlson.PointedPattern),
+                  (Alexander313.Carlson.R1 (Alexander313.Carlson.PointedPattern.iota (f x))
+                        (Alexander313.Carlson.PointedPattern.iota (f y)) ↔
+                      Alexander313.Carlson.R1 x.iota y.iota) ∧
+                    (Alexander313.Carlson.R2 (Alexander313.Carlson.PointedPattern.iota (f x))
+                        (Alexander313.Carlson.PointedPattern.iota (f y)) ↔
+                      Alexander313.Carlson.R2 x.iota y.iota)) ∧
+            ∃ x y,
+              x.iota < y.iota ∧
+                Alexander313.Carlson.R2 x.iota y.iota ∧
+                  x.iota < Alexander313.Carlson.PointedPattern.iota ((towered n H).skip 0 x) ∧
+                    y.iota < Alexander313.Carlson.PointedPattern.iota ((towered n H).skip 0 y) ∧
+                      Alexander313.Carlson.R2 (Alexander313.Carlson.PointedPattern.iota ((towered n H).skip 0 x))
+                        (Alexander313.Carlson.PointedPattern.iota ((towered n H).skip 0 y))
+every_moves : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled) {a : Ordinal.{0}},
+  a < Alexander313.Carlson.coreBound →
+    ∃ n j,
+      StrictMono j ∧
+        (∀ (x y : Ordinal.{0}),
+            0 < x →
+              x ≤ y →
+                (Alexander313.Carlson.R1 (j x) (j y) ↔ Alexander313.Carlson.R1 x y) ∧
+                  (Alexander313.Carlson.R2 (j x) (j y) ↔ Alexander313.Carlson.R2 x y)) ∧
+          ∀ x ≤ a, ∃ z, z.iota = j x ∧ z.iota < Alexander313.Carlson.PointedPattern.iota ((towered n H).skip 0 z)
+@block_cofinal : ∀ {a : Ordinal.{0}}, a < Alexander313.Carlson.coreBound → ∃ n, a < block n
+@marks_not_two : ∀ {F : Family} {val : F.Name → Ordinal.{0}},
+  (StrictMono fun k => val (F.mark k)) →
+    (∀ (x : F.Name), val x < Alexander313.Carlson.coreBound) →
+      ∃ i j, i ≤ j ∧ ¬Alexander313.Carlson.R2 (val (F.mark i)) (val (F.mark j))
+'LogicUnity.CrossRepo.MainTrack.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.extend_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.towered_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.every_moves' depends on axioms: [propext, Classical.choice, Quot.sound]

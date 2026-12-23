@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainTrack.pins_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.ordinals_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.tables_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.idempotents_laws' depends on axioms: [propext, Classical.choice, Quot.sound]

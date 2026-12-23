@@ -1,0 +1,11 @@
+import OpsNormLaw
+
+/-!
+# CROSS-ROOT: from which argument on the functions of the names are ordered
+
+For names `v < u` at all ranks below the height, `rowsC v` the least number of rows of a tape of rank `v`:
+* **`lt_norm`**: if `rowsC v ≤ 2^(n+1)+1`, then `H_v(n) < H_u(n)`, `G_v(n) < G_u(n)`, and `F_v(n) < F_u(n)` for `n ≥ 1`. So from `n = log₂ (rowsC v)` on: **`lt_log`**. The bound does not depend on `u`.
+* **`hardy_sharp`, `slow_sharp`, `fast_sharp`**: for every `n` the number `2^(n+1)+1` is the largest one that does this for all `v < u`; the example is `u = ω`, `v = 2^(n+1)`.
+* `fast_at_zero`: `F_u(0) = 1` for all `u`, so the fast functions are never ordered at 0. `no_start`: no start is good for all `v`.
+* `run_lt_norm`: the same for the runs of the tapes of the chain cones, with the number of rows of the smaller tape. `longest_norm`: the longest run for `L` rows is `H_M(k)` when `L ≤ 2^(k+1)+2`.
+-/

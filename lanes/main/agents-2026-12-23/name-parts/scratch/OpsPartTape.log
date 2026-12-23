@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.partsK_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nsumK_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.divWK_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.divNK_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

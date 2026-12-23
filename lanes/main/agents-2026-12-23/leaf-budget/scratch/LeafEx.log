@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.mix_lt_let' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.omega_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.seed_cut_out' depends on axioms: [propext, Classical.choice, Quot.sound]

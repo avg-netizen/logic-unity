@@ -1,0 +1,21 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/definitions-3/scratch/T1.lean:58:8: error: Ambiguous term
+  isName_iff
+Possible interpretations:
+  Calc.Gen.isName_iff : isName ?m.42 = true ↔ ∃ x, denotesE epsStep ?m.42 x
+  
+  PlainMain.isName_iff : ∀ (i : Name), IsName i ?m.42 ↔ denotesE epsStep (toAddr i) ?m.42
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/definitions-3/scratch/T1.lean:60:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/definitions-3/scratch/T1.lean:77:57: error: don't know how to synthesize placeholder for argument `h`
+context:
+h : Computable fun i => (canO i).getD i
+i : Name
+x : LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMain.O✝
+d✝ : IsName i x
+d : denotesE epsStep (toAddr i) x
+⊢ isName (toAddr i) = true
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/definitions-3/scratch/T1.lean:112:10: error(lean.unknownIdentifier): Unknown identifier `settle_some`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/definitions-3/scratch/T1.lean:122:10: error(lean.unknownIdentifier): Unknown identifier `settle_some`

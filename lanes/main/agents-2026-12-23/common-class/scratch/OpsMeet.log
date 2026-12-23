@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpC_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gap_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

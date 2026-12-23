@@ -1,0 +1,10 @@
+import OpsRows
+
+/-!
+# CROSS-ROOT: coefficients and height of a rank below ε₀, and the rows of the tape
+
+For a notation `o` in normal form: `mc o` is the largest coefficient at any depth, `hgt o` the height of the exponents (`hgt 0 = 0`, `hgt (ω^e·n+…) = hgt e + 1`), `leastN o` the
+least number of rows of a tape of rank `o` in a chain cone (`rows_least`).
+* **`coef_rows`**: a tape of a chain cone with rank `o` has at least `mc o + 2`, at least `hgt o + 2` and at least `mc o + hgt o + 1` rows. `coef_sharp`, `hgt_sharp`: equality for `k` and for the towers.
+* **`rows_out`**: for every `k` a tape of the class `OrdK` with `k+3` rows and rank `2^k`: the bound needs the cone.
+-/

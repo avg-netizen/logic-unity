@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lift_rank_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.vstep_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lift_rank_noV' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,199 @@
+
+theorem sort_two {A : List ℕ} (h : ∀ a ∈ A, 2 < a) : ∃ R, (A++[2]).insertionSort (·≤·) = 2::R := by
+  have pm := List.perm_insertionSort (·≤·) (A++[2])
+  have so := List.pairwise_insertionSort (·≤·) (A++[2])
+  cases e : (A++[2]).insertionSort (·≤·) with
+  | nil => rw [e] at pm; exact absurd pm.length_eq (by simp)
+  | cons x R =>
+    rw [e] at pm so
+    have m2 : 2 ∈ x::R := pm.mem_iff.mpr (by simp)
+    have mx : x ∈ A++[2] := pm.mem_iff.mp List.mem_cons_self
+    have x2 : x ≤ 2 := by
+      rcases List.mem_cons.mp m2 with e|m
+      · omega
+      · exact (List.pairwise_cons.mp so).1 2 m
+    rcases List.mem_append.mp mx with m|m
+    · have := h x m; omega
+    · obtain rfl := List.mem_singleton.mp m
+      exact ⟨R,rfl⟩
+
+theorem flat_first (f : FlatTape Q) : Q[0]? = some ([0,1,2],1) ∧ Q[1]? = some ([0,1,2,3],1) ∧ Q[2]? = some ([0,1,2,3,4],2) :=
+  ⟨pre_get f.1 (by decide),pre_get f.1 (by decide),pre_get f.1 (by decide)⟩
+
+/-- The next row of a flat tape. -/
+theorem next_row (f : FlatTape Q) {C : Pat} {z : Row × ℕ} (h : C++[z] <+: Q) (l : 2 ≤ C.length) :
+    (C.length = 2 ∧ z = ([0,1,2,3,4],2)) ∨ (∃ s, 3 ≤ s ∧ z = limRow s (C.length+1)) ∨ (4 ≤ C.length ∧ z = BOGainMultiplication.stub (C.length+1)) := by
+  have g : Q[C.length]? = some z := pre_get h (by simp)
+  by_cases e : C.length = 2
+  · rw [e,(flat_first f).2.2] at g
+    exact .inl ⟨e,(Option.some.inj g).symm⟩
+  rcases f.at g (by omega) with ⟨i,rfl⟩|⟨i,rfl⟩|⟨i,⟨s,s5,_,rfl⟩|rfl⟩
+  · exact .inr (.inl ⟨3,le_rfl,by rw [i]⟩)
+  · exact .inr (.inr ⟨by omega,by rw [i]⟩)
+  · exact .inr (.inl ⟨s,by omega,rfl⟩)
+  · exact .inr (.inr ⟨by omega,rfl⟩)
+
+/-- **A copy that begins in the first three rows**: one row; or its first row is in no flat tape; or a limit row and a row that is in none. -/
+theorem low_start (f : FlatTape Q) {C P' P₀ : Pat} {r : Row × ℕ} (v : Valid (C++[r])) (st : Stable C) (p : C <+: Q) (lo : cutLo r ≤ 3)
+    (cp : copied (C++[r]) = some P₀) (m : M (C++[r]) = some P') :
+    (∃ z, P' = C++[z]) ∨ (∃ z, C++[z] <+: P' ∧ ¬ C++[z] <+: Q) ∨
+    ∃ u x y, 3 ≤ u ∧ u ≤ C.length ∧ C++[limRow u (C.length+1),y] <+: P' ∧
+      (y = ([0,1,2,x,u,C.length+1,C.length+2,C.length+3],4) ∨ y = ([0,1,2,u,C.length+1,C.length+2,C.length+3],3)) := by
+  have v0 := copied_valid v cp
+  have w := end_row v
+  have cu := cuts w
+  have hb := v.base_len
+  obtain ⟨I,rfl,lI,pos,g⟩ := copied_rows v cp
+  obtain ⟨t,l⟩ := r
+  obtain ⟨q0,q1,q2⟩ := flat_first f
+  have l2 : 2 ≤ C.length := by
+    by_contra k
+    have k1 : C.length = 1 := by simp at hb; omega
+    have : base.length ≤ C.length ∨ C.length < base.length := le_or_gt _ _
+    have vs := v.starts
+    have := w.own
+    have a := v.rows 1 (by simp; omega)
+    have e : (C++[(t,l)])[1]'(by simp; omega) = ([0,1,2,3],1) := by
+      obtain ⟨T,hT⟩ := vs
+      have : (C++[(t,l)])[1]? = some ([0,1,2,3],1) := by rw [← hT]; rfl
+      exact (List.getElem?_eq_some_iff.mp this).2
+    have e2 : (t,l) = (([0,1,2,3],1) : Row × ℕ) := by
+      rw [← e,List.getElem_append_right (by omega)]; simp [k1]
+    rw [e2] at cp
+    obtain ⟨c,rfl⟩ := List.length_eq_one_iff.mp k1
+    simp [copied] at cp
+  cases I with
+  | nil => simp at lI; omega
+  | cons z I =>
+  obtain ⟨x,gx,rx⟩ := g 0 z rfl
+  have gQ := pre_get p gx
+  have wz : RowAt (C.length+1) z := by
+    have := v0.rows C.length (by simp)
+    simpa using this
+  have keep : Stable (C++[z]) → C++[z] <+: P' := fun s => by
+    obtain ⟨q,hq,rfl⟩ := Option.map_eq_some_iff.mp m
+    rw [cp] at hq
+    obtain rfl := Option.some.inj hq
+    exact keep_pre ⟨I,by simp⟩ s
+  rcases (show cutLo (t,l) = 1 ∨ cutLo (t,l) = 2 ∨ cutLo (t,l) = 3 by omega) with e|e|e <;> rw [e] at gQ gx
+  · obtain rfl : (([0,1,2],1) : Row × ℕ) = x := Option.some.inj (q0.symm.trans gQ)
+    obtain ⟨_,rel⟩ := remap_rel rx
+    obtain ⟨z,lz⟩ := z
+    have hl : z.length = 3 := rel.length_eq.symm
+    refine .inr (.inl ⟨_,keep (stable_append_unsuitable st (by simp [suitable,hl])),fun h => ?_⟩)
+    rcases next_row f h l2 with ⟨_,e⟩|⟨_,_,e⟩|⟨_,e⟩
+    all_goals rw [(Prod.mk.inj e).1] at hl; simp at hl
+  · obtain rfl : (([0,1,2,3],1) : Row × ℕ) = x := Option.some.inj (q1.symm.trans gQ)
+    obtain ⟨a,b,c,d,rfl,h0,h1⟩ := remap_four rx
+    have s1 : Stable (C++[(([a,b,c,d],1) : Row × ℕ)]) := stable_append_unsuitable st (by simp [suitable])
+    by_cases h : C++[(([a,b,c,d],1) : Row × ℕ)] <+: Q
+    · left
+      have a3 : a = 3 := by
+        rcases next_row f h l2 with ⟨_,e⟩|⟨_,_,e⟩|⟨_,e⟩
+        · simp at e
+        · simp [limRow] at e
+        · simp only [BOGainMultiplication.stub,Prod.mk.injEq,List.cons.injEq] at e; exact e.1.1
+      subst a3
+      have : cutHi (t,l) ≤ 3 := by
+        rcases apEntry_up w h0 with ⟨_,e⟩|⟨_,_,_,low,_⟩
+        · omega
+        · rcases (low (by omega)).2 with k|⟨_,k⟩ <;> omega
+      have : I = [] := List.length_eq_zero_iff.mp (by simp at lI; omega)
+      subst this
+      exact ⟨_,Option.some.inj (m.symm.trans (stable_M v0 s1 cp))⟩
+    · exact .inr (.inl ⟨_,keep s1,h⟩)
+  · obtain rfl : (([0,1,2,3,4],2) : Row × ℕ) = x := Option.some.inj (q2.symm.trans gQ)
+    have l3 : 3 ≤ C.length := by have := (List.getElem?_eq_some_iff.mp gx).1; omega
+    obtain ⟨e2,q⟩ := remap_rel rx
+    obtain ⟨z,lz⟩ := z
+    obtain rfl : lz = 2 := e2
+    rcases q with _|⟨h0,q⟩; rcases q with _|⟨h1,q⟩; rcases q with _|⟨h2,q⟩; rcases q with _|⟨h3,q⟩; rcases q with _|⟨h4,q⟩; cases q
+    rename_i a b c d e'
+    have e1 : d = C.length+1 := wz.own
+    have e2 : e' = C.length+1+1 := wz.next
+    subst e1 e2
+    have nz : ¬ C++[(([a,b,c,C.length+1,C.length+1+1],2) : Row × ℕ)] <+: Q := fun h => by
+      rcases next_row f h l2 with ⟨i,_⟩|⟨_,_,e⟩|⟨_,e⟩
+      · omega
+      · simp [limRow] at e
+      · simp [BOGainMultiplication.stub] at e
+    by_cases h3 : 3 ≤ t.headD 0
+    · have r0 := apEntry_low w (show 0 < t.headD 0 by omega) h0
+      have r1 := apEntry_low w (show 1 < t.headD 0 by omega) h1
+      have r2 := apEntry_low w (show 2 < t.headD 0 by omega) h2
+      subst r0 r1 r2
+      refine .inr (.inl ⟨_,keep ?_,nz⟩)
+      intro tail x mx hx
+      rcases List.mem_append.mp mx with k|k
+      · rw [List.append_assoc]; exact st _ _ k hx
+      · obtain rfl := List.mem_singleton.mp k
+        refine triv_root _ ?_ _
+        have : (C++[(([0,1,2,C.length+1,C.length+1+1],2) : Row × ℕ)]++tail)[1]? = some ([0,1,2,3],1) := by
+          rw [List.append_assoc,List.getElem?_append_left (by omega),← q1]
+          obtain ⟨T,rfl⟩ := p
+          rw [List.getElem?_append_left (by omega)]
+        rw [List.getD_eq_getElem?_getD,this]; rfl
+    obtain ⟨J,hJ⟩ := comp_split st cp (by simp [suitable]) m
+    have gz : (C++(([a,b,c,C.length+1,C.length+1+1],2) : Row × ℕ)::J)[C.length]? = some ([a,b,c,C.length+1,C.length+1+1],2) := by simp
+    unfold fullcomp at hJ
+    simp only [Nat.add_sub_cancel,gz] at hJ
+    obtain ⟨T,hT⟩ : ∃ T, T = ((chainXs (C++(([a,b,c,C.length+1,C.length+1+1],2) : Row × ℕ)::J) b c c).drop 1).dropLast := ⟨_,rfl⟩
+    have hJ' : P' = comp (C++(([a,b,c,C.length+1,C.length+1+1],2) : Row × ℕ)::J) (C.length+1) T := by rw [hJ,hT]; rfl
+    rcases comp_rows C J a b c (C.length+1) (C.length+1+1) T with ⟨_,k⟩|⟨J',k⟩
+    · rw [k] at hJ'
+      exact .inr (.inl ⟨_,⟨J,by rw [hJ']; simp⟩,nz⟩)
+    rw [k] at hJ'
+    by_cases h2' : t.headD 0 = 2
+    · have r0 := apEntry_low w (show 0 < t.headD 0 by omega) h0
+      have r1 := apEntry_low w (show 1 < t.headD 0 by omega) h1
+      subst r0 r1
+      rcases apEntry_up w h2 with ⟨_,_⟩|⟨_,_,c3,low,_⟩
+      · omega
+      have cC := (low (by omega)).1
+      rw [e] at c3
+      have getC : ∀ i, i < C.length → (C++(([0,1,c,C.length+1,C.length+1+1],2) : Row × ℕ)::J)[i]? = Q[i]? := fun i hi => by
+        rw [List.getElem?_append_left hi]
+        exact (pre_get p (List.getElem?_eq_getElem hi)).symm ▸ List.getElem?_eq_getElem hi
+      obtain ⟨A,eA,kA,nA⟩ := chain_two (Z:=C++(([0,1,c,C.length+1,C.length+1+1],2) : Row × ℕ)::J) (u:=c)
+        (by rw [List.getD_eq_getElem?_getD,getC 1 (by omega),q1]; rfl)
+        (by
+          intro i i3 ic
+          rw [List.getD_eq_getElem?_getD,getC (i-1) (by omega)]
+          by_cases i4 : i = 3
+          · subst i4; rw [q2]; decide
+          have hq : i-1 < Q.length := by have := p.length_le; omega
+          have gi : Q[i-1]? = some Q[i-1] := List.getElem?_eq_getElem hq
+          rcases f.at gi (by omega) with ⟨j,x⟩|⟨j,x⟩|⟨j,⟨s,s5,_,x⟩|x⟩ <;> rw [gi,x]
+          · obtain rfl : i = 4 := by omega
+            decide
+          · obtain rfl : i = 5 := by omega
+            decide
+          · change 2 ≤ s ∧ s < i; omega
+          · change 2 ≤ 4 ∧ 4 < i; omega) c c (by omega) le_rfl le_rfl
+      obtain ⟨A',rfl⟩ := nA c3
+      have eT : T = A'++[2] := by
+        rw [hT,eA,show c::A'++[2,1] = (c::(A'++[2]))++[1] by simp]
+        simp
+      obtain ⟨R,hR⟩ := sort_two (A:=A') fun a m => kA a (.tail _ m)
+      have lR : T.length = R.length+1 := by
+        have := congrArg List.length hR
+        rw [List.length_insertionSort,← eT] at this; simpa using this
+      rw [eT,hR,← eT] at hJ'
+      cases R with
+      | nil =>
+        rw [if_neg (by rw [lR]; simp)] at hJ'
+        exact .inr (.inr ⟨c,0,_,c3,by omega,⟨J',by rw [hJ']; simp [limRow]⟩,.inr rfl⟩)
+      | cons x R =>
+        rw [if_pos (by rw [lR]; simp)] at hJ'
+        exact .inr (.inr ⟨c,x,_,c3,by omega,⟨J',by rw [hJ']; simp [limRow]⟩,.inl rfl⟩)
+    · refine .inr (.inl ⟨_,⟨_,by rw [hJ']; simp only [List.append_assoc,List.singleton_append]; rfl⟩,fun h => ?_⟩)
+      have bad : a = 0 → b = 1 → False := by
+        rintro rfl rfl
+        rcases apEntry_up w h0 with ⟨_,_⟩|⟨_,k,_⟩
+        · rcases apEntry_up w h1 with ⟨_,_⟩|⟨_,k,_⟩ <;> omega
+        · omega
+      rcases next_row f h l2 with ⟨i,_⟩|⟨_,_,e⟩|⟨_,e⟩
+      · omega
+      · simp only [limRow,Prod.mk.injEq,List.cons_append,List.cons.injEq] at e
+        exact bad e.1.1 e.1.2.1
+      · simp [BOGainMultiplication.stub] at e

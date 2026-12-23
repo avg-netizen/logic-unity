@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.MainCoitPart.lim_occ_prog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.lim_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.lim_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.lim_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.lim_recover' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+value : ℕ → ℕ → ℕ → ℕ
+def Proofs.III25.value : ℕ → ℕ → ℕ → ℕ :=
+fun N a b => if h : 0 < a ∧ a ≤ N ∧ 0 < b ∧ b ≤ N then ↑(cell N a b ⋯ ⋯ ⋯ ⋯) else 0
+'Proofs.III25.value' depends on axioms: [propext, Classical.choice, Quot.sound]

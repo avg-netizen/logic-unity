@@ -1,0 +1,9 @@
+import OpsNormLaw
+
+/-!
+# CROSS-ROOT: how many names have a given number of rows
+
+* **`names_fin`**: for every `k` only finitely many names have at most `k` rows. **`names_card`**: at most `rowBound k = ∏ c(i)`, `i = 3,…,k`, have exactly `k` rows, where `c(3) = 1` and
+  `c(i) = 2+3(i-3)+(i-3)(i-4)/2` is a bound on the number of rows that can stand in place `i`. `names_least`: at least one, for `k ≥ 2`.
+* `tape_det`: a lawful tape is determined by the shapes of its rows.
+-/

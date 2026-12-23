@@ -1,0 +1,9 @@
+import OpsHighStep
+import LogicUnity.CrossRepo.RoadCrossRootOpsLiftMain
+/-!
+# CROSS-ROOT: the rows of a tape of a chain cone as a tree
+
+The references alone give no tree in preorder from `C` on. A row `N u` for a row `u` that is a `K` is hung on the last row of the block of `u` that is still open.
+* `PL g p n`: `p` is this parent function. **`Lw.par`**: it exists. `trK p`, `PL.dp`: the tree is in preorder.
+* `lb g p`: the labels: `R` 0; `N u` on a head `u`: 1 if it is hung on another row, 2 on `u`; other rows `N`: 3; `S t z`: level of `t` + 3; `K`, `F`: `⊤`.
+-/

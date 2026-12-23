@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.MainCoitPart.iter_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.const_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.const_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.one_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.add_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.iter_least' depends on axioms: [propext, Classical.choice, Quot.sound]

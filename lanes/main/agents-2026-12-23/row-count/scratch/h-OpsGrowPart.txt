@@ -1,0 +1,9 @@
+import OpsGrowRate
+
+/-!
+# CROSS-ROOT: the recursion at all ranks, and partition numbers
+
+* `indN d`: the number of indecomposable names (ordinals `ω^x`) with `d+2` rows. **`numC_rec`**: `n·numC (n+2) = Σ_{i=1..n} (Σ_{d ∣ i} d·indN d)·numC (n+2-i)`, with no bound on the rank.
+* `bagN_congr`: the number of multisets depends only on the numbers of letters of each weight.
+* **`names_part`**: the names below `ω^ω` with `n+2` rows are as many as the partitions of `n`. `terms_part`: so are the terms `t < ω^ω` whose block of rank `ω^t` has `n` rows.
+-/

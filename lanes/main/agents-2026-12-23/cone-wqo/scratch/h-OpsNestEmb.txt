@@ -1,0 +1,13 @@
+import OpsNestStep
+import OpsNestWqo
+/-!
+# CROSS-ROOT: embeddings of the rows of tapes
+
+`kdAt P i`: the shape of row `i`, read from the tape. `kno g i`: the kind and the level of a row, `(0,0)` for `R`, `(0,1)` for `N`, `(0,l+1)` for `S t z` with a label `t` of level `l`, `(1,0)` for `K` and `F`, `(2,0)` for `V`.
+`NestEmb P Q`: there is a strictly increasing map `f` of the rows of `P` into the rows of `Q`, `2 ↦ 2`, such that
+* row `f i` has the same `kno` as row `i`;
+* the chain of references from row `f i` leads to `f (pt i)`, and all rows of the chain strictly between have at least the `kno` of row `i` (the gap condition).
+Results: `NestEmb` is decidable (`decNestEmb`, a finite search). For tapes with the laws `NestL W`: `NestL.emb_iff` (it is the relation `RMap` on depth and number), `NestL.refl`, `NestL.trans`,
+* **`NestL.not_lx`**: an embedding excludes that the second tape is smaller in the order of the rows;
+* **`nestL_wqo`**: for each `W` it is a well-quasi-order.
+-/

@@ -1,0 +1,155 @@
+{
+"first_pair_exists": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61"
+],
+"comparison_below": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {g : Ord → Ord}",
+"variable {R : Rows}"
+],
+"bound_is_power": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61"
+],
+"order_type_below": [
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61",
+"variable {w : Ord}",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {t : Ord}",
+"variable {R : Rows}",
+"open RnBeyondCoreOmegaPowOmegaSq"
+],
+"signed_core_two": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Proofs.N27",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"open RnSerialCalibration (rows_le rows_refl hardWall_zero)"
+],
+"signed_core_three": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"open RnSerialCalibration (rows_le rows_refl hardWall_zero)",
+"variable {w : Ord}",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {t : Ord}",
+"variable {R : Rows}",
+"open RnWilken2018Independence"
+],
+"signed_core_interval": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Proofs.N27",
+"open Proofs.N61"
+],
+"signed_core_repeats": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"variable {x : Ord}",
+"variable {y : Ord}",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {g : Ord → Ord}",
+"variable {R : Rows}",
+"open RnBeyondCoreOmegaPowOmegaSq",
+"variable {n : ℕ}"
+],
+"unmarked_type_beyond": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"open RnBeyondCoreOmegaPowOmegaSq",
+"variable {n : ℕ}"
+],
+"signed_type_beyond": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"open RnBeyondCoreOmegaPowOmegaSq",
+"variable {n : ℕ}"
+],
+"signed_restriction": [
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"variable {g : Ord → Ord}",
+"variable {R : Rows}",
+"open RnBeyondCoreOmegaPowOmegaSq",
+"variable {n : ℕ}",
+"open RnGeneralCoreHierarchy",
+"open HeightWilkenTrace",
+"variable {r : ℕ}",
+"variable {m : ℕ}"
+],
+"embedding_wqo_iff": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open RnKruskalCover",
+"open RnRespectingForestWQO",
+"open RnPatternWQODichotomy",
+"universe u",
+"variable {Q : Type u}",
+"variable {R : Q → Q → Prop}",
+"variable {n : ℕ}",
+"open RnOrderNPatternWQO",
+"variable {A : ℕ → Prop}"
+],
+"covering_wqo_iff": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open RnKruskalCover",
+"open RnRespectingForestWQO",
+"open RnPatternWQODichotomy",
+"universe u",
+"variable {Q : Type u}",
+"variable {R : Q → Q → Prop}",
+"variable {n : ℕ}",
+"open RnOrderNPatternWQO",
+"variable {A : ℕ → Prop}"
+],
+"mixed_covering": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open RnPatternWQODichotomy",
+"open RnBoundedHeightInfEmbWQO",
+"variable {C : ℕ → ℕ → Prop}",
+"variable {D : ℕ → ℕ → Prop}"
+],
+"mixed_embedding_iff": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open RnPatternWQODichotomy",
+"open RnBoundedHeightInfEmbWQO",
+"variable {C : ℕ → ℕ → Prop}",
+"variable {D : ℕ → ℕ → Prop}"
+]
+}

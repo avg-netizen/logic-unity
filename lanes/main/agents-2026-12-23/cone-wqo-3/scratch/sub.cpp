@@ -1,0 +1,12 @@
+// tree 2 with labels R 0, N over F/S-hung head row 1, N hung on its head 2, N 3, S lvl+3: contained in LiftEmb? hung row = last row r<i with r=h or F h or S h _ ; preorder?
+#define NOMAIN
+#define NOMAIN2
+#include "su.cpp"
+struct Y{int n; vector<int> p,num;};
+bool g2(const vector<int>&pa,const vector<int>&na,int n,const vector<int>&pb,const vector<int>&nb,int m,int i){ if(i>n)return true; if(++nodes>3000000)return false; int z=pa[i],fz=z<2?z:ff[z],A=na[i]; for(int q=max(ff[i-1]+1,3);q<=m-(n-i);q++){ if(nb[q]<A)continue; int r=pb[q]; while(r>fz&&r>=3&&nb[r]>=A)r=pb[r]; if(r!=fz)continue; ff[i]=q; if(g2(pa,na,n,pb,nb,m,i+1))return true; } return false; }
+int main(int c,char**v){ L=atoi(v[1]); int cnt=atoi(v[2]); mt19937 rng(atoi(v[3])); int cut=atoi(v[4]); int mn=atoi(v[5]); P start=getenv("START")?parse(getenv("START")):fam(L); if((int)start.size()>L)start.resize(L); P p=start; map<string,P> col; long st=0;
+ while((int)col.size()<cnt&&st<20000000){ st++; int cc=casev(p); if(cc==0||(int)p.size()<mn){p=start;continue;} if((int)rng()%100<cut)p.resize(p.size()-1-rng()%min<int>(6,p.size()-6)); else p=nxt(p,cc); if((int)p.size()<mn)continue; if(rng()%3==0){T w=mk(p); if(!w.v)col[w.s]=p;} }
+ vector<T> ts; vector<Y> ys; vector<vector<int>> n1; long np=0,df=0; for(auto&x:col){ T t=mk(x.second); U u=mk2(x.second); Y y; y.n=t.n; y.p=t.pt; y.num.assign(t.n+1,0); vector<int> w(t.n+1,0),hd(t.n+1,0); for(int i=1;i<=t.n;i++){ string s=shp(x.second[i-1],i); int a=0,b=0; if(s.size()>1)sscanf(s.c_str()+1,"%d,%d",&a,&b); if(s[0]=='F'||s[0]=='S')hd[i]=a; w[i]=num(t,i); }
+   for(int i=3;i<=t.n;i++){ int k=t.kd[i]; bool nh=k==1&&t.kd[t.pt[i]]==3; y.num[i]=k==0?0:nh?2:k==1?3:k==2?t.lv[i]+2:1000; if(nh){ int h=t.pt[i],q=i-1; while(q>h&&hd[q]!=h)q--; y.p[i]=q; if(q!=u.p[i])df++; if(q!=h)y.num[i]=1; } } for(int i=3;i<=t.n;i++)for(int j=y.p[i]+1;j<i;j++)if(y.p[j]<y.p[i])np++; ts.push_back(t); ys.push_back(y); n1.push_back(w); }
+ int N=ts.size(); long in=0,both=0,notin=0; for(int i=0;i<N;i++)for(int j=0;j<N;j++)if(ts[i].n<=ts[j].n){ ff[1]=1;ff[2]=2;nodes=0; bool a=g2(ys[i].p,ys[i].num,ts[i].n,ys[j].p,ys[j].num,ts[j].n,3); nodes=0; bool b=g2(ts[i].pt,n1[i],ts[i].n,ts[j].pt,n1[j],ts[j].n,3); in+=a;both+=a&&b; if(a&&!b){ if(notin++<3)printf("%s INTO %s\n",ts[i].s.c_str(),ts[j].s.c_str()); } }
+ printf("L %d tapes %d not preorder %ld other hung row %ld in relation %ld also in LiftEmb %ld not %ld\n",L,N,np,df,in,both,notin); }

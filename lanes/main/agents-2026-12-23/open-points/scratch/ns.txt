@@ -1,0 +1,188 @@
+######## RoadCrossRootBasesDuoRank 
+/-- **How a rank is found.** `f` falls at every step from a point of `C`, the steps stay in `C`, and below `f p` every ordinal is reached by one step. Then `f` is the rank: the supremum of the successors of the ranks after one step (`Acc.rank_eq`). -/
+theorem rank_of {r : S → S → Prop} {C : S → Prop} {f : S → O} (cl : ∀ {p q}, C p → r q p → C q) (lt : ∀ {p q}, C p → r q p → f q < f p)
+    (co : ∀ {p z}, C p → z < f p → ∃ q, r q p ∧ z ≤ f q) (p : S) (h : C p) : ∃ a : Acc r p, a.rank = f p
+/-- The rank by calls has the two properties of `rank_of`, on the accessible points. -/
+noncomputable def accR (r : S → S → Prop) (p : S) : O := open Classical in if h : Acc r p then h.rank else 0
+theorem accR_eq {r : S → S → Prop} (h : Acc r p) : accR r p = h.rank
+theorem accR_lt {r : S → S → Prop} (h : Acc r p) (s : r q p) : accR r q < accR r p
+theorem accR_co {r : S → S → Prop} (h : Acc r p) (l : z < accR r p) : ∃ q, r q p ∧ z ≤ accR r q
+/-- **One step of a pair**: one step of the left or of the right component. -/
+inductive PairR (r : S → S → Prop) (s : T → T → Prop) : S × T → S × T → Prop
+  | left {p p' : S} (q : T) : r p' p → PairR r s (p',q) (p,q)
+  | right (p : S) {q q' : T} : s q' q → PairR r s (p,q') (p,q)
+/-- **One step of a list**: one step of one entry. -/
+inductive ListR (r : S → S → Prop) : List S → List S → Prop
+  | mk (a : List S) {p q : S} (b : List S) : r q p → ListR r (a++q::b) (a++p::b)
+/-- **One step of a multiset**: `p` is taken away, and finitely many points are put back, each of them one step below `p`; repetitions are allowed. -/
+inductive CutR (r : S → S → Prop) : Multiset S → Multiset S → Prop
+  | mk {p : S} (k m : Multiset S) : (∀ q ∈ k, r q p) → CutR r (k+m) (p ::ₘ m)
+/-- The hypotheses of `rank_of` as one statement: `f` is the rank by calls on `C`. -/
+structure IsRk (r : S → S → Prop) (C : S → Prop) (f : S → O) : Prop where
+  cl : ∀ {p q}, C p → r q p → C q
+  lt : ∀ {p q}, C p → r q p → f q < f p
+  co : ∀ {p z}, C p → z < f p → ∃ q, r q p ∧ z ≤ f q
+theorem IsRk.rank {r : S → S → Prop} {C : S → Prop} {f : S → O} (h : IsRk r C f) (p : S) (c : C p) : ∃ a : Acc r p, a.rank = f p
+theorem isRk_acc (r : S → S → Prop) : IsRk r (Acc r) (accR r)
+/-- **The rank of a pair is the natural sum of the ranks.** -/
+theorem IsRk.pair (h : IsRk r C f) (k : IsRk s D g) : IsRk (PairR r s) (fun p => C p.1 ∧ D p.2) (fun p => hsum (f p.1) (g p.2)) where
+  cl
+/-- The natural sum of the values of `f`. -/
+noncomputable def fsum (f : S → O) (l : List S) : O := msum (Multiset.map f (l : Multiset S))
+theorem fsum_nil : fsum f [] = 0
+theorem fsum_cons (p : S) (l : List S) : fsum f (p::l) = hsum (f p) (fsum f l)
+theorem fsum_mid (a : List S) (p : S) (b : List S) : fsum f (a++p::b) = hsum (f p) (fsum f (a++b))
+theorem lt_fsum : ∀ {l : List S}, z < fsum f l → ∃ a p b, l = a++p::b ∧ ∃ u < f p, z ≤ hsum u (fsum f (a++b))
+/-- **The rank of a finite list is the natural sum of the ranks.** -/
+theorem IsRk.list (h : IsRk r C f) : IsRk (ListR r) (fun l => ∀ p ∈ l, C p) (fsum f) where
+  cl
+/-- The natural sum of the powers `ω^(f p)`. -/
+noncomputable def psum (f : S → O) (m : Multiset S) : O := msum (m.map fun p => ω^f p)
+theorem psum_cons (p : S) (m : Multiset S) : psum f (p ::ₘ m) = hsum (ω^f p) (psum f m)
+theorem psum_add (k m : Multiset S) : psum f (k+m) = hsum (psum f k) (psum f m)
+theorem lt_psum {m : Multiset S} : z < psum f m → ∃ p n, m = p ::ₘ n ∧ ∃ u < ω^f p, z ≤ hsum u (psum f n)
+/-- **The rank of a multiset, if a point is replaced by finitely many points below it, is the natural sum of the powers `ω^rank`.** -/
+theorem IsRk.cut (h : IsRk r C f) : IsRk (CutR r) (fun m => ∀ p ∈ m, C p) (psum f) where
+  cl
+/-- **A call that lowers the rank**: rules 2 and 5 as long as they apply, then rule 3, or rule 4 with any number `n`. -/
+def CallS (Q P : Pat) : Prop := ∃ k i, (Raw.case (tie k P) = .successor ∨ Raw.case (tie k P) = .limit) ∧ rawStep (tie k P) i = some Q
+/-- **A walk that lowers the rank**: any number of calls, by any rules, to a tape of smaller rank. -/
+def DropS (Q P : Pat) : Prop := Reaches P Q ∧ ∃ x y, HasRankRaw P x ∧ HasRankRaw Q y ∧ y < x
+/-- The rank of a tape as a function; 0 if there is none. -/
+noncomputable def rkT (P : Pat) : O := open Classical in if h : Ranked P then h.choose else 0
+theorem rkT_eq (r : HasRankRaw P x) : rkT P = x
+theorem rkT_spec (h : Ranked P) : HasRankRaw P (rkT P)
+theorem tie_rank : ∀ (k : ℕ) {P : Pat}, HasRankRaw P x → HasRankRaw (tie k P) x ∧ Reaches P (tie k P)
+theorem CallS.path (h : CallS Q P) (r : Ranked P) : Reaches P Q
+/-- **In the cones of roots: the rank by calls that lower the rank is the rank.** -/
+theorem call_rk : IsRk CallS Root rkT where
+  cl
+/-- **For every ranked tape: the rank by walks that lower the rank is the rank.** -/
+theorem drop_rk : IsRk DropS Ranked rkT where
+  cl
+/-- **Two tapes, all rules, every `n`.** Rules 2 and 5 count as steps here, so the rank of one tape by these steps is `accR`, not `HasRankRaw`. -/
+theorem pair_all (p : Ranked P) (q : Ranked Q) :
+    ∃ h : Acc (PairR (StepR rawStep) (StepR rawStep)) (P,Q), h.rank = hsum (accR (StepR rawStep) P) (accR (StepR rawStep) Q)
+/-- **Two tapes in cones of roots, calls that lower the rank: the rank of the pair is the natural sum of the ranks.** -/
+theorem pair_call (p : Root P) (q : Root Q) (r : HasRankRaw P x) (s : HasRankRaw Q y) : ∃ h : Acc (PairR CallS CallS) (P,Q), h.rank = hsum x y
+/-- **Any two ranked tapes, walks that lower the rank.** -/
+theorem pair_drop (r : HasRankRaw P x) (s : HasRankRaw Q y) : ∃ h : Acc (PairR DropS DropS) (P,Q), h.rank = hsum x y
+/-- **Finite lists of tapes in cones of roots.** -/
+theorem list_call (l : List Pat) (h : ∀ P ∈ l, Root P) : ∃ a : Acc (ListR CallS) l, a.rank = fsum rkT l
+theorem list_drop (l : List Pat) (h : ∀ P ∈ l, Ranked P) : ∃ a : Acc (ListR DropS) l, a.rank = fsum rkT l
+/-- All rules as steps. -/
+theorem list_all (l : List Pat) (h : ∀ P ∈ l, Ranked P) : ∃ a : Acc (ListR (StepR rawStep)) l, a.rank = fsum (accR (StepR rawStep)) l
+/-- **Multisets of tapes in cones of roots**: a tape is replaced by finitely many of its calls. The rank is the natural sum of the `ω^rank`. -/
+theorem cut_call (m : Multiset Pat) (h : ∀ P ∈ m, Root P) : ∃ a : Acc (CutR CallS) m, a.rank = psum rkT m
+theorem cut_drop (m : Multiset Pat) (h : ∀ P ∈ m, Ranked P) : ∃ a : Acc (CutR DropS) m, a.rank = psum rkT m
+theorem cut_all (m : Multiset Pat) (h : ∀ P ∈ m, Ranked P) : ∃ a : Acc (CutR (StepR rawStep)) m, a.rank = psum (accR (StepR rawStep)) m
+/-- One tape. -/
+theorem cut_one (h : Root P) (r : HasRankRaw P x) : ∃ a : Acc (CutR CallS) {P}, a.rank = ω^x
+/-- **All rules count more**: the rank is at most the rank by all steps. -/
+theorem rk_le_all (r : HasRankRaw P x) : x ≤ accR (StepR rawStep) P
+/-- The natural sum of a list of names. -/
+def nsumL (l : List CNam) : CNam := l.foldr nsum 0
+theorem ord_nsumL (l : List CNam) : (nsumL l).ord = fsum ord l
+/-- **Two tapes of the chain cones: the rank of the pair is the name `nsum`**, and `tapeC` of it is one tape with this rank. -/
+theorem pair_name {a b : CNam} (p : Reaches (family epsStep i) P) (q : Reaches (family epsStep j) Q) (r : HasRankRaw P a.ord) (s : HasRankRaw Q b.ord) :
+    ∃ h : Acc (PairR CallS CallS) (P,Q), h.rank = (nsum a b).ord ∧ HasRankRaw (tapeC (nsum a b)) h.rank
+/-- **Multisets of tapes with ranks below the height**: the rank of the multiset is the rank of one tape of `OrdK`. The name exists; no program is given for it. -/
+theorem cut_name (m : Multiset Pat) (h : ∀ P ∈ m, Root P ∧ rkT P < height εF) :
+    ∃ (a : Acc (CutR CallS) m) (u : CNam), a.rank = u.ord ∧ HasRankRaw (tapeC u) a.rank
+/-- **With finite ranks it is computed**: a tape of rank `k` counts `ω^k`. -/
+theorem cut_powW (l : List (Pat × ℕ)) (h : ∀ p ∈ l, Root p.1 ∧ HasRankRaw p.1 (p.2 : O)) :
+    ∃ a : Acc (CutR CallS) ((l.map Prod.fst : List Pat) : Multiset Pat), a.rank = (nsumL (l.map fun p => powW p.2)).ord
+######## RoadCrossRootBasesPlay 
+/-- **A play** on finitely many tapes with one counter: at each step any tape that is not at its end makes one step `rstep t d` of a run with the common counter. `PlayT t d l k n`: some play from the tapes `l` and the counter `k` ends with the counter `n`, all tapes at rule 1. -/
+inductive PlayT (t d : ℕ) : List Pat → ℕ → ℕ → Prop
+  | done {l : List Pat} (k : ℕ) : (∀ P ∈ l, Raw.case P = .zero) → PlayT t d l k k
+  | step (l : List Pat) {P : Pat} (l' : List Pat) {k n : ℕ} : Raw.case P ≠ .zero →
+      PlayT t d (l++(rstep t d (P,k)).1::l') (rstep t d (P,k)).2 n → PlayT t d (l++P::l') k n
+/-- `P` is a tape of a chain cone and `u` the name of its rank. -/
+def Cn (P : Pat) (u : CNam) : Prop := (∃ m, Reaches (family epsStep m) P) ∧ HasRankRaw P u.ord
+/-- One step of a run, in names: the name stays and the counter too, or the name is `v+1`, or a limit. -/
+theorem cn_step (h : Cn P u) (c : Raw.case P ≠ .zero) (k : ℕ) :
+    ∃ v, Cn (rstep 0 0 (P,k)).1 v ∧ ((v = u ∧ (rstep 0 0 (P,k)).2 = k ∧ (Raw.case P = .M ∨ Raw.case P = .del)) ∨
+      (u = v+1 ∧ (rstep 0 0 (P,k)).2 = k+1 ∧ Raw.case P = .successor) ∨
+      (u.kindC = .limit ∧ v = fs u k ∧ (rstep 0 0 (P,k)).2 = k ∧ Raw.case P = .limit))
+theorem nsumL_mid (l : List CNam) (u : CNam) (l' : List CNam) : nsumL (l++u::l') = nsum u (nsumL (l++l'))
+theorem forall_mid {l l' : List Pat} (h : List.Forall₂ Cn (l++P::l') us) :
+    ∃ vs u vs', us = vs++u::vs' ∧ List.Forall₂ Cn l vs ∧ Cn P u ∧ List.Forall₂ Cn l' vs'
+theorem forall_mid' {l : List Pat} {vs vs' : List CNam} (h : List.Forall₂ Cn l (vs++u::vs')) :
+    ∃ x P y, l = x++P::y ∧ List.Forall₂ Cn x vs ∧ Cn P u ∧ List.Forall₂ Cn y vs'
+theorem forall_put {l l' : List Pat} {vs vs' : List CNam} (a : List.Forall₂ Cn l vs) (b : Cn P u) (c : List.Forall₂ Cn l' vs') : List.Forall₂ Cn (l++P::l') (vs++u::vs')
+theorem cn_zero (h : Cn P u) (c : Raw.case P = .zero) : u = 0
+/-- **A bound for every strategy.** Finitely many tapes of the chain cones, one counter, rule 3 raises it: every play from `k` ends at most at `H_s(k)`, `s` the natural sum of the ranks. For every `k`. -/
+theorem play_le {l : List Pat} (h : List.Forall₂ Cn l us) (p : PlayT 0 0 l k n) : n ≤ hardy (nsumL us) k
+/-- **From below**: no play ends before the run of any one of its tapes alone. -/
+theorem play_ge {l : List Pat} (h : List.Forall₂ Cn l us) (p : PlayT 0 0 l k n) : k ≤ n ∧ ∀ u ∈ us, hardy u k ≤ n
+/-- A tape that is not at its end takes a call. -/
+theorem rstep_call (r : Ranked P) (c : Raw.case P ≠ .zero) (k : ℕ) : StepR rawStep (rstep t d (P,k)).1 P
+theorem mem_nsumL : ∀ {l : List CNam}, q ∈ (nsumL l).parts ↔ ∃ w ∈ l, q ∈ w.parts
+/-- **The bound is attained**, for every list of tapes of the chain cones and every `k`: by the plays that always move a tape whose last part is least. -/
+theorem play_max {l : List Pat} (h : List.Forall₂ Cn l us) (k : ℕ) : PlayT 0 0 l k (hardy (nsumL us) k)
+/-- **The longest play**: the greatest final counter over all strategies is `H_s(k)`, `s` the natural sum of the ranks. -/
+theorem play_greatest {l : List Pat} (h : List.Forall₂ Cn l us) (k : ℕ) : IsGreatest {n | PlayT 0 0 l k n} (hardy (nsumL us) k)
+/-- Two tapes and the counter. -/
+abbrev Duo := Pat × Pat × ℕ
+/-- One step number `i` for the strategy `σ`: `true` is the left tape. If the chosen tape is at its end, the other one moves; at the end of both nothing moves. -/
+def turn (t d : ℕ) (σ : ℕ → Duo → Bool) (i : ℕ) (s : Duo) : Duo :=
+  if Raw.case s.1 ≠ .zero ∧ (σ i s = true ∨ Raw.case s.2.1 = .zero) then ((rstep t d (s.1,s.2.2)).1,s.2.1,(rstep t d (s.1,s.2.2)).2)
+  else ((s.1,(rstep t d (s.2.1,s.2.2)).1,(rstep t d (s.2.1,s.2.2)).2))
+/-- `n` steps from step number `i` on. -/
+def duo (t d : ℕ) (σ : ℕ → Duo → Bool) : ℕ → ℕ → Duo → Duo
+  | _,0,s => s
+  | i,n+1,s => duo t d σ (i+1) n (turn t d σ i s)
+/-- Both tapes are at their end. -/
+def BothEnd (s : Duo) : Prop := Raw.case s.1 = .zero ∧ Raw.case s.2.1 = .zero
+theorem turn_over (σ : ℕ → Duo → Bool) (i : ℕ) {s : Duo} (h : BothEnd s) : turn t d σ i s = s
+theorem duo_over (σ : ℕ → Duo → Bool) {s : Duo} (h : BothEnd s) : ∀ n i, duo t d σ i n s = s
+/-- **Every strategy ends, and is a play.** For any two ranked tapes and any way of counting. -/
+theorem duo_ends (σ : ℕ → Duo → Bool) (p : Ranked P) (q : Ranked Q) (i k : ℕ) :
+    ∃ N, BothEnd (duo t d σ i N (P,Q,k)) ∧ PlayT t d [P,Q] k (duo t d σ i N (P,Q,k)).2.2
+/-- **The final counter of a strategy.** -/
+def duoK (t d : ℕ) (σ : ℕ → Duo → Bool) (P Q : Pat) (p : Ranked P) (q : Ranked Q) (k : ℕ) : ℕ :=
+  (duo t d σ 0 (Nat.find (p:=fun N => BothEnd (duo t d σ 0 N (P,Q,k))) (by obtain ⟨N,h,-⟩ := duo_ends (t:=t) (d:=d) σ p q 0 k; exact ⟨N,h⟩)) (P,Q,k)).2.2
+theorem duo_add (σ : ℕ → Duo → Bool) : ∀ n m i (s : Duo), duo t d σ i (n+m) s = duo t d σ (i+n) m (duo t d σ i n s)
+/-- Any number of steps after which both tapes are at their end gives the final counter. -/
+theorem duoK_eq (σ : ℕ → Duo → Bool) (p : Ranked P) (q : Ranked Q) (h : BothEnd (duo t d σ 0 n (P,Q,k))) : duoK t d σ P Q p q k = (duo t d σ 0 n (P,Q,k)).2.2
+theorem duoK_play (σ : ℕ → Duo → Bool) (p : Ranked P) (q : Ranked Q) (k : ℕ) : PlayT t d [P,Q] k (duoK t d σ P Q p q k)
+/-- **Two tapes of the chain cones: a bound for every strategy**, at every `k`; from below the run of each tape alone. -/
+theorem duo_le {a b : CNam} (σ : ℕ → Duo → Bool) (p : Cn P a) (q : Cn Q b) (k : ℕ) :
+    hardy a k ≤ duoK 0 0 σ P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k ∧ hardy b k ≤ duoK 0 0 σ P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k ∧ duoK 0 0 σ P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k ≤ hardy (nsum a b) k
+/-- Left first. -/
+def leftS : ℕ → Duo → Bool := fun _ _ => true
+/-- Alternating, the left tape at steps 0, 2, 4, …; a tape at its end is passed over. -/
+def altS : ℕ → Duo → Bool := fun i _ => i%2 == 0
+/-- **Left first is the run of `P` and then the run of `Q`**, for all ranked tapes and every way of counting. -/
+theorem duo_left (p : Ranked P) (q : Ranked Q) (k : ℕ) : duoK t d leftS P Q p q k = runK t d Q q (runK t d P p k)
+/-- **In Hardy functions**: left first ends at `H_b(H_a(k))`. -/
+theorem duo_left_hardy {a b : CNam} (p : Cn P a) (q : Cn Q b) (k : ℕ) : duoK 0 0 leftS P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k = hardy b (hardy a k)
+/-- **Left first and the literal sum.** The tape `inflate U D` (rank of `U` plus rank of `D`, `rank_inflate`) has the same run as "first `base++D`, then `U`". No condition on absorption. -/
+theorem duo_left_sum {U D : Pat} (u : Valid U) (s : Stable U) (ru : Ranked U) (v : Valid (base++D)) (iso : Isolated D) (rd : Ranked (base++D))
+    (r : Ranked (inflate U D)) (k : ℕ) : duoK t d leftS (base++D) U rd ru k = runK t d (inflate U D) r k
+/-- **When left first is the longest play, and when it is the run of the ordinal sum.** `R` is a tape of a chain cone whose rank is `b+a`. The run of `R` is never longer than left first, and left first is never longer than the longest play. At every `k`: each of the two is an equality exactly if no part of `b` is below the first part of `a`. -/
+theorem duo_left_iff {a b : CNam} {R : Pat} (p : Cn P a) (q : Cn Q b) (r : Cn R (b+a)) (k : ℕ) :
+    runK 0 0 R ⟨_,r.2⟩ k ≤ duoK 0 0 leftS P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k ∧ duoK 0 0 leftS P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k ≤ hardy (nsum a b) k ∧
+    (runK 0 0 R ⟨_,r.2⟩ k = duoK 0 0 leftS P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k ↔ ∀ x ∈ b.parts, a.leadP ≤ x) ∧
+    (duoK 0 0 leftS P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k = hardy (nsum a b) k ↔ ∀ x ∈ b.parts, a.leadP ≤ x)
+/-- **With finite ranks the strategy does not matter.** -/
+theorem play_fin {l : List Pat} (h : List.Forall₂ Cn l us) (fin : ∀ u ∈ us, u.ord < ω) (p : PlayT 0 0 l k n) : n = hardy (nsumL us) k
+theorem cn_tapW : Cn tapW (1:CNam).mulW
+/-- **Alternating on two tapes of rank ω ends at `k + 2^(k+2)`**, for every `k`; left first ends at `k+2^(k+1)+2^(k+2^(k+1)+1)`, which is the bound `H_(ω·2)(k)`. -/
+theorem alt_ww (r : Ranked tapW) (k : ℕ) : duoK 0 0 altS tapW tapW r r k = k+2^(k+2) ∧ duoK 0 0 leftS tapW tapW r r k = k+2^(k+1)+2^(k+2^(k+1)+1) ∧
+    hardy (nsum (1:CNam).mulW (1:CNam).mulW) k = k+2^(k+1)+2^(k+2^(k+1)+1)
+/-- **Neither of the two strategies is always the longer one**: two tapes of rank ω at `k = 0` (4 and 10); ranks ω² and 2 (134 and 12). -/
+theorem alt_or_left : ((BothEnd (duo 0 0 altS 0 400 (tapW2,tTwo,0)) ∧ (duo 0 0 altS 0 400 (tapW2,tTwo,0)).2.2 = 134) ∧
+    (BothEnd (duo 0 0 leftS 0 40 (tapW2,tTwo,0)) ∧ (duo 0 0 leftS 0 40 (tapW2,tTwo,0)).2.2 = 12)) ∧
+    (BothEnd (duo 0 0 altS 0 6 (tapW,tapW,0)) ∧ (duo 0 0 altS 0 6 (tapW,tapW,0)).2.2 = 4) ∧
+    (BothEnd (duo 0 0 leftS 0 12 (tapW,tapW,0)) ∧ (duo 0 0 leftS 0 12 (tapW,tapW,0)).2.2 = 10)
+/-- **The order matters**: ranks ω and 2 at `k = 0`. Left first (ω, then 2) ends at 4, the run of the natural sum ω+2 at 10. -/
+theorem left_two : (BothEnd (duo 0 0 leftS 0 5 (tapW,tTwo,0)) ∧ (duo 0 0 leftS 0 5 (tapW,tTwo,0)).2.2 = 4) ∧
+    (BothEnd (duo 0 0 leftS 0 11 (tTwo,tapW,0)) ∧ (duo 0 0 leftS 0 11 (tTwo,tapW,0)).2.2 = 10)
+/-- **By all rules the rank of a tape is not determined by `HasRankRaw`**: `preW` and `wwT` both have rank `ω^ω`; counted by all steps `preW` has one more. -/
+theorem all_not_rank : HasRankRaw preW ((ω:O)^(ω:O)) ∧ HasRankRaw wwT ((ω:O)^(ω:O)) ∧ accR (StepR rawStep) preW = accR (StepR rawStep) wwT+1
+/-- Two tapes of rank ω: the rank of the pair is `ω·2`. -/
+theorem pair_ww : ∃ h : Acc (PairR CallS CallS) (tapW,tapW), h.rank = ω*2
+/-- **Two tapes, ranks 1 and ω, with replacement by finitely many calls: rank `ω^ω + ω`.** -/
+theorem cut_ex : ∃ a : Acc (CutR CallS) {stem,tapW}, a.rank = ω^(ω:O)+ω

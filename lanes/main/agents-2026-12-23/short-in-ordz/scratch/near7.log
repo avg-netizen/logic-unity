@@ -1,0 +1,5 @@
+rows 7 fix 0: 53831232 tapes, last row not copyable 24013071, settled: zero 8816842, successor 2743013, limit 6937163 (of these not kept 6581507), caps reached 11321143, different tapes kept 18364
+
+real	2m5.971s
+user	12m34.378s
+sys	0m0.311s

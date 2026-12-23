@@ -1,0 +1,167 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.scan_enough' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.earlier_eq' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.scan₂_long' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.scan₂_short' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.scan₂_both' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.fit_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Gate.length' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Gate.reaches' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Gate.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Gate.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.cross_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Cross.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.completed_long' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.zero_two' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.gate_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.gate_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.fit_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.limit_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.fit_of_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.limit_unfit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.child_prefix' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.simple_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.case_pR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_len' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_base' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_split' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.gate_drop' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.dT_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.step_dT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.iter_dT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.harmR_case' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.harmR_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.harmR_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.harmR_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.harmless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.least_harmless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Cross.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Fit.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Fit.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Fit.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.fit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.sound_not_needed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.quiet_step' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.quiet_only' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.quiet_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.succ_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.sameB_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.carry_names' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.shift_names' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.ncmp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Law.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.ncmp_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.fit_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.live_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.match_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.least_canon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.good_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.least_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Right.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Law.answers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Answers.right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Law.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.Law.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.hit_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.hit_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.sameB_refl' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.sameB_quiet' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.law_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.law_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.harmR_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.twoT_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.next_M' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.call_M' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.call_del' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.quiet_of' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.rawT_two_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.comT_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.comT_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.quiet_reaches' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.rawT_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.rawT_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.limR_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.limR_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.chainT_head' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.next_drop' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.sameB_meet' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.acc_irrefl' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.take_same' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.closedB_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.no_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.ncmp_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.four_no_hit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.four_no_answer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.five_answers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.four_answers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.least_no_answer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.NoLim.reach' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.NoLim.tame' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.zero_base' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.zero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.same_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.to_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.noLim_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst.law_noLim' depends on axioms: [propext, Classical.choice, Quot.sound]

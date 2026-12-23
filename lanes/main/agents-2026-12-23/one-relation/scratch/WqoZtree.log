@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.letter_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.covL_joins' depends on axioms: [propext, Classical.choice, Quot.sound]

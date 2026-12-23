@@ -1,0 +1,179 @@
+
+/-! ## Two calls that save more than one -/
+
+theorem sibs_rel {s a p d : ℕ} (ha : 4 ≤ a) (k : ℕ) : relabel p d (sibs s a k) = sibs (jump p d s) (a+d) k := by
+  unfold relabel sibs
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro i _
+  simp only [Function.comp_apply]
+  rw [limRow_jump (by omega)]
+  congr 1; omega
+
+theorem cutW_fin (q : ℕ) : cutW (finE q) = sibs 3 4 q := by
+  cases q with
+  | zero => rfl
+  | succ k =>
+    have a : layer 1 atomRows (cutW .zero) = [limRow 3 4] := by decide
+    rw [finE,cutW,a,cutW,product_place,copies_sibs (by decide) le_rfl]
+    simp [relabel]
+
+theorem cutW_one (e r : ONote) : cutW (.oadd e 1 r) = (limRow 3 4::relabel 1 1 (cutW e))++relabel 0 (1+nN e) (cutW r) := by
+  have a : RawTransientClosure.copies 4 (layer 1 atomRows (cutW e)) 1 = limRow 3 4::relabel 1 1 (cutW e) := by
+    have i : ∀ a, sh a 0 = id := fun a => by funext x; simp [sh]
+    have m0 : mapRow id = id := by funext r; simp [mapRow]
+    rw [RawTransientClosure.copies,RawTransientClosure.copies,Nat.mul_zero,i,m0,List.map_id,List.nil_append]; rfl
+  rw [cutW,product_place,show ((1:ℕ+):ℕ) = 1 from rfl,a]
+  congr 2
+  rw [List.length_cons,relabel_len,nN_cut]; omega
+
+/-- `ω^(ω^ω)+q` and `ω^(ω^q)·2`. -/
+def twA (q : ℕ) : ONote := .oadd (towE 3) 1 (finE q)
+def twB (q : ℕ) : ONote := .oadd (.oadd (finE q) 1 .zero) 2 .zero
+
+theorem cut_twA (q : ℕ) : cutW (twA q) = [limRow 3 4,limRow 4 5,limRow 5 6,limRow 6 7]++sibs 3 8 q := by
+  have n : nN (towE 3) = 3 := towE_len 2
+  rw [twA,cutW_one,cutW_fin,towE_rows 2,n,sibs_rel le_rfl]
+  rw [show relabel 1 1 (limRow 3 4::chainRun 4 2) = [limRow 4 5,limRow 5 6,limRow 6 7] by decide]
+  rfl
+
+theorem cut_twB (q : ℕ) : cutW (twB q) = limRow 3 4::limRow 4 5::sibs 5 6 q++limRow 3 (q+6)::limRow (q+6) (q+7)::sibs (q+7) (q+8) q := by
+  have a : cutW (.oadd (finE q) 1 .zero) = limRow 3 4::sibs 4 5 q := by
+    rw [cutW_one,cutW_fin,sibs_rel le_rfl]
+    simp [relabel,cutW]; rfl
+  have b : layer 1 atomRows (cutW (.oadd (finE q) 1 .zero)) = limRow 3 4::limRow 4 5::sibs 5 6 q := by
+    rw [a,layer]
+    change limRow 3 4::(mapRow (jump 1 1) (limRow 3 4)::relabel 1 1 (sibs 4 5 q)) = _
+    rw [sibs_rel (by decide)]; rfl
+  rw [twB,cutW,b,cutW,product_place]
+  have l : (limRow 3 4::limRow 4 5::sibs 5 6 q).length = q+2 := by simp [sibs_len]
+  have i : ∀ a, sh a 0 = id := fun a => by funext x; simp [sh]
+  have im : (limRow 3 4::limRow 4 5::sibs 5 6 q).map (mapRow (sh 4 (q+2))) = limRow 3 (q+6)::limRow (q+6) (q+7)::sibs (q+7) (q+8) q := by
+    simp only [List.map_cons,limRow_shift le_rfl]
+    congr 1
+    · simp only [limRow,sh,List.cons.injEq,Prod.mk.injEq,and_true,true_and]
+      refine ⟨?_,?_,?_⟩ <;> split_ifs <;> omega
+    congr 1
+    · simp only [limRow,sh,List.cons.injEq,Prod.mk.injEq,and_true,true_and]
+      refine ⟨?_,?_,?_⟩ <;> split_ifs <;> omega
+    · unfold sibs
+      rw [List.map_map]
+      apply List.map_congr_left
+      intro j _
+      simp only [Function.comp_apply,limRow_shift le_rfl]
+      simp only [limRow,sh,List.cons.injEq,Prod.mk.injEq,and_true,true_and]
+      refine ⟨?_,?_,?_⟩ <;> split_ifs <;> omega
+  change RawTransientClosure.copies 4 _ 2++_ = _
+  have m0 : mapRow id = id := by funext r; simp [mapRow]
+  rw [RawTransientClosure.copies,RawTransientClosure.copies,RawTransientClosure.copies,l]
+  simp only [Nat.mul_zero,i,m0,List.map_id,List.nil_append,Nat.mul_one,im,relabel,List.map_nil,List.append_nil]
+
+/-- The rows 1 to 12. -/
+def twH : Pat := stem++[limRow 3 4,([3,4,5,6],1),limRow 5 6,([3,4,7,8],1),limRow 7 8,limRow 7 9,limRow 9 10,limRow 10 11,limRow 11 12]
+
+/-- `f = ω^(ω^(ω^ω)+q) + ω^(ω^(ω^q)·2)`. -/
+def twE (q : ℕ) : ONote := .oadd (twA q) 1 (.oadd (twB q) 1 .zero)
+
+theorem finE_nf : ∀ n, (finE n).NF
+  | 0 => .zero
+  | _+1 => @ONote.NF.oadd_zero _ _ .zero
+
+theorem twE_nf (q : ℕ) : (twE q).NF := by
+  have t3 : (towE 3).repr = (ω:O)^(ω:O) := by
+    change (towF 3).repr = _
+    rw [towF_succ,towF_succ,towF_succ,towF_zero,opow_zero,opow_one]
+  have q3 : (finE q).repr < (ω:O)^(ω:O) := by
+    rw [finE_repr]
+    exact (natCast_lt_omega0 q).trans_le (left_le_opow _ omega0_pos)
+  haveI a : (twA q).NF := by
+    refine ONote.NF.oadd (towE_nf 3) 1 (ONote.NF.below_of_lt' ?_ (finE_nf q))
+    rw [t3,finE_repr]
+    exact (natCast_lt_omega0 q).trans_le (left_le_opow _ (opow_pos _ omega0_pos))
+  haveI b1 : (ONote.oadd (finE q) 1 .zero).NF := @ONote.NF.oadd_zero _ _ (finE_nf q)
+  haveI b : (twB q).NF := @ONote.NF.oadd_zero _ _ b1
+  refine ONote.NF.oadd a 1 (ONote.NF.below_of_lt' ?_ (@ONote.NF.oadd_zero _ _ b))
+  have r1 : (twB q).repr < (twA q).repr := by
+    have x : (twB q).repr = (ω:O)^((ω:O)^(q:O))*2 := by simp [twB,ONote.repr,finE_repr]
+    have y : (ω:O)^((ω:O)^(ω:O)) ≤ (twA q).repr := by
+      change _ ≤ (ω:O)^(towE 3).repr*((1:ℕ+):ℕ)+(finE q).repr
+      rw [t3]; simp
+    refine lt_of_lt_of_le ?_ y
+    rw [x]
+    have lt : (ω:O)^(q:O) < (ω:O)^(ω:O) := (opow_lt_opow_iff_right one_lt_omega0).mpr (natCast_lt_omega0 q)
+    have two : (2:O) < ω := by exact_mod_cast natCast_lt_omega0 2
+    calc (ω:O)^((ω:O)^(q:O))*2 < (ω:O)^((ω:O)^(q:O))*ω := mul_lt_mul_of_pos_left two (opow_pos _ omega0_pos)
+      _ = (ω:O)^(Order.succ ((ω:O)^(q:O))) := (opow_succ _ _).symm
+      _ ≤ _ := opow_le_opow_right omega0_pos (Order.succ_le_of_lt lt)
+  have e : (ONote.oadd (twB q) 1 .zero).repr = (ω:O)^(twB q).repr := by simp [ONote.repr]
+  rw [e]
+  exact (opow_lt_opow_iff_right one_lt_omega0).mpr r1
+
+def twF (q : ℕ) : NONote := ⟨twE q,twE_nf q⟩
+
+theorem twF_att (q : ℕ) : Att (.low (twF q)) := by
+  refine .inr ?_
+  have e : (twF q).repr = (ω:O)^(twA q).repr+(ω:O)^(twB q).repr := by
+    change (twE q).repr = _
+    simp [twE,ONote.repr]
+  rw [e]
+  refine isSuccLimit_add _ (isSuccLimit_opow_left isSuccLimit_omega0 ?_)
+  have x : (twB q).repr = (ω:O)^((ω:O)^(q:O))*2 := by simp [twB,ONote.repr,finE_repr]
+  rw [x]
+  exact (mul_pos (opow_pos _ omega0_pos) (by norm_num)).ne'
+
+/-- The shortest tape of the class at this rank. -/
+theorem tw_rows (q : ℕ) : stem++tapeS (.low (twF q)) = twH++sibs 7 13 q++[BOGainMultiplication.stub (13+q),limRow (13+q) (14+q),limRow (13+q) (15+q),
+    limRow (15+q) (16+q)]++sibs (16+q) (17+q) q++limRow (13+q) (17+2*q)::limRow (17+2*q) (18+2*q)::sibs (18+2*q) (19+2*q) q := by
+  have hA : twA q ≠ omegaNote.1 := by
+    intro e
+    injection e with e
+    revert e; decide
+  have hB : twB q ≠ omegaNote.1 := by
+    intro e
+    injection e with _ e
+    revert e; decide
+  have ex : expoL (twF q).1 = [twA q,twB q] := rfl
+  rw [tapeS_rows (twF_att q),ex,rowsDs,rowsDs,rowsDs]
+  have s7 : slot (Product.advance atomRows) = 7 := by decide
+  have r1 : rowsD (twA q) 7 = [BOGainMultiplication.stub 7,limRow 7 8,limRow 7 9,limRow 9 10,limRow 10 11,limRow 11 12]++sibs 7 13 q := by
+    rw [rowsD,if_neg hA,Product.placed,cut_twA]
+    change epsStep 7++relabel 4 5 _ = _
+    rw [show relabel 4 5 ([limRow 3 4,limRow 4 5,limRow 5 6,limRow 6 7]++sibs 3 8 q) =
+      relabel 4 5 [limRow 3 4,limRow 4 5,limRow 5 6,limRow 6 7]++relabel 4 5 (sibs 3 8 q) from List.map_append,sibs_rel (by decide)]
+    rfl
+  rw [s7,r1]
+  have sJ : slot (Product.advance atomRows++([BOGainMultiplication.stub 7,limRow 7 8,limRow 7 9,limRow 9 10,limRow 10 11,limRow 11 12]++sibs 7 13 q)) = 13+q := by
+    rw [slot_eq]
+    simp only [List.length_append,sibs_len,List.length_cons,List.length_nil]
+    rw [show (Product.advance atomRows).length = 3 by decide]; omega
+  rw [sJ]
+  have r2 : rowsD (twB q) (13+q) = [BOGainMultiplication.stub (13+q),limRow (13+q) (14+q),limRow (13+q) (15+q),limRow (15+q) (16+q)]++
+      sibs (16+q) (17+q) q++limRow (13+q) (17+2*q)::limRow (17+2*q) (18+2*q)::sibs (18+2*q) (19+2*q) q := by
+    rw [rowsD,if_neg hB,Product.placed,cut_twB]
+    have ep : epsStep (13+q) = [BOGainMultiplication.stub (13+q),limRow (13+q) (14+q)] := by
+      simp [epsStep,BOGainMultiplication.stub,nodeRow,limRow]; omega
+    rw [ep]
+    change _++relabel (13+q-3) (13+q-4+2) _ = _
+    have ap : ∀ X Y : Pat, relabel (13+q-3) (13+q-4+2) (X++Y) = relabel (13+q-3) (13+q-4+2) X++relabel (13+q-3) (13+q-4+2) Y := fun X Y => List.map_append
+    have co : ∀ (x : Row × ℕ) (Y : Pat), relabel (13+q-3) (13+q-4+2) (x::Y) = mapRow (jump (13+q-3) (13+q-4+2)) x::relabel (13+q-3) (13+q-4+2) Y := fun _ _ => rfl
+    have j3 : jump (13+q-3) (13+q-4+2) 3 = 13+q := by unfold jump; rw [if_pos rfl]; omega
+    have j4 : ∀ x, 4 ≤ x → jump (13+q-3) (13+q-4+2) x = x+(11+q) := fun x hx => by rw [raised _ _ hx]; omega
+    simp only [ap,co,List.cons_append]
+    rw [sibs_rel (by omega),sibs_rel (by omega),limRow_jump (by omega),limRow_jump (by omega),limRow_jump (by omega),limRow_jump (by omega),j3,
+      j4 4 (by omega),j4 5 (by omega),j4 (q+6) (by omega),j4 (q+7) (by omega)]
+    simp only [List.nil_append]
+    congr 3
+    · congr 1; omega
+    congr 1
+    · congr 1 <;> omega
+    congr 1
+    · congr 1 <;> omega
+    congr 1
+    · congr 1; omega
+    congr 1
+    · congr 1 <;> omega
+    · congr 1 <;> omega
+  rw [r2]
+  have hH : twH = stem++Product.advance atomRows++[BOGainMultiplication.stub 7,limRow 7 8,limRow 7 9,limRow 9 10,limRow 10 11,limRow 11 12] := by decide
+  rw [hH]
+  simp only [List.append_assoc,List.cons_append,List.nil_append]

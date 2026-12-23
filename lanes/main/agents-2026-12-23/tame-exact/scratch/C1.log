@@ -1,0 +1,12 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/C1.lean:826:25: error: unsolved goals
+P Q R S U V W E F L D T : Pat
+a b x y : O
+i✝ j✝ k l m n c z : ℕ
+xs ys zs us vs ws : List ℕ
+cmp : ℕ → ℕ → Bool
+h : Right P cmp
+r : HasRankRaw P a
+i j : CodeBy P cmp
+e : (fun i => ⟨h.val i, ⋯⟩) i = (fun i => ⟨h.val i, ⋯⟩) j
+⊢ i = j
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/C1.lean:827:6: error: No goals to be solved

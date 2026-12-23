@@ -1,0 +1,9 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsEdgeStep
+/-!
+# CROSS-ROOT: standard sequences
+
+A tape is read as a sequence of pairs: the depth `e n` of row `n` in the tree of references and a number `l n` for its kind. Later rows with larger depth, up to the first row of depth at most `e n`, form the subtree of row `n`.
+* `Cd e l p q`: the rows `p < q` have the same number, no row between them is less deep than `p`, and the rows on the path to `q` have no smaller number.
+* `SL e l n`: for the first `n` rows: siblings do not increase in their numbers (`sib`), and if `Cd e l p q`, then the subtree of `q` is not larger than the subtree of `p` in the lexicographic order (`std`).
+* **`SL.copy`**: if a block of rows is copied to the end, moved down by a constant depth, and its first row is smaller than a row that could stand there, then `SL` is kept.
+-/

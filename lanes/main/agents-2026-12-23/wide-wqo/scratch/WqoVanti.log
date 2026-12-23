@@ -1,0 +1,12 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/wide-wqo/scratch/WqoVanti.lean:114:0: warning: automatically included section variable(s) unused in theorem `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Te.mx_nf`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Te.len_emb' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Te.mx_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.anti_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.two_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.three_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.prefix_not_cov' depends on axioms: [propext, Classical.choice, Quot.sound]

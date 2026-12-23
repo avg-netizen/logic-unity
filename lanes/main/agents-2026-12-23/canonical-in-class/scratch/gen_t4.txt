@@ -1,0 +1,4 @@
+import T3
+HDR
+#eval (treeF 3 (blkE UO)).isSome
+#eval (treeF 3 (blkE E1)).isSome

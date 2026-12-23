@@ -1,0 +1,10 @@
+expQ wide: false
+  285 ms
+expQ take 14: false
+  359 ms
+pw all: [false, true, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+  1 ms
+pw pre: [false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  1 ms
+letter: true
+  67 ms

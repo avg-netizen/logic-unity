@@ -1,0 +1,8 @@
+import OpsNestSeq
+/-!
+# CROSS-ROOT: maps of rows with the gap condition do not decrease standard sequences
+
+Two sequences `(e,l)` on rows `3, …, n` and `(e',l')` on rows `3, …, m`, with a common root 2. `RMap`: an increasing map `f` of the rows that keeps the numbers, sends the parent of a row to an ancestor of its image, and between the two there are only rows with at least the number of the row.
+* **`RMap.le`**: if the second sequence is standard (`SL`), then at the first place where the two sequences differ, the second one is larger or the first one has ended.
+* `Lx`: the lexicographic order, with a shorter sequence below its extensions.
+-/

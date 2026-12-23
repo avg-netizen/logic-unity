@@ -1,0 +1,73 @@
+
+theorem end_row {D : Pat} {r : Row × ℕ} (v : Valid (D++[r])) : RowAt (D.length+1) r := by
+  have := v.rows D.length (by simp)
+  simpa using this
+
+/-- Rows copied from the fourth row on have even length, so nothing is completed. -/
+theorem even_copy (f : FlatTape Q) {C P' P₀ : Pat} {r : Row × ℕ} (v : Valid (C++[r])) (st : Stable C) (p : C <+: Q) (lo : 4 ≤ cutLo r)
+    (cp : copied (C++[r]) = some P₀) (m : M (C++[r]) = some P') : P' = P₀ ∧ Stable P₀ := by
+  obtain ⟨I,rfl,_,_,g⟩ := copied_rows v cp
+  have ev : ∀ y ∈ I, suitable y.1 = false := by
+    intro y my
+    obtain ⟨k,hk⟩ := List.mem_iff_getElem?.mp my
+    obtain ⟨x,gx,rx⟩ := g k y hk
+    rcases f.at (pre_get p gx) (by omega) with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,⟨s,_,_,rfl⟩|rfl⟩
+    · obtain ⟨_,_,_,_,_,_,rfl,_⟩ := remap_lim rx; simp [suitable]
+    · obtain ⟨_,_,_,_,rfl,_⟩ := remap_four rx; simp [suitable]
+    · obtain ⟨_,_,_,_,_,_,rfl,_⟩ := remap_lim rx; simp [suitable]
+    · obtain ⟨_,_,_,_,rfl,_⟩ := remap_four rx; simp [suitable]
+  have s : Stable (C++I) := by
+    intro tail x mx hx
+    rcases List.mem_append.mp mx with k|k
+    · rw [List.append_assoc]; exact st _ _ k hx
+    · rw [ev x k] at hx; cases hx
+  have := stable_M (copied_valid v cp) s cp
+  exact ⟨Option.some.inj (m.symm.trans this),s⟩
+
+/-- **The second copy.** The row `(a,b,j,j+1)/1` after a flat part that ends in a limit row: the path ends with the copy, or without it. -/
+theorem node_end (f : FlatTape Q) {D : Pat} {a b n s i : ℕ} (st : Stable D) (p : D <+: Q) (la : D[D.length-1]? = some (limRow s i)) (hs : 3 ≤ s)
+    (l4 : 4 ≤ D.length) (ha : 3 ≤ a) (hb : 4 ≤ b) (hD : b ≤ D.length)
+    (v : Valid (D++[([a,b,D.length+1,D.length+2],1)])) (h : CallN n (D++[([a,b,D.length+1,D.length+2],1)]) Q) :
+    Q.length ≤ D.length+1 ∨ (Q.length+b = 2*D.length+1 ∧ ∃ P₀, copied (D++[([a,b,D.length+1,D.length+2],1)]) = some P₀) := by
+  have bD := base_pre f p (by omega)
+  obtain ⟨D',x,e,gx⟩ := snoc_of_get (D:=D) (by omega)
+  obtain rfl : limRow s i = x := Option.some.inj (la.symm.trans gx)
+  have lD : D.length = D'.length+1 := by rw [e]; simp
+  have pD : D' <+: Q := (show D' <+: D from ⟨_,e.symm⟩).trans p
+  cases h with
+  | here => left; simp
+  | @step n _ P' _ u h =>
+    rcases unary_cases u with hP|⟨m,P₀,cp⟩
+    · left
+      rw [hP,e] at h
+      rw [lim_end (base_pre f pD (by omega)) (by omega) h]; simp; omega
+    · right
+      refine ⟨?_,P₀,cp⟩
+      have lo : cutLo (([a,b,D.length+1,D.length+2],1) : Row × ℕ) = b := rfl
+      have hi : cutHi (([a,b,D.length+1,D.length+2],1) : Row × ℕ) = D.length+1 := rfl
+      obtain ⟨rfl,_⟩ := even_copy f v st p (by rw [lo]; exact hb) cp m
+      have vP := copied_valid v cp
+      obtain ⟨I,rfl,lI,_,g⟩ := copied_rows v cp
+      rw [lo] at g lI; rw [hi] at lI
+      obtain ⟨I',y,eI,gy⟩ := snoc_of_get (D:=I) (by omega)
+      obtain ⟨x,gx',rx⟩ := g _ _ gy
+      rw [show b-1+(I.length-1) = D.length-1 by omega,la] at gx'
+      obtain rfl := Option.some.inj gx'
+      obtain ⟨a0,a1,a2,a3,a4,a5,rfl,h0,h1,h2,h3⟩ := remap_lim rx
+      have w := end_row v
+      have q0 := apEntry_low w (show 0 < a by omega) h0
+      have q1 := apEntry_low w (show 1 < a by omega) h1
+      have q2 := apEntry_low w (show 2 < a by omega) h2
+      subst q0 q1 q2
+      have q3 : 0 < a3 := by
+        rcases apEntry_up w h3 with ⟨_,e⟩|⟨_,e,_⟩ <;> omega
+      rw [eI,← List.append_assoc] at h vP
+      have w' := end_row vP
+      have e1 : a4 = (D++I').length+1 := w'.own
+      have e2 : a5 = (D++I').length+1+1 := w'.next
+      subst e1 e2
+      have := lim_end (bD.trans (List.prefix_append ..)) q3 h
+      rw [this]
+      have l1 := congrArg List.length eI
+      simp only [List.length_append,List.length_singleton] at l1 ⊢
+      omega

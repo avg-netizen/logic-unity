@@ -1,0 +1,14 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsLongest
+
+/-!
+# CROSS-ROOT: the least number of rows as a function on names
+
+For a name `u` of an ordinal below the height, `rowsC u` is the least number of rows of a tape of rank `u` in the chain cones. No bound on the rank.
+* The program: go on from the canonical tape of `u+1` by rules 2 and 5 until rule 3 applies, and drop the last row. **`leastT u`** is this tape, `rowsC u` its number of rows.
+  **`rowsC_least`**: no tape of rank `u` in any chain cone has fewer rows. **`rowsC_cone`**: `leastT u` lies in every chain cone whose root has at least the rank `u`; so the least number does
+  not depend on the root.
+* **`rowsC_prefix`**: every proper prefix of a tape of a chain cone has the least number of rows for its rank; `leastT_unique`: `leastT u` is the only such prefix of rank `u`. `rowsC_term`: below `ε_(ω^ω)` it is `rowsT`.
+* **`rowsC_max`**: the calls of the limit tape are such prefixes; hence `u[n]` is the largest name below `u` with at most `rowsC u[n]` rows. `rowsC_cut`: for every number `k` the largest name
+  below `u` with at most `k` rows is the rank of the first `k` rows of any longer call.
+* **`call_exact`**: call `n` of a limit tape `W` with the last row `(0,1,2,z,…)` has `z-1 + 2^(n+1)·(|W|-z)` rows; `rowsC_fs`, `fs_low`: so has `u[n]`, and this is at least `2^(n+1)+2`.
+-/

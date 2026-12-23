@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.MainCoitPart.exists_level_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.NormalFilter.measure_of_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.distrib_of_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.measure_iff_atom' depends on axioms: [propext, Classical.choice, Quot.sound]

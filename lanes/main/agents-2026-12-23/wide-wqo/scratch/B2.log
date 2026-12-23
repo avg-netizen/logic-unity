@@ -1,0 +1,28 @@
+def LogicUnity.CrossRepo.BOPath.Above.Product.product : Pat → Pat → Pat :=
+fun U V => U ++ liftAt 4 (List.length U) V
+def LogicUnity.CrossRepo.BOPath.Above.Product.layer : ℕ → Pat → Pat → Pat :=
+fun pivot U V => U ++ relabel pivot (List.length U) V
+def LogicUnity.CrossRepo.BOPath.Above.stack : Pat → Pat → Pat :=
+fun D F => D ++ Lift (List.length D) F
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.atomRows : List (Row × ℕ) :=
+[nodeRow 3 4]
+def LogicUnity.CrossRepo.BOPath.Above.leaf : Pat :=
+[nodeRow 0 3]
+def LogicUnity.TrackA.Raw.base : Pat :=
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1)]
+def LogicUnity.CrossRepo.RawFrozenSuffixCopy.Lift : ℕ → Pat → List (Row × ℕ) :=
+fun d D => List.map (mapRow (sh 3 d)) D
+def LogicUnity.TrackA.Raw.mapRow : (ℕ → ℕ) → Row × ℕ → Row × ℕ :=
+fun ψ r => (List.map ψ r.1, r.2)
+def LogicUnity.CrossRepo.BOPath.Above.Product.relabel : ℕ → ℕ → Pat → List (Row × ℕ) :=
+fun pivot d V => List.map (mapRow (jump pivot d)) V
+def LogicUnity.CrossRepo.BOPath.Above.liftAt : ℕ → ℕ → Pat → List (Row × ℕ) :=
+fun s d U => List.map (mapRow (sh s d)) U
+def LogicUnity.TrackA.Raw.sh : ℕ → ℕ → ℕ → ℕ :=
+fun a d x => if x < a then x else x + d
+def LogicUnity.TrackA.Raw.nodeRow : ℕ → ℕ → Row × ℕ :=
+fun p j => if p = 0 then ([0, 1, 2, j, j + 1], 2) else ([0, 1, 2, p, j, j + 1], 3)
+@[reducible] def LogicUnity.TrackA.Raw.Pat : Type :=
+List (Row × ℕ)
+@[reducible] def LogicUnity.TrackA.Raw.Row : Type :=
+List ℕ

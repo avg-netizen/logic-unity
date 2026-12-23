@@ -1,0 +1,13 @@
+import OpsRowNorm
+import OpsIndex
+
+/-!
+# CROSS-ROOT: the longest run for a number of rows
+
+`longest t d ρ L k`: the largest final counter of a run from `k`, over all tapes of all chain cones with at most `L` rows and rank below `ρ`. (`longest_max`: a maximum.)
+* `TopRows ρ L M`: `M` is the largest rank of such a tape. **`top_eps0`**: below `ε₀` it is the tower `tt (L-2)`. **`top_low`**: below `ε_(ω^ω)` it is `ε_(ω^(L-8))`, for `L ≥ 8`.
+  `top_all`: without a bound it is the rank of the first `L` rows of the chain roots.
+* **`longest_name`**: if only rule 3 counts, `longest = H_M k` for `k ≥ L-2`. `longest_fast`: the same for `fastT` and `F_M`.
+* **`longest_all`**: every step counted, all `k`, `M ≥ ω`: `H_M k ≤ longest` and `longest + 4 ≤ F_M (S+4)`, `S = m²+3m`, `m = max k L`.
+* **`longest_tower`**: below `ε₀`, `L = n+3 ≥ 5`: `F_(tt n) k ≤ longest` and `2^(longest+4) ≤ F_(tt n) (2^(S+4))`: the same tower `tt (L-3)` on both sides.
+-/

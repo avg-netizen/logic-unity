@@ -1,0 +1,24 @@
+.olean serialization took 149ms
+type checking took 136ms
+type checking took 298ms
+type checking took 23.1s
+type checking took 40.2s
+type checking took 49.5s
+type checking took 49.6s
+cumulative profiling times:
+	.olean serialization 149ms
+	attribute application 0.096ms
+	elaboration 9.91ms
+	fix level params 0.0381ms
+	instantiate metavars 0.107ms
+	let-to-have transformation 0.0608ms
+	linting 17.9ms
+	module linting 0.0023ms
+	overlappingInstancesLinter 1.1ms
+	parsing 1.08ms
+	process pre-definitions 0.714ms
+	share common exprs 0.152ms
+	tactic execution 1.77ms
+	tacticAnalysis 3.39ms
+	type checking 163s
+	typeclass inference 6.47ms

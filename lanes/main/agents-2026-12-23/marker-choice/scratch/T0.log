@@ -1,0 +1,33 @@
+@Wd.inc_unique : ∀ {D : Desc} {j : ℕ} {c d : PointerCover.Stack.Cnf} {L : ℕ → TrackA.Raw.Pat} {k : SKey},
+  D.Ok →
+    KGoodS k →
+      BOPath.Above.Product.Jumps L (fnS k) →
+        AtT D.rank j → ∀ {e e' : Wd}, e.inc D k = some c → e'.inc D k = some d → e'.den j = e.den j → d = c
+@red_inc : ∀ {D : Desc} (b : Bool),
+  D.Ok → ∀ (e : Wd) {k : SKey} {c : PointerCover.Stack.Cnf}, e.inc D k = some c → (Wd.red b e).inc D k = some c
+RedOK : Bool → Wd → Prop
+@at_all : ∀ {D : Desc} {U : TrackA.Raw.Pat}, Reads U D → ∀ (n : ℕ), AtT D.rank (5 + n)
+descT_iff : ∀ (U : TrackA.Raw.Pat) (D : Desc), descT U = some D ↔ ∃ s, s.rows = U ∧ s.desc = some D
+@Wd.nf_ok : ∀ {D : Desc} {k : SKey} {c : PointerCover.Stack.Cnf} {j : ℕ} {e : Wd},
+  4 < j → e.inc D k = some c → (e.nf j).Ok j ∧ (e.nf j).den j = e.den j
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.red : Bool → Wd → Wd :=
+fun b x => x.brecOn (fun t f => PUnit.unit) (fun t f => PUnit.unit) (Wd.red._f b)
+BOPath.Above.Product.product : TrackA.Raw.Pat → TrackA.Raw.Pat → TrackA.Raw.Pat
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `cnfAdd_spec`
+@Good.val_add : ∀ {c d : PointerCover.Stack.Cnf},
+  Good c →
+    Good d →
+      PointerCover.Stack.cnfVal (fun a => Ordinal.epsilon a) (PointerCover.Stack.cnfAdd c d) =
+        PointerCover.Stack.cnfVal (fun a => Ordinal.epsilon a) c +
+          PointerCover.Stack.cnfVal (fun a => Ordinal.epsilon a) d
+red_tree : ∀ (b : Bool) (t : Tr),
+  t.desc.isSome = true → ∃ t', t'.rows = t.rows ∧ t'.desc = t.desc ∧ Tr.Built (CoreOr b) t'
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:18:8: error(lean.unknownIdentifier): Unknown constant `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.dpC`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:19:8: error(lean.unknownIdentifier): Unknown constant `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.top`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:20:8: error(lean.unknownIdentifier): Unknown constant `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.am`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:21:8: error(lean.unknownIdentifier): Unknown constant `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.prt`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:22:8: error(lean.unknownIdentifier): Unknown identifier `clM`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:23:8: error(lean.unknownIdentifier): Unknown identifier `capsP`
+true
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:25:28: error(lean.unknownIdentifier): Unknown identifier `nodeRow`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/marker-choice/scratch/T0.lean:25:40: error(lean.unknownIdentifier): Unknown identifier `nodeRow`

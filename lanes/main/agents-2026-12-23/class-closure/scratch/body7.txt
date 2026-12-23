@@ -1,0 +1,111 @@
+
+/-- A tape of `OrdZ` with 5 rows whose completed form (7 rows) is not in `OrdA`. -/
+def compP : Pat := base ++ [([1,2,3,4],1),([0,1,2,3,4,5],2),([0,1,4,5,6],2)]
+theorem compP_in : OrdZ compP := in_wide 30 (by decide +kernel)
+theorem compP_out : ¬ Wide.OrdA (completed compP) := inA_none (k:=12) (by decide +kernel)
+
+/-- The tape `r.tape` of the recursive class, twice. -/
+def twiceP : Pat := inflate (Reg.tape .tree) ((Reg.tape .tree).drop 2)
+theorem twice_spec : Stable (Reg.tape .tree) ∧ Isolated ((Reg.tape .tree).drop 2) ∧ base ++ (Reg.tape .tree).drop 2 = Reg.tape .tree ∧ ¬ TreeIn twiceP := by
+  refine ⟨stable_of_local (by decide +kernel),(Calc.isolatedOK_iff).mp (by decide +kernel),by decide +kernel,?_⟩
+  rintro ⟨U,e,h⟩
+  obtain rfl : twiceP.drop 3 = U := by rw [e]; rfl
+  have := (readD_class _).mpr h
+  exact absurd this (by decide +kernel)
+
+/-! ## The table -/
+
+/-- The operations: the call by rule 2, 3, 5, 4 (all indices), first rows (at least two), completion of all suitable rows, isolated sums, and both parts of a proper isolated sum. -/
+inductive Op | del | succ | trans | limit | first | comp | sum | parts
+  deriving DecidableEq, Fintype
+/-- `C` is closed under the operation. -/
+def Op.Closed (C : Pat → Prop) : Op → Prop
+  | .del => ∀ P Q m, C P → Raw.case P = .del → rawStep P m = some Q → C Q
+  | .succ => ∀ P Q m, C P → Raw.case P = .successor → rawStep P m = some Q → C Q
+  | .trans => ∀ P Q m, C P → Raw.case P = .M → rawStep P m = some Q → C Q
+  | .limit => ∀ P Q m, C P → Raw.case P = .limit → rawStep P m = some Q → C Q
+  | .first => ∀ P H, C P → H <+: P → 2 ≤ H.length → C H
+  | .comp => ∀ P, C P → C (completed P)
+  | .sum => ∀ U D, C U → C (base++D) → Stable U → Isolated D → C (inflate U D)
+  | .parts => ∀ U D, C (inflate U D) → D ≠ [] → 2 < U.length → Valid U → Stable U → Valid (base++D) → Isolated D → C U ∧ C (base++D)
+/-- The answers; `none`: open. -/
+def ans : Cla → Op → Option Bool
+  | _, .del | _, .succ | _, .parts => some true
+  | _, .first => some false
+  | .tree, .sum => some false
+  | _, .sum => some true
+  | .tree, .comp => some true
+  | _, .comp => some false
+  | _, .trans => none
+  | .ordK, .limit | .ordC, .limit => none
+  | _, .limit => some false
+
+/-- **The table.** Every answer of `ans` is right. -/
+theorem class_closed (c : Cla) (o : Op) (b : Bool) (h : ans c o = some b) : o.Closed c.In ↔ b = true := by
+  have yes : ∀ {A : Prop}, some true = some b → A → (A ↔ b = true) := fun e a => by cases e; exact iff_of_true a rfl
+  have no : ∀ {A : Prop}, some false = some b → ¬ A → (A ↔ b = true) := fun e a => by cases e; exact iff_of_false a Bool.false_ne_true
+  have zero : ∀ {P Q m}, Raw.case P ≠ .limit → rawStep P m = some Q → Unary P Q := fun {P Q m} c e => by
+    have : m = 0 := by
+      by_contra n
+      unfold rawStep at e
+      cases h : Raw.case P <;> rw [h] at e <;> simp only [if_neg n] at e <;> first | cases e | exact c h
+    subst this; exact unary_of c e
+  -- a tape in the class and one not in a larger class
+  have low : c ≠ .tree → ∀ {P}, OrdZ P → c.In P := fun t P z => sub_in .ordZ c (by cases c <;> first | rfl | exact absurd rfl t) z
+  have up : ∀ {P}, ¬ Wide.OrdA P → ¬ c.In P := fun n i => n (sub_in c .ordA (by cases c <;> rfl) i)
+  cases o with
+  | del => exact yes (by cases c <;> exact h) fun P Q m i k e => call_low (zero (by rw [k]; decide) e) (by rw [k]; decide) i
+  | succ => exact yes (by cases c <;> exact h) fun P Q m i k e => call_low (zero (by rw [k]; decide) e) (by rw [k]; decide) i
+  | parts => exact yes (by cases c <;> exact h) fun U D i ne two vU sU vD d => parts_in i ne two vU sU vD d
+  | first =>
+    refine no (by cases c <;> exact h) fun f => ?_
+    rcases eq_or_ne c .tree with rfl|t
+    · exact base_no_tree (f _ base in_tree (List.prefix_append base _) le_rfl)
+    · obtain ⟨⟨v,o,_⟩,p,z,_⟩ := loose_spec
+      exact up o (f _ _ (low t z) p v.base_len)
+  | sum =>
+    rcases eq_or_ne c .tree with rfl|t
+    · refine no h fun f => ?_
+      obtain ⟨s,d,e,n⟩ := twice_spec
+      exact n (f _ _ in_tree (by rw [e]; exact in_tree) s d)
+    · exact yes (by cases c <;> first | exact h | exact absurd rfl t) fun U D a b s d => sum_in t a b s d
+  | comp =>
+    rcases eq_or_ne c .tree with rfl|t
+    · refine yes h fun P i => ?_
+      obtain ⟨U,rfl,h⟩ := i
+      rw [completed_eq (blo_root (c:=.ordZ) (.inl h)).stable]; exact ⟨U,rfl,h⟩
+    · exact no (by cases c <;> first | exact h | exact absurd rfl t) fun f => up compP_out (f _ (low t compP_in))
+  | trans => cases c <;> cases h
+  | limit =>
+    have g : c = .tree ∨ c = .ordZ ∨ c = .ordP ∨ c = .ordW → ¬ Op.Closed c.In .limit := fun g f => by
+      have i : c.In treeP := sub_in .tree c (by cases c <;> rfl) treeP_in
+      exact treeQ_out (sub_in c .ordW (by rcases g with rfl|rfl|rfl|rfl <;> rfl) (f _ _ 0 i treeP_call.1 treeP_call.2))
+    cases c with
+    | ordK => cases h
+    | ordC => cases h
+    | ordA => exact no h fun f => farQ_out (f _ _ 0 (Wide.OrdW.toA farP_in) farP_call.1 farP_call.2)
+    | tree => exact no h (g (by simp))
+    | ordZ => exact no h (g (by simp))
+    | ordP => exact no h (g (by simp))
+    | ordW => exact no h (g (by simp))
+
+/-- **A call can lead out of all classes**: from `OrdW` to a tape outside `OrdA`. -/
+theorem call_out : ∃ P Q, Wide.OrdW P ∧ Raw.case P = .limit ∧ rawStep P 0 = some Q ∧ ¬ Wide.OrdA Q := ⟨farP,farQ,farP_in,farP_call.1,farP_call.2,farQ_out⟩
+/-- From the recursive class a call can lead out of `OrdW`; the result shown here is in `OrdK`. -/
+theorem call_tree : ∃ P Q, TreeIn P ∧ Raw.case P = .limit ∧ rawStep P 0 = some Q ∧ ¬ Wide.OrdW Q ∧ OrdK Q := ⟨treeP,treeQ,treeP_in,treeP_call.1,treeP_call.2,treeQ_out,treeQ_in⟩
+
+/-! ## The largest part closed under all calls -/
+
+/-- All tapes reached from `P` by calls are in the class. -/
+def Safe (c : Cla) (P : Pat) : Prop := ∀ Q, Reaches P Q → c.In Q
+
+theorem Safe.here {c : Cla} (h : Safe c P) : c.In P := h P (.refl _)
+/-- `Safe c` is closed under all calls, and it contains every part of the class that is. -/
+theorem safe_largest (c : Cla) : (∀ P Q m, Safe c P → rawStep P m = some Q → Safe c Q) ∧
+    ∀ C : Pat → Prop, (∀ P, C P → c.In P) → (∀ P Q m, C P → rawStep P m = some Q → C Q) → ∀ P, C P → Safe c P := by
+  refine ⟨fun P Q m h e R w => h R (Relation.ReflTransGen.tail w ⟨m,e⟩),fun C a b P p Q w => a Q ?_⟩
+  unfold Reaches at w
+  revert p
+  induction w with
+  | refl => exact id
+  | tail _ st ih => exact fun p => ih (b _ _ _ p st.choose_spec)

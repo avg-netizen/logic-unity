@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.slow_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.slow_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.slow_omW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.slowT_name' depends on axioms: [propext, Classical.choice, Quot.sound]

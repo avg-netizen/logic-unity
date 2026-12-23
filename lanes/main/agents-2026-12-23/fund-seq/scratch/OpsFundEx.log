@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.fs_omW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.two_seqs' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,134 @@
+
+/-! ## The table with the row "rule 5" -/
+
+/-- **The blocks of every class are closed under rule 5.** -/
+theorem blo_five (c : Cla) : Cl5 (Blo c) := by
+  have u : ∀ {A B : Pat → Prop}, Cl5 A → Cl5 B → Cl5 fun U => A U ∨ B U := fun a b U h => by
+    rcases h with h|h
+    · obtain ⟨V,x,g⟩ := a U h; exact ⟨V,.inl x,g⟩
+    · obtain ⟨V,x,g⟩ := b U h; exact ⟨V,.inr x,g⟩
+  cases c with
+  | tree => exact fun _ h => h.elim
+  | ordZ => exact u tree_five asm_cl
+  | ordP => exact blkM_five
+  | ordW => exact wide_five
+  | ordK => exact leafC_five
+  | ordC => exact u leafC_five blkC_five
+  | ordA => exact u leafC_five blkA_five
+
+/-- **All seven classes are closed under calls by rule 5.** -/
+theorem trans_in (c : Cla) : Op.Closed c.In .trans := by
+  have go : ∀ {K : Pat → Prop}, Cl5 K → ∀ U Q m, K U → Raw.case (stem++U) = .M → rawStep (stem++U) m = some Q → ∃ V, K V ∧ Q = stem++V := by
+    intro K f U Q m h k e
+    obtain ⟨V,a,g⟩ := f U h
+    have e' := g k
+    unfold rawStep at e
+    rw [k] at e
+    dsimp only at e
+    split at e
+    · exact ⟨V,a,Option.some.inj (e.symm.trans e')⟩
+    · cases e
+  rcases eq_or_ne c .tree with rfl|t
+  · rintro P Q m ⟨U,rfl,h⟩ k e
+    obtain ⟨V,a,rfl⟩ := go tree_five U Q m h k e
+    exact ⟨V,rfl,a⟩
+  · refine (call_iff t .M).mpr fun U Q m b k e => ?_
+    obtain ⟨V,a,rfl⟩ := go (blo_five c) U Q m b k e
+    exact (gen_iff t).mpr (.leaf (raw_call_valid (blo_root b).valid e) (.inr (.inr ⟨V,rfl,a⟩)))
+
+/-- The answers of `ans`, with yes for rule 5. Open (`none`): rule 4 for `OrdK` and `OrdC`. -/
+def ans5 : Cla → Op → Option Bool
+  | _, .trans => some true
+  | c, o => ans c o
+/-- **The table**: 54 of 56 answers, all proved. -/
+theorem class_closed5 (c : Cla) (o : Op) (b : Bool) (h : ans5 c o = some b) : o.Closed c.In ↔ b = true := by
+  cases o with
+  | trans => cases c <;> (cases h; exact iff_of_true (trans_in _) rfl)
+  | _ => exact class_closed c _ b h
+theorem ans5_open (c : Cla) (o : Op) : ans5 c o = none ↔ o = .limit ∧ (c = .ordK ∨ c = .ordC) := by revert c o; decide
+
+/-! ## Reading down to the first limit tape -/
+
+/-- Every call by the rules 2, 3 and 5 stays in the class. -/
+theorem unary_in {c : Cla} (h : c.In P) (w : Unary P Q) : c.In Q := by
+  by_cases m : Raw.case P = .M
+  · exact trans_in c P Q 0 h m (Joint.unary_step w)
+  · exact call_low w m h
+/-- **Reading a tape down without rule 4 never leaves the class.** -/
+theorem down_in {c : Cla} (h : c.In P) (w : Relation.ReflTransGen Unary P Q) : c.In Q := by
+  induction w with
+  | refl => exact h
+  | tail _ u ih => exact unary_in ih u
+theorem unary_ex (r : Ranked P) (k : ¬ (Raw.case P = .limit ∨ Raw.case P = .zero)) : ∃ Q, Unary P Q := by
+  obtain ⟨x,r⟩ := r
+  cases c : Raw.case P with
+  | zero => exact absurd (.inr c) k
+  | limit => exact absurd (.inl c) k
+  | del => exact ⟨_,.inl ⟨c,rfl⟩⟩
+  | successor => exact ⟨_,.inr (.inr ⟨c,rfl⟩)⟩
+  | M => obtain ⟨Q,e,_⟩ := rank_m c r; exact ⟨Q,.inr (.inl ⟨c,e⟩)⟩
+/-- **Every tape of the class runs by calls with one result to a limit tape of the class or to a tape without calls in it.** -/
+theorem first_limit {c : Cla} (h : c.In P) : ∃ Q, Relation.ReflTransGen Unary P Q ∧ c.In Q ∧ (Raw.case Q = .limit ∨ Raw.case Q = .zero) := by
+  obtain ⟨x,r⟩ := ranked_in h
+  have acc := raw_calls_accessible r
+  clear r
+  induction acc with
+  | intro P _ ih =>
+    by_cases k : Raw.case P = .limit ∨ Raw.case P = .zero
+    · exact ⟨P,.refl,h,k⟩
+    · obtain ⟨Q,w⟩ : ∃ Q, Unary P Q := unary_ex (ranked_in h) k
+      obtain ⟨R,a,b,d⟩ := ih Q ⟨0,Joint.unary_step w⟩ (unary_in h w)
+      exact ⟨R,Relation.ReflTransGen.head w a,b,d⟩
+/-- **A class is closed under all calls exactly if it is closed under rule 4.** -/
+theorem safe_all4 (c : Cla) : (∀ P, c.In P → Safe c P) ↔ Op.Closed c.In .limit := (safe_all c).trans (and_iff_left (trans_in c))
+/-- Five classes are not closed under all calls; for `OrdK` and `OrdC` the question is rule 4 over blocks. -/
+theorem not_safe {c : Cla} (h : c ≠ .ordK ∧ c ≠ .ordC) : ¬ ∀ P, c.In P → Safe c P := fun s =>
+  absurd ((class_closed c .limit false (by cases c <;> first | rfl | exact absurd rfl h.1 | exact absurd rfl h.2)).mp ((safe_all4 c).mp s)) (by decide)
+theorem unary_reach (w : Relation.ReflTransGen Unary P Q) : Reaches P Q := by
+  unfold Reaches
+  induction w with
+  | refl => exact .refl
+  | tail _ u ih => exact Relation.ReflTransGen.head ⟨0,Joint.unary_step u⟩ ih
+/-- A walk is made of calls with one result, or it uses a limit call after such calls. -/
+theorem reach_split {S : Pat} (r : Reaches P S) : Relation.ReflTransGen Unary P S ∨ ∃ Q R m, Relation.ReflTransGen Unary P Q ∧ Raw.case Q = .limit ∧ rawStep Q m = some R ∧ Reaches R S := by
+  unfold Reaches at r
+  induction r with
+  | refl => exact .inl .refl
+  | @tail A B _ st ih =>
+    obtain ⟨m,e⟩ := st
+    by_cases k : Raw.case B = .limit
+    · exact .inr ⟨B,A,m,.refl,k,e,by assumption⟩
+    · have z : m = 0 := by
+        by_contra n
+        unfold rawStep at e
+        cases h : Raw.case B <;> rw [h] at e <;> simp only [if_neg n] at e <;> first | cases e | exact k h
+      subst z
+      rcases ih with u|⟨Q,R,j,u,k',e',r'⟩
+      · exact .inl (.head (unary_of k e) u)
+      · exact .inr ⟨Q,R,j,.head (unary_of k e) u,k',e',r'⟩
+/-- A tape is safe exactly if the results of its limit calls after unary calls are. -/
+theorem safe_step {c : Cla} (h : c.In P) : Safe c P ↔ ∀ Q R m, Relation.ReflTransGen Unary P Q → Raw.case Q = .limit → rawStep Q m = some R → Safe c R := by
+  constructor
+  · intro s Q R m w _ e S r
+    have x : Reaches Q R := Relation.ReflTransGen.single ⟨m,e⟩
+    exact s S ((unary_reach w).trans (x.trans r))
+  · intro f S r
+    rcases reach_split r with u|⟨Q,R,m,u,k,e,r'⟩
+    · exact down_in h u
+    · exact f Q R m u k e S r'
+
+/-! ## Rule 5 and the completion -/
+
+/-- **Over a block the completion changes nothing**: all changes of rule 5 are made in the copy. -/
+theorem completed_blo {c : Cla} (h : Blo c U) : completed (stem++U) = stem++U := completed_eq (blo_root h).stable
+/-- **Rule 5 keeps all rows of a tape over a block but the last one.** -/
+theorem five_prefix {c : Cla} (h : Blo c U) (e : M (stem++U) = some Q) : (stem++U).dropLast <+: Q := RawStablePrefixAccess.M_keeps_stable_prefix (blo_root h).valid (blo_root h).stable e
+/-- The call of `compP` by rule 5: the last row is replaced by a copy. -/
+def compM : Pat := base ++ [([1,2,3,4],1),([0,1,2,3,4,5],2),([4,5,6],1),([4,5,6,7],1),([5,6,7,8],1)]
+theorem compM_call : Raw.case compP = .M ∧ copied compP = some compM ∧ M compP = some compM := by decide +kernel
+/-- **Rule 5 against the completion**, at the same tape `compP`: in every class but the recursive one, rule 5 leads to `compM` in the class, and the completion of `compP` itself is not even in `OrdA`. -/
+theorem comp_trans {c : Cla} (t : c ≠ .tree) : c.In compP ∧ c.In compM ∧ ¬ c.In (completed compP) := by
+  have h : c.In compP := sub_in .ordZ c (by cases c <;> first | rfl | exact absurd rfl t) compP_in
+  exact ⟨h,trans_in c _ _ 0 h compM_call.1 (by rw [rawStep,compM_call.1]; exact compM_call.2.2),fun i => compP_out (sub_in c .ordA (by cases c <;> rfl) i)⟩
+/-- Rule 5 completes the copy, not the tape. -/
+theorem m_completed : M P = (copied P).map completed := rfl

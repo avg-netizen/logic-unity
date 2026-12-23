@@ -1,0 +1,13 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.top_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.longest_name' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.longest_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.longest_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.longest_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

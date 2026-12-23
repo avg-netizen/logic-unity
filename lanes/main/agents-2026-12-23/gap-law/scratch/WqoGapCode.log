@@ -1,0 +1,12 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/gap-law/scratch/WqoGapCode.lean:206:12: warning: Variable name `l` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/gap-law/scratch/WqoGapCode.lean:206:14: warning: Variable name `l'` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.rel_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.ob_lift' depends on axioms: [propext]

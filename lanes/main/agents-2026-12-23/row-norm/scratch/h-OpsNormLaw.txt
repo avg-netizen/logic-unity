@@ -1,0 +1,15 @@
+import OpsNorm
+import OpsNormStep
+
+/-!
+# CROSS-ROOT: the laws of the least number of rows
+
+`rowsC u` (module `OpsNorm`) is the least number of rows of a tape of rank `u` in the chain cones. All statements hold for all names, that is at all ranks below the height.
+* **Sums**: `rowsC_parts`: `rowsC u - 2` is the sum of `rowsC p - 2` over the parts `p` of `u`. `rowsC_add`: without absorption `rowsC (u+v) + 2 = rowsC u + rowsC v`; `rowsC_add_all`
+  with absorption; `rowsC_add_le` always `≤`.
+* **Times ω**: **`rowsC_mulW`**: `rowsC (u·ω) = rowsC p + 1`, `p` the first part of `u ≠ 0`. `mulW_unique`: a rank `u·ω` has exactly one tape in the chain cones.
+* **The sequence**: **`norm_le`**: `v < u` and `rowsC v ≤ 2^(n+1)+2` give `v ≤ u[n]`; `norm_le_add` with `rowsC u + 2^(n+1) - 2` for a limit `u`. **`norm_sharp`**: `2^(n+1)+2` is the largest such number.
+  `down_norm`: then the steps `y ↦ y[n]` lead from `u` to `v`.
+* **`fs_by_norm`**: `u[n]` is the largest name below `u` with at most `z-1+2^(n+1)·(m-z)` rows, with two numbers `m`, `z` that depend on `u` only. `no_shift`: for `ω` no bound `n+c` does it;
+  `not_by_norm`: `ω²` and `ω^ω` have equal `rowsC`, and `ω²[n]`, `ω^ω[n]` have not.
+-/

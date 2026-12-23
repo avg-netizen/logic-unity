@@ -1,0 +1,173 @@
+{
+"finite_sets_are_patterns": [
+"open Alexander313.Carlson.Str"
+],
+"patterns_occur": [
+"open Alexander313.Carlson"
+],
+"core_is_segment": [
+"open Alexander313.Carlson"
+],
+"core_countable": [
+"open Alexander313.Carlson",
+"open Ordinal"
+],
+"least_copy_in_core": [
+"open Alexander313.Carlson"
+],
+"least_copies_agree": [
+"open Alexander313.Carlson",
+"open Alexander313.Carlson.Str"
+],
+"least_against_coverings": [
+"open Alexander313.Carlson",
+"variable {P : Str ℚ}",
+"variable (A : PatternRealization P)"
+],
+"pointed_compare": [
+"open Alexander313.Carlson",
+"open Alexander313.Carlson.PointedPattern"
+],
+"codes_are_patterns": [
+"open LogicUnity.CrossRepo.RnCarlson313",
+"open OriginalProblems.Patterns",
+"variable {c : ℕ}"
+],
+"test_is_computable": [
+"open LogicUnity.CrossRepo.RnCarlson313"
+],
+"test_is_right": [
+"open LogicUnity.CrossRepo.RnCarlson313"
+],
+"relations_read_off": [
+"open LogicUnity.CrossRepo.RnCarlson313",
+"open OriginalProblems.Patterns",
+"open Alexander313.Carlson",
+"variable {c : ℕ}"
+],
+"least_copy_of_code": [
+"open LogicUnity.CrossRepo.RnCarlson313",
+"open OriginalProblems.Patterns",
+"variable {c : ℕ}"
+],
+"value_in_core": [
+"open LogicUnity.CrossRepo.RnCarlson313",
+"open Alexander313.Carlson"
+],
+"same_test_everywhere": [
+"open OriginalProblems.Patterns (Rows presents pattern valueIs)"
+],
+"cores_agree": [
+"open LogicUnity.CrossRepo.RnCategoricity",
+"open Alexander313.Carlson",
+"variable {β : Type*}",
+"variable [LinearOrder β]"
+],
+"cores_equal": [
+"open LogicUnity.CrossRepo.RnCategoricity",
+"open Alexander313.Carlson",
+"variable {β : Type*}",
+"variable [LinearOrder β]"
+],
+"values_agree": [
+"open LogicUnity.CrossRepo.RnCategoricity",
+"open OriginalProblems.Patterns",
+"variable {β : Type*}",
+"variable [LinearOrder β]"
+],
+"two_rows_cover_all": [
+"open LogicUnity.CrossRepo.RnCategoricity",
+"open OriginalProblems.Patterns",
+"open Alexander313.Carlson"
+],
+"more_rows_cover_all": [
+"open LogicUnity.CrossRepo.RnCategoricity",
+"open OriginalProblems.Patterns",
+"open Alexander313.Carlson"
+],
+"height_is_buchholz": [
+"open Alexander313.Carlson (coreBound)"
+],
+"height_is_wilken": [
+"open Alexander313.Carlson (coreBound)",
+"open Wilken2021 (oneInf stdΩ Ladder)"
+],
+"height_is_tape_rank": [
+"open Alexander313.Carlson (coreBound)",
+"open LogicUnity.TrackA.Raw"
+],
+"height_is_answer": [
+"open Alexander313.Carlson (coreBound)"
+],
+"images_differ": [
+"open Proofs.N61"
+],
+"order_primitive": [
+"open LogicUnity.CrossRepo.BOPath.Primitive"
+],
+"order_well": [
+"open LogicUnity.CrossRepo.BOPath.Primitive"
+],
+"order_type": [
+"open LogicUnity.CrossRepo.BOPath.Primitive",
+"open Alexander313.Carlson (coreBound)"
+],
+"order_position": [],
+"address_primitive": [],
+"index_primitive": [],
+"index_of_address": [],
+"address_of_index": [],
+"height_primitive": [],
+"cuts_removed": [],
+"no_empty_sequent": [],
+"consistency_is_wellfoundedness": [
+"open LogicUnity.CrossRepo.BOPath",
+"open LogicUnity.CrossRepo.BOPath.Notation",
+"open Ordinal",
+"open LogicUnity.TrackA",
+"open LogicUnity.TrackA.Raw",
+"open LogicUnity.Lanes.AstraA",
+"open LogicUnity.Lanes.AstraA2",
+"open LogicUnity.Lanes.AstraA7",
+"open RawBLPWellFormed",
+"open RawStableFrontier",
+"open RawCallOrder",
+"open RawLiteralReach",
+"open RawRankCutCertificates",
+"open Alexander313.Carlson (coreBound)",
+"open HeightWilkenTrace (rank_coreBound)",
+"open scoped Ordinal",
+"set_option quotPrecheck false in\nlocal notation \"O\" => Ordinal.{0}",
+"variable {P : Pat}",
+"variable {Q : Pat}",
+"variable {R : Pat}",
+"variable {U : Pat}",
+"variable {i : ℕ}",
+"variable {j : ℕ}"
+],
+"consistency_locally": [
+"open LogicUnity.CrossRepo.BOPath",
+"open LogicUnity.CrossRepo.BOPath.Notation",
+"open Ordinal",
+"open LogicUnity.TrackA",
+"open LogicUnity.TrackA.Raw",
+"open LogicUnity.Lanes.AstraA",
+"open LogicUnity.Lanes.AstraA2",
+"open LogicUnity.Lanes.AstraA7",
+"open RawBLPWellFormed",
+"open RawStableFrontier",
+"open RawCallOrder",
+"open RawLiteralReach",
+"open RawRankCutCertificates",
+"open Alexander313.Carlson (coreBound)",
+"open HeightWilkenTrace (rank_coreBound)",
+"open scoped Ordinal",
+"set_option quotPrecheck false in\nlocal notation \"O\" => Ordinal.{0}",
+"variable {P : Pat}",
+"variable {Q : Pat}",
+"variable {R : Pat}",
+"variable {U : Pat}",
+"variable {i : ℕ}",
+"variable {j : ℕ}"
+]
+}

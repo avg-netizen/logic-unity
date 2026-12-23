@@ -1,0 +1,12 @@
+import UniqImage
+HDR
+open LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse in
+#print Placement.start
+open LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse in
+#print Placement.read
+open LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse in
+#print Placement.fixed
+#print describe
+#print Printable
+#check @describe_in
+#check @described_printable

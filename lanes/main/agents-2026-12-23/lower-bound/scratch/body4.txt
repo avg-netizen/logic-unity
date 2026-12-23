@@ -1,0 +1,185 @@
+
+/-! ## A copy of several rows -/
+
+/-- The bound: `c` rows before the last one, `q` rows at the end. -/
+def Bd (c q : ℕ) : Prop := q ≤ c+2 ∨ q+4 ≤ 2*c ∨ q+13 ≤ 3*c
+
+theorem four_mem {a b p q x y : ℕ} (h : apEntry [a,b,p,q] 1 x = some y) (l : a < x) (bp : b ≤ p) (pq : p ≤ q) : b ≤ x := by
+  by_contra k
+  have c2 : fromEnd [a,b,p,q] (1+1) = p := rfl
+  have c3 : fromEnd [a,b,p,q] (1+2) = b := rfl
+  unfold apEntry at h
+  rw [c2,c3,if_neg (by omega),if_neg (by simp; omega),if_pos (by omega)] at h
+  split at h
+  · next m => simp only [List.mem_cons,List.not_mem_nil,or_false] at m; omega
+  · cases h
+
+/-- What the head of the copying row must be if rows of the flat tape are written. -/
+theorem head_of_lim (f : FlatTape Q) {t : Row} {l n i s j : ℕ} {z : Row × ℕ} (w : RowAt n (t,l)) (hi : 5 ≤ i)
+    (rx : remap (t,l) (limRow s j) = some z) (q : Q[i]? = some z) : 3 ≤ t.headD 0 ∧ ∃ s', z = limRow s' (i+1) ∧ 5 ≤ s' := by
+  obtain ⟨a,b,c,d,e,k,rfl,h0,h1,h2,h3⟩ := remap_lim rx
+  rcases f.2 i _ hi q with ⟨s',s5,_,e⟩|e
+  · refine ⟨?_,s',e,s5⟩
+    simp only [limRow,Prod.mk.injEq,List.cons.injEq] at e
+    obtain ⟨⟨_,_,rfl,_⟩,_⟩ := e
+    rcases apEntry_up w h2 with ⟨e,_⟩|⟨_,e,_⟩
+    · exact e
+    · omega
+  · simp [BOGainMultiplication.stub] at e
+
+theorem head_of_stub (f : FlatTape Q) {t : Row} {l n i j : ℕ} {z : Row × ℕ} (w : RowAt n (t,l)) (hi : 5 ≤ i)
+    (rx : remap (t,l) (BOGainMultiplication.stub j) = some z) (q : Q[i]? = some z) : 5 ≤ t.headD 0 := by
+  obtain ⟨a,b,c,d,rfl,h0,h1⟩ := remap_four rx
+  rcases f.2 i _ hi q with ⟨s',s5,_,e⟩|e
+  · simp [limRow] at e
+  · simp only [BOGainMultiplication.stub,Prod.mk.injEq,List.cons.injEq] at e
+    obtain ⟨⟨_,rfl,_⟩,_⟩ := e
+    rcases apEntry_up w h1 with ⟨e,_⟩|⟨_,e,_⟩
+    · exact e
+    · omega
+
+/-- **A copy of which more than one row stays.** -/
+theorem big_copy (f : FlatTape Q) {C I₁ I₂ : Pat} {r y : Row × ℕ} {n : ℕ} (v : Valid (C++[r])) (p : C <+: Q)
+    (lo : 4 ≤ cutLo r) (cp : copied (C++[r]) = some (C++(I₁++y::I₂))) (s0 : Stable (C++(I₁++y::I₂))) (ne : 0 < I₁.length) (p1 : C++I₁ <+: Q)
+    (h : CallN n (C++I₁++[y]) Q) : Bd C.length Q.length := by
+  have v0 := copied_valid v cp
+  have w := end_row v
+  have cu := cuts w
+  obtain ⟨I,eI,lI,_,g⟩ := copied_rows v cp
+  obtain rfl := List.append_cancel_left eI
+  obtain ⟨t,l⟩ := r
+  have hl : t.headD 0 ≤ cutLo (t,l) := head_le_cut w.increasing w.step_fits
+  have sD : Stable (C++I₁) := stable_prefix v0 s0 ⟨y::I₂,by simp⟩
+  have vD : Valid (C++I₁++[y]) := RawBLPWellFormed.Valid.prefix v0 ((base_pre f p1 (by
+    have := v.base_len; simp at this ⊢; omega)).trans (List.prefix_append ..)) ⟨I₂,by simp⟩
+  simp only [List.length_append,List.length_cons] at lI
+  obtain ⟨L,hL⟩ : ∃ L, C.length = L := ⟨_,rfl⟩
+  obtain ⟨k,hk⟩ : ∃ k, I₁.length = k := ⟨_,rfl⟩
+  rw [hL] at cu w
+  have img : ∀ j z, I₁[j]? = some z → ∃ x, C[cutLo (t,l)-1+j]? = some x ∧ remap (t,l) x = some z ∧ Q[L+j]? = some z := by
+    intro j z hz
+    have hj := (List.getElem?_eq_some_iff.mp hz).1
+    obtain ⟨x,a,b⟩ := g j z (by rw [List.getElem?_append_left hj]; exact hz)
+    refine ⟨x,a,b,pre_get p1 ?_⟩
+    rw [List.getElem?_append_right (by omega),hL,Nat.add_sub_cancel_left]; exact hz
+  have gy : ∃ x, C[cutLo (t,l)-1+k]? = some x ∧ remap (t,l) x = some y := g k y (by rw [List.getElem?_append_right (by omega),hk]; simp)
+  obtain ⟨x,gx,rx⟩ := gy
+  have kL : cutLo (t,l)+k ≤ L := by
+    have := (List.getElem?_eq_some_iff.mp gx).1; omega
+  have stubs : ∀ j i, j < k → C[cutLo (t,l)-1+j]? = some (BOGainMultiplication.stub i) → 5 ≤ t.headD 0 := by
+    intro j i hj hx
+    obtain ⟨x',a,b,c⟩ := img j _ (List.getElem?_eq_getElem (by omega))
+    obtain rfl := Option.some.inj (hx.symm.trans a)
+    exact head_of_stub f w (by omega) b c
+  have row5 : 5 ≤ L → C[4]? = some (BOGainMultiplication.stub 5) := by
+    intro h5
+    have gC : C[4]? = some C[4] := List.getElem?_eq_getElem (by omega)
+    rcases f.at (pre_get p gC) (by omega) with ⟨i,_⟩|⟨_,e⟩|⟨i,_⟩
+    · omega
+    · rw [gC,e]
+    · omega
+  have head3 : 3 ≤ t.headD 0 := by
+    obtain ⟨x',a,b,c⟩ := img 0 _ (List.getElem?_eq_getElem (by omega))
+    rcases f.at (pre_get p a) (by omega) with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,⟨s,_,_,rfl⟩|rfl⟩
+    · exact (head_of_lim f w (by omega) b c).1
+    · exact (show 3 ≤ 5 by decide).trans (head_of_stub f w (by omega) b c)
+    · exact (head_of_lim f w (by omega) b c).1
+    · exact (show 3 ≤ 5 by decide).trans (head_of_stub f w (by omega) b c)
+  have four : cutLo (t,l) = 4 → k = 1 := by
+    intro e
+    by_contra k1
+    have := stubs 1 5 (by omega) (by rw [e]; exact row5 (by omega))
+    omega
+  have near : Q.length ≤ L+k+1 → Bd C.length Q.length := by
+    intro hq
+    rw [hL]
+    by_cases e : cutLo (t,l) = 4
+    · have := four e; exact .inl (by omega)
+    · exact .inr (.inl (by omega))
+  have lD : (C++I₁).length = L+k := by rw [List.length_append,hL,hk]
+  have wy := end_row vD
+  rw [lD] at wy
+  have bD : base <+: C++I₁ := base_pre f p1 (by omega)
+  have lim : ∀ s i, 3 ≤ s → x = limRow s i → Bd C.length Q.length := by
+    rintro s i hs rfl
+    obtain ⟨a,b,c,d,e,q,rfl,h0,h1,h2,h3⟩ := remap_lim rx
+    have q0 := apEntry_low w (show 0 < t.headD 0 by omega) h0
+    have q1 := apEntry_low w (show 1 < t.headD 0 by omega) h1
+    have q2 := apEntry_low w (show 2 < t.headD 0 by omega) h2
+    have q3 : 0 < d := by rcases apEntry_up w h3 with ⟨_,e⟩|⟨_,e,_⟩ <;> omega
+    have e1 : e = L+k+1 := wy.own
+    have e2 : q = L+k+1+1 := wy.next
+    subst q0 q1 q2 e1 e2
+    refine near ?_
+    rw [lim_end bD q3 h]; simp; omega
+  have node : ∀ i, x = BOGainMultiplication.stub i → Bd C.length Q.length := by
+    rintro i rfl
+    obtain ⟨a,b,c,d,rfl,h0,h1⟩ := remap_four rx
+    have e1 : c = L+k+1 := wy.own
+    have e2 : d = L+k+1+1 := wy.next
+    subst e1 e2
+    by_cases h5 : 5 ≤ t.headD 0
+    · have q0 := apEntry_low w (show 3 < t.headD 0 by omega) h0
+      have q1 := apEntry_low w (show 4 < t.headD 0 by omega) h1
+      subst q0 q1
+      have := stub_dead f n (C++I₁) sD p1 (by omega) (by rw [lD]; exact vD) (by rw [lD]; exact h)
+      exact near (by omega)
+    have ab : a < b := by
+      have := wy.increasing
+      simp only [Increasing,List.pairwise_cons,List.mem_cons] at this
+      exact this.1 b (.inl rfl)
+    have a3 : 3 ≤ a := by rcases apEntry_up w h0 with ⟨_,e⟩|⟨_,e,_⟩ <;> omega
+    rcases apEntry_up w h1 with ⟨e,_⟩|⟨h4,b4,_,low,high⟩
+    · omega
+    obtain ⟨z,hz⟩ : ∃ z, I₁[k-1]? = some z := ⟨_,List.getElem?_eq_getElem (by omega)⟩
+    obtain ⟨x',ga,gb,gc⟩ := img _ _ hz
+    have lastz : ∃ s, z = limRow s (L+(k-1)+1) ∧ 5 ≤ s := by
+      rcases f.at (pre_get p ga) (by omega) with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,⟨s,_,_,rfl⟩|rfl⟩
+      · exact (head_of_lim f w (by omega) gb gc).2
+      · exact absurd (head_of_stub f w (by omega) gb gc) h5
+      · exact (head_of_lim f w (by omega) gb gc).2
+      · exact absurd (head_of_stub f w (by omega) gb gc) h5
+    obtain ⟨s,rfl,s5⟩ := lastz
+    have la : (C++I₁)[(C++I₁).length-1]? = some (limRow s (L+(k-1)+1)) := by
+      rw [lD,List.getElem?_append_right (by omega),hL,show L+k-1-L = k-1 by omega]; exact hz
+    have fin := fun hb => node_end f (n:=n) sD p1 la (by omega) (by omega) a3 (by omega) (b:=b) hb (by rw [lD]; exact vD) (by rw [lD]; exact h)
+    rw [lD] at fin
+    by_cases e4 : cutLo (t,l) = 4
+    · have k1 := four e4
+      have := high (by omega)
+      have bb : b = L+1 := by omega
+      rcases fin (by omega) with q|⟨q,_⟩
+      · exact near (by omega)
+      · exact near (by omega)
+    have e5 : cutLo (t,l) ≠ 5 := by
+      intro e
+      exact h5 (stubs 0 5 (by omega) (by rw [e]; exact row5 (by omega)))
+    obtain ⟨bn,c⟩ := low (by omega)
+    rcases fin (by omega) with q|⟨q,P₀,cq⟩
+    · exact near (by omega)
+    rcases c with c|⟨c4,c⟩
+    · rw [hL]
+      exact .inr (.inr (by omega))
+    · exfalso
+      have q0 := apEntry_low w (show 3 < t.headD 0 by omega) h0
+      subst q0
+      have vD' : Valid (C++I₁++[([3,b,L+k+1,L+k+2],1)]) := vD
+      obtain ⟨J,_,lJ,_,gJ⟩ := copied_rows vD' cq
+      have lo' : cutLo (([3,b,L+k+1,L+k+2],1) : Row × ℕ) = b := rfl
+      have hi' : cutHi (([3,b,L+k+1,L+k+2],1) : Row × ℕ) = L+k+1 := rfl
+      rw [lo',hi'] at lJ; rw [lo'] at gJ
+      obtain ⟨x1,g1,r1⟩ := gJ 0 _ (List.getElem?_eq_getElem (by omega))
+      rw [List.getElem?_append_left (by omega)] at g1
+      rcases f.at (pre_get p g1) (by omega) with ⟨i,_⟩|⟨i,_⟩|⟨_,⟨s',s5',sb,rfl⟩|rfl⟩
+      · omega
+      · omega
+      · obtain ⟨_,_,_,_,_,_,_,_,_,_,h3⟩ := remap_lim r1
+        have := four_mem h3 (by omega) (by omega) (by omega)
+        omega
+      · have := stubs 0 _ (by omega) (by rw [← c]; exact g1)
+        omega
+  rcases f.at (pre_get p gx) (by omega) with ⟨_,e⟩|⟨_,e⟩|⟨_,⟨s,s5,_,e⟩|e⟩
+  · exact lim _ _ (by decide) e
+  · exact node _ e
+  · exact lim _ _ (by omega) e
+  · exact node _ e

@@ -1,0 +1,17 @@
+half 1: rows 9, M = body: true, body rows 10, class 10, valid true stable true case true
+half 2: rows 11, M = body: true, body rows 14, class 14, valid true stable true case true
+half 3: rows 13, M = body: true, body rows 18, class 18, valid true stable true case true
+half 4: rows 15, M = body: true, body rows 22, class 22, valid true stable true case true
+half 5: rows 17, M = body: true, body rows 26, class 26, valid true stable true case true
+start row of digits: [([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3)]
+nodes 0: rows 4, (some w^(w^(0))) valid true stable true
+nodes 1: rows 5, (some w^(w^(0)+w^(0))) valid true stable true
+nodes 2: rows 6, none valid true stable true
+nodes 3: rows 7, none valid true stable true
+finite 1: rows 4 rank (some 2)
+finite 2: rows 5 rank (some 4)
+finite 3: rows 6 rank (some 8)
+finite 4: rows 7 rank (some 16)
+eps nested 0: rows 8 (some 8) valid true stable true
+eps nested 1: rows 9 (some 10) valid true stable true
+eps nested 2: rows 10 (some 13) valid true stable true

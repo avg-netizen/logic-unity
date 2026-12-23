@@ -1,0 +1,98 @@
+
+/-! ## Parts of a sum, and calls: what the leaves decide -/
+
+/-- `L` is closed under parts: both parts of a proper sum in `L` are in the class of `L`. -/
+def PartsL (L : Pat → Prop) : Prop := ∀ {U D}, L (inflate U D) → D ≠ [] → 2 < U.length → Valid U → Stable U → Valid (base++D) → Isolated D → Gen L U ∧ Gen L (base++D)
+
+/-- **If the parts of the leaves are in the class, so are the parts of all its tapes.** -/
+theorem Gen.parts (lp : PartsL L) (lb : L base) (h : Gen L P) : ∀ {U D}, P = inflate U D → D ≠ [] → 2 < U.length → Valid U → Stable U → Valid (base++D) → Isolated D →
+    Gen L U ∧ Gen L (base++D) := by
+  have vb : Valid base := valid_iff_syntax.mpr (by decide)
+  have sb : Stable base := stable_of_local (by decide)
+  have nil : ∀ U : Pat, inflate U [] = U := fun U => by simp [inflate,Lift]
+  induction h with
+  | leaf v h => rintro U D rfl ne two vU sU vD d; exact lp h ne two vU sU vD d
+  | @add V X hV hX sV dX iV iX =>
+    intro U D e ne two vU sU vD d
+    rcases eq_or_ne X [] with rfl|nX
+    · rw [nil] at e; exact iV e ne two vU sU vD d
+    have bV := hV.valid.base_len
+    rcases bV.lt_or_eq with bV|bV
+    swap
+    · obtain rfl : V = base := (hV.valid.starts.eq_of_length (by rw [← bV]; rfl)).symm
+      rw [inflate_base] at e
+      exact iX e ne two vU sU vD d
+    rcases lt_trichotomy U.length V.length with l|l|l
+    · obtain ⟨Y,rfl,e2,dY,nY⟩ := two_cuts e.symm two.le l.le d
+      have vY : Valid (base++Y) := deflate_valid vU hV.valid
+      obtain ⟨a,b⟩ := iV rfl (nY l) two vU sU vY dY
+      exact ⟨a,e2 ▸ .add b hX (stable_part vU vY dY sV) dX⟩
+    · obtain ⟨a,b⟩ := List.append_inj e l.symm
+      subst a
+      exact ⟨hV,lift_inj b ▸ hX⟩
+    · obtain ⟨Y,rfl,e2,dY,nY⟩ := two_cuts e bV.le l.le dX
+      have vY : Valid (base++Y) := deflate_valid hV.valid vU
+      obtain ⟨a,b⟩ := iX e2 ne (by rw [List.length_append]; have := List.length_pos_iff.mpr (nY l); have : base.length = 2 := rfl; omega) vY (stable_part hV.valid vY dY sU) vD d
+      exact ⟨.add hV a sV dY,b⟩
+  | times _ _ _ _ _ => intro U D e ne two; exact absurd e (pointer_uncut two ne)
+  | @back P Q hQ v w iQ =>
+    rintro U D rfl ne two vU sU vD d
+    obtain ⟨Z,rfl,s,dZ,vZ⟩ := call_down vU sU vD d ne (Joint.unary_step w)
+    have w' : Unary (base++D) (base++Z) := unary_of (by rw [← same_case_above vU vD d ne]; exact unary_case w) s
+    rcases eq_or_ne Z [] with rfl|nZ
+    · rw [nil] at hQ
+      exact ⟨hQ,.back (.leaf (by simpa using vb) (by simpa using lb)) vD w'⟩
+    · obtain ⟨a,b⟩ := iQ rfl nZ two vU sU vZ dZ
+      exact ⟨a,.back b vD w'⟩
+
+/-- **If the calls of the leaves by the rules in `R` stay in the class, so do those of all its tapes.** -/
+theorem Gen.call {R : Case → Prop} (ll : ∀ {P Q m}, Valid P → L P → R (Raw.case P) → rawStep P m = some Q → Gen L Q) (lb : L base) (h : Gen L P) :
+    ∀ {Q m}, R (Raw.case P) → rawStep P m = some Q → Gen L Q := by
+  have vb : Valid base := valid_iff_syntax.mpr (by decide)
+  have sb : Stable base := stable_of_local (by decide)
+  induction h with
+  | leaf v h => exact ll v h
+  | @add V X hV hX sV dX iV iX =>
+    intro Q m r e
+    rcases eq_or_ne X [] with rfl|nX
+    · have : inflate V [] = V := by simp [inflate,Lift]
+      rw [this] at r e; exact iV r e
+    obtain ⟨Z,rfl,s,dZ,_⟩ := call_down hV.valid sV hX.valid dX nX e
+    exact .add hV (iX (same_case_above hV.valid hX.valid dX nX ▸ r) s) sV dZ
+  | @times D hD sD dD l _ =>
+    intro Q m _ e
+    have c : Raw.case (omegaPointer D) = .limit := case_node D 3 _
+    have e : E (omegaPointer D) (m+1) = some Q := by simpa only [rawStep,c] using e
+    rw [omega_children l hD.valid] at e
+    obtain rfl := Option.some.inj e
+    have go : ∀ n, Gen L (base++RawTransientClosure.copies 3 D n) ∧ Stable (base++RawTransientClosure.copies 3 D n) := by
+      intro n
+      induction n with
+      | zero => exact ⟨.leaf (by simpa [RawTransientClosure.copies] using vb) (by simpa [RawTransientClosure.copies] using lb),by simpa [RawTransientClosure.copies] using sb⟩
+      | succ n ih =>
+        have e : inflate (base++RawTransientClosure.copies 3 D n) D = base++RawTransientClosure.copies 3 D (n+1) := by
+          have de : (base++RawTransientClosure.copies 3 D n).length-2 = D.length*n := by simp [RawTransientClosure.copies_len,base]
+          simp only [inflate,Lift,de,RawTransientClosure.copies,List.append_assoc]
+        rw [← e]
+        exact ⟨.add ih.1 hD ih.2 dD,RawStableCopy.stable_after_copy hD.valid sD (List.prefix_append base (RawTransientClosure.copies 3 D n)) ih.2⟩
+    exact (go _).1
+  | @back P Q' hQ v w _ =>
+    intro Q m _ e
+    have c := unary_case w
+    have : m = 0 := by
+      by_contra n
+      unfold rawStep at e
+      cases h : Raw.case P <;> rw [h] at e <;> simp only [if_neg n] at e <;> first | cases e | exact c h
+    subst this
+    rw [Joint.unary_step w] at e
+    exact Option.some.inj e ▸ hQ
+
+/-! ## The parts of clear tapes -/
+
+theorem clear_base : Clear base := ((noteFor_domain _).mp (by decide +kernel)).2
+theorem clear_part (vU : Valid U) (sU : Stable U) (v : Valid (base++D)) (d : Isolated D) (c : Clear (inflate U D)) : Clear U ∧ Clear (base++D) := by
+  refine ⟨fun Q r => c Q ((DotCrossRootJunkWord.clear_prefix_reaches (inflate_valid vU v) c (List.prefix_append U _) vU.base_len).trans r),fun Q r => ?_⟩
+  obtain ⟨Z,rfl,w,vZ,dZ⟩ := Joint.lift_reach_sum vU sU r v d
+  rcases eq_or_ne Z [] with rfl|nZ
+  · decide
+  · rw [← same_case_above vU vZ dZ nZ]; exact c _ w

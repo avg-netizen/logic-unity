@@ -1,0 +1,19 @@
+[] inplace 3 class 3 cost 3 same false S in cone false
+[(0, 1)] inplace 5 class 5 cost 5 same false S in cone false
+[(0, 2)] inplace 7 class 7 cost 7 same false S in cone false
+[(0, 3)] inplace 9 class 9 cost 9 same false S in cone false
+[(1, 1)] inplace 6 class 6 cost 6 same false S in cone false
+[(1, 1), (0, 1)] inplace 8 class 8 cost 8 same false S in cone false
+[(1, 1), (0, 2)] inplace 10 class 10 cost 10 same false S in cone false
+[(1, 2)] inplace 9 class 9 cost 9 same false S in cone false
+[(1, 2), (0, 1)] inplace 11 class 11 cost 11 same false S in cone false
+[(2, 1)] inplace 7 class 7 cost 7 same false S in cone false
+[(2, 1), (0, 1)] inplace 9 class 9 cost 9 same false S in cone false
+[(2, 1), (1, 1)] inplace 10 class 10 cost 10 same false S in cone false
+[(2, 1), (1, 1), (0, 1)] inplace 12 class 12 cost 12 same false S in cone false
+[(3, 1)] inplace 8 class 8 cost 8 same false S in cone false
+[(3, 2), (1, 1)] inplace 16 class 16 cost 16 same false S in cone false
+[([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([0, 1, 2, 5, 6, 7], 3), ([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3)]
+[([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([3, 4, 5, 6, 7], 2), ([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3)]
+[([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([0, 1, 2, 5, 6, 7], 3), ([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3), ([0, 1, 2, 7, 9, 10], 3)]
+[([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([3, 4, 5, 6, 7], 2), ([3, 4, 7, 8], 1), ([0, 1, 2, 7, 8, 9], 3), ([0, 1, 2, 7, 9, 10], 3)]

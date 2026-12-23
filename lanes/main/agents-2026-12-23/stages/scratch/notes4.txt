@@ -1,0 +1,1491 @@
+######## PaUseGentzenDescent
+-- 42 
+theorem good0_zero : Good0 .zero
+-- 44 
+theorem good0_one : Good0 oneCode
+-- 46 
+theorem belowEps0_not_isAtom {c : Code} (h : belowEps0 c = true) : c.isAtom = false
+-- 52 
+theorem power_eq_node_of_belowEps0 {c : Code} (h : belowEps0 c = true) :
+    power c = .node c 1 .zero
+-- 59 
+theorem belowEps0_less_eps0 : ∀ {c : Code}, belowEps0 c = true → less c (.eps .zero) = true
+-- 66 
+theorem good0_node_iff {e r : Code} {n : ℕ} :
+    Good0 (.node e n r) ↔
+      Good0 e ∧ Good0 r ∧ 0 < n ∧ less r (power e) = true
+-- 82 
+theorem power_good0 {c : Code} (hc : Good0 c) : Good0 (power c)
+-- 86 
+theorem lt_power_self_of_good0 {c : Code} (hc : Good0 c) : less c (power c) = true
+-- 95 
+theorem lt_power_node_iff {e r c : Code} {n : ℕ} (h : Good0 (.node e n r)) (hc : Good0 c) :
+    less (.node e n r) (power c) = true ↔ less e c = true
+-- 107 
+theorem le_refl_code (a : Code) : le a a = true
+-- 110 
+theorem le_trans_code {a b c : Code} (hab : le a b = true) (hbc : le b c = true) :
+    le a c = true
+-- 119 
+theorem le_of_less_code {a b : Code} (h : less a b = true) : le a b = true
+-- 135 
+theorem nsum_zero_left (y : Code) : nsum .zero y = y
+-- 138 
+theorem nsum_zero_right (x : Code) : nsum x .zero = x
+-- 141 
+theorem nsum_ne_zero_left {x y : Code} (hx : x ≠ .zero) (hxb : belowEps0 x = true)
+    (hyb : belowEps0 y = true) : nsum x y ≠ .zero
+-- 154 
+theorem nsum_ne_zero_right {x y : Code} (hy : y ≠ .zero) (hxb : belowEps0 x = true)
+    (hyb : belowEps0 y = true) : nsum x y ≠ .zero
+-- 167 
+theorem nsum_good0_and_bound :
+    ∀ (x y : Code), Good0 x → Good0 y →
+      Good0 (nsum x y) ∧
+        ∀ c, Good0 c → less x (power c) = true → less y (power c) = true →
+          less (nsum x y) (power c) = true
+-- 221 
+theorem nsum_good0 {x y : Code} (hx : Good0 x) (hy : Good0 y) : Good0 (nsum x y)
+-- 224 
+theorem nsum_lt_power {x y c : Code} (hx : Good0 x) (hy : Good0 y) (hc : Good0 c)
+    (hxc : less x (power c) = true) (hyc : less y (power c) = true) :
+    less (nsum x y) (power c) = true
+-- 229 
+theorem nsum_comm : ∀ {x y : Code}, Good0 x → Good0 y → nsum x y = nsum y x
+-- 254 
+theorem nsum_lt_right :
+    ∀ {x y z : Code}, Good0 x → Good0 y → Good0 z → less y z = true →
+      less (nsum x y) (nsum x z) = true
+-- 313 
+theorem nsum_lt_left {x y z : Code} (hx : Good0 x) (hy : Good0 y) (hz : Good0 z)
+    (hxy : less x y = true) : less (nsum x z) (nsum y z) = true
+-- 318 
+theorem nsum_le_right {x y z : Code} (hx : Good0 x) (hy : Good0 y) (hz : Good0 z)
+    (hyz : le y z = true) : le (nsum x y) (nsum x z) = true
+-- 325 
+theorem nsum_le_left {x y z : Code} (hx : Good0 x) (hy : Good0 y) (hz : Good0 z)
+    (hxy : le x y = true) : le (nsum x z) (nsum y z) = true
+-- 330 
+theorem nsum_le_both {x₁ x₂ y₁ y₂ : Code}
+    (hx₁ : Good0 x₁) (hx₂ : Good0 x₂) (hy₁ : Good0 y₁) (hy₂ : Good0 y₂)
+    (hx : le x₁ x₂ = true) (hy : le y₁ y₂ = true) :
+    le (nsum x₁ y₁) (nsum x₂ y₂) = true
+-- 336 
+theorem lt_nsum_right {x y : Code} (hx : Good0 x) (hy : Good0 y) (hx0 : x ≠ .zero) :
+    less y (nsum x y) = true
+-- 341 
+theorem lt_nsum_left {x y : Code} (hx : Good0 x) (hy : Good0 y) (hy0 : y ≠ .zero) :
+    less x (nsum x y) = true
+-- 346 
+theorem lt_nsum_one {x : Code} (hx : Good0 x) : less x (nsum x oneCode) = true
+-- 349 
+theorem nsum_power_lt_power {a b c : Code} (ha : Good0 a) (hb : Good0 b) (hc : Good0 c)
+    (hac : less a c = true) (hbc : less b c = true) :
+    less (nsum (power a) (power b)) (power c) = true
+-- 355 
+theorem nsum_power_lt_power_nsum {a b : Code} (ha : Good0 a) (hb : Good0 b)
+    (ha0 : a ≠ .zero) (hb0 : b ≠ .zero) :
+    less (nsum (power a) (power b)) (power (nsum a b)) = true
+-- 366 
+theorem expTower_good0 {c : Code} (hc : Good0 c) : ∀ k, Good0 (expTower k c)
+-- 370 
+theorem expTower_ne_zero {c : Code} (hc : c ≠ .zero) : ∀ k, expTower k c ≠ .zero
+-- 374 
+theorem expTower_strictMono {a b : Code} (hab : less a b = true) :
+    ∀ k, less (expTower k a) (expTower k b) = true
+-- 379 
+theorem expTower_le {a b : Code} (hab : le a b = true) (k : ℕ) :
+    le (expTower k a) (expTower k b) = true
+-- 386 
+theorem expTower_add (m n : ℕ) (c : Code) :
+    expTower (m + n) c = expTower m (expTower n c)
+-- 397 
+theorem nsumRep_good0 {b : Code} (hb : Good0 b) : ∀ n, Good0 (nsumRep n b)
+-- 401 
+theorem nsumRep_lt_power {b c : Code} (hb : Good0 b) (hc : Good0 c)
+    (hbc : less b (power c) = true) : ∀ n, less (nsumRep n b) (power c) = true
+-- 406 
+theorem oneCode_lt_power_of_ne_zero {c : Code} (hc : Good0 c) (hc0 : c ≠ .zero) :
+    less oneCode (power c) = true
+-- 412 
+theorem natCode_lt_power_of_ne_zero {c : Code} (hc : Good0 c) (hc0 : c ≠ .zero) (n : ℕ) :
+    less (nsumRep n oneCode) (power c) = true
+-- 439 
+theorem evalT_numeral (env : ℕ → ℕ) : ∀ n, evalT env (numeral n) = n
+-- 482 
+theorem mapVarT_id : ∀ t, mapVarT Term.var t = t
+-- 489 
+theorem mapVarT_comp (σ τ : ℕ → Term) :
+    ∀ t, mapVarT σ (mapVarT τ t) = mapVarT (fun n => mapVarT σ (τ n)) t
+-- 497 
+theorem mapVarT_ext {σ τ : ℕ → Term} (h : ∀ n, σ n = τ n) :
+    ∀ t, mapVarT σ t = mapVarT τ t
+-- 505 
+theorem evalT_mapVarT (env : ℕ → ℕ) (σ : ℕ → Term) :
+    ∀ t, evalT env (mapVarT σ t) = evalT (fun n => evalT env (σ n)) t
+-- 513 
+theorem evalT_closed {t : Term} (ht : isClosedT 0 t = true) (env₁ env₂ : ℕ → ℕ) :
+    evalT env₁ t = evalT env₂ t
+-- 526 
+theorem mapVarT_of_closed {t : Term} (ht : isClosedT 0 t = true) (σ : ℕ → Term) :
+    mapVarT σ t = t
+-- 539 
+theorem isClosedT_closeT : ∀ t, isClosedT 0 (closeT t) = true
+-- 550 
+theorem isClosedT_numeral : ∀ n, isClosedT 0 (numeral n) = true
+-- 554 
+theorem mapVarT_eq_of_not_hasFreeVarT {k : ℕ} {σ τ : ℕ → Term}
+    (h : ∀ n, n ≠ k → σ n = τ n) :
+    ∀ {t : Term}, hasFreeVarT k t = false → mapVarT σ t = mapVarT τ t
+-- 567 
+theorem isClosedT_of_subst_closed {k : ℕ} {u : Term} {t : Term} :
+    isClosedT k (mapVarT (Nat.iterate liftSubst k (singleSubst u)) t) = true →
+      hasFreeVarT k t = true → isClosedT k (Nat.iterate liftSubst k (singleSubst u) k) = true
+-- 591 
+theorem isClosedT_shiftT {b : ℕ} {t : Term} :
+    isClosedT (b + 1) (shiftT t) = true → isClosedT b t = true
+-- 606 
+theorem iterate_liftSubst_at (σ : ℕ → Term) :
+    ∀ k, (Nat.iterate liftSubst k σ) k = Nat.iterate shiftT k (σ 0)
+-- 613 
+theorem isClosedT_of_iterate_shiftT {t : Term} :
+    ∀ {k : ℕ}, isClosedT k (Nat.iterate shiftT k t) = true → isClosedT 0 t = true
+-- 620 
+theorem iterate_liftSubst_eq_of_ne {σ τ : ℕ → Term} (h : ∀ n, n ≠ 0 → σ n = τ n) :
+    ∀ k n, n ≠ k → (Nat.iterate liftSubst k σ) n = (Nat.iterate liftSubst k τ) n
+-- 647 
+theorem neg_neg : ∀ A, neg (neg A) = A
+-- 663 
+theorem rank_neg : ∀ A, rank (neg A) = rank A
+-- 709 
+theorem rank_mapVarF (σ : ℕ → Term) : ∀ A, rank (mapVarF σ A) = rank A
+-- 717 
+theorem mapVarF_neg (σ : ℕ → Term) : ∀ A, mapVarF σ (neg A) = neg (mapVarF σ A)
+-- 725 
+theorem mapVarF_ext {σ τ : ℕ → Term} (h : ∀ n, σ n = τ n) :
+    ∀ A, mapVarF σ A = mapVarF τ A
+-- 742 
+theorem liftSubst_comp (σ τ : ℕ → Term) :
+    ∀ n, liftSubst (fun m => mapVarT σ (τ m)) n = mapVarT (liftSubst σ) (liftSubst τ n)
+-- 749 
+theorem mapVarF_comp (σ τ : ℕ → Term) :
+    ∀ A, mapVarF σ (mapVarF τ A) = mapVarF (fun n => mapVarT σ (τ n)) A
+-- 764 
+theorem mapVarF_subst0F (σ : ℕ → Term) (u : Term) (A : Formula) :
+    mapVarF σ (subst0F u A) = subst0F (mapVarT σ u) (mapVarF (liftSubst σ) A)
+-- 775 
+theorem mapVarF_shiftF (σ : ℕ → Term) (A : Formula) :
+    mapVarF (liftSubst σ) (shiftF A) = shiftF (mapVarF σ A)
+-- 780 
+theorem subst0F_shiftF (u : Term) (A : Formula) : subst0F u (shiftF A) = A
+-- 800 
+theorem mapVarF_of_closed {A : Formula} :
+    ∀ {b : ℕ} {σ : ℕ → Term}, (∀ n < b, σ n = .var n) → isClosedF b A = true → mapVarF σ A = A
+-- 860 
+theorem mapVarF_of_closed0 {A : Formula} (hA : isClosedF 0 A = true) (σ : ℕ → Term) :
+    mapVarF σ A = A
+-- 864 
+theorem isClosedF_mapVarF_close :
+    ∀ {b : ℕ} (A : Formula), isClosedF b (mapVarF (Nat.iterate liftSubst b closeSubst) A) = true
+-- 943 
+theorem isClosedF_closeF (A : Formula) : isClosedF 0 (closeF A) = true
+-- 946 
+theorem isClosedF_neg : ∀ {b : ℕ} (A : Formula), isClosedF b (neg A) = isClosedF b A
+-- 954 
+theorem mapVarF_eq_of_not_hasFreeVarF {k : ℕ} {σ τ : ℕ → Term}
+    (h : ∀ n, n ≠ k → σ n = τ n) :
+    ∀ {A : Formula}, hasFreeVarF k A = false → mapVarF σ A = mapVarF τ A
+-- 992 
+theorem subst0F_eq_zero_of_not_free {A : Formula} {t : Term} (hf : hasFreeVarF 0 A = false) :
+    subst0F t A = subst0F .zero A
+-- 996 
+theorem isClosedT_of_subst0F_closed_aux {u : Term} :
+    ∀ {k : ℕ} {A : Formula},
+      isClosedF k (mapVarF (Nat.iterate liftSubst k (singleSubst u)) A) = true →
+      hasFreeVarF k A = true → isClosedT 0 u = true
+-- 1042 /-- Key lemma: if `subst0F t A` is closed and `0` occurs free in `A`, then `t` is closed. -/
+theorem isClosedT_of_subst0F_closed {A : Formula} {t : Term}
+    (hcl : isClosedF 0 (subst0F t A) = true) (hf : hasFreeVarF 0 A = true) :
+    isClosedT 0 t = true
+-- 1055 
+theorem evalLit_closed {A : Formula} (hA : isClosedF 0 A = true) (env₁ env₂ : ℕ → ℕ) :
+    evalLit env₁ A = evalLit env₂ A
+-- 1066 
+theorem evalLit_neg_of_isLiteral {A : Formula} (h : isLiteral A = true) (env : ℕ → ℕ) :
+    evalLit env (neg A) = !evalLit env A
+-- 1070 
+theorem isFalseLit_neg_of_isTrueLit {A : Formula} (h : isTrueLit A = true) :
+    isFalseLit (neg A) = true
+-- 1077 
+theorem isTrueLit_neg_of_isFalseLit {A : Formula} (h : isFalseLit A = true) :
+    isTrueLit (neg A) = true
+-- 1084 
+theorem evalLit_false_of_isFalseLit {A : Formula} (h : isFalseLit A = true) (env : ℕ → ℕ) :
+    evalLit env A = false
+-- 1097 
+theorem mapVarT_singleSubst_subst0Keep_succ (w : Term) :
+    ∀ t, mapVarT (singleSubst w) (mapVarT (subst0Keep (.succ (.var 0))) t) =
+      mapVarT (singleSubst (.succ w)) t
+-- 1107 
+theorem mapVarF_singleSubst_subst0Keep_succ (w : Term) (A : Formula) :
+    subst0F w (subst0KeepF (.succ (.var 0)) A) = subst0F (.succ w) A
+-- 1115 
+theorem mapVarT_subst0Keep_shiftT (u : Term) :
+    ∀ t, mapVarT (subst0Keep u) (shiftT t) = shiftT t
+-- 1121 
+theorem mapVarF_liftSubst_subst0Keep_succ (σ : ℕ → Term) (A : Formula) :
+    mapVarF (liftSubst σ) (subst0KeepF (.succ (.var 0)) A) =
+      subst0KeepF (.succ (.var 0)) (mapVarF (liftSubst σ) A)
+-- 1133 
+theorem lt_power_self {x : Code} (hx : Good0 x) : less x (power x) = true
+-- 1184 
+theorem ord_good0 : ∀ {Γ} (d : Deriv Γ) (k : ℕ), Good0 (ord d k)
+-- 1196 
+theorem ord_ne_zero : ∀ {Γ} (d : Deriv Γ) (k : ℕ), ord d k ≠ .zero
+-- 1208 
+theorem ord_le_power_succ : ∀ {Γ} (d : Deriv Γ) (k : ℕ),
+    le (ord d k) (power (ord d (k + 1))) = true
+-- 1316 
+theorem ord_le_expTower {Γ} (d : Deriv Γ) {k m : ℕ} (hkm : k ≤ m) :
+    le (ord d k) (expTower (m - k) (ord d m)) = true
+-- 1395 
+theorem ord_wkD {Γ Δ : List Formula} (hsub : ∀ A ∈ Γ, A ∈ Δ) :
+    ∀ (d : Deriv Γ) (k : ℕ), ord (wkD hsub d) k = ord d k
+-- 1405 
+theorem isLiteral_mapVarF (σ : ℕ → Term) (A : Formula) :
+    isLiteral (mapVarF σ A) = isLiteral A
+-- 1409 
+theorem evalLit_mapVarF (env : ℕ → ℕ) (σ : ℕ → Term) (A : Formula) :
+    evalLit env (mapVarF σ A) = evalLit (fun n => evalT env (σ n)) A
+-- 1416 
+theorem ord_eq_rec {Γ Δ : List Formula} (h : Γ = Δ) (d : Deriv Γ) (k : ℕ) :
+    ord (h ▸ d) k = ord d k
+-- 1466 
+theorem ord_mapVarD : ∀ {Γ} (σ : ℕ → Term) (d : Deriv Γ) (k : ℕ),
+    ord (mapVarD σ d) k = ord d k
+-- 1484 
+theorem map_closeF_eq_self {Γ : List Formula} (hΓ : ClosedSeq Γ) :
+    Γ.map (mapVarF closeSubst) = Γ
+-- 1497 
+theorem ord_closeD {Γ : List Formula} (hΓ : ClosedSeq Γ) (d : Deriv Γ) (k : ℕ) :
+    ord (closeD hΓ d) k = ord d k
+-- 1502 
+theorem evalT_shiftT (env : ℕ → ℕ) (t : Term) :
+    evalT env (shiftT t) = evalT (fun n => env (n + 1)) t
+-- 1506 
+theorem evalT_eq_of_subst_eq {σ τ : ℕ → Term} (heq : ∀ env n, evalT env (σ n) = evalT env (τ n))
+    (env : ℕ → ℕ) (t : Term) :
+    evalT env (mapVarT σ t) = evalT env (mapVarT τ t)
+-- 1513 
+theorem liftSubst_evalT_eq {σ τ : ℕ → Term} (heq : ∀ env n, evalT env (σ n) = evalT env (τ n)) :
+    ∀ env n, evalT env (liftSubst σ n) = evalT env (liftSubst τ n)
+-- 1518 
+theorem subst0F_var0_shiftF_mapVarF (σ : ℕ → Term) (A : Formula) :
+    subst0F (.var 0) (mapVarF (liftSubst (fun n => shiftT (σ n))) A) =
+      mapVarF (liftSubst σ) A
+-- 1636 
+theorem ord_equivDerivGen_lt_power :
+    ∀ (A : Formula) (σ τ : ℕ → Term) (heq : ∀ env n, evalT env (σ n) = evalT env (τ n))
+      (Γ : List Formula) (k : ℕ) {c : Code}, Good0 c → c ≠ .zero →
+      less (ord (equivDerivGen A σ τ heq Γ) k) (power c) = true
+-- 1681 
+theorem ord_equivDeriv_lt_power (A : Formula) (t₁ t₂ : Term)
+    (heq : ∀ env, evalT env t₁ = evalT env t₂) (Γ : List Formula) (k : ℕ)
+    {c : Code} (hc : Good0 c) (hc0 : c ≠ .zero) :
+    less (ord (equivDeriv A t₁ t₂ heq Γ) k) (power c) = true
+-- 1687 
+theorem map_subst0F_shiftF (u : Term) (Δ : List Formula) :
+    (Δ.map shiftF).map (mapVarF (singleSubst u)) = Δ
+-- 1720 
+theorem ord_iterInd_lt_power {Δ : List Formula} (A : Formula)
+    (dBase : Deriv (subst0F .zero A :: Δ))
+    (dStep : Deriv (neg A :: subst0KeepF (.succ (.var 0)) A :: Δ.map shiftF))
+    {c : ℕ} (hc : rank A + 1 ≤ c) :
+    ∀ m : ℕ, less (ord (iterInd A dBase dStep m) c) (power (nsum (ord dBase c) (ord dStep c))) = true
+-- 1767 
+theorem ord_unfoldInd_lt_power {Δ : List Formula} (A : Formula) (t : Term)
+    (hclosed : isClosedF 0 (subst0F t A) = true)
+    (dBase : Deriv (subst0F .zero A :: Δ))
+    (dStep : Deriv (neg A :: subst0KeepF (.succ (.var 0)) A :: Δ.map shiftF))
+    {c : ℕ} (hc : rank A + 1 ≤ c) :
+    less (ord (unfoldInd A t hclosed dBase dStep) c)
+      (power (nsum (ord dBase c) (ord dStep c))) = true
+-- 1797 
+theorem ord_unfoldInd_lt {Δ : List Formula} (A : Formula) (t : Term)
+    (hclosed : isClosedF 0 (subst0F t A) = true)
+    (dBase : Deriv (subst0F .zero A :: Δ))
+    (dStep : Deriv (neg A :: subst0KeepF (.succ (.var 0)) A :: Δ.map shiftF))
+    (k : ℕ) :
+    less (ord (unfoldInd A t hclosed dBase dStep) k)
+      (expTower (max k (rank A + 1) - k)
+        (power (nsum (ord dBase (max k (rank A + 1))) (ord dStep (max k (rank A + 1)))))) = true
+-- 1932 
+theorem ord_eq_rec_cons {A B : Formula} {Γ : List Formula} (h : A = B) (d : Deriv (A :: Γ)) (k : ℕ) :
+    ord (h ▸ d : Deriv (B :: Γ)) k = ord d k
+-- 1936 
+theorem ord_elimFalseLit_le (F : Formula) (hF : isFalseLit F = true) :
+    ∀ {Γ} (d : Deriv Γ) (k : ℕ), le (ord (elimFalseLit F hF d) k) (ord d k) = true
+-- 2036 
+theorem closedCuts_eq_rec {Γ Δ : List Formula} (h : Γ = Δ) {d : Deriv Γ}
+    (hc : ClosedCuts d) : ClosedCuts (h ▸ d)
+-- 2040 
+theorem closedCuts_mapVarD_closeSubst : ∀ {Γ} (d : Deriv Γ), ClosedCuts (mapVarD closeSubst d)
+-- 2051 
+theorem closedCuts_closeD {Γ : List Formula} (hΓ : ClosedSeq Γ) (d : Deriv Γ) :
+    ClosedCuts (closeD hΓ d)
+-- 2089 
+theorem ord_reduceBoundaryInd_lt {Γ : List Formula} (hΓ : ClosedSeq Γ) :
+    ∀ (d : Deriv Γ) (hcc : ClosedCuts d) (hi : hasBoundaryInd d = true) (k : ℕ),
+      less (ord (reduceBoundaryInd hΓ d hcc hi) k) (ord d k) = true
+-- 2188 
+theorem ord_reduceBoundaryAx_done {Γ : List Formula} (hΓ : ClosedSeq Γ) :
+    ∀ (d : Deriv Γ) (hcc : ClosedCuts d) (ha : hasBoundaryAx d = true)
+      (d' : Deriv Γ), reduceBoundaryAx hΓ d hcc ha = .done d' →
+      ∀ k : ℕ, less (ord d' k) (ord d k) = true
+-- 2327 
+theorem ord_stepOneAnd_lt (B C : Formula) :
+    ∀ {Γ} (d : Deriv Γ) (hp : principalIn (Formula.and B C) d = true) (k : ℕ),
+      less (ord (stepOneAnd B C d hp).1 k) (ord d k) = true ∧
+      less (ord (stepOneAnd B C d hp).2 k) (ord d k) = true
+-- 2405 
+theorem ord_stepOneOr_lt (B C : Formula) :
+    ∀ {Γ} (d : Deriv Γ) (hp : principalIn (Formula.or B C) d = true) (k : ℕ),
+      less (ord (stepOneOr B C d hp) k) (ord d k) = true
+-- 2478 
+theorem ord_stepOneAll_lt (B : Formula) (t : Term) :
+    ∀ {Γ} (d : Deriv Γ) (hp : principalIn (Formula.all B) d = true) (k : ℕ),
+      less (ord (stepOneAll B t d hp) k) (ord d k) = true
+-- 2548 
+theorem ord_stepOneEx_lt (B : Formula) :
+    ∀ {Γ} (d : Deriv Γ) (hp : principalIn (Formula.ex B) d = true) (k : ℕ),
+      less (ord (stepOneEx B d hp).2 k) (ord d k) = true
+-- 2599 
+theorem ord_cut_eq_power {Γ : List Formula} (D : Formula)
+    (e₁ : Deriv (D :: Γ)) (e₂ : Deriv (neg D :: Γ)) {r : ℕ} (hr : r + 1 ≤ rank D + 1) :
+    ord (.cut D e₁ e₂) r = power (ord (.cut D e₁ e₂) (r + 1))
+-- 2608 
+theorem ord_cut_eq_expTower {Γ : List Formula} (D : Formula)
+    (e₁ : Deriv (D :: Γ)) (e₂ : Deriv (neg D :: Γ)) {k r : ℕ}
+    (hkr : k ≤ r) (hr : r + 1 ≤ rank D + 1) :
+    ord (.cut D e₁ e₂) k = expTower (r - k) (ord (.cut D e₁ e₂) r)
+-- 2618 
+theorem ord_close_bubble1_lt {Γ : List Formula} {k r : ℕ} {D P : Formula}
+    {e₁ : Deriv (D :: Γ)} {e₂ : Deriv (neg D :: Γ)}
+    (hkr : k < r + 1) (hrD : r + 1 ≤ rank D + 1) (hrP : rank P + 1 ≤ r)
+    {w₁ : Deriv (P :: Γ)} {w₂ : Deriv (neg P :: Γ)}
+    (hw₁ : less (ord w₁ (r + 1)) (ord (.cut D e₁ e₂) (r + 1)) = true)
+    (hw₂ : less (ord w₂ (r + 1)) (ord (.cut D e₁ e₂) (r + 1)) = true) :
+    less (ord (.cut P w₁ w₂) k) (ord (.cut D e₁ e₂) k) = true
+-- 2642 
+theorem ord_close_bubble2_lt {Γ : List Formula} {k r : ℕ} {D P Q : Formula}
+    {e₁ : Deriv (D :: Γ)} {e₂ : Deriv (neg D :: Γ)}
+    (hkr : k < r + 1) (hrD : r + 1 ≤ rank D + 1)
+    (hrP : rank P + 1 ≤ r) (hrQ : rank Q + 1 ≤ r)
+    {w₁ : Deriv (P :: Γ)} {w₂ : Deriv (Q :: Γ)} {w₃ : Deriv (neg P :: neg Q :: Γ)}
+    (hw₁ : less (ord w₁ (r + 1)) (ord (.cut D e₁ e₂) (r + 1)) = true)
+    (hw₂ : less (ord w₂ (r + 1)) (ord (.cut D e₁ e₂) (r + 1)) = true)
+    (hw₃ : less (ord w₃ (r + 1)) (ord (.cut D e₁ e₂) (r + 1)) = true) :
+    less (ord (.cut Q w₂
+      (.cut P (wkD (fun X hX => by
+          rcases List.mem_cons.mp hX with rfl | hX
+          · exact List.Mem.head _
+          · exact List.Mem.tail _ (List.Mem.tail _ hX)) w₁) w₃)) k)
+      (ord (.cut D e₁ e₂) k) = true
+-- 2702 
+private theorem mem_swap12 {A B : Formula} {Γ : List Formula} :
+    ∀ X, X ∈ A :: B :: Γ → X ∈ B :: A :: Γ
+-- 2710 
+private theorem mem_skip1 {A B : Formula} {Γ : List Formula} :
+    ∀ X, X ∈ A :: Γ → X ∈ A :: B :: Γ
+-- 2716 
+private theorem mem_swap123 {A B C : Formula} {Γ : List Formula} :
+    ∀ X, X ∈ A :: B :: C :: Γ → X ∈ C :: A :: B :: Γ
+-- 2726 
+private theorem mem_skip2 {A B C : Formula} {Γ : List Formula} :
+    ∀ X, X ∈ A :: Γ → X ∈ A :: B :: C :: Γ
+-- 2732 
+private theorem principalIn_eq_false (t₁ t₂ : Term) :
+    ∀ {Δ : List Formula} (e : Deriv Δ), principalIn (.eq t₁ t₂) e = false
+-- 2736 
+private theorem principalIn_neq_false (t₁ t₂ : Term) :
+    ∀ {Δ : List Formula} (e : Deriv Δ), principalIn (.neq t₁ t₂) e = false
+-- 2850 
+theorem closeOrBubble1_ok {Γ : List Formula} {k r : ℕ} {D P : Formula}
+    {e₁ : Deriv (D :: Γ)} {e₂ : Deriv (neg D :: Γ)}
+    (hrD : r + 1 ≤ max k (rank D + 1)) (hrP : rank P + 1 ≤ r)
+    {w₁ : Deriv (P :: Γ)} {w₂ : Deriv (neg P :: Γ)}
+    (hw : ∀ j, r + 1 ≤ j →
+      less (ord w₁ j) (ord (.cut D e₁ e₂) j) = true ∧
+      less (ord w₂ j) (ord (.cut D e₁ e₂) j) = true) :
+    SuitResOK k (.cut D e₁ e₂) (closeOrBubble1 k r P hrP w₁ w₂)
+-- 2867 
+theorem closeOrBubble2_ok {Γ : List Formula} {k r : ℕ} {D P Q : Formula}
+    {e₁ : Deriv (D :: Γ)} {e₂ : Deriv (neg D :: Γ)}
+    (hrD : r + 1 ≤ max k (rank D + 1))
+    (hrP : rank P + 1 ≤ r) (hrQ : rank Q + 1 ≤ r)
+    {w₁ : Deriv (P :: Γ)} {w₂ : Deriv (Q :: Γ)} {w₃ : Deriv (neg P :: neg Q :: Γ)}
+    (hw : ∀ j, r + 1 ≤ j →
+      less (ord w₁ j) (ord (.cut D e₁ e₂) j) = true ∧
+      less (ord w₂ j) (ord (.cut D e₁ e₂) j) = true ∧
+      less (ord w₃ j) (ord (.cut D e₁ e₂) j) = true) :
+    SuitResOK k (.cut D e₁ e₂) (closeOrBubble2 k r P Q hrP hrQ w₁ w₂ w₃)
+-- 2886 
+theorem ord_cut_lift_left_lt {Γ Δ : List Formula} {A : Formula}
+    {d₁ : Deriv (A :: Γ)} {d₂ : Deriv (neg A :: Γ)}
+    {v : Deriv (A :: Δ)} {d₂w : Deriv (neg A :: Δ)} {j : ℕ}
+    (hv : less (ord v (max j (rank A + 1))) (ord d₁ (max j (rank A + 1))) = true)
+    (hd₂ : ord d₂w (max j (rank A + 1)) = ord d₂ (max j (rank A + 1))) :
+    less (ord (.cut A v d₂w) j) (ord (.cut A d₁ d₂) j) = true
+-- 2897 
+theorem ord_cut_lift_right_lt {Γ Δ : List Formula} {A : Formula}
+    {d₁ : Deriv (A :: Γ)} {d₂ : Deriv (neg A :: Γ)}
+    {d₁w : Deriv (A :: Δ)} {v : Deriv (neg A :: Δ)} {j : ℕ}
+    (hd₁ : ord d₁w (max j (rank A + 1)) = ord d₁ (max j (rank A + 1)))
+    (hv : less (ord v (max j (rank A + 1))) (ord d₂ (max j (rank A + 1))) = true) :
+    less (ord (.cut A d₁w v) j) (ord (.cut A d₁ d₂) j) = true
+-- 2908 
+theorem reduceSuitable_ok : ∀ (k : ℕ) {Γ : List Formula} (d : Deriv Γ)
+    (hni : hasBoundaryInd d = false) (hna : hasBoundaryAx d = false)
+    (hnp : ∀ F ∈ Γ, principalIn F d = false),
+    SuitResOK k d (reduceSuitable k d hni hna hnp)
+-- 3054 
+private theorem closedNil : ClosedSeq []
+-- 3058 /-- Main one-step strict descent theorem: every application of `step` strictly lowers `gentzenOrd` under the actual comparator `EffectiveSelfIndexedEpsilon.less` (zero neutral steps). -/
+theorem gentzenOrd_step_lt (d : Deriv []) :
+    less (gentzenOrd (step d)) (gentzenOrd d) = true
+-- 3094 
+theorem descent_good0 (d : Deriv []) (n : ℕ) : Good0 (descent d n)
+-- 3097 
+theorem descent_strict (d : Deriv []) (n : ℕ) :
+    less (descent d (n + 1)) (descent d n) = true
+-- 3104 /-- Unconditional PA consistency from well-foundedness of `less` on `Eps0Code` (zero abstract `step` hypothesis). -/
+theorem pa_consistent_of_eps0_wf
+    (hwf : WellFounded (fun a b : Eps0Code => less a.1 b.1 = true)) :
+    IsEmpty (Deriv [])
+-- 3163 /-- Direct proof that commuting the cut past `orR` in Dot's configuration strictly lowers `gentzenOrd` under `EffectiveSelfIndexedEpsilon.less`. -/
+theorem dot_commutation_gentzenOrd_lt :
+    less (gentzenOrd dotCommuted) (gentzenOrd dotOriginal) = true
+-- 3215 /-- Concrete `< ε₀` corroboration via `R1Calculator`'s `endpoint` and `intervalCheck` (`by decide`) for the ordinals appearing in Dot's commutation example (`ω²`, `ω³`, `ω^(ω^4) + 1`, `ω^(ω^5)`). -/
+theorem r1calc_pa_use_checks :
+    endpoint rOmega = .oadd rOne 1 rOne ∧
+    intervalCheck ⟨rOmega, by decide⟩ ⟨rOmega2, by decide⟩ = false ∧
+    endpoint rOmega2 = .oadd rTwo 1 rTwo ∧
+    intervalCheck ⟨rOmega2, by decide⟩ ⟨.oadd rTwo 1 rOne, by decide⟩ = true ∧
+    endpoint rOmega3 = .oadd rThree 1 rThree ∧
+    endpoint rOmegaPowOmega4 = .oadd rOmega4 1 (.oadd rFour 1 rFour) ∧
+    intervalCheck ⟨rOmegaPowOmega4, by decide⟩ ⟨rOmegaPowOmega4Plus1, by decide⟩ = true ∧
+    endpoint rOmegaPowOmega5 = .oadd rOmega5 1 (.oadd rFive 1 rFive) ∧
+    intervalCheck ⟨rOmegaPowOmega4Plus1, by decide⟩ ⟨rOmegaPowOmega5, by decide⟩ = false
+######## WeakbaseOrdinalFreeHelpers
+-- 80 
+theorem computableFrom_of_bound (a g : ℕ → ℕ)
+    (f : List ℕ → ℕ → ℕ) (B : ℕ → ℕ)
+    (hf : Primrec₂ f) (hB : Primrec B)
+    (heq : ∀ n M, B n ≤ M → f ((List.range M).map a) n = g n) :
+    ComputableFrom a g
+-- 95 
+private theorem getD_map_range (a : ℕ → ℕ) {i M : ℕ} (hi : i < M) :
+    ((List.range M).map a).getD i 0 = a i
+-- 99 
+theorem pull_computableFrom (a : ℕ → ℕ) : ComputableFrom a (pull a)
+-- 104 
+theorem pullLabel_computableFrom (a : ℕ → ℕ) : ComputableFrom a (pullLabel a)
+-- 115 
+theorem codedRawAtFin_primitive : Primrec₂ codedRawAtFin
+-- 118 
+theorem codedRawAt_computableFrom (a : ℕ → ℕ) : ComputableFrom a (codedRawAt a)
+-- 123 
+theorem rawLabel_computableFrom (a : ℕ → ℕ) : ComputableFrom a (rawLabel a)
+-- 146 
+theorem pushIndexFin_primitive : Primrec₂ pushIndexFin
+-- 162 
+theorem pushFin_primitive : Primrec₂ pushFin
+-- 167 
+theorem pushOkFin_primitive : Primrec₂ pushOkFin
+-- 193 
+theorem pushIndex_lt_pushBound (a : ℕ → ℕ) : ∀ n, pushIndex a n < pushBound a n
+-- 200 
+theorem pushIndexFin_eq_of_ok (a : ℕ → ℕ) : ∀ n M,
+    pushOkFin ((List.range M).map a) n = true →
+    pushIndexFin ((List.range M).map a) n = pushIndex a n ∧ pushIndex a n < M
+-- 219 
+theorem pushFin_eq_of_ok (a : ℕ → ℕ) {n M : ℕ}
+    (hok : pushOkFin ((List.range M).map a) n = true) :
+    pushFin ((List.range M).map a) n = push a n
+-- 225 
+theorem pushOkFin_of_pushBound (a : ℕ → ℕ) : ∀ n M, pushBound a n ≤ M →
+    pushOkFin ((List.range M).map a) n = true
+-- 242 
+theorem pushIndex_computableFrom (a : ℕ → ℕ) : ComputableFrom a (pushIndex a)
+-- 247 
+theorem push_computableFrom (a : ℕ → ℕ) : ComputableFrom a (push a)
+-- 258 
+theorem rca0_no_labelled_iff_no_noteLess (M : RCA0Model) :
+    (¬ ∃ a ∈ M.sets, ∃ l ∈ M.sets, Labelled a l) ↔
+    (¬ ∃ a ∈ M.sets, Desc NoteLess a)
+-- 270 
+theorem rca0_no_forest_iff_no_noteLess (M : RCA0Model) :
+    (¬ ∃ a ∈ M.sets, Desc ForestLess a) ↔
+    (¬ ∃ a ∈ M.sets, Desc NoteLess a)
+-- 281 
+theorem rca0_no_noteLess_of_no_raw_path (M : RCA0Model) :
+    (¬ ∃ p ∈ M.sets, ∃ l ∈ M.sets, CodedRawPath p l) →
+    (¬ ∃ a ∈ M.sets, Desc NoteLess a)
+-- 290 /-- The full `WEAKBASE` implication chain inside every `ω`-model of `RCA₀`. -/
+theorem rca0_weakbase_chain (M : RCA0Model) :
+    ((¬ ∃ p ∈ M.sets, ∃ l ∈ M.sets, CodedRawPath p l) →
+      (¬ ∃ a ∈ M.sets, Desc NoteLess a)) ∧
+    ((¬ ∃ a ∈ M.sets, ∃ l ∈ M.sets, Labelled a l) ↔
+      (¬ ∃ a ∈ M.sets, Desc NoteLess a)) ∧
+    ((¬ ∃ a ∈ M.sets, Desc ForestLess a) ↔
+      (¬ ∃ a ∈ M.sets, Desc NoteLess a))
+-- 311 /-- Explicit `RCA₀` `Δ₀`-induction schema (`IΔ₀` / primitive-recursive induction relative to an oracle `a : ℕ → ℕ`). -/
+theorem rca0_delta0_ind (a : ℕ → ℕ)
+    (P : ℕ → Prop)
+    (χ : List ℕ → ℕ → Bool) (B : ℕ → ℕ)
+    (_hχ : Primrec₂ χ) (_hB : Primrec B)
+    (_hiff : ∀ n, P n ↔ χ ((List.range (B n)).map a) n = true)
+    (h0 : P 0) (hstep : ∀ n, P n → P (n + 1)) :
+    ∀ n, P n
+-- 325 
+theorem pullSndLeFormulaFin_primitive : Primrec₂ pullSndLeFormulaFin
+-- 330 
+theorem pullSndLeFormulaFin_iff (a : ℕ → ℕ) (n : ℕ) :
+    (pullState a n).2 ≤ n ↔
+    pullSndLeFormulaFin ((List.range (n + 1)).map a) n = true
+-- 335 
+theorem pullState_snd_le_rca0 (a : ℕ → ℕ) : ∀ n, (pullState a n).2 ≤ n
+-- 349 
+theorem invFormulaFin_primitive : Primrec₂ invFormulaFin
+-- 359 
+theorem invFormulaFin_iff (a : ℕ → ℕ) (n : ℕ) :
+    Inv a (pullState a n) ↔
+    invFormulaFin ((List.range (n + 1)).map a) n = true
+-- 367 
+theorem pull_invariant_rca0 {a : ℕ → ℕ} (h : Desc NoteLess a) :
+    ∀ n, Inv a (pullState a n)
+-- 395 
+theorem seekStrictFormulaFin_primitive (F i₀ : ℕ) :
+    Primrec₂ (seekStrictFormulaFin F i₀)
+-- 417 
+theorem seekStrictFormulaFin_iff (a : ℕ → ℕ) (F i₀ k : ℕ) (hk : k ≤ F) :
+    (let j := i₀ + (F - k)
+     stepsC (a j) < k →
+       j < seek a k j ∧ NoteLess (normC (a (seek a k j))) (normC (a j))) ↔
+    seekStrictFormulaFin F i₀ ((List.range (i₀ + F + 1)).map a) k = true
+-- 435 /-- Pure `IΔ₀` proof of `seek_strict` (no universal quantifier inside the induction). -/
+theorem seek_strict_rca0 {a : ℕ → ℕ} (h : Desc ForestLess a) (F i₀ : ℕ)
+    (hF : stepsC (a i₀) < F) :
+    i₀ < seek a F i₀ ∧ NoteLess (normC (a (seek a F i₀))) (normC (a i₀))
+-- 489 
+theorem placedStep_primitive : Primrec₂ placedStep
+-- 504 
+theorem placedMask_primitive : Primrec placedMask
+-- 507 
+theorem placedMask_zero : placedMask 0 = 2
+-- 510 
+theorem placedMask_node (t i k : ℕ) :
+    placedMask (node t i k) =
+      if t = 1 then (if 1 ≤ placedMask k then placedMask i else 0)
+      else if t = 2 then (if 1 ≤ placedMask i ∧ placedMask k = 2 then 1 else 0)
+      else 0
+-- 520 
+theorem placedMask_encode (u : U) :
+    (1 ≤ placedMask (encode u) ↔ PlacedU true u) ∧
+    (placedMask (encode u) = 2 ↔ PlacedU false u)
+-- 571 
+theorem placedMask_sound : ∀ x, 1 ≤ placedMask x → ∃ u, encode u = x
+-- 603 
+theorem placedMask_iff (x : ℕ) : 1 ≤ placedMask x ↔ EncPlaced x
+-- 614 
+theorem placedFormulaFin_primitive : Primrec₂ placedFormulaFin
+-- 618 
+theorem placedFormulaFin_iff (a : ℕ → ℕ) (n : ℕ) :
+    EncPlaced (pull a n) ↔
+    placedFormulaFin ((List.range (n + 1)).map a) n = true
+-- 623 
+theorem pull_placed_rca0 {a : ℕ → ℕ} (h : Desc NoteLess a) :
+    ∀ n, EncPlaced (pull a n)
+-- 646 
+theorem schedFstLeFormulaFin_primitive : Primrec₂ schedFstLeFormulaFin
+-- 651 
+theorem schedFstLeFormulaFin_iff (a : ℕ → ℕ) (n : ℕ) :
+    (schedule a n).1 ≤ n ↔
+    schedFstLeFormulaFin ((List.range (n + 3)).map a) n = true
+-- 656 
+theorem schedule_fst_le_rca0 (a : ℕ → ℕ) : ∀ n, (schedule a n).1 ≤ n
+-- 671 
+theorem checkTrace_iff : ∀ (l : List EdgeLabel) (p r : Pat),
+    checkTrace rawStep p l r = true ↔ Trace p l r
+-- 684 
+theorem soundFormulaFin_iff (a : ℕ → ℕ) (n : ℕ) :
+    SoundState a (schedule a n) ↔
+    soundFormulaFin rawStep ((List.range (n + 3)).map a) n = true
+-- 695 /-- Explicit induction for `sound_schedule` with its decidable `Δ₀` prefix formula `soundFormulaFin rawStep` (prefix length `n + 3`). -/
+theorem sound_schedule_rca0 {a : ℕ → ℕ} (h : Desc NoteLess a) :
+    ∀ n, SoundState a (schedule a n)
+-- 715 
+theorem r1calc_eps0_checks :
+    endpoint rZero = rZero ∧
+    intervalCheck ⟨rZero, by decide⟩ ⟨rOne, by decide⟩ = false ∧
+    endpoint rOne = rOne ∧
+    intervalCheck ⟨rOne, by decide⟩ ⟨rTwo, by decide⟩ = false ∧
+    endpoint rOmega = rOmegaPlusOne ∧
+    intervalCheck ⟨rOmega, by decide⟩ ⟨rOmegaPlusOne, by decide⟩ = true
+-- 724 
+theorem placedMask_examples :
+    placedMask (encode U.nil) = 2 ∧
+    placedMask (encode (U.child U.nil U.nil)) = 2 ∧
+    placedMask (encode (U.unit U.nil (U.child U.nil U.nil))) = 1 ∧
+    placedMask (encode (U.unit U.nil (U.unit U.nil U.nil))) = 0
+######## CompilerUniformJump
+-- 32 
+private theorem hR : presents (· ≤ 2) false rows
+-- 34 
+private theorem mx_inScope_mono {m n : ℕ} (hmn : m ≤ n) :
+    ∀ (p : Mx), p.inScope m → p.inScope n
+-- 52 
+theorem tail_noTargetSucc (D : Data rows E) (A : AvoidSupply rows E) :
+    ¬ rows 1 (Y E) (Y E + 1)
+-- 63 
+theorem tail_cross_rowOne (D : Data rows E) (A : AvoidSupply rows E)
+    {H u z : O} (hH : rows 1 (X E) (Y E + H))
+    (hu : u ≤ Y E) (hzlo : Y E < z) (hzhi : z ≤ Y E + H) :
+    rows 1 u z ↔ u ≤ X E ∧ rows 1 u (X E)
+-- 85 
+theorem tail_cross_noRowTwo (D : Data rows E) (A : AvoidSupply rows E)
+    (noFork : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    {H u z : O} (hH : rows 1 (X E) (Y E + H))
+    (hu : u ≤ Y E) (hzlo : Y E < z) (hzhi : z ≤ Y E + H) :
+    ¬ rows 2 u z
+-- 104 
+private theorem sameTypeN_tail_shift (D : Data rows E) (A : AvoidSupply rows E)
+    (noFork : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    {H β : O} (hH : rows 1 (X E) (Y E + H)) (hβH : β ≤ H)
+    (hS : ShiftBelowN rows 2 (Y E) β) {N : ℕ}
+    {F F' w w' : ℕ → O} (M : ℕ → Prop)
+    (hF : ∀ i < N, (M i → F i ≤ Y E ∧ F' i ≤ Y E) ∧
+      (¬ M i → F i = Y E + w i ∧ F' i = Y E + w' i))
+    (hLow : ∀ i < N, ∀ j < N, M i → M j →
+      (F i ≤ F j ↔ F' i ≤ F' j) ∧
+      ∀ k, 1 ≤ k → k ≤ 2 → (rows k (F i) (F j) ↔ rows k (F' i) (F' j)))
+    (hReach : ∀ i < N, M i →
+      ((F i ≤ X E ∧ rows 1 (F i) (X E)) ↔ (F' i ≤ X E ∧ rows 1 (F' i) (X E))))
+    (hw : ∀ i < N, ¬ M i → 0 < w i ∧ w i < β)
+    (hw' : ∀ i < N, ¬ M i → 0 < w' i ∧ w' i < β)
+    (hT : ∀ i < N, ∀ j < N, ¬ M i → ¬ M j →
+      (w i ≤ w j ↔ w' i ≤ w' j) ∧
+      ∀ k, 1 ≤ k → k ≤ 2 → (rows k (w i) (w j) ↔ rows k (w' i) (w' j))) :
+    SameTypeN rows 2 N F F'
+-- 162 /-- Feferman–Vaught decomposition across the tail boundary `Y E = E * ω + E`. -/
+private theorem tail_feferman_vaught (D : Data rows E) (A : AvoidSupply rows E)
+    (noFork : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    {H β : O} (hH : rows 1 (X E) (Y E + H)) (hβH : β ≤ H)
+    (hS : ShiftBelowN rows 2 (Y E) β) :
+    ∀ (blocks : List ℕ) (n : ℕ) (p : Mx), p.inScope (blocks.sum + n) →
+      ∀ (Low : ℕ → Bool),
+      ∃ (items : List (((ℕ → O) → Prop) × List ℕ × Mx)),
+        (∀ it ∈ items, it.2.1.length = blocks.length ∧ it.2.2.inScope (it.2.1.sum + (n + 1))) ∧
+        ∀ (γ : O), 0 < γ → γ ≤ β → ∀ (vl vh : ℕ → O),
+          (∀ i < n, Low i = true → vl i ≤ Y E) →
+          (∀ i < n, Low i = false → 0 < vh i ∧ vh i < β) →
+          (sigma rows (· ≤ 2) false (Y E + γ) p blocks (combineLH Low vl (fun i => Y E + vh i)) ↔
+           ∃ it ∈ items, it.1 vl ∧ sigma rows (· ≤ 2) false γ it.2.2 it.2.1 (snocZero n vh))
+-- 547 /-- Forward transfer along `Y E + ·` for any `k ∈ {1, 2}` given `ShiftBelowN` up to `β`. -/
+private theorem tail_shift_fwd (D : Data rows E) (A : AvoidSupply rows E)
+    (noFork : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    {H α β : O} (hH : rows 1 (X E) (Y E + H)) (hβH : β ≤ H)
+    (hS : ShiftBelowN rows 2 (Y E) β)
+    (hαpos : 0 < α) (hαβ : α ≤ β) {k : ℕ} (hk1 : 1 ≤ k) (hk2 : k ≤ 2)
+    (hrow : rows k α β) : rows k (Y E + α) (Y E + β)
+-- 590 /-- Backward transfer along `Y E + ·` (unshifting) for any `k ∈ {1, 2}` given `ShiftBelowN` up to `β`. -/
+private theorem tail_shift_bwd {α β : O} (hS : ShiftBelowN rows 2 (Y E) β)
+    (hαpos : 0 < α) (hαβ : α ≤ β) {k : ℕ} (hk1 : 1 ≤ k) (hk2 : k ≤ 2)
+    (hrow : rows k (Y E + α) (Y E + β)) : rows k α β
+-- 710 /-- **Tail shift isomorphism**: whenever `rows 1 (E * ω) (E * ω + E + H)` holds and `E * ω` has no fork (`noFork`), `u ↦ (E * ω + E) + u` is an exact `(≤, rows 1, rows 2)`-isomorphism from `[0, H]` on
+theorem tail_shift_iso (D : Data rows E) (A : AvoidSupply rows E)
+    (noFork : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    {H : O} (hH : rows 1 (X E) (Y E + H)) :
+    ∀ v ≤ H, ∀ u ≤ v, ∀ k, 1 ≤ k → k ≤ 2 →
+      (rows k (Y E + u) (Y E + v) ↔ rows k u v)
+-- 749 
+private theorem Atoms2.trans {x y x' y' x'' y'' : O}
+    (a : Atoms2 x y x' y') (b : Atoms2 x' y' x'' y'') : Atoms2 x y x'' y''
+-- 753 
+private theorem Atoms2.refl {x y : O} : Atoms2 x y x y
+-- 755 
+private theorem atoms2_rev {x y x' y' : O} (h : y < x) (h' : y' < x') : Atoms2 x y x' y'
+-- 762 
+private theorem cross_to_later2 (D : Data rows E) {k : ℕ} (_hk : 1 ≤ k) {u y : O}
+    (hu : u < E * (k : O)) (hy : E * (k : O) ≤ y) (r : rows 1 (E * (k : O)) y) :
+    (rows 1 u y ↔ rows 1 u (E * (k : O))) ∧ ¬ rows 2 u y
+-- 786 
+private theorem clipOrd_low (D : Data rows E) (K : ℕ) {z e : O} (h : z < E * (K : O)) :
+    clipOrd E e K z = z
+-- 790 
+private theorem clipOrd_middle (K : ℕ) {e d : O} (h : d < e) (he : e < E) :
+    clipOrd E e K (E * ω + d) = E * (K : O) + (e * ω + d)
+-- 795 
+private theorem clipOrd_last (K : ℕ) (e r : O) :
+    clipOrd E e K (E * ω + E + r) = E * (K : O) + (e * ω + e + r)
+-- 800 
+private theorem clipOrd_bound (D : Data rows E) {e H : O} {K : ℕ}
+    (hr : e * ω + e + H < E) {z : O} (hz : FitsOrd E e K H z) : clipOrd E e K z < E * ω
+-- 816 
+private theorem clipOrd_type (D : Data rows E) (A : AvoidSupply rows E)
+    (nfE : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    {e H : O} (De : Data rows e) (Ae : AvoidSupply rows e)
+    (nfe : ∀ z, X e < z → rows 2 (X e) z → z = Y e)
+    {K : ℕ} (hK : 1 ≤ K) (hr : e * ω + e + H < E)
+    (hBig : rows 1 (X E) (Y E + H)) (hSmall : rows 1 (X e) (Y e + H))
+    {u v : O} (hu : FitsOrd E e K H u) (hv : FitsOrd E e K H v) :
+    Atoms2 u v (clipOrd E e K u) (clipOrd E e K v)
+-- 933 /-- **General ordinal strip reflection**: given cofinal `H`-reaches below `E` (with `H < E`), a one-point extension `Y E + H + 1` is reflected into `X E`. -/
+theorem finiteStrip_step_ord (D : Data rows E) (A : AvoidSupply rows E)
+    (nfE : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    (mul : IsPrincipal (· * ·) E) (hw : ω + 1 < E)
+    {H : O} (hHE : H < E) (C : CofinalReachOrd E H)
+    (hBig : rows 1 (X E) (Y E + H)) :
+    rows 1 (X E) (Y E + H + 1)
+-- 1012 /-- **Limit-tail reach transfer**: if `rows 1 (X E) (Y E + κ)` and `rows 1 κ L` (with `0 < κ ≤ L`), then `rows 1 (X E) (Y E + L)`. -/
+theorem reach_of_kappa_reach (D : Data rows E) (A : AvoidSupply rows E)
+    (nfE : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    {κ L : O} (hκ0 : 0 < κ) (hκL : κ ≤ L)
+    (hRκ : rows 1 (X E) (Y E + κ)) (hκ_reach : rows 1 κ L) :
+    rows 1 (X E) (Y E + L)
+-- 1208 
+theorem hasZeroEdgeBool_iff {q : ℕ} : hasZeroEdgeBool q = true ↔ HasZeroEdge q
+-- 1224 
+theorem jumpLayerPos_size (c q : ℕ) : size (jumpLayerPos c q) = size c + 2 + size q
+-- 1227 
+theorem jumpLayerPos_rel {c q k i j : ℕ} (hp : 1 ≤ k) (hk : k ≤ 2)
+    (hi : i < size c + 2 + size q) (hj : j < size c + 2 + size q) :
+    rel (jumpLayerPos c q) k i j ↔
+      rel (layer c (size q)) k i j ∨
+      (size c + 2 ≤ i ∧ size c + 2 ≤ j ∧ rel q k (i - (size c + 2)) (j - (size c + 2)))
+-- 1235 
+private theorem jumpLayerPos_order {c q k i j : ℕ} (hc : pattern 2 c) (hq : pattern 2 q)
+    (hk : k ≤ 2) (hi : i < size c + 2 + size q) (hj : j < size c + 2 + size q)
+    (r : rel (jumpLayerPos c q) k i j) : i ≤ j
+-- 1246 
+theorem jumpLayerPos_pattern {c q : ℕ} (hc : pattern 2 c) (hq : pattern 2 q) :
+    pattern 2 (jumpLayerPos c q)
+-- 1348 
+theorem jumpLayerZero_size (c q : ℕ) : size (jumpLayerZero c q) = size c + 1 + size q
+-- 1351 
+theorem jumpLayerZero_rel {c q k i j : ℕ} (hp : 1 ≤ k) (hk : k ≤ 2)
+    (hi : i < size c + 1 + size q) (hj : j < size c + 1 + size q) :
+    rel (jumpLayerZero c q) k i j ↔
+      rel (layer c (size q - 1)) k i j ∨
+      (size c + 2 ≤ i ∧ size c + 2 ≤ j ∧ rel q k (i - (size c + 1)) (j - (size c + 1)))
+-- 1359 
+private theorem jumpLayerZero_order {c q k i j : ℕ} (hc : pattern 2 c) (hq : pattern 2 q)
+    (hk : k ≤ 2) (hi : i < size c + 1 + size q) (hj : j < size c + 1 + size q)
+    (r : rel (jumpLayerZero c q) k i j) : i ≤ j
+-- 1371 
+theorem jumpLayerZero_pattern {c q : ℕ} (hc : pattern 2 c) (hq : pattern 2 q) :
+    pattern 2 (jumpLayerZero c q)
+-- 1473 
+theorem jumpOp_pattern {c q : ℕ} (hc : pattern 2 c) (hq : pattern 2 q) :
+    pattern 2 (jumpOp c q)
+-- 1481 
+theorem jumpOp_hasZeroEdge {c q : ℕ} (_hc : pattern 2 c) (hq : pattern 2 q) :
+    HasZeroEdge (jumpOp c q)
+-- 1497 
+theorem jumpOp_side_epsilon {c q : ℕ} (hc : pattern 2 c) (hq : pattern 2 q) :
+    (ω : O) ^ (valueIndex (asValue (jumpOp c q) (jumpOp_pattern hc hq))) =
+      valueIndex (asValue (jumpOp c q) (jumpOp_pattern hc hq))
+-- 1538 /-- Helper: if `size q ≤ 1` and `pattern 2 q`, then `canonicalValue 2 q = 0` and `valueIndex = 0`. -/
+theorem size_le_one_value_zero {q : ℕ} (hq : pattern 2 q) (h1 : size q ≤ 1) :
+    canonicalValue 2 q = 0
+-- 1553 
+theorem size_le_one_index_zero {q : ℕ} (hq : pattern 2 q) (h1 : size q ≤ 1) :
+    valueIndex (asValue q hq) = 0
+-- 1562 /-- Assemble a cover of `jumpLayerPos c q` from an inner cover `g` of `c` in `(a, b)` and a tail cover `w` of `q` in `(b, e]` with `rows 2 a b` and `rows 1 a e`. -/
+private theorem jumpLayerPos_cover {c q : ℕ} (hq : pattern 2 q)
+    {a b e : O} {g : Fin (size c) → O} {w : Fin (size q) → O}
+    (hg : covers rows 2 c g) (hga : ∀ i, a < g i) (hgb : ∀ i, g i < b)
+    (hw : covers rows 2 q w) (hwb : ∀ i, b < w i) (hwe : ∀ i, w i ≤ e)
+    (hab : a < b) (r2 : rows 2 a b) (r1 : rows 1 a e) :
+    ∃ f : Fin (size (jumpLayerPos c q)) → O,
+      covers rows 2 (jumpLayerPos c q) f ∧ ∀ i, f i ≤ e
+-- 1631 /-- Assemble a cover of `jumpLayerZero c q` (when `¬ HasZeroEdge q`, `size q ≥ 2`) from an inner cover `g` of `c` in `(a, b)` and a tail cover `w` of `q` with `w 0 = b` and `w i ≤ e`. -/
+private theorem jumpLayerZero_cover {c q : ℕ} (_hq : pattern 2 q) (hq2 : 2 ≤ size q)
+    {a b e : O} {g : Fin (size c) → O} {w : Fin (size q) → O}
+    (hg : covers rows 2 c g) (hga : ∀ i, a < g i) (hgb : ∀ i, g i < b)
+    (hw : covers rows 2 q w) (hw0 : w ⟨0, by omega⟩ = b) (hwe : ∀ i, w i ≤ e)
+    (hab : a < b) (r2 : rows 2 a b) (r1 : rows 1 a e) :
+    ∃ f : Fin (size (jumpLayerZero c q)) → O,
+      covers rows 2 (jumpLayerZero c q) f ∧ ∀ i, f i ≤ e
+-- 1693 /-- When `¬ HasZeroEdge q`, any cover `u` of `q` can be replaced by a cover `u'` with `u' 0 = 0` and `u' i = u i` for `i > 0` (preserving the upper bound on all nodes). -/
+private theorem cover_zero_base_of_noZeroEdge {q : ℕ} (hq : pattern 2 q) (hno : ¬ HasZeroEdge q)
+    {u : Fin (size q) → O} (hu : covers rows 2 q u) :
+    let u' : Fin (size q) → O
+-- 1738 /-- **Uniform upper bound for `jumpOp c q`**: under `ExactAtom c β`, `Data`/`AvoidSupply`/`noFork` at `E = ε_(β + ω^γ)`, and `rows 1 (X E) (Y E + lhVal γ)`, the canonical value of `jumpOp c q` is at m
+theorem jumpOp_top_upper {c q : ℕ} {β : O} (S : ExactAtom c β) (hq : pattern 2 q)
+    (D : Data rows (ε_ (β + (ω : O) ^ valueIndex (asValue q hq))))
+    (A : AvoidSupply rows (ε_ (β + (ω : O) ^ valueIndex (asValue q hq))))
+    (noFork : ∀ z, X (ε_ (β + (ω : O) ^ valueIndex (asValue q hq))) < z →
+      rows 2 (X (ε_ (β + (ω : O) ^ valueIndex (asValue q hq)))) z →
+      z = Y (ε_ (β + (ω : O) ^ valueIndex (asValue q hq))))
+    (hTail : rows 1 (X (ε_ (β + (ω : O) ^ valueIndex (asValue q hq))))
+      (Y (ε_ (β + (ω : O) ^ valueIndex (asValue q hq))) + lhVal (valueIndex (asValue q hq)))) :
+    canonicalValue 2 (jumpOp c q) ≤
+      Y (ε_ (β + (ω : O) ^ valueIndex (asValue q hq))) + lhVal (valueIndex (asValue q hq))
+-- 1831 /-- **Lower-bound exclusion for `jumpOp c q`**: `jumpOp c q` cannot land on any `E' = ε_θ'` whose tail length `lhVal δ'` has `δ' < γ = valueIndex q` and `lhVal δ' < Y E'`. -/
+theorem jumpOp_ne_smaller_tail {c q : ℕ} {β : O} (S : ExactAtom c β) (hq : pattern 2 q)
+    {E' δ' : O} (D' : Data rows E') (A' : AvoidSupply rows E')
+    (noFork' : ∀ z, X E' < z → rows 2 (X E') z → z = Y E')
+    (hδ'γ : δ' < valueIndex (asValue q hq))
+    (hδ'Y : lhVal δ' < Y E')
+    (hTail' : rows 1 (X E') (Y E' + lhVal δ'))
+    (hEq' : lhVal E' = Y E' + lhVal δ')
+    (hE' : valueIndex (asValue (jumpOp c q) (jumpOp_pattern S.good hq)) = E') :
+    False
+-- 2036 /-- Every jump strictly increases the epsilon index: `ε_β < valueIndex (jumpOp c q)`. -/
+theorem jumpOp_index_gt {c q : ℕ} {β : O} (S : ExactAtom c β) (hq : pattern 2 q) :
+    ε_ β < valueIndex (asValue (jumpOp c q) (jumpOp_pattern S.good hq))
+-- 2101 
+theorem epsZero_exact : ExactAtom epsZeroCode 0
+-- 2119 /-- Helper: `noFork` for any `E = ε_θ` with `θ < segmentTop`, `Data rows E`, `AvoidSupply rows E`. -/
+private theorem noFork_of_lt_top {θ : O} (hθ : θ < segmentTop)
+    (D : Data rows (ε_ θ)) (A : AvoidSupply rows (ε_ θ)) :
+    ∀ z, X (ε_ θ) < z → rows 2 (X (ε_ θ)) z → z = Y (ε_ θ)
+-- 2138 /-- Transfinite closure of `finiteStrip_step_ord`: cofinal `H`-reaches below `E` (with `H < E`) yield `rows 1 (X E) (Y E + H)`. -/
+theorem reach_of_cofinalReachOrd {E : O} (D : Data rows E) (A : AvoidSupply rows E)
+    (nfE : ∀ z, X E < z → rows 2 (X E) z → z = Y E)
+    (mul : IsPrincipal (· * ·) E) (hw : ω + 1 < E)
+    {H : O} (hHE : H < E) (C : CofinalReachOrd E H) :
+    rows 1 (X E) (Y E + H)
+-- 2173 /-- Uniqueness of the last Cantor-normal-form exponent `γ` in `θ = β + ω^γ`. -/
+private theorem add_opow_last_unique {β₁ β₂ γ₁ γ₂ : O}
+    (heq : β₁ + (ω : O) ^ γ₁ = β₂ + (ω : O) ^ γ₂) : γ₁ = γ₂
+-- 2200 
+theorem tailExp_spec {θ : O} (hθ : 0 < θ) :
+    ∃ β : O, θ = β + (ω : O) ^ tailExp θ ∧ (ω : O) ^ tailExp θ ≤ θ
+-- 2205 
+theorem tailExp_eq_of_add_opow {β γ : O} : tailExp (β + (ω : O) ^ γ) = γ
+-- 2210 
+theorem tailExp_lt_of_between {β γ θ' : O} (h1 : β < θ') (h2 : θ' < β + (ω : O) ^ γ) :
+    tailExp θ' < γ
+-- 2223 /-- Helper: `ξ ≤ kappaVal rows ξ` for all `ξ < canonicalAnswer 2`. -/
+private theorem id_le_kappaVal {ξ : O} (hξ : ξ < canonicalAnswer 2) :
+    ξ ≤ kappaVal rows ξ
+-- 2233 /-- Helper: if `Data rows E` and `rows 1 E (Y E + H)` and `lhVal E ≤ Y E + H`, then `lhVal E = Y E + H`. -/
+private theorem lhVal_eq_of_data_tail {E H : O} (hE : E < canonicalAnswer 2)
+    (D : Data rows E) (hReach : rows 1 (X E) (Y E + H)) (hUp : lhVal E ≤ Y E + H) :
+    lhVal E = Y E + H
+-- 2266 /-- **Master strong induction below `φ(2, 0)`**: for every `0 < θ < segmentTop`, `ε_θ` has `Data`, `AvoidSupply`, exact tail reach `Y(ε_θ) + lhVal (tailExp θ)`, exact `lhVal(ε_θ) = Y(ε_θ) + lhVal (tai
+theorem eps_data_below_top (θ : O) (hθ0 : 0 < θ) (hθ : θ < segmentTop) : EpsData θ
+-- 2504 /-- **Main Uniform Jump Theorem**: for ANY exact atom `c` for `ε_β` and ANY order-two code `q` for `γ` with `β + ω^γ < φ(2, 0)`, `jumpOp c q` is an exact atom for `ε_(β + ω^γ)`. -/
+theorem jumpOp_exact {c q : ℕ} {β : O} (S : ExactAtom c β) (hq : pattern 2 q)
+    (hlt : β + (ω : O) ^ valueIndex (asValue q hq) < segmentTop) :
+    ExactAtom (jumpOp c q) (β + (ω : O) ^ valueIndex (asValue q hq))
+-- 2556 
+theorem repeatJump_exact {c q : ℕ} {β : O} (S : ExactAtom c β) (hq : pattern 2 q) (n : ℕ)
+    (hlt : β + (ω : O) ^ valueIndex (asValue q hq) * (n : O) < segmentTop) :
+    ExactAtom (repeatJump q n c) (β + (ω : O) ^ valueIndex (asValue q hq) * (n : O))
+-- 2585 /-- `compileAll` agrees with `DotCompilerEpsilonAlphabet.compile (addIndex epsZeroCode)`. -/
+theorem compileAll_eq_compile : ∀ t : Code, compileAll t = compile (addIndex epsZeroCode) t
+-- 2592 /-- Joint correctness of `compileAll` and `addIndex` for all good `Code` terms below `φ(2, 0)`. -/
+private theorem compileAll_and_addIndex_exact :
+    ∀ t : Code, t.Good →
+      (eval t < segmentTop →
+        ∃ hc : pattern 2 (compileAll t), valueIndex (asValue (compileAll t) hc) = eval t) ∧
+      (∀ c β, ExactAtom c β → β + eval t < segmentTop →
+        ExactAtom (addIndex c t) (β + eval t))
+-- 2660 /-- **Full-segment exactness below `φ(2, 0)`**: `compileAll` compiles every normalized `Code` term below `φ(2, 0)` to an exact order-two pattern code. -/
+theorem compileAll_exact : ExactBelow compileAll segmentTop
+-- 2665 /-- **Epsilon-alphabet exactness below `φ(2, 0)`**: `addIndex epsZeroCode` supplies an exact order-two code for `ε_β` uniformly in every normalized `β < φ(2, 0)`. -/
+theorem uniform_epsilon_alphabet : EpsilonAlphabet (addIndex epsZeroCode) segmentTop
+-- 2670 /-- **Surjectivity below `φ(2, 0)`**: every ordinal `x < φ(2, 0)` is realized by a normalized `Code` compiled uniformly via `compileAll`. -/
+theorem covers_phi_two_zero {x : O} (hx : x < segmentTop) :
+    ∃ t : Code, t.Good ∧ eval t = x ∧
+      ∃ hc : pattern 2 (compileAll t), valueIndex (asValue (compileAll t) hc) = x
+-- 2678 /-- **Order preservation below `φ(2, 0)`**: the syntactic comparator `less` matches the order of canonical values of `compileAll`. -/
+theorem compileAll_comparator_preserved {a b : Code} (ha : a.Good) (hb : b.Good)
+    (ba : eval a < segmentTop) (bb : eval b < segmentTop) :
+    less a b = true ↔ canonicalValue 2 (compileAll a) < canonicalValue 2 (compileAll b)
+######## DoubleTreeReqTermRankMono
+-- 57 
+theorem ofAstra_width : ∀ {z : Zone} (t : AstraA3.Term z), (ofAstra t).width = t.word.size
+-- 76 /-- Request-free `AstraA3` terms emit the exact same raw Qi rows in `DotConeForest`. -/
+theorem ofAstra_emit : ∀ {z : Zone} (t : AstraA3.Term z) (e : Regs) (st : List Fr) (j : ℕ),
+    (ofAstra t).word.emit e st j = t.word.emit e j
+-- 101 
+theorem ofAstra_rows (t : AstraA3.Roots) : (ofAstra t).rows = t.rows
+-- 104 
+theorem ofAstra_lift : ∀ {z : Zone} (t : AstraA3.Term z) (a δ : ℕ),
+    (ofAstra t).lift a δ = ofAstra t
+-- 113 /-- Lift an `DotConeForest.Term.Move [] none t u` to exact `HasRankRaw` transfer. -/
+theorem rank_of_root_move {t u : Roots} (hm : DotConeForest.Term.Move [] none t u)
+    (ht : t.Ok Top 0) {α : Ordinal.{0}} (hu : HasRankRaw u.rows α) :
+    HasRankRaw t.rows α
+-- 154 
+theorem ofAstra_astraFrames (cap : ℕ → AstraA3.Items) :
+    ∀ (d rem : ℕ) (b : AstraA3.Body),
+      ofAstra (astraFrames cap d rem b) = dotFrames (fun r => ofAstra (cap r)) d rem (ofAstra b)
+-- 163 
+theorem ofAstra_astraWrap (cap : ℕ → AstraA3.Items) (n : ℕ) (b : AstraA3.Body) :
+    ofAstra (astraWrap cap n b) = dotWrap (fun r => ofAstra (cap r)) n (ofAstra b)
+-- 169 /-- Strict monotonicity of `AstraA3.Term.eval` in the innermost body when `stem = Delta`. -/
+theorem astraFrames_eval_strict (cap : ℕ → AstraA3.Items) :
+    ∀ (d rem : ℕ) {b₁ b₂ : AstraA3.Body},
+      b₁.eval.stem = Delta →
+      b₂.eval.stem = Delta →
+      b₁.eval.val < b₂.eval.val →
+      (astraFrames cap d rem b₁).eval.val < (astraFrames cap d rem b₂).eval.val
+-- 186 
+theorem astraWrap_eval_strict (cap : ℕ → AstraA3.Items) (n : ℕ) {b₁ b₂ : AstraA3.Body}
+    (hs₁ : b₁.eval.stem = Delta) (hs₂ : b₂.eval.stem = Delta) (hlt : b₁.eval.val < b₂.eval.val) :
+    (astraWrap cap n b₁).eval.val < (astraWrap cap n b₂).eval.val
+-- 194 /-- Scoping for `dotFrames`. -/
+theorem dotFrames_ok (cap : ℕ → Items) (hcap : ∀ r d, (cap r).Ok Top d) :
+    ∀ (d rem : ℕ) (A : ℕ → Prop) (b : DotConeForest.Body),
+      b.Ok (fun r => A r ∨ d ≤ r ∧ r ≤ d + rem) (d + rem + 1) →
+      (dotFrames cap d rem b).Ok A d
+-- 218 
+theorem dotWrap_ok (cap : ℕ → Items) (hcap : ∀ r d, (cap r).Ok Top d) (n : ℕ)
+    (b : DotConeForest.Body) (hb : b.Ok (fun r => r ≤ n) (n + 1)) :
+    (dotWrap cap n b).Ok Top 0
+-- 231 
+theorem capPrefix_length (cap : ℕ → Items) : ∀ d k, (capPrefix cap d k).length = k
+-- 235 
+theorem capPrefix_getElem (cap : ℕ → Items) : ∀ d k r (hr : r < k),
+    (capPrefix cap d k)[r]'(by rw [capPrefix_length]; exact hr) = ⟨none, cap (d + r)⟩
+-- 244 
+theorem dotFrames_move (cap : ℕ → Items) :
+    ∀ (d rem : ℕ) (fs : List Cap) {b b' : DotConeForest.Body},
+      DotConeForest.Term.Move (fs ++ capPrefix cap d (rem + 1)) none b b' →
+      DotConeForest.Term.Move fs none (dotFrames cap d rem b) (dotFrames cap d rem b')
+-- 258 
+theorem dotWrap_move_req (cap : ℕ → Items) (n c : ℕ) (hc : c ≤ n) :
+    DotConeForest.Term.Move [] none
+      (dotWrap cap n (.req c .nil .nil))
+      (dotWrap cap n (.node .nil ((cap c).lift c (n + 1 - c))))
+-- 276 
+theorem gEmb_dotFrames_congr {R : ℕ → ℕ → Prop} (h0 : R 0 0) (cap : ℕ → Items)
+    (hcap : ∀ r, GEmb (k := 6) R (toGTree (cap r)) (toGTree (cap r))) :
+    ∀ (d rem : ℕ) {b₁ b₂ : DotConeForest.Body},
+      GEmb (k := 6) R (toGTree b₁) (toGTree b₂) →
+      GEmb (k := 6) R (toGTree (dotFrames cap d rem b₁)) (toGTree (dotFrames cap d rem b₂))
+-- 290 
+theorem gEmb_dotWrap_req {R : ℕ → ℕ → Prop} (h0 : R 0 0) (cap : ℕ → Items)
+    (hcap : ∀ r, GEmb (k := 6) R (toGTree (cap r)) (toGTree (cap r)))
+    (n c₁ c₂ : ℕ) (hc : R c₁ c₂) :
+    GEmb (k := 6) R
+      (toGTree (dotWrap cap n (.req c₁ .nil .nil)))
+      (toGTree (dotWrap cap n (.req c₂ .nil .nil)))
+-- 313 
+theorem ofAstra_ok : ∀ {z : Zone} (t : AstraA3.Term z) (A : ℕ → Prop) (n : ℕ),
+    (ofAstra t).Ok A n
+-- 321 
+theorem nestedTerm_ok (m n : ℕ) (x : AstraA3.Items) (c : ℕ) (hc : c ≤ n) :
+    (nestedTerm m n x c).Ok Top 0
+-- 327 
+theorem nestedTerm_rank_at (m n : ℕ) (x : AstraA3.Items) (c : ℕ) (hc : c ≤ n) :
+    HasRankRaw (nestedTerm m n x c).rows
+      (astraWrap (pickCap m x) n (.node .nil (pickCap m x c))).eval.val
+-- 354 
+theorem gEmb_ofAstra_pickCap_refl {R : ℕ → ℕ → Prop} (h0 : R 0 0) (m r : ℕ) :
+    GEmb (k := 6) R
+      (toGTree (ofAstra (pickCap m astraLeaf r)))
+      (toGTree (ofAstra (pickCap m astraLeaf r)))
+-- 365 /-- **Strict rank reversal for any `m < n` and any `R` with `R 0 0` and `R m n`.** -/
+theorem nestedTerm_rank_reversal {R : ℕ → ℕ → Prop} (h0 : R 0 0) {m n : ℕ}
+    (hmn : m < n) (hR : R m n) :
+    let t₁
+-- 387 
+theorem counter0_ok : counter0.Ok Top 0
+-- 388 
+theorem counter1_ok : counter1.Ok Top 0
+-- 390 
+theorem counter_reqTermCover : ReqTermCover counter0 counter1
+-- 393 
+theorem counter_rank_reversal :
+    ∃ α β : Ordinal.{0}, HasRankRaw counter0.rows α ∧ HasRankRaw counter1.rows β ∧ β < α
+-- 399 /-- **Main Refutation (`DOUBLETREE`):** `ReqTermCover` is **not** rank-monotone on well-scoped `DotConeForest.Roots`. -/
+theorem reqTermCover_not_rank_monotone :
+    ¬ (∀ t₁ t₂ : Roots, t₁.Ok Top 0 → t₂.Ok Top 0 → ReqTermCover t₁ t₂ →
+      ∀ α β : Ordinal.{0}, HasRankRaw t₁.rows α → HasRankRaw t₂.rows β → α ≤ β)
+-- 409 /-- **General WQO No-Go Theorem:** For **every** well-quasi-order `R` on `ℕ`, the induced typed Kruskal cover `GEmb R (toGTree ·) (toGTree ·)` fails rank monotonicity on well-scoped `DotConeForest.Roo
+theorem no_wqo_gEmb_rank_monotone (R : ℕ → ℕ → Prop) (hwqo : WellQuasiOrdered R) :
+    ¬ (∀ t₁ t₂ : Roots, t₁.Ok Top 0 → t₂.Ok Top 0 →
+      GEmb (k := 6) R (toGTree t₁) (toGTree t₂) →
+      ∀ α β : Ordinal.{0}, HasRankRaw t₁.rows α → HasRankRaw t₂.rows β → α ≤ β)
+-- 426 
+theorem astraOfOrdinary_eval_val : ∀ {z : Zone} (x : F),
+    (astraOfOrdinary (z := z) x).eval.val = x.o
+-- 436 /-- For every nonempty ordinary forest `x : F`, `nestedTerm 0 1 (astraOfOrdinary x) 0` covers `nestedTerm 0 1 (astraOfOrdinary x) 1` under `ReqTermCover` while strictly reversing raw rank. -/
+theorem ordinary_family_rank_reversal (x : F) (hx : x ≠ .nil) :
+    let t₁
+-- 479 /-- Corroborates the sub-`ε₀` innermost body values `1` (`b₁.eval.val`) and `ω` (`b₀.eval.val`) with `R1Calculator.endpoint` and `intervalCheck` (`by decide`): `endpoint 1 = 1`, `endpoint ω = ω + 1`, 
+theorem r1calc_inner_body_values :
+    endpoint n1 = n1 ∧
+    endpoint nω = .oadd n1 1 n1 ∧
+    intervalCheck n1NF nωNF = false
+######## DoubleTreeLoggedSync
+-- 67 
+theorem loggedHist_append_base (a w : ℕ) (hw : 0 < w) (m : ℕ) :
+    loggedHist a (2 * w) (by omega) m ++ [⟨a, a + w, by omega⟩] =
+      loggedHist a w hw (m + 1)
+-- 81 /-- Every `CopyStep` in a `Logged a m P₀ h R` history has anchor equal to `a`. -/
+theorem logged_steps_anchor {a m : ℕ} {P₀ R : Pat} {h : CopyHistory}
+    (t : Logged a m P₀ h R) : ∀ s ∈ h, s.a = a
+-- 93 /-- Exact characterization of the history and final length of any `Logged` run. -/
+theorem logged_hist_eq {a m : ℕ} {P₀ R : Pat} {h : CopyHistory}
+    (t : Logged a m P₀ h R) (hp2 : 2 ≤ P₀.length) (ha1 : 1 ≤ a) (ha2 : a ≤ P₀.length) :
+    h = loggedHist a (P₀.length + 1 - a) (by omega) m ∧
+    R.length + 1 = a + 2 ^ m * (P₀.length + 1 - a)
+-- 122 /-- **Exclusion of `A-R1533`:** No member `antiHist n` of `DoubleTreeLiveParentWqo`'s antichain can arise from any `Logged` run, because `antiHist n` uses distinct anchors `2` and `3`. -/
+theorem logged_ne_antiHist (n a m : ℕ) (P₀ R : Pat) :
+    ¬ Logged a m P₀ (DoubleTreeLiveParentWqo.antiHist n) R
+-- 133 /-- Every `Logged` run preserves `P₀` as a prefix of `R`. -/
+theorem logged_prefix {a m : ℕ} {P₀ R : Pat} {h : CopyHistory}
+    (t : Logged a m P₀ h R) (hp2 : 2 ≤ P₀.length) (ha1 : 1 ≤ a) (ha2 : a ≤ P₀.length) :
+    P₀ <+: R
+-- 171 /-- Exact parent characterization for `loggedHist a w hw m`. -/
+theorem histParent_loggedHist_none_of_le (a w : ℕ) (hw : 0 < w) (m j : ℕ)
+    (hj : j ≤ a + w) : histParent (loggedHist a w hw m) j = none
+-- 183 
+theorem histParent_loggedHist_none_of_gt (a w : ℕ) (hw : 0 < w) (m j : ℕ)
+    (hj : a + 2 ^ m * w < j) : histParent (loggedHist a w hw m) j = none
+-- 194 
+theorem histParent_loggedHist_prefix (a w : ℕ) (hw : 0 < w) {m₁ m₂ : ℕ} (hm : m₁ ≤ m₂)
+    {j : ℕ} (hj : j ≤ a + 2 ^ m₁ * w) :
+    histParent (loggedHist a w hw m₂) j = histParent (loggedHist a w hw m₁) j
+-- 208 /-- Exact parent of `a + r + t * w` (`1 ≤ r ≤ w`, `t < 2 ^ m`) in `loggedHist a w hw m`. -/
+theorem histParent_loggedHist_coord (a w : ℕ) (hw : 0 < w) (m r t : ℕ)
+    (hr1 : 1 ≤ r) (hr2 : r ≤ w) (ht : t < 2 ^ m) :
+    histParent (loggedHist a w hw m) (a + r + t * w) =
+      if t = 0 then none else some (a + r + (t - 2 ^ Nat.log 2 t) * w)
+-- 247 
+theorem binParent_lt {t p : ℕ} (h : binParent t = some p) : p < t
+-- 255 
+theorem histParent_loggedHist_eq_some_iff (a w : ℕ) (hw : 0 < w) (m j p : ℕ)
+    (hj : j ≤ a + 2 ^ m * w) :
+    histParent (loggedHist a w hw m) j = some p ↔
+      ∃ r t t', 1 ≤ r ∧ r ≤ w ∧ t < 2 ^ m ∧ j = a + r + t * w ∧
+        binParent t = some t' ∧ p = a + r + t' * w
+-- 288 /-- `CopyAnc` on `loggedHist a w hw m` is completely uniform in `(a, w, r)` and equals `BinAnc` within each of the `w` binomial trees. -/
+theorem copyAnc_loggedHist_coord_iff (a w : ℕ) (hw : 0 < w) (m r₁ r₂ t₁ t₂ : ℕ)
+    (hr₁ : 1 ≤ r₁ ∧ r₁ ≤ w) (hr₂ : 1 ≤ r₂ ∧ r₂ ≤ w) (_ht₁ : t₁ < 2 ^ m) (ht₂ : t₂ < 2 ^ m) :
+    CopyAnc (loggedHist a w hw m) (a + r₁ + t₁ * w) (a + r₂ + t₂ * w) ↔
+      r₁ = r₂ ∧ BinAnc t₁ t₂
+-- 341 /-- Roots of `loggedHist a w hw m` on `{0, ..., a + 2^m * w}` are exactly `0, 1, ..., a + w`. -/
+theorem rootsOf_loggedHist (a w : ℕ) (hw : 0 < w) (m : ℕ) :
+    rootsOf (loggedHist a w hw m) (a + 2 ^ m * w) = List.range (a + w + 1)
+-- 373 /-- Every pin `j ≤ a` has no children in `loggedHist a w hw m`. -/
+theorem childrenOf_loggedHist_of_le (a w : ℕ) (hw : 0 < w) (m r : ℕ) (hr : r ≤ a) :
+    childrenOf (loggedHist a w hw m) (a + 2 ^ m * w) r = []
+-- 387 
+theorem mem_binChildren_iff {m t c : ℕ} :
+    c ∈ binChildren m t ↔ c < 2 ^ m ∧ binParent c = some t
+-- 391 
+theorem binChildren_sublist {m₁ m₂ t : ℕ} (hm : m₁ ≤ m₂) :
+    (binChildren m₁ t).Sublist (binChildren m₂ t)
+-- 403 
+theorem childrenOf_loggedHist_coord (a w : ℕ) (hw : 0 < w) (m r t : ℕ)
+    (hr1 : 1 ≤ r) (hr2 : r ≤ w) (_ht : t < 2 ^ m) :
+    childrenOf (loggedHist a w hw m) (a + 2 ^ m * w) (a + r + t * w) =
+      (binChildren m t).map (fun c => a + r + c * w)
+-- 454 
+theorem binTreePins_eq (m t : ℕ) :
+    binTreePins m t = t :: ((binChildren m t).map (binTreePins m)).flatten
+-- 463 /-- Every `(buildTree (loggedHist a w hw m) M lvl (a + r + t * w)).pins` is literally `(binTreePins m t).map (fun c => a + r + c * w)`. -/
+theorem buildTree_loggedHist_pins (a w : ℕ) (hw : 0 < w) (m r : ℕ) {k : ℕ} (lvl : ℕ → Fin k)
+    (hr1 : 1 ≤ r) (hr2 : r ≤ w) :
+    ∀ t < 2 ^ m,
+      (buildTree (loggedHist a w hw m) (a + 2 ^ m * w) lvl (a + r + t * w)).pins =
+        (binTreePins m t).map (fun c => a + r + c * w)
+-- 483 /-- **Key DFS-order monotonicity:** for `m₁ ≤ m₂` and `t < 2 ^ m₁`, `binTreePins m₁ t` is a sublist of `binTreePins m₂ t`! -/
+theorem binTreePins_sublist {m₁ m₂ : ℕ} (hm : m₁ ≤ m₂) :
+    ∀ t < 2 ^ m₁, (binTreePins m₁ t).Sublist (binTreePins m₂ t)
+-- 512 /-- Every `t < 2 ^ m` appears in `binTreePins m 0`, and `binTreePins m 0` is `Nodup` and has length `2 ^ m`. -/
+theorem binAnc_zero (t : ℕ) : BinAnc 0 t
+-- 521 
+theorem mem_binTreePins_zero {m t : ℕ} : t ∈ binTreePins m 0 ↔ t < 2 ^ m
+-- 541 
+theorem binTreePins_zero_nodup (m : ℕ) : (binTreePins m 0).Nodup
+-- 552 /-- Exact formula for `derivedPins` of `loggedHist a w hw m` on `M = a + 2 ^ m * w`: singletons `[0], ..., [a]` followed by the `w` isomorphic binomial trees `r = 1, ..., w`. -/
+theorem derivedPins_loggedHist (a w : ℕ) (hw : 0 < w) (m : ℕ) {k : ℕ} (lvl : ℕ → Fin k) :
+    derivedPins (loggedHist a w hw m) (a + 2 ^ m * w) lvl =
+      List.range (a + 1) ++
+        ((List.range w).map (fun r => (binTreePins m 0).map (fun c => a + (r + 1) + c * w))).flatten
+-- 604 
+theorem copyInvariantLvl_of_k_one (D : DerivedQiDiagram 1) : CopyInvariantLvl D
+-- 608 /-- Under `CopyInvariantLvl`, `DerivedR2` collapses to equality on valid indices. -/
+theorem derivedR2_eq_of_copyInvariant {k : ℕ} {D : DerivedQiDiagram k}
+    (hinv : CopyInvariantLvl D) {i j : Fin (D.M + 1)}
+    (h : DerivedR2 D.hist D.M D.lvl i.val j.val) : i = j
+-- 625 /-- Helper: a `Sublist` of a `Nodup` list preserves index ordering. -/
+private theorem sublist_idx_lt {α : Type*} {xs ys : List α} (hsub : xs.Sublist ys)
+    (hnd : ys.Nodup) {i₁ i₂ j₁ j₂ : ℕ}
+    (hi₁ : i₁ < xs.length) (hi₂ : i₂ < xs.length) (hj₁ : j₁ < ys.length) (hj₂ : j₂ < ys.length)
+    (h1 : xs[i₁] = ys[j₁]) (h2 : xs[i₂] = ys[j₂]) (hlt : i₁ < i₂) : j₁ < j₂
+-- 706 
+theorem loggedRawMap_le {a₁ w₁ a₂ w₂ : ℕ} {ψ φ : ℕ → ℕ} {x : ℕ} (hx : x ≤ a₁) :
+    loggedRawMap a₁ w₁ a₂ w₂ ψ φ x = ψ x
+-- 710 
+theorem loggedRawMap_coord {a₁ w₁ a₂ w₂ : ℕ} (hw₁ : 0 < w₁) {ψ φ : ℕ → ℕ}
+    {r t : ℕ} (hr1 : 1 ≤ r) (hr2 : r ≤ w₁) :
+    loggedRawMap a₁ w₁ a₂ w₂ ψ φ (a₁ + r + t * w₁) = a₂ + φ r + t * w₂
+-- 721 
+private theorem binTreePins_zero_length (m : ℕ) : (binTreePins m 0).length = 2 ^ m
+-- 728 
+private theorem flatten_uniform_getElem (xs : List (List ℕ)) (sz : ℕ)
+    (hsz : ∀ l ∈ xs, l.length = sz) :
+    ∀ b off (hb : b < xs.length) (ho : off < sz) (hidx : b * sz + off < xs.flatten.length),
+      xs.flatten[b * sz + off]'hidx =
+        xs[b][off]'(by rw [hsz _ (List.getElem_mem hb)]; exact ho)
+-- 753 
+private theorem loggedHist_pinPerm_decomp {k : ℕ} (a w : ℕ) (hw : 0 < w) (m : ℕ)
+    (lvl : ℕ → Fin k) (i : Fin (a + 2 ^ m * w + 1)) :
+    let D : DerivedQiDiagram k
+-- 817 
+private theorem mod_coord_inj {a w r₁ c₁ r₂ c₂ : ℕ}
+    (h1 : 1 ≤ r₁) (h2 : r₁ ≤ w) (h3 : 1 ≤ r₂) (h4 : r₂ ≤ w)
+    (heq : a + r₁ + c₁ * w = a + r₂ + c₂ * w) : r₁ = r₂ ∧ c₁ = c₂
+-- 833 /-- **Main Diagram Lifting Lemma:** Under `CopyInvariantLvl`, any strictly increasing map `ψ` on `{0..a₁} → {0..a₂}` and `φ` on `{1..w₁} → {1..w₂}` with `m₁ ≤ m₂` and matching root levels lifts to a f
+theorem loggedHist_affineWitness {k : ℕ}
+    {a₁ w₁ m₁ a₂ w₂ m₂ : ℕ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hm : m₁ ≤ m₂)
+    {lvl₁ lvl₂ : ℕ → Fin k}
+    (hinv₁ : CopyInvariantLvl ⟨loggedHist a₁ w₁ hw₁ m₁, a₁ + 2 ^ m₁ * w₁, lvl₁⟩)
+    (hinv₂ : CopyInvariantLvl ⟨loggedHist a₂ w₂ hw₂ m₂, a₂ + 2 ^ m₂ * w₂, lvl₂⟩)
+    {ψ φ : ℕ → ℕ}
+    (hψ_lt : ∀ x ≤ a₁, ψ x ≤ a₂)
+    (hψ_sm : ∀ x y, x < y → y ≤ a₁ → ψ x < ψ y)
+    (hψ_lvl : ∀ x ≤ a₁, lvl₁ x = lvl₂ (ψ x))
+    (hφ_bd : ∀ r, 1 ≤ r → r ≤ w₁ → 1 ≤ φ r ∧ φ r ≤ w₂)
+    (hφ_sm : ∀ r₁ r₂, 1 ≤ r₁ → r₁ < r₂ → r₂ ≤ w₁ → φ r₁ < φ r₂)
+    (hφ_lvl : ∀ r, 1 ≤ r → r ≤ w₁ → lvl₁ (a₁ + r) = lvl₂ (a₂ + φ r)) :
+    let D₁ : DerivedQiDiagram k
+-- 1051 
+private theorem enc_len (x : F) (p j : ℕ) : (enc x p j).length = size x
+-- 1056 
+private theorem optMap_len {α β : Type} {f : α → Option β} {xs : List α} {ys : List β}
+    (h : optMap f xs = some ys) : ys.length = xs.length
+-- 1071 
+theorem enc_take_eq_enc_fTake (x : F) :
+    ∀ n ≤ size x, ∀ p j, (enc x p j).take n = enc (fTake n x) p j
+-- 1090 
+theorem size_fTake (x : F) : ∀ n ≤ size x, size (fTake n x) = n
+-- 1097 /-- Any prefix `P₀ <+: pat live` of length `≥ 2` is itself `pat F₀` for `F₀ = fTake (P₀.length - 2) live`. -/
+theorem prefix_of_pat_is_pat {P₀ : Pat} {live : F} (hpref : P₀ <+: pat live) (hp2 : 2 ≤ P₀.length) :
+    P₀ = pat (fTake (P₀.length - 2) live)
+-- 1111 /-- Every row in `enc x p j` has step `∈ {2, 3}` (in particular `≠ 1`) and length `≥ 5`. -/
+theorem enc_row_props (x : F) (p j : ℕ) :
+    ∀ r ∈ enc x p j, r.2 ≠ 1 ∧ 3 ≤ r.1.length
+-- 1124 /-- Every row in `pat x` has length `≥ 3`. -/
+theorem pat_row_len_ge_three (x : F) : ∀ r ∈ pat x, 3 ≤ r.1.length
+-- 1133 /-- Helper: `optMap` indexing. -/
+private theorem optMap_getElem {α β : Type} {f : α → Option β} {xs : List α} {ys : List β}
+    (h : optMap f xs = some ys) {i : ℕ} (hi : i < xs.length) :
+    ∃ y, f xs[i] = some y ∧ ys[i]'(by rw [optMap_len h]; exact hi) = y
+-- 1147 /-- Effect of `ap s [a, N, N + 1] 1 = some s'` on `fromEnd s' 3` and `s'.length`. -/
+theorem ap_estep_props {a N : ℕ} (ha1 : 1 ≤ a) {s s' : Row}
+    (hap : ap s [a, N, N + 1] 1 = some s') :
+    s'.length = s.length ∧
+    (3 ≤ s.length → fromEnd s' 3 =
+      if fromEnd s 3 < a then fromEnd s 3 else fromEnd s 3 + (N - a))
+-- 1186 /-- Effect of `ap` on `liveParent` for a row with length `≥ 3`. -/
+theorem liveParent_ap_estep {a N : ℕ} (ha1 : 1 ≤ a) {r : Row × ℕ} {s' : Row}
+    (hr3 : 3 ≤ r.1.length) (hap : ap r.1 [a, N, N + 1] 1 = some s') :
+    liveParent (s', r.2) =
+      if liveParent r < a then liveParent r else liveParent r + (N - a)
+-- 1199 /-- **Anchor lower bound for `Logged` runs on ordinary-forest tapes:** if `m ≥ 1` and `R = pat live`, then `3 ≤ a` (anchoring at `a ∈ {1, 2}` would copy a `base` row with step `1` into `enc live 0 3`,
+theorem logged_anchor_ge_three {a m : ℕ} {P₀ : Pat} {h : CopyHistory} {live : F}
+    (t : Logged a m P₀ h (pat live)) (hm : 1 ≤ m) (hp2 : 2 ≤ P₀.length)
+    (ha1 : 1 ≤ a) (ha2 : a ≤ P₀.length) : 3 ≤ a
+-- 1287 /-- One-step `Estep` live-parent shift law on `TapeParents`. -/
+theorem estep_tapeParents {a : ℕ} {P Q : Pat}
+    (hp2 : 2 ≤ P.length) (ha3 : 3 ≤ a) (ha2 : a ≤ P.length)
+    (hrow3 : ∀ r ∈ P, 3 ≤ r.1.length) (hstep : Estep a P = some Q) :
+    (∀ r ∈ Q, 3 ≤ r.1.length) ∧
+    (∀ j < P.length + 1 - a,
+      (TapeParents Q).getD ((a - 3) + (P.length + 1 - a) + j) 0 =
+        let p := (TapeParents P).getD ((a - 3) + j) 0
+        if p < a then p else p + (P.length + 1 - a))
+-- 1374 /-- **Exact multi-step `Logged` tape live-parent law:** for any `Logged a m P₀ h R` with `3 ≤ a ≤ P₀.length` and every row of `P₀` having length `≥ 3`, writing `w = P₀.length + 1 - a`: for every block
+theorem logged_tapeParents_eq {a m : ℕ} {P₀ R : Pat} {h : CopyHistory}
+    (t_run : Logged a m P₀ h R) (hp2 : 2 ≤ P₀.length) (ha3 : 3 ≤ a) (ha2 : a ≤ P₀.length)
+    (hrow3 : ∀ r ∈ P₀, 3 ≤ r.1.length) :
+    let w
+-- 1449 
+@[simp] theorem ofGTreeCol_node {c : ℕ} (l : Fin c) (cs : List (GTree c Empty)) :
+    ofGTreeCol (.node l cs) = unit (ofGForestCol cs)
+-- 1451 
+@[simp] theorem ofGForestCol_nil {c : ℕ} : ofGForestCol (c := c) [] = .nil
+-- 1452 
+@[simp] theorem ofGForestCol_cons {c : ℕ} (t : GTree c Empty) (ts : List (GTree c Empty)) :
+    ofGForestCol (t :: ts) = append (ofGTreeCol t) (ofGForestCol ts)
+-- 1466 
+@[simp] theorem treeColors_node {c : ℕ} (l : Fin c) (cs : List (GTree c Empty)) :
+    treeColors (.node l cs) = l :: forestColors cs
+-- 1468 
+@[simp] theorem forestColors_nil {c : ℕ} : forestColors (c := c) [] = []
+-- 1469 
+@[simp] theorem forestColors_cons {c : ℕ} (t : GTree c Empty) (ts : List (GTree c Empty)) :
+    forestColors (t :: ts) = treeColors t ++ forestColors ts
+-- 1472 
+theorem treeColors_length {c : ℕ} : ∀ t : GTree c Empty, (treeColors t).length = size (ofGTreeCol t)
+-- 1489 
+theorem ofGForestCol_append {c : ℕ} (L₁ L₂ : List (GTree c Empty)) :
+    ofGForestCol (L₁ ++ L₂) = append (ofGForestCol L₁) (ofGForestCol L₂)
+-- 1495 
+theorem forestColors_append {c : ℕ} (L₁ L₂ : List (GTree c Empty)) :
+    forestColors (L₁ ++ L₂) = forestColors L₁ ++ forestColors L₂
+-- 1501 
+theorem ofGForestCol_forestToGForestCol {c : ℕ} (col : ℕ → Fin c) :
+    ∀ (x : F) (off : ℕ), ofGForestCol (forestToGForestCol col off x) = x
+-- 1508 
+theorem forestColors_forestToGForestCol {c : ℕ} (col : ℕ → Fin c) (d : Fin c) :
+    ∀ (x : F) (off i : ℕ), i < size x →
+      (forestColors (forestToGForestCol col off x)).getD i d = col (off + i)
+-- 1530 
+private theorem liveAnc_lt' {P : List ℕ} {s i j : ℕ}
+    (h : DoubleTreeLiveParentWqo.LiveAnc P s i j) : i < j
+-- 1547 
+theorem colorTagPos_append_left {c : ℕ} {x y z : F} {col₁ col₂ : ℕ → Fin c}
+    (h : ColorTagPos x y col₁ (fun i => col₂ (size z + i))) :
+    ColorTagPos x (append z y) col₁ col₂
+-- 1558 
+theorem colorTagPos_append_right {c : ℕ} {x y z : F} {col₁ col₂ : ℕ → Fin c}
+    (h : ColorTagPos x y col₁ col₂) :
+    ColorTagPos x (append y z) col₁ col₂
+-- 1569 
+theorem colorTagPos_hide {c : ℕ} {x k : F} {col₁ col₂ : ℕ → Fin c}
+    (h : ColorTagPos x k col₁ (fun i => col₂ (i + 1))) :
+    ColorTagPos x (unit k) col₁ col₂
+-- 1580 
+theorem colorTagPos_join {c : ℕ} {x₁ x₂ y₁ y₂ : F} {col₁ col₂ : ℕ → Fin c}
+    (h1 : ColorTagPos x₁ y₁ col₁ col₂)
+    (h2 : ColorTagPos x₂ y₂ (fun i => col₁ (size x₁ + i)) (fun i => col₂ (size y₁ + i))) :
+    ColorTagPos (append x₁ x₂) (append y₁ y₂) col₁ col₂
+-- 1620 
+theorem colorTagPos_match {c : ℕ} {c₁ c₂ : F} {col₁ col₂ : ℕ → Fin c}
+    (hroot : col₁ 0 = col₂ 0)
+    (h : ColorTagPos c₁ c₂ (fun i => col₁ (i + 1)) (fun i => col₂ (i + 1))) :
+    ColorTagPos (unit c₁) (unit c₂) col₁ col₂
+-- 1656 
+theorem colorTagPos_congr {c : ℕ} {x y : F} {col₁ col₁' col₂ col₂' : ℕ → Fin c}
+    (h1 : ∀ i < size x, col₁ i = col₁' i) (h2 : ∀ i < size y, col₂ i = col₂' i)
+    (h : ColorTagPos x y col₁ col₂) : ColorTagPos x y col₁' col₂'
+-- 1663 
+theorem gEmb_implies_colorTagPos {c : ℕ} (d : Fin c) {t₁ t₂ : GTree c Empty}
+    (h : GEmb Empty.elim t₁ t₂) :
+    ColorTagPos (ofGTreeCol t₁) (ofGTreeCol t₂)
+      (fun i => (treeColors t₁).getD i d) (fun i => (treeColors t₂).getD i d)
+-- 1741 
+theorem gForest_emb_implies_colorTagPos {c : ℕ} (d : Fin c) {L₁ L₂ : List (GTree c Empty)}
+    (h : List.SublistForall₂ (GEmb Empty.elim) L₁ L₂) :
+    ColorTagPos (ofGForestCol L₁) (ofGForestCol L₂)
+      (fun i => (forestColors L₁).getD i d) (fun i => (forestColors L₂).getD i d)
+-- 1782 
+theorem liftTapeMap_lt {a₁ w₁ w₂ : ℕ} {g₀ : ℕ → ℕ} {i : ℕ} (hi : i < a₁ - 3) :
+    liftTapeMap a₁ w₁ w₂ g₀ i = g₀ i
+-- 1786 
+theorem liftTapeMap_block {a₁ w₁ w₂ : ℕ} (hw₁ : 0 < w₁) {g₀ : ℕ → ℕ} {j t : ℕ} (hj : j < w₁) :
+    liftTapeMap a₁ w₁ w₂ g₀ ((a₁ - 3) + j + t * w₁) = g₀ ((a₁ - 3) + j) + t * w₂
+-- 1794 
+private theorem tapeParents_prefix_getD {P R : Pat} (hpref : P <+: R) {i : ℕ}
+    (hi : i < (TapeParents P).length) :
+    (TapeParents R).getD i 0 = (TapeParents P).getD i 0
+-- 1804 
+private theorem liveAnc_lt {ps : List ℕ} {base u v : ℕ}
+    (h : LiveAnc ps base u v) : u < v
+-- 1810 
+private theorem liveAnc_prefix {P R : Pat} (hpref : P <+: R) {u v : ℕ}
+    (h : LiveAnc (TapeParents P) 3 u v) : LiveAnc (TapeParents R) 3 u v
+-- 1825 /-- **Main Live-Parent Lifting Lemma:** Given two `Logged` runs `R₁, R₂` (`3 ≤ aᵢ ≤ P₀ᵢ.length`, `m₁ ≤ m₂`, rows length `≥ 3`) and a `RawPositive P₀₁ P₀₂ g₀` fixing the anchor `g₀ (a₁ - 3) = a₂ - 3`, 
+theorem logged_rawPositive_lift
+    {a₁ m₁ a₂ m₂ : ℕ} {P₀₁ R₁ P₀₂ R₂ : Pat} {h₁ h₂ : CopyHistory}
+    (t₁ : Logged a₁ m₁ P₀₁ h₁ R₁) (t₂ : Logged a₂ m₂ P₀₂ h₂ R₂)
+    (hm : m₁ ≤ m₂)
+    (hp₁ : 2 ≤ P₀₁.length) (ha₁3 : 3 ≤ a₁) (ha₁2 : a₁ ≤ P₀₁.length)
+    (hp₂ : 2 ≤ P₀₂.length) (ha₂3 : 3 ≤ a₂) (ha₂2 : a₂ ≤ P₀₂.length)
+    (hrow₁ : ∀ r ∈ P₀₁, 3 ≤ r.1.length) (hrow₂ : ∀ r ∈ P₀₂, 3 ≤ r.1.length)
+    {g₀ : ℕ → ℕ}
+    (hg₀ : RawPositive P₀₁ P₀₂ g₀)
+    (hanchor : g₀ (a₁ - 3) = a₂ - 3) :
+    let w₁
+-- 2123 /-- Every `LoggedFull k` excludes the `A-R1533` (`DoubleTreeLiveParentWqo.antiFull`) antichain. -/
+theorem loggedFull_excludes_antiHist {k : ℕ} (P : LoggedFull k) (n : ℕ) :
+    P.diagram.hist ≠ DoubleTreeLiveParentWqo.antiHist n
+-- 2129 /-- Rank monotonicity on `LoggedFull k` (direct corollary of `Synchronized.rank`). -/
+theorem loggedFull_synchronized_rank {k : ℕ} {P Q : LoggedFull k}
+    (h : Synchronized P.toFull Q.toFull) {α β : Ordinal.{0}}
+    (hp : HasRankRaw P.tape α) (hq : HasRankRaw Q.tape β) : α ≤ β
+-- 2135 /-- Helper: WQO on any `Finite` type under equality. -/
+private theorem wqo_eq_of_finite {α : Type*} [Finite α] : WellQuasiOrdered (fun x y : α => x = y)
+-- 2148 /-- Helper: WQO on `ℕ` under `≤`. -/
+private theorem wqo_nat_le : WellQuasiOrdered (fun x y : ℕ => x ≤ y)
+-- 2162 /-- Helper: every sequence splits into an infinite subsequence satisfying `P` or `¬ P`. -/
+private theorem exists_monotone_dichotomy (P : ℕ → Prop) :
+    (∃ f : ℕ → ℕ, StrictMono f ∧ ∀ n, P (f n)) ∨
+    (∃ f : ℕ → ℕ, StrictMono f ∧ ∀ n, ¬ P (f n))
+-- 2180 /-- Helper: `derivedPins [] M lvl = List.range (M + 1)`. -/
+private theorem derivedPins_nil (M : ℕ) {k : ℕ} (lvl : ℕ → Fin k) :
+    derivedPins [] M lvl = List.range (M + 1)
+-- 2206 /-- Helper: `DoubleTreeLiveParentWqo.tags` equals `DotDoubleTreeLiveParent.tags` (hence `TapeParents (pat x) = DoubleTreeLiveParentWqo.tags x 0 3`). -/
+private theorem tapeParents_pat_eq_wqo_tags (x : F) :
+    TapeParents (pat x) = DoubleTreeLiveParentWqo.tags x 0 3
+-- 2213 /-- **MAIN WQO THEOREM (copy-invariant levels, all `k : ℕ`):** On `LoggedFull k` with `CopyInvariantLvl`, `Synchronized` is a **well-quasi-order** (and rank-monotone by `loggedFull_synchronized_rank`)
+theorem loggedFull_synchronized_wqo_copyInv (k : ℕ)
+    (seq : ℕ → LoggedFull k) (hinv : ∀ n, CopyInvariantLvl (seq n).diagram) :
+    ∃ i j, i < j ∧ Synchronized (seq i).toFull (seq j).toFull
+-- 2629 /-- **UNCONDITIONAL WQO THEOREM FOR `LoggedFull 1`:** For `k = 1` (e.g., `DotDoubleTreeLiveParentFixture`), `CopyInvariantLvl` holds automatically, so `Synchronized` is unconditionally a well-quasi-or
+theorem loggedFull_synchronized_wqo_one :
+    WellQuasiOrdered (fun P Q : LoggedFull 1 => Synchronized P.toFull Q.toFull)
+-- 2657 /-- Exact rank of `fixtureLoggedFull`: `HasRankRaw (child (star 2) 2) (ω ^ 2 + 4)`. -/
+theorem fixtureLoggedFull_rank :
+    HasRankRaw fixtureLoggedFull.tape (ω ^ (2 : Ordinal.{0}) + 4)
+-- 2677 /-- `< ε₀` `R1Calculator` corroboration (`by decide`) on the fixture's exact ordinal regime: `star 2` has rank `ω ^ 2`, `body (star 2)` (`child (star 2) 0`) has rank `ω ^ 2 + 1`, `child (star 2) 1` ha
+theorem r1calc_logged_fixture_checks :
+    R1Calculator.endpoint nOmegaSq1 = nOmegaSq1 ∧
+    R1Calculator.endpoint nOmegaSq2 = nOmegaSq2 ∧
+    R1Calculator.endpoint nOmegaSq4 = nOmegaSq4 ∧
+    R1Calculator.intervalCheck ⟨nOmegaSq1, by decide⟩ ⟨nOmegaSq1, by decide⟩ = true ∧
+    R1Calculator.intervalCheck ⟨nOmegaSq2, by decide⟩ ⟨nOmegaSq2, by decide⟩ = true ∧
+    R1Calculator.intervalCheck ⟨nOmegaSq4, by decide⟩ ⟨nOmegaSq4, by decide⟩ = true ∧
+    R1Calculator.intervalCheck ⟨nOmegaSq1, by decide⟩ ⟨nOmegaSq4, by decide⟩ = false
+######## DoubleTreeLoggedAntichain
+-- 79 
+theorem synchronized_implies_weak {k : ℕ} {P Q : Full k} (h : Synchronized P Q) :
+    WeakSynchronized P Q
+-- 97 
+private theorem loggedHist3_eq_loggedHist (m : ℕ) :
+    loggedHist3 m = loggedHist 3 1 (by omega) m
+-- 104 
+private theorem loggedHist_append_base (a w : ℕ) (hw : 0 < w) (m : ℕ) :
+    loggedHist a (2 * w) (by omega) m ++ [⟨a, a + w, by omega⟩] =
+      loggedHist a w hw (m + 1)
+-- 116 
+private theorem logged_hist_eq {a m : ℕ} {P₀ R : Pat} {h : CopyHistory}
+    (t : Logged a m P₀ h R) (hp2 : 2 ≤ P₀.length) (ha1 : 1 ≤ a) (ha2 : a ≤ P₀.length) :
+    h = loggedHist a (P₀.length + 1 - a) (by omega) m
+-- 138 /-- For every `m : ℕ`, `child .nil m` is an actual single-anchor `Logged` run from `body .nil` with anchor `3` and exact copy history `loggedHist3 m`. -/
+theorem logged_nil (m : ℕ) : Logged 3 m (body .nil) (loggedHist3 m) (child .nil m)
+-- 153 
+private theorem child_nil_length (m : ℕ) : (child .nil m).length = 2 + 2 ^ m
+-- 159 
+private theorem tapeParents_child_nil_length (m : ℕ) :
+    (TapeParents (child .nil m)).length = 2 ^ m
+-- 166 
+private theorem histParent_loggedHist3_le_four (m p : ℕ) (hp : p ≤ 4) :
+    histParent (loggedHist3 m) p = none
+-- 177 
+private theorem histParent_loggedHist3_window (m j t : ℕ) (hj : j < m)
+    (hlo : 2 ^ j ≤ t) (hhi : t < 2 ^ (j + 1)) :
+    histParent (loggedHist3 m) (4 + t) = some (4 + (t - 2 ^ j))
+-- 202 /-- Functional parent-chain induction: if `histParent h v = none` and `CopyAnc h u v`, then `u = v`. -/
+private theorem copyAnc_eq_of_parent_none {h : CopyHistory} {u v : ℕ}
+    (hp : histParent h v = none) (hanc : CopyAnc h u v) : u = v
+-- 213 /-- Functional parent-chain step: if `histParent h v = some p` and `CopyAnc h u v`, then `u = v ∨ CopyAnc h u p`. -/
+private theorem copyAnc_of_parent_some {h : CopyHistory} {u v p : ℕ}
+    (hp : histParent h v = some p) (hanc : CopyAnc h u v) : u = v ∨ CopyAnc h u p
+-- 226 
+private theorem nodup_flatten_idx_lt_of_block_lt :
+    ∀ {L : List (List ℕ)}, L.flatten.Nodup →
+      ∀ {b₁ b₂ : ℕ} (hb₁ : b₁ < L.length) (hb₂ : b₂ < L.length), b₁ < b₂ →
+      ∀ {x y : ℕ}, x ∈ L[b₁] → y ∈ L[b₂] →
+      ∀ {i j : ℕ} (hi : i < L.flatten.length) (hj : j < L.flatten.length),
+        L.flatten[i] = x → L.flatten[j] = y → i < j
+-- 275 
+private theorem nodup_flatten_idx_lt_of_same_block :
+    ∀ {L : List (List ℕ)}, L.flatten.Nodup →
+      ∀ {b : ℕ} (hb : b < L.length) {x y : ℕ},
+      (∀ {p q : ℕ} (hp : p < L[b].length) (hq : q < L[b].length),
+        L[b][p] = x → L[b][q] = y → p < q) →
+      x ∈ L[b] → y ∈ L[b] →
+      ∀ {i j : ℕ} (hi : i < L.flatten.length) (hj : j < L.flatten.length),
+        L.flatten[i] = x → L.flatten[j] = y → i < j
+-- 320 
+private theorem childrenOf_pairwise_lt (h : CopyHistory) (M r : ℕ) :
+    (childrenOf h M r).Pairwise (· < ·)
+-- 324 
+private theorem pairwise_lt_idx_lt {l : List ℕ} (hpw : l.Pairwise (· < ·))
+    {i j : ℕ} (hi : i < l.length) (hj : j < l.length) (hlt : l[i] < l[j]) : i < j
+-- 336 /-- **General DFS-order monotonicity between sibling subtrees:** if `r` is a root in `{0, ..., M}`, `c₁ < c₂` are children of `r` in `{0, ..., M}`, and `x`, `y` lie in `{0, ..., M}` with `CopyAnc h c₁
+theorem dfs_lt_of_children_lt {h : CopyHistory} {M k : ℕ} {lvl : ℕ → Fin k}
+    {r c₁ c₂ x y : ℕ} (hr : r ≤ M) (hr_root : histParent h r = none)
+    (hc₁ : c₁ ≤ M) (hp₁ : histParent h c₁ = some r)
+    (hc₂ : c₂ ≤ M) (hp₂ : histParent h c₂ = some r)
+    (hc_lt : c₁ < c₂)
+    (hxM : x ≤ M) (hx : CopyAnc h c₁ x)
+    (hyM : y ≤ M) (hy : CopyAnc h c₂ y)
+    {i j : ℕ} (hi : i < (derivedPins h M lvl).length) (hj : j < (derivedPins h M lvl).length)
+    (hix : (derivedPins h M lvl)[i] = x) (hjy : (derivedPins h M lvl)[j] = y) :
+    i < j
+-- 445 
+theorem isMarkedBool_eq_true_iff (n p : ℕ) : isMarkedBool n p = true ↔ isMarked n p
+-- 452 
+theorem antiLvl_val_eq_one_iff (k : ℕ) (hk : 2 ≤ k) (n p : ℕ) :
+    (antiLvl k hk n p).val = 1 ↔ isMarked n p
+-- 484 
+private theorem histParent_xPin (n i : ℕ) (hi : i < n + 4) :
+    histParent (loggedHist3 (n + 4)) (xPin i) = some 4
+-- 491 
+private theorem histParent_bPin (n i : ℕ) (hi : i < n + 3) :
+    histParent (loggedHist3 (n + 4)) (bPin i) = some (xPin i)
+-- 504 
+private theorem histParent_cPin (n i : ℕ) (hi : i < n + 2) :
+    histParent (loggedHist3 (n + 4)) (cPin i) = some (bPin i)
+-- 520 
+private theorem marked_ge_five {n p : ℕ} (hp : isMarked n p) : 5 ≤ p
+-- 529 
+private theorem marked_le_tape_len {n p : ℕ} (hp : isMarked n p) :
+    p ≤ 2 + 2 ^ (n + 4)
+-- 563 
+private theorem marked_no_strict_anc_of_xPin {n u i : ℕ} (hi : i < n + 4)
+    (hu : isMarked n u) (hne : u ≠ xPin i)
+    (hanc : CopyAnc (loggedHist3 (n + 4)) u (xPin i)) : False
+-- 572 
+private theorem marked_strict_anc_of_bPin {n u i : ℕ} (hi : i < n + 3)
+    (hu : isMarked n u) (hne : u ≠ bPin i)
+    (hanc : CopyAnc (loggedHist3 (n + 4)) u (bPin i)) : u = xPin i
+-- 581 
+private theorem marked_strict_anc_of_cPin {n u i : ℕ} (hi : i < n + 2)
+    (hu : isMarked n u) (hne : u ≠ cPin i)
+    (hanc : CopyAnc (loggedHist3 (n + 4)) u (cPin i)) : u = bPin i ∨ u = xPin i
+-- 592 /-- Any 3-element strict `CopyAnc` chain of marked pins in `loggedHist3 (n + 4)` must be `(xPin 0, bPin 0, cPin 0)` or `(xPin (n + 1), bPin (n + 1), cPin (n + 1))`. -/
+private theorem marked_chain3_eq {n u v w : ℕ}
+    (hu : isMarked n u) (hv : isMarked n v) (hw : isMarked n w)
+    (huv_ne : u ≠ v) (hvw_ne : v ≠ w)
+    (huv : CopyAnc (loggedHist3 (n + 4)) u v)
+    (hvw : CopyAnc (loggedHist3 (n + 4)) v w) :
+    (u = xPin 0 ∧ v = bPin 0 ∧ w = cPin 0) ∨
+    (u = xPin (n + 1) ∧ v = bPin (n + 1) ∧ w = cPin (n + 1))
+-- 613 
+private theorem xPin_lt_iff {i j : ℕ} : xPin i < xPin j ↔ i < j
+-- 624 
+private theorem xPin_inj {i j : ℕ} (h : xPin i = xPin j) : i = j
+-- 632 /-- **MAIN ANTICHAIN THEOREM (even without `DerivedR2`):** `WeakSynchronized (antiLogged k hk n₁).toFull (antiLogged k hk n₂).toFull` forces `n₁ = n₂`. -/
+theorem antiLogged_weakSynchronized_eq (k : ℕ) (hk : 2 ≤ k) {n₁ n₂ : ℕ}
+    (hsync : WeakSynchronized (antiLogged k hk n₁).toFull (antiLogged k hk n₂).toFull) :
+    n₁ = n₂
+-- 950 /-- **Corollary:** `DotDoubleTreeLiveParent.Synchronized` on `antiLogged k hk` is discrete. -/
+theorem antiLogged_synchronized_eq (k : ℕ) (hk : 2 ≤ k) {n₁ n₂ : ℕ}
+    (hsync : Synchronized (antiLogged k hk n₁).toFull (antiLogged k hk n₂).toFull) :
+    n₁ = n₂
+-- 958 /-- **Failure of WQO on actual single-anchor `Logged` runs for every `k ≥ 2`:** `DotDoubleTreeLiveParent.Synchronized` is NOT a well-quasi-order on `LoggedFull k` whenever `k ≥ 2` (and likewise for `W
+theorem loggedFull_synchronized_not_wqo (k : ℕ) (hk : 2 ≤ k) :
+    ¬ WellQuasiOrdered (fun P Q : LoggedFull k => Synchronized P.toFull Q.toFull)
+-- 964 
+theorem loggedFull_weakSynchronized_not_wqo (k : ℕ) (hk : 2 ≤ k) :
+    ¬ WellQuasiOrdered (fun P Q : LoggedFull k => WeakSynchronized P.toFull Q.toFull)
+-- 972 /-- **Sharpness of `CopyInvariantLvl`:** every `antiLogged k hk n` violates copy-invariance of level tags across the first copy step (pin `4` has level `0`, its copy `5 = xPin 0` has level `1`). -/
+theorem antiLogged_not_copyInvariant (k : ℕ) (hk : 2 ≤ k) (n : ℕ) :
+    (antiLogged k hk n).diagram.lvl 4 ≠ (antiLogged k hk n).diagram.lvl 5
+-- 985 /-- Exact raw rank of `antiLogged k hk n`: `HasRankRaw (child .nil (n + 4)) (2 ^ (n + 4))`. -/
+theorem antiLogged_rank (k : ℕ) (hk : 2 ≤ k) (n : ℕ) :
+    HasRankRaw (antiLogged k hk n).tape ((2 ^ (n + 4) : ℕ) : Ordinal.{0})
+-- 995 
+theorem r1calc_antichain_checks :
+    R1Calculator.endpoint n16 = n16 ∧
+    R1Calculator.endpoint n32 = n32 ∧
+    R1Calculator.endpoint n64 = n64 ∧
+    R1Calculator.intervalCheck ⟨n16, by decide⟩ ⟨n16, by decide⟩ = true ∧
+    R1Calculator.intervalCheck ⟨n32, by decide⟩ ⟨n32, by decide⟩ = true ∧
+    R1Calculator.intervalCheck ⟨n64, by decide⟩ ⟨n64, by decide⟩ = true ∧
+    R1Calculator.intervalCheck ⟨n16, by decide⟩ ⟨n32, by decide⟩ = false

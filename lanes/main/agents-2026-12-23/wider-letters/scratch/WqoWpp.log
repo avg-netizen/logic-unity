@@ -1,0 +1,50 @@
+def LogicUnity.CrossRepo.BOPath.Above.Product.inscribe : (ℕ → ℕ → Pat) → Pat → (ℕ → Pat) → ℕ → Pat :=
+fun A V => Product.attach (writeAt A V)
+def LogicUnity.CrossRepo.BOPath.Above.Product.atBlock : Pat → ℕ → ℕ → Pat :=
+fun V => extendBy V pairAt
+def LogicUnity.CrossRepo.BOPath.Above.Product.movePosition : (ℕ → Pat) → ℕ → Pat :=
+fun T j =>
+  Product.attach (atBlock []) T j ++
+    [readAt j (j + List.length (Product.attach pairAt T j)) (j + List.length (Product.attach (atBlock []) T j))]
+def LogicUnity.CrossRepo.BOPath.Above.Product.relabel : ℕ → ℕ → Pat → List (Row × ℕ) :=
+fun pivot d V => List.map (mapRow (jump pivot d)) V
+def LogicUnity.TrackA.Raw.sh : ℕ → ℕ → ℕ → ℕ :=
+fun a d x => if x < a then x else x + d
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/wider-letters/scratch/WqoWpp.lean:26:7: error(lean.unknownIdentifier): Unknown constant `Lifts.Segment`
+structure LogicUnity.CrossRepo.BOPath.Above.Product.Segment (T : ℕ → Pat) : Prop
+number of parameters: 1
+fields:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.head : ∀ (j : ℕ),
+      4 < j → ∃ R, T j = BOGainMultiplication.stub j :: R
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.shift : ∀ (j : ℕ),
+      4 < j → ∀ (c : ℕ), 4 < c → c ≤ j → ∀ (d : ℕ), liftAt c d (T j) = T (j + d)
+constructor:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.mk {T : ℕ → Pat}
+    (head : ∀ (j : ℕ), 4 < j → ∃ R, T j = BOGainMultiplication.stub j :: R)
+    (shift : ∀ (j : ℕ), 4 < j → ∀ (c : ℕ), 4 < c → c ≤ j → ∀ (d : ℕ), liftAt c d (T j) = T (j + d)) : Segment T
+structure LogicUnity.CrossRepo.BOPath.Above.Product.Jumps (T : ℕ → Pat)
+  (F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝) : Prop
+number of parameters: 2
+parents:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.toSegment : Segment T
+fields:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.head : ∀ (j : ℕ),
+      4 < j → ∃ R, T j = BOGainMultiplication.stub j :: R
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment.shift : ∀ (j : ℕ),
+      4 < j → ∀ (c : ℕ), 4 < c → c ≤ j → ∀ (d : ℕ), liftAt c d (T j) = T (j + d)
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.normal : IsNormal F
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.eps : EpsilonRange F
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.step : Takes T F
+constructor:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps.mk {T : ℕ → Pat}
+    {F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝}
+    (toSegment : Segment T) (normal : IsNormal F) (eps : EpsilonRange F) (step : Takes T F) : Jumps T F
+field notation resolution order:
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps, LogicUnity.CrossRepo.BOPath.Above.Product.Segment
+inductive LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir : Type
+number of parameters: 0
+constructors:
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir.l : Dir
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir.r : Dir
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir.c : Dir
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir.s : Dir

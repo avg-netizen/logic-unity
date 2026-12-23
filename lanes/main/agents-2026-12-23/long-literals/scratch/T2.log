@@ -1,0 +1,10 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/long-literals/scratch/T2.lean:30:15: warning: Variable name `c` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+1 [(pure, 1)] nested-leaf 0 equal 1
+2 [(pure, 2), (self, 1)] nested-leaf 0 equal 3
+3 [(pure, 6), (cut, 4), (self, 3)] nested-leaf 0 equal 10
+4 [(pure, 24), (cut, 32), (self, 13)] nested-leaf 0 equal 38
+5 [(pure, 120), (cut, 224), (self, 69)] nested-leaf 0 equal 146

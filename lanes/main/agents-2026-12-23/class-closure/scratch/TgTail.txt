@@ -1,0 +1,11 @@
+/-- tapes of the recursive class with linked rows, by rows -/
+def _root_.main (a : List String) : IO Unit := do
+  let m := (a.headD "4").toNat!
+  let mut L := [stem]
+  for i in List.range m do
+    L := (L.flatMap ext).filter fun Q => (Q.drop 3).all formOK
+    let mut n := 0
+    for P in L do
+      if (reader.run (P.drop 3)).isSome then IO.println (sh P); n := n+1
+    IO.eprintln s!"# {i+4} rows: {L.length}, tree {n}"
+    (← IO.getStdout).flush

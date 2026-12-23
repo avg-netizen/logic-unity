@@ -1,0 +1,488 @@
+######## RoadCrossRootWqoEcall 
+/-- After copy steps the last row is a limit row that points above the stem, and call `n` is a block of rank `g n`. -/
+def Later (V : Pat) (g : ℕ → O) : Prop :=
+  ∃ D p, MP V (D++[nodeRow p ((stem++D).length+1)]) ∧ 4 ≤ p ∧ p < (stem++D).length+1 ∧
+    ∀ n, ∃ X, E (stem++(D++[nodeRow p ((stem++D).length+1)])) (n+1) = some (stem++X) ∧ Block X (g n)
+/-- After copy steps the last row points at the stem, over a block of rank `d`. -/
+def First (V : Pat) (d : O) : Prop := ∃ D, MP V (D++[nodeRow 3 ((stem++D).length+1)]) ∧ Block D d
+theorem LaterRow.later (h : LaterRow V f) : Later V (fun n => ω^f n)
+theorem FirstRow.first (h : FirstRow V c) : First V (ω^c)
+theorem Later.before (h : MP V W) (l : Later W g) : Later V g
+theorem First.before (h : MP V W) (l : First W d) : First V d
+theorem Later.congr (l : Later V g) (e : ∀ n, g n = f n) : Later V f
+/-- **The calls under a layer.** `law`: the rank of the layer over a block of rank `x` is `φ x`. -/
+theorem Later.layer (l : Later V g) (u : Block U a) (k : Block V b) (law : ∀ ⦃X x⦄, Block X x → Block (layer pivot U X) (φ x)) :
+    Later (layer pivot U V) (fun n => φ (g n))
+theorem Later.mul (l : Later V g) (u : Block U x) (k : Block V b) : Later (product U V) (fun n => x*g n)
+theorem First.mul (l : First V d) (u : Block U x) (k : Block V b) : First (product U V) (x*d)
+/-- **A letter with the calls `g`.** -/
+theorem Later.letter (l : Later X g) (s : Advances T F) (h : Block U (F a)) (pos : 0 < U.length) (k : Block X b) :
+    Later (U++placed T X (slot U)) (fun n => F (a+g n))
+/-- The row that closes a word: its calls repeat the word. -/
+theorem closed_calls (h : Block (U++V) b) (lu : 0 < U.length) (l : 0 < V.length) (r : ∀ n, Block (sequence U V (2^(n+1))) (g n)) :
+    Later (closeAt U V) g
+/-- **A letter whose last row points at the stem**, over a block of rank `d`. -/
+theorem First.letter (l : First X d) (s : Advances T F) (h : Block U (F a)) (pos : 0 < U.length) (k : Block X b) :
+    Later (U++placed T X (slot U)) (fun n => F (a+d*((2^(n+1) : ℕ) : O)))
+theorem mp_or (k : Block V b) (ne : V ≠ []) : (∃ W, Raw.case (stem++V) = .M ∧ Raw.M (stem++V) = some (stem++W)) ∨
+    ∃ D p, V = D++[nodeRow p ((stem++D).length+1)] ∧ 3 ≤ p ∧ p < (stem++D).length+1
+/-- **Every block with at least one row is of one of the two kinds.** -/
+theorem later_or_first (k : Block V b) (ne : V ≠ []) : (∃ g, Later V g) ∨ ∃ d, First V d
+/-- `ω^ω^…^x` with `k` powers of ω. -/
+noncomputable def tw : ℕ → O → O
+  | 0, x => x
+  | k+1, x => ω^tw k x
+theorem tw_grow (h : x < ω^x) : ∀ k, tw k x < ω^tw k x
+/-- The step of the self-powers. -/
+theorem self_tw (h : x < ω^x) (k : ℕ) : tw (k+2) x^tw (k+2) x = tw (k+3) x
+theorem height_tw (h : x < ω^x) (e : a^a = tw 2 x) : ∀ k, diagonalHeight a (k+1) = tw (k+2) x
+theorem pow_pos_ex (n : ℕ) : ∃ k, 2^(n+1) = k+1
+/-- The calls of the ε-jump over any block. -/
+theorem advance_calls (h : Block U a) (pos : 0 < U.length) : Later (Product.advance U) (fun n => diagonalHeight a (2^(n+1)))
+/-- **The ε-jump after a block of rank `ε_a`**: call `n` has the rank `ω^ω^…^(ε_a·2)` with `2^(n+1)+1` powers of ω. -/
+theorem eps_calls (h : Block U (ε_ a)) (pos : 0 < U.length) : Later (U++epsStep (slot U)) (fun n => tw (2^(n+1)+1) (ε_ a*2))
+/-- **The ε-jump after the block of rank ω**: at `ε₀` call `n` has the rank `ω^ω^…^ω`, a tower of `2^(n+1)+1` numbers ω. -/
+theorem eps0_calls : Later (Product.advance atomRows) (fun n => tw (2^(n+1)+1) 1)
+theorem mp_tie (h : MP V W) (c : Raw.case (stem++W) = .limit) : ∃ k, tie k (stem++V) = stem++W
+/-- **The sequence along the tape**: entry `n` has the rank `g n`. -/
+theorem Later.seq (l : Later V g) (r : Ranked (stem++V)) (n : ℕ) : HasRankRaw (seqT (stem++V) r n) (g n)
+/-- **The sequence of the names**, if the tape is in the cone of a chain root. -/
+theorem Later.names {u : CNam} (l : Later V g) (k : Block V b) (w : ∃ m, Reaches (family epsStep m) (stem++V)) (e : u.ord = b) (n : ℕ) :
+    (CNam.fs u n).ord = g n
+######## RoadCrossRootWqoEcut 
+/-- The number of the entry in mathlib's sequence. -/
+def ix (n : ℕ) : ℕ := 2^(n+1)-1
+theorem ix_succ (n : ℕ) : ix n+1 = 2^(n+1)
+/-- What the block `cutW e` does, by the kind of `e` in mathlib. -/
+def CutDoes (e : ONote) : Prop := match e.fundamentalSequence with
+  | .inl none => cutW e = []
+  | .inl (some c) => FirstRow (cutW e) c.repr
+  | .inr f => LaterRow (cutW e) (fun n => (f (ix n)).repr)
+theorem LaterRow.congr {f g : ℕ → O} (l : LaterRow V f) (e : ∀ n, f n = g n) : LaterRow V g
+theorem atom_one : Block atomRows ((ω:O)^(1:O))
+/-- One factor `ω^ω^g`. -/
+theorem one_block (g : ONote) (h : g.NF) : Block (layer 1 atomRows (cutW g)) ((ω:O)^((ω:O)^g.repr))
+/-- The calls of one factor. -/
+theorem one_does (g : ONote) (h : g.NF) (ih : CutDoes g) : match g.fundamentalSequence with
+theorem oadd_repr (e : ONote) (m : ℕ+) (r : ONote) : (ONote.oadd e m r).repr = ω^e.repr*((m:ℕ):O)+r.repr
+theorem copies_blk (g : ONote) (h : g.NF) (m : ℕ) : Block (copies 4 (layer 1 atomRows (cutW g)) m) ((ω:O)^((ω:O)^g.repr*(m:O)))
+theorem cut_split (g : ONote) (m : ℕ) : copies 4 (layer 1 atomRows (cutW g)) (m+1) = product (copies 4 (layer 1 atomRows (cutW g)) m) (layer 1 atomRows (cutW g))
+theorem copies_none (V : Pat) : copies 4 V 0 = []
+theorem copies_uno (g : ONote) : copies 4 (layer 1 atomRows (cutW g)) 1 = layer 1 atomRows (cutW g)
+/-- **The calls of the literal letters.** -/
+theorem cutW_does : ∀ e : ONote, e.NF → CutDoes e
+theorem cutW_first {e c : ONote} (h : e.NF) (q : e.fundamentalSequence = .inl (some c)) : First (cutW e) ((ω:O)^c.repr)
+theorem cutW_later {e : ONote} {f : ℕ → ONote} (h : e.NF) (q : e.fundamentalSequence = .inr f) : Later (cutW e) (fun n => (ω:O)^(f (ix n)).repr)
+######## RoadCrossRootWqoEdesc 
+/-- After the copy steps, call `n` of `stem++V` is a block of rank `x`. -/
+def Call (V : Pat) (n : ℕ) (x : O) : Prop := ∃ g, Later V g ∧ g n = x
+theorem Later.call (l : Later V g) (n : ℕ) : Call V n (g n)
+theorem Call.cast (h : Call V n x) (e : x = y) : Call V n y
+/-- The rank of a call is determined by the tape. -/
+theorem Call.seq (h : Call V n x) (r : Ranked (stem++V)) : HasRankRaw (seqT (stem++V) r n) x
+theorem Call.unique (h : Call V n x) (k : Call V n y) (r : Ranked (stem++V)) : x = y
+theorem Call.letter (h : Call X n x) (s : Advances T G) (hU : Block U (G a)) (pos : 0 < U.length) (k : Block X b) :
+    Call (U++placed T X (slot U)) n (G (a+x))
+theorem Call.mul (h : Call V n x) (u : Block U a) (k : Block V b) : Call (product U V) n (a*x)
+/-- Calls go down. -/
+theorem Call.lt (h : Call V n x) (k : Block V b) : x < b
+/-- **The call of a step** `S_i(p,q,·)` that follows a block of rank `z`: call `n` of the block of `q` replaces `q`. -/
+theorem Call.head {P Q : Pat} {p q z : O} (h : Call Q n x) (hP : Block P p) (hQ : Block Q q) (i : ℕ)
+    (hU : Block U z) (e : (ω:O)^z = z) (pos : 0 < U.length) :
+    Call (U ++ stp i P Q (slot U)) n (nextOf (level p (stage εF i) x) z)
+/-- The next point above `p`. -/
+theorem next_first (F : O → O) (hF : IsNormal F) (eF : EpsilonRange F) (p q : O) : nextOf (level p F q) p = sectionAfter F p q 0
+/-- The next point of a smaller coefficient after a point of `q`. -/
+theorem next_lower (F : O → O) (hF : IsNormal F) (eF : EpsilonRange F) {p q x z : O} (l : x < q) (pz : p < z) (m : z ∈ Set.range (level p F q)) :
+    nextOf (level p F x) z = sectionAfter F p x (z+1)
+def mkN (e : ONote) : NONote := if h : e.NF then ⟨e,h⟩ else 0
+theorem mkN_repr {e : ONote} (h : e.NF) : (mkN e).repr = e.repr
+/-- What a call does with a sum of digits. -/
+inductive Act
+  | head
+  | succ (s : Cnf)
+  | new (s : Cnf)
+  | no
+/-- One more digit in front. -/
+def Act.cons (d : Option Expr × NONote) : Act → Act
+  | .head => .head
+  | .succ s => .succ (d::s)
+  | .new s => .new (d::s)
+  | .no => .no
+/-- The last digit `ω^(o+e)`; `r`: the answer if `e = 0`. -/
+def lastA (o : Option Expr) (e : NONote) (n : ℕ) (r : Act) : Act := match e.1.fundamentalSequence with
+  | .inl none => r
+  | .inl (some c) => .new (List.replicate (2^(n+1)) (o,mkN c))
+  | .inr f => .new [(o,mkN (f (ix n)))]
+/-- The answer for the last digit `ω^w = w`. -/
+def ptA : Option Expr → Act
+  | none => .no
+  | some v => .new [(some v,0)]
+/-- The answer for a point from the answers for its sum and its coefficient. -/
+def mvA (i : ℕ) (u v : Expr) (q : Option Expr) : Act → Option Expr
+  | .no => none
+  | .new s => some (.move i u v s)
+  | .head => q.map fun q => .move i u q []
+  | .succ s => q.map fun q => .move i u q [(some (.move i u v s),0),(none,0)]
+/-- **Call `n` of the canonical tape of an expression, as an expression.** -/
+def seqE : Expr → ℕ → Option Expr
+  | .seed, _ => none
+  | .move i u v s, n => mvA i u v (seqE v n) (seqS s n)
+/-- The same for a sum. -/
+def seqS : Cnf → ℕ → Act
+  | [], _ => .head
+  | (none,e)::t, n => if t.isEmpty then lastA none e n (.succ []) else (seqS t n).cons (none,e)
+  | (some w,e)::t, n => if t.isEmpty then lastA (some w) e n (ptA (seqE w n)) else (seqS t n).cons (some w,e)
+/-- The path of the last letters ends at the seed. -/
+def toSeed : Expr → Bool
+  | .seed => true
+  | .move _ _ v s => match lastS s with
+    | some b => b
+    | none => toSeed v
+/-- `none`: the path goes on in the coefficient. -/
+def lastS : Cnf → Option Bool
+  | [] => none
+  | (none,e)::t => if t.isEmpty then (if e.1 = 0 then none else some false) else lastS t
+  | (some w,e)::t => if t.isEmpty then some (if e.1 = 0 then toSeed w else false) else lastS t
+theorem sum_append (F : O → O) : ∀ s t : Cnf, cnfVal F (s++t) = cnfVal F s + cnfVal F t
+theorem sum_copies (F : O → O) (o : Option Expr) (e : NONote) : ∀ k : ℕ, cnfVal F (List.replicate k (o,e)) = ω^optExp F o e*(k:O)
+theorem sum_single (F : O → O) (o : Option Expr) (e : NONote) : cnfVal F [(o,e)] = ω^optExp F o e
+theorem blkWS_append (T : ℕ → Pat) : ∀ (s t : Cnf) (U : Pat), blkWS T U (s++t) = blkWS T (blkWS T U s) t
+theorem fs_zero {e : ONote} (h : e.fundamentalSequence = .inl none) : e = 0
+theorem fs_succ {e c : ONote} (N : e.NF) (h : e.fundamentalSequence = .inl (some c)) : c.NF
+theorem fs_lim {e : ONote} {f : ℕ → ONote} (N : e.NF) (h : e.fundamentalSequence = .inr f) (i : ℕ) : (f i).NF
+/-- The block of a digit. -/
+def dig : Option Expr → NONote → Pat
+  | none, e => cutW e.1
+  | some w, e => product (blkW w) (cutW e.1)
+theorem dig_block : ∀ (o : Option Expr) (e : NONote), Block (dig o e) (ω^optExp εF o e)
+theorem blkWS_cons (T : ℕ → Pat) (U : Pat) (o : Option Expr) (e : NONote) (t : Cnf) :
+    blkWS T U ((o,e)::t) = blkWS T (U++placed T (dig o e) (slot U)) t
+theorem dig_first (o : Option Expr) {e : NONote} {c : ONote} (h : e.1.fundamentalSequence = .inl (some c)) :
+    First (dig o e) (ω^optExp εF o (mkN c))
+theorem dig_later (o : Option Expr) {e : NONote} {f : ℕ → ONote} (h : e.1.fundamentalSequence = .inr f) (n : ℕ) :
+    Call (dig o e) n (ω^optExp εF o (mkN (f (ix n))))
+/-- What an answer for a sum says of the tape. -/
+def SumOk (s : Cnf) (n : ℕ) : Act → Prop
+  | .new s' => ∀ {T : ℕ → Pat} {G : O → O} {U : Pat} {a : O}, Jumps T G → Block U (G a) → 0 < U.length →
+      Call (blkWS T U s) n (G (a + cnfVal εF s'))
+  | .succ s' => s = s'++[(none,0)]
+  | .head => s = []
+  | .no => True
+theorem SumOk.cons {A : Act} (o : Option Expr) (e : NONote) (h : SumOk t n A) (ne : t ≠ []) : SumOk ((o,e)::t) n (A.cons (o,e))
+theorem lastA_ok (o : Option Expr) (e : NONote) (n : ℕ) {r : Act} (h : e = 0 → SumOk [(o,e)] n r) : SumOk [(o,e)] n (lastA o e n r)
+/-- **The calls of the canonical tape of an expression.** -/
+theorem seqE_call : ∀ (w : Expr) (n : ℕ) {v : Expr}, seqE w n = some v → Call (blkW w) n (v.val εF)
+theorem seqS_call : ∀ (s : Cnf) (n : ℕ), SumOk s n (seqS s n)
+/-- The path ends in the same way. -/
+def SameEnd : Option Bool → Act → Prop
+  | none, .head => True
+  | none, .succ _ => True
+  | some true, .no => True
+  | some false, .new _ => True
+  | _, _ => False
+theorem SameEnd.cons {r : Option Bool} {A : Act} (d : Option Expr × NONote) (h : SameEnd r A) : SameEnd r (A.cons d)
+theorem lastA_end (o : Option Expr) (e : NONote) (n : ℕ) {r : Act} {b : Option Bool} (h : e.1 = 0 → SameEnd b r) :
+    SameEnd (if e.1 = 0 then b else some false) (lastA o e n r)
+theorem seqE_end : ∀ (w : Expr) (n : ℕ), seqE w n = none ↔ toSeed w = true
+theorem seqS_end : ∀ (s : Cnf) (n : ℕ), SameEnd (lastS s) (seqS s n)
+/-- **There is no answer exactly if the path of the last letters ends at the seed**, for one `n` or for all. -/
+theorem seqE_none (w : Expr) (n : ℕ) : seqE w n = none ↔ toSeed w = true
+/-- The canonical tape of `ε_x`, `x` the value of the sum. -/
+def idxT (s : Cnf) : Pat := blkWS epsStep (Product.advance atomRows) s
+theorem idxT_desc (D : Desc) : tapeW D = idxT D.sum
+theorem idxT_block (s : Cnf) : Block (idxT s) (ε_ (cnfVal εF s)) ∧ 0 < (idxT s).length
+/-- **`ε_x[n] = ε_(x[n])` at limits `x`.** -/
+theorem idx_new (h : seqS s n = .new s') : Call (idxT s) n (ε_ (cnfVal εF s'))
+/-- **At a successor**: a tower with top `ε_a·2`. -/
+theorem idx_succ (h : seqS s n = .succ s') : Call (idxT s) n (tw (2^(n+1)+1) (ε_ (cnfVal εF s')*2))
+/-- **At `ε₀`**: a tower of ω. -/
+theorem idx_zero (n : ℕ) : Call (idxT []) n (tw (2^(n+1)+1) 1)
+######## RoadCrossRootWqoEterm 
+/-- After copy steps `P` is a limit tape, and its call `n` has the rank `x`. -/
+inductive CallAt : Pat → ℕ → O → Prop
+  | here {P Q : Pat} {n : ℕ} {x : O} : Raw.case P = .limit → rawStep P n = some Q → HasRankRaw Q x → CallAt P n x
+  | copy {P Q : Pat} {n : ℕ} {x : O} : Raw.case P = .M → Raw.M P = some Q → CallAt Q n x → CallAt P n x
+theorem CallAt.cast (h : CallAt P n x) (e : x = y) : CallAt P n y
+theorem CallAt.spec (h : CallAt P n x) : ∃ k Q, Raw.case (tie k P) = .limit ∧ rawStep (tie k P) n = some Q ∧ HasRankRaw Q x
+/-- **The entry of the sequence.** -/
+theorem CallAt.seq (h : CallAt P n x) (r : Ranked P) : HasRankRaw (seqT P r n) x
+theorem MP.callAt (h : MP V W) (l : CallAt (stem++W) n x) : CallAt (stem++V) n x
+theorem Call.callAt (h : Call V n x) : CallAt (stem++V) n x
+/-- **The calls of `x·ω`.** -/
+theorem First.callAt (h : First V d) (n : ℕ) : CallAt (stem++V) n (d*((2^(n+1) : ℕ) : O))
+/-- **The calls of a sum** are those of its last part. -/
+theorem CallAt.sum (h : CallAt P n x) (eq : P = base++D) (u : Valid U) (su : Stable U) (ru : HasRankRaw U b) (v : Valid P) (iso : Isolated D) :
+    CallAt (inflate U D) n (b+x)
+/-- The term of a notation. -/
+def noteTy : ONote → Ty
+  | .zero => .num 0
+  | .oadd e m r => .add (.mul (.pow .om (noteTy e)) (.num m)) (noteTy r)
+theorem noteTy_val : ∀ e : ONote, (noteTy e).val = e.repr
+/-- The term of an expression. -/
+def exprTy : Expr → Ty
+  | .seed => .sd
+  | .move i u v s => .pt i (exprTy u) (exprTy v) (sumTy s)
+/-- The term of a sum. -/
+def sumTy : Cnf → Ty
+  | [] => .num 0
+  | (none,e)::t => .add (.pow .om (noteTy e.1)) (sumTy t)
+  | (some w,e)::t => .add (.pow .om (.add (exprTy w) (noteTy e.1))) (sumTy t)
+theorem exprTy_val : ∀ w : Expr, (exprTy w).val = w.val εF
+theorem sumTy_val : ∀ s : Cnf, (sumTy s).val = cnfVal εF s
+/-- `ω^ω^…^t`. -/
+def towTy : ℕ → Ty → Ty
+  | 0, t => t
+  | k+1, t => .pow .om (towTy k t)
+theorem towTy_val (t : Ty) : ∀ k, (towTy k t).val = tw k t.val
+/-- The answer for the index. -/
+def idxTy (n : ℕ) : Act → Option Ty
+  | .no => none
+  | .head => some (towTy (2^(n+1)+1) (.num 1))
+  | .succ s => some (towTy (2^(n+1)+1) (.mul (.eps (sumTy s)) (.num 2)))
+  | .new s => some (.eps (sumTy s))
+/-- **Call `n` of the canonical tape of a description, as a term.** -/
+def seqD (D : Desc) (n : ℕ) : Option Ty := idxTy n (seqS D.sum n)
+theorem seqD_block {D : Desc} {t : Ty} (h : seqD D n = some t) : Call (tapeW D) n t.val
+/-- **The rank of call `n` is the value of the answer.** -/
+theorem seqD_call {D : Desc} {t : Ty} (h : seqD D n = some t) : CallAt (stem++tapeW D) n t.val
+/-- The path of the last letters ends at the seed. -/
+def Desc.toSeed (D : Desc) : Bool := lastS D.sum == some true
+theorem seqD_none {D : Desc} : seqD D n = none ↔ D.toSeed = true
+/-- One factor `ω^ω^…`: a block whose last row points at the stem. -/
+theorem First.power (l : First V d) (k : Block V b) : Later (layer 1 atomRows V) (fun n => ω^(d*((2^(n+1) : ℕ) : O)))
+theorem Call.power (h : Call V n x) (k : Block V b) : Call (layer 1 atomRows V) n (ω^x)
+/-- The term of a term of `OrdZ`. -/
+def teTy : Te Ix → Ty
+  | .z => .num 0
+  | .pw e r => .add (.pow .om (teTy e)) (teTy r)
+  | .ep D r => .add (.eps (sumTy D.d.sum)) (teTy r)
+theorem desc_sum {D : Desc} (ok : D.Ok) : ε_ (cnfVal εF D.sum) = D.rank
+theorem teTy_val : ∀ t : Te Ix, (teTy t).val = vl t
+/-- The kinds of the calls of `ω^x`. -/
+inductive PR
+  | one
+  | first (d : Ty)
+  | later (x : Ty)
+  | no
+/-- A factor in front. -/
+def PR.mul (p : Ty) : PR → PR → PR
+  | .one, a => a
+  | .first d, _ => .first (.mul p d)
+  | .later x, _ => .later (.mul p x)
+  | .no, _ => .no
+/-- `ω^x` from `x`. -/
+def PR.pow (n : ℕ) : PR → PR
+  | .one => .first (.num 1)
+  | .first d => .later (.pow .om (.mul d (.num (2^(n+1)))))
+  | .later x => .later (.pow .om x)
+  | .no => .no
+def PR.of : Option Ty → PR
+  | some x => .later x
+  | none => .no
+/-- The calls of the block of rank `ω^t`. -/
+def powR (n : ℕ) : Te Ix → PR
+  | .z => .one
+  | .pw e r => (powR n r).mul (.pow .om (.pow .om (teTy e))) ((powR n e).pow n)
+  | .ep D r => (powR n r).mul (.eps (sumTy D.d.sum)) (.of (seqD D.d n))
+/-- What the answer says of the block. -/
+def PR.Ok (t : Te Ix) (n : ℕ) : PR → Prop
+  | .one => t = .z
+  | .first d => First (powB t) d.val
+  | .later x => Call (powB t) n x.val
+  | .no => True
+theorem powR_ok (n : ℕ) : ∀ t : Te Ix, (powR n t).Ok t n
+/-- The answer for a single power. -/
+def PR.ans (n : ℕ) : PR → Option Ty
+  | .one => none
+  | .first d => some (.mul d (.num (2^(n+1))))
+  | .later x => some x
+  | .no => none
+/-- **Call `n` of the tape `tapeZ t` as a term.** Only the last part of the sum changes. -/
+def seqZ : Te Ix → ℕ → Option Ty
+  | .z, _ => none
+  | .pw e .z, n => (powR n e).ans n
+  | .pw e r, n => (seqZ r n).map (.add (.pow .om (teTy e)))
+  | .ep D .z, n => seqD D.d n
+  | .ep D r, n => (seqZ r n).map (.add (.eps (sumTy D.d.sum)))
+theorem ans_call {s : Ty} (h : (powR n e).ans n = some s) : CallAt (stem++powB e) n s.val
+theorem tape_one (U : Pat) : base ++ stack (Above.leaf++U) (partsZ .z) = stem++U
+theorem sum_step {n : ℕ} {r : Te Ix} {U : Pat} {b x : O} (h : CallAt (tapeZ r) n x) (B : Block U b) :
+    CallAt (base ++ stack (Above.leaf++U) (partsZ r)) n (b+x)
+/-- **The rank of call `n` is the value of the answer**, for every term. -/
+theorem seqZ_call : ∀ {t : Te Ix} {n : ℕ} {s : Ty}, seqZ t n = some s → CallAt (tapeZ t) n s.val
+/-- The last part of a term. -/
+def lastP : Te Ix → Te Ix
+  | .z => .z
+  | .pw e .z => .pw e .z
+  | .pw _ r => lastP r
+  | .ep D .z => .ep D .z
+  | .ep _ r => lastP r
+/-- The path of last letters in an exponent. -/
+def powSeed : Te Ix → Bool
+  | .z => false
+  | .pw e .z => powSeed e
+  | .pw _ r => powSeed r
+  | .ep D .z => D.d.toSeed
+  | .ep _ r => powSeed r
+/-- **Where there is no answer**: 0, successors, and terms whose path of last letters ends at the seed. -/
+def Stops (t : Te Ix) : Prop := match lastP t with
+  | .z => True
+  | .pw e _ => e = .z ∨ powSeed e = true
+  | .ep D _ => D.d.toSeed = true
+theorem powR_one : ∀ {t : Te Ix}, powR n t = .one ↔ t = .z
+theorem mul_no {p : Ty} {A B : PR} (h : A ≠ .one) : A.mul p B = .no ↔ A = .no
+theorem pow_no {A : PR} : A.pow n = .no ↔ A = .no
+theorem of_no {A : Option Ty} : PR.of A = .no ↔ A = none
+theorem powR_no : ∀ t : Te Ix, powR n t = .no ↔ powSeed t = true
+/-- **`seqZ` is complete**: it answers for every limit term whose path of last letters does not end at the seed. -/
+theorem seqZ_none : ∀ t : Te Ix, seqZ t n = none ↔ Stops t
+######## RoadCrossRootWqoEname 
+/-- `P` lies in a chain cone. -/
+def InCone (P : Pat) : Prop := ∃ m, Reaches (family epsStep m) P
+theorem InCone.path (h : InCone P) (r : Reaches P Q) : InCone Q
+theorem InCone.place (h : InCone (stem++V)) (k : Block V b) (d : InPlace V W) : InCone (stem++W)
+/-- **A call gives the sequence of the name.** -/
+theorem CallAt.name (h : CallAt P n y) (p : InCone P) (r : HasRankRaw P u.ord) : (CNam.fs u n).ord = y
+theorem Call.name (h : Call V n y) (p : InCone (stem++V)) (k : Block V b) (e : u.ord = b) : (CNam.fs u n).ord = y
+/-- **A limit letter.** -/
+theorem letter_lim (p : InCone (stem++(U++placed epsStep X (slot U)))) (q : InCone (stem++X)) (h : Block U (ε_ a)) (l : 0 < U.length)
+    (k : Block X x) (ev : v.ord = x) (eu : u.ord = ε_ (a+x)) (lx : 1 < x) (n : ℕ) : (CNam.fs u n).ord = ε_ (a+(CNam.fs v n).ord)
+/-- **A letter of rank 1.** -/
+theorem letter_one (p : InCone (stem++(U++placed epsStep [] (slot U)))) (h : Block U (ε_ a)) (l : 0 < U.length)
+    (eu : u.ord = ε_ (a+1)) (n : ℕ) : (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ a*2)
+/-- **Every index below a letter in place ends with a letter in place.** -/
+theorem last_letter {T : ℕ → Pat} {F : O → O} (s : Advances T F) : ∀ (x : O), x ≠ 0 → ∀ {B : Pat} {b : O}, Block B b → x < b → ∀ {U : Pat} {a : O}, Block U (F a) → 0 < U.length →
+    ∃ (U' X : Pat) (c e : O), Block U' (F (a+c)) ∧ 0 < U'.length ∧ Block X (ω^e) ∧ InPlace B X ∧ x = c+ω^e ∧ ω^e ∣ c ∧
+      InPlace (U++placed T B (slot U)) (U'++placed T X (slot U'))
+theorem sum_dvd {e : O} : ∀ {l : List CNam}, CNam.IsParts l → (ω:O)^e ∣ l.sum.ord → ∀ p ∈ l, (ω:O)^e ≤ p.ord
+/-- `(c+ω^e)[n] = c+ω^e[n]` if `ω^e` divides `c`. -/
+theorem fs_split {e : O} (ew : w.ord = c+ω^e) (dv : (ω:O)^e ∣ c) (ne : 1 < (ω:O)^e) (ev : v.ord = ω^e) (n : ℕ) :
+    (CNam.fs w n).ord = c+(CNam.fs v n).ord
+/-- The hypotheses: a base of rank `ε_α`, a block `B` of rank `b`, and the base with this letter in a chain cone. -/
+structure Frame (U : Pat) (α : O) (B : Pat) (b : O) : Prop where
+  base : Block U (ε_ α)
+  len : 0 < U.length
+  room : Block B b
+  cone : InCone (stem++(U++placed epsStep B (slot U)))
+  low : InCone (stem++B)
+theorem pow_kind (e : O) : (ω:O)^e = 1 ∨ 1 < (ω:O)^e ∧ IsSuccLimit ((ω:O)^e)
+/-- **The law, limits**: `ε_(α+x)[n] = ε_(α+x[n])`. -/
+theorem Frame.lim (h : Frame U α B b) (l : IsSuccLimit w.ord) (lt : w.ord < b) (eu : u.ord = ε_ (α+w.ord)) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (α+(CNam.fs w n).ord)
+/-- **The law, successors**: `ε_(α+x+1)[n]` is a tower with top `ε_(α+x)·2`. -/
+theorem Frame.succ (h : Frame U α B b) (lt : x+1 < b) (eu : u.ord = ε_ (α+x+1)) (n : ℕ) :
+    (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ (α+x)*2)
+theorem factor_cone : InCone (stem++factorRows)
+theorem zero_cone : InCone (stem++rootZero)
+/-- **`ε₀[n]`** is a tower of `2^(n+1)+1` numbers ω. -/
+theorem fs_eps0 (e : u.ord = ε₀) (n : ℕ) : (CNam.fs u n).ord = tw (2^(n+1)+1) 1
+theorem finite_cone (k : ℕ) : InCone (stem++finitePowerBlocks k)
+theorem low_frame (k : ℕ) : Frame rootZero 0 (finitePowerBlocks k) (ω^(k:O))
+theorem below_ww (h : x < (ω:O)^(ω:O)) : ∃ k : ℕ, x < (ω:O)^(k:O)
+/-- **`ε_x[n] = ε_(x[n])`** for limits `x < ω^ω`. -/
+theorem fs_eps_low (l : IsSuccLimit w.ord) (lt : w.ord < (ω:O)^(ω:O)) (e : u.ord = ε_ w.ord) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (CNam.fs w n).ord
+/-- **`ε_(x+1)[n]`**, `x < ω^ω`, is a tower of `2^(n+1)+1` powers of ω with top `ε_x·2`. -/
+theorem fs_eps_low_succ (lt : x < (ω:O)^(ω:O)) (e : u.ord = ε_ (x+1)) (n : ℕ) :
+    (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ x*2)
+theorem fixed_calls : Later fixedPair (fun n => ε_ ((ω:O)^((ix n : ℕ) : O)))
+theorem fixed_block : Block fixedPair (ε_ ((ω:O)^(ω:O)))
+/-- **At `ω^ω` the numbers are shifted**: `ε_(ω^ω)[n] = ε_(ω^(N-1))`, while `(ω^ω)[n] = ω^N`. -/
+theorem fs_eps_ww (e : u.ord = ε_ ((ω:O)^(ω:O))) (n : ℕ) : (CNam.fs u n).ord = ε_ ((ω:O)^((2^(n+1)-1 : ℕ) : O))
+theorem zr_fix : ∀ m, ε_ (Calc.zr εF m) = Calc.zr εF m
+/-- The bases over the fixed point `z_m`. -/
+def upB (m k : ℕ) : Pat := Product.sequence (posBase epsStep m) (feed epsStep (slot (posBase epsStep m))) k
+/-- Their indices: `i_0 = z_m`, `i_(k+1) = i_k+ε_(i_k)`. -/
+noncomputable def upI (m k : ℕ) : O := walkIndex εF (Calc.zr εF m) k
+theorem upI_zero (m : ℕ) : upI m 0 = Calc.zr εF m
+theorem upI_succ (m k : ℕ) : upI m (k+1) = upI m k+ε_ (upI m k)
+theorem upB_block (m k : ℕ) : Block (upB m k) (ε_ (upI m k))
+theorem upB_len (m k : ℕ) : 0 < (upB m k).length
+theorem upB_succ (m k : ℕ) : upB m (k+1) = upB m k ++ feed epsStep (slot (upB m k))
+theorem upB_cone (m k : ℕ) : InCone (stem++upB m k)
+theorem up_frame (m k : ℕ) : Frame (upB m k) (upI m k) (upB m k) (ε_ (upI m k))
+/-- **Limits above a fixed point**: for `α = i_k` and limits `0 < x < ε_α`: `ε_(α+x)[n] = ε_(α+x[n])`. -/
+theorem fs_eps_up (m k : ℕ) (l : IsSuccLimit w.ord) (lt : w.ord < ε_ (upI m k)) (e : u.ord = ε_ (upI m k+w.ord)) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (upI m k+(CNam.fs w n).ord)
+/-- The last index: `x = ε_α`. -/
+theorem fs_eps_up_top (m k : ℕ) (ew : w.ord = ε_ (upI m k)) (e : u.ord = ε_ (upI m (k+1))) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (upI m k+(CNam.fs w n).ord)
+/-- **Successors above a fixed point**, also for `x = 0`. -/
+theorem fs_eps_up_succ (m k : ℕ) (lt : x < ε_ (upI m k)) (e : u.ord = ε_ (upI m k+x+1)) (n : ℕ) :
+    (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ (upI m k+x)*2)
+/-- **These bases reach all indices up to the next fixed point.** -/
+theorem walk_cover (m : ℕ) (gt : Calc.zr εF m < x) (h : ∀ y, Calc.zr εF m < y → y ≤ x → ε_ y ≠ y) :
+    ∃ k, upI m k < x ∧ x ≤ upI m (k+1)
+######## RoadCrossRootWqoEwide 
+/-- The term has a normal term. -/
+def HasNt (e : Ty) : Prop := ∃ s, e.nt = some s
+theorem HasNt.num (n : ℕ) : HasNt (.num n)
+theorem HasNt.om : HasNt .om
+theorem HasNt.eps {a : Ty} (h : HasNt a) : HasNt (.eps a)
+theorem HasNt.add {a b : Ty} (h : HasNt a) (k : HasNt b) : HasNt (.add a b)
+theorem HasNt.mul {a b : Ty} (h : HasNt a) (k : HasNt b) : HasNt (.mul a b)
+theorem HasNt.pow {a b : Ty} (h : HasNt a) (k : HasNt b) : HasNt (.pow a b)
+/-- The normal term is a single atom. -/
+def AtomNt (e : Ty) : Prop := ∃ (a : Wide.At) (h : (Tm.at a .z).Nf), e.nt = some (.ofTm (.at a .z) h)
+theorem big_atom {a : Wide.At} {h : (Tm.at a .z).Nf} (l : coreBound ≤ a.val) : (bigA (.ofTm (.at a .z) h)).isSome = true
+theorem ptW_atom {i : ℕ} {p q c : WT} (hp : (bigA p).isSome = true) (hq : (bigA q).isSome = true) :
+    ∃ (a : Wide.At) (h : (Tm.at a .z).Nf), ptW i p q c = some (.ofTm (.at a .z) h)
+theorem noteTy_nt : ∀ e : ONote, HasNt (noteTy e)
+theorem AtomNt.big {w : Expr} (h : AtomNt (exprTy w)) : ∃ s, (exprTy w).nt = some s ∧ (bigA s).isSome = true
+theorem exprTy_nt : ∀ w : Expr, AtomNt (exprTy w)
+theorem sumTy_nt : ∀ s : Cnf, HasNt (sumTy s)
+theorem towTy_nt {t : Ty} (h : HasNt t) : ∀ k, HasNt (towTy k t)
+theorem idxTy_nt {A : Act} {t : Ty} (h : idxTy n A = some t) : HasNt t
+/-- **The answers for descriptions have normal terms.** -/
+theorem seqD_nt {D : Desc} {t : Ty} (h : seqD D n = some t) : HasNt t
+theorem teTy_nt : ∀ t : Te Ix, HasNt (teTy t)
+/-- Every term of the answer has a normal term. -/
+def PR.Nt : PR → Prop
+  | .one => True
+  | .first d => HasNt d
+  | .later x => HasNt x
+  | .no => True
+theorem powR_nt (n : ℕ) : ∀ t : Te Ix, (powR n t).Nt
+theorem ans_nt {R : PR} {s : Ty} (k : R.Nt) (h : R.ans n = some s) : HasNt s
+/-- **The answers for terms of `OrdZ` have normal terms.** -/
+theorem seqZ_nt : ∀ {t : Te Ix} {s : Ty}, seqZ t n = some s → HasNt s
+/-- **Is the rank of the call a rank of the wide class `OrdW`?** Decided by the normal term: it has a tape or not. -/
+theorem call_in {P : Pat} {t : Ty} {s : WT} (_ : CallAt P n t.val) (h : t.nt = some s) : s.tape.isSome = true ↔ Wide.RankW t.val
+######## RoadCrossRootWqoEex 
+theorem e0_add {a b : O} {e : O} (ha : a < ε_ e) (hb : b < ε_ e) : a+b < ε_ e
+theorem e0_pow {a e : O} (ha : a < ε_ e) : (ω:O)^a < ε_ e
+theorem index_small : ∀ {c : Tm}, c.Nf → digT c = true → c.val < coreBound → c.val < ε₀
+theorem low_val : ∀ {t : Tm}, t.Nf → attT t = true → t.val < coreBound → t.val < ε_ (ε₀:O)
+/-- **`OrdW` has no rank from `ε_(ε₀)` up to the seed.** -/
+theorem gap_core (h : RankW x) (l : x < coreBound) : x < ε_ (ε₀:O)
+theorem gap_nonempty : ε_ (ε₀:O) < coreBound
+/-- **The calls of the seed.** From some number on their ranks are no ranks of `OrdW`. -/
+theorem seed_out : ∃ N, ∀ n, N ≤ n → ∀ x, CallAt (stem++factorRows) n x → x < coreBound ∧ ε_ (ε₀:O) < x ∧ ¬ RankW x
+def oneN : NONote := ⟨.oadd 0 1 0,inferInstance⟩
+theorem one_repr : oneN.repr = 1
+/-- `ε_(C+ω)`. -/
+def coreOm : Desc := .idx [(some .seed,0),(none,oneN)]
+theorem coreOm_ok : coreOm.Ok
+theorem copies_val (k : ℕ) : cnfVal εF ((some .seed,0)::List.replicate k (none,0)) = coreBound+(k:O)
+theorem coreOm_rank : coreOm.rank = ε_ (coreBound+ω)
+theorem coreOm_calls (n : ℕ) : CallAt (stem++tapeW coreOm) n (ε_ (coreBound+((2^(n+1) : ℕ) : O)))
+theorem plain_clean (k : ℕ) : cnfSorted εF ((some .seed,0)::List.replicate k (none,0)) ∧ CleanSum εF ((some .seed,0)::List.replicate k (none,0))
+theorem succ_outP {k : ℕ} (pos : 0 < k) : ¬ RankP (ε_ (coreBound+(k:O)))
+theorem succ_inW (k : ℕ) : RankW (ε_ (coreBound+(k:O)))
+/-- **Calls that leave the class of the descriptions but not the wide class.** -/
+theorem core_om (n : ℕ) : (coreOm.Ok ∧ HasRankRaw (stem++tapeW coreOm) (ε_ (coreBound+ω))) ∧
+    CallAt (stem++tapeW coreOm) n (ε_ (coreBound+((2^(n+1) : ℕ) : O))) ∧
+    RankW (ε_ (coreBound+((2^(n+1) : ℕ) : O))) ∧ ¬ RankP (ε_ (coreBound+((2^(n+1) : ℕ) : O)))
+/-- `S_0(C,C,ω)`. -/
+def pointOm : Expr := .move 0 .seed .seed [(none,oneN)]
+theorem pointOm_ok : (pureD pointOm).Ok
+theorem pointOm_rank : (pureD pointOm).rank = sectionAfter εF coreBound coreBound ω
+theorem pointOm_call (n : ℕ) : seqE pointOm n = some (.move 0 .seed .seed (List.replicate (2^(n+1)) (none,0)))
+theorem point_val (k : ℕ) : (Expr.move 0 .seed .seed (List.replicate k (none,0))).val εF = sectionAfter εF coreBound coreBound (k:O)
+/-- **The points `S_0(C,C,k)`, `0 < k`, are no ranks of `OrdW`.** -/
+theorem point_outW {k : ℕ} (pos : 0 < k) : ¬ RankW (sectionAfter εF coreBound coreBound (k:O))
+/-- **Calls that leave the wide class.** The program gives them as terms. -/
+theorem point_om (n : ℕ) : ((pureD pointOm).Ok ∧ HasRankRaw (stem++blkW pointOm) (sectionAfter εF coreBound coreBound ω)) ∧
+    CallAt (stem++blkW pointOm) n (sectionAfter εF coreBound coreBound ((2^(n+1) : ℕ) : O)) ∧
+    ¬ RankW (sectionAfter εF coreBound coreBound ((2^(n+1) : ℕ) : O))

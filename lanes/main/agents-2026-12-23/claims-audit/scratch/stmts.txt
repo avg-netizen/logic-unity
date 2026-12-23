@@ -1,0 +1,1144 @@
+===== L1
+--- LimitMissed:176 [RoadCrossRoot.Calc]
+/-- **`transFirst` misses a valid limit tape below the height.** -/
+theorem missed_outside : ¬ CompositeInput M0 := by
+--- LimitMissed:205 [RoadCrossRoot.Calc]
+/-- So the search never succeeds on it, at any fuel. -/
+theorem transFirst_missed (fuel : ℕ) : transFirst fuel M0 = none := by
+===== L2
+--- LimitIter:51 [RoadCrossRoot.Calc]
+/-- **The case split.** -/
+theorem limit_split {P : Pat} (v : Valid P) (h : Raw.case P = .limit) :
+    (∃ D, P = omegaPointer D) ∨ (∃ U S, P = stem ++ closeAt U S) ∨
+      (¬ stem <+: P ∧ ∃ (D : Pat) (p : ℕ), 4 ≤ p ∧ P = D ++ [nodeRow p (D.length+1)]) := by
+--- LimitIter:95 [RoadCrossRoot.Calc]
+/-- **The classification of valid limit tapes.** -/
+theorem limit_classified {P : Pat} (v : Valid P) (h : Raw.case P = .limit) :
+    CompositeInput P ∨ Covered3 P ∨ Residue P := by
+--- LimitLetter:188 [RoadCrossRoot.Calc]
+def allCode5 : LimitCode := orCode allCode4 (twinCode exprTwin)
+
+--- LimitTwin:406 [RoadCrossRoot.Calc]
+/-- **An explicit part of the class**: position-led sources, any base that passes the test
+and is a composite input, with rank between the position and some finite point. -/
+theorem closingG_led {U : Pat} {p q : Src} {m k' t n₀ : ℕ} {z : O} (hp : p.lv4 = some m)
+    (hq : q.lv4 = some k') (km : k' ≤ m) (gb : goodBase U n₀ = true)
+    (cU : CompositeInput (stem ++ U)) (rz : HasRankRaw (stem ++ U) z)
+    (lo : p.term.rank (fun a => ε_ a) ≤ z)
+    (hi : z < sectionAfter (fun a => ε_ a) (p.term.rank (fun a => ε_ a))
+      (q.term.rank (fun a => ε_ a)) t) :
+    ClosingG (closingTape U (Src.im4 epsStep p) (Src.im4 epsStep q)) := by
+--- LimitTwin:440 [RoadCrossRoot.Calc]
+/-- An explicit part of the class from chain data: the twin over any reading base in the
+window, for coefficients in place in that base (this includes coefficients deeper than the
+position), and any tested base between the reading base and a finite sequence over it. -/
+theorem closingG_chain {U : Pat} {p q : Src} {m n j t n₀ : ℕ} {z y : O} (hp : p.lv4 = some m)
+    (mn : m ≤ n) (lq : q.lv4.isSome = true)
+    (dW : InPlace (seqB epsStep (Src.im4 epsStep p) n j)
+      (Src.im4 epsStep q ++ [nodeRow 3 (slot (Src.im4 epsStep q))]))
+    (ha : p.term.rank (fun a => ε_ a) < zr (fun a => ε_ a) (n+1))
+    (hi : rB (fun a => ε_ a) (p.term.rank (fun a => ε_ a)) n j <
+      nextOf (level (p.term.rank (fun a => ε_ a)) (fun a => ε_ a)
+        (q.term.rank (fun a => ε_ a))) (p.term.rank (fun a => ε_ a)))
+    (gb : goodBase U n₀ = true) (cU : CompositeInput (stem ++ U))
+    (rz : HasRankRaw (stem ++ U) z)
+    (lo : rB (fun a => ε_ a) (p.term.rank (fun a => ε_ a)) n j ≤ z)
+    (ry : HasRankRaw (gSeq p q n j t) y) (hy : z < y) :
+    ClosingG (closingTape U (Src.im4 epsStep p) (Src.im4 epsStep q)) := by
+--- LimitTwin:518 [RoadCrossRoot.Calc]
+theorem self_law : LimitLawOn SelfClosing (twinCode selfTwin) := by
+--- LimitLetter:192 [RoadCrossRoot.Calc]
+theorem all_law5 : LimitLawOn Covered5 allCode5 := all_law4.or expr_law
+--- LimitLetter:194 [RoadCrossRoot.Calc]
+theorem limitLaw_of_rest5 {f : LimitCode}
+    (h : LimitLawOn (fun P => ¬ CompositeInput P ∧ ¬ Covered5 P) f) :
+    LimitLaw (orCode allCode5 f) := by
+--- LimitExpr:90 [RoadCrossRoot.Calc]
+/-- **The rank theorem**: one law for every expression. -/
+theorem SegE.close {A : ι → ℕ → Pat} {w : ι → O} (nF : IsNormal F)
+    (hA : ∀ i, Segment (A i) ∧ Acts (A i) F (w i) ∧ 0 < w i) (e : SegE ι) {a : O}
+    (h : Block U (F a)) (l : 0 < U.length) :
+    Block (closeAt U (e.den A (slot U))) (F (a + e.inc w * ω)) := by
+--- LimitLetter:91 [RoadCrossRoot.Calc]
+/-- **For words in one step, the increment times ω is a power of ω.** -/
+theorem inc_omega (e : SegE ι) : e.inc (fun _ => 1) * ω = (ω:O)^(e.ht+1) := by
+--- LimitInner:142 [RoadCrossRoot.Calc]
+/-- **The closing row whose pointer targets the node row of one base step**, over a base of
+rank `ε_ α`: rank `ε_ (α + ω^ω)`. -/
+theorem inner_close {α : O} (hU : Block U (ε_ α)) (l : 0 < U.length) :
+    Block (closeAt (U ++ [BOGainMultiplication.stub (slot U)])
+      [nodeRow (slot U) (slot U + 1)]) (ε_ (α + (ω:O)^(ω:O))) := by
+===== I1
+--- Window:79 [RoadCrossRoot.Calc]
+theorem window_exists (g : Jumps T F) (hV : Block V a)
+    (dV : InPlace (pb T n) (initial V)) (hW : Block W b)
+    (dW : InPlace (seqB T V n j) (initial W)) (ha : a < zr F (n+1))
+    (hi : rB F a n j < nextOf (level a F b) a) (hx : x < rB F a n j) :
+    ∃ ds, Fits (seqB T V n j) ds (1+x) ∧
+      Block (windowTape T (seqB T V n j) V W ds) (sectionAfter F a b x) ∧
+      InPlace (pb T (n+1)) (ready (windowTape T (seqB T V n j) V W ds)) := by
+--- NOT FOUND in entry modules: named_ready
+--- NOT FOUND in entry modules: spend_total
+--- NOT FOUND in entry modules: run_move
+--- Inc:62 [RoadCrossRoot.Calc]
+theorem omega_chain (T : ℕ → Pat) (V : Pat) (n k h : ℕ) :
+    InPlace (seqB T V n k) (omegaLetter h) :=
+--- Inc:92 [RoadCrossRoot.Calc]
+/-- **The increment operation, in existence form.** For chain data (position block `V` with its
+initial row in place below `pb T n`, coefficient block `W` with its initial row in place in the
+reading base `seqB T V n j`, that base in the window), every base rank `z` between the
+position and a finite point, and every increment `δ` with `ω ≤ δ` below the rank of the
+reading base: the value `level a F b (offset (level a F b) z + δ)` is the rank of Codex's
+`windowTape`, which is in place below `pb T (n+1)`, and it has an accepted name of root 0. -/
+theorem increment_named (g : Jumps T F) {n j : ℕ} (hV : Block V a)
+    (dV : InPlace (pb T n) (initial V)) (hW : Block W b)
+    (dW : InPlace (seqB T V n j) (initial W)) (ha : a < zr F (n+1))
+    (hi : rB F a n j < nextOf (level a F b) a) {t : ℕ} {z δ : O} (lo : a ≤ z)
+    (hz : z < sectionAfter F a b t) (hδ : ω ≤ δ) (lt : δ < rB F a n j) :
+    ∃ ds c, Block (windowTape T (seqB T V n j) V W ds)
+        (level a F b (offset (level a F b) z + δ)) ∧
+      InPlace (pb T (n+1)) (ready (windowTape T (seqB T V n j) V W ds)) ∧
+      nameChild T (0,c) = some (stem ++ windowTape T (seqB T V n j) V W ds) ∧
+      accepts T (0,c) = true ∧ denotes T (0,c) (level a F b (offset (level a F b) z + δ)) := by
+--- IncStep:100 [RoadCrossRoot.Calc]
+/-- **The increment operation for the base function, in existence form.** For every
+self-position base of the chain and every increment `δ` below its rank `z`, the value
+`F (z + δ)` is the rank of the digit tape over that base, which is in place below the next
+self-position base, and it has an accepted name of root 0. At the epsilon base this is
+`ε_ (z + δ)`. -/
+theorem step_increment_named (g : Jumps T F) (n : ℕ) {δ : O} (lt : δ < zr F (n+1)) :
+    ∃ ds c, Fits (pb T n) ds δ ∧ Block (emitDigits T (pb T n) ds) (F (zr F (n+1) + δ)) ∧
+      InPlace (pb T (n+1)) (ready (emitDigits T (pb T n) ds)) ∧
+      nameChild T (0,c) = some (stem ++ emitDigits T (pb T n) ds) ∧
+      accepts T (0,c) = true ∧ denotes T (0,c) (F (zr F (n+1) + δ)) := by
+--- IncStep:208 [RoadCrossRoot.Calc]
+/-- **The increment operation for the base function, as a program.** For an amount given as a
+list of blocks with their initial rows in place below `pb T (n+1)`, of value `x` below every
+fixed point of `F` above the rank `z` of `pb T n`: Codex's loop `spend` halts on a block of
+rank `F (z + x)` in the same cone, and that rank has an accepted name of root 0. -/
+theorem step_spend (g : Jumps T F) (n : ℕ) {xs : List Pat} {x : O}
+    (d : Amount (pb T (n+1)) xs x) (l : ∀ t, zr F (n+1) < t → F t = t → x < t) :
+    ∃ Y c, (spend T (pb T n) xs).Hits Y ∧ Block Y (F (zr F (n+1) + x)) ∧
+      nameChild T (0,c) = some (stem ++ Y) ∧ accepts T (0,c) = true ∧
+      denotes T (0,c) (F (zr F (n+1) + x)) := by
+--- Inc:399 [RoadCrossRoot.Calc]
+/-- **The program is a limit law on its class.** -/
+theorem exprG_law : LimitLawOn ExprG exprG :=
+--- Inc:437 [RoadCrossRoot.Calc]
+/-- **Membership, explicit.** Position-led sources (`lv4 q ≤ lv4 p`), ANY word `e` in the
+inscribed step and its closings, and any base that passes the base test, is a composite input
+and has rank between the rank of the position and some finite point. -/
+theorem exprG_led {p q : Src} {m k' t n₀ : ℕ} {z : O} (e : SegE Unit) (hp : p.lv4 = some m)
+    (hq : q.lv4 = some k') (km : k' ≤ m) (gb : goodBase U n₀ = true)
+    (cU : CompositeInput (stem ++ U)) (rz : HasRankRaw (stem ++ U) z)
+    (lo : p.term.rank (fun a => ε_ a) ≤ z)
+    (hi : z < sectionAfter (fun a => ε_ a) (p.term.rank (fun a => ε_ a))
+      (q.term.rank (fun a => ε_ a)) t) :
+    ExprG (stem ++ closeAt U (e.den (fun _ => gStep p q) (slot U))) := by
+--- Inc:460 [RoadCrossRoot.Calc]
+/-- **The clause runs to a name on its explicit class.** For position-led sources, any word
+and any tested composite base with rank between the position and a finite point: the parent
+is a target, and from some fuel on the program returns a name of its rank. -/
+theorem exprG_names {p q : Src} {m k' t n₀ : ℕ} {z : O} (e : SegE Unit) (hp : p.lv4 = some m)
+    (hq : q.lv4 = some k') (km : k' ≤ m) (gb : goodBase U n₀ = true)
+    (cU : CompositeInput (stem ++ U)) (rz : HasRankRaw (stem ++ U) z)
+    (lo : p.term.rank (fun a => ε_ a) ≤ z)
+    (hi : z < sectionAfter (fun a => ε_ a) (p.term.rank (fun a => ε_ a))
+      (q.term.rank (fun a => ε_ a)) t) :
+    ∃ x, Target (stem ++ closeAt U (e.den (fun _ => gStep p q) (slot U))) x ∧
+      x = sectionAfter (fun a => ε_ a) (p.term.rank (fun a => ε_ a))
+        (q.term.rank (fun a => ε_ a)) ((ω:O)^(e.ht+1)) ∧
+      ∃ k₀, ∀ n ≥ k₀, ∀ s : Answers, ∃ i,
+        exprG (stem ++ closeAt U (e.den (fun _ => gStep p q) (slot U))) n s = some i ∧
+          denotes epsStep i x := by
+--- Inc:501 [RoadCrossRoot.Calc]
+/-- **The smallest family.** Over the Mixed tape `move seed seed` (the base of the tape that
+`transFirst` misses), the closing row over EVERY word in the first inscribed step and its
+closings is named by the program from some fuel on; its rank is the `ω^(ht e + 1)`-th point of
+`level C ε C` after `C`. For `e` the single step this is the missed tape itself. -/
+theorem expr_first (e : SegE Unit) :
+    ∃ x, Target (stem ++ closeAt (mRows epsStep)
+        (e.den (fun _ => gStep .seed .seed) (slot (mRows epsStep)))) x ∧
+      x = sectionAfter (fun a => ε_ a) coreBound coreBound ((ω:O)^(e.ht+1)) ∧
+      ∃ k₀, ∀ n ≥ k₀, ∀ s : Answers, ∃ i,
+        exprG (stem ++ closeAt (mRows epsStep)
+          (e.den (fun _ => gStep .seed .seed) (slot (mRows epsStep)))) n s = some i ∧
+          denotes epsStep i x := by
+--- IncIndex:245 [RoadCrossRoot.Calc]
+/-- **The program is a limit law on its class.** -/
+theorem indexG_law : LimitLawOn IndexG indexG :=
+--- IncIndex:254 [RoadCrossRoot.Calc]
+/-- **Membership, explicit.** Position-led sources `p`, `q`, an index letter that is the image
+of a source of level at most that of `p`, and any tested composite base with rank between
+the position and a finite point. -/
+theorem indexG_led {p q r : Src} {m k' mr t n₀ : ℕ} {z : O} (hp : p.lv4 = some m)
+    (hq : q.lv4 = some k') (km : k' ≤ m) (hr : r.lv4 = some mr) (rm : mr ≤ m)
+    (gb : goodBase U n₀ = true) (cU : CompositeInput (stem ++ U))
+    (rz : HasRankRaw (stem ++ U) z) (lo : p.term.rank (fun a => ε_ a) ≤ z)
+    (hi : z < sectionAfter (fun a => ε_ a) (p.term.rank (fun a => ε_ a))
+      (q.term.rank (fun a => ε_ a)) t) :
+    IndexG (stem ++ closeAt U (Product.placed (gStep p q) (Src.im4 epsStep r) (slot U))) := by
+--- IncStep:156 [RoadCrossRoot.Calc]
+/-- **Words in the base step over a self-position base are named.** The closing row over any
+word in the epsilon step and its closings, over `pb epsStep n`, has the rank of the index step
+with the letter `omegaLetter (ht e)` over the same base; that tape is a chain endpoint, so
+`transFirst` names it. The rank is `ε_ (z + ω^(ht e + 1))`, `z` the rank of the base. -/
+theorem eps_words_named (n : ℕ) (e : SegE Unit) :
+    ∃ fuel i, transFirst fuel (stem ++ (pb epsStep n ++
+        Product.placed epsStep (omegaLetter e.ht) (slot (pb epsStep n)))) = some i ∧
+      HasRankRaw (stem ++ closeAt (pb epsStep n) (e.den (fun _ => epsStep) (slot (pb epsStep n))))
+        (ε_ (zr (fun a => ε_ a) (n+1) + (ω:O)^(e.ht+1))) ∧
+      denotes epsStep i (ε_ (zr (fun a => ε_ a) (n+1) + (ω:O)^(e.ht+1))) := by
+--- IncStep:178 [RoadCrossRoot.Calc]
+/-- **The smallest interior pointer over a self-position base is named.** The limit lane's
+`inner_close` tape over `pb epsStep n` has the rank of the index step with the letter of rank
+`ω^ω` over the same base, a chain endpoint. -/
+theorem inner_named (n : ℕ) :
+    ∃ fuel i, transFirst fuel (stem ++ (pb epsStep n ++
+        Product.placed epsStep [nodeRow 3 4,nodeRow 4 5] (slot (pb epsStep n)))) = some i ∧
+      HasRankRaw (stem ++ closeAt (pb epsStep n ++ [BOGainMultiplication.stub (slot (pb epsStep n))])
+        [nodeRow (slot (pb epsStep n)) (slot (pb epsStep n) + 1)])
+        (ε_ (zr (fun a => ε_ a) (n+1) + (ω:O)^(ω:O))) ∧
+      denotes epsStep i (ε_ (zr (fun a => ε_ a) (n+1) + (ω:O)^(ω:O))) := by
+--- IncIndex:279 [RoadCrossRoot.Calc]
+theorem all_law7 : LimitLawOn Covered7 allCode7 := all_law6.or indexG_law
+--- IncIndex:281 [RoadCrossRoot.Calc]
+theorem limitLaw_of_rest7 {f : LimitCode}
+    (h : LimitLawOn (fun P => ¬ CompositeInput P ∧ ¬ Covered7 P) f) :
+    LimitLaw (orCode allCode7 f) := by
+===== I2
+--- IncSame:204 [RoadCrossRoot.Calc]
+/-- **The answer is not the rank of a Mixed tape.** So the clause cannot be "write a Mixed
+source and call `qiName`": the value of the extended head is the rank of no legal Mixed
+term. The description of the base is enough, but the answer has to be compiled as an
+expression with a digit below the seed. -/
+theorem snoc_not_mixed (g : Jumps T F) {P : Pat}
+    (k : describe (T 5) P = some (.move 0 u v s)) (f : NONote) (M : Mixed) (lg : M.legal) :
+    M.rank F ≠ headVal F 0 u v (s ++ [(none,f)]) := by
+--- IncSum:109 [RoadCrossRoot.Calc]
+/-- **The compiler on heads with digits below the seed.** -/
+theorem nameHead_hits (g : Jumps T F) (pu : Printable i u) (cu : Clean F u)
+    (pv : Printable i v) (cv : Clean F v) (ps : PrintSum i s) (cs : CleanSum F s)
+    (ss : cnfSorted F s) (pr : Proper F i u v s) (lu : lastStage u ≤ n)
+    (lv : lastStage v ≤ n) (ls : lastSum s ≤ n) (l : i ≤ n) :
+    ∃ c, Hits (nameHead T i u v s n) c ∧ accepts T (n,c) = true ∧
+      denotes T (n,c) (headVal F i u v s) ∧ headVal F i u v s < height F := by
+--- IncSame:121 [RoadCrossRoot.Calc]
+/-- **The rank over a base with the same head.** If the base is described by a head
+`move 0 u v s` whose position and coefficient have the ranks of the sources `p`, `q`, the
+closing row over any word in the inscribed step of `p`, `q` has the value of the head
+`move 0 u v (s ++ [ω^(ht e + 1)])`. No condition on the rank of the base. -/
+theorem same_rank {p q : Src} (e : SegE Unit) (lp : p.lv4.isSome = true)
+    (lq : q.lv4.isSome = true)
+    (k : describe (epsStep 5) (stem ++ U) = some (.move 0 u v s))
+    (eu : u.val (fun a => ε_ a) = p.term.rank (fun a => ε_ a))
+    (ev : v.val (fun a => ε_ a) = q.term.rank (fun a => ε_ a)) :
+    HasRankRaw (stem ++ closeAt U (e.den (fun _ => gStep p q) (slot U)))
+      (headVal (fun a => ε_ a) 0 u v (s ++ [(none,wDigit e.ht)])) := by
+--- IncSame:342 [RoadCrossRoot.Calc]
+/-- **The program is a limit law on its class.** -/
+theorem sameG_law : LimitLawOn SameG sameG :=
+--- IncFixed:58 [RoadCrossRoot.Calc]
+/-- A head strictly above `(0, a, b)` is a fixed point of `level a F b`. -/
+theorem head_fixed (g : Jumps T F) {u' v' : Expr} {s' : Cnf}
+    (az : a < headVal F i u' v' s') (bz : b < headVal F i u' v' s')
+    (h : 0 < i ∨ (i = 0 ∧ a < u'.val F) ∨ (i = 0 ∧ a = u'.val F ∧ b < v'.val F)) :
+    level a F b (headVal F i u' v' s') = headVal F i u' v' s' := by
+--- IncFixed:138 [RoadCrossRoot.Calc]
+theorem fixed_rank {p q : Src} (e : SegE Unit) (lp : p.lv4.isSome = true)
+    (lq : q.lv4.isSome = true) (k : describe (epsStep 5) (stem ++ U) = some w)
+    (ft : fixedTest w p q = true) :
+    HasRankRaw (stem ++ closeAt U (e.den (fun _ => gStep p q) (slot U)))
+      (headVal εF 0 (form p.term) (form q.term) (fixSum w e.ht)) := by
+--- IncFixed:294 [RoadCrossRoot.Calc]
+theorem fixG_law : LimitLawOn FixG fixG :=
+--- IncWord:239 [RoadCrossRoot.Calc]
+theorem incCnf_spec : ∀ e : SegE (Option Src),
+    cnfSorted εF (incCnf e) ∧ cnfVal εF (incCnf e) = e.inc (advWeights Lr)
+  | .atom none => by
+    refine ⟨⟨trivial,trivial⟩,?_⟩
+    change (ω:O)^(0:NONote).repr + 0 = 1
+    rw [zero_repr,opow_zero,add_zero]
+  | .atom (some i) => by
+    refine ⟨⟨⟨(Lw_data i).2.1,trivial⟩,trivial⟩,?_⟩
+    change (ω:O)^((Lw i).val εF + (0:NONote).repr) + 0 = Lr i
+    rw [zero_repr,add_zero,add_zero,Expr.val_eps epsilon_jump,(Lw_data i).2.2]
+  | .cat a b => by
+    obtain ⟨sa,va⟩ := incCnf_spec a
+--- IncWord:382 [RoadCrossRoot.Calc]
+/-- **The rank over a base with the same head, for words with index letters.** -/
+theorem word_rank {p q : Src} (e : SegE (Option Src)) (lp : p.lv4.isSome = true)
+    (lq : q.lv4.isSome = true)
+    (k : describe (epsStep 5) (stem ++ U) = some (.move 0 u v s))
+    (eu : u.val εF = p.term.rank εF) (ev : v.val εF = q.term.rank εF) :
+    HasRankRaw (stem ++ closeAt U (e.den (advAtoms (gStep p q) LX) (slot U)))
+      (headVal εF 0 u v (ansSum s e)) := by
+--- IncWord:608 [RoadCrossRoot.Calc]
+/-- **The program is a limit law on its class.** -/
+theorem wordG_law : LimitLawOn WordG wordG :=
+--- IncEps:84 [RoadCrossRoot.Calc]
+/-- **The block of a described tape, with the feedback row of the base step in place.** For
+any tape that `describe` parses, Codex's `writeExpr` halts on a block of the same rank
+containing the seed block, and the base step with its feedback row over that block is in
+place in the root given by the stages of the description. -/
+theorem written_fed (g : Jumps T F) {P : Pat} (k : describe (T 5) P = some w) :
+    ∃ r, Hits (writeExpr T w) r ∧ Block r.1 (w.val F) ∧ (ω:O)^(w.val F) = w.val F ∧
+      factorRows <+: r.1 ∧
+      InPlace (ceilingRows T (lastStage w)) (r.1 ++ feed T (slot r.1)) := by
+--- IncEps:236 [RoadCrossRoot.Calc]
+theorem epsG_law : LimitLawOn EpsG epsG :=
+--- IncEps:341 [RoadCrossRoot.Calc]
+theorem innerG_law : LimitLawOn InnerG innerG :=
+--- IncEps:467 [RoadCrossRoot.Calc]
+theorem epsC_law : LimitLawOn EpsC (twinCode epsCTwin) := by
+--- IncEps:486 [RoadCrossRoot.Calc]
+theorem innerC_law : LimitLawOn InnerC (twinCode innerCTwin) := by
+--- IncReader:44 [RoadCrossRoot.Calc]
+/-- At the epsilon base: for a source of level at most `n`, the reading closing row over
+`pb epsStep n` is a composite input. -/
+theorem reader_composite {p : Src} {m n : ℕ} (hp : p.lv4 = some m) (mn : m ≤ n) :
+    CompositeInput (stem ++ closeAt (pb epsStep n)
+      (Product.withReader (atBlock (Src.im4 epsStep p)) epsStep (slot (pb epsStep n)))) := by
+--- IncFixed:336 [RoadCrossRoot.Calc]
+theorem all_law11 : LimitLawOn Covered11 allCode11 := all_law10.or fixG_law
+--- IncFixed:338 [RoadCrossRoot.Calc]
+theorem limitLaw_of_rest11 {f : LimitCode}
+    (h : LimitLawOn (fun P => ¬ CompositeInput P ∧ ¬ Covered11 P) f) :
+    LimitLaw (orCode allCode11 f) := by
+===== I3
+--- IncAll:136 [RoadCrossRoot.Calc]
+/-- **The index function is correct.** For a clean, well-formed, printable description `w`,
+the sum `idxF up uq fuel w` is clean, printable, sorted, below the stages of `w`, and its
+value is the index of the value of `w` in the section of `(up, uq)`, up to one. -/
+theorem idx_spec (g : Jumps T F) (wp : up.WF F) (wq : uq.WF F) :
+    ∀ (fuel : ℕ) (w : Expr), w.wt ≤ fuel → Clean F w → w.WF F → Printable 0 w →
+      IdxOK F (sectionAfter F (up.val F) (uq.val F)) (idxF up uq fuel w) (w.val F)
+        (lastStage w) := by
+--- IncAll:427 [RoadCrossRoot.Calc]
+/-- **The rank over any described base.** The closing row over a word in the inscribed step
+of two sources, its index steps by source images, and closings, over the row part of any
+tape that `describe` parses, has the value of the head `(0, p, q)` with the sum
+`idx + inc e · ω`. -/
+theorem all_rank {p q : Src} (e : SegE (Option Src)) (lp : p.lv4.isSome = true)
+    (lq : q.lv4.isSome = true) (k : describe (epsStep 5) (stem ++ U) = some w) :
+    HasRankRaw (stem ++ closeAt U (e.den (advAtoms (gStep p q) LX) (slot U)))
+      (headVal εF 0 (form p.term) (form q.term) (ansSum (idxOf p q w) e)) := by
+--- IncAll:558 [RoadCrossRoot.Calc]
+/-- **The program is a limit law on the whole class.** -/
+theorem allW_law : LimitLawOn AllW allW :=
+--- IncAll:606 [RoadCrossRoot.Calc]
+/-- **The one-function case over Mixed-recognized bases, complete.** For all sources `p`, `q`
+with levels, every word `e` in the inscribed step of `p`, `q` and its closings, and every
+base `U` such that `stem ++ U` is a recognized Mixed tape: the closing row over `e` on `U` is
+a target, and from some fuel on the program `allW` returns a name of its rank. One syntactic
+class, no rank hypothesis. -/
+theorem one_function_law {p q : Src} (e : SegE Unit) (lp : p.lv4.isSome = true)
+    (lq : q.lv4.isSome = true) (rc : recognized epsStep (stem ++ U) = true) :
+    ∃ x, Target (stem ++ closeAt U (e.den (fun _ => gStep p q) (slot U))) x ∧
+      ∃ k₀, ∀ n ≥ k₀, ∀ s : Answers, ∃ i,
+        allW (stem ++ closeAt U (e.den (fun _ => gStep p q) (slot U))) n s = some i ∧
+          denotes epsStep i x := by
+--- IncInner:72 [RoadCrossRoot.Calc]
+/-- **The rank.** For a segment adding 1 to the index of a normal `F'`, over a base of rank
+`F' α`. -/
+theorem inner_gen (sg : Segment T') (nF : IsNormal F') (act : Acts T' F' 1)
+    (hU : Block U (F' α)) (l : 0 < U.length) :
+    Block (closeAt (U ++ T' (slot U)) [nodeRow (slot U) (slot (U ++ T' (slot U)))])
+      (F' (α + (ω:O)^(ω:O))) := by
+--- IncInner:268 [RoadCrossRoot.Calc]
+theorem innerW_law : LimitLawOn InnerW innerW :=
+--- IncInner:280 [RoadCrossRoot.Calc]
+theorem all_law13 : LimitLawOn Covered13 allCode13 := all_law12.or innerW_law
+--- IncInner:282 [RoadCrossRoot.Calc]
+theorem limitLaw_of_rest13 {f : LimitCode}
+    (h : LimitLawOn (fun P => ¬ CompositeInput P ∧ ¬ Covered13 P) f) :
+    LimitLaw (orCode allCode13 f) := by
+--- IncJunk:327 [RoadCrossRoot.Calc]
+/-- **`jstar` is not a composite input.** A valid limit tape below the height that does not
+start with the stem and has pointer 4, and is none of Codex's sums. -/
+theorem jstar_outside : ¬ CompositeInput jstar :=
+--- IncJunk:413 [RoadCrossRoot.Calc]
+/-- **`kstar` is not a composite input.** An ω-pointer tape that fails the side condition
+`Isolated` of Codex's `times` and is reached by no other clause. -/
+theorem kstar_outside : ¬ CompositeInput kstar :=
+--- IncJunk:51 [RoadCrossRoot.Calc]
+theorem junk_rank : ∀ (n : ℕ) (J : Pat), J.length = n → (∀ r ∈ J, ∃ j, r = junkRow j) →
+    HasRankRaw (base ++ J) 0 := by
+===== I4
+--- IncStem:197 [RoadCrossRoot.Calc]
+/-- **The third shape of `limit_split` consists of tapes that reach a deletion.** A target
+that does not start with the stem is not a root tape, hence the endpoint of no chain walk. -/
+theorem third_shape_junk {P : Pat} {x : O} (tg : Target P x) (l : 3 ≤ P.length)
+    (ns : ¬ stem <+: P) : (∃ Q, Reaches P Q ∧ Raw.case Q = .del) ∧ ¬ Root P := by
+--- IncSplit:23 [RoadCrossRoot.Calc]
+/-- **The limit tapes, split by deletions.** -/
+theorem nodel_limit_split {P : Pat} (v : Valid P) (h : Raw.case P = .limit) (rk : Ranked P) :
+    (∃ Q, Reaches P Q ∧ Raw.case Q = .del) ∨
+    (NoDel P ∧ stem <+: P ∧
+      ((∃ D, P = omegaPointer (nodeRow 0 3 :: D)) ∨ ∃ U S, P = stem ++ closeAt U S)) := by
+--- IncOmega:32 [RoadCrossRoot.Calc]
+/-- **The children of an ω-pointer tape**, for every valid body. -/
+theorem omega_children {D : Pat} (pos : 0 < D.length) (v : Valid (base ++ D)) (m : ℕ) :
+    E (omegaPointer D) (m+1) = some (base ++ RawTransientClosure.copies 3 D (2^(m+1))) := by
+--- IncOmega:40 [RoadCrossRoot.Calc]
+/-- **The rank of an ω-pointer tape is the supremum of the ranks of the doubled bodies.** -/
+theorem omega_sup {D : Pat} (pos : 0 < D.length) (v : Valid (base ++ D)) (f : ℕ → O)
+    (r : ∀ m, HasRankRaw (base ++ RawTransientClosure.copies 3 D (2^(m+1))) (f m)) :
+    HasRankRaw (omegaPointer D) (⨆ m, f m) :=
+--- IncOmega:134 [RoadCrossRoot.Calc]
+def mstar : Pat := omegaPointer mrows
+
+--- IncOmega:156 [RoadCrossRoot.Calc]
+/-- **The body is a root tape with a row outside `Shell`.** -/
+theorem mbody_root : Root mbody ∧ ¬ Isolated mrows :=
+--- IncOmega:169 [RoadCrossRoot.Calc]
+/-- Codex's `times` does not produce `mstar`. -/
+theorem mstar_times (D : Pat) (iso : Isolated D) : omegaPointer D ≠ mstar := fun h =>
+--- IncOmega:177 [RoadCrossRoot.Calc]
+/-- **The sum law fails without `Isolated`, on tapes with no deletion.** The first child of
+`mstar`, two copies of a body of rank `3`, has rank `9` and no deletion in its cone. -/
+theorem mstar_first : E mstar 1 = some (base ++ RawTransientClosure.copies 3 mrows 2) ∧
+    HasRankRaw (base ++ RawTransientClosure.copies 3 mrows 2) 9 ∧
+    ∀ Q, Reaches (base ++ RawTransientClosure.copies 3 mrows 2) Q → Raw.case Q ≠ .del := by
+--- IncOmega:187 [RoadCrossRoot.Calc]
+/-- The second child: four copies, rank `45`, no deletion. -/
+theorem mstar_second : E mstar 2 = some (base ++ RawTransientClosure.copies 3 mrows 4) ∧
+    HasRankRaw (base ++ RawTransientClosure.copies 3 mrows 4) 45 ∧
+    ∀ Q, Reaches (base ++ RawTransientClosure.copies 3 mrows 4) Q → Raw.case Q ≠ .del := by
+--- NOT FOUND in entry modules: allCode13
+===== W1
+--- Walk:73 [RoadCrossRoot.Walk]
+theorem nameChild_code (T : ℕ → Pat) (i : WalkAddr) : nameChild T i.code = nameWalk T i := by
+--- Walk:83 [RoadCrossRoot.Walk]
+theorem ltName_code (T : ℕ → Pat) (i j : WalkAddr) : ltName T i.code j.code = ltWalk T i j := by
+--- WalkRun:249 [RoadCrossRoot.Walk]
+/-- **Every plain walk that names the seed image is long.** It is at least four steps longer
+than the walk of zero calls from `zTape` to its prefix `zHead`, and that walk arrives. -/
+theorem seed_forced (g : Jumps T F) {xs : List ℕ}
+    (e : nameWalk T (0,xs) = some (stem ++ factorRows)) :
+    ∃ L, L + 4 ≤ xs.length ∧ walk rawStep zTape (List.replicate L 0) = some zHead := by
+--- WalkCut:413 [RoadCrossRoot.Walk]
+/-- A name with cuts, in root `n`, for the tape `U` alone. -/
+def nameFor (T : ℕ → Pat) (fuel n : ℕ) (U : Pat) : Option (List Step) :=
+  nav fuel (family T n) U
+
+--- WalkCut:444 [RoadCrossRoot.Walk]
+/-- **Soundness of the navigator**, for every `T` and every input: what it returns is a name
+with cuts of the tape. -/
+theorem nameFor_sound {fuel n : ℕ} {ms : List Step} (h : nameFor T fuel n U = some ms) :
+    nameCut T (n,ms) = some U :=
+--- WalkCut:603 [RoadCrossRoot.Walk]
+/-- **… and on every tape that has a path-code name.** -/
+theorem nameFor_complete (g : Jumps T F) {n c : ℕ} (e : nameChild T (n,c) = some U) :
+    ∃ fuel ms, nameFor T fuel n U = some ms ∧ nameCut T (n,ms) = some U := by
+--- WalkCut:323 [RoadCrossRoot.Walk]
+/-- **Comparison on names with cuts.** -/
+theorem comparisonC (g : Jumps T F) {i j : CutAddr} (p : denotesC T i a) (q : denotesC T j b) :
+    ltCut T i j = true ↔ a < b :=
+--- WalkRun:117 [RoadCrossRoot.Walk]
+/-- The navigator, run on the seed image with fuel 7, returns `seedWalk`. -/
+theorem seed_run : nameFor epsStep 7 0 (stem ++ factorRows) = some seedWalk := by
+--- WalkRun:128 [RoadCrossRoot.Walk]
+/-- The navigator, run on the image of `move seed seed` with fuel 27, returns `moveWalk`. -/
+theorem move_run : walkOf epsStep 27 (.mv .seed .seed) = some moveWalk := by
+--- WalkRun:175 [RoadCrossRoot.Walk]
+/-- A source of level two: the navigator, run on the image of `move (move seed seed) seed`
+with fuel 47. The first step is the call with child index 1. -/
+theorem moveSeed_run : walkOf epsStep 47 (.mv (.mv .seed .seed) .seed) = some moveSeedWalk := by
+--- WalkRun:147 [RoadCrossRoot.Walk]
+/-- The navigator, run on the chain twin of `missed epsStep` with fuel 29. -/
+theorem twin_run : nameFor epsStep 29 0 (missedTwin epsStep) = some twinWalk := by
+--- WalkRun:142 [RoadCrossRoot.Walk]
+/-- **The Mixed tape `move seed seed` translated.** The tape `first.tape epsStep` is in no
+chain cone; `moveWalk` is a name of its rank. -/
+theorem first_translated : ∃ x, HasRankRaw (first.tape epsStep) x ∧
+    denotesC epsStep (0,moveWalk) x :=
+--- WalkRun:155 [RoadCrossRoot.Walk]
+/-- **The tape that `transFirst` misses, translated**: `twinWalk` is a name of the rank of
+`missed epsStep`. -/
+theorem missed_translated : ∃ x, HasRankRaw (missed epsStep) x ∧
+    denotesC epsStep (0,twinWalk) x := by
+===== W2
+--- WalkCompile:927 []
+/-- **The Mixed translator without scans over path codes.** Input: a raw tape alone. -/
+def transMixedR (T : ℕ → Pat) (fuel : ℕ) (P : Pat) : Option CutAddr :=
+  (Mixed.Normal.describe (T 5) P).bind fun u =>
+    ((writeExprR T u).run fuel).bind fun r =>
+      (nameFor T fuel (lastStage u) (stem ++ r.1)).map fun ms => (lastStage u,ms)
+
+--- WalkCompile:932 []
+theorem transMixedR_sound (g : Jumps T F) {i : CutAddr} (k : transMixedR T fuel P = some i) :
+    acceptsC T i = true ∧ Valid P ∧ ∃ x, HasRankRaw P x ∧ denotesC T i x ∧ x < height F := by
+--- WalkCompile:968 []
+/-- **Total on the legal Mixed terms.** -/
+theorem transMixedR_total (g : Jumps T F) (v : p.legal) :
+    ∃ fuel ms, transMixedR T fuel (p.tape T) = some (lastStage (form p),ms) ∧
+      denotesC T (lastStage (form p),ms) (p.rank F) := by
+--- WalkCompile:990 []
+/-- **Agreement.** Whatever `transMixedR`, `transMixedC` and `transMixed` return on one tape:
+the two names with cuts are in the same root and name the same tape, and all three denote
+the rank of the tape. -/
+theorem transMixedR_agrees (g : Jumps T F) {f₁ f₂ f₃ : ℕ} {i j : CutAddr} {ij : ℕ × ℕ}
+    (a : transMixedR T f₁ P = some i) (b : transMixedC T f₂ P = some j)
+    (c : transMixed T f₃ P = some ij) :
+    i.1 = j.1 ∧ nameCut T i = nameCut T j ∧
+      ∃ x, HasRankRaw P x ∧ denotesC T i x ∧ denotesC T j x ∧ denotes T ij x := by
+--- WalkExec:95 [RoadCrossRoot.Walk]
+/-- **`move seed seed`, from the raw tape.** -/
+theorem first_exec : transMixedR epsStep 27 (first.tape epsStep) = some (0,moveWalk) := by
+--- WalkExec:125 [RoadCrossRoot.Walk]
+theorem letter2_exec : transMixedR epsStep 31 (tLetter2.tape epsStep) = some (0,letter2Walk) := by
+--- WalkExec:161 [RoadCrossRoot.Walk]
+/-- The order of the four ranks, from the executed comparisons. -/
+theorem executed_order :
+    first.rank (fun x => ε_ x) < letterSrc.rank (fun x => ε_ x) ∧
+      letterSrc.rank (fun x => ε_ x) < tLevel2.rank (fun x => ε_ x) ∧
+      tLevel2.rank (fun x => ε_ x) < tRaise.rank (fun x => ε_ x) :=
+--- WalkHalt:156 [RoadCrossRoot.Walk]
+/-- **The navigator halts on every root.** -/
+theorem navD_halts (h : Root P) (U : Pat) : ∃ f r, navD f P U = some r := by
+--- WalkHalt:258 [RoadCrossRoot.Walk]
+/-- **The navigator decides whether a tape has a name in the cone of a root.** -/
+theorem navD_decides (h : Root P) (U : Pat) :
+    (∃ f, navD f P U = some none) ↔
+      ¬ ∃ Q, Reaches P Q ∧ Raw.case Q = .successor ∧ Q.dropLast = U := by
+--- WalkNormal:43 [RoadCrossRoot.Walk]
+/-- **The normal form of a name with cuts.** -/
+def qiNormalizeC (T : ℕ → Pat) (fuel : ℕ) (i : CutAddr) : Option CutAddr :=
+  (leastRootC T fuel i).bind fun r => lowerC T fuel i r
+
+--- WalkNormal:147 [RoadCrossRoot.Walk]
+/-- **Equal ordinals give equal names, at every fuel.** Two names of one ordinal, in any two
+roots: whatever the normal form returns on them, with any two fuels, is the same name. -/
+theorem qiNormalizeC_unique (g : Jumps T F) (p : denotesC T i a) (q : denotesC T j a)
+    {k k' : CutAddr} (h : qiNormalizeC T fuel i = some k)
+    (h' : qiNormalizeC T fuel' j = some k') : k = k' := by
+--- WalkNormalRun:69 [RoadCrossRoot.Walk]
+/-- The rank of the stage-one tape has no name in root 0. -/
+theorem raise_not_root_zero :
+    ¬ ∃ c, denotes epsStep (0,c) (tRaise.rank (fun x => ε_ x)) := by
+===== W3
+--- WalkLimit:290 [RoadCrossRoot.Walk]
+/-- **The runnable clause is sound on every target and halts on the class `SameG`.** -/
+theorem sameGR_law : LimitLawOnC SameG sameGR :=
+--- WalkAll:131 [RoadCrossRoot.Walk]
+/-- **The runnable clause is sound on every target and halts on the whole class `AllW`.** -/
+theorem allWR_law : LimitLawOnC AllW allWR :=
+--- WalkLimitRun:47 [RoadCrossRoot.Walk]
+/-- **The tape `transFirst` misses, from the raw tape.** -/
+theorem missed_exec : sameGR (missed epsStep) 29 = some (0,twinWalk) := by
+--- WalkEnd:540 [RoadCrossRoot.Walk]
+theorem endpointE_iff (g : Jumps T F) :
+    (∃ fuel i, endpointE T fuel P = some i) ↔ ∃ n, Reaches (family T n) P := by
+--- WalkEnd:220 [RoadCrossRoot.Walk]
+/-- **Comparison on names that end at any tape.** -/
+theorem comparisonE (g : Jumps T F) {i j : CutAddr} (p : denotesE T i a) (q : denotesE T j b) :
+    ltE T i j = true ↔ a < b :=
+--- WalkName:107 [RoadCrossRoot.Walk]
+/-- **One entry point for a raw tape.** -/
+def nameR (fuel : ℕ) (P : Pat) : Option CutAddr :=
+  match firstC fuel P with
+  | some i => some (toE i)
+  | none => endpointE epsStep fuel P
+
+--- WalkName:125 [RoadCrossRoot.Walk]
+/-- **Soundness, for every tape and every fuel.** -/
+theorem nameR_sound (h : nameR fuel P = some i) :
+    ∃ x, HasRankRaw P x ∧ denotesE epsStep i x ∧ x < height (fun a => ε_ a) := by
+--- WalkName:156 [RoadCrossRoot.Walk]
+/-- **Totality on the class.** -/
+theorem nameR_halts (K : NameClass P) : ∃ f, ∀ fuel, f ≤ fuel → (nameR fuel P).isSome = true := by
+--- WalkName:174 [RoadCrossRoot.Walk]
+/-- **Comparison of any two tapes it names.** -/
+theorem nameR_cmp {x y : O} (h : nameR fuel P = some i) (h' : nameR fuel' Q = some j)
+    (rP : HasRankRaw P x) (rQ : HasRankRaw Q y) : (cmpE epsStep i j).Compares x y := by
+--- WalkNameRun:73 [RoadCrossRoot.Walk]
+/-- **A mixed pair, compared from the two raw tapes.** -/
+theorem mixed_pair {x y : O} (rx : HasRankRaw (first.tape epsStep) x)
+    (ry : HasRankRaw (missed epsStep) y) : x < y := by
+===== W4
+--- WalkSmall:61 [RoadCrossRoot.Walk]
+theorem pickQ_sound (q : pickQ f fuel = some X) :
+    Block X ((ω:O)^f.repr) ∧ InPlace factorRows (Calc.initial X) := by
+--- WalkParse:63 [RoadCrossRoot.Walk]
+/-- **The parser of the word.** `L` is the step; `j` the current slot. -/
+def parseE (b : ℕ) (L : ℕ → Pat) : ℕ → ℕ → Pat → List Item → Option (SegE (Option Src))
+  | 0,_,_,_ => none
+  | f+1,j,rows,stack =>
+    match rows with
+    | [] => finishItems stack
+    | r::rest =>
+      if L j <+: rows then
+        match bestLetter b j L rows with
+        | some s =>
+          parseE b L f (j + (Product.placed L (LX s) j).length)
+            (rows.drop (Product.placed L (LX s) j).length) ((j,.atom (some s))::stack)
+        | none => parseE b L f (j + (L j).length) (rows.drop (L j).length) ((j,.atom none)::stack)
+      else
+        match capRow r j with
+        | some j₀ =>
+          match closeItems j₀ stack with
+          | some (w,st) => parseE b L f (j+1) rest ((j₀,.cap w)::st)
+          | none => none
+        | none => none
+
+--- WalkParse:102 [RoadCrossRoot.Walk]
+/-- **Sound on every input, with no promise.** -/
+theorem allWP_free (h : allWP b P n = some i) : ∃ x, HasRankRaw P x ∧ denotesC epsStep i x := by
+--- WalkParse:143 [RoadCrossRoot.Walk]
+/-- **The clause on the parser is sound on every target and returns on `ParsedW b`.** -/
+theorem allWP_law (b : ℕ) : LimitLawOnC (ParsedW b) (allWP b) :=
+--- WalkParseRun:68 [RoadCrossRoot.Walk]
+/-- **Rank `ω^3` in the increment**: the closing row over `cap(cap(s))`. -/
+theorem p_cap2 : allWP 4 (closeW first (.cap (.cap wS))) 29 = some (0,cap2Walk) := by
+--- WalkParseRun:72 [RoadCrossRoot.Walk]
+/-- Rank `ω^4`. -/
+theorem p_cap3 : allWP 4 (closeW first (.cap (.cap (.cap wS)))) 30 = some (0,cap3Walk) := by
+--- WalkParseRun:76 [RoadCrossRoot.Walk]
+/-- **A step followed by an index letter.** The same ordinal as the letter alone. -/
+theorem p_sx : allWP 4 (closeW first (.cat wS wX)) 33 = some (0,indexWalk) := by
+--- WalkParseRun:80 [RoadCrossRoot.Walk]
+/-- Five letters and a closing: the same ordinal again. -/
+theorem p_five : allWP 4 (closeW first wFive) 33 = some (0,indexWalk) := by
+--- WalkParseRun:84 [RoadCrossRoot.Walk]
+/-- Six letters, an index letter of level one, two closings. -/
+theorem p_six : allWP 4 (closeW first wSix) 38 = some (0,sixWalk) := by
+--- WalkParseRun:88 [RoadCrossRoot.Walk]
+/-- Over the stage-one base. -/
+theorem p_raise : allWP 4 (closeW tRaise wRaise) 54 = some (1,raiseWordWalk) := by
+--- WalkNameQ:28 [RoadCrossRoot.Walk]
+/-- **The entry point.** The clause on the parser, then the endpoint program, then the Mixed
+translator. (The order is for cost: `describe` is the expensive test on tapes that are not
+Mixed.) -/
+def nameQ (b fuel : ℕ) (P : Pat) : Option CutAddr :=
+  match allWP b P fuel with
+  | some i => some (toE i)
+  | none =>
+    match endpointE epsStep fuel P with
+    | some i => some i
+    | none => (transMixedQ epsStep fuel P).map toE
+
+--- WalkNameQRun:53 [RoadCrossRoot.Walk]
+/-- **Across the kinds.** A Mixed tape, two limit tapes that are no composite inputs, and a
+chain endpoint: their ranks in increasing order. -/
+theorem across_kinds {w x y z : O} (rw' : HasRankRaw (first.tape epsStep) w)
+    (rx : HasRankRaw (closeW first (.cap (.cap wS))) x) (ry : HasRankRaw (closeW first wFive) y)
+    (rz : HasRankRaw endTape z) : w < x ∧ x < y ∧ y < z := by
+===== W5
+--- WalkParseComplete:552 [RoadCrossRoot.Walk]
+/-- **Completeness of the parser of the word.** -/
+theorem parse_complete (hL : Head L) (hj : 4 ≤ j) {e : Wd} (v : Visible b e) :
+    ∃ e' : Wd, parseE b L ((e.den (advAtoms L LX) j).length + 1) j (e.den (advAtoms L LX) j) [] =
+        some e' ∧ e'.den (advAtoms L LX) j = e.den (advAtoms L LX) j := by
+--- WalkParseComplete:655 [RoadCrossRoot.Walk]
+/-- **The clause on the parser is a law on the syntactic class.** -/
+theorem allWP_class_law (b : ℕ) : LimitLawOnC (AllWB b) (allWP b) :=
+--- WalkInverse:179 [RoadCrossRoot.Walk]
+/-- **The kinds of the rows of an image.** -/
+theorem kinds_image : ∀ s : Src, (Src.im4 epsStep s).map isNode = kindsOf s
+  | .seed => kinds_factor
+  | .mv p q => by
+    rw [Src.im4,img,seqB,pb,Product.sequence,Product.sequence,kindsOf]
+    simp only [List.map_append,kinds_copies,kinds_move,kinds_reader,kinds_inscribe,kinds_factor,
+      kinds_image p,kinds_image q]
+
+--- WalkInverse:370 [RoadCrossRoot.Walk]
+/-- **The inverse is complete**: on the kinds of the image of `s`, followed by anything that
+does not begin as a position copy, it returns `s` and the number of rows of the image. -/
+theorem unK_complete : ∀ (s : Src) (f : ℕ) (rest : List Bool), (kindsOf s).length ≤ f →
+    ¬ mvK <+: rest → unK f (kindsOf s ++ rest) = some (s,(kindsOf s).length)
+  | .seed, f, rest, hf, hr => by
+    obtain ⟨f',rfl⟩ : ∃ f', f = f'+1 := ⟨f-1,by
+--- WalkInverse:686 [RoadCrossRoot.Walk]
+/-- **The sources of the step are read from the segment of any word.** -/
+theorem stepS_complete (p q : Src) (e : Wd) (j : ℕ) :
+    stepS (e.den (advAtoms (gStep p q) LX) j) = some (p,q) := by
+--- WalkInverse:758 [RoadCrossRoot.Walk]
+/-- **The clause with no scan is a law on the whole class `AllW`.** -/
+theorem allWS_law : LimitLawOnC AllW allWS :=
+--- NOT FOUND in entry modules: both_exec
+===== D
+--- DigitsHalt:334 [RoadCrossRoot.Walk]
+/-- **The digits of a name**, at root `n`. -/
+def digitsOf (T : ℕ → Pat) (n fuel : ℕ) (i : CutAddr) : Option (Digits × List Step) :=
+  digitsAt T n (nameOracle T i n) fuel
+
+--- DigitsHalt:337 [RoadCrossRoot.Walk]
+theorem digitsOf_sound (g : Jumps T F) {i : CutAddr} (d : denotesE T i x)
+    (l : x < ceilingAt (stage F n)) {fuel : ℕ} {r : Digits × List Step}
+    (h : digitsOf T n fuel i = some r) : Found T n x r :=
+--- DigitsHalt:342 [RoadCrossRoot.Walk]
+theorem digitsOf_halts (g : Jumps T F) {i : CutAddr} (d : denotesE T i x)
+    (l : x < ceilingAt (stage F n)) :
+    ∃ N r, ∀ fuel, N ≤ fuel → digitsOf T n fuel i = some r :=
+--- DigitsSum:70 [RoadCrossRoot.Walk]
+def timesOmegaR (T : ℕ → Pat) (fuel : ℕ) (i : CutAddr) : Option CutAddr :=
+  (digitsOf T (i.1+1) fuel i).bind fun r =>
+    match r.1 with
+    | [] => some i
+    | (X,_)::_ => endpointE T fuel (stem++initial X)
+
+--- DigitsSum:242 [RoadCrossRoot.Walk]
+/-- **Addition on walk names.** -/
+def addR (T : ℕ → Pat) (fuel : ℕ) (i j : CutAddr) : Option CutAddr :=
+  (digitsOf T (max i.1 j.1+1) fuel i).bind fun r =>
+    (digitsOf T (max i.1 j.1+1) fuel j).bind fun s =>
+      (joinR T fuel r.1 s.1).bind fun ds => endpointE T fuel (base++sumRows ds)
+
+--- DigitsSum:282 [RoadCrossRoot.Walk]
+/-- From a name for the child of a deletion, transient or successor call to a name for the
+parent. -/
+def backR (T : ℕ → Pat) (fuel : ℕ) (P : Pat) (i : CutAddr) : Option CutAddr :=
+  if Raw.case P = .successor then (endpointE T fuel stem).bind fun j => addR T fuel i j
+  else some i
+
+--- DigitsSum:82 [RoadCrossRoot.Walk]
+/-- **Soundness.** -/
+theorem timesOmegaR_sound (g : Jumps T F) (d : denotesE T i x)
+    (h : timesOmegaR T fuel i = some j) : denotesE T j (x*ω) := by
+--- DigitsSum:95 [RoadCrossRoot.Walk]
+/-- **Halting on every name.** -/
+theorem timesOmegaR_settles (g : Jumps T F) (d : denotesE T i x) :
+    ∃ j, Settles (fun f => timesOmegaR T f i) j ∧ denotesE T j (x*ω) := by
+--- DigitsSum:247 [RoadCrossRoot.Walk]
+theorem addR_sound (g : Jumps T F) (d : denotesE T i x) (e : denotesE T j y)
+    (h : addR T fuel i j = some k) : denotesE T k (x+y) := by
+--- DigitsSum:257 [RoadCrossRoot.Walk]
+theorem addR_settles (g : Jumps T F) (d : denotesE T i x) (e : denotesE T j y) :
+    ∃ k, Settles (fun f => addR T f i j) k ∧ denotesE T k (x+y) := by
+--- DigitsSum:298 [RoadCrossRoot.Walk]
+theorem backR_sound (g : Jumps T F) (w : Unary P Q) (h : HasRankRaw Q x) (d : denotesE T i x)
+    (e : backR T fuel P i = some j) : ∃ y, HasRankRaw P y ∧ denotesE T j y := by
+--- DigitsSum:307 [RoadCrossRoot.Walk]
+theorem backR_settles (g : Jumps T F) (P : Pat) (d : denotesE T i x) :
+    ∃ j, Settles (fun f => backR T f P i) j := by
+--- DigitsSum:341 [RoadCrossRoot.Walk]
+/-- **Every ordinal below the height whose cut in the names is decided gets a name**, and the
+name is computed from the cut alone. -/
+theorem nameOfCut_settles (g : Jumps T F) {lt : CutAddr → Bool} (o : Cut T x lt)
+    (l : x < height F) : ∃ i, Settles (nameOfCut T lt) i ∧ denotesE T i x := by
+===== C
+--- ComposeRName:209 [RoadCrossRoot.Compose]
+/-- **The composite translator.** The recursion depth grows from 0 to the budget. -/
+def nameC (fuel : ℕ) (P : Pat) : Option CutAddr := firstSome (fun k => comp fuel k P) (fuel+1)
+
+--- ComposeRName:295 [RoadCrossRoot.Compose]
+/-- **Soundness, for every tape and every budget.** -/
+theorem nameC_sound {fuel : ℕ} (h : nameC fuel P = some i) :
+    Valid P ∧ ∃ x, HasRankRaw P x ∧ denotesE epsStep i x := by
+--- ComposeRName:543 [RoadCrossRoot.Compose]
+/-- **Halting on the whole class.** On every composite input the program returns with every
+large budget. -/
+theorem nameC_halts (h : CompositeInput P) :
+    ∃ N, ∀ fuel, N ≤ fuel → (nameC fuel P).isSome = true := by
+--- ComposeRPlace:190 [RoadCrossRoot.Compose.Tm]
+/-- **In place.** The literal block of a normal term below the limit, with its initial node, is
+in place under the first chain root. -/
+theorem pTape_place {t : Tm} (h : Nf t) (l : val t < powerLimit) :
+    InPlace factorRows (Calc.initial (pTape t)) := by
+--- ComposeRRead:93 [RoadCrossRoot.Compose.Tm]
+theorem termName_halts (g : Jumps T F) {t : Tm} (h : Nf t) (l : val t < powerLimit) :
+    ∃ N, ∀ fuel, N ≤ fuel → (termName T fuel t).isSome = true := by
+--- ComposeREntry:19 [RoadCrossRoot.Compose]
+def nameR (fuel : ℕ) (P : Pat) : Option CutAddr :=
+  (nameC fuel P).orElse fun _ => (allWS P fuel).map toE
+
+--- ComposeREntry:23 [RoadCrossRoot.Compose]
+/-- **Soundness, for every tape and every budget.** -/
+theorem nameR_sound {fuel : ℕ} (h : nameR fuel P = some i) :
+    ∃ x, HasRankRaw P x ∧ denotesE epsStep i x := by
+--- ComposeREntry:32 [RoadCrossRoot.Compose]
+/-- **Halting** on every composite input and on every tape of the one-function limit class. -/
+theorem nameR_halts (h : CompositeInput P ∨ AllW P) :
+    ∃ N, ∀ fuel, N ≤ fuel → (nameR fuel P).isSome = true := by
+===== J
+--- JointParts:89 [RoadCrossRoot.Joint]
+/-- **The summands of a ranked sum are ranked, and the ranks add up.** -/
+theorem sum_parts (u : Valid U) (s : Stable U) (v : Valid (base++D)) (d : Isolated D)
+    (r : HasRankRaw (inflate U D) x) :
+    ∃ a b, HasRankRaw U a ∧ HasRankRaw (base++D) b ∧ x = a+b := by
+--- JointParts:118 [RoadCrossRoot.Joint]
+/-- **The body of a ranked ω-pointer tape is ranked.** -/
+theorem omega_part (v : Valid (base++D)) (s : Stable (base++D)) (d : Isolated D)
+    (l : 0 < D.length) (r : HasRankRaw (omegaPointer D) x) :
+    ∃ a, HasRankRaw (base++D) a ∧ x = a*ω := by
+--- JointParts:186 [RoadCrossRoot.Joint]
+/-- **Recursion on parts.** To prove `C` for every ranked valid tape it is enough to prove it
+from its values at the child of a unary call, at both summands of every isolated sum with two
+proper summands, and at the body of an ω-pointer tape. -/
+theorem parts_induction {C : Pat → Prop}
+    (step : ∀ P, Valid P → Ranked P → (∀ Q, Unary P Q → C Q) →
+      (∀ U D, P = inflate U D → D ≠ [] → 2 < U.length → Valid U → Stable U →
+        Valid (base++D) → Isolated D → C U ∧ C (base++D)) →
+      (∀ D, P = omegaPointer D → Valid (base++D) → Stable (base++D) → Isolated D →
+        0 < D.length → C (base++D)) → C P)
+    (v : Valid P) (r : Ranked P) : C P := by
+--- JointProgram:72 [RoadCrossRoot.Joint]
+/-- **The translator over a clause.** -/
+def nameJ (g : Clause) (fuel : ℕ) (P : Pat) : Option CutAddr :=
+  firstSome (fun k => compJ g fuel k P) (fuel+1)
+
+--- JointRest:179 [RoadCrossRoot.Joint]
+/-- **Every limit law extends to the closure of its class.** -/
+theorem law_extends {f : LimitCodeC} (h : LimitLawOnC K f) (c : JointInput K P)
+    (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∃ i, nameJ (ofLaw f) fuel P = some i ∧ denotesE epsStep i x := by
+--- JointRest:288 [RoadCrossRoot.Joint]
+/-- **CROSS-ROOT reduced to prime tapes.** A clause that is sound on the tapes ranked below the
+height and settles on the prime ones gives a translator for every tape below the height. -/
+theorem translator_of_primes (sd : SoundOn Low g)
+    (st : SettlesOn (fun P => Prime P ∧ Low P) g) (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∃ i, nameJ g fuel P = some i ∧ denotesE epsStep i x := by
+--- JointWide:206 [RoadCrossRoot.Joint]
+/-- **The closure is strictly larger than the two classes together**, below the height. -/
+theorem closure_larger : ∃ P x, Target P x ∧ JointInput AllW P ∧ ¬ CompositeInput P ∧ ¬ AllW P := by
+--- JointRest:303 [RoadCrossRoot.Joint]
+/-- **The shape of the rest.** A ranked prime tape reaches a deletion, or is an ω-pointer tape
+whose body starts with the leaf row and is unstable or not isolated, or is a closing row over
+the stem. -/
+theorem Prime.shape (p : Prime P) (r : Ranked P) :
+    (∃ Q, Reaches P Q ∧ Raw.case Q = .del) ∨
+      (∃ D, P = omegaPointer (nodeRow 0 3 :: D) ∧
+        ¬ (Stable (base++nodeRow 0 3 :: D) ∧ Isolated (nodeRow 0 3 :: D))) ∨
+      ∃ U S, P = stem++closeAt U S := by
+===== S
+--- SymRead:174 [RoadCrossRoot.Calc]
+/-- The closure of the recognized Mixed tapes and the assembled blocks of epsilon rank under
+the four rules, as row lists over the stem. -/
+inductive SymBase : Pat → Prop
+  | mixed {U : Pat} (r : recognized epsStep (stem ++ U) = true) : SymBase U
+  | small {U : Pat} {x : O} (a : Assembled U x) (e : (ω:O)^x = x) : SymBase U
+  | close {U : Pat} {p q : Src} (h : SymBase U) (e : SegE (Option Src))
+      (lp : p.lv4.isSome = true) (lq : q.lv4.isSome = true) :
+      SymBase (closeAt U (e.den (advAtoms (gStep p q) LX) (slot U)))
+  | eps {U : Pat} (h : SymBase U) (e : SegE Unit) :
+      SymBase (closeAt U (e.den (fun _ => epsStep) (slot U)))
+  | epsInner {U : Pat} (h : SymBase U) : SymBase (innRows U)
+  | inner {U : Pat} {p q : Src} (h : SymBase U) (lp : p.lv4.isSome = true)
+      (lq : q.lv4.isSome = true) : SymBase (innGRows U p q)
+
+--- SymRead:125 [RoadCrossRoot.Calc]
+theorem symD_sound : ∀ (k : ℕ) {U : Pat} {D : Desc}, symD fuel k U = some D → Reads U D
+  | 0, _, _, h => by cases h
+  | k+1, U, D, h => by
+    have ih := @symD_sound k
+--- SymRead:215 [RoadCrossRoot.Calc]
+/-- **The reader returns on the whole class.** -/
+theorem SymBase.found (h : SymBase U) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∀ k, U.length < k → (symD fuel k U).isSome = true := by
+--- SymName:253 [RoadCrossRoot.Calc]
+/-- **Sound on every tape, with no promise.** -/
+theorem symC_sound (h : symC fuel P = some i) : ∃ x, HasRankRaw P x ∧ denotesE epsStep i x := by
+--- SymName:267 [RoadCrossRoot.Calc]
+theorem symC_settles (h : SymIn P) : Some' fun fuel => symC fuel P := by
+--- SymName:64 [RoadCrossRoot.Calc]
+/-- **Good descriptions of equal rank are equal.** -/
+theorem Desc.unique (a : D.Ok) (b : E.Ok) (h : D.rank = E.rank) : D = E := by
+--- SymName:159 [RoadCrossRoot.Calc]
+/-- **It answers on every pair of tapes from the class**, with no bound on the ranks. -/
+theorem cmpT_total (h : SymBase U) (k : SymBase V) :
+    ∃ N, ∀ fuel, N ≤ fuel → (cmpT fuel (stem ++ U) (stem ++ V)).isSome = true := by
+--- SymCode:129 [RoadCrossRoot.Joint]
+/-- **All thirteen older clauses, at every depth of the joint recursion.** -/
+theorem covered13_extends (c : JointInput (fun P => Raw.case P = .limit ∧ Covered13 P) P)
+    (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel →
+      ∃ i, nameJ (ofCode allCode13) fuel P = some i ∧ denotesE epsStep i x :=
+--- SymJoint:79 [RoadCrossRoot.Joint]
+/-- **It names every target in the closure of the iterated closings and the older classes.** -/
+theorem nameS_total (h : JointInput Wide P) (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∃ i, nameS fuel P = some i ∧ denotesE epsStep i x := by
+--- SymJoint:209 [RoadCrossRoot.Joint]
+/-- **The closure is strictly larger**, on a target below the height. -/
+theorem iterated_larger :
+    ∃ P x, Target P x ∧ JointInput Wide P ∧ ¬ JointInput AllW P := by
+===== G
+--- GenSyn:241 []
+/-- **Every described syntax tree is a block of the described rank.** -/
+theorem Syn.reads : ∀ (s : Syn) {D : Desc}, s.desc = some D → Reads s.rows D
+  | .leaf U n, D, h => by
+    rw [Syn.desc] at h
+    rw [Syn.rows]
+    exact leafG_sound h
+  | .src p, D, h => by
+    rw [Syn.desc] at h
+    rw [Syn.rows]
+    split at h
+    next l =>
+      obtain rfl := Option.some.inj h
+--- GenParse:727 []
+/-- **Exact:** the search returns `D` exactly when `U` has a tree with leaf budgets at most `n` and
+description `D`. The search looks only at pieces of `U`. -/
+theorem readG_iff (n : ℕ) (U : Pat) (D : Desc) : readG n (U.length+1) U = some D ↔
+    ∃ s : Syn, s.At n ∧ s.rows = U ∧ s.desc = some D := by
+--- GenCut:194 [RoadCrossRoot.Calc]
+/-- **The computed block** has rank `ω^f` and stands in place below the seed. -/
+theorem cutOf_spec (f : NONote) :
+    Block (cutOf f.1) ((ω:O)^f.repr) ∧ InPlace factorRows (initial (cutOf f.1)) := by
+--- GenFast:117 []
+/-- **Every described rank has a name.** -/
+theorem nameC_total (ok : D.Ok) : Some' fun fuel => nameC fuel D := by
+--- DotCrossRootGapAll:527 [DotCrossRootGapCompile]
+theorem name_total (f : NONote) : Some' (fun fuel=>name fuel f) := by
+--- GenJoint:82 [RoadCrossRoot.Joint]
+/-- **The rest.** A valid ranked tape is in the closure, or it has a prime part outside
+`WideG`. That part reaches a transient call. -/
+theorem translator_rest (v : Valid P) (r : Ranked P) (h : ¬ JointInput WideG P) :
+    ∃ Q, Part P Q ∧ Prime Q ∧ ¬ WideG Q ∧ ∃ R, Reaches Q R ∧ Raw.case R = .M := by
+--- GenOrd:527 [RoadCrossRoot.Calc.Gen]
+/-- **It answers on every pair of the closure.** -/
+theorem cmpV_total (h : OrdIn P) (k : OrdIn Q) :
+    ∃ N, ∀ n, N ≤ n → (cmpV n P Q).isSome = true := by
+--- GenExact:175 [RoadCrossRoot.Calc.Gen]
+/-- **The same for tapes**, with any blocks as position and coefficient. -/
+theorem parts_of_describable (rU : Reads U D) (rC : coreBound ≤ D.rank) (hP : Block P a)
+    (hQ : Block Q b) {e : Wrd} (he : e.inc = some c) (ho : o ≠ .opn)
+    (h : Reads (opRows o U (e.den (inscribe (atBlock P) Q (lifted epsStep i)) (slot U))) E) :
+    ∃ u v, GoodE u ∧ GoodE v ∧ Fine i u ∧ Fine i v ∧ u.val εF = a ∧ v.val εF = b := by
+===== M
+--- MixLaw:158 [RoadCrossRoot.Calc.Gen]
+/-- **The closing over a mixed word** has the rank of the closing over its largest part. -/
+theorem Pass.close (j : Jumps L G) (e : (ω:O)^z = z) (s : Pass G z S β) (h : 0 < β)
+    (hV : Block V r) (l : 0 < V.length) (m : Mid G z α r) :
+    Block (closeAt V (S (slot V))) (tailF G z (α+β*ω)) := by
+--- MixSyn:337 [RoadCrossRoot.Calc.Gen]
+/-- **Every described mixed row is a block of the computed rank.** -/
+theorem MRow.reads (s : MRow) (h : s.desc = some E) : Reads s.rows E := by
+--- MixAll:220 [RoadCrossRoot.Calc.Gen]
+/-- **Every closing or smallest interior row over a word of small steps has a description.** -/
+theorem small_row {B : Syn} (hB : B.desc = some D) (ho : o ≠ .opn) (e : MW) (h : e.Small D) :
+    ∃ s : MRow, s.rows = opRows o B.rows (e.den (slot B.rows)) ∧ s.desc.isSome = true := by
+--- MixJoint:221 [RoadCrossRoot.Joint]
+/-- **It names every target in the closure**, rows over mixed words included. -/
+theorem nameM_total (h : JointInput WideM P) (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∃ i, nameM fuel P = some i ∧ denotesE epsStep i x := by
+--- GenGap:55 [RoadCrossRoot.Joint]
+/-- **It names every target in the closure of both classes.** -/
+theorem nameU_total (h : JointInput WideU P) (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∃ i, nameU fuel P = some i ∧ denotesE epsStep i x := by
+--- GenIff:70 [RoadCrossRoot.Calc.Gen]
+/-- **The exact condition.** -/
+theorem describable_iff (rU : Reads U D) (rC : coreBound ≤ D.rank) (hP : Block P a)
+    (hQ : Block Q b) {e : Wrd} (he : e.inc = some c) (fc : Digs (Fine i) c) (ho : o ≠ .opn) :
+    (∃ E, Reads (opRows o U (e.den (inscribe (atBlock P) Q (lifted epsStep i)) (slot U))) E) ↔
+      ∃ u v, GoodE u ∧ GoodE v ∧ Fine i u ∧ Fine i v ∧ u.val εF = a ∧ v.val εF = b := by
+===== T
+--- TreeAll:775 []
+/-- **Every closed row over any word of described steps over a described tree is in the class**,
+with no interior pointer or with a pointer to any cut of the word. The word may mix the ε-step and
+inscribed steps of all stages, with letters, and with closed rows of all these kinds nested in any
+way. Parts and letters may be larger than the base. The
+resulting row is again a tree, so it may serve as a base for further rows, and as a position,
+coefficient or letter if its rank is an expression value. -/
+theorem every_row {B : Tr} (hB : B.desc = some D) (e : Wd) (ho : o ≠ .opn ∨ e.shut = true)
+    (h : e.FineW) :
+    TreeBase (opRows o B.rows (e.den (slot B.rows))) := by
+--- TreeRead:2445 []
+/-- **Exact at each leaf budget.** -/
+theorem treeD_iff (n : ℕ) (U : Pat) (D : Desc) : treeD n U = some D ↔
+    ∃ s : Tr, s.At n ∧ s.rows = U ∧ s.desc = some D := by
+--- TreeOrd:259 [RoadCrossRoot.Calc.Gen]
+/-- **It answers on every pair of the closure.** -/
+theorem cmpZ_total (h : OrdZ P) (k : OrdZ Q) :
+    ∃ N, ∀ n, N ≤ n → (cmpZ n P Q).isSome = true := by
+--- TreeJoint:101 [RoadCrossRoot.Joint]
+/-- **It names every target in the closure of the recursive class.** -/
+theorem nameZ_total (h : JointInput WideZ P) (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∃ i, nameZ fuel P = some i ∧ denotesE epsStep i x := by
+===== P
+--- PtrLaw:118 [RoadCrossRoot.Calc.Gen]
+/-- **The cut does not matter.** -/
+theorem Moves.ptr (a : Moves S f) (b : Moves S' g) (hU : Block U r) (l : 0 < U.length)
+    (e : (ω:O)^r = r) (h : Block (opRows .inn U (Calc.two S S' (slot U))) y) :
+    Block (ptrRows U S S') y := by
+--- PtrRead:357 [RoadCrossRoot.Joint]
+/-- **It names every target in the closure of the recursive class with interior pointers.** -/
+theorem nameY_total (h : JointInput WideY P) (t : Target P x) :
+    ∃ N, ∀ fuel, N ≤ fuel → ∃ i, nameY fuel P = some i ∧ denotesE epsStep i x := by
+===== W
+--- WriteTape:110 []
+/-- A body with the rank of the description. -/
+def tapeD : Desc → Pat
+  | .low f => lowS (Product.advance atomRows) f.1
+  | .idx c => blkS epsStep (Product.advance atomRows) c
+
+--- WriteTape:115 []
+/-- **Every description is the rank of an explicit tape.** -/
+theorem tapeD_reads (ok : D.Ok) : Reads (tapeD D) D := by
+--- WriteTape:139 []
+/-- The canonical tape of a tape in the class. -/
+def canonG (n : ℕ) (P : Pat) : Option Pat :=
+  if P = stem ++ P.drop 3 then (treeG n (P.drop 3)).map fun D => stem ++ tapeD D else none
+
+--- WriteTape:162 []
+/-- **Two tapes of the class have the same rank exactly when their canonical tapes agree.** -/
+theorem canonG_iff {Q P' Q' : Pat} {m : ℕ} (h : canonG n P = some Q) (h' : canonG m P' = some Q')
+    (hx : HasRankRaw P x) (hy : HasRankRaw P' y) : x = y ↔ Q = Q' := by
+===== O
+--- OverStep:112 [RoadCrossRoot.Calc.Gen]
+/-- **The amount of a word with a letter is the product**, and the end is exact. -/
+theorem Pass.over (j : Jumps L G) (ez : (ω:O)^z = z) (s : Pass G z S β) (h : 0 < β) (hW : Block W b)
+    (ne : b ≠ 1) : Exact G z (Product.placed S W) (β*b) := fun V α r hV l m => by
+--- OverEx:28 [RoadCrossRoot.Calc.Gen]
+/-- **A word with any small letter over a described base is in the class.** -/
+theorem every_over {B : Tr} {D : Desc} (hB : B.desc = some D) (e : Wd) (h : e.FineW) {X : Pat} {n : ℕ} {f : NONote}
+    (hX : smallG n X = some f) (f0 : f ≠ 0) :
+    TreeBase (B.rows ++ Product.placed e.den X (slot B.rows)) := by
+===== N
+--- NestRank:254 [RoadCrossRoot.Calc.Gen]
+theorem Moves.nest : Moves (nestS A B B') (powF (g' ∘ g ∘ f) ((ω:O)^(ω:O))) := by
+===== H
+--- HighRow:117 [RoadCrossRoot.Calc.Gen]
+/-- **The rank at depth `N+2`.** Words after `w (N+1)` are not used. -/
+theorem Moves.high (hw : ∀ j, j ≤ N+1 → Moves (w j) (a j)) (hb : Moves b g) :
+    Moves (highS w b N) (powF (g ∘ wds a (N+1)) (twr N ((ω:O)^(ω:O)))) := by
+--- HighEx:27 [RoadCrossRoot.Calc.Gen]
+theorem every_high {B : Tr} {D : Desc} (hB : B.desc = some D) (w : Wd) (N : ℕ) (h : N+2 ≤ w.wide)
+    (hw : w.FineW) : TreeBase (B.rows ++ highS w.parts (w.tl (N+1)) N (slot B.rows)) := by
+===== A
+--- AnyFlat:107 [RoadCrossRoot.Calc.Gen]
+/-- **A pointer to any cut**: every enclosing start is closed at least once; words and further closings
+stand anywhere. -/
+theorem Moves.cut (m : ℕ) (L : ℕ → Lvl) (b : Mw) (cl : ∀ i, i < m+1 → none ∈ (L i).2) :
+    ∃ h : O → O, Moves (fr (m+1) L b.1.1) h ∧ Moves (ctS m L b.1.1) (powF h (dpO m)) ∧
+      ∀ c, InL (m+1) L b c → ∀ r, c.1.2 r ≤ h r := by
+--- AnyEx:34 [RoadCrossRoot.Calc.Gen]
+/-- The amount: only the amount of the word and the number of enclosing starts matter. -/
+theorem mk_amount {s : Sp} {w : Wd} {p : List Dir} {D : Desc} {k k' : SKey} {c : Cnf} {m : ℕ × ℕ} {v : ℕ}
+    (hm : w.dS p = some m) (hk : s.key = some k') (hc : w.inc D k' = some c) (ne : c.isEmpty ≠ true) :
+    (Wd.mk s w p v).inc D k = absorbS D k k' (cnfMulPow c (rpN m.1 (m.2+v))) := by
+--- AnyEx:26 [RoadCrossRoot.Calc.Gen]
+theorem every_cut {B : Tr} {D : Desc} (hB : B.desc = some D) (w : Wd) (p : List Dir) (v : ℕ)
+    (h : (w.dS p).isSome = true) (hw : w.FineW) : TreeBase (B.rows ++ (w.den (slot B.rows) ++
+      rowsTo (w.mkpos p (slot B.rows)) (slot B.rows+(w.den (slot B.rows)).length) (v+1))) := by
+===== R
+--- RepLaw:305 [RoadCrossRoot.Calc.Gen]
+/-- **Several rows after a marked word.** Row number 0 goes to the cut, row number `t+1` to the enclosing
+start number `t`. -/
+theorem Moves.rep (n : ℕ) (L : ℕ → Lvl) (b : Mw) (cl : ∀ i, i < n+1 → none ∈ (L i).2) (l : List ℕ)
+    (lt : ∀ t ∈ l, t ≤ n+1) (last : (0::l).getLastD 1 = 0) :
+    ∃ h : O → O, Moves (fr (n+1) L b.1.1) h ∧
+      Moves (fun j => fr (n+1) L b.1.1 j ++ trR (opens n L j) (0::l) (j+(fr (n+1) L b.1.1 j).length))
+        (powF h (twr n ((ω:O)^((1+zeros l : ℕ):O)))) ∧ ∀ c, InL (n+1) L b c → ∀ r, c.1.2 r ≤ h r := by
+===== X1
+--- SameLaw:445 [RoadCrossRoot.Calc.Gen]
+/-- **Rows to one cut with words and other rows between.** -/
+theorem Moves.same (n : ℕ) (L : ℕ → Lvl) (b : Mw) (cl : ∀ i, i < n+1 → none ∈ (L i).2) (l : List Post)
+    (lt : ∀ t, .inl t ∈ l → t ≤ n+1) (v : ℕ) {S : ℕ → Pat}
+    (hS : ∀ j, S j = fr (n+1) L b.1.1 j ++ poR (opens n L j) l (j+(fr (n+1) L b.1.1 j).length)) :
+    ∃ h : O → O, Moves S h ∧
+      Moves (fun j => S j ++ rowsTo (ct (n+1) L j) (j+(S j).length) (v+1)) (powF h (rpN n (zp l+v)).repr) ∧
+      ∀ c, (InL (n+1) L b c ∨ .inr c ∈ l) → ∀ r, c.1.2 r ≤ h r := by
+===== X2
+--- SameDrop:91 [RoadCrossRoot.Calc.Gen]
+/-- The word `a` between `u+1` and `v+1` rows to one cut. -/
+theorem drop_word (ok : D.Ok) (hm : w.dS p = some m) (hk : s.key = some k') (hc : w.inc D k' = some c)
+    (ne : c.isEmpty ≠ true) (ha : a.inc D k' = some d) :
+    (Wd.mk s (.cat (.mk s w p u) a) [.l,.s] v).inc D k' = (Wd.mk s w p (u+v+1)).inc D k' ↔
+      cnfVal εF d < cnfVal εF c*(ω:O)^(rpN m.1 (m.2+(u+v+1))).repr := by
+--- SameDrop:130 [RoadCrossRoot.Calc.Gen]
+/-- A closing of the whole between `u+1` and `v+1` rows to one cut never counts. -/
+theorem drop_cap (ok : D.Ok) (hm : w.dS p = some m) (hk : s.key = some k') (hc : w.inc D k' = some c)
+    (ne : c.isEmpty ≠ true) :
+    (Wd.mk s (.cap s (.mk s w p u)) [.c,.s] v).inc D k' = (Wd.mk s w p (u+v+1)).inc D k' := by
+--- SameNorm:309 [RoadCrossRoot.Calc.Gen]
+/-- **One constructor is enough**: every described word has the rows of a described word without `ptr`,
+`nst`, `hi`. -/
+theorem one_pointer (e : Wd) (h : e.FineW) :
+    ∃ e' : Wd, e'.Plain ∧ e'.FineW ∧ ∀ j, e'.den j = e.den j :=
+===== X3
+--- SameOrder:188 [RoadCrossRoot.Calc.Gen]
+/-- **The order of the tapes**: same base, same word, two cuts. -/
+theorem row_lt_iff {B : Tr} {s : Sp} {w : Wd} {p q : List Dir} {m m' : ℕ × ℕ} {u v : ℕ} {E F : Desc}
+    (hm : w.dS p = some m) (hm' : w.dS q = some m') (hE : (Tr.row .opn B s (.mk s w p u)).desc = some E)
+    (hF : (Tr.row .opn B s (.mk s w q v)).desc = some F) :
+    E.rank < F.rank ↔ m.1 < m'.1 ∨ m.1 = m'.1 ∧ m.2+u < m'.2+v := by
+--- SameOrder:211 [RoadCrossRoot.Calc.Gen]
+/-- **Any mixture over any base** has the description of rows alone. -/
+theorem mix_row {B : Tr} {s : Sp} {w : Wd} {p : List Dir} {o : Op} (h : (w.dS p).isSome = true)
+    (l : List (Option ℕ)) (v : ℕ) {E : Desc} (hE : (Tr.row o B s (.mk s w p (mixN l+v))).desc = some E) :
+    (Tr.row o B s (.mk s (mixS s l w p).1 (mixS s l w p).2 v)).desc = some E := by
+===== X4
+--- SamePlan:254 [RoadCrossRoot.Calc.Gen]
+/-- **Every sequence.** `S` is a word with a cut inside `n+1` closed starts and posts `l`. After it: a row to the
+cut, any words and rows `k`, and a last row to a start `t ≤ n`. The whole has an exact power of the action
+of `S`, provided the later words are not above it. -/
+theorem Moves.every (n : ℕ) (L : ℕ → Lvl) (b : Mw) (cl : ∀ i, i < n+1 → none ∈ (L i).2) (l : List Post)
+    (lt : ∀ t, .inl t ∈ l → t ≤ n+1) {S : ℕ → Pat}
+    (hS : ∀ j, S j = fr (n+1) L b.1.1 j ++ poR (opens n L j) l (j+(fr (n+1) L b.1.1 j).length)) :
+    ∃ h : O → O, Moves S h ∧ ∀ (k : List Post) (t : ℕ), t ≤ n → (∀ t, .inl t ∈ k → t ≤ n+1) →
+      (∀ w : Mw, .inr w ∈ k → ∀ r, w.1.2 r ≤ h r) → ∃ P : Plan, plP P = k ++ [.inl t] ∧
+        Moves (fun j => S j ++ poR (opens n L j) (.inl 0::(k ++ [.inl t])) (j+(S j).length))
+          (powF h (plO n P ((ω:O)^((zp l+1 : ℕ):O)))) := by
+===== X5
+--- SameExp:46 [RoadCrossRoot.Calc.Gen]
+/-- The exponent. -/
+def exN : ℕ → List ℕ → NONote → NONote
+  | 0, l, y => mulN y (powN (natN (splitR l).1))
+  | n+1, l, y => exN n (splitR l).2 (powN (mulN y (powN (natN (splitR l).1))))
+
+--- SameExp:199 [RoadCrossRoot.Calc.Gen]
+/-- **Every list of rows** after the word, the first one to the cut: the action is a computed power. -/
+theorem Moves.all_rows (n : ℕ) (L : ℕ → Lvl) (b : Mw) (cl : ∀ i, i < n+1 → none ∈ (L i).2) (l : List Post)
+    (lt : ∀ t, .inl t ∈ l → t ≤ n+1) {S : ℕ → Pat}
+    (hS : ∀ j, S j = fr (n+1) L b.1.1 j ++ poR (opens n L j) l (j+(fr (n+1) L b.1.1 j).length)) :
+    ∃ h : O → O, Moves S h ∧ ∀ r : List ℕ, (∀ t ∈ r, t ≤ n+1) → ∃ (r0 : List ℕ) (u : ℕ),
+      r = r0 ++ List.replicate u (n+1) ∧ (r0 = [] ∨ ∃ k t, t ≤ n ∧ r0 = k ++ [t]) ∧
+        Moves (fun j => S j ++ poR (opens n L j) ((0::r).map .inl) (j+(S j).length))
+          (powF h ((exN n r0 (powN (natN (zp l+1)))).repr+(u:O))) := by
+===== X6
+--- SameRank:61 [RoadCrossRoot.Calc.Gen]
+/-- **Ranks.** The word is given by its levels `L`, first word `b` and posts `l`; `opens` are the cut and its
+enclosing starts. -/
+theorem rows_rank {B : Tr} {s : Sp} {w : Wd} {p : List Dir} {D : Desc} {k : SKey} {c : Cnf} {m : ℕ × ℕ}
+    (hB : B.desc = some D) (hk : s.key = some k) (hd : w.dS p = some m) (hc : w.inc D k = some c)
+    (ne : c.isEmpty ≠ true) : ∃ (L : ℕ → Lvl) (b : Mw) (l : List Post),
+      (∀ j, w.den j = fr (m.1+1) L b.1.1 j ++ poR (opens m.1 L j) l (j+(fr (m.1+1) L b.1.1 j).length)) ∧
+      (∀ j, w.mkpos p j = (opens m.1 L j).getD 0 0) ∧
+      ∀ r : List ℕ, (∀ t ∈ r, t ≤ m.1+1) →
+        Block (B.rows ++ (w.den (slot B.rows) ++ poR (opens m.1 L (slot B.rows)) ((0::r).map .inl)
+          (slot B.rows+(w.den (slot B.rows)).length)))
+          (fnS k (offset (fnS k) D.rank + cnfVal εF c*(ω:O)^(rowE m.1 m.2 r).repr)) := by
+--- SameRank:97 [RoadCrossRoot.Calc.Gen]
+/-- **The order**: the ranks of `rows_rank` are ordered exactly as the exponents. -/
+theorem rows_lt_iff {s : Sp} {D : Desc} {k : SKey} {c : Cnf} (hk : s.key = some k) (ne : c.isEmpty ≠ true)
+    (x y : NONote) : fnS k (offset (fnS k) D.rank + cnfVal εF c*(ω:O)^x.repr) <
+      fnS k (offset (fnS k) D.rank + cnfVal εF c*(ω:O)^y.repr) ↔ NONote.cmp x y = .lt := by
+===== X7
+--- SameLex:156 [RoadCrossRoot.Calc.Gen]
+/-- **The order of two lists of rows** is the lexicographic order of their counts. -/
+theorem rowE_lt_iff (n z : ℕ) (r r' : List ℕ) :
+    NONote.cmp (rowE n z r) (rowE n z r') = .lt ↔ lexB (cvN n r) (cvN n r') = true := by
+===== X8
+--- SameTwo:130 [RoadCrossRoot.Calc.Gen]
+/-- **The full order** for two cuts with any lists of rows: the enclosing starts, then the counts. -/
+theorem rowE_order (n n' z z' : ℕ) (r r' : List ℕ) : (rowE n z r).repr < (rowE n' z' r').repr ↔
+    n < n' ∨ n = n' ∧ lexB (addZ1 z (cvN n r)) (addZ1 z' (cvN n' r')) = true := by
+===== X9
+--- SamePlain:250 []
+/-- **An amount without the three constructors.** Over every description that bounds the parts and letters
+of a described word, a plain word with the same rows has an amount in its largest step. -/
+theorem plain_amount {e : Wd} (h : e.FineW) (b : Bounds D e.trees) :
+    ∃ (e' : Wd) (s : Sp) (k : SKey) (c : Cnf), e'.Plain ∧ e'.den = e.den ∧ s.key = some k ∧ e'.inc D k = some c ∧ c.isEmpty ≠ true := by
+--- SamePlain:269 []
+/-- **The class does not need them**: `every_row` with a tree whose last word is plain. -/
+theorem plain_row {B : Tr} {o : Op} (hB : B.desc = some D) (e : Wd) (ho : o ≠ .opn ∨ e.shut = true)
+    (h : e.FineW) : ∃ (t : Tr) (s : Sp) (e' : Wd), (t = .row o B s e' ∨ ∃ X, t = .big o B X s e') ∧ e'.Plain ∧
+      t.rows = opRows o B.rows (e.den (slot B.rows)) ∧ t.desc.isSome = true := by
+===== X10
+--- SameShort:246 [RoadCrossRoot.Calc.Gen]
+/-- **Ranks of tapes.** Over a described base and word, two lists of rows after a row to the cut give the same rank
+exactly if their reduced lists agree. In particular the reduced list gives the rank of the given one. -/
+theorem rows_short {B : Tr} {s : Sp} {w : Wd} {p : List Dir} {D : Desc} {k : SKey} {c : Cnf} {m : ℕ × ℕ}
+    (hB : B.desc = some D) (hk : s.key = some k) (hd : w.dS p = some m) (hc : w.inc D k = some c)
+    (ne : c.isEmpty ≠ true) : ∃ (L : ℕ → Lvl), (∀ j, w.mkpos p j = (opens m.1 L j).getD 0 0) ∧
+      ∃ T : List ℕ → Pat, (∀ r, T r = B.rows ++ (w.den (slot B.rows) ++ poR (opens m.1 L (slot B.rows))
+          ((0::r).map .inl) (slot B.rows+(w.den (slot B.rows)).length))) ∧
+        ∀ r r' : List ℕ, (∀ t ∈ r, t ≤ m.1+1) → (∀ t ∈ r', t ≤ m.1+1) →
+          ∃ a a' : O, Block (T r) a ∧ Block (T r') a' ∧ (a = a' ↔ canon m.1 r = canon m.1 r') := by
+--- SameShort:193 [RoadCrossRoot.Calc.Gen]
+/-- **The only shortest list**: any list with the same exponent contains the reduced one, so it is at least as
+long, and equal to it if it is not longer. -/
+theorem canon_short {n z : ℕ} {r r' : List ℕ} (h : rowE n z r' = rowE n z r) :
+    (canon n r).Sublist r' ∧ (canon n r).length ≤ r'.length ∧
+      (r'.length ≤ (canon n r).length → r' = canon n r) := by

@@ -1,0 +1,61 @@
+
+theorem ranked_in {c : Cla} (h : c.In P) : Ranked P := by
+  obtain ⟨x,r,_⟩ := Wide.OrdA.low (sub_in c .ordA (by cases c <;> rfl) h)
+  exact ⟨x,r⟩
+theorem in_valid {c : Cla} (h : c.In P) : Valid P := JointInput.valid (sub_in c .ordA (by cases c <;> rfl) h)
+
+/-- Clear tapes are safe in all classes but the recursive one, and tapes of the chain cones in `OrdK`, `OrdC`, `OrdA`. -/
+theorem safe_clear {c : Cla} (t : c ≠ .tree) (v : Valid P) (h : Clear P) : Safe c P := fun _ w =>
+  (gen_iff t).mpr (.leaf ((Joint.reach_ranked w v (DotCrossRootJunkWord.clear_ranked v h)).1) (.inl fun R r => h R (w.trans r)))
+theorem safe_cone {c : Cla} (g : c.cone = true) (h : Reaches (family epsStep i) P) : Safe c P := fun Q w =>
+  (gen_iff (by rintro rfl; cases g)).mpr (.leaf ((rootAt epsilon_jump i).1.reached (h.trans w)).valid (.inr (.inl ⟨g,i,h.trans w⟩)))
+theorem safe_base {c : Cla} (t : c ≠ .tree) : Safe c base := safe_clear t (valid_iff_syntax.mpr (by decide)) clear_base
+/-- In the recursive class nothing is safe: every ranked tape runs down to the base. -/
+theorem safe_tree : ¬ Safe .tree P := fun h => by
+  obtain ⟨x,r⟩ := ranked_in h.here
+  exact base_no_tree (h base (Joint.to_base r (in_valid h.here)))
+
+theorem safe_parts {c : Cla} (t : c ≠ .tree) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) (h : Safe c (inflate U D)) :
+    Safe c U ∧ Safe c (base++D) := by
+  refine ⟨fun Q w => h Q ((Joint.sum_reach vU sU vD d (ranked_in h.here)).trans w),fun Q w => ?_⟩
+  obtain ⟨Z,rfl,r,vZ,dZ⟩ := Joint.lift_reach_sum vU sU w vD d
+  have i := h _ r
+  rcases eq_or_ne Z [] with rfl|nZ
+  · rw [List.append_nil]; exact (safe_base t).here
+  · rcases vU.base_len.lt_or_eq with two|two
+    · exact (parts_in i nZ two vU sU vZ dZ).2
+    · obtain rfl : U = base := (vU.starts.eq_of_length (by rw [← two]; rfl)).symm
+      rwa [inflate_base] at i
+
+/-- **The largest part of a class closed under all calls** is made by sums, ω-pointers and unary calls backwards from the safe leaves: clear tapes, tapes of the chain cones
+(for `OrdK`, `OrdC`, `OrdA`), and the tapes over blocks from which no call leads out. In particular it is closed under sums, ω-pointers and unary calls backwards. -/
+theorem safe_iff {c : Cla} (t : c ≠ .tree) : Safe c P ↔ Gen (fun P => Lf c P ∧ Safe c P) P := by
+  have go : ∀ {P}, Safe c P → Gen (fun P => Lf c P ∧ Safe c P) P := fun {P} h => by
+    have g := (gen_iff t).mp h.here
+    induction g with
+    | leaf v l => exact .leaf v ⟨l,h⟩
+    | add u v s d iu iv =>
+      obtain ⟨a,b⟩ := safe_parts t u.valid s v.valid d h
+      exact .add (iu a) (iv b) s d
+    | times u s d l iu =>
+      obtain ⟨Q,m,e,w⟩ := Joint.omega_reach u.valid s d l (ranked_in h.here)
+      exact .times (iu fun R r => (safe_largest c).1 _ _ m h e R (w.trans r)) s d l
+    | back q v w iq => exact .back (iq ((safe_largest c).1 _ _ 0 h (Joint.unary_step w))) v w
+  refine ⟨go,fun g => (safe_largest c).2 (Gen fun P => Lf c P ∧ Safe c P) (fun P g => ?_) (fun P Q m g e => ?_) P g⟩
+  · refine gen_sub (C := c.In) (fun _ l => l.2.here) (fun a b s d => sum_in t a b s d) (fun a s d l => ?_) (fun a v w => ?_) g
+    · exact (gen_iff t).mpr (.times ((gen_iff t).mp a) s d l)
+    · exact (gen_iff t).mpr (.back ((gen_iff t).mp a) v w)
+  · exact Gen.call (R := fun _ => True) (fun {P Q m} _ l _ e => go ((safe_largest c).1 _ _ m l.2 e)) ⟨lf_base c,safe_base t⟩ g trivial e
+
+/-- `Safe` is the whole class exactly if the class is closed under rules 4 and 5. -/
+theorem safe_all (c : Cla) : (∀ P, c.In P → Safe c P) ↔ Op.Closed c.In .limit ∧ Op.Closed c.In .trans := by
+  constructor
+  · exact fun h => ⟨fun P Q m i _ e => h P i Q (Relation.ReflTransGen.single ⟨m,e⟩),fun P Q m i _ e => h P i Q (Relation.ReflTransGen.single ⟨m,e⟩)⟩
+  · rintro ⟨a,b⟩
+    refine (safe_largest c).2 c.In (fun _ => id) fun P Q m i e => ?_
+    cases k : Raw.case P with
+    | zero => unfold rawStep at e; rw [k] at e; cases e
+    | del => exact (class_closed c .del true (by cases c <;> rfl)).mpr rfl P Q m i k e
+    | successor => exact (class_closed c .succ true (by cases c <;> rfl)).mpr rfl P Q m i k e
+    | limit => exact a P Q m i k e
+    | M => exact b P Q m i k e

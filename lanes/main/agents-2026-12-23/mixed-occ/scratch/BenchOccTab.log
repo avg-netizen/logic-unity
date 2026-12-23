@@ -1,0 +1,8 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/mixed-occ/scratch/BenchOccTab.lean:66:100: warning: Variable name `p` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LogicUnity.CrossRepo.MainBench.value_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.admitted_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.local_computable' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,112 @@
+/-! ## A call by rule 5 over a placed block -/
+
+/-- If rule 5 applies to the tape over `U`, it leads to the tape over `U'`. -/
+def Goes (U U' : Pat) : Prop := Raw.case (stem++U) = .M → M (stem++U) = some (stem++U')
+/-- The same for a step or a word in place, over every tape that is not empty. -/
+def Mv (S S' : ℕ → Pat) : Prop := ∀ W : Pat, 0 < W.length → Valid (stem++(W++S (slot W))) → Stable (stem++(W++S (slot W))) →
+  Raw.case (stem++(W++S (slot W))) = .M → M (stem++(W++S (slot W))) = some (stem++(W++S' (slot W)))
+
+/-- The last row has the form `(0,1,2,p,i,i+1)/3`. -/
+def LE (U : Pat) : Prop := ∃ D w, w.length = 3 ∧ U = D ++ [([0,1,2]++w,3)]
+
+theorem LE.not_m (h : LE U) (A : Pat) : Raw.case (A++U) ≠ .M := by
+  obtain ⟨D,w,l,rfl⟩ := h
+  obtain ⟨a,b,c,rfl⟩ := List.length_eq_three.mp l
+  intro h
+  unfold Raw.case at h
+  split at h
+  · cases h
+  next n =>
+  split at h
+  · cases h
+  unfold Raw.kind at h
+  rw [if_neg n,← List.append_assoc,List.getLast?_concat] at h
+  simp at h
+theorem LE.app (h : LE U) (A : Pat) : LE (A++U) := by
+  obtain ⟨D,w,l,rfl⟩ := h; exact ⟨A++D,w,l,(List.append_assoc ..).symm⟩
+theorem LE.relabel (h : LE U) (p d : ℕ) : LE (relabel p d U) := by
+  obtain ⟨D,w,l,rfl⟩ := h
+  refine ⟨Product.relabel p d D,w.map (jump p d),by rw [List.length_map]; exact l,?_⟩
+  rw [Product.relabel,List.map_append]
+  simp [Product.relabel,mapRow,jump,sh]
+theorem LE.lift (h : LE U) {c : ℕ} (l : 3 ≤ c) (d : ℕ) : LE (liftAt c d U) := by
+  obtain ⟨D,w,k,rfl⟩ := h
+  refine ⟨liftAt c d D,w.map (sh c d),by rw [List.length_map]; exact k,?_⟩
+  rw [liftAt,List.map_append]
+  simp [liftAt,mapRow,sh,show 0 < c by omega,show 1 < c by omega,show 2 < c by omega]
+theorem le_node (D : Pat) {p i : ℕ} (h : p ≠ 0) : LE (D++[nodeRow p i]) := ⟨D,[p,i,i+1],rfl,by simp [nodeRow,h]⟩
+theorem LE.goes (h : LE U) (V : Pat) : Goes U V := fun c => absurd c (h.not_m stem)
+theorem mv_le {S : ℕ → Pat} (h : ∀ j, 0 < j → LE (S j)) (S' : ℕ → Pat) : Mv S S' := fun W _ _ _ c =>
+  absurd c (((h (slot W) (by rw [slot_eq]; omega)).app W).not_m stem)
+
+theorem valid_left {A B : Pat} (v : Valid (stem++(A++B))) : Valid (stem++A) :=
+  v.prefix ((List.prefix_append base _).trans (by rw [Product.stem,List.append_assoc])) ((List.prefix_append_right_inj _).mpr (List.prefix_append ..))
+theorem stable_left {A B : Pat} (v : Valid (stem++(A++B))) (s : Stable (stem++(A++B))) : Stable (stem++A) :=
+  stable_prefix v s ((List.prefix_append_right_inj _).mpr (List.prefix_append ..))
+
+/-- **Rule 5 acts on the placed block alone.** -/
+theorem lay_goes {x : O} {p : ℕ} {W X X' : Pat} (k : Block X x) (ne : X ≠ []) (v : Valid (stem++W)) (s : Stable (stem++W)) (g : Goes X X')
+    (c : Raw.case (lay p W X) = .M) : M (lay p W X) = some (lay p W X') := by
+  obtain ⟨D,t,rfl⟩ := (RawTransientClosure.nil_or_last X).resolve_left ne
+  have vx := k.root.valid
+  rw [← List.append_assoc] at vx
+  rcases Form.view (RawAffineTransient.rowAt_last vx) (k.linked t (by simp)) with hi|⟨q,lo,_,rfl⟩
+  · obtain ⟨a,b⟩ := active_tags (pivot:=p) v vx hi
+    rw [Goes,← List.append_assoc,a,← b] at g
+    have g := g c
+    obtain ⟨out,e1,e2,_⟩ := active_moves_at_cut (pivot:=p) v s vx (Linked.cat.mp k.linked).1 hi
+    rw [e1] at g
+    obtain ⟨Y,h,e⟩ := Option.map_eq_some_iff.mp g
+    obtain rfl := List.append_cancel_left e
+    rw [e2,h]; rfl
+  · rw [(node_tags (pivot:=p) (U:=W) (D:=D) lo (i:=_) (by have : 3 ≤ (stem++D).length := (Nat.le_add_right 3 _).trans_eq (List.length_append (as:=stem) (bs:=D)).symm; omega)).2] at c
+    cases c
+
+/-- A letter in a word. -/
+theorem placed_mv {x : O} {X X' : Pat} (S : ℕ → Pat) (k : Block X x) (ne : X ≠ []) (g : Goes X X') : Mv (Product.placed S X) (Product.placed S X') := by
+  intro W _ v s c
+  have e : ∀ X, W++Product.placed S X (slot W) = layer (slot W-3) (W++S (slot W)) X := place_at S W
+  rw [e] at v s c ⊢
+  rw [e,as_layer]
+  rw [as_layer] at c
+  exact lay_goes k ne (valid_left v) (stable_left v s) g c
+
+/-- The coefficient of an inscribed step. -/
+theorem stp_mv {x : O} {X X' : Pat} (i : ℕ) (P : Pat) (k : Block X x) (ne : X ≠ []) (g : Goes X X') : Mv (stp i P X) (stp i P X') := by
+  intro W l v s c
+  have e : ∀ X, W++stp i P X (slot W) = (W++lifted epsStep i (slot W)) ++ Product.placed (atBlock P (slot W)) X (slot (W++lifted epsStep i (slot W))) := fun X => by
+    rw [slot_add,List.append_assoc]; rfl
+  rw [e] at v s c ⊢
+  rw [e]
+  exact placed_mv _ k ne g _ (by simp only [List.length_append]; omega) v s c
+
+theorem two_mv {S T T' : ℕ → Pat} (h : Mv T T') : Mv (Calc.two S T) (Calc.two S T') := by
+  intro W l v s c
+  have e : ∀ T : ℕ → Pat, W++Calc.two S T (slot W) = (W++S (slot W))++T (slot (W++S (slot W))) := fun T => by
+    rw [slot_add,List.append_assoc]; rfl
+  rw [e] at v s c ⊢
+  rw [e]
+  exact h _ (by simp only [List.length_append]; omega) v s c
+
+/-- `K` is closed under rule 5. -/
+def Cl5 (K : Pat → Prop) : Prop := ∀ U, K U → ∃ U', K U' ∧ Goes U U'
+
+theorem goes_layer {x y : O} {p : ℕ} {U V V' : Pat} (h : Block U x) (k : Block V y) (ne : V ≠ []) (g : Goes V V') : Goes (layer p U V) (layer p U V') := by
+  intro c
+  rw [as_layer] at c ⊢
+  rw [as_layer]
+  exact lay_goes k ne h.root.valid h.root.stable g c
+theorem goes_ready {x : O} {U : Pat} (h : Block U x) (l : U ≠ []) : Goes (Calc.ready U) (layer 1 U U) := by
+  intro _
+  have n := List.length_pos_iff.mpr l
+  have cp := diagonal_copy h.root.valid n
+  rw [List.append_assoc] at cp
+  exact M_of_triv cp (fun r m z => by simpa using (h.opow h n).root.stable [] r m z)
+/-- The result is a block of the same rank. -/
+theorem Goes.block {x : O} {U U' : Pat} (h : Block U x) (c : Raw.case (stem++U) = .M) (g : Goes U U') : HasRankRaw (stem++U') x ∧ Root (stem++U') := by
+  have e : rawStep (stem++U) 0 = some (stem++U') := by rw [rawStep,c]; exact g c
+  have r : Reaches (stem++U) (stem++U') := Relation.ReflTransGen.single ⟨0,e⟩
+  obtain ⟨z,q,w⟩ := rank_m c h.rank
+  rw [g c] at q
+  obtain rfl := Option.some.inj q
+  exact ⟨w,h.root.reached r⟩

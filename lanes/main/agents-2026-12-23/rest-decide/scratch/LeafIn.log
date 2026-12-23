@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pure_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.mixed_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.MixIn.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.RowOn.gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.covered_split' depends on axioms: [propext, Classical.choice, Quot.sound]

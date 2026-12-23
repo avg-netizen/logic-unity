@@ -1,0 +1,44 @@
+LogicUnity.CrossRepo.RoadCrossRootOpsCountForm: 43 constants, only the three axioms unless an error is shown
+LogicUnity.CrossRepo.RoadCrossRootOpsCountLoose: 25 constants, only the three axioms unless an error is shown
+@Count.fold_split : ∀ {H : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid H →
+    ∀ (D : LogicUnity.TrackA.Raw.Pat), Count.completed H <+: Count.completed (H ++ D)
+@Count.M_begin : ∀ {P Q H : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid H →
+    H <+: P → List.length H < List.length P → LogicUnity.TrackA.Raw.M P = some Q → Count.completed H <+: Q
+@Count.kept_or : ∀ {P Q H : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid H →
+    H <+: P →
+      List.length H < List.length P →
+        LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary P Q → H <+: Q ∨ Count.completed H <+: Q
+@Count.forms : ∀ {P Q H : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid H →
+    H <+: P →
+      Relation.ReflTransGen
+          (fun A B =>
+            LogicUnity.CrossRepo.RoadCrossRoot.Calc.Unary A B ∧
+              List.length H < List.length A ∧ List.length (Count.completed H) < List.length A)
+          P Q →
+        H <+: Q ∨ Count.completed H <+: Q
+@Count.completed_stable : ∀ {H : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid H → LogicUnity.Lanes.AstraA2.Stable (Count.completed H)
+@Count.completed_eq : ∀ {H : LogicUnity.TrackA.Raw.Pat}, LogicUnity.Lanes.AstraA2.Stable H → Count.completed H = H
+@Count.holds_out : ∀ {k : ℕ} (n : ℕ) {H : LogicUnity.TrackA.Raw.Pat},
+  Count.holds k n H = true → ∀ {P : LogicUnity.TrackA.Raw.Pat}, H <+: P → ¬Wide.OrdA P
+@Count.stays_holds : ∀ {k : ℕ} (n : ℕ) {H : LogicUnity.TrackA.Raw.Pat},
+  Count.stays k n H = true → Count.holds k n H = true
+@Count.holds_completed : ∀ {H : LogicUnity.TrackA.Raw.Pat} {n k : ℕ},
+  Count.holds k n H = true → ¬LogicUnity.Lanes.AstraA2.Stable H → ¬Wide.OrdA (Count.completed H)
+Count.three_spec : ∀ x ∈ Count.three,
+  (LogicUnity.CrossRepo.RawBLPWellFormed.Valid x.1 ∧ ¬Wide.OrdA x.1 ∧ ¬LogicUnity.Lanes.AstraA2.Stable x.1) ∧
+    OrdZ (x.1 ++ [x.2]) ∧ OrdZ (Count.completed x.1)
+Count.three_fail : ∀ x ∈ Count.three, ∀ (k n : ℕ), Count.holds k n x.1 = false
+Count.loose_out : ∀ H ∈ Count.loose6 ++ Count.loose10 ++ Count.loose17,
+  (LogicUnity.CrossRepo.RawBLPWellFormed.Valid H ∧ ¬LogicUnity.Lanes.AstraA2.Stable H) ∧
+    ∀ {P : LogicUnity.TrackA.Raw.Pat}, H <+: P → ¬Wide.OrdA P
+Count.loose_count : (Count.loose6 ++ Count.loose10 ++ Count.loose17).length = 57 ∧
+  (Count.loose6 ++ Count.loose10 ++ Count.loose17).Nodup ∧
+    ∀ H ∈ Count.loose6 ++ Count.loose10 ++ Count.loose17, List.length H = 5
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.holds_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.loose_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit EXIT 0 in 3 s

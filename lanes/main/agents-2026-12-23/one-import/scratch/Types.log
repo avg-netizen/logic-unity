@@ -1,0 +1,3 @@
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.nf : Tr → Fm :=
+fun x => x.brecOn Tr.nf._f Sp.fs._f fun t f => ⟨Wd.lf._f t f, Wd.fs._f t f⟩
+Wd.nf : Wd → ℕ → Co

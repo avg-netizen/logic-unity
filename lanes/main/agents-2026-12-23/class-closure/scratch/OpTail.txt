@@ -1,0 +1,25 @@
+def caseS (P : T) : String := match LogicUnity.TrackA.Raw.case P with | .zero => "zero" | .del => "del" | .successor => "succ" | .limit => "lim" | .M => "M"
+/-- every operation on every tape of stdin: class of the tape, then of the results. args: cap nodes number of limit calls -/
+def _root_.main (a : List String) : IO Unit := do
+  let cap := (a.headD "40").toNat!
+  let n := (a.getD 1 "400").toNat!
+  let lm := (a.getD 2 "2").toNat!
+  for l in (← (← IO.getStdin).readToEnd).splitOn "\n" do
+    if l.isEmpty then continue
+    let P := ((l.splitOn " ").filter (· ≠ "")).map parseRow
+    if !OmegaLinedSeeds.patternSyntax P then IO.println s!"BAD {l}"; continue
+    let c0 := classes cap n P
+    let cs := caseS P
+    let mut o := s!"{c0} {cs}"
+    if cs = "lim" then
+      for m in List.range lm do
+        match E P (m+1) with
+        | none => o := o ++ " none"
+        | some Q => o := o ++ s!" {classes cap n Q}({Q.length})"
+    else if cs = "M" then
+      match childOf P with
+      | none => o := o ++ " none"
+      | some Q => o := o ++ s!" {classes cap n Q}({Q.length})"
+    else if cs ≠ "zero" then o := o ++ s!" {classes cap n P.dropLast}({P.length-1})"
+    IO.println s!"{o} | {sh P}"
+    (← IO.getStdout).flush

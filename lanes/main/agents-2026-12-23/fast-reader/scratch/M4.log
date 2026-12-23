@@ -1,0 +1,19 @@
+leaf 0 false(some (0, 1)) 1 ms
+leaf 1 false(some (0, 1)) 1 ms
+leaf 2 false(some (0, 1)) 0 ms
+leaf 3 true(some (0, 1)) 0 ms
+leaf 4 false(some (0, 1)) 14 ms
+leaf 5 true(some (0, 1)) 0 ms
+leaf 6 false(some (0, 1)) 15 ms
+leaf 7 false(some (0, 1)) 30 ms
+leaf 8 false(some (0, 1)) 14 ms
+leaf 9 false(some (0, 1)) 43 ms
+leaf 10 false(some (0, 1)) 20 ms
+leaf 11 false(some (0, 1)) 82 ms
+leaf 12 false(some (0, 3)) 132 ms
+leaf 13 false(some (1, 3)) 198 ms
+leaf 14 false(some (1, 3)) 291 ms
+leaf 15 false(some (1, 3)) 273 ms
+leaf 16 false(some (1, 2)) 44 ms
+leaf 17 falsenone 5 ms
+leaf 18 falsenone 5 ms

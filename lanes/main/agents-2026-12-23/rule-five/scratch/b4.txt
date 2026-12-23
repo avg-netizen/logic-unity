@@ -1,0 +1,152 @@
+
+/-! ## The recursive class -/
+
+theorem small_ne {n : ℕ} {f : NONote} (h : smallG n [] = some f) : f = 0 := by
+  have e := hasRankRaw_unique (smallG_sound h).rank Product.unit.rank
+  refine note_inj ?_
+  rw [zero_repr]
+  exact (isNormal_opow one_lt_omega0).strictMono.injective (e.trans (opow_zero _).symm)
+
+theorem placed_nil (S : ℕ → Pat) : Product.placed S [] = S := by funext j; simp [Product.placed,relabel]
+theorem Mv.none {S : ℕ → Pat} (h : ∀ j, 0 < j → LE (S j)) : Mv S S := mv_le h S
+theorem le_cap (S : ℕ → Pat) (j : ℕ) (h : 0 < j) : LE (capStep S j) := le_node _ h.ne'
+
+mutual
+/-- **The recursive class is closed under rule 5**, with the same description. -/
+theorem Tr.five : ∀ (s : Tr) {D : Desc}, s.desc = some D → ∃ s' : Tr, s'.desc = some D ∧ Goes s.rows s'.rows
+  | .leaf U n, D, h => by
+    rw [Tr.desc] at h
+    obtain ⟨n',U',e,g⟩ := leaf_five h
+    exact ⟨.leaf U' n',by rw [Tr.desc]; exact e,by rw [Tr.rows,Tr.rows]; exact g⟩
+  | .src p, D, h => ⟨.src p,h,by rw [Tr.rows]; exact (im4_le p).goes _⟩
+  | .stub U, D, h => ⟨.stub U,h,LE.goes (by rw [Tr.rows,innRows,closeAt]; exact le_node _ (slot_ne _)) _⟩
+  | .row o U s w, D, h => by
+    have rd := Tr.reads _ h
+    cases o with
+    | cls => exact ⟨_,h,LE.goes (by rw [Tr.rows,opRows,closeAt]; exact le_node _ (slot_ne _)) _⟩
+    | inn => exact ⟨_,h,LE.goes (by rw [Tr.rows,opRows,closeAt]; exact le_node _ (slot_ne _)) _⟩
+    | opn =>
+      rw [Tr.desc] at h
+      obtain ⟨E,hE,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨k,hk,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨c,hc,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨w',i,f,_,m⟩ := Wd.five w hc
+      refine ⟨.row .opn U s w',by rw [Tr.desc,hE,Option.bind_some,hk,Option.bind_some,i,Option.bind_some,f]; exact h,?_⟩
+      have r := rd.block.root
+      rw [Tr.rows,opRows] at r ⊢
+      rw [Tr.rows,opRows]
+      exact fun c => m _ (Tr.reads U hE).len r.valid r.stable c
+  | .big o U X s w, D, h => by
+    have rd := Tr.reads _ h
+    cases o with
+    | cls => exact ⟨_,h,LE.goes (by rw [Tr.rows,opRows,closeAt]; exact le_node _ (slot_ne _)) _⟩
+    | inn => exact ⟨_,h,LE.goes (by rw [Tr.rows,opRows,closeAt]; exact le_node _ (slot_ne _)) _⟩
+    | opn =>
+      rw [Tr.desc] at h
+      obtain ⟨E,hE,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨k,hk,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨c,hc,h⟩ := Option.bind_eq_some_iff.mp h
+      obtain ⟨w',i,f,sh,m⟩ := Wd.five w hc
+      split at h
+      next q =>
+        obtain ⟨z,z'⟩ := q.1.resolve_left (fun h => h rfl)
+        obtain ⟨sh,hs⟩ := sh z
+        refine ⟨.big .opn U X s w',?_,?_⟩
+        · rw [Tr.desc,hE,Option.bind_some,hx,Option.bind_some,hk,Option.bind_some,i,Option.bind_some,
+            if_pos ⟨.inr ⟨sh,(f k).trans z'⟩,(hs _).trans q.2.1,q.2.2⟩]
+          exact h
+        · have r := rd.block.root
+          rw [Tr.rows,opRows] at r ⊢
+          rw [Tr.rows,opRows]
+          exact fun c => m _ (Tr.reads U hE).len r.valid r.stable c
+      · cases h
+theorem Sp.five : ∀ (s : Sp) {k : SKey}, s.key = some k → ∃ s' : Sp, s'.key = some k ∧ Mv s.step s'.step
+  | .eps, k, h => ⟨.eps,h,by rw [Sp.step]; exact Mv.none fun j l => le_node [BOGainMultiplication.stub j] l.ne'⟩
+  | .ins i p q, k, h => by
+    rw [Sp.key] at h
+    obtain ⟨u,hu,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨v,hv,h⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨E,hE,hv⟩ := Option.bind_eq_some_iff.mp hv
+    obtain ⟨q',e,g⟩ := Tr.five q hE
+    have r := Tr.reads q hE
+    refine ⟨.ins i p q',by rw [Sp.key,hu,Option.bind_some,e,Option.bind_some,hv]; exact congrArg some h,?_⟩
+    rw [Sp.step,Sp.step]
+    exact stp_mv i _ r.block (List.length_pos_iff.mp r.len) g
+theorem Wd.five : ∀ (w : Wd) {D : Desc} {k : SKey} {c : Cnf}, w.inc D k = some c → ∃ w' : Wd, w'.inc D k = some c ∧ (∀ k, w'.fin k = w.fin k) ∧
+    (w.shut = true → w'.shut = true ∧ ∀ X, w'.has X = w.has X) ∧ Mv w.den w'.den
+  | .one s, D, k, c, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨s',e,m⟩ := Sp.five s hk
+    exact ⟨.one s',by rw [Wd.inc,e]; exact h,fun k => by rw [Wd.fin,Wd.fin,e,hk],fun h => (by simp [Wd.shut] at h),by rw [Wd.den,Wd.den]; exact m⟩
+  | .put s X, D, k, c, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨E,hE,hx⟩ := Option.bind_eq_some_iff.mp hx
+    obtain ⟨X',e,g⟩ := Tr.five X hE
+    have r := Tr.reads X hE
+    exact ⟨.put s X',by rw [Wd.inc,hk,Option.bind_some,e,Option.bind_some,hx]; exact h,fun k => by rw [Wd.fin,Wd.fin],fun h => (by simp [Wd.shut] at h),
+      by rw [Wd.den,Wd.den]; exact placed_mv _ r.block (List.length_pos_iff.mp r.len) g⟩
+  | .sm s X n, D, k, c, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨f,hf,h⟩ := Option.bind_eq_some_iff.mp h
+    rcases eq_or_ne X [] with rfl|ne
+    · obtain ⟨s',e,m⟩ := Sp.five s hk
+      exact ⟨.sm s' [] n,by rw [Wd.inc,e]; exact h,fun k => by rw [Wd.fin,Wd.fin,e,hk],fun h => (by simp [Wd.shut] at h),
+        by rw [Wd.den,Wd.den,placed_nil,placed_nil]; exact m⟩
+    · obtain ⟨n',X',e,g⟩ := small_five hf
+      exact ⟨.sm s X' n',by rw [Wd.inc,hk,Option.bind_some,e]; exact h,fun k => by rw [Wd.fin,Wd.fin],fun h => (by simp [Wd.shut] at h),
+        by rw [Wd.den,Wd.den]; exact placed_mv _ (smallG_sound hf) ne g⟩
+  | .cat a b, D, k, c, h => by
+    rw [Wd.inc] at h
+    obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨y,hy,h⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨b',e,f,_,m⟩ := Wd.five b hy
+    exact ⟨.cat a b',by rw [Wd.inc,hx,Option.bind_some,e]; exact congrArg some h,fun k => by rw [Wd.fin,Wd.fin,f],fun h => (by simp [Wd.shut] at h),
+      by rw [Wd.den,Wd.den]; exact two_mv m⟩
+  | .cap s a, D, k, c, h => ⟨_,h,fun _ => rfl,fun h => ⟨h,fun _ => rfl⟩,Mv.none fun j l => by rw [Wd.den]; exact le_cap _ j l⟩
+  | .inn s a, D, k, c, h => ⟨_,h,fun _ => rfl,fun h => ⟨h,fun _ => rfl⟩,Mv.none fun j l => by
+      rw [Wd.den,innStep]; exact le_node _ (by omega)⟩
+  | .ptr s a b, D, k, c, h => ⟨_,h,fun _ => rfl,fun h => ⟨h,fun _ => rfl⟩,Mv.none fun j l => by
+      rw [Wd.den,ptrStep]; exact le_node _ (by omega)⟩
+  | .ovr s a X n, D, k, c, h => by
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨f,hf,h⟩ := Option.bind_eq_some_iff.mp h
+    have ne : X ≠ [] := by
+      rintro rfl
+      rw [hf,Option.bind_some,if_pos (Or.inr (small_ne hf))] at h; cases h
+    obtain ⟨n',X',e,g⟩ := small_five hf
+    exact ⟨.ovr s a X' n',by rw [Wd.inc,hk,Option.bind_some,hx,Option.bind_some,e]; exact h,fun k => by rw [Wd.fin,Wd.fin],
+      fun _ => ⟨rfl,fun _ => by rw [Wd.has,Wd.has]⟩,by rw [Wd.den,Wd.den]; exact placed_mv _ (smallG_sound hf) ne g⟩
+  | .nst s a b d, D, k, c, h => ⟨_,h,fun _ => rfl,fun h => ⟨h,fun _ => rfl⟩,Mv.none fun j l => by
+      rw [Wd.den,nestS]; exact le_node _ (by omega)⟩
+  | .hi s w N, D, k, c, h => by
+    refine ⟨_,h,fun _ => rfl,fun h => ⟨h,fun _ => rfl⟩,Mv.none fun j l => ?_⟩
+    rw [Wd.inc] at h
+    obtain ⟨k',hk,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
+    split at h
+    · cases h
+    next q =>
+      rw [Wd.hi_den (not_not.mp (not_or.mp q).2)]
+      exact le_node _ (by have := stA_ge w.parts (N+2) j; omega)
+  | .mk s w p v, D, k, c, h => by
+    refine ⟨_,h,fun _ => rfl,fun h => ⟨h,fun _ => rfl⟩,Mv.none fun j l => ?_⟩
+    rw [Wd.inc] at h
+    obtain ⟨n,hn,_⟩ := Option.bind_eq_some_iff.mp h
+    rw [Wd.mk_den hn,rowsTo_last,← List.append_assoc]
+    exact le_node _ (by have := Wd.mkpos_ge w p j; omega)
+end
+
+/-- **1. The call by rule 5 of a tape over a tree block is a tape over a tree block**, with the same rank. -/
+theorem tree_five : Cl5 TreeBase := fun _ ⟨s,e,h⟩ => by
+  obtain ⟨D,h⟩ := Option.isSome_iff_exists.mp h
+  obtain ⟨s',h',g⟩ := Tr.five s h
+  exact ⟨_,⟨s',rfl,by rw [h']; rfl⟩,e ▸ g⟩
+theorem asm_cl : Cl5 (fun U => ∃ x, Calc.Assembled U x) := fun _ ⟨x,h⟩ => by
+  obtain ⟨U',a,g⟩ := asm_five h; exact ⟨U',⟨x,a⟩,g⟩

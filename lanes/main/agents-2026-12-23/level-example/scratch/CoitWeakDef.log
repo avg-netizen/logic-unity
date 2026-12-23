@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.MainCoitPart.answers_of_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Answers.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Answers.iso' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+import OpsHighTree
+import LogicUnity.CrossRepo.RoadCrossRootWqoGordRow
+/-!
+# CROSS-ROOT: `LiftEmb` is a well-quasi-order on the tapes of all chain cones
+
+* **`tree_up`**: a map of the trees with labels `lb` that satisfies the gap condition is a map of rows in the sense of `LiftEmb`. It uses only `Good` and `JL`.
+* `lbV`: the labels with one more label for the rows `V`, on top (order type ω+2).
+* **`lift_wqo_all`**: among infinitely many tapes of chain cones there are two, an earlier and a later one, in the relation `LiftEmb`. No bound for the rank and no hypothesis. The tree theorem used is `gap_rows'`.
+-/

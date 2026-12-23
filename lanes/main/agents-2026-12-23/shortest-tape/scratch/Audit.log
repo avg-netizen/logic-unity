@@ -1,0 +1,85 @@
+Tr.lower : ∀ (t : Tr) {D : Desc}, t.Long → t.desc = some D → cD D ≤ List.length t.rows
+@tapeS_least : ∀ {D : Desc},
+  D.Ok →
+    Att D →
+      TreeBase (tapeS D) ∧
+        Reads (tapeS D) D ∧
+          (tS D).Long ∧
+            List.length (tapeS D) = cD D ∧
+              ∀ (t : Tr), t.Long → t.desc = some D → List.length (tapeS D) ≤ List.length t.rows
+@tapeS_len : ∀ {D : Desc}, Att D → List.length (tapeS D) = cD D
+@tS_desc : ∀ {D : Desc}, D.Ok → Att D → (tS D).desc = some D
+@tS_long : ∀ {D : Desc}, D.Ok → Att D → (tS D).Long
+@short_rank : ∀ {t : Tr} {D : Desc},
+  t.desc = some D →
+    TreeIn (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ tapeS D) ∧
+      (∀ (x : Ordinal.{0}),
+          LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ t.rows) x ↔
+            LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ tapeS D) x) ∧
+        (t.Long → List.length (tapeS D) ≤ List.length t.rows) ∧
+          ∀ (s : Tr),
+            s.desc.isSome = true →
+              (∀ (x : Ordinal.{0}),
+                  LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ s.rows) x →
+                    LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ t.rows) x) →
+                s.Long → List.length (tapeS D) ≤ List.length s.rows
+@short_plain : ∀ {D : Desc}, D.Ok → Att D → List.length (tapeS D) ≤ List.length (tapeW D)
+canonS_class : ∀ (P : LogicUnity.TrackA.Raw.Pat), (canonS P).isSome = true ↔ TreeIn P
+@canonS_sound : ∀ {P Q : LogicUnity.TrackA.Raw.Pat},
+  canonS P = some Q → TreeIn Q ∧ ∃ x, LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.TrackA.Raw.HasRankRaw Q x
+@canonS_iff : ∀ {P Q P' Q' : LogicUnity.TrackA.Raw.Pat},
+  canonS P = some Q →
+    canonS P' = some Q' →
+      ∀ {x y : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝},
+        LogicUnity.TrackA.Raw.HasRankRaw P x → LogicUnity.TrackA.Raw.HasRankRaw P' y → (x = y ↔ Q = Q')
+@canonS_idem : ∀ {P Q : LogicUnity.TrackA.Raw.Pat}, canonS P = some Q → canonS Q = some Q
+@canonS_least : ∀ {P Q : LogicUnity.TrackA.Raw.Pat},
+  canonS P = some Q →
+    ∀ {t : Tr},
+      t.desc.isSome = true →
+        t.Long →
+          ∀ {x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝},
+            LogicUnity.TrackA.Raw.HasRankRaw P x →
+              LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ t.rows) x →
+                List.length Q ≤ List.length (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ t.rows)
+@canonS_all : ∀ {P Q P' : LogicUnity.TrackA.Raw.Pat},
+  LongLits →
+    canonS P = some Q →
+      TreeIn P' →
+        ∀ {x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝},
+          LogicUnity.TrackA.Raw.HasRankRaw P x → LogicUnity.TrackA.Raw.HasRankRaw P' x → List.length Q ≤ List.length P'
+start_not_least : ∃ U,
+  TreeBase U ∧
+    TreeBase (blkW smallE) ∧
+      Reads U (pureD smallE) ∧ Reads (blkW smallE) (pureD smallE) ∧ List.length U = 20 ∧ List.length (blkW smallE) = 38
+stub_short : List.length
+      (tapeS
+        (Desc.low (LogicUnity.CrossRepo.RoadCrossRoot.Calc.powN LogicUnity.CrossRepo.RoadCrossRoot.Calc.omegaNote))) =
+    6 ∧
+  List.length
+      (tapeW
+        (Desc.low (LogicUnity.CrossRepo.RoadCrossRoot.Calc.powN LogicUnity.CrossRepo.RoadCrossRoot.Calc.omegaNote))) =
+    7
+small_cost : cD (pureD smallE) = 20 ∧ List.length (blkW smallE) = 38 ∧ List.length (tapeW (pureD smallE)) = 43
+src_short : List.length
+      (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.im4 LogicUnity.CrossRepo.BOPath.Above.Product.epsStep srcX) =
+    95 ∧
+  List.length (blkW (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.form srcX.term)) = 117 ∧
+    cE (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.form srcX.term) = 95
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tapeS_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tapeS_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tS_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tS_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.short_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.short_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonS_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonS_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonS_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonS_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonS_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonS_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.start_not_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.stub_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.src_short' depends on axioms: [propext, Classical.choice, Quot.sound]

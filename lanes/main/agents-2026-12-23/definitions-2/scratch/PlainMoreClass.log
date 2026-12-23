@@ -1,0 +1,12 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.canonKnown' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.canonRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.shortestKnown' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.shortestLow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

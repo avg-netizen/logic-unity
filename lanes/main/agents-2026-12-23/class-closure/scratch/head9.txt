@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsCountMap
+/-!
+# CROSS-ROOT: nine more unstable beginnings outside `OrdA`
+
+**`nine_out`**: over each of the nine tapes of `nine` (five rows, third row `(0,1,2,3,4)/2`, not stable) every tape is outside `OrdA`. The test is `holds` of `RoadCrossRootOpsCountLoose`, run
+with the leaf test `leafAT`, which the kernel can evaluate over the stem.
+-/

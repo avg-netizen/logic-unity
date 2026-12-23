@@ -1,0 +1,342 @@
+
+/-! ## The parts of the tapes of the chain cones -/
+
+/-- The first row of a proper right part is the row of `stem`. -/
+theorem first_row {t : Row×ℕ} (v : Valid (base++t::Y)) (h : Isolated (t::Y)) : base++[t] = stem := by
+  have r : RowAt 3 t := v.rows 2 (by simp [base])
+  have low : cutLo t < 3 := by
+    have p := r.step_pos
+    have f := r.step_fits
+    have o := r.own
+    unfold fromEnd at o
+    rw [List.getD_eq_getElem _ _ (by omega)] at o
+    unfold cutLo fromEnd
+    rw [List.getD_eq_getElem _ _ (by omega)]
+    have := List.pairwise_iff_getElem.mp r.increasing (t.1.length-(t.2+2)) (t.1.length-2) (by omega) (by omega) (by omega)
+    omega
+  have act : ¬ Active t := fun a => absurd (active_cut r a) (by omega)
+  obtain ⟨s,l⟩ := t
+  have o := r.own
+  have q := r.next
+  have sh := h (s,l) (List.mem_cons_self ..)
+  cases sh with
+  | high h => exact absurd (.inl h) act
+  | mixed step fit hi => exact absurd (.inr ⟨_,step,fit,hi,rfl⟩) act
+  | @root z len hi =>
+    obtain ⟨a,b,rfl⟩ := List.length_eq_two.mp len
+    obtain rfl : a = 3 := o
+    obtain rfl : b = 4 := q
+    rfl
+  | @node z len hi =>
+    obtain ⟨a,b,c,rfl⟩ := List.length_eq_three.mp len
+    obtain rfl : b = 3 := o
+    exfalso
+    have h3 : 3 ≤ a := hi a (by simp)
+    have := List.pairwise_iff_getElem.mp r.increasing 3 4 (by simp) (by simp) (by omega)
+    simp at this
+    omega
+
+/-- A walk from a sum keeps the left part or comes from it. -/
+theorem reach_down (vU : Valid U) (sU : Stable U) (w : Reaches P Q) : ∀ {D}, P = inflate U D → Valid (base++D) → Isolated D →
+    (∃ Z, Q = inflate U Z ∧ Reaches (base++D) (base++Z) ∧ Valid (base++Z) ∧ Isolated Z) ∨ Reaches U Q := by
+  unfold Reaches at w
+  induction w with
+  | refl => intro D e v d; exact .inl ⟨D,e,.refl _,v,d⟩
+  | tail r st ih =>
+    rintro D rfl v d
+    rcases eq_or_ne D [] with rfl|ne
+    · refine .inr ?_
+      have : inflate U [] = U := by simp [inflate,Lift]
+      rw [this] at st
+      exact Relation.ReflTransGen.tail r st
+    obtain ⟨m,e⟩ := st
+    obtain ⟨Z,rfl,s,dZ,vZ⟩ := call_down vU sU v d ne e
+    rcases ih rfl vZ dZ with ⟨X,a,b,c⟩|h
+    · exact .inl ⟨X,a,Relation.ReflTransGen.tail b ⟨m,s⟩,c⟩
+    · exact .inr h
+
+open CNam in
+theorem filter_sum_lt {f : CNam → ℕ} {g : CNam → Bool} {p : CNam} : ∀ {l : List CNam}, p ∈ l → g p = false → ((l.filter g).map f).sum + f p ≤ (l.map f).sum
+  | q::l, m, h => by
+    have sub : ((l.filter g).map f).sum ≤ (l.map f).sum := List.Sublist.sum_le_sum (List.Sublist.map _ List.filter_sublist) fun _ _ => Nat.zero_le _
+    rcases List.mem_cons.mp m with rfl|m
+    · rw [List.filter_cons_of_neg (by simp [h]),List.map_cons,List.sum_cons]; omega
+    · have := filter_sum_lt (f:=f) m h
+      by_cases c : g q = true
+      · rw [List.filter_cons_of_pos c,List.map_cons,List.map_cons,List.sum_cons,List.sum_cons]; omega
+      · rw [List.filter_cons_of_neg c,List.map_cons,List.sum_cons]; omega
+
+open CNam in
+/-- **In a chain cone no right part absorbs a part of the left one.** -/
+theorem cone_keeps {u v : CNam} (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D)
+    (ra : HasRankRaw U u.ord) (rb : HasRankRaw (base++D) v.ord) : ∀ p ∈ u.parts, v < p.mulW := by
+  intro p mp
+  by_contra! ge
+  have hp := (parts_is u).2 p mp
+  have hc := hp.mulW
+  have rW := add_isolated vU sU vD d ra rb
+  rw [← ord_add] at rW
+  have hl : ∀ {Z}, Z ≠ [] → U.length < (inflate U Z).length := fun {Z} n => by
+    simp only [inflate,Lift,List.length_append,List.length_map]; have := List.length_pos_iff.mpr n; omega
+  have eU : Early U := ⟨vU.base_len,i,_,w,List.prefix_append _ _,fun e => by have := hl ne; rw [← e] at this; exact lt_irrefl _ this⟩
+  have lU := rowsC_prefix eU ra
+  -- the first row of the right part
+  obtain ⟨t,Y,rfl⟩ := List.exists_cons_of_ne_nil ne
+  have st := first_row vD d
+  have rs : HasRankRaw (inflate U [t]) (u+1).ord := by
+    rw [ord_add,ord_one]
+    refine add_isolated vU sU (by rw [st]; exact valid_iff_syntax.mpr (by decide)) (fun r m => d r (by rw [List.mem_singleton.mp m]; exact List.mem_cons_self ..)) ra ?_
+    rw [st,← zero_add (1:O)]; exact .succ (by decide) (.zero (by decide))
+  have one : (1:CNam) < p.mulW := lt_of_le_of_lt ((zero_add (1:CNam)) ▸ next_le hp.pos) hp.lt_mulW
+  -- the number of rows of the sum with p·ω
+  have kp : keepC u p.mulW = (u.parts.filter fun q => decide (p.mulW ≤ q)).sum := by rw [keepC,hc.2]
+  have rk : rowsC (keepC u p.mulW)+rowsC p ≤ rowsC u+2 := by
+    have g : (fun q => decide (p.mulW ≤ q)) p = false := by simpa using hp.lt_mulW
+    have := filter_sum_lt (f := fun q => rowsC q-2) (g := fun q => decide (p.mulW ≤ q)) mp g
+    rw [rowsC_parts u,kp,rowsC_sum ((parts_is u).filter' _)]
+    have := rowsC_two p; omega
+  have rp : rowsC p.mulW = rowsC p+1 := by rw [rowsC_mulW hp.1,hp.2]
+  rcases ge.lt_or_eq with l|e
+  · have q := leastT_early (u+p.mulW)
+    obtain ⟨j,wq⟩ := q.cone
+    obtain ⟨k,w1,w2⟩ := cone_two ⟨i,w⟩ ⟨j,wq⟩
+    have len : (leastT (u+p.mulW)).length ≤ (inflate U [t]).length := by
+      change rowsC _ ≤ _
+      have := rowsC_add_all u p.mulW
+      have : (inflate U [t]).length = U.length+1 := by simp [inflate,Lift]
+      omega
+    have pre : inflate U [t] <+: inflate U (t::Y) := by
+      rw [inflate,inflate]; exact (List.prefix_append_right_inj _).mpr (by simp [Lift])
+    have := prefix_max (rootAt epsilon_jump k).1 w1 rW pre rs w2 (leastT_rank _) (lt_ord.mp (add_lt_iff.mpr l)) len
+    exact absurd (add_le_iff.mp (le_ord.mpr this)) (not_le.mpr one)
+  · -- the limit tape of the same rank
+    subst e
+    have lc : p.mulW.kindC = .limit := by
+      rw [kindC_spec,ord_mulW]; exact isSuccLimit_mul_right (pos_iff_ne_zero.mpr (ord_ne.mp hp.1)) isSuccLimit_omega0
+    have lim : Order.IsSuccLimit (u+p.mulW).ord := by
+      rw [ord_add]; exact Ordinal.isSuccLimit_add _ ((kindC_spec _ _).mp lc)
+    obtain ⟨k,tT⟩ := limAt_tie rW lim
+    generalize tie k (inflate U (t::Y)) = T at tT
+    have wT := w.trans tT.path
+    have big : u < u+p.mulW := by nth_rw 1 [← add_zero u]; exact add_lt_iff.mpr hc.pos
+    rcases reach_down vU sU tT.path rfl vD d with ⟨Z,rfl,_,vZ,dZ⟩|h
+    swap
+    · obtain ⟨y,ly,ry⟩ := reach_rank h ra
+      rw [hasRankRaw_unique ry tT.rank] at ly
+      exact absurd (le_ord.mpr ly) (not_le.mpr big)
+    have nZ : Z ≠ [] := by
+      rintro rfl
+      have e : inflate U [] = U := by simp [inflate,Lift]
+      have r := tT.rank
+      rw [e] at r
+      exact absurd (ord_inj (hasRankRaw_unique ra r)) big.ne
+    obtain ⟨z,_,zl,_,all⟩ := call_exact wT tT.tag
+    have count : ∀ n, rowsC (keepC u p.mulW)+2^(n+1)*(rowsC p-2)+1 = z+2^(n+1)*((inflate U Z).length-z) := fun n => by
+      obtain ⟨Q,e⟩ := lim_call tT.tag tT.rank n
+      rw [← all n Q e,← rowsC_prefix (early_call wT tT.tag e) (fs_any ⟨i,wT⟩ tT.tag tT.rank e),fs_add_all lc,fs_mulW,hp.2]
+      have a := rowsC_add_mulW (u := keepC u p.mulW) (v := 2^(n+1) • p) fun q m => by
+        rw [kp,parts_of_sum ((parts_is u).filter' _)] at m
+        have g : p.mulW ≤ q := by simpa using (List.mem_filter.mp m).2
+        have hq := (parts_is u).2 q (List.mem_filter.mp m).1
+        have f := fs_lt hc.1 n
+        rw [fs_mulW,hp.2] at f
+        exact (f.trans_le g).trans hq.lt_mulW
+      rw [rowsC_nsmul hp] at a
+      omega
+    have c0 := count 0
+    have c1 := count 1
+    have := rowsC_two p
+    have lZ : (inflate U Z).length = U.length+Z.length := by simp [inflate,Lift]
+    have z1 : Z.length = 1 := by have := List.length_pos_iff.mpr nZ; omega
+    obtain ⟨s,rfl⟩ := List.length_eq_one_iff.mp z1
+    have f := first_row vZ dZ
+    have g := first_row vD d
+    have : s = t := by have := List.append_cancel_left (f.trans g.symm); exact (List.cons.inj this).1
+    subst this
+    have := add_left_cancel (a := u.ord) (show u.ord+1 = u.ord+p.mulW.ord by
+      rw [← ord_add,← ord_one,← ord_add]; exact hasRankRaw_unique rs tT.rank)
+    rw [← ord_one] at this
+    exact one.ne (ord_inj this)
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p0 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p1 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p2 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p3 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p4 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  have keep := cone_keeps w ne vU sU vD d ra rb
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p5 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  have keep := cone_keeps w ne vU sU vD d ra rb
+  have keep' : ∀ p ∈ u.parts, v+1 < p.mulW := fun p m => by
+    have hp := ((parts_is u).2 p m).mulW
+    exact hp.add_lt (keep p m) (lt_of_le_of_lt ((zero_add (1:CNam)) ▸ next_le ((parts_is u).2 p m).pos) ((parts_is u).2 p m).lt_mulW)
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p6 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  have keep := cone_keeps w ne vU sU vD d ra rb
+  have keep' : ∀ p ∈ u.parts, v+1 < p.mulW := fun p m => by
+    have hp := ((parts_is u).2 p m).mulW
+    exact hp.add_lt (keep p m) (lt_of_le_of_lt ((zero_add (1:CNam)) ▸ next_le ((parts_is u).2 p m).pos) ((parts_is u).2 p m).lt_mulW)
+  obtain ⟨m,hm⟩ : ∃ m, (u+(v+1)).ord < ceilingAt (stage εF m) := ⟨_,below_root g (u+(v+1)).ord_spec (Nat.lt_succ_self _)⟩
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p7 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  have keep := cone_keeps w ne vU sU vD d ra rb
+  have keep' : ∀ p ∈ u.parts, v+1 < p.mulW := fun p m => by
+    have hp := ((parts_is u).2 p m).mulW
+    exact hp.add_lt (keep p m) (lt_of_le_of_lt ((zero_add (1:CNam)) ▸ next_le ((parts_is u).2 p m).pos) ((parts_is u).2 p m).lt_mulW)
+  obtain ⟨m,hm⟩ : ∃ m, (u+(v+1)).ord < ceilingAt (stage εF m) := ⟨_,below_root g (u+(v+1)).ord_spec (Nat.lt_succ_self _)⟩
+  obtain ⟨ds,f,dd⟩ := digits_positive (ceiling_block (support g m)) ((le_ord.mp (le_add_left' (v+1) u)).trans_lt hm)
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p8 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  have keep := cone_keeps w ne vU sU vD d ra rb
+  have keep' : ∀ p ∈ u.parts, v+1 < p.mulW := fun p m => by
+    have hp := ((parts_is u).2 p m).mulW
+    exact hp.add_lt (keep p m) (lt_of_le_of_lt ((zero_add (1:CNam)) ▸ next_le ((parts_is u).2 p m).pos) ((parts_is u).2 p m).lt_mulW)
+  obtain ⟨m,hm⟩ : ∃ m, (u+(v+1)).ord < ceilingAt (stage εF m) := ⟨_,below_root g (u+(v+1)).ord_spec (Nat.lt_succ_self _)⟩
+  obtain ⟨ds,f,dd⟩ := digits_positive (ceiling_block (support g m)) ((le_ord.mp (le_add_left' (v+1) u)).trans_lt hm)
+  have pl : ∀ p ∈ u.parts, p.ord < ceilingAt (stage εF m) := fun p q =>
+    (le_ord.mp (((le_head q).trans (headP_le u)).trans (le_add_right' _ _))).trans_lt hm
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p9 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  have keep := cone_keeps w ne vU sU vD d ra rb
+  have keep' : ∀ p ∈ u.parts, v+1 < p.mulW := fun p m => by
+    have hp := ((parts_is u).2 p m).mulW
+    exact hp.add_lt (keep p m) (lt_of_le_of_lt ((zero_add (1:CNam)) ▸ next_le ((parts_is u).2 p m).pos) ((parts_is u).2 p m).lt_mulW)
+  obtain ⟨m,hm⟩ : ∃ m, (u+(v+1)).ord < ceilingAt (stage εF m) := ⟨_,below_root g (u+(v+1)).ord_spec (Nat.lt_succ_self _)⟩
+  obtain ⟨ds,f,dd⟩ := digits_positive (ceiling_block (support g m)) ((le_ord.mp (le_add_left' (v+1) u)).trans_lt hm)
+  have pl : ∀ p ∈ u.parts, p.ord < ceilingAt (stage εF m) := fun p q =>
+    (le_ord.mp (((le_head q).trans (headP_le u)).trans (le_add_right' _ _))).trans_lt hm
+  obtain ⟨S,bS,k⟩ := front_ex (parts_is u).2 (parts_is u).1 m pl
+  sorry
+
+open CNam in
+/-- **The parts of a sum in a chain cone are in chain cones.** -/
+theorem cone_p10 (w : Reaches (family epsStep i) (inflate U D)) (ne : D ≠ []) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    (∃ n, Reaches (family epsStep n) U) ∧ ∃ n, Reaches (family epsStep n) (base++D) := by
+  have g := epsilon_jump
+  have hW := (rootAt g i).1.reached w
+  refine ⟨⟨i,w.trans (reach_pre hW (List.prefix_append U _) vU.base_len)⟩,?_⟩
+  obtain ⟨x,rW⟩ := hW.ranked
+  obtain ⟨a,b,ra,rb,rfl⟩ := Joint.sum_parts vU sU vD d rW
+  have lt : a+b < PointerCover.Stack.height εF := ordK_ranks.mp ⟨_,.path w,rW⟩
+  obtain ⟨u,rfl⟩ := ord_onto (lt_of_le_of_lt le_self_add lt)
+  obtain ⟨v,rfl⟩ := ord_onto (lt_of_le_of_lt le_add_self lt)
+  have keep := cone_keeps w ne vU sU vD d ra rb
+  have keep' : ∀ p ∈ u.parts, v+1 < p.mulW := fun p m => by
+    have hp := ((parts_is u).2 p m).mulW
+    exact hp.add_lt (keep p m) (lt_of_le_of_lt ((zero_add (1:CNam)) ▸ next_le ((parts_is u).2 p m).pos) ((parts_is u).2 p m).lt_mulW)
+  obtain ⟨m,hm⟩ : ∃ m, (u+(v+1)).ord < ceilingAt (stage εF m) := ⟨_,below_root g (u+(v+1)).ord_spec (Nat.lt_succ_self _)⟩
+  obtain ⟨ds,f,dd⟩ := digits_positive (ceiling_block (support g m)) ((le_ord.mp (le_add_left' (v+1) u)).trans_lt hm)
+  have pl : ∀ p ∈ u.parts, p.ord < ceilingAt (stage εF m) := fun p q =>
+    (le_ord.mp (((le_head q).trans (headP_le u)).trans (le_add_right' _ _))).trans_lt hm
+  obtain ⟨S,bS,k⟩ := front_ex (parts_is u).2 (parts_is u).1 m pl
+  obtain ⟨es,f',_,q⟩ := k (v+1) ds f dd keep'
+  sorry
+

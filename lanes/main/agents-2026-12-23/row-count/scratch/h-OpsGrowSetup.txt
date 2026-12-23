@@ -1,0 +1,9 @@
+import OpsGrowCone
+
+/-!
+# CROSS-ROOT: tapes with many heads to choose from
+
+* `pairs_in`: `B B R N3 K4` followed by any number of pairs `F5 K` is in a chain cone.
+* `HeadLvl g t n b`: row `t` is a head, and the rows `t+1, …, n` are `b` pairs `F t`, `K`. `HeadLvl.up`: from a level with `b+2` pairs one gets, a few rows later, a head that has row `t` as the next lower one, with `b` pairs.
+* **`setup`**: for every `m ≥ 1` a tape with at most `8m²+8` rows in a chain cone has `m` labelled heads, and `S (T m) z` can follow, where `z` is the last row.
+-/

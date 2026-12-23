@@ -1,0 +1,5 @@
+Terminated                 lean --run NearKey.lean k7.txt > s7.txt
+
+real	1m32.732s
+user	1m32.236s
+sys	0m2.590s

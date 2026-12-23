@@ -1,0 +1,1 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/claims-audit-2/scratch/AuditMain.lean:1:0: error: import LogicUnity.CrossRepo.RoadCrossRootLeafJoin failed, environment already contains 'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowT' from LogicUnity.CrossRepo.RoadCrossRootWqoTapeEx

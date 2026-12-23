@@ -1,0 +1,5 @@
+product atom seed, 6 rows: true, calls 3, 12 ms
+seed^2, 10 rows: true, calls 3, 6 ms
+seed^seed, 10 rows: true, calls 3, 7 ms
+seed^4, 20 rows: true, calls 7, 8 ms
+(seed^2)^(seed^2), 20 rows: true, calls 7, 9 ms

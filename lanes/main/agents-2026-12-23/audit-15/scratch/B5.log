@@ -1,0 +1,16 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-15/scratch/B5.lean:60:10: warning: Variable name `e` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-15/scratch/B5.lean:61:12: warning: Variable name `e` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[e[S0(C,C,[]).0], e[S0(C,S0(C,C,[]),[]).0], e[S0(S0(C,C,[]),C,[]).0], e[S0(S0(C,C,[]),S0(C,C,[]),[]).0], e[S1(C,C,[]).0]]
+   [list: 1 ms]
+C small: 5 descriptions, tree 11, of these not in At.le 0, NOT IN hl 0; only hl 0; At.le without hl 0
+   [C small: 762 ms]
+D small: 10 descriptions, tree 25, of these not in At.le 0, NOT IN hl 0; only hl 8; At.le without hl 0
+   [D small: 2759 ms]

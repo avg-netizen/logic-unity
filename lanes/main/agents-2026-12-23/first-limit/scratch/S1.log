@@ -1,0 +1,146 @@
+S1.lean:45:20: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K st : Kd
+  
+  TrackA.K st : TrackA.F
+S1.lean:69:24: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K y : Kd
+  
+  TrackA.K y : TrackA.F
+S1.lean:69:31: error: unsolved goals
+case inl
+g : ℕ → Kd
+n z en l : ℕ
+t : Row
+n2 : 2 ≤ n
+G : Good g (n + 1)
+o : Over g en (n + 1)
+v : en < n + 1
+p : 3 ≤ en
+zn : z < n + 1
+z3 : 3 ≤ z
+fr : Free g z (n + 1)
+tp : ∀ (u : ℕ), Top g en u → Top g z u
+e : row g (n + 1) = (t, l)
+len : l + 2 ≤ List.length t
+e2 : fromEnd t (l + 1) = en
+e3 : fromEnd t 2 = n + 1
+st : ℕ
+at2 : List.getD t (List.idxOf (pt g st) t + l) 0 = z
+at1 : pt g st ∈ t
+e1 : fromEnd t (l + 2) = st
+hh : List.headD t 0 = pt g st
+k : g en = Kd.K st
+nf : ∀ (x : ℕ), g st ≠ F x
+s3 : 3 ≤ st
+se : st < en
+sn : Nfs (g st)
+right✝ : Over g st en ∧ (∀ (z : ℕ), g st = F z → en = st + 1) ∧ (st + 1 < en → g (st + 1) ≠ V)
+x3 : 3 ≤ pt g st
+xs : pt g st < st
+o' : Over g st (n + 1)
+nv : st + 1 < en → g (st + 1) ≠ V
+sh : st + (n + 1 - st) = n + 1
+low : ∀ e < pt g st, apEntry t l e = some e
+one : apEntry t l (pt g st) = some z
+high : ∀ (e : ℕ), st ≤ e → e ≤ en → apEntry t l e = some (e + (n + 1 - st))
+k' : Kd
+hk : (∃ a, g st = N a ∧ k' = N z) ∨ ∃ t a, g st = S t a ∧ k' = S t z
+a : ℕ
+h : g st = N a
+⊢ ¬N a = sorry ()
+
+case inr
+g : ℕ → Kd
+n z en l : ℕ
+t✝ : Row
+n2 : 2 ≤ n
+G : Good g (n + 1)
+o : Over g en (n + 1)
+v : en < n + 1
+p : 3 ≤ en
+zn : z < n + 1
+z3 : 3 ≤ z
+fr : Free g z (n + 1)
+tp : ∀ (u : ℕ), Top g en u → Top g z u
+e : row g (n + 1) = (t✝, l)
+len : l + 2 ≤ List.length t✝
+e2 : fromEnd t✝ (l + 1) = en
+e3 : fromEnd t✝ 2 = n + 1
+st : ℕ
+at2 : List.getD t✝ (List.idxOf (pt g st) t✝ + l) 0 = z
+at1 : pt g st ∈ t✝
+e1 : fromEnd t✝ (l + 2) = st
+hh : List.headD t✝ 0 = pt g st
+k : g en = Kd.K st
+nf : ∀ (x : ℕ), g st ≠ F x
+s3 : 3 ≤ st
+se : st < en
+sn : Nfs (g st)
+right✝ : Over g st en ∧ (∀ (z : ℕ), g st = F z → en = st + 1) ∧ (st + 1 < en → g (st + 1) ≠ V)
+x3 : 3 ≤ pt g st
+xs : pt g st < st
+o' : Over g st (n + 1)
+nv : st + 1 < en → g (st + 1) ≠ V
+sh : st + (n + 1 - st) = n + 1
+low : ∀ e < pt g st, apEntry t✝ l e = some e
+one : apEntry t✝ l (pt g st) = some z
+high : ∀ (e : ℕ), st ≤ e → e ≤ en → apEntry t✝ l e = some (e + (n + 1 - st))
+k' : Kd
+hk : (∃ a, g st = N a ∧ k' = N z) ∨ ∃ t a, g st = S t a ∧ k' = S t z
+t a : ℕ
+h : g st = S t a
+⊢ ¬S t a = sorry ()
+S1.lean:85:8: error(lean.unknownIdentifier): Unknown identifier `T`
+S1.lean:86:2: error: Invalid alternative name `here`: Expected `B`, `R`, `N`, `K`, `F`, `S`, or `V`
+S1.lean:87:2: error: Invalid alternative name `step`: Expected `B`, `R`, `N`, `K`, `F`, `S`, or `V`
+S1.lean:85:2: error: Alternative `B` has not been provided
+S1.lean:85:2: error: Alternative `R` has not been provided
+S1.lean:85:2: error: Alternative `N` has not been provided
+S1.lean:85:2: error: Alternative `K` has not been provided
+S1.lean:85:2: error: Alternative `F` has not been provided
+S1.lean:85:2: error: Alternative `S` has not been provided
+S1.lean:85:2: error: Alternative `V` has not been provided
+S1.lean:90:8: error: Invalid `⟨...⟩` notation: The expected type `u.succ.le (pt g st)` has more than one constructor
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+S1.lean:93:19: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K st : Kd
+  
+  TrackA.K st : TrackA.F
+S1.lean:107:19: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K st : Kd
+  
+  TrackA.K st : TrackA.F
+S1.lean:115:51: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K y : Kd
+  
+  TrackA.K y : TrackA.F
+S1.lean:130:58: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K (z + 1) : Kd
+  
+  TrackA.K (z + 1) : TrackA.F
+S1.lean:186:64: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K b : Kd
+  
+  TrackA.K b : TrackA.F
+S1.lean:284:63: error: Ambiguous term
+  K
+Possible interpretations:
+  Kd.K b : Kd
+  
+  TrackA.K b : TrackA.F
+S1 EXIT 1 in 5 s

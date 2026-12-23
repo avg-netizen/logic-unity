@@ -1,0 +1,153 @@
+variable {P Q H U V W D X Y Z : Pat} {m n k i : ℕ}
+
+/-! ## The classes as one construction -/
+
+/-- What sums, ω-pointers and unary calls backwards make of the tapes in `L`. -/
+inductive Gen (L : Pat → Prop) : Pat → Prop
+  | leaf {P : Pat} (v : Valid P) (h : L P) : Gen L P
+  | add {U D : Pat} (u : Gen L U) (v : Gen L (base++D)) (s : Stable U) (h : Isolated D) : Gen L (inflate U D)
+  | times {D : Pat} (u : Gen L (base++D)) (s : Stable (base++D)) (h : Isolated D) (l : 0 < D.length) : Gen L (omegaPointer D)
+  | back {P Q : Pat} (q : Gen L Q) (v : Valid P) (w : Unary P Q) : Gen L P
+variable {L : Pat → Prop}
+
+theorem Gen.valid (h : Gen L P) : Valid P := by
+  induction h with
+  | leaf v _ => exact v
+  | add _ _ _ _ u v => exact inflate_valid u v
+  | times _ _ _ l u => exact Calc.omega_valid u l
+  | back _ v _ _ => exact v
+
+/-- The blocks of a class. -/
+def Blo : Cla → Pat → Prop
+  | .tree, _ => False
+  | .ordZ, U => TreeBase U ∨ ∃ x, Assembled U x
+  | .ordP, U => BlkM U
+  | .ordW, U => Wide.WideT U
+  | .ordK, U => LeafC U
+  | .ordC, U => LeafC U ∨ BlkC U
+  | .ordA, U => LeafC U ∨ Wide.BlkA U
+/-- Has the class the tapes of the chain cones as leaves? -/
+def Cla.cone : Cla → Bool
+  | .ordK | .ordC | .ordA => true
+  | _ => false
+/-- The leaves of a class: clear tapes, tapes of the chain cones, tapes over a block. -/
+def Lf (c : Cla) (P : Pat) : Prop := Clear P ∨ (c.cone = true ∧ ∃ n, Reaches (family epsStep n) P) ∨ ∃ U, P = stem++U ∧ Blo c U
+
+theorem blo_linked {c : Cla} (h : Blo c U) : Linked U := by
+  have a : Wide.BlkA U → Linked U := blk_linked
+  cases c with
+  | tree => cases h
+  | ordZ => rcases h with h|⟨x,h⟩; exacts [a (.leaf (.inl (.tree h))),a (.leaf (.inl (.asm h)))]
+  | ordP => exact a (Wide.BlkC.toA h.toC)
+  | ordW => exact a (.leaf (.inr h))
+  | ordK => exact a (.leaf (.inl h))
+  | ordC => rcases h with h|h; exacts [a (.leaf (.inl h)),a (Wide.BlkC.toA h)]
+  | ordA => rcases h with h|h; exacts [a (.leaf (.inl h)),a h]
+
+theorem joint_gen {K : Pat → Prop} (t : ∀ {P}, TreeIn P → L P) (p : ∀ {P n}, Reaches (family epsStep n) P → L P) (c : ∀ {P}, Clear P → L P)
+    (b : ∀ {U x}, Assembled U x → L (stem++U)) (e : ∀ {P}, K P → L P) (h : JointInput K P) : Gen L P := by
+  have v := h.valid
+  induction h with
+  | mixed r => exact .leaf v (t (mixed_tree r))
+  | path r => exact .leaf v (p r)
+  | pure w q => exact .leaf w (c (pure_clear w q))
+  | block q => exact .leaf v (b q)
+  | extra w k => exact .leaf w (e k)
+  | add u w s h iu iv => exact .add (iu u.valid) (iv w.valid) s h
+  | times u s h l iu => exact .times (iu u.valid) s h l
+  | back q w u iq => exact .back (iq q.valid) w u
+
+theorem gen_sub {C : Pat → Prop} (l : ∀ {P}, Valid P → L P → C P) (a : ∀ {U D}, C U → C (base++D) → Stable U → Isolated D → C (inflate U D))
+    (t : ∀ {D}, C (base++D) → Stable (base++D) → Isolated D → 0 < D.length → C (omegaPointer D)) (b : ∀ {P Q}, C Q → Valid P → Unary P Q → C P)
+    (h : Gen L P) : C P := by
+  induction h with
+  | leaf v h => exact l v h
+  | add _ _ s h u v => exact a u v s h
+  | times _ s h l u => exact t u s h l
+  | back _ v w q => exact b q v w
+
+theorem gap_leaf (h : GapT P) : ∃ U, P = stem++U ∧ LeafC U := ⟨_,h.1,.gap h.2⟩
+
+/-- **All classes but the recursive one are made in the same way from their leaves.** -/
+theorem gen_iff {c : Cla} (t : c ≠ .tree) : c.In P ↔ Gen (Lf c) P := by
+  have wk : ∀ {c : Cla}, c.cone = true → (∀ {U}, LeafC U → Blo c U) → ∀ {P}, WideK P → Lf c P := fun {c} g b {P} h => by
+    rcases h with ⟨U,e,h⟩|h|h
+    · exact .inr (.inr ⟨U,e,b (.tree h)⟩)
+    · exact .inl h
+    · obtain ⟨U,e,h⟩ := gap_leaf h; exact .inr (.inr ⟨U,e,b h⟩)
+  have jg : ∀ {c : Cla} {K : Pat → Prop}, c.cone = true → (∀ {U}, LeafC U → Blo c U) → (∀ {P}, K P → Lf c P) → JointInput K P → Gen (Lf c) P :=
+    fun {c K} g b e h => joint_gen (fun ⟨U,e,h⟩ => .inr (.inr ⟨U,e,b (.tree h)⟩)) (fun r => .inr (.inl ⟨g,_,r⟩)) .inl (fun q => .inr (.inr ⟨_,rfl,b (.asm q)⟩)) e h
+  have back : ∀ {K : Pat → Prop} {c : Cla}, (∀ {P}, WideK P → K P) → (∀ {U}, Blo c U → JointInput K (stem++U)) → Gen (Lf c) P → JointInput K P :=
+    fun {K c} w b h => gen_sub (C := JointInput K) (fun v h => by
+      rcases h with h|⟨_,n,h⟩|⟨U,rfl,h⟩
+      · exact .extra v (w (.inr (.inl h)))
+      · exact .path h
+      · exact b h) .add .times .back h
+  cases c with
+  | tree => exact absurd rfl t
+  | ordZ =>
+    constructor
+    · intro h
+      have v : Valid P := OrdZ.valid h
+      change OrdZ P at h
+      clear jg back wk
+      induction h with
+      | base h => exact .leaf v (.inr (.inr ⟨_,rfl,.inl h⟩))
+      | block h => exact .leaf v (.inr (.inr ⟨_,rfl,.inr ⟨_,h⟩⟩))
+      | clear v c => exact .leaf v (.inl c)
+      | add u w s h iu iv => exact .add (iu u.valid) (iv w.valid) s h
+      | times u s h l iu => exact .times (iu u.valid) s h l
+      | back q w u iq => exact .back (iq q.valid) w u
+    · refine gen_sub (C := OrdZ) (fun v h => ?_) .add .times .back
+      rcases h with h|⟨h,_⟩|⟨U,rfl,h|⟨x,h⟩⟩
+      · exact .clear v h
+      · cases h
+      · exact .base h
+      · exact .block h
+  | ordP =>
+    constructor
+    · intro h
+      have v : Valid P := OrdP.valid h
+      change OrdP P at h
+      clear jg back wk
+      induction h with
+      | block h => exact .leaf v (.inr (.inr ⟨_,rfl,h⟩))
+      | clear v c => exact .leaf v (.inl c)
+      | add u w s h iu iv => exact .add (iu u.valid) (iv w.valid) s h
+      | times u s h l iu => exact .times (iu u.valid) s h l
+      | back q w u iq => exact .back (iq q.valid) w u
+    · refine gen_sub (C := OrdP) (fun v h => ?_) .add .times .back
+      rcases h with h|⟨h,_⟩|⟨U,rfl,h⟩
+      · exact .clear v h
+      · cases h
+      · exact .block h
+  | ordW =>
+    constructor
+    · intro h
+      have v : Valid P := (Wide.OrdW.toA h).valid
+      change Wide.OrdW P at h
+      clear jg back wk
+      induction h with
+      | block h => exact .leaf v (.inr (.inr ⟨_,rfl,h⟩))
+      | clear v c => exact .leaf v (.inl c)
+      | add u w s h iu iv => exact .add (iu u.toA.valid) (iv w.toA.valid) s h
+      | times u s h l iu => exact .times (iu u.toA.valid) s h l
+      | back q w u iq => exact .back (iq q.toA.valid) w u
+    · refine gen_sub (C := Wide.OrdW) (fun v h => ?_) .add .times .back
+      rcases h with h|⟨h,_⟩|⟨U,rfl,h⟩
+      · exact .clear v h
+      · cases h
+      · exact .block h
+  | ordK => exact ⟨jg rfl id (wk rfl id),back id fun h => h.ordK⟩
+  | ordC =>
+    refine ⟨jg (c:=.ordC) rfl (fun h => Or.inl h) fun h => ?_,back .inl fun h => ?_⟩
+    · rcases h with h|⟨U,e,h⟩
+      exacts [wk (c:=.ordC) rfl (fun h => Or.inl h) h,.inr (.inr ⟨U,e,.inr h⟩)]
+    · rcases h with h|h
+      exacts [h.ordK.toC,h.ordC]
+  | ordA =>
+    refine ⟨jg (c:=.ordA) rfl (fun h => Or.inl h) fun h => ?_,back .inl fun h => ?_⟩
+    · rcases h with h|⟨U,e,h⟩
+      exacts [wk (c:=.ordA) rfl (fun h => Or.inl h) h,.inr (.inr ⟨U,e,.inr h⟩)]
+    · rcases h with h|h
+      exacts [Wide.OrdC.toA h.ordK.toC,h.ordA]

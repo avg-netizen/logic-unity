@@ -1,0 +1,8 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsNestStep
+/-!
+# CROSS-ROOT: a law for the rows of all tapes of the chain cones
+
+* `Hh g h a`: row `a` belongs to the block of `h`: it is `F h`, or `S h z` and `z` belongs to the block of `h`.
+* **`JL g n`**: let row `i` be `N a` or `S t a`. A row `r` between `a` and `i` that refers to a row before `a` is a row `N h` where `h` is a row `K` and `a` belongs to the block of `h`.
+* **`Lw.step`**, `Lw.reach`: all steps keep `Good` and `JL`. No bound for the rank.
+-/

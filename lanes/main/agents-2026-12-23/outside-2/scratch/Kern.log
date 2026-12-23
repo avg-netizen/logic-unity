@@ -1,0 +1,33 @@
+Kern.lean:41:72: error: Tactic `decide` failed for proposition
+  (unst.all fun H => holds 6 3 H && !stableOK H) = true
+because its `Decidable` instance
+  instDecidableEqBool (unst.all fun H => holds 6 3 H && !stableOK H) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match unst.all fun H => holds 6 3 H && !stableOK H, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+type checking took 171ms
+'t' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+elaboration took 174ms
+cumulative profiling times:
+	attribute application 0.0207ms
+	elaboration 176ms
+	fix level params 0.0186ms
+	instantiate metavars 0.0175ms
+	interpretation 0.0448ms
+	let-to-have transformation 0.0171ms
+	linting 6.17ms
+	module linting 0.0023ms
+	overlappingInstancesLinter 0.397ms
+	parsing 0.285ms
+	process pre-definitions 0.2ms
+	share common exprs 0.136ms
+	tactic execution 0.444ms
+	tacticAnalysis 0.915ms
+	type checking 171ms
+	typeclass inference 0.462ms
+Kern EXIT 1 in 6 s

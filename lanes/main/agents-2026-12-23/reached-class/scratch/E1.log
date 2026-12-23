@@ -1,0 +1,20 @@
+12 case 4 stable true tame true | 01234/2 012345/3 012356/3 3567/1 35678/2 6789/1 01279a/3 34ab/1 012abc/3 012acd/3 
+  eps(C+w^(w^(0)+0)+0)+0
+  A
+13 case 4 stable true tame true | 01234/2 012345/3 012356/3 3567/1 35678/2 6789/1 01279a/3 34ab/1 012abc/3 34cd/1 012cde/3 
+  .
+  -
+  call: 13 case 5 stable true | 01234/2 012345/3 012356/3 3567/1 35678/2 6789/1 01279a/3 34ab/1 012abc/3 34cd/1 34de/1
+  call: 17 case 4 stable true | 01234/2 012345/3 012356/3 3567/1 35678/2 6789/1 01279a/3 34ab/1 012abc/3 34cd/1 012cde/3 34ef/1 012efg/3 34gh/1 012ghi/3
+take 2: case 0 stable true A | 0
+take 3: case 3 stable true A | w^(0)+0
+take 4: case 4 stable true A | w^(w^(0)+0)+0
+take 5: case 4 stable true A | w^(w^(0)+w^(0)+0)+0
+take 6: case 5 stable true A | w^(w^(w^(0)+0)+0)+0
+take 7: case 5 stable true A | eps(0)+0
+take 8: case 5 stable true A | .
+take 9: case 4 stable true A | C+0
+take 10: case 5 stable true A | w^(w^(C+C+0)+0)+0
+take 11: case 4 stable true - | .
+take 12: case 5 stable true - | .
+take 13: case 4 stable true - | .

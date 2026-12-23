@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainBench.grid_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.grid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.occT_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.good_wo' depends on axioms: [propext, Classical.choice, Quot.sound]

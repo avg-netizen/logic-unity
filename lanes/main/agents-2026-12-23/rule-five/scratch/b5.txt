@@ -1,0 +1,229 @@
+
+/-! ## Assembled blocks with gaps -/
+
+open LogicUnity.CrossRepo.DotCrossRootGapTermParse (expoG expoG_reads ExG cutAtG extraCut absorbedIndex fullIndex noteOf_sound noteOf_halts)
+
+/-- The gap blocks, by the forms the reader `gapT` knows: `seg W` is one stub row and `W`; `idx` is the whole ε-step before `W`. -/
+inductive GapB : Pat → Prop
+  | leaf {U : Pat} (h : (lowTm U).isSome = true) : GapB U
+  | nil : GapB []
+  | zero : GapB rootZero
+  | pure {U : Pat} (l : Linked U) (v : Valid (stem++U)) (p : RawNodeProjection.Pure (stem++U)) : GapB U
+  | mul {V W : Pat} (v : GapB V) (w : GapB W) : GapB (product V W)
+  | pow {V W : Pat} (v : GapB V) (w : GapB W) (n : V ≠ []) : GapB (layer 1 V W)
+  | self {V : Pat} (v : GapB V) (n : V ≠ []) : GapB (Calc.ready V)
+  | next {V : Pat} (v : GapB V) (n : V ≠ []) : GapB (Product.advance V)
+  | abs {V W : Pat} {a b : O} (v : GapB V) (w : GapB W) (vb : Block V (ε_ a)) (wb : Block W b) (lo : 1 < b) (hi : b < ε₀) : GapB (V++DotCrossRootGapScalar.seg W (slot V))
+  | idx {V W : Pat} {a b : O} (v : GapB V) (w : GapB W) (vb : Block V (ε_ a)) (wb : Block W b) (hi : b < ε₀) : GapB (V++Product.placed epsStep W (slot V))
+
+theorem orr {α : Type} {a : Option α} {b : Unit → Option α} (h : (b ()).isSome = true) : (a.orElse b).isSome = true := by cases a <;> simp_all
+theorem orl {α : Type} {a : Option α} {b : Unit → Option α} (h : a.isSome = true) : (a.orElse b).isSome = true := by cases a <;> simp_all
+
+theorem exG_idx {L : Pat → Option Compose.Tm} (s : Compose.Tm.Sound L) {V W : Pat} (h : ExG L V) (j : ExG L W) {a b : O}
+    (v : Block V (ε_ a)) (w : Block W b) (bu : b < ε₀) : ExG L (V++Product.placed epsStep W (slot V)) := by
+  have vp : 0 < V.length := by
+    by_contra! no
+    obtain rfl := List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero no)
+    exact (one_lt_omega0.trans (omega0_lt_epsilon a)).ne' (hasRankRaw_unique v.rank Product.unit.rank)
+  have ps : Product.placed epsStep W (slot V) = [BOGainMultiplication.stub (slot V),nodeRow (slot V) (slot V+1)]++relabel (slot V-3) (V.length+2) W := by
+    simp [Product.placed,epsStep,slot_eq]
+  have ln : (V++Product.placed epsStep W (slot V)).length = V.length+(2+W.length) := by
+    rw [ps]; simp [relabel]; omega
+  have t : (V++Product.placed epsStep W (slot V)).take V.length = V := by simp
+  have d : unlayer (slot V-3) (V.length+2) (((V++Product.placed epsStep W (slot V)).drop V.length).drop 2) = W := by
+    rw [List.drop_left,ps,show (2:ℕ) = ([BOGainMultiplication.stub (slot V),nodeRow (slot V) (slot V+1)] : Pat).length from rfl,List.drop_left]
+    exact Compose.Tm.unlayer_relabel _ _ _
+  refine ExG.cut (i:=V.length) (by omega) fun k m => ?_
+  unfold cutAtG
+  apply orr
+  unfold extraCut
+  dsimp only
+  rw [if_pos ⟨vp,by omega⟩,t,d]
+  apply orr
+  rw [if_pos rfl]
+  obtain ⟨A,ha⟩ := Option.isSome_iff_exists.mp (h k (by omega))
+  obtain ⟨B,hb⟩ := Option.isSome_iff_exists.mp (j k (by omega))
+  have ra := expoG_reads s k ha
+  have rb := expoG_reads s k hb
+  have av := ra.unique (x:=ε_ a) (by rw [Compose.Tm.eps_fix]; exact v)
+  obtain ⟨f,rfl⟩ := Compose.Tm.eps_form ra.1 (by rw [av,Compose.Tm.eps_fix])
+  have bv := hasRankRaw_unique rb.2.rank w.rank
+  obtain ⟨f',hf'⟩ := Option.isSome_iff_exists.mp (noteOf_halts (((right_le_opow _ one_lt_omega0).trans_eq bv).trans_lt bu))
+  rw [ha,hb,Option.bind_some,Option.bind_some,fullIndex,hf']; rfl
+
+theorem GapB.ex (h : GapB U) : ExG lowTm U := by
+  induction h with
+  | leaf h => exact .old (.leaf h)
+  | nil => exact .old .nil
+  | zero => exact .old .zero
+  | pure l v p => exact .old (.pure l v p)
+  | mul _ _ a b => exact a.mul b
+  | pow _ _ n a b => exact a.power b n
+  | self _ n a => exact a.self n
+  | next _ n a => exact a.next n
+  | abs _ _ vb wb lo hi a b => exact ExG.absorb lowT_sound (fun k U A h => expoG_reads lowT_sound k h) a b vb wb lo hi
+  | idx _ _ vb wb hi a b => exact exG_idx lowT_sound a b vb wb hi
+theorem GapB.gap (h : GapB U) : (gapT U).isSome = true := h.ex _ (Nat.lt_succ_self _)
+
+theorem small_note {B : Compose.Tm} {e : NONote} (h : DotCrossRootGapTermParse.noteOf B = some e) : (ω:O)^B.val < ε₀ := by
+  rw [← noteOf_sound h,← PointerCover.Stack.repr_pow]; exact RnLowChains.note_repr_lt_epsilon _
+
+open Compose.Tm (orElse_cases) in
+theorem cut_gap {rec : Pat → Option Compose.Tm} (r : ∀ {U A}, rec U = some A → Compose.Tm.Reads U A) (g : ∀ {U A}, rec U = some A → GapB U) {i : ℕ} {A : Compose.Tm}
+    (h : Compose.Tm.cutAt rec U i = some A) : GapB U := by
+  unfold Compose.Tm.cutAt at h
+  dsimp only at h
+  split at h
+  next lt =>
+    have ne : U.take i ≠ [] := by
+      intro e
+      have := congrArg List.length e
+      rw [List.length_take,List.length_nil] at this
+      omega
+    rcases orElse_cases h with h|h
+    · rcases orElse_cases h with h|h
+      · split at h
+        next e =>
+          obtain ⟨a,p,h⟩ := Option.bind_eq_some_iff.mp h
+          obtain ⟨b,q,_⟩ := Option.map_eq_some_iff.mp h
+          rw [e]; exact (g p).mul (g q)
+        next => cases h
+      · split at h
+        next e =>
+          obtain ⟨a,p,h⟩ := Option.bind_eq_some_iff.mp h
+          obtain ⟨b,q,_⟩ := Option.map_eq_some_iff.mp h
+          rw [e]; exact (g p).pow (g q) ne
+        next => cases h
+    · split at h
+      next e =>
+        obtain ⟨a,p,h⟩ := Option.bind_eq_some_iff.mp h
+        obtain ⟨b,q,h⟩ := Option.bind_eq_some_iff.mp h
+        unfold Compose.Tm.indexTm at h
+        split at h
+        next f m w _ =>
+          rw [e]
+          have rp := (r p).2
+          rw [Compose.Tm.val_atom,Compose.Tm.eps_fix] at rp
+          refine (g p).idx (g q) rp (r q).2 ?_
+          rw [Compose.Tm.nat_val w]
+          exact ((opow_lt_opow_iff_right one_lt_omega0).mpr ((natCast_lt_omega0 m).trans (omega0_lt_epsilon 0))).trans_eq (omega0_opow_epsilon 0)
+        next => cases h
+      next => cases h
+  next => cases h
+
+open Compose.Tm (orElse_cases) in
+theorem self_gap {rec : Pat → Option Compose.Tm} (g : ∀ {U A}, rec U = some A → GapB U) {A : Compose.Tm} (h : Compose.Tm.selfAlt rec U = some A) : GapB U := by
+  unfold Compose.Tm.selfAlt at h
+  split at h
+  next e =>
+    obtain ⟨B,p,_⟩ := Option.map_eq_some_iff.mp h
+    rw [e.2]; exact (g p).self e.1
+  next => cases h
+theorem next_gap {rec : Pat → Option Compose.Tm} (g : ∀ {U A}, rec U = some A → GapB U) {A : Compose.Tm} (h : Compose.Tm.nextAlt rec U = some A) : GapB U := by
+  unfold Compose.Tm.nextAlt at h
+  split at h
+  next e =>
+    obtain ⟨B,p,_⟩ := Option.map_eq_some_iff.mp h
+    rw [e.2]; exact (g p).next e.1
+  next => cases h
+
+open Compose.Tm (orElse_cases) in
+theorem expo_gap : ∀ k {U A}, Compose.Tm.expo lowTm k U = some A → GapB U
+  | 0, _, _, h => by cases h
+  | k+1, U, A, h => by
+    have ih := @expo_gap k
+    unfold Compose.Tm.expo at h
+    split at h
+    next e => subst e; exact .nil
+    split at h
+    next e => subst e; exact .zero
+    rcases orElse_cases h with h|h
+    · rcases orElse_cases h with h|h
+      · rcases orElse_cases h with h|h
+        · rcases orElse_cases h with h|h
+          · unfold Compose.Tm.pureAlt at h
+            split at h
+            next e =>
+              obtain ⟨a,b⟩ := Bool.and_eq_true_iff.mp e
+              obtain ⟨v,p⟩ := pureOK_iff.mp b
+              exact .pure (links_iff.mp a) v p
+            next => cases h
+          · exact self_gap (fun h => ih h) h
+        · exact next_gap (fun h => ih h) h
+      · obtain ⟨i,h⟩ := firstSome_some h
+        exact cut_gap (fun h => Compose.Tm.expo_reads lowT_sound k h) (fun h => ih h) h
+    · exact .leaf (by rw [h]; rfl)
+
+open Compose.Tm (orElse_cases) in
+theorem extra_gap {rec : Pat → Option Compose.Tm} (r : ∀ {U A}, rec U = some A → Compose.Tm.Reads U A) (g : ∀ {U A}, rec U = some A → GapB U) {i : ℕ} {A : Compose.Tm}
+    (h : extraCut rec U i = some A) : GapB U := by
+  unfold extraCut at h
+  dsimp only at h
+  split at h
+  next lt =>
+    rcases orElse_cases h with h|h
+    · split at h
+      next e =>
+        obtain ⟨a,p,h⟩ := Option.bind_eq_some_iff.mp h
+        obtain ⟨b,q,h⟩ := Option.bind_eq_some_iff.mp h
+        unfold absorbedIndex at h
+        split at h
+        next f =>
+          split at h
+          next => cases h
+          next bz =>
+            obtain ⟨c,hc,_⟩ := Option.map_eq_some_iff.mp h
+            rw [e]
+            have rp := (r p).2
+            rw [Compose.Tm.val_atom,Compose.Tm.eps_fix] at rp
+            have pos : 0 < b.val := pos_iff_ne_zero.mpr fun z => bz (Compose.Tm.val_eq_zero z)
+            obtain ⟨_,v⟩ := Compose.Tm.sub_spec (r q).1 DotCrossRootGapCompile.oneT_ok.1 (DotCrossRootGapCompile.oneT_ok.2.symm ▸ Order.one_le_iff_pos.mpr pos)
+            rw [DotCrossRootGapCompile.oneT_ok.2] at v
+            refine (g p).abs (g q) rp (r q).2 (one_lt_opow.mpr ⟨one_lt_omega0,pos.ne'⟩) ?_
+            rw [← v,← noteOf_sound hc,← nOne_repr,← NONote.repr_add,← PointerCover.Stack.repr_pow]
+            exact RnLowChains.note_repr_lt_epsilon _
+        next => cases h
+      next => cases h
+    · split at h
+      next e =>
+        obtain ⟨a,p,h⟩ := Option.bind_eq_some_iff.mp h
+        obtain ⟨b,q,h⟩ := Option.bind_eq_some_iff.mp h
+        unfold fullIndex at h
+        split at h
+        next f =>
+          obtain ⟨c,hc,_⟩ := Option.map_eq_some_iff.mp h
+          rw [e]
+          have rp := (r p).2
+          rw [Compose.Tm.val_atom,Compose.Tm.eps_fix] at rp
+          exact (g p).idx (g q) rp (r q).2 (small_note hc)
+        next => cases h
+      next => cases h
+  next => cases h
+
+open Compose.Tm (orElse_cases) in
+theorem expoG_gap : ∀ k {U A}, expoG lowTm k U = some A → GapB U
+  | 0, _, _, h => by cases h
+  | k+1, U, A, h => by
+    have ih := @expoG_gap k
+    have rd : ∀ {U A}, expoG lowTm k U = some A → Compose.Tm.Reads U A := fun h => expoG_reads lowT_sound k h
+    unfold expoG at h
+    rcases orElse_cases h with h|h
+    · exact expo_gap _ h
+    rcases orElse_cases h with h|h
+    · rcases orElse_cases h with h|h
+      · exact self_gap (fun h => ih h) h
+      · exact next_gap (fun h => ih h) h
+    · obtain ⟨i,h⟩ := firstSome_some h
+      unfold cutAtG at h
+      rcases orElse_cases h with h|h
+      · exact cut_gap rd (fun h => ih h) h
+      · exact extra_gap rd (fun h => ih h) h
+
+/-- **What the reader `gapT` accepts**, as an inductive class. -/
+theorem gap_iff : (gapT U).isSome = true ↔ GapB U := by
+  refine ⟨fun h => ?_,GapB.gap⟩
+  obtain ⟨A,h⟩ := Option.isSome_iff_exists.mp h
+  exact expoG_gap _ h
+theorem GapB.block (h : GapB U) : ∃ x, Block U x := by
+  obtain ⟨A,h⟩ := Option.isSome_iff_exists.mp h.gap
+  exact ⟨_,(gapT_reads h).2⟩

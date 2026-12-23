@@ -1,0 +1,24 @@
+eps0 rows 3: e[0]+0
+  4 ms
+seed rows 5: C+0
+  7 ms
+stub rows 9: e[C+w^(w^(w^(0)+0)+0)+0]+0
+  48 ms
+low rows 9: e[w^(w^(w^(0)+0)+0)+w^(0)+0]+0
+  22 ms
+low+1 rows 12: e[w^(w^(w^(0)+0)+0)+w^(0)+0]+e[0]+0
+  39 ms
+wide rows 15: e[w^(C+C+0)+0]+0
+  877 ms
+new0 rows 18: e[w^(C+C+w^(0)+0)+0]+0
+  1138 ms
+new1 rows 23: e[w^(C+C+C+w^(0)+0)+0]+0
+  3722 ms
+wide^seed rows 20: w^(e[w^(C+C+0)+0]+C+0)+0
+  1227 ms
+slf wide rows 16: w^(e[w^(C+C+0)+0]+e[w^(C+C+0)+0]+0)+0
+  1208 ms
+ins rows 54: m1(C,C;C+w^(0)+0)+0
+  8435 ms
+ins low rows 32: none
+  980 ms

@@ -1,0 +1,10 @@
+import OpsHighRank
+import OpsHighWqo
+/-!
+# CROSS-ROOT: a relation for all tapes below `C`, and the laws that stop at `C`
+
+* `RelV P Q`: `P = Q`, or a map of rows without the exception `VStep`. Decidable. **`relV_rank`**: monotone for the rank below `C`, rows `V` included.
+* **`relV_wqo`**: it is a well-quasi-order on the tapes below `C`.
+* `noV_step`: the pair of `noV_needed` is a case of `VStep`.
+* `base_first`, `base_refs`: two laws of the tapes below `C` that fail in the chain bases at 11 and 13 rows.
+-/

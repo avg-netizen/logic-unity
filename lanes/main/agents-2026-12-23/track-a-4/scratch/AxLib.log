@@ -1,0 +1,29 @@
+592 declarations in the new modules, with other axioms: []
+two_chain : ∀ (X : Type u_1) [inst : LinearOrder X], (∃ c, Along R2 X c) ↔ Finite X
+@core_least : ∀ {a : Ordinal.{0}}, a < coreBound → ∃ n, ¬Long R2 a n
+core_long_two : ∀ (n : ℕ), Long R2 coreBound n
+one_chain : Along R1 (WithTop (WithTop ℕ)) markTop
+chained_action : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled),
+  Frame H (chained H) ∧
+    Keeps (chained H) PointedPattern.iota ∧
+      (∀ (m n : ℕ), m ≤ n → R1 (PointedPattern.iota ((chained H).mark m)) (PointedPattern.iota ((chained H).mark n))) ∧
+        ¬(chained H).Split
+rule_action : ∀ (h : ℕ ↪o ℕ) (D : Diag ℕ) {k l : ℕ},
+  (∀ n < k, h n < l) →
+    (full (Diag.map h D) (Finset.range l)).IsPattern ∧
+      (full (Diag.map h D) (Finset.range l)).IsIso
+          (Str.ofOrdinals (Finset.image (lab id (Diag.map h D)) (full (Diag.map h D) (Finset.range l)).U))
+          (lab id (Diag.map h D)) ∧
+        (∀ (c : Pt ℕ → Ordinal.{0}),
+            (full (Diag.map h D) (Finset.range l)).CoveringR c →
+              ∀ a ∈ (full (Diag.map h D) (Finset.range l)).U, lab id (Diag.map h D) a ≤ c a) ∧
+          ∀ a ∈ (full D (Finset.range k)).U,
+            Pt.map (⇑h) a ∈ (full (Diag.map h D) (Finset.range l)).U ∧
+              lab id (Diag.map h D) (Pt.map (⇑h) a) = slide (⇑h) (lab id D a)
+chainOrd_frame : ∀ (H : LogicUnity.CrossRepo.AppDyadicCritical.Leveled), OrdFrame H (chainOrd H)
+'LogicUnity.CrossRepo.MainTrack.Chain.two_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.chained_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.rule_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.chainOrd_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.chainOrd_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.Chain.chainOrd_inner' depends on axioms: [propext, Classical.choice, Quot.sound]

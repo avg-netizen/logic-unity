@@ -1,0 +1,598 @@
+DEF Row | LP | | Type
+DEF Pat | LP | | Type
+TYPE Walk.Step | WalkCut | [Walk.Step.call, Walk.Step.cut] rec=false
+DEF Walk.CutAddr | WalkCut | | Type
+DEF Joint.Clause | JointProgram | | Type
+DEF Calc.firstSome | LimitClose | REC HO | {α : Type} → (ℕ → Option α) → ℕ → Option α
+DEF base | LP | | Pat
+DEF fromEnd | LP | | Row → ℕ → ℕ
+DEF OmegaLinedSeeds.rowSyntax | OmegaLinedSeeds | | ℕ → Row × ℕ → Bool
+DEF OmegaLinedSeeds.patternSyntax | OmegaLinedSeeds | | Pat → Bool
+DEF nodeRow | LP | | ℕ → ℕ → Row × ℕ
+DEF RawNodeProjection.skeletal | RawNodeProjection | | Row × ℕ → Row × ℕ
+DEF RawNodeProjection.skeleton | RawNodeProjection | | Pat → Pat
+TYPE Compose.Tm | ComposeRTerm | [Compose.Tm.z, Compose.Tm.pw, Compose.Tm.ep] rec=true
+DEF BOPath.Above.leaf | BOPathAboveSum | | Pat
+DEF stem | BOPathProductRows | | Pat
+DEF BOGainLimit.rooted | BOGainLimit | | ℕ → Row × ℕ
+DEF factorRows | BOPathProductSquare | | Pat
+DEF capStep | BOPathIndexFeedback | HO | (ℕ → Pat) → ℕ → Pat
+DEF attach | BOPathPositionFrames | HO | (ℕ → ℕ → Pat) → (ℕ → Pat) → ℕ → Pat
+DEF mapRow | ransfer | HO | (ℕ → ℕ) → Row × ℕ → Row × ℕ
+DEF sh | LP | | ℕ → ℕ → ℕ → ℕ
+DEF jump | BOPathProductPlace | | ℕ → ℕ → ℕ → ℕ
+DEF relabel | BOPathProductPlace | | ℕ → ℕ → Pat → List (Row × ℕ)
+DEF placed | BOPathIndexReplace | HO | (ℕ → Pat) → Pat → ℕ → Pat
+DEF readAt | BOPathArityPointer | | ℕ → ℕ → ℕ → Row × ℕ
+DEF arityPair | BOPathArityThread | | ℕ → ℕ → ℕ → Pat
+DEF extendBy | BOPathPositionExtend | HO | Pat → (ℕ → ℕ → Pat) → ℕ → ℕ → Pat
+DEF back | BOPathIndexReturn | | ℕ → ℕ → Row × ℕ
+DEF pairAt | BOPathIndexHigher | | ℕ → ℕ → Pat
+DEF atBlock | BOPathPositionLinked | | Pat → ℕ → ℕ → Pat
+DEF movePosition | BOPathPositionSelf | HO | (ℕ → Pat) → ℕ → Pat
+DEF largeRows | BOPathPositionLarge | HO | (ℕ → Pat) → ℕ → Pat
+DEF lifted | PointerCoverTower | HO | (ℕ → Pat) → ℕ → ℕ → Pat
+DEF slot | BOPathProductDiagonal | | Pat → ℕ
+DEF family | Literal | HO | (ℕ → Pat) → ℕ → Pat
+DEF Walk.rootFrom | WalkEnd | REC HO | (ℕ → Pat) → Pat → ℕ → ℕ → ℕ
+DEF Walk.rootFor | WalkEnd | HO | (ℕ → Pat) → Pat → ℕ
+DEF Walk.lcp | WalkCut | REC | Pat → Pat → ℕ
+TYPE Case | LP | [Case.zero, Case.del, Case.successor, Case.limit, Case.M] rec=false
+DEF optMap | LP | REC HO | {α β : Type} → (α → Option β) → List α → Option (List β)
+DEF apEntry | LP | | Row → ℕ → ℕ → Option ℕ
+DEF ap | LP | | Row → Row → ℕ → Option Row
+DEF copiedWith | LP | | Pat → Row → ℕ → Option Pat
+DEF copied | LP | | Pat → Option Pat
+DEF kind | LP | | Pat → Case
+DEF case | LP | | Pat → Case
+DEF comp | LP | | Pat → ℕ → List ℕ → Pat
+DEF chainXs | LP | REC | Pat → ℕ → ℕ → ℕ → List ℕ
+DEF fullcomp | LP | | Pat → ℕ → Pat
+DEF suitable | LP | | Row → Bool
+DEF M | LP | | Pat → Option Pat
+DEF Estep | LP | | ℕ → Pat → Option Pat
+DEF Eiter | LP | REC | ℕ → ℕ → Pat → Option Pat
+DEF E | LP | | Pat → ℕ → Option Pat
+DEF RawCallOrder.rawStep | RawCallOrder | | Pat → ℕ → Option Pat
+DEF Walk.pickT | WalkEnd | | Pat → Pat → ℕ → Option ℕ
+DEF Walk.navTStep | WalkEnd | | ℕ → Pat → Pat → Option Walk.Step
+DEF Walk.cstep | WalkCut | | Pat → Walk.Step → Option Pat
+DEF Walk.navT | WalkEnd | REC | ℕ → Pat → Pat → Option (List Walk.Step)
+DEF Walk.endpointE | WalkEnd | HO | (ℕ → Pat) → ℕ → Pat → Option Walk.CutAddr
+DEF Calc.Digits | Digits | | Type
+DEF RawFrozenSuffixCopy.Lift | RawFrozenSuffixCopy | | ℕ → Pat → List (Row × ℕ)
+DEF BOPath.Above.stack | BOPathAboveSum | | Pat → Pat → Pat
+DEF RawTransientClosure.copies | RawTransientClosure | REC | ℕ → Pat → ℕ → Pat
+DEF Calc.reps | SumBody | | Pat → ℕ → Pat
+DEF Calc.sumRows | SumBody | REC | Calc.Digits → Pat
+DEF Compose.Tm.brecOn.go | ComposeRTerm | HO | {motive : Compose.Tm → Sort u} →   (t : Compose.Tm) → ((t : Compose.Tm) → Compose.Tm.below t → motive t) → motive t ×' Compose.Tm.below t
+DEF Compose.Tm.push | ComposeRRead | | Pat → Calc.Digits → Calc.Digits
+DEF BOPath.Above.liftAt | BOPathAboveRelocate | | ℕ → ℕ → Pat → List (Row × ℕ)
+DEF product | BOPathProductRows | | Pat → Pat → Pat
+DEF Calc.atomRows | SmallCode | | List (Row × ℕ)
+DEF sequence | BOPathProductSelf | | Pat → Pat → ℕ → Pat
+DEF Calc.emitDigits | Emit | REC HO | (ℕ → Pat) → Pat → Calc.Digits → Pat
+DEF BOGainMultiplication.stub | BOGainMultiplication | | ℕ → Row × ℕ
+DEF epsStep | BOPathIndexSubstitution | | ℕ → Pat
+DEF Calc.ready | Digits | | Pat → Pat
+DEF Calc.rootZero | EpsilonPath | | Pat
+DEF Calc.epsilonBody | EpsilonLetters | | Calc.Digits → Pat
+DEF Calc.finitePowerBlocks | EpsilonPath | | ℕ → Pat
+DEF Walk.natOf | WalkSmall | | ONote → Option ℕ
+DEF Compose.Tm.epsDig | ComposeRTape | REC | ONote → Calc.Digits
+DEF Compose.Tm.bot | ComposeRTape | | Option NONote → Pat
+DEF Compose.Tm.top | ComposeRIndex | REC | Compose.Tm → Option NONote
+DEF Compose.Tm.ctorIdx | ComposeRTerm | | Compose.Tm → ℕ
+DEF Compose.Tm.ctorElimType | ComposeRTerm | HO | {motive : Compose.Tm → Sort u} → ℕ → Sort (max 1 u)
+DEF Compose.Tm.noConfusionType | ComposeRTerm | | Sort u → Compose.Tm → Compose.Tm → Sort u
+DEF Compose.instDecidableEqTm.decEq | ComposeRTerm | REC | (x x_1 : Compose.Tm) → Decidable (x = x_1)
+DEF Compose.instDecidableEqTm | ComposeRTerm | | DecidableEq Compose.Tm
+DEF Compose.Tm.vsEps | ComposeRTerm | REC | Compose.Tm → NONote → Ordering
+DEF Compose.Tm.cmp | ComposeRTerm | REC | Compose.Tm → Compose.Tm → Ordering
+DEF Compose.Tm.split | ComposeRTerm | | Compose.Tm → Option (Compose.Tm × Compose.Tm)
+DEF Compose.Tm.cons | ComposeRTerm | | Compose.Tm → Compose.Tm → Compose.Tm
+DEF Compose.Tm.place | ComposeRTerm | | Compose.Tm → Compose.Tm → Compose.Tm
+DEF Compose.Tm.add | ComposeRTerm | REC | Compose.Tm → Compose.Tm → Compose.Tm
+DEF Compose.Tm.pow | ComposeRTerm | | Compose.Tm → Compose.Tm
+DEF Compose.Tm.eT | ComposeRTape | REC | Option NONote → ℕ → Compose.Tm
+DEF Compose.Tm.findN | ComposeRTape | REC | Option NONote → Compose.Tm → ℕ → ℕ → ℕ
+DEF Compose.Tm.sz | ComposeRTerm | REC | Compose.Tm → ℕ
+DEF layer | BOPathProductPlace | | ℕ → Pat → Pat → Pat
+DEF Compose.Tm.tow | ComposeRTape | REC | Option NONote → ℕ → Pat
+DEF Compose.Tm.sub | ComposeRTerm | REC | Compose.Tm → Compose.Tm → Compose.Tm
+DEF Compose.Tm.pT | ComposeRTape | REC | ℕ → Compose.Tm → Pat
+DEF Compose.Tm.pTape | ComposeRTape | | Compose.Tm → Pat
+DEF Compose.Tm.digs | ComposeRRead | REC | Compose.Tm → Calc.Digits
+DEF Compose.Tm.termName | ComposeRRead | HO | (ℕ → Pat) → ℕ → Compose.Tm → Option Walk.CutAddr
+DEF Compose.Tm.rep | ComposeRIndex | REC | Compose.Tm → ℕ → Compose.Tm → Compose.Tm
+DEF Compose.Tm.ofNote | ComposeRIndex | REC | ONote → Compose.Tm
+DEF RawPointerWords.Word | RawPointerWords | | Type
+TYPE Script | PointerCoverScript | [Script.nil, Script.say, Script.seq, Script.loop] rec=true
+DEF Script.brecOn.go | PointerCoverScript | HO | {motive : Script → Sort u} →   (t : Script) →     ((t : Script) →         Script.below t → motive t) →       motive t ×' Script.below t
+DEF pow | PointerCoverCompare | | NONote → NONote
+DEF cnf | PointerCoverCompare | REC | Script → NONote
+DEF Script.live | PointerCoverScript | REC | Script → Bool
+DEF Script.select | PointerCoverScript | REC | ℕ → Bool → Script → Script
+DEF Script.process | PointerCoverEliminate | REC | ℕ →   Script →     Script → Script
+DEF Script.read | PointerCoverEliminate | REC | ℕ → List ℕ → Script
+DEF code | PointerCoverEvaluate | | RawPointerWords.Word → Script
+DEF note | PointerCoverCompare | | RawPointerWords.Word → NONote
+DEF RawPointerWords.pointer | RawPointerWords | | Row × ℕ → ℕ
+DEF RawPointerWords.decode | RawPointerWords | | Pat → RawPointerWords.Word
+DEF score | PointerCoverCompare | | Pat → NONote
+DEF Compose.pureName | ComposeRName | | ℕ → Pat → Option Walk.CutAddr
+DEF Calc.formOK | SumNormal | | Row × ℕ → Bool
+DEF Calc.pureOK | BlockLeaves | | Pat → Bool
+DEF Compose.Tm.scoreTm | ComposeRRead | | Pat → Option Compose.Tm
+DEF Compose.Tm.pureAlt | ComposeRRead | | Pat → Option Compose.Tm
+DEF Compose.Tm.lead | ComposeRTerm | | Compose.Tm → Compose.Tm
+DEF Compose.Tm.mulPow | ComposeRTerm | | Compose.Tm → Compose.Tm → Compose.Tm
+DEF Compose.Tm.selfAlt | ComposeRRead | HO | (Pat → Option Compose.Tm) → Pat → Option Compose.Tm
+DEF closeAt | BOPathProductSelf | | Pat → Pat → Pat
+DEF advance | BOPathProductNext | | Pat → Pat
+DEF Compose.Tm.nextTm | ComposeRRead | | Compose.Tm → Compose.Tm
+DEF Compose.Tm.nextAlt | ComposeRRead | HO | (Pat → Option Compose.Tm) → Pat → Option Compose.Tm
+DEF Compose.Tm.unjump | ComposeRRead | | ℕ → ℕ → ℕ → ℕ
+DEF Compose.Tm.unlayer | ComposeRRead | | ℕ → ℕ → Pat → Pat
+DEF Compose.Tm.nat | ComposeRIndex | REC | Compose.Tm → Option ℕ
+DEF Compose.Tm.indexTm | ComposeRRead | | Compose.Tm → Compose.Tm → Option Compose.Tm
+DEF Compose.Tm.cutAt | ComposeRRead | HO | (Pat → Option Compose.Tm) → Pat → ℕ → Option Compose.Tm
+DEF Compose.Tm.expo | ComposeRRead | REC HO | (Pat → Option Compose.Tm) → ℕ → Pat → Option Compose.Tm
+TYPE Walk.DState | DigitsOf | [Walk.DState.mk] rec=false
+DEF Walk.DState.block | DigitsOf | | Walk.DState → Pat
+DEF Walk.DState.pre | DigitsOf | | Walk.DState → Calc.Digits
+DEF Walk.DState.walk | DigitsOf | | Walk.DState → List Walk.Step
+DEF Walk.firstOk | DigitsOf | REC HO | (ℕ → Bool) → ℕ → ℕ → Option ℕ
+DEF Walk.cutWalk | DigitsOf | | Walk.DState → ℕ → List Walk.Step
+DEF Case.ctorIdx | LP | | Case → ℕ
+DEF instDecidableEqCase | LP | | DecidableEq Case
+DEF Walk.childRows | DigitsOf | | Pat → ℕ → Pat
+DEF Calc.initial | Initial | | Pat → Pat
+DEF Walk.copyWalk | DigitsOf | | Walk.DState → Pat → ℕ → List Walk.Step
+DEF Walk.dstep | DigitsOf | HO | (List Walk.Step → Bool) → ℕ → Walk.DState → Option (Walk.DState ⊕ Calc.Digits × List Walk.Step)
+DEF Walk.dloop | DigitsOf | REC HO | (List Walk.Step → Bool) → ℕ → ℕ → Walk.DState → Option (Calc.Digits × List Walk.Step)
+DEF Calc.ceilingRows | Named | HO | (ℕ → Pat) → ℕ → Pat
+DEF Walk.digitsAt | DigitsHalt | HO | (ℕ → Pat) → ℕ → (List Walk.Step → Bool) → ℕ → Option (Calc.Digits × List Walk.Step)
+DEF Walk.strictS | WalkEnd | | Pat → Walk.Step → Bool
+DEF Walk.cdrops | WalkEnd | REC | Pat → List Walk.Step → Bool
+DEF Walk.cscanE | WalkEnd | REC | ℕ → Pat → Pat → List Walk.Step → List Walk.Step → Bool
+DEF Walk.ltE | WalkEnd | HO | (ℕ → Pat) → Walk.CutAddr → Walk.CutAddr → Bool
+DEF Walk.nameOracle | DigitsHalt | HO | (ℕ → Pat) → Walk.CutAddr → ℕ → List Walk.Step → Bool
+DEF Walk.digitsOf | DigitsHalt | HO | (ℕ → Pat) → ℕ → ℕ → Walk.CutAddr → Option (Calc.Digits × List Walk.Step)
+DEF Compose.Tm.readName | ComposeRComplete | HO | (ℕ → Pat) → ℕ → Walk.CutAddr → Option Compose.Tm
+DEF Compose.Tm.pathLeaf | ComposeRComplete | HO | (ℕ → Pat) → ℕ → Pat → Option Compose.Tm
+DEF Calc.indexBound | EpsilonInverse | | NONote
+DEF Compose.lowT | ComposeRName | REC | Compose.Tm → Bool
+DEF Compose.blockName | ComposeRName | | ℕ → Pat → Option Walk.CutAddr
+DEF RawIsolatedProduct.omegaPointer | RawIsolatedProduct | | Pat → Pat
+DEF LogicUnity.Lanes.AstraA2.Local | LogicUnity.Lanes.AstraA2.Descent | | Pat → Row × ℕ → Prop
+DEF LogicUnity.Lanes.AstraA2.instDecidableLocal | LogicUnity.Lanes.AstraA2.Descent | | (P : Pat) → (r : Row × ℕ) → Decidable (LogicUnity.Lanes.AstraA2.Local P r)
+DEF Calc.stableOK | Guards | | Pat → Bool
+DEF Calc.highOK | Guards | | Row → Bool
+DEF Calc.shellOK | Guards | | Row × ℕ → Bool
+DEF Calc.isolatedOK | Guards | | Pat → Bool
+DEF Walk.timesOmegaR | DigitsSum | HO | (ℕ → Pat) → ℕ → Walk.CutAddr → Option Walk.CutAddr
+DEF Compose.omegaName | ComposeRName | HO | (Pat → Option Walk.CutAddr) → ℕ → Pat → Option Walk.CutAddr
+DEF Compose.unLift | ComposeRName | | ℕ → Pat → Pat
+DEF RawFrozenSuffixCopy.inflate | RawFrozenSuffixCopy | | Pat → Pat → Pat
+DEF Walk.lessB | DigitsSum | HO | (ℕ → Pat) → ℕ → Pat → Pat → Option Bool
+DEF Walk.joinR | DigitsSum | REC HO | (ℕ → Pat) → ℕ → Calc.Digits → Calc.Digits → Option Calc.Digits
+DEF Walk.addR | DigitsSum | HO | (ℕ → Pat) → ℕ → Walk.CutAddr → Walk.CutAddr → Option Walk.CutAddr
+DEF Compose.sumAt | ComposeRName | HO | (Pat → Option Walk.CutAddr) → ℕ → Pat → ℕ → Option Walk.CutAddr
+DEF Compose.childOf | ComposeRName | | Pat → Option Pat
+DEF Walk.backR | DigitsSum | HO | (ℕ → Pat) → ℕ → Pat → Walk.CutAddr → Option Walk.CutAddr
+DEF Compose.backName | ComposeRName | HO | (Pat → Option Walk.CutAddr) → ℕ → Pat → Option Walk.CutAddr
+DEF Walk.toE | WalkEnd | | Walk.CutAddr → Walk.CutAddr
+TYPE Expr | PointerCoverExactCompare | [Expr.seed, Expr.move] rec=true
+TYPE Mixed | PointerCoverMixed | [Mixed.seed, Mixed.raise, Mixed.move] rec=true
+DEF Expr.brecOn.go | PointerCoverExactCompare | HO | {motive_1 : Expr → Sort u} →   {motive_2 : List (Option Expr × NONote) → Sort u} →     {motive_3 : Option Expr × NONote → Sort u} →       {motive_4 : Option Expr → Sort u} →         (t : Expr) →           ((t : Expr) → t.below → motive_1 t) →             ((t : List (Option Expr × NONote)) →                 Expr.below_1 t → motive_2 t) →               ((t : Option Expr × NONote) →                   Expr.below_2 t → motive_3 t) →                 ((t : Option Expr) →                     Expr.below_3 t → motive_4 t) →                   motive_1 t ×' t.below
+DEF Cnf | PointerCoverExactCompare | | Type
+DEF cnfIsNilOrd | PointerCoverExactCompare | | Cnf → Ordering
+DEF cmpNONote | PointerCoverExactCompare | | NONote → NONote → Ordering
+DEF cmpHead | PointerCoverExactCompare | HO | (Expr → Expr → Ordering) →   Option Expr →     NONote → Option Expr → NONote → Ordering
+DEF cmpExprFuel | PointerCoverExactCompare | REC | ℕ → Expr → Expr → Ordering
+DEF Expr.wt | PointerCoverExactCompare | REC | Expr → ℕ
+DEF cmpExpr | PointerCoverExactCompare | | Expr → Expr → Ordering
+DEF Mixed.Normal.leading | PointerCoverNormalCollapse | | Cnf → Expr
+DEF Mixed.Normal.collapse | PointerCoverNormalCollapse | | ℕ →   Expr →     Expr →       Cnf → Expr
+DEF Mixed.Normal.tidy | PointerCoverNormalTidy | REC | Expr → Expr
+DEF Mixed.brecOn.go | PointerCoverMixed | HO | {motive : Mixed → Sort u} →   (t : Mixed) →     ((t : Mixed) →         Mixed.below t → motive t) →       motive t ×' Mixed.below t
+DEF cmpOptExp | PointerCoverExactCompare | | Option Expr →   NONote → Option Expr → NONote → Ordering
+DEF cnfAddOnto | PointerCoverExactCompare | REC | Option Expr →   NONote →     Cnf →       Cnf → Cnf
+DEF cnfAdd | PointerCoverExactCompare | | Cnf →   Cnf → Cnf
+DEF cnfMulPow | PointerCoverExactCompare | | Cnf → NONote → Cnf
+DEF scriptToCnf | PointerCoverExactCompare | REC HO | (d : ℕ) →   (Fin d → Expr) →     Script → Cnf
+DEF Mixed.toExpr | PointerCoverExactCompare | REC | ℕ → Mixed → Expr
+DEF Mixed.Normal.form | PointerCoverNormalRank | | Mixed → Expr
+DEF Mixed.Parse.Reader | PointerCoverParseReader | | Type
+TYPE Mixed.Parse.Placement | PointerCoverParseLabels | [Mixed.Parse.Placement.mk] rec=false
+DEF writeAt | BOPathPositionFrames | HO | (ℕ → ℕ → Pat) → Pat → ℕ → ℕ → Pat
+DEF inscribe | BOPathPositionFrames | HO | (ℕ → ℕ → Pat) →   Pat → (ℕ → Pat) → ℕ → Pat
+DEF Diagram.baseStep | PointerCoverRecursive | HO | (ℕ → Pat) → Pat → Pat → ℕ → Pat
+DEF Mixed.Parse.firstRows | PointerCoverParsePrint | HO | (ℕ → Pat) → Pat → Pat → Pat
+DEF Mixed.Parse.rename | PointerCoverParseLabels | HO | (ℕ → ℕ) → Pat → Pat
+DEF Mixed.Parse.unjump | PointerCoverParseLabels | | ℕ → ℕ → ℕ
+DEF Mixed.Parse.Placement.start | PointerCoverParseLabels | HO | (ℕ → Pat) →   Pat → Mixed.Parse.Placement
+DEF Mixed.Parse.Placement.fixed | PointerCoverParseLabels | | Mixed.Parse.Placement → Pat
+DEF Mixed.Parse.Placement.back | PointerCoverParseLabels | | Mixed.Parse.Placement → Pat → Pat
+DEF Mixed.Parse.Placement.send | PointerCoverParseLabels | | Mixed.Parse.Placement → Pat → Pat
+DEF Mixed.Parse.Placement.read | PointerCoverParseReader | HO | {α : Type} →   Mixed.Parse.Placement →     Mixed.Parse.Reader →       Pat →         (Mixed → Pat → Option α) → Option α
+DEF cost | PointerCoverLayout | HO | (ℕ → Pat) → ℕ → ℕ → ℕ
+DEF width | PointerCoverLayout | HO | (ℕ → Pat) → ℕ → RawPointerWords.Word → ℕ
+DEF addr | PointerCoverLayout | HO | ℕ → (ℕ → Pat) → ℕ → RawPointerWords.Word → ℕ → ℕ
+DEF emit | PointerCoverLayout | HO | ℕ → (ℕ → Pat) → ℕ → RawPointerWords.Word → ℕ → Pat
+DEF write | PointerCoverLayout | REC HO | ℕ →   (ℕ → Pat) →     ℕ →       RawPointerWords.Word → RawPointerWords.Word → Pat
+DEF body | PointerCoverLayout | HO | ℕ → (ℕ → Pat) → ℕ → RawPointerWords.Word → Pat
+DEF build | PointerCoverSegment | HO | Pat →   (ℕ → Pat) → ℕ → RawPointerWords.Word → Pat
+DEF indexed | PointerCoverIndex | HO | Pat →   (ℕ → Pat) →     (ℕ → Pat) → ℕ → RawPointerWords.Word → Pat
+DEF Diagram.following | PointerCoverRecursive | HO | (ℕ → Pat) →   Pat →     Pat →       (ℕ → Pat) → ℕ → RawPointerWords.Word → Pat
+DEF Diagram.fill | PointerCoverRecursive | HO | {d : ℕ} → {B : Type u_1} → B → (Fin d → B) → ℕ → B
+DEF Mixed.rows | PointerCoverMixed | REC HO | (ℕ → Pat) → Mixed → Pat
+TYPE Mixed.Parse.Event | PointerCoverParseTrace | [Mixed.Parse.Event.kid, Mixed.Parse.Event.link] rec=false
+DEF Mixed.Parse.Events | PointerCoverParseTrace | | Type
+DEF Mixed.Parse.Event.child | PointerCoverParseTrace | | Mixed.Parse.Event → Mixed
+DEF Mixed.Parse.branch | PointerCoverParseTrace | | (s : Mixed.Parse.Events) →   Fin (List.length s) → Mixed
+DEF Mixed.Parse.spell | PointerCoverParseTrace | | Mixed.Parse.Events → RawPointerWords.Word
+DEF Mixed.Parse.pack | PointerCoverParseTrace | | Mixed →   Mixed →     Mixed.Parse.Events → Mixed
+DEF Mixed.Parse.unshift | PointerCoverParseLabels | | ℕ → ℕ → ℕ → ℕ
+DEF Mixed.Parse.Placement.child | PointerCoverParseLabels | HO | (ℕ → Pat) → ℕ → List ℕ → Mixed.Parse.Placement
+DEF Mixed.Parse.readLine | PointerCoverParseLine | HO | {α : Type} →   Mixed.Parse.Reader →     (ℕ → Pat) →       ℕ →         List ℕ →           Pat →             (Mixed.Parse.Event → Pat → Option α) →               Option α
+DEF Mixed.Parse.readStream | PointerCoverParseStream | REC HO | Mixed.Parse.Reader →   (ℕ → Pat) →     ℕ → ℕ → List ℕ → Pat → Option Mixed.Parse.Events
+DEF Mixed.Parse.finish | PointerCoverParseMove | HO | (ℕ → Pat) →   Mixed.Parse.Reader →     Mixed →       Mixed →         Pat → Option Mixed
+DEF Mixed.Parse.readMove | PointerCoverParseMove | HO | (ℕ → Pat) →   Mixed.Parse.Reader →     Pat → Option Mixed
+DEF Mixed.Parse.raiseBlock | PointerCoverParseRows | | Pat → ℕ → Pat
+DEF Mixed.Parse.nextBase | PointerCoverParseRows | HO | (ℕ → Pat) → ℕ → Pat
+DEF Mixed.Parse.descend | PointerCoverParseRows | REC HO | ℕ → (ℕ → Pat) → Mixed.Parse.Reader
+DEF Mixed.Parse.readRows | PointerCoverParseRows | HO | (ℕ → Pat) → Pat → Option Mixed
+DEF Mixed.Parse.extendBase | PointerCoverParseBase | | Pat → ℕ → Pat
+DEF Mixed.Parse.decode | PointerCoverParseTape | | Pat → Pat → Option Mixed
+DEF Mixed.Normal.describe | PointerCoverNormalRank | | Pat → Pat → Option Expr
+TYPE Calc.Line | Log | [Calc.Line.mk] rec=false
+DEF Calc.Result | Amounts | | Type
+TYPE Calc.Trial | Trial | [Calc.Trial.mk] rec=false
+DEF Calc.Trial.run | Trial | | {α : Type} → Calc.Trial α → ℕ → Option α
+DEF Calc.Letters | Amounts | | Type
+DEF Calc.Trial.ret | Trial | | {ι : Type} → ι → Calc.Trial ι
+DEF Calc.Trial.thenDo | Trial | HO | {ι κ : Type} → Calc.Trial ι → (ι → Calc.Trial κ) → Calc.Trial κ
+DEF Calc.Line.idx | Log | | Calc.Line → ℕ
+DEF Calc.Line.left | Log | | Calc.Line → Pat
+DEF Walk.done | WalkCut | | Pat → Pat → Bool
+DEF Walk.pick | WalkCut | | Pat → Pat → ℕ → Option ℕ
+DEF Walk.navStep | WalkCut | | ℕ → Pat → Pat → Option Walk.Step
+DEF Walk.nav | WalkCut | REC | ℕ → Pat → Pat → Option (List Walk.Step)
+DEF Walk.lessRun | WalkLess | | Pat → Pat → ℕ → Option Bool
+DEF Walk.lessC | WalkLess | | Pat → Pat → Calc.Trial Bool
+DEF Calc.Line.right | Log | | Calc.Line → Pat
+DEF Walk.earlierR | WalkCompile | | ℕ → Pat → Pat → Calc.Line → Calc.Trial Bool
+DEF Calc.Line.body | Log | | Calc.Line → Pat
+DEF Walk.chooseBaseR | WalkCompile | REC | ℕ → Pat → Pat → List Calc.Line → Calc.Trial Pat
+DEF Walk.debitR | WalkCompile | | Pat → List Pat → Calc.Trial (Option (List Pat))
+DEF Calc.Trial.fail | Trial | | (ι : Type) → Calc.Trial ι
+DEF Calc.Trial.cycleAt | Trial | REC HO | {ι κ : Type} → (ι → Calc.Trial (κ ⊕ ι)) → ℕ → ι → Calc.Trial κ
+DEF Calc.Trial.cycle | Trial | HO | {ι κ : Type} → (ι → Calc.Trial (κ ⊕ ι)) → ι → Calc.Trial κ
+DEF Calc.countIn | Extend | | Pat → Calc.Digits → Calc.Digits
+DEF Calc.collectDigits | Remainder | REC | List Pat → Calc.Digits
+DEF feed | BOPathIndexFeedback | HO | (ℕ → Pat) → ℕ → Pat
+DEF Walk.spendStepR | WalkCompile | HO | (ℕ → Pat) →   Pat × List Pat →     Calc.Trial (Pat ⊕ Pat × List Pat)
+DEF Walk.spendR | WalkCompile | HO | (ℕ → Pat) →   Pat → List Pat → Calc.Trial Pat
+DEF Calc.writeAtPair | Open | HO | (ℕ → Pat) → Pat → Pat → ℕ → Pat
+DEF Walk.passStepR | WalkCompile | HO | (ℕ → Pat) →   Pat →     Pat → Calc.Trial (Pat × Bool ⊕ Pat)
+DEF Walk.passR | WalkCompile | HO | (ℕ → Pat) →   Pat → Pat → Calc.Trial (Pat × Bool)
+DEF withReader | BOPathPositionRead | HO | (ℕ → ℕ → Pat) → (ℕ → Pat) → ℕ → Pat
+DEF Calc.scanAt | Open | HO | (ℕ → Pat) → Pat → ℕ → Pat
+DEF Calc.padded | WindowSpend | | List Pat → List Pat
+DEF Walk.afterScanR | WalkCompile | HO | (ℕ → Pat) →   Pat →     Pat →       List Pat → Pat × Bool → Calc.Trial Pat
+DEF Walk.runScanR | WalkCompile | HO | (ℕ → Pat) →   Pat →     Pat →       Pat → List Pat → Calc.Trial Pat
+DEF Walk.runMoveR | WalkCompile | HO | (ℕ → Pat) →   Pat →     Pat →       Pat → List Pat → Calc.Trial Pat
+DEF Walk.recordR | WalkCompile | HO | (ℕ → Pat) → ℕ → Calc.Result → Calc.Result → Calc.Letters → Calc.Trial Calc.Result
+DEF Calc.omegaLetter | LimitLetter | REC | ℕ → Pat
+DEF Calc.SmallCode | SmallCode | | Type
+DEF Calc.smallOne | SmallCode | | Calc.SmallCode
+DEF Calc.smallOmega | SmallCode | | Calc.SmallCode
+DEF Calc.smallMul | SmallCode | | Calc.SmallCode → Calc.SmallCode → Calc.SmallCode
+DEF Calc.smallPow | SmallCode | | Calc.SmallCode → Calc.SmallCode → Calc.SmallCode
+DEF Calc.smallDiag | SmallCode | | Calc.SmallCode → Calc.SmallCode
+DEF Calc.smallJoin | SmallCode | | ℕ → Calc.SmallCode → Calc.SmallCode → Calc.SmallCode
+DEF Calc.smallRead | SmallCode | REC | ℕ → ℕ → Calc.SmallCode
+DEF Calc.smallAt | SmallCode | | ℕ → Calc.SmallCode
+DEF Walk.smallTestR | WalkCompile | | NONote → ℕ → ℕ → Bool
+DEF Walk.pickR | WalkCompile | | NONote → ℕ → Option Pat
+DEF Walk.pickQ | WalkSmall | | NONote → ℕ → Option Pat
+DEF Walk.smallTrialQ | WalkSmall | | NONote → Calc.Trial Pat
+DEF Calc.putLetter | Amounts | | Calc.Result → Pat → Calc.Letters → Calc.Letters
+DEF Walk.writeExprQ | WalkSmall | REC HO | (ℕ → Pat) → Expr → Calc.Trial Calc.Result
+DEF Calc.lastStage | AllMixed | REC | Expr → ℕ
+DEF Walk.nameFor | WalkCut | HO | (ℕ → Pat) → ℕ → ℕ → Pat → Option (List Walk.Step)
+DEF Walk.transMixedQ | WalkSmall | HO | (ℕ → Pat) → ℕ → Pat → Option Walk.CutAddr
+DEF Compose.leafName | ComposeRName | | ℕ → Pat → Option Walk.CutAddr
+DEF Joint.leafJ | JointProgram | HO | Joint.Clause → ℕ → Pat → Option Walk.CutAddr
+DEF Joint.compJ | JointProgram | REC HO | Joint.Clause → ℕ → ℕ → Pat → Option Walk.CutAddr
+DEF Joint.nameJ | JointProgram | HO | Joint.Clause → ℕ → Pat → Option Walk.CutAddr
+TYPE G.Desc | GenDesc | [G.Desc.low, G.Desc.idx] rec=false
+TYPE G.Tr | TreeSyn | [G.Tr.leaf, G.Tr.src, G.Tr.stub, G.Tr.row, G.Tr.big] rec=true
+DEF G.pureD | GenDesc | | Expr → Calc.Gen.Desc
+DEF G.leafG | GenSyn | | ℕ → Pat → Option Calc.Gen.Desc
+TYPE G.Op | GenWord | [G.Op.opn, G.Op.cls, G.Op.inn] rec=false
+TYPE G.Wd | TreeSyn | [G.Wd.one, G.Wd.put, G.Wd.sm, G.Wd.cat, G.Wd.cap, G.Wd.inn, G.Wd.ptr, G.Wd.ovr, G.Wd.nst, G.Wd.hi, G.Wd.mk] rec=true
+DEF G.catT | TreeFast | | List (ℕ × Calc.Gen.Wd) → Option Calc.Gen.Wd
+TYPE G.Sp | TreeSyn | [G.Sp.eps, G.Sp.ins] rec=true
+DEF G.Key | MixSyn | | Type
+DEF G.SKey | TreeSyn | | Type
+TYPE Calc.Src | CalcLed | [Calc.Src.seed, Calc.Src.mv] rec=true
+TYPE G.Dir | TreeSyn | [G.Dir.l, G.Dir.r, G.Dir.c, G.Dir.s] rec=false
+DEF G.Sp.brecOn.go | TreeSyn | HO | {motive_1 : Calc.Gen.Tr → Sort u} →   {motive_2 : Calc.Gen.Sp → Sort u} →     {motive_3 : Calc.Gen.Wd → Sort u} →       (t : Calc.Gen.Sp) →         ((t : Calc.Gen.Tr) → t.below → motive_1 t) →           ((t : Calc.Gen.Sp) → t.below → motive_2 t) →             ((t : Calc.Gen.Wd) → t.below → motive_3 t) → motive_2 t ×' t.below
+DEF Calc.Src.brecOn.go | CalcLed | HO | {motive : Calc.Src → Sort u} →   (t : Calc.Src) → ((t : Calc.Src) → Calc.Src.below t → motive t) → motive t ×' Calc.Src.below t
+DEF Mixed.cmp | PointerCoverExactCompare | | Mixed → Mixed → Ordering
+DEF Mixed.exactEq | PointerCoverExactCompare | | Mixed → Mixed → Bool
+DEF Calc.Src.term | CalcLed | REC | Calc.Src → Mixed
+DEF Calc.Src.sameR | CalcClosed | | Calc.Src → Calc.Src → Bool
+DEF Mixed.exactLt | PointerCoverExactCompare | | Mixed → Mixed → Bool
+DEF Calc.Src.lessR | CalcClosed | | Calc.Src → Calc.Src → Bool
+DEF Calc.Src.lv4 | CalcClosed | REC | Calc.Src → Option ℕ
+DEF Calc.powN | SymDesc | | NONote → NONote
+DEF G.noteOf | GenDesc | REC | Cnf → NONote
+DEF G.Desc.add | GenDesc | | Calc.Gen.Desc → Cnf → Calc.Gen.Desc
+DEF Calc.omegaNote | IncEps | | NONote
+DEF G.Op.ctorIdx | GenWord | | Calc.Gen.Op → ℕ
+DEF G.instDecidableEqOp | GenWord | | DecidableEq Calc.Gen.Op
+DEF Calc.wDigit | IncSame | | ℕ → NONote
+DEF Calc.nOne | IncWord | | NONote
+DEF G.opAmt | GenSyn | | Calc.Gen.Op → Cnf → Option Cnf
+DEF G.fineB | GenStage | | ℕ → Expr → Bool
+DEF G.fineSumB | GenStage | | ℕ → Cnf → Bool
+DEF G.headS | GenStage | | ℕ →   Expr →     Expr →       Cnf → Expr
+DEF G.Desc.ctorIdx | GenDesc | | Calc.Gen.Desc → ℕ
+DEF G.maxE | GenStage | | Expr →   Expr → Expr
+DEF G.topE | GenStage | | Expr →   Expr →     Cnf → Expr
+DEF G.idxS | GenStage | REC | ℕ →   Expr →     Expr →       ℕ → Expr → Cnf
+DEF G.idxDS | GenStage | | ℕ →   Expr →     Expr → Calc.Gen.Desc → Cnf
+DEF G.finish | GenParse | | Calc.Gen.Op →   ℕ →     Expr →       Expr →         Calc.Gen.Desc → Cnf → Option Calc.Gen.Desc
+DEF G.finS | TreeSyn | | Calc.Gen.Op → Calc.Gen.SKey → Calc.Gen.Desc → Cnf → Option Calc.Gen.Desc
+DEF G.asExpr | GenDesc | | Calc.Gen.Desc → Option Expr
+DEF G.Wd.ctorIdx | TreeSyn | | Calc.Gen.Wd → ℕ
+DEF G.Wd.shut | TreeSyn | | Calc.Gen.Wd → Bool
+DEF G.Wd.brecOn.go | TreeSyn | HO | {motive_1 : Calc.Gen.Tr → Sort u} →   {motive_2 : Calc.Gen.Sp → Sort u} →     {motive_3 : Calc.Gen.Wd → Sort u} →       (t : Calc.Gen.Wd) →         ((t : Calc.Gen.Tr) → t.below → motive_1 t) →           ((t : Calc.Gen.Sp) → t.below → motive_2 t) →             ((t : Calc.Gen.Wd) → t.below → motive_3 t) → motive_3 t ×' t.below
+DEF G.Tr.brecOn.go | TreeSyn | HO | {motive_1 : Calc.Gen.Tr → Sort u} →   {motive_2 : Calc.Gen.Sp → Sort u} →     {motive_3 : Calc.Gen.Wd → Sort u} →       (t : Calc.Gen.Tr) →         ((t : Calc.Gen.Tr) → t.below → motive_1 t) →           ((t : Calc.Gen.Sp) → t.below → motive_2 t) →             ((t : Calc.Gen.Wd) → t.below → motive_3 t) → motive_1 t ×' t.below
+DEF Calc.img | CalcPosition | HO | (ℕ → Pat) →   Pat → Pat → Pat → Pat
+DEF Calc.pb | CalcLed | HO | (ℕ → Pat) → ℕ → Pat
+DEF Calc.seqB | CalcReading | HO | (ℕ → Pat) → Pat → ℕ → ℕ → Pat
+DEF Calc.Src.ht4 | CalcClosed | REC | Calc.Src → ℕ
+DEF Calc.Src.im4 | CalcClosed | REC HO | (ℕ → Pat) → Calc.Src → Pat
+DEF Calc.innRows | SymRead | | Pat → Pat
+DEF G.opRows | GenWord | | Calc.Gen.Op → Pat → Pat → Pat
+DEF G.stp | MixSyn | | ℕ → Pat → Pat → ℕ → Pat
+DEF Calc.two | LimitIter | HO | (ℕ → Pat) → (ℕ → Pat) → ℕ → Pat
+DEF G.innStep | TreeStep | HO | (ℕ → Pat) → ℕ → Pat
+DEF G.ptrStep | TreeStep | HO | (ℕ → Pat) → (ℕ → Pat) → ℕ → Pat
+DEF G.nestS | NestLaw | HO | (ℕ → Pat) →   (ℕ → Pat) → (ℕ → Pat) → ℕ → Pat
+DEF G.Wd.wide | TreeSyn | REC | Calc.Gen.Wd → ℕ
+DEF G.Pc | HighLaw | | Type
+DEF G.app | HighLaw | HO | Calc.Gen.Pc → Calc.Gen.Pc → Calc.Gen.Pc
+DEF G.wordP | HighLaw | HO | (ℕ → Pat) → Calc.Gen.Pc
+DEF G.dnP | HighRow | REC HO | (ℕ → ℕ → Pat) → ℕ → Calc.Gen.Pc → Calc.Gen.Pc
+DEF G.ncl | HighLaw | HO | Calc.Gen.Pc → Calc.Gen.Pc → Calc.Gen.Pc
+DEF G.zr | HighLaw | REC | List ℕ → ℕ → Pat
+DEF G.tailQ | HighRow | HO | Calc.Gen.Pc → (ℕ → Pat) → Calc.Gen.Pc
+DEF G.hiP | HighRow | HO | Calc.Gen.Pc → (ℕ → Pat) → Calc.Gen.Pc
+DEF G.highS | HighRow | HO | (ℕ → ℕ → Pat) → (ℕ → Pat) → ℕ → ℕ → Pat
+DEF G.Dir.ctorIdx | TreeSyn | | Calc.Gen.Dir → ℕ
+DEF G.Wd.dep | TreeSyn | REC | Calc.Gen.Wd → List Calc.Gen.Dir → Bool → Option ℕ
+DEF G.Wd.dS | TreeSyn | REC | Calc.Gen.Wd → List Calc.Gen.Dir → Option (ℕ × ℕ)
+DEF G.rowsTo | RepLaw | REC | ℕ → ℕ → ℕ → Pat
+DEF G.Tr.rows | TreeSyn | REC | Calc.Gen.Tr → Pat
+DEF G.Sp.has | TreeSyn | | Pat → Calc.Gen.Sp → Bool
+DEF G.Wd.has | TreeSyn | REC | Pat → Calc.Gen.Wd → Bool
+DEF cmpCnfFuel | PointerCoverExactCompare | REC | ℕ → Cnf → Cnf → Ordering
+DEF Expr.brecOn_1.go | PointerCoverExactCompare | HO | {motive_1 : Expr → Sort u} →   {motive_2 : List (Option Expr × NONote) → Sort u} →     {motive_3 : Option Expr × NONote → Sort u} →       {motive_4 : Option Expr → Sort u} →         (t : List (Option Expr × NONote)) →           ((t : Expr) → t.below → motive_1 t) →             ((t : List (Option Expr × NONote)) →                 Expr.below_1 t → motive_2 t) →               ((t : Option Expr × NONote) →                   Expr.below_2 t → motive_3 t) →                 ((t : Option Expr) →                     Expr.below_3 t → motive_4 t) →                   motive_2 t ×' Expr.below_1 t
+DEF cnfWt | PointerCoverExactCompare | REC | Cnf → ℕ
+DEF G.cmpG | GenName | | Calc.Gen.Desc → Calc.Gen.Desc → Ordering
+DEF G.sameK | MixSyn | | Calc.Gen.Key → Calc.Gen.Key → Bool
+DEF G.sameS | TreeSyn | | Calc.Gen.SKey → Calc.Gen.SKey → Bool
+DEF G.under | MixSyn | | Calc.Gen.Desc →   Expr →     Expr → Expr → Bool
+DEF G.lowLead | MixSyn | | Calc.Gen.Desc →   Expr →     Expr → Cnf → Bool
+DEF G.lowOK | MixSyn | | Calc.Gen.Desc →   ℕ →     Expr →       Expr →         ℕ →           Expr →             Expr → Cnf → Bool
+DEF G.absorb | MixSyn | | Calc.Gen.Desc →   Calc.Gen.Key →     Calc.Gen.Key → Cnf → Option Cnf
+DEF G.absorbS | TreeSyn | | Calc.Gen.Desc →   Calc.Gen.SKey →     Calc.Gen.SKey → Cnf → Option Cnf
+DEF G.toNote | GenSyn | REC | Compose.Tm → Option NONote
+DEF G.smallG | GenSyn | | ℕ → Pat → Option NONote
+DEF G.towNote | TreeSyn | | NONote
+DEF G.towO | HighFlat | REC | ℕ → ONote
+DEF G.towN | HighFlat | | ℕ → NONote
+DEF G.rpO | RepLaw | REC | ℕ → ℕ → ONote
+DEF G.rpN | RepLaw | | ℕ → ℕ → NONote
+DEF G.Sp.key | TreeSyn | REC | Calc.Gen.Sp → Option Calc.Gen.SKey
+DEF G.keyLt | MixFast | | Calc.Gen.Key → Calc.Gen.Key → Bool
+DEF G.skeyLt | TreeFast | | Calc.Gen.SKey → Calc.Gen.SKey → Bool
+DEF G.Wd.atoms | TreeRead | REC | Calc.Gen.Wd → List Calc.Gen.Sp
+DEF G.Wd.big | TreeFast | | Calc.Gen.Wd → Option Calc.Gen.Sp
+DEF G.Wd.mkpos | TreeSyn | REC | Calc.Gen.Wd → List Calc.Gen.Dir → ℕ → ℕ
+DEF G.markA | TreeFast | | ℕ → List (ℕ × Calc.Gen.Wd) → Option (List (ℕ × Calc.Gen.Wd))
+DEF G.Wd.den | TreeSyn | REC | Calc.Gen.Wd → ℕ → Pat
+DEF G.findCut | TreeFast | REC | ℕ → Calc.Gen.Wd → ℕ → Option (List Calc.Gen.Dir)
+DEF G.markS | TreeFast | | ℕ → List (ℕ × Calc.Gen.Wd) → Option (List (ℕ × Calc.Gen.Wd))
+DEF G.Wd.splits | TreeFast | REC | Calc.Gen.Wd → List (Calc.Gen.Wd × Calc.Gen.Wd)
+DEF G.unwT | TreeFast | REC | ℕ → ℕ → ℕ → Calc.Gen.Wd → Option (List Calc.Gen.Wd)
+DEF G.joinT | TreeFast | REC | List Calc.Gen.Wd → Option Calc.Gen.Wd
+DEF G.unrel | GenRead | | ℕ → ℕ → Pat → Pat
+DEF G.headOK | GenRead | | Pat → Bool
+DEF G.nextOK | GenRead | | ℕ → Pat → Bool
+DEF G.Tr.desc | TreeSyn | REC | Calc.Gen.Tr → Option Calc.Gen.Desc
+DEF G.isPureT | TreeFast | | Calc.Gen.Tr → Bool
+DEF G.spsAt | TreeFast | HO | (Pat → Option Calc.Gen.Tr) → ℕ → Pat → List (Calc.Gen.Sp × ℕ)
+DEF G.scanT | TreeFast | REC HO | ℕ →   (Pat → Option Calc.Gen.Tr) →     ℕ → ℕ → Pat → List (ℕ × Calc.Gen.Wd) → Option Calc.Gen.Wd
+DEF G.Sp.trees | TreeFast | | Calc.Gen.Sp → List Calc.Gen.Tr
+DEF G.Wd.trees | TreeFast | REC | Calc.Gen.Wd → List Calc.Gen.Tr
+DEF G.Wd.max | TreeFast | | Calc.Gen.Desc → Calc.Gen.Wd → Option Calc.Gen.Tr
+DEF G.guessT | TreeFast | REC | ℕ → ℕ → Pat → Option Calc.Gen.Tr
+DEF G.treeF | TreeFast | | ℕ → Pat → Option Calc.Gen.Desc
+DEF Walk.hdK | WalkInverse | | List Bool
+DEF Walk.mvK | WalkInverse | | List Bool
+DEF Walk.countMv | WalkInverse | REC | ℕ → List Bool → ℕ
+DEF Walk.countBl | WalkInverse | REC | ℕ → ℕ → List Bool → ℕ
+DEF Walk.unK | WalkInverse | REC | ℕ → List Bool → Option (Calc.Src × ℕ)
+DEF Walk.isNode | WalkInverse | | Row × ℕ → Bool
+DEF Walk.stepS | WalkInverse | | Pat → Option (Calc.Src × Calc.Src)
+DEF G.srcG | GenParse | | Pat → Option Calc.Gen.Desc
+DEF G.cutRows | GenParse | | Calc.Gen.Op → Pat → Pat
+DEF G.cutOp | GenParse | | Calc.Gen.Op → ℕ → Pat → Option Pat
+DEF G.Cand | MixRead | | Type
+DEF G.SCand | TreeRead | | Type
+DEF G.unl | GenParse | | ℕ → ℕ → Pat → Pat
+DEF G.candAt | MixRead | HO | (Pat → Option Calc.Gen.Desc) →   ℕ → Pat → ℕ → ℕ → ℕ → ℕ → Option Calc.Gen.Cand
+DEF G.cands | MixRead | HO | (Pat → Option Calc.Gen.Desc) → ℕ → Pat → List Calc.Gen.Cand
+DEF G.Cand.key | MixRead | | Calc.Gen.Cand → Calc.Gen.Key
+DEF G.SCand.key | TreeRead | | Calc.Gen.SCand → Calc.Gen.SKey
+DEF G.Cand.step | MixRead | | Calc.Gen.Cand → ℕ → Pat
+DEF G.SCand.step | TreeRead | | Calc.Gen.SCand → ℕ → Pat
+DEF G.wants | TreeRead | HO | Option Pat → (Pat → Bool) → Bool
+DEF G.SCand.has | TreeRead | | Pat → Calc.Gen.SCand → Bool
+DEF G.atomT | TreeRead | HO | ℕ →   (Pat → Option Calc.Gen.Desc) →     Calc.Gen.Desc →       Option Pat →         Calc.Gen.SKey →           Calc.Gen.SCand → ℕ → Pat → Option Cnf
+DEF G.splits | TreeRead | | Option Pat → List (Option Pat × Option Pat)
+DEF G.readSp | TreeRead | REC HO | (Option Pat →     ℕ → Pat → Option Cnf) →   List ℕ →     Option Pat →       ℕ → Pat → Option Cnf
+DEF G.cdn | TreeSyn | | Option Bool → ℕ → Option ℕ
+DEF G.rdA | TreeRead | REC HO | (Option Pat →     Calc.Gen.SKey → ℕ → Pat → Option Cnf) →   List Calc.Gen.SCand →     Calc.Gen.Desc →       ℕ →         ℕ →           Option Bool →             Option Pat →               Calc.Gen.SKey → ℕ → Pat → ℕ → Option Cnf
+DEF G.rdT | TreeRead | REC HO | (Option Pat →     Calc.Gen.SKey → ℕ → Pat → Option Cnf) →   List Calc.Gen.SCand →     Calc.Gen.Desc →       ℕ →         ℕ →           ℕ →             Option Pat →               Calc.Gen.SKey → ℕ → Pat → ℕ → Option Cnf
+DEF G.shutT | TreeRead | HO | ℕ →   (Bool →       Option Pat →         Calc.Gen.SKey → ℕ → Pat → Option Cnf) →     List Calc.Gen.SCand →       Calc.Gen.Desc →         Bool →           Option Pat →             Calc.Gen.SKey → ℕ → Pat → Option Cnf
+DEF G.wordT | TreeRead | REC HO | ℕ →   (Pat → Option Calc.Gen.Desc) →     List Calc.Gen.SCand →       Calc.Gen.Desc →         ℕ →           Bool →             Option Pat →               Calc.Gen.SKey → ℕ → Pat → Option Cnf
+DEF G.boundsT | TreeRead | | List Calc.Gen.SCand → ℕ → Pat → List Pat
+DEF G.rowT | TreeRead | HO | ℕ →   (Pat → Option Calc.Gen.Desc) →     Calc.Gen.Op → Calc.Gen.Desc → ℕ → Pat → Option Calc.Gen.Desc
+DEF G.readT | TreeRead | REC | ℕ → ℕ → Pat → Option Calc.Gen.Desc
+DEF G.treeD | TreeRead | | ℕ → Pat → Option Calc.Gen.Desc
+DEF G.treeG | TreeFast | | ℕ → Pat → Option Calc.Gen.Desc
+DEF DotCrossRootGapScalar.t0 | DotCrossRootGapAll | | ℕ → Pat
+DEF DotCrossRootGapScalar.seg | DotCrossRootGapAll | | Pat → ℕ → Pat
+DEF DotCrossRootGapEmit.emit | DotCrossRootGapAll | REC | Pat → Calc.Digits → Pat
+DEF DotCrossRootGapCompile.oneT | DotCrossRootGapAll | | Compose.Tm
+DEF DotCrossRootGapCompile.digitBlock | DotCrossRootGapAll | | ONote → Pat
+DEF DotCrossRootGapCompile.digits | DotCrossRootGapAll | REC | ONote → Calc.Digits
+DEF DotCrossRootGapCompile.tape | DotCrossRootGapAll | | NONote → Pat
+DEF DotCrossRootGapCompile.name | DotCrossRootGapAll | | ℕ → NONote → Option Walk.CutAddr
+DEF Calc.lastSum | AllMixed | REC | Cnf → ℕ
+DEF Calc.cutP | GenCut | REC HO | (ONote → Pat) → Pat → ONote → ONote → Pat
+DEF Calc.smallTower | SmallCone | | ℕ → Pat
+DEF Calc.towerExp | GenCut | REC | ℕ → ONote
+DEF Calc.cutT | GenCut | REC | ℕ → ONote → Pat
+DEF Calc.lev | GenCut | REC | ONote → ℕ
+DEF Calc.cutOf | GenCut | | ONote → Pat
+DEF G.writeC | GenFast | REC HO | (ℕ → Pat) → Expr → Calc.Trial Calc.Result
+DEF G.writeCS | GenFast | REC HO | (ℕ → Pat) → Cnf → Calc.Trial Calc.Letters
+DEF Walk.atRootR | WalkLimit | HO | (ℕ → Pat) → ℕ → Pat → Calc.Trial (List Walk.Step)
+DEF G.idxNameC | GenFast | HO | (ℕ → Pat) →   Expr →     Cnf → Calc.Trial (List Walk.Step)
+DEF G.nameC | GenFast | | ℕ → Calc.Gen.Desc → Option Walk.CutAddr
+DEF G.treeC | TreeJoint | | ℕ → Pat → Option Walk.CutAddr
+DEF DotCrossRootJunkWord.Word | DotCrossRootJunkWord | | Type
+DEF DotCrossRootJunkWord.coloredCNF | DotCrossRootJunkOrdinalCode | REC | Script → NONote
+DEF DotCrossRootJunkWord.wordNote | DotCrossRootJunkOrdinalCode | | DotCrossRootJunkWord.Word → NONote
+DEF DotCrossRootJunkWord.noMOK | DotCrossRootJunkClearCheck | | Pat → Bool
+DEF DotCrossRootJunkWord.label | DotCrossRootJunkColor | | Row × ℕ → ℕ
+DEF DotCrossRootJunkWord.colorWord | DotCrossRootJunkColor | | Pat → DotCrossRootJunkWord.Word
+DEF DotCrossRootJunkWord.compileState | DotCrossRootJunkClearCheck | | Pat → Option DotCrossRootJunkWord.Word
+DEF DotCrossRootJunkWord.noteFor | DotCrossRootJunkNamedClear | | Pat → Option NONote
+DEF DotCrossRootJunkWord.clearName | DotCrossRootJunkNamedClear | | ℕ → Pat → Option Walk.CutAddr
+DEF DotCrossRootGapTermParse.noteOf | DotCrossRootGapTermAll | REC | Compose.Tm → Option NONote
+DEF DotCrossRootGapTermParse.absorbedIndex | DotCrossRootGapTermAll | | Compose.Tm → Compose.Tm → Option Compose.Tm
+DEF DotCrossRootGapTermParse.fullIndex | DotCrossRootGapTermAll | | Compose.Tm → Compose.Tm → Option Compose.Tm
+DEF DotCrossRootGapTermParse.extraCut | DotCrossRootGapTermAll | HO | (Pat → Option Compose.Tm) → Pat → ℕ → Option Compose.Tm
+DEF DotCrossRootGapTermParse.cutAtG | DotCrossRootGapTermAll | HO | (Pat → Option Compose.Tm) → Pat → ℕ → Option Compose.Tm
+DEF DotCrossRootGapTermParse.expoG | DotCrossRootGapTermAll | REC HO | (Pat → Option Compose.Tm) → ℕ → Pat → Option Compose.Tm
+DEF G.atomL | LeafRun | HO | (Pat → Option NONote) →   (Pat → Option Calc.Gen.Desc) →     Calc.Gen.Desc →       Option Pat →         Calc.Gen.SKey →           Calc.Gen.SCand → ℕ → Pat → Option Cnf
+DEF G.shutL | LeafRun | HO | (Pat → Option NONote) →   (Bool →       Option Pat →         Calc.Gen.SKey → ℕ → Pat → Option Cnf) →     List Calc.Gen.SCand →       Calc.Gen.Desc →         Bool →           Option Pat →             Calc.Gen.SKey → ℕ → Pat → Option Cnf
+DEF G.wordL | LeafRun | REC HO | (Pat → Option NONote) →   (Pat → Option Calc.Gen.Desc) →     List Calc.Gen.SCand →       Calc.Gen.Desc →         ℕ →           Bool →             Option Pat →               Calc.Gen.SKey → ℕ → Pat → Option Cnf
+DEF G.rowL | LeafRun | HO | (Pat → Option NONote) →   (Pat → Option Calc.Gen.Desc) →     Calc.Gen.Op → Calc.Gen.Desc → ℕ → Pat → Option Calc.Gen.Desc
+DEF G.readL | LeafRun | REC HO | (Pat → Option Calc.Gen.Desc) →   (Pat → Option NONote) → ℕ → Pat → Option Calc.Gen.Desc
+DEF G.treeL | LeafRun | HO | (Pat → Option Calc.Gen.Desc) →   (Pat → Option NONote) → Pat → Option Calc.Gen.Desc
+DEF G.pickQ | LeafRun | | Pat → Pat → ℕ → Option ℕ
+DEF G.navQ | LeafRun | REC | ℕ → Pat → Pat → Option (List Walk.Step)
+DEF G.endpointQ | LeafRun | | ℕ → Pat → Option Walk.CutAddr
+DEF G.pathQ | LeafRun | | ℕ → Pat → Option Compose.Tm
+DEF G.leafQ | LeafRun | | ℕ → Pat → Option Calc.Gen.Desc
+DEF Walk.validBound | LeafCount | | ℕ → ℕ
+DEF Walk.tapeFuel | LeafNav | | ℕ → ℕ
+DEF G.rowsFuel | LeafPath | | ℕ → ℕ
+DEF G.budget | LeafTree | | Pat → ℕ
+DEF G.smallQ | LeafRun | | ℕ → Pat → Option NONote
+DEF G.treeT | LeafRun | | Pat → Option Calc.Gen.Desc
+DEF G.descT | LeafRun | | Pat → Option Calc.Gen.Desc
+DEF G.lowTm | LeafJoin | | Pat → Option Compose.Tm
+DEF G.gapT | LeafJoin | | Pat → Option Compose.Tm
+DEF DotCrossRootGapTerm.botG | DotCrossRootGapTermAll | | Option NONote → Pat
+DEF DotCrossRootGapTerm.towG | DotCrossRootGapTermAll | REC | Option NONote → ℕ → Pat
+DEF DotCrossRootGapTerm.pTG | DotCrossRootGapTermAll | REC | ℕ → Compose.Tm → Pat
+DEF DotCrossRootGapTerm.pTapeG | DotCrossRootGapTermAll | | Compose.Tm → Pat
+DEF DotCrossRootGapTerm.digsG | DotCrossRootGapTermAll | REC | Compose.Tm → Calc.Digits
+DEF DotCrossRootGapTerm.termNameG | DotCrossRootGapTermAll | HO | (ℕ → Pat) → ℕ → Compose.Tm → Option Walk.CutAddr
+DEF G.gapN | LeafJoin | | ℕ → Pat → Option Walk.CutAddr
+DEF G.clauseK | LeafJoin | | Joint.Clause
+TYPE Compose.Te | BasesTerm | [Compose.Te.z, Compose.Te.pw, Compose.Te.ep] rec=true
+TYPE G.Ix | OpsTerm | [G.Ix.mk] rec=false
+DEF G.ofTmZ | OpsTerm | REC | Compose.Tm → Compose.Te Calc.Gen.Ix
+DEF G.asmI | OpsBlock | | Pat → Option (Compose.Te Calc.Gen.Ix)
+DEF G.leafCB | OpsCone | | Pat → Bool
+DEF G.nameK | LeafJoin | | ℕ → Pat → Option Walk.CutAddr
+DEF Walk.cwalk | WalkCut | REC | Pat → List Walk.Step → Option Pat
+DEF G.isName | OpsUnique | | Walk.CutAddr → Bool
+DEF Walk.nameOfCut | DigitsSum | HO | (ℕ → Pat) → (Walk.CutAddr → Bool) → ℕ → Option Walk.CutAddr
+DEF G.cutNm | OpsUnique | | Walk.CutAddr → Walk.CutAddr → Bool
+DEF G.canN | OpsUnique | PF | (i : Walk.CutAddr) → Calc.Gen.isName i = true → Walk.CutAddr
+DEF G.canO | OpsNames | | Walk.CutAddr → Option Walk.CutAddr
+DEF G.leafN | OpsNames | | ℕ → Pat → Option Walk.CutAddr
+TYPE Compose.Op | BasesPower | [Compose.Op.exp, Compose.Op.mul, Compose.Op.pow] rec=false
+DEF Compose.Cand | BasesPower | | Type
+DEF Compose.Rising | BasesPower | HO | (ℕ → Pat) → (ℕ → Pat) → ℕ → List ℕ → Prop
+DEF Compose.instDecidableRising | BasesPower | HO | (T A : ℕ → Pat) → (f : ℕ) → (L : List ℕ) → Decidable (Compose.Rising T A f L)
+DEF Compose.atomsAt | BasesPower | HO | (ℕ → Pat) → (L : List ℕ) → Fin L.length → Pat
+DEF Compose.Te.brecOn.go | BasesTerm | HO | {ι : Type} →   {motive : Compose.Te ι → Sort u} →     (t : Compose.Te ι) → ((t : Compose.Te ι) → Compose.Te.below t → motive t) → motive t ×' Compose.Te.below t
+DEF Compose.Te.split | BasesTerm | | {ι : Type} → Compose.Te ι → Option (Compose.Te ι × Compose.Te ι)
+DEF Compose.Te.ctorIdx | BasesTerm | | {ι : Type} → Compose.Te ι → ℕ
+DEF Compose.Te.cons | BasesTerm | | {ι : Type} → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.ctorElimType | BasesTerm | HO | {ι : Type} → {motive : Compose.Te ι → Sort u} → ℕ → Sort (max 1 u)
+DEF Compose.Te.noConfusionType | BasesTerm | | Sort u → {ι : Type} → Compose.Te ι → {ι' : Type} → Compose.Te ι' → Sort u
+DEF Compose.instDecidableEqTe.decEq | BasesTerm | REC HO | {ι : Type} → [DecidableEq ι] → (x x_1 : Compose.Te ι) → Decidable (x = x_1)
+DEF Compose.instDecidableEqTe | BasesTerm | HO | {ι : Type} → [DecidableEq ι] → DecidableEq (Compose.Te ι)
+DEF Compose.Te.vsEps | BasesTerm | REC | {ι : Type} → [LinearOrder ι] → Compose.Te ι → ι → Ordering
+DEF Compose.Te.cmp | BasesTerm | REC | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Ordering
+DEF Compose.Te.place | BasesTerm | | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.norm | BasesPower | REC | (n : ℕ) → Compose.Te ℕ → Compose.Te (Fin n)
+DEF Compose.Te.bot | BasesTerm | HO | {ι : Type} → (ι → Pat) → Option ι → Pat
+DEF Compose.Te.top | BasesTerm | REC | {ι : Type} → Compose.Te ι → Option ι
+DEF Compose.Te.add | BasesTerm | REC | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.pow | BasesTerm | | {ι : Type} → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.eT | BasesTerm | REC | {ι : Type} → [LinearOrder ι] → Option ι → ℕ → Compose.Te ι
+DEF Compose.Te.findN | BasesTerm | REC | {ι : Type} → [LinearOrder ι] → Option ι → Compose.Te ι → ℕ → ℕ → ℕ
+DEF Compose.Te.sz | BasesTerm | REC | {ι : Type} → Compose.Te ι → ℕ
+DEF Compose.Te.tow | BasesTerm | REC HO | {ι : Type} → (ι → Pat) → Option ι → ℕ → Pat
+DEF Compose.Te.sub | BasesTerm | REC | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.pT | BasesTerm | REC HO | {ι : Type} → [LinearOrder ι] → (ι → Pat) → ℕ → Compose.Te ι → Pat
+DEF Compose.Te.pTape | BasesTerm | HO | {ι : Type} → [LinearOrder ι] → (ι → Pat) → Compose.Te ι → Pat
+DEF Compose.Te.digs | BasesPower | REC HO | {ι : Type} → [LinearOrder ι] → (ι → Pat) → Compose.Te ι → Calc.Digits
+DEF Compose.Te.nameT | BasesPower | HO | {ι : Type} →   [LinearOrder ι] →     (ℕ → Pat) → (ι → Pat) → ℕ → Compose.Te ι → Option Walk.CutAddr
+DEF Walk.cmpE | WalkEnd | HO | (ℕ → Pat) → Walk.CutAddr → Walk.CutAddr → Ordering
+DEF Compose.Te.lead | BasesTerm | | {ι : Type} → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.mulPow | BasesTerm | | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.mulGo | BasesArith | REC | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.mulT | BasesArith | | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.one | BasesArith | | {ι : Type} → Compose.Te ι
+DEF Compose.Te.powStep | BasesArith | | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.powGo | BasesArith | REC | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Te.opowT | BasesArith | | {ι : Type} → [LinearOrder ι] → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.Op.on | BasesPower | | {ι : Type} → [LinearOrder ι] → Compose.Op → Compose.Te ι → Compose.Te ι → Compose.Te ι
+DEF Compose.tryAt | BasesPower | HO | (ℕ → Pat) →   (ℕ → Pat) → Compose.Op → ℕ → Walk.CutAddr → Walk.CutAddr → Compose.Cand → Option Walk.CutAddr
+DEF Compose.firstCands | BasesPower | | List Compose.Cand
+DEF Compose.lst | BasesPower | REC | ℕ → ℕ → List ℕ
+DEF Compose.trm | BasesPower | REC | ℕ → ℕ → Compose.Te ℕ
+DEF Compose.codeCand | BasesPower | | ℕ → Compose.Cand
+DEF Compose.cand | BasesPower | | ℕ → Compose.Cand
+DEF Compose.opR | BasesPower | HO | (ℕ → Pat) →   (ℕ → Pat) → Compose.Op → ℕ → Walk.CutAddr → Walk.CutAddr → Option Walk.CutAddr
+DEF G.selfA | OpsNames | HO | (ℕ → Pat) →   (Pat → Option Walk.CutAddr) → ℕ → Pat → Option Walk.CutAddr
+DEF G.cutA | OpsNames | HO | (ℕ → Pat) →   (Pat → Option Walk.CutAddr) →     ℕ → ℕ → Compose.Op → Pat → ℕ → Option Walk.CutAddr
+DEF G.blkNm | OpsNames | REC HO | (ℕ → Pat) → ℕ → ℕ → Pat → Option Walk.CutAddr
+DEF G.clauseC | OpsNames | HO | (ℕ → Pat) → Joint.Clause
+DEF G.nameCl | OpsNames | HO | (ℕ → Pat) → ℕ → Pat → Option Walk.CutAddr
+DEF Compose.noteAt | BasesTable | REC | Compose.Te ℕ → NONote
+DEF Compose.noteTab | BasesTable | | ℕ → Pat
+DEF Compose.posBase | BasesNext | HO | (ℕ → Pat) → ℕ → Pat
+DEF Compose.digitsOk | BasesNext | HO | (ℕ → Pat) → ℕ → Calc.Digits → Bool
+DEF Compose.tapePair | BasesNext | HO | (ℕ → Pat) →   ℕ → Pat → Pat → Option (Walk.CutAddr × Walk.CutAddr)
+DEF Compose.runTab | BasesTable | HO | (ℕ → Pat) → (ℕ → Pat) → ℕ → Pat
+DEF Compose.atomTab | BasesTable | HO | List Pat →   (ℕ → Pat) → (ℕ → Pat) → ℕ → Pat
+DEF G.tabS | OpsNames | | ℕ → Pat

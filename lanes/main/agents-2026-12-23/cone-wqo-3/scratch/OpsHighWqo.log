@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.tree_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lift_wqo_all' depends on axioms: [propext, Classical.choice, Quot.sound]

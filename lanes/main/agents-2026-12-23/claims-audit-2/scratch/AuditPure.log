@@ -1,0 +1,49 @@
+modules 15, declarations 1993, constants reached 42768, axioms reached [propext, Quot.sound, Classical.choice]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.Pure' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.Pure' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.Fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.Fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.Soft' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.Soft' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.not_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hole_last_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.redundant_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.redundant_ptr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.amount_not_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.amount_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.holeT' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.holeT_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.holeT_not_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.inc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.inc_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.soft_amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.key_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.word_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.San' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.Built' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.Built' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.enough_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.red_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.red_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi_not_redundant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nst_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pure_iff_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.fit_of_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fit_not_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.holeH_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.holeH' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.mkT' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ovT' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.puT' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hi1T' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.famT' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.longT' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutT' does not depend on any axioms

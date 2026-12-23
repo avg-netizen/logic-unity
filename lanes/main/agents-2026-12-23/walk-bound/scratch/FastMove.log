@@ -1,0 +1,12 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/walk-bound/scratch/FastMove.lean:33:5: warning: Variable name `nf` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/walk-bound/scratch/FastMove.lean:198:10: warning: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [̵L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵,̵x̵y̵.̵n̵e̵]̵[̲x̲y̲.̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

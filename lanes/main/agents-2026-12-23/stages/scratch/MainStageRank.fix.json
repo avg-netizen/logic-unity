@@ -1,0 +1,19 @@
+{
+"all_maps": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.allEmbeddings _",
+"laver_laws": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.universeLaws _",
+"free_left_distributive": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_free _ _ _ s t",
+"walks_certified": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.pure_walk _ _ _ v r",
+"iteration_exists_iff": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.iteration_iff z X",
+"iterable_countable": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.iterable_iff _",
+"iterable_single": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.single_test _",
+"iteration_laws": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.laver _ _",
+"lower_parts_compare": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.comparison_iff _ h",
+"left_division": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.divides_iff g v",
+"support_infinite": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.spectrum_infinite _ v",
+"support_and_range": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.along_range _ p v",
+"unique_factorization": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.factors _",
+"total_F": "by apply LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_total <;> first | assumption | infer_instance",
+"qi_total": "by apply LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_qi <;> first | assumption | infer_instance",
+"charts_on_orbit": "by apply LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_orbit <;> first | assumption | infer_instance",
+"all_ranks": "by apply LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.rank_all <;> first | assumption | infer_instance"
+}

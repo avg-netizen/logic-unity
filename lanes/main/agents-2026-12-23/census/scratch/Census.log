@@ -1,0 +1,3 @@
+Census.lean:14:11: error(lean.unknownIdentifier): Unknown identifier `formOK`
+Census.lean:13:98: error(lean.unknownIdentifier): Unknown identifier `Compose.expoP`
+Census EXIT 1 in 5 s

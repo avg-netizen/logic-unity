@@ -1,0 +1,81 @@
+######## RoadCrossRootBasesNsumRun 
+/-- The sum of the parts that are at least `r`. -/
+def hiP (r c : CNam) : CNam := (c.parts.filter fun q => decide (r ≤ q)).sum
+/-- The sum of the parts below `r`. -/
+def loP (r c : CNam) : CNam := (c.parts.filter fun q => decide (q < r)).sum
+theorem hiP_parts (r c : CNam) : (hiP r c).parts = c.parts.filter fun q => decide (r ≤ q)
+theorem loP_parts (r c : CNam) : (loP r c).parts = c.parts.filter fun q => decide (q < r)
+theorem split_list : ∀ {l : List CNam}, IsParts l → (l.filter fun q => decide (r ≤ q))++(l.filter fun q => decide (q < r)) = l
+theorem hi_lo (r c : CNam) : hiP r c+loP r c = c
+theorem loP_lt (h : Indec r) (c : CNam) : loP r c < r
+theorem hiP_ge (r c : CNam) : ∀ q ∈ (hiP r c).parts, r ≤ q
+theorem cnt_hi (r c q : CNam) : (hiP r c).multP q = if r ≤ q then c.multP q else 0
+theorem cnt_lo (r c q : CNam) : (loP r c).multP q = if q < r then c.multP q else 0
+theorem lo_nsum (r a b : CNam) : loP r (nsum a b) = nsum (loP r a) (loP r b)
+/-- A sum in which the parts of `v` lie below `r` and those of `u` do not. -/
+theorem is_append (hu : ∀ q ∈ u.parts, r ≤ q) (hv : ∀ q ∈ v.parts, q ≤ r) : IsParts (u.parts++v.parts)
+theorem parts_add (hu : ∀ q ∈ u.parts, r ≤ q) (hv : ∀ q ∈ v.parts, q ≤ r) : (u+v).parts = u.parts++v.parts
+theorem cnt_add (hu : ∀ q ∈ u.parts, r ≤ q) (hv : ∀ q ∈ v.parts, q ≤ r) (x : CNam) : (u+v).multP x = u.multP x+v.multP x
+theorem part_le (m : q ∈ a.parts) : q ≤ a
+theorem part_lt (h : a < r) : ∀ q ∈ a.parts, q ≤ r
+theorem nsum_lt (h : Indec p) (ha : a < p) (hb : b < p) : nsum a b < p
+theorem lead_of_ge (h : ∀ q ∈ u.parts, r ≤ q) (l : v ≤ r) : ∀ q ∈ u.parts, v.leadP ≤ q
+theorem rowsC_three (h : u ≠ 0) : 3 ≤ rowsC u
+theorem indec_gap (hq : Indec q) (hr : Indec r) (h : q < r) : q.mulW ≤ r
+theorem fs_ne (h : u.kindC = .limit) (n : ℕ) : fs u n ≠ 0
+/-- **The entries of the sequence of a power `r` of ω are powers of ω**, unless `r = q·ω` with a power `q`. -/
+theorem fs_indec (hr : Indec r) (c : r.kindC = .limit) (h : ∀ q, Indec q → r ≠ q.mulW) (n : ℕ) : Indec (fs r n)
+theorem cnt_nsmul (hq : Indec q) (k : ℕ) (x : CNam) : (k • q).multP x = if x = q then k else 0
+/-- **Two copies of an entry are at most the next entry**, at a power of ω. -/
+theorem fs_twice (hr : Indec r) (c : r.kindC = .limit) (n : ℕ) : nsum (fs r n) (fs r n) ≤ fs r (n+1)
+/-- The descent with index `k` jumps over nothing that it passes. -/
+theorem Down.above (d : Down k u v) (l : v < w) (h : w ≤ u) : v ≤ fs w k
+/-- **Two names that the descent from a power `p` of ω passes with index `j`: with index `j+1` it passes their natural sum.** -/
+theorem down_nsum (hp : Indec p) (ha : a < p) (hb : b < p) (da : Down j p a) (db : Down j p b) : Down (j+1) p (nsum a b)
+/-- **The value of a Hardy function is at least the number of rows**: `rowsC u + n ≤ H_u(n) + 2`. -/
+theorem rows_hardy (u : CNam) (n : ℕ) : rowsC u+n ≤ hardy u n+2
+/-- **The descent from `p` with index `H_v(k) - 1` passes `v`**, for all `v ≤ p` and all `k`. -/
+theorem down_hardy (l : v ≤ p) (k : ℕ) : Down (hardy v k-1) p v
+theorem one_part (hp : Indec p) (hv : v < p) (nz : v ≠ 0) (k : ℕ) :
+    hardy (nsum (fs p k) v) k < hardy p (hardy v k)
+theorem last_part (c : a.kindC = .limit) : ∃ u p, Indec p ∧ p.kindC = .limit ∧ (∀ q ∈ u.parts, p ≤ q) ∧ a = u+p ∧ a.parts = u.parts++[p] ∧ ∀ n, fs a n = u+fs p n
+/-- **A limit step in one summand never raises the Hardy value of the natural sum**; it keeps it exactly if the last part of `a` is at most every part of `b`. -/
+theorem step_hardy (c : a.kindC = .limit) (b : CNam) (k : ℕ) :
+    hardy (nsum (fs a k) b) k ≤ hardy (nsum a b) k ∧
+    (hardy (nsum (fs a k) b) k = hardy (nsum a b) k ↔ ∀ p ∈ a.parts, (∀ q ∈ a.parts, p ≤ q) → ∀ q ∈ b.parts, p ≤ q)
+theorem nsum_one (a : CNam) : nsum a 1 = a+1
+theorem nsum_succ (a b : CNam) : nsum (a+1) b = nsum a b+1
+theorem parts_succ (a : CNam) : (a+1).parts = a.parts++[1]
+/-- **`H_b ∘ H_a` is at most the Hardy function of the natural sum**, at every argument. -/
+theorem left_le (a b : CNam) (k : ℕ) : hardy b (hardy a k) ≤ hardy (nsum a b) k
+/-- Strictly smaller, if some part of `b` is below some part of `a`. -/
+theorem left_lt (r : CNam) (hr : r ∈ a.parts) (hq : q ∈ b.parts) (l : q < r) (k : ℕ) : hardy b (hardy a k) < hardy (nsum a b) k
+/-- **Three functions**: the run of the ordinal sum `b+a`, first `a` and then `b`, and the natural sum. If no part of `b` is below the first part of `a`, all three agree at every argument; otherwise both inequalities are strict at every argument. -/
+theorem left_first (a b : CNam) (k : ℕ) :
+    ((∀ p ∈ b.parts, a.leadP ≤ p) → hardy (b+a) k = hardy b (hardy a k) ∧ hardy b (hardy a k) = hardy (nsum a b) k) ∧
+    (¬ (∀ p ∈ b.parts, a.leadP ≤ p) → hardy (b+a) k < hardy b (hardy a k) ∧ hardy b (hardy a k) < hardy (nsum a b) k)
+######## RoadCrossRootBasesHsum 
+theorem hsum_left (h : u < x) : hsum u y < hsum x y
+theorem hsum_right (h : v < y) : hsum x v < hsum x y
+theorem hsum_mono (h : u ≤ x) (k : v ≤ y) : hsum u v ≤ hsum x y
+/-- Below a natural sum. -/
+theorem lt_hsum : z < hsum x y ↔ (∃ u < x, z ≤ hsum u y) ∨ ∃ v < y, z ≤ hsum x v
+theorem hsum_comm (x y : O) : hsum x y = hsum y x
+theorem hsum_zero (x : O) : hsum x 0 = x
+theorem zero_hsum (x : O) : hsum 0 x = x
+theorem hsum_assoc (x y z : O) : hsum (hsum x y) z = hsum x (hsum y z)
+theorem hsum_one (x : O) : hsum x 1 = x+1
+/-- Digits at `ω^d` add, as an upper bound, if the ordinals below `ω^d` are closed. -/
+theorem hsum_digits (cl : ∀ r s : O, r < ω^w → s < ω^w → hsum r s < ω^w) : ∀ (x y : O) (m n : ℕ) (r s : O), r < ω^w → s < ω^w →
+    x = ω^w*(m:O)+r → y = ω^w*(n:O)+s → hsum x y ≤ ω^w*((m+n : ℕ):O)+hsum r s
+/-- **The ordinals below a power of ω are closed under the natural sum.** -/
+theorem hsum_pow (e : O) : ∀ x y : O, x < ω^e → y < ω^e → hsum x y < ω^e
+/-- **The natural sum of finitely many ordinals.** -/
+noncomputable def msum (s : Multiset O) : O := s.foldr hsum 0
+theorem msum_zero : msum 0 = 0
+theorem msum_cons (x : O) (s : Multiset O) : msum (x ::ₘ s) = hsum x (msum s)
+theorem msum_one (x : O) : msum {x} = x
+theorem msum_add (s t : Multiset O) : msum (s+t) = hsum (msum s) (msum t)
+/-- Below a power of ω: finitely many summands below it. -/
+theorem msum_lt_pow (e : O) (s : Multiset O) (h : ∀ x ∈ s, x < ω^e) : msum s < ω^e
+theorem replicate_ge (x : O) (n : ℕ) : x*(n:O) ≤ msum (Multiset.replicate n x)

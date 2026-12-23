@@ -1,0 +1,6 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/row-count/scratch/OpsGrowCount.lean:139:36: warning: Variable name `c` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.countL_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

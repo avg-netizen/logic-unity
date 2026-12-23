@@ -1,0 +1,5 @@
+18 leaves [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true] 7961 ms
+18 leaves long [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true] 8010 ms
+18 leaves long 60 [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true] 8398 ms
+18 no leaf 2816 111 ms
+mix24 no leaf 22048 1177 ms

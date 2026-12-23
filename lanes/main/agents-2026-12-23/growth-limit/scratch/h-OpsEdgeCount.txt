@@ -1,0 +1,8 @@
+import OpsEdgeStep
+/-!
+# CROSS-ROOT: the law with a bound allows only exponentially many tapes
+
+A tame tape with `n` rows is written as a list of at most `2n` numbers below `W+7`: for every row the number of earlier rows that it closes for later references, as zeros, and then a symbol for its kind and its label.
+* `CntL W g n`: what is used of `TameL W g n` (`TameL.cnt`). `codeL`: the list; `code_len`, `code_mem`, **`code_inj`**.
+* `strs q N`: the lists of length at most `N` over the numbers below `q`; `strs_card`: at most `(q+1)^N`.
+-/

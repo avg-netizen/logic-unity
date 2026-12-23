@@ -1,0 +1,10 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/unique-reading/scratch/U2.lean:119:9: warning: Variable name `h` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[0, 6, 84, 1680, 40728]
+[true, true, true, true, true, true, true]
+[0, 0, 0, 0, 0]
+(10794, 80)
+0

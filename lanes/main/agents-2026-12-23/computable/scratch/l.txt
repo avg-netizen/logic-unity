@@ -1,0 +1,967 @@
+OK @[rcomb] theorem r_List_findIdx_go {α0 : Type} [Primcodable α0] {f1 : γ → α0 → Bool} {a2 : γ → List α0} {a3 : γ → ℕ} (h1 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @List.findIdx.go α0 (f1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((List α0) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @List.findIdx.go α0 (f1 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1.length
+  exact k.sub (RC.id.pair (h2.pair h3)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_List_takeWhile {α0 : Type} [Primcodable α0] {f1 : γ → α0 → Bool} {a2 : γ → List α0} (h1 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @List.takeWhile α0 (f1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((List α0)) => I p.1) (fun p => R p.1) fun p => @List.takeWhile α0 (f1 p.1) p.2 := by rel_rec fun p => p.2.length
+  exact k.sub (RC.id.pair h2) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_List_dropWhile {α0 : Type} [Primcodable α0] {f1 : γ → α0 → Bool} {a2 : γ → List α0} (h1 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @List.dropWhile α0 (f1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((List α0)) => I p.1) (fun p => R p.1) fun p => @List.dropWhile α0 (f1 p.1) p.2 := by rel_rec fun p => p.2.length
+  exact k.sub (RC.id.pair h2) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_TrackA_Raw_nodeRow : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.nodeRow p.1 p.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_slot : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.slot p := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_sequence : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.sequence p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_TrackA_Raw_mapRow {f0 : γ → ℕ → ℕ} {a1 : γ → LogicUnity.TrackA.Raw.Row × ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.TrackA.Raw.mapRow (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_TrackA_Raw_sh : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.sh p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_jump : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.jump p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_relabel : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.relabel p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_placed {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.placed (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_BOGainMultiplication_stub : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.BOGainMultiplication.stub p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapScalar_t0 : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.DotCrossRootGapScalar.t0 p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapScalar_seg : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.DotCrossRootGapScalar.seg p.1 p.2 := by comp
+OK @[rcomp] theorem c_DotCrossRootGapEmit_emit : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.DotCrossRootGapEmit.emit p.1 p.2 := by comp_rec fun p => p.2.length
+OK @[rcomp] theorem c_Calc_ready : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.ready p := by comp
+OK @[rcomp] theorem c_BOGainLimit_rooted : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.BOGainLimit.rooted p := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_product : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.product p.1 p.2 := by comp
+OK @[rcomb] theorem r_Calc_emitDigits {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.emitDigits (f0 c) (a1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.emitDigits (f0 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.2.length
+  exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Calc_epsilonBody : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.epsilonBody p := by comp
+OK @[rcomp] theorem c_Calc_finitePowerBlocks : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.finitePowerBlocks p := by comp
+OK @[rcomp] theorem c_Walk_natOf : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.natOf p := by comp
+OK @[rcomp] theorem c_Compose_Tm_epsDig : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.epsDig p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_Tm_bot : Computable fun p : (Option NONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.bot p := by comp
+OK @[rcomp] theorem c_Compose_Tm_top : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.top p := by comp_rec fun p => tsz p
+FAIL ONote.repr (needs []):
+  @[rcomp] theorem c_ONote_repr : Computable fun p : (ONote) => @ONote.repr p := by 
+[comp_rec fun p => tsz p] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+FAIL NONote.repr (needs [NONote, ONote.repr]):
+  @[rcomp] theorem c_NONote_repr : Computable fun p : (NONote) => @NONote.repr p := by 
+[comp] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+OK @[rcomp] theorem c_NONote_cmp : Computable fun p : (NONote) × (NONote) => @NONote.cmp p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_vsEps : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (NONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.vsEps p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_cmp : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cmp p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_split : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.split p := by comp
+OK @[rcomp] theorem c_Compose_Tm_cons : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cons p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_place : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.place p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_add : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.add p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_pow : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pow p := by comp
+OK @[rcomp] theorem c_Compose_Tm_eT : Computable fun p : (Option NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.eT p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Compose_Tm_findN : Computable fun p : (Option NONote) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.findN p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => p.2.2.1
+OK @[rcomp] theorem c_Compose_Tm_sz : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.sz p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_BOPath_Above_Product_layer : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.layer p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_tow : Computable fun p : (Option NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.tow p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Compose_Tm_sub : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.sub p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_pT : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pT p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Compose_Tm_pTape : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pTape p := by comp
+OK @[rcomp] theorem c_Compose_Tm_rep : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.rep p.1 p.2.1 p.2.2 := by comp_rec fun p => p.2.1
+OK @[rcomp] theorem c_Compose_Tm_ofNote : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.ofNote p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_DotCrossRootGapCompile_digitBlock : Computable fun p : (ONote) => @LogicUnity.CrossRepo.DotCrossRootGapCompile.digitBlock p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapCompile_digits : Computable fun p : (ONote) => @LogicUnity.CrossRepo.DotCrossRootGapCompile.digits p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_DotCrossRootGapCompile_tape : Computable fun p : (NONote) => @LogicUnity.CrossRepo.DotCrossRootGapCompile.tape p := by comp
+SKIP NONote.mk: instance argument
+OK @[rcomp] theorem c_ONote_addAux : Computable fun p : (ONote) × (ℕ+) × (ONote) => @ONote.addAux p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_ONote_add : Computable fun p : (ONote) × (ONote) => @ONote.add p.1 p.2 := by comp_rec fun p => tsz p.1
+SKIP NONote.oadd: proof argument
+OK @[rcomp] theorem c_PointerCover_Stack_pow : Computable fun p : (NONote) => @LogicUnity.CrossRepo.PointerCover.Stack.pow p := by comp
+OK @[rcomp] theorem c_Compose_noteAt : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.noteAt p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_trm : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.trm p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Compose_noteTab : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.noteTab p := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_readAt : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.readAt p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_movePosition {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.movePosition (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Compose_posBase {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.posBase (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_Calc_formOK : Computable fun p : (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.formOK p := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_capStep {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.capStep (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_BOPath_Above_Product_largeRows {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.largeRows (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_lifted {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.lifted (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_family {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.family (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Walk_rootFrom {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.rootFrom (f0 c) (a1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat) × (ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.rootFrom (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Walk_rootFor {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.rootFor (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_Walk_pickT : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.pickT p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Walk_navTStep : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.navTStep p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Walk_cstep : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.cstep p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_navT : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.navT p.1 p.2.1 p.2.2 := by comp_rec fun p => p.1
+OK @[rcomb] theorem r_Walk_endpointE {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.endpointE (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_digitsOk {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.digitsOk (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_tapePair {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.tapePair (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Compose_runTab {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.runTab (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_atomTab {a0 : γ → List LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.atomTab (a0 c) (f1 c) (f2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_tabS : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tabS p := by comp
+OK @[rcomb] theorem r_Comp_dnQ {f0 : γ → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Pc} {a2 : γ → ℕ} {a3 : γ → ℕ} {a4 : γ → List ℕ} {a5 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F (fun p : γ × ((List ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2.1 p.2.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.dnQ (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (List ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.dnQ (f0 p.1) (f1 p.1) p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h2.pair (h3.pair (h4.pair h5)))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_Gen_ncl {f0 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Pc} {f1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Pc} {a2 : γ → List ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((List ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F (fun p : γ × ((List ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2.1 p.2.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ncl (f0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_zr : Computable fun p : (List ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.zr p.1 p.2 := by comp_rec fun p => p.1.length
+OK @[rcomb] theorem r_Calc_Gen_tailQ {f0 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Pc} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → List ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((List ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tailQ (f0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_hiP {f0 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Pc} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → List ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((List ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hiP (f0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_wordP {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → List ℕ} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wordP (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_highS {f0 : γ → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.highS (f0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_Wd_dep : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) × (List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir) × (Bool) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.dep p.1 p.2.1 p.2.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Calc_Gen_Wd_dS : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) × (List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.dS p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomb] theorem r_BOPath_Above_Product_writeAt {f0 : γ → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.writeAt (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_BOPath_Above_Product_inscribe {f0 : γ → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F I R a1) (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.inscribe (f0 c) (a1 c) (f2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_stp : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.stp p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomb] theorem r_Calc_img {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.img (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Calc_pb {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.pb (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_BOPath_Above_Product_withReader {f0 : γ → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.withReader (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Calc_seqB {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.seqB (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_PointerCover_Stack_cnfIsNilOrd : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.cnfIsNilOrd p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_cmpNONote : Computable fun p : (NONote) × (NONote) => @LogicUnity.CrossRepo.PointerCover.Stack.cmpNONote p.1 p.2 := by comp
+OK @[rcomb] theorem r_PointerCover_Stack_cmpHead {f0 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Expr → LogicUnity.CrossRepo.PointerCover.Stack.Expr → Ordering} {a1 : γ → Option LogicUnity.CrossRepo.PointerCover.Stack.Expr} {a2 : γ → NONote} {a3 : γ → Option LogicUnity.CrossRepo.PointerCover.Stack.Expr} {a4 : γ → NONote} (h0 : RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.cmpHead (f0 c) (a1 c) (a2 c) (a3 c) (a4 c) := by rel
+OK theorem m_PointerCover_Stack_cmpExprFuel : (RC F (fun p : γ × ((ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.cmpExprFuel p.2.1 p.2.2.1 p.2.2.2) ∧ (RC F (fun p : γ × ((ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.cmpCnfFuel p.2.1 p.2.2.1 p.2.2.2) ∧ (RC F (fun p : γ × ((ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.cmpCnfExprFuel p.2.1 p.2.2.1 p.2.2.2) := fix_three (fun p => p.2.1) (fun p => p.2.1) (fun p => p.2.1) (by rel_mut) (by rel_mut) (by rel_mut)
+OK @[rcomp] theorem c_PointerCover_Stack_cmpExprFuel : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.PointerCover.Stack.cmpExprFuel p.1 p.2.1 p.2.2 := RC.plain ((m_PointerCover_Stack_cmpExprFuel (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).1.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomp] theorem c_PointerCover_Stack_cmpCnfFuel : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.cmpCnfFuel p.1 p.2.1 p.2.2 := RC.plain ((m_PointerCover_Stack_cmpExprFuel (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).2.1.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomp] theorem c_PointerCover_Stack_cmpCnfExprFuel : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.PointerCover.Stack.cmpCnfExprFuel p.1 p.2.1 p.2.2 := RC.plain ((m_PointerCover_Stack_cmpExprFuel (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).2.2.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK theorem m_PointerCover_Stack_Expr_wt : (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Expr)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.Expr.wt p.2) ∧ (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Cnf)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.cnfWt p.2) := fix_two (fun p => tsz p.2) (fun p => tsz (show LogicUnity.CrossRepo.PointerCover.Stack.Cnf from p.2)) (by rel_mut) (by rel_mut)
+OK @[rcomp] theorem c_PointerCover_Stack_Expr_wt : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.PointerCover.Stack.Expr.wt p := RC.plain ((m_PointerCover_Stack_Expr_wt (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).1.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomp] theorem c_PointerCover_Stack_cnfWt : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.cnfWt p := RC.plain ((m_PointerCover_Stack_Expr_wt (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).2.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomp] theorem c_PointerCover_Stack_cmpExpr : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.PointerCover.Stack.cmpExpr p.1 p.2 := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_cmpOptExp : Computable fun p : (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (NONote) × (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (NONote) => @LogicUnity.CrossRepo.PointerCover.Stack.cmpOptExp p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_cnfAddOnto : Computable fun p : (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (NONote) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.cnfAddOnto p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => tsz (show LogicUnity.CrossRepo.PointerCover.Stack.Cnf from p.2.2.2)
+OK @[rcomp] theorem c_PointerCover_Stack_cnfAdd : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.cnfAdd p.1 p.2 := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_cnfMulPow : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (NONote) => @LogicUnity.CrossRepo.PointerCover.Stack.cnfMulPow p.1 p.2 := by comp
+OK @[rcomp] theorem c_ONote_ofNat : Computable fun p : (ℕ) => @ONote.ofNat p := by comp
+OK @[rcomp] theorem c_NONote_ofNat : Computable fun p : (ℕ) => @NONote.ofNat p := by comp
+OK @[rcomp] theorem c_ONote_mul : Computable fun p : (ONote) × (ONote) => @ONote.mul p.1 p.2 := by comp_rec fun p => tsz p.2
+OK @[rcomp] theorem c_PointerCover_Stack_cnf : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Script) => @LogicUnity.CrossRepo.PointerCover.Stack.cnf p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Comp_scriptL : Computable fun p : (List LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Script) => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.scriptL p.1 p.2 := by comp_rec fun p => tsz p.2
+OK @[rcomp] theorem c_PointerCover_Stack_Script_live : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Script) => @LogicUnity.CrossRepo.PointerCover.Stack.Script.live p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_PointerCover_Stack_Script_select : Computable fun p : (ℕ) × (Bool) × (LogicUnity.CrossRepo.PointerCover.Stack.Script) => @LogicUnity.CrossRepo.PointerCover.Stack.Script.select p.1 p.2.1 p.2.2 := by comp_rec fun p => tsz p.2.2
+OK @[rcomp] theorem c_PointerCover_Stack_Script_process : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Script) × (LogicUnity.CrossRepo.PointerCover.Stack.Script) => @LogicUnity.CrossRepo.PointerCover.Stack.Script.process p.1 p.2.1 p.2.2 := by comp_rec fun p => tsz p.2.2
+OK @[rcomp] theorem c_PointerCover_Stack_Script_read : Computable fun p : (ℕ) × (List ℕ) => @LogicUnity.CrossRepo.PointerCover.Stack.Script.read p.1 p.2 := by comp_rec fun p => p.2.length
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_toExpr : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.toExpr p.1 p.2 := by comp_rec fun p => tsz p.2
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_cmp : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) × (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.cmp p.1 p.2 := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_exactEq : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) × (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.exactEq p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Src_term : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.term p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Calc_Src_sameR : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.sameR p.1 p.2 := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_exactLt : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) × (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.exactLt p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Src_lessR : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.lessR p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Src_lv4 : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.lv4 p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Calc_Src_ht4 : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.ht4 p := by comp_rec fun p => tsz p
+OK @[rcomb] theorem r_Calc_Src_im4 {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.im4 (f0 c) (a1 c) := by 
+  have k : RC F (fun p : γ × ((LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.im4 (f0 p.1) p.2 := by rel_rec fun p => tsz p.2
+  exact k.sub (RC.id.pair h1) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_BOPath_Above_Product_closeAt : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.closeAt p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_opRows : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.opRows p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_Calc_Gen_nestS {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nestS (f0 c) (f1 c) (f2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_innStep {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.innStep (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Calc_two {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.two (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_ptrStep {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ptrStep (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_rowsTo : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowsTo p.1 p.2.1 p.2.2 := by comp_rec fun p => p.2.2
+OK @[rcomp] theorem c_Calc_Gen_Wd_wide : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.wide p := by comp_rec fun p => tsz p
+BLOCK b4
+OK @[rcomp] theorem c_Calc_Gen_pureD : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pureD p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Normal_leading : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.leading p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Normal_collapse : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.collapse p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK theorem m_PointerCover_Stack_Mixed_Normal_tidy : (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Expr)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.tidy p.2) ∧ (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Cnf)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.tidySum p.2) := fix_two (fun p => tsz p.2) (fun p => tsz (show LogicUnity.CrossRepo.PointerCover.Stack.Cnf from p.2)) (by rel_mut) (by rel_mut)
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Normal_tidy : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.tidy p := RC.plain ((m_PointerCover_Stack_Mixed_Normal_tidy (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).1.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Normal_tidySum : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.tidySum p := RC.plain ((m_PointerCover_Stack_Mixed_Normal_tidy (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).2.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Normal_form : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Mixed) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.form p := by comp
+OK @[rcomb] theorem r_Comp_lft {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.lft (f0 c) (a1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.lft (f0 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_PointerCover_Stack_Diagram_baseStep {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Diagram.baseStep (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_Mixed_Parse_firstRows {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.firstRows (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_Mixed_Parse_rename {f0 : γ → ℕ → ℕ} {a1 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.rename (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Parse_unjump : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.unjump p.1 p.2 := by comp
+OK @[rcomb] theorem r_PointerCover_Stack_cost {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.cost (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_width {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.width (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_addr {a0 : γ → ℕ} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} {a4 : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.addr (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_emit {a0 : γ → ℕ} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} {a4 : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.emit (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_write {a0 : γ → ℕ} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} {a4 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.write (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.CrossRepo.RawPointerWords.Word) × (LogicUnity.CrossRepo.RawPointerWords.Word)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.write p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2 := by rel_rec fun p => p.2.2.2.2.length
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair h4)))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_PointerCover_Stack_body {a0 : γ → ℕ} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.body (a0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_build {a0 : γ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.build (a0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_indexed {a0 : γ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} {a4 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.indexed (a0 c) (f1 c) (f2 c) (a3 c) (a4 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_Diagram_following {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {f3 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a4 : γ → ℕ} {a5 : γ → LogicUnity.CrossRepo.RawPointerWords.Word} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f3 p.1 p.2) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Diagram.following (f0 c) (a1 c) (a2 c) (f3 c) (a4 c) (a5 c) := by rel
+OK @[rcomb] theorem r_Comp_rowsQ {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.rowsQ (f0 c) (a1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Mixed)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.rowsQ (f0 p.1) p.2.1 p.2.2 := by rel_rec fun p => tsz p.2.2
+  exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Parse_Event_child : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Event) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Event.child p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Parse_spell : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Events) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.spell p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Parse_unshift : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.unshift p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_PointerCover_Stack_Mixed_Parse_readLine {α0 : Type} [Primcodable α0] {f1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Reader} {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} {a4 : γ → List ℕ} {a5 : γ → LogicUnity.TrackA.Raw.Pat} {f6 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Event → LogicUnity.TrackA.Raw.Pat → Option α0} (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Event) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f6 p.1 p.2.1 p.2.2) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readLine α0 (f1 c) (f2 c) (a3 c) (a4 c) (a5 c) (f6 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_Mixed_Parse_readStream {f0 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Reader} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → ℕ} {a4 : γ → List ℕ} {a5 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readStream (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (List ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readStream (f0 p.1) (f1 p.1) p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h2.pair (h3.pair (h4.pair h5)))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_PointerCover_Stack_Mixed_Parse_finish {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Reader} {a2 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed} {a3 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed} {a4 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.finish (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_Mixed_Parse_readMove {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Reader} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readMove (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Comp_descQ {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.descQ (f0 c) (a1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Comp.descQ (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_PointerCover_Stack_Mixed_Parse_readRows {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.readRows (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Parse_extendBase : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.extendBase p.1 p.2 := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Parse_decode : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.decode p.1 p.2 := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_Mixed_Normal_describe : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.describe p.1 p.2 := by comp
+OK @[rcomp] theorem c_RawNodeProjection_skeletal : Computable fun p : (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.CrossRepo.RawNodeProjection.skeletal p := by comp
+OK @[rcomp] theorem c_RawNodeProjection_skeleton : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RawNodeProjection.skeleton p := by comp
+OK @[rcomp] theorem c_Calc_pureOK : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.pureOK p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_code : Computable fun p : (LogicUnity.CrossRepo.RawPointerWords.Word) => @LogicUnity.CrossRepo.PointerCover.Stack.code p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_note : Computable fun p : (LogicUnity.CrossRepo.RawPointerWords.Word) => @LogicUnity.CrossRepo.PointerCover.Stack.note p := by comp
+OK @[rcomp] theorem c_RawPointerWords_pointer : Computable fun p : (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.CrossRepo.RawPointerWords.pointer p := by comp
+OK @[rcomp] theorem c_RawPointerWords_decode : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RawPointerWords.decode p := by comp
+OK @[rcomp] theorem c_PointerCover_Stack_score : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.PointerCover.Stack.score p := by comp
+OK @[rcomp] theorem c_Compose_Tm_scoreTm : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.scoreTm p := by comp
+OK @[rcomp] theorem c_Compose_Tm_pureAlt : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pureAlt p := by comp
+OK @[rcomp] theorem c_Compose_Tm_lead : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.lead p := by comp
+OK @[rcomp] theorem c_Compose_Tm_mulPow : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.mulPow p.1 p.2 := by comp
+OK @[rcomb] theorem r_Compose_Tm_selfAlt {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} {a1 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.selfAlt (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_BOPath_Above_Product_advance : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.advance p := by comp
+SKIP NONote.mk: instance argument
+OK @[rcomp] theorem c_Compose_Tm_nextTm : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.nextTm p := by comp
+OK @[rcomb] theorem r_Compose_Tm_nextAlt {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} {a1 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.nextAlt (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Calc_firstSome {α0 : Type} [Primcodable α0] {f1 : γ → ℕ → Option α0} {a2 : γ → ℕ} (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.firstSome α0 (f1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.firstSome α0 (f1 p.1) p.2 := by rel_rec fun p => p.2
+  exact k.sub (RC.id.pair h2) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Compose_Tm_unjump : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.unjump p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_unlayer : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.unlayer p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_nat : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.nat p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_Tm_indexTm : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.indexTm p.1 p.2 := by comp
+OK @[rcomb] theorem r_Compose_Tm_cutAt {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cutAt (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_Tm_expo {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.expo (f0 c) (a1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.expo (f0 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_RawFrozenSuffixCopy_Lift : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RawFrozenSuffixCopy.Lift p.1 p.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_stack : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.stack p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_reps : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.reps p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_sumRows : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.sumRows p := by comp_rec fun p => p.length
+OK @[rcomb] theorem r_Walk_firstOk {f0 : γ → ℕ → Bool} {a1 : γ → ℕ} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.firstOk (f0 c) (a1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.firstOk (f0 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Walk_cutWalk : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Walk.DState) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.cutWalk p.1 p.2 := by comp
+OK @[rcomb] theorem r_TrackA_Raw_optMap {α0 : Type} [Primcodable α0] {α1 : Type} [Primcodable α1] {f2 : γ → α0 → Option α1} {a3 : γ → List α0} (h2 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.TrackA.Raw.optMap α0 α1 (f2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((List α0)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.TrackA.Raw.optMap α0 α1 (f2 p.1) p.2 := by rel_rec fun p => p.2.length
+  exact k.sub (RC.id.pair h3) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_TrackA_Raw_apEntry : Computable fun p : (LogicUnity.TrackA.Raw.Row) × (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.apEntry p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_ap : Computable fun p : (LogicUnity.TrackA.Raw.Row) × (LogicUnity.TrackA.Raw.Row) × (ℕ) => @LogicUnity.TrackA.Raw.ap p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_copiedWith : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Row) × (ℕ) => @LogicUnity.TrackA.Raw.copiedWith p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_copied : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.copied p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_kind : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.kind p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_case : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.case p := by comp
+OK @[rcomp] theorem c_Walk_childRows : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.childRows p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_initial : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.initial p := by comp
+OK @[rcomp] theorem c_Walk_copyWalk : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Walk.DState) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.copyWalk p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_Walk_dstep {f0 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step → Bool} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.DState} (h0 : RC F (fun p : γ × ((List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.dstep (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Walk_dloop {f0 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step → Bool} {a1 : γ → ℕ} {a2 : γ → ℕ} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.DState} (h0 : RC F (fun p : γ × ((List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.dloop (f0 c) (a1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Walk.DState)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.dloop (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_ceilingRows {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.ceilingRows (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Walk_digitsAt {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {f2 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step → Bool} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F (fun p : γ × ((List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsAt (f0 c) (a1 c) (f2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_Walk_strictS : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.strictS p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_cdrops : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.cdrops p.1 p.2 := by comp_rec fun p => p.2.length
+OK @[rcomp] theorem c_Walk_cscanE : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step) × (List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.cscanE p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 := by comp_rec fun p => p.1
+OK @[rcomb] theorem r_Walk_ltE {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.ltE (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Walk_nameOracle {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a2 : γ → ℕ} {a3 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.nameOracle (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Walk_digitsOf {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.digitsOf (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Compose_Tm_readName {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.readName (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_Tm_pathLeaf {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pathLeaf (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_leafG : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafG p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_catT : Computable fun p : (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd)) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.catT p := by comp
+OK @[rcomp] theorem c_Calc_powN : Computable fun p : (NONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.powN p := by comp
+OK @[rcomp] theorem c_Calc_Gen_noteOf : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.noteOf p := by comp_rec fun p => tsz (show LogicUnity.CrossRepo.PointerCover.Stack.Cnf from p)
+OK @[rcomp] theorem c_Calc_Gen_Desc_add : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc.add p.1 p.2 := by comp
+FAIL ONote.repr (needs []):
+  @[rcomp] theorem c_ONote_repr : Computable fun p : (ONote) => @ONote.repr p := by 
+[comp_rec fun p => tsz p] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+FAIL NONote.repr (needs [NONote, ONote.repr]):
+  @[rcomp] theorem c_NONote_repr : Computable fun p : (NONote) => @NONote.repr p := by 
+[comp] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+OK @[rcomp] theorem c_Calc_wDigit : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.wDigit p := by comp
+OK @[rcomp] theorem c_Calc_Gen_opAmt : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.opAmt p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_fineB : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fineB p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_fineSumB : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fineSumB p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_headS : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.headS p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_maxE : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.maxE p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_topE : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.topE p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_idxS : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.idxS p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 := by comp_rec fun p => p.2.2.2.1
+OK @[rcomp] theorem c_Calc_Gen_idxDS : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.idxDS p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_finish : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op) × (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.finish p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_finS : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.finS p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_asExpr : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.asExpr p := by comp
+OK @[rcomp] theorem c_Calc_Gen_Wd_shut : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.shut p := by comp
+OK @[rcomp] theorem c_Calc_Gen_Sp_has : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.has p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_Wd_has : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.has p.1 p.2 := by comp_rec fun p => tsz p.2
+OK @[rcomp] theorem c_Calc_Gen_cmpG : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpG p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_sameK : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Key) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Key) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sameK p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_sameS : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sameS p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_under : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.under p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_lowLead : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowLead p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_lowOK : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (ℕ) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowOK p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2.1 p.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_absorb : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Key) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Key) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.absorb p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_absorbS : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.absorbS p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_toNote : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.toNote p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Calc_Gen_smallG : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.smallG p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_towO : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.towO p := by comp_rec fun p => p
+OK @[rcomp] theorem c_Calc_Gen_towN : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.towN p := by comp
+OK @[rcomp] theorem c_Calc_Gen_rpO : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rpO p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Calc_Gen_rpN : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rpN p.1 p.2 := by comp
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey, LogicUnity.CrossRepo.PointerCover.Stack.Cnf]):
+  @[rcomp] theorem c_Calc_Gen_Sp_key : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key p := by 
+[comp_rec fun p => tsz p] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  #0.2.2.1.desc
+
+
+OK @[rcomp] theorem c_Calc_Gen_keyLt : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Key) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Key) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.keyLt p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_skeyLt : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.skeyLt p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_Wd_atoms : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.atoms p := by comp_rec fun p => tsz p
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.big (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key]):
+  @[rcomp] theorem c_Calc_Gen_Wd_big : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.big p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+
+OK @[rcomp] theorem c_Calc_Gen_markA : Computable fun p : (ℕ) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd)) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.markA p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_findCut : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.findCut p.1 p.2.1 p.2.2 := by comp_rec fun p => tsz p.2.1
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.markS (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.big]):
+  @[rcomp] theorem c_Calc_Gen_markS : Computable fun p : (ℕ) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd)) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.markS p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+
+OK @[rcomp] theorem c_Calc_Gen_Wd_splits : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.splits p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Calc_Gen_unwT : Computable fun p : (ℕ) × (ℕ) × (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.unwT p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => p.2.1
+OK @[rcomp] theorem c_Calc_Gen_joinT : Computable fun p : (List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.joinT p := by comp_rec fun p => p.length
+OK @[rcomp] theorem c_Calc_Gen_unrel : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.unrel p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_headOK : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.headOK p := by comp
+OK @[rcomp] theorem c_Calc_Gen_nextOK : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nextOK p.1 p.2 := by comp
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey, LogicUnity.CrossRepo.PointerCover.Stack.Cnf]):
+  @[rcomp] theorem c_Calc_Gen_Tr_desc : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc p := by 
+[comp_rec fun p => tsz p] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.1.2.2.2.1.key
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.isPureT (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc]):
+  @[rcomp] theorem c_Calc_Gen_isPureT : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.isPureT p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  Calc.Gen.Tr.desc #0
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.spsAt (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.isPureT]):
+  @[rcomb] theorem r_Calc_Gen_spsAt {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.spsAt (f0 c) (a1 c) (a2 c) := by 
+[rel] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  #0.2.desc
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT (needs [LogicUnity.TrackA.Raw.Pat]):
+  @[rcomb] theorem r_Calc_Gen_scanT {a0 : γ → ℕ} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr} {a2 : γ → ℕ} {a3 : γ → ℕ} {a4 : γ → LogicUnity.TrackA.Raw.Pat} {a5 : γ → List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd)} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) := by 
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.1
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.2.1.length
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.2.2.length
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+
+OK @[rcomp] theorem c_Calc_Gen_Sp_trees : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.trees p := by comp
+OK @[rcomp] theorem c_Calc_Gen_Wd_trees : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.trees p := by comp_rec fun p => tsz p
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.max (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc]):
+  @[rcomp] theorem c_Calc_Gen_Wd_max : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.max p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  #0.2.2.desc
+
+
+OK @[rcomp] theorem c_Calc_innRows : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.innRows p := by comp
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT (needs [LogicUnity.TrackA.Raw.Pat]):
+  @[rcomp] theorem c_Calc_Gen_guessT : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT p.1 p.2.1 p.2.2 := by 
+[comp_rec fun p => p.2.1] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_rec fun p => p.1] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_rec fun p => p.2.2.length] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_lex (fun p => p.2.1) (fun p => p.1)] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_lex (fun p => p.2.1) (fun p => p.2.2.length)] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc]):
+  @[rcomp] theorem c_Calc_Gen_treeF : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 (List.length #0.2 + 1) #0.2
+
+
+OK @[rcomp] theorem c_Walk_countMv : Computable fun p : (ℕ) × (List Bool) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.countMv p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Walk_countBl : Computable fun p : (ℕ) × (ℕ) × (List Bool) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.countBl p.1 p.2.1 p.2.2 := by comp_rec fun p => p.2.1
+OK @[rcomp] theorem c_Walk_unK : Computable fun p : (ℕ) × (List Bool) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.unK p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Walk_isNode : Computable fun p : (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.isNode p := by comp
+OK @[rcomp] theorem c_Walk_stepS : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.stepS p := by comp
+OK @[rcomp] theorem c_Calc_Gen_srcG : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.srcG p := by comp
+OK @[rcomp] theorem c_Calc_Gen_cutRows : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutRows p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_cutOp : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutOp p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_unl : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.unl p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_Calc_Gen_candAt {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} {a4 : γ → ℕ} {a5 : γ → ℕ} {a6 : γ → ℕ} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.candAt (f0 c) (a1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_cands {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cands (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_Cand_key : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Cand) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Cand.key p := by comp
+OK @[rcomp] theorem c_Calc_Gen_SCand_key : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand.key p := by comp
+OK @[rcomp] theorem c_Calc_Gen_Cand_step : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Cand) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Cand.step p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_SCand_step : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand.step p.1 p.2 := by comp
+OK @[rcomb] theorem r_Calc_Gen_wants {a0 : γ → Option LogicUnity.TrackA.Raw.Pat} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Bool} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wants (a0 c) (f1 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_SCand_has : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand.has p.1 p.2 := by comp
+OK @[rcomb] theorem r_Calc_Gen_atomT {a0 : γ → ℕ} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a3 : γ → Option LogicUnity.TrackA.Raw.Pat} {a4 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a5 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a6 : γ → ℕ} {a7 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.atomT (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_splits : Computable fun p : (Option LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.splits p := by comp
+OK @[rcomb] theorem r_Calc_Gen_readSp {f0 : γ → Option LogicUnity.TrackA.Raw.Pat → ℕ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {a1 : γ → List ℕ} {a2 : γ → Option LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} {a4 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((Option LogicUnity.TrackA.Raw.Pat) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2.1 p.2.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readSp (f0 c) (a1 c) (a2 c) (a3 c) (a4 c) := by 
+  have k : RC F (fun p : γ × ((List ℕ) × (Option LogicUnity.TrackA.Raw.Pat) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readSp (f0 p.1) p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 := by rel_rec fun p => p.2.1.length
+  exact k.sub (RC.id.pair (h1.pair (h2.pair (h3.pair h4)))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Calc_Gen_cdn : Computable fun p : (Option Bool) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cdn p.1 p.2 := by comp
+OK @[rcomb] theorem r_Calc_Gen_rdA {f0 : γ → Option LogicUnity.TrackA.Raw.Pat → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey → ℕ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {a1 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a3 : γ → ℕ} {a4 : γ → ℕ} {a5 : γ → Option Bool} {a6 : γ → Option LogicUnity.TrackA.Raw.Pat} {a7 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a8 : γ → ℕ} {a9 : γ → LogicUnity.TrackA.Raw.Pat} {a10 : γ → ℕ} (h0 : RC F (fun p : γ × ((Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) (h8 : RC F I R a8) (h9 : RC F I R a9) (h10 : RC F I R a10) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rdA (f0 c) (a1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) (a8 c) (a9 c) (a10 c) := by 
+  have k : RC F (fun p : γ × ((List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (ℕ) × (ℕ) × (Option Bool) × (Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rdA (f0 p.1) p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2.1 p.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair (h3.pair (h4.pair (h5.pair (h6.pair (h7.pair (h8.pair (h9.pair h10)))))))))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_Gen_rdT {f0 : γ → Option LogicUnity.TrackA.Raw.Pat → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey → ℕ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {a1 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a3 : γ → ℕ} {a4 : γ → ℕ} {a5 : γ → ℕ} {a6 : γ → Option LogicUnity.TrackA.Raw.Pat} {a7 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a8 : γ → ℕ} {a9 : γ → LogicUnity.TrackA.Raw.Pat} {a10 : γ → ℕ} (h0 : RC F (fun p : γ × ((Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) (h8 : RC F I R a8) (h9 : RC F I R a9) (h10 : RC F I R a10) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rdT (f0 c) (a1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) (a8 c) (a9 c) (a10 c) := by 
+  have k : RC F (fun p : γ × ((List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (ℕ) × (ℕ) × (ℕ) × (Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rdT (f0 p.1) p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2.1 p.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair (h3.pair (h4.pair (h5.pair (h6.pair (h7.pair (h8.pair (h9.pair h10)))))))))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_Gen_shutT {a0 : γ → ℕ} {f1 : γ → Bool → Option LogicUnity.TrackA.Raw.Pat → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey → ℕ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {a2 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a4 : γ → Bool} {a5 : γ → Option LogicUnity.TrackA.Raw.Pat} {a6 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a7 : γ → ℕ} {a8 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((Bool) × (Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) (h8 : RC F I R a8) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.shutT (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) (a8 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_wordT {a0 : γ → ℕ} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a2 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a4 : γ → ℕ} {a5 : γ → Bool} {a6 : γ → Option LogicUnity.TrackA.Raw.Pat} {a7 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a8 : γ → ℕ} {a9 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) (h8 : RC F I R a8) (h9 : RC F I R a9) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wordT (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) (a8 c) (a9 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (ℕ) × (Bool) × (Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wordT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2.1 p.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.2.1
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair (h5.pair (h6.pair (h7.pair (h8.pair h9))))))))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Calc_Gen_boundsT : Computable fun p : (List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.boundsT p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_Calc_Gen_rowT {a0 : γ → ℕ} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a4 : γ → ℕ} {a5 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowT (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_readT : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readT p.1 p.2.1 p.2.2 := by comp_rec fun p => p.2.1
+OK @[rcomp] theorem c_Calc_Gen_treeD : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeD p.1 p.2 := by comp
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF]):
+  @[rcomp] theorem c_Calc_Gen_treeG : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 (List.length #0.2 + 1) #0.2
+
+
+OK @[rcomp] theorem c_DotCrossRootGapCompile_name : Computable fun p : (ℕ) × (NONote) => @LogicUnity.CrossRepo.DotCrossRootGapCompile.name p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_toE : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.toE p := by comp
+SKIP LogicUnity.CrossRepo.PointerCover.Stack.Expr.brecOn_1.go: dependent function argument
+OK theorem m_Calc_lastStage : (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Expr)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.lastStage p.2) ∧ (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Cnf)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.lastSum p.2) := fix_two (fun p => tsz p.2) (fun p => tsz (show LogicUnity.CrossRepo.PointerCover.Stack.Cnf from p.2)) (by rel_mut) (by rel_mut)
+OK @[rcomp] theorem c_Calc_lastStage : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Expr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.lastStage p := RC.plain ((m_Calc_lastStage (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).1.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomp] theorem c_Calc_lastSum : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Cnf) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.lastSum p := RC.plain ((m_Calc_lastStage (F:=fun _ : Unit => ()) (I:=fun _ : Unit => True) (R:=fun _ _ => True)).2.sub ((RC.const ()).pair RC.id) (fun _ _ => trivial) fun _ _ _ _ => trivial)
+OK @[rcomb] theorem r_Calc_Trial_run {α0 : Type} [Primcodable α0] {f1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Trial α0} {a2 : γ → ℕ} (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => (f1 p.1 ).run p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Trial.run α0 (f1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Walk_done : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.done p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_pick : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.pick p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Walk_navStep : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.navStep p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Walk_nav : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.nav p.1 p.2.1 p.2.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Walk_lessRun : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.lessRun p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_Walk_lessC {a0 : γ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F I R a1) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.lessC (a0 c) (a1 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Walk_earlierR {a0 : γ → ℕ} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Line} {n : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.earlierR (a0 c) (a1 c) (a2 c) (a3 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Walk_chooseBaseR {a0 : γ → ℕ} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Line} {n : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.chooseBaseR (a0 c) (a1 c) (a2 c) (a3 c)).run (n c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Line) × (ℕ)) => I p.1) (fun p => R p.1) fun p => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.chooseBaseR p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1).run p.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.2.1.length
+  exact k.sub (RC.id.pair (h0.pair (h1.pair (h2.pair (h3.pair hn))))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Walk_debitR {a0 : γ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → List LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F I R a1) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.debitR (a0 c) (a1 c)).run (n c) := by rel
+OK @[rcomp] theorem c_Calc_countIn : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.countIn p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_collectDigits : Computable fun p : (List LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.collectDigits p := by comp_rec fun p => p.length
+OK @[rcomp] theorem c_BOPath_Above_Product_back : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.back p.1 p.2 := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_feed {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.feed (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Walk_spendStepR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat × List LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.spendStepR (f0 c) (a1 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Walk_spendR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → List LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.spendR (f0 c) (a1 c) (a2 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Calc_writeAtPair {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.writeAtPair (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Walk_passStepR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.passStepR (f0 c) (a1 c) (a2 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Walk_passR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.passR (f0 c) (a1 c) (a2 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Calc_scanAt {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.scanAt (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Calc_padded : Computable fun p : (List LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.padded p := by comp
+OK @[rcomb] theorem r_Walk_afterScanR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → List LogicUnity.TrackA.Raw.Pat} {a4 : γ → LogicUnity.TrackA.Raw.Pat × Bool} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.afterScanR (f0 c) (a1 c) (a2 c) (a3 c) (a4 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Walk_runScanR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.TrackA.Raw.Pat} {a4 : γ → List LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.runScanR (f0 c) (a1 c) (a2 c) (a3 c) (a4 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Walk_runMoveR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.TrackA.Raw.Pat} {a4 : γ → List LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.runMoveR (f0 c) (a1 c) (a2 c) (a3 c) (a4 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Walk_recordR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Result} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Result} {a4 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Letters} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.recordR (f0 c) (a1 c) (a2 c) (a3 c) (a4 c)).run (n c) := by rel
+OK @[rcomp] theorem c_ONote_sub : Computable fun p : (ONote) × (ONote) => @ONote.sub p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomb] theorem r_Calc_cutP {f0 : γ → ONote → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ONote} {a3 : γ → ONote} (h0 : RC F (fun p : γ × ((ONote)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.cutP (f0 c) (a1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat) × (ONote) × (ONote)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.cutP (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => tsz p.2.2.2
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Calc_smallTower : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.smallTower p := by comp
+OK @[rcomp] theorem c_Calc_towerExp : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.towerExp p := by comp_rec fun p => p
+OK @[rcomp] theorem c_Calc_cutT : Computable fun p : (ℕ) × (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.cutT p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Calc_lev : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.lev p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Calc_cutOf : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.cutOf p := by comp
+OK @[rcomp] theorem c_Calc_putLetter : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Result) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Letters) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.putLetter p.1 p.2.1 p.2.2 := by comp
+OK theorem m_Calc_Gen_writeC {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) : (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (ℕ)) => I p.1) (fun p => R p.1) fun p => (@LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.writeC (f0 p.1) p.2.1).run p.2.2) ∧ (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (ℕ)) => I p.1) (fun p => R p.1) fun p => (@LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.writeCS (f0 p.1) p.2.1).run p.2.2) := fix_two (fun p => tsz p.2.1) (fun p => tsz (show LogicUnity.CrossRepo.PointerCover.Stack.Cnf from p.2.1)) (by rel_mut) (by rel_mut)
+OK @[rcomb] theorem r_Calc_Gen_writeC {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Expr} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.writeC (f0 c) (a1 c)).run (n c) := (m_Calc_Gen_writeC h0).1.sub (RC.id.pair (h1.pair hn)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_Gen_writeCS {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.writeCS (f0 c) (a1 c)).run (n c) := (m_Calc_Gen_writeC h0).2.sub (RC.id.pair (h1.pair hn)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Walk_nameFor {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.nameFor (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Walk_atRootR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.atRootR (f0 c) (a1 c) (a2 c)).run (n c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_idxNameC {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Expr} {a2 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.idxNameC (f0 c) (a1 c) (a2 c)).run (n c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_nameC : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameC p.1 p.2 := by comp
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeC (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.BOPath.Above.Product.stem, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG]):
+  @[rcomp] theorem c_Calc_Gen_treeC : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeC p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 ((List.drop 3 #0.2).length + 1) (List.drop 3 #0.2)
+
+
+OK @[rcomp] theorem c_DotCrossRootJunkWord_coloredCNF : Computable fun p : (LogicUnity.CrossRepo.PointerCover.Stack.Script) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.coloredCNF p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_DotCrossRootJunkWord_wordNote : Computable fun p : (LogicUnity.CrossRepo.DotCrossRootJunkWord.Word) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.wordNote p := by comp
+OK @[rcomp] theorem c_DotCrossRootJunkWord_noMOK : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.noMOK p := by comp
+OK @[rcomp] theorem c_DotCrossRootJunkWord_label : Computable fun p : (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.label p := by comp
+OK @[rcomp] theorem c_DotCrossRootJunkWord_colorWord : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.colorWord p := by comp
+OK @[rcomp] theorem c_DotCrossRootJunkWord_compileState : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.compileState p := by comp
+OK @[rcomp] theorem c_DotCrossRootJunkWord_noteFor : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.noteFor p := by comp
+OK @[rcomp] theorem c_Compose_Tm_push : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.push p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_digs : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.digs p := by comp_rec fun p => tsz p
+OK @[rcomb] theorem r_Compose_Tm_termName {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.termName (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_DotCrossRootJunkWord_clearName : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.DotCrossRootJunkWord.clearName p.1 p.2 := by comp
+OK @[rcomp] theorem c_DotCrossRootGapTermParse_noteOf : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.DotCrossRootGapTermParse.noteOf p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_DotCrossRootGapTermParse_absorbedIndex : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.DotCrossRootGapTermParse.absorbedIndex p.1 p.2 := by comp
+OK @[rcomp] theorem c_DotCrossRootGapTermParse_fullIndex : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.DotCrossRootGapTermParse.fullIndex p.1 p.2 := by comp
+OK @[rcomb] theorem r_DotCrossRootGapTermParse_extraCut {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.DotCrossRootGapTermParse.extraCut (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_DotCrossRootGapTermParse_cutAtG {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.DotCrossRootGapTermParse.cutAtG (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_DotCrossRootGapTermParse_expoG {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.DotCrossRootGapTermParse.expoG (f0 c) (a1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.DotCrossRootGapTermParse.expoG (f0 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_Gen_atomL {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option NONote} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a3 : γ → Option LogicUnity.TrackA.Raw.Pat} {a4 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a5 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a6 : γ → ℕ} {a7 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.atomL (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_shutL {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option NONote} {f1 : γ → Bool → Option LogicUnity.TrackA.Raw.Pat → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey → ℕ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {a2 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a4 : γ → Bool} {a5 : γ → Option LogicUnity.TrackA.Raw.Pat} {a6 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a7 : γ → ℕ} {a8 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((Bool) × (Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) (h8 : RC F I R a8) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.shutL (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) (a8 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_wordL {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option NONote} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a2 : γ → List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a4 : γ → ℕ} {a5 : γ → Bool} {a6 : γ → Option LogicUnity.TrackA.Raw.Pat} {a7 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {a8 : γ → ℕ} {a9 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) (h7 : RC F I R a7) (h8 : RC F I R a8) (h9 : RC F I R a9) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wordL (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) (a7 c) (a8 c) (a9 c) := by 
+  have k : RC F (fun p : γ × ((List LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SCand) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (ℕ) × (Bool) × (Option LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.wordL (f0 p.1) (f1 p.1) p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2.1 p.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.1 p.2.2.2.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.1
+  exact k.sub (RC.id.pair (h2.pair (h3.pair (h4.pair (h5.pair (h6.pair (h7.pair (h8.pair h9)))))))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_Gen_rowL {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option NONote} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Op} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {a4 : γ → ℕ} {a5 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowL (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_readL {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option NONote} {a2 : γ → ℕ} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readL (f0 c) (f1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readL (f0 p.1) (f1 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h2.pair h3)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Calc_Gen_treeL {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option NONote} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeL (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_pickQ : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pickQ p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_navQ : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.navQ p.1 p.2.1 p.2.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Calc_Gen_endpointQ : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.endpointQ p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_pathQ : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pathQ p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_leafQ : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafQ p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_validBound : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.validBound p := by comp
+OK @[rcomp] theorem c_Walk_tapeFuel : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.tapeFuel p := by comp
+OK @[rcomp] theorem c_Calc_Gen_rowsFuel : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowsFuel p := by comp
+OK @[rcomp] theorem c_Calc_Gen_budget : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.budget p := by comp
+OK @[rcomp] theorem c_Calc_Gen_smallQ : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.smallQ p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_Gen_treeT : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeT p := by comp
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF]):
+  @[rcomp] theorem c_Calc_Gen_descT : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0 + 1) #0
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT, NONote]):
+  @[rcomp] theorem c_Calc_Gen_lowTm : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0 + 1) #0
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm, LogicUnity.TrackA.Raw.Row]):
+  @[rcomp] theorem c_Calc_Gen_gapT : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.2 + 1) #0.2
+
+
+OK @[rcomp] theorem c_DotCrossRootGapTerm_botG : Computable fun p : (Option NONote) => @LogicUnity.CrossRepo.DotCrossRootGapTerm.botG p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapTerm_towG : Computable fun p : (Option NONote) × (ℕ) => @LogicUnity.CrossRepo.DotCrossRootGapTerm.towG p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_DotCrossRootGapTerm_pTG : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.DotCrossRootGapTerm.pTG p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_DotCrossRootGapTerm_pTapeG : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.DotCrossRootGapTerm.pTapeG p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapTerm_digsG : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.DotCrossRootGapTerm.digsG p := by comp_rec fun p => tsz p
+OK @[rcomb] theorem r_DotCrossRootGapTerm_termNameG {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.DotCrossRootGapTerm.termNameG (f0 c) (a1 c) (a2 c) := by rel
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapN (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.BOPath.Above.Product.stem, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT]):
+  @[rcomp] theorem c_Calc_Gen_gapN : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapN p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.2 + 1) #0.2
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeC, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapN]):
+  @[rcomp] theorem c_Calc_Gen_clauseK : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 ((List.drop 3 #0.2).length + 1) (List.drop 3 #0.2)
+
+
+OK @[rcomp] theorem c_Walk_cwalk : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (List LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.cwalk p.1 p.2 := by comp_rec fun p => p.2.length
+OK @[rcomp] theorem c_Calc_Gen_isName : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.isName p := by comp
+OK @[rcomp] theorem c_Calc_Gen_cutNm : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr) × (LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutNm p.1 p.2 := by comp
+OK @[rcomb] theorem r_Walk_nameOfCut {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr → Bool} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.nameOfCut (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Walk_lessB {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.lessB (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_Compose_lst : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.lst p.1 p.2 := by comp_rec fun p => p.1
+BLOCK b5
+BLOCK b6
+OK @[rcomp] theorem c_Compose_pureName : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.pureName p.1 p.2 := by comp
+FAIL ONote.repr (needs []):
+  @[rcomp] theorem c_ONote_repr : Computable fun p : (ONote) => @ONote.repr p := by 
+[comp_rec fun p => tsz p] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+FAIL NONote.repr (needs [NONote, ONote.repr]):
+  @[rcomp] theorem c_NONote_repr : Computable fun p : (NONote) => @NONote.repr p := by 
+[comp] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+OK @[rcomp] theorem c_Compose_lowT : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.lowT p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_blockName : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.blockName p.1 p.2 := by comp
+OK @[rcomp] theorem c_RawIsolatedProduct_omegaPointer : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RawIsolatedProduct.omegaPointer p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_suitable : Computable fun p : (LogicUnity.TrackA.Raw.Row) => @LogicUnity.TrackA.Raw.suitable p := by comp
+OK @[rcomp] theorem c_Calc_stableOK : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.stableOK p := by comp
+OK @[rcomp] theorem c_Calc_highOK : Computable fun p : (LogicUnity.TrackA.Raw.Row) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.highOK p := by comp
+OK @[rcomp] theorem c_Calc_shellOK : Computable fun p : (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.shellOK p := by comp
+OK @[rcomp] theorem c_Calc_isolatedOK : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.isolatedOK p := by comp
+OK @[rcomb] theorem r_Walk_timesOmegaR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.timesOmegaR (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_omegaName {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.omegaName (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Compose_unLift : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.unLift p.1 p.2 := by comp
+OK @[rcomp] theorem c_RawFrozenSuffixCopy_inflate : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RawFrozenSuffixCopy.inflate p.1 p.2 := by comp
+OK @[rcomb] theorem r_Walk_joinR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.joinR (f0 c) (a1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.joinR (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.2.1.length
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Walk_addR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.addR (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Compose_sumAt {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.sumAt (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_TrackA_Raw_comp : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) × (List ℕ) => @LogicUnity.TrackA.Raw.comp p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_chainXs : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) × (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.chainXs p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => p.2.2.1
+OK @[rcomp] theorem c_TrackA_Raw_fullcomp : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.TrackA.Raw.fullcomp p.1 p.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_M : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.M p := by comp
+OK @[rcomp] theorem c_Compose_childOf : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.childOf p := by comp
+OK @[rcomb] theorem r_Walk_backR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.backR (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Compose_backName {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.backName (f0 c) (a1 c) (a2 c) := by rel
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Trial.run (needs []):
+  @[rcomb] theorem r_Calc_Trial_run {α0 : Type} [Primcodable α0] {f1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Trial α0} {a2 : γ → ℕ} (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => (f1 p.1 ).run p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Trial.run α0 (f1 c) (a2 c) := by 
+[rel] `r_Calc_Trial_run` has already been declared
+
+OK @[rcomp] theorem c_Calc_omegaLetter : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.omegaLetter p := by comp_rec fun p => p
+SKIP NONote.mk: instance argument
+OK @[rcomp] theorem c_Calc_smallMul : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.SmallCode) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.SmallCode) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.smallMul p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_smallPow : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.SmallCode) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.SmallCode) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.smallPow p.1 p.2 := by comp
+OK @[rcomp] theorem c_Calc_smallDiag : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.SmallCode) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.smallDiag p := by comp
+OK @[rcomp] theorem c_Calc_smallRead : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.smallRead p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Calc_smallAt : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.smallAt p := by comp
+OK @[rcomp] theorem c_Walk_smallTestR : Computable fun p : (NONote) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.smallTestR p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Walk_pickR : Computable fun p : (NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.pickR p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_pickQ : Computable fun p : (NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.pickQ p.1 p.2 := by comp
+OK @[rcomb] theorem r_Walk_smallTrialQ {a0 : γ → NONote} {n : γ → ℕ} (h0 : RC F I R a0) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.smallTrialQ (a0 c)).run (n c) := by rel
+OK theorem m_Walk_writeExprQ {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) : (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Expr) × (ℕ)) => I p.1) (fun p => R p.1) fun p => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.writeExprQ (f0 p.1) p.2.1).run p.2.2) ∧ (RC F (fun p : γ × ((LogicUnity.CrossRepo.PointerCover.Stack.Cnf) × (ℕ)) => I p.1) (fun p => R p.1) fun p => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.writeSumQ (f0 p.1) p.2.1).run p.2.2) := fix_two (fun p => tsz p.2.1) (fun p => tsz (show LogicUnity.CrossRepo.PointerCover.Stack.Cnf from p.2.1)) (by rel_mut) (by rel_mut)
+OK @[rcomb] theorem r_Walk_writeExprQ {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Expr} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.writeExprQ (f0 c) (a1 c)).run (n c) := (m_Walk_writeExprQ h0).1.sub (RC.id.pair (h1.pair hn)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Walk_writeSumQ {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.PointerCover.Stack.Cnf} {n : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (hn : RC F I R n) : RC F I R fun c => (@LogicUnity.CrossRepo.RoadCrossRoot.Walk.writeSumQ (f0 c) (a1 c)).run (n c) := (m_Walk_writeExprQ h0).2.sub (RC.id.pair (h1.pair hn)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Walk_transMixedQ {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.transMixedQ (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Compose_leafName : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.leafName p.1 p.2 := by comp
+OK @[rcomb] theorem r_Joint_leafJ {f0 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Joint.Clause} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Joint.leafJ (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Joint_compJ {f0 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Joint.Clause} {a1 : γ → ℕ} {a2 : γ → ℕ} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Joint.compJ (f0 c) (a1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Joint.compJ (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Joint_nameJ {f0 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Joint.Clause} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2.1 p.2.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Joint.nameJ (f0 c) (a1 c) (a2 c) := by rel
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey, LogicUnity.CrossRepo.PointerCover.Stack.Cnf]):
+  @[rcomp] theorem c_Calc_Gen_Sp_key : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key p := by 
+[comp_rec fun p => tsz p] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  #0.2.2.1.desc
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.big (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key]):
+  @[rcomp] theorem c_Calc_Gen_Wd_big : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.big p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.markS (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.big]):
+  @[rcomp] theorem c_Calc_Gen_markS : Computable fun p : (ℕ) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd)) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.markS p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey, LogicUnity.CrossRepo.PointerCover.Stack.Cnf]):
+  @[rcomp] theorem c_Calc_Gen_Tr_desc : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc p := by 
+[comp_rec fun p => tsz p] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.1.2.2.2.1.key
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.isPureT (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc]):
+  @[rcomp] theorem c_Calc_Gen_isPureT : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.isPureT p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  Calc.Gen.Tr.desc #0
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.spsAt (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.isPureT]):
+  @[rcomb] theorem r_Calc_Gen_spsAt {f0 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.spsAt (f0 c) (a1 c) (a2 c) := by 
+[rel] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  #0.2.desc
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT (needs [LogicUnity.TrackA.Raw.Pat]):
+  @[rcomb] theorem r_Calc_Gen_scanT {a0 : γ → ℕ} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr} {a2 : γ → ℕ} {a3 : γ → ℕ} {a4 : γ → LogicUnity.TrackA.Raw.Pat} {a5 : γ → List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd)} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT (a0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) := by 
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.1
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.2.1.length
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (List (ℕ × LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd))) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT p.2.1 (f1 p.1) p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2 := by rel_rec fun p => p.2.2.2.2.2.length
+  exact k.sub (RC.id.pair (h0.pair (h2.pair (h3.pair (h4.pair h5))))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.key in
+  #0.2.2.key
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.max (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc]):
+  @[rcomp] theorem c_Calc_Gen_Wd_max : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.max p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc in
+  #0.2.2.desc
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT (needs [LogicUnity.TrackA.Raw.Pat]):
+  @[rcomp] theorem c_Calc_Gen_guessT : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT p.1 p.2.1 p.2.2 := by 
+[comp_rec fun p => p.2.1] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_rec fun p => p.1] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_rec fun p => p.2.2.length] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_lex (fun p => p.2.1) (fun p => p.1)] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+[comp_lex (fun p => p.2.1) (fun p => p.2.2.length)] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanT in
+  Calc.Gen.scanT #0.1.1 (Calc.Gen.guessT #0.1.1 #0.2)
+    ((List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+          (List.take (List.length #0.1.2.2 - 2) #0.1.2.2)).length +
+      1)
+    (4 + ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4))
+    (List.drop ((Option.map (fun r => List.getD r.1 3 0) (List.dropLast #0.1.2.2).getLast?).getD 0 - 4)
+      (List.take (List.length #0.1.2.2 - 2) #0.1.2.2))
+    []
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.desc]):
+  @[rcomp] theorem c_Calc_Gen_treeF : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 (List.length #0.2 + 1) #0.2
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF]):
+  @[rcomp] theorem c_Calc_Gen_treeG : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 (List.length #0.2 + 1) #0.2
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeC (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.BOPath.Above.Product.stem, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeG]):
+  @[rcomp] theorem c_Calc_Gen_treeC : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeC p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 ((List.drop 3 #0.2).length + 1) (List.drop 3 #0.2)
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeF]):
+  @[rcomp] theorem c_Calc_Gen_descT : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0 + 1) #0
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT, NONote]):
+  @[rcomp] theorem c_Calc_Gen_lowTm : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0 + 1) #0
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lowTm, LogicUnity.TrackA.Raw.Row]):
+  @[rcomp] theorem c_Calc_Gen_gapT : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT p := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.2 + 1) #0.2
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapN (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.BOPath.Above.Product.stem, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT]):
+  @[rcomp] theorem c_Calc_Gen_gapN : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapN p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.2 + 1) #0.2
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeC, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapN]):
+  @[rcomp] theorem c_Calc_Gen_clauseK : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.1 ((List.drop 3 #0.2).length + 1) (List.drop 3 #0.2)
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameK (needs [LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK]):
+  @[rcomp] theorem c_Calc_Gen_nameK : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameK p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.2.1 ((List.drop 3 #0.2.2).length + 1) (List.drop 3 #0.2.2)
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafN (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameK, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.BOPath.Above.Product.stem]):
+  @[rcomp] theorem c_Calc_Gen_leafN : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafN p.1 p.2 := by 
+[comp] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.2 + 1) #0.2
+
+
+OK @[rcomb] theorem r_Compose_Te_bot {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → Option ℕ} (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.bot (ℕ) (f1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Compose_Te_top : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.top (ℕ) p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_Te_vsEps : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.vsEps (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Te_cmp : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.cmp (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Te_split : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.split (ℕ) p := by comp
+OK @[rcomp] theorem c_Compose_Te_cons : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.cons (ℕ) p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Te_place : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.place (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Te_add : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.add (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Te_pow : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.pow (ℕ) p := by comp
+OK @[rcomp] theorem c_Compose_Te_eT : Computable fun p : (Option ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.eT (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Compose_Te_findN : Computable fun p : (Option ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.findN (ℕ) (Nat.instLinearOrder) p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => p.2.2.1
+OK @[rcomp] theorem c_Compose_Te_sz : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.sz (ℕ) p := by comp_rec fun p => tsz p
+OK @[rcomb] theorem r_Compose_Te_tow {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → Option ℕ} {a3 : γ → ℕ} (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.tow (ℕ) (f1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((Option ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.tow (ℕ) (f1 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.2
+  exact k.sub (RC.id.pair (h2.pair h3)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Compose_Te_sub : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.sub (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomb] theorem r_Compose_Te_pT {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} {a4 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ} (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) (h4 : RC F I R a4) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.pT (ℕ) (Nat.instLinearOrder) (f2 c) (a3 c) (a4 c) := by 
+  have k : RC F (fun p : γ × ((ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.pT (ℕ) (Nat.instLinearOrder) (f2 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h3.pair h4)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Compose_Te_pTape {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ} (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.pTape (ℕ) (Nat.instLinearOrder) (f2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Compose_Te_digs {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ} (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.digs (ℕ) (Nat.instLinearOrder) (f2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.digs (ℕ) (Nat.instLinearOrder) (f2 p.1) p.2 := by rel_rec fun p => tsz p.2
+  exact k.sub (RC.id.pair h3) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Compose_Te_nameT {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f3 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a4 : γ → ℕ} {a5 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ} (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f3 p.1 p.2) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.nameT (ℕ) (Nat.instLinearOrder) (f2 c) (f3 c) (a4 c) (a5 c) := by rel
+OK @[rcomp] theorem c_normN : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @normN p.1 p.2 := by comp_rec fun p => tsz p.2
+OK @[rcomb] theorem r_Walk_cmpE {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.cmpE (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_Compose_Te_lead : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.lead (ℕ) p := by comp
+OK @[rcomp] theorem c_Compose_Te_mulPow : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.mulPow (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Te_mulGo : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.mulGo (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp_rec fun p => tsz p.2
+OK @[rcomp] theorem c_Compose_Te_mulT : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.mulT (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Te_powStep : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.powStep (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Te_powGo : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.powGo (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp_rec fun p => tsz p.2
+OK @[rcomp] theorem c_Compose_Te_opowT : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.opowT (ℕ) (Nat.instLinearOrder) p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Op_on : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Op) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Op.on (ℕ) (Nat.instLinearOrder) p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Compose_codeCand : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.codeCand p := by comp
+OK @[rcomp] theorem c_Compose_cand : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.cand p := by comp
+OK @[rcomb] theorem r_Compose_opR {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Op} {a3 : γ → ℕ} {a4 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a5 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.opR (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_selfA {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a2 : γ → ℕ} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.selfA (f0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Calc_Gen_cutA {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {a2 : γ → ℕ} {a3 : γ → ℕ} {a4 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Compose.Op} {a5 : γ → LogicUnity.TrackA.Raw.Pat} {a6 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) (h4 : RC F I R a4) (h5 : RC F I R a5) (h6 : RC F I R a6) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutA (f0 c) (f1 c) (a2 c) (a3 c) (a4 c) (a5 c) (a6 c) := by rel
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr]):
+  @[rcomb] theorem r_Calc_Gen_blkNm {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm (f0 c) (a1 c) (a2 c) (a3 c) := by 
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.1.2.2.2 + 1) #0.1.2.2.2
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.1.2.2.2 + 1) #0.1.2.2.2
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.2.2.length
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.1.2.2.2 + 1) #0.1.2.2.2
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_lex (fun p => p.2.2.1) (fun p => p.2.1)
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.1.2.2.2 + 1) #0.1.2.2.2
+
+[
+  have k : RC F (fun p : γ × ((ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_lex (fun p => p.2.2.1) (fun p => p.2.2.2.length)
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT 60 (List.length #0.1.2.2.2 + 1) #0.1.2.2.2
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseC (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseK, LogicUnity.TrackA.Raw.Row, LogicUnity.CrossRepo.BOPath.Above.Product.stem, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blkNm]):
+  @[rcomb] theorem r_Calc_Gen_clauseC {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseC (f0 c) (a1 c) (a2 c) := by 
+[rel] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT (a1 #0) ((List.drop 3 (a2 #0)).length + 1) (List.drop 3 (a2 #0))
+
+
+FAIL LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameCl (needs [LogicUnity.TrackA.Raw.Pat, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clauseC]):
+  @[rcomb] theorem r_Calc_Gen_nameCl {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameCl (f0 c) (a1 c) (a2 c) := by 
+[rel] rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.guessT in
+  Calc.Gen.guessT #0.2.1 ((List.drop 3 #0.2.2).length + 1) (List.drop 3 #0.2.2)
+
+

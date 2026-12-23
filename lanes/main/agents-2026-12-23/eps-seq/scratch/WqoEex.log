@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.seed_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.core_om' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.point_om' depends on axioms: [propext, Classical.choice, Quot.sound]

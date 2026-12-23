@@ -1,0 +1,42 @@
+.olean serialization took 149ms
+[([3, 4, 5, 6], 1), ([0, 1, 2, 5, 6, 7], 3)]
+type checking took 7.41s
+5 [59]
+type checking took 5.58s
+5 [60]
+type checking took 2.48s
+5 [50]
+type checking took 718ms
+5 [40]
+type checking took 170ms
+5 [30]
+5 [10]
+type checking took 263ms
+21 [40]
+type checking took 110ms
+21 [43]
+16 [40]
+32 [33]
+cumulative profiling times:
+	.olean serialization 149ms
+	attribute application 0.235ms
+	compilation (IR) 0.923ms
+	compilation (LCNF base) 15.2ms
+	compilation (LCNF impure) 4.04ms
+	compilation (LCNF mono) 5.2ms
+	do element elaborator 5.59ms
+	elaboration 41ms
+	fix level params 0.153ms
+	instantiate metavars 0.35ms
+	interpretation 1.29ms
+	let-to-have transformation 0.327ms
+	linting 50.9ms
+	module linting 0.00237ms
+	overlappingInstancesLinter 4.21ms
+	parsing 4.26ms
+	process pre-definitions 17.5ms
+	share common exprs 0.612ms
+	tactic execution 3.21ms
+	tacticAnalysis 9.63ms
+	type checking 16.9s
+	typeclass inference 30.6ms

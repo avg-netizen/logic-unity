@@ -1,0 +1,116 @@
+{
+"name_or_difference": [
+"open LogicUnity.CrossRepo.MeasureDependentMitchell",
+"open LogicUnity.CrossRepo.SubtleOmega",
+"open LogicUnity.CrossRepo.TriplesMeasureSeeds",
+"universe u",
+"variable {Ω : Type u}",
+"variable [LinearOrder Ω]"
+],
+"predecessor_iff": [
+"open LogicUnity.CrossRepo.MeasureDependentMitchell",
+"open LogicUnity.CrossRepo.SubtleOmega",
+"universe u",
+"variable {Ω : Type u}",
+"variable [LinearOrder Ω]"
+],
+"mitchell_wellfounded": [
+"open LogicUnity.CrossRepo.MeasureDependentMitchell",
+"universe u"
+],
+"small_agreement": [
+"open LogicUnity.CrossRepo.CoiterateSmallMeasures",
+"open Cardinal",
+"open LogicUnity.CrossRepo.SubtleOmega",
+"open LogicUnity.CrossRepo.RnKunenCoiterationFodor",
+"universe u",
+"universe v",
+"variable {θ : Cardinal.{u}}",
+"variable {Ω₁ : Type v}",
+"variable {Ω₂ : Type v}",
+"variable [LinearOrder Ω₁]",
+"variable [LinearOrder Ω₂]"
+],
+"countable_agreement": [
+"open LogicUnity.CrossRepo.CoiterateSmallMeasures",
+"open LogicUnity.CrossRepo.SubtleOmega",
+"open LogicUnity.CrossRepo.RnKunenCoiterationFodor",
+"universe v",
+"variable {Ω₁ : Type v}",
+"variable {Ω₂ : Type v}",
+"variable [LinearOrder Ω₁]",
+"variable [LinearOrder Ω₂]"
+],
+"agreement_is_automatic": [
+"open LogicUnity.CrossRepo.DotMeasureGuardedComparison",
+"open scoped Cardinal",
+"open SubtleOmega",
+"open CoiterateSmallMeasures",
+"universe v",
+"variable {Ω : Type v}",
+"variable {Λ : Type v}",
+"variable [LinearOrder Ω]",
+"variable [LinearOrder Λ]",
+"variable {θ : Cardinal.{0}}"
+],
+"guarded_first_stage": [
+"open LogicUnity.CrossRepo.DotMeasureGuardedComparison",
+"open scoped Cardinal",
+"open SubtleOmega",
+"open MeasureDependentMitchell",
+"open CoiterateSmallMeasures",
+"open RnKunenCoiterationFodor",
+"open DotMeasureGuardedDepth",
+"universe v",
+"variable {Ω : Type v}",
+"variable {Λ : Type v}",
+"variable [LinearOrder Ω]",
+"variable [LinearOrder Λ]",
+"variable {θ : Cardinal.{0}}",
+"variable {μ : Type}",
+"variable {ν : Type}",
+"variable (env : μ→DepMeasureName Ω)",
+"variable (env' : ν→DepMeasureName Λ)"
+],
+"guarded_pair": [
+"open LogicUnity.CrossRepo.DotMeasureGuardedComparison",
+"open scoped Cardinal",
+"open SubtleOmega",
+"open MeasureDependentMitchell",
+"open CoiterateSmallMeasures",
+"open RnKunenCoiterationFodor",
+"open DotMeasureGuardedDepth",
+"universe v",
+"variable {θ : Cardinal.{0}}"
+],
+"depth_separates": [
+"open LogicUnity.CrossRepo.SubtleOmega",
+"open LogicUnity.CrossRepo.MeasureDependentMitchell",
+"universe u"
+],
+"rank_at_least": [
+"open LogicUnity.CrossRepo.MitchellRankTransfinite",
+"open LogicUnity.CrossRepo.SubtleOmega (NormalMeasure)",
+"universe u",
+"variable {Ω : Type u}",
+"variable [LinearOrder Ω]",
+"variable [WellFoundedLT Ω]"
+],
+"rank_exactly": [
+"open LogicUnity.CrossRepo.MitchellRankTransfinite",
+"open LogicUnity.CrossRepo.SubtleOmega (NormalMeasure)",
+"universe u",
+"variable {Ω : Type u}",
+"variable [LinearOrder Ω]",
+"variable [WellFoundedLT Ω]"
+],
+"rank_finite": [
+"open LogicUnity.CrossRepo.MitchellRankTransfinite",
+"open LogicUnity.CrossRepo.SubtleOmega (NormalMeasure)",
+"open LogicUnity.CrossRepo.MeasureDependentMitchell",
+"universe u",
+"variable {Ω : Type u}",
+"variable [LinearOrder Ω]",
+"variable [WellFoundedLT Ω]"
+]
+}

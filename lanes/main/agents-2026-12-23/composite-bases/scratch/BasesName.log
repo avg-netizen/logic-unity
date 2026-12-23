@@ -1,0 +1,8 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameB_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameB_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameB_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.compositeAt_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.CompositeAt.ranked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

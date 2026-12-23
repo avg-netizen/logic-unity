@@ -1,0 +1,7 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo-2/scratch/OpsLiftGap.lean:72:49: warning: Variable name `i` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lift_names'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.bad_levels' depends on axioms: [propext, Classical.choice, Quot.sound]

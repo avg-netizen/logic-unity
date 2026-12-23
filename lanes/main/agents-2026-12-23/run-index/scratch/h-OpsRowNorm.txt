@@ -1,0 +1,10 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsCoefFun
+
+/-!
+# CROSS-ROOT: in the chain cones the number of rows of a tape bounds the argument from which its rank is passed
+
+No bound on the rank here: the statements hold for all tapes of the chain cones.
+* **`prefix_max`**: `A` a prefix of a tape `W` of a cone: among the tapes of the cone with at most `|A|` rows and rank below that of `W`, `A` has the largest rank.
+* **`call_rows_ge`**: call `k` of a limit tape of a chain cone has at least `k+3` rows. **`rows_entry`**: a tape of a chain cone with at most `k+2` rows and rank below a limit `w` has rank below `w[k]`.
+* **`CNam.down_rows`**: the descent with index `k` passes through the rank of every tape with at most `k+2` rows. **`run_lt_all`**: so `run_lt_rows` holds for all ranks.
+-/

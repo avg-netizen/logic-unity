@@ -1,0 +1,54 @@
+== low: 9 rows
+  fastD: false  ms 13
+  gapR: true  ms 4
+  asmIR: false  ms 3
+  cone: false  ms 1
+  leafCF: true  ms 14
+== seed; seed: 13 rows
+  fastD: true  ms 123
+  gapR: false  ms 132
+  asmIR: false  ms 13
+  cone: false  ms 1
+  leafCF: true  ms 124
+== seed; atom^2: 10 rows
+  fastD: true  ms 117
+  gapR: false  ms 123
+  asmIR: false  ms 114
+  cone: true  ms 1
+  leafCF: true  ms 1
+== seed; atom*seed: 14 rows
+  fastD: false  ms 198
+  gapR: false  ms 208
+  asmIR: false  ms 16
+  cone: false  ms 3
+  leafCF: false  ms 5126
+== seed; seed*atom: 14 rows
+  fastD: true  ms 299
+  gapR: false  ms 311
+  asmIR: false  ms 14
+  cone: false  ms 1
+  leafCF: true  ms 301
+== seed; seed*seed: 18 rows
+  fastD: false  ms 732
+  gapR: false  ms 754
+  asmIR: false  ms 16
+  cone: false  ms 2
+  leafCF: false  ms 26262
+== seed; pow seed atom: 14 rows
+  fastD: false  ms 297
+  gapR: false  ms 308
+  asmIR: false  ms 14
+  cone: false  ms 2
+  leafCF: false  ms 5003
+== seed; pow atom seed: 14 rows
+  fastD: false  ms 78
+  gapR: false  ms 89
+  asmIR: false  ms 13
+  cone: false  ms 1
+  leafCF: false  ms 4754
+== seed; pow seed seed: 18 rows
+  fastD: false  ms 487
+  gapR: false  ms 505
+  asmIR: false  ms 17
+  cone: false  ms 2
+  leafCF: false  ms 70789

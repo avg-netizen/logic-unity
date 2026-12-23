@@ -1,0 +1,164 @@
+######## RoadCrossRootOpsIndex 
+theorem ww_lt : (ω:O)^(ω:O) < ε₀
+theorem om_mul (hy : y < ω^(ω:O)) : ω*y < ω^(ω:O)
+theorem om_pow (e : O) : (ω:O)*ω^e = ω^(1+e)
+theorem om_tail (h : r < ω^(e+1)) : ω*r < ω^(1+e+1)
+theorem exp_fin (h : (ω:O)^e < ω^(ω:O)) : ∃ n : ℕ, e = n
+theorem fin_comm (n : ℕ) : (1:O)+n = n+1
+theorem om_lim (h : y ≠ 0) : IsSuccLimit ((ω:O)*y)
+/-- The sequence of `ω·(y+1)`. -/
+theorem seq_succ (h : y+1 < ω^(ω:O)) (n : ℕ) : T0 (ω*(y+1)) n = ω*y+((2^(n+1) : ℕ) : O)
+/-- The sequence of `ω·y` for a limit `y`. -/
+theorem seq_lim (h : y < ω^(ω:O)) (l : IsSuccLimit y) (n : ℕ) : T0 (ω*y) n = ω*T0 y n
+/-- In a chain cone the sequence is `T0`. -/
+theorem seq_T0 (h : x < ε₀) (hx : x ≤ ceilingAt (stage εF i)) (l : IsSuccLimit x) (n : ℕ) : coneSeq (family epsStep i) x n = T0 x n
+/-- One stretch of copy steps and one drop. -/
+def oneDrop (m : ℕ) : ℕ := chainS m+1
+/-- Everything up to the next call of a limit tape. -/
+def toCall (m : ℕ) : ℕ := oneDrop^[m+1] m
+/-- One call and everything up to the next one. -/
+def callStep (m : ℕ) : ℕ := toCall (callB 1 m)
+theorem oneDrop_mono : Monotone oneDrop
+theorem lt_oneDrop (m : ℕ) : m < oneDrop m
+theorem drops_mono (l : m ≤ n) (h : j ≤ k) : oneDrop^[j] m ≤ oneDrop^[k] n
+theorem toCall_mono : Monotone toCall
+theorem callStep_mono : Monotone callStep
+theorem le_callB (m : ℕ) : m ≤ callB 1 m
+theorem le_callStep (m : ℕ) : m ≤ callStep m
+/-- **The run with one charge for each call**: rank `ω·y + n`, `y < ω^ω`. -/
+theorem run_fin (hy : y < ω^(ω:O)) (w : Reaches (family epsStep i) P) (ex : ω*y+(n:O) = x) (r : HasRankRaw P x) (hk : k ≤ m) (hP : P.length ≤ m) :
+    runK 1 1 P ⟨x,r⟩ k ≤ hG callStep T0 y (oneDrop^[n+1] m)
+/-- `F_(i+2)` as a function on numbers. -/
+noncomputable def FF (i : ℕ) : ℕ → ℕ := fO T0 ((i+2 : ℕ) : O)
+theorem fin0 (i : ℕ) : (i:O) < ε₀
+theorem FF_ge (i n : ℕ) : n < FF i n
+theorem FF_mono (i : ℕ) : Monotone (FF i)
+theorem FF_succ (i n : ℕ) : FF (i+1) n = (FF i)^[n+1] n
+theorem FF_zero (n : ℕ) : FF 0 n + 1 = 2^(n+1)*(n+1)
+theorem FF_le_iter (p : 1 ≤ q) (i n : ℕ) : FF i n ≤ (FF i)^[q] n
+theorem FF_iter (h : j ≤ k) (l : m ≤ n) (i : ℕ) : (FF i)^[j] m ≤ (FF i)^[k] n
+theorem FF_up (h : i ≤ j) (n : ℕ) : FF i n ≤ FF j n
+theorem FF_up_iter (h : i ≤ j) (k n : ℕ) : (FF i)^[k] n ≤ (FF j)^[k] n
+theorem drops_bound (j m : ℕ) : oneDrop^[j] m + 2 ≤ (m+2)^(2^j)
+/-- **Everything between two calls costs two iterates of `F_2`.** -/
+theorem toCall_FF (m : ℕ) : toCall m ≤ (FF 0)^[2] m
+theorem callB_FF (h : 1 ≤ m) : callB 1 m ≤ (FF 0)^[2] m
+theorem callStep_FF (h : 1 ≤ m) : callStep m ≤ (FF 0)^[4] m
+theorem hG_low (h : x < ε₀) (n : ℕ) : n ≤ hG callStep T0 x n
+/-- **At `ω^i`: four iterates of `F_(i+2)`.** -/
+theorem power_FF (i : ℕ) (p : 1 ≤ n) : hG callStep T0 (ω^(i:O)) n ≤ (FF i)^[4] n
+/-- Below `ω^(i+1)`: four iterates for each term. -/
+theorem rank_FF (h : y < ω^((i:O)+1)) (p : 1 ≤ N) : hG callStep T0 y N ≤ (FF i)^[4*tmO y] N
+/-- The number of terms of `ω·y + n`. -/
+theorem terms_om (hy : y < ω^(ω:O)) (n : ℕ) : tmO (ω*y+(n:O)) = tmO y+n
+/-- Every ordinal below ω^ω is `ω·y + n`, and `y < ω^i` if it is below `ω^(i+1)`. -/
+theorem om_div (h : x < ω^(ω:O)) : ∃ (y : O) (n : ℕ), x = ω*y+(n:O) ∧ y < ω^(ω:O) ∧ ∀ i : ℕ, x < ω^((i:O)+1) → y < ω^(i:O)
+theorem fast_FF (i : ℕ) : fast ((i+2) • (1:CNam)) = FF i
+/-- **Upper bound at rank `ω^e`, `e = i+1 ≥ 1`**: six iterates of `F_(e+1)` at `m = max k |P|`. Every step counts. -/
+theorem run_index (w : Reaches (family epsStep j) P) (r : HasRankRaw P (ω^((i+1 : ℕ):O))) (k : ℕ) :
+    runK 1 1 P ⟨_,r⟩ k ≤ (fast ((i+2) • (1:CNam)))^[6] (max k P.length)
+/-- **Upper bound at every rank below `ω^(e+1)`, `e = i+1 ≥ 1`**: `4·|P|` iterates of `F_(e+1)`, and `F_(e+2)` at `4·m`. -/
+theorem run_index_all (w : Reaches (family epsStep j) P) (r : HasRankRaw P x) (h : x < ω^((i+2 : ℕ):O)) (k : ℕ) :
+    runK 1 1 P ⟨_,r⟩ k ≤ (fast ((i+2) • (1:CNam)))^[4*P.length] (max k P.length) ∧ runK 1 1 P ⟨_,r⟩ k ≤ fast ((i+3) • (1:CNam)) (4*max k P.length)
+theorem hPow_ge (e n : ℕ) : n ≤ hPow e n
+theorem hPow_mono (e : ℕ) : Monotone (hPow e)
+theorem hPow_one (n : ℕ) : hPow 1 n = n+2^(n+1)
+/-- **`F_(e+1) ≤ H_(ω^e)`** for finite `e = i+2 ≥ 2`, at every argument. -/
+theorem index_pow (i n : ℕ) : FF (i+1) n ≤ hPow (i+2) n
+/-- **Lower bound at every rank `x` with `log x = e`**: `F_(e+1) k ≤ run` for `e = i+2 ≥ 2`, and `k + 2^(k+1) ≤ run` for `e = 1`; already when only rule 3 counts, and hence when every step counts. -/
+theorem run_index_low (w : Reaches (family epsStep j) P) (r : HasRankRaw P x) (k : ℕ) :
+    (∀ i : ℕ, ω^((i+2 : ℕ):O) ≤ x → x < ω^((i+3 : ℕ):O) → fast ((i+3) • (1:CNam)) k ≤ runK 0 0 P ⟨_,r⟩ k) ∧
+    (ω ≤ x → x < ω^(2:O) → k+2^(k+1) ≤ runK 0 0 P ⟨_,r⟩ k) ∧ runK 0 0 P ⟨_,r⟩ k ≤ runK 1 1 P ⟨_,r⟩ k
+/-- **So the index `e` is not enough**, `e = i+2`: no fixed number `q` of iterates of `F_e` bounds the runs from `k ≥ q`. -/
+theorem run_index_sharp (w : Reaches (family epsStep j) P) (r : HasRankRaw P (ω^((i+2 : ℕ):O))) (h : q ≤ k) :
+    (fast ((i+2) • (1:CNam)))^[q] k < runK 0 0 P ⟨_,r⟩ k
+/-- The run of the literal tape of rank `ω^e`; rule 4 raises the counter by `d`. -/
+def runPow (d : ℕ) : ℕ → ℕ → ℕ
+  | 0, k => k+1
+  | e+1, k => (runPow d e)^[2^(k+1)] (k+d)
+theorem chain_ptr (e : ℕ) : stem ++ chainN (e+1) = omegaPointer (Above.leaf++chainN e)
+/-- **The runs of the literal tapes, exactly**, for every way of counting. -/
+theorem run_chainN (e : ℕ) (r : Ranked (stem++chainN e)) (k : ℕ) : runK t d (stem++chainN e) r k = runPow d e k
+######## RoadCrossRootOpsRowNorm 
+/-- **A prefix has the largest rank for its number of rows**, among the tapes of the cone below the longer tape. -/
+theorem prefix_max (h : Root N) (wW : Reaches N W) (rW : HasRankRaw W w) (pre : A <+: W) (ra : HasRankRaw A a)
+    (wQ : Reaches N Q) (rQ : HasRankRaw Q x) (l : x < w) (len : Q.length ≤ A.length) : x ≤ a
+theorem stem_in (i : ℕ) : stem <+: family epsStep i
+/-- A limit tape of a chain cone has at least four rows. -/
+theorem limit_four (w : Reaches (family epsStep i) W) (c : Raw.case W = .limit) : 4 ≤ W.length
+/-- **Call `k` has at least `k+3` rows.** -/
+theorem call_rows_ge (w : Reaches (family epsStep i) W) (c : Raw.case W = .limit) (e : rawStep W k = some Q) : k+3 ≤ Q.length
+/-- **The number of rows as a norm**: a tape with at most `k+2` rows and rank below a limit tape has rank below call `k` of that tape. -/
+theorem rows_entry (wW : Reaches (family epsStep i) W) (c : Raw.case W = .limit) (rW : HasRankRaw W w)
+    (wP : Reaches (family epsStep i) P) (rP : HasRankRaw P x) (l : x < w) (len : P.length ≤ k+2) (e : rawStep W k = some Q) (rQ : HasRankRaw Q y) : x < y
+/-- In names: the rank of a tape with at most `k+2` rows is below entry `k` of every limit name above it. -/
+theorem fs_rows (wP : Reaches (family epsStep i) P) (rP : HasRankRaw P v.ord) (l : v < z) (c : z.kindC = .limit) (len : P.length ≤ k+2) : v < fs z k
+/-- **The descent with index `k` passes through the rank of every tape with at most `k+2` rows**, and through its successor. -/
+theorem down_rows (wP : Reaches (family epsStep i) P) (rP : HasRankRaw P v.ord) (l : v ≤ u) (len : P.length ≤ k+2) : Down k u v
+theorem down_rows_next (wP : Reaches (family epsStep i) P) (rP : HasRankRaw P v.ord) (l : v < u) (len : P.length ≤ k+2) : Down k u (v+1)
+/-- **From the number of rows of the smaller tape on, the functions of the tapes of the chain cones are ordered as the ranks**, for all ranks. -/
+theorem run_lt_all (wp : Reaches (family epsStep i) P) (wq : Reaches (family epsStep j) Q) (r : HasRankRaw P x) (s : HasRankRaw Q y) (l : x < y)
+    (hn : P.length ≤ n+2) :
+    runK 0 0 P ⟨_,r⟩ n < runK 0 0 Q ⟨_,s⟩ n ∧ (1 ≤ n → fastT ⟨P,_,r⟩ n < fastT ⟨Q,_,s⟩ n) ∧ slowT ⟨P,_,r⟩ n < slowT ⟨Q,_,s⟩ n
+######## RoadCrossRootOpsLongest 
+/-- A tape of a chain cone with rank `x < ρ` and at most `L` rows. -/
+def InRows (ρ : O) (L : ℕ) (P : Pat) (x : O) : Prop := (∃ i, Reaches (family epsStep i) P) ∧ HasRankRaw P x ∧ x < ρ ∧ P.length ≤ L
+/-- **The largest final counter.** -/
+noncomputable def longest (t d : ℕ) (ρ : O) (L k : ℕ) : ℕ := sSup {m | ∃ P x, ∃ h : InRows ρ L P x, m = runK t d P ⟨x,h.2.1⟩ k}
+theorem base_cone (i : ℕ) : Reaches (family epsStep i) base
+theorem longest_bdd (t d : ℕ) (ρ : O) (L k : ℕ) : BddAbove {m | ∃ P x, ∃ h : InRows ρ L P x, m = runK t d P ⟨x,h.2.1⟩ k}
+/-- `longest` is attained, and no run is longer. -/
+theorem longest_max (hρ : 0 < ρ) (hL : 2 ≤ L) (t d k : ℕ) :
+    (∃ P x, ∃ h : InRows ρ L P x, longest t d ρ L k = runK t d P ⟨x,h.2.1⟩ k) ∧ ∀ P x (h : InRows ρ L P x), runK t d P ⟨x,h.2.1⟩ k ≤ longest t d ρ L k
+/-- `M` is the largest rank of a tape of a chain cone with at most `L` rows and rank below `ρ`. -/
+def TopRows (ρ : O) (L : ℕ) (M : CNam) : Prop := (∃ P, InRows ρ L P M.ord) ∧ ∀ P x, InRows ρ L P x → x ≤ M.ord
+/-- **A chain of prefixes in all cones with ranks up to `ρ`** gives the largest ranks. -/
+theorem top_chain {A : ℕ → Pat} {a : ℕ → O} (hw : ∀ i n, Reaches (family epsStep i) (A n)) (ha : ∀ n, HasRankRaw (A n) (a n)) (pre : ∀ n, A n <+: A (n+1))
+    (mono : StrictMono a) (lt : ∀ n, a n < ρ) (sup : ∀ x < ρ, ∃ n, x < a n) {M : CNam} (hM : M.ord = a n) (hL : (A n).length = L) : TopRows ρ L M
+/-- The tapes of the towers. -/
+def towerT : ℕ → Pat
+  | 0 => stem
+  | m+1 => stem ++ tow none m
+theorem tv_none : ∀ m, tv none m = tt (m+1)
+theorem towerT_len : ∀ m, (towerT m).length = m+3
+theorem towerT_rank : ∀ m, HasRankRaw (towerT m) (tt (m+1))
+theorem towerT_pre : ∀ m, towerT m <+: towerT (m+1)
+theorem towerT_cone (i : ℕ) : ∀ m, Reaches (family epsStep i) (towerT m)
+/-- **Below ε₀ the tower of height `L-2` is the largest rank**, `L = m+3`. -/
+theorem top_eps0 {M : CNam} (m : ℕ) (hM : M.ord = tt (m+1)) : TopRows ε₀ (m+3) M
+/-- The tapes of `ε_(ω^m)`. -/
+def wPowN (m : ℕ) : NONote := ⟨.oadd (ONote.ofNat m) 1 0,by haveI := ONote.nf_ofNat m; exact ONote.NF.oadd_zero _ _⟩
+theorem wPowN_repr (m : ℕ) : (wPowN m).repr = ω^(m:O)
+def epsW (m : ℕ) : Pat := stem ++ Product.sequence rootZero (Product.placed epsStep (finitePowerBlocks m) (slot rootZero)) 1
+theorem bot_wPowN (m : ℕ) : stem ++ bot (some (wPowN m)) = epsW m
+theorem wPowN_low (m : ℕ) : (wPowN m).repr < (ω:O)^(ω:O)
+theorem epsW_rank (m : ℕ) : HasRankRaw (epsW m) (ε_ (ω^(m:O)))
+theorem epsW_len (m : ℕ) : (epsW m).length = m+8
+theorem epsW_pre (m : ℕ) : epsW m <+: epsW (m+1)
+theorem epsW_cone (i m : ℕ) : Reaches (family epsStep i) (epsW m)
+/-- **Below `ε_(ω^ω)` the largest rank is `ε_(ω^(L-8))`**, `L = m+8`. -/
+theorem top_low {M : CNam} (m : ℕ) (hM : M.ord = ε_ (ω^(m:O))) : TopRows powerLimit (m+8) M
+/-- **Without a bound on the rank**: the first `L` rows of a chain root have the largest rank. -/
+theorem top_all {M : CNam} (hL : 2 ≤ L) (hi : L < (family epsStep i).length) (hM : HasRankRaw ((family epsStep i).take L) M.ord) : TopRows (PointerCover.Stack.height εF) L M
+theorem name_of (w : Reaches (family epsStep i) P) (r : HasRankRaw P x) : ∃ u : CNam, u.ord = x
+/-- **Only rule 3 counts: the longest run is `H_M`**, for `k ≥ L-2`. -/
+theorem longest_name (T : TopRows ρ L M) (hL : 2 ≤ L) (hk : L ≤ k+2) : longest 0 0 ρ L k = hardy M k
+/-- **The same for the fast-growing functions of the tapes**: `F_M` is the largest, and it is attained. -/
+theorem longest_fast (T : TopRows ρ L M) (hk : L ≤ k+2) :
+    (∀ P x (h : InRows ρ L P x), fastT ⟨P,x,h.2.1⟩ k ≤ fast M k) ∧ ∃ P, ∃ h : InRows ρ L P M.ord, fastT ⟨P,_,h.2.1⟩ k = fast M k
+theorem down_odown (hu : u.ord ≤ ceilingAt (stage εF i)) (D : Down k u v) : ODown (coneSeq (family epsStep i)) k u.ord v.ord
+/-- The common upper bound. -/
+theorem longest_hG (T : TopRows ρ L M) (hL : 2 ≤ L) (k : ℕ) : ∃ i, M.ord ≤ ceilingAt (stage εF i) ∧
+    longest 1 1 ρ L k ≤ hG chainG (coneSeq (family epsStep i)) M.ord (chainS (max k L))
+/-- **Every step counts**: between `H_M` and `F_M`, for all `k`. -/
+theorem longest_all (T : TopRows ρ L M) (hL : 2 ≤ L) (inf : ω ≤ M.ord) (k : ℕ) :
+    hardy M k ≤ longest 1 1 ρ L k ∧ longest 1 1 ρ L k + 4 ≤ fast M (chainS (max k L)+4)
+/-- **Below ε₀, `L = n+3` rows**: `F` at the tower of height `n = L-3` from below (all `n`, `k`), and from above for `n ≥ 2` at a changed argument. -/
+theorem longest_tower {v : CNam} (n : ℕ) (hv : v.ord = tt n) (k : ℕ) :
+    fast v k ≤ longest 1 1 ε₀ (n+3) k ∧ (2 ≤ n → 2^(longest 1 1 ε₀ (n+3) k + 4) ≤ fast v (2^(chainS (max k (n+3))+4)))
+/-- **Below `ε_(ω^ω)`, `L = m+8` rows**, `M = ε_(ω^m)`: `H_M k` exactly (rule 3 counts, `k ≥ L-2`), and between `H_M k` and `F_M (S+4)` when every step counts. -/
+theorem longest_low (m : ℕ) (hM : M.ord = ε_ (ω^(m:O))) (k : ℕ) :
+    (m+6 ≤ k → longest 0 0 powerLimit (m+8) k = hardy M k) ∧
+    hardy M k ≤ longest 1 1 powerLimit (m+8) k ∧ longest 1 1 powerLimit (m+8) k + 4 ≤ fast M (chainS (max k (m+8))+4)
+/-- The first values below ε₀ when rule 3 counts: `k+1` for 3 rows, `k+2^(k+1)` for 4 rows. -/
+theorem longest_small (k : ℕ) : (1 ≤ k → longest 0 0 ε₀ 3 k = k+1) ∧ (2 ≤ k → longest 0 0 ε₀ 4 k = k+2^(k+1))

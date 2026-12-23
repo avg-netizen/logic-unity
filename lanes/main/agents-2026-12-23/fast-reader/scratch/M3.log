@@ -1,0 +1,7 @@
+12 false calls 194 rd 13 sm 0 word 36 A 2 T 9 383 ms
+18 false calls 728 rd 19 sm 0 word 99 A 14 T 38 1253 ms
+mix 16 false calls 632 rd 17 sm 0 word 110 A 6 T 37 306 ms
+mix 24 false calls 5852 rd 25 sm 0 word 586 A 42 T 240 850 ms
+mix 32 false calls 32566 rd 33 sm 0 word 2502 A 138 T 1050 3565 ms
+mix 45 false calls 143906 rd 46 sm 0 word 7901 A 394 T 3516 18112 ms
+mix 46 true calls 20053 rd 7 sm 0 word 797 A 36 T 425 2979 ms

@@ -1,0 +1,4 @@
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.LastTerm : ℕ → ℕ → ONote → Prop
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.LastPow : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝ →
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝ → Prop
+Joint EXIT 0 in 2 s

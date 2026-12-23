@@ -1,0 +1,31 @@
+Cl2x.lean:433:95: warning: 'done' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cl2x.lean:609:8: warning: declaration uses `sorry`
+Cl2x.lean:616:8: warning: declaration uses `sorry`
+Cl2x.lean:625:8: warning: declaration uses `sorry`
+Cl2x.lean:636:8: warning: declaration uses `sorry`
+Cl2x.lean:650:8: warning: declaration uses `sorry`
+Cl2x.lean:665:8: warning: declaration uses `sorry`
+Cl2x.lean:683:8: warning: declaration uses `sorry`
+Cl2x.lean:701:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Cl2x.lean:721:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Cl2x.lean:743:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Cl2x.lean:766:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Cl2x EXIT 1 in 56 s

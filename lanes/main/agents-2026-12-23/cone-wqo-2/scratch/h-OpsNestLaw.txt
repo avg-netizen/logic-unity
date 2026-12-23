@@ -1,0 +1,8 @@
+import OpsNestSeq
+/-!
+# CROSS-ROOT: depth and number of a row
+
+* `dep g n`: the depth of row `n` in the tree of the main references `pt`; `lvl g t`: the level of a head; `num W g n`: 0 for `R`, 1 for `N`, the level of the label plus 1 for `S`, `W+2` for `K` and `F`, `W+3` for `V`.
+* `WL W g n`: between a label `t` and a row `S t z` there are only rows with at least the number of that row (on the path, and before it).
+* **`NL.cop`**: a copy of rows, as rules 4 and 5 make it, keeps `SL (dep g) (num W g)` and `WL`.
+-/

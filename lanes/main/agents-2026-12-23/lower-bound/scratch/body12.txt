@@ -1,0 +1,50 @@
+
+/-- **Two calls beat one.** The joint class saves `2q+1` rows at this rank. -/
+theorem two_save (q : ℕ) : Saves (twF q) (2*q+1) := by
+  obtain ⟨L,l,_,_,_,o,s,r,_⟩ := two_calls q
+  refine .of (twF_att q) (by omega) o s r ?_
+  rw [l,(tapeS_good (twF_att q)).2.2.1,L]; omega
+
+/-- **Really more than one call.** For `q ≥ 16` every tape that is one call away from a flat tape of the class of this rank has more rows than `twP q`, which
+is two calls away from the shortest one; and no tape that leads to such a tape by any number of calls has less than `(39+3q)/3` rows. -/
+theorem two_beat_one {q : ℕ} {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ (twF q).repr)) (t : TreeIn Q) (f : FlatTape Q) :
+    (16 ≤ q → Unary P Q → (twP q).length < P.length) ∧ (Relation.ReflTransGen Unary P Q → (twP q).length ≤ P.length+9) := by
+  have L := (two_calls q).1
+  have l := (two_calls q).2.1
+  refine ⟨fun hq u => ?_,fun c => ?_⟩
+  · rcases call_floor (twF_att q) v s r u t f with k|k <;> omega
+  · have := calls_third (twF_att q) (by omega) v s r c t f
+    omega
+
+/-- The shortest tape of the class at `ε_f`: in the class, flat, of the least length `6 + wN eC f`. So the bounds above speak of tapes that exist. -/
+theorem class_flat {f : NONote} (h : Att (.low f)) : ∃ Q, TreeIn Q ∧ FlatTape Q ∧ HasRankRaw Q (ε_ f.repr) ∧ Q.length = 6+wN eC f.1 ∧
+    ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ f.repr) → Q.length ≤ Q'.length := by
+  obtain ⟨_,b,e,low⟩ := tapeS_good h
+  have d' := tS_desc (D:=.low f) (by simp [Desc.Ok]) h
+  exact ⟨_,⟨_,rfl,tS (.low f),rfl,by rw [d']; rfl⟩,tapeS_flat h,b.rank,e,fun Q' t r => e ▸ low Q' t r⟩
+
+/-! ## The earlier statements, with a tape of the class at the same rank -/
+
+/-- **No bound**, both classes occupied: `tower_gap` with the two tapes written out. -/
+theorem tower_gap_both (n : ℕ) : ∃ (f : NONote) (P Q : Pat), OrdZ P ∧ Stable P ∧ HasRankRaw P (ε_ f.repr) ∧ ¬ TreeIn P ∧ TreeIn Q ∧ HasRankRaw Q (ε_ f.repr) ∧
+    P.length+n ≤ Q.length ∧ ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ f.repr) → Q.length ≤ Q'.length := by
+  obtain ⟨f,d,hd,⟨P,o,s,r,no,l⟩,⟨Q,t,rq,lq⟩,low⟩ := tower_gap n
+  exact ⟨f,P,Q,o,s,r,no,t,rq,by omega,fun Q' a b => lq ▸ low Q' a b⟩
+
+/-- **Below `ω^ω`**, `low_save` with the two tapes written out. -/
+theorem low_save_both {f : NONote} (l : f.repr < (ω:O)^(ω:O)) (h1 : f.repr ≠ ω) (h2 : f.repr ≠ (ω:O)^(2:O)) : ∃ P Q : Pat,
+    OrdZ P ∧ Stable P ∧ HasRankRaw P (ε_ f.repr) ∧ TreeIn Q ∧ HasRankRaw Q (ε_ f.repr) ∧ P.length < Q.length ∧
+    ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ f.repr) → Q.length ≤ Q'.length := by
+  obtain ⟨d,hd,⟨P,o,s,r,_,lp⟩,⟨Q,t,rq,lq⟩,low⟩ := low_save l h1 h2
+  exact ⟨P,Q,o,s,r,t,rq,by omega,fun Q' a b => lq ▸ low Q' a b⟩
+
+/-- **The tapes with 8 and 10 rows**: the class has tapes of the same ranks, with 9 and 11 rows and not less. -/
+theorem tapes_both : (∃ Q, TreeIn Q ∧ HasRankRaw Q (ε_ ((ω:O)^(ω:O))) ∧ Q.length = 9 ∧ ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ ((ω:O)^(ω:O))) → 9 ≤ Q'.length) ∧
+    ∃ Q, TreeIn Q ∧ HasRankRaw Q (ε_ ((ω:O)^((ω:O)^(ω:O)))) ∧ Q.length = 11 ∧ ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ ((ω:O)^((ω:O)^(ω:O)))) → 11 ≤ Q'.length := by
+  constructor
+  · obtain ⟨Q,t,_,r,l,_⟩ := class_flat (towF_att 1)
+    rw [show towF (1+2) = towF 3 from rfl,show (towF 3).repr = (ω:O)^(ω:O) from tow3] at r
+    exact ⟨Q,t,r,l.trans (by decide),tape8_joint.2.2.2.2.2.2⟩
+  · obtain ⟨Q,t,_,r,l,_⟩ := class_flat (towF_att 2)
+    rw [show towF (2+2) = towF 4 from rfl,show (towF 4).repr = (ω:O)^((ω:O)^(ω:O)) by rw [towF_succ]; exact congrArg _ tow3] at r
+    exact ⟨Q,t,r,l.trans (by decide),tape10_joint.2.2.2.2.2.2⟩

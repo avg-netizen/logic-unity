@@ -1,0 +1,27 @@
+P : Pat
+n : ℕ
+e : List.length P + 1 = n
+n3 : 3 ≤ n
+len : List.length (P ++ [sR n]) = n
+this : List.take (n + 1 - n) (List.drop (n - 1) (P ++ [sR n])) = [sR n]
+a0 : 0 < n
+a1 : 1 < n
+a2 : 2 < n
+⊢ (match
+      Option.map (fun s => (s, 2))
+        (if n = 0 then none
+        else
+          match some 0,
+            match some 1,
+              match if n = 0 then none else some 2, some [n + 1, n + 1 + (n + 1) - n] with
+              | some y, some ys => some (y :: ys)
+              | x, x_1 => none with
+            | some y, some ys => some (y :: ys)
+            | x, x_1 => none with
+          | some y, some ys => some (y :: ys)
+          | x, x_1 => none),
+      some [] with
+    | some y, some ys => some (y :: ys)
+    | x, x_1 => none) =
+    some [sR (n + 1)]
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/unstable-roots/scratch/B1x.lean:60:8: warning: declaration uses `sorry`

@@ -1,0 +1,17 @@
+{
+"pa_step_descends": "LogicUnity.CrossRepo.PaUseGentzenDescent.gentzenOrd_step_lt d",
+"pa_consistent": "LogicUnity.CrossRepo.PaUseGentzenDescent.pa_consistent_of_eps0_wf hwf",
+"weakbase_chain": "LogicUnity.CrossRepo.WeakbaseOrdinalFreeHelpers.rca0_weakbase_chain M",
+"weakbase_push": "LogicUnity.CrossRepo.WeakbaseOrdinalFreeHelpers.push_computableFrom a",
+"weakbase_induction": "LogicUnity.CrossRepo.WeakbaseOrdinalFreeHelpers.rca0_delta0_ind a P χ B _hχ _hB _hiff h0 hstep",
+"compiler_jump": "LogicUnity.CrossRepo.CompilerUniformJump.jumpOp_exact S hq hlt",
+"compiler_exact": "LogicUnity.CrossRepo.CompilerUniformJump.compileAll_exact",
+"compiler_onto": "LogicUnity.CrossRepo.CompilerUniformJump.covers_phi_two_zero hx",
+"compiler_order": "LogicUnity.CrossRepo.CompilerUniformJump.compileAll_comparator_preserved ha hb ba bb",
+"doubletree_terms_fail": "LogicUnity.CrossRepo.DoubleTreeReqTermRankMono.reqTermCover_not_rank_monotone",
+"doubletree_no_labels": "LogicUnity.CrossRepo.DoubleTreeReqTermRankMono.no_wqo_gEmb_rank_monotone R hwqo",
+"doubletree_runs_rank": "LogicUnity.CrossRepo.DoubleTreeLoggedSync.loggedFull_synchronized_rank h hp hq",
+"doubletree_runs_wqo": "LogicUnity.CrossRepo.DoubleTreeLoggedSync.loggedFull_synchronized_wqo_copyInv k seq hinv",
+"doubletree_runs_wqo_one": "LogicUnity.CrossRepo.DoubleTreeLoggedSync.loggedFull_synchronized_wqo_one",
+"doubletree_runs_not_wqo": "LogicUnity.CrossRepo.DoubleTreeLoggedAntichain.loggedFull_synchronized_not_wqo k hk"
+}

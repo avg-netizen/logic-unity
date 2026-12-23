@@ -1,0 +1,3 @@
+CLASH LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.one_repr | LogicUnity.CrossRepo.RoadCrossRootPlainWit | LogicUnity.CrossRepo.RoadCrossRootWqoEex | same type false
+CLASH LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.LastTerm | LogicUnity.CrossRepo.RoadCrossRootUniqTall | LogicUnity.CrossRepo.RoadCrossRootWqoFseg | same type false
+4159 project modules, 172759 names; 2 clashes, 142 harmless repetitions of a theorem

@@ -1,0 +1,50 @@
+! Four notes at their stopping points: A-R1493, A-R1494, A-R1564, A-R1587
+! ROADMAP.md lists them in the row MEASURE, DOUBLETREE, COMPILER, COITERATE, PA-USE, WEAKBASE.
+! The audit of the stages had not read their statements. They need no large cardinal hypothesis.
+## PA-USE (A-R1493)
+The calculus `Deriv` is defined in the module. Its axiom rule takes every list of literals that is true
+for all values of the variables. That is more than the axioms of arithmetic, and whether a list is such
+an axiom is not decided by a program.
+@ PaUseGentzenDescent gentzenOrd_step_lt pa_step_descends
+Each step lowers the height of a derivation of the empty sequent. Both are defined without ordinals.
+@ PaUseGentzenDescent pa_consistent_of_eps0_wf pa_consistent
+If the order on the codes below ε₀ is well-founded, the empty sequent has no derivation.
+#raw pa_raw.lean
+## WEAKBASE (A-R1494)
+`RCA0Model` is a family of functions on ℕ closed under computation from a member. By a theorem cited
+from the literature these are the ω-models of RCA₀. No derivation in the formal system is given.
+@ WeakbaseOrdinalFreeHelpers rca0_weakbase_chain weakbase_chain
+In each such family: without an infinite path of raw calls there is no descending sequence of
+notations; and three kinds of descending sequences exist together or not at all.
+@ WeakbaseOrdinalFreeHelpers push_computableFrom weakbase_push
+The construction is computable from the given sequence.
+@ WeakbaseOrdinalFreeHelpers rca0_delta0_ind weakbase_induction
+The induction used. Its first three hypotheses, on the form of the predicate, are not needed for the
+conclusion: it is ordinary induction on ℕ.
+#raw wb_raw.lean
+## COMPILER (A-R1564)
+`segmentTop` is φ(2,0). Nothing is said at or above it.
+@ CompilerUniformJump jumpOp_exact compiler_jump
+From an exact code for the epsilon number with index β and any code of value γ the operation gives an
+exact code for the one with index β+ω^γ, as long as the index is below φ(2,0).
+@ CompilerUniformJump compileAll_exact compiler_exact
+One program gives an exact code for every normal term below φ(2,0).
+@ CompilerUniformJump covers_phi_two_zero compiler_onto
+Every ordinal below φ(2,0) is reached.
+@ CompilerUniformJump compileAll_comparator_preserved compiler_order
+The comparison of terms is the comparison of the values of their codes.
+## DOUBLETREE (A-R1587)
+@ DoubleTreeReqTermRankMono reqTermCover_not_rank_monotone doubletree_terms_fail
+The covering relation on request terms does not respect ranks.
+@ DoubleTreeReqTermRankMono no_wqo_gEmb_rank_monotone doubletree_no_labels
+No well-quasi-order on the labels repairs this for the tree embedding of the module.
+@ DoubleTreeLoggedSync loggedFull_synchronized_rank doubletree_runs_rank
+On diagrams that come from actual runs the synchronized covering respects ranks.
+@ DoubleTreeLoggedSync loggedFull_synchronized_wqo_copyInv doubletree_runs_wqo
+It is a well-quasi-order there if copied pins keep their level.
+@ DoubleTreeLoggedSync loggedFull_synchronized_wqo_one doubletree_runs_wqo_one
+With one level it is a well-quasi-order without a condition.
+@ DoubleTreeLoggedAntichain loggedFull_synchronized_not_wqo doubletree_runs_not_wqo
+With two or more levels and no condition it is not. The class of runs in this module has fewer
+conditions than the class of the two theorems before.
+#raw dt_raw.lean

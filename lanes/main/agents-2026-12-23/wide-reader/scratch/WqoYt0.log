@@ -1,0 +1,9 @@
+instDecidableEqAt
+instDecidableEqTm
+fun a b => a.instDecidableEq b
+fun a b => instDecidableEqList a b
+fun a b => instDecidableEqProd a b
+fun a b => instDecidableEqProd a b
+fun a b => Option.instDecidableEq a b
+fun a b => a.instDecidableEq b
+fun a b => instDecidableEqProd a b

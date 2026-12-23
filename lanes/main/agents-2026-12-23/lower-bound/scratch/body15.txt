@@ -1,0 +1,20 @@
+
+/-- The completions keep a stable part. -/
+theorem keep_pre {D z : Pat} (he : D <+: z) (hs : Stable D) :
+    D <+: ((List.range z.length).reverse.filter (fun k => suitable (z.getD k ([],0)).1)).foldl (fun acc k => fullcomp acc (k+1)) z := by
+  apply complete_extends he hs
+  intro k hk hlt
+  have H := (List.mem_filter.mp hk).2
+  obtain ⟨t,rfl⟩ := he
+  simpa [List.getD_eq_getElem?_getD,List.getElem?_append_left hlt] using H
+
+theorem apEntry_low {n x y : ℕ} {t : Row} {l : ℕ} (w : RowAt n (t,l)) (hx : x < t.headD 0) (h : apEntry t l x = some y) : y = x := by
+  rcases apEntry_up w h with ⟨_,e⟩|⟨a,_⟩
+  · exact e
+  · omega
+
+theorem four_root {a b p q : ℕ} (h : a < b) (k : b ≤ p) : apEntry [a,b,p,q] 1 a = some b := by
+  simp only [apEntry,fromEnd]
+  simp only [List.length_cons,List.length_nil,List.getD_cons_succ,List.getD_cons_zero,List.headD_cons,Nat.reduceAdd,Nat.reduceSub]
+  rw [if_neg (by omega),if_neg (by omega),if_pos h,if_pos (by simp)]
+  simp

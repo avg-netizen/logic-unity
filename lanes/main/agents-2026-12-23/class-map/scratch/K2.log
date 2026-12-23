@@ -1,0 +1,29 @@
+K2.lean:50:72: warning: Variable name `U` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+K2.lean:64:8: error: `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.inC_yes` has already been declared
+type checking took 7.63s
+type checking took 10.7s
+cumulative profiling times:
+	attribute application 0.0438ms
+	compilation (IR) 0.134ms
+	compilation (LCNF base) 1.87ms
+	compilation (LCNF impure) 1.11ms
+	compilation (LCNF mono) 1.96ms
+	elaboration 44.1ms
+	fix level params 0.0303ms
+	instantiate metavars 0.108ms
+	let-to-have transformation 0.0405ms
+	linting 12.7ms
+	module linting 0.0023ms
+	overlappingInstancesLinter 0.581ms
+	parsing 0.918ms
+	process pre-definitions 0.804ms
+	share common exprs 0.134ms
+	tactic execution 0.683ms
+	tacticAnalysis 3.16ms
+	type checking 18.3s
+	typeclass inference 2.42ms
+K2 EXIT 1 in 16 s

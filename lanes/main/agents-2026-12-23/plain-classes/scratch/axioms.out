@@ -1,0 +1,113 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:5:81: error: unknown namespace `BOPath.Above.Product`
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.short_eq' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.epsilon_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.index_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Further.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.root_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.note_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.selfAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.nextAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.expo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fur.expoG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.further_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.composed_iff' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.blocksP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.inChain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.gap_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.blocksC_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.blocksC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.over_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.joint_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.wide_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classK_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.ClassP.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.ClassK.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.ClassC.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.class_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classP_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classK_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classC_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.term_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.valP_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classP_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classP_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classP_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.ofName_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.name_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classK_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classK_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classK_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classC_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.named_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Named.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.hasT_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.between_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classC_compare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.classC_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.next_gt' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.jump_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.jump_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.emit_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.emit_point' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.word_items' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fits.nil' depends on axioms: [propext]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fits.snoc' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fits.letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.Fits.point' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.jumps_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.lifted_up' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.written_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.written_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.written_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.five_eq' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.selfs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.reading_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.below_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.overBlock_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.src_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.computed_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.of_computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.computed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.computed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.leaves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Walk.pickT_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Walk.dstep_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:86:16: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.mv`
+  Src
+is not of the form `C ...` or `... → C ...` where C is a constant
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:87:16: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.mv`
+  Src
+is not of the form `C ...` or `... → C ...` where C is a constant
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:88:16: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.mv`
+  Src
+is not of the form `C ...` or `... → C ...` where C is a constant
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:89:24: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  p
+has type `Src` which does not have the necessary form.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:89:31: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  p
+has type `Src` which does not have the necessary form.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:89:130: error(lean.unknownIdentifier): Unknown identifier `epsStep`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:89:142: error(lean.unknownIdentifier): Unknown identifier `stem`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:89:150: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  Src
+has type `Sort ?u.2` which does not have the necessary form.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:90:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  Src
+has type `Sort ?u.2` which does not have the necessary form.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:89:39: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  Src
+has type `Sort ?u.2` which does not have the necessary form.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:91:6: error(lean.unknownIdentifier): Unknown identifier `show'`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:92:6: error(lean.unknownIdentifier): Unknown identifier `show'`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:93:6: error(lean.unknownIdentifier): Unknown identifier `show'`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:94:6: error(lean.unknownIdentifier): Unknown identifier `show'`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Axioms.lean:95:320: error(lean.unknownIdentifier): Unknown identifier `Src.im4`
+Axioms EXIT 1

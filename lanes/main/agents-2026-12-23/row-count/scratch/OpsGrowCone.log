@@ -1,0 +1,9 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/row-count/scratch/OpsGrowCone.lean:144:36: warning: This simp argument is unused:
+  List.idxOf_cons
+
+Hint: Omit it from the simp argument list.
+  simp [̵a̵p̵,̵f̵r̵o̵m̵E̵n̵d̵,̵o̵p̵t̵M̵a̵p̵,̵a̵p̵E̵n̵t̵r̵y̵,̵L̵i̵s̵t̵.̵i̵d̵x̵O̵f̵_̵c̵o̵n̵s̵]̵[̲a̲p̲,̲ ̲f̲r̲o̲m̲E̲n̲d̲,̲ ̲o̲p̲t̲M̲a̲p̲,̲ ̲a̲p̲E̲n̲t̲r̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Nx.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Nx.back' depends on axioms: [propext, Classical.choice, Quot.sound]

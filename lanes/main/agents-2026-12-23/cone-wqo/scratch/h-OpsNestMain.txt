@@ -1,0 +1,11 @@
+import OpsNestEmb
+import LogicUnity.CrossRepo.RoadCrossRootOpsEdgeMain
+/-!
+# CROSS-ROOT: a structural well-quasi-order on the tapes of the chain cones below `C`
+
+The relation `NestEmb` (`OpsNestEmb`) on the tapes of the chain cones, that is, the tapes reached from a base `family epsStep i`.
+* **`nest_rank`**: `NestEmb P Q` implies `rank P ≤ rank Q`, for ranks below `C`.
+* **`nest_wqo`**: in every sequence of such tapes with ranks below one `θ < C` an earlier tape embeds in a later one. The proof uses Kruskal's theorem with the gap condition for finitely many labels, not the ranks.
+* `nest_refl`, `nest_trans`; `nest_names`: the same on names, by their least tapes.
+* `row_order`: for ranks below `C`, the tape of smaller rank is smaller in the lexicographic order of (depth, number) of the rows.
+-/

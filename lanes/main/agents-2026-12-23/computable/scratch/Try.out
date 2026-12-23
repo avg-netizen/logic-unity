@@ -1,0 +1,1271 @@
+Try.lean:27:42: warning: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try.lean:27:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Try.lean:32:42: warning: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try.lean:32:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Try.lean:46:63: error: rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src.im4 in
+  Calc.Src.im4 BOPath.Above.Product.epsStep #0.2
+Try.lean:46:76: error: rc: no rule for LogicUnity.CrossRepo.RoadCrossRoot.Comp.dnQ in
+  dnQ #0.2.2.1.parts (Calc.Gen.hiP (Calc.Gen.wordP (#0.2.2.1.parts (#0.2.2.2 + 1))) (#0.2.2.1.tl (#0.2.2.2 + 1)))
+    (#0.2.2.2 + 1) 0 [] #0.1.2
+[rc] match #0 with
+    | Calc.Gen.Tr.leaf U n => U
+    | Calc.Gen.Tr.src p => Calc.Src.im4 BOPath.Above.Product.epsStep p
+    | U.stub => Calc.innRows U.rows
+    | Calc.Gen.Tr.row o U s w => Calc.Gen.opRows o U.rows (w.den (BOPath.Above.Product.slot U.rows))
+    | Calc.Gen.Tr.big o U X s w => Calc.Gen.opRows o U.rows (w.den (BOPath.Above.Product.slot U.rows))
+[rc] Calc.Gen.Tr.casesOn #0 (fun U n => U) (fun p => Calc.Src.im4 BOPath.Above.Product.epsStep p)
+      (fun U => Calc.innRows U.rows)
+      (fun o U s w => Calc.Gen.opRows o U.rows (w.den (BOPath.Above.Product.slot U.rows))) fun o U X s w =>
+      Calc.Gen.opRows o U.rows (w.den (BOPath.Above.Product.slot U.rows))
+[rc] #0.2.1
+[rc] #0.2
+[rc] Calc.Src.im4 BOPath.Above.Product.epsStep #0.2
+[rc] (match (motive := Calc.Gen.Wd → ℕ → Pat) #0.1 with
+      | Calc.Gen.Wd.one s => s.step
+      | Calc.Gen.Wd.put s X => BOPath.Above.Product.placed s.step X.rows
+      | Calc.Gen.Wd.sm s X n => BOPath.Above.Product.placed s.step X
+      | a.cat b => Calc.two a.den b.den
+      | Calc.Gen.Wd.cap s a => BOPath.Above.Product.capStep a.den
+      | Calc.Gen.Wd.inn s a => Calc.Gen.innStep a.den
+      | Calc.Gen.Wd.ptr s a b => Calc.Gen.ptrStep a.den b.den
+      | Calc.Gen.Wd.ovr s a X n => BOPath.Above.Product.placed a.den X
+      | Calc.Gen.Wd.nst s a b c => Calc.Gen.nestS a.den b.den c.den
+      | Calc.Gen.Wd.hi s w N => if N + 2 ≤ w.wide then Calc.Gen.highS w.parts (w.tl (N + 1)) N else w.den
+      | Calc.Gen.Wd.mk s w p v =>
+        if (w.dS p).isSome = true then fun j =>
+          w.den j ++ Calc.Gen.rowsTo (w.mkpos p j) (j + List.length (w.den j)) (v + 1)
+        else w.den)
+      #0.2
+[rc] #0.1.casesOn (fun s => s.step) (fun s X => BOPath.Above.Product.placed s.step X.rows)
+      (fun s X n => BOPath.Above.Product.placed s.step X) (fun a b => Calc.two a.den b.den)
+      (fun s a => BOPath.Above.Product.capStep a.den) (fun s a => Calc.Gen.innStep a.den)
+      (fun s a b => Calc.Gen.ptrStep a.den b.den) (fun s a X n => BOPath.Above.Product.placed a.den X)
+      (fun s a b c => Calc.Gen.nestS a.den b.den c.den)
+      (fun s w N => if N + 2 ≤ w.wide then Calc.Gen.highS w.parts (w.tl (N + 1)) N else w.den)
+      (fun s w p v =>
+        if (w.dS p).isSome = true then fun j =>
+          w.den j ++ Calc.Gen.rowsTo (w.mkpos p j) (j + List.length (w.den j)) (v + 1)
+        else w.den)
+      #0.2
+[rc] #0.1.casesOn (fun s => s.step #0.2) (fun s X => BOPath.Above.Product.placed s.step X.rows #0.2)
+      (fun s X n => BOPath.Above.Product.placed s.step X #0.2) (fun a b => Calc.two a.den b.den #0.2)
+      (fun s a => BOPath.Above.Product.capStep a.den #0.2) (fun s a => Calc.Gen.innStep a.den #0.2)
+      (fun s a b => Calc.Gen.ptrStep a.den b.den #0.2) (fun s a X n => BOPath.Above.Product.placed a.den X #0.2)
+      (fun s a b c => Calc.Gen.nestS a.den b.den c.den #0.2)
+      (fun s w N => (if N + 2 ≤ w.wide then Calc.Gen.highS w.parts (w.tl (N + 1)) N else w.den) #0.2) fun s w p v =>
+      (if (w.dS p).isSome = true then fun j =>
+          w.den j ++ Calc.Gen.rowsTo (w.mkpos p j) (j + List.length (w.den j)) (v + 1)
+        else w.den)
+        #0.2
+[rc] #0.1
+[rc] #0.2.step #0.1.2
+[rc] #0.2.casesOn (BOPath.Above.Product.epsStep #0.1.2) fun i p q => Calc.Gen.stp i p.rows q.rows #0.1.2
+[rc] #0.2
+[rc] BOPath.Above.Product.epsStep #0.1.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.stp #0.2.1 #0.2.2.1.rows #0.2.2.2.rows #0.1.1.2
+[rc] (#0.2.1, #0.2.2.1.rows, #0.2.2.2.rows, #0.1.1.2)
+[rc] #0.2.1
+[rc] #0.2
+[rc] (#0.2.2.1.rows, #0.2.2.2.rows, #0.1.1.2)
+[rc] #0.2.2.1.rows
+[rc] #0.2.2.1
+[rc] #0.2.2
+[rc] #0.2
+[rc] (#0.2.2.2.rows, #0.1.1.2)
+[rc] #0.2.2.2.rows
+[rc] #0.2.2.2
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] BOPath.Above.Product.placed #0.2.1.step #0.2.2.rows #0.1.2
+[rc] #0.1.2.1.step #0.2
+[rc] #0.1.2.1.casesOn (BOPath.Above.Product.epsStep #0.2) fun i p q => Calc.Gen.stp i p.rows q.rows #0.2
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] BOPath.Above.Product.epsStep #0.2
+[rc] #0.2
+[rc] Calc.Gen.stp #0.2.1 #0.2.2.1.rows #0.2.2.2.rows #0.1.2
+[rc] (#0.2.1, #0.2.2.1.rows, #0.2.2.2.rows, #0.1.2)
+[rc] #0.2.1
+[rc] #0.2
+[rc] (#0.2.2.1.rows, #0.2.2.2.rows, #0.1.2)
+[rc] #0.2.2.1.rows
+[rc] #0.2.2.1
+[rc] #0.2.2
+[rc] #0.2
+[rc] (#0.2.2.2.rows, #0.1.2)
+[rc] #0.2.2.2.rows
+[rc] #0.2.2.2
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2.2.rows
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] BOPath.Above.Product.placed #0.2.1.step #0.2.2.1 #0.1.2
+[rc] #0.1.2.1.step #0.2
+[rc] #0.1.2.1.casesOn (BOPath.Above.Product.epsStep #0.2) fun i p q => Calc.Gen.stp i p.rows q.rows #0.2
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] BOPath.Above.Product.epsStep #0.2
+[rc] #0.2
+[rc] Calc.Gen.stp #0.2.1 #0.2.2.1.rows #0.2.2.2.rows #0.1.2
+[rc] (#0.2.1, #0.2.2.1.rows, #0.2.2.2.rows, #0.1.2)
+[rc] #0.2.1
+[rc] #0.2
+[rc] (#0.2.2.1.rows, #0.2.2.2.rows, #0.1.2)
+[rc] #0.2.2.1.rows
+[rc] #0.2.2.1
+[rc] #0.2.2
+[rc] #0.2
+[rc] (#0.2.2.2.rows, #0.1.2)
+[rc] #0.2.2.2.rows
+[rc] #0.2.2.2
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2.2.1
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.two #0.2.1.den #0.2.2.den #0.1.2
+[rc] #0.1.2.1.den #0.2
+[rc] (#0.1.2.1, #0.2)
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2.2.den #0.2
+[rc] (#0.1.2.2, #0.2)
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] BOPath.Above.Product.capStep #0.2.2.den #0.1.2
+[rc] #0.1.2.2.den #0.2
+[rc] (#0.1.2.2, #0.2)
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.innStep #0.2.2.den #0.1.2
+[rc] #0.1.2.2.den #0.2
+[rc] (#0.1.2.2, #0.2)
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.ptrStep #0.2.2.1.den #0.2.2.2.den #0.1.2
+[rc] #0.1.2.2.1.den #0.2
+[rc] (#0.1.2.2.1, #0.2)
+[rc] #0.1.2.2.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2.2.2.den #0.2
+[rc] (#0.1.2.2.2, #0.2)
+[rc] #0.1.2.2.2
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] BOPath.Above.Product.placed #0.2.2.1.den #0.2.2.2.1 #0.1.2
+[rc] #0.1.2.2.1.den #0.2
+[rc] (#0.1.2.2.1, #0.2)
+[rc] #0.1.2.2.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.2.2.2.1
+[rc] #0.2.2.2
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.nestS #0.2.2.1.den #0.2.2.2.1.den #0.2.2.2.2.den #0.1.2
+[rc] #0.1.2.2.1.den #0.2
+[rc] (#0.1.2.2.1, #0.2)
+[rc] #0.1.2.2.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2.2.2.1.den #0.2
+[rc] (#0.1.2.2.2.1, #0.2)
+[rc] #0.1.2.2.2.1
+[rc] #0.1.2.2.2
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2.2.2.2.den #0.2
+[rc] (#0.1.2.2.2.2, #0.2)
+[rc] #0.1.2.2.2.2
+[rc] #0.1.2.2.2
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] (if #0.2.2.2 + 2 ≤ #0.2.2.1.wide then Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2
+      else #0.2.2.1.den)
+      #0.1.2
+[rc] Decidable.casesOn (motive := fun x => ℕ → Pat) ((#0.2.2.2 + 2).decLe #0.2.2.1.wide) (fun x => #0.2.2.1.den)
+      (fun x => Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2) #0.1.2
+[rc] Decidable.casesOn ((#0.2.2.2 + 2).decLe #0.2.2.1.wide) (fun h => #0.2.2.1.den #0.1.2) fun h =>
+      Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2 #0.1.2
+[rc] decide (#0.2.2.2 + 2 ≤ #0.2.2.1.wide)
+[rc] #0.2.2.2 + 2
+[rc] (#0.2.2.2, 2)
+[rc] #0.2.2.2
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.2.2.1.wide
+[rc] #0.2.2.1
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.2.2.1.den #0.1.2
+[rc] (#0.2.2.1, #0.1.2)
+[rc] #0.2.2.1
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2 #0.1.2
+[rc] Calc.Gen.dnP #0.2.2.1.parts (#0.2.2.2 + 1)
+      (Calc.Gen.hiP (Calc.Gen.wordP (#0.2.2.1.parts (#0.2.2.2 + 1))) (#0.2.2.1.tl (#0.2.2.2 + 1))) [] #0.1.2
+[rc] dnQ #0.2.2.1.parts (Calc.Gen.hiP (Calc.Gen.wordP (#0.2.2.1.parts (#0.2.2.2 + 1))) (#0.2.2.1.tl (#0.2.2.2 + 1)))
+      (#0.2.2.2 + 1) 0 [] #0.1.2
+[rc] match #0.1, #0.2.1, #0.2.2 with
+    | a.cat b, [], j => j + List.length (a.den j)
+    | a.cat b, Calc.Gen.Dir.l :: p, j => a.mkpos p j
+    | a.cat b, Calc.Gen.Dir.r :: p, j => b.mkpos p (j + List.length (a.den j))
+    | Calc.Gen.Wd.cap s a, Calc.Gen.Dir.c :: p, j => a.mkpos p j
+    | Calc.Gen.Wd.mk s w p v, Calc.Gen.Dir.s :: tail, j => w.mkpos p j
+    | x, x_1, j => j
+[rc] Calc.Gen.Wd.dS._sparseCasesOn_3 #0.1
+      (fun a b =>
+        List.casesOn #0.2.1 (#0.2.2 + List.length (a.den #0.2.2)) fun head tail =>
+          Calc.Gen.Wd.dep._sparseCasesOn_2 head (a.mkpos tail #0.2.2)
+            (b.mkpos tail (#0.2.2 + List.length (a.den #0.2.2))) fun h => #0.2.2)
+      (fun s a =>
+        Calc.Gen.Wd.dep._sparseCasesOn_3 #0.2.1
+          (fun head tail => Calc.Gen.Wd.dep._sparseCasesOn_4 head (a.mkpos tail #0.2.2) fun h => #0.2.2) fun h =>
+          #0.2.2)
+      (fun s w p v =>
+        Calc.Gen.Wd.dep._sparseCasesOn_3 #0.2.1
+          (fun head tail => Calc.Gen.Wd.dS._sparseCasesOn_4 head (w.mkpos p #0.2.2) fun h => #0.2.2) fun h => #0.2.2)
+      fun h => #0.2.2
+[rc] #0.1.casesOn (fun s => #0.2.2) (fun s X => #0.2.2) (fun s X n => #0.2.2)
+      (fun a b =>
+        List.casesOn #0.2.1 (#0.2.2 + List.length (a.den #0.2.2)) fun head tail =>
+          Calc.Gen.Wd.dep._sparseCasesOn_2 head (a.mkpos tail #0.2.2)
+            (b.mkpos tail (#0.2.2 + List.length (a.den #0.2.2))) fun h => #0.2.2)
+      (fun s a =>
+        Calc.Gen.Wd.dep._sparseCasesOn_3 #0.2.1
+          (fun head tail => Calc.Gen.Wd.dep._sparseCasesOn_4 head (a.mkpos tail #0.2.2) fun h => #0.2.2) fun h =>
+          #0.2.2)
+      (fun s a => #0.2.2) (fun s a b => #0.2.2) (fun s a X n => #0.2.2) (fun s a b c => #0.2.2) (fun s w N => #0.2.2)
+      fun s w p v =>
+      Calc.Gen.Wd.dep._sparseCasesOn_3 #0.2.1
+        (fun head tail => Calc.Gen.Wd.dS._sparseCasesOn_4 head (w.mkpos p #0.2.2) fun h => #0.2.2) fun h => #0.2.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] List.casesOn #0.1.2.1 (#0.1.2.2 + List.length (#0.2.1.den #0.1.2.2)) fun head tail =>
+      Calc.Gen.Wd.dep._sparseCasesOn_2 head (#0.2.1.mkpos tail #0.1.2.2)
+        (#0.2.2.mkpos tail (#0.1.2.2 + List.length (#0.2.1.den #0.1.2.2))) fun h => #0.1.2.2
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2 + List.length (#0.2.1.den #0.1.2.2)
+[rc] (#0.1.2.2, List.length (#0.2.1.den #0.1.2.2))
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] List.length (#0.2.1.den #0.1.2.2)
+[rc] #0.2.1.den #0.1.2.2
+[rc] (#0.2.1, #0.1.2.2)
+[rc] #0.2.1
+[rc] #0.2
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.Wd.dep._sparseCasesOn_2 #0.2.1 (#0.1.2.1.mkpos #0.2.2 #0.1.1.2.2)
+      (#0.1.2.2.mkpos #0.2.2 (#0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2))) fun h => #0.1.1.2.2
+[rc] Calc.Gen.Dir.casesOn #0.2.1 (#0.1.2.1.mkpos #0.2.2 #0.1.1.2.2)
+      (#0.1.2.2.mkpos #0.2.2 (#0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2))) #0.1.1.2.2 #0.1.1.2.2
+[rc] #0.2.1
+[rc] #0.2
+[rc] #0.1.2.1.mkpos #0.2.2 #0.1.1.2.2
+[rc] (#0.1.2.1, #0.2.2, #0.1.1.2.2)
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] (#0.2.2, #0.1.1.2.2)
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.2.2.mkpos #0.2.2 (#0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2))
+[rc] (#0.1.2.2, #0.2.2, #0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2))
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] (#0.2.2, #0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2))
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2)
+[rc] (#0.1.1.2.2, List.length (#0.1.2.1.den #0.1.1.2.2))
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] List.length (#0.1.2.1.den #0.1.1.2.2)
+[rc] #0.1.2.1.den #0.1.1.2.2
+[rc] (#0.1.2.1, #0.1.1.2.2)
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] Calc.Gen.Wd.dep._sparseCasesOn_3 #0.1.2.1
+      (fun head tail => Calc.Gen.Wd.dep._sparseCasesOn_4 head (#0.2.2.mkpos tail #0.1.2.2) fun h => #0.1.2.2) fun h =>
+      #0.1.2.2
+[rc] List.casesOn #0.1.2.1 #0.1.2.2 fun head tail =>
+      Calc.Gen.Wd.dep._sparseCasesOn_4 head (#0.2.2.mkpos tail #0.1.2.2) fun h => #0.1.2.2
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.Wd.dep._sparseCasesOn_4 #0.2.1 (#0.1.2.2.mkpos #0.2.2 #0.1.1.2.2) fun h => #0.1.1.2.2
+[rc] Calc.Gen.Dir.casesOn #0.2.1 #0.1.1.2.2 #0.1.1.2.2 (#0.1.2.2.mkpos #0.2.2 #0.1.1.2.2) #0.1.1.2.2
+[rc] #0.2.1
+[rc] #0.2
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.2.2.mkpos #0.2.2 #0.1.1.2.2
+[rc] (#0.1.2.2, #0.2.2, #0.1.1.2.2)
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] (#0.2.2, #0.1.1.2.2)
+[rc] #0.2.2
+[rc] #0.2
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.Wd.dep._sparseCasesOn_3 #0.1.2.1
+      (fun head tail => Calc.Gen.Wd.dS._sparseCasesOn_4 head (#0.2.2.1.mkpos #0.2.2.2.1 #0.1.2.2) fun h => #0.1.2.2)
+      fun h => #0.1.2.2
+[rc] List.casesOn #0.1.2.1 #0.1.2.2 fun head tail =>
+      Calc.Gen.Wd.dS._sparseCasesOn_4 head (#0.2.2.1.mkpos #0.2.2.2.1 #0.1.2.2) fun h => #0.1.2.2
+[rc] #0.1.2.1
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] Calc.Gen.Wd.dS._sparseCasesOn_4 #0.2.1 (#0.1.2.2.1.mkpos #0.1.2.2.2.1 #0.1.1.2.2) fun h => #0.1.1.2.2
+[rc] Calc.Gen.Dir.casesOn #0.2.1 #0.1.1.2.2 #0.1.1.2.2 #0.1.1.2.2 (#0.1.2.2.1.mkpos #0.1.2.2.2.1 #0.1.1.2.2)
+[rc] #0.2.1
+[rc] #0.2
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+[rc] #0.1.2.2.1.mkpos #0.1.2.2.2.1 #0.1.1.2.2
+[rc] (#0.1.2.2.1, #0.1.2.2.2.1, #0.1.1.2.2)
+[rc] #0.1.2.2.1
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] (#0.1.2.2.2.1, #0.1.1.2.2)
+[rc] #0.1.2.2.2.1
+[rc] #0.1.2.2.2
+[rc] #0.1.2.2
+[rc] #0.1.2
+[rc] #0.1
+[rc] #0.1.1.2.2
+[rc] #0.1.1.2
+[rc] #0.1.1
+[rc] #0.1
+rc 0: match #0 with
+| Calc.Gen.Tr.leaf U n => U
+| Calc.Gen.Tr.src p => Calc.Src.im4 BOPath.Above.Product.epsStep p
+| U.stub => Calc.innRows U.rows
+| Calc.Gen.Tr.row o U s w => Calc.Gen.opRows o U.rows (w.den (BOPath.Above.Product.slot U.rows))
+| Calc.Gen.Tr.big o U X s w => Calc.Gen.opRows o U.rows (w.den [3]
+  found [3]
+rc 1: Calc.Gen.Tr.casesOn #0 (fun U n => U) (fun p => Calc.Src.im4 BOPath.Above.Product.epsStep p)
+  (fun U => Calc.innRows U.rows) (fun o U s w => Calc.Gen.opRows o U.rows (w.den (BOPath.Above.Product.slot U.rows)))
+  fun o U X s w => Calc.Gen.opRows o U.rows (w.den (BOPath.Above.Product.slot U.rows)) [3]
+  found [3]
+rc 2: #0.2.1 [3]
+  found [3]
+rc 3: #0.2 [3]
+  found [3]
+rc 2: Calc.Src.im4 BOPath.Above.Product.epsStep #0.2 [3]
+  found [3]
+rc 0: (match (motive := Calc.Gen.Wd → ℕ → Pat) #0.1 with
+  | Calc.Gen.Wd.one s => s.step
+  | Calc.Gen.Wd.put s X => BOPath.Above.Product.placed s.step X.rows
+  | Calc.Gen.Wd.sm s X n => BOPath.Above.Product.placed s.step X
+  | a.cat b => Calc.two a.den b.den
+  | Calc.Gen.Wd.cap s a => BOPath.Above.Product [3]
+  found [3]
+rc 1: #0.1.casesOn (fun s => s.step) (fun s X => BOPath.Above.Product.placed s.step X.rows)
+  (fun s X n => BOPath.Above.Product.placed s.step X) (fun a b => Calc.two a.den b.den)
+  (fun s a => BOPath.Above.Product.capStep a.den) (fun s a => Calc.Gen.innStep a.den)
+  (fun s a b => Calc.Gen.ptrStep a.den b [3]
+  found [3]
+rc 2: #0.1.casesOn (fun s => s.step #0.2) (fun s X => BOPath.Above.Product.placed s.step X.rows #0.2)
+  (fun s X n => BOPath.Above.Product.placed s.step X #0.2) (fun a b => Calc.two a.den b.den #0.2)
+  (fun s a => BOPath.Above.Product.capStep a.den #0.2) (fun s a => Calc.Gen.innStep a.den #0.2)
+  (fun s a [3]
+  found [3]
+rc 3: #0.1 [3]
+  found [3]
+rc 3: #0.2.step #0.1.2 [3]
+  found [3]
+rc 4: #0.2.casesOn (BOPath.Above.Product.epsStep #0.1.2) fun i p q => Calc.Gen.stp i p.rows q.rows #0.1.2 [4]
+  found [4]
+rc 5: #0.2 [4]
+  found [4]
+rc 5: BOPath.Above.Product.epsStep #0.1.2 [4]
+  found [4]
+rc 6: #0.1.2 [4]
+  found [4]
+rc 7: #0.1 [4]
+  found [4]
+rc 5: Calc.Gen.stp #0.2.1 #0.2.2.1.rows #0.2.2.2.rows #0.1.1.2 [4]
+  found [4]
+rc 6: (#0.2.1, #0.2.2.1.rows, #0.2.2.2.rows, #0.1.1.2) [4]
+  found [4]
+rc 7: #0.2.1 [4]
+  found [4]
+rc 8: #0.2 [4]
+  found [4]
+rc 7: (#0.2.2.1.rows, #0.2.2.2.rows, #0.1.1.2) [4]
+  found [4]
+rc 8: #0.2.2.1.rows [4]
+  found [4]
+rc 9: #0.2.2.1 [4]
+  found [4]
+rc 10: #0.2.2 [4]
+  found [4]
+rc 11: #0.2 [4]
+  found [4]
+rc 8: (#0.2.2.2.rows, #0.1.1.2) [4]
+  found [4]
+rc 9: #0.2.2.2.rows [4]
+  found [4]
+rc 10: #0.2.2.2 [4]
+  found [4]
+rc 11: #0.2.2 [4]
+  found [4]
+rc 12: #0.2 [4]
+  found [4]
+rc 9: #0.1.1.2 [4]
+  found [4]
+rc 10: #0.1.1 [4]
+  found [4]
+rc 11: #0.1 [4]
+  found [4]
+rc 3: BOPath.Above.Product.placed #0.2.1.step #0.2.2.rows #0.1.2 [4]
+  found [4]
+rc 4: #0.1.2.1.step #0.2 [4]
+  found [4]
+rc 5: #0.1.2.1.casesOn (BOPath.Above.Product.epsStep #0.2) fun i p q => Calc.Gen.stp i p.rows q.rows #0.2 [4]
+  found [4]
+rc 6: #0.1.2.1 [4]
+  found [4]
+rc 7: #0.1.2 [4]
+  found [4]
+rc 8: #0.1 [4]
+  found [4]
+rc 6: BOPath.Above.Product.epsStep #0.2 [4]
+  found [4]
+rc 7: #0.2 [4]
+  found [4]
+rc 6: Calc.Gen.stp #0.2.1 #0.2.2.1.rows #0.2.2.2.rows #0.1.2 [4]
+  found [4]
+rc 7: (#0.2.1, #0.2.2.1.rows, #0.2.2.2.rows, #0.1.2) [4]
+  found [4]
+rc 8: #0.2.1 [4]
+  found [4]
+rc 9: #0.2 [4]
+  found [4]
+rc 8: (#0.2.2.1.rows, #0.2.2.2.rows, #0.1.2) [4]
+  found [4]
+rc 9: #0.2.2.1.rows [4]
+  found [4]
+rc 10: #0.2.2.1 [4]
+  found [4]
+rc 11: #0.2.2 [4]
+  found [4]
+rc 12: #0.2 [4]
+  found [4]
+rc 9: (#0.2.2.2.rows, #0.1.2) [4]
+  found [4]
+rc 10: #0.2.2.2.rows [4]
+  found [4]
+rc 11: #0.2.2.2 [4]
+  found [4]
+rc 12: #0.2.2 [4]
+  found [4]
+rc 13: #0.2 [4]
+  found [4]
+rc 10: #0.1.2 [4]
+  found [4]
+rc 11: #0.1 [4]
+  found [4]
+rc 4: #0.2.2.rows [4]
+  found [4]
+rc 5: #0.2.2 [4]
+  found [4]
+rc 6: #0.2 [4]
+  found [4]
+rc 4: #0.1.2 [4]
+  found [4]
+rc 5: #0.1 [4]
+  found [4]
+rc 3: BOPath.Above.Product.placed #0.2.1.step #0.2.2.1 #0.1.2 [4]
+  found [4]
+rc 4: #0.1.2.1.step #0.2 [4]
+  found [4]
+rc 5: #0.1.2.1.casesOn (BOPath.Above.Product.epsStep #0.2) fun i p q => Calc.Gen.stp i p.rows q.rows #0.2 [4]
+  found [4]
+rc 6: #0.1.2.1 [4]
+  found [4]
+rc 7: #0.1.2 [4]
+  found [4]
+rc 8: #0.1 [4]
+  found [4]
+rc 6: BOPath.Above.Product.epsStep #0.2 [4]
+  found [4]
+rc 7: #0.2 [4]
+  found [4]
+rc 6: Calc.Gen.stp #0.2.1 #0.2.2.1.rows #0.2.2.2.rows #0.1.2 [4]
+  found [4]
+rc 7: (#0.2.1, #0.2.2.1.rows, #0.2.2.2.rows, #0.1.2) [4]
+  found [4]
+rc 8: #0.2.1 [4]
+  found [4]
+rc 9: #0.2 [4]
+  found [4]
+rc 8: (#0.2.2.1.rows, #0.2.2.2.rows, #0.1.2) [4]
+  found [4]
+rc 9: #0.2.2.1.rows [4]
+  found [4]
+rc 10: #0.2.2.1 [4]
+  found [4]
+rc 11: #0.2.2 [4]
+  found [4]
+rc 12: #0.2 [4]
+  found [4]
+rc 9: (#0.2.2.2.rows, #0.1.2) [4]
+  found [4]
+rc 10: #0.2.2.2.rows [4]
+  found [4]
+rc 11: #0.2.2.2 [4]
+  found [4]
+rc 12: #0.2.2 [4]
+  found [4]
+rc 13: #0.2 [4]
+  found [4]
+rc 10: #0.1.2 [4]
+  found [4]
+rc 11: #0.1 [4]
+  found [4]
+rc 4: #0.2.2.1 [4]
+  found [4]
+rc 5: #0.2.2 [4]
+  found [4]
+rc 6: #0.2 [4]
+  found [4]
+rc 4: #0.1.2 [4]
+  found [4]
+rc 5: #0.1 [4]
+  found [4]
+rc 3: Calc.two #0.2.1.den #0.2.2.den #0.1.2 [4]
+  found [4]
+rc 4: #0.1.2.1.den #0.2 [4]
+  found [4]
+rc 5: (#0.1.2.1, #0.2) [4]
+  found [4]
+rc 6: #0.1.2.1 [4]
+  found [4]
+rc 7: #0.1.2 [4]
+  found [4]
+rc 8: #0.1 [4]
+  found [4]
+rc 6: #0.2 [4]
+  found [4]
+rc 4: #0.1.2.2.den #0.2 [4]
+  found [4]
+rc 5: (#0.1.2.2, #0.2) [4]
+  found [4]
+rc 6: #0.1.2.2 [4]
+  found [4]
+rc 7: #0.1.2 [4]
+  found [4]
+rc 8: #0.1 [4]
+  found [4]
+rc 6: #0.2 [4]
+  found [4]
+rc 4: #0.1.2 [4]
+  found [4]
+rc 5: #0.1 [4]
+  found [4]
+rc 3: BOPath.Above.Product.capStep #0.2.2.den #0.1.2 [4]
+  found [4]
+rc 4: #0.1.2.2.den #0.2 [4]
+  found [4]
+rc 5: (#0.1.2.2, #0.2) [4]
+  found [4]
+rc 6: #0.1.2.2 [4]
+  found [4]
+rc 7: #0.1.2 [4]
+  found [4]
+rc 8: #0.1 [4]
+  found [4]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.1.2 [5]
+  found [5]
+rc 5: #0.1 [5]
+  found [5]
+rc 3: Calc.Gen.innStep #0.2.2.den #0.1.2 [5]
+  found [5]
+rc 4: #0.1.2.2.den #0.2 [5]
+  found [5]
+rc 5: (#0.1.2.2, #0.2) [5]
+  found [5]
+rc 6: #0.1.2.2 [5]
+  found [5]
+rc 7: #0.1.2 [5]
+  found [5]
+rc 8: #0.1 [5]
+  found [5]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.1.2 [5]
+  found [5]
+rc 5: #0.1 [5]
+  found [5]
+rc 3: Calc.Gen.ptrStep #0.2.2.1.den #0.2.2.2.den #0.1.2 [5]
+  found [5]
+rc 4: #0.1.2.2.1.den #0.2 [5]
+  found [5]
+rc 5: (#0.1.2.2.1, #0.2) [5]
+  found [5]
+rc 6: #0.1.2.2.1 [5]
+  found [5]
+rc 7: #0.1.2.2 [5]
+  found [5]
+rc 8: #0.1.2 [5]
+  found [5]
+rc 9: #0.1 [5]
+  found [5]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.1.2.2.2.den #0.2 [5]
+  found [5]
+rc 5: (#0.1.2.2.2, #0.2) [5]
+  found [5]
+rc 6: #0.1.2.2.2 [5]
+  found [5]
+rc 7: #0.1.2.2 [5]
+  found [5]
+rc 8: #0.1.2 [5]
+  found [5]
+rc 9: #0.1 [5]
+  found [5]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.1.2 [5]
+  found [5]
+rc 5: #0.1 [5]
+  found [5]
+rc 3: BOPath.Above.Product.placed #0.2.2.1.den #0.2.2.2.1 #0.1.2 [5]
+  found [5]
+rc 4: #0.1.2.2.1.den #0.2 [5]
+  found [5]
+rc 5: (#0.1.2.2.1, #0.2) [5]
+  found [5]
+rc 6: #0.1.2.2.1 [5]
+  found [5]
+rc 7: #0.1.2.2 [5]
+  found [5]
+rc 8: #0.1.2 [5]
+  found [5]
+rc 9: #0.1 [5]
+  found [5]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.2.2.2.1 [5]
+  found [5]
+rc 5: #0.2.2.2 [5]
+  found [5]
+rc 6: #0.2.2 [5]
+  found [5]
+rc 7: #0.2 [5]
+  found [5]
+rc 4: #0.1.2 [5]
+  found [5]
+rc 5: #0.1 [5]
+  found [5]
+rc 3: Calc.Gen.nestS #0.2.2.1.den #0.2.2.2.1.den #0.2.2.2.2.den #0.1.2 [5]
+  found [5]
+rc 4: #0.1.2.2.1.den #0.2 [5]
+  found [5]
+rc 5: (#0.1.2.2.1, #0.2) [5]
+  found [5]
+rc 6: #0.1.2.2.1 [5]
+  found [5]
+rc 7: #0.1.2.2 [5]
+  found [5]
+rc 8: #0.1.2 [5]
+  found [5]
+rc 9: #0.1 [5]
+  found [5]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.1.2.2.2.1.den #0.2 [5]
+  found [5]
+rc 5: (#0.1.2.2.2.1, #0.2) [5]
+  found [5]
+rc 6: #0.1.2.2.2.1 [5]
+  found [5]
+rc 7: #0.1.2.2.2 [5]
+  found [5]
+rc 8: #0.1.2.2 [5]
+  found [5]
+rc 9: #0.1.2 [5]
+  found [5]
+rc 10: #0.1 [5]
+  found [5]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.1.2.2.2.2.den #0.2 [5]
+  found [5]
+rc 5: (#0.1.2.2.2.2, #0.2) [5]
+  found [5]
+rc 6: #0.1.2.2.2.2 [5]
+  found [5]
+rc 7: #0.1.2.2.2 [5]
+  found [5]
+rc 8: #0.1.2.2 [5]
+  found [5]
+rc 9: #0.1.2 [5]
+  found [5]
+rc 10: #0.1 [5]
+  found [5]
+rc 6: #0.2 [5]
+  found [5]
+rc 4: #0.1.2 [5]
+  found [5]
+rc 5: #0.1 [5]
+  found [5]
+rc 3: (if #0.2.2.2 + 2 ≤ #0.2.2.1.wide then Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2
+  else #0.2.2.1.den)
+  #0.1.2 [5]
+  found [5]
+rc 4: Decidable.casesOn (motive := fun x => ℕ → Pat) ((#0.2.2.2 + 2).decLe #0.2.2.1.wide) (fun x => #0.2.2.1.den)
+  (fun x => Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2) #0.1.2 [5]
+  found [5]
+rc 5: Decidable.casesOn ((#0.2.2.2 + 2).decLe #0.2.2.1.wide) (fun h => #0.2.2.1.den #0.1.2) fun h =>
+  Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2 #0.1.2 [5]
+  found [5]
+rc 6: decide (#0.2.2.2 + 2 ≤ #0.2.2.1.wide) [5]
+  found [5]
+rc 7: #0.2.2.2 + 2 [5]
+  found [5]
+rc 8: (#0.2.2.2, 2) [5]
+  found [5]
+rc 9: #0.2.2.2 [5]
+  found [5]
+rc 10: #0.2.2 [6]
+  found [6]
+rc 11: #0.2 [6]
+  found [6]
+rc 7: #0.2.2.1.wide [6]
+  found [6]
+rc 8: #0.2.2.1 [6]
+  found [6]
+rc 9: #0.2.2 [6]
+  found [6]
+rc 10: #0.2 [6]
+  found [6]
+rc 6: #0.2.2.1.den #0.1.2 [6]
+  found [6]
+rc 7: (#0.2.2.1, #0.1.2) [6]
+  found [6]
+rc 8: #0.2.2.1 [6]
+  found [6]
+rc 9: #0.2.2 [6]
+  found [6]
+rc 10: #0.2 [6]
+  found [6]
+rc 8: #0.1.2 [6]
+  found [6]
+rc 9: #0.1 [6]
+  found [6]
+rc 6: Calc.Gen.highS #0.2.2.1.parts (#0.2.2.1.tl (#0.2.2.2 + 1)) #0.2.2.2 #0.1.2 [6]
+  found [6]
+rc 7: Calc.Gen.dnP #0.2.2.1.parts (#0.2.2.2 + 1)
+  (Calc.Gen.hiP (Calc.Gen.wordP (#0.2.2.1.parts (#0.2.2.2 + 1))) (#0.2.2.1.tl (#0.2.2.2 + 1))) [] #0.1.2 [6]
+  found [6]
+rc 8: dnQ #0.2.2.1.parts (Calc.Gen.hiP (Calc.Gen.wordP (#0.2.2.1.parts (#0.2.2.2 + 1))) (#0.2.2.1.tl (#0.2.2.2 + 1)))
+  (#0.2.2.2 + 1) 0 [] #0.1.2 [6]
+  found [6]
+rc 0: match #0.1, #0.2.1, #0.2.2 with
+| a.cat b, [], j => j + List.length (a.den j)
+| a.cat b, Calc.Gen.Dir.l :: p, j => a.mkpos p j
+| a.cat b, Calc.Gen.Dir.r :: p, j => b.mkpos p (j + List.length (a.den j))
+| Calc.Gen.Wd.cap s a, Calc.Gen.Dir.c :: p, j => a.mkpos p j
+| Calc.Gen.Wd.mk s w p v, Calc.Gen.Di [6]
+  found [6]
+rc 1: Calc.Gen.Wd.dS._sparseCasesOn_3 #0.1
+  (fun a b =>
+    List.casesOn #0.2.1 (#0.2.2 + List.length (a.den #0.2.2)) fun head tail =>
+      Calc.Gen.Wd.dep._sparseCasesOn_2 head (a.mkpos tail #0.2.2) (b.mkpos tail (#0.2.2 + List.length (a.den #0.2.2)))
+        fun h => #0.2.2)
+  (fun s a =>
+    Calc.Gen [6]
+  found [6]
+rc 2: #0.1.casesOn (fun s => #0.2.2) (fun s X => #0.2.2) (fun s X n => #0.2.2)
+  (fun a b =>
+    List.casesOn #0.2.1 (#0.2.2 + List.length (a.den #0.2.2)) fun head tail =>
+      Calc.Gen.Wd.dep._sparseCasesOn_2 head (a.mkpos tail #0.2.2) (b.mkpos tail (#0.2.2 + List.length (a.den #0.2.2)))
+        fun h = [6]
+  found [6]
+rc 3: #0.1 [6]
+  found [6]
+rc 3: #0.1.2.2 [6]
+  found [6]
+rc 4: #0.1.2 [6]
+  found [6]
+rc 5: #0.1 [6]
+  found [6]
+rc 3: #0.1.2.2 [6]
+  found [6]
+rc 4: #0.1.2 [6]
+  found [6]
+rc 5: #0.1 [6]
+  found [6]
+rc 3: #0.1.2.2 [6]
+  found [6]
+rc 4: #0.1.2 [6]
+  found [6]
+rc 5: #0.1 [6]
+  found [6]
+rc 3: List.casesOn #0.1.2.1 (#0.1.2.2 + List.length (#0.2.1.den #0.1.2.2)) fun head tail =>
+  Calc.Gen.Wd.dep._sparseCasesOn_2 head (#0.2.1.mkpos tail #0.1.2.2)
+    (#0.2.2.mkpos tail (#0.1.2.2 + List.length (#0.2.1.den #0.1.2.2))) fun h => #0.1.2.2 [6]
+  found [6]
+rc 4: #0.1.2.1 [6]
+  found [6]
+rc 5: #0.1.2 [6]
+  found [6]
+rc 6: #0.1 [6]
+  found [6]
+rc 4: #0.1.2.2 + List.length (#0.2.1.den #0.1.2.2) [6]
+  found [6]
+rc 5: (#0.1.2.2, List.length (#0.2.1.den #0.1.2.2)) [6]
+  found [6]
+rc 6: #0.1.2.2 [6]
+  found [6]
+rc 7: #0.1.2 [6]
+  found [6]
+rc 8: #0.1 [6]
+  found [6]
+rc 6: List.length (#0.2.1.den #0.1.2.2) [6]
+  found [6]
+rc 7: #0.2.1.den #0.1.2.2 [6]
+  found [6]
+rc 8: (#0.2.1, #0.1.2.2) [6]
+  found [6]
+rc 9: #0.2.1 [6]
+  found [6]
+rc 10: #0.2 [6]
+  found [6]
+rc 9: #0.1.2.2 [6]
+  found [6]
+rc 10: #0.1.2 [6]
+  found [6]
+rc 11: #0.1 [6]
+  found [6]
+rc 4: Calc.Gen.Wd.dep._sparseCasesOn_2 #0.2.1 (#0.1.2.1.mkpos #0.2.2 #0.1.1.2.2)
+  (#0.1.2.2.mkpos #0.2.2 (#0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2))) fun h => #0.1.1.2.2 [6]
+  found [6]
+rc 5: Calc.Gen.Dir.casesOn #0.2.1 (#0.1.2.1.mkpos #0.2.2 #0.1.1.2.2)
+  (#0.1.2.2.mkpos #0.2.2 (#0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2))) #0.1.1.2.2 #0.1.1.2.2 [6]
+  found [6]
+rc 6: #0.2.1 [6]
+  found [6]
+rc 7: #0.2 [6]
+  found [6]
+rc 6: #0.1.2.1.mkpos #0.2.2 #0.1.1.2.2 [6]
+  found [6]
+rc 7: (#0.1.2.1, #0.2.2, #0.1.1.2.2) [6]
+  found [6]
+rc 8: #0.1.2.1 [6]
+  found [6]
+rc 9: #0.1.2 [6]
+  found [6]
+rc 10: #0.1 [6]
+  found [6]
+rc 8: (#0.2.2, #0.1.1.2.2) [6]
+  found [6]
+rc 9: #0.2.2 [6]
+  found [6]
+rc 10: #0.2 [6]
+  found [6]
+rc 9: #0.1.1.2.2 [6]
+  found [6]
+rc 10: #0.1.1.2 [6]
+  found [6]
+rc 11: #0.1.1 [6]
+  found [6]
+rc 12: #0.1 [6]
+  found [6]
+rc 6: #0.1.2.2.mkpos #0.2.2 (#0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2)) [7]
+  found [7]
+rc 7: (#0.1.2.2, #0.2.2, #0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2)) [7]
+  found [7]
+rc 8: #0.1.2.2 [7]
+  found [7]
+rc 9: #0.1.2 [7]
+  found [7]
+rc 10: #0.1 [7]
+  found [7]
+rc 8: (#0.2.2, #0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2)) [7]
+  found [7]
+rc 9: #0.2.2 [7]
+  found [7]
+rc 10: #0.2 [7]
+  found [7]
+rc 9: #0.1.1.2.2 + List.length (#0.1.2.1.den #0.1.1.2.2) [7]
+  found [7]
+rc 10: (#0.1.1.2.2, List.length (#0.1.2.1.den #0.1.1.2.2)) [7]
+  found [7]
+rc 11: #0.1.1.2.2 [7]
+  found [7]
+rc 12: #0.1.1.2 [7]
+  found [7]
+rc 13: #0.1.1 [7]
+  found [7]
+rc 14: #0.1 [7]
+  found [7]
+rc 11: List.length (#0.1.2.1.den #0.1.1.2.2) [7]
+  found [7]
+rc 12: #0.1.2.1.den #0.1.1.2.2 [7]
+  found [7]
+rc 13: (#0.1.2.1, #0.1.1.2.2) [7]
+  found [7]
+rc 14: #0.1.2.1 [7]
+  found [7]
+rc 15: #0.1.2 [7]
+  found [7]
+rc 16: #0.1 [7]
+  found [7]
+rc 14: #0.1.1.2.2 [7]
+  found [7]
+rc 15: #0.1.1.2 [7]
+  found [7]
+rc 16: #0.1.1 [7]
+  found [7]
+rc 17: #0.1 [7]
+  found [7]
+rc 6: #0.1.1.2.2 [7]
+  found [7]
+rc 7: #0.1.1.2 [7]
+  found [7]
+rc 8: #0.1.1 [7]
+  found [7]
+rc 9: #0.1 [7]
+  found [7]
+rc 6: #0.1.1.2.2 [7]
+  found [7]
+rc 7: #0.1.1.2 [7]
+  found [7]
+rc 8: #0.1.1 [7]
+  found [7]
+rc 9: #0.1 [7]
+  found [7]
+rc 3: Calc.Gen.Wd.dep._sparseCasesOn_3 #0.1.2.1
+  (fun head tail => Calc.Gen.Wd.dep._sparseCasesOn_4 head (#0.2.2.mkpos tail #0.1.2.2) fun h => #0.1.2.2) fun h =>
+  #0.1.2.2 [7]
+  found [7]
+rc 4: List.casesOn #0.1.2.1 #0.1.2.2 fun head tail =>
+  Calc.Gen.Wd.dep._sparseCasesOn_4 head (#0.2.2.mkpos tail #0.1.2.2) fun h => #0.1.2.2 [7]
+  found [7]
+rc 5: #0.1.2.1 [7]
+  found [7]
+rc 6: #0.1.2 [7]
+  found [7]
+rc 7: #0.1 [7]
+  found [7]
+rc 5: #0.1.2.2 [7]
+  found [7]
+rc 6: #0.1.2 [7]
+  found [7]
+rc 7: #0.1 [7]
+  found [7]
+rc 5: Calc.Gen.Wd.dep._sparseCasesOn_4 #0.2.1 (#0.1.2.2.mkpos #0.2.2 #0.1.1.2.2) fun h => #0.1.1.2.2 [7]
+  found [7]
+rc 6: Calc.Gen.Dir.casesOn #0.2.1 #0.1.1.2.2 #0.1.1.2.2 (#0.1.2.2.mkpos #0.2.2 #0.1.1.2.2) #0.1.1.2.2 [7]
+  found [7]
+rc 7: #0.2.1 [7]
+  found [7]
+rc 8: #0.2 [7]
+  found [7]
+rc 7: #0.1.1.2.2 [7]
+  found [7]
+rc 8: #0.1.1.2 [7]
+  found [7]
+rc 9: #0.1.1 [7]
+  found [7]
+rc 10: #0.1 [7]
+  found [7]
+rc 7: #0.1.1.2.2 [7]
+  found [7]
+rc 8: #0.1.1.2 [7]
+  found [7]
+rc 9: #0.1.1 [7]
+  found [7]
+rc 10: #0.1 [7]
+  found [7]
+rc 7: #0.1.2.2.mkpos #0.2.2 #0.1.1.2.2 [7]
+  found [7]
+rc 8: (#0.1.2.2, #0.2.2, #0.1.1.2.2) [7]
+  found [7]
+rc 9: #0.1.2.2 [7]
+  found [7]
+rc 10: #0.1.2 [7]
+  found [7]
+rc 11: #0.1 [7]
+  found [7]
+rc 9: (#0.2.2, #0.1.1.2.2) [7]
+  found [7]
+rc 10: #0.2.2 [7]
+  found [7]
+rc 11: #0.2 [7]
+  found [7]
+rc 10: #0.1.1.2.2 [7]
+  found [7]
+rc 11: #0.1.1.2 [7]
+  found [7]
+rc 12: #0.1.1 [7]
+  found [7]
+rc 13: #0.1 [7]
+  found [7]
+rc 7: #0.1.1.2.2 [7]
+  found [7]
+rc 8: #0.1.1.2 [7]
+  found [7]
+rc 9: #0.1.1 [7]
+  found [7]
+rc 10: #0.1 [7]
+  found [7]
+rc 3: #0.1.2.2 [7]
+  found [7]
+rc 4: #0.1.2 [7]
+  found [7]
+rc 5: #0.1 [7]
+  found [7]
+rc 3: #0.1.2.2 [7]
+  found [7]
+rc 4: #0.1.2 [7]
+  found [7]
+rc 5: #0.1 [7]
+  found [7]
+rc 3: #0.1.2.2 [7]
+  found [7]
+rc 4: #0.1.2 [7]
+  found [7]
+rc 5: #0.1 [7]
+  found [7]
+rc 3: #0.1.2.2 [7]
+  found [7]
+rc 4: #0.1.2 [7]
+  found [7]
+rc 5: #0.1 [7]
+  found [7]
+rc 3: #0.1.2.2 [7]
+  found [7]
+rc 4: #0.1.2 [7]
+  found [7]
+rc 5: #0.1 [7]
+  found [7]
+rc 3: Calc.Gen.Wd.dep._sparseCasesOn_3 #0.1.2.1
+  (fun head tail => Calc.Gen.Wd.dS._sparseCasesOn_4 head (#0.2.2.1.mkpos #0.2.2.2.1 #0.1.2.2) fun h => #0.1.2.2)
+  fun h => #0.1.2.2 [7]
+  found [7]
+rc 4: List.casesOn #0.1.2.1 #0.1.2.2 fun head tail =>
+  Calc.Gen.Wd.dS._sparseCasesOn_4 head (#0.2.2.1.mkpos #0.2.2.2.1 #0.1.2.2) fun h => #0.1.2.2 [7]
+  found [7]
+rc 5: #0.1.2.1 [7]
+  found [7]
+rc 6: #0.1.2 [7]
+  found [7]
+rc 7: #0.1 [7]
+  found [7]
+rc 5: #0.1.2.2 [7]
+  found [7]
+rc 6: #0.1.2 [7]
+  found [7]
+rc 7: #0.1 [7]
+  found [7]
+rc 5: Calc.Gen.Wd.dS._sparseCasesOn_4 #0.2.1 (#0.1.2.2.1.mkpos #0.1.2.2.2.1 #0.1.1.2.2) fun h => #0.1.1.2.2 [7]
+  found [7]
+rc 6: Calc.Gen.Dir.casesOn #0.2.1 #0.1.1.2.2 #0.1.1.2.2 #0.1.1.2.2 (#0.1.2.2.1.mkpos #0.1.2.2.2.1 #0.1.1.2.2) [7]
+  found [7]
+rc 7: #0.2.1 [7]
+  found [7]
+rc 8: #0.2 [7]
+  found [7]
+rc 7: #0.1.1.2.2 [7]
+  found [7]
+rc 8: #0.1.1.2 [7]
+  found [7]
+rc 9: #0.1.1 [7]
+  found [7]
+rc 10: #0.1 [7]
+  found [7]
+rc 7: #0.1.1.2.2 [7]
+  found [7]
+rc 8: #0.1.1.2 [7]
+  found [7]
+rc 9: #0.1.1 [7]
+  found [7]
+rc 10: #0.1 [7]
+  found [7]
+rc 7: #0.1.1.2.2 [7]
+  found [7]
+rc 8: #0.1.1.2 [7]
+  found [7]
+rc 9: #0.1.1 [7]
+  found [7]
+rc 10: #0.1 [7]
+  found [7]
+rc 7: #0.1.2.2.1.mkpos #0.1.2.2.2.1 #0.1.1.2.2 [7]
+  found [7]
+rc 8: (#0.1.2.2.1, #0.1.2.2.2.1, #0.1.1.2.2) [7]
+  found [7]
+rc 9: #0.1.2.2.1 [7]
+  found [7]
+rc 10: #0.1.2.2 [7]
+  found [7]
+rc 11: #0.1.2 [7]
+  found [7]
+rc 12: #0.1 [7]
+  found [7]
+rc 9: (#0.1.2.2.2.1, #0.1.1.2.2) [8]
+  found [8]
+rc 10: #0.1.2.2.2.1 [8]
+  found [8]
+rc 11: #0.1.2.2.2 [8]
+  found [8]
+rc 12: #0.1.2.2 [8]
+  found [8]
+rc 13: #0.1.2 [8]
+  found [8]
+rc 14: #0.1 [8]
+  found [8]
+rc 10: #0.1.1.2.2 [8]
+  found [8]
+rc 11: #0.1.1.2 [8]
+  found [8]
+rc 12: #0.1.1 [8]
+  found [8]
+rc 13: #0.1 [8]
+  found [8]
+7 s

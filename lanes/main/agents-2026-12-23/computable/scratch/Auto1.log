@@ -1,0 +1,323 @@
+Auto1.lean:103:113: warning: `String.Slice.dropRight` has been deprecated: Use `String.Slice.dropEnd` instead
+OK @[rcomb] theorem r_List_findIdx_go {α0 : Type} [Primcodable α0] {f1 : γ → α0 → Bool} {a2 : γ → List α0} {a3 : γ → ℕ} (h1 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @List.findIdx.go α0 (f1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((List α0) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @List.findIdx.go α0 (f1 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.1.length
+  exact k.sub (RC.id.pair (h2.pair h3)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_List_takeWhile {α0 : Type} [Primcodable α0] {f1 : γ → α0 → Bool} {a2 : γ → List α0} (h1 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @List.takeWhile α0 (f1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((List α0)) => I p.1) (fun p => R p.1) fun p => @List.takeWhile α0 (f1 p.1) p.2 := by rel_rec fun p => p.2.length
+  exact k.sub (RC.id.pair h2) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_List_dropWhile {α0 : Type} [Primcodable α0] {f1 : γ → α0 → Bool} {a2 : γ → List α0} (h1 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @List.dropWhile α0 (f1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((List α0)) => I p.1) (fun p => R p.1) fun p => @List.dropWhile α0 (f1 p.1) p.2 := by rel_rec fun p => p.2.length
+  exact k.sub (RC.id.pair h2) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_TrackA_Raw_mapRow {f0 : γ → ℕ → ℕ} {a1 : γ → LogicUnity.TrackA.Raw.Row × ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.TrackA.Raw.mapRow (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_TrackA_Raw_sh : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.sh p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_nodeRow : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.nodeRow p.1 p.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_slot : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.slot p := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_sequence : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.sequence p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_jump : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.jump p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_relabel : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.relabel p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_placed {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.placed (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomp] theorem c_BOGainMultiplication_stub : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.BOGainMultiplication.stub p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapScalar_t0 : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.DotCrossRootGapScalar.t0 p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapScalar_seg : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.DotCrossRootGapScalar.seg p.1 p.2 := by comp
+OK @[rcomp] theorem c_DotCrossRootGapEmit_emit : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.DotCrossRootGapEmit.emit p.1 p.2 := by comp_rec fun p => p.2.length
+OK @[rcomp] theorem c_Calc_ready : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.ready p := by comp
+OK @[rcomp] theorem c_BOGainLimit_rooted : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.BOGainLimit.rooted p := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_product : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.product p.1 p.2 := by comp
+OK @[rcomb] theorem r_Calc_emitDigits {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.emitDigits (f0 c) (a1 c) (a2 c) := by 
+  have k : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.emitDigits (f0 p.1) p.2.1 p.2.2 := by rel_rec fun p => p.2.2.length
+  exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_Calc_epsilonBody : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.epsilonBody p := by comp
+OK @[rcomp] theorem c_Calc_finitePowerBlocks : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.finitePowerBlocks p := by comp
+OK @[rcomp] theorem c_Walk_natOf : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.natOf p := by comp
+OK @[rcomp] theorem c_Compose_Tm_epsDig : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.epsDig p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_Tm_bot : Computable fun p : (Option NONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.bot p := by comp
+OK @[rcomp] theorem c_Compose_Tm_top : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.top p := by comp_rec fun p => tsz p
+PANIC at Lean.Expr.bindingBody! Lean.Expr:1038:23: binding expected
+backtrace:
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9332d05) [0x7f2e30532d05]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x932a427) [0x7f2e3052a427]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f2e3052a50b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Expr.bindingBody! [boxed]+0x66) [0x7f2e2a9d6066]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9316f2d) [0x7f2e30516f2d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x931827e) [0x7f2e3051827e]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317fc7) [0x7f2e30517fc7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317ced) [0x7f2e30517ced]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xdef) [0x7f2e3054001f]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(lean_apply_n+0x257) [0x7f2e305393c7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9316575) [0x7f2e30516575]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x931827e) [0x7f2e3051827e]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317fc7) [0x7f2e30517fc7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317d4a) [0x7f2e30517d4a]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x436) [0x7f2e3053f666]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux.process [λ, arity↓, private]+0x17f) [0x7f2e2b04958f]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux.process [boxed, λ, arity↓, private]+0x7e) [0x7f2e2b04abde]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xcb5) [0x7f2e3053d345]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux.process [arity↓, private]+0x67d) [0x7f2e2b04a31d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux [boxed, private]+0x75) [0x7f2e2b04b275]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(_ZN4lean5curryEPvjPP11lean_object+0x25c) [0x7f2e30535d4c]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9316f2d) [0x7f2e30516f2d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x931827e) [0x7f2e3051827e]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9311be7) [0x7f2e30511be7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317fc7) [0x7f2e30517fc7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317d4a) [0x7f2e30517d4a]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1001) [0x7f2e3053ed41]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x63) [0x7f2e2c3412b3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x39) [0x7f2e2c341799]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x9dd) [0x7f2e3053fc0d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withInfoTreeContext [arity↓] spec at Lean.Elab.Term.applyAttributesCore+0x147) [0x7f2e2c342c27]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x8d7) [0x7f2e2c343ee7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x4b) [0x7f2e2c3443fb]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xae0) [0x7f2e3053fd10]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withLogging spec at Lean.Elab.Term.applyAttributesCore+0x8f) [0x7f2e2c3471df]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x9ea) [0x7f2e2c347eba]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x3e) [0x7f2e2c3495be]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xae0) [0x7f2e3053fd10]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.Elab.Term.applyAttributesCore+0x490) [0x7f2e2c3405a0]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Elab.Term.applyAttributesCore+0x270) [0x7f2e2c349c40]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [λ, private]+0x2c) [0x7f2e2c34a08c]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [boxed, λ, private]+0x84) [0x7f2e2c34a1b4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xae0) [0x7f2e3053fd10]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withDeclNameForAuxNaming [arity↓] spec at Lean.Elab.Term.withDeclName+0x3f8) [0x7f2e2c318258]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withDeclNameForAuxNaming [boxed] spec at Lean.Elab.Term.withDeclName+0x3d) [0x7f2e2c31888d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x786) [0x7f2e3053f9b6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withSavedPartialInfoContext [arity↓, private] spec at Lean.Elab.withSaveParentDeclInfoContext spec at Lean.Elab.Term.withDeclName+0x147) [0x7f2e2c31b477]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.withDeclName [arity↓]+0x244) [0x7f2e2c31c014]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [λ, private]+0x14b) [0x7f2e2c34a4ab]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [boxed, λ, private]+0x37) [0x7f2e2c34a547]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f2e30536ca2]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f2e2ac9c06b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f2e305368f3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f2e305368f3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f2e305094a3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f2e2ac9c222]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesAt+0xe3) [0x7f2e2c34b103]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.elabAsync [private]+0x20d2) [0x7f2e2cbf9212]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.go [λ, private]+0x937) [0x7f2e2cbfdf37]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.go [boxed, λ, private]+0x104) [0x7f2e2cbfe3b4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x368) [0x7f2e3053f598]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withSavedPartialInfoContext [arity↓, private] spec at Lean.Elab.withSaveInfoContext spec at Lean.Elab.Term.elabMutualDef.finishElab+0x147) [0x7f2e2cbea767]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withSaveInfoContext [boxed] spec at Lean.Elab.Term.elabMutualDef.finishElab+0x33) [0x7f2e2cbf2133]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x786) [0x7f2e3053f9b6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.Elab.Term.elabFunValues+0x490) [0x7f2e2cb9ed30]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.go [private]+0x6b0) [0x7f2e2cc00c50]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.elabMutualDef [λ]+0x56) [0x7f2e2cc06536]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.elabMutualDef [boxed, λ]+0x31) [0x7f2e2cc06671]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x436) [0x7f2e3053f666]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.withoutAutoBoundImplicit [arity↓]+0x1f3) [0x7f2e2c38a343]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.runTermElabM [λ, arity↓]+0x704) [0x7f2e2c4663d4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.runTermElabM [boxed, λ, arity↓]+0x31) [0x7f2e2c466a41]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0xc74) [0x7f2e305411d4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinders [λ, arity↓]+0xb8) [0x7f2e2c548f58]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinders [boxed, λ, arity↓]+0x29) [0x7f2e2c548fd9]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0x7c1) [0x7f2e30540d21]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBindersAux.loop [arity↓, private]+0x30b) [0x7f2e2c547f2b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBindersAux.loop [boxed, arity↓, private]+0x31) [0x7f2e2c547ad1]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0x5e5) [0x7f2e30540b45]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinderViews.loop [arity↓, private]+0xc4c) [0x7f2e2c546e4c]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinderViews.loop [λ, arity↓, private]+0x201) [0x7f2e2c5460d1]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinderViews.loop [boxed, λ, arity↓, private]+0x41) [0x7f2e2c545d81]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0x960) [0x7f2e30540ec0]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.withLocalDecl [λ, arity↓] spec at Lean.Elab.Term.checkLocalInstanceParameters+0x7b) [0x7f2e2c544d4b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.withLocalDecl [boxed, λ, arity↓] spec at Lean.Elab.Term.checkLocalInstanceParameters+0x29) [0x7f2e2c544da9]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x6f7) [0x7f2e3053e437]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.withNewFVar [arity↓, private]+0x321) [0x7f2e2b054e31]
+FAIL ONote.repr (needs []):
+  @[rcomp] theorem c_ONote_repr : Computable fun p : (ONote) => @ONote.repr p := by 
+[comp_rec fun p => tsz p] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+PANIC at Lean.Expr.bindingBody! Lean.Expr:1038:23: binding expected
+backtrace:
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9332d05) [0x7f2e30532d05]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x932a427) [0x7f2e3052a427]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f2e3052a50b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Expr.bindingBody! [boxed]+0x66) [0x7f2e2a9d6066]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9316f2d) [0x7f2e30516f2d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x931827e) [0x7f2e3051827e]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317fc7) [0x7f2e30517fc7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317ced) [0x7f2e30517ced]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xdef) [0x7f2e3054001f]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(lean_apply_n+0x257) [0x7f2e305393c7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9316575) [0x7f2e30516575]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x931827e) [0x7f2e3051827e]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317fc7) [0x7f2e30517fc7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317d4a) [0x7f2e30517d4a]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x436) [0x7f2e3053f666]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux.process [λ, arity↓, private]+0x17f) [0x7f2e2b04958f]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux.process [boxed, λ, arity↓, private]+0x7e) [0x7f2e2b04abde]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xcb5) [0x7f2e3053d345]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux.process [arity↓, private]+0x67d) [0x7f2e2b04a31d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.forallTelescopeReducingAuxAux [boxed, private]+0x75) [0x7f2e2b04b275]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(_ZN4lean5curryEPvjPP11lean_object+0x25c) [0x7f2e30535d4c]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9316f2d) [0x7f2e30516f2d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x93170e6) [0x7f2e305170e6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9315452) [0x7f2e30515452]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x931827e) [0x7f2e3051827e]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9311be7) [0x7f2e30511be7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317fc7) [0x7f2e30517fc7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(+0x9317d4a) [0x7f2e30517d4a]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1001) [0x7f2e3053ed41]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x63) [0x7f2e2c3412b3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x39) [0x7f2e2c341799]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x9dd) [0x7f2e3053fc0d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withInfoTreeContext [arity↓] spec at Lean.Elab.Term.applyAttributesCore+0x147) [0x7f2e2c342c27]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x8d7) [0x7f2e2c343ee7]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x4b) [0x7f2e2c3443fb]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xae0) [0x7f2e3053fd10]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withLogging spec at Lean.Elab.Term.applyAttributesCore+0x8f) [0x7f2e2c3471df]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x9ea) [0x7f2e2c347eba]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Elab.Term.applyAttributesCore+0x3e) [0x7f2e2c3495be]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xae0) [0x7f2e3053fd10]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.Elab.Term.applyAttributesCore+0x490) [0x7f2e2c3405a0]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Elab.Term.applyAttributesCore+0x270) [0x7f2e2c349c40]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [λ, private]+0x2c) [0x7f2e2c34a08c]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [boxed, λ, private]+0x84) [0x7f2e2c34a1b4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0xae0) [0x7f2e3053fd10]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withDeclNameForAuxNaming [arity↓] spec at Lean.Elab.Term.withDeclName+0x3f8) [0x7f2e2c318258]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withDeclNameForAuxNaming [boxed] spec at Lean.Elab.Term.withDeclName+0x3d) [0x7f2e2c31888d]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x786) [0x7f2e3053f9b6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withSavedPartialInfoContext [arity↓, private] spec at Lean.Elab.withSaveParentDeclInfoContext spec at Lean.Elab.Term.withDeclName+0x147) [0x7f2e2c31b477]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.withDeclName [arity↓]+0x244) [0x7f2e2c31c014]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [λ, private]+0x14b) [0x7f2e2c34a4ab]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesCore [boxed, λ, private]+0x37) [0x7f2e2c34a547]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f2e30536ca2]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f2e2ac9c06b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f2e305368f3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f2e305368f3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f2e305094a3]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f2e2ac9c222]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.applyAttributesAt+0xe3) [0x7f2e2c34b103]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.elabAsync [private]+0x20d2) [0x7f2e2cbf9212]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.go [λ, private]+0x937) [0x7f2e2cbfdf37]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.go [boxed, λ, private]+0x104) [0x7f2e2cbfe3b4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x368) [0x7f2e3053f598]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withSavedPartialInfoContext [arity↓, private] spec at Lean.Elab.withSaveInfoContext spec at Lean.Elab.Term.elabMutualDef.finishElab+0x147) [0x7f2e2cbea767]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.withSaveInfoContext [boxed] spec at Lean.Elab.Term.elabMutualDef.finishElab+0x33) [0x7f2e2cbf2133]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x786) [0x7f2e3053f9b6]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.Elab.Term.elabFunValues+0x490) [0x7f2e2cb9ed30]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabMutualDef.go [private]+0x6b0) [0x7f2e2cc00c50]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.elabMutualDef [λ]+0x56) [0x7f2e2cc06536]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.elabMutualDef [boxed, λ]+0x31) [0x7f2e2cc06671]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/7>+0x436) [0x7f2e3053f666]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.withoutAutoBoundImplicit [arity↓]+0x1f3) [0x7f2e2c38a343]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.runTermElabM [λ, arity↓]+0x704) [0x7f2e2c4663d4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Command.runTermElabM [boxed, λ, arity↓]+0x31) [0x7f2e2c466a41]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0xc74) [0x7f2e305411d4]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinders [λ, arity↓]+0xb8) [0x7f2e2c548f58]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinders [boxed, λ, arity↓]+0x29) [0x7f2e2c548fd9]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0x7c1) [0x7f2e30540d21]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBindersAux.loop [arity↓, private]+0x30b) [0x7f2e2c547f2b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBindersAux.loop [boxed, arity↓, private]+0x31) [0x7f2e2c547ad1]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0x5e5) [0x7f2e30540b45]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinderViews.loop [arity↓, private]+0xc4c) [0x7f2e2c546e4c]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinderViews.loop [λ, arity↓, private]+0x201) [0x7f2e2c5460d1]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabBinderViews.loop [boxed, λ, arity↓, private]+0x41) [0x7f2e2c545d81]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/8>+0x960) [0x7f2e30540ec0]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.withLocalDecl [λ, arity↓] spec at Lean.Elab.Term.checkLocalInstanceParameters+0x7b) [0x7f2e2c544d4b]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.withLocalDecl [boxed, λ, arity↓] spec at Lean.Elab.Term.checkLocalInstanceParameters+0x29) [0x7f2e2c544da9]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x6f7) [0x7f2e3053e437]
+/home/other/.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Meta.withNewFVar [arity↓, private]+0x321) [0x7f2e2b054e31]
+FAIL NONote.repr (needs [NONote, ONote.repr]):
+  @[rcomp] theorem c_NONote_repr : Computable fun p : (NONote) => @NONote.repr p := by 
+[comp] failed to synthesize instance of type class
+  Primcodable Ordinal.{0}
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+OK @[rcomp] theorem c_NONote_cmp : Computable fun p : (NONote) × (NONote) => @NONote.cmp p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_vsEps : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (NONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.vsEps p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_cmp : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cmp p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_split : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.split p := by comp
+OK @[rcomp] theorem c_Compose_Tm_cons : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cons p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_place : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.place p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_add : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.add p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_pow : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pow p := by comp
+OK @[rcomp] theorem c_Compose_Tm_eT : Computable fun p : (Option NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.eT p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Compose_Tm_findN : Computable fun p : (Option NONote) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.findN p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => p.2.2.1
+OK @[rcomp] theorem c_Compose_Tm_sz : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.sz p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_BOPath_Above_Product_layer : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.layer p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_tow : Computable fun p : (Option NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.tow p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Compose_Tm_sub : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.sub p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_pT : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pT p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Compose_Tm_pTape : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pTape p := by comp
+OK @[rcomp] theorem c_Compose_Tm_rep : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.rep p.1 p.2.1 p.2.2 := by comp_rec fun p => p.2.1
+OK @[rcomp] theorem c_Compose_Tm_ofNote : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.ofNote p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_DotCrossRootGapCompile_digitBlock : Computable fun p : (ONote) => @LogicUnity.CrossRepo.DotCrossRootGapCompile.digitBlock p := by comp
+OK @[rcomp] theorem c_DotCrossRootGapCompile_digits : Computable fun p : (ONote) => @LogicUnity.CrossRepo.DotCrossRootGapCompile.digits p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_DotCrossRootGapCompile_tape : Computable fun p : (NONote) => @LogicUnity.CrossRepo.DotCrossRootGapCompile.tape p := by comp
+SKIP NONote.mk: instance argument
+OK @[rcomp] theorem c_ONote_addAux : Computable fun p : (ONote) × (ℕ+) × (ONote) => @ONote.addAux p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_ONote_add : Computable fun p : (ONote) × (ONote) => @ONote.add p.1 p.2 := by comp_rec fun p => tsz p.1
+SKIP NONote.oadd: proof argument
+OK @[rcomp] theorem c_PointerCover_Stack_pow : Computable fun p : (NONote) => @LogicUnity.CrossRepo.PointerCover.Stack.pow p := by comp
+OK @[rcomp] theorem c_Compose_noteAt : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.noteAt p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_trm : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.trm p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Compose_noteTab : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.noteTab p := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_readAt : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.readAt p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_arityPair : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.arityPair p.1 p.2.1 p.2.2 := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_extendBy {a0 : γ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2.1 p.2.2) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.extendBy (a0 c) (f1 c) (a2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_BOPath_Above_Product_back : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.back p.1 p.2 := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_movePosition {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.movePosition (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Compose_posBase {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.posBase (f0 c) (a1 c) := by rel
+OK @[rcomp] theorem c_Calc_formOK : Computable fun p : (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.formOK p := by comp
+OK @[rcomb] theorem r_BOPath_Above_Product_capStep {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.capStep (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_BOPath_Above_Product_largeRows {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.BOPath.Above.Product.largeRows (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_PointerCover_Stack_lifted {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.PointerCover.Stack.lifted (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_family {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.family (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_Walk_rootFrom {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} {a3 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.rootFrom (f0 c) (a1 c) (a2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((LogicUnity.TrackA.Raw.Pat) × (ℕ) × (ℕ)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.rootFrom (f0 p.1) p.2.1 p.2.2.1 p.2.2.2 := by rel_rec fun p => p.2.2.1
+  exact k.sub (RC.id.pair (h1.pair (h2.pair h3))) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomb] theorem r_Walk_rootFor {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.rootFor (f0 c) (a1 c) := by rel
+OK @[rcomb] theorem r_TrackA_Raw_optMap {α0 : Type} [Primcodable α0] {α1 : Type} [Primcodable α1] {f2 : γ → α0 → Option α1} {a3 : γ → List α0} (h2 : RC F (fun p : γ × ((α0)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.TrackA.Raw.optMap α0 α1 (f2 c) (a3 c) := by 
+  have k : RC F (fun p : γ × ((List α0)) => I p.1) (fun p => R p.1) fun p => @LogicUnity.TrackA.Raw.optMap α0 α1 (f2 p.1) p.2 := by rel_rec fun p => p.2.length
+  exact k.sub (RC.id.pair h3) (fun _ h => h) fun _ _ _ h => h
+OK @[rcomp] theorem c_TrackA_Raw_apEntry : Computable fun p : (LogicUnity.TrackA.Raw.Row) × (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.apEntry p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_ap : Computable fun p : (LogicUnity.TrackA.Raw.Row) × (LogicUnity.TrackA.Raw.Row) × (ℕ) => @LogicUnity.TrackA.Raw.ap p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_copiedWith : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Row) × (ℕ) => @LogicUnity.TrackA.Raw.copiedWith p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_copied : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.copied p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_kind : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.kind p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_case : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.case p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_comp : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) × (List ℕ) => @LogicUnity.TrackA.Raw.comp p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_chainXs : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) × (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.chainXs p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => p.2.2.1
+OK @[rcomp] theorem c_TrackA_Raw_fullcomp : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.TrackA.Raw.fullcomp p.1 p.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_suitable : Computable fun p : (LogicUnity.TrackA.Raw.Row) => @LogicUnity.TrackA.Raw.suitable p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_M : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.M p := by comp
+OK @[rcomp] theorem c_TrackA_Raw_Estep : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.Estep p.1 p.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_Eiter : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.TrackA.Raw.Eiter p.1 p.2.1 p.2.2 := by comp_rec fun p => p.2.1
+OK @[rcomp] theorem c_TrackA_Raw_E : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.TrackA.Raw.E p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_pickT : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.pickT p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Walk_navTStep : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.navTStep p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Walk_cstep : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.cstep p.1 p.2 := by comp
+OK @[rcomp] theorem c_Walk_navT : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.navT p.1 p.2.1 p.2.2 := by comp_rec fun p => p.1
+OK @[rcomb] theorem r_Walk_endpointE {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.endpointE (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_digitsOk {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.digitsOk (f0 c) (a1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_tapePair {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a1 : γ → ℕ} {a2 : γ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → LogicUnity.TrackA.Raw.Pat} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F I R a1) (h2 : RC F I R a2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.tapePair (f0 c) (a1 c) (a2 c) (a3 c) := by rel
+OK @[rcomb] theorem r_Compose_runTab {f0 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a2 : γ → ℕ} (h0 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f0 p.1 p.2) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F I R a2) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.runTab (f0 c) (f1 c) (a2 c) := by rel
+OK @[rcomb] theorem r_Compose_atomTab {a0 : γ → List LogicUnity.TrackA.Raw.Pat} {f1 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {f2 : γ → ℕ → LogicUnity.TrackA.Raw.Pat} {a3 : γ → ℕ} (h0 : RC F I R a0) (h1 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f1 p.1 p.2) (h2 : RC F (fun p : γ × ((ℕ)) => I p.1) (fun p => R p.1) fun p => f2 p.1 p.2) (h3 : RC F I R a3) : RC F I R fun c => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.atomTab (a0 c) (f1 c) (f2 c) (a3 c) := by rel
+OK @[rcomp] theorem c_Calc_Gen_tabS : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tabS p := by comp

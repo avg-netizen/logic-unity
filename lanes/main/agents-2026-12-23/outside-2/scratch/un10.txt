@@ -1,0 +1,66 @@
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 0,1,2,3,4,5,6/3 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,4,6,7/3
+0 stable=false stays=false holds=false H=? linked=false F=? Flinked=false Fstays=false | 0,1,2,3,4/2 0,1,3,4,5/2 0,1,2,3,5,6/2 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 0,1,2,3,5,6/3 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 0,1,2,4,5,6/3 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 0,1,3,4,5,6/3 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 2,3,4,5,6/2 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 2,3,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 2,3,5,6/1 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 2,3,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 3,4,5,6/1 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 3,4,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,2,3,4/2 0,1,3,4,5/2 4,5,6/1 | 0,1,2,3,4/2 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 4,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,3,4/1 0,1,2,3,4,5/3 0,2,4,5,6/2 | 0,1,3,4/1 0,1,2,3,4,5/3 0,2,3,4,5,6/3 0,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,1,3,4/1 0,1,2,3,4,5/3 1,2,4,5,6/2 | 0,1,3,4/1 0,1,2,3,4,5/3 1,2,3,4,5,6/3 1,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 0,1,2,3,4,5,6/3 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 0,1,2,3,5,6/3 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 0,1,2,4,5,6/3 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 0,1,3,4,5,6/3 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 0,1,4,5,6/2 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/3 0,1,2,3,4,6,7,8/4 0,1,2,3,4,6,7,8,9/4
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 0,2,3,4,5,6/2 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,2,3,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 3,4,5,6/1 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 3,4,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 3,5,6/1 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 3,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 4,5,6/1 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 4,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 0,3,4/1 0,1,2,3,4,5/3 0,1,4,5,6/2 | 0,3,4/1 0,1,2,3,4,5/3 0,1,3,4,5,6/3 0,1,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,3,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,5,6/3 0,1,2,3,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,4,5,6/3 0,1,2,3,4,5,6,7/4 0,1,2,3,4,5,6,7,8/4
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,2,3,4,5/3 0,2,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,2,3,4,5,6/3 0,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,2,3,4,5/3 1,2,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 1,2,3,4,5,6/3 1,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 0,1,2,3,4,5,6/3 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 0,1,2,3,5,6/3 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 0,1,2,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 0,1,2,4,5,6/3 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 0,1,3,4,5,6/3 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 0,1,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/3 0,1,2,3,4,6,7,8/4 0,1,2,3,4,6,7,8,9/4
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 1,2,3,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 1,2,3,4,5,6/3 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 1,2,3,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 1,2,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,4,6,7/3 1,2,3,4,6,7,8/3
+0 stable=false stays=false holds=false H=? linked=false F=? Flinked=false Fstays=false | 1,2,3,4/1 0,1,3,4,5/2 1,2,5,6/1 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 2,3,4,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 2,3,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 3,4,5,6/1 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 3,4,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 3,5,6/1 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 3,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 4,5,6/1 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 4,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,3,4/1 0,1,2,3,4,5/3 0,2,4,5,6/2 | 1,3,4/1 0,1,2,3,4,5/3 0,2,3,4,5,6/3 0,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 1,3,4/1 0,1,2,3,4,5/3 1,2,4,5,6/2 | 1,3,4/1 0,1,2,3,4,5/3 1,2,3,4,5,6/3 1,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,2,3,4,5/3 0,1,3,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,5,6/3 0,1,2,3,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,2,3,4,5/3 0,2,4,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,2,3,4,5,6/3 0,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,2,3,4,5/3 1,2,4,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 1,2,3,4,5,6/3 1,2,3,4,5,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 0,1,2,3,4,5,6/3 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 0,1,2,3,5,6/3 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 0,1,2,4,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 0,1,2,4,5,6/3 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 0,1,3,4,5,6/3 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 0,2,3,4,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,2,3,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 1,2,3,4,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 1,2,3,4,5,6/3 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,4,6,7/3
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 1,2,3,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 1,2,4,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,3,4,6,7/3 1,2,3,4,6,7,8/3
+0 stable=false stays=false holds=false H=? linked=false F=? Flinked=false Fstays=false | 2,3,4/1 0,1,3,4,5/2 1,2,5,6/1 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 1,2,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 2,3,4,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 2,3,4,6,7/2
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 3,4,5,6/1 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 3,4,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 3,5,6/1 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 3,6,7/1
+0 stable=false stays=false holds=true H=out linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 4,5,6/1 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 4,6,7/1
+0 stable=false stays=false holds=false H=? linked=false F=out Flinked=false Fstays=true | 0,2,3,4/1 0,1,3,4,5/2 0,1,3,5,6/2 | 0,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/3 0,1,2,3,6,7,8/3
+0 stable=false stays=false holds=false H=? linked=false F=? Flinked=false Fstays=false | 1,2,3,4/1 0,1,3,4,5/2 0,1,2,3,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/2
+0 stable=false stays=false holds=false H=? linked=false F=out Flinked=false Fstays=true | 1,2,3,4/1 0,1,3,4,5/2 0,1,3,5,6/2 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/3 0,1,2,3,6,7,8/3
+0 stable=false stays=false holds=false H=out linked=false F=? Flinked=false Fstays=false | 1,2,3,4/1 0,1,3,4,5/2 2,3,5,6/1 | 1,2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 2,3,6,7/1
+0 stable=false stays=false holds=false H=? linked=false F=? Flinked=false Fstays=false | 1,3,4/1 0,1,2,3,4,5/3 0,1,4,5,6/2 | 1,3,4/1 0,1,2,3,4,5/3 0,1,3,4,5,6/3 0,1,3,4,5,6,7/3
+0 stable=false stays=false holds=false H=? linked=false F=out Flinked=false Fstays=true | 2,3,4/1 0,1,3,4,5/2 0,1,3,5,6/2 | 2,3,4/1 0,1,2,3,4,5/3 0,1,2,3,4,5,6/3 0,1,2,3,6,7/3 0,1,2,3,6,7,8/3

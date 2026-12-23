@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.n4_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.t3_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.t4_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.moves_four' depends on axioms: [propext, Classical.choice, Quot.sound]

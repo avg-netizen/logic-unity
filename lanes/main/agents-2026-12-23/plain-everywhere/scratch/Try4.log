@@ -1,0 +1,39 @@
+KLt : Key → Key → Prop
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.KLt : Key → Key → Prop :=
+fun k k' =>
+  k.1 < k'.1 ∨
+    k.1 = k'.1 ∧
+        PointerCover.Stack.Expr.val (fun a => Ordinal.epsilon a) k.2.1 <
+          PointerCover.Stack.Expr.val (fun a => Ordinal.epsilon a) k'.2.1 ∨
+      k.1 = k'.1 ∧
+        PointerCover.Stack.Expr.val (fun a => Ordinal.epsilon a) k.2.1 =
+            PointerCover.Stack.Expr.val (fun a => Ordinal.epsilon a) k'.2.1 ∧
+          PointerCover.Stack.Expr.val (fun a => Ordinal.epsilon a) k.2.2 <
+            PointerCover.Stack.Expr.val (fun a => Ordinal.epsilon a) k'.2.2
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-everywhere/scratch/Try4.lean:8:45: error: failed to synthesize
+  Decidable (sd.desc = some (pureD PointerCover.Stack.Expr.seed))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-everywhere/scratch/Try4.lean:9:55: error: failed to synthesize
+  Decidable (ins1.key = some (some (1, PointerCover.Stack.Expr.seed, PointerCover.Stack.Expr.seed)))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-everywhere/scratch/Try4.lean:10:64: error: failed to synthesize
+  Decidable ((Tr.big Op.cls sd par1 ins1 inW).desc = par2.desc)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-everywhere/scratch/Try4.lean:11:38: error: failed to synthesize
+  Decidable (par1.desc ≠ par2.desc)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+@Block.rank : ∀ {U : TrackA.Raw.Pat} {a : LogicUnity.CrossRepo.BOPath.Above.Product.O✝},
+  Block U a → TrackA.Raw.HasRankRaw (stem ++ U) a
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-everywhere/scratch/Try4.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `jump_epsilon`
+@good_unique : ∀ {c d : PointerCover.Stack.Cnf},
+  Good c →
+    Good d →
+      PointerCover.Stack.cnfVal (fun a => Ordinal.epsilon a) c =
+          PointerCover.Stack.cnfVal (fun a => Ordinal.epsilon a) d →
+        c = d
+@next_at : ∀ {F : LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝},
+  Order.IsNormal F → ∀ (a : LogicUnity.CrossRepo.BOPath.Above.Product.O✝), nextOf F (F a) = F (a + 1)

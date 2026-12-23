@@ -1,0 +1,13 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsCoefFun
+import LogicUnity.CrossRepo.RoadCrossRootOpsFundEx
+
+/-!
+# CROSS-ROOT: the exact index of runs at ranks with a finite exponent
+
+`run_log_all` gives `F_e k ≤ run` and the index `3+e` above, for ranks `x < ε₀` with `log x = e`. For finite `e ≥ 1` the index is `e+1` on both sides:
+* **`CNam.run_index`**: every tape `P` of a chain cone of rank `ω^e`, `e ≥ 1`, every `k`, `m = max k |P|`: `run ≤ F_(e+1)^6 (m)` (six iterates), every step counted. `CNam.run_index_all`: for all
+  ranks `x` with `log x = e`: `4·|P|` iterates.
+* **`CNam.run_index_low`**: `F_(e+1) k ≤ run` for `e ≥ 2`, already if only rule 3 counts. At `e = 1` the least value is `k + 2^(k+1)`. `CNam.run_index_sharp`: no fixed number of iterates of `F_e` is enough.
+* `run_chainN`: the literal tapes of rank `ω^e` run by the recursion `G_0 k = k+1`, `G_(e+1) k = G_e^[2^(k+1)] (k+d)`: with `k+1` copies in place of `2^(k+1)` and `d = 0` this is `F_e`.
+The bound: between two calls of a limit tape there are at most `|P|` drops, each after a stretch of copy steps; together they cost two exponentials in `m` once, and not an exponential for each drop.
+-/

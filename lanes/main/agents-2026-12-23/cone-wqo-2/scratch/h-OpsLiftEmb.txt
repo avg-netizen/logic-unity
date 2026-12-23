@@ -1,0 +1,8 @@
+import OpsLiftMap
+/-!
+# CROSS-ROOT: a relation on tapes that lets the level grow
+
+* **`LiftEmb P Q`**: a strictly increasing map `f` of the rows of `P` to the rows of `Q`; the image of a row has at least its kind and level, in the order `R < N < S` (by level) `< K, F < V`; the row to which row `i` refers goes to a row on the chain of references from `f i`; the rows of this chain strictly between them have at least the kind and level of row `i`. It is decidable.
+* `nest_lift`: `NestEmb` implies it.
+* **`LiftL.not_lift`**: on the tapes below `pairR b`, if `LiftEmb P Q` and `Q` has no row `V`, then `Q` is not smaller than `P` in the order of the rows.
+-/

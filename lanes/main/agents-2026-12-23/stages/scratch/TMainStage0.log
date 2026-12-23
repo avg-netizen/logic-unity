@@ -1,0 +1,5 @@
+W every_point_named Alexander313.Carlson.ComputablePointedPresentation.label_surjective a ha
+W names_in_core Alexander313.Carlson.ComputablePointedPresentation.label_lt_coreBound n
+W numbers_computable Alexander313.Carlson.ComputablePointedPresentation.comparison_computable
+W numbers_compare Alexander313.Carlson.ComputablePointedPresentation.comparison_correct m n
+W numbers_program Alexander313.Carlson.ComputablePointedPresentation.comparison_program

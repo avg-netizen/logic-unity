@@ -1,0 +1,8 @@
+import OpsNestMap
+import LogicUnity.CrossRepo.RnRespectingForestWQO
+/-!
+# CROSS-ROOT: maps with the gap condition are a well-quasi-order for bounded numbers
+
+`Fr e l n a d ts`: the rows from `a` on, as long as they are at least `d` deep, read as a list of ordered trees with the numbers as labels. An embedding of these lists of trees with the gap condition (`GEmb`) gives a map of rows (`RMap`).
+* **`rmap_wqo`**: in every sequence of row sequences with numbers below `K` an earlier one maps into a later one. The proof is Kruskal's theorem with the gap condition for finitely many labels (`gForest_wqo`); no order of the sequences is used.
+-/

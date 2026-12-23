@@ -1,0 +1,21 @@
+joint_gap : ∀ (n : ℕ),
+  ∃ P x,
+    OrdZ P ∧
+      Lanes.AstraA2.Stable P ∧
+        HasRankRaw P x ∧ ∀ (Q : Pat), TreeIn Q → HasRankRaw Q x → List.length P + n ≤ List.length Q
+@class_ranks : ∀ {x : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝},
+  (∃ P, TreeIn P ∧ HasRankRaw P x) ↔ ∃ D, D.Ok ∧ Att D ∧ D.rank = x
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Att : Desc → Prop :=
+fun x =>
+  match x with
+  | Desc.low f => f.repr < ω ^ ω ∨ Order.IsSuccLimit f.repr
+  | Desc.idx c => HeldS c
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeIn : Pat → Prop :=
+fun P => ∃ U, P = stem ++ U ∧ TreeBase U
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc.Ok : Desc → Prop :=
+fun x =>
+  match x with
+  | Desc.low f => True
+  | Desc.idx c => Good c ∧ Pos c ∧ Lead c
+Desc.rank_eps : ∀ (D : Desc), ω ^ D.rank = D.rank
+Probe7 EXIT 0 in 3 s

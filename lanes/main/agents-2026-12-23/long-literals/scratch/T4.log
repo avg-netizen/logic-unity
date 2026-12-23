@@ -1,0 +1,38 @@
+def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.legal : LogicUnity.CrossRepo.PointerCover.Stack.Mixed → Prop :=
+fun x => LogicUnity.CrossRepo.PointerCover.Stack.Mixed.brecOn x LogicUnity.CrossRepo.PointerCover.Stack.Mixed.legal._f
+p q : Mixed
+d : ℕ
+kids : Fin d → Mixed
+w : List ℕ
+T : ℕ → Pat
+⊢ List.length
+      (PointerCover.Stack.build
+        (Mixed.rows T p ++ inscribe (atBlock (Mixed.rows T p)) (Mixed.rows T q) T (slot (Mixed.rows T p)))
+        (fun p_1 =>
+          Product.placed (inscribe (atBlock (Mixed.rows T p)) (Mixed.rows T q) T)
+            (Diagram.fill [] (fun i => Mixed.rows T (kids i)) p_1)
+            (slot (Mixed.rows T p ++ inscribe (atBlock (Mixed.rows T p)) (Mixed.rows T q) T (slot (Mixed.rows T p)))))
+        d w) =
+    0
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/long-literals/scratch/T4.lean:21:0: warning: declaration uses `sorry`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/long-literals/scratch/T4.lean:22:67: warning: This simp argument is unused:
+  build
+
+Hint: Omit it from the simp argument list.
+  simp only [Mixed.rows, ̲Diagram.following, ̲Diagram.baseStep, ̲indexed,b̵u̵i̵l̵d̵,̵ ̲List.length_append, ̲body_len]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/long-literals/scratch/T4.lean:22:73: warning: This simp argument is unused:
+  List.length_append
+
+Hint: Omit it from the simp argument list.
+  simp only [̵M̵i̵x̵e̵d̵.̵r̵o̵w̵s̵,̵D̵i̵a̵g̵r̵a̵m̵.̵f̵o̵l̵l̵o̵w̵i̵n̵g̵,̵D̵i̵a̵g̵r̵a̵m̵.̵b̵a̵s̵e̵S̵t̵e̵p̵,̵i̵n̵d̵e̵x̵e̵d̵,̵b̵u̵i̵l̵d̵,̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵a̵p̵p̵e̵n̵d̵,̵b̵o̵d̵y̵_̵l̵e̵n̵]̵[̲M̲i̲x̲e̲d̲.̲r̲o̲w̲s̲,̲ ̲D̲i̲a̲g̲r̲a̲m̲.̲f̲o̲l̲l̲o̲w̲i̲n̲g̲,̲ ̲D̲i̲a̲g̲r̲a̲m̲.̲b̲a̲s̲e̲S̲t̲e̲p̲,̲ ̲i̲n̲d̲e̲x̲e̲d̲,̲ ̲b̲u̲i̲l̲d̲,̲ ̲b̲o̲d̲y̲_̲l̲e̲n̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/long-literals/scratch/T4.lean:22:92: warning: This simp argument is unused:
+  body_len
+
+Hint: Omit it from the simp argument list.
+  simp only [Mixed.rows, ̲Diagram.following, ̲Diagram.baseStep, ̲indexed, ̲build, ̲List.length_append,̵b̵o̵d̵y̵_̵l̵e̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

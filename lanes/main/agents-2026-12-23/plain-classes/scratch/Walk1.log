@@ -1,0 +1,54 @@
+root 1: 1095 tapes
+4 rows: 2 tapes, navigator from root 2: found 2, most steps 2
+   descent: ended 2, most steps 6
+5 rows: 5 tapes, navigator from root 2: found 5, most steps 5
+   descent: ended 5, most steps 10
+6 rows: 11 tapes, navigator from root 2: found 11, most steps 9
+   descent: ended 11, most steps 15
+7 rows: 31 tapes, navigator from root 2: found 31, most steps 14
+   descent: ended 31, most steps 19
+8 rows: 88 tapes, navigator from root 2: found 88, most steps 18
+   descent: ended 88, most steps 22
+9 rows: 242 tapes, navigator from root 2: found 242, most steps 21
+10 rows: 716 tapes, navigator from root 2: found 716, most steps 24
+root 2: 1095 tapes
+4 rows: 2 tapes, navigator from root 2: found 2, most steps 2
+   descent: ended 2, most steps 6
+5 rows: 5 tapes, navigator from root 2: found 5, most steps 5
+   descent: ended 5, most steps 10
+6 rows: 11 tapes, navigator from root 2: found 11, most steps 9
+   descent: ended 11, most steps 15
+7 rows: 31 tapes, navigator from root 2: found 31, most steps 14
+   descent: ended 31, most steps 19
+8 rows: 88 tapes, navigator from root 2: found 88, most steps 18
+   descent: ended 88, most steps 22
+9 rows: 242 tapes, navigator from root 2: found 242, most steps 21
+10 rows: 716 tapes, navigator from root 2: found 716, most steps 24
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.navC_eq' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.navC_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.dloopC_eq' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.near_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.dloopC_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Walk1.lean:33:14: error(lean.unknownIdentifier): Unknown constant `pickT_le`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/plain-classes/scratch/Walk1.lean:34:14: error(lean.unknownIdentifier): Unknown constant `dstep_enough`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.digC_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pathW_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.cone_lawful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.row_mk' does not depend on any axioms
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.copy_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.open_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.step_KF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.step_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.step_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.step_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.step_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.next_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.next2_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.mem_next2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.famF_tape' depends on axioms: [propext, Quot.sound]

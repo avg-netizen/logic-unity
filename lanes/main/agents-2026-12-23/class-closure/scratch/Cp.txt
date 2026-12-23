@@ -1,0 +1,22 @@
+/-- completion: tapes of stdin that are not stable; class of the tape and of its completed form; and the cuts with both parts -/
+def _root_.main (a : List String) : IO Unit := do
+  let cap := (a.headD "40").toNat!
+  let n := (a.getD 1 "400").toNat!
+  let skip := a.getD 2 "" = "c"
+  for l in (← (← IO.getStdin).readToEnd).splitOn "\n" do
+    if l.isEmpty then continue
+    let P := ((l.splitOn " ").filter (· ≠ "")).map parseRow
+    if !OmegaLinedSeeds.patternSyntax P then IO.println s!"BAD {l}"; continue
+    let mut o := ""
+    if !stableOK P then
+      let H := Count.completed P
+      o := o ++ s!" completed {classes cap n H}({H.length})"
+    if !skip then
+     for c in List.range P.length do
+      let U := P.take c
+      let D := unLift (c-2) (P.drop c)
+      if (2 < c ∧ c < P.length) ∧ P = inflate U D ∧ stableOK U = true ∧ isolatedOK D = true then
+        o := o ++ s!" cut {c}: {classes cap n U} {classes cap n (base++D)}"
+    if o ≠ "" then
+      IO.println s!"{classes cap n P}{o} | {sh P}"
+      (← IO.getStdout).flush

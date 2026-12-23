@@ -1,0 +1,21 @@
+@cmpG_spec : ∀ {D E : Gen.Desc}, D.Ok → E.Ok → (cmpG D E).Compares D.rank E.rank
+@Compose.Te.val_inj : ∀ {ι : Type} [inst : LinearOrder ι] {κ : ι → LogicUnity.CrossRepo.RoadCrossRoot.Compose.O✝}
+  [hm : Fact (StrictMono κ)] {a b : Compose.Te ι},
+  Compose.Te.Nf κ a → Compose.Te.Nf κ b → Compose.Te.val κ a = Compose.Te.val κ b → a = b
+@LogicUnity.CrossRepo.DotCrossRootJunkWord.noteFor_sound : ∀ {P : LogicUnity.TrackA.Raw.Pat} {n : NONote},
+  LogicUnity.CrossRepo.DotCrossRootJunkWord.noteFor P = some n →
+    LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+      LogicUnity.CrossRepo.DotCrossRootJunkWord.Clear P ∧ LogicUnity.TrackA.Raw.HasRankRaw P n.repr
+@LogicUnity.CrossRepo.BOPath.Above.Product.Block.mul : ∀ {U : LogicUnity.TrackA.Raw.Pat}
+  {a b : LogicUnity.CrossRepo.BOPath.Above.Product.O✝} {V : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Block U a →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Block V b →
+      LogicUnity.CrossRepo.BOPath.Above.Product.Block (LogicUnity.CrossRepo.BOPath.Above.Product.product U V) (a * b)
+@LogicUnity.CrossRepo.BOPath.Above.Product.Block.opow : ∀ {U : LogicUnity.TrackA.Raw.Pat}
+  {a b : LogicUnity.CrossRepo.BOPath.Above.Product.O✝} {V : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Block U a →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Block V b →
+      0 < List.length U →
+        LogicUnity.CrossRepo.BOPath.Above.Product.Block (LogicUnity.CrossRepo.BOPath.Above.Product.layer 1 U V) (a ^ b)
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/class-ops/scratch/T0.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `endHeight_omega`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ordL_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,74 @@
+{
+"pa_step_descends": [
+"open LogicUnity.CrossRepo.PaUseGentzenDescent",
+"open LogicUnity.CrossRepo.EffectiveSelfIndexedEpsilon"
+],
+"pa_consistent": [
+"open LogicUnity.CrossRepo.PaUseGentzenDescent",
+"open LogicUnity.CrossRepo.EffectiveSelfIndexedEpsilon"
+],
+"weakbase_chain": [
+"open LogicUnity.CrossRepo.WeakbaseOrdinalFreeHelpers",
+"open UnitForestOrdinalFreeReversal\n  (Desc NoteLess ForestLess Labelled Inv tick label steps_primitive\n   pullState pull pullLabel pull_invariant pull_labels\n   seek seek_bounded pushIndex push no_self_less reif_good tick_correct)"
+],
+"weakbase_push": [
+"open LogicUnity.CrossRepo.WeakbaseOrdinalFreeHelpers",
+"open UnitForestOrdinalFreeReversal\n  (Desc NoteLess ForestLess Labelled Inv tick label steps_primitive\n   pullState pull pullLabel pull_invariant pull_labels\n   seek seek_bounded pushIndex push no_self_less reif_good tick_correct)"
+],
+"weakbase_induction": [],
+"compiler_jump": [
+"open LogicUnity.CrossRepo.CompilerUniformJump",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open RnCanonicalValueLimit",
+"open DotCompilerSerialAll",
+"open DotCompilerEpsilonSuccessor",
+"open EffectiveSelfIndexedEpsilon",
+"set_option quotPrecheck false in\nlocal notation \"O\" => Ordinal.{0}"
+],
+"compiler_exact": [
+"open LogicUnity.CrossRepo.CompilerUniformJump",
+"open DotCompilerNextBand",
+"open EffectiveSelfIndexedEpsilon"
+],
+"compiler_onto": [
+"open LogicUnity.CrossRepo.CompilerUniformJump",
+"open OriginalProblems.Patterns",
+"open RnCanonicalValueLimit",
+"open DotCompilerSerialAll",
+"open EffectiveSelfIndexedEpsilon"
+],
+"compiler_order": [
+"open LogicUnity.CrossRepo.CompilerUniformJump",
+"open Proofs.N61",
+"open EffectiveSelfIndexedEpsilon"
+],
+"doubletree_terms_fail": [
+"open LogicUnity.TrackA.Raw",
+"open LogicUnity.CrossRepo.DotConeForest",
+"open LogicUnity.CrossRepo.DoubleTreeRequestGrammar"
+],
+"doubletree_no_labels": [
+"open LogicUnity.TrackA.Raw",
+"open LogicUnity.CrossRepo.DotConeForest",
+"open LogicUnity.CrossRepo.DoubleTreeRequestGrammar",
+"open LogicUnity.CrossRepo.RnRespectingForestWQO"
+],
+"doubletree_runs_rank": [
+"open LogicUnity.CrossRepo.DoubleTreeLoggedSync",
+"open LogicUnity.TrackA.Raw",
+"open DotDoubleTreeLiveParent"
+],
+"doubletree_runs_wqo": [
+"open LogicUnity.CrossRepo.DoubleTreeLoggedSync",
+"open DotDoubleTreeLiveParent"
+],
+"doubletree_runs_wqo_one": [
+"open LogicUnity.CrossRepo.DoubleTreeLoggedSync",
+"open DotDoubleTreeLiveParent"
+],
+"doubletree_runs_not_wqo": [
+"open LogicUnity.CrossRepo.DoubleTreeLoggedAntichain",
+"open DotDoubleTreeLiveParent"
+]
+}

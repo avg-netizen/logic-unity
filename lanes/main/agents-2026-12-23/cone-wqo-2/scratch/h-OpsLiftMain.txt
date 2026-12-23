@@ -1,0 +1,9 @@
+import OpsLiftEmb
+import LogicUnity.CrossRepo.RoadCrossRootOpsNestCov
+/-!
+# CROSS-ROOT: a relation that lets the level grow, monotone below `C`
+
+* **`lift_rank`**: `P`, `Q` in chain cones, rank of `P` below `C`, no row `V` in `Q`, `LiftEmb P Q`: the rank of `P` is at most that of `Q`.
+* `lift_refl`, `lift_trans`; for names `liftC`, `liftC_ord`, `liftC_antisymm`, `liftC_refl`, `liftC_trans`. Least tapes below `C` have no row `V` (`least_noV`).
+* **`noV_needed`**: with a row `V` in `Q` it fails.
+-/

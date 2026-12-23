@@ -1,0 +1,11 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsGrowStep
+/-!
+# CROSS-ROOT: a law with a bound on the tapes below the seed
+
+Tapes are given by their shapes `g`. A head is a row `K y` over a row `N` or `S`; its level is `Lev`. `CoreL W g n`: a list of laws on the first `n` rows, among them
+* `lab`: the label `t` of a row `S t z` is one of the labels `Bs`, `AncL` that `z` allows;
+* `next`: after a pair `F t`, `K` the next row refers to `t` or to an earlier row;
+* `run`: the pairs of a head stand directly after it, one after the other;
+* `wt`: the level of a head and the number of its pairs are together at most `W`.
+**`CoreL.cop`**: a copy of rows, as rules 4 and 5 make it, keeps these laws.
+-/

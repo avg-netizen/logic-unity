@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainCoitPart.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.free_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.no_least' depends on axioms: [propext]
+'LogicUnity.CrossRepo.MainCoitPart.qf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

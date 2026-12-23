@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.MainCoitPart.FilterSys.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.distrib_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

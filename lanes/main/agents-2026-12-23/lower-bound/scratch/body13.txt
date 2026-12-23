@@ -1,0 +1,55 @@
+
+/-! ## One call: the exact number at the ranks `ε_1, ε_3, ε_5, …` -/
+
+theorem eps_rows (k : ℕ) : tapeS (.low (NONote.ofNat k)) = [limRow 3 4]++RawTransientClosure.copies 5 (epsStep 5) (k+1) := by
+  have l : (NONote.ofNat k).repr < (ω:O)^(ω:O) := by rw [show (NONote.ofNat k).repr = (k:O) from nat_repr _]; exact nat_low _
+  have ex : expoL (NONote.ofNat k).1 = List.replicate k .zero := by
+    cases k with
+    | zero => rfl
+    | succ k => change List.replicate _ _++[] = _; rw [List.append_nil]; rfl
+  have z : ONote.zero ≠ omegaNote.1 := by intro e; cases e
+  have r7 : rowsD .zero 7 = epsStep 7 := by rw [rowsD,if_neg z]; decide
+  rw [tapeS_rows (.inl l),ex,rowsDs_rep _ _ (by decide),show slot (Product.advance atomRows) = 7 by decide,r7,Nat.add_comm k 1,
+    copies_add 5 (epsStep 5) 1 k,copies_sh]
+  have a : (epsStep 5).map (mapRow (sh 5 ((epsStep 5).length*1))) = epsStep 7 := by decide
+  rw [a,show 5+(epsStep 5).length*1 = 7 by decide,show RawTransientClosure.copies 5 (epsStep 5) 1 = epsStep 5 by decide,← List.append_assoc]
+  congr 1
+
+/-- **Exact, one call.** At `ε_(2m-1)`, `m > 0`, the class needs `4m+4` rows. Some tape with `2m+5` rows is one call away from the shortest one, and every tape one
+call away from a flat tape of the class of this rank has at least `2m+5` rows. -/
+theorem one_exact {m : ℕ} (hm : 0 < m) : (∃ P Q : Pat, OrdZ P ∧ Valid P ∧ Stable P ∧ HasRankRaw P (ε_ ((2*m-1 : ℕ):O)) ∧ P.length = 2*m+5 ∧ Unary P Q ∧
+      TreeIn Q ∧ FlatTape Q ∧ Q.length = 4*m+4) ∧
+    ∀ P Q : Pat, Valid P → Stable P.dropLast → HasRankRaw P (ε_ ((2*m-1 : ℕ):O)) → Unary P Q → TreeIn Q → FlatTape Q → 2*m+5 ≤ P.length := by
+  obtain ⟨k,hk⟩ : ∃ k, 2*m-1 = k := ⟨_,rfl⟩
+  have rp : (NONote.ofNat k).repr = ((k:ℕ):O) := nat_repr _
+  have l : (NONote.ofNat k).repr < (ω:O)^(ω:O) := by rw [rp]; exact nat_low _
+  have h : Att (.low (NONote.ofNat k)) := .inl l
+  obtain ⟨o,b,e,_⟩ := tapeS_good h
+  have d' := tS_desc (D:=.low (NONote.ofNat k)) (by simp [Desc.Ok]) h
+  have t : TreeIn (stem++tapeS (.low (NONote.ofNat k))) := ⟨_,rfl,tS _,rfl,by rw [d']; rfl⟩
+  have fl := tapeS_flat h
+  have lB : (RawTransientClosure.copies 5 (epsStep 5) m).length = 2*m := by rw [RawTransientClosure.copies_len]; rfl
+  have T : stem++tapeS (.low (NONote.ofNat k)) = (stem++[limRow 3 4])++RawTransientClosure.copies 5 (epsStep 5) m++
+      liftAt ((stem++[limRow 3 4]).length+1) (RawTransientClosure.copies 5 (epsStep 5) m).length (RawTransientClosure.copies 5 (epsStep 5) m) := by
+    rw [eps_rows,show k+1 = m+m by omega,copies_add 5 (epsStep 5) m m,lB]
+    simp only [List.append_assoc]; rfl
+  have L : 6+wN eC (NONote.ofNat k).1 = 4*m+4 := by
+    rw [← e,T]
+    simp only [liftAt,List.length_append,List.length_map,lB]
+    rw [show stem.length = 3 by decide]; simp; omega
+  rw [hk,← rp]
+  constructor
+  · have r := b.rank
+    have s : Stable (stem++tapeS (.low (NONote.ofNat k))) := b.root.stable
+    have v : Valid (stem++tapeS (.low (NONote.ofNat k))) := o.toL.valid
+    rw [← L,← e]
+    rw [T] at r s v o t fl ⊢
+    have vP := valid_head v (by simp [stem,base])
+    have sP : Stable ((stem++[limRow 3 4])++RawTransientClosure.copies 5 (epsStep 5) m) := stable_prefix v s (List.prefix_append ..)
+    have u := again_unary vP sP (by decide) (by omega)
+    obtain ⟨x,y,z⟩ := again_rank vP sP (by decide) (by omega) r
+    refine ⟨_,_,.back o x u,x,y,z,?_,u,t,fl,rfl⟩
+    simp only [List.length_append,lB,List.length_singleton]
+    rw [show stem.length = 3 by decide]; omega
+  · intro P Q v s r u t f
+    rcases call_floor h v s r u t f with k|k <;> omega

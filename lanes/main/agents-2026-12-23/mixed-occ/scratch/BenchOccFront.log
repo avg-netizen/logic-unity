@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MainBench.front_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.charts_front_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.valid_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.mixed_front' depends on axioms: [propext, Classical.choice, Quot.sound]

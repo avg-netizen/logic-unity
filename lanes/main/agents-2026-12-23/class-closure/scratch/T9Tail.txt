@@ -1,0 +1,30 @@
+/-- leaves with linked rows and r rows: for the tapes with a call by rule 5 or 4 the leaf mask before and after. args: rows, part, parts -/
+def _root_.main (a : List String) : IO Unit := do
+  let m := (a.headD "8").toNat!
+  let k := (a.getD 1 "0").toNat!
+  let n := (a.getD 2 "1").toNat!
+  let mut L := [stem]
+  for _ in List.range (m-4) do
+    L := (L.flatMap ext).filter fun Q => (Q.drop 3).all formOK
+  let mut i := 0
+  let mut c : Std.HashMap String ℕ := {}
+  for P0 in L do
+    i := i+1
+    if i % n ≠ k then continue
+    for P in (ext P0).filter fun Q => (Q.drop 3).all formOK do
+      let w := leafMask P
+      if w = 0 then continue
+      let s := match LogicUnity.TrackA.Raw.case P with | .limit => "lim" | .M => "M" | .del => "del" | _ => "other"
+      let q := if s = "lim" then E P 1 else if s = "del" then some P.dropLast else LogicUnity.TrackA.Raw.M P
+      match q with
+      | none => IO.println s!"NONE {sh P}"
+      | some Q =>
+        let v := leafMask Q
+        let t := if treeB' P then "T" else ""
+        let u := if treeB' Q then "T" else ""
+        let key := s!"{t}{w} {s} {u}{v}"
+        if s ≠ "lim" && (w &&& v ≠ w || (t = "T" && u ≠ "T")) then IO.println s!"{key} | {sh P} | {sh Q}"
+        if c.getD key 0 = 0 then IO.println s!"{key} first | {sh P} | {sh Q}"
+        c := c.insert key (c.getD key 0+1)
+    if i % 50 = k then (← IO.getStdout).flush
+  IO.println s!"# {c.toList}"

@@ -1,0 +1,36 @@
+  write: 34, 1 ms
+seed^2+seed, 34 rows
+  syntax: true, 0 ms
+  noteFor: false, 1 ms
+  stable: true, 0 ms
+  splits: [23], 2 ms
+  childOf: none, 0 ms
+  rdB: false, 25 ms
+  expoP: false, 18 ms
+  write: 24, 1 ms
+seed^seed, 24 rows
+  syntax: true, 0 ms
+  noteFor: false, 0 ms
+  stable: true, 0 ms
+  splits: [], 1 ms
+  childOf: none, 0 ms
+  rdB: false, 17 ms
+  expoP: false, 15 ms
+  write: 57, 0 ms
+sums, 57 rows
+  syntax: true, 0 ms
+  noteFor: false, 0 ms
+  stable: true, 0 ms
+  splits: [24, 45, 56], 8 ms
+  childOf: (some 56), 0 ms
+  rdB: false, 146 ms
+  expoP: false, 133 ms
+  write: 25, 0 ms
+tower, 25 rows
+  syntax: true, 0 ms
+  noteFor: false, 1 ms
+  stable: true, 0 ms
+  splits: [], 1 ms
+  childOf: none, 0 ms
+  rdB: false, 22 ms
+  expoP: false, 20 ms

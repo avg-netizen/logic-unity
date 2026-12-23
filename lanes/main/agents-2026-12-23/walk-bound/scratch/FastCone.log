@@ -1,0 +1,10 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.cone_lawful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.step_lawful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.lawful_narrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.mem_next' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,109 @@
+
+/-! ## Assembled blocks -/
+
+theorem seed_le : LE factorRows := le_node [nodeRow 3 4,([3,4,5,6],1),BOGainLimit.rooted 6,([5,6,7,8],1)] (p:=6) (i:=8) (by decide)
+theorem slot_ne (U : Pat) : slot U ≠ 0 := by rw [slot_eq]; omega
+
+/-- **Assembled blocks are closed under rule 5**, with the same rank. -/
+theorem asm_five {x : O} (h : Calc.Assembled U x) : ∃ U', Calc.Assembled U' x ∧ Goes U U' := by
+  replace h := Compose.blk_eps.mpr h
+  have ok : ∀ {U x}, Compose.Blk [epsStep] U x → Block U x := fun h => (Compose.blk_eps.mp h).block
+  suffices ∃ U', Compose.Blk [epsStep] U' x ∧ Goes U U' by
+    obtain ⟨V,a,b⟩ := this; exact ⟨V,Compose.blk_eps.mp a,b⟩
+  induction h with
+  | @pure U x l v q r =>
+    refine ⟨U,.pure l v q r,?_⟩
+    rcases RawTransientClosure.nil_or_last U with rfl|⟨D,t,rfl⟩
+    · intro c; exact absurd c (by decide)
+    · rw [← RoadCrossRoot.Plain.stem_eq] at v q
+      obtain ⟨p,j,hp,rfl⟩ := (RoadCrossRoot.Plain.pointers_iff v).mpr ⟨l,q⟩ t (by simp)
+      exact LE.goes ⟨D,[p,j,j+1],rfl,rfl⟩ _
+  | @path S n U x m l v r b =>
+    by_cases c : Raw.case (stem++U) = .M
+    · obtain ⟨Q,e,w⟩ := rank_m c r
+      have bl : Block U x := ⟨l,(rootAt epsilon_jump n).1.reached (by rwa [List.mem_singleton.mp m] at v),r⟩
+      obtain ⟨V,rfl,lV⟩ : ∃ V, Q = stem++V ∧ Linked V := by
+        rcases RawTransientClosure.nil_or_last U with rfl|⟨D,t,rfl⟩
+        · exact absurd c (by decide)
+        have vx := bl.root.valid
+        rw [← List.append_assoc] at vx
+        rcases Form.view (RawAffineTransient.rowAt_last vx) (l t (by simp)) with hi|⟨q,lo,_,rfl⟩
+        · obtain ⟨_,_,s⟩ := upper_calls (pivot:=0) Product.unit bl hi
+          obtain ⟨W,a,_,b⟩ := s Q e
+          exact ⟨W,a,b⟩
+        · exact absurd c ((le_node D (by omega)).not_m stem)
+      exact ⟨V,.path m lV (v.trans (Relation.ReflTransGen.single ⟨0,by rw [rawStep,c]; exact e⟩)) w b,fun _ => e⟩
+    · exact ⟨U,.path m l v r b,fun h => absurd h c⟩
+  | @mul U V x y p q ip iq =>
+    rcases eq_or_ne V [] with rfl|n
+    · obtain ⟨U',a,g⟩ := ip
+      have e : ∀ U, product U [] = U := fun U => by simp [product,liftAt]
+      refine ⟨product U' [],a.mul q,?_⟩
+      rw [e,e]; exact g
+    · obtain ⟨V',a,g⟩ := iq
+      refine ⟨product U V',p.mul a,?_⟩
+      rw [← layer_mul,← layer_mul]
+      exact goes_layer (ok p) (ok q) n g
+  | @pow U V x y p q l ip iq =>
+    rcases eq_or_ne V [] with rfl|n
+    · obtain rfl := hasRankRaw_unique (ok q).rank Product.unit.rank
+      obtain ⟨U',a,g⟩ := ip
+      have e : ∀ U, layer 1 U [] = U := fun U => by simp [layer,relabel]
+      by_cases c : Raw.case (stem++U) = .M
+      · obtain ⟨r,_⟩ := g.block (ok p) c
+        have ne : 0 < U'.length := by
+          refine List.length_pos_iff.mpr fun e => ?_
+          subst e
+          have := hasRankRaw_unique r Product.unit.rank
+          have := (ok p).large l
+          simp_all
+        refine ⟨layer 1 U' [],a.pow q ne,?_⟩
+        rw [e,e]; exact g
+      · exact ⟨layer 1 U [],p.pow q l,fun h => absurd (by rwa [e] at h) c⟩
+    · obtain ⟨V',a,g⟩ := iq
+      exact ⟨layer 1 U V',p.pow a l,goes_layer (ok p) (ok q) n g⟩
+  | @diag U x p l ip => exact ⟨layer 1 U U,p.pow p l,goes_ready (ok p) (List.length_pos_iff.mp l)⟩
+  | @next U x p l ip =>
+    refine ⟨_,p.next l,LE.goes ?_ _⟩
+    exact le_node _ (slot_ne U)
+  | @index U V a y p q r ip iq =>
+    rcases eq_or_ne V [] with rfl|n
+    · refine ⟨_,p.index q r,LE.goes ?_ _⟩
+      have e : Product.placed epsStep [] (slot U) = [BOGainMultiplication.stub (slot U)] ++ [nodeRow (slot U) (slot U+1)] := by simp [Product.placed,relabel,epsStep]
+      rw [e]; exact (le_node _ (slot_ne U)).app U
+    · obtain ⟨V',b,g⟩ := iq
+      refine ⟨_,p.index b r,fun c => ?_⟩
+      have l : 0 < U.length := List.length_pos_iff.mpr fun e => by
+        subst e
+        exact absurd (hasRankRaw_unique (ok p).rank Product.unit.rank) (one_lt_omega0.trans (omega0_lt_epsilon a)).ne'
+      have bb := ok (p.index q r)
+      exact placed_mv epsStep (ok q) n g U l bb.root.valid bb.root.stable c
+
+/-! ## Described blocks end in a limit row -/
+
+theorem write_le {D : ℕ → Pat} {d o : ℕ} (o3 : 3 ≤ o) (h : ∀ p < d, LE (D p)) : ∀ (w s : Word), w ≠ [] → LE (PointerCover.Stack.write o D d s w)
+  | [], _, n => absurd rfl n
+  | p::w, s, _ => by
+    rw [PointerCover.Stack.write]
+    rcases eq_or_ne w [] with rfl|n
+    · rw [PointerCover.Stack.write,List.append_nil,PointerCover.Stack.emit]
+      split
+      next l => exact (h p l).lift o3 _
+      · exact le_node [] (by unfold PointerCover.Stack.addr; omega)
+    · exact (write_le o3 h w _ n).app _
+
+theorem mixed_le (T : ℕ → Pat) (p : Mixed) : LE (p.rows T) := by
+  induction p generalizing T with
+  | seed => exact seed_le
+  | raise t ih => exact ih _
+  | move p q d kids w ip iq ik =>
+    rw [Mixed.rows]
+    set P := p.rows T
+    set Q := q.rows T
+    have step : ∀ j, LE (Diagram.baseStep T P Q j) := fun j => ((iq T).relabel _ _).app _ |>.app _
+    rcases eq_or_ne w [] with rfl|n
+    · have e : Diagram.following T P Q (Diagram.fill [] fun i => (kids i).rows T) d [] = P ++ Diagram.baseStep T P Q (slot P) := List.append_nil _
+      rw [e]; exact (step _).app P
+    · refine (write_le (by rw [slot_eq]; omega) (fun i l => ?_) w [] n).app _
+      refine LE.app (LE.relabel ?_ _ _) _
+      rw [Diagram.fill,dif_pos l]; exact ik _ T

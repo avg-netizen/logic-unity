@@ -1,0 +1,16 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsCountMap
+import LogicUnity.CrossRepo.RoadCrossRootOpsNormLaw
+/-!
+# CROSS-ROOT: under which operations the classes of tapes are closed
+
+The classes are the seven of `class_map`: `TreeIn` (recursive), `OrdZ`, `OrdP`, `OrdW`, `OrdK`, `OrdC`, `OrdA`.
+* **`class_closed`**: the table `ans` of classes against operations, every answer proved. Open (`none`): the calls by rule 5 for all classes, and by rule 4 for `OrdK` and `OrdC`.
+* `gen_iff`: all classes but the recursive one are made in the same way (`Gen`) from leaves: clear tapes, tapes of the chain cones, tapes over blocks.
+  `call_iff`, `call_iff_k`: the open cells only depend on the calls of tapes over blocks.
+* `cone_parts`: both parts of a proper isolated sum in a chain cone are in chain cones. `parts_in`: the same for every class.
+* **`call_out`**: a limit call leads from `OrdW` out of `OrdA`. `call_tree`: from the recursive class out of `OrdW`, into `OrdK`. `call_mid`: from `OrdP` to a tape of `OrdC` in none of
+  `OrdP`, `OrdW`, `OrdK`.
+* `Safe`, `safe_largest`, **`safe_iff`**: the largest part of a class closed under all calls, and how it is made; `safe_tree`: for the recursive class it is empty.
+
+Membership only; nothing on ranks of the results.
+-/

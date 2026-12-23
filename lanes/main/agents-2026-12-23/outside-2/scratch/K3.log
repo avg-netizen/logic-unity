@@ -1,0 +1,123 @@
+K3.lean:40:50: error: Tactic `decide` failed for proposition
+  holds 6 3 (unst.getD 0 []) = true
+because its `Decidable` instance
+  instDecidableEqBool (holds 6 3 (unst.getD 0 [])) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match holds 6 3 (unst.getD 0 []), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+K3.lean:41:50: error: Tactic `decide` failed for proposition
+  holds 6 3 (unst.getD 1 []) = true
+because its `Decidable` instance
+  instDecidableEqBool (holds 6 3 (unst.getD 1 [])) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match holds 6 3 (unst.getD 1 []), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+K3.lean:42:50: error: Tactic `decide` failed for proposition
+  holds 6 3 (unst.getD 2 []) = true
+because its `Decidable` instance
+  instDecidableEqBool (holds 6 3 (unst.getD 2 [])) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match holds 6 3 (unst.getD 2 []), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+K3.lean:43:50: error: Tactic `decide` failed for proposition
+  holds 6 3 (unst.getD 3 []) = true
+because its `Decidable` instance
+  instDecidableEqBool (holds 6 3 (unst.getD 3 [])) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match holds 6 3 (unst.getD 3 []), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+K3.lean:44:50: error: Tactic `decide` failed for proposition
+  holds 6 3 (unst.getD 4 []) = true
+because its `Decidable` instance
+  instDecidableEqBool (holds 6 3 (unst.getD 4 [])) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match holds 6 3 (unst.getD 4 []), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+K3.lean:45:50: error: Tactic `decide` failed for proposition
+  holds 6 3 (unst.getD 5 []) = true
+because its `Decidable` instance
+  instDecidableEqBool (holds 6 3 (unst.getD 5 [])) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match holds 6 3 (unst.getD 5 []), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+K3.lean:75:62: error: Tactic `decide` failed for proposition
+  stays 6 2 (completed (unst.getD 0 [])) = true
+because its `Decidable` instance
+  instDecidableEqBool (stays 6 2 (completed (unst.getD 0 []))) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match stays 6 2 (completed (unst.getD 0 [])), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+K3.lean:76:60: error: Tactic `decide` failed for proposition
+  askB leafAS 6 (unst.getD 0 []) = some false
+because its `Decidable` instance
+  Option.instDecidableEq (askB leafAS 6 (unst.getD 0 [])) (some false)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match askB leafAS 6 (unst.getD 0 []) with
+  | none =>
+    match some false with
+    | none => isTrue ⋯
+    | some val => isFalse ⋯
+  | some a =>
+    match some false with
+    | none => isFalse ⋯
+    | some b =>
+      match instDecidableEqBool a b with
+      | isTrue h => isTrue ⋯
+      | isFalse n => isFalse ⋯
+K3.lean:77:72: error: Tactic `decide` failed for proposition
+  askB leafAS 6 (completed (unst.getD 0 [])) = some false
+because its `Decidable` instance
+  Option.instDecidableEq (askB leafAS 6 (completed (unst.getD 0 []))) (some false)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match askB leafAS 6 (completed (unst.getD 0 [])) with
+  | none =>
+    match some false with
+    | none => isTrue ⋯
+    | some val => isFalse ⋯
+  | some a =>
+    match some false with
+    | none => isFalse ⋯
+    | some b =>
+      match instDecidableEqBool a b with
+      | isTrue h => isTrue ⋯
+      | isFalse n => isFalse ⋯
+K3 EXIT 1 in 19 s

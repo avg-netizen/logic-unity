@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.treeT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpT_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

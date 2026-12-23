@@ -1,0 +1,8 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/growth-limit/scratch/OpsEdgeMain.lean:267:13: warning: exponent 2604 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/growth-limit/scratch/OpsEdgeMain.lean:285:45: warning: exponent 2604 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.growth_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.growth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.labels_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.zeta_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]

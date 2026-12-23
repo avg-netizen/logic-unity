@@ -1,0 +1,52 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/A4.lean:33:23: error: Function expected at
+  scan_fuel k ?m.33
+but this term has type
+  BOPath.scan (k + 1) ?m.29 ?m.30 ?m.31 ?m.32 = BOPath.scan k ?m.29 ?m.30 ?m.31 ?m.32
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/A4.lean:53:11: error: Function expected at
+  scan_fuel ?m.98 ?m.103
+but this term has type
+  BOPath.scan (?m.98 + 1) ?m.99 ?m.100 ?m.101 ?m.102 = BOPath.scan ?m.98 ?m.99 ?m.100 ?m.101 ?m.102
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/A4.lean:47:148: error: unsolved goals
+P Q R S : Pat
+i j : ℕ
+xs ys : List ℕ
+l : List.length P = List.length Q
+e : rawStep P i = some R
+f : rawStep Q j = some S
+this : scan₂ P Q (i :: xs) (j :: ys) = BOPath.scan (xs.length + ys.length + 1) R S xs ys
+⊢ BOPath.scan (xs.length + ys.length + 1) R S xs ys = scan₂ R S xs ys
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/A4.lean:491:47: error(lean.invalidField): Invalid field `child`: The environment does not contain `Function.child`, so it is not possible to project the field `child` from an expression
+  ih
+of type `Fit b✝ → Fit Q`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/A4.lean:501:78: error: unsolved goals
+P Q : Pat
+r : Ranked P
+e : rawStep P 0 = some Q
+one : ∀ (i : ℕ) (R : Pat), rawStep P i = some R → R = Q
+h : Fit Q
+a b : O
+n : Names P [] a
+j : ℕ
+ys : List ℕ
+m : Names P (j :: ys) b
+l : b < a
+⊢ drops P (j :: ys) = true
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/tame-exact/scratch/A4.lean:506:26: error: unsolved goals
+P Q : Pat
+r : Ranked P
+e : rawStep P 0 = some Q
+one : ∀ (i : ℕ) (R : Pat), rawStep P i = some R → R = Q
+h : Fit Q
+a b : O
+i : ℕ
+xs : List ℕ
+n : Names P (i :: xs) a
+m : Names P [] b
+l : a < b
+⊢ drops P (i :: xs) = true

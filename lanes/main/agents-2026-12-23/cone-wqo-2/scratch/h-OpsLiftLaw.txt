@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsNestStep
+/-!
+# CROSS-ROOT: what stands above a row `S t z` is not larger than what stands above the row to which its label refers
+
+* `HL W g n`: if row `m` is `S t z` and row `t` is `K y`, then the rows of the subtree of `m` without its root are not larger, in the lexicographic order, than those of `y`. The level of `m` is one more than that of `y`. The only exception is a row `m` with a row `V` directly after it.
+* **`HL.cop`**: a copy of rows keeps the law.
+-/

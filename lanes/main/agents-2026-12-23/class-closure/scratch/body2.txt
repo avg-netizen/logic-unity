@@ -1,0 +1,168 @@
+
+/-! ## Cuts of a tape into a sum -/
+
+theorem mapRow_inj (d : ℕ) : Function.Injective (mapRow (sh 3 d)) := by
+  rintro ⟨s,k⟩ ⟨t,l⟩ e
+  obtain ⟨e,rfl⟩ := Prod.mk.inj e
+  exact Prod.ext (List.map_injective_iff.mpr (RawStableCopy.shift_mono 3 d).injective e) rfl
+theorem lift_inj {d : ℕ} (e : Lift d D = Lift d X) : D = X := List.map_injective_iff.mpr (mapRow_inj d) e
+theorem inflate_inj (e : inflate U D = inflate U X) : D = X := lift_inj (List.append_cancel_left e)
+theorem lift_two (a b : ℕ) (D : Pat) : Lift a (Lift b D) = Lift (a+b) D := by
+  unfold RawFrozenSuffixCopy.Lift
+  rw [List.map_map]
+  refine List.map_congr_left fun r _ => ?_
+  simp only [Function.comp,mapRow,List.map_map]
+  congr 1
+  refine List.map_congr_left fun x _ => ?_
+  simp only [Function.comp,sh]
+  split_ifs <;> omega
+
+/-- **Two cuts of one tape**: the shorter left part cuts the longer one. -/
+theorem two_cuts (e : inflate U D = inflate V X) (two : 2 ≤ U.length) (l : U.length ≤ V.length) (h : Isolated D) :
+    ∃ Y, V = inflate U Y ∧ base++D = inflate (base++Y) X ∧ Isolated Y ∧ (U.length < V.length → Y ≠ []) := by
+  have p : U <+: V := List.prefix_of_prefix_length_le (show U <+: inflate V X from e ▸ List.prefix_append U _) (List.prefix_append V _) l
+  obtain ⟨Z,rfl⟩ := p
+  have e' : Lift (U.length-2) D = Z ++ Lift ((U++Z).length-2) X := by
+    apply List.append_cancel_left (as:=U)
+    rw [← List.append_assoc]; exact e
+  have ln : Z.length ≤ D.length := by
+    have := congrArg List.length e'
+    simp only [Lift,List.length_map,List.length_append] at this; omega
+  have hz : Lift (U.length-2) (D.take Z.length) = Z := by
+    have := congrArg (List.take Z.length) e'
+    rwa [List.take_left,Lift,← List.map_take] at this
+  have hx : D.drop Z.length = Lift Z.length X := by
+    have := congrArg (List.drop Z.length) e'
+    rw [List.drop_left,Lift,← List.map_drop] at this
+    refine lift_inj (d:=U.length-2) (this.trans ?_)
+    rw [lift_two]; congr 1; rw [List.length_append]; omega
+  refine ⟨D.take Z.length,by rw [inflate,hz],?_,fun r m => h r (List.mem_of_mem_take m),fun lt z => ?_⟩
+  · have : (base++D.take Z.length).length-2 = Z.length := by
+      rw [List.length_append,List.length_take,min_eq_left ln]; exact Nat.add_sub_cancel_left ..
+    rw [inflate,this,← hx,List.append_assoc,List.take_append_drop]
+  · rw [z] at hz
+    rw [← hz] at lt; simp [Lift] at lt
+
+theorem fix_of_stable (s : Stable H) (l : k < H.length) (a : suitable H[k].1 = true) : fullcomp H (k+1) = H := by
+  have t := s [] H[k] (List.getElem_mem l) a
+  rw [List.append_nil] at t
+  unfold fullcomp
+  rw [Nat.add_sub_cancel,List.getElem?_eq_getElem l]
+  change comp H (k+1) (inserted H (RawBLPWellFormed.gapLo H[k]) (RawBLPWellFormed.gapHi H[k])) = H
+  rw [show inserted H (RawBLPWellFormed.gapLo H[k]) (RawBLPWellFormed.gapHi H[k]) = [] from t]
+  rfl
+theorem stable_of_fix (v : Valid H) (h : ∀ k (l : k < H.length), suitable H[k].1 = true → fullcomp H (k+1) = H) : Stable H := by
+  have all : ∀ is : List ℕ, (∀ j ∈ is, j < H.length ∧ suitable (H.getD j ([],0)).1 = true) → is.foldl (fun X j => fullcomp X (j+1)) H = H := by
+    intro is
+    induction is with
+    | nil => exact fun _ => rfl
+    | cons j is ih =>
+      intro g
+      obtain ⟨l,a⟩ := g j (List.mem_cons_self ..)
+      rw [List.getD_eq_getElem _ _ l] at a
+      rw [List.foldl_cons,h j l a]
+      exact ih fun m hm => g m (List.mem_cons_of_mem _ hm)
+  have e : completed H = H := all _ fun j hj => ⟨List.mem_range.mp (List.mem_reverse.mp (List.mem_filter.mp hj).1),(List.mem_filter.mp hj).2⟩
+  exact e ▸ completed_stable v
+
+/-- **The right part of a stable sum is stable.** -/
+theorem stable_part (u : Valid U) (v : Valid (base++D)) (h : Isolated D) (s : Stable (inflate U D)) : Stable (base++D) := by
+  refine stable_of_fix v fun k l a => ?_
+  by_cases low : k < 2
+  · exfalso
+    rw [List.getElem_append_left (by simpa [base] using low)] at a
+    have : ∀ k (l : k < base.length), suitable base[k].1 = false := by decide
+    rw [this] at a; cases a
+  obtain ⟨k,rfl⟩ : ∃ j, k = j+2 := ⟨k-2,by omega⟩
+  have l' : k < D.length := by rw [List.length_append] at l; have : base.length = 2 := rfl; omega
+  rw [List.getElem_append_right (by exact Nat.le_add_left _ _)] at a
+  have a' : suitable D[k].1 = true := a
+  obtain ⟨Y,e1,e2,_⟩ := completion_at_cut u v h l' a'
+  have lU : U.length+k < (inflate U D).length := by simp only [inflate,Lift,List.length_append,List.length_map]; omega
+  have g : (inflate U D)[U.length+k] = mapRow (sh 3 (U.length-2)) D[k] := by
+    simp only [inflate,Lift]
+    rw [List.getElem_append_right (Nat.le_add_right ..)]
+    simp
+  have e3 := fix_of_stable s lU (by rw [g]; simpa [suitable,mapRow] using a')
+  rw [e2] at e3
+  rw [e1,inflate_inj e3]
+
+theorem unary_of (c : Raw.case P ≠ .limit) (e : rawStep P 0 = some Q) : Unary P Q := by
+  unfold rawStep at e
+  cases h : Raw.case P <;> rw [h] at e <;> simp only [if_true] at e
+  · cases e
+  · exact .inl ⟨h,Option.some.inj e⟩
+  · exact .inr (.inr ⟨h,Option.some.inj e⟩)
+  · exact absurd h c
+  · exact .inr (.inl ⟨h,e⟩)
+theorem unary_case (w : Unary P Q) : Raw.case P ≠ .limit := by
+  rcases w with ⟨c,_⟩|⟨c,_⟩|⟨c,_⟩ <;> rw [c] <;> decide
+
+/-- **A call of a sum is a call of its right part.** -/
+theorem call_down (u : Valid U) (s : Stable U) (v : Valid (base++D)) (h : Isolated D) (ne : D ≠ []) (e : rawStep (inflate U D) m = some Q) :
+    ∃ Z, Q = inflate U Z ∧ rawStep (base++D) m = some (base++Z) ∧ Isolated Z ∧ Valid (base++Z) := by
+  obtain ⟨o,a,b,c⟩ := raw_step_at_cut u s v h ne m
+  rw [b] at e
+  obtain ⟨Z,rfl,e⟩ := Option.map_eq_some_iff.mp e
+  exact ⟨Z,(Option.some.inj e).symm,a,c _ rfl,raw_call_valid v a⟩
+
+theorem pointer_uncut (two : 2 < U.length) (ne : D ≠ []) : omegaPointer X ≠ inflate U D := by
+  intro e
+  obtain ⟨Y,t,rfl⟩ := (RawTransientClosure.nil_or_last D).resolve_left ne
+  rw [inflate_snoc,omegaPointer] at e
+  have := (List.append_inj' e rfl).2
+  have := congrArg Prod.fst (List.cons.inj this).1
+  have m : 3 ∈ t.1.map (sh 3 (U.length-2)) := by
+    change _ = t.1.map _ at this
+    rw [← this]; simp [nodeRow]
+  obtain ⟨x,_,hx⟩ := List.mem_map.mp m
+  unfold sh at hx
+  split_ifs at hx <;> omega
+
+/-- **A tape over a block is no proper sum.** -/
+theorem linked_uncut (l : Linked W) (two : 2 < U.length) (ne : D ≠ []) (v : Valid (base++D)) : stem++W ≠ inflate U D := by
+  intro e
+  obtain ⟨t,Y,rfl⟩ := List.exists_cons_of_ne_nil ne
+  have r : RowAt 3 t := v.rows 2 (by simp [base])
+  have mem : mapRow (sh 3 (U.length-2)) t ∈ W := by
+    have p : stem <+: U := List.prefix_of_prefix_length_le (show stem <+: inflate U (t::Y) from e ▸ List.prefix_append _ _) (List.prefix_append U _) (by exact two)
+    obtain ⟨V,rfl⟩ := p
+    have : W = V ++ Lift ((stem++V).length-2) (t::Y) := by
+      apply List.append_cancel_left (as:=stem); rw [e,inflate,List.append_assoc]
+    rw [this]; exact List.mem_append_right _ (List.mem_cons_self ..)
+  have f := l _ mem
+  have hi : ∀ (h1 : 3 ≤ t.1.length) (j : ℕ) (hj : j < t.1.length), t.1[j]+(t.1.length-1-j) ≤ 4 := by
+    intro h1
+    have last : t.1[t.1.length-1] = 4 := by
+      have := r.next
+      rw [fromEnd,List.getD_eq_getElem _ _ (by omega)] at this; exact this
+    have go : ∀ i j (hj : j < t.1.length), j+i = t.1.length-1 → t.1[j]+i ≤ 4 := by
+      intro i
+      induction i with
+      | zero => intro j hj q; have : j = t.1.length-1 := by omega
+                subst this; omega
+      | succ i ih =>
+        intro j hj q
+        have a := ih (j+1) (by omega) (by omega)
+        have b := List.pairwise_iff_getElem.mp r.increasing j (j+1) hj (by omega) (by omega)
+        omega
+    exact fun j hj => go _ j hj (by omega)
+  have n := r.nontrivial
+  have len : (mapRow (sh 3 (U.length-2)) t).1.length = t.1.length := by simp [mapRow]
+  have back : ∀ j (hj : j < t.1.length) (hj' : j < (mapRow (sh 3 (U.length-2)) t).1.length), 3 ≤ (mapRow (sh 3 (U.length-2)) t).1[j] → 3 ≤ t.1[j] := by
+    intro j hj hj' h
+    simp only [mapRow,List.getElem_map,sh] at h
+    split_ifs at h <;> omega
+  generalize mapRow (sh 3 (U.length-2)) t = g at f back len
+  cases f with
+  | upper h =>
+    have := back 0 (by omega) (by omega) (h.1 _ (List.getElem_mem _))
+    have := hi n 0 (by omega)
+    omega
+  | link w z =>
+    rename_i w'
+    simp only [List.length_append,w,List.length_cons,List.length_nil] at len
+    have a := back 3 (by omega) (by simp [w]) (z _ (by
+      rw [List.getElem_append_right (by simp)]; exact List.getElem_mem _))
+    have := hi n 3 (by omega)
+    omega

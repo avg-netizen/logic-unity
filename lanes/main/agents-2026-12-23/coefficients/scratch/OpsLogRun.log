@@ -1,0 +1,7 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.odown_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.run_log_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.run_log_mathlib' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

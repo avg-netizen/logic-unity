@@ -1,0 +1,54 @@
+@Limit.embed : {X : Type u_1} → [inst : LinearOrder X] → Finset X → ℕ ↪o X ⊕ₗ ℕ
+def LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.embed.{v} : {X : Type v} →
+  [inst : LinearOrder X] → Finset X → ℕ ↪o X ⊕ₗ ℕ :=
+fun {X} [LinearOrder X] F => OrderEmbedding.ofStrictMono (Limit.pad F) ⋯
+def LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.pad.{v} : {X : Type v} → [LinearOrder X] → Finset X → ℕ → X ⊕ₗ ℕ :=
+fun {X} [LinearOrder X] F i =>
+  if l : i < F.card then toLex (Sum.inl ↑((Limit.listing F) ⟨i, l⟩)) else toLex (Sum.inr (i - F.card))
+@Limit.pad_at : ∀ {X : Type u_1} [inst : LinearOrder X] {a : X} {F : Finset X},
+  a ∈ F → Limit.pad F (Limit.pos F a) = toLex (Sum.inl a)
+@Limit.pos_less : ∀ {X : Type u_1} [inst : LinearOrder X] {a b : X} {F : Finset X},
+  a ∈ F → a < b → Limit.pos F a < Limit.pos F b
+@Limit.pos_mono : ∀ {X : Type u_1} [inst : LinearOrder X] {a b : X} (F : Finset X),
+  a ≤ b → Limit.pos F a ≤ Limit.pos F b
+def LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.pos.{v} : {X : Type v} → [LinearOrder X] → Finset X → X → ℕ :=
+fun {X} [LinearOrder X] F a => {x ∈ F | x < a}.card
+@Limit.generated : ∀ {X : Type} [inst : LinearOrder X] {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} {z : D.A}
+  (o : Limit.Obj z X), ∃ n b, (Limit.relabel z (Limit.Faces.place X)) o = (Limit.relabel z b) (Limit.anchor z n)
+Limit.Faces.place : (X : Type) → [inst : LinearOrder X] → X ↪o Limit.Room X ⊕ₗ ℕ
+@Limit.Faces.bound : ∀ {n : ℕ} {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} {z : D.A} {k : ℕ}
+  {E : RnDilatorIteratedCollapse.Predilator} {g : ℕ → E.obj ℕ},
+  Limit.Faces z E g → n < LaverFBridge.kappa D z k → ∀ i ∈ E.supp (g n), i < k
+routing : List ℕ → ℕ ↪o ℕ
+@critical_skips : ∀ {H : AppDyadicCritical.Leveled} (w : List ℕ) (x : Critical H),
+  (critical H).skips w x = (Limit.relabel (RealizeQiUniversality.root H) (routing w)) x
+@Limit.Faces.initial : ∀ {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} {z : D.A} {E : RnDilatorIteratedCollapse.Predilator}
+  {g : ℕ → E.obj ℕ}, Limit.Faces z E g → ∃! u, Limit.Extends z E g u
+@Limit.CountableTest : {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} → D.A → Prop
+@Limit.countable_iff : ∀ {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (z : D.A), Limit.CountableTest z ↔ Limit.Sound z
+@Limit.preserves_iff : ∀ {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (z : D.A), Limit.Preserves z ↔ Limit.Realizable z
+@Limit.axis_supp : ∀ {X : Type} [inst : LinearOrder X] {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (z : D.A) (a : X),
+  Limit.supp (Limit.axis z a) = {a}
+@Limit.enough : ∀ {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (z : D.A) (n : ℕ), n < LaverFBridge.kappa D z (n + 1)
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/track-a-2/scratch/T0.lean:23:8: error(lean.unknownIdentifier): Unknown identifier `JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Reindex.match_word`
+@Limit.Stages.Hierarchy.Reindex.match_word : ∀ {i n : ℕ} {f : ℕ → ℕ} (h : StrictMono f),
+  i ≤ n → Limit.Stages.Hierarchy.Reindex.route (Limit.Stages.Hierarchy.Reindex.word h n) i = f i
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/track-a-2/scratch/T0.lean:25:8: error(lean.unknownIdentifier): Unknown identifier `JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.Reindex.match_word`
+def LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.routing : List
+    ℕ →
+  ℕ ↪o ℕ :=
+fun w => OrderEmbedding.ofStrictMono (Limit.Stages.Hierarchy.Reindex.route w) ⋯
+full_omega : ∀ (L : AppDyadicCritical.Leveled),
+  Limit.CountableTest (RealizeQiUniversality.root L) ↔
+    WellFoundedLT (Limit.Obj (RealizeQiUniversality.root L) Limit.Stages.FirstUncountable)
+@put_iff : ∀ {o : Ordinal.{u_1}} {ho : Order.IsSuccPrelimit o} {X : Type} [inst : LinearOrder X]
+  (z : (Limit.Stages.Hierarchy.universeAlgebra ho).A) (L : AppDyadicCritical.Leveled) (F : Finset X) (a : ↑(Set.Iio o)),
+  (Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.ordinals z X).put F a ∈ Set.range (level z L) ↔
+    a < LaverFBridge.kappa (Limit.Stages.Hierarchy.universeAlgebra ho) z F.card ∧ Saturated z a
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/track-a-2/scratch/T0.lean:29:8: error(lean.unknownIdentifier): Unknown identifier `onLevels_put`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/track-a-2/scratch/T0.lean:30:8: error(lean.unknownIdentifier): Unknown identifier `natural_wf`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/track-a-2/scratch/T0.lean:31:8: error(lean.unknownIdentifier): Unknown identifier `natural_levels`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/track-a-2/scratch/T0.lean:32:8: error(lean.unknownIdentifier): Unknown identifier `movers`
+@Limit.supp_cond : ∀ {X : Type} [inst : LinearOrder X] {Y : Type} [inst_1 : LinearOrder Y]
+  {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} {z : D.A} (e : X ↪o Y) (y : Limit.Obj z Y),
+  (∀ a ∈ Limit.supp y, a ∈ Set.range ⇑e) → ∃ x, (Limit.relabel z e) x = y

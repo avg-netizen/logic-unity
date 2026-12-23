@@ -1,0 +1,13 @@
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.T4 : LogicUnity.TrackA.Raw.Pat :=
+LogicUnity.TrackA.Raw.base ++ [([1, 3, 4], 1), ([1, 2, 4, 5], 1)]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.t4_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+t4_in : OrdZ T4
+t4_chain : uch 376 T4 = some LogicUnity.TrackA.Raw.base
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonG_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.selfT
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.epsT
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.innT
+LogicUnity.CrossRepo.RoadCrossRoot.Compose.zetaStep
+LogicUnity.CrossRepo.RoadCrossRoot.Compose.zetaRows
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.outerE
+LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.gapT

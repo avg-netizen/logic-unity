@@ -1,0 +1,10 @@
+import OpsGrowValue
+
+/-!
+# CROSS-ROOT: how fast the number of names with `k` rows grows
+
+* Below `ε₀`: **`le_e0`**: `numU ε₀ (n+2) ≤ 2·5^n`; **`ge_e0`**: `2^k ≤ (numU ε₀ k)^12` for `k ≥ 6`.
+* Below `ε_(ω^ω)`: **`le_ew`**: `numU (ε_(ω^ω)) (n+2) ≤ 2·6^n`; `ge_ew`: the same lower bound.
+* At all ranks: **`numC_low`**: `k^k ≤ (numC k)^2604` for `k ≥ 217·868²`; **`numC_high`**: `numC k ≤ k^(2k)`. So the logarithm of `numC k` has the order `k·log k`.
+* `tapC k`: the number of all tapes of the chain cones with `k` rows. **`numC_early`**: `numC k` is the number of those that are proper prefixes of tapes of the chain cones. `numC_le_tapC`, **`tapC_high`**: `numC k ≤ tapC k ≤ k^(2k)`. `tapC_five`: `numC 5 < tapC 5`.
+-/

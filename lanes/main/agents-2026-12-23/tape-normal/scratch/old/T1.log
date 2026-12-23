@@ -1,0 +1,24 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.nf_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nf_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+[(28, "row(lit5, |c|=23, steps[i1(lit5;lit5) ], blocks[lit1 ])", 145),
+  (51, "row(lit5, |c|=46, steps[i1(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 lit1 ])", 280),
+  (74, "row(lit5, |c|=69, steps[i1(lit5;lit5) i1(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 lit1 lit1 ])", 415),
+  (91,
+    "row(lit5, |c|=86, steps[i1(lit5;lit5) i1(lit5;lit5) i0(row(lit5, |c|=23, steps[i1(lit5;lit5) ], blocks[lit1 ]);lit5) ], blocks[lit1 lit1 lit1 ])",
+    635),
+  (82,
+    "row(lit5, |c|=77, steps[i1(lit5;lit5) i1(lit5;lit5) e ], blocks[lit1 lit1 row(lit5, |c|=23, steps[i1(lit5;lit5) ], blocks[lit1 ]) lit1 ])",
+    580),
+  (6, "row(lit1, |c|=5, steps[e e ], blocks[lit1 ])", 5),
+  (46, "row(lit5, |c|=41, steps[e i0(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 ])", 255),
+  (54,
+    "row(lit5, |c|=49, steps[e ], blocks[row(lit5, |c|=41, steps[e i0(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 ]) lit1 ])",
+    510),
+  (126,
+    "row(lit5, |c|=121, steps[e i0(lit5;lit5) i1(lit5;lit5) i0(lit5;lit5) i1(lit5;row(lit5, |c|=41, steps[e i0(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 ])) ], blocks[lit1 lit1 ])",
+    940),
+  (170,
+    "row(lit5, |c|=165, steps[i0(lit5;row(lit5, |c|=41, steps[e i0(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 ])) i0(lit5;lit5) i1(lit5;lit5) ], blocks[row(lit5, |c|=64, steps[e i0(lit5;lit5) i1(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 lit1 ]) lit1 ])",
+    1530),
+  (54, "stub(row(lit5, |c|=46, steps[i1(lit5;lit5) i1(lit5;lit5) ], blocks[lit1 lit1 ]))", 1711)]

@@ -1,0 +1,10 @@
+same tape: wide true low true new0 false
+selfT0 in W false
+newT in W false
+newA in W false
+wide block newA false pb false
+leafA stub true
+leafA wide true
+leafA selfT0 true
+leafA newT true
+leafA newA true

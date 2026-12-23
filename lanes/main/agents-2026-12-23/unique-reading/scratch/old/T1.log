@@ -1,0 +1,16 @@
+[([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([0, 1, 2, 5, 6, 7], 3), ([0, 1, 2, 6, 7, 8], 3)]
+[([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([0, 1, 2, 5, 6, 7], 3), ([0, 1, 2, 5, 7, 8], 3)]
+[([0, 1, 2, 3, 4, 5], 3), ([3, 4, 5, 6], 1), ([0, 1, 2, 5, 6, 7], 3), ([0, 1, 2, 5, 7, 8], 3), ([0, 1, 2, 7, 8, 9], 3)]
+readT_complete : ∀ (n k : ℕ), FullT n k (readT n k)
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/unique-reading/scratch/T1.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Tr.fits`
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.readT : ℕ → ℕ → Pat → Option Desc :=
+fun n x x_1 => Nat.brecOn (motive := fun x => Pat → Option Desc) x (readT._f n) x_1
+treeD_iff : ∀ (n : ℕ) (U : Pat) (D : Desc), treeD n U = some D ↔ ∃ s, Tr.At n s ∧ s.rows = U ∧ s.desc = some D
+leafG : ℕ → Pat → Option Desc
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafG : ℕ → Pat → Option Desc :=
+fun n U =>
+  (Option.map pureD (describe (epsStep 5) (stem ++ U))).orElse fun x =>
+    (Compose.Tm.expo (Compose.Tm.pathLeaf epsStep n) (List.length U + 1) U).bind fun x =>
+      match x with
+      | Compose.Tm.ep f Compose.Tm.z => some (Desc.low f)
+      | x => none

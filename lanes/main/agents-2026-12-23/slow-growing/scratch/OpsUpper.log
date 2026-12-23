@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.hG_fO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.run_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.run_upper_ex' depends on axioms: [propext, Classical.choice, Quot.sound]

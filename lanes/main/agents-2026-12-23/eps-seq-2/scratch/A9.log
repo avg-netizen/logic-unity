@@ -1,0 +1,14 @@
+topN 0: 0
+  134 ms
+zetN: 0
+  9727 ms
+powW 1: 0
+  9 ms
+parts powW 1: 1
+  6495 ms
+omW: 0
+  42 ms
+topN 0 *w: 0
+  744 ms
+parts topN 0: 1
+  7092 ms

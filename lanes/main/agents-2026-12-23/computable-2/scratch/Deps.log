@@ -1,0 +1,442 @@
+Deps.lean:135:114: warning: `String.Slice.dropRight` has been deprecated: Use `String.Slice.dropEnd` instead
+Deps.lean:126:8: warning: Variable name `env` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def LogicUnity.TrackA.Raw.Row : Type @ LogicUnity.TrackA.RawBLP
+def LogicUnity.TrackA.Raw.Pat : Type @ LogicUnity.TrackA.RawBLP
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Reader : Type @ LogicUnity.CrossRepo.RoadCrossRootTool
+IND LogicUnity.CrossRepo.RoadCrossRoot.Walk.Step : Type @ LogicUnity.CrossRepo.RoadCrossRootWalkCut
+def LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr : Type @ LogicUnity.CrossRepo.RoadCrossRootWalkCut
+def LogicUnity.TrackA.Raw.base : LogicUnity.TrackA.Raw.Pat @ LogicUnity.TrackA.RawBLP
+def LogicUnity.CrossRepo.BOPath.Above.leaf : LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.BOPathAboveSum
+def LogicUnity.CrossRepo.BOPath.Above.Product.stem : LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.BOPathProductRows
+def LogicUnity.CrossRepo.BOPath.Above.Product.factorRows : LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.BOPathProductSquare
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.liftF : ℕ → ℕ → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootFastProg
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ceilF : ℕ → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.famF : ℕ → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rootG : LogicUnity.TrackA.Raw.Pat → ℕ → ℕ → ℕ @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.endF : ℕ → LogicUnity.TrackA.Raw.Pat → Option Walk.CutAddr @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ot : Type @ LogicUnity.CrossRepo.RoadCrossRootGenOrd
+IND ONote : Type @ Mathlib.SetTheory.Ordinal.Notation
+IND ONote.NF : ONote → Prop @ Mathlib.SetTheory.Ordinal.Notation
+def NONote : Type @ Mathlib.SetTheory.Ordinal.Notation
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc : Type @ LogicUnity.CrossRepo.RoadCrossRootGenDesc
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.Reader.run : Calc.Gen.Tool.Reader → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootTool
+IND LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm : Type @ LogicUnity.CrossRepo.RoadCrossRootComposeRTerm
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.XT : Type @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Prog : Type → Type → Type @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.XM : Type → Type @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ret : {σ α : Type} → α → Calc.Gen.Prog σ α @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Code : Type → Type @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tri : Type → Type @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tab : Type → Type → Type @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tri.rec : {β : Type} → {motive : Calc.Gen.Tri β → Sort u} → ((l : List β) → motive (Calc.Gen.Tri.lf l)) → ((a b : Calc.Gen.Tri β) → motive a → motive b → motive (a.nd b)) → (t : Calc.Gen.Tri β) → motive t @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tri.brecOn.go : {β : Type} → {motive : Calc.Gen.Tri β → Sort u} → (t : Calc.Gen.Tri β) → ((t : Calc.Gen.Tri β) → Calc.Gen.Tri.below t → motive t) → motive t ×' Calc.Gen.Tri.below t @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tri.get : {β : Type} → Calc.Gen.Tri β → ℕ → List β @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Code.code : {κ : Type} → [self : Calc.Gen.Code κ] → κ → ℕ @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tab.look : {κ ν : Type} → [Calc.Gen.Code κ] → [DecidableEq κ] → Calc.Gen.Tab κ ν → κ → Option ν @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.patC : LogicUnity.TrackA.Raw.Pat → ℕ @ LogicUnity.CrossRepo.RoadCrossRootFastProg
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.instCodePat : Calc.Gen.Code LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootFastProg
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.XT.tb : Calc.Gen.XT → Calc.Gen.Tab LogicUnity.TrackA.Raw.Pat (Option Compose.Tm) @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.XT.tk : Calc.Gen.XT → ℕ @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tri.new : {β : Type} → β → ℕ → ℕ → Calc.Gen.Tri β @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tri.put : {β : Type} → β → Calc.Gen.Tri β → ℕ → ℕ → Calc.Gen.Tri β @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tab.add : {κ ν : Type} → [Calc.Gen.Code κ] → Calc.Gen.Tab κ ν → κ → ν → Calc.Gen.Tab κ ν @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.memoX : LogicUnity.TrackA.Raw.Pat → (Unit → Calc.Gen.XM (Option Compose.Tm)) → Calc.Gen.XM (Option Compose.Tm) @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.atomRows : List (LogicUnity.TrackA.Raw.Row × ℕ) @ LogicUnity.CrossRepo.RoadCrossRootSmallCode
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.rootZero : LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootEpsilonPath
+def ONote.instZero : Zero ONote @ Mathlib.SetTheory.Ordinal.Notation
+def NONote.instZero : Zero NONote @ Mathlib.SetTheory.Ordinal.Notation
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Prog.next : {β σ α : Type} → Calc.Gen.Prog σ α → (α → Calc.Gen.Prog σ β) → Calc.Gen.Prog σ β @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Prog.els : {σ α : Type} → Calc.Gen.Prog σ (Option α) → (Unit → Calc.Gen.Prog σ (Option α)) → Calc.Gen.Prog σ (Option α) @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Prog.bnd : {β σ α : Type} → Calc.Gen.Prog σ (Option α) → (α → Calc.Gen.Prog σ (Option β)) → Calc.Gen.Prog σ (Option β) @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fst1 : {β σ α : Type} → (α → Calc.Gen.Prog σ (Option β)) → List α → Calc.Gen.Prog σ (Option β) @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutM : (LogicUnity.TrackA.Raw.Pat → Calc.Gen.XM (Option Compose.Tm)) → LogicUnity.TrackA.Raw.Pat → ℕ → Calc.Gen.XM (Option Compose.Tm) @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafM : (LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × ℕ) → LogicUnity.TrackA.Raw.Pat → Calc.Gen.XM (Option Compose.Tm) @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.roundM : (LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × ℕ) → (LogicUnity.TrackA.Raw.Pat → Calc.Gen.XM (Option Compose.Tm)) → LogicUnity.TrackA.Raw.Pat → Calc.Gen.XM (Option Compose.Tm) @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expoM : (LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × ℕ) → ℕ → LogicUnity.TrackA.Raw.Pat → Calc.Gen.XM (Option Compose.Tm) @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tab.nil : {κ ν : Type} → Calc.Gen.Tab κ ν @ LogicUnity.CrossRepo.RoadCrossRootFastTab
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.XT.start : Calc.Gen.XT @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expoT : (LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × ℕ) → LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × Calc.Gen.XT @ LogicUnity.CrossRepo.RoadCrossRootFastExpo
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits : Type @ LogicUnity.CrossRepo.RoadCrossRootDigits
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.digF : ℕ → ℕ → Walk.CutAddr → Option (Calc.Digits × List Walk.Step) @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.noLeaf : LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × ℕ @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameF : ℕ → Walk.CutAddr → Option Compose.Tm × ℕ @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pathF : ℕ → LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × ℕ @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expoP : ℕ → LogicUnity.TrackA.Raw.Pat → Option Compose.Tm × Calc.Gen.XT @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.leafR : Calc.Gen.Tool.Reader → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Ot @ LogicUnity.CrossRepo.RoadCrossRootTool
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc.rec : {motive : Calc.Gen.Desc → Sort u} → ((f : NONote) → motive (Calc.Gen.Desc.low f)) → ((c : LogicUnity.CrossRepo.PointerCover.Stack.Cnf) → motive (Calc.Gen.Desc.idx c)) → (t : Calc.Gen.Desc) → motive t @ LogicUnity.CrossRepo.RoadCrossRootGenDesc
+IND LogicUnity.CrossRepo.PointerCover.Stack.Expr : Type @ LogicUnity.CrossRepo.PointerCoverExactCompare
+def LogicUnity.CrossRepo.PointerCover.Stack.Cnf : Type @ LogicUnity.CrossRepo.PointerCoverExactCompare
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc.ctorIdx : Calc.Gen.Desc → ℕ @ LogicUnity.CrossRepo.RoadCrossRootGenDesc
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.lowR : Calc.Gen.Tool.Reader → LogicUnity.TrackA.Raw.Pat → Option Compose.Tm @ LogicUnity.CrossRepo.RoadCrossRootTool
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.gapR : Calc.Gen.Tool.Reader → LogicUnity.TrackA.Raw.Pat → Option Compose.Tm @ LogicUnity.CrossRepo.RoadCrossRootTool
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.leafKR : Calc.Gen.Tool.Reader → LogicUnity.TrackA.Raw.Pat → Bool @ LogicUnity.CrossRepo.RoadCrossRootTool
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs.tp : Calc.Gen.Tbs → Calc.Gen.Tab LogicUnity.TrackA.Raw.Pat (Option Calc.Gen.Desc) @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs.sm : Calc.Gen.Tbs → Calc.Gen.Tab LogicUnity.TrackA.Raw.Pat (Option NONote) @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs.lf : Calc.Gen.Tbs → Calc.Gen.Tab LogicUnity.TrackA.Raw.Pat (Option Calc.Gen.Desc) @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs.tk : Calc.Gen.Tbs → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Fm : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoCore
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Pce : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.con : Calc.Gen.Co → Option Calc.Gen.Co → Calc.Gen.Co @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.pop : ℕ → Option Calc.Gen.Co → List Calc.Gen.Pce → Option (Calc.Gen.Co × List Calc.Gen.Pce) @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.rec : {motive : Calc.Gen.Co → Sort u} → ((T : LogicUnity.TrackA.Raw.Pat) → motive (Calc.Gen.Co.st T)) → ((a b : Calc.Gen.Co) → motive a → motive b → motive (a.cat b)) → ((a : Calc.Gen.Co) → (X : LogicUnity.TrackA.Raw.Pat) → motive a → motive (a.ov X)) → ((a : Calc.Gen.Co) → (x v : ℕ) → motive a → motive (a.mk x v)) → (t : Calc.Gen.Co) → motive t @ LogicUnity.CrossRepo.RoadCrossRootWqoCore
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.ctorIdx : Calc.Gen.Co → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoCore
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tgt : LogicUnity.TrackA.Raw.Row × ℕ → Option ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.mkN : Calc.Gen.Co → ℕ → ℕ → Calc.Gen.Co @ LogicUnity.CrossRepo.RoadCrossRootWqoCanon
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.ov1 : Calc.Gen.Co → (ℕ → LogicUnity.TrackA.Raw.Row × ℕ) → Calc.Gen.Co @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.unr : ℕ → ℕ → LogicUnity.TrackA.Raw.Row × ℕ → LogicUnity.TrackA.Raw.Row × ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.clo : (ℕ → Bool) → ℕ → ℕ → LogicUnity.TrackA.Raw.Row × ℕ → Calc.Gen.Co → Calc.Gen.Co @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.rd1 : (ℕ → Bool) → LogicUnity.TrackA.Raw.Row × ℕ → Option ℕ → ℕ → List Calc.Gen.Pce → List Calc.Gen.Pce @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.rd : (ℕ → Bool) → LogicUnity.TrackA.Raw.Pat → List (Option ℕ) → ℕ → List Calc.Gen.Pce → List Calc.Gen.Pce @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.St : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.St.st : Calc.Gen.St → List ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.inStep : Option (ℕ × Bool) → ℕ → LogicUnity.TrackA.Raw.Row × ℕ → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.St.md : Calc.Gen.St → Option (ℕ × Bool) @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.popTo : ℕ → List ℕ → List ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.scanR : Calc.Gen.St → ℕ → LogicUnity.TrackA.Raw.Row × ℕ → Option ℕ × Calc.Gen.St @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.marks : LogicUnity.TrackA.Raw.Pat → ℕ → Calc.Gen.St → List (Option ℕ) × Calc.Gen.St @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.brecOn.go : {motive : Calc.Gen.Co → Sort u} → (t : Calc.Gen.Co) → ((t : Calc.Gen.Co) → Calc.Gen.Co.below t → motive t) → motive t ×' Calc.Gen.Co.below t @ LogicUnity.CrossRepo.RoadCrossRootWqoCore
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sc : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoStep
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cnt : LogicUnity.TrackA.Raw.Pat → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoRead
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.LowR : ℕ → LogicUnity.TrackA.Raw.Row × ℕ → Prop @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.instDecidableLowR : (j : ℕ) → (r : LogicUnity.TrackA.Raw.Row × ℕ) → Decidable (Calc.Gen.LowR j r) @ LogicUnity.CrossRepo.RoadCrossRootWqoStep
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.partsOf : ℕ → ℕ → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat × LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoStep
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Headed : LogicUnity.TrackA.Raw.Pat → Prop @ LogicUnity.CrossRepo.RoadCrossRootWqoMark
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.instDecidableHeaded : (X : LogicUnity.TrackA.Raw.Pat) → Decidable (Calc.Gen.Headed X) @ LogicUnity.CrossRepo.RoadCrossRootWqoStep
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.stepOf : ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Sc @ LogicUnity.CrossRepo.RoadCrossRootWqoStep
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.den : Calc.Gen.Co → ℕ → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoCore
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.sts : Calc.Gen.Co → ℕ → List ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoCore
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.md : Calc.Gen.Co → ℕ → Option (ℕ × Bool) @ LogicUnity.CrossRepo.RoadCrossRootWqoCore
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.chk : Calc.Gen.Co → ℕ → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoStep
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.pw : ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Co @ LogicUnity.CrossRepo.RoadCrossRootWqoParse
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.peelF : LogicUnity.TrackA.Raw.Pat → ℕ → ℕ → Option (ℕ × Calc.Gen.Co) @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.peelT : LogicUnity.TrackA.Raw.Pat → Option (ℕ × Calc.Gen.Co) @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.baF : (LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm) → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Fms : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.stF : (LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm) → List (ℕ × LogicUnity.TrackA.Raw.Pat) → Calc.Gen.Fms @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.steps : Calc.Gen.Co → ℕ → List (ℕ × LogicUnity.TrackA.Raw.Pat) @ LogicUnity.CrossRepo.RoadCrossRootWqoForm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lvF : (LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm) → List LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fms @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.BCut : LogicUnity.TrackA.Raw.Pat → ℕ → Prop @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.instDecidableBCut : (X : LogicUnity.TrackA.Raw.Pat) → (i : ℕ) → Decidable (Calc.Gen.BCut X i) @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.firstCut : LogicUnity.TrackA.Raw.Pat → ℕ → ℕ → Option ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.bcutOf : LogicUnity.TrackA.Raw.Pat → Option ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.unlift : ℕ → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.facF : ℕ → LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fac : LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.facs : Calc.Gen.Co → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoFac
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nf1 : (LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm) → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nfF : ℕ → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nfT : LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.addS : (LogicUnity.TrackA.Raw.Pat → Option NONote) → Calc.Gen.Tbs → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Tbs @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Fm.rec : {motive_1 : Calc.Gen.Fm → Sort u} → {motive_2 : Calc.Gen.Fms → Sort u} → ((U : LogicUnity.TrackA.Raw.Pat) → motive_1 (Calc.Gen.Fm.lit U)) → ((V : Calc.Gen.Fm) → motive_1 V → motive_1 V.stub) → ((B : Calc.Gen.Fm) → (c : Calc.Gen.Co) → (ps ls : Calc.Gen.Fms) → motive_1 B → motive_2 ps → motive_2 ls → motive_1 (B.row c ps ls)) → motive_2 Calc.Gen.Fms.nil → ((t : Calc.Gen.Fms) → motive_2 t → motive_2 t.eps) → ((i : ℕ) → (P Q : Calc.Gen.Fm) → (t : Calc.Gen.Fms) → motive_1 P → motive_1 Q → motive_2 t → motive_2 (Calc.Gen.Fms.ins i P Q t)) → ((X : Calc.Gen.Fm) → (t : Calc.Gen.Fms) → motive_1 X → motive_2 t → motive_2 (Calc.Gen.Fms.lt X t)) → (t : Calc.Gen.Fm) → motive_1 t @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Fm.ctorIdx : Calc.Gen.Fm → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.capsP : ℕ → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.endP : LogicUnity.TrackA.Raw.Pat → ℕ → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CutPos : LogicUnity.TrackA.Raw.Pat → ℕ → Prop @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.instDecidableCutPos : (X : LogicUnity.TrackA.Raw.Pat) → (i : ℕ) → Decidable (Calc.Gen.CutPos X i) @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pcs : LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.blkC : Calc.Gen.Co → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askS : Calc.Gen.Fm → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Fms.rec : {motive_1 : Calc.Gen.Fm → Sort u} → {motive_2 : Calc.Gen.Fms → Sort u} → ((U : LogicUnity.TrackA.Raw.Pat) → motive_1 (Calc.Gen.Fm.lit U)) → ((V : Calc.Gen.Fm) → motive_1 V → motive_1 V.stub) → ((B : Calc.Gen.Fm) → (c : Calc.Gen.Co) → (ps ls : Calc.Gen.Fms) → motive_1 B → motive_2 ps → motive_2 ls → motive_1 (B.row c ps ls)) → motive_2 Calc.Gen.Fms.nil → ((t : Calc.Gen.Fms) → motive_2 t → motive_2 t.eps) → ((i : ℕ) → (P Q : Calc.Gen.Fm) → (t : Calc.Gen.Fms) → motive_1 P → motive_1 Q → motive_2 t → motive_2 (Calc.Gen.Fms.ins i P Q t)) → ((X : Calc.Gen.Fm) → (t : Calc.Gen.Fms) → motive_1 X → motive_2 t → motive_2 (Calc.Gen.Fms.lt X t)) → (t : Calc.Gen.Fms) → motive_2 t @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Fm.brecOn.go : {motive_1 : Calc.Gen.Fm → Sort u} → {motive_2 : Calc.Gen.Fms → Sort u} → (t : Calc.Gen.Fm) → ((t : Calc.Gen.Fm) → t.below → motive_1 t) → ((t : Calc.Gen.Fms) → t.below → motive_2 t) → motive_1 t ×' t.below @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Fm.rows : Calc.Gen.Fm → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoNormal
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.sfx : Calc.Gen.Co → ℕ → List (ℕ × Calc.Gen.Co) @ LogicUnity.CrossRepo.RoadCrossRootWqoCls
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askK : ℕ → LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoAsk
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.asSt : Calc.Gen.Co → Option LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.nOne : NONote @ LogicUnity.CrossRepo.RoadCrossRootIncWord
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nzS : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def NONote.mk : (o : ONote) → [h : o.NF] → NONote @ Mathlib.SetTheory.Ordinal.Notation
+def ONote.instAdd : Add ONote @ Mathlib.SetTheory.Ordinal.Notation
+def NONote.instAdd : Add NONote @ Mathlib.SetTheory.Ordinal.Notation
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sxF : (LogicUnity.TrackA.Raw.Pat → Option NONote) → ℕ → LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sx : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clM : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.askL : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoAsk
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.asks : (LogicUnity.TrackA.Raw.Pat → Option NONote) → Calc.Gen.Co → ℕ → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoAsk
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.asksF : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Fm → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs.sOf : Calc.Gen.Tbs → LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Rdr : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def ONote.instOne : One ONote @ Mathlib.SetTheory.Ordinal.Notation
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.omegaNote : NONote @ LogicUnity.CrossRepo.RoadCrossRootIncEps
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Rdr.tp : Calc.Gen.Rdr → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Key : Type @ LogicUnity.CrossRepo.RoadCrossRootMixSyn
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey : Type @ LogicUnity.CrossRepo.RoadCrossRootTreeSyn
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.maxK : Calc.Gen.SKey → Calc.Gen.SKey → Calc.Gen.SKey @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.top : (ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.SKey) → Calc.Gen.Co → ℕ → Option Calc.Gen.SKey @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.lastK : (ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.SKey) → Calc.Gen.Co → ℕ → Option Calc.Gen.SKey @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.keyG : Calc.Gen.Rdr → ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.SKey @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ev : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ev.a : Calc.Gen.Ev → Calc.Gen.SKey → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Lam : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ev.t : Calc.Gen.Ev → Option Calc.Gen.SKey @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ev.d : Calc.Gen.Ev → ℕ → Option (ℕ × ℕ) @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ev.f : Calc.Gen.Ev → ℕ → Calc.Gen.SKey → Option (LogicUnity.CrossRepo.PointerCover.Stack.Cnf × ℕ) @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Lam.dig : Calc.Gen.Lam → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Lam.cls : Calc.Gen.Lam → LogicUnity.TrackA.Raw.Pat → LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.dpC : Bool → Calc.Gen.Co → ℕ → ℕ → Option ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.isCat : Calc.Gen.Co → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.ev : (ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.SKey) → Calc.Gen.Lam → Calc.Gen.Desc → Calc.Gen.Co → ℕ → Calc.Gen.Ev @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sxB : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → (ℕ → Option NONote) → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sxL : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → ℕ → List (Option NONote) @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Rdr.sm : Calc.Gen.Rdr → LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clE : (Unit → Option NONote) → LogicUnity.TrackA.Raw.Pat → LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.digE : Calc.Gen.Rdr → LogicUnity.TrackA.Raw.Pat → Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sxD : (LogicUnity.TrackA.Raw.Pat → Option NONote) → LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.letE : Calc.Gen.Rdr → Calc.Gen.Lam @ LogicUnity.CrossRepo.RoadCrossRootWqoSxd
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.shC : Calc.Gen.Lam → Calc.Gen.Co → ℕ → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.kx : Option Calc.Gen.SKey → List LogicUnity.CrossRepo.PointerCover.Stack.Expr @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.dx : Option LogicUnity.CrossRepo.PointerCover.Stack.Cnf → List LogicUnity.CrossRepo.PointerCover.Stack.Expr @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Co.prt : (ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.SKey) → Calc.Gen.Lam → Calc.Gen.Co → ℕ → List LogicUnity.CrossRepo.PointerCover.Stack.Expr @ LogicUnity.CrossRepo.RoadCrossRootWqoAmt
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowE : Calc.Gen.Rdr → Calc.Gen.Desc → Calc.Gen.Co → ℕ → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rowsE : Calc.Gen.Rdr → Calc.Gen.Fm → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootWqoEv
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs.rOf : Calc.Gen.Tbs → Calc.Gen.Rdr @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fillB : (LogicUnity.TrackA.Raw.Pat → Option NONote) → (LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Desc) → ℕ → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Tbs → Calc.Gen.Tbs @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.blockE : ℕ → LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.smE : LogicUnity.TrackA.Raw.Pat → Option NONote @ LogicUnity.CrossRepo.RoadCrossRootWqoTrb
+other LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.rec : {motive : Compose.Tm → Sort u} → motive Compose.Tm.z → ((e r : Compose.Tm) → motive e → motive r → motive (e.pw r)) → ((f : NONote) → (r : Compose.Tm) → motive r → motive (Compose.Tm.ep f r)) → (t : Compose.Tm) → motive t @ LogicUnity.CrossRepo.RoadCrossRootComposeRTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.ctorIdx : Compose.Tm → ℕ @ LogicUnity.CrossRepo.RoadCrossRootComposeRTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafE : ℕ → LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootFastLeafs
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.lfE : LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootWqoTrb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tbs.start : Calc.Gen.Tbs @ LogicUnity.CrossRepo.RoadCrossRootWqoTb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tbsOf : LogicUnity.TrackA.Raw.Pat → Calc.Gen.Tbs @ LogicUnity.CrossRepo.RoadCrossRootWqoTrb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.rdB : LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootWqoTrb
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fastD : LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootTool
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.reader : Calc.Gen.Tool.Reader @ LogicUnity.CrossRepo.RoadCrossRootTool
+IND LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te : Type → Type @ LogicUnity.CrossRepo.RoadCrossRootBasesTerm
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ix : Type @ LogicUnity.CrossRepo.RoadCrossRootOpsTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.brecOn.go : {motive : Compose.Tm → Sort u} → (t : Compose.Tm) → ((t : Compose.Tm) → Compose.Tm.below t → motive t) → motive t ×' Compose.Tm.below t @ LogicUnity.CrossRepo.RoadCrossRootComposeRTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ofTmZ : Compose.Tm → Compose.Te Calc.Gen.Ix @ LogicUnity.CrossRepo.RoadCrossRootOpsTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.asmIR : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootTool
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.leafBF : LogicUnity.TrackA.Raw.Pat → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoXfast
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ab : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.BTab : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Rb : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.put : {κ β : Type} → [DecidableEq κ] → [DecidableEq β] → κ → List β → List (κ × List β) → List (κ × List β) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.grp : {κ β : Type} → [DecidableEq κ] → [DecidableEq β] → List (κ × List β) → List (κ × List β) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.rec : {motive_1 : Calc.Gen.Wide.At → Sort u} → {motive_2 : Calc.Gen.Wide.Tm → Sort u} → motive_1 Calc.Gen.Wide.At.sd → ((c : Calc.Gen.Wide.Tm) → motive_2 c → motive_1 (Calc.Gen.Wide.At.ix c)) → ((i : ℕ) → (p q : Calc.Gen.Wide.At) → (c : Calc.Gen.Wide.Tm) → motive_1 p → motive_1 q → motive_2 c → motive_1 (Calc.Gen.Wide.At.mv i p q c)) → motive_2 Calc.Gen.Wide.Tm.z → ((e r : Calc.Gen.Wide.Tm) → motive_2 e → motive_2 r → motive_2 (e.pw r)) → ((a : Calc.Gen.Wide.At) → (r : Calc.Gen.Wide.Tm) → motive_1 a → motive_2 r → motive_2 (Calc.Gen.Wide.Tm.at a r)) → (t : Calc.Gen.Wide.At) → motive_1 t @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.rec : {motive_1 : Calc.Gen.Wide.At → Sort u} → {motive_2 : Calc.Gen.Wide.Tm → Sort u} → motive_1 Calc.Gen.Wide.At.sd → ((c : Calc.Gen.Wide.Tm) → motive_2 c → motive_1 (Calc.Gen.Wide.At.ix c)) → ((i : ℕ) → (p q : Calc.Gen.Wide.At) → (c : Calc.Gen.Wide.Tm) → motive_1 p → motive_1 q → motive_2 c → motive_1 (Calc.Gen.Wide.At.mv i p q c)) → motive_2 Calc.Gen.Wide.Tm.z → ((e r : Calc.Gen.Wide.Tm) → motive_2 e → motive_2 r → motive_2 (e.pw r)) → ((a : Calc.Gen.Wide.At) → (r : Calc.Gen.Wide.Tm) → motive_1 a → motive_2 r → motive_2 (Calc.Gen.Wide.Tm.at a r)) → (t : Calc.Gen.Wide.Tm) → motive_2 t @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.brecOn.go : {motive_1 : Calc.Gen.Wide.At → Sort u} → {motive_2 : Calc.Gen.Wide.Tm → Sort u} → (t : Calc.Gen.Wide.Tm) → ((t : Calc.Gen.Wide.At) → t.below → motive_1 t) → ((t : Calc.Gen.Wide.Tm) → t.below → motive_2 t) → motive_2 t ×' t.below @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.ctorIdx : Calc.Gen.Wide.At → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.ctorElimType : {motive_1 : Calc.Gen.Wide.At → Sort u} → ℕ → Sort (max 1 u) @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.noConfusionType : Sort u → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Sort u @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.ctorIdx : Calc.Gen.Wide.Tm → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.ctorElimType : {motive_2 : Calc.Gen.Wide.Tm → Sort u} → ℕ → Sort (max 1 u) @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.noConfusionType : Sort u → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Sort u @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instDecidableEqTm.decEq_2 : (x x_1 : Calc.Gen.Wide.Tm) → Decidable (x = x_1) @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instDecidableEqTm : DecidableEq Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+other LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.rec : {ι : Type} → {motive : Compose.Te ι → Sort u} → motive Compose.Te.z → ((e r : Compose.Te ι) → motive e → motive r → motive (e.pw r)) → ((f : ι) → (r : Compose.Te ι) → motive r → motive (Compose.Te.ep f r)) → (t : Compose.Te ι) → motive t @ LogicUnity.CrossRepo.RoadCrossRootBasesTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.brecOn.go : {ι : Type} → {motive : Compose.Te ι → Sort u} → (t : Compose.Te ι) → ((t : Compose.Te ι) → Compose.Te.below t → motive t) → motive t ×' Compose.Te.below t @ LogicUnity.CrossRepo.RoadCrossRootBasesTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ofTe : {ι : Type} → (ι → Calc.Gen.Wide.At) → Compose.Te ι → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.mkI : Calc.Gen.Wide.Tm → Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+other ONote.rec : {motive : ONote → Sort u} → motive ONote.zero → ((a : ONote) → (a_1 : ℕ+) → (a_2 : ONote) → motive a → motive a_2 → motive (a.oadd a_1 a_2)) → (t : ONote) → motive t @ Mathlib.SetTheory.Ordinal.Notation
+def ONote.brecOn.go : {motive : ONote → Sort u} → (t : ONote) → ((t : ONote) → ONote.below t → motive t) → motive t ×' ONote.below t @ Mathlib.SetTheory.Ordinal.Notation
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.split : Calc.Gen.Wide.Tm → Option (Calc.Gen.Wide.Tm × Calc.Gen.Wide.Tm) @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cons : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.nilO : Calc.Gen.Wide.Tm → Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cTT : ℕ → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.wt : Calc.Gen.Wide.Tm → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cmpT : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.place : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rp : Calc.Gen.Wide.Tm → ℕ → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.noteO : ONote → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.noteT : NONote → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+other LogicUnity.CrossRepo.PointerCover.Stack.Expr.rec : {motive_1 : LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → {motive_2 : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → Sort u} → {motive_3 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote → Sort u} → {motive_4 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → motive_1 LogicUnity.CrossRepo.PointerCover.Stack.Expr.seed → ((stage : ℕ) → (p q : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (c : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_1 p → motive_1 q → motive_2 c → motive_1 (LogicUnity.CrossRepo.PointerCover.Stack.Expr.move stage p q c)) → motive_2 [] → ((head : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → (tail : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_3 head → motive_2 tail → motive_2 (head :: tail)) → ((fst : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (snd : NONote) → motive_4 fst → motive_3 (fst, snd)) → motive_4 none → ((val : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → motive_1 val → motive_4 (some val)) → (t : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → motive_1 t @ LogicUnity.CrossRepo.PointerCoverExactCompare
+other LogicUnity.CrossRepo.PointerCover.Stack.Expr.rec_1 : {motive_1 : LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → {motive_2 : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → Sort u} → {motive_3 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote → Sort u} → {motive_4 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → motive_1 LogicUnity.CrossRepo.PointerCover.Stack.Expr.seed → ((stage : ℕ) → (p q : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (c : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_1 p → motive_1 q → motive_2 c → motive_1 (LogicUnity.CrossRepo.PointerCover.Stack.Expr.move stage p q c)) → motive_2 [] → ((head : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → (tail : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_3 head → motive_2 tail → motive_2 (head :: tail)) → ((fst : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (snd : NONote) → motive_4 fst → motive_3 (fst, snd)) → motive_4 none → ((val : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → motive_1 val → motive_4 (some val)) → (t : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_2 t @ LogicUnity.CrossRepo.PointerCoverExactCompare
+other LogicUnity.CrossRepo.PointerCover.Stack.Expr.rec_2 : {motive_1 : LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → {motive_2 : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → Sort u} → {motive_3 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote → Sort u} → {motive_4 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → motive_1 LogicUnity.CrossRepo.PointerCover.Stack.Expr.seed → ((stage : ℕ) → (p q : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (c : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_1 p → motive_1 q → motive_2 c → motive_1 (LogicUnity.CrossRepo.PointerCover.Stack.Expr.move stage p q c)) → motive_2 [] → ((head : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → (tail : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_3 head → motive_2 tail → motive_2 (head :: tail)) → ((fst : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (snd : NONote) → motive_4 fst → motive_3 (fst, snd)) → motive_4 none → ((val : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → motive_1 val → motive_4 (some val)) → (t : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → motive_3 t @ LogicUnity.CrossRepo.PointerCoverExactCompare
+other LogicUnity.CrossRepo.PointerCover.Stack.Expr.rec_3 : {motive_1 : LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → {motive_2 : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → Sort u} → {motive_3 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote → Sort u} → {motive_4 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → motive_1 LogicUnity.CrossRepo.PointerCover.Stack.Expr.seed → ((stage : ℕ) → (p q : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (c : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_1 p → motive_1 q → motive_2 c → motive_1 (LogicUnity.CrossRepo.PointerCover.Stack.Expr.move stage p q c)) → motive_2 [] → ((head : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → (tail : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → motive_3 head → motive_2 tail → motive_2 (head :: tail)) → ((fst : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) → (snd : NONote) → motive_4 fst → motive_3 (fst, snd)) → motive_4 none → ((val : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → motive_1 val → motive_4 (some val)) → (t : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) → motive_4 t @ LogicUnity.CrossRepo.PointerCoverExactCompare
+def LogicUnity.CrossRepo.PointerCover.Stack.Expr.brecOn_1.go : {motive_1 : LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → {motive_2 : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → Sort u} → {motive_3 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote → Sort u} → {motive_4 : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr → Sort u} → (t : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → ((t : LogicUnity.CrossRepo.PointerCover.Stack.Expr) → t.below → motive_1 t) → ((t : List (Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote)) → LogicUnity.CrossRepo.PointerCover.Stack.Expr.below_1 t → motive_2 t) → ((t : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr × NONote) → LogicUnity.CrossRepo.PointerCover.Stack.Expr.below_2 t → motive_3 t) → ((t : Option LogicUnity.CrossRepo.PointerCover.Stack.Expr) → LogicUnity.CrossRepo.PointerCover.Stack.Expr.below_3 t → motive_4 t) → motive_2 t ×' LogicUnity.CrossRepo.PointerCover.Stack.Expr.below_1 t @ LogicUnity.CrossRepo.PointerCoverExactCompare
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.add : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ofCnf : LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ofD : Calc.Gen.Desc → Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Ix.d : Calc.Gen.Ix → Calc.Gen.Desc @ LogicUnity.CrossRepo.RoadCrossRootOpsTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ofT : Compose.Te Calc.Gen.Ix → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.atm : Option Calc.Gen.Wide.Tm → Option Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.nte : Calc.Gen.Wide.Tm → LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.chainB : LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Bool @ LogicUnity.CrossRepo.RoadCrossRootToolTerm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.okS : LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Bool @ LogicUnity.CrossRepo.RoadCrossRootToolTerm
+def ONote.repr : ONote → Ordinal.{0} @ Mathlib.SetTheory.Ordinal.Notation
+def NONote.repr : NONote → Ordinal.{0} @ Mathlib.SetTheory.Ordinal.Notation
+def NONote.instPreorder : Preorder NONote @ Mathlib.SetTheory.Ordinal.Notation
+def NONote.instLinearOrder : LinearOrder NONote @ Mathlib.SetTheory.Ordinal.Notation
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.fineS : ℕ → LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Bool @ LogicUnity.CrossRepo.RoadCrossRootToolTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.leadB : LogicUnity.CrossRepo.PointerCover.Stack.Cnf → Bool @ LogicUnity.CrossRepo.RoadCrossRootToolTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.okD : Calc.Gen.Desc → Bool @ LogicUnity.CrossRepo.RoadCrossRootToolTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.mkIx : Calc.Gen.Desc → Option Calc.Gen.Ix @ LogicUnity.CrossRepo.RoadCrossRootToolTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.descIR : Calc.Gen.Tool.Reader → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootTool
+def LogicUnity.CrossRepo.PointerCover.Stack.K : Type 1 @ LogicUnity.CrossRepo.PointerCoverFlow
+def LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O : Type 1 @ LogicUnity.CrossRepo.TransfiniteVeblenCodeSem
+def LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.Sec : LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → (LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O) → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O @ LogicUnity.CrossRepo.TransfiniteVeblenCodeSem
+def LogicUnity.CrossRepo.BOPath.Above.Product.level : LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → (LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O) → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O @ LogicUnity.CrossRepo.BOPathPositionLimit
+def LogicUnity.CrossRepo.PointerCover.Stack.offset : (LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K) → LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K @ LogicUnity.CrossRepo.PointerCoverTail
+def LogicUnity.CrossRepo.PointerCover.Stack.sectionAfter : (LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K) → LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O @ LogicUnity.CrossRepo.PointerCoverTail
+def LogicUnity.CrossRepo.BOPath.Above.Product.Decreasing.initial : (LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝) → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ @ LogicUnity.CrossRepo.BOPathPositionCritical
+def LogicUnity.CrossRepo.BOPath.Above.Product.firstLevel : (LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝) → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O → LogicUnity.CrossRepo.TransfiniteVeblenCodeSem.O @ LogicUnity.CrossRepo.BOPathPositionVariation
+def LogicUnity.CrossRepo.BOPath.Above.Product.largeOn : (LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝) → Ordinal.{0} → Ordinal.{0} @ LogicUnity.CrossRepo.BOPathPositionLarge
+def LogicUnity.CrossRepo.PointerCover.Stack.stage : (LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K) → ℕ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ → LogicUnity.CrossRepo.BOPath.Above.Product.O✝ @ LogicUnity.CrossRepo.PointerCoverTower
+mut LogicUnity.CrossRepo.PointerCover.Stack.cnfVal : (LogicUnity.CrossRepo.PointerCover.Stack.K → LogicUnity.CrossRepo.PointerCover.Stack.K) → LogicUnity.CrossRepo.PointerCover.Stack.Cnf → LogicUnity.CrossRepo.PointerCover.Stack.K @ LogicUnity.CrossRepo.PointerCoverExactCompare
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc.rank : Calc.Gen.Desc → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝ @ LogicUnity.CrossRepo.RoadCrossRootGenDesc
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.instLinearOrderIx : LinearOrder Calc.Gen.Ix @ LogicUnity.CrossRepo.RoadCrossRootOpsTerm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.selfP : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix)) → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsBlock
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cutMul : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix)) → LogicUnity.TrackA.Raw.Pat → ℕ → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsBlock
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tool.expPR : Calc.Gen.Tool.Reader → ℕ → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootTool
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.expQF : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.pow : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.lead : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.mulPow : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.nzT : Option Calc.Gen.Wide.Tm → Option Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansF : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Ab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansM : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Ab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansP : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Ab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.SK : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.idE : Calc.Gen.Wide.At → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cA : ℕ → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.brecOn.go : {motive_1 : Calc.Gen.Wide.At → Sort u} → {motive_2 : Calc.Gen.Wide.Tm → Sort u} → (t : Calc.Gen.Wide.At) → ((t : Calc.Gen.Wide.At) → t.below → motive_1 t) → ((t : Calc.Gen.Wide.Tm) → t.below → motive_2 t) → motive_1 t ×' t.below @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.wt : Calc.Gen.Wide.At → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cmpA : Calc.Gen.Wide.At → Calc.Gen.Wide.At → Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instDecidableEqAt.decEq_1 : (x x_1 : Calc.Gen.Wide.At) → Decidable (x = x_1) @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instDecidableEqAt : DecidableEq Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.kltB : ℕ → Calc.Gen.Wide.At → Calc.Gen.Wide.At → ℕ → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.mkM : ℕ → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Calc.Gen.Wide.Tm → Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.tmax : Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.idA : ℕ → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.outA : Calc.Gen.Wide.SK → Calc.Gen.Wide.At → Calc.Gen.Wide.Tm → Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWix
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.oneT : Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.omT : Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.towT : Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.atms : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → List Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansU : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Ab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.It : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cT : ℕ → Calc.Gen.Wide.Tm → Calc.Gen.Wide.At → Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cmpTA : Calc.Gen.Wide.Tm → Calc.Gen.Wide.At → Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.large : Calc.Gen.Wide.Tm → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.atL : Option Calc.Gen.Wide.Tm → Option Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.atmsL : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → List Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.stK : Calc.Gen.Wide.Rb → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.SK × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.keysF : Calc.Gen.Wide.Rb → ℕ → LogicUnity.TrackA.Raw.Pat → List Calc.Gen.Wide.SK @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ke : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.lkp : Calc.Gen.Wide.SK → List Calc.Gen.Wide.SK → List (Option Calc.Gen.Wide.Tm) → Option Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.finT : Calc.Gen.Wide.SK → Calc.Gen.Wide.At → Calc.Gen.Wide.Tm → Option Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.WTab : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instDecidableEqKe : DecidableEq Calc.Gen.Wide.Ke @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.It.rec : {motive : Calc.Gen.Wide.It → Sort u} → ((X : LogicUnity.TrackA.Raw.Pat) → motive (Calc.Gen.Wide.It.has X)) → ((X : LogicUnity.TrackA.Raw.Pat) → motive (Calc.Gen.Wide.It.hit X)) → ((x : ℕ) → (d d' : Option ℕ) → (s : Option (ℕ × ℕ)) → (o : Option LogicUnity.TrackA.Raw.Pat) → motive (Calc.Gen.Wide.It.ent x d d' s o)) → (t : Calc.Gen.Wide.It) → motive t @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instDecidableEqIt.decEq : (x x_1 : Calc.Gen.Wide.It) → Decidable (x = x_1) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instDecidableEqIt : DecidableEq Calc.Gen.Wide.It @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.und : Calc.Gen.Wide.At → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.undO : Calc.Gen.Wide.At → Calc.Gen.Wide.At → Calc.Gen.Wide.At → Option Calc.Gen.Wide.At → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.tp : Calc.Gen.Wide.Tm → Option Calc.Gen.Wide.At @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.lowB : Calc.Gen.Wide.At → Calc.Gen.Wide.SK → Calc.Gen.Wide.SK → Calc.Gen.Wide.Tm → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.absS : Calc.Gen.Wide.At → Calc.Gen.Wide.SK → Calc.Gen.Wide.SK → Calc.Gen.Wide.Tm → Option Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansS : Calc.Gen.Wide.Rb → Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.clK : Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → Calc.Gen.Wide.Tm → Calc.Gen.Wide.Ke → Calc.Gen.Wide.Ke @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.itC : Calc.Gen.Wide.It → List Calc.Gen.Wide.It @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansC : Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.small : Calc.Gen.Wide.Tm → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.letB : Option Calc.Gen.Wide.Tm → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.It.ctorIdx : Calc.Gen.Wide.It → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.itO : Calc.Gen.Wide.It → List Calc.Gen.Wide.It @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansL : Calc.Gen.Wide.Rb → Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.natT : ℕ → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rpT : ℕ → ℕ → Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.itM : ℕ → ℕ × ℕ → ℕ × ℕ → List Calc.Gen.Wide.It → List Calc.Gen.Wide.It @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansR : Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It → Calc.Gen.Wide.It → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.itL : Calc.Gen.Wide.It → List Calc.Gen.Wide.It @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.itR : Calc.Gen.Wide.It → List Calc.Gen.Wide.It @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.maxS : Calc.Gen.Wide.SK → Calc.Gen.Wide.SK → Calc.Gen.Wide.SK @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.catK : Calc.Gen.Wide.Ke → Calc.Gen.Wide.Ke → Calc.Gen.Wide.Ke @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.itX : List Calc.Gen.Wide.It → List Calc.Gen.Wide.It → List Calc.Gen.Wide.It @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansW : ℕ → ℕ → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.wdB : Calc.Gen.Wide.Rb → Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → (ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It)) → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.wdF : Calc.Gen.Wide.Rb → Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → ℕ → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.wlk : Calc.Gen.Wide.Rb → Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → Calc.Gen.Wide.WTab → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.wtab : Calc.Gen.Wide.Rb → Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → List (ℕ × LogicUnity.TrackA.Raw.Pat) → Calc.Gen.Wide.WTab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.segs : ℕ → LogicUnity.TrackA.Raw.Pat → List (ℕ × LogicUnity.TrackA.Raw.Pat) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.wdT : Calc.Gen.Wide.Rb → Calc.Gen.Wide.At → List Calc.Gen.Wide.SK → ℕ → LogicUnity.TrackA.Raw.Pat → List (Calc.Gen.Wide.Ke × List Calc.Gen.Wide.It) @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rowF : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → ℕ → Calc.Gen.Wide.At → (List Calc.Gen.Wide.It → Bool) → List Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.hitO : Calc.Gen.Wide.It → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.hitsF : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → ℕ → Calc.Gen.Wide.At → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.ansB : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → ℕ → Calc.Gen.Wide.Ab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.blB : Calc.Gen.Wide.Rb → LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Ab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.blF : ℕ → Calc.Gen.Wide.Rb @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.blk : Calc.Gen.Wide.BTab → Calc.Gen.Wide.Rb @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.btab : List LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.BTab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.subs : LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.allS : ℕ → List LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.tbF : LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.BTab @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rdF : LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoYprog
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.leafAB : LogicUnity.TrackA.Raw.Pat → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoYall
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.blkAQ : LogicUnity.TrackA.Raw.Pat → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoYall
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.leafA : LogicUnity.TrackA.Raw.Pat → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoYall
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pickN : (ℕ → LogicUnity.TrackA.Raw.Pat) → ℕ → LogicUnity.TrackA.Raw.Pat → Option Walk.CutAddr @ LogicUnity.CrossRepo.RoadCrossRootOpsMeet
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.asmI : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsBlock
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descI : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsBlock
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expP : ℕ → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsBlock
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.expQ : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsBlock
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafP : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsClass
+def LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.one : {ι : Type} → Compose.Te ι @ LogicUnity.CrossRepo.RoadCrossRootBasesArith
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.omegaV : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix)) → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsClass
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.sumV : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix)) → LogicUnity.TrackA.Raw.Pat → ℕ → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsClass
+IND LogicUnity.TrackA.Raw.Case : Type @ LogicUnity.TrackA.RawBLP
+def LogicUnity.TrackA.Raw.Case.ctorIdx : LogicUnity.TrackA.Raw.Case → ℕ @ LogicUnity.TrackA.RawBLP
+def LogicUnity.TrackA.Raw.instDecidableEqCase : DecidableEq LogicUnity.TrackA.Raw.Case @ LogicUnity.TrackA.RawBLP
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.backV : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix)) → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsClass
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.valP : ℕ → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsClass
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.pickTe : ℕ → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Ix) @ LogicUnity.CrossRepo.RoadCrossRootOpsMeet
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nthT : ℕ → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootOpsMeet
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.joinO : Ordering → Ordering → Option Ordering @ LogicUnity.CrossRepo.RoadCrossRootOpsMeet
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpMid : (ℕ → LogicUnity.TrackA.Raw.Pat) → ℕ → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Option Ordering @ LogicUnity.CrossRepo.RoadCrossRootOpsMeet
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpC : (ℕ → LogicUnity.TrackA.Raw.Pat) → ℕ → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Option Ordering @ LogicUnity.CrossRepo.RoadCrossRootOpsMeet
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.val : Calc.Gen.Wide.Tm → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝ @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.val : Calc.Gen.Wide.At → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.O✝ @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.At.Nf : Calc.Gen.Wide.At → Prop @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.NA : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoXar
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Tm.Nf : Calc.Gen.Wide.Tm → Prop @ LogicUnity.CrossRepo.RoadCrossRootWqoWtm
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.toW : (t : Calc.Gen.Wide.Tm) → t.Nf → Compose.Te Calc.Gen.Wide.NA @ LogicUnity.CrossRepo.RoadCrossRootWqoXar
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Bl : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.St : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ww : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Bl.rec : {motive_1 : Calc.Gen.Wide.Bl → Sort u} → {motive_2 : Calc.Gen.Wide.St → Sort u} → {motive_3 : Calc.Gen.Wide.Ww → Sort u} → ((U : LogicUnity.TrackA.Raw.Pat) → motive_1 (Calc.Gen.Wide.Bl.leaf U)) → ((A B : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 B → motive_1 (A.mul B)) → ((A B : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 B → motive_1 (A.pow B)) → ((A : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 A.slf) → ((B : Calc.Gen.Wide.Bl) → motive_1 B → motive_1 B.stub) → ((B : Calc.Gen.Wide.Bl) → (w : Calc.Gen.Wide.Ww) → motive_1 B → motive_3 w → motive_1 (B.row w)) → ((B X : Calc.Gen.Wide.Bl) → (w : Calc.Gen.Wide.Ww) → motive_1 B → motive_1 X → motive_3 w → motive_1 (B.big X w)) → motive_2 Calc.Gen.Wide.St.eps → ((i : ℕ) → (p q : Calc.Gen.Wide.Bl) → motive_1 p → motive_1 q → motive_2 (Calc.Gen.Wide.St.ins i p q)) → ((s : Calc.Gen.Wide.St) → motive_2 s → motive_3 (Calc.Gen.Wide.Ww.st s)) → ((a b : Calc.Gen.Wide.Ww) → motive_3 a → motive_3 b → motive_3 (a.cat b)) → ((a : Calc.Gen.Wide.Ww) → motive_3 a → motive_3 a.cp) → ((a : Calc.Gen.Wide.Ww) → (X : Calc.Gen.Wide.Bl) → motive_3 a → motive_1 X → motive_3 (a.ov X)) → ((a : Calc.Gen.Wide.Ww) → (p : List Calc.Gen.Dir) → (v : ℕ) → motive_3 a → motive_3 (a.mk p v)) → (t : Calc.Gen.Wide.Bl) → motive_1 t @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir : Type @ LogicUnity.CrossRepo.RoadCrossRootTreeSyn
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.St.rec : {motive_1 : Calc.Gen.Wide.Bl → Sort u} → {motive_2 : Calc.Gen.Wide.St → Sort u} → {motive_3 : Calc.Gen.Wide.Ww → Sort u} → ((U : LogicUnity.TrackA.Raw.Pat) → motive_1 (Calc.Gen.Wide.Bl.leaf U)) → ((A B : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 B → motive_1 (A.mul B)) → ((A B : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 B → motive_1 (A.pow B)) → ((A : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 A.slf) → ((B : Calc.Gen.Wide.Bl) → motive_1 B → motive_1 B.stub) → ((B : Calc.Gen.Wide.Bl) → (w : Calc.Gen.Wide.Ww) → motive_1 B → motive_3 w → motive_1 (B.row w)) → ((B X : Calc.Gen.Wide.Bl) → (w : Calc.Gen.Wide.Ww) → motive_1 B → motive_1 X → motive_3 w → motive_1 (B.big X w)) → motive_2 Calc.Gen.Wide.St.eps → ((i : ℕ) → (p q : Calc.Gen.Wide.Bl) → motive_1 p → motive_1 q → motive_2 (Calc.Gen.Wide.St.ins i p q)) → ((s : Calc.Gen.Wide.St) → motive_2 s → motive_3 (Calc.Gen.Wide.Ww.st s)) → ((a b : Calc.Gen.Wide.Ww) → motive_3 a → motive_3 b → motive_3 (a.cat b)) → ((a : Calc.Gen.Wide.Ww) → motive_3 a → motive_3 a.cp) → ((a : Calc.Gen.Wide.Ww) → (X : Calc.Gen.Wide.Bl) → motive_3 a → motive_1 X → motive_3 (a.ov X)) → ((a : Calc.Gen.Wide.Ww) → (p : List Calc.Gen.Dir) → (v : ℕ) → motive_3 a → motive_3 (a.mk p v)) → (t : Calc.Gen.Wide.St) → motive_2 t @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ww.rec : {motive_1 : Calc.Gen.Wide.Bl → Sort u} → {motive_2 : Calc.Gen.Wide.St → Sort u} → {motive_3 : Calc.Gen.Wide.Ww → Sort u} → ((U : LogicUnity.TrackA.Raw.Pat) → motive_1 (Calc.Gen.Wide.Bl.leaf U)) → ((A B : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 B → motive_1 (A.mul B)) → ((A B : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 B → motive_1 (A.pow B)) → ((A : Calc.Gen.Wide.Bl) → motive_1 A → motive_1 A.slf) → ((B : Calc.Gen.Wide.Bl) → motive_1 B → motive_1 B.stub) → ((B : Calc.Gen.Wide.Bl) → (w : Calc.Gen.Wide.Ww) → motive_1 B → motive_3 w → motive_1 (B.row w)) → ((B X : Calc.Gen.Wide.Bl) → (w : Calc.Gen.Wide.Ww) → motive_1 B → motive_1 X → motive_3 w → motive_1 (B.big X w)) → motive_2 Calc.Gen.Wide.St.eps → ((i : ℕ) → (p q : Calc.Gen.Wide.Bl) → motive_1 p → motive_1 q → motive_2 (Calc.Gen.Wide.St.ins i p q)) → ((s : Calc.Gen.Wide.St) → motive_2 s → motive_3 (Calc.Gen.Wide.Ww.st s)) → ((a b : Calc.Gen.Wide.Ww) → motive_3 a → motive_3 b → motive_3 (a.cat b)) → ((a : Calc.Gen.Wide.Ww) → motive_3 a → motive_3 a.cp) → ((a : Calc.Gen.Wide.Ww) → (X : Calc.Gen.Wide.Bl) → motive_3 a → motive_1 X → motive_3 (a.ov X)) → ((a : Calc.Gen.Wide.Ww) → (p : List Calc.Gen.Dir) → (v : ℕ) → motive_3 a → motive_3 (a.mk p v)) → (t : Calc.Gen.Wide.Ww) → motive_3 t @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Bl.brecOn.go : {motive_1 : Calc.Gen.Wide.Bl → Sort u} → {motive_2 : Calc.Gen.Wide.St → Sort u} → {motive_3 : Calc.Gen.Wide.Ww → Sort u} → (t : Calc.Gen.Wide.Bl) → ((t : Calc.Gen.Wide.Bl) → t.below → motive_1 t) → ((t : Calc.Gen.Wide.St) → t.below → motive_2 t) → ((t : Calc.Gen.Wide.Ww) → t.below → motive_3 t) → motive_1 t ×' t.below @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ww.brecOn.go : {motive_1 : Calc.Gen.Wide.Bl → Sort u} → {motive_2 : Calc.Gen.Wide.St → Sort u} → {motive_3 : Calc.Gen.Wide.Ww → Sort u} → (t : Calc.Gen.Wide.Ww) → ((t : Calc.Gen.Wide.Bl) → t.below → motive_1 t) → ((t : Calc.Gen.Wide.St) → t.below → motive_2 t) → ((t : Calc.Gen.Wide.Ww) → t.below → motive_3 t) → motive_3 t ×' t.below @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ww.ctorIdx : Calc.Gen.Wide.Ww → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+other LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir.rec : {motive : Calc.Gen.Dir → Sort u} → motive Calc.Gen.Dir.l → motive Calc.Gen.Dir.r → motive Calc.Gen.Dir.c → motive Calc.Gen.Dir.s → (t : Calc.Gen.Dir) → motive t @ LogicUnity.CrossRepo.RoadCrossRootTreeSyn
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Dir.ctorIdx : Calc.Gen.Dir → ℕ @ LogicUnity.CrossRepo.RoadCrossRootTreeSyn
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ww.dep : Calc.Gen.Wide.Ww → List Calc.Gen.Dir → Bool → Option ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ww.dS : Calc.Gen.Wide.Ww → List Calc.Gen.Dir → Option (ℕ × ℕ) @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Bl.rows : Calc.Gen.Wide.Bl → LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.St.has : LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.St → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Bl.ctorIdx : Calc.Gen.Wide.Bl → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Bl.has : LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Bl → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Ww.has : LogicUnity.TrackA.Raw.Pat → Calc.Gen.Wide.Ww → Bool @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+mut LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Bl.ex : Calc.Gen.Wide.Bl → Option Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWsy
+IND LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Gn : Type @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Gn.bl : Calc.Gen.Wide.Gn → List Calc.Gen.Wide.Bl @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.listsN : {α : Type} → ℕ → List α → List (List α) @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rowsN : ℕ → List (LogicUnity.TrackA.Raw.Row × ℕ) @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.patN : ℕ → ℕ → List LogicUnity.TrackA.Raw.Pat @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Gn.ww : Calc.Gen.Wide.Gn → List Calc.Gen.Wide.Ww @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.Gn.st : Calc.Gen.Wide.Gn → List Calc.Gen.Wide.St @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.dirN : ℕ → List (List Calc.Gen.Dir) @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.nxt : ℕ → ℕ → Calc.Gen.Wide.Gn → Calc.Gen.Wide.Gn @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.gen : ℕ → ℕ → ℕ → Calc.Gen.Wide.Gn @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rwt : LogicUnity.TrackA.Raw.Row × ℕ → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.maxW : LogicUnity.TrackA.Raw.Pat → ℕ @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rdX : LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Wide.Tm @ LogicUnity.CrossRepo.RoadCrossRootWqoWdec
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rdWG : (rd : LogicUnity.TrackA.Raw.Pat → Option Calc.Gen.Wide.Tm) → rd = Calc.Gen.Wide.rdX → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA) @ LogicUnity.CrossRepo.RoadCrossRootWqoYrun
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.rdWF : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA) @ LogicUnity.CrossRepo.RoadCrossRootWqoYrun
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.leafWF : LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA) @ LogicUnity.CrossRepo.RoadCrossRootWqoYrun
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.instLinearOrderNA : LinearOrder Calc.Gen.Wide.NA @ LogicUnity.CrossRepo.RoadCrossRootWqoXar
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.omegaW : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA)) → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA) @ LogicUnity.CrossRepo.RoadCrossRootWqoXcls
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.sumW : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA)) → LogicUnity.TrackA.Raw.Pat → ℕ → Option (Compose.Te Calc.Gen.Wide.NA) @ LogicUnity.CrossRepo.RoadCrossRootWqoXcls
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.backW : (LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA)) → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA) @ LogicUnity.CrossRepo.RoadCrossRootWqoXcls
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.valWF : ℕ → LogicUnity.TrackA.Raw.Pat → Option (Compose.Te Calc.Gen.Wide.NA) @ LogicUnity.CrossRepo.RoadCrossRootWqoYrun
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.cmpJ : (ℕ → LogicUnity.TrackA.Raw.Pat) → ℕ → LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Option Ordering @ LogicUnity.CrossRepo.RoadCrossRootWqoYall

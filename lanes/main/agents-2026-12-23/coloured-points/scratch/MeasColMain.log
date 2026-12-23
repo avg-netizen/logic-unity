@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.MainCoitPart.lim_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.coloured_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.lim_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.good_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.good_least' depends on axioms: [propext, Classical.choice, Quot.sound]

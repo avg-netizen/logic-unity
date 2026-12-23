@@ -1,0 +1,7 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/level-example/scratch/CoitWeakLong.lean:33:68: warning: `Cardinal.mk_Iio_toType_ord_lt` has been deprecated: Use `Cardinal.mk_Iio_lt` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u} [inst : LinearOrder α] [inst_1 : WellFoundedLT α] (i : α), (#α).ord = typeLT α → #↑(Iio i) < #α
+instead of
+  ∀ {c : Cardinal.{u_1}} (i : c.ord.ToType), #↑(Iio i) < c
+'LogicUnity.CrossRepo.MainCoitPart.answers_iff_measure' depends on axioms: [propext, Classical.choice, Quot.sound]

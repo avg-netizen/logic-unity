@@ -1,0 +1,15 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.moreResults' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Comp.canonF_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Comp.firstS_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.covered_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.rowLe_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.canonical_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+moreResults : MoreResults

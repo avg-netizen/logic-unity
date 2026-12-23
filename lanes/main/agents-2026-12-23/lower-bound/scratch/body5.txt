@@ -1,0 +1,107 @@
+
+/-! ## A copy that begins in the first three rows -/
+
+theorem remap_rel {r z : Row × ℕ} {s : Row} {l : ℕ} (h : remap r (s,l) = some z) : z.2 = l ∧ List.Forall₂ (fun x y => apEntry r.1 r.2 x = some y) s z.1 := by
+  unfold remap ap at h
+  obtain ⟨u,hu,rfl⟩ := Option.map_eq_some_iff.mp h
+  split at hu
+  · cases hu
+  exact ⟨rfl,optMap_rel _ hu⟩
+
+theorem fold_after {C : Pat} : ∀ (ks : List ℕ) {q : Pat}, C <+: q → (∀ k ∈ ks, C.length ≤ k) → C <+: ks.foldl (fun acc k => fullcomp acc (k+1)) q
+  | [], _, h, _ => h
+  | k::ks, q, h, a => by
+    refine fold_after ks (q:=fullcomp q (k+1)) ?_ fun j m => a j (.tail _ m)
+    unfold fullcomp
+    split
+    · exact h
+    · exact comp_after h (a k List.mem_cons_self) _
+
+theorem fold_triv {C : Pat} (s : Stable C) : ∀ (ks : List ℕ) {q : Pat}, C <+: q → (∀ k ∈ ks, k < C.length ∧ suitable (C.getD k ([],0)).1 = true) →
+    ks.foldl (fun acc k => fullcomp acc (k+1)) q = q
+  | [], _, _, _ => rfl
+  | k::ks, q, h, a => by
+    obtain ⟨hk,su⟩ := a k List.mem_cons_self
+    have gk : C[k]? = some C[k] := List.getElem?_eq_getElem hk
+    have t : Triv q C[k] := by
+      obtain ⟨xs,rfl⟩ := h
+      exact s xs _ (List.getElem_mem hk) (by simpa [List.getD_eq_getElem?_getD,gk] using su)
+    rw [List.foldl_cons,fullcomp_triv (pre_get h gk) t]
+    exact fold_triv s ks h fun j m => a j (.tail _ m)
+
+/-- The completion of the first row of the copy. -/
+theorem comp_split {C I P' : Pat} {z r : Row × ℕ} (s : Stable C) (cp : copied (C++[r]) = some (C++z::I)) (su : suitable z.1 = true)
+    (m : M (C++[r]) = some P') : ∃ J, P' = fullcomp (C++z::J) (C.length+1) := by
+  obtain ⟨q,hq,rfl⟩ := Option.map_eq_some_iff.mp m
+  obtain rfl := Option.some.inj (cp.symm.trans hq)
+  have e : (C++z::I).length = C.length+1+I.length := by simp; omega
+  have gz : ∀ J : Pat, ((C++z::J).getD C.length ([],0)) = z := fun J => by simp [List.getD_eq_getElem?_getD]
+  rw [e,List.range_add,List.range_succ,List.reverse_append,List.reverse_append,List.filter_append,List.filter_append,List.foldl_append,List.foldl_append]
+  have a1 := fold_after (C:=C++[z]) (((List.range I.length).map (C.length+1+·)).reverse.filter fun k => suitable ((C++z::I).getD k ([],0)).1)
+    (q:=C++z::I) ⟨I,by simp⟩ (by
+      intro k hk
+      have := (List.mem_filter.mp hk).1
+      simp only [List.mem_reverse,List.mem_map] at this
+      obtain ⟨j,_,rfl⟩ := this
+      simp)
+  obtain ⟨J,hJ⟩ := a1
+  rw [← hJ]
+  refine ⟨J,?_⟩
+  have fl : ([C.length].reverse.filter fun k => suitable ((C++z::I).getD k ([],0)).1) = [C.length] := by
+    rw [List.reverse_singleton,List.filter_cons,gz,if_pos su]; rfl
+  rw [fl,List.foldl_cons,List.foldl_nil,List.append_assoc,List.singleton_append]
+  refine fold_triv s _ ?_ ?_
+  · unfold fullcomp
+    split
+    · exact List.prefix_append ..
+    · exact comp_after (List.prefix_append ..) le_rfl _
+  · intro k hk
+    have := List.mem_filter.mp hk
+    have hk' : k < C.length := by simpa using this.1
+    refine ⟨hk',?_⟩
+    have := this.2
+    simpa [List.getD_eq_getElem?_getD,List.getElem?_append_left hk'] using this
+
+/-- What a completion writes for the row `(x,y,u,p,p+1)/2`. -/
+theorem comp_rows (C J : Pat) (x y u p q : ℕ) (T : List ℕ) : (T = [] ∧ comp (C++([x,y,u,p,q],2)::J) (C.length+1) T = C++([x,y,u,p,q],2)::J) ∨
+    ∃ J', comp (C++([x,y,u,p,q],2)::J) (C.length+1) T = C++([x,y]++(T.insertionSort (·≤·)).take 1++[u,p]++[C.length+2],3)::
+      (if 2 ≤ T.length then ([x,y]++(T.insertionSort (·≤·)).take 2++[u,p]++[C.length+2,C.length+3],4)
+        else ([x,y]++(T.insertionSort (·≤·))++[u,p]++[C.length+2,C.length+3],3))::J' := by
+  by_cases h : T = []
+  · left; subst h; exact ⟨rfl,by simp [comp]⟩
+  right
+  have l : (T.insertionSort (·≤·)).length = T.length := List.length_insertionSort ..
+  have pos : T.length ≠ 0 := fun k => h (List.length_eq_zero_iff.mp k)
+  obtain ⟨m,hm⟩ : ∃ m, T.length = m+1 := ⟨T.length-1,by omega⟩
+  unfold comp
+  simp only [Nat.add_sub_cancel,l]
+  rw [if_neg pos]
+  simp only [List.getElem?_append_right le_rfl,Nat.sub_self,List.getElem?_cons_zero,List.take_left]
+  rw [hm,List.range_succ_eq_map]
+  by_cases h2 : 2 ≤ m+1
+  · obtain ⟨m,rfl⟩ : ∃ i, m = i+1 := ⟨m-1,by omega⟩
+    rw [if_pos h2,List.range_succ_eq_map]
+    simp [List.range'_succ]
+  · obtain rfl : m = 0 := by omega
+    rw [if_neg h2]
+    simp [List.range'_succ]
+
+/-- The chain down to 1 ends in 2 and 1. -/
+theorem chain_two {Z : Pat} {u : ℕ} (h2 : fromEnd (Z.getD 1 ([],0)).1 3 = 1)
+    (h : ∀ i, 3 ≤ i → i ≤ u → 2 ≤ fromEnd (Z.getD (i-1) ([],0)).1 3 ∧ fromEnd (Z.getD (i-1) ([],0)).1 3 < i) :
+    ∀ (n x : ℕ), 2 ≤ x → x ≤ u → x ≤ n → ∃ A : List ℕ, chainXs Z 1 n x = A++[2,1] ∧ (∀ a ∈ A, 2 < a) ∧ (3 ≤ x → ∃ A', A = x::A')
+  | 0, x, a, _, c => by omega
+  | n+1, x, a, b, c => by
+    rw [chainXs,if_pos (by omega)]
+    by_cases e : x = 2
+    · subst e
+      refine ⟨[],?_,by simp,by omega⟩
+      rw [h2]
+      cases n with
+      | zero => rfl
+      | succ n => rw [chainXs,if_neg (by decide)]; rfl
+    · obtain ⟨p,q⟩ := h x (by omega) b
+      obtain ⟨A,e,k,_⟩ := chain_two h2 h n _ p (by omega) (by omega)
+      rw [e]
+      exact ⟨x::A,rfl,fun a m => by rcases List.mem_cons.mp m with rfl|m; · omega
+                                    · exact k a m,fun _ => ⟨A,rfl⟩⟩

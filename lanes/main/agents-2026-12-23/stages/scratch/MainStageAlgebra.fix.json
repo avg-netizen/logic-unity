@@ -1,0 +1,21 @@
+{
+"initial_injective": "LogicUnity.CrossRepo.RealizeQiUniversality.injective _ _ _",
+"names_realized": "LogicUnity.CrossRepo.RealizeObservers.realization G",
+"orbit_realized": "LogicUnity.CrossRepo.RealizeObservers.orbit_realization G",
+"all_names_iff_supply": "LogicUnity.CrossRepo.RealizeObservers.names_supply",
+"all_orbits_iff_total": "LogicUnity.CrossRepo.RealizeObservers.names_F",
+"finite_solver": "LogicUnity.CrossRepo.RealizeObservers.solve u T",
+"tail_spectrum": "LogicUnity.CrossRepo.RealizeProducts.finite_spectrum _ f k",
+"fragment_wellordered": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.well_ordered _ _ d k",
+"fragment_normal": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.normal _ _ _ a x",
+"fragment_agrees": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.full_finite _ _ h",
+"fragment_type": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.part_type _ _ v",
+"fragments_test": "LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.critical_iff _ k",
+"generator_iff_total": "LogicUnity.CrossRepo.RealizeObservers.generator_iff",
+"initial_model": "by apply LogicUnity.CrossRepo.RealizeQiUniversality.initiality <;> first | assumption | infer_instance",
+"word_problem": "by apply LogicUnity.CrossRepo.RealizeQiUniversality.equality <;> first | assumption | infer_instance",
+"cuts_are_idempotents": "by apply LogicUnity.CrossRepo.RealizeObservers.exact_cut <;> first | assumption | infer_instance",
+"tail_transfer": "by apply LogicUnity.CrossRepo.RealizeProducts.transfer <;> first | assumption | infer_instance",
+"branch_transfer": "by apply LogicUnity.CrossRepo.RealizeProducts.limit_transfer <;> first | assumption | infer_instance",
+"seed_representation": "LogicUnity.CrossRepo.RealizePair.iterate U"
+}

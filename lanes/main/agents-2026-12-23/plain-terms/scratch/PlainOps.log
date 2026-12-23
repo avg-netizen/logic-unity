@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.stable_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.isolated_iff' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.sum_eq' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.sum_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.pointer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

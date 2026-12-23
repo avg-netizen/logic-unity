@@ -1,0 +1,8 @@
+// random tapes of the chain cones, one-way maps against the lexicographic order of (reference, number); also checks that order on the walk
+#define NOMAIN
+#include "one.cpp"
+int lex(const T&a,const T&b){ for(int i=3;;i++){ if(i>a.n)return i>b.n?0:-1; if(i>b.n)return 1; if(a.pt[i]!=b.pt[i])return a.pt[i]<b.pt[i]?-1:1; int x=num(a,i),y=num(b,i); if(x!=y)return x<y?-1:1; } }
+int main(int c,char**v){ L=atoi(v[1]); VAR=atoi(v[2]); int cnt=atoi(v[3]); mt19937 rng(atoi(v[4])); int cut=atoi(v[5]); int mn=c>6?atoi(v[6]):7; int wantV=getenv("V")?atoi(getenv("V")):0; P start=getenv("START")?parse(getenv("START")):fam(L); if((int)start.size()>L)start.resize(L); P p=start; map<string,T> col; long st=0,ordbad=0;
+ while((int)col.size()<cnt&&st<6000000){ st++; int cc=casev(p); if(cc==0||(int)p.size()<mn){p=start;continue;} T t=mk(p); if((int)rng()%100<cut)p.resize(p.size()-1-rng()%min<int>(6,p.size()-6)); else {P q=nxt(p,cc); if(cc!=1&&!(t.v&&(int)q.size()<L)){ T u=mk(q); if(!t.v&&!u.v&&lex(u,t)>=0)ordbad++; } p=q;} if(rng()%3==0){T w=mk(p); if((wantV||!w.v)&&w.n>=mn-1)col[w.s]=w;} }
+ vector<T> ts; for(auto&x:col)ts.push_back(x.second); shuffle(ts.begin(),ts.end(),rng); long good=0,bad=0; int show=4; vector<pair<int,string>> bd; for(size_t i=0;i<ts.size();i++)for(size_t j=0;j<ts.size();j++)if(i!=j&&emb(ts[i],ts[j])){ if(lex(ts[i],ts[j])<=0)good++; else {bad++; bd.push_back({ts[i].n+ts[j].n,ts[i].s+" INTO "+ts[j].s});}} sort(bd.begin(),bd.end()); 
+ printf("L %d V %d tapes %zu steps %ld orderbad %ld good %ld bad %ld\n",L,wantV,ts.size(),st,ordbad,good,bad); for(int k=0;k<show&&k<(int)bd.size();k++)puts(bd[k].second.c_str()); }

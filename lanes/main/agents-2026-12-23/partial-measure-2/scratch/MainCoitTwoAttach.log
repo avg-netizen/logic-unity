@@ -1,0 +1,9 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/partial-measure-2/scratch/MainCoitTwoAttach.lean:554:15: warning: `Ordinal.add_one_eq_succ` has been deprecated: Use `Order.succ_eq_add_one` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} [inst : Preorder α] [inst_1 : Add α] [inst_2 : One α] [inst_3 : SuccAddOrder α] (x : α),
+    Order.succ x = x + 1
+instead of
+  ∀ (o : Ordinal.{u_1}), o + 1 = Order.succ o
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_one_eq_succ` to `Order.succ_eq_add_one x`).

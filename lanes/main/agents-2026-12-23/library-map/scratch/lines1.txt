@@ -1,0 +1,186 @@
+# The statements for a first reader
+> Tapes, rules, ranks, classes and results written out again with mathlib and plain definitions only (namespace `Plain`), and the proofs that they agree with the library. Start here.
+PlainMain|Statements only: the main question and the first main results, with everything they need defined from mathlib.
+PlainMainProof|These statements hold, and the main question asked there is the one of the library.
+PlainMore|Statements only: further results (shortest tapes, canonical tapes, coverings, tapes outside `OrdA`, the tree theorem).
+PlainMoreProof|These further statements hold.
+PlainArith|Statements only: computing with names (decision, order, sum, product, power, the sequences x[n]).
+PlainArithProof|These statements about computing with names hold.
+Plain|The rules and the rank of section 1 of the exposition, line by line.
+PlainRank|The rank as worded in the exposition is the rank of the library.
+PlainOps|The two operations of section 1, isolated sum and ω-pointer, as worded, with their ranks.
+PlainNames|The chain and the names as worded.
+PlainMainBase|The constant C, the functions Fₙ[p,q] and the values of expressions are those of the library.
+PlainMainTrees|Definitions only: trees and words of the recursive class, and the wider trees of `OrdW`.
+PlainMainTreesFrom|From these trees to those of the library; the blocks of both are the same.
+PlainMainTreesTo|From the trees of the library to these: rows, amounts, ranks.
+PlainMainTreesProof|The blocks of the recursive class as defined there are those of the library.
+PlainMainWideProof|The wider blocks as defined there are those of the library.
+PlainMoreClass|Canonical and shortest tapes of the recursive class are computable functions; agreement of the plain statements.
+PlainMoreCover|The covering relation, and tapes with a rank outside `OrdA`, for the plain statements.
+PlainMoreLeast|Tapes with the least number of rows among those reached from the chain, for the plain statements.
+PlainMoreRows|The tree theorem and the order read from the rows, for the plain statements.
+PlainArithNames|Names: decision, comparison, canonical names, arithmetic, as computable functions.
+PlainArithTerm|Product and power on terms as computable functions.
+PlainArithSeq|The sequence x[n] of a name: one entry for each n, supremum, Bachmann's property, Hardy functions.
+PlainArithCover|Operations on tapes, the covering, and the ranks of the recursive class, for the statements on names.
+PlainBlocks|Assembled blocks and the joint class as worded in the exposition.
+PlainClasses|The classes `OrdP`, `OrdK`, `OrdC` as worded in the exposition.
+PlainRead|Two kinds of leaves (written blocks and blocks of terms) by rules on rows.
+PlainWritten|The rank of a written block by rules.
+PlainLeaves|The leaves and small blocks of the exposition are assembled blocks.
+PlainTrees|For each constructor of trees and words: its rows, amount and rank.
+PlainLevels|The functions G[p,q] and Fₙ as worded, and the ranks of the chain.
+PlainAnswers|What the programs answer on `OrdP`, `OrdK` and `OrdC`, in the words of the exposition.
+# Collections: the main theorems restated in one place
+> Nothing new is proved here; these files end the lines of the library. Their theorems are "main theorems" in the wider sense (letter C below).
+Main|The main theorems with all hypotheses, in one import, and the words explained.
+MainClass|The main theorems on the recursive class.
+MainJoint|The main theorems on the joint classes.
+MainNames|The main theorems on names at supported bases.
+MainMore|The main theorems on the larger classes, names as ordinals, runs, and numbers of rows.
+MainOrder|The main theorems on orders of tapes, closure of the classes, one common root, and the known cases of the main question.
+MainOpen|The open points as exact statements; nothing is proved about them.
+WqoOpen|Open points on the sequences at epsilon numbers, as exact statements.
+MainStage|One import for the stage files.
+MainStage0|Stage 0, pure R₂: the theorem behind each entry of the roadmap.
+MainStageThree|Stage 0+, order three below (b+1)·ω^ω: the theorem behind each entry.
+MainStage2b|Stage 2b, Mixed tapes: the theorem behind each entry.
+MainStage2c|Stage 2c, all valid tapes: the theorem behind each entry.
+MainStageMeasure|Stage 3, one measure and coiteration: the theorem behind each entry.
+MainStageRank|Stage 5, elementary maps of a limit rank: the theorem behind each entry.
+MainStageAlgebra|Track A and maps between models: the theorem behind each entry.
+MainStageNotes|Four older notes at the points where they stopped.
+OpsFacts|Facts that an audit found without a theorem, among them: the ranks of `OrdP` are a least set.
+PlainWit|The hypotheses of the statements on new ranks can hold.
+PlainWitLimit|The classes of the limit programs have members.
+PlainWitRun|Two tapes of rank ω whose runs differ.
+PlainWitSlow|At rank ω the bound on the rows of a call is not always attained.
+PlainWitOld|Two rows of the roadmap in the exact form that the older theorems give.
+# Names in the chain and their arithmetic (first round)
+> A name is a walk from a root of the chain. These modules give the first programs: comparison, sums, products, powers, epsilon numbers.
+Literal|A tape alone is translated into the chain where it stands there literally.
+Embedding|The names embed cofinally, also at each exact first root.
+Endpoint|Every endpoint reached in the chain has a name, the roots included.
+Total|A total function from tapes to names on the endpoints, and a decision, at the epsilon base.
+Addition
+Amounts
+SumBody|A list of principal terms is read as one literal sum.
+SumNormal|The literal sum tape is reached, with decompositions that can be checked.
+AddDigits|The digits of a name are found and added by a program.
+Remainder
+TimesOmega
+Multiply
+MultiplyPieces|Product with a single principal term.
+Cantor|Ordinary Cantor normal forms below ε₀ in every root of the chain.
+CantorCut|The names below ε₀ are recognized, and their notation is computed.
+Log|A higher earlier entry absorbs: the logarithm of a block.
+LogGraph|The leading exponent of a name is found.
+PowerCheck|Multiplication by a positive power of ω is verified.
+PowerCuts
+PowerGraph|The graph of x ↦ ω^x is searched in both directions.
+PowerInduction|What is needed below an exponent to name its power.
+PowerLimit|A literal boundary for the interval where powers are named.
+PowerRange|All powers below ε_(ω^ω) have names.
+PowerRules|Rules for blocks together with names of their exponents.
+PowerStep|From one epsilon number to the next: labels for all exponents between.
+PowerWitness|Certificates for logarithms from smaller ones.
+SmallCode|A computable language of small blocks: rows and a notation for the exponent.
+SmallCone|Every exponent below ε₀ has a small code in place.
+SmallPower
+SmallProduct
+Choose|A program finds a certified small block of a given exponent.
+Extend|A stub supports all smaller right factors.
+Initial|Every smaller power of ω occurs with its initial row in place.
+InitialOrder|Blocks below a common block are compared with the initial row kept.
+BlockIndex|Epsilon numbers indexed by named blocks.
+BlockLeaves|Two tests that name a literal block from its rows.
+BlockOps|Products, powers and next epsilon numbers of named blocks.
+EpsilonGraph
+EpsilonInverse|Exact tests for epsilon indices and their images.
+EpsilonLetters|A computable supply of small letters and epsilon letters.
+EpsilonPath|The epsilon step can be repeated inside the fixed beginning.
+NextEpsilon|The next epsilon number as a program.
+Arithmetic|Total programs for arithmetic, with exact tests of their domains.
+ArithmeticQi|The same programs at the epsilon base, without parameters.
+Test|Two walks are compared as ordinals.
+Relocate|Which roots can carry a given name is decided.
+LeastName|The least name of an ordinal is computed.
+Digits|The digits of an ordinal as a list of literal blocks.
+DigitsOf|The digits of a named ordinal by one descent.
+DigitsHalt|This descent ends, and gives the right digits.
+DigitsSum|Sums, products with ω and undoing a call, computed from digits.
+DigitsRun|Digits, sums and products of names, evaluated by the kernel.
+Guards|Tests on rows for the hypotheses of sums and ω-pointers.
+RawRules|Rules that translate raw tapes, each with a finite check.
+Recipe|Finite certificates for a translation beyond Mixed tapes.
+RecipeSearch|A search for such certificates from the tape alone.
+TreeSearch|All finite derivations are listed.
+Trial|Bounded computations: a positive answer stays.
+# Mixed tapes: from a tape to a name
+> The older class of Codex. The compiler reads the expression of a Mixed tape and writes its place in the chain.
+AllMixed|Every recognized Mixed tape is translated to a name at a root given by the tape.
+Mixed|Where Mixed tapes stand literally in the chain, and where this stops.
+Named|Names for all Mixed ranks: existence, and exact change of index in one band.
+Plan|Which expressions the compiler accepts is decided.
+Clean|Accepted expressions are already canonical.
+Compile|The compiler for position-led expressions.
+CompileRank|The compiler is right.
+Locate|A translator from the tape alone, with a decidable domain.
+LeastRoot|The highest stage of an expression is exactly its first possible root.
+Canonical|The least root and least path for every Mixed rank.
+PositionLed|Moves in all positions, with every legal word of pointers.
+Band|What the recursion keeps for a position or a coefficient.
+Barrier|Smaller operations below a threshold are closed.
+Emit|A list of digits is written below one index block.
+Feedback|The compiler is total up to the next fixed point.
+History|The largest earlier higher head bounds position, coefficient and index.
+Indices|Any finite word of indices in one interval.
+Loop|An index is used up in any number of feedback steps.
+Open
+Origin
+Pass|Iteration through the first value above a given block.
+Reader|Iteration of a coefficient, with a tie at the last step.
+Record|A moving section with any inner stages is recorded.
+Select
+Spare
+Thresholds
+Window
+WindowSpend
+Calc|The cone law for position and coefficient blocks, and the first Mixed rank above C.
+CalcChain|In one cone the nodes are ordered by reaching each other.
+CalcClosed|The class of sources built from the seed by moves is closed.
+CalcCore|A raise inside a move of grade one, and ranks over a free base.
+CalcCross|A coefficient at a position of the same level.
+CalcIndex
+CalcLed|One translation for all position-led sources.
+CalcLevel|The order inside one level, and absorption there.
+CalcNormal|When a move collapses to its coefficient.
+CalcPosition
+CalcReading
+CalcTower|Towers of coefficients over the position of the seed.
+Walk|Addresses as walks (root number and path).
+WalkCut|Walks with cuts, their order, and the navigator that finds a tape in a cone.
+WalkEnd|Every tape of a cone is named by the navigator.
+WalkRun|Names with cuts are built and evaluated.
+WalkSmall|Small blocks in closed form, without a search.
+WalkLess|Two blocks are compared without a search over codes.
+WalkCompile|The Mixed compiler without searches over codes.
+WalkTrans|The Mixed translator on names with cuts.
+WalkExec|This translator evaluated by the kernel.
+WalkNormal|One name with cuts for each ordinal.
+WalkNormalRun|This normal form evaluated by the kernel.
+WalkHalt|The navigator stops on every root, also if there is no name.
+WalkImage|Which rows an image of a source can have.
+WalkInverse|The source is found from its image without a search.
+WalkName|One entry point for the names of the first two rounds.
+WalkNameRun|This entry point evaluated by the kernel.
+WalkNameQ|The entry point with the parser and small blocks in closed form.
+WalkNameQRun|This entry point evaluated by the kernel.
+WalkLimit|A limit clause that runs: closing rows over a base with the same head.
+WalkLimitRun|This limit clause evaluated by the kernel.
+WalkAll|The general limit clause with one function, runnable.
+WalkAllRun|This general clause evaluated by the kernel.
+WalkParse|The general clause with a parser of the word in place of a search.
+WalkParseComplete|This parser finds every word.
+WalkParseRun|The clause with the parser evaluated by the kernel.

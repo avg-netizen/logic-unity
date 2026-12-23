@@ -1,0 +1,11 @@
+import OpsLogRun
+
+/-!
+# CROSS-ROOT: from which argument on the functions below ε₀ are ordered
+
+`hardy_lt`, `fast_lt`, `slow_lt`, `run_lt` say that a larger rank gives a function that is larger from some argument on. Below ε₀ the argument is computed here.
+* **`down_coef`**: for `v ≤ u < ε₀` the descent from `u` with index `k` passes through `v` if `k` is at least the largest coefficient of `v`.
+* **`hardy_lt_coef`, `fast_lt_coef`, `slow_lt_coef`**: for `v < u < ε₀` the function of `u` is larger at every `n ≥ mc v` (for `fast` also `n ≥ 1`).
+* **`run_lt_rows`**: `P`, `Q` in chain cones, rank `P` < rank `Q` < ε₀: at every `n ≥ |P| - 2` the runs in which rule 3 counts, `fastT` (`n ≥ 1`) and `slowT` are larger for `Q`.
+* **`tower_rows`**: the functions of a tape of a chain cone with rank below ε₀ are at most those of the tower of height `|P| - 1`, for `n ≥ |P| - 2`.
+-/

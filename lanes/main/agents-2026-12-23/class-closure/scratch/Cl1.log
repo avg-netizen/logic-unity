@@ -1,0 +1,6 @@
+Cl1.lean:913:91: warning: Variable name `Q` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Cl1 EXIT 0 in 69 s

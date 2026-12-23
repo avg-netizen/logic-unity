@@ -1,0 +1,5 @@
+[([none, none, none, some true], some false), ([none, none, some true, some true], some false),
+  ([none, none, some true, some true], some false)]
+[true, true, true]
+[false, false, false]
+Cl3x EXIT 0 in 5 s

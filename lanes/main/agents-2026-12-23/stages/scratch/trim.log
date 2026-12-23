@@ -1,0 +1,64 @@
+== S0:MainStage0 10:50:40
+prefilter bad set()
+start 43 bad set()
+16 93 4 10:51:03
+8 93 4 10:51:21
+4 93 4 10:51:39
+2 89 4 10:52:00
+1 81 4 10:52:29
+1 81 4 10:52:57
+end bad set()
+== S3:MainStageMeasure 10:53:00
+prefilter bad set()
+start 12 bad set()
+16 156 24 10:53:09
+8 150 24 10:53:16
+4 142 24 10:53:29
+2 114 20 10:53:56
+1 90 17 10:54:40
+1 90 17 10:55:17
+end bad set()
+== S5:MainStageRank 10:55:19
+prefilter bad set()
+start 17 bad set()
+16 502 42 10:56:10
+8 499 42 10:57:24
+4 419 38 10:59:49
+2 258 20 11:02:45
+1 153 15 11:05:59
+1 153 15 11:08:33
+end bad set()
+== SA:MainStageAlgebra 11:08:38
+prefilter bad set()
+start 19 bad set()
+6 548 51 11:10:41
+1 221 31 11:18:30
+end bad set()
+== SN:MainStageNotes 11:18:36
+4 errors; W 15
+* theorem weakbase_induction (a : ℕ → ℕ) | MainStageNotes.lean:125:62: error: unknown namespace `SubtleOmega`
+* theorem weakbase_right_side {Ω : Type*} [LinearOrder Ω] [Wel | MainStageNotes.lean:129:79: error(lean.unknownIdentifier): Unknown identifier `NormalMeasure`
+
+Note: It is not possible to treat `NormalMeasure` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+* theorem weakbase_right_side {Ω : Type*} [LinearOrder Ω] [Wel | MainStageNotes.lean:130:11: error(lean.unknownIdentifier): Unknown identifier `Desc`
+
+Note: It is not possible to treat `Desc` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+* theorem weakbase_right_side {Ω : Type*} [LinearOrder Ω] [Wel | MainStageNotes.lean:131:72: error(lean.unknownIdentifier): Unknown identifier `ranked_of_normalMeasure`
+W compiler_jump LogicUnity.CrossRepo.CompilerUniformJump.jumpOp_exact S hq hlt
+W compiler_exact LogicUnity.CrossRepo.CompilerUniformJump.compileAll_exact
+W compiler_onto LogicUnity.CrossRepo.CompilerUniformJump.covers_phi_two_zero hx
+W compiler_order LogicUnity.CrossRepo.CompilerUniformJump.compileAll_comparator_pr
+prefilter bad {'weakbase_right_side'}
+start 15 bad {'weakbase_right_side'}
+== S2b:MainStage2b 11:18:46
+prefilter bad set()
+start 31 bad set()
+6 490 24 11:20:38
+1 234 12 11:24:33
+end bad set()
+== S2c:MainStage2c 11:24:36
+prefilter bad set()
+start 22 bad set()
+6 454 40 11:25:44
+1 134 13 11:29:23
+end bad set()

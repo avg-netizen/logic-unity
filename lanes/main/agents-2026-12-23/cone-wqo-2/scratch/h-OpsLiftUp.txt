@@ -1,0 +1,9 @@
+import OpsLiftStep
+import LogicUnity.CrossRepo.RoadCrossRootOpsNestEmb
+/-!
+# CROSS-ROOT: what stands above a row is not larger than what stands above an earlier row of smaller number
+
+* `Le e l n p q`: the rows of the subtree of `q` without its root are not larger, in the lexicographic order, than those of `p`.
+* `Cu e l p q`: `p < q`, the number of `p` is at least 1 and at most that of `q`, no row between them is less deep than `p`, and no row on the way to `q` has a smaller number than `p`.
+* **`LiftL.su`**: on a tape without a row `V`, `Cu` implies `Le`. For equal numbers this is `SL.std`; the new cases use the law for the rows `S` and, for the rows `K` and `F`, that their number is the largest.
+-/

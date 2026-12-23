@@ -1,0 +1,6 @@
+#eval rootZero
+#eval (M (stem++rootZero))
+#eval Raw.case ((M (stem++rootZero)).getD [])
+#eval (descT rootZero).isSome
+#eval (descT (((M (stem++rootZero)).getD []).drop 3)).isSome
+#eval (gapT (((M (stem++rootZero)).getD []).drop 3)).isSome

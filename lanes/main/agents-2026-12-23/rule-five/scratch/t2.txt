@@ -1,0 +1,12 @@
+def show' (P : Pat) : String := toString (repr (P.drop 2))
+def cs (P : Pat) : String := match Raw.case P with | .zero => "zero" | .del => "del" | .successor => "succ" | .M => "M" | .limit => "limit"
+#eval compP.drop 2
+#eval cs compP
+#eval (M compP).map (·.drop 2)
+#eval (copied compP).map (·.drop 2)
+#eval (completed compP).drop 2
+#eval cs (completed compP)
+#eval (rawStep (completed compP) 0).map fun P => (P.drop 2, cs P)
+#eval ((M compP).map cs)
+#eval (List.range 12).foldl (fun (s : Pat × List String) _ => match rawStep s.1 0 with | some Q => (Q, s.2 ++ [toString (Q.drop 2) ++ cs Q]) | none => s) (compP,[])
+#eval (List.range 12).foldl (fun (s : Pat × List String) _ => match rawStep s.1 0 with | some Q => (Q, s.2 ++ [toString (Q.drop 2) ++ cs Q]) | none => s) (completed compP,[])

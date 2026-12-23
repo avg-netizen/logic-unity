@@ -1,0 +1,12 @@
+import OpsCoef
+
+/-!
+# CROSS-ROOT: from names and tapes below ε₀ to notations
+
+* `eps0N`: the canonical name of ε₀, from a literal tape. **`below0 u`**: the test `u < eps0N`; `below0_iff`: it is true exactly for `u.ord < ε₀`.
+* `expN p`: the exponent of a name `p` of a power of ω, read from the first digit block of the name. **`noteN u`**: the sum of the powers for the list `parts u`;
+  `none` if `u` is not below ε₀. **`noteN_iff`**: `noteN u = some f` exactly if `f` has the ordinal of `u`. **`noteN_ofN`, `ofN_noteN`**: inverse to `ofN`.
+* **`noteK P`** for a tape of `OrdK`, and the test **`smallK P`**: `noteK_iff`, `smallK_iff`, `noteK_none`.
+
+`Calc.toNote` (older module `CantorCut`) does the same for the names `ℕ × ℕ` by a search through all pure tapes; here the notation is read off.
+-/

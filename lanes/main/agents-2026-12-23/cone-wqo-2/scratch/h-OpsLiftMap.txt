@@ -1,0 +1,9 @@
+import OpsLiftUp
+/-!
+# CROSS-ROOT: maps of rows that may raise the number
+
+* `UMap`: an increasing map of rows; the number of a row is at most that of its image and at most that of every row on the way from the image of its parent to its image.
+* `Rt e l n`: the rows of number 0 are the children of row 2, and their children have number at most 1.
+* `SU e l n`: `Cu` implies `Le`.
+* **`UMap.not_lx`**: under these laws a sequence does not map into a sequence that is smaller in the lexicographic order.
+-/

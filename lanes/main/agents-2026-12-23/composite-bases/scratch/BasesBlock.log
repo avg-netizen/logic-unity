@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Blk.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.blk_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.leafB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Blk.ex' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,763 @@
+import LogicUnity.CrossRepo.RoadCrossRootBasesTameFive
+
+namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
+open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords
+open LogicUnity.Lanes.AstraA LogicUnity.Lanes.AstraA2
+open RawStableFrontier RawCallOrder RawLiteralReach RawRankCutCertificates
+open RawMacroLeaves (Ranked)
+open BOPath BOPath.Above BOPath.Above.Words BOPath.Above.Product PointerCover.Stack
+open BOPath.Successor
+open Alexander313.Carlson (coreBound)
+open Order (IsNormal)
+open TransfiniteVeblenCodeSem (Diag FixAll sec_zero_coef sec_fix base_fix_of_sec diag_eq_self_iff)
+open Mixed.Normal
+open Trial
+open scoped Ordinal
+private abbrev O := Ordinal.{0}
+
+open LogicUnity.CrossRepo.RoadCrossRoot.Walk
+local notation "εF" => (fun a : O => ε_ a)
+open Count
+open Order (IsSuccLimit)
+open Function (iterate_succ_apply iterate_succ_apply')
+open Notation (pathOf number path_number number_path)
+namespace Unst
+
+variable {P Q R S U V W E F L D T : Pat} {a b x y : O} {i j k l m n c z : ℕ} {xs ys zs us vs ws : List ℕ}
+
+/-! ## The scan and its fuel -/
+
+/-- More fuel than the two addresses need changes nothing. -/
+theorem scan_fuel : ∀ (k : ℕ) (P Q : Pat) (xs ys : List ℕ), xs.length+ys.length ≤ k → BOPath.scan (k+1) P Q xs ys = BOPath.scan k P Q xs ys
+  | 0,P,Q,xs,ys,h => by
+    obtain rfl : xs = [] := List.length_eq_zero_iff.mp (by omega)
+    obtain rfl : ys = [] := List.length_eq_zero_iff.mp (by omega)
+    rw [BOPath.scan.eq_def,BOPath.scan.eq_def]
+    dsimp only
+    by_cases l : P.length < Q.length
+    · simp [l]
+    · simp [l]
+  | k+1,P,Q,xs,ys,h => by
+    rw [BOPath.scan.eq_def]
+    conv_rhs => rw [BOPath.scan.eq_def]
+    dsimp only
+    split
+    · cases ys with
+      | nil => rfl
+      | cons j ys => exact scan_fuel k _ _ _ _ (by simp only [List.length_cons] at h; omega)
+    split
+    · cases xs with
+      | nil => rfl
+      | cons i xs => exact scan_fuel k _ _ _ _ (by simp only [List.length_cons] at h; omega)
+    · cases xs with
+      | nil => rfl
+      | cons i xs =>
+        cases ys with
+        | nil => rfl
+        | cons j ys => exact scan_fuel k _ _ _ _ (by simp only [List.length_cons] at h; omega)
+theorem scan_enough (h : xs.length+ys.length ≤ k) : BOPath.scan k P Q xs ys = BOPath.scan (xs.length+ys.length) P Q xs ys := by
+  induction k, h using Nat.le_induction with
+  | base => rfl
+  | succ k h ih => rw [scan_fuel k _ _ _ _ h,ih]
+/-- The scan started at two tapes. -/
+def scan₂ (P Q : Pat) (xs ys : List ℕ) : Bool := BOPath.scan (xs.length+ys.length) P Q xs ys
+theorem earlier_eq : BOPath.earlier P xs ys = scan₂ P P xs ys := rfl
+theorem scan₂_long (l : P.length < Q.length) (e : rawStep Q j = some R) : scan₂ P Q xs (j::ys) = scan₂ P R xs ys := by
+  unfold scan₂
+  rw [show xs.length+(j::ys).length = xs.length+ys.length+1 by simp only [List.length_cons]; omega,BOPath.scan.eq_def]
+  dsimp only
+  rw [if_pos l,e]; rfl
+theorem scan₂_short (l : Q.length < P.length) (e : rawStep P i = some R) : scan₂ P Q (i::xs) ys = scan₂ R Q xs ys := by
+  unfold scan₂
+  rw [show (i::xs).length+ys.length = xs.length+ys.length+1 by simp only [List.length_cons]; omega,BOPath.scan.eq_def]
+  dsimp only
+  rw [if_neg (by omega),if_pos l,e]; rfl
+theorem scan₂_both (l : P.length = Q.length) (e : rawStep P i = some R) (f : rawStep Q j = some S) : scan₂ P Q (i::xs) (j::ys) = scan₂ R S xs ys := by
+  have : scan₂ P Q (i::xs) (j::ys) = BOPath.scan (xs.length+ys.length+1) R S xs ys := by
+    unfold scan₂
+    rw [show (i::xs).length+(j::ys).length = xs.length+ys.length+1+1 by simp only [List.length_cons]; omega,BOPath.scan.eq_def]
+    dsimp only
+    rw [if_neg (by omega),if_neg (by omega),e,f]; rfl
+  rw [this,scan_fuel _ _ _ _ _ le_rfl]; rfl
+
+/-! ## Two tapes, one of them longer -/
+
+/-- The scan orders the names of `P` and of `Q` as their ranks, in both directions. -/
+def Cross (P Q : Pat) : Prop := ∀ xs ys, ∀ a b : O, Names P xs a → Names Q ys b → (scan₂ P Q xs ys = true ↔ a < b) ∧ (scan₂ Q P ys xs = true ↔ b < a)
+theorem fit_cross : Fit P ↔ Ranked P ∧ Cross P P := by
+  constructor
+  · intro f
+    refine ⟨f.ranked,fun xs ys a b n m => ?_⟩
+    have key : ∀ {xs ys : List ℕ} {a b : O}, Names P xs a → Names P ys b → (scan₂ P P xs ys = true ↔ a < b) := fun {xs ys a b} n m => by
+      have := f.lt (m:=number xs) (n:=number ys) (by rw [names,path_number]; exact n) (by rw [names,path_number]; exact m)
+      rwa [earlierAt,path_number,path_number] at this
+    exact ⟨key n m,key m n⟩
+  · rintro ⟨r,h⟩
+    exact ⟨r,fun n m => (h _ _ _ _ n m).1⟩
+/-- `V` has `c` rows, and every walk from `P` that gets down to `c` rows gets there first at `V`. -/
+inductive Gate (c : ℕ) : Pat → Pat → Prop
+  | here {P : Pat} : P.length = c → Gate c P P
+  | step {P V : Pat} : c < P.length → (∃ i Q, rawStep P i = some Q) → (∀ i Q, rawStep P i = some Q → Gate c Q V) → Gate c P V
+theorem Gate.length (g : Gate c P V) : V.length = c := by
+  induction g with
+  | here h => exact h
+  | step _ e _ ih => obtain ⟨i,Q,e⟩ := e; exact ih i Q e
+theorem Gate.reaches (g : Gate c P V) : Reaches P V := by
+  induction g with
+  | here h => exact .refl _
+  | step _ e _ ih => obtain ⟨i,Q,e⟩ := e; exact (Reaches.call ⟨i,e⟩).trans (ih i Q e)
+/-- An address from `P` stays above `c` rows, and then the shorter tape is called earlier; or it passes `V`, and then the scan goes on from `V`. -/
+theorem Gate.split (g : Gate c P V) (n : Names P ys b) (r : HasRankRaw V x) : 
+    (x ≤ b ∧ ∀ E : Pat, E.length = c → ∀ xs, scan₂ E P xs ys = true ∧ scan₂ P E ys xs = false) ∨
+    (∃ us vs, ys = us++vs ∧ Names V vs b ∧ ∀ E : Pat, E.length = c → ∀ xs, scan₂ E P xs ys = scan₂ E V xs vs ∧ scan₂ P E ys xs = scan₂ V E vs xs) := by
+  induction g generalizing ys with
+  | here h => exact .inr ⟨[],ys,rfl,n,fun _ _ _ => ⟨rfl,rfl⟩⟩
+  | @step P V l e h ih =>
+    cases ys with
+    | nil =>
+      refine .inl ⟨?_,fun E hE xs => ⟨?_,?_⟩⟩
+      · obtain ⟨T,w,c',ht⟩ := n
+        obtain rfl := Option.some.inj w
+        have st : rawStep P 0 = some P.dropLast := by simp [rawStep,c']
+        have g := h 0 _ st
+        obtain ⟨z,zs⟩ := walk_of_reaches g.reaches
+        obtain ⟨y,le,hy⟩ := DotConeDescent.rank_below_walk ht zs
+        exact (hasRankRaw_unique r hy).le.trans le
+      · unfold scan₂
+        cases xs <;> simp [BOPath.scan,hE,l]
+      · unfold scan₂
+        cases xs with
+        | nil => simp [BOPath.scan]; omega
+        | cons i xs => rw [show ([] : List ℕ).length+(i::xs).length = xs.length+1 by simp,BOPath.scan.eq_def]; dsimp only; rw [if_neg (by omega),if_pos (by omega)]
+    | cons j ys =>
+      obtain ⟨Q,st,n'⟩ := n.tail
+      rcases ih j Q st n' r with ⟨le,s⟩|⟨us,vs,rfl,nv,s⟩
+      · exact .inl ⟨le,fun E hE xs => by rw [scan₂_long (by omega) st,scan₂_short (by omega) st]; exact s E hE xs⟩
+      · exact .inr ⟨j::us,vs,rfl,nv,fun E hE xs => by rw [scan₂_long (by omega) st,scan₂_short (by omega) st]; exact s E hE xs⟩
+theorem Gate.lift (g : Gate c P V) (n : Names V vs b) : ∃ us, Names P (us++vs) b ∧ ∀ E : Pat, E.length = c → ∀ xs, scan₂ E P xs (us++vs) = scan₂ E V xs vs ∧ scan₂ P E (us++vs) xs = scan₂ V E vs xs := by
+  induction g with
+  | here h => exact ⟨[],n,fun _ _ _ => ⟨rfl,rfl⟩⟩
+  | step l e h ih =>
+    obtain ⟨i,Q,e⟩ := e
+    obtain ⟨us,m,s⟩ := ih i Q e n
+    refine ⟨i::us,?_,fun E hE xs => by rw [List.cons_append,scan₂_long (by omega) e,scan₂_short (by omega) e]; exact s E hE xs⟩
+    obtain ⟨T,w,c',ht⟩ := m
+    exact ⟨T,by simp [RawCallOrder.walk,e,w],c',ht⟩
+/-- **The exact condition for two tapes.** `E` has `c` rows, `V` is the tape of `c` rows below the longer tape `F`. The scan is right between `E` and `F` if and only if it is right between `E` and `V`
+and one of the ranks of `E`, `F` is at most the rank of `V`. -/
+theorem cross_iff {z : O} (hE : E.length = c) (g : Gate c F V) (rE : HasRankRaw E x) (rF : HasRankRaw F y) (rV : HasRankRaw V z) : Cross E F ↔ (x ≤ z ∨ y ≤ z) ∧ Cross E V := by
+  constructor
+  · intro h
+    refine ⟨?_,fun xs vs a b n m => ?_⟩
+    · by_contra q
+      rw [not_or,not_le,not_le] at q
+      obtain ⟨xs,n⟩ := exists_name rE q.1
+      obtain ⟨ys,m⟩ := exists_name rF q.2
+      rcases g.split m rV with ⟨_,s⟩|⟨us,vs,_,m',_⟩
+      · exact lt_irrefl _ ((h _ _ _ _ n m).1.mp (s E hE xs).1)
+      · exact lt_irrefl _ (Names.lt m' rV)
+    · obtain ⟨us,m',s⟩ := g.lift m
+      have := h _ _ _ _ n m'
+      rwa [(s E hE xs).1,(s E hE xs).2] at this
+  · rintro ⟨le,h⟩ xs ys a b n m
+    rcases g.split m rV with ⟨zb,s⟩|⟨us,vs,rfl,m',s⟩
+    · have ab : a < b := by
+        rcases le with le|le
+        · exact (Names.lt n rE).trans_le (le.trans zb)
+        · exact absurd (Names.lt m rF) (le.trans zb).not_gt
+      rw [(s E hE xs).1,(s E hE xs).2]
+      exact ⟨iff_of_true rfl ab,iff_of_false (by simp) ab.not_gt⟩
+    · rw [(s E hE xs).1,(s E hE xs).2]
+      exact h _ _ _ _ n m'
+theorem Cross.symm (h : Cross P Q) : Cross Q P := fun xs ys a b n m => (h ys xs b a m n).symm
+
+/-! ## Where the longer child gets down to the length of the shorter one -/
+
+theorem completed_long (P : Pat) : P.length ≤ (completed P).length := by
+  have : ∀ is : List ℕ, ∀ X : Pat, (∀ i ∈ is, i < X.length) → X.length ≤ (is.foldl (fun X i => fullcomp X (i+1)) X).length := by
+    intro is
+    induction is with
+    | nil => exact fun _ _ => le_rfl
+    | cons i is ih =>
+      intro X h
+      have l := RawStableSweep.full_length (P:=X) (h i List.mem_cons_self)
+      have le : X.length ≤ (fullcomp X (i+1)).length := by omega
+      exact le.trans (ih _ fun j m => (h j (List.mem_cons_of_mem _ m)).trans_le le)
+  exact this _ P fun i m => by simpa using (List.mem_filter.mp m).1
+theorem zero_two (c : Raw.case P = .zero) : P.length = 2 := by
+  by_contra q
+  unfold Raw.case at c
+  rw [if_neg q] at c
+  split at c
+  · cases c
+  unfold kind at c
+  rw [if_neg q] at c
+  split at c
+  · cases c
+  split at c
+  · cases c
+  split at c <;> cases c
+theorem gate_prefix (v : Valid P) (s : Stable P) (r : Ranked P) (d : D <+: P) (two : 2 ≤ D.length) : Gate D.length P D := by
+  have h := (ranked_iff_acc v).mp r
+  clear r
+  induction h with
+  | intro P _ ih =>
+    by_cases l : D.length = P.length
+    · exact d.eq_of_length l ▸ .here rfl
+    have le := d.length_le
+    have g : D <+: P.dropLast := List.prefix_of_prefix_length_le d (List.dropLast_prefix P) (by rw [List.length_dropLast]; omega)
+    have nz : Raw.case P ≠ .zero := fun c => by
+      exact absurd (zero_two c) (by omega)
+    have ex : ∃ i Q, rawStep P i = some Q := by
+      obtain ⟨Q,e,_⟩ := required_valid_call v (i:=0) (by cases c : Raw.case P <;> simp_all [CheckedRawCallOrder.needs])
+      exact ⟨0,Q,e⟩
+    exact .step (by omega) ex fun i Q e => ih Q ⟨i,e⟩ (raw_call_valid v e) (raw_stable v s ⟨i,e⟩) (g.trans (RawStablePrefixAccess.stable_step_prefix v s ⟨i,e⟩))
+/-- The first rows of the completed form, as many as `P` has. -/
+def cut (P : Pat) : Pat := (completed P).take P.length
+/-- **Two cases, and no other.** `E` is unstable and a prefix of `F`, and no unstable limit tape is below `F`. Then `F` gets down to `E` itself, by taking rows away, or to the first rows of the completed form of `E`. -/
+theorem gate_two : ∀ (N : ℕ) {F : Pat}, F.length ≤ N → Valid F → Ranked F → Tame F → Valid E → ¬ Stable E → E <+: F → Gate E.length F E ∨ Gate E.length F (cut E)
+  | 0,F,l,v,_,_,_,_,_ => by have := v.base_len; omega
+  | N+1,F,l,v,r,t,vE,u,p => by
+    by_cases q : E.length = F.length
+    · exact .inl (p.eq_of_length q ▸ .here rfl)
+    have le := p.length_le
+    have uF : ¬ Stable F := fun s => u (stable_prefix v s p)
+    have p' : E <+: F.dropLast := List.prefix_of_prefix_length_le p (List.dropLast_prefix F) (by rw [List.length_dropLast]; omega)
+    have down (c : Raw.case F = .del ∨ Raw.case F = .successor) : Gate E.length F E ∨ Gate E.length F (cut E) := by
+      have e : rawStep F 0 = some F.dropLast := by rcases c with c|c <;> simp [rawStep,c]
+      have w : Reaches F F.dropLast := .call ⟨0,e⟩
+      have one : ∀ i Q, rawStep F i = some Q → Q = F.dropLast := fun i Q h => by
+        rcases c with c|c <;> · simp [rawStep,c] at h; exact h.2.symm
+      exact (gate_two N (by rw [List.length_dropLast]; omega) (raw_call_valid v e) (w.ranked r) (t.step w) vE u p').imp
+        (fun g => .step (by omega) ⟨0,_,e⟩ fun i Q h => one i Q h ▸ g) fun g => .step (by omega) ⟨0,_,e⟩ fun i Q h => one i Q h ▸ g
+    cases c : Raw.case F with
+    | zero => exact absurd (case_zero_stable v c) uF
+    | limit => exact absurd (t F (.refl _) c) uF
+    | del => exact down (.inl c)
+    | successor => exact down (.inr c)
+    | M =>
+      obtain ⟨X,m⟩ := M_exists c
+      have e : rawStep F 0 = some X := by simp [rawStep,c,m]
+      have w : Reaches F X := .call ⟨0,e⟩
+      have b := M_begin vE p (by omega) m
+      have cl : (cut E).length = E.length := by rw [cut,List.length_take,Nat.min_eq_left (completed_long E)]
+      have pc : cut E <+: X := (List.take_prefix _ _).trans b
+      have g := gate_prefix (raw_call_valid v e) (RawStableSweep.M_stabilizes v m) (w.ranked r) pc (by rw [cl]; have := vE.base_len; omega)
+      rw [cl] at g
+      exact .inr (.step (by omega) ⟨0,_,e⟩ fun i Q h => by simp [rawStep,c,m] at h; exact h.2 ▸ g)
+
+/-! ## One limit tape -/
+
+/-- For a limit tape the scan is right if and only if it is right between any two children. -/
+theorem fit_children {K : ℕ → Pat} (c : Raw.case L = .limit) (r : Ranked L) (kid : ∀ m, rawStep L m = some (K m)) : Fit L ↔ ∀ m n, Cross (K m) (K n) := by
+  rw [fit_cross,and_iff_right r]
+  constructor
+  · intro h m n xs ys a b n1 n2
+    have := h (m::xs) (n::ys) a b (n1.cons (kid m)) (n2.cons (kid n))
+    rwa [scan₂_both rfl (kid m) (kid n),scan₂_both rfl (kid n) (kid m)] at this
+  · intro h xs ys a b n1 n2
+    cases xs with
+    | nil => have := n1.nil.1; rw [c] at this; cases this
+    | cons m xs =>
+      cases ys with
+      | nil => have := n2.nil.1; rw [c] at this; cases this
+      | cons n ys =>
+        obtain ⟨A,e1,n1⟩ := n1.tail
+        obtain ⟨B,e2,n2⟩ := n2.tail
+        obtain rfl := Option.some.inj ((kid m).symm.trans e1)
+        obtain rfl := Option.some.inj ((kid n).symm.trans e2)
+        rw [scan₂_both rfl (kid m) (kid n),scan₂_both rfl (kid n) (kid m)]
+        exact h m n xs ys a b n1 n2
+/-- **The exact condition at a limit tape** with the children `K m`: the scan is right for `L` if and only if it is right for each child and, for `m < n`, between `K m` and the tape `V m n` with as many rows below `K n`,
+and one of the ranks of `K m`, `K n` is at most that of `V m n`. -/
+theorem limit_fit {K : ℕ → Pat} {V : ℕ → ℕ → Pat} {x : ℕ → O} {z : ℕ → ℕ → O} (c : Raw.case L = .limit) (r : Ranked L) (kid : ∀ m, rawStep L m = some (K m)) (rk : ∀ m, HasRankRaw (K m) (x m))
+    (g : ∀ m n, m < n → Gate (K m).length (K n) (V m n)) (rv : ∀ m n, m < n → HasRankRaw (V m n) (z m n)) :
+    Fit L ↔ (∀ m, Fit (K m)) ∧ ∀ m n, m < n → (x m ≤ z m n ∨ x n ≤ z m n) ∧ Cross (K m) (V m n) := by
+  rw [fit_children c r kid]
+  constructor
+  · exact fun h => ⟨fun m => fit_cross.mpr ⟨⟨_,rk m⟩,h m m⟩,fun m n l => (cross_iff rfl (g m n l) (rk m) (rk n) (rv m n l)).mp (h m n)⟩
+  · rintro ⟨h1,h2⟩ m n
+    rcases lt_trichotomy m n with l|rfl|l
+    · exact (cross_iff rfl (g m n l) (rk m) (rk n) (rv m n l)).mpr (h2 m n l)
+    · exact (fit_cross.mp (h1 m)).2
+    · exact ((cross_iff rfl (g n m l) (rk n) (rk m) (rv n m l)).mpr (h2 n m l)).symm
+
+/-- **A sufficient condition.** If the longer children get down to the shorter ones by calls, and no unstable limit tape is below a child, then the scan is right for `L`, stable or not. -/
+theorem fit_of_drop {K : ℕ → Pat} (v : Valid L) (c : Raw.case L = .limit) (r : Ranked L) (kid : ∀ m, rawStep L m = some (K m)) (t : ∀ m, Tame (K m)) (g : ∀ m n, m < n → Gate (K m).length (K n) (K m)) : Fit L := by
+  have w : ∀ m, Reaches L (K m) := fun m => .call ⟨m,kid m⟩
+  choose x rk using fun m => (w m).ranked r
+  have f : ∀ m, Fit (K m) := fun m => (Tried.of (raw_call_valid v (kid m)) ⟨_,rk m⟩ (t m)).fit
+  exact (limit_fit c r kid rk g (z:=fun m _ => x m) fun m _ _ => rk m).mpr ⟨f,fun m n _ => ⟨.inl le_rfl,(fit_cross.mp (f m)).2⟩⟩
+/-- **How a wrong answer arises.** If the shorter child `K m` and the longer child `K n` both have a rank above that of the tape `V` of the same length below `K n`, the scan is wrong at `L`. -/
+theorem limit_unfit {A B : Pat} {z : O} (eA : rawStep L m = some A) (eB : rawStep L n = some B) (g : Gate A.length B V) (rA : HasRankRaw A x) (rB : HasRankRaw B y) (rV : HasRankRaw V z)
+    (l1 : z < x) (l2 : z < y) : ¬ Fit L := by
+  intro f
+  refine not_or.mpr ⟨l1.not_ge,l2.not_ge⟩ ((cross_iff rfl g rA rB rV).mp ?_).1
+  intro xs ys a b n1 n2
+  have := (fit_cross.mp f).2 (m::xs) (n::ys) a b (n1.cons eA) (n2.cons eB)
+  rwa [scan₂_both rfl eA eB,scan₂_both rfl eB eA] at this
+
+theorem child_prefix (c : Raw.case L = .limit) {K : ℕ → Pat} (kid : ∀ m, rawStep L m = some (K m)) (h : m < n) : K m <+: K n := by
+  have e : ∀ m, E L (m+1) = some (K m) := fun m => by have := kid m; simpa [rawStep,c] using this
+  have one : ∀ m, K m <+: K (m+1) := fun m => by
+    have h := e (m+1)
+    rw [DotConeDescent.E_add,e m,Option.bind_some,Eiter] at h
+    obtain ⟨R,h,h'⟩ := Option.bind_eq_some_iff.mp h
+    obtain rfl := Option.some.inj h'
+    have := RawPersistentPrefix.copied_preserves h
+    rwa [List.dropLast_concat] at this
+  induction n, h using Nat.le_induction with
+  | base => exact one m
+  | succ n _ ih => exact ih.trans (one n)
+/-- **The exact condition for an unstable limit tape with no unstable limit tape below its children.** `x m` is the rank of the child `K m`. For `m < n` either the longer child gets down to the shorter one by taking rows away,
+or `z`, the rank of `cut (K m)`, is not below both ranks and the scan is right between `K m` and `cut (K m)`, two tapes of the same length. -/
+theorem simple_limit {K : ℕ → Pat} {x : ℕ → O} (v : Valid L) (c : Raw.case L = .limit) (u : ¬ Stable L) (r : Ranked L) (kid : ∀ m, rawStep L m = some (K m)) (t : ∀ m, Tame (K m)) (rk : ∀ m, HasRankRaw (K m) (x m)) :
+    Fit L ↔ ∀ m n, m < n → Gate (K m).length (K n) (K m) ∨ ∃ z, HasRankRaw (cut (K m)) z ∧ (x m ≤ z ∨ x n ≤ z) ∧ Cross (K m) (cut (K m)) := by
+  have w : ∀ m, Reaches L (K m) := fun m => .call ⟨m,kid m⟩
+  have vk : ∀ m, Valid (K m) := fun m => raw_call_valid v (kid m)
+  have uk : ∀ m, ¬ Stable (K m) := fun m s => dropLast_unstable c u (stable_prefix (vk m) s (RawPersistentPrefix.expansion_preserves (by have := kid m; simpa [rawStep,c] using this : E L (m+1) = some (K m))))
+  have f : ∀ m, Fit (K m) := fun m => (Tried.of (vk m) ⟨_,rk m⟩ (t m)).fit
+  have two : ∀ m n, m < n → Gate (K m).length (K n) (K m) ∨ Gate (K m).length (K n) (cut (K m)) := fun m n h => gate_two _ le_rfl (vk n) ⟨_,rk n⟩ (t n) (vk m) (uk m) (child_prefix c kid h)
+  rw [fit_children c r kid]
+  constructor
+  · intro h m n l
+    refine (two m n l).imp id fun g => ?_
+    obtain ⟨z,hz⟩ := (((w n).trans g.reaches)).ranked r
+    exact ⟨z,hz,(cross_iff rfl g (rk m) (rk n) hz).mp (h m n)⟩
+  · intro h
+    have up : ∀ m n, m < n → Cross (K m) (K n) := fun m n l => by
+      have drop (g : Gate (K m).length (K n) (K m)) : Cross (K m) (K n) := (cross_iff rfl g (rk m) (rk n) (rk m)).mpr ⟨.inl le_rfl,(fit_cross.mp (f m)).2⟩
+      rcases h m n l with g|⟨z,hz,q⟩
+      · exact drop g
+      · rcases two m n l with g|g
+        · exact drop g
+        · exact (cross_iff rfl g (rk m) (rk n) hz).mpr q
+    intro m n
+    rcases lt_trichotomy m n with l|rfl|l
+    · exact up m n l
+    · exact (fit_cross.mp (f m)).2
+    · exact (up n m l).symm
+
+/-! ## A root that fails the test and is harmless -/
+
+abbrev pR (n : ℕ) : Row × ℕ := ([1,n,n+1,n+2],1)
+theorem case_pR (e : P.length+1 = n) (n3 : 3 ≤ n) : Raw.case (P++[sR n]++[pR n]) = .del := by
+  refine case_del (by simp only [List.length_append,List.length_cons,List.length_nil]; omega) ?_
+  rw [last_call (i:=n) (j:=n+1) (by simp only [List.length_append,List.length_cons,List.length_nil]; omega) (by simp) (by simp [fromEnd]) (by simp [fromEnd]) (by omega)
+    (by simp only [List.length_append,List.length_cons,List.length_nil]; omega)]
+  have : ((P++[sR n]).drop (n-1)).take (n+1-n) = [sR n] := by
+    rw [List.drop_left' (by omega),Nat.add_sub_cancel_left]; rfl
+  rw [this,optMap_none]
+  · rfl
+  have a1 : 2 < n := by omega
+  have z1 : 2 ≠ n := by omega
+  have z2 : n ≠ 0 := by omega
+  have z3 : n ≠ 1 := by omega
+  simp [ap,optMap,apEntry,fromEnd,a1,z1,z2,z3]
+/-- `k` blocks of three rows, each of them taken away by calls. -/
+def dT : ℕ → Pat
+  | 0 => base
+  | k+1 => dT k++[sR (3*k+3),pR (3*k+3),rR (3*k+3)]
+theorem dT_len : ∀ k, (dT k).length = 3*k+2
+  | 0 => rfl
+  | k+1 => by rw [dT,List.length_append,dT_len k]; simp only [List.length_cons,List.length_nil]; omega
+theorem dT_base : ∀ k, base <+: dT k
+  | 0 => List.prefix_rfl
+  | k+1 => (dT_base k).trans (List.prefix_append ..)
+theorem dT_valid : ∀ k, Valid (dT k)
+  | 0 => valid_base
+  | k+1 => by
+    have l := dT_len k
+    have a := valid_snoc (dT_valid k) (r:=sR (3*k+3)) (by rw [l]; exact at_sR (by omega))
+    have b := valid_snoc a (r:=pR (3*k+3)) (by
+      rw [List.length_append,List.length_singleton,l]
+      refine ⟨by simp [RawOrderedCopy.Increasing],by simp,by simp [fromEnd],by simp [fromEnd],by simp [StepAllowed]⟩)
+    have c := valid_snoc b (r:=rR (3*k+3)) (by rw [List.length_append,List.length_append,List.length_singleton,List.length_singleton,l]; exact at_rR (by omega))
+    simpa [dT] using c
+theorem dT_split (k : ℕ) : dT (k+1) = dT k++[sR (3*k+3)]++[pR (3*k+3)]++[rR (3*k+3)] := by simp [dT]
+/-- The three calls that take a block away. -/
+theorem dT_calls (k : ℕ) : Raw.case (dT (k+1)) = .del ∧ Raw.case (dT k++[sR (3*k+3)]++[pR (3*k+3)]) = .del ∧ Raw.case (dT k++[sR (3*k+3)]) = .successor := by
+  have l := dT_len k
+  have b := dT_base k
+  refine ⟨?_,case_pR (by omega) (by omega),case_sR b (by omega)⟩
+  rw [dT_split]
+  exact case_rR (b.trans (by rw [List.append_assoc]; exact List.prefix_append ..)) (by simp only [List.length_append,List.length_singleton]; omega) (by omega)
+theorem dT_rank : ∀ k, HasRankRaw (dT k) ((k : ℕ) : O)
+  | 0 => by simpa using HasRankRaw.zero (p:=dT 0) rfl
+  | k+1 => by
+    obtain ⟨c1,c2,c3⟩ := dT_calls k
+    refine .del c1 ?_
+    rw [dT_split,List.dropLast_concat]
+    refine .del c2 ?_
+    rw [List.dropLast_concat]
+    have := HasRankRaw.succ c3 (by rw [List.dropLast_concat]; exact dT_rank k)
+    push_cast; exact this
+theorem gate_drop (c : Raw.case P = .del ∨ Raw.case P = .successor) (l : N < P.length) (g : Gate N P.dropLast V) : Gate N P V := by
+  have e : rawStep P 0 = some P.dropLast := by rcases c with c|c <;> simp [rawStep,c]
+  refine .step l ⟨0,_,e⟩ fun i Q h => ?_
+  have : Q = P.dropLast := by rcases c with c|c <;> · simp [rawStep,c] at h; exact h.2.symm
+  exact this ▸ g
+theorem dT_gate (j : ℕ) : ∀ k, j ≤ k → Gate (dT j).length (dT k) (dT j)
+  | k,h => by
+    rcases h.eq_or_lt with rfl|h
+    · exact .here rfl
+    obtain ⟨k,rfl⟩ : ∃ i, k = i+1 := ⟨k-1,by omega⟩
+    obtain ⟨c1,c2,c3⟩ := dT_calls k
+    have lj := dT_len j
+    have lk := dT_len k
+    refine gate_drop (.inl c1) (by rw [dT_len,dT_len]; omega) ?_
+    rw [dT_split,List.dropLast_concat]
+    refine gate_drop (.inl c2) (by simp only [List.length_append,List.length_singleton]; omega) ?_
+    rw [List.dropLast_concat]
+    refine gate_drop (.inr c3) (by simp only [List.length_append,List.length_singleton]; omega) ?_
+    rw [List.dropLast_concat]
+    exact dT_gate j k (by omega)
+theorem dT_tame : ∀ k, Tame (dT k)
+  | 0 => stable_tame valid_base (case_zero_stable valid_base rfl)
+  | k+1 => by
+    obtain ⟨c1,c2,c3⟩ := dT_calls k
+    have go : ∀ {P : Pat}, (Raw.case P = .del ∨ Raw.case P = .successor) → Tame P.dropLast → Tame P := fun {P} c t => by
+      have e : rawStep P 0 = some P.dropLast := by rcases c with c|c <;> simp [rawStep,c]
+      exact (tame_drop e (fun i R h => by rcases c with c|c <;> · simp [rawStep,c] at h; exact h.2.symm) (by rcases c with c|c <;> rw [c] <;> decide)).mpr t
+    refine go (.inl c1) ?_
+    rw [dT_split,List.dropLast_concat]
+    refine go (.inl c2) ?_
+    rw [List.dropLast_concat]
+    refine go (.inr c3) ?_
+    rw [List.dropLast_concat]
+    exact dT_tame k
+theorem dT_add (k : ℕ) : ∀ j, dT k++((dT j).drop 2).map (sh (3*k)) = dT (k+j)
+  | 0 => by simp [dT,base]
+  | j+1 => by
+    have l := dT_len j
+    rw [dT,List.drop_append_of_le_length (by omega),List.map_append,← List.append_assoc,dT_add k j,← Nat.add_assoc,dT]
+    congr 1
+    have a0 : ¬ 3*j+3 < 3 := by omega
+    have a1 : ¬ 3*j+3+1 < 3 := by omega
+    have a2 : ¬ 3*j+3+2 < 3 := by omega
+    have a3 : ¬ 3*j+3+3 < 3 := by omega
+    simp [sh,a0,a1,a2,a3]; omega
+theorem step_dT (k : ℕ) : Estep 3 (dT k) = some (dT (k+k)) := by
+  have l := dT_len k
+  unfold Estep
+  rw [last_call (i:=3) (j:=(dT k).length+1) (by omega) (by simp) (by simp [fromEnd]) (by simp [fromEnd]) (by omega) le_rfl]
+  rw [List.take_of_length_le (by rw [List.length_drop]; omega),show 3-1 = 2 from rfl,← dT_add k k]
+  rw [optMap_eq_map (g:=sh (3*k))]
+  · rfl
+  intro r m
+  have key : ∀ x ∈ r.1, x ≤ (dT k).length+1 := fun x hx => by
+    obtain ⟨i,hi,rfl⟩ := List.getElem_of_mem (List.mem_of_mem_drop m)
+    have rw' := (dT_valid k).rows i hi
+    exact (rw'.entry_le hx).trans (by omega)
+  have : ap r.1 [3,(dT k).length+1,(dT k).length+2] 1 = some (r.1.map fun x => if x < 3 then x else x+3*k) := by
+    unfold ap
+    rw [if_neg (by simp [fromEnd])]
+    refine optMap_eq_map fun x hx => ?_
+    have q := key x hx
+    have n1 : ¬ (dT k).length+1 < x := by omega
+    by_cases x3 : x < 3
+    · simp [apEntry,fromEnd,n1,x3]
+    · simp [apEntry,fromEnd,n1,x3]; omega
+  rw [this]; rfl
+theorem iter_dT : ∀ m k, Eiter 3 m (dT k) = some (dT (k*2^m))
+  | 0,k => by simp [Eiter]
+  | m+1,k => by
+    rw [Eiter,step_dT k,Option.bind_some,iter_dT m (k+k)]
+    congr 2; rw [pow_succ]; ring
+/-- **The harmless root**: six rows. -/
+def harmR : Pat := dT 1++[([0,1,2,3,6,7],3)]
+theorem harmR_case : Raw.case harmR = .limit := by decide +kernel
+theorem harmR_call (m : ℕ) : rawStep harmR m = some (dT (2^(m+1))) := by
+  simp only [rawStep,harmR_case]
+  have := iter_dT (m+1) 1
+  rw [one_mul] at this
+  rw [← this]; rfl
+theorem harmR_valid : Valid harmR := valid_iff_syntax.mpr (by decide +kernel)
+theorem harmR_rank : HasRankRaw harmR ω := by
+  have r := HasRankRaw.lim (p:=harmR) (fun m => ((2^(m+1) : ℕ) : O)) (fun m => dT (2^(m+1))) harmR_case
+    (fun m => by have := harmR_call m; simpa only [rawStep,harmR_case] using this) fun m => dT_rank _
+  have e : (⨆ m, ((2^(m+1) : ℕ) : O)) = ω := by
+    apply le_antisymm
+    · exact Ordinal.iSup_le fun m => (natCast_lt_omega0 _).le
+    · refine omega0_le.mpr fun n => le_trans ?_ (Ordinal.le_iSup _ n)
+      have : n < 2^n := Nat.lt_two_pow_self
+      exact_mod_cast (by rw [pow_succ]; omega : n ≤ 2^(n+1))
+  rwa [e] at r
+/-- **The answer to the first question is no.** This root has six rows and rank `ω`, so it has names for all natural numbers; it is an unstable limit tape and fails the test; and the scan is right for all its names. -/
+theorem harmless : Valid harmR ∧ HasRankRaw harmR ω ∧ harmR.length = 6 ∧ tameB harmR.length harmR = false ∧ Fit harmR := by
+  refine ⟨harmR_valid,harmR_rank,rfl,by decide +kernel,?_⟩
+  exact fit_of_drop harmR_valid harmR_case ⟨_,harmR_rank⟩ harmR_call (fun m => dT_tame _) fun m n l => dT_gate _ _ (Nat.pow_le_pow_right (by omega) (by omega))
+/-- **With fewer rows there is no harmless root with names**: a valid ranked root with at most five rows that fails the test and has a name is one of the two roots of `five_not_fit`. -/
+theorem least_harmless (v : Valid P) (l : P.length ≤ 5) (t : tameB P.length P = false) (n : Names P xs a) : ¬ Fit P := by
+  have m := (eight_iff v l).mp t
+  simp only [eightF,List.mem_append,List.mem_cons,List.not_mem_nil,or_false,List.mem_flatMap] at m
+  obtain ⟨Q,w,c,_⟩ := n
+  rcases m with (rfl|rfl)|⟨q,hq,e⟩
+  · exact five_not_fit.1
+  · exact five_not_fit.2
+  · rcases e with rfl|rfl
+    · exact absurd c (six_free q hq 3 (by simp) Q (walk_reaches w))
+    · exact absurd c (six_free q hq 4 (by simp) Q (walk_reaches w))
+
+/-! ## A finite certificate for equal ranks -/
+
+/-- A call by rule 1 or rule 3 comes next: it does not change the rank. -/
+def quiet (P : Pat) : Bool := decide (Raw.case P = .M ∨ Raw.case P = .del)
+def next (P : Pat) : Pat := (rawStep P 0).getD []
+theorem quiet_step (h : quiet P = true) : rawStep P 0 = some (next P) := by
+  rcases (decide_eq_true_eq.mp h) with c|c
+  · obtain ⟨Q,m⟩ := M_exists c
+    simp [next,rawStep,c,m]
+  · simp [next,rawStep,c]
+theorem quiet_only (h : quiet P = true) (e : rawStep P i = some Q) : i = 0 ∧ Q = next P := by
+  have s := quiet_step h
+  have : i = 0 := by rcases (decide_eq_true_eq.mp h) with c|c <;> · simp [rawStep,c] at e; exact e.1
+  subst this
+  exact ⟨rfl,(Option.some.inj (s.symm.trans e)).symm⟩
+theorem quiet_rank (h : quiet P = true) : HasRankRaw P a ↔ HasRankRaw (next P) a := by
+  have s := quiet_step h
+  rcases (decide_eq_true_eq.mp h) with c|c
+  · have m : M P = some (next P) := by simpa [rawStep,c] using s
+    constructor
+    · intro r
+      cases r with
+      | trans _ m' r => exact Option.some.inj (m'.symm.trans m) ▸ r
+      | zero c' | del c' _ | succ c' _ | lim _ _ c' _ _ => rw [c] at c'; cases c'
+    · exact .trans c m
+  · have m : P.dropLast = next P := by simpa [rawStep,c] using s
+    constructor
+    · intro r
+      cases r with
+      | del _ r => exact m ▸ r
+      | zero c' | trans c' _ _ | succ c' _ | lim _ _ c' _ _ => rw [c] at c'; cases c'
+    · intro r; exact .del c (m ▸ r)
+theorem succ_rank (c : Raw.case P = .successor) (r : HasRankRaw P a) : ∃ b, HasRankRaw P.dropLast b ∧ a = b+1 := by
+  cases r with
+  | succ _ r => exact ⟨_,r,rfl⟩
+  | zero c' | trans c' _ _ | del c' _ | lim _ _ c' _ _ => rw [c] at c'; cases c'
+/-- **The certificate**: equal tapes; calls by rules 1 and 3 on either side; two successor tapes with certified predecessors. -/
+def sameB : ℕ → Pat → Pat → Bool
+  | 0,P,Q => decide (P = Q)
+  | k+1,P,Q => if P = Q then true else if quiet P then sameB k (next P) Q else if quiet Q then sameB k P (next Q)
+      else if Raw.case P = .successor ∧ Raw.case Q = .successor then sameB k P.dropLast Q.dropLast else false
+theorem sameB_rank : ∀ (k : ℕ) {P Q : Pat} {a : O}, sameB k P Q = true → (HasRankRaw P a ↔ HasRankRaw Q a)
+  | 0,P,Q,a,h => by rw [decide_eq_true_eq.mp h]
+  | k+1,P,Q,a,h => by
+    rw [sameB] at h
+    split at h
+    · rename_i e; rw [e]
+    split at h
+    · rename_i q; exact (quiet_rank q).trans (sameB_rank k h)
+    split at h
+    · rename_i q; exact (sameB_rank k h).trans (quiet_rank q).symm
+    split at h
+    · rename_i c
+      constructor <;> intro r
+      · obtain ⟨b,r',rfl⟩ := succ_rank c.1 r; exact .succ c.2 ((sameB_rank k h).mp r')
+      · obtain ⟨b,r',rfl⟩ := succ_rank c.2 r; exact .succ c.1 ((sameB_rank k h).mpr r')
+    · cases h
+/-- The same name on the other side. -/
+def carry : ℕ → Pat → Pat → List ℕ → List ℕ
+  | 0,_,_,xs => xs
+  | k+1,P,Q,xs => if P = Q then xs else if quiet P then carry k (next P) Q xs.tail else if quiet Q then 0::carry k P (next Q) xs
+      else match xs with
+        | [] => []
+        | _::xs => 0::carry k P.dropLast Q.dropLast xs
+theorem carry_names : ∀ (k : ℕ) {P Q : Pat} {xs : List ℕ} {a : O}, sameB k P Q = true → Names P xs a → Names Q (carry k P Q xs) a
+  | 0,P,Q,xs,a,h,n => by obtain rfl := decide_eq_true_eq.mp h; exact n
+  | k+1,P,Q,xs,a,h,n => by
+    rw [sameB] at h
+    unfold carry
+    split
+    · rename_i e; exact e ▸ n
+    rename_i e
+    rw [if_neg e] at h
+    split
+    · rename_i q
+      rw [if_pos q] at h
+      cases xs with
+      | nil =>
+        have c := n.nil.1
+        rcases (decide_eq_true_eq.mp q) with d|d <;> · rw [c] at d; cases d
+      | cons i xs =>
+        obtain ⟨R,st,n⟩ := n.tail
+        obtain ⟨_,rfl⟩ := quiet_only q st
+        exact carry_names k h n
+    rename_i q
+    rw [if_neg q] at h
+    split
+    · rename_i q'
+      rw [if_pos q'] at h
+      exact (carry_names k h n).cons (quiet_step q')
+    rename_i q'
+    rw [if_neg q'] at h
+    split at h
+    · rename_i c
+      cases xs with
+      | nil =>
+        obtain ⟨T,w,c',r⟩ := n
+        obtain rfl := Option.some.inj w
+        exact ⟨Q,rfl,c.2,(sameB_rank k h).mp r⟩
+      | cons i xs =>
+        obtain ⟨R,st,n⟩ := n.tail
+        have : R = P.dropLast := by simp [rawStep,c.1] at st; exact st.2.symm
+        subst this
+        exact (carry_names k h n).cons (by simp [rawStep,c.2])
+    · cases h
+
+/-! ## The new comparison -/
+
+/-- The number `z` holds the fuel and an address from `B` of a tape with the certified rank of `A`. -/
+def hitB (A B : Pat) (z : ℕ) : Bool :=
+  match pathOf z with
+  | [] => false
+  | f::ws => match RawCallOrder.walk rawStep B ws with
+    | none => false
+    | some W => sameB f A W
+def shift (A B : Pat) (z : ℕ) (xs : List ℕ) : List ℕ :=
+  match pathOf z with
+  | [] => xs
+  | f::ws => ws++carry f A ((RawCallOrder.walk rawStep B ws).getD []) xs
+theorem shift_names (h : hitB A B z = true) (n : Names A xs a) : Names B (shift A B z xs) a := by
+  unfold hitB at h
+  unfold shift
+  split at h
+  · cases h
+  rename_i f ws e
+  try rw [e]
+  try dsimp only
+  split at h
+  · cases h
+  rename_i W w
+  rw [w,Option.getD_some]
+  obtain ⟨T,w',c,r⟩ := carry_names f h n
+  refine ⟨T,?_,c,r⟩
+  rw [walk_append,w]; exact w'
+/-- **The new comparison** of two addresses from one root, with fuel; `none`: no answer yet. At a stable tape it is the old scan. At other tapes equal calls are made together;
+where the addresses part, a tape with the certified rank of one child is looked for below the other child, the address is carried over, and the comparison goes on there. -/
+def ncmp : ℕ → Pat → List ℕ → List ℕ → Option Bool
+  | 0,_,_,_ => none
+  | k+1,P,xs,ys => if stableOK P then some (scan₂ P P xs ys) else
+    match xs,ys with
+    | [],_ => some false
+    | _::_,[] => some true
+    | i::xs,j::ys =>
+      if i = j then ncmp k ((rawStep P i).getD []) xs ys else
+      let A := (rawStep P i).getD []
+      let B := (rawStep P j).getD []
+      match (List.range k).find? fun z => hitB A B z || hitB B A z with
+      | none => none
+      | some z => if hitB A B z then ncmp k B (shift A B z xs) ys else ncmp k A xs (shift B A z ys)
+/-- **Every answer is right**, at every valid ranked root. -/
+theorem ncmp_sound : ∀ (k : ℕ) {P : Pat} {xs ys : List ℕ} {a b : O} {t : Bool}, Valid P → Ranked P → Names P xs a → Names P ys b → ncmp k P xs ys = some t → (t = true ↔ a < b)
+  | 0,P,xs,ys,a,b,t,v,r,n,m,h => by cases h
+  | k+1,P,xs,ys,a,b,t,v,r,n,m,h => by
+    unfold ncmp at h
+    split at h
+    · rename_i s
+      obtain rfl := Option.some.inj h
+      have q : Ready P := ⟨v,(stableOK_iff v).mp s,r⟩
+      exact BOPath.Successor.earlier_iff q n m
+    cases xs with
+    | nil =>
+      obtain rfl := Option.some.inj h
+      exact iff_of_false (by simp) (Order.lt_succ_iff.mp (m.lt n.result.nil)).not_gt
+    | cons i xs =>
+      cases ys with
+      | nil => obtain rfl := Option.some.inj h; exact iff_of_true rfl (after_step m n)
+      | cons j ys =>
+        obtain ⟨A,e,n'⟩ := n.tail
+        obtain ⟨B,f,m'⟩ := m.tail
+        have vA := raw_call_valid v e
+        have vB := raw_call_valid v f
+        have rA : Ranked A := (.call ⟨_,e⟩ : Reaches P A).ranked r
+        have rB : Ranked B := (.call ⟨_,f⟩ : Reaches P B).ranked r
+        dsimp only at h
+        rw [e,f,Option.getD_some,Option.getD_some] at h
+        split at h
+        · rename_i ij
+          subst ij
+          obtain rfl := Option.some.inj (e.symm.trans f)
+          exact ncmp_sound k vA rA n' m' h
+        split at h
+        · cases h
+        rename_i z hz
+        have hit := List.find?_some hz
+        rw [Bool.or_eq_true] at hit
+        split at h
+        · rename_i q; exact ncmp_sound k vB rB (shift_names q n') m' h
+        · rename_i q; exact ncmp_sound k vA rA n' (shift_names (hit.resolve_left q) m') h
+
+/-! ## Where it always answers -/
+
+/-- For any two children of an unstable limit tape below `P` a certificate exists in one of the two directions. -/
+def Law (P : Pat) : Prop := ∀ Q, Reaches P Q → Raw.case Q = .limit → ¬ Stable Q → ∀ i j A B, i ≠ j → rawStep Q i = some A → rawStep Q j = some B → ∃ z, hitB A B z = true ∨ hitB B A z = true
+theorem Law.step (h : Law P) (w : Reaches P Q) : Law Q := fun _ u => h _ (w.trans u)
+theorem ncmp_total (v : Valid P) (r : Ranked P) (h : Law P) : ∀ {xs ys : List ℕ} {a b : O}, Names P xs a → Names P ys b → ∃ N, ∀ k, N ≤ k → ∃ t, ncmp k P xs ys = some t := by
+  have ac := (ranked_iff_acc v).mp r
+  clear r
+  induction ac with
+  | intro P _ ih =>
+    intro xs ys a b n m
+    by_cases s : stableOK P = true
+    · refine ⟨1,fun k hk => ?_⟩
+      obtain ⟨k,rfl⟩ : ∃ i, k = i+1 := ⟨k-1,by omega⟩
+      exact ⟨_,by unfold ncmp; rw [if_pos s]⟩
+    cases xs with
+    | nil =>
+      refine ⟨1,fun k hk => ?_⟩
+      obtain ⟨k,rfl⟩ : ∃ i, k = i+1 := ⟨k-1,by omega⟩
+      exact ⟨false,by unfold ncmp; rw [if_neg s]⟩
+    | cons i xs =>
+      cases ys with
+      | nil =>
+        refine ⟨1,fun k hk => ?_⟩
+        obtain ⟨k,rfl⟩ : ∃ i, k = i+1 := ⟨k-1,by omega⟩
+        exact ⟨true,by unfold ncmp; rw [if_neg s]⟩
+      | cons j ys =>
+        obtain ⟨A,e,n'⟩ := n.tail
+        obtain ⟨B,f,m'⟩ := m.tail
+        by_cases ij : i = j
+        · subst ij
+          obtain rfl := Option.some.inj (e.symm.trans f)
+          obtain ⟨N,hN⟩ := ih A ⟨_,e⟩ (raw_call_valid v e) (h.step (.call ⟨_,e⟩)) n' m'
+          refine ⟨N+1,fun k hk => ?_⟩
+          obtain ⟨k,rfl⟩ : ∃ i, k = i+1 := ⟨k-1,by omega⟩
+          obtain ⟨t,ht⟩ := hN k (by omega)
+          exact ⟨t,by unfold ncmp; rw [if_neg s]; dsimp only; rw [if_pos rfl,e]; exact ht⟩
+        have lim : Raw.case P = .limit := by
+          cases c : Raw.case P with
+          | limit => rfl
+          | zero => simp [rawStep,c] at e
+          | del | successor | M => simp [rawStep,c] at e f; omega
+        have ex := h P (.refl _) lim (fun q => s ((stableOK_iff v).mpr q)) i j A B ij e f
+        classical
+        have ex' : ∃ z, (hitB A B z || hitB B A z) = true := by simpa only [Bool.or_eq_true] using ex
+        have fnd : ∀ k, Nat.find ex' < k → (List.range k).find? (fun z => hitB A B z || hitB B A z) = some (Nat.find ex') := fun k hk => by
+          rw [List.find?_range_eq_some]
+          exact ⟨Nat.find_spec ex',List.mem_range.mpr hk,fun j hj => by simpa using Nat.find_min ex' hj⟩
+        have sp := Nat.find_spec ex'
+        rw [Bool.or_eq_true] at sp
+        generalize Nat.find ex' = z at fnd sp
+        by_cases q : hitB A B z = true
+        · obtain ⟨N,hN⟩ := ih B ⟨_,f⟩ (raw_call_valid v f) (h.step (.call ⟨_,f⟩)) (shift_names q n') m'
+          refine ⟨N+z+2,fun k hk => ?_⟩
+          obtain ⟨k,rfl⟩ : ∃ i, k = i+1 := ⟨k-1,by omega⟩
+          obtain ⟨t,ht⟩ := hN k (by omega)
+          refine ⟨t,?_⟩
+          unfold ncmp; rw [if_neg s]; dsimp only; rw [if_neg ij,e,f]
+          simp only [Option.getD_some]
+          rw [fnd k (by omega)]
+          simp only [q,if_true]; exact ht
+        · obtain ⟨N,hN⟩ := ih A ⟨_,e⟩ (raw_call_valid v e) (h.step (.call ⟨_,e⟩)) n' (shift_names (sp.resolve_left q) m')
+          refine ⟨N+z+2,fun k hk => ?_⟩
+          obtain ⟨k,rfl⟩ : ∃ i, k = i+1 := ⟨k-1,by omega⟩
+          obtain ⟨t,ht⟩ := hN k (by omega)
+          refine ⟨t,?_⟩
+          unfold ncmp; rw [if_neg s]; dsimp only; rw [if_neg ij,e,f]
+          simp only [Option.getD_some]
+          rw [fnd k (by omega)]
+          simp only [q]; exact ht
+
+end Unst
+end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

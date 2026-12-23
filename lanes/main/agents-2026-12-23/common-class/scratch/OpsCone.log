@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.decOrdC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.ordC_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdP.toC' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+M1.lean:50:72: warning: Variable name `U` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+M1 EXIT 0 in 3 s

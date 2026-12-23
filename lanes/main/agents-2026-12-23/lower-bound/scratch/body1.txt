@@ -1,0 +1,207 @@
+/-! ## Paths of calls with their length -/
+
+/-- `Q` is reached from `P` by `n` calls with one result (`Unary`). -/
+inductive CallN : ℕ → Pat → Pat → Prop
+  | here (P : Pat) : CallN 0 P P
+  | step {n : ℕ} {P P' Q : Pat} : Unary P P' → CallN n P' Q → CallN (n+1) P Q
+
+theorem calls_of {P Q : Pat} (h : Relation.ReflTransGen Unary P Q) : ∃ n, CallN n P Q := by
+  induction h using Relation.ReflTransGen.head_induction_on with
+  | refl => exact ⟨0,.here _⟩
+  | head u _ ih => obtain ⟨n,h⟩ := ih; exact ⟨n+1,.step u h⟩
+
+theorem CallN.gen {P Q : Pat} {n : ℕ} (h : CallN n P Q) : Relation.ReflTransGen Unary P Q := by
+  induction h with
+  | here => exact .refl
+  | step u _ ih => exact .head u ih
+
+open private M_extends copied_extends comp_after complete_extends from LogicUnity.Lanes.AstraA2.Prefix
+
+/-- A stable part `D` stays, or the path goes through `D`. -/
+theorem CallN.stay {D P Q : Pat} {n : ℕ} (s : Stable D) (h : CallN n P Q) (p : D <+: P) : D <+: Q ∨ ∃ m, m ≤ n ∧ CallN m D Q := by
+  induction h with
+  | here => exact .inl p
+  | @step n P P' Q u h ih =>
+    by_cases e : D = P
+    · subst e; exact .inr ⟨n+1,le_rfl,.step u h⟩
+    have d : D <+: P.dropLast := by
+      obtain ⟨t,rfl⟩ := p
+      have ht : t ≠ [] := fun q => e (by simp [q])
+      rw [← List.dropLast_append_getLast ht,← List.append_assoc,List.dropLast_concat]
+      exact List.prefix_append ..
+    have q : D <+: P' := by
+      rcases u with ⟨_,rfl⟩|⟨_,m⟩|⟨_,rfl⟩
+      · exact d
+      · exact M_extends d s m
+      · exact d
+    rcases ih q with a|⟨m,l,a⟩
+    · exact .inl a
+    · exact .inr ⟨m,by omega,a⟩
+
+/-- The path from a limit row over a row from 3 on is at its end. -/
+theorem lim_case {D : Pat} {s : ℕ} (n : ℕ) (b : base <+: D) (h : 0 < s) : Raw.case (D++[limRow s n]) = .limit := by
+  obtain ⟨K,rfl⟩ := b
+  have e : limRow s n = nodeRow s n := by unfold nodeRow limRow; rw [if_neg (by omega)]
+  rw [e,case_node,if_neg (by omega)]
+
+theorem lim_end {D Q : Pat} {s i n : ℕ} (b : base <+: D) (hs : 0 < s) (h : CallN n (D++[limRow s i]) Q) : Q = D++[limRow s i] := by
+  have c := lim_case i b hs
+  cases h with
+  | here => rfl
+  | step u _ => rcases u with ⟨e,_⟩|⟨e,_⟩|⟨e,_⟩ <;> rw [c] at e <;> cases e
+
+/-- One call: without the last row, or the copy. -/
+theorem unary_cases {C P' : Pat} {r : Row × ℕ} (u : Unary (C++[r]) P') : P' = C ∨ (M (C++[r]) = some P' ∧ ∃ P₀, copied (C++[r]) = some P₀) := by
+  rcases u with ⟨_,rfl⟩|⟨_,m⟩|⟨_,rfl⟩
+  · exact .inl List.dropLast_concat
+  · obtain ⟨z,hz,_⟩ := Option.map_eq_some_iff.mp m
+    exact .inr ⟨m,z,hz⟩
+  · exact .inl List.dropLast_concat
+
+/-! ## The copied entries -/
+
+/-- Where an entry goes: rows below the head stay, all others go up. -/
+theorem apEntry_up {n x y : ℕ} {t : Row} {l : ℕ} (w : RowAt n (t,l)) (h : apEntry t l x = some y) :
+    (x < t.headD 0 ∧ y = x) ∨ (t.headD 0 ≤ x ∧ x < y ∧ cutLo (t,l) ≤ y ∧
+      (x < cutLo (t,l) → y < n ∧ (cutHi (t,l) ≤ y ∨ (x = t.headD 0 ∧ y = cutLo (t,l)))) ∧ (cutLo (t,l) ≤ x → y+cutLo (t,l) = n+x)) := by
+  have inc : t.Pairwise (·<·) := w.increasing
+  have own : fromEnd t 2 = n := w.own
+  have c := cuts w
+  have fit : l+2 ≤ t.length := w.step_fits
+  have l0 : 0 < l := w.step_pos
+  have big : t.length ≤ 2*l+2 := by
+    have := w.step
+    simp only [StepAllowed] at this; omega
+  have mono : ∀ i j, i < j → j < t.length → t.getD i 0 < t.getD j 0 := by
+    intro i j a b
+    rw [List.getD_eq_getElem _ _ b,List.getD_eq_getElem _ _ (a.trans b)]
+    exact List.pairwise_iff_getElem.mp inc _ _ _ _ a
+  have mono' : ∀ i j, i ≤ j → j < t.length → t.getD i 0 ≤ t.getD j 0 := fun i j a b => by
+    rcases a.eq_or_lt with rfl|a
+    · exact le_rfl
+    · exact (mono i j a b).le
+  change cutLo (t,l) < cutHi (t,l) ∧ cutHi (t,l) ≤ n at c
+  unfold apEntry at h
+  split at h
+  · cases h
+  split at h
+  · next a => exact .inl ⟨a,(Option.some.inj h).symm⟩
+  next a =>
+  right
+  refine ⟨not_lt.mp a,?_⟩
+  split at h
+  · next b =>
+    split at h
+    · next mem =>
+      have hi : t.idxOf x < t.length := List.idxOf_lt_length_iff.mpr mem
+      have ex : t.getD (t.idxOf x) 0 = x := by rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_idxOf hi
+      generalize t.idxOf x = i at *
+      have ey : t.getD (i+l) 0 = y := Option.some.inj h
+      have il : i < t.length-(l+2) := by
+        by_contra k
+        have := mono' (t.length-(l+2)) i (by omega) hi
+        rw [ex] at this
+        change x < t.getD (t.length-(l+2)) 0 at b
+        omega
+      have e1 : cutLo (t,l) = t.getD (t.length-(l+2)) 0 := rfl
+      have e2 : cutHi (t,l) = t.getD (t.length-(l+1)) 0 := rfl
+      have e3 : n = t.getD (t.length-2) 0 := own.symm
+      have a1 := mono i (i+l) (by omega) (by omega)
+      have a2 := mono' (t.length-(l+2)) (i+l) (by omega) (by omega)
+      have a3 := mono (i+l) (t.length-2) (by omega) (by omega)
+      refine ⟨by omega,by omega,fun _ => ⟨by omega,?_⟩,fun k => ?_⟩
+      · by_cases z : t.length-(l+1) ≤ i+l
+        · left; have := mono' _ _ z (by omega); omega
+        · right
+          have i0 : i = 0 := by omega
+          subst i0
+          refine ⟨by rw [head_getD]; exact ex.symm,?_⟩
+          rw [e1,← ey]; congr 1; omega
+      · change x < cutLo (t,l) at b; omega
+    · cases h
+  · next b =>
+    have : fromEnd t 2+x-fromEnd t (l+2) = y := Option.some.inj h
+    have b' : ¬ x < cutLo (t,l) := b
+    rw [own] at this
+    change n+x-cutLo (t,l) = y at this
+    refine ⟨by omega,by omega,fun k => absurd k b',fun _ => by omega⟩
+
+/-- The rows a copying row writes. -/
+theorem copied_rows {C P₀ : Pat} {r : Row × ℕ} (v : Valid (C++[r])) (h : copied (C++[r]) = some P₀) :
+    ∃ I : Pat, P₀ = C++I ∧ I.length = cutHi r-cutLo r ∧ 0 < cutLo r ∧ ∀ (k : ℕ) (y : Row × ℕ), I[k]? = some y →
+      ∃ x, C[cutLo r-1+k]? = some x ∧ remap r x = some y := by
+  have w : RowAt (C.length+1) r := by
+    have := v.rows C.length (by simp)
+    simpa using this
+  have c := cuts w
+  obtain ⟨t,l⟩ := r
+  have lb := v.base_len
+  unfold copied at h
+  split at h
+  · cases h
+  rw [List.getLast?_concat] at h
+  change (if t.length < l+2 ∨ cutLo (t,l) < 1 then none else
+    (optMap (remap (t,l)) (spanRows (C++[(t,l)]) (t,l))).map ((C++[(t,l)]).dropLast++·)) = _ at h
+  split at h
+  · cases h
+  next ok =>
+  obtain ⟨W,hW,rfl⟩ := Option.map_eq_some_iff.mp h
+  have pos : 0 < cutLo (t,l) := by omega
+  rw [span_snoc pos c.1 c.2] at hW
+  have rel := optMap_rel _ hW
+  have len : (spanRows C (t,l)).length = cutHi (t,l)-cutLo (t,l) := by
+    unfold spanRows
+    rw [List.length_take,List.length_drop]; omega
+  refine ⟨W,by rw [List.dropLast_concat],by rw [← rel.length_eq,len],pos,fun k y hy => ?_⟩
+  obtain ⟨kW,rfl⟩ := List.getElem?_eq_some_iff.mp hy
+  have kS : k < (spanRows C (t,l)).length := by rw [rel.length_eq]; exact kW
+  refine ⟨(spanRows C (t,l))[k],?_,rel.get kS kW⟩
+  have := List.getElem?_eq_getElem kS
+  rw [← this]
+  unfold spanRows
+  rw [List.getElem?_take_of_lt (by rw [len] at kS; exact kS),List.getElem?_drop]
+
+theorem remap_lim {r z : Row × ℕ} {s j : ℕ} (h : remap r (limRow s j) = some z) : ∃ a b c d e f, z = ([a,b,c,d,e,f],3) ∧
+    apEntry r.1 r.2 0 = some a ∧ apEntry r.1 r.2 1 = some b ∧ apEntry r.1 r.2 2 = some c ∧ apEntry r.1 r.2 s = some d := by
+  unfold remap ap at h
+  obtain ⟨u,hu,rfl⟩ := Option.map_eq_some_iff.mp h
+  split at hu
+  · cases hu
+  have q := optMap_rel _ hu
+  simp only [limRow] at q
+  rcases q with _|⟨h0,q⟩; rcases q with _|⟨h1,q⟩; rcases q with _|⟨h2,q⟩; rcases q with _|⟨h3,q⟩
+  rcases q with _|⟨h4,q⟩; rcases q with _|⟨h5,q⟩; cases q
+  exact ⟨_,_,_,_,_,_,rfl,h0,h1,h2,h3⟩
+
+theorem remap_four {r z : Row × ℕ} {a b c d l : ℕ} (h : remap r ([a,b,c,d],l) = some z) : ∃ a' b' c' d', z = ([a',b',c',d'],l) ∧
+    apEntry r.1 r.2 a = some a' ∧ apEntry r.1 r.2 b = some b' := by
+  unfold remap ap at h
+  obtain ⟨u,hu,rfl⟩ := Option.map_eq_some_iff.mp h
+  split at hu
+  · cases hu
+  have q := optMap_rel _ hu
+  rcases q with _|⟨h0,q⟩; rcases q with _|⟨h1,q⟩; rcases q with _|⟨h2,q⟩; rcases q with _|⟨h3,q⟩; cases q
+  exact ⟨_,_,_,_,rfl,h0,h1⟩
+
+/-! ## Flat tapes -/
+
+/-- **Flat tapes**: after the stem the rows 4 and 5 of the class, then limit rows over rows from 5 on, and rows `(3,4,j,j+1)/1`. -/
+def FlatTape (Q : Pat) : Prop := stem++firstTwo <+: Q ∧ ∀ i x, 5 ≤ i → Q[i]? = some x →
+  (∃ s, 5 ≤ s ∧ s ≤ i ∧ x = limRow s (i+1)) ∨ x = BOGainMultiplication.stub (i+1)
+
+theorem pre_get {D Q : Pat} (p : D <+: Q) {i : ℕ} {x : Row × ℕ} (h : D[i]? = some x) : Q[i]? = some x := by
+  obtain ⟨t,rfl⟩ := p
+  rw [List.getElem?_append_left (List.getElem?_eq_some_iff.mp h).1]; exact h
+
+theorem FlatTape.at (f : FlatTape Q) {i : ℕ} {x : Row × ℕ} (h : Q[i]? = some x) (hi : 3 ≤ i) :
+    (i = 3 ∧ x = limRow 3 4) ∨ (i = 4 ∧ x = BOGainMultiplication.stub 5) ∨
+    (5 ≤ i ∧ ((∃ s, 5 ≤ s ∧ s ≤ i ∧ x = limRow s (i+1)) ∨ x = BOGainMultiplication.stub (i+1))) := by
+  by_cases a : 5 ≤ i
+  · exact .inr (.inr ⟨a,f.2 i x a h⟩)
+  obtain ⟨t,rfl⟩ := f.1
+  rw [List.getElem?_append_left (by simp [stem,base,firstTwo,Above.leaf]; omega)] at h
+  rcases (show i = 3 ∨ i = 4 by omega) with rfl|rfl
+  · exact .inl ⟨rfl,(Option.some.inj h).symm⟩
+  · exact .inr (.inl ⟨rfl,(Option.some.inj h).symm⟩)
+
+theorem FlatTape.len (f : FlatTape Q) : 5 ≤ Q.length := f.1.length_le

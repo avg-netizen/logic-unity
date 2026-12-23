@@ -1,0 +1,7 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.coveringKnown' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.outsideKnown' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore.farKnown' depends on axioms: [propext, Classical.choice, Quot.sound]

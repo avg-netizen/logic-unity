@@ -1,0 +1,25 @@
+[0, 3, 4, 3, 5]  true
+1: 1 short 0 heavy 0 equal 1
+2: 2 short 0 heavy 0 equal 2
+HEAVY [0, 1, 1] 5
+3: 6 short 0 heavy 1 equal 4
+HEAVY [0, 0, 1, 1] 6
+HEAVY [0, 0, 2, 1] 6
+HEAVY [0, 0, 2, 2] 6
+4: 24 short 0 heavy 9 equal 9
+HEAVY [0, 0, 0, 1, 1] 7
+HEAVY [0, 0, 0, 2, 1] 7
+HEAVY [0, 0, 0, 2, 2] 7
+5: 120 short 0 heavy 66 equal 20
+HEAVY [0, 0, 0, 0, 1, 1] 8
+HEAVY [0, 0, 0, 0, 2, 1] 8
+HEAVY [0, 0, 0, 0, 2, 2] 8
+6: 720 short 0 heavy 485 equal 48
+HEAVY [0, 0, 0, 0, 0, 1, 1] 9
+HEAVY [0, 0, 0, 0, 0, 2, 1] 9
+HEAVY [0, 0, 0, 0, 0, 2, 2] 9
+7: 5040 short 0 heavy 3803 equal 115
+HEAVY [0, 0, 0, 0, 0, 0, 1, 1] 10
+HEAVY [0, 0, 0, 0, 0, 0, 2, 1] 10
+HEAVY [0, 0, 0, 0, 0, 0, 2, 2] 10
+8: 40320 short 0 heavy 32530 equal 286

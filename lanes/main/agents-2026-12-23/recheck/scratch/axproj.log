@@ -1,0 +1,10 @@
+14994 modules read, 955364 names; targets: 162291 constants, 112661 theorems, 43022 definitions, 0 axioms, 20 opaque, 0 unsafe, 1582 partial
+unresolved references: 0 []
+all axioms met in any module: #[lcAny, lcVoid, sorryAx, Classical.choice, lcProof, lcErased, isScalarObj, lcUnreachable, Quot.lcInv, lcCast, propext, Quot.sound, Lean.ofReduceBool, Lean.trustCompiler, Lean.ofReduceNat]
+[propext]: 8739 theorems, 6732 others
+[Classical.choice, Quot.sound, propext]: 58961 theorems, 19809 others
+[Quot.sound]: 48 theorems, 53 others
+[Classical.choice, propext]: 27 theorems, 7 others
+[Quot.sound, propext]: 35285 theorems, 5287 others
+[]: 9597 theorems, 17741 others
+[Classical.choice]: 4 theorems, 1 others

@@ -1,0 +1,9 @@
+import OpsHighRel
+/-!
+# CROSS-ROOT: the order of the tapes of all chain cones by their rows
+
+* `Dl Q P` (decidable): the rows of `Q` come before those of `P`: at the first difference `Q` has ended, or its row has smaller depth, or the same depth and a smaller kind and level.
+* **`dl_iff`**: for tapes of the chain cones `Dl Q P` holds exactly if `P` reaches `Q` and is not equal to it. **`dl_rank`**: then the rank of `Q` is at most that of `P`. `rank_dl`: a smaller rank gives `Dl`. No bound for the rank.
+* `LiftOrd`: a definition, not a theorem: `LiftEmb` does not go against `Dl` except for `VStep`. **`lift_rank_all`**: under `LiftOrd` maps of rows are monotone for the rank on all chain cones. `lift_ord_below`: below `C` it holds.
+* `RelA`: a map of rows that does not go against `Dl`. Decidable, **`relA_rank`** monotone for the rank, **`relA_wqo`** a well-quasi-order, on all chain cones.
+-/

@@ -1,0 +1,181 @@
+LogicUnity.CrossRepo.RoadCrossRoot.Main.class_decided : ∀ (U : LogicUnity.TrackA.Raw.Pat),
+  (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT U).isSome = true ↔
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeBase U
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.class_rank : ∀ {U : LogicUnity.TrackA.Raw.Pat}
+  {D : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.descT U = some D →
+    LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ U) D.rank
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.class_compared : ∀ {U V : LogicUnity.TrackA.Raw.Pat}
+  {x y : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeBase U →
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeBase V →
+      LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ U) x →
+        LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ V) y →
+          ∃ o, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpT U V = some o ∧ o.Compares x y
+LogicUnity.CrossRepo.RoadCrossRoot.Main.canonical_total : ∀ (P : LogicUnity.TrackA.Raw.Pat),
+  (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonF P).isSome = true ↔
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeIn P
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.canonical_sound : ∀ {P Q : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonF P = some Q →
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeIn Q ∧
+      LogicUnity.CrossRepo.RawBLPWellFormed.Valid Q ∧
+        ∃ x, LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.TrackA.Raw.HasRankRaw Q x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.canonical_unique : ∀ {P P' Q Q' : LogicUnity.TrackA.Raw.Pat}
+  {x y : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonF P = some Q →
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.canonF P' = some Q' →
+      LogicUnity.TrackA.Raw.HasRankRaw P x → LogicUnity.TrackA.Raw.HasRankRaw P' y → (x = y ↔ Q = Q')
+LogicUnity.CrossRepo.RoadCrossRoot.Main.class_wqo : ∀ (f : ℕ → LogicUnity.TrackA.Raw.Pat),
+  (∀ (n : ℕ), LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.TreeBase (f n)) →
+    ∃ i j, i < j ∧ LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cov (f i) (f j) = true
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.cover_rank : ∀ {U V : LogicUnity.TrackA.Raw.Pat}
+  {x y : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cov U V = true →
+    LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ U) x →
+      LogicUnity.TrackA.Raw.HasRankRaw (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ V) y → x ≤ y
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.words_unique : ∀ {D D' : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc}
+  {k k' : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.SKey} {c c' : LogicUnity.CrossRepo.PointerCover.Stack.Cnf}
+  {e e' : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd} {j : ℕ},
+  4 < j → e.inc D k = some c → e'.inc D' k' = some c' → (e.den j = e'.den j ↔ (e.nf j).canon = (e'.nf j).canon)
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.trees_unique : ∀ {D : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Desc}
+  (s : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr),
+  s.desc = some D → s.nf = LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nfT s.rows
+LogicUnity.CrossRepo.RoadCrossRoot.Main.normal_form_rows : ∀ (U : LogicUnity.TrackA.Raw.Pat),
+  (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nfT U).rows = U
+LogicUnity.CrossRepo.RoadCrossRoot.Main.constructors_needed : ∀
+  (S : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con → Prop),
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Enough S ↔
+    S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.put ∧
+      S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.cat ∧
+        S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.cap ∧
+          S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.ovr ∧
+            S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.hi ∧
+              S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.mk ∧
+                (S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.one ∨
+                  S LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Con.sm)
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.ordZ_decided : ∀ {P : LogicUnity.TrackA.Raw.Pat}
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid P) (r : LogicUnity.CrossRepo.RawMacroLeaves.Ranked P),
+  decide (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdZ P) = true ↔
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdZ P
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.ordZ_compared : ∀ {P Q : LogicUnity.TrackA.Raw.Pat}
+  (p : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdZ P) (q : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdZ Q),
+  ∃ x y,
+    LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+      LogicUnity.TrackA.Raw.HasRankRaw Q y ∧ (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpZL P Q p q).Compares x y
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.ordZ_in_ordK : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdZ P → LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdK P
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.ordK_decided : ∀ {P : LogicUnity.TrackA.Raw.Pat}
+  (v : LogicUnity.CrossRepo.RawBLPWellFormed.Valid P) (r : LogicUnity.CrossRepo.RawMacroLeaves.Ranked P),
+  decide (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdK P) = true ↔
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdK P
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.ordK_named : ∀ {P : LogicUnity.TrackA.Raw.Pat}
+  (h : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdK P),
+  ∃ x,
+    LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+      LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE LogicUnity.CrossRepo.BOPath.Above.Product.epsStep
+        (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.nameOf P h) x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.ordK_compared : ∀ {P Q : LogicUnity.TrackA.Raw.Pat}
+  (p : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdK P) (q : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.OrdK Q),
+  ∃ x y,
+    LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+      LogicUnity.TrackA.Raw.HasRankRaw Q y ∧ (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.cmpK P Q p q).Compares x y
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.nameB_right : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {Ss : List (ℕ → LogicUnity.TrackA.Raw.Pat)} {P : LogicUnity.TrackA.Raw.Pat}
+  {i : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {f : ℕ},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Compose.Supported Ss →
+      LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameB T Ss f P = some i →
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+          ∃ x, LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.nameB_answers : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {Ss : List (ℕ → LogicUnity.TrackA.Raw.Pat)} {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Compose.Supported Ss →
+      LogicUnity.CrossRepo.RoadCrossRoot.Compose.CompositeAt T Ss P →
+        ∃ i x,
+          LogicUnity.CrossRepo.RoadCrossRoot.Walk.Settles
+              (fun f => LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameB T Ss f P) i ∧
+            LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.nameN_right : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {Ss : List (ℕ → LogicUnity.TrackA.Raw.Pat)} {Rs : List LogicUnity.CrossRepo.RoadCrossRoot.Compose.Rule}
+  {P : LogicUnity.TrackA.Raw.Pat} {i : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {f : ℕ},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Compose.Supported Ss →
+      LogicUnity.CrossRepo.RoadCrossRoot.Compose.RulesOk T Rs →
+        LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameN T Ss Rs f P = some i →
+          LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+            ∃ x, LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.nameN_answers : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {Ss : List (ℕ → LogicUnity.TrackA.Raw.Pat)} {Rs : List LogicUnity.CrossRepo.RoadCrossRoot.Compose.Rule}
+  {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Compose.Supported Ss →
+      LogicUnity.CrossRepo.RoadCrossRoot.Compose.RulesOk T Rs →
+        LogicUnity.CrossRepo.RoadCrossRoot.Compose.CompositeN T Ss Rs P →
+          ∃ i x,
+            LogicUnity.CrossRepo.RoadCrossRoot.Walk.Settles
+                (fun f => LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameN T Ss Rs f P) i ∧
+              LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.nameP_right : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {Ss : List (ℕ → LogicUnity.TrackA.Raw.Pat)} {Rs : List LogicUnity.CrossRepo.RoadCrossRoot.Compose.Rule}
+  {A : ℕ → LogicUnity.TrackA.Raw.Pat} {P : LogicUnity.TrackA.Raw.Pat}
+  {i : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {f : ℕ},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Compose.Supported Ss →
+      LogicUnity.CrossRepo.RoadCrossRoot.Compose.RulesOk T Rs →
+        LogicUnity.CrossRepo.RoadCrossRoot.Compose.AtomsOk T A →
+          LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameP T Ss Rs A f P = some i →
+            LogicUnity.CrossRepo.RawBLPWellFormed.Valid P ∧
+              ∃ x, LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.nameP_answers : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {Ss : List (ℕ → LogicUnity.TrackA.Raw.Pat)} {Rs : List LogicUnity.CrossRepo.RoadCrossRoot.Compose.Rule}
+  {A : ℕ → LogicUnity.TrackA.Raw.Pat} {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Compose.Supported Ss →
+      LogicUnity.CrossRepo.RoadCrossRoot.Compose.RulesOk T Rs →
+        LogicUnity.CrossRepo.RoadCrossRoot.Compose.AtomsOk T A →
+          LogicUnity.CrossRepo.RoadCrossRoot.Compose.CompositeP T Ss Rs A P →
+            ∃ i x,
+              LogicUnity.CrossRepo.RoadCrossRoot.Walk.Settles
+                  (fun f => LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameP T Ss Rs A f P) i ∧
+                LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.nameP_compared : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {Ss : List (ℕ → LogicUnity.TrackA.Raw.Pat)} {Rs Rs' : List LogicUnity.CrossRepo.RoadCrossRoot.Compose.Rule}
+  {A A' : ℕ → LogicUnity.TrackA.Raw.Pat} {P Q : LogicUnity.TrackA.Raw.Pat}
+  {i j : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr} {f f' : ℕ} {x y : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Compose.Supported Ss →
+      LogicUnity.CrossRepo.RoadCrossRoot.Compose.RulesOk T Rs →
+        LogicUnity.CrossRepo.RoadCrossRoot.Compose.RulesOk T Rs' →
+          LogicUnity.CrossRepo.RoadCrossRoot.Compose.AtomsOk T A →
+            LogicUnity.CrossRepo.RoadCrossRoot.Compose.AtomsOk T A' →
+              LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameP T Ss Rs A f P = some i →
+                LogicUnity.CrossRepo.RoadCrossRoot.Compose.nameP T Ss Rs' A' f' Q = some j →
+                  LogicUnity.TrackA.Raw.HasRankRaw P x →
+                    LogicUnity.TrackA.Raw.HasRankRaw Q y →
+                      (LogicUnity.CrossRepo.RoadCrossRoot.Walk.cmpE T i j).Compares x y
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.omega_power_named : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {A : ℕ → LogicUnity.TrackA.Raw.Pat} {i : LogicUnity.CrossRepo.RoadCrossRoot.Walk.CutAddr}
+  {x : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝},
+  LogicUnity.CrossRepo.RoadCrossRoot.Compose.AtomsOk T A →
+    LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+      LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x →
+        ((∃ k,
+            LogicUnity.CrossRepo.RoadCrossRoot.Walk.Settles
+                (fun f => LogicUnity.CrossRepo.RoadCrossRoot.Compose.expR T A f i) k ∧
+              LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T k (Ordinal.omega0 ^ x)) ↔
+          LogicUnity.CrossRepo.RoadCrossRoot.Compose.Cl A x)
+@LogicUnity.CrossRepo.RoadCrossRoot.Main.composite_has_name : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Main.O✝}
+  {P : LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Jumps T F →
+    LogicUnity.CrossRepo.RoadCrossRoot.Calc.CompositeInput P →
+      ∃ x i, LogicUnity.TrackA.Raw.HasRankRaw P x ∧ LogicUnity.CrossRepo.RoadCrossRoot.Walk.denotesE T i x

@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.levels_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.stages_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.stages_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Plain.T_first' depends on axioms: [propext, Classical.choice, Quot.sound]

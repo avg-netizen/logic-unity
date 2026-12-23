@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.gap_thm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.gap_law_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.gap_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.gap_eq_bad' depends on axioms: [propext, Classical.choice, Quot.sound]

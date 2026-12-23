@@ -1,0 +1,10 @@
+import OpsGrowSetup
+
+/-!
+# CROSS-ROOT: the number of names with `k` rows grows faster than every `a^k`
+
+`numC k`: the number of names `u` with `rowsC u = k`.
+* `row_shape`: a lawful row determines its shape. `name_of_nx`: a tape that can be extended in a chain cone is the least tape of a name.
+* `Branch Q R L X`: every tape in state `Q` has `X` different extensions by `L` rows, all in state `R`. `branch_all`: with `m ≥ s+1+e` heads, `e²` more rows give `s^(0+1+…+(e-1))` tapes.
+* `numC_mono`: `numC k ≤ numC (k+1)`. **`numC_many`**: `s^(s²) ≤ numC (217s²)` for `s ≥ 1`. **`numC_fast`**: for every `a` there is a `K` with `a^k < numC k` for all `k ≥ K`.
+-/

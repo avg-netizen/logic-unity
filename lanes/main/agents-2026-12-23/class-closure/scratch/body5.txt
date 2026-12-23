@@ -1,0 +1,111 @@
+
+/-! ## What holds for every class -/
+
+theorem lf_base (c : Cla) : Lf c base := .inl clear_base
+theorem Lf.call_clear {c : Cla} (h : Clear P) (v : Valid P) (e : rawStep P m = some Q) : Gen (Lf c) Q :=
+  .leaf (raw_call_valid v e) (.inl (h.call ⟨m,e⟩))
+theorem blo_root {c : Cla} (h : Blo c U) : Root (stem++U) := by
+  have a : Wide.BlkA U → Root (stem++U) := fun h => h.block.choose_spec.1.root
+  cases c with
+  | tree => cases h
+  | ordZ => rcases h with h|⟨x,h⟩; exacts [a (.leaf (.inl (.tree h))),a (.leaf (.inl (.asm h)))]
+  | ordP => exact a (Wide.BlkC.toA h.toC)
+  | ordW => exact a (.leaf (.inr h))
+  | ordK => exact a (.leaf (.inl h))
+  | ordC => rcases h with h|h; exacts [a (.leaf (.inl h)),a (Wide.BlkC.toA h)]
+  | ordA => rcases h with h|h; exacts [a (.leaf (.inl h)),a h]
+
+/-- The last row of a tape over a block does not call for rule 3. -/
+theorem linked_succ (l : Linked U) (ne : U ≠ []) : Raw.case (stem++U) ≠ .successor := by
+  obtain ⟨Y,t,rfl⟩ := (RawTransientClosure.nil_or_last U).resolve_left ne
+  intro h
+  unfold Raw.case at h
+  split at h
+  · cases h
+  split at h
+  · cases h
+  unfold Raw.kind at h
+  rw [← List.append_assoc] at h
+  split at h
+  · cases h
+  rw [List.getLast?_concat] at h
+  obtain ⟨s,k⟩ := t
+  dsimp only at h
+  split at h
+  · cases h
+  split at h
+  swap
+  · cases h
+  next q =>
+    have f := l (s,k) (by simp)
+    cases f with
+    | upper g =>
+      have : (0:ℕ) ∈ s := List.mem_of_mem_take (by rw [q.1]; simp)
+      exact absurd (g.1 0 this) (by omega)
+    | link w _ => have := q.2; simp [w] at this
+
+/-- **Rules 2 and 3 do not lead out of any class.** -/
+theorem call_low {c : Cla} (e : Unary P Q) (n : Raw.case P ≠ .M) (h : c.In P) : c.In Q := by
+  have st := Joint.unary_step e
+  have key : ∀ {c : Cla} {P Q m}, Lf c P → Valid P → (Raw.case P = .del ∨ Raw.case P = .successor) → rawStep P m = some Q → Gen (Lf c) Q := by
+    intro c P Q m h v r e
+    rcases h with h|⟨g,i,h⟩|⟨U,rfl,h⟩
+    · exact Lf.call_clear h v e
+    · exact .leaf (raw_call_valid v e) (.inr (.inl ⟨g,i,h.trans (Relation.ReflTransGen.single ⟨m,e⟩)⟩))
+    · rcases r with r|r
+      · exact absurd r (blo_root h).free.here
+      · rcases eq_or_ne U [] with rfl|ne
+        · rw [List.append_nil] at e r
+          have : m = 0 := by
+            by_contra n
+            rw [rawStep,r] at e; simp only [if_neg n] at e; cases e
+          subst this
+          rw [rawStep,r] at e
+          obtain rfl := Option.some.inj e
+          exact .leaf (valid_iff_syntax.mpr (by decide)) (.inl clear_base)
+        · exact absurd r (linked_succ (blo_linked h) ne)
+  have r : Raw.case P = .del ∨ Raw.case P = .successor := by
+    rcases e with ⟨c,_⟩|⟨c,_⟩|⟨c,_⟩
+    exacts [.inl c,absurd c n,.inr c]
+  rcases eq_or_ne c .tree with rfl|t
+  · exfalso
+    obtain ⟨U,rfl,h⟩ := h
+    have b : Blo .ordZ U := .inl h
+    rcases r with r|r
+    · exact (blo_root b).free.here r
+    · refine linked_succ (blo_linked b) (fun e => ?_) r
+      have := tree_least ⟨U,rfl,h⟩
+      rw [e] at this; exact absurd this (by decide)
+  · exact (gen_iff t).mpr (Gen.call (R := fun c => c = .del ∨ c = .successor) (fun v h r e => key h v r e) (lf_base c) ((gen_iff t).mp h) r st)
+
+/-- **Both parts of a proper isolated sum in a class are in the class.** For the recursive class there is no such sum. -/
+theorem parts_in {c : Cla} (h : c.In (inflate U D)) (ne : D ≠ []) (two : 2 < U.length) (vU : Valid U) (sU : Stable U) (vD : Valid (base++D)) (d : Isolated D) :
+    c.In U ∧ c.In (base++D) := by
+  rcases eq_or_ne c .tree with rfl|t
+  · obtain ⟨W,e,h⟩ := h
+    exact absurd e.symm (linked_uncut (blo_linked (c:=.ordZ) (.inl h)) two ne vD)
+  · rw [gen_iff t,gen_iff t]
+    refine Gen.parts (fun {U D} h ne two vU sU vD d => ?_) (lf_base c) ((gen_iff t).mp h) rfl ne two vU sU vD d
+    rcases h with h|⟨g,i,h⟩|⟨W,e,h⟩
+    · obtain ⟨a,b⟩ := clear_part vU sU vD d h
+      exact ⟨.leaf vU (.inl a),.leaf vD (.inl b)⟩
+    · obtain ⟨a,b⟩ := cone_parts h ne vU sU vD d
+      exact ⟨.leaf vU (.inr (.inl ⟨g,a⟩)),.leaf vD (.inr (.inl ⟨g,b⟩))⟩
+    · exact absurd e.symm (linked_uncut (blo_linked h) two ne vD)
+
+/-- **Isolated sums stay in the class**, for all classes but the recursive one. -/
+theorem sum_in {c : Cla} (t : c ≠ .tree) (hU : c.In U) (hD : c.In (base++D)) (s : Stable U) (d : Isolated D) : c.In (inflate U D) :=
+  (gen_iff t).mpr (.add ((gen_iff t).mp hU) ((gen_iff t).mp hD) s d)
+
+/-- **For rules 4 and 5 only the blocks matter**: a class is closed under one of these rules exactly if the calls of the tapes over its blocks stay in it. -/
+theorem call_iff {c : Cla} (t : c ≠ .tree) (r : Case) : (∀ P Q m, c.In P → Raw.case P = r → rawStep P m = some Q → c.In Q) ↔
+    ∀ U Q m, Blo c U → Raw.case (stem++U) = r → rawStep (stem++U) m = some Q → c.In Q := by
+  constructor
+  · intro h U Q m b k e
+    exact h _ Q m ((gen_iff t).mpr (.leaf (blo_root b).valid (.inr (.inr ⟨U,rfl,b⟩)))) k e
+  · intro h P Q m p k e
+    refine (gen_iff t).mpr (Gen.call (R := fun c => c = r) (fun {P Q m} v l k e => ?_) (lf_base c) ((gen_iff t).mp p) k e)
+    rcases l with l|⟨g,i,l⟩|⟨U,rfl,l⟩
+    · exact Lf.call_clear l v e
+    · exact .leaf (raw_call_valid v e) (.inr (.inl ⟨g,i,l.trans (Relation.ReflTransGen.single ⟨m,e⟩)⟩))
+    · exact (gen_iff t).mp (h U Q m l k e)

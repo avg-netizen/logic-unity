@@ -1,0 +1,6 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.fs_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.fs_ofN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.noteIso_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.fs_www' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+row mx cp: rows 9 ex true fastD false gap false asm false cone false  ms 131
+row px cp: rows 9 ex true fastD false gap false asm false cone false  ms 119
+row mx ov atom: rows 9 ex true fastD false gap false asm false cone false  ms 124
+row seed ov mx: rows 13 ex true fastD false gap false asm false cone false  ms 184
+row seed ov px: rows 13 ex true fastD false gap false asm false cone false  ms 157
+row e0 ov mx: rows 11 ex true fastD false gap false asm false cone false  ms 238
+stub mx: rows 9 ex true fastD false gap false asm false cone false  ms 57
+stub px: rows 9 ex true fastD false gap false asm false cone false  ms 55
+stub mx eps: rows 12 ex true fastD false gap false asm false cone false  ms 167
+seed;mx: rows 14 ex true fastD false gap false asm false cone false  ms 457

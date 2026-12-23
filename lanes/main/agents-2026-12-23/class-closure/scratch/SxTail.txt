@@ -1,0 +1,32 @@
+/-- base tapes of stdin, extended by suffixes of fixed shapes; leaves of K or C whose first limit call loses a class -/
+def _root_.main (a : List String) : IO Unit := do
+  let nodes := (a.headD "200").toNat!
+  let mut c : Std.HashMap String ℕ := {}
+  for l in (← (← IO.getStdin).readToEnd).splitOn "\n" do
+    if l.isEmpty then continue
+    let B := ((l.splitOn " ").filter (· ≠ "")).map parseRow
+    let i := B.length+1
+    let mut S : List T := []
+    for x in List.range' 3 (i-3) do
+      for y in List.range' (x+1) (i-1-x) do
+        let u : List ℕ × ℕ := ([x,y,i,i+1],1)
+        for z in List.range' 3 (i-2) do S := (B ++ [u,([0,1,2,z,i+1,i+2],3)]) :: S
+        for w in [([0,1,2,i,i+1,i+2],3),([0,1,2,x,i+1,i+2],3),([x,y,i,i+1,i+2],2)] do
+          for z in List.range' 3 (i-1) do S := (B ++ [u,w,([0,1,2,z,i+2,i+3],3)]) :: S
+    for P in S do
+      if !OmegaLinedSeeds.patternSyntax P then continue
+      let w := leafMask P
+      if w = 0 then continue
+      match E P 1 with
+      | none => IO.println s!"NONE {sh P}"
+      | some Q =>
+        let v := leafMask Q
+        let mut key := s!"{w} {v}"
+        if w &&& v &&& 28 ≠ w &&& 28 then
+          let k := classes 40 nodes Q
+          key := key ++ " " ++ k
+          let kb := (k.toList.getD 4 '1'); let cb := (k.toList.getD 5 '1'); let ab := (k.toList.getD 6 '1')
+          if (w &&& 4 ≠ 0 && kb ≠ '1') || (w &&& 8 ≠ 0 && cb ≠ '1') || ab ≠ '1' then IO.println s!"{key} | {sh P} | {sh Q}"
+        c := c.insert key (c.getD key 0+1)
+    IO.println s!"# {l.length} {c.toList}"
+    (← IO.getStdout).flush

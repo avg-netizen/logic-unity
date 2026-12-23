@@ -1,0 +1,14 @@
+{
+"name_or_difference": "LogicUnity.CrossRepo.MeasureDependentMitchell.mitchell_pair_decision W U w hdom",
+"predecessor_iff": "LogicUnity.CrossRepo.MeasureDependentMitchell.exists_mitchellLT_iff_concentrates_on_measurables U",
+"mitchell_wellfounded": "LogicUnity.CrossRepo.MeasureDependentMitchell.mitchellLT_wellFounded",
+"small_agreement": "LogicUnity.CrossRepo.CoiterateSmallMeasures.coiter_terminates_small_measures hθ hω U₁ F₁ hF₁ U₂ F₂ hF₂",
+"countable_agreement": "LogicUnity.CrossRepo.CoiterateSmallMeasures.coiter_terminates_countable U₁ F₁ hF₁ U₂ F₂ hF₂",
+"guarded_first_stage": "LogicUnity.CrossRepo.DotMeasureGuardedComparison.first_agreement_omega _ _ hω U V n d e",
+"guarded_pair": "LogicUnity.CrossRepo.DotMeasureGuardedComparison.mitchell_pair_first_agreement hω w n yes no env",
+"depth_separates": "LogicUnity.CrossRepo.MeasureFiniteDepthTransport.canonical_depth_separation hWU hWd hWnot",
+"rank_at_least": "LogicUnity.CrossRepo.MitchellRankTransfinite.le_rank_iff hα U",
+"rank_exactly": "LogicUnity.CrossRepo.MitchellRankTransfinite.rank_eq_iff hα U",
+"rank_finite": "LogicUnity.CrossRepo.MitchellRankTransfinite.nat_le_rank_iff n U",
+"agreement_is_automatic": "LogicUnity.CrossRepo.DotMeasureGuardedComparison.agrees_omega_without_smallness hω U F V G"
+}

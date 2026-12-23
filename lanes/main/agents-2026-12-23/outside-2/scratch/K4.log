@@ -1,0 +1,24 @@
+type checking took 1.01s
+type checking took 1.07s
+type checking took 1.46s
+type checking took 3.13s
+type checking took 1.27s
+type checking took 2.78s
+type checking took 1.04s
+type checking took 2.73s
+cumulative profiling times:
+	attribute application 0.377ms
+	elaboration 232ms
+	fix level params 0.47ms
+	instantiate metavars 2.2ms
+	linting 153ms
+	module linting 0.00196ms
+	overlappingInstancesLinter 8.76ms
+	parsing 15.7ms
+	process pre-definitions 6.02ms
+	share common exprs 2.42ms
+	tactic execution 11.6ms
+	tacticAnalysis 37.7ms
+	type checking 28.1s
+	typeclass inference 260ms
+K4 EXIT 0 in 32 s

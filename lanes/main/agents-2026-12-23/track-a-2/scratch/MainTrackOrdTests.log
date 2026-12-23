@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.MainTrack.plain_words_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.no_arrow_over_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.arrow_leaves_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.nat_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainTrack.OrdLaws.wf_omega' depends on axioms: [propext, Classical.choice, Quot.sound]

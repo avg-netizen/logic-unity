@@ -1,0 +1,56 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitStageMove
+
+/-!
+# The iterate along any order is a level: the sets of the functions
+
+The section `Den` of `CoitLitSet` for any linear order I along which the iterate of the ordinals is well-ordered. `Den F y`: y is the set of the
+function F, in the levels over `stN`. `stV`: the subsets of κ' in the class of `stN`; `lev_stV`: the levels over the two are the same.
+
+`stage_iso`: **the iterate of (L_δ[V], ∈, V) along I is isomorphic to (L_δ'[V'], ∈, V')**, where δ' is the length of the iterate of δ and V' is
+`stV`. The class of a constant function to an ordinal a has the place of the constant a, so κ goes to κ'.
+-/
+
+namespace LogicUnity.CrossRepo.MainCoitPart
+open Set Ordinal FirstOrder Cardinal
+open Rel
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+universe u v w
+
+namespace Stg
+
+/-! ### The predicate -/
+
+section Pred
+variable {A : Type u} [LinearOrder A] [WellFoundedLT A] {c : A} {U : Set (Set Ordinal.{u})}
+variable (hδ : LimC (typeLT A)) (m : IsMeasure c U)
+variable (I : Type u) [LinearOrder I] [WellFoundedLT ((innerShort hδ m).Iter I)]
+
+/-- `stN` depends on the part below κ' only. -/
+theorem stN_part {Y Y' : Set Ordinal.{u}} (e : ∀ a < js hδ m I c, (a ∈ Y ↔ a ∈ Y')) : Y ∈ stN hδ m I ↔ Y' ∈ stN hδ m I :=
+  ⟨fun ⟨q, h, k⟩ => ⟨q, h, fun p hp => (k p hp).trans (e _ (place_lt.mpr hp))⟩,
+    fun ⟨q, h, k⟩ => ⟨q, h, fun p hp => (k p hp).trans (e _ (place_lt.mpr hp)).symm⟩⟩
+
+/-- **The image of the predicate**, as a family of subsets of κ'. -/
+def stV : Set ZFSet.{u} := {y | y ⊆ (js hδ m I c).toZFSet ∧ y ∈ cls (stN hδ m I)}
+
+theorem stV_sub : ∀ x ∈ stV hδ m I, x ⊆ (js hδ m I c).toZFSet := fun _ h => h.1
+
+theorem low_stV : low (js hδ m I c) (stV hδ m I) = stN hδ m I := by
+  ext Y
+  have sub : os (js hδ m I c) Y ⊆ (js hδ m I c).toZFSet := fun z hz => by
+    obtain ⟨a, h, -, rfl⟩ := Rel.mem_os.mp hz; exact Ordinal.toZFSet_mem_toZFSet_iff.mpr h
+  have e : {a : Ordinal.{u} | a.toZFSet ∈ os (js hδ m I c) Y} ∈ stN hδ m I ↔ Y ∈ stN hδ m I := stN_part hδ m I fun a ha => by
+    rw [mem_setOf_eq, Rel.mem_os]
+    exact ⟨fun ⟨b, _, h, e⟩ => Ordinal.toZFSet_injective e ▸ h, fun h => ⟨a, ha, h, rfl⟩⟩
+  constructor
+  · exact fun h => e.mp h.2.1
+  · exact fun h => ⟨sub, e.mpr h, fun z hz => by obtain ⟨a, -, -, k⟩ := Rel.mem_os.mp hz; exact ⟨a, k⟩⟩
+
+theorem lev_stV (a : Ordinal.{u}) : Lev (cls (stN hδ m I)) a = Lev (stV hδ m I) a := by
+  rw [← low_stV, Rel.lev_low (stV_sub hδ m I)]
+
+end Pred
+

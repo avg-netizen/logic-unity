@@ -1,0 +1,8 @@
+import OpsEdgeLaw
+/-!
+# CROSS-ROOT: the raw steps keep the law with the bound
+
+* `TameL W g n`: the first `n` rows satisfy `CoreL W`, or the last two rows are `S t m`, `V` after a row `F t` and the rows before them satisfy it.
+* `CoreL.snoc`, `CoreL.pairs`: one row more, and pairs after a head. `repL`: a block of rows repeated, which is what rule 4 makes.
+* **`TameL.step`**, **`TameL.reach`**: every tape that is reached from a tame tape is tame, with the same `W`.
+-/

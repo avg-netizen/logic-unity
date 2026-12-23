@@ -1,0 +1,17 @@
+{
+"first_pair_exists": "LogicUnity.CrossRepo.Lineages.first_full_range",
+"comparison_below": "LogicUnity.CrossRepo.Lineages.union_comparison H A",
+"bound_is_power": "LogicUnity.CrossRepo.Lineages.openBound_eq b",
+"order_type_below": "LogicUnity.CrossRepo.Lineages.calibrated_run H A",
+"signed_core_two": "LogicUnity.CrossRepo.Lineages.signed_two",
+"signed_core_three": "LogicUnity.CrossRepo.Lineages.three_relative H A",
+"signed_core_interval": "LogicUnity.CrossRepo.Lineages.ii7_signed_interval",
+"signed_core_repeats": "LogicUnity.CrossRepo.Lineages.restart_core_iff H p A",
+"unmarked_type_beyond": "LogicUnity.CrossRepo.Lineages.beyond_unmarked p",
+"signed_type_beyond": "LogicUnity.CrossRepo.Lineages.beyond_signed p",
+"signed_restriction": "LogicUnity.CrossRepo.Lineages.signed_agree p H s F G b l",
+"embedding_wqo_iff": "LogicUnity.CrossRepo.Lineages.exact_iff u H",
+"covering_wqo_iff": "LogicUnity.CrossRepo.Lineages.covering_iff u H",
+"mixed_covering": "LogicUnity.CrossRepo.Lineages.mixed_bounded B",
+"mixed_embedding_iff": "LogicUnity.CrossRepo.Lineages.mixed_exact_iff H"
+}

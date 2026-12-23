@@ -1,0 +1,24 @@
+interpretation of _private.SanEx.0._tmp._@.SanEx.4014602574._hygCtx._hyg.14 took 46.5s
+5
+875
+9
+cumulative profiling times:
+	attribute application 0.385ms
+	blocked 39.6ms
+	compilation (IR) 2.05ms
+	compilation (LCNF base) 30.3ms
+	compilation (LCNF impure) 10.7ms
+	compilation (LCNF mono) 18.6ms
+	elaboration 109ms
+	fix level params 0.229ms
+	instantiate metavars 0.623ms
+	interpretation 46.8s
+	let-to-have transformation 0.347ms
+	linting 108ms
+	overlappingInstancesLinter 5.84ms
+	parsing 12ms
+	process pre-definitions 7.68ms
+	share common exprs 1.02ms
+	tacticAnalysis 19.5ms
+	type checking 5.52ms
+	typeclass inference 55.4ms

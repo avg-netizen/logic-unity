@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.mulT_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Compose.Te.opowT_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+e0 ov ss 18 rows ex true
+  leaf: false  ms 11624
+  om0: (some false)  ms 0
+  sum0: (some false)  ms 1
+  back0: (some false)  ms 0
+e0 ov atom*seed 14 rows ex true
+  leaf: false  ms 939
+  om0: (some false)  ms 0
+  sum0: (some false)  ms 1
+  back0: (some false)  ms 0

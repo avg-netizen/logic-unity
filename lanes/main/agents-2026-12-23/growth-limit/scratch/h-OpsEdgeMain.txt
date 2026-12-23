@@ -1,0 +1,13 @@
+import OpsEdgeCount
+import LogicUnity.CrossRepo.RoadCrossRootOpsGrowRate
+import LogicUnity.CrossRepo.RoadCrossRootBasesZeta
+/-!
+# CROSS-ROOT: the number of names with `k` rows grows exponentially exactly below the seed
+
+`numU θ k` is the number of names below `θ` with `k` rows, `C = coreBound` the rank of `B B R N3 K4 F5 K6 N6`. `pairR b`: the tape `B B R N3 K4` with `b` pairs `F5`, `K`.
+* `pair_core`: `pairR b` satisfies the law with the bound `b+1`; **`pair_count`**: at most `(b+9)^(2k)` names with `k` rows below its rank. `pair_cover`: these ranks are cofinal in `C`.
+* **`exp_below`**: for `θ < C` there is an `a` with `numU θ k ≤ a^k` for all `k`.
+* `setup_low`: the tapes with many heads have ranks below `C`; **`fast_core`**, **`low_core`**: `numU C k` is above every `a^k` from some `k` on, and `k^k ≤ (numU C k)^2604` for large `k`.
+* **`growth_iff`**, **`growth_least`**: `C` is the least `θ` for which `numU θ` has no exponential bound. **`growth_gap`**: there is no rate in between. `no_common`: no single `a` serves all `θ < C`.
+* **`labels_le`**: below the rank of `pairR b` a row `S t z` has at most `b+1` possible labels `t` for each `z`. `zeta_low`, **`zeta_count`**: the first fixed point `ζ_0` of `ε` is at most the rank of `pairR 1`, so below it there are at most `10^(2k)` names with `k` rows.
+-/

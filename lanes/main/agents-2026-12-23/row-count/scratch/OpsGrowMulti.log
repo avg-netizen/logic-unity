@@ -1,0 +1,8 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/row-count/scratch/OpsGrowMulti.lean:99:15: warning: This simp argument is unused:
+  Set.Finite.coe_toFinset
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵e̵t̵.̵F̵i̵n̵i̵t̵e̵.̵c̵o̵e̵_̵t̵o̵F̵i̵n̵s̵e̵t̵,̵m̵e̵m̵_̵f̵i̵l̵t̵e̵r̵,̵m̵e̵m̵_̵c̵o̵e̵,̵S̵e̵t̵.̵F̵i̵n̵i̵t̵e̵.̵m̵e̵m̵_̵t̵o̵F̵i̵n̵s̵e̵t̵]̵[̲m̲e̲m̲_̲f̲i̲l̲t̲e̲r̲,̲ ̲m̲e̲m̲_̲c̲o̲e̲,̲ ̲S̲e̲t̲.̲F̲i̲n̲i̲t̲e̲.̲m̲e̲m̲_̲t̲o̲F̲i̲n̲s̲e̲t̲]̲ at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Bags.bagL_head' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+import OpsNestMain
+/-!
+# CROSS-ROOT: below `C` as a whole there is an infinite antichain
+
+`nest_wqo` needs one bound `θ < C`. Here is a sequence of tapes `P k` of the chain cones with ranks below `C`, reached from `pairR (k+1)`: the tape `P k` has two rows `S` of level `k+2` and only one of each smaller level from 2 on.
+* **`nest_antichain`**: for `i ≠ j` there is no injective map of the rows of `P i` into the rows of `P j` that keeps kind and level; the references and the gap condition are not used.
+So with exact levels no relation of this kind is a well-quasi-order for all ranks below `C`, and also not for all ranks below a larger bound.
+-/

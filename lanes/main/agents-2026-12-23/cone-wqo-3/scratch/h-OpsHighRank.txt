@@ -1,0 +1,8 @@
+import OpsHighV
+/-!
+# CROSS-ROOT: maps of rows between tapes below `C`, with rows `V`
+
+* **`lift_rank_V`**: a map of rows from `P` to `Q` gives rank `P` ≤ rank `Q`, except for `VStep P Q`.
+* **`vstep_rank`**: for `VStep P Q` the rank of `Q` is at most that of `P`.
+* **`lift_rank_noV`**: rows `V` in `Q` do no harm if `P` has none.
+-/

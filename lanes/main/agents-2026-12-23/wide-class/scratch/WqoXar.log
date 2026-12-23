@@ -1,0 +1,12 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/wide-class/scratch/WqoXar.lean:123:0: warning: automatically included section variable(s) unused in theorem `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.allq_cons`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/wide-class/scratch/WqoXar.lean:129:0: warning: automatically included section variable(s) unused in theorem `LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wide.allq_split`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

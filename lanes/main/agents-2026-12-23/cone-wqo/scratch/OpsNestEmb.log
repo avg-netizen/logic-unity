@@ -1,0 +1,49 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:9: warning: 'have a := a c' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:24: warning: 'rw [c, c'] at e' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:40: warning: 'simp at e' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:51: warning: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:61: warning: 'have b := b c'' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:77: warning: 'rw [c, c'] at e' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:93: warning: 'simp at e' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:104: warning: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:143: warning: 'rw [c, c']' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:51: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:77: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:93: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:104: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/cone-wqo/scratch/OpsNestEmb.lean:75:143: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape.nestL_wqo' depends on axioms: [propext, Classical.choice, Quot.sound]

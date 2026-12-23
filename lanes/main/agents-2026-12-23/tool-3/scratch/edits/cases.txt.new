@@ -1,0 +1,51 @@
+# name | limit s | arguments (names of files in tests/, or a tape) | pattern that must occur; more patterns after ;; ; a pattern after ! must not occur. The last line of the output is 'exit code: N' | known from
+base | - | @base | ^recursive class: no( |$);;^rank: 0 | base_clear, HasRankRaw.zero
+notvalid-row | - | (0,1,2)(0,1,2,3)(0,1,2,3,5) | ^valid: no( |$) | patternSyntax: the last row must end in 3,4
+notvalid-step | - | (0,1,2)(0,1,2,3)(0,1,2,3,4,5)/4 | ^valid: no( |$) | patternSyntax: the step can be 3 or 2 only
+step-missing | - | (0,1,2)(0,1,2,3)(0,1,2,3,4,5) | ^cannot read the tape: row 3 | the step is not fixed by the length
+three | - | @three | ^recursive class: no( |$);;^rank: 3 | raw_theorem_O
+omega | - | @omega | ^recursive class: no( |$);;^rank: w  | omega_out, raw_theorem_O
+omega-omega | - | @omega_omega | ^rank: w\^w  | raw_theorem_O
+eps0 | - | @eps0 | ^recursive class: yes;;^rank: e_0$ | firstEpsilon_block
+T3 | - | @T3 | ^class OrdZ: yes;;^rank: 0$ | t3_chain, t3_in
+T4 | - | @T4 | ^class OrdZ: yes;;^rank: 0$ | t4_chain, t4_in
+low | - | @low | ^recursive class: yes | split_leaf
+over | - | @over | ^recursive class: yes | over_desc
+lit-eps0 | - | @lit @eps0 | ^comparison: equal | lit_eq
+eps0-C | - | @eps0 @C | ^comparison: less | firstEpsilon_block, factor_block
+mix-let | - | --cover @mix @let | ^comparison: less;;^first covered by second: yes;;^second covered by first: no( |$) | mix_lt_let, cov_examples, cov_rank
+mix-rowOne | - | --cover @mix @rowOne | ^comparison: equal;;^first covered by second: yes | trees_not_cov and its comment
+three-pos | - | @rowThree @rowPos | ^comparison: greater | plain_part
+three-let | - | @rowThree @rowLet | ^comparison: greater | plain_letter
+out-bet | - | @out @bet | ^comparison: less | cut_lt
+C | - | @C | ^recursive class: yes;;^rank: C$;;^shortest tape: the tape itself;;^canonical tape: .*\(13 rows.;;^exit code: 0 | factor_block, seed_short, canonS_shortest, canon_base
+small | - | @small | ^rank: S_0\(C, C, w\)$;;^shortest tape: .*\(23 rows; | start_not_least: 20 rows after the stem
+C-cut | - | @C_cut | ^recursive class: no( |$);;^class OrdK: yes;;^name of the rank: chain 0, cut 7 | seed_cut_out; it is the first 7 rows of the root of chain 0
+N4 | - | @N4 | ^valid: yes;;^class OrdZ: no( |$);;^class OrdK: no( |$);;^class OrdP: no( |$);;^exit code: 2 | n4_valid, n4_out; no source for OrdK and OrdP
+C-sum | - | @C @sum | ^class OrdZ: yes;;^comparison: less | sum_is, sum_between
+sum-ptr | - | @sum @ptr | ^comparison: less | sum_between
+C-ptr | - | @C @ptr | ^comparison: less | sum_between
+abs-C | - | @abs @C | ^comparison: equal | c_is, abs_name
+epsT | - | @epsT | ^recursive class: no( |$);;^class OrdZ: no( |$);;^class OrdK: yes;;^name of the rank: chain;;^exit code: 0 | epsT_outside, epsT_in
+sum-epsT | - | @sum @epsT | ^name of the first rank: chain 0, cut 9, call 0, cut 9, call 0, cut 9, call 0, cut 13, call 0, cut 13, call 0, call 0, call 0, call 0, cut 13, call 0, cut 13, call 0  ;;^comparison: less | sum_is; epsT_outside with core_lt_zr
+innT | - | @innT | ^valid: yes;;^recursive class: no( |$);;^class OrdZ: no( |$);;^class OrdK: no( |$);;^class OrdK: no( |$);;^class OrdP: no( |$);;^exit code: 2 | innT_outside, innT_out; no source for OrdP
+let-nest | - | @let @nest | ^comparison: less | order (TreeEx)
+limit | 1 | @big | ^recursive class: not decided within the limits;;!^recursive class: (yes|no)( |$);;!^class Ord.: (yes|no)( |$);;^exit code: 3 | a time limit gives no answer; bigT is in the class (bigT_desc)
+big | - | @big | ^recursive class: yes;;^rank: S_1\(C, C, w\*3\)$ | bigT_desc
+canon-four | - | @four | ^rank: 4 ;;^canonical tape: .*\(6 rows; | four_short: a tape with 5 rows and rank 4
+sum-C | - | --sum @eps0 @C | ^rank of the sum: C$;;^in OrdZ: yes | plusZ_in; e_0 + C = C
+prod-fin | - | --product @omega @three | ^rank of the product: w\*3$;;^in OrdZ: yes | mul_rank_fin
+prod-C | - | --product @C @C | ^rank of the product: w\^\(C\*2\)$;;^in OrdZ: no.;;^in OrdP: yes | square_out
+power | - | --power @three @omega | ^rank of the power: w$;;^in OrdZ: yes | pow_rank_low; 3^w = w
+power-C | - | --power @C @omega | ^rank of the power: w\^\(w\^\(C \+ 1\)\)$;;^in OrdZ: no.;;^in OrdP: yes | pow_rank_big
+op-out | - | --sum @C @epsT | ^class OrdP: no( |$);;^tape of the sum: written for two tapes with a term;;^exit code: 2 | epsT_outP
+write | - | --write w^(C + 1)*2 + 1 + S_0(C, C, w) + e_(w + 1) + 7 | ^read as: w\^\(C \+ 1\)\*2 \+ 1 \+ S_0\(C, C, w\) \+ e_\(w \+ 1\) \+ 7$;;^rank of the term: S_0\(C, C, w\) \+ e_\(w \+ 1\) \+ 7$;;^in OrdZ: yes | w^(C+1)*2+1 is below S_0(C, C, w)
+write-out | - | --write C*C | ^rank of the term: w\^\(C\*2\)$;;^in OrdZ: no.;;^in OrdP: yes | square_out
+write-bad | - | --write e_(C + 1) | ^cannot read the term;;^exit code: 1 | the index C + 1 is not a description (Pos)
+write-form | - | --write S_0(C, S_0(C, S_0(C, C, 0), 0), 0) + S_0(C, C, C) | exit code | no source, only that the program ends
+memory | - | --write 5000^5000 | ^tape of the term: not decided within 6 GB of memory;;^exit code: 3 | the memory limit ends the process
+batch | - | --batch batch | ^rank: 1 ;;^comparison: less;;^cannot read the tape;;^exit code: 1 | T3 and shorter tapes
+mixP | - | @mixP | ^recursive class: no( |$);;^class OrdZ: no( |$);;^class OrdK: no( |$);;^class OrdP: yes;;^rank: C$;;^exit code: 0 | ordP_ordK; w times C, so rank w^(1 + C) = C
+mixP-C | - | @mixP @C | ^comparison: equal | w^(1 + C) = C
+mixP-epsT | - | @mixP @epsT | ^comparison: not decided: one rank has only a term;;^exit code: 3 | ordP_ordK
+square | - | --product @mixP @mixP | ^in OrdZ: no.;;^in OrdP: yes | mulP_spec

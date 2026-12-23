@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.MainBench.val_typein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.compare_iff_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainBench.above_compare' depends on axioms: [propext, Classical.choice, Quot.sound]

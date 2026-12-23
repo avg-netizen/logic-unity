@@ -1,0 +1,7 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsNestAnti
+/-!
+# CROSS-ROOT: an infinite antichain of names below `C`
+
+If the last row `S t n` of the tapes of `nest_antichain` is replaced by a second row `S t (n-1)`, a sibling of row `n`, then the tapes are calls of limit tapes of a chain cone, so they are least tapes.
+* **`names_antichain`**: names `U k` below `C`; for `i ≠ j` no injective map of the rows of the least tape of `U i` into the rows of the least tape of `U j` keeps kind and level.
+-/

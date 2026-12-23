@@ -1,0 +1,71 @@
+attained_iff : ∀ (D : Desc), (∃ s, s.desc = some D) ↔ D.Ok ∧ Att D
+@canonT : ∀ {D : Desc} (s : Tr),
+  s.desc = some D → (treeW D).desc = some D ∧ (treeW D).rows = tapeW D ∧ TreeBase (tapeW D)
+@canonW_sound : ∀ {P : LogicUnity.TrackA.Raw.Pat} {n : ℕ} {Q : LogicUnity.TrackA.Raw.Pat},
+  canonW n P = some Q →
+    TreeIn Q ∧
+      ∃ x,
+        LogicUnity.TrackA.Raw.HasRankRaw P x ∧
+          LogicUnity.TrackA.Raw.HasRankRaw Q x ∧ LogicUnity.CrossRepo.RawBLPWellFormed.Valid Q
+@canonW_settles : ∀ {P : LogicUnity.TrackA.Raw.Pat}, TreeIn P → ∃ Q N, TreeIn Q ∧ ∀ (n : ℕ), N ≤ n → canonW n P = some Q
+O✝} {n : ℕ}
+  {Q P' Q' : LogicUnity.TrackA.Raw.Pat} {m : ℕ},
+  canonW n P = some Q →
+    canonW m P' = some Q' →
+      LogicUnity.TrackA.Raw.HasRankRaw P x → LogicUnity.TrackA.Raw.HasRankRaw P' y → (x = y ↔ Q = Q')
+@canonW_idem : ∀ {P : LogicUnity.TrackA.Raw.Pat} {n : ℕ} {Q Q' : LogicUnity.TrackA.Raw.Pat} {m : ℕ},
+  canonW n P = some Q → canonW m Q = some Q' → Q' = Q
+O✝},
+  (∃ P, TreeIn P ∧ LogicUnity.TrackA.Raw.HasRankRaw P x) ↔ ∃ D, D.Ok ∧ Att D ∧ D.rank = x
+canonG_outside : ∃ P Q N, TreeIn P ∧ (∀ (n : ℕ), N ≤ n → canonG n P = some Q) ∧ ¬TreeIn Q
+@Tr.her : ∀ {H : LogicUnity.CrossRepo.PointerCover.Stack.Expr → Prop},
+  Her H →
+    (∀ (p : LogicUnity.CrossRepo.RoadCrossRoot.Calc.Src),
+        H (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.form p.term)) →
+      ∀ (s : Tr) {D : Desc}, s.desc = some D → LC H s.rows → DH H D
+succ_out : ¬∃ s,
+    s.desc =
+      some
+        (Desc.low
+          (LogicUnity.CrossRepo.RoadCrossRoot.Calc.powN LogicUnity.CrossRepo.RoadCrossRoot.Calc.omegaNote +
+            NONote.ofNat 1))
+empty_out : (pureD emptyE).Ok ∧ ¬∃ s, s.desc = some (pureD emptyE)
+Att : Desc → Prop :=
+fun x =>
+  match x with
+  | Desc.low f => f.repr < Ordinal.omega0 ^ Ordinal.omega0 ∨ Order.IsSuccLimit f.repr
+  | Desc.idx c => HeldS c
+canonW : ℕ →
+  LogicUnity.TrackA.Raw.Pat → Option LogicUnity.TrackA.Raw.Pat :=
+fun n P =>
+  if P = LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ List.drop 3 P then
+    Option.map (fun D => LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ tapeW D) (treeG n (List.drop 3 P))
+  else none
+canonG : ℕ →
+  LogicUnity.TrackA.Raw.Pat → Option LogicUnity.TrackA.Raw.Pat :=
+fun n P =>
+  if P = LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ List.drop 3 P then
+    Option.map (fun D => LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ tapeD D) (treeG n (List.drop 3 P))
+  else none
+cutW_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+blkW_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+leafG_blkW' depends on axioms: [propext, Classical.choice, Quot.sound]
+treeW_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+tapeW_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+treeW_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+attained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+canonT' depends on axioms: [propext, Classical.choice, Quot.sound]
+canonW_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+canonW_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+canonW_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+canonW_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+class_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+rd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+descF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tr.her' depends on axioms: [propext, Classical.choice, Quot.sound]
+scanL_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+outer_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+canonG_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+succ_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+empty_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit EXIT 0 in 2 s

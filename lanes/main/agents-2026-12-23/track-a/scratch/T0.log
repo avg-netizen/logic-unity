@@ -1,0 +1,56 @@
+@Matches.algebra : {B : LogicUnity.TrackA.EmbeddingAlgebra ℕ} →
+  {b : B.A} →
+    {E : LogicUnity.TrackA.EmbeddingAlgebra ℕ} →
+      {g : E.A} →
+        Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.Matches b g →
+          [inst : WellFoundedLT (Limit.Obj b ℕ)] → LogicUnity.TrackA.EmbeddingAlgebra (Limit.Obj b ℕ)
+@Respects.value : ∀ {n : ℕ} {w : List ℕ} {B : LogicUnity.TrackA.EmbeddingAlgebra ℕ} {b : B.A} {P₀ : Type u_2}
+  {s : Limit.Stages.Insertion P₀} {f : P₀ → ℕ → ℕ} {x : Limit.Obj b ℕ} (h : Respects b s f) (u : P₀),
+  ((fun w => Limit.relabel b (routing w)) w) x = Limit.anchor b n →
+    ((fun w => Limit.relabel b (routing w)) w) (h.act u x) =
+      Limit.anchor b (f (Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.traverse s w u) n)
+@traverse_hole : ∀ {i : ℕ} {w : List ℕ} {P₀ : Type u_1} (s : Limit.Stages.Insertion P₀),
+  i ∉ Set.range (Limit.Stages.Hierarchy.Reindex.route w) →
+    ∀ (p : P₀),
+      s.jump i (Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.traverse s w p) =
+        s.jump (i + 1) (Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces.traverse s w p)
+@Limit.relabel_range : ∀ {X : Type} [inst : LinearOrder X] {Y : Type} [inst_1 : LinearOrder Y]
+  {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} {z : D.A} (e : X ↪o Y) (y : Limit.Obj z Y),
+  y ∈ Set.range ⇑(Limit.relabel z e) ↔ ∀ a ∈ Limit.supp y, a ∈ Set.range ⇑e
+@Limit.anchor_support : ∀ {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (z : D.A) (n i : ℕ),
+  i ∈ Limit.supp (Limit.anchor z n) ↔ Limit.Care z n i
+Limit.face_test : ∀ (E : RnDilatorIteratedCollapse.Predilator) (x : E.obj ℕ) (i : ℕ),
+  (E.map (Limit.skipEmb i)) x = (E.map (Limit.skipEmb (i + 1))) x ↔ i ∉ E.supp x
+@join_names : ∀ {B : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (b : B.A) (l r : List ℕ) (x : Limit.Obj b ℕ),
+  (Limit.relabel b (routing (joinWords l r).1)) ((Limit.relabel b (routing l)) x) =
+    (Limit.relabel b (routing (joinWords l r).2)) ((Limit.relabel b (routing r)) x)
+@reaches_point : ∀ {B : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (b : B.A) (x : Limit.Obj b ℕ),
+  ∃ w i, (Limit.relabel b (routing w)) x = Limit.anchor b i
+@Limit.anchor_mono : ∀ {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (z : D.A), StrictMono (Limit.anchor z)
+@Limit.Stages.maps : {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} → D.A → Limit.Stages.Insertion D.A
+@Limit.Stages.points : {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} → D.A → Limit.Stages.Insertion ℕ
+RealizeObservers.edge_image : ∀ (H : AppDyadicCritical.Leveled) (c : RealizeQiSource.Code) (n : ℕ),
+  RealizeLaverLimit.app (RealizeObservers.codePoint c) (RealizeLaverLimit.edge n) =
+    RealizeLaverLimit.edge (RealizeQiLeast.image H c n)
+RealizeObservers.lift_profile : ∀ (c : RealizeQiSource.Code) (P : Ultrafilter RealizeLaverLimit.Stack),
+  RealizeLaverLimit.lim (RealizeObservers.liftList c P) RealizeLaverLimit.profile =
+    RealizeLaverLimit.app (RealizeObservers.codePoint c) (RealizeLaverLimit.lim P RealizeLaverLimit.profile)
+RealizeProducts.no_fixed : ∀ (P : Ultrafilter RealizeLaverLimit.Stack) (a : RealizeQiSource.Code),
+  RealizeObservers.liftList a P ≠ P
+@Limit.linear : {X : Type} →
+  [inst : LinearOrder X] → {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} → {z : D.A} → LinearOrder (Limit.Obj z X)
+@Limit.Exact : {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} → D.A → Prop
+def LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Exact.{w} : {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} → D.A → Prop :=
+fun {D} z => ∀ (i n : ℕ), ¬Limit.Care z n i → n ∈ Set.range (Limit.step z i)
+@Limit.onto_iff : ∀ {D : LogicUnity.TrackA.EmbeddingAlgebra ℕ} (z : D.A),
+  Function.Surjective (Limit.anchor z) ↔ Limit.Exact z
+Limit.read_critical : ∀ (L : AppDyadicCritical.Leveled) (i : ℕ),
+  Limit.step (RealizeQiUniversality.root L) i = AppDyadicCritical.action L (LaverFBridge.uL i)
+RealizeQiUniversality.act_realize : ∀ (H : AppDyadicCritical.Leveled) {α : Type u_1} [inst : LinearOrder α]
+  [inst_1 : WellFoundedLT α] {E : LogicUnity.TrackA.EmbeddingAlgebra α} {C : AppRibbonCopy.ComposeLaws E} (j : E.A)
+  (L : RealizeLaverLists.Laver E C) (a : (RealizeQiUniversality.initial H).A) (n : ℕ),
+  E.act (RealizeQiUniversality.realize H j L a) (RealizeAbstractTables.gamma E j n) =
+    RealizeAbstractTables.gamma E j ((RealizeQiUniversality.initial H).act a n)
+RealizeQiLeast.image : AppDyadicCritical.Leveled → RealizeQiSource.Code → ℕ → ℕ
+def LogicUnity.CrossRepo.RealizeQiLeast.image : AppDyadicCritical.Leveled → RealizeQiSource.Code → ℕ → ℕ :=
+fun H w n => RealizeQiComparison.index H (w.app (RealizeQiComparison.numeral n))

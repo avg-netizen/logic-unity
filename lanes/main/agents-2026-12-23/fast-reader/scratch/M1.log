@@ -1,0 +1,60 @@
+8 walk 5 1 ms
+8 leafQ false 69 ms
+8 expo none false 2 ms
+8 endpointQ true 0 ms
+8 descF false 0 ms
+12 walk - 2 ms
+12 leafQ false 2 ms
+12 expo none false 2 ms
+12 endpointQ false 1 ms
+12 descF false 0 ms
+16 walk - 2 ms
+16 leafQ false 4 ms
+16 expo none false 2 ms
+16 endpointQ false 1 ms
+16 descF false 0 ms
+20 walk - 2 ms
+20 leafQ false 5 ms
+20 expo none false 3 ms
+20 endpointQ false 2 ms
+20 descF false 0 ms
+30 walk - 3 ms
+30 leafQ false 16 ms
+30 expo none false 8 ms
+30 endpointQ false 2 ms
+30 descF false 1 ms
+40 walk - 3 ms
+40 leafQ false 41 ms
+40 expo none false 14 ms
+40 endpointQ false 4 ms
+40 descF false 2 ms
+8 walk 3 0 ms
+8 leafQ false 45 ms
+8 expo none false 1 ms
+8 endpointQ true 1 ms
+8 descF false 0 ms
+12 walk 2 0 ms
+12 leafQ false 27 ms
+12 expo none false 1 ms
+12 endpointQ true 0 ms
+12 descF false 0 ms
+16 walk - 1 ms
+16 leafQ false 10 ms
+16 expo none false 2 ms
+16 endpointQ false 1 ms
+16 descF false 0 ms
+20 walk - 1 ms
+20 leafQ false 11 ms
+20 expo none false 4 ms
+20 endpointQ false 1 ms
+20 descF false 0 ms
+30 walk - 2 ms
+30 leafQ false 22 ms
+30 expo none false 8 ms
+30 endpointQ false 2 ms
+30 descF false 1 ms
+40 walk - 3 ms
+40 leafQ false 58 ms
+40 expo none false 17 ms
+40 endpointQ false 4 ms
+40 descF false 1 ms

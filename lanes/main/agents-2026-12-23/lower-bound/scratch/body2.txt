@@ -1,0 +1,92 @@
+
+/-! ## The two cases that end a path -/
+
+theorem snoc_of_get {D : Pat} (h : 0 < D.length) : ∃ D' x, D = D'++[x] ∧ D[D.length-1]? = some x := by
+  have n : D ≠ [] := List.ne_nil_of_length_pos h
+  exact ⟨D.dropLast,D.getLast n,(List.dropLast_append_getLast n).symm,by rw [← List.getLast?_eq_getElem?,List.getLast?_eq_getLast_of_ne_nil n]⟩
+
+theorem base_pre {D Q : Pat} (f : FlatTape Q) (p : D <+: Q) (h : 2 ≤ D.length) : base <+: D := by
+  refine List.prefix_of_prefix_length_le ?_ p (by simpa [base] using h)
+  exact (show base <+: stem++firstTwo from ⟨(stem++firstTwo).drop 2,by decide⟩).trans f.1
+
+/-- A row `(3,4,j,j+1)/1` after a flat part leads to no flat tape with more rows. -/
+theorem stub_dead (f : FlatTape Q) : ∀ (n : ℕ) (D : Pat), Stable D → D <+: Q → 4 ≤ D.length →
+    Valid (D++[BOGainMultiplication.stub (D.length+1)]) → CallN n (D++[BOGainMultiplication.stub (D.length+1)]) Q → Q.length ≤ D.length+1 := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro D st p l4 v h
+  have bD := base_pre f p (by omega)
+  cases h with
+  | here => simp
+  | @step n _ P' _ u h =>
+    rcases unary_cases u with hP|⟨m,P₀,cp⟩
+    · rw [hP] at h
+      obtain ⟨D',x,e,gx⟩ := snoc_of_get (D:=D) (by omega)
+      have lD : D.length = D'.length+1 := by rw [e]; simp
+      have gQ := pre_get p gx
+      have pD : D' <+: Q := (show D' <+: D from ⟨[x],e.symm⟩).trans p
+      have vD : Valid D := RawBLPWellFormed.Valid.prefix v bD (List.prefix_append ..)
+      have sD : Stable D' := stable_prefix vD st ⟨[x],e.symm⟩
+      rcases f.at gQ (by omega) with ⟨_,rfl⟩|⟨i,rfl⟩|⟨i,⟨s,s5,_,rfl⟩|rfl⟩
+      · rw [e] at h
+        rw [lim_end (base_pre f pD (by omega)) (by decide) h]; simp; omega
+      · have i' : D'.length = 4 := by omega
+        rw [e] at h vD
+        have := ih n (by omega) D' sD pD (by omega) (by rw [i']; exact vD) (by rw [i']; exact h)
+        omega
+      · rw [e] at h
+        rw [lim_end (base_pre f pD (by omega)) (by omega) h]; simp; omega
+      · have i' : D.length-1+1 = D'.length+1 := by omega
+        rw [i'] at e
+        rw [e] at h vD
+        have := ih n (by omega) D' sD pD (by omega) vD h
+        omega
+    · obtain ⟨I,rfl,lI,_,g⟩ := copied_rows v cp
+      have lo : cutLo (BOGainMultiplication.stub (D.length+1)) = 4 := rfl
+      have hi : cutHi (BOGainMultiplication.stub (D.length+1)) = D.length+1 := rfl
+      rw [lo] at g lI; rw [hi] at lI
+      cases I with
+      | nil => simp at lI; omega
+      | cons y I =>
+        obtain ⟨x,gx,rx⟩ := g 0 y rfl
+        have gQ := pre_get p gx
+        have ex : x = limRow 3 4 := by
+          rcases f.at gQ (by omega) with ⟨_,rfl⟩|⟨i,_⟩|⟨i,_⟩
+          · rfl
+          · omega
+          · omega
+        subst ex
+        obtain ⟨a,b,c,d,e,k,rfl,h0,h1,h2,h3⟩ := remap_lim rx
+        have w : RowAt (D.length+1) ([3,4,D.length+1,D.length+1+1],1) := by
+          have := v.rows D.length (by simp)
+          simpa [BOGainMultiplication.stub] using this
+        have q0 := apEntry_low w (show 0 < 3 by decide) h0
+        have q1 := apEntry_low w (show 1 < 3 by decide) h1
+        have q2 := apEntry_low w (show 2 < 3 by decide) h2
+        have q3 : 4 = d := Option.some.inj ((four_root (by decide) (by omega)).symm.trans h3)
+        subst q0 q1 q2; subst q3
+        have vP : Valid (D++([0,1,2,4,e,k],3)::I) := copied_valid v cp
+        have vP' := M_valid v m
+        have sP' := M_stabilizes v m
+        have w' : RowAt (D.length+1) ([0,1,2,4,e,k],3) := by
+          have := vP.rows D.length (by simp)
+          simpa using this
+        have e1 : e = D.length+1 := w'.own
+        have e2 : k = D.length+1+1 := w'.next
+        subst e1 e2
+        have s1 : Stable (D++[limRow 4 (D.length+1)]) := stable_append_unsuitable st (by simp [suitable,limRow])
+        have pp : D++[limRow 4 (D.length+1)] <+: P' := by
+          obtain ⟨z,hz,rfl⟩ := Option.map_eq_some_iff.mp m
+          rw [cp] at hz
+          obtain rfl := Option.some.inj hz
+          have he : D++[limRow 4 (D.length+1)] <+: D++([0,1,2,4,D.length+1,D.length+1+1],3)::I := ⟨I,by simp [limRow]⟩
+          exact keep_pre he s1
+        rcases h.stay s1 pp with q|⟨m',_,q⟩
+        · have := pre_get q (i:=D.length) (x:=limRow 4 (D.length+1)) (by simp)
+          rcases f.at this (by omega) with ⟨i,_⟩|⟨_,i⟩|⟨_,⟨s,s5,_,i⟩|i⟩
+          · omega
+          · simp [limRow,BOGainMultiplication.stub] at i
+          · simp [limRow] at i; omega
+          · simp [limRow,BOGainMultiplication.stub] at i
+        · rw [lim_end bD (by decide) q]; simp

@@ -1,0 +1,105 @@
+{
+"first_pair_exists": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61"
+],
+"comparison_below": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open Proofs.N61",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {R : Rows}"
+],
+"bound_is_power": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N61"
+],
+"order_type_below": [
+"open Ordinal",
+"open OriginalProblems.Patterns",
+"open Proofs.N61",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {R : Rows}"
+],
+"signed_core_two": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)"
+],
+"signed_core_three": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {R : Rows}"
+],
+"signed_core_interval": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Proofs.N61"
+],
+"signed_core_repeats": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open Proofs.N61",
+"open Alexander313.Carlson (coreBound)",
+"variable {x : Ord}",
+"variable {a : Ord}",
+"variable {b : Ord}",
+"variable {R : Rows}",
+"variable {n : ℕ}"
+],
+"unmarked_type_beyond": [
+"open Ordinal",
+"open Proofs.N61",
+"variable {n : ℕ}"
+],
+"signed_type_beyond": [
+"open LogicUnity.CrossRepo.Lineages",
+"open Ordinal",
+"open Proofs.N61",
+"variable {n : ℕ}"
+],
+"signed_restriction": [
+"open OriginalProblems.Patterns",
+"open Proofs.N27",
+"open Proofs.N61",
+"variable {R : Rows}",
+"variable {n : ℕ}",
+"open RnGeneralCoreHierarchy",
+"variable {r : ℕ}",
+"variable {m : ℕ}"
+],
+"embedding_wqo_iff": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open RnPatternWQODichotomy",
+"variable {n : ℕ}",
+"variable {A : ℕ → Prop}"
+],
+"covering_wqo_iff": [
+"open LogicUnity.CrossRepo.Lineages",
+"open OriginalProblems.Patterns",
+"open RnPatternWQODichotomy",
+"variable {n : ℕ}",
+"variable {A : ℕ → Prop}"
+],
+"mixed_covering": [
+"open LogicUnity.CrossRepo.Lineages",
+"open RnPatternWQODichotomy",
+"variable {D : ℕ → ℕ → Prop}"
+],
+"mixed_embedding_iff": [
+"open LogicUnity.CrossRepo.Lineages",
+"open RnPatternWQODichotomy",
+"variable {D : ℕ → ℕ → Prop}"
+]
+}

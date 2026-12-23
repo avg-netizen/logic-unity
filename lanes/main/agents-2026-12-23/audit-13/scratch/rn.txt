@@ -1,0 +1,194 @@
+######## RoadCrossRootOpsNorm 
+/-- **A cone has at most one tape of each rank on which rule 1, 3 or 4 applies.** -/
+theorem stop_unique (h : Root N) (wa : Reaches N P) (wb : Reaches N Q) (ca : Raw.case P ≠ .M ∧ Raw.case P ≠ .del) (cb : Raw.case Q ≠ .M ∧ Raw.case Q ≠ .del)
+    (ra : HasRankRaw P x) (rb : HasRankRaw Q x) : P = Q
+/-- A proper prefix, with at least two rows, of a tape of a chain cone. -/
+def Early (A : Pat) : Prop := 2 ≤ A.length ∧ ∃ i W, Reaches (family epsStep i) W ∧ A <+: W ∧ A ≠ W
+theorem Early.cone (h : Early A) : ∃ i, Reaches (family epsStep i) A
+/-- **It has the least number of rows for its rank, in all chain cones.** -/
+theorem Early.least (h : Early A) (ra : HasRankRaw A x) (w : Reaches (family epsStep j) P) (r : HasRankRaw P x) : A.length ≤ P.length
+theorem early_drop (w : Reaches (family epsStep i) W) (h : 3 ≤ W.length) : Early W.dropLast
+/-- A call of a limit tape is a proper prefix of the next call. -/
+theorem early_call (w : Reaches (family epsStep i) W) (c : Raw.case W = .limit) (e : rawStep W n = some A) : Early A
+theorem early_acyclic {A : Pat} (acc : Acc (StepR rawStep) A) : ∀ c, StepR rawStep c A → ¬ Reaches c A
+theorem early_reach (h : Root P) (w : Reaches P Q) (pre : A <+: P) (ne : A ≠ P) (two : 2 ≤ A.length) (ra : HasRankRaw A a) (rq : HasRankRaw Q a) : Reaches A Q
+/-- **For each rank there is at most one such prefix**, in all chain cones together. -/
+theorem early_unique (hA : Early A) (hB : Early B) (ra : HasRankRaw A x) (rb : HasRankRaw B x) : A = B
+theorem optMap_rows {α β : Type} {f : α → Option β} : ∀ {l : List α} {r : List β}, optMap f l = some r → r.length = l.length
+/-- One round of rule 4 copies the rows from `a` on. -/
+theorem estep_len (h1 : 1 ≤ z) (h2 : z ≤ A.length) (e : Estep z A = some Q) : Q.length = 2*A.length+1-z
+theorem eiter_len (h1 : 1 ≤ z) : ∀ m {A Q : Pat}, z ≤ A.length → Eiter z m A = some Q → Q.length+1 = z+2^m*(A.length+1-z)
+/-- **The number of rows of a call**, `z` the reference of the last row of the limit tape. -/
+theorem call_exact (w : Reaches (family epsStep i) W) (c : Raw.case W = .limit) : ∃ z, 3 ≤ z ∧ z < W.length ∧
+    W.getLast? = some ([0,1,2,z,W.length,W.length+1],3) ∧ ∀ n Q, rawStep W n = some Q → Q.length+1 = z+2^(n+1)*(W.length-z)
+/-- The tape of rank `u+1` on which rule 3 applies. -/
+def succT (u : CNam) : Pat := stopT (tapeC (u+1)) ⟨_,tapeC_rank (u+1)⟩
+/-- **A tape of rank `u` with the least number of rows.** -/
+def leastT (u : CNam) : Pat := (succT u).dropLast
+/-- **The least number of rows for the rank `u`.** -/
+def rowsC (u : CNam) : ℕ := (leastT u).length
+theorem succT_spec (u : CNam) : Raw.case (succT u) = .successor ∧ (∃ i, Reaches (family epsStep i) (succT u)) ∧ HasRankRaw (succT u) (u.ord+1)
+theorem succT_len (u : CNam) : 3 ≤ (succT u).length
+theorem leastT_early (u : CNam) : Early (leastT u)
+theorem leastT_rank (u : CNam) : HasRankRaw (leastT u) u.ord
+theorem rowsC_two (u : CNam) : 2 ≤ rowsC u
+/-- **`rowsC u` is the least number of rows** of a tape of rank `u` in the chain cones; `leastT u` attains it. -/
+theorem rowsC_least (w : Reaches (family epsStep i) P) (r : HasRankRaw P u.ord) : rowsC u ≤ P.length
+/-- **Every proper prefix of a tape of a chain cone has the least number of rows.** -/
+theorem rowsC_prefix (h : Early A) (r : HasRankRaw A u.ord) : rowsC u = A.length
+/-- `leastT u` is the only tape of rank `u` that is a proper prefix of a tape of a chain cone. -/
+theorem leastT_unique (h : Early A) (r : HasRankRaw A u.ord) : A = leastT u
+/-- **No dependence on the root**: every chain cone with a tape of rank `u` contains one with `rowsC u` rows. -/
+theorem rowsC_cone (w : Reaches (family epsStep i) P) (r : HasRankRaw P u.ord) :
+    ∃ A, Reaches (family epsStep i) A ∧ HasRankRaw A u.ord ∧ A.length = rowsC u
+/-- Below `ε_(ω^ω)` the number is computed from the term by `rowsT`. -/
+theorem rowsC_term {t : Compose.Tm} (h : Compose.Tm.Nf t) (l : Compose.Tm.val t < powerLimit) (e : u.ord = Compose.Tm.val t) : rowsC u = rowsT t
+/-- For a proper prefix `A` of a tape `W`: the names below `W` with at most `|A|` rows lie up to `A`. -/
+theorem early_max (wW : Reaches (family epsStep i) W) (rW : HasRankRaw W w) (pre : A <+: W) (ra : HasRankRaw A a) (l : v.ord < w) (h : rowsC v ≤ A.length) : v.ord ≤ a
+theorem rowsC_call (h : u.kindC = .limit) (n : ℕ) : rowsC (fs u n) = (callC u h n).length
+/-- **`u[n]` is the largest name below `u` with at most as many rows as `u[n]`.** -/
+theorem rowsC_max (h : u.kindC = .limit) (n : ℕ) : IsGreatest {v | v < u ∧ rowsC v ≤ rowsC (fs u n)} (fs u n)
+/-- **For every number `k`**: the largest name below the limit `u` with at most `k` rows is the rank of the first `k` rows of any call with at least `k` rows. -/
+theorem rowsC_cut (h : u.kindC = .limit) (two : 2 ≤ k) (hk : k ≤ (callC u h n).length) (r : HasRankRaw ((callC u h n).take k) v.ord) :
+    IsGreatest {v | v < u ∧ rowsC v ≤ k} v
+/-- **`rowsC u[n]` exactly**: `W` the limit tape of `u`, `z` the reference of its last row. -/
+theorem rowsC_fs (h : u.kindC = .limit) : ∃ z, 3 ≤ z ∧ z < (limC u h).length ∧ (limC u h).getLast? = some ([0,1,2,z,(limC u h).length,(limC u h).length+1],3) ∧
+    ∀ n, rowsC (fs u n)+1 = z+2^(n+1)*((limC u h).length-z)
+/-- **At least `2^(n+1)+2` rows.** -/
+theorem fs_low (h : u.kindC = .limit) (n : ℕ) : 2^(n+1)+2 ≤ rowsC (fs u n)
+/-- **From above by the rows of `u`**: the limit tape has at most `N+N²` rows, `N = rowsC u`. -/
+theorem fs_high (h : u.kindC = .limit) (n : ℕ) :
+    rowsC u ≤ (limC u h).length ∧ (limC u h).length ≤ rowsC u+rowsC u*rowsC u ∧ rowsC (fs u n)+2 ≤ 2^(n+1)*((limC u h).length+1)
+######## RoadCrossRootOpsNormStep 
+/-- `K b` over a row `F a`: the result ends with a row `V` (the proof of `step_KF`). -/
+theorem step_KFV (n2 : 2 ≤ n) (G : Good g (n+1+1)) (e : g (n+1) = K b) (f : g b = F a) :
+    ∃ h, TrackA.Raw.M (tape g (n+1)) = some (tape h (n+1+1)) ∧ h (n+1+1) = V
+/-- `K b` over any other row: the result is the copy (the proof of `step_K`). -/
+theorem step_KN (n2 : 2 ≤ n) (G : Good g (n+1+1)) (e : g (n+1) = K b) (hF : ∀ a, g b ≠ F a) :
+    ∃ Q, copied (tape g (n+1)) = some Q ∧ TrackA.Raw.M (tape g (n+1)) = some Q
+theorem optMap_at {α β : Type} {f : α → Option β} : ∀ {l : List α} {r : List β}, optMap f l = some r → ∀ {i : ℕ} {x : α}, l[i]? = some x → ∃ y, r[i]? = some y ∧ f x = some y
+theorem optMap_size {α β : Type} {f : α → Option β} : ∀ {l : List α} {r : List β}, optMap f l = some r → r.length = l.length
+/-- A row with six entries and step 3 has its reference in the fourth place. -/
+theorem six_row (e6 : (row g m).1.length = 6) (e3 : (row g m).2 = 3) (L : Law g m) : (row g m).1[3]? = some (pt g m)
+theorem copy_last_of {t : Row} {Q : Pat} (n2 : 2 ≤ n) (G : Good g (n+1+1)) (e : row g (n+1) = (t,l)) (e2 : fromEnd t (l+1) = en) (e1 : fromEnd t (l+2) = b)
+    (e3 : fromEnd t 2 = n+1) (b3 : 3 ≤ b) (be : b < en) (u : en ≤ n+1) (hd : t.headD 0 ≤ pt g (en-1)) (hs : ∀ i, 1 ≤ i → t.getD i 0 ≠ 3) (l1 : 1 ≤ l)
+    (cp : copied (tape g (n+1)) = some Q) : Q.getLast? ≠ some ([0,1,2,3,c,d],3)
+/-- **The result of a transient step does not end with the pointer to row 3.** -/
+theorem copy_last {Q : Pat} (n2 : 2 ≤ n) (G : Good g (n+1+1)) (tr : Raw.case (tape g (n+1)) = .M) (e : TrackA.Raw.M (tape g (n+1)) = some Q) :
+    Q.getLast? ≠ some ([0,1,2,3,c,d],3)
+######## RoadCrossRootOpsNormLaw 
+theorem pointer_only (w : Reaches (family epsStep i) P) (t : Reaches P W) (r : HasRankRaw P x) (s : HasRankRaw W x)
+    (last : W.getLast? = some ([0,1,2,3,j,k],3)) : P = W
+/-- The digit tape has the least number of rows. -/
+theorem rowsC_fits (d : Fits (ceilingRows epsStep n) ds u.ord) : rowsC u = 2+(sumRows ds).length
+theorem digits_of (u : CNam) : ∃ m, ∀ n, m ≤ n → ∃ ds, Fits (ceilingRows epsStep n) ds u.ord ∧ NonemptyDigits ds
+theorem rowsC_zero : rowsC 0 = 2
+/-- **The number of rows of a sum** if `v < p·ω` for each part `p` of `u`. -/
+theorem rowsC_add_mulW (h : ∀ p ∈ u.parts, v < p.mulW) : rowsC (u+v)+2 = rowsC u+rowsC v
+/-- **The number of rows of a sum** if no part of `u` is smaller than the first part of `v`. -/
+theorem rowsC_add (h : ∀ p ∈ u.parts, v.leadP ≤ p) : rowsC (u+v)+2 = rowsC u+rowsC v
+/-- All sums: `keepC u v` is what `v` leaves of `u`. -/
+theorem rowsC_add_all (u v : CNam) : rowsC (u+v)+2 = rowsC (keepC u v)+rowsC v
+theorem rowsC_sum (h : IsParts l) : rowsC l.sum = 2+(l.map fun p => rowsC p-2).sum
+/-- **The parts add up.** -/
+theorem rowsC_parts (u : CNam) : rowsC u = 2+(u.parts.map fun p => rowsC p-2).sum
+theorem rowsC_keep (u v : CNam) : rowsC (keepC u v) ≤ rowsC u
+theorem rowsC_add_le (u v : CNam) : rowsC (u+v)+2 ≤ rowsC u+rowsC v
+theorem rowsC_one : rowsC (1:CNam) = 3
+theorem rowsC_succ (u : CNam) : rowsC (u+1) = rowsC u+1
+theorem rowsC_nsmul (h : Indec p) (k : ℕ) : rowsC (k • p) = 2+k*(rowsC p-2)
+theorem rowsC_nat (k : ℕ) : rowsC (k • 1) = k+2
+theorem pointer_tape (hp : Indec p) : ∃ i D, Reaches (family epsStep i) (omegaPointer D) ∧ HasRankRaw (omegaPointer D) p.mulW.ord ∧ (omegaPointer D).length = rowsC p+1
+/-- **A rank `p·ω`, `p` a power of ω, has exactly one tape in the chain cones.** -/
+theorem mulW_unique (hp : Indec p) (wP : Reaches (family epsStep i) P) (rP : HasRankRaw P p.mulW.ord) (wQ : Reaches (family epsStep j) Q) (rQ : HasRankRaw Q p.mulW.ord) : P = Q
+/-- **`rowsC (u·ω) = rowsC p + 1`**, `p` the first part of `u`. -/
+theorem rowsC_mulW (h : u ≠ 0) : rowsC u.mulW = rowsC u.leadP+1
+theorem rowsC_lead (u : CNam) : rowsC u.leadP ≤ rowsC u
+theorem rowsC_powW : ∀ k, rowsC (powW k) = k+3
+theorem fs_low_add (h : u.kindC = .limit) (n : ℕ) : rowsC u+2^(n+1) ≤ rowsC (fs u n)+2
+/-- **The sequence never has fewer rows than the name.** -/
+theorem fs_ge (h : u.kindC = .limit) (n : ℕ) : rowsC u ≤ rowsC (fs u n)
+theorem norm_le_add (h : u.kindC = .limit) (l : v < u) (k : rowsC v+2 ≤ rowsC u+2^(n+1)) : v ≤ fs u n
+/-- **The condition on the norm**: `v < u` and `rowsC v ≤ 2^(n+1)+2` give `v ≤ u[n]`. For every `u`. -/
+theorem norm_le (l : v < u) (k : rowsC v ≤ 2^(n+1)+2) : v ≤ fs u n
+/-- **No larger number does it for all `u` and `v`**; `u = ω`, `v = 2^(n+1)+1`. -/
+theorem norm_sharp (n b : ℕ) : (∀ u v : CNam, v < u → rowsC v ≤ b → v ≤ fs u n) ↔ b ≤ 2^(n+1)+2
+theorem down_norm (l : v ≤ u) (k : rowsC v ≤ 2^(n+1)+2) : Down n u v
+theorem down_norm_next (l : v < u) (k : rowsC v ≤ 2^(n+1)+1) : Down n u (v+1)
+/-- **The largest of all names with at most `k` rows**: the rank of the first `k` rows of any chain root with at least `k` rows. -/
+theorem rowsC_top (two : 2 ≤ k) (hk : k ≤ (family epsStep i).length) (r : HasRankRaw ((family epsStep i).take k) u.ord) : IsGreatest {v | rowsC v ≤ k} u
+/-- **`u[n]` is the largest name below `u` with at most `z-1+2^(n+1)·(m-z)` rows**, for two numbers `3 ≤ z < m` that depend on `u` only; `rowsC u ≤ m`. -/
+theorem fs_by_norm (h : u.kindC = .limit) : ∃ z m, 3 ≤ z ∧ z < m ∧ rowsC u ≤ m ∧ ∀ n, IsGreatest {v | v < u ∧ rowsC v+1 ≤ z+2^(n+1)*(m-z)} (fs u n)
+/-- From `u[n]` to `u[n+1]` the number of rows above `z-1` doubles. -/
+theorem fs_double (h : u.kindC = .limit) : ∃ z, 3 ≤ z ∧ ∀ n, rowsC (fs u (n+1))+z = 2*rowsC (fs u n)+1
+/-- **No shift**: `ω[n]` is not the largest name below `ω` with at most `n+c` rows, whatever `c` is. -/
+theorem no_shift (c : ℕ) : ¬ ∀ n, IsGreatest {v : CNam | v < (1:CNam).mulW ∧ rowsC v ≤ n+c} (fs (1:CNam).mulW n)
+theorem kind_omW : omW.kindC = .limit
+theorem rowsC_omW : rowsC omW = 5
+/-- **Two tapes with the least number of rows**: for `ω^ω` the tape `leastT`, on which rule 5 applies, and the limit tape `wwT`; both have 5 rows. -/
+theorem omW_two : leastT omW = stem++factorRows.take 2 ∧ wwT ≠ leastT omW ∧ wwT.length = rowsC omW ∧ (leastT omW).length = rowsC omW
+/-- **The number of rows of `u` does not determine that of `u[n]`**: `ω²` and `ω^ω`, both with 5 rows. -/
+theorem not_by_norm (n : ℕ) : rowsC (powW 2) = rowsC omW ∧ rowsC (fs (powW 2) n) = 2^(n+2)+2 ∧ rowsC (fs omW n) = 2^(n+1)+3 ∧ rowsC (fs omW n) < rowsC (fs (powW 2) n)
+######## RoadCrossRootOpsNormLt 
+theorem lt_down (d : Down n u (v+1)) : hardy v n < hardy u n ∧ slow v n < slow u n ∧ (1 ≤ n → fast v n < fast u n)
+/-- **An explicit argument for the comparison**, at all ranks. -/
+theorem lt_norm (l : v < u) (k : rowsC v ≤ 2^(n+1)+1) : hardy v n < hardy u n ∧ slow v n < slow u n ∧ (1 ≤ n → fast v n < fast u n)
+/-- **From `log₂ (rowsC v)` on** all three are ordered as the names. -/
+theorem lt_log (l : v < u) (h : Nat.log 2 (rowsC v) ≤ n) : hardy v n < hardy u n ∧ slow v n < slow u n ∧ fast v n < fast u n
+/-- The weaker form with `rowsC v - 2`. -/
+theorem lt_rows (l : v < u) (h : rowsC v ≤ n+2) : hardy v n < hardy u n ∧ slow v n < slow u n ∧ (1 ≤ n → fast v n < fast u n)
+/-- **At 0 all fast functions have the value 1.** -/
+theorem fast_at_zero (u : CNam) : fast u 0 = 1
+theorem nat_lt_omega (k : ℕ) : k • (1:CNam) < (1:CNam).mulW
+theorem at_omega (n : ℕ) : hardy (1:CNam).mulW n = hardy (2^(n+1) • 1) n ∧ slow (1:CNam).mulW n = slow (2^(n+1) • 1) n ∧ fast (1:CNam).mulW n = fast (2^(n+1) • 1) n
+theorem hardy_sharp (n b : ℕ) : (∀ u v : CNam, v < u → rowsC v ≤ b → hardy v n < hardy u n) ↔ b ≤ 2^(n+1)+1
+theorem slow_sharp (n b : ℕ) : (∀ u v : CNam, v < u → rowsC v ≤ b → slow v n < slow u n) ↔ b ≤ 2^(n+1)+1
+theorem fast_sharp (one : 1 ≤ n) (b : ℕ) : (∀ u v : CNam, v < u → rowsC v ≤ b → fast v n < fast u n) ↔ b ≤ 2^(n+1)+1
+/-- **No start is good for all smaller names**: at every `n` there is `v < ω` where all three are the other way round or equal; strictly the other way for `H` and `G`. -/
+theorem no_start (n : ℕ) : ∃ v : CNam, v < (1:CNam).mulW ∧ hardy (1:CNam).mulW n < hardy v n ∧ slow (1:CNam).mulW n < slow v n ∧ fast (1:CNam).mulW n ≤ fast v n
+/-- **The tapes of the chain cones**: if the smaller tape has at most `2^(n+1)+1` rows, the functions are ordered as the ranks at `n`. -/
+theorem run_lt_norm (wp : Reaches (family epsStep i) P) (wq : Reaches (family epsStep j) Q) (r : HasRankRaw P x) (s : HasRankRaw Q y) (l : x < y)
+    (hn : P.length ≤ 2^(n+1)+1) :
+    runK 0 0 P ⟨_,r⟩ n < runK 0 0 Q ⟨_,s⟩ n ∧ (1 ≤ n → fastT ⟨P,_,r⟩ n < fastT ⟨Q,_,s⟩ n) ∧ slowT ⟨P,_,r⟩ n < slowT ⟨Q,_,s⟩ n
+/-- **The longest run for `L` rows is `H_M`, and the largest `fastT` is `F_M`, for all `k` with `L ≤ 2^(k+1)+2`** (`longest_name`, `longest_fast` have `L ≤ k+2`). -/
+theorem longest_norm (T : TopRows ρ L M) (hL : 2 ≤ L) (hk : L ≤ 2^(k+1)+2) :
+    longest 0 0 ρ L k = hardy M k ∧ ∀ P x (h : InRows ρ L P x), fastT ⟨P,x,h.2.1⟩ k ≤ fast M k
+######## RoadCrossRootOpsNormFin 
+theorem tape_det (G : Shape.Good g (n+1)) (E : ∀ i, 1 ≤ i → i ≤ n → h i = g i) : Shape.tape h n = Shape.tape g n
+/-- The shapes that can stand in place `i`. -/
+def shapesAt (i : ℕ) : List Kd :=
+  if i ≤ 2 then [B] else if i = 3 then [R] else
+    R :: V :: ((List.range (i-3)).map (fun a => Kd.N (a+3)) ++ (List.range (i-3)).map (fun a => Kd.K (a+3)) ++ (List.range (i-3)).map (fun a => Kd.F (a+3)) ++
+      (List.range (i-3)).flatMap fun z => (List.range z).map fun t => Kd.S (t+3) (z+3))
+theorem shapesAt_mem (L : Law g i) (p : 1 ≤ i) : g i ∈ shapesAt i
+/-- The bound for one place. -/
+def rowCount (i : ℕ) : ℕ := if i ≤ 3 then 1 else 2+3*(i-3)+(i-3)*(i-4)/2
+theorem shapesAt_len (i : ℕ) : (shapesAt i).length = rowCount i
+/-- The bound on the number of names with exactly `k` rows. -/
+def rowBound : ℕ → ℕ
+  | 0 => 1
+  | k+1 => rowBound k*rowCount (k+1)
+/-- The shape lists of length `k`, last place first. -/
+def shapeL : ℕ → List (List Kd)
+  | 0 => [[]]
+  | k+1 => (shapeL k).flatMap fun l => (shapesAt (k+1)).map fun c => c::l
+theorem shapeL_len : ∀ k, (shapeL k).length = rowBound k
+/-- The shapes of the first `k` rows, last place first. -/
+def shapeOf (g : ℕ → Kd) : ℕ → List Kd
+  | 0 => []
+  | k+1 => g (k+1)::shapeOf g k
+theorem shapeOf_mem : ∀ {k}, Shape.Good g (k+1) → shapeOf g k ∈ shapeL k
+theorem shapeOf_inj : ∀ {k}, shapeOf h k = shapeOf g k → ∀ i, 1 ≤ i → i ≤ k → h i = g i
+theorem leastT_shape (u : CNam) : ∃ g, leastT u = Shape.tape g (rowsC u) ∧ Shape.Good g (rowsC u+1)
+/-- The shapes of the least tape. -/
+noncomputable def shapeC (u : CNam) : List Kd := shapeOf (leastT_shape u).choose (rowsC u)
+theorem shapeC_mem (e : rowsC u = k) : shapeC u ∈ shapeL k
+theorem shapeC_inj (e : rowsC u = rowsC v) (h : shapeC u = shapeC v) : u = v
+theorem names_eq_fin (k : ℕ) : {u | rowsC u = k}.Finite
+/-- **At most `rowBound k` names have exactly `k` rows.** -/
+theorem names_card (k : ℕ) : {u | rowsC u = k}.ncard ≤ rowBound k
+/-- **Finitely many names have at most `k` rows.** -/
+theorem names_fin (k : ℕ) : {u | rowsC u ≤ k}.Finite
+theorem names_card_le (k : ℕ) : {u | rowsC u ≤ k}.ncard ≤ ∑ i ∈ Finset.range (k+1), rowBound i
+/-- Every number from 2 on is met. -/
+theorem names_least (k : ℕ) (h : 2 ≤ k) : ∃ u : CNam, rowsC u = k

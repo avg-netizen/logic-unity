@@ -1,0 +1,5 @@
+Terminated                 lean --run NearRead.lean k6.txt > r6.txt
+
+real	4m17.753s
+user	4m16.608s
+sys	0m3.224s

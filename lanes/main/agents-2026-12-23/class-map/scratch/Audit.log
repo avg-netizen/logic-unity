@@ -1,0 +1,31 @@
+LogicUnity.CrossRepo.RoadCrossRootOpsCountMap: 217 constants, only the three axioms unless an error is shown
+Count.class_map : ∀ (a b : Count.Cla), (∀ (P : LogicUnity.TrackA.Raw.Pat), a.In P → b.In P) ↔ a.sub b = true
+@Count.sep_spec : ∀ {a b : Count.Cla}, a.sub b = false → a.In (Count.sep a b).tape ∧ ¬b.In (Count.sep a b).tape
+Count.regions : ∀ (P : LogicUnity.TrackA.Raw.Pat), ∃ r, ∀ (c : Count.Cla), c.In P ↔ r.has c = true
+Count.region_occurs : ∀ (r : Count.Reg) (c : Count.Cla), c.In r.tape ↔ r.has c = true
+Count.region_rows : ∀ (r : Count.Reg),
+  LogicUnity.CrossRepo.RawBLPWellFormed.Valid r.tape ∧
+    List.length r.tape =
+      match r with
+      | Count.Reg.tree => 6
+      | Count.Reg.ordZ => 2
+      | Count.Reg.pk => 9
+      | Count.Reg.p => 9
+      | Count.Reg.wk => 10
+      | Count.Reg.k => 5
+      | Count.Reg.wc => 15
+      | Count.Reg.w => 11
+      | Count.Reg.c => 7
+      | Count.Reg.a => 13
+      | Count.Reg.out => 4
+Count.union_c : OrdC Count.Reg.c.tape ∧ ¬OrdP Count.Reg.c.tape ∧ ¬Wide.OrdW Count.Reg.c.tape ∧ ¬OrdK Count.Reg.c.tape
+Count.union_a : Wide.OrdA Count.Reg.a.tape ∧ ¬Wide.OrdW Count.Reg.a.tape ∧ ¬OrdC Count.Reg.a.tape
+@Count.tree_least : ∀ {P : LogicUnity.TrackA.Raw.Pat}, TreeIn P → 6 ≤ List.length P
+@Count.diff_small : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  Wide.OrdA P → ¬OrdZ P → 4 ≤ List.length P ∧ (List.length P = 4 → P ∈ Count.long4 ++ Count.open4)
+Count.has_inj : ∀ (r s : Count.Reg), (∀ (c : Count.Cla), r.has c = s.has c) → r = s
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.class_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.region_occurs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audit EXIT 0 in 3 s

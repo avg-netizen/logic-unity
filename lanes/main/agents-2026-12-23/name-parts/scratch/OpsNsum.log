@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.ord_nsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.nsum_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

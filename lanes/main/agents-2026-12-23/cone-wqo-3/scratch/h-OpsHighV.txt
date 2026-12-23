@@ -1,0 +1,9 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsLiftMain
+/-!
+# CROSS-ROOT: the laws of tapes that end with a row `V`
+
+For the comparison of what stands above two rows, a row `V` counts as a row `K`: `nc` is the number of a row with this change.
+* **`LiftL.suc`**: with `nc` the law `SU` holds on all tapes reached from `pairR b`, also with a row `V`.
+* `VStep P Q`: `P` ends with a row `V`; `Q` has the same rows before it, up to parent, kind and level, and at this place a row `K` or `F` that refers to the row before.
+* `LiftL.lx_cases`: the order of the rows with `num` and with `nc` differ only for `VStep`.
+-/

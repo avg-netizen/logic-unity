@@ -1,0 +1,40 @@
+CONTROL GOOD [comp_rec fun p => nosuch p] Unknown identifier `nosuch` ## unsolved goals
+⊢ ∀ (c : Compose.Tm × Compose.Tm × Compose.Tm), True ∧ c.1 = c.2.1.pw c.2.2 → sorry < sorry
+
+⊢ ∀ (c : Compose.Tm × Compose.Tm × Compose.Tm), True ∧ c.1 = c.2.1.pw c.2.2 → sorry < sorry
+
+⊢ ∀ (c : Compose.Tm × NONote × Compose.
+OK @[rcomp] theorem c_TrackA_Raw_mapRow {ρ : Type} [Primcodable ρ] {f0 : ρ → ℕ → ℕ} (h0 : Computable fun p : ρ × (ℕ) => f0 p.1 p.2) : Computable fun p : ρ × (LogicUnity.TrackA.Raw.Row × ℕ) => @LogicUnity.TrackA.Raw.mapRow (f0 p.1) p.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_sh : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.sh p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_product : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.product p.1 p.2 := by comp
+OK @[rcomp] theorem c_TrackA_Raw_nodeRow : Computable fun p : (ℕ) × (ℕ) => @LogicUnity.TrackA.Raw.nodeRow p.1 p.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_slot : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.slot p := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_sequence : Computable fun p : (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.sequence p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_jump : Computable fun p : (ℕ) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.jump p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_relabel : Computable fun p : (ℕ) × (ℕ) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.relabel p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_BOPath_Above_Product_placed {ρ : Type} [Primcodable ρ] {f0 : ρ → ℕ → LogicUnity.TrackA.Raw.Pat} (h0 : Computable fun p : ρ × (ℕ) => f0 p.1 p.2) : Computable fun p : ρ × (LogicUnity.TrackA.Raw.Pat) × (ℕ) => @LogicUnity.CrossRepo.BOPath.Above.Product.placed (f0 p.1) p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Calc_emitDigits {ρ : Type} [Primcodable ρ] {f0 : ρ → ℕ → LogicUnity.TrackA.Raw.Pat} (h0 : Computable fun p : ρ × (ℕ) => f0 p.1 p.2) : Computable fun p : ρ × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.emitDigits (f0 p.1) p.2.1 p.2.2 := by comp_rec fun p => p.2.2.length
+OK @[rcomp] theorem c_BOGainMultiplication_stub : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.BOGainMultiplication.stub p := by comp
+OK @[rcomp] theorem c_Calc_ready : Computable fun p : (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.ready p := by comp
+OK @[rcomp] theorem c_BOGainLimit_rooted : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.BOGainLimit.rooted p := by comp
+OK @[rcomp] theorem c_Calc_epsilonBody : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Calc.Digits) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.epsilonBody p := by comp
+OK @[rcomp] theorem c_Calc_finitePowerBlocks : Computable fun p : (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Calc.finitePowerBlocks p := by comp
+OK @[rcomp] theorem c_Walk_natOf : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Walk.natOf p := by comp
+OK @[rcomp] theorem c_Compose_Tm_epsDig : Computable fun p : (ONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.epsDig p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_Tm_bot : Computable fun p : (Option NONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.bot p := by comp
+OK @[rcomp] theorem c_Compose_Tm_top : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.top p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_Compose_Tm_vsEps : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (NONote) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.vsEps p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_cmp : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cmp p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_split : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.split p := by comp
+OK @[rcomp] theorem c_Compose_Tm_cons : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.cons p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_place : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.place p.1 p.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_add : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.add p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_pow : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pow p := by comp
+OK @[rcomp] theorem c_Compose_Tm_eT : Computable fun p : (Option NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.eT p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Compose_Tm_findN : Computable fun p : (Option NONote) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (ℕ) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.findN p.1 p.2.1 p.2.2.1 p.2.2.2 := by comp_rec fun p => p.2.2.1
+OK @[rcomp] theorem c_Compose_Tm_sz : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.sz p := by comp_rec fun p => tsz p
+OK @[rcomp] theorem c_BOPath_Above_Product_layer : Computable fun p : (ℕ) × (LogicUnity.TrackA.Raw.Pat) × (LogicUnity.TrackA.Raw.Pat) => @LogicUnity.CrossRepo.BOPath.Above.Product.layer p.1 p.2.1 p.2.2 := by comp
+OK @[rcomp] theorem c_Compose_Tm_tow : Computable fun p : (Option NONote) × (ℕ) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.tow p.1 p.2 := by comp_rec fun p => p.2
+OK @[rcomp] theorem c_Compose_Tm_sub : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.sub p.1 p.2 := by comp_rec fun p => tsz p.1
+OK @[rcomp] theorem c_Compose_Tm_pT : Computable fun p : (ℕ) × (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pT p.1 p.2 := by comp_rec fun p => p.1
+OK @[rcomp] theorem c_Compose_Tm_pTape : Computable fun p : (LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm) => @LogicUnity.CrossRepo.RoadCrossRoot.Compose.Tm.pTape p := by comp

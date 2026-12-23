@@ -1,0 +1,5 @@
+K2.lean:4:24: error: unexpected token 'def'; expected ':', ']' or term
+K2.lean:6:42: error: Tactic `decide` proved that the proposition
+  List.length (completed h0) = 7
+is false
+K2 EXIT 1 in 3 s

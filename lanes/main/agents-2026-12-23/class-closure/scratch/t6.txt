@@ -1,0 +1,4 @@
+def cs : List Pat := [base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,3,4,5,6],2)], base ++ [([1,2,3,4],1),([0,1,2,3,4,5],2),([0,1,4,5,6],2)], base ++ [([0,2,3,4],1),([0,1,2,3,4,5],2),([0,1,4,5,6],2)]]
+#eval cs.map fun P => ([10,20,30,40].map fun k => (Tool.wide k P).map (·.isSome), (askB leafAT 12 (completed P)))
+#eval cs.map fun P => OmegaLinedSeeds.patternSyntax P
+#eval cs.map fun P => (noteFor P).isSome

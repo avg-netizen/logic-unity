@@ -1,0 +1,218 @@
+# Tapes under the limit rule: closing rows
+> A row that closes a word of steps gives a limit. These modules find its rank and its name.
+Limit|Limit tapes that close an inscribed step, over any base.
+LimitClose|The rule for closing rows as a program.
+LimitExpr|Words of steps as expressions, and one theorem for their ranks.
+LimitForm|The form of a limit tape: which last rows occur.
+LimitIter|All valid limit tapes are classified by their last row.
+LimitInner|Closing over m copies of a step, and pointers into a step.
+LimitLetter|Words in one step reduce to one letter.
+LimitMember|Closings over the reading bases of the chain are composite inputs.
+LimitMissed|A valid limit tape with a rank below the height that the first clauses miss.
+LimitShapes|Further forms of limit tapes and their ranks.
+LimitTwin|One representative for each class of bases, and the combined program.
+MinimalLimit|What the first tape without an answer would look like.
+CutCriterion|An exact arithmetical test for an answer at such a tape.
+BlindLimit|No rule that sees finitely many entries finds the supremum of any sequence.
+BlindObstruction|The same for increasing streams of names.
+LocalLimit|An interface for a limit clause that sees finitely much.
+LocalSound|Every finite approximation through this interface is right.
+LocalComplete|With a full table this evaluator is total.
+LocalEquivalence|A translator and a local limit rule can be made from each other.
+Inc|How a step increases an index, as an operation on names, and words with membership.
+IncAll|Closings over words with one function, on every Mixed base.
+IncEps|Words in the epsilon step and the interior pointer as clauses.
+IncFixed|Closings over a base whose head is above the step.
+IncIdx|The index of an ordinal relative to a section.
+IncIndex|The clause for index steps, with membership.
+IncInner|A pointer at the closing row of a closed step.
+IncJunk|Two valid limit tapes of rank zero that are not composite inputs.
+IncOmega|The calls and the rank of every valid ω-pointer tape, with or without deletions.
+IncReader|Closings over the self-position bases are endpoints of the chain.
+IncSame|Closings over a Mixed base with the same head.
+IncSplit|Every valid ranked limit tape reaches a deletion, or has none and begins with the stem.
+IncStem|A valid ranked tape that does not begin with the stem reaches a deletion.
+IncStep|Steps over the bases of the chain.
+IncSum|The compiler with digits below the seed.
+IncWord|Words with index letters over a base with the same head.
+# Composite inputs, and the general recursion over a clause
+> Tapes built from named blocks by isolated sums, ω-pointers and calls backwards.
+Assembly|Finite assemblies of blocks have one verified translator.
+AssemblyDomain|The domain of this translator as a closure on raw tapes.
+AssemblyRules|The class is closed under arithmetic and calls backwards.
+AssemblySeeds|One common input language for the raw translator.
+Composite|One translator from the tape alone for the class `CompositeInput`.
+CompositeCanonical|Canonical outputs of all these translations.
+ComposeRTerm|Terms below ε_(ω^ω) and their arithmetic.
+ComposeRTape|The literal block of a term.
+ComposeRPlace|This block stands in place under the first root.
+ComposeRIndex|Indices, notations and values of all ordinals below ε_(ω^ω).
+ComposeRRead|Names from terms, and the exponent of a literal block.
+ComposeRName|A composite translator that recurses on the tape; it stops and is right.
+ComposeRComplete|It reads every assembled block.
+ComposeRCompare|Raw composite tapes are compared inside the kernel.
+ComposeREntry|One entry point for composite inputs and the one-function limit clause.
+ComposeRRun|The composite translator evaluated by the kernel.
+JointProgram|The same recursion with any limit clause put in.
+JointRest|The closure of a clause: there the translator stops; and which tapes remain.
+JointParts|The parts of a ranked tape, and recursion on them.
+JointWide|The case of the one-function clause, and a tape that needs it below the top.
+# Other bases than the epsilon step
+> The same translator at every supported base, with products and powers on names.
+BasesArith
+BasesTerm|Terms over any increasing family of epsilon numbers, and their blocks.
+BasesBlock
+BasesName|The composite translator at every supported base stops and is right.
+BasesNext|The next value of an enumeration as an operation on names.
+BasesShift|Change between supported bases; the height stays the same.
+BasesPower|ω^x, x·y and x^y as programs on names, exactly on a closure of a table.
+BasesTable|Tables of epsilon numbers, and what their closure contains.
+BasesStep|Blocks with one more step over the assembled blocks.
+BasesExt|The composite translator with this block rule.
+BasesTimes|The translator with products and powers of any two named blocks.
+BasesZeta|The least fixed point of ε has a concrete name.
+BasesRun|The translator evaluated at the derived base.
+BasesPowerRun|Products and powers evaluated at the derived base.
+# Comparison of two addresses from any root
+> Here the root is any valid tape with a rank. The comparison by rows can be wrong if a tape on the way is not stable.
+BasesUnst|A valid ranked root with six rows at which the comparison by rows is wrong.
+BasesUnstCone|If only finitely many unstable tapes are reached, the comparison is right (`Tame`); a test for this.
+BasesTame|Canonical names at such roots, and a primitive recursive test.
+BasesTameCount|The tapes below the root of the counterexample, all listed with their ranks.
+BasesTameFive|All ranked roots with at most five rows: the comparison is right except at two of them.
+BasesExact|The exact condition for the comparison by rows at a root (`Fit`).
+BasesExactNew|A second comparison that needs no stability: never wrong, but it may give no answer.
+BasesExactFive|How far the second comparison goes; at one of the two roots it gives no answer.
+WqoFit|Finitely many unstable tapes are not necessary for the comparison to be right.
+WqoFive|With a normal measure, five is the least number of rows of a root where the comparison fails.
+WqoFiveRank|The same from an elementary map of a rank into itself.
+# The recursive class: blocks written by trees
+> The central class. A tree has a base and words of steps, letters and closings; its block has a computed rank.
+GenWord|Open words, closed words and interior pointers have one law for the rank.
+GenSyn|Closings whose step is itself built from closings.
+GenDesc|Epsilon numbers described by their index sums.
+GenStage|The index relative to a head of any stage.
+GenName|These descriptions are canonical, can be compared, and have names.
+GenRead|A reader for the general closings, checked by building the rows again.
+GenParse|A complete reader for the general closings, by a bounded search.
+GenBudget|A larger budget for the leaves keeps every reading.
+GenCut|Blocks of rank ω^f, f < ε₀, without a search.
+GenFast|The writer without the search for letters.
+GenOrd|Comparison by terms, without names, on a recursive closure.
+GenGap|The joint translator with Dot's reader for gap terms.
+GenJoint|The joint translator with general closings and deletions.
+GenExact|Which closings have a rank that can be described: necessary conditions.
+GenIff|Exactly which closings have a described rank.
+SymDesc|Descriptions of epsilon bases, closed under every closing rule.
+SymFine|Descriptions with small digits at every depth.
+SymName|These descriptions are canonical, can be compared, and have names.
+SymRead|Descriptions are read from tapes with closings iterated to any depth.
+SymWrite|The compiler on these descriptions, with small steps.
+SymCode|Limit laws with path codes as clauses of the joint recursion.
+SymJoint|The joint translator over iterated closings, and a tape that needs it.
+MixSyn|Closings over words of different steps.
+MixLaw|The rank of a word made of different steps.
+MixRead|An exact reader for such rows.
+MixFast|A fast reader for such rows.
+MixAll|Every closing over small steps has a name.
+MixJoint|The joint translator with closings over mixed words.
+MixEx|A mixed row, checked by the kernel.
+TreeSyn|**The class**: trees over the leaves, with mixed words at every depth; rows, description and rank.
+TreeAll|The class contains the earlier trees and every closing over described steps.
+TreeStep|Rows with interior pointers as segments.
+TreeMove|How a word acts on ranks, for any parts and letters.
+TreeRead|An exact reader for the class.
+TreeFast|A fast reader for the class; its answers are checked.
+TreeOrd|Comparison by terms on the closure of the class.
+TreeJoint|The joint translator with the class.
+TreeEx|Rows whose parts are mixed rows, checked by the kernel.
+PtrLaw|The rank of a pointer to any cut of a closed word.
+PtrRead|Such pointers are read.
+PtrEx|An example of such a pointer.
+DeepEx|Rows with interior pointers inside words belong to the class.
+NestLaw|The rank law of a pointer into a closed row that is nested in the last closed word.
+NestRank|Its rank on blocks.
+NestEx|Every such pointer is in the class.
+OverLaw|The law of a letter after a whole word.
+OverStep|The same as an amount and on ranks.
+OverEx|Every small letter over a word is in the class.
+HighRow|A pointer into a closed word nested at any depth.
+HighLaw|Actions of every finite type, the tool for this row.
+HighRank|Bounds for these actions.
+HighFlat|The rows of this construction written out.
+HighEx|Such pointers at every depth are in the class.
+AnyFlat|The rows of a word with a marked cut.
+AnyLaw|Words and closings after a cut, at every type.
+AnyRank|The value of a pointer to a cut, with anything after it.
+AnyEx|Pointers to any cut are in the class; examples.
+RepLaw|Several rows to one cut.
+RepEx|Examples for several rows to one cut.
+SameLaw|Words and rows between the rows to one cut.
+SameOrder|The order of rows to cuts over one word.
+SameNorm|One constructor `mk` replaces the three constructors for pointers to a cut.
+SameExp|The exponent of a sequence of rows is computed.
+SameRank|The rank of a tape with any list of rows after a described word.
+SameLex|Lists of rows are ordered lexicographically by their counts.
+SameShort|The shortest list of rows with a given rank.
+SameTwo|Two cuts of one word, each with a list of rows.
+SameBack|A last row to an enclosing start.
+SameDrop|When a word between two rows to one cut can be dropped.
+SamePlan|Any rows after a row to a cut.
+SamePlain|The class without the three older constructors; amounts stay.
+SameEx|Examples for words between rows to one cut.
+PureRed|Which constructors of words can be written by others.
+PureMin|Exactly which sets of constructors give the whole class.
+PureNot|Three constructors cannot all be left out.
+PureHole|The tree that shows this: its last row needs an inner closed word.
+PureTape|The last word of every tree with these rows.
+PureIff|Which trees can be written without the three constructors.
+PureTree|Trees without the three constructors at any depth.
+PureTop|Plain words with the same amount, steps bounded by the base.
+PureWord|Plain words with the same amount over a base that bounds the parts.
+PureLow|For this, an amount of the word is enough.
+PureNorm|The rewriting for words that only have an amount.
+PureRows|What the rows of steps, words and leaves look like.
+PureFam|A family of rows for each number of the constructor `hi`.
+PureAll|The constructor `hi` is needed with every number.
+PureEx|The constructor `ptr` is redundant; an example.
+WriteTape|A tape for every description.
+# Deciding the class and comparing without a budget
+> Readers with a search bound are replaced by programs that stop on every tape, then by fast ones.
+LeafNav|Tapes of one cone are ordered, and how far the navigator has to go.
+LeafDigits|How far the search for digits has to go.
+LeafPath|The budget a leaf with a given number of rows needs.
+LeafCount|A bound for the number of valid tapes of a given length.
+LeafTree|The budget is computed from the tape, and membership in the class is decided.
+LeafRun|The exact reader without a budget, in a form that runs.
+LeafAsk|The closure is read without a budget; on valid ranked tapes the search ends.
+LeafHalt|A comparison on the closure that stops, and its decision on ranked tapes.
+LeafCls|The closure of any decidable clause for leaves is decidable on ranked tapes.
+LeafIn|Which clauses of the joint class lie over trees.
+LeafSame|The class without a budget is the old class.
+LeafOut|Tapes of the joint class outside `OrdZ`.
+LeafJoin|**`OrdK`**: one class with the chain cones; names, comparison, decision.
+LeafNamed|Names on the joint class without a budget.
+LeafRest|Two similar rows, one inside the class `OrdK` and one outside.
+LeafChain|How long the image along a chain of calls can get.
+LeafLong|Short tapes with very long chains of calls.
+LeafEx|The computed budget on examples.
+FastTab|Tables and programs with a memory.
+FastRun|Values and costs of such programs.
+FastProg|The reader of the class with a memory.
+FastRead|It reads every tape of a family of polynomial size once.
+FastPure|The reader with fewer candidates gives the same answers.
+FastStep|Where a step of a word ends is read directly.
+FastWord|The readers of words do not depend on their fuel.
+FastForm|Equations for the readers of cuts.
+FastWd|Costs of closings, atoms and words.
+FastCut|Costs of the programs for words.
+FastExpo|The exponent of a block with a memory.
+FastLeafs|Readers of leaves without repeated work.
+FastAll|The reader with a memory in every part, equal to the old one.
+FastUse|Comparison and canonical tapes over this reader.
+FastShape|A row in the cone of a chain root has one of seven shapes.
+FastShift|Copies keep the laws of the shapes.
+FastTape|Tapes with lawful shapes are closed under a step.
+FastMove|A step takes a lawful tape to a lawful tape.
+FastCone|Every tape in the cone of a chain root is lawful.
+FastWalk|The navigator takes polynomially many steps.

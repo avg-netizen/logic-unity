@@ -1,0 +1,175 @@
+
+/-! ## Closure of the block classes -/
+
+theorem Goes.ne {x : O} {U' : Pat} (h : Block U x) (c : Raw.case (stem++U) = .M) (g : Goes U U') (l : U ≠ []) : U' ≠ [] := by
+  rintro rfl
+  have e := hasRankRaw_unique (g.block h c).1 Product.unit.rank
+  have := h.large (List.length_pos_iff.mpr l)
+  rw [e] at this
+  exact lt_irrefl _ this
+
+/-- The call of the first ε-block. -/
+def zeroR : Pat := [([0,1,2,3,4,5],3),([3,4,5,6],1),([0,1,2,5,6,7],3)]
+theorem zeroR_call : M (stem++rootZero) = some (stem++zeroR) := by decide +kernel
+theorem zeroR_low : (lowTm zeroR).isSome = true := by decide +kernel
+/-- **Gap blocks are closed under rule 5.** -/
+theorem gapB_five : Cl5 GapB := by
+  intro U h
+  induction h with
+  | @leaf U h =>
+    have : ∃ f, descT U = some (.low f) := by
+      unfold lowTm at h
+      split at h
+      next f e => exact ⟨f,e⟩
+      next => cases h
+    obtain ⟨f,e⟩ := this
+    obtain ⟨s,rfl,hs⟩ := (descT_iff _ _).mp e
+    obtain ⟨s',h',g⟩ := Tr.five s hs
+    exact ⟨s'.rows,.leaf (by rw [lowT_low ((descT_iff _ _).mpr ⟨s',rfl,h'⟩)]; rfl),g⟩
+  | nil => exact ⟨[],.nil,fun c => absurd c (by decide)⟩
+  | zero => exact ⟨zeroR,.leaf zeroR_low,fun _ => zeroR_call⟩
+  | @pure U l v p =>
+    refine ⟨U,.pure l v p,?_⟩
+    rcases RawTransientClosure.nil_or_last U with rfl|⟨D,t,rfl⟩
+    · intro c; exact absurd c (by decide)
+    · rw [← RoadCrossRoot.Plain.stem_eq] at v p
+      obtain ⟨q,j,hq,rfl⟩ := (RoadCrossRoot.Plain.pointers_iff v).mpr ⟨l,p⟩ t (by simp)
+      exact LE.goes ⟨D,[q,j,j+1],rfl,rfl⟩ _
+  | @mul V W v w iv iw =>
+    obtain ⟨_,bv⟩ := v.block
+    obtain ⟨_,bw⟩ := w.block
+    rcases eq_or_ne W [] with rfl|n
+    · obtain ⟨V',a,g⟩ := iv
+      have e : ∀ U, product U [] = U := fun U => by simp [product,liftAt]
+      exact ⟨product V' [],a.mul w,by rw [e,e]; exact g⟩
+    · obtain ⟨W',a,g⟩ := iw
+      exact ⟨product V W',v.mul a,by rw [← layer_mul,← layer_mul]; exact goes_layer bv bw n g⟩
+  | @pow V W v w l iv iw =>
+    obtain ⟨_,bv⟩ := v.block
+    obtain ⟨_,bw⟩ := w.block
+    rcases eq_or_ne W [] with rfl|n
+    · obtain ⟨V',a,g⟩ := iv
+      have e : ∀ U, layer 1 U [] = U := fun U => by simp [layer,relabel]
+      by_cases c : Raw.case (stem++V) = .M
+      · exact ⟨layer 1 V' [],a.pow w (g.ne bv c l),by rw [e,e]; exact g⟩
+      · exact ⟨layer 1 V [],v.pow w l,fun h => absurd (by rwa [e] at h) c⟩
+    · obtain ⟨W',a,g⟩ := iw
+      exact ⟨layer 1 V W',v.pow a l,goes_layer bv bw n g⟩
+  | @self V v l iv => obtain ⟨_,bv⟩ := v.block; exact ⟨layer 1 V V,v.pow v l,goes_ready bv l⟩
+  | @next V v l iv => exact ⟨_,v.next l,LE.goes (le_node _ (slot_ne V)) _⟩
+  | @abs V W a b v w vb wb lo hi iv iw =>
+    have n : W ≠ [] := by rintro rfl; exact lo.ne' (hasRankRaw_unique wb.rank Product.unit.rank)
+    have l : 0 < V.length := List.length_pos_iff.mpr fun e => by
+      subst e; exact (one_lt_omega0.trans (omega0_lt_epsilon a)).ne' (hasRankRaw_unique vb.rank Product.unit.rank)
+    obtain ⟨W',a',g⟩ := iw
+    obtain ⟨_,bb⟩ := (v.abs w vb wb lo hi).block
+    by_cases c : Raw.case (stem++W) = .M
+    · obtain ⟨r,R⟩ := g.block wb c
+      obtain ⟨_,b'⟩ := a'.block
+      refine ⟨_,v.abs a' vb ⟨b'.linked,R,r⟩ lo hi,fun c => ?_⟩
+      exact placed_mv DotCrossRootGapScalar.t0 wb n g V l bb.root.valid bb.root.stable c
+    · refine ⟨_,v.abs w vb wb lo hi,fun c' => ?_⟩
+      exact placed_mv DotCrossRootGapScalar.t0 wb n (fun h => absurd h c) V l bb.root.valid bb.root.stable c'
+  | @idx V W a b v w vb wb hi iv iw =>
+    rcases eq_or_ne W [] with rfl|n
+    · refine ⟨_,v.idx w vb wb hi,LE.goes ?_ _⟩
+      have e : Product.placed epsStep [] (slot V) = [BOGainMultiplication.stub (slot V)] ++ [nodeRow (slot V) (slot V+1)] := by simp [Product.placed,relabel,epsStep]
+      rw [e]; exact (le_node _ (slot_ne V)).app V
+    have l : 0 < V.length := List.length_pos_iff.mpr fun e => by
+      subst e; exact (one_lt_omega0.trans (omega0_lt_epsilon a)).ne' (hasRankRaw_unique vb.rank Product.unit.rank)
+    obtain ⟨W',a',g⟩ := iw
+    obtain ⟨_,bb⟩ := (v.idx w vb wb hi).block
+    by_cases c : Raw.case (stem++W) = .M
+    · obtain ⟨r,R⟩ := g.block wb c
+      obtain ⟨_,b'⟩ := a'.block
+      refine ⟨_,v.idx a' vb ⟨b'.linked,R,r⟩ hi,fun c => ?_⟩
+      exact placed_mv epsStep wb n g V l bb.root.valid bb.root.stable c
+    · refine ⟨_,v.idx w vb wb hi,fun c' => ?_⟩
+      exact placed_mv epsStep wb n (fun h => absurd h c) V l bb.root.valid bb.root.stable c'
+
+/-- Rule 5 leads from a tape over a block to a tape over a linked block. -/
+theorem block_call {x : O} (h : Block U x) : ∃ V, Linked V ∧ Goes U V := by
+  by_cases c : Raw.case (stem++U) = .M
+  · obtain ⟨Q,e,w⟩ := rank_m c h.rank
+    rcases RawTransientClosure.nil_or_last U with rfl|⟨D,t,rfl⟩
+    · exact absurd c (by decide)
+    have vx := h.root.valid
+    rw [← List.append_assoc] at vx
+    rcases Form.view (RawAffineTransient.rowAt_last vx) (h.linked t (by simp)) with hi|⟨q,lo,_,rfl⟩
+    · obtain ⟨_,_,s⟩ := upper_calls (pivot:=0) Product.unit h hi
+      obtain ⟨W,a,_,b⟩ := s Q e
+      exact ⟨W,b,fun _ => a ▸ e⟩
+    · exact absurd c ((le_node D (by omega)).not_m stem)
+  · exact ⟨U,h.linked,fun h => absurd h c⟩
+theorem cone_five : Cl5 ConeB := by
+  rintro U ⟨l,n,r⟩
+  obtain ⟨x,b,_⟩ := ConeB.block ⟨l,n,r⟩
+  obtain ⟨V,lV,g⟩ := block_call b
+  by_cases c : Raw.case (stem++U) = .M
+  · exact ⟨V,⟨lV,n,r.trans (Relation.ReflTransGen.single ⟨0,by rw [rawStep,c]; exact g c⟩)⟩,g⟩
+  · exact ⟨U,⟨l,n,r⟩,fun h => absurd h c⟩
+theorem leafC_five : Cl5 LeafC := by
+  intro U h
+  cases h with
+  | tree h => obtain ⟨V,a,g⟩ := tree_five U h; exact ⟨V,.tree a,g⟩
+  | asm h => obtain ⟨V,a,g⟩ := asm_five h; exact ⟨V,.asm a,g⟩
+  | gap h => obtain ⟨V,a,g⟩ := gapB_five U (gap_iff.mp h); exact ⟨V,.gap a.gap,g⟩
+  | cone h => obtain ⟨V,a,g⟩ := cone_five U h; exact ⟨V,.cone a,g⟩
+
+/-- **Products, powers and self-powers** keep the closure under rule 5. -/
+theorem blkG_five {L : Pat → Prop} (b : ∀ U, L U → ∃ x, Block U x) (h : Cl5 L) : Cl5 (BlkG L) := by
+  have bl : ∀ {U}, BlkG L U → ∃ x, Block U x := fun h => by
+    induction h with
+    | leaf h => exact b _ h
+    | mul _ _ u v => exact ⟨_,u.choose_spec.mul v.choose_spec⟩
+    | pow _ _ l u v => exact ⟨_,u.choose_spec.opow v.choose_spec (List.length_pos_iff.mpr l)⟩
+    | self _ l u => exact ⟨_,u.choose_spec.diagonal_rank (List.length_pos_iff.mpr l)⟩
+  intro U h'
+  induction h' with
+  | leaf k => obtain ⟨V,a,g⟩ := h _ k; exact ⟨V,.leaf a,g⟩
+  | @mul V W v w iv iw =>
+    obtain ⟨_,bv⟩ := bl v
+    obtain ⟨_,bw⟩ := bl w
+    rcases eq_or_ne W [] with rfl|n
+    · obtain ⟨V',a,g⟩ := iv
+      have e : ∀ U, product U [] = U := fun U => by simp [product,liftAt]
+      exact ⟨product V' [],a.mul w,by rw [e,e]; exact g⟩
+    · obtain ⟨W',a,g⟩ := iw
+      exact ⟨product V W',v.mul a,by rw [← layer_mul,← layer_mul]; exact goes_layer bv bw n g⟩
+  | @pow V W v w l iv iw =>
+    obtain ⟨_,bv⟩ := bl v
+    obtain ⟨_,bw⟩ := bl w
+    rcases eq_or_ne W [] with rfl|n
+    · obtain ⟨V',a,g⟩ := iv
+      have e : ∀ U, layer 1 U [] = U := fun U => by simp [layer,relabel]
+      by_cases c : Raw.case (stem++V) = .M
+      · exact ⟨layer 1 V' [],a.pow w (g.ne bv c l),by rw [e,e]; exact g⟩
+      · exact ⟨layer 1 V [],v.pow w l,fun h => absurd (by rwa [e] at h) c⟩
+    · obtain ⟨W',a,g⟩ := iw
+      exact ⟨layer 1 V W',v.pow a l,goes_layer bv bw n g⟩
+  | @self V v l iv => obtain ⟨_,bv⟩ := bl v; exact ⟨layer 1 V V,v.pow v l,goes_ready bv l⟩
+
+def LeafM (U : Pat) : Prop := TreeBase U ∨ ∃ x, Calc.Assembled U x
+theorem blkM_iff : BlkM U ↔ BlkG LeafM U := by
+  constructor <;> intro h <;> induction h
+  case mp.tree h => exact .leaf (.inl h)
+  case mp.asm h => exact .leaf (.inr ⟨_,h⟩)
+  case mp.mul _ _ u v => exact .mul u v
+  case mp.pow l u v => exact .pow u v l
+  case mp.self l u => exact .self u l
+  case mpr.leaf h => rcases h with h|⟨x,h⟩; exacts [.tree h,.asm h]
+  case mpr.mul _ _ u v => exact .mul u v
+  case mpr.pow l u v => exact .pow u v l
+  case mpr.self l u => exact .self u l
+theorem leafC_block (U : Pat) (h : LeafC U) : ∃ x, Block U x := by obtain ⟨x,b,_⟩ := h.block; exact ⟨x,b⟩
+theorem leafM_five : Cl5 LeafM := by
+  rintro U (h|⟨x,h⟩)
+  · obtain ⟨V,a,g⟩ := tree_five U h; exact ⟨V,.inl a,g⟩
+  · obtain ⟨V,a,g⟩ := asm_five h; exact ⟨V,.inr ⟨x,a⟩,g⟩
+theorem blkM_five : Cl5 BlkM := by
+  intro U h
+  obtain ⟨V,a,g⟩ := blkG_five (L := LeafM) (fun U h => by
+    rcases h with h|⟨x,h⟩
+    exacts [leafC_block U (.tree h),⟨x,h.block⟩]) leafM_five U (blkM_iff.mp h)
+  exact ⟨V,blkM_iff.mpr a,g⟩
+theorem blkC_five : Cl5 BlkC := blkG_five leafC_block leafC_five

@@ -1,0 +1,127 @@
+
+/-! ## The shortest tapes of the class are flat -/
+
+/-- All rows of a word are limit rows over rows from 3 on. -/
+def Lims (X : Pat) : Prop := ∀ x ∈ X, ∃ s n, 3 ≤ s ∧ 4 ≤ n ∧ x = limRow s n
+
+theorem Lims.app {X Y : Pat} (a : Lims X) (b : Lims Y) : Lims (X++Y) := fun x m => (List.mem_append.mp m).elim (a x) (b x)
+
+theorem Lims.rel {X : Pat} (h : Lims X) (p d : ℕ) : Lims (relabel p d X) := by
+  intro x m
+  obtain ⟨y,my,rfl⟩ := List.mem_map.mp m
+  obtain ⟨s,n,a,b,rfl⟩ := h y my
+  rw [limRow_jump b]
+  exact ⟨_,_,by unfold jump sh; split_ifs <;> omega,by omega,rfl⟩
+
+theorem Lims.cop {X : Pat} (h : Lims X) : ∀ k, Lims (RawTransientClosure.copies 4 X k)
+  | 0 => fun _ m => by cases m
+  | k+1 => by
+    rw [RawTransientClosure.copies]
+    refine (h.cop k).app fun x m => ?_
+    obtain ⟨y,my,rfl⟩ := List.mem_map.mp m
+    obtain ⟨s,n,a,b,rfl⟩ := h y my
+    rw [limRow_shift le_rfl]
+    refine ⟨sh 4 (X.length*k) s,sh 4 (X.length*k) n,?_,?_,?_⟩
+    · unfold sh; split_ifs <;> omega
+    · unfold sh; split_ifs <;> omega
+    · simp only [limRow,Prod.mk.injEq,List.cons.injEq,and_true,true_and]; unfold sh; split_ifs <;> omega
+
+theorem cut_lims : ∀ g : ONote, Lims (cutW g)
+  | .zero => fun _ m => by cases m
+  | .oadd e m r => by
+    have a : Lims atomRows := fun x m => ⟨3,4,le_rfl,le_rfl,List.mem_singleton.mp m⟩
+    rw [cutW,product_place]
+    exact ((a.app ((cut_lims e).rel _ _)).cop _).app ((cut_lims r).rel _ _)
+
+/-- The rows after the first two in a flat tape. -/
+def FlatRow (x : Row × ℕ) : Prop := (∃ s i, 5 ≤ s ∧ x = limRow s i) ∨ ∃ j, x = BOGainMultiplication.stub j
+
+theorem rowsD_flat (g : ONote) {j : ℕ} (hj : 5 ≤ j) : ∀ x ∈ rowsD g j, FlatRow x := by
+  intro x m
+  unfold rowsD at m
+  split at m
+  · simp only [List.mem_cons,List.not_mem_nil,or_false] at m
+    rcases m with rfl|rfl|rfl
+    · exact .inr ⟨_,rfl⟩
+    · exact .inl ⟨_,_,hj,rfl⟩
+    · exact .inl ⟨_,_,by omega,rfl⟩
+  · rw [Product.placed] at m
+    rcases List.mem_append.mp m with m|m
+    · have ep : epsStep j = [BOGainMultiplication.stub j,limRow j (j+1)] := by
+        simp [epsStep,BOGainMultiplication.stub,nodeRow,limRow,show j ≠ 0 by omega]
+      rw [ep] at m
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at m
+      rcases m with rfl|rfl
+      · exact .inr ⟨_,rfl⟩
+      · exact .inl ⟨_,_,hj,rfl⟩
+    · obtain ⟨y,my,rfl⟩ := List.mem_map.mp m
+      obtain ⟨s,n,a,b,rfl⟩ := cut_lims g y my
+      rw [limRow_jump b]
+      have : (epsStep j).length = 2 := rfl
+      refine .inl ⟨_,_,?_,rfl⟩
+      rw [this]; unfold jump sh; split_ifs <;> omega
+
+theorem rowsDs_flat : ∀ (c : List ONote) (U : Pat), 1 ≤ U.length → (∀ x ∈ U.drop 2, FlatRow x) → 2 ≤ U.length → ∀ x ∈ (rowsDs U c).drop 2, FlatRow x
+  | [], _, _, h, _ => h
+  | g::c, U, l, h, l2 => by
+    refine rowsDs_flat c _ (by simp; omega) ?_ (by simp; omega)
+    intro x m
+    rw [List.drop_append_of_le_length l2] at m
+    rcases List.mem_append.mp m with m|m
+    · exact h x m
+    · exact rowsD_flat g (by rw [slot_eq]; omega) x m
+
+/-- **The shortest tape of the class at `ε_f` is flat.** -/
+theorem tapeS_flat {f : NONote} (h : Att (.low f)) : FlatTape (stem++tapeS (.low f)) := by
+  obtain ⟨o,_⟩ := tapeS_good h
+  refine flat_of o.toL.valid ((List.prefix_append_right_inj _).mp (tape_first h)) ?_
+  rw [tapeS_rows h]
+  refine rowsDs_flat _ _ (by decide) ?_ (by decide)
+  intro x m
+  rw [show (Product.advance atomRows).drop 2 = [limRow 5 6] by decide] at m
+  exact .inl ⟨5,6,le_rfl,List.mem_singleton.mp m⟩
+
+/-- Calls with one result keep a limit rank. -/
+theorem calls_rank {P Q : Pat} {x : O} (hx : ∀ y, x ≠ y+1) (h : Relation.ReflTransGen Unary P Q) (r : HasRankRaw P x) : HasRankRaw Q x := by
+  induction h with
+  | refl => exact r
+  | tail _ u ih =>
+    rcases u with ⟨c,rfl⟩|⟨c,m⟩|⟨c,rfl⟩
+    · cases ih with
+      | del _ h => exact h
+      | zero e | succ e _ | lim _ _ e _ _ | trans e _ _ => rw [c] at e; cases e
+    · cases ih with
+      | trans _ e h => rw [m] at e; cases e; exact h
+      | zero e | succ e _ | lim _ _ e _ _ | del e _ => rw [c] at e; cases e
+    · cases ih with
+      | succ _ h => exact absurd rfl (hx _)
+      | zero e | del e _ | lim _ _ e _ _ | trans e _ _ => rw [c] at e; cases e
+
+theorem eps_not_succ (a : O) : ∀ y, ε_ a ≠ y+1 := by
+  intro y e
+  have l : Order.IsSuccLimit (ε_ a) := by
+    rw [← omega0_opow_epsilon a]
+    exact isSuccLimit_opow_left isSuccLimit_omega0 (epsilon_pos a).ne'
+  exact l.2 y (by rw [e]; exact Order.covBy_add_one y)
+
+/-- A stable tape stays stable without its last row. -/
+theorem stable_drop {P : Pat} (v : Valid P) (s : Stable P) : Stable P.dropLast := stable_prefix v s (List.dropLast_prefix P)
+
+/-- **Every number of calls.** `P` has rank `ε_f`, is stable without its last row, and leads by calls with one result to a flat tape of the class; `L = 6 + wN eC f` is the least number of rows of
+the class at this rank. Then `P` has at least `L-1`, or `(L+6)/2`, or `(L+16)/3` rows. -/
+theorem calls_floor {f : NONote} (h : Att (.low f)) {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ f.repr))
+    (c : Relation.ReflTransGen Unary P Q) (t : TreeIn Q) (q : FlatTape Q) :
+    6+wN eC f.1 ≤ P.length+1 ∨ 6+wN eC f.1+6 ≤ 2*P.length ∨ 6+wN eC f.1+16 ≤ 3*P.length := by
+  have l := (tapeS_good h).2.2.2 Q t (calls_rank (eps_not_succ _) c r)
+  rcases calls_bound q v s c with k|k|k <;> omega
+
+/-- The same in one line: a third. -/
+theorem calls_third {f : NONote} (h : Att (.low f)) (big : 8 ≤ wN eC f.1) {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ f.repr))
+    (c : Relation.ReflTransGen Unary P Q) (t : TreeIn Q) (q : FlatTape Q) : 6+wN eC f.1+16 ≤ 3*P.length := by
+  rcases calls_floor h v s r c t q with k|k|k <;> omega
+
+/-- **One call**: at least `L` or `(L+6)/2` rows. -/
+theorem call_floor {f : NONote} (h : Att (.low f)) {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ f.repr))
+    (c : Unary P Q) (t : TreeIn Q) (q : FlatTape Q) : 6+wN eC f.1 ≤ P.length ∨ 6+wN eC f.1+6 ≤ 2*P.length := by
+  have l := (tapeS_good h).2.2.2 Q t (calls_rank (eps_not_succ _) (.single c) r)
+  rcases call_bound q v s c with k|k <;> omega

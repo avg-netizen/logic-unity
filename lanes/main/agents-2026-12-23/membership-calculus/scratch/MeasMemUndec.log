@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.MainCoitPart.undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.occ_iter' depends on axioms: [propext, Classical.choice, Quot.sound]

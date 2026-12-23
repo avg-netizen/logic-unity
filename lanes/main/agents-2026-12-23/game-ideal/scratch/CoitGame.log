@@ -1,0 +1,17 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/game-ideal/scratch/CoitGame.lean:29:47: error: Invalid argument name `C` for function `WellFoundedLT.fix`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: C̵α̲
+  • `motive`: C̵m̲o̲t̲i̲v̲e̲
+  • `ind`: C̵i̲n̲d̲
+  • `x`: C̵x̲
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/game-ideal/scratch/CoitGame.lean:32:4: error: Type mismatch
+  WellFoundedLT.fix_eq ?m.140 a
+has type
+  WellFoundedLT.fix ?m.140 a = ?m.140 a fun y x => WellFoundedLT.fix ?m.140 y
+but is expected to have type
+  s a = if k : ∃ q, good a (fun b => s ↑b) q then k.choose else p0
+'LogicUnity.CrossRepo.MainCoitPart.FilterSys.measure' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,51 @@
+
+/-! ## The leaves of the recursive class -/
+
+theorem expo_five {n : ℕ} {X : Pat} {A : Compose.Tm} (h : Compose.Tm.expo (Compose.Tm.pathLeaf epsStep n) (X.length+1) X = some A) :
+    ∃ n' X', Compose.Tm.expo (Compose.Tm.pathLeaf epsStep n') (X'.length+1) X' = some A ∧ Goes X X' := by
+  have sd : ∀ n {U A}, Compose.Tm.pathLeaf epsStep n U = some A → Compose.Tm.Reads U A := fun n _ _ h => Compose.Tm.pathLeaf_sound epsilon_jump n h
+  have rd := Compose.Tm.expo_reads (sd n) _ h
+  obtain ⟨x,hx⟩ := expo_assembled (sd n) (fun h => path_assembled h) _ h
+  obtain ⟨X',⟨ij,hb,hv⟩,g⟩ := asm_five hx
+  obtain ⟨N,f⟩ := Compose.Tm.builds_ex hb
+  obtain ⟨A',e,rd'⟩ := (f N le_rfl).get (sd N) (Nat.lt_succ_self _)
+  have r : HasRankRaw (stem++X') x := (show Calc.Assembled X' x from ⟨ij,hb,hv⟩).block.rank
+  have v : A'.val = A.val := (isNormal_opow one_lt_omega0).strictMono.injective
+    ((hasRankRaw_unique rd'.2.rank r).trans (hasRankRaw_unique hx.block.rank rd.2.rank))
+  obtain rfl := Compose.Tm.val_inj rd'.1 rd.1 v
+  exact ⟨N,X',e,g⟩
+
+theorem small_five {n : ℕ} {X : Pat} {f : NONote} (h : smallG n X = some f) : ∃ n' X', smallG n' X' = some f ∧ Goes X X' := by
+  obtain ⟨A,hA,h⟩ := Option.bind_eq_some_iff.mp h
+  obtain ⟨n',X',e,g⟩ := expo_five hA
+  exact ⟨n',X',by rw [smallG,e]; exact h,g⟩
+
+theorem described_le {w : Expr} (h : describe (epsStep 5) (stem ++ U) = some w) : LE U := by
+  obtain ⟨p,hp,_⟩ := Option.map_eq_some_iff.mp h
+  have e := (PointerCover.Stack.Mixed.Parse.decoded epsilon_jump.toSegment hp).2
+  rw [← List.append_cancel_left (e : stem ++ p.rows epsStep = stem ++ U)]
+  exact mixed_le _ p
+
+theorem leaf_five {n : ℕ} {D : Desc} (h : leafG n U = some D) : ∃ n' U', leafG n' U' = some D ∧ Goes U U' := by
+  cases e : describe (epsStep 5) (stem ++ U) with
+  | some w => exact ⟨n,U,h,(described_le e).goes U⟩
+  | none =>
+    have rd := leafG_sound h
+    rw [leafG,e] at h
+    obtain ⟨A,hA,h⟩ := Option.bind_eq_some_iff.mp (show (Compose.Tm.expo (Compose.Tm.pathLeaf epsStep n) (U.length+1) U).bind _ = some D from h)
+    by_cases c : Raw.case (stem++U) = .M
+    · obtain ⟨n',U',e',g⟩ := expo_five hA
+      have s : ∃ E, leafG n' U' = some E := by
+        cases q : describe (epsStep 5) (stem ++ U') with
+        | some w => exact ⟨pureD w,by rw [leafG,q]; rfl⟩
+        | none => exact ⟨D,by rw [leafG,q]; show (Compose.Tm.expo (Compose.Tm.pathLeaf epsStep n') (U'.length+1) U').bind _ = some D; rw [e']; exact h⟩
+      obtain ⟨E,hE⟩ := s
+      obtain rfl := Desc.unique (leafG_sound hE).ok rd.ok (hasRankRaw_unique (leafG_sound hE).block.rank (g.block rd.block c).1)
+      exact ⟨n',U',hE,g⟩
+    · exact ⟨n,U,by rw [leafG,e]; show (Compose.Tm.expo (Compose.Tm.pathLeaf epsStep n) (U.length+1) U).bind _ = some D; rw [hA]; exact h,fun q => absurd q c⟩
+
+theorem im4_le : ∀ p : Src, LE (Src.im4 epsStep p)
+  | .seed => seed_le
+  | .mv p q => by
+    rw [Src.im4]
+    exact (((im4_le q).relabel _ _).app _ |>.app _).app _

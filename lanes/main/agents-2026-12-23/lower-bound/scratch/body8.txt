@@ -1,0 +1,86 @@
+
+/-! ## The bounds -/
+
+/-- **A lower bound for all tapes that lead to the class by calls.** `P` is valid, without its last row it is stable, `Q` is flat, and `Q` is reached from `P` by any number of calls with
+one result. Then `Q` has at most `max (p+1, 2p-6, 3p-16)` rows, `p` the number of rows of `P`. -/
+theorem calls_bound (f : FlatTape Q) {P : Pat} (v : Valid P) (s : Stable P.dropLast) (h : Relation.ReflTransGen Unary P Q) :
+    Q.length ≤ P.length+1 ∨ Q.length+6 ≤ 2*P.length ∨ Q.length+16 ≤ 3*P.length := by
+  have b := v.base_len
+  obtain ⟨C,r,e,_⟩ := snoc_of_get (D:=P) (by omega)
+  subst e
+  rw [List.dropLast_concat] at s
+  obtain ⟨n,h⟩ := calls_of h
+  have k := path_bound f n C r s v h
+  simp only [List.length_append,List.length_singleton] at b ⊢
+  rcases k with k|k|k <;> omega
+
+/-- **One call**: at most `max (p, 2p-6)` rows. -/
+theorem call_bound (f : FlatTape Q) {P : Pat} (v : Valid P) (s : Stable P.dropLast) (h : Unary P Q) : Q.length ≤ P.length ∨ Q.length+6 ≤ 2*P.length := by
+  have b := v.base_len
+  have f5 := f.len
+  obtain ⟨C,r,e,_⟩ := snoc_of_get (D:=P) (by omega)
+  subst e
+  rw [List.dropLast_concat] at s
+  have st := s
+  simp only [List.length_append,List.length_singleton] at b ⊢
+  rcases unary_cases h with hP|⟨m,P₀,cp⟩
+  · left; rw [hP]; omega
+  have p : C <+: Q := M_extends (by rw [List.dropLast_concat]) st m
+  by_cases lo : 4 ≤ cutLo r
+  · obtain ⟨rfl,s0⟩ := even_copy f v st p lo cp m
+    have cu := cuts (end_row v)
+    have w := end_row v
+    obtain ⟨I,rfl,lI,_,g⟩ := copied_rows v cp
+    have lQ : (C++I).length = C.length+I.length := List.length_append
+    rw [lQ]
+    by_cases k : I.length ≤ 1
+    · left; omega
+    obtain ⟨t,l⟩ := r
+    have hl : t.headD 0 ≤ cutLo (t,l) := head_le_cut w.increasing w.step_fits
+    by_cases e4 : cutLo (t,l) = 4
+    · exfalso
+      obtain ⟨x,a,b⟩ := g 1 I[1] (List.getElem?_eq_getElem (by omega))
+      rw [e4] at a
+      rcases f.at (pre_get p a) (by omega) with ⟨i,_⟩|⟨_,rfl⟩|⟨i,_⟩
+      · omega
+      · have := head_of_stub f w (i:=C.length+1) (by omega) b (by
+          rw [List.getElem?_append_right (by omega),Nat.add_sub_cancel_left]; exact List.getElem?_eq_getElem (by omega))
+        omega
+      · omega
+    · right; omega
+  · rcases low_start f v st p (by omega) cp m with ⟨z,rfl⟩|⟨z,a,b⟩|⟨u,x,y,u3,uC,a,hy⟩
+    · left; simp
+    · exact absurd a b
+    · exfalso
+      have a' : C++[limRow u (C.length+1)]++[y] <+: Q := by simpa using a
+      rcases next_row f a' (by simp; omega) with ⟨i,_⟩|⟨_,_,e⟩|⟨_,e⟩
+      · simp at i; omega
+      · rcases hy with rfl|rfl <;> simp [limRow] at e
+      · rcases hy with rfl|rfl <;> simp [BOGainMultiplication.stub] at e
+
+theorem limRow_inj {s i s' i' : ℕ} (h : limRow s i = limRow s' i') : s = s' ∧ i = i' := by
+  simp only [limRow,Prod.mk.injEq,List.cons.injEq] at h
+  exact ⟨h.1.2.2.2.1,h.1.2.2.2.2.1⟩
+
+/-- `flat` for a list of rows with own numbers. -/
+theorem flat_of {V : Pat} (v : Valid (stem++V)) (p : firstTwo <+: V) (h : ∀ x ∈ V.drop 2, (∃ s i, 5 ≤ s ∧ x = limRow s i) ∨ ∃ j, x = BOGainMultiplication.stub j) :
+    FlatTape (stem++V) := by
+  refine ⟨(List.prefix_append_right_inj _).mpr p,fun i x hi g => ?_⟩
+  obtain ⟨hl,ex⟩ := List.getElem?_eq_some_iff.mp g
+  have w := v.rows i hl
+  rw [ex] at w
+  have l3 : stem.length = 3 := by decide
+  have m : x ∈ V.drop 2 := by
+    rw [List.getElem?_append_right (by omega),l3] at g
+    refine List.mem_iff_getElem?.mpr ⟨i-5,?_⟩
+    rw [List.getElem?_drop,show 2+(i-5) = i-3 by omega]; exact g
+  rcases h x m with ⟨s,j,s5,rfl⟩|⟨j,rfl⟩
+  · have e : j = i+1 := w.own
+    subst e
+    have inc := w.increasing
+    simp only [limRow,Increasing,List.pairwise_cons,List.mem_cons] at inc
+    have := inc.2.2.2.1 (i+1) (.inl rfl)
+    exact .inl ⟨s,s5,by omega,rfl⟩
+  · have e : j = i+1 := w.own
+    subst e
+    exact .inr rfl

@@ -1,0 +1,6 @@
+import UniqMixed
+HDR
+def innerE' : Expr := .move 0 .seed .seed [(some .seed,omegaNote)]
+def outerE' : Expr := .move 0 .seed innerE' []
+#eval IO.println (toString (blkW outerE'))
+#eval IO.println (toString (tapeD (pureD outerE')))

@@ -1,0 +1,16 @@
+p='MeasColGrid.lean'; s=open(p).read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)
+r("  sc2 : ∀ x (y : O), x < y","  sc2 : ∀ (x : WithBot O) (y : O), x < y")
+r("  nl2 : ∀ x (y : O), x < y","  nl2 : ∀ (x : WithBot O) (y : O), x < y")
+r("  pnl : ∀ x (y : O), P y","  pnl : ∀ (x : WithBot O) (y : O), P y")
+r("(_ : Nth j i) (h' : Nth k i') (l : i < i') : j < k := by\n  rename_i h\n","(h : Nth j i) (h' : Nth k i') (l : i < i') : j < k := by\n")
+r("    rcases h with h | ⟨h, h | ⟨h', h⟩⟩\n","    rcases h with h | ⟨h0, h | ⟨h', h⟩⟩\n")
+r("    · obtain rfl : j = j' := h\n      rename_i h\n","    · obtain rfl : j = j' := h0\n")
+r("    · obtain rfl : j = j' := by assumption\n","    · obtain rfl : j = j' := h0\n")
+r("      exact Primrec.eq.comp .snd (.const true)\n    exact (this.of_eq fun q => by rw [List.countP_eq_length_filter]).to_comp","      exact Primrec.eq.comp .snd (.const true)\n    exact (this.of_eq fun q => by rw [List.countP_eq_length_filter]).to_comp")
+r("(q.2.filter fun c => c.2).length","(q.2.filter fun c => decide (c.2 = true)).length")
+r("by rw [List.countP_eq_length_filter]).to_comp","by rw [List.countP_eq_length_filter]; simp).to_comp")
+r("theorem ptN_eq","omit [LinearOrder O] in\ntheorem ptN_eq"); r("theorem scN_succ","omit [LinearOrder O] in\ntheorem scN_succ")
+open(p,'w').write(s)

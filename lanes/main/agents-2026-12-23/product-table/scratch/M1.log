@@ -1,0 +1,32 @@
+mix, 6 rows
+  rowsFuel digits: 61, 1 ms
+  asmI old: false, 10 ms
+  expoP new: false, 5 ms
+  descT: false, 133 ms
+  readD: false, 18 ms
+  treeOf: false, 10 ms
+  expQ: true, 144 ms
+seed, 5 rows
+  rowsFuel digits: 52, 0 ms
+  asmI old: false, 6 ms
+  expoP new: false, 5 ms
+  descT: true, 1 ms
+  readD: true, 0 ms
+  treeOf: true, 0 ms
+  expQ: true, 6 ms
+two, 10 rows
+  rowsFuel digits: 102, 0 ms
+  asmI old: false, 25 ms
+  expoP new: false, 22 ms
+  descT: false, 12675 ms
+  readD: false, 231 ms
+  treeOf: false, 25 ms
+  expQ: true, 13248 ms
+pw, 10 rows
+  rowsFuel digits: 102, 0 ms
+  asmI old: false, 20 ms
+  expoP new: false, 17 ms
+  descT: false, 12519 ms
+  readD: false, 217 ms
+  treeOf: false, 21 ms
+  expQ: true, 12922 ms

@@ -1,0 +1,28 @@
+def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Placement.start : (ℕ → Pat) → Pat → Placement :=
+fun T P =>
+  let j := slot P;
+  let k := j + List.length (T j);
+  let n := k - 4 + List.length (atBlock P j k);
+  { fixed := firstRows T P [], send := relabel (k - 3) n, back := rename (unjump n), left := ⋯, len := ⋯ }
+def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Placement.read : {α : Type} →
+  Placement → Reader → Pat → (Mixed → Pat → Option α) → Option α :=
+fun {α} a R U cont =>
+  if List.take (List.length a.fixed) U = a.fixed then
+    have W := List.drop (List.length a.fixed) U;
+    List.findSome?
+      (fun n =>
+        have Q := a.back (List.take n W);
+        if a.send Q = List.take n W then (R Q).bind fun p => cont p (List.drop n W) else none)
+      (List.range (W.length + 1))
+  else none
+@[reducible] def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.Placement.fixed : Placement → Pat :=
+fun self => self.1
+def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.describe : Pat → Pat → Option Expr :=
+fun B U => Option.map Mixed.Normal.form (Mixed.Parse.decode B U)
+def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Printable : ℕ → Expr → Prop :=
+fun i x => x.brecOn Printable._f PrintableSum._f (fun t f => PUnit.unit) (fun t f => PUnit.unit) i
+@describe_in : ∀ {T : ℕ → Pat} {F : PointerCover.Stack.K → PointerCover.Stack.K} {U : Pat} {u : Expr},
+  Jumps T F → describe (T 5) U = some u → Valid U ∧ HasRankRaw U (Expr.val F u) ∧ Clean F u ∧ Expr.WF F u
+@described_printable : ∀ {T : ℕ → Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.Calc.O✝} {P : Pat} {u : Expr},
+  Jumps T F → describe (T 5) P = some u → Printable 0 u

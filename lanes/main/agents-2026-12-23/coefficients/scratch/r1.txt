@@ -1,0 +1,9 @@
+import LogicUnity.CrossRepo.RoadCrossRootOpsNoteRun
+import LogicUnity.CrossRepo.RoadCrossRootUniqFar
+
+/-!
+# CROSS-ROOT: the least number of rows at every rank below ε_(ω^ω) in a chain cone
+
+* **`prefix_least`**: in the cone of a root, a proper prefix `A` of the root (at least two rows) has at most as many rows as every tape of the cone whose rank is at least that of `A`.
+* `rowsT t`: a number computed from a term `t`. **`rows_least`**: for `t < ε_(ω^ω)` every tape of rank `t` in the cone of a chain root `family T n` has at least `rowsT t` rows; `rows_met`: a tape of this rank with exactly `rowsT t` rows is in the cone.
+-/

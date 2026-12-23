@@ -1,0 +1,19 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/definitions-4/scratch/T1.lean:7:26: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  harm = harmR
+[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([1, 3, 4, 5], 1), ([0, 2, 4, 5, 6], 2),
+  ([0, 1, 2, 3, 6, 7], 3)]
+true
+@RoadCrossRoot.rootAt : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat}
+  {F : LogicUnity.CrossRepo.RoadCrossRoot.O✝ → LogicUnity.CrossRepo.RoadCrossRoot.O✝},
+  BOPath.Above.Product.Jumps T F →
+    ∀ (n : ℕ),
+      BOPath.Root (RoadCrossRoot.family T n) ∧
+        LogicUnity.TrackA.Raw.HasRankRaw (RoadCrossRoot.family T n)
+          (PointerCover.Stack.ceilingAt (PointerCover.Stack.stage F n))
+BOPath.Primitive.raw : Primrec₂ RawCallOrder.rawStep
+BOPath.Primitive.walks : Primrec₂ (RawCallOrder.walk RawCallOrder.rawStep)
+BOPath.Primitive.paths : Primrec BOPath.Notation.pathOf

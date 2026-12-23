@@ -1,0 +1,14 @@
+import OpsCoef
+import LogicUnity.CrossRepo.RoadCrossRootOpsQuot
+
+/-!
+# CROSS-ROOT: run bounds with the logarithm of the rank and no unknown constant
+
+`mc` and `terms` as in `OpsCoef`; `mcO x`, `tmO x` are their values at the notation of the ordinal `x < ε₀`.
+* **`coef_entry`**: if `v < y`, `y < ε₀` a limit, and all coefficients of `v` are at most `i`, then `v < y[i]` in mathlib's sequence. **`odown_coef`**: hence the descent
+  with index `k ≥ mc v` passes through every smaller `v`.
+* **`sum_bound_coef`**: `sum_bound` with explicit numbers: `terms x` iterates, for all `n` with `mc x ≤ n+2`.
+* **`run_log_all`**: for every tape `P` of a chain cone of rank `x`, `0 < x < ε₀`, `e = log x`, every `k`, `m = max k |P|`:
+  `F_e k ≤ run`, `2^(run+4) ≤ F_(3+e)^(|P|-2) (2^(m²+3m+4))` and `2^(run+4) ≤ F_(3+e+1) (2^(m²+3m+4))`. **`run_log_inf`**: for `e ≥ ω` the index `3+e` is `e`. No constant is
+  left open. `run_log_mathlib`: with mathlib's functions, `e ≥ ω`.
+-/

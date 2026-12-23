@@ -1,0 +1,11 @@
+import OpsGrowMulti
+import OpsGrowFast
+
+/-!
+# CROSS-ROOT: normal terms as multisets of exponents, and the cells of the exponents
+
+* `expL t`: the exponents of `t` in decreasing order. **`terms_bag`**: the terms below `ω^c` are the multisets of exponents below `c`; so a count by a sum over the exponents is `bagN`.
+* `aT t`: the rows of the literal block of `ω^t`; `LT e`: the rows of the block of `ω^(ω^e)`. `aT_cons`, `rowsT_cons`: `aT (ω^e+r) = LT e+aT r`, `rowsT (ω^e+r) = 1+aT e+rowsT r`.
+* A cell `c = (g,n)` has the least exponent `pos c` and the end `pos c+ω^(pos c)`. `cell_ex`, `cell_uniq`: every exponent lies in one cell. **`LT_cell`**: `LT (pos c+s) = cW c+aT s`.
+* **`cell_count`**: in the cell `c` there are as many exponents with `LT e = j` as there are terms `s < ω^(pos c)` with `cW c+aT s = j`.
+-/

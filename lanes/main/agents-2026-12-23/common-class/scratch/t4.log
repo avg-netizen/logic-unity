@@ -1,0 +1,8 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/common-class/scratch/t4.lean:61:8: warning: declaration uses `sorry`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/common-class/scratch/t4.lean:85:56: error: Tactic `decide` proved that the proposition
+  backB (askB leafK 0) newT = some false
+is false
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.newT_spec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

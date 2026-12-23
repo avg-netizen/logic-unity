@@ -1,0 +1,9 @@
+import OpsHighLaw
+import LogicUnity.CrossRepo.RoadCrossRootOpsNestEmb
+/-!
+# CROSS-ROOT: the steps keep the law of the jumped rows
+
+* `Lw g n`: `Good` and `JL` for the rows up to `n`.
+* **`Lw.step`**, **`Lw.reach`**; `root_lw`: the chain bases. **`cone_lw`**: every tape of a chain cone is `tape g n` with `Lw g n`. No bound for the rank.
+* `Dn h m g n`: the order of the tapes by rows: at the first difference the depth is smaller, or equal with a smaller kind and level. **`Lw.reach`**: every tape that is reached comes before.
+-/

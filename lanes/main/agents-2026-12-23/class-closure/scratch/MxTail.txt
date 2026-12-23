@@ -1,0 +1,34 @@
+/-- base tapes of stdin, extended by one row; leaves with a call by rule 5 whose class mask gets smaller -/
+def _root_.main (a : List String) : IO Unit := do
+  let nodes := (a.headD "200").toNat!
+  let mut c : Std.HashMap String ℕ := {}
+  for l in (← (← IO.getStdin).readToEnd).splitOn "\n" do
+    if l.isEmpty then continue
+    let B := ((l.splitOn " ").filter (· ≠ "")).map parseRow
+    let i := B.length+1
+    let N := List.range' 3 (i-3)
+    let mut S : List T := if LogicUnity.TrackA.Raw.case B = .M then [B] else []
+    for x in N do
+      for y in N.filter (x < ·) do
+        S := (B ++ [([x,y,i,i+1],1)]) :: S
+        for z in N.filter (y < ·) do
+          for k in [1,2] do S := (B ++ [([x,y,z,i,i+1],k)]) :: S
+          for w in N.filter (z < ·) do S := (B ++ [([x,y,z,w,i,i+1],3)]) :: S
+    for P in S do
+      if !OmegaLinedSeeds.patternSyntax P then continue
+      if !(P.drop 3).all formOK then continue
+      let w := leafMask P
+      if w = 0 then continue
+      if LogicUnity.TrackA.Raw.case P ≠ .M then continue
+      match LogicUnity.TrackA.Raw.M P with
+      | none => IO.println s!"NONE {sh P}"
+      | some Q =>
+        let v := leafMask Q
+        let t := treeB' P && !treeB' Q
+        let mut key := s!"{w} {v}" ++ (if t then " T" else "")
+        if w &&& v ≠ w || t then
+          key := key ++ " " ++ classes 40 nodes P ++ " " ++ classes 40 nodes Q
+          IO.println s!"{key} | {sh P} | {sh Q}"
+        c := c.insert key (c.getD key 0+1)
+    IO.println s!"# {B.length} {c.toList}"
+    (← IO.getStdout).flush

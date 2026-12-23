@@ -1,0 +1,7 @@
+import OpsLiftLaw
+/-!
+# CROSS-ROOT: the raw steps keep the law for the rows `S`
+
+* `LiftL W g n`: `NestL W g n` and `HL W g n`.
+* **`LiftL.step`**, **`LiftL.reach`**: every tape that is reached from such a tape is such a tape, with the same `W`.
+-/

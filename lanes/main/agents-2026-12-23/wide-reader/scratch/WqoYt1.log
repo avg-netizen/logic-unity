@@ -1,0 +1,8 @@
+eps0 rows 3 wt 2 some true
+  4 ms
+seed rows 5 wt 2 some true
+  6 ms
+stub rows 9 wt 7 some true
+  31 ms
+low rows 9 wt 6 some true
+  16 ms

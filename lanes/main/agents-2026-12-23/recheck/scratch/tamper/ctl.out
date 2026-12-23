@@ -1,0 +1,616 @@
+TWICE dite.congr_simp | Init.GetElem | [Init.Data.Nat.Div.Basic] | theorem
+TWICE ite.congr_simp | Init.ByCases | [Init.Data.NeZero] | theorem
+TWICE EStateM.run.eq_1 | Init.Control.Lawful.MonadAttach.Instances | [Init.Control.Lawful.Instances] | theorem
+TWICE ExceptT.map.eq_1 | Init.Control.Lawful.MonadAttach.Instances | [Init.Control.Lawful.Instances] | theorem
+TWICE ReaderT.run.eq_1 | Init.Control.Lawful.MonadAttach.Instances | [Init.Control.Lawful.Instances] | theorem
+TWICE EStateM.map.eq_1 | Init.Control.Lawful.MonadAttach.Instances | [Init.Control.Lawful.Instances] | theorem
+TWICE ExceptT.mk.eq_1 | Init.Control.Lawful.MonadAttach.Instances | [Init.Control.Lawful.Instances] | theorem
+TWICE Option.merge.eq_1 | Init.Data.Option.Lemmas | [Init.Omega.Constraint] | theorem
+TWICE Option.merge.eq_2 | Init.Data.Option.Lemmas | [Init.Omega.Constraint] | theorem
+TWICE Option.merge.eq_4 | Init.Data.Option.Lemmas | [Init.Omega.Constraint] | theorem
+TWICE Option.merge.eq_3 | Init.Data.Option.Lemmas | [Init.Omega.Constraint] | theorem
+TWICE List.drop.eq_2 | Init.Data.List.TakeDrop | [Init.Data.Array.GetLit] | theorem
+TWICE List.drop.eq_3 | Init.Data.List.TakeDrop | [Init.Data.Array.GetLit] | theorem
+TWICE List.drop.eq_def | Init.Data.List.TakeDrop | [Init.Data.Array.GetLit] | theorem
+TWICE List.drop.eq_1 | Init.Data.List.TakeDrop | [Init.Data.Array.GetLit] | theorem
+TWICE List.takeWhile.eq_2 | Init.Data.List.Impl | [Init.Data.List.TakeDrop] | theorem
+TWICE List.take.eq_1 | Init.Data.List.Impl | [Init.Data.List.TakeDrop] | theorem
+TWICE List.take.eq_2 | Init.Data.List.Impl | [Init.Data.List.TakeDrop] | theorem
+TWICE List.takeWhile.eq_def | Init.Data.List.Impl | [Init.Data.List.TakeDrop] | theorem
+TWICE List.takeWhile.eq_1 | Init.Data.List.Impl | [Init.Data.List.TakeDrop] | theorem
+TWICE List.take.eq_def | Init.Data.List.Impl | [Init.Data.List.TakeDrop] | theorem
+TWICE List.take.eq_3 | Init.Data.List.Impl | [Init.Data.List.TakeDrop] | theorem
+TWICE List.eraseIdx.eq_2 | Init.Data.List.Erase | [Init.Data.List.Impl] | theorem
+TWICE List.eraseIdx.eq_1 | Init.Data.List.Erase | [Init.Data.List.Impl] | theorem
+TWICE Option.guard.eq_1 | Init.Data.List.Erase | [Init.Data.Option.Lemmas] | theorem
+TWICE List.eraseIdx.eq_def | Init.Data.List.Erase | [Init.Data.List.Impl] | theorem
+TWICE List.eraseIdx.eq_3 | Init.Data.List.Erase | [Init.Data.List.Impl] | theorem
+TWICE List.modify.eq_1 | Init.Data.List.Nat.Modify | [Init.Data.List.Impl] | theorem
+TWICE List.insertIdx.eq_1 | Init.Data.List.Nat.InsertIdx | [Init.Data.List.Impl] | theorem
+TWICE List.find?.eq_1 | Init.Data.List.ToArray | [Init.Data.List.Impl] | theorem
+TWICE List.find?.eq_2 | Init.Data.List.ToArray | [Init.Data.List.Impl] | theorem
+TWICE List.find?.eq_def | Init.Data.List.ToArray | [Init.Data.List.Impl] | theorem
+TWICE Array.isEmpty.eq_1 | Init.Data.List.ToArray | [Init.Data.Array.DecidableEq] | theorem
+TWICE List.eraseIdx.eq_2 | Init.Data.List.Nat.Basic | [Init.Data.List.Impl, Init.Data.List.Erase] | theorem
+TWICE List.eraseIdx.eq_1 | Init.Data.List.Nat.Basic | [Init.Data.List.Impl, Init.Data.List.Erase] | theorem
+TWICE List.eraseIdx.eq_def | Init.Data.List.Nat.Basic | [Init.Data.List.Impl, Init.Data.List.Erase] | theorem
+TWICE List.eraseIdx.eq_3 | Init.Data.List.Nat.Basic | [Init.Data.List.Impl, Init.Data.List.Erase] | theorem
+TWICE String.utf8EncodeChar.fun_cases_unfolding | Init.Data.String.Defs | [Init.Data.String.Decode] | theorem
+TWICE String.utf8EncodeChar.eq_def | Init.Data.String.Defs | [Init.Data.String.Decode] | theorem
+TWICE False.elim.congr_simp | Init.Data.String.Basic | [Init.Data.Fin.Lemmas] | theorem
+TWICE dite.congr_simp | Init.Data.Nat.Sqrt.Basic | [Init.Data.Nat.Div.Basic, Init.GetElem] | theorem
+TWICE cast.congr_simp | Init.Data.Fin.Iterate | [Init.Data.Fin.Lemmas] | theorem
+TWICE Option.isSome.eq_2 | Init.Data.AC | [Init.Data.Option.Lemmas] | theorem
+TWICE Option.isSome.eq_1 | Init.Data.AC | [Init.Data.Option.Lemmas] | theorem
+TWICE Int.gcd.eq_1 | Init.Data.Rat.Lemmas | [Init.Data.Int.Linear] | theorem
+TWICE Quot.lift.congr_simp | Init.Grind.Module.Envelope | [Init.Grind.Ring.Envelope] | theorem
+TWICE Eq.ndrec_symm.congr_simp | Init.Grind.Ordered.Linarith | [Init.Grind.Ring.CommSolver] | theorem
+TWICE cast.congr_simp | Init.Data.Iterators.Basic | [Init.Data.Fin.Lemmas, Init.Data.Fin.Iterate] | theorem
+TWICE List.min.congr_simp | Init.Data.Array.Nat | [Init.Data.List.MinMax] | theorem
+TWICE List.max.congr_simp | Init.Data.Array.Nat | [Init.Data.List.MinMax] | theorem
+TWICE Exists.choose.congr_simp | Init.Data.Range.Polymorphic.UpwardEnumerable | [Init.Control.Lawful.Lemmas] | theorem
+TWICE InvImage.eq_1 | Init.Data.Range.Polymorphic.RangeIterator | [Init.Data.String.Pattern.Basic] | theorem
+TWICE Nat.lt_wfRel.eq_1 | Init.Data.Range.Polymorphic.RangeIterator | [Init.Data.String.Pattern.Basic] | theorem
+TWICE Option.toList.eq_1 | Init.Data.Option.Attach | [Init.Data.List.TakeDrop] | theorem
+TWICE Option.toList.eq_2 | Init.Data.Option.Attach | [Init.Data.List.TakeDrop] | theorem
+TWICE _private.Init.Data.Array.Basic.0.Array.ofFn.go.congr_simp | Init.Data.Array.OfFn | [Init.Data.Array.Lemmas] | theorem
+TWICE InvImage.eq_1 | Init.Data.String.Iterate | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator] | theorem
+TWICE Nat.lt_wfRel.eq_1 | Init.Data.String.Iterate | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator] | theorem
+TWICE String.pos.congr_simp | Init.Data.String.Search | [Init.Data.String.Lemmas.Basic] | theorem
+TWICE String.Pos.byte.congr_simp | Init.Data.String.Modify | [Init.Data.String.Lemmas.Basic] | theorem
+TWICE InvImage.eq_1 | Init.Data.Iterators.Consumers.Access | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Iterate] | theorem
+TWICE Nat.lt_wfRel.eq_1 | Init.Data.Iterators.Consumers.Access | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Iterate] | theorem
+TWICE WellFounded.extrinsicFix₂.congr_simp | Init.Data.Iterators.Consumers.Access | [Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect] | theorem
+TWICE Std.Iter.step.eq_1 | Init.Data.Iterators.Lemmas.Consumers.Collect | [Init.Data.Range.Polymorphic.RangeIterator] | theorem
+TWICE Std.Iter.toIterM.eq_1 | Init.Data.String.Lemmas.Pattern.Basic | [Init.Data.Range.Polymorphic.RangeIterator] | theorem
+TWICE Std.IterM.step.eq_1 | Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap | [Init.Data.Range.Polymorphic.RangeIterator] | theorem
+TWICE Std.IterM.Step.toPure.eq_1 | Init.Data.Iterators.Lemmas.Consumers.Loop | [Init.Data.Range.Polymorphic.RangeIterator] | theorem
+TWICE String.Slice.Pos.revSkipWhile.induct_unfolding | Init.Data.String.Lemmas.Pattern.Char | [Init.Data.String.Lemmas.Pattern.Pred] | theorem
+TWICE String.Slice.Pos.skipWhile.induct_unfolding | Init.Data.String.Lemmas.Pattern.Char | [Init.Data.String.Lemmas.Pattern.Pred] | theorem
+TWICE String.Slice.Pos.skipWhile._unary.induct_unfolding | Init.Data.String.Lemmas.Pattern.Char | [Init.Data.String.Lemmas.Pattern.Pred] | theorem
+TWICE String.Slice.Pos.revSkipWhile._unary.induct_unfolding | Init.Data.String.Lemmas.Pattern.Char | [Init.Data.String.Lemmas.Pattern.Pred] | theorem
+TWICE String.Slice.Pattern.Internal.memcmpSlice.congr_simp | Init.Data.String.Lemmas.Pattern.String.ForwardPattern | [Init.Data.String.Lemmas.Slice] | theorem
+TWICE String.Slice.Pos.revSkipWhile.induct_unfolding | Init.Data.String.Lemmas.Pattern.String.ForwardPattern | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char] | theorem
+TWICE String.Slice.Pos.skipWhile.induct_unfolding | Init.Data.String.Lemmas.Pattern.String.ForwardPattern | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char] | theorem
+TWICE String.Slice.Pos.skipWhile._unary.induct_unfolding | Init.Data.String.Lemmas.Pattern.String.ForwardPattern | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char] | theorem
+TWICE String.Slice.Pos.revSkipWhile._unary.induct_unfolding | Init.Data.String.Lemmas.Pattern.String.ForwardPattern | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char] | theorem
+TWICE String.Slice.Pattern.Model.split._unary.induct_unfolding | Init.Data.String.Lemmas.Pattern.Split.Char | [Init.Data.String.Lemmas.Pattern.Split.Pred] | theorem
+TWICE String.Slice.Pattern.Model.split.induct_unfolding | Init.Data.String.Lemmas.Pattern.Split.Char | [Init.Data.String.Lemmas.Pattern.Split.Pred] | theorem
+TWICE String.pos.congr_simp | Init.Data.String.Substring | [Init.Data.String.Lemmas.Basic, Init.Data.String.Search] | theorem
+TWICE _private.Init.Data.String.Slice.0.String.Slice.Pos.skipWhile.match_1.congr_eq_1 | Init.Data.String.Lemmas.Pattern.TakeDrop.Basic | [Init.Data.String.Lemmas.Pattern.Pred] | theorem
+TWICE String.Slice.Pos.revSkipWhile.induct_unfolding | Init.Data.String.Lemmas.Pattern.TakeDrop.Basic | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char, Init.Data.String.Lemmas.Pattern.String.ForwardPattern] | theorem
+TWICE String.Slice.Pos.skipWhile.induct_unfolding | Init.Data.String.Lemmas.Pattern.TakeDrop.Basic | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char, Init.Data.String.Lemmas.Pattern.String.ForwardPattern] | theorem
+TWICE _private.Init.Data.String.Slice.0.String.Slice.Pos.skipWhile.match_1.congr_eq_2 | Init.Data.String.Lemmas.Pattern.TakeDrop.Basic | [Init.Data.String.Lemmas.Pattern.Pred] | theorem
+TWICE String.Slice.Pos.skipWhile._unary.induct_unfolding | Init.Data.String.Lemmas.Pattern.TakeDrop.Basic | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char, Init.Data.String.Lemmas.Pattern.String.ForwardPattern] | theorem
+TWICE String.Slice.Pos.revSkipWhile._unary.induct_unfolding | Init.Data.String.Lemmas.Pattern.TakeDrop.Basic | [Init.Data.String.Lemmas.Pattern.Pred, Init.Data.String.Lemmas.Pattern.Char, Init.Data.String.Lemmas.Pattern.String.ForwardPattern] | theorem
+TWICE List.insertIdx.eq_1 | Init.Data.List.Perm | [Init.Data.List.Impl, Init.Data.List.Nat.InsertIdx] | theorem
+TWICE List.foldl.eq_def | Init.Data.List.Perm | [Init.Data.List.MinMaxOn] | theorem
+TWICE List.zipIdx.eq_1 | Init.Data.List.Sort.Lemmas | [Init.Data.List.Impl] | theorem
+TWICE List.zipIdx.eq_def | Init.Data.List.Sort.Lemmas | [Init.Data.List.Impl] | theorem
+TWICE List.zipIdx.eq_2 | Init.Data.List.Sort.Lemmas | [Init.Data.List.Impl] | theorem
+TWICE List.flatMapM.loop.eq_def | Init.Data.List.ControlImpl | [Init.Data.List.Monadic] | theorem
+TWICE List.flatMapM.eq_1 | Init.Data.List.ControlImpl | [Init.Data.List.Monadic] | theorem
+TWICE Vector.swap.congr_simp | Init.Data.Array.QSort.Basic | [Init.Data.Vector.Lemmas] | theorem
+TWICE Array.insertIdx.congr_simp | Init.Data.Array.BinSearch | [Init.Data.List.ToArray] | theorem
+TWICE List.min.congr_simp | Init.Data.Array.Int | [Init.Data.List.MinMax, Init.Data.Array.Nat] | theorem
+TWICE List.max.congr_simp | Init.Data.Array.Int | [Init.Data.List.MinMax, Init.Data.Array.Nat] | theorem
+TWICE InvImage.eq_1 | Init.Data.Slice.Array.Iterator | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Iterate, Init.Data.Iterators.Consumers.Access] | theorem
+TWICE Std.Slice.size.eq_1 | Init.Data.Slice.InternalLemmas | [Init.Data.Array.Subarray] | theorem
+TWICE InvImage.eq_1 | Init.Data.Iterators.Combinators.Monadic.Take | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Iterate, Init.Data.Iterators.Consumers.Access, Init.Data.Slice.Array.Iterator] | theorem
+TWICE Std.IterM.finitelyManySteps.congr_simp | Init.Data.Iterators.Combinators.Monadic.Take | [Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect] | theorem
+TWICE Std.IterM.step.eq_1 | Init.Data.Iterators.Lemmas.Combinators.Monadic.Take | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Init.Data.Iterators.Lemmas.Combinators.Monadic.Take | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap] | theorem
+TWICE Std.IterM.step.eq_1 | Init.Data.Iterators.Lemmas.Producers.Monadic.List | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take] | theorem
+TWICE Std.IterM.toIter.eq_1 | Init.Data.Iterators.Lemmas.Producers.List | [Init.Data.String.Lemmas.Pattern.Basic] | theorem
+TWICE Std.IterM.step.eq_1 | Init.Data.Iterators.Lemmas.Combinators.Monadic.Append | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Producers.Monadic.List] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Init.Data.Iterators.Lemmas.Combinators.Monadic.Append | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take] | theorem
+TWICE InvImage.eq_1 | Init.Data.Iterators.Combinators.Monadic.Attach | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Iterate, Init.Data.Iterators.Consumers.Access, Init.Data.Slice.Array.Iterator, Init.Data.Iterators.Combinators.Monadic.Take] | theorem
+TWICE Nat.lt_wfRel.eq_1 | Init.Data.Iterators.Combinators.Monadic.Attach | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Iterate, Init.Data.Iterators.Consumers.Access] | theorem
+TWICE Std.IterM.finitelyManySkips.congr_simp | Init.Data.Iterators.Combinators.Monadic.Attach | [Init.Data.Iterators.Combinators.Monadic.Take] | theorem
+TWICE Std.IterM.finitelyManySteps.congr_simp | Init.Data.Iterators.Combinators.Monadic.Attach | [Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect, Init.Data.Iterators.Combinators.Monadic.Take] | theorem
+TWICE Std.IterM.step.eq_1 | Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Producers.Monadic.List, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append] | theorem
+TWICE Std.Iter.step.eq_1 | Init.Data.Iterators.Lemmas.Combinators.FlatMap | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Consumers.Collect] | theorem
+TWICE Std.PRange.UpwardEnumerable.LE.eq_1 | Init.Data.Range.Polymorphic.Fin | [Init.Data.Range.Polymorphic.Map] | theorem
+TWICE Std.PRange.UpwardEnumerable.LT.eq_1 | Init.Data.Range.Polymorphic.Fin | [Init.Data.Range.Polymorphic.Map] | theorem
+TWICE Std.PRange.UpwardEnumerable.LE.eq_1 | Init.Data.Range.Polymorphic.Int | [Init.Data.Range.Polymorphic.Map, Init.Data.Range.Polymorphic.Fin] | theorem
+TWICE Std.PRange.UpwardEnumerable.LT.eq_1 | Init.Data.Range.Polymorphic.Int | [Init.Data.Range.Polymorphic.Map, Init.Data.Range.Polymorphic.Fin] | theorem
+TWICE Std.PRange.UpwardEnumerable.LE.eq_1 | Init.Data.Range.Polymorphic.BitVec | [Init.Data.Range.Polymorphic.Map, Init.Data.Range.Polymorphic.Fin, Init.Data.Range.Polymorphic.Int] | theorem
+TWICE Std.PRange.UpwardEnumerable.LT.eq_1 | Init.Data.Range.Polymorphic.BitVec | [Init.Data.Range.Polymorphic.Map, Init.Data.Range.Polymorphic.Fin, Init.Data.Range.Polymorphic.Int] | theorem
+TWICE BitVec.ofNatLT.congr_simp | Init.Data.Range.Polymorphic.UInt | [Init.Data.BitVec.Bootstrap] | theorem
+TWICE Eq.congr_simp | Init.Data.Dyadic.Basic | [Init.Data.Nat.Fold] | theorem
+TWICE Classical.choice.congr_simp | Init.While | [Init.Data.Option.Lemmas] | theorem
+TWICE Exists.choose.congr_simp | Init.While | [Init.Control.Lawful.Lemmas, Init.Data.Range.Polymorphic.UpwardEnumerable] | theorem
+TWICE UInt16.toNat.eq_1 | Init.SizeOfLemmas | [Init.Data.UInt.Lemmas] | theorem
+TWICE UInt64.toNat.eq_1 | Init.SizeOfLemmas | [Init.Data.UInt.Lemmas] | theorem
+TWICE USize.toNat.eq_1 | Init.SizeOfLemmas | [Init.Data.UInt.Lemmas] | theorem
+TWICE UInt32.toNat.eq_1 | Init.SizeOfLemmas | [Init.Data.UInt.Lemmas] | theorem
+TWICE UInt8.toNat.eq_1 | Init.SizeOfLemmas | [Init.Data.UInt.Lemmas] | theorem
+TWICE Array.anyM.loop.congr_simp | Init.Internal.Order.Lemmas | [Init.Data.Array.Lemmas] | theorem
+TWICE Array.foldlM.loop.eq_1 | Init.Internal.Order.Lemmas | [Init.Data.Array.Lemmas] | theorem
+TWICE _private.Init.Data.Array.Basic.0.Array.findSomeRevM?.find.congr_simp | Init.Internal.Order.Lemmas | [Init.Data.List.ToArray] | theorem
+TWICE False.elim.congr_simp | Std.Data.DTreeMap.Internal.Balancing | [Init.Data.Fin.Lemmas, Init.Data.String.Basic] | theorem
+TWICE cast.congr_simp | Std.Data.DTreeMap.Internal.Operations | [Init.Data.Fin.Lemmas, Init.Data.Fin.Iterate, Init.Data.Iterators.Basic] | theorem
+TWICE String.Pos.Raw.atEnd.eq_1 | Lean.Parser.Types | [Init.Data.String.Iterator] | theorem
+TWICE String.rawEndPos.eq_1 | Lean.Parser.Types | [Init.Data.String.Iterator] | theorem
+TWICE Eq.ndrec_symm.congr_simp | Lean.Compiler.NameMangling | [Init.Grind.Ring.CommSolver, Init.Grind.Ordered.Linarith] | theorem
+TWICE cast.congr_simp | Std.Data.Internal.List.Associative | [Init.Data.Fin.Lemmas, Init.Data.Fin.Iterate, Init.Data.Iterators.Basic, Std.Data.DTreeMap.Internal.Operations] | theorem
+TWICE InvImage.eq_1 | Std.Data.Iterators.Combinators.Monadic.StepSize | [Init.Data.String.Pattern.Basic, Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Iterate, Init.Data.Iterators.Consumers.Access, Init.Data.Slice.Array.Iterator, Init.Data.Iterators.Combinators.Monadic.Take, Init.Data.Iterators.Combinators.Monadic.Attach] | theorem
+TWICE Std.IterM.IsPlausibleSkipSuccessorOf.eq_1 | Std.Data.Iterators.Combinators.Monadic.StepSize | [Init.Data.Range.Polymorphic.RangeIterator] | theorem
+TWICE Std.IterM.finitelyManySkips.congr_simp | Std.Data.Iterators.Combinators.Monadic.StepSize | [Init.Data.Iterators.Combinators.Monadic.Take, Init.Data.Iterators.Combinators.Monadic.Attach] | theorem
+TWICE Std.IterM.finitelyManySteps.congr_simp | Std.Data.Iterators.Combinators.Monadic.StepSize | [Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect, Init.Data.Iterators.Combinators.Monadic.Take, Init.Data.Iterators.Combinators.Monadic.Attach] | theorem
+TWICE Id.run.eq_1 | Std.Do.WP.SimpLemmas | [Init.Data.List.Scan.Lemmas] | theorem
+TWICE Function.Injective.eq_1 | Mathlib.Logic.Function.Basic | [Mathlib.Data.Nat.Basic] | theorem
+TWICE modify.eq_1 | Batteries.Control.LawfulMonadState | [Std.Do.Triple.SpecLemmas] | theorem
+TWICE getModify.eq_1 | Batteries.Control.LawfulMonadState | [Std.Do.Triple.SpecLemmas] | theorem
+TWICE forall_const._simp_2 | Mathlib.Tactic.Attr.Core | [Mathlib.Tactic.Push] | theorem
+TWICE Std.DHashMap.Internal.Raw₀.modify.congr_simp | Std.Data.DHashMap.Internal.Model | [Std.Data.DHashMap.Internal.Raw] | theorem
+TWICE Std.DHashMap.Internal.Raw₀.getD.congr_simp | Std.Data.DHashMap.Internal.Model | [Std.Data.DHashMap.Internal.Raw] | theorem
+TWICE Std.DHashMap.Internal.Raw₀.get!.congr_simp | Std.Data.DHashMap.Internal.Model | [Std.Data.DHashMap.Internal.Raw] | theorem
+TWICE Std.DHashMap.Internal.Raw₀.alter.congr_simp | Std.Data.DHashMap.Internal.Model | [Std.Data.DHashMap.Internal.Raw] | theorem
+TWICE Std.DHashMap.Internal.Raw₀.get?.congr_simp | Std.Data.DHashMap.Internal.WF | [Std.Data.DHashMap.Internal.Raw] | theorem
+TWICE Std.DHashMap.Internal.Raw₀.beq.congr_simp | Std.Data.DHashMap.Internal.RawLemmas | [Std.Data.DHashMap.Internal.Raw] | theorem
+TWICE Std.IterM.IsPlausibleSkipSuccessorOf.eq_1 | Std.Data.Iterators.Combinators.Monadic.Drop | [Init.Data.Range.Polymorphic.RangeIterator, Std.Data.Iterators.Combinators.Monadic.StepSize] | theorem
+TWICE Exists.choose.congr_simp | Std.Data.Iterators.Lemmas.Equivalence.HetT | [Init.Control.Lawful.Lemmas, Init.Data.Range.Polymorphic.UpwardEnumerable, Init.While] | theorem
+TWICE Quot.lift.congr_simp | Std.Data.Iterators.Lemmas.Equivalence.StepCongr | [Init.Grind.Ring.Envelope, Init.Grind.Module.Envelope] | theorem
+TWICE Std.Internal.List.beqModel.congr_simp | Std.Data.DTreeMap.Internal.Lemmas | [Std.Data.DHashMap.Internal.RawLemmas] | theorem
+TWICE Quotient.mk.eq_1 | Std.Data.ExtDTreeMap.Lemmas | [Std.Data.ExtDHashMap.Lemmas] | theorem
+TWICE Std.IterM.step.eq_1 | Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Producers.Monadic.List, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift] | theorem
+TWICE Std.IterM.step.eq_1 | Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Producers.Monadic.List, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift, Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift, Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile] | theorem
+TWICE Std.IterM.step.eq_1 | Std.Data.Iterators.Lemmas.Combinators.Monadic.DropWhile | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Producers.Monadic.List, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift, Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile, Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Std.Data.Iterators.Lemmas.Combinators.Monadic.DropWhile | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift, Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile, Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop] | theorem
+TWICE Std.IterStep.bundledQuotient.eq_1 | Std.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap | [Std.Data.Iterators.Lemmas.Consumers.Monadic.Collect] | theorem
+TWICE Std.IterM.Equiv.congr_simp | Std.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap | [Std.Data.Iterators.Lemmas.Consumers.Monadic.Collect] | theorem
+TWICE Std.IterM.step.eq_1 | Std.Data.Iterators.Lemmas.Combinators.Monadic.Zip | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Producers.Monadic.List, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift, Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile, Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop, Std.Data.Iterators.Lemmas.Combinators.Monadic.DropWhile] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Std.Data.Iterators.Lemmas.Combinators.Monadic.Zip | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift, Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile, Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop, Std.Data.Iterators.Lemmas.Combinators.Monadic.DropWhile] | theorem
+TWICE Std.IterM.toIter.eq_1 | Std.Data.Iterators.Lemmas.Combinators.Zip | [Init.Data.String.Lemmas.Pattern.Basic, Init.Data.Iterators.Lemmas.Producers.List] | theorem
+TWICE Std.Iter.toIterM.eq_1 | Std.Data.Iterators.Lemmas.Combinators.Zip | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Lemmas.Pattern.Basic] | theorem
+TWICE Std.PlausibleIterStep.yield.congr_simp | Std.Data.Iterators.Lemmas.Producers.Monadic.Array | [Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap, Init.Data.Iterators.Lemmas.Combinators.Monadic.Take, Init.Data.Iterators.Lemmas.Combinators.Monadic.Append, Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift, Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile, Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop, Std.Data.Iterators.Lemmas.Combinators.Monadic.DropWhile, Std.Data.Iterators.Lemmas.Combinators.Monadic.Zip] | theorem
+TWICE Std.Iter.toArray.eq_1 | Std.Data.Iterators.Lemmas.Producers.Array | [Init.Data.Iterators.Lemmas.Combinators.FlatMap] | theorem
+TWICE Std.Iter.toList.eq_1 | Std.Data.Iterators.Lemmas.Producers.Array | [Init.Data.Iterators.Lemmas.Combinators.FlatMap] | theorem
+TWICE Std.IterM.toIter.eq_1 | Std.Data.Iterators.Lemmas.Producers.Repeat | [Init.Data.String.Lemmas.Pattern.Basic, Init.Data.Iterators.Lemmas.Producers.List, Std.Data.Iterators.Lemmas.Combinators.Zip] | theorem
+TWICE Nat.repeat.eq_def | Std.Data.Iterators.Lemmas.Producers.Repeat | [Init.Data.String.Length] | theorem
+TWICE Std.Iter.toIterM.eq_1 | Std.Data.Iterators.Lemmas.Producers.Repeat | [Init.Data.Range.Polymorphic.RangeIterator, Init.Data.String.Lemmas.Pattern.Basic, Std.Data.Iterators.Lemmas.Combinators.Zip] | theorem
+TWICE Nat.repeat.eq_1 | Std.Data.Iterators.Lemmas.Producers.Repeat | [Init.Data.String.Length] | theorem
+TWICE Nat.repeat.eq_2 | Std.Data.Iterators.Lemmas.Producers.Repeat | [Init.Data.String.Length] | theorem
+TWICE DFunLike.coe.hcongr_6 | Mathlib.Algebra.Group.Hom.Defs | [Mathlib.Logic.Equiv.Defs] | theorem
+TWICE StrictMono.eq_1 | Mathlib.Data.Set.Order | [Mathlib.Order.WithBot] | theorem
+TWICE CovBy.eq_1 | Mathlib.Data.Prod.Lex | [Mathlib.Order.Cover] | theorem
+TWICE Subtype.map.congr_simp | Mathlib.Data.List.Basic | [Mathlib.Data.Set.Image] | theorem
+TWICE Subtype.map.eq_1 | Mathlib.Data.List.Basic | [Mathlib.Data.Set.Image] | theorem
+TWICE Function.Bijective.eq_1 | Mathlib.Data.List.Basic | [Mathlib.Data.Set.Operations] | theorem
+TWICE GetElem.getElem.hcongr_8 | Mathlib.Data.List.InsertIdx | [Batteries.Data.List.Lemmas] | theorem
+TWICE Ne.eq_def | Mathlib.Data.List.Nodup | [Mathlib.Order.Basic] | theorem
+TWICE List.getLast.hcongr_3 | Mathlib.Data.List.Induction | [Mathlib.Data.List.Basic] | theorem
+TWICE List.getLast.hcongr_3 | Mathlib.Data.List.Flatten | [Mathlib.Data.List.Basic, Mathlib.Data.List.Induction] | theorem
+TWICE List.head.hcongr_3 | Mathlib.Data.List.Flatten | [Mathlib.Data.List.Basic] | theorem
+TWICE Equiv.subtypeUnivEquiv.congr_simp | Mathlib.Algebra.BigOperators.Group.Finset.Defs | [Mathlib.Order.RelIso.Set] | theorem
+TWICE Function.onFun.eq_1 | Mathlib.Data.Finset.Sigma | [Mathlib.Algebra.BigOperators.Group.Finset.Basic] | theorem
+TWICE Fin.val.hcongr_2 | Mathlib.Data.Fin.SuccPred | [Batteries.Data.List.Count] | theorem
+TWICE Fin.mk.hcongr_3 | Mathlib.Data.Fin.Tuple.Basic | [Mathlib.Data.List.Basic] | theorem
+TWICE Finset.image.eq_1 | Mathlib.Data.Fintype.Basic | [Mathlib.Data.Finset.Card] | theorem
+TWICE Finset.map.eq_1 | Mathlib.Data.Fintype.Basic | [Mathlib.Data.Finset.Fold] | theorem
+TWICE StrictAnti.eq_1 | Mathlib.Data.List.Sort | [Mathlib.Data.Set.Order] | theorem
+TWICE StrictMono.eq_1 | Mathlib.Data.List.Sort | [Mathlib.Order.WithBot, Mathlib.Data.Set.Order] | theorem
+TWICE OrderEmbedding.ofMapLEIff.congr_simp | Mathlib.Data.List.NodupEquivFin | [Mathlib.Data.Finset.Option] | theorem
+TWICE Quotient.mk.eq_1 | Mathlib.Data.Setoid.Basic | [Std.Data.ExtDHashMap.Lemmas, Std.Data.ExtDTreeMap.Lemmas] | theorem
+TWICE guard.eq_1 | Mathlib.Control.Basic | [Mathlib.Data.Option.Basic] | theorem
+TWICE List.revzip.eq_1 | Mathlib.Data.List.Zip | [Mathlib.Data.List.Sublists] | theorem
+TWICE Multiset.pmap.congr_simp | Mathlib.Data.Finset.Powerset | [Mathlib.Data.Fintype.EquivFin] | theorem
+TWICE OneHom.mk.congr_simp | Mathlib.Algebra.Group.Units.Equiv | [Mathlib.Algebra.Group.Equiv.TypeTags] | theorem
+TWICE MonoidHom.mk.congr_simp | Mathlib.Algebra.Group.Units.Equiv | [Mathlib.Algebra.Group.Equiv.TypeTags] | theorem
+TWICE Set.MapsTo.eq_1 | Mathlib.Order.ScottContinuity | [Mathlib.Data.Finset.Image] | theorem
+TWICE Function.Surjective.eq_1 | Mathlib.Algebra.GroupWithZero.WithZero | [Mathlib.Data.Sigma.Basic] | theorem
+TWICE MulEquiv.mk.congr_simp | Mathlib.Algebra.GroupWithZero.WithZero | [Mathlib.Algebra.Group.End] | theorem
+TWICE MulEquiv.mk.congr_simp | Mathlib.Algebra.Ring.Equiv | [Mathlib.Algebra.Group.End, Mathlib.Algebra.GroupWithZero.WithZero] | theorem
+TWICE Set.MapsTo.eq_1 | Mathlib.Order.Filter.Tendsto | [Mathlib.Data.Finset.Image, Mathlib.Order.ScottContinuity] | theorem
+TWICE MonotoneOn.eq_1 | Mathlib.Data.Set.Monotone | [Mathlib.Data.Set.Order] | theorem
+TWICE StrictMono.eq_1 | Mathlib.Data.Set.Monotone | [Mathlib.Order.WithBot, Mathlib.Data.Set.Order, Mathlib.Data.List.Sort] | theorem
+TWICE StrictMonoOn.eq_1 | Mathlib.Data.Set.Monotone | [Mathlib.Data.Set.Order] | theorem
+TWICE Filter.Tendsto.eq_1 | Mathlib.Order.Filter.Bases.Basic | [Mathlib.Order.Filter.Tendsto] | theorem
+TWICE Quotient.lift.congr_simp | Mathlib.ModelTheory.DirectLimit | [Std.Data.ExtDHashMap.Lemmas] | theorem
+TWICE MulEquivClass.toMulEquiv.congr_simp | Mathlib.Algebra.Ring.Divisibility.Basic | [Mathlib.Algebra.Order.Hom.Monoid] | theorem
+TWICE Set.EqOn.eq_1 | Mathlib.Algebra.Notation.Support | [Mathlib.Data.Set.Prod] | theorem
+TWICE cmp.congr_simp | Mathlib.Order.CountableDenseLinearOrder | [Mathlib.SetTheory.Ordinal.Veblen] | theorem
+TWICE OriginalProblems.Degrees.W.eq_1 | Proofs.N38.Jump | [Proofs.N33.Basic] | theorem
+TWICE OriginalProblems.Degrees.W.eq_1 | Proofs.N36.Iii14 | [Proofs.N33.Basic, Proofs.N38.Jump] | theorem
+TWICE OneHom.mk.congr_simp | Mathlib.Algebra.Algebra.Defs | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv] | theorem
+TWICE MonoidHom.mk.congr_simp | Mathlib.Algebra.Algebra.Defs | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv] | theorem
+TWICE MulEquivClass.toMulEquiv.congr_simp | Mathlib.GroupTheory.Submonoid.Center | [Mathlib.Algebra.Order.Hom.Monoid, Mathlib.Algebra.Ring.Divisibility.Basic] | theorem
+TWICE OneHom.mk.congr_simp | Mathlib.Algebra.FreeMonoid.Basic | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs] | theorem
+TWICE MonoidHom.mk.congr_simp | Mathlib.Algebra.FreeMonoid.Basic | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs] | theorem
+TWICE Int.natMod.eq_1 | Mathlib.Algebra.Group.Submonoid.Membership | [Mathlib.Logic.Equiv.Fin.Basic] | theorem
+TWICE Setoid.mk.congr_simp | Mathlib.Algebra.GroupWithZero.NonZeroDivisors | [Mathlib.Data.Setoid.Basic] | theorem
+TWICE Equiv.subtypeQuotientEquivQuotientSubtype.congr_simp | Mathlib.Algebra.GroupWithZero.NonZeroDivisors | [Mathlib.Data.Fintype.Quotient] | theorem
+TWICE AddHom.mk.congr_simp | Mathlib.Algebra.Module.Submodule.Equiv | [Mathlib.Algebra.Module.Equiv.Basic] | theorem
+TWICE LinearMap.mk.congr_simp | Mathlib.Algebra.Module.Submodule.Equiv | [Mathlib.Algebra.Module.Equiv.Basic] | theorem
+TWICE SetLike.instMembership.hcongr_3 | Mathlib.Order.SupIndep | [Mathlib.Data.Fintype.Pi] | theorem
+TWICE Finset.instSetLike.hcongr_1 | Mathlib.Order.SupIndep | [Mathlib.Data.Fintype.Pi] | theorem
+TWICE Eq.mpr.congr_simp | Mathlib.CategoryTheory.EqToHom | [Mathlib.Logic.Equiv.Basic] | theorem
+TWICE Eq.mpr.congr_simp | Mathlib.Combinatorics.Quiver.Push | [Mathlib.Logic.Equiv.Basic, Mathlib.CategoryTheory.EqToHom] | theorem
+TWICE PLift.up.congr_simp | Mathlib.CategoryTheory.Discrete.Basic | [Mathlib.Data.Fintype.Basic] | theorem
+TWICE Set.MapsTo.eq_1 | Mathlib.Algebra.Order.Interval.Set.Monoid | [Mathlib.Data.Finset.Image, Mathlib.Order.ScottContinuity, Mathlib.Order.Filter.Tendsto] | theorem
+TWICE Filter.pi.eq_1 | Mathlib.Order.Filter.Pi | [Mathlib.Order.Filter.Ker] | theorem
+TWICE Filter.Tendsto.eq_1 | Mathlib.Topology.Basic | [Mathlib.Order.Filter.Tendsto, Mathlib.Order.Filter.Bases.Basic] | theorem
+TWICE Set.restrict.eq_1 | Mathlib.Topology.Constructions | [Mathlib.Data.Set.Monotone] | theorem
+TWICE Quotient.lift.congr_simp | Mathlib.Topology.Connected.Clopen | [Std.Data.ExtDHashMap.Lemmas, Mathlib.ModelTheory.DirectLimit] | theorem
+TWICE OneHom.mk.congr_simp | Mathlib.Topology.Algebra.Constructions | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs, Mathlib.Algebra.FreeMonoid.Basic] | theorem
+TWICE MonoidHom.mk.congr_simp | Mathlib.Topology.Algebra.Constructions | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs, Mathlib.Algebra.FreeMonoid.Basic] | theorem
+TWICE ZeroHom.mk.congr_simp | Mathlib.Analysis.Normed.Group.Seminorm | [Mathlib.Algebra.Group.Equiv.TypeTags] | theorem
+TWICE AddEquiv.mk.congr_simp | Mathlib.Algebra.Group.Finsupp | [Mathlib.Algebra.Module.Equiv.Basic] | theorem
+TWICE AddMonoidHom.mk.congr_simp | Mathlib.Algebra.BigOperators.Finsupp.Basic | [Mathlib.Algebra.Group.Equiv.TypeTags] | theorem
+TWICE ZeroHom.mk.congr_simp | Mathlib.Algebra.BigOperators.Finsupp.Basic | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Analysis.Normed.Group.Seminorm] | theorem
+TWICE Ne.eq_1 | Lean.Elab.Tactic.Omega.MinNatAbs | [Init.Data.Int.Lemmas] | theorem
+TWICE Nonempty.some.congr_simp | Mathlib.Order.SuccPred.LinearLocallyFinite | [Mathlib.ModelTheory.Semantics] | theorem
+TWICE Lean.Grind.instToIntFinCoOfNatIntCast.hcongr_1 | Mathlib.Data.List.Permutation | [Mathlib.Data.Fin.SuccPred] | theorem
+TWICE Lean.Grind.ToInt.toInt.hcongr_4 | Mathlib.Data.List.Permutation | [Mathlib.Data.Fin.SuccPred] | theorem
+TWICE Function.onFun.eq_1 | Mathlib.Data.List.Permutation | [Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Finset.Sigma] | theorem
+TWICE Function.IsFixedPt.eq_1 | Mathlib.Dynamics.PeriodicPts.Defs | [Mathlib.Order.OmegaCompletePartialOrder] | theorem
+TWICE Con.mk.congr_simp | Mathlib.GroupTheory.QuotientGroup.Defs | [Mathlib.RingTheory.TwoSidedIdeal.Basic] | theorem
+TWICE Quotient.lift.congr_simp | Mathlib.GroupTheory.Coset.Basic | [Std.Data.ExtDHashMap.Lemmas, Mathlib.ModelTheory.DirectLimit, Mathlib.Topology.Connected.Clopen] | theorem
+TWICE OneHom.mk.congr_simp | Mathlib.Algebra.Group.Graph | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs, Mathlib.Algebra.FreeMonoid.Basic, Mathlib.Topology.Algebra.Constructions] | theorem
+TWICE MonoidHom.mk.congr_simp | Mathlib.Algebra.Group.Graph | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs, Mathlib.Algebra.FreeMonoid.Basic, Mathlib.Topology.Algebra.Constructions] | theorem
+TWICE AddHom.mk.congr_simp | Mathlib.LinearAlgebra.Finsupp.Defs | [Mathlib.Algebra.Module.Equiv.Basic, Mathlib.Algebra.Module.Submodule.Equiv] | theorem
+TWICE LinearMap.mk.congr_simp | Mathlib.LinearAlgebra.Finsupp.Defs | [Mathlib.Algebra.Module.Equiv.Basic, Mathlib.Algebra.Module.Submodule.Equiv] | theorem
+TWICE Set.Nonempty.some.congr_simp | Mathlib.Topology.Order.LiminfLimsup | [Mathlib.Order.Interval.Set.OrdConnectedComponent] | theorem
+TWICE IsRelPrime.eq_1 | Mathlib.Data.Nat.GCD.Basic | [Mathlib.Algebra.GroupWithZero.Associated] | theorem
+TWICE Ne.eq_def | Mathlib.Data.Seq.Defs | [Mathlib.Order.Basic, Mathlib.Data.List.Nodup] | theorem
+TWICE Prod.swap.eq_1 | Mathlib.NumberTheory.Divisors | [Mathlib.Order.Filter.Prod] | theorem
+TWICE Nat.castEmbedding.congr_simp | Mathlib.NumberTheory.Divisors | [Mathlib.Data.Int.Interval] | theorem
+TWICE RingHom.mk.congr_simp | Mathlib.Data.ZMod.Basic | [Mathlib.Algebra.Algebra.Defs] | theorem
+TWICE MonoidWithZeroHom.mk.congr_simp | Mathlib.Data.Complex.Basic | [Mathlib.Analysis.Real.Sqrt] | theorem
+TWICE DistribSMul.toLinearMap.congr_simp | Mathlib.Algebra.Algebra.Opposite | [Mathlib.Algebra.Module.Submodule.Invariant] | theorem
+TWICE LinearEquiv.restrictScalars.congr_simp | Mathlib.LinearAlgebra.Basis.Defs | [Mathlib.Algebra.Algebra.Equiv] | theorem
+TWICE AddMonoidHom.mk.congr_simp | Mathlib.Data.DFinsupp.BigOperators | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.BigOperators.Finsupp.Basic] | theorem
+TWICE ZeroHom.mk.congr_simp | Mathlib.Data.DFinsupp.BigOperators | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Analysis.Normed.Group.Seminorm, Mathlib.Algebra.BigOperators.Finsupp.Basic] | theorem
+TWICE LinearMap.restrictScalars.congr_simp | Mathlib.LinearAlgebra.BilinearMap | [Mathlib.LinearAlgebra.Finsupp.LinearCombination] | theorem
+TWICE Finsupp.linearEquivFunOnFinite.congr_simp | Mathlib.LinearAlgebra.LinearIndependent.Defs | [Mathlib.LinearAlgebra.Basis.Defs] | theorem
+TWICE Function.Embedding.subtype.eq_1 | Mathlib.LinearAlgebra.LinearIndependent.Defs | [Mathlib.Topology.Algebra.InfiniteSum.Defs] | theorem
+TWICE AddSubmonoid.comap.congr_simp | Mathlib.LinearAlgebra.DFinsupp | [Mathlib.Algebra.Order.Star.Basic] | theorem
+TWICE DistribSMul.toLinearMap.congr_simp | Mathlib.Algebra.Module.Submodule.Finsupp | [Mathlib.Algebra.Module.Submodule.Invariant, Mathlib.Algebra.Algebra.Opposite] | theorem
+TWICE NonUnitalAlgHom.comp.congr_simp | Mathlib.Algebra.Star.StarAlgHom | [Mathlib.Algebra.Algebra.NonUnitalSubalgebra] | theorem
+TWICE AddMonoidHom.mk.congr_simp | Mathlib.Algebra.Group.AddChar | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.BigOperators.Finsupp.Basic, Mathlib.Data.DFinsupp.BigOperators] | theorem
+TWICE ZeroHom.mk.congr_simp | Mathlib.Algebra.Group.AddChar | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Analysis.Normed.Group.Seminorm, Mathlib.Algebra.BigOperators.Finsupp.Basic, Mathlib.Data.DFinsupp.BigOperators] | theorem
+TWICE AddEquiv.mk.congr_simp | Mathlib.Algebra.DirectSum.Basic | [Mathlib.Algebra.Module.Equiv.Basic, Mathlib.Algebra.Group.Finsupp] | theorem
+TWICE RingHom.mk.congr_simp | Mathlib.GroupTheory.FreeAbelianGroup | [Mathlib.Algebra.Algebra.Defs, Mathlib.Data.ZMod.Basic] | theorem
+TWICE DistribMulAction.toLinearEquiv.congr_simp | Mathlib.LinearAlgebra.Matrix.ToLin | [Mathlib.Topology.Algebra.Module.Equiv] | theorem
+TWICE Nat.factorial.eq_2 | Mathlib.Analysis.Complex.Exponential | [Mathlib.Data.List.Permutation] | theorem
+TWICE Nat.factorial.eq_1 | Mathlib.Analysis.Complex.Exponential | [Mathlib.Data.List.Permutation] | theorem
+TWICE Nat.factorial.eq_def | Mathlib.Analysis.Complex.Exponential | [Mathlib.Data.List.Permutation] | theorem
+TWICE Nat.factorial.eq_2 | Mathlib.Data.Nat.Factorial.BigOperators | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential] | theorem
+TWICE Nat.factorial.eq_1 | Mathlib.Data.Nat.Factorial.BigOperators | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential] | theorem
+TWICE Nat.factorial.eq_def | Mathlib.Data.Nat.Factorial.BigOperators | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential] | theorem
+TWICE Finsupp.equivFunOnFinite.congr_simp | Mathlib.Data.Finsupp.Multiset | [Mathlib.LinearAlgebra.Finsupp.LinearCombination] | theorem
+TWICE AddMonoidHom.mk'.congr_simp | Mathlib.Topology.Instances.AddCircle.Real | [Mathlib.Analysis.Normed.Group.Hom] | theorem
+TWICE LinearEquiv.ofEq.congr_simp | Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic | [Mathlib.LinearAlgebra.Basis.Basic] | theorem
+TWICE Prod.swap.eq_1 | Mathlib.LinearAlgebra.LinearPMap | [Mathlib.Order.Filter.Prod, Mathlib.NumberTheory.Divisors] | theorem
+TWICE DistribSMul.toLinearMap.congr_simp | Mathlib.LinearAlgebra.AffineSpace.Pointwise | [Mathlib.Algebra.Module.Submodule.Invariant, Mathlib.Algebra.Algebra.Opposite, Mathlib.Algebra.Module.Submodule.Finsupp] | theorem
+TWICE DistribMulAction.toLinearEquiv.congr_simp | Mathlib.LinearAlgebra.AffineSpace.Basis | [Mathlib.Topology.Algebra.Module.Equiv, Mathlib.LinearAlgebra.Matrix.ToLin] | theorem
+TWICE Finsupp.equivFunOnFinite.congr_simp | Mathlib.LinearAlgebra.Finsupp.Pi | [Mathlib.LinearAlgebra.Finsupp.LinearCombination, Mathlib.Data.Finsupp.Multiset] | theorem
+TWICE nhdsKer.eq_1 | Mathlib.Topology.NhdsKer | [Mathlib.Topology.Separation.Regular] | theorem
+TWICE toContinuousMap.congr_simp | Mathlib.Topology.ContinuousMap.Star | [Mathlib.Topology.Sets.Opens] | theorem
+TWICE List.alternatingSum.eq_3 | Mathlib.Data.Nat.Digits.Lemmas | [Mathlib.Algebra.BigOperators.Fin] | theorem
+TWICE List.alternatingSum.eq_1 | Mathlib.Data.Nat.Digits.Lemmas | [Mathlib.Algebra.BigOperators.Fin] | theorem
+TWICE List.alternatingSum.eq_2 | Mathlib.Data.Nat.Digits.Lemmas | [Mathlib.Algebra.BigOperators.Fin] | theorem
+TWICE List.alternatingSum.eq_def | Mathlib.Data.Nat.Digits.Lemmas | [Mathlib.Algebra.BigOperators.Fin] | theorem
+TWICE Nat.factorial.eq_2 | Mathlib.Data.Nat.Multiplicity | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential, Mathlib.Data.Nat.Factorial.BigOperators] | theorem
+TWICE Nat.factorial.eq_1 | Mathlib.Data.Nat.Multiplicity | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential, Mathlib.Data.Nat.Factorial.BigOperators] | theorem
+TWICE Nat.factorial.eq_def | Mathlib.Data.Nat.Multiplicity | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential, Mathlib.Data.Nat.Factorial.BigOperators] | theorem
+TWICE RingHom.mk.congr_simp | Mathlib.Algebra.MonoidAlgebra.MapDomain | [Mathlib.Algebra.Algebra.Defs, Mathlib.Data.ZMod.Basic, Mathlib.GroupTheory.FreeAbelianGroup] | theorem
+TWICE Finsupp.equivFunOnFinite.congr_simp | Mathlib.Data.Finsupp.Fin | [Mathlib.LinearAlgebra.Finsupp.LinearCombination, Mathlib.Data.Finsupp.Multiset, Mathlib.LinearAlgebra.Finsupp.Pi] | theorem
+TWICE IsScalarTower.toAlgHom.congr_simp | Mathlib.Algebra.MvPolynomial.Equiv | [Mathlib.Algebra.Algebra.Subalgebra.Tower] | theorem
+TWICE AddSubmonoid.map.congr_simp | Mathlib.GroupTheory.Finiteness | [Mathlib.Algebra.Order.Star.Basic] | theorem
+TWICE Con.mk.congr_simp | Mathlib.GroupTheory.MonoidLocalization.Basic | [Mathlib.RingTheory.TwoSidedIdeal.Basic, Mathlib.GroupTheory.QuotientGroup.Defs] | theorem
+TWICE OneHom.mk.congr_simp | Mathlib.GroupTheory.MonoidLocalization.Basic | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs, Mathlib.Algebra.FreeMonoid.Basic, Mathlib.Topology.Algebra.Constructions, Mathlib.Algebra.Group.Graph] | theorem
+TWICE MulEquivClass.toMulEquiv.congr_simp | Mathlib.GroupTheory.MonoidLocalization.Basic | [Mathlib.Algebra.Order.Hom.Monoid, Mathlib.Algebra.Ring.Divisibility.Basic, Mathlib.GroupTheory.Submonoid.Center] | theorem
+TWICE MonoidHom.mk.congr_simp | Mathlib.GroupTheory.MonoidLocalization.Basic | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Algebra.Group.Units.Equiv, Mathlib.Algebra.Algebra.Defs, Mathlib.Algebra.FreeMonoid.Basic, Mathlib.Topology.Algebra.Constructions, Mathlib.Algebra.Group.Graph] | theorem
+TWICE AddEquivClass.toAddEquiv.congr_simp | Mathlib.LinearAlgebra.Dimension.Basic | [Mathlib.LinearAlgebra.FreeModule.Basic] | theorem
+TWICE LinearMap.restrictScalars.congr_simp | Mathlib.Algebra.Module.LocalizedModule.Basic | [Mathlib.LinearAlgebra.Finsupp.LinearCombination, Mathlib.LinearAlgebra.BilinearMap] | theorem
+TWICE IsScalarTower.toAlgHom.congr_simp | Mathlib.Algebra.Module.LocalizedModule.IsLocalization | [Mathlib.Algebra.Algebra.Subalgebra.Tower, Mathlib.Algebra.MvPolynomial.Equiv] | theorem
+TWICE AlgEquiv.ofLinearEquiv.congr_simp | Mathlib.RingTheory.IsTensorProduct | [Mathlib.LinearAlgebra.Matrix.ToLin] | theorem
+TWICE AddEquivClass.toAddEquiv.congr_simp | Mathlib.RingTheory.IsTensorProduct | [Mathlib.LinearAlgebra.FreeModule.Basic, Mathlib.LinearAlgebra.Dimension.Basic] | theorem
+TWICE Nat.castEmbedding.congr_simp | Mathlib.Algebra.Polynomial.Laurent | [Mathlib.Data.Int.Interval, Mathlib.NumberTheory.Divisors] | theorem
+TWICE OrderIso.symm.eq_1 | Mathlib.Order.Fin.Tuple | [Mathlib.Data.Fintype.Fin] | theorem
+TWICE Quot.map.congr_simp | Mathlib.Data.Sym.Sym2 | [Mathlib.GroupTheory.FreeGroup.Basic] | theorem
+TWICE Trunc.lift.congr_simp | Mathlib.Algebra.Order.Antidiag.Pi | [Mathlib.Data.DFinsupp.BigOperators] | theorem
+TWICE Equiv.subtypeCongr.eq_1 | Mathlib.Logic.Equiv.Fintype | [Mathlib.ModelTheory.Fraisse] | theorem
+TWICE IsNilpotent.eq_1 | Mathlib.RingTheory.Nilpotent.Basic | [Mathlib.RingTheory.Ideal.Operations] | theorem
+TWICE DistribSMul.toLinearMap.congr_simp | Mathlib.Algebra.Polynomial.HasseDeriv | [Mathlib.Algebra.Module.Submodule.Invariant, Mathlib.Algebra.Algebra.Opposite, Mathlib.Algebra.Module.Submodule.Finsupp, Mathlib.LinearAlgebra.AffineSpace.Pointwise] | theorem
+TWICE AlgEquiv.restrictScalars.congr_simp | Mathlib.RingTheory.TensorProduct.MvPolynomial | [Mathlib.RingTheory.Localization.BaseChange] | theorem
+TWICE AddMonoidHomClass.toAddMonoidHom.congr_simp | Mathlib.Algebra.Order.Hom.TypeTags | [Mathlib.Algebra.Group.Equiv.Basic] | theorem
+TWICE AddEquivClass.toAddEquiv.congr_simp | Mathlib.Algebra.Order.Hom.TypeTags | [Mathlib.LinearAlgebra.FreeModule.Basic, Mathlib.LinearAlgebra.Dimension.Basic, Mathlib.RingTheory.IsTensorProduct] | theorem
+TWICE OrderMonoidIso.mk.congr_simp | Mathlib.Algebra.Order.Hom.TypeTags | [Mathlib.Algebra.Order.Hom.MonoidWithZero] | theorem
+TWICE LinearMap.compl₂.congr_simp | Mathlib.LinearAlgebra.SesquilinearForm.Basic | [Mathlib.RingTheory.TensorProduct.Maps] | theorem
+TWICE AlgEquivClass.toAlgEquiv.congr_simp | Mathlib.LinearAlgebra.Determinant | [Mathlib.Algebra.Algebra.Spectrum.Basic] | theorem
+TWICE MonoidWithZeroHom.mk.congr_simp | Mathlib.Data.Int.WithZero | [Mathlib.Analysis.Real.Sqrt, Mathlib.Data.Complex.Basic] | theorem
+TWICE ZeroHom.mk.congr_simp | Mathlib.Data.Int.WithZero | [Mathlib.Algebra.Group.Equiv.TypeTags, Mathlib.Analysis.Normed.Group.Seminorm, Mathlib.Algebra.BigOperators.Finsupp.Basic, Mathlib.Data.DFinsupp.BigOperators, Mathlib.Algebra.Group.AddChar] | theorem
+TWICE AlgEquiv.ofAlgHom.congr_simp | Mathlib.RingTheory.Localization.AtPrime.Basic | [Mathlib.Algebra.MvPolynomial.Equiv] | theorem
+TWICE Nonempty.some.congr_simp | Mathlib.Order.RelSeries | [Mathlib.ModelTheory.Semantics, Mathlib.Order.SuccPred.LinearLocallyFinite] | theorem
+TWICE Fin.subNat.eq_1 | Mathlib.Order.RelSeries | [Mathlib.GroupTheory.Perm.Fin] | theorem
+TWICE Ideal.Quotient.factor.eq_1 | Mathlib.RingTheory.Ideal.Quotient.PowTransition | [Mathlib.RingTheory.Ideal.Quotient.Operations] | theorem
+TWICE LinearMap.linearProjOfIsCompl.congr_simp | Mathlib.RingTheory.SimpleModule.Basic | [Mathlib.LinearAlgebra.Finsupp.VectorSpace] | theorem
+TWICE MonoidWithZeroHom.ofClass.congr_simp | Mathlib.Algebra.GroupWithZero.Range | [Mathlib.Data.Rat.Cast.Defs] | theorem
+TWICE Submodule.mk.congr_simp | Mathlib.GroupTheory.Torsion | [Mathlib.Algebra.Module.Submodule.Lattice] | theorem
+TWICE Algebra.lsmul.congr_simp | Mathlib.Algebra.Polynomial.Module.AEval | [Mathlib.LinearAlgebra.TensorProduct.Tower] | theorem
+TWICE SemilatticeInf.mk.congr_simp | Mathlib.Algebra.Order.Ring.Idempotent | [Mathlib.Order.Copy] | theorem
+TWICE Subalgebra.copy.congr_simp | Mathlib.RingTheory.Localization.AsSubring | [Mathlib.Algebra.Star.Subalgebra] | theorem
+TWICE Quot.map.congr_simp | Mathlib.CategoryTheory.IsomorphismClasses | [Mathlib.GroupTheory.FreeGroup.Basic, Mathlib.Data.Sym.Sym2] | theorem
+TWICE Nonempty.some.congr_simp | Mathlib.CategoryTheory.Skeletal | [Mathlib.ModelTheory.Semantics, Mathlib.Order.SuccPred.LinearLocallyFinite, Mathlib.Order.RelSeries] | theorem
+TWICE RingEquiv.ofRingHom.congr_simp | Mathlib.Algebra.Category.Ring.Constructions | [Mathlib.Algebra.MonoidAlgebra.MapDomain] | theorem
+TWICE AlgEquiv.mk.congr_simp | Mathlib.Algebra.Category.Ring.Constructions | [Mathlib.Algebra.MonoidAlgebra.Basic] | theorem
+TWICE AlgHom.mk.congr_simp | Mathlib.Algebra.Category.Ring.Constructions | [Mathlib.Algebra.MvPolynomial.Equiv] | theorem
+TWICE CategoryTheory.Limits.PullbackCone.mk.congr_simp | Mathlib.CategoryTheory.Limits.Shapes.Pullback.Assoc | [Mathlib.CategoryTheory.Limits.Shapes.RegularMono] | theorem
+TWICE IsUnit.liftRight.congr_simp | Mathlib.RingTheory.Valuation.ExtendToLocalization | [Mathlib.RingTheory.Localization.AtPrime.Basic] | theorem
+TWICE Subsemiring.mk.congr_simp | Mathlib.FieldTheory.Fixed | [Mathlib.Algebra.Star.Subalgebra] | theorem
+TWICE AlgHom.restrictScalars.congr_simp | Mathlib.FieldTheory.IntermediateField.Adjoin.Defs | [Mathlib.RingTheory.TensorProduct.Basic] | theorem
+TWICE Subring.mk.congr_simp | Mathlib.FieldTheory.IntermediateField.Adjoin.Defs | [Mathlib.FieldTheory.Fixed] | theorem
+TWICE AlgHom.restrictScalars.congr_simp | Mathlib.RingTheory.Adjoin.Singleton | [Mathlib.RingTheory.TensorProduct.Basic, Mathlib.FieldTheory.IntermediateField.Adjoin.Defs] | theorem
+TWICE Algebra.TensorProduct.cancelBaseChange.congr_simp | Mathlib.RingTheory.TensorProduct.Finite | [Mathlib.RingTheory.SurjectiveOnStalks] | theorem
+TWICE Mathlib.Tactic.TermCongr.cHole.congr_simp | Mathlib.FieldTheory.Extension | [Mathlib.LinearAlgebra.Complex.Module] | theorem
+TWICE Equiv.equivOfIsEmpty.congr_simp | Mathlib.Data.Multiset.Fintype | [Mathlib.Algebra.BigOperators.Fin] | theorem
+TWICE LowerSet.mk.congr_simp | Mathlib.Combinatorics.Matroid.Basic | [Mathlib.Topology.Spectral.Prespectral] | theorem
+TWICE Function.Embedding.subtype.eq_1 | Mathlib.Combinatorics.Matroid.Map | [Mathlib.Topology.Algebra.InfiniteSum.Defs, Mathlib.LinearAlgebra.LinearIndependent.Defs] | theorem
+TWICE Function.invFunOn.congr_simp | Mathlib.Combinatorics.Matroid.Map | [Mathlib.Topology.Order.Basic] | theorem
+TWICE ClosureOperator.ofCompletePred.congr_simp | Mathlib.Combinatorics.Matroid.Closure | [Mathlib.Order.SupClosed] | theorem
+TWICE AlgHom.restrictScalars.congr_simp | Mathlib.RingTheory.Algebraic.MvPolynomial | [Mathlib.RingTheory.TensorProduct.Basic, Mathlib.FieldTheory.IntermediateField.Adjoin.Defs, Mathlib.RingTheory.Adjoin.Singleton] | theorem
+TWICE Subalgebra.inclusion.congr_simp | Mathlib.RingTheory.AlgebraicIndependent.Transcendental | [Mathlib.Algebra.Algebra.Subalgebra.Directed] | theorem
+TWICE Subalgebra.equivOfEq.congr_simp | Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed | [Mathlib.Algebra.MvPolynomial.Supported] | theorem
+TWICE Nat.factorial.eq_2 | Mathlib.Data.Nat.Factorial.SuperFactorial | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential, Mathlib.Data.Nat.Factorial.BigOperators, Mathlib.Data.Nat.Multiplicity] | theorem
+TWICE Nat.factorial.eq_1 | Mathlib.Data.Nat.Factorial.SuperFactorial | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential, Mathlib.Data.Nat.Factorial.BigOperators, Mathlib.Data.Nat.Multiplicity] | theorem
+TWICE Nat.factorial.eq_def | Mathlib.Data.Nat.Factorial.SuperFactorial | [Mathlib.Data.List.Permutation, Mathlib.Analysis.Complex.Exponential, Mathlib.Data.Nat.Factorial.BigOperators, Mathlib.Data.Nat.Multiplicity] | theorem
+TWICE LinearMap.toMatrixAlgEquiv'.eq_1 | Mathlib.LinearAlgebra.Trace | [Mathlib.LinearAlgebra.Determinant] | theorem
+TWICE AlgEquivClass.toAlgEquiv.congr_simp | Mathlib.LinearAlgebra.Trace | [Mathlib.Algebra.Algebra.Spectrum.Basic, Mathlib.LinearAlgebra.Determinant] | theorem
+TWICE Matrix.toLinAlgEquiv'.eq_1 | Mathlib.LinearAlgebra.Trace | [Mathlib.LinearAlgebra.Determinant] | theorem
+TWICE MonoidWithZeroHom.mk.congr_simp | Mathlib.RingTheory.Valuation.ValuativeRel.Basic | [Mathlib.Analysis.Real.Sqrt, Mathlib.Data.Complex.Basic, Mathlib.Data.Int.WithZero] | theorem
+TWICE Subring.mk.congr_simp | Mathlib.Topology.Algebra.Valued.ValuationTopology | [Mathlib.FieldTheory.Fixed, Mathlib.FieldTheory.IntermediateField.Adjoin.Defs] | theorem
+TWICE AddSubgroup.mk.congr_simp | Mathlib.Topology.Algebra.Valued.ValuationTopology | [Mathlib.Analysis.Normed.Group.AddCircle] | theorem
+TWICE Subsemiring.mk.congr_simp | Mathlib.Topology.Algebra.Valued.ValuationTopology | [Mathlib.Algebra.Star.Subalgebra, Mathlib.FieldTheory.Fixed] | theorem
+TWICE MonoidWithZeroHom.mk.congr_simp | Mathlib.Topology.Algebra.Valued.ValuedField | [Mathlib.Analysis.Real.Sqrt, Mathlib.Data.Complex.Basic, Mathlib.Data.Int.WithZero, Mathlib.RingTheory.Valuation.ValuativeRel.Basic] | theorem
+TWICE MulEquiv.ofBijective.congr_simp | Mathlib.Topology.Algebra.Valued.ValuedField | [Mathlib.GroupTheory.SpecificGroups.Cyclic] | theorem
+TWICE algHomEquivSigma.eq_1 | Mathlib.RingTheory.Norm.Basic | [Mathlib.RingTheory.Trace.Basic] | theorem
+TWICE AlgHom.restrictDomain.eq_1 | Mathlib.RingTheory.Norm.Basic | [Mathlib.RingTheory.Trace.Basic] | theorem
+TWICE Normal.algHomEquivAut.eq_1 | Mathlib.RingTheory.Norm.Transitivity | [Mathlib.RingTheory.Trace.Basic] | theorem
+TWICE ZMod.castHom.congr_simp | Mathlib.Data.ZMod.Units | [Mathlib.FieldTheory.Finite.Basic] | theorem
+TWICE eq_self_iff_true._simp_1 | Mathlib.Tactic.ReduceModChar | [Mathlib.Logic.Equiv.PartialEquiv] | theorem
+TWICE LogicUnity.TrackA.U5.t5.eq_1 | LogicUnity.Lanes.AstraA2.Endpoint | [LogicUnity.TrackA.BridgeGadget] | theorem
+TWICE LogicUnity.Lanes.AstraA3.Zone.under.eq_1 | LogicUnity.Lanes.AstraA3.Value | [LogicUnity.Lanes.AstraA3.Placement] | theorem
+TWICE LogicUnity.Lanes.AstraA3.Zone.under.eq_2 | LogicUnity.Lanes.AstraA3.Value | [LogicUnity.Lanes.AstraA3.Placement] | theorem
+TWICE LogicUnity.Lanes.AstraA3.Zone.under._sparseCasesOn_1.else_eq | LogicUnity.Lanes.AstraA3.Value | [LogicUnity.Lanes.AstraA3.Placement] | theorem
+TWICE LogicUnity.TrackA.Raw.M.eq_1 | LogicUnity.Lanes.AstraA.Relocation | [LogicUnity.Lanes.AstraA.CopyChild] | theorem
+TWICE LogicUnity.TrackA.Raw.case.eq_1 | LogicUnity.Lanes.AstraA.Relocation | [LogicUnity.Lanes.AstraA.CopyChild] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_4 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_def | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_5 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_1 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_2 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_3 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_6 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_4 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_3 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_6 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_def | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_5 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_1 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_2 | LogicUnity.Lanes.OpusA.ReachEps | [Proofs.N27.Presents] | theorem
+TWICE LogicUnity.Lanes.AstraA.diagonal.eq_1 | LogicUnity.Lanes.AstraA6.FiniteArityCalibration | [LogicUnity.CrossRepo.OriginalCubeBoundary] | theorem
+TWICE LogicUnity.Lanes.AstraA6.headerShift.eq_1 | LogicUnity.Lanes.AstraA6.FirstLimitCompletion | [LogicUnity.Lanes.AstraA6.FirstLimitBoundary] | theorem
+TWICE LogicUnity.Lanes.AstraA6.headerShift.eq_1 | LogicUnity.Lanes.AstraA6.FirstLimitCopy | [LogicUnity.Lanes.AstraA6.FirstLimitBoundary, LogicUnity.Lanes.AstraA6.FirstLimitCompletion] | theorem
+TWICE LogicUnity.TrackA.Raw.copied.eq_1 | LogicUnity.Lanes.AstraA6.RawReplayFastPath | [LogicUnity.Lanes.AstraA6.FirstLimitCopy] | theorem
+TWICE LogicUnity.CrossRepo.WideXDrain.xDrain.eq_2 | LogicUnity.CrossRepo.WideReturnedOrigin | [LogicUnity.CrossRepo.WideXSup] | theorem
+TWICE LogicUnity.CrossRepo.WideXDrain.xDrain.eq_1 | LogicUnity.CrossRepo.WideReturnedOrigin | [LogicUnity.CrossRepo.WideXSup] | theorem
+TWICE LogicUnity.CrossRepo.WideXDrain.xDrain.eq_def | LogicUnity.CrossRepo.WideReturnedOrigin | [LogicUnity.CrossRepo.WideXSup] | theorem
+TWICE LogicUnity.CrossRepo.RawBLPWellFormed.cutLo.eq_1 | LogicUnity.Lanes.AstraA8.Attach | [LogicUnity.Lanes.AstraA7.Cut] | theorem
+TWICE LogicUnity.CrossRepo.RawBLPWellFormed.cutHi.eq_1 | LogicUnity.Lanes.AstraA8.Packets | [LogicUnity.Lanes.AstraA7.Cut] | theorem
+TWICE LogicUnity.Lanes.AstraA8.Wide.finish.eq_1 | LogicUnity.Lanes.AstraA8.WideExcess | [LogicUnity.Lanes.AstraA8.WideCases] | theorem
+TWICE cmpUsing.eq_1 | Mathlib.Data.Ordering.Lemmas | [Mathlib.Order.Compare] | theorem
+TWICE cmp.congr_simp | Mathlib.SetTheory.Ordinal.Notation | [Mathlib.SetTheory.Ordinal.Veblen, Mathlib.Order.CountableDenseLinearOrder] | theorem
+TWICE LogicUnity.CrossRepo.Seed.Same.eq_1 | LogicUnity.CrossRepo.SeedTuple | [LogicUnity.CrossRepo.SeedColor] | theorem
+TWICE LogicUnity.CrossRepo.omegaMultipleEnd.eq_1 | LogicUnity.CrossRepo.OmegaMultipleScaledFinite | [LogicUnity.CrossRepo.OmegaMultipleSuccessorOffsets] | theorem
+TWICE Proofs.Dec8.BandTerm.Valid.eq_2 | Proofs.Dec8.IV6BandExponentLists | [LogicUnity.CrossRepo.OriginalGammaOffset] | theorem
+TWICE Proofs.Dec8.BandTerm.Valid.eq_def | Proofs.Dec8.IV6BandExponentLists | [LogicUnity.CrossRepo.OriginalGammaOffset] | theorem
+TWICE Proofs.Dec8.BandTerm.Valid.eq_3 | Proofs.Dec8.IV6BandExponentLists | [LogicUnity.CrossRepo.OriginalGammaOffset] | theorem
+TWICE Proofs.Dec8.BandTerm.Valid.eq_1 | Proofs.Dec8.IV6BandExponentLists | [LogicUnity.CrossRepo.OriginalGammaOffset] | theorem
+TWICE LogicUnity.CrossRepo.RawOrderedCopy.Increasing.eq_1 | LogicUnity.CrossRepo.PatternCoverings | [LogicUnity.CrossRepo.RawValidExpansion] | theorem
+TWICE LogicUnity.CrossRepo.RawBLPWellFormed.StepAllowed.eq_1 | LogicUnity.CrossRepo.PatternCoverings | [LogicUnity.CrossRepo.RawNodeProjection] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_4 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_def | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_5 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_1 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_2 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_3 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_6 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_4 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.sigma.eq_def | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_3 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_6 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_def | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.eval.eq_5 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.sigma.eq_2 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_1 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.Matrix.inScope.eq_2 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents, LogicUnity.Lanes.OpusA.ReachEps] | theorem
+TWICE OriginalProblems.Patterns.sigma.eq_1 | LogicUnity.CrossRepo.RnFiniteDiagramCap | [Proofs.N27.Presents] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_4 | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_6 | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_def | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_5 | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_2 | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_3 | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_7 | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE R1Calculator.PureR1.Matrix.realize.eq_1 | LogicUnity.CrossRepo.RnSemanticPresentation | [R1Calculator.FiniteDiagrams] | theorem
+TWICE Alexander313.Carlson.Str.restrict.eq_1 | Alexander313.Carlson.GeneratingSequence | [Alexander313.Carlson.Exactness] | theorem
+TWICE List.lookup.eq_def | Alexander313.Carlson.RationalMaps | [Mathlib.Computability.Primrec.List] | theorem
+TWICE List.lookup.eq_1 | Alexander313.Carlson.RationalMaps | [Mathlib.Computability.Primrec.List] | theorem
+TWICE List.lookup.eq_2 | Alexander313.Carlson.RationalMaps | [Mathlib.Computability.Primrec.List] | theorem
+TWICE List.orderedInsert.eq_1 | Alexander313.Carlson.PrimitiveListData | [LogicUnity.CrossRepo.RawReplicaCompletion] | theorem
+TWICE List.orderedInsert.eq_2 | Alexander313.Carlson.PrimitiveListData | [LogicUnity.CrossRepo.RawReplicaCompletion] | theorem
+TWICE List.orderedInsert.eq_def | Alexander313.Carlson.PrimitiveListData | [LogicUnity.CrossRepo.RawReplicaCompletion] | theorem
+TWICE _private.Mathlib.Tactic.DeriveEncodable.0.Mathlib.Deriving.Encodable.S.encode.eq_1 | Alexander313.Carlson.PrimitiveSExpression | [Alexander313.Carlson.PrimitiveRationalPresentation] | theorem
+TWICE _private.Mathlib.Tactic.DeriveEncodable.0.Mathlib.Deriving.Encodable.S.encode.eq_2 | Alexander313.Carlson.PrimitiveSExpression | [Alexander313.Carlson.PrimitiveRationalPresentation] | theorem
+TWICE LogicUnity.CrossRepo.DeepRequests.Term.X.eq_4 | LogicUnity.CrossRepo.DeepRequestsDelay | [LogicUnity.CrossRepo.DeepRequestsCapture] | theorem
+TWICE LogicUnity.CrossRepo.DeepRequests.Term.X.eq_6 | LogicUnity.CrossRepo.DeepRequestsDelay | [LogicUnity.CrossRepo.DeepRequestsCapture] | theorem
+TWICE LogicUnity.CrossRepo.DeepRequests.Term.X.eq_5 | LogicUnity.CrossRepo.DeepRequestsDelay | [LogicUnity.CrossRepo.DeepRequestsCapture] | theorem
+TWICE LogicUnity.CrossRepo.DeepRequests.Term.X.eq_2 | LogicUnity.CrossRepo.DeepRequestsDelay | [LogicUnity.CrossRepo.DeepRequestsCapture] | theorem
+TWICE LogicUnity.CrossRepo.DeepRequests.Term.X.eq_3 | LogicUnity.CrossRepo.DeepRequestsDelay | [LogicUnity.CrossRepo.DeepRequestsCapture] | theorem
+TWICE LogicUnity.CrossRepo.DeepRequests.Term.X.eq_1 | LogicUnity.CrossRepo.DeepRequestsDelay | [LogicUnity.CrossRepo.DeepRequestsCapture] | theorem
+TWICE LogicUnity.CrossRepo.DeepRequestsValue.look.eq_1 | LogicUnity.CrossRepo.DeepRequestsBoundMove | [LogicUnity.CrossRepo.DeepRequestsLimitInv] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.boundedAlgs.eq_1 | LogicUnity.CrossRepo.ConeUpUnaryPsiN | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.boundedAlgs.eq_2 | LogicUnity.CrossRepo.ConeUpUnaryPsiN | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.sig.eq_2 | LogicUnity.CrossRepo.ConeUpUnaryPsiN | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.sig.eq_def | LogicUnity.CrossRepo.ConeUpUnaryPsiN | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.boundedAlgs.congr_simp | LogicUnity.CrossRepo.ConeUpUnaryPsiN | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.sig.eq_1 | LogicUnity.CrossRepo.ConeUpUnaryPsiN | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.nodeAlgs.eq_1 | LogicUnity.CrossRepo.ConeUpUnaryPsiN | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.pendingExact.eq_1 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.zero.congr_simp | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.boundedAlgs.eq_1 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge, LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.boundedAlgs.eq_2 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge, LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.sig.eq_2 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge, LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.seed.eq_1 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.pendingExact.congr_simp | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.sig.eq_def | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge, LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.pendingExact.eq_2 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.boundedAlgs.congr_simp | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge, LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.sig.eq_1 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge, LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeOwnerComposition.nodeAlgs.eq_1 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeDownCrossLevelBridge, LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.DotConeCompactRank.compactTree.eq_1 | LogicUnity.CrossRepo.ConeUpBuchholzBound | [LogicUnity.CrossRepo.ConeUpUnaryPsiN] | theorem
+TWICE LogicUnity.CrossRepo.ConeDownCrossLevelBridge.MultiStrongK.congr_simp | LogicUnity.CrossRepo.ConeDownStrMTest | [LogicUnity.CrossRepo.ConeDownQIndexedStrength] | theorem
+TWICE LogicUnity.CrossRepo.ConeDownCrossLevelBridge.MultiStrongK.congr_simp | LogicUnity.CrossRepo.ConeDownTransfer2 | [LogicUnity.CrossRepo.ConeDownQIndexedStrength, LogicUnity.CrossRepo.ConeDownStrMTest] | theorem
+TWICE LogicUnity.CrossRepo.RawBLPWellFormed.cutHi.eq_1 | LogicUnity.CrossRepo.ReflectionCertificates | [LogicUnity.Lanes.AstraA7.Cut, LogicUnity.Lanes.AstraA8.Packets] | theorem
+TWICE Proofs.Dec8.EpsTerm.Valid.eq_1 | LogicUnity.CrossRepo.EffectiveEpsilonCore | [Proofs.Dec8.IV6EpsilonSupport] | theorem
+TWICE Proofs.Dec8.EpsTerm.Valid.eq_2 | LogicUnity.CrossRepo.EffectiveEpsilonCore | [Proofs.Dec8.IV6EpsilonSupport] | theorem
+TWICE Proofs.Dec8.EpsTerm.Valid.eq_3 | LogicUnity.CrossRepo.EffectiveEpsilonCore | [Proofs.Dec8.IV6EpsilonSupport] | theorem
+TWICE Proofs.Dec8.EpsTerm.Valid.eq_def | LogicUnity.CrossRepo.EffectiveEpsilonCore | [Proofs.Dec8.IV6EpsilonSupport] | theorem
+TWICE Sigma.mk.hcongr_4 | Mathlib.Data.List.Sigma | [Mathlib.Data.Set.Sigma] | theorem
+TWICE Sigma.map.eq_1 | Mathlib.Data.List.Sigma | [Mathlib.Data.Set.Sigma] | theorem
+TWICE Eq.mpr.congr_simp | Mathlib.Data.List.AList | [Mathlib.Logic.Equiv.Basic, Mathlib.CategoryTheory.EqToHom, Mathlib.Combinatorics.Quiver.Push] | theorem
+TWICE Ordinal.gamma.eq_1 | LogicUnity.CrossRepo.RnGammaZero | [LogicUnity.CrossRepo.RnTernaryVeblen] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.lvl.eq_1 | LogicUnity.CrossRepo.Wilken2021MuChi | [LogicUnity.CrossRepo.DotWilkenHeightGammaMu] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.Candidate.eq_1 | LogicUnity.CrossRepo.Wilken2021MuLambda | [LogicUnity.CrossRepo.Wilken2021TSFullSplit] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.peak.eq_3 | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.termLength.eq_3 | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.peak.eq_1 | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.termLength.eq_2 | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.termLength.eq_def | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.termLength.eq_1 | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.peak.eq_2 | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.peak.eq_def | LogicUnity.CrossRepo.Wilken2021W33ResolvedANF | [LogicUnity.CrossRepo.Wilken2021W32IotaMeasure] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W31GreedyResolution.floorBase.eq_1 | LogicUnity.CrossRepo.Wilken2021W84CorrectedGlobalKappaDepth | [LogicUnity.CrossRepo.Wilken2021W50CriticalKappa] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.argE.eq_1 | LogicUnity.CrossRepo.Wilken2021W62GlobalLambdaEndpoints | [LogicUnity.CrossRepo.Wilken2021W47EpsilonOmegaDepth] | theorem
+TWICE LogicUnity.CrossRepo.RnNodeEncoder.nodeCode.eq_1 | LogicUnity.CrossRepo.RnNodeEncoderFaithfulness | [LogicUnity.CrossRepo.RnNodeFaithfulFragment] | theorem
+TWICE LogicUnity.CrossRepo.RnNodeFaithfulBNest.sp'.eq_1 | LogicUnity.CrossRepo.RnNodeFaithfulBNestWQO | [LogicUnity.CrossRepo.RnNodeFaithfulNestBoundary] | theorem
+TWICE LogicUnity.CrossRepo.RnNodeFaithfulBNest.tg'.eq_1 | LogicUnity.CrossRepo.RnNodeFaithfulBNestWQO | [LogicUnity.CrossRepo.RnNodeFaithfulNestBoundary] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.rhoOp.eq_1 | LogicUnity.CrossRepo.Wilken2021W100FiniteTailTracking | [LogicUnity.CrossRepo.DotWilkenHeightLowRhoBridge] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W50CriticalKappa.rowAt.eq_1 | LogicUnity.CrossRepo.Wilken2021W61ZeroExtensionBoundary | [LogicUnity.CrossRepo.Wilken2021W77NamedUnitGlobalCap] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W50CriticalKappa.lastEnd.eq_1 | LogicUnity.CrossRepo.Wilken2021W61ZeroExtensionBoundary | [LogicUnity.CrossRepo.Wilken2021W94FirstBandGridTermination] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.tEnd.eq_1 | LogicUnity.CrossRepo.Wilken2021W61ZeroExtensionBoundary | [LogicUnity.CrossRepo.Wilken2021W77NamedUnitGlobalCap] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.lastSplit.eq_1 | LogicUnity.CrossRepo.Wilken2021W61ZeroExtensionBoundary | [LogicUnity.CrossRepo.Wilken2021W77NamedUnitGlobalCap] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.rhoOp.eq_1 | LogicUnity.CrossRepo.Wilken2021W63TrackingDepth | [LogicUnity.CrossRepo.DotWilkenHeightLowRhoBridge, LogicUnity.CrossRepo.Wilken2021W100FiniteTailTracking] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W53EvaluationReferences.rowRefs.eq_1 | LogicUnity.CrossRepo.Wilken2021W63TrackingDepth | [LogicUnity.CrossRepo.Wilken2021W81ReferenceAdmissibility] | theorem
+TWICE LogicUnity.CrossRepo.RnCarlsonRow2Recurrence.blockJBar.eq_1 | LogicUnity.CrossRepo.DotWilkenBridgeBlockFold | [LogicUnity.CrossRepo.AnswerCoreFirstChainThreshold] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021.muBase.eq_1 | LogicUnity.CrossRepo.DotWilkenBridgeSquareThreshold | [LogicUnity.CrossRepo.Wilken2021TSFullSplit] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W26PrincipalComponents.localKappaPrincipal.eq_1 | LogicUnity.CrossRepo.Wilken2021W74UnusedReferenceErasure | [LogicUnity.CrossRepo.Wilken2021W83GlobalLocalKappaSeparation] | theorem
+TWICE LogicUnity.CrossRepo.Wilken2021W26PrincipalComponents.kappaCut.eq_1 | LogicUnity.CrossRepo.Wilken2021W74UnusedReferenceErasure | [LogicUnity.CrossRepo.Wilken2021W47EpsilonOmegaDepth] | theorem
+TWICE LogicUnity.CrossRepo.JointPins.E.congr_simp | LogicUnity.CrossRepo.JointPinsChart | [LogicUnity.CrossRepo.JointPinsInvariance] | theorem
+TWICE LogicUnity.CrossRepo.JointPins.E.congr_simp | LogicUnity.CrossRepo.JointPinsOrbit | [LogicUnity.CrossRepo.JointPinsInvariance, LogicUnity.CrossRepo.JointPinsChart] | theorem
+TWICE LogicUnity.TrackA.Raw.chainXs.eq_def | LogicUnity.CrossRepo.BOPathPrimitiveChain | [LogicUnity.TrackA.RawRank3] | theorem
+TWICE LogicUnity.TrackA.Raw.chainXs.eq_2 | LogicUnity.CrossRepo.BOPathPrimitiveChain | [LogicUnity.TrackA.RawRank3] | theorem
+TWICE LogicUnity.TrackA.Raw.chainXs.eq_1 | LogicUnity.CrossRepo.BOPathPrimitiveChain | [LogicUnity.TrackA.RawRank3] | theorem
+TWICE LogicUnity.CrossRepo.DotLinkSixRelativeChainCut.indexCut.congr_simp | LogicUnity.CrossRepo.HeightRelStopsChainCut | [LogicUnity.CrossRepo.HeightRelStopsEpsPreimageRigidity] | theorem
+TWICE LogicUnity.CrossRepo.RawBLPWellFormed.cutLo.eq_1 | LogicUnity.CrossRepo.RawAffineProjection | [LogicUnity.Lanes.AstraA7.Cut, LogicUnity.Lanes.AstraA8.Attach] | theorem
+TWICE LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Parse.assemble.eq_1 | LogicUnity.CrossRepo.PointerCoverParseBound | [LogicUnity.CrossRepo.PointerCoverParseLine] | theorem
+TWICE LogicUnity.CrossRepo.ReflectionCertificates.CleanRows.Holds.eq_1 | LogicUnity.CrossRepo.ReflectionDiagramEvenRibbon | [LogicUnity.CrossRepo.ReflectionForestOrbit] | theorem
+TWICE LogicUnity.CrossRepo.BOPath.Above.Product.stem.eq_1 | LogicUnity.CrossRepo.ClaudeRank2Linked | [LogicUnity.CrossRepo.RoadCrossRootCalc] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_16.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_11 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_4.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tmLe._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_28.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_1 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inS.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.oLe.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.le.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.le._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_10 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_31.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_10.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.le._sparseCasesOn_4.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_7.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inS.eq_2 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_7 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_9 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_13.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inS.eq_1 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_5 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tmLe.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_6 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.oLe._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_3 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_2 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_22.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.le.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_19.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.le._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_4 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_25.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_8 | LogicUnity.CrossRepo.RoadCrossRootWqoKruskal | [LogicUnity.CrossRepo.RoadCrossRootWqoMono] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_16.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_11 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_4.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tmLe._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_28.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_1 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inS.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.oLe.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.le.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Sp.le._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_10 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_31.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_10.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.le._sparseCasesOn_4.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_7.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inS.eq_2 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_7 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_9 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_13.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inS.eq_1 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_5 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.tmLe.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_6 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.oLe._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_3 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_2 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_22.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.le.eq_def | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_19.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.le._sparseCasesOn_1.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_4 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Wd.le._sparseCasesOn_25.else_eq | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Tr.inW.eq_8 | LogicUnity.CrossRepo.RoadCrossRootWqoOrder | [LogicUnity.CrossRepo.RoadCrossRootWqoMono, LogicUnity.CrossRepo.RoadCrossRootWqoKruskal] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.slot4 | LogicUnity.CrossRepo.RoadCrossRootUniqPat | [LogicUnity.CrossRepo.RoadCrossRootWqoForm] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.twr.eq_2 | LogicUnity.CrossRepo.RoadCrossRootPureWord | [LogicUnity.CrossRepo.RoadCrossRootSameOrder] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.twr.eq_1 | LogicUnity.CrossRepo.RoadCrossRootPureWord | [LogicUnity.CrossRepo.RoadCrossRootSameOrder] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.twr.eq_def | LogicUnity.CrossRepo.RoadCrossRootPureWord | [LogicUnity.CrossRepo.RoadCrossRootSameOrder] | theorem
+TWICE LogicUnity.CrossRepo.PointerCover.Stack.lifted.eq_1 | LogicUnity.CrossRepo.RoadCrossRootPureRows | [LogicUnity.CrossRepo.RoadCrossRootFastProg] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.leafG.eq_1 | LogicUnity.CrossRepo.RoadCrossRootPureNot | [LogicUnity.CrossRepo.RoadCrossRootUniqMixed] | theorem
+TWICE LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.clM.eq_1 | LogicUnity.CrossRepo.RoadCrossRootWqoMkw | [LogicUnity.CrossRepo.RoadCrossRootWqoSxd] | theorem
+BAD Ctl c4 [c3, sorryAx]
+OPAQUE Ctl c6
+USES-OPAQUE other Ctl c6 [c6]
+USES-OPAQUE theorem Ctl c7 [c6]
+AXIOM Ctl c3
+BAD Ctl c3 [c3]
+PARTIAL Ctl c6._unsafe_rec
+BAD Ctl c2 [c2._native.native_decide.ax_1_1, propext]
+AXIOM Ctl c2._native.native_decide.ax_1_1
+BAD Ctl c2._native.native_decide.ax_1_1 [c2._native.native_decide.ax_1_1, propext]
+BAD Ctl c1 [sorryAx]
+UNSAFE Ctl c8
+ENTRY Ctl Lean.Compiler.implementedByAttr 1

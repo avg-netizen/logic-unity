@@ -1,0 +1,205 @@
+######## RoadCrossRootUniqCalls 
+/-- `Q` is reached from `P` by `n` calls with one result (`Unary`). -/
+inductive CallN : ℕ → Pat → Pat → Prop
+  | here (P : Pat) : CallN 0 P P
+  | step {n : ℕ} {P P' Q : Pat} : Unary P P' → CallN n P' Q → CallN (n+1) P Q
+theorem calls_of {P Q : Pat} (h : Relation.ReflTransGen Unary P Q) : ∃ n, CallN n P Q
+theorem CallN.gen {P Q : Pat} {n : ℕ} (h : CallN n P Q) : Relation.ReflTransGen Unary P Q
+/-- A stable part `D` stays, or the path goes through `D`. -/
+theorem CallN.stay {D P Q : Pat} {n : ℕ} (s : Stable D) (h : CallN n P Q) (p : D <+: P) : D <+: Q ∨ ∃ m, m ≤ n ∧ CallN m D Q
+/-- The path from a limit row over a row from 3 on is at its end. -/
+theorem lim_case {D : Pat} {s : ℕ} (n : ℕ) (b : base <+: D) (h : 0 < s) : Raw.case (D++[limRow s n]) = .limit
+theorem lim_end {D Q : Pat} {s i n : ℕ} (b : base <+: D) (hs : 0 < s) (h : CallN n (D++[limRow s i]) Q) : Q = D++[limRow s i]
+/-- One call: without the last row, or the copy. -/
+theorem unary_cases {C P' : Pat} {r : Row × ℕ} (u : Unary (C++[r]) P') : P' = C ∨ (M (C++[r]) = some P' ∧ ∃ P₀, copied (C++[r]) = some P₀)
+/-- Where an entry goes: rows below the head stay, all others go up. -/
+theorem apEntry_up {n x y : ℕ} {t : Row} {l : ℕ} (w : RowAt n (t,l)) (h : apEntry t l x = some y) :
+    (x < t.headD 0 ∧ y = x) ∨ (t.headD 0 ≤ x ∧ x < y ∧ cutLo (t,l) ≤ y ∧
+      (x < cutLo (t,l) → y < n ∧ (cutHi (t,l) ≤ y ∨ (x = t.headD 0 ∧ y = cutLo (t,l)))) ∧ (cutLo (t,l) ≤ x → y+cutLo (t,l) = n+x))
+/-- The rows a copying row writes. -/
+theorem copied_rows {C P₀ : Pat} {r : Row × ℕ} (v : Valid (C++[r])) (h : copied (C++[r]) = some P₀) :
+    ∃ I : Pat, P₀ = C++I ∧ I.length = cutHi r-cutLo r ∧ 0 < cutLo r ∧ ∀ (k : ℕ) (y : Row × ℕ), I[k]? = some y →
+      ∃ x, C[cutLo r-1+k]? = some x ∧ remap r x = some y
+theorem remap_lim {r z : Row × ℕ} {s j : ℕ} (h : remap r (limRow s j) = some z) : ∃ a b c d e f, z = ([a,b,c,d,e,f],3) ∧
+    apEntry r.1 r.2 0 = some a ∧ apEntry r.1 r.2 1 = some b ∧ apEntry r.1 r.2 2 = some c ∧ apEntry r.1 r.2 s = some d
+theorem remap_four {r z : Row × ℕ} {a b c d l : ℕ} (h : remap r ([a,b,c,d],l) = some z) : ∃ a' b' c' d', z = ([a',b',c',d'],l) ∧
+    apEntry r.1 r.2 a = some a' ∧ apEntry r.1 r.2 b = some b'
+/-- **Flat tapes**: after the stem the rows 4 and 5 of the class, then limit rows over rows from 5 on, and rows `(3,4,j,j+1)/1`. -/
+def FlatTape (Q : Pat) : Prop := stem++firstTwo <+: Q ∧ ∀ i x, 5 ≤ i → Q[i]? = some x →
+  (∃ s, 5 ≤ s ∧ s ≤ i ∧ x = limRow s (i+1)) ∨ x = BOGainMultiplication.stub (i+1)
+theorem pre_get {D Q : Pat} (p : D <+: Q) {i : ℕ} {x : Row × ℕ} (h : D[i]? = some x) : Q[i]? = some x
+theorem FlatTape.at (f : FlatTape Q) {i : ℕ} {x : Row × ℕ} (h : Q[i]? = some x) (hi : 3 ≤ i) :
+    (i = 3 ∧ x = limRow 3 4) ∨ (i = 4 ∧ x = BOGainMultiplication.stub 5) ∨
+    (5 ≤ i ∧ ((∃ s, 5 ≤ s ∧ s ≤ i ∧ x = limRow s (i+1)) ∨ x = BOGainMultiplication.stub (i+1)))
+theorem FlatTape.len (f : FlatTape Q) : 5 ≤ Q.length
+/-- The completions keep a stable part. -/
+theorem keep_pre {D z : Pat} (he : D <+: z) (hs : Stable D) :
+    D <+: ((List.range z.length).reverse.filter (fun k => suitable (z.getD k ([],0)).1)).foldl (fun acc k => fullcomp acc (k+1)) z
+theorem apEntry_low {n x y : ℕ} {t : Row} {l : ℕ} (w : RowAt n (t,l)) (hx : x < t.headD 0) (h : apEntry t l x = some y) : y = x
+theorem four_root {a b p q : ℕ} (h : a < b) (k : b ≤ p) : apEntry [a,b,p,q] 1 a = some b
+theorem snoc_of_get {D : Pat} (h : 0 < D.length) : ∃ D' x, D = D'++[x] ∧ D[D.length-1]? = some x
+theorem base_pre {D Q : Pat} (f : FlatTape Q) (p : D <+: Q) (h : 2 ≤ D.length) : base <+: D
+/-- A row `(3,4,j,j+1)/1` after a flat part leads to no flat tape with more rows. -/
+theorem stub_dead (f : FlatTape Q) : ∀ (n : ℕ) (D : Pat), Stable D → D <+: Q → 4 ≤ D.length →
+    Valid (D++[BOGainMultiplication.stub (D.length+1)]) → CallN n (D++[BOGainMultiplication.stub (D.length+1)]) Q → Q.length ≤ D.length+1
+theorem end_row {D : Pat} {r : Row × ℕ} (v : Valid (D++[r])) : RowAt (D.length+1) r
+/-- Rows copied from the fourth row on have even length, so nothing is completed. -/
+theorem even_copy (f : FlatTape Q) {C P' P₀ : Pat} {r : Row × ℕ} (v : Valid (C++[r])) (st : Stable C) (p : C <+: Q) (lo : 4 ≤ cutLo r)
+    (cp : copied (C++[r]) = some P₀) (m : M (C++[r]) = some P') : P' = P₀ ∧ Stable P₀
+/-- **The second copy.** The row `(a,b,j,j+1)/1` after a flat part that ends in a limit row: the path ends with the copy, or without it. -/
+theorem node_end (f : FlatTape Q) {D : Pat} {a b n s i : ℕ} (st : Stable D) (p : D <+: Q) (la : D[D.length-1]? = some (limRow s i)) (hs : 3 ≤ s)
+    (l4 : 4 ≤ D.length) (ha : 3 ≤ a) (hb : 4 ≤ b) (hD : b ≤ D.length)
+    (v : Valid (D++[([a,b,D.length+1,D.length+2],1)])) (h : CallN n (D++[([a,b,D.length+1,D.length+2],1)]) Q) :
+    Q.length ≤ D.length+1 ∨ (Q.length+b = 2*D.length+1 ∧ ∃ P₀, copied (D++[([a,b,D.length+1,D.length+2],1)]) = some P₀)
+/-- The bound: `c` rows before the last one, `q` rows at the end. -/
+def Bd (c q : ℕ) : Prop := q ≤ c+2 ∨ q+4 ≤ 2*c ∨ q+13 ≤ 3*c
+theorem four_mem {a b p q x y : ℕ} (h : apEntry [a,b,p,q] 1 x = some y) (l : a < x) (bp : b ≤ p) (pq : p ≤ q) : b ≤ x
+/-- What the head of the copying row must be if rows of the flat tape are written. -/
+theorem head_of_lim (f : FlatTape Q) {t : Row} {l n i s j : ℕ} {z : Row × ℕ} (w : RowAt n (t,l)) (hi : 5 ≤ i)
+    (rx : remap (t,l) (limRow s j) = some z) (q : Q[i]? = some z) : 3 ≤ t.headD 0 ∧ ∃ s', z = limRow s' (i+1) ∧ 5 ≤ s'
+theorem head_of_stub (f : FlatTape Q) {t : Row} {l n i j : ℕ} {z : Row × ℕ} (w : RowAt n (t,l)) (hi : 5 ≤ i)
+    (rx : remap (t,l) (BOGainMultiplication.stub j) = some z) (q : Q[i]? = some z) : 5 ≤ t.headD 0
+/-- **A copy of which more than one row stays.** -/
+theorem big_copy (f : FlatTape Q) {C I₁ I₂ : Pat} {r y : Row × ℕ} {n : ℕ} (v : Valid (C++[r])) (p : C <+: Q)
+    (lo : 4 ≤ cutLo r) (cp : copied (C++[r]) = some (C++(I₁++y::I₂))) (s0 : Stable (C++(I₁++y::I₂))) (ne : 0 < I₁.length) (p1 : C++I₁ <+: Q)
+    (h : CallN n (C++I₁++[y]) Q) : Bd C.length Q.length
+theorem remap_rel {r z : Row × ℕ} {s : Row} {l : ℕ} (h : remap r (s,l) = some z) : z.2 = l ∧ List.Forall₂ (fun x y => apEntry r.1 r.2 x = some y) s z.1
+theorem fold_after {C : Pat} : ∀ (ks : List ℕ) {q : Pat}, C <+: q → (∀ k ∈ ks, C.length ≤ k) → C <+: ks.foldl (fun acc k => fullcomp acc (k+1)) q
+theorem fold_triv {C : Pat} (s : Stable C) : ∀ (ks : List ℕ) {q : Pat}, C <+: q → (∀ k ∈ ks, k < C.length ∧ suitable (C.getD k ([],0)).1 = true) →
+    ks.foldl (fun acc k => fullcomp acc (k+1)) q = q
+/-- The completion of the first row of the copy. -/
+theorem comp_split {C I P' : Pat} {z r : Row × ℕ} (s : Stable C) (cp : copied (C++[r]) = some (C++z::I)) (su : suitable z.1 = true)
+    (m : M (C++[r]) = some P') : ∃ J, P' = fullcomp (C++z::J) (C.length+1)
+/-- What a completion writes for the row `(x,y,u,p,p+1)/2`. -/
+theorem comp_rows (C J : Pat) (x y u p q : ℕ) (T : List ℕ) : (T = [] ∧ comp (C++([x,y,u,p,q],2)::J) (C.length+1) T = C++([x,y,u,p,q],2)::J) ∨
+    ∃ J', comp (C++([x,y,u,p,q],2)::J) (C.length+1) T = C++([x,y]++(T.insertionSort (·≤·)).take 1++[u,p]++[C.length+2],3)::
+      (if 2 ≤ T.length then ([x,y]++(T.insertionSort (·≤·)).take 2++[u,p]++[C.length+2,C.length+3],4)
+        else ([x,y]++(T.insertionSort (·≤·))++[u,p]++[C.length+2,C.length+3],3))::J'
+/-- The chain down to 1 ends in 2 and 1. -/
+theorem chain_two {Z : Pat} {u : ℕ} (h2 : fromEnd (Z.getD 1 ([],0)).1 3 = 1)
+    (h : ∀ i, 3 ≤ i → i ≤ u → 2 ≤ fromEnd (Z.getD (i-1) ([],0)).1 3 ∧ fromEnd (Z.getD (i-1) ([],0)).1 3 < i) :
+    ∀ (n x : ℕ), 2 ≤ x → x ≤ u → x ≤ n → ∃ A : List ℕ, chainXs Z 1 n x = A++[2,1] ∧ (∀ a ∈ A, 2 < a) ∧ (3 ≤ x → ∃ A', A = x::A')
+theorem sort_two {A : List ℕ} (h : ∀ a ∈ A, 2 < a) : ∃ R, (A++[2]).insertionSort (·≤·) = 2::R
+theorem flat_first (f : FlatTape Q) : Q[0]? = some ([0,1,2],1) ∧ Q[1]? = some ([0,1,2,3],1) ∧ Q[2]? = some ([0,1,2,3,4],2)
+/-- The next row of a flat tape. -/
+theorem next_row (f : FlatTape Q) {C : Pat} {z : Row × ℕ} (h : C++[z] <+: Q) (l : 2 ≤ C.length) :
+    (C.length = 2 ∧ z = ([0,1,2,3,4],2)) ∨ (∃ s, 3 ≤ s ∧ z = limRow s (C.length+1)) ∨ (4 ≤ C.length ∧ z = BOGainMultiplication.stub (C.length+1))
+/-- **A copy that begins in the first three rows**: one row; or its first row is in no flat tape; or a limit row and a row that is in none. -/
+theorem low_start (f : FlatTape Q) {C P' P₀ : Pat} {r : Row × ℕ} (v : Valid (C++[r])) (st : Stable C) (p : C <+: Q) (lo : cutLo r ≤ 3)
+    (cp : copied (C++[r]) = some P₀) (m : M (C++[r]) = some P') :
+    (∃ z, P' = C++[z]) ∨ (∃ z, C++[z] <+: P' ∧ ¬ C++[z] <+: Q) ∨
+    ∃ u x y, 3 ≤ u ∧ u ≤ C.length ∧ C++[limRow u (C.length+1),y] <+: P' ∧
+      (y = ([0,1,2,x,u,C.length+1,C.length+2,C.length+3],4) ∨ y = ([0,1,2,u,C.length+1,C.length+2,C.length+3],3))
+/-- The row that a completion leaves behind the first limit row: at most one more row comes from it. -/
+theorem weird_end (f : FlatTape Q) {D : Pat} {y : Row × ℕ} {u p n x : ℕ} (hp : D.length = p) (st : Stable D) (l4 : 4 ≤ D.length) (hu : 3 ≤ u)
+    (la : D[D.length-1]? = some (limRow u p)) (q1 : D[1]? = some ([0,1,2,3],1)) (v : Valid (D++[y]))
+    (hy : y = ([0,1,2,x,u,p,p+1,p+2],4) ∨ y = ([0,1,2,u,p,p+1,p+2],3)) (h : CallN n (D++[y]) Q) : Q.length ≤ D.length+1
+theorem Bd.mono {c d q : ℕ} (h : Bd c q) (l : c ≤ d) : Bd d q
+theorem cut_list {Q D : Pat} : ∀ I : Pat, D <+: Q → (D++I <+: Q) ∨ ∃ I₁ y I₂, I = I₁++y::I₂ ∧ D++I₁ <+: Q ∧ ¬ D++I₁++[y] <+: Q
+theorem base_end {n : ℕ} (h : CallN n base Q) : Q = base
+/-- **Every path of calls to a flat tape**: the bound. -/
+theorem path_bound (f : FlatTape Q) : ∀ (N : ℕ) (C : Pat) (r : Row × ℕ), Stable C → Valid (C++[r]) → CallN N (C++[r]) Q → Bd C.length Q.length
+/-- **A lower bound for all tapes that lead to the class by calls.** `P` is valid, without its last row it is stable, `Q` is flat, and `Q` is reached from `P` by any number of calls with one result. Then `Q` has at most `max (p+1, 2p-6, 3p-16)` rows, `p` the number of rows of `P`. -/
+theorem calls_bound (f : FlatTape Q) {P : Pat} (v : Valid P) (s : Stable P.dropLast) (h : Relation.ReflTransGen Unary P Q) :
+    Q.length ≤ P.length+1 ∨ Q.length+6 ≤ 2*P.length ∨ Q.length+16 ≤ 3*P.length
+/-- **One call**: at most `max (p, 2p-6)` rows. -/
+theorem call_bound (f : FlatTape Q) {P : Pat} (v : Valid P) (s : Stable P.dropLast) (h : Unary P Q) : Q.length ≤ P.length ∨ Q.length+6 ≤ 2*P.length
+theorem limRow_inj {s i s' i' : ℕ} (h : limRow s i = limRow s' i') : s = s' ∧ i = i'
+/-- `flat` for a list of rows with own numbers. -/
+theorem flat_of {V : Pat} (v : Valid (stem++V)) (p : firstTwo <+: V) (h : ∀ x ∈ V.drop 2, (∃ s i, 5 ≤ s ∧ x = limRow s i) ∨ ∃ j, x = BOGainMultiplication.stub j) :
+    FlatTape (stem++V)
+######## RoadCrossRootUniqTwice 
+/-- All rows of a word are limit rows over rows from 3 on. -/
+def Lims (X : Pat) : Prop := ∀ x ∈ X, ∃ s n, 3 ≤ s ∧ 4 ≤ n ∧ x = limRow s n
+theorem Lims.app {X Y : Pat} (a : Lims X) (b : Lims Y) : Lims (X++Y)
+theorem Lims.rel {X : Pat} (h : Lims X) (p d : ℕ) : Lims (relabel p d X)
+theorem Lims.cop {X : Pat} (h : Lims X) : ∀ k, Lims (RawTransientClosure.copies 4 X k)
+theorem cut_lims : ∀ g : ONote, Lims (cutW g)
+/-- The rows after the first two in a flat tape. -/
+def FlatRow (x : Row × ℕ) : Prop := (∃ s i, 5 ≤ s ∧ x = limRow s i) ∨ ∃ j, x = BOGainMultiplication.stub j
+theorem rowsD_flat (g : ONote) {j : ℕ} (hj : 5 ≤ j) : ∀ x ∈ rowsD g j, FlatRow x
+theorem rowsDs_flat : ∀ (c : List ONote) (U : Pat), 1 ≤ U.length → (∀ x ∈ U.drop 2, FlatRow x) → 2 ≤ U.length → ∀ x ∈ (rowsDs U c).drop 2, FlatRow x
+/-- **The shortest tape of the class at `ε_f` is flat.** -/
+theorem tapeS_flat {f : NONote} (h : Att (.low f)) : FlatTape (stem++tapeS (.low f))
+/-- Calls with one result keep a limit rank. -/
+theorem calls_rank {P Q : Pat} {x : O} (hx : ∀ y, x ≠ y+1) (h : Relation.ReflTransGen Unary P Q) (r : HasRankRaw P x) : HasRankRaw Q x
+theorem eps_not_succ (a : O) : ∀ y, ε_ a ≠ y+1
+/-- A stable tape stays stable without its last row. -/
+theorem stable_drop {P : Pat} (v : Valid P) (s : Stable P) : Stable P.dropLast
+/-- **Every number of calls.** `P` has rank `ε_f`, is stable without its last row, and leads by calls with one result to a flat tape of the class; `L = 6 + wN eC f` is the least number of rows of the class at this rank. Then `P` has at least `L-1`, or `(L+6)/2`, or `(L+16)/3` rows. -/
+theorem calls_floor {f : NONote} (h : Att (.low f)) {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ f.repr))
+    (c : Relation.ReflTransGen Unary P Q) (t : TreeIn Q) (q : FlatTape Q) :
+    6+wN eC f.1 ≤ P.length+1 ∨ 6+wN eC f.1+6 ≤ 2*P.length ∨ 6+wN eC f.1+16 ≤ 3*P.length
+/-- The same in one line: a third. -/
+theorem calls_third {f : NONote} (h : Att (.low f)) (big : 8 ≤ wN eC f.1) {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ f.repr))
+    (c : Relation.ReflTransGen Unary P Q) (t : TreeIn Q) (q : FlatTape Q) : 6+wN eC f.1+16 ≤ 3*P.length
+/-- **One call**: at least `L` or `(L+6)/2` rows. -/
+theorem call_floor {f : NONote} (h : Att (.low f)) {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ f.repr))
+    (c : Unary P Q) (t : TreeIn Q) (q : FlatTape Q) : 6+wN eC f.1 ≤ P.length ∨ 6+wN eC f.1+6 ≤ 2*P.length
+theorem sibs_rel {s a p d : ℕ} (ha : 4 ≤ a) (k : ℕ) : relabel p d (sibs s a k) = sibs (jump p d s) (a+d) k
+theorem cutW_fin (q : ℕ) : cutW (finE q) = sibs 3 4 q
+theorem cutW_one (e r : ONote) : cutW (.oadd e 1 r) = (limRow 3 4::relabel 1 1 (cutW e))++relabel 0 (1+nN e) (cutW r)
+/-- `ω^(ω^(ω^ω))+q`, `ω^(ω^q)·2` and `ω^(ω^ω)+ω^(ω^q)·2`. -/
+def twA (q : ℕ) : ONote := .oadd (towE 4) 1 (finE q)
+def twC (q : ℕ) : ONote := .oadd (.oadd (finE q) 1 .zero) 2 .zero
+def twB (q : ℕ) : ONote := .oadd (towE 3) 1 (twC q)
+theorem cut_twA (q : ℕ) : cutW (twA q) = [limRow 3 4,limRow 4 5,limRow 5 6,limRow 6 7,limRow 7 8]++sibs 3 9 q
+theorem cut_twC (q : ℕ) : cutW (twC q) = limRow 3 4::limRow 4 5::sibs 5 6 q++limRow 3 (q+6)::limRow (q+6) (q+7)::sibs (q+7) (q+8) q
+theorem cut_twB (q : ℕ) : cutW (twB q) = [limRow 3 4,limRow 4 5,limRow 5 6,limRow 6 7]++(limRow 3 8::limRow 8 9::sibs 9 10 q++
+    limRow 3 (q+10)::limRow (q+10) (q+11)::sibs (q+11) (q+12) q)
+/-- The rows 1 to 13. -/
+def twH : Pat := stem++[limRow 3 4,([3,4,5,6],1),limRow 5 6,([3,4,7,8],1),limRow 7 8,limRow 7 9,limRow 9 10,limRow 10 11,limRow 11 12,limRow 12 13]
+/-- `f = ω^(ω^(ω^(ω^ω))+q) + ω^(ω^(ω^ω)+ω^(ω^q)·2)`. -/
+def twE (q : ℕ) : ONote := .oadd (twA q) 1 (.oadd (twB q) 1 .zero)
+theorem finE_nf : ∀ n, (finE n).NF
+theorem tow3 : (towE 3).repr = (ω:O)^(ω:O)
+theorem twC_repr (q : ℕ) : (twC q).repr = (ω:O)^((ω:O)^(q:O))*2
+theorem twC_lt (q : ℕ) : (twC q).repr < (ω:O)^((ω:O)^(ω:O))
+theorem twE_nf (q : ℕ) : (twE q).NF
+def twF (q : ℕ) : NONote := ⟨twE q,twE_nf q⟩
+theorem twF_att (q : ℕ) : Att (.low (twF q))
+/-- The rows of the second digit before the part that is copied. -/
+def twK (q : ℕ) : Pat := [limRow (14+q) (15+q),limRow (14+q) (16+q),limRow (16+q) (17+q),limRow (17+q) (18+q),limRow (18+q) (19+q)]
+/-- The shortest tape of the class at this rank. -/
+theorem tw_rows (q : ℕ) : stem++tapeS (.low (twF q)) = twH++sibs 7 14 q++BOGainMultiplication.stub (14+q)::twK q++
+    [limRow (14+q) (20+q),limRow (20+q) (21+q)]++sibs (21+q) (22+q) q++limRow (14+q) (22+2*q)::limRow (22+2*q) (23+2*q)::sibs (23+2*q) (24+2*q) q
+/-- The short tape: `22+q` rows. -/
+def twP (q : ℕ) : Pat := twH++(sibs 7 14 q++[BOGainMultiplication.stub (14+q)])++(twK q++[limRow (14+q) (20+q),limRow (20+q) (21+q)])++
+  [([3,4,7,14,15+q,19+q,20+q,21+q,22+q,23+q],5)]
+/-- The tape after one call: `22+2q` rows. -/
+def twM (q : ℕ) : Pat := (twH++sibs 7 14 q++BOGainMultiplication.stub (14+q)::twK q)++
+  (limRow (14+q) (20+q)::limRow (20+q) (21+q)::sibs (21+q) (22+q) q)++[nodeCopy (19+q) (20+q) (21+2*q)]
+theorem tw_len (q : ℕ) : (twP q).length = 22+q ∧ (twM q).length = 22+2*q
+theorem mem_sibs {s a k : ℕ} {r : Row × ℕ} (m : r ∈ sibs s a k) : ∃ i, i < k ∧ r = limRow s (a+i)
+/-- The second call. -/
+theorem tw_second (q : ℕ) (v : Valid (stem++tapeS (.low (twF q)))) : Valid (twH++sibs 7 14 q++BOGainMultiplication.stub (14+q)::twK q++
+      (limRow (14+q) (20+q)::limRow (20+q) (21+q)::sibs (21+q) (22+q) q)) ∧ copied (twM q) = some (stem++tapeS (.low (twF q)))
+/-- The first call. -/
+theorem tw_first (q : ℕ) (v : Valid (twM q)) : Valid (twP q) ∧ copied (twP q) = some (twM q)
+/-- **Two calls that both copy many rows.** At `f = ω^(ω^(ω^(ω^ω))+q) + ω^(ω^(ω^ω)+ω^(ω^q)·2)` the class needs `23+3q` rows; a tape with `22+q` rows leads by a call to one with `22+2q` rows and by a second call to the shortest tape of the class. -/
+theorem two_calls (q : ℕ) : 6+wN eC (twF q).1 = 23+3*q ∧ (twP q).length = 22+q ∧ Unary (twP q) (twM q) ∧ (twM q).length = 22+2*q ∧
+    Unary (twM q) (stem++tapeS (.low (twF q))) ∧ OrdZ (twP q) ∧ Stable (twP q) ∧ HasRankRaw (twP q) (ε_ (twF q).repr) ∧ Valid (twP q) ∧
+    Stable (twM q) ∧ HasRankRaw (twM q) (ε_ (twF q).repr) ∧ Valid (twM q)
+/-- **Two calls beat one.** The joint class saves `2q+1` rows at this rank. -/
+theorem two_save (q : ℕ) : Saves (twF q) (2*q+1)
+/-- **Really more than one call.** For `q ≥ 16` every tape that is one call away from a flat tape of the class of this rank has more rows than `twP q`, which is two calls away from the shortest one; and no tape that leads to such a tape by any number of calls has less than `13+q` rows. -/
+theorem two_beat_one {q : ℕ} {P Q : Pat} (v : Valid P) (s : Stable P.dropLast) (r : HasRankRaw P (ε_ (twF q).repr)) (t : TreeIn Q) (f : FlatTape Q) :
+    (16 ≤ q → Unary P Q → (twP q).length < P.length) ∧ (Relation.ReflTransGen Unary P Q → (twP q).length ≤ P.length+9)
+/-- The shortest tape of the class at `ε_f`: in the class, flat, of the least length `6 + wN eC f`. So the bounds above speak of tapes that exist. -/
+theorem class_flat {f : NONote} (h : Att (.low f)) : ∃ Q, TreeIn Q ∧ FlatTape Q ∧ HasRankRaw Q (ε_ f.repr) ∧ Q.length = 6+wN eC f.1 ∧
+    ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ f.repr) → Q.length ≤ Q'.length
+/-- **No bound**, both classes occupied: `tower_gap` with the two tapes written out. -/
+theorem tower_gap_both (n : ℕ) : ∃ (f : NONote) (P Q : Pat), OrdZ P ∧ Stable P ∧ HasRankRaw P (ε_ f.repr) ∧ ¬ TreeIn P ∧ TreeIn Q ∧ HasRankRaw Q (ε_ f.repr) ∧
+    P.length+n ≤ Q.length ∧ ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ f.repr) → Q.length ≤ Q'.length
+/-- **Below `ω^ω`**, `low_save` with the two tapes written out. -/
+theorem low_save_both {f : NONote} (l : f.repr < (ω:O)^(ω:O)) (h1 : f.repr ≠ ω) (h2 : f.repr ≠ (ω:O)^(2:O)) : ∃ P Q : Pat,
+    OrdZ P ∧ Stable P ∧ HasRankRaw P (ε_ f.repr) ∧ TreeIn Q ∧ HasRankRaw Q (ε_ f.repr) ∧ P.length < Q.length ∧
+    ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ f.repr) → Q.length ≤ Q'.length
+/-- **The tapes with 8 and 10 rows**: the class has tapes of the same ranks, with 9 and 11 rows and not less. -/
+theorem tapes_both : (∃ Q, TreeIn Q ∧ HasRankRaw Q (ε_ ((ω:O)^(ω:O))) ∧ Q.length = 9 ∧ ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ ((ω:O)^(ω:O))) → 9 ≤ Q'.length) ∧
+    ∃ Q, TreeIn Q ∧ HasRankRaw Q (ε_ ((ω:O)^((ω:O)^(ω:O)))) ∧ Q.length = 11 ∧ ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ ((ω:O)^((ω:O)^(ω:O)))) → 11 ≤ Q'.length
+theorem eps_rows (k : ℕ) : tapeS (.low (NONote.ofNat k)) = [limRow 3 4]++RawTransientClosure.copies 5 (epsStep 5) (k+1)
+/-- **Exact, one call.** At `ε_(2m-1)`, `m > 0`, the class needs `4m+4` rows. Some tape with `2m+5` rows is one call away from the shortest one, and every tape one call away from a flat tape of the class of this rank has at least `2m+5` rows. -/
+theorem one_exact {m : ℕ} (hm : 0 < m) : (∃ P Q : Pat, OrdZ P ∧ Valid P ∧ Stable P ∧ HasRankRaw P (ε_ ((2*m-1 : ℕ):O)) ∧ P.length = 2*m+5 ∧ Unary P Q ∧
+      TreeIn Q ∧ FlatTape Q ∧ Q.length = 4*m+4) ∧
+    ∀ P Q : Pat, Valid P → Stable P.dropLast → HasRankRaw P (ε_ ((2*m-1 : ℕ):O)) → Unary P Q → TreeIn Q → FlatTape Q → 2*m+5 ≤ P.length

@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.lt_mulW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.CNam.cmp_add_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

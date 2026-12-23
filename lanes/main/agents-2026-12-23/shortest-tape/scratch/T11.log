@@ -1,0 +1,10 @@
+([[], [0], [0, 0], [0, 1]], 10, 33, 34)
+first: 69 tried 69 read 4 equal 0 short
+parts: 52 tried 52 read 8 equal 0 short
+raise: 4 tried 4 read 4 equal 0 short
+sources 42 40
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/shortest-tape/scratch/T11.lean:55:6: warning: Variable name `k` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

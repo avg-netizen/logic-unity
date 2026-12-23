@@ -1,0 +1,215 @@
+
+/-! ## Wide blocks -/
+section
+open Wide
+
+theorem ex_same {A B : Bl} {c d : Tm} (h : A.ex = some c) (k : B.ex = some d) (g : Goes A.rows B.rows) (m : Raw.case (stem++A.rows) = .M) : d = c := by
+  obtain ⟨u,v⟩ := Bl.reads _ h
+  obtain ⟨u',v'⟩ := Bl.reads _ k
+  exact Tm.inj _ _ u' u ((isNormal_opow one_lt_omega0).strictMono.injective (hasRankRaw_unique v'.rank (g.block v m).1))
+
+theorem atm_ne {B : Bl} {a : Wide.At} (h : atm B.ex = some a) : B.rows ≠ [] := by
+  intro e
+  cases q : B.ex with
+  | none => rw [q] at h; cases h
+  | some t =>
+    obtain rfl := empty_ex q e
+    rw [q] at h; cases h
+theorem atm_some {t : Option Tm} {a : Wide.At} (h : atm t = some a) : ∃ e, t = some e := by
+  cases t with
+  | none => cases h
+  | some e => exact ⟨e,rfl⟩
+
+/-- The result for a block: same exponent, and every part of the old block has a counterpart in the new one with the same exponent. -/
+def Bn (B B' : Bl) : Prop := B'.ex = B.ex ∧ Goes B.rows B'.rows ∧ ∀ (X : Bl) (c : Tm), X.ex = some c → B.has X.rows = true → ∃ X' : Bl, X'.ex = some c ∧ B'.has X'.rows = true
+theorem Bn.same {B : Bl} (h : LE B.rows) : Bn B B := ⟨rfl,h.goes _,fun X _ h q => ⟨X,h,q⟩⟩
+theorem has_self : ∀ B : Bl, B.has B.rows = true
+  | .leaf _ | .stub _ | .row _ _ | .big _ _ _ => by simp [Bl.has]
+  | .mul _ _ | .pow _ _ | .slf _ => by simp [Bl.has]
+/-- For a block without parts. -/
+theorem Bn.atom {B B' : Bl} {e : Tm} (he : B.ex = some e) (h : B'.ex = some e) (g : Goes B.rows B'.rows) (a : ∀ X, B.has X = true → B.rows = X) : Bn B B' :=
+  ⟨h.trans he.symm,g,fun X _ hx q => ⟨B',h.trans (by rw [ex_unique he hx (a _ q)]),has_self B'⟩⟩
+
+mutual
+theorem Bl.five : ∀ (B : Bl) {e : Tm}, B.ex = some e → ∃ B', Bn B B'
+  | .leaf U, e, h => by
+    have a : ∀ X, (Bl.leaf U).has X = true → (Bl.leaf U).rows = X := fun X h => by simpa [Bl.has] using h
+    by_cases c : Raw.case (stem++U) = .M
+    · have h' := h
+      rw [Bl.ex] at h'
+      obtain ⟨A,hA,_⟩ := Option.map_eq_some_iff.mp h'
+      obtain ⟨V,hV,g⟩ := blkM_five U (expQ_iff.mp (by rw [hA]; rfl))
+      obtain ⟨A',hA'⟩ := Option.isSome_iff_exists.mp (expQ_iff.mpr hV)
+      have k : (Bl.leaf V).ex = some (ofT A') := by rw [Bl.ex,hA']; rfl
+      have g' : Goes (Bl.leaf U).rows (Bl.leaf V).rows := by rw [Bl.rows,Bl.rows]; exact g
+      exact ⟨.leaf V,.atom h (by rw [k,ex_same h k g' (by rw [Bl.rows]; exact c)]) g' a⟩
+    · exact ⟨.leaf U,.atom h h (fun h => absurd (by rw [Bl.rows] at h; exact h) c) a⟩
+  | .mul A B, e, h => by
+    have h0 := h
+    rw [Bl.ex] at h
+    obtain ⟨a,ha,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨b,hb,_⟩ := Option.map_eq_some_iff.mp h
+    have ba := (Bl.reads A ha).2
+    have bb := (Bl.reads B hb).2
+    rcases eq_or_ne B.rows [] with r|n
+    · obtain ⟨A',x,g,p⟩ := Bl.five A ha
+      have ex : (Bl.mul A' B).ex = (Bl.mul A B).ex := by rw [Bl.ex,Bl.ex,x]
+      refine ⟨.mul A' B,ex,by rw [Bl.rows,Bl.rows,r,mul_nil,mul_nil]; exact g,fun X c hx q => ?_⟩
+      rw [Bl.has,Bool.or_eq_true,Bool.or_eq_true] at q
+      rcases q with q|q|q
+      · exact ⟨.mul A' B,(ex.trans h0).trans (by rw [ex_unique h0 hx (of_decide_eq_true q)]),has_self _⟩
+      · obtain ⟨X',u,v⟩ := p X c hx q
+        exact ⟨X',u,by rw [Bl.has,v]; simp⟩
+      · exact ⟨X,hx,by rw [Bl.has,q]; simp⟩
+    · obtain ⟨B',x,g,p⟩ := Bl.five B hb
+      have ex : (Bl.mul A B').ex = (Bl.mul A B).ex := by rw [Bl.ex,Bl.ex,x]
+      refine ⟨.mul A B',ex,by rw [Bl.rows,Bl.rows,← layer_mul,← layer_mul]; exact goes_layer ba bb n g,fun X c hx q => ?_⟩
+      rw [Bl.has,Bool.or_eq_true,Bool.or_eq_true] at q
+      rcases q with q|q|q
+      · exact ⟨.mul A B',(ex.trans h0).trans (by rw [ex_unique h0 hx (of_decide_eq_true q)]),has_self _⟩
+      · exact ⟨X,hx,by rw [Bl.has,q]; simp⟩
+      · obtain ⟨X',u,v⟩ := p X c hx q
+        exact ⟨X',u,by rw [Bl.has,v]; simp⟩
+  | .pow A B, e, h => by
+    have h0 := h
+    rw [Bl.ex] at h
+    obtain ⟨a,ha',h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨b,hb,_⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨a0,ha,_⟩ := Option.bind_eq_some_iff.mp (show (A.ex.bind fun c => if c = .z then none else some c) = some a from ha')
+    have ba := (Bl.reads A ha).2
+    have bb := (Bl.reads B hb).2
+    have ln : ∀ U, layer 1 U [] = U := fun U => by simp [layer,relabel]
+    rcases eq_or_ne B.rows [] with r|n
+    · obtain ⟨A',x,g,p⟩ := Bl.five A ha
+      have ex : (Bl.pow A' B).ex = (Bl.pow A B).ex := by rw [Bl.ex,Bl.ex,x]
+      refine ⟨.pow A' B,ex,by rw [Bl.rows,Bl.rows,r,ln,ln]; exact g,fun X c hx q => ?_⟩
+      rw [Bl.has,Bool.or_eq_true,Bool.or_eq_true] at q
+      rcases q with q|q|q
+      · exact ⟨.pow A' B,(ex.trans h0).trans (by rw [ex_unique h0 hx (of_decide_eq_true q)]),has_self _⟩
+      · obtain ⟨X',u,v⟩ := p X c hx q
+        exact ⟨X',u,by rw [Bl.has,v]; simp⟩
+      · exact ⟨X,hx,by rw [Bl.has,q]; simp⟩
+    · obtain ⟨B',x,g,p⟩ := Bl.five B hb
+      have ex : (Bl.pow A B').ex = (Bl.pow A B).ex := by rw [Bl.ex,Bl.ex,x]
+      refine ⟨.pow A B',ex,by rw [Bl.rows,Bl.rows]; exact goes_layer ba bb n g,fun X c hx q => ?_⟩
+      rw [Bl.has,Bool.or_eq_true,Bool.or_eq_true] at q
+      rcases q with q|q|q
+      · exact ⟨.pow A B',(ex.trans h0).trans (by rw [ex_unique h0 hx (of_decide_eq_true q)]),has_self _⟩
+      · exact ⟨X,hx,by rw [Bl.has,q]; simp⟩
+      · obtain ⟨X',u,v⟩ := p X c hx q
+        exact ⟨X',u,by rw [Bl.has,v]; simp⟩
+  | .slf A, e, h => by
+    have h0 := h
+    rw [Bl.ex] at h
+    obtain ⟨a,ha',_⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨a0,ha,z⟩ := Option.bind_eq_some_iff.mp (show (A.ex.bind fun c => if c = .z then none else some c) = some a from ha')
+    have ba := (Bl.reads A ha).2
+    have nz : a0 ≠ .z := by rintro rfl; rw [if_pos rfl] at z; cases z
+    have ex : (Bl.pow A A).ex = (Bl.slf A).ex := by
+      rw [Bl.ex,Bl.ex,ha']; rw [if_neg nz] at z; obtain rfl := Option.some.inj z; rw [ha]; rfl
+    refine ⟨.pow A A,ex,by rw [Bl.rows,Bl.rows]; exact goes_ready ba (List.length_pos_iff.mp (len_pos ha nz)),fun X c hx q => ?_⟩
+    rw [Bl.has,Bool.or_eq_true] at q
+    rcases q with q|q
+    · exact ⟨.pow A A,(ex.trans h0).trans (by rw [ex_unique h0 hx (of_decide_eq_true q)]),has_self _⟩
+    · exact ⟨X,hx,by rw [Bl.has,q]; simp⟩
+  | .stub B, e, h => ⟨.stub B,.same (by rw [Bl.rows,innRows,closeAt]; exact le_node _ (slot_ne _))⟩
+  | .row B w, e, h => by
+    have h0 := h
+    have rd := (Bl.reads _ h).2
+    rw [Bl.ex] at h
+    obtain ⟨a,ha,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨k,hk,h⟩ := Option.bind_eq_some_iff.mp h
+    split at h
+    swap
+    · cases h
+    next q =>
+      obtain ⟨w',wf,tp,fi,ic,_,m⟩ := Ww.five w (Bool.and_eq_true_iff.mp q).1
+      refine ⟨.row B w',.atom h0 ?_ ?_ fun X h => by simpa [Bl.has] using h⟩
+      · rw [← h0,Bl.ex,Bl.ex,tp,wf]
+        simp only [fi,ic,(Bool.and_eq_true_iff.mp q).1]
+      · have r := rd.root
+        rw [Bl.rows] at r ⊢
+        rw [Bl.rows]
+        exact fun c => m _ (List.length_pos_iff.mpr (atm_ne ha)) r.valid r.stable c
+  | .big B X w, e, h => by
+    have h0 := h
+    have rd := (Bl.reads _ h).2
+    rw [Bl.ex] at h
+    obtain ⟨a,ha,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨x,hx,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨k,hk,h⟩ := Option.bind_eq_some_iff.mp h
+    split at h
+    swap
+    · cases h
+    next q =>
+      obtain ⟨q,q3⟩ := Bool.and_eq_true_iff.mp q
+      obtain ⟨q,q2⟩ := Bool.and_eq_true_iff.mp q
+      obtain ⟨q0,q1⟩ := Bool.and_eq_true_iff.mp q
+      obtain ⟨w',wf,tp,fi,ic,ht,m⟩ := Ww.five w q0
+      obtain ⟨t,ht'⟩ := atm_some hx
+      obtain ⟨X',eX,hX⟩ := ht X t ht' q2
+      refine ⟨.big B X' w',.atom h0 ?_ ?_ fun X h => by simpa [Bl.has] using h⟩
+      · rw [Bl.ex,ha,Option.bind_some,eX,← ht',hx,Option.bind_some,tp,hk,Option.bind_some,wf,fi,q1,hX,ic]
+        simp only [Bool.and_true,q3,if_true]
+        exact h
+      · have r := rd.root
+        rw [Bl.rows] at r ⊢
+        rw [Bl.rows]
+        exact fun c => m _ (List.length_pos_iff.mpr (atm_ne ha)) r.valid r.stable c
+theorem St.five : ∀ (s : Wide.St), s.key.isSome = true → ∃ s' : Wide.St, s'.key = s.key ∧ Mv s.step s'.step
+  | .eps, _ => ⟨.eps,rfl,by rw [St.step]; exact Mv.none fun j l => le_node [BOGainMultiplication.stub j] l.ne'⟩
+  | .ins i p q, h => by
+    obtain ⟨k,h⟩ := Option.isSome_iff_exists.mp h
+    rw [St.key] at h
+    obtain ⟨u,hu,h⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨v,hv,_⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨y,hy,_⟩ := Option.bind_eq_some_iff.mp (show ((atm q.ex).bind _) = some v from hv)
+    obtain ⟨e,he⟩ := atm_some hy
+    obtain ⟨q',x,g,_⟩ := Bl.five q he
+    exact ⟨.ins i p q',by rw [St.key,St.key,x],by rw [St.step,St.step]; exact stp_mv i _ (Bl.reads q he).2 (atm_ne hy) g⟩
+theorem Ww.five : ∀ (w : Ww), w.wf = true → ∃ w' : Ww, w'.wf = true ∧ w'.top = w.top ∧ (∀ k, w'.fin k = w.fin k) ∧ (∀ a k, w'.inc a k = w.inc a k) ∧
+    (∀ (X : Bl) (c : Tm), X.ex = some c → w.hit X.rows = true → ∃ X' : Bl, X'.ex = some c ∧ w'.hit X'.rows = true) ∧ Mv w.den w'.den
+  | .st s, h => by
+    rw [Ww.wf] at h
+    obtain ⟨s',e,m⟩ := St.five s h
+    exact ⟨.st s',by rw [Ww.wf,e]; exact h,by rw [Ww.top,Ww.top,e],fun k => by rw [Ww.fin,Ww.fin,e],fun a k => by rw [Ww.inc,Ww.inc,e],
+      fun X c _ h => (by simp [Ww.hit] at h),by rw [Ww.den,Ww.den]; exact m⟩
+  | .cat a b, h => by
+    rw [Ww.wf] at h
+    obtain ⟨h1,h2⟩ := Bool.and_eq_true_iff.mp h
+    obtain ⟨b',wf,tp,fi,ic,_,m⟩ := Ww.five b h2
+    exact ⟨.cat a b',by rw [Ww.wf,h1,wf]; rfl,by rw [Ww.top,Ww.top,tp],fun k => by rw [Ww.fin,Ww.fin,fi],fun a k => by rw [Ww.inc,Ww.inc]; simp only [ic],
+      fun X c _ h => (by simp [Ww.hit] at h),by rw [Ww.den,Ww.den]; exact two_mv m⟩
+  | .cp a, h => ⟨.cp a,h,rfl,fun _ => rfl,fun _ _ => rfl,fun X c h q => ⟨X,h,q⟩,Mv.none fun j l => by rw [Ww.den]; exact le_cap _ j l⟩
+  | .ov a Y, h => by
+    rw [Ww.wf] at h
+    obtain ⟨h1,h2⟩ := Bool.and_eq_true_iff.mp h
+    obtain ⟨e,he,z⟩ : ∃ e, Y.ex = some e ∧ e ≠ .z := by
+      cases q : Y.ex with
+      | none => rw [q] at h2; cases h2
+      | some e => rw [q] at h2; exact ⟨e,rfl,of_decide_eq_true (Bool.and_eq_true_iff.mp h2).1⟩
+    obtain ⟨Y',x,g,p⟩ := Bl.five Y he
+    refine ⟨.ov a Y',by rw [Ww.wf,x]; exact h,by rw [Ww.top,Ww.top],fun k => by rw [Ww.fin,Ww.fin],fun a k => by rw [Ww.inc,Ww.inc,x],fun X c hx q => ?_,
+      by rw [Ww.den,Ww.den]; exact placed_mv _ (Bl.reads Y he).2 (List.length_pos_iff.mp (len_pos he z)) g⟩
+    rw [Ww.hit,Bool.or_eq_true] at q
+    rcases q with q|q
+    · exact ⟨X,hx,by rw [Ww.hit,q]; rfl⟩
+    · obtain ⟨q1,q2⟩ := Bool.and_eq_true_iff.mp q
+      obtain ⟨X',u,v⟩ := p X c hx q2
+      exact ⟨X',u,by rw [Ww.hit,x,q1,v]; simp⟩
+  | .mk a p v, h => by
+    refine ⟨.mk a p v,h,rfl,fun _ => rfl,fun _ _ => rfl,fun X c h q => ⟨X,h,q⟩,Mv.none fun j l => ?_⟩
+    rw [Ww.wf] at h
+    rw [Ww.den,if_pos (Bool.and_eq_true_iff.mp h).2,rowsTo_last,← List.append_assoc]
+    exact le_node _ (by have := Wd.mkpos_ge a.wd p j; rw [Ww.wd_mkpos] at this; omega)
+end
+
+theorem wide_five : Cl5 WideT := fun _ ⟨B,e,h⟩ => by
+  obtain ⟨t,h⟩ := Option.isSome_iff_exists.mp h
+  obtain ⟨B',x,g,_⟩ := Bl.five B h
+  exact ⟨_,⟨B',rfl,by rw [x,h]; rfl⟩,e ▸ g⟩
+theorem blkA_five : Cl5 Wide.BlkA := blkG_five (fun U h => by obtain ⟨x,b,_⟩ := Wide.BlkA.block (U:=U) (.leaf h); exact ⟨x,b⟩) (by
+  rintro U (h|h)
+  · obtain ⟨V,a,g⟩ := leafC_five U h; exact ⟨V,.inl a,g⟩
+  · obtain ⟨V,a,g⟩ := wide_five U h; exact ⟨V,.inr a,g⟩)
+end

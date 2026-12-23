@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.min_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.WqoGap.WqOn.bar' depends on axioms: [propext, Classical.choice, Quot.sound]

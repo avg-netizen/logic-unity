@@ -1,0 +1,16 @@
+old 24: false, 14 ms
+none 24: false 2 calls 2 tapes, 18 ms
+path 24: false 2 calls 2 tapes, 15 ms
+desc 24: false, 2 ms
+old 46: false, 22 ms
+none 46: false 1 calls 1 tapes, 19 ms
+path 46: false 1 calls 1 tapes, 26 ms
+desc 46: false, 37 ms
+old 92: false, 661 ms
+none 92: false 1 calls 1 tapes, 67 ms
+path 92: false 1 calls 1 tapes, 658 ms
+desc 92: false, 361 ms
+old 95: false, 669 ms
+none 95: false 1 calls 1 tapes, 71 ms
+path 95: false 1 calls 1 tapes, 683 ms
+desc 95: false, 437 ms

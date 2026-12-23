@@ -1,0 +1,43 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/class-wqo/scratch/WqoT3.lean:4:35: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  Sp.eps.le Sp.eps = true
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/class-wqo/scratch/WqoT3.lean:5:38: error: Tactic `decide` failed for proposition
+  Sp.eps.le Sp.eps = true
+because its `Decidable` instance
+  instDecidableEqBool (Sp.eps.le Sp.eps) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match Sp.eps.le Sp.eps, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/class-wqo/scratch/WqoT3.lean:6:10: error(lean.unknownIdentifier): Unknown identifier `Mixed.test`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/class-wqo/scratch/WqoT3.lean:8:32: error: Tactic `decide` failed for proposition
+  sd.le sd = true
+because its `Decidable` instance
+  instDecidableEqBool (sd.le sd) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match sd.le sd, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/class-wqo/scratch/WqoT3.lean:9:36: error: Tactic `decide` failed for proposition
+  mixT.le letT = true
+because its `Decidable` instance
+  instDecidableEqBool (mixT.le letT) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match mixT.le letT, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯

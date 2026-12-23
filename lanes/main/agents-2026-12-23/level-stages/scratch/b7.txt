@@ -1,0 +1,2 @@
+3457:Build completed successfully (3725 jobs).
+3458:EXIT 0 ; PEAK anonymous memory of a descendant: 353456 kB

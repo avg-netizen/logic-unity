@@ -1,0 +1,72 @@
+canonF_class : ∀ (P : Pat), (canonF P).isSome = true ↔ TreeIn P
+@canonF_sound : ∀ {P Q : Pat},
+  canonF P = some Q →
+    TreeIn Q ∧
+      RawBLPWellFormed.Valid Q ∧
+        ∃ x, HasRankRaw P x ∧ HasRankRaw Q x
+@canonF_rank : ∀ {P Q : Pat} {x : O✝},
+  canonF P = some Q → (HasRankRaw P x ↔ HasRankRaw Q x)
+@canonF_iff : ∀ {P Q P' Q' : Pat} {x y : O✝},
+  canonF P = some Q →
+    canonF P' = some Q' →
+      HasRankRaw P x → HasRankRaw P' y → (x = y ↔ Q = Q')
+@canonF_idem : ∀ {P Q : Pat}, canonF P = some Q → canonF Q = some Q
+@canonF_canonW : ∀ {P Q : Pat}, canonF P = some Q → ∃ N, ∀ (n : ℕ), N ≤ n → canonW n P = some Q
+@tapeW_long : ∀ {w : PointerCover.Stack.Expr},
+  GoodE w →
+    Held w → TreeBase (blkW w) ∧ Reads (blkW w) (pureD w) ∧ List.length (tapeW (pureD w)) = List.length (blkW w) + 5
+seed_short : ∃ P Q x,
+  TreeIn P ∧
+    canonF P = some Q ∧
+      HasRankRaw P x ∧
+        HasRankRaw Q x ∧ List.length P = 8 ∧ List.length Q = 13
+@flat_lo : ∀ {d : ℕ} {w : RawPointerWords.Word}
+  (kids : Fin d → PointerCover.Stack.Expr),
+  Fl d none d w →
+    (∀ (p : ℕ) (h : p < d), p ∈ w → loB (kids ⟨p, h⟩) = true) →
+      loS
+          (PointerCover.Stack.scriptToCnf d kids
+            (PointerCover.Stack.Script.read d w)) =
+        true
+tapeD_pt : ∀ (D : Desc), Pt (tapeD D)
+@lit_lo : ∀ {X : Pat},
+  Pt X →
+    ∀ (p : PointerCover.Stack.Mixed) {T : ℕ → Pat} (n : ℕ),
+      HdT T →
+        p.legal →
+          Emb (PointerCover.Stack.Mixed.rows T p) X →
+            loB (PointerCover.Stack.Mixed.toExpr n p) = true
+tapeD_lc : ∀ (D : Desc), LC (fun w => loB w = true) (tapeD D)
+@treeP_desc : ∀ {D : Desc}, D.Ok → Att D → Fr D → (treeP D).desc = some D
+@tapeD_in : ∀ {D : Desc}, D.Ok → (TreeBase (tapeD D) ↔ Att D ∧ Fr D)
+@canonG_in : ∀ {P Q : Pat} {n : ℕ},
+  canonG n P = some Q →
+    TreeIn P →
+      ∃ D,
+        descT (List.drop 3 P) = some D ∧
+          Q = BOPath.Above.Product.stem ++ tapeD D ∧ (TreeIn Q ↔ Fr D)
+def Fr : Desc → Prop :=
+fun x =>
+  match x with
+  | Desc.low f => True
+  | Desc.idx c => frS c = true
+def frB : PointerCover.Stack.Expr → Bool :=
+fun x => x.brecOn frB._f frS._f (fun t f => PUnit.unit) fun t f => PUnit.unit
+'canonF_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'canonF_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'canonF_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'canonF_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'canonF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'canonF_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'canonF_canonW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tapeW_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'seed_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'flat_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tapeD_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'word_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lit_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tapeD_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'treeP_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tapeD_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'canonG_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit EXIT 0 in 3 s

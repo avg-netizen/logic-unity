@@ -1,0 +1,8 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/shortest-tape/scratch/T6.lean:30:15: warning: Variable name `c` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[("[]", 21, "[[]]", 21), ("[0]", 37, "none", 37), ("[0,0]", 53, "none", 53), ("[1]", 38, "[[1]]", 38),
+  ("[s]", 42, "[[s]]", 42)]
+[[("none", 19), ("none", 35), ("[[1]]", 20), ("[[s]]", 24)], [("none", 21), ("none", 37), ("[[1]]", 22), ("[[s]]", 26)]]

@@ -1,0 +1,2 @@
+Try.lean:1:0: error: object file '/home/other/storage/projects/palace2/projects/logic-unity/lean/.lake/build/lib/lean/LogicUnity/CrossRepo/RoadCrossRootMainCompCore.olean' of module LogicUnity.CrossRepo.RoadCrossRootMainCompCore does not exist
+Try EXIT 1 in 1 s

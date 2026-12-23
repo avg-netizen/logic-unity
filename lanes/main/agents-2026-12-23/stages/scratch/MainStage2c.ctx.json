@@ -1,0 +1,180 @@
+{
+"validity": [
+"open LogicUnity.CrossRepo.RawBLPWellFormed",
+"open LogicUnity.TrackA.Raw",
+"open OmegaLinedSeeds"
+],
+"ranks_from_map": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable (e : RankEmbedding o)",
+"variable (h : MovesObject e)",
+"include ho",
+"include h"
+],
+"ranks_from_measure": [
+"open LogicUnity.CrossRepo.SubtleOmega",
+"universe u",
+"variable {Ω : Type u}",
+"variable [LinearOrder Ω]",
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open RawMacroLeaves"
+],
+"stable_compare": [
+"open LogicUnity.CrossRepo.BOPath",
+"open LogicUnity.CrossRepo.BOPath.Successor",
+"open LogicUnity.TrackA.Raw",
+"open LogicUnity.Lanes.AstraA",
+"variable {P : Pat}",
+"variable {a : O}",
+"variable {b : O}",
+"variable {xs : List ℕ}",
+"variable {ys : List ℕ}"
+],
+"stable_names": [
+"open LogicUnity.CrossRepo.BOPath.Successor",
+"open LogicUnity.TrackA.Raw",
+"open LogicUnity.Lanes.AstraA",
+"variable {P : Pat}",
+"variable {a : O}",
+"variable {b : O}"
+],
+"tame_test": [
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst"
+],
+"tame_primitive": [
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst"
+],
+"tame_compare": [
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open RawMacroLeaves (Ranked)",
+"open BOPath.Successor",
+"set_option quotPrecheck false in\nlocal notation \"O\" => Ordinal.{0}",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst",
+"variable {P : Pat}",
+"variable {a : O}",
+"variable {b : O}",
+"variable {xs : List ℕ}",
+"variable {ys : List ℕ}"
+],
+"tame_names": [
+"open LogicUnity.TrackA.Raw",
+"open BOPath.Successor",
+"set_option quotPrecheck false in\nlocal notation \"O\" => Ordinal.{0}",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst",
+"variable {P : Pat}",
+"variable {a : O}",
+"variable {b : O}"
+],
+"tame_iso": [
+"open LogicUnity.TrackA.Raw",
+"open RawRankCutCertificates",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst",
+"variable {P : Pat}",
+"variable {a : O}"
+],
+"exact_condition": [
+"open LogicUnity.TrackA",
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open LogicUnity.Lanes.AstraA2",
+"open RawCallOrder",
+"open RawLiteralReach",
+"open RawMacroLeaves (Ranked)",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst",
+"variable {P : Pat}"
+],
+"second_compare": [
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open RawMacroLeaves (Ranked)",
+"open BOPath.Successor",
+"set_option quotPrecheck false in\nlocal notation \"O\" => Ordinal.{0}",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst"
+],
+"second_silent": [
+"open RawRankCutCertificates",
+"open RawMacroLeaves (Ranked)",
+"open BOPath.Successor",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst"
+],
+"wrong_six": [
+"open Ordinal",
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open LogicUnity.Lanes.AstraA",
+"open BOPath.Successor"
+],
+"wrong_five": [
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open RawMacroLeaves (Ranked)",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst",
+"variable {P : Pat}"
+],
+"wrong_five_measure": [
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst"
+],
+"wrong_five_map": [
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Unst",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages",
+"open Hierarchy",
+"universe u"
+],
+"minimal_charts": [
+"open LogicUnity.CrossRepo.RoadmapFront",
+"open LogicUnity.TrackA.Raw",
+"open AppDyadicCritical (Leveled)",
+"variable (H : Leveled)",
+"variable (P : Pat)",
+"variable {xs : List ℕ}"
+],
+"composite_domain": [
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc",
+"open LogicUnity.TrackA.Raw",
+"variable {P : Pat}"
+],
+"composite_right": [
+"open LogicUnity.CrossRepo.RoadCrossRoot",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc",
+"open Ordinal",
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open BOPath.Above.Product",
+"open PointerCover.Stack",
+"variable {P : Pat}",
+"variable {fuel : ℕ}",
+"variable {ij : ℕ × ℕ}"
+],
+"composite_first": [
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc",
+"open LogicUnity.TrackA.Raw",
+"open LogicUnity.Lanes.AstraA",
+"open BOPath.Above.Product",
+"variable {P : Pat}",
+"variable {x : O}",
+"variable {ij : ℕ × ℕ}"
+],
+"composite_compare": [
+"open LogicUnity.CrossRepo.RoadCrossRoot",
+"open LogicUnity.CrossRepo.RoadCrossRoot.Calc",
+"open LogicUnity.TrackA.Raw",
+"open BOPath.Above.Product",
+"set_option quotPrecheck false in\nlocal notation \"O\" => Ordinal.{0}",
+"variable {P : Pat}",
+"variable {x : O}",
+"variable {y : O}",
+"variable {fuel : ℕ}",
+"variable {fuel' : ℕ}",
+"variable {ij : ℕ × ℕ}",
+"variable {kl : ℕ × ℕ}",
+"variable {Q : Pat}"
+]
+}

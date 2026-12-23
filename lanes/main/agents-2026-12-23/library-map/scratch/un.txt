@@ -1,0 +1,284 @@
+used 505 collections only 82 neither 119 lines 201271 42565 21326
+hand theorems 13776 reached 7334 reached or col 8960
+Embedding C 110 7 by 1 MainStage2b
+Canonical C 105 6 by 19 BlindLimit BlindObstruction CompositeCanonical CutCriterion Embedding
+LeastRoot C 112 5 by 2 Canonical Total
+PositionLed - 138 8 by 0 
+Locate - 115 6 by 2 Clean PositionLed
+Plan - 141 6 by 3 Clean Locate PositionLed
+CompileRank - 99 4 by 2 Clean Locate
+Compile - 108 3 by 4 Clean CompileRank Locate Plan
+Band - 91 5 by 3 Clean CompileRank Locate
+Indices - 112 6 by 4 Inc IncStep Locate Named
+CalcCore - 100 4 by 0 
+CalcLevel - 188 5 by 0 
+AnyEx - 57 5 by 4 RepEx SameDrop SameEx SameOrder
+HighEx - 58 5 by 0 
+NestEx - 42 3 by 0 
+OverEx - 54 5 by 1 NestEx
+DeepEx - 50 4 by 0 
+PtrEx - 42 2 by 0 
+MixJoint - 239 12 by 8 LeafIn LeafJoin LeafOut LeafSame MixAll
+SymJoint - 247 24 by 1 GenJoint
+IncReader - 54 2 by 0 
+IncIndex C 296 10 by 7 IncAll IncInner IncSame IncWord LeafIn
+LimitMember C 50 1 by 1 IncIndex
+LimitForm - 47 2 by 1 LimitIter
+Limit C 227 10 by 12 GenJoint Inc JointWide LimitClose LimitMissed
+CutCriterion - 107 4 by 0 
+MinimalLimit - 111 3 by 1 CutCriterion
+BlindObstruction - 94 4 by 0 
+BlindLimit - 104 5 by 1 BlindObstruction
+LocalEquivalence - 125 7 by 0 
+LocalComplete - 134 6 by 1 LocalEquivalence
+LocalSound - 126 6 by 3 LocalComplete LocalEquivalence MinimalLimit
+CompositeCanonical C 112 6 by 11 Inc IncIndex IncStep LimitClose LimitMissed
+LeastName C 129 8 by 7 BlindLimit CompositeCanonical CutCriterion LimitMissed LocalComplete
+Relocate C 136 8 by 1 LeastName
+Composite C 101 8 by 5 BasesShift CompositeCanonical IncJunk LimitMissed MainStage2c
+AssemblyDomain C 143 7 by 36 BasesName BasesShift ComposeREntry ComposeRName Composite
+AssemblyRules C 126 5 by 3 AssemblyDomain ComposeRName Composite
+AssemblySeeds C 127 8 by 4 AssemblyDomain AssemblyRules ComposeRName Composite
+WalkAll - 164 8 by 2 WalkAllRun WalkName
+WalkParse - 157 5 by 6 GenJoint SymRead WalkInverse WalkNameQ WalkParseComplete
+JointWide - 216 26 by 0 
+WalkNameQ - 107 3 by 1 WalkNameQRun
+WalkName - 187 11 by 1 WalkNameRun
+IncSplit - 65 2 by 1 JointRest
+IncStem - 210 10 by 2 IncOmega IncSplit
+GenGap - 82 7 by 7 LeafJoin LeafOut LeafSame MixEx MixJoint
+GenJoint - 226 23 by 8 GenGap LeafJoin LeafOut LeafSame MixEx
+ComposeREntry - 50 3 by 1 DotCrossRootJunkNamedClear
+ComposeRCompare - 36 3 by 0 
+BasesZeta C 216 24 by 7 BasesPowerRun OpsEdgeMain WqoFex WqoFprog WqoFwalk
+BasesExt C 410 23 by 5 BasesPowerRun BasesTimes BasesZeta MainNames WqoOpen
+BasesStep C 561 21 by 5 BasesExt BasesPowerRun BasesTimes BasesZeta MainNames
+BasesRun - 59 7 by 2 BasesPowerRun BasesZeta
+BasesCopy - 405 46 by 1 BasesCopyList
+BasesHydra - 362 36 by 2 BasesCopy BasesCopyList
+BasesLeast - 573 39 by 3 BasesCopy BasesHydra WqoPlay
+BasesPlay - 530 31 by 4 BasesCopyList BasesHydra BasesLeast WqoPlay
+BasesDuoRank - 374 37 by 4 BasesCopyList BasesCutB BasesLeast BasesPlay
+BasesHsum - 206 17 by 3 BasesCutB BasesDuoRank BasesPlay
+OpsNsum - 234 27 by 8 BasesCopyList BasesCutB BasesDuoRank BasesHsum BasesLeast
+OpsClosed C 145 13 by 5 MainMore OpsPlace Tool ToolTerm WqoXops
+OpsArith C 426 27 by 6 MainJoint OpsEx OpsPlace PlainWit Tool
+LeafNamed - 60 4 by 1 LeafSame
+LeafLong - 90 18 by 0 
+LeafChain C 207 18 by 4 LeafLong OpsLongest OpsSlowEx OpsUpper
+LeafHalt C 128 13 by 2 LeafSame OpsCanon
+LeafRest C 101 8 by 4 MainOpen OpsNew OpsPlace WqoYall
+OpsEx - 92 5 by 1 OpsPlace
+OpsRunName C 173 16 by 12 BasesPlay OpsChainRun OpsCoefFun OpsIndex OpsLogRun
+OpsPartTape - 160 20 by 0 
+BasesNsumRun - 425 35 by 4 BasesCopy BasesCopyList BasesLeast BasesPlay
+OpsLongest C 298 28 by 3 BasesPlay MainMore OpsNormLt
+OpsLogRun - 259 17 by 2 OpsCoefFun OpsIndex
+OpsCoef C 313 26 by 6 OpsCoefFun OpsGrowRate OpsGrowTerm OpsInv OpsLogRun
+OpsNoteRun C 403 33 by 5 BasesCopyList OpsCoefFun OpsIndex OpsLogRun OpsLongest
+OpsNoteFast C 317 19 by 4 BasesCopyList MainMore OpsLogRun OpsNoteRun
+OpsNoteLaw C 193 19 by 9 BasesCopyList MainMore OpsCoefFun OpsIndex OpsInv
+OpsBlockCall C 188 13 by 13 BasesCopyList OpsCoef OpsGrowPart OpsGrowRate OpsInv
+OpsLate C 276 18 by 14 BasesCopyList MainMore OpsBlockCall OpsCoef OpsCoefFun
+OpsNote C 283 26 by 14 BasesCopyList OpsBlockCall OpsCoef OpsCoefFun OpsGrowPart
+OpsUpper C 299 18 by 6 OpsChainRun OpsIndex OpsLogRun OpsLongest OpsNorm
+OpsSlow C 342 26 by 6 OpsCoefFun OpsNormLt OpsRowNorm OpsSlowEx OpsSlowName
+WqoTape C 242 25 by 8 FastUse MainClass Tool WqoFine WqoNormalEx
+WqoEx - 131 12 by 6 WqoClassEx WqoMkt WqoNormalEx WqoPick WqoTape
+SameDrop C 223 15 by 3 SameBack SameOrder WqoMono
+SameEx - 60 5 by 1 SameDrop
+SamePlain - 300 13 by 0 
+UniqStay - 449 24 by 0 
+UniqLit - 267 15 by 1 UniqStay
+UniqFlat - 283 20 by 2 UniqLit UniqStay
+WqoFine C 179 17 by 2 MainClass WqoNormalEx
+WqoTapeEx - 85 10 by 2 WqoNormalEx WqoReadEx
+WqoForce - 156 8 by 0 
+WqoPick - 342 19 by 1 FastUse
+PureEx - 114 8 by 0 
+FastUse - 62 5 by 1 WqoTrb
+WqoMk2 C 508 5 by 1 WqoTrb
+OpsChainRun C 175 10 by 6 MainMore OpsIndex OpsLogRun OpsLongest OpsNorm
+OpsStretch C 649 23 by 1 OpsChainRun
+OpsIndex C 531 47 by 1 MainMore
+OpsNormStep C 321 7 by 1 OpsNormLaw
+BasesCopyList - 313 23 by 0 
+BasesCutB - 282 28 by 0 
+WqoXleast C 306 20 by 4 MainMore PlainWit WqoEex WqoOpen
+WqoWex - 81 2 by 0 
+BasesTimes C 507 28 by 3 BasesPowerRun MainNames OpsNames
+BasesPowerRun - 141 18 by 0 
+BasesTameCount - 200 18 by 0 
+ComposeRRun - 35 4 by 0 
+DigitsRun - 76 12 by 0 
+WalkRun C 337 33 by 8 DigitsRun MainStage2b WalkAllRun WalkExec WalkLimitRun
+FastWalk - 511 24 by 0 
+GenExact - 207 6 by 1 GenIff
+GenIff - 80 3 by 0 
+LeafEx - 61 4 by 0 
+Main - 28 0 by 0 
+MainClass C 161 27 by 2 MainOpen PlainTrees
+WqoNormalEx - 67 7 by 1 WqoClassEx
+WqoReadEx - 65 13 by 1 WqoNormalEx
+WqoClassEx - 51 4 by 0 
+PureAll - 345 26 by 0 
+PureFam C 524 12 by 2 OpsCountFive PureAll
+MainJoint C 99 17 by 1 PlainBlocks
+MainNames C 70 9 by 0 
+MainMore C 219 32 by 1 MainOpen
+OpsFacts C 84 7 by 1 MainMore
+OpsNormFin C 204 14 by 5 OpsEdgeMain OpsGrowFast OpsGrowPart OpsGrowRate OpsGrowTerm
+ToolWide - 344 24 by 4 ToolMain ToolMore WqoEterm WqoEwide
+OpsCountOnce C 64 6 by 1 MainMore
+UniqTwice C 676 39 by 2 MainMore MainOpen
+UniqCalls C 1202 45 by 3 MainMore MainOpen UniqTwice
+UniqRange - 379 22 by 1 UniqTwice
+UniqTall C 603 55 by 2 UniqRange UniqTwice
+UniqMove C 280 13 by 4 UniqCalls UniqRange UniqTall UniqTwice
+MainCoitTwoExamples - 143 7 by 0 
+MainCoitTwoSum - 407 28 by 1 MainCoitTwoExamples
+MainOrder C 118 15 by 0 
+OpsNestCov - 123 11 by 1 WqoZlow
+OpsEdgeCount C 274 22 by 1 OpsEdgeMain
+OpsGrowRate C 470 34 by 2 OpsEdgeMain OpsGrowPart
+OpsGrowValue - 276 18 by 2 OpsGrowPart OpsGrowRate
+OpsGrowCount C 204 15 by 5 MainOrder OpsEdgeMain OpsGrowPart OpsGrowRate OpsGrowValue
+OpsGrowTerm - 259 27 by 4 OpsGrowCount OpsGrowPart OpsGrowRate OpsGrowValue
+OpsGrowMulti - 231 15 by 4 OpsGrowCount OpsGrowPart OpsGrowRate OpsGrowTerm
+WqoVanti - 271 26 by 5 OpsNestCov WqoVboth WqoVrow WqoVwide WqoZlow
+WqoVpre - 69 6 by 1 WqoVanti
+OpsCountLoose C 190 7 by 2 OpsCountClosed OpsCountFive
+WqoZlow - 156 13 by 0 
+WqoEwide - 202 20 by 0 
+MainStage - 15 0 by 0 
+MainStage0 C 451 43 by 0 
+MainStageThree C 202 15 by 0 
+MainStage2b C 412 30 by 0 
+WalkNormal C 202 12 by 2 MainStage2b WalkNormalRun
+WalkExec C 191 26 by 5 MainStage2b WalkAllRun WalkLimitRun WalkNormalRun WalkParseRun
+WalkNormalRun C 86 10 by 1 MainStage2b
+MainStage2c C 305 21 by 0 
+MainStageMeasure C 197 12 by 0 
+MainStageRank C 289 15 by 0 
+MainStageAlgebra C 319 18 by 0 
+MainStageNotes C 254 19 by 0 
+MainTrackOrdTests - 116 8 by 0 
+MixEx - 64 4 by 0 
+OpsCountNine - 88 13 by 0 
+OpsGrowPart - 180 14 by 0 
+OpsHighOrd - 160 16 by 0 
+OpsHighRel - 131 8 by 1 OpsHighOrd
+OpsInv - 166 21 by 0 
+OpsSlowEx C 108 7 by 1 PlainWitSlow
+PlainLevels - 93 5 by 0 
+PlainWit C 131 13 by 3 WqoEex WqoVboth WqoZlow
+PlainWitLimit C 145 21 by 0 
+PlainWitOld C 108 6 by 0 
+PlainWitRun C 36 1 by 0 
+PlainWitSlow C 73 2 by 0 
+SameBack - 213 8 by 1 SamePlan
+SameExp - 234 18 by 4 SameLex SameRank SameShort SameTwo
+SamePlan - 276 16 by 1 SameExp
+SameLex - 188 12 by 2 SameShort SameTwo
+SameRank - 119 8 by 3 SameLex SameShort SameTwo
+SameShort - 275 20 by 0 
+SameTwo - 144 13 by 1 SameShort
+ToolMain - 790 0 by 0 
+ToolMore - 168 1 by 1 ToolMain
+ToolRun - 451 34 by 1 ToolMore
+WalkAllRun - 107 12 by 2 WalkNameQRun WalkParseRun
+WalkLimitRun - 118 14 by 2 WalkAllRun WalkParseRun
+WalkHalt - 290 16 by 1 WalkNameRun
+WalkNameQRun - 79 8 by 0 
+WalkParseRun - 118 11 by 1 WalkNameQRun
+WalkNameRun - 104 12 by 1 WalkNameQRun
+WqoEgap - 36 1 by 0 
+WqoFex C 87 9 by 1 WqoOpen
+WqoFprog - 117 8 by 1 WqoFex
+WqoFzeta C 254 27 by 3 WqoFex WqoFprog WqoOpen
+WqoFwalk C 321 23 by 4 WqoFex WqoFprog WqoFzeta WqoOpen
+WqoFseg C 428 28 by 5 WqoFex WqoFprog WqoFwalk WqoFzeta WqoOpen
+WqoOpen C 167 12 by 0 
+WqoPlay - 148 6 by 0 
+WqoVrow - 574 27 by 0 
+PARTLY
+Total 0 8 125 C
+Mixed 7 35 488 
+WriteTape 1 10 188 
+PtrRead 2 20 377 
+SymName 1 16 281 
+IncAll 4 22 642 
+IncFixed 2 16 356 
+IncEps 3 30 533 C
+IncWord 10 45 696 
+IncSame 3 29 432 C
+Inc 4 24 563 
+LimitLetter 1 9 209 
+LimitExpr 2 11 197 
+LimitIter 3 20 361 C
+LimitTwin 2 34 750 C
+LimitShapes 1 9 155 C
+LimitClose 5 24 576 C
+LimitMissed 1 17 219 
+RecipeSearch 0 9 155 C
+IncStep 3 18 245 C
+WalkLimit 1 12 314 
+WalkTrans 3 17 276 C
+Walk 2 22 235 C
+IncInner 3 16 298 C
+IncJunk 2 26 434 
+WalkParseComplete 1 38 686 
+WalkImage 0 30 242 
+IncOmega 3 21 202 
+SymCode 1 9 135 
+TreeJoint 2 8 121 
+TreeOrd 1 10 274 
+TreeEx 0 8 67 
+BasesNext 6 42 513 C
+BasesShift 1 24 239 C
+BasesName 1 28 508 C
+OpsNamTape 1 29 143 
+OpsPlace 1 14 115 C
+LeafIn 3 23 404 
+OpsQuot 5 34 251 C
+OpsCoefFun 2 10 115 
+OpsRows 2 8 123 
+WqoMono 2 57 863 C
+SameOrder 0 12 233 C
+UniqRead 1 11 174 
+UniqPat 1 53 618 
+UniqOut 2 61 747 
+WqoAns 2 9 105 C
+PureHole 5 30 454 
+PureWord 2 15 392 
+FastAll 3 31 367 C
+WqoMkt 5 31 515 C
+OpsSlowName 2 25 176 
+BasesExact 10 47 583 
+WqoFit 1 39 364 
+OpsCountForm 2 12 255 
+OpsCountStay 1 15 234 C
+WqoXout 0 26 194 
+OpsNew 1 13 140 
+PureIff 0 12 121 
+WqoEterm 5 29 448 
+WqoEdesc 3 36 433 
+WqoEcut 1 13 124 
+MainCoitPartExamples 2 10 323 
+MainCoitPartTotal 0 18 217 
+MainCoitSigLadder 6 32 574 
+MainCoitTwoIterate 1 30 407 
+MainCoitTwoParam 2 19 212 
+MainOpen 7 39 277 C
+PlainAnswers 1 21 232 
+MainMeasCanon 2 16 278 
+OpsGrowFast 2 22 255 C
+OpsGrowCone 5 28 284 C
+OpsCountFive 0 91 1219 C
+OpsCountClosed 6 62 1002 C
+WqoVboth 3 14 217 
+WqoEex 0 22 233 C
+MainTrackTests 1 19 334 
+MainTrackTapes 2 17 248 
+OpsCountNf 0 9 263 
+OpsTab 0 18 289 

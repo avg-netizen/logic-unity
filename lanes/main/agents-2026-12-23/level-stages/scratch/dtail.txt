@@ -1,0 +1,85 @@
+include hV in
+/-- **The predicate V becomes `stV`.** -/
+theorem den_pred {F : (I → Iio c) → ZFSet.{u}} (hF : F ∈ SName c V I) {y : ZFSet.{u}} (e : Den hE m F y) :
+    y ∈ stV (hE.limC (pos_type c)) m I ↔ (inner (hE.limC (pos_type c)) m).ae {s | F s ∈ V} := by
+  let K := jc (hE.limC (pos_type c)) m I c
+  obtain ⟨k, hk⟩ := exists_den hV hE m (ord_name hV hE m K)
+  have ek : k = (js (hE.limC (pos_type c)) m I c).toZFSet := den_ord hV hE m K hk
+  subst ek
+  change y ⊆ _ ∧ _ ↔ _
+  rw [den_sub hV hE m hF (ord_name hV hE m K) e hk, den_big hV hE m e]
+  have key (s) (hs : (innerShort (hE.limC (pos_type c)) m).nm K s = c) :
+      F s ∈ V ↔ F s ⊆ (place ((innerShort (hE.limC (pos_type c)) m).nm K s)).toZFSet ∧ F s ∈ cls (low (place c) V) := by
+    rw [hs]; exact cls_low hV
+  have kn := jc_nm (hE.limC (pos_type c)) m I c
+  exact ⟨fun ⟨a, b⟩ => AE.mono (AE.inter (AE.inter a b) kn) fun s hs => (key s hs.2).mpr hs.1,
+    fun a => ⟨AE.mono (AE.inter a kn) fun s hs => ((key s hs.2).mp hs.1).1, AE.mono (AE.inter a kn) fun s hs => ((key s hs.2).mp hs.1).2⟩⟩
+
+end Den
+
+/-! ### The isomorphism -/
+
+section Iterate
+variable {A : Type u} [LinearOrder A] [WellFoundedLT A] {c : A} {V : Set ZFSet.{u}}
+variable (hE : Ample (typeLT A)) (H : NormalAt V (place c) (typeLT A)) (I : Type u) [LinearOrder I]
+
+/-- The iterate of the ordinals below δ along I. -/
+abbrev OI : Type u := (innerShort (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2).Iter I
+
+/-- The image of κ in it. -/
+noncomputable abbrev cI : OI hE H I := jc (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2 I c
+
+variable [WellFoundedLT (OI hE H I)]
+
+/-- The image of V. -/
+abbrev VI : Set ZFSet.{u} := stV (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2 I
+
+/-- **The length δ' of the iterate is ample.** -/
+theorem ampI : Ample (typeLT (OI hE H I)) := iter_ample hE ((normalAt_iff hE).mp H).2
+
+/-- **The iterate is a level.** -/
+theorem stage_iso : ∃ i : Str.Iso (siterS hE H I) (levS (OI hE H I) (VI hE H I)),
+    ∀ F : SName c V I, Den hE ((normalAt_iff hE).mp H).2 (I := I) F.1 (i.e (SIter.cl hE H F)).1 := by
+  have hV := ((normalAt_iff hE).mp H).1
+  let m := ((normalAt_iff hE).mp H).2
+  let hδ := hE.limC (pos_type c)
+  choose y hy using fun F : SName c V I => exists_den hV hE m (I := I) F.2
+  have eqv (F F' : SName c V I) : (sset hE H I).r F F' ↔ y F = y F' := (den_bin hV hE m 2 F.2 F'.2 (hy F) (hy F')).symm
+  let f : SIter hE H I → Lev (VI hE H I) (typeLT (OI hE H I)) := fun p =>
+    Quotient.liftOn p (fun F => ⟨y F, lev_stV hδ m I _ ▸ (den_onto hV hE m _).mp ⟨F.1, F.2, hy F⟩⟩) fun F F' k => Subtype.ext ((eqv F F').mp k)
+  have bij : Function.Bijective f := by
+    constructor
+    · intro p q
+      refine Quotient.inductionOn₂ p q fun F F' k => ?_
+      exact Quotient.sound ((eqv F F').mpr (congrArg Subtype.val k))
+    · rintro ⟨x, hx⟩
+      obtain ⟨F, hF, k⟩ := (den_onto hV hE m (I := I) x).mpr (by rwa [lev_stV])
+      exact ⟨Quotient.mk _ ⟨F, hF⟩, Subtype.ext (den_unique hV hE m (hy ⟨F, hF⟩) k)⟩
+  refine ⟨⟨Equiv.ofBijective f bij, fun p q => ?_, fun p => ?_⟩, fun F => hy F⟩
+  · refine Quotient.inductionOn₂ p q fun F F' => ?_
+    exact (den_bin hV hE m 0 F.2 F'.2 (hy F) (hy F')).symm
+  · refine Quotient.inductionOn p fun F => ?_
+    exact (den_pred hV hE m F.2 (hy F)).symm
+
+/-- **The isomorphism of the iterate with its level.** -/
+noncomputable def col : Str.Iso (siterS hE H I) (levS (OI hE H I) (VI hE H I)) := (stage_iso hE H I).choose
+
+/-- The class of a function to ordinals goes to an ordinal, the place of the class. -/
+theorem col_ord (q : OI hE H I) : ((col hE H I).e (SIter.cl hE H ⟨_, ord_name ((normalAt_iff hE).mp H).1 hE ((normalAt_iff hE).mp H).2 q⟩)).1 = (place q).toZFSet :=
+  den_ord ((normalAt_iff hE).mp H).1 hE ((normalAt_iff hE).mp H).2 q ((stage_iso hE H I).choose_spec ⟨_, ord_name ((normalAt_iff hE).mp H).1 hE ((normalAt_iff hE).mp H).2 q⟩)
+
+/-- The class of the constant a goes to the place of a in the iterate. -/
+theorem col_cst (a : A) : ((col hE H I).e (SIter.cst hE H I ⟨(place a).toZFSet, (ord_mem _ _).mpr (typein_lt_type _ a)⟩)).1 =
+    (place (jc (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2 I a)).toZFSet := by
+  rw [← col_ord]
+  refine congrArg (fun p => ((col hE H I).e p).1) ((cl_eq hE H).mpr (AE.mono (jc_nm (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2 I a) fun s hs => ?_))
+  have hs : (innerShort (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2).nm (jc (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2 I a) s = a := hs
+  change (place a).toZFSet = (place ((innerShort (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2).nm (jc (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2 I a) s)).toZFSet
+  rw [hs]
+
+/-- **κ goes to κ'.** -/
+theorem col_kap : (col hE H I).e (SIter.kap hE H I) = kapL (cI hE H I) (VI hE H I) (ampI hE H I) := Subtype.ext (col_cst hE H I c)
+
+end Iterate
+end Stg
+end LogicUnity.CrossRepo.MainCoitPart

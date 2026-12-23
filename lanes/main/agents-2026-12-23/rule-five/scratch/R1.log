@@ -1,0 +1,6 @@
+R1.lean:881:73: warning: Variable name `c` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+R1 EXIT 0 in 7 s

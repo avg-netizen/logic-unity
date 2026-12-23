@@ -1,0 +1,41 @@
+def caseS (P : T) : String := match LogicUnity.TrackA.Raw.case P with | .zero => "zero" | .del => "del" | .successor => "succ" | .limit => "lim" | .M => "M"
+def str (P : T) (m : ℕ) (u : Bool) : String := (if treeB' P then "1" else "0") ++ String.join ([0,1,5,2,3,4].map fun i => if m.testBit i then "1" else if u then "?" else "0")
+def nextT (P : T) (m : ℕ) : Option T := match LogicUnity.TrackA.Raw.case P with
+  | .zero => none
+  | .limit => E P (m+1)
+  | .M => LogicUnity.TrackA.Raw.M P
+  | _ => some P.dropLast
+/-- follow the calls (limit calls with the given index) to a tape of 2 rows, more than cap rows, or depth; classes of all tapes with one table; the changes are printed.
+args: cap nodes depth index -/
+def _root_.main (a : List String) : IO Unit := do
+  let cap := (a.headD "24").toNat!
+  let n := (a.getD 1 "400").toNat!
+  let d := (a.getD 2 "10").toNat!
+  let ix := (a.getD 3 "0").toNat!
+  let mut seen : Std.HashSet T := {}
+  for l in (← (← IO.getStdin).readToEnd).splitOn "\n" do
+    if l.isEmpty then continue
+    let mut P := ((l.splitOn " ").filter (· ≠ "")).map parseRow
+    let mut c := [P]
+    for _ in List.range d do
+      if seen.contains P then break
+      seen := seen.insert P
+      match nextT P ix with
+      | none => break
+      | some Q => if Q.length > cap then break
+                  P := Q; c := Q :: c
+    let mut tab : Std.HashMap T (ℕ × Bool) := {}
+    let mut prev := ""
+    let mut o := ""
+    let mut pt : T := []
+    for Q in c do
+      let ((m,u),(t,_)) := (clo (cap+4) Q).run (tab,n)
+      tab := t
+      let s := str Q m u
+      if prev ≠ "" && ((List.range 7).any fun i => (s.toList.getD i '0') = '1' && (prev.toList.getD i '0') ≠ '1') then
+        IO.println s!"{s} {caseS Q} {prev} | {sh Q} | {sh pt}"
+      o := s ++ " " ++ o
+      prev := s
+      pt := Q
+    IO.println s!"# {c.length} {o}"
+    (← IO.getStdout).flush

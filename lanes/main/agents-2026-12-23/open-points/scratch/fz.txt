@@ -1,0 +1,143 @@
+######## RoadCrossRootWqoFzeta 
+/-- `ζ_i`: the fixed points of `a ↦ ε_a` in order. -/
+noncomputable def zet (i : O) : O := deriv εF i
+theorem zet_fix (i : O) : ε_ (zet i) = zet i
+theorem zet_mono : StrictMono zet
+theorem zet_first (h : x < zet 0) (y : O) (le : y ≤ x) : ε_ y ≠ y
+theorem zet_between {i : O} (h : x < zet (i+1)) (y : O) (gt : zet i < y) (le : y ≤ x) : ε_ y ≠ y
+theorem stair_below (f : ε_ y = y) (h : z < y) : ∀ k, stair z k < y
+/-- **The closed base has the next fixed point as its rank.** -/
+theorem FreeBase.close (h : FreeBase Z z) (hz : z < y) (f : ε_ y = y) (nf : ∀ r, z < r → r < y → ε_ r ≠ r) : Block (closeAt Z (feedTwo (slot Z))) y
+/-- Hops: a prefix, then a call. -/
+def hops : Pat → List (ℕ×ℕ) → Option Pat
+  | P,[] => some P
+  | P,(k,i)::ks => if 2 ≤ k then (rawStep (P.take k) i).bind fun Q => hops Q ks else none
+theorem hops_reach : ∀ {ks : List (ℕ×ℕ)} {P Q : Pat}, Root P → hops P ks = some Q → Reaches P Q
+/-- A tape reached from the tape of `C`, as a block. -/
+theorem reached_block {ks : List (ℕ×ℕ)} (h : hops (stem++factorRows) ks = some (stem++X)) (l : X.all formOK = true) : ∃ b, Block X b ∧ InCone (stem++X)
+/-- **The base `ε₀`.** -/
+theorem free_zero : FreeBase rootZero 0
+theorem stair_tower : ∀ k, stair 0 k = Compose.tower k
+/-- The base of rank `ζ_0`: four rows of a chain tape. -/
+def baseOne : Pat := rootZero ++ [back 5 7]
+/-- The base of rank `ζ_1`. -/
+def baseTwo : Pat := closeAt baseOne (feedTwo (slot baseOne))
+/-- The base of rank `ζ_2` (`next_rank`). -/
+def nextTwo : Pat := closeAt baseTwo (feedTwo (slot baseTwo))
+theorem next_walk : hops (stem++factorRows) [(7,0),(7,0),(7,1),(8,0),(8,0),(10,0),(11,0),(11,0),(11,0)] = some (stem++nextTwo)
+theorem next_reached : ∃ b, Block nextTwo b ∧ InCone (stem++nextTwo)
+/-- A prefix of a chain block is a chain block. -/
+theorem prefix_cone (h : InCone (stem++(U++V))) (b : Block (U++V) x) : (∃ y, Block U y) ∧ InCone (stem++U)
+theorem baseTwo_ok : (∃ y, Block baseTwo y) ∧ InCone (stem++baseTwo)
+theorem baseOne_ok : (∃ y, Block baseOne y) ∧ InCone (stem++baseOne)
+theorem baseOne_rank : Block baseOne (zet 0)
+theorem zet_next (i : O) : zet i < zet (i+1)
+/-- **The base `ζ_0`.** -/
+theorem free_one : FreeBase baseOne (zet 0)
+theorem baseTwo_rank : Block baseTwo (zet 1)
+/-- **The base `ζ_1`.** -/
+theorem free_two : FreeBase baseTwo (zet 1)
+theorem next_rank : Block nextTwo (zet 2)
+/-- **`C` is not the first fixed point of ε**: `ζ_0`, `ζ_1`, `ζ_2` are below it. -/
+theorem zet_core : zet 2 < coreBound
+/-- **Successors**: `ε_(y+1)[n]` is a tower of `N+1` powers of ω with top `ε_y·2`. -/
+theorem fs_eps_succ (lt : y+1 < zet 0) (eu : u.ord = ε_ (y+1)) (n : ℕ) : (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ y*2)
+/-- **The rule**: `ε_x[n] = ε_(x[n])` for limits `x < ζ_0` whose last term is not `ω^ω` and that are not `t·ω`, `t = ε₀, ε_(ε₀), …` -/
+theorem fs_eps_rule (lt : x < zet 0) (t : LastTerm x c e) (e0 : e ≠ 0) (ne : e ≠ ω) (nj : ∀ j, x ≠ Compose.tower (j+1)*ω)
+    (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) : (CNam.fs u n).ord = ε_ (CNam.fs w n).ord
+/-- **Exception 1**, one power less: `ε_(c+ω^ω)[n] = ε_(c+ω^(N-1))`, while `(c+ω^ω)[n] = c+ω^N`. -/
+theorem fs_eps_drop (lt : x < zet 0) (t : LastTerm x c ω) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (c+ω^((2^(n+1)-1 : ℕ) : O)) ∧ (CNam.fs w n).ord = c+ω^((2^(n+1) : ℕ) : O)
+/-- **Exception 2**, one copy more: `ε_(t·ω)[n] = ε_(t·(N+1))`, while `(t·ω)[n] = t·N`, for `t = ε₀, ε_(ε₀), …` -/
+theorem fs_eps_jump (j : ℕ) (ew : w.ord = Compose.tower (j+1)*ω) (eu : u.ord = ε_ (Compose.tower (j+1)*ω)) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (Compose.tower (j+1)*((2^(n+1)+1 : ℕ) : O)) ∧ (CNam.fs w n).ord = Compose.tower (j+1)*((2^(n+1) : ℕ) : O)
+/-- **The exact set**: for limits `0 < x < ζ_0`, `ε_x[n] = ε_(x[n])` fails for every `n` at the two exceptions, and holds for every `n` elsewhere. -/
+theorem eps_rule_iff (lt : x < zet 0) (t : LastTerm x c e) (e0 : e ≠ 0) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (CNam.fs w n).ord ↔ e ≠ ω ∧ ∀ j, x ≠ Compose.tower (j+1)*ω
+######## RoadCrossRootWqoFprog 
+theorem InCone.ordK (h : InCone P) : OrdK P
+/-- The name of `t_j = tower (j+1)`: `ε₀, ε_(ε₀), …` -/
+def topN (j : ℕ) : CNam := .ofTape (stem++freeB rootZero j) (free_zero.cone j).ordK
+theorem ord_topN (j : ℕ) : (topN j).ord = Compose.tower (j+1)
+/-- The name of `ζ_0`. -/
+def zetN : CNam := .ofTape (stem++baseOne) baseOne_ok.2.ordK
+theorem ord_zetN : zetN.ord = zet 0
+theorem dvd_parts : ∀ {l : List CNam}, (∀ q ∈ l, ∃ d : O, e ≤ d ∧ q.ord = ω^d) → (ω:O)^e ∣ l.sum.ord
+/-- The last part of a name gives the last term of its rank. -/
+theorem last_parts (h : w.parts.getLast? = some p) (hp : p.ord = ω^e) : LastTerm w.ord w.parts.dropLast.sum.ord e
+theorem below_top (h : w < zetN) : ∃ j, w ≤ (topN j).mulW
+theorem top_strict (h : i < j) : Compose.tower (i+1)*ω < Compose.tower (j+1)*ω
+/-- The least `j` with `w ≤ t_j·ω`. -/
+def topIx (w : CNam) (h : w < zetN) : ℕ := Nat.find (below_top h)
+/-- **The index program**: `ε_x[n] = ε_(shiftIx x n)` for limits `x < ζ_0`. -/
+def shiftIx (w : CNam) (n : ℕ) : CNam :=
+  if w.parts.getLast? = some CNam.omW then w.parts.dropLast.sum+CNam.powW (2^(n+1)-1)
+  else if h : w < zetN then if w = (topN (topIx w h)).mulW then (2^(n+1)+1) • topN (topIx w h) else CNam.fs w n
+  else CNam.fs w n
+theorem shiftIx_ord (hw : w < zetN) (hl : w.kindC = .limit) (eu : u.ord = ε_ w.ord) (n : ℕ) : (CNam.fs u n).ord = ε_ (shiftIx w n).ord
+######## RoadCrossRootWqoFwalk 
+/-- If a block has a prefix of smaller rank `p`, all its calls have ranks above `p`. -/
+theorem Later.above (l : Later X g) (k : Block X b) (hU : Block U p) (pre : U <+: X) (lt : p < b) (n : ℕ) : p*ω ≤ g n
+/-- **The calls of `ω^e`, `s+1 < e`, absorb everything below `ω^(s+1)`**, if a block of rank `ω^s` is a prefix of a chain block that is not smaller. -/
+theorem calls_over (hB : Block (U++W) r) (q : InCone (stem++(U++W))) (hU : Block U (ω^d)) (le : (ω:O)^e ≤ r) (l : d+1 < e)
+    (ev : v.ord = ω^e) (lt : c < ω^(d+1)) (n : ℕ) : c+(CNam.fs v n).ord = (CNam.fs v n).ord
+/-- The two rows `feedTwo` over a base of rank `ε_a`: rank `ε_(a+ε_a)`, and the base itself as an absorbed letter in place. -/
+theorem feed_ok (h : Block U (ε_ a)) (l : 0 < U.length) :
+    Block (U++feedTwo (slot U)) (ε_ (a+ε_ a)) ∧ InPlace (U++feedTwo (slot U)) (U++seg U (slot U))
+/-- `k` rounds. -/
+def freeB (Z : Pat) (k : ℕ) : Pat := Product.sequence Z (feedTwo (slot Z)) k
+theorem freeB_zero (Z : Pat) : freeB Z 0 = Z
+theorem freeB_len (l : 0 < Z.length) (k : ℕ) : 0 < (freeB Z k).length
+theorem freeB_succ (l : 0 < Z.length) (k : ℕ) : freeB Z (k+1) = freeB Z k ++ feedTwo (slot (freeB Z k))
+/-- The hypotheses: a block of rank `ε_z` such that all rounds of `feedTwo` over it are in a chain cone. -/
+structure FreeBase (Z : Pat) (z : O) : Prop where
+  block : Block Z (ε_ z)
+  len : 0 < Z.length
+  cone : ∀ k, InCone (stem++freeB Z k)
+/-- One closing row is enough. -/
+theorem FreeBase.of_close (h : Block Z (ε_ z)) (l : 0 < Z.length) (c : InCone (stem++closeAt Z (feedTwo (slot Z)))) (b : Block (closeAt Z (feedTwo (slot Z))) x) : FreeBase Z z
+/-- The indices of the rounds: `i_0 = z`, `i_(k+1) = i_k+ε_(i_k)`. -/
+noncomputable def stair (z : O) (k : ℕ) : O := walkIndex εF z k
+theorem stair_zero : stair z 0 = z
+theorem stair_succ : stair z (k+1) = stair z k+ε_ (stair z k)
+theorem stair_lt : stair z k < stair z (k+1)
+theorem FreeBase.rank (h : FreeBase Z z) : ∀ k, Block (freeB Z k) (ε_ (stair z k))
+theorem FreeBase.frame (h : FreeBase Z z) (k : ℕ) : SegFrame (freeB Z k) (stair z k) (freeB Z k) (ε_ (stair z k))
+/-- **These rounds reach all indices up to the next fixed point of ε.** -/
+theorem stair_cover (gt : z < x) (nf : ∀ y, z < y → y ≤ x → ε_ y ≠ y) : ∃ k y, y ≠ 0 ∧ y ≤ ε_ (stair z k) ∧ x = stair z k+y
+theorem eps_pow (a : O) : (ω:O)^ε_ a = ε_ a
+theorem stair_le (z : O) (k : ℕ) : stair z k ≤ ε_ (stair z k)
+/-- A power that divides `ω^d` divides the next index, `d = ε_(i_k)`. -/
+theorem stair_dvd (h : (ω:O)^e ∣ ω^ε_ (stair z k)) : (ω:O)^e ∣ stair z (k+1)
+theorem stair_small : stair z (k+1) < (ω:O)^(ε_ (stair z k)+1)
+/-- Either `ω^e` divides the index `i_k`, or `i_k` vanishes before `ω^e`. -/
+theorem stair_kinds (zz : z = 0 ∨ ε_ z = z) (y : (ω:O)^e ≤ ε_ (stair z k)) :
+    (ω:O)^e ∣ stair z k ∨ ∃ j, k = j+1 ∧ ε_ (stair z j)+1 ≤ e
+/-- A nonzero multiple of `ω^e` stays one after any summand. -/
+theorem dvd_after (h : (ω:O)^e ∣ c) (c0 : c ≠ 0) (a : O) : (ω:O)^e ∣ a+c
+theorem FreeBase.succ (h : FreeBase Z z) (ge : z ≤ y) (nf : ∀ r, z < r → r ≤ y+1 → ε_ r ≠ r) (eu : u.ord = ε_ (y+1)) (n : ℕ) :
+    (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ y*2)
+/-- **The first exception**: a last term `ω^ω` gives `ω^(N-1)`, while `x[n]` has `ω^N` (`drop_value`). -/
+theorem FreeBase.drop (h : FreeBase Z z) (zz : z = 0 ∨ ε_ z = z) (gt : z < x) (nf : ∀ r, z < r → r ≤ x → ε_ r ≠ r) (t : LastTerm x c ω) (eu : u.ord = ε_ x) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (c+ω^((2^(n+1)-1 : ℕ) : O))
+/-- **The rule at limits**: `ε_x[n] = ε_(x[n])`, unless the last term of `x` is `ω^ω` or `x = ε_(i_j)·ω`. -/
+theorem FreeBase.keep (h : FreeBase Z z) (zz : z = 0 ∨ ε_ z = z) (gt : z < x) (nf : ∀ r, z < r → r ≤ x → ε_ r ≠ r) (t : LastTerm x c e) (e0 : e ≠ 0) (ne : e ≠ ω)
+    (nj : ∀ j, x ≠ ε_ (stair z j)*ω) (ew : w.ord = x) (eu : u.ord = ε_ x) (n : ℕ) : (CNam.fs u n).ord = ε_ (CNam.fs w n).ord
+/-- **The second exception**: at `x = ε_(i_j)·ω` the index `i_(j+1)` is not absorbed: `ε_x[n] = ε_(i_(j+1)+ε_(i_j)·N)`, while `x[n] = ε_(i_j)·N`. -/
+theorem FreeBase.jump (h : FreeBase Z z) (j : ℕ) (ew : w.ord = ε_ (stair z j)*ω) (eu : u.ord = ε_ (ε_ (stair z j)*ω)) (n : ℕ) :
+    (CNam.fs u n).ord = ε_ (stair z (j+1)+ε_ (stair z j)*((2^(n+1) : ℕ) : O)) ∧ (CNam.fs w n).ord = ε_ (stair z j)*((2^(n+1) : ℕ) : O)
+######## RoadCrossRootWqoFex 
+theorem zet_big : ∀ j, Compose.tower j < zet 0
+theorem below_zet (h : x ≤ ε_ (ε_ 0)) : x < zet 0
+theorem pow_below (h : e < ε_ 0) : (ω:O)^e < zet 0
+theorem om_low : (ω:O)^(ω:O) < ε_ 0
+/-- `ε_(ω^ω+1)[n]`: a tower of `N+1` powers of ω with top `ε_(ω^ω)·2`. -/
+theorem ex_succ (eu : u.ord = ε_ ((ω:O)^(ω:O)+1)) (n : ℕ) : (CNam.fs u n).ord = tw (2^(n+1)+1) (ε_ ((ω:O)^(ω:O))*2)
+/-- `ε_(ω^ω·2)[n] = ε_(ω^ω+ω^(N-1))`. -/
+theorem ex_two (eu : u.ord = ε_ ((ω:O)^(ω:O)+ω^(ω:O))) (n : ℕ) : (CNam.fs u n).ord = ε_ ((ω:O)^(ω:O)+ω^((2^(n+1)-1 : ℕ) : O))
+/-- A power `ω^e`, `ω < e < ε₀`: `ε_(ω^e)[n] = ε_(ω^e[n])`. So at `ω^(ω^2)` and `ω^(ω^ω)`. -/
+theorem ex_pow (l : (ω:O) < e) (h : e < ε_ 0) (ew : w.ord = ω^e) (eu : u.ord = ε_ (ω^e)) (n : ℕ) : (CNam.fs u n).ord = ε_ (CNam.fs w n).ord
+/-- `ε_(ε₀)[n] = ε_(ε₀[n])`. -/
+theorem ex_top (ew : w.ord = ε_ 0) (eu : u.ord = ε_ (ε_ 0)) (n : ℕ) : (CNam.fs u n).ord = ε_ (CNam.fs w n).ord
+/-- **The guess fails at `ε₀·ω`**: there the call of `ε_x` has one copy more, not one less. -/
+theorem ex_jump : ∃ u w : CNam, w.ord = ε_ 0*ω ∧ u.ord = ε_ w.ord ∧ ∀ n, (CNam.fs u n).ord = ε_ (ε_ 0*((2^(n+1)+1 : ℕ) : O)) ∧ (CNam.fs w n).ord = ε_ 0*((2^(n+1) : ℕ) : O)

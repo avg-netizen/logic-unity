@@ -1,0 +1,8 @@
+import OpsNestLaw
+import OpsNestMap
+/-!
+# CROSS-ROOT: the raw steps keep the order of the subtrees
+
+* `NestL W g n`: the first `n` rows satisfy `TameL W`, `SL (dep g) (num W g)` and `WL W`.
+* **`NestL.step`**, **`NestL.reach`**: every tape that is reached from such a tape is such a tape, with the same `W`.
+-/

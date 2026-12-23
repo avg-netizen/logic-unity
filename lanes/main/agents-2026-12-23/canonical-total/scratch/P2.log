@@ -1,0 +1,133 @@
+def LogicUnity.CrossRepo.BOPath.Above.Product.inscribe : (ℕ → ℕ → Pat) → Pat → (ℕ → Pat) → ℕ → Pat :=
+fun A V => Product.attach (writeAt A V)
+def LogicUnity.CrossRepo.BOPath.Above.Product.attach : (ℕ → ℕ → Pat) → (ℕ → Pat) → ℕ → Pat :=
+fun A T j => T j ++ A j (j + List.length (T j))
+def LogicUnity.CrossRepo.BOPath.Above.Product.atBlock : Pat → ℕ → ℕ → Pat :=
+fun V => extendBy V pairAt
+def LogicUnity.CrossRepo.BOPath.Above.Product.writeAt : (ℕ → ℕ → Pat) → Pat → ℕ → ℕ → Pat :=
+fun A V j => Product.placed (A j) V
+def LogicUnity.CrossRepo.BOPath.Above.Product.extendBy : Pat → (ℕ → ℕ → Pat) → ℕ → ℕ → Pat :=
+fun V A j k => A j k ++ Product.placed (arityPair j k) V (k + List.length (A j k))
+def LogicUnity.CrossRepo.BOPath.Above.Product.pairAt : ℕ → ℕ → Pat :=
+fun j k => [back j k, nodeRow j (k + 1)]
+def LogicUnity.CrossRepo.BOPath.Above.Product.arityPair : ℕ → ℕ → ℕ → Pat :=
+fun j k a => [readAt j k a, nodeRow j (a + 1)]
+def LogicUnity.CrossRepo.BOPath.Above.Product.back : ℕ → ℕ → Row × ℕ :=
+fun j k => ([3, 4, j, k, k + 1], 2)
+def LogicUnity.CrossRepo.BOPath.Above.Product.readAt : ℕ → ℕ → ℕ → Row × ℕ :=
+fun j p k => ([3, 4, j, p, k, k + 1], 3)
+def LogicUnity.CrossRepo.BOGainMultiplication.stub : ℕ → Row × ℕ :=
+fun j => ([3, 4, j, j + 1], 1)
+def LogicUnity.CrossRepo.BOPath.Above.Product.capStep : (ℕ → Pat) → ℕ → Pat :=
+fun T j => T j ++ [nodeRow j (j + List.length (T j))]
+def LogicUnity.CrossRepo.BOPath.Above.Product.movePosition : (ℕ → Pat) → ℕ → Pat :=
+fun T j =>
+  Product.attach (atBlock []) T j ++
+    [readAt j (j + List.length (Product.attach pairAt T j)) (j + List.length (Product.attach (atBlock []) T j))]
+def LogicUnity.CrossRepo.BOPath.Above.Product.largeRows : (ℕ → Pat) → ℕ → Pat :=
+fun T => capStep (movePosition T)
+def LogicUnity.CrossRepo.BOPath.Above.Product.epsStep : ℕ → Pat :=
+fun j => [BOGainMultiplication.stub j, nodeRow j (j + 1)]
+def LogicUnity.CrossRepo.BOPath.Above.Product.advance : Pat → Pat :=
+fun U => closeAt U [BOGainMultiplication.stub (slot U)]
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/canonical-total/scratch/P2.lean:34:7: error(lean.unknownIdentifier): Unknown constant `Product.nextStep`
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.ready : Pat → Pat :=
+fun U => U ++ [BOGainMultiplication.stub (slot U)]
+def LogicUnity.CrossRepo.BOPath.Above.Product.factorRows : Pat :=
+[nodeRow 3 4, ([3, 4, 5, 6], 1), BOGainLimit.rooted 6, ([5, 6, 7, 8], 1), nodeRow 6 8]
+def LogicUnity.CrossRepo.RoadCrossRoot.Calc.atomRows : List (Row × ℕ) :=
+[nodeRow 3 4]
+def LogicUnity.CrossRepo.BOPath.Above.Product.placed : (ℕ → Pat) → Pat → ℕ → Pat :=
+fun T V j => T j ++ relabel (j - 3) (j - 4 + List.length (T j)) V
+def LogicUnity.CrossRepo.RoadCrossRoot.Walk.natOf : ONote → Option ℕ :=
+fun x =>
+  match x with
+  | ONote.zero => some 0
+  | ONote.zero.oadd n ONote.zero => some ↑n
+  | x => none
+def LogicUnity.CrossRepo.BOPath.Above.liftAt : ℕ → ℕ → Pat → List (Row × ℕ) :=
+fun s d U => List.map (mapRow (sh s d)) U
+def LogicUnity.TrackA.Raw.sh : ℕ → ℕ → ℕ → ℕ :=
+fun a d x => if x < a then x else x + d
+def LogicUnity.CrossRepo.BOPath.Above.Product.jump : ℕ → ℕ → ℕ → ℕ :=
+fun pivot d x => if x = 3 then 3 + min pivot d else sh 4 d x
+def LogicUnity.CrossRepo.BOPath.Above.Product.layer : ℕ → Pat → Pat → Pat :=
+fun pivot U V => U ++ relabel pivot (List.length U) V
+def LogicUnity.CrossRepo.BOPath.Above.Product.product : Pat → Pat → Pat :=
+fun U V => U ++ liftAt 4 (List.length U) V
+def LogicUnity.CrossRepo.BOPath.Above.Product.relabel : ℕ → ℕ → Pat → List (Row × ℕ) :=
+fun pivot d V => List.map (mapRow (jump pivot d)) V
+def LogicUnity.TrackA.Raw.nodeRow : ℕ → ℕ → Row × ℕ :=
+fun p j => if p = 0 then ([0, 1, 2, j, j + 1], 2) else ([0, 1, 2, p, j, j + 1], 3)
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/canonical-total/scratch/P2.lean:47:7: error(lean.unknownIdentifier): Unknown constant `Words.Allowed`
+def LogicUnity.CrossRepo.BOPath.Above.Words.lower : ℕ → Word → Word :=
+fun d w => List.map (low d) w
+def LogicUnity.CrossRepo.BOPath.Above.Words.low : ℕ → ℕ → ℕ :=
+fun d i => if i < d then 0 else i - d + 3
+def LogicUnity.CrossRepo.BOPath.Above.Product.readAt : ℕ → ℕ → ℕ → Row × ℕ :=
+fun j p k => ([3, 4, j, p, k, k + 1], 3)
+def LogicUnity.Lanes.AstraA2.copies : ℕ → ℕ → Pat :=
+fun a x => Nat.brecOn x (Lanes.AstraA2.copies._f a)
+theorem LogicUnity.CrossRepo.PointerCover.Stack.copies : ∀ {X : Type 1} [inst : PartialOrder X] [inst_1 : Flow X]
+  {i : ℕ} {ρ : ℕ → X},
+  PointerCover.Stack.Flat ρ i →
+    ∀ (t : Word) (n : ℕ), Script.out ρ i (RawPointerWords.blocks i t n) = rep (Script.out ρ i t) ↑n :=
+fun {X} [PartialOrder X] [Flow X] {i} {ρ} u t n =>
+  Nat.recAux
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => Script.out ρ i (RawPointerWords.blocks i t 0) = rep (Script.out ρ i t) _a) Nat.cast_zero))
+      (Eq.mpr
+        (id (congrArg (fun _a => Script.out ρ i (RawPointerWords.blocks i t 0) = _a) (rep_zero (Script.out ρ i t))))
+        (Eq.refl (Script.out ρ i (RawPointerWords.blocks i t 0)))))
+    (fun n ih =>
+      Eq.mpr
+        (id
+          (congrArg (fun _a => Script.out ρ i _a = rep (Script.out ρ i t) ↑(n + 1))
+            (RawPointerWords.blocks.eq_2 i t n)))
+        (Eq.mpr
+          (id
+            (congrArg
+              (fun _a =>
+                Script.out ρ i (RawPointerWords.blocks i t n ++ List.map (sh i (List.length t * n)) t) =
+                  rep (Script.out ρ i t) _a)
+              (Nat.cast_succ n)))
+          (Eq.mpr
+            (id
+              (congrArg
+                (fun _a => Script.out ρ i (RawPointerWords.blocks i t n ++ List.map (sh i (List.length t * n)) t) = _a)
+                (rep_succ (Script.out ρ i t) ↑n)))
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    Script.out ρ i (RawPointerWords.blocks i t n ++ List.map (sh i (List.length t * n)) t) =
+                      Flow.cat _a (Script.out ρ i t))
+                  (Eq.symm ih)))
+              (appendedAux (RawPointerWords.blocks i t n) t le_rfl
+                (Eq.mpr
+                  (id (congrArg (fun _a => i + _a = i + List.length t * n) (RawPointerAccessible.blocks_len i t n)))
+                  (Eq.refl (i + List.length t * n)))
+                fun p =>
+                id
+                  (Decidable.casesOn (p.decLt i)
+                    (fun h =>
+                      Eq.mpr (id (congrFun' (congrArg Eq (congrArg ρ (if_neg h))) (ρ p)))
+                        (Eq.trans
+                          (u (p + List.length t * n) (Decidable.byContradiction fun a => copies._proof_1_1 t n p h a))
+                          (Eq.symm (u p (Decidable.byContradiction fun a => copies._proof_1_2 p h a)))))
+                    fun h => Eq.mpr (id (congrFun' (congrArg Eq (congrArg ρ (if_pos h))) (ρ p))) (Eq.refl (ρ p))))))))
+    n
+def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.copies : Word → ℕ → Word :=
+fun w x => Nat.brecOn x (Mixed.Normal.copies._f w)
+def LogicUnity.CrossRepo.PointerCover.Stack.Diagram.following : (ℕ → Pat) → Pat → Pat → (ℕ → Pat) → ℕ → Word → Pat :=
+fun T P Q D d w =>
+  have L := Diagram.baseStep T P Q;
+  indexed (P ++ L (slot P)) L D d w
+def LogicUnity.CrossRepo.PointerCover.Stack.indexed : Pat → (ℕ → Pat) → (ℕ → Pat) → ℕ → Word → Pat :=
+fun U T D d w => PointerCover.Stack.build U (fun p => Product.placed T (D p) (slot U)) d w
+def LogicUnity.CrossRepo.PointerCover.Stack.Mixed.rows : (ℕ → Pat) → Mixed → Pat :=
+fun T x => Mixed.brecOn (motive := fun x => (ℕ → Pat) → Pat) x Mixed.rows._f T
+copies_step : ∀ (B : Pat) (k : ℕ), RawTransientClosure.copies 4 B (k + 1) = product (RawTransientClosure.copies 4 B k) B
+def LogicUnity.CrossRepo.BOPath.Above.Product.sequence : Pat → Pat → ℕ → Pat :=
+fun U V n => U ++ RawTransientClosure.copies (slot U) V n

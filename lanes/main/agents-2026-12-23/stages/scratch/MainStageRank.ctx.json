@@ -1,0 +1,189 @@
+{
+"all_maps": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"variable (ho : IsSuccPrelimit o)"
+],
+"laver_laws": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"open RealizeLaverLists",
+"variable (ho : IsSuccPrelimit o)"
+],
+"total_F": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"open LaverDoughertyJech",
+"include ho"
+],
+"free_left_distributive": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"variable (ho : IsSuccPrelimit o)",
+"open LaverFBridge",
+"open LaverDoughertyJech",
+"variable (e : RankEmbedding o)",
+"variable (h : MovesObject e)",
+"local notation \"z\" => baseArrow ho e h"
+],
+"qi_total": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"variable (ho : IsSuccPrelimit o)",
+"variable (e : RankEmbedding o)",
+"variable (h : MovesObject e)",
+"include ho",
+"include h"
+],
+"charts_on_orbit": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"variable (ho : IsSuccPrelimit o)",
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open RealizeOrbitTapes",
+"variable (e : RankEmbedding o)",
+"variable (h : MovesObject e)",
+"include ho",
+"include h"
+],
+"all_ranks": [
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"variable (ho : IsSuccPrelimit o)",
+"variable (e : RankEmbedding o)",
+"variable (h : MovesObject e)",
+"include ho",
+"include h"
+],
+"walks_certified": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full",
+"open Order",
+"universe u",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"variable {o : Ordinal.{u}}",
+"open LogicUnity.TrackA.Raw",
+"open RawBLPWellFormed",
+"open RawCallOrder",
+"open RealizeQiTrace",
+"variable {ho : IsSuccPrelimit o}",
+"variable {P : Pat}",
+"variable {Q : Pat}",
+"variable {ms : List ℕ}",
+"variable (e : RankEmbedding o)",
+"variable (h : MovesObject e)"
+],
+"iteration_exists_iff": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}"
+],
+"iterable_countable": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable (z : (universeAlgebra ho).A)"
+],
+"iterable_single": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable (z : (universeAlgebra ho).A)"
+],
+"iteration_laws": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable {X : Type}",
+"variable [LinearOrder X]",
+"variable (z : (universeAlgebra ho).A)",
+"open RealizeLaverLists",
+"variable [WellFoundedLT (Height z X)]"
+],
+"lower_parts_compare": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces",
+"open Order",
+"open FirstOrder",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable {X : Type}",
+"variable {Y : Type}",
+"variable [LinearOrder X]",
+"variable [LinearOrder Y]",
+"variable (z : (universeAlgebra ho).A)",
+"local notation \"LX\" => onRegion z (Set.univ : Set X)",
+"local notation \"LY\" => onRegion z (Set.univ : Set Y)"
+],
+"left_division": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.TrackA",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"local notation \"Self₁\" => Self ho",
+"local notation \"ap\" => EmbeddingAlgebra.app (universeAlgebra ho)"
+],
+"support_infinite": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable (z : (universeAlgebra ho).A)",
+"local notation \"Self₁\" => Self ho"
+],
+"support_and_range": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable (z : (universeAlgebra ho).A)",
+"local notation \"Self₁\" => Self ho",
+"local notation \"pick\" => ℕ ↪o ℕ"
+],
+"unique_factorization": [
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy",
+"open LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Stages.Hierarchy.OrdinalTest.RankIteration.Direct.Demands.Pieces",
+"open Order",
+"universe u",
+"variable {o : Ordinal.{u}}",
+"variable {ho : IsSuccPrelimit o}",
+"variable (z : (universeAlgebra ho).A)",
+"local notation \"Self₁\" => Self ho"
+]
+}

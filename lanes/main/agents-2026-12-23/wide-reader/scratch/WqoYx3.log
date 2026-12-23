@@ -1,0 +1,16 @@
+add: 17e[C+w^(w^(1))]
+    68 ms
+add: 27e[C+w^(w^(1))]+e[w^(w^(1))+1]
+    55 ms
+leaf of sum: none
+    1427 ms
+1: none
+    1444 ms
+2: e[C+w^(w^(1))]+e[w^(w^(1))+1]
+    1636 ms
+mul leaf: 26w^(e[C+w^(w^(1))]+e[w^(w^(1))+1])
+    334 ms
+pow leaf: 27w^(w^(e[C+w^(w^(1))]+e[w^(w^(1))+1]))
+    645 ms
+can wide: e[w^(C+C)]
+    1926 ms

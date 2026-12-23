@@ -1,0 +1,114 @@
+######## RoadCrossRootOpsCountForm 
+/-- All suitable rows of `H` completed, from the last to the first. -/
+def completed (H : Pat) : Pat :=
+  ((List.range H.length).reverse.filter fun j => suitable (H.getD j ([],0)).1).foldl (fun X j => fullcomp X (j+1)) H
+theorem completed_valid (v : Valid H) : Valid (completed H)
+/-- **The completed form is stable.** -/
+theorem completed_stable (v : Valid H) : Stable (completed H)
+theorem comp_append (Y D : Pat) (l : i < Y.length) (T : List ℕ) : ∃ D', comp (Y++D) (i+1) T = comp Y (i+1) T ++ D'
+/-- **Completing a row of `Y` does not look at the rows behind `Y`.** -/
+theorem fullcomp_append (v : Valid Y) (D : Pat) (l : i < Y.length) (s : suitable Y[i].1 = true) :
+    ∃ D', fullcomp (Y++D) (i+1) = fullcomp Y (i+1) ++ D'
+/-- The rows of `H`, one after the other. -/
+theorem fold_append : ∀ (is : List ℕ) {Y : Pat}, Valid Y → List.Pairwise (·>·) is → (∀ j ∈ is, ∃ l : j < Y.length, ∃ g : j < H.length, Y[j] = H[j] ∧ suitable H[j].1 = true) →
+    ∀ D, ∃ D', is.foldl (fun X j => fullcomp X (j+1)) (Y++D) = is.foldl (fun X j => fullcomp X (j+1)) Y ++ D'
+theorem fold_late : ∀ (is : List ℕ) {X : Pat}, (∀ j ∈ is, H.length ≤ j) → H <+: X → H <+: is.foldl (fun X j => fullcomp X (j+1)) X
+/-- **Completing all rows of `H ++ D` completes `H` by itself.** -/
+theorem fold_split (v : Valid H) (D : Pat) : completed H <+: completed (H++D)
+/-- **A transient call of a longer tape leads to a tape that begins with `completed H`.** -/
+theorem M_begin (v : Valid H) (pre : H <+: P) (l : H.length < P.length) (m : M P = some Q) : completed H <+: Q
+/-- **One unary call of a longer tape**: the first rows are still `H`, or they are now `completed H`. -/
+theorem kept_or (v : Valid H) (pre : H <+: P) (l : H.length < P.length) (w : Unary P Q) : H <+: Q ∨ completed H <+: Q
+/-- **Only two forms.** Along a chain of unary calls whose callers are longer than `H` and `completed H`, every tape begins with one of the two. -/
+theorem forms (v : Valid H) (pre : H <+: P)
+    (w : Relation.ReflTransGen (fun A B => Unary A B ∧ H.length < A.length ∧ (completed H).length < A.length) P Q) : H <+: Q ∨ completed H <+: Q
+/-- **The wider test**: the conditions of `stays`, but `H` need not be stable if `completed H` passes `stays`. -/
+def holds (k : ℕ) : ℕ → Pat → Bool
+  | 0, _ => false
+  | n+1, H => (OmegaLinedSeeds.patternSyntax H && (stableOK H || stays k n (completed H)) && decide (3 ≤ H.length)) &&
+      !(decide (H.take 3 = stem) && (H.drop 3).all formOK) && decide (askB leafAS k H = some false) &&
+      (List.range H.length).all fun c => !cutAtB H c || (decide (askB leafAS k (H.take c) = some false) || holds k n (base ++ unLift (c-2) (H.drop c)))
+/-- **A beginning that passes the wider test keeps every longer tape outside `OrdA`.** -/
+theorem holds_out : ∀ (n : ℕ) {H : Pat}, holds k n H = true → ∀ {P : Pat}, H <+: P → ¬ OrdA P
+theorem holds_take (m : ℕ) (h : holds k n (P.take m) = true) : ¬ OrdA P
+######## RoadCrossRootOpsCountLoose 
+/-- **A stable tape is its own completed form.** -/
+theorem completed_eq (s : Stable H) : completed H = H
+/-- The wider test extends the test `stays`. -/
+theorem stays_holds : ∀ (n : ℕ) {H : Pat}, stays k n H = true → holds k n H = true
+/-- **The condition on the completed form.** -/
+theorem holds_completed (h : holds k n H = true) (s : ¬ Stable H) : ¬ OrdA (completed H)
+/-- Each beginning with a last row for a covered tape. -/
+def three : List (Pat × (List ℕ × ℕ)) := [
+  (base ++ [([0,2,3,4],1),([0,1,2,3,4,5],3),([0,1,3,5,6],2)],([1,2,3,4,5,6,7],3)),
+  (base ++ [([0,2,3,4],1),([0,1,2,3,4,5],3),([0,1,4,5,6],2)],([0,1,2,3,4,5,6,7],3)),
+  (base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([2,3,5,6],1)],([1,2,3,4,5,6,7],3))]
+theorem three_spec : ∀ x ∈ three, (Valid x.1 ∧ ¬ OrdA x.1 ∧ ¬ Stable x.1) ∧ OrdZ (x.1 ++ [x.2]) ∧ OrdZ (completed x.1)
+/-- **The test fails for the three at every depth**, since their completed forms are in the classes; and it has to fail, since a longer tape is in the classes. -/
+theorem three_fail (x) (hx : x ∈ three) (k n : ℕ) : holds k n x.1 = false
+/-- Unstable tapes with five rows that pass at depth 6. -/
+def loose6 : List Pat := [
+  base ++ [([0,1,3,4],1),([0,1,2,3,4,5],3),([0,2,4,5,6],2)],
+  base ++ [([0,1,3,4],1),([0,1,2,3,4,5],3),([1,2,4,5,6],2)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([0,1,2,3,5,6],3)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([0,1,2,4,5,6],3)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([3,4,5,6],1)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([3,5,6],1)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([4,5,6],1)],
+  base ++ [([1,2,3,4],1),([0,1,2,3,4,5],3),([0,1,3,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,2,3,4,5],3),([0,2,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,2,3,5,6],3)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,2,4,5,6],3)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([1,2,3,4,5,6],3)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([1,2,3,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([2,3,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([3,5,6],1)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([4,5,6],1)],
+  base ++ [([1,3,4],1),([0,1,2,3,4,5],3),([0,2,4,5,6],2)],
+  base ++ [([1,3,4],1),([0,1,2,3,4,5],3),([1,2,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,2,3,4,5],3),([0,1,3,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,2,3,4,5],3),([0,2,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([0,1,2,3,5,6],3)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([0,1,2,4,5,6],3)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([0,2,3,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([1,2,3,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([1,2,3,4,5,6],3)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([1,2,3,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([2,3,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([3,5,6],1)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([4,5,6],1)]]
+/-- Unstable tapes with five rows that pass at depth 10. -/
+def loose10 : List Pat := [
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([0,1,2,3,4,5,6],3)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([0,1,3,4,5,6],3)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([0,2,3,4,5,6],2)],
+  base ++ [([0,3,4],1),([0,1,2,3,4,5],3),([0,1,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,2,3,4,5],3),([0,1,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,2,3,4,5],3),([1,2,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,2,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,3,4,5,6],3)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([3,4,5,6],1)],
+  base ++ [([2,3,4],1),([0,1,2,3,4,5],3),([1,2,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([0,1,2,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([0,1,3,4,5,6],3)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([3,4,5,6],1)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([0,1,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,2,3,4,5,6],3)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([1,2,3,4,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([1,2,4,5,6],2)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([0,1,2,3,4,5,6],3)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([1,2,4,5,6],2)]]
+/-- Unstable tapes with five rows that pass at depth 17. -/
+def loose17 : List Pat := [
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([1,2,5,6],1)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([1,2,5,6],1)],
+  base ++ [([1,3,4],1),([0,1,2,3,4,5],3),([0,1,4,5,6],2)],
+  base ++ [([0,2,3,4],1),([0,1,3,4,5],2),([0,1,3,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,2,3,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([0,1,3,5,6],2)],
+  base ++ [([1,2,3,4],1),([0,1,3,4,5],2),([2,3,5,6],1)],
+  base ++ [([2,3,4],1),([0,1,3,4,5],2),([0,1,3,5,6],2)]]
+/-- **57 unstable tapes over which every tape is outside.** -/
+theorem loose_out : ∀ H ∈ loose6 ++ loose10 ++ loose17, (Valid H ∧ ¬ Stable H) ∧ ∀ {P : Pat}, H <+: P → ¬ OrdA P
+theorem loose_count : (loose6 ++ loose10 ++ loose17).length = 57 ∧ (loose6 ++ loose10 ++ loose17).Nodup ∧ ∀ H ∈ loose6 ++ loose10 ++ loose17, H.length = 5

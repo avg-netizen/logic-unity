@@ -1,0 +1,1 @@
+6 1 {'L': 1227, 'child X forced': 28, 'zero': 229, 'hard0': 951, 'X forced': 19}
