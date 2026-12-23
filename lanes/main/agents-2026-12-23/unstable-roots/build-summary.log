@@ -1,0 +1,6 @@
+Official build, targets RoadCrossRootBasesUnst and RoadCrossRootBasesUnstCone
+✔ [6426/6427] Built LogicUnity.CrossRepo.RoadCrossRootBasesUnst (5.8s)
+✔ [6427/6427] Built LogicUnity.CrossRepo.RoadCrossRootBasesUnstCone (4.4s)
+Build completed successfully (6427 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 542792 kB
+Axioms (scratch/AxU.lean): 83 theorems, at most propext, Classical.choice, Quot.sound
