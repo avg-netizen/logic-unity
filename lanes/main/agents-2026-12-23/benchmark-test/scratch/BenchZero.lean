@@ -299,4 +299,9 @@ theorem zero_recover (w w' : Hier.{u}) : zero.Recover w w' := by
 /-- **Stage 0 passes the test**, for all sound order-two hierarchies. -/
 theorem zero_passes : (zero.{u}).Passes := Level.passes_of zero_occ zero_uniform zero_recover
 
+/-- The test is not empty here: in Carlson's hierarchy on the ordinals every pattern occurs. -/
+theorem zero_full : ∃ w : Hier.{1}, ∀ c, pattern 2 c → zero.Occurs c w :=
+  ⟨⟨Ordinal.{0}, carlsonHierarchy⟩, fun c hc => (occurs_covered _).mpr ⟨hc, (covered_iff _ hc).mpr (by
+    exact (value_lt_coreBound c).trans_eq carlsonHierarchy_coreHeight.symm)⟩⟩
+
 end LogicUnity.CrossRepo.MainBench

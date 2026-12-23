@@ -214,6 +214,11 @@ the indices, and between any two such worlds. -/
 theorem order_passes : (order.{u, v}).Passes :=
   Level.passes_of order_occ order_uniform order_recover
 
+/-- The test is not empty here: along ω, with θ = ℵ₁, every pattern occurs. -/
+theorem order_full : ∃ w : Iterate.{u, 0}, ∀ p, order.Occurs p w :=
+  ⟨⟨ℵ_ 1, isRegular_aleph_one, by simp, ℕ⟩, fun p => (order_occurs p _).mpr (by
+    rw [Cardinal.mk_nat]; exact Cardinal.natCast_le_aleph0)⟩
+
 /-- Any two worlds embed in one world. Only the index orders are put one after the other. -/
 theorem order_common : (order.{u, v}).Common := by
   intro w w'

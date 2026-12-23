@@ -205,4 +205,10 @@ theorem oneMover_not_recover : ¬ (oneMover.{u}).Recover om om := by
     (show (1, 2) ∈ [(0, 1), (1, 2)] by decide)).2
   simp [jump, i] at this
 
+/-- Any two index orders embed in one: the shorter is a beginning of the longer. -/
+theorem movers_common {Q : Type} [Primcodable Q] (f : Q → Data) (hf : Computable f) : (movers.{u} f hf).Common := by
+  intro w w'
+  exact ⟨⟨max w.1 w'.1, w.2.trans (le_max_left _ _)⟩, fun x => ⟨x.1, lt_of_lt_of_le x.2 (le_max_left w.1 w'.1)⟩,
+    fun x => ⟨x.1, lt_of_lt_of_le x.2 (le_max_right w.1 w'.1)⟩, fun _ _ l => l, fun _ _ l => l⟩
+
 end LogicUnity.CrossRepo.MainBench
