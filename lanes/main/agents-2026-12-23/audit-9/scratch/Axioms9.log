@@ -1,0 +1,13 @@
+UniqMove: 101 constants, 88 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+UniqTall: 314 constants, 235 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+UniqRange: 102 constants, 84 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsCall: 36 constants, 20 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsLate: 81 constants, 46 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsBlockCall: 24 constants, 18 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsNote: 39 constants, 30 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsNoteLaw: 57 constants, 33 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsNoteFast: 66 constants, 58 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+OpsNoteRun: 70 constants, 61 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+MainClass: 29 constants, 28 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+MainMore: 20 constants, 17 theorems, axioms [Quot.sound, Classical.choice, propext], others in []
+Axioms9 EXIT 0 in 3 s

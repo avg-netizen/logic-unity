@@ -3,7 +3,7 @@
 23 December 2026, Claude (Opus 5.6). Claim `*-claude-opus56-fast-compare`. Modules `RoadCrossRootOps{Call,Note,Late,BlockCall,NoteLaw,NoteFast,NoteRun}`. [Lean] unless marked. `f` with a prime is mathlib's: `F'_x = ONote.fastGrowing` at the notation of `x`, `x[i]' = ONote.fundamentalSequence`. `N = 2^(n+1)`. Chain cones: the cones of `family epsStep i`. Everything here is for ranks below ε₀.
 
 ## 1. Names and notations
-- **`CNam.ofN : ONote → CNam`**, a program, with `ord_ofN`: `(ofN o).ord = o.repr` for `o` in normal form. It sums the names of the literal tapes `tapeP a` of rank `ω^a`, which lie in the cone of the first chain root (`tapeP_ok`).
+- **`CNam.ofN : ONote → CNam`**, a program, with `ord_ofN`: `(ofN o).ord = o.repr` for `o` in normal form. It sums the names of the literal tapes `tapeP a` of rank `ω^a`, which lie in the cone of the first chain root (`tapeW_ok`).
 - **`CNam.noteIso : NONote ≃o {u // u.ord < ε₀}`**, given by `ofN`, with the same ordinals. The inverse is only stated to exist; no program from names to notations is given.
 
 ## 2. The sequences
@@ -26,7 +26,7 @@ For all names `u < ε₀` and all `n`:
 - **`run_mathlib`**, rank `x`, `ω ≤ x < ε₀`: `F'_(log x) (k+1) ≤ run + 1` and `run + 4 < F'_x (2^(m²+3m+5))`.
 - **`run_power`**, rank `ω^a`, `ω ≤ a < ε₀`: `F_a k ≤ run` and `2^(run+4) ≤ F_a (2^(m²+3m+4))`: the index is `a` on both sides. **`run_power_mathlib`**: `F'_a (k+1) ≤ run + 1`, `run + 4 < F'_a (2^(2^(m²+3m+4)+1))`.
 - **`run_log`**, rank `x < ε₀`, `e = log x ≥ ω`: `F_e k ≤ run` for all `k`, and `2^(run+4) ≤ F_(e+1) (2^(m²+3m+4))` if `m ≥ K`. `K` depends on the rank only; it is only stated to exist.
-- Used: `fast_le_hardy0` (`F_u ≤ H_(ω^u)`), `fast_log_le` (`F_(log u) ≤ H_u`), `power_bound`, `rank_bound` (the bounds for `hG chainG` on ordinals).
+- Used: `fast_le_hardy0` (`F_u ≤ H_(ω^u)`), `fast_log_le` (`F_(log u) ≤ H_u` for `u ≠ 0`; at 0 it fails), `power_bound`, `rank_bound` (the bounds for `hG chainG` on ordinals).
 
 ## Runs [Computation]
 - `scratch/c1.py`, `c3.py`, `c4.py` made limit tapes of the cone of `family epsStep 0`; `tape-tool/tape.sh` gave their ranks and those of calls 0 and 1. The first guess (always entry `N - 1`) failed there; `law.py` states the law that was then proved.

@@ -12,14 +12,14 @@ not in the recursive class; every tape of the class of this rank has at least 9 
 The row `(s,a,b,u,n+1,n+2)/3` copies the rows `a..b-1`, puts them at the end, and hangs them over the row `u` instead of `s`; `b < u ≤ n`, `3 ≤ s < a`.
 - `move_joint`: if `H ++ B ++ K ++ (B over u)` is in `OrdZ`, stable, of rank `x`, and `B` refers only to rows up to `s` and to itself, then `H ++ B ++ K ++ [that row]` is in
   `OrdZ`, stable, of rank `x`. One row in place of `|B|`.
-- `pair_joint`: `(3,4,6,u,n+1,n+2)/3` moves the rows 4 and 5 `(0,1,2,3,4,5)/3 (3,4,5,6)/1`, which begin every tape of the class. The second becomes a copying row
+- `pair_joint`: `(3,4,6,u,n+1,n+2)/3` moves the rows 4 and 5 `(0,1,2,3,4,5)/3 (3,4,5,6)/1`, which begin a shortest tape of the class at every attained `ε_f` (`tape_first`), but not every tape of the class: `S(0,1,2,3,4,5)/3(0,1,2,3,5,6)/3(3,5,6,7)(3,5,6,7,8)` of rank ε₀ is in the class [ninth audit, tape tool]. The theorem asks for them. The second becomes a copying row
   again and copies the first. Result: a limit row over `u` and a limit row over that one, in two calls. This is the row of the two tapes above.
 - `odd_joint`: the row `(s,a,b,n+1,n+2)/2`, when only one row stands between the segment and the end.
 
 ## 3. Growth, and both savings together
 - It grows. `tower_joint` [Lean]: `f` a tower of `i+1` letters `ω`, `i ≥ 2`: the class needs `i+9` rows; `OrdZ` has a tape with `i+8`, and one with `q+10` for `i = q+k`,
   `2 ≤ k < q`, so about half of the tower. `tower_gap`: the difference has no bound.
-- The savings do not add up in one tape. `rows_stay` [Lean]: on a path of unary calls from `C ++ [r]`, `C` stable, all rows of `C` stay in place, unless the path goes through
+- At most one row is new, so the two kinds of row do not both occur in one tape that leads by unary calls to a tape of the class; whether one row can do both in several calls is open. `rows_stay` [Lean]: on a path of unary calls from `C ++ [r]`, `C` stable, all rows of `C` stay in place, unless the path goes through
   `C` itself (then `r` is useless). So a tape that leads to a tape of the class by unary calls has at most one row, the last, that is not a row of that tape [hand, from `rows_stay`]:
   either it copies digits or it moves a part of an exponent. `call_half` [Lean]: one copying call at most doubles the number of rows. Several calls in a row (as in
   `pair_joint`) could give more; I found no such family and have no proof that there is none.

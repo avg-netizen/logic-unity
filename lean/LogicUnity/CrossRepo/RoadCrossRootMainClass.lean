@@ -4,6 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoTrb
 import LogicUnity.CrossRepo.RoadCrossRootFastUse
 import LogicUnity.CrossRepo.RoadCrossRootFastAll
 import LogicUnity.CrossRepo.RoadCrossRootUniqFar
+import LogicUnity.CrossRepo.RoadCrossRootUniqGap
 import LogicUnity.CrossRepo.RoadCrossRootPureAll
 
 /-!
@@ -52,13 +53,13 @@ theorem shortest_total (P : Pat) : (canonS P).isSome = true ↔ TreeIn P := cano
 theorem shortest_sound (h : canonS P = some Q) : TreeIn Q ∧ ∃ x, HasRankRaw P x ∧ HasRankRaw Q x := canonS_sound h
 
 /-- **Shortest tape: least length.** No tape of the class with the rank of `P` has fewer rows than the value of `canonS`. Tapes outside
-the class are not covered, and some are shorter: `shorter_outside`. -/
+the class are not covered, and some are shorter: `shorter_both`. -/
 theorem shortest_in_class (h : canonS P = some Q) (h' : TreeIn P') (hx : HasRankRaw P x) (hy : HasRankRaw P' x) :
     Q.length ≤ P'.length := canonS_shortest h h' hx hy
 
 /-- **Tapes outside the class can be shorter.** For `m > 0` there is a valid tape of rank `ε_(2m)` with `2m+7` rows that is not in the
-recursive class, and every tape of the class with this rank has at least `4m+6` rows. So the difference has no bound. It is not said that the
-short tapes are shortest among all tapes. -/
+recursive class, and every tape of the class with this rank has at least `4m+6` rows. That the class has a tape of this rank is not said here; it is
+in `shorter_both`. It is not said that the short tapes are shortest among all tapes. -/
 theorem shorter_outside {m : ℕ} (hm : 0 < m) :
     (∃ P, Valid P ∧ HasRankRaw P (ε_ ((2*m : ℕ):O)) ∧ P.length = 2*m+7 ∧ ¬ TreeIn P) ∧
     ∀ P', TreeIn P' → HasRankRaw P' (ε_ ((2*m : ℕ):O)) → 4*m+6 ≤ P'.length := by
@@ -69,6 +70,14 @@ theorem shorter_outside {m : ℕ} (hm : 0 < m) :
   refine short_not_class (f:=NONote.ofNat (2*m)) ?_ (by rw [q]; exact r') (by rw [(half_nat hm).2]; omega) i
   rw [q]
   exact (natCast_lt_omega0 _).trans_le (left_le_opow _ omega0_pos)
+
+/-- **The least length in the class and a shorter tape outside, at the same rank.** For `m > 0` there is a valid tape of rank `ε_(2m)` with `2m+7` rows
+that is not in the recursive class, and there is a tape of the class with this rank and `4m+6` rows, and no tape of the class with this rank has
+fewer. So the difference `2m-1` has no bound. It is not said that `2m+7` is the least length among all tapes. -/
+theorem shorter_both {m : ℕ} (hm : 0 < m) :
+    ∃ P Q, (Valid P ∧ HasRankRaw P (ε_ ((2*m : ℕ):O)) ∧ P.length = 2*m+7 ∧ ¬ TreeIn P) ∧
+      (TreeIn Q ∧ HasRankRaw Q (ε_ ((2*m : ℕ):O)) ∧ Q.length = 4*m+6) ∧
+      ∀ Q', TreeIn Q' → HasRankRaw Q' (ε_ ((2*m : ℕ):O)) → 4*m+6 ≤ Q'.length := Calc.Gen.shorter_both hm
 
 /-- **A quicker program for the same reader.** `readD` keeps a memory; it gives the answer of `descT` on every tape. -/
 theorem reader_same (U : Pat) : readD U = descT U := readD_eq U

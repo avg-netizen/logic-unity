@@ -1,13 +1,14 @@
 import LogicUnity.CrossRepo.RoadCrossRootMainClass
 import LogicUnity.CrossRepo.RoadCrossRootMainJoint
 import LogicUnity.CrossRepo.RoadCrossRootMainNames
+import LogicUnity.CrossRepo.RoadCrossRootMainMore
 
 /-!
 # CROSS-ROOT: the main theorems in one place
 
-The 52 main theorems, restated with all their hypotheses, are in three files, all in the namespace `RoadCrossRoot.Main`:
-`RoadCrossRootMainClass` (26, the recursive class), `RoadCrossRootMainJoint` (17, the joint classes), `RoadCrossRootMainNames` (9, names at other
-bases). This file only imports them, so one import gives everything, and the modules `Wqo*`, `Uniq*`, `Fast*`, `Pure*`, `Leaf*`, `Ops*` and `Bases*`
+The 70 main theorems, restated with all their hypotheses, are in four files, all in the namespace `RoadCrossRoot.Main`:
+`RoadCrossRootMainClass` (27, the recursive class), `RoadCrossRootMainJoint` (17, the joint classes `OrdZ` and `OrdK`), `RoadCrossRootMainNames` (9, names
+at other bases), `RoadCrossRootMainMore` (17, the classes `OrdP` and `OrdW`, names as ordinals, sequences, runs, mathlib's functions). This file only imports them, so one import gives everything, and the modules `Wqo*`, `Uniq*`, `Fast*`, `Pure*`, `Leaf*`, `Ops*` and `Bases*`
 behind them. They prove nothing new: every proof only applies the theorems named in it, in most cases one.
 
 Words used there. A tape is a `Pat`, a list of rows. `Valid P`: `P` is a legal tape. `HasRankRaw P x`: the rank of `P` is the
@@ -20,6 +21,8 @@ ordinal `x`. `stem` is a fixed block of three rows, and a tape "over" a block `U
    calls backwards to valid tapes. `OrdK` is a larger class, with a program for names.
 3. **Names at supported bases**. A base `T` is supported if `Jumps T F` for some function `F`. `denotesE T i x`: the name `i` stands
    for the ordinal `x` at the base `T`. `Settles f i`: `f` gives the answer `i` at all large budgets.
+4. **`OrdP`** is defined like `OrdZ`, with products and powers of blocks as further blocks; **`OrdW`** has still wider blocks. The canonical names (`CNam`)
+   stand for the ordinals below the height H of the chain of the ε-jump; the words for sequences and runs are explained in `RoadCrossRootMainMore`.
 
 "Existence only" marks a statement that gives no program. A guide to the modules: `lanes/main/cross-root/README.md`.
 -/
