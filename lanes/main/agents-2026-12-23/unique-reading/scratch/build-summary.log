@@ -1,0 +1,2 @@
+RoadCrossRootWqo{Mark,Core,Read,Form,ReadEx}: Build completed successfully (6296 jobs). EXIT 0, peak 507096 kB
+axiom audit: 49/49 (WqoReadAxioms.lean), at most propext, Classical.choice, Quot.sound
