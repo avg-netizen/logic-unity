@@ -60,3 +60,5 @@ A comparison for the remaining pairs would have to compare an unstable tape with
 - Primitive recursion of `tameB`.
 
 Files: `scratch/b1.lean` … `b4.lean`, `c1.lean`, `c2.lean`, `assemble.py`, `AxU.lean`; searches `un.py`, `ord.py` (ranks below ε₀, guessed from four calls at limits), `t4.py`, `t8.py` (wrong pairs), `five.py`, `chk.py` (five rows), `t9.py` (completed form against rank); `build-summary.log`.
+
+**Later, 23 December:** the eight five-row roots, the canonical names, the primitive recursion of the test and a comparison for `limR` are treated in `../tame-roots/NOTE.md`. Two of the eight roots do reach successor tapes if they have a rank; the walks of `five.py` were too short to show it.

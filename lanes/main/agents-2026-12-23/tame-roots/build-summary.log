@@ -1,0 +1,7 @@
+Official build, targets RoadCrossRootBasesTame, RoadCrossRootBasesTameFive, RoadCrossRootBasesTameCount
+✔ [6428/6430] Built LogicUnity.CrossRepo.RoadCrossRootBasesTame (3.7s)
+✔ [6429/6430] Built LogicUnity.CrossRepo.RoadCrossRootBasesTameCount (3.7s)
+✔ [6430/6430] Built LogicUnity.CrossRepo.RoadCrossRootBasesTameFive (23s)
+Build completed successfully (6430 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 3421920 kB
+Axioms (scratch/AxT.lean): 99 theorems and 3 noncomputable definitions, at most propext, Classical.choice, Quot.sound
