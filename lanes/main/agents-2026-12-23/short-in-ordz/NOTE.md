@@ -47,6 +47,10 @@ Undecided candidate: `(0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,4,5)(0,1,3,4,5,6)/3(0,1,2,
 `(0,1,2)(0,1,2,3)(0,1,2,3,4)(0,1,4,5)(0,1,3,4,5,6)/3`, passes every cap tried (20000 rows) and the tool does not decide it in 60 s. No rank is claimed.
 A second 7-row tape whose last part reads `ε₁` is not in `OrdZ` (`scratch/ew.txt`).
 
+## Later (23 December)
+`digit_joint`, `eps_joint` and `seed_joint` do not say themselves that the recursive class has a tape of the rank; `class_least` and `class_eps` (`RoadCrossRootUniqGap`) do. A lower bound for tapes that lead to the
+class by calls is in `../lower-bound/NOTE.md`: the `2m+5` rows for `ε_(2m-1)` are least among tapes one call away from a flat tape of the class (`one_exact`).
+
 ## Not covered
 No lower bound for `OrdZ` is proved. The capped tapes are not decided. Tapes outside `OrdZ` are not considered.
 
