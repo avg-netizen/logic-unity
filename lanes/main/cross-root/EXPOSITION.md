@@ -1,19 +1,26 @@
 # Ranks of tapes: classes on which they are computed
 
-State of 23 December 2026. The reader is assumed to know ordinals, normal functions, the Veblen hierarchy and epsilon numbers, and nothing about this project.
+State of 23 December 2026. The reader should know ordinals, normal functions, the Veblen hierarchy and epsilon numbers, and nothing about this project.
 
-A *tape* is a finite list of finite rows of numbers. A valid tape can have an ordinal, its *rank*, defined by a recursion that may be transfinite. Can the rank be computed from the tape?
-The results below answer this for **some classes of tapes, not for all valid tapes**; section 7 says what is not known.
+A *tape* is a finite list of finite rows of numbers. A valid tape can have an ordinal, its *rank*, defined by a transfinite recursion. Can the rank be computed from the tape?
 
-Every result stated here as proved is proved in Lean 4 with mathlib (axioms: propext, Classical.choice, Quot.sound). Lean names stand in square brackets; they are declared in `lean/LogicUnity/`, most of them in
-the modules `CrossRepo/RoadCrossRoot….lean`. Fifty-two main theorems are collected in `RoadCrossRootMain`; the guide to the modules is [`README.md`](README.md). The examples were run with
-`lanes/main/agents-2026-12-23/tape-tool/tape.sh`, and the outputs are shortened. This program evaluates functions that are proved correct [`answer_means`]; its reading and printing of text is not covered by a proof.
+**What is proved**, for some classes of tapes:
 
-**How to read this.** Sections 1 to 7 are the main text. The appendices A to E, for sections 1, 2, 3, 4 and 6, hold the long definitions, the tables and further results. Lean names that begin with `Plain.` belong to definitions that repeat this text as worded; theorems show that they agree with the library.
+- For the smallest class, the *recursive class*, a program decides whether a tape belongs to it, returns the rank as a finite term, and compares ranks. All these ranks are epsilon numbers (section 2).
+- Larger classes contain more tapes and have more ranks. All are closed under sums, most also under products and powers. Membership is decided by a search, and for most classes a program also returns the rank. The search is proved to end on valid tapes that have a rank, but without a bound (sections 3 and 4).
+- There is an ordinal H such that the ranks in the largest classes are exactly the ordinals below H. Each of them has a finite name. The names give an arithmetic, fundamental sequences and Hardy functions (sections 4 and 5).
+
+**What is not proved.** No program here finds the rank of *every* valid tape that has one, not even below H. It is open whether every valid tape has a rank. Tapes outside the classes exist already with four rows (section 7).
+
+**Proofs.** Every result stated here as proved is proved in Lean 4 with mathlib (axioms: propext, Classical.choice, Quot.sound). Lean names stand in square brackets; most are declared in the modules `lean/LogicUnity/CrossRepo/RoadCrossRoot….lean`. Names with `Plain.` belong to definitions that repeat this text as worded; theorems show that they agree with the library.
+`RoadCrossRootMain` collects 52 main theorems; the guide to the modules is [`README.md`](README.md).
+The examples were run with `lanes/main/agents-2026-12-23/tape-tool/tape.sh`; the outputs are shortened. The functions behind them are proved correct [`answer_means`]; the reading and printing of text is not.
+
+Appendices A to E, for sections 1, 2, 3, 4 and 6, hold the long definitions, the tables and further results.
 
 ## 1. Tapes and ranks
 
-**Tapes.** The rows are numbered from 1. A row is a strictly increasing list of natural numbers together with a number, its *step*. We write `(0,1,2,3,4,5)/3` for a row with step 3, and leave the step out where the length
+**Tapes.** The rows are numbered from 1. A row is a strictly increasing list of natural numbers together with a number, its *step*, which is used in copying. We write `(0,1,2,3,4,5)/3` for a row with step 3, and leave the step out where the length
 forces it. The notion is due to Qi ("Notes on Laver tables", arXiv 2501.06733, "basic Laver patterns"). A tape is **valid** if
 
 - it begins with the rows `(0,1,2)(0,1,2,3)`, both with step 1;
@@ -29,7 +36,7 @@ a, a+1, …, b−1. A copy keeps the step of its row, and each entry x of the ro
 - if x is smaller than the first entry of t, then x stays;
 - otherwise x must occur in t, and is replaced by the entry of t that stands l places after x. If some x does not occur in t, the last row cannot be copied.
 
-**Completing.** This is done to a row i of odd length 2l+1 > 3, and can insert further rows before it. Let p be the entry before the middle entry of row i. Start with the middle entry, and go from a number x to the third entry from the end of row x,
+**Completing.** This is done to a row i of odd length 2l+1 > 3. Let p be the entry before the middle entry of row i. Start with the middle entry, and go from a number x to the third entry from the end of row x,
 until a number ≤ p is reached. Let t₁ < … < t_u be the numbers met strictly between the start and this end. If there are none, nothing changes. Otherwise write row i as A, M, i, i+1, with l entries in A and l−1 in M. It is replaced by u+1 rows:
 
 - for r = 1, …, u the row A, t₁, …, t_r, M, i, i+1, …, i+r with step l+r;
@@ -47,9 +54,9 @@ In all later rows the entries above i are moved up by u.
 5. Otherwise copy, then complete every row of the copy that has odd length greater than 3, from the last such row to the first, and take the rank of the result. Rows inserted on the way are not completed themselves.
 
 The tapes used on the right are the *calls* of P. Under rule 4 call 0 is the tape for m = 1, call 1 the tape for m = 2, and so on; under the rules 2, 3, 5 there is only call 0.
-A tape has at most one rank [`hasRankRaw_unique`]. That every valid tape has one is proved here only under further assumptions; so it is a hypothesis below where it is needed.
+A tape has at most one rank [`hasRankRaw_unique`]. That every valid tape has one is not proved, so it is a hypothesis below where it is needed.
 
-The module `RoadCrossRootPlain` repeats these definitions line by line, and its rank is that of the library on every valid tape [`Plain.plainRank_iff`]; more on this, and an example for rule 5, in appendix A.
+Appendix A has an example for rule 5, and says how these definitions, repeated line by line in Lean, agree with those of the library [`Plain.plainRank_iff`].
 
 **Smallest examples.** Most tapes below begin with the three rows `(0,1,2)(0,1,2,3)(0,1,2,3,4)`, the *stem*, written `S` in the examples. In the program's notation `w` is ω and `e_x` is ε_x.
 
@@ -68,52 +75,58 @@ second, and all of them fall under rule 3. So the ranks are 2, 4, 8, …, with s
 five entries with step 2, or six with step 3, or at least l+5 with step l ≥ 3. Let B be the tape with two rows.
 
 - *Sum.* Let U be valid and stable with rank x, D isolated, and B followed by D valid with rank y. Append D to U, with the entries of D from 3 on moved up by the number of rows of U less 2. The result has rank x + y [`add_isolated`].
-- *ω-pointer.* Let D be isolated and not empty, and B followed by D valid and stable with rank x. Appending the row (0,1,2,3,n+1,n+2)/3, n the number of rows, gives rank x·ω [`omega_pointer_rank`].
+- *ω-pointer.* Let D be isolated and not empty, and B followed by D valid and stable with rank x. Appending the row (0,1,2,3,n+1,n+2)/3 to this tape of n rows gives rank x·ω [`omega_pointer_rank`].
 
 ## 2. The recursive class
 
-The tapes of this class are the stem followed by a list U of rows, the *block* of the tape. The rank of a block is the rank of its tape. The blocks are written by finite trees, and the ranks are described by finite terms.
+The tapes of this class are the stem followed by a list U of rows, the *block* of the tape. The rank of a block is the rank of its tape.
 
-**Descriptions.** The ranks of these tapes are written as finite terms over one constant C, a countable ordinal that comes from Carlson's patterns of resemblance. A *description* is ε_f with f < ε₀, or ε_c with a finite sum c of powers of ω whose first exponent has the form v + f, where f < ε₀ and v is the value of an *expression*.
-Expressions are C itself and the terms `S_n(p, q, c)`, with expressions p and q: the c-th value above p of a function F_n[p,q], which belongs to a hierarchy of Veblen type over the function a ↦ ε_a. The *rank* of a description is its value, always an epsilon number. A condition, *well formed*, excludes double notations: two well-formed descriptions with the same rank are equal [`Desc.unique`]. Appendix B.1 has the full definitions, and B.10 that of C.
+**Descriptions.** The terms are built over one constant C, a countable ordinal with ε_C = C that comes from Carlson's patterns of resemblance (appendix B.10). They use normal functions F_0, F_1, … with F_0(a) = ε_a, and over each F_n a hierarchy of Veblen type: normal functions F_n[p,q], for ordinals p and q, with F_n[p,0] = F_n. All values are epsilon numbers. Appendix B.1 defines these functions.
 
-**Blocks.** A *jump* is a pattern of rows with a normal function G; put after a block whose rank is an epsilon number, it leads to the next value of G. The simplest one is the *ε-jump* (3,4,j,j+1)(0,1,2,j,j+1,j+2)/3 at row number j, with a ↦ ε_a: it leads from an epsilon number to the next one. Every other jump used in this class has a number n and two suitable blocks, its *position* and its *coefficient*. If these have the ranks p and q, its function is F_n[p,q].
+An *expression* is C, or a term `S_n(p, q, c)` with expressions p and q. Its value is the c-th value above p of the function F_n[p,q], counted from 0. A *description* is
 
-The blocks of the class are written by finite *trees*. A tree is a *leaf*, that is a block that is read directly, or it is composed of a smaller tree, the *base*, and rows after it. Mostly these rows form a *word*: jumps, blocks that are placed after them, and rows that point back to earlier places. A word has an *amount*, an ordinal: a jump with a placed block of rank x has the amount x; two words after each other have the sum of their amounts; a row that points back to the beginning of a word multiplies its amount by ω. If the base has the rank z, the word the amount c and the jump the function G, then the rank is G(o + c), where o is the least ordinal with G(o) > z.
-Not every tree has a description; the conditions, the three kinds of leaves, and tables with the rows and the amount of every constructor are in appendix B.
+- ε_f with f < ε₀, or
+- ε_c with a finite sum c of powers of ω. The first exponent in c has the form v + f, where v is the value of an expression and f < ε₀.
+
+The expressions are among the descriptions, since every value v of an expression satisfies ε_v = v. The *rank* of a description is its value, always an epsilon number. A condition, *well formed*, excludes double notations: two well-formed descriptions with the same rank are equal [`Desc.unique`].
+
+**Blocks.** A *jump* is a pattern of rows with a normal function G. Put after a block whose rank is an epsilon number, it leads to the next value of G. The simplest one is the *ε-jump* (3,4,j,j+1)(0,1,2,j,j+1,j+2)/3 at row number j, with G(a) = ε_a. Every other jump used in this class has a number n and two blocks, its *position* and its *coefficient*. If these have the ranks p and q, its function is F_n[p,q].
+
+The blocks of the class are written by finite *trees*. A tree is a *leaf*, that is a block that is read directly, or a *composite*: a smaller tree, the *base*, with a *word* after it. A word consists of jumps, of blocks placed after them, and of rows that point back to earlier places. It has an *amount*, an ordinal. The basic rules are:
+
+- A jump alone has the amount 1. A jump with a block placed after it has the rank of this block as amount.
+- Two words after each other have the sum of their amounts.
+- A row that points back to the beginning of a word multiplies its amount by ω.
+
+Let the base have the rank z and the word the amount c, a limit ordinal, and let G be the function of its jumps. Then the composite has the rank G(o + c), where o is the least ordinal with G(o) > z [`Plain.row_rank`]. Not every tree has a description. Appendix B has the conditions, words with different jumps, the three kinds of leaves, and all constructors of words.
 
 The **recursive class** consists of the tapes "stem and rows of a tree with a description" [`TreeIn`; `TreeBase` for the block, `Plain.block_iff`].
 
-*Examples:* ε₀; the same with two ε-jumps; C; a composite whose base, position and coefficient are all C.
+*Examples.* The first three blocks can be read as leaves. The last one is a composite: the base is the block of C, with z = C; the word is one jump with n = 1 whose position and coefficient are C, and a row that points back to it. So the amount is 1·ω, and the rank is the value number ω of F_1[C,C] above C.
 
 ```
 S (0,1,2,3,4,5)/3 (3,4,5,6)(0,1,2,5,6,7)/3                                            (6 rows)    rank: e_0
-S (0,1,2,3,4,5)/3 (3,4,5,6)(0,1,2,5,6,7)/3
-      (3,4,7,8)(0,1,2,7,8,9)/3 (3,4,9,10)(0,1,2,9,10,11)/3                            (10 rows)   rank: e_2
+the same 6 rows, then (3,4,7,8)(0,1,2,7,8,9)/3 (3,4,9,10)(0,1,2,9,10,11)/3            (10 rows)   rank: e_2
 S (0,1,2,3,4,5)/3 (3,4,5,6)(3,4,5,6,7)(5,6,7,8)(0,1,2,6,8,9)/3                        (8 rows)    rank: C
 the same 8 rows, then (3,4,9,10)(0,1,2,9,10,11)/3 … (0,1,2,9,31,32)/3                 (31 rows)   rank: S_1(C, C, w)
 ```
 
-**Decision, rank, comparison.** One program takes any list U of rows. It answers exactly if U is a block of the class [`class_decided`], and the answer is a description whose rank is the rank of the tape [`class_rank`; for the rank of section 1, `Plain.class_answer`]. Another
-returns the order of the ranks of two blocks of the class [`class_compared`]. A third, `treeB`, answers exactly on the class with a tree that has the rows U and the description found by the first program [`tree_of_tape`].
+**Decision, rank, comparison.** One program takes any list U of rows. It answers exactly if U is a block of the class [`class_decided`], and the answer is a description of the rank of the tape [`class_rank`; for the rank of section 1, `Plain.class_answer`]. Another compares the ranks of two blocks of the class [`class_compared`].
 
-**Which ranks occur.** An ordinal is the rank of a tape of the class exactly if it is the rank of a description that is well formed and *attained* [`class_ranks`]; these are also exactly the descriptions of trees [`attained_iff`]. "Attained" is a condition on the term [`Att`], stated in appendix B.7.
+**Which ranks occur.** An ordinal is the rank of a tape of the class exactly if it is the rank of a description that is well formed and *attained* [`class_ranks`]; these are also exactly the descriptions of trees [`attained_iff`]. "Attained" [`Att`] is a condition on the term. For ε_f with f < ε₀ it says that f < ω^ω or f is a limit; for the others see appendix B.7.
+So ε_(ω^ω) is a rank of the class, and ε_(ω^ω+1) is not. C is one, and ε_(C+1) is not, although the 8 rows of C followed by an ε-jump are a valid tape with this rank.
 
-For example, ε_(ω^ω) is a rank of the class, and ε_(ω^ω+1) is not. C is one, and ε_(C+1) is not, although the 8 rows of C followed by an ε-jump are a valid tape with this rank.
-
-**Canonical tapes.** For each description there is one tree computed from it. Its tape is the *canonical tape* of every tape P of the class with this description. The program for it answers exactly on the class [`canonical_total`]. The canonical tape is valid, in the class, and has the rank of P [`canonical_sound`]. Two tapes of the class
-have the same canonical tape exactly if they have the same rank [`canonical_unique`].
-
-**Shortest tapes.** Another program, too, answers exactly on the class [`shortest_total`]. Its value is in the class and has the same rank [`shortest_sound`], and no tape **of the class** with this rank has fewer rows [`shortest_in_class`].
+**Canonical and shortest tapes.** Two programs answer exactly on the tapes P of the class [`canonical_total`, `shortest_total`]. The first computes the *canonical tape* of P from the description of its rank. This tape is valid, in the class, and has the rank of P [`canonical_sound`]; two tapes of the class have the same canonical tape exactly if they have the same rank [`canonical_unique`].
+The second computes a tape of the class with the rank of P [`shortest_sound`], and no tape **of the class** with this rank has fewer rows [`shortest_in_class`].
 
 ```
 S (0,1,2,3,4,5)/3 (0,1,2,3,5,6)/3 (3,5,6,7)(3,5,6,7,8)      (7 rows)   rank: e_0   shortest tape: the one with 6 rows above
 the tape of C above                                         (8 rows)   rank: C     shortest tape: the tape itself; canonical tape: 13 rows
 ```
 
-The words "of the class" are needed: ε₀ is also the rank of a valid stable tape with 5 rows outside the class [`seed_shorter`], and for other ranks the difference has no bound [`shorter_outside`; appendix B.8].
+The words "of the class" are needed: ε₀ is also the rank of a valid tape with 5 rows outside the class [`seed_shorter`], and for other ranks the difference has no bound [`shorter_outside`; appendix B.8].
 
-Appendix B contains more on this class: a bound for the number of calls that the program makes, which is polynomial in the number of rows; when two trees or two words write the same rows; which constructors are needed; and a well-quasi-order on the blocks that respects the ranks.
+Appendix B has more on this class: a polynomial bound for the calls of the program, but not for its time; when two trees write the same rows; and a well-quasi-order on the blocks that respects the ranks.
 
 ## 3. The joint class
 
@@ -127,13 +140,16 @@ The recursive class has only epsilon numbers as ranks. The **joint class** [`Ord
 
 Assembled blocks are built from two kinds of simple blocks by appending rows. From blocks with the ranks x and y one gets blocks with the ranks x·y, x^y, x^x and the limit of x, x^x, x^(x^x), …; and from ε_a and y < ω^ω one with the rank ε_(a+y).
 
-**Terms and ranks.** A *normal term* is a sum of powers of ω in the usual order, in which a summand is either the rank d of a well-formed description, or ω^e with a normal term e whose value is not an epsilon number. Every ordinal is the value of at most one normal term. The *exponent* of a summand d is d itself, since ω^d = d.
-An ordinal is a rank of the joint class exactly if it has a normal term in which every exponent of a summand is below ε_(ω^ω) or of the form d + n, with n a natural number and d the rank of a well-formed attained description [`ordZ_ranks`]. This is decided by reading the term [`inzB_iff`].
+**Terms and ranks.** A *normal term* is a sum of powers of ω in the usual order, in which a summand is either the rank d of a well-formed description, or ω^e with a normal term e whose value is not an epsilon number. Every ordinal is the value of at most one normal term. By the *exponents* of the term we mean the e in the summands ω^e, and also the summands d themselves, since d = ω^d.
+An ordinal is a rank of the joint class exactly if it has a normal term in which every exponent
 
-**Decision and rank.** A search takes a number k and a tape P and answers with a term, with "no", or with "k is too small". For every P and k, a term means that P is in the class and has the value of the term as rank [`ordZ_search_yes`], and "no" means that P is not in the class [`ordZ_search_no`]. If P is valid and has a rank,
-the answer is a term or "no" for all large k [`ordZ_search_ends`]; no bound for k is computed. Two tapes of the class have ranks, and a program returns their order [`ordZ_compared`].
+- is below ε_(ω^ω), or
+- has the form d + n, with n a natural number and d the rank of a well-formed attained description [`ordZ_ranks`].
 
-**In the terms of section 1:** if P is in the class, the search gives one and the same term for all large k, and the value of this term is the only rank of P in the sense of section 1 [`Plain.joint_answer`]. For every tape and every k, an answer "term" or "no" is right [`Plain.joint_right`].
+This is decided by reading the term [`inzB_iff`]. For example C and C·ω = ω^(C+1) are ranks of the class, and C·C = ω^(C·2) is not.
+
+**Decision and rank.** A search takes a number k and a tape P and answers with a term, with "no", or with "k is too small". For every P and k, a term means that P is in the class and that the value of the term is the only rank of P; "no" means that P is not in the class [`ordZ_search_yes`, `ordZ_search_no`; for the rank of section 1, `Plain.joint_right`].
+If P is valid and has a rank, the answer is a term or "no" for all large k [`ordZ_search_ends`]; no bound for k is computed. On a tape of the class it is the same term for all large k [`Plain.joint_answer`]. A program returns the order of the ranks of two tapes of the class [`ordZ_compared`].
 
 ```
 (0,1,2)(0,1,2,3)(2,3,4)                                                    class OrdZ: yes   rank: 0
@@ -142,49 +158,49 @@ the 8 rows of C, then (0,1,2,9,10)(0,1,2,9,10,11)/3 (9,10,11,12)
       (9,10,11,12,13)(0,1,2,9,13,14)/3 (9,13,14,15)(9,13,14,15,16)         class OrdZ: yes   rank: C + w^(e_0*2)
 ```
 
-**Canonical tapes.** Every tape of the class has a canonical tape. It is in the class [`canonZ_in`] and has the same rank [`canonZ_rank`], and two tapes of the class have the same canonical tape exactly if they have the same rank [`canonZ_iff`]. It need not be the shortest one (appendix C).
+**Canonical tapes.** Every tape of the class has a canonical tape in the class [`canonZ_in`] with the same rank [`canonZ_rank`]. Two tapes of the class have the same canonical tape exactly if they have the same rank [`canonZ_iff`]. It need not be the shortest one (appendix C).
 
-**Arithmetic.** Let P and Q be in the class, with ranks x and y. Three programs return valid tapes of rank x + y, x·y and x^y, for all such pairs [`plusZ_rank`, `mulZ_rank`, `powZ_rank`]. A result that lies in the class is its own canonical tape [`ops_canon`].
-
-The sum is always in the class [`plusZ_in`]. The product and the power are in the class exactly if x·y and x^y are ranks of the class, which a test on terms decides [`mulZ_iff`, `powZ_iff`]. They need not be: C·C is not such a rank [`square_out`]. The exact conditions are in appendix C.
+**Arithmetic.** For all P and Q in the class, with ranks x and y, three programs return valid tapes of rank x + y, x·y and x^y [`plusZ_rank`, `mulZ_rank`, `powZ_rank`]. The sum is always in the class [`plusZ_in`]. The product and the power are in the class exactly if x·y and x^y are ranks of the class, which a test on terms decides [`mulZ_iff`, `powZ_iff`]; C·C shows that they need not be [`square_out`].
+A result that lies in the class is its own canonical tape [`ops_canon`]. The exact conditions are in appendix C.
 
 ## 4. Larger classes
 
-Four more classes, `OrdP`, `OrdW`, `OrdK` and `OrdC`, are defined like the joint class. They have the same closure properties (the last two points of the definition), and they contain the tapes for which rule 5 is never used. They differ in their blocks, and `OrdK` and `OrdC` have some further tapes. For these two we need names for ordinals.
+Four more classes, `OrdP`, `OrdW`, `OrdK` and `OrdC`, are defined like the joint class: they contain the tapes for which rule 5 is never used and have the closure properties in its last two points. They differ in their blocks.
 
-Let T_n be the 8 rows of C, followed by the jump J_(n+1) of appendix B.2 at row 9; these are 16 + 6n rows. The rank of T_n is the first value of the function F_(n+1) of appendix B.1 above C [`Plain.T_first`]. The sequence T_0, T_1, … is the *chain* of the ε-jump, and the supremum of the ranks is its *height* H [`Plain.H_lub`]. A **name** is a number n with a list of moves. A move *cut k* keeps the first k rows of a tape, where k is at least 2 and less than the number of rows,
-and a move *call i* passes to its call i. The name denotes the rank of the tape that is reached from T_n by these moves [`denotesE`, `Plain.names_eq`]. The ordinals that have a name are exactly those below H [`named_iff`, `Plain.names_iff`]; this is an existence statement.
+**Names.** `OrdK` and `OrdC` have too many ranks for the terms used so far. A name says how to reach a tape of the given rank from a fixed sequence of tapes.
 
-An ordinal below H can have several names; a program computes from any of them a *canonical* one [`canN`], and each ordinal below H has exactly one canonical name [`canon_all`].
+- *The chain.* Let T_n be the 8 rows of C, followed by the jump J_(n+1) of appendix B.2 at row 9; these are 16 + 6n rows. The rank of T_n is the first value of the function F_(n+1) above C [`Plain.T_first`]. The sequence T_0, T_1, … is the *chain* of the ε-jump, and the supremum of the ranks is its *height* H [`Plain.H_lub`].
+- *Moves.* The move *cut k* keeps the first k rows of a tape, where k is at least 2 and less than the number of rows. The move *call i* passes to its call i.
+- A **name** is a number n with a list of moves. It denotes the rank of the tape that is reached from T_n by these moves [`denotesE`, `Plain.names_eq`].
 
-**All classes at a glance.** "Decided" and "compared" mean by a program that is proved correct. "On ranked tapes" means: on valid tapes that have a rank the search ends with yes or no; on every tape an answer is right; no bound for the search is known.
+The ordinals that have a name are exactly those below H [`named_iff`, `Plain.names_iff`]; this is an existence statement. A program computes from any name of an ordinal a *canonical* one [`canN`], and each ordinal below H has exactly one canonical name [`canon_all`].
+
+Below, "reached from the chain" means: reached from some T_n by calls alone, without cuts.
+
+**All classes at a glance.** "Decided" and "compared" mean by a program that is proved correct. "On ranked tapes" means: on valid tapes that have a rank the search ends with yes or no; on every tape an answer is right; no bound for the search is known. Appendix D lists the theorem for each entry.
 
 | Class | Its blocks | Ranks | Ranks closed under x+y, x·y, x^y | Membership | Order of two ranks |
 |---|---|---|---|---|---|
-| recursive | those of trees with a description | the attained descriptions, all of them epsilon numbers | no | decided on every tape | compared |
-| joint, `OrdZ` | recursive and assembled | normal terms whose exponents are below ε_(ω^ω) or of the form d + n | x+y yes, the others no | decided on ranked tapes | compared by terms |
+| recursive | those of trees with a description | the attained descriptions, all of them epsilon numbers | no | decided on every tape | compared by descriptions |
+| joint, `OrdZ` | recursive and assembled | normal terms whose exponents are below ε_(ω^ω) or of the form d + n | x+y yes, by a program; the others no | decided on ranked tapes | compared by terms |
 | `OrdP` | those of `OrdZ`, and x·y, x^y, x^x of its blocks | normal terms with attained descriptions only | yes, by programs | decided on ranked tapes | compared by terms |
-| `OrdW` | those of `OrdP`, and trees whose parts are such wider blocks | normal terms over a wider set of epsilon numbers | yes, by programs | decidable on ranked tapes, but by a program that is not usable | the same |
-| `OrdK` | those of `OrdZ` and further ones; also all tapes reached from the chain | all ordinals below H | yes; x+y by a program | decided on ranked tapes | compared by names |
-| `OrdC` | those of `OrdK` and some of the chain, and x·y, x^y, x^x of its blocks; also all tapes reached from the chain | all ordinals below H | yes, without a program for tapes of `OrdC` | decided on ranked tapes | right where it answers; not proved to answer for all pairs |
+| `OrdW` | those of `OrdP`, and trees whose parts are such wider blocks | normal terms over a wider set of epsilon numbers | yes, by programs | decided on ranked tapes | compared by terms |
+| `OrdK` | those of `OrdZ` and the further blocks of appendix D; also all tapes reached from the chain | all ordinals below H | yes; a program only for x+y | decided on ranked tapes | compared by names |
+| `OrdC` | those of `OrdK`, some of the tapes reached from the chain, and x·y, x^y, x^x of its blocks; also all tapes reached from the chain | all ordinals below H | yes, but no program is given | decided on ranked tapes | a program whose answers are right; not proved to answer for all pairs |
 
-**A class closed under products and powers.** The class `OrdP` is defined like the joint class, with one change: its blocks are all those formed from blocks of the recursive class and assembled blocks by the operations for x·y, x^y and x^x, where the block for x is not empty in the last two [`OrdP`, `BlkM`]. It contains the joint class [`OrdZ.toP`].
+**A class closed under products and powers.** The blocks of `OrdP` are formed from blocks of the recursive class and assembled blocks by the operations for x·y, x^y and x^x, where the block for x is not empty in the last two [`OrdP`, `BlkM`]. Its ranks are the smallest set that contains 0, ω and the ranks of the well-formed attained descriptions and is closed under x + y and x^y [`rankP_least`].
 
-Its ranks are the smallest set that contains 0, ω and the ranks of the well-formed attained descriptions and is closed under x + y and x^y [`rankP_least`], and programs return tapes of `OrdP` for sum, product and power without any condition [`sumP_spec`, `mulP_spec`, `powrP_spec`].
+**Wider trees.** In the class `OrdW` the trees themselves are more general. Their bases, the positions and coefficients of the jumps, and the blocks placed in words can again be blocks of this wider kind, with conditions on their ranks (appendix D); for instance a block of rank C·C can be placed after a jump.
+Its tapes have canonical tapes [`canonW_iff`]. **The programs for this class read a block from its rows [`rdF_eq`].** In the runs made, tapes with 12 to 36 rows took between 0.03 and 25 seconds; no bound for the time is proved. `tape.sh` does not ask about this class.
 
-**Wider letters.** In the class `OrdW` the trees themselves are more general. The bases, the positions and coefficients of the jumps, and the blocks placed in words can again be blocks of this wider kind, with conditions on their ranks; for instance a block of rank C·C can be placed after a jump. All blocks of `OrdP` belong to them, so `OrdW` contains `OrdP` [`ordP_ordW`].
-Its ranks are described exactly by terms [`ordW_ranks`] and as a least set [`rankW_least`]. It is closed under sum, product and power without conditions [`addW_spec`, `timW_spec`, `powW_spec`], and its tapes have canonical tapes [`canonW_iff`]. **The programs for this class search through all trees below a bound. They show that the questions are decidable, but they cannot be used, and they were not run.**
-
-**Classes with names.** The class `OrdK` is defined like the joint class, with two additions: it contains all tapes reached from some T_n by calls, and the tapes with a *further block*. It contains the joint class [`ordZ_in_ordK`]. The ranks of its tapes are exactly the ordinals below H [`ordK_ranks`]. The class `OrdC` contains both `OrdK` and `OrdP` [`OrdK.toC`, `OrdP.toC`], and its ranks are those of `OrdK` [`ordC_ranks`]. The further blocks and the blocks of `OrdC` are defined in appendix D.
-
-In all three classes every tape has exactly one rank in the sense of section 1. For `OrdP` a program gives a term for it [`Plain.classP_answer`], for `OrdK` a name [`Plain.classK_answer`], and for `OrdC` it is below H [`Plain.classC_rank`]. The precise statements are in appendix D.
+**Classes with names.** The class `OrdK` is the joint class with two additions: all tapes reached from the chain, and the tapes with a *further block*. These are built like assembled blocks, but from other basic blocks and with one more operation. Here and in `OrdC` the ranks are exactly the ordinals below H [`ordK_ranks`, `ordC_ranks`]. Appendix D has the definitions.
 
 **Which class contains which.**
 
-- The recursive class is contained in `OrdZ`, and `OrdZ` in `OrdP` and in `OrdK` [`OrdZ.toP`, `ordZ_in_ordK`]. `OrdP` is contained in `OrdW` and in `OrdC`, and `OrdK` in `OrdC`.
-- The ranks of `OrdP` are below H too [`rankP_height`], but neither of the classes `OrdP` and `OrdK` contains the other [`ordP_ordK`].
-- `OrdC` is larger than `OrdP` and `OrdK` together [`newT_spec`]. Neither of `OrdW` and `OrdC` contains the other, and neither of `OrdW` and `OrdK` [`ordW_ordC`].
-- For the ranks the picture is simpler: they form a chain. The ranks of `OrdZ` are ranks of `OrdP`, these are ranks of `OrdW`, and these are ranks of `OrdK`. Every step is strict [`ordZ_lt_ordP`, `rank_chain`]. `OrdK` and `OrdC` have all ordinals below H. From a tape of `OrdW` to a tape of `OrdK` with the same rank no program is given.
+- The recursive class is contained in `OrdZ` [`TreeIn.ordZ`], and `OrdZ` in `OrdP` and in `OrdK` [`OrdZ.toP`, `ordZ_in_ordK`]. `OrdP` is contained in `OrdW` and in `OrdC`, and `OrdK` in `OrdC` [`ordP_ordW`, `OrdP.toC`, `OrdK.toC`].
+- Neither of `OrdP` and `OrdK` contains the other [`ordP_ordK`]. Neither of `OrdW` and `OrdC` contains the other, and neither of `OrdW` and `OrdK` [`ordW_ordC`]. `OrdC` is larger than `OrdP` and `OrdK` together [`newT_spec`].
+- For the ranks the picture is simpler: they form a chain. The ranks of `OrdZ` are ranks of `OrdP`, these are ranks of `OrdW`, and these are ranks of `OrdK`. Every step is strict [`ordZ_lt_ordP`, `rank_chain`]. All are below H [`rankP_height`, `rankW_height`].
+- One more class, `OrdA`, contains both `OrdW` and `OrdC` and is larger than the two together, but its ranks are again exactly the ordinals below H [`OrdW.toA`, `OrdC.toA`, `newA_spec`, `ordA_ranks`].
 
 *Example:* the first 7 rows of the tape of C, and two tapes with 18 rows that differ in the last row only [`epsT_in`, `epsT_outside`, `innT_out`]. The first name says: the first 7 rows of T_0.
 
@@ -196,41 +212,53 @@ the same 17 rows, then (0,1,2,17,18,19)/3         class OrdZ: no   class OrdK: n
 
 ## 5. Computing with names
 
-By section 4 the canonical names stand one to one for the ordinals below H, in the same order [`ordIso`], and the order is decided. The following programs are defined on all canonical names. They work by search; no bound for their running time is known, and they can be slow already at the rank of a tape with 15 rows.
+The canonical names stand one to one for the ordinals below H, in the same order [`ordIso`], and the order is decided. In this section x, y, u, v are canonical names, or the ordinals they stand for. The programs work by search, without a known bound, and can be slow already at the rank of a tape with 15 rows.
 
 **Arithmetic.** There are programs for x + y, x·n and x·ω [`ord_add`, `ord_nsmul`, `ord_mulW`], for the difference that solves y + z = x if y ≤ x [`ord_sub`, `sub_unique`], and for the question whether x is zero, a successor or a limit [`kindC_spec`]. Every name is split into its *parts*: the powers of ω, in non-increasing order, whose sum it is [`parts_unique`].
-Adding the lists of parts gives the natural sum [`ord_nsum`]. From the left a name can be multiplied by ω and by a number n [`ord_wmul`, `ord_lmulN`] and divided by them, with remainder [`divW_unique`, `divN_unique`]. Most of these operations also exist for tapes of `OrdK`; the results are the tapes of canonical names [`tapeC_canon`], which is another choice of canonical tapes than in section 3. For products and powers in general there is no program on names.
+Merging the parts of two names in this order gives the natural sum [`ord_nsum`]. From the left a name can be multiplied by ω and by a number n [`ord_wmul`, `ord_lmulN`] and divided by them, with remainder [`divW_unique`, `divN_unique`; n > 0]. Most of these operations also exist for tapes of `OrdK`; the results are the tapes of canonical names [`tapeC_canon`], not those of section 3. For products and powers in general there is no program on names.
 
-**Fundamental sequences.** If a tape falls under rule 4, its rank is the supremum of the ranks of its calls. So the calls give a sequence for a limit ordinal. For the canonical name u of a limit ordinal, take the canonical tape of u and apply rules 2 and 5 until rule 4 applies; u[n] is the canonical name for the rank of call n of the tape so reached [`fs`]. For the others let (u+1)[n] = u and 0[n] = 0.
+**Fundamental sequences.** The rank of a tape under rule 4 is the supremum of the ranks of its calls. For the canonical name u of a limit ordinal, take the tape that its moves lead to, and apply rules 2 and 5 until rule 4 applies; u[n] is the canonical name for the rank of call n of the tape so reached [`fs`]. For the others let (u+1)[n] = u and 0[n] = 0.
 
 - For a limit u the names u[0], u[1], … increase strictly, and their supremum is u [`fs_strict`, `fs_lub`].
-- The choice of the tape does not matter as long as it comes from the chain: every tape of the same rank that falls under rule 4 and is reached from some T_m by calls gives the same sequence [`fs_any`]. Other tapes can give other sequences, already for ω [`two_seqs`].
+- The choice of the tape does not matter as long as it is reached from the chain: every such tape of the same rank that falls under rule 4 gives the same sequence [`fs_any`]. Other tapes can give other sequences, already for ω [`two_seqs`].
 - *Bachmann's property:* if u[n] < v < u, then u[n] ≤ v[m] for every m [`bachmann`].
 - Let v be a limit, and let no part of u be smaller than the first part of v. Then (u + v)[n] = u + v[n] [`fs_add`]. Without the condition this can fail [`fs_add_fails`].
 
-*Examples:* ω[n] = 2^(n+1) [`fs_omega`] and (ω^ω)[n] = ω^(2^(n+1)) [`fs_omW`]. No formula is given for the sequences of epsilon numbers.
+*Examples:* ω[n] = 2^(n+1) [`fs_omega`] and (ω^ω)[n] = ω^(2^(n+1)) [`fs_omW`]. No formula is given for epsilon numbers.
 
-**Hardy functions.** These sequences define functions on the natural numbers: h_0(n) = n, h_(x+1)(n) = h_x(n+1), and h_x(n) = h_(x[n])(n) for a limit x [`hardy`]. Each is computed by a program from the name of x. Every h_x is strictly increasing [`hardy_strict`], and if v < u, then h_v(n) < h_u(n) for all n from some number on [`hardy_lt`]; this number is not computed.
-For example h_ω(n) = n + 2^(n+1) [`hardy_omega`], and h_(u+v) is h_u after h_v under the condition for sums above [`hardy_add`]. The same two statements hold for the fast-growing functions [`fast_strict`, `fast_lt`]. Nothing is claimed about the theories in which these functions are provably total.
+**Hardy functions.** These sequences define functions on the natural numbers: h_0(n) = n, h_(x+1)(n) = h_x(n+1), and h_x(n) = h_(x[n])(n) for a limit x [`hardy`]. Each is computed by a program from the name of x. Every h_x is strictly increasing [`hardy_strict`], and if v < u, then h_v(n) < h_u(n) for all n from some number on [`hardy_lt`], but no such number is computed.
+For example h_ω(n) = n + 2^(n+1) [`hardy_omega`], and h_(u+v) is h_u after h_v under the condition for sums above [`hardy_add`]. The fast-growing functions, too, increase and dominate each other in this way [`fast_strict`, `fast_lt`]. Nothing is claimed about theories that prove these functions total.
+
+**How long a tape runs.** Let a tape run with a counter k: apply the rules until two rows are left, and under rule 4 take call k. For every tape with a rank the run ends [`run_ends`]. Let x be the rank, let the tape be reached from the chain, and let the counter start at n.
+
+- If only rule 3 raises the counter, by 1, it ends at h_x(n) [`run_name`].
+- If every step raises it by 1, it ends at n plus the number of steps. This is at least h_x(n) [`steps_name`]. It is not determined by the rank [`full_not_rank`], and no upper bound is proved.
+
+For n = 0 and one tape of each rank, built from the stem by sums and ω-pointers, one gets [`small_ranks`, `steps_small`, `run_tapWW`, `run_tapW2`].
+
+| rank | 1 | 2 | ω | ω+1 | ω·2 | ω² |
+|---|---|---|---|---|---|---|
+| end of the counter if only rule 3 raises it | 1 | 2 | 2 | 5 | 10 | 10 |
+| number of steps if every step raises it | 1 | 2 | 3 | 6 | 20 | 135 |
 
 ## 6. Names at other bases
 
-The ε-jump can be replaced by other patterns of rows. A *supported base* is, roughly, such a pattern T for a normal function F whose values are epsilon numbers; put after a block whose rank is an epsilon number, it leads to the next value of F. The ε-jump is one, for a ↦ ε_a. From a supported base for F one constructs one for the function that enumerates the fixed points of F [`Jumps.derivative`]. Each has its own chain and its own names.
+The ε-jump can be replaced by other patterns of rows. Let F be a normal function whose values are epsilon numbers. A *supported base* for F is, roughly, a pattern that leads from any block whose rank is an epsilon number to the next value of F. The ε-jump is one, for a ↦ ε_a. A supported base for F yields one for the function that enumerates the fixed points of F [`Jumps.derivative`]. Each supported base has its own chain and its own names.
 
-Three programs look for names over such bases. If one of them answers on a tape, then the tape is valid and has a rank, and the answer is a name of it [`nameB_right`, `nameN_right`, `nameP_right`]. Each has a class of tapes on which it gives one and the same name at all large budgets [`nameB_answers`, `nameN_answers`, `nameP_answers`]. For example, one of them names a tape with 10 rows whose rank is the first fixed point of a ↦ ε_a. Definitions, classes and examples are in appendix E.
+Three programs look for names over such bases. Each takes a tape and a number that limits the search. If it answers, then the tape is valid and has a rank, and the answer is a name of it [`nameB_right`, `nameN_right`, `nameP_right`]. Each has a class of tapes on which it gives one and the same name whenever the limit is large enough [`nameB_answers`, `nameN_answers`, `nameP_answers`]. One of them, for example, names a tape with 10 rows whose rank is the first fixed point of a ↦ ε_a. Appendix E has definitions, classes and examples.
 
 ## 7. What is not known
 
 "Open" and "not known" refer to this project, not to the literature.
 
 - **The main question.** It is open whether there is a program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a name of the rank.
-- **Tapes without a rank.** Whether there are valid tapes without a rank is not settled here, and no program here says of a tape that it has none. The searches of sections 3 and 4 are proved to end only on valid tapes with a rank.
-- **Tapes outside the classes.** They exist already with four rows: for `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3` the program answers "no" for the recursive class, `OrdZ`, `OrdK` and `OrdP`, and gives neither a rank nor a comparison.
-- **`OrdC` and `OrdW`.** There is no proof that the comparison for `OrdC` answers for every pair of tapes, and no program that names every tape of `OrdC`. For `OrdW` there is no usable program. No class that contains both is studied here.
-- **The class `RestK`** of certain tapes that end with a row as in rule 4. The last tape of section 4 is in it [`innT_rest`], and the rank of this tape is known [`innT_outside`]. No program is known that decides `RestK`.
-- **Epsilon numbers that are not ranks of the recursive class.** By [`class_ranks`] the ranks of this class below C are of the form ε_f with f < ε₀, so no epsilon number from ε_(ε₀) on and below C is one. By [`named_iff`] all of them are ranks of valid tapes, but that theorem does not produce the tapes; for the first fixed point of a ↦ ε_a we have one [`zeta_rank`]. It is open whether every epsilon number between C and H is the rank of a block in the sense of appendix E.
-- **Running time.** For the recursive class there are bounds on calls, not on time. For the searches in the larger classes there is no bound.
-- **Least length.** The least number of rows among *all* valid tapes of a given rank is not known, not even for ε₀. It is known within the recursive class, and along the chains for the ranks ω^v with v < ε_(ω^ω).
+- **Tapes without a rank.** Whether there are valid tapes without a rank is not settled here, and no program here says of a tape that it has none.
+- **Tapes outside the classes.** For `(0,1,2)(0,1,2,3)(2,3,4)(0,1,2,3,4,5)/3` the program answers "no" for the recursive class, `OrdZ`, `OrdK` and `OrdP`, and gives neither a rank nor a comparison.
+- **The largest classes.** There is no proof that the comparison for `OrdC` answers for every pair of tapes, and no program that names every tape of `OrdC`. The same holds for `OrdA`.
+- **The class `RestK`** of certain tapes that end with a row as in rule 4. No program is known that decides it. The last tape of section 4 is in it [`innT_rest`], and the rank of this tape is known [`innT_outside`].
+- **Epsilon numbers.** Those from ε_(ε₀) on and below C are not ranks of the recursive class [`class_ranks`]. They are ranks of valid tapes [`named_iff`], but the theorem does not produce the tapes; for the first fixed point of a ↦ ε_a we have one [`zeta_rank`]. It is open whether every epsilon number between C and H is the rank of a block in the sense of appendix E.
+- **Running time.** For the recursive class there are bounds on calls, not on time; for the searches in the larger classes there is none.
+- **Least length.** The least number of rows among *all* valid tapes of a given rank is not known, not even for ε₀. It is known within the recursive class, and among the tapes reached from the chain for the ranks ω^v with v < ε_(ω^ω) [`family_least`].
 
 # Appendices
 
@@ -269,7 +297,7 @@ A description is *well formed* if in addition the numbers n do not decrease from
 
 **Placing.** To *place a block V over a, from row k on*, means to append the rows of V, the first of them as row k, with these changes: 0, 1, 2 stay, 3 becomes a, and an entry x ≥ 4 becomes x + k − 4 [`Plain.place`]. A row (0,1,2,p,k,k+1)/3 with the number k *points to* p.
 
-**Jumps.** A *jump* is a pattern of rows that can stand at any row number j > 3. (In the modules, and in older notes, it is called a step; this has nothing to do with the step of a row.) The *ε-jump* J_0 is (3,4,j,j+1)(0,1,2,j,j+1,j+2)/3; it leads from an epsilon number to the next one [`epsilon_jump`].
+**Jumps.** A *jump* is a pattern of rows that can stand at any row number j > 3. (In the modules it is called a step; this has nothing to do with the step of a row.) The *ε-jump* J_0 is (3,4,j,j+1)(0,1,2,j,j+1,j+2)/3; it leads from an epsilon number to the next one [`epsilon_jump`].
 J_(n+1) is J_n followed by six rows. With k the first row number after J_n they are
 
 ```
@@ -308,13 +336,13 @@ A *cut* of a is the start of the second word of a `cat` inside a that lies under
 
 ### B.5 The other leaves
 
-**Written blocks** [`Plain.Written`]. For each n there are the written blocks *of level n*. They are the blocks that these rules give:
+**Written blocks** [`Plain.Written`]. These blocks are built from the block of C with jumps and with rows that point back. For each n there are the written blocks *of level n*, given by these rules:
 
 - The block of C, that is the 8 rows of C without the stem, is written, of every level.
 - A written block of level n+1 is also one of level n.
 - Let P and Q be written blocks of level n. Then P, followed by the jump with the number n, the position P and the coefficient Q, and by any list of items, is a written block of level n. An *item* is either this same jump again with a written block of level n placed over its start, or one row that points to the start of an earlier item.
 
-An older program, `describe`, computes the descriptions of the written blocks of level 0, and it answers on no other blocks [`Plain.written_iff`].
+The program `describe` computes the descriptions of the written blocks of level 0, and it answers on no other blocks [`Plain.written_iff`].
 
 **The rank of a written block** [`Plain.WRank`]. The block of C has the rank C. Now let a block consist of P, the jump and a list of items, as above. Let p and q be the ranks of P and Q, G the function F_n[p,q], and o the least ordinal with G(o) > p. The rank is G(o + y), where y is what the list of items *adds* [`Plain.Adds`]:
 
@@ -334,7 +362,7 @@ These rules give exactly one ordinal for every written block of level 0. It is t
 - then the jump with the number 0, the position P and the coefficient Q.
 
 Its level is n+1 and its height is h. It is formed in three cases only. If k ≤ n, then h = 0. If k = n+1 and the position of Q has the same rank as P, then h is the height of Q plus 1. If k = n+1 and the position of Q has a smaller rank than P, then h = 1.
-With p and q the ranks of P and Q, the rank of the new block is the least value of F_0[p,q] above p [`Plain.computed_rank`]. The one for P = Q = C has 28 rows, and `describe` does not read it.
+With p and q the ranks of P and Q, the rank of the new block is the least value of F_0[p,q] above p [`Plain.computed_rank`]. For P = Q = C the block has 28 rows and the tape 31, the rank is `S_0(C, C, 0)`, and `describe` does not read this block.
 
 ### B.6 Amounts and descriptions of composites
 
@@ -359,7 +387,7 @@ In a variant of the composite [`Tr.big`] the word contains, as the letter of a `
 **Number of calls.** On a list of r rows, in the class or not, `treeB` makes at most 4·(r+1)³ tests of the two basic kinds, whether a list of rows is a small block (rank below ε₀) and whether it is a leaf [`tbsOf_calls`]. With the calls inside these tests, counted once for each list tested, the number is at most
 216·(r+3)¹⁰ [`litAll_calls`]. That each such test is counted is read off the program text. **These bounds count calls. They are not bounds on running time:** other work is not counted.
 
-**Which ranks occur.** By section 2 the ranks of the class are the ranks of the attained descriptions. "Attained" means:
+**Which ranks occur.** By section 2 the ranks of the class are the ranks of the well-formed attained descriptions. "Attained" means:
 
 - ε_f with f < ε₀ is attained if f < ω^ω or f is a limit;
 - ε_c of the second form is attained if, for every part `S_n(p, q, c′)` of it with an empty sum c′, no exponent f < ε₀ stands alone in a sum inside p or q.
@@ -379,6 +407,8 @@ S (0,1,2,3,4,5)/3 (3,4,5,6)(3,4,5,6,7)(3,4,7,8)(0,1,2,7,8,9)/3 (7,9,10)     (9 r
 ```
 
 ### B.9 Trees, words and rows
+
+**A tree for a tape.** The program `treeB` answers exactly on the blocks U of the class. The answer is a tree that has the rows U and the description found by the first program of section 2 [`tree_of_tape`].
 
 **Different trees with the same rows.** A normal form is computed from the rows alone. The rows can be read back from it [`normal_form_rows`], and it is the normal form of every tree with a description and these rows [`trees_unique`]. So two trees with descriptions have the same normal form exactly if they have the same rows [`trees_share_form`].
 
@@ -400,7 +430,7 @@ two blocks X, Y placed one after the other become one, X with Y placed over 3 af
 
 ### B.10 The constant C
 
-**The constant C.** It comes from Carlson's patterns of resemblance of order two and is defined without tapes. Two relations between ordinals a ≤ b are defined by recursion on b [`R1`, `R2`]. *a ≤₁ b* means: for every finite set F of ordinals below b there is a map from F to the ordinals below a
+**The constant C.** It comes from Carlson's patterns of resemblance of order two and is defined without tapes. The Lean names in this section belong to the library `Alexander313.Carlson`, which the project imports. Two relations between ordinals a ≤ b are defined by recursion on b [`R1`, `R2`]. *a ≤₁ b* means: for every finite set F of ordinals below b there is a map from F to the ordinals below a
 that leaves the members of F below a fixed, is strictly increasing, and preserves both relations. *a ≤₂ b* means that there is always such a map which also sends each y in F with a ≤ y ≤₁ b to an ordinal ≤₁ a, and that every finite structure with two relations that can be mapped, increasingly and with its relations preserved, onto a fixed finite set
 of ordinals below a together with finitely many ordinals arbitrarily high below a, can be mapped in the same way with b instead of a. A *pattern* is a finite linear order with two relations that satisfy a short list of closure conditions [`IsPattern`]. Every pattern has a copy in the ordinals that is least at each of its points [`exists_minimal_copy_in_core`]. C is the set of all ordinals that occur in these least copies:
 they form an initial segment of the ordinals, so a < C holds exactly if a occurs in one of them [`coreBound`, `corePoint_iff_lt_coreBound`]. C is countable [`coreBound_lt_omega_one`].
@@ -440,7 +470,7 @@ class [`canonZ_in`], has the same rank [`canonZ_rank`], and is its own canonical
 
 *Example:* the canonical tape of C has 13 rows. The programs give 14 rows for C·ω, in the joint class; 23 rows for C·C and 15 rows for C^ω, both in `OrdP` and not in the joint class.
 
-**Further blocks** [`Plain.Further`]. Two kinds are basic: the blocks of the recursive class with a rank ε_f, f < ε₀; and the blocks U for which every row has the form (0,1,2,p,j,j+1)/3 with p ≥ 3 and the tape "stem and U" is valid and has a rank. From further blocks the operations of the table in appendix C form further blocks, with the ranks given there; in the last line y < ε₀ is allowed now. There is one more operation:
+**Further blocks** [`Plain.Further`], for `OrdK`. Two kinds are basic: the blocks of the recursive class with a rank ε_f, f < ε₀; and the blocks U for which every row has the form (0,1,2,p,j,j+1)/3 with p ≥ 3 and the tape "stem and U" is valid and has a rank. From further blocks the operations of the table in appendix C form further blocks, with the ranks given there; in the last line y < ε₀ is allowed now. There is one more operation:
 if U has the rank ε_a and V the rank ω·y < ε₀, then U, then (3,4,j,j+1), then V placed over j, is a further block of rank ε_(a+y). A program reads exactly these blocks and gives their ranks [`Plain.further_iff`].
 
 **The class `OrdC`** contains both `OrdK` and `OrdP` [`OrdK.toC`, `OrdP.toC`], and its ranks are those of `OrdK` [`ordC_ranks`]. It is defined like `OrdK`, with more blocks: all those formed by the operations for x·y, x^y and x^x, as for `OrdP`, from the blocks of `OrdK` and the blocks U whose tape "stem and U" is reached by calls from some T_n and whose rows have the forms allowed for the second kind of basic blocks in appendix C.
@@ -457,8 +487,24 @@ if U has the rank ε_a and V the rank ω·y < ε₀, then U, then (3,4,j,j+1), t
 - A second name program, with a fixed table, answers on all tapes of `OrdK` for some k. Where it answers, on any tape, the name is right [`Plain.named_spec`]. Call these tapes *named*.
 - A program compares two tapes P and Q. Every answer is the order of the ranks [`Plain.classC_compare`]. It answers for some k exactly if P and Q are both named, or both in `OrdP`, or one is in `OrdP`, the other is named, and the rank of some tape that is both in `OrdP` and named lies between their ranks or is equal to one of them [`Plain.classC_compare_iff`]. That one of these cases holds for all pairs of tapes of `OrdC` is not proved.
 
-**More on `OrdW`.** The blocks are described by the trees `Bl` with their words `Ww`, and `WideT` says that a list of rows is written by such a tree with a rank. The epsilon numbers among the ranks are no longer only those of attained descriptions: for a sum c of powers ω^e, where every e is itself a rank of the class and is below ε₀ or at least C, ε_c is a rank too [`rankW_least`].
+**More on `OrdW`.** Its ranks are the values of the normal terms that pass a test [`ordW_ranks`], and also a least set with certain closure properties [`rankW_least`]. The blocks are described by the trees `Bl` with their words `Ww`, and `WideT` says that a list of rows is written by such a tree with a rank. The epsilon numbers among the ranks are no longer only those of attained descriptions: for a sum c of powers ω^e, where every e is itself a rank of the class and is below ε₀ or at least C, ε_c is a rank too [`rankW_least`].
 Some restriction on the exponents is needed: ε₀ is a rank of `OrdW`, and ε_(ε₀) is not [`not_eps_closed`]. Three tapes separate the classes: one with 12 rows is in `OrdW` and not in `OrdC` [`stubP_out`]; one with 18 rows and the rank ε_(ω^(C·2)) is in `OrdW` and not in `OrdC`, and its rank is no rank of `OrdP` [`wideP_out`]; and one of the chain is in `OrdK` and not in `OrdW`, nor is its rank a rank of `OrdW` [`selfT_outW`, `zr_outW`].
+The programs for `OrdW` are first defined by a search through all trees below a bound, which is of no practical use. The program `rdF` finds the same answer from the rows [`rdF_eq`], and the programs for membership, term, canonical tape, comparison, sum, product and power use it [`termWF_eq`, `cmpWF_eq`]. With a number k as limit, `runW` answers with the canonical tape for all large k exactly on `OrdW` [`runW_sound`, `runW_found`].
+
+**The class `OrdA`** is defined like `OrdC`, but the blocks from which x·y, x^y and x^x are formed can also be those of `OrdW`. Its membership is decided on valid tapes with a rank [`decOrdA`]. One tape with 24 rows is in `OrdA` and in neither `OrdC` nor `OrdW` [`newA_spec`]. A program compares two tapes, and every answer is right [`cmpJ_spec`]; it is not proved to answer for all pairs of tapes of `OrdA` [`cmpJ_iff` says when it does]. No program is given that names all its tapes.
+
+**Theorems for the table in section 4.** `Desc.rank_eps` says that all ranks of the recursive class are epsilon numbers. So they are not closed: ε₀ + ε₀, ε₀·ε₀ and ε₀^ε₀ are not epsilon numbers.
+
+| Class | Ranks | Closed under x+y, x·y, x^y | Membership | Order of two ranks |
+|---|---|---|---|---|
+| recursive | [`class_ranks`] | no [`Desc.rank_eps`] | [`class_decided`] | [`class_compared`] |
+| `OrdZ` | [`ordZ_ranks`] | [`plusZ_in`]; no [`square_out`, `pow_rank_big`] | [`ordZ_search_ends`, `ordZ_search_yes`, `ordZ_search_no`] | [`ordZ_compared`] |
+| `OrdP` | [`ordP_ranks`] | [`sumP_spec`, `mulP_spec`, `powrP_spec`] | [`ordP_ends`, `Plain.classP_search`] | [`cmpP_spec`] |
+| `OrdW` | [`ordW_ranks`] | [`addW_spec`, `timW_spec`, `powW_spec`] | [`ordW_ends`, `decWF`] | [`cmpW_spec`, `cmpWF_eq`] |
+| `OrdK` | [`ordK_ranks`] | [`height_add`, `height_mul`, `height_opow`]; program for x+y [`sumK_spec`] | [`ordK_search_ends`, `ordK_search_right`] | [`ordK_compared`] |
+| `OrdC` | [`ordC_ranks`] | [`height_add`, `height_mul`, `height_opow`] | [`Plain.classC_search`] | [`Plain.classC_compare`, `Plain.classC_compare_iff`] |
+
+The three theorems on H say that sum, product and power of ordinals below H are below H. That programs are not given, that no bound is known, and the entries "not proved" have of course no theorem.
 
 ## E. To section 6: names at other bases
 
