@@ -1,0 +1,87 @@
+case           result   wall s   questions in ms, in the order asked
+base           pass        3.4   0 0
+notvalid-row   pass        3.1   
+notvalid-step  pass        3.0   
+step-missing   pass        3.5   
+three          pass        3.7   1 0
+omega          pass        3.5   0 0
+omega-omega    pass        3.6   1 1
+eps0           pass        3.2   4 0
+T3             pass        3.8   0 4 0
+T4             pass        4.2   0 523 0
+low            pass        3.3   5 0
+over           pass        3.0   74 1
+lit-eps0       pass        2.7   4 0 1 0 1
+eps0-C         pass        3.4   4 0 1 0 0
+mix-let        pass        5.3   89 1 2272 1 0 1 1
+mix-rowOne     pass        3.0   100 0 34 0 1 2 1
+three-pos      pass        5.2   702 1 1152 3 0
+three-let      pass        9.2   701 2 4761 2 2
+out-bet        pass        5.6   899 1 925 1 2
+C              pass        3.8   2 1
+small          pass        4.3   81 1
+C-cut          pass        4.0   19 169 1 21
+N4             pass        3.7   1 1 3 2
+C-sum          pass        3.8   2 0 14 27 0 0
+sum-ptr        pass        3.6   17 27 1 14 52 0 1
+C-ptr          pass        3.4   1 0 14 48 1 0
+abs-C          pass        3.7   12 14 0 1 0 1
+epsT           pass        4.8   408 769 2 405
+sum-epsT       pass        5.5   17 28 1 398 749 6 35 383 1
+innT           pass        4.3   76 72 206 74
+let-nest       pass        8.6   2342 1 2389 2 0
+limit          pass       23.8     (a limit was reached)
+big            pass       18.9   14961 3
+canon-four     pass        3.9   7 3 1
+sum-C          pass        3.7   4 1 2 0 0
+prod-fin       pass        3.6   1 1 1 1 1
+prod-C         pass        4.4   3 0 1 2 1
+power          pass        4.0   1 1 0 0 1
+power-C        pass        3.8   2 0 1 2 1
+op-out         pass        5.8   1 0 388 723 3 849
+write          pass        3.9   2
+write-out      pass        3.4   2
+write-bad      pass        3.9   
+write-form     pass        4.0   6
+memory         pass       37.5     (a limit was reached)
+batch          pass        3.7   0 4 0
+mixP           pass        3.9   16 22 38 63 1
+mixP-C         pass        3.9   16 23 37 63 0 0 0 0
+mixP-epsT      pass        5.0   16 22 38 63 0 397 742 2
+square         pass        4.0   16 23 38 62 0 12 23 37 63 0 1
+50 cases, 0 failed, 276 s
+abs: same   (C)
+base: same   (0)
+bet: same   (S_1(C, C, w^(w^w)))
+big: same   (S_1(C, C, w*3))
+C_cut: no rank printed
+C: same   (C)
+eps0: same   (e_0)
+epsT: no rank printed
+four: same   (4)
+innT: no rank printed
+let: same   (e_(w^(S_1(C, C, w) + 1)))
+lit: same   (e_0)
+low: same   (e_w)
+mixP: same   (C)
+mix: same   (S_1(C, C, w))
+N4: no rank printed
+nest: same   (S_1(C, S_1(C, C, w), w))
+omega_omega: same   (w^w)
+omega: same   (w)
+one: same   (1)
+out: same   (S_1(C, C, w^w))
+over: same   (S_1(C, C, w^(w^w)))
+ptr: same   (w^(C + 1))
+rowLet: same   (e_(S_1(C, C, w*2) + w^(S_1(C, C, w) + 1)))
+rowOne: same   (S_1(C, C, w))
+rowPos: same   (S_0(S_1(C, C, w), C, S_1(C, C, w*2) + w))
+rowThree: same   (S_1(C, C, w*3))
+rowTwo: same   (S_1(C, C, w*2))
+small: same   (S_0(C, C, w))
+sum: same   (C + w^(e_0*2))
+T3: same   (0)
+T4: same   (0)
+three: same   (3)
+up: same   (S_1(C, C, w*2))
+30 ranks, 0 different

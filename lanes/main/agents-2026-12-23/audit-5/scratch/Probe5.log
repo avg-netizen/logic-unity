@@ -1,0 +1,39 @@
+(5, 9, 10)
+[(true, false, false), (true, false, false), (true, false, false)]
+one rows 28
+ treeB rows right true, nodes 4 113 ms
+ rdB true 32 ms
+ litAll tests 2, all calls 7 89 ms
+mix rows 46
+ treeB rows right true, nodes 6 133 ms
+ rdB true 121 ms
+ litAll tests 2, all calls 7 286 ms
+cap rows 51
+ treeB rows right true, nodes 6 181 ms
+ rdB true 172 ms
+ litAll tests 2, all calls 7 403 ms
+three rows 74
+ treeB rows right true, nodes 8 693 ms
+ rdB true 681 ms
+ litAll tests 4, all calls 13 1543 ms
+let rows 82
+ treeB rows right true, nodes 11 4892 ms
+ rdB true 3751 ms
+ litAll tests 35, all calls 136 12464 ms
+three40 rows 40
+ treeB none 86 ms
+ rdB false 83 ms
+ litAll tests 1, all calls 3 204 ms
+mix30 rows 30
+ treeB none 34 ms
+ rdB false 34 ms
+ litAll tests 1, all calls 3 89 ms
+nest rows 126
+ treeB rows right true, nodes 15 2650 ms
+ rdB true 2636 ms
+ litAll tests 3, all calls 10 5329 ms
+nest100 rows 100
+ treeB none 1665 ms
+ rdB false 1620 ms
+ litAll tests 7, all calls 28 3553 ms
+Probe5 EXIT 0 in 142 s
