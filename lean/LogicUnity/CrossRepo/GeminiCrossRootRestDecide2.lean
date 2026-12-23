@@ -2,26 +2,15 @@ import LogicUnity.CrossRepo.RoadCrossRootLeafRest
 import LogicUnity.CrossRepo.RoadCrossRootSymJoint
 
 /-!
-# CROSS-ROOT: Unconditional Decidability of `ClosingG`, `ExprG`, and `IndexG`
+# CROSS-ROOT: Structural lemmas for the three twin families
 
-This module resolves both obstructions left open by `GeminiCrossRootRestDecide.lean` for
-BLOCKED-OPUS56.md item #14 (`RestK` / `OrdR`):
+This file proves `compositeInput_block_iff` and the prefix, raw-case and block
+lemmas for `gTwin`, `xTwin` and `iTwin`. The accompanying hand argument uses
+these to propose decision procedures for `ClosingG`, `ExprG` and `IndexG`.
 
-1. **Obstruction #2 (eliminating `t` / `CompositeInput` coupling)**:
-   For `twin ∈ {gTwin p q m k, xTwin p q m k h, iTwin p q r m k}`,
-   `CompositeInput twin ↔ ∃ n, Reaches (family epsStep n) twin`, and
-   `Reaches twin (gTwin p q m k)`, `∀ t, Reaches (gTwin p q m k) (gSeq p q m k t)`,
-   and `Reaches (gTwin p q m k) (stem ++ gBase p m k)`.
-   Hence `t` collapses completely to `z < rank (gTwin p q m k)`.
-
-2. **Obstruction #1 (bounding `k` and ruling out Regime 3)**:
-   For `twin ∈ {gTwin p q m k, xTwin p q m k h, iTwin p q r m k}`,
-   `Reaches (family epsStep n) twin` implies `mp ≤ m` (where `p.lv4 = some mp`) and
-   `rank twin ≤ L(p, m) := ⨆ k, rB εF (p.term.rank εF) m k`.
-   Combined with the Regime 1 (`z < L(p, m)`), Regime 2 (`L(p, m) ≤ z ∧ b < L(p, m)`),
-   and Regime 3 (`L(p, m) ≤ z ∧ L(p, m) ≤ b`, impossible) trichotomy via the concrete
-   `CompositeInput` tape `limBase p m` of rank `L(p, m)`, this yields unconditional
-   `DecidablePred ClosingG`, `DecidablePred ExprG`, and `DecidablePred IndexG`.
+The remaining reachability wrappers, the bound on `k` and assembly of the
+decision procedures are described in the 23 December 15:32 receipt
+(`gemini-cross-root-rest-decide-2`). They are outside this Lean proof.
 -/
 
 namespace LogicUnity.CrossRepo.GeminiCrossRootRestDecide2
