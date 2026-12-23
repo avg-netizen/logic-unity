@@ -1,0 +1,4 @@
+2026-12-23 07:33 CST build.sh LogicUnity.CrossRepo.RoadCrossRootOpsLongest
+Build completed successfully (6435 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 400828 kB
+AuditMain: 97 declarations, 4 without axioms, bad: []
