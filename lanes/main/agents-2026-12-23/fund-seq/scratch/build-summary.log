@@ -1,0 +1,8 @@
+build.sh of LogicUnity.CrossRepo.RoadCrossRootOpsFundEx (imports OpsFund, OpsFundSum, OpsHardy), 2026-12-23
+ℹ [6312/6315] Built LogicUnity.CrossRepo.RoadCrossRootOpsFund (3.2s)
+ℹ [6313/6315] Built LogicUnity.CrossRepo.RoadCrossRootOpsFundSum (2.0s)
+ℹ [6314/6315] Built LogicUnity.CrossRepo.RoadCrossRootOpsHardy (3.1s)
+ℹ [6315/6315] Built LogicUnity.CrossRepo.RoadCrossRootOpsFundEx (2.0s)
+Build completed successfully (6315 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 341716 kB
+audit: 136 declarations, all with at most propext, Classical.choice, Quot.sound; 3 use none (AuditMain.lean, with RoadCrossRootMain)
