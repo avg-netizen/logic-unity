@@ -62,4 +62,4 @@ So `OrdC` is more than `OrdP`, `OrdW`, `OrdK` together, and `OrdA` more than `Or
 
 Checks: `scratch/build-summary.log` (217 constants, at most `propext`, `Classical.choice`, `Quot.sound`; the module takes about 98 s and 4.7 GB). Search programs in `scratch/`: `Base.txt` (one search for all classes), `Cl2.lean`, `Lk.lean` (leaves), `Fa.lean`, `Blk2.lean`, `Cm.lean` (composite blocks), `hit.cpp` (calls into a list of tapes),
 `leavesAll.txt`. The programs only found the tapes; the proof is the kernel's.
-- A by-product: `leafWS` and `leafAT` are tests for `OrdW` and `OrdA` that the kernel can run over the stem. The older ones get stuck there because they sort a list. The nine tapes of the note `outside-2` that have only a computation could be proved with them; this was not done.
+- A by-product: `leafWS` and `leafAT` are tests for `OrdW` and `OrdA` that the kernel can run over the stem. The older ones get stuck there because they sort a list. The nine tapes of the note `outside-2` that have only a computation could be proved with them; this was not done here. *Added 23 December, later:* done, `nine_out` (note `class-closure`).

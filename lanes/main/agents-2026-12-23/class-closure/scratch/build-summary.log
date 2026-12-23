@@ -1,0 +1,111 @@
+✔ [6474/6474] Built LogicUnity.CrossRepo.RoadCrossRootOpsCountClosed (63s)
+Build completed successfully (6474 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 3950900 kB
+LogicUnity.CrossRepo.RoadCrossRootOpsCountClosed: 214 constants, only the three axioms unless an error is shown
+LogicUnity.CrossRepo.RoadCrossRootOpsCountNine: 49 constants, only the three axioms unless an error is shown
+@Count.gen_iff : ∀ {P : LogicUnity.TrackA.Raw.Pat} {c : Count.Cla},
+  c ≠ Count.Cla.tree → (c.In P ↔ Count.Gen (Count.Lf c) P)
+Count.class_closed : ∀ (c : Count.Cla) (o : Count.Op) (b : Bool),
+  Count.ans c o = some b → (Count.Op.Closed c.In o ↔ b = true)
+@Count.call_iff : ∀ {c : Count.Cla},
+  c ≠ Count.Cla.tree →
+    ∀ (r : LogicUnity.TrackA.Raw.Case),
+      (∀ (P Q : LogicUnity.TrackA.Raw.Pat) (m : ℕ),
+          c.In P → LogicUnity.TrackA.Raw.case P = r → LogicUnity.CrossRepo.RawCallOrder.rawStep P m = some Q → c.In Q) ↔
+        ∀ (U Q : LogicUnity.TrackA.Raw.Pat) (m : ℕ),
+          Count.Blo c U →
+            LogicUnity.TrackA.Raw.case (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ U) = r →
+              LogicUnity.CrossRepo.RawCallOrder.rawStep (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ U) m =
+                  some Q →
+                c.In Q
+Count.call_iff_k : ∀ (r : LogicUnity.TrackA.Raw.Case),
+  (∀ (P Q : LogicUnity.TrackA.Raw.Pat) (m : ℕ),
+      OrdK P → LogicUnity.TrackA.Raw.case P = r → LogicUnity.CrossRepo.RawCallOrder.rawStep P m = some Q → OrdK Q) ↔
+    ∀ (U Q : LogicUnity.TrackA.Raw.Pat) (m : ℕ),
+      TreeBase U ∨ (∃ x, LogicUnity.CrossRepo.RoadCrossRoot.Calc.Assembled U x) ∨ (gapT U).isSome = true →
+        LogicUnity.TrackA.Raw.case (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ U) = r →
+          LogicUnity.CrossRepo.RawCallOrder.rawStep (LogicUnity.CrossRepo.BOPath.Above.Product.stem ++ U) m = some Q →
+            OrdK Q
+@Count.cone_parts : ∀ {U D : LogicUnity.TrackA.Raw.Pat} {i : ℕ},
+  LogicUnity.CrossRepo.RawLiteralReach.Reaches
+      (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i)
+      (LogicUnity.CrossRepo.RawFrozenSuffixCopy.inflate U D) →
+    D ≠ [] →
+      LogicUnity.CrossRepo.RawBLPWellFormed.Valid U →
+        LogicUnity.Lanes.AstraA2.Stable U →
+          LogicUnity.CrossRepo.RawBLPWellFormed.Valid (LogicUnity.TrackA.Raw.base ++ D) →
+            LogicUnity.CrossRepo.RawFrozenSuffixCopy.Isolated D →
+              (∃ n,
+                  LogicUnity.CrossRepo.RawLiteralReach.Reaches
+                    (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep n) U) ∧
+                ∃ n,
+                  LogicUnity.CrossRepo.RawLiteralReach.Reaches
+                    (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep n)
+                    (LogicUnity.TrackA.Raw.base ++ D)
+@Count.parts_in : ∀ {U D : LogicUnity.TrackA.Raw.Pat} {c : Count.Cla},
+  c.In (LogicUnity.CrossRepo.RawFrozenSuffixCopy.inflate U D) →
+    D ≠ [] →
+      2 < List.length U →
+        LogicUnity.CrossRepo.RawBLPWellFormed.Valid U →
+          LogicUnity.Lanes.AstraA2.Stable U →
+            LogicUnity.CrossRepo.RawBLPWellFormed.Valid (LogicUnity.TrackA.Raw.base ++ D) →
+              LogicUnity.CrossRepo.RawFrozenSuffixCopy.Isolated D → c.In U ∧ c.In (LogicUnity.TrackA.Raw.base ++ D)
+@Count.sum_in : ∀ {U D : LogicUnity.TrackA.Raw.Pat} {c : Count.Cla},
+  c ≠ Count.Cla.tree →
+    c.In U →
+      c.In (LogicUnity.TrackA.Raw.base ++ D) →
+        LogicUnity.Lanes.AstraA2.Stable U →
+          LogicUnity.CrossRepo.RawFrozenSuffixCopy.Isolated D →
+            c.In (LogicUnity.CrossRepo.RawFrozenSuffixCopy.inflate U D)
+Count.call_out : ∃ P Q,
+  Wide.OrdW P ∧
+    LogicUnity.TrackA.Raw.case P = LogicUnity.TrackA.Raw.Case.limit ∧
+      LogicUnity.CrossRepo.RawCallOrder.rawStep P 0 = some Q ∧ ¬Wide.OrdA Q
+Count.call_tree : ∃ P Q,
+  TreeIn P ∧
+    LogicUnity.TrackA.Raw.case P = LogicUnity.TrackA.Raw.Case.limit ∧
+      LogicUnity.CrossRepo.RawCallOrder.rawStep P 0 = some Q ∧ ¬Wide.OrdW Q ∧ OrdK Q
+Count.call_mid : OrdP Count.midP ∧
+  LogicUnity.TrackA.Raw.case Count.midP = LogicUnity.TrackA.Raw.Case.limit ∧
+    LogicUnity.CrossRepo.RawCallOrder.rawStep Count.midP 0 = some Count.midQ ∧
+      OrdC Count.midQ ∧ ¬OrdP Count.midQ ∧ ¬Wide.OrdW Count.midQ ∧ ¬OrdK Count.midQ
+Count.safe_largest : ∀ (c : Count.Cla),
+  (∀ (P Q : LogicUnity.TrackA.Raw.Pat) (m : ℕ),
+      Count.Safe c P → LogicUnity.CrossRepo.RawCallOrder.rawStep P m = some Q → Count.Safe c Q) ∧
+    ∀ (C : LogicUnity.TrackA.Raw.Pat → Prop),
+      (∀ (P : LogicUnity.TrackA.Raw.Pat), C P → c.In P) →
+        (∀ (P Q : LogicUnity.TrackA.Raw.Pat) (m : ℕ),
+            C P → LogicUnity.CrossRepo.RawCallOrder.rawStep P m = some Q → C Q) →
+          ∀ (P : LogicUnity.TrackA.Raw.Pat), C P → Count.Safe c P
+@Count.safe_iff : ∀ {P : LogicUnity.TrackA.Raw.Pat} {c : Count.Cla},
+  c ≠ Count.Cla.tree → (Count.Safe c P ↔ Count.Gen (fun P => Count.Lf c P ∧ Count.Safe c P) P)
+Count.safe_all : ∀ (c : Count.Cla),
+  (∀ (P : LogicUnity.TrackA.Raw.Pat), c.In P → Count.Safe c P) ↔
+    Count.Op.Closed c.In Count.Op.limit ∧ Count.Op.Closed c.In Count.Op.trans
+@Count.safe_tree : ∀ {P : LogicUnity.TrackA.Raw.Pat}, ¬Count.Safe Count.Cla.tree P
+@Count.safe_clear : ∀ {P : LogicUnity.TrackA.Raw.Pat} {c : Count.Cla},
+  c ≠ Count.Cla.tree →
+    LogicUnity.CrossRepo.RawBLPWellFormed.Valid P → LogicUnity.CrossRepo.DotCrossRootJunkWord.Clear P → Count.Safe c P
+@Count.safe_cone : ∀ {P : LogicUnity.TrackA.Raw.Pat} {i : ℕ} {c : Count.Cla},
+  c.cone = true →
+    LogicUnity.CrossRepo.RawLiteralReach.Reaches
+        (LogicUnity.CrossRepo.RoadCrossRoot.family LogicUnity.CrossRepo.BOPath.Above.Product.epsStep i) P →
+      Count.Safe c P
+Count.nine_out : ∀ H ∈ Count.nine,
+  (LogicUnity.CrossRepo.RawBLPWellFormed.Valid H ∧ ¬LogicUnity.Lanes.AstraA2.Stable H) ∧
+    ∀ {P : LogicUnity.TrackA.Raw.Pat}, H <+: P → ¬Wide.OrdA P
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.class_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Count.nine_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+[[some true, some true, none, some false, some false, some true, some false, some true],
+  [some true, some true, none, some false, some false, some false, some true, some true],
+  [some true, some true, none, some false, some false, some false, some true, some true],
+  [some true, some true, none, some false, some false, some false, some true, some true],
+  [some true, some true, none, none, some false, some false, some true, some true],
+  [some true, some true, none, none, some false, some false, some true, some true],
+  [some true, some true, none, some false, some false, some false, some true, some true]]
+[false, false, false, false, false, false, false, false, false]
+[false, false, false, false, false, false, false, false, false]
+(true, true, 8, 9, 12, 13, 9, 10, 5)
+Audit EXIT 0 in 3 s
