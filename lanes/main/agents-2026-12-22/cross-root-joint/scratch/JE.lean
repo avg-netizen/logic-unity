@@ -28,6 +28,6 @@ def probe (k n : ℕ) (p : String × Pat) : IO Unit := do
   IO.print s!" ({b-a} ms); without the clause: {show' q}"
   let c ← IO.monoMsNow
   IO.println s!" ({c-b} ms)"
-#eval (tapes.drop 6).forM (probe 1 40)
-#eval (tapes.drop 6).forM (probe 2 40)
+#eval (tapes.take 1).forM (probe 1 40)
+#eval (tapes.drop 1).forM (probe 2 40)
 end LogicUnity.CrossRepo.RoadCrossRoot.Joint
