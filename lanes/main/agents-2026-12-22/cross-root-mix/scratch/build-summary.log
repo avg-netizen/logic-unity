@@ -1,0 +1,19 @@
+build1.log:✔ [6225/6230] Built LogicUnity.CrossRepo.RoadCrossRootGenIff (8.6s)
+build1.log:✔ [6226/6230] Built LogicUnity.CrossRepo.RoadCrossRootMixLaw (8.7s)
+build1.log:⚠ [6227/6230] Built LogicUnity.CrossRepo.DotCrossRootGapTermAll (12s)
+build1.log:✔ [6228/6230] Built LogicUnity.CrossRepo.RoadCrossRootMixSyn (3.9s)
+build1.log:✔ [6229/6230] Built LogicUnity.CrossRepo.RoadCrossRootGenGap (3.1s)
+build1.log:✔ [6230/6230] Built LogicUnity.CrossRepo.RoadCrossRootMixRead (4.2s)
+build1.log:Build completed successfully (6230 jobs).
+build1.log:EXIT 0 ; PEAK anonymous memory of a descendant: 381212 kB
+build2.log:✔ [6228/6233] Built LogicUnity.CrossRepo.RoadCrossRootMixLaw (271s)
+build2.log:✔ [6229/6233] Built LogicUnity.CrossRepo.RoadCrossRootMixSyn (4.2s)
+build2.log:✔ [6230/6233] Built LogicUnity.CrossRepo.RoadCrossRootMixRead (4.2s)
+build2.log:✔ [6231/6233] Built LogicUnity.CrossRepo.RoadCrossRootMixFast (3.7s)
+build2.log:✔ [6232/6233] Built LogicUnity.CrossRepo.RoadCrossRootMixJoint (4.6s)
+build2.log:✔ [6233/6233] Built LogicUnity.CrossRepo.RoadCrossRootMixEx (2.6s)
+build2.log:Build completed successfully (6233 jobs).
+build2.log:EXIT 0 ; PEAK anonymous memory of a descendant: 343660 kB
+build3.log:✔ [6231/6231] Built LogicUnity.CrossRepo.RoadCrossRootMixAll (3.4s)
+build3.log:Build completed successfully (6231 jobs).
+build3.log:EXIT 0 ; PEAK anonymous memory of a descendant: 328268 kB

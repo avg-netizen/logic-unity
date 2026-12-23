@@ -1,0 +1,7 @@
+Interpreter, budget as given; two mixed closings of 61 and 73 rows (MixRun.lean)
+61 73
+mixF 0 E true 472 ms
+mixF 0 N true 1123 ms
+mixC 60 E true 1216 ms
+mixC 60 N true 3702 ms
+fastD 20 E (old reader) false 2521 ms
