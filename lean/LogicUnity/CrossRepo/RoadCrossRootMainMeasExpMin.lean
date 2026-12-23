@@ -59,7 +59,7 @@ inductive Built (P : List (Fx n × Bool)) : Fin n → Prop
 
 /-- **A closed pattern.** -/
 def Full (P : List (Fx n × Bool)) : Prop :=
-  (∀ a, Built P a) ∧ ∀ a b, (.ind a, true) ∈ P → (.ind b, true) ∈ P → ∃ c, (.base (.lt a b), c) ∈ P
+  (∀ a, Built P a) ∧ ∀ a b, a ≠ b → (.ind a, true) ∈ P → (.ind b, true) ∈ P → ∃ c, (.base (.lt a b), c) ∈ P
 
 /-- The sum that belongs to a point, the same for all copies. -/
 theorem Built.word {P : List (Fx n × Bool)} {a : Fin n} (B : Built P a) : ∃ w : List (Fin n), (∀ e ∈ w, (.ind e, true) ∈ P) ∧
@@ -116,7 +116,9 @@ theorem meet {P : List (Fx n × Bool)} (F : Full P) {x y : Fin n → (plus r h).
     exacts [ix he, iy he]
   -- the three tuples have the same order on the indecomposable points
   have oxy {e f} (he : E e) (hf : E f) : x e < x f ↔ y e < y f := by
-    obtain ⟨c, hc⟩ := F.2 e f he hf
+    by_cases ne : e = f
+    · subst ne; exact iff_of_false (lt_irrefl _) (lt_irrefl _)
+    obtain ⟨c, hc⟩ := F.2 e f ne he hf
     exact (hx _ hc).trans (hy _ hc).symm
   have oxm {e f} (he : E e) (hf : E f) : x e < x f ↔ m e < m f := by
     have o := oxy he hf

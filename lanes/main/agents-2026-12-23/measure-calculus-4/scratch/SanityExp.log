@@ -1,0 +1,19 @@
+[(none, [0, 0, 0])]
+[]
+[(some 0, [1])]
+[[(some 0, [1]), (none, [])], [(some 0, [1]), (none, [])], [(none, [])], [], [(some 0, [])], [(some 0, [1])],
+  [(none, [])]]
+true
+2401
+[0, 1, 2, 3]
+false
+10
+[[[(none, [0])], [(none, [])], [(none, [0, 0])], [(none, []), (none, [0, 0])]],
+  [[(none, [0])], [(none, [0])], [(none, [])], [(none, [0]), (none, [])]]]
+true
+(true, true)
+false
+true
+true
+[[[(none, [0])], [(none, [0, 0, 0])]]]
+5
