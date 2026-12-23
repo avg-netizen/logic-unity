@@ -233,7 +233,7 @@ theorem natSumKnown : NatSumKnown := by
   refine ⟨fun x hx y hy => ?_,fun q => ofAddr (sumL (mrg (partsF (toAddr q.1)) (partsF (toAddr q.2)))),?_,fun i j x y hi hj => ?_⟩
   · obtain ⟨u,rfl⟩ := name_ord hx
     obtain ⟨v,rfl⟩ := name_ord hy
-    exact ⟨_,⟨nat_iff.mpr rfl,ord_low _⟩,fun z h => nat_eq h.1⟩
+    exact ⟨⟨_,nat_iff.mpr rfl,fun z h => nat_eq h⟩,fun z h => by rw [nat_eq h]; exact ord_low _⟩
   · exact ofAddr_computable.comp (c_sumL.comp (c_mrg.comp ((c_partsF.comp (toAddr_computable.comp .fst)).pair (c_partsF.comp (toAddr_computable.comp .snd)))))
   · obtain ⟨u,rfl,a⟩ := of_ad i hi
     obtain ⟨v,rfl,b⟩ := of_ad j hj

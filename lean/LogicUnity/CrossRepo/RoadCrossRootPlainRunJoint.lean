@@ -30,7 +30,7 @@ def RankRec (x : O) : Prop := ∃ P, RecTape P ∧ PlainRank P x
 def JointPlace : Prop := (∀ P, RecTape P → OrdZ P) ∧ (∀ P, OrdZ P → OrdP P ∧ OrdK P) ∧
   (∃ P, OrdZ P ∧ ¬ RecTape P) ∧ (∃ P, OrdP P ∧ ¬ OrdZ P) ∧ ∃ P, OrdK P ∧ ¬ OrdZ P
 /-- **Two of its starting points**: a valid tape for which rule 5 is never used, at any depth of the recursion, has a rank below ε₀; the tape with an assembled block has the rank that the
-definition of `Assembled` gives, and it is below ε_(ω^ω). -/
+definition of `Assembled` gives, and it is below ε_(ω^ω). (That these tapes are in the class is part of the definition of `Joint` and is not stated here.) -/
 def JointPieces : Prop := (∀ P, Valid P → (∀ Q, Reached P Q → rule Q ≠ 5) → ∃ x < ε₀, PlainRank P x) ∧
   ∀ U x, Assembled U x → Valid (stem ++ U) ∧ PlainRank (stem ++ U) x ∧ x < ε_ (ω^(ω:O))
 /-- An exponent that occurs: it is below ε_(ω^ω), or it is d+n with a natural number n and a rank d of the recursive class. -/
@@ -49,7 +49,7 @@ def InsideZ (op : O → O → O) : Prop := ∃ f : Tape × Tape →. Tape, Partr
   ∀ P Q, ∀ R ∈ f (P,Q), OrdZ P ∧ OrdZ Q ∧ OrdZ R ∧ ∃ x y, PlainRank P x ∧ PlainRank Q y ∧ PlainRank R (op x y)
 /-- **Sums, products and powers inside the class.** -/
 def JointPrograms : Prop := InsideZ (fun x y => x+y) ∧ InsideZ (fun x y => x*y) ∧ InsideZ (fun x y => x^y)
-/-- **Which sums, products and powers of ranks of the class are ranks of it.** Every sum is. A product x·y is one exactly if x < ε_(ω^ω), or every part ω^e of y has e < ω or a+e = e, where
+/-- **Which sums, products and powers of ranks of the class are ranks of it**, except for powers x^y with x < ε_(ω^ω) ≤ y, about which nothing is said here. Every sum is. A product x·y is one exactly if x < ε_(ω^ω), or every part ω^e of y has e < ω or a+e = e, where
 ω^a is the greatest power of ω up to x. A power x^y of ranks below ε_(ω^ω) is one; for x ≥ ε_(ω^ω) it is one exactly if y is 0, 1 or a rank of the recursive class above x. -/
 def JointArith : Prop := (∀ x y : O, RankZ x → RankZ y → RankZ (x+y)) ∧
   (∀ x y : O, RankZ x → RankZ y → (RankZ (x*y) ↔ x < ε_ (ω^(ω:O)) ∨ ∃ l, Parts l y ∧ ∀ p ∈ l, ∃ e : O, p = ω^e ∧ (e < ω ∨ Ordinal.log ω x + e = e))) ∧

@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootPlainMore
 /-! # Computing with names, as statements
 
 Statements only, no proofs, as in `RoadCrossRootPlainMain` and `RoadCrossRootPlainMore`: they depend only on mathlib and on definitions of the namespace `Plain`. All of
-them are proved in `RoadCrossRootPlainArithProof` (`arithResults`). They belong to section 5 of the exposition, and to sections 2 and 4 for the last two parts.
+them are proved in `RoadCrossRootPlainArithProof` (`arithResults`). They belong to section 5 of the exposition, and to sections 2 and 4 for the last two parts and `TapesClosed`.
 
 1. `NamesDecided`, `NamesCompared`, `NamesCanonical`: is a list of moves a name, which of two names is smaller, one name for each ordinal.
 2. `ArithKnown`: sum, multiples, x·ω, difference, leading power, kind. `TapesClosed`: sum, product and power by programs on tapes of `OrdW`. `HeightClosed`: below H.
@@ -62,7 +62,7 @@ def Entry (x : O) (n : ℕ) (y : O) : Prop :=
   x = 0 ∧ y = 0 ∨ x = y+1 ∨ ∃ P Q, InChain P ∧ rule P = 4 ∧ PlainRank P x ∧ call P n = some Q ∧ PlainRank Q y
 
 /-- **For every x < H and every n there is exactly one entry**: it does not depend on the tape. It is below x, if x > 0. -/
-def SeqOne : Prop := ∀ x < H, ∀ n, ∃! y, Entry x n y ∧ (0 < x → y < x)
+def SeqOne : Prop := ∀ x < H, ∀ n, (∃! y, Entry x n y) ∧ ∀ y, Entry x n y → 0 < x → y < x
 /-- **For a limit x < H the entries increase strictly, and x is their supremum.** A program finds a name of x[n] from a name of x and n. -/
 def SeqKnown : Prop :=
   (∀ x < H, Order.IsSuccLimit x → (∀ m n y z, m < n → Entry x m y → Entry x n z → y < z) ∧ IsLUB {y | ∃ n, Entry x n y} x) ∧

@@ -11,7 +11,7 @@ namespace `Plain`. They belong to the paragraph "Tapes with one root" of section
 4. `SixFails`, `FewRows`, `FiveRows`, `LeastFail`: roots where the comparison is wrong.
 5. `careful`: a second comparison. It is never wrong (`CarefulSound`) and does not always answer.
 6. `RootResults`: all of these together. `IfMeasure`, `IfRanked`: two statements with a hypothesis for which no example is known; they are not part of
-`RootResults`. 7. `SeqOneStrict`: a stronger form of `PlainArith.SeqOne`.
+`RootResults`. 7. `SeqOneStrict`: the same as `PlainArith.SeqOne`.
 
 "P has a rank" is written `∃ x, PlainRank P x`. That every valid tape has a rank is not known, so this is a hypothesis wherever ordinals of addresses are compared. Tapes for which it is
 known are in `ChainRoots` and `Examples`. -/
@@ -117,7 +117,7 @@ def rootFive (c : ℕ) : Tape := two ++ [([0,1,2,3,4],2),([0,1,3,4,5],2),([0,1,2
 /-- **At most four rows**: the comparison is right at every valid tape that has a rank. -/
 def FewRows : Prop := ∀ (P : Tape) (x : O), Valid P → PlainRank P x → P.length ≤ 4 → Right P
 /-- **At most five rows**: if P has a rank, the comparison is right exactly if P is not one of the valid tapes `rootFive 3`, `rootFive 4`. It is not known whether these two have a rank;
-if they have none, the statement says nothing about them. (Six other tapes with five rows are not calm. From them no address denotes an ordinal, so "right" says nothing there.) -/
+if they have none, the statement says nothing about them. (Not part of this statement: six other tapes with five rows are not calm. From them no address denotes an ordinal [`six_free` in the library], so "right" says nothing there.) -/
 def FiveRows : Prop := Valid (rootFive 3) ∧ Valid (rootFive 4) ∧
   ∀ (P : Tape) (x : O), Valid P → PlainRank P x → P.length ≤ 5 → (Right P ↔ P ≠ rootFive 3 ∧ P ≠ rootFive 4)
 /-- The numbers of rows of the valid tapes that have a rank and at which the comparison is wrong. -/
@@ -211,10 +211,10 @@ def IfRanked : Prop :=
   (∀ c, c = 3 ∨ c = 4 → (∃ x, PlainRank (rootFive c) x) → ∃ xs ys, ∃ a : O, Denotes (rootFive c) xs a ∧ Denotes (rootFive c) ys a ∧ earlier (rootFive c) xs ys = true) ∧
   ((∃ x, PlainRank (rootFive 4) x) → ∃ xs ys, ∃ a b : O, Denotes (rootFive 4) xs a ∧ Denotes (rootFive 4) ys b ∧ ∀ k, careful k (rootFive 4) xs ys = none)
 
-/-! ## 7. A correction to `PlainArith.SeqOne` -/
+/-! ## 7. A second name for `PlainArith.SeqOne` -/
 
-/-- **For every x < H and every n there is exactly one entry x[n], and it is below x if x > 0.** This is what the comment of `PlainArith.SeqOne` says; there the bound stands inside
-"exactly one", so that statement does not exclude a second entry that is not below x. Not part of `RootResults`. -/
+/-- **For every x < H and every n there is exactly one entry x[n], and it is below x if x > 0.** This is word for word `PlainArith.SeqOne`. In an earlier version the bound
+stood there inside "exactly one", which did not exclude a second entry that is not below x; the name is kept because notes refer to it. Not part of `RootResults`. -/
 def SeqOneStrict : Prop := ∀ x < H, ∀ n, (∃! y, PlainArith.Entry x n y) ∧ ∀ y, PlainArith.Entry x n y → 0 < x → y < x
 
 end LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainRoot

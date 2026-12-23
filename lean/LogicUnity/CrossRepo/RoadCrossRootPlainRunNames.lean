@@ -29,7 +29,7 @@ def NatSum (x y z : O) : Prop := ∃ l m n, Parts l x ∧ Parts m y ∧ Parts n 
 def PartsKnown : Prop := (∀ x < H, ∃! l, Parts l x) ∧
   ∃ f : Name → List Name, Computable f ∧ ∀ i x, IsName i x → ∃ l, Parts l x ∧ List.Forall₂ IsName (f i) l
 /-- **Any x, y < H have exactly one natural sum**, it is below H, and a program computes it on names. -/
-def NatSumKnown : Prop := (∀ x < H, ∀ y < H, ∃! z, NatSum x y z ∧ z < H) ∧
+def NatSumKnown : Prop := (∀ x < H, ∀ y < H, (∃! z, NatSum x y z) ∧ ∀ z, NatSum x y z → z < H) ∧
   ∃ f : Name × Name → Name, Computable f ∧ ∀ i j x y, IsName i x → IsName j y → ∃ z, NatSum x y z ∧ IsName (f (i,j)) z
 /-- **From the left**: programs for ω·x and n·x, and for the division by ω and by n > 0, with the remainder as a number. -/
 def LeftKnown : Prop :=

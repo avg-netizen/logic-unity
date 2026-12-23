@@ -61,7 +61,7 @@ theorem succ_ne_limit (l : Order.IsSuccLimit (x+1)) : False := l.isSuccPrelimit.
 
 theorem seqOne : SeqOne := fun x l n => by
   obtain ⟨u,rfl⟩ := name_ord l
-  exact ⟨_,⟨entry_fs u n,fun h => lt_ord.mp (fs_lt (pos_ne.mp h) n)⟩,fun y h => entry_iff.mp h.1⟩
+  exact ⟨⟨_,entry_fs u n,fun y h => entry_iff.mp h⟩,fun y e h => by rw [entry_iff.mp e]; exact lt_ord.mp (fs_lt (pos_ne.mp h) n)⟩
 
 /-! ## The program for the entry -/
 

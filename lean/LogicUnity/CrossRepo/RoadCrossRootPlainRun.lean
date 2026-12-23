@@ -80,7 +80,7 @@ def LongestRun : Prop := ∀ (ρ M : O) (L k : ℕ), 2 ≤ L → IsGreatest {x |
   (L ≤ 2^(k+1)+2 → ∀ h, Hardy M k h → IsGreatest {r | ∃ P x s, Few ρ L P x ∧ Run 0 0 P k s r} h) ∧
   (ω ≤ M → ∃ r, IsGreatest {r | ∃ P x s, Few ρ L P x ∧ Run 1 1 P k s r} r ∧ (∀ h, Hardy M k h → h ≤ r) ∧
     ∀ g, Fast M 1 (max k L * max k L + 3 * max k L + 4) g → r + 4 ≤ g)
-/-- The largest rank below ε₀ with at most n+3 rows is a tower of n letters ω. -/
+/-- The largest rank below ε₀ of a tape reached from the chain with at most n+3 rows is a tower of n letters ω. (For all valid tapes this is false: one with 4 rows has rank ω^ω.) -/
 def LongestTower : Prop := ∀ n : ℕ, IsGreatest {x | ∃ P, Few ε₀ (n+3) P x} (PlainArith.tower n 1)
 
 /-! ## Together -/

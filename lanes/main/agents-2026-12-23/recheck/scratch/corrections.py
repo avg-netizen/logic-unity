@@ -91,8 +91,8 @@ F=[
 ('audit-18','MainStageMeasure',"with constant names and finite supports, agreement at a limit\nstage is automatic.","with constant names and finite supports, agreement at the\nstage ω is automatic (at every limit stage, for uncountable θ: `DotMeasureGuardedComparison.stageAgreed_of_limit`)."),
 ('audit-18','MainStage2c',"the pointwise-minimal charts of a valid tape. Total F is needed.","the pointwise-minimal charts of a tape. Total F is needed."),
 # audit-19
-('audit-19','PlainArith',"and to sections 2 and 4 for the last two parts.","and to sections 2 and 4 for the last two parts and `TapesClosed`."),
-('audit-19','PlainArith',"/-- **For every x < H and every n there is exactly one entry**: it does not depend on the tape. It is below x, if x > 0. -/","/-- **For every x < H and every n there is exactly one entry below x** (for x = 0: exactly one entry): it does not depend on the tape. That there is no other entry at all is proved too: `entry_iff`. -/"),
+# Two entries for PlainArith were taken out by the lane definitions-6: the first (`TapesClosed` in the head) is applied there; the second (comment of `SeqOne`) is not needed any more,
+# since the statement itself was changed to the stronger form that its comment promises.
 ('audit-19','MainTrackTests',"* `fresh_not_disjoint`: the product of two independent copies as a name on two disjoint supports.\n* `whole_fails`","* `fresh_not_disjoint`: the product of two independent copies as a name on two disjoint supports, as a rule for all\n  pairs; it is refuted by the pair P, P, and nothing is said about two different names.\n* `whole_fails`"),
 ('audit-19','MainTrackTests',"one fixed fragment of the critical predilator as a family.","one fixed fragment of the critical predilator as a family (for one exception and d below the first critical point)."),
 ('audit-19','MainTrackTests',"makes the product of two independent copies a name whose\nsupport is as large as both supports together. -/","makes the product of two independent copies, for all pairs, a name whose\nsupport is as large as both supports together. The proof uses a pair P, P; nothing is said about two different names. -/"),
