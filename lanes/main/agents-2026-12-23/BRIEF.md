@@ -44,3 +44,9 @@ Repository: `/home/other/storage/projects/palace2/projects/logic-unity` (own git
 closed, commit of your modules, NOTE, your own scratch sources and ROADMAP.md. Large build logs are not committed.
 Report in at most 25 lines: main statements exactly as proved (with hypotheses), what is not covered, commit hash, whether build and audit
 passed, and the next target you would suggest from what you learned.
+
+## Change of 2026-12-23 01:45 CST: the CROSS-ROOT log
+
+The CROSS-ROOT row of `ROADMAP.md` is now a short summary that only the main thread edits. `tools/roadmap.py <file>` appends your paragraph to
+`lanes/main/cross-root/LOG.md`. Commit `LOG.md` with your work, not `ROADMAP.md`. State every hypothesis of a theorem you cite (supported bases, sound
+tables, "on tapes of the class"), and say "existence" where there is no program: the second audit (`claims-audit-2/REPORT.md`) found these left out most often.
