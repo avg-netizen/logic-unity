@@ -34,7 +34,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 20 | filed 23 December | partial: the smallest open pair is (0, 7) |
 | 21, half | `GeminiMeasBothOmega` | occurrence along ω is undecidable and no program gives the complete list of minimal copies; the last steps are by hand and cite the MRDP theorem. Checked, holds in this form (N:check-meas-omega) |
 
-**Closure, rank, witnesses (rows 2 to 6 and 8), from `explore-1/A.md`, list (b), where the full wording and what to look at stand:** `GeminiRankWidthFiveContinuation`, `GeminiRankWidthAllNarrowClosure`, `GeminiClosureIPosStages`, `GeminiClosureI{PosCoreLastCut,ReplyMatrixBounds,Obstructions}`, `GeminiEClosureHorizon`, `GeminiWitnessForward{Window,FirstFork,SplitBound}`. By their authors' own account all four targets stay open.
+**Closure, rank, witnesses (rows 2 to 6 and 8), from `explore-1/A.md`, list (b), where the full wording and what to look at stand:** `GeminiRankWidthFiveContinuation`, `GeminiRankWidthAllNarrowClosure`, `GeminiEClosureHorizon`, `GeminiWitnessForward{Window,FirstFork,SplitBound}`. (Checked: `GeminiClosureI{PosStages,PosCoreLastCut,ReplyMatrixBounds,Obstructions}` hold; S = K stays open; 'unconditional' there does not mean without hypotheses, N:check-closure-i.) By their authors' own account all four targets stay open.
 
 **Dot's results that import Gemini modules** are provisional for the same reason: the 69 modules on I (24 December, not filed) and the 48 on E.
 
