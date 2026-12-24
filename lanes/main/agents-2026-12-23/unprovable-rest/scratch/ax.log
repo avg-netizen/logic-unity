@@ -1,0 +1,2 @@
+'LogicUnity.CrossRepo.WeakBase.Unprov.pa_con_unprov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Unprov.pa_pat_iff_prv' depends on axioms: [propext, Classical.choice, Quot.sound]

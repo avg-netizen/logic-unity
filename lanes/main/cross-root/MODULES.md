@@ -1129,7 +1129,7 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 926 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 980 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
 ### 5.1 CROSS-ROOT without one measure and Track A (69)
 
@@ -1637,7 +1637,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (317)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (371)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1684,6 +1684,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseCltReal`** Every structure that satisfies the list is realized, in every model of RCA₀. `Mu`
 - **`RoadWeakBaseCltRec`** The shifts are recovered, in every model of RCA₀. `rec_names`
 - **`RoadWeakBaseCltTrue`** In the model ℕ the formalized level is the known one. `copD_true`
+- **`RoadWeakBaseCovOrdMap`** + The well-order that belongs to the covering, part 2: from notations over M to canonical codes, in every model of RCA₀. `KK_refl`
+- **`RoadWeakBaseCovOrdNot`** + The well-order that belongs to the covering, part 1: nested Cantor normal forms over the system M and one point above it, in every model of RCA₀. `nfw_lin`
+- **`RoadWeakBaseCovOrdSen`** + The well-order that belongs to the covering, part 3: the sentences, derivations in RCA₀, and the separation from one hypothesis. `covc_mnext_prv`
 - **`RoadWeakBaseCvbCov`** Covering over any base step, part 2: covering, the order, good pairs, in every model of RCA₀. `cvr_tap`
 - **`RoadWeakBaseCvbSen`** Covering over any base step, part 3: one sentence for every base step. `stpTreeSent`
 - **`RoadWeakBaseCvbTree`** Covering over any base step, part 1: the rows determine the tree, and equal rows do not depend on the step, in every model of RCA₀. `tree_rows`
@@ -1708,6 +1711,13 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseFinSum`** Finite objects: the operations on sums in every model of RCA₀ (section 6 of the paper proof).
 - **`RoadWeakBaseFinTidy`** Finite objects: tidy keeps the value, and equivalent tidy expressions are equal, in every model of RCA₀ (sections 8a and 9 of the paper proof). `tid_eq`
 - **`RoadWeakBaseFinTree`** Finite objects: trees as codes, the embedding relation, KT(Σ).
+- **`RoadWeakBaseFiniteEqArith`** + The finite forms for terms and for canonical codes, part 6: canonical codes and their order without a set variable. `dCodA`
+- **`RoadWeakBaseFiniteEqMain`** + The finite forms for terms and for canonical codes, part 5: the equivalence in every model of RCA₀. `fnd_of_ftm`
+- **`RoadWeakBaseFiniteEqName`** + The finite forms for terms and for canonical codes, part 4: the size of the values of names. `nw_quo`
+- **`RoadWeakBaseFiniteEqRows`** + The finite forms for terms and for canonical codes, part 2: the number of rows of an expression. `leng_ro`
+- **`RoadWeakBaseFiniteEqSen`** + The finite forms for terms and for canonical codes, part 7: the sentences. `fndSent`
+- **`RoadWeakBaseFiniteEqSize`** + The finite forms for terms and for canonical codes, part 3: rows of an expression against symbols of its term. `sy_le`
+- **`RoadWeakBaseFiniteEqSlow`** + The finite forms for terms and for canonical codes, part 1: slowing down a finite descent of expressions. `slow`
 - **`RoadWeakBaseFiniteSets`** + The finite form of covering and the system with variables for sets. `s_of_flm`
 - **`RoadWeakBaseFiniteSetsCode`** + The system S with set variables: bounds for the values of terms, set terms and formulas, in every model of RCA₀. `ev_leS`
 - **`RoadWeakBaseFiniteSetsSlow`** + Slowing down a descent of notations with φ_0 and φ_1, in every model of RCA₀. `clock`
@@ -1827,6 +1837,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseNamSbd`** Tools for the converse, from IΣ⁰₂ to one comparing set. `sbd`
 - **`RoadWeakBaseNamStd`** On ℕ the level with β + ξ in a model is the level `rep (β + ·)`. `closedB_true`
 - **`RoadWeakBaseNamTab`** One set compares the least copies for ξ ↦ β + ξ iff IΣ⁰₂. `cmp_iff`
+- **`RoadWeakBaseNextEpsMap`** + From the covering to the next epsilon number, part 2: the map from notations to terms, and its law, in every model of RCA₀. `II_refl`
+- **`RoadWeakBaseNextEpsNot`** + From the covering to the next epsilon number, part 1: nested Cantor normal forms over the canonical codes and one point above them, in every model of RCA₀. `nfw_lin`
+- **`RoadWeakBaseNextEpsSen`** + From the covering to the next epsilon number, part 3: the sentences, derivations in RCA₀, and the separation from one hypothesis. `sw_next_prv`
 - **`RoadWeakBaseNtyIso`** The names with sums and marks as an order ω^Y. `nm_eq`
 - **`RoadWeakBaseNtyOm`** The restriction table for closed sets, with well-orders of the form ω^Y only. `lam_iso`
 - **`RoadWeakBaseNtySen`** The form of the names, and the restriction table for closed sets, as sentences derivable in RCA₀. `eq_prv`
@@ -1864,7 +1877,21 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBasePitFin`** + A bound for the finite sequences of tapes, in every model of RCA₀. `le_rp`
 - **`RoadWeakBasePitPat`** + "d is a derivation of PAT" and "d is a derivation of the usual Peano arithmetic" are decidable. `aDer`
 - **`RoadWeakBasePitSen`** + The two consistency sentences as ∀x θ with bounded θ, and the four sentences together. `flmPi2_patPi1_prv`
+- **`RoadWeakBaseRamAx`** + The clauses for ≺ on the notations below φ(1,0,0,0), and that they fix it, in every model of RCA₀. `ax_chi`
+- **`RoadWeakBaseRamCla`** + The list V of the clauses for ≺ as sequents of S + TI, in every model of RCA₀. `cla`
+- **`RoadWeakBaseRamDrv`** + The system S + TI and its derivations as codes, in every model of RCA₀. `dTi`
+- **`RoadWeakBaseRamDv`** + The system S + TI: derived rules, and A, ¬A for every formula, inside every model of RCA₀. `DV.vx`
+- **`RoadWeakBaseRamEmb`** + S is a part of S + TI. `der_emb`
+- **`RoadWeakBaseRamFml`** + The system S + TI: which numbers are formulas, and their values, in every model of RCA₀. `tru_Lt`
+- **`RoadWeakBaseRamHilDrv`** + Second-order arithmetic with arithmetical comprehension and transfinite induction below each notation < φ(1,0,0,0), in its usual form, and that its derivations go into S + TI. `hder_dv`
+- **`RoadWeakBaseRamHilFm`** + The formulas of the usual second-order arithmetic with a function symbol χ for ≺, as codes, in every model of RCA₀. `tr`
+- **`RoadWeakBaseRamHilSen`** + "second-order arithmetic with arithmetical comprehension and transfinite induction below φ(1,0,0,0) does not derive ⊥" as a sentence of second-order arithmetic. `utSent`
+- **`RoadWeakBaseRamOrd`** + When a ternary Veblen term is a notation, in every model of RCA₀. `le_p2`
+- **`RoadWeakBaseRamRed`** + The system S + TI: the reduction, in every model of RCA₀. `step_ti`
+- **`RoadWeakBaseRamSen`** + `phiSent` and `ndSent` give that S + TI has no derivation of the empty sequent, in every model of RCA₀. `ram_of_phi`
+- **`RoadWeakBaseRamSnt`** + "S + TI has no derivation of the empty sequent" as a sentence of second-order arithmetic. `tiSent`
 - **`RoadWeakBaseRamSum`** + The natural sum, ω^(a+1) and ε_(a+1) on all notations with the ternary Veblen function, in every model of RCA₀. `ti_cut`
+- **`RoadWeakBaseRamTre`** + The system S + TI: closed trees, their end sequents and notations, in every model of RCA₀. `in_T`
 - **`RoadWeakBaseRamTrm`** + The system S + TI: terms and formulas as codes, in every model of RCA₀. `mk`
 - **`RoadWeakBaseRcmBlk`** Covering by the rows, part 7: all kid blocks, in every model of RCA₀. `blks`
 - **`RoadWeakBaseRcmGood`** Covering by the rows, part 11: the theorems for canonical codes, in every model of RCA₀. `rcv_clash`
@@ -1922,6 +1949,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseRstStd`** Printed tapes on the standard numbers.
 - **`RoadWeakBaseSenClo`** The rest of the level of closed sets as sentences, derivable in RCA₀. `full_prv`
 - **`RoadWeakBaseSenNam`** The strength of the level with one named map, as sentences derivable in RCA₀. `lea_prv`
+- **`RoadWeakBaseSigComp`** + A true formula ∃x θ has a coded derivation (the third condition). `con`
 - **`RoadWeakBaseSklApp`** Finite objects: process, append and concatenated words, in every model of RCA₀ (section 8, third part). `sm_proc`
 - **`RoadWeakBaseSklBase`** Finite objects: scripts and their base letters, in every model of RCA₀ (section 8, first part). `oc_proc`
 - **`RoadWeakBaseSklSkel`** Finite objects: skeletons and renaming, in every model of RCA₀ (section 8, second part). `oc_rd`
@@ -1930,6 +1958,13 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseSocKru`** Kruskal's theorem with labels, for the printed embedding and for the one of the remark. `wqo_mk`
 - **`RoadWeakBaseSocSrc`** Legal sources and canonical codes, as sentences that RCA₀ derives. `src_code_prv`
 - **`RoadWeakBaseSocTree`** The rows determine the tree, covering, and descent from covering, as sentences. `treeSent`
+- **`RoadWeakBaseSoundPath`** + The system PAT: the reduction along false formulas, in every model of RCA₀. `safe_desc`
+- **`RoadWeakBaseSoundSen`** + The finite form of the tree theorem gives the truth of the existential formulas derivable in PAT; derivations in RCA₀. `ftc_sound`
+- **`RoadWeakBaseSoundVal`** + The system PAT: derivable existential formulas are true, in every model of RCA₀ with the finite form of the tree theorem. `fam`
+- **`RoadWeakBaseSwapOrdName`** + The well-order that belongs to Kruskal's theorem for c, g, h, f, part 2: names for sets of terms over c, g, h, f. `quo_mem4`
+- **`RoadWeakBaseSwapOrdNot`** + The well-order that belongs to Kruskal's theorem for c, g, h, f, part 1: the system M, and a map from it to terms, in every model of RCA₀. `Ms`
+- **`RoadWeakBaseSwapOrdSen`** + The well-order that belongs to Kruskal's theorem for c, g, h, f, part 4: the sentences, and derivations in RCA₀. `moSent`
+- **`RoadWeakBaseSwapOrdVal`** + The well-order that belongs to Kruskal's theorem for c, g, h, f, part 3: the values of the names, in the system M. `V_quo4`
 - **`RoadWeakBaseSynClos`** Closed sets, data and copies as formulas.
 - **`RoadWeakBaseSynDef`** The language of second-order arithmetic, and RCA₀ as a set of sentences. `RCA`
 - **`RoadWeakBaseSynExt`** A readable layer over the language, and its translation. `sat_tr`
@@ -1943,6 +1978,25 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseTapStdParse`** Finite objects: on ℕ the coded parser is the parser of the library, and the canonical codes are the type `QiCode`. `prs_std`
 - **`RoadWeakBaseTapStdRow`** Finite objects: on ℕ the coded rows and the coded print are those of the library. `RR_std`
 - **`RoadWeakBaseTapText`** The tape side of the finite proof as written in the paper text, compared with the library (standard numbers only). `parse_t`
+- **`RoadWeakBaseUnpSetCode`** + Codes of formulas with set variables, in the system S. `gC_ar`
+- **`RoadWeakBaseUnpSetDrv`** + What ACA₀ with induction for all formulas derives, S derives on codes. `dv_of_drv`
+- **`RoadWeakBaseUnpSetEmb`** + PAT is a part of S. `der_emb`
+- **`RoadWeakBaseUnpSetMain`** + ACA₀ with induction for all formulas does not derive the finite forms. `tru_Bs`
+- **`RoadWeakBaseUnpSetPi`** + The derivations of the systems with set variables as ∃x θ, and their consistency without quantifiers over sets. `sDer`
+- **`RoadWeakBaseUnpTiPi`** + The system S + TI: its derivations as ∃x θ, and its consistency without quantifiers over sets. `pLt`
+- **`RoadWeakBaseUnprovCode`** + The formulas of `Fml` as codes of the system PAT. `cF`
+- **`RoadWeakBaseUnprovCond`** + What is missing for "Peano arithmetic does not derive the finite form". `Cond.second`
+- **`RoadWeakBaseUnprovCons`** + Peano arithmetic as a set of sentences, and what RCA₀ derives about numbers. `PAx`
+- **`RoadWeakBaseUnprovDrv`** + What `PAx` derives, PAT derives on codes, in every model of RCA₀ (condition D1). `leib`
+- **`RoadWeakBaseUnprovFix`** + Provability predicates and the fixed point, for any coding by numbers. `diag`
+- **`RoadWeakBaseUnprovGen`** + `Gen` holds: what is true in all models of RCA₀ is derivable in PAT, on codes. `gen`
+- **`RoadWeakBaseUnprovNum`** + The codes of formulas are standard numbers. `L_cN`
+- **`RoadWeakBaseUnprovPaCal`** + Working in the usual coded Peano arithmetic, in every model of RCA₀. `ind_a`
+- **`RoadWeakBaseUnprovPaCon`** + The consistency of the usual coded Peano arithmetic is derivable neither in Peano arithmetic nor in ACA₀. `pa_pat_prv`
+- **`RoadWeakBaseUnprovPaRev`** + Derivations of PAT go into the usual coded Peano arithmetic, in every model of RCA₀. `ds_el`
+- **`RoadWeakBaseUnprovPat`** + The provability predicate for PAT, and its conditions. `tru_Bp`
+- **`RoadWeakBaseUnprovPax`** + Peano arithmetic and ACA₀ do not derive the finite forms. `pax_pat`
+- **`RoadWeakBaseUnprovRest`** + Not derivable in ACA₀, derivable in Π¹₁-CA₀. `between`
 - **`RoadWeakBaseUrdCode`** Unique reading, part 6: print(p) is a canonical code, for every legal source p of every model of RCA₀. `parse_value`
 - **`RoadWeakBaseUrdList`** Unique reading, part 1: lists, rows and their first entries, in every model of RCA₀.
 - **`RoadWeakBaseUrdParse`** Unique reading, part 5: the parser reads each tape R_k(p), and returns a source with the same rows, in every model of RCA₀ (Theorem A, section 6 of the proof). `DD_sound`
