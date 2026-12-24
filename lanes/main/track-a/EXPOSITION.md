@@ -17,13 +17,13 @@ The charter of the project asks for "the single algebraic or categorical object"
 
 ## 2. The laws
 
-**Total F.** Let j generate the free left-distributive algebra on one generator. The *n-th Laver table* is the left-distributive operation on {1, …, 2ⁿ} with a·1 = a+1 for a < 2ⁿ and 2ⁿ·1 = 1. Laver's function F counts critical points; F(0), …, F(3) are 0, 1, 2, 4 *(known)*, and F(4) ≥ 22 *(computed from the tables with up to 2²² elements: `lanes/main/agents-2026-12-23/audit-combined-2/scratch/laver2.c`)*. It is total if and only if every word in j differs from the last element 2ⁿ in some table *(known: Dougherty and Jech)*. The second form is the hypothesis [`Leveled`]. It follows from the large cardinal axiom I3 *(known: Laver)*; no proof without large cardinals is known. **It is assumed in every statement below in which words occur.**
+**Total F.** Let j generate the free left-distributive algebra on one generator. The *n-th Laver table* is the left-distributive operation on {1, …, 2ⁿ} with a·1 = a+1 for a < 2ⁿ and 2ⁿ·1 = 1. Laver's function F counts critical points: F(n) is the number of critical points of words in j that lie below that of uₙ, where u₀ = j and uₙ₊₁ = j·uₙ. F(0), …, F(3) are 0, 1, 2, 4 *(known)*, and F(4) ≥ 22 *(computed from the tables with up to 2²² elements: `lanes/main/agents-2026-12-23/audit-combined-2/scratch/laver2.c`; Dougherty's bound is far larger, F(4) > Ack(9, Ack(8, Ack(8, 254))) with the Ackermann function Ack, as quoted in the introduction of Qi's paper)*. It is total if and only if every word in j differs from the last element 2ⁿ in some table *(known: Dougherty and Jech)*. The second form is the hypothesis [`Leveled`]. It follows from the large cardinal axiom I3 *(known: Laver)*; no proof without large cardinals is known. **It is assumed in every statement below in which words occur.**
 
 **Words and critical points.** A *word* is built from j with application and composition. Under total F every word has a critical point, and these are numbered 0, 1, 2, …: the number of a word c is the largest n such that c is 2ⁿ, the last element, in the n-th table [`index`, `zero_iff`]. A word c sends the critical point n to the critical point of c·w, where w is any word with critical point n [`point_eq`, `index_app`]. This map is strictly increasing [`point_mono`], and it fixes n if and only if n is smaller than the number of c [`point_fixed`].
 
 *Example.* The generator sends 0, 1, 2 to 1, 2, 4 [`omit_zero`\*]. The word j·j sends 0, 1 to 0, 2 [`omit_one`\*].
 
-**Positions.** Let u₀ = j and uᵢ₊₁ = j·uᵢ, and let κᵢ be the critical point of uᵢ. The word uᵢ fixes κₖ for k < i and sends κₖ to κₖ₊₁ for k ≥ i [`slot_kappa`]. So, by the example, κ₀, κ₁, κ₂, κ₃ are the numbers 0, 1, 2, 4. We read i as a *position*, and the action of uᵢ as "leave out position i".
+**Positions.** Let κᵢ be the critical point of uᵢ; so its number is F(i). The word uᵢ fixes κₖ for k < i and sends κₖ to κₖ₊₁ for k ≥ i [`slot_kappa`]. So, by the example, κ₀, κ₁, κ₂, κ₃ are the numbers 0, 1, 2, 4. We read i as a *position*, and the action of uᵢ as "leave out position i".
 
 **A family** [`Family`] consists of names, with equality, an order, an arrow for every word, an arrow "omission of i" for every position i, a name called *mark n* for every number n, a *support* (a set of positions) for every name, and a relation "z names the product of independent copies of x and y". The laws [`Laws`] are:
 
@@ -47,6 +47,8 @@ The laws are not neutral: laws 2 and 4 contain the words and their action on cri
 | [`critical`] | terms (n; F): a finite set F of positions, put into a critical point n < κ_|F|; F may also contain auxiliary places between the positions, if n does not depend on them; two terms are equal if they agree after places are added | dilators | dilators in general: it is one predilator, given by the critical points, at the order ℕ |
 
 The profile of an ultrafilter is the limit of the products of its lists in the inverse limit of the tables.
+
+*How two critical names are compared.* To add a place a to the term (n; F), let i be the number of elements of F below a. The result is (uᵢ(n); F ∪ {a}), where uᵢ(n) is the critical point to which uᵢ sends n [`Limit.add`]. To compare two terms, add to each the places of the other, and compare the two numbers [`Limit.Less`]; if they are equal, the two terms are the same name. Let a be a position in F, and let i be the number of elements of F below a. Then a is in the support if and only if uᵢ and uᵢ₊₁ send n to different points [`Limit.active`].
 
 *Example.* The mark 1 of `tables` is the sequence with the entries 2, 2, 6, 14 in the tables with 2, 4, 8, 16 elements [`edge_one`\*].
 
@@ -138,3 +140,17 @@ Not covered:
 - **Ultrafilters themselves.** Only profiles are compared, and the profile "identity" is left out. That leaves out much: for a sequence of words with strictly increasing critical points there are free idempotent ultrafilters on its finite products, and none of them is a name in `idempotents` [`tail_no_name`].
 - **Laver tables as finite objects**, and the free algebra apart from its critical points.
 - **Dilators in general**, and patterns of resemblance with addition or of higher order.
+
+## Sources
+
+The data are taken from the papers named or from lists of references in papers that the project has as text; they were not looked up again.
+
+- R. Laver, *The left distributive law and the freeness of an algebra of elementary embeddings*, Adv. Math. 91 (1992), 209–231; *On the algebra of elementary embeddings of a rank into itself*, Adv. Math. 110 (1995), 334–346.
+- R. Dougherty, *Critical points in an algebra of elementary embeddings*, Ann. Pure Appl. Logic 65 (1993), 211–241.
+- R. Dougherty and T. Jech, *Finite left-distributive algebras and embedding algebras*, Adv. Math. 130 (1997), 201–241; arXiv math/9209202.
+- R. Qi, *Notes on Laver tables*, arXiv 2501.06733.
+- J.-Y. Girard, *Π¹₂-logic, Part 1: Dilators*, Ann. Math. Logic 21 (1981), 75–219.
+- T. J. Carlson, *Elementary patterns of resemblance*, Ann. Pure Appl. Logic 108 (2001), 19–77; *Patterns of resemblance of order 2*, Ann. Pure Appl. Logic 158 (2009), 90–124.
+- G. Wilken, *Pure patterns of order 2*, Ann. Pure Appl. Logic 169 (2018), 54–82, arXiv 1608.08421.
+
+To be looked up: a source for ptykes, and one for idempotent ultrafilters.
