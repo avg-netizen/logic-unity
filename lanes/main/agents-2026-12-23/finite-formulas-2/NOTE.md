@@ -25,7 +25,7 @@ A member `dF` of `DfF` holds a formula and the proof that in every model of RCAâ
 
 * No formula is written by hand. A composition is one line with `dfr`. A recursion needs its clause, the fact that the function is a function of the model, and the fact that the clause uses the function only at smaller codes; all three were already proved with the existence theorems.
 * Two functions defined together (`cE`, `cC`; `cp`, `cpl`; `sh`, `shl`; `tid`, `tidl`; `rea`, `real`) are treated as one function with a pair as value.
-* `DfF.recS`: recursion on scripts with a parameter; it covers seven functions. `dmap`: a function on letters applied to a list.
+* `DfF.recS`: recursion on scripts with a parameter; it covers `lv`, `sl`, `sn`, `cf`, `items`, `sm`. `dmap`: a function on letters applied to a list.
 * `dfr` is `dff` with unification that unfolds no definitions. `dff` ran into the heartbeat limit for functions with the values <, â‰¡, >.
 
 ## 3. Checks
