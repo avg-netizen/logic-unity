@@ -1,0 +1,10 @@
+1 ROADMAP.md :: (`mul_rigid`) Strength over RCA₀ [N:named-strength, N:named-models]: ω
+1 ROADMAP.md :: The representation theorem itself (closed = copy of a datum) is not in
+1 ROADMAP-DETAILS.md :: `lanes/main/agents-2026-12-23/named-models/NOTE.md`; the definitions i
+1 ROADMAP-DETAILS.md :: one set that compares all least copies iff IΣ⁰₂ (`cmp_iff`). There a p
+1 ROADMAP-DETAILS.md :: below ACA₀; these statements as sentences, which would give derivabili
+1 ROADMAP-DETAILS.md :: least copies exist exactly along good orders; the first of these is de
+1 lanes/main/stage-3/EXPOSITION.md :: [`WeakBase.Syn.level_prv`]; that the copies are exactly the closed set
+1 lanes/main/stage-3/EXPOSITION.md :: is equivalent to ACA₀ [`WeakBase.ca_iff_mul`†]. For β + ξ, all β toget
+1 lanes/main/stage-3/STATE.md :: and, without the representation theorem `rep_names`, as sentences of s
+1 lanes/main/stage-3/STATE.md :: three equivalences in Lean in every model of RCA₀ in `named-models`, d

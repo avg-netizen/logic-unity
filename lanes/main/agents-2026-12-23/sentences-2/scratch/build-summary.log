@@ -11,3 +11,6 @@
 ✔ [4124/4124] Built LogicUnity.CrossRepo.RoadWeakBaseSenNam (3.6s)
 Build completed successfully (4124 jobs).
 EXIT 0 ; PEAK anonymous memory of a descendant: 336688 kB
+✔ [4124/4124] Built LogicUnity.CrossRepo.RoadWeakBaseSenClo (2.8s)
+Build completed successfully (4124 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 290612 kB
