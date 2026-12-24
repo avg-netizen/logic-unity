@@ -12,7 +12,7 @@ A name in brackets is a theorem (in a few cases a definition) in Lean, in a modu
 
 - No calculus here says anything about the measure. As long as a calculus speaks about the points alone, there is a reason (section 4).
 - No theorem outside the subject has been found whose proof needs one of the calculi (section 5).
-- Two kinds of calculus are open: one that also speaks about elements of the iterates that are not such points, and one with sums and moving maps together. Work on both was stopped; nothing is refuted (section 5).
+- Two kinds of calculus are open: one that also speaks about elements of the iterates that are not such points, and one with sums and moving maps together. Work on both was stopped. For the second, the class of all patterns is excluded, since no program decides which of them occur; smaller classes are open (section 5).
 - Four questions about one measure are open (section 5).
 - That normal measures exist is never proved. It is a hypothesis wherever it is needed.
 
@@ -137,6 +137,6 @@ None of these calculi sees the measure: those of section 2 use a club filter tha
   - *Small levels.* Is there disagreement at length μ if μ < κ⁺ has uncountable cofinality?
   - *Countable levels.* Does κ determine a countable level with well-founded iterates and definable elements?
 
-**What a further calculus would need.** Not points alone, by section 4. Two ways are open and were stopped here without a result: values f(κ_x) of functions f from L_δ[V], with a theorem saying which functions give a calculus and what it sees of V; and patterns with sums and moving maps together, where a special class has least copies [`gen_least`], but it is not known whether occurrence is decidable. A third way, two measures with maps between their iterates, has not been started. In each case the comparison of names should not be known beforehand, or the calculus will again be avoidable.
+**What a further calculus would need.** Not points alone, by section 4. Two ways are open and were stopped here without a result: values f(κ_x) of functions f from L_δ[V], with a theorem saying which functions give a calculus and what it sees of V; and patterns with sums and moving maps together, where a special class has least copies [`gen_least`], but no program decides for all patterns whether they occur along ω: whether a system of polynomial equations has a solution in positive integers can be read off from such a pattern [`compile_iff_nat`, by Gemini, second reader N:check-meas-omega], and by a theorem of Matiyasevich, Robinson, Davis and Putnam, quoted here, no program decides this *(the last step by hand)*. So this way is open for smaller classes of patterns only. A third way, two measures with maps between their iterates, has not been started. In each case the comparison of names should not be known beforehand, or the calculus will again be avoidable.
 
 This page makes no statement about consistency strength. It claims no novelty: many of the theorems are known, or follow known methods, and are now checked by machine.

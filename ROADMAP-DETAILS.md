@@ -358,7 +358,7 @@ Names: one name for all measures above W exists if its rank is below #Ω⁺ · #
 
 #### Calculus
 
-Calculus: a level for order, addition and multiplication; for moving maps and sums together, closed patterns have least copies and every copy lies in a copy of a closed one (`gen_least`, `gen_in`) [Lean, second reader `audit-combined-21`], while occurrence and the list of minimal copies for all such patterns are open (blocked list, entry 21) and no level is defined; one theorem for all calculi of this kind: which lists of functions on κ give recovery at the elements they name, and what such a calculus sees of the measure (blocked list, entry 22; first lemma: for σ ≤ τ the map of σ is pointwise ≤ that of τ, `kmap_shift` [Lean, statement read in `lanes/main/agents-2026-12-23/details-read/NOTE.md`]).
+Calculus: a level for order, addition and multiplication; for moving maps and sums together, closed patterns have least copies and every copy lies in a copy of a closed one (`gen_least`, `gen_in`) [Lean, second reader `audit-combined-21`], while occurrence for all such patterns is undecidable along every infinite ordinal (`compile_iff_ord` [Lean, by Gemini, second reader `check-meas-omega`]; from there by hand, with the MRDP theorem quoted), and no level is defined; one theorem for all calculi of this kind: which lists of functions on κ give recovery at the elements they name, and what such a calculus sees of the measure (blocked list, entry 22; first lemma: for σ ≤ τ the map of σ is pointwise ≤ that of τ, `kmap_shift` [Lean, statement read in `lanes/main/agents-2026-12-23/details-read/NOTE.md`]).
 
 #### Addition, limits and points inside the iterates
 
