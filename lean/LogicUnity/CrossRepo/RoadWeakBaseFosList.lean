@@ -15,7 +15,7 @@ open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Syn RCA0
 
 set_option autoImplicit false
 
-/-- `dff` with cheap unification: no definition is unfolded, so a rule that does not fit fails at once. The rules for named functions are given in the list. -/
+/-- `dff` with cheap unification: no definition is unfolded, so a rule that does not fit fails at once (except in the rules for cases, which come last, because of the decision procedures). The rules for named functions are given in the list. -/
 syntax "dfr" ("[" term,* "]")? : tactic
 macro_rules
   | `(tactic| dfr) => `(tactic| dfr [])
@@ -49,10 +49,8 @@ macro_rules
       | with_reducible apply DfF.pair
       | with_reducible apply DfF.add
       | with_reducible apply DfF.mul
-      | with_reducible apply DfF.ite
       | with_reducible apply DfF.sel
       | with_reducible apply DfF.onum
-      | with_reducible apply DfO.ite
       | with_reducible apply DfO.sel
       | with_reducible apply DfO.swap
       | with_reducible apply DfO.ofnum
@@ -75,7 +73,9 @@ macro_rules
       | with_reducible apply DfF.snd
       | with_reducible apply DfF.mkS
       | with_reducible apply Df.all
-      | with_reducible apply Df.ex)
+      | with_reducible apply Df.ex
+      | apply DfF.ite
+      | apply DfO.ite)
 
 noncomputable section
 open Classical in
