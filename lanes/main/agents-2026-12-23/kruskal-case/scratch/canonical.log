@@ -1,0 +1,15 @@
+G on c,g,f_e: terms 2898 canonical 2898 legal 2898
+exponent trees: pairs s<t with tree s not in tree t: 14
+pairs: embedded, false, example (5894, 208, (('f', 1, 'c', ('g', 'c'), 'c'), ('f', 0, 'c', ('g', 'c'), ('f', 6, 'c', 'c', 'c'))))
+one exponent: terms 377 (12516, 0, None)
+all pairs of 21 terms: false 0 missed 0
+codes: parse(print) printed again is the same tape, same tree: 21 of 21
+old sources on c,g,h,f: terms 930 canonical 471
+  only c and g : 8 canonical 8
+  only c and gf : 322 canonical 235
+  only c and h : 51 canonical 11
+h by cases : terms 381 canonical 381 embedded, false, example (13617, 0, None)
+    built examples: 2812 (20, "(('h', ('g', 'c'), ('g', ('g', 'c'))), ('h', ('h', 'c', 'c'), ('h', ('h', 'c', ('g', ('g', 'c'))), ('h', ('g', 'c'), 'c'))))", True)
+h f(x,y) first : terms 353 canonical 353 embedded, false, example (17140, 143, (('h', ('h', 'c', 'c'), 'c'), ('h', 'c', ('f', 0, ('h', 'c', 'c'), 'c', 'c'))))
+h two sums : terms 369 canonical 369 embedded, false, example (16024, 11, (('h', ('h', 'c', 'c'), 'c'), ('h', 'c', ('h', 'c', ('f', 0, ('h', 'c', 'c'), 'c', 'c')))))
+c,g,f,k_e: terms 3189 canonical 3189 embedded, false 9332 0
