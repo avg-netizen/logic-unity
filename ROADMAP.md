@@ -99,7 +99,7 @@ Open questions with a written state. A new round needs a new idea; work that is 
 | Target | State | Gate |
 |---|---|---|
 | **ALL ORDERS**: does a bare moving rank map prove Critical? | Partial results [Lean and source, Details]. | a consumer and a new structural argument |
-| **TWO MEASURES**: a supported language for a two-step iteration of a coherent pair | Not started (decision 6). | a further decision of the user; an agreed specification of coherence and of the comparison maps |
+| **TWO MEASURES**: a supported language for a two-step iteration of a coherent pair | Not started (decision 6). The written specification is there: `lanes/main/agents-2026-12-23/two-measures-spec/SPEC.md` [definitions from sources and by hand]; it recommends one trial theorem and then a new decision. | a further decision of the user; an agreed specification of coherence and of the comparison maps |
 | **HIGHER ROWS**: order-three pairs outside the proved interval; additive base | Open. | a moving consumer, or the reopening condition of WALLS3 |
 | **NAMES FORGOTTEN**: what must a named refinement keep when its names are forgotten? | Answered in general and for one measure without moving maps [Lean, audit C1, N:names-forgotten]; open for Mixed. | to be decided before a named success counts towards Mixed; touches blocked rows 1 and 11 |
 | **TRACK A**: one construction with the same arrows and supports on all four families | See the stage table; in words: `lanes/main/track-a/EXPOSITION.md`. | `Limit.Exact`, blocked row 20 |
@@ -153,4 +153,4 @@ Candidate A keeps its priority while it advances the programme. Progress counts 
 
 ## Open questions to the user
 
-**Still to be asked:** whether a level counts as one with moving maps if its patterns contain the maps but the maps carry no information of their own (`mmp`, `lanes/main/agents-2026-12-23/mover-maps/NOTE.md`); whether a separate Lean project with the library `revmat` (Lean 4.36.0) may be set up for the proof about RCA₀ (`lanes/main/agents-2026-12-23/weak-base/NOTE.md`); whether Astra should read `PROOF.md` as an outside check.
+**Still to be asked:** whether work on two measures starts: not at all, with one trial theorem (recommended), or up to comparison (`lanes/main/agents-2026-12-23/two-measures-spec/SPEC.md`, section 6); whether a level counts as one with moving maps if its patterns contain the maps but the maps carry no information of their own (`mmp`, `lanes/main/agents-2026-12-23/mover-maps/NOTE.md`); whether a separate Lean project with the library `revmat` (Lean 4.36.0) may be set up for the proof about RCA₀ (`lanes/main/agents-2026-12-23/weak-base/NOTE.md`); whether Astra should read `PROOF.md` as an outside check.
