@@ -15,7 +15,7 @@ How independent: PROOF.md was read first and alone; the older notes only for ste
 ## Gaps
 
 - **G1 (section 3, used in all of section 7).** val_n(x) is not in the list of p.r. functions. It changes its stage (b₃: n+1), so it is no plain recursion on the tree, and items 1 and 4 do not name it. (V1), (V2), (V4), (C0), (7), (b*)
-  are Π⁰₁ only if val is p.r. Missing: the statement, with the lemma that gives it. (ord, app and sk are not listed either; these are plain recursions.)
+  are Π⁰₁ only if val is p.r. Missing: the statement, with the lemma that gives it. (ord, app and sk are not listed either. *Corrected in the second round:* ord and sk are plain recursions; app is not, I was wrong there: app x (s;t) = app (app x s) t is nested.)
 - **G2 (section 3, items 4 and 5).** Lemma R gives functions with a fuel argument. Item 3 says how the fuel is removed for cmp (agreement for all fuels above the weight). For p⟨n⟩, real_i, R_k this is not said, though section 2 states
   their clauses without fuel. For the stream, S as described does not contain the true argument when xs already has |U| entries; missing: that such arguments are not reached.
 - **G3 (section 8, Legality and (8)).** Named is only the induction on the fuel m of D. That the events returned by the *stream* are kids that are values of D, or links l below their own number, needs its own induction, with formula and variable;
@@ -87,3 +87,26 @@ Read in the source: arXiv 2511.11196v2, Definitions 1.1 to 1.6, Theorem 1.1, The
 
 The proof of Theorem 3.1 and the works it cites; the size and running-time bounds (B1), (B2) and those of CLOSE.md section 2 (no arrow uses them); the ordinals in CLOSE.md section 3 (b), (c); completeness of the parser (not used: so the
 text does not show in RCA₀ that a printed tape is recognized, and the theorem does not claim it). The Lean proofs of L1, L2, S2 were not read line by line; I compared statements and checked the arguments by hand. No official build was run.
+
+## Second round, 23 December 2026, evening: the additions marked [3] (commit 86e5c82)
+
+**The gaps G1 to G5 are closed, and every added step is right. With this the text of the theorem is complete, and decision 9 is met in full, at the grade [hand].** Verdicts only; I changed nothing in PROOF.md.
+The diff has 32 added lines and no removed or changed line. So every earlier line stands as I read it.
+
+| addition | verdict |
+|---|---|
+| Lemma R′ (section 1) | **right.** Existence: induction on the fuel, for all x and n′, Π⁰₁; |y| < |x| is used where it is needed. Uniqueness is for p.r. functions, as the proof says |
+| Order of the choices (section 2) | **right**, and it is the order of the library: i, then lengths, links before kids, each increasing. [Lean: `Third.parse_t` with fuel; `Third.St_free`: the stream without fuel satisfies this clause] |
+| Item 7: p⟨n⟩, real_i, R_k, printable | **right.** The first number may go up, the size of the second component goes down in each call |
+| Item 8: val_n | **right.** Closes G1; the formulas of section 7 are Π⁰₁ |
+| Item 9: the set S of the stream | **right.** *From the argument alone:* yes, only xs and V occur in S(xs,V). *All true arguments:* yes; a link uses one row, a kid at least the rows L(o), and |L(o)| ≥ 4, so V′ is a proper final part of V. This is counting in finite codes, so it holds for nonstandard tapes too. The remark on the older S (|xs| < |V₀| while V ≠ []) is right. [Lean: `Third.clause_local`: a clause depends on the stream only at members of S; `L_pos`] |
+| Item 10: app as a fold; sk | **right**, and the author is right against my first note: app feeds a value back as an argument. Corrected in G1 above |
+| (SK-APP) | **right**: on Z, for all x, x′, Z′; Π⁰₁. Closes G5 |
+| Induction over the stream | **right**: on |V|, for all xs, V; the bound l < |xs|+i goes through the step. Closes the first half of G3 |
+| (a) printable, (b) hereditarily sorted | **right**: on the source, for all n, with a second induction on the script. (a) needs legal, (b) does not, as stated. Closes G3 |
+| Remark (i) finite antichain; (ii) KT_ℓ(3) ⇒ KT(Σ); (iii) padding | **right**, all three inductions Π⁰₁ |
+
+One difference, without effect on any verdict. The embedding in the Remark is not literally Definition 1.5 of the cited paper: read as written, a leaf p embeds in an inner node with label q as soon as p ≤ q (it has no children to place); in print
+a leaf goes below an inner node only through a child. The two agree on closed terms of Σ and for one label, the only cases used; in general the Remark's relation contains the printed one, so its KT_ℓ(3) follows from the printed one. The theorem of PROOF.md does not use the Remark.
+
+Section 11 still says of the additions that nobody has read them; that line is now out of date. Everything under "Not checked" above stays unchecked. Files: `scratch/Third2.lean` (single-file check, exit 0; axioms propext, Quot.sound). No official build.
