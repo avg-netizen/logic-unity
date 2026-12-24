@@ -1,0 +1,22 @@
+'LogicUnity.CrossRepo.CheckClosureI.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureI.needs_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureI.same_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureI.left_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureI.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckClosureI.class_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureIPosStages.stageOneI_posStage_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureIPosCoreLastCut.cutLimit_stageOneI_eq_leastCoreI_iff_active_heads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureIReplyMatrixBounds.replyMatrix_noncore_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureIObstructions.replyCutoff_succ_or_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+real	0m4.026s
+user	0m2.460s
+sys	0m1.757s

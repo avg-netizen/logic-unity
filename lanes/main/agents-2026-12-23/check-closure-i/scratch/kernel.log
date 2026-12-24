@@ -1,0 +1,5 @@
+GeminiClosureIPosStages: exit 0, peak 3415 MB, 17 s, 13:48
+GeminiClosureIPosCoreLastCut: exit 0, peak 3423 MB, 28 s, 13:49
+GeminiClosureIReplyMatrixBounds: exit 0, peak 1661 MB, 8 s, 13:49
+GeminiClosureIObstructions: exit 0, peak 3246 MB, 8 s, 13:49
+END 13:49: 4 modules exit 0, 0 other
