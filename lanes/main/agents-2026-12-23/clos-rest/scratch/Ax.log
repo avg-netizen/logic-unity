@@ -1,0 +1,74 @@
+383 declarations, axioms: [Quot.sound, Classical.choice, propext]
+'LogicUnity.CrossRepo.WeakBase.Clr.shrink_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.red_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.short_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.hull_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.min_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.min_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.any_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.minFun_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.seed_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.ord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.ord_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.ord_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.ord_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.rest_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Clr.whole_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@min_ex : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  LogicUnity.CrossRepo.WeakBase.WO D' L →
+    ∀ {D c : 𝔐.N},
+      0 < LogicUnity.CrossRepo.WeakBase.fst D →
+        LogicUnity.CrossRepo.WeakBase.CopD D' L D c →
+          ∃ d,
+            MinD D' L D d ∧
+              ∀ p < LogicUnity.CrossRepo.WeakBase.fst D,
+                ¬LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L)
+                    (LogicUnity.CrossRepo.WeakBase.ent c p) (LogicUnity.CrossRepo.WeakBase.ent d p)
+@min_fun : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  ∃ F,
+    ∃ (f : LogicUnity.CrossRepo.WeakBase.IsFun F),
+      ∀ (D : 𝔐.N),
+        0 < LogicUnity.CrossRepo.WeakBase.fst D →
+          (∃ c, LogicUnity.CrossRepo.WeakBase.CopD Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) D c) →
+            MinD Set.univ (LogicUnity.CrossRepo.WeakBase.NLt 𝔐) D (f.val D)
+@any_iff : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  AnyMin 𝔐 ↔ LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐
+@one_iff : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐],
+  ∃ P,
+    (LogicUnity.CrossRepo.WeakBase.Fm P ∧
+        LogicUnity.CrossRepo.WeakBase.fst P = 1 ∧
+          ∀ (D' L : Set 𝔐.N),
+            LogicUnity.CrossRepo.WeakBase.Lin D' L →
+              ∀ (c : 𝔐.N),
+                LogicUnity.CrossRepo.WeakBase.CopD D' L P c ↔
+                  LogicUnity.CrossRepo.WeakBase.IsSeq c ∧
+                    LogicUnity.CrossRepo.WeakBase.len c = 1 ∧
+                      LogicUnity.CrossRepo.WeakBase.ent c 0 ∈ LogicUnity.CrossRepo.WeakBase.NmD D' L ∧
+                        1 < LogicUnity.CrossRepo.WeakBase.len (LogicUnity.CrossRepo.WeakBase.ent c 0)) ∧
+      (OneMin 𝔐 P ↔ LogicUnity.CrossRepo.WeakBase.SigmaCA 𝔐)
+@seed_least : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐]
+  {D' L : Set 𝔐.N},
+  LogicUnity.CrossRepo.WeakBase.Lin D' L →
+    ∀ {D m e t : 𝔐.N},
+      LogicUnity.CrossRepo.WeakBase.AxD D →
+        LogicUnity.CrossRepo.WeakBase.SdL D m e →
+          LogicUnity.CrossRepo.WeakBase.Tup D' L m t →
+            ∃ c,
+              SdC D' L D m e t c ∧
+                ∀ (c' : 𝔐.N),
+                  SdC D' L D m e t c' →
+                    ∀ p < LogicUnity.CrossRepo.WeakBase.fst D,
+                      ¬LogicUnity.CrossRepo.WeakBase.Less (LogicUnity.CrossRepo.WeakBase.NmL L)
+                          (LogicUnity.CrossRepo.WeakBase.ent c' p) (LogicUnity.CrossRepo.WeakBase.ent c p)
+@ord_succ : ∀ {𝔐 : LogicUnity.CrossRepo.WeakBase.Model} [inst : LogicUnity.CrossRepo.WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  LogicUnity.CrossRepo.WeakBase.Lin D L →
+    ∀ {z : 𝔐.N},
+      z ∈ D →
+        (∀ x ∈ D, ¬LogicUnity.CrossRepo.WeakBase.Less L z x) →
+          ∃ F,
+            Iso (LogicUnity.CrossRepo.WeakBase.NmD D L) (LogicUnity.CrossRepo.WeakBase.NmL L)
+              (PrD (LogicUnity.CrossRepo.WeakBase.NmD ∅ L) (LogicUnity.CrossRepo.WeakBase.NmD {a | a ∈ D ∧ ¬a = z} L))
+              (PrL (LogicUnity.CrossRepo.WeakBase.NmL L) (LogicUnity.CrossRepo.WeakBase.NmL L)) F
+rest_prv : LogicUnity.CrossRepo.WeakBase.Syn.Prv LogicUnity.CrossRepo.WeakBase.Syn.RCA restSent
+Ax EXIT 0

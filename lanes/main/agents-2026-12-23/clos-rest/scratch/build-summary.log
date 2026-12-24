@@ -1,0 +1,12 @@
+✔ [4128/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrDio (4.1s)
+✔ [4129/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrBlk (5.6s)
+✔ [4130/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrRed (4.2s)
+✔ [4131/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrSho (3.0s)
+✔ [4132/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrHul (3.6s)
+✔ [4133/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrMin (5.1s)
+✔ [4134/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrSee (4.4s)
+✔ [4135/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrAny (5.7s)
+✔ [4136/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrOrd (6.0s)
+✔ [4137/4137] Built LogicUnity.CrossRepo.RoadWeakBaseClrSen (4.6s)
+Build completed successfully (4137 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 367772 kB

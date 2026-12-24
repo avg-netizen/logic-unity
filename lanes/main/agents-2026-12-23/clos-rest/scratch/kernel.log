@@ -1,0 +1,11 @@
+RoadWeakBaseClrDio: exit 0, peak 1644 MB, 6 s, 03:33
+RoadWeakBaseClrBlk: exit 0, peak 1632 MB, 6 s, 03:33
+RoadWeakBaseClrRed: exit 0, peak 1630 MB, 6 s, 03:33
+RoadWeakBaseClrSho: exit 0, peak 1866 MB, 7 s, 03:33
+RoadWeakBaseClrHul: exit 0, peak 1653 MB, 6 s, 03:33
+RoadWeakBaseClrMin: exit 0, peak 1813 MB, 6 s, 03:33
+RoadWeakBaseClrAny: exit 0, peak 1785 MB, 6 s, 03:34
+RoadWeakBaseClrSee: exit 0, peak 1906 MB, 6 s, 03:34
+RoadWeakBaseClrOrd: exit 0, peak 1776 MB, 18 s, 03:34
+RoadWeakBaseClrSen: exit 0, peak 1635 MB, 18 s, 03:34
+END 03:34: 10 modules exit 0, 0 other
