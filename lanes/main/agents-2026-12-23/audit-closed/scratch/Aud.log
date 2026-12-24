@@ -1,0 +1,10 @@
+'differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'other_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'union_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+valid_not_least : ∀ (E : (ℕ → ℕ) → Prop), AppDyadicCritical.Leveled → ¬(charts Valid E).Least ()
+def LogicUnity.CrossRepo.MainBench.Level.Few.{a, b} : Level → Prop :=
+fun L => ∀ (n : ℕ), (L.copyFam n).Finite
+def LogicUnity.CrossRepo.MainBench.Level.copyFam.{a, b} : (L : Level) →
+  (n : ℕ) → Set ((w : L.World) → Set (Fin n → L.Pt w)) :=
+fun L n => {C | ∃ p, ∃ (e : L.size p = n), C = fun w => {c | L.Copy p w (c ∘ Fin.cast e)}}
