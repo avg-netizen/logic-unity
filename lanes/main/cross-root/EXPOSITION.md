@@ -233,7 +233,7 @@ The first four inclusions are strict (last column of the table); for the last on
 | `OrdJ` | [`ordJ_test`] | `covE` | open: `NamesC` and one thing more | none is proved |
 | `OrdE` | [`ordE_test`] | `covE` | open: `NamesC` and one thing more | in none of the six: 7 rows [`outT_spec`] |
 
-*Tests* halt on ranked tapes, and are right on every tape. An *order* is here decided by a program [`covA_partrec`, `covE_partrec`] and implies the order of the ranks; in every infinite sequence of tapes of the class some tape is related to a later one [`covA_rank`, `covA_wqo`, by Gemini, second reader N:integrate-gemini-2; `covE_rank`, `covE_wqo`].
+*Tests* halt on ranked tapes, and are right on every tape. An *order* is here decided by a program [`covA_partrec`, `covE_partrec`] and implies the order of the ranks; in every infinite sequence of tapes of the class some tape is related to a later one [`covA_rank`, `covA_wqo`, by Gemini, second reader N:integrate-gemini-2; `covE_rank`, `covE_wqo`]. Each tape is read with the least budget that gives a term; with one budget for both tapes the answer can change [`budget_mattersE`]. On `OrdA` the two orders agree for all blocks and for all tapes that are read as early as these [`agree_blocks`, `agree`]; whether they agree on all of `OrdA` is not known.
 *Names:* section 7. In all six classes the ranks are exactly the ordinals below H [`ordK_ranks`, …, `ordE_ranks`]. The smallest valid tapes outside have 4 rows, for all six [`three_in`, `four_outE`]. The results on `OrdB`, `OrdJ`, `OrdE`, and `covA_partrec`, have no second reader yet.
 
 ## 5. Computing with names
