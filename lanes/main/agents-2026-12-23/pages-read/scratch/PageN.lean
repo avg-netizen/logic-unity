@@ -1,3 +1,4 @@
+import LogicUnity.CrossRepo.RawIsolatedProduct
 import LogicUnity.CrossRepo.RoadWeakBaseBatBnd
 import LogicUnity.CrossRepo.RoadWeakBaseBatOrd
 import LogicUnity.CrossRepo.RoadWeakBaseBatSen
@@ -38,3 +39,5 @@ import LogicUnity.CrossRepo.PointerCoverTypeSegment
 #print axioms LogicUnity.CrossRepo.MixedRecog.rcov_not_rscov
 #check @LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.depthSegment
 #print axioms LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.Calibration.depthSegment
+#check @LogicUnity.CrossRepo.RawIsolatedProduct.omega_pointer_rank
+#print axioms LogicUnity.CrossRepo.RawIsolatedProduct.omega_pointer_rank

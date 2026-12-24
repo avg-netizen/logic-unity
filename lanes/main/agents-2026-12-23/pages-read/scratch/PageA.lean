@@ -12,3 +12,9 @@ import LogicUnity.CrossRepo.RoadCrossRootMainTrackTorLocate
 #print axioms LogicUnity.CrossRepo.MainTrack.Twr.locate_some
 #check @LogicUnity.CrossRepo.MainTrack.go_at
 #print axioms LogicUnity.CrossRepo.MainTrack.go_at
+#print LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.add
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.add
+#print LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Less
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.Less
+#print LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.active
+#print axioms LogicUnity.CrossRepo.JointPinsRoom.Full.Limit.active
