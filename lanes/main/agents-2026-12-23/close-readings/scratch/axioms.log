@@ -1,0 +1,22 @@
+BenchNrpGen: 30 declarations; constants seen so far 11734; axioms of all so far [propext,
+ Quot.sound,
+ Classical.choice]; not found []
+BenchElf: 299 declarations; constants seen so far 12934; axioms of all so far [propext,
+ Quot.sound,
+ Classical.choice]; not found []
+PlainLong: 3 declarations; constants seen so far 17382; axioms of all so far [propext,
+ Quot.sound,
+ Classical.choice]; not found []
+PlainLal: 23 declarations; constants seen so far 19109; axioms of all so far [propext,
+ Quot.sound,
+ Classical.choice]; not found []
+PlainCla: 16 declarations; constants seen so far 20147; axioms of all so far [propext,
+ Quot.sound,
+ Classical.choice]; not found []
+CoitLal: 76 declarations; constants seen so far 20197; axioms of all so far [propext,
+ Quot.sound,
+ Classical.choice]; not found []
+CoitCla: 25 declarations; constants seen so far 20197; axioms of all so far [propext,
+ Quot.sound,
+ Classical.choice]; not found []
+AxClose EXIT 0 in 5 s

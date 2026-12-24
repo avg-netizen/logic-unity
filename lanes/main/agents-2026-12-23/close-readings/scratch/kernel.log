@@ -1,0 +1,19 @@
+RoadCrossRootMainBenchNrpGen: exit 0, peak 2774 MB, 9 s, 01:22
+RoadCrossRootMainPlainLal: exit 0, peak 134 MB, 10 s, 01:22
+RoadCrossRootMainPlainLalProof: exit 0, peak 3289 MB, 12 s, 01:22
+RoadCrossRootMainPlainCla: exit 0, peak 134 MB, 15 s, 01:22
+RoadCrossRootMainPlainClaProof: exit 0, peak 3284 MB, 16 s, 01:22
+RoadCrossRootMainCoitLalFull: exit 0, peak 2453 MB, 18 s, 01:23
+RoadCrossRootMainCoitLalCond: exit 0, peak 3247 MB, 16 s, 01:23
+RoadCrossRootMainCoitLalNormal: exit 0, peak 3261 MB, 12 s, 01:23
+RoadCrossRootMainCoitLalLen: exit 0, peak 3260 MB, 12 s, 01:23
+RoadCrossRootMainCoitLalBoth: exit 0, peak 3185 MB, 6 s, 01:23
+RoadCrossRootMainCoitClaMul: exit 0, peak 3243 MB, 7 s, 01:24
+RoadCrossRootMainCoitClaOne: exit 0, peak 3259 MB, 6 s, 01:24
+RoadCrossRootMainBenchElfBase: exit 0, peak 3295 MB, 6 s, 01:24
+RoadCrossRootMainBenchElfCal: exit 0, peak 3281 MB, 6 s, 01:24
+RoadCrossRootMainBenchElfLift: exit 0, peak 2587 MB, 6 s, 01:24
+RoadCrossRootMainBenchElfIter: exit 0, peak 2257 MB, 6 s, 01:24
+RoadCrossRootMainBenchElfSuc: exit 0, peak 3289 MB, 6 s, 01:24
+RoadCrossRootMainBenchElfCmp: exit 0, peak 3004 MB, 6 s, 01:24
+END 01:24: 18 modules exit 0, 0 other
