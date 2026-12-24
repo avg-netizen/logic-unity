@@ -1,0 +1,55 @@
+@disagree_below : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ →
+    ∀ {e : Ordinal.{u_1}},
+      e < plusL V κ →
+        ∃ V' d y V'' d' y', Differ κ V' d y V ∧ Differ κ V'' d' y' V ∧ e < d ∧ e < d' ∧ y ∈ L V'' d' ∧ y ∉ V''
+@same_length_below : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ →
+    ∀ {e : Ordinal.{u_1}},
+      e < plusL V κ → ∃ V' d y, e < d ∧ SmallAt V κ d ∧ SmallAt V' κ d ∧ y ∈ L V d ∧ y ∈ L V' d ∧ y ∈ V' ∧ y ∉ V
+@same_length : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ → ∃ V' d y, SmallAt V κ d ∧ SmallAt V' κ d ∧ y ∈ L V d ∧ y ∈ L V' d ∧ y ∈ V' ∧ y ∉ V
+@agree_exact : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ →
+    ∀ {V' : Set ZFSet.{u_1}} {d : Ordinal.{u_1}},
+      plusL V κ ≤ d → NormalFor V' κ d → ((∀ y ∈ L V' d, y ∈ L V d → (y ∈ V' ↔ y ∈ V)) ↔ plusL V' κ ≤ d)
+@agree_own_plus : ∀ {κ d d' : Ordinal.{u_1}} {V V' : Set ZFSet.{u_1}},
+  ω < κ →
+    κ.card.ord = κ →
+      plusL V κ ≤ d →
+        plusL V' κ ≤ d' →
+          0 < d →
+            0 < d' →
+              NormalFor V κ d →
+                NormalFor V' κ d' →
+                  (∀ (a : Ordinal.{u_1}), L V a = L V' a ∧ ∀ y ∈ L V a, y ∈ V ↔ y ∈ V') ∧ plusL V κ = plusL V' κ
+@disagree_remaining : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ →
+    ∀ {V' : Set ZFSet.{u_1}} {d : Ordinal.{u_1}},
+      plusL V κ ≤ d →
+        NormalFor V' κ d →
+          ∀ {y : ZFSet.{u_1}},
+            y ∈ L V' d → y ∈ L V d → ¬(y ∈ V' ↔ y ∈ V) → d < plusL V' κ ∧ plusL V' κ ≤ (Order.succ κ.card).ord
+plusL_le : ∀ (V : Set ZFSet.{u_1}) (κ : Ordinal.{u_1}), plusL V κ ≤ (Order.succ κ.card).ord
+@lt_plusL : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}}, NormalAll V κ → κ < plusL V κ
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.nx_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.exists_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.small_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.normal_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.exists_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.below_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.two_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.same_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.agree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.agree_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Bnd.disagree_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.plusL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.plusL_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.lt_plusL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.same_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.disagree_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.same_length_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.agree_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.disagree_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.agree_own_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ax EXIT 0
