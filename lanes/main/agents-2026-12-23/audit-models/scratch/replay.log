@@ -1,0 +1,8 @@
+RoadWeakBaseModel: exit 0, peak 2687 MB, 6 s, 01:30
+RoadWeakBaseOmega: exit 0, peak 2850 MB, 6 s, 01:30
+RoadWeakBaseClosMain: exit 0, peak 2848 MB, 6 s, 01:30
+RoadWeakBaseCltMin: exit 0, peak 2856 MB, 6 s, 01:30
+RoadWeakBaseCltOrd: exit 0, peak 2856 MB, 7 s, 01:30
+RoadWeakBaseCltRec: exit 0, peak 2857 MB, 6 s, 01:30
+RoadWeakBaseCltCmp: exit 0, peak 1840 MB, 6 s, 01:30
+END 01:30: 7 modules exit 0, 0 other

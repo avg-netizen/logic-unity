@@ -1,0 +1,137 @@
+@rep_names : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L → ∀ {y : Model.N 𝔐}, Tup (NmD D' L) (NmL L) (len y) y → (Closed (len y) y ↔ ∃ D, AxD D ∧ CopD D' L D y)
+@hull : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L : Set (Model.N 𝔐)},
+  Lin D L →
+    ∀ {v : Model.N 𝔐},
+      (∀ q < len v, ent v q ∈ NmD D L) →
+        ∃ y,
+          Pat D L y ∧
+            (∀ q < len v, ∃ p < len y, ent y p = ent v q) ∧
+              ∀ (p s : Model.N 𝔐),
+                p < len y → SeedAt s (ent y p) → ∃ q < len v, ∃ i < len (ent v q), fst (ent (ent v q) i) = s + 1
+@uniq_names : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L →
+    ∀ {D E x y : Model.N 𝔐},
+      Fm D →
+        Fm E →
+          CopD D' L D x →
+            CopD D' L E y → (∀ (z : Model.N 𝔐), (∃ i < fst D, ent x i = z) ↔ ∃ i < fst E, ent y i = z) → D = E ∧ x = y
+@iso_names : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L D₂ L₂ : Set (Model.N 𝔐)} {D E x y : Model.N 𝔐},
+  Fm D → Fm E → CopD D' L D x → CopD D₂ L₂ E y → (D = E ↔ fst D = fst E ∧ Same L L₂ (fst D) x y)
+@occ_names : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L → ∀ {D m : Model.N 𝔐}, AxD D → SdN D m → ((∃ c, CopD D' L D c) ↔ ∃ e, Tup D' L m e)
+@sdN_ex : ∀ {𝔐 : Model} [inst : RCA0 𝔐] (D : Model.N 𝔐), ∃ m, SdN D m ∧ ∀ (m' : Model.N 𝔐), SdN D m' → m' = m
+@rec_names : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D₁ L₁ D₂ L₂ : Set (Model.N 𝔐)},
+  Lin D₁ L₁ →
+    Lin D₂ L₂ →
+      ∀ {G : Set (Model.N 𝔐)} (g : IsFun G),
+        KeepsD D₁ L₁ D₂ L₂ g ↔ ∃ F, ∃ (σ : IsFun F), Inc D₁ L₁ D₂ L₂ σ ∧ ∀ x ∈ NmD D₁ L₁, Shf D₁ σ x (IsFun.val g x)
+@shift_uniq : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D₁ L₁ F F' : Set (Model.N 𝔐)} {σ : IsFun F} {σ' : IsFun F'}
+  {f : Model.N 𝔐 → Model.N 𝔐},
+  (∀ x ∈ NmD D₁ L₁, Shf D₁ σ x (f x)) → (∀ x ∈ NmD D₁ L₁, Shf D₁ σ' x (f x)) → ∀ s ∈ D₁, IsFun.val σ s = IsFun.val σ' s
+@leaD_ex : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  WO D' L → ∀ {D c : Model.N 𝔐}, AxD D → CopD D' L D c → ∃ d, LeaD D' L D d
+@good_iff_least : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L → ((∀ (D : Model.N 𝔐), AxD D → (∃ c, CopD D' L D c) → ∃ d, LeaD D' L D d) ↔ GoodO D' L)
+@cmpS_mem : ∀ {𝔐 : Model} [inst : RCA0 𝔐], CmpS 𝔐 ∈ Model.sets 𝔐
+@cmp_names : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L →
+    ∀ {D E c d : Model.N 𝔐},
+      AxD D →
+        AxD E →
+          LeaD D' L D c →
+            LeaD D' L E d →
+              ∀ {i j : Model.N 𝔐},
+                i < fst D →
+                  j < fst E → (RCA0.pair (RCA0.pair D i) (RCA0.pair E j) ∈ CmpS 𝔐 ↔ ¬Less (NmL L) (ent d j) (ent c i))
+@cmp_wo : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  WO D' L →
+    ∀ {D E c₀ d₀ : Model.N 𝔐},
+      AxD D →
+        AxD E →
+          CopD D' L D c₀ →
+            CopD D' L E d₀ →
+              ∃ c d,
+                LeaD D' L D c ∧
+                  LeaD D' L E d ∧
+                    ∀ (i j : Model.N 𝔐),
+                      i < fst D →
+                        j < fst E →
+                          (RCA0.pair (RCA0.pair D i) (RCA0.pair E j) ∈ CmpS 𝔐 ↔ ¬Less (NmL L) (ent d j) (ent c i))
+@agree_names : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D₁ L₁ D₂ L₂ : Set (Model.N 𝔐)},
+  Lin D₁ L₁ →
+    Lin D₂ L₂ →
+      ∀ {D E c d c' d' : Model.N 𝔐},
+        AxD D →
+          AxD E →
+            LeaD D₁ L₁ D c →
+              LeaD D₁ L₁ E d →
+                LeaD D₂ L₂ D c' →
+                  LeaD D₂ L₂ E d' →
+                    ∀ {i j : Model.N 𝔐},
+                      i < fst D → j < fst E → (Less (NmL L₁) (ent d j) (ent c i) ↔ Less (NmL L₂) (ent d' j) (ent c' i))
+@min_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐], MinCop 𝔐 ↔ BSig2 𝔐
+@ca_iff_clos : ∀ {𝔐 : Model} [inst : RCA0 𝔐], SigmaCA 𝔐 ↔ ClosFun 𝔐
+@ca_iff_first : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  SigmaCA 𝔐 ↔
+    ∀ (D L : Set (Model.N 𝔐)),
+      WO D L →
+        (∀ (m : Model.N 𝔐), ∃ e, Tup D L m e) → ∃ F, ∃ (f : IsFun F), ∀ (m : Model.N 𝔐), LeastTup D L m (IsFun.val f m)
+@can_fun : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  ∃ K, ∃ (f : IsFun K), ∀ (D : Model.N 𝔐), AxD D → Can D (IsFun.val f D) ∧ LeaD Set.univ (NLt 𝔐) D (IsFun.val f D)
+@wo_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐], (∀ (D L : Set (Model.N 𝔐)), WO D L → WO (NmD D L) (NmL L)) ↔ SigmaCA 𝔐
+@no_least_all : ∀ {𝔐 : Model} [inst : RCA0 𝔐],
+  ∃ D c c',
+    AxD D ∧
+      CopD Set.univ (NLt 𝔐) D c ∧
+        CopD Set.univ (NLt 𝔐) D c' ∧
+          (∃ p < fst D, Less (NmL (NLt 𝔐)) (ent c p) (ent c' p)) ∧ ∃ p < fst D, Less (NmL (NLt 𝔐)) (ent c' p) (ent c p)
+@closed_of_ax : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L →
+    ∀ {D : Model.N 𝔐},
+      AxD D →
+        ∀ {τ : Model.N 𝔐 → Model.N 𝔐 → Prop},
+          SdOk (datR D) D' L (fst D) τ →
+            ∃ x, Pat D' L x ∧ CopD D' L D x ∧ ∀ p < fst D, Sdp (datR D) p → ∃ s, τ p s ∧ SeedAt s (ent x p)
+@ax_of_closed : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L →
+    ∀ {y : Model.N 𝔐}, Pat D' L y → ∃ D, (AxD D ∧ CopD D' L D y) ∧ ∀ (E : Model.N 𝔐), Fm E → CopD D' L E y → E = D
+@axD_iff : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D : Model.N 𝔐},
+  Fm D → (Axm (datR D) (fst D) ↔ ∃ y, Pat Set.univ (NLt 𝔐) y ∧ CopD Set.univ (NLt 𝔐) D y)
+@copD_closed : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D' L : Set (Model.N 𝔐)},
+  Lin D' L → ∀ {D c : Model.N 𝔐}, AxD D → CopD D' L D c → Pat D' L c
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:33:8: error(lean.unknownIdentifier): Unknown identifier `ax_dp`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:34:8: error(lean.unknownIdentifier): Unknown identifier `dp_ax`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:35:8: error(lean.unknownIdentifier): Unknown identifier `copD_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:36:8: error(lean.unknownIdentifier): Unknown identifier `leaD_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:37:8: error(lean.unknownIdentifier): Unknown identifier `sdN_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:38:8: error(lean.unknownIdentifier): Unknown identifier `shf_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:39:8: error(lean.unknownIdentifier): Unknown identifier `keeps_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:40:8: error(lean.unknownIdentifier): Unknown identifier `cmp_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:41:8: error(lean.unknownIdentifier): Unknown identifier `wo_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:42:8: error(lean.unknownIdentifier): Unknown identifier `good_true`
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:43:8: error(lean.unknownIdentifier): Unknown identifier `bsig2_std`
+@real : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {R : RS 𝔐} {D L : Set (Model.N 𝔐)} {n : Model.N 𝔐}
+  {τ : Model.N 𝔐 → Model.N 𝔐 → Prop},
+  Lin D L →
+    RS.Bd R →
+      Axm R n →
+        SdOk R D L n τ →
+          ∃ x, len x = n ∧ Pat D L x ∧ Agree n R (relT L x) ∧ ∀ p < n, Sdp R p → ∃ s, τ p s ∧ SeedAt s (ent x p)
+'LogicUnity.CrossRepo.WeakBase.rep_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.uniq_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.iso_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.occ_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.rec_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.shift_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.good_iff_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.cmp_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.agree_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.min_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.ca_iff_clos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.can_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.wo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.no_least_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/audit-models/scratch/St.lean:60:14: error(lean.unknownIdentifier): Unknown constant `cmp_true`
+'LogicUnity.CrossRepo.WeakBase.computable_model' depends on axioms: [propext, Classical.choice, Quot.sound]

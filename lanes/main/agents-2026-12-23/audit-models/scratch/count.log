@@ -1,0 +1,9 @@
+1 ROADMAP.md all of it, for names, true in every model of RCA₀ [Lean, not audited, 
+1 ROADMAP-DETAILS.md All parts of the level hold in every model of RCA₀ [Lean, not audited,
+1 ROADMAP-DETAILS.md [Lean, modules `RoadWeakBaseClos*` and `RoadWeakBaseClt*`, not audited
+1 ROADMAP-DETAILS.md On ℕ the coded notions are the usual ones (`ax_dp`, `copD_true`, `cmp_
+1 ROADMAP-DETAILS.md [Lean, not audited, `RoadWeakBaseCltOrd.wo_iff`]
+1 ROADMAP-DETAILS.md the parts of `clos` and of `rep S` for ω·ξ are provable in RCA₀ [hand]
+1 lanes/main/stage-3/STATE.md The level and the three equivalences (ACA₀ twice, BΣ⁰₂) are proved in 
+1 lanes/main/stage-3/EXPOSITION.md Other calculi were not examined.
+1 lanes/main/agents-2026-12-23/clos-models/NOTE.md here it is proved for one more number quantifier at a time (`all_sig0`

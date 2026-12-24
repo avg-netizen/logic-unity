@@ -1,0 +1,85 @@
+@ax_dp : ∀ {D : ℕ},
+  AxD D →
+    ∃ P,
+      (LogicUnity.CrossRepo.MainBench.Ax P ∧ Dp D P) ∧
+        ∀ (Q : LogicUnity.CrossRepo.MainMeasPat.Dat), LogicUnity.CrossRepo.MainBench.Ax Q → Dp D Q → Q = P
+@dp_ax : ∀ {P : LogicUnity.CrossRepo.MainMeasPat.Dat},
+  LogicUnity.CrossRepo.MainBench.Ax P → ∃ D, (AxD D ∧ Dp D P) ∧ ∀ (E : Model.N standard), AxD E → Dp E P → E = D
+@copD_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D' L : Set ℕ},
+  Cod X c D' L →
+    Function.Injective c →
+      ∀ {D s : ℕ} {P : LogicUnity.CrossRepo.MainMeasPat.Dat},
+        Dp D P →
+          ∀ {x : Fin (Prod.fst P) → LogicUnity.CrossRepo.MainMeasOt.Nor X},
+            Tp c s x → (CopD D' L D s ↔ LogicUnity.CrossRepo.MainMeasStr.CopN P x)
+@leaD_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D' L : Set ℕ},
+  Cod X c D' L →
+    Function.Injective c →
+      ∀ {D s : ℕ} {P : LogicUnity.CrossRepo.MainMeasPat.Dat},
+        Dp D P →
+          ∀ {x : Fin (Prod.fst P) → LogicUnity.CrossRepo.MainMeasOt.Nor X},
+            Tp c s x → (LeaD D' L D s ↔ LogicUnity.CrossRepo.MainMeasStr.LeaN P x)
+@sdN_true : ∀ {D : ℕ} {P : LogicUnity.CrossRepo.MainMeasPat.Dat},
+  Dp D P → ∀ (m : ℕ), SdN D m ↔ m = LogicUnity.CrossRepo.MainBench.sdN P
+@shf_true : ∀ {X Y : Type} [inst : LinearOrder X] [inst_1 : LinearOrder Y] {c : X → ℕ} {d : Y → ℕ}
+  {D₁ L₁ D₂ L₂ F : Set ℕ},
+  Cod X c D₁ L₁ →
+    Cod Y d D₂ L₂ →
+      Function.Injective d →
+        ∀ (s : IsFun F) {σ : X → Y},
+          StrictMono σ →
+            (∀ (x : X), IsFun.val s (c x) = d (σ x)) →
+              ∀ {u v : ℕ} {M : LogicUnity.CrossRepo.MainMeasOt.Nor X} {N : LogicUnity.CrossRepo.MainMeasOt.Nor Y},
+                Nc c u M → Nc d v N → (Shf D₁ s u v ↔ N = LogicUnity.CrossRepo.MainMeasStr.Nor.map σ M)
+@keeps_true : ∀ {X Y : Type} [inst : LinearOrder X] [inst_1 : LinearOrder Y] {c : X → ℕ} {d : Y → ℕ}
+  {D₁ L₁ D₂ L₂ G : Set ℕ},
+  Cod X c D₁ L₁ →
+    Cod Y d D₂ L₂ →
+      Function.Injective c →
+        Function.Injective d →
+          ∀ (g : IsFun G) {g' : LogicUnity.CrossRepo.MainMeasOt.Nor X → LogicUnity.CrossRepo.MainMeasOt.Nor Y},
+            (∀ (u : ℕ) (M : LogicUnity.CrossRepo.MainMeasOt.Nor X), Nc c u M → Nc d (IsFun.val g u) (g' M)) →
+              (KeepsD D₁ L₁ D₂ L₂ g ↔
+                ∀ (P : LogicUnity.CrossRepo.MainMeasPat.Dat),
+                  LogicUnity.CrossRepo.MainBench.Ax P →
+                    ∀ (x : Fin (Prod.fst P) → LogicUnity.CrossRepo.MainMeasOt.Nor X),
+                      LogicUnity.CrossRepo.MainMeasStr.CopN P x → LogicUnity.CrossRepo.MainMeasStr.CopN P (g' ∘ x))
+@cmp_true : ∀ {D E : ℕ} {P Q : LogicUnity.CrossRepo.MainMeasPat.Dat},
+  AxD D →
+    AxD E →
+      LogicUnity.CrossRepo.MainBench.Ax P →
+        LogicUnity.CrossRepo.MainBench.Ax Q →
+          Dp D P →
+            Dp E Q →
+              ∀ (i : Fin (Prod.fst P)) (j : Fin (Prod.fst Q)),
+                pr (pr D ↑i) (pr E ↑j) ∈ CmpS standard ↔ LogicUnity.CrossRepo.MainMeasStr.cmpT ((P, ↑i), Q, ↑j) = true
+@wo_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D L : Set ℕ}, Cod X c D L → (WO D L ↔ WellFoundedLT X)
+@good_true : ∀ {X : Type} [inst : LinearOrder X] {c : X → ℕ} {D L : Set ℕ},
+  Cod X c D L → Function.Injective c → (GoodO D L ↔ LogicUnity.CrossRepo.MainMeasStr.Good X)
+bsig2_std : BSig2 standard
+@rec_ex : ∀ {𝔐 : Model} [RCA0 𝔐] {R : Model.N 𝔐 → Model.N 𝔐 → Model.N 𝔐 → Prop},
+  (Sig0 𝔐 fun v => R (v 0) (v 1) (v 2)) →
+    ∀ {P : Model.N 𝔐 → Prop},
+      (Sig0 𝔐 fun v => P (v 0)) →
+        ∀ {a : Model.N 𝔐},
+          P a →
+            (∀ (n y : Model.N 𝔐), P y → ∃ y', P y' ∧ R n y y') →
+              ∃ F,
+                ∃ (f : IsFun F),
+                  IsFun.val f 0 = a ∧ ∀ (n : Model.N 𝔐), P (IsFun.val f n) ∧ R n (IsFun.val f n) (IsFun.val f (n + 1))
+@sort_ex : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {D L : Set (Model.N 𝔐)},
+  Lin D L →
+    ∀ {P : Model.N 𝔐 → Prop},
+      (Sig0 𝔐 fun v => P (v 0)) →
+        (∀ (x : Model.N 𝔐), P x → x ∈ D) →
+          ∀ (b : Model.N 𝔐), ∃ e, Tup D L (len e) e ∧ ∀ (z : Model.N 𝔐), (∃ i < len e, ent e i = z) ↔ z < b ∧ P z
+@exists_seq : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {R : Model.N 𝔐 → Model.N 𝔐 → Prop},
+  (Sig0 𝔐 fun v => R (v 0) (v 1)) →
+    ∀ (n : Model.N 𝔐), (∀ i < n, ∃ y, R i y) → ∃ s, IsSeq s ∧ len s = n ∧ ∀ i < n, R i (ent s i)
+@ca_iff_ranges : ∀ {𝔐 : Model} [RCA0 𝔐],
+  SigmaCA 𝔐 ↔
+    ∀ (F : Set (Model.N 𝔐)) (f : IsFun F),
+      Function.Injective (IsFun.val f) → {y | ∃ x, IsFun.val f x = y} ∈ Model.sets 𝔐
+'LogicUnity.CrossRepo.WeakBase.Std.cmp_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.ax_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.keeps_true' depends on axioms: [propext, Classical.choice, Quot.sound]
