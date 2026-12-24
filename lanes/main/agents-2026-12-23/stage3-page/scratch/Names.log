@@ -60,19 +60,17 @@ LogicUnity.CrossRepo.PlainMeas.maps_elementary_card : LogicUnity.CrossRepo.Plain
                         ![LogicUnity.CrossRepo.MainCoitPart.SIter.cst hE H I
                             (LogicUnity.CrossRepo.MainCoitPart.kapL c V hE)]
 'LogicUnity.CrossRepo.MainCoitPart.Cert.exists_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
-@LogicUnity.CrossRepo.MainCoitPart.Sam.levels_disagree : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
+@LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_ae : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
   [inst_1 : WellFoundedLT Ω] (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
-  (∀ y ⊆ (Ordinal.type fun x1 x2 => x1 < x2).toZFSet.prod (Ordinal.type fun x1 x2 => x1 < x2).toZFSet,
-      ∃ a, y ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U) a) →
-    ∃ ξ < Ordinal.type fun x1 x2 => x1 < x2,
-      Ordinal.omega0 ≤ ξ ∧
-        ∃ W d W' d',
-          LogicUnity.CrossRepo.MainCoitPart.Sam.SmL W ξ d ∧
-            LogicUnity.CrossRepo.MainCoitPart.Sam.SmL W' ξ d' ∧
-              ∃ y ⊆ ξ.toZFSet,
-                y ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev W d ∧
-                  y ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev W' d' ∧ y ∈ W ∧ y ∉ W'
-'LogicUnity.CrossRepo.MainCoitPart.Sam.levels_disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+  {x |
+      ∃ W d W' d',
+        LogicUnity.CrossRepo.MainCoitPart.Sam.SmL W (LogicUnity.CrossRepo.MainCoitPart.place x) d ∧
+          LogicUnity.CrossRepo.MainCoitPart.Sam.SmL W' (LogicUnity.CrossRepo.MainCoitPart.place x) d' ∧
+            LogicUnity.CrossRepo.MainCoitPart.LongC (LogicUnity.CrossRepo.MainCoitPart.place x) d ∧
+              LogicUnity.CrossRepo.MainCoitPart.LongC (LogicUnity.CrossRepo.MainCoitPart.place x) d' ∧
+                ∃ y, LogicUnity.CrossRepo.MainCoitPart.Dis.Dgr W d W' d' y} ∈
+    U.U
+'LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.MainCoitPart.Sam.not_initial : ∀ {W W' : Set ZFSet.{u_1}} {d d' : Ordinal.{u_1}}
   {y : ZFSet.{u_1}},
   y ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev W d →
@@ -83,6 +81,22 @@ LogicUnity.CrossRepo.PlainMeas.maps_elementary_card : LogicUnity.CrossRepo.Plain
               LogicUnity.CrossRepo.MainCoitPart.Rel.Lev W a = LogicUnity.CrossRepo.MainCoitPart.Rel.Lev W' a ∧
                 ∀ y ∈ LogicUnity.CrossRepo.MainCoitPart.Rel.Lev W a, y ∈ W ↔ y ∈ W'
 'LogicUnity.CrossRepo.MainCoitPart.Sam.not_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_countable : ∀ {Ω : Type u_1} [inst : LinearOrder Ω]
+  [WellFoundedLT Ω] (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω),
+  ∃ ξ,
+    Ordinal.omega0 < ξ ∧
+      ξ.card ≤ Cardinal.aleph0 ∧
+        ∃ W d W' d',
+          LogicUnity.CrossRepo.MainCoitPart.Sam.SmL W ξ d ∧
+            LogicUnity.CrossRepo.MainCoitPart.Sam.SmL W' ξ d' ∧
+              LogicUnity.CrossRepo.MainCoitPart.LongC ξ d ∧
+                LogicUnity.CrossRepo.MainCoitPart.LongC ξ d' ∧
+                  ∃ y, LogicUnity.CrossRepo.MainCoitPart.Dis.Dgr W d W' d' y
+'LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LogicUnity.CrossRepo.PlainMeas.agree_from_plus : LogicUnity.CrossRepo.PlainMeas.AgreeFromPlus
+'LogicUnity.CrossRepo.PlainMeas.agree_from_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
 LogicUnity.CrossRepo.PlainMeas.small_level : LogicUnity.CrossRepo.PlainMeas.SmallLevel
 'LogicUnity.CrossRepo.PlainMeas.small_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 @LogicUnity.CrossRepo.PlainMeas.no_normal_countable : ∀ {κ : Ordinal.{u_1}},

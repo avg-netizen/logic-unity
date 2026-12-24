@@ -14,6 +14,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdConst
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchPrdDef
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrCore
 import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrTab
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitDisCtb
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitElemFail
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamDiag
 import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamUnif
@@ -37,6 +38,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasPrdFour
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumComp
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumName
 import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumOrder
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainDisProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterProof
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainIterUnique
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJJump
@@ -85,10 +87,14 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 #print axioms LogicUnity.CrossRepo.PlainMeas.maps_elementary_card
 #check @LogicUnity.CrossRepo.MainCoitPart.Cert.exists_bad
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Cert.exists_bad
-#check @LogicUnity.CrossRepo.MainCoitPart.Sam.levels_disagree
-#print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.levels_disagree
+#check @LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_ae
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_ae
 #check @LogicUnity.CrossRepo.MainCoitPart.Sam.not_initial
 #print axioms LogicUnity.CrossRepo.MainCoitPart.Sam.not_initial
+#check @LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_countable
+#print axioms LogicUnity.CrossRepo.MainCoitPart.Dis.levels_disagree_countable
+#check @LogicUnity.CrossRepo.PlainMeas.agree_from_plus
+#print axioms LogicUnity.CrossRepo.PlainMeas.agree_from_plus
 #check @LogicUnity.CrossRepo.PlainMeas.small_level
 #print axioms LogicUnity.CrossRepo.PlainMeas.small_level
 #check @LogicUnity.CrossRepo.PlainMeas.no_normal_countable

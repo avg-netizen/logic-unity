@@ -7,6 +7,7 @@ U is a normal measure on all subsets of a well-order of type κ, V = `fam U` its
 ## Assumed, open, weak
 
 1. **The counterexample and the two generated levels assume that each subset of κ × κ is in some L_a[V].** This holds when every set is in L[V]. That the assumption can be dropped is [hand] (section 2); no second reader.
+   *Added later:* for the counterexample the assumption is no longer needed [Lean]: `Dis.levels_disagree_ae`, `../disagree-plain/NOTE.md`. For `levels_two` it stays.
 2. The counterexample is an existence statement by contradiction. ξ < κ is not named, and neither are the levels or the set y on which they disagree. That the disagreement occurs at κ itself is not proved.
 3. **Uniqueness of levels with names without `Unif` is open.** `Unif` cannot be shown for all such levels (section 3), so the hypothesis of `ptw_kap_unique` stays. No counterexample to uniqueness without it is known to me.
 4. No condition is proved that is equivalent to comparability for two given small levels.
