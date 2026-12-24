@@ -12,7 +12,7 @@ import LogicUnity.CrossRepo.GeminiRankWidthFiveCompression
 * `kept_ranked`, `node_ranked`, `ribbon_ranked`, `ribbon_ranked'`, `paint_ranked`: five of them have a rank; no value is given.
 * `same_…`, `next_…`, `twin_rank`: some tapes have equal ranks, or ranks that differ by 1 (the tape of `twin_rank` is not one of the 85).
 * `above_two`, `above_all`: if S(2,3,4,5)(0,1,4,5,6) has a rank, it is at least that of `Stages.startTape 2`; if S(2,3,4,5)(2,3,4,5,6) has one, it is at least that of every
-  `Stages.startTape k`.
+  `Stages.startTape k`. Both have one: `unit_ranked` in `RoadRankThreeLeft`, `above_ranked` in `RoadRankTopEntries`, later.
 
 This is no statement on all tapes of width 5.
 -/

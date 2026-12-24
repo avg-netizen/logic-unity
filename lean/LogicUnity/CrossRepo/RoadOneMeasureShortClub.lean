@@ -4,12 +4,12 @@ import LogicUnity.CrossRepo.RoadOneMeasureShort
 # One measure: a short first level on κ < κ', if a club of critical points is in L[V']
 
 Setting of `RoadOneMeasureShort`: θ = κ' is an uncountable regular cardinal, L_e[C] the iterate of length θ of a short level, C = `clubSets θ`, and V' a normal measure on θ at a length from θ⁺ of L[V'] on.
-`Guides θ e E`: E is a closed unbounded subset of θ, and every set of C in L_e[C] contains all elements of E from some point on. The set of the critical points of the iteration is meant; that it guides is not proved here in these terms.
+`Guides θ e E`: E is a closed unbounded subset of θ, and every set of C in L_e[C] contains all elements of E from some point on. The set of the critical points of the iteration is meant; that it guides is `crit_tail` in `RoadOneMeasureInside`, later.
 
 * **`club_large`**: a closed unbounded subset of θ in L_d[V'] is in V', if V' is normal at the limit d > θ.
 * **`level_of_guide`**: if some E in a level L_d[V'] guides, then L_e[C] = L_e[V'], and C and V' agree there. **`short_of_guide`**: so the iterate of the short level is L_e[V'], with κ ↦ θ, and the second level is not moved.
 
-Not proved: that such an E is in L[V'].
+Not proved here: that such an E is in L[V']. Later: `crit_set` in `RoadOneMeasureInside`, if the short level is in L[V'], and `short_normal` in `RoadOneMeasureNormalShort`, if V is normal at a length from κ⁺ of L[V] on.
 -/
 
 namespace LogicUnity.CrossRepo.PlainMeas

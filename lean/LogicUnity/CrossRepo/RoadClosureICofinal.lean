@@ -5,7 +5,8 @@ import LogicUnity.CrossRepo.RoadClosureIHead
 
 This does not decide `S = K`, and it does not make this case smaller. `eq_iff_heads_kept` is the form of
 `RoadClosureIHead.eq_iff_core_heads_kept` for every positive core S, with or without a last cut: only heads
-that are positive cores, or have S as second next positive stage, are to be tested.
+that are positive cores, or have S as second next positive stage, are to be tested, besides the rows with
+all points from S on (they are part of `Late`).
 
 Suppose that cuts are cofinal below S. Call a row `ys ++ [S]` *broken* if it is false but `ys ++ [y]` is
 true for y arbitrarily late below S. For g late enough, the rows over F that change under `low g` are
@@ -181,7 +182,8 @@ theorem changed_gains (v : CutLimit S) (F : Finset Ω) : ∃ t < S, ∀ g, Late 
     (v.positive reg (signed_stage_cofinal reg))⟩ le_rfl yS b.1.below).mp a)
   exact ⟨f,of_not_not fun a => n (iff_of_false f a)⟩
 
-/-- **All late copies change the same rows.** For a last cut nothing like this is proved. -/
+/-- **All late copies change the same rows.** For a last cut this is not proved; there, if S < K, one fixed
+row changes under copies arbitrarily late below S (`GeminiClosureILastCutHeads.posCore_lastCut_changed_row`). -/
 theorem late_same (v : CutLimit S) (F : Finset Ω) : ∃ t < S, ∀ g g', Late reg F t g → Late reg F t g' →
     ∀ xs l, (∀ x ∈ xs, x ∈ F) → ((Fact xs l ↔ Fact (xs.map (low reg g)) l) ↔
       (Fact xs l ↔ Fact (xs.map (low reg g')) l)) := by

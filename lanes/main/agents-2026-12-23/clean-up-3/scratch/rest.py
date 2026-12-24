@@ -1,8 +1,8 @@
-# rest.py [write]: the sixth root file RoadRootRest.lean: end modules among the committed modules Road*.lean outside the five tracks of check-gemini-3/scratch/roots.py.
+# rest.py [write] (changed by integrate-gemini-2 and clean-up-4): the sixth root file RoadRootRest.lean: end modules among the committed modules Road*.lean outside the five tracks of check-gemini-3/scratch/roots.py.
 import re,sys,os,subprocess,json,collections
 os.chdir('/home/other/storage/projects/palace2/projects/logic-unity'); D='lean/LogicUnity/CrossRepo/'
-OUT={'RoadFiniteProofOrder':'does not compile','RoadClosureICofinal':'in work when this file was made'}
-X=['GeminiClosureEFirstLimit','GeminiClosureELimitWalls']   # filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2)
+OUT={'RoadFiniteProofOrder':'does not compile'}
+X=['GeminiClosureEFirstLimit','GeminiClosureELimitWalls','GeminiClosureILastCutHeads','GeminiRecoverTwoPoints','GeminiWitnessForwardFirstCase','GeminiWitnessForwardSplitBoundComplete']   # filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2 and -3)
 mods={}
 for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','lean/LogicUnity'],capture_output=True,text=True,check=True).stdout.split('\n'):
     if p.endswith('.lean'): mods[p[5:-5].replace('/','.')]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)

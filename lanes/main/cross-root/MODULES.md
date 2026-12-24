@@ -1129,10 +1129,15 @@ Each of the ten was compiled once without the import, without an error. Nothing 
 
 ## 5. The other modules, all tracks
 
-Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 839 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-3/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here. Left out: `RoadClosureICofinal`, in work when the list was made.
+Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. This section lists the 886 other modules `Road*.lean`, one line each: the title in the head of the file and the first theorem or definition named there. It is made by `lanes/main/agents-2026-12-23/clean-up-4/scratch/modules.py`; what rests on these modules is not computed. "+" means: added after 24 December, 11:27. Whose draft or operations a module uses is said for the modules with "+", and for a few others, where the head of the file or a note says it; some modules of the last part, from before 22 December, may be by other agents. For what is by Gemini or Dot among the *imports*, see the heads of the root files `RoadRoot*.lean`; these build whole tracks, `RoadRootRest` the modules outside the five tracks, and are not listed here.
 
-### 5.1 CROSS-ROOT without one measure and Track A (27)
+### 5.1 CROSS-ROOT without one measure and Track A (47)
 
+- **`BackBlocks`** + Blocks that go back over a call by rule 5. `BlkX.block`
+- **`BackBlocksCls`** + The class `OrdB`, with blocks that go back over rule 5. `inB_halts`
+- **`BackBlocksNames`** + Names for the blocks that go back over rule 5. `nameF`
+- **`CallsOnly`** + What a program can find from the calls alone. `no_program`
+- **`CallsOnlyTapes`** + From the calls alone, for the names of tapes. `no_names`
 - **`EpsLow`** + A table of blocks for the epsilon numbers below ζ₀. `zetaTab_all` *(on a draft by Gemini; blocks by Dot)*
 - **`EpsLowNames`** + The table below ζ₀ is computable; what the joined table gives. `zetaTab_computable`
 - **`EpsNext`** + The first epsilon number above C. `next_least`
@@ -1144,6 +1149,9 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`EpsZetaNames`** + The table from ζ₀ up to ζ_ω is computable; the joined table. `zetaOmTab_spec`
 - **`LeastFour`** + The ranks of the valid tapes with at most four rows; 5 is the least number of rows for ε₀. `four_ranks`
 - **`LeastFourTri`** + A class of tapes with rows of five entries, all with a rank. `Tri.ranked`
+- **`LimitEntries`** + The entries of limit tapes that leave the class, and the class `OrdJ`. `farP_shape`
+- **`LimitEntriesCalls`** + Which calls stay in the class `OrdE`. `OrdJ.toE`
+- **`LimitEntriesNames`** + Names for blocks with ε-jumps. `end_eq`
 - **`MainOrdParCopy`** Minimal solutions over fixed seeds are minimal copies.
 - **`MainOrdParDef`** Systems with parameters. `pullN`
 - **`MainOrdParMain`** Systems with parameters: solvability does not depend on them. `solvP_iff`
@@ -1158,6 +1166,18 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainOrdSysPull`** A solvable system has a solution below ω^(ω^(J+1)).
 - **`MainStageThreeGame`** The filter game: easy cases, and what the one strategy says. `one_step`
 - **`MainStageThreePat`** Stage 3: what decomposed patterns keep. `copies_iff`
+- **`NamesCtoA`** + From names for `OrdC` to names for `OrdA`. `namesC_iff_mul_pow`
+- **`NamesCtoAWide`** + Names for `OrdC` give names for `OrdA`. `namesA_iff_namesC`
+- **`NamesMore`** + Names under operations: the general theorem. `OpOk.cls`
+- **`NamesMoreB`** + From names for `OrdC` to names for `OrdB`, and for every class that is built in the same way. `namesB_iff_namesC`
+- **`NamesMoreMain`** + What the main question asks beyond the classes. `names_iff_finds`
+- **`NamesOrdELaw`** + Closed forms for the closing rows after words of steps. `cap_law`
+- **`NamesPhiOm`** + The table below φ(ω,0) and the class `OrdA`. `namesA_of_phiOm_gap`
+- **`OrdETest`** + A test for the blocks with closing rows after words of steps. `tst_in`
+- **`OrdETestComp`** + The test for `OrdE` as one partial recursive function. `ordE_test`
+- **`OrdETestOut`** + Tapes outside `OrdE`. `outT_spec`
+- **`OutsideFour`** + Words of steps after any block, and their closing rows. `Law.cap`
+- **`SevenRows`** + The tape with seven rows outside `OrdA` has a name, and why it is outside. `seven_name`
 - **`ThirdCall`** + One call into the recursive class, the count. `M_grows`
 - **`ThirdCallRows`** + One call into the recursive class, flat or not. `one_call`
 
@@ -1595,7 +1615,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`MainTrackTwrProgram`** A program for the rule. `run_read`
 - **`MainTrackTwrRule`** The rule on finite diagrams for the towered action. `Tower.map_id`
 
-### 5.7 RCA₀ and stronger theories (WEAK BASE) (297)
+### 5.7 RCA₀ and stronger theories (WEAK BASE) (299)
 
 - **`RoadWeakBaseBasOrd`** Tapes over any base step, part 3: the order of the canonical tapes, in every model of RCA₀. `tp_lin`
 - **`RoadWeakBaseBasRead`** Tapes over any base step, part 2: unique reading over the step S, in every model of RCA₀. `unique_reading`
@@ -1738,6 +1758,8 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseKruKt`** Kruskal's theorem for branching degree at most three, KT(Σ), and the canonical codes. `kt_of_ktl`
 - **`RoadWeakBaseKruStd`** Kruskal's theorem with labels on the standard numbers.
 - **`RoadWeakBaseKruTree`** Ordered trees with labels in a quasi-order, their embedding, and the principle of Kruskal for a bounded branching degree. `kem_printed`
+- **`RoadWeakBaseKswSen`** + A symbol with two exchangeable places, part 2: the sentence, and derivations in RCA₀. `swSent`
+- **`RoadWeakBaseKswSrc`** + A symbol with two exchangeable places, part 1: canonical sources with sorted sums, in every model of RCA₀. `exm_nn`
 - **`RoadWeakBaseKtcLow`** The case of Kruskal's theorem, part 4: from recognized tapes to terms, in every model of RCA₀. `G_leg`
 - **`RoadWeakBaseKtcSen`** The case of Kruskal's theorem, part 5: the sentences, and derivations in RCA₀. `ntSent`
 - **`RoadWeakBaseKtcTree`** The case of Kruskal's theorem, part 1: small signatures, and trees of sources as terms of a small signature, in every model of RCA₀. `Nt`
@@ -1895,7 +1917,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadWeakBaseUrdRow`** Unique reading, part 2: the first entries in the rows of a source, in every model of RCA₀ (section 1 of the proof). `fr_RR`
 - **`RoadWeakBaseUrdSum`** Unique reading, part 3: the sum of a word depends only on its links and on the values that its letters name (U.7), in every model of RCA₀. `sum_eq`
 
-### 5.8 Mixed (53)
+### 5.8 Mixed (55)
 
 - **`RoadMixedCostChain`** MIXED, COST 1: the sum written by a word is not longer than the word. `Pay.process`
 - **`RoadMixedCostCompare`** MIXED, COST 3: the comparison makes at most quadratically many calls. `nE_le`
@@ -1915,6 +1937,7 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedFastTape`** MIXED, FAST 6: canonical tapes and comparison of tapes in polynomial time.
 - **`RoadMixedFastWord`** MIXED, FAST 2: the parser without a search for lengths. `wordD`
 - **`RoadMixedItc`** Copies of tapes among critical names, along iterations. `copy_iff`
+- **`RoadMixedLeastSeven`** + The seed: place 7 of a least chart, given place 6. `seven_iff`
 - **`RoadMixedLeastSix`** + The shortest Mixed tape, and the first address of a least chart that is not known. `shortest_iff` *(two statements first written in a draft by Gemini, the proofs are separate)*
 - **`RoadMixedMinimaAnchor`** Anchor 2: every triple from 2 through a middle at least 4 ends at or above 256.
 - **`RoadMixedMinimaLeftover`** Every chart of the stem ends at 256 or above.
@@ -1946,15 +1969,17 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadMixedRowsProg`** Covering of canonical Mixed tapes by a map of row positions, part 10: a program. `rem_iff`
 - **`RoadMixedRowsRun`** Covering of canonical Mixed tapes by a map of row positions, part 6: Lemma S, the reader on described rows. `run_ct`
 - **`RoadMixedRowsValue`** Covering of canonical Mixed tapes by a map of row positions, part 3: the forest of an expression, and Theorem 1 on forests. `le_of_inc`
+- **`RoadMixedSeedCriterion`** + The seed: places 8 to 10, and when it has a least chart. `least_iff_all`
 - **`RoadMixedSetBeg`** Mixed sets, part 4: beginnings, and why no condition place by place describes the Mixed sets. `beginning`
 - **`RoadMixedSetDef`** Mixed sets, part 2: the definition, and what it depends on. `mixedSet_same`
 - **`RoadMixedSetFit`** Mixed sets, part 3: a chart does not show its tape. `outside`
 - **`RoadMixedSetLink`** Mixed sets, part 1: rows that follow from rows. `link`
 
-### 5.9 Other rows of the roadmap (43)
+### 5.9 Other rows of the roadmap (66)
 
 - **`RoadClosureETwoPins`** + One row of E with two fixed low pins. `two_wall`
 - **`RoadClosureEWalls`** + From one wall of E to a larger one. `wall_add`
+- **`RoadClosureICofinal`** + Cuts cofinal below S: a changed row is one row with a single high point, the same for all late copies.
 - **`RoadClosureICore`** + A failure of `S = K` with a last cut and `S` a positive core: one gained row. `last_cut_row` *(uses theorems by Dot and Gemini)*
 - **`RoadClosureIHead`** + Class I: a failure of `S = K` always shows at a head that is a positive core in [a, S). `eq_iff_core_heads_kept` *(uses theorems by Dot and Gemini)*
 - **`RoadELeast`** Parameter closure of `E` through least realizations: what the route needs, and where the second hypothesis can fail. `core_iff_low`
@@ -1967,13 +1992,35 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadFiniteProofSec`** FINITE PROOF, second reading: recursive predicates, and a fold in place of a nested recursion. `ex`
 - **`RoadFiniteProofUpChain`** FINITE PROOF, upper bound: the covering of recognized tapes is a pullback of the tree embedding.
 - **`RoadFiniteProofUpType`** FINITE PROOF, lower end: the order type of the canonical order is above ε₀.
+- **`RoadOneMeasureBelow`** + One measure: all short levels below θ, if some κ₀ < θ has a long measure. `clubs_in`
+- **`RoadOneMeasureBelowMap`** + Below a long measure on θ: the next cardinal of κ in L[V] is below θ. `plus_lt`
+- **`RoadOneMeasureInside`** + One measure: a short first level on κ < κ' that lies in L[V']. `crit_tail`
+- **`RoadOneMeasureInsideName`** + The order of the names of an iterate, inside L[V']. `rel_iff`
+- **`RoadOneMeasureInsideRec`** + Recursion along the ordinals inside L[V]. `rec_mem`
+- **`RoadOneMeasureInsideTruth`** + The product measures of a level as one recursion along ω. `tr_iff`
+- **`RoadOneMeasureInsideTuple`** + Tuples of ordinals below κ with increasing indices, as one set. `tp_set`
+- **`RoadOneMeasureNormalShort`** + One measure: a short first level on κ < κ', V normal up to κ⁺ of L[V]. `wf_all`
+- **`RoadOneMeasureNormalShortCol`** + The collapse of a set of L[V] is in L[V]. `collapse_mem`
+- **`RoadOneMeasureNormalShortRest`** + One measure: short levels that `short_normal` does not cover. `short_not_long`
+- **`RoadOneMeasureShort`** + One measure: a short first level on κ < κ', compared without moving the second level. `agree_iff_stationary`
+- **`RoadOneMeasureShortClub`** + One measure: a short first level on κ < κ', if a club of critical points is in L[V']. `club_large`
 - **`RoadRankAChain`** One limit row closes any copy chain of sound tail changes.
 - **`RoadRankADiagonal`** RANK (a): the Mixed height `H` is attained, so `R ≠ H`.
+- **`RoadRankAboveStarts`** + One tape above all starters. `floor_rank`
 - **`RoadRankBDecide`** RANK (b): the display calibration is a question about row width. `calibrated_iff`
 - **`RoadRankBNarrow`** Narrow tapes lie below the first point of every display.
 - **`RoadRankCForest`** RANK (c): the forest law. `forest_sound`
 - **`RoadRankCIterate`** The forest law as one hierarchy indexed by ordinals.
 - **`RoadRankCSix`** RANK (W) at row length 6: what the forest law yields. `tower_on`
+- **`RoadRankFiveRows`** + Tapes with five rows, all of length at most five: some that have a rank. `seat_one`
+- **`RoadRankLinkFrame`** + A frame for units "pair, then rows that aim at this pair". `good_pair`
+- **`RoadRankLinkFrameGrow`** + The call of a pair row over a root block and any tail. `grow_tail`
+- **`RoadRankLinkFrameLink`** + The tape `link` has a rank. `link_ranked`
+- **`RoadRankLinkFrameStart`** + From nested sites to the start. `units_ranked`
+- **`RoadRankThreeLeft`** + The three open tapes over S(2,3,4,5). `three_ranked`
+- **`RoadRankThreeLeftDouble`** + Doubling at width 5. `double`
+- **`RoadRankTopEntries`** + S(2,3,4,5)(2,3,4,5,6) has a rank. `five_starts`
+- **`RoadRankTopEntriesPlace`** + Places that also keep the history up to the root block. `face_no_copy`
 - **`RoadRecoverApply`** RECOVER: application does not change the finite patterns of a mover. `app_reflects`
 - **`RoadRecoverApplyFactors`** RECOVER: the finite patterns of a mover are those of its reduced mover. `along_observes`
 - **`RoadRecoverOne`** + RECOVER, one point: every two movers show the same patterns on one arbitrary point. `one_invariant`
@@ -1996,3 +2043,24 @@ Sections 1 to 4 describe the modules `RoadCrossRoot…` of 23 December, 15:30. T
 - **`RoadmapPins`** Preserve all old points of a competitor simultaneously, even if some of its later coordinates escape the pure order-two core. `keep`
 - **`RoadmapStep`** What the one-step inequality in REPLY actually tests. `test_iff`
 - **`RoadmapTriples`** Extra universal laws for canonical ternary reflection. `fixedPair`
+
+### 5.10 Results by Gemini, filed on 24 December after 14:47 (16)
+
+Statements checked by one of our sessions (N:integrate-gemini-1, -2, -3); the proofs by Lean. Earlier files `Gemini*` are not listed here.
+
+- **`GeminiClosureEFirstLimit`** CLOSURE on E: the first limit of walls that the older laws do not pass is no wall; where the next wall is. `next_wall_eq_l_add_D` *(row 26, N:integrate-gemini-1)*
+- **`GeminiClosureELimitWalls`** CLOSURE on E: the same step after every (ε₀·ω²)·n, and that it breaks down at ε₀·ω³. `not_wall_lOm_le_add_D` *(row 5, N:integrate-gemini-2)*
+- **`GeminiClosureILastCutHeads`** CLOSURE on I: the last cut with S a positive core, which facts a copy has to keep. `posCore_lastCut_eq_iff_kept` *(row 4, N:integrate-gemini-3)*
+- **`GeminiCrossRootEpsLevel`** Names up to φ(ω,0), a computable table of blocks. `names_tabPhiOm` *(row 25, N:integrate-gemini-1)*
+- **`GeminiCrossRootOmegaNonIsolated`** The rank of ω-pointers over certain bodies that are not isolated. *(row 7, N:integrate-gemini-2)*
+- **`GeminiCrossRootRestDecided`** `RestK` and `OrdR` are decided by a program. *(row 14, N:integrate-gemini-1)*
+- **`GeminiCrossRootRowOrderMonotone`** A well-quasi-order on `OrdA` along which the rank is monotone. *(row 18, N:integrate-gemini-2)*
+- **`GeminiMeasLongOrders`** One measure: one moving map with sums along longer orders. `one_mover_long_orders_equiv` *(row 21, N:integrate-gemini-2)*
+- **`GeminiMeasSmallClassAudit`** One measure: single steps of the program for one moving map; the theorem itself stays by hand. *(row 29, N:integrate-gemini-2)*
+- **`GeminiMeasThreeMovers`** One measure: three moving maps with sums, the reduction. `compile3_iff_nat` *(row 21, N:integrate-gemini-2)*
+- **`GeminiRecoverTwoPoints`** RECOVER: two points and unrelated movers, equivalent to equal tables for every n. `two_recover_iff_from_six` *(row 24, N:integrate-gemini-3)*
+- **`GeminiTrackAExactTransfer`** Track A: transfer between pairs, more settled pairs. `exactAt_root_0_11_iff_0_7` *(row 28, N:integrate-gemini-1)*
+- **`GeminiTrackAInvAndI2`** Track A: what transfer gives for i = 2. `no_rangeU_2_transfer_other_above_12` *(row 20, N:integrate-gemini-2)*
+- **`GeminiWeakBaseAnyStepCover`** WEAK BASE: covering statements without the condition on the first row. *(row 23, N:integrate-gemini-1)*
+- **`GeminiWitnessForwardFirstCase`** WITNESSES (F): the raised family at n = 4d, first cases. `not_triple_16_256_65536` *(row 8, N:integrate-gemini-3)*
+- **`GeminiWitnessForwardSplitBoundComplete`** WITNESSES (F): the three results that `GeminiWitnessForwardSplitBound` left unproved. *(row 8, N:integrate-gemini-3)*

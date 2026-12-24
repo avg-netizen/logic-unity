@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadOneMeasureNormalShort
 # One measure: short levels that `short_normal` does not cover
 
 `short_not_long`: if κ has a normal measure on all its subsets, there is a small level L_d[V'] at κ (well-founded iterates, V' normal for L_d[V']) such that no W with the same level, (L_d[W], ∈, W) = (L_d[V'], ∈, V'),
-is a normal measure at a length from κ⁺ of L[W] on. So `short_normal` does not apply to this level, also not with another W in place of V'. Nothing is said here on where its iterate goes.
+is a normal measure at a length from κ⁺ of L[W] on. So `short_normal` does not apply to this level, also not with another W in place of V'. Where its iterate goes: `short_other` in `RoadOneMeasureBelow`, later.
 -/
 
 namespace LogicUnity.CrossRepo.PlainMeas

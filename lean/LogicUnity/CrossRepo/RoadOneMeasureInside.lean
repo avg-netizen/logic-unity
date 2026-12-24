@@ -9,7 +9,7 @@ Setting of `RoadOneMeasureShort`: θ = κ' is an uncountable regular cardinal, V
 * **`crit_set`**: if L_δ[V] and V ∩ L_δ[V] are elements of levels of L[V'], for any V', then so is the set of the critical points above a given index. The iteration is not repeated inside L[V']; only the order of the names is used there.
 * **`short_inside`**: so if L_δ[V] and V ∩ L_δ[V] are in L[V'], then N is L_e[V'] with κ ↦ θ, and the second level is not moved.
 
-Not proved: that κ < κ' alone puts L_δ[V] into L[V'].
+Not proved: that κ < κ' alone puts L_δ[V] into L[V']. Later `short_sets` in `RoadOneMeasureNormalShort`: it is so if V is normal at a length from κ⁺ of L[V] on, and δ < κ⁺ of L[V].
 -/
 
 namespace LogicUnity.CrossRepo.PlainMeas

@@ -5,13 +5,13 @@ import LogicUnity.CrossRepo.GeminiRankWidthAllNarrowClosure
 # One tape above all starters
 
 `above` is the tape S(2,3,4,5)(2,3,4,5,6), with S = (0,1,2)(0,1,2,3)(0,1,2,3,4). `RoadRankFiveRows.above_all`: if it has a rank, this rank is at least that of every
-`Stages.startTape k`. Whether it has one stays open here. Proved:
+`Stages.startTape k`. It has one: `above_ranked` in `RoadRankTopEntries`, later; the statements here that assume it hold there. Proved:
 
 * `floor_rank`: the tape S(2,3,4,5)(0,1,2,4,5,6)/3, which the run of `above` passes, has a rank, the supremum of the ranks of the starters. It has a row of length 6.
 * `six_above`: so this supremum is a rank at width 6, and at width 6 the supremum of the ranks is larger by at least ω, over all valid tapes by at least ε₀.
 * `above_iff`: `above` has a rank exactly if the limit tape at the end of its run has one, and it is the same.
 * `five_above`: if `above` has a rank, the supremum at width 5 is larger than that of the starters by at least ω.
-* `link_ranked`: if `above` has a rank, then so has `link`, which has seven rows: `floor` and after it S(2,3,4,5) from its third row on. No theorem was found that gives `link` a rank.
+* `link_ranked`: if `above` has a rank, then so has `link`, which has seven rows: `floor` and after it S(2,3,4,5) from its third row on. Later `RoadRankLinkFrameLink.link_ranked`: `link` has a rank.
 * `above_of_available`: with displays of every finite size it has a rank.
 -/
 namespace LogicUnity.CrossRepo.RoadRank.AboveStarts

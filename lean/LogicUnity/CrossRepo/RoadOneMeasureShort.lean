@@ -10,7 +10,7 @@ sets that contain a closed unbounded subset of θ, and κ goes to θ (`limit_ult
 * **`level_iff_stationary`**: for δ' ≥ θ⁺ of L[V']: N is isomorphic to L_e[V'], with κ ↦ θ, exactly if every element of V' in L_e[V'] is stationary.
 * **`short_first`**: the two together, for the iterate of a short level. **`measure_stationary`**: a normal measure on all subsets of θ has only stationary elements; this is how `short_to_measure` fits in.
 
-Not proved: that the elements of V' in L_e[V'] are stationary, without a measure on all subsets of θ. Not covered: κ' that is not a regular cardinal. No statement for iterates that are not well-founded.
+Not proved: that the elements of V' in L_e[V'] are stationary, without a measure on all subsets of θ; later `clubs_in` in `RoadOneMeasureBelow` proves it if some κ₀ < θ has a long measure. Not covered: κ' that is not a regular cardinal. No statement for iterates that are not well-founded.
 -/
 
 namespace LogicUnity.CrossRepo.PlainMeas

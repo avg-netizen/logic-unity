@@ -415,7 +415,7 @@ theorem narrow_call {P Q : Pat} (t : TreeIn Q) (v : Valid P) (h : Calc.Unary P Q
   obtain ⟨D,g⟩ := Option.isSome_iff_exists.mp g
   exact call_two (s.reads g).block.linked (by omega) v h n
 
-/-- The exact bound of `ThirdOn` for one call, from `L = 22` on, under the hypothesis that the class has no row of 7 entries at these ranks. -/
+/-- The exact bound of `ThirdOn` for one call, from `L = 22` on, under the hypothesis that `Q` has no row of 7 entries. -/
 theorem third_of_narrow {f : NONote} (h : Att (.low f)) (big : 16 ≤ wN eC f.1) {P Q : Pat} (t : TreeIn Q) (v : Valid P) (u : Calc.Unary P Q)
     (r : HasRankRaw P (ε_ f.repr)) (n : ∀ r ∈ Q, r.1.length ≤ 6) : 6+wN eC f.1+16 ≤ 3*P.length := by
   have a := (tapeS_good h).2.2.2 Q t (calls_rank (eps_not_succ _) (.single u) r)
