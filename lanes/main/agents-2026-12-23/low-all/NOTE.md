@@ -54,9 +54,9 @@ Library forms: `MainCoitPart.Lal.condensation_all`, `condensation_normal`, `cond
 
 ## 5. Checks
 
-- Official build of the seven modules: 3883 jobs, exit 0 (`scratch/build1.log`). No `sorry`, no `native_decide`, no new axioms. `scratch/Axioms.lean`: 20 theorems, each only propext, Classical.choice, Quot.sound (`scratch/Axioms.log`).
+- Official build of the seven modules: 3883 jobs, exit 0 (`scratch/build-summary.log`). No `sorry`, no `native_decide`, no new axioms. `scratch/Axioms.lean`: 20 theorems, each only propext, Classical.choice, Quot.sound (`scratch/Axioms.log`).
 - Kernel replay of the seven modules: exit 0 for all (`scratch/replay1.log`).
-- Step 0 (corrections 10 to 13 and three wrong comments): official build of the changed modules and all that import them, 3895 jobs, exit 0 (`scratch/build0.log`); kernel replay of the 34 rebuilt modules: exit 0 for all (`scratch/replay0.log`);
+- Step 0 (corrections 10 to 13 and three wrong comments): official build of the changed modules and all that import them, 3895 jobs, exit 0 (`scratch/build-summary.log`); kernel replay of the 34 rebuilt modules: exit 0 for all (`scratch/replay0.log`);
   name check of the stage 3 page: exit 0 (`../roadmap-short/scratch/Names.log`).
 
 ## 6. Suggested text for ROADMAP.md

@@ -1,0 +1,6 @@
+== build0.log
+3639:Build completed successfully (3895 jobs).
+3640:EXIT 0 ; PEAK anonymous memory of a descendant: 3036896 kB
+== build1.log
+3613:Build completed successfully (3883 jobs).
+3614:EXIT 0 ; PEAK anonymous memory of a descendant: 371764 kB
