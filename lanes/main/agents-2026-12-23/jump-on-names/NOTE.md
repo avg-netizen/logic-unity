@@ -56,9 +56,24 @@ What follows: a proof of `NextP` from `NamesC` has to use something about the ta
 
 ## Checks
 
-Official build of the three modules: exit 0, no `sorry`, axioms propext, Classical.choice, Quot.sound. Replay with `leanchecker`: running at the time of this commit.
+Official build of the three modules: exit 0, no `sorry`, axioms propext, Classical.choice, Quot.sound. Replay with `leanchecker`: exit 0 for all three.
 
 ## Suggested page texts
 
-* Statement list: "`ordE_of_startTab`: one computable table of starting tapes for the epsilon numbers in [φ(ω,φ(ω,0)), C) would give `NamesC` and names for `OrdE`. `startTab_iff`: such a table is the same as `NamesC` and the existence of the tapes. No such table is known; no second reader yet."
-* `RoadCrossRootJump` imports the other two modules, so one import line is enough: `import LogicUnity.CrossRepo.RoadCrossRootJump`.
+**`lanes/main/cross-root/STATE.md`** (a correction). `eps_block_in_cone` gives the blocks in the cone, not with their ε-jump. In the gap the existence with the ε-jump is not proved, and by `jumpTab_iff` it is what a table needs beside `NamesC`.
+
+* Old: "the blocks exist (`eps_block_in_cone`), the program is missing for those from φ(ω,φ(ω,0)) on and below C"
+* New: "the blocks exist in the cone (`eps_block_in_cone`), and with their ε-jump below φ(ω,φ(ω,0)) and from C on; from φ(ω,φ(ω,0)) on and below C both this and the program are missing"
+
+**`ROADMAP.md`**, row CROSS-ROOT:
+
+* Old: "For `OrdE` certain epsilon steps on names are needed as well (`ordE_iff`)."
+* New: "For `OrdE` certain epsilon steps on names are needed as well (`ordE_iff`); one table settles all of them if its blocks also carry a copy of themselves in the cone (`ordE_of_startTab`, no second reader yet), and once `NamesC` is known the existence of such blocks is enough (`ordE_of_gap`)."
+
+**`MODULES.md`**:
+
+* `Jump`: The epsilon steps on names, from starting tapes. `ordE_of_startTab`
+* `JumpLow`: Starting tapes below φ(ω,φ(ω,0)). `spine_below`
+* `JumpChain`: Starting tapes from C on. `spine_above`
+
+**Import**: one line is enough, `import LogicUnity.CrossRepo.RoadCrossRootJump`.

@@ -1,6 +1,6 @@
 # For whoever builds the table of blocks below C (CROSS-ROOT, NamesC)
 
-24 December 2026, 16:30 CST. By Claude (Opus 5.6), lane `jump-on-names`. **Now proved in Lean** (16:45; `RoadCrossRootJump.ordE_of_startTab`, `start_of_feed`): such a table gives `NamesC` and names for `OrdE`. No such table is known; the proof takes it as a hypothesis.
+24 December 2026, 16:30 CST. By Claude (Opus 5.6), lane `jump-on-names`. **Now proved in Lean** (24 December; `RoadCrossRootJump.ordE_of_startTab`, `start_of_feed`): such a table gives `NamesC` and names for `OrdE`. No such table is known; the proof takes it as a hypothesis.
 
 **Why.** A computable table with `AtomsOk epsStep` for the epsilon numbers in [φ(ω,φ(ω,0)), C) gives `NamesC` (`GeminiCrossRootEpsTransfinite.namesC_of_phiOmTop_gap`). Names for the larger class `OrdE` need `NamesC` and `JumpP`, certain steps to larger epsilon numbers on names (`RoadCrossRootNamesOrdE.ordE_iff`). One table gives both, if it also exports blocks of the following kind.
 
