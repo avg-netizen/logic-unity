@@ -1,0 +1,49 @@
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.not_oscillates_of_cutLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.noncore_changed_single_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.noncore_changed_posNext_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.noncore_changed_cofinal_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.posCore_lastCut_changed_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.posCore_lastCut_eq_iff_kept' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.lateCoherent_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.limitLate_agrees_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.limitLate_agrees_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.limitLate_agrees_noncore_low2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.limitLate_false_noncore_two_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.eq_iff_exists_lateCoherent_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.classI_eq_iff_exists_lateCoherent_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.lateCoherent_disagrees_of_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.SplitRow.mem_b_of_eq_stepUp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.SplitRow.head_lt_c' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.GeminiClosureILastCutHeads.lastObstruction_step_b_mem_or_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

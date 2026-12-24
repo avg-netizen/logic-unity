@@ -1,0 +1,54 @@
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.dot_residue_gt_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.dot_residue_eq_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.dot_floor_seed_residue_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.split_dot_retract_gt_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.split_low_gt_floor_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.floor_good_lift_residue_lt_bad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.cut_crossing_base_forces_triple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.good_cut_crossing_forces_top_break_triple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.good_cut_crossing_spawns_top_bad_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.good_cut_crossing_at_firstFork_spawns_bad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.no_good_cut_crossing_at_firstFork_of_no_top_break' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.top_break_cut_crossing_forces_prev_triple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.exists_firstBreak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.exists_firstSeedLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.firstFork_le_firstBreak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.firstBreak_dyadic_suffix_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.firstBreak_top_le_firstSeedLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBoundComplete.strict_separation_blocks_good_firstFork_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

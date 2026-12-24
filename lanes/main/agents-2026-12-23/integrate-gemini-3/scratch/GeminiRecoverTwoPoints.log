@@ -1,0 +1,39 @@
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_invariant_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_no_edge_iff_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_invariant_of_no_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_invariant_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_not_named_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.eqBandAtlas_of_two_recover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_transfer_of_eqBandAtlas_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_recover_of_eqBandAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_recover_iff_eqBandAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.eqBandAtlas_subset_of_atlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.eqBandAtlas_eq_through_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_invariant_below_gamma_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiRecoverTwoPoints.two_recover_iff_from_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

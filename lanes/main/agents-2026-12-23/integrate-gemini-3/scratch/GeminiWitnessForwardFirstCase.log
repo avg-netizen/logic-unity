@@ -1,0 +1,35 @@
+/home/other/storage/projects/palace2/projects/logic-unity/lanes/main/agents-2026-12-23/integrate-gemini-3/scratch/GeminiWitnessForwardFirstCase.lean:635:44: warning: exponent 257 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.not_triple_2_4_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.force_start_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.pairWord_four_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.triple_4_16_256' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.force_start_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.not_triple_16_256_65536' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.force_start_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.fork_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.firstFork_d2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.window_d2_vacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.bad_at_four_forces_firstFork' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardFirstCase.window_four_iff_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
