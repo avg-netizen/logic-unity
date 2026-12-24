@@ -1,6 +1,6 @@
 import re
 L='/home/other/storage/projects/palace2/projects/logic-unity/lean/LogicUnity/CrossRepo/'
-mods=['CoitCrdEnum','CoitCrdElem','CoitCrdCard','CoitCrdHold','CoitCrdUlt','CoitCrdDiag','CoitCrdLater','CoitCrdStage','CoitCrdRefl']
+mods=['CoitLowFull','CoitLowCond','CoitLowNormal','CoitLowTwo','CoitLowDom','CoitLowFirst','CoitLowLen','CoitLowBoth']
 out=[];n=0
 names=[]
 for m in mods:
