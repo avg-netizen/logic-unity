@@ -1,0 +1,23 @@
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.frame_four_dvd_sb
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.slice_precut_eq_sb
+LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.seedPreCut_bounds_sb._proof_1_2
+LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.seedPreCut_bounds_sb._proof_1_3
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.frame_four_dvd_sb._proof_1_1
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.slice_precut_eq_sb._proof_1_1
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.slice_action_sb._proof_1_1
+LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.seedPreCut_bounds_sb._proof_1_4
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.slice_action_sb._proof_1_2
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.slice_action_sb._proof_1_3
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.slice_action_sb
+_private.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.0.LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.returns_hit_cross_sb
+LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.seedPreCut
+LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.seedPreCut_bounds_sb._proof_1_1
+LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.seedPreCut_bounds_sb
+'CheckWitnessForward.F_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckWitnessForward.fork_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckWitnessForward.inside_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckWitnessForward.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckWitnessForward.good_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound.seedPreCut_bounds_sb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

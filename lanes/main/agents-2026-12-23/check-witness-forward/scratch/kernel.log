@@ -1,0 +1,4 @@
+bigrun: exit 0, peak 4817 MB
+leanchecker GeminiWitnessForwardWindow GeminiWitnessForwardFirstFork: exit 0
+bigrun: exit 0, peak 3124 MB
+leanchecker GeminiWitnessForwardSplitBound: exit 0
