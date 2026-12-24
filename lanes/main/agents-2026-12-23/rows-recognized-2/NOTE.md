@@ -6,13 +6,13 @@
 
 ## Weak or missing
 
-1. **No second reader** for the twelve modules.
+1. Second reader of the twelve modules: `../audit-combined-23/NOTE.md`, no error. Reader and writer are sessions of the same model.
 2. **Theorem A uses that the order of values is well-founded** (`exactLt_wf` of the library, whose proof uses ranks of expressions). Values are compared by their position in this order. So Theorem A with Theorem B is no new proof that the order is well-founded.
 3. The map keeps the order of the rows of F*, not that of the rows in the tape. Whether one can ask for both stays open.
 4. The reader (`readS`) reads the word of each piece again. It is a recursion, less elementary than the reader `read` for canonical tapes.
 5. `readS` is proved right on recognized tapes only. On other tables it returns some list, and nothing is said about it.
 6. On ℕ only. Nothing over RCA₀.
-7. Not in Lean: that ⊑* is contained in ⊑ on canonical tapes, and that F* is there the old forest (hand and computation in the first note).
+7. On canonical tapes F* is the old forest, and ⊑* is contained in ⊑ and not equal to it: now in Lean, `RoadMixedRecogCan` (`../cover-bases/NOTE.md`), without a second reader.
 8. The program is proved right; its running time was not studied.
 
 ## Statements (module; name)
