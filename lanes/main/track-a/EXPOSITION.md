@@ -1,8 +1,8 @@
 # Track A: four families, one set of laws, and what is not unified
 
-For a reader who knows Laver tables, or patterns of resemblance, or dilators, and nothing about this project. State of 23 December 2026.
+For a reader who knows Laver tables, or patterns of resemblance, or dilators, and nothing about this project. State of 24 December 2026.
 
-A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Known)* marks a fact from the literature that is not proved here. One file prints the type and the axioms of every name in brackets: `lanes/main/agents-2026-12-23/tower-orders/scratch/page/Names.lean`. Names with a star are in `Extra.lean` beside it: the numbers in the examples, and three small theorems of audit 19. The page makes no statement about consistency strength and claims no novelty.
+A name in brackets is a theorem or definition in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Known)* marks a fact from the literature that is not proved here. Two files print the type and the axioms of every name in brackets: `Names.lean` in `lanes/main/agents-2026-12-23/tower-orders/scratch/page/`, and for the names added later `PageA.lean` in `lanes/main/agents-2026-12-23/pages-read/scratch/`. Names with a star are in `Extra.lean` beside the first: the numbers in the examples, and three small theorems. The sentences were compared with the statements in Lean by two sessions that did not write them (`audit-combined-2` and `pages-read` in `lanes/main/agents-2026-12-23/`), both of one language model; no outside reader has gone through the page. The page makes no statement about consistency strength and claims no novelty.
 
 ## 1. The question
 
@@ -19,11 +19,11 @@ The charter of the project asks for "the single algebraic or categorical object"
 
 **Total F.** Let j generate the free left-distributive algebra on one generator. The *n-th Laver table* is the left-distributive operation on {1, …, 2ⁿ} with a·1 = a+1 for a < 2ⁿ and 2ⁿ·1 = 1. Laver's function F counts critical points; F(0), …, F(3) are 0, 1, 2, 4 *(known)*, and F(4) ≥ 22 *(computed from the tables with up to 2²² elements: `lanes/main/agents-2026-12-23/audit-combined-2/scratch/laver2.c`)*. It is total if and only if every word in j differs from the last element 2ⁿ in some table *(known: Dougherty and Jech)*. The second form is the hypothesis [`Leveled`]. It follows from the large cardinal axiom I3 *(known: Laver)*; no proof without large cardinals is known. **It is assumed in every statement below in which words occur.**
 
-**Words and critical points.** A *word* is built from j with application and composition. Under total F every word has a critical point, and these are numbered 0, 1, 2, …: the number of a word c is the largest n such that c is 2ⁿ, the last element, in the n-th table [`index`, `zero_iff`]. A word c sends the critical point n to the critical point of c·w, where w is a word with critical point n [`point_eq`]. This map is strictly increasing [`point_mono`], and it fixes n if and only if n is smaller than the number of c [`point_fixed`].
+**Words and critical points.** A *word* is built from j with application and composition. Under total F every word has a critical point, and these are numbered 0, 1, 2, …: the number of a word c is the largest n such that c is 2ⁿ, the last element, in the n-th table [`index`, `zero_iff`]. A word c sends the critical point n to the critical point of c·w, where w is any word with critical point n [`point_eq`, `index_app`]. This map is strictly increasing [`point_mono`], and it fixes n if and only if n is smaller than the number of c [`point_fixed`].
 
 *Example.* The generator sends 0, 1, 2 to 1, 2, 4 [`omit_zero`\*]. The word j·j sends 0, 1 to 0, 2 [`omit_one`\*].
 
-**Positions.** Let u₀ = j and uᵢ₊₁ = j·uᵢ, and let κᵢ be the critical point of uᵢ. So κ₀, κ₁, κ₂, κ₃ are the numbers 0, 1, 2, 4. The word uᵢ fixes κₖ for k < i and sends κₖ to κₖ₊₁ for k ≥ i [`slot_kappa`]. We read i as a *position*, and the action of uᵢ as "leave out position i".
+**Positions.** Let u₀ = j and uᵢ₊₁ = j·uᵢ, and let κᵢ be the critical point of uᵢ. The word uᵢ fixes κₖ for k < i and sends κₖ to κₖ₊₁ for k ≥ i [`slot_kappa`]. So, by the example, κ₀, κ₁, κ₂, κ₃ are the numbers 0, 1, 2, 4. We read i as a *position*, and the action of uᵢ as "leave out position i".
 
 **A family** [`Family`] consists of names, with equality, an order, an arrow for every word, an arrow "omission of i" for every position i, a name called *mark n* for every number n, a *support* (a set of positions) for every name, and a relation "z names the product of independent copies of x and y". The laws [`Laws`] are:
 
@@ -50,7 +50,7 @@ The profile of an ultrafilter is the limit of the products of its lists in the i
 
 *Example.* The mark 1 of `tables` is the sequence with the entries 2, 2, 6, 14 in the tables with 2, 4, 8, 16 elements [`edge_one`\*].
 
-**All four families have the laws** [`four_laws`]. How much this says depends on the family. In the first three, omission and support are *defined* by the words uᵢ, and the product is a theorem. For `critical` it is the other way round: the product is defined as the minimum, and the support is a theorem (audit 19).
+**All four families have the laws** [`four_laws`]. How much this says depends on the family. In the first three, omission and support are *defined* by the words uᵢ, and the product is a theorem. For `critical` it is the other way round: the product is defined as the minimum, and the support is a theorem.
 
 With literal equality of ultrafilters the laws fail, whatever the marks are [`literal_fails`].
 
@@ -60,7 +60,7 @@ With literal equality of ultrafilters the laws fail, whatever the marks are [`li
 
 This is weaker than it sounds. The statement for all four holds if and only if it holds for each one alone [`common_single`\*]. All these maps go *into* the critical names. Every family with the laws also contains the critical points, as its marks [`marks_in`\*]; so it lies between the critical points and the critical names.
 
-**Three of the four are equal.** In `pins`, `tables` and `idempotents` every name is a mark [`pins_marks`, `tables_marks`, `idempotents_marks`]. So these three are the same family up to equality of names [`three_same`]: the critical points, written in three ways. The critical points of any embedding algebra that satisfies Laver's laws, acting on a well-order, give the same family [`movers_same`].
+**Three of the four are equal.** In `pins`, `tables` and `idempotents` every name is a mark [`pins_marks`, `tables_marks`, `idempotents_marks`]. So these three are the same family up to equality of names [`three_same`]: the critical points, written in three ways. Take any algebra of nontrivial embeddings of a well-order, with application and composition, that satisfies Laver's laws, and one element j of it. The critical points of the words in this j give the same family [`movers_same`].
 
 **The way back is one open question.** Is every critical name over ℕ a critical point? In words that need no names: suppose that uᵢ and uᵢ₊₁ send the critical point n to the same place. Must n be a value of uᵢ on the critical points? [`Limit.Exact`, `exact_iff`] We do not know, and this page says no more about it. The following are equivalent to the answer yes:
 
@@ -78,7 +78,7 @@ Whether the critical predilator is a dilator, that is, gives a well-order over e
 
 ## 5. Patterns of resemblance
 
-We mean Carlson's pure patterns of order 2, with the relations ≤₁ and ≤₂. Every such pattern has a least copy in the ordinals [`patterns_occur`]. The ordinals in these copies are exactly those below a countable ordinal C [`core_is_segment`, `core_countable`]. A pattern with a chosen point names an ordinal below C; two names are equal if they name the same ordinal.
+We mean Carlson's pure patterns of order 2, with the relations ≤₁ and ≤₂. Every such pattern has a least copy in the ordinals [`patterns_occur`]. The ordinals in these copies are exactly those below a countable ordinal C [`core_is_segment`, `core_countable`]. A pattern with a chosen point names an ordinal below C, and each such ordinal has a name; two names are equal if they name the same ordinal.
 
 **What cannot hold.** Such a family never has all the laws, if its arrows preserve ≤₁ [`core_no_laws`]. The reason is short. If every name becomes a mark, some pair a ≤₁ b with a < b becomes a pair of marks m < n. A word with critical point n fixes mark m and moves mark n up, again and again. So mark m is ≤₁ all later marks [`related_marks`], and these pass every ordinal below C. But no ordinal below C is ≤₁ all larger ordinals below C [`core_wall`].
 
@@ -88,8 +88,8 @@ Whether the condition on ≤₁ is needed is open; it is not needed if the quest
 
 1. *Single points.* The marks are β, β+1, β+2, … for a suitable β, and all other points stay [`moved_frame`, `moved_keeps`]. For some β, a fixed point is ≤₁ all marks [`moved_related`].
 2. *A chain in ≤₁.* The marks are δ, δ·2, δ·3, … for one ordinal δ, and any two are related by ≤₁. The points behind a mark move with it [`chained_action`, `chained_keeps`]. This action has a rule on finite diagrams that does not mention ordinals [`rule_action`].
-3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. This action, too, has a rule on finite diagrams that does not mention ordinals [`tower_rule`]: behind each mark stands a finite pattern without a chain of n+2 points in the relation ≤₂, and it moves with the mark. These are exactly the patterns whose least copy lies below the first mark [`low_iff`]. A program decides for a given pattern with a chosen point whether some increasing map of the marks moves its name, and if so finds the diagram [`locate_iff`]. The diagram is cut out of the pattern without search; to decide whether the name moves, two names are compared, by a search that ends but for which no bound is computed.
-4. *Only the upper points of some pairs in ≤₂.* There are ordinals x < a < C such that the ordinals y < a with x ≤₂ y have no bound below a. Take the least such x [`foot`]. The marks are the first ordinals y > x with x ≤₂ y [`rung`]. No arrow moves x, and the omission of 0 moves every mark [`rising_action`]. The points behind a mark move with it. The ordinal x and the marks are only defined as least ordinals; no rule on finite diagrams is given here.
+3. *Pairs in ≤₂.* Now the marks are the multiples of another ordinal, chosen for a number n. Below the first mark there are chains of n+1 points in the relation ≤₂ [`block_chain`], and behind each mark there is a copy of the points below the first one, without 0 [`move_iff`, `post_wall`]. For n > 0 some pair in ≤₂ moves [`towered_action`, `towered_keeps`]. This action, too, has a rule on finite diagrams that does not mention ordinals [`tower_rule`]: behind each mark stands a finite pattern without a chain of n+2 points in the relation ≤₂, and it moves with the mark. These are exactly the patterns whose least copy lies below the first mark [`low_iff`]. A program decides for a given pattern with a chosen point whether some increasing map of the marks moves its name, and if so finds the diagram [`locate_iff`, `locate_some`]. The diagram is cut out of the pattern without search; to decide whether the name moves, two names are compared, by a search that ends but for which no bound is computed.
+4. *Only the upper points of some pairs in ≤₂.* There are ordinals x < a < C such that the ordinals y < a with x ≤₂ y have no bound below a. Take the least such x [`foot`]. The marks are the first ordinals y > x with x ≤₂ y [`rung`]. No arrow moves x, and the omission of 0 moves every mark [`rising_action`]. The points behind a mark move with it [`rising_act`, `go_at`]. The ordinal x and the marks are only defined as least ordinals; no rule on finite diagrams is given here.
 
 Infinitely many marks cannot be pairwise related by ≤₂, since chains in ≤₂ below C are finite [`two_chain`].
 
