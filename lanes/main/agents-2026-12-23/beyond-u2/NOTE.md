@@ -2,11 +2,11 @@
 
 ## Missing
 
-- **No reduction beyond U2 is proved.** In Lean there are only the notations and their sum (`RoadWeakBaseRamSum`) and what Section 4 lists.
+- **No sentence yet.** The reduction for the recommended system S + TI is proved in every model of RCA₀ (`ram_of_nd`, Section 4), but "S + TI has no derivation of ⊥" is not yet written as a formula of second-order arithmetic. So there is no "RCA₀ derives …" as for `nd_u2_prv`.
+- **The usual form is missing**: that the system with comprehension as axioms, and with the clauses for ≺, goes into S + TI. S + TI is a sequent system with set terms, a constant for each number, and a list V of further axioms. The clauses for ≺ are not written down; proved are three examples of valid axioms.
 - Every ordinal in the table without a named source is **from memory**, and so is each statement "system X is covered by transfinite induction up to a". No literature was opened for this note.
-- The recommended system does **not** contain the ω-jump, nor any set beyond the arithmetical ones. It says more about induction, not more about sets.
-- Sizes are estimates, measured against N:gentzen-sets (12 modules, 4,833 lines).
-- Nothing here says that the finite statement is independent of any system.
+- S + TI does **not** contain the ω-jump. It says more about induction than U2, not more about sets.
+- Nothing here says that the finite statement is independent of any system, or how strong S + TI is.
 
 ## 1. The candidates
 
@@ -15,7 +15,7 @@
 | system | ordinal | what the reduction needs beyond the library | size (gentzen-sets = 1) |
 |---|---|---|---|
 | U2 (stands) | φ(1,ε₀) | – | 1 |
-| **A.** U2 + transfinite induction for all formulas along each fixed proper initial segment of `NFV` | φ(1,0,0,0) | one rule, one function symbol for the order, three kinds of tree nodes; no new cut elimination. Sum and powers on all notations | about 0.6, mostly copied |
+| **A.** U2 + transfinite induction for all formulas along each fixed proper initial segment of `NFV` | φ(1,0,0,0) | one rule, one function symbol for the order, three kinds of tree nodes; no new cut elimination. Sum and powers on all notations | done but for the sentence and the usual form: 7 modules, 2,808 lines, most of them adapted by script |
 | **B.** closed under the ω-jump, induction for all formulas (ACA₀⁺ with full induction) | φ(2,ε₀); ACA₀⁺ itself φ(2,0) | set terms for the jumps X^(n); ranks ω·k+n, which may fall when a set term is put in; one more operator, for a cut of rank ω·k, with φ(0,2,·) | 0.6 to 1 |
 | **C.** jump hierarchies (ramified sets) along each fixed initial segment of notations | below φ(1,0,0,0), if the segment is | as B with ranks that are notations; operators E_ρ for each ρ, the step from β+ω^ρ to β with φ(0,ρ,·), by induction on ρ | 1 to 1.5, better after B |
 | **D.** autonomous progressions | Γ₀ | C, and a proof that each step's order is a well-order inside the system before | C and about 0.5 |
@@ -33,7 +33,7 @@ Sources in the project: ACA₀⁺ and X ↦ ε_X, N:names-order-type (Buriola–
 
 A has the best ratio. It is the only row that needs no new cut elimination, and it uses the whole of `phiSent`, where B uses only φ(2,ε₀). In the literature the arithmetical theorems of B, C, D, E and F are obtained from PA with transfinite induction along initial segments below the ordinal of the system. So A would cover their arithmetical part, but **by quotation only** (from memory); in Lean A says nothing about them.
 
-What A would say: RCA₀ proves that `phiSent` (so also `ndSent`, `gfSent`) implies: no contradiction is derivable in second-order arithmetic with comprehension for formulas without set quantifiers, induction for all formulas, and transfinite induction for all formulas along every proper initial segment of the notations below φ(1,0,0,0).
+What A says when it is finished: RCA₀ proves that `phiSent` (so also `ndSent`, `gfSent`) implies: no contradiction is derivable in second-order arithmetic with comprehension for formulas without set quantifiers, induction for all formulas, and transfinite induction for all formulas along every proper initial segment of the notations below φ(1,0,0,0).
 
 After A the next is B, then C. A and B share no work except the sum on all notations.
 
@@ -54,4 +54,30 @@ The rule itself becomes, for the value n of t: a true literal if not n ≺ N; el
 
 *The comparisons:* g(n) # δ ≺ f(n), for the cut; f(m) + 1 ≺ g(n) for m ≺ n, for W; f(n) ≺ f(N) for n ≺ N. All three are in Lean (Section 4). The height of quantifiers over sets of the rule is the larger one of d's and that of ∀y(y≺N → A(y)); that is finite, so nothing after this changes: the cuts are eliminated as in N:gentzen-sets.
 
-*Where that proof uses first argument 0:* in the sums and powers only (`Z1` in `RoadWeakBaseGtsSum`), and once at the end.
+*Where the proof for U2 uses first argument 0:* in the sums and powers only (`Z1` in `RoadWeakBaseGtsSum`), and once at the end.
+
+## 4. In Lean [Lean, no second reader yet]
+
+Seven modules `RoadWeakBaseRam*` (namespace `Ram`): official build, only the three usual axioms, kernel replay of each module.
+
+| module | content |
+|---|---|
+| `Sum` | sum, ω^(a+1), ε_(a+1) on all notations below φ(1,0,0,0); `ti_cut`, `tiJ_lt`, `tiJ_mono`: the three comparisons of Section 3 |
+| `Trm`, `Fml` | the language with χ and a constant for each number; `tru_Lt`, `tru_Nt`: s ≺ t is true exactly if it should be |
+| `Drv` | the system: `dTi`, the rule for transfinite induction (`der_ti`, `need_ti`); `dVx`, the axioms of the list V; `Val V`: V is valid |
+| `Tre` | the trees J(n), W(n) and the premises of W(n): `sT`, `sW`, `sU` |
+| `Red` | `step_ti`, `step`; **`s_of_phi`** |
+| `Sen` | **`ram_of_phi`, `ram_of_nd`**; `val_num`, `val_tr`, `val_irr` |
+
+**`ram_of_nd`**: if `ndSent` is true in a model of RCA₀, then in this model, for every list V of valid sequents, no derivation of S + TI with the axioms V has the empty end sequent. The model need not be standard: derivations, formulas and the notation N in the rule are those of the model.
+
+A sequent is valid if under each assignment one of its formulas is a true equation or inequation. A derivation uses finitely many axioms, so a list is enough.
+
+## 5. Next steps, in order
+
+1. The sentence: a formula for `Val` (it needs one for `ev`; those for `NFV` and `vLt` stand in `RoadWeakBaseLopSen`), then as `RoadWeakBaseGtsSen`. With a fixed list V the formula for `ev` is not needed.
+2. The clauses for ≺ as a list V, with pairs written by + and ·, and their validity.
+3. The usual form: as `RoadWeakBaseGtsDv`, `GtsHilFm`, `GtsHilDrv`, `GtsHilSen`, `GtsStd`, with TI for each notation as a further axiom scheme.
+4. Then B (the ω-jump). It can start from these modules.
+
+The scripts that made the modules from those for U2 are in `scratch/` (`mksum.py` to `mkred.py`); step 3 can be done in the same way.
