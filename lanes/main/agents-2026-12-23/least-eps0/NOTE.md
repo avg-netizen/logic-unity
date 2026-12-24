@@ -8,7 +8,7 @@
 - It is a side question: nothing of `MainQuestion` or of a blocked row follows. No blocked row was touched.
 - `LeastAll`, `LeastJoint` (a program for the least number of rows at every rank) and the least number for any other epsilon number stay open. `four_ranks` gives only that ε₁ and above need at least 5 rows; 7 rows are known for ε₁.
 - `FourExact` (are the 14 listed tapes in `OrdA`?) was not looked at. All 14 now have a rank, so the search for each of them ends (`Open.search_known`).
-- The modules do not use anything of Gemini. The ranks ω and ω^ω are read by the tape tool (`Tool.wide_yes`), whose proof uses filed modules of Dot; the rest does not need the tool.
+- Behind `leastEps0` and `four_ranks` stand 16 older modules of the list of modules ascribed to Gemini, in the proof only (N:read-3, section 1); `Tri.ranked` and `rank_low` use none. The ranks ω and ω^ω are read by the tape tool (`Tool.wide_yes`), whose proof uses filed modules of Dot; the rest does not need the tool.
 
 ## Statements
 
