@@ -1,0 +1,25 @@
+LogicUnity.CrossRepo.DotEClosureAnchorConcentration checked 23 declarations including 20 theorems
+LogicUnity.CrossRepo.DotEClosureAnchorFork checked 13 declarations including 10 theorems
+LogicUnity.CrossRepo.DotEClosureAnchorNative checked 17 declarations including 13 theorems
+LogicUnity.CrossRepo.DotEClosureAnchorRestore checked 5 declarations including 5 theorems
+LogicUnity.CrossRepo.DotEClosureAnchorSucc checked 27 declarations including 15 theorems
+LogicUnity.CrossRepo.DotEClosureCapDescent checked 8 declarations including 8 theorems
+LogicUnity.CrossRepo.DotEClosureCommonRootReflection checked 9 declarations including 7 theorems
+LogicUnity.CrossRepo.DotEClosureCommonRootRows checked 15 declarations including 13 theorems
+LogicUnity.CrossRepo.DotEClosureOriginBounds checked 11 declarations including 11 theorems
+LogicUnity.CrossRepo.DotEClosureOriginTree checked 14 declarations including 13 theorems
+LogicUnity.CrossRepo.DotEClosurePacketFrontier checked 8 declarations including 6 theorems
+LogicUnity.CrossRepo.DotEClosurePacketGeometry checked 43 declarations including 34 theorems
+LogicUnity.CrossRepo.DotEClosurePacketHorizon checked 49 declarations including 45 theorems
+LogicUnity.CrossRepo.DotEClosurePacketLayer checked 38 declarations including 32 theorems
+LogicUnity.CrossRepo.DotEClosurePacketNoJump checked 49 declarations including 39 theorems
+LogicUnity.CrossRepo.DotEClosurePacketSeed checked 87 declarations including 72 theorems
+LogicUnity.CrossRepo.DotEClosurePacketSweep checked 88 declarations including 83 theorems
+LogicUnity.CrossRepo.DotEClosurePacketTerminal checked 39 declarations including 35 theorems
+LogicUnity.CrossRepo.DotEClosurePinOriginLimit checked 13 declarations including 13 theorems
+LogicUnity.CrossRepo.DotEClosurePositiveOriginHeight checked 18 declarations including 13 theorems
+LogicUnity.CrossRepo.DotEClosureSubcapCover checked 25 declarations including 18 theorems
+LogicUnity.CrossRepo.DotEClosureSubcapSweep checked 115 declarations including 102 theorems
+LogicUnity.CrossRepo.GeminiCrossRootThirdJoint checked 195 declarations including 154 theorems
+LogicUnity.CrossRepo.GeminiWitnessForwardSplitBound checked 15 declarations including 14 theorems
+Passed 24 modules and 924 declarations including 775 theorems
