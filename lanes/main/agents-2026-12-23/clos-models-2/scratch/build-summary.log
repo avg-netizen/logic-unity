@@ -1,0 +1,5 @@
+info: LogicUnity/CrossRepo/RoadCrossRootMainBenchSheDef.lean:512:0: 'LogicUnity.CrossRepo.MainBench.lim_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogicUnity/CrossRepo/RoadCrossRootMainBenchSheDef.lean:513:0: 'LogicUnity.CrossRepo.MainBench.she_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4080/4080] Built LogicUnity.CrossRepo.RoadWeakBaseCltGood (2.4s)
+Build completed successfully (4080 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 279468 kB

@@ -1,0 +1,13 @@
+RoadWeakBaseCltLaw: exit 0, peak 2850 MB, 6 s, 01:21
+RoadWeakBaseCltAx: exit 0, peak 2844 MB, 6 s, 01:21
+RoadWeakBaseCltReal: exit 0, peak 2860 MB, 6 s, 01:21
+RoadWeakBaseCltDat: exit 0, peak 2862 MB, 6 s, 01:21
+RoadWeakBaseCltHull: exit 0, peak 2861 MB, 12 s, 01:22
+RoadWeakBaseCltOcc: exit 0, peak 2654 MB, 10 s, 01:22
+RoadWeakBaseCltRec: exit 0, peak 2857 MB, 17 s, 01:22
+RoadWeakBaseCltCmp: exit 0, peak 2863 MB, 14 s, 01:22
+RoadWeakBaseCltMin: exit 0, peak 2856 MB, 18 s, 01:23
+RoadWeakBaseCltTrue: exit 0, peak 3301 MB, 16 s, 01:23
+RoadWeakBaseCltOrd: exit 0, peak 2855 MB, 12 s, 01:23
+RoadWeakBaseCltGood: exit 0, peak 3326 MB, 12 s, 01:23
+END 01:23: 12 modules exit 0, 0 other
