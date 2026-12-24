@@ -1,0 +1,8 @@
+expressions 900 sums 900 [embedded, false]: {'A': [82881, 0], 'C': [207316, 0], 'B': [27388, 0], 'D': [123834, 0]}
+control, absolute stages: {'A': [106090, 3654], 'C': [230569, 305], 'B': [33790, 1250], 'D': [131136, 777]}
+control, no atom written g c: {'A': [95998, 787], 'C': [228113, 175], 'B': [31858, 825], 'D': [142195, 4839]}
+sources 2500 of them not legal 2390 embedded, false: 697418 0
+expressions 900 sums 900 [embedded, false]: {'A': [92859, 0], 'C': [196654, 0], 'B': [34327, 0], 'D': [131534, 0]}
+control, absolute stages: {'A': [117711, 4259], 'C': [223667, 638], 'B': [41533, 1209], 'D': [141219, 1702]}
+control, no atom written g c: {'A': [105995, 818], 'C': [218445, 199], 'B': [39602, 946], 'D': [151399, 4217]}
+sources 2500 of them not legal 2389 embedded, false: 667941 0

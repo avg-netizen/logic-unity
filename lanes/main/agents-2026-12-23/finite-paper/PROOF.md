@@ -437,7 +437,7 @@ They are in a file of their own, `LEAN-NAMES.md`, so that nobody has them before
 ## 17. Differences from the older text
 
 The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (23 December). No step of it was found wrong. This text is shorter, or more complete, in these places:
-1. **Part (b)** applies KT(Σ) to the trees of canon(src U_n) instead of src U_n. The order compares exactly these sources; so section 8 of the older text (canon keeps the value) is not needed for part (b).
+1. **Part (b)** applies the hypothesis to the trees of canon(src U_n) instead of src U_n. The order compares exactly these sources; so section 8 of the older text (canon keeps the value) is not needed for part (b).
 2. **Part (a)** uses canon(p)⟨0⟩ = tidy(p⟨0⟩) (13.3) at once. The older text goes through canon(p)⟨0⟩ ≡ p⟨0⟩; that is now 14.1, outside the theorem.
 3. **One recursion lemma** (1.3) replaces a lemma with fuel and one without. The size of an object is its code; weights are gone.
 4. **The parser** is total because all pieces have codes ≤ P (6.2); the older text used a set C(U) of tapes closed under the operations. For the stream the older text gives two measures, one with fuel (its item 5 of section 3) and the right one without (item 9); only the second is left.
@@ -447,7 +447,7 @@ The older text is `lanes/main/agents-2026-12-23/finite-proof-second/PROOF.md` (2
 8. s₃ is defined by its cases, and s₃(u;x) = cmp(c,[(x,0)]) is a remark; so the recursion of cmp visibly calls only parts.
 9. The monotone laws for a+b, a⊙f, x⊕y and x⊙f are gone; no step needs them now.
 10. Left out: the remark on Kruskal's theorem for branching ≤ 3 at the end of section 10 of the older text. It is not needed for the theorem. It rests on a cited source [source read in part, hand].
-11. **The hypothesis is smaller, and section 10 is new.** The older text, and this one until the afternoon of 24 December, assumed KT(Σ), Kruskal's theorem for four constants and four symbols b₀, …, b₃ with three places; it gave each source a tree over Σ and each such tree a value. Now each expression has a tree over c, g, f. KT(Σ) implies KT(c,g,f): read c as one of the constants, g(x) as b₁(x,c,c) and f as b₀; an embedding of the new trees gives one of the old (induction on the right side). The idea of the map is from the project's lane `next-needs-3`, the present form from `wo-kruskal`. This form of section 10 has had no reader but its author.
+11. **The hypothesis is smaller, and section 10 is new.** The older text, and this one until the afternoon of 24 December, assumed KT(Σ), Kruskal's theorem for four constants and four symbols b₀, …, b₃ with three places; it gave each source a tree over Σ and each such tree a value. Now each expression has a tree over c, g, f. KT(Σ) implies KT(c,g,f): read c as one of the constants, g(x) as b₁(x,c,c) and f as b₀; if two trees over c, g, f, read in this way, are embedded over Σ, they are embedded as they stand (induction on the right side). Whether KT(c,g,f) implies KT(Σ) is not said here. The idea of the map is from the project's lane `next-needs-3`, the present form from `wo-kruskal`. This form of section 10 has had no reader but its author.
 
 ## 18. Instructions for an independent reader
 
