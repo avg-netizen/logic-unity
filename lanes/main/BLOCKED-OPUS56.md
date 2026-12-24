@@ -50,5 +50,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | one rule for all levels, in place of single stretches (`eps-level`) | 13 | C | **stopped** at the first answer (row 25). Nothing further of row 13 is taken up by our agents; only the reading of the finished modules (E) is brought to its end |
 | Gemini's refutation of `CompareC` and `CompareA`, checked (`check-compare-gap`) | 17 | D | running since 13:19 |
 | the shortest Mixed tapes after the stem (`least-six`) | 11 | E | no stop; one tape only (8 rows); its least chart waits for a critical value that is open in the literature, so nothing further here without a new method |
+| Gemini's undecidability result for one measure, checked (`check-meas-omega`) | 21 | E | running since 13:38 |
+| Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | running since 13:38 |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
