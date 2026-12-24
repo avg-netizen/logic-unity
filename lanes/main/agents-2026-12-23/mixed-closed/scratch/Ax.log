@@ -1,0 +1,41 @@
+184 declarations, axioms: [Quot.sound, Classical.choice, propext]
+charts_types_no : ∀ (K : LogicUnity.TrackA.Raw.Pat → Prop) (E : (ℕ → ℕ) → Prop) {n : ℕ} (P : LogicUnity.TrackA.Raw.Pat)
+  (e : List.length P + 2 = n), ¬(charts K E).Copy P () ((fun i => ↑i) ∘ Fin.cast e)
+charts_lies_no : ∀ (K : LogicUnity.TrackA.Raw.Pat → Prop) (E : (ℕ → ℕ) → Prop), ¬(charts K E).Lies
+charts_few : ∀ (K : LogicUnity.TrackA.Raw.Pat → Prop) (E : (ℕ → ℕ) → Prop), (charts K E).Few
+@raise_top : ∀ {P : LogicUnity.TrackA.Raw.Pat} {ys : List ℕ} {y z : ℕ},
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P (ys ++ [y]) →
+    y ≤ z → LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P (ys ++ [z])
+@apart : ∀ {P : LogicUnity.TrackA.Raw.Pat} {xs : List ℕ},
+  LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P xs → ¬(0 ∈ xs ∧ 2 ∈ xs ∧ 3 ∈ xs)
+@no_type : ∀ {K : LogicUnity.TrackA.Raw.Pat → Prop} {E : (ℕ → ℕ) → Prop} {P Q : LogicUnity.TrackA.Raw.Pat} {ys : List ℕ}
+  {y z : ℕ},
+  y ≤ z →
+    K Q →
+      List.length P = List.length Q →
+        LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted Q (ys ++ [z]) →
+          ¬LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted Q (ys ++ [y]) →
+            K P → LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P (ys ++ [y]) → ¬(charts K E).TypesC
+@valid_typesC_no : ∀ {E : (ℕ → ℕ) → Prop}, ¬(charts LogicUnity.CrossRepo.RawBLPWellFormed.Valid E).TypesC
+closed_iff : ∀ (xs : List ℕ), (∃ P, LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P xs) ↔ Clo xs
+@ptc_names : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α] (K : LogicUnity.TrackA.Raw.Pat → Prop)
+  (E : LogicUnity.TrackA.EmbeddingAlgebra α) (j : E.A) (Em : (α → α) → Prop) {n : ℕ} (x : Fin n → ℕ)
+  {P : LogicUnity.TrackA.Raw.Pat} (e : List.length P + 2 = n),
+  (ptc K E j Em).Copy P () (nam E j x ∘ Fin.cast e) ↔
+    K P ∧ LogicUnity.CrossRepo.RealizeTapeRecognition.Admitted P (List.ofFn x)
+@ptc_few : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α] (K : LogicUnity.TrackA.Raw.Pat → Prop)
+  (E : LogicUnity.TrackA.EmbeddingAlgebra α) (j : E.A) (Em : (α → α) → Prop), (ptc K E j Em).Few
+@ptc_types_no : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α]
+  (K : LogicUnity.TrackA.Raw.Pat → Prop) (E : LogicUnity.TrackA.EmbeddingAlgebra α) (j : E.A) (Em : (α → α) → Prop)
+  {n : ℕ} (P : LogicUnity.TrackA.Raw.Pat) (e : List.length P + 2 = n),
+  ¬(ptc K E j Em).Copy P () ((nam E j fun i => ↑i) ∘ Fin.cast e)
+@ptc_typesC_no : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : WellFoundedLT α]
+  (E : LogicUnity.TrackA.EmbeddingAlgebra α) (j : E.A) (Em : (α → α) → Prop),
+  ¬(ptc LogicUnity.CrossRepo.RawBLPWellFormed.Valid E j Em).TypesC
+dia_types : dia.Types
+dia_few : dia.Few
+dia_not_least : ¬dia.Least ()
+cld_few : cld.Few
+cld_typesC : cld.TypesC
+cld_not_lies : ¬cld.Lies
+Ax EXIT 0
