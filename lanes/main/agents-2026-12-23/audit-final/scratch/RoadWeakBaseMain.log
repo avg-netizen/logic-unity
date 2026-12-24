@@ -1,0 +1,8 @@
+lean-slot: waiting for its turn (10s so far, 13 GB available); this run starts by itself, do not start it again
+RoadWeakBaseMain.lean:27:0: warning: automatically included section variable(s) unused in theorem `LogicUnity.CrossRepo.WeakBase.Uni.isFun_iff`:
+  [RCA0 𝔐]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [RCA0 𝔐] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RoadWeakBaseMain EXIT 0

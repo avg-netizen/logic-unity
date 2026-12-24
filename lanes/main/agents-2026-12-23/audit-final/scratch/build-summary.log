@@ -1,0 +1,4 @@
+⚠ [5894/5894] Built LogicUnity.CrossRepo.RoadWeakBaseMain (2.9s)
+warning: LogicUnity/CrossRepo/RoadWeakBaseMain.lean:27:0: automatically included section variable(s) unused in theorem `LogicUnity.CrossRepo.WeakBase.Uni.isFun_iff`:
+Build completed successfully (5894 jobs).
+EXIT 0 ; PEAK anonymous memory of a descendant: 254720 kB
