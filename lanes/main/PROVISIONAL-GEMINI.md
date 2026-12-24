@@ -32,10 +32,17 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 20 | filed 23 December | partial: the smallest open pair is (0, 7) |
 | 21, half | `GeminiMeasBothOmega` | occurrence along ω is undecidable and no program lists the minimal copies; the last step cites the MRDP theorem |
 
+**Closure, rank, witnesses (rows 2 to 6 and 8), from `explore-1/A.md`, list (b), where the full wording and what to look at stand:** `GeminiRankWidthFiveContinuation`, `GeminiRankWidthAllNarrowClosure`, `GeminiClosureIPosStages`, `GeminiClosureI{PosCoreLastCut,ReplyMatrixBounds,Obstructions}`, `GeminiEClosureHorizon`, `GeminiWitnessForward{Window,FirstFork,SplitBound}`. By their authors' own account all four targets stay open.
+
+**Dot's results that import Gemini modules** are provisional for the same reason: the 69 modules on I (24 December, not filed) and the 48 on E.
+
 ## 3. Drafted texts that wait
 
 The exact old and new wordings are in `agents-2026-12-23/explore-1/C.md`, section 3 (all seven texts and the table), and `explore-1/D.md`, section 3 (points 2 to 5, and the reports in point 6). None of them has been entered.
 
 ## 4. Statements already on our pages that rest on Gemini results
 
-To be listed by the readings of A and B.
+From A's reading (B's search of all pages is still running):
+
+- `ROADMAP-DETAILS.md`, FINITE PROOF: `wo_of_tree_wqo_free` rests on `GeminiFiniteProof{L1,L2,S2,Wired}`. Read by two of our audits (`audit-mixed`, `finite-proof-audit`); one found the header of `…Wired` wrong in one point.
+- By Antigravity, not Gemini, and not covered by the user's words, but without a recorded second reader: A-R2375 (DETAILS, CLOSURE), A-R2313 (the ranked β-calculus: ROADMAP 2b, DETAILS, Mixed page), A-R2285 (DETAILS 2b).
