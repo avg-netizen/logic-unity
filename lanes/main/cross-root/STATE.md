@@ -40,7 +40,7 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - The class of the names, `JointInput WideZ`, is larger (`LeafOut`);
 - `OrdK` adds the chain cones and the assembled terms and has decision on valid ranked tapes, names and comparison (`LeafJoin`).
 - What is left is `RestK`: limit rows over chain bases, at the own position or over the reading segment;
-- compared at ranks below H; decided by a Lean program of Gemini (`decRestK`, statement read by N:rest-computable), not proved `Computable`.
+- compared at ranks below H; decided, for all tapes, by a function that is `Computable` (`GeminiCrossRootRestDecided.restK_computable`, by Gemini, second reader N:integrate-gemini-1); so membership in `OrdR` has a partial recursive test that halts on valid tapes with a rank (`ordR_test`, same module).
 - **(4) Ranks of rows into closed words** over a word with amount β: a cut in the last closed word gives β·ω^ω (`Ptr*`), a letter of rank b gives β·b (`Over*`), a cut inside d ≥ 2 closed starts gives a tower of d letters ω (`High*`, `Any*`);
 - any list of rows has a computed exponent, a lexicographic order and one shortest list (`SameExp`, `SameRank`, `SameLex`, `SameShort`).
 - **(5) Since then (23 December, 06:15 CST; readable account of everything: `lanes/main/cross-root/EXPOSITION.md`, table of all classes in its section 4).** The rules of the rank in plain words, proved equal to the library's rank on valid tapes (`PlainRank`: `plainRank_iff`), and answer theorems in these terms for the classes (`PlainTrees`, `PlainAnswers`).
@@ -60,7 +60,6 @@ This text comes from ROADMAP.md at commit be03e77 (23 December 2026), where it w
 - constructors for rows to intermediate starts and for rows alternating between two cuts (Gemini reports a result on two different cuts in one word, filed as `GeminiCrossRootTwoCuts`, not checked; no open item depends on it, N:check-uninscribed: entry 10 there);
 - the remaining epsilon numbers below C in the table (from φ(ω,0) on, N:integrate-gemini-1), so ω^x on all names;
 - names over unrelated bases;
-- `RestK`;
 - tapes without a rank;
 - useful running times.
 - For held targets see the claims folder;

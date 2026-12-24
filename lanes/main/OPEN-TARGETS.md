@@ -100,7 +100,7 @@ S = K needs a failure excluded in all three; part 2 must not occur at all. No fa
 | 2. a movement from x to a larger y, with u fixed, both below m, and a roof above m | open |
 | 3. sources of pins, all reaching m, accumulate at a point between u and m | open |
 
-These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient condition for S_E = C_E: *walls*, points p such that no row with a roof above p moves an entry at or below p (and one more condition), come arbitrarily close to S_E (`stageOne_eq_coreLimit_of_cofinal_walls`, our own, checked N:read-two-pins); whether they do is open. The point after a wall is a wall; what is open is the step at a limit of walls (`wall_succ`, `gap_stuck`, our own, checked N:read-walls). To prove S_E = C_E it is enough to exclude all three in the setting of `left_three`; case 1 taken alone does occur, under a normal measure (`strict_pin_occurs`, N:check-closure-e).
+These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient condition for S_E = C_E: *walls*, points p such that no row with a roof above p moves an entry at or below p (and one more condition), come arbitrarily close to S_E (`stageOne_eq_coreLimit_of_cofinal_walls`, our own, checked N:read-two-pins); whether they do is open. The point after a wall is a wall; what is open is the step at a limit of walls (`wall_succ`, `gap_stuck`, our own, checked N:read-walls). For the first such limit, l = (ε₀·ω+3)·ω, it is known: l is no wall, the next wall is l+ε₀·ω+3, and after it the walls repeat as from 0 (`not_wall_l`, `next_wall_eq_l_add_D`, `wall_l_add_D_add`, Gemini, checked N:integrate-gemini-1); for limits of walls in general it is open. To prove S_E = C_E it is enough to exclude all three in the setting of `left_three`; case 1 taken alone does occur, under a normal measure (`strict_pin_occurs`, N:check-closure-e).
 
 **Read first.** N:check-closure-e, sections 1 and 4; [`claude-2026-12-22/E-RESIDUAL.md`](claude-2026-12-22/E-RESIDUAL.md).
 
@@ -191,8 +191,9 @@ For actions in general, not only movers, the patterns can differ already at one 
 | Pairs (i, n), under total F | State |
 |---|---|
 | n ≤ 6, n = 8, and n = 7 with i ≠ 0 | yes (`counterexample_lower_bound`, Gemini, checked N:check-limit-exact) |
-| (0, 7) | open, the first pair not settled. If u₀(7) = u₁(7), the answer to the whole question is no; if they differ, only this pair is settled |
-| i = 0, 1, 2 and 9 ≤ n < κ₄, where κ₄ is the first number that u₄ moves; κ₄ ≥ 256 | open, except pairs that may follow from settled ones by transfer |
+| (0, 7) | open, the first pair not settled. If u₀(7) = u₁(7), the answer to the whole question is no; if they differ, only this pair and (0, 11) are settled, for the two have the same answer (`exactAt_root_0_11_iff_0_7`, Gemini, checked N:integrate-gemini-1) |
+| (0, 9), (0, 10), (0, 12), (2, 12), (2, 16), and (2, n*) for one n* with 16 < n* < κ₄ | yes (`GeminiTrackAExactTransfer`, Gemini, checked N:integrate-gemini-1) |
+| i = 0, 1, 2 and 9 ≤ n < κ₄, where κ₄ is the first number that u₄ moves; κ₄ ≥ 256 | all others open. The transfer by words uᵢ·c gives no n from 13 on for i = 0 and none from 8 on for i = 1 (`no_rangeU_0_transfer_above_12`, `no_rangeU_1_transfer_above_7`, Gemini, checked N:integrate-gemini-1); other ways are not excluded, and for i = 2 there is no such statement |
 | n ≥ κ₄ | settled for the n that come from 0 and 3 by the maps uⱼ. It suffices to treat the n that are not uⱼ(m) with m < n (`exact_iff_primitive_care`, Gemini, checked); for them only the last i is settled |
 
 **Read first.** [`track-a/EXPOSITION.md`](track-a/EXPOSITION.md), section 4; N:check-limit-exact, section 3 (its summary of what is left has no second reader).
