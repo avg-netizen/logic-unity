@@ -1,0 +1,4 @@
+'LogicUnity.CrossRepo.MixedRecog.value_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.source_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rcov_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
