@@ -44,10 +44,10 @@ The exact old and new wordings are in `agents-2026-12-23/explore-1/C.md`, sectio
 
 The files that cite such results now say so at their head; the lines themselves are unchanged. All places with line: `agents-2026-12-23/explore-1/scratch-B/gemini-places.txt`; what rests on them: `explore-1/B.md`, section 2. The five EXPOSITION pages cite no Gemini note or module, and no proof of the main results over RCA₀ uses one (`rca_main`, `kt_cod_prv`, `cov_nt_prv`, `nd_pat_prv`, `nd_pa_prv`, `flmAr_paAr_prv`, `ktl_nat`).
 
-To be read next, since the most rests on them: the definitions and headers of `PointerCoverExactCompare` (A-R2285), `RnCategoricity`, `PointerCoverBetaCalculus` (A-R2313): D assigned.
+To be read next, since the most rests on them: the definitions and headers of `PointerCoverExactCompare` (A-R2285), `RnCategoricity`, `PointerCoverBetaCalculus` (A-R2313). **Read, N:check-gemini-2; texts corrected:** `RnCategoricity` (order-one part) and `PointerCoverExactCompare` hold as stated; A-R2313 holds, but says less: it is Carlson's infinitary propositional calculus with ranks, not his β-calculus, and tapes replace only the ordinals below their order type. Not read: the order-two part of `RnCategoricity` beyond its statements; the proofs line by line.
 
 From A's reading:
 
 - `ROADMAP-DETAILS.md`, FINITE PROOF: `wo_of_tree_wqo_free` rests on `GeminiFiniteProof{L1,L2,S2,Wired}`. Read by two of our audits (`audit-mixed`, `finite-proof-audit`); one found the header of `…Wired` wrong in one point.
-- A-R2285 (DETAILS 2b): its author line reads "Antigravity (Gemini)", so the rule covers it.
-- By Antigravity, no Gemini named, without a recorded second reader: A-R2375 (DETAILS, CLOSURE), A-R2313 (the ranked β-calculus: ROADMAP 2b, DETAILS, Mixed page). Whether the rule covers them is asked.
+- A-R2285 (DETAILS 2b), by "Antigravity (Gemini)": read, holds as stated (N:check-gemini-2). Two of its examples, `g1b` and `g2gt`, are not legal terms.
+- By Antigravity, no Gemini named, without a recorded second reader: A-R2375 (DETAILS, CLOSURE; a blocked row). Whether the rule covers it is asked. A-R2313 has now been read, see above.

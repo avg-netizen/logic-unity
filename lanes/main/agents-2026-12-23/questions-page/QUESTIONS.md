@@ -36,7 +36,7 @@
 
 ## 4. Does the proof system on Mixed tapes count as "a use in a proof"?
 
-- **Asked.** Mixed tapes can replace the ordinals in a known infinitary proof system (Carlson's ranked β-calculus), and the main theorem about that system then holds with tapes; does this meet requirement 5?
+- **Asked.** Mixed tapes can replace the ordinals in a known infinitary proof system (Carlson's propositional calculus with ranks), and the main theorem about that system then holds with tapes; does this meet requirement 5?
 - **Yes:** Mixed has one requirement less to meet, and stays unfinished because of the others.
 - **No:** it still counts for the general aim that the patterns should serve proof theory, but a proof that needs the tapes remains to be found.
 - **We recommend no:** the system uses only the order of the tapes, and any other notation for the same order would do as well.
