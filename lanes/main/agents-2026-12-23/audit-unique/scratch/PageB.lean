@@ -7,6 +7,10 @@ import LogicUnity.CrossRepo.RoadWeakBaseReaSen
 import LogicUnity.CrossRepo.RoadWeakBaseClrSen
 import LogicUnity.CrossRepo.RoadWeakBaseMifSen
 import LogicUnity.CrossRepo.RoadWeakBaseDrvRca
+import LogicUnity.CrossRepo.RoadWeakBaseHndSen
+import LogicUnity.CrossRepo.RoadWeakBaseHndNam
+import LogicUnity.CrossRepo.RoadWeakBaseHndPla
+import LogicUnity.CrossRepo.RoadWeakBaseHndAca
 /-! written by `mkpage.py`: the names on the page `lanes/main/weak-base/EXPOSITION.md` -/
 open LogicUnity.CrossRepo
 #check @WeakBase.Mif.every_prv
@@ -97,6 +101,24 @@ open LogicUnity.CrossRepo
 #print axioms WeakBase.cmpP_iff
 #check @WeakBase.Syn.cmpP_prv
 #print axioms WeakBase.Syn.cmpP_prv
+#check @WeakBase.Hnd.minB_iff
+#print axioms WeakBase.Hnd.minB_iff
+#check @WeakBase.Hnd.minB_prv
+#print axioms WeakBase.Hnd.minB_prv
+#check @WeakBase.Hnd.leaFB_iff
+#print axioms WeakBase.Hnd.leaFB_iff
+#check @WeakBase.Hnd.leaF_prv
+#print axioms WeakBase.Hnd.leaF_prv
+#check @WeakBase.Hnd.pw_iff
+#print axioms WeakBase.Hnd.pw_iff
+#check @WeakBase.Hnd.pw_prv
+#print axioms WeakBase.Hnd.pw_prv
+#check @WeakBase.Hnd.all_fix
+#print axioms WeakBase.Hnd.all_fix
+#check @WeakBase.Hnd.min0_iff
+#print axioms WeakBase.Hnd.min0_iff
+#check @WeakBase.Hnd.minB_fix
+#print axioms WeakBase.Hnd.minB_fix
 #check @WeakBase.Res.res_iff
 #print axioms WeakBase.Res.res_iff
 #check @WeakBase.Res.resM_iff
