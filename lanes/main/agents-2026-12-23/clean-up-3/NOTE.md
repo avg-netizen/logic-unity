@@ -7,7 +7,7 @@
 1. **`RoadClosureICofinal` is left out** of MODULES.md, of the root files and of the build, as asked (committed 14:37, dec3ce1). Its claim is now DONE, so it can be added: take it out of `LEFT` in `scratch/modules.py` and out of `OUT` in `scratch/rest.py`, then run both with `write`.
 2. **`RoadFiniteProofOrder` is left out**: does not compile, known since clean-up-2.
 3. **`RoadRankFiveRows`** appeared as an untracked file of another lane during this work. Not touched, not listed, not built.
-4. The build log has 862 warnings, all in modules built before or by others; the seven modules added here (six and `RoadRootRest`) have none. I did not sort the warnings by kind. No line "declaration uses" (sorry) is among them.
+4. The build log has 862 warnings, none in the seven modules added here (the six and `RoadRootRest`). I did not sort the warnings by kind. No line "declaration uses" (sorry) is among them.
 5. The "+" in MODULES.md, section 5, still means "after 24 December, 11:27", so it does not separate the six from the 40 of clean-up-2.
 6. The kernel replay was not repeated: apart from comments and imports nothing changed. The check of axioms below reads the terms, but does not type-check them again.
 
