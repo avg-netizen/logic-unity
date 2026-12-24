@@ -1,0 +1,8 @@
+bigrun: exit 0, peak 3718 MB
+leanchecker RoadCrossRootMainBenchNmvSys RoadCrossRootMainBenchNmvLift: exit 0
+bigrun: exit 0, peak 2834 MB
+leanchecker RoadCrossRootMainBenchNmvInf RoadCrossRootMainBenchNmvRed: exit 0
+bigrun: exit 0, peak 3023 MB
+leanchecker RoadCrossRootMainBenchNmvLevel RoadCrossRootMainBenchNmvRule: exit 0
+bigrun: exit 0, peak 3609 MB
+leanchecker RoadCrossRootMainBenchNmvIff RoadCrossRootMainBenchNmvExt: exit 0
