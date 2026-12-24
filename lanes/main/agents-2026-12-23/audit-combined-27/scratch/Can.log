@@ -1,0 +1,69 @@
+238 declarations, axioms: [Quot.sound, Classical.choice, propext]
+def LogicUnity.CrossRepo.MixedRecog.RSCov : LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Prop :=
+fun U V => ∃ f, IsMapS (readS U) (readS V) f
+structure LogicUnity.CrossRepo.MixedRecog.IsMapS (X Y : Ms) (f : ℕ → ℕ) : Prop
+number of parameters: 3
+fields:
+  LogicUnity.CrossRepo.MixedRecog.IsMapS.map : MixedRows.IsMap (pl X) (pl Y) f
+  LogicUnity.CrossRepo.MixedRecog.IsMapS.exp : ∀ (i j : ℕ),
+      j < List.length X →
+        mk X j = true →
+          MixedRows.Par (pl X) i j →
+            ∃ t < List.length Y, mk Y t = true ∧ MixedRows.Par (pl Y) (f i) t ∧ (t = f j ∨ MixedRows.Sec (pl Y) t (f j))
+constructor:
+  LogicUnity.CrossRepo.MixedRecog.IsMapS.mk {X Y : Ms} {f : ℕ → ℕ} (map : MixedRows.IsMap (pl X) (pl Y) f)
+    (exp :
+      ∀ (i j : ℕ),
+        j < List.length X →
+          mk X j = true →
+            MixedRows.Par (pl X) i j →
+              ∃ t < List.length Y,
+                mk Y t = true ∧ MixedRows.Par (pl Y) (f i) t ∧ (t = f j ∨ MixedRows.Sec (pl Y) t (f j))) :
+    IsMapS X Y f
+def LogicUnity.CrossRepo.MixedRows.RCov : LogicUnity.TrackA.Raw.Pat → LogicUnity.TrackA.Raw.Pat → Prop :=
+fun U V => ∃ f, MixedRows.IsMap (MixedRows.read U) (MixedRows.read V) f
+structure LogicUnity.CrossRepo.MixedRows.IsMap (X Y : List (ℕ × MixedRows.Lab)) (f : ℕ → ℕ) : Prop
+number of parameters: 3
+fields:
+  LogicUnity.CrossRepo.MixedRows.IsMap.bd : ∀ i < X.length, f i < Y.length
+  LogicUnity.CrossRepo.MixedRows.IsMap.lt : ∀ (i j : ℕ), i < j → j < X.length → f i < f j
+  LogicUnity.CrossRepo.MixedRows.IsMap.lb : ∀ i < X.length, MixedRows.lb Y (f i) = MixedRows.lb X i
+  LogicUnity.CrossRepo.MixedRows.IsMap.sec : ∀ (i j : ℕ),
+      i < X.length → j < X.length → (MixedRows.Sec X i j ↔ MixedRows.Sec Y (f i) (f j))
+  LogicUnity.CrossRepo.MixedRows.IsMap.par : ∀ (i j : ℕ),
+      i < X.length → j < X.length → (MixedRows.lb X j).dir = true → MixedRows.Par X i j → MixedRows.Par Y (f i) (f j)
+constructor:
+  LogicUnity.CrossRepo.MixedRows.IsMap.mk {X Y : List (ℕ × MixedRows.Lab)} {f : ℕ → ℕ}
+    (bd : ∀ i < X.length, f i < Y.length) (lt : ∀ (i j : ℕ), i < j → j < X.length → f i < f j)
+    (lb : ∀ i < X.length, MixedRows.lb Y (f i) = MixedRows.lb X i)
+    (sec : ∀ (i j : ℕ), i < X.length → j < X.length → (MixedRows.Sec X i j ↔ MixedRows.Sec Y (f i) (f j)))
+    (par :
+      ∀ (i j : ℕ),
+        i < X.length →
+          j < X.length → (MixedRows.lb X j).dir = true → MixedRows.Par X i j → MixedRows.Par Y (f i) (f j)) :
+    MixedRows.IsMap X Y f
+def LogicUnity.CrossRepo.MixedRecog.pl : Ms → MixedRows.Ls :=
+fun X => List.map (fun r => (r.1, r.2.1)) X
+readS_can : ∀ (u : PointerCover.Stack.Mixed.Normal.QiCode), pl (readS ↑u) = MixedRows.read ↑u
+@rcov_of_rscov : ∀ {u v : PointerCover.Stack.Mixed.Normal.QiCode}, RSCov ↑u ↑v → MixedRows.RCov ↑u ↑v
+rcov_not_rscov : ∃ u v, MixedRows.RCov ↑u ↑v ∧ ¬RSCov ↑u ↑v
+def LogicUnity.CrossRepo.MixedRecog.kX : PointerCover.Stack.Mixed :=
+PointerCover.Stack.Mixed.seed.move PointerCover.Stack.Mixed.seed 1 (fun x => kB) [0, 1]
+def LogicUnity.CrossRepo.MixedRecog.kY : PointerCover.Stack.Mixed :=
+PointerCover.Stack.Mixed.seed.move PointerCover.Stack.Mixed.seed 1
+  (fun x =>
+    PointerCover.Stack.Mixed.seed.move PointerCover.Stack.Mixed.seed 2
+      (fun i => if ↑i = 0 then kB else PointerCover.Stack.Mixed.seed) [0, 1, 3])
+  [0]
+(62, 120)
+(49, 87)
+(49, 87)
+'LogicUnity.CrossRepo.MixedRecog.readS_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rcov_of_rscov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rcov_not_rscov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rs_not_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rscov_wqo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.rscovB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.same_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MixedRecog.no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Can EXIT 0

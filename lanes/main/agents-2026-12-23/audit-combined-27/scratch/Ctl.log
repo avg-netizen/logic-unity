@@ -1,0 +1,37 @@
+84 declarations, axioms: [Quot.sound, Classical.choice, propext]
+@tree_rows : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p q k : 𝔐.N} {S : Bat.Base 𝔐},
+  Leg p → Leg q → Bat.RR S k p = Bat.RR S k q → Rco.ts p = Rco.ts q
+@rows_change : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p q k : 𝔐.N} (S S' : Bat.Base 𝔐),
+  Leg p → Leg q → (Bat.RR S k p = Bat.RR S k q ↔ Bat.RR S' k p = Bat.RR S' k q)
+@cvr_tap : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p q : 𝔐.N} {S : Bat.Base 𝔐},
+  Leg p → Leg q → (Cvr S (tap S p) (tap S q) ↔ Emb (Rco.ts p) (Rco.ts q))
+@cvr_change : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p q : 𝔐.N} (S S' : Bat.Base 𝔐),
+  Leg p → Leg q → (Cvr S (tap S p) (tap S q) ↔ Cvr S' (tap S' p) (tap S' q))
+@cvr_clash : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {U V : 𝔐.N} {S : Bat.Base 𝔐}, Cvr S U V → ¬rLt S V U
+@cvr_good : ∀ {𝔐 : Model} [inst : RCA0 𝔐], KT 𝔐 sig4 sig4 → ∀ (S : Bat.Base 𝔐), GoodPairs {U | Rc S U} (Cvr S)
+@good_change : ∀ {𝔐 : Model} [inst : RCA0 𝔐] (S S' : Bat.Base 𝔐),
+  GoodPairs {U | Rc S U} (Cvr S) ↔ GoodPairs {U | Rc S' U} (Cvr S')
+@cvr_eps : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {U V : 𝔐.N},
+  Rc (Bat.eps 𝔐) U → Rc (Bat.eps 𝔐) V → (Cvr (Bat.eps 𝔐) U V ↔ Cov U V)
+'LogicUnity.CrossRepo.WeakBase.Uni.stpTree_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.stpRows_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.stpCvr_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.stpClash_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.kt_stpGood_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Uni.stpGoodSent_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_descent_rc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni.tru_stpTree : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  Syn.Tru 𝔐 Uni.stpTreeSent ↔
+    ∀ (S : Bat.Base 𝔐) (p q k : 𝔐.N), Leg p → Leg q → Bat.RR S k p = Bat.RR S k q → ts p = ts q
+Uni.tru_stpRows : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  Syn.Tru 𝔐 Uni.stpRowsSent ↔
+    ∀ (S S' : Bat.Base 𝔐) (p q k : 𝔐.N), Leg p → Leg q → (Bat.RR S k p = Bat.RR S k q ↔ Bat.RR S' k p = Bat.RR S' k q)
+Uni.tru_stpCvr : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  Syn.Tru 𝔐 Uni.stpCvrSent ↔
+    ∀ (S S' : Bat.Base 𝔐) (p q : 𝔐.N), Leg p → Leg q → (Cvr S (tap S p) (tap S q) ↔ Cvr S' (tap S' p) (tap S' q))
+Uni.tru_stpClash : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  Syn.Tru 𝔐 Uni.stpClashSent ↔
+    ∀ (S : Bat.Base 𝔐) (U V : 𝔐.N), Cvr S U V → ¬rLt S V U ∧ (Bat.Tp S U → Bat.Tp S V → ¬Bat.tLt S V U)
+Uni.tru_stpGood : ∀ (𝔐 : Model) [inst : RCA0 𝔐],
+  Syn.Tru 𝔐 Uni.stpGoodSent ↔ ∀ (S : Bat.Base 𝔐), GoodPairs {U | Rc S U} (Cvr S)
+Ctl EXIT 0

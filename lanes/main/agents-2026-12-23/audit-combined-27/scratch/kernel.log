@@ -1,0 +1,5 @@
+RoadWeakBaseCvbTree: exit 0, peak 3249 MB, 6 s, 07:28
+RoadWeakBaseCvbCov: exit 0, peak 3006 MB, 6 s, 07:28
+RoadWeakBaseCvbSen: exit 0, peak 3378 MB, 17 s, 07:29
+RoadMixedRecogCan: exit 0, peak 4323 MB, 10 s, 07:29
+END 07:29: 4 modules exit 0, 0 other
