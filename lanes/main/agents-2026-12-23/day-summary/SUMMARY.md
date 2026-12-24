@@ -1,10 +1,10 @@
 # What the run of 23 to 24 December 2026 brought
 
-From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 16:30; the run goes on.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
+From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 December, 16:35; the run goes on.** Claude (Opus 5.6). No research of its own: every line repeats a project page or a Lean statement.
 
 ## Missing in this page
 
-* Results after 16:15 are not in it. Gemini's next steps for targets 4 and 5 (walls up to ε₀·ω^ω, blocks up to φ(ω,φ(ω,0))) are being checked and stand on no page yet.
+* Results that reached the pages after 16:35 are not in it.
 * For the results marked "no" in section 2, no second reader has compared the statement with the text.
 * All second readers were sessions of Claude, with one exception (Gemini, for one proof by hand). No person and no outside model has read the work.
 
@@ -31,11 +31,11 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 *Open:* whether S = K. No case is excluded.
 
 **4. CLOSURE on E: S_E = C_E?**
-*New:* a sufficient condition: certain points, *walls*, come arbitrarily close to S_E. Gemini found the wall after the first limit that the older laws do not pass, and showed that the same step fails at ε₀·ω³.
-*Open:* where the next wall is, and the question itself.
+*New:* a sufficient condition: certain points, *walls*, come arbitrarily close to S_E. Gemini found all walls below ε₀·ω^ω, by one law for all finite exponents.
+*Open:* where the next wall after ε₀·ω^ω is, whether walls come close to S_E, and the question itself.
 
 **5. CROSS-ROOT: does a program find the name of the rank from the tape?**
-*New:* the question for a wide class of tapes (`OrdA`) is the same as for a smaller one (`OrdC`). For `OrdC` one table of blocks would be enough, and Gemini has built its part below φ(ω,0). The least number of rows of a tape with rank ε₀ is 5.
+*New:* the question for a wide class of tapes (`OrdA`) is the same as for a smaller one (`OrdC`). For `OrdC` one table of blocks would be enough, and Gemini has built its part below φ(ω,φ(ω,0)). The least number of rows of a tape with rank ε₀ is 5.
 *Open:* the rest of that table, and the question for all tapes of rank below H.
 
 **6. MIXED-MINIMA: does every Mixed tape have a least chart?**
@@ -76,10 +76,12 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | | the same for every positive core S | `posCore_lastCut_eq_iff_kept` | Gemini | integrate-gemini-3 | last cut, S a positive core |
 | 4 | walls cofinal below S_E → S_E = C_E | `stageOne_eq_coreLimit_of_cofinal_walls` | ours | read-two-pins | every countable set bounded |
 | | the wall after l = (ε₀·ω+3)·ω is l+ε₀·ω+3 | `next_wall_eq_l_add_D` | Gemini | integrate-gemini-1 | none |
-| | from ε₀·ω³ on this step gives no wall | `not_wall_lOm_le_add_D` | Gemini | integrate-gemini-2 | none |
+| | the first wall after ε₀·ω^(k+2) is ε₀·ω^(k+2)+ε₀·ω+3+k, for every finite k | `wall_WT`, `not_wall_LT_lt_WT` | Gemini | integrate-gemini-4 | none |
+| | from ε₀·ω^ω to below ε₀·ω^ω+ε₀·ω+ω there is no wall | `not_wall_LOmTower_lt_add_omega` | Gemini | integrate-gemini-4 | none |
 | 5 | names for `OrdA` ↔ names for `OrdC` | `namesA_iff_namesC` | ours, one step by Gemini | no | none |
-| | names for products and powers over all blocks below φ(ω,0) | `names_tabPhiOm` | Gemini | integrate-gemini-1 | none |
-| | names for `OrdC` from a table of blocks between φ(ω,0) and C | `namesC_of_phiOm_gap` | Gemini | integrate-gemini-1 | that table: open |
+| | names for products and powers over blocks for all epsilon numbers below φ(ω,φ(ω,0)) | `names_tabTrans` | Gemini, on our tables | integrate-gemini-4 | none |
+| | names for `OrdC` from a table of blocks between φ(ω,φ(ω,0)) and C | `namesC_of_phiOmTop_gap` | Gemini | integrate-gemini-4 | that table: open |
+| | no tape of the recursive class has a row of more than 6 entries; an exact lower bound for tapes one call before it | `treeIn_le_six`, `third_one_call` | Gemini, on our reduction | integrate-gemini-4 | second one: L ≥ 22, with L as in `cross-root/EXPOSITION.md` where `third_one_call` stands |
 | | rank ε₀ needs 5 rows, and 5 suffice | `leastEps0` | ours, the proof uses 16 modules by Gemini | read-3 | none |
 | | the main question ↔ one step at the limit tapes | `mainQuestion_iff_limitStep` | ours | no | none |
 | | a test for the larger class `OrdE` that ends on every ranked tape | `ordE_test` | ours | no | none |
@@ -103,8 +105,8 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 |---|---|---|
 | 23 | RCA₀: must the first row of a base begin with 3? | done by Gemini: no |
 | 24 | RECOVER, two points | partly done by Gemini |
-| 25 | CROSS-ROOT: one rule for blocks at all levels | done by Gemini below φ(ω,0) |
-| 26 | CLOSURE on E: the first limit of walls | done by Gemini for this point |
+| 25 | CROSS-ROOT: one rule for blocks at all levels | done by Gemini below φ(ω,φ(ω,0)) |
+| 26 | CLOSURE on E: the first limit of walls | done by Gemini, and further up to ε₀·ω^ω |
 | 27 | WITNESSES: the smallest case n = 4d | partly done by Gemini; the first case with content is open |
 | 28 | Track A: transfer to further pairs | done by Gemini for this way |
 | 29 | second reading of the proof on one moving map | done by Gemini |
@@ -112,7 +114,7 @@ From 23 December 22:09 to 24 December 22:10 CST. **State of this page: 24 Decemb
 | 31 | RANK: the second tape of a family of width 5 | open |
 | 32 | CROSS-ROOT: a program for the step at limit tapes | open |
 
-After rows 31 and 32 the other trials on the same targets were ended by us.
+After rows 31 and 32 the other trials on the same targets were ended by us; two on row 1 run again since 16:22, with the user's permission.
 
 **Expectations that turned out wrong**
 * Names cannot be found from the calls alone, for systems ranked by the same rules: a program must use the shape of the tape (`no_program` [Lean], no second reader). This says nothing against tapes.
@@ -127,12 +129,12 @@ After rows 31 and 32 the other trials on the same targets were ended by us.
 
 ## 4. Numbers
 
-At 16:20, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
+At 16:30, for all agents on this branch. `bash lanes/main/agents-2026-12-23/day-summary/counts.sh` prints them again; it counts up to 22:10 or to the time given.
 
 | Number | Value | Command |
 |---|---|---|
-| commits | 884 | `git rev-list --count 1d835ea..1e9d1ab -- .` |
-| new Lean files | 773: 601 `Road*`, 46 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea 1e9d1ab -- lean` |
+| commits | 897 | `git rev-list --count 1d835ea..bc2f777 -- .` |
+| new Lean files | 773: 601 `Road*`, 46 `Gemini*`, 124 `Dot*`, 2 others | `git diff --diff-filter=A --no-renames --name-only 1d835ea bc2f777 -- lean` |
 | last full build | 16370 jobs, exit 0, at commit 0c51e90 | `tail -2 lanes/main/agents-2026-12-23/clean-up-4/scratch/build-summary.txt` |
 | modules that import together | 1732 | `wc -l lanes/main/agents-2026-12-23/clean-up-4/scratch/own.txt` |
 
