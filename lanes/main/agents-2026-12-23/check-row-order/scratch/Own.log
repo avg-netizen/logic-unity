@@ -1,0 +1,22 @@
+'LogicUnity.CrossRepo.CheckRowOrder.in_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckRowOrder.all_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckRowOrder.not_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckRowOrder.goal_gr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckRowOrder.pointer_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.CheckRowOrder.not_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootRowOrder.ordZ_pairB_universal_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootRowOrder.treeBase_stackGap_not_rank_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootRowOrder.stackGapRowRel_wqo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootRowOrder.stackGapRowRel_decidable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+real	0m2.861s
+user	0m2.042s
+sys	0m0.990s
