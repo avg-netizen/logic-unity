@@ -1,0 +1,7 @@
+RoadWeakBaseBatRow: exit 0, peak 3801 MB, 6 s, 06:45
+RoadWeakBaseBatRead: exit 0, peak 3919 MB, 6 s, 06:45
+RoadWeakBaseBatOrd: exit 0, peak 3339 MB, 6 s, 06:46
+RoadWeakBaseBatBnd: exit 0, peak 3949 MB, 6 s, 06:46
+RoadWeakBaseBatSen: exit 0, peak 3894 MB, 6 s, 06:46
+RoadWeakBaseBatStd: exit 0, peak 3877 MB, 6 s, 06:46
+END 06:46: 6 modules exit 0, 0 other

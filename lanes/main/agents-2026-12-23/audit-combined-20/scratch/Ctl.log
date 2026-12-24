@@ -1,0 +1,32 @@
+@nb_all : ∀ {𝔐 : Model} [inst : RCA0 𝔐] (S : Base 𝔐) (M : 𝔐.N), NB S M
+@Bat.unique_reading : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {k l p q : 𝔐.N} {S : Base 𝔐},
+  Leg p → Leg q → Bat.RR S k p = Bat.RR S l q → cp k p = cp l q
+@can_le : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p : 𝔐.N},
+  Leg p → ∀ (S : Base 𝔐) (k : 𝔐.N), can p ≤ bnd (leng (Bat.RR S k (can p)))
+@tp_WO : ∀ {𝔐 : Model} [inst : RCA0 𝔐], KT 𝔐 sig4 sig4 → ∀ (S : Base 𝔐), WO {U | Tp S U} (relSet (tLt S))
+@change : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p q : 𝔐.N} (S S' : Base 𝔐),
+  Leg p →
+    Leg q →
+      (Bat.prt S p = Bat.prt S q ↔ Bat.prt S' p = Bat.prt S' q) ∧
+        (tLt S (Bat.prt S p) (Bat.prt S q) ↔ tLt S' (Bat.prt S' p) (Bat.prt S' q))
+tru_stpWO : ∀ (𝔐 : Model) [inst : RCA0 𝔐], Syn.Tru 𝔐 stpWOSent ↔ ∀ (S : Base 𝔐), WO {U | Tp S U} (relSet (tLt S))
+@Lib.prt_stB : ∀ {B : LogicUnity.TrackA.Raw.Pat} {h : ∃ r R, B = r :: R ∧ List.headD r.1 0 = 3}
+  (p : LogicUnity.CrossRepo.PointerCover.Stack.Mixed),
+  Bat.prt (Lib.stB B h) (Std.cm p) = Std.ct (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.emitTape B p)
+@Lib.seg_can : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T →
+    ∀ {p q : LogicUnity.CrossRepo.PointerCover.Stack.Mixed},
+      p.legal →
+        q.legal →
+          (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T
+                (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical p) =
+              LogicUnity.CrossRepo.PointerCover.Stack.Mixed.tape T
+                (LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical q) ↔
+            LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical p =
+              LogicUnity.CrossRepo.PointerCover.Stack.Mixed.Normal.canonical q)
+@emit_out : ∀ {T : ℕ → LogicUnity.TrackA.Raw.Pat},
+  LogicUnity.CrossRepo.BOPath.Above.Product.Segment T → ∀ (p : Mixed), emitTape (T 5) p = tape T (canonical p)
+'LogicUnity.CrossRepo.WeakBase.Uni.kt_stpWO_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Bat.Lib.seg_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Bat.Lib.badT_seg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ctl EXIT 0
