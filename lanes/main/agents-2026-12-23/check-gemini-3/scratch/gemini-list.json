@@ -1,0 +1,1041 @@
+{
+"AlgebraGappedShift": [
+"A-R1614"
+],
+"AnswerCoreFirstChainThreshold": [
+"A-R1571"
+],
+"AppFiniteCriticalAction": [
+"A-R1171"
+],
+"AppFiniteLimitTransport": [
+"A-R1173"
+],
+"AppFiniteMTransport": [
+"A-R1174"
+],
+"AppFiniteSourceSupply": [
+"A-R1172"
+],
+"AppMovingJumpValuation": [
+"A-R1169"
+],
+"AppSingleLevelPathBudget": [
+"A-R1175"
+],
+"AppSingleLevelQiEvaluator": [
+"A-R1176"
+],
+"CarlsonRankedBetaCalculus": [
+"A-R1185"
+],
+"CoiterateSmallMeasures": [
+"A-R1521"
+],
+"CompilerUniformJump": [
+"A-R1564"
+],
+"ConeBuchholzLevels": [
+"A-R1535"
+],
+"ConeBuchholzLower": [
+"A-R1539"
+],
+"ConeBuchholzNCardinal": [
+"A-R1542"
+],
+"ConeDownEnrichedSTower": [
+"A-R1685"
+],
+"ConeDownFTowerFamilyAsk": [
+"A-R1682"
+],
+"ConeDownFTowerNextEpsDepth": [
+"A-R1690"
+],
+"ConeDownPsi21FloorAndOrbit": [
+"A-R1761"
+],
+"ConeDownSTowerAskDiagonal": [
+"A-R1682"
+],
+"ConeDownSTowerBandElimination": [
+"A-R1640"
+],
+"ConeDownSTowerEps0Descent": [
+"A-R1649"
+],
+"ConeDownSTowerFloorBypass": [
+"A-R1676"
+],
+"ConeDownSTowerFloorElimination": [
+"A-R1676"
+],
+"ConeDownSTowerFloorIndexed": [
+"A-R1645"
+],
+"ConeDownSTowerNextEpsHierarchy": [
+"A-R1777"
+],
+"ConeDownSTowerNextRefHierarchy": [
+"A-R1761"
+],
+"ConeDownSTowerPsi21GapHierarchy": [
+"A-R1769"
+],
+"ConeDownSTowerPsi21Zero": [
+"A-R1685"
+],
+"ConePsiTranslation": [
+"A-R1454"
+],
+"ConeUpBuchholzBound": [
+"A-R1582"
+],
+"DiagonalStepTest": [
+"A-R1449"
+],
+"DoubleTreeLiveParentWqo": [
+"A-R1533"
+],
+"DoubleTreeQiDerivedWQO": [
+"A-R1500"
+],
+"DoubleTreeQiDiagrams": [
+"A-R1458"
+],
+"DoubleTreeRequestGrammar": [
+"A-R1538"
+],
+"EffectiveSelfIndexedEpsilon": [
+"A-R1459",
+"A-R1462",
+"A-R1491",
+"A-R1493"
+],
+"EffectiveSelfIndexedEpsilonOrder": [
+"A-R1103"
+],
+"EmbeddingArityReconstruction": [
+"A-R1144"
+],
+"FiniteArityReconstruction": [
+"A-R1145"
+],
+"ForestCofinalBound": [
+"A-R1162"
+],
+"G35MembershipHullHeight": [
+"A-R1161"
+],
+"Gain2InnerCollapse": [
+"A-R1129"
+],
+"Gain2Omega2Upper": [
+"A-R1143",
+"A-R1542"
+],
+"Gain2QueryVeblen": [
+"A-R1130"
+],
+"Gain2SharpUpper": [
+"A-R1189"
+],
+"Gain2SvoCollapse": [
+"A-R1178"
+],
+"Gain2SvoExact": [
+"A-R1190"
+],
+"Gain2TernaryVeblenCollapse": [
+"A-R1141"
+],
+"Gain2TightOmega2Upper": [
+"A-R1191"
+],
+"Gain2TransfiniteBarkCollapse": [
+"A-R1142"
+],
+"Gain2VeblenCollapse": [
+"A-R1131"
+],
+"GeminiClosureI": [
+"prefix"
+],
+"GeminiClosureIMatrixBranches": [
+"prefix"
+],
+"GeminiClosureIObstructions": [
+"prefix"
+],
+"GeminiClosureIPosCoreLastCut": [
+"prefix"
+],
+"GeminiClosureIPosStages": [
+"prefix"
+],
+"GeminiClosureIReplyMatrixBounds": [
+"prefix"
+],
+"GeminiClosureIRound2": [
+"prefix"
+],
+"GeminiCrossRootAllPlain": [
+"prefix"
+],
+"GeminiCrossRootCompareGap": [
+"prefix"
+],
+"GeminiCrossRootCompareGap2": [
+"prefix"
+],
+"GeminiCrossRootEpsBlocks": [
+"prefix"
+],
+"GeminiCrossRootFourRanked": [
+"prefix"
+],
+"GeminiCrossRootFreeBaseVeblen": [
+"prefix"
+],
+"GeminiCrossRootFreeBaseZeta": [
+"prefix"
+],
+"GeminiCrossRootLiftOrd": [
+"prefix"
+],
+"GeminiCrossRootLiftOrdV2": [
+"prefix"
+],
+"GeminiCrossRootLowPartClosure": [
+"prefix"
+],
+"GeminiCrossRootLowPartCompare": [
+"prefix"
+],
+"GeminiCrossRootLowPartNames": [
+"prefix"
+],
+"GeminiCrossRootLowPartTerms": [
+"prefix"
+],
+"GeminiCrossRootLowerBound2": [
+"prefix"
+],
+"GeminiCrossRootLowerBound2Complete": [
+"prefix"
+],
+"GeminiCrossRootMstar": [
+"prefix"
+],
+"GeminiCrossRootNamesBridge": [
+"prefix"
+],
+"GeminiCrossRootNavFuelBounds": [
+"prefix"
+],
+"GeminiCrossRootNestedPtr": [
+"prefix"
+],
+"GeminiCrossRootNonExprParts": [
+"prefix"
+],
+"GeminiCrossRootRestDecide": [
+"prefix"
+],
+"GeminiCrossRootRestDecide2": [
+"prefix"
+],
+"GeminiCrossRootRestDecide3": [
+"prefix"
+],
+"GeminiCrossRootRowOrder": [
+"prefix"
+],
+"GeminiCrossRootRowsReader": [
+"prefix"
+],
+"GeminiCrossRootThirdJoint": [
+"prefix"
+],
+"GeminiCrossRootTwoCuts": [
+"prefix"
+],
+"GeminiCrossRootUninscribedReader": [
+"prefix"
+],
+"GeminiCrossRootUninscribedSteps": [
+"prefix"
+],
+"GeminiEClosureHorizon": [
+"prefix"
+],
+"GeminiEClosurePinAndSucc": [
+"prefix"
+],
+"GeminiFiniteProofL1": [
+"prefix"
+],
+"GeminiFiniteProofL2": [
+"prefix"
+],
+"GeminiFiniteProofS2": [
+"prefix"
+],
+"GeminiFiniteProofWired": [
+"prefix"
+],
+"GeminiFirstLimitBlock": [
+"prefix"
+],
+"GeminiMeasBothClosedPrimrec": [
+"prefix"
+],
+"GeminiMeasBothNewMovers": [
+"prefix"
+],
+"GeminiMeasBothOmega": [
+"prefix"
+],
+"GeminiMixedMinimaResidual2": [
+"prefix"
+],
+"GeminiRankIsolatedWidthCollapse": [
+"prefix"
+],
+"GeminiRankNoSuccCollapse": [
+"prefix"
+],
+"GeminiRankWidthAllNarrowClosure": [
+"prefix"
+],
+"GeminiRankWidthFiveBankParity": [
+"prefix"
+],
+"GeminiRankWidthFiveCompression": [
+"prefix"
+],
+"GeminiRankWidthFiveContinuation": [
+"prefix"
+],
+"GeminiRankWidthThreshold": [
+"prefix"
+],
+"GeminiRankWidthW": [
+"prefix"
+],
+"GeminiRankWidthWCompression": [
+"prefix"
+],
+"GeminiRankWidthWLamReset": [
+"prefix"
+],
+"GeminiRecoverAtlasBridge": [
+"prefix"
+],
+"GeminiRecoverSelfAppAtlas": [
+"prefix"
+],
+"GeminiRecoverUnrelatedMovers": [
+"prefix"
+],
+"GeminiRecoverUnrelatedMovers2": [
+"prefix"
+],
+"GeminiTrackALimitExact": [
+"prefix"
+],
+"GeminiTrackALimitExact2": [
+"prefix"
+],
+"GeminiWitnessForwardBand": [
+"prefix"
+],
+"GeminiWitnessForwardContest": [
+"prefix"
+],
+"GeminiWitnessForwardFirstFork": [
+"prefix"
+],
+"GeminiWitnessForwardRaised": [
+"prefix"
+],
+"GeminiWitnessForwardSpine": [
+"prefix"
+],
+"GeminiWitnessForwardSplitBound": [
+"prefix"
+],
+"GeminiWitnessForwardWindow": [
+"prefix"
+],
+"HardyVisibilityGamma0": [
+"A-R1127"
+],
+"HeightChainReachUpsilon": [
+"A-R1536"
+],
+"HeightCoreThetaDichotomy": [
+"A-R1532"
+],
+"HeightRelChainCutGlobalReach": [
+"A-R1781"
+],
+"HeightRelInternalTest": [
+"A-R1768"
+],
+"HeightRelStopsChainCut": [
+"A-R1680"
+],
+"HeightRelStopsEpsPreimageRigidity": [
+"A-R1682"
+],
+"HeightRelStopsTransfiniteOrbit": [
+"A-R1687"
+],
+"HeightRichChainUpper": [
+"A-R1570"
+],
+"HeightRichTowerBands": [
+"A-R1574"
+],
+"HeightStopsBeyondCycle": [
+"A-R1573"
+],
+"HeightStopsFanTowerBHOBridge": [
+"A-R1677"
+],
+"HeightStopsTerminalCaps": [
+"A-R1572"
+],
+"HeightStopsTransfiniteOrbit": [
+"A-R1677"
+],
+"HeightStopsUniformLower": [
+"A-R1569"
+],
+"HeightThetaGammaZero": [
+"A-R1466"
+],
+"HeightThetaSvo": [
+"A-R1477"
+],
+"HeightThetaTwoLevel": [
+"A-R1461"
+],
+"HeightTowerLocChains": [
+"A-R1553"
+],
+"HeightUniformLevels": [
+"A-R1529"
+],
+"HeightWitnessSplit": [
+"A-R1451"
+],
+"ImageCoreAllStrideCovBlockAndSpectrumPinning": [
+"A-R1645"
+],
+"ImageCoreAtEndCutAndSupportSplitting": [
+"A-R2068"
+],
+"ImageCoreComponentSlicingAndCutTerminalLift": [
+"A-R2071"
+],
+"ImageCoreCrestBlockExact": [
+"A-R2132"
+],
+"ImageCoreCrestNextLoss": [
+"A-R2130"
+],
+"ImageCoreCrestTowerRestart": [
+"A-R2138"
+],
+"ImageCoreEscapeBandAndSignedLimit": [
+"A-R1754"
+],
+"ImageCoreEscapeDichotomy": [
+"A-R2042"
+],
+"ImageCoreFiniteGapContraction": [
+"A-R1643"
+],
+"ImageCoreFirstCrossingCanonicalZoneAndWideLimit": [
+"A-R2191"
+],
+"ImageCoreFirstCrossingGapDepth": [
+"A-R2184"
+],
+"ImageCoreFirstCrossingRoofDichotomyAndUnconditionalReflection": [
+"A-R2199"
+],
+"ImageCoreFirstMobileCeiling": [
+"A-R2032"
+],
+"ImageCoreHighLossCompression": [
+"A-R1763"
+],
+"ImageCoreIteratedCrestRestart": [
+"A-R2138"
+],
+"ImageCoreJumpLowCutAndStoppedRoom": [
+"A-R1776"
+],
+"ImageCoreJumpThresholdAndReachCut": [
+"A-R1767"
+],
+"ImageCoreNoCrossingShift": [
+"A-R1585"
+],
+"ImageCoreOmegaPowOmegaAddOmega": [
+"A-R1585"
+],
+"ImageCoreReachMaxAndMinimalScreen": [
+"A-R1770"
+],
+"ImageCoreSharpResidualBoundary": [
+"A-R1680"
+],
+"ImageCoreSignedCovBlockClosure": [
+"A-R1677"
+],
+"ImageCoreSignedSupportDecomposition": [
+"A-R2051"
+],
+"ImageCoreStoppedComponentsAndJumpRoot": [
+"A-R1774"
+],
+"ImageCoreStoppedTerminalAndCardThreeBarrier": [
+"A-R1786"
+],
+"ImageCoreSupportReduction": [
+"A-R2051"
+],
+"JointPinsAllRoofThreshAndWidthOne": [
+"A-R1641"
+],
+"JointPinsCleanRankCalibration": [
+"A-R1537"
+],
+"JointPinsClosureClusterSite": [
+"A-R2196"
+],
+"JointPinsClosureFailingRowAnatomy": [
+"A-R2052"
+],
+"JointPinsClosureFiniteEndFailingElim": [
+"A-R2070"
+],
+"JointPinsClosureFiniteRankAdvance": [
+"A-R2072"
+],
+"JointPinsClosureLateMarkJump": [
+"A-R2062"
+],
+"JointPinsClosureLeastBoundTower": [
+"A-R2041"
+],
+"JointPinsClosureMovingCluster": [
+"A-R2188"
+],
+"JointPinsClosureOverlapRigidity": [
+"A-R2144"
+],
+"JointPinsClosureOverlapWide": [
+"A-R2144"
+],
+"JointPinsClosureSameMaxDichotomy": [
+"A-R2031"
+],
+"JointPinsClosureStrictDropRestart": [
+"A-R2031"
+],
+"JointPinsClosureStuckLimit": [
+"A-R2050"
+],
+"JointPinsClosureTopChain": [
+"A-R2133"
+],
+"JointPinsCoreHardWalls": [
+"A-R1534"
+],
+"JointPinsCoreLocation": [
+"A-R1520"
+],
+"JointPinsEps0MulOmega": [
+"A-R1584"
+],
+"JointPinsEps0ZFC": [
+"A-R1545"
+],
+"JointPinsLeastTrapAndHardRowStructure": [
+"A-R1643"
+],
+"JointPinsOneMarkFixedParamBridge": [
+"A-R1751"
+],
+"JointPinsOriginRigidity": [
+"A-R2320"
+],
+"JointPinsPointwiseLeast": [
+"A-R1543"
+],
+"JointPinsReachMaxSlideOneMarkBounds": [
+"A-R1794"
+],
+"JointPinsSlideDemandAndPrefixBridge": [
+"A-R1759"
+],
+"JointPinsSlideOneMarkAndMotionBridge": [
+"A-R1770"
+],
+"JointPinsStageOne": [
+"A-R1540"
+],
+"JointPinsW1ThreshTransferAndEps0MulOmega": [
+"A-R1645"
+],
+"JointPinsZfcEps0Calibration": [
+"A-R1544"
+],
+"LaverDoughertyJech": [
+"A-R1128"
+],
+"MeasureDependentMitchell": [
+"A-R1495"
+],
+"NormalMeasureSeedClique": [
+"A-R1450"
+],
+"PaUseEps0Descent": [
+"A-R1459"
+],
+"PaUseGentzenDescent": [
+"A-R1493"
+],
+"PaUseUnconditionalDescent": [
+"A-R1491"
+],
+"PointerCoverBetaCalculus": [
+"A-R2313"
+],
+"PointerCoverExactCompare": [
+"A-R2285"
+],
+"PureOrderTwoLeafObstruction": [
+"A-R1160"
+],
+"RawZeroPrefixRecovery": [
+"A-R1170"
+],
+"ReflectionAllFiniteScalesSignedSolver": [
+"A-R1159"
+],
+"ReflectionNativeTripleCoreWQO": [
+"A-R1158"
+],
+"ReflectionTripleCoreSignedSolver": [
+"A-R1247"
+],
+"RelativeKappaWallRecurrence": [
+"A-R1575"
+],
+"RnAdditiveComponents": [
+"A-R1150"
+],
+"RnAdditiveGeneralHierarchy": [
+"A-R1192"
+],
+"RnAllRowCore313": [
+"A-R1048"
+],
+"RnBeyondCoreOmegaMulTwo": [
+"A-R1108"
+],
+"RnBeyondCoreOmegaPowOmegaSq": [
+"A-R1132"
+],
+"RnBeyondCoreShiftWall": [
+"A-R1100"
+],
+"RnBoundedHeightInfEmbWQO": [
+"A-R1248"
+],
+"RnCarlson1999GlobalR1": [
+"A-R1249"
+],
+"RnCarlson2001AdditiveStructures": [
+"A-R1361"
+],
+"RnCarlson2001Order1Patterns": [
+"A-R1362"
+],
+"RnCarlson2001PureOrder1Eps0": [
+"A-R1363"
+],
+"RnCarlson2001Sec5Core": [
+"A-R1364"
+],
+"RnCarlson2001Sec6Amalgamation": [
+"A-R1365"
+],
+"RnCarlson2009AdditiveCore": [
+"A-R1250"
+],
+"RnCarlson2016BasicLemmas": [
+"A-R1367"
+],
+"RnCarlson2016BasicLemmasDeferred": [
+"A-R1366"
+],
+"RnCarlson2016Part1Sec2": [
+"A-R1368"
+],
+"RnCarlsonIncompressible": [
+"A-R1193"
+],
+"RnCarlsonPart2SecondRecurrence": [
+"A-R1369"
+],
+"RnCarlsonRecurrence": [
+"A-R1147"
+],
+"RnCarlsonRow2Recurrence": [
+"A-R1194"
+],
+"RnCarlsonWilken2012NormalForms": [
+"A-R1370"
+],
+"RnCarlsonWilkenPred2Lh2": [
+"A-R1371"
+],
+"RnCarlsonWilkenTracking": [
+"A-R1102"
+],
+"RnCategoricity": [
+"A-R1146"
+],
+"RnChainSharpHigherTransfer": [
+"A-R1153"
+],
+"RnCofinalShiftWallCore": [
+"A-R1372"
+],
+"RnCoreBoundEpsilonClosure": [
+"A-R1373"
+],
+"RnDilatorIteratedCollapse": [
+"A-R1251"
+],
+"RnE4DirectUpper": [
+"A-R1374"
+],
+"RnEncoderRawBLP": [
+"A-R1137"
+],
+"RnFiniteCoverDispatch": [
+"A-R1157"
+],
+"RnGeneralCarlsonRecurrence": [
+"A-R1195"
+],
+"RnGeneralCoreHierarchy": [
+"A-R1149"
+],
+"RnGeneralKappaRecursion": [
+"A-R1375"
+],
+"RnGeneralWallShiftKappa": [
+"A-R1376"
+],
+"RnIndexOmegaOmega": [
+"A-R1088"
+],
+"RnKappaRecursion": [
+"A-R1102"
+],
+"RnKunenCoiterationFodor": [
+"A-R1377"
+],
+"RnKunenMeasureComparison": [
+"A-R1378"
+],
+"RnLimitAtoms": [
+"A-R1124"
+],
+"RnMitchellCoiteration": [
+"A-R1234"
+],
+"RnNodeFaithfulBNestWQO": [
+"A-R1123"
+],
+"RnNodeFaithfulNestBoundary": [
+"A-R1134"
+],
+"RnNodeFaithfulUnitFree": [
+"A-R1154"
+],
+"RnOrderNPatternWQO": [
+"A-R1197"
+],
+"RnPatternWQODichotomy": [
+"A-R1148"
+],
+"RnQ2DirectUpper": [
+"A-R1156"
+],
+"RnRawComponentBarrier": [
+"A-R1155"
+],
+"RnRespectingForestWQO": [
+"A-R1135"
+],
+"RnRowKComponents": [
+"A-R1136"
+],
+"RnSharpGammaZero": [
+"A-R1152"
+],
+"RnSharpWilkenLandmarks": [
+"A-R1133"
+],
+"RnShiftWallLimit": [
+"A-R1379"
+],
+"RnSigmaBackAndForth": [
+"A-R1198"
+],
+"RnSigmaExactUnconditional": [
+"A-R1126"
+],
+"RnSigmaOmegaBound": [
+"A-R1056"
+],
+"RnSigmaRefutation": [
+"A-R1051"
+],
+"RnSignedWallLemma": [
+"A-R1448"
+],
+"RnSmallVeblenOrdinal": [
+"A-R1101"
+],
+"RnWilken2006Veblen": [
+"A-R1199"
+],
+"RnWilken2007Assignment": [
+"A-R1235"
+],
+"RnWilken2007SkolemHull": [
+"A-R1591"
+],
+"RnWilken2018Independence": [
+"A-R1236"
+],
+"RnWilken2018SpineGsPred1": [
+"A-R1380"
+],
+"RnWilken2020Sigma3": [
+"A-R1592"
+],
+"RnWilken2020Thm2113AllN": [
+"A-R1381"
+],
+"RnWilkenLandmarksDirectUpper": [
+"A-R1382"
+],
+"RnWilkenMuLandmarks": [
+"A-R1151"
+],
+"RnWrapRow2Closure": [
+"A-R1412"
+],
+"SubtleBaumgartnerIneffable": [
+"A-R1383"
+],
+"SubtlePlainGamma0": [
+"A-R1384"
+],
+"SubtlePlainPhiOmega": [
+"A-R1385"
+],
+"TransfiniteVeblenCodeOrder": [
+"A-R1103"
+],
+"TriplesBelowOmegaPowOmega": [
+"A-R1460"
+],
+"TriplesCrossingRoofs": [
+"A-R1496"
+],
+"TriplesFin4Realize": [
+"A-R1456"
+],
+"TriplesFirstLimitMid": [
+"A-R1463"
+],
+"TriplesFourLawsFin4": [
+"A-R1447"
+],
+"TriplesGlobalBarriers": [
+"A-R1465"
+],
+"TriplesMeasureSeeds": [
+"A-R1453"
+],
+"TriplesSharedTopExact": [
+"A-R1464"
+],
+"TriplesTttfAndOmission": [
+"A-R1473"
+],
+"TriplesTwoRoofsZfc": [
+"A-R1467"
+],
+"UnitForestArithmeticReversal": [
+"A-R1168"
+],
+"UnitForestCofinalBound": [
+"A-R1163"
+],
+"UnitForestNumericCalls": [
+"A-R1166"
+],
+"UnitForestNumericComparator": [
+"A-R1165"
+],
+"UnitForestNumericNormalization": [
+"A-R1167"
+],
+"UnitForestReifier": [
+"A-R1164"
+],
+"UnitNotationCompiler": [
+"A-R1452"
+],
+"UnitNotationCompilerEps": [
+"A-R1462"
+],
+"UnitNotationCompilerExt": [
+"A-R1457"
+],
+"UnitNotationCompilerPowOmega": [
+"A-R1468"
+],
+"Walls3GlobalBoundBarrier": [
+"A-R1499"
+],
+"Walls3IsominimalCore": [
+"A-R1528"
+],
+"Walls3Min1ShiftBarrier": [
+"A-R1530"
+],
+"Walls3MulOmegaPowOmega": [
+"A-R1546"
+],
+"Walls3PureBlockReduction": [
+"A-R1527"
+],
+"WeakbaseOrdinalFreeHelpers": [
+"A-R1494"
+],
+"WeakbaseRca0Audit": [
+"A-R1455"
+],
+"Wilken2013GoodsteinPi11CA0": [
+"A-R1252"
+],
+"Wilken2026UniformGoodstein": [
+"A-R1246"
+],
+"WilkenBridgeAlphaPlusTowerGrid": [
+"A-R2058"
+],
+"WilkenBridgeBelowBHOPriorElimination": [
+"A-R2080"
+],
+"WilkenBridgeFiniteArityNativeLower": [
+"A-R1687"
+],
+"WilkenBridgeFiniteArityVeblenMu": [
+"A-R1680"
+],
+"WilkenBridgeFiniteBandAllIndices": [
+"A-R2190"
+],
+"WilkenBridgeFiniteVeblenNativeWalls": [
+"A-R2142"
+],
+"WilkenBridgeFirstBandExactWalls": [
+"A-R2137"
+],
+"WilkenBridgeFirstBandNativeWalls": [
+"A-R2137"
+],
+"WilkenBridgeFullBelowBHO": [
+"A-R1810"
+],
+"WilkenBridgeGlobalSuccAndPostBHOBand": [
+"A-R2033"
+],
+"WilkenBridgeHighMuBarrier": [
+"A-R2185"
+],
+"WilkenBridgeHigherPlaneWalls": [
+"A-R2143"
+],
+"WilkenBridgeHigherTowerBands": [
+"A-R2040"
+],
+"WilkenBridgeLimitForkOmegaSqGapMu": [
+"A-R2198"
+],
+"WilkenBridgeNestedForkGapMu": [
+"A-R2183"
+],
+"WilkenBridgeNonEpsWallReduction": [
+"A-R2131"
+],
+"WilkenBridgeNonEpsilonReduction": [
+"A-R2131"
+],
+"WilkenBridgeOmegaFrontierBarrier": [
+"A-R2195"
+],
+"WilkenBridgePhiOneExactWalls": [
+"A-R2147"
+],
+"WilkenBridgePhiTwoOmegaExactWalls": [
+"A-R2189"
+],
+"WilkenBridgePostDiagonalRepairedWalls": [
+"A-R2059"
+],
+"WilkenBridgePostDiagonalTransfiniteHosts": [
+"A-R2097"
+],
+"WilkenBridgePostDiagonalTransfiniteWalls": [
+"A-R2069"
+],
+"WilkenBridgePostLandmarkFirstBandNativeWalls": [
+"A-R2143"
+],
+"WilkenBridgeRelativeFirstBand": [
+"A-R1685"
+],
+"WilkenBridgeRelativeGammaZero": [
+"A-R1768"
+],
+"WilkenBridgeRelativeSvoAndLvo": [
+"A-R1795"
+],
+"WilkenBridgeSecondTowerMuExact": [
+"A-R1677"
+],
+"WilkenBridgeTransfiniteLastExpNativeWalls": [
+"A-R2146"
+],
+"WilkenBridgeVeblenGapMuWalls": [
+"A-R2142"
+]
+}

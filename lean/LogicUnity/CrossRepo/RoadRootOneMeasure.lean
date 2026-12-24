@@ -1,0 +1,79 @@
+import LogicUnity.CrossRepo.RoadCrossRootMainBench
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchBysMap
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchBysRefl
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchBysSee
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchCfxMin
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchContExp
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchContStage
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchCttTrick
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchCttZero
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchElfCmp
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchElfCst
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchForgetExp
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchMfrEx
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchMmsRep
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchNrpGen
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchNstCopy
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchOccFront
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchRpcIts
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchRpcTwo
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchSdsSub
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchSheArith
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchStrTab
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchUipLev
+import LogicUnity.CrossRepo.RoadCrossRootMainBenchUipNo
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitCrdRefl
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitCrdStage
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitDisFirst
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitGameIdeal
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitGameWins
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitGapPlain
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitMnyPlainProof
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitPartTotal
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSamTwo
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitSigLadder
+import LogicUnity.CrossRepo.RoadCrossRootMainCoitTwoExamples
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasAbsRank
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasAbsRefl
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasAbsSet
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasBothPat
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasColMain
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasFinEx
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasInX
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasOtProg
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasPrdEx
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasTermIter
+import LogicUnity.CrossRepo.RoadCrossRootMainMeasTwoUlt
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainIdxProof
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainJJump
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainJMeas
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainJThm
+import LogicUnity.CrossRepo.RoadCrossRootMainPlainLong
+/-!
+# Root file: stage 3, one measure (`lanes/main/stage-3/EXPOSITION.md`)
+
+Imports the 51 end modules of the track and proves nothing: whoever builds this file builds all 525 modules of the track, 3953 modules of the project in all (4 of Mixed, 480 of CrossRoot among them).
+Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
+
+**By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: none.
+* Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 95; a lower bound:
+AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
+AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus ConeBuchholzLevels ConeBuchholzLower ConeBuchholzNCardinal
+ConePsiTranslation ConeUpBuchholzBound DoubleTreeQiDerivedWQO DoubleTreeQiDiagrams EffectiveSelfIndexedEpsilon EffectiveSelfIndexedEpsilonOrder
+Gain2Omega2Upper Gain2SvoCollapse Gain2SvoExact Gain2VeblenCollapse HeightChainReachUpsilon HeightCoreThetaDichotomy HeightRelStopsChainCut
+HeightRelStopsEpsPreimageRigidity HeightRelStopsTransfiniteOrbit HeightRichChainUpper HeightRichTowerBands HeightStopsBeyondCycle
+HeightStopsFanTowerBHOBridge HeightStopsTerminalCaps HeightStopsTransfiniteOrbit HeightStopsUniformLower HeightThetaGammaZero HeightThetaSvo
+HeightThetaTwoLevel HeightTowerLocChains HeightUniformLevels HeightWitnessSplit ImageCoreNoCrossingShift ImageCoreOmegaPowOmegaAddOmega
+JointPinsCleanRankCalibration JointPinsCoreHardWalls JointPinsCoreLocation JointPinsPointwiseLeast JointPinsStageOne JointPinsZfcEps0Calibration
+LaverDoughertyJech MeasureDependentMitchell PointerCoverExactCompare RawZeroPrefixRecovery RelativeKappaWallRecurrence RnAllRowCore313
+RnBeyondCoreOmegaMulTwo RnCarlson2016BasicLemmas RnCarlson2016BasicLemmasDeferred RnCarlson2016Part1Sec2 RnCarlsonIncompressible RnCarlsonRecurrence
+RnCarlsonRow2Recurrence RnCarlsonWilkenTracking RnCategoricity RnChainSharpHigherTransfer RnCoreBoundEpsilonClosure RnDilatorIteratedCollapse
+RnEncoderRawBLP RnGeneralCoreHierarchy RnGeneralKappaRecursion RnIndexOmegaOmega RnKappaRecursion RnKunenCoiterationFodor RnLimitAtoms
+RnNodeFaithfulBNestWQO RnNodeFaithfulNestBoundary RnNodeFaithfulUnitFree RnPatternWQODichotomy RnQ2DirectUpper RnRespectingForestWQO
+RnRowKComponents RnSharpGammaZero RnSharpWilkenLandmarks RnSigmaBackAndForth RnSigmaExactUnconditional RnSigmaOmegaBound RnSigmaRefutation
+RnSmallVeblenOrdinal RnWilken2018Independence SubtlePlainGamma0 TriplesMeasureSeeds UnitNotationCompilerPowOmega WilkenBridgeFullBelowBHO
+WilkenBridgeRelativeFirstBand WilkenBridgeRelativeGammaZero WilkenBridgeRelativeSvoAndLvo
+* Dot, 404, by the first word: DotWilken* 246, DotRelative* 35, DotCone* 32, DotLink* 26, DotCross* 21, DotAnswer* 10, DotCompiler* 9, DotSecond* 9, DotBuchholz* 8, DotDouble* 5, DotBetween* 2, DotJoint* 1.
+Full lists: `through.txt` beside the program.
+-/

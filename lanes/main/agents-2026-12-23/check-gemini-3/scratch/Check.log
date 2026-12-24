@@ -1,0 +1,13 @@
+'CheckGeminiThree.bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.successors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.at_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.bases_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.bases_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.fixed_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.fixed_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckGeminiThree.succ_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+EXIT 0
