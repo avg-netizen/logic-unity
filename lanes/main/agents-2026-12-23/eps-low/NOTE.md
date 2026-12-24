@@ -31,6 +31,8 @@ Official build: 6640 jobs, no error. Axioms: the usual three. `leanchecker`: exi
 
 ## From ζ₀ to C: a description, no proof
 
+**Corrected the same day (`eps-zeta/NOTE.md`):** the tapes called ζ_n below do not have these ranks from n = 1 on (the first has rank ζ_(ζ₀)), and a block of rank ζ_ω with the ε-jump in the cone is known by test. The text below is left as it was.
+
 Tests: `tests/*.lean`. The cone test uses the bound of the theorem `pathK`, so both "yes" and "no" are decisive for the single tape. Ranks are compared by `cmpE`. The values given for ranks are read off from the construction, unless a theorem is named.
 
 **What calls from the block of C give.** The block of C has five rows: `(0 1 2 3 4 5;3) (3 4 5 6;1) (3 4 5 6 7;2) (5 6 7 8;1) (0 1 2 6 8 9;3)`. Cutting and calling gives blocks of three kinds:
