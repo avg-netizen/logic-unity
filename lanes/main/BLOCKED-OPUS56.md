@@ -58,7 +58,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's partial results on forward completion, checked (`check-witness-forward`) | 2, 8 | C | no stop; the theorems hold and settle no new case; the file SplitBound proves nothing of its header |
 | Gemini's partial result on `Limit.Exact`, checked (`check-limit-exact`) | 20 | B | no stop; both modules hold, the question stays open; '(0, 7)' is the first pair not settled, not the only one |
 | Gemini's reports on lower bounds and on ω-pointers, checked (`check-lower-bounds`) | 15, 7 | D | running since 13:57 |
-| one measure, calculi with one given function κ → κ, the first step only (`one-function`) | 22 | A | running since 13:58 |
+| one measure, calculi with one given function κ → κ, the first step only (`one-function`) | 22 | A | no stop; the first sentence (a pattern with the graph of f occurs along I iff I has enough elements and one fact about f holds) is already in `same_truth`, so no proof was started; the rest of the row stays open |
 | Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | no stop; no open item depends on them, so the two modules were not read |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
