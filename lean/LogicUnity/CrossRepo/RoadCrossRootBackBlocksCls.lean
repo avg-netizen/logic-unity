@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootBackBlocks
 
 `OrdB` is `OrdA` with the blocks `BlkB` (`BlkX` over the leaves of `OrdA`) in place of `BlkA`.
 
-* **`OrdA.toB`**, **`ordB_more`**: it contains `OrdA`, and it is larger: `sevenT` (7 rows) is in it. `more_new`: two more tapes. New are powers and self-powers over a block that only rule 5 joins to `BlkA`.
+* **`OrdA.toB`**, **`ordB_more`**: it contains `OrdA`, and it is larger: `sevenT` (7 rows) is in it. `more_new`: two more tapes. `right_old`: at a right factor or an exponent the operation gives nothing new; it can at a left factor, a base or in a self-power.
 * `OrdB.low`, `ordB_ranks`: every tape has a rank below the height, and the ranks are the same as for `OrdA`: all ordinals below it.
 * **`inB`**: the search with a budget. `inB_yes`, `inB_no`: a finished answer is right, on every tape. **`inB_halts`**: it ends on every valid tape with a rank. `decOrdB`.
 * What stays outside: `eightT`, `farQ` and its first eleven rows (`still_out`), and the four tapes with four rows of `out4` (`four_outB`).
@@ -293,7 +293,19 @@ theorem more_new : (OrdB (stem++layer 1 Count.cubeU Count.cubeU) ∧ ¬ Wide.Ord
     OrdB (stem++Calc.ready (Calc.ready Count.cubeU)) ∧ ¬ Wide.OrdA (stem++Calc.ready (Calc.ready Count.cubeU)) :=
   ⟨⟨BlkB.ordB (.pow cube_in cube_in (by decide)),Count.inA_none (k:=9) (by decide +kernel)⟩,
     BlkB.ordB (.self (.self cube_in (by decide)) (by decide)),Count.inA_none (k:=9) (by decide +kernel)⟩
-/-- The square is not new: rule 5 acts at the right factor, and backwards over whole tapes is in `OrdA` already. -/
+/-- **At the right factor the operation gives nothing new**: there rule 5 acts at the end of the whole tape, and backwards over whole tapes is in `OrdA` already. -/
+theorem right_old (v : Wide.BlkA V) (l : V ≠ []) (w : Wide.BlkA W) (h : Pre U) (f : Five U W) :
+    Wide.OrdA (stem++product V U) ∧ Wide.OrdA (stem++layer 1 V U) := by
+  obtain ⟨x,b,_⟩ := Wide.BlkA.block v
+  have go : ∀ p, Wide.OrdA (stem++layer p V W) → Wide.OrdA (stem++layer p V U) := fun p q => by
+    obtain ⟨g,_⟩ := five_under (p:=p) b.root.valid b.root.stable h.linked h.valid f
+    refine .back q (by rw [as_layer]; exact lay_valid b.root.valid h.valid) ?_
+    unfold Unary
+    simp [g.1,g.2]
+  refine ⟨?_,go 1 (Wide.BlkA.ordA (.pow v w l))⟩
+  rw [← layer_mul]
+  exact go 0 (by rw [layer_mul]; exact Wide.BlkA.ordA (.mul v w))
+/-- An example: the square of `cubeU` is in `OrdA`, though its left factor is no block of `OrdA`. -/
 theorem square_old : Wide.OrdA (stem++product Count.cubeU Count.cubeU) := Count.inA_yes (k:=9) (by decide +kernel)
 
 theorem outB (h : inBT k P = some false) : ¬ OrdB P := inB_no (inBT_eq ▸ h)
