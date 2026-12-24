@@ -27,3 +27,4 @@ for p in (True,False):
 for v in ('w^(w*2)','w^w*2','w^w+1','w^(w^w)','e_0','N7','>=C','257','256'): print(v,[t for p,w,s,t in out if w==v])
 U=[(t.count(',')+5,[tuple(map(int,r.split('/')[0].split(','))) for r in t.split()],p,s,t) for p,v,s,t in out if v=='?']; U.sort()
 print('smallest without an answer:',[(u[0],u[4],u[3]) for u in U if u[2]][:2],collections.Counter((u[0],u[2]) for u in U))
+# Correction of 24 December, later: the two tapes marked '? Seated' have rank 1 (RoadRankFiveRows.seat_one, seat_one').

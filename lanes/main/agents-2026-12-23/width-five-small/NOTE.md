@@ -6,7 +6,7 @@
 
 ## 1. Missing, and corrections
 
-1. **158 of the 2450 valid tapes with 5 rows and width 5 have no value here**: 85 of the 578 with a row (0,1,2,x,y), and 73 of the 1872 without one. For the 73 only the existence of a rank is missing: if there is one, it is 0 (`GeminiRankNoSuccCollapse.noSuccRow_rank_zero`, Gemini; statement read, proof not).
+1. **156 of the 2450 valid tapes with 5 rows and width 5 have no value here** (corrected; first 158, see `width-five-85`): 83 of the 578 with a row (0,1,2,x,y), and 73 of the 1872 without one. For the 73 only the existence of a rank is missing: if there is one, it is 0 (`GeminiRankNoSuccCollapse.noSuccRow_rank_zero`, Gemini; statement read, proof not).
 2. **Two ranks have only a bound** (≥ C), and two only a name (section 3).
 3. **Six rows were not run** (100450 tapes).
 4. **The shape of the open tapes in `check-rank-width/NOTE.md`, section 4, has one condition too many.** In a valid tape a row of length 5 always has step 2. So "a row of length 5 with step at least 1" follows from "a row (0,1,2,x,y)". What is open at width 5 are the tapes with a row (0,1,2,x,y); for those without one the value is settled (0), the existence of a rank is not.
@@ -22,7 +22,7 @@ S = (0,1,2)(0,1,2,3)(0,1,2,3,4).
 
 | Rank | Tapes | From | Example (all of them if at most 2) |
 |---|---|---|---|
-| 1 | 346 | 260 `rank_low`, 67 `Tri.rank_one`/`Tri.ranked`, 19 run | |
+| 1 | 348 | 260 `rank_low`, 67 `Tri.rank_one`/`Tri.ranked`, 19 run, 2 `RoadRankFiveRows` | |
 | 2 | 70 | 64 `rank_low`, 5 `Tri`, 1 run | |
 | 3 | 4 | `rank_low` | |
 | 4 | 28 | 26 `rank_low`, 1 `Tri`, 1 run | |
@@ -39,13 +39,13 @@ S = (0,1,2)(0,1,2,3)(0,1,2,3,4).
 | ε₀ | 2 | tool | S(0,1,2,4,5)(2,3,4,5,6) (known: `seed_rank`), S(0,1,2,4,5)(2,4,5,6) |
 | the rank of the first 7 rows of the tape of C | 2 | tool, as the name "chain 0, cut 7" | S(2,3,4,5)(3,5,6), S(0,1,3,4,5)(3,5,6) |
 | ≥ C, value not known | 2 | `two_ranked`, `coreBound_le_startRank` | S(2,3,4,5)(2,3,5,6), S(2,3,4,5)(4,5,6) |
-| no value | 85 | | 60 run too long, 23 end at a limit tape without an answer of the tool, 2 `Seated` (a rank exists) |
+| no value | 83 | | 60 run too long, 23 end at a limit tape without an answer of the tool; 5 of the 83 have a rank (`width-five-85`) |
 
 Without such a row: 1799 have rank 0 (1764 `rank_low`, 28 run, 7 tool), 73 no value.
 
 "Run": the program follows the calls to the base. "Tool": the run ends at a limit tape, and `tape-tool` gives the rank of that tape. `rank_low` and `Tri` are in `RoadCrossRootLeastFour`, `RoadCrossRootLeastFourTri`; the program checks that the tape, or one on its run, is in the class.
 
-The rank of the first 7 rows of the tape of C lies strictly between ε₀ and C: the first 6 rows have rank ε₀, the 8 rows rank C, the tape is stable, and a proper beginning of a stable tape is reached by calls (`complete_proper_prefix_strict`). This step was not run in Lean. No closed form was found in the notes.
+The rank of the first 7 rows of the tape of C lies strictly between ε₀ and C: the first 6 rows have rank ε₀, the 8 rows rank C, and the tape tool answers "greater" and "less" (`--further`). (An earlier version argued by calls only; that gives ≥ and ≤, not more.) No closed form was found in the notes.
 
 S(2,3,4,5)(2,3,5,6) is `startTape 2`. S(2,3,4,5)(4,5,6) runs to the same limit tape without use of rule 3, so by the program it has the same rank.
 
