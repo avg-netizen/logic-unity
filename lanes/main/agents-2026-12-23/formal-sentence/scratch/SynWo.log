@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.WeakBase.Syn.aca_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.wo_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.aca_of_wo' depends on axioms: [propext, Classical.choice, Quot.sound]

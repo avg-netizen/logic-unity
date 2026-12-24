@@ -1,0 +1,9 @@
+RoadWeakBaseSynPar: exit 0, peak 2851 MB, 6 s, 01:43
+RoadWeakBaseCltMore: exit 0, peak 2517 MB, 6 s, 01:43
+RoadWeakBaseSynDef: exit 0, peak 2852 MB, 6 s, 01:43
+RoadWeakBaseSynExt: exit 0, peak 2857 MB, 6 s, 01:44
+RoadWeakBaseSynWo: exit 0, peak 2867 MB, 6 s, 01:44
+RoadWeakBaseSynClos: exit 0, peak 2864 MB, 6 s, 01:44
+RoadWeakBaseSynMain: exit 0, peak 2862 MB, 6 s, 01:44
+RoadWeakBaseSynLevel: exit 0, peak 3342 MB, 6 s, 01:44
+END 01:44: 8 modules exit 0, 0 other

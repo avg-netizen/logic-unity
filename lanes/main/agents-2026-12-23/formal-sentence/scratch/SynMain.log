@@ -1,0 +1,5 @@
+'LogicUnity.CrossRepo.WeakBase.Syn.clos_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.aca_of_clos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.bs2_coll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.min_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.bs2_of_min' depends on axioms: [propext, Classical.choice, Quot.sound]

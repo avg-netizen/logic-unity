@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.WeakBase.Syn.rca_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.aca_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Syn.ent_iff_str' depends on axioms: [propext, Quot.sound]
