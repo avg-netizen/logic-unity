@@ -1,0 +1,7 @@
+c 0 1108 low 0 nest 0 non-laminar 0 tested 0 found 0
+c 200 1108 low 106 nest 1590 non-laminar 18 tested 0 found 0
+c 400 1108 low 228 nest 2174 non-laminar 18 tested 0 found 0
+c 600 1108 low 285 nest 5049 non-laminar 54 tested 0 found 0
+c 800 1108 low 329 nest 8256 non-laminar 54 tested 0 found 0
+c 1000 1108 low 371 nest 11870 non-laminar 58 tested 0 found 0
+END c below BHO 387 pairs c<y<=mu_c 13904 with mu_y>mu_c 66 four points 0 mts not lex maximal 0

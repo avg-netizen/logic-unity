@@ -1,0 +1,21 @@
+0 | kappa 0 | wall 0 
+1 | kappa 1 | wall 1 
+2 | kappa 2 | wall 2 
+w | kappa w | wall w+1 
+w+1 | kappa w+2 | wall w+2 
+w^(w) | kappa w^(w) | wall w^(w)+w+1 
+e0 | kappa e0 | wall w^(e0+1)+e0 | mu w | lambda e0 | nu_1 e0*2 | nu_mu w^(e0+1)
+e0+1 | kappa w^(e0+1)+e0+1 | wall w^(e0+1)+e0+1 
+e0*2 | kappa w^(e0+1)+e0*2 | wall w^(e0+1)*2+e0 
+w^(e0+1) | kappa w^(e0+2) | wall w^(e0+2)+w^(e0+1)+e0+1 
+e1 | kappa e1 | wall w^(e1+1)+e1 | mu w | lambda e1 | nu_1 e1*2 | nu_mu w^(e1+1)
+e_w | kappa e_w | wall w^(e_w+1)+e_w+1 | mu w | lambda e_w+1 | nu_1 e_w*2 | nu_mu w^(e_w+1)
+e_(w+1) | kappa e_(w+1) | wall w^(e_(w+1)+1)+e_(w+1) | mu w | lambda e_(w+1) | nu_1 e_(w+1)*2 | nu_mu w^(e_(w+1)+1)
+e_(w^2) | kappa e_(w^2) | wall w^(e_(w^2)+1)+e_(w^2)+2 | mu w | lambda e_(w^2)+2 | nu_1 e_(w^2)*2 | nu_mu w^(e_(w^2)+1)
+phi20 | kappa phi20 | wall w^(phi20+2)+phi20*2 | mu w^(2) | lambda phi20*2 | nu_1 phi20*2 | nu_mu w^(phi20+2)
+phi_w0 | kappa phi_w0 | wall w^(phi_w0+w)+w^(phi_w0+1)+1 | mu w^(w) | lambda w^(phi_w0+1) | nu_1 phi_w0*2 | nu_mu w^(phi_w0+w)
+phi_e0_0 | kappa phi_e0_0 | wall w^(phi_e0_0+e0)*2+w^(e0+1)+e0 | mu e0 | lambda w^(phi_e0_0+e0) | nu_1 phi_e0_0*2 | nu_mu w^(phi_e0_0+e0)
+G0 | kappa G0 | wall w^(G0*2+1)+w^(G0*2)+G0 | mu w^(G0+1) | lambda w^(G0*2) | nu_1 G0*2 | nu_mu w^(G0*2+1)
+BHO | kappa BHO | wall w^(th(O1+BHO)+1)+th(O1+BHO) | mu th(O1+BHO) | lambda th(O1+BHO) | nu_1 BHO*2 | nu_mu th(O1+BHO)
+loc 1 ['1', 'BHO', 'G_(BHO+1)', 'e_(b+1)'] loc BHO ['BHO', 'G_(BHO+1)', 'e_(b+1)'] loc b ['G_(BHO+1)', 'e_(b+1)']
+bar e0 e_w 1 G0 G0 True

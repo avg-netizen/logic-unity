@@ -1,0 +1,6 @@
+ordinals below 1^inf: 1911 principals 1443 epsilon 1108 of them below SVO 277 below BHO 387
+o(ts a)=a fails: printed 0 repaired 0 of 1443
+kappa increasing True | wall<next kappa True | kappa(x+1)=wall(x)+1 True of 1911
+kappa/wall printed != repaired: 0 | below BHO 0
+printed sequences 60000 length 3: 215 | order failures 0 | ts(o s)!=s 0
+repaired sequences 60000 length 3: 215 | order failures 0 | ts(o s)!=s 0

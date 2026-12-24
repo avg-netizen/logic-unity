@@ -1,0 +1,13 @@
+trial 0 tested 0 bad 0 differ 0
+trial 250 tested 250 bad 0 differ 0
+trial 500 tested 500 bad 0 differ 0
+trial 750 tested 750 bad 0 differ 0
+trial 1000 tested 1000 bad 0 differ 0
+trial 1250 tested 1250 bad 0 differ 0
+trial 1500 tested 1500 bad 0 differ 0
+trial 1750 tested 1750 bad 0 differ 0
+trial 2000 tested 2000 bad 0 differ 0
+trial 2250 tested 2250 bad 0 differ 0
+trial 2500 tested 2500 bad 0 differ 0
+trial 2750 tested 2750 bad 0 differ 0
+lists tested 3000 with >=3 coordinates 2236 limit last coordinate 1560 shifted enumeration 158 | formula failures 0 | printed != repaired 0

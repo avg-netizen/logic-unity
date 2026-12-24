@@ -1,0 +1,19 @@
+== A-R1177 / A-R1203: the four points
+c<y<u<w True True True | BHO<c True | u=theta^y(D1) True
+iota_c(La)=u True
+ mu(c)= u ; y<= True  u<= True  w<= False
+ mu(y)= th(w^(O1*2+1)+y+1) ; y<= True  u<= True  w<= True
+ mu(u)= w ; y<= True  u<= True  w<= True
+loc_c(w) ['c', 'y', 'u', 'w'] loc_y(w) ['y', 'u', 'w'] loc_u(w) ['u', 'w']
+mts_c(w) ['c', 'y', 'w']  all coverings [['c', 'y', 'u', 'w'], ['c', 'y', 'w'], ['c', 'u', 'w']]  lex max ['c', 'u', 'w']
+['c', 'u', 'w'] printed o = w^(w^(th(w^(O1*2+1)+y+1)+1)+w^(u+1)) 
+     repaired o = w^(w^(th(w^(O1*2+1)+y+1)+1)+w^(u+1)) 
+     ts(printed) ['c', 'u', 'w']  ts(repaired) ['c', 'u', 'w']
+['y', 'u', 'w'] printed o = w^(w^(th(w^(O1*2+1)+y+1)+1)+w^(u+1)) 
+     repaired o = w^(w^(th(w^(O1*2+1)+y+1)+1)+w^(u+1)*2) 
+     ts(printed) ['c', 'u', 'w']  ts(repaired) ['y', 'u', 'w']
+printed equal: True  repaired increasing: True
+h printed    ['c', 'u', 'w'] ['c', 'y', 'th(w^(O1*2+1)+y+1)', 'w^(w^(th(w^(O1*2+1)+y+1)+1))'] ['c', 'y', 'th(w^(O1*2+1)+y+1)', 'w^(w^(th(w^(O1*2+1)+y+1)+1))']
+== A-R1395: chain ((e0,1)), value e0*2
+mu(e0)= w rho^e0_1= 0 chi^e0(1)= 0
+dp(((e0,1)))= e0  value nu_1= e0*2  nu_2= e0*3  value+dp=nu_2: True
