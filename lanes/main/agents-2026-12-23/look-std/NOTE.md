@@ -29,6 +29,8 @@
 
 ## 3. (b): the proof
 
+*Added later: this section is now in Lean, `RoadWeakBaseOnl*.lean`. Second reading: `details-read`. Theorem 2 had a gap (the first g elements of the top gap), in Theorem 3 two points are enough, and the last sentence on `no_common` and `no_common_base` says too much; see `one-list/NOTE.md`, section 3.*
+
 *Setting.* A model of RCA₀. X, X′ are well-orders, β = ω^{b₁} + … + ω^{b_n} with b₁ ≥ … ≥ b_n in X, and β′ in X′; n may be nonstandard. A closed tuple is one for ξ ↦ β + ξ. "Least copy" is least at every place. The *type* of an m-tuple is the datum of the least closed tuple around it, with the places of the points. A list T *serves* (X, β) for Θ if its entries are in Θ, the minimal m-tuples with a type in Θ are exactly the least tuples of the types in T, and below each m-tuple with a type in Θ there is one of these (`Ref.Srv`).
 
 **Facts used.** (F1) Two closed tuples with one datum have a bijection between their exponents that keeps the order and carries one tuple to the other. If β is a member, then β′ is the member of the other tuple at the same place, since β = β + 0; so the bijection takes b_i to b′_i. Conversely, an increasing map of the exponents that takes b_i to b′_i keeps the datum, and closed tuples go to closed ones. (F2) Under BΣ⁰₂ each closed tuple has a least copy (`lea_iff`). (F3) Each finite set of names has a least finite closed superset (`least_sup`). (F4) If a type t occurs, it has a least tuple s_t: the points at the places in the least copy of its datum. (F5) Closed parts at the same places of two tuples with one datum have the same data (`Lsn.lookB`); so the type of members at given places depends only on the datum.

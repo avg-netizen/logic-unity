@@ -1,0 +1,21 @@
+lowest gap long, middle gap 1,2,3: expected no difference
+points 1 terms <= 4 beta (1, 1) gaps [4, 1, 1] [4, 2, 1] types 60 60 common 60 order different 0
+points 1 terms <= 4 beta (1, 1) gaps [4, 1, 2] [4, 3, 2] types 60 60 common 60 order different 0
+points 1 terms <= 4 beta (2, 1) gaps [4, 1, 1] [4, 2, 1] types 40 40 common 40 order different 0
+points 1 terms <= 4 beta (1, 2) gaps [4, 1, 1] [4, 2, 1] types 53 53 common 53 order different 0
+points 1 terms <= 4 beta (1, 1, 1) gaps [4, 1, 1, 1] [4, 2, 2, 1] types 61 61 common 61 order different 0
+points 1 terms <= 4 beta (1, 1) gaps [4, 1, 1] [5, 2, 3] types 60 60 common 60 order different 0
+points 1 terms <= 5 beta (1, 1) gaps [5, 1, 1] [5, 2, 1] types 130 130 common 130 order different 0
+middle gap 0 against 1: expected a difference
+points 1 terms <= 4 beta (1, 1) gaps [4, 0, 1] [4, 1, 1] types 49 60 common 49 order different 0
+lowest gap finite: expected a difference, if the names are long enough
+points 1 terms <= 4 beta (1, 1) gaps [0, 1, 1] [0, 2, 1] types 45 50 common 45 order different 0
+points 1 terms <= 5 beta (1, 1) gaps [1, 1, 1] [1, 2, 1] types 112 118 common 112 order different 0
+least points
+shape of least points: beta (1, 1) gaps [4, 2, 2] terms <= 4 types 60 exceptions 0
+shape of least points: beta (2, 1) gaps [4, 3, 2] terms <= 4 types 40 exceptions 0
+shape of least points: beta (1, 2) gaps [4, 2, 3] terms <= 4 types 53 exceptions 0
+shape of least points: beta (1, 1, 1) gaps [4, 2, 2, 2] terms <= 4 types 61 exceptions 0
+shape of least points: beta (1, 1) gaps [5, 2, 2] terms <= 5 types 130 exceptions 0
+the same with a short lowest gap: exceptions expected
+shape of least points: beta (1, 1) gaps [1, 3, 1] terms <= 5 types 119 exceptions 13

@@ -1,0 +1,10 @@
+lean-slot: waiting for a free slot (3s so far, 21 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.WeakBase.Onl.srv_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.srv_bsig2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.samP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.srv_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.one_list_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.same_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.gaps_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Onl.iff_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ctl EXIT 0
