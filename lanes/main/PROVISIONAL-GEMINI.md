@@ -25,7 +25,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 | 10 | `GeminiCrossRootTwoCuts` | done |
 | 11 | filed 23 December | partial: a lower bound for the charts of every Mixed tape |
 | 12 | `GeminiRecoverUnrelatedMovers`, `…2` | partial: unrelated movers have equal finite atlases up to n = 5 |
-| 13 | `GeminiCrossRootEpsBlocks` | every epsilon number between C and H is the rank of a block (`blocksAbove`); no computable version |
+| 13 | `GeminiCrossRootEpsBlocks` | every epsilon number between C and H is the rank of a block (`blocksAbove`); no computable version. **Checked 24 December, N:eps-block-next: holds as stated, literally `BlocksAbove`, no over-claim; texts entered** |
 | 14 | `GeminiCrossRootRestDecide3` | a `DecidablePred`; the target asks for `Computable`, so at most a part |
 | 15 | claim of 24 December, 03:10 | second part done; `ThirdJoint` only reduced to one case |
 | 16 | claim of 23 December, 14:48 | done |
