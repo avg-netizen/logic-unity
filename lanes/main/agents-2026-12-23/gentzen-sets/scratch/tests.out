@@ -1,0 +1,28 @@
+derivations 3000 by set height {0: 1353, 1: 1162, 2: 414, 3: 71} ; steps 173594 by kind {0: 19350, 1: 34143, 2: 53511, 3: 63911, 4: 2679} ; skipped as too large 664
+critical cuts on a set quantifier seen 3366 ; directly under sE 1821 ; with a set term that contains membership 1912 ; steps for all whose variable has several values in the tree 562
+derivations 3000 by set height {0: 1355, 1: 1197, 2: 376, 3: 72} ; steps 171454 by kind {0: 19500, 1: 34068, 2: 53223, 3: 62113, 4: 2550} ; skipped as too large 639
+critical cuts on a set quantifier seen 3163 ; directly under sE 1835 ; with a set term that contains membership 1829 ; steps for all whose variable has several values in the tree 509
+derivations 3000 by set height {0: 1366, 1: 1164, 2: 396, 3: 74} ; steps 167872 by kind {0: 18582, 1: 33434, 2: 51832, 3: 61508, 4: 2516} ; skipped as too large 554
+critical cuts on a set quantifier seen 3183 ; directly under sE 1731 ; with a set term that contains membership 1884 ; steps for all whose variable has several values in the tree 654
+derivations 3000 by set height {0: 1375, 1: 1150, 2: 398, 3: 77} ; steps 173541 by kind {0: 19974, 1: 34364, 2: 53612, 3: 62879, 4: 2712} ; skipped as too large 701
+critical cuts on a set quantifier seen 3229 ; directly under sE 1739 ; with a set term that contains membership 1876 ; steps for all whose variable has several values in the tree 589
+derivations 3000 by set height {0: 1369, 1: 1166, 2: 397, 3: 68} ; steps 169207 by kind {0: 19533, 1: 33781, 2: 52338, 3: 60984, 4: 2571} ; skipped as too large 392
+critical cuts on a set quantifier seen 3193 ; directly under sE 1704 ; with a set term that contains membership 1869 ; steps for all whose variable has several values in the tree 525
+derivations 3000 by set height {0: 1330, 1: 1193, 2: 392, 3: 85} ; steps 170345 by kind {0: 19309, 1: 33749, 2: 52916, 3: 61844, 4: 2527} ; skipped as too large 627
+critical cuts on a set quantifier seen 3374 ; directly under sE 1827 ; with a set term that contains membership 1928 ; steps for all whose variable has several values in the tree 594
+derivations 3000 by set height {0: 1351, 1: 1168, 2: 405, 3: 76} ; steps 172899 by kind {0: 19564, 1: 34288, 2: 53454, 3: 63201, 4: 2392} ; skipped as too large 548
+critical cuts on a set quantifier seen 3304 ; directly under sE 1787 ; with a set term that contains membership 1870 ; steps for all whose variable has several values in the tree 637
+derivations 3000 by set height {0: 1353, 1: 1169, 2: 404, 3: 74} ; steps 172553 by kind {0: 19769, 1: 34593, 2: 53836, 3: 61840, 4: 2515} ; skipped as too large 568
+critical cuts on a set quantifier seen 3166 ; directly under sE 1687 ; with a set term that contains membership 1820 ; steps for all whose variable has several values in the tree 620
+derivations 3000 by set height {0: 1327, 1: 1173, 2: 429, 3: 71} ; steps 172871 by kind {0: 20008, 1: 34590, 2: 53435, 3: 62245, 4: 2593} ; skipped as too large 612
+critical cuts on a set quantifier seen 3360 ; directly under sE 1804 ; with a set term that contains membership 1989 ; steps for all whose variable has several values in the tree 570
+derivations 3000 by set height {0: 1308, 1: 1205, 2: 413, 3: 74} ; steps 173230 by kind {0: 19407, 1: 34374, 2: 53333, 3: 63497, 4: 2619} ; skipped as too large 694
+critical cuts on a set quantifier seen 3350 ; directly under sE 1854 ; with a set term that contains membership 1914 ; steps for all whose variable has several values in the tree 524
+derivations 3000 by set height {0: 1294, 1: 1230, 2: 396, 3: 80} ; steps 172542 by kind {0: 19212, 1: 34024, 2: 53022, 3: 63593, 4: 2691} ; skipped as too large 707
+critical cuts on a set quantifier seen 3390 ; directly under sE 1744 ; with a set term that contains membership 1958 ; steps for all whose variable has several values in the tree 635
+derivations 3000 by set height {0: 1360, 1: 1172, 2: 386, 3: 82} ; steps 172267 by kind {0: 20131, 1: 34182, 2: 53311, 3: 61897, 4: 2746} ; skipped as too large 568
+critical cuts on a set quantifier seen 3245 ; directly under sE 1742 ; with a set term that contains membership 1865 ; steps for all whose variable has several values in the tree 567
+derivations 3000 by set height {0: 1345, 1: 1199, 2: 365, 3: 91} ; steps 167753 by kind {0: 18628, 1: 33328, 2: 51622, 3: 61568, 4: 2607} ; skipped as too large 714
+critical cuts on a set quantifier seen 3368 ; directly under sE 1734 ; with a set term that contains membership 1937 ; steps for all whose variable has several values in the tree 534
+derivations 3000 by set height {0: 1341, 1: 1173, 2: 418, 3: 68} ; steps 174952 by kind {0: 19755, 1: 34726, 2: 53834, 3: 63951, 4: 2686} ; skipped as too large 663
+critical cuts on a set quantifier seen 3421 ; directly under sE 1690 ; with a set term that contains membership 2021 ; steps for all whose variable has several values in the tree 590

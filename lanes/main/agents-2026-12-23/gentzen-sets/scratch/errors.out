@@ -1,0 +1,12 @@
+== axs1
+AssertionError: ordinal
+== noeps
+AssertionError: ordinal
+== fewR
+AssertionError: rank
+== leaves
+AssertionError: end sequent
+== raw
+AssertionError: end sequent
+== impred
+AssertionError: rank
