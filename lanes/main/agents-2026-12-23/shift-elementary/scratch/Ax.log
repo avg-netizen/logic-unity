@@ -1,0 +1,43 @@
+232 declarations, axioms [propext, Classical.choice, Quot.sound], others []
+@she_iff : ∀ {θ θ' : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) (r' : θ'.IsRegular)
+  (h' : Cardinal.aleph0 < θ') {I J : Type u_2} [inst : LinearOrder I] [inst_1 : LinearOrder J] {σ : I → J},
+  StrictMono σ →
+    (ExEl r h r' h' σ ↔ Cut σ) ∧
+      ((∀ (p : Fin 2 → Nw r h I), gapF.Realize (MainMeasLab.shf r h r' h' σ ∘ p) ↔ gapF.Realize p) ↔ Cut σ)
+@ex_level : ∀ {φ : fl.Sentence},
+  FirstOrder.Language.BoundedFormula.IsExistential φ →
+    (∀ (θ : Cardinal.{u_1}) (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) (I : Type u_2) [inst : LinearOrder I],
+        ¬Nw r h I ⊨ φ) ∨
+      ∃ k,
+        ∀ (θ : Cardinal.{u_1}) (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) (I : Type u_2) [inst : LinearOrder I],
+          Nw r h I ⊨ φ ↔ ↑k ≤ ENat.card I
+@dat_ax : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {J : Type u_2} [inst : LinearOrder J]
+  [WellFoundedLT J] (D : MainMeasPat.Dat),
+  (∃ x, MainMeasFin.CopY r h D x) ↔ ∃ E, Ax E ∧ (Infinite J ∨ sdN E ≤ Nat.card J) ∧ ∃ s, PartOf D E s
+@tup_iff : ∀ {θ θ' : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) (r' : θ'.IsRegular)
+  (h' : Cardinal.aleph0 < θ') {I J : Type u_2} [inst : LinearOrder I] [inst_1 : LinearOrder J] [WellFoundedLT I]
+  [WellFoundedLT J] {σ : I → J},
+  StrictMono σ →
+    ∀ {k : ℕ} (p : Fin k → Nw r h I) {A : Finset I},
+      ↑A = Sp r h p →
+        ((∀ (φ : fl.Formula (Fin k)),
+            FirstOrder.Language.BoundedFormula.IsExistential φ →
+              (φ.Realize (MainMeasLab.shf r h r' h' σ ∘ p) ↔ φ.Realize p)) ↔
+          ∀ (z : J), (∀ a ∈ A, σ a ≠ z) → (GpY σ A z).encard ≤ (Gp σ A z).encard)
+@le1T_iff : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {J : Type u_2} [inst : LinearOrder J]
+  (j : J), Le1T r h j ↔ Lim j
+@le1_iff : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {J : Type u_2} [inst : LinearOrder J]
+  {i j : J} (l : i < j), Le1 r h ⋯ ↔ Lim i
+@init_not_full : ∀ {θ : Cardinal.{u_1}} (r : θ.IsRegular) (h : Cardinal.aleph0 < θ) {I J : Type u_2}
+  [inst : LinearOrder I] [inst_1 : LinearOrder J] [Nonempty I] {σ : I → J},
+  StrictMono σ →
+    (∀ (a : I), ∀ y < σ a, ∃ x, σ x = y) →
+      (∀ (a : I), ∃ b, a < b) → (∃ j, ∀ (i : J), i ≤ j) → ExEl r h r h σ ∧ ¬(Nw r h J ⊨ lastF ↔ Nw r h I ⊨ lastF)
+arith : ∃ N S T,
+  ∀ (w : Lw),
+    ∃ f,
+      Function.Injective f ∧
+        (∀ (x : Fin 1 → w.Pt), N.Realize default x ↔ ∃ k, x 0 = f k) ∧
+          (∀ (x : Fin 3 → w.Pt), S.Realize default x ↔ ∃ k l, x 0 = f k ∧ x 1 = f l ∧ x 2 = f (k + l)) ∧
+            ∀ (x : Fin 3 → w.Pt), T.Realize default x ↔ ∃ k l, x 0 = f k ∧ x 1 = f l ∧ x 2 = f (k * l)
+EXIT 0 in 117 s
