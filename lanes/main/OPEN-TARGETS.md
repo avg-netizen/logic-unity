@@ -76,7 +76,7 @@ One failure in this family would refute (F) (`failure_from`). A proof for it wou
 
 | Part | Narrowed by |
 |---|---|
-| 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached from some point below it in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i) |
+| 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached from some point below it in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i). Equivalent to a failure: one row that is false with last point S, but true with last point y for y arbitrarily late below S (`gap_iff_broken`, our own, no second reader yet) |
 | 2. a last cut, and S is no positive core. Then S = K is false | Dot, 24 December, 07:58: two forms of the first failure. Main statements read, proofs not; only in the inbox |
 | 3. a last cut, and S is a positive core | in the subcase that the next positive stage of every z < S is below S, the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, checked N:read-closure-i). In that subcase an exact form: S = K if and only if, for every finite F from the last cut on, the points of F from S on can be moved arbitrarily late below S by a copy that also keeps, with the points below S held fixed, every fact and every negation of a fact over F whose first point is a positive core below S (`eq_iff_core_heads_kept`, our own, checked N:read-closure-i) |
 
