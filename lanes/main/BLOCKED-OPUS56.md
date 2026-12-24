@@ -54,7 +54,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 | one rule for all levels, in place of single stretches (`eps-level`) | 13 | C | **stopped** at the first answer (row 25). Nothing further of row 13 is taken up by our agents; only the reading of the finished modules (E) is brought to its end |
 | Gemini's refutation of `CompareC` and `CompareA`, checked (`check-compare-gap`) | 17 | D | no stop; holds, for the two given programs only |
 | the shortest Mixed tapes after the stem (`least-six`) | 11 | E | no stop; one tape only (8 rows); its least chart waits for a critical value that is open in the literature, so nothing further here without a new method |
-| the seed under total F, place 7 of a least chart: which condition, beyond the open value v (`least-seven`) | 11 | E | running since 14:48 |
+| the seed under total F, place 7 of a least chart: which condition, beyond the open value v (`least-seven`) | 11 | E | no stop; place 7 asks for one word, its least value w is named relative to v [Lean, `RoadMixedLeastSeven`]; open whether a larger place 6 allows a smaller place 7, which would exclude a least chart |
+| places 8 to 10 and one exact criterion for a least chart of the seed (`seed-criterion`) | 11 | E | running since 14:53 |
 | Gemini's undecidability result for one measure, checked (`check-meas-omega`) | 21 | E | no stop; holds, with the last steps by hand and one theorem quoted |
 | Gemini's reports on an order read from the rows and on the first limit tape, checked (`check-row-order`) | 18, 16 | E | no stop; row 18 holds, a negative result; row 16 not read, nothing depends on it |
 | Gemini's partial results on CLOSURE on I, checked (`check-closure-i`) | 4 | E | no stop; four modules hold; S = K open, what is left is stated in three parts |
