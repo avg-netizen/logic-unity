@@ -1,0 +1,4 @@
+build1.log:Build completed successfully (15494 jobs).
+build1.log:EXIT 0 ; PEAK anonymous memory of a descendant: 4647548 kB
+build2.log:Build completed successfully (6834 jobs).
+build2.log:EXIT 0 ; PEAK anonymous memory of a descendant: 845784 kB

@@ -1,0 +1,6 @@
+modules 1397 constants in them 97314 reached 180120 theorems among these 120945 modules imported 17748 axioms [propext, Quot.sound, Classical.choice]
+bigrun: exit 0, peak 10160 MB
+
+real	0m34.320s
+user	0m20.292s
+sys	0m2.890s

@@ -1,0 +1,16 @@
+CLASH LogicUnity.CrossRepo.WeakBase.real LogicUnity.CrossRepo.RoadWeakBaseFinCanon+ LogicUnity.CrossRepo.RoadWeakBaseCltReal+ def thm
+CLASH LogicUnity.CrossRepo.WeakBase.mv LogicUnity.CrossRepo.RoadWeakBaseFinCmp+ LogicUnity.CrossRepo.RoadWeakBaseClosLeast+ def def
+CLASH LogicUnity.CrossRepo.WeakBase.tl LogicUnity.CrossRepo.RoadWeakBaseFinTree+ LogicUnity.CrossRepo.RoadWeakBaseClosName+ def thm
+CLASH LogicUnity.CrossRepo.WeakBase.Std.ev.eq_1 LogicUnity.CrossRepo.RoadWeakBaseTapStdParse+ LogicUnity.CrossRepo.RoadWeakBaseNamStd+ thm thm
+CLASH LogicUnity.CrossRepo.WeakBase.Std.ev LogicUnity.CrossRepo.RoadWeakBaseTapStdParse+ LogicUnity.CrossRepo.RoadWeakBaseNamStd+ def def
+CLASH LogicUnity.CrossRepo.WeakBase.emb_ex LogicUnity.CrossRepo.RoadWeakBaseFinTree+ LogicUnity.CrossRepo.RoadWeakBaseOccUp+ thm thm
+CLASH LogicUnity.CrossRepo.MainCoitPart.exists_level LogicUnity.CrossRepo.RoadCrossRootMainCoitWeak+ LogicUnity.CrossRepo.RoadCrossRootMainCoitCtbCol+ thm thm
+CLASH LogicUnity.CrossRepo.MainCoitPart.kap_big LogicUnity.CrossRepo.RoadCrossRootMainCoitCtbDef+ LogicUnity.CrossRepo.RoadCrossRootMainMeasMemIter+ thm thm
+CLASH LogicUnity.CrossRepo.MainCoitPart.lev_sep LogicUnity.CrossRepo.RoadCrossRootMainCoitCtbNorm+ LogicUnity.CrossRepo.RoadCrossRootMainMeasMemIter+ thm thm
+CLASH LogicUnity.CrossRepo.MainBench.FPat LogicUnity.CrossRepo.RoadCrossRootMainBenchFinDef+ LogicUnity.CrossRepo.RoadCrossRootMainBenchFrlDef+ def def
+CLASH LogicUnity.CrossRepo.MainBench.instPrimcodableFPat LogicUnity.CrossRepo.RoadCrossRootMainBenchFinDef+ LogicUnity.CrossRepo.RoadCrossRootMainBenchFrlDef+ def def
+CLASH LogicUnity.CrossRepo.MainBench.om LogicUnity.CrossRepo.RoadCrossRootMainBenchMove+ LogicUnity.CrossRepo.RoadCrossRootMainBenchPclSub+ def def
+CLASH LogicUnity.CrossRepo.MainBench.pos LogicUnity.CrossRepo.RoadCrossRootMainBenchClosSub+ LogicUnity.CrossRepo.RoadCrossRootMainMeasColName+ def def
+CLASH LogicUnity.CrossRepo.PlainMeas.Family LogicUnity.CrossRepo.RoadCrossRootMainPlainIdxLimit+ LogicUnity.CrossRepo.RoadCrossRootMainCoitMnyPlain+ ind def
+CLASH LogicUnity.CrossRepo.MainBench.two LogicUnity.CrossRepo.RoadCrossRootMainBenchOccTab+ LogicUnity.CrossRepo.RoadCrossRootMainBenchForgetIff+ def def
+END modules 17748 constants 931454 clashes 15 equal theorems twice 1412 missing 0
