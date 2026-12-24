@@ -1,11 +1,10 @@
 import LogicUnity.CrossRepo.RoadWeakBaseFiniteEqSize
 
 /-!
-# WEAK BASE, the finite forms for terms and for canonical codes, part 4: the size of the values of names, and the equivalence in every model of RCA₀
+# WEAK BASE, the finite forms for terms and for canonical codes, part 4: the size of the values of names
 
 * `nw W`: the weight of a name. **`nw_quo`**: nw(W/t) ≤ 2^(4·sy t) · nw W. **`si_V`**: the term of the value V(W) has at most nw W symbols.
-* `Fnd`: for each k there is n such that no sequence of n canonical codes descends in which the code number i has at most k + i rows.
-* **`fnd_of_ftm`**, **`ftm_of_fnd`**: `Fnd` ⟺ `Fin3 Tgf`, the finite form for the terms over c, g, f with at most k + i symbols. **`fnd_of_flm`**: the finite form of covering with at most k + i rows implies `Fnd`.
+The equivalence itself is in `RoadWeakBaseFiniteEqMain`.
 -/
 
 universe u

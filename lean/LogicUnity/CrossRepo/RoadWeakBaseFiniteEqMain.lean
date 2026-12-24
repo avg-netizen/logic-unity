@@ -5,6 +5,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseFiniteEqName
 
 * `Fnd`: for each k there is n such that no sequence of n canonical codes descends in which the code number i has at most k + i rows.
 * **`fnd_of_ftm`**, **`ftm_of_fnd`**, `ftm_iff_fnd`: `Fnd` ⟺ `Fin3 Tgf`, the finite form of Kruskal's theorem for the terms over c, g, f with at most k + i symbols for the term number i.
+* `fnd_fast`: `Fnd` implies the same with at most 2^(k^(i+1)) rows for the code number i.
 * **`fnd_of_flm`**: the finite form of covering with at most k + i rows implies `Fnd`. The converse is not claimed.
 -/
 
@@ -126,6 +127,27 @@ theorem ftm_of_fnd (w : Fnd 𝔐) : Fin3 (𝔐 := 𝔐) Tgf := by
   exact e (de i l)
 /-- **The two finite forms are equivalent in every model of RCA₀.** -/
 theorem ftm_iff_fnd : Fin3 (𝔐 := 𝔐) Tgf ↔ Fnd 𝔐 := ⟨fnd_of_ftm, ftm_of_fnd⟩
+
+/-- **The same with the faster bound 2^(k^(i+1)) for the rows of the code number i**: it follows from the bound k + i. -/
+theorem fnd_fast (w : Fnd 𝔐) (k : 𝔐.N) : ∃ n : 𝔐.N, ∀ s : 𝔐.N, (∀ i, i < n → Cod (ent s i) ∧ leng (ent s i) ≤ Fnl.hh k i) → ∃ i, i + 1 < n ∧ ¬ cLt (ent s (i + 1)) (ent s i) := by
+  by_contra bad
+  push Not at bad
+  obtain ⟨K, sl⟩ := slow ro_adds k
+  obtain ⟨n, hn⟩ := w (nu 3 + K)
+  obtain ⟨s, hs, de⟩ := bad (K + n)
+  obtain ⟨B, hB, sz, de⟩ := sl n (fun i => xc (ent s i)) (by rdd [fn_xc.app1]) (fun i l => by
+    obtain ⟨c, r⟩ := hs i l
+    obtain ⟨a, b⟩ := leng_cod c
+    exact ⟨a, le_trans (by rw [b]; exact le_add_self) r⟩) fun i l => xc_lt.mpr (de i l)
+  have hC : Fn fun v : Fin 1 → 𝔐.N => prt (rea 0 (B (v 0))) := by rdd [fn_prt.app1, fn_rea.app2, hB.app1]
+  obtain ⟨-, -, val⟩ := mkS_spec (g := fun i => prt (rea 0 (B i))) hC n
+  have lg {i : 𝔐.N} (l : i < n) : Leg (rea 0 (B i)) := (Urd.leg_rea_real _ _).1 (sz i l).1
+  obtain ⟨i, l, e⟩ := hn (mkS n fun i => prt (rea 0 (B i))) fun i hi => by
+    rw [val i hi]
+    exact ⟨Urd.cod_print (lg hi), (leng_prt (sz i hi).1).trans (by rw [_root_.add_assoc]; exact add_le_add_right (sz i hi).2 _)⟩
+  have l0 := (lt_succ_self i).trans l
+  rw [val i l0, val _ l, Urd.cLt_print (lg l) (lg l0), sLt, rea_eq (sz _ l).1, rea_eq (sz _ l0).1] at e
+  exact e (de i l)
 
 /-- **The finite form of covering implies the one for descents of canonical codes.** -/
 theorem fnd_of_flm (w : Fnl.Flm 𝔐) : Fnd 𝔐 := by
