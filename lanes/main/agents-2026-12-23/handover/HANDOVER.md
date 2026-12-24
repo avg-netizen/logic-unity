@@ -42,7 +42,7 @@ and for every ε_c in the gap some B k has a rank ε_e with e ≤ c < e + ε_e. 
 
 ## 3. A stand-in in class C for every tape (CROSS-ROOT, row 1)
 
-**Statement.** `Finds (fun _ => True) OrdC`: one program finds, for every valid tape of rank below H, a tape of class C with the same rank. **Taken, not offered:** idle and squaring rows as operations of the class, with test, names and a program for their stand-ins (our agent C, claim `2026-12-24-1622-claude-opus56-idle-rows-2.md`). These rows are only a small part of `Finds` for all tapes; the rest is on offer.
+**Statement.** `Finds (fun _ => True) OrdC`: one program finds, for every valid tape of rank below H, a tape of class C with the same rank. **Done:** a class `OrdG` with idle and squaring rows, with a test, and a program that finds a tape of `OrdE` with the same rank for each of its tapes (`ordG_test`, `finds_ordG`, `RoadCrossRootTailFinds`; N:idle-rows). These rows are only a small part of `Finds` for all tapes: with 8 rows about a third of a sample of 300 linked tapes lies outside *(computation)*. The rest is on offer.
 
 **Proved.** `mainQuestion_iff : MainQuestion ↔ NamesC ∧ Finds (fun _ => True) OrdC`. A class gets names from another one with `Finds.names`; the condition on an operation is `OpOk` (`RoadCrossRootNamesMore`). `OrdE`, a class with a proved test (`ordE_test`), does not contain every valid tape (`outT_spec`). Laws for a row that changes nothing: `Idle.row`, `Idle.grp`, `Idle.lap`; for a row that squares: `Mult.row`, `Mult.grp`. With them 16 and 7 tapes outside `OrdE` have the rank of a tape in it (`StandIns.same_rank`, `same_rank_square`).
 
