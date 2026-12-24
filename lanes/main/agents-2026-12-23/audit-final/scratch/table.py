@@ -28,7 +28,7 @@ def table(tag):
         e=stmt(m,a,b) if k=='thm' else b
         byf[m].append((a,e,k,n))
     return byf
-order=['SynDef','DrvDef','Model','Induct','ClosSeq','FinRec','FinTree','FinNota','FinCmp','FinScript','FinSource','FinCanon','FinBound','TapRow','TapParse','TapLegal']
+order=['SynDef','DrvDef','Model','Induct','ClosSeq','FinRec','FinTree','FinCmp','FinNota','FinScript','FinSource','FinCanon','FinBound','TapRow','TapParse','TapLegal']
 if __name__=='__main__':
     for tag in 'MN':
         T=table(tag); tot=0; cnt=0
