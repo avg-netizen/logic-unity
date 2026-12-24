@@ -1,0 +1,16 @@
+CoitCldOrd exit 0 136 s bigrun: exit 0, peak 3233 MB 
+CoitCldName exit 0 16 s bigrun: exit 0, peak 3244 MB 
+CoitCldOmega exit 0 6 s bigrun: exit 0, peak 3244 MB 
+CoitCldChoice exit 0 6 s bigrun: exit 0, peak 3246 MB 
+CoitCldUnif exit 0 6 s bigrun: exit 0, peak 3246 MB 
+CoitCldImg exit 0 6 s bigrun: exit 0, peak 3247 MB 
+CoitCldAgree exit 0 6 s bigrun: exit 0, peak 3251 MB 
+CoitCldMul exit 0 6 s bigrun: exit 0, peak 3252 MB 
+CoitCldExample exit 0 6 s bigrun: exit 0, peak 3248 MB 
+CoitCldMain exit 0 6 s bigrun: exit 0, peak 3252 MB 
+BenchMrpDef exit 0 6 s bigrun: exit 0, peak 3186 MB 
+BenchMrpPat exit 0 6 s bigrun: exit 0, peak 3189 MB 
+BenchMrpLevel exit 0 7 s bigrun: exit 0, peak 3298 MB 
+BenchMrpSub exit 0 6 s bigrun: exit 0, peak 3299 MB 
+BenchMrpOld exit 0 6 s bigrun: exit 0, peak 3298 MB 
+ALLDONE
