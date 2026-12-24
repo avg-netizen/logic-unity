@@ -1,0 +1,9 @@
+Single-file checks against the official build (chk.sh), 23 December 2026. No module changed, no official build needed.
+Iter   EXIT 0  trivial_iterate: propext, Classical.choice, Quot.sound
+Agree  EXIT 0  agree_empty: propext, Classical.choice, Quot.sound
+Syn    EXIT 0  fm_iff: propext
+AxIn   EXIT 0  16 theorems, usual axioms
+AxPl   EXIT 0  23 theorems, usual axioms
+F4s    EXIT 0  residues of u_0..u_4 for n = 0..4
+Ax     EXIT 1  import clash (MainCoitPart.lev_sep declared twice), split into AxIn and AxPl
+F4     stopped by hand: naive evaluation too slow; replaced by laver2.c (n = 1..22)
