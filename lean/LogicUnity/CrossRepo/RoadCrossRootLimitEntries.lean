@@ -1,14 +1,14 @@
 import LogicUnity.CrossRepo.RoadCrossRootBackBlocksNames
 /-!
-# CROSS-ROOT: the entries of limit tapes that leave the class, and the class `OrdE`
+# CROSS-ROOT: the entries of limit tapes that leave the class, and the class `OrdJ`
 
 `Product.advance U` is `U` with two more rows, one *ε-jump*. If `U` is a block of rank x, it is a block of rank `endHeight x`, the first epsilon number above x (`jump_least`).
 
 * **`farP_shape`**: `farP` is `coreU` with an ε-jump and a closing row; its calls are `coreU` with 2, 4, 8, … ε-jumps, and `farQ` has two.
   **`close_calls`**: so for every block U that is not empty: call m of the closed tape has `2^(m+1)` ε-jumps after U. `entry_block`: the rank of each entry.
-* `BlkY L`: the blocks of `BlkX L` with the operation `jump`: if U is a block that is not empty, so is U with one ε-jump. `OrdE`: `OrdA` with such blocks.
-* **`inE_yes`**, **`inE_no`**, **`inE_halts`**: the test. A finished answer is right on every tape; it ends on every valid tape with a rank.
-* `far_in`: `farQ`, its first eleven rows and `eightT` are in the class. `ordE_ranks`: there are no new ranks.
+* `BlkY L`: the blocks of `BlkX L` with the operation `jump`: if U is a block that is not empty, so is U with one ε-jump. `OrdJ`: `OrdA` with such blocks.
+* **`inJ_yes`**, **`inJ_no`**, **`inJ_halts`**: the test. A finished answer is right on every tape; it ends on every valid tape with a rank.
+* `far_in`: `farQ`, its first eleven rows and `eightT` are in the class. `ordJ_ranks`: there are no new ranks.
 
 The proofs on the test are those of `RoadCrossRootBackBlocks` with one more case. Closing rows after other words than one ε-jump are not treated here.
 -/
@@ -508,19 +508,19 @@ theorem blkT_halts (iff : ∀ U, lf U = true ↔ L U) (ok : ∀ U, L U → ∃ x
 /-! ## The class -/
 
 /-- Blocks over the leaves of `OrdA`, with both operations. -/
-abbrev BlkE : Pat → Prop := BlkY Wide.LeafA
-theorem BlkE.low (h : BlkE U) : ∃ x, Block U x ∧ x < height εF := BlkY.block leafA_ok h
+abbrev BlkJ : Pat → Prop := BlkY Wide.LeafA
+theorem BlkJ.low (h : BlkJ U) : ∃ x, Block U x ∧ x < height εF := BlkY.block leafA_ok h
 
-def WideE (P : Pat) : Prop := WideK P ∨ ∃ U, P = stem++U ∧ BlkE U
+def WideJ (P : Pat) : Prop := WideK P ∨ ∃ U, P = stem++U ∧ BlkJ U
 /-- **The class**: `OrdA` with these blocks. -/
-abbrev OrdE (P : Pat) : Prop := JointInput WideE P
+abbrev OrdJ (P : Pat) : Prop := JointInput WideJ P
 
-theorem of_ordB (h : OrdB P) : OrdE P :=
+theorem of_ordB (h : OrdB P) : OrdJ P :=
   h.mono fun _ h => h.imp id fun ⟨U,e,b⟩ => ⟨U,e,.of b⟩
-theorem BlkE.ordE (h : BlkE U) : OrdE (stem++U) := .extra (BlkE.low h).choose_spec.1.root.valid (.inr ⟨U,rfl,h⟩)
+theorem BlkJ.ordJ (h : BlkJ U) : OrdJ (stem++U) := .extra (BlkJ.low h).choose_spec.1.root.valid (.inr ⟨U,rfl,h⟩)
 
 /-- **Every tape of the class has a rank below the height.** -/
-theorem OrdE.low (h : OrdE P) : Joint.Low P := by
+theorem OrdJ.low (h : OrdJ P) : Joint.Low P := by
   induction h with
   | mixed r => exact OrdK.low (.mixed r)
   | path r => exact OrdK.low (.path r)
@@ -529,7 +529,7 @@ theorem OrdE.low (h : OrdE P) : Joint.Low P := by
   | extra v k =>
     rcases k with k|⟨U,rfl,h⟩
     · exact OrdK.low (.extra v k)
-    · obtain ⟨x,b,l⟩ := BlkE.low h
+    · obtain ⟨x,b,l⟩ := BlkJ.low h
       exact ⟨x,b.rank,l⟩
   | add hu hv s d iu iv =>
     obtain ⟨x,rx,lx⟩ := iu
@@ -546,10 +546,10 @@ theorem OrdE.low (h : OrdE P) : Joint.Low P := by
     · exact lx
 
 /-- **The ranks are the same as for `OrdA`**: all ordinals below the height. -/
-theorem ordE_ranks : (∃ P, OrdE P ∧ HasRankRaw P x) ↔ x < height εF := by
+theorem ordJ_ranks : (∃ P, OrdJ P ∧ HasRankRaw P x) ↔ x < height εF := by
   constructor
   · rintro ⟨P,h,r⟩
-    obtain ⟨y,s,l⟩ := OrdE.low h
+    obtain ⟨y,s,l⟩ := OrdJ.low h
     exact hasRankRaw_unique s r ▸ l
   · intro l
     obtain ⟨P,h,r⟩ := Wide.ordA_ranks.mpr l
@@ -560,8 +560,8 @@ theorem ordE_ranks : (∃ P, OrdE P ∧ HasRankRaw P x) ↔ x < height εF := by
 /-- The leaf test, over a test `lf` for the leaves of blocks. -/
 def leafP (lf : Pat → Bool) (k : ℕ) (P : Pat) : Ans3 :=
   if Tool.leafKR Tool.reader P = true then some true else if P = stem ++ P.drop 3 then blkT lf k (P.drop 3) else some false
-/-- **The test for `OrdE`**, with a budget. -/
-def inE : ℕ → Pat → Ans3 := askP (leafP Wide.leafAB)
+/-- **The test for `OrdJ`**, with a budget. -/
+def inJ : ℕ → Pat → Ans3 := askP (leafP Wide.leafAB)
 
 theorem leafP_grow (k : ℕ) (P : Pat) : Grow (leafP lf k P) (leafP lf (k+1) P) := by
   unfold leafP
@@ -572,11 +572,11 @@ theorem leafP_grow (k : ℕ) (P : Pat) : Grow (leafP lf k P) (leafP lf (k+1) P) 
   · exact fun _ h => h
 
 /-- The leaves of the class, as a function that is not computed. -/
-noncomputable def leafX (P : Pat) : Bool := @decide (Tool.leafKR Tool.reader P = true ∨ ∃ U, P = stem++U ∧ BlkE U) (Classical.propDecidable _)
-theorem leafX_iff : leafX P = true ↔ Tool.leafKR Tool.reader P = true ∨ ∃ U, P = stem++U ∧ BlkE U := @decide_eq_true_iff _ (Classical.propDecidable _)
+noncomputable def leafX (P : Pat) : Bool := @decide (Tool.leafKR Tool.reader P = true ∨ ∃ U, P = stem++U ∧ BlkJ U) (Classical.propDecidable _)
+theorem leafX_iff : leafX P = true ↔ Tool.leafKR Tool.reader P = true ∨ ∃ U, P = stem++U ∧ BlkJ U := @decide_eq_true_iff _ (Classical.propDecidable _)
 
-theorem clsX_iff : Cls leafX P ↔ OrdE P := cls_joint fun P v => by
-  unfold WideE
+theorem clsX_iff : Cls leafX P ↔ OrdJ P := cls_joint fun P v => by
+  unfold WideJ
   rw [leafX_iff,Tool.leafKR_eq,leafK_iff v]
   simp only [or_assoc]
 
@@ -602,11 +602,11 @@ theorem leafP_right (k : ℕ) (P : Pat) (b : Bool) (h : leafP Wide.leafAB k P = 
     · exact e rfl
 
 /-- **A yes is right**, on every tape. -/
-theorem inE_yes (h : inE k P = some true) : OrdE P := clsX_iff.mp (askB_in k (askP_eq leafP_right k P _ h))
+theorem inJ_yes (h : inJ k P = some true) : OrdJ P := clsX_iff.mp (askB_in k (askP_eq leafP_right k P _ h))
 /-- **A no is right**, on every tape. -/
-theorem inE_no (h : inE k P = some false) : ¬ OrdE P := fun c => askB_cls (clsX_iff.mpr c) k (askP_eq leafP_right k P _ h)
+theorem inJ_no (h : inJ k P = some false) : ¬ OrdJ P := fun c => askB_cls (clsX_iff.mpr c) k (askP_eq leafP_right k P _ h)
 /-- **The test ends on every valid tape with a rank.** -/
-theorem inE_halts (v : Valid P) (r : Ranked P) : ∃ N, ∀ k, N ≤ k → (inE k P).isSome = true := by
+theorem inJ_halts (v : Valid P) (r : Ranked P) : ∃ N, ∀ k, N ≤ k → (inJ k P).isSome = true := by
   refine askP_halts leafP_grow (fun P _ r => ?_) v r
   by_cases c : Tool.leafKR Tool.reader P = true
   · exact ⟨0,fun k _ => by unfold leafP; rw [if_pos c]; rfl⟩
@@ -615,27 +615,27 @@ theorem inE_halts (v : Valid P) (r : Ranked P) : ∃ N, ∀ k, N ≤ k → (inE 
     exact ⟨N,fun k l => by unfold leafP; rw [if_neg c,if_pos e]; exact h k l⟩
   · exact ⟨0,fun k _ => by unfold leafP; rw [if_neg c,if_neg e]; rfl⟩
 
-/-- **`OrdE` is decidable on valid ranked tapes.** -/
-def decOrdE (v : Valid P) (r : Ranked P) : Decidable (OrdE P) :=
-  have h : ∃ k, (inE k P).isSome = true := let ⟨N,h⟩ := inE_halts v r; ⟨N,h N le_rfl⟩
-  match e : inE (Nat.find h) P with
-  | some true => .isTrue (inE_yes e)
-  | some false => .isFalse (inE_no e)
+/-- **`OrdJ` is decidable on valid ranked tapes.** -/
+def decOrdJ (v : Valid P) (r : Ranked P) : Decidable (OrdJ P) :=
+  have h : ∃ k, (inJ k P).isSome = true := let ⟨N,h⟩ := inJ_halts v r; ⟨N,h N le_rfl⟩
+  match e : inJ (Nat.find h) P with
+  | some true => .isTrue (inJ_yes e)
+  | some false => .isFalse (inJ_no e)
   | none => absurd (Nat.find_spec h) (by rw [e]; exact Bool.false_ne_true)
 
 /-! ## Tests that the kernel can run -/
 
-/-- `inE` with the test for wide blocks without sorting. -/
-def inET : ℕ → Pat → Ans3 := askP (leafP fun U => Wide.leafBF U || Count.wideKB U)
-theorem inET_eq : inET = inE := by unfold inET inE Wide.leafAB; rw [Count.wideKB_eq]
+/-- `inJ` with the test for wide blocks without sorting. -/
+def inJT : ℕ → Pat → Ans3 := askP (leafP fun U => Wide.leafBF U || Count.wideKB U)
+theorem inJT_eq : inJT = inJ := by unfold inJT inJ Wide.leafAB; rw [Count.wideKB_eq]
 
 /-! ## Which tapes are in -/
 
-theorem core_in : BlkE Count.coreU := .leaf (.inr Count.coreU_wide)
-theorem iter_in (h : BlkE U) (l : U ≠ []) : ∀ n, BlkE (Product.advance^[n] U)
+theorem core_in : BlkJ Count.coreU := .leaf (.inr Count.coreU_wide)
+theorem iter_in (h : BlkJ U) (l : U ≠ []) : ∀ n, BlkJ (Product.advance^[n] U)
   | 0 => h
   | n+1 => by rw [Function.iterate_succ_apply']; exact .jump (iter_in h l n) (adv_ne l n)
-theorem ready_in (h : BlkE U) (l : U ≠ []) : ∀ n, BlkE (Calc.ready^[n] U)
+theorem ready_in (h : BlkJ U) (l : U ≠ []) : ∀ n, BlkJ (Calc.ready^[n] U)
   | 0 => h
   | n+1 => by
     rw [Function.iterate_succ_apply']
@@ -644,25 +644,25 @@ theorem ready_in (h : BlkE U) (l : U ≠ []) : ∀ n, BlkE (Calc.ready^[n] U)
     | zero => exact l
     | succ n => rw [Function.iterate_succ_apply']; simp [Calc.ready]
 /-- **All calls of these closed tapes are in the class**, and all calls of a tape that ends with one ε-jump. -/
-theorem calls_in (h : BlkE U) (l : U ≠ []) (m : ℕ) :
-    (∃ Q, rawStep (stem++closeAt U (epsStep (slot U))) m = some Q ∧ OrdE Q) ∧ ∃ Q, rawStep (stem++Product.advance U) m = some Q ∧ OrdE Q := by
-  obtain ⟨x,b,_⟩ := BlkE.low h
-  exact ⟨⟨_,(close_calls b l m).2,BlkE.ordE (iter_in h l _)⟩,⟨_,(jump_calls b l m).2,BlkE.ordE (ready_in h l _)⟩⟩
+theorem calls_in (h : BlkJ U) (l : U ≠ []) (m : ℕ) :
+    (∃ Q, rawStep (stem++closeAt U (epsStep (slot U))) m = some Q ∧ OrdJ Q) ∧ ∃ Q, rawStep (stem++Product.advance U) m = some Q ∧ OrdJ Q := by
+  obtain ⟨x,b,_⟩ := BlkJ.low h
+  exact ⟨⟨_,(close_calls b l m).2,BlkJ.ordJ (iter_in h l _)⟩,⟨_,(jump_calls b l m).2,BlkJ.ordJ (ready_in h l _)⟩⟩
 /-- **`farQ`, its first eleven rows and `eightT` are in the class**; none of them is in `OrdB`. -/
-theorem far_in : (OrdE Count.farQ ∧ OrdE (Count.farQ.take 11) ∧ OrdE Count.eightT) ∧ ¬ OrdB Count.farQ ∧ ¬ OrdB (Count.farQ.take 11) ∧ ¬ OrdB Count.eightT := by
+theorem far_in : (OrdJ Count.farQ ∧ OrdJ (Count.farQ.take 11) ∧ OrdJ Count.eightT) ∧ ¬ OrdB Count.farQ ∧ ¬ OrdB (Count.farQ.take 11) ∧ ¬ OrdB Count.eightT := by
   obtain ⟨_,q,r,e,_⟩ := farP_shape
   refine ⟨⟨?_,?_,?_⟩,still_out.2.1,still_out.2.2,still_out.1⟩
-  · rw [q]; exact BlkE.ordE (iter_in core_in (by decide) 2)
-  · rw [r]; exact BlkE.ordE (iter_in core_in (by decide) 1)
-  · rw [e]; exact BlkE.ordE (.jump (.of cube_in) (by decide))
+  · rw [q]; exact BlkJ.ordJ (iter_in core_in (by decide) 2)
+  · rw [r]; exact BlkJ.ordJ (iter_in core_in (by decide) 1)
+  · rw [e]; exact BlkJ.ordJ (.jump (.of cube_in) (by decide))
 /-- The four tapes with four rows of `out4` stay outside. -/
-theorem four_outE (h : P ∈ Count.out4) : ¬ OrdE P :=
-  inE_no (k:=4) (by rw [← inET_eq]; exact of_decide_eq_true (List.all_eq_true.mp (by decide +kernel : Count.out4.all (fun P => decide (inET 4 P = some false)) = true) P h))
+theorem four_outJ (h : P ∈ Count.out4) : ¬ OrdJ P :=
+  inJ_no (k:=4) (by rw [← inJT_eq]; exact of_decide_eq_true (List.all_eq_true.mp (by decide +kernel : Count.out4.all (fun P => decide (inJT 4 P = some false)) = true) P h))
 end Entry
 end LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.close_calls
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.farP_shape
-#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.inE_halts
-#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.inE_no
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.inJ_halts
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.inJ_no
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.far_in
-#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.ordE_ranks
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.ordJ_ranks

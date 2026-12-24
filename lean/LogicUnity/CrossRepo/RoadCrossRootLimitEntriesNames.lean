@@ -10,7 +10,7 @@ The program `blkNF` of `RoadCrossRootBackBlocksNames` with one more line, and wi
 * **`end_eq`**, **`cl_end`**: this is right, and for x ≥ ω in `Cl A x` there is such a block. So the condition at an ε-jump is the one at a self-power.
 * `Namer lN L`: a program for names on a class L of leaves of `OrdA`. **`nameH_sound`**, **`nameH_halts`**: then the program is right on every tape, and has an answer on `NamedH L A`.
 * **`far_named`**: with the table `tabU` and the one wide leaf `coreU` added to the leaves of `OrdC`, `farQ` and its first eleven rows are named, and so is `eightT`.
-* **`namesH_right`**: one partial recursive function names the ranks there and is never wrong. **`ordE_test`**: the test of `OrdE` is partial recursive.
+* **`namesH_right`**: one partial recursive function names the ranks there and is never wrong. **`ordJ_test`**: the test of `OrdJ` is partial recursive.
 
 Not proved: names for all wide leaves. If a computable `Namer` for them is given, `namesH_of` applies to it.
 -/
@@ -244,8 +244,8 @@ theorem BlkH.of (sub : ∀ U, LeafC U → L U) (h : Back.BlkF A U) : BlkH L A U 
   | self _ a hx l u => exact .self u a hx l
   | five p s _ w => exact .five p s w
 
-/-- They are blocks of `OrdE`, if the leaves are leaves of `OrdA`. -/
-theorem BlkH.toE (sub : ∀ U, L U → Wide.LeafA U) (h : BlkH L A U) : BlkE U := by
+/-- They are blocks of `OrdJ`, if the leaves are leaves of `OrdA`. -/
+theorem BlkH.toJ (sub : ∀ U, L U → Wide.LeafA U) (h : BlkH L A U) : BlkJ U := by
   induction h with
   | leaf h => exact .leaf (sub _ h)
   | mul _ _ _ _ _ _ u v => exact .mul u v
@@ -373,11 +373,11 @@ abbrev NamedH (L : Pat → Prop) (A : ℕ → Pat) (P : Pat) : Prop := JointInpu
 
 theorem NamedH.of (sub : ∀ U, LeafC U → L U) (h : Back.NamedF A P) : NamedH L A P :=
   h.mono fun _ h => h.imp id fun ⟨U,e,h⟩ => ⟨U,e,.of sub h⟩
-theorem NamedH.toE (sub : ∀ U, L U → Wide.LeafA U) (h : NamedH L A P) : OrdE P := h.mono fun _ h => h.imp id fun ⟨U,e,h⟩ => ⟨U,e,h.toE sub⟩
+theorem NamedH.toJ (sub : ∀ U, L U → Wide.LeafA U) (h : NamedH L A P) : OrdJ P := h.mono fun _ h => h.imp id fun ⟨U,e,h⟩ => ⟨U,e,h.toJ sub⟩
 
 /-- **On this class all large budgets give a name.** -/
 theorem nameH_halts (nl : Namer lN L) (ok : AtomsOk epsStep A) (h : NamedH L A P) : Some' fun f => nameH lN A f P := by
-  have l := OrdE.low (NamedH.toE nl.old h)
+  have l := OrdJ.low (NamedH.toJ nl.old h)
   exact nameJ_halts (g:=clauseH lN A) (K:=fun P => Valid P ∧ Joint.Low P ∧ WideH L A P) low_closed
     (fun _ h => clauseH_sound nl ok h) (fun h => clauseH_settles nl ok h.1 h.2.2) (low_leaves h l) l
 
@@ -463,24 +463,24 @@ variable {β γ τ : Type} [Primcodable β] [Primcodable γ] [Primcodable τ] {F
   exact k.sub (RC.id.pair (h1.pair h2)) (fun _ h => h) fun _ _ _ h => h
 end
 
-theorem leafPE_plain : Entry.leafP Wide.leafAB = fun k P => if leafK P = true then some true else if P = stem ++ P.drop 3 then Entry.blkT (fun U => leafCB U || (rdP U).isSome) k (P.drop 3) else some false := by
+theorem leafPJ_plain : Entry.leafP Wide.leafAB = fun k P => if leafK P = true then some true else if P = stem ++ P.drop 3 then Entry.blkT (fun U => leafCB U || (rdP U).isSome) k (P.drop 3) else some false := by
   funext k P
   rw [Entry.leafP,Tool.leafKR_eq,show Wide.leafAB = fun U => leafCB U || (rdP U).isSome from funext leafAB_plain]
-theorem inE_computable : Computable₂ Entry.inE := by
+theorem inJ_computable : Computable₂ Entry.inJ := by
   have h : Computable fun p : ℕ × Pat => Back.askP (fun k P => if leafK P = true then some true else if P = stem ++ P.drop 3 then Entry.blkT (fun U => leafCB U || (rdP U).isSome) k (P.drop 3) else some false) p.1 p.2 := by comp
-  unfold Entry.inE
-  rw [leafPE_plain]
+  unfold Entry.inJ
+  rw [leafPJ_plain]
   exact h
-/-- **One partial recursive test for `OrdE`**: it halts on every valid tape with a rank, and its answer is right on every tape. -/
-theorem ordE_test : ∃ f : Pat →. Bool, Partrec f ∧ (∀ P, Valid P → Ranked P → (f P).Dom) ∧ ∀ P, ∀ b ∈ f P, b = true ↔ Entry.OrdE P := by
-  refine ⟨run Entry.inE,run_partrec inE_computable,fun P v r => ?_,fun P b m => ?_⟩
-  · obtain ⟨N,h⟩ := Entry.inE_halts v r
+/-- **One partial recursive test for `OrdJ`**: it halts on every valid tape with a rank, and its answer is right on every tape. -/
+theorem ordJ_test : ∃ f : Pat →. Bool, Partrec f ∧ (∀ P, Valid P → Ranked P → (f P).Dom) ∧ ∀ P, ∀ b ∈ f P, b = true ↔ Entry.OrdJ P := by
+  refine ⟨run Entry.inJ,run_partrec inJ_computable,fun P v r => ?_,fun P b m => ?_⟩
+  · obtain ⟨N,h⟩ := Entry.inJ_halts v r
     obtain ⟨_,m,_⟩ := run_spec ⟨N,h N le_rfl⟩
     exact Part.dom_iff_mem.mpr ⟨_,m⟩
   · obtain ⟨k,h⟩ := Nat.rfindOpt_spec m
     cases b with
-    | true => exact ⟨fun _ => Entry.inE_yes h,fun _ => rfl⟩
-    | false => exact ⟨fun h => (by cases h),fun c => absurd c (Entry.inE_no h)⟩
+    | true => exact ⟨fun _ => Entry.inJ_yes h,fun _ => rfl⟩
+    | false => exact ⟨fun h => (by cases h),fun c => absurd c (Entry.inJ_no h)⟩
 
 variable {A : ℕ → Pat} {L : Pat → Prop} {lN : ℕ → Pat → Option CutAddr}
 theorem nameH_computable (hl : Computable₂ lN) (hA : Computable A) : Computable₂ (Entry.nameH lN A) :=
@@ -504,4 +504,4 @@ end LogicUnity.CrossRepo.RoadCrossRoot.Comp
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.nameH_halts
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Entry.far_named
 #print axioms LogicUnity.CrossRepo.RoadCrossRoot.Comp.namesH_right
-#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Comp.ordE_test
+#print axioms LogicUnity.CrossRepo.RoadCrossRoot.Comp.ordJ_test
