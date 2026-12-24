@@ -2,12 +2,12 @@
 
 24 December 2026, Claude (Opus 5.6), subagent. Part of blocked row 5. Module: `lean/LogicUnity/CrossRepo/RoadClosureETwoPins.lean`.
 
-**Verdict.** The two-pin law is proved except in one case. Open: the new second pin lies strictly between the two old pins, and there is no wall (below) from it up to the high entry. S = C on E stays open. A sufficient condition for S = C became weaker: of the two conditions (P) and (L) of A-R1604, (P) alone is enough if it holds at successors cofinal below S.
+**Verdict.** The two-pin law is proved except in one case. Open: the new second pin lies strictly between the two old pins, and there is no wall (below) from it up to the high entry. S = C on E stays open. New sufficient condition for S = C: for cofinally many successors q < S, every point below q is pinned by a demand realized below q (`PinnedDownIn q`). (L) is not needed. This is more than (P) of A-R1604; that (P) alone gives S = C is not proved. (Corrected after N:read-two-pins.)
 
 ## 1. Missing and uncertain
 
 - **The open case is neither proved nor refuted.** I have no example of a row of E in it for which the law fails.
-- **Whether walls are cofinal below S is not known.** They are if (P) holds at successors cofinal below S; that is not known either. The one wall above ε₀·ω that I put into Lean is ε₀·ω+2. If S < C, all walls below S lie below the least e < S for which the row E 1 (e,S) (e,C) fails (from `Wall.param`), so the law gives nothing at that e.
+- **Whether walls are cofinal below S is not known.** They are if `PinnedDownIn q` holds for cofinally many successors q < S; that is not known either. The one wall above ε₀·ω that I put into Lean is ε₀·ω+2. If S < C, all walls below S lie below the least e < S for which the row E 1 (e,S) (e,C) fails (from `Wall.param`), so the law gives nothing at that e.
 - **Whether the lowering law for two pins alone gives S = C is not decided.** What is proved is that S = C is the same as a statement about rows with two pins (section 4). That is about which rows exist, not about lowering.
 - Only one row is treated in the pasting. All mixed rows at once were not tried, nor the three cases of N:check-closure-e.
 - I compared `Wall` with `HardWallE`, `StrongCut`, `RelCut` and `LowerCut`, and did not search all JointPins modules for an equal notion. No second reader yet.
@@ -58,10 +58,10 @@ A guard of e₁ from below excludes the second item only. It gives e₁ ≤ g e�
 
 `Guard p e`: some finite set of points ≤ p contains e, and no positive map of it lowers e. `Wall p`: `Guard p p`, and no row with roof above p moves an entry yᵢ ≤ p.
 
-- **`Wall.exchange`**: at a wall p, in a row with roof above p, the fixed entries up to p may be exchanged for any others up to p, and entries above p may be left out (the exact hypotheses are in the statement). Any width; the new pins may also be higher than the old. The proof is an induction on the roof: a response is the identity up to p and the old response above p, and the guard keeps the two parts in order.
+- **`Wall.exchange`**: at a wall p, in a row with roof above p, the fixed entries up to p may be exchanged for any others up to p, and entries above p may be left out, if the top pair stays and the first entry of the new row is ≤ p or is the old first entry. Any width; the new pins may also be higher than the old. The proof is an induction on the roof: a response is the identity up to p and the old response above p, and the guard keeps the two parts in order.
 - **`two_wall`**: hence `Two a₀ a₁ s b` gives `Two e₀ e₁ s b` for all e₀ < e₁ ≤ p < s.
-- **`wall_of_guards`, `wall_of_pinnedDownIn`**: p is a wall if every e ≤ p has `Guard p e`; so if (P), `PinnedDownIn`, holds at the immediate successor of p.
-- **`stageOne_eq_coreLimit_of_cofinal_walls`, `stageOne_eq_coreLimit_of_cofinal_pinned`**: walls cofinal below S give S = C; so (P) at successors cofinal below S gives S = C. A-R1604 used (P) and (L).
+- **`wall_of_guards`, `wall_of_pinnedDownIn`**: p is a wall if every e ≤ p has `Guard p e`; so if `PinnedDownIn q` holds for the immediate successor q of p. By N:read-two-pins, p is a wall iff p is guarded by points up to p and `RelCut q` holds.
+- **`stageOne_eq_coreLimit_of_cofinal_walls`, `stageOne_eq_coreLimit_of_cofinal_pinned`**: walls cofinal below S give S = C; so `PinnedDownIn q` for cofinally many successors q < S gives S = C. A-R1604 used (P) and (L) at S; neither condition is known to imply the other.
 - **`Wall.param`**: a wall p < S makes every e ≤ p a fixed parameter of the row from S to C.
 - **`one_iff_two`**: for p above some point, E 1 (p,s) (p,b) holds iff `Two q p s b` holds for all q < p.
 - **`stageOne_eq_coreLimit_iff_two`**: S = C iff `Two q p S C` for all q < p < S. So rows with two pins already express all of S = C.
@@ -72,6 +72,8 @@ A guard of e₁ from below excludes the second item only. It gives e₁ ≤ g e�
 Official build (3957 jobs, exit 0), `scratch/build.log`. Axioms of the 13 printed theorems: at most propext, Classical.choice, Quot.sound. leanchecker exit 0, `scratch/kernel.log`. No `sorry`. No safeguard stop.
 
 ## 6. Texts
+
+Superseded: the texts of N:read-two-pins, section 5, were entered instead. The words on (P) below are wrong.
 
 **ROADMAP-DETAILS.md**, CLOSURE, "Tried". Old (occurs once):
 
