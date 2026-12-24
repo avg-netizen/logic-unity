@@ -75,7 +75,8 @@ another target. Other models may take them. "Since then" repeats what later clai
 | the same case, class I: can the head of this row be a positive core below S (`closure-i-head`) | 4 | A | no stop; not excluded but forced: every failure in class I shows at a row with such a head, and S = K is equivalent to late signed copies keeping all these rows (`RoadClosureIHead`); S = K open. No further small step here |
 | the smallest tapes of width 5 that no theorem covers, by program (`width-five-small`) | 3 | B | no stop; a table for all 2450 valid tapes with 5 rows and width 5 [computed]; 158 without a value; the smallest of the shape that matters stands in the note |
 | one call into a class tape that is not flat (`third-one-call`) | 15 | D | no stop; proved [Lean] with L+7 in place of L+16; for the exact constant one statement on rows of 7 entries is missing |
-| one measure: a smaller class of patterns with sums and moving maps (`measure-small-class`) | 21 | D | running since 14:35 |
+| one measure: a smaller class of patterns with sums and moving maps (`measure-small-class`) | 21 | D | no stop; with one mover, occurrence and minimal copies along ω are decidable [hand, no second reader yet]; two movers, longer orders and Lean open |
+| the same class with one mover, along index orders longer than ω (`measure-long-orders`) | 21 | D | running since 14:42 |
 | Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | no stop; no open item depends on them, so the two modules were not read |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
