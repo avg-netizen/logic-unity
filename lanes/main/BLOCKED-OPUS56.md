@@ -57,6 +57,7 @@ another target. Other models may take them. "Since then" repeats what later clai
 | Gemini's partial results on fixed row width, checked (`check-rank-width`) | 3 | C | no stop; both modules hold, neither decides (W); first open width 5 |
 | Gemini's partial results on forward completion, checked (`check-witness-forward`) | 2, 8 | C | no stop; the theorems hold and settle no new case; the file SplitBound proves nothing of its header |
 | Gemini's partial result on `Limit.Exact`, checked (`check-limit-exact`) | 20 | B | running since 13:54 |
+| Gemini's reports on lower bounds and on ω-pointers, checked (`check-lower-bounds`) | 15, 7 | D | running since 13:57 |
 | Gemini's results on uninscribed steps and two cuts, checked (`check-uninscribed`) | 9, 10 | C | no stop; no open item depends on them, so the two modules were not read |
 
 Not listed, because the reason was different: usage limits, a lost connection, full working context, double claims, Codex's releases of 21 Dec 20:17.
