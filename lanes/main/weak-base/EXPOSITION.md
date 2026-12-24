@@ -2,19 +2,26 @@
 
 For a mathematician who has heard of Kruskal's theorem and of Gödel's completeness theorem. State of 24 December 2026.
 
-A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The files `PageA.lean` (sections 1 and 2) and `PageB.lean` (sections 3 and 4) in `lanes/main/agents-2026-12-23/audit-unique/scratch/` print the statement and the axioms of every name on this page; they are two, because the modules of the two groups use some names twice and cannot be imported together.
+A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The files `PageA.lean` (sections 0 to 2) and `PageB.lean` (sections 3 and 4, and the three names on the principles in section 1) in `lanes/main/agents-2026-12-23/page-read/scratch/` print the statement and the axioms of every theorem named on this page; they are two, because the modules of the two groups use some names twice and cannot be imported together.
 
 ## 0. In short
 
 The project has a language of finite tables (*Mixed*), and calculi of finite sets of ordinals. Theorems about them are usually proved with ordinals. The question here is how little is needed.
 
-**Answer for Mixed.** Let KT(Σ) be Kruskal's theorem for one fixed finite list of symbols. The weak theory RCA₀ proves: if KT(Σ) holds, the canonical tapes are well-ordered. It proves without KT(Σ) that they are linearly ordered (section 2).
+**What is not proved.**
 
-**Answer for the calculus of closed sets.** The theorems that make it a calculus (representation, occurrence, least copies, comparison, agreement, recovery) are provable in RCA₀, for names. Some statements beside it need more, and it is known exactly how much (section 3).
+- Whether the hypothesis on trees in the answer for Mixed is needed, and how strong it is.
+- That RCA₀ does *not* prove the principles to which some statements below are equivalent. This is standard; it is quoted here, not proved.
+- Anything about measures, embeddings or large cardinals: the objects here are finite tables and names for ordinals.
+- No derivation in RCA₀ is written down; it is proved that derivations exist (section 5).
 
-**Answer for the calculus with one named map.** Some of its theorems need more than RCA₀, and for these it is known exactly how much (section 4).
+Section 6 says this in more detail.
 
-No statement says how strong KT(Σ) is, and no derivation is written down (sections 5 and 6).
+**Answer for Mixed.** Let KT(Σ) be Kruskal's theorem for one fixed finite list of symbols. The weak theory RCA₀ proves: if KT(Σ) holds, the canonical tapes, which are the standard forms of the language, are well-ordered. It proves without KT(Σ) that they are linearly ordered. The same holds when the tapes are written over any other base (section 2; this last part has had no second reader).
+
+**Answer for the calculus of closed sets.** The theorems that make it a calculus (representation, occurrence, least copies, comparison, agreement, recovery) are provable in RCA₀, for names. Four statements beside it are each equivalent to a stronger principle (section 3).
+
+**Answer for the calculi with one named map.** Representation and recovery are provable in RCA₀. Of the other theorems some are, and each of the rest is equivalent to a stronger principle (section 4).
 
 ## 1. What the words mean
 
@@ -26,17 +33,17 @@ No statement says how strong KT(Σ) is, and no derivation is written down (secti
 - **IΣ⁰₂**: induction for statements "there is y such that for all z …". It implies BΣ⁰₂ *(standard)*.
 - **ACA₀**: every set defined by quantifiers over numbers exists. It implies both *(standard)*.
 
-"Equivalent to ACA₀" means: RCA₀ proves that the statement and the principle imply each other. So whatever proves the statement over RCA₀ also proves ACA₀; the same for the other two.
+"Equivalent to ACA₀" means: RCA₀ proves that the statement and the principle imply each other. So whatever proves the statement over RCA₀ also proves ACA₀; the same for the other two. In such an equivalence the principle stands as one sentence, not as a list of axioms; over RCA₀ this is the same [`Syn.aca_range`, `Syn.is2_isig`, `Syn.bs2_coll`].
 
-**Models.** A model of RCA₀ is a world of "numbers" and "sets of numbers" in which these axioms hold. The usual numbers with all sets are one model. In others there are, after 0, 1, 2, …, further "nonstandard" numbers, larger than all of these, and few sets. There are tapes of nonstandard length there, and "the program stops" or "by induction" is worth only what the axioms give. *In every model of RCA₀* means: in all these worlds, with all notions read inside the world. "Sequence" then means a sequence that is a set of the world, and "well-order" means a linear order in which no such sequence descends.
+**Models.** A model of RCA₀ is a world of "numbers" and "sets of numbers" in which these axioms hold. The usual numbers with all sets are one model. In others there are, after 0, 1, 2, …, further "nonstandard" numbers, larger than all of these, and few sets. So there are tapes of nonstandard length there, and an argument by induction is allowed only as far as the axioms give it. An *ordinary number* below is one of 0, 1, 2, …. *In every model of RCA₀* means: in all these worlds, with all notions read inside the world. "Sequence" then means a sequence that is a set of the world, and "well-order" means a linear order in which no such sequence descends.
 
 **From models to derivations.** By the completeness theorem a sentence that is true in every model of RCA₀ has a derivation from the axioms. This theorem is proved in Lean for the language of RCA₀ and a calculus of twelve rules [`Syn.prv_iff`], and the models of the list `RCA` are the models of RCA₀ in the sense above [`Syn.rca_iff`]. So a proof has three steps: prove the statement in an arbitrary model; write it as one sentence of the language, with a proof that in each model the sentence says what it should; apply the theorem. Below, *derivable* always means: Lean proves that such a derivation exists. **No derivation is written down**, and the proof that one exists uses much more than RCA₀.
 
 ## 2. Mixed and Kruskal's theorem
 
-**The objects.** A *source* is a term of the language Mixed; it has a value, a finite expression, and values are compared by a program. *Printing* a source gives a *tape*, a finite table of numbers: the source is first brought into a canonical form, then written out. A *parser* reads tapes. A *canonical tape* is one that the parser recognizes and that is printed again unchanged. The canonical tapes are ordered by the values of their sources. (What Mixed is for: `lanes/main/mixed/EXPOSITION.md`. Tapes are written over a *base*, a choice of a few fixed rows. Everything here is for the simplest base, ε, except the last row of the table below.)
+**The objects.** A *source* is a term of the language Mixed; it has a value, a finite expression, and values are compared by a program. *Printing* a source gives a *tape*, a finite table of numbers: the source is first brought into a canonical form, then written out. A program, the *parser*, reads tapes; a tape is *recognized* if the parser finds a source for it. A *canonical tape* is one that the parser recognizes and that is printed again unchanged. The canonical tapes are ordered by the values of their sources. (What Mixed is for: `lanes/main/mixed/EXPOSITION.md`. Tapes are written over a *base*, a choice of a few fixed rows. Everything here is for the simplest base, ε, except the last three rows of the table below.)
 
-**KT(Σ).** Terms are built from four constants and four symbols with three arguments each. A term embeds in t if it embeds in an argument of t, or if both begin with the same symbol and the arguments embed one by one; a constant embeds in itself. KT(Σ) says: each infinite sequence of terms has i < j such that the term number i embeds in the term number j. This is a case of Kruskal's theorem, so it is true.
+**KT(Σ).** Terms are built from four constants and four symbols with three arguments each. A term embeds in t if it embeds in an argument of t, or if both begin with the same symbol and the arguments embed one by one; a constant embeds in itself. KT(Σ) says: each infinite sequence of terms has i < j such that the term number i embeds in the term number j. This is a case of Kruskal's theorem, so it is true. Each source has such a term, its *tree*. A tape *covers* another one if the tree of the second embeds in the tree of the first.
 
 **KT_ℓ(3)** is a general form: if in a quasi-order Q each sequence has i < j with qᵢ ≤ qⱼ (Q is a *wqo*), the same holds for finite ordered trees with labels in Q and at most three children at each node *(statement and definitions from G. Buriola and A. Weiermann, arXiv 2511.11196v2, Theorem 1.1 and Definitions 1.1 to 1.6)*.
 
@@ -46,8 +53,8 @@ No statement says how strong KT(Σ) is, and no derivation is written down (secti
 | **KT(Σ) implies that the canonical tapes are a well-order** | `kt_wo` | yes, `Uni.kt_cod_prv` | `audit-finite-2`, `audit-final` |
 | The two above in one theorem, with the meaning of the sentences written out | | `Uni.rca_main` | `kruskal-sentence` |
 | KT(Σ) implies that no sequence of sources descends in value | `no_descent_src` | yes, `Uni.kt_src_prv` | `audit-method` |
-| KT(Σ) implies: in each sequence of recognized tapes a later one covers an earlier one (its term embeds) | `cov_good` | yes, `Uni.kt_cov_prv` | sentence: `audit-final`; definitions: `kruskal-link` |
-| If each sequence of canonical tapes has such a pair, no sequence of them descends; no KT(Σ) | `no_descent_of_good` | yes, `Uni.cov_nd_prv` | `audit-combined-9`; the sentence: `audit-combined-11` |
+| KT(Σ) implies: in each sequence of recognized tapes a later one covers an earlier one | `cov_good` | yes, `Uni.kt_cov_prv` | sentence: `audit-final`; definitions: `kruskal-link` |
+| If in each sequence of canonical tapes a later one covers an earlier one, no sequence of them descends; KT(Σ) is not used | `no_descent_of_good` | yes, `Uni.cov_nd_prv` | `audit-combined-9`; the sentence: `audit-combined-11` |
 | KT_ℓ(3) implies KT(Σ), and so the well-order | `Kru.kt_of_ktl`, `Kru.wo_of_ktl` | yes, `Uni.ktl_main` | `audit-kruskal`; the sentences: `audit-combined-7` |
 | KT(Σ) implies KT_ℓ(3) for one label | `Kru.one_of_kt` | yes, `Uni.kt_one_prv` | `audit-kruskal`; the sentence: `audit-combined-7` |
 | Two sources with the same printed rows have the same value | `Urd.unique_reading` | yes, `Uni.urd_prv` | `audit-unique`; the sentence: `audit-combined-11` |
@@ -61,7 +68,7 @@ No statement says how strong KT(Σ) is, and no derivation is written down (secti
 
 \* A base is given by the rows T(j) for each place j. Two conditions: their number is the same for all j and not 0, and the first row begins with 3. In the sentences the base is a set variable, and `Uni.tru_stpWO`† says what the sentence means in a model. The proof for all these bases is that of `any-base/PROOF.md`, sections 3 and 4 *(read by `audit-combined-16`)*. A canonical tape is the tape of a legal source; which numbers are tapes is decided by a search below a bound [`Bat.tp_iff`†], not by the parser of that proof. Over ε these are the tapes of the rows above [`Bat.tp_eps`†]. On the usual numbers each `Segment` of the library gives such a base, with the tapes of the library [`Bat.Lib.prt_stB`†, `Bat.Lib.ofSeg_T`†]. Under one more condition, no row (0,·,·,3,…), the same was proved before in `RoadWeakBaseBas*` *(read by `audit-combined-16`)*.
 
-All of these need only RCA₀. A source here is a legal one: the numbers that are no terms of the language are left out. In KT_ℓ(3) a tree with one node goes by its root only to a tree with one node; without this clause the statement is equivalent to it [`Kru.ktl_iff`, `Uni.ktl_remark_prv`; read by `audit-combined-11`].
+RCA₀ proves each row of the table; where a row has a hypothesis, it proves the implication. A source here is a legal one: the numbers that are no terms of the language are left out. In KT_ℓ(3) a tree with one node goes by its root only to a tree with one node; without this clause the statement is equivalent to it [`Kru.ktl_iff`, `Uni.ktl_remark_prv`; read by `audit-combined-11`].
 
 **Controls.** That a sentence is derivable is of interest only if it says the right thing. In the usual numbers KT(Σ), the terms, the embedding, the canonical tapes and their order are the ones of the library, which was built before and without RCA₀ [`Std.kt_std`, `Std.nat_main`]. Neighbouring sentences are refuted by RCA₀: "no sequence of sources ascends" [`Uni.revSent_not`], "no sequence of canonical tapes F has F(n+1) ≤ F(n) for all n" [`Uni.eqSent_not`], KT_ℓ(3) without the hypothesis that Q is a wqo [`Uni.allSent_not`], and "two sources with the same rows are equal" [`Uni.idSent_not`].
 
@@ -69,74 +76,103 @@ All of these need only RCA₀. A source here is a legal one: the numbers that ar
 
 ## 3. Closed sets of points of one measure
 
-**The objects.** Iterating one normal measure along a linear order X gives points, and sums of points. Each has a *name*: a finite sum of terms x·ω^β and ω^β, with x in X and β < ω^ω. Only the names occur here; no measure does. N(X) is the set of the names with its order. A finite set of names is *closed* if it contains, with each name, certain parts of it. A *pattern* is a finite table of facts about places; its *copies* over X are tuples of names for which the facts are right. (Definitions and purpose: `lanes/main/stage-3/EXPOSITION.md`, section 2.)
+**The objects.** Iterating one normal measure along a linear order X gives points, one for each x in X, and one takes finite sums of these and of powers of ω. Each sum has a *name*: a finite sum of terms x·ω^β and ω^β, with x in X and β < ω^ω. Only the names occur here; no measure does. N(X) is the set of the names with its order. A finite set of names is *closed* if it contains 0 and 1 and, with each name, certain parts of it. A *table* is a number n with a list of facts about n places, such as "the third is the sum of the first two"; its *copies* over X are the increasing n-tuples of names for which exactly these facts are right. A *pattern* is a table that satisfies a certain finite list of conditions; by the representation theorem below, the copies of the patterns are the closed sets. A copy is *least* if no other copy has a smaller name at any place, and *minimal* if no other copy is smaller or equal at every place; in the same way for the minimal elements of a set of copies. The *seeds* of a pattern are its places for points x of X. (Definitions and purpose: `lanes/main/stage-3/EXPOSITION.md`, section 2.)
 
 **The calculus itself needs only RCA₀.** Four sentences are derivable; `Mif.every_prv` is all four in one.
 
 *The level, seven parts* [`Syn.level_prv`; read by `audit-sentences`, the notions by `audit-models`]. For names over linear orders:
 
-- each finite set of names lies in a copy of a pattern [`rep_names`, `hull`];
-- a tuple is a copy of at most one pattern [`uniq_names`];
+- each finite set of names lies in a copy of a pattern [`hull`, `rep_names`];
+- a finite set of names is a copy of at most one pattern [`uniq_names`];
 - a pattern has a copy over X if and only if X has an increasing tuple as long as the number of its seeds [`occ_names`];
 - over a well-order each pattern with a copy has a least one [`leaD_ex`];
 - one set compares the points of all least copies, for all orders at once [`cmp_names`];
 - two orders agree on these comparisons [`agree_names`];
-- a function between names keeps the copies of all patterns if and only if it comes from an increasing function of the orders [`rec_names`].
+- a function from names to names, given as a set, takes copies to copies for all patterns if and only if it comes from an increasing function of the orders [`rec_names`].
 
-*The longer sentence* [`Syn.full_prv`; read by `audit-sentences-2`] has these seven parts and eight more, among them: a tuple of names is closed if and only if it is a copy of a pattern (the representation theorem); every pattern with a copy has a least copy over X exactly if X is good, that is, if X has an increasing tuple of m elements, it has a least one [`good_iff_least`]; the patterns that occur form a set.
+*The longer sentence* [`Syn.full_prv`; read by `audit-sentences-2`] has these seven parts and eight more, among them: a tuple of names is closed if and only if it is a copy of a pattern (the *representation theorem*, `rep_names`); every pattern with a copy has a least copy over X exactly if X is good, that is, for each m, if X has an increasing tuple of m elements, it has a least one [`good_iff_least`]; the patterns that occur form a set.
 
-*The rest* [`Clr.rest_prv`; read by `audit-combined-8`]: a closed pattern has a least copy among those with given seeds [`Clr.seed_least`]; for a pattern that need not come from a closed set, below each copy over a well-order there is a minimal one [`Clr.min_ex`]; and N(X) is described by recursion on X: N(∅) is ω^(ω^ω), a new greatest element of X multiplies by N(∅), and if X is not empty and has no greatest element, N(X) is the union of its initial parts [`Clr.ord_zero`, `Clr.ord_succ`, `Clr.ord_lim`]. That these clauses fix the order type is proved for ordinals, not in the models.
+*The rest* [`Clr.rest_prv`; read by `audit-combined-8`]: a pattern has a least copy among those with given seeds [`Clr.seed_least`]; for a table that need not be a pattern, below each copy over a well-order there is a minimal one [`Clr.min_ex`]; and N(X) is described by recursion on X: N(∅) is ω^(ω^ω), a new greatest element of X multiplies by N(∅), and if X is not empty and has no greatest element, N(X) is the union of its initial parts [`Clr.ord_zero`, `Clr.ord_succ`, `Clr.ord_lim`]. That these clauses fix the order type is proved for ordinals, not in the models.
 
-*Finiteness* [`Mif.finX_prv`; read by `audit-combined-9`]: over a well-order each pattern, closed or not, has only finitely many minimal copies, at most b(n) for n places [`Mif.min_list`].
+*Finiteness* [`Mif.finX_prv`; read by `audit-combined-9`]: over a well-order each table has only finitely many minimal copies, at most b(n) for n places [`Mif.min_list`].
 
-**Some statements beside the calculus need more.** Each row is an equivalence, proved in every model and derivable in RCA₀ as one sentence [read by `audit-models` and `audit-sentences`, the last row by `audit-combined-8`]. ACA₀ and BΣ⁰₂ stand there as one sentence each, not as a list of axioms; over RCA₀ this is the same [`Syn.wo_prv_aca`, `Syn.bs2_coll`].
+**Some statements beside the calculus need more.** Each row is an equivalence, proved in every model and derivable in RCA₀ as one sentence [read by `audit-models` and `audit-sentences`, the last row by `audit-combined-8`].
 
 | Statement | Equivalent to | In every model | Derivable |
 |---|---|---|---|
 | For every well-order X, N(X) is a well-order | ACA₀ | `wo_iff` | `Syn.wo_prv` |
-| Over every well-order one function gives the least copies of all closed patterns | ACA₀ | `ca_iff_clos`, `More.ca_iff_closD` | `Syn.clos_prv` |
-| Over every well-order each nonempty set of copies of a pattern has a minimal element, for closed patterns | BΣ⁰₂ | `min_iff` | `Syn.min_prv` |
-| The same for all patterns | ACA₀ | `Clr.any_iff` | `Clr.any_prv` |
+| Over every well-order one function gives the least copies of all patterns | ACA₀ | `ca_iff_clos`, `More.ca_iff_closD` | `Syn.clos_prv` |
+| Over every well-order, for every pattern, each nonempty set of copies has a minimal element | BΣ⁰₂ | `min_iff` | `Syn.min_prv` |
+| The same for every table | ACA₀ | `Clr.any_iff` | `Clr.any_prv` |
 
 So this calculus is weak: it says something about notations, not about measures.
 
-## 4. The level with one named map
+## 4. The calculi with one named map
 
-**The objects.** The names are now finite sums of powers ω^e, e from a linear order X; the world is ω^X. There is one map S on the names, S(ξ) = ω·ξ, or S(ξ) = β + ξ for a name β. A finite set is *closed* if it contains 0, the stops between its points, and with a value S(x) also x; copies must respect order, 0, the sizes of steps, and S. The maps are given by arithmetic on names. That this agrees with the definition by moving maps is proved for the usual numbers only [for β + ξ `Std.closedB_true`, `Std.copB_true`; for ω·ξ `Omr.closedM_true`†, `Omr.copM_true`†; for functions on names `Omr.keepM_emb`†, `Omr.keepB_emb`†].
+**The objects.** The names are now finite sums of powers ω^e, e from a linear order X; the *world* is the set ω^X of these names. There is one map S on the names, S(ξ) = β + ξ for a name β, or S(ξ) = ω·ξ. A finite set of names is *closed* if it contains 0; if it contains, for each two members x and x + d with d ≠ 0, also the sum of x and the first term of d; and if it contains with a value S(x) also x. A *closed tuple* is a closed set in increasing order. Its *table* lists the facts about its places: which member is 0; which of two steps between members is at most as long as the other; which steps are a single power; where y = S(x); which members are values of S. A *copy* of it is an increasing tuple with the same table; least and minimal copies are defined as in section 3.
+
+The maps are given by arithmetic on names. That closed tuples and copies are those of the definition with maps on ordinals is proved for the usual numbers only [for β + ξ `Std.closedB_true`, `Std.copB_true`; for ω·ξ `Omr.closedM_true`†, `Omr.copM_true`†; for functions on names `Omr.keepB_emb`†, `Omr.keepM_emb`†].
+
+*The worlds, and both maps.*
 
 | Statement | Needs | In every model | Derivable | Read by |
 |---|---|---|---|---|
-| For β + ξ, over every linear order: each finite list of names lies in a least closed set | RCA₀ | `least_sup` | yes, `Syn.supB_prv` | `audit-combined-7` |
-| For every infinite well-order X the map ω·ξ exists on the names | equivalent to ACA₀ | `ca_iff_mul` | yes, `Syn.mul_prv` | `sentences-2`, `audit-sentences-2` |
-| For β + ξ, all β and all well-orders: each closed tuple has a least copy | equivalent to BΣ⁰₂ | `lea_iff` | yes, `Syn.lea_prv` | the same |
-| For each well-order and each β one set compares the points of all least copies of closed tuples | equivalent to IΣ⁰₂ | `cmp_iff` | yes, `Syn.cmp_prv` | the same |
-| For each well-order and each β one set decides which patterns, given as abstract tables, occur | equivalent to IΣ⁰₂ | `occ_iff` | yes, `Syn.occB_prv` | `audit-combined-7` |
-| The comparison above for patterns given as abstract tables | equivalent to IΣ⁰₂ | `cmpP_iff` | yes, `Syn.cmpP_prv` | `audit-combined-7` |
+| For every well-order X, ω^X is a well-order | equivalent to ACA₀ | `Hnd.pw_iff` | yes, `Hnd.pw_prv` | `audit-combined-10` |
+| Over linear orders: two closed tuples, also in two worlds, have the same table iff there is an isomorphism between them; an increasing tuple is closed iff its table belongs to one class of tables, the same for all worlds | RCA₀ | `Omr.isoM_iff`†, `Omr.isoB_iff`†, `Omr.rep_mul`†, `Omr.rep_add`† | yes, `Omr.isoM_prv`†, `Omr.isoB_prv`†, `Omr.repM_prv`†, `Omr.repB_prv`† | nobody yet |
+| Over linear orders: a function from names to names, given as a set, sends each closed tuple to an increasing tuple with the same table iff it comes from an increasing function from Y to Y′ (for ω·ξ the names are those over ω + Y and ω + Y′; for β + ξ those over Y and Y′, and β must go to the β′ of the second world) | RCA₀ | `Omc.rec_mul`, `Omc.rec_add` | yes, `Omc.recM_prv`, `Omc.recB_prv` | `audit-combined-15` |
+
+*The map β + ξ.*
+
+| Statement | Needs | In every model | Derivable | Read by |
+|---|---|---|---|---|
+| Over every linear order each finite list of names lies in a least closed set | RCA₀ | `least_sup` | yes, `Syn.supB_prv` | `audit-combined-7` |
+| Over every well-order, for every β, each closed tuple has a least copy | equivalent to BΣ⁰₂ | `lea_iff` | yes, `Syn.lea_prv` | `sentences-2`, `audit-sentences-2` |
+| For each well-order and each β one set compares the names in all least copies of closed tuples | equivalent to IΣ⁰₂ | `cmp_iff` | yes, `Syn.cmp_prv` | `sentences-2`, `audit-sentences-2` |
+| For each well-order and each β one set decides which tables have closed copies | equivalent to IΣ⁰₂ | `occ_iff` | yes, `Syn.occB_prv` | `audit-combined-7` |
+| For each well-order and each β one set compares the names in the least copies of all tables that have closed copies | equivalent to IΣ⁰₂ | `cmpP_iff` | yes, `Syn.cmpP_prv` | `audit-combined-7` |
 | Over every well-order, for every β, each nonempty set of copies of a closed tuple has a minimal element | equivalent to IΣ⁰₂ | `Hnd.minB_iff` | yes, `Hnd.minB_prv` | `audit-combined-10` |
 | For every well-order and every β one function gives the least copies of all closed tuples | equivalent to ACA₀ | `Hnd.leaFB_iff` | yes, `Hnd.leaF_prv` | `audit-combined-10` |
-| For every well-order X, ω^X is a well-order | equivalent to ACA₀ | `Hnd.pw_iff` | yes, `Hnd.pw_prv` | `audit-combined-10` |
-| For ω·ξ over every order ω + Y, Y linear: each finite list of names lies in a least closed set | RCA₀ | `Omc.sup_ex` | yes, `Omc.supM_prv` | `audit-combined-15` |
-| For ω·ξ over every well-order ω + Y: least copies; one set compares them; one set decides which abstract tables occur | RCA₀ | `Omc.all_mul` | yes, `Omc.leaM_prv`, `Omc.cmpPM_prv`, `Omc.occM_prv` | `audit-combined-15` |
-| For ω·ξ over every well-order ω + Y: each nonempty set of copies of a closed tuple has a minimal element | equivalent to IΣ⁰₂ | `Omc.minM_iff` | yes, `Omc.minM_prv` | `audit-combined-15` |
-| For ω·ξ over every well-order ω + Y: one function gives the least copies of all closed tuples | equivalent to ACA₀ | `Omr.leaFM_iff`† | yes, `Omr.leaFM_prv`† | nobody yet |
-| Two closed tuples in two worlds have the same abstract table iff there is an isomorphism between them; an increasing tuple is closed iff its table is one of a fixed class; for ω·ξ and for β + ξ, linear orders | RCA₀ | `Omr.isoM_iff`†, `Omr.isoB_iff`†, `Omr.rep_mul`†, `Omr.rep_add`† | yes, `Omr.isoM_prv`†, `Omr.isoB_prv`†, `Omr.repM_prv`†, `Omr.repB_prv`† | nobody yet |
-| A function from names to names, given as a set, sends each closed tuple to an increasing tuple with the same abstract table iff it comes from an increasing function from Y to Y′; Y, Y′ any linear orders; for ω·ξ (names over ω + Y and ω + Y′) and for β + ξ (names over Y and Y′; β then goes to the β′ of the second world) | RCA₀ | `Omc.rec_mul`, `Omc.rec_add` | yes, `Omc.recM_prv`, `Omc.recB_prv` | `audit-combined-15` |
 
-In the rows on least copies, comparison and occurrence the reason for BΣ⁰₂ and IΣ⁰₂ is that β may have a nonstandard number of terms. For β with a fixed ordinary number of terms RCA₀ is enough for all four [`Hnd.all_fix`]. For minimal elements the reason is the number of members of the closed set, not β: β = 0 is enough for IΣ⁰₂ [`Hnd.min0_iff`], and for a fixed ordinary number of members RCA₀ is enough [`Hnd.minB_fix`]. This differs from section 3, where it was BΣ⁰₂: here the members are partial sums, and when a sum goes down, its later terms may go up. ω·ξ adds nothing to the level without a map if the worlds are given as ω + Y, so that the map exists on the names. The reason: the finite exponents of a closed set are fixed by its pattern, and the others are moved as if there were no map. So one set compares all least copies for all Y at once [`Omc.cmp_all`]. One function to all least copies needs ACA₀ also for ω·ξ: it shows the first m elements of Y for all m [`Omr.first_of_leaFM`†].
+In the rows on least copies, comparison and tables, BΣ⁰₂ and IΣ⁰₂ are needed because β may have a nonstandard number of terms: for β with a fixed ordinary number of terms RCA₀ is enough for all four [`Hnd.all_fix`]. For minimal elements the reason is the number of members of the closed set, not β: β = 0 is enough for IΣ⁰₂ [`Hnd.min0_iff`], and for a fixed ordinary number of members RCA₀ is enough [`Hnd.minB_fix`]. In section 3 the same statement was equivalent to BΣ⁰₂. The difference: here the members are partial sums, and when a sum goes down, its later terms may go up.
 
-**The restriction theorem** reduces other patterns to closed sets. It says that each property of m points which depends only on a closed set around them has finitely many minimal tuples, given by one finite list for all worlds; in a model, a property is a *set* of types of tuples. Its strength is that of a well-order, without a named map and for ω·ξ over orders ω + Y [read by `audit-combined-9`]:
+*The map ω·ξ.* Except in the first row the worlds are ω^(ω + Y), Y a linear order, so that the map exists on the names.
+
+| Statement | Needs | In every model | Derivable | Read by |
+|---|---|---|---|---|
+| For every infinite well-order X the map ω·ξ exists on the names over X | equivalent to ACA₀ | `ca_iff_mul` | yes, `Syn.mul_prv` | `sentences-2`, `audit-sentences-2` |
+| Over every order ω + Y, Y linear, each finite list of names lies in a least closed set | RCA₀ | `Omc.sup_ex` | yes, `Omc.supM_prv` | `audit-combined-15` |
+| Over every well-order ω + Y each closed tuple has a least copy; one set compares the names in all of them; one set decides which tables have closed copies | RCA₀ | `Omc.all_mul` | yes, `Omc.leaM_prv`, `Omc.cmpPM_prv`, `Omc.occM_prv` | `audit-combined-15` |
+| Over every well-order ω + Y each nonempty set of copies of a closed tuple has a minimal element | equivalent to IΣ⁰₂ | `Omc.minM_iff` | yes, `Omc.minM_prv` | `audit-combined-15` |
+| Over every well-order ω + Y one function gives the least copies of all closed tuples | equivalent to ACA₀ | `Omr.leaFM_iff`† | yes, `Omr.leaFM_prv`† | nobody yet |
+
+With this choice of the worlds ω·ξ adds nothing to the case without a map: the finite exponents of a closed set are fixed by its table, and the others are moved as if there were no map. So one set compares all least copies for all well-orders Y at once [`Omc.cmp_all`]. One function to all least copies needs ACA₀ also here: over an infinite Y it shows the first m elements of Y for all m [`Omr.first_of_leaFM`†].
+
+### The restriction theorem
+
+It reduces other properties to closed sets. Let m ≥ 1 be a number of points. The *type* of an m-tuple of names is the table of the least closed set around it, with the places of the m points in it. Take a property of m-tuples that depends only on the type. The theorem says: there is a finite list of types such that the minimal tuples with the property are exactly the least tuples of these types, and each tuple with the property lies above one of them, place by place. In a model a property is given by a *set* of types.
+
+Without a map, that is, for S(ξ) = ξ, and for ω·ξ over ω + Y one list serves for all well-orders. The strength is that of a well-order [read by `audit-combined-9`]:
 
 | Number m of points | Equivalent to | In every model | Derivable |
 |---|---|---|---|
 | one ordinary number m ≥ 1, each by itself | ω^ω is a well-order | `Res.res_iff`, `Res.resM_iff` | one sentence for each m: `Syn.res_prv`, `Syn.resM_prv` |
 | all m at once, nonstandard ones included | ω^(ω²) is a well-order | `Rea.rea_iff`, `Rea.reaM_iff` | `Syn.rea_prv`, `Syn.reaM_prv` |
 
-RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β and all m, it is equivalent to BΣ⁰₂ together with "ω^(ω²) is a well-order" [`Reb.reb_iff`, as a sentence `Syn.reb_prv`; read by `audit-combined-12`]; there the finite list may depend on the order and on β, and in general it must [`Ref.no_common`]. Two points are enough for this strength: for each single m ≥ 2 the equivalence is the same [`Ref.rebM_iff`, `Syn.rf_prv`]. For one point it is "ω^ω is a well-order" [`Ref.rebM_one`, `Syn.rf_one_prv`], and so it is for each ordinary m ≥ 1 if β has at most a fixed ordinary number of terms [`Ref.rebF_iff`, `Syn.rfF_prv`]. The statements on single numbers of points and on the list were read by `audit-combined-17`.
+RCA₀ proves neither of the two well-orders *(standard)*.
+
+For β + ξ the list may depend on the well-order and on β. In general it cannot be the same for all well-orders, even for one β and one point [`Ref.no_common`; read by `audit-combined-17`]. The strength is:
+
+| Number m of points, and β | Equivalent to | In every model | Derivable | Read by |
+|---|---|---|---|---|
+| all m at once, all β | BΣ⁰₂ and "ω^(ω²) is a well-order" | `Reb.reb_iff` | `Syn.reb_prv` | `audit-combined-12` |
+| one m ≥ 2, each by itself, all β | the same | `Ref.rebM_iff` | one sentence for each ordinary m: `Syn.rf_prv` | `audit-combined-17` |
+| m = 1, all β | ω^ω is a well-order | `Ref.rebM_one` | `Syn.rf_one_prv` | `audit-combined-17` |
+| one ordinary m ≥ 1, all β with at most n terms, n one ordinary number | ω^ω is a well-order | `Ref.rebF_iff` | one sentence for each m and n: `Syn.rfF_prv` | `audit-combined-17` |
 
 ## 5. How far "derivable" goes
 
-- A derivation exists; nobody has seen one, and there is no bound for its length. The proof of existence is a proof in Lean with classical logic and choice (axioms propext, Classical.choice, Quot.sound; no large cardinal).
-- That a sentence says the right thing is a theorem about each model, but its right side uses definitions, and these a reader has to read. For `Uni.rca_main` the list is in `lanes/main/agents-2026-12-23/audit-final/NOTE.md`, section 4: 241 declarations, 545 lines. The comparison with the usual numbers does not replace this reading: two definitions can agree on all usual numbers and differ at a nonstandard one.
+- For each sentence called derivable a derivation exists; none has been written down, and no bound for its length has been given. The proof of existence is a proof in Lean with classical logic and choice (axioms propext, Classical.choice, Quot.sound; no large cardinal).
+- That a sentence says the right thing is a theorem about each model, but what it should say is given by definitions, and these a reader has to read. For `Uni.rca_main` the list is in `lanes/main/agents-2026-12-23/audit-final/NOTE.md`, section 4: 241 declarations, 545 lines. The comparison with the usual numbers does not replace this reading: two definitions can agree on all usual numbers and differ at a nonstandard one.
 - The sentences are written in a readable language with pairs and lists, and translated by a function that is proved correct in every model. KT(Σ) has 252 atomic formulas, connectives and quantifiers before the translation and 4057 after it, KT_ℓ(3) 322 and 9362; the first sentence of section 3 has more than eight million symbols after it, terms included *(computation)*.
 
 ## 6. What is not claimed
@@ -144,7 +180,7 @@ RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β a
 - **The strength of KT(Σ)** is not known here. It is only a hypothesis that is enough.
 - **The strength of KT_ℓ(3)** is quoted, not checked: over RCA₀ it is equivalent to "if X is a well-order, so is ϑ(Ω³·X)" *(source: Theorem 3.1 of the paper named above)*.
 - **No reverse direction** in section 2: it is not shown that the well-order of the canonical tapes implies KT(Σ), nor that KT(Σ) implies KT_ℓ(3).
-- **No independence** and no consistency strength: it is not claimed that RCA₀ does not prove the well-order of the canonical tapes, or that KT(Σ) is needed for it.
+- **No independence** and no consistency strength: it is not claimed that KT(Σ) is needed for the well-order of the canonical tapes, or that RCA₀ alone does not prove it.
 - **Moving maps:** for the calculi whose patterns speak about maps that move points, nothing is proved over RCA₀, except for the arithmetical form of the one named map in section 4.
 - **Nothing about measures, embeddings or large cardinals** follows. The objects are finite tables and names.
 
@@ -155,6 +191,6 @@ RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β a
 3. *The base:* `RoadWeakBaseModel.lean` (models), `RoadWeakBaseSynDef.lean` (formulas, axioms), `RoadWeakBaseDrvDef.lean` (the calculus).
 4. *The argument for Mixed in ordinary mathematics:* `finite-paper/PROOF.md`; its section 18 has instructions for an independent reader. Such a reading is what is missing most. For other bases than ε: `any-base/PROOF.md` and `RoadWeakBaseBatRead.lean`.
 5. *Closed sets:* `RoadWeakBaseSynLevel.lean`, `RoadWeakBaseSenClo.lean`, `RoadWeakBaseClrSen.lean`, `RoadWeakBaseMifSen.lean`; notes `clos-models-2`, `formal-sentence`, `completeness`, `clos-rest`, `min-finite`.
-6. *One named map:* `RoadWeakBaseSenNam.lean`, `RoadWeakBaseOccSen.lean`; for ω·ξ `RoadWeakBaseOmc*.lean`, with the sentences in `RoadWeakBaseOmcSen.lean`; notes `named-strength`, `named-models`, `sentences-2`, `nam-occurrence`, `restriction-models`, `restriction-beta`, `restriction-fixed`, `omega-rest`, `restriction-all`, `omega-column`.
+6. *One named map:* `RoadWeakBaseSenNam.lean`, `RoadWeakBaseOccSen.lean`; for ω·ξ `RoadWeakBaseOmcSen.lean`, `RoadWeakBaseOmrSen.lean`; for the restriction theorem `RoadWeakBaseResUp.lean`, `RoadWeakBaseReaSen.lean`, `RoadWeakBaseRebSen.lean`, `RoadWeakBaseRefSen.lean`; notes `named-strength`, `named-models`, `sentences-2`, `nam-occurrence`, `omega-column`, `omega-rest`; for the restriction theorem `restriction-models`, `restriction-all`, `restriction-beta`, `restriction-fixed`.
 
 A note named `x` is the folder `lanes/main/agents-2026-12-23/x`.

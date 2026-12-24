@@ -1,0 +1,494 @@
+WeakBase.Mif.every_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA WeakBase.Mif.everySent
+'LogicUnity.CrossRepo.WeakBase.Mif.every_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.level_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA WeakBase.Syn.levelSent
+'LogicUnity.CrossRepo.WeakBase.Syn.level_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.rep_names : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.Lin D' L →
+    ∀ {y : 𝔐.N},
+      WeakBase.Tup (WeakBase.NmD D' L) (WeakBase.NmL L) (WeakBase.len y) y →
+        (WeakBase.Closed (WeakBase.len y) y ↔ ∃ D, WeakBase.AxD D ∧ WeakBase.CopD D' L D y)
+'LogicUnity.CrossRepo.WeakBase.rep_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.uniq_names : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.Lin D' L →
+    ∀ {D E x y : 𝔐.N},
+      WeakBase.Fm D →
+        WeakBase.Fm E →
+          WeakBase.CopD D' L D x →
+            WeakBase.CopD D' L E y →
+              (∀ (z : 𝔐.N), (∃ i < WeakBase.fst D, WeakBase.ent x i = z) ↔ ∃ i < WeakBase.fst E, WeakBase.ent y i = z) →
+                D = E ∧ x = y
+'LogicUnity.CrossRepo.WeakBase.uniq_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.occ_names : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.Lin D' L →
+    ∀ {D m : 𝔐.N}, WeakBase.AxD D → WeakBase.SdN D m → ((∃ c, WeakBase.CopD D' L D c) ↔ ∃ e, WeakBase.Tup D' L m e)
+'LogicUnity.CrossRepo.WeakBase.occ_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.leaD_ex : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.WO D' L → ∀ {D c : 𝔐.N}, WeakBase.AxD D → WeakBase.CopD D' L D c → ∃ d, WeakBase.LeaD D' L D d
+'LogicUnity.CrossRepo.WeakBase.leaD_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.cmp_names : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.Lin D' L →
+    ∀ {D E c d : 𝔐.N},
+      WeakBase.AxD D →
+        WeakBase.AxD E →
+          WeakBase.LeaD D' L D c →
+            WeakBase.LeaD D' L E d →
+              ∀ {i j : 𝔐.N},
+                i < WeakBase.fst D →
+                  j < WeakBase.fst E →
+                    (WeakBase.RCA0.pair (WeakBase.RCA0.pair D i) (WeakBase.RCA0.pair E j) ∈ WeakBase.CmpS 𝔐 ↔
+                      ¬WeakBase.Less (WeakBase.NmL L) (WeakBase.ent d j) (WeakBase.ent c i))
+'LogicUnity.CrossRepo.WeakBase.cmp_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.agree_names : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D₁ L₁ D₂ L₂ : Set 𝔐.N},
+  WeakBase.Lin D₁ L₁ →
+    WeakBase.Lin D₂ L₂ →
+      ∀ {D E c d c' d' : 𝔐.N},
+        WeakBase.AxD D →
+          WeakBase.AxD E →
+            WeakBase.LeaD D₁ L₁ D c →
+              WeakBase.LeaD D₁ L₁ E d →
+                WeakBase.LeaD D₂ L₂ D c' →
+                  WeakBase.LeaD D₂ L₂ E d' →
+                    ∀ {i j : 𝔐.N},
+                      i < WeakBase.fst D →
+                        j < WeakBase.fst E →
+                          (WeakBase.Less (WeakBase.NmL L₁) (WeakBase.ent d j) (WeakBase.ent c i) ↔
+                            WeakBase.Less (WeakBase.NmL L₂) (WeakBase.ent d' j) (WeakBase.ent c' i))
+'LogicUnity.CrossRepo.WeakBase.agree_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.rec_names : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D₁ L₁ D₂ L₂ : Set 𝔐.N},
+  WeakBase.Lin D₁ L₁ →
+    WeakBase.Lin D₂ L₂ →
+      ∀ {G : Set 𝔐.N} (g : WeakBase.IsFun G),
+        WeakBase.KeepsD D₁ L₁ D₂ L₂ g ↔
+          ∃ F,
+            ∃ (σ : WeakBase.IsFun F),
+              WeakBase.Inc D₁ L₁ D₂ L₂ σ ∧ ∀ x ∈ WeakBase.NmD D₁ L₁, WeakBase.Shf D₁ σ x (g.val x)
+'LogicUnity.CrossRepo.WeakBase.rec_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.full_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA WeakBase.Syn.fullSent
+'LogicUnity.CrossRepo.WeakBase.Syn.full_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.good_iff_least : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.Lin D' L →
+    ((∀ (D : 𝔐.N), WeakBase.AxD D → (∃ c, WeakBase.CopD D' L D c) → ∃ d, WeakBase.LeaD D' L D d) ↔ WeakBase.GoodO D' L)
+'LogicUnity.CrossRepo.WeakBase.good_iff_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Clr.rest_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA WeakBase.Clr.restSent
+'LogicUnity.CrossRepo.WeakBase.Clr.rest_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Clr.seed_least : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.Lin D' L →
+    ∀ {D m e t : 𝔐.N},
+      WeakBase.AxD D →
+        WeakBase.SdL D m e →
+          WeakBase.Tup D' L m t →
+            ∃ c,
+              WeakBase.Clr.SdC D' L D m e t c ∧
+                ∀ (c' : 𝔐.N),
+                  WeakBase.Clr.SdC D' L D m e t c' →
+                    ∀ p < WeakBase.fst D, ¬WeakBase.Less (WeakBase.NmL L) (WeakBase.ent c' p) (WeakBase.ent c p)
+'LogicUnity.CrossRepo.WeakBase.Clr.seed_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Clr.min_ex : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.WO D' L →
+    ∀ {D c : 𝔐.N},
+      0 < WeakBase.fst D →
+        WeakBase.CopD D' L D c →
+          ∃ d,
+            WeakBase.Clr.MinD D' L D d ∧
+              ∀ p < WeakBase.fst D, ¬WeakBase.Less (WeakBase.NmL L) (WeakBase.ent c p) (WeakBase.ent d p)
+'LogicUnity.CrossRepo.WeakBase.Clr.min_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Clr.ord_zero : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] (L : Set 𝔐.N),
+  ∃ F,
+    WeakBase.Clr.Iso (WeakBase.NmD ∅ L) (WeakBase.NmL L)
+      (WeakBase.Pw (WeakBase.Pw Set.univ (WeakBase.NLt 𝔐)) (WeakBase.LexL (WeakBase.NLt 𝔐)))
+      (WeakBase.LexL (WeakBase.LexL (WeakBase.NLt 𝔐))) F
+'LogicUnity.CrossRepo.WeakBase.Clr.ord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Clr.ord_succ : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.Lin D L →
+    ∀ {z : 𝔐.N},
+      z ∈ D →
+        (∀ x ∈ D, ¬WeakBase.Less L z x) →
+          ∃ F,
+            WeakBase.Clr.Iso (WeakBase.NmD D L) (WeakBase.NmL L)
+              (WeakBase.Clr.PrD (WeakBase.NmD ∅ L) (WeakBase.NmD {a | a ∈ D ∧ ¬a = z} L))
+              (WeakBase.Clr.PrL (WeakBase.NmL L) (WeakBase.NmL L)) F
+'LogicUnity.CrossRepo.WeakBase.Clr.ord_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Clr.ord_lim : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.Lin D L →
+    (∀ x ∈ D, ∃ y ∈ D, WeakBase.Less L x y) →
+      (∃ x, x ∈ D) → ∀ {x : 𝔐.N}, x ∈ WeakBase.NmD D L → ∃ s ∈ D, x ∈ WeakBase.NmD {a | a ∈ D ∧ WeakBase.Less L a s} L
+'LogicUnity.CrossRepo.WeakBase.Clr.ord_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Mif.finX_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA WeakBase.Mif.finSent
+'LogicUnity.CrossRepo.WeakBase.Mif.finX_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Mif.min_list : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D' L : Set 𝔐.N},
+  WeakBase.Lin D' L →
+    WeakBase.GoodO D' L →
+      ∀ {D b : 𝔐.N},
+        0 < WeakBase.fst D →
+          WeakBase.Clr.Bnd (WeakBase.fst D) b → ∃ s, WeakBase.IsSeq s ∧ WeakBase.len s ≤ b ∧ WeakBase.Mif.LisD D' L D s
+'LogicUnity.CrossRepo.WeakBase.Mif.min_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.wo_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  (∀ (D L : Set 𝔐.N), WeakBase.WO D L → WeakBase.WO (WeakBase.NmD D L) (WeakBase.NmL L)) ↔ WeakBase.SigmaCA 𝔐
+'LogicUnity.CrossRepo.WeakBase.wo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.wo_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.rangeSent WeakBase.Syn.woSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.wo_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.ca_iff_clos : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.SigmaCA 𝔐 ↔ WeakBase.ClosFun 𝔐
+'LogicUnity.CrossRepo.WeakBase.ca_iff_clos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.More.ca_iff_closD : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  WeakBase.SigmaCA 𝔐 ↔ WeakBase.More.ClosFunD 𝔐
+'LogicUnity.CrossRepo.WeakBase.More.ca_iff_closD' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.clos_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.rangeSent WeakBase.Syn.closSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.clos_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.min_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.MinCop 𝔐 ↔ WeakBase.BSig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.min_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.min_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.collSent WeakBase.Syn.minSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.min_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Clr.any_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.Clr.AnyMin 𝔐 ↔ WeakBase.SigmaCA 𝔐
+'LogicUnity.CrossRepo.WeakBase.Clr.any_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Clr.any_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr (WeakBase.Syn.rangeX.iff WeakBase.Clr.anyX))
+'LogicUnity.CrossRepo.WeakBase.Clr.any_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Std.closedB_true : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  WeakBase.Lin D L →
+    WeakBase.Std.Rk D L φ κ →
+      ∀ {B y : ℕ},
+        B ∈ WeakBase.Pw D L →
+          WeakBase.Tup (WeakBase.Pw D L) (WeakBase.LexL L) (WeakBase.Std.ln y) y →
+            (WeakBase.ClosedB D L B y ↔ MainBenchMrp.ClS (fun x => WeakBase.Std.ev φ B + x) (WeakBase.Std.vs φ κ y))
+'LogicUnity.CrossRepo.WeakBase.Std.closedB_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Std.copB_true : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  WeakBase.Lin D L →
+    WeakBase.Std.Rk D L φ κ →
+      ∀ {B y c : ℕ},
+        B ∈ WeakBase.Pw D L →
+          WeakBase.ClosedB D L B y →
+            WeakBase.ClosedB D L B c →
+              WeakBase.Std.ln c = WeakBase.Std.ln y →
+                (WeakBase.CopB D L B y c ↔
+                  MainBenchMrp.IsoS (fun x => WeakBase.Std.ev φ B + x) (WeakBase.Std.vs φ κ y) (WeakBase.Std.vs φ κ c))
+'LogicUnity.CrossRepo.WeakBase.Std.copB_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.closedM_true : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  WeakBase.Lin D L →
+    WeakBase.Std.Rk D L φ κ →
+      ∀ {y : ℕ},
+        WeakBase.Tup (WeakBase.Pw (WeakBase.Res.FD D) (WeakBase.Res.FL L)) (WeakBase.LexL (WeakBase.Res.FL L))
+            (WeakBase.Std.ln y) y →
+          (WeakBase.Res.ClosedM D L y ↔
+            MainBenchMrp.ClS (fun x => Ordinal.omega0 * x)
+              (WeakBase.Std.vs (WeakBase.Omr.rks φ) (Ordinal.omega0 + κ) y))
+'LogicUnity.CrossRepo.WeakBase.Omr.closedM_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.copM_true : ∀ {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}},
+  WeakBase.Lin D L →
+    WeakBase.Std.Rk D L φ κ →
+      ∀ {y c : ℕ},
+        WeakBase.Res.ClosedM D L y →
+          WeakBase.Res.ClosedM D L c →
+            (WeakBase.Omc.CopM D L y c ↔
+              MainBenchMrp.IsoS (fun x => Ordinal.omega0 * x)
+                (WeakBase.Std.vs (WeakBase.Omr.rks φ) (Ordinal.omega0 + κ) y)
+                (WeakBase.Std.vs (WeakBase.Omr.rks φ) (Ordinal.omega0 + κ) c))
+'LogicUnity.CrossRepo.WeakBase.Omr.copM_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.keepB_emb : ∀ {D L D' L' : Set ℕ} {φ φ' : ℕ → Ordinal.{0}} {κ κ' : Ordinal.{0}} (l : WeakBase.Lin D L)
+  (R : WeakBase.Std.Rk D L φ κ),
+  WeakBase.Lin D' L' →
+    WeakBase.Std.Rk D' L' φ' κ' →
+      ∀ {B B' : ℕ},
+        B ∈ WeakBase.Pw D L →
+          B' ∈ WeakBase.Pw D' L' →
+            WeakBase.Std.ev φ' B' = WeakBase.Std.ev φ B →
+              ∀ {g : ℕ → ℕ},
+                WeakBase.Omc.KeepB D L B D' L' B' g ↔
+                  ∃ f,
+                    (∀ (x : WeakBase.standard.N) (hx : x ∈ WeakBase.Pw D L),
+                        g x ∈ WeakBase.Pw D' L' ∧ WeakBase.Std.ev φ' (g x) = ↑(f (WeakBase.Std.pt l R hx))) ∧
+                      (MainBenchMrp.rep fun x => WeakBase.Std.ev φ B + x).Emb (Ordinal.omega0 ^ κ) (Ordinal.omega0 ^ κ')
+                        f
+'LogicUnity.CrossRepo.WeakBase.Omr.keepB_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.keepM_emb : ∀ {D L D' L' : Set ℕ} {φ φ' : ℕ → Ordinal.{0}} {κ κ' : Ordinal.{0}} (l : WeakBase.Lin D L)
+  (R : WeakBase.Std.Rk D L φ κ),
+  WeakBase.Lin D' L' →
+    WeakBase.Std.Rk D' L' φ' κ' →
+      ∀ {g : ℕ → ℕ},
+        WeakBase.Omc.KeepM D L D' L' g ↔
+          ∃ f,
+            (∀ (x : WeakBase.standard.N) (hx : x ∈ WeakBase.Pw (WeakBase.Res.FD D) (WeakBase.Res.FL L)),
+                g x ∈ WeakBase.Pw (WeakBase.Res.FD D') (WeakBase.Res.FL L') ∧
+                  WeakBase.Std.ev (WeakBase.Omr.rks φ') (g x) = ↑(f (WeakBase.Std.pt ⋯ ⋯ hx))) ∧
+              (MainBenchMrp.rep fun x => Ordinal.omega0 * x).Emb (Ordinal.omega0 ^ (Ordinal.omega0 + κ))
+                (Ordinal.omega0 ^ (Ordinal.omega0 + κ')) f
+'LogicUnity.CrossRepo.WeakBase.Omr.keepM_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Hnd.pw_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  (∀ (D L : Set 𝔐.N), WeakBase.WO D L → WeakBase.WO (WeakBase.Pw D L) (WeakBase.LexL L)) ↔ WeakBase.SigmaCA 𝔐
+'LogicUnity.CrossRepo.WeakBase.Hnd.pw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Hnd.pw_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr (WeakBase.Syn.rangeX.iff WeakBase.Hnd.pwX))
+'LogicUnity.CrossRepo.WeakBase.Hnd.pw_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.isoM_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} {y c : 𝔐.N},
+  WeakBase.Lin D L →
+    WeakBase.Lin D' L' →
+      WeakBase.Res.ClosedM D L y →
+        WeakBase.Res.ClosedM D' L' c →
+          ((∃ P, WeakBase.Res.DatM D L P y ∧ WeakBase.Res.DatM D' L' P c) ↔ ∃ h, WeakBase.Omr.IsoM D L D' L' y c h)
+'LogicUnity.CrossRepo.WeakBase.Omr.isoM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.isoB_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N} {B B' y c : 𝔐.N},
+  WeakBase.Lin D L →
+    B ∈ WeakBase.Pw D L →
+      WeakBase.ClosedB D L B y →
+        WeakBase.ClosedB D' L' B' c →
+          ((∃ P, WeakBase.DatB D L B P y ∧ WeakBase.DatB D' L' B' P c) ↔ ∃ h, WeakBase.Omr.IsoB D L B D' L' B' y c h)
+'LogicUnity.CrossRepo.WeakBase.Omr.isoB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.rep_mul : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  ∃ O ∈ 𝔐.sets,
+    (∀ (P : 𝔐.N), P ∈ O ↔ WeakBase.Omc.OccM Set.univ (WeakBase.NLt 𝔐) P) ∧
+      ∀ (D L : Set 𝔐.N),
+        WeakBase.Lin D L →
+          ∀ (y : 𝔐.N),
+            WeakBase.Tup (WeakBase.Pw (WeakBase.Res.FD D) (WeakBase.Res.FL L)) (WeakBase.LexL (WeakBase.Res.FL L))
+                (WeakBase.len y) y →
+              (WeakBase.Res.ClosedM D L y ↔ ∃ P ∈ O, WeakBase.Res.DatM D L P y)
+'LogicUnity.CrossRepo.WeakBase.Omr.rep_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.rep_add : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.Lin D L →
+    ∀ {B y : 𝔐.N},
+      B ∈ WeakBase.Pw D L →
+        WeakBase.Tup (WeakBase.Pw D L) (WeakBase.LexL L) (WeakBase.len y) y →
+          (WeakBase.ClosedB D L B y ↔ ∃ P, WeakBase.Omr.PatB P ∧ WeakBase.DatB D L B P y)
+'LogicUnity.CrossRepo.WeakBase.Omr.rep_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omr.isoM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omr.isoMX)
+'LogicUnity.CrossRepo.WeakBase.Omr.isoM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omr.isoB_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omr.isoBX)
+'LogicUnity.CrossRepo.WeakBase.Omr.isoB_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omr.repM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omr.repMX)
+'LogicUnity.CrossRepo.WeakBase.Omr.repM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omr.repB_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omr.repBX)
+'LogicUnity.CrossRepo.WeakBase.Omr.repB_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omc.rec_mul : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N},
+  WeakBase.Lin D L →
+    WeakBase.Lin D' L' →
+      ∀ {G : Set 𝔐.N} (g : WeakBase.IsFun G),
+        WeakBase.Omc.KeepM D L D' L' g.val ↔
+          ∃ F,
+            ∃ (σ : WeakBase.IsFun F),
+              WeakBase.Inc D L D' L' σ ∧
+                ∀ x ∈ WeakBase.Pw (WeakBase.Res.FD D) (WeakBase.Res.FL L),
+                  WeakBase.SeqR (WeakBase.Res.RM (WeakBase.Omc.Ap D σ)) x (g.val x)
+'LogicUnity.CrossRepo.WeakBase.Omc.rec_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omc.rec_add : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L D' L' : Set 𝔐.N},
+  WeakBase.Lin D L →
+    WeakBase.Lin D' L' →
+      ∀ {B B' : 𝔐.N},
+        B ∈ WeakBase.Pw D L →
+          ∀ {G : Set 𝔐.N} (g : WeakBase.IsFun G),
+            WeakBase.Omc.KeepB D L B D' L' B' g.val ↔
+              ∃ F,
+                ∃ (σ : WeakBase.IsFun F),
+                  WeakBase.Inc D L D' L' σ ∧
+                    (∀ x ∈ WeakBase.Pw D L, WeakBase.SeqR (WeakBase.Omc.Ap D σ) x (g.val x)) ∧
+                      WeakBase.SeqR (WeakBase.Omc.Ap D σ) B B'
+'LogicUnity.CrossRepo.WeakBase.Omc.rec_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omc.recM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omc.recMX)
+'LogicUnity.CrossRepo.WeakBase.Omc.recM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omc.recB_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omc.recBX)
+'LogicUnity.CrossRepo.WeakBase.Omc.recB_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.least_sup : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.Lin D L →
+    ∀ {B : 𝔐.N},
+      B ∈ WeakBase.Pw D L →
+        ∀ {s : 𝔐.N},
+          (∀ i < WeakBase.len s, WeakBase.ent s i ∈ WeakBase.Pw D L) →
+            ∃ y,
+              (WeakBase.ClosedB D L B y ∧
+                  ∀ i < WeakBase.len s, ∃ p < WeakBase.len y, WeakBase.ent y p = WeakBase.ent s i) ∧
+                ∀ (y' : 𝔐.N),
+                  WeakBase.ClosedB D L B y' →
+                    (∀ i < WeakBase.len s, ∃ p < WeakBase.len y', WeakBase.ent y' p = WeakBase.ent s i) →
+                      ∀ p < WeakBase.len y, ∃ q < WeakBase.len y', WeakBase.ent y' q = WeakBase.ent y p
+'LogicUnity.CrossRepo.WeakBase.least_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.supB_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA WeakBase.Syn.supBSent
+'LogicUnity.CrossRepo.WeakBase.Syn.supB_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.lea_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.LeaB 𝔐 ↔ WeakBase.BSig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.lea_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.lea_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.collSent WeakBase.Syn.leaSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.lea_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.cmp_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.CmpB 𝔐 ↔ WeakBase.ISig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.cmp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.cmp_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.isigSent WeakBase.Syn.cmpSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.cmp_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.occ_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.OccF 𝔐 ↔ WeakBase.ISig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.occ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.occB_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.isigSent WeakBase.Syn.occBSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.occB_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.cmpP_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.CmpP 𝔐 ↔ WeakBase.ISig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.cmpP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.cmpP_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.isigSent WeakBase.Syn.cmpPSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.cmpP_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Hnd.minB_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.Hnd.MinB 𝔐 ↔ WeakBase.ISig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.Hnd.minB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Hnd.minB_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.isigSent (WeakBase.Syn.tr WeakBase.Hnd.minBX))
+'LogicUnity.CrossRepo.WeakBase.Hnd.minB_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Hnd.leaFB_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  (∀ (D L : Set 𝔐.N), WeakBase.WO D L → ∀ B ∈ WeakBase.Pw D L, WeakBase.Hnd.LeaFB D L B) ↔ WeakBase.SigmaCA 𝔐
+'LogicUnity.CrossRepo.WeakBase.Hnd.leaFB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Hnd.leaF_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr (WeakBase.Syn.rangeX.iff WeakBase.Hnd.leaFX))
+'LogicUnity.CrossRepo.WeakBase.Hnd.leaF_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Hnd.all_fix : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] (k : ℕ) {D L : Set 𝔐.N},
+  WeakBase.WO D L →
+    ∀ {B : 𝔐.N},
+      B ∈ WeakBase.Pw D L →
+        WeakBase.len B = ↑k →
+          WeakBase.Hnd.LeaAt D L B ∧ WeakBase.Hnd.CmpAt D L B ∧ WeakBase.Hnd.OccAt D L B ∧ WeakBase.Hnd.CmpPAt D L B
+'LogicUnity.CrossRepo.WeakBase.Hnd.all_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Hnd.min0_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  (∀ (D L : Set 𝔐.N), WeakBase.WO D L → WeakBase.Hnd.MinAtB D L 0) ↔ WeakBase.ISig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.Hnd.min0_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Hnd.minB_fix : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] (n : ℕ) {D L : Set 𝔐.N},
+  WeakBase.WO D L →
+    ∀ {B : 𝔐.N},
+      B ∈ WeakBase.Pw D L →
+        ∀ {y : 𝔐.N},
+          WeakBase.ClosedB D L B y →
+            WeakBase.len y = ↑n →
+              ∀ {C : Set 𝔐.N},
+                C ∈ 𝔐.sets →
+                  (∃ c, c ∈ C) →
+                    (∀ c ∈ C, WeakBase.CopB D L B y c) →
+                      ∃ c ∈ C,
+                        ∀ c' ∈ C,
+                          (∀ p < WeakBase.len y, ¬WeakBase.LexS L (WeakBase.ent c p) (WeakBase.ent c' p)) → c' = c
+'LogicUnity.CrossRepo.WeakBase.Hnd.minB_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.ca_iff_mul : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  WeakBase.SigmaCA 𝔐 ↔
+    ∀ (D L : Set 𝔐.N),
+      WeakBase.WO D L →
+        (∀ (m : 𝔐.N), ∃ e, WeakBase.Tup D L m e) → ∃ G, ∃ (g : WeakBase.IsFun G), WeakBase.MulF D L g.val
+'LogicUnity.CrossRepo.WeakBase.ca_iff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.mul_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.rangeSent WeakBase.Syn.mulSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.mul_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omc.sup_ex : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.Lin D L →
+    ∀ {s : 𝔐.N},
+      (∀ i < WeakBase.len s, WeakBase.ent s i ∈ WeakBase.Pw (WeakBase.Res.FD D) (WeakBase.Res.FL L)) →
+        ∃ y, WeakBase.Res.HullM D L s y
+'LogicUnity.CrossRepo.WeakBase.Omc.sup_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omc.supM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omc.supMX)
+'LogicUnity.CrossRepo.WeakBase.Omc.supM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omc.all_mul : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.WO D L →
+    WeakBase.Omc.LeaAtM D L ∧ WeakBase.Omc.CmpAtM D L ∧ WeakBase.Omc.OccAtM D L ∧ WeakBase.Omc.CmpPAtM D L
+'LogicUnity.CrossRepo.WeakBase.Omc.all_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omc.leaM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omc.leaMX)
+'LogicUnity.CrossRepo.WeakBase.Omc.leaM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omc.cmpPM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omc.cmpPMX)
+'LogicUnity.CrossRepo.WeakBase.Omc.cmpPM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omc.occM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.tr WeakBase.Omc.occMX)
+'LogicUnity.CrossRepo.WeakBase.Omc.occM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omc.minM_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.Omc.MinM 𝔐 ↔ WeakBase.ISig2 𝔐
+'LogicUnity.CrossRepo.WeakBase.Omc.minM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omc.minM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.isigSent (WeakBase.Syn.tr WeakBase.Omc.minMX))
+'LogicUnity.CrossRepo.WeakBase.Omc.minM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.leaFM_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  (∀ (D L : Set 𝔐.N), WeakBase.WO D L → WeakBase.Omr.LeaFM D L) ↔ WeakBase.SigmaCA 𝔐
+'LogicUnity.CrossRepo.WeakBase.Omr.leaFM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Omr.leaFM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.tr (WeakBase.Syn.rangeX.iff WeakBase.Omr.leaFMX))
+'LogicUnity.CrossRepo.WeakBase.Omr.leaFM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omc.cmp_all : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  ∃ F ∈ 𝔐.sets,
+    ∀ (D L : Set 𝔐.N),
+      WeakBase.WO D L →
+        ∀ (P Q c c' : 𝔐.N),
+          WeakBase.Omc.LeaPM D L P c →
+            WeakBase.Omc.LeaPM D L Q c' →
+              ∀ p < WeakBase.len c,
+                ∀ q < WeakBase.len c',
+                  WeakBase.RCA0.pair (WeakBase.RCA0.pair P p) (WeakBase.RCA0.pair Q q) ∈ F ↔
+                    WeakBase.LexS (WeakBase.Res.FL L) (WeakBase.ent c p) (WeakBase.ent c' q)
+'LogicUnity.CrossRepo.WeakBase.Omc.cmp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Omr.first_of_leaFM : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.Lin D L → WeakBase.Mif.InfO D L → WeakBase.Omr.LeaFM D L → WeakBase.Hnd.FstF D L
+'LogicUnity.CrossRepo.WeakBase.Omr.first_of_leaFM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Res.res_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {m : ℕ},
+  m ≠ 0 →
+    (WeakBase.Res.ResB 𝔐 ↑m ↔ WeakBase.WO (WeakBase.Pw Set.univ (WeakBase.NLt 𝔐)) (WeakBase.LexL (WeakBase.NLt 𝔐)))
+'LogicUnity.CrossRepo.WeakBase.Res.res_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Res.resM_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {m : ℕ},
+  m ≠ 0 →
+    (WeakBase.Res.ResM 𝔐 ↑m ↔ WeakBase.WO (WeakBase.Pw Set.univ (WeakBase.NLt 𝔐)) (WeakBase.LexL (WeakBase.NLt 𝔐)))
+'LogicUnity.CrossRepo.WeakBase.Res.resM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Syn.res_prv : ∀ {m : ℕ},
+  m ≠ 0 → WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.Fml.iff WeakBase.Syn.owoSent (WeakBase.Syn.resSent m))
+'LogicUnity.CrossRepo.WeakBase.Syn.res_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Syn.resM_prv : ∀ {m : ℕ},
+  m ≠ 0 → WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.Fml.iff WeakBase.Syn.owoSent (WeakBase.Syn.resMSent m))
+'LogicUnity.CrossRepo.WeakBase.Syn.resM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Rea.rea_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  (∀ (m : 𝔐.N), WeakBase.Res.ResB 𝔐 m) ↔ WeakBase.Rea.WOq 𝔐
+'LogicUnity.CrossRepo.WeakBase.Rea.rea_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Rea.reaM_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  (∀ (m : 𝔐.N), WeakBase.Res.ResM 𝔐 m) ↔ WeakBase.Rea.WOq 𝔐
+'LogicUnity.CrossRepo.WeakBase.Rea.reaM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.rea_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.owqSent WeakBase.Syn.reaSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.rea_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.reaM_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.owqSent WeakBase.Syn.reaMSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.reaM_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Ref.no_common : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  ∃ D D' B Θ,
+    (WeakBase.WO D (WeakBase.NLt 𝔐) ∧ WeakBase.WO D' (WeakBase.NLt 𝔐)) ∧
+      (B ∈ WeakBase.Pw D (WeakBase.NLt 𝔐) ∧ B ∈ WeakBase.Pw D' (WeakBase.NLt 𝔐)) ∧
+        Θ ∈ 𝔐.sets ∧ ¬∃ T, WeakBase.Ref.Srv D (WeakBase.NLt 𝔐) B 1 Θ T ∧ WeakBase.Ref.Srv D' (WeakBase.NLt 𝔐) B 1 Θ T
+'LogicUnity.CrossRepo.WeakBase.Ref.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Reb.reb_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐],
+  WeakBase.Reb.RebB 𝔐 ↔ WeakBase.BSig2 𝔐 ∧ WeakBase.Rea.WOq 𝔐
+'LogicUnity.CrossRepo.WeakBase.Reb.reb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.reb_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff WeakBase.Syn.rebSent (WeakBase.Syn.Fml.and WeakBase.Syn.collSent WeakBase.Syn.owqSent))
+'LogicUnity.CrossRepo.WeakBase.Syn.reb_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Ref.rebM_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {m : 𝔐.N},
+  1 < m → (WeakBase.Ref.RebM 𝔐 m ↔ WeakBase.BSig2 𝔐 ∧ WeakBase.Rea.WOq 𝔐)
+'LogicUnity.CrossRepo.WeakBase.Ref.rebM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Syn.rf_prv : ∀ {m : ℕ},
+  2 ≤ m →
+    WeakBase.Syn.Prv WeakBase.Syn.RCA
+      (WeakBase.Syn.Fml.iff (WeakBase.Syn.rfSent m) (WeakBase.Syn.Fml.and WeakBase.Syn.collSent WeakBase.Syn.owqSent))
+'LogicUnity.CrossRepo.WeakBase.Syn.rf_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Ref.rebM_one : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐], WeakBase.Ref.RebM 𝔐 1 ↔ WeakBase.Res.WOo 𝔐
+'LogicUnity.CrossRepo.WeakBase.Ref.rebM_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.rf_one_prv : WeakBase.Syn.Prv WeakBase.Syn.RCA
+  (WeakBase.Syn.Fml.iff (WeakBase.Syn.rfSent 1) WeakBase.Syn.owoSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.rf_one_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Ref.rebF_iff : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {m : ℕ},
+  m ≠ 0 → ∀ (n : ℕ), WeakBase.Ref.RebF 𝔐 ↑m ↑n ↔ WeakBase.Res.WOo 𝔐
+'LogicUnity.CrossRepo.WeakBase.Ref.rebF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Syn.rfF_prv : ∀ {m : ℕ},
+  m ≠ 0 →
+    ∀ (n : ℕ), WeakBase.Syn.Prv WeakBase.Syn.RCA (WeakBase.Syn.Fml.iff (WeakBase.Syn.rfSentF m n) WeakBase.Syn.owoSent)
+'LogicUnity.CrossRepo.WeakBase.Syn.rfF_prv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.hull : ∀ {𝔐 : WeakBase.Model} [inst : WeakBase.RCA0 𝔐] {D L : Set 𝔐.N},
+  WeakBase.Lin D L →
+    ∀ {v : 𝔐.N},
+      (∀ q < WeakBase.len v, WeakBase.ent v q ∈ WeakBase.NmD D L) →
+        ∃ y,
+          WeakBase.Pat D L y ∧
+            (∀ q < WeakBase.len v, ∃ p < WeakBase.len y, WeakBase.ent y p = WeakBase.ent v q) ∧
+              ∀ (p s : 𝔐.N),
+                p < WeakBase.len y →
+                  WeakBase.SeedAt s (WeakBase.ent y p) →
+                    ∃ q < WeakBase.len v,
+                      ∃ i < WeakBase.len (WeakBase.ent v q), WeakBase.fst (WeakBase.ent (WeakBase.ent v q) i) = s + 1
+'LogicUnity.CrossRepo.WeakBase.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakBase.Syn.RCA : Set WeakBase.Syn.Sentence
+'LogicUnity.CrossRepo.WeakBase.Syn.RCA' depends on axioms: [propext]
+@WeakBase.Syn.aca_range : ∀ {𝔐 : WeakBase.Model},
+  WeakBase.Syn.Mod 𝔐 WeakBase.Syn.ACA ↔ WeakBase.Syn.Mod 𝔐 (WeakBase.Syn.RCA ∪ {WeakBase.Syn.rangeSent})
+'LogicUnity.CrossRepo.WeakBase.Syn.aca_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Syn.is2_isig : ∀ {𝔐 : WeakBase.Model},
+  WeakBase.Syn.Mod 𝔐 WeakBase.Syn.IS2 ↔ WeakBase.Syn.Mod 𝔐 (WeakBase.Syn.RCA ∪ {WeakBase.Syn.isigSent})
+'LogicUnity.CrossRepo.WeakBase.Syn.is2_isig' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeakBase.Syn.bs2_coll : ∀ {𝔐 : WeakBase.Model},
+  WeakBase.Syn.Mod 𝔐 WeakBase.Syn.BS2 ↔ WeakBase.Syn.Mod 𝔐 (WeakBase.Syn.RCA ∪ {WeakBase.Syn.collSent})
+'LogicUnity.CrossRepo.WeakBase.Syn.bs2_coll' depends on axioms: [propext, Classical.choice, Quot.sound]

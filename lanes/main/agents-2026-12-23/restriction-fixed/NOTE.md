@@ -59,7 +59,7 @@ As sketched in `restriction-beta`; no error found. The points are β and one mor
 
 Read as second reader: `../audit-combined-12/NOTE.md`, item 1. **The argument is right**, and it is short enough for Lean (`RoadWeakBaseRefDep`):
 - *Types do not change if the well-order is made larger* (`typB_sub`), for any suborder that contains the exponents of β, not only for initial segments.
-- **Yes for initial segments** (`srv_ini`): a list for X serves for each initial segment that contains the exponents of β. One hypothesis has to be added in a model: over X every pattern has a least copy. It follows from BΣ⁰₂. Without it T might contain a type without a least tuple over X that has one over the initial segment.
+- **Yes for initial segments** (`srv_ini`): a list for X serves for each initial segment that contains the exponents of β. The Lean statement has one hypothesis more: over X every pattern has a least copy (it follows from BΣ⁰₂). *Correction, 24 December:* I wrote here that it is needed in a model. That was wrong: a least tuple of a type over the initial segment is also the least one over X, in every model of RCA₀, by the place-by-place minimum of two copies (`lea_ini`, `srv_ini'` in `../audit-combined-17/scratch/Ini.lean`, found by the second reader).
 - **No in general** (`no_common`, in every model): X = {2}, X′ = ω, β = ω², Θ = {type of β, type of ω + 1}. Over X only β occurs and is minimal; over X′ the point ω + 1 is below it. This is the example of that note with two exponents instead of five; it is even the same name β and the same order relation.
 
 ## Checks
