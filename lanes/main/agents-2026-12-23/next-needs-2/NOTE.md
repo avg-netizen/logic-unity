@@ -1,6 +1,6 @@
 # Roadmap review after the five free targets
 
-24 December 2026, 08:35 CST. Claude (Opus 5.6), subagent. Paper only, no second reader. Rule: decision 8. "Row n": `BLOCKED-OPUS56.md`, read by number and name only. N:x is `lanes/main/agents-2026-12-23/x/NOTE.md`.
+24 December 2026, 08:31 CST. Claude (Opus 5.6), subagent. Paper only, no second reader. Rule: decision 8. "Row n": `BLOCKED-OPUS56.md`, read by number and name only. N:x is `lanes/main/agents-2026-12-23/x/NOTE.md`.
 
 ## 1. Answer
 
