@@ -2,7 +2,7 @@
 
 For a mathematician who knows ordinals and has heard of elementary embeddings, but not of Qi's tapes. State of 24 December 2026.
 
-A name in brackets is a theorem (or definition) in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem. A dagger † marks a theorem whose statement was read only by the session that wrote it; the others were read by at least one session that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-10`, `audit-28`, `claims-audit`, `audit-mixed`, `audit-combined-8`, `-9`, `-13`, `-14`, `-16`, `-18`, `mixed-page-2` and others; and `lanes/astra/R-roadmap-2`). All these sessions were of one language model; no outside reader has gone through the page. Two files print the statement and the axioms of every name on this page: `PageM.lean` in `lanes/main/agents-2026-12-23/mixed-page-2/scratch/`, and for the names added later `PageN.lean` in `lanes/main/agents-2026-12-23/pages-read/scratch/`. This page replaces the assessment of 19 December 2026 as far as Mixed is concerned.
+A name in brackets is a theorem (or definition) in Lean, in a module of `lean/LogicUnity/CrossRepo/`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem. A dagger † marks a theorem whose statement was read only by the session that wrote it; the others were read by at least one session that did not write them (in `lanes/main/agents-2026-12-23/`: `audit-10`, `audit-28`, `claims-audit`, `audit-mixed`, `audit-combined-8`, `-9`, `-13`, `-14`, `-16`, `-18`, `mixed-page-2` and others; and `lanes/astra/R-roadmap-2`). All these sessions were of one language model; no outside reader has gone through the page. Two files print the statement and the axioms of every name on this page: `PageM.lean` in `lanes/main/agents-2026-12-23/mixed-page-2/scratch/`, for the names added later `PageN.lean` in `lanes/main/agents-2026-12-23/pages-read/scratch/`, and for the last ones `PageP.lean` in `lanes/main/agents-2026-12-23/pages-3/scratch/`. This page replaces the assessment of 19 December 2026 as far as Mixed is concerned.
 
 ## 0. The question and the answer in short
 
@@ -43,7 +43,7 @@ These definitions, word by word in Lean, are proved equal to those of the librar
 | 2 | S `(0,1,2,4,5)(0,1,2,5,6)(0,1,2,6,7)` | 4 |
 | 3 | S `(0,1,2,4,5)(0,1,2,5,6)` … `(0,1,2,10,11)`, ten rows | 8 |
 
-For m = 1 the row `(3,4,5)` is appended, and copying replaces it by a copy of row 3. Each further round doubles the number of rows after the second. So P has rank ω [`omega_pointer_rank`]. *For rule 5* take S `(2,3,4,5)`. Copying turns row 3 into the new row 4, `(0,1,3,4,5)`. Completing it inserts 2, and gives S `(0,1,2,3,4,5)/3 (0,1,2,3,4,5,6)`.
+For m = 1 the row `(3,4,5)` is appended, and copying replaces it by a copy of row 3. Each further round doubles the number of rows after the second. So P has rank ω [`omega_pointer_rank`]. *For rule 2* take the tape `(0,1,2)(0,1,2,3)(0,3,4)`: here a = 0, so the last row is dropped, and the rank is 0. In S `(1,3,4,5)` the row to be copied is `(0,1,2,3,4)`; its entry 2 is not smaller than 1, not at least a = 3, and does not occur in `(1,3,4,5)`. So the last row is dropped here too, and the rank is that of S, 1. *For rule 5* take S `(2,3,4,5)`. Copying turns row 3 into the new row 4, `(0,1,3,4,5)`. Completing it inserts 2, and gives S `(0,1,2,3,4,5)/3 (0,1,2,3,4,5,6)`.
 
 **Does every valid tape have a rank?** Yes, *if* there is a nontrivial elementary embedding of some V_λ, λ a limit, into itself [`ranks_from_map`]; also *if* there is a normal measure on a well-order [`ranks_from_measure`]. Without such a hypothesis it is not known here. For Mixed tapes no hypothesis is needed.
 
@@ -67,6 +67,8 @@ do it for F(x) = ε_x [`epsilon_member`]. This is **the base ε**. A reader may 
 - *raise t*: write the term t, but with longer base steps: those for the function F⁺ instead of F [`rank_raise`]. F⁺ enumerates the ordinals a with F(a) = a such that for every q < a the Veblen function over F, with a at place q and 0 elsewhere, has the value a [`large_mem`]. For F = ε one can take the usual Veblen function (over ω^ξ) and a > 0 instead [`large_range`]; the first value of F⁺ is then the least such a, which the library takes as the definition of the large Veblen ordinal [`large_zero`].
 - *move p q (k₁,…,k_d) w*: first write p; let x be its rank and y the rank of q. Consider the Veblen function over F with the coefficient y at place x, and count its values above x, from 0 on. The rank of the new tape is the value number a, where a is computed from the ranks of the kᵢ by the finite word w, whose letters point to the kᵢ or back to earlier letters [`move_eq`]. (Places are counted from 0, without the argument of the function.)
 
+*How the word gives a* [`amount_atom`, `amount_copy`]. The letters 0, …, d−1 stand for k₁, …, k_d. The letter d + i points back to the letter number i of the word, counted from 0; it must stand before the letter that points. The empty word gives 0. If the last letter stands for k, it adds the rank of k on the right. If the last letter points back to the letter number i, let t be the part of the word from there up to the last letter, without it. Replace the last letter and t by 2, 4, 8, … copies of t, where letters that point into t move with their copy; the value is the supremum of the values of these words. Examples with d = 1, where x is the rank of k₁: the words 0, 00, 01, 010, 011, 012 give x, x·2, x·ω, x·ω + x, x·ω², x·ω^ω *(checked in Lean, `Amt.lean` in `lanes/main/agents-2026-12-23/pages-3/scratch/`)*.
+
 *Example, over the base ε.* The term *move s s () ()*, with s the seed, no kᵢ and the empty word, has a tape of 24 rows: the eight rows of the seed, and then
 
     (3,4,9,10)(0,1,2,9,10,11)/3(3,4,9,11,12)(0,1,2,9,12,13)/3(3,4,9,11,13,14)/3(0,1,2,9,14,15)/3
@@ -74,6 +76,15 @@ do it for F(x) = ε_x [`epsilon_member`]. This is **the base ε**. A reader may 
     (0,1,2,11,20,21)/3(11,20,21,22)(11,20,21,22,23)(21,22,23,24)(0,1,2,22,24,25)/3
 
 *(computed, `Ex.lean`)*. Both p and q have rank C, and the empty word gives a = 0. So the rank is the first value above C of the Veblen function over ε that has the coefficient C at place C [`move_eq`].
+
+*With a word that is not empty.* The term *move s s (s) 0* has 45 rows: the 24 rows above, and then a block of 21 rows for the letter 0,
+
+    (3,4,25,26)(0,1,2,25,26,27)/3(3,4,25,27,28)(0,1,2,25,28,29)/3(3,4,25,27,29,30)/3(0,1,2,25,30,31)/3
+    (0,1,2,29,31,32)/3(29,31,32,33)(29,31,32,33,34)(32,33,34,35)(0,1,2,33,35,36)/3
+    (0,1,2,27,36,37)/3(27,36,37,38)(27,36,37,38,39)(37,38,39,40)(0,1,2,38,40,41)/3
+    (0,1,2,25,41,42)/3(25,41,42,43)(25,41,42,43,44)(42,43,44,45)(0,1,2,43,45,46)/3
+
+Now a = C, so the rank is the value number C of the same function. With the word 01 there is one row more, `(0,1,2,25,46,47)/3`. Its entry 25 is the number of the first row of the block to which the letter 1 points back; now a = C·ω *(both tapes computed, `Word.lean` in `lanes/main/agents-2026-12-23/pages-3/scratch/`)*. So a letter that stands for a term costs a block of rows, and a letter that points back costs one row.
 
 A term is *legal* if the letters of each word point to something. The tapes of legal terms are the **Mixed tapes**. The terms p, q, kᵢ can be arbitrary Mixed terms, also with *raise* inside; this nesting without bound is what "mixed" refers to.
 
@@ -121,7 +132,7 @@ The supremum of the ranks of valid tapes that have a rank is at least H + ε₀ 
 
 Section 3 speaks about ranks. A calculus in Carlson's sense must also speak about copies, here about points moved by actual embeddings.
 
-**Charts.** Take one embedding j and all embeddings obtained from j by applying one to another. In terms of the finite Laver tables one can test whether a list of n + 2 numbers places the points of a tape with n rows on critical points of such embeddings so that every row is true. Such a list is a *chart*; the number i stands for the critical point of the 2ⁱ-th left power of j [`Admitted`, `named`]. The definition is finite. That actual embeddings stand behind it needs an embedding j, that is, a large cardinal.
+**Charts.** Take one embedding j and all embeddings obtained from j by applying one to another. In terms of the finite Laver tables one can test whether a list of n + 2 numbers places the points of a tape with n rows on critical points of such embeddings so that every row is true. Such a list is a *chart*; the number i stands for the critical point of the 2ⁱ-th left power of j [`Admitted`, `named`]. *The test.* Row by row: put the numbers of the list for the entries of the row, which gives y₀ < … < y_m, and let l be the step. The row passes if there is a word w in j whose critical point has the number y₀ and which sends the point number yᵢ to the point number yᵢ₊ₗ for all i with i + l ≤ m. It is enough to look at 2ᴺ words, one for each element of the Laver table with 2ᴺ elements, where N is larger than all yᵢ, and to compute in this table [`solve_iff`, `witness_iff`]. Example: for the stem and the list 0, 1, 2, 4, 256, the first two rows ask for a word that sends 0 to 1, 1 to 2 and 2 to 4; j itself does. The third row asks for a word with critical point 0 that sends 0 to 2, 1 to 4 and 2 to 256. The definition is finite. That actual embeddings stand behind it needs an embedding j, that is, a large cardinal.
 
 **Hypothesis T.** Some statements below assume that *Laver's function F is total*. This is a statement about finite tables. *If* there is a nontrivial elementary embedding of some V_λ, λ a limit, into itself, then T holds [`rank_total`] (Laver's theorem). A proof without large cardinals is not known *(from memory)*.
 
