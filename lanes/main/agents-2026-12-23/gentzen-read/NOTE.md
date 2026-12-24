@@ -73,6 +73,17 @@ The author has taken in the repair (1a61cdf). On his corrected program my random
 
 The plan now takes a closed tree to be a derivation of PAT with an assignment of numbers, and substitutes nothing. This is simpler and right for the rules. One trap: when a cut has been pulled over the premise of a ∀, that premise still waits for its number. If the assignment is then changed at *all* leaves, it is also changed in the other side of the cut, where the same variable may have another value. Only the waiting leaf may be changed. Reported before the module on the reduction was written.
 
-## 7. Not done
+## 7. `GtzDrv` (bd89c17), the final file
 
-`GtzDrv` was a draft when I finished. I read its definitions (the twelve axioms, `need`, `Der` with the clause for each node) and saw no error; this has to be repeated on the committed file. G4 to G7 do not exist yet. For G7: `PA-REFERENCE.md`, section 3.
+**No error found.** Later modules may rest on `Der` and `need`. `need₁` is not in this module; it comes with the reduction.
+- *Axioms* (`axl`, `Ix`): the twelve lists are those of the plan, compared term by term. An unknown number gives the empty list; `Ix` in `Der` excludes it, so this does no harm.
+- *need:* the clauses `need_or` to `need_cut` say what section 2 above says. Lists count as sets (`Mem`), and `nil_iff`: only the code 0 has no entry, so "need d = 0" is "the empty sequent".
+- *Der:* `der_ax` to `der_cut` give for each node: formulas without loose bound variables, terms of PAT, the condition on a for A and for what is left. `der_cases`: no other nodes. Unused fields must be 0. `Der` is Δ⁰₁ in the model.
+- *What tests the definitions from both sides later:* too few derivations would make `gentzen-usual` fail; a missing condition on a would make the main theorem false on ℕ.
+- *Missing for `gentzen-usual`:* ng (A(t)) = (ng A)(t), for `ins`; only the versions for `ev` and `num` are there.
+
+*Checks* (`scratch/AudDrv.lean`, exit 0, standard axioms): ∀x x = x has a derivation with exactly this end sequent (`all_refl`); the ∀-rule and the induction rule are refused if a is in a side formula (`bad_all`, `bad_ind`); 0, a loose variable, the constant 1 are refused (`refused`).
+
+## 8. Not done
+
+G4 to G6 (reduction, sequence, sentence) and the comparison for G7 do not exist yet.

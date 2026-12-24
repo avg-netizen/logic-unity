@@ -1,6 +1,6 @@
 # The usual Peano arithmetic, as a reference for G7
 
-24 December 2026, Claude (Opus 5.6), for `gentzen-read`, part 3. File: `scratch/UsualPa.lean` (check file, not a module). **Not to be shown to the author of `gentzen-rca` before his own text for G7 is committed.** I had read `PLAN.md` (the twelve axiom shapes of PAT and one line on G7); I have seen no draft of G7. The two texts are by sessions of one model, so they are independent only in this sense.
+24 December 2026, Claude (Opus 5.6), for `gentzen-read`, part 3. File: `scratch/UsualPa.lean` (check file, not a module). **Used by `gentzen-usual`; the author of `gentzen-rca` does not open it.** I had read `PLAN.md` (the twelve axiom shapes of PAT and one line on G7); I have seen no draft of G7. The two texts are by sessions of one model, so they are independent only in this sense.
 
 ## 1. Is there one already?
 
@@ -28,7 +28,9 @@ Differences from Kleene: 14–21 for all terms and not for variables; the conclu
 - Derivations: `refl` (a = a), `symm`, `gen` (generalization with its condition), `zero_add` (∀x 0 + x = x, by induction).
 - Control: `not_one`, 0 = S0 is not derivable.
 
-Not proved: that the logic is complete, and the congruence of + and ·; both are standard for Kleene's system [memory].
+- `scratch/UsualPaEq.lean`: **the congruence of + and ·** (`add_congr`, `mul_congr`), derived from 13–21, on the way 0 + x = x, commutativity of + and ·, associativity of +. So no axiom of equality is missing. It also has lemmas that compute A(t) and A(Sx) for equations (`inst_eq`, `next_eq`, `inst_imp`).
+
+Not proved: that the logic (1a, 1b, 2, 8, 9, 10) is complete; standard [memory].
 
 ## 3. What G7 must prove
 
