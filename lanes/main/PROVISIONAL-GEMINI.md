@@ -12,7 +12,7 @@ Result of a check: *holds as stated*, *holds, but says less* (with the right wor
 |---|---|---|---|
 | `FourRanked` | every valid tape whose rows before the last have length at most 4 has rank 0 or 1; so `Open.FourRanked` holds | START-HERE, EXPOSITION section 7 of `cross-root`; first step for `LeastEps0` | no; C assigned |
 | `NamesBridge` | `MainQuestion`, `NamesC`, `NamesA` are each equivalent to a partial recursive comparison on their class; `NamesC` follows from computable product and power on names | the central CROSS-ROOT row | no; C assigned |
-| `FreeBaseVeblen` | `BasesBelow`, `FixedBelow`, `SuccAll` for the cases below φ(ω,0) | list of open statements | no; B assigned |
+| `FreeBaseVeblen` | `BasesBelow`, `FixedBelow`, `SuccAll` for the cases below φ(ω,0) | list of open statements | **yes, holds as stated**, N:check-gemini-3; texts entered. Below φ(ω,0) only: none of the three open statements is settled; for ζ_λ with λ a limit only φ(k+2,0) and φ(ω,0). Header ("past every finite Veblen level") and memos say more than is proved |
 
 ## 2. Need a checker who is not one of ours (blocked rows; status only)
 
@@ -49,4 +49,5 @@ To be read next, since the most rests on them: the definitions and headers of `P
 From A's reading:
 
 - `ROADMAP-DETAILS.md`, FINITE PROOF: `wo_of_tree_wqo_free` rests on `GeminiFiniteProof{L1,L2,S2,Wired}`. Read by two of our audits (`audit-mixed`, `finite-proof-audit`); one found the header of `…Wired` wrong in one point.
-- By Antigravity, not Gemini, and not covered by the user's words, but without a recorded second reader: A-R2375 (DETAILS, CLOSURE), A-R2313 (the ranked β-calculus: ROADMAP 2b, DETAILS, Mixed page), A-R2285 (DETAILS 2b).
+- A-R2285 (DETAILS 2b): its author line reads "Antigravity (Gemini)", so the rule covers it.
+- By Antigravity, no Gemini named, without a recorded second reader: A-R2375 (DETAILS, CLOSURE), A-R2313 (the ranked β-calculus: ROADMAP 2b, DETAILS, Mixed page). Whether the rule covers them is asked.

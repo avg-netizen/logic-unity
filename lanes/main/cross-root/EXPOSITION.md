@@ -270,7 +270,7 @@ Three programs look for names over such bases. Every answer is a name of the ran
 - **The largest classes.** Does the comparison answer for all pairs of tapes of `OrdC` or `OrdA`, and is there a program that names all their tapes? Statements: `CompareC`, `CompareA`, `NamesC`, `NamesA`.
 - **The class `RestK`** of certain tapes that end with a row as in rule 4. No program is known that decides it. One tape with 18 rows is in it [`innT_rest`]. Statement: `RestDecided`, for valid tapes with a rank.
 - **Epsilon numbers.** Those from ε_(ε₀) on and below C are not ranks of the recursive class, nor of `OrdW` [`class_ranks`, `gap_core`]. They are ranks of valid tapes [`named_iff`]. Is every epsilon number between C and H the rank of a block in the sense of appendix E? Statement: `BlocksAbove`.
-- **Fundamental sequences.** For the first three fixed points of a ↦ ε_a there is a formula for x[n] [`fs_fixed_three`], appendix F. For the others, such as C, none is known. Statements: `FixedBelow`; for indices between fixed points `BasesBelow` and `SuccAll`.
+- **Fundamental sequences.** For the fixed points ζ_0 and ζ_(i+1) of a ↦ ε_a below φ(ω,0), and for φ(ω,0) itself, there is a formula for x[n] [`fs_fixed_three`; `GeminiCrossRootFreeBaseVeblen.fixed_rule_below_phi_omega`, `fs_phi_omega`, by Gemini, second reader N:check-gemini-3], appendix F. For C none is known, nor for the ζ_(i+1) from φ(ω,0) on. Statements: `FixedBelow`; for indices between fixed points `BasesBelow` and `SuccAll`.
 - **Running time.** For the larger classes no bounds are known. Statements, on the depth of the search for `OrdZ`: `DepthByRows`, `DepthByTape`. If every valid tape has a rank, both have the answer yes, by a search and without a closed form [`depth_ranked`].
 - **Least length.** The least number of rows among *all* valid tapes of a given rank is not known, not even for ε₀; appendix B.8 has a lower bound for some ranks. Statements: `LeastAll`, `LeastJoint`, `LeastEps0`, `JointEps0`, and `ThirdAll`, `ThirdJoint` for the lower bound.
 
@@ -735,7 +735,7 @@ The theorem does not say that different branches stay apart. With labels in any 
 
 **The sequences at epsilon numbers.** Let N = 2^(n+1), a number here.
 
-- ε_(ω^ω)[n] = ε_(ω^(N−1)) [`fs_eps_ww`]. All entries of the sequence of C are below C and not below the third fixed point of a ↦ ε_a [`core_entries`]; no formula is known.
+- ε_(ω^ω)[n] = ε_(ω^(N−1)) [`fs_eps_ww`]. All entries of the sequence of C are below C and not below φ(ω,0) [`GeminiCrossRootFreeBaseVeblen.core_entries_phi_omega`, by Gemini, second reader N:check-gemini-3]; no formula is known.
 - ε_(x+1)[n] is a tower of N+1 letters ω with ε_x·2 on top, for x < ω^ω [`fs_eps_low_succ`].
 - Above C put i_0 = C and i_(k+1) = i_k + ε_(i_k). For limits x ≤ ε_(i_k) one has ε_(i_k+x)[n] = ε_(i_k+x[n]) [`fs_eps_up`, `fs_eps_up_top`]; for x < ε_(i_k) the name ε_(i_k+x+1)[n] is the tower of N+1 letters ω with ε_(i_k+x)·2 on top [`fs_eps_up_succ`]. This covers every index above C and below the next fixed point of a ↦ ε_a [`walk_cover`]. The same is proved above certain larger fixed points, but not above all of them [`fix_between`].
 - Below the first fixed point ζ_0 of a ↦ ε_a the exceptions are known exactly. For a limit x < ζ_0 the rule ε_x[n] = ε_(x[n]) fails if the last term of x is ω^ω or if x = t·ω with t one of ε₀, ε_(ε₀), …; otherwise it holds, in both cases for every n [`eps_rule_iff`]. In the first case the exponent is N−1 in place of N [`fs_eps_drop`], in the second there are N+1 copies of t in place of N [`fs_eps_jump`].
