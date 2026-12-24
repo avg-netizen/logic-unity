@@ -70,3 +70,13 @@ If the page is accepted, one line in `ROADMAP.md` under "Active targets" could p
 - "Our own" means: by a Claude or main-thread session, where the note names no other author.
 - For `names_named` and `names_ordK` I found no note of a second reader (search by name in the notes of 23 December). The proofs stand in `RoadCrossRootMainComp`.
 - Four trials were running at 14:02 on CLOSURE on I and E, on width 5 and on `ThirdJoint`; the page has nothing from them.
+
+## From the page: pages that say the same
+
+| Page | Relation to this one |
+|---|---|
+| `ROADMAP-DETAILS.md`, "Active targets", "Queue", "Parked, open" | the paragraphs on what is open repeat sections 1 to 4, 6 and 7. They could point here and keep "Needed by", "Settled by" and the history |
+| `ROADMAP.md`, tables "Active targets", "Queue", "Parked, open" | already short; the column "State" could point here |
+| `BLOCKED-OPUS56.md`, column "Since then" | rows 3, 4, 5, 8, 11, 20, 21 could point here |
+| `cross-root/EXPOSITION.md`, section 7; `track-a/EXPOSITION.md`, section 4; `stage-3/EXPOSITION.md`, section 5 | longer and in context; they should stay, and this page points to them |
+| `cross-root/STATE.md`, `agents-2026-12-21/mixed-minima/STATE.md` | full lists for people who work on them; not replaced |

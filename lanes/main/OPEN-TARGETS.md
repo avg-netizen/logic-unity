@@ -1,16 +1,16 @@
 # The open main targets, one by one
 
-**Draft, 24 December 2026, 14:06 CST.** Status only: what the question is, what is settled, what is left, where to read. No plans. For readers, people or models, who do not know the project.
+**24 December 2026, state of 14:17 CST;** second reader N:read-open-targets. Status only: what the question is, what is settled, what is left, where to read. No plans. For readers, people or models, who do not know the project.
 
 **How to read it**
-- What is called proved, settled or known here is in Lean 4 with mathlib unless something else is said. Modules are in `lean/LogicUnity/CrossRepo/`. Lean names are short; the full ones are in `agents-2026-12-23/open-targets/scratch/Names.log`.
+- What is called proved, settled or known here is in Lean 4 with mathlib unless something else is said. Modules are in `lean/LogicUnity/CrossRepo/`. Lean names are short; the full ones are in `agents-2026-12-23/open-targets/scratch/Names.log`, except `left_over`, `left_three` and `strict_pin_occurs`, which are in the scratch files of the notes named with them, not in the library.
 - **Checked** means: a second reader compared the statements with the text. It does not mean that every proof was read. All second readers named here were sessions of one model, Claude (Opus 5.6). **N:x** is the note `lanes/main/agents-2026-12-23/x/NOTE.md`, **A-Rn** the note `tracks/A-reflection-algebra/notes/A-Rn.md`.
 - **Blocked row n** is a row of [`BLOCKED-OPUS56.md`](BLOCKED-OPUS56.md): a safeguard stopped an Opus 5.6 session there. This says nothing about the mathematics; other models may take it. Unchecked reports by Gemini stand in [`PROVISIONAL-GEMINI.md`](PROVISIONAL-GEMINI.md).
 
 **Words used throughout**
 - **Tape**: a finite list of rows of numbers, each row with one more number, its stride; *valid* if it passes a simple test. **Rank**: an ordinal that a valid tape can have, by a transfinite recursion with five rules. That every valid tape has one is known only under a large cardinal hypothesis. A tape is *stable* if it passes a further test. Definitions: [`cross-root/EXPOSITION.md`](cross-root/EXPOSITION.md), section 1.
 - **C** (`coreBound`): the rank of the *seed*, a tape with eight rows; a countable ordinal. **H**: a larger countable ordinal; all ordinals below it have finite names. **Mixed** tapes: a class with a program that recognizes it, all of ranks below H ([`mixed/EXPOSITION.md`](mixed/EXPOSITION.md)).
-- **Total F** (`Leveled`): Laver's function F on finite tables is total. This follows from the axiom I3 (a nontrivial elementary map of some V_λ, λ a limit, into itself); it is not proved here without it.
+- **Total F** (`Leveled`): Laver's function F on finite tables is total. This follows from the axiom I3 (a nontrivial elementary map of some V_λ, λ a limit, into itself); it is not proved here without it. Letters with a second use: (F) is the question of section 2; F in sections 3 and 4 is a finite set; H inside a Lean name is a proof of total F.
 - **Chart** of a tape: an increasing list of numbers, one for each address that the rows use, that passes a test in the finite Laver tables for every row. *Minimal*: no other chart is at most as large at every place. *Least*: at most as large as every chart, at every place.
 
 | Target | Open question | Blocked rows |
@@ -35,7 +35,7 @@
 |---|---|
 | n ≤ 4 | no: such tapes have rank 0 or 1 (`short_prefix_rank_le_one`, Gemini, checked N:check-gemini-1) |
 | n = 5 | **open; the first open case.** Known: the supremum at width 5 is above C (`coreBound_lt_narrowSup_five`, Gemini, statement read) |
-| n ≥ 6 | open for every n; lower bounds only |
+| n ≥ 6 | open for every n; only lower bounds, unless one adds a hypothesis |
 
 A yes at 5 is a yes for every larger n and settles (W). A no at 5 leaves every n ≥ 6 open.
 
@@ -45,18 +45,18 @@ A yes at 5 is a yes for every larger n and settles (W). A no at 5 leaves every n
 
 ## 2. WITNESSES (F)
 
-**Question.** *Completing* a row of a tape inserts the entries that the row asks for, its *requests*. A fixed program, the solver, then extends each chart of the old tape to one of the new tape. If the old chart is minimal, is the new one? For every valid tape and every suitable row with a request. Lean: `DyadicTests.Universal H`, where H is total F.
+**Question.** *Completing* a row of a tape inserts the entries that the row asks for, its *requests*. A fixed program, the solver, then extends each chart of the old tape to one of the new tape. If F is total and the old chart is minimal, is the new one, for every valid tape and every suitable row (one to which the completion applies) with a request? Lean: `DyadicTests.Universal H`.
 
-**Settled.** The converse direction (R) is false under total F: a minimal chart of the completed tape can come from one that is not minimal (`reverse_false`, Codex, A-R2442 to 2444, definitions checked N:witness-read). For *least* charts this cannot happen (`target_least_projects_least`, Dot, proved again in N:witness-read). No counterexample to (F) is known.
+**Settled.** The converse direction (R) is false under total F: a minimal chart of the completed tape can come from one that is not minimal (`reverse_false`, Codex, A-R2442 to 2444, definitions checked N:witness-read). For *least* charts this cannot happen, also under total F (`target_least_projects_least`, Dot, proved again in N:witness-read). No counterexample to (F) is known.
 
-**Left.** Two families of tapes were studied. In the first (F) holds (A-R2440, 2441, Codex; taken from the notes). The second, the *raised family*, has parameters q, d (powers of two) and n. A *triple* is one word of the tables that makes two prescribed moves in a row. "Comparison": every bad reply is beaten by a good one.
+**Left.** Two families of tapes were studied. In the first (F) holds (A-R2440, 2441, Codex; taken from the notes). The second, the *raised family*, has parameters q, d (powers of two) and n, with 2d ≤ n and n + 1 < q; all rows on it assume total F. A *triple* is one word of the tables that makes two prescribed moves in a row. "Comparison": certain numbers have a *height* and are good or bad; for every bad one there is a good one that is higher, up to a fixed bound, or smaller at the same height.
 
 | Case | State |
 |---|---|
-| all other tapes | everything open |
+| tapes outside the two families | everything open |
 | raised, n < 4d | (F) holds (`Range.four`, Codex) |
 | raised, 4d ≤ n < 8d, a certain triple does not exist | (F) holds (`Range.no_fork`, Codex) |
-| raised, n = 4d, the triple exists | **first open case of this family**: the comparison at one height (`window_four_iff`, Gemini, statement read) |
+| raised, n = 4d, the triple exists (for d ≥ 4 no result found that decides whether it does) | **first open case of this family**: the comparison at one height (`window_four_iff`, Gemini, statement read) |
 | raised, 4d < n < 8d, the triple exists | the comparison at the heights from the first triple on (`window_at_firstFork_iff`, Gemini, statement read) |
 | raised, n ≥ 8d | the comparison at all heights in the upper half (`all_layouts`, Codex, for d ≥ 3; statement read) |
 
@@ -72,15 +72,15 @@ One failure in this family would refute (F) (`failure_from`). A proof for it wou
 
 **Settled.** S ≤ K. S < K holds if and only if one of two cases occurs, which exclude each other (`signed_gap_exact`, our own; `left_over`, N:check-closure-i): *cuts*, points that certain facts do not cross, are cofinal below S, or there is a last cut below S, each time with a further condition.
 
-**Left.** S is a *positive core* if every F has an increasing map into the points below S that keeps the facts, not always their negations, and fixes the points of F below S.
+**Left.** S is a *positive core* if every F has an increasing map into the points below S that keeps the facts, not always their negations, and fixes the points of F below S. The *next positive stage* of z is the least d ≥ z such that every F has such a map into the points below d that fixes the points of F below z.
 
 | Part | Narrowed by |
 |---|---|
-| 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i) |
+| 1. cuts are cofinal below S. A failure then needs an infinite pattern of replies, S a positive core, and S reached from some point below it in finitely many positive stages | Gemini (`stageOneI_posStage_classification`, checked N:check-closure-i) |
 | 2. a last cut, and S is no positive core. Then S = K is false | Dot, 24 December, 07:58: two forms of the first failure. Main statements read, proofs not; only in the inbox |
-| 3. a last cut, and S is a positive core | in one subcase the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, checked N:read-closure-i). In that subcase an exact form: S = K if and only if, for every finite F from the last cut on, the points of F from S on can be moved arbitrarily late below S by a copy that also keeps, with the points below S held fixed, every fact and every negation of a fact over F whose first point is a positive core below S (`eq_iff_core_heads_kept`, our own, checked N:read-closure-i) |
+| 3. a last cut, and S is a positive core | in the subcase that the next positive stage of every z < S is below S, the first failure is through a negated fact only (Gemini, checked). A failure gives a false fact with a point at S or later that positive copies make true (`last_cut_row`, our own, checked N:read-closure-i). In that subcase an exact form: S = K if and only if, for every finite F from the last cut on, the points of F from S on can be moved arbitrarily late below S by a copy that also keeps, with the points below S held fixed, every fact and every negation of a fact over F whose first point is a positive core below S (`eq_iff_core_heads_kept`, our own, checked N:read-closure-i) |
 
-S = K needs a failure excluded in all three. No failure is known to occur.
+S = K needs a failure excluded in all three; part 2 must not occur at all. No failure is known to occur. None of the three comes first.
 
 **Read first.** N:check-closure-i, sections 1 and 3; [`full-i1-2026-12-20/I-SIGNED-RESIDUAL.md`](full-i1-2026-12-20/I-SIGNED-RESIDUAL.md).
 
@@ -90,9 +90,9 @@ S = K needs a failure excluded in all three. No failure is known to occur.
 
 **Question.** The same kind of Ω, and a second system E, whose *rows* compare two increasing lists. S_E is the first stage: the least strict upper bound of the least tops of all finite demands, without parameters, that can be met. C_E is the limit of the stages that allow parameters below the stage before. Is S_E = C_E? Equivalent: every finite set F has an increasing map on F that is the identity below S_E, has values below S_E, and sends rows to rows. Lean: `(iterCore hreg 1).1 = coreLimit hreg`.
 
-**Settled.** S_E ≤ C_E, and several exact forms of the question (`stageOne_eq_coreLimit_iff_straddle` and others, our own). No theorem is known that carries an answer from I to E or back; the proof of the settled question on I (copies that keep facts only, A-R2312) does not work on E, where no point separates the rows as a cut does on I (N:closure-e-transfer).
+**Settled.** S_E ≤ C_E, and several exact forms of the question (`stageOne_eq_coreLimit_iff_straddle` and others, our own). No theorem is known that carries an answer from I to E or back; the proof of the settled question on I (copies that keep facts only, A-R2312) does not work on E, where no point separates the rows as a cut does on I (N:closure-e-transfer, no second reader yet).
 
-**Left.** If S_E < C_E, there is a certain cut u, everything before it is dealt with, and one of these holds (`left_three` in N:check-closure-e; from modules by Gemini, Antigravity and mainly Dot, main statements checked there). A *pin* is a certain row that sends one point, its source, to a larger one, its target, below a still larger roof. m is the greatest point that u reaches.
+**Left.** If S_E < C_E, there is a certain point u, everything from an earlier point up to it is dealt with, and one of these holds (`left_three` in N:check-closure-e; from modules by Gemini, Antigravity and mainly Dot, main statements checked there). A *pin* is a certain row that sends one point, its source, to a larger one, its target, below a still larger roof. m is the greatest point that u reaches.
 
 | Case | State |
 |---|---|
@@ -100,7 +100,7 @@ S = K needs a failure excluded in all three. No failure is known to occur.
 | 2. a movement from x to a larger y, with u fixed, both below m, and a roof above m | open |
 | 3. sources of pins, all reaching m, accumulate at a point between u and m | open |
 
-These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient condition for S_E = C_E: *walls*, points past which certain rows can be moved freely, come arbitrarily close to S_E (`stageOne_eq_coreLimit_of_cofinal_walls`, our own, no second reader yet); whether they do is open. S_E = C_E needs all three excluded.
+These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient condition for S_E = C_E: *walls*, points p such that no row with a roof above p moves an entry at or below p (and one more condition), come arbitrarily close to S_E (`stageOne_eq_coreLimit_of_cofinal_walls`, our own, no second reader yet); whether they do is open. To prove S_E = C_E it is enough to exclude all three in the setting of `left_three`; case 1 taken alone does occur, under a normal measure (`strict_pin_occurs`, N:check-closure-e).
 
 **Read first.** N:check-closure-e, sections 1 and 4; [`claude-2026-12-22/E-RESIDUAL.md`](claude-2026-12-22/E-RESIDUAL.md).
 
@@ -108,7 +108,7 @@ These are necessary conditions for S_E < C_E, not sufficient ones. A sufficient 
 
 ## 5. CROSS-ROOT
 
-**Question.** Is there one program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a finite name of this rank? Lean: `MainQuestion` in `RoadCrossRootMainOpen`; "program" is a partial recursive function. Two weaker questions ask it only for the tapes of a class `OrdC` (`NamesC`) and of a larger class `OrdA` (`NamesA`): `MainQuestion` implies `NamesA`, and this implies `NamesC`.
+**Question.** Is there one program that takes a tape alone, halts whenever the tape is valid with a rank below H, and then returns a finite name of this rank? Lean: `MainQuestion` in `RoadCrossRootMainOpen`; "program" is a partial recursive function. Two weaker questions ask it only for the tapes of a class `OrdC` (`NamesC`) and of a larger class `OrdA` (`NamesA`), both defined by closure under fixed operations on tapes: `MainQuestion` implies `NamesA`, and this implies `NamesC`.
 
 **Settled.** Each of the three holds if and only if some program compares the ranks of any two valid tapes in question (`mainQuestion_iff_comparesOn`, `namesC_iff_comparesOn`, `namesA_iff_comparesOn`, Gemini, checked N:check-gemini-1). The comparison that we have is never wrong, and it is known on which pairs it halts (`compare_ranks`, checked N:audit-18); not on all pairs of `OrdC`.
 
@@ -153,11 +153,11 @@ Every ordinal below H is the rank of some tape in `OrdK` (`ordK_ranks`, checked 
 | Points | State |
 |---|---|
 | *critical points* of the words, the first points that they move | all movers, on all λ, show the same patterns (`named_invariant`) |
-| one arbitrary point | the same (`one_invariant`, checked N:read-4) |
+| one arbitrary point, which may be another one for each mover | the same (`one_invariant`, checked N:read-4) |
 | any finite number, for the movers a·v and v on one λ, where a·v is a applied to v | these two show the same (`app_observes_iff`) |
 | two or more points, for movers not related in this way | **open** |
 
-For actions in general, not only movers, the patterns can differ already at one point (`separation`).
+For actions in general, not only movers, the patterns can differ already at one point, under total F (`separation`).
 
 **Read first.** `ROADMAP-DETAILS.md`, "RECOVER"; N:recover-one; N:read-4, section 1.
 
@@ -190,19 +190,9 @@ For actions in general, not only movers, the patterns can differ already at one 
 |---|---|
 | n ≤ 6, n = 8, and n = 7 with i ≠ 0 | yes (`counterexample_lower_bound`, Gemini, checked N:check-limit-exact) |
 | (0, 7) | open, the first pair not settled. If u₀(7) = u₁(7), the answer to the whole question is no; if they differ, only this pair is settled |
-| i = 0, 1, 2 and 9 ≤ n < κ₄, where κ₄ ≥ 256 | open, except pairs that may follow from settled ones by transfer |
+| i = 0, 1, 2 and 9 ≤ n < κ₄, where κ₄ is the first number that u₄ moves; κ₄ ≥ 256 | open, except pairs that may follow from settled ones by transfer |
 | n ≥ κ₄ | settled for the n that come from 0 and 3 by the maps uⱼ. It suffices to treat the n that are not uⱼ(m) with m < n (`exact_iff_primitive_care`, Gemini, checked); for them only the last i is settled |
 
 **Read first.** [`track-a/EXPOSITION.md`](track-a/EXPOSITION.md), section 4; N:check-limit-exact, section 3 (its summary of what is left has no second reader).
 
 **Too strong.** In the memos on `GeminiTrackALimitExact` and `…2`: "unique smallest open pair", "finite-table barrier", and that a search in tables is "mathematically doomed". A yes would not give one *construction* that produces all four families.
-
-## Pages that say the same
-
-| Page | Relation to this one |
-|---|---|
-| `ROADMAP-DETAILS.md`, "Active targets", "Queue", "Parked, open" | the paragraphs on what is open repeat sections 1 to 4, 6 and 7. They could point here and keep "Needed by", "Settled by" and the history |
-| `ROADMAP.md`, tables "Active targets", "Queue", "Parked, open" | already short; the column "State" could point here |
-| `BLOCKED-OPUS56.md`, column "Since then" | rows 3, 4, 5, 8, 11, 20, 21 could point here |
-| `cross-root/EXPOSITION.md`, section 7; `track-a/EXPOSITION.md`, section 4; `stage-3/EXPOSITION.md`, section 5 | longer and in context; they should stay, and this page points to them |
-| `cross-root/STATE.md`, `agents-2026-12-21/mixed-minima/STATE.md` | full lists for people who work on them; not replaced |

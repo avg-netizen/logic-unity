@@ -73,7 +73,7 @@ The stages organize work. They are not a chain of implications or of consistency
 
 ## Active targets
 
-Each open main target on half a page, for readers who do not know the project: [`lanes/main/OPEN-TARGETS.md`](lanes/main/OPEN-TARGETS.md) (draft, 24 December).
+Each open main target on half a page, for readers who do not know the project: [`lanes/main/OPEN-TARGETS.md`](lanes/main/OPEN-TARGETS.md) (24 December, second reader N:read-open-targets).
 
 Both stay active by decision 5. For blocked parts only name and row number stand here; state and settling condition are in Details.
 
