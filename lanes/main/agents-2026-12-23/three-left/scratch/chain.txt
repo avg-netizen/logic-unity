@@ -1,0 +1,6 @@
+1 n 6 succ 7 | limit of sums 6 | limit (0,1,2,n-1,..) 2 | D_k from D_{k+1} 0 | back None
+2 n 8 succ 14 | limit of sums 13 | limit (0,1,2,n-1,..) 3 | D_k from D_{k+1} 0 | back None
+3 n 10 succ 23 | limit of sums 22 | limit (0,1,2,n-1,..) 4 | D_k from D_{k+1} 0 | back None
+4 n 12 succ 34 | limit of sums 33 | limit (0,1,2,n-1,..) 5 | D_k from D_{k+1} 0 | back None
+5 n 14 succ 47 | limit of sums 46 | limit (0,1,2,n-1,..) 6 | D_k from D_{k+1} 0 | back None
+6 n 16 succ 62 | limit of sums 61 | limit (0,1,2,n-1,..) 7 | D_k from D_{k+1} 0 | back None

@@ -150,7 +150,16 @@ theorem root_ranked : Ranked (AboveStarts.floor.take 4 ++ [([0,1,3,5,6],2)]) := 
   obtain ⟨α,r⟩ := q
   exact ⟨α,(FiveRows.call_iff (by decide) (by decide)).mpr r⟩
 
+/-- Two more open tapes are reached from the first: S(2,3,4,5)(0,1,5,6) and S(2,3,4,5)(1,5,6). -/
+theorem c_ranked_two : Ranked (AboveStarts.floor.take 4 ++ [([0,1,5,6],1)]) ∧ Ranked (AboveStarts.floor.take 4 ++ [([1,5,6],1)]) := by
+  have a : Ranked (AboveStarts.floor.take 4 ++ [([0,1,5,6],1)]) := AboveStarts.step_ranked 0 5
+    (Q := AboveStarts.floor.take 4 ++ [([0,1,5,6],1),([0,1,5,6,7],2),([5,6,7,8],1)]) (by decide) (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide))
+    (by decide) (by decide) (by decide) c_ranked
+  exact ⟨a,AboveStarts.step_ranked 0 5 (Q := AboveStarts.floor.take 4 ++ [([1,5,6],1),([1,5,6,7],1),([1,5,6,7,8],2),([6,7,8,9],1)]) (by decide)
+    (valid_iff_syntax.mpr (by decide)) (stable_of_local (by decide)) (by decide) (by decide) (by decide) a⟩
+
 #print axioms c_ranked
+#print axioms c_ranked_two
 #print axioms root_ranked
 #print axioms unit_ranked
 end LogicUnity.Lanes.AstraA7.Resumption.Frames.Saved.Tower.Nest.Activation.Uniform.Two.Param.Orbit.Anchored.LinkFrame
