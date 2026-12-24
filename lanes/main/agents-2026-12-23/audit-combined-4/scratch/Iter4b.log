@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.PlainMeas.s4_new' depends on axioms: [propext, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.s4_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 in 2 s
