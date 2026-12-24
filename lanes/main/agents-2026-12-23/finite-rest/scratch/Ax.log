@@ -1,0 +1,17 @@
+@cov_good : ∀ {𝔐 : Model} [inst : RCA0 𝔐], KT 𝔐 sig4 sig4 → GoodPairs {U | Rcg U} Cov
+@break_src : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {F : Set 𝔐.N} (f : IsFun F) {i j : 𝔐.N},
+  i < j → Emb (sh (srcT (f.val i))) (sh (srcT (f.val j))) → ∃ n, i ≤ n ∧ n < j ∧ ¬cLt (f.val (n + 1)) (f.val n)
+@break_cov : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {F : Set 𝔐.N} (f : IsFun F) {i j : 𝔐.N},
+  i < j → Cov (f.val i) (f.val j) → ∃ n, i ≤ n ∧ n < j ∧ ¬cLt (f.val (n + 1)) (f.val n)
+@break_can : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {F : Set 𝔐.N} (f : IsFun F) {i j : 𝔐.N},
+  i < j →
+    Emb (sh (can (srcT (f.val i)))) (sh (can (srcT (f.val j)))) → ∃ n, i ≤ n ∧ n < j ∧ ¬cLt (f.val (n + 1)) (f.val n)
+@cod_prt : ∀ {𝔐 : Model} [inst : RCA0 𝔐] {p : 𝔐.N},
+  Leg p → Rcg (prt p) → cE (cp 0 (srcT (prt p))) (cp 0 p) = Ordering.eq → Cod (prt p)
+'LogicUnity.CrossRepo.WeakBase.cov_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.break_src' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.break_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.break_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.no_descent_of_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.cod_prt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.Std.cod_prt_std' depends on axioms: [propext, Classical.choice, Quot.sound]
