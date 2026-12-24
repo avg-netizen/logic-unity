@@ -13,7 +13,7 @@ ONE MEASURE (a):
 4. Comments, no change asked for: `KappaFormPlus` asks that κ is infinite; not needed (`kappa_form_plus'` [Lean, new]). The comment of `subsets_compare` in `CoitLalBoth` names ω·δ = δ and ω·δ' = δ', the hypothesis is only that both are limits.
 
 Ladder of mover calculi:
-5. "So this line gives known notations" holds for the step repeated **from order alone**. The step takes any `Cal γ`, and `Cal` does not ask that a calculus comes from order or movers. "Calculi of another form are not covered" hides this: there are calculi of exactly this form with larger ceilings.
+5. "So this line gives known notations" holds for the step repeated **from order alone**. The step takes any `Cal γ`, and `Cal` does not ask that a calculus comes from order or movers. "Calculi of another form are not covered" (the text at the start of this reading) hides this: there are calculi of exactly this form with larger ceilings.
    `any_ceiling` [Lean, new, `RoadCrossRootMainBenchElfCst`]: if f lists the ordinals below ρ without repetition and a program compares f k and f l, there is a `Cal (ω + ρ + ω)`, with the five parts, `Few`, and names exactly below its ceiling. All points below ω + ρ are constants.
    `above_eps`: with ρ = ε₀ the step goes on above ε₀; the list for ε₀ is a hypothesis there, true by Cantor normal forms [hand]. Such a calculus is worthless as a result, its names are those of the list. It shows that ε₀ comes from the start and not from the interface or the five parts.
 6. The docstring of `tower_pat` ("a pattern is the same thing as a finite set of normal forms") says more than the theorem, which is injectivity. Which sets occur is not a theorem. ROADMAP-DETAILS.md ("is determined by") is right.
@@ -66,7 +66,7 @@ New library modules [Lean], none of them read by a second reader:
 Checks: official builds of the three, exit 0 (`scratch/build-end.log`, `scratch/build2-end.log`); kernel replay of 20 modules, exit 0: the three new ones, `PlainLal`, `PlainCla` with proofs, `CoitLal*`, `CoitCla*`, six `BenchElf*` (`scratch/kernel.log`, `kernel-new.log`); axioms of all declarations of these modules together: propext, Classical.choice, Quot.sound
 (`scratch/AxClose.lean`, `axioms.log`). No `sorry`, no `native_decide`. No existing module changed.
 
-Not checked: the lemmas under `short_fails` (I read the theorem and its own proof); the proofs of the older theorems in the table (`limit_ultrapower_*`, `limit_compare_theta`, `limit_agree_club`, `one_measure_plus`, `agree_exact`, `disagree_below`), of which I read the statements only; the library below these modules; the hand claim on a short first level when U is normal at κ⁺ of L[U];
+Not checked: the sentences from beyond-steps (`not_steps_pow`, `points_only`, `rf_core`, …), which came into both roadmap files during this reading; corrections 2 and 10 leave them as they are. the lemmas under `short_fails` (I read the theorem and its own proof); the proofs of the older theorems in the table (`limit_ultrapower_*`, `limit_compare_theta`, `limit_agree_club`, `one_measure_plus`, `agree_exact`, `disagree_below`), of which I read the statements only; the library below these modules; the hand claim on a short first level when U is normal at κ⁺ of L[U];
 that each stage of the tower is defined from movers and order [hand by its author]; the historical remarks in close-a, section 6. I wrote all-lengths, so its rows have no independent reading from me.
 
 ## 5. Corrections, each old text occurs once in its file (`scratch/corr.py` counts)
@@ -76,8 +76,8 @@ that each stage of the tower is defined from movers and order [hand by its autho
    - New: (`gen_parts`) [both Lean, `RoadCrossRootMainBenchNrpGen`, not audited]
 
 2. `ROADMAP.md`
-   - Old: (`tower_names`, `tower_all`, `tower_cmp`) [Lean, not audited, N:exponent-lift]. So this line gives known notations; no further level of this kind is started. Calculi of another form are not covered.
-   - New: (`tower_names`, `tower_all`, `tower_cmp`) [Lean, second reader N:close-readings; N:exponent-lift]. So this step, repeated from order alone, gives the known notations below ε₀ and nothing else; no further level of this kind is started. This is no bound for order and movers in general. The step accepts any such calculus as its start, and the interface alone bounds nothing: with constants there is a calculus with a ceiling above ρ for every infinite ρ whose points a program can list without repetition and compare (`any_ceiling`) [Lean, `RoadCrossRootMainBenchElfCst`, not audited]. Not covered: other starts, closed sets of another form, named maps.
+   - Old: (`tower_names`, `tower_all`, `tower_cmp`) [Lean, not audited, N:exponent-lift]. So this line gives known notations; no further level of this kind is started. Relations that no stage
+   - New: (`tower_names`, `tower_all`, `tower_cmp`) [Lean, second reader N:close-readings; N:exponent-lift]. So this step, repeated from order alone, gives the known notations below ε₀ and nothing else; no further level of this kind is started. This is no bound for order and movers in general. The step accepts any such calculus as its start, and the interface alone bounds nothing: with constants there is a calculus with a ceiling above ρ for every infinite ρ whose points a program can list without repetition and compare (`any_ceiling`) [Lean, `RoadCrossRootMainBenchElfCst`, not audited]. Not covered: other starts, closed sets of another form. Relations that no stage
 
 3. `ROADMAP.md`
    - Old: (`PlainMeas.two_kappas`) [Lean, plain statements read by the main thread, not audited, N:low-all, N:close-a]. Final state on one page: N:close-a, section 6.
@@ -108,21 +108,25 @@ that each stage of the tower is defined from movers and order [hand by its autho
    - New: a finite S is closed if it is empty or contains 0, is closed for `mrp`,
 
 10. `ROADMAP-DETAILS.md`
-   - Old: So the line gives no more than a known notation. Not covered: calculi from movers that are not of this form, named maps. That each stage is defined from movers and order is [hand] [Lean, not audited; `lanes/main/agents-2026-12-23/exponent-lift/NOTE.md`].
-   - New: So the step, repeated from order alone, gives no more than a known notation. This says nothing about other starts, and `Cal` does not ask that a calculus is defined from order or movers: if a program can list the ordinals below ρ without repetition and compare them, there is a `Cal (ω + ρ + ω)` in which all points below ω + ρ are constants (`any_ceiling`; with ρ = ε₀ the step goes on above ε₀, `above_eps`) [Lean, `RoadCrossRootMainBenchElfCst`, not audited]. Its names are those of the given list, so nothing is gained by it; it shows only that the bound ε₀ comes from the start, not from the interface. Not covered: other starts, calculi from movers that are not of this form, named maps. That each stage is defined from movers and order is [hand] [Lean, second reader: `lanes/main/agents-2026-12-23/close-readings/NOTE.md`; `lanes/main/agents-2026-12-23/exponent-lift/NOTE.md`].
+   - Old: So the line gives no more than a known notation. **Which relations
+   - New: So the step, repeated from order alone, gives no more than a known notation [Lean, second reader: `lanes/main/agents-2026-12-23/close-readings/NOTE.md`; `lanes/main/agents-2026-12-23/exponent-lift/NOTE.md`]. This says nothing about other starts, and `Cal` does not ask that a calculus is defined from order or movers: if a program can list the ordinals below ρ without repetition and compare them, there is a `Cal (ω + ρ + ω)` in which all points below ω + ρ are constants (`any_ceiling`; with ρ = ε₀ the step goes on above ε₀, `above_eps`) [Lean, `RoadCrossRootMainBenchElfCst`, not audited]. Its names are those of the given list, so nothing is gained by it; it shows only that the bound ε₀ comes from the start, not from the interface. **Which relations
 
 11. `ROADMAP-DETAILS.md`
+   - Old: That each stage is defined from movers and order is [hand] [Lean, not audited; `lanes/main/agents-2026-12-23/exponent-lift/NOTE.md`].
+   - New: That each stage is defined from movers and order is [hand; `lanes/main/agents-2026-12-23/exponent-lift/NOTE.md`].
+
+12. `ROADMAP-DETAILS.md`
    - Old: [Lean, plain statements in `RoadCrossRootMainPlainLal`, read by the main thread, not audited; `lanes/main/agents-2026-12-23/low-all/NOTE.md`]
    - New: [Lean, plain statements in `RoadCrossRootMainPlainLal`, second reader: `lanes/main/agents-2026-12-23/close-readings/NOTE.md`; `lanes/main/agents-2026-12-23/low-all/NOTE.md`]
 
-12. `ROADMAP-DETAILS.md`
+13. `ROADMAP-DETAILS.md`
    - Old: [Lean, not audited; `lanes/main/agents-2026-12-23/close-a/NOTE.md`, with a table of all of part (a)]
    - New: [Lean, second reader: `lanes/main/agents-2026-12-23/close-readings/NOTE.md`; `lanes/main/agents-2026-12-23/close-a/NOTE.md`, with a table of all of part (a)]
 
-13. `lanes/main/agents-2026-12-23/close-a/NOTE.md`
+14. `lanes/main/agents-2026-12-23/close-a/NOTE.md`
    - Old: or lengths ≥ κ⁺ of L[V] (part of `two_kappas`). Otherwise a hypothesis | `limit_iterates_wf`, `two_kappas`
    - New: or V normal at a limit δ ≥ κ⁺ of L[V]. Otherwise a hypothesis | `limit_iterates_wf`, `wf_long`
 
-14. `lanes/main/agents-2026-12-23/close-a/NOTE.md`
+15. `lanes/main/agents-2026-12-23/close-a/NOTE.md`
    - Old: agrees with V iff κ⁺ of L[V'] is at most d; below it there is disagreement
    - New: agrees with V iff κ⁺ of L[V'] is at most d; for each e < κ⁺ of L[V] some small level longer than e disagrees with V (it is not stated that its length is below κ⁺ of L[V])
