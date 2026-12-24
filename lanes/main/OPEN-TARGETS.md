@@ -16,7 +16,7 @@
 | Target | Open question | Blocked rows |
 |---|---|---|
 | 1. RANK (W) | do short rows reach all large ranks? | 3 |
-| 2. WITNESSES (F) | does the standard completion keep a chart minimal? | 2, 8 |
+| 2. WITNESSES (F) | does the standard completion keep a chart minimal? | 2, 8, 27 |
 | 3. CLOSURE on I | S = K? | 4, 6 |
 | 4. CLOSURE on E | S_E = C_E? | 5, 6, 26 |
 | 5. CROSS-ROOT | does a program find the name of the rank from the tape? | 1, 7, 9, 10, 13–19, 25 |
