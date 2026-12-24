@@ -490,7 +490,7 @@ For the joint class no least number of rows is proved.
 - If one call is enough and the rank is ε_(2m−1), m > 0, then P has at least 2m+5 rows, and a tape of the joint class has exactly so many; the class needs 4m+4 [`one_exact`].
 - A tape of the joint class of this rank that is made without the last clause of the definition, the one for calls, has at least L rows, if L ≥ 14 [`third_noBack_one`, by Gemini, second reader N:check-lower-bounds].
 
-If one call leads to a tape of the recursive class that need not be flat, then P has at least (L+7)/3 rows [`one_call`; no second reader yet]. For tapes that need two or more calls and lead only to tapes that are not flat nothing is proved. So this is no lower bound for all valid tapes, nor for the joint class; for the joint class only tapes that lead to a tape that is not flat are left [`thirdJoint_of_back`, by Gemini, second reader N:check-lower-bounds].
+Let P now be a valid tape of this rank from which one call under rule 2, 3 or 5 leads to a tape of the recursive class, flat or not. Then P has at least (L+7)/3 rows [`one_call`, second reader N:read-third-call], because such a call has at most 3p−7 rows if P has p, at any rank [`class_call`]. For p ≤ 7 the call has at most p+1 rows (computed), and the longest ones known have 2p−6 for p ≥ 7. Nothing is proved for tapes that need two or more calls and lead only to tapes that are not flat, nor for tapes that do not come into the class by such calls. So this is no lower bound for all valid tapes, nor for the joint class; for the joint class only tapes that lead to a tape that is not flat are left [`thirdJoint_of_back`, by Gemini, second reader N:check-lower-bounds].
 
 ### B.9 Trees, words and rows
 
