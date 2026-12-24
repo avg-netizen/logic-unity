@@ -54,7 +54,7 @@ Modules `RoadWeakBaseKpi{Ax, Thin, Min, Main, Cap, Ffm}`, namespace `LogicUnity.
 
 - Official build of the six modules: exit 0 (`scratch/build3.log`), no `sorry`; `#print axioms` of the eight derivability theorems: propext, Classical.choice, Quot.sound.
 - **No Gemini or Dot constant.** `scratch/closure2.lean` follows all constants in types and values from each final theorem (with constructors and recursor rules) and lists those declared in a module whose name contains `Gemini` or `Dot`. The list is empty for `pi1_kt`, `pi1_cod`, `pi1_cov`, `cov_ffm_aca`, `kt_ffm_aca`, `pi1_ffm`, `cov_flm_aca`, `pi1_flm`, `ffm_of_cov`, `pi1_allKT`, `pi1_nat`, `pi1_iff`, `pi1_aca`; no constant was missing (`scratch/closure2.log`). Control: for a theorem of `GeminiFiniteProofL1` the script lists it. The sources of the project modules that are used do not mention Gemini either, except for the remark in `KpiMain`. **Such modules are imported, though not used**: `RoadWeakBaseFinTree` imports `GeminiFiniteProof*` for a section on ℕ. `KpiAx`, `KpiThin`, `KpiMin` import none.
-- Kernel replay (leanchecker): not finished at this commit; it waits for the machine.
+- Kernel replay (leanchecker) of the six modules, after the last build: exit 0 for all (`scratch/replay.log`, `scratch/replay2.log`).
 
 ## 5. Texts for the pages (old → new; not applied)
 

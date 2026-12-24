@@ -1,0 +1,5 @@
+RoadWeakBaseKpiAx: exit 0, peak 2860 MB, 381 s, 12:47
+RoadWeakBaseKpiThin: exit 0, peak 2855 MB, 6 s, 12:47
+RoadWeakBaseKpiMin: exit 0, peak 2861 MB, 16 s, 12:47
+RoadWeakBaseKpiMain: exit 0, peak 3896 MB, 6 s, 12:47
+END 12:47: 4 modules exit 0, 0 other
