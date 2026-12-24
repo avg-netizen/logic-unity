@@ -16,7 +16,7 @@ So "provable in RCA₀" now needs no step by hand for these statements.
 
 1. **No derivation is written down.** They exist by the completeness theorem. The proof gives no derivation and no bound for its length.
 2. **The proof that they exist is a proof in Lean, not in RCA₀.** It uses classical logic, choice and all that the models are built from. It is not a formalization of the arguments inside RCA₀.
-3. The statements are the sentences of `formal-sentence`, with the limits given there: names only, no points of iterates; three facts on closed sets are left out of `levelSent`; the long sentences are readable only in the layer with additional terms.
+3. The statements are the sentences of `formal-sentence`, with the limits given there: names only, no points of iterates; four facts on closed sets are left out of `levelSent`, among them the representation theorem `rep_names`; the long sentences are readable only in the layer with additional terms.
 4. The axioms of RCA₀ were compared with Simpson's book from memory. His calculus was not compared; for a complete calculus the choice does not change what is derivable.
 5. Nobody else has read the modules.
 

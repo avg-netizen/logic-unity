@@ -22,8 +22,8 @@ In the first three rows the left side is one sentence, `rangeSent` or `collSent`
 3. The translation is proved correct in models of RCA₀ only. Outside them the sentences have a meaning, but not the intended one. All results are over RCA₀.
 4. `Bdd` is narrow as a syntax: only ¬, ∧ and ∀x<t. A formula with ∃x<t is `∼∀x<t ∼`; with ≤ one writes < t+1. The literal `bex` is not `Bdd`, only equivalent to such a formula. For the axioms this makes no difference, by `rca_iff`.
 5. `⊢*` speaks about models with numbers in one universe; the theorems hold for each universe. That the universe does not matter (Löwenheim, Skolem) is not proved.
-6. `levelSent` leaves out: the closed set around a finite one has no new seeds; the shift is unique; good orders. These stay [Lean] as statements about models. Points of iterates do not occur, only names.
-7. The axioms were compared with Simpson's book from memory.
+6. `levelSent` leaves out: a tuple of names is closed iff it is a copy of a datum (`rep_names`, the representation theorem; `repX` says only that every finite sequence lies in a copy); the closed set around a finite one has no new seeds; the shift is unique; good orders. These stay [Lean] as statements about models. Points of iterates do not occur, only names.
+7. The axioms were compared with Simpson's book from memory; the second reader compared them with the text of chapter I (`audit-sentences`).
 
 ## 3. The language, and why my own
 
