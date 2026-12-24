@@ -6,14 +6,11 @@ import LogicUnity.CrossRepo.RoadCrossRootComposeREntry
 import LogicUnity.CrossRepo.RoadCrossRootComposeRRun
 import LogicUnity.CrossRepo.RoadCrossRootDigitsRun
 import LogicUnity.CrossRepo.RoadCrossRootEpsNext
-import LogicUnity.CrossRepo.RoadCrossRootEpsZetaNames
-import LogicUnity.CrossRepo.RoadCrossRootNamesCtoAWide
-import LogicUnity.CrossRepo.RoadCrossRootNamesPhiOm
-import LogicUnity.CrossRepo.RoadCrossRootNamesMoreMain
 import LogicUnity.CrossRepo.RoadCrossRootFastWalk
 import LogicUnity.CrossRepo.RoadCrossRootGenIff
 import LogicUnity.CrossRepo.RoadCrossRootLeafEx
 import LogicUnity.CrossRepo.RoadCrossRootLeastFour
+import LogicUnity.CrossRepo.RoadCrossRootLimitEntriesNames
 import LogicUnity.CrossRepo.RoadCrossRootMainOrdParMain
 import LogicUnity.CrossRepo.RoadCrossRootMainOrdSysDefin
 import LogicUnity.CrossRepo.RoadCrossRootMainStage
@@ -24,11 +21,16 @@ import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeIter
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreeLev
 import LogicUnity.CrossRepo.RoadCrossRootMainStageThreePat
 import LogicUnity.CrossRepo.RoadCrossRootMixEx
+import LogicUnity.CrossRepo.RoadCrossRootNamesMoreMain
+import LogicUnity.CrossRepo.RoadCrossRootNamesOrdELaw
+import LogicUnity.CrossRepo.RoadCrossRootNamesPhiOm
 import LogicUnity.CrossRepo.RoadCrossRootOpsCountNf
 import LogicUnity.CrossRepo.RoadCrossRootOpsCountNine
 import LogicUnity.CrossRepo.RoadCrossRootOpsHighOrd
 import LogicUnity.CrossRepo.RoadCrossRootOpsInv
 import LogicUnity.CrossRepo.RoadCrossRootOpsTab
+import LogicUnity.CrossRepo.RoadCrossRootOrdETestComp
+import LogicUnity.CrossRepo.RoadCrossRootOrdETestOut
 import LogicUnity.CrossRepo.RoadCrossRootPlainBaseProof
 import LogicUnity.CrossRepo.RoadCrossRootPlainRootProof
 import LogicUnity.CrossRepo.RoadCrossRootPlainRunJointProof
@@ -46,14 +48,17 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoEgap
 import LogicUnity.CrossRepo.RoadCrossRootWqoOpen
 import LogicUnity.CrossRepo.RoadCrossRootWqoPlay
 import LogicUnity.CrossRepo.RoadCrossRootWqoVrow
+import LogicUnity.CrossRepo.GeminiCrossRootOmegaNonIsolated
+import LogicUnity.CrossRepo.GeminiCrossRootRestDecided
+import LogicUnity.CrossRepo.GeminiCrossRootRowOrderMonotone
 /-!
 # Root file: CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure
 
-Imports the 45 end modules of the track and proves nothing: whoever builds this file builds all 710 modules of the track, 5030 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
+Imports the 50 end modules of the track and proves nothing: whoever builds this file builds all 727 modules of the track, 5085 modules of the project in all (4 of Mixed, 98 of OneMeasure among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootNamesBridge`.
+**By other agents.** Imported by name, as results of their own: `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecided`, `GeminiCrossRootRowOrderMonotone` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: `GeminiCrossRootEpsBlocks`, `GeminiCrossRootEpsLevel`, `GeminiCrossRootFreeBaseVeblen`, `GeminiCrossRootNamesBridge`, `GeminiCrossRootOmegaNonIsolated`, `GeminiCrossRootRestDecide`, `GeminiCrossRootRestDecide2`, `GeminiCrossRootRestDecided`, `GeminiCrossRootRowOrder`, `GeminiCrossRootRowOrderMonotone`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 116; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppMovingJumpValuation AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus CoiterateSmallMeasures CompilerUniformJump
@@ -75,6 +80,6 @@ RnSigmaRefutation RnSmallVeblenOrdinal RnWilken2018Independence SubtlePlainGamma
 UnitForestCofinalBound UnitForestNumericCalls UnitForestNumericComparator UnitForestNumericNormalization UnitForestReifier
 UnitNotationCompilerPowOmega WeakbaseOrdinalFreeHelpers WeakbaseRca0Audit WilkenBridgeFullBelowBHO WilkenBridgeRelativeFirstBand
 WilkenBridgeRelativeGammaZero WilkenBridgeRelativeSvoAndLvo
-* Dot, 421, by the first word: DotWilken* 246, DotCone* 37, DotRelative* 35, DotLink* 26, DotCross* 22, DotCompiler* 17, DotAnswer* 10, DotSecond* 9, DotBuchholz* 8, DotDouble* 6, DotBetween* 2, DotMeasure* 2, DotJoint* 1.
+* Dot, 451, by the first word: DotWilken* 246, DotCross* 52, DotCone* 37, DotRelative* 35, DotLink* 26, DotCompiler* 17, DotAnswer* 10, DotSecond* 9, DotBuchholz* 8, DotDouble* 6, DotBetween* 2, DotMeasure* 2, DotJoint* 1.
 Full lists: `through.txt` beside the program.
 -/

@@ -6,8 +6,8 @@ import LogicUnity.CrossRepo.RoadWeakBaseFnlStd
 import LogicUnity.CrossRepo.RoadWeakBaseGtsStd
 import LogicUnity.CrossRepo.RoadWeakBaseGtzCtl
 import LogicUnity.CrossRepo.RoadWeakBaseGtzHilStd
-import LogicUnity.CrossRepo.RoadWeakBaseKcnSen
 import LogicUnity.CrossRepo.RoadWeakBaseKrsMain
+import LogicUnity.CrossRepo.RoadWeakBaseKswSen
 import LogicUnity.CrossRepo.RoadWeakBaseLopStd
 import LogicUnity.CrossRepo.RoadWeakBaseMifStd
 import LogicUnity.CrossRepo.RoadWeakBaseNtySen
@@ -17,14 +17,15 @@ import LogicUnity.CrossRepo.RoadWeakBasePitSen
 import LogicUnity.CrossRepo.RoadWeakBaseRetDep
 import LogicUnity.CrossRepo.RoadWeakBaseSocKrs
 import LogicUnity.CrossRepo.RoadWeakBaseSynPar
+import LogicUnity.CrossRepo.GeminiWeakBaseAnyStepCover
 /-!
 # Root file: RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)
 
-Imports the 19 end modules of the track and proves nothing: whoever builds this file builds all 297 modules of the track, 3841 modules of the project in all (6 of Mixed, 101 of OneMeasure, 478 of CrossRoot among them).
+Imports the 19 end modules of the track and proves nothing: whoever builds this file builds all 299 modules of the track, 3844 modules of the project in all (6 of Mixed, 101 of OneMeasure, 478 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: `GeminiFiniteProofL1`, `GeminiFiniteProofL2`, `GeminiFiniteProofS2`, `GeminiFiniteProofWired`.
+**By other agents.** Imported by name, as results of their own: `GeminiWeakBaseAnyStepCover` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: `GeminiFiniteProofL1`, `GeminiFiniteProofL2`, `GeminiFiniteProofS2`, `GeminiFiniteProofWired`, `GeminiWeakBaseAnyStepCover`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 95; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus ConeBuchholzLevels ConeBuchholzLower ConeBuchholzNCardinal

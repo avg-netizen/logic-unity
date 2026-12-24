@@ -9,6 +9,9 @@ for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','lean/LogicUn
         m=p[5:-5].replace('/','.'); mods[m]=re.findall(r'^(?:public )?import (LogicUnity\.\S+)',open(p,errors='replace').read(),re.M)
 prod=json.load(open('lanes/main/agents-2026-12-23/check-gemini-3/scratch/gemini-list.json'))   # module -> notes; from gemini.py, 24 December
 tr=[('WeakBase','RoadWeakBase','RCA₀ (`lanes/main/weak-base/EXPOSITION.md`)'),('Mixed','RoadMixed','Mixed (`lanes/main/mixed/EXPOSITION.md`)'),('TrackA','RoadCrossRootMainTrack','Track A (`lanes/main/track-a/EXPOSITION.md`)'),('OneMeasure','RoadCrossRootMain(Coit|Meas|Bench|Plain)','stage 3, one measure (`lanes/main/stage-3/EXPOSITION.md`)'),('CrossRoot','RoadCrossRoot','CROSS-ROOT (`lanes/main/cross-root/EXPOSITION.md`), without the modules of Track A and of one measure')]
+# Filed results by Gemini, statements checked by one of ours, that no module of ours imports (added 24 December, integrate-gemini-2)
+X={'WeakBase':['GeminiWeakBaseAnyStepCover'],'CrossRoot':['GeminiCrossRootOmegaNonIsolated','GeminiCrossRootRestDecided','GeminiCrossRootRowOrderMonotone'],'TrackA':['GeminiTrackAExactTransfer','GeminiTrackAInvAndI2'],
+   'OneMeasure':['GeminiMeasLongOrders','GeminiMeasSmallClassAudit','GeminiMeasThreeMovers']}
 T={}
 for m in mods:
     if m.startswith('LogicUnity.CrossRepo.'):
@@ -23,7 +26,9 @@ def wrap(ws,w=150):
 full=[]
 for n,_,title in tr:
     ms={m for m in T if T[m]==n}; used={i for m in ms for i in mods[m]}; ends=sorted(ms-used)
-    seen=set(ends); st=list(ends)
+    xs=['LogicUnity.CrossRepo.'+x for x in X.get(n,[]) if not any('LogicUnity.CrossRepo.'+x in mods[m] for m in mods)]
+    assert all(x in mods for x in xs),xs
+    seen=set(ends+xs); st=list(ends+xs)
     while st:
         for i in mods.get(st.pop(),[]):
             if i not in seen: seen.add(i); st.append(i)
@@ -40,7 +45,7 @@ for n,_,title in tr:
 Imports the {len(ends)} end modules of the track and proves nothing: whoever builds this file builds all {len(ms)} modules of the track, {len(seen)} modules of the project in all{' ('+', '.join(f"{v} of {k}" for k,v in other.items())+' among them)' if other else ''}.
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+**By other agents.** {'Imported by name, as results of their own: '+', '.join('`'+x.split('.')[-1]+'`' for x in xs)+' (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours.' if xs else 'No module by Gemini or Dot is named here; these come in through others.'} To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
 * Gemini, by the name of the module: {', '.join('`'+s+'`' for s in gp) or 'none'}.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), {len(gn)}; a lower bound:
 {wrap(gn)}
@@ -48,7 +53,7 @@ Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run i
 Full lists: `through.txt` beside the program.
 -/
 '''
-    text=''.join(f'import {e}\n' for e in ends)+head; p=D+f'RoadRoot{n}.lean'
+    text=''.join(f'import {e}\n' for e in ends+xs)+head; p=D+f'RoadRoot{n}.lean'
     print(n,'end',len(ends),'track',len(ms),'all',len(seen),'Gemini',len(gp),'+',len(gn),'Dot',len(dt),other,'same' if os.path.exists(p) and open(p).read()==text else 'differs')
     if 'write' in sys.argv: open(p,'w').write(text)
 if 'write' in sys.argv: open('lanes/main/agents-2026-12-23/check-gemini-3/scratch/through.txt','w').write('\n'.join(full))

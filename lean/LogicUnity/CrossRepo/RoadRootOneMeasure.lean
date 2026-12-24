@@ -49,14 +49,17 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainJJump
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJMeas
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainJThm
 import LogicUnity.CrossRepo.RoadCrossRootMainPlainLong
+import LogicUnity.CrossRepo.GeminiMeasLongOrders
+import LogicUnity.CrossRepo.GeminiMeasSmallClassAudit
+import LogicUnity.CrossRepo.GeminiMeasThreeMovers
 /-!
 # Root file: stage 3, one measure (`lanes/main/stage-3/EXPOSITION.md`)
 
-Imports the 51 end modules of the track and proves nothing: whoever builds this file builds all 525 modules of the track, 3953 modules of the project in all (4 of Mixed, 480 of CrossRoot among them).
+Imports the 51 end modules of the track and proves nothing: whoever builds this file builds all 525 modules of the track, 3957 modules of the project in all (4 of Mixed, 480 of CrossRoot among them).
 Written by `lanes/main/agents-2026-12-23/check-gemini-3/scratch/roots.py`; run it again when a module is added. An end module is one that no other module of the track imports.
 
-**By other agents.** No module by Gemini or Dot is named here; these come in through others. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
-* Gemini, by the name of the module: none.
+**By other agents.** Imported by name, as results of their own: `GeminiMeasLongOrders`, `GeminiMeasSmallClassAudit`, `GeminiMeasThreeMovers` (by Gemini, statements checked by us; no module of ours uses them). All others by Gemini or Dot come in through modules of ours. To come in means that a module is imported, not that a result of the track rests on it, and building it is no reading of its statements.
+* Gemini, by the name of the module: `GeminiMeasBothOmega`, `GeminiMeasLongOrders`, `GeminiMeasSmallClassAudit`, `GeminiMeasThreeMovers`.
 * Gemini, by the author line of a note (`tracks/A-reflection-algebra/notes`), 95; a lower bound:
 AlgebraGappedShift AnswerCoreFirstChainThreshold AppFiniteCriticalAction AppFiniteLimitTransport AppFiniteMTransport AppFiniteSourceSupply
 AppSingleLevelPathBudget AppSingleLevelQiEvaluator CarlsonRankedBetaCalculus ConeBuchholzLevels ConeBuchholzLower ConeBuchholzNCardinal
