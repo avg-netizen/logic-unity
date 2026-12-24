@@ -1,0 +1,14 @@
+nativeStartSup_le_narrowSup_five : nativeStartSup ≤ RoadRankC.narrowSup 5
+'LogicUnity.CrossRepo.ReadFiveRows.all_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.ones_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.five_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.mine_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.back_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.mine_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.mine_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.direct_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.ReadFiveRows.all_as_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+width 5: 2450; with (0,1,2,x,y) after the first three rows or as third row: 578; a step other than 1,1,2: 0
+above_all: [O (GeminiRankWidthFiveCompression), startRank (GeminiRankWidthFiveCompression), startRank_mono (GeminiRankWidthFiveCompression), startRank_spec (GeminiRankWidthFiveCompression)]
+above_two: [O (GeminiRankWidthFiveCompression), startRank (GeminiRankWidthFiveCompression)]
+twin_rank: [startRank (GeminiRankWidthFiveCompression), startRank_spec (GeminiRankWidthFiveCompression)]

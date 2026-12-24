@@ -1,0 +1,9 @@
+mine 2450 2450 table 2450 same set True
+mark + in the table = has a row (0,1,2,x,y): True
+open in the table 158 with 85 without 73 ; open85 the same as those with: True
+ones, five, six, candidates among the open 85: True True True True ; six disjoint from the seven True
+without a value 156 = 5 + 151 ; with a row 83 ; open there 78 ; with a value 2294
+ranks with a row: Counter({'1': 346, '?': 85, '2': 70, '4': 28, 'w^w': 26, '3': 4, '8': 3, '256': 2, 'w^(w^w)': 2, 'e_0': 2, 'N7': 2, '>=C': 2, 'w^w*2': 1, '16': 1, 'w^(w*2)': 1, '257': 1, '5': 1, 'w^w+1': 1})
+S(2,3,4,5) 4,5,6/1 ('+', '>=C')
+S(2,3,4,5) 2,3,5,6/1 ('+', '>=C')
+lines "top" in low.txt 50
