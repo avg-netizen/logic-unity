@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootTreeEx
 /-!
 # CROSS-ROOT: what the rows of steps, words and leaves look like
 
-A step has one opening row (`OpenRow`), its first row (`Sp.tail_st`). A word refers only to its own slots
+A step has one opening row (`OpenRow`), its first row (`Sp.single`). A word refers only to its own slots
 (`word_ref`). A row list read by a direct leaf or built from a source is the seed, or goes on after the seed with
 an ε-step and a return row (`mixed_head`, `src_head`).
 -/

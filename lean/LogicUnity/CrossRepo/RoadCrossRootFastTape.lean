@@ -3,8 +3,8 @@ import LogicUnity.CrossRepo.RoadCrossRootFastShift
 /-!
 # CROSS-ROOT: tapes with lawful row shapes are closed under the raw step
 
-`tape g n` writes the first `n` shapes as rows. `step_tape`: the raw step takes a lawful tape to
-a lawful tape. So every tape in the cone of a lawful tape is lawful.
+`tape g n` writes the first `n` shapes as rows. `copy_step`: from a copy with its entry map to the
+result of the raw step. That the raw step keeps lawful tapes lawful is `step_lawful` in `RoadCrossRootFastMove`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen.Shape
 open LogicUnity.TrackA.Raw

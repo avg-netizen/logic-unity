@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitCtbElem
 V is a family of subsets of κ, δ > κ is ample, X ⊆ L_δ[V] contains κ and witnesses for the true statements ∃y φ, φ bounded (`Sub1`). The ordinals below κ need not be in X. `imgV V X`: the family W of the collapses of the
 elements of V in X. `condensation_move`: **the collapse of X is L_d[W] for a limit d ≤ δ**, W is a family of subsets of κ' = mos X κ ≤ κ, and (X, ∈, V) ≅ (L_d[W], ∈, W).
 
-`exists_level`: for each countable P ⊆ L_δ[V] there are countable κ' < d and an elementary J : L_d[W] → L_δ[V], for all formulas, with J κ' = κ and P in its range. `EMap.ample`: if the members of `fixC κ` are unbounded in δ, then d is ample too.
+`exists_level`: for each countable P ⊆ L_δ[V] there are countable κ' < d and an elementary J : L_d[W] → L_δ[V], for all formulas, with J κ' = κ and P in its range. `EMap.long`: if the members of `fixC κ` are unbounded in δ, then those of `fixC κ'` are unbounded in d, so d is ample too (`LongC.ample`).
 -/
 
 namespace LogicUnity.CrossRepo.MainCoitPart

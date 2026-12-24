@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RealizeTapeFront
 # Laver tables and the test of a dyadic chart are computable
 
 * `value_computable`: the entry of the Laver table of size N, for all N, a, b at once.
-* `hits_computable`, `witness_isSome`: whether some word acts on a row of a chart as required. Words are replaced by the
+* `c_hits`, `witness_isSome`: whether some word acts on a row of a chart as required. Words are replaced by the
   numbers below 2^N (`shiftWord_eval`), so no encoding of words is used.
 * `check_computable`, `local_computable`: the test of a full chart and of a partial chart.
 -/

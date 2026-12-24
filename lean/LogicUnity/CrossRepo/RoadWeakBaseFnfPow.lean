@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseRcmTree
 /-!
 # WEAK BASE: powers, and a bound for the values of terms, in every model of RCA₀
 
-* `pw M t`: the power M^t, a function of the model. `pw_add`, `pw_mul`, `pw_le`, `pw_base`: its laws. `lt_pw2`: t < 2^t.
+* `pw M t`: the power M^t, a function of the model. `pw_add`, `pw_mul`, `pw_le`, `pw_base`: its laws. `lt_pw`: t + 1 ≤ M^t for M ≥ 2.
 * `mx ρ`: the largest number in the assignment ρ. `get_le`: the value of each variable is at most that. `mx_upd`.
 * **`ev_le`**: the value of a closed term t under ρ is at most (mx ρ + 2)^t.
 -/

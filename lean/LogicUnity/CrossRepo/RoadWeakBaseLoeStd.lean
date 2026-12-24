@@ -6,7 +6,7 @@ import Mathlib.SetTheory.Ordinal.Veblen
 # WEAK BASE: on ℕ the notations are exactly the Cantor normal forms below ε₀
 
 * `nf_std`: a number is a notation (`NF`) iff it is the code of a normal `ONote` of mathlib. `nLt_std`: the order is the order of the ordinals denoted.
-* `note_lt_eps`, `note_ex`: the ordinals denoted are exactly those below ε₀.
+* `repr_lt_eps`, `note_ex`: the ordinals denoted are exactly those below ε₀.
 * **`eps_type`**: the notations of the model ℕ with their order have the order type ε₀.
 -/
 

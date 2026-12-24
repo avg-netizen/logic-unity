@@ -378,7 +378,7 @@ theorem duo_left (p : Ranked P) (q : Ranked Q) (k : ℕ) : duoK t d leftS P Q p 
 theorem duo_left_hardy {a b : CNam} (p : Cn P a) (q : Cn Q b) (k : ℕ) : duoK 0 0 leftS P Q ⟨_,p.2⟩ ⟨_,q.2⟩ k = hardy b (hardy a k) := by
   rw [duo_left,run_name p.1 p.2,run_name q.1 q.2]
 
-/-- **Left first and the literal sum.** The tape `inflate U D` (rank of `U` plus rank of `D`, `rank_inflate`) has the same run as "first `base++D`, then `U`". No condition on absorption. -/
+/-- **Left first and the literal sum.** The tape `inflate U D` (rank of `U` plus rank of `base++D`, `add_isolated`) has the same run as "first `base++D`, then `U`". No condition on absorption. -/
 theorem duo_left_sum {U D : Pat} (u : Valid U) (s : Stable U) (ru : Ranked U) (v : Valid (base++D)) (iso : Isolated D) (rd : Ranked (base++D))
     (r : Ranked (inflate U D)) (k : ℕ) : duoK t d leftS (base++D) U rd ru k = runK t d (inflate U D) r k := by
   rw [duo_left,run_sum u s ru v iso rd r k]

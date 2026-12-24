@@ -8,7 +8,7 @@ Fix the largest step `L` of a word, with function `G`, over a base of rank `z`. 
 that the rank `r` lies in the window of `G` with number `α` above `z`.
 `top_pass`: a word in `L` that adds `β` moves the window from `α` to `α+β`.
 `low_pass`: a word in a step whose function fixes the points of `G` stays in the window.
-`Pass` is closed under concatenation, repetition and closing. `pass_close`, `pass_inner`: the
+`Pass` is closed under concatenation, repetition and closing. `Pass.close`, `Pass.inner`: the
 rank of a closing or interior row over such a word is decided by the parts in `L` alone.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

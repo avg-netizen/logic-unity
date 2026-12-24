@@ -2,7 +2,8 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoTop
 /-!
 # CROSS-ROOT: the amount program finds every amount
 
-`Wd.comp`: a word of the class with an amount has a canonical form with the same rows, and `Co.am` gives the same amount for it.
+`Comp`: what is proved of a word of the class with an amount: it has a canonical form with the same rows, and `Co.am` gives the same amount for it.
+Here are the steps; the induction is `comp` in `RoadCrossRootWqoFind`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

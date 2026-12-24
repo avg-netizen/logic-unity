@@ -12,7 +12,7 @@ Two closures are treated at once: `Cls true` is `Cl` (closed under the parts of 
 * `cp_of_copy`, `cp_typ`: **the copies of these patterns are exactly the closed finite sets**, listed in increasing order, in every iterate. `typ_unique`: each
   is a copy of one pattern only.
 * `Iso`, `iso_iff`: **two closed sets are copies of the same pattern if and only if they are isomorphic** for the eight relations.
-* `least_cls`: the pattern of a closed set has a least copy.
+* `least_ca`: the pattern of a closed set has a least copy.
 * `srt`, `hs`: the least closed set of a list of names, in increasing order, as a primitive recursive function of the names.
 -/
 

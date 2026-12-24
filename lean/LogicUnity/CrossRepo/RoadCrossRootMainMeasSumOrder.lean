@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumGame
 # The ordinals below θ with order and addition, and the club filter
 
 θ is a regular uncountable cardinal. `sumRel n`: the relations between n ordinals below θ that respect the
-types for some number of moves. Among them are < and the graph of + (`lt_mem`, `add_mem`), and they are closed under
+types for some number of moves. Among them are < and the graph of + (for +: `add_mem`), and they are closed under
 Boolean operations, change of variables and quantifiers, so all relations with a first order definition from
 < and + without parameters are among them.
 * `generic`: for almost all x the type of (s, x) depends on the type of s only.

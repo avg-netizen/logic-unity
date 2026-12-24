@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseOccSen
 /-!
 # WEAK BASE: the restriction theorem without named maps, as sentences derivable in RCA₀
 
-* `fPts`, `fTyp`, `fMin`, `fLea`, …: the notions of `RoadWeakBaseRes{Typ,Up}` as formulas, each with a theorem `sat_…`.
+* `fPts`, `fTyp`, `fMinP`, `fLea`, …: the notions of `RoadWeakBaseRes{Typ,Up}` as formulas, each with a theorem `sat_…`.
 * `resSent m`, for each number m: "for every set Θ there is a finite list T of elements of Θ such that over every well-order the minimal tuples of m points with type in Θ are the least tuples of the types in T, and each tuple of m points with type in Θ is above one of these". The numeral of m stands in the sentence.
 * `owoSent`: "the names over the numbers, in their order, are a well-order": WO(ω^ω).
 * **`res_prv`**: for each m ≠ 0, RCA₀ proves `owoSent ↔ resSent m`. So RCA₀ proves that the sentences `resSent m`, m ≠ 0, are equivalent to each other (`res_prv_two`).

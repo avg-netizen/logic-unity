@@ -11,7 +11,7 @@ A name is a base and a finite list of exponents: `(some i, [k₁, …, kₘ])` s
 * `nlt`: the comparison. `nlt_iff`: it is right in every iterate along every linear order of the indices.
 * `nf_primrec`, `nlt_primrec`: both are primitive recursive if the index order is.
 * `named_iff_free`: the points with a name are the points without parameters.
-* `ev_map`: a map of the indices acts on names by renaming the seed.
+* `ev_ren`: a map of the indices acts on names by renaming the seed.
 -/
 
 namespace LogicUnity.CrossRepo.MainMeasCalc

@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasExpComp
 # Finitely many relations: products with a point as the second factor
 
 Three relations on the points of the iterates of (order, addition), next to x < y, x + y = z, "closed", x = 1 and "indecomposable":
-* `Mark y`: y is one of the points ω, ω^ω, ω^(ω²), …, that is ω^(ω^j) for some j (see `mark_iff` in `MainMeasFinMean` for a description without j);
+* `Mark y`: y is one of the points ω, ω^ω, ω^(ω²), …, that is ω^(ω^j) for some j (see `mark_iff` in `RoadCrossRootMainMeasFinNeed` for a description without j);
 * `Next x y`: x and y are consecutive points of 1, ω, ω^ω, ω^(ω²), …;
 * `Tim x m y`: m is a mark and x·m = y.
 

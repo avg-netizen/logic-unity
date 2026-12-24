@@ -10,7 +10,7 @@ filter of a positive set S is N ⊓ 𝓟 S, the sets that contain S up to N.
 * `NormalFilter.answers`: if `Pos N` is distributive for |Ω| many open dense sets, then `Answers Ω δ` for all δ with at most |Ω| elements.
 * `exists_level_ideal`: so for an uncountable κ with such an ideal there are an ample δ, κ < δ < κ⁺, and V with `NormalAt V κ δ` and
   well-founded iterates along all well-orders.
-* `NormalFilter.distrib_of_dense`: a dense family of positive sets that is closed under descending sequences of length < κ⁺ is enough;
+* `distrib_of_dense` (`RoadCrossRootMainCoitGameClosed`): a dense family of positive sets that is closed under descending sequences of length < κ⁺ is enough;
   but under 2^κ = κ⁺ it gives a normal measure on all subsets (`NormalFilter.measure_of_dense`).
 * `of_measure`, `distrib_of_measure`: a normal measure is a special case. `measure_iff_atom`: there is a normal measure iff some normal
   ideal has an atom.

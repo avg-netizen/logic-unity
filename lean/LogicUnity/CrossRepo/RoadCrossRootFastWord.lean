@@ -4,8 +4,8 @@ import LogicUnity.CrossRepo.RoadCrossRootUniqRead
 /-!
 # CROSS-ROOT: the readers of a word do not depend on their fuel
 
-`wordT_fuel`: for more fuel than rows the answer is `wordV`. `ASpec`, `TSpec`: a list that holds the answers of `rdA`, `rdT` for all
-depths and all numbers of rows at once.
+`wordT_fuel`: for more fuel than rows the answer is `wordV`. `Holds l g`: the list `l` holds the answers of `g` at all
+places at once.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

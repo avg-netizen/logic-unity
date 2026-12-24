@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseCltOcc
 /-!
 # WEAK BASE: the shifts are recovered, in every model of RCA₀
 
-`Shf D σ`: the renaming of the seeds in D by σ, with the marks unchanged, as a relation between names. For an increasing map σ this is the graph of a function on names (`shf_ex`, `shf_uniq`), the shift of names.
+`Shf D σ`: the renaming of the seeds in D by σ, with the marks unchanged, as a relation between names. For an increasing map σ this is the graph of a function on names (`shf_uniq`), the shift of names.
 
 * `rec_names`: **a function g of the model sends copies of patterns to copies of the same patterns if and only if it is the shift of names by an increasing map σ of the model**, along any two linear orders. σ is read off from g at the seeds; the marks are fixed by one Σ⁰₁ induction.
 -/

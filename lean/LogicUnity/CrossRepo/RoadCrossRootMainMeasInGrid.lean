@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasInSum
 point. Names are pairs (j, a): the a-th next element of the j-th point; for j = 0 of ⊥. `sgrid_greedy`: they name greedy copies of words
 over the colour "point?"; `sgrid_le`: they are compared lexicographically.
 
-`Sys`: an ordered sum in which the indecomposable elements form such an order. `sys_occ`, `sys_least`: decomposed patterns occur iff there are
+`Sys`: an ordered sum in which the indecomposable elements form such an order. `sys_least`: decomposed patterns occur iff there are
 enough points, and their least copies are finite sums of named elements; the names depend on the pattern only. `sys_agree`: so the values of names are
 ordered in the same way in all systems. `least_good`: least copies of words exist only along good index orders.
 -/

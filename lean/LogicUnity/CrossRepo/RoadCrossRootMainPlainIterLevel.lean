@@ -8,7 +8,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMoreProof
 
 `fun_name`: a function f of n variables on κ in L_δ[V], in curried form, is a function G : κⁿ → L_δ[V] whose graph is in L_δ[V]; its value at the points κ_b₁, …, κ_bₙ, computed in the
 iterate, is the class of s ↦ G(s(b₁), …, s(bₙ)). `name_fun`: each such G comes from an f. `largeN_iff`: "for almost all x₁, …, for almost all xₙ" is the product measure of the library.
-`dsit_at`: **the iterate of the library along W is an iterate**. `iterD_at`: the same for the system.
+`dsit_at`: **the iterate of the library along W is an iterate**. `dsys_at`: the same for the system.
 -/
 
 namespace LogicUnity.CrossRepo.PlainMeas

@@ -10,7 +10,7 @@ they are `leafG`, `smallG` at every budget. `readL` is the text of `readT` (`Tre
 leaf readers as arguments.
 
 * `treeT U`: the total reader. **`treeT_eq`**: `treeT U = treeD (budget U) U`.
-* `descT`: `treeT` after a try with the fast reader. **`descT_iff`**, `descT_complete`.
+* `descT`: `treeT` after a try with the fast reader. **`descT_iff`**, `descT_of`, `descT_class`.
 * **`Decidable (TreeBase U)`**, by a run of `descT`.
 -/
 

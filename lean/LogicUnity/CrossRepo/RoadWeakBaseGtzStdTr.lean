@@ -8,7 +8,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseGtzDrv
 
 * `tT`, `tF`: the translation of terms and formulas. ⊥ ↦ 0 ≠ 0, A → B ↦ ¬A ∨ B, ∀ ↦ ∀. A variable is given by an environment: for each number k of quantifiers passed, a code. `lv l`: the variable bound by quantifier number l.
 * `ins_tF`: a term in place of the outermost open variable, on codes. `tF_subst`, `tF_relabel`, `tF_toFormula`: mathlib's operations.
-* `co`, `op`, `cl`: the code of a formula; of A(x) with x open; of A(c) for a code c. **`co_inst`, `op_next`, `ins_op`**: these agree with `inst` and `next` of `UsualPa`.
+* `co`, `op`, `cl`: the code of a formula; of A(x) with x open; of A(c) for a code c. **`co_inst`, `cl_next`, `ins_op`**: these agree with `inst` and `next` of `UsualPa`.
 * `fm_tF`, `oc_tF`, `ng_ng_tF`: codes are formulas of PAT, only free variables occur, ¬¬A = A.
 
 Everything in every model of RCA₀.

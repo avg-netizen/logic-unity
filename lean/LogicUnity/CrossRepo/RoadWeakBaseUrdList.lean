@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseRstMore
 * Parts of lists: `app_as`, `app_cl`, `app_inj`, `tak_app`, `drp_app`.
 * `fe r`, `ff r`: the first and the fourth entry of a row. `Wr r`: r is a row with a list of entries. `Gr r`: moreover r is not of the form (0,·,·,3,…).
 * `All G Z`: Z is a list, and each row of it has G. `Wt = All Wr`, `Gd = All Gr`.
-* The renamings: what they do with the first and the fourth entry (`nth_act`, `fe_rel`, `fe_up`), and that `tunr`, `tdn` undo `trel`, `tup` on tapes of rows (`unr_rel`, `dn_up`).
+* The renamings: what they do with the first and the fourth entry (`nth_act`, `fe_rrow`, `ff_rrow`), and that `tunr`, `tdn` undo `trel`, `tup` on tapes of rows (`unr_rel`, `dn_up`).
 -/
 
 universe u

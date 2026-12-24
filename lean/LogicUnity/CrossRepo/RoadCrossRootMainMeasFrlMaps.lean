@@ -9,8 +9,8 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasFrlRep
   u.** Nothing about order, indecomposable points or ω has to be assumed. `move_exists`: every such pair gives a map. `move_relf`: it keeps all seven relations, true and
   false. `move_unique`: h and the values of u are determined by the map.
 * `cl_moves_iff`: the same for the maps that carry copies of finite sets that are closed in the sense of `MainMeasPcl`, with the relations of `MainMeasPcl` except "closed".
-* `no_least`: with these relations the closed set {0, 1, ω, κ, κ'} has **no least copy**, in any world.
-* `open_copy`: the closed set {0, 1, ω, κ} has the copy {0, 1, ω, κ^ω}, which is not closed in the sense of `MainMeasPcl`.
+* `no_least` (`RoadCrossRootMainMeasFrlLeast`): with these relations the closed set {0, 1, ω, κ, κ'} has **no least copy**, in any world.
+* `not_closed_copy` (`RoadCrossRootMainMeasFrlLeast`): the closed set {0, 1, ω, κ} has the copy {0, 1, ω, κ^ω}, which is not closed in the sense of `MainMeasPcl`.
 -/
 
 namespace LogicUnity.CrossRepo.MainMeasFrl

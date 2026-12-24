@@ -7,7 +7,7 @@ import Mathlib.Order.WithBot
 
 `Pw A`: the finite nonincreasing lists over A in the lexicographic order. This is the order ω^A of the literature on well-ordering principles; A is any linear order.
 
-* `Pw.map`, `Pw.map_lt`: an increasing map A → B gives one from ω^A to ω^B, for all linear orders.
+* `Pw.map`, `map_lt`: an increasing map A → B gives one from ω^A to ω^B, for all linear orders.
 * `Onto φ β`: φ is increasing and its values are exactly the ordinals below β. `Onto.pw`: then `Pw A` is mapped in this way onto ω^β. `Onto.prod`: the same for the
   lexicographic product with a new least element, onto β·(1 + γ).
 * `type_pw`: **for a well-order A the order type of `Pw A` is ω^(type A)**.

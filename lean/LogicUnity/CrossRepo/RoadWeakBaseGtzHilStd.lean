@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseGtzStdTru
 /-!
 # WEAK BASE: the coded system and the usual Peano arithmetic on mathlib's formulas
 
-* `rF`: the code of one of mathlib's formulas, with → as `Im` and ⊥ as `Fa`; `rc φ` for a formula, `ro φ` for A(x) with x open. `tr_rF`: its translation to PAT is the code `tF` of `RoadWeakBaseGtzStdTr`.
+* `rF`: the code of one of mathlib's formulas, with → as `Im` and ⊥ as `Fa`; `rc φ` for a formula, `ro φ` for A(x) with x open. `tr_rF1`: its translation to PAT is the code `tF` of `RoadWeakBaseGtzStdTr`.
 * `tr_inj`: different usual codes have different translations. So `rc_inst`, `ro_next`, the codes of A(t) and A(Sx), follow from what is known for `tF`.
 * **`pa_hder`**: in every model of RCA₀, if `UsualPa.PA φ`, there is d with `HDer d` and `fml d` = `rc φ`.
 * On ℕ: `rF_surj`, every usual code is the code of a formula; `rF_inj`, of one formula only.

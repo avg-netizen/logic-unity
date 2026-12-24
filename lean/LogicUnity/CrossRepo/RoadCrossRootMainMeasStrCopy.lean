@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchSheDef
 
 No statement here needs a well-order. D is a pattern that satisfies the list `Ax`, X a linear order.
 
-* `copy_fs`, `rx_copy`: a tuple is a copy of D iff it is increasing and has the structure of D; the computed tuple `rx` is a copy.
+* `copy_fs`, `copy_of_fs`: a tuple is a copy of D iff it is increasing and has the structure of D; the computed tuple `rx` is a copy (`rx_strict`, `rx_fs`).
 * `le_all`: **a copy is determined by its seeds and its marks, in an increasing way**: if the seeds and the marks of one copy are at most those of another, all points are.
   `eq_all`: the same with equality.
 * `nu_low`: the marks of `rx` are the least possible ones.

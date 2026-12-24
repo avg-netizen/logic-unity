@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitMnyMain
 /-!
 # When κ⁺ of L[V] is κ⁺, and how many there can be
 
-* `onto_of_rel`: if every relation on κ is in L[V], then κ⁺ of L[V] is κ⁺. So the condition of `disagree_full` follows from the condition of `disagree_succ`.
+* `plus_full`: if every relation on κ is in L[V], then κ⁺ of L[V] is κ⁺. So the condition of `disagree_full` follows from the condition of `disagree_succ`.
 * `family_inj`: in a family as in `disagree_plus`, over any linear order I, the sets y i are different subsets of κ in L[V]. So **I has at most as many elements as L[V] has subsets of κ**.
 -/
 

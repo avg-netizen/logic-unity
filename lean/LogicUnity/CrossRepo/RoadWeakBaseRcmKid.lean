@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseRcmWord
 
 * `Good W h t`: the rows W are well formed, and t is read from the last piece that names the first row, at the level h (`Rt`).
 * `IsL.cases`: the names and first entries of the rows of L(m); `IsL.lv`: the level of m.
-* **`kid_rd`**: the tree read from a kid row.
+* **`Blk.rd`**: the tree read from a kid row.
 -/
 
 universe u

@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsGrowPart
 
 /-! # Numbers of names and several tapes: proofs
 
-`rows_iff`: the plain number of rows is `CNam.rowsC`. `count_eq`: the plain count is `numU`. `play_iff'`: the plain plays are `PlayT 0 0`. `countResults` proves all statements of
+`rows_iff`: the plain number of rows is `CNam.rowsC`. `count_eq`: the plain count is `numU`. `play_lib`, `lib_play`: for tapes in the chain the plain plays are `PlayT 0 0`. `countResults` proves all statements of
 `RoadCrossRootPlainRunNames`. -/
 set_option maxRecDepth 4000
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainCount

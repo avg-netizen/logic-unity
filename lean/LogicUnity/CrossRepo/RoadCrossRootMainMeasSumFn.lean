@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasSumDef
 
 `tv L`: the ordinal ω^δ₁ + … + ω^δₘ for a list of names δᵢ < ω^ω. These are exactly the ordinals below ω^(ω^ω)
 (`tv_lt`, `exists_tv`). For each of them x ↦ x·c is a function of the structure (`mul_fn`), and so is the
-difference (`sub_fn`). `plus_block`: a function of the structure is, at almost all (s, x), of the form x·c + g(s), with
+difference (`sub_fn`). `coeff`: a function of the structure is, at almost all (s, x), of the form x·c + g(s), with
 c < ω^(ω^ω) and a function g of the structure.
 -/
 

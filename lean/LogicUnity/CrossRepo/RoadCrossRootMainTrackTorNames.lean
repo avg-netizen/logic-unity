@@ -10,7 +10,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainTrackChainFamily
   pattern.** So order and relations are read from diagrams; the relations `Site.one` and `Site.two` only write them down by cases.
 * `site_map`: the rule moves the names. `one_map`, `two_map`, `map_lt`: every order embedding preserves and reflects the order and both relations.
   `site_supp`: supports, with at most one point.
-* `site_wf`: over a well-order the names are well-ordered.
+* `Site.wf`: over a well-order the names are well-ordered.
 * `ord_onto`: over ℕ the names are the ordinals below the end of the marks and the n+2 ordinals of the end chain; `ord_rel`: with their order, R₁ and R₂.
 -/
 

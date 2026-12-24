@@ -3,8 +3,8 @@ import LogicUnity.CrossRepo.RoadMixedRowsForest
 /-!
 # Covering of canonical Mixed tapes by a map of row positions, part 5: maps of positions are maps of forests
 
-`fl d F`: the rows of the forest F with depth and label, the roots at the depth d. **`inc_iff`**: a map of positions (`IsMap`) from `fl 0 F` to `fl 0 G` exists iff `Inc true F G`,
-if no root of F has a direct label. With the test `incB` for `Inc` the relation of part 1 is decidable on such rows.
+`fl d F`: the rows of the forest F with depth and label, the roots at the depth d. **`map_iff`**: a map of positions (`IsMap`) from `fl 0 F` to `fl 0 G` exists iff `Inc true F G`,
+if F and G have one root each and its label is `n`. `Inc` is decidable (`RoadMixedRowsProg`).
 -/
 
 set_option autoImplicit false

@@ -7,7 +7,7 @@ A descending sequence G of notations with lengths at most h(i) = 2^(k^(i+1)) giv
 
 * `fl p q`: the filler ω·(p+1) + (q+1). `sf r a`: the notation ω²·a + r, for r a filler. `lw_sf`: its length is at most 3·lw a + lw r. **`cN_sf`**: two such notations are compared first by a, then by r.
 * `stp`: the step on the numbers (t, i, p, q): q falls by 1; at q = 0, p falls by 1 and q becomes as large as the length allows; at p = q = 0 the next i starts with p = h(i+1).
-* `Inv`: the invariant. `inv_stp`: it is kept.
+* `Inv`: the invariant. `inv_q`, `inv_p`, `inv_i`: each kind of step keeps it.
 * **`slow`**: the slow descent.
 -/
 

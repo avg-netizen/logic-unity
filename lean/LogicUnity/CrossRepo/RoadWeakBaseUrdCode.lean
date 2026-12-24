@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseUrdParse
 # WEAK BASE, unique reading, part 6: print(p) is a canonical code, for every legal source p of every model of RCA₀
 
 * `leg_can`: the canonical source of a legal source is legal.
-* **`parse_value`**: the parser is defined at Stem ++ R₀(p), and returns a source with the value of p. **`cod_print`**: print(p) is a canonical code. `srt_print`: the source of print(p) has the canonical source can p.
+* **`parse_value`**: the parser is defined at Stem ++ R₀(p), and returns a source with the value of p. **`cod_print`**: print(p) is a canonical code. `can_print`: the source of print(p) has the canonical source can p.
 * `cod_iff`: the canonical codes are exactly the tapes print(p), p legal. `cLt_print`: their order is the order of the sources.
 Parts 4 and 5 are used; no rank occurs.
 -/

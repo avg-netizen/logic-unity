@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoZnote
 
 * `script_read`: a script whose sum costs as much as its letters is `Cl` and is read as this sum.
 * **`mix_read`**: if the plain tape of the compiled expression of a legal `Mixed` diagram is as long as the diagram, then the shape is read as this expression.
-* `Can`: the shapes on which the reading is monotone; `mix_can`.
+* `Can`: the shapes on which the reading is monotone. That `p.shape` is one of them is the second part of `mix_read`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

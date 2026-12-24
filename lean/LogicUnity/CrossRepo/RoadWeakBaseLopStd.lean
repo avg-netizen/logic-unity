@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.PointerCoverTypeNode
 # WEAK BASE: on ℕ the notations with the ternary Veblen function have the order type φ(1,0,0,0), those with the binary function Γ₀
 
 * `ev`: the ordinal of a notation, ev(φ(a,b,c) + r) = φ(ev a, ev b, ev c) + ev r; `tri a b c` is φ(a,b,c) of the library.
-* `cV_ev`: on normal forms the comparison is the comparison of the ordinals. `ev_lt_gate`, `ev_ex`: the values are exactly the ordinals below φ(1,0,0,0); with `Z1` exactly those below Γ₀ (`ev_lt_gam`, `zo_of_lt`).
+* `cV_ev`: on normal forms the comparison is the comparison of the ordinals. `ev_lt_top`, `ev_ex`: the values are exactly the ordinals below φ(1,0,0,0); with `Z1` exactly those below Γ₀ (`ev_lt_gam`, `zo_of_lt`).
 * **`phi_type`**, **`gam_type`**: the order types.
 -/
 

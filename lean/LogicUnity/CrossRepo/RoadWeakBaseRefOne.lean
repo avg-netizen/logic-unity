@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseRefLow
 /-!
 # WEAK BASE: ξ ↦ β + ξ, all β, one point
 
-Points are linearly ordered, so for m = 1 the finite list has at most one type, and the theorem says that each nonempty set of points that is closed under types has a least element (`one_of_least`).
+Points are linearly ordered, so for m = 1 the finite list has at most one type, and the theorem says that each nonempty set of points that is closed under types has a least element (`least_pt`; the theorem: `reb_one`).
 
 * `Agr L B x a h`: the part of x from the place a on is not below β = B, and h is the first place where it differs from β. `add_agr`: B + z = q iff z is the part of q from this place on.
 * **`typ_one`**: what the type of one point x shows. Let A be a set of places that contains 0 and with a and `Agr L B x a h` also a + h. If x′ has the same order of its exponents and the same facts `Agr` at the places in A, it has the type of x. The other relations of the exponents of x with those of β do not matter.

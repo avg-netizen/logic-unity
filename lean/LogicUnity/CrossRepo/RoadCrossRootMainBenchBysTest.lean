@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchElfIter
 
 A calculus of finite closed sets (`Cal γ`) sees a relation R on m-tuples if R only depends on the pattern and the places of the tuple in it.
 
-* `Cal.Dep`, `Cal.dep_iff`: **this is the same as: the embeddings of γ keep and reflect R.**
+* `Dep`, `dep_iff`: **this is the same as: the embeddings of γ keep and reflect R.**
 * `Steps`: R breaks up into sizes of steps: some stage `tower n` sees R. `dep_mono`: then all later stages see it. `Steps.below`: **then each finite tuple has the same order and the same R-facts as a
   tuple below `tow n`**; `Steps.first`: so R holds somewhere below ε₀ if at all. `not_steps`: the test in the negative direction.
 * `step_add`, `tower_fix`: a step map is additive, and the maps of stage n+2 fix every ordinal below `tow n`.

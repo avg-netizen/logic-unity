@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchClosSub
 Worlds: the iterates of (order, addition) on a regular uncountable θ along a well-order. A type for m points is a pattern of closed sets with m places in it (`Ty m`); `HasTy q x`: x has the type q, that is x stands at these places of a copy of the pattern whose range is the least closed set with the points of x.
 
 * `hasTy_ex`, `hasTy_uniq`: every tuple has exactly one type. `hasTy_at`: the points at the same places of any copy, in any world, have the same type. `hasTy_shf`: the shifts keep and reflect the types.
-* `leaTy_iff`: the least tuple of an occurring type is this part of the least copy.
+* `leaTy_ex`: the least tuple of an occurring type is this part of the least copy.
 * `Srv I Θ T`: the list T serves for Θ along I. `srv_all`: a list that serves along ω serves along every well-order.
 * **`clos_list`**: for every m and every set Θ of types there is one finite set T ⊆ Θ such that in all worlds the minimal tuples with a type in Θ are exactly the least tuples of the types in T, and one of them lies below each tuple with a type in Θ.
 * **`clos_parts`**: the same with the least copies of the patterns. **`closed_parts`**: the same for a property that depends only on the pattern of a closed set around the points and their places in it, word for word the theorem `MainBenchMrp.closed_parts` for ω·ξ and β + ξ. `inTy_inv`: these properties are the sets of types.

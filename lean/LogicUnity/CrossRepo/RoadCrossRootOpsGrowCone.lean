@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsNormFin
 # CROSS-ROOT: which rows can follow a tape of a chain cone
 
 Tapes are given by their shapes `g` and a number `n` of rows. `InC g n`: the tape is in a chain cone and lawful. `Nx g n k`: the tape with one more row of shape `k` is in a chain cone.
-* **`Nx.down`**: if a row that refers to `z` can follow, then `N z` can follow. **`Nx.back`**: if `N a` can follow, then a second row like row `a` can follow.
+* **`Nx.downS`, `Nx.downF`**: if a row that refers to `z` can follow, then `N z` can follow. **`Nx.back`**: if `N a` can follow, then a second row like row `a` can follow.
 * `HeadLab`: a list of heads `T 1, …, T m` in the tape. **`Nx.lower`**: if `S (T i) z` can follow, then so can `S (T j) z` for `1 ≤ j < i`, and after it a row `K`.
 * `Nx.early`: then the tape is a proper prefix of a tape of a chain cone.
 -/

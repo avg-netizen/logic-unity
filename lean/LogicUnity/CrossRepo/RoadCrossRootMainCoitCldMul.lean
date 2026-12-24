@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitCldAgree
 /-!
 # If δ is closed, the image is closed
 
-`exists_mul`: ω·δ = δ and b·b < δ. The set of the triples ((x, y), b·x + y) with b·x + y < b·b is in L_δ[V] (`exists_H` with the bound).
+`exists_H`: the set of the triples ((x, y), b·x + y) with b·x + y < s is in the level b + ω·(s+2) of L[V], for b > 0 (used with s = b·b).
 `image_mul`: δ is closed and j keeps bounded formulas; then j(b)·j(b) ≤ j(b·b) for b < δ. `iterate_closed`: **so for closed δ the iterate of (L_δ[V], ∈, V), if it is well-founded, is a level L_δ'[V'] with closed δ'.**
 -/
 

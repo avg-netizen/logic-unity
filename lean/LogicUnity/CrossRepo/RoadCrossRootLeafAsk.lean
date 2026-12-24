@@ -8,7 +8,8 @@ import LogicUnity.CrossRepo.RoadCrossRootJointParts
 `ordZ n k` takes a budget `n` for the leaves and a depth `k`. Here the leaf budget is gone and the
 depth is searched for.
 
-* `leafF P`: the reader of a leaf, no budget. `leafF_of`: it returns whenever `leafZ n` does.
+* `leafF P`: the reader of a leaf, no budget. `leafF_sound`: what it returns is the rank. `leafF_base`,
+  `leafF_block`, `leafF_clear`: three kinds of tapes on which it returns.
 * `askF k P`: three answers. `some (some t)`: `t` is read; `some none`: every way was followed to
   its end and none reads `P`; `none`: the depth `k` was not enough.
 * `OrdL`: the closure of the tapes read by `leafF`; `OrdZ.toL`: it contains `OrdZ`.

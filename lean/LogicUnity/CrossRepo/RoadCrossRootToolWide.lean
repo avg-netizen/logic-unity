@@ -7,8 +7,8 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoYall
 * `WT`: a normal term of `OrdW` with its proof; sum, product, power, comparison. `MadeW`: what is said of its tape. **`WT.made`**: the tape is `tapeT`, or no tape of `OrdW` has this rank.
 * `ReadW P s`: `s` was read from `P`. **`canonW_made`**, **`opW_made`**, `orderW_spec`.
 * `mkO`: the first point of a step, in normal form (`mkO_spec`); with `mkI` and `mkM` this gives every epsilon number that can be typed.
-* **`Ty`**: what can be typed. `Ty.nt`: its normal term; **`Ty.nt_val`**: it has the value of what was typed. `Ty.nt_none`: it is missing only for a point whose first two arguments are not
-  epsilon numbers from the seed on.
+* **`Ty`**: what can be typed. `Ty.nt`: its normal term; **`Ty.nt_val`**: it has the value of what was typed. By its definition it is missing only if a
+  point occurs whose first two arguments are not epsilon numbers from the seed on (no theorem says this).
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

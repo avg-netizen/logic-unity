@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMixSyn
 
 `cands` lists the steps that occur at some position of a word. `mwd` reads a word relative to a
 chosen largest step. `mixD` searches bases, largest steps and words among the pieces of the tape.
-`mixD_sound`: every answer comes from a tree. `mixD_complete`: it answers on every tree whose leaf
+`mixD_iff` (`RoadCrossRootMixJoint`): every answer comes from a tree, and it answers on every tree whose leaf
 budgets are at most `n`.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

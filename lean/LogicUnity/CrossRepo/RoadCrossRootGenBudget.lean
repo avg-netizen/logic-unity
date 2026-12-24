@@ -3,7 +3,7 @@ import LogicUnity.CrossRepo.RoadCrossRootGenSyn
 /-!
 # CROSS-ROOT: a larger leaf budget keeps every reading
 
-* `firstOk_mono`, `dloop_mono`, `digitsOf_mono`, `pathLeaf_mono`: the readers of path leaves
+* `firstOk_mono`, `dloop_mono`, `pathLeaf_mono`: the readers of path leaves
   return the same result with every larger budget.
 * `expo_mono`, `leafG_mono`, `smallG_mono`: so do the leaf readers of the general closings.
 -/

@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsReachComp
 
 /-! # The covering, and tapes outside `OrdA`: agreement and proofs
 
-`cov_eps`, `cov_term`: the inductive relations are the program `Tm.ll` of the library. `covered_iff`: `Covered` is `covL`. `coveringKnown`, `outsideKnown`, `farKnown`. -/
+`eps_ll`, `term_ll`, `ll_eps`, `ll_term`: the inductive relations are the program `Tm.ll` of the library. `covered_iff`: `Covered` is `covL`. `coveringKnown`, `outsideKnown`, `farKnown`. -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore
 
 open PlainMain

@@ -93,7 +93,7 @@ theorem sat_concY (D L : Fin k) (Q : QO 𝔐) (hD : (V D).1 = Q.D) (hL : ∀ x y
     have sE : Sig0 𝔐 fun v : Fin 2 → 𝔐.N => RCA0.pair (v 0) (v 1) ∈ E.1 := by have := E.2; rdd
     exact ⟨i, j, x, y, l, a, b, (embs_feY hL sE hE _ _ (f a) (f b)).mpr (fe_singleY.mpr e)⟩
 
-/-- **`ktlY` says KT_ℓ(3)**, for the printed embedding. -/
+/-- **`ktlY` says KT_ℓ(3)**, for the embedding without the clause on trees without subtrees (`KTl 𝔐 1 three`). -/
 theorem sat_ktlY : Sat ktlY (nil (α := 𝔐.N)) nil ↔ KTl 𝔐 1 three := by
   simp only [ktlY, sat_allS, sat_imp, sat_qoX, sat_wqoX, X1, X0, Fin.cons_zero, Fin.cons_succ]
   constructor

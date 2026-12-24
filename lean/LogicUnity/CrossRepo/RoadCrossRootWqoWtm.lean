@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootOpsBlock
 `At`: epsilon numbers. `sd` is the seed, `ix c` the epsilon number with index `c`, `mv i p q c` the point number `c` of the step with stage `i`, position `p`
 and coefficient `q`. `Tm`: sums of powers of ω over them. The index `c` is any term, where a description of the recursive class (`Desc`) allows only sums of `ω^(e+f)` with
 one epsilon number `e` and `f < ε₀`.
-* `cA_spec`, `cTT_spec`: exact comparison of normal terms.
+* `cmpA_spec`, `cmpTA_spec`, `cmpT_spec`: exact comparison of normal terms.
 * `At.inj`, `Tm.inj`: normal terms with the same value are equal.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen

@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCompWideType
 
 `Wide.leafA`, `cmpC` and `Wide.cmpJ` are fast programs: they use tables of delayed values (`Thunk`), and terms `Te Ix`, `Te NA` whose letters carry proofs. Here each is equal to a program without tables and with terms `Wide.Tm`:
 
-* `wdT_eq`: the readings of a word without the table. `rdF_eq'`: the exponent of a block by `rdP`, the reader `blF` without the table.
+* `wdT_eq`: the readings of a word without the table. `rdF_plain`: the exponent of a block by `rdP`, the reader `blF` without the table.
 * `expM`, `valG`: the exponents of blocks and the terms of ranks with values in `Tm`. `expM_eq`, `valP_eq`, `valW_eq`: they are the images of `expP`, `valP`, `valW`. A normal term is determined by its value (`Tm.inj`), so it is enough that both sides are normal and have the same value.
 * `cmpC_plain`, `cmpJ_plain`: the comparisons with these terms.
 -/

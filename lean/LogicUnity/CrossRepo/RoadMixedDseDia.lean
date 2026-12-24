@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadMixedDseCharts
 A pattern is given by a list of critical names and stands for all its rows with at least three entries and an allowed step, true
 and false ones. A copy is an increasing tuple with the same rows. So every finite set of critical names counts as closed.
 
-* `dia_types`, `dia_lies`, `dia_few`: this level meets `Types`, `Lies` and `Few`.
+* `dia_types`, `dia_few`: this level meets `Types` and `Few`.
 * `dia_not_least`: **it has a pattern with a copy and no least copy.** The copies 0, 2, 3, 5, 6, 7 and 1, 2, 3, 4, 6, 7 have the
   same diagram, and no copy lies below both. No hypothesis on F.
 -/

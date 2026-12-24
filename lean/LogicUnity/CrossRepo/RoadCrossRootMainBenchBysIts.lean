@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainBenchBysTest
 /-!
 # What the points of the iterates can say
 
-* `Its.red`, `can`, `red_iso`, `points_only`: **everything that is defined from the points κ_x, their order and the maps between the iterates, applied to points, is the same for all systems of iterates**: it is a
+* `red`, `can`, `redIso`, `points_only`: **everything that is defined from the points κ_x, their order and the maps between the iterates, applied to points, is the same for all systems of iterates**: it is a
   statement about the indices and the increasing maps between them.
 * `same_truth`, `def_dep`: **a relation on the points given by a bounded formula in one iterate, with elements of L_δ[V] as parameters, depends only on the order of the points.** So already order alone sees it.
 * `moves_iff`: some map fixes κ_x and all points below, moves some point between κ_x and κ_y, and takes the points between them below κ_y, iff x + ω ≤ y. `moves_steps`: so this is a size of a step.

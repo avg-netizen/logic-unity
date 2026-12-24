@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasPrdTr
 
 Relations of the points of the iterates of (order, +, ·): `Add`, `Mul`, "indecomposable for sums" (`IndA`), "indecomposable for products" (`IndM`),
 x^m = y for a letter x and a mark m (`PwT`), "closed" (`ClT`): y < p for all x < p with x^m = y.
-* `indA_iff`, `indM_iff`: tests on names. `indM` holds for 2 and for the letters ω^(ω^f) only.
+* `indA_iff`, `indM_iff`: tests on names. `IndM` holds for 2 and for the letters ω^(ω^f) only.
 * `let_lt`, `let_eq`, `let_pw`, `let_cl`: the relations of the letters are those of their terms. Closed letters are ω and the seeds.
 * `pw_val`: `PwT` is ordinal exponentiation, for almost all samples.
 -/

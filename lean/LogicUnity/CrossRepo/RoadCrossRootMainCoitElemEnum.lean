@@ -7,7 +7,7 @@ C is an unbounded class of limit ordinals that is given by one formula in the le
 restricted to x, is an element of level σ+1 for each limit σ above its values.
 
 `fixC κ`: the closed limits e of closed ordinals with κ < e that are closed under the enumeration of all these ordinals. `fixC_ample`: they are ample.
-`fixC_unbounded`. `c1_iff`: the class is given by a certificate, in the same way as in the last module.
+`fixC_unbounded`. `FxX.fixC`, `fxX_lev`: the class is given by a certificate, in the same way as in the last module.
 -/
 
 namespace LogicUnity.CrossRepo.MainCoitPart

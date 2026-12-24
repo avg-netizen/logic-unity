@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseOmrRep
 
 On the model ℕ, for well-orders Y = (D, L) on sets of numbers with rank function φ and order type κ. The world is ω^(ω + κ) for ω·ξ over ω + Y, and ω^κ for ξ ↦ β + ξ with β < ω^κ.
 
-* `Sys.cop_core`, `Sys.least_core`: once for both maps, from the family `Sys S` of `RoadWeakBaseOmrSys`.
+* `cop_core`, `least_core`: once for both maps, from the family `Sys S` of `RoadWeakBaseOmrSys`.
 * `patM_of`, `patB_of`: the values of a closed tuple y are a copy of a pattern P of `rep S`, place by place.
 * **`copM_level`, `copB_level`**: let y be a closed tuple whose values are a copy of P. Then c is a copy of y (`CopM`, `CopB`) iff c names a copy of P. Here c is any number; that it is closed is not assumed.
 * **`leastM_true`, `leastB_true`**: under the same hypothesis c is the least copy of y (`LeastM`, `LeastB`) iff c names the least copy of P (`LeastCopy`).

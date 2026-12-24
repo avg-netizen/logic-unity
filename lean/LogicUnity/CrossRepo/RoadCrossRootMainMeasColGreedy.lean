@@ -7,10 +7,10 @@ import Mathlib.Order.WithBot
 `Greedy col start step ok v`: names s ∈ N with values v s in the order O with a new least element ⊥. From the name s the name of the next
 element with the colour c is `step s c`, if there is such an element; `ok s` says that the name s has its meaning in O.
 
-* `Greedy.least`: a word that occurs has a least copy; the value of the name `run w` (the names after all letters of w) is its last
+* `greedy_least`: a word that occurs has a least copy; the value of the name `run w` (the names after all letters of w) is its last
   point, and the names of the beginnings of w give the other points.
-* `Greedy.occ`: a word occurs iff its name is defined and `ok`.
-* `Greedy.tests`: a computable order of the names is a program that compares the points of least copies. This program does not depend on O.
+* `greedy_occ`: a word occurs iff its name is defined and `ok`.
+* `greedy_tests`: a computable order of the names is a program that compares the points of least copies. This program does not depend on O.
 * `agree_of_tests`: two worlds with a common program agree.
 -/
 

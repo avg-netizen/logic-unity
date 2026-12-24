@@ -6,7 +6,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainCoitDisPart
 `Wt V κ ξ e p`: e is long, e is the least long ordinal with p ∈ L_e[V], p consists of sets of rank < κ, and ξ is closed: what is definable in L_e[V] from κ, p and elements of rank < ξ has rank < ξ, if its rank is < κ.
 `KP V κ z`: z = (ξ, (p ∩ V_ξ, c)) for such ξ, e, p, and a program c that is true in L_e[V] at (κ, p, c).
 
-`KF`: the same as one bounded formula, over a large level (`kf_sound`, `kf_complete`).
+`KF`: the same as one bounded formula, over a large level (`bd_kf`; what it says at one level: `k1_iff` in `RoadCrossRootMainCoitDisSet`).
 -/
 
 namespace LogicUnity.CrossRepo.MainCoitPart

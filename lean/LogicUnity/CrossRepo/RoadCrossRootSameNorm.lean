@@ -4,7 +4,7 @@ import LogicUnity.CrossRepo.RoadCrossRootSameDrop
 # CROSS-ROOT: one constructor for all pointers to a cut
 
 `Wd.norm` replaces the constructors `ptr`, `nst` and `hi` by the marked cut `mk`. The rows stay the same
-(`norm_den`), described words stay described (`norm_fine`), and `norm_plain`: none of the three is left.
+(`NormOK.den`), described words stay described (`NormOK.fine`), and `norm_plain`: none of the three is left.
 -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Calc.Gen
 open Ordinal LogicUnity.TrackA LogicUnity.TrackA.Raw RawBLPWellFormed RawPointerWords

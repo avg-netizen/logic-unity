@@ -6,8 +6,8 @@ import LogicUnity.CrossRepo.RoadCrossRootWqoGapCone
 
 /-! # Agreement: the tree theorem, and the order read from the rows
 
-`tree_iff` (the trees and maps are those of the gap theorem), `goal_tape`, `kind_tape`, `level_tape`, `embeds_iff` (on the tapes reached from the chain `Embeds` is `LiftEmb`),
-`noV_iff`; `treeTheorem`, `embedsRank`, `embedsNeedsNoV`, `embedsWqo`. -/
+`treeTheorem` (the trees and maps are those of the gap theorem), `goal_tape`, `kind_tape`, `level_tape`, `embeds_iff` (on the tapes reached from the chain `Embeds` is `LiftEmb`),
+`noV_iff`; `embedsRank`, `embedsNeedsNoV`, `embedsWqo`. -/
 namespace LogicUnity.CrossRepo.RoadCrossRoot.Plain.PlainMore
 
 open PlainMain

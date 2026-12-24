@@ -5,7 +5,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainPlainMeasProof
 # Terms for the rudimentary functions
 
 `Tm`: terms for functions of one set, with constants. `val V t s`: the value at s. `rudcl_iff`: **rud_V(U ∪ {U}) is the set of the values of the terms with constants in U ∪ {U}.**
-`rud_trans`: if U is transitive, so is this closure.
+`fr_trans`: if U is transitive, so is this closure.
 -/
 
 namespace LogicUnity.CrossRepo.PlainMeas.Jh

@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasFrlRel
   indecomposable for sums its last letter l and the least q with q·l = p. Letters are not taken apart: whether a letter is a power of another one is not a matter of
   closure. `Cl.cf`: a set that is closed in the sense of `MainMeasPcl` is closed here if it contains ω.
 * `hulf v`: the least closed set around the points of v, finite and computed from names (`hulf_cf`, `hulf_least`, `exists_hulf`).
-* `cf_rd`: closed means that 0, 1, ω are in S and every point of S is 0, 1, a letter, or a sum or product of smaller points of S of the right kind.
+* `cf_of_parts`, `Cf.rf`: closed means that 0, 1, ω are in S and every point of S is 0, 1, a letter, or a sum or product of smaller points of S of the right kind.
 -/
 
 namespace LogicUnity.CrossRepo.MainMeasFrl

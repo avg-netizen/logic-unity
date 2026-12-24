@@ -9,7 +9,7 @@ it holds of F₁(s), …, Fₙ(s) for almost all s.**
 
 `SIter.map hσ : M_I → M_J` for a strictly increasing σ : I → J. `map_sat`: it keeps the truth of all bounded formulas, in both directions;
 so it keeps membership, equality, inclusion and the predicate. `map_id`, `map_comp`. `SIter.pt i`: the class of the coordinate i, the point
-κ_i. `SIter.cst x`: the class of a constant function. `startE`: along the empty order the iterate is (L_δ[V], ∈, V) (proof from audit 27).
+κ_i. `SIter.cst x`: the class of a constant function. `cst_bijective`: along the empty order the iterate is (L_δ[V], ∈, V) (proof from audit 27).
 -/
 
 namespace LogicUnity.CrossRepo.MainCoitPart

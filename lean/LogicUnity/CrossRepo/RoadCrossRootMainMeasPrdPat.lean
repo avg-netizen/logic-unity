@@ -12,7 +12,7 @@ the first letters ω^(ω^j), j < ω.
 * `wrd`, `wo`: the word of a point, a sum of products of letters of the pattern, found in n rounds.
 * `Good`: the patterns that are used: every point gets a word (the pattern is decomposed for sums and for products), the order of the letters is decided, "closed" and
   powers are for letters only, exponents are given as marks, and if there is a fact on powers then the first three points are given by
-  x 0 ^ x 0 = x 1, x 0 ^ x 1 = x 2. This says that x 0 = ω (`MainMeasPrdMin.first`).
+  x 0 ^ x 0 = x 1, x 0 ^ x 1 = x 2. This says that x 0 = ω (`LT.first` in `RoadCrossRootMainMeasPrdMin`).
 * `Stat`: order, sums, products and indecomposability of the points agree with the words. This is decided with the ranks of the letters.
 * `kv`: the numbers j of the marks ω^(ω^j) in a minimal copy.
 * `tr`: a pattern for the exponents of the letters in the old language of order, addition and x ↦ x·ω^(ω^j).

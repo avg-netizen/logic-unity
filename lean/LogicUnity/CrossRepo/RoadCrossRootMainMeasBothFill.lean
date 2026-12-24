@@ -9,7 +9,7 @@ many new ones, and a copy of Q along α that is ρ on the old seeds.
 What is added. Every gap of the copy is a sum of powers of ω. After each partial sum q, before the next power ω^e, put the seeds q + 1, q + ω, …, q + ω^e,
 and for each k < e a mover that moves q to q + ω^k and fixes q + ω^(k+1). (If e is not finite, the powers that occur in the copy are numbered.)
 Along ω all gaps are finite. Then no new mover is needed: it is enough to add all numbers below the last seed.
-`one_first`, `one_second`: the two closed patterns for the pattern of `one_mover`.
+`oneFirst`, `oneSecond`: the two closed patterns for the pattern of `one_mover`.
 -/
 
 namespace LogicUnity.CrossRepo.MainMeasBoth

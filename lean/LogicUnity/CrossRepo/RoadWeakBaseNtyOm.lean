@@ -8,7 +8,7 @@ In every model of RCA₀:
 * `one_om`, `one_sq`, `one_nat`: 1 + X ≅ X for X = ω·m with m ≥ 1, ω², ω.
 * Λ = ω^(ω+1), as ω to the power "the numbers with 0 as greatest element" (`ΛD`, `ΛL`). **`lam_iso`**: ω^ω·ω ≅ ω^(ω+1).
 * **`nm_om`**: N(ω·m) ≅ ω^(ω^(ω+1)·m) for each m ≥ 1 of the model; **`nm_sq`**: N(ω²) ≅ ω^(ω^(ω+1)·ω); **`nm_nat`**: N(ω) ≅ ω^(ω^(ω+1)).
-* **`resC_iff`, `resC_std`, `resC_all`**: the restriction theorem for the closed sets with these conditions. `res_iff'`, `res_all'`: the conditions without closed sets in the same form, with ω in the place of ω^(ω+1).
+* **`resC_iff`, `resC_std`, `resC_all`**: the restriction theorem for the closed sets with these conditions. `res_iff'`: the conditions without closed sets in the same form, with ω in the place of ω^(ω+1).
 
 All isomorphisms are functions of the model.
 -/

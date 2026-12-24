@@ -10,7 +10,7 @@ normal measure are such a system (`RoadCrossRootMainBenchNitLev`).
 * `takes_iff`: **the fact S x = y on the indices is the fact that the map X_α → X_γ given by S takes κ_x to κ_y**, for one γ, or for all γ that are long enough.
 * `its_copy`: define copies among the points of X_α by the maps between the structures. They are the copies of `fam S` on the indices. So any two systems have the same patterns, at the same indices (`its_same`).
 * `its_maps`: the map given by σ keeps copies iff σ is an embedding of `fam S`. `its_self`: the map given by S itself keeps them iff S 0 = 0, for S that takes steps to steps.
-* `above_iff`, `above_keeps`: **what changes above an index β**: the copies that start at κ_β, with the same S, are the copies moved by β iff S β = β + S 0; for ξ ↦ ω·ξ iff ω·β = β.
+* `above_iff`, `above_shift`, `above_mul`: **what changes above an index β**: the copies that start at κ_β, with the same S, are the copies moved by β iff S β = β + S 0; for ξ ↦ ω·ξ iff ω·β = β.
 -/
 
 namespace LogicUnity.CrossRepo.MainBenchMrp

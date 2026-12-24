@@ -7,7 +7,7 @@ import LogicUnity.CrossRepo.RoadCrossRootMainMeasColLevel
 
 V is a normal measure on κ for the functions in L_δ[V], M_I the iterate along I, `KI I` the image of κ in M_I.
 * `inner_choice`, `inner_const`: the structure of the functions κⁿ → κ in L_δ[V] has definable choice and constants.
-* `kel_onto`: its iterate along I is `KI I`.
+* `knm_onto`: its iterate along I is `KI I`.
 * `kmap_shift`: **if σ, τ : I → J are increasing and σ ≤ τ, then kmap σ x ≤ kmap τ x for each x in `KI I`.** No well-foundedness is assumed.
 -/
 
