@@ -2,7 +2,7 @@
 
 For a mathematician who has heard of Kruskal's theorem and of Gödel's completeness theorem. State of 24 December 2026.
 
-A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The files `PageA.lean` (sections 0 to 2) and `PageB.lean` (sections 3 and 4, and the three names on the principles in section 1) in `lanes/main/agents-2026-12-23/page-read/scratch/` print the statement and the axioms of every theorem named on this page, except the two names `Lst.*` in section 4 (axioms in `lanes/main/agents-2026-12-23/least-std/scratch/Ax.lean`, statements in `RoadWeakBaseLstStd.lean`); they are two, because the modules of the two groups use some names twice and cannot be imported together.
+A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The files `PageA.lean` (sections 0 to 2) and `PageB.lean` (sections 3 and 4, and the three names on the principles in section 1) in `lanes/main/agents-2026-12-23/page-read/scratch/` print the statement and the axioms of every theorem named on this page, except the names `Lst.*` and `Lsn.*` in section 4 (axioms in `least-std/scratch/Ax.lean` and `audit-combined-21/scratch/AxLsn.lean` in the same folder `lanes/main/agents-2026-12-23`, statements in the modules `RoadWeakBaseLst*` and `RoadWeakBaseLsn*`); they are two, because the modules of the two groups use some names twice and cannot be imported together.
 
 ## 0. In short
 
@@ -119,9 +119,9 @@ The maps are given by arithmetic on names. That closed tuples and copies are tho
 |---|---|---|---|---|
 | For every well-order X, ω^X is a well-order | equivalent to ACA₀ | `Hnd.pw_iff` | yes, `Hnd.pw_prv` | `audit-combined-10` |
 | Over linear orders: two closed tuples, also in two worlds, have the same table iff there is an isomorphism between them; an increasing tuple is closed iff its table belongs to one class of tables, the same for all worlds | RCA₀ | `Omr.isoM_iff`, `Omr.isoB_iff`, `Omr.rep_mul`, `Omr.rep_add` | yes, `Omr.isoM_prv`, `Omr.isoB_prv`, `Omr.repM_prv`, `Omr.repB_prv` | `audit-combined-19` |
-| For β + ξ this class is a set of the model, the same for all β | RCA₀ | `Lsn.rep_all`† | yes, `Lsn.repS_prv`† | nobody yet |
-| Over linear orders: for each n one finite list contains the tables of all closed n-tuples, for all worlds and all β | RCA₀ | `Lsn.few_mul`†, `Lsn.few_add`† | yes, `Lsn.fewM_prv`†, `Lsn.fewB_prv`† | nobody yet |
-| Over linear orders: each finite list of names lies in a closed tuple, and two closed tuples with the same table have closed parts with the same tables at the same places, also in two worlds | RCA₀ | `Lsn.lies_mul`†, `Lsn.lies_add`† | yes, `Lsn.liesM_prv`†, `Lsn.liesB_prv`† | nobody yet |
+| For β + ξ this class is a set of the model, the same for all β | RCA₀ | `Lsn.rep_all` | yes, `Lsn.repS_prv` | `audit-combined-21` |
+| Over linear orders: for each n one finite list contains the tables of all closed n-tuples, for all worlds and all β | RCA₀ | `Lsn.few_mul`, `Lsn.few_add` | yes, `Lsn.fewM_prv`, `Lsn.fewB_prv` | `audit-combined-21` |
+| Over linear orders: each finite list of names lies in a closed tuple, and two closed tuples with the same table have closed parts with the same tables at the same places, also in two worlds | RCA₀ | `Lsn.lies_mul`, `Lsn.lies_add` | yes, `Lsn.liesM_prv`, `Lsn.liesB_prv` | `audit-combined-21` |
 | Over linear orders: a function from names to names, given as a set, sends each closed tuple to an increasing tuple with the same table iff it comes from an increasing function from Y to Y′ (for ω·ξ the names are those over ω + Y and ω + Y′; for β + ξ those over Y and Y′, and β must go to the β′ of the second world) | RCA₀ | `Omc.rec_mul`, `Omc.rec_add` | yes, `Omc.recM_prv`, `Omc.recB_prv` | `audit-combined-15` |
 
 *The map β + ξ.*
@@ -163,7 +163,7 @@ Without a map, that is, for S(ξ) = ξ, and for ω·ξ over ω + Y one list serv
 
 RCA₀ proves neither of the two well-orders *(standard)*.
 
-For β + ξ the list may depend on the well-order and on β. In general it cannot be the same for all well-orders, even for one name β and one point [`Ref.no_common`; read by `audit-combined-17`]; in the example the name stands for two different ordinals. For the usual numbers one list serves for all well-orders in which β names the same ordinal, and the three theorems follow there from the one on ordinals [`Lsn.rebB_lists`†, `Lsn.rebB_nat`†, `Lsn.resM_nat`†, `Lsn.resB_nat`†]. The strength is:
+For β + ξ the list may depend on the well-order and on β. In general it cannot be the same for all well-orders, even for one name β and one point [`Ref.no_common`; read by `audit-combined-17`]; in the example the name stands for two different ordinals. For the usual numbers one list serves for all well-orders in which β names the same ordinal, and the three theorems follow there from the one on ordinals [`Lsn.rebB_lists`, `Lsn.rebB_nat`, `Lsn.resM_nat`, `Lsn.resB_nat`; read by `audit-combined-21`]. The strength is:
 
 | Number m of points, and β | Equivalent to | In every model | Derivable | Read by |
 |---|---|---|---|---|
