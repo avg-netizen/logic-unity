@@ -1,0 +1,6 @@
+bad0 tapes 6281 bad rows 23471 B.1 fails 0 ; B.2 beginnings tested 18520 fails 0 ; tapes read in all ways 659 not exactly one reading 0
+self tapes 5764 bad rows 41946 B.1 fails 0 ; B.2 beginnings tested 32344 fails 0 ; tapes read in all ways 533 not exactly one reading 0
+mim tapes 5272 bad rows 18693 B.1 fails 0 ; B.2 beginnings tested 14446 fails 0 ; tapes read in all ways 440 not exactly one reading 0
+seed tapes 5503 bad rows 39508 B.1 fails 0 ; B.2 beginnings tested 30462 fails 0 ; tapes read in all ways 495 not exactly one reading 0
+one3 tapes 5764 bad rows 62919 B.1 fails 0 ; B.2 beginnings tested 48491 fails 0 ; tapes read in all ways 533 not exactly one reading 0
+zero tapes 6012 bad rows 44266 B.1 fails 0 ; B.2 beginnings tested 34612 fails 0 ; tapes read in all ways 591 not exactly one reading 0
