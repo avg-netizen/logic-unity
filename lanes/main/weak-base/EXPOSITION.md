@@ -111,14 +111,14 @@ So this calculus is weak: it says something about notations, not about measures.
 
 **The objects.** The names are now finite sums of powers ω^e, e from a linear order X; the *world* is the set ω^X of these names. There is one map S on the names, S(ξ) = β + ξ for a name β, or S(ξ) = ω·ξ. A finite set of names is *closed* if it contains 0; if it contains, for each two members x and x + d with d ≠ 0, also the sum of x and the first term of d; and if it contains with a value S(x) also x. A *closed tuple* is a closed set in increasing order. Its *table* lists the facts about its places: which member is 0; which of two steps between members is at most as long as the other; which steps are a single power; where y = S(x); which members are values of S. A *copy* of it is an increasing tuple with the same table; least and minimal copies are defined as in section 3.
 
-The maps are given by arithmetic on names. That closed tuples and copies are those of the definition with maps on ordinals is proved for the usual numbers only [for β + ξ `Std.closedB_true`, `Std.copB_true`; for ω·ξ `Omr.closedM_true`†, `Omr.copM_true`†; for functions on names `Omr.keepB_emb`†, `Omr.keepM_emb`†].
+The maps are given by arithmetic on names. That closed tuples and copies are those of the definition with maps on ordinals is proved for the usual numbers only [for β + ξ `Std.closedB_true`, `Std.copB_true`; for ω·ξ `Omr.closedM_true`, `Omr.copM_true`; for functions on names `Omr.keepB_emb`, `Omr.keepM_emb`]. The worlds there are ω^κ for β + ξ, with β < ω^κ, and ω^(ω + κ) for ω·ξ, for every countable ordinal κ; the definition with maps has a world for every ordinal.
 
 *The worlds, and both maps.*
 
 | Statement | Needs | In every model | Derivable | Read by |
 |---|---|---|---|---|
 | For every well-order X, ω^X is a well-order | equivalent to ACA₀ | `Hnd.pw_iff` | yes, `Hnd.pw_prv` | `audit-combined-10` |
-| Over linear orders: two closed tuples, also in two worlds, have the same table iff there is an isomorphism between them; an increasing tuple is closed iff its table belongs to one class of tables, the same for all worlds | RCA₀ | `Omr.isoM_iff`†, `Omr.isoB_iff`†, `Omr.rep_mul`†, `Omr.rep_add`† | yes, `Omr.isoM_prv`†, `Omr.isoB_prv`†, `Omr.repM_prv`†, `Omr.repB_prv`† | nobody yet |
+| Over linear orders: two closed tuples, also in two worlds, have the same table iff there is an isomorphism between them; an increasing tuple is closed iff its table belongs to one class of tables, the same for all worlds | RCA₀ | `Omr.isoM_iff`, `Omr.isoB_iff`, `Omr.rep_mul`, `Omr.rep_add` | yes, `Omr.isoM_prv`, `Omr.isoB_prv`, `Omr.repM_prv`, `Omr.repB_prv` | `audit-combined-19` |
 | Over linear orders: a function from names to names, given as a set, sends each closed tuple to an increasing tuple with the same table iff it comes from an increasing function from Y to Y′ (for ω·ξ the names are those over ω + Y and ω + Y′; for β + ξ those over Y and Y′, and β must go to the β′ of the second world) | RCA₀ | `Omc.rec_mul`, `Omc.rec_add` | yes, `Omc.recM_prv`, `Omc.recB_prv` | `audit-combined-15` |
 
 *The map β + ξ.*
@@ -143,9 +143,9 @@ In the rows on least copies, comparison and tables, BΣ⁰₂ and IΣ⁰₂ are 
 | Over every order ω + Y, Y linear, each finite list of names lies in a least closed set | RCA₀ | `Omc.sup_ex` | yes, `Omc.supM_prv` | `audit-combined-15` |
 | Over every well-order ω + Y each closed tuple has a least copy; one set compares the names in all of them; one set decides which tables have closed copies | RCA₀ | `Omc.all_mul` | yes, `Omc.leaM_prv`, `Omc.cmpPM_prv`, `Omc.occM_prv` | `audit-combined-15` |
 | Over every well-order ω + Y each nonempty set of copies of a closed tuple has a minimal element | equivalent to IΣ⁰₂ | `Omc.minM_iff` | yes, `Omc.minM_prv` | `audit-combined-15` |
-| Over every well-order ω + Y one function gives the least copies of all closed tuples | equivalent to ACA₀ | `Omr.leaFM_iff`† | yes, `Omr.leaFM_prv`† | nobody yet |
+| Over every well-order ω + Y one function gives the least copies of all closed tuples | equivalent to ACA₀ | `Omr.leaFM_iff` | yes, `Omr.leaFM_prv` | `audit-combined-19` |
 
-With this choice of the worlds ω·ξ adds nothing to the case without a map: the finite exponents of a closed set are fixed by its table, and the others are moved as if there were no map. So one set compares all least copies for all well-orders Y at once [`Omc.cmp_all`]. One function to all least copies needs ACA₀ also here: over an infinite Y it shows the first m elements of Y for all m [`Omr.first_of_leaFM`†].
+With this choice of the worlds ω·ξ adds nothing to the case without a map: the finite exponents of a closed set are fixed by its table, and the others are moved as if there were no map. So one set compares all least copies for all well-orders Y at once [`Omc.cmp_all`]. One function to all least copies needs ACA₀ also here: over an infinite Y it shows the first m elements of Y for all m [`Omr.first_of_leaFM`].
 
 ### The restriction theorem
 
