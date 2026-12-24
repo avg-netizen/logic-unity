@@ -1,0 +1,57 @@
+14
+[([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 3, 4], 1), ([0, 1, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 3, 4], 1), ([3, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 3, 4], 1), ([2, 3, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 2)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([2, 3, 4], 1), ([0, 1, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([0, 1, 4, 5], 1)], false, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 3, 4], 1), ([2, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 3, 4], 1), ([0, 1, 3, 4, 5], 2)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([2, 3, 4], 1), ([2, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([2, 3, 4], 1), ([3, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([2, 3, 4], 1), ([0, 1, 3, 4, 5], 2)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([2, 3, 4], 1), ([2, 3, 4, 5], 1)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([2, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 2)], true, false),
+  ([([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 2, 3, 4], 2), ([2, 4, 5], 1)], false, false)]
+[[([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([1, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)],
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([0, 1, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)],
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([2, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)],
+  [([0, 1, 2], 1), ([0, 1, 2, 3], 1), ([1, 2, 3, 4], 1), ([0, 1, 2, 3, 4, 5], 3)]]
+GeminiCrossRootFourRanked.fourRanked : Open.FourRanked
+GeminiCrossRootFourRanked.short_prefix_rank_le_one : ∀ (P : LogicUnity.TrackA.Raw.Pat),
+  RawBLPWellFormed.Valid P →
+    (∀ r ∈ List.dropLast P, List.length r.1 ≤ 4) →
+      LogicUnity.TrackA.Raw.HasRankRaw P 0 ∨ LogicUnity.TrackA.Raw.HasRankRaw P 1
+GeminiCrossRootEpsBlocks.blocksAbove : Open.BlocksAbove
+GeminiCrossRootCompareGap2.not_compareA : ¬Open.CompareA
+GeminiCrossRootCompareGap2.not_compareC : ¬Open.CompareC
+GeminiCrossRootRestDecide3.decRestK : DecidablePred RestK
+GeminiCrossRootNamesBridge.mainQuestion_iff_comparesOn : Open.MainQuestion ↔
+  GeminiCrossRootNamesBridge.ComparesOn fun x => True
+def LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.HasNameMulPow : Prop :=
+∃ mulN powN,
+  Computable mulN ∧
+    Computable powN ∧
+      (∀ (i j : Walk.CutAddr) (x y : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝),
+          Walk.denotesE BOPath.Above.Product.epsStep i x →
+            Walk.denotesE BOPath.Above.Product.epsStep j y →
+              Walk.denotesE BOPath.Above.Product.epsStep (mulN (i, j)) (x * y)) ∧
+        ∀ (i j : Walk.CutAddr) (x y : LogicUnity.CrossRepo.RoadCrossRoot.Walk.O✝),
+          Walk.denotesE BOPath.Above.Product.epsStep i x →
+            Walk.denotesE BOPath.Above.Product.epsStep j y →
+              Walk.denotesE BOPath.Above.Product.epsStep (powN (i, j)) (x ^ y)
+'LogicUnity.CrossRepo.GeminiCrossRootFourRanked.fourRanked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootEpsBlocks.blocksAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootCompareGap2.not_compareA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootCompareGap2.not_compareC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootRestDecide3.decRestK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.mainQuestion_iff_comparesOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LogicUnity.CrossRepo.GeminiCrossRootNamesBridge.namesC_of_mul_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

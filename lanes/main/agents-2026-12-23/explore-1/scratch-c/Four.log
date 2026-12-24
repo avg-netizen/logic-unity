@@ -1,0 +1,24 @@
+112
+96
+[([([0, 1, 2, 3, 4], 2), ([0, 4, 5], 1)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([1, 4, 5], 1)], false, true, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([0, 1, 4, 5], 1)], false, false, false, true),
+  ([([0, 1, 2, 3, 4], 2), ([2, 4, 5], 1)], false, false, false, true),
+  ([([0, 1, 2, 3, 4], 2), ([0, 2, 4, 5], 1)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([1, 2, 4, 5], 1)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([0, 1, 2, 4, 5], 2)], true, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([3, 4, 5], 1)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([0, 3, 4, 5], 1)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([1, 3, 4, 5], 1)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([0, 1, 3, 4, 5], 2)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([2, 3, 4, 5], 1)], false, false, true, false),
+  ([([0, 1, 2, 3, 4], 2), ([0, 2, 3, 4, 5], 2)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([1, 2, 3, 4, 5], 2)], false, false, false, false),
+  ([([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 2)], false, false, true, false),
+  ([([0, 1, 2, 3, 4], 2), ([0, 1, 2, 3, 4, 5], 3)], false, false, true, false)]
+Count.tapes_iff : ∀ (k : ℕ) (P : LogicUnity.TrackA.Raw.Pat),
+  P ∈ Count.tapes k ↔ RawBLPWellFormed.Valid P ∧ List.length P = k + 2
+@Count.four_rows : ∀ {P : LogicUnity.TrackA.Raw.Pat},
+  RawBLPWellFormed.Valid P → List.length P = 4 → OrdZ P ∨ P ∈ Count.out4 ∨ P ∈ Count.long4 ++ Count.open4
+def LogicUnity.CrossRepo.RoadCrossRoot.Open.FourExact : Prop :=
+∀ (P : LogicUnity.TrackA.Raw.Pat), RawBLPWellFormed.Valid P → List.length P = 4 → (¬Wide.OrdA P ↔ P ∈ Count.out4)
