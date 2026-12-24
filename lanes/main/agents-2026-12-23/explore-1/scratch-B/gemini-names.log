@@ -1,0 +1,44 @@
+ROADMAP.md theorems of ours named once in Lean: 62 ; rest on Gemini: 11 ; ambiguous names left out: 2
+     [('WilkenBridgeRelativeGammaZero', 4), ('ConeBuchholzLevels', 4), ('DoubleTreeQiDerivedWQO', 4), ('RnAllRowCore313', 4), ('RnSigmaBackAndForth', 4), ('ConeBuchholzLower', 4), ('DoubleTreeQiDiagrams', 4), ('RnRespectingForestWQO', 4), ('RnIndexOmegaOmega', 4), ('ConeBuchholzNCardinal', 4), ('RnPatternWQODichotomy', 4), ('HeightChainReachUpsilon', 4)]
+ROADMAP-DETAILS.md theorems of ours named once in Lean: 859 ; rest on Gemini: 247 ; ambiguous names left out: 122
+     [('RnKunenCoiterationFodor', 101), ('RnRespectingForestWQO', 53), ('WilkenBridgeRelativeGammaZero', 52), ('RnAllRowCore313', 52), ('RnSigmaBackAndForth', 52), ('RnIndexOmegaOmega', 52), ('ConeBuchholzNCardinal', 52), ('HeightChainReachUpsilon', 52), ('HeightThetaGammaZero', 52), ('ConeBuchholzLevels', 51), ('DoubleTreeQiDerivedWQO', 51), ('ConeBuchholzLower', 51)]
+lanes/main/cross-root/EXPOSITION.md theorems of ours named once in Lean: 440 ; rest on Gemini: 383 ; ambiguous names left out: 50
+     [('DoubleTreeQiDerivedWQO', 368), ('ConeBuchholzLevels', 368), ('RnSigmaBackAndForth', 368), ('ConeBuchholzLower', 368), ('HeightChainReachUpsilon', 368), ('DoubleTreeQiDiagrams', 368), ('RnRespectingForestWQO', 368), ('RnIndexOmegaOmega', 368), ('ConeUpBuchholzBound', 368), ('RnPatternWQODichotomy', 368), ('ConeBuchholzNCardinal', 368), ('RnAllRowCore313', 368)]
+lanes/main/mixed/EXPOSITION.md theorems of ours named once in Lean: 111 ; rest on Gemini: 72 ; ambiguous names left out: 12
+     [('RnRespectingForestWQO', 44), ('PointerCoverExactCompare', 43), ('ConeBuchholzLevels', 40), ('DoubleTreeQiDerivedWQO', 40), ('RnAllRowCore313', 40), ('RnSigmaBackAndForth', 40), ('ConeBuchholzLower', 40), ('DoubleTreeQiDiagrams', 40), ('ConeBuchholzNCardinal', 40), ('RnPatternWQODichotomy', 40), ('RnIndexOmegaOmega', 40), ('HeightChainReachUpsilon', 40)]
+lanes/main/stage-3/EXPOSITION.md theorems of ours named once in Lean: 94 ; rest on Gemini: 18 ; ambiguous names left out: 8
+     [('RnKunenCoiterationFodor', 16), ('PointerCoverExactCompare', 1), ('RnCategoricity', 1)]
+lanes/main/track-a/EXPOSITION.md theorems of ours named once in Lean: 73 ; rest on Gemini: 52 ; ambiguous names left out: 12
+     [('RnDilatorIteratedCollapse', 41), ('AppFiniteCriticalAction', 29), ('LaverDoughertyJech', 25), ('WilkenBridgeRelativeGammaZero', 2), ('DoubleTreeQiDerivedWQO', 2), ('ConeBuchholzLevels', 2), ('RnSigmaBackAndForth', 2), ('ConeBuchholzLower', 2), ('HeightChainReachUpsilon', 2), ('DoubleTreeQiDiagrams', 2), ('RnRespectingForestWQO', 2), ('RnIndexOmegaOmega', 2)]
+lanes/main/weak-base/EXPOSITION.md theorems of ours named once in Lean: 239 ; rest on Gemini: 14 ; ambiguous names left out: 23
+     [('RnRespectingForestWQO', 5), ('RnKunenCoiterationFodor', 5), ('PointerCoverExactCompare', 5), ('WilkenBridgeRelativeGammaZero', 4), ('ConeBuchholzLevels', 4), ('DoubleTreeQiDerivedWQO', 4), ('RnAllRowCore313', 4), ('RnSigmaBackAndForth', 4), ('ConeBuchholzLower', 4), ('DoubleTreeQiDiagrams', 4), ('RnIndexOmegaOmega', 4), ('ConeBuchholzNCardinal', 4)]
+
+MAIN RESULTS
+   mainResults RoadCrossRootPlainMainProof ['ConeBuchholzLevels', 'ConeBuchholzLower', 'ConeBuchholzNCardinal', 'ConeUpBuchholzBound', 'DoubleTreeQiDerivedWQO', 'DoubleTreeQiDiagrams', 'HeightChainReachUpsilon', 'HeightThetaGammaZero', 'PointerCoverExactCompare', 'RnAllRowCore313', 'RnIndexOmegaOmega', 'RnPatternWQODichotomy', 'RnRespectingForestWQO', 'RnSigmaBackAndForth', 'RnWilken2018Independence', 'WilkenBridgeRelativeGammaZero']
+   rca_main RoadWeakBaseMain nothing by Gemini
+   kt_cod_prv RoadWeakBaseLinCod nothing by Gemini
+   nd_pa_prv RoadWeakBaseGtzHilSen nothing by Gemini
+   flmAr_paAr_prv RoadWeakBaseFnlSen nothing by Gemini
+   ffmArSent_nat RoadWeakBaseFnfAri ['ConeBuchholzLevels', 'ConeBuchholzLower', 'ConeBuchholzNCardinal', 'ConeUpBuchholzBound', 'DoubleTreeQiDerivedWQO', 'DoubleTreeQiDiagrams', 'HeightChainReachUpsilon', 'HeightThetaGammaZero', 'RnAllRowCore313', 'RnIndexOmegaOmega', 'RnPatternWQODichotomy', 'RnRespectingForestWQO', 'RnSigmaBackAndForth', 'RnWilken2018Independence', 'WilkenBridgeRelativeGammaZero']
+   clos_rep RoadCrossRootMainBenchClosDef ['RnKunenCoiterationFodor']
+   mrp_rep RoadCrossRootMainBenchMrpLevel nothing by Gemini
+
+STATEMENTS (closure of the definition that is the statement) and the constants by Gemini used
+   MainQuestion RoadCrossRootPlainMain nothing by Gemini
+   MainResults RoadCrossRootPlainMain nothing by Gemini
+   MoreResults RoadCrossRootPlainMore nothing by Gemini
+   ArithResults RoadCrossRootPlainArith nothing by Gemini
+   RootResults RoadCrossRootPlainRoot nothing by Gemini
+   RunResults RoadCrossRootPlainRun nothing by Gemini
+   JointResults RoadCrossRootPlainRunJoint nothing by Gemini
+   CountResults RoadCrossRootPlainRunNames nothing by Gemini
+   BaseResults RoadCrossRootPlainBase nothing by Gemini
+   clos_rep RoadCrossRootMainBenchClosDef 10 ['RnKunenCoiterationFodor.IsStationary', 'RnKunenCoiterationFodor.Pt', 'RnKunenCoiterationFodor.above', 'RnKunenCoiterationFodor.diagInter', 'RnKunenCoiterationFodor.fodor_pressing_down', 'RnKunenCoiterationFodor.isClub_diagInter', 'RnKunenCoiterationFodor.isClub_iInter']
+   benchmark RoadCrossRootMainBench 26 ['RnCategoricity.BCovered', 'RnCategoricity.BCovering', 'RnCategoricity.CorePointB', 'RnCategoricity.IsominimalInB', 'RnCategoricity.O', 'RnCategoricity.SoundHierarchy', 'RnCategoricity.bLeast']
+   rf_core RoadCrossRootMainBenchBysMap 5 ['RnCategoricity.CorePointB', 'RnCategoricity.SoundHierarchy1', 'RnCategoricity.categoricity_orderOne', 'RnCategoricity.mk', 'RnCategoricity.toOrderTwo']
+   mainResults RoadCrossRootPlainMainProof 202 ['ConeBuchholzLower.E_index_level', 'ConeBuchholzNCardinal.E_isPrincipal_add', 'ConeBuchholzNCardinal.GenHull', 'ConeBuchholzNCardinal.GenReflect', 'ConeBuchholzNCardinal.O', 'ConeBuchholzNCardinal.add', 'ConeBuchholzNCardinal.aleph0_lt_aleph_succ']
+   ffmArSent_nat RoadWeakBaseFnfAri 127 ['ConeBuchholzLower.E_index_level', 'ConeBuchholzNCardinal.E_isPrincipal_add', 'ConeBuchholzNCardinal.GenHull', 'ConeBuchholzNCardinal.GenReflect', 'ConeBuchholzNCardinal.O', 'ConeBuchholzNCardinal.add', 'ConeBuchholzNCardinal.aleph0_lt_aleph_succ']
+   wo_of_tree_wqo_free RoadFiniteProofAudScope 53 ['GeminiFiniteProofL2.CmpPreorder', 'GeminiFiniteProofL2.HereditarilySorted', 'GeminiFiniteProofL2.RealizeRoundtrip', 'GeminiFiniteProofL2.before_trans_rankfree', 'GeminiFiniteProofL2.canonical_cmp_eq', 'GeminiFiniteProofL2.congr_left', 'GeminiFiniteProofL2.congr_right']
+any Gemini module {'CROSS-ROOT': (12082, 38033), 'other': (228, 788), 'one measure': (1895, 14768), 'Mixed': (1264, 4055), 'Track A': (292, 1770), 'finite proof': (92, 286), 'RCA0': (187, 11349)}
+the four GeminiFiniteProof* {'CROSS-ROOT': (70, 38033), 'other': (0, 788), 'one measure': (0, 14768), 'Mixed': (134, 4055), 'Track A': (0, 1770), 'finite proof': (41, 286), 'RCA0': (46, 11349)}
+    RCA0/Mixed modules: ['RoadMixedCostChain', 'RoadMixedCostCompare', 'RoadMixedCostScript', 'RoadMixedCostShare', 'RoadMixedCostSize', 'RoadMixedFastEval', 'RoadMixedFastExpr', 'RoadMixedFastTape', 'RoadMixedRecogCan', 'RoadMixedRecogMain', 'RoadMixedRecogNot', 'RoadMixedRecogTape', 'RoadMixedRecogThmA', 'RoadMixedRecogValue', 'RoadMixedRecogWqo', 'RoadMixedRowsCopy', 'RoadMixedRowsMain', 'RoadMixedRowsProg', 'RoadMixedRowsValue', 'RoadWeakBaseBatStd', 'RoadWeakBaseFinCanonStd', 'RoadWeakBaseFinLinStd', 'RoadWeakBaseFinSourceStd', 'RoadWeakBaseFinStd', 'RoadWeakBaseFinTree', 'RoadWeakBaseLgsStd', 'RoadWeakBaseMain', 'RoadWeakBaseRstStd', 'RoadWeakBaseTapStdParse', 'RoadWeakBaseTapStdRow']

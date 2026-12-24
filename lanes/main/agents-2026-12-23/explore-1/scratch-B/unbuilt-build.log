@@ -1,0 +1,13 @@
+✖ [4331/4419] Building LogicUnity.CrossRepo.O1Gain2Simulation (9.3s)
+error: LogicUnity/CrossRepo/O1Gain2Simulation.lean:279:0: unterminated comment
+error: Lean exited with code 1
+✖ [4911/4981] Building LogicUnity.CrossRepo.Wilken2021CofLimit (2.3s)
+error: LogicUnity/CrossRepo/Wilken2021CofLimit.lean:13:7: Unknown identifier `isLimP_iff`
+error: LogicUnity/CrossRepo/Wilken2021CofLimit.lean:16:7: Unknown constant `Ordinal.not_principal_add`
+error: Lean exited with code 1
+Some required targets logged failures:
+- LogicUnity.CrossRepo.O1Gain2Simulation
+- LogicUnity.CrossRepo.Wilken2021CofLimit
+error: build failed
+EXIT 1 ; PEAK anonymous memory of a descendant: 2678144 kB
+Built: 289

@@ -1,0 +1,84 @@
+# Places that cite a note or module by Gemini: file, line, what, the words before it. None says "reports"; none has a second reader recorded for this result at the place itself, except where noted by hand below.
+
+ROADMAP.md:65  A-R2313  | …ges]. A structural WQO on the terms, on canonical tapes also as a map of rows [Lean, second reader N:audit-combined-13]. A ranked β-calculus on the canonical tapes (A-R23
+ROADMAP-DETAILS.md:124  A-R2285  | …xed is the recursive moving language of A-R2254–2306. Hₙ are its strict rank boundaries above C and H = sup Hₙ, the least common fixed point above C of the functions Fₙ [
+ROADMAP-DETAILS.md:151  A-R2285  | …on an explicit family (`script_size`) [Lean] and the parser seems to be [computation]; no bound for `mixedName`; literal base change, exact order type of positions (A-R22
+ROADMAP-DETAILS.md:151  A-R2313  | …parser seems to be [computation]; no bound for `mixedName`; literal base change, exact order type of positions (A-R2285, 2291–2306); a ranked β-calculus connection (A-R23
+ROADMAP-DETAILS.md:345  A-R1495  | … this** [Lean, audit C5; `lanes/main/agents-2026-12-23/seen-seeds/NOTE.md`]. No moving maps occur in these patterns. Transfinite Mitchell rank below the order type (A-R14
+ROADMAP-DETAILS.md:635  A-R2131  | …nes [hand and computation, one step in Lean; N:audit-wilken]. As filed: below the Bachmann–Howard ordinal agreement reduces to exact walls at limit epsilon numbers (A-R21
+ROADMAP-DETAILS.md:648  A-R1589  | …ered: no global solution for that pair (A-R1589); application exists on an enlargement (A-R1660), in the initial model under total F (A-R1625–1629) and on actual rank map
+ROADMAP-DETAILS.md:650  A-R1810  | …| DESCENT on the BO cone | done: A-R1807–1811, 1922, 1923 | never; across roots it is CROSS-ROOT |
+ROADMAP-DETAILS.md:651  A-R1588  | …E, WEAKBASE | at their stopping points (A-R1588, 1587, 1564, 1521, 1493, 1494). A-R1493 is about an axiom rule for all lists of literals true at all values, more than PA,
+ROADMAP-DETAILS.md:651  A-R1493  | … their stopping points (A-R1588, 1587, 1564, 1521, 1493, 1494). A-R1493 is about an axiom rule for all lists of literals true at all values, more than PA, and not formali
+ROADMAP-DETAILS.md:651  A-R1494  | …terals true at all values, more than PA, and not formalized over PRA; for a finite list of axioms and over RCA₀ this is now done (PAT, `pat_of_eps`, `eps_pat_prv`); A-R14
+ROADMAP-DETAILS.md:651  A-R1564  | …ioms and over RCA₀ this is now done (PAT, `pat_of_eps`, `eps_pat_prv`); A-R1494 is about families of functions closed under computation, not the formal system RCA₀; A-R15
+I1-PROGRAMME.md:56  A-R1032  | …lete represented-value quotient ω²·2+ω, the still-unrealized target limit σ, the actual mixed-stem outgoing call, and the raw-PN obstruction with hereditary repair. A-R10
+I1-PROGRAMME.md:64  A-R2317  | …ow that the supremum of all cuts strictly below S_I is a positive core. If it equals S_I, equality with C_I is equivalent to absence of escaping completions there. [A-R23
+I1-PROGRAMME.md:64  A-R2199  | …7.md) completes the interval through φ(2,ω²), inclusive. [A-R2200](tracks/A-reflection-algebra/notes/A-R2200.md) reduces a strict E gap to the first premature pin. [A-R21
+I1-PROGRAMME.md:64  A-R2191  | …ra/notes/A-R2199.md) isolates a unique-roof case on I. [A-R2194](tracks/A-reflection-algebra/notes/A-R2194.md) forces two levels of accumulation in a strict E gap. [A-R21
+I1-PROGRAMME.md:64  A-R2184  | …A-reflection-algebra/notes/A-R2186.md) through [A-R2187](tracks/A-reflection-algebra/notes/A-R2187.md) constrain exceptional pins at isolated moving accumulations. [A-R21
+I1-PROGRAMME.md:64  A-R2138  | …end the restart and show that S<C forces every successor block up to u+ω² in one reachable interval, with movement exactly at the even offsets below this boundary. [A-R21
+I1-PROGRAMME.md:64  A-R2144  | … exactly at w+4. Under the first-cut loss hypothesis, failure of positive closure at the next covering bound forces a crossing above a limit of every finite depth. [A-R21
+I1-PROGRAMME.md:64  A-R2132  | …cks/A-reflection-algebra/notes/A-R2144.md) and [A-R2145](tracks/A-reflection-algebra/notes/A-R2145.md) permit isolated moving pairs in part of the E restart proof. [A-R21
+I1-PROGRAMME.md:64  A-R2130  | …ated pair at distance at most ω in any strict E gap. [A-R2129](tracks/A-reflection-algebra/notes/A-R2129.md) reduces E to a top passage with one intervening start. [A-R21
+I1-PROGRAMME.md:64  A-R2070  | …he I unit pin at the ω crest of a first cut with unit loss. On E the first raised-test failure requires recurrent movement beyond the first limit of finite layers ([A-R20
+I1-PROGRAMME.md:64  A-R1794  | …a/notes/A-R1819.md) gives the full order-two pointed height. [A-R1791](tracks/A-reflection-algebra/notes/A-R1791.md) decides pointwise leastness per admitted tape. [A-R17
+I1-PROGRAMME.md:64  A-R1751  | …94.md), [A-R1799](tracks/A-reflection-algebra/notes/A-R1799.md) and [A-R1803](tracks/A-reflection-algebra/notes/A-R1803.md) constrain both possible stage-one gaps. [A-R17
+I1-PROGRAMME.md:64  A-R1759  | …md) and [A-R1803](tracks/A-reflection-algebra/notes/A-R1803.md) constrain both possible stage-one gaps. [A-R1751](tracks/A-reflection-algebra/notes/A-R1751.md) and [A-R17
+I1-PROGRAMME.md:64  A-R1754  | …](tracks/A-reflection-algebra/notes/A-R1751.md) and [A-R1759](tracks/A-reflection-algebra/notes/A-R1759.md) isolate the first blocked demand on the joint-pin side. [A-R17
+I1-PROGRAMME.md:64  A-R1763  | …759](tracks/A-reflection-algebra/notes/A-R1759.md) isolate the first blocked demand on the joint-pin side. [A-R1754](tracks/A-reflection-algebra/notes/A-R1754.md), [A-R17
+I1-PROGRAMME.md:64  A-R1767  | …he first blocked demand on the joint-pin side. [A-R1754](tracks/A-reflection-algebra/notes/A-R1754.md), [A-R1763](tracks/A-reflection-algebra/notes/A-R1763.md) and [A-R17
+I1-PROGRAMME.md:66  A-R2285  | …on the Mixed fragment. [A-R2293](tracks/A-reflection-algebra/notes/A-R2293.md) gives a decidable structural WQO on recognized Mixed tapes with varying base blocks. [A-R22
+I1-PROGRAMME.md:67  A-R2320  | …on for arbitrary finite arities below SVO. [A-R2324](tracks/A-reflection-algebra/notes/A-R2324.md) turns the extra signed parameter into a root and adjacency test. [A-R23
+I1-PROGRAMME.md:67  A-R2317  | …he E markers reduce to fixed points. [A-R2322](tracks/A-reflection-algebra/notes/A-R2322.md) gives the limiting proper extension test for the I completion problem. [A-R23
+I1-PROGRAMME.md:67  A-R2285  | …ion-algebra/notes/A-R2291.md) and [A-R2293](tracks/A-reflection-algebra/notes/A-R2293.md) supply exact raw Mixed comparison and computable transport between bases. [A-R22
+I1-PROGRAMME.md:67  A-R2198  | …lgebra/notes/A-R2205.md)–[A-R2207](tracks/A-reflection-algebra/notes/A-R2207.md) reduce further second-level intervals to excluding μ = ω² away from the landmarks. [A-R21
+I1-PROGRAMME.md:67  A-R2189  | …ing μ = ω² away from the landmarks. [A-R2198](tracks/A-reflection-algebra/notes/A-R2198.md) settles ε_(φ(2,ω)+ω) and gives finite-level agreement through index ω². [A-R21
+I1-PROGRAMME.md:67  A-R2190  | …ε_(φ(2,ω)+ω) and gives finite-level agreement through index ω². [A-R2189](tracks/A-reflection-algebra/notes/A-R2189.md) gives κ and exact walls below ε_(φ(2,ω)+ω). [A-R21
+I1-PROGRAMME.md:67  A-R2183  | …(φ(2,ω)+ω). [A-R2190](tracks/A-reflection-algebra/notes/A-R2190.md) gives κ, μ, ν and the level-two formula for a range of transfinite indices in the finite bands. [A-R21
+I1-PROGRAMME.md:67  A-R2185  | … range of transfinite indices in the finite bands. [A-R2183](tracks/A-reflection-algebra/notes/A-R2183.md) proves agreement at every φ(m,k) for finite m≥2 and k≤ω. [A-R21
+I1-PROGRAMME.md:67  A-R2146  | …rder. [A-R2161](tracks/A-reflection-algebra/notes/A-R2161.md) identifies n-step reach with the nth derived set through that first infinite reach in a strict E gap. [A-R21
+I1-PROGRAMME.md:67  A-R2147  | …) identifies n-step reach with the nth derived set through that first infinite reach in a strict E gap. [A-R2146](tracks/A-reflection-algebra/notes/A-R2146.md) and [A-R21
+I1-PROGRAMME.md:67  A-R2137  | …R2146.md) and [A-R2147](tracks/A-reflection-algebra/notes/A-R2147.md) extend the native estimates and give exact walls and κ for every argument below ε_(φ(2,1)+ω). [A-R21
+I1-PROGRAMME.md:67  A-R2142  | …R2147.md) extend the native estimates and give exact walls and κ for every argument below ε_(φ(2,1)+ω). [A-R2137](tracks/A-reflection-algebra/notes/A-R2137.md) and [A-R21
+I1-PROGRAMME.md:67  A-R1047  | …ctual outgoing call from u₁ outside InS with equal rank. General markLeaf closure and restricted bare-copy closure are proved; full TermCall closure remains open. **A-R10
+I1-PROGRAMME.md:68  A-R1521  | … faithful application and composition on cofinal elementary suborders of the original iterate under total F, with all orbit shifts retained on the prescribed hull. [A-R15
+I1-PROGRAMME.md:69  A-R1752  | …md) proves rank(p_BO) = Bheight = O in Lean.** [A-R1796](tracks/A-reflection-algebra/notes/A-R1796.md) gives full repaired agreement at the finite ternary anchors. [A-R17
+I1-PROGRAMME.md:69  A-R1761  | …gebra/notes/A-R1760.md) and [A-R1764](tracks/A-reflection-algebra/notes/A-R1764.md) locate an early restart by cofinal extra native hosts and a finite room demand. [A-R17
+I1-PROGRAMME.md:69  A-R1738  | …rt by cofinal extra native hosts and a finite room demand. [A-R1761](tracks/A-reflection-algebra/notes/A-R1761.md) raises the cone lower bounds at level two. Dot’s [A-R17
+I1-PROGRAMME.md:69  A-R1747  | …. [A-R1761](tracks/A-reflection-algebra/notes/A-R1761.md) raises the cone lower bounds at level two. Dot’s [A-R1738](tracks/A-reflection-algebra/notes/A-R1738.md), [A-R17
+I1-PROGRAMME.md:69  A-R1749  | …ises the cone lower bounds at level two. Dot’s [A-R1738](tracks/A-reflection-algebra/notes/A-R1738.md), [A-R1747](tracks/A-reflection-algebra/notes/A-R1747.md) and [A-R17
+I1-PROGRAMME.md:69  A-R1734  | …-algebra/notes/A-R1749.md) give a cofinal successor κ discrepancy test and an exact native recurrence at the first restart. The arithmetic comparison remains open. [A-R17
+I1-PROGRAMME.md:69  A-R1737  | …arithmetic comparison remains open. [A-R1734](tracks/A-reflection-algebra/notes/A-R1734.md) gives an intrinsic least-restart criterion by cofinal residual lengths. [A-R17
+I1-PROGRAMME.md:69  A-R1721  | …rt criterion by cofinal residual lengths. [A-R1737](tracks/A-reflection-algebra/notes/A-R1737.md) bounds arithmetic remainders. Native identification remains open. [A-R17
+I1-PROGRAMME.md:69  A-R1032  | …I1-RN-SHARP-TARGET-BOUND.md) (`a2f1bb4`) now proves target ≥ ε₀·(ω+1), the full least-maximum gap [ε₀, ε₀·(ω+1)), and the original `LeastPair` lower-bound supplier. A-R10
+I1-PROGRAMME.md:69  A-R1032  | …upper bound reduces to atom domination / naturality (N). **A-R1029 (Lean):** Wd < gain 2 PROVED (A-R1027's lemma closed via a sub-lawful per-point valuation evp). **A-R10
+I1-PROGRAMME.md:69  A-R1032  | …irstSource = ε₀·ω, firstTarget = ε₀·(ω+1); finite ordinary wrappers calibrated with no numerical premise. **Numerical integration (`a3a3d78`, Lean):** the unchanged A-R10
+I1-PROGRAMME.md:69  A-R1043  | …um σ=sup_j B(j) lies strictly below every saturated C(k,n), k≥2, and above every repaired finite V/W/B value. Explicit raw E-continuity forces σ at that next limit; A-R10
+I1-PROGRAMME.md:69  A-R1040  | …repairs this constructor with unchanged admitted values. Diagonal atoms, active material, recursive carrier transport and the full gain-2 upper bound remain open. **A-R10
+I1-PROGRAMME.md:69  A-R1043  | … full gain-2 upper bound remain open. **A-R1040 (Lean):** serial values T_k = ε₀·(ω·k+1) for all k; hard-wall shift theorem; pure-R₂ pairs below ε₀·ω² classified. **A-R10
+I1-PROGRAMME.md:69  A-R1045  | …² classified. **A-R1043 (Lean):** values of valid codes are hard walls; σ = sup B(n) attained by no code; A1 calibrated unconditionally (least top ε₀·(ω²+ω+1)+1). **A-R10
+I1-PROGRAMME.md:70  A-R2320  | …. [A-R2325](tracks/A-reflection-algebra/notes/A-R2325.md) gives a uniform ω² lower bound on forced motion of the last cut and a sharper ω^ω bound outside its pins. [A-R23
+I1-PROGRAMME.md:70  A-R2188  | …ebra/notes/A-R2197.md) and [A-R2200](tracks/A-reflection-algebra/notes/A-R2200.md) remove the isolation hypothesis from the E path induction under endpoint bounds. [A-R21
+I1-PROGRAMME.md:70  A-R2147  | … a strict E gap. [A-R2167](tracks/A-reflection-algebra/notes/A-R2167.md) excludes sending the anchor to the first cofinal point by a copy carrying the two motions. [A-R21
+I1-PROGRAMME.md:70  A-R2143  | …ons. [A-R2147](tracks/A-reflection-algebra/notes/A-R2147.md) gives agreement at φ(m,1) for every finite m≥2 and an exact μ test at the next limit of epsilon steps. [A-R21
+I1-PROGRAMME.md:70  A-R2131  | …ction-algebra/notes/A-R2143.md) reduces the wall test at the first limit after a landmark to one native μ value and gives explicit repaired walls on higher planes. [A-R21
+I1-PROGRAMME.md:70  A-R2059  | …esidual test on all earlier diagonal carriers. Dot’s [A-R2030](tracks/A-reflection-algebra/notes/A-R2030.md) obtains full terminal agreement at the first diagonal. [A-R20
+I1-PROGRAMME.md:70  A-R2069  | …R2030.md) obtains full terminal agreement at the first diagonal. [A-R2059](tracks/A-reflection-algebra/notes/A-R2059.md) gives the first positive finite mode test. [A-R20
+I1-PROGRAMME.md:70  A-R2080  | …nal. [A-R2059](tracks/A-reflection-algebra/notes/A-R2059.md) gives the first positive finite mode test. [A-R2069](tracks/A-reflection-algebra/notes/A-R2069.md) and [A-R20
+I1-PROGRAMME.md:71  A-R2313  | …dinal analyses using these notations) | [A-R2313](tracks/A-reflection-algebra/notes/A-R2313.md) connects the canonical moving codes to a ranked β-calculus with executable
+I1-PROGRAMME.md:71  A-R1493  | …imination below C in Carlson’s infinitary calculus. A primitive recursive map returns a sufficient cut-free height for any admissible numeric proof and cut bounds. [A-R14
+I1-PROGRAMME.md:75  A-R1051  | …the current state per component in ≤10 lines (start there; this table keeps history). Since this section was written: ν ≠ v₅ (A-R1051) and ν ≠ V(Q₂) (A-R1056); ν ≤ V(S_ω)
+I1-PROGRAMME.md:75  A-R1056  | …the current state per component in ≤10 lines (start there; this table keeps history). Since this section was written: ν ≠ v₅ (A-R1051) and ν ≠ V(Q₂) (A-R1056); ν ≤ V(S_ω)
+I1-PROGRAMME.md:81  A-R1043  | …The hard-wall and revlex slices from A-R1043 have independent fresh-source and axiom receipts. No finite pure-R₂ code attains σ, so retaining B(n) and raw E-suprema ca
+I1-PROGRAMME.md:91  EffectiveSelfIndexedEpsilon  | …OREST-TOTAL-NORMALIZATION.md) maps every existing `UnitForest.U` term to `EffectiveSelfIndexedEpsilon.Code`, with a good output and exact equality `eval(normalizeU u)=U.t
+I1-PROGRAMME.md:107  A-R1032  | …nity/commit/a3a3d78d6ab78b438fce7f82110524357bd0200d) add 16 implementation modules, six enforced gates, five task memos and five persistent receipts directly after A-R10
+I1-PROGRAMME.md:115  A-R1032  | …A-R1032's exact first pair is independently verified and numerically integrated: T₁=ε₀·(ω+1), with no extra numerical premise. Six
+I1-PROGRAMME.md:115  A-R1032  | …lly integrated: T₁=ε₀·(ω+1), with no extra numerical premise. Six gates audit 619 definitions/theorems (including 77 existing A-R1032 declarations), 269 required interfac
+I1-PROGRAMME.md:172  A-R1032  | …The original `LeastPair` lower-bound supplier is proved. A-R1032 subsequently
+
+By hand (names of theorems and the brace form, which the script does not see):
+ROADMAP-DETAILS.md:47  RnCategoricity.categoricity_orderOne  | as the source of our rf_core
+ROADMAP-DETAILS.md:494  JointPinsCoreLocation (OmegaRegular)  | only the name of a hypothesis
+ROADMAP-DETAILS.md:525  GeminiFiniteProof{L1,L2,S2,Wired}  | settled; read in finite-proof-audit, which corrected one sentence of the header
+lanes/main/cross-root/STATE.md:59, 60  | "Gemini reports", twice, "not filed and not checked"

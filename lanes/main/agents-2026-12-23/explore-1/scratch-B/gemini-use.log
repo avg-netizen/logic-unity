@@ -1,0 +1,437 @@
+our theorems 71049 rest on a Gemini module 16040 in 804 modules
+
+DIRECT USE
+   RoadCrossRootAllMixed ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 23
+   RoadCrossRootAmounts ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: cnfVal_lt_opow_succ', 'PointerCoverExactCompare: match_1', 'PointerCoverExactCompare: nonote_repr_lt_coreBound'] 10
+   RoadCrossRootAnyEx ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfMulPow'] 3
+   RoadCrossRootBarrier ['PointerCoverExactCompare: sectionAfter_cmp_of_diag', 'PointerCoverExactCompare: sectionAfter_eq_self_of_sec_fix'] 2
+   RoadCrossRootBasesName ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootCalcClosed ['PointerCoverExactCompare: exactEq', 'PointerCoverExactCompare: exactEq_iff', 'PointerCoverExactCompare: exactLt', 'PointerCoverExactCompare: exactLt_iff'] 4
+   RoadCrossRootCalcCross ['PointerCoverExactCompare: exactEq', 'PointerCoverExactCompare: exactEq_iff'] 2
+   RoadCrossRootCalcLevel ['PointerCoverExactCompare: exactLt', 'PointerCoverExactCompare: exactLt_iff'] 2
+   RoadCrossRootCalcReading ['PointerCoverExactCompare: exactEq', 'PointerCoverExactCompare: exactEq_iff', 'PointerCoverExactCompare: exactLt', 'PointerCoverExactCompare: exactLt_iff'] 4
+   RoadCrossRootCanonical ['PointerCoverExactCompare: WF', 'PointerCoverExactCompare: val'] 2
+   RoadCrossRootClean ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfSorted_head_wf'] 18
+   RoadCrossRootCompile ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 15
+   RoadCrossRootCompileRank ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfSorted_head_wf'] 21
+   RoadCrossRootComposeRName ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootComposite ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootCompositeCanonical ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootFastAll ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd'] 3
+   RoadCrossRootFastCut ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: cnfAdd'] 2
+   RoadCrossRootFastForm ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootFastLeafs ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootFastProg ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sizeOf_inst', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 5
+   RoadCrossRootFastPure ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: val'] 3
+   RoadCrossRootFastRead ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr'] 2
+   RoadCrossRootFastRun ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sizeOf_inst'] 3
+   RoadCrossRootFastStep ['PointerCoverExactCompare: Cnf'] 1
+   RoadCrossRootFastWalk ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootFastWd ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootFastWord ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootGenBudget ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootGenDesc ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: _sizeOf_inst', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAdd_spec'] 23
+   RoadCrossRootGenExact ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec'] 19
+   RoadCrossRootGenFast ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 16
+   RoadCrossRootGenIff ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 9
+   RoadCrossRootGenJoint ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: val', 'PointerCoverExactCompare: val_ge_coreBound'] 3
+   RoadCrossRootGenName ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpCnfExprFuel', 'PointerCoverExactCompare: cmpCnfFuel', 'PointerCoverExactCompare: cmpExprFuel', 'PointerCoverExactCompare: cmpFuel_correct'] 19
+   RoadCrossRootGenParse ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfWt', 'PointerCoverExactCompare: val'] 9
+   RoadCrossRootGenRead ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 7
+   RoadCrossRootGenStage ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAllWF'] 21
+   RoadCrossRootGenSyn ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal'] 12
+   RoadCrossRootInc ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootIncAll ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain'] 23
+   RoadCrossRootIncEps ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfWt', 'PointerCoverExactCompare: move'] 13
+   RoadCrossRootIncFixed ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain'] 20
+   RoadCrossRootIncIdx ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: cnfVal_lt_opow_succ', 'PointerCoverExactCompare: nonote_repr_lt_coreBound', 'PointerCoverExactCompare: optExp'] 11
+   RoadCrossRootIncInner ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: val'] 10
+   RoadCrossRootIncJunk ['PointerCoverExactCompare: seed', 'PointerCoverExactCompare: val'] 2
+   RoadCrossRootIncSame ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain'] 20
+   RoadCrossRootIncSum ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfSorted_tail', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: cnfVal_lt_opow_succ', 'PointerCoverExactCompare: cnfWt'] 12
+   RoadCrossRootIncWord ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAddOnto'] 26
+   RoadCrossRootJointRest ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootLeafIn ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain'] 14
+   RoadCrossRootLeafJoin ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: nonote_repr_lt_coreBound', 'PointerCoverExactCompare: val', 'PointerCoverExactCompare: val_ge_coreBound'] 6
+   RoadCrossRootLeafOut ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: nonote_repr_lt_coreBound', 'PointerCoverExactCompare: seed', 'PointerCoverExactCompare: val'] 10
+   RoadCrossRootLeafPath ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootLeafRest ['PointerCoverExactCompare: seed'] 1
+   RoadCrossRootLeafRun ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootLeafTree ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootLeastRoot ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: cnfWt'] 18
+   RoadCrossRootLimitClose ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootLocate ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed', 'PointerCoverExactCompare: val'] 6
+   RoadCrossRootLog ['PointerCoverExactCompare: sectionAfter_eq_self_of_sec_fix', 'PointerCoverExactCompare: stage_large_mem'] 2
+   RoadCrossRootMainBenchBysMap ['RnCategoricity: CorePointB', 'RnCategoricity: SoundHierarchy1', 'RnCategoricity: categoricity_orderOne', 'RnCategoricity: mk', 'RnCategoricity: toOrderTwo'] 5
+   RoadCrossRootMainBenchClaxDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchClosDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchClosSub ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchContDef ['RnCategoricity: convex₁', 'RnCategoricity: le₁', 'RnCategoricity: refl₁', 'RnCategoricity: refl₂', 'RnCategoricity: respect₂', 'RnCategoricity: r₁', 'RnCategoricity: r₂', 'RnCategoricity: sub₂'] 10
+   RoadCrossRootMainBenchContExp ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchContTab ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchCttZero ['RnCategoricity: first', 'RnCategoricity: le₁', 'RnCategoricity: refl₁', 'RnCategoricity: refl₂', 'RnCategoricity: r₁', 'RnCategoricity: r₂', 'RnCategoricity: sub₂', 'RnCategoricity: wf'] 8
+   RoadCrossRootMainBenchExpDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchExpLang ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchFinConst ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchFinDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchForgetExp ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchFrlDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchFrlRaw ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchFrlSub ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchLabDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchLabName ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchMixed ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmp_spec'] 3
+   RoadCrossRootMainBenchOccTab ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: sigN'] 2
+   RoadCrossRootMainBenchOrder ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchPclDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchPclSub ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchPrdConst ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchPrdDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchSdsDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchSdsSub ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchSheArith ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchSheDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchSheFull ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchStrCore ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchStrTab ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchSum ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchSumLang ['RnCategoricity: r₁', 'RnCategoricity: r₂', 'RnKunenCoiterationFodor: Pt'] 3
+   RoadCrossRootMainBenchSumRec ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchUipLev ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainBenchZero ['RnCategoricity: BCovered', 'RnCategoricity: BCovering', 'RnCategoricity: CorePointB', 'RnCategoricity: IsominimalInB', 'RnCategoricity: O', 'RnCategoricity: SoundHierarchy', 'RnCategoricity: _sizeOf_inst', 'RnCategoricity: bLeast'] 28
+   RoadCrossRootMainClass ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr'] 2
+   RoadCrossRootMainCoitCompare ['TriplesMeasureSeeds: fodor'] 1
+   RoadCrossRootMainCoitLitClub ['RnKunenCoiterationFodor: IsStationary', 'RnKunenCoiterationFodor: Pt', 'RnKunenCoiterationFodor: fodor_pressing_down'] 3
+   RoadCrossRootMainCoitPartClub ['RnKunenCoiterationFodor: IsStationary', 'RnKunenCoiterationFodor: Pt', 'RnKunenCoiterationFodor: fodor_pressing_down', 'RnKunenCoiterationFodor: pt_zero'] 4
+   RoadCrossRootMainCoitPartExamples ['RnKunenCoiterationFodor: Pt', 'TriplesMeasureSeeds: nonempty_of_normalMeasure'] 2
+   RoadCrossRootMainCoitPartOrder ['RnKunenCoiterationFodor: IsStationary', 'RnKunenCoiterationFodor: Pt', 'RnKunenCoiterationFodor: pt_zero'] 3
+   RoadCrossRootMainCoitPartTotal ['TriplesMeasureSeeds: fodor', 'TriplesMeasureSeeds: nonempty_of_normalMeasure'] 2
+   RoadCrossRootMainCoitSigDeriv ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainCoitSigLadder ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainCoitTwoAttach ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainCoitTwoExamples ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainCompHand ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: eq_2', 'PointerCoverExactCompare: eq_3', 'PointerCoverExactCompare: eq_4', 'PointerCoverExactCompare: scriptToCnf'] 8
+   RoadCrossRootMainCompName ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 5
+   RoadCrossRootMainCompRead ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 8
+   RoadCrossRootMainCompRec ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sizeOf_inst', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 22
+   RoadCrossRootMainCompSyn ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpCnfFuel', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpNONote', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 13
+   RoadCrossRootMainCompTab ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _f', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmpCnfExprFuel', 'PointerCoverExactCompare: cmpCnfFuel'] 31
+   RoadCrossRootMainCompTree ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 18
+   RoadCrossRootMainCompWideProg ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 5
+   RoadCrossRootMainMeasAbsRank ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mitchellLT_trans', 'MeasureDependentMitchell: mk'] 6
+   RoadCrossRootMainMeasAbsRefl ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy', 'MeasureDependentMitchell: compDepName', 'MeasureDependentMitchell: decodeMeasure', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: pullback'] 10
+   RoadCrossRootMainMeasAbsSet ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mk', 'MeasureDependentMitchell: pullback', 'MeasureDependentMitchell: restrictTo'] 8
+   RoadCrossRootMainMeasBothPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasCalcIter ['RnKunenCoiterationFodor: Pt', 'RnKunenCoiterationFodor: pt_zero'] 2
+   RoadCrossRootMainMeasCalcMove ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasCalcName ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasCalcPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasCanon ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mitchellLT_wellFounded', 'MeasureDependentMitchell: mk', 'MeasureDependentMitchell: pullback'] 9
+   RoadCrossRootMainMeasClaxDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasClaxReal ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasClosDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasClosPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasCount ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy', 'MeasureDependentMitchell: casesOn', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mitchellLT_trans', 'MeasureDependentMitchell: mk'] 10
+   RoadCrossRootMainMeasExpAgree ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasExpClo ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasExpComp ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasExpInd ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasExpLow ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasExpMin ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasExpPress ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasExpProg ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFinColl ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFinCopy ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFinEx ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFinMul ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFinName ['RnKunenCoiterationFodor: Pt', 'RnKunenCoiterationFodor: pt_zero'] 2
+   RoadCrossRootMainMeasFinNeed ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFinPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFrlDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFrlLeast ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFrlMaps ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFrlPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFrlRel ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasFrlRep ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasInLev ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasInLow ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasInPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasInSys ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasLabMin ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasLabProg ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasLabWorld ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasMovOrd ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasNames ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy', 'MeasureDependentMitchell: compDepName', 'MeasureDependentMitchell: compDepName_localM_mitchellLT', 'MeasureDependentMitchell: decodeMeasure', 'MeasureDependentMitchell: decodeMeasure_mitchellLT', 'MeasureDependentMitchell: dom'] 17
+   RoadCrossRootMainMeasNfForm ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasNfRight ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasOtName ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPatLow ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPatPress ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPatProg ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPatPt ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPclDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPclName ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPclPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPclRel ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPclRep ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdCmp ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdCopy ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdEx ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdFact ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdFour ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdNeed ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdRec ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasPrdTr ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasRank ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mitchellLT_trans', 'MeasureDependentMitchell: mk'] 6
+   RoadCrossRootMainMeasSdsPat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasSdsRel ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasSdsRep ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasSheDef ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasStrCopy ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasStrName ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasStrSeq ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasStrVal ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasSumComp ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasSumFin ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasSumFn ['RnKunenCoiterationFodor: Pt', 'RnKunenCoiterationFodor: pt_zero'] 2
+   RoadCrossRootMainMeasSumName ['RnKunenCoiterationFodor: Pt', 'RnKunenCoiterationFodor: pt_zero'] 2
+   RoadCrossRootMainMeasSumOrder ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasSumRec ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainMeasTwoAbs ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mk', 'MeasureDependentMitchell: pullback', 'MeasureDependentMitchell: restrictTo'] 8
+   RoadCrossRootMainMeasTwoRank ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mitchellLT_trans'] 5
+   RoadCrossRootMainMeasTwoUlt ['MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy', 'MeasureDependentMitchell: decodeMeasure', 'MeasureDependentMitchell: dom', 'MeasureDependentMitchell: localM', 'MeasureDependentMitchell: mem_decodeMeasure_iff', 'MeasureDependentMitchell: mk'] 11
+   RoadCrossRootMainOrdParCopy ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainOrdSysBridge ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainOrdSysCopy ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainOrdSysMain ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainStage0 ['CarlsonRankedBetaCalculus: CInf', 'CarlsonRankedBetaCalculus: Derivable', 'CarlsonRankedBetaCalculus: IFormula', 'CarlsonRankedBetaCalculus: PseudoderivableSet', 'CarlsonRankedBetaCalculus: RankedProd', 'CarlsonRankedBetaCalculus: Sequent', 'CarlsonRankedBetaCalculus: SigmaAt', 'RnCategoricity: BCovered'] 22
+   RoadCrossRootMainStage2b ['CarlsonRankedBetaCalculus: CInf', 'CarlsonRankedBetaCalculus: Derivable', 'CarlsonRankedBetaCalculus: IFormula', 'CarlsonRankedBetaCalculus: PseudoderivableSet', 'CarlsonRankedBetaCalculus: RankedProd', 'CarlsonRankedBetaCalculus: RuleSystem', 'CarlsonRankedBetaCalculus: Sequent', 'CarlsonRankedBetaCalculus: SigmaAt'] 16
+   RoadCrossRootMainStageAlgebra ['LaverDoughertyJech: FTotal', 'RnDilatorIteratedCollapse: supp', 'TriplesMeasureSeeds: IterUlt', 'TriplesMeasureSeeds: instLinearOrderIterUlt', 'TriplesMeasureSeeds: instWellFoundedLTIterUlt'] 5
+   RoadCrossRootMainStageMeasure ['CoiterateSmallMeasures: Carrier', 'CoiterateSmallMeasures: SmallPredFamily', 'CoiterateSmallMeasures: StageAgreed', 'CoiterateSmallMeasures: coiter_terminates_countable', 'CoiterateSmallMeasures: coiter_terminates_small_measures', 'MeasureDependentMitchell: DepMeasureName', 'MeasureDependentMitchell: MitchellLT', 'MeasureDependentMitchell: RepresentedBy'] 16
+   RoadCrossRootMainStageNotes ['CompilerUniformJump: compileAll', 'CompilerUniformJump: compileAll_comparator_preserved', 'CompilerUniformJump: compileAll_exact', 'CompilerUniformJump: covers_phi_two_zero', 'CompilerUniformJump: jumpOp', 'CompilerUniformJump: jumpOp_exact', 'DoubleTreeQiDerivedWQO: M', 'DoubleTreeRequestGrammar: ReqTermCover'] 34
+   RoadCrossRootMainStageRank ['LaverDoughertyJech: FTotal', 'LaverDoughertyJech: LDEq'] 2
+   RoadCrossRootMainStageThree ['RnGeneralCoreHierarchy: coreBoundN', 'RnPatternWQODichotomy: CodeCoversN', 'RnPatternWQODichotomy: CodeEmbN'] 3
+   RoadCrossRootMainStageThreeCalc ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainStageThreeEx ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainStageThreePat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadCrossRootMainTrack ['RnDilatorIteratedCollapse: compEmb', 'RnDilatorIteratedCollapse: idEmb', 'RnDilatorIteratedCollapse: lin', 'RnDilatorIteratedCollapse: map', 'RnDilatorIteratedCollapse: map_congr', 'RnDilatorIteratedCollapse: obj', 'RnDilatorIteratedCollapse: supp'] 7
+   RoadCrossRootMainTrackChainFamily ['RnDilatorIteratedCollapse: compEmb', 'RnDilatorIteratedCollapse: idEmb'] 2
+   RoadCrossRootMainTrackExtOrd ['RnDilatorIteratedCollapse: compEmb', 'RnDilatorIteratedCollapse: idEmb'] 2
+   RoadCrossRootMainTrackOrd ['RnDilatorIteratedCollapse: compEmb', 'RnDilatorIteratedCollapse: idEmb'] 2
+   RoadCrossRootMainTrackOrdForms ['RnDilatorIteratedCollapse: compEmb'] 1
+   RoadCrossRootMainTrackOrdTests ['RnDilatorIteratedCollapse: supp'] 1
+   RoadCrossRootMainTrackRes ['RnDilatorIteratedCollapse: compEmb', 'RnDilatorIteratedCollapse: idEmb'] 2
+   RoadCrossRootMainTrackResCommon ['RnCategoricity: CorePointB', 'RnCategoricity: O', 'RnCategoricity: SoundHierarchy', 'RnCategoricity: categoricity_orderTwo', 'RnCategoricity: coreHeight', 'RnCategoricity: r₁', 'RnCategoricity: r₂', 'RnCategoricity: signedHierarchy_of_presentsTwo'] 10
+   RoadCrossRootMainTrackTests ['RnDilatorIteratedCollapse: supp', 'TriplesMeasureSeeds: IterUlt', 'TriplesMeasureSeeds: instLinearOrderIterUlt', 'TriplesMeasureSeeds: instWellFoundedLTIterUlt', 'TriplesMeasureSeeds: seed', 'TriplesMeasureSeeds: seed_strictMono'] 6
+   RoadCrossRootMainTrackTorFamily ['RnDilatorIteratedCollapse: compEmb', 'RnDilatorIteratedCollapse: idEmb'] 2
+   RoadCrossRootMixAll ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAddOnto'] 14
+   RoadCrossRootMixFast ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmpExpr'] 2
+   RoadCrossRootMixJoint ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr'] 2
+   RoadCrossRootMixRead ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfWt', 'PointerCoverExactCompare: val'] 9
+   RoadCrossRootMixSyn ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfMulPow'] 18
+   RoadCrossRootMixed ['PointerCoverExactCompare: exactEq', 'PointerCoverExactCompare: exactEq_iff'] 2
+   RoadCrossRootOpsCanon ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 15
+   RoadCrossRootOpsCountFive ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootOpsCountNf ['PointerCoverExactCompare: sectionAfter_cmp_of_diag'] 1
+   RoadCrossRootOpsEx ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: seed'] 2
+   RoadCrossRootOpsFacts ['PointerCoverExactCompare: nonote_repr_lt_coreBound'] 1
+   RoadCrossRootOpsNestWqo ['RnRespectingForestWQO: GEmb', 'RnRespectingForestWQO: GTree', 'RnRespectingForestWQO: casesOn', 'RnRespectingForestWQO: ctorIdx', 'RnRespectingForestWQO: diveLeaf', 'RnRespectingForestWQO: diveNode', 'RnRespectingForestWQO: gForest_wqo', 'RnRespectingForestWQO: leaf'] 11
+   RoadCrossRootOpsPlace ['PointerCoverExactCompare: nonote_repr_lt_coreBound', 'PointerCoverExactCompare: seed'] 2
+   RoadCrossRootOpsTape ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: eq_1', 'PointerCoverExactCompare: eq_2', 'PointerCoverExactCompare: optExp'] 6
+   RoadCrossRootOpsTerm ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: nonote_repr_lt_coreBound'] 3
+   RoadCrossRootOrigin ['PointerCoverExactCompare: sectionAfter_cmp_of_diag'] 1
+   RoadCrossRootPlainArithCover ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 6
+   RoadCrossRootPlainClasses ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: nonote_repr_lt_coreBound', 'PointerCoverExactCompare: val', 'PointerCoverExactCompare: val_ge_coreBound'] 6
+   RoadCrossRootPlainLeaves ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootPlainMainBase ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 25
+   RoadCrossRootPlainMainTreesFrom ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: val'] 8
+   RoadCrossRootPlainMainTreesProof ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfSorted'] 14
+   RoadCrossRootPlainMainTreesTo ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: val'] 8
+   RoadCrossRootPlainMoreClass ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 27
+   RoadCrossRootPlainRead ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: exactEq', 'PointerCoverExactCompare: exactEq_iff', 'PointerCoverExactCompare: exactLt', 'PointerCoverExactCompare: exactLt_iff'] 5
+   RoadCrossRootPlainRunJointProof ['PointerCoverExactCompare: seed'] 1
+   RoadCrossRootPlainTrees ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExpr_spec', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain'] 13
+   RoadCrossRootPlainWit ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: nonote_repr_lt_coreBound'] 11
+   RoadCrossRootPlainWitLimit ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: val'] 2
+   RoadCrossRootPlainWritten ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: val'] 3
+   RoadCrossRootPlan ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 18
+   RoadCrossRootPositionLed ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAddOnto', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: eq_2'] 14
+   RoadCrossRootPtrRead ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: val'] 3
+   RoadCrossRootPureAll ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: seed'] 5
+   RoadCrossRootPureEx ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr'] 2
+   RoadCrossRootPureFam ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootPureHole ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootPureIff ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: seed'] 2
+   RoadCrossRootPureLow ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfMulPow'] 9
+   RoadCrossRootPureMin ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: seed'] 5
+   RoadCrossRootPureNot ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: seed', 'PointerCoverExactCompare: val'] 8
+   RoadCrossRootPureRed ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAdd_spec', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal'] 7
+   RoadCrossRootPureRows ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr'] 2
+   RoadCrossRootPureTape ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: seed', 'PointerCoverExactCompare: val_pos'] 7
+   RoadCrossRootPureTop ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: val'] 6
+   RoadCrossRootPureTree ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: val'] 5
+   RoadCrossRootPureWord ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootRawRules ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootRecord ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: val', 'PointerCoverExactCompare: val_ge_coreBound', 'PointerCoverExactCompare: val_pos'] 6
+   RoadCrossRootSameDrop ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal'] 7
+   RoadCrossRootSameNorm ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr'] 2
+   RoadCrossRootSameOrder ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal'] 7
+   RoadCrossRootSamePlain ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootSameRank ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal'] 3
+   RoadCrossRootSameShort ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal'] 3
+   RoadCrossRootSymDesc ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: _sizeOf_inst', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAdd_spec', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain'] 16
+   RoadCrossRootSymFine ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 29
+   RoadCrossRootSymJoint ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: move'] 4
+   RoadCrossRootSymName ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpCnfExprFuel', 'PointerCoverExactCompare: cmpCnfFuel', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExprFuel', 'PointerCoverExactCompare: cmpExpr_spec'] 18
+   RoadCrossRootSymRead ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd'] 2
+   RoadCrossRootSymWrite ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 30
+   RoadCrossRootTool ['PointerCoverExactCompare: Cnf'] 1
+   RoadCrossRootToolMain ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 5
+   RoadCrossRootToolTerm ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: _f', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3'] 29
+   RoadCrossRootToolWide ['PointerCoverExactCompare: sectionAfter_cmp_of_diag'] 1
+   RoadCrossRootTotal ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootTreeAll ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAddOnto', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfVal'] 11
+   RoadCrossRootTreeFast ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd'] 3
+   RoadCrossRootTreeRead ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: val'] 6
+   RoadCrossRootTreeSyn ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec'] 14
+   RoadCrossRootUniqCost ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 25
+   RoadCrossRootUniqExpo ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootUniqFar ['PointerCoverExactCompare: Cnf'] 1
+   RoadCrossRootUniqFlat ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 25
+   RoadCrossRootUniqForm ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 3
+   RoadCrossRootUniqImage ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: casesOn', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAddOnto'] 16
+   RoadCrossRootUniqLit ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: eq_3', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: scriptToCnf', 'PointerCoverExactCompare: toExpr'] 5
+   RoadCrossRootUniqLow ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfWt', 'PointerCoverExactCompare: val'] 11
+   RoadCrossRootUniqLower ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAddOnto', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfMulPow_spec'] 13
+   RoadCrossRootUniqMix ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 27
+   RoadCrossRootUniqMixed ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 21
+   RoadCrossRootUniqOut ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 29
+   RoadCrossRootUniqPat ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 12
+   RoadCrossRootUniqRead ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootUniqShort ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sizeOf_inst', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 29
+   RoadCrossRootUniqSrc ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: exactEq', 'PointerCoverExactCompare: exactEq_iff', 'PointerCoverExactCompare: exactLt'] 12
+   RoadCrossRootUniqStay ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 26
+   RoadCrossRootUniqTall ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr'] 2
+   RoadCrossRootUniqTotal ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: seed'] 2
+   RoadCrossRootUniqTree ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 30
+   RoadCrossRootWalkAll ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: val'] 5
+   RoadCrossRootWalkCompile ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 29
+   RoadCrossRootWalkInverse ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootWalkLimit ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfSorted_tail'] 16
+   RoadCrossRootWalkLimitRun ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: seed'] 4
+   RoadCrossRootWalkName ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: move', 'PointerCoverExactCompare: val'] 5
+   RoadCrossRootWalkNameQ ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootWalkParse ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootWalkSmall ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 27
+   RoadCrossRootWalkTrans ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: val'] 3
+   RoadCrossRootWqoAmt ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoAns ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfMulPow'] 3
+   RoadCrossRootWqoAsk ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoCanon ['PointerCoverExactCompare: Cnf'] 1
+   RoadCrossRootWqoClass ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoClassEx ['PointerCoverExactCompare: Cnf'] 1
+   RoadCrossRootWqoCls ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoComp ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfMulPow'] 3
+   RoadCrossRootWqoEdesc ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sizeOf_inst', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 24
+   RoadCrossRootWqoEex ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: cnfWt'] 16
+   RoadCrossRootWqoEterm ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 20
+   RoadCrossRootWqoEv ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sizeOf_inst', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 5
+   RoadCrossRootWqoEwide ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 13
+   RoadCrossRootWqoEx ['RnRespectingForestWQO: GTree', 'RnRespectingForestWQO: casesOn', 'RnRespectingForestWQO: leaf', 'RnRespectingForestWQO: node', 'RnRespectingForestWQO: size', 'RnRespectingForestWQO: size_lt_node_of_mem', 'RnRespectingForestWQO: size_pos'] 7
+   RoadCrossRootWqoFind ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoFine ['RnRespectingForestWQO: GEmb', 'RnRespectingForestWQO: GTree', 'RnRespectingForestWQO: casesOn', 'RnRespectingForestWQO: ctorIdx', 'RnRespectingForestWQO: diveLeaf', 'RnRespectingForestWQO: diveNode', 'RnRespectingForestWQO: gTree_wqo', 'RnRespectingForestWQO: leaf'] 16
+   RoadCrossRootWqoForce ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfSorted_tail', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: cnfVal_lt_opow_succ', 'PointerCoverExactCompare: cnfVal_pos_cons'] 10
+   RoadCrossRootWqoForm ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoKruskal ['RnRespectingForestWQO: GEmb', 'RnRespectingForestWQO: GTree', 'RnRespectingForestWQO: casesOn', 'RnRespectingForestWQO: ctorIdx', 'RnRespectingForestWQO: diveLeaf', 'RnRespectingForestWQO: diveNode', 'RnRespectingForestWQO: gTree_wqo', 'RnRespectingForestWQO: inj'] 14
+   RoadCrossRootWqoLet ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: val'] 5
+   RoadCrossRootWqoMk2 ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 5
+   RoadCrossRootWqoMkt ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: val'] 6
+   RoadCrossRootWqoMkw ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoMono ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: stage_large_mem', 'PointerCoverExactCompare: val'] 9
+   RoadCrossRootWqoNormal ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoRead ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoSnd ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoSound ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: cnfVal'] 5
+   RoadCrossRootWqoStep ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootWqoSxd ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfMulPow'] 3
+   RoadCrossRootWqoTb ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoTop ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfMulPow'] 4
+   RoadCrossRootWqoTrb ['PointerCoverExactCompare: Expr'] 1
+   RoadCrossRootWqoVboth ['PointerCoverExactCompare: seed', 'PointerCoverExactCompare: val'] 2
+   RoadCrossRootWqoVemb ['RnRespectingForestWQO: GEmb', 'RnRespectingForestWQO: GTree', 'RnRespectingForestWQO: gTree_wqo', 'RnRespectingForestWQO: inj', 'RnRespectingForestWQO: leaf', 'RnRespectingForestWQO: node'] 6
+   RoadCrossRootWqoVpts ['PointerCoverExactCompare: sectionAfter_cmp_of_diag', 'RnRespectingForestWQO: GEmb', 'RnRespectingForestWQO: GTree', 'RnRespectingForestWQO: ctorIdx', 'RnRespectingForestWQO: gTree_wqo', 'RnRespectingForestWQO: inj', 'RnRespectingForestWQO: leaf', 'RnRespectingForestWQO: node'] 8
+   RoadCrossRootWqoWatt ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 16
+   RoadCrossRootWqoWbl ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal'] 3
+   RoadCrossRootWqoWex ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: optExp', 'PointerCoverExactCompare: val', 'PointerCoverExactCompare: val_ge_coreBound'] 7
+   RoadCrossRootWqoWix ['PointerCoverExactCompare: sectionAfter_cmp_of_diag'] 1
+   RoadCrossRootWqoWnew ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons', 'PointerCoverExactCompare: cnfVal_lt_opow_succ', 'PointerCoverExactCompare: nonote_repr_lt_coreBound', 'PointerCoverExactCompare: optExp', 'PointerCoverExactCompare: val'] 10
+   RoadCrossRootWqoWsy ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 22
+   RoadCrossRootWqoWtm ['PointerCoverExactCompare: compares_swap', 'PointerCoverExactCompare: sectionAfter_cmp_of_diag', 'PointerCoverExactCompare: sectionAfter_eq_self_of_sec_fix', 'PointerCoverExactCompare: stage_large_mem'] 4
+   RoadCrossRootWqoWwri ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cnfAllWF', 'PointerCoverExactCompare: cnfChain', 'PointerCoverExactCompare: cnfSorted', 'PointerCoverExactCompare: cnfVal', 'PointerCoverExactCompare: cnfVal_cons'] 13
+   RoadCrossRootWqoXlow ['PointerCoverExactCompare: sectionAfter_cmp_of_diag', 'PointerCoverExactCompare: stage_large_mem'] 2
+   RoadCrossRootWqoXout ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: val'] 2
+   RoadCrossRootWqoZcov ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 23
+   RoadCrossRootWqoZmix ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 27
+   RoadCrossRootWqoZtree ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 16
+   RoadCrossRootWriteTape ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 21
+   RoadELeast ['JointPinsCoreLocation: Iio_iterCore_one_eq_leastTops', 'JointPinsCoreLocation: LeastTop', 'JointPinsCoreLocation: OmegaRegular', 'JointPinsCoreLocation: PointwiseLeast', 'JointPinsCoreLocation: PosDemand', 'JointPinsCoreLocation: Realizes', 'JointPinsCoreLocation: RowReq', 'JointPinsCoreLocation: _proof_1'] 17
+   RoadFiniteProofAudOrder ['GeminiFiniteProofL2: CmpPreorder', 'GeminiFiniteProofL2: _proof_1', 'GeminiFiniteProofL2: cmpCnf', 'GeminiFiniteProofL2: cmpCnfExpr', 'GeminiFiniteProofL2: cmpCnfExpr_eq_cmpCnf', 'GeminiFiniteProofL2: cmpCnf_cons_cons', 'GeminiFiniteProofL2: cmpExpr_move_unfold', 'GeminiFiniteProofL2: cmpNONote_eq_iff'] 45
+   RoadFiniteProofAudScope ['GeminiFiniteProofL2: CmpPreorder', 'GeminiFiniteProofL2: HereditarilySorted', 'GeminiFiniteProofL2: RealizeRoundtrip', 'GeminiFiniteProofL2: before_trans_rankfree', 'GeminiFiniteProofL2: canonical_cmp_eq', 'GeminiFiniteProofL2: congr_left', 'GeminiFiniteProofL2: congr_right', 'GeminiFiniteProofL2: cover_mono_rankfree'] 45
+   RoadFiniteProofCmpFacts ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: WF', 'PointerCoverExactCompare: cmpCnfExprFuel', 'PointerCoverExactCompare: cmpCnfFuel', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpExprFuel', 'PointerCoverExactCompare: cmpExpr_spec'] 21
+   RoadFiniteProofSec ['GeminiFiniteProofL2: ChainSorted', 'GeminiFiniteProofL2: CmpPreorder', 'GeminiFiniteProofL2: ExpSubterm', 'GeminiFiniteProofL2: ShapeSubterm', 'GeminiFiniteProofL2: _proof_1', 'GeminiFiniteProofL2: atom0', 'GeminiFiniteProofL2: atom1', 'GeminiFiniteProofL2: cmpCnf'] 46
+   RoadMixedCostChain ['GeminiFiniteProofS2: cnf_eq_zero_of_live_false', 'GeminiFiniteProofS2: live_iff_cnf_pos', 'GeminiFiniteProofS2: nonote_add_zero', 'GeminiFiniteProofS2: nonote_eq_zero_of_not_pos', 'GeminiFiniteProofS2: nonote_pow_zero', 'PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1'] 19
+   RoadMixedCostCompare ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 24
+   RoadMixedCostScript ['GeminiFiniteProofS2: AllOccursEq', 'GeminiFiniteProofS2: select_true_of_allOccursEq'] 2
+   RoadMixedCostShare ['GeminiFiniteProofS2: cnf_eq_zero_of_live_false', 'GeminiFiniteProofS2: nonote_mul_one', 'GeminiFiniteProofS2: nonote_pow_zero'] 3
+   RoadMixedCostSize ['GeminiFiniteProofS2: eq_3', 'GeminiFiniteProofS2: eq_4', 'PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3'] 23
+   RoadMixedDseCharts ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_app', 'AppFiniteSourceSupply: Row', 'AppFiniteSourceSupply: _proof_2'] 7
+   RoadMixedDseTab ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_at_table', 'AppFiniteCriticalAction: sigN_le', 'AppFiniteSourceSupply: Row', 'AppFiniteSourceSupply: _proof_2'] 6
+   RoadMixedFastExpr ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd', 'PointerCoverExactCompare: cnfAddOnto', 'PointerCoverExactCompare: cnfMulPow', 'PointerCoverExactCompare: eq_2', 'PointerCoverExactCompare: eq_3'] 15
+   RoadMixedFastTape ['GeminiFiniteProofS2: eq_2', 'GeminiFiniteProofS2: eq_3', 'GeminiFiniteProofS2: eq_4', 'PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2'] 25
+   RoadMixedItc ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: sigN'] 2
+   RoadMixedMinimaAnchor ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: actN_strict_active', 'AppFiniteCriticalAction: finite_generator_rail', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_app'] 10
+   RoadMixedMinimaLeftover ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: actN_strict_active', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_app'] 7
+   RoadMixedMinimaResidualColumns ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: actN_moves', 'AppFiniteCriticalAction: actN_project', 'AppFiniteCriticalAction: actN_sat', 'AppFiniteCriticalAction: actN_strict_active'] 14
+   RoadMixedMinimaStem ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: actN_strict_active', 'AppFiniteCriticalAction: finite_generator_rail', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_agrees'] 17
+   RoadMixedPage ['PointerCoverExactCompare: Expr'] 1
+   RoadMixedRecogCan ['GeminiFiniteProofS2: eq_3', 'GeminiFiniteProofS2: eq_4', 'PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3'] 18
+   RoadMixedRecogNot ['PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: toExpr'] 4
+   RoadMixedRecogTape ['GeminiFiniteProofL2: skew', 'PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: toExpr'] 4
+   RoadMixedRecogThmA ['GeminiFiniteProofL2: ChainSorted', 'GeminiFiniteProofL2: cmpCnf', 'GeminiFiniteProofL2: cmpExpr_move_mono', 'GeminiFiniteProofL2: move_c_le', 'GeminiFiniteProofL2: move_p_lt', 'GeminiFiniteProofL2: move_q_eq_nil', 'GeminiFiniteProofL2: move_q_le', 'GeminiFiniteProofL2: scriptToCnf_sorted'] 18
+   RoadMixedRecogValue ['GeminiFiniteProofL2: ChainSorted', 'GeminiFiniteProofL2: cmpCnf', 'GeminiFiniteProofL2: cmpCnf_cons_cons', 'GeminiFiniteProofL2: cmpCnf_skew', 'GeminiFiniteProofL2: cmpNONote_eq_iff', 'GeminiFiniteProofL2: cmpNONote_lt_iff', 'GeminiFiniteProofL2: cmpOptExp_skew', 'GeminiFiniteProofL2: eq_symm'] 35
+   RoadMixedRecogWqo ['PointerCoverExactCompare: cmp', 'RnRespectingForestWQO: GEmb', 'RnRespectingForestWQO: GTree', 'RnRespectingForestWQO: casesOn', 'RnRespectingForestWQO: ctorIdx', 'RnRespectingForestWQO: diveLeaf', 'RnRespectingForestWQO: diveNode', 'RnRespectingForestWQO: eq_2'] 17
+   RoadMixedRowsCopy ['GeminiFiniteProofS2: eq_2', 'PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn'] 12
+   RoadMixedRowsKruskal ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 17
+   RoadMixedRowsLabel ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 11
+   RoadMixedRowsMain ['GeminiFiniteProofL2: HereditarilySorted', 'GeminiFiniteProofL2: skew', 'GeminiFiniteProofL2: tidy_hsorted', 'GeminiFiniteProofL2: toExpr_hsorted', 'GeminiFiniteProofS2: eq_3', 'GeminiFiniteProofS2: eq_4', 'GeminiFiniteProofWired: hsorted_to_heredPairwise', 'PointerCoverExactCompare: Cnf'] 21
+   RoadMixedRowsRun ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 15
+   RoadMixedRowsValue ['GeminiFiniteProofL2: ChainSorted', 'GeminiFiniteProofL2: CmpPreorder', 'GeminiFiniteProofL2: HereditarilySorted', 'GeminiFiniteProofL2: HereditarilySortedSum', 'GeminiFiniteProofL2: _f', 'GeminiFiniteProofL2: _sparseCasesOn_1', 'GeminiFiniteProofL2: cmpCnf', 'GeminiFiniteProofL2: cmpCnf_cons_cons'] 46
+   RoadMixedSetFit ['PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmp_lt_iff'] 2
+   RoadMixedSetLink ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_app', 'AppFiniteCriticalAction: step_strict_before_cap', 'AppFiniteSourceSupply: Row'] 9
+   RoadStem256 ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_cap', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_strict_active', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_le'] 6
+   RoadStem256Base ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_cap', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: actN_strict_active', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_app', 'AppFiniteCriticalAction: sigN_at_table'] 10
+   RoadStem256Levels ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_project', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_project'] 5
+   RoadWeakBaseBatStd ['PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: toExpr'] 3
+   RoadWeakBaseClnNat ['RnKunenCoiterationFodor: Pt'] 1
+   RoadWeakBaseClnOrd ['RnKunenCoiterationFodor: Pt'] 1
+   RoadWeakBaseFinCanonStd ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 13
+   RoadWeakBaseFinSourceStd ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: _sparseCasesOn_1', 'PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: cmpNONote', 'PointerCoverExactCompare: cmpOptExp', 'PointerCoverExactCompare: cnfAdd'] 14
+   RoadWeakBaseFinStd ['GeminiFiniteProofL1: cmpCnf', 'GeminiFiniteProofL1: cmpCnfExpr', 'GeminiFiniteProofL1: cmpCnfExpr_some', 'GeminiFiniteProofL1: cmpCnf_cons_cons', 'GeminiFiniteProofL1: cmpExpr_move_move_scan', 'GeminiFiniteProofL1: cmpExpr_move_seed', 'GeminiFiniteProofL1: cmpExpr_seed_move', 'GeminiFiniteProofL1: cmpNONote_eq_iff'] 40
+   RoadWeakBaseLgsStd ['PointerCoverExactCompare: Cnf', 'PointerCoverExactCompare: Expr', 'PointerCoverExactCompare: below', 'PointerCoverExactCompare: below_1', 'PointerCoverExactCompare: below_2', 'PointerCoverExactCompare: below_3', 'PointerCoverExactCompare: brecOn', 'PointerCoverExactCompare: brecOn_1'] 13
+   RoadWeakBaseTapStdParse ['PointerCoverExactCompare: cmp', 'PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: toExpr'] 3
+   RoadWeakBaseTapText ['PointerCoverExactCompare: cmpExpr', 'PointerCoverExactCompare: toExpr'] 2
+   RoadWilkenSvo ['HeightRichTowerBands: theta_opow_omega_le_answer_le_coreBound', 'RnCarlsonRow2Recurrence: O', 'RnCarlsonRow2Recurrence: muVal', 'RnCarlsonRow2Recurrence: nuVal', 'RnKappaRecursion: O', 'RnKappaRecursion: kappaVal', 'RnKappaRecursion: lhVal'] 7
+   RoadWilkenSvoNative ['RnCarlsonRow2Recurrence: O', 'RnCarlsonRow2Recurrence: muVal', 'RnCarlsonRow2Recurrence: nuVal', 'RnKappaRecursion: O', 'RnKappaRecursion: kappaVal', 'RnKappaRecursion: kappaVal_le_lhVal', 'RnKappaRecursion: kappaVal_limit', 'RnKappaRecursion: kappaVal_strictMono'] 11
+   RoadWilkenSvoRepaired ['RnCarlsonRow2Recurrence: O', 'RnCarlsonRow2Recurrence: muVal', 'RnCarlsonRow2Recurrence: nuVal', 'RnKappaRecursion: O', 'RnKappaRecursion: kappaVal', 'RnKappaRecursion: lhVal', 'WilkenBridgeBelowBHOPriorElimination: trackingPair_empty_total_lt_eps_of_le_BHO', 'WilkenBridgeFiniteArityVeblenMu: eq_2'] 13
+   RoadWitnessReduce ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: sigN', 'AppFiniteSourceSupply: Row', 'AppFiniteSourceSupply: _proof_2'] 4
+   RoadWitnessReduceValid ['AppFiniteCriticalAction: actN', 'AppFiniteSourceSupply: Row'] 2
+   RoadWitnessRigid ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_app', 'AppFiniteCriticalAction: actN_cap', 'AppFiniteCriticalAction: actN_fix', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: actN_project', 'AppFiniteCriticalAction: actN_strict_active', 'AppFiniteCriticalAction: active_application_depth'] 18
+   RoadmapAudit3 ['JointPinsCoreLocation: Iio_iterCore_one_eq_leastTops', 'JointPinsCoreLocation: LeastTop', 'JointPinsCoreLocation: OmegaRegular', 'JointPinsCoreLocation: PosDemand', 'JointPinsCoreLocation: Realizes', 'JointPinsCoreLocation: RowReq', 'JointPinsCoreLocation: _proof_1', 'JointPinsCoreLocation: exists_leastTop'] 31
+   RoadmapDiagonal ['AppFiniteCriticalAction: uL_nonzero_earlier', 'AppFiniteSourceSupply: rail', 'AppSingleLevelQiEvaluator: identity_through_output', 'AppSingleLevelQiEvaluator: single_level_total'] 4
+   RoadmapPins ['RnAllRowCore313: all_row_coreAgreement'] 1
+   RoadmapStep ['AppFiniteCriticalAction: actN', 'AppFiniteCriticalAction: actN_mono', 'AppFiniteCriticalAction: actN_sat', 'AppFiniteCriticalAction: sigN', 'AppFiniteCriticalAction: sigN_app', 'AppFiniteCriticalAction: sigN_project', 'AppFiniteCriticalAction: sigN_zero'] 7
+
+MODULES, with number of theorems
+   {'RoadCrossRootPureMin': 226, 'RoadCrossRootWqoMkw': 193, 'RoadCrossRootPureFam': 184, 'RoadCrossRootTreeRead': 183, 'RoadCrossRootTool': 166, 'RoadCrossRootWqoMk2': 161, 'RoadCrossRootPureAll': 139, 'RoadMixedFastTape': 139, 'RoadCrossRootUniqCost': 136, 'RoadMixedMinimaResidualColumns': 128, 'RoadCrossRootPureHole': 127, 'RoadCrossRootToolTerm': 124, 'RoadCrossRootTreeSyn': 121, 'RoadCrossRootOpsCanon': 113, 'RoadCrossRootMainCompRead': 111, 'RoadCrossRootWqoMkt': 95, 'RoadMixedRowsValue': 93, 'RoadCrossRootUniqOut': 92, 'RoadCrossRootUniqShort': 91, 'RoadCrossRootMainCompSearch': 89, 'RoadMixedMinimaStem': 88, 'RoadMixedCostCompare': 87, 'RoadCrossRootPlainTrees': 85, 'RoadCrossRootMai
+
+BY WHICH GEMINI MODULE (one path each) [('PointerCoverExactCompare', 11324), ('RnKunenCoiterationFodor', 1757), ('WilkenBridgeRelativeGammaZero', 1153), ('AppFiniteCriticalAction', 531), ('GeminiFiniteProofL2', 179), ('RnRespectingForestWQO', 175), ('LaverDoughertyJech', 165), ('RnDilatorIteratedCollapse', 164), ('MeasureDependentMitchell', 118), ('RnWilken2018Independence', 92), ('AppSingleLevelQiEvaluator', 87), ('GeminiFiniteProofS2', 63), ('TriplesMeasureSeeds', 57), ('GeminiFiniteProofL1', 49), ('RnCategoricity', 37), ('JointPinsStageOne', 10), ('JointPinsCoreLocation', 10), ('Gain2TransfiniteBarkCollapse', 6), ('CoiterateSmallMeasures', 5), ('CompilerUniformJump', 4), ('PaUseGentzenDes

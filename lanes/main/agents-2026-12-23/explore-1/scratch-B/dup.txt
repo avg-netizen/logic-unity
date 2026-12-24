@@ -1,0 +1,392 @@
+theorems 127156 identical files []
+statements in more than one module 2529 copies too many 3753
+[(('Cone',), 222), (('RoadCrossRootMain',), 173), (('Singleton',), 154), (('Dot', 'JointPins'), 138), (('Dot',), 137), (('Deep', 'Dot'), 134), (('Wilken',), 133), (('Gemini',), 127), (('JointPins',), 116), (('Rn',), 102), (('Walls',), 70), (('Finite', 'Singleton'), 65), (('Image',), 59), (('RoadCrossRoot', 'RoadCrossRootMain'), 51), (('Wide',), 46), (('Dot', 'Rn'), 43), (('Height',), 33), (('Unit',), 30), (('RoadWeakBase',), 30), (('Reflection',), 27), (('History',), 25), (('Dot', 'O'), 22), (('Gain',), 21), (('Effective',), 20), (('Triples',), 19), (('Orbit', 'Param'), 18), (('Raw',), 18), (('Finite', 'Transfinite'), 18), (('Orbit',), 15), (('Reflection', 'Sigma'), 15)]
+pairs
+  ('ConeDownCrossLevelBridge', 'ConeDownStepB') 136
+  ('ConeDownStepA', 'ConeDownStepB') 73
+  ('ConeDownCrossLevelBridge', 'ConeDownStepA') 72
+  ('DotWilkenBridgeDisjointRank', 'DotWilkenBridgeSeededDisjointRank') 47
+  ('DotWilkenBridgeDisjointRank', 'RnTernaryVeblen') 43
+  ('ConeDownBuchholzInterp', 'ConeDownCrossLevelBridge') 41
+  ('ConeDownBuchholzInterp', 'ConeDownStepA') 41
+  ('ConeDownBuchholzInterp', 'ConeDownStepB') 41
+  ('DotWilkenBridgeSeededDisjointRank', 'RnTernaryVeblen') 40
+  ('DotWilkenBridgeDisjointRank', 'DotWilkenBridgeGenericSeededRank') 38
+  ('DotWilkenBridgeGenericSeededRank', 'DotWilkenBridgeSeededDisjointRank') 38
+  ('DotEClosureSubcapSweep', 'JointPinsClosureNativeSweep') 38
+  ('DotEClosurePacketSweep', 'DotEClosureSubcapSweep') 36
+  ('JointPinsBelowEps0Collapse', 'JointPinsEps0StageOneClosure') 35
+  ('DotEClosurePacketSweep', 'JointPinsClosureNativeSweep') 34
+  ('DotWilkenBridgeGenericSeededRank', 'RnTernaryVeblen') 33
+  ('ConeUniformCollapsingUpper', 'ConeUpUnaryPsiN') 33
+  ('GeminiCrossRootCompareGap', 'GeminiCrossRootCompareGap2') 32
+  ('GeminiRecoverUnrelatedMovers', 'GeminiRecoverUnrelatedMovers2') 28
+  ('UnitNotationCompilerEps', 'UnitNotationCompilerExt') 27
+  ('RnLimitAtoms', 'RnSigmaExactUnconditional') 24
+  ('Walls3Min1ShiftBarrier', 'Walls3MulOmegaPowOmega') 24
+  ('RoadCrossRootMainCoitAleRel', 'RoadCrossRootMainCoitDirRel') 22
+  ('DeepRequestsPlacement', 'DotConeForestRules') 21
+  ('Walls3Complete3pt4ptElimination', 'Walls3ResidualProfileElimination') 21
+  ('DeepRequestsEncoding', 'DotConeForestSyntax') 19
+  ('RoadCrossRootMainCoitSigShort', 'RoadCrossRootMainCoitTwoLong') 19
+  ('RoadCrossRootMainCoitAleMaps', 'RoadCrossRootMainCoitCldMaps') 18
+  ('EffectiveFiniteVeblen', 'EffectivePolynomialVeblen') 17
+  ('RnCompositionalComparison', 'RnCrossBlockComparison') 17
+  ('TriplesBelowOmegaPowOmega', 'TriplesFirstLimitMid') 17
+  ('JointPinsCutPrefixLowering', 'JointPinsEps0StageOneClosure') 17
+  ('DeepRequestsDelay', 'DotConeForestRank') 16
+  ('Gain2InnerCollapse', 'Gain2QueryVeblen') 16
+  ('GeminiCrossRootLowerBound2', 'GeminiCrossRootLowerBound2Complete') 16
+  ('DotEClosurePacketNoJump', 'JointPinsClosureNoJumpBranch') 16
+  ('DotJointPinsAccumulationThinRows', 'JointPinsClosureSkipRows') 15
+  ('DotEClosurePacketTerminal', 'JointPinsClosureTerminalPin') 15
+  ('DeepRequestsBoundMove', 'DotConeForestValuationMove') 14
+  ('TriplesBelowOmegaPowOmega', 'TriplesSharedTopExact') 14
+  ('UnitNotationCompiler', 'UnitNotationCompilerEps') 14
+  ('UnitNotationCompiler', 'UnitNotationCompilerExt') 14
+  ('GeminiCrossRootUninscribedReader', 'GeminiCrossRootUninscribedSteps') 14
+  ('DeepItemsEncoding', 'ForeignItemsEncoding') 13
+  ('DotConeDialogueDirect', 'O15Gain2Block') 13
+ours
+   [('RnCarlson313', 'exact_rows'), ('RoadCrossRootMainStage0', 'relations_read_off')] (hc : pattern 2 c) (i j : Fin (size c)) : (rel c 1 i j ↔ R1 (coord c i) (coord c j)) ∧ (rel c 2 i j ↔ R2 (coord c i) (coord c j))
+   [('RnCarlson313', 'coord_le'), ('RoadCrossRootMainStage0', 'least_copy_of_code')] (hc : pattern 2 c) {f} (hf : covers rows 2 c f) (i : Fin (size c)) : coord c i ≤ f i
+   [('RnSignedCore313', 'signed_comparison'), ('RoadCrossRootMainStage0', 'same_test_everywhere')] {R : Rows} (hp : presents (· ≤ 2) false R) : (∀ c, pattern 2 c → valueIs R 2 c (RnCarlson313.value c)) ∧ Computable RnCarlson313.test ∧ ∀ c 
+   [('RnCategoricity', 'categoricity_orderTwo'), ('RoadCrossRootMainStage0', 'cores_agree')] (B : SoundHierarchy β) : ∃ (e : {x : β // CorePointB B x} ≃o Set.Iio (coreHeight B)), coreHeight B ≤ coreBound ∧ (∀ x y, B.r₁ x.val y.val ↔ 
+   [('RnCategoricity', 'categoricity_full_of_all_covered'), ('RoadCrossRootMainStage0', 'cores_equal')] (B : SoundHierarchy β) (hall : ∀ P : CoreSeed, BCovered B P.1.toStr) : coreHeight B = coreBound ∧ ∃ (e : {x : β // CorePointB B x} ≃o Set.Ii
+   [('RnCategoricity', 'bValue_le_iff_test'), ('RoadCrossRootMainStage0', 'values_agree')] (B : SoundHierarchy β) (c d : ℕ) (hc : pattern 2 c) (hd : pattern 2 d) (hcovc : BCovered B (RnCarlson313.seed c).toStr) (hcovd : BCovered B 
+   [('RnCategoricity', 'signedHierarchy_of_presentsTwo_full'), ('RoadCrossRootMainStage0', 'two_rows_cover_all')] {R : Rows} (hp : presents (· ≤ 2) false R) : ∃ e : Subtype (CorePointB (signedHierarchy_of_presentsTwo hp)) ≃o Set.Iio coreBound, ∀ x y, (R 
+   [('RnCategoricity', 'allRowHierarchy_on_core_full'), ('RoadCrossRootMainStage0', 'more_rows_cover_all')] {R : Rows} {A : ℕ → Prop} (hR : presents A false R) (h1 : A 1) (h2 : A 2) : ∃ e : Subtype (CorePointB (allRowHierarchy_on_core hR h1 h2)) ≃o
+   [('SubtleOmegaMeasurable', 'ranked_of_normalMeasure'), ('RoadCrossRootMainStage2c', 'ranks_from_measure')] [WellFoundedLT Ω] (M : NormalMeasure Ω) : ∀ P : Pat, Valid P → Ranked P
+   [('PaUseGentzenDescent', 'gentzenOrd_step_lt'), ('RoadCrossRootMainStageNotes', 'pa_step_descends')] (d : Deriv []) : less (gentzenOrd (step d)) (gentzenOrd d) = true
+   [('PaUseGentzenDescent', 'pa_consistent_of_eps0_wf'), ('RoadCrossRootMainStageNotes', 'pa_consistent')] (hwf : WellFounded (fun a b : Eps0Code => less a.1 b.1 = true)) : IsEmpty (Deriv [])
+   [('WeakbaseOrdinalFreeHelpers', 'rca0_weakbase_chain'), ('RoadCrossRootMainStageNotes', 'weakbase_chain')] (M : RCA0Model) : ((¬ ∃ p ∈ M.sets, ∃ l ∈ M.sets, CodedRawPath p l) → (¬ ∃ a ∈ M.sets, Desc NoteLess a)) ∧ ((¬ ∃ a ∈ M.sets, ∃ l ∈ M.sets, L
+   [('WeakbaseOrdinalFreeHelpers', 'rca0_delta0_ind'), ('RoadCrossRootMainStageNotes', 'weakbase_induction')] (a : ℕ → ℕ) (P : ℕ → Prop) (χ : List ℕ → ℕ → Bool) (B : ℕ → ℕ) (_hχ : Primrec₂ χ) (_hB : Primrec B) (_hiff : ∀ n, P n ↔ χ ((List.range (B n)
+   [('MeasureDependentMitchell', 'exists_mitchellLT_iff_concentrates_on_measurables'), ('RoadCrossRootMainStageMeasure', 'predecessor_iff')] (U : NormalMeasure Ω) : (∃ W : NormalMeasure Ω, MitchellLT W U) ↔ {ξ : Ω | Nonempty (NormalMeasure (Set.Iio ξ))} ∈ U.U
+   [('MeasureDependentMitchell', 'mitchellLT_wellFounded'), ('RoadCrossRootMainStageMeasure', 'mitchell_wellfounded')] {Ω : Type u} [LinearOrder Ω] [WellFoundedLT Ω] : WellFounded (MitchellLT (Ω
+   [('MeasureDependentMitchell', 'mitchell_pair_decision'), ('RoadCrossRootMainStageMeasure', 'name_or_difference')] (W U : NormalMeasure Ω) (w : DepMeasureName Ω) (hdom : w.dom ∈ U.U) : RepresentedBy W U w ∨ ∃ A : Set Ω, ∀ i : ℕ, MemLift W A (seed (M
+   [('CoiterateSmallMeasures', 'coiter_terminates_small_measures'), ('RoadCrossRootMainStageMeasure', 'small_agreement')] (hθ : θ.IsRegular) (hω : ℵ₀ < θ) (U₁ : NormalMeasure Ω₁) (F₁ : SmallPredFamily.{u, v} Ω₁) (hF₁ : ∀ n, #(F₁.Carrier n) < θ) (U₂ : NormalMeasu
+   [('CoiterateSmallMeasures', 'coiter_terminates_countable'), ('RoadCrossRootMainStageMeasure', 'countable_agreement')] (U₁ : NormalMeasure Ω₁) (F₁ : SmallPredFamily.{0, v} Ω₁) (hF₁ : ∀ n, Countable (F₁.Carrier n)) (U₂ : NormalMeasure Ω₂) (F₂ : SmallPredFamily
+   [('MixedIter', 'Q_fix'), ('RoadCrossRootMainCoitPartFilter', 'Q_fix')] : ∀ (L : List I) (T : Set (I → Ω)) (b : I → Ω), Q S L T b → Q S L {s | s ∈ T ∧ ∀ j, j ∉ L → s j = b j} b | [], _, _, h => ⟨h, fun _ _ => rfl
+   [('MixedIter', 'Q_append'), ('RoadCrossRootMainCoitPartFilter', 'Q_append')] : ∀ (L L' : List I) (T : Set (I → Ω)) (b : I → Ω), Q S (L ++ L') T b ↔ Q S L {s | Q S L' T s} b | [], _, _, _ => Iff.rfl | i :: L, L', T, b 
+   [('MixedIter', 'Q_cong'), ('RoadCrossRootMainCoitPartFilter', 'Q_cong')] {F : Finset I} {T : Set (I → Ω)} (hS : Sup F T) : ∀ (L : List I) (b b' : I → Ω), (∀ i ∈ F, i ∉ L → b i = b' i) → Q S L T b → Q S L T b' | []
+   [('MixedIter', 'Q_filter'), ('RoadCrossRootMainCoitPartFilter', 'Q_filter')] {F : Finset I} {T : Set (I → Ω)} (hS : Sup F T) : ∀ (L : List I) (b : I → Ω), Q S L T b ↔ Q S (L.filter (· ∈ F)) T b | [], _ => Iff.rfl | j 
+   [('MixedIter', 'raise'), ('RoadCrossRootMainCoitPartFilter', 'raise')] {F G : Finset I} {T : Set (I → Ω)} (hS : Sup F T) (sub : F ⊆ G) (h : ∀ b, Q S (srt F) T b) : ∀ b, Q S (srt G) T b
+   [('MixedIter', 'AE.inter'), ('RoadCrossRootMainCoitPartFilter', 'AE.inter')] {T T' : Set (I → Ω)} (h : AE S T) (h' : AE S T') : AE S (T ∩ T')
+   [('MixedIter', 'ae_of_sup'), ('RoadCrossRootMainCoitPartFilter', 'ae_of_sup')] {F : Finset I} {T : Set (I → Ω)} (hS : Sup F T) (h : ∀ b, Q S (srt F) T b) : AE S T
+   [('MixedIter', 'AE.at'), ('RoadCrossRootMainCoitPartFilter', 'AE.at')] {F : Finset I} {T : Set (I → Ω)} (h : AE S T) (hS : Sup F T) : ∀ b, Q S (srt F) T b
+   [('MixedIter', 'fus_eq'), ('RoadCrossRootMainCoitPartFilter', 'fus_eq')] (F : ℕ → Finset I) (T : ℕ → Set (I → Ω)) (i : I) : fus S F T i = pickAt S F T i (fun j _ => fus S F T j)
+   [('CompilerUniformJump', 'jumpOp_exact'), ('RoadCrossRootMainStageNotes', 'compiler_jump')] {c q : ℕ} {β : O} (S : ExactAtom c β) (hq : pattern 2 q) (hlt : β + (ω : O) ^ valueIndex (asValue q hq) < segmentTop) : ExactAtom (jumpOp c 
+   [('CompilerUniformJump', 'covers_phi_two_zero'), ('RoadCrossRootMainStageNotes', 'compiler_onto')] {x : O} (hx : x < segmentTop) : ∃ t : Code, t.Good ∧ eval t = x ∧ ∃ hc : pattern 2 (compileAll t), valueIndex (asValue (compileAll t) hc) = 
+   [('CompilerUniformJump', 'compileAll_comparator_preserved'), ('RoadCrossRootMainStageNotes', 'compiler_order')] {a b : Code} (ha : a.Good) (hb : b.Good) (ba : eval a < segmentTop) (bb : eval b < segmentTop) : less a b = true ↔ canonicalValue 2 (compile
+   [('DoubleTreeLoggedSync', 'loggedFull_synchronized_rank'), ('RoadCrossRootMainStageNotes', 'doubletree_runs_rank')] {k : ℕ} {P Q : LoggedFull k} (h : Synchronized P.toFull Q.toFull) {α β : Ordinal.{0}} (hp : HasRankRaw P.tape α) (hq : HasRankRaw Q.tape β) 
+   [('DoubleTreeLoggedSync', 'loggedFull_synchronized_wqo_copyInv'), ('RoadCrossRootMainStageNotes', 'doubletree_runs_wqo')] (k : ℕ) (seq : ℕ → LoggedFull k) (hinv : ∀ n, CopyInvariantLvl (seq n).diagram) : ∃ i j, i < j ∧ Synchronized (seq i).toFull (seq j).toFull
+   [('DoubleTreeLoggedSync', 'loggedFull_synchronized_wqo_one'), ('RoadCrossRootMainStageNotes', 'doubletree_runs_wqo_one')] : WellQuasiOrdered (fun P Q : LoggedFull 1 => Synchronized P.toFull Q.toFull)
+   [('DoubleTreeReqTermRankMono', 'reqTermCover_not_rank_monotone'), ('RoadCrossRootMainStageNotes', 'doubletree_terms_fail')] : ¬ (∀ t₁ t₂ : Roots, t₁.Ok Top 0 → t₂.Ok Top 0 → ReqTermCover t₁ t₂ → ∀ α β : Ordinal.{0}, HasRankRaw t₁.rows α → HasRankRaw t₂.rows β → α 
+   [('DoubleTreeReqTermRankMono', 'no_wqo_gEmb_rank_monotone'), ('RoadCrossRootMainStageNotes', 'doubletree_no_labels')] (R : ℕ → ℕ → Prop) (hwqo : WellQuasiOrdered R) : ¬ (∀ t₁ t₂ : Roots, t₁.Ok Top 0 → t₂.Ok Top 0 → GEmb (k
+   [('MeasureFiniteDepthTransport', 'canonical_depth_separation'), ('RoadCrossRootMainStageMeasure', 'depth_separates')] {Ω : Type u} [LinearOrder Ω] {W U : NormalMeasure Ω} {d : ℕ} (hWU : MitchellLT W U) (hWd : depth d W) (hWnot : ¬ depth (d + 1) W) : D (d + 1
+   [('DotMeasureGuardedComparison', 'agrees_omega_without_smallness'), ('RoadCrossRootMainStageMeasure', 'agreement_is_automatic')] (hω : ℵ₀<θ) (U : NormalMeasure Ω) (F : SmallPredFamily.{0,v} Ω) (V : NormalMeasure Λ) (G : SmallPredFamily.{0,v} Λ) : StageAgreed U F V G (o
+   [('DotMeasureGuardedComparison', 'first_agreement_omega'), ('RoadCrossRootMainStageMeasure', 'guarded_first_stage')] (hω : ℵ₀<θ) (U : NormalMeasure Ω) (V : NormalMeasure Λ) (n : ℕ) (d : depth n U) (e : ¬depth n V) : IsLeast {α : Pt θ | StageAgreed U (family
+   [('DotMeasureGuardedComparison', 'mitchell_pair_first_agreement'), ('RoadCrossRootMainStageMeasure', 'guarded_pair')] {Ω : Type v} [LinearOrder Ω] (hω : ℵ₀<θ) {W U : NormalMeasure Ω} (w : MitchellLT W U) (n : ℕ) (yes : depth n W) (no : ¬depth (n+1) W) (env :
+   [('DoubleTreeLoggedAntichain', 'loggedFull_synchronized_not_wqo'), ('RoadCrossRootMainStageNotes', 'doubletree_runs_not_wqo')] (k : ℕ) (hk : 2 ≤ k) : ¬ WellQuasiOrdered (fun P Q : LoggedFull k => Synchronized P.toFull Q.toFull)
+   [('MitchellRankTransfinite', 'nat_le_rank_iff'), ('RoadCrossRootMainStageMeasure', 'rank_finite')] (n : ℕ) (U : NormalMeasure Ω) : (n : Ordinal.{u}) ≤ o U ↔ D n ∈ U.U
+   [('RealizeQiUniversality', 'initiality'), ('RoadCrossRootMainStageAlgebra', 'initial_model')] : ∃! f : (initial H).A → E.A, f (root H) = j ∧ (∀ a b, f ((initial H).app a b) = E.app (f a) (f b)) ∧ (∀ a b, f ((ops H).comp a b) = C.comp 
+   [('RealizeQiUniversality', 'equality'), ('RoadCrossRootMainStageAlgebra', 'word_problem')] (a b : Code) : eval C j a = eval C j b ↔ ∀ n, residue n a = residue n b
+   [('RealizeObserverIdem', 'exact_cut'), ('RoadCrossRootMainStageAlgebra', 'cuts_are_idempotents')] {R : Code → Code → Prop} : (∃ V, ∀ a b, R a b ↔ Tests D V C j a b) ↔ (∃ P, FreeIdem P ∧ ∀ a b, R a b ↔ Experiments D C j P a b)
+   [('RealizeObserverSolver', 'solve'), ('RoadCrossRootMainStageAlgebra', 'finite_solver')] (u : ∀ i, AtMark (θ i) i) (T : List Test) : (RealizeRowSolver.solve T).isSome = true ↔ ∃ c, Signed θ c T
+   [('RealizeProductSpectrum', 'finite_spectrum'), ('RoadCrossRootMainStageAlgebra', 'tail_spectrum')] (f : ℕ → Code) (k : ℕ) : Admits (packets f) (edge k) ↔ ∀ n, ∃ i ≥ n, index H (f i) = k
+   [('RealizeProductTransfer', 'transfer'), ('RoadCrossRootMainStageAlgebra', 'tail_transfer')] (l : StrictMono (index H ∘ f)) : ∃ P, FreeIdem P ∧ Tails (packets f) P ∧ (∀ a b, Experiments D C j P a b ↔ W a = W b) ∧ ∀ c, FreeIdem (liftL
+   [('RealizeProductTransfer', 'limit_transfer'), ('RoadCrossRootMainStageAlgebra', 'branch_transfer')] {G : Pat} {T : Deck} (h : AtLimit C j G T) : ∃ P, FreeIdem P ∧ Tails (packets (pointCode G T)) P ∧ (∀ a b, Experiments D C j P a b ↔ W a = W
+   [('RealizeTapePointwiseFifth', 'next'), ('RoadMixedMinimaStem', 'next'), ('RoadMixedMinimaAnchor', "next'")] {x y z : ℕ} (k : ℕ) (u : actN N (shiftWord k) x = y) (v : actN N .gen x = z) : actN N (shiftWord (k+1)) y = actN N (shiftWord k) z
+   [('JointPinsRankMeasure', 'rank_all'), ('RoadCrossRootMainStage2c', 'ranks_from_map'), ('RoadCrossRootMainStageRank', 'all_ranks')] (P : LogicUnity.TrackA.Raw.Pat) (v : RawBLPWellFormed.Valid P) : RawMacroLeaves.Ranked P
+   [('JointPinsRankNative', 'pure_walk'), ('RoadCrossRootMainStageRank', 'walks_certified')] (v : Valid P) (r : walk rawStep P ms = some Q) : Critical.Checked (universeComp ho) (generator ho e h) Q (trace P (source P) ms)
+   [('BOPathReversal', 'local_iff'), ('RoadCrossRootMainStage0', 'consistency_locally')] (r : W → W → Prop) (w : W) (cuts : Set IFormula) : (∅,w) ∉ PseudoderivableSet (RankedProd (CInf cuts) r) ↔ Acc r w
+   [('BOPathReversal', 'wf_iff'), ('RoadCrossRootMainStage0', 'consistency_is_wellfoundedness')] (r : W → W → Prop) (cuts : Set IFormula) : WellFounded r ↔ ∀ w, (∅,w) ∉ PseudoderivableSet (RankedProd (CInf cuts) r)
+   [('BOPathPrimitiveCalculus', 'normalize'), ('RoadCrossRootMainStage0', 'cuts_removed')] {Γ : Sequent} {i j : ℕ} (h : (Γ,i) ∈ PseudoderivableSet (numeric (CInf (SigmaAt (Ordinal.typein precedes j))))) : Derivable (numeric (CInf ∅
+   [('BOPathPrimitiveCalculus', 'consistent'), ('RoadCrossRootMainStage0', 'no_empty_sequent')] (cuts : Set IFormula) (i : ℕ) : (∅,i) ∉ PseudoderivableSet (numeric (CInf cuts))
+   [('BOPathSuccessorComparison', 'earlier_iff'), ('RoadCrossRootMainStage2c', 'stable_compare')] (p : Ready P) (r : Names P xs a) (t : Names P ys b) : earlier P xs ys = true ↔ a < b
+   [('BOPathSuccessorCanonical', 'Ready.exact'), ('RoadCrossRootMainStage2c', 'stable_names')] (h : Ready P) (r : HasRankRaw P a) : (∃! n,good P n=true ∧ names P n b) ↔ b<a
+   [('LineagesClassification', 'exact_iff'), ('RoadCrossRootMainStageThree', 'embedding_wqo_iff')] (u : 2 ≤ n) (H : HeightIdeal n A) : ii4 n A (CodeEmbN n) ↔ BoundedOn A n
+   [('LineagesClassification', 'covering_iff'), ('RoadCrossRootMainStageThree', 'covering_wqo_iff')] (u : 2 ≤ n) (H : HeightIdeal n A) : ii4 n A (CodeCoversN n) ↔ BoundedOn (fun c => A c ∧ Active n c) n
+   [('LineagesBaseCore', 'three_relative'), ('RoadCrossRootMainStageThree', 'signed_core_three')] (H : presents (· ≤ 3) false R) (A : FirstStrictPair R 3 a b) : sourceCore 3 false R ∩ Set.Iic b = Set.Iio coreBound ∪ AnchoredCore₂ Q a b
+   [('LineagesComparison', 'first_full_range'), ('RoadCrossRootMainStageThree', 'first_pair_exists')] : ∃ a b, FirstStrictPair (canon (· ≤ 3) false) 3 a b ∧ Primrec restartDirectBool ∧ Computable compare3 ∧ (∀ c, pattern 3 c → (restartDirectB
+   [('LineagesRestriction', 'signed_agree'), ('RoadCrossRootMainStageThree', 'signed_restriction')] (p : 1 ≤ m) (H : presents (· ≤ n) false R) (s : m ≤ n) {f g : Fin r → Ord} (F : StrictMono f) (G : StrictMono g) (b : ∀ i, f i < coreBoundN 
+   [('LineagesRepetition', 'restart_core_iff'), ('RoadCrossRootMainStageThree', 'signed_core_repeats')] (H : presents (· ≤ n) false R) (p : 3 ≤ n) (A : FirstStrictPair S₃ 3 a b) : (x ∈ sourceCore n false R ∧ x < restartLimit b) ↔ ∃ (k : ℕ) (y :
+   [('LineagesRepetition', 'beyond_unmarked'), ('RoadCrossRootMainStageThree', 'unmarked_type_beyond')] (p : 3 ≤ n) : Order.succ DotBuchholzReference.O * ω < canonicalAnswer n
+   [('LineagesUnion', 'union_comparison'), ('RoadCrossRootMainStageThree', 'comparison_below')] (H : presents (· ≤ 3) false R) (A : FirstStrictPair R 3 a b) : Computable openTest ∧ Computable openCompare ∧ (∀ c, pattern 3 c → (openTest 
+   [('LineagesRunIndex', 'calibrated_run'), ('RoadCrossRootMainStageThree', 'order_type_below')] (H : presents (· ≤ 3) false R) (A : FirstStrictPair R 3 a b) : Nonempty ((canonicalRange 3 ∩ Set.Iio (restartWidth b * ω ^ ω) : Set Ord) ≃o 
+   [('PointerCoverParseTape', 'decode_spec'), ('RoadCrossRootMainStage2b', 'tape_recognized')] (g : Product.Segment T) (U : Pat) : (decode (T 5) U).isSome = true ↔ InLanguage T U
+   [('PointerCoverParseCompare', 'compare_domain'), ('RoadCrossRootMainStage2b', 'compare_answers')] (g : Product.Segment T) (k : Product.Segment S) : (compareTapes (T 5) (S 5) U V).isSome = true ↔ InLanguage T U ∧ InLanguage S V
+   [('PointerCoverParseCompare', 'compare_correct'), ('RoadCrossRootMainStage2b', 'compare_right')] (g : Jumps T F) (k : Jumps S F) (h : compareTapes (T 5) (S 5) U V = some r) : Valid U ∧ Valid V ∧ ∃ x y : K, HasRankRaw U x ∧ HasRankRaw V y
+   [('PointerCoverParseWqo', 'covers_wqo'), ('RoadCrossRootMainStage2b', 'tapes_wqo')] (b f : ℕ → Pat) (u : ∀ i, (decode (b i) (f i)).isSome = true) : ∃ i j, i < j ∧ covers (b i) (b j) (f i) (f j) = true
+   [('PointerCoverParseWqo', 'covers_mono'), ('RoadCrossRootMainStage2b', 'tapes_wqo_monotone')] (g : Jumps T F) (k : Jumps S G) (l : F ≤ G) (h : covers (T 5) (S 5) U V = true) (a : HasRankRaw U x) (b : HasRankRaw V y) : x ≤ y
+   [('PointerCoverNormalOptimal', 'canonical_minimum'), ('RoadCrossRootMainStage2b', 'canonical_least_depth')] (h : Jumps T F) (l : p.legal) (v : p.rank F ≤ q.rank F) : Bounded q.depth (canonical p)
+   [('PointerCoverNormalTape', 'standard_exists'), ('RoadCrossRootMainStage2b', 'canonical_exists')] (g : Jumps T F) (l : Parse.InLanguage T U) (a : HasRankRaw U x) : ∃ V, rewriteTape (T 5) (T 5) U = some V ∧ standard (T 5) V ∧ Valid V ∧ Has
+   [('PointerCoverNormalTape', 'standard_unique'), ('RoadCrossRootMainStage2b', 'canonical_unique')] (g : Jumps T F) (l : standard (T 5) U) (r : standard (T 5) V) (a : HasRankRaw U x) (b : HasRankRaw V x) : U = V
+   [('PointerCoverTypeExact', 'supported_type'), ('RoadCrossRootMainStage2b', 'positions_type_all')] (g : Jumps T F) : @Ordinal.type (Code (T 5)) before (wellOrder g) = Ordinal.deriv (FiniteArityVeblen.V (fun x : K => (ω:K)^x) [1,0,0]) 0
+   [('PointerCoverBetaCalculus', 'moving_derivable_iff'), ('RoadCrossRootMainStage2b', 'beta_ranks')] (g : Jumps T F) {S : Type*} (C : RuleSystem S) (s : S) (u : Code (T 5)) : Derivable (movingRanked (T 5) C) (s, u) ↔ Derivable (RankedProd C 
+   [('PointerCoverBetaCalculus', 'moving_cut_free'), ('RoadCrossRootMainStage2b', 'beta_cut_free')] (g : Jumps T F) {Γ : Sequent} (u v : Code (T 5)) (d : (Γ, u) ∈ PseudoderivableSet (movingRanked (T 5) (CInf (SigmaAt (idxOf g v))))) : Deriv
+   [('PointerCoverBetaCalculus', 'moving_consistent'), ('RoadCrossRootMainStage2b', 'beta_consistent')] (g : Jumps T F) (u : Code (T 5)) (cuts : Set IFormula) : (∅, u) ∉ PseudoderivableSet (movingRanked (T 5) (CInf cuts))
+   [('PointerCoverBetaCalculus', 'qi_wf_iff_consistent'), ('RoadCrossRootMainStage2b', 'beta_reversal')] (r : QiCode → QiCode → Prop) (cuts : Set IFormula) : WellFounded r ↔ ∀ u : QiCode, (∅, u) ∉ PseudoderivableSet (RankedProd (CInf cuts) r)
+   [('JointPinsWellorderDirectConverse', 'iteration_iff'), ('RoadCrossRootMainStageRank', 'iteration_exists_iff')] (z : (universeAlgebra ho).A) (X : Type) [LinearOrder X] : Nonempty (Iteration.{u,u+1} ho (asEmbedding ho z) (asEmbedding_moves ho z) X) ↔ We
+   [('JointPinsWellorderDirectTest', 'iterable_iff'), ('RoadCrossRootMainStageRank', 'iterable_countable')] : Iterable z ↔ ∀ X : Type, ∀ [LinearOrder X] [WellFoundedLT X] [Countable X], Sound z X
+   [('JointPinsWellorderPieceDilator', 'well_ordered'), ('RoadCrossRootMainStageAlgebra', 'fragment_wellordered')] [WellFoundedLT X] (d : O) (k : ℕ) : WellFoundedLT (Part z L d k X)
+   [('JointPinsWellorderPieceNormal', 'normal'), ('RoadCrossRootMainStageAlgebra', 'fragment_normal')] (a : Part z L d k X) (x : X) : a < axis z L v x ↔ ∀ c ∈ (pred z L d k).supp a, c < x
+   [('JointPinsWellorderPieceArity', 'full_finite'), ('RoadCrossRootMainStageAlgebra', 'fragment_agrees')] [Fintype X] {m : ℕ} (h : Fintype.card X ≤ m+k) : Function.Bijective (forget z L (κ m) k X)
+   [('JointPinsWellorderPieceReflect', 'comparison_iff'), ('RoadCrossRootMainStageRank', 'lower_parts_compare')] (h : Safe z Y) : Nonempty (LX ↪ₑ[membership] LY) ↔ Nonempty (X ↪o Y)
+   [('JointPinsWellorderPieceDivide', 'divides_iff'), ('RoadCrossRootMainStageRank', 'left_division')] (g v : Self₁) : (ap) g v = (ap) ((ap) g g) v ↔ ∃! u, (ap) g u = v
+   [('JointPinsWellorderPieceAlong', 'along_range'), ('RoadCrossRootMainStageRank', 'support_and_range')] (p : pick) (v : Self₁) : v ∈ Set.range (along z p) ↔ spectrum z v ⊆ Set.range p
+   [('RoadStem256', 'stem_least'), ('RoadCrossRootMainStage2b', 'stem_chart')] : RealizeTapePointwise.Least BOPath.Above.Product.stem [0,1,2,4,256]
+   [('RoadCrossRootTotal', 'mixedName_domain'), ('RoadCrossRootMainStage2b', 'chain_name_domain')] (g : Jumps T F) : (mixedName g P).isSome=true ↔ recognized T P=true
+   [('RoadCrossRootTotal', 'mixedName_spec'), ('RoadCrossRootMainStage2b', 'chain_name_exact')] (g : Jumps T F) (e : mixedName g P=some ij) : Valid P ∧ accepts T ij=true ∧ ∃ x, HasRankRaw P x ∧ denotes T ij x ∧ x<height F ∧ (∀ n, (∃ c, 
+   [('RoadCrossRootTotal', 'mixedName_eq'), ('RoadCrossRootMainStage2b', 'chain_name_equal')] (g : Jumps T F) (e : mixedName g P=some ij) (f : mixedName g X=some kl) (r : HasRankRaw P x) (s : HasRankRaw X y) : ij=kl ↔ x=y
+   [('RoadCrossRootCanonical', 'canonicalName_spec'), ('RoadCrossRootMainStage2b', 'chain_name_first')] (g : Jumps T F) (e : canonicalName g P=some ij) : Valid P ∧ accepts T ij=true ∧ ∃ x, HasRankRaw P x ∧ FirstName T ij x ∧ x<height F
+   [('RoadCrossRootEmbedding', 'codeName_before'), ('RoadCrossRootMainStage2b', 'chain_name_order')] (g : Jumps T F) (p q : Mixed.Normal.Code (T 5)) : ltName T (codeName g p) (codeName g q)=true ↔ Mixed.Normal.before p q
+   [('RoadCrossRootEmbedding', 'exact_root_cofinal'), ('RoadCrossRootMainStage2b', 'chain_name_cofinal')] (g : Jumps T F) {ij : ℕ×ℕ} (h : accepts T ij=true) : ∃ p : Mixed.Normal.Code (T 5), (codeName g p).1=ij.1 ∧ ltName T ij (codeName g p)=true
+   [('RoadCrossRootComposite', 'transComposite_domain'), ('RoadCrossRootMainStage2c', 'composite_domain')] : (∃ fuel ij, transComposite fuel P=some ij) ↔ CompositeInput P
+   [('RoadCrossRootComposite', 'transComposite_sound'), ('RoadCrossRootMainStage2c', 'composite_right')] (h : transComposite fuel P=some ij) : accepts epsStep ij=true ∧ Valid P ∧ ∃ x, HasRankRaw P x ∧ denotes epsStep ij x ∧ x<height (fun a=>ε_ a
+   [('RoadCrossRootCompositeCanonical', 'transFirst_spec'), ('RoadCrossRootMainStage2c', 'composite_first')] (h : CompositeInput P) (r : HasRankRaw P x) : (∃ n, transFirst n P=some ij) ↔ FirstName epsStep ij x
+   [('RoadCrossRootCompositeCanonical', 'transFirst_compare'), ('RoadCrossRootMainStage2c', 'composite_compare')] (t : transFirst fuel P=some ij) (u : transFirst fuel' Q=some kl) (r : HasRankRaw P x) (s : HasRankRaw Q y) : (ij=kl ↔ x=y) ∧ (cmpName epsSte
+   [('RoadCrossRootWalkCompile', 'transMixedR_sound'), ('RoadCrossRootMainStage2b', 'runs_right')] (g : Jumps T F) {i : CutAddr} (k : transMixedR T fuel P = some i) : acceptsC T i = true ∧ Valid P ∧ ∃ x, HasRankRaw P x ∧ denotesC T i x ∧ x
+   [('RoadCrossRootWalkCompile', 'transMixedR_total'), ('RoadCrossRootMainStage2b', 'runs_total')] (g : Jumps T F) (v : p.legal) : ∃ fuel ms, transMixedR T fuel (p.tape T) = some (lastStage (form p),ms) ∧ denotesC T (lastStage (form p),ms)
+   [('RoadCrossRootWalkCompile', 'transMixedR_domain'), ('RoadCrossRootMainStage2b', 'runs_domain')] (g : Jumps T F) : (∃ fuel i, transMixedR T fuel P = some i) ↔ (Mixed.Normal.describe (T 5) P).isSome = true
+   [('RoadCrossRootWalkExec', 'first_exec'), ('RoadCrossRootMainStage2b', 'run_example')] : transMixedR epsStep 27 (first.tape epsStep) = some (0,moveWalk)
+   [('RoadCrossRootWalkNormal', 'qiNormalizeC_sound'), ('RoadCrossRootMainStage2b', 'normal_right')] (g : Jumps T F) (p : denotesC T i a) (h : qiNormalizeC T fuel i = some k) : denotesC T k a ∧ ∀ n, (∃ c, denotes T (n,c) a) ↔ k.1 ≤ n
+   [('RoadCrossRootWalkNormal', 'qiNormalizeC_halts'), ('RoadCrossRootMainStage2b', 'normal_total')] (g : Jumps T F) (p : denotesC T i a) : ∃ f, ∀ fuel, f ≤ fuel → ∃ k, qiNormalizeC T fuel i = some k
+   [('RoadCrossRootWalkNormal', 'qiNormalizeC_iff'), ('RoadCrossRootMainStage2b', 'normal_compares')] (g : Jumps T F) (p : denotesC T i a) (q : denotesC T j b) {k k' : CutAddr} (h : qiNormalizeC T fuel i = some k) (h' : qiNormalizeC T fuel' j
+   [('RoadCrossRootWalkNormalRun', 'translate_normal'), ('RoadCrossRootMainStage2b', 'run_normal_example')] : (transMixedR epsStep 27 (first.tape epsStep)).bind (qiNormalizeC epsStep 27) = some (0,moveWalk)
+   [('RoadCrossRootBasesName', 'nameB_settles'), ('RoadCrossRootMainNames', 'nameB_answers')] (g : Jumps T F) (hs : Supported Ss) (h : CompositeAt T Ss P) : ∃ i x, Settles (fun f => nameB T Ss f P) i ∧ HasRankRaw P x ∧ denotesE T i x
+   [('RoadCrossRootWqoTape', 'cov_wqo'), ('RoadCrossRootMainClass', 'class_wqo')] (f : ℕ → Pat) (h : ∀ n, TreeBase (f n)) : ∃ i j, i < j ∧ cov (f i) (f j) = true
+   [('RoadCrossRootWqoTape', 'cov_rank'), ('RoadCrossRootMainClass', 'cover_rank')] (h : cov U V = true) (a : HasRankRaw (stem ++ U) x) (b : HasRankRaw (stem ++ V) y) : x ≤ y
+   [('RoadCrossRootUniqTotal', 'canonF_sound'), ('RoadCrossRootMainClass', 'canonical_sound')] (h : canonF P = some Q) : TreeIn Q ∧ Valid Q ∧ ∃ x, HasRankRaw P x ∧ HasRankRaw Q x
+   [('RoadCrossRootUniqTotal', 'canonF_iff'), ('RoadCrossRootMainClass', 'canonical_unique')] (h : canonF P = some Q) (h' : canonF P' = some Q') (hx : HasRankRaw P x) (hy : HasRankRaw P' y) : x = y ↔ Q = Q'
+   [('RoadCrossRootBasesExt', 'nameN_sound'), ('RoadCrossRootMainNames', 'nameN_right')] (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (h : nameN T Ss Rs f P = some i) : Valid P ∧ ∃ x, HasRankRaw P x ∧ denotesE T i x
+   [('RoadCrossRootBasesExt', 'nameN_settles'), ('RoadCrossRootMainNames', 'nameN_answers')] (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (h : CompositeN T Ss Rs P) : ∃ i x, Settles (fun f => nameN T Ss Rs f P) i ∧ HasRank
+   [('RoadCrossRootBasesTimes', 'nameP_sound'), ('RoadCrossRootMainNames', 'nameP_right')] (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (ok : AtomsOk T A) (h : nameP T Ss Rs A f P = some i) : Valid P ∧ ∃ x, HasRankRaw P 
+   [('RoadCrossRootBasesTimes', 'nameP_settles'), ('RoadCrossRootMainNames', 'nameP_answers')] (g : Jumps T F) (hs : Supported Ss) (hr : RulesOk T Rs) (ok : AtomsOk T A) (h : CompositeP T Ss Rs A P) : ∃ i x, Settles (fun f => nameP T S
+   [('RoadCrossRootWqoNormal', 'Tr.nf_iff'), ('RoadCrossRootMainClass', 'trees_share_form')] {s t : Tr} (hs : s.desc = some D) (ht : t.desc = some D') : s.nf = t.nf ↔ s.rows = t.rows
+   [('RoadCrossRootUniqForm', 'canonS_sound'), ('RoadCrossRootMainClass', 'shortest_sound')] (h : canonS P = some Q) : TreeIn Q ∧ ∃ x, HasRankRaw P x ∧ HasRankRaw Q x
+   [('RoadCrossRootLeafJoin', 'nameOf_spec'), ('RoadCrossRootMainJoint', 'ordK_named')] (h : OrdK P) : ∃ x, HasRankRaw P x ∧ denotesE epsStep (nameOf P h) x
+   [('RoadCrossRootLeafJoin', 'cmpK_spec'), ('RoadCrossRootMainJoint', 'ordK_compared')] (p : OrdK P) (q : OrdK Q) : ∃ x y, HasRankRaw P x ∧ HasRankRaw Q y ∧ (cmpK P Q p q).Compares x y
+   [('RoadCrossRootWqoFine', 'covF_wqo'), ('RoadCrossRootMainClass', 'finer_wqo')] (f : ℕ → Pat) (h : ∀ n, TreeBase (f n)) : ∃ i j, i < j ∧ covF (f i) (f j) = true
+   [('RoadCrossRootOpsCanon', 'canonZ_iff'), ('RoadCrossRootMainJoint', 'canonZ_unique')] (p : OrdZ P) (q : OrdZ Q) (hx : HasRankRaw P x) (hy : HasRankRaw Q y) : x = y ↔ canonZ P p = canonZ Q q
+   [('RoadCrossRootOpsFacts', 'rankP_is_least'), ('RoadCrossRootMainMore', 'ordP_least')] : (RankP 0 ∧ RankP ω ∧ (∀ D : Desc, D.Ok → Att D → RankP D.rank) ∧ (∀ x y, RankP x → RankP y → RankP (x+y)) ∧ ∀ x y, RankP x → RankP y → Ran
+   [('RoadCrossRootOpsFund', 'fs_any'), ('RoadCrossRootMainMore', 'sequence_of_tape')] (p : ∃ m, Reaches (family epsStep m) N) (c : Raw.case N = .limit) (r : HasRankRaw N u.ord) (e : rawStep N n = some A) : HasRankRaw A (fs u n
+   [('RoadCrossRootOpsConeRun', 'run_hardy'), ('RoadCrossRootMainMore', 'run_is_hardy')] (h : Root R) (w : Reaches R P) (r : HasRankRaw P x) (d n : ℕ) : runK 0 d P ⟨x,r⟩ n = hO d (coneSeq R) x n
+   [('RoadCrossRootOpsChainRun', 'run_chain_name'), ('RoadCrossRootMainMore', 'run_between_names')] (w : Reaches (family epsStep i) P) (r : HasRankRaw P u.ord) (inf : (1:CNam).mulW ≤ u) (k : ℕ) : hardy u k ≤ runK 1 1 P ⟨_,r⟩ k ∧ runK 1 1 P 
+   [('RoadCrossRootOpsNoteLaw', 'fs_note'), ('RoadCrossRootMainMore', 'sequence_mathlib')] {o : ONote} {f : ℕ → ONote} (N : o.NF) (e : u.ord = o.repr) (hf : o.fundamentalSequence = .inr f) (n : ℕ) : (fs u n).ord = (f (2^(n+1)-1+shi
+   [('RoadCrossRootOpsNoteFast', 'fast_between'), ('RoadCrossRootMainMore', 'fast_mathlib')] (h : u.ord < ε₀) (inf : ω ≤ u.ord) (n : ℕ) : fN u.ord (n+1) ≤ fast u n + 1 ∧ 2^(fast u n+1) ≤ fN u.ord (2^(n+1)) ∧ fast u n < fN u.ord (2^(n
+   [('RoadCrossRootMainMore', 'order_start'), ('RoadCrossRootOpsNormLt', 'lt_log')] (l : v < u) (h : Nat.log 2 (rowsC v) ≤ n) : hardy v n < hardy u n ∧ slow v n < slow u n ∧ fast v n < fast u n
+   [('RoadCrossRootMainMore', 'sequence_rows'), ('RoadCrossRootOpsNorm', 'rowsC_max')] (h : u.kindC = .limit) (n : ℕ) : IsGreatest {v | v < u ∧ rowsC v ≤ rowsC (fs u n)} (fs u n)
+   [('RoadCrossRootMainMore', 'tape_counts'), ('RoadCrossRootOpsCountOnce', 'valid_counts')] : {P : Pat | Valid P ∧ P.length = 2}.ncard = 1 ∧ {P : Pat | Valid P ∧ P.length = 3}.ncard = 7 ∧ {P : Pat | Valid P ∧ P.length = 4}.ncard = 1
+   [('RoadCrossRootMainMore', 'flat_least'), ('RoadCrossRootUniqTwice', 'class_flat')] {f : NONote} (h : Att (.low f)) : ∃ Q, TreeIn Q ∧ FlatTape Q ∧ HasRankRaw Q (ε_ f.repr) ∧ Q.length = 6+wN eC f.1 ∧ ∀ Q', TreeIn Q' → HasRank
+   [('RoadCrossRootMainCompRaw', 'c_copies'), ('RoadCrossRootMainComp', 'copies_computable')] : Computable fun p : ℕ × Pat × ℕ => RawTransientClosure.copies p.1 p.2.1 p.2.2
+   [('RoadCrossRootBasesUnst', 'stable_needed'), ('RoadCrossRootMainStage2c', 'wrong_six')] : ∃ P, Valid P ∧ HasRankRaw P ω ∧ P.length = 6 ∧ (∃ xs ys, ∃ a b : O, Names P xs a ∧ Names P ys b ∧ a < b ∧ BOPath.earlier P xs ys = false) 
+   [('RoadCrossRootBasesUnstCone', 'tame_compare'), ('RoadCrossRootMainStage2c', 'tame_compare')] (v : Valid P) (r : Ranked P) (t : tameB P.length P = true) (n : Names P xs a) (m : Names P ys b) : BOPath.earlier P xs ys = true ↔ a < b
+   [('RoadCrossRootBasesTame', 'Tried.exact'), ('RoadCrossRootMainStage2c', 'tame_names')] (h : Tried P) (r : HasRankRaw P a) : (∃! n, good P n = true ∧ names P n b) ↔ b < a
+   [('RoadCrossRootBasesTameFive', 'five_iff'), ('RoadCrossRootMainStage2c', 'wrong_five')] (v : Valid P) (r : Ranked P) (l : P.length ≤ 5) : Fit P ↔ P ≠ rootF 3 ∧ P ≠ rootF 4
+   [('RoadCrossRootWqoFive', 'least_five_measure'), ('RoadCrossRootMainStage2c', 'wrong_five_measure')] {Ω : Type*} [LinearOrder Ω] [WellFoundedLT Ω] (M : SubtleOmega.NormalMeasure Ω) : IsLeast failRows 5
+   [('RoadCrossRootWqoFiveRank', 'least_five_rank'), ('RoadCrossRootMainStage2c', 'wrong_five_map')] {o : Ordinal.{u}} (ho : Order.IsSuccPrelimit o) (e : RankEmbedding o) (h : MovesObject e) : IsLeast failRows 5
+   [('RoadCrossRootBasesExact', 'fit_iff'), ('RoadCrossRootMainOrder', 'one_root_exact'), ('RoadCrossRootMainStage2c', 'exact_condition')] (v : Valid P) (r : Ranked P) : Fit P ↔ ∀ Q, Reaches P Q → Raw.case Q = .limit → ¬ Stable Q → ∀ i j A B, rawStep Q i = some A → rawStep Q j =
+   [('RoadCrossRootBasesExactFive', 'four_no_answer'), ('RoadCrossRootMainStage2c', 'second_silent')] (r : Ranked (rootF 4)) : ¬ Law (rootF 4) ∧ ¬ Answers (rootF 4) ∧ ∃ xs ys, ∃ a b : O, Names (rootF 4) (0::xs) a ∧ Names (rootF 4) (1::ys) b ∧
+   [('RoadCrossRootMainTrackOrd', 'map_iff'), ('RoadCrossRootMainTrackExtOrd', 'map_iff')] (p : X ↪o Y) (x y : G.Name X) : G.same (G.map p x) (G.map p y) ↔ G.same x y
+   [('RoadCrossRootMainTrackOrd', 'supp_map'), ('RoadCrossRootMainTrackExtOrd', 'supp_map')] (p : X ↪o Y) (x : G.Name X) : G.supp (G.map p x) = (G.supp x).image p
+   [('RoadCrossRootMainTrackOrd', 'map_word'), ('RoadCrossRootMainTrackExtOrd', 'map_word')] (w : List ℕ) (x : G.Name ℕ) : G.same (G.map (routing w) x) (G.atNat.skips w x)
+   [('RoadCrossRootMainTrackOrdForms', 'OrdLaws.wf_iff'), ('RoadCrossRootMainTrackOrdTests', 'OrdLaws.wf_omega')] {G : OrdFamily.{u}} (T : OrdLaws H G) : (∀ (X : Type) [LinearOrder X] [WellFoundedLT X], WellFounded (G.below (X
+   [('RoadCrossRootMainCoitTwoLong', 'names_common'), ('RoadCrossRootMainCoitSigShort', 'names_common')] {m : ℕ} (p : Fin m → (I → Ω) → A) (h : ∀ k, p k ∈ L.names I) : ∃ (N : ℕ) (a : Fin N → I) (f : Fin m → (Fin N → Ω) → A), (∀ k, f k ∈ L.fn N) 
+   [('RoadCrossRootMainCoitTwoLong', 'tame_lt'), ('RoadCrossRootMainCoitSigShort', 'tame_lt')] {f g : (I → Ω) → A} (hf : f ∈ L.names I) (hg : g ∈ L.names I) : M.Tame {s | f s < g s}
+   [('RoadCrossRootMainCoitTwoLong', 'el_eq'), ('RoadCrossRootMainCoitSigShort', 'el_eq')] {f g : (I → Ω) → A} {hf : f ∈ L.names I} {hg : g ∈ L.names I} : L.el f hf = L.el g hg ↔ M.ae {s | f s = g s}
+   [('RoadCrossRootMainCoitTwoLong', 'nm_el'), ('RoadCrossRootMainCoitSigShort', 'nm_el')] {f : (I → Ω) → A} (h : f ∈ L.names I) : M.ae {s | L.nm (L.el f h) s = f s}
+   [('RoadCrossRootMainCoitTwoLong', 'el_lt'), ('RoadCrossRootMainCoitSigShort', 'el_lt')] {f g : (I → Ω) → A} {hf : f ∈ L.names I} {hg : g ∈ L.names I} : L.el f hf < L.el g hg ↔ M.ae {s | f s < g s}
+   [('RoadCrossRootMainCoitTwoLong', 'snoc_nm'), ('RoadCrossRootMainCoitSigShort', 'snoc_nm')] {n : ℕ} (v : Fin n → L.Iter I) (p : L.Iter I) (s : I → Ω) : (fun k => L.nm (Fin.snoc (α
+   [('RoadCrossRootMainCoitTwoLong', 'iter_obeys'), ('RoadCrossRootMainCoitSigShort', 'iter_obeys')] {φ : Lset.BoundedFormula Empty 1} (o : Obeys L.C L.P φ) : Obeys (L.C' (I
+   [('RoadCrossRootMainCoitTwoLong', 'wellFounded'), ('RoadCrossRootMainCoitSigShort', 'wellFounded')] [WellFoundedLT A] [WellFoundedLT I] (hc : Common M.D) : WellFoundedLT (L.Iter I)
+   [('RoadCrossRootMainCoitTwoLong', 'inc_names'), ('RoadCrossRootMainCoitSigShort', 'inc_names')] {f : (I → Ω) → Ω} (h : f ∈ M.names I) : (fun s => L.inc (f s)) ∈ L.names I
+   [('RoadCrossRootMainCoitTwoLong', "inc'_range"), ('RoadCrossRootMainCoitSigShort', "inc'_range")] {q : L.Iter I} (h : M.ae {s | ∃ y, L.nm q s = L.inc y}) : ∃ p, q = L.inc' p
+   [('RoadCrossRootMainCoitTwoLong', "inc'_initial"), ('RoadCrossRootMainCoitSigShort', "inc'_initial")] {q : L.Iter I} {p : M.Iter I} (h : q < L.inc' p) : ∃ p', q = L.inc' p'
+   [('RoadCrossRootMainCoitTwoLong', 'trace'), ('RoadCrossRootMainCoitSigShort', 'trace')] (q : L.Iter I) : ∃ (n : ℕ) (R : Set (Fin (n+1) → Ω)) (a : Fin n → I), R ∈ M.rel (n+1) ∧ (∀ x : M.Iter I, x ∈ M.Sect R a ↔ L.C' (L.inc' x) q)
+   [('RoadCrossRootMainCoitTwoLong', 'base_wellFounded'), ('RoadCrossRootMainCoitSigShort', 'base_wellFounded')] {I : Type u} [LinearOrder I] [WellFoundedLT (L.Iter I)] : WellFoundedLT (M.Iter I)
+   [('RoadCrossRootMainCoitTwoLong', 'place_inc'), ('RoadCrossRootMainCoitSigShort', 'place_inc')] [WellFoundedLT (M.Iter (Stage θ))] (p : M.Iter (Stage θ)) : place (L.inc' p) = M.pos p
+   [('RoadCrossRootMainCoitTwoLong', 'large_iff'), ('RoadCrossRootMainCoitSigShort', 'large_iff')] (r : θ.IsRegular) (h : ℵ₀ < θ) (f : M.size < θ) (q : L.Iter (Stage θ)) : L.P' q ↔ place '' {p | L.C' p q} ∈ clubs θ
+   [('RoadCrossRootMainCoitTwoLong', 'theta_le'), ('RoadCrossRootMainCoitSigShort', 'theta_le')] (h : ℵ₀ < θ) (f : M.size < θ) : θ.ord ≤ typeLT (L.Iter (Stage θ))
+   [('RoadCrossRootMainCoitTwoLong', 'iter_level'), ('RoadCrossRootMainCoitSigShort', 'iter_level')] (r : θ.IsRegular) (h : ℵ₀ < θ) (f : M.size < θ) {φ : Lset.BoundedFormula Empty 1} (o : Obeys L.C L.P φ) (q : L.Iter (Stage θ)) : place '' {p
+   [('RoadCrossRootMainCoitTwoLong', 'initial_part'), ('RoadCrossRootMainCoitSigShort', 'initial_part')] (r : θ.IsRegular) (h : ℵ₀ < θ) (f : M.size < θ) (g : N.size < θ) {φ : Lset.BoundedFormula Empty 1} (o : Obeys L.C L.P φ) (o' : Obeys K.C K.P
+   [('RoadCrossRootMainCoitTwoLong', 'initial_or'), ('RoadCrossRootMainCoitSigShort', 'initial_or')] (r : θ.IsRegular) (h : ℵ₀ < θ) (f : M.size < θ) (g : N.size < θ) {φ : Lset.BoundedFormula Empty 1} (o : Obeys L.C L.P φ) (o' : Obeys K.C K.P
+   [('RoadCrossRootMainTrackChainDiagram', 'lab_least'), ('RoadCrossRootMainTrackTwrRule', 'lab_least')] {g : ℚ → Ordinal.{0}} (h : A.P.CoveringR g) {q : ℚ} (m : q ∈ A.P.U) : A.lab q ≤ g q
+   [('RoadCrossRootMainTrackChainDiagram', 'lab_lt'), ('RoadCrossRootMainTrackTwrRule', 'lab_lt')] {p q : ℚ} (hp : p ∈ A.P.U) (hq : q ∈ A.P.U) (l : p < q) : A.lab p < A.lab q
+   [('RoadCrossRootMainTrackChainDiagram', 'lab_one'), ('RoadCrossRootMainTrackTwrRule', 'lab_one')] {p q : ℚ} (hp : p ∈ A.P.U) (hq : q ∈ A.P.U) : A.P.r₁ p q ↔ R1 (A.lab p) (A.lab q)
+   [('RoadCrossRootMainStageThreeIter', 'increasing'), ('RoadCrossRootMainCoitStepSucc', 'increasing')] (hV : ∀ x ∈ V, x ⊆ (place c).toZFSet) (hE : Ample (typeLT A)) (m : IsMeasure c (low (place c) V)) {I : Type u} [LinearOrder I] {F : (I → Iio
+   [('RoadCrossRootMainStageThreeIter', 'sfun_const'), ('RoadCrossRootMainCoitStepDef', 'sfun_const₀')] {y : ZFSet.{u}} (hy : y ∈ Lev V (typeLT A)) : SFun V fun _ : Fin 0 → Iio c => y
+   [('RoadCrossRootMainStageThreeIter', 'iterate_small'), ('RoadCrossRootMainCoitStepIter', 'iterate_small')] {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) (small : (inner (hE.limC (pos_type c)) ((normalAt_iff hE).mp H).2).size < θ) (wf : WellFou
+   [('RoadCrossRootMainStageThreeIter', 'iterate_delta'), ('RoadCrossRootMainCoitStepIter', 'iterate_delta')] {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) (hA : #A < θ) (wf : WellFounded (SIter.mem hE H (Stage θ))) : ∃ E : Ordinal.{u}, Ample E ∧
+   [('RoadCrossRootMainCoitStepDef', 'sfun_coord'), ('RoadCrossRootMainCoitDirRel', 'sfun_co'), ('RoadCrossRootMainCoitAleRel', 'sfun_co')] (i : Fin n) : SFun V fun s : Fin n → Iio c => (place (s i).1).toZFSet
+   [('RoadCrossRootMainCoitStepLos', 'exists_sname'), ('RoadCrossRootMainCoitDirLos', 'exists_sname')] {n : ℕ} (φ : Fm (n+1)) (F : Fin n → SName c V I) (j : Fin n) : ∃ G : SName c V I, ∀ s, (∃ y ∈ (F j).1 s, φ.Sat (ZV V) (Fin.snoc (fun i => (F
+   [('RoadCrossRootMainCoitStepSec', 'sfun_sep'), ('RoadCrossRootMainCoitDirStep', 'sep_fun'), ('RoadCrossRootMainCoitAleStep', 'sep_fun')] {k : ℕ} {F : Fin k → (Fin n → Iio c) → ZFSet.{u}} (hF : ∀ i, SFun V (F i)) {B : (Fin n → Iio c) → ZFSet.{u}} (hB : SFun V B) {R : ∀ S : Str.
+   [('RoadCrossRootMainCoitStepSec', 'sfun_graph'), ('RoadCrossRootMainCoitDirStep', 'graph_fun'), ('RoadCrossRootMainCoitAleStep', 'graph_fun')] {f : (Fin (n+1) → Iio c) → ZFSet.{u}} (hf : SFun V f) : ∃ g : (Fin n → Iio c) → ZFSet.{u}, SFun V g ∧ ∀ t z, z ∈ g t ↔ ∃ x : Iio c, z = ZFSe
+   [('RoadCrossRootMainCoitStageNormal', 'norI'), ('RoadCrossRootMainCoitCldMaps', 'norI'), ('RoadCrossRootMainCoitAleMaps', 'norI')] : NormalAt (VI hE H I) (place (cI hE H I)) (typeLT (OI hE H I))
+   [('RoadCrossRootMainCoitStageMaps', 'mp_trans'), ('RoadCrossRootMainCoitCldMaps', 'mp_trans'), ('RoadCrossRootMainCoitAleMaps', 'mp_trans')] {a b d : W} (h : a ≤ b) (k : b ≤ d) (x) : mp hE H k (mp hE H h x) = mp hE H (h.trans k) x
+   [('RoadCrossRootMainCoitStageMaps', 'next_cov'), ('RoadCrossRootMainCoitCldMaps', 'next_cov'), ('RoadCrossRootMainCoitAleMaps', 'next_cov')] {a s : W} (h : a ⋖ s) (j : Iio s) : j = ⟨a, h.lt⟩ ∨ ∃ i : Iio a, (⟨i.1, i.2.trans h.lt⟩ : Iio s) = j
+   [('RoadCrossRootMainCoitStageMaps', 'exists_col'), ('RoadCrossRootMainCoitCldMaps', 'exists_col'), ('RoadCrossRootMainCoitAleMaps', 'exists_col')] {a : W} (x : Lev (vv hE H a) (dl hE H a)) : ∃ p, (col hE H (Iio a)).e p = x
+   [('RoadCrossRootMainCoitStageMaps', 'pi_trans'), ('RoadCrossRootMainCoitCldMaps', 'pi_trans'), ('RoadCrossRootMainCoitAleMaps', 'pi_trans')] {a b d : W} (h : a ≤ b) (k : b ≤ d) (x) : pi hE H k (pi hE H h x) = pi hE H (h.trans k) x
+   [('RoadCrossRootMainCoitStageMaps', 'pi_sat'), ('RoadCrossRootMainCoitCldMaps', 'pi_sat'), ('RoadCrossRootMainCoitAleMaps', 'pi_sat')] {a b : W} (h : a ≤ b) {n : ℕ} (φ : Fm n) (x : Fin n → Lev (vv hE H a) (dl hE H a)) : φ.Sat (levZ (vv hE H b) (dl hE H b)) (fun i => pi hE H 
+   [('RoadCrossRootMainCoitStageMaps', 'pi_mem'), ('RoadCrossRootMainCoitCldMaps', 'pi_mem'), ('RoadCrossRootMainCoitAleMaps', 'pi_mem')] {a b : W} (h : a ≤ b) (x y) : (pi hE H h x).1 ∈ (pi hE H h y).1 ↔ x.1 ∈ y.1
+   [('RoadCrossRootMainCoitStageMaps', 'pi_big'), ('RoadCrossRootMainCoitCldMaps', 'pi_big'), ('RoadCrossRootMainCoitAleMaps', 'pi_big')] {a b : W} (h : a ≤ b) (x) : (pi hE H h x).1 ∈ vv hE H b ↔ x.1 ∈ vv hE H a
+   [('RoadCrossRootMainCoitStageMaps', 'pi_sigma'), ('RoadCrossRootMainCoitCldMaps', 'pi_sigma'), ('RoadCrossRootMainCoitAleMaps', 'pi_sigma')] {a b : W} (h : a ≤ b) {n : ℕ} (φ : Fm (n+1)) (x : Fin n → Lev (vv hE H a) (dl hE H a)) : (∃ y, φ.Sat (levZ (vv hE H b) (dl hE H b)) (Fin.sno
+   [('RoadCrossRootMainCoitStageMaps', 'pi_fix'), ('RoadCrossRootMainCoitCldMaps', 'pi_fix'), ('RoadCrossRootMainCoitAleMaps', 'pi_fix')] {a b : W} (h : a ≤ b) (x : Lev (vv hE H a) (dl hE H a)) (hx : x.1 ∈ (kp hE H a).toZFSet) : (pi hE H h x).1 = x.1
+   [('RoadCrossRootMainCoitStageMaps', 'kap_lim'), ('RoadCrossRootMainCoitCldMaps', 'kap_lim'), ('RoadCrossRootMainCoitAleMaps', 'kap_lim')] {b : W} (mn : ¬ IsMin b) (sc : ∀ a, ¬ a ⋖ b) {o : Ordinal.{u}} (ho : o < kp hE H b) : ∃ a < b, o < kp hE H a
+   [('RoadCrossRootMainCoitStageMaps', 'pi_part'), ('RoadCrossRootMainCoitCldMaps', 'pi_part'), ('RoadCrossRootMainCoitAleMaps', 'pi_part')] {a b : W} (h : a ≤ b) (y : Lev (vv hE H a) (dl hE H a)) (hy : y.1 ⊆ (kp hE H a).toZFSet) : (pi hE H h y).1 ∩ (kp hE H a).toZFSet = y.1
+   [('RoadCrossRootMainCoitStageMaps', 'sub_iff'), ('RoadCrossRootMainCoitCldMaps', 'sub_iff'), ('RoadCrossRootMainCoitAleMaps', 'sub_iff')] {a b : W} (h : a ≤ b) {y : ZFSet.{u}} (hy : y ⊆ (kp hE H a).toZFSet) : y ∈ Lev (vv hE H a) (dl hE H a) ↔ y ∈ Lev (vv hE H b) (dl hE H b)
+   [('RoadCrossRootMainCoitStageMaps', 'pred_iff'), ('RoadCrossRootMainCoitCldMaps', 'pred_iff'), ('RoadCrossRootMainCoitAleMaps', 'pred_iff')] {a b : W} (h : a < b) (y : Lev (vv hE H a) (dl hE H a)) : y.1 ∈ vv hE H a ↔ y.1 ⊆ (kp hE H a).toZFSet ∧ (kp hE H a).toZFSet ∈ (pi hE H h.le 
+   [('RoadCrossRootMainMeasMemIter', 'kap_nomax'), ('RoadCrossRootMainCoitElemFail', 'kap_succ')] {a : Ordinal.{u}} (h : a < place c) : Order.succ a < place c
+   [('RoadCrossRootMainCoitAgreeTail', 'pi_onto'), ('RoadCrossRootMainCoitCldTail', 'pi_onto'), ('RoadCrossRootMainCoitAleTail', 'pi_onto')] {b : W} (mn : ¬ IsMin b) (sc : ∀ a, ¬ a ⋖ b) (y : Lev (vv hE H b) (dl hE H b)) : ∃ a, ∃ h : a < b, ∃ x, pi hE H h.le x = y
+   [('RoadCrossRootMainCoitAgreeTail', 'tail_iff'), ('RoadCrossRootMainCoitCldTail', 'tail_iff'), ('RoadCrossRootMainCoitAleTail', 'tail_iff')] {b : W} (mn : ¬ IsMin b) (sc : ∀ a, ¬ a ⋖ b) (y : Lev (vv hE H b) (dl hE H b)) (hy : y.1 ⊆ (kp hE H b).toZFSet) : ∃ a < b, ∀ d, a ≤ d → d < 
+   [('RoadCrossRootMainCoitAgreeTail', 'agr_of_cof'), ('RoadCrossRootMainCoitCldTail', 'agr_of_cof'), ('RoadCrossRootMainCoitAleTail', 'agr_of_cof')] {l : Ordinal.{u}} (hl : l < θ.ord) (hc : ℵ₀ < l.cof) (cl : ∀ a : Stage θ, place a < l → kp hE H a < l ∧ kp hE' H' a < l) : l ∈ agr hE H hE' 
+   [('RoadCrossRootMainCoitAgreeTail', 'agr_club'), ('RoadCrossRootMainCoitCldTail', 'agr_club'), ('RoadCrossRootMainCoitAleTail', 'agr_club')] (r : θ.IsRegular) (h : ℵ₀ < θ) (hA : #A < θ) (hB : #B < θ) : MainCoit.ClubIn θ (agr hE H hE' H' (θ
+   [('RoadCrossRootMainCoitAgreeTail', 'agree_club'), ('RoadCrossRootMainCoitCldTail', 'agree_club'), ('RoadCrossRootMainCoitAleTail', 'agree_club')] (r : θ.IsRegular) (h : ℵ₀ < θ) (hA : #A < θ) (hB : #B < θ) : ∃ C, MainCoit.ClubIn θ C ∧ ∀ a : Stage θ, place a ∈ C → kp hE H a = place a ∧ k
+   [('RoadCrossRootMainCoitAgreeDiag', 'lev_set'), ('RoadCrossRootMainCoitCldDiag', 'lev_box'), ('RoadCrossRootMainCoitAleDiag', 'lev_box')] {k : ℕ} (y : Fin k → ZFSet.{u}) (hy : ∀ i, y i ∈ Lev V (typeLT A)) (a : A) : ∃ d : A, ∃ B ∈ Lev V (typeLT A), place a < place d ∧ (∀ i, y i 
+   [('RoadCrossRootMainCoitAgreeDiag', 'next_notin'), ('RoadCrossRootMainCoitCldDiag', 'next_notin'), ('RoadCrossRootMainCoitAleDiag', 'next_notin')] {a s : W} (h : a ⋖ s) (u : Lev (vv hE H s) (dl hE H s)) : ¬ ∀ y ∈ Lev (vv hE H a) (dl hE H a), y ⊆ (kp hE H a).toZFSet → (y ∈ vv hE H a ↔ y 
+   [('RoadCrossRootMainCoitAgreeDiag', 'pred_notin'), ('RoadCrossRootMainCoitCldDiag', 'pred_notin'), ('RoadCrossRootMainCoitAleDiag', 'pred_notin')] {a b : W} (h : a < b) : ¬ ∃ u ∈ Lev (vv hE H b) (dl hE H b), ∀ y, y ∈ u ↔ y ∈ vv hE H a
+   [('RoadCrossRootMainCoitAgreeDiag', 'pred_in'), ('RoadCrossRootMainCoitCldDiag', 'pred_in'), ('RoadCrossRootMainCoitAleDiag', 'pred_in')] (hc : 2 ^ #(Iio c) < (typeLT A).cof) (sub : ∀ x ∈ V, x ⊆ (place c).toZFSet) : ∃ u ∈ Lev V (typeLT A), ∀ y, y ∈ u ↔ y ∈ V ∧ y ∈ Lev V (typeLT
+   [('RoadCrossRootMainCoitKapGap', 'cst_bd'), ('RoadCrossRootMainMeasInSet', 'cst_bd')] {I : Type u} [LinearOrder I] {n : ℕ} {Q : ∀ S : Str.{u+1}, (Fin n → S.M) → Prop} (hQ : Bd n Q) (x : Fin n → Lev V (typeLT A)) : Q (siterS hE
+   [('RoadCrossRootMainMeasFinPat', 'rd_get'), ('RoadCrossRootMainMeasPrdMin', 'rd_get')] (D : Dat) (v : List ℕ) {b : ℕ} (hb : b < D.1) : (rd D v).getD b 0 = ((List.range D.1).map fun a => wt D (v.getD a 0) a b).foldr max 0
+   [('RoadCrossRootMainMeasFinProg', 'pr_mk'), ('RoadCrossRootMainMeasPrdProg', 'pr_mk')] (hD : Primrec D) (ha : Primrec a) : PrimrecPred fun x => Mk (D x) (a x)
+   [('RoadCrossRootMainMeasFinProg', 'pr_wt'), ('RoadCrossRootMainMeasPrdProg', 'pr_wt')] (hD : Primrec D) (hk : Primrec k) (ha : Primrec a) (hb : Primrec b) : Primrec fun x => wt (D x) (k x) (a x) (b x)
+   [('RoadCrossRootMainMeasFinProg', 'pr_kv'), ('RoadCrossRootMainMeasPrdProg', 'pr_kv')] (hD : Primrec D) (ha : Primrec a) : Primrec fun x => kv (D x) (a x)
+   [('RoadCrossRootMainCoitKapWell', 'left_mem'), ('RoadCrossRootMainCoitAleRel', 'left_mem')] {X : Set ZFSet.{u}} (t : Trans' X) {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ X) : a ∈ X
+   [('RoadCrossRootMainCoitKapWell', 'wf_inner'), ('RoadCrossRootMainCoitKapLevel', 'wf_level')] (I : Type u) [LinearOrder I] [WellFoundedLT I] : WellFounded (SIter.mem hE H I)
+   [('RoadCrossRootMainCoitKapWell', 'wf_inner_ord'), ('RoadCrossRootMainCoitKapLevel', 'wf_level_ord')] (I : Type u) [LinearOrder I] [WellFoundedLT I] : WellFoundedLT (OI hE H I)
+   [('RoadCrossRootMainBenchFinConst', 'ren_con'), ('RoadCrossRootMainBenchContExp', 'ren_con')] (L : List (List ℕ)) {I : Type*} {J : Type*} (σ : I → J) : (con L I).map (ren σ) = con L J
+   [('RoadCrossRootMainBenchFinConst', 'eq_con'), ('RoadCrossRootMainBenchContExp', 'eq_con')] {I : Type v} {K : Tm I} (h : ∀ t ∈ K, t.1 = none) : ∃ M, K = con M I
+   [('RoadCrossRootMainCoitDirRel', 'sfun_bounded'), ('RoadCrossRootMainCoitAleRel', 'sfun_bounded')] {f : (Fin n → Iio c) → ZFSet.{u}} (h : SFun V f) : ∃ a < typeLT A, ∀ s, f s ∈ Lev V a
+   [('RoadCrossRootMainCoitDirRel', 'SFun.re'), ('RoadCrossRootMainCoitAleRel', 'SFun.re')] {f : (Fin n → Iio c) → ZFSet.{u}} (h : SFun V f) (ρ : Fin n → Fin k) : SFun V fun s : Fin k → Iio c => f (s ∘ ρ)
+   [('RoadCrossRootMainCoitDirRel', 'sfun_cst'), ('RoadCrossRootMainCoitAleRel', 'sfun_cst')] {y : ZFSet.{u}} (hy : y ∈ Lev V (typeLT A)) : SFun V fun _ : Fin n → Iio c => y
+   [('RoadCrossRootMainCoitDirRel', 'rl_sect'), ('RoadCrossRootMainCoitAleRel', 'rl_sect')] {R : Set (Fin (n+1) → Iio c)} (h : RL V R) : (∃ a < typeLT A, ∀ s : Fin n → Iio c, zs c {x | sn s x ∈ R} ∈ Lev V a) ∧ RL V {s : Fin n → Iio 
+   [('RoadCrossRootMainCoitDirRel', 'RL.inter'), ('RoadCrossRootMainCoitAleRel', 'RL.inter')] {R S : Set (Fin n → Iio c)} (h : RL V R) (k : RL V S) : RL V (R ∩ S)
+   [('RoadCrossRootMainCoitDirRel', 'RL.union'), ('RoadCrossRootMainCoitAleRel', 'RL.union')] {R S : Set (Fin n → Iio c)} (h : RL V R) (k : RL V S) : RL V (R ∪ S)
+   [('RoadCrossRootMainCoitDirRel', 'RL.reindex'), ('RoadCrossRootMainCoitAleRel', 'RL.reindex')] {R : Set (Fin n → Iio c)} (h : RL V R) (ρ : Fin n → Fin k) : RL V {s : Fin k → Iio c | s ∘ ρ ∈ R}
+   [('RoadCrossRootMainCoitDirRel', 'RL.ex'), ('RoadCrossRootMainCoitAleRel', 'RL.ex')] {R : Set (Fin (n+1) → Iio c)} (h : RL V R) : RL V {s | ∃ x, sn s x ∈ R}
+   [('RoadCrossRootMainCoitDirRel', 'KF.lt'), ('RoadCrossRootMainCoitAleRel', 'KF.lt')] {f g : (Fin n → Iio c) → Iio c} (hf : KF V f) (hg : KF V g) : RL V {s | f s < g s}
+   [('RoadCrossRootMainCoitDirRel', 'KF.eq'), ('RoadCrossRootMainCoitAleRel', 'KF.eq')] {f g : (Fin n → Iio c) → Iio c} (hf : KF V f) (hg : KF V g) : RL V {s | f s = g s}
+   [('RoadCrossRootMainCoitDirRel', 'KF.of_graph'), ('RoadCrossRootMainCoitAleRel', 'KF.of_graph')] {f : (Fin n → Iio c) → Iio c} (h : RL V {t : Fin (n+1) → Iio c | t (Fin.last n) = f (t ∘ Fin.castSucc)}) : KF V f
+   [('RoadCrossRootMainCoitDirRel', 'SFun.comp'), ('RoadCrossRootMainCoitAleRel', 'SFun.comp')] {f : (Fin k → Iio c) → ZFSet.{u}} (hf : SFun V f) {g : Fin k → (Fin n → Iio c) → Iio c} (hg : ∀ i, KF V (g i)) : SFun V fun s => f fun i => 
+   [('RoadCrossRootMainCoitDirRel', 'RL.comp'), ('RoadCrossRootMainCoitAleRel', 'RL.comp')] {R : Set (Fin k → Iio c)} (hR : RL V R) {g : Fin k → (Fin n → Iio c) → Iio c} (hg : ∀ i, KF V (g i)) : RL V {s | (fun i => g i s) ∈ R}
+   [('RoadCrossRootMainCoitDirRel', 'rl_one'), ('RoadCrossRootMainCoitAleRel', 'rl_one')] {X : Set (Iio c)} (h : ZL V X) : RL V {s : Fin 1 → Iio c | s 0 ∈ X}
+   [('RoadCrossRootMainCoitDirRel', 'RL.sec'), ('RoadCrossRootMainCoitAleRel', 'RL.sec')] {R : Set (Fin (n+1) → Iio c)} (h : RL V R) (s : Fin n → Iio c) : ZL V {x | sn s x ∈ R}
+   [('RoadCrossRootMainCoitDirRel', 'ZL.of_one'), ('RoadCrossRootMainCoitAleRel', 'ZL.of_one')] {X : Set (Iio c)} (h : RL V {s : Fin 1 → Iio c | s 0 ∈ X}) : ZL V X
+   [('RoadCrossRootMainCoitDirRel', 'ZL.inter'), ('RoadCrossRootMainCoitAleRel', 'ZL.inter')] {X Y : Set (Iio c)} (h : ZL V X) (k : ZL V Y) : ZL V (X ∩ Y)
+   [('RoadCrossRootMainCoitDirRel', 'NormalAt.up'), ('RoadCrossRootMainCoitAleRel', 'NormalAt.up')] {X Y : Set (Iio c)} (h1 : ZL V X) (h2 : ZL V Y) (s : X ⊆ Y) (h : zs c X ∈ V) : zs c Y ∈ V
+   [('RoadCrossRootMainCoitDirRel', 'fil_dich'), ('RoadCrossRootMainCoitAleRel', 'fil_dich')] {X : Set (Iio c)} (h : ZL V X) : X ∈ dfil hL H ∨ Xᶜ ∈ dfil hL H
+   [('RoadCrossRootMainCoitDirRel', 'fil_press'), ('RoadCrossRootMainCoitAleRel', 'fil_press')] {f : (Fin 1 → Iio c) → Iio c} (hf : KF V f) (k : {x | f (fun _ => x) < x} ∈ dfil hL H) : ∃ a, {x | f (fun _ => x) = a} ∈ dfil hL H
+   [('RoadCrossRootMainCoitDirRel', 'sn_init'), ('RoadCrossRootMainCoitAleRel', 'sn_init')] {Ω : Type u} (t : Fin (n+1) → Ω) : sn (t ∘ Fin.castSucc) (t (Fin.last n)) = t
+   [('RoadCrossRootMainCoitDirLos', 'common'), ('RoadCrossRootMainCoitAleDir', 'common')] {k : ℕ} (F : Fin k → SName c V I) : ∃ (n : ℕ) (a : Fin n → I) (f : Fin k → (Fin n → Iio c) → ZFSet.{u}), (∀ i, SFun V (f i)) ∧ ∀ i, (F i).1 
+   [('RoadCrossRootMainCoitDirLos', 'cst_mem_name'), ('RoadCrossRootMainCoitAleDir', 'cst_mem_name')] {y : ZFSet.{u}} (hy : y ∈ Lev V (typeLT A)) : (fun _ => y) ∈ SName c V I
+   [('RoadCrossRootMainCoitDirLos', 'pt_mem_name'), ('RoadCrossRootMainCoitAleDir', 'pt_mem_name')] (i : I) : (fun s : I → Iio c => (place (s i).1).toZFSet) ∈ SName c V I
+   [('RoadCrossRootMainCoitDirLos', 'cl_eq'), ('RoadCrossRootMainCoitAleDir', 'cl_eq')] {F F' : SName c V I} : cl hL H F = cl hL H F' ↔ Lg hL H I {s | F.1 s = F'.1 s}
+   [('RoadCrossRootMainCoitDirLos', 'fm_tame'), ('RoadCrossRootMainCoitAleDir', 'fm_tame')] {k : ℕ} (φ : Fm k) (F : Fin k → SName c V I) : (dm hL H).Tame {s : I → Iio c | φ.Sat (ZV V) fun i => (F i).1 s}
+   [('RoadCrossRootMainCoitDirLos', 'lg_not'), ('RoadCrossRootMainCoitAleDir', 'lg_not')] {k : ℕ} (φ : Fm k) (F : Fin k → SName c V I) : Lg hL H I {s | ¬ φ.Sat (ZV V) fun i => (F i).1 s} ↔ ¬ Lg hL H I {s | φ.Sat (ZV V) fun i => (F
+   [('RoadCrossRootMainCoitDirLos', 'lg_cover'), ('RoadCrossRootMainCoitAleDir', 'lg_cover')] {k : ℕ} {T : Fin k → Set (I → Iio c)} (hT : ∀ i, (dm hL H).Tame (T i)) (h : Lg hL H I {s | ∃ i, s ∈ T i}) : ∃ i, Lg hL H I (T i)
+   [('RoadCrossRootMainCoitDirLos', 'los'), ('RoadCrossRootMainCoitCldLos', 'los')] {n : ℕ} (φ : Fm n) (F : Fin n → SName c V I) : φ.Sat (dS hE.lims H I) (fun i => cl hE.lims H (F i)) ↔ Lg hE.lims H I {s | φ.Sat (ZV V) fun i
+   [('RoadCrossRootMainCoitDirLos', 'los_bd'), ('RoadCrossRootMainCoitCldLos', 'los_bd')] {n : ℕ} {Q : ∀ S : Str.{u+1}, (Fin n → S.M) → Prop} (hQ : Bd n Q) (F : Fin n → SName c V I) : Q (dS hE.lims H I) (fun i => cl hE.lims H (F i
+   [('RoadCrossRootMainCoitDirLos', 'ext_iter'), ('RoadCrossRootMainCoitCldLos', 'ext_iter')] {p q : DIter hE.lims H I} (h : ∀ z, mem hE.lims H I z p ↔ mem hE.lims H I z q) : p = q
+   [('RoadCrossRootMainCoitDirLos', 'map_cl'), ('RoadCrossRootMainCoitCldLos', 'map_cl')] (F : SName c V I) : map hE H hσ (cl hE.lims H F) = cl hE.lims H (sname σ F)
+   [('RoadCrossRootMainCoitDirLos', 'map_sat'), ('RoadCrossRootMainCoitCldLos', 'map_sat')] {n : ℕ} (φ : Fm n) (x : Fin n → DIter hE.lims H I) : φ.Sat (dS hE.lims H J) (fun i => map hE H hσ (x i)) ↔ φ.Sat (dS hE.lims H I) x
+   [('RoadCrossRootMainCoitDirLos', 'cst_sat'), ('RoadCrossRootMainCoitCldLos', 'cst_sat')] {n : ℕ} (φ : Fm n) (x : Fin n → Lev V (typeLT A)) : φ.Sat (dS hE.lims H I) (fun i => cst hE H I (x i)) ↔ φ.Sat (ZV V) fun i => (x i).1
+   [('RoadCrossRootMainCoitDirLos', 'cst_bijective'), ('RoadCrossRootMainCoitCldLos', 'cst_bijective'), ('RoadCrossRootMainCoitAleLos', 'cst_bijective')] (I : Type u) [LinearOrder I] [IsEmpty I] : Function.Bijective (cst hE H I)
+   [('RoadCrossRootMainCoitDirLos', 'wf_of_common'), ('RoadCrossRootMainCoitCldLos', 'wf_of_common')] [WellFoundedLT I] (hc : Common (dfil hE.lims H)) : WellFounded (mem hE.lims H I)
+   [('RoadCrossRootMainPlainMeasBase', 'iterate_siter'), ('RoadCrossRootMainPlainMoreBase', 'iterate_dsit'), ('RoadCrossRootMainPlainAleProof', 'iterate_lsit')] [WellFoundedLT W] {N : Str.{u+1}} {j : Lev V (typeLT A) → N.M} (h : IsIterate (S₀
+   [('RoadCrossRootMainCoitDirIter', 'cst_cofinal'), ('RoadCrossRootMainCoitCldIter', 'cst_cofinal')] (p : DIter hE.lims H I) : ∃ B, mem hE.lims H I p (cst hE H I B)
+   [('RoadCrossRootMainCoitDirTheta', 'up_lt'), ('RoadCrossRootMainCoitCldTheta', 'up_lt')] {p q : (dm hE.lims H).Iter I} : mem hE.lims H I (up hE H p) (up hE H q) ↔ p < q
+   [('RoadCrossRootMainCoitDirTheta', 'up_el'), ('RoadCrossRootMainCoitCldTheta', 'up_el')] {f : (I → Iio c) → Iio c} (hf : f ∈ (dm hE.lims H).names I) {F : SName c V I} (h : Lg hE.lims H I {s | F.1 s = (place (f s).1).toZFSet}) : u
+   [('RoadCrossRootMainCoitDirTheta', 'trim'), ('RoadCrossRootMainCoitCldTheta', 'trim')] (hL : Lims (typeLT A)) {n : ℕ} {f : (Fin n → Iio c) → ZFSet.{u}} (hf : SFun V f) (x₀ : Iio c) : ∃ g : (Fin n → Iio c) → Iio c, KF V g ∧ ∀ t,
+   [('RoadCrossRootMainCoitDirTheta', 'up_onto'), ('RoadCrossRootMainCoitCldTheta', 'up_onto')] {p : DIter hE.lims H I} (h : mem hE.lims H I p (cst hE H I (kp V c))) : ∃ q, up hE H q = p
+   [('RoadCrossRootMainCoitDirTheta', 'up_below'), ('RoadCrossRootMainCoitCldTheta', 'up_below')] (p : (dm hE.lims H).Iter I) : mem hE.lims H I (up hE H p) (cst hE H I (kp V c))
+   [('RoadCrossRootMainCoitDirTheta', 'wf_up'), ('RoadCrossRootMainCoitCldTheta', 'wf_up')] (wf : WellFounded (mem hE.lims H I)) : WellFoundedLT ((dm hE.lims H).Iter I)
+   [('RoadCrossRootMainCoitDirTheta', 'regr_mem'), ('RoadCrossRootMainCoitCldTheta', 'regr_mem')] {V : Set ZFSet.{u}} {δ κ : Ordinal.{u}} (LE : Order.IsSuccLimit δ) (hκ : κ < δ) {f : ZFSet.{u}} (hf : f ∈ Lev V δ) : regr κ f ∈ Lev V δ
+   [('RoadCrossRootMainCoitDirStep', 'kname_mem'), ('RoadCrossRootMainCoitCldStep', 'kname_mem'), ('RoadCrossRootMainCoitAleStep', 'kname_mem')] (I : Type u) [LinearOrder I] : (fun _ => (place c).toZFSet) ∈ SName c V I
+   [('RoadCrossRootMainCoitDirStep', 'incr'), ('RoadCrossRootMainCoitCldStep', 'incr'), ('RoadCrossRootMainCoitAleStep', 'incr')] {F : (I → Iio c) → ZFSet.{u}} (h : F ∈ SName c V I) : ∃ (n : ℕ) (f : (Fin n → Iio c) → ZFSet.{u}) (a : Fin n → I), StrictMono a ∧ SFun V f ∧
+   [('RoadCrossRootMainCoitDirStep', 'map_bd'), ('RoadCrossRootMainCoitCldStep', 'map_bd')] {n : ℕ} {Q : ∀ S : Str.{u+1}, (Fin n → S.M) → Prop} (hQ : Bd n Q) (x : Fin n → DIter hE.lims H I) : Q (dS hE.lims H J) (fun i => map hE H hσ
+   [('RoadCrossRootMainCoitDirStep', 'map_mem'), ('RoadCrossRootMainCoitCldStep', 'map_mem')] (x y : DIter hE.lims H I) : mem hE.lims H J (map hE H hσ x) (map hE H hσ y) ↔ mem hE.lims H I x y
+   [('RoadCrossRootMainCoitDirStep', 'map_big'), ('RoadCrossRootMainCoitCldStep', 'map_big')] (x : DIter hE.lims H I) : big hE.lims H J (map hE H hσ x) ↔ big hE.lims H I x
+   [('RoadCrossRootMainCoitDirStep', 'last_large'), ('RoadCrossRootMainCoitCldStep', 'last_large')] {n : ℕ} (φ : Fm (n+1)) (p : Fin n → DIter hE.lims H I) : φ.Sat (dS hE.lims H J) (Fin.snoc (fun i => map hE H hσ (p i)) (pt hE H l) : Fin (n+
+   [('RoadCrossRootMainCoitDirStep', 'last_bd'), ('RoadCrossRootMainCoitCldStep', 'last_bd')] {n : ℕ} {Q : ∀ S : Str.{u+1}, (Fin (n+1) → S.M) → Prop} (hQ : Bd (n+1) Q) (p : Fin n → DIter hE.lims H I) : Q (dS hE.lims H J) (Fin.snoc (fu
+   [('RoadCrossRootMainCoitDirStep', 'graph_name'), ('RoadCrossRootMainCoitCldStep', 'graph_name')] {n : ℕ} (b : Fin n → I) {f : (Fin (n+1) → Iio c) → ZFSet.{u}} (hf : SFun V f) : ∃ G : SName c V I, (∀ s z, z ∈ G.1 s ↔ ∃ x : Iio c, z = ZFSe
+   [('RoadCrossRootMainCoitDirStep', 'iter_succ'), ('RoadCrossRootMainCoitCldStep', 'iter_succ')] (cov : ∀ j, j = l ∨ ∃ i, σ i = j) : ∃ ev : {f : DIter hE.lims H I // (dS hE.lims H I).Fn f (kap hE H I)} → DIter hE.lims H J, (dS hE.lims H 
+   [('RoadCrossRootMainCoitDirStep', 'map_range'), ('RoadCrossRootMainCoitCldStep', 'map_range')] {n : ℕ} (F : SName c V J) (f : (Fin n → Iio c) → ZFSet.{u}) (a : Fin n → J) (hf : SFun V f) (e : F.1 = fun s => f (s ∘ a)) (h : ∀ i, ∃ k, σ 
+   [('RoadCrossRootMainCoitDirStep', 'iso_of_surj'), ('RoadCrossRootMainCoitCldStep', 'iso_of_surj')] (hs : Function.Surjective σ) : ∃ i : Iso (dS hE.lims H I) (dS hE.lims H J), ∀ x, i.e x = map hE H hσ x
+   [('RoadCrossRootMainCoitDirStep', 'ultrapower_level'), ('RoadCrossRootMainCoitCldStep', 'ultrapower_level'), ('RoadCrossRootMainCoitAleStep', 'ultrapower_level')] (W : Type u) [LinearOrder W] [WellFoundedLT W] {N : Str.{u+1}} (hN : IterOf (S₀
+   [('RoadCrossRootMainCoitDirStep', 'wf_measure'), ('RoadCrossRootMainCoitCldStep', 'wf_measure'), ('RoadCrossRootMainCoitAleStep', 'wf_measure')] (U : SubtleOmega.NormalMeasure (Iio c)) (W : Type u) [LinearOrder W] [WellFoundedLT W] {N : Str.{u+1}} (hN : IterOf (S₀
+   [('RoadCrossRootMainCoitCondUniq', 'same_of_gen'), ('RoadCrossRootMainCoitCondUniq', 'same_of_gen_kap'), ('RoadCrossRootMainCoitTruSame', 'gen_same'), ('RoadCrossRootMainCoitTruSame', 'not_shorter')] (ec : place c = place c') (a : Stage θ) (ha : place a ∈ agr hE H hE' H' (θ
+   [('RoadCrossRootMainCoitCtbDef', 'kapQ_iff'), ('RoadCrossRootMainCoitBndHull', "kapQ_iff'")] {n : ℕ} (k : Fin n) (x : Fin n → Lev V δ) : kapQ k V δ x ↔ (x k).1 = κ.toZFSet
+   [('RoadCrossRootMainCoitCtbDef', 'exists_sk'), ('RoadCrossRootMainCoitBndHull', "exists_sk'")] {n : ℕ} (φ : F (n+1)) : ∃ S : LvR.{u} (n+1), UF (n+1) S ∧ ∀ v : Fin n → Lev V δ, (∃ y, In' V (Lev V δ) φ (Fin.snoc v y : Fin (n+1) → Lev V δ
+   [('RoadCrossRootMainPlainJTerm', 'parts'), ('RoadCrossRootMainCoitAleRel', 'pair_u')] (a b : ZFSet.{u}) : a ∈ (ZFSet.pair a b).sUnion ∧ b ∈ (ZFSet.pair a b).sUnion
+   [('RoadCrossRootMainCoitCldAgree', 'map_def'), ('RoadCrossRootMainCoitAleAgree', 'map_def')] {V V' T : Set ZFSet.{u}} {δ : Ordinal.{u}} {j : Lev V δ → T} (hj : Bdd V V' j) {m : ℕ} (ψ : Fm (m+2)) (p : Fin m → Lev V δ) (x B : Lev V δ) 
+   [('RoadCrossRootMainCoitCldAgree', 'same_of_maps'), ('RoadCrossRootMainCoitAleAgree', 'same_of_maps')] (fix : ∀ o (h : o < δ) (h' : o < δ'), (j (od V h)).1 = (j' (od V' h')).1) : (∀ a ≤ δ, a ≤ δ' → Lev V a = Lev V' a) ∧ (∀ x ∈ Lev V δ, x ∈ Lev
+   [('RoadCrossRootMainCoitCldDiag', 'lev_place'), ('RoadCrossRootMainCoitAleDiag', 'lev_place')] {k : ℕ} : ∀ (y : Fin k → ZFSet.{u}), (∀ i, y i ∈ Lev V (typeLT A)) → ∀ a : A, ∃ d : A, place a < place d ∧ ∀ i, y i ∈ Lev V (place d)
+   [('RoadCrossRootMainCoitCldDiag', 'pred_in_stage'), ('RoadCrossRootMainCoitAleDiag', 'pred_in_stage')] (h : ∃ u ∈ Lev V (typeLT A), ∀ y, y ∈ u ↔ y ∈ V ∧ y ∈ Lev V (typeLT A)) (I : Type u) [LinearOrder I] [WfI hE H I] : ∃ u ∈ Lev (VI hE H I) (t
+   [('RoadCrossRootMainCoitCldMaps', 'stV_lev'), ('RoadCrossRootMainCoitAleMaps', 'stV_lev')] {y : ZFSet.{u}} (hy : y ∈ VI hE H I) : y ∈ Lev (VI hE H I) (typeLT (OI hE H I))
+   [('RoadCrossRootMainCoitCldMaps', 'lev_inter'), ('RoadCrossRootMainCoitAleMaps', 'lev_inter')] {V : Set ZFSet.{u}} {δ : Ordinal.{u}} (h : Order.IsSuccLimit δ) {x y : ZFSet.{u}} (hx : x ∈ Lev V δ) (hy : y ∈ Lev V δ) : x ∩ y ∈ Lev V δ
+   [('RoadCrossRootMainCoitCldMaps', 'col_k'), ('RoadCrossRootMainCoitAleMaps', 'col_k')] (a : W) : (col hE H (Iio a)).e (kap hE H (Iio a)) = kl hE H a
+   [('RoadCrossRootMainCoitCldMaps', 'pt_col'), ('RoadCrossRootMainCoitAleMaps', 'pt_col')] {a b : W} (h : a < b) : ((col hE H (Iio b)).e (pt hE H ⟨a, h⟩)).1 = (kp hE H a).toZFSet
+   [('RoadCrossRootMainCoitCldName', 'od_step'), ('RoadCrossRootMainCoitAleName', 'od_step')] {a : Lev V e} {m : ℕ} {x : Fin m → Lev V e} (hx : ∀ i, Od Y a (x i).1) {y : ZFSet.{u}} (hy : y ∈ Lev V e) {P : ∀ (_ X : Set ZFSet.{u}), (Fin
+   [('RoadCrossRootMainCoitCldName', 'fin3'), ('RoadCrossRootMainCoitAleName', 'fin3')] {a Y v : Lev V e} {m : ℕ} (x : Fin m → Lev V e) : (Fin.append ![a, Y, v] x (Fin.castAdd m 0) = a ∧ Fin.append ![a, Y, v] x (Fin.castAdd m 1)
+   [('RoadCrossRootMainCoitCldName', 'od_elt'), ('RoadCrossRootMainCoitAleName', 'od_elt')] {a : Lev V e} (h : Fos d a.1) (o : Ordinal.{u}) : o.toZFSet ∈ a.1 → Od Y a o.toZFSet
+   [('RoadCrossRootMainCoitCldName', 'od_sub'), ('RoadCrossRootMainCoitAleName', 'od_sub')] {a : Lev V e} (h : Fos d a.1) {b : ZFSet.{u}} (hb : b ∈ Lev V e) (s : ∀ z ∈ b, z ∈ a.1) : Od Y a b
+   [('RoadCrossRootMainCoitCldName', 'Od.up'), ('RoadCrossRootMainCoitAleName', 'Od.up')] {a b : Lev V e} (h : Fos d a.1) (s : ∀ z ∈ b.1, z ∈ a.1) {x : ZFSet.{u}} (k : Od Y b x) : Od Y a x
+   [('RoadCrossRootMainCoitCldName', 'mem_fz'), ('RoadCrossRootMainCoitAleName', 'mem_fz')] {s : Set Ordinal.{u}} (hd : ∀ o ∈ s, o < d) {z : ZFSet.{u}} : z ∈ fz d s ↔ ∃ o ∈ s, z = o.toZFSet
+   [('RoadCrossRootMainCoitCldName', 'fos_fz'), ('RoadCrossRootMainCoitAleName', 'fos_fz')] {s : Set Ordinal.{u}} (f : s.Finite) (hd : ∀ o ∈ s, o < d) : Fos d (fz d s)
+   [('RoadCrossRootMainCoitCldName', 'fz_lev'), ('RoadCrossRootMainCoitAleName', 'fz_lev')] {s : Set Ordinal.{u}} (f : s.Finite) (hd : ∀ o ∈ s, o < d) : fz d s ∈ Lev V (Order.succ d)
+   [('RoadCrossRootMainCoitCldName', 'od_lev'), ('RoadCrossRootMainCoitAleName', 'od_lev')] {a : Lev V e} {β : Ordinal.{u}} (hβ : β < d) (h : Od Y a β.toZFSet) {B : ZFSet.{u}} (hB : ∀ z, z ∈ B ↔ z ∈ Lev V β) : Od Y a B
+   [('RoadCrossRootMainCoitCldName', 'od_all'), ('RoadCrossRootMainCoitAleName', 'od_all')] (β : Ordinal.{u}) : β ≤ d → ∀ x ∈ Lev V β, ∃ a : Lev V e, Fos d a.1 ∧ Od Y a x
+   [('RoadCrossRootMainCoitCldOmega', 'big_pt'), ('RoadCrossRootMainCoitAleOmega', 'big_pt')] {X : Set (Iio c)} (h : X ∈ dfil hL H) (a : Iio c) : ∃ x ∈ X, a < x
+   [('RoadCrossRootMainCoitCldOmega', 'press_all'), ('RoadCrossRootMainCoitAleOmega', 'press_all')] {I : Type u} [LinearOrder I] (w : Iio c) : ∀ (n : ℕ) (f : (Fin n → Iio c) → Iio c) (a : Fin n → I), KF V f → StrictMono a → (∀ s, f s < w) →
+   [('RoadCrossRootMainCoitCldStage', 'iterOf_add'), ('RoadCrossRootMainCoitAleStage', 'iterOf_add')] [WellFoundedLT I] [WellFoundedLT J] (N : Str.{u+1}) : IterOf (S₀
+   [('RoadCrossRootMainCoitCldStage', 'iterOf_iso'), ('RoadCrossRootMainCoitAleStage', 'iterOf_iso')] {I J : Type u} [LinearOrder I] [LinearOrder J] [WellFoundedLT I] [WellFoundedLT J] (r : I ≃o J) (N : Str.{u+1}) : IterOf (S₀
+   [('RoadCrossRootMainCoitCldStage', 'stage_theta'), ('RoadCrossRootMainCoitAleStage', 'stage_theta')] {θ : Cardinal.{u}} (h : ℵ₀ < θ) (hI : #I < θ) (N : Str.{u+1}) : IterOf (S₀
+   [('RoadCrossRootMainCoitCldStage', 'stage_ultrapower'), ('RoadCrossRootMainCoitAleStage', 'stage_ultrapower')] {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) (hA : #A < θ) (hI : #I < θ) {N : Str.{u+1}} (hN : IterOf (S₀
+   [('RoadCrossRootMainCoitCldTail', 'stage_iso_eq'), ('RoadCrossRootMainCoitAleTail', 'stage_iso_eq')] (r : I ≃o J) [WfI hE H I] [WfI hE H J] : typeLT (OI hE H I) = typeLT (OI hE H J) ∧ place (cI hE H I) = place (cI hE H J) ∧ VI hE H I = VI hE
+   [('RoadCrossRootMainCoitCldTail', 'wf_limit'), ('RoadCrossRootMainCoitAleTail', 'wf_limit')] {W : Type u} [LinearOrder W] [WellFoundedLT W] {b : W} (mn : ¬ IsMin b) (sc : ∀ a, ¬ a ⋖ b) (hb : ∀ f : ℕ → W, (∀ n, f n < b) → ∃ a < b, ∀ n
+   [('RoadCrossRootMainCoitCldTail', 'place_theta'), ('RoadCrossRootMainCoitAleTail', 'place_theta')] (hA : #A < θ) [WfI hE H (Stage θ)] : place (cI hE H (Stage θ)) = θ.ord
+   [('RoadCrossRootMainCoitLowNormal', 'unbdd'), ('RoadCrossRootMainCoitLalNormal', 'unbdd')] {x : ZFSet.{u}} (hx : x ∈ Lev V δ) (hV : x ∈ V) {a : Ordinal.{u}} (ha : a < κ) : ∃ b ∈ x, a.toZFSet ∈ b
+   [('RoadCrossRootMainCoitLowNormal', 'same_iff'), ('RoadCrossRootMainCoitLalNormal', 'same_iff')] {d κ' : Ordinal.{u}} (h : Cnd V X δ d) (ek : mos X κ.toZFSet = κ'.toZFSet) : ((∀ a < κ, a.toZFSet ∈ X) → κ' = κ ∧ (∀ x ∈ Lev (imgV V X) d, x
+   [('RoadCrossRootMainCoitLowNormal', 'same_long'), ('RoadCrossRootMainCoitLalNormal', 'same_long')] (hc : Closed κ) {d : Ordinal.{u}} (n : NormalAt (imgV V X) κ d) (h : Cnd V X δ d) (l : Bnd.plus (imgV V X) κ ≤ d) (l' : Bnd.plus V κ ≤ δ) (a
+   [('RoadCrossRootMainCoitLowTwo', 'col_empty'), ('RoadCrossRootMainCoitLalBoth', 'col_empty')] (I : Type u) [LinearOrder I] [IsEmpty I] [WfI hE H I] (x : Lev V (typeLT A)) : ((col hE H I).e (cst hE H I x)).1 = x.1
+   [('RoadCrossRootMainCoitLowTwo', 'sub_stage'), ('RoadCrossRootMainCoitLalBoth', 'sub_stage')] (b : W) {y : ZFSet.{u}} (hy : y ⊆ (place c).toZFSet) : y ∈ Lev V (typeLT A) ↔ y ∈ Lev (vv hE H b) (dl hE H b)
+   [('RoadCrossRootMainCoitLowTwo', 'subsets_compare'), ('RoadCrossRootMainCoitLalBoth', 'subsets_compare')] {θ : Cardinal.{u}} (r : θ.IsRegular) (h : ℵ₀ < θ) (hA : #A < θ) (hB : #B < θ) [∀ a : Stage θ, WfI hE H (Iio a)] [∀ a : Stage θ, WfI hE' H' (
+   [('RoadCrossRootMainCoitLowLen', 'q_move'), ('RoadCrossRootMainCoitLalLen', 'q_move')] (h : ∀ X ∈ D, g ⁻¹' X ∈ D') (T : Set (I → Ω)) : ∀ (L : List I) (b : I → Ω'), Q (fun _ => D) L T (g ∘ b) → Q (fun _ => D') L {s | g ∘ s ∈ T} 
+   [('RoadCrossRootMainCoitLowLen', 'ae_move'), ('RoadCrossRootMainCoitLalLen', 'ae_move')] (h : ∀ X ∈ D, g ⁻¹' X ∈ D') {T : Set (I → Ω)} (k : AE (fun _ => D) T) : AE (fun _ => D') {s | g ∘ s ∈ T}
+   [('RoadCrossRootMainCoitLowLen', 'exists_pts'), ('RoadCrossRootMainCoitLalLen', 'exists_pts')] (ec : place c' = place c) : ∃ g : Iio c → Iio c', (∀ x, place (g x).1 = place x.1) ∧ Function.Bijective g
+   [('RoadCrossRootMainCoitLowLen', 'sfun_up'), ('RoadCrossRootMainCoitLalLen', 'sfun_up')] (le : typeLT B ≤ typeLT A) {n : ℕ} {f : (Fin n → Iio c') → ZFSet.{u}} (h : SFun V f) : SFun V fun s : Fin n → Iio c => f (pts ec ∘ s)
+   [('RoadCrossRootMainCoitLowLen', 'jl_mem'), ('RoadCrossRootMainCoitLalLen', 'jl_mem')] (x y) : (jl hE H hE' H' ec le I x).1 ∈ (jl hE H hE' H' ec le I y).1 ↔ x.1 ∈ y.1
+   [('RoadCrossRootMainCoitLowLen', 'jl_big'), ('RoadCrossRootMainCoitLalLen', 'jl_big')] (x) : (jl hE H hE' H' ec le I x).1 ∈ VI hE H I ↔ x.1 ∈ VI hE' H' I
+   [('RoadCrossRootMainCoitLowLen', 'jl_low'), ('RoadCrossRootMainCoitLalLen', 'jl_low')] {x} (hx : x.1 ∈ (place (cI hE' H' I)).toZFSet) : (jl hE H hE' H' ec le I x).1 ∈ (place (cI hE H I)).toZFSet
+   [('RoadCrossRootMainCoitLowLen', 'kp_same'), ('RoadCrossRootMainCoitLalLen', 'kp_same')] (hc : Closed (place c)) (long : Bnd.plus V (place c) ≤ typeLT B) : place (cI hE' H' I) = place (cI hE H I) ∧ VI hE' H' I ⊆ VI hE H I ∧ ∀ y ∈
+   [('RoadCrossRootMainCoitLowBoth', 'level_two_plus'), ('RoadCrossRootMainCoitLalBoth', 'level_two_plus')] (hc : Closed (place c)) (hc' : Closed (place c')) (κκ : place c ≤ place c') (l : Bnd.plus V (place c) ≤ typeLT A) (l' : Bnd.plus V' (place c
+   [('RoadWeakBaseCltDat', 'pair_mono'), ('RoadWeakBaseFinBound', 'pair_mono')] {x y x' y' : 𝔐.N} (h : x ≤ x') (k : y ≤ y') : pair x y ≤ pair x' y'
+   [('RoadWeakBaseFinCmp', 'ind_sum2'), ('RoadWeakBaseKruTree', 'sum2')] {R : 𝔐.N → 𝔐.N → Prop} (h : Sig0 𝔐 fun v : Fin 2 → 𝔐.N => R (v 0) (v 1)) (s : ∀ x y, (∀ x' y', x' + y' < x + y → R x' y') → R x y) (x y : 𝔐.
+   [('RoadWeakBaseFinCover', 'shl_ne'), ('RoadWeakBaseRcoCov', 'shl_ne')] {l : 𝔐.N} (h : l ≠ 0) : shl l = cons (sh (hd l)) (shl (tl l))
+   [('RoadWeakBaseFinChain', 'no_descent_codes'), ('RoadWeakBaseRstCov', 'no_descent_of_cov')] (w : KT 𝔐 sig4 sig4) : NoDescent {U : 𝔐.N | Cod U} (relSet fun U V : 𝔐.N => cLt U V)
+   [('RoadWeakBaseSklApp', 'app_ne'), ('RoadWeakBaseUrdList', 'app_cs')] (h : w ≠ 0) (z : 𝔐.N) : app w z = cons (hd w) (app (tl w) z)
+   [('RoadWeakBaseRstCov', 'fn_set'), ('RoadWeakBaseKruKt', 'fn_isFun'), ('RoadWeakBaseResDic', 'fn_fun')] {g : 𝔐.N → 𝔐.N} (hg : Fn fun v : Fin 1 → 𝔐.N => g (v 0)) : ∃ H : Set 𝔐.N, ∃ h : IsFun H, ∀ x, h.val x = g x
+   [('RoadWeakBaseOccCmp', 'datB_true'), ('RoadWeakBaseOmrStd', 'copM_true')] {D L : Set ℕ} {φ : ℕ → Ordinal.{0}} {κ : Ordinal.{0}} (l : Lin (𝔐
+   [('RoadWeakBaseBasRow', 'RR_mov'), ('RoadWeakBaseBatRow', 'RR_mov')] : RR S k (mov p q K w) = mvR S k (RR S k p) (RR S k q) (leng K) (Rl S k K) w
+   [('RoadWeakBaseBasRow', 'leng_Lb'), ('RoadWeakBaseBatRow', 'leng_Lb')] (k P Q j : 𝔐.N) : leng (Lb S k P Q j) = tbl S k + (nu 4 + (leng P + leng Q))
+   [('RoadWeakBaseBasRow', 'Tb_low'), ('RoadWeakBaseBatRow', 'Tb_low')] (h : a < k) (j : 𝔐.N) : fe (nth (Tb S k j) (tbl S a + nu 4)) = thr
+   [('RoadWeakBaseBasRow', 'lt_Lb'), ('RoadWeakBaseBatRow', 'lt_Lb')] (h : m < tbl S k) (P Q j : 𝔐.N) : nth (Lb S k P Q j) m = nth (Tb S k j) m
+   [('RoadWeakBaseBasRow', 'Lb_low'), ('RoadWeakBaseBatRow', 'Lb_low')] (h : a < k) (P Q j : 𝔐.N) : fe (nth (Lb S k P Q j) (tbl S a + nu 4)) = thr
+   [('RoadWeakBaseBasRow', 'Lb_fst'), ('RoadWeakBaseBatRow', 'Lb_fst')] (h : m < leng P) (k Q j : 𝔐.N) : fe (nth (Lb S k P Q j) (tbl S k + (nu 4 + m))) = 0 ↔ fe (nth P m) = 0
+   [('RoadWeakBaseBasRow', 'Lb_snd'), ('RoadWeakBaseBatRow', 'Lb_snd')] (k P Q j r : 𝔐.N) : fe (nth (Lb S k P Q j) (tbl S k + (nu 4 + (leng P + r)))) = 0 ↔ fe (nth Q r) = 0
+   [('RoadWeakBaseBasRow', 'nth_Rl'), ('RoadWeakBaseBatRow', 'nth_Rl')] (k K i : 𝔐.N) (h : i < leng K) : nth (Rl S k K) i = RR S k (nth K i)
+   [('RoadWeakBaseBasRow', 'RR_blk'), ('RoadWeakBaseBatRow', 'RR_blk')] (k p q K w : 𝔐.N) : RR S k (mov p q K w) = app (RR S k p) (app (Lb S k (RR S k p) (RR S k q) (slo (RR S k p))) (blk S k (RR S k p) (RR S k q
+   [('RoadWeakBaseBasRow', 'mvR_eps'), ('RoadWeakBaseBatRow', 'mvR_eps')] (k P Q d K w : 𝔐.N) : mvR (eps 𝔐) k P Q d K w = WeakBase.mvR k P Q d K w
+   [('RoadWeakBaseBasRow', 'RR_eps'), ('RoadWeakBaseBatRow', 'RR_eps')] (p k : 𝔐.N) : RR (eps 𝔐) k p = WeakBase.RR k p ∧ Rl (eps 𝔐) k p = WeakBase.Rl k p
+   [('RoadWeakBaseBasRead', 'lev'), ('RoadWeakBaseBatRead', 'lev')] (hP : Fr P) (Q P' Q' j j' : 𝔐.N) (h : k < k') (e : fe (nth (Lb S k P Q j) (tbl S k + nu 4)) = 0 ↔ fe (nth (Lb S k' P' Q' j') (tbl S k + nu 4
+   [('RoadWeakBaseBasRead', 'bas'), ('RoadWeakBaseBatRead', 'bas')] (hQ : Fr Q) (Q' j j' : 𝔐.N) (h : leng P < leng P') (t : fe (nth P' (leng P)) = thr) (e : fe (nth (Lb S k P Q j) (tbl S k + (nu 4 + leng P)))
+   [('RoadWeakBaseBasRead', 'big'), ('RoadWeakBaseBatRead', 'big')] (hP : Fr P) {k Q j m : 𝔐.N} (h : m ≤ tbl S k) : m + nu 4 < leng (Lb S k P Q j)
+   [('RoadWeakBaseBasRead', 'strip'), ('RoadWeakBaseBatRead', 'strip')] (h : Leg p) (k : 𝔐.N) : ∃ k' m, (m = 0 ∨ Mo m) ∧ RR S k p = RR S k' m ∧ cp k p = cp k' m
+   [('RoadWeakBaseBasRead', 'mo_rows'), ('RoadWeakBaseBatRead', 'mo_rows')] (h : Mo m) (k : 𝔐.N) : RR S k m = app (P1 S k m) (app (Lb S k (P1 S k m) (P2 S k m) (slo (P1 S k m))) (Bk S k m))
+   [('RoadWeakBaseBasRead', 'mo_ba'), ('RoadWeakBaseBatRead', 'mo_ba')] (h : Mo m) (k : 𝔐.N) : Ba (Lb S k (P1 S k m) (P2 S k m) (slo (frs S k (P1 S k m) (P2 S k m)))) (slo (frs S k (P1 S k m) (P2 S k m)))
+   [('RoadWeakBaseBasRead', 'base_eq'), ('RoadWeakBaseBatRead', 'base_eq')] (hm : Mo m) (hn : Mo n) (h : RR S k m = RR S l n) : leng (P1 S k m) = leng (P1 S l n)
+   [('RoadWeakBaseBasRead', 'unique_reading'), ('RoadWeakBaseBatRead', 'unique_reading')] (hp : Leg p) (hq : Leg q) (h : RR S k p = RR S l q) : cp k p = cp l q
+   [('RoadWeakBaseBasOrd', 'prt_iff'), ('RoadWeakBaseBatOrd', 'prt_iff')] (h : Leg p) (k : Leg q) : prt S p = prt S q ↔ cE (cp 0 p) (cp 0 q) = .eq
+   [('RoadWeakBaseBasOrd', 'tLt_prt'), ('RoadWeakBaseBatOrd', 'tLt_prt')] (h : Leg p) (k : Leg q) : tLt S (prt S p) (prt S q) ↔ sLt p q
+   [('RoadWeakBaseBasOrd', 'sources'), ('RoadWeakBaseBatOrd', 'sources')] {F : Set 𝔐.N} (f : IsFun F) (t : ∀ n, Tp S (f.val n)) : ∃ G : Set 𝔐.N, ∃ g : IsFun G, ∀ n, Leg (g.val n) ∧ prt S (g.val n) = f.val n
+   [('RoadWeakBaseBasOrd', 'tp_eps'), ('RoadWeakBaseBatOrd', 'tp_eps')] : (Tp (eps 𝔐) U ↔ Cod U) ∧ (Cod U → Cod V → (tLt (eps 𝔐) U V ↔ cLt U V))

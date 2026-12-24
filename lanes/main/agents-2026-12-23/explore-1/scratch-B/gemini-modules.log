@@ -1,0 +1,45 @@
+notes with producer Gemini 270 mixed 28 ; without a module name ['A-R968', 'A-R987', 'A-R994', 'A-R1030', 'A-R1038', 'A-R1050', 'A-R1084', 'A-R1090', 'A-R1091', 'A-R1092', 'A-R1094', 'A-R1095', 'A-R1581', 'A-R1586', 'A-R1587', 'A-R1588', 'A-R1589', 'A-R1593', 'A-R1595', 'A-R1596']
+modules: prefix 70 by note only 275 mixed 17
+
+OUR MODULES THAT IMPORT ONE WITH THE PREFIX DIRECTLY; and number through others
+   RoadFiniteProofAudScope ['GeminiFiniteProofWired']
+   RoadMixedCostChain ['GeminiFiniteProofS2']
+   {'finite proof': 3, 'RCA0': 130, 'Mixed': 37}
+
+OUR MODULES THAT IMPORT ONE BY NOTE, DIRECTLY
+   RoadmapDiagonal ['AppSingleLevelQiEvaluator']
+   RoadmapPins ['RnAllRowCore313']
+   RoadmapAudit3 ['JointPinsCoreLocation', 'MeasureDependentMitchell']
+   RoadWitnessRigid ['AppFiniteSourceSupply']
+   RoadELeast ['JointPinsStageOne']
+   RoadCrossRootWqoKruskal ['RnRespectingForestWQO']
+   RoadCrossRootOpsNestWqo ['RnRespectingForestWQO']
+   RoadCrossRootMainStage0 ['RnCategoricity']
+   RoadCrossRootMainStage2b ['PointerCoverBetaCalculus']
+   RoadCrossRootMainStageMeasure ['CoiterateSmallMeasures', 'MeasureDependentMitchell']
+   RoadCrossRootMainStageNotes ['CompilerUniformJump', 'EffectiveSelfIndexedEpsilon', 'PaUseGentzenDescent', 'WeakbaseOrdinalFreeHelpers']
+   RoadCrossRootMainTrackResCommon ['RnCategoricity']
+   RoadCrossRootMainBenchZero ['RnCategoricity']
+   RoadCrossRootMainBenchBysRefl ['RnGeneralCoreHierarchy']
+   RoadCrossRootMainBenchBysMap ['RnCategoricity']
+   RoadMixedRecogWord ['PointerCoverExactCompare']
+   RoadMixedRecogWqo ['RnRespectingForestWQO']
+   RoadWilkenSvo ['HeightRichTowerBands']
+
+TRANSITIVE BY FAMILY
+   other Road/Opus {'with': 28, 'without': 3}
+   other Road/Opus uses {'TriplesMeasureSeeds': 20, 'JointPinsCoreLocation': 20, 'MeasureDependentMitchell': 19, 'RnAllRowCore313': 15, 'JointPinsCleanRankCalibration': 15, 'RnSigmaRefutation': 14, 'RnSigmaOmegaBound': 14, 'RnKappaRecursion': 14, 'RnIndexOmegaOmega': 14, 'RnLimitAtoms': 13, 'RnCarlson2016Part1Sec2': 13, 'RnNodeFaithfulNestBoundary': 13, 'HeightThetaSvo': 13, 'Gain2VeblenCollapse': 13}
+   CROSS-ROOT {'with': 628, 'without': 16}
+   CROSS-ROOT uses {'RnLimitAtoms': 628, 'RnCarlson2016Part1Sec2': 628, 'RnNodeFaithfulNestBoundary': 628, 'HeightThetaSvo': 628, 'Gain2VeblenCollapse': 628, 'RnCarlson2016BasicLemmasDeferred': 628, 'RnCarlsonRow2Recurrence': 628, 'JointPinsCleanRankCalibration': 628, 'UnitNotationCompilerPowOmega': 628, 'RnSigmaRefutation': 628, 'HeightStopsTerminalCaps': 628, 'WilkenBridgeRelativeFirstBand': 628, 'RnCarlsonIncompressible': 628, 'RnNodeFaithfulUnitFree': 628}
+   finite proof {'with': 9}
+   finite proof uses {'RnLimitAtoms': 9, 'RnCarlson2016Part1Sec2': 9, 'RnNodeFaithfulNestBoundary': 9, 'HeightThetaSvo': 9, 'Gain2VeblenCollapse': 9, 'RnCarlson2016BasicLemmasDeferred': 9, 'RnCarlsonRow2Recurrence': 9, 'JointPinsCleanRankCalibration': 9, 'UnitNotationCompilerPowOmega': 9, 'RnSigmaRefutation': 9, 'HeightStopsTerminalCaps': 9, 'WilkenBridgeRelativeFirstBand': 9, 'RnCarlsonIncompressible': 9, 'RnNodeFaithfulUnitFree': 9}
+   Mixed {'with': 52}
+   Mixed uses {'MeasureDependentMitchell': 52, 'JointPinsCoreLocation': 52, 'TriplesMeasureSeeds': 52, 'RnLimitAtoms': 51, 'RnCarlson2016Part1Sec2': 51, 'RnNodeFaithfulNestBoundary': 51, 'HeightThetaSvo': 51, 'Gain2VeblenCollapse': 51, 'RnCarlson2016BasicLemmasDeferred': 51, 'RnCarlsonRow2Recurrence': 51, 'JointPinsCleanRankCalibration': 51, 'UnitNotationCompilerPowOmega': 51, 'RnSigmaRefutation': 51, 'HeightStopsTerminalCaps': 51}
+   CROSS-ROOT Main {'with': 48, 'without': 5}
+   CROSS-ROOT Main uses {'TriplesMeasureSeeds': 45, 'RnSigmaRefutation': 39, 'RnSigmaOmegaBound': 39, 'RnAllRowCore313': 39, 'RnIndexOmegaOmega': 39, 'RnKappaRecursion': 39, 'RnCategoricity': 38, 'RnLimitAtoms': 29, 'UnitNotationCompilerPowOmega': 29, 'RnGeneralCoreHierarchy': 29, 'RnCarlsonWilkenTracking': 29, 'RnCarlsonRecurrence': 29, 'RnQ2DirectUpper': 29, 'MeasureDependentMitchell': 29}
+   one measure {'with': 496, 'without': 29}
+   one measure uses {'TriplesMeasureSeeds': 495, 'RnDilatorIteratedCollapse': 477, 'RnKunenCoiterationFodor': 465, 'RnSigmaRefutation': 114, 'RnSigmaOmegaBound': 114, 'RnIndexOmegaOmega': 114, 'RnKappaRecursion': 114, 'RnCategoricity': 114, 'RnAllRowCore313': 114, 'MeasureDependentMitchell': 22, 'JointPinsCoreLocation': 22, 'RnGeneralCoreHierarchy': 13, 'RnCarlsonWilkenTracking': 13, 'RnRowKComponents': 13}
+   Track A {'with': 36}
+   Track A uses {'JointPinsCleanRankCalibration': 36, 'TriplesMeasureSeeds': 36, 'AlgebraGappedShift': 36, 'MeasureDependentMitchell': 36, 'AppFiniteCriticalAction': 36, 'JointPinsCoreHardWalls': 36, 'RnKunenCoiterationFodor': 36, 'JointPinsPointwiseLeast': 36, 'LaverDoughertyJech': 36, 'RnDilatorIteratedCollapse': 36, 'CoiterateSmallMeasures': 36, 'AppFiniteSourceSupply': 36, 'JointPinsStageOne': 36, 'JointPinsCoreLocation': 36}
+   RCA0 {'with': 229, 'without': 41}
+   RCA0 uses {'TriplesMeasureSeeds': 229, 'RnSigmaRefutation': 229, 'RnSigmaOmegaBound': 229, 'RnIndexOmegaOmega': 229, 'RnKappaRecursion': 229, 'RnCategoricity': 229, 'RnAllRowCore313': 229, 'RnLimitAtoms': 130, 'RnCarlson2016Part1Sec2': 130, 'RnNodeFaithfulNestBoundary': 130, 'HeightThetaSvo': 130, 'Gain2VeblenCollapse': 130, 'RnCarlson2016BasicLemmasDeferred': 130, 'RnCarlsonRow2Recurrence': 130}
