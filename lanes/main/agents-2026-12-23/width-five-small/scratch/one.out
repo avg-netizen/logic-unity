@@ -1,0 +1,8 @@
+tape: (0,1,2)(0,1,2,3)(0,1,2,3,4)(1,4,5)(2,5,6)   (5 rows)
+valid: yes
+recursive class: no
+class OrdZ: not decided within the limits (200 s, 6 GB of memory)
+class OrdK: not decided within the limits (200 s, 6 GB of memory)
+class OrdP: not decided within the limits (200 s, 6 GB of memory)
+class OrdW: not decided within the limits (200 s, 6 GB of memory)
+class OrdA: not decided within the limits (200 s, 6 GB of memory)
