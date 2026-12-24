@@ -2,7 +2,7 @@
 
 For a mathematician who has heard of Kruskal's theorem and of Gödel's completeness theorem. State of 24 December 2026.
 
-A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The files `PageA.lean` (sections 0 to 2) and `PageB.lean` (sections 3 and 4, and the three names on the principles in section 1) in `lanes/main/agents-2026-12-23/page-read/scratch/` print the statement and the axioms of every theorem named on this page, except the names `Lst.*`, `Lsn.*`, `Ret.*` and `Syn.ret*` in section 4 (axioms in `least-std/scratch/Ax.lean`, `audit-combined-21/scratch/AxLsn.lean` and `restriction-table/scratch/AxAll.lean` in the same folder `lanes/main/agents-2026-12-23`, statements in the modules `RoadWeakBaseLst*`, `RoadWeakBaseLsn*` and `RoadWeakBaseRet*`); they are two, because the modules of the two groups use some names twice and cannot be imported together.
+A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader; at present there is none. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The files `PageA.lean` (sections 0 to 2) and `PageB.lean` (sections 3 and 4, and the three names on the principles in section 1) in `lanes/main/agents-2026-12-23/page-read/scratch/` print the statement and the axioms of every theorem named on this page, except the names `Lst.*`, `Lsn.*`, `Ret.*` and `Syn.ret*` in section 4 (axioms in `least-std/scratch/Ax.lean`, `audit-combined-21/scratch/AxLsn.lean` and `restriction-table/scratch/AxAll.lean` in the same folder `lanes/main/agents-2026-12-23`, statements in the modules `RoadWeakBaseLst*`, `RoadWeakBaseLsn*` and `RoadWeakBaseRet*`); they are two, because the modules of the two groups use some names twice and cannot be imported together.
 
 ## 0. In short
 
@@ -154,25 +154,27 @@ With this choice of the worlds ω·ξ adds nothing to the case without a map: th
 
 It reduces other properties to closed sets. Let m ≥ 1 be a number of points. The *type* of an m-tuple of names is the table of the least closed set around it, with the places of the m points in it. Take a property of m-tuples that depends only on the type. The theorem says: there is a finite list of types such that the minimal tuples with the property are exactly the least tuples of these types, and each tuple with the property lies above one of them, place by place. In a model a property is given by a *set* of types.
 
-Without a map, that is, for S(ξ) = ξ, and for ω·ξ over ω + Y one list serves for all well-orders. The strength is that of a well-order [the rows without † read by `audit-combined-9`]:
+Without a map, that is, for S(ξ) = ξ, and for ω·ξ over ω + Y one list serves for all well-orders. The strength is that of a well-order [first and third row read by `audit-combined-9`, second row by `audit-combined-22`]:
 
 | Number m of points | Equivalent to | In every model | Derivable |
 |---|---|---|---|
 | one ordinary number m ≥ 1, each by itself | ω^ω is a well-order | `Res.res_iff`, `Res.resM_iff` | one sentence for each m: `Syn.res_prv`, `Syn.resM_prv` |
-| one number m, also a nonstandard one | ω^(ω·m) is a well-order | `Ret.ret_iff`†, `Ret.retM_iff`† | one sentence, m a variable: `Syn.ret_prv`†, `Syn.retM_prv`† |
+| one number m, also a nonstandard one | ω^(ω·m) is a well-order | `Ret.ret_iff`, `Ret.retM_iff` | one sentence, m a variable: `Syn.ret_prv`, `Syn.retM_prv` |
 | all m at once, nonstandard ones included | ω^(ω²) is a well-order | `Rea.rea_iff`, `Rea.reaM_iff` | `Syn.rea_prv`, `Syn.reaM_prv` |
 
-RCA₀ proves neither that ω^ω nor that ω^(ω²) is a well-order *(standard)*. The second row contains the other two: for an ordinary m ≥ 1, ω^(ω·m) is a well-order if and only if ω^ω is one [`Ret.wom_std`†], and ω^(ω·m) is one for all m if and only if ω^(ω²) is one [`Ret.wom_all`†].
+RCA₀ proves neither that ω^ω nor that ω^(ω²) is a well-order *(standard)*. The second row contains the other two: for an ordinary m ≥ 1, ω^(ω·m) is a well-order if and only if ω^ω is one [`Ret.wom_std`], and ω^(ω·m) is one for all m if and only if ω^(ω²) is one [`Ret.wom_all`; both read by `audit-combined-22`].
 
-For the closed sets of section 3, where the names are those of N(X), the theorem has the same form, and again one list serves for all well-orders. Here ω·m and ω² are the orders of the pairs (u, s) of numbers, u first, with u < m or with any u:
+For the closed sets of section 3, where the names are those of N(X), the theorem has the same form, and again one list serves for all well-orders. Here ω·m and ω² are the orders of the pairs (u, s) of numbers, u first, with u < m or with any u [read by `audit-combined-22`]:
 
 | Number m ≥ 1 of points | Equivalent to | In every model | Derivable |
 |---|---|---|---|
-| one ordinary number m, each by itself | N(ω) is a well-order | `Ret.retC_std`† | not written as a sentence of its own |
-| one number m, also a nonstandard one | N(ω·m) is a well-order | `Ret.retC_iff`† | one sentence, m a variable: `Syn.retC_prv`† |
-| all m at once | N(ω²) is a well-order | `Ret.retC_all`† | not written as a sentence of its own |
+| one ordinary number m, each by itself | N(ω) is a well-order | `Ret.retC_std` | not written as a sentence of its own |
+| one number m, also a nonstandard one | N(ω·m) is a well-order | `Ret.retC_iff` | one sentence, m a variable: `Syn.retC_prv` |
+| all m at once | N(ω²) is a well-order | `Ret.retC_all` | not written as a sentence of its own |
 
-For β + ξ the list may depend on the well-order and on β. In general it cannot be the same for all well-orders, even for one name β and one point [`Ref.no_common`; read by `audit-combined-17`]; in the example the name stands for two different ordinals. Nor can it be the same for all β, even over the one well-order ω and for one point: there are two β, each of one term, without a common list [`Ret.no_common_base`†]; in the proof they are 1 and ω. What counts is the number of terms of β, which of them are equal, and how many elements the well-order has below the least exponent of β and between neighbouring ones: if BΣ⁰₂ holds and these agree, one list serves *(hand, `look-std`; second reader `details-read`)*. For the usual numbers one list serves for all well-orders in which β names the same ordinal, and the three theorems follow there from the one on ordinals [`Lsn.rebB_lists`, `Lsn.rebB_nat`, `Lsn.resM_nat`, `Lsn.resB_nat`; read by `audit-combined-21`]. The strength is:
+The case m = 0 has to be left out in the second row: for the empty tuple the theorem holds in every model, but N(∅), the names without seeds, is ω^(ω^ω) [Lean, `resC_zero` and `woc_zero` in `lanes/main/agents-2026-12-23/audit-combined-22/scratch/AudRet.lean`].
+
+For β + ξ the list may depend on the well-order and on β. In general it cannot be the same for all well-orders, even for one name β and one point [`Ref.no_common`; read by `audit-combined-17`]; in the example the name stands for two different ordinals. Nor can it be the same for all β, even over the one well-order ω and for one point: there are two β, each of one term, without a common list [`Ret.no_common_base`; read by `audit-combined-22`]; in the proof they are 1 and ω. What counts is the number of terms of β, which of them are equal, and how many elements the well-order has below the least exponent of β and between neighbouring ones: if BΣ⁰₂ holds and these agree, one list serves *(hand, `look-std`; second reader `details-read`)*. For the usual numbers one list serves for all well-orders in which β names the same ordinal, and the three theorems follow there from the one on ordinals [`Lsn.rebB_lists`, `Lsn.rebB_nat`, `Lsn.resM_nat`, `Lsn.resB_nat`; read by `audit-combined-21`]. The strength is:
 
 | Number m of points, and β | Equivalent to | In every model | Derivable | Read by |
 |---|---|---|---|---|
@@ -180,8 +182,8 @@ For β + ξ the list may depend on the well-order and on β. In general it canno
 | one m ≥ 2, each by itself, all β | the same | `Ref.rebM_iff` | one sentence for each ordinary m: `Syn.rf_prv` | `audit-combined-17` |
 | m = 1, all β | ω^ω is a well-order | `Ref.rebM_one` | `Syn.rf_one_prv` | `audit-combined-17` |
 | one ordinary m ≥ 1, all β with at most n terms, n one ordinary number | ω^ω is a well-order | `Ref.rebF_iff` | one sentence for each m and n: `Syn.rfF_prv` | `audit-combined-17` |
-| one number m, also a nonstandard one, the same β | ω^(ω·m) is a well-order | `Ret.retF_iff`† | one sentence for each n, m a variable: `Syn.retF_prv`† | nobody yet |
-| all m at once, the same β | ω^(ω²) is a well-order | `Ret.retF_all`† | not written as a sentence of its own | nobody yet |
+| one number m, also a nonstandard one, the same β | ω^(ω·m) is a well-order | `Ret.retF_iff` | one sentence for each n, m a variable: `Syn.retF_prv` | `audit-combined-22` |
+| all m at once, the same β | ω^(ω²) is a well-order | `Ret.retF_all` | not written as a sentence of its own | `audit-combined-22` |
 
 ## 5. How far "derivable" goes
 
