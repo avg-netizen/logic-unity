@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.WeakBase.copy_ren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.ren_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoadWeakBaseClosRen EXIT 0

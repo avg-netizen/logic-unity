@@ -1,0 +1,3 @@
+lean-slot: waiting for a free slot (0s so far, 21 GB available); this run starts by itself, do not start it again
+'LogicUnity.CrossRepo.WeakBase.ca_iff_clos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoadWeakBaseClosMain EXIT 0

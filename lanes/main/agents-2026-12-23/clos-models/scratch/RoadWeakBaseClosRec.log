@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.WeakBase.rec_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.ca_iff_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoadWeakBaseClosRec EXIT 0

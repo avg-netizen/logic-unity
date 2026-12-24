@@ -1,0 +1,3 @@
+'LogicUnity.CrossRepo.WeakBase.first_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.WeakBase.ca_iff_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoadWeakBaseClosFirst EXIT 0
