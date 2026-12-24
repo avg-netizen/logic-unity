@@ -6,10 +6,10 @@ import LogicUnity.CrossRepo.RoadWeakBaseGtsSen
 
 The system is that of `RoadWeakBaseGtsHilDrv`: number and set variables, no set terms; the arithmetical axioms; **induction for every formula, also with quantifiers over sets; comprehension ¬∀X¬∀x(x ∈ X ↔ A(x)) for every formula A in which no quantifier over sets occurs**, with parameters of both sorts.
 * **`u2Sent`**: there is no d with `HDer d` and `fml d` = ⊥. **`tru_u2Sent`**: this is what it says in every model of RCA₀.
-* **`s_u2_prv`, `gam_u2_prv`, `nd_u2_prv`**: RCA₀ derives `sSent ⟹ u2Sent`, `gamSent ⟹ u2Sent` and `ndSent ⟹ u2Sent`. `u2Sent_nat`: the sentence is true on ℕ.
+* **`s_u2_prv`, `gam_u2_prv`, `nd_u2_prv`**: RCA₀ derives `sSent ⟹ u2Sent`, `gamSent ⟹ u2Sent` and `ndSent ⟹ u2Sent`.
 * Control: `dHDer2` is the formula for `HDer`; `comp_prv`: RCA₀ derives that the comprehension axiom for x = 0 has a derivation; `comp_not`: with ∀X 0 ∈ X in the place of A the same node is no derivation.
 
-Nothing here says how strong this system or RCA₀ is. That the derived formulas are true for all sets of numbers is not in this file.
+Nothing here says how strong this system or RCA₀ is. That the derived formulas are true for all sets of numbers, and `u2Sent` true on ℕ, is in `RoadWeakBaseGtsStd`.
 -/
 
 namespace LogicUnity.CrossRepo.WeakBase.Gts.Hil
@@ -70,8 +70,6 @@ theorem s_u2_prv : Prv RCA (sSent ⟹ u2Sent) := prv_imp dSno dU2 fun _ _ h ⟨_
 theorem gam_u2_prv : Prv RCA (gamSent ⟹ u2Sent) := prv_imp dGam dU2 fun _ _ w ⟨_, hd, b⟩ => s_of_gam w (hder_bot hd b)
 /-- **RCA₀ derives: if no sequence of canonical codes descends, the usual system does not derive ⊥.** -/
 theorem nd_u2_prv : Prv RCA (ndSent ⟹ u2Sent) := prv_imp dNd dU2 fun _ _ w ⟨_, hd, b⟩ => s_of_gam (gam_of_phi (phi_nd_cod w)) (hder_bot hd b)
-/-- **True on ℕ.** -/
-theorem u2Sent_nat : Syn.Tru standard u2Sent := (tru_u2Sent _).mpr fun ⟨_, hd, b⟩ => (tru_sSent _).mp sSent_nat (hder_bot hd b)
 
 /-! ### Control -/
 

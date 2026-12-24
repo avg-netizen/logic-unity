@@ -8,7 +8,7 @@ import LogicUnity.CrossRepo.RoadWeakBaseGtzSen
 S is the system of `RoadWeakBaseGtsDrv`: PAT with set variables, set terms {x : A} **for A without quantifiers over sets**, the rules for ∈, ∉, ∀X, ∃X, and **induction for all formulas, also with quantifiers over sets**.
 * **`sSent`**: no d is a derivation of S with the end sequent 0. **`tru_sSent`**: this is what it says in every model of RCA₀, with `Der` and `need` of `RoadWeakBaseGtsDrv`. The formula quantifies over sets, because functions given by recursion are defined by "there is a set that satisfies the clauses".
 * `nee`: the end sequent with a fixed value at the number 0; `der_nee`: on derivations it is `need`.
-* **`gam_s_prv`, `nd_s_prv`**: RCA₀ derives `gamSent ⟹ sSent` (from "no notations of `RoadWeakBaseLopSen` with first arguments 0 descend") and **`ndSent ⟹ sSent`** (from "no sequence of canonical codes descends"). `sSent_nat`: the sentence is true on ℕ.
+* **`gam_s_prv`, `nd_s_prv`**: RCA₀ derives `gamSent ⟹ sSent` (from "no notations of `RoadWeakBaseLopSen` with first arguments 0 descend") and **`ndSent ⟹ sSent`** (from "no sequence of canonical codes descends"). That it is true on ℕ: `sSent_nat` in `RoadWeakBaseGtsStd`.
 * Control: `LooseS` is S without the condition on the variable **in the rule for ∀X only**. By the same construction it gives `looseSSent`, and RCA₀ refutes it (`looseSSent_not`), with the derivation `badS`; it is false on ℕ (`looseSSent_nat`). `badS_not`: `badS` is no derivation of S.
 
 S is a system with set terms. That the usual form (comprehension as axioms, no set terms) goes into S is not in this file. Nothing here says how strong S or RCA₀ is.
@@ -211,8 +211,6 @@ theorem tru_sSent (𝔐 : Model.{0}) [RCA0 𝔐] : Syn.Tru 𝔐 sSent ↔ ¬ ∃
 theorem gam_s_prv : Prv RCA (gamSent ⟹ sSent) := prv_imp dGam dSno fun _ _ => s_of_gam
 /-- **RCA₀ derives: if no sequence of canonical codes descends, then S has no derivation of the empty sequent.** -/
 theorem nd_s_prv : Prv RCA (ndSent ⟹ sSent) := prv_imp dNd dSno fun _ _ w => s_of_gam (gam_of_phi (phi_nd_cod w))
-/-- **True on ℕ.** -/
-theorem sSent_nat : Syn.Tru standard sSent := (tru_sSent _).mpr (s_of_gam ((tru_gamSent _).mp phiSent_nat.2))
 
 /-! ### Control: the system without the condition in the rule for ∀X -/
 

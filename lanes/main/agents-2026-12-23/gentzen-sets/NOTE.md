@@ -1,16 +1,21 @@
-# gentzen-sets: a system with set variables below the canonical codes, paper test
+# gentzen-sets: systems with set variables below the canonical codes
 
 24 December 2026, Claude (Opus 5.6), subagent.
 
-**Verdict: it works on paper.** The critical case goes through, also with nested assignments and under the node E. Each step lowers the ordinal, and Π⁰₁ induction (in RCA₀ the same as Σ⁰₁) is enough. I found no step that RCA₀ does not carry.
+**Result [Lean]:** RCA₀ derives: if no sequence of canonical codes descends, then
+* the system S (section 1) has no derivation of the empty sequent (`nd_s_prv : Prv RCA (ndSent ⟹ sSent)`);
+* the usual system with set variables, with comprehension as axioms and without set terms (section 6), does not derive ⊥ (`nd_u2_prv : Prv RCA (ndSent ⟹ u2Sent)`).
+
+Both sentences are also true on ℕ (`sSent_nat`, `u2Sent_nat`).
 
 ## 0. Weak or missing
-1. **Nothing here is proved in Lean**, and nobody else has read the proof. It is [hand]; the program is [computation].
-2. **Almost nothing of `RoadWeakBaseGtz*` carries over unchanged.** The labels of terms and formulas, the rank and the notations are fixed inside those modules. The proofs serve as a model; most text must be written again (section 5).
-3. One lemma of the Lean version for PAT becomes **false**: `rk_ev`, "an assignment does not change the rank". With a set term for Y the rank of 0 ∈ Y can rise from 1 to any number (example in `scratch/examples.out`: 1 to 19). The proof below therefore never states a finite rank bound for a derivation.
-4. The system S (section 1) has terms {x : A}. That the usual form, without such terms, goes into S is a sketch only (end of section 1).
-5. The program left out 8,651 branches whose ordinal was too long to write. The empty end sequent was not tested: the rules are true on ℕ [hand], so no tree has it.
-6. The method (cuts on set quantifiers lie at rank ω and above; one epsilon step lowers ω to 0) is known in the literature *(from memory, not checked)*. No novelty is claimed. Nothing is said on strength.
+1. **No second reader has seen the Lean text.** The paper proof (sections 1 to 3) has one (`gentzen-sets-read/NOTE.md`): right, after two corrections to the definitions, which are in the text below. Reader and author are the same model.
+2. **The usual system is given on codes only** (`HDer`, `fml`). A comparison with a system written down apart from the codes, as `pa_iff` gives it for the usual Peano arithmetic, is missing. What a reader can check: one clause for each formula sign, axiom and rule, and that all it derives is true for all sets of numbers.
+3. That S derives no more than the usual system is not proved and not claimed.
+4. The usual system has comprehension only for formulas **without quantifiers over sets**. With such quantifiers in A the method fails (section 3, point 8).
+5. In the usual system ∀X is instantiated by set variables only, and = is between numbers only.
+6. The method (cuts on set quantifiers lie at rank ω and above; one epsilon step lowers ω to 0) is known in the literature *(from memory, not checked)*. No novelty is claimed. **Nothing is said on the strength of S, of the usual system or of RCA₀.**
+7. The program of section 4 left out 8,651 branches whose ordinal was too long to write. It is not used in the Lean proof.
 
 ## 1. The system S
 *Language:* that of PAT, with set variables, t ∈ X, t ∉ X, ∀X, ∃X, and set terms {x : A} for A **without set quantifiers**. A may have free number and set variables, other set terms, and number variables bound outside.
@@ -19,7 +24,7 @@
 * A(t) gives t ∈ {x : A}; ¬A(t) gives t ∉ {x : A};
 * F(T) gives ∃X F, for a set term or variable T; F(Y) gives ∀X F, if Y occurs neither in F nor in the rest. (The same condition, for the number variable, in the rule for ∀x and in the induction. "Nor in F" was missing in the first version of this text; the program had it. Found by the second reader.)
 
-*Comprehension:* ∃X∀x(x ∈ X ↔ A(x)) has a derivation, with witness {x : A} (made and checked by the program for random A, `comp_cut`). *C, ¬C* has a derivation for every formula C. So a derivation in the usual form, with comprehension as axioms and ∀X instantiated by variables only, goes into S [sketch].
+*Comprehension:* ∃X∀x(x ∈ X ↔ A(x)) has a derivation, with witness {x : A} (made and checked by the program for random A, `comp_cut`). *C, ¬C* has a derivation for every formula C. So a derivation in the usual form, with comprehension as axioms and ∀X instantiated by variables only, goes into S [Lean, section 6].
 
 *Set terms are kept as terms.* E's version replaces X by A inside F and would have to rename bound variables. With the two rules for t ∈ {x : A} the replacement is only "a closed term for a variable", as for numbers.
 
@@ -66,23 +71,30 @@ For each premise T′ of T: T′ is a tree of the same sort; its end sequent is 
 * Built to break it: nested sets by induction on "some set has n as a member" (witness nested n deep; found for n = 1 to 4, also after one more cut for n = 1 to 3); the induction axiom for sets at a set term; a cut on 0 ∈ Y with a set term of rank 18 for Y. All end in a true axiom.
 * Six deliberate errors all make the test fail (`errors.out`): the axiom with X at 1; w in place of e; one R too few under E; the value at every leaf; the witness without its assignment; set quantifiers in set terms.
 
-## 5. For Lean, if wanted
-| | Module | Content | Lines (estimate) |
-|---|---|---|---|
-| S1 | terms, formulas | set terms, four new formula shapes, two depths of binders, ev, instances, negation, h, n; laws | 850 |
-| S2 | sums | natural sum, w, e on the notations of `RoadWeakBaseLopNot`; monotone, closed below w(γ) and e(γ) | 250 |
-| S3 | derivations | need, Der with twelve rules | 330 |
-| S4 | trees | upper and lower trees, end sequent, ordinal, both bounds, Id | 350 |
-| S5 | reduction | header, premises, step lemma for upper and for lower trees, the sequence, controls | 950 |
-| S6 | sentences | `Der`, need as formulas; the implication from `ndSent` through `nd_gam_prv` | 400 |
-| | | **the implication for S** | **about 3,100** |
-| S7 | usual form | Hilbert system with comprehension as axioms goes into S | 1,300 |
-| S8 | on ℕ | each derived sequent is true for all subsets of ℕ | 600 |
+## 5. The Lean modules
+All in `lean/LogicUnity/CrossRepo/`, 4,833 lines. Up to `Sen`: the implication for S.
+| Module `RoadWeakBaseGts…` | Lines | Content |
+|---|---|---|
+| `Trm`, `Fml` | 921 | terms, formulas with two sorts of bound variables, set terms, values, the two laws of substitution (`ev_ins`, `ev_upd`), the two ranks |
+| `Sum` | 364 | natural sum, w and e on the notations of `RoadWeakBaseLopNot` |
+| `Drv` | 167 | the rules (`Der`) and the end sequent (`need`) |
+| `Tre`, `Red` | 1,125 | upper and lower trees, the reduction; `s_of_gam`: in every model of RCA₀ |
+| `Sen` | 286 | `sSent`; `nd_s_prv`, `gam_s_prv`; control `looseSSent_not` |
+| `Dv` | 656 | derived rules; `idn_fm`: S derives A, ¬A for every formula code A |
+| `HilFm`, `HilDrv` | 744 | the usual system on codes; `hder_der`, `hder_bot`: its derivations go into S |
+| `HilSen` | 85 | `u2Sent`; `s_u2_prv`, `gam_u2_prv`, `nd_u2_prv`; controls `comp_prv`, `comp_not` |
+| `Std` | 485 | on ℕ: `der_true`, `hder_true`, `sSent_nat`, `u2Sent_nat`, `not_one` |
 
-Without S7 a page may only say "the system S". *My time* for S1–S6, by comparison with `gentzen-rca` (about 1,900 lines, 42 minutes): 70 to 100 minutes; S7 and S8 again about as long.
+*Control for S:* without the condition on the variable, in the rule for ∀X only, the same construction gives a sentence that RCA₀ refutes (`looseSSent_not`).
+*Checks:* official build; axioms `propext`, `Classical.choice`, `Quot.sound` for 23 statements; kernel replay of all twelve modules; no `sorry`. The proofs of the 17 main statements use no module of the list of Gemini's modules (`scratch-lean/Uses.lean`). A first version of `sSent_nat` did, through `phiSent_nat`, which rests on `RnRespectingForestWQO`; now it comes from `der_true`.
 
-*Unchanged and importable:* from `GtzTrm`: `L`, `nd`, `p1`, `p2`, `upd`, `get`, `rel_ex`; from `GtzDrv`: lists (`Mem`, `app`, `rem`, `list_ind`) and the node `dn`; from `GtzRed`: `tri`, `Hit`, `rec_call`, `iter_ex`; `cV`, `NFV`, `Z1`, `gam_lin`, `eq_of_cV` and `nd_gam_prv` from `Lop*`.
-*To write again after the old model:* the rest of `Trm` (`Bin`, `Qu`, `Lf` are fixed lists of labels), `Sum` (it is for notations below ε₀), `Drv`, `Tre`, `Red`, `Sen`, `Hil*`, `Std*`.
-*Changed statements:* `rk_ev` falls away; `StH` says "rank ≤ bound − 1" for upper trees; the step for R and Cut is needed twice, once for each rank.
-*Largest risk:* S1 (two depths of binders, set terms inside terms), as before; not the ordinals.
-*First step with an early stop:* S1 up to the two substitution laws of point 5. If it passes 1,200 lines, stop.
+## 6. The usual system [Lean, `HDer` in `RoadWeakBaseGtsHilDrv`]
+*Formulas* (`Hf`): from ⊥, s = t, t ∈ Y (Y a set variable) by →, ∀x, ∀X. ¬, ∧, ↔ are written with → and ⊥. No set terms.
+*Axioms and rules*, with Kleene's numbers as in `UsualPa.PA`:
+* 1a, 1b, 8, modus ponens; ∀xA → A(t), and from C → A(a) to C → ∀xA; the arithmetical axioms 14–21;
+* **induction for every formula, also with quantifiers over sets**, parameters of both sorts allowed;
+* ∀X F(X) → F(Y), and from C → F(Y) to C → ∀X F(X), Y not free in C or F;
+* s = t → (s ∈ Y → t ∈ Y);
+* **comprehension ¬∀X¬∀x(x ∈ X ↔ A(x)) for every A in which no quantifier over sets occurs**, parameters of both sorts allowed, X not in A.
+
+*Truth* (`Th` in `RoadWeakBaseGtsStd`): own clauses for the usual formulas, with ∀X over all subsets of ℕ; `th_cax`: the comprehension axiom is true iff some set has as members exactly the numbers with A.

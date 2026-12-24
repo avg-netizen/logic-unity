@@ -1,4 +1,4 @@
-import LogicUnity.CrossRepo.RoadWeakBaseGtsHilDrv
+import LogicUnity.CrossRepo.RoadWeakBaseGtsHilSen
 import LogicUnity.CrossRepo.RoadWeakBaseGtzStdTru
 
 /-!
@@ -11,6 +11,7 @@ The model is `standard`, that is ℕ with all sets; its numbers are `Q`. Set var
 * **`der_true`: if `Der d`, then for all v, V some formula of the end sequent is true.**
 * `Th v V β γ A`: the same for a usual formula, with its own clauses (`th_Fa` to `th_As`): ⊥ is false, → is "if … then". `th_tr`: the translation to S has the same truth value.
 * **`hder_true`: if `HDer d`, then `fml d` is true for all v, V**, in the sense of `Th`. `not_one`: so 0 = S0 is not derivable in the usual system.
+* `sSent_nat`, `u2Sent_nat`: the sentences of `RoadWeakBaseGtsSen` and `RoadWeakBaseGtsHilSen` are true on ℕ.
 
 Not in this file: a comparison of `HDer` with a system that is written down apart from the codes, as `pa_iff` does for the usual Peano arithmetic.
 -/
@@ -18,7 +19,7 @@ Not in this file: a comparison of `HDer` with a system that is written down apar
 namespace LogicUnity.CrossRepo.WeakBase.Gts.Std
 open LogicUnity.CrossRepo.WeakBase LogicUnity.CrossRepo.WeakBase.Gtz LogicUnity.CrossRepo.WeakBase.Gts RCA0
 open LogicUnity.CrossRepo.WeakBase.Gtz.Std (Q q_ind fix_ex vl_cst vl_fv vl_bv vl_Sc vl_Ad vl_Mu cn cn_zero cn_succ tm_rec)
-open LogicUnity.CrossRepo.WeakBase.Gtz.Std renaming vl → tv
+open LogicUnity.CrossRepo.WeakBase.Gtz.Std renaming vl → tmv
 open LogicUnity.CrossRepo.WeakBase.Gts.Hil (ins_tm)
 
 set_option autoImplicit false
@@ -39,12 +40,12 @@ theorem p12_lt {A : Q} (A0 : A ≠ 0) : p1 (p2 A) < A := by
   · rw [c]; exact ((hd_le _).trans (tl_le _)).trans_lt (pos_iff_ne_zero.mpr A0)
   · exact (p1_lt c).trans (p2_lt A0)
 open Classical in
-theorem tr_ex : ∃ F : (Q → ℕ) → (Q → Set ℕ) → Q → (Q → ℕ) → (Q → Set ℕ) → Prop, ∀ v V A β γ, F v V A β γ = if A = 0 then False else if hd A = L 6 then tv v β (p1 A) = tv v β (p2 A) else if hd A = L 7 then tv v β (p1 A) ≠ tv v β (p2 A) else
-    if hd A = L 15 then tv v β (p1 A) ∈ svT (fun β' => F v V (p1 (p2 A)) β' γ) V β γ (p2 A) else if hd A = L 16 then tv v β (p1 A) ∉ svT (fun β' => F v V (p1 (p2 A)) β' γ) V β γ (p2 A) else
+theorem tr_ex : ∃ F : (Q → ℕ) → (Q → Set ℕ) → Q → (Q → ℕ) → (Q → Set ℕ) → Prop, ∀ v V A β γ, F v V A β γ = if A = 0 then False else if hd A = L 6 then tmv v β (p1 A) = tmv v β (p2 A) else if hd A = L 7 then tmv v β (p1 A) ≠ tmv v β (p2 A) else
+    if hd A = L 15 then tmv v β (p1 A) ∈ svT (fun β' => F v V (p1 (p2 A)) β' γ) V β γ (p2 A) else if hd A = L 16 then tmv v β (p1 A) ∉ svT (fun β' => F v V (p1 (p2 A)) β' γ) V β γ (p2 A) else
     if hd A = L 8 then F v V (p1 A) β γ ∧ F v V (p2 A) β γ else if hd A = L 9 then F v V (p1 A) β γ ∨ F v V (p2 A) β γ else if hd A = L 10 then ∀ m, F v V (p1 A) (cn m β) γ else if hd A = L 11 then ∃ m, F v V (p1 A) (cn m β) γ else
     if hd A = L 17 then ∀ M, F v V (p1 A) β (cs M γ) else if hd A = L 18 then ∃ M, F v V (p1 A) β (cs M γ) else False := by
-  obtain ⟨F, e⟩ := fix_ex (γ := (Q → ℕ) → (Q → Set ℕ) → (Q → ℕ) → (Q → Set ℕ) → Prop) fun A f v V β γ => if h : A = 0 then False else if hd A = L 6 then tv v β (p1 A) = tv v β (p2 A) else if hd A = L 7 then tv v β (p1 A) ≠ tv v β (p2 A) else
-    if hd A = L 15 then tv v β (p1 A) ∈ svT (fun β' => f (p1 (p2 A)) (p12_lt h) v V β' γ) V β γ (p2 A) else if hd A = L 16 then tv v β (p1 A) ∉ svT (fun β' => f (p1 (p2 A)) (p12_lt h) v V β' γ) V β γ (p2 A) else
+  obtain ⟨F, e⟩ := fix_ex (γ := (Q → ℕ) → (Q → Set ℕ) → (Q → ℕ) → (Q → Set ℕ) → Prop) fun A f v V β γ => if h : A = 0 then False else if hd A = L 6 then tmv v β (p1 A) = tmv v β (p2 A) else if hd A = L 7 then tmv v β (p1 A) ≠ tmv v β (p2 A) else
+    if hd A = L 15 then tmv v β (p1 A) ∈ svT (fun β' => f (p1 (p2 A)) (p12_lt h) v V β' γ) V β γ (p2 A) else if hd A = L 16 then tmv v β (p1 A) ∉ svT (fun β' => f (p1 (p2 A)) (p12_lt h) v V β' γ) V β γ (p2 A) else
     if hd A = L 8 then f (p1 A) (p1_lt h) v V β γ ∧ f (p2 A) (p2_lt h) v V β γ else if hd A = L 9 then f (p1 A) (p1_lt h) v V β γ ∨ f (p2 A) (p2_lt h) v V β γ else
     if hd A = L 10 then ∀ m, f (p1 A) (p1_lt h) v V (cn m β) γ else if hd A = L 11 then ∃ m, f (p1 A) (p1_lt h) v V (cn m β) γ else
     if hd A = L 17 then ∀ M, f (p1 A) (p1_lt h) v V β (cs M γ) else if hd A = L 18 then ∃ M, f (p1 A) (p1_lt h) v V β (cs M γ) else False
@@ -58,17 +59,17 @@ def Tr (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ)
 /-- The set that X stands for. -/
 def Sv (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (X : Q) : Set ℕ := svT (fun β' => Tr v V β' γ (p1 X)) V β γ X
 open Classical in
-theorem tr_def (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (A : Q) : Tr v V β γ A = if A = 0 then False else if hd A = L 6 then tv v β (p1 A) = tv v β (p2 A) else if hd A = L 7 then tv v β (p1 A) ≠ tv v β (p2 A) else
-    if hd A = L 15 then tv v β (p1 A) ∈ Sv v V β γ (p2 A) else if hd A = L 16 then tv v β (p1 A) ∉ Sv v V β γ (p2 A) else
+theorem tr_def (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (A : Q) : Tr v V β γ A = if A = 0 then False else if hd A = L 6 then tmv v β (p1 A) = tmv v β (p2 A) else if hd A = L 7 then tmv v β (p1 A) ≠ tmv v β (p2 A) else
+    if hd A = L 15 then tmv v β (p1 A) ∈ Sv v V β γ (p2 A) else if hd A = L 16 then tmv v β (p1 A) ∉ Sv v V β γ (p2 A) else
     if hd A = L 8 then Tr v V β γ (p1 A) ∧ Tr v V β γ (p2 A) else if hd A = L 9 then Tr v V β γ (p1 A) ∨ Tr v V β γ (p2 A) else if hd A = L 10 then ∀ m, Tr v V (cn m β) γ (p1 A) else if hd A = L 11 then ∃ m, Tr v V (cn m β) γ (p1 A) else
     if hd A = L 17 then ∀ M, Tr v V β (cs M γ) (p1 A) else if hd A = L 18 then ∃ M, Tr v V β (cs M γ) (p1 A) else False := tr_ex.choose_spec v V A β γ
 
 section
 variable (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (a s t X A B F : Q)
-@[simp] theorem tr_Eq : Tr v V β γ (Eq' s t) ↔ tv v β s = tv v β t := by rw [tr_def]; simp
-@[simp] theorem tr_Ne : Tr v V β γ (Ne' s t) ↔ tv v β s ≠ tv v β t := by rw [tr_def]; simp
-@[simp] theorem tr_El : Tr v V β γ (El t X) ↔ tv v β t ∈ Sv v V β γ X := by rw [tr_def]; simp
-@[simp] theorem tr_Nl : Tr v V β γ (Nl t X) ↔ tv v β t ∉ Sv v V β γ X := by rw [tr_def]; simp
+@[simp] theorem tr_Eq : Tr v V β γ (Eq' s t) ↔ tmv v β s = tmv v β t := by rw [tr_def]; simp
+@[simp] theorem tr_Ne : Tr v V β γ (Ne' s t) ↔ tmv v β s ≠ tmv v β t := by rw [tr_def]; simp
+@[simp] theorem tr_El : Tr v V β γ (El t X) ↔ tmv v β t ∈ Sv v V β γ X := by rw [tr_def]; simp
+@[simp] theorem tr_Nl : Tr v V β γ (Nl t X) ↔ tmv v β t ∉ Sv v V β γ X := by rw [tr_def]; simp
 @[simp] theorem tr_An : Tr v V β γ (An A B) ↔ Tr v V β γ A ∧ Tr v V β γ B := by rw [tr_def]; simp
 @[simp] theorem tr_Or : Tr v V β γ (Or' A B) ↔ Tr v V β γ A ∨ Tr v V β γ B := by rw [tr_def]; simp
 @[simp] theorem tr_Al : Tr v V β γ (Al F) ↔ ∀ m, Tr v V (cn m β) γ F := by rw [tr_def]; simp
@@ -103,8 +104,8 @@ theorem w_rec {R : Q → Q → Q → Prop} (eq : ∀ k j s t, Tm k s → Tm k t 
 
 /-! ### Which values matter -/
 
-theorem vl_agree {v v' β β' : Q → ℕ} {k t : Q} (h : Tm k t) : (∀ i, Oc (fv i) t → v i = v' i) → (∀ i, i < k → β i = β' i) → tv v β t = tv v' β' t := by
-  refine tm_rec (R := fun t => (∀ i, Oc (fv i) t → v i = v' i) → (∀ i, i < k → β i = β' i) → tv v β t = tv v' β' t) ?_ ?_ ?_ ?_ ?_ ?_ h
+theorem vl_agree {v v' β β' : Q → ℕ} {k t : Q} (h : Tm k t) : (∀ i, Oc (fv i) t → v i = v' i) → (∀ i, i < k → β i = β' i) → tmv v β t = tmv v' β' t := by
+  refine tm_rec (R := fun t => (∀ i, Oc (fv i) t → v i = v' i) → (∀ i, i < k → β i = β' i) → tmv v β t = tmv v' β' t) ?_ ?_ ?_ ?_ ?_ ?_ h
   · intro _ _; simp
   · intro a h _; simpa using h a (by simp)
   · intro i l _ g; simpa using g i l
@@ -144,8 +145,8 @@ theorem tr_agree {v v' : Q → ℕ} {V V' : Q → Set ℕ} {k j A : Q} (h : Fm k
 /-! ### Something in place of a variable -/
 
 open Classical in
-theorem vl_ins {v β : Q → ℕ} {s k K t : Q} (h : Tm K t) : tv v β (ins false s k t) = tv v (Function.update β k (tv v β s)) t := by
-  refine tm_rec (R := fun t => tv v β (ins false s k t) = tv v (Function.update β k (tv v β s)) t) (by simp) (by simp) (fun i _ => ?_) ?_ ?_ ?_ h
+theorem vl_ins {v β : Q → ℕ} {s k K t : Q} (h : Tm K t) : tmv v β (ins false s k t) = tmv v (Function.update β k (tmv v β s)) t := by
+  refine tm_rec (R := fun t => tmv v β (ins false s k t) = tmv v (Function.update β k (tmv v β s)) t) (by simp) (by simp) (fun i _ => ?_) ?_ ?_ ?_ h
   · by_cases e : i = k
     · rw [ins_bv, if_pos e, e, vl_bv, Function.update_self]
     · rw [ins_bv, if_neg e, vl_bv, vl_bv, Function.update_of_ne e]
@@ -169,13 +170,13 @@ theorem tr_ng {v : Q → ℕ} {V : Q → Set ℕ} {k j A : Q} (h : Fm k j A) : �
   · intro k j F _ a; constructor <;> intro β γ <;> simp only [ng_As, ng_Es, tr_As, tr_Es, a, not_forall, not_exists]
 open Classical in
 /-- **A term in place of a number variable.** -/
-theorem tr_ins {v : Q → ℕ} {V : Q → Set ℕ} {s K J A : Q} (hs : Tm 0 s) (h : Fm K J A) : ∀ (β : Q → ℕ) (γ : Q → Set ℕ) (k : Q), Tr v V β γ (ins false s k A) ↔ Tr v V (Function.update β k (tv v β s)) γ A := by
-  have q : ∀ (β : Q → ℕ) (k : Q) (m : ℕ), Function.update (cn m β) (k+1) (tv v (cn m β) s) = cn m (Function.update β k (tv v β s)) := fun β k m => by
+theorem tr_ins {v : Q → ℕ} {V : Q → Set ℕ} {s K J A : Q} (hs : Tm 0 s) (h : Fm K J A) : ∀ (β : Q → ℕ) (γ : Q → Set ℕ) (k : Q), Tr v V β γ (ins false s k A) ↔ Tr v V (Function.update β k (tmv v β s)) γ A := by
+  have q : ∀ (β : Q → ℕ) (k : Q) (m : ℕ), Function.update (cn m β) (k+1) (tmv v (cn m β) s) = cn m (Function.update β k (tmv v β s)) := fun β k m => by
     rw [Gtz.Std.cn_update, vl_agree hs (fun _ _ => rfl) fun i l => absurd l (RCA0.not_lt_zero i)]
-  refine w_rec (R := fun _ _ A => ∀ (β : Q → ℕ) (γ : Q → Set ℕ) (k : Q), Tr v V β γ (ins false s k A) ↔ Tr v V (Function.update β k (tv v β s)) γ A) ?_ ?_ ?_ ?_ ?_ h
+  refine w_rec (R := fun _ _ A => ∀ (β : Q → ℕ) (γ : Q → Set ℕ) (k : Q), Tr v V β γ (ins false s k A) ↔ Tr v V (Function.update β k (tmv v β s)) γ A) ?_ ?_ ?_ ?_ ?_ h
   · intro k j s t h h'; constructor <;> intro β γ i <;> simp [vl_ins h, vl_ins h']
   · intro k j t X h hX a
-    have S (β : Q → ℕ) (γ : Q → Set ℕ) (i : Q) : Sv v V β γ (ins false s i X) = Sv v V (Function.update β i (tv v β s)) γ X := by
+    have S (β : Q → ℕ) (γ : Q → Set ℕ) (i : Q) : Sv v V β γ (ins false s i X) = Sv v V (Function.update β i (tmv v β s)) γ X := by
       rcases sw_cases hX with ⟨-, x, rfl⟩ | ⟨x, rfl, l⟩ | ⟨A, rfl, -, -⟩
       · simp
       · simp
@@ -229,7 +230,7 @@ theorem ax_true {j s t u w : Q} (h : Ix j) (v : Q → ℕ) (V : Q → Set ℕ) :
 section
 variable {v : Q → ℕ} {V : Q → Set ℕ} {a t T A F X : Q}
 /-- The instances of a formula with one open place. -/
-theorem tr_i (ht : Tm 0 t) (f : Fm (0 + 1) 0 A) : Tr v V β0 γ0 (ins false t 0 A) ↔ Tr v V (cn (tv v β0 t) β0) γ0 A := by classical rw [tr_ins ht f, upd0]
+theorem tr_i (ht : Tm 0 t) (f : Fm (0 + 1) 0 A) : Tr v V β0 γ0 (ins false t 0 A) ↔ Tr v V (cn (tmv v β0 t) β0) γ0 A := by classical rw [tr_ins ht f, upd0]
 theorem tr_iX (hT : St 0 0 T) (f : Fm 0 (0 + 1) F) : Tr v V β0 γ0 (ins true T 0 F) ↔ Tr v V β0 (cs (Sv v V β0 γ0 T) γ0) F := by classical rw [tr_insX hT f, updS]
 open Classical in
 /-- A new value for a variable that does not occur. -/
@@ -321,7 +322,7 @@ theorem der_true {d : Q} : Der d → ∀ (v : Q → ℕ) (V : Q → Set ℕ), �
   · obtain ⟨F, ht, h⟩ := der_ex.mp h
     obtain ⟨X, m, x⟩ := ih e (l4 g) h v V
     by_cases q : X = ins false t 0 A
-    · refine ⟨_, need_exi.mpr (.inl rfl), (tr_Ex _ _ _ _ _).mpr ⟨tv v β0 t, ?_⟩⟩
+    · refine ⟨_, need_exi.mpr (.inl rfl), (tr_Ex _ _ _ _ _).mpr ⟨tmv v β0 t, ?_⟩⟩
       rwa [q, tr_i ht (w_Ex.mp F)] at x
     · exact ⟨X, need_exi.mpr (.inr ⟨m, q⟩), x⟩
   · obtain ⟨F, h, oA, o⟩ := der_all.mp h
@@ -364,8 +365,8 @@ theorem der_true {d : Q} : Der d → ∀ (v : Q → ℕ) (V : Q → Set ℕ), �
     · refine ⟨Y, need_cut.mpr (.inr ⟨n, fun r => ?_⟩), y⟩
       exact (tr_ng F _ _).mp (r ▸ y) (q ▸ x)
     · exact ⟨X, need_cut.mpr (.inl ⟨m, q⟩), x⟩
-  · by_cases c : tv v β0 s = tv v β0 t
-    · by_cases c' : tv v β0 s ∈ Sv v V β0 γ0 Y
+  · by_cases c : tmv v β0 s = tmv v β0 t
+    · by_cases c' : tmv v β0 s ∈ Sv v V β0 γ0 Y
       · exact ⟨_, need_xs.mpr (.inr (.inr rfl)), (tr_El _ _ _ _ _ _).mpr (c ▸ c')⟩
       · exact ⟨_, need_xs.mpr (.inr (.inl rfl)), (tr_Nl _ _ _ _ _ _).mpr c'⟩
     · exact ⟨_, need_xs.mpr (.inl rfl), (tr_Ne _ _ _ _ _ _).mpr c⟩
@@ -408,9 +409,9 @@ open Classical in
 /-- The value of a set variable. -/
 def vb (V γ : Q → Set ℕ) (X : Q) : Set ℕ := if hd X = L 13 then V (p1 X) else γ (p1 X)
 open Classical in
-theorem th_ex : ∃ F : Q → (Q → ℕ) → (Q → Set ℕ) → (Q → ℕ) → (Q → Set ℕ) → Prop, ∀ A v V β γ, F A v V β γ = if A = 0 then False else if hd A = L 6 then tv v β (p1 A) = tv v β (p2 A) else if hd A = L 15 then tv v β (p1 A) ∈ vb V γ (p2 A) else
+theorem th_ex : ∃ F : Q → (Q → ℕ) → (Q → Set ℕ) → (Q → ℕ) → (Q → Set ℕ) → Prop, ∀ A v V β γ, F A v V β γ = if A = 0 then False else if hd A = L 6 then tmv v β (p1 A) = tmv v β (p2 A) else if hd A = L 15 then tmv v β (p1 A) ∈ vb V γ (p2 A) else
     if hd A = L 9 then (F (p1 A) v V β γ → F (p2 A) v V β γ) else if hd A = L 10 then ∀ m, F (p1 A) v V (cn m β) γ else if hd A = L 17 then ∀ M, F (p1 A) v V β (cs M γ) else False := by
-  obtain ⟨F, e⟩ := fix_ex (γ := (Q → ℕ) → (Q → Set ℕ) → (Q → ℕ) → (Q → Set ℕ) → Prop) fun A f v V β γ => if h : A = 0 then False else if hd A = L 6 then tv v β (p1 A) = tv v β (p2 A) else if hd A = L 15 then tv v β (p1 A) ∈ vb V γ (p2 A) else
+  obtain ⟨F, e⟩ := fix_ex (γ := (Q → ℕ) → (Q → Set ℕ) → (Q → ℕ) → (Q → Set ℕ) → Prop) fun A f v V β γ => if h : A = 0 then False else if hd A = L 6 then tmv v β (p1 A) = tmv v β (p2 A) else if hd A = L 15 then tmv v β (p1 A) ∈ vb V γ (p2 A) else
     if hd A = L 9 then (f (p1 A) (p1_lt h) v V β γ → f (p2 A) (p2_lt h) v V β γ) else if hd A = L 10 then ∀ m, f (p1 A) (p1_lt h) v V (cn m β) γ else if hd A = L 17 then ∀ M, f (p1 A) (p1_lt h) v V β (cs M γ) else False
   refine ⟨F, fun A v V β γ => (congrFun (congrFun (congrFun (congrFun (e A) v) V) β) γ).trans ?_⟩
   beta_reduce
@@ -420,15 +421,15 @@ theorem th_ex : ∃ F : Q → (Q → ℕ) → (Q → Set ℕ) → (Q → ℕ) �
 /-- **The usual formula A is true**; ∀X is about all subsets of ℕ. -/
 def Th (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (A : Q) : Prop := th_ex.choose A v V β γ
 open Classical in
-theorem th_def (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (A : Q) : Th v V β γ A = if A = 0 then False else if hd A = L 6 then tv v β (p1 A) = tv v β (p2 A) else if hd A = L 15 then tv v β (p1 A) ∈ vb V γ (p2 A) else
+theorem th_def (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (A : Q) : Th v V β γ A = if A = 0 then False else if hd A = L 6 then tmv v β (p1 A) = tmv v β (p2 A) else if hd A = L 15 then tmv v β (p1 A) ∈ vb V γ (p2 A) else
     if hd A = L 9 then (Th v V β γ (p1 A) → Th v V β γ (p2 A)) else if hd A = L 10 then ∀ m, Th v V (cn m β) γ (p1 A) else if hd A = L 17 then ∀ M, Th v V β (cs M γ) (p1 A) else False := th_ex.choose_spec A v V β γ
 section
 variable (v : Q → ℕ) (V : Q → Set ℕ) (β : Q → ℕ) (γ : Q → Set ℕ) (a s t A B F : Q)
 /-- **The clauses.** -/
 @[simp] theorem th_Fa : ¬ Th v V β γ Fa := by rw [th_def]; simp
-@[simp] theorem th_Eq : Th v V β γ (Eq' s t) ↔ tv v β s = tv v β t := by rw [th_def]; simp
-@[simp] theorem th_fX : Th v V β γ (El t (fX a)) ↔ tv v β t ∈ V a := by rw [th_def]; simp [vb]
-@[simp] theorem th_bX : Th v V β γ (El t (bX a)) ↔ tv v β t ∈ γ a := by rw [th_def]; simp [vb]
+@[simp] theorem th_Eq : Th v V β γ (Eq' s t) ↔ tmv v β s = tmv v β t := by rw [th_def]; simp
+@[simp] theorem th_fX : Th v V β γ (El t (fX a)) ↔ tmv v β t ∈ V a := by rw [th_def]; simp [vb]
+@[simp] theorem th_bX : Th v V β γ (El t (bX a)) ↔ tmv v β t ∈ γ a := by rw [th_def]; simp [vb]
 @[simp] theorem th_Im : Th v V β γ (Im A B) ↔ (Th v V β γ A → Th v V β γ B) := by rw [th_def]; simp
 @[simp] theorem th_Al : Th v V β γ (Al F) ↔ ∀ m, Th v V (cn m β) γ F := by rw [th_def]; simp
 @[simp] theorem th_As : Th v V β γ (As F) ↔ ∀ M : Set ℕ, Th v V β (cs M γ) F := by rw [th_def]; simp
@@ -475,4 +476,10 @@ theorem hder_true {d : Q} (h : HDer d) (v : Q → ℕ) (V : Q → Set ℕ) : Th 
 theorem not_one : ¬ ∃ d : Q, HDer d ∧ fml d = Eq' (cst 0) (Sc (cst 0)) := fun ⟨d, h, e⟩ => by
   have := hder_true h (fun _ => 0) (fun _ => ∅)
   rw [e, th_Eq] at this; simp at this
+/-- **No derivation of S has the empty end sequent**: `sSent` is true on ℕ. This comes from `der_true` and uses no statement on notations. -/
+theorem sSent_nat : Syn.Tru standard sSent := (tru_sSent _).mpr fun ⟨_, h, e⟩ => by
+  obtain ⟨X, m, -⟩ := der_true h (fun _ => 0) (fun _ => ∅)
+  rw [e] at m; exact nil_iff.mp rfl X m
+/-- **The usual system does not derive ⊥**: `u2Sent` is true on ℕ. -/
+theorem u2Sent_nat : Syn.Tru standard Hil.u2Sent := (Hil.tru_u2Sent _).mpr fun ⟨_, h, e⟩ => th_Fa _ _ _ _ (e ▸ hder_true h (fun _ => 0) (fun _ => ∅))
 end LogicUnity.CrossRepo.WeakBase.Gts.Std
