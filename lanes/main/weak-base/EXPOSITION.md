@@ -127,7 +127,7 @@ In the rows on least copies, comparison and occurrence the reason for BΣ⁰₂ 
 | one ordinary number m ≥ 1, each by itself | ω^ω is a well-order | `Res.res_iff`, `Res.resM_iff` | one sentence for each m: `Syn.res_prv`, `Syn.resM_prv` |
 | all m at once, nonstandard ones included | ω^(ω²) is a well-order | `Rea.rea_iff`, `Rea.reaM_iff` | `Syn.rea_prv`, `Syn.reaM_prv` |
 
-RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β and all m, it is equivalent to BΣ⁰₂ together with "ω^(ω²) is a well-order" [`Reb.reb_iff`, as a sentence `Syn.reb_prv`; read by `audit-combined-12`]; there the finite list may depend on the order and on β.
+RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β and all m, it is equivalent to BΣ⁰₂ together with "ω^(ω²) is a well-order" [`Reb.reb_iff`, as a sentence `Syn.reb_prv`; read by `audit-combined-12`]; there the finite list may depend on the order and on β, and in general it must [`Ref.no_common`†]. Two points are enough for this strength: for each single m ≥ 2 the equivalence is the same [`Ref.rebM_iff`†, `Syn.rf_prv`†]. For one point it is "ω^ω is a well-order" [`Ref.rebM_one`†, `Syn.rf_one_prv`†], and so it is for each ordinary m ≥ 1 if β has at most a fixed ordinary number of terms [`Ref.rebF_iff`†, `Syn.rfF_prv`†].
 
 ## 5. How far "derivable" goes
 
@@ -151,6 +151,6 @@ RCA₀ proves neither of the two well-orders *(standard)*. For β + ξ, all β a
 3. *The base:* `RoadWeakBaseModel.lean` (models), `RoadWeakBaseSynDef.lean` (formulas, axioms), `RoadWeakBaseDrvDef.lean` (the calculus).
 4. *The argument for Mixed in ordinary mathematics:* `finite-paper/PROOF.md`; its section 18 has instructions for an independent reader. Such a reading is what is missing most. For other bases than ε: `any-base/PROOF.md` and `RoadWeakBaseBasOrd.lean`.
 5. *Closed sets:* `RoadWeakBaseSynLevel.lean`, `RoadWeakBaseSenClo.lean`, `RoadWeakBaseClrSen.lean`, `RoadWeakBaseMifSen.lean`; notes `clos-models-2`, `formal-sentence`, `completeness`, `clos-rest`, `min-finite`.
-6. *One named map:* `RoadWeakBaseSenNam.lean`, `RoadWeakBaseOccSen.lean`; for ω·ξ `RoadWeakBaseOmc*.lean`, with the sentences in `RoadWeakBaseOmcSen.lean`; notes `named-strength`, `named-models`, `sentences-2`, `nam-occurrence`, `restriction-models`, `restriction-beta`, `restriction-all`, `omega-column`.
+6. *One named map:* `RoadWeakBaseSenNam.lean`, `RoadWeakBaseOccSen.lean`; for ω·ξ `RoadWeakBaseOmc*.lean`, with the sentences in `RoadWeakBaseOmcSen.lean`; notes `named-strength`, `named-models`, `sentences-2`, `nam-occurrence`, `restriction-models`, `restriction-beta`, `restriction-fixed`, `restriction-all`, `omega-column`.
 
 A note named `x` is the folder `lanes/main/agents-2026-12-23/x`.
