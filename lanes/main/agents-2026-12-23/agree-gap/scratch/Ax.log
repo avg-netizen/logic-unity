@@ -1,0 +1,59 @@
+@disagree_at_plus : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ → (plusL V κ).cof = ℵ₀ → ∃ V' y, Differ κ V' (plusL V κ) y V ∧ plusL V κ < plusL V' κ
+@two_at_plus : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ →
+    (plusL V κ).cof = ℵ₀ →
+      ∃ V' y,
+        SmallAt V κ (plusL V κ) ∧ SmallAt V' κ (plusL V κ) ∧ y ∈ L V (plusL V κ) ∧ y ∈ L V' (plusL V κ) ∧ y ∈ V' ∧ y ∉ V
+@cof_lt : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  NormalAll V κ → (plusL V κ).cof = ℵ₀ → plusL V κ < (Order.succ κ.card).ord
+@plusL_eps : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}}, NormalAll V κ → ω ^ plusL V κ = plusL V κ
+@wf_cut : ∀ {W : Set ZFSet.{u_1}} {κ d D : Ordinal.{u_1}},
+  LogicUnity.CrossRepo.MainCoitPart.Ample D →
+    κ < D →
+      LogicUnity.CrossRepo.MainCoitPart.NormalAt W κ D →
+        LogicUnity.CrossRepo.MainCoitPart.WfAll W κ D → d ≤ D → LogicUnity.CrossRepo.MainCoitPart.WfAll W κ d
+@long_plus : ∀ {V : Set ZFSet.{u_1}} {κ : Ordinal.{u_1}},
+  LogicUnity.CrossRepo.MainCoitPart.Bnd.Topd V κ →
+    LogicUnity.CrossRepo.MainCoitPart.Closed κ →
+      LogicUnity.CrossRepo.MainCoitPart.LongC κ (LogicUnity.CrossRepo.MainCoitPart.Bnd.plus V κ)
+@cut_exact : ∀ {Ω : Type u_1} [inst : LinearOrder Ω] [inst_1 : WellFoundedLT Ω]
+  (U : LogicUnity.CrossRepo.SubtleOmega.NormalMeasure Ω) {W : Set ZFSet.{u_1}} {d : Ordinal.{u_1}} {y : ZFSet.{u_1}},
+  LogicUnity.CrossRepo.MainCoitPart.Mix.Bad U W d y →
+    LogicUnity.CrossRepo.MainCoitPart.Bnd.plus (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U) (typeLT Ω) ≤ d →
+      LogicUnity.CrossRepo.MainCoitPart.Sam.SmL W (typeLT Ω)
+          (LogicUnity.CrossRepo.MainCoitPart.Bnd.plus (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U) (typeLT Ω)) ∧
+        ∃
+          x ∈
+            LogicUnity.CrossRepo.MainCoitPart.Rel.Lev W
+              (LogicUnity.CrossRepo.MainCoitPart.Bnd.plus (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U) (typeLT Ω)),
+          x ∈
+              LogicUnity.CrossRepo.MainCoitPart.Rel.Lev (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U)
+                (LogicUnity.CrossRepo.MainCoitPart.Bnd.plus (LogicUnity.CrossRepo.MainCoitPart.Sam.fam U) (typeLT Ω)) ∧
+            ¬(x ∈ W ↔ x ∈ LogicUnity.CrossRepo.MainCoitPart.Sam.fam U)
+'LogicUnity.CrossRepo.MainCoitPart.Gap.Ev.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.exists_rnk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.exists_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.exists_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.ev_hr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.good_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.split_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.exists_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.node_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.small_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.small_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.exists_lim'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.gap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.gap_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.gap_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.long_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.wf_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.MainCoitPart.Gap.cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.disagree_at_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.disagree_from_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.two_at_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.cof_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogicUnity.CrossRepo.PlainMeas.plusL_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ax EXIT 0
