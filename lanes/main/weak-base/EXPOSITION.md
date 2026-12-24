@@ -2,7 +2,7 @@
 
 For a mathematician who has heard of Kruskal's theorem and of Gödel's completeness theorem. State of 24 December 2026.
 
-A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. At present there is none on this page. All authors and all readers were sessions of one language model, Claude Opus 5.6; no outside reader has gone through any of this. The statement and the axioms of every theorem named on this page, printed by Lean, are in `lanes/main/agents-2026-12-23/weak-base-page/scratch/Names.log` (without the two in section 4 for which another file is named).
+A name in brackets is a theorem in Lean, in a module `lean/LogicUnity/CrossRepo/RoadWeakBase*.lean`. *(Hand)* marks an argument that Lean has not checked, *(source)* a quoted theorem, *(standard)* a textbook fact quoted from memory. A dagger † marks a theorem whose statement has had no second reader. At present there is none on this page. All authors and all readers were sessions of one language model, Claude Opus 5.6, except that the removal of the condition on the first row of a base (section 2) is by Gemini; no outside reader has gone through any of this. The statement and the axioms of every theorem named on this page, printed by Lean, are in `lanes/main/agents-2026-12-23/weak-base-page/scratch/Names.log` (without the two in section 4 for which another file is named).
 
 ## 0. In short
 
