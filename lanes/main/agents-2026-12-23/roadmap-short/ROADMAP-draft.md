@@ -1,6 +1,6 @@
 # Roadmap to the full I-1 programme
 
-State of 23 December 2026, 23:14 CST. This file says which goals are worked on, what is done and what is missing. It is a short version: every sentence that was cut stands unchanged in [`ROADMAP-DETAILS.md`](ROADMAP-DETAILS.md), under the same headings. If a sentence here says "with hypotheses", the exact statement is there.
+State of 23 December 2026, 23:18 CST. This file says which goals are worked on, what is done and what is missing. It is a short version: every sentence that was cut stands unchanged in [`ROADMAP-DETAILS.md`](ROADMAP-DETAILS.md), under the same headings. If a sentence here says "with hypotheses", the exact statement is there.
 
 **How to read it.** *Details* means the same heading in `ROADMAP-DETAILS.md`. `N:x` means `lanes/main/agents-2026-12-23/x/NOTE.md`. Notation (C, U, R, H, D, S, K, total F, …): Details, "Notation".
 **Grades:** [Lean] filed with a passing check · [lane] checked in a lane file, not filed as a module · [source] read in a paper · [hand] argument, not formalized · [conj] conjecture · [computation] result of a program, not proved. uncommitted: in the working tree only, not audited. *Not audited*: no second reader of the statements; some were read by the main thread.
@@ -33,7 +33,8 @@ Track A also needs one construction that yields its four families and carries a 
 | One measure, finite closed sets with order, sums and marks (`clos`) | yes, along all well-orders, `clos_passes` [Lean, audit C1] | representation theorem `clos_rep` [Lean, audit C1] | N:closed-sets |
 | Order with moving maps, all patterns | no: least copies fail along every infinite order (`oneMover_not_passes`) [Lean]; the second score of decision 3 holds along every infinite ordinal (`movers_front_all`) [Lean, second reader N:audit-front] | no | N:movers-front |
 | Order with moving maps, class `closedMovers` | yes, along all infinite ordinals [Lean, audit 33] | no: `Types` fails, and its condition is no closure of sets [Lean, not audited] | N:mover-rep |
-| Order, relations defined from moving maps (`mrp`) | yes, for all ordinals, `mrp_passes` [Lean, not audited] | representation theorem `mrp_rep` [Lean, not audited]; whether the level counts is a question to the user | N:mover-rep |
+| Order, relations defined from moving maps (`mrp`) | yes, for all ordinals, `mrp_passes` [Lean, not audited] | representation theorem `mrp_rep` [Lean, not audited] | N:mover-rep |
+| The same with the maps in the patterns (`mmp`) | yes, `mmp_passes` [Lean, not audited] | representation theorem `mmp_rep` [Lean, not audited]. But the maps carry no information of their own (`mmp_expand`); whether the level counts is a question to the user | N:mover-maps |
 | Mixed, charts as copies | least copies open: MIXED-MINIMA, blocked row 11 | not reached | Details |
 
 Other calculi, among them products and sets of all patterns: Details, "3. One measure".
@@ -152,4 +153,4 @@ Candidate A keeps its priority while it advances the programme. Progress counts 
 
 ## Open questions to the user
 
-**Still to be asked:** whether a level whose patterns decide the moving maps but do not contain them counts as a level with moving maps (`mrp`, `lanes/main/agents-2026-12-23/mover-rep/NOTE.md`); whether a separate Lean project with the library `revmat` (Lean 4.36.0) may be set up for the proof about RCA₀ (`lanes/main/agents-2026-12-23/weak-base/NOTE.md`); whether Astra should read `PROOF.md` as an outside check.
+**Still to be asked:** whether a level counts as one with moving maps if its patterns contain the maps but the maps carry no information of their own (`mmp`, `lanes/main/agents-2026-12-23/mover-maps/NOTE.md`); whether a separate Lean project with the library `revmat` (Lean 4.36.0) may be set up for the proof about RCA₀ (`lanes/main/agents-2026-12-23/weak-base/NOTE.md`); whether Astra should read `PROOF.md` as an outside check.
