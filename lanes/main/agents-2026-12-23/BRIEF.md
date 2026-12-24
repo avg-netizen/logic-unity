@@ -68,3 +68,5 @@ agent, and stop a run that passes about 6 GB of memory.
 The machine has far more room than the old rule assumed (its swap is compressed memory, full of old idle data). Ordinary runs: up to 6 GB each, no question
 asked. A run that may need more: `tools/bigrun.sh COMMAND...`, up to 16 GB, one at a time for all agents. It stops only its own command, at 16 GB or when
 less than 6 GB is left on the machine. Official builds stay one at a time through `build.sh`.
+
+**Scratch (23 December, 22:00).** Large temporary files go on the SSD, under `~/.cache/logic-unity-scratch/<lane>` (`export TMPDIR=~/.cache/logic-unity-scratch`), not in `/tmp`, which lives in memory. `tools/check.sh` waits in a Lean queue shared with the external agents: if it says "lean-slot: waiting", it starts by itself.
