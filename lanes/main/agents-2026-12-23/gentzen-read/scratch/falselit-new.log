@@ -1,0 +1,4 @@
+ok True closed True need(ind) {('=', ('c', 0), ('c', 0))} need(d) {('=', ('c', 0), ('c', 0))}
+rd Rep
+step lemma holds here
+random steps 22238 {'Rep': 7380, 'All': 1973, 'Ax': 5845, 'Ex': 1915, 'And': 1786, 'Or': 3340} failures {}

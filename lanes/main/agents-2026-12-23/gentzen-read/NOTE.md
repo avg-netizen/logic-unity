@@ -2,7 +2,7 @@
 
 24 December 2026, Claude (Opus 5.6), a session of the same model as the author. I wrote `RoadWeakBaseFinNota` (the notations below ε₀), on which the target rests; I do not count as its reader.
 
-**State.** Part 1 (the plan, the hand proof, the program) is read. No module `RoadWeakBaseGtz*` was committed when I finished, so parts 2 (modules) and 3 (G7) are not begun.
+**State.** Part 1 (the plan, the hand proof, the program) is read. Of part 2, `GtzTrm` and `GtzSum` (commit 4ccf633) are read, section 5. For part 3 the reference is ready: `PA-REFERENCE.md`, `scratch/UsualPa.lean`; G7 itself does not exist yet.
 
 ## 1. Errors and gaps
 
@@ -12,7 +12,7 @@
    *Repair:* leave out false closed literals at the conclusion of ind too, and prove "need₁(d) contains no false closed literal" by induction on d (all other principal formulas are compound; axioms by definition; cut and R add nothing). In the case ind, if A(n) is false, it is then also absent from need₁ of the chain.
    *Why the author's test missed it:* all its inductions have a conclusion s = s.
 2. **Missing in the statement of the step lemma:** the principal formula of rd(d) and the witness t of an ∃-step are closed. The case "both principal" needs it: otherwise the value of t does not give the instance in the premise, and A(a) with a := n is not A(n).
-3. **Missing lemma for ind:** γ < ω^γ for γ = o(d₀)#o(d₁). With it o(d₀) # n·o(d₁) < ω^γ, because ω^γ is closed under #. True below ε₀, by induction on the notation.
+3. **Lemma to be named for ind:** γ < ω^γ for γ = o(d₀)#o(d₁) (it exists: `NT.lt_pw`; I first called it missing). With it o(d₀) # n·o(d₁) < ω^γ, because ω^γ is closed under #. True below ε₀, by induction on the notation.
 4. **The condition on a in the cases that keep subtrees:** also needed is "every free variable of a formula in need₁(d) is free in d". It gives that need₁ of a closed tree has only closed formulas.
 
 Reported to the author at once (1 to 3).
@@ -26,6 +26,7 @@ Reported to the author at once (1 to 3).
 **need and Der.** "d derives Γ iff Der d and need d ⊆ Γ" gives exactly the sequents of the usual calculus with finite sets and weakening [hand]:
 - *From d to the usual calculus,* by induction on d: need(d) is derivable. For a premise, need(d₀) ⊆ rest ∪ {active formulas}, where rest is need(d₀) without them; weaken to equality and use the rule. For ∀ and ind the usual condition is that a is not in rest nor in the principal A; this is Der. Then weaken from need(d) to Γ.
 - *From the usual calculus to d:* for a usual step with side formulas Γ, induction gives need(d₀) ⊆ Γ ∪ {active formulas}; so rest ⊆ Γ, a is not in rest, and need(d) ⊆ Γ ∪ {principal formula}.
+- For ind, Der asks nothing of the rest of the *first* premise, while the usual rule with one common Γ does not allow a there. No more sequents become derivable: rename a in the second premise, where alone it is bound.
 - A premise that does not contain its active formula is allowed; this is a hidden weakening and does no harm. It is what makes the counterexample possible.
 
 *To look at in the module:* Der must demand that terms and formulas have no loose bound variable, and that the only constant is 0. The program checks neither. With constants for all numbers but no axioms S n = n+1 the language would not be the usual one.
@@ -56,6 +57,22 @@ N = need₁(d), d closed, Der₁(d). "Substitution lemma": need₁(d[a:=n]) ⊆ 
 - unchanged: the counterexample fails; about 23,000 random steps, 55 failures, all of the kind above (the numbers vary a little from run to run);
 - with the repair: about 23,000 steps with R in front and 27,000 without (1,615 of kind Cut), no failure; principal formulas and witnesses were always closed.
 
-## 5. Not done
+The author has taken in the repair (1a61cdf). On his corrected program my random inductions give no failure either (22,238 steps, `falselit-new.log`).
 
-Parts 2 and 3. In A's uncommitted draft of `GtzTrm` I looked at the first definitions only (labels, `ins`, `ev`, `num`, `Oc`) and saw nothing wrong; it was still changing, so this is no reading. For G7 I shall check: language and axioms given without reference to PAT; induction with parameters for all formulas; generalization with the right condition; the inclusion from the usual system into PAT.
+## 5. The modules `GtzTrm` and `GtzSum` (4ccf633)
+
+**No error found.** Two laws are missing that the cut case needs (reported):
+- `num_ng` is announced in the header of `GtzTrm` and is not in the file;
+- ng (ng A) = A for formulas: needed if the ∀ or ∧ stands on the right side of the cut. True (`ng_ng` in my check file); for codes that are no formulas it fails, since `ng` gives 0 there.
+
+*Definitions.* `Tm`, `Fm`: 0 is the only constant, bound variables are below k, k grows by one under a quantifier, unused parts must be 0. `ins t k x` puts t for the bound variable k and respects quantifiers; t is not shifted, which is right only for t without bound variables, and that is what `Tm 0 t` in Der asks. `ev ρ x` gives every free variable its value and computes closed terms; a variable without value counts as 0. `Tru`, `Fls`: exactly the true and the false (in)equations between two numbers. `ng`, `rk`, `Oc` as usual. `ns` merges two notations by their exponents and adds the coefficients.
+*Theorems used later:* `ev_ins` (value of A(t) = A(value of t)), `ev_upd`, `ev_ng`, `rk_ev`, `rk_num`, `ev_tm`; `nadd_lt_left`, `nadd_lt_right`, `nadd_lt_pw`, `pw_lt`. They say what the plan needs. Not in the module: `nadd` is associative, and it is the usual natural sum on ordinals; neither is used.
+*Checks:* `scratch/AudTrm.lean`, exit 0, standard axioms: a term put under a quantifier (`shift_ok`), the constant 1 is no term of PAT (`const_only`), 0 is neither term nor formula, a code with a wrong unused part is refused (`dirty`), `ng_ng`; axioms of `ev_ins`, `ev_tm`, `nadd_lt_left`, `nadd_lt_pw`. Build and kernel replay not repeated.
+
+## 6. A warning on the changed design
+
+The plan now takes a closed tree to be a derivation of PAT with an assignment of numbers, and substitutes nothing. This is simpler and right for the rules. One trap: when a cut has been pulled over the premise of a ∀, that premise still waits for its number. If the assignment is then changed at *all* leaves, it is also changed in the other side of the cut, where the same variable may have another value. Only the waiting leaf may be changed. Reported before the module on the reduction was written.
+
+## 7. Not done
+
+`GtzDrv` was a draft when I finished. I read its definitions (the twelve axioms, `need`, `Der` with the clause for each node) and saw no error; this has to be repeated on the committed file. G4 to G7 do not exist yet. For G7: `PA-REFERENCE.md`, section 3.
